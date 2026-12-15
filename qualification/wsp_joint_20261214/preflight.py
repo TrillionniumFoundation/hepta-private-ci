@@ -26,10 +26,13 @@ def classify(graph, first, final, target, evidence):
         if first<=evidence['first_cap'] and final<=evidence['final_cap']:
             if min(evidence['known_margin'],evidence['completed_margin'])>0:
                 return 'skip_proven_infeasible_on_archive'
-    if graph=='Y_complete_hours_fixed_V' and target=='positive_gain_after_any_two_days_removed':
+    if graph=='Y_complete_hours_cached_H_fixed_V' and target=='positive_gain_after_any_two_days_removed':
         if first==0 and final<=Fraction(evidence['parent_f32_row_cap']):
             if evidence['zero_upper_scenarios']==12:
                 return 'skip_proven_infeasible_on_archive'
+    if graph=='Y_complete_hours_two_layers_fixed_V' and target=='positive_gain_after_any_two_days_removed':
+        if any(first<=r1 and final<=r3 for r1,r3 in evidence['two_layer_rectangles']):
+            return 'skip_proven_infeasible_on_archive'
     if graph=='A_raw_probability_hull' and target=='beat_early_prior_nll':
         if first==final==0 and evidence['raw_oracle_nll_gap']>0:
             return 'skip_proven_infeasible_on_archive'
@@ -56,7 +59,12 @@ def compute(r14,r15,runtime):
     if (witness!=json.loads((runtime/'bound.json').read_text()) or
         witness['source_sha256']!=json.loads((ROOT/'family/geometry.json').read_text())['source']):
         raise ValueError('inconsistent checkpoint or control evidence')
-    evidence=dict(v8_known_gap=float(gap),min_zero_slope=float(min(slopes)),
+    outer=json.loads(subprocess.check_output([sys.executable,'-B',str(ROOT/'price/reachable.py'),str(r14),str(runtime)]))
+    if outer!=json.loads((ROOT/'price/reachable.json').read_text()) or outer['source']!=witness['source_sha256']:
+        raise ValueError('two-layer replay changed')
+    rectangles=[[v['first_scale']*a.r1,v['last_scale']*a.r3] for v in outer['bounds']
+                if v['zero_upper']==len(v['scenarios'])==24]
+    evidence=dict(two_layer_rectangles=rectangles,v8_known_gap=float(gap),min_zero_slope=float(min(slopes)),
         known_margin=sum(x['lower'] for x in bounds)/len(bounds),
         completed_margin=sum(x['worst_completed'] for x in bounds)/len(bounds),
         first_cap=a.r1,final_cap=a.r3,parent_f32_row_cap=witness['radius'],
@@ -64,14 +72,17 @@ def compute(r14,r15,runtime):
         raw_oracle_nll_gap=route['raw']['oracle_minus_prior_all_rows_worst'])
     queries=[
         ('Y_raw_price',a.r1,a.r3,'beat_day_swap_log2'),
-        ('Y_complete_hours_fixed_V',0,Fraction(213,100000),'positive_gain_after_any_two_days_removed'),
+        ('Y_complete_hours_cached_H_fixed_V',0,Fraction(213,100000),'positive_gain_after_any_two_days_removed'),
         ('A_raw_probability_hull',0,0,'beat_early_prior_nll'),
         ('Y_fixed_v8_last_row',0,a.r3,'beat_early_prior_nll_226'),
         ('Y_early177_reselect_two_calibrators',0,a.r3,'any_extra_nll_gain_by_last_row'),
+        ('Y_complete_hours_two_layers_fixed_V',4*a.r1,a.r3,'positive_gain_after_any_two_days_removed'),
+        ('Y_complete_hours_two_layers_fixed_V',a.r1,2*a.r3,'positive_gain_after_any_two_days_removed'),
+        ('Y_complete_hours_two_layers_fixed_V',4*a.r1,2*a.r3,'positive_gain_after_any_two_days_removed'),
         ('Y_fixed_v8_last_row',0,a.r3,'beat_early_prior_nll_232'),
         ('Y_raw_price',a.r1,2*a.r3,'beat_day_swap_log2'),
         ('Y_recalibrated_price',a.r1,a.r3,'beat_day_swap_log2'),
-        ('Y_complete_hours_fixed_V',a.r1,a.r3,'positive_gain_after_any_two_days_removed'),
+        ('Y_complete_hours_two_layers_fixed_V',a.r1,4*a.r3,'positive_gain_after_any_two_days_removed'),
         ('A_adaptive_state_encoder',0,0,'beat_early_prior_nll')]
     cases=[dict(graph=g,target=t,first=str(f),final=str(r),decision=classify(g,f,r,t,evidence))
            for g,f,r,t in queries]

@@ -44,6 +44,15 @@ def check(args):
     run('frontier/test_planner.py')
     run('price/test_price.py')
     assert json.loads(run('cloud/scan_extension.py'))==obj('cloud/scan_out.json')
+    assert json.loads(run('cloud/scan_update.py','cloud/scan_masked_receipts.json'))==obj('cloud/scan_masked_comparison.json')
+    assert json.loads(run('cloud/scan_pairs.py','cloud/scan_receipts.json','cloud/scan_masked_receipts.json'))==obj('cloud/scan_margins.json')
+    assert json.loads(run('cloud/scan_fixed.py','cloud/scan_masked_receipts.json'))==obj('cloud/scan_fixed_C.json')
+    assert json.loads(run('cloud/scan_timing.py'))==obj('cloud/scan_timing_summary.json')
+    assert json.loads(run('frontier/offsets.py'))['tests']==obj('frontier/offsets.json')['tests']
+    off=obj('frontier/offset_check.json')['trials']['selected']['unrounded']['CF']
+    assert off['passes']==12 and off['puts']==4 and off['calls']==0 and max(off['remove_1'])<0
+    assert all(x['mask']==[15,15] for x in obj('frontier/offset_native.json')['scenarios'])
+    assert [b['zero_upper'] for b in obj('price/reachable.json')['bounds']]==[24,24,24,24,0,0]
     r=obj('frontier/rights.json')
     assert json.loads(run('frontier/rights.py'))['checks']==r['test_checks']
     joint=obj('frontier/joint.json')
@@ -67,7 +76,7 @@ def check(args):
     assert len(native['review'])==native['proposal_count']==21
     assert all(x['reverted'] and x['all_condition_mask']!=0 for x in native['review'])
     assert not pre['live_permission'] and not pre['training_jobs_launched']
-    assert [c['decision'].startswith('skip_') for c in pre['cases']]==[True]*5+[False]*5
+    assert [c['decision'].startswith('skip_') for c in pre['cases']]==[True]*7+[False]*6
     assert pre['evidence']['completed_margin']==price['completed_min']
     assert pre['evidence']['raw_oracle_nll_gap']==obj('family/ceiling.json')['raw']['oracle_minus_prior_all_rows_worst']
     print('identity, preflight, state, inverse and no-promotion checks passed',flush=True)
@@ -79,7 +88,10 @@ def check(args):
         packet=native['data_binding']['packet_sha256']
         assert json.loads(run('frontier/agent.py',r14/'R13',host/'target/wsp19-forward','--pin',packet))==native
         assert json.loads(run('frontier/rights.py',r14/'R13'))==r
-        print('controlled replay matched including native packet and two-right frontier')
+        for n in ['offsets','offset_check','offset_panels','offset_timing','offset_native']:
+            extra=[host/'target/wsp19'] if n=='offset_native' else []
+            assert json.loads(run('frontier/'+n+'.py',r14/'R13',*extra))==obj('frontier/'+n+'.json'),n
+        print('controlled replay matched including native packet, rights and offset interventions')
 
 
 if __name__=='__main__':
