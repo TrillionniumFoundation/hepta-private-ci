@@ -342,6 +342,9 @@ fn shadow_runtime_selected_tick_is_deterministic() {
         execute(&fixture).unwrap_or_else(|error| panic!("replay: {error:?}"))
     );
     assert_eq!(first.receipt.status, MemoryCellStatusV1::Selected);
+    // V1 zero resource fields mean unmeasured, not zero resource consumption.
+    assert_eq!(first.receipt.resident_bytes, 0);
+    assert_eq!(first.receipt.transient_bytes, 0);
     assert_eq!(
         first.recall.packet.disposition,
         RecallDispositionV1::Recalled
