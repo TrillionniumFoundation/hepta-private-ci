@@ -55,7 +55,7 @@ def integrity():
     assert execute('audit','obligations.py')==(ROOT/'audit/obligations.csv').read_bytes()
     print('ok files, local links, frozen inventories and original scope')
 
-def contracts():
+def contracts(args):
     m=read('telecom/evidence/deployed.json')
     e=read('transfer/export.json')
     assert m['binary']==e['common_HIA']==read('intent/native/native.json')['device_sha256']
@@ -89,6 +89,9 @@ assert source==(p/'merged.hia').read_bytes()
     execute('drift','check.py')
     execute('referral','check.py')
     execute('lazy','check.py')
+    execute('deadline','check.py',*(['--replay'] if args.deep else []))
+    if args.deep:
+        assert json.loads(execute('power','stream.py'))==read('power/stream.json')
     execute('privacy','check.py',*(['--replay'] if args.deep else []))
     execute('channel','test.py')
     assert json.loads(execute('channel','review.py'))==read('channel/review.json')
@@ -126,7 +129,7 @@ assert source==(p/'merged.hia').read_bytes()
 
 def validate(args,temp):
     integrity()
-    contracts()
+    contracts(args)
     execute('teaching','audit.py',*(['--deep'] if args.deep else []))
     execute('bounds','learning_review.py','--telecom',ROOT/'telecom','--output',temp/'review.json')
     assert read(temp/'review.json')==read('bounds/LEARNING_REVIEW.json')
@@ -134,6 +137,8 @@ def validate(args,temp):
         assert json.loads(execute('winner','winner.py'))==read('winner/results.json')
         assert json.loads(execute('organization','partition.py'))==read('organization/partition.json')
     if args.chain:
+        if args.deep:
+            assert json.loads(execute('power','optimal.py',args.chain))==read('power/results.json')
         flags=['--r17',R17,'--r19',R19,'--chain',args.chain]
         execute('expansion','analyze.py','--root',ROOT,'--chain',args.chain)
         execute('credit','credit.py','--root',ROOT,'--chain',args.chain)
