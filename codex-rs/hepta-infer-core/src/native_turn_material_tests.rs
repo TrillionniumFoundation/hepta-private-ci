@@ -470,9 +470,14 @@ fn both_optional_reservations_survive_real_journal_capacity_pressure() {
     let material_space = control.material.pending_completion_bytes();
     assert!(response_space > material_space && material_space > 0);
     // Actual valid nonterminal observations fill the file; counters and limits
-    // are never replaced. Omitting either reservation would admit this input.
+    // are never replaced. All three active Native records and r1's unknown
+    // usage remain funded independently of the Capture and Material reserves.
+    let native_space = control.reserved_headroom_bytes;
+    let admission_headroom = native_space.max(/*other*/ 2 * MAX_JOURNAL_LINE_BYTES as u64);
+    // Omitting either optional reserve would admit this small input; the
+    // stronger of the existing admission floor and Native liability remains.
     let admission_boundary =
-        MAX_JOURNAL_BYTES - 2 * MAX_JOURNAL_LINE_BYTES as u64 - response_space - 2 * material_space
+        MAX_JOURNAL_BYTES - admission_headroom - response_space - 2 * material_space
             + material_space / 2;
     fill_with_native_observations(&mut control, admission_boundary);
     let before = control.file.metadata().unwrap().len();
@@ -487,9 +492,7 @@ fn both_optional_reservations_survive_real_journal_capacity_pressure() {
     );
     assert_eq!(control.file.metadata().unwrap().len(), before);
 
-    let dispatch_boundary = MAX_JOURNAL_BYTES
-        - 2 * MAX_JOURNAL_LINE_BYTES as u64
-        - (response_space + material_space) / 2;
+    let dispatch_boundary = MAX_JOURNAL_BYTES - response_space - material_space - native_space;
     fill_with_native_observations(&mut control, dispatch_boundary);
     let before = control.file.metadata().unwrap().len();
     assert!(before <= MAX_JOURNAL_BYTES - 2 * MAX_JOURNAL_LINE_BYTES as u64);
@@ -497,17 +500,22 @@ fn both_optional_reservations_survive_real_journal_capacity_pressure() {
         control.reserve_native(request("r5"), /*maximum_in_flight*/ 4),
         Err(Error::CapacityExceeded)
     );
-    assert_eq!(
-        control.dispatch_native("r4", dispatch()),
-        Err(Error::CapacityExceeded)
-    );
     assert_eq!(control.native_record("r5"), None);
     assert_eq!(control.native_record("r4"), Some(&reserved));
     assert_eq!(control.file.metadata().unwrap().len(), before);
+    // The refused new request cannot borrow existing responsibility. r4 may
+    // consume only its own already-funded dispatch metadata allowance.
+    let dispatched = control.dispatch_native("r4", dispatch()).unwrap();
+    assert_eq!(dispatched.state, NativeReservationState::Dispatching);
+    assert_eq!(control.capture.pending_response_bytes(), response_space);
+    assert_eq!(control.material.pending_completion_bytes(), material_space);
+    assert_eq!(control.reserved_headroom_bytes + 32 * 1024, native_space);
+    assert!(control.journal_bytes + control.all_reserved_bytes().unwrap() <= MAX_JOURNAL_BYTES);
+    let native_space = control.reserved_headroom_bytes;
 
     fill_with_native_observations(
         &mut control,
-        MAX_JOURNAL_BYTES - response_space - material_space,
+        MAX_JOURNAL_BYTES - response_space - material_space - native_space,
     );
     assert_native_append_keeps_optional_reservations(&mut control);
     let response_json =
@@ -523,7 +531,10 @@ fn both_optional_reservations_survive_real_journal_capacity_pressure() {
     assert!(response.response.is_some());
     assert_eq!(control.capture.pending_response_bytes(), 0);
     assert_eq!(control.material.pending_completion_bytes(), material_space);
-    fill_with_native_observations(&mut control, MAX_JOURNAL_BYTES - material_space);
+    fill_with_native_observations(
+        &mut control,
+        MAX_JOURNAL_BYTES - material_space - native_space,
+    );
     assert_native_append_keeps_optional_reservations(&mut control);
     let completed = control
         .complete_native_turn_material("r1", /*observed*/ None)
@@ -541,6 +552,22 @@ fn both_optional_reservations_survive_real_journal_capacity_pressure() {
         Some(&completed)
     );
     assert_eq!(completed.authority(), AuthorityPosture::DENY_ALL);
+    assert_eq!(
+        control.native_record("r1").unwrap().state,
+        NativeReservationState::Released
+    );
+    assert_eq!(
+        control.native_record("filler").unwrap().state,
+        NativeReservationState::Indeterminate
+    );
+    assert_eq!(
+        control.native_record("r3").unwrap().state,
+        NativeReservationState::Dispatching
+    );
+    assert_eq!(control.native_record("r4").unwrap(), &dispatched);
+    assert_eq!(control.native.active_reservations, 3);
+    assert_eq!(control.reserved_headroom_bytes, native_space);
+    assert!(control.journal_bytes + control.all_reserved_bytes().unwrap() <= MAX_JOURNAL_BYTES);
     drop(control);
     std::fs::remove_file(path).unwrap();
 }

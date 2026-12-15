@@ -81,7 +81,7 @@ id = "cognitive_store_recovery_open"
 symbol = "CognitiveStore::open_with_recovery"
 definition_path = "codex-rs/hepta-memory/src/cognitive_store_recovery.rs"
 definition_markers = ["pub async fn open_with_recovery", "ProductionAuthorityVerifier", "CognitiveStoreOpenGuard::acquire_exclusive"]
-product_callers = ["codex-rs/hepta-agentd/src/production_writer_host.rs", "codex-rs/hepta-agentd/src/dev_native_record_host.rs"]
+product_callers = ["codex-rs/hepta-agentd/src/production_writer_host.rs", "codex-rs/hepta-agentd/src/dev_native_record_host.rs", "codex-rs/hepta-agentd/src/production_protected_host.rs"]
 caller_markers = ["CognitiveStore::open_with_recovery", "ProductionAuthorityVerifier"]
 
 [[boundary]]
@@ -174,7 +174,7 @@ id = "final_use_claim_raw"
 symbol = "FinalUseAuthority::claim"
 receiver_type = "FinalUseAuthority"
 definition_path = "codex-rs/hepta-contracts/src/final_use_claim.rs"
-definition_markers = ["pub fn claim(", "ControlRequired", "verify_strict", "used_nonces"]
+definition_markers = ["pub fn claim(", "ControlRequired", "verify_exact_grant", "candidate.key.verify(&input, &signed.signature)", "claim_verified", "used_nonces"]
 product_callers = ["codex-rs/hepta-contracts/src/final_use.rs", "codex-rs/hepta-memory/src/production_writer.rs", "codex-rs/hepta-automation/src/authorized_effect.rs", "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs", "codex-rs/hepta-ndu/src/owner.rs", "codex-rs/hepta-ndu/src/owner_current.rs", "codex-rs/hepta-operations/src/durable_store.rs", "codex-rs/hepta-prompt-registry/src/admission.rs", "codex-rs/hepta-prompt-registry/src/durable.rs", "codex-rs/hepta-runtime/src/organs.rs"]
 caller_markers = ["authority", "binding"]
 
@@ -261,7 +261,7 @@ symbol = "FinalUseAuthority::update_revocations"
 call_pattern = "authority\\s*\\.\\s*update_revocations\\s*\\("
 definition_path = "codex-rs/hepta-contracts/src/final_use.rs"
 definition_markers = ["pub fn update_revocations", "StaleRevocationHead", "store.persist"]
-product_callers = ["codex-rs/hepta-agentd/src/automation_effect_host.rs", "codex-rs/hepta-contracts/src/final_use_control.rs", "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs"]
+product_callers = ["codex-rs/hepta-agentd/src/automation_effect_host.rs", "codex-rs/hepta-contracts/src/final_use_control.rs", "codex-rs/hepta-contracts/src/final_use_control_pq.rs", "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs"]
 caller_markers = ["update_revocations"]
 
 [[boundary]]
@@ -277,7 +277,7 @@ id = "final_use_approval_verify"
 symbol = "FinalUseApprovalVerifier::verify"
 call_pattern = "approval_verifier\\s*\\.\\s*verify\\s*\\("
 definition_path = "codex-rs/hepta-contracts/src/final_use_control.rs"
-definition_markers = ["pub struct FinalUseApprovalVerifier", "pub fn verify(", "verify_strict"]
+definition_markers = ["pub struct FinalUseApprovalVerifier", "pub fn verify(", "verify_with_key_id", "verify_key_ring", "candidate.key.verify(input, signature)"]
 product_callers = ["codex-rs/hepta-bao-adapter/src/final_use_host.rs"]
 caller_markers = ["approval_verifier", ".verify(grant, approval)", "BaoFinalUseHostError::Control"]
 
@@ -519,18 +519,70 @@ forbidden = ["impl Default for FinalUseAuthority", "pub fn permit_all"]
 
 [[protected_file]]
 path = "codex-rs/hepta-contracts/src/final_use_claim.rs"
-required = ["pub fn claim(", "pub fn claim_controlled(", "verify_strict", "used_nonces", "validate_grant_live"]
+required = ["pub fn claim(", "pub fn claim_controlled(", "verify_exact_grant", "candidate.key.verify(&input, &signed.signature)", "claim_verified", "used_nonces", "validate_grant_live"]
 forbidden = ["impl Default for FinalUseAuthority", "pub fn permit_all"]
+
+# Entry checks remain on the retained owner after journal/frontier callbacks.
+[[protected_file]]
+path = "codex-rs/hepta-contracts/src/final_use_live_owner.rs"
+required = [
+  "pub(super) fn ensure_live_state",
+  "self.store.revalidate_owner()",
+  "pub(super) fn ensure_current_effect_state",
+  "frontier_store.load(&self.signer_id)",
+  "trusted != self.frontier_for_state(&state)",
+  "state.failed = true",
+  "pub(super) fn validate_entry(",
+  ".validate_grant_live(&self.grant, self.control.as_ref(), head, now_unix_ms)?",
+  "if head != &self.claimed_head",
+  "FinalUseError::StaleRevocationHead",
+  "self.owner.store.revalidate_owner()?",
+  "self.owner.clock.now_unix_ms().map_err(map_trust_error)?",
+  "self.owner.validate_grant_live(",
+]
+forbidden = []
 
 [[protected_file]]
 path = "codex-rs/hepta-contracts/src/final_use_controlled.rs"
-required = ["open_control_profile_exact", "AntiRollbackViolation", "verify_feed", "apply_controlled_feed_locked"]
+required = ["open_control_profile_exact", "AntiRollbackViolation", "verify_feed", "apply_controlled_feed_locked", "pub(super) fn validate_grant_live(", "validate_live(grant, head, now_unix_ms)?", "control.feed.validate_live(profile, head, now_unix_ms)", "(Some(_), None) => Err(FinalUseError::ControlRequired)", "(None, Some(_)) => Err(FinalUseError::ControlProfileMismatch)"]
 forbidden = ["impl Default for FinalUseAuthority", "pub fn permit_all"]
 
 [[protected_file]]
 path = "codex-rs/hepta-contracts/src/final_use_control.rs"
-required = ["pub struct FinalUseApprovalVerifier", "pub struct FinalUseRevocationFeedVerifier", "pub struct FinalUseRevocationConvergenceVerifier", "pub struct FinalUseTrustKey", "pub fn new_with_keys(", "RevocationFeedStale", "verify_strict", "update_revocations", "missing_nodes"]
+required = ["pub struct FinalUseApprovalVerifier", "pub struct FinalUseRevocationFeedVerifier", "pub struct FinalUseRevocationConvergenceVerifier", "pub struct FinalUseTrustKey", "pub fn new_with_keys(", "RevocationFeedStale", "verify_key_ring", "candidate.key.verify(input, signature)", "update_revocations", "missing_nodes"]
 forbidden = ["impl Default for FinalUseApprovalVerifier", "impl Default for FinalUseRevocationFeedVerifier", "permit_all"]
+
+# This admitted wrapper authenticates the feed before using the same owner.
+# Confirmation of an unchanged head is metadata, not a controlled-owner claim.
+[[protected_file]]
+path = "codex-rs/hepta-contracts/src/final_use_control_pq.rs"
+required = [
+  "pub fn apply_or_confirm_current(",
+  "if self.profile != authority.authentication_profile()",
+  "self.verify_signed(signed, now_unix_ms)?",
+  "let current = authority",
+  ".revocation_head()",
+  "if current != signed.update.head",
+  ".update_revocations(signed.update.head.clone())",
+  ".map_err(FinalUseControlError::Authority)?",
+  "Ok(FinalUseRevocationReceipt",
+  "keys: control_keys(keys)?",
+]
+forbidden = []
+
+# Signature profiles delegate through one host-pinned key implementation.
+# Keep strict classical parsing/verification and the exact-message PQ branch.
+[[protected_file]]
+path = "codex-rs/hepta-contracts/src/authority_authentication.rs"
+required = [
+  "pub(crate) enum PinnedAuthorityKey",
+  "impl PinnedAuthorityKey",
+  "pub(crate) fn verify(&self, message: &[u8], signature: &[u8]) -> bool",
+  "Self::Classical(key) => Signature::from_slice(signature)",
+  ".is_ok_and(|signature| key.verify_strict(message, &signature).is_ok())",
+  "Self::MlDsa65(key) => key.verify_exact_message(message, signature).is_ok()",
+]
+forbidden = []
 
 [[protected_file]]
 path = "codex-rs/hepta-contracts/src/authority_lease.rs"
@@ -727,7 +779,7 @@ forbidden = ["FinalUseAuthority::open", "SigningKey", ".claim(", ".claim_control
 id = "final_use_effect_witness"
 symbol = "effect_final_use_with_witness"
 definition_path = "codex-rs/hepta-contracts/src/final_use.rs"
-definition_markers = ["pub fn effect_final_use_with_witness", "enter_verified_effect_witness", "validate_grant_live", "active_dispatches.fetch_add", "ActiveDispatchGuard"]
+definition_markers = ["pub fn effect_final_use_with_witness", "enter_verified_effect_witness", "token.validate_entry(&state.head, self.now_unix_ms()?)?", "active_dispatches.fetch_add", "ActiveDispatchGuard"]
 product_callers = ["codex-rs/hepta-infer-worker-host/src/neuron_feature_dispatch.rs"]
 caller_markers = ["token: VerifiedUseToken", "intent\n        .require_current(owner)", "assignment.require_ndu", "record_neuron_feature_dispatch_with_abort", "run_bound_neuron_feature_metered"]
 

@@ -251,7 +251,7 @@ const REQUIRED_SCHEMA_OBJECTS: &[(&str, &str)] = &[
     ),
 ];
 const REQUIRED_SCHEMA_ORACLE_SHA256: &str =
-    "8e429d59bf2697dafdb2987f7df86623d5ed8dd50f3f0a1408c059698a970b7c";
+    "2b8f272f51d99825f6a2e87ec015215017851bb1c1199b54bbc6d44301ca64b1";
 
 #[derive(Debug, thiserror::Error)]
 pub enum CognitiveStoreError {
@@ -1826,3 +1826,7 @@ mod schema_tests;
 #[cfg(test)]
 #[path = "cognitive_retirement_migration_tests.rs"]
 mod retirement_migration_tests;
+
+#[cfg(test)]
+#[path = "cognitive_notes_fence_migration_tests.rs"]
+mod notes_fence_migration_tests;

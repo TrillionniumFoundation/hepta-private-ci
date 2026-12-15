@@ -26,8 +26,14 @@ use checkpoint::record_headroom;
 pub(super) const JOURNAL_PREFIX: &str = "native-v1|";
 pub(super) const CHECKPOINT_PREFIX: &str = "native-checkpoint-v2|";
 pub(super) const LEGACY_CHECKPOINT_PREFIX: &str = "native-checkpoint-v1|";
+const MAX_NATIVE_OUTPUT_BYTES: usize = 1024 * 1024;
+const MAX_NATIVE_REASON_BYTES: usize = 4096;
+// Compact JSON expands each accepted UTF-8 byte by at most six bytes. The
+// remaining output fields, both bounded reasons, keys and event framing fit
+// within 64 KiB; dispatch/start/cancel keep their separate metadata allowance.
+const MAX_NATIVE_OBSERVATION_LINE_BYTES: u64 = 6 * MAX_NATIVE_OUTPUT_BYTES as u64 + 64 * 1024;
 const USAGE_HEADROOM_BYTES: u64 = 4 * 1024;
-const TERMINAL_HEADROOM_BYTES: u64 = super::MAX_JOURNAL_LINE_BYTES as u64 + 128 * 1024;
+const TERMINAL_HEADROOM_BYTES: u64 = MAX_NATIVE_OBSERVATION_LINE_BYTES + 128 * 1024;
 
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
 #[serde(deny_unknown_fields)]
@@ -401,7 +407,22 @@ impl DurableInferenceControl {
         request_id: &str,
         dispatch: NativeDispatch,
     ) -> Result<NativeRunRecord, Error> {
-        self.ensure_native_dispatch_space()?;
+        // A fully funded existing reservation already owns this transition's
+        // metadata. Its append still checks every family's remaining liability.
+        // New admissions and unfunded historical records keep the original gate.
+        let owns_dispatch_reserve = self
+            .native
+            .records
+            .get(request_id)
+            .is_some_and(|record| record.state == NativeReservationState::Reserved)
+            && self
+                .journal_bytes
+                .checked_add(self.all_reserved_bytes()?)
+                .ok_or(Error::ArithmeticOverflow)?
+                <= super::MAX_JOURNAL_BYTES;
+        if !owns_dispatch_reserve {
+            self.ensure_native_dispatch_space()?;
+        }
         self.commit_native(
             request_id,
             Event::Dispatch {
@@ -871,7 +892,7 @@ impl NativeJournal {
                     || record.turn_id.is_some()
                     || record.observation.is_some()
                     || rejection.reason.is_empty()
-                    || rejection.reason.len() > 4096
+                    || rejection.reason.len() > MAX_NATIVE_REASON_BYTES
                 {
                     return Err(Error::InvalidTransition);
                 }
@@ -906,7 +927,7 @@ impl NativeJournal {
                 if record.state != NativeReservationState::Reserved
                     || record.turn_id.is_some()
                     || reason.is_empty()
-                    || reason.len() > 4096
+                    || reason.len() > MAX_NATIVE_REASON_BYTES
                 {
                     return Err(Error::InvalidTransition);
                 }
@@ -920,7 +941,7 @@ impl NativeJournal {
                     || record.dispatch_rejection.is_some()
                     || record.cancel_requested
                     || reason.is_empty()
-                    || reason.len() > 4096
+                    || reason.len() > MAX_NATIVE_REASON_BYTES
                 {
                     return Err(Error::InvalidTransition);
                 }
@@ -994,11 +1015,11 @@ fn apply_observation(
     {
         return Err(Error::AssignmentMismatch);
     }
-    if output.output.len() > 1024 * 1024
+    if output.output.len() > MAX_NATIVE_OUTPUT_BYTES
         || output
             .stop_reason
             .as_ref()
-            .is_some_and(|reason| reason.len() > 4096)
+            .is_some_and(|reason| reason.len() > MAX_NATIVE_REASON_BYTES)
     {
         return Err(Error::CapacityExceeded);
     }
@@ -1038,7 +1059,7 @@ fn apply_observation(
         return Err(Error::TerminalObservationMissing);
     }
     if let NativeOwnerAuthority::Lost { reason } = &output.owner_authority
-        && (reason.is_empty() || reason.len() > 4096)
+        && (reason.is_empty() || reason.len() > MAX_NATIVE_REASON_BYTES)
     {
         return Err(Error::InvalidIdentity("owner authority loss reason"));
     }
