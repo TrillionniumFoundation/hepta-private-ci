@@ -219,7 +219,6 @@ fn missing_matrix_orphan_consumes_the_restored_budget_before_persisting()
     Ok(())
 }
 
-
 #[cfg(unix)]
 #[test]
 fn empty_matrix_projection_requires_full_ack_before_skipping_repeat_requests()
@@ -282,7 +281,10 @@ fn empty_matrix_projection_requires_full_ack_before_skipping_repeat_requests()
             },
         );
         assert_eq!(std::fs::read(&path)?, visible);
-        assert_eq!(read_main_restart_budget(record.layout.run_root())?, main_before);
+        assert_eq!(
+            read_main_restart_budget(record.layout.run_root())?,
+            main_before
+        );
     }
 
     supervisor.start_matrix_companion(&fleet.first, &mut slot, now);
@@ -300,7 +302,10 @@ fn empty_matrix_projection_requires_full_ack_before_skipping_repeat_requests()
         );
     }
     assert_eq!(std::fs::read(&path)?, visible);
-    assert_eq!(read_main_restart_budget(record.layout.run_root())?, main_before);
+    assert_eq!(
+        read_main_restart_budget(record.layout.run_root())?,
+        main_before
+    );
     assert!(!slot.matrix.configured);
     assert_eq!(control.matrix_spawn_count(&fleet.first), 0);
     Ok(())
@@ -385,8 +390,7 @@ fn empty_matrix_projection_ack_is_scoped_to_release_and_configuration()
 
 #[cfg(unix)]
 #[test]
-fn recovered_empty_matrix_projection_requires_a_new_owner_ack()
--> Result<(), SupervisorError> {
+fn recovered_empty_matrix_projection_requires_a_new_owner_ack() -> Result<(), SupervisorError> {
     let fleet = TestFleet::new()?;
     let control = FakeControl::default();
     let now = Instant::now();
@@ -437,7 +441,10 @@ fn recovered_empty_matrix_projection_requires_a_new_owner_ack()
         },
     );
     assert_eq!(std::fs::read(&path)?, before);
-    assert_eq!(read_main_restart_budget(record.layout.run_root())?, main_before);
+    assert_eq!(
+        read_main_restart_budget(record.layout.run_root())?,
+        main_before
+    );
     assert_eq!(control.spawn_count(&fleet.first), 1);
     assert_eq!(control.matrix_spawn_count(&fleet.first), 0);
     Ok(())

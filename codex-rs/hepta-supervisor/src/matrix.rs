@@ -60,18 +60,18 @@ impl<D: ProcessDriver> Supervisor<D> {
         };
         let Some(command) = release.matrixd_command().cloned() else {
             #[cfg(unix)]
-            let already_acknowledged =
-                slot.matrix.empty_restart_budget_ack.as_ref() == Some(release.release_id())
-                    && slot.matrix.runtime.is_none()
-                    && !slot.matrix.configured
-                    && !slot.matrix.degraded
-                    && slot.matrix.restart_attempt == 0
-                    && slot.matrix.restart_window_started_at.is_none()
-                    && slot.matrix.restart_window_started_unix_millis.is_none()
-                    && slot.matrix.retry_at.is_none()
-                    && !slot.matrix.restart_after_exit
-                    && !slot.matrix.restart_exhausted
-                    && slot.matrix.last_error.is_none();
+            let already_acknowledged = slot.matrix.empty_restart_budget_ack.as_ref()
+                == Some(release.release_id())
+                && slot.matrix.runtime.is_none()
+                && !slot.matrix.configured
+                && !slot.matrix.degraded
+                && slot.matrix.restart_attempt == 0
+                && slot.matrix.restart_window_started_at.is_none()
+                && slot.matrix.restart_window_started_unix_millis.is_none()
+                && slot.matrix.retry_at.is_none()
+                && !slot.matrix.restart_after_exit
+                && !slot.matrix.restart_exhausted
+                && slot.matrix.last_error.is_none();
             slot.matrix.configured = false;
             slot.matrix.degraded = false;
             slot.matrix.last_error = None;
