@@ -408,11 +408,10 @@ async fn clean_agent_recall_replay_training_load_and_source_withdrawal() {
     let temp = tempfile::tempdir().unwrap();
     let fleet_root = temp.path().join("fleet");
     #[cfg(windows)]
-    let _fleet_directory = codex_utils_path::open_private_state_directory(&fleet_root)
-        .expect("private fixture fleet root");
+    let _fleet_directory = codex_utils_path::open_private_state_directory(&fleet_root).unwrap();
     #[cfg(not(windows))]
-    std::fs::create_dir(&fleet_root).expect("fixture fleet root");
-    let fleet = HeptaFleetRoot::parse(fleet_root.canonicalize().expect("canonical fleet root"))
+    std::fs::create_dir(&fleet_root).unwrap();
+    let fleet = HeptaFleetRoot::parse(fleet_root.canonicalize().unwrap())
         .unwrap()
         .layout();
     let owner_id = AgentId::parse("00000000-0000-4000-8000-000000000011").unwrap();

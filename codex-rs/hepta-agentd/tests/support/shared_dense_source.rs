@@ -71,11 +71,10 @@ impl SourceFixture {
         let temp = tempfile::tempdir().unwrap();
         let fleet_root = temp.path().join("fleet");
         #[cfg(windows)]
-        let _fleet_directory = codex_utils_path::open_private_state_directory(&fleet_root)
-            .expect("private fleet root");
+        let _fleet_directory = codex_utils_path::open_private_state_directory(&fleet_root).unwrap();
         #[cfg(not(windows))]
-        std::fs::create_dir(&fleet_root).expect("fleet root");
-        let fleet = HeptaFleetRoot::parse(fleet_root.canonicalize().expect("canonical fleet root"))
+        std::fs::create_dir(&fleet_root).unwrap();
+        let fleet = HeptaFleetRoot::parse(fleet_root.canonicalize().unwrap())
             .unwrap()
             .layout();
         let owner = AgentId::parse("00000000-0000-4000-8000-000000000031").unwrap();
