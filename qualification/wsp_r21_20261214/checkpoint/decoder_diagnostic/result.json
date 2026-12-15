@@ -1,0 +1,156 @@
+{
+  "schema": "hepta.wsp.r21.decoder-diagnostic.v1",
+  "source_sha256": "fe5eb802b2c3d15ec0582b3ef4f12dd54aa32b021e0b09b1cd4691991df34cb8",
+  "source": "../r18_reproduction/reproduction_result.json",
+  "scope": "Exploratory analysis of already-open historical confusion matrices; not a new independent holdout or weight edit",
+  "selection": "B labeled counts only; lexicographic tie-break for permutations, smallest-label tie-break for column maps",
+  "mapping_direction": "predicted class index to interpreted label index",
+  "permutations_enumerated": 5040,
+  "B_optimal_permutation_ties": 6,
+  "mappings": {
+    "identity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "fixed_B_majority": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "B_best_bijection": [
+      3,
+      0,
+      1,
+      6,
+      2,
+      4,
+      5
+    ],
+    "B_best_argmax_lookup": [
+      3,
+      0,
+      2,
+      1,
+      2,
+      3,
+      2
+    ]
+  },
+  "scores": {
+    "B": {
+      "n_valid_labels": 200,
+      "counts": {
+        "identity": {
+          "hits": 8,
+          "accuracy": 0.04
+        },
+        "fixed_B_majority": {
+          "hits": 79,
+          "accuracy": 0.395
+        },
+        "B_best_bijection": {
+          "hits": 61,
+          "accuracy": 0.305
+        },
+        "B_best_argmax_lookup": {
+          "hits": 83,
+          "accuracy": 0.415
+        }
+      },
+      "retrospective_argmax_only_oracle_upper_bound": {
+        "hits": 83,
+        "scope": "Uses this split's labels to bound fixed deterministic mappings of the original winner, or expected hits of randomized winner-only mappings; not each random realization, or a selected/deployable candidate"
+      }
+    },
+    "C": {
+      "n_valid_labels": 208,
+      "counts": {
+        "identity": {
+          "hits": 5,
+          "accuracy": 0.02403846153846154
+        },
+        "fixed_B_majority": {
+          "hits": 88,
+          "accuracy": 0.4230769230769231
+        },
+        "B_best_bijection": {
+          "hits": 74,
+          "accuracy": 0.3557692307692308
+        },
+        "B_best_argmax_lookup": {
+          "hits": 77,
+          "accuracy": 0.3701923076923077
+        }
+      },
+      "retrospective_argmax_only_oracle_upper_bound": {
+        "hits": 88,
+        "scope": "Uses this split's labels to bound fixed deterministic mappings of the original winner, or expected hits of randomized winner-only mappings; not each random realization, or a selected/deployable candidate"
+      }
+    },
+    "F": {
+      "n_valid_labels": 426,
+      "counts": {
+        "identity": {
+          "hits": 17,
+          "accuracy": 0.03990610328638498
+        },
+        "fixed_B_majority": {
+          "hits": 228,
+          "accuracy": 0.5352112676056338
+        },
+        "B_best_bijection": {
+          "hits": 189,
+          "accuracy": 0.44366197183098594
+        },
+        "B_best_argmax_lookup": {
+          "hits": 205,
+          "accuracy": 0.4812206572769953
+        }
+      },
+      "retrospective_argmax_only_oracle_upper_bound": {
+        "hits": 228,
+        "scope": "Uses this split's labels to bound fixed deterministic mappings of the original winner, or expected hits of randomized winner-only mappings; not each random realization, or a selected/deployable candidate"
+      }
+    },
+    "F_later": {
+      "n_valid_labels": 424,
+      "counts": {
+        "identity": {
+          "hits": 17,
+          "accuracy": 0.04009433962264151
+        },
+        "fixed_B_majority": {
+          "hits": 228,
+          "accuracy": 0.5377358490566038
+        },
+        "B_best_bijection": {
+          "hits": 188,
+          "accuracy": 0.44339622641509435
+        },
+        "B_best_argmax_lookup": {
+          "hits": 204,
+          "accuracy": 0.4811320754716981
+        }
+      },
+      "retrospective_argmax_only_oracle_upper_bound": {
+        "hits": 228,
+        "scope": "Uses this split's labels to bound fixed deterministic mappings of the original winner, or expected hits of randomized winner-only mappings; not each random realization, or a selected/deployable candidate"
+      }
+    }
+  },
+  "new_forward_passes": 0,
+  "gradient_training_or_iterative_optimizer_used": false,
+  "B_label_fitting_performed": true,
+  "checkpoint_read_or_modified": false,
+  "existing_frozen_protocol_changed": false,
+  "production_eligible": false
+}
