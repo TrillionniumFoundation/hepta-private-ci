@@ -1,0 +1,69 @@
+name: Hepta Windows scope-lane WAL recovery
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hepta-windows-scope-wal-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows-crash-tail:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: codex-rs
+        shell: bash
+    env:
+      CARGO_INCREMENTAL: "0"
+      CARGO_BUILD_JOBS: "2"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+    steps:
+      - name: Checkout exact candidate
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup-ci
+
+      - name: Install pinned Rust toolchain
+        uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489 # 1.96.0
+        with:
+          components: rustfmt
+          targets: x86_64-pc-windows-msvc
+
+      - name: Install pinned nextest
+        uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532 # v2.62.49
+        with:
+          tool: nextest@0.9.103
+
+      - name: Verify immutable checkout and Cargo graph
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          cargo metadata --locked --no-deps --format-version 1 > /dev/null
+
+      - name: Run native Windows scope-lane WAL recovery
+        run: >-
+          just test --locked --target x86_64-pc-windows-msvc
+          --lib -p codex-hepta-control-plane scope_lane_wal
+          --test-threads 1 --retries 0 --no-tests fail
+
+      - name: Check control-plane source formatting
+        run: cargo fmt --package codex-hepta-control-plane -- --check
+
+      - name: Confirm checkout unchanged
+        if: always() && !cancelled()
+        run: |
+          set -euo pipefail
+          git diff --exit-code HEAD --
+          git diff --cached --exit-code HEAD --

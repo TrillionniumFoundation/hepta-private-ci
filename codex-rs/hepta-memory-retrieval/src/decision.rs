@@ -184,8 +184,14 @@ pub fn observe_retrieval_assignment(
         return Err(AssignmentErrorV1::RecallUnionMismatch);
     }
 
+    let score_admitted =
+        crate::generation_bound::score_admitted_entries(&union.union.entries, policy);
+    let admitted = crate::generation_bound::risk_admitted_entries(&score_admitted, policy);
+    let admitted_channels = crate::generation_bound::admitted_distinct_channel_count(&admitted);
+
     if recall.packet.generation_vector_digest != union.union.generation_vector_digest
-        || recall.packet.distinct_channels != union.union.distinct_channels
+        || usize::try_from(recall.packet.distinct_channels).unwrap_or(usize::MAX)
+            != admitted_channels
         || recall.packet.selections.len() > usize::try_from(policy.maximum_results).unwrap_or(0)
         || (recall.packet.disposition == RecallDispositionV1::Recalled
             && recall.packet.selections.len()
@@ -224,16 +230,19 @@ pub fn observe_retrieval_assignment(
             || entry.maximum_ood != selection.maximum_ood
             || entry.channels != selection.channels
             || entry.support_digests != selection.support_digests
-            || entry.contradiction_group_digests != selection.contradiction_group_digests
+            || entry.contradiction_evidence != selection.contradiction_evidence
             || selection.weighted_score < policy.minimum_total_score
+            || selection.maximum_ood > policy.maximum_ood
         {
             return Err(AssignmentErrorV1::SelectedEvidenceMismatch);
         }
     }
 
     if let Some(engram) = &recall.packet.engram {
+        let admitted_union = crate::engram::build_admitted_union(&union.union, &admitted)
+            .map_err(|error| AssignmentErrorV1::InvalidRecall(error.to_string()))?;
         let (expected_support, expected_selection) =
-            crate::engram::select_engram_candidates(&union.union, policy, engram);
+            crate::engram::select_engram_candidates(&admitted_union, policy, engram);
         let disposition_allowed = [
             crate::engram::EngramContradictionPolicy::ForceAbstention,
             crate::engram::EngramContradictionPolicy::DeferToRetrieval,
@@ -249,7 +258,7 @@ pub fn observe_retrieval_assignment(
             ) == recall.packet.disposition
         });
         if usize::try_from(engram.resources.candidate_records).unwrap_or(usize::MAX)
-            != union.union.entries.len()
+            != admitted_union.entries.len()
             || engram.selected_support != expected_support
             || !disposition_allowed
             || (recall.packet.disposition == RecallDispositionV1::Recalled

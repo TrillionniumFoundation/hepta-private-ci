@@ -34,7 +34,7 @@ fn fixture() -> (
     PreparedPlanInputV1,
     NduPlanningInputV1,
 ) {
-    let generation = Generation::new(1).expect("valid generation");
+    let generation = Generation::new(/*value*/ 1).expect("valid generation");
     let snapshot = collect_snapshot(
         SnapshotRequestV1 {
             objective_digest: digest("objective"),

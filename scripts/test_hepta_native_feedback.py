@@ -279,6 +279,93 @@ raise SystemExit(int(os.environ.get("FAIL_" + phase.upper(), "0")))
         self.git("commit", "--quiet", "-m", "workflow fixture")
         return self.git("rev-parse", "HEAD")
 
+    def test_admitted_build_inputs_retain_real_native_package_coverage(self):
+        for path, native in (
+            (".cargo/config.toml", True),
+            ("codex-rs/.cargo/config.toml", True),
+            ("rust-toolchain", True),
+            ("rust-toolchain.toml", True),
+            ("codex-rs/rust-toolchain", True),
+            ("codex-rs/rust-toolchain.toml", True),
+            ("scripts/hepta_workspace.py", False),
+            ("scripts/test_hepta_native_feedback.py", False),
+        ):
+            with self.subTest(path=path):
+                base = self.git("rev-parse", "HEAD")
+                target = self.repo / path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text("# changed build or feedback input\n")
+                head = self.commit()
+                result = subprocess.run(
+                    [
+                        sys.executable,
+                        str(ROOT / "scripts/hepta_ci_scope.py"),
+                        "--base",
+                        base,
+                        "--head",
+                        head,
+                    ],
+                    cwd=self.repo,
+                    env=self.env,
+                    text=True,
+                    capture_output=True,
+                    timeout=20,
+                )
+                self.assertEqual(result.returncode, 0, result.stderr)
+                selected = json.loads(result.stdout)
+                self.assertEqual(selected["paths"], [path])
+                self.assertEqual(selected["base"], base)
+                self.assertEqual(selected["source_head"], head)
+                scope = selected["scope"]
+                keys = (
+                    "inference",
+                    "effects",
+                    "lifecycle",
+                    "learning",
+                    "objective",
+                    "native",
+                    "full_repo",
+                )
+                self.assertEqual(
+                    {key: scope[key] for key in keys},
+                    {key: native for key in keys},
+                )
+                if not native:
+                    # Script-only feedback keeps the existing Python/derived
+                    # boundary instead of preparing unrelated Rust dependencies.
+                    self.assertTrue(scope["derived"])
+                    continue
+                output = self.root / "build-input-impact.json"
+                previous_calls = len(self.calls())
+                result = subprocess.run(
+                    [
+                        sys.executable,
+                        str(ROOT / "scripts/hepta_ci_dependencies.py"),
+                        "--base",
+                        base,
+                        "--tested",
+                        head,
+                        "--output",
+                        str(output),
+                        "--run",
+                    ],
+                    cwd=self.repo,
+                    env=self.env,
+                    text=True,
+                    capture_output=True,
+                    timeout=20,
+                )
+                self.assertEqual(result.returncode, 0, result.stderr)
+                impact = json.loads(output.read_text())
+                self.assertTrue(impact["full_workspace"])
+                self.assertEqual(
+                    impact["packages"], ["owner-a", "owner-b", "unrelated"]
+                )
+                self.assertEqual(
+                    self.calls()[previous_calls:],
+                    [["just", "test", "--locked", "--workspace"]],
+                )
+
     def invoke(self, name, **extra):
         cwd = (
             self.repo / "codex-rs"

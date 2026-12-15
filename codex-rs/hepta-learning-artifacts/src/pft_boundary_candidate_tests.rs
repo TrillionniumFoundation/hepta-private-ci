@@ -24,7 +24,7 @@ fn digest(text: &str) -> Digest32 {
 }
 
 fn generation() -> Generation {
-    Generation::new(1).fixture("generation")
+    Generation::new(/*value*/ 1).fixture("generation")
 }
 
 fn handoff(outcome: &PftBoundaryOutcomeV1) -> Vec<u8> {

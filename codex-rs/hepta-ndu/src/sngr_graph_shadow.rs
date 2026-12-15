@@ -299,7 +299,7 @@ pub fn evaluate_sngr_graph_shadow(
     validate_shape(graph)?;
     let mut states = BTreeMap::new();
     for id in graph.nodes.keys() {
-        validate_depth(graph, id, &mut states, 0)?;
+        validate_depth(graph, id, &mut states, /*depth*/ 0)?;
     }
     let mut values = BTreeMap::new();
     let mut choices = BTreeMap::new();
@@ -307,7 +307,7 @@ pub fn evaluate_sngr_graph_shadow(
     let root_utility = score(
         graph,
         &graph.root,
-        0,
+        /*depth*/ 0,
         &mut values,
         &mut choices,
         &mut cache_hits,
