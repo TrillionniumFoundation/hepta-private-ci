@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           persist-credentials: false
-          sparse-checkout: research/hcsn_hx_wire_20261214/rust_debt
+          sparse-checkout: research/hcsn_hx_wire_20261214
       - name: Compile, run Rust tests and compare synthetic Rust and C++ outputs
         working-directory: research/hcsn_hx_wire_20261214/rust_debt
         run: |
@@ -26,3 +26,18 @@ jobs:
           rustc --edition=2021 -O -Dwarnings arc.rs -o "$RUNNER_TEMP/rust-arc"
           g++ -std=c++17 -O3 -Wall -Wextra -Werror -ffp-contract=off arc.cpp -o "$RUNNER_TEMP/cpp-arc"
           python3 -B parity.py "$RUNNER_TEMP/cpp-arc" "$RUNNER_TEMP/rust-arc"
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+          path: source_data
+          ref: b7b873caf3220b72061592590905df87ff617786
+          sparse-checkout: research/hcsn_boundary_flow_20261214/data/audiomnist_6x16_v1
+      - name: Match real two-stream Rust fit, exact protected edit and restoration
+        working-directory: research/hcsn_hx_wire_20261214
+        run: |
+          set -eu
+          python3 -m venv "$RUNNER_TEMP/check"
+          py="$RUNNER_TEMP/check/bin/python3"
+          "$py" -m pip install --only-binary=:all: -r requirements.txt
+          "$py" -B rust_debt/compare.py --backend rust --audio "$GITHUB_WORKSPACE/source_data/research/hcsn_boundary_flow_20261214/data/audiomnist_6x16_v1" > "$RUNNER_TEMP/metrics.json"
+          "$py" -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["fit"]["steps"]==300 and r["edit"]["accepted"]; print("HCSN_AGGREGATE",json.dumps(r,separators=(",",":")))' "$RUNNER_TEMP/metrics.json"
