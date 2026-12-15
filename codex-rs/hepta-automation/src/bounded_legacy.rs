@@ -140,7 +140,7 @@ async fn import_locked(
 ) -> Result<(), AutomationError> {
     // Recheck after reserving the writer. A legacy writer may have advanced
     // between the read-only preflight and this transaction.
-    reject_raw_recovery(&mut **tx).await?;
+    reject_raw_recovery(tx).await?;
     let Some(cut) = classify(tx, owner, migrator).await? else {
         return Ok(());
     };

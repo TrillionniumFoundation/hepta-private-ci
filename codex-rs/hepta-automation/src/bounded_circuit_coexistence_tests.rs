@@ -323,7 +323,7 @@ async fn forward_bounded_migration_preserves_all_twenty_two_current_checksums_an
         definition
             .compatibility_source_digest
             .as_ref()
-            .map(|digest| digest.as_str()),
+            .map(codex_hepta_contracts::Sha256Digest::as_str),
     )
     .bind(10_i64)
     .execute(&pool)

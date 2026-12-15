@@ -65,7 +65,7 @@ pub(crate) async fn verify_legacy(
     migrator: &Migrator,
     cut: i64,
 ) -> Result<(), AutomationError> {
-    let actual = schema(&mut **tx, ImportEvidence::Include).await?;
+    let actual = schema(tx, ImportEvidence::Include).await?;
     let mut reference = reference_connection().await?;
     for migration in migrator.iter().filter(|migration| migration.version <= 19) {
         reference
@@ -88,7 +88,7 @@ pub(crate) async fn verify_canonical(
     tx: &mut Transaction<'_, Sqlite>,
     migrator: &Migrator,
 ) -> Result<(), AutomationError> {
-    let actual = schema(&mut **tx, ImportEvidence::Exclude).await?;
+    let actual = schema(tx, ImportEvidence::Exclude).await?;
     let mut reference = reference_connection().await?;
     for migration in migrator.iter() {
         reference
