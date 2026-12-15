@@ -389,13 +389,16 @@ fn open_terminal_record(
     path: &Path,
     limit: usize,
 ) -> Result<(File, Vec<u8>), ArtifactOwnerHostError> {
-    match open_small_record(path, limit) {
-        #[cfg(unix)]
-        Err(ArtifactOwnerHostError::PathBoundary) => {}
-        outcome => return outcome,
+    #[cfg(not(unix))]
+    {
+        open_small_record(path, limit)
     }
     #[cfg(unix)]
     {
+        match open_small_record(path, limit) {
+            Err(ArtifactOwnerHostError::PathBoundary) => {}
+            outcome => return outcome,
+        }
         let located =
             fs::symlink_metadata(path).map_err(|_| ArtifactOwnerHostError::PathBoundary)?;
         verify_terminal_installation(&located, path)?;
