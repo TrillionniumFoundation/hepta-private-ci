@@ -88,6 +88,8 @@ assert source==(p/'merged.hia').read_bytes()
     assert json.loads(execute('select','audit.py'))==read('select/results.json')
     execute('drift','check.py')
     execute('referral','check.py')
+    execute('lazy','check.py')
+    for cmd in ('test.py','check.py'):execute('arguments',cmd)
     assert json.loads(execute('drift','value.py'))==read('drift/value.json')
     assert read('sequence/stop.json')['conditional_bounds'][0][1]==10961
     assert read('port/results.json')['totals']['provable_on_sample']==15607
@@ -188,6 +190,8 @@ def validate(args,temp):
             assert json.loads(execute(folder,cmd+'.py',*paths))==read(folder+'/'+name+'.json')
         jobs=[('sequence',cmd,name,[args.tau])for cmd,name in
               [('train','results'),('recurrent','recurrent'),('stop','stop')]]
+        jobs.extend(('arguments',cmd,name,[args.tau]) for cmd,name in
+                    [('guard','guard'),('experiment','results'),('literal','literal')])
         jobs.append(('port','port','results',[args.tau,args.hepta]))
         with ThreadPoolExecutor(max_workers=4) as pool:list(pool.map(rerun,jobs))
     if args.inventory:
