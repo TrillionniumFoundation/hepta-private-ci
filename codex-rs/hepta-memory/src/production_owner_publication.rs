@@ -17,20 +17,30 @@ impl ProductionDurableWriter {
     /// must independently observe the protected host's actual Current receipt.
     /// A lost/uncertain publication reply fences this writer in the existing
     /// bound coordinator. An unmanaged store cannot claim this acknowledgement.
+    /// The preflight uses the original read-only pool, so repeating a Current
+    /// readback does not acquire an ordinary writer checkout or request Dirty.
+    /// Publication is acknowledged before the barrier is released. The final
+    /// return check may reject a revoked caller without undoing that real ACK.
     pub async fn acknowledge_current(&self) -> Result<(), ProductionWriterError> {
-        self.verify_authority().await?;
         if !self.store.commit_gate.is_managed() {
+            self.verify_authority().await?;
             return Err(ProductionWriterError::Durability(
                 "Current acknowledgement requires the original bound protected owner".to_string(),
             ));
         }
+        self.verify_readonly_authority().await?;
         let mut transaction = self
             .store
             .begin_checkpoint_barrier()
             .await
             .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
         self.acknowledge_bound_owner_transaction(&mut transaction)
+            .await?;
+        transaction
+            .rollback()
             .await
+            .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
+        self.retirement_live_check()
     }
 
     /// Runs under the original lock-only BEGIN IMMEDIATE transaction, so publication
@@ -122,6 +132,18 @@ impl ProductionDurableWriter {
         if self.store.commit_gate.is_fenced() {
             return Err(ProductionWriterError::CheckpointFenced);
         }
+        self.verify_readonly_authority().await?;
+        if self.store.commit_gate.is_fenced() {
+            return Err(ProductionWriterError::CheckpointFenced);
+        }
+        Ok(())
+    }
+
+    /// Validate the retained live owner and complete current lease chains
+    /// through the original physical reader. This grants no mutation permission
+    /// and does not change either the managed or permanent fence.
+    async fn verify_readonly_authority(&self) -> Result<(), ProductionWriterError> {
+        self.retirement_live_check()?;
         // The existing authority helper checks out the coordinated writer pool,
         // which must invalidate Current. This observation checks the same
         // durability and the complete current lease chains through the bound
@@ -155,9 +177,6 @@ impl ProductionDurableWriter {
             .await
             .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
         self.retirement_live_check()?;
-        if self.store.commit_gate.is_fenced() {
-            return Err(ProductionWriterError::CheckpointFenced);
-        }
         Ok(())
     }
 
