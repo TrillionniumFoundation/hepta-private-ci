@@ -22,6 +22,10 @@ use crate::test_support::artifact_test_dir;
 mod retirement_tests;
 
 #[cfg(unix)]
+#[path = "owner_drain_control_tests.rs"]
+mod drain_control_tests;
+
+#[cfg(unix)]
 #[path = "owner_current_closure_tests.rs"]
 mod current_closure_tests;
 
