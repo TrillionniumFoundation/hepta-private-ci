@@ -19,11 +19,11 @@ use super::invalid;
 use super::secure_read;
 use super::sidecar_parent;
 use super::write_new_file;
+use crate::AcceptanceError;
 use crate::ceremony::random_hex;
 use windows_sys::Win32::Storage::FileSystem::MOVEFILE_REPLACE_EXISTING;
 use windows_sys::Win32::Storage::FileSystem::MOVEFILE_WRITE_THROUGH;
 use windows_sys::Win32::Storage::FileSystem::MoveFileExW;
-use crate::AcceptanceError;
 
 const FILE_ATTRIBUTE_DIRECTORY: u64 = 0x0010;
 const FILE_ATTRIBUTE_REPARSE_POINT: u64 = 0x0400;

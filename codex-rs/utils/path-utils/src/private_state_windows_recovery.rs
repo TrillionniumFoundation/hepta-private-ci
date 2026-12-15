@@ -5,8 +5,8 @@
 
 use super::HandleKind;
 use super::child_path;
-use super::open_existing_private_state_directory;
 use super::final_path;
+use super::open_existing_private_state_directory;
 use super::unsafe_state;
 use super::validate_handle;
 use std::ffi::c_void;

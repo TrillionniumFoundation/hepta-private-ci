@@ -288,17 +288,19 @@ fn receipt_binding_cannot_replace_the_private_signing_anchor() {
     let statement = b"externally pinned signing authority";
     let signature = fixture.sign(statement, SSHSIG_NAMESPACE, "original");
     let other_signature = other.sign(statement, SSHSIG_NAMESPACE, "other");
-    anchor.verify(statement, &signature).expect("original positive control");
-    other_anchor.verify(statement, &other_signature).expect("independent signer positive control");
+    anchor
+        .verify(statement, &signature)
+        .expect("original positive control");
+    other_anchor
+        .verify(statement, &other_signature)
+        .expect("independent signer positive control");
     anchor.binding.key_fingerprint = other_anchor.binding.key_fingerprint;
     let error = match anchor.verify(statement, &other_signature) {
         Ok(_) => panic!("mutable receipt metadata cannot replace private trust"),
         Err(error) => error,
     };
-    assert!(
-        matches!(error, crate::AcceptanceError::Invalid(message)
-            if message == "signature binding differs from the private trust anchor")
-    );
+    assert!(matches!(error, crate::AcceptanceError::Invalid(message)
+            if message == "signature binding differs from the private trust anchor"));
 }
 
 #[test]

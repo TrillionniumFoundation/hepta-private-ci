@@ -3,8 +3,8 @@ use super::open_without_following;
 use super::verify_unchanged;
 use crate::durable::secure_hash;
 use crate::durable::secure_read;
-use crate::durable::write_private_new;
 use crate::durable::write_private_atomic_replace;
+use crate::durable::write_private_new;
 use crate::test_support::private_tempdir;
 use pretty_assertions::assert_eq;
 
