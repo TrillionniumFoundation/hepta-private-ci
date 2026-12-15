@@ -144,9 +144,13 @@ async fn index_reads_accept_config_before_native_home_canonicalization() -> anyh
     let rollout = home.path().join("existing-rollout.jsonl");
     tokio::fs::write(&rollout, b"{}\n").await?;
     let thread_id = ThreadId::new();
-    let mut metadata =
-        ThreadMetadataBuilder::new(thread_id, rollout, codex_utils_time::Timestamp::now(), SessionSource::Cli)
-            .build("test-provider");
+    let mut metadata = ThreadMetadataBuilder::new(
+        thread_id,
+        rollout,
+        codex_utils_time::Timestamp::now(),
+        SessionSource::Cli,
+    )
+    .build("test-provider");
     metadata.first_user_message = Some("indexed user message".to_string());
     metadata.preview = metadata.first_user_message.clone();
     runtime.upsert_thread(&metadata).await?;
@@ -173,9 +177,13 @@ async fn index_reads_accept_same_home_alias_but_reject_retargeted_or_missing_ali
     let rollout = root.path().join("existing-rollout.jsonl");
     tokio::fs::write(&rollout, b"{}\n").await?;
     let thread_id = ThreadId::new();
-    let mut metadata =
-        ThreadMetadataBuilder::new(thread_id, rollout, codex_utils_time::Timestamp::now(), SessionSource::Cli)
-            .build("test-provider");
+    let mut metadata = ThreadMetadataBuilder::new(
+        thread_id,
+        rollout,
+        codex_utils_time::Timestamp::now(),
+        SessionSource::Cli,
+    )
+    .build("test-provider");
     metadata.first_user_message = Some("indexed user message".to_string());
     metadata.preview = metadata.first_user_message.clone();
     runtime.upsert_thread(&metadata).await?;
