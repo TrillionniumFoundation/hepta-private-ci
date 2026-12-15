@@ -1,0 +1,2996 @@
+{
+  "other_filenames": [
+    "AUDIT/2026-10-20-agent-continuation/p1_p4_audit/sources/2695/codex-rs/hepta-neuron/src/shared_encoder.rs",
+    "codex-rs/hepta-agentd/src/cognitive_three_generation_controls.rs",
+    "codex-rs/hepta-agentd/src/neuron_generation_control.rs",
+    "codex-rs/hepta-agentd/src/neuron_generation_control_codec.rs",
+    "codex-rs/hepta-infer-core/src/generation_control.rs",
+    "codex-rs/hepta-ndu/src/bin/ndu-feedback-generation.rs",
+    "codex-rs/hepta-ndu/src/bin/ndu-generation-rollout.rs",
+    "codex-rs/hepta-ndu/src/bin/ndu-modality-portfolio.rs",
+    "codex-rs/hepta-ndu/src/feedback_generation.rs",
+    "codex-rs/hepta-ndu/src/feedback_generation_protocol.rs",
+    "codex-rs/hepta-ndu/src/generation_rollout.rs",
+    "codex-rs/hepta-ndu/src/modality_portfolio.rs",
+    "codex-rs/hepta-ndu/src/modality_portfolio_protocol.rs",
+    "codex-rs/hepta-ndu/src/output_portfolio.rs",
+    "codex-rs/hepta-ndu/src/output_portfolio_digest.rs",
+    "codex-rs/hepta-ndu/src/output_portfolio_types.rs",
+    "codex-rs/hepta-neuron/src/cell_generation_control.rs",
+    "codex-rs/hepta-neuron/src/cell_generation_control_codec.rs",
+    "codex-rs/hepta-neuron/src/cell_generation_control_file_observation.rs",
+    "codex-rs/hepta-neuron/src/cell_generation_control_snapshot.rs",
+    "codex-rs/hepta-neuron/src/multimodal_stem.rs",
+    "codex-rs/hepta-neuron/src/shared_encoder.rs",
+    "experiments/shared_stem_cell/multimodal_alignment.py",
+    "experiments/shared_stem_cell/multimodal_alignment_contract.py",
+    "experiments/shared_stem_cell/multimodal_alignment_evaluator.py",
+    "experiments/shared_stem_cell/multimodal_bridge.py",
+    "experiments/shared_stem_cell/multimodal_candidate_gate.py",
+    "experiments/shared_stem_cell/multimodal_exact_tied_alias_v11.py",
+    "experiments/shared_stem_cell/multimodal_head.py",
+    "experiments/shared_stem_cell/multimodal_material_admission.py",
+    "experiments/shared_stem_cell/multimodal_meta_integrity_v14.py",
+    "experiments/shared_stem_cell/multimodal_native_pool_v7.py",
+    "experiments/shared_stem_cell/multimodal_pinned_candidate.py",
+    "experiments/shared_stem_cell/multimodal_public_identity_v12.py",
+    "experiments/shared_stem_cell/multimodal_real_encoder.py",
+    "experiments/shared_stem_cell/multimodal_real_encoder_evaluator.py",
+    "experiments/shared_stem_cell/multimodal_saved_tie_recovery_v18.py",
+    "qa/stem-bakeoff/audit_multimodal_v1.py",
+    "qa/stem-bakeoff/multimodal_bridge.py",
+    "qa/stem-bakeoff/multimodal_cohorts.py",
+    "qa/stem-bakeoff/multimodal_evidence.py",
+    "qa/stem-bakeoff/multimodal_features.py",
+    "qa/stem-bakeoff/multimodal_research.py",
+    "qualification/amcn-v1/amcn_multimodal.py",
+    "qualification/hcsn_implicit_control_20261208/repo_audit/main_src/codex-rs/hepta-neuron/src/multimodal_stem.rs",
+    "qualification/hcsn_implicit_control_20261208/repo_audit/main_src/codex-rs/hepta-neuron/src/shared_encoder.rs",
+    "qualification/hcsn_training/joint_outputs.py",
+    "qualification/hdcf-research/multimodal_token_bridge_v8.py",
+    "qualification/joint-generation/historical-session-reference-v1/content-shared-lease-publication-assessment-v1/runtime/multimodal_contract.py",
+    "qualification/joint-generation/joint-policy-live-context-source-release-v1/runtime/multimodal_contract.py",
+    "qualification/joint-generation/joint-policy-replay-receipt-source-release-v1/runtime/multimodal_contract.py",
+    "qualification/joint-generation/joint-product-six-capsule-candidate-v1/files/joint-policy-active-channel-fault-candidate-v1/multimodal_contract.py",
+    "qualification/joint-generation/joint-product-six-capsule-candidate-v1/files/joint-policy-deferred-deadline-candidate-v1/multimodal_contract.py",
+    "qualification/joint-generation/joint-product-six-capsule-candidate-v1/files/joint-policy-delivery-candidate-v2/multimodal_contract.py",
+    "qualification/joint-generation/joint-product-six-capsule-candidate-v1/files/joint-policy-live-control-candidate-v1/multimodal_contract.py",
+    "qualification/joint-generation/joint-product-six-capsule-candidate-v1/files/joint-policy-output-budget-outcome-candidate-v2/multimodal_contract.py",
+    "qualification/joint-generation/joint-product-six-capsule-candidate-v1/files/joint-policy-reconnect-candidate-v1/multimodal_contract.py",
+    "qualification/joint-generation/multimodal_contract.py",
+    "qualification/joint-generation/rgb8-envelope-budget-isolation-v1/legacy_multimodal_contract.py",
+    "qualification/joint-generation/rgb8-envelope-budget-isolation-v1/multimodal_contract.py",
+    "qualification/neuron-stem/jina_v5_multimodal.py",
+    "qualification/stem-cell-v1/multimodal_stem_v1.py",
+    "qualification/stem-cell-v1/shared_encoder_batch.py",
+    "scripts/hepta-shared-encoder-e0.py",
+    "scripts/hepta-shared-encoder-e1-eval.py"
+  ],
+  "portfolio_groups": {
+    "abc_followup": {
+      "blobs_absent_main": 91,
+      "example": [
+        "audit/4126-scoped-native-enospc-budget-20261027-v1",
+        "dc20fd8b981ac57b287951f6e7ef4270afc735a6"
+      ],
+      "heads": 478,
+      "paths": 91,
+      "paths_missing_main": 91,
+      "scanned_blobs": 0,
+      "unique_blobs": 91,
+      "variable_paths": 0
+    },
+    "abc_next": {
+      "blobs_absent_main": 62,
+      "example": [
+        "audit/4126-scoped-native-enospc-budget-20261027-v1",
+        "dc20fd8b981ac57b287951f6e7ef4270afc735a6"
+      ],
+      "heads": 478,
+      "paths": 62,
+      "paths_missing_main": 62,
+      "scanned_blobs": 0,
+      "unique_blobs": 62,
+      "variable_paths": 0
+    },
+    "abc_recovery": {
+      "blobs_absent_main": 68,
+      "example": [
+        "audit/4126-scoped-native-enospc-budget-20261027-v1",
+        "dc20fd8b981ac57b287951f6e7ef4270afc735a6"
+      ],
+      "heads": 478,
+      "paths": 68,
+      "paths_missing_main": 68,
+      "scanned_blobs": 0,
+      "unique_blobs": 68,
+      "variable_paths": 0
+    },
+    "advance_20261026": {
+      "blobs_absent_main": 79,
+      "example": [
+        "audit/4126-scoped-native-enospc-budget-20261027-v1",
+        "dc20fd8b981ac57b287951f6e7ef4270afc735a6"
+      ],
+      "heads": 477,
+      "paths": 79,
+      "paths_missing_main": 79,
+      "scanned_blobs": 0,
+      "unique_blobs": 79,
+      "variable_paths": 0
+    },
+    "analysis": {
+      "blobs_absent_main": 1,
+      "example": [
+        "audit/agentd-bootstrap-wire-20261123",
+        "cf46c20ca012fb65e49715e0a398bb5d35fcaeb1"
+      ],
+      "heads": 305,
+      "paths": 1,
+      "paths_missing_main": 1,
+      "scanned_blobs": 0,
+      "unique_blobs": 1,
+      "variable_paths": 0
+    },
+    "closure_20261025": {
+      "blobs_absent_main": 69,
+      "example": [
+        "audit/4126-scoped-native-enospc-budget-20261027-v1",
+        "dc20fd8b981ac57b287951f6e7ef4270afc735a6"
+      ],
+      "heads": 477,
+      "paths": 69,
+      "paths_missing_main": 69,
+      "scanned_blobs": 0,
+      "unique_blobs": 69,
+      "variable_paths": 0
+    },
+    "closure_20261028": {
+      "blobs_absent_main": 83,
+      "example": [
+        "audit/4375-ndu-v2-plasticity-ledger-bazel-20261030-v1",
+        "4c8890eb8373c429f8fbd0875476bafe68ac7713"
+      ],
+      "heads": 670,
+      "paths": 73,
+      "paths_missing_main": 73,
+      "scanned_blobs": 0,
+      "unique_blobs": 83,
+      "variable_paths": 7
+    },
+    "closure_v2_20261027": {
+      "blobs_absent_main": 121,
+      "example": [
+        "audit/4126-scoped-native-enospc-budget-20261027-v1",
+        "dc20fd8b981ac57b287951f6e7ef4270afc735a6"
+      ],
+      "heads": 380,
+      "paths": 121,
+      "paths_missing_main": 121,
+      "scanned_blobs": 0,
+      "unique_blobs": 121,
+      "variable_paths": 0
+    },
+    "continuation_20261027": {
+      "blobs_absent_main": 53,
+      "example": [
+        "audit/4126-scoped-native-enospc-budget-20261027-v1",
+        "dc20fd8b981ac57b287951f6e7ef4270afc735a6"
+      ],
+      "heads": 409,
+      "paths": 53,
+      "paths_missing_main": 53,
+      "scanned_blobs": 0,
+      "unique_blobs": 53,
+      "variable_paths": 0
+    },
+    "control": {
+      "blobs_absent_main": 145,
+      "example": [
+        "research/ndu-controlled-generation-20261213",
+        "7926896ab2d42d2070abda1d01a15ce7090387d6"
+      ],
+      "heads": 1,
+      "paths": 151,
+      "paths_missing_main": 151,
+      "scanned_blobs": 145,
+      "unique_blobs": 145,
+      "variable_paths": 0
+    },
+    "field_bridge_20261027": {
+      "blobs_absent_main": 14,
+      "example": [
+        "audit/4336-cli-explicit-query-depth-root-20261030",
+        "3145022da804562f00b5d01aa8d3644f5a891501"
+      ],
+      "heads": 64,
+      "paths": 14,
+      "paths_missing_main": 14,
+      "scanned_blobs": 0,
+      "unique_blobs": 14,
+      "variable_paths": 0
+    },
+    "field_bridge_20261027_review": {
+      "blobs_absent_main": 2,
+      "example": [
+        "audit/4336-cli-explicit-query-depth-root-20261030",
+        "3145022da804562f00b5d01aa8d3644f5a891501"
+      ],
+      "heads": 64,
+      "paths": 2,
+      "paths_missing_main": 2,
+      "scanned_blobs": 0,
+      "unique_blobs": 2,
+      "variable_paths": 0
+    },
+    "field_bridge_v2_20261027": {
+      "blobs_absent_main": 29,
+      "example": [
+        "audit/4336-cli-explicit-query-depth-root-20261030",
+        "3145022da804562f00b5d01aa8d3644f5a891501"
+      ],
+      "heads": 64,
+      "paths": 29,
+      "paths_missing_main": 29,
+      "scanned_blobs": 0,
+      "unique_blobs": 29,
+      "variable_paths": 0
+    },
+    "field_bridge_v2_20261027_review": {
+      "blobs_absent_main": 30,
+      "example": [
+        "audit/4336-cli-explicit-query-depth-root-20261030",
+        "3145022da804562f00b5d01aa8d3644f5a891501"
+      ],
+      "heads": 64,
+      "paths": 30,
+      "paths_missing_main": 30,
+      "scanned_blobs": 0,
+      "unique_blobs": 30,
+      "variable_paths": 0
+    },
+    "field_bridge_v3_20261027": {
+      "blobs_absent_main": 21,
+      "example": [
+        "audit/4336-cli-explicit-query-depth-root-20261030",
+        "3145022da804562f00b5d01aa8d3644f5a891501"
+      ],
+      "heads": 64,
+      "paths": 21,
+      "paths_missing_main": 21,
+      "scanned_blobs": 0,
+      "unique_blobs": 21,
+      "variable_paths": 0
+    },
+    "field_bridge_v3_20261027_review": {
+      "blobs_absent_main": 39,
+      "example": [
+        "audit/4336-cli-explicit-query-depth-root-20261030",
+        "3145022da804562f00b5d01aa8d3644f5a891501"
+      ],
+      "heads": 64,
+      "paths": 39,
+      "paths_missing_main": 39,
+      "scanned_blobs": 0,
+      "unique_blobs": 39,
+      "variable_paths": 0
+    },
+    "field_bridge_v4_20261027": {
+      "blobs_absent_main": 6,
+      "example": [
+        "audit/4336-cli-explicit-query-depth-root-20261030",
+        "3145022da804562f00b5d01aa8d3644f5a891501"
+      ],
+      "heads": 64,
+      "paths": 6,
+      "paths_missing_main": 6,
+      "scanned_blobs": 0,
+      "unique_blobs": 6,
+      "variable_paths": 0
+    },
+    "field_bridge_v4_20261027_review": {
+      "blobs_absent_main": 23,
+      "example": [
+        "audit/4336-cli-explicit-query-depth-root-20261030",
+        "3145022da804562f00b5d01aa8d3644f5a891501"
+      ],
+      "heads": 64,
+      "paths": 23,
+      "paths_missing_main": 23,
+      "scanned_blobs": 0,
+      "unique_blobs": 23,
+      "variable_paths": 0
+    },
+    "field_bridge_v5_20261027": {
+      "blobs_absent_main": 11,
+      "example": [
+        "dot/parameter-field-postseal-normal-exit-20261103",
+        "910b19f8cb3a2ed54cf0f757c161f51e8325c651"
+      ],
+      "heads": 26,
+      "paths": 11,
+      "paths_missing_main": 11,
+      "scanned_blobs": 0,
+      "unique_blobs": 11,
+      "variable_paths": 0
+    },
+    "field_bridge_v5_20261027_review": {
+      "blobs_absent_main": 13,
+      "example": [
+        "dot/parameter-field-postseal-normal-exit-20261103",
+        "910b19f8cb3a2ed54cf0f757c161f51e8325c651"
+      ],
+      "heads": 26,
+      "paths": 13,
+      "paths_missing_main": 13,
+      "scanned_blobs": 0,
+      "unique_blobs": 13,
+      "variable_paths": 0
+    },
+    "field_bridge_v6_gru_adapter_preparation_20261028": {
+      "blobs_absent_main": 5,
+      "example": [
+        "dot/parameter-field-postseal-normal-exit-20261103",
+        "910b19f8cb3a2ed54cf0f757c161f51e8325c651"
+      ],
+      "heads": 21,
+      "paths": 5,
+      "paths_missing_main": 5,
+      "scanned_blobs": 0,
+      "unique_blobs": 5,
+      "variable_paths": 0
+    },
+    "field_bridge_v6_preparation_20261028": {
+      "blobs_absent_main": 5,
+      "example": [
+        "dot/parameter-field-postseal-normal-exit-20261103",
+        "910b19f8cb3a2ed54cf0f757c161f51e8325c651"
+      ],
+      "heads": 23,
+      "paths": 5,
+      "paths_missing_main": 5,
+      "scanned_blobs": 0,
+      "unique_blobs": 5,
+      "variable_paths": 0
+    },
+    "field_bridge_v6_torch_adapter_preparation_20261028": {
+      "blobs_absent_main": 3,
+      "example": [
+        "dot/parameter-field-postseal-normal-exit-20261103",
+        "910b19f8cb3a2ed54cf0f757c161f51e8325c651"
+      ],
+      "heads": 23,
+      "paths": 3,
+      "paths_missing_main": 3,
+      "scanned_blobs": 0,
+      "unique_blobs": 3,
+      "variable_paths": 0
+    },
+    "independent_audit_20261213": {
+      "blobs_absent_main": 12,
+      "example": [
+        "research/ndu-output-control-20261213",
+        "c1f0887245c73d51f92aa9dc87160964f3ca27ad"
+      ],
+      "heads": 1,
+      "paths": 12,
+      "paths_missing_main": 12,
+      "scanned_blobs": 12,
+      "unique_blobs": 12,
+      "variable_paths": 0
+    },
+    "joint_hepta_20261029": {
+      "blobs_absent_main": 368,
+      "example": [
+        "audit/4375-ndu-v2-plasticity-ledger-bazel-20261030-v1",
+        "4c8890eb8373c429f8fbd0875476bafe68ac7713"
+      ],
+      "heads": 2203,
+      "paths": 359,
+      "paths_missing_main": 359,
+      "scanned_blobs": 2,
+      "unique_blobs": 370,
+      "variable_paths": 18
+    },
+    "law_state_and_full_vector_rb_20261208": {
+      "blobs_absent_main": 3,
+      "example": [
+        "research/ndu-observable-control-20261209-f5db",
+        "1b589b66b4e342200ef595b4c49cd1fad2de4e63"
+      ],
+      "heads": 1,
+      "paths": 3,
+      "paths_missing_main": 3,
+      "scanned_blobs": 0,
+      "unique_blobs": 3,
+      "variable_paths": 0
+    },
+    "natural_io": {
+      "blobs_absent_main": 7,
+      "example": [
+        "audit/agentd-bootstrap-wire-20261123",
+        "cf46c20ca012fb65e49715e0a398bb5d35fcaeb1"
+      ],
+      "heads": 305,
+      "paths": 8,
+      "paths_missing_main": 8,
+      "scanned_blobs": 0,
+      "unique_blobs": 7,
+      "variable_paths": 0
+    },
+    "next_20261025": {
+      "blobs_absent_main": 131,
+      "example": [
+        "audit/4126-scoped-native-enospc-budget-20261027-v1",
+        "dc20fd8b981ac57b287951f6e7ef4270afc735a6"
+      ],
+      "heads": 477,
+      "paths": 131,
+      "paths_missing_main": 131,
+      "scanned_blobs": 0,
+      "unique_blobs": 131,
+      "variable_paths": 0
+    },
+    "repair_20261026": {
+      "blobs_absent_main": 47,
+      "example": [
+        "audit/4126-scoped-native-enospc-budget-20261027-v1",
+        "dc20fd8b981ac57b287951f6e7ef4270afc735a6"
+      ],
+      "heads": 475,
+      "paths": 47,
+      "paths_missing_main": 47,
+      "scanned_blobs": 0,
+      "unique_blobs": 47,
+      "variable_paths": 0
+    },
+    "unified_20261028": {
+      "blobs_absent_main": 30,
+      "example": [
+        "audit/4375-ndu-v2-plasticity-ledger-bazel-20261030-v1",
+        "4c8890eb8373c429f8fbd0875476bafe68ac7713"
+      ],
+      "heads": 671,
+      "paths": 30,
+      "paths_missing_main": 30,
+      "scanned_blobs": 0,
+      "unique_blobs": 30,
+      "variable_paths": 0
+    },
+    "v10": {
+      "blobs_absent_main": 114,
+      "example": [
+        "research/ndu-omni-joint-law-v9-20261213",
+        "e9baf6fcbb332b3cfdbb7db47e6e487de31d2637"
+      ],
+      "heads": 1,
+      "paths": 114,
+      "paths_missing_main": 114,
+      "scanned_blobs": 114,
+      "unique_blobs": 114,
+      "variable_paths": 0
+    },
+    "v11": {
+      "blobs_absent_main": 77,
+      "example": [
+        "research/ndu-omni-joint-law-v9-20261213",
+        "e9baf6fcbb332b3cfdbb7db47e6e487de31d2637"
+      ],
+      "heads": 1,
+      "paths": 77,
+      "paths_missing_main": 77,
+      "scanned_blobs": 77,
+      "unique_blobs": 77,
+      "variable_paths": 0
+    },
+    "v2": {
+      "blobs_absent_main": 7,
+      "example": [
+        "audit/agentd-bootstrap-wire-20261123",
+        "cf46c20ca012fb65e49715e0a398bb5d35fcaeb1"
+      ],
+      "heads": 305,
+      "paths": 7,
+      "paths_missing_main": 7,
+      "scanned_blobs": 0,
+      "unique_blobs": 7,
+      "variable_paths": 0
+    },
+    "v3": {
+      "blobs_absent_main": 18,
+      "example": [
+        "audit/agentd-bootstrap-wire-20261123",
+        "cf46c20ca012fb65e49715e0a398bb5d35fcaeb1"
+      ],
+      "heads": 305,
+      "paths": 18,
+      "paths_missing_main": 18,
+      "scanned_blobs": 0,
+      "unique_blobs": 18,
+      "variable_paths": 0
+    },
+    "v4": {
+      "blobs_absent_main": 28,
+      "example": [
+        "audit/agentd-bootstrap-wire-20261123",
+        "cf46c20ca012fb65e49715e0a398bb5d35fcaeb1"
+      ],
+      "heads": 305,
+      "paths": 25,
+      "paths_missing_main": 25,
+      "scanned_blobs": 0,
+      "unique_blobs": 28,
+      "variable_paths": 3
+    },
+    "v5": {
+      "blobs_absent_main": 15,
+      "example": [
+        "evidence/hcsn-split-exact-historical-source-20261126-1210",
+        "c440d2baff9c2befaef3ea96148b77f2ae3582b6"
+      ],
+      "heads": 31,
+      "paths": 14,
+      "paths_missing_main": 14,
+      "scanned_blobs": 0,
+      "unique_blobs": 15,
+      "variable_paths": 1
+    },
+    "v6": {
+      "blobs_absent_main": 71,
+      "example": [
+        "audit/4126-scoped-native-enospc-budget-20261027-v1",
+        "dc20fd8b981ac57b287951f6e7ef4270afc735a6"
+      ],
+      "heads": 999,
+      "paths": 71,
+      "paths_missing_main": 69,
+      "scanned_blobs": 2,
+      "unique_blobs": 73,
+      "variable_paths": 4
+    },
+    "v7": {
+      "blobs_absent_main": 71,
+      "example": [
+        "audit/4126-scoped-native-enospc-budget-20261027-v1",
+        "dc20fd8b981ac57b287951f6e7ef4270afc735a6"
+      ],
+      "heads": 480,
+      "paths": 71,
+      "paths_missing_main": 71,
+      "scanned_blobs": 48,
+      "unique_blobs": 71,
+      "variable_paths": 0
+    },
+    "v7_media": {
+      "blobs_absent_main": 9,
+      "example": [
+        "audit/4126-scoped-native-enospc-budget-20261027-v1",
+        "dc20fd8b981ac57b287951f6e7ef4270afc735a6"
+      ],
+      "heads": 478,
+      "paths": 9,
+      "paths_missing_main": 9,
+      "scanned_blobs": 0,
+      "unique_blobs": 9,
+      "variable_paths": 0
+    },
+    "v8": {
+      "blobs_absent_main": 119,
+      "example": [
+        "research/ndu-omni-feedback-v7-20261212",
+        "54d88766abcdf72399b77e1e2dcf93a24a2adacf"
+      ],
+      "heads": 2,
+      "paths": 119,
+      "paths_missing_main": 119,
+      "scanned_blobs": 119,
+      "unique_blobs": 119,
+      "variable_paths": 0
+    },
+    "v9": {
+      "blobs_absent_main": 57,
+      "example": [
+        "research/ndu-omni-joint-law-v9-20261213",
+        "e9baf6fcbb332b3cfdbb7db47e6e487de31d2637"
+      ],
+      "heads": 1,
+      "paths": 57,
+      "paths_missing_main": 57,
+      "scanned_blobs": 57,
+      "unique_blobs": 57,
+      "variable_paths": 0
+    }
+  },
+  "sample_sources": 7976,
+  "samples": [
+    "7f467abbd6d64bf4c939010d2f0863499f3fd09c",
+    "7926896ab2d42d2070abda1d01a15ce7090387d6",
+    "c1f0887245c73d51f92aa9dc87160964f3ca27ad",
+    "e9baf6fcbb332b3cfdbb7db47e6e487de31d2637"
+  ],
+  "snapshot": {
+    "heads": 5796,
+    "path_instances": 82858361,
+    "path_object_pairs": 244125,
+    "paths": 199981,
+    "ref_manifest_sha256": "b15ea796edf2a93e1829ffdbad110e1ecd37ed415f76730f63cba79c98fb9176",
+    "trees": 73679
+  },
+  "sources": {
+    "blobs_absent_main": 68889,
+    "example": [
+      "agents/20261020/ci-bazel-status-stage1",
+      "fad7f6b342e9a087bbc921862ba93f67b1873f51"
+    ],
+    "heads": 5793,
+    "paths": 47914,
+    "paths_missing_main": 40518,
+    "scanned_blobs": 7976,
+    "unique_blobs": 76252,
+    "variable_paths": 9613
+  },
+  "symbols": {
+    "FeedbackGenerationSessionV1": {
+      "blobs": 6,
+      "off_main": [
+        "codex-rs/hepta-ndu/src/lib.rs"
+      ]
+    },
+    "HCSNQ001": {
+      "blobs": 1,
+      "off_main": []
+    },
+    "HiaFlowBudgetGate": {
+      "blobs": 3,
+      "off_main": [
+        "experiments/multimodal_output_portfolio/control/real_backbone/muni_flow_cursor/hia_flow_budget.py",
+        "experiments/multimodal_output_portfolio/control/real_backbone/muni_flow_cursor/verify_hia_budget.py",
+        "experiments/multimodal_output_portfolio/control/real_backbone/muni_pretrained/verify_pretrained_cursor.py"
+      ]
+    },
+    "MultimodalStemProjectionV1": {
+      "blobs": 7,
+      "off_main": [
+        "codex-rs/hepta-neuron/src/lib.rs",
+        "experiments/multimodal_output_portfolio/v7/runtime/joint_cells.rs",
+        "experiments/multimodal_output_portfolio/v9/crema_stem.rs"
+      ]
+    },
+    "REFINE_video": {
+      "blobs": 2,
+      "off_main": []
+    },
+    "ResidualGenerator": {
+      "blobs": 15,
+      "off_main": [
+        "experiments/multimodal_output_portfolio/control/neural/critic_specialization/run_specialization.py",
+        "experiments/multimodal_output_portfolio/control/neural/decoder_affine/cpu/run_decoder_affine_cpu.py",
+        "experiments/multimodal_output_portfolio/control/neural/decoder_affine/run_decoder_affine.py",
+        "experiments/multimodal_output_portfolio/control/neural/factor_probe/run_factor_probe.py",
+        "experiments/multimodal_output_portfolio/control/neural/intervention/run_intervention.py",
+        "experiments/multimodal_output_portfolio/control/neural/lazy_decoder/run_lazy_decoder.py",
+        "experiments/multimodal_output_portfolio/control/neural/recursive/run_recursive_neural.py",
+        "experiments/multimodal_output_portfolio/control/neural/run_residual_refinement.py",
+        "experiments/multimodal_output_portfolio/control/neural/v2/run_control_v2.py",
+        "experiments/multimodal_output_portfolio/control/recursive_ndu/audit_finite_generator_update.py",
+        "experiments/multimodal_output_portfolio/control/recursive_ndu/audit_full_generator_vjp.py",
+        "experiments/multimodal_output_portfolio/control/recursive_ndu/audit_h2_head_vjp.py",
+        "experiments/multimodal_output_portfolio/control/recursive_ndu/public_full_generator_vjp_body.py",
+        "experiments/multimodal_output_portfolio/control/recursive_ndu/verify_full_generator_vjp.py",
+        "experiments/multimodal_output_portfolio/control/recursive_ndu/verify_h2_head_vjp.py"
+      ]
+    },
+    "SharedEncoderDriver": {
+      "blobs": 16,
+      "off_main": [
+        "codex-rs/hepta-neuron/src/lib.rs",
+        "codex-rs/hepta-neuron/src/shared_encoder.rs",
+        "codex-rs/hepta-neuron/src/shared_encoder_tests.rs",
+        "experiments/multimodal_output_portfolio/v11/policy/bind.rs",
+        "experiments/multimodal_output_portfolio/v7/audit/snapshot.py",
+        "experiments/multimodal_output_portfolio/v7/runtime/critic.rs",
+        "experiments/multimodal_output_portfolio/v7/runtime/joint_cells.rs",
+        "experiments/multimodal_output_portfolio/v9/audit.py",
+        "qualification/hcsn_implicit_control_20261208/repo_audit/main_src/codex-rs/hepta-neuron/src/shared_encoder.rs"
+      ]
+    },
+    "encode_for_cells": {
+      "blobs": 11,
+      "off_main": [
+        "codex-rs/hepta-neuron/src/shared_encoder.rs",
+        "codex-rs/hepta-neuron/src/shared_encoder_tests.rs",
+        "experiments/multimodal_output_portfolio/v11/policy/bind.rs",
+        "experiments/multimodal_output_portfolio/v7/runtime/critic.rs",
+        "experiments/multimodal_output_portfolio/v7/runtime/joint_cells.rs",
+        "qualification/hcsn_implicit_control_20261208/repo_audit/main_src/codex-rs/hepta-neuron/src/shared_encoder.rs"
+      ]
+    },
+    "evaluate_generation_rollout_v1": {
+      "blobs": 4,
+      "off_main": [
+        "experiments/multimodal_output_portfolio/v11/policy/bind.rs"
+      ]
+    },
+    "evaluate_recursive_utility": {
+      "blobs": 7,
+      "off_main": [
+        "codex-rs/hepta-ndu/src/lib.rs"
+      ]
+    },
+    "ndu-modality-portfolio": {
+      "blobs": 3,
+      "off_main": [
+        "experiments/multimodal_output_portfolio/v7/runtime/replay.py",
+        "experiments/multimodal_output_portfolio/v9/check_mp1_native.py"
+      ]
+    },
+    "run_control_v2": {
+      "blobs": 3,
+      "off_main": [
+        "experiments/multimodal_output_portfolio/control/neural/lazy_decoder/runtime/cloud_lazy_decoder_bundle.py",
+        "experiments/multimodal_output_portfolio/control/neural/v2/runtime/cloud_v2_bundle.py",
+        "experiments/multimodal_output_portfolio/control/neural/v2/runtime/cloud_v2_transport_replay.py"
+      ]
+    }
+  },
+  "topics": {
+    "hcsn": {
+      "blobs_absent_main": 5650,
+      "example": [
+        "audit/agentd-bootstrap-wire-20261123",
+        "cf46c20ca012fb65e49715e0a398bb5d35fcaeb1"
+      ],
+      "heads": 2508,
+      "paths": 6255,
+      "paths_missing_main": 6045,
+      "scanned_blobs": 264,
+      "unique_blobs": 5911,
+      "variable_paths": 241
+    },
+    "ndu_src": {
+      "blobs_absent_main": 432,
+      "example": [
+        "agents/20261020/ci-bazel-status-stage1",
+        "fad7f6b342e9a087bbc921862ba93f67b1873f51"
+      ],
+      "heads": 5793,
+      "paths": 118,
+      "paths_missing_main": 62,
+      "scanned_blobs": 61,
+      "unique_blobs": 488,
+      "variable_paths": 70
+    },
+    "neuron_src": {
+      "blobs_absent_main": 1595,
+      "example": [
+        "agents/20261020/ci-bazel-status-stage1",
+        "fad7f6b342e9a087bbc921862ba93f67b1873f51"
+      ],
+      "heads": 5793,
+      "paths": 593,
+      "paths_missing_main": 502,
+      "scanned_blobs": 102,
+      "unique_blobs": 1686,
+      "variable_paths": 272
+    },
+    "other_focus": {
+      "blobs_absent_main": 799,
+      "example": [
+        "agents/20261020/ci-bazel-status-stage1",
+        "fad7f6b342e9a087bbc921862ba93f67b1873f51"
+      ],
+      "heads": 3865,
+      "paths": 626,
+      "paths_missing_main": 611,
+      "scanned_blobs": 18,
+      "unique_blobs": 814,
+      "variable_paths": 76
+    },
+    "portfolio": {
+      "blobs_absent_main": 2167,
+      "example": [
+        "audit/4126-scoped-native-enospc-budget-20261027-v1",
+        "dc20fd8b981ac57b287951f6e7ef4270afc735a6"
+      ],
+      "heads": 2547,
+      "paths": 2152,
+      "paths_missing_main": 2150,
+      "scanned_blobs": 576,
+      "unique_blobs": 2171,
+      "variable_paths": 33
+    },
+    "portfolio_control": {
+      "blobs_absent_main": 354,
+      "example": [
+        "integration/reviewed-library-owners-20261211-0c69",
+        "4c0ed39d4d80c82540b323a8e7f6be5a1514b942"
+      ],
+      "heads": 7,
+      "paths": 457,
+      "paths_missing_main": 457,
+      "scanned_blobs": 0,
+      "unique_blobs": 354,
+      "variable_paths": 1
+    }
+  },
+  "tracked": {
+    "codex-rs/hepta-agentd/src/neuron_runtime.rs": {
+      "heads": 5793,
+      "main": "58b196367826f87b9a0c65f7d24fd229b8d47413",
+      "same": 444,
+      "variants": {
+        "017bce2fce603de97e4f7bc230953b84337417b3": {
+          "elsewhere_on_main": false,
+          "example": [
+            "ci/hepta-2098-cns-prod-deny-preflight-20261015",
+            "85daca8be744e9f5c2524dc7e8035d082a0555e0"
+          ],
+          "heads": 146,
+          "scanned": false
+        },
+        "13134d58629ec8e8657aa464c3fb77a7f984ea80": {
+          "elsewhere_on_main": false,
+          "example": [
+            "codex/neuron-runtime-durable-closure-v1",
+            "17e55bb34e63888b8f03a8f001d963d5a9b69fac"
+          ],
+          "heads": 15,
+          "scanned": false
+        },
+        "1701f7dc795b68e55a660bf83cbecd6b4cfabeb4": {
+          "elsewhere_on_main": false,
+          "example": [
+            "codex/hepta-physical-batch-route-fence-20261012",
+            "7422ab6aa827c6c6c9aecb5592b325724ccc9f72"
+          ],
+          "heads": 4,
+          "scanned": false
+        },
+        "17052daa91df126fd15d4082f52f868f1d191693": {
+          "elsewhere_on_main": false,
+          "example": [
+            "codex/matrix-rustsec-2026-probe-20261012",
+            "fde66bb6a61b0ddf217d42baa842193cbc76f3ab"
+          ],
+          "heads": 3,
+          "scanned": false
+        },
+        "1a4d6344135ebf108a066130c259ead659a0a5bd": {
+          "elsewhere_on_main": false,
+          "example": [
+            "fix/hepta-borrowed-ci-identity-20261017",
+            "8355d476c382083de203dbc30557c512291b2296"
+          ],
+          "heads": 27,
+          "scanned": false
+        },
+        "2b8c76bd052275214d00ed82a00ef112c184588b": {
+          "elsewhere_on_main": false,
+          "example": [
+            "codex/hepta-cell-split-p0-admission-recovery-20261013",
+            "9d8ee1ffcd280eb1640925d919e0745650691836"
+          ],
+          "heads": 1,
+          "scanned": false
+        },
+        "2f3921b9baf3e66f3ea5c6dc7581935faf848101": {
+          "elsewhere_on_main": false,
+          "example": [
+            "codex/cell-split-ledger-trust-pins-20261011",
+            "aa0d5f9e863c0bd24b642b4eb2bb48528ea6220f"
+          ],
+          "heads": 15,
+          "scanned": false
+        },
+        "3db296bf9c4b93c5ed80ef22ed48e52c88256873": {
+          "elsewhere_on_main": false,
+          "example": [
+            "codex/hepta-production-gates-20261012",
+            "c70f53ed632031a48e5d299b1e2534e6b29c1e65"
+          ],
+          "heads": 3,
+          "scanned": false
+        },
+        "3e880ef975af2b7210a7466b9fb4e12f62937d9c": {
+          "elsewhere_on_main": false,
+          "example": [
+            "agents/20261020/ci-bazel-status-stage1",
+            "fad7f6b342e9a087bbc921862ba93f67b1873f51"
+          ],
+          "heads": 4433,
+          "scanned": false
+        },
+        "470fba0d8889f10c5487fd469d5a016fbfc6465d": {
+          "elsewhere_on_main": false,
+          "example": [
+            "codex/neuron-currentness-wip-20261012",
+            "21b03806b97b955e0d8498c1cb7829e111be1e3d"
+          ],
+          "heads": 1,
+          "scanned": false
+        },
+        "48eb03ea532f12b3b88d445bd427c6d160c28d9c": {
+          "elsewhere_on_main": false,
+          "example": [
+            "ci/hepta-2142-deep-observer-early-native-20261015",
+            "8de0f3a5953f77999faaa87e5b5411479571dea1"
+          ],
+          "heads": 169,
+          "scanned": false
+        },
+        "58b196367826f87b9a0c65f7d24fd229b8d47413": {
+          "elsewhere_on_main": false,
+          "example": [
+            "audit/cell-training-circuit-and-cas-20261204-3f50",
+            "6e1117692ca5c30515c1be1801123e4d997df8bf"
+          ],
+          "heads": 444,
+          "scanned": true
+        },
+        "5c737543e1f20ce401a34d0f7ee5d697c8d7e5d4": {
+          "elsewhere_on_main": false,
+          "example": [
+            "codex/neuron-runtime-adversarial-20261001",
+            "816dbdc7a105c81e580f37da8f59447726472e8b"
+          ],
+          "heads": 1,
+          "scanned": false
+        },
+        "62268ee4bfdc78522eed893b0edd9f8e95f95c77": {
+          "elsewhere_on_main": false,
+          "example": [
+            "audit/agentd-cell-host-native-20261202-84ee",
+            "f93b51a5217e3541f7c0314feea716e200573b25"
+          ],
+          "heads": 140,
+          "scanned": false
+        },
+        "6784e4171ec93a157688b746456e7798999af947": {
+          "elsewhere_on_main": false,
+          "example": [
+            "audit/agentd-bootstrap-wire-20261123",
+            "cf46c20ca012fb65e49715e0a398bb5d35fcaeb1"
+          ],
+          "heads": 323,
+          "scanned": false
+        },
+        "702efde317cc9a5f7904e1e2d863315cac9ecc08": {
+          "elsewhere_on_main": false,
+          "example": [
+            "integration/rust-consolidation-next-5ad999",
+            "83e68fce309d7794ab0c8afa1622552f2f411622"
+          ],
+          "heads": 4,
+          "scanned": false
+        },
+        "753e3744352a6787d96a65f6edf2e84b6ba500fa": {
+          "elsewhere_on_main": false,
+          "example": [
+            "codex/hepta-bounded-inference-scale-20261009",
+            "ec1dcf104781d3296f90446eb61ca4490f00b41c"
+          ],
+          "heads": 2,
+          "scanned": false
+        },
+        "7afe458687142ab99eeb061d283f2a28ef3e4424": {
+          "elsewhere_on_main": false,
+          "example": [
+            "audit/hepta-split-evidence-integrity-20261012",
+            "4efff97d8f6a1a0e48d50d1e82db6608abf087c2"
+          ],
+          "heads": 21,
+          "scanned": false
+        },
+        "85c648ab9fc664b937d1dffdcf27af06885a8910": {
+          "elsewhere_on_main": false,
+          "example": [
+            "audit/neuron-runtime-20261001",
+            "a0df93cdfd28645b091fedae240963991d6d3fa3"
+          ],
+          "heads": 2,
+          "scanned": false
+        },
+        "a010e4548f450309aa3a94a7c4db271f257745c2": {
+          "elsewhere_on_main": false,
+          "example": [
+            "audit/learning-ledger-20261002",
+            "d4211b98f1026ae44d9c0469b0adba52bff98f13"
+          ],
+          "heads": 11,
+          "scanned": false
+        },
+        "a7a4f56160dcc5fcec4a473d289eac97ae00fb10": {
+          "elsewhere_on_main": false,
+          "example": [
+            "codex/cell-split-p0-posteffect-admission-20261013",
+            "5df60fe4c9d9d02612c687f130dd4077a9b05276"
+          ],
+          "heads": 6,
+          "scanned": false
+        },
+        "b89830b0beb9fa0628ac77cb7b9d66f023f696c4": {
+          "elsewhere_on_main": false,
+          "example": [
+            "research/neural-owner-continuation-20261208-043f",
+            "5e00a4ede13370a26ae7eb93a37ac087732dc319"
+          ],
+          "heads": 2,
+          "scanned": false
+        },
+        "c055cec8f4b25d9011e8e6f304bae4c2aecb5251": {
+          "elsewhere_on_main": false,
+          "example": [
+            "fix/hepta-prod-agentd-metrics-flush-ci-cleanup-20261014",
+            "64ab3382e334ba5e658deffca0cc46f22111cfb0"
+          ],
+          "heads": 1,
+          "scanned": false
+        },
+        "c249ecd8d16ea3ea56470a1287325c226c5b73fc": {
+          "elsewhere_on_main": false,
+          "example": [
+            "codex/evolution-convergence-20260928",
+            "40033b85ddfec8453f17af7d9a319b8294a01c18"
+          ],
+          "heads": 2,
+          "scanned": false
+        },
+        "cc9ec07d1a1d375088cf14a246ddc99c18c838e6": {
+          "elsewhere_on_main": false,
+          "example": [
+            "fix/hepta-agentd-final-evidence-custody-20261014",
+            "f91db1802edee9bff71bacfc97723b15fa8ebfdd"
+          ],
+          "heads": 1,
+          "scanned": false
+        },
+        "e1e251ab6d8bed400f3cdcbcbed52bac86064e4b": {
+          "elsewhere_on_main": false,
+          "example": [
+            "integration/hepta-agentd-ndu-cas-port-20261014",
+            "57a58481bfbb73c13599c430e32883030be22d35"
+          ],
+          "heads": 3,
+          "scanned": false
+        },
+        "e51801ee8d83fc9d435cb77829e91c84305453b4": {
+          "elsewhere_on_main": false,
+          "example": [
+            "feat/cell-cpu-observer-20261208-043f",
+            "94d6ea6f82241a0104d54d6ab2bb3d3e7eaa3ad6"
+          ],
+          "heads": 9,
+          "scanned": false
+        },
+        "eb142fb20d215015361a5f65c52024d224d41ad7": {
+          "elsewhere_on_main": false,
+          "example": [
+            "research/neuron-withdrawn-terminal-20261208-043f",
+            "f5d0446c1309092d076a50bc9c7d85921adad4bc"
+          ],
+          "heads": 3,
+          "scanned": false
+        },
+        "f37d9a142bb42bfad64ffa6a64d8b56fc83a1504": {
+          "elsewhere_on_main": false,
+          "example": [
+            "fix/hepta-agentd-pre-effect-metrics-fence-20261014",
+            "e76f7f4e1343f9aa8c5ad486c66275866235349f"
+          ],
+          "heads": 1,
+          "scanned": false
+        }
+      }
+    },
+    "codex-rs/hepta-intelligence/src/cell_circuit_route.rs": {
+      "heads": 203,
+      "main": "fb5986c9de97e1a3f2b24b7363a44b9e8cd76d3e",
+      "same": 203,
+      "variants": {
+        "fb5986c9de97e1a3f2b24b7363a44b9e8cd76d3e": {
+          "elsewhere_on_main": false,
+          "example": [
+            "ci/fix-fence-and-windows-runner-bootstrap-20261211-5760",
+            "8027d9b7a136f3b5d4cee9ec7a090771d665c11a"
+          ],
+          "heads": 203,
+          "scanned": true
+        }
+      }
+    },
+    "codex-rs/hepta-ndu/src/bin/ndu-generation-rollout.rs": {
+      "heads": 804,
+      "main": null,
+      "same": 0,
+      "variants": {
+        "f5fbd8fe58dfffe71ba82fe955117d1d11f39476": {
+          "elsewhere_on_main": false,
+          "example": [
+            "audit/4126-scoped-native-enospc-budget-20261027-v1",
+            "dc20fd8b981ac57b287951f6e7ef4270afc735a6"
+          ],
+          "heads": 804,
+          "scanned": false
+        }
+      }
+    },
+    "codex-rs/hepta-ndu/src/bin/ndu-modality-portfolio.rs": {
+      "heads": 462,
+      "main": "84c474e0f398d33b3a99d194059fa2b73adb45fc",
+      "same": 462,
+      "variants": {
+        "84c474e0f398d33b3a99d194059fa2b73adb45fc": {
+          "elsewhere_on_main": false,
+          "example": [
+            "audit/cell-training-circuit-and-cas-20261204-3f50",
+            "6e1117692ca5c30515c1be1801123e4d997df8bf"
+          ],
+          "heads": 462,
+          "scanned": true
+        }
+      }
+    },
+    "codex-rs/hepta-ndu/src/conditional_moments.rs": {
+      "heads": 5793,
+      "main": "b0ab72d328508013f07aa915e7ab258924d43d7e",
+      "same": 5793,
+      "variants": {
+        "b0ab72d328508013f07aa915e7ab258924d43d7e": {
+          "elsewhere_on_main": false,
+          "example": [
+            "agents/20261020/ci-bazel-status-stage1",
+            "fad7f6b342e9a087bbc921862ba93f67b1873f51"
+          ],
+          "heads": 5793,
+          "scanned": true
+        }
+      }
+    },
+    "codex-rs/hepta-ndu/src/covariance.rs": {
+      "heads": 5793,
+      "main": "985df3333fc8b7664ac867c53a9f7111e6dd999f",
+      "same": 5793,
+      "variants": {
+        "985df3333fc8b7664ac867c53a9f7111e6dd999f": {
+          "elsewhere_on_main": false,
+          "example": [
+            "agents/20261020/ci-bazel-status-stage1",
+            "fad7f6b342e9a087bbc921862ba93f67b1873f51"
+          ],
+          "heads": 5793,
+          "scanned": true
+        }
+      }
+    },
+    "codex-rs/hepta-ndu/src/evaluator.rs": {
+      "heads": 5793,
+      "main": "072b84f7abd0cd4276092b0afd24af22a49f4032",
+      "same": 5460,
+      "variants": {
+        "00122abed42c7c1d12cd689f34efb4a04361e4da": {
+          "elsewhere_on_main": false,
+          "example": [
+            "codex/platform-types-production-convergence-20260925",
+            "18654890257ad54e628445731288df011f679361"
+          ],
+          "heads": 4,
+          "scanned": false
+        },
+        "072b84f7abd0cd4276092b0afd24af22a49f4032": {
+          "elsewhere_on_main": false,
+          "example": [
+            "agents/20261020/ci-bazel-status-stage1",
+            "fad7f6b342e9a087bbc921862ba93f67b1873f51"
+          ],
+          "heads": 5460,
+          "scanned": true
+        },
+        "0c151d5387258052cacb4ec2e3b6da076c9312e0": {
+          "elsewhere_on_main": false,
+          "example": [
+            "codex/utility-ndu-production-hardening-20260926",
+            "2345b3c11b5614646b8375f78ae830a96947f175"
+          ],
+          "heads": 1,
+          "scanned": false
+        },
+        "10312d2cab02a747f73ee9fb07b8ae01bac47de1": {
+          "elsewhere_on_main": false,
+          "example": [
+            "codex/intelligence-control-final-closure-20260928",
+            "9dbb2fc81b30ff8b31a855702cf461ae0faee985"
+          ],
+          "heads": 2,
+          "scanned": false
+        },
+        "56aafa1cbc528f37fd7352297f0f8445dc9eb749": {
+          "elsewhere_on_main": false,
+          "example": [
+            "dot/authbus-native-repairs-20261005",
+            "459bc3eca3559ab8f08fe982565b82c18bddfb22"
+          ],
+          "heads": 1,
+          "scanned": false
+        },
+        "8dd003588257ae4a82acd8855f5b7e251c902dcf": {
+          "elsewhere_on_main": false,
+          "example": [
+            "codex/control-runtime-final-convergence-20260928",
+            "9c70d28ecacd5b95d5267ef42ca92305e1622285"
+          ],
+          "heads": 8,
+          "scanned": false
+        },
+        "b37f82d916bc1bc7974fc46f080ebaf226d4bf11": {
+          "elsewhere_on_main": false,
+          "example": [
+            "fix/hcsn-smallnorm-exponential-20261119-2f215",
+            "1aabc1f81ffa23a8b1589647c4f952e90b0c8a66"
+          ],
+          "heads": 12,
+          "scanned": false
+        },
+        "e92db87f4b0275f5597ffe31834ea1760e1833e3": {
+          "elsewhere_on_main": false,
+          "example": [
+            "audit/agentd-bootstrap-wire-20261123",
+            "cf46c20ca012fb65e49715e0a398bb5d35fcaeb1"
+          ],
+          "heads": 305,
+          "scanned": false
+        }
+      }
+    },
+    "codex-rs/hepta-ndu/src/feedback_generation.rs": {
+      "heads": 907,
+      "main": "bcd8beeacbada65810c9d2addbf37dcac64e1449",
+      "same": 907,
+      "variants": {
+        "bcd8beeacbada65810c9d2addbf37dcac64e1449": {
+          "elsewhere_on_main": false,
+          "example": [
+            "audit/agentd-bootstrap-wire-20261123",
+            "cf46c20ca012fb65e49715e0a398bb5d35fcaeb1"
+          ],
+          "heads": 907,
+          "scanned": true
+        }
+      }
+    },
+    "codex-rs/hepta-ndu/src/generation_rollout.rs": {
+      "heads": 853,
+      "main": "abf18e6da5af97fe5960c1a73e278a465f2dcd9d",
+      "same": 53,
+      "variants": {
+        "abf18e6da5af97fe5960c1a73e278a465f2dcd9d": {
+          "elsewhere_on_main": false,
+          "example": [
+            "fix/rust-cell-native-receipt-validation-20261213-6004",
+            "60170f91ab620c873da22bb032c811f8d171dc7a"
+          ],
+          "heads": 53,
+          "scanned": true
+        },
+        "e07cef49740a6cef8fc6fade837b373609b2e78e": {
+          "elsewhere_on_main": false,
+          "example": [
+            "audit/4126-scoped-native-enospc-budget-20261027-v1",
+            "dc20fd8b981ac57b287951f6e7ef4270afc735a6"
+          ],
+          "heads": 800,
+          "scanned": false
+        }
+      }
+    },
+    "codex-rs/hepta-ndu/src/group.rs": {
+      "heads": 972,
+      "main": "5557036931785474c250d74253cac1226d8104fe",
+      "same": 161,
+      "variants": {
+        "4ca228c3dae8b251875d5ff6f4df8b073cf25b69": {
+          "elsewhere_on_main": false,
+          "example": [
+            "ci/fix-fence-and-windows-runner-bootstrap-20261211-5760",
+            "8027d9b7a136f3b5d4cee9ec7a090771d665c11a"
+          ],
+          "heads": 45,
+          "scanned": false
+        },
+        "54feb927f779101a91d4d7c973736a6e66825da9": {
+          "elsewhere_on_main": false,
+          "example": [
+            "fix/hcsn-smallnorm-exponential-20261119-2f215",
+            "1aabc1f81ffa23a8b1589647c4f952e90b0c8a66"
+          ],
+          "heads": 11,
+          "scanned": false
+        },
+        "5557036931785474c250d74253cac1226d8104fe": {
+          "elsewhere_on_main": false,
+          "example": [
+            "codex/feature-readback-b139",
+            "785796309f8a899138348b1d3f472ddf89e0101b"
+          ],
+          "heads": 161,
+          "scanned": true
+        },
+        "6554ae80d91e8e46a2178afed999591695a09aff": {
+          "elsewhere_on_main": false,
+          "example": [
+            "agents/20261020/ci-bazel-status-stage1",
+            "fad7f6b342e9a087bbc921862ba93f67b1873f51"
+          ],
+          "heads": 194,
+          "scanned": false
+        },
+        "8cfafb89ea8817522da44fd72162d0fadbb86864": {
+          "elsewhere_on_main": false,
+          "example": [
+            "audit/cell-training-circuit-and-cas-20261204-3f50",
+            "6e1117692ca5c30515c1be1801123e4d997df8bf"
+          ],
+          "heads": 256,
+          "scanned": false
+        },
+        "c91fc5356334b15163c5dcdc7b6110f43cd0d28e": {
+          "elsewhere_on_main": false,
+          "example": [
+            "audit/agentd-bootstrap-wire-20261123",
+            "cf46c20ca012fb65e49715e0a398bb5d35fcaeb1"
+          ],
+          "heads": 305,
+          "scanned": false
+        }
+      }
+    },
+    "codex-rs/hepta-ndu/src/information_action.rs": {
+      "heads": 462,
+      "main": "a2fff133e3a1ef65b6a353a8700a6e0f3a90c553",
+      "same": 462,
+      "variants": {
+        "a2fff133e3a1ef65b6a353a8700a6e0f3a90c553": {
+          "elsewhere_on_main": false,
+          "example": [
+            "audit/cell-training-circuit-and-cas-20261204-3f50",
+            "6e1117692ca5c30515c1be1801123e4d997df8bf"
+          ],
+          "heads": 462,
+          "scanned": true
+        }
+      }
+    },
+    "codex-rs/hepta-ndu/src/modality_portfolio.rs": {
+      "heads": 462,
+      "main": "a2413234dc0a53a63b200120699e0f002a4ae126",
+      "same": 462,
+      "variants": {
+        "a2413234dc0a53a63b200120699e0f002a4ae126": {
+          "elsewhere_on_main": false,
+          "example": [
+            "audit/cell-training-circuit-and-cas-20261204-3f50",
+            "6e1117692ca5c30515c1be1801123e4d997df8bf"
+          ],
+          "heads": 462,
+          "scanned": true
+        }
+      }
+    },
+    "codex-rs/hepta-ndu/src/modality_portfolio_protocol.rs": {
+      "heads": 462,
+      "main": "0d89ce9470f767dfe45441e0326c16b062f799fb",
+      "same": 462,
+      "variants": {
+        "0d89ce9470f767dfe45441e0326c16b062f799fb": {
+          "elsewhere_on_main": false,
+          "example": [
+            "audit/cell-training-circuit-and-cas-20261204-3f50",
+            "6e1117692ca5c30515c1be1801123e4d997df8bf"
+          ],
+          "heads": 462,
+          "scanned": true
+        }
+      }
+    },
+    "codex-rs/hepta-ndu/src/output_portfolio.rs": {
+      "heads": 539,
+      "main": null,
+      "same": 0,
+      "variants": {
+        "00d6722b3677d65184c2fe76f072df707b386d13": {
+          "elsewhere_on_main": false,
+          "example": [
+            "automation/3087-exact-parent-reconcile-20261022-0132",
+            "7ec20ea729623f1857f304e4e12663cc0484780c"
+          ],
+          "heads": 44,
+          "scanned": false
+        },
+        "10198c196e69dae44199cda5c240db0bc29562e7": {
+          "elsewhere_on_main": false,
+          "example": [
+            "codex/cell-authorized-read-gate-20261022",
+            "0fed2ab332b9fe572585df0256997c29cf770fb7"
+          ],
+          "heads": 10,
+          "scanned": false
+        },
+        "1d49c96a0b2ee81738c6c6dc7e128de180b94a92": {
+          "elsewhere_on_main": false,
+          "example": [
+            "automation/4247-native-agent-fmt-exact-20261029-0835",
+            "cd9bed81e6a9d5d383cbe1e274f813535c0d519d"
+          ],
+          "heads": 63,
+          "scanned": false
+        },
+        "20071211f9ecbf210526796e0c4eef8146b2a93b": {
+          "elsewhere_on_main": false,
+          "example": [
+            "evidence/hcsn-split-exact-historical-source-20261126-1210",
+            "c440d2baff9c2befaef3ea96148b77f2ae3582b6"
+          ],
+          "heads": 33,
+          "scanned": false
+        },
+        "29a73c3fc12614279d19650f00c6f5bf89670c6f": {
+          "elsewhere_on_main": false,
+          "example": [
+            "integration/hepta-cargo-locked-convergence-20261022",
+            "f85eec0b120895f2c4a9f48d49ec93e667d6a3d3"
+          ],
+          "heads": 2,
+          "scanned": false
+        },
+        "2be04ea8bbf68cd75f6066a59f957b87a12ceae8": {
+          "elsewhere_on_main": false,
+          "example": [
+            "fix/hepta-ndu-zero-risk-rounding-20261022",
+            "3cad70dc4c68423231bc3075d20f2c66c94fd9a0"
+          ],
+          "heads": 1,
+          "scanned": false
+        },
+        "2cc9c8dc5a2bf08bcdb3a9233bd58d6b0c3651e4": {
+          "elsewhere_on_main": false,
+          "example": [
+            "audit/windows-merged-native-20261116",
+            "6cfa2345cc26e271d443d32e3fff669f7492d1bc"
+          ],
+          "heads": 88,
+          "scanned": false
+        },
+        "30912cfba6295e6eb5ef2b46ee888d0e7702cad8": {
+          "elsewhere_on_main": false,
+          "example": [
+            "fix/p3-current-spine-unique-proposal-20261022",
+            "da2c69c419492280934e4135b0b60fdeca4b94ab"
+          ],
+          "heads": 2,
+          "scanned": false
+        },
+        "437083bb56767317c18567bb74485656e28407fc": {
+          "elsewhere_on_main": false,
+          "example": [
+            "codex/hepta-ndu-window-receipt-20261022",
+            "e051382b61ad0a7f2dbaf22b57b7595e07ad3246"
+          ],
+          "heads": 2,
+          "scanned": false
+        },
+        "4879d4354c6b49e4a5aeee21fc1631e7228def99": {
+          "elsewhere_on_main": false,
+          "example": [
+            "automation/2963-windows-adapterstatus-macos-clippy-169e056-20261021",
+            "169e056fe2957fd97c37c7f0ae6d375c10217581"
+          ],
+          "heads": 1,
+          "scanned": false
+        },
+        "4f69ffe7113571a72091f42546e140358fa65b6c": {
+          "elsewhere_on_main": false,
+          "example": [
+            "dot/p2-cell-batch-evidence-binding-20261021",
+            "1514fb24b6c64e5ca50fc5126afeeaeff80ceca1"
+          ],
+          "heads": 2,
+          "scanned": false
+        },
+        "53a382996d15c62ebfac59c3f924ca0c9a8ee0d6": {
+          "elsewhere_on_main": false,
+          "example": [
+            "automation/3202-ndu-rustfmt-exact-a623469-20261022-0834",
+            "a623469bce20e9ecfc4b6bcd3c674d5f9c9d689c"
+          ],
+          "heads": 3,
+          "scanned": false
+        },
+        "540a75a533b0e2cec99ec84edbc4a94149898c2a": {
+          "elsewhere_on_main": false,
+          "example": [
+            "fix/hepta-ndu-objective-binding-20261022",
+            "65dd7d7976be39ba614fdda78f0e322dc2071851"
+          ],
+          "heads": 1,
+          "scanned": false
+        },
+        "57c8e270c2ff8fd62d200c5ca70a4d12ee6cc264": {
+          "elsewhere_on_main": false,
+          "example": [
+            "codex/hepta-portfolio-receipt-replay-20261022",
+            "25a41f0b4a959777f6b01afc58181b8a981cfea2"
+          ],
+          "heads": 1,
+          "scanned": false
+        },
+        "59acf22ccb6acfed20a6082efb111c467dd9d804": {
+          "elsewhere_on_main": false,
+          "example": [
+            "automation/3100-rustfmt-regression-20261022-0937",
+            "ba20eab6ba9b3408135ebbfcbc3997e724f932b3"
+          ],
+          "heads": 9,
+          "scanned": false
+        },
+        "5a2a56b141ec1f48a5c63510297e9f1e88086cf5": {
+          "elsewhere_on_main": false,
+          "example": [
+            "codex/hepta-scale-evidence-integrity-20261022",
+            "d905b9db9df74f1830fe39c1a5385baae5e74b47"
+          ],
+          "heads": 5,
+          "scanned": false
+        },
+        "5a59ceeb7193285cada12ddfa0063d5195e1dbce": {
+          "elsewhere_on_main": false,
+          "example": [
+            "fix/rust-consolidation-ndu-output-portfolio-20261212-5905",
+            "5c4834fb92b10d0baa9f8ab05c43b9b11136ee0a"
+          ],
+          "heads": 1,
+          "scanned": false
+        },
+        "5ad0a2436166ccd1b50a566dfc75b390643331d2": {
+          "elsewhere_on_main": false,
+          "example": [
+            "codex/hepta-portfolio-unique-assets-20261022",
+            "a5d9dff27494d329a8f96b68b062e346c41b76df"
+          ],
+          "heads": 1,
+          "scanned": false
+        },
+        "5e01ab9fe7129357dd8cdbdf5f3f2fea1ab37a1c": {
+          "elsewhere_on_main": false,
+          "example": [
+            "audit/agentd-bootstrap-wire-20261123",
+            "cf46c20ca012fb65e49715e0a398bb5d35fcaeb1"
+          ],
+          "heads": 184,
+          "scanned": false
+        },
+        "64c3b297cd58a3472111fd527dcf3d2a97c23b82": {
+          "elsewhere_on_main": false,
+          "example": [
+            "codex/hepta-portfolio-replay-20261022",
+            "15c9e90837129502070f75a07a3f5ffccc41b99f"
+          ],
+          "heads": 1,
+          "scanned": false
+        },
+        "6f18cfb41e15ad74a78633757e0162af336e43e5": {
+          "elsewhere_on_main": false,
+          "example": [
+            "codex/curated-plugin-zip-permissions-20261022",
+            "4ebf0da923f10b78d53e284f13045ebaff193108"
+          ],
+          "heads": 1,
+          "scanned": false
+        },
+        "764e53c72d379b2fc25862e5d4bb0e512357671f": {
+          "elsewhere_on_main": false,
+          "example": [
+            "codex/hepta-portfolio-budget-qualification-20261021",
+            "931d5c9b33c7182014482d482cbed31c7e517917"
+          ],
+          "heads": 1,
+          "scanned": false
+        },
+        "7bef86be8fe4ae18e1d2a781e26c6e66594957e4": {
+          "elsewhere_on_main": false,
+          "example": [
+            "fix/ndu-unique-candidate-identity-current-spine-20261022",
+            "38549138cc0f62af17aa2b6868715907fa257a76"
+          ],
+          "heads": 2,
+          "scanned": false
+        },
+        "7c29583c9991acfff878c7c6c8deaf4eb4d89224": {
+          "elsewhere_on_main": false,
+          "example": [
+            "codex/ndu-fixed-switch-cost-20261022",
+            "1a8d3f2d2f08f5b8a5eff803c3e8fccdd8bddaa6"
+          ],
+          "heads": 1,
+          "scanned": false
+        },
+        "7c4da03aedb77ad285965f090754a937e5758e01": {
+          "elsewhere_on_main": false,
+          "example": [
+            "codex/hepta-p0p2p5-fail-closed-convergence-20261022",
+            "4f8678a6309d7cef1a94e9142fd82d8a22bbbaff"
+          ],
+          "heads": 5,
+          "scanned": false
+        },
+        "7fe58a9c6a9be50348db0ab0b1c206785d76841c": {
+          "elsewhere_on_main": false,
+          "example": [
+            "fix/p5-independent-evidence-per-arm-20261022",
+            "c857938374a2b492939f9c2428e35144f8187239"
+          ],
+          "heads": 4,
+          "scanned": false
+        },
+        "82e75a0a78bd167b38c01800eaa45e406bf437b6": {
+          "elsewhere_on_main": false,
+          "example": [
+            "fix/p3-ndu-covariance-hedge-admission-20261022",
+            "04d631da56c6dedbd9e0f354205552fb04d58a9b"
+          ],
+          "heads": 3,
+          "scanned": false
+        },
+        "83c05751920233c4af1f2d3f8860aa5f025da01b": {
+          "elsewhere_on_main": false,
+          "example": [
+            "fix/hepta-integrated-p0-p5-complete-advisory-digest-20261022",
+            "c204d3bd60e8c7870b85e1257ef516b069a50d50"
+          ],
+          "heads": 1,
+          "scanned": false
+        },
+        "8f3b7f4137741ac9b28ea327fb9d3f4fb7834bb7": {
+          "elsewhere_on_main": false,
+          "example": [
+            "codex/hepta-integrated-p0-p5-20261022",
+            "add0e7dfaa218170b4045ab032d18796734098e2"
+          ],
+          "heads": 5,
+          "scanned": false
+        },
+        "9024b6e005ee184b8497556c6b1f2857eded4a75": {
+          "elsewhere_on_main": false,
+          "example": [
+            "codex/hepta-ndu-frontier-baseline-gate-20261021",
+            "b46f34e781b4d2de705ba61ac2ed0c9c44c6b783"
+          ],
+          "heads": 1,
+          "scanned": false
+        },
+        "9512d81c61ad4fa169143c02a878e21fb5d86664": {
+          "elsewhere_on_main": false,
+          "example": [
+            "automation/2963-adapterstatus-import-0d33278-20261020",
+            "0d33278387a7a0f0a36572e30109895de57398da"
+          ],
+          "heads": 4,
+          "scanned": false
+        },
+        "9ae4720aedfd9ef3118c1d9a5e1f014bfdcb66c9": {
+          "elsewhere_on_main": false,
+          "example": [
+            "fix/hepta-p5-cross-claim-receipts-20261022",
+            "6024f5b2f676cc89390a6bf6ca8590acb8214b20"
+          ],
+          "heads": 3,
+          "scanned": false
+        },
+        "af90dbf483787acfea41bca6fda5fe5b7243fb8f": {
+          "elsewhere_on_main": false,
+          "example": [
+            "integration/hepta-ndu-hard-zero-p0-p5-20261022",
+            "d9374bd5c6a6ab9a7e70c8ba5f0bf285735add01"
+          ],
+          "heads": 1,
+          "scanned": false
+        },
+        "b3226b6092a8dfad7cce3b53b1092f0264d09643": {
+          "elsewhere_on_main": false,
+          "example": [
+            "automation/3303-ndu-locked-full-graph-e3fd510-20261022",
+            "e3fd510bd45a46a7c1f13df2de802e6afa831864"
+          ],
+          "heads": 7,
+          "scanned": false
+        },
+        "b3525c94e3db42841059c368df8aa58d842390ce": {
+          "elsewhere_on_main": false,
+          "example": [
+            "automation/3207-ndu-trigger-ruff-one-hunk-20261022-0946",
+            "457e66f44c41d09b706c34e034a39134a6caedcb"
+          ],
+          "heads": 15,
+          "scanned": false
+        },
+        "b956d2310eaec3611df5ad48b1d1ee5e3ab85691": {
+          "elsewhere_on_main": false,
+          "example": [
+            "codex/hepta-portfolio-replay-gate-20261022",
+            "e9cfa39c6801579d54c429903ca41e3597b565d0"
+          ],
+          "heads": 1,
+          "scanned": false
+        },
+        "bf50d0977940e9de573a748dfd1da40724b59fbd": {
+          "elsewhere_on_main": false,
+          "example": [
+            "fix/hepta-cell-codex-boundary-exact-20261022",
+            "e7572df56a5d071d447d9e125884073c9c9e0784"
+          ],
+          "heads": 4,
+          "scanned": false
+        },
+        "c08d9bd68679a40e40f2e7e195eec0dfb2eb9663": {
+          "elsewhere_on_main": false,
+          "example": [
+            "automation/3159-exact-rustfmt-0ec19bf-20261022",
+            "0ec19bf34a257f86a503e892180577722288bd3b"
+          ],
+          "heads": 18,
+          "scanned": false
+        },
+        "c2414316af0f385c5d7e9a94991c49000103487f": {
+          "elsewhere_on_main": false,
+          "example": [
+            "dot/portfolio-net-risk-guard-20261022",
+            "ea9be3f6c2e35ba3af39e5d41cdfd9b609713838"
+          ],
+          "heads": 1,
+          "scanned": false
+        },
+        "cd0963aa45dea5cdb23475f3d3e0b9bc0456a7bb": {
+          "elsewhere_on_main": false,
+          "example": [
+            "fix/hepta-ndu-portfolio-receipt-integrity-20261022",
+            "aced1d7eaab0a7badb8cafddd097e1d5608c8c95"
+          ],
+          "heads": 1,
+          "scanned": false
+        },
+        "d1c9546e3b5aff2a0a41829e3342065fa71d49e4": {
+          "elsewhere_on_main": false,
+          "example": [
+            "ci/frozen-hepta-p0-p5-20261022-2937df3a",
+            "2937df3ac65b67786e4524885991af44213bb29b"
+          ],
+          "heads": 1,
+          "scanned": false
+        },
+        "e1b86ffc570326fd4fdf89a9bd64de6736e0eca2": {
+          "elsewhere_on_main": false,
+          "example": [
+            "codex/hepta-runtime-receipt-integrity-20261022",
+            "cbc978bb72fe0c46c4bb8cafe79ac5f1a8699aee"
+          ],
+          "heads": 2,
+          "scanned": false
+        },
+        "f1ed888f800d4926408722508550578597aeee92": {
+          "elsewhere_on_main": false,
+          "example": [
+            "dot/p0-execution-receipt-semantics-20261021",
+            "d43047ebd6eebca6255bbcec151e51741b7b5d5c"
+          ],
+          "heads": 3,
+          "scanned": false
+        }
+      }
+    },
+    "codex-rs/hepta-ndu/src/output_portfolio_digest.rs": {
+      "heads": 1,
+      "main": null,
+      "same": 0,
+      "variants": {
+        "743399c6d6ad5f67e4dc6d7ae1a397beb9fdf876": {
+          "elsewhere_on_main": false,
+          "example": [
+            "fix/rust-consolidation-ndu-output-portfolio-20261212-5905",
+            "5c4834fb92b10d0baa9f8ab05c43b9b11136ee0a"
+          ],
+          "heads": 1,
+          "scanned": false
+        }
+      }
+    },
+    "codex-rs/hepta-ndu/src/output_portfolio_types.rs": {
+      "heads": 539,
+      "main": null,
+      "same": 0,
+      "variants": {
+        "0519712c2e958a33d14ace159d25a7e8050bea2d": {
+          "elsewhere_on_main": false,
+          "example": [
+            "fix/hepta-ndu-portfolio-receipt-integrity-20261022",
+            "aced1d7eaab0a7badb8cafddd097e1d5608c8c95"
+          ],
+          "heads": 1,
+          "scanned": false
+        },
+        "1b9865d7ce0d4408a6462fd3cd7c8c96593fc085": {
+          "elsewhere_on_main": false,
+          "example": [
+            "automation/2963-windows-adapterstatus-macos-clippy-169e056-20261021",
+            "169e056fe2957fd97c37c7f0ae6d375c10217581"
+          ],
+          "heads": 1,
+          "scanned": false
+        },
+        "480f0acd55cde398d7c2498f742a919e361107a0": {
+          "elsewhere_on_main": false,
+          "example": [
+            "fix/rust-consolidation-ndu-output-portfolio-20261212-5905",
+            "5c4834fb92b10d0baa9f8ab05c43b9b11136ee0a"
+          ],
+          "heads": 1,
+          "scanned": false
+        },
+        "57e9d7840529c2485612ca53936c08bc4a9ea52b": {
+          "elsewhere_on_main": false,
+          "example": [
+            "automation/3202-ndu-rustfmt-exact-a623469-20261022-0834",
+            "a623469bce20e9ecfc4b6bcd3c674d5f9c9d689c"
+          ],
+          "heads": 22,
+          "scanned": false
+        },
+        "5a6a6a3529e25a7fa293a5914bd77853bde04581": {
+          "elsewhere_on_main": false,
+          "example": [
+            "audit/agentd-bootstrap-wire-20261123",
+            "cf46c20ca012fb65e49715e0a398bb5d35fcaeb1"
+          ],
+          "heads": 305,
+          "scanned": false
+        },
+        "7520ac28c78c17c611848bb1cce8740f63cfc0c4": {
+          "elsewhere_on_main": false,
+          "example": [
+            "dot/p2-cell-batch-evidence-binding-20261021",
+            "1514fb24b6c64e5ca50fc5126afeeaeff80ceca1"
+          ],
+          "heads": 2,
+          "scanned": false
+        },
+        "7bf16b531ec46253dc415dad856d92cb4a96a656": {
+          "elsewhere_on_main": false,
+          "example": [
+            "codex/hepta-portfolio-unique-assets-20261022",
+            "a5d9dff27494d329a8f96b68b062e346c41b76df"
+          ],
+          "heads": 1,
+          "scanned": false
+        },
+        "9304bb64ba0505e3be759835858a88edd914a122": {
+          "elsewhere_on_main": false,
+          "example": [
+            "automation/3087-exact-parent-reconcile-20261022-0132",
+            "7ec20ea729623f1857f304e4e12663cc0484780c"
+          ],
+          "heads": 79,
+          "scanned": false
+        },
+        "a1829d5271c62502e9866dc4c1e621e0fcb1c2bc": {
+          "elsewhere_on_main": false,
+          "example": [
+            "automation/3303-ndu-locked-full-graph-e3fd510-20261022",
+            "e3fd510bd45a46a7c1f13df2de802e6afa831864"
+          ],
+          "heads": 13,
+          "scanned": false
+        },
+        "a919594d508cd430fad1b4718c5e1b8f4abe69e7": {
+          "elsewhere_on_main": false,
+          "example": [
+            "automation/2963-adapterstatus-import-0d33278-20261020",
+            "0d33278387a7a0f0a36572e30109895de57398da"
+          ],
+          "heads": 4,
+          "scanned": false
+        },
+        "cbaaaabe61cf80cb0da97fcaa83a377273676e77": {
+          "elsewhere_on_main": false,
+          "example": [
+            "automation/4247-native-agent-fmt-exact-20261029-0835",
+            "cd9bed81e6a9d5d383cbe1e274f813535c0d519d"
+          ],
+          "heads": 91,
+          "scanned": false
+        },
+        "d635c68be7a5c75f35365fb935a24692b2485fe7": {
+          "elsewhere_on_main": false,
+          "example": [
+            "codex/hepta-p0p2p5-fail-closed-convergence-20261022",
+            "4f8678a6309d7cef1a94e9142fd82d8a22bbbaff"
+          ],
+          "heads": 19,
+          "scanned": false
+        }
+      }
+    },
+    "codex-rs/hepta-ndu/src/recursive.rs": {
+      "heads": 5793,
+      "main": "e471d92e69c160f9f5c82727e1ce6b7a1be0ed2d",
+      "same": 5793,
+      "variants": {
+        "e471d92e69c160f9f5c82727e1ce6b7a1be0ed2d": {
+          "elsewhere_on_main": false,
+          "example": [
+            "agents/20261020/ci-bazel-status-stage1",
+            "fad7f6b342e9a087bbc921862ba93f67b1873f51"
+          ],
+          "heads": 5793,
+          "scanned": true
+        }
+      }
+    },
+    "codex-rs/hepta-neuron/src/cell_generation_control.rs": {
+      "heads": 2018,
+      "main": null,
+      "same": 0,
+      "variants": {
+        "02e3eaa9fc964d177eef4f73d67d974d95a18b7f": {
+          "elsewhere_on_main": false,
+          "example": [
+            "codex/cell-learning-unified-20261106-050e",
+            "9f73f82ca7454d9d00e4fc71af43fdffba14c5e3"
+          ],
+          "heads": 42,
+          "scanned": false
+        },
+        "124145b44cbcb62b98ba81267da98738a14c3caa": {
+          "elsewhere_on_main": false,
+          "example": [
+            "codex/appserver-absolute-fixture-20261109-898e",
+            "3f084182eb80bd8fac0a5717a2f5911978759a06"
+          ],
+          "heads": 16,
+          "scanned": false
+        },
+        "5706310b0372acd3b9d34ef249530c43072e70ce": {
+          "elsewhere_on_main": false,
+          "example": [
+            "research/jac-arc-owner-route-order-20261112-18f1",
+            "b90e9b103c6b24ba2165415f8f7c191a020e0ecf"
+          ],
+          "heads": 1,
+          "scanned": false
+        },
+        "5b379680e503dfdd0772282fa2869b3bfc8a1344": {
+          "elsewhere_on_main": false,
+          "example": [
+            "audit/cell-native-before-stage-format-20261129-255f",
+            "116d2ca2800c1792d8ee7a211c94b1dd1f66f553"
+          ],
+          "heads": 1589,
+          "scanned": false
+        },
+        "82f369cb796d8a10308865e698cfdf29b0df50a2": {
+          "elsewhere_on_main": false,
+          "example": [
+            "audit/agentd-bootstrap-wire-20261123",
+            "cf46c20ca012fb65e49715e0a398bb5d35fcaeb1"
+          ],
+          "heads": 359,
+          "scanned": false
+        },
+        "a24c3b80f8e8a9cdd4cfcbc4d54daca667fa03f3": {
+          "elsewhere_on_main": false,
+          "example": [
+            "codex/mem8-context-delivery-20261111-5af6",
+            "b03214c5c2e2bf4499c211227e43cc22f8663d95"
+          ],
+          "heads": 3,
+          "scanned": false
+        },
+        "e5cc4671f96698ee6e3b91e4ec52c9964e6055a0": {
+          "elsewhere_on_main": false,
+          "example": [
+            "codex/mem8-source-gates-v5-20261111-ed353817",
+            "720f7ff5042a66490e2433bf4652c2eef93e4b7d"
+          ],
+          "heads": 1,
+          "scanned": false
+        },
+        "f22960f1b4ac38a6227b427adfe09005c1496e8e": {
+          "elsewhere_on_main": false,
+          "example": [
+            "dot/align-worker-host-qualification-identity",
+            "ada61d9628318d314faed9c5a4e40946604b697f"
+          ],
+          "heads": 7,
+          "scanned": false
+        }
+      }
+    },
+    "codex-rs/hepta-neuron/src/cell_head.rs": {
+      "heads": 1112,
+      "main": "43e2259fd71a000c953cad69b85f024e506de1e3",
+      "same": 857,
+      "variants": {
+        "262a6c05683efccb30f416cda614493c39a5bec8": {
+          "elsewhere_on_main": false,
+          "example": [
+            "audit/agentd-cell-host-native-20261202-84ee",
+            "f93b51a5217e3541f7c0314feea716e200573b25"
+          ],
+          "heads": 243,
+          "scanned": false
+        },
+        "318df234aee03902d0d39764a7cc243de901714c": {
+          "elsewhere_on_main": false,
+          "example": [
+            "integration/rust-cell-split-memory-native-7e588",
+            "9286ef9e054fab0de51a5f8b57ad359914f8f44b"
+          ],
+          "heads": 10,
+          "scanned": false
+        },
+        "43e2259fd71a000c953cad69b85f024e506de1e3": {
+          "elsewhere_on_main": false,
+          "example": [
+            "agents/20261020/ci-bazel-status-stage1",
+            "fad7f6b342e9a087bbc921862ba93f67b1873f51"
+          ],
+          "heads": 857,
+          "scanned": true
+        },
+        "58533e069e3145294b74c3edb7d448cf82596d53": {
+          "elsewhere_on_main": false,
+          "example": [
+            "integration/rust-consolidation-neuron-q48-and-joint-barriers-20261211-5760",
+            "3063aaf5154f696756f138aeea8fb41fa7bf17cf"
+          ],
+          "heads": 2,
+          "scanned": false
+        }
+      }
+    },
+    "codex-rs/hepta-neuron/src/cell_update.rs": {
+      "heads": 2568,
+      "main": "98450a43ac2306f79dfe309628be23108f020094",
+      "same": 2562,
+      "variants": {
+        "0195a9c81a2a4ec9ea4b8a34106e39c22a081aa3": {
+          "elsewhere_on_main": false,
+          "example": [
+            "codex/cell-framework-20261105",
+            "bef6fa7645df9df12b69fda499e97eed25de6c75"
+          ],
+          "heads": 5,
+          "scanned": false
+        },
+        "98450a43ac2306f79dfe309628be23108f020094": {
+          "elsewhere_on_main": false,
+          "example": [
+            "audit/agentd-bootstrap-wire-20261123",
+            "cf46c20ca012fb65e49715e0a398bb5d35fcaeb1"
+          ],
+          "heads": 2562,
+          "scanned": true
+        },
+        "ea6048456b451fe19ba245b57debce966b74f7e3": {
+          "elsewhere_on_main": false,
+          "example": [
+            "codex/cell-four-state-boundaries-20261108-2b2d",
+            "696de0df1f23fb6c07008bc390477bd27a84a363"
+          ],
+          "heads": 1,
+          "scanned": false
+        }
+      }
+    },
+    "codex-rs/hepta-neuron/src/continuous_time.rs": {
+      "heads": 953,
+      "main": "03b25e51dc4025824b7ad95ad2c66148bda1eb44",
+      "same": 707,
+      "variants": {
+        "03b25e51dc4025824b7ad95ad2c66148bda1eb44": {
+          "elsewhere_on_main": false,
+          "example": [
+            "audit/agentd-cell-host-native-20261202-84ee",
+            "f93b51a5217e3541f7c0314feea716e200573b25"
+          ],
+          "heads": 707,
+          "scanned": true
+        },
+        "c7f8228f6ab6c68210dc623777c4216be78beaa3": {
+          "elsewhere_on_main": false,
+          "example": [
+            "codex/hcsn-gap-source-snapshot-20261106",
+            "e989d51b0da0617aa20a1fccbcbcb4ad01571ff4"
+          ],
+          "heads": 1,
+          "scanned": false
+        },
+        "cd3a1da18c3edd971d01c066f0943eb6ca0b765f": {
+          "elsewhere_on_main": false,
+          "example": [
+            "audit/agentd-bootstrap-wire-20261123",
+            "cf46c20ca012fb65e49715e0a398bb5d35fcaeb1"
+          ],
+          "heads": 245,
+          "scanned": false
+        }
+      }
+    },
+    "codex-rs/hepta-neuron/src/hcsn_pen_phase.rs": {
+      "heads": 462,
+      "main": "74946f3a54486a8d9f191001baa418d0e1bd1ea7",
+      "same": 462,
+      "variants": {
+        "74946f3a54486a8d9f191001baa418d0e1bd1ea7": {
+          "elsewhere_on_main": false,
+          "example": [
+            "audit/cell-training-circuit-and-cas-20261204-3f50",
+            "6e1117692ca5c30515c1be1801123e4d997df8bf"
+          ],
+          "heads": 462,
+          "scanned": true
+        }
+      }
+    },
+    "codex-rs/hepta-neuron/src/hcsn_qvi.rs": {
+      "heads": 204,
+      "main": "2494aed61430e9b3b712dd669d8b1e8de253cc67",
+      "same": 204,
+      "variants": {
+        "2494aed61430e9b3b712dd669d8b1e8de253cc67": {
+          "elsewhere_on_main": false,
+          "example": [
+            "ci/fix-fence-and-windows-runner-bootstrap-20261211-5760",
+            "8027d9b7a136f3b5d4cee9ec7a090771d665c11a"
+          ],
+          "heads": 204,
+          "scanned": true
+        }
+      }
+    },
+    "codex-rs/hepta-neuron/src/hcsn_shadow_readout.rs": {
+      "heads": 462,
+      "main": "a7baf65fc51e0bf8e1920d0521c825bc3541e1a0",
+      "same": 462,
+      "variants": {
+        "a7baf65fc51e0bf8e1920d0521c825bc3541e1a0": {
+          "elsewhere_on_main": false,
+          "example": [
+            "audit/cell-training-circuit-and-cas-20261204-3f50",
+            "6e1117692ca5c30515c1be1801123e4d997df8bf"
+          ],
+          "heads": 462,
+          "scanned": true
+        }
+      }
+    },
+    "codex-rs/hepta-neuron/src/inference_control.rs": {
+      "heads": 5793,
+      "main": "4a18bed8ebb8299de2e23001f89924a14a6ecf03",
+      "same": 602,
+      "variants": {
+        "4a18bed8ebb8299de2e23001f89924a14a6ecf03": {
+          "elsewhere_on_main": false,
+          "example": [
+            "audit/agentd-cell-host-native-20261202-84ee",
+            "f93b51a5217e3541f7c0314feea716e200573b25"
+          ],
+          "heads": 602,
+          "scanned": true
+        },
+        "671a21e7c2c0e99f3302d0c7e8fc8cbc1397546d": {
+          "elsewhere_on_main": false,
+          "example": [
+            "evidence/hcsn-split-exact-historical-source-20261126-1210",
+            "c440d2baff9c2befaef3ea96148b77f2ae3582b6"
+          ],
+          "heads": 30,
+          "scanned": false
+        },
+        "8199c57340ca6a93248c414c20bd7857e5157c27": {
+          "elsewhere_on_main": false,
+          "example": [
+            "audit/learning-ledger-20261002",
+            "d4211b98f1026ae44d9c0469b0adba52bff98f13"
+          ],
+          "heads": 19,
+          "scanned": false
+        },
+        "875c5fa7de4c4a0266b777f0cd7b107f66f0fe88": {
+          "elsewhere_on_main": false,
+          "example": [
+            "audit/agentd-bootstrap-wire-20261123",
+            "cf46c20ca012fb65e49715e0a398bb5d35fcaeb1"
+          ],
+          "heads": 693,
+          "scanned": false
+        },
+        "8a85a1e433f29b1354b4ee3c73f27b85a1842b31": {
+          "elsewhere_on_main": false,
+          "example": [
+            "agents/20261020/ci-bazel-status-stage1",
+            "fad7f6b342e9a087bbc921862ba93f67b1873f51"
+          ],
+          "heads": 4447,
+          "scanned": false
+        },
+        "975dbb67ba3d41a3770a3e23ff3623ed0d173a2f": {
+          "elsewhere_on_main": false,
+          "example": [
+            "audit/neuron-runtime-20261001",
+            "a0df93cdfd28645b091fedae240963991d6d3fa3"
+          ],
+          "heads": 2,
+          "scanned": false
+        }
+      }
+    },
+    "codex-rs/hepta-neuron/src/multimodal_stem.rs": {
+      "heads": 1112,
+      "main": "624e4fcbd86d3d0b6604015db547d0a416b3afa9",
+      "same": 1112,
+      "variants": {
+        "624e4fcbd86d3d0b6604015db547d0a416b3afa9": {
+          "elsewhere_on_main": false,
+          "example": [
+            "agents/20261020/ci-bazel-status-stage1",
+            "fad7f6b342e9a087bbc921862ba93f67b1873f51"
+          ],
+          "heads": 1112,
+          "scanned": true
+        }
+      }
+    },
+    "codex-rs/hepta-neuron/src/runtime.rs": {
+      "heads": 5793,
+      "main": "2495a6f7ade8534c8a144e592d83171d78194311",
+      "same": 154,
+      "variants": {
+        "036a6244f9a63e129ad5a96e08290eb364d9c3bd": {
+          "elsewhere_on_main": false,
+          "example": [
+            "fix/hepta-borrowed-ci-identity-20261017",
+            "8355d476c382083de203dbc30557c512291b2296"
+          ],
+          "heads": 27,
+          "scanned": false
+        },
+        "096c287e6f2e7889558ada6032b34e9c39069929": {
+          "elsewhere_on_main": false,
+          "example": [
+            "integration/dot-cell-journal-readback-20261207",
+            "f9d12ea8137e4291d64299cb3911c139e224413a"
+          ],
+          "heads": 3,
+          "scanned": false
+        },
+        "0c94f12fa2316380117c7f6dd5225701da2804cc": {
+          "elsewhere_on_main": false,
+          "example": [
+            "ci/fix-fence-and-windows-runner-bootstrap-20261211-5760",
+            "8027d9b7a136f3b5d4cee9ec7a090771d665c11a"
+          ],
+          "heads": 42,
+          "scanned": false
+        },
+        "0f4ca72b46bf766aa1e08d096ba8c801ee527ce1": {
+          "elsewhere_on_main": false,
+          "example": [
+            "audit/hepta-split-evidence-integrity-20261012",
+            "4efff97d8f6a1a0e48d50d1e82db6608abf087c2"
+          ],
+          "heads": 19,
+          "scanned": false
+        },
+        "101cc8c0081f67b44b282abe990f51dc438d0f7c": {
+          "elsewhere_on_main": false,
+          "example": [
+            "audit/learning-ledger-20261002",
+            "d4211b98f1026ae44d9c0469b0adba52bff98f13"
+          ],
+          "heads": 11,
+          "scanned": false
+        },
+        "132475bec2439d87009a9196e6702717c7d0aea8": {
+          "elsewhere_on_main": false,
+          "example": [
+            "fix/hepta-split-posteffect-admission-20261013",
+            "730644db4f1b7cf4416efc9dcb95099c5646d03c"
+          ],
+          "heads": 1,
+          "scanned": false
+        },
+        "23e32b6783e16f06210590d585d44b129bd4c9f1": {
+          "elsewhere_on_main": false,
+          "example": [
+            "codex/matrix-rustsec-2026-probe-20261012",
+            "fde66bb6a61b0ddf217d42baa842193cbc76f3ab"
+          ],
+          "heads": 4,
+          "scanned": false
+        },
+        "2495a6f7ade8534c8a144e592d83171d78194311": {
+          "elsewhere_on_main": false,
+          "example": [
+            "codex/feature-readback-b139",
+            "785796309f8a899138348b1d3f472ddf89e0101b"
+          ],
+          "heads": 154,
+          "scanned": true
+        },
+        "3106dda4cb3307d03b8675a46783e41be986702b": {
+          "elsewhere_on_main": false,
+          "example": [
+            "codex/cell-split-ledger-trust-pins-20261011",
+            "aa0d5f9e863c0bd24b642b4eb2bb48528ea6220f"
+          ],
+          "heads": 15,
+          "scanned": false
+        },
+        "37d68a268a84b4b46edf2dda4ce45414973116c3": {
+          "elsewhere_on_main": false,
+          "example": [
+            "ci/hepta-2098-cns-prod-deny-preflight-20261015",
+            "85daca8be744e9f5c2524dc7e8035d082a0555e0"
+          ],
+          "heads": 155,
+          "scanned": false
+        },
+        "3a0b765955e35ba517bb71e0f2b89f25bb293154": {
+          "elsewhere_on_main": false,
+          "example": [
+            "research/neuron-withdrawn-terminal-20261208-043f",
+            "f5d0446c1309092d076a50bc9c7d85921adad4bc"
+          ],
+          "heads": 4,
+          "scanned": false
+        },
+        "48a2b5318b9358981cbdca0c1ab287d5f745d9fd": {
+          "elsewhere_on_main": false,
+          "example": [
+            "integration/rust-consolidation-next-5ad999",
+            "83e68fce309d7794ab0c8afa1622552f2f411622"
+          ],
+          "heads": 5,
+          "scanned": false
+        },
+        "5b4467eeb00c765dcd2a258b0f1aef2c1c3c5ce4": {
+          "elsewhere_on_main": false,
+          "example": [
+            "integration/rust-cell-split-memory-native-7e588",
+            "9286ef9e054fab0de51a5f8b57ad359914f8f44b"
+          ],
+          "heads": 2,
+          "scanned": false
+        },
+        "604cd80b5b0702923b677be7c31e97f0b0ce8f17": {
+          "elsewhere_on_main": false,
+          "example": [
+            "codex/hepta-bounded-inference-scale-20261009",
+            "ec1dcf104781d3296f90446eb61ca4490f00b41c"
+          ],
+          "heads": 5,
+          "scanned": false
+        },
+        "62b315c953bcce286661c9f7d64fa1fd5ed5c414": {
+          "elsewhere_on_main": false,
+          "example": [
+            "audit/cell-training-circuit-and-cas-20261204-3f50",
+            "6e1117692ca5c30515c1be1801123e4d997df8bf"
+          ],
+          "heads": 242,
+          "scanned": false
+        },
+        "71bc593cdbc1d4b4e8a629a48e41eb3c6262422d": {
+          "elsewhere_on_main": false,
+          "example": [
+            "codex/neuron-runtime-adversarial-20261001",
+            "816dbdc7a105c81e580f37da8f59447726472e8b"
+          ],
+          "heads": 1,
+          "scanned": false
+        },
+        "720dbb32ddc2e39110ee354eeafc5b6c8b4cdf1d": {
+          "elsewhere_on_main": false,
+          "example": [
+            "dot/cell-native-admission-v8-20261026",
+            "b899e46a07571a0cbc2b1f8487a1df3001e30313"
+          ],
+          "heads": 3,
+          "scanned": false
+        },
+        "79e226a38eeb680027216e013f07076bf4807b16": {
+          "elsewhere_on_main": false,
+          "example": [
+            "codex/cell-four-state-boundaries-20261108-2b2d",
+            "696de0df1f23fb6c07008bc390477bd27a84a363"
+          ],
+          "heads": 1,
+          "scanned": false
+        },
+        "8175883e636bbdbcd3f83d319830880555e49253": {
+          "elsewhere_on_main": false,
+          "example": [
+            "security/hepta-neuron-original-control-effect-deny-20261015",
+            "c77a928079ec48ad0c2ab7b7b3460c1abc7e2774"
+          ],
+          "heads": 1,
+          "scanned": false
+        },
+        "92667e5a400228f9c8368147cecd7f1ec9c0160a": {
+          "elsewhere_on_main": false,
+          "example": [
+            "audit/agentd-cell-host-native-20261202-84ee",
+            "f93b51a5217e3541f7c0314feea716e200573b25"
+          ],
+          "heads": 26,
+          "scanned": false
+        },
+        "9f7171f680130b0fd8fb64858522def740ded051": {
+          "elsewhere_on_main": false,
+          "example": [
+            "audit/neuron-runtime-20261001",
+            "a0df93cdfd28645b091fedae240963991d6d3fa3"
+          ],
+          "heads": 2,
+          "scanned": false
+        },
+        "ad7065cc791ee38e4fd9750549f3337293d4af8d": {
+          "elsewhere_on_main": false,
+          "example": [
+            "codex/cell-split-capture-pinned-root-20261017",
+            "747a2d4c956f4ffadab10ff3062500481fbf5860"
+          ],
+          "heads": 67,
+          "scanned": false
+        },
+        "bcb1a255b4f3805cd5f30caa2f999cbd23a91da9": {
+          "elsewhere_on_main": false,
+          "example": [
+            "codex/hepta-p0-p4-candidate-20261013",
+            "174c43db6e458c2364532f0d511467697841e311"
+          ],
+          "heads": 1,
+          "scanned": false
+        },
+        "d483e00a69756339254124a633eb4fdcd05664d7": {
+          "elsewhere_on_main": false,
+          "example": [
+            "agents/20261020/ci-bazel-status-stage1",
+            "fad7f6b342e9a087bbc921862ba93f67b1873f51"
+          ],
+          "heads": 4433,
+          "scanned": false
+        },
+        "d5a9d5e3077a8497102cb6cc47dfcc0680a92689": {
+          "elsewhere_on_main": false,
+          "example": [
+            "codex/evolution-convergence-20260928",
+            "40033b85ddfec8453f17af7d9a319b8294a01c18"
+          ],
+          "heads": 17,
+          "scanned": false
+        },
+        "dc639d62dec7bd80f87d60b47cfc9eb5c55758c5": {
+          "elsewhere_on_main": false,
+          "example": [
+            "feat/cell-cpu-observer-20261208-043f",
+            "94d6ea6f82241a0104d54d6ab2bb3d3e7eaa3ad6"
+          ],
+          "heads": 9,
+          "scanned": false
+        },
+        "dfab86c9d70e41f2d75603af767ef3cfa7914f79": {
+          "elsewhere_on_main": false,
+          "example": [
+            "audit/agentd-bootstrap-wire-20261123",
+            "cf46c20ca012fb65e49715e0a398bb5d35fcaeb1"
+          ],
+          "heads": 317,
+          "scanned": false
+        },
+        "e4c6139f97f394acbe6c2ea28731971217337d6c": {
+          "elsewhere_on_main": false,
+          "example": [
+            "codex/hepta-physical-batch-route-fence-20261012",
+            "7422ab6aa827c6c6c9aecb5592b325724ccc9f72"
+          ],
+          "heads": 7,
+          "scanned": false
+        },
+        "f1b55d581160890448b04724bdf1ecd8dfcfaa12": {
+          "elsewhere_on_main": false,
+          "example": [
+            "work/product-convergence-20260923",
+            "1c0a7c3ec1ab0cecfe9517a015e32e0b5e09afce"
+          ],
+          "heads": 1,
+          "scanned": false
+        },
+        "f21c950414defce86437b7ae9da3d2a7bb679e9f": {
+          "elsewhere_on_main": false,
+          "example": [
+            "audit/dense-native-evidence-20261201-d965",
+            "2fc526cdd34bd651b8b150914454ecd6845abde8"
+          ],
+          "heads": 115,
+          "scanned": false
+        },
+        "f4a8a20c90fb576e3c274a42d50f4e6826ceaf17": {
+          "elsewhere_on_main": false,
+          "example": [
+            "research/neural-owner-continuation-20261208-043f",
+            "5e00a4ede13370a26ae7eb93a37ac087732dc319"
+          ],
+          "heads": 1,
+          "scanned": false
+        },
+        "f9162ebee9401805bdfa7ed5ee0d2f5f2038971a": {
+          "elsewhere_on_main": false,
+          "example": [
+            "ci/hepta-2142-deep-observer-early-native-20261015",
+            "8de0f3a5953f77999faaa87e5b5411479571dea1"
+          ],
+          "heads": 102,
+          "scanned": false
+        }
+      }
+    },
+    "codex-rs/hepta-neuron/src/shared_encoder.rs": {
+      "heads": 1112,
+      "main": "de693d7e60bbee25ce132f63c6c93d643e65f5a7",
+      "same": 50,
+      "variants": {
+        "195d93e81308b33662dc4dcba0516aa1d5071f3e": {
+          "elsewhere_on_main": false,
+          "example": [
+            "agents/20261020/ci-bazel-status-stage1",
+            "fad7f6b342e9a087bbc921862ba93f67b1873f51"
+          ],
+          "heads": 288,
+          "scanned": false
+        },
+        "29d818857df1f4f72353a828664d04797efdc62c": {
+          "elsewhere_on_main": false,
+          "example": [
+            "audit/cell-training-circuit-and-cas-20261204-3f50",
+            "6e1117692ca5c30515c1be1801123e4d997df8bf"
+          ],
+          "heads": 177,
+          "scanned": true
+        },
+        "36a51db6c5d1c56b3f87259c7dad69302814a5c7": {
+          "elsewhere_on_main": false,
+          "example": [
+            "codex/memory-meta-checked-ledger-fixture-20261021",
+            "36af7815f33845f01aa3c3884591ab40725c3ffb"
+          ],
+          "heads": 19,
+          "scanned": false
+        },
+        "3fa4cf3a9ec7c7411ace8fafb0b7749e78db34b4": {
+          "elsewhere_on_main": false,
+          "example": [
+            "audit/cell-history-compile-failed-17cc-20261203-3f50",
+            "17cc4c68c103fc89bd78cc8e244f3f23bae30603"
+          ],
+          "heads": 9,
+          "scanned": false
+        },
+        "598a42a83df65c920d05923ab717a0b7337661b8": {
+          "elsewhere_on_main": false,
+          "example": [
+            "draft/cell-authorized-continuation-20261207-5ff3",
+            "38143da88ae75f76c24aff25f157cb1c63431d00"
+          ],
+          "heads": 218,
+          "scanned": false
+        },
+        "63feccfa47111c384420d9ffba682cc8ac6167fc": {
+          "elsewhere_on_main": false,
+          "example": [
+            "fix/artifact-current-closure-20261204-3f50",
+            "4301b3916b6548b7e0f977ad25e6c64c60ca896c"
+          ],
+          "heads": 7,
+          "scanned": false
+        },
+        "7c9e290bae15069d5ac131b656b15f895bf1e071": {
+          "elsewhere_on_main": false,
+          "example": [
+            "integration/hepta-rust-validation-20261117-59d82",
+            "d2422433dccc232e10256973df68823331928a28"
+          ],
+          "heads": 1,
+          "scanned": false
+        },
+        "80a4cf5bdc72637dbf493f4e14e99fa3cbaa5bc6": {
+          "elsewhere_on_main": false,
+          "example": [
+            "integration/rust-consolidation-next-5ad999",
+            "83e68fce309d7794ab0c8afa1622552f2f411622"
+          ],
+          "heads": 6,
+          "scanned": false
+        },
+        "823e7e5dcc686b5d71a1a2ed6f4de8f7e5caa555": {
+          "elsewhere_on_main": false,
+          "example": [
+            "fix/windows-native-tls-error-source-22661",
+            "585d9d04aaf5b4a7aad92af0269df3a0c4704a83"
+          ],
+          "heads": 1,
+          "scanned": false
+        },
+        "9b5c653c558fd07cb71b3d7598bb64d4ffa1a138": {
+          "elsewhere_on_main": false,
+          "example": [
+            "audit/cell-training-integrity-20261202-17dd",
+            "76507072ca18ba0b128acf2086142021305ad051"
+          ],
+          "heads": 5,
+          "scanned": false
+        },
+        "a4d1d3dfe31e5aff5a48447b894371ac9e5e5348": {
+          "elsewhere_on_main": false,
+          "example": [
+            "audit/agentd-cell-host-native-20261202-84ee",
+            "f93b51a5217e3541f7c0314feea716e200573b25"
+          ],
+          "heads": 12,
+          "scanned": false
+        },
+        "afe57dcf5e04ddcdd5cf41bd01d12060d0872b5a": {
+          "elsewhere_on_main": false,
+          "example": [
+            "integration/dot-cell-journal-readback-20261207",
+            "f9d12ea8137e4291d64299cb3911c139e224413a"
+          ],
+          "heads": 3,
+          "scanned": false
+        },
+        "ce54d0fb3de3d7948f14be3265a6ab589a53379e": {
+          "elsewhere_on_main": false,
+          "example": [
+            "audit/agentd-bootstrap-wire-20261123",
+            "cf46c20ca012fb65e49715e0a398bb5d35fcaeb1"
+          ],
+          "heads": 315,
+          "scanned": false
+        },
+        "cec2720fafd682e02bcc42b44a08dd63ac316504": {
+          "elsewhere_on_main": false,
+          "example": [
+            "integrate/main-shared-membership-20261203-3f50",
+            "8456afe2fd6b645cb6e9f2118b36c1d1e359f35e"
+          ],
+          "heads": 1,
+          "scanned": false
+        },
+        "de693d7e60bbee25ce132f63c6c93d643e65f5a7": {
+          "elsewhere_on_main": false,
+          "example": [
+            "fix/rust-cell-native-receipt-validation-20261213-6004",
+            "60170f91ab620c873da22bb032c811f8d171dc7a"
+          ],
+          "heads": 50,
+          "scanned": true
+        }
+      }
+    },
+    "codex-rs/hepta-neuron/src/weight_edit.rs": {
+      "heads": 200,
+      "main": "3deb8df3bb722d27858d9dd0929b35af0ba8ed06",
+      "same": 199,
+      "variants": {
+        "3deb8df3bb722d27858d9dd0929b35af0ba8ed06": {
+          "elsewhere_on_main": false,
+          "example": [
+            "ci/fix-fence-and-windows-runner-bootstrap-20261211-5760",
+            "8027d9b7a136f3b5d4cee9ec7a090771d665c11a"
+          ],
+          "heads": 199,
+          "scanned": true
+        },
+        "958cba75a8617f271de0944f4c620a02f2f701e2": {
+          "elsewhere_on_main": false,
+          "example": [
+            "integration/rust-consolidation-79-qualified-candidates-20261209-5679",
+            "911736dba80fa0d6ea3778242eba41e600315aac"
+          ],
+          "heads": 1,
+          "scanned": false
+        }
+      }
+    },
+    "experiments/multimodal_output_portfolio/control.py": {
+      "heads": 305,
+      "main": null,
+      "same": 0,
+      "variants": {
+        "6d101ff15c932c134a7768de6d70696a3b6edfb6": {
+          "elsewhere_on_main": false,
+          "example": [
+            "audit/agentd-bootstrap-wire-20261123",
+            "cf46c20ca012fb65e49715e0a398bb5d35fcaeb1"
+          ],
+          "heads": 305,
+          "scanned": false
+        }
+      }
+    },
+    "experiments/multimodal_output_portfolio/control/finite_control.py": {
+      "heads": 1,
+      "main": null,
+      "same": 0,
+      "variants": {
+        "1bd4f5db28ad0526a7d7df58fa5ced946a535932": {
+          "elsewhere_on_main": false,
+          "example": [
+            "research/ndu-controlled-generation-20261213",
+            "7926896ab2d42d2070abda1d01a15ce7090387d6"
+          ],
+          "heads": 1,
+          "scanned": true
+        }
+      }
+    },
+    "experiments/multimodal_output_portfolio/control/neural/v2/run_control_v2.py": {
+      "heads": 1,
+      "main": null,
+      "same": 0,
+      "variants": {
+        "362b42c08024f48048e3ae1377799ea4b4544cba": {
+          "elsewhere_on_main": false,
+          "example": [
+            "research/ndu-controlled-generation-20261213",
+            "7926896ab2d42d2070abda1d01a15ce7090387d6"
+          ],
+          "heads": 1,
+          "scanned": true
+        }
+      }
+    },
+    "experiments/multimodal_output_portfolio/control/portfolio_qp.py": {
+      "heads": 1,
+      "main": null,
+      "same": 0,
+      "variants": {
+        "347465ed8b4f5a3805b43e9c6b2c6f33139c41a8": {
+          "elsewhere_on_main": false,
+          "example": [
+            "research/ndu-controlled-generation-20261213",
+            "7926896ab2d42d2070abda1d01a15ce7090387d6"
+          ],
+          "heads": 1,
+          "scanned": true
+        }
+      }
+    },
+    "experiments/multimodal_output_portfolio/control/real_backbone/muni_flow_cursor/hia_flow_budget.py": {
+      "heads": 1,
+      "main": null,
+      "same": 0,
+      "variants": {
+        "618590f3db5d63b7b76aa7d7544a65279cd7d4bb": {
+          "elsewhere_on_main": false,
+          "example": [
+            "research/ndu-controlled-generation-20261213",
+            "7926896ab2d42d2070abda1d01a15ce7090387d6"
+          ],
+          "heads": 1,
+          "scanned": true
+        }
+      }
+    },
+    "experiments/multimodal_output_portfolio/controlled_model.py": {
+      "heads": 305,
+      "main": null,
+      "same": 0,
+      "variants": {
+        "c10de67b4d1ceaf52bcc9131cf6fd82c678f6062": {
+          "elsewhere_on_main": false,
+          "example": [
+            "audit/agentd-bootstrap-wire-20261123",
+            "cf46c20ca012fb65e49715e0a398bb5d35fcaeb1"
+          ],
+          "heads": 305,
+          "scanned": false
+        }
+      }
+    },
+    "experiments/multimodal_output_portfolio/generation_control.py": {
+      "heads": 305,
+      "main": null,
+      "same": 0,
+      "variants": {
+        "a16634ce63d889863ac25601cb984ef5421dd1b5": {
+          "elsewhere_on_main": false,
+          "example": [
+            "audit/agentd-bootstrap-wire-20261123",
+            "cf46c20ca012fb65e49715e0a398bb5d35fcaeb1"
+          ],
+          "heads": 305,
+          "scanned": false
+        }
+      }
+    },
+    "experiments/multimodal_output_portfolio/v11/routing/native.py": {
+      "heads": 1,
+      "main": null,
+      "same": 0,
+      "variants": {
+        "2b268d4c2a538b6739ea2adf9ac657a39ca4d8eb": {
+          "elsewhere_on_main": false,
+          "example": [
+            "research/ndu-omni-joint-law-v9-20261213",
+            "e9baf6fcbb332b3cfdbb7db47e6e487de31d2637"
+          ],
+          "heads": 1,
+          "scanned": true
+        }
+      }
+    },
+    "experiments/multimodal_output_portfolio/v6/continuation_native.rs": {
+      "heads": 202,
+      "main": "6fff03e3fc5b7955a43bfda0f20a3e45a3a359d5",
+      "same": 200,
+      "variants": {
+        "6fff03e3fc5b7955a43bfda0f20a3e45a3a359d5": {
+          "elsewhere_on_main": false,
+          "example": [
+            "ci/fix-fence-and-windows-runner-bootstrap-20261211-5760",
+            "8027d9b7a136f3b5d4cee9ec7a090771d665c11a"
+          ],
+          "heads": 200,
+          "scanned": true
+        },
+        "78e3e176240c240eea3cf2886b82f25f1c5b4027": {
+          "elsewhere_on_main": false,
+          "example": [
+            "research/ndu-continuation-admission-20261104",
+            "943aa1c69dbfd696763f45ef24c5d3d491f56e19"
+          ],
+          "heads": 2,
+          "scanned": false
+        }
+      }
+    },
+    "experiments/multimodal_output_portfolio/v7/runtime/cloud.py": {
+      "heads": 2,
+      "main": null,
+      "same": 0,
+      "variants": {
+        "dfb347f6db0087353321cfdbf243ad706353682d": {
+          "elsewhere_on_main": false,
+          "example": [
+            "research/ndu-omni-feedback-v7-20261212",
+            "54d88766abcdf72399b77e1e2dcf93a24a2adacf"
+          ],
+          "heads": 2,
+          "scanned": true
+        }
+      }
+    },
+    "experiments/multimodal_output_portfolio/v9/mp1.py": {
+      "heads": 1,
+      "main": null,
+      "same": 0,
+      "variants": {
+        "7ea486698e472c5b76a43cfeeed6aed7b71a3c75": {
+          "elsewhere_on_main": false,
+          "example": [
+            "research/ndu-omni-joint-law-v9-20261213",
+            "e9baf6fcbb332b3cfdbb7db47e6e487de31d2637"
+          ],
+          "heads": 1,
+          "scanned": true
+        }
+      }
+    },
+    "experiments/shared_stem_cell/multimodal_real_encoder.py": {
+      "heads": 76,
+      "main": null,
+      "same": 0,
+      "variants": {
+        "4c1040d12a17f74fc179ebbfe0d4dec6fbf8ccd4": {
+          "elsewhere_on_main": false,
+          "example": [
+            "fix/e1-text-only-no-codec-runtime-20261016",
+            "ec889943bbc990dce34c8546ad013fefe7fc7a78"
+          ],
+          "heads": 74,
+          "scanned": false
+        },
+        "8c2761dbc0cb23bb2b10270a46a9eef408c1b1a3": {
+          "elsewhere_on_main": false,
+          "example": [
+            "research/ndu-tree-p0-p6-20261014",
+            "764925bb29b9363365c29cdd02ffae4c82d4ddc4"
+          ],
+          "heads": 2,
+          "scanned": false
+        }
+      }
+    },
+    "qualification/hcsn_training/joint_outputs.py": {
+      "heads": 1,
+      "main": null,
+      "same": 0,
+      "variants": {
+        "da9af518a49f0b5feed7f85b2c38e40c34e89ca8": {
+          "elsewhere_on_main": false,
+          "example": [
+            "codex/learning-production-wiring-6ec-20261109-898e",
+            "861b846229361403d5b1bb3a26d29da756f1391d"
+          ],
+          "heads": 1,
+          "scanned": false
+        }
+      }
+    },
+    "qualification/stem-cell-v1/multimodal_stem_v1.py": {
+      "heads": 305,
+      "main": null,
+      "same": 0,
+      "variants": {
+        "8bcc55d704dc6c24164f2ff11478e9ebaaa69885": {
+          "elsewhere_on_main": false,
+          "example": [
+            "audit/agentd-bootstrap-wire-20261123",
+            "cf46c20ca012fb65e49715e0a398bb5d35fcaeb1"
+          ],
+          "heads": 305,
+          "scanned": false
+        }
+      }
+    },
+    "qualification/stem-cell-v1/shared_encoder_batch.py": {
+      "heads": 2,
+      "main": null,
+      "same": 0,
+      "variants": {
+        "5ef14843b3b0f01aa70ec5ade2de81534eaaf7b7": {
+          "elsewhere_on_main": false,
+          "example": [
+            "research/stem-cell-six-stage-learning-native-20261012",
+            "e309ae71b216c05388b1f5525978b6f00c3b59eb"
+          ],
+          "heads": 1,
+          "scanned": false
+        },
+        "8ba586e2c593e8a4b5b08bdb79907b9107bc5f75": {
+          "elsewhere_on_main": false,
+          "example": [
+            "integration/stem-matrix-security-20261012",
+            "e4222b383aca292b5b0a97d80618bdd036fac0a8"
+          ],
+          "heads": 1,
+          "scanned": false
+        }
+      }
+    },
+    "research/ndu-portfolio-control/20261209/joint-generator-common-primal-f5db/generator_owner.py": {
+      "heads": 1,
+      "main": null,
+      "same": 0,
+      "variants": {
+        "c9aa82e32565a16d56b1d93f51fea141248a1747": {
+          "elsewhere_on_main": false,
+          "example": [
+            "research/ndu-observable-control-20261209-f5db",
+            "1b589b66b4e342200ef595b4c49cd1fad2de4e63"
+          ],
+          "heads": 1,
+          "scanned": false
+        }
+      }
+    }
+  }
+}
