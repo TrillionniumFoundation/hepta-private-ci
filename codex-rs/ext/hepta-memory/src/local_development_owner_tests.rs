@@ -76,7 +76,12 @@ async fn prepared_owner_inputs() -> (
 ) {
     let temp = TempDir::new().expect("temp");
     let fleet_root = temp.path().join("fleet");
+    #[cfg(windows)]
+    let _fleet_directory = codex_utils_path::open_private_state_directory(&fleet_root)
+        .expect("private fixture fleet root");
+    #[cfg(not(windows))]
     fs::create_dir_all(&fleet_root).expect("fleet root");
+    let fleet_root = fs::canonicalize(&fleet_root).expect("canonical fleet root");
     let fleet = HeptaFleetRoot::parse(fleet_root).expect("fleet");
     let owner_id = AgentId::parse("00000000-0000-4000-8000-000000000919").expect("owner id");
     let store = CognitiveStore::open(&fleet.layout().agent(&owner_id))
@@ -229,7 +234,12 @@ async fn explicit_owner_writes_bound_witness_and_replays_without_registration() 
 async fn explicit_owner_expires_bound_lease_and_fences_old_admission() {
     let temp = TempDir::new().expect("temp");
     let fleet_root = temp.path().join("fleet");
+    #[cfg(windows)]
+    let _fleet_directory = codex_utils_path::open_private_state_directory(&fleet_root)
+        .expect("private fixture fleet root");
+    #[cfg(not(windows))]
     fs::create_dir_all(&fleet_root).expect("fleet root");
+    let fleet_root = fs::canonicalize(&fleet_root).expect("canonical fleet root");
     let fleet = HeptaFleetRoot::parse(fleet_root).expect("fleet");
     let owner_id = AgentId::parse("00000000-0000-4000-8000-000000000920").expect("owner id");
     let store = CognitiveStore::open(&fleet.layout().agent(&owner_id))
@@ -245,7 +255,12 @@ async fn explicit_owner_expires_bound_lease_and_fences_old_admission() {
     let checkpoint = checkpoint(current_fence.clone());
     let other_temp = TempDir::new().expect("other temp");
     let other_root = other_temp.path().join("fleet");
+    #[cfg(windows)]
+    let _other_fleet_directory = codex_utils_path::open_private_state_directory(&other_root)
+        .expect("private fixture other fleet root");
+    #[cfg(not(windows))]
     fs::create_dir_all(&other_root).expect("other fleet root");
+    let other_root = fs::canonicalize(&other_root).expect("canonical other fleet root");
     let other_fleet = HeptaFleetRoot::parse(other_root).expect("other fleet");
     let other_store = CognitiveStore::open(&other_fleet.layout().agent(&owner_id))
         .await
@@ -390,7 +405,12 @@ async fn explicit_owner_expires_bound_lease_and_fences_old_admission() {
 async fn explicit_owner_rejects_unbound_lease_expiry() {
     let temp = TempDir::new().expect("temp");
     let fleet_root = temp.path().join("fleet");
+    #[cfg(windows)]
+    let _fleet_directory = codex_utils_path::open_private_state_directory(&fleet_root)
+        .expect("private fixture fleet root");
+    #[cfg(not(windows))]
     fs::create_dir_all(&fleet_root).expect("fleet root");
+    let fleet_root = fs::canonicalize(&fleet_root).expect("canonical fleet root");
     let fleet = HeptaFleetRoot::parse(fleet_root).expect("fleet");
     let owner_id = AgentId::parse("00000000-0000-4000-8000-000000000921").expect("owner id");
     let store = CognitiveStore::open(&fleet.layout().agent(&owner_id))

@@ -320,7 +320,12 @@ mod tests {
 
     async fn opened_store(temp: &TempDir) -> CognitiveStore {
         let fleet_root = temp.path().join("fleet");
+        #[cfg(windows)]
+        let _fleet_directory = codex_utils_path::open_private_state_directory(&fleet_root)
+            .expect("private fixture fleet root");
+        #[cfg(not(windows))]
         fs::create_dir_all(&fleet_root).expect("fleet root");
+        let fleet_root = fs::canonicalize(&fleet_root).expect("canonical fleet root");
         let fleet = HeptaFleetRoot::parse(fleet_root).expect("fleet");
         let owner = AgentId::parse("00000000-0000-4000-8000-000000000916").expect("owner");
         CognitiveStore::open(&fleet.layout().agent(&owner))

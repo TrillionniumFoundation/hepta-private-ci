@@ -110,6 +110,10 @@ async fn fixture(
 ) {
     let temp = tempfile::tempdir().unwrap();
     let fleet = temp.path().join("fleet");
+    #[cfg(windows)]
+    let _fleet_directory =
+        codex_utils_path::open_private_state_directory(&fleet).expect("private fixture fleet root");
+    #[cfg(not(windows))]
     std::fs::create_dir_all(&fleet).unwrap();
     // The macOS TMPDIR may contain /var -> /private/var indirection.
     // Resolve the fixture parent; production canonical-path checks remain strict.

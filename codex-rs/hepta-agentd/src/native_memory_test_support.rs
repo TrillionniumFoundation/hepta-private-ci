@@ -36,7 +36,14 @@ pub(crate) struct Fixture {
 pub(crate) async fn fixture() -> Fixture {
     let temp = tempfile::tempdir().unwrap();
     let owner = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2cff").unwrap();
-    let fleet = HeptaFleetRoot::parse(temp.path().join("fleet")).unwrap();
+    let fleet_root = temp.path().join("fleet");
+    #[cfg(windows)]
+    let _fleet_directory = codex_utils_path::open_private_state_directory(&fleet_root)
+        .expect("private fixture fleet root");
+    #[cfg(not(windows))]
+    std::fs::create_dir(&fleet_root).expect("fixture fleet root");
+    let fleet =
+        HeptaFleetRoot::parse(fleet_root.canonicalize().expect("canonical fleet root")).unwrap();
     let store = CognitiveStore::open(&fleet.layout().agent(&owner))
         .await
         .unwrap();
