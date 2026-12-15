@@ -73,3 +73,16 @@ python -B offset.py "$RUN" fresh offset-new.json --emit adjusted
 python -B hull.py "$RUN" fresh hull-new.json --emit compact
 python -B export.py "$RUN" compact export-new.json "$HEPTA"
 ~~~
+
+### 不依赖重新拟合的复核
+
+[patches.json](patches.json) 仅含从第 243 行起的连续 14 或 15 行小端 float32 词表权重，以 Base64 保存。原文件必须是上面两份固定权重。用 Python 标准库即可从 [重建程序](rebuild.py) 核对原文件、写入范围和全部 22 份派生文件的既有 SHA-256。每次新建输出目录，源文件保持只读。八个低幅度版本另有 [舍入距离证明](../radius/README.zh-CN.md)。
+
+~~~bash
+scratch=$(mktemp -d)
+python -B rebuild.py "$RUN" --out "$scratch/restored"
+python -B ../radius/radius.py "$RUN" "$scratch/restored/compact"
+python -B export.py "$RUN" "$scratch/restored/compact" "$scratch/export.json" "$HEPTA"
+~~~
+
+若已在同一目录下从头生成 fresh、adjusted、compact，可用 `python -B rebuild.py "$RUN" --pack .` 输出对应的重建包到标准输出。若新结果与任何一个归档摘要不同，程序会停止。

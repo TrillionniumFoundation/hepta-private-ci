@@ -233,4 +233,4 @@ if __name__=='__main__':
     if args.show:sys.stdout.write(message)
     else:
         assert (HERE/'results.json').read_text()==message
-        print('verified 8 distance certificates, 120 stored rows and an FP32 counterexample')
+        print('verified 8 distance bounds, 120 stored rows and an FP32 counterexample')
