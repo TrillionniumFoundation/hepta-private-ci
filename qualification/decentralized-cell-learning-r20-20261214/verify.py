@@ -89,6 +89,7 @@ assert source==(p/'merged.hia').read_bytes()
     execute('drift','check.py')
     execute('referral','check.py')
     execute('lazy','check.py')
+    execute('v2bound','check.py')
     execute('portfolio','test.py')
     assert json.loads(execute('portfolio','cross.py'))==read('portfolio/cross.json')
     execute('deadline','check.py',*(['--replay'] if args.deep else []))
@@ -98,7 +99,7 @@ assert source==(p/'merged.hia').read_bytes()
     execute('channel','test.py')
     assert json.loads(execute('channel','review.py'))==read('channel/review.json')
     assert sum(t['paths'] for t in read('channel/composed.json')['paired'].values())==18280
-    for folder in ('arguments','arrays'):
+    for folder in ('arguments','arrays','argsreview'):
         for cmd in ('test.py','check.py'):execute(folder,cmd)
     assert json.loads(execute('drift','value.py'))==read('drift/value.json')
     assert read('sequence/stop.json')['conditional_bounds'][0][1]==10961
@@ -132,6 +133,7 @@ assert source==(p/'merged.hia').read_bytes()
 
 def validate(args,temp):
     integrity()
+    execute('overlap','check.py',*([args.tau] if args.tau else []))
     contracts(args)
     execute('teaching','audit.py',*(['--deep'] if args.deep else []))
     execute('bounds','learning_review.py','--telecom',ROOT/'telecom','--output',temp/'review.json')
@@ -141,6 +143,7 @@ def validate(args,temp):
         assert json.loads(execute('organization','partition.py'))==read('organization/partition.json')
     if args.chain:
         if args.deep:
+            assert json.loads(execute('v2bound','evaluate.py',args.chain))==read('v2bound/bounds.json')
             assert json.loads(execute('power','optimal.py',args.chain))==read('power/results.json')
         flags=['--r17',R17,'--r19',R19,'--chain',args.chain]
         execute('expansion','analyze.py','--root',ROOT,'--chain',args.chain)
