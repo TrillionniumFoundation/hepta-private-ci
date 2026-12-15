@@ -1551,3 +1551,7 @@ fn sdk_database_and_journal_links_are_rejected_before_sqlite_open() -> TestResul
     }
     Ok(())
 }
+
+#[cfg(unix)]
+#[path = "support/outbound_attempt_budget.rs"]
+mod outbound_attempt_budget;
