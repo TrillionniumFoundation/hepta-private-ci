@@ -865,13 +865,25 @@ def bind_cli(evidence, metadata):
 
 
 def native_junit_path(root, metadata):
-    target = metadata.get("target_directory")
+    workspace = metadata.get("workspace_root")
     require(
-        isinstance(target, str) and Path(target).is_absolute(),
-        "Cargo omitted its actual target directory",
+        isinstance(workspace, str)
+        and Path(workspace).is_absolute()
+        and Path(workspace).resolve() == (Path(root) / "codex-rs").resolve(),
+        "Cargo workspace differs from the private source",
     )
+    workspace = Path(workspace).resolve()
     config = tomllib.loads(
-        (Path(root) / "codex-rs/.config/nextest.toml").read_text(encoding="utf-8")
+        (workspace / ".config/nextest.toml").read_text(encoding="utf-8")
+    )
+    # nextest 0.9.111 resolves store.dir from the workspace, independently of
+    # Cargo's build target directory, then appends the selected profile name.
+    store = config.get("store", {}).get("dir", "target/nextest")
+    require(isinstance(store, str) and store, "nextest store directory is absent")
+    store = Path(store)
+    require(
+        not store.is_absolute() and ".." not in store.parts,
+        "nextest store escapes the private workspace",
     )
     profile = config.get("profile", {}).get("local", {})
     relative = profile.get("junit", {}).get("path")
@@ -884,7 +896,7 @@ def native_junit_path(root, metadata):
         not path.is_absolute() and ".." not in path.parts,
         "JUnit path escapes its original profile directory",
     )
-    return Path(target).resolve() / "nextest" / "local" / path
+    return workspace / store / "local" / path
 
 
 def native_test(evidence, label, packages, metadata, feature=False):

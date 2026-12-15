@@ -9,7 +9,9 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
+from unittest.mock import patch
 
 SCRIPT = Path(__file__).with_name("hepta_native_repair.py")
 SPEC = importlib.util.spec_from_file_location("hepta_native_repair", SCRIPT)
@@ -280,7 +282,7 @@ class PrivateGitEvidenceTests(unittest.TestCase):
         self.assertEqual(result["exit_code"], 124)
         self.assertIn("not_run", result)
 
-    def test_nondefault_cargo_target_controls_original_junit_location(self):
+    def test_nondefault_cargo_target_does_not_move_original_nextest_store(self):
         evidence = self.evidence()
         config = evidence.root / "codex-rs/.config"
         config.mkdir()
@@ -288,13 +290,93 @@ class PrivateGitEvidenceTests(unittest.TestCase):
             '[profile.local.junit]\npath = "junit.xml"\n'
         )
         target = self.directory / "external-cargo-target"
+        workspace = evidence.root / "codex-rs"
         actual = repair.native_junit_path(
-            evidence.root, {"target_directory": str(target)}
+            evidence.root,
+            {"workspace_root": str(workspace), "target_directory": str(target)},
         )
-        self.assertEqual(actual, target / "nextest/local/junit.xml")
-        self.assertNotEqual(
-            actual, evidence.root / "codex-rs/target/nextest/local/junit.xml"
+        self.assertEqual(actual, workspace / "target/nextest/local/junit.xml")
+        self.assertNotEqual(actual, target / "nextest/local/junit.xml")
+
+    def test_declared_store_and_relative_junit_path_follow_original_config(self):
+        evidence = self.evidence()
+        workspace = evidence.root / "codex-rs"
+        (workspace / ".config").mkdir()
+        (workspace / ".config/nextest.toml").write_text(
+            '[store]\ndir = "reports/nextest"\n'
+            '[profile.local.junit]\npath = "results/junit.xml"\n'
         )
+        self.assertEqual(
+            repair.native_junit_path(evidence.root, {"workspace_root": str(workspace)}),
+            workspace / "reports/nextest/local/results/junit.xml",
+        )
+
+    def test_nextest_store_cannot_escape_the_private_workspace(self):
+        evidence = self.evidence()
+        workspace = evidence.root / "codex-rs"
+        (workspace / ".config").mkdir()
+        for store in ("../outside", str(self.directory / "outside"), "", 7):
+            with self.subTest(store=store):
+                (workspace / ".config/nextest.toml").write_text(
+                    "[store]\ndir = " + json.dumps(store) + "\n"
+                    '[profile.local.junit]\npath = "junit.xml"\n'
+                )
+                with self.assertRaises(ValueError):
+                    repair.native_junit_path(
+                        evidence.root, {"workspace_root": str(workspace)}
+                    )
+
+    def test_junit_workspace_must_match_the_exact_private_source(self):
+        evidence = self.evidence()
+        for metadata in (
+            {},
+            {"workspace_root": "codex-rs"},
+            {"workspace_root": str(self.checkout / "codex-rs")},
+        ):
+            with self.subTest(metadata=metadata), self.assertRaises(ValueError):
+                repair.native_junit_path(evidence.root, metadata)
+
+    def test_native_receipt_reads_the_workspace_store_with_external_build_target(self):
+        evidence = self.evidence()
+        workspace = evidence.root / "codex-rs"
+        (workspace / ".config").mkdir()
+        (workspace / ".config/nextest.toml").write_text(
+            '[profile.local.junit]\npath = "junit.xml"\n'
+        )
+        inventory = EvidenceValidationTests().inventory()
+        repair.write_json(evidence.out / "listed.json", inventory)
+
+        def execute(*args, **kwargs):
+            started = time.time_ns()
+            junit = workspace / "target/nextest/local/junit.xml"
+            junit.parent.mkdir(parents=True)
+            junit.write_text(
+                '<testsuites><testsuite><testcase classname="pkg" name="pass"/>'
+                "</testsuite></testsuites>"
+            )
+            return {
+                "exit_code": 0,
+                "started_unix_ns": started,
+                "finished_unix_ns": time.time_ns(),
+            }
+
+        with (
+            patch.object(evidence, "checked", return_value={"stdout": "listed.json"}),
+            patch.object(evidence, "run", side_effect=execute),
+        ):
+            repair.native_test(
+                evidence,
+                "fixture-native",
+                {"pkg"},
+                {
+                    "workspace_root": str(workspace),
+                    "target_directory": str(self.directory / "external-cargo-target"),
+                },
+            )
+        self.assertTrue(
+            evidence.summary["native"]["fixture-native"]["exact_identity_pass"]
+        )
+        self.assertTrue((evidence.out / "fixture-native.junit.xml").is_file())
 
     def test_rust_commands_cannot_use_pid_termination_budget(self):
         evidence = self.evidence()
