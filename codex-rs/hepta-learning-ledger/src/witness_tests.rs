@@ -173,3 +173,11 @@ fn complete_unconfirmed_witness_frame_requires_successful_recovery_sync() {
         (HEADER + FRAME) as u64
     );
 }
+
+impl LedgerWitnessStore {
+    // This method exists only in the cfg(test) module. It changes no File or
+    // lock and cannot replace the real ledger append/sync being exercised.
+    pub(crate) fn fail_next_advance_write_for_test(&mut self) {
+        self.fail_next_advance_write = true;
+    }
+}

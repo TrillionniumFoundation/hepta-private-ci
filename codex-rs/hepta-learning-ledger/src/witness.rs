@@ -51,6 +51,8 @@ pub struct LedgerWitnessStore {
     length: u64,
     history_digest: Digest32,
     poisoned: bool,
+    #[cfg(test)]
+    fail_next_advance_write: bool,
 }
 
 impl LedgerWitnessStore {
@@ -75,6 +77,8 @@ impl LedgerWitnessStore {
             length: HEADER as u64,
             history_digest: Digest32::of_bytes(&header),
             poisoned: false,
+            #[cfg(test)]
+            fail_next_advance_write: false,
         })
     }
 
@@ -135,6 +139,8 @@ impl LedgerWitnessStore {
             length: cursor,
             history_digest,
             poisoned: false,
+            #[cfg(test)]
+            fail_next_advance_write: false,
         })
     }
 
@@ -264,6 +270,10 @@ impl LedgerWitnessStore {
         self.poisoned = true;
         if self.file.seek(SeekFrom::End(0))? != self.length {
             return Err(DurableLedgerError::Corrupt);
+        }
+        #[cfg(test)]
+        if std::mem::take(&mut self.fail_next_advance_write) {
+            return Err(DurableLedgerError::Indeterminate);
         }
         self.file
             .write_all(&frame)

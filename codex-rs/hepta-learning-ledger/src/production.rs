@@ -75,6 +75,10 @@ pub use history::DatasetHistoryReplayBoundsV1;
 #[path = "production_current.rs"]
 mod current;
 
+#[path = "production_reconciliation.rs"]
+mod reconciliation;
+pub use reconciliation::CommittedLearningAppendV1;
+
 const MAX_PRODUCTION_CANDIDATES: usize = 128;
 
 #[derive(Clone, Debug, Eq, PartialEq)]
