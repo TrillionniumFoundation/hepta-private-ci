@@ -61,6 +61,15 @@ impl AgentdNotesDocumentObserver {
         *last = Some(observed.clone());
         Ok(observed)
     }
+
+    pub(crate) async fn previous_recovery_target(
+        &self,
+        writer: &codex_hepta_memory::ProductionDurableWriter,
+    ) -> Result<Option<codex_hepta_memory::ProductionNotesRecoveryTarget>, AgentdError> {
+        Ok(writer
+            .previous_notes_recovery_target(&self.inner, &fresh_nonce()?)
+            .await?)
+    }
 }
 
 fn fresh_nonce() -> Result<String, AgentdError> {

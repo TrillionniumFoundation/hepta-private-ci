@@ -15,6 +15,9 @@ use std::os::fd::AsRawFd;
 use std::os::unix::net::UnixDatagram;
 use std::os::unix::net::UnixStream;
 
+#[path = "notes_previous_host_tests.rs"]
+mod previous_tests;
+
 struct NotesHostFixture {
     directory: tempfile::TempDir,
     config: AgentdConfig,

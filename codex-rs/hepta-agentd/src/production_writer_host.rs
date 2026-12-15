@@ -230,6 +230,10 @@ pub struct AgentdProductionWriterHost {
     writer: Arc<ProductionDurableWriter>,
     dispatchers: BTreeMap<String, ProductionFinalUseOutboxDispatcher>,
     grants: Option<Arc<GrantProviderWorker>>,
+    previous_notes: Option<(
+        String,
+        Arc<codex_hepta_memory::ProductionNotesRecoveryTarget>,
+    )>,
     // Private read-side clone of the exact recovered generation. Runtime
     // composition can reuse the same fenced owner without reopening by path or
     // exposing ProductionDurableWriter's crate-private raw-store handle.
@@ -374,6 +378,7 @@ impl AgentdProductionWriterHost {
             recovered_source_anchor: Some(recovered_source_anchor),
             dispatchers: BTreeMap::new(),
             grants: None,
+            previous_notes: None,
         })
     }
 
@@ -401,6 +406,7 @@ impl AgentdProductionWriterHost {
             writer: Arc::new(writer),
             dispatchers: BTreeMap::new(),
             grants: None,
+            previous_notes: None,
             cognitive_runtime: codex_hepta_memory::CognitiveRuntime::Available(Arc::new(
                 runtime_store,
             )),
@@ -536,6 +542,10 @@ impl AgentdProductionWriterHost {
         !self.dispatchers.is_empty() && self.grants.is_some()
     }
 
+    pub(crate) fn has_destination(&self, destination: &str) -> bool {
+        self.dispatchers.contains_key(destination) && self.grants.is_some()
+    }
+
     pub fn destination_count(&self) -> usize {
         self.dispatchers.len()
     }
@@ -606,6 +616,9 @@ impl AgentdProductionWriterHost {
             ));
         }
         let mut total = 0_usize;
+        if let Some((_current_destination, previous)) = &self.previous_notes {
+            total += previous.reconcile(self.writer.as_ref(), limit).await?;
+        }
         for dispatcher in self.dispatchers.values() {
             if total >= limit {
                 break;
@@ -664,6 +677,58 @@ impl AgentdProductionWriterHost {
             }
         }
         Ok(attempted)
+    }
+
+    /// Discover one older pending receipt through the already attached current
+    /// Notes observer. The original writer validates every retained binding.
+    /// This adds no dispatcher or grant provider and never changes the current
+    /// destination used for new Notes intents. Call on the trusted worker.
+    #[cfg(target_os = "linux")]
+    pub async fn attach_previous_notes_recovery(
+        mut self,
+        observer: &crate::AgentdNotesDocumentObserver,
+    ) -> Result<Self, AgentdError> {
+        if self.previous_notes.is_some()
+            || !self.has_destination(&observer.target().destination_id())
+        {
+            return Err(AgentdError::Invalid(
+                "previous Notes recovery requires its fixed current target and a single attachment"
+                    .into(),
+            ));
+        }
+        self.previous_notes = observer
+            .previous_recovery_target(self.writer.as_ref())
+            .await?
+            .map(|previous| (observer.target().destination_id(), Arc::new(previous)));
+        Ok(self)
+    }
+
+    /// Trusted startup selects one exact old retained operation and a narrowed
+    /// recovery capability. A fresh document's `previous_receipt: null` is not
+    /// changed, and an already-retired application receipt can still receive
+    /// its original committed source owner's idempotent acknowledgement.
+    pub async fn attach_explicit_previous_notes_recovery(
+        mut self,
+        current: &codex_hepta_memory::NotesTargetIdentity,
+        previous: codex_hepta_memory::NotesTargetIdentity,
+        operation_id: &str,
+        channel: Arc<dyn codex_hepta_memory::NotesRecoveryChannel>,
+    ) -> Result<Self, AgentdError> {
+        current.validate().map_err(AgentdError::Invalid)?;
+        if self.previous_notes.is_some()
+            || previous == *current
+            || !self.has_destination(&current.destination_id())
+        {
+            return Err(AgentdError::Invalid(
+                "explicit Notes recovery requires a distinct old target and one fixed current destination".into(),
+            ));
+        }
+        let recovery = self
+            .writer
+            .notes_recovery_target_for_retained_operation(previous, operation_id, channel)
+            .await?;
+        self.previous_notes = Some((current.destination_id(), Arc::new(recovery)));
+        Ok(self)
     }
 
     pub async fn dispatch(
