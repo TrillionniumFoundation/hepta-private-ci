@@ -141,7 +141,7 @@ async fn retained_signed_body_hash_matches_original_agentd_wire_projection()
     for source in ["{}", "{\"goal\":\"你好 🧠\",\"combining\":\"é\"}"] {
         for (digest, canonical) in [("ab".repeat(32), true), ("aB".repeat(32), false)] {
             let body = AuthBusObjectiveBody {
-        frozen_credit_v1: None,
+                frozen_credit_v1: None,
                 spawn_generation: config.identity().spawn_generation,
                 run_id: "composition-original-body".to_string(),
                 objective_revision: 7,

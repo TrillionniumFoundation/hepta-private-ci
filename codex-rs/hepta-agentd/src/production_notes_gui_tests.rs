@@ -126,7 +126,10 @@ impl OwnedSession {
         channel.set_nonblocking(false)?;
         Ok(channel)
     }
-    async fn wait_for_notes_layout(&self, identity: &NotesTargetIdentity) -> Result<u64, Box<dyn Error>> {
+    async fn wait_for_notes_layout(
+        &self,
+        identity: &NotesTargetIdentity,
+    ) -> Result<u64, Box<dyn Error>> {
         let deadline = Instant::now() + Duration::from_secs(10);
         loop {
             let exchange_deadline = deadline.min(Instant::now() + Duration::from_secs(2));

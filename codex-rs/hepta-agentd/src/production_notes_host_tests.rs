@@ -193,9 +193,8 @@ async fn notes_recovered_writer_persists_lost_reply_and_retires_without_replay()
         };
         let mut control = [0_usize; 8];
         // SAFETY: CMSG_SPACE only calculates storage for two integer descriptors.
-        let control_len = unsafe {
-            libc::CMSG_SPACE((2 * mem::size_of::<libc::c_int>()) as u32) as usize
-        };
+        let control_len =
+            unsafe { libc::CMSG_SPACE((2 * mem::size_of::<libc::c_int>()) as u32) as usize };
         if control_len > mem::size_of_val(&control) {
             return Err("fixture ancillary buffer cannot hold two descriptors".to_string());
         }
