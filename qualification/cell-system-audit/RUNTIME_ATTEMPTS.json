@@ -1,0 +1,63 @@
+{
+  "schema": "hepta.cell-system-audit.runtime-attempts.v2",
+  "client_date": "2026-12-14",
+  "timezone": "America/New_York",
+  "initial_host_discovery": {
+    "state": "returned",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "tool call error: tool call failed for `codex_apps/h.host_list`\n\nCaused by:\n    Mcp error: -32603: Internal error"
+        }
+      ],
+      "isError": true
+    },
+    "elapsed_ms": 9926
+  },
+  "initial_evaluate": {
+    "content": [
+      {
+        "type": "text",
+        "text": "tool call error: tool call failed for `codex_apps/h.process_start`\n\nCaused by:\n    Mcp error: -32603: Internal error"
+      }
+    ],
+    "isError": true
+  },
+  "host_discovery_after_executor_recovery": {
+    "elapsed_ms": 8531,
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"hosts\": [\n    {\n      \"allow_execute\": true,\n      \"allow_pty\": true,\n      \"allow_write\": true,\n      \"execution_mode\": \"operator\",\n      \"name\": \"ai395\",\n      \"operator_tools\": true,\n      \"platform\": \"linux\",\n      \"privileged_actions\": []\n    },\n    {\n      \"allow_execute\": true,\n      \"allow_pty\": true,\n      \"allow_write\": true,\n      \"execution_mode\": \"operator\",\n      \"name\": \"desktop\",\n      \"operator_tools\": true,\n      \"platform\": \"linux\",\n      \"privileged_actions\": []\n    },\n    {\n      \"allow_execute\": true,\n      \"allow_pty\": true,\n      \"allow_write\": true,\n      \"execution_mode\": \"operator\",\n      \"name\": \"mac\",\n      \"operator_tools\": true,\n      \"platform\": \"macos\",\n      \"privileged_actions\": []\n    },\n    {\n      \"allow_execute\": true,\n      \"allow_pty\": true,\n      \"allow_write\": true,\n      \"execution_mode\": \"operator\",\n      \"name\": \"main\",\n      \"operator_tools\": true,\n      \"platform\": \"macos\",\n      \"privileged_actions\": []\n    },\n    {\n      \"allow_execute\": true,\n      \"allow_pty\": true,\n      \"allow_write\": true,\n      \"execution_mode\": \"operator\",\n      \"name\": \"pocket4\",\n      \"operator_tools\": true,\n      \"platform\": \"linux\",\n      \"privileged_actions\": []\n    },\n    {\n      \"allow_execute\": true,\n      \"allow_pty\": true,\n      \"allow_write\": true,\n      \"execution_mode\": \"operator\",\n      \"name\": \"rog\",\n      \"operator_tools\": true,\n      \"platform\": \"linux\",\n      \"privileged_actions\": []\n    },\n    {\n      \"allow_execute\": true,\n      \"allow_pty\": true,\n      \"allow_write\": true,\n      \"execution_mode\": \"operator\",\n      \"name\": \"x230\",\n      \"operator_tools\": true,\n      \"platform\": \"linux\",\n      \"privileged_actions\": []\n    }\n  ]\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "original_evaluate_key_reconciliation": {
+    "content": [
+      {
+        "type": "text",
+        "text": "executable `hepta-compute` must be an absolute path without parent traversal"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "path_discovery": {
+    "host": "rog",
+    "executable": "/usr/bin/python3",
+    "idempotency_key": "hepta-cell-audit-7434-compute-path-discovery-v1",
+    "status": "response_not_obtained_before_controller_wait_terminated",
+    "effect_scope": "read-only path/tool availability discovery",
+    "durable_job_id": null
+  },
+  "new_provider_job_id": null,
+  "new_cloud_execution_confirmed": false,
+  "new_qualifications_location": "local Linux x86-64 CPU"
+}

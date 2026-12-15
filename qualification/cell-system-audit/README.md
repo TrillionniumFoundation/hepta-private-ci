@@ -62,3 +62,23 @@ to the modular controls in the retained complementarity studies.
 New research packages are independently scoped and must retain their exact
 source, protocol, inputs, execution and failure evidence. Their result reports
 distinguish new execution from historical evidence readback.
+
+## Detailed audit and newly executed qualifications
+
+- [Chinese audit and conclusions](AUDIT.zh-CN.md)
+- [Source and integration review](CODE_REVIEW.zh-CN.md)
+- [Neuroscience review](NEUROSCIENCE.zh-CN.md) and [primary sources](SOURCES.md)
+- [Role-specific development dependencies](DEVELOPMENT_PLAN.zh-CN.md)
+- [Historical archive integrity readback](HISTORICAL_EVIDENCE_READBACK.json)
+- [Current compute-provider attempts](RUNTIME_ATTEMPTS.json)
+
+| New execution | Observed result | Scope |
+| --- | --- | --- |
+| [Coupled-credit reference](../cell-coupled-credit/RESULTS.md) | 1,152 rows; 2,304 exact gradient coordinates; diagonal approximations cause 248/120 loss increases | Known-answer derivative qualification |
+| [Fresh native HIA inference](../cell-hia-native-inference/RESULTS.md) | 397 numerical cases + 4,096 retained rows; 8,986 actual native calls | Bounded numerical semantics and old-data engineering regression |
+| [Native learner and original consumer](../cell-native-policy-consumer/RESULTS.md) | 2,048 reproduced learning steps; separate rule/model decisions; 16 new consumer cases; actual postcommit exit and recovery | Trusted original research owner, hosted inference, no efficacy/RSI inference |
+
+These increments were published as source/protocol freezes before the full runs.
+They do not activate the main production runtime or merge the historical research
+branch into main. The result packages retain development failures and identify
+old reusable inputs rather than counting them as independent new observations.
