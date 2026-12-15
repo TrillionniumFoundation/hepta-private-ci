@@ -176,17 +176,50 @@ fn frozen_credit_fields_remain_bound_and_nested_profile_violations_are_rejected(
     let initial: serde_json::Value = serde_json::from_str(&raw).unwrap();
     let retained = ObjectiveSenderRequest::from_original(raw.clone(), origin.clone()).unwrap();
     let changes = [
-        ("/body/frozen_credit_v1/cutoff_sequence", serde_json::json!(4)),
-        ("/body/frozen_credit_v1/global_training_count", serde_json::json!(2)),
-        ("/body/frozen_credit_v1/rows/0/action_id", serde_json::json!("other-action")),
-        ("/body/frozen_credit_v1/rows/0/source_receipt_digest", serde_json::json!("88".repeat(/*n*/ 32))),
-        ("/body/frozen_credit_v1/rows/0/feedback_receipt_digest", serde_json::json!("99".repeat(/*n*/ 32))),
-        ("/body/frozen_credit_v1/rows/0/action_sequence", serde_json::json!(2)),
-        ("/body/frozen_credit_v1/rows/0/feedback_sequence", serde_json::json!(3)),
-        ("/body/frozen_credit_v1/rows/0/split", serde_json::json!("frozen_evaluation")),
-        ("/body/frozen_credit_v1/rows/0/signed_drive_q24/0", serde_json::json!(-1_048_575)),
-        ("/body/frozen_credit_v1/rows/0/probability_q24/0", serde_json::json!(4_194_305)),
-        ("/body/frozen_credit_v1/rows/0/observed_group", serde_json::json!(1)),
+        (
+            "/body/frozen_credit_v1/cutoff_sequence",
+            serde_json::json!(4),
+        ),
+        (
+            "/body/frozen_credit_v1/global_training_count",
+            serde_json::json!(2),
+        ),
+        (
+            "/body/frozen_credit_v1/rows/0/action_id",
+            serde_json::json!("other-action"),
+        ),
+        (
+            "/body/frozen_credit_v1/rows/0/source_receipt_digest",
+            serde_json::json!("88".repeat(/*n*/ 32)),
+        ),
+        (
+            "/body/frozen_credit_v1/rows/0/feedback_receipt_digest",
+            serde_json::json!("99".repeat(/*n*/ 32)),
+        ),
+        (
+            "/body/frozen_credit_v1/rows/0/action_sequence",
+            serde_json::json!(2),
+        ),
+        (
+            "/body/frozen_credit_v1/rows/0/feedback_sequence",
+            serde_json::json!(3),
+        ),
+        (
+            "/body/frozen_credit_v1/rows/0/split",
+            serde_json::json!("frozen_evaluation"),
+        ),
+        (
+            "/body/frozen_credit_v1/rows/0/signed_drive_q24/0",
+            serde_json::json!(-1_048_575),
+        ),
+        (
+            "/body/frozen_credit_v1/rows/0/probability_q24/0",
+            serde_json::json!(4_194_305),
+        ),
+        (
+            "/body/frozen_credit_v1/rows/0/observed_group",
+            serde_json::json!(1),
+        ),
     ];
     for (pointer, value) in changes {
         let mut changed = initial.clone();
@@ -209,7 +242,8 @@ fn frozen_credit_fields_remain_bound_and_nested_profile_violations_are_rejected(
     let mut unknown_batch = initial.clone();
     unknown_batch["body"]["frozen_credit_v1"]["unknown_authority"] = serde_json::json!(true);
     let mut unknown_row = initial.clone();
-    unknown_row["body"]["frozen_credit_v1"]["rows"][0]["unknown_authority"] = serde_json::json!(true);
+    unknown_row["body"]["frozen_credit_v1"]["rows"][0]["unknown_authority"] =
+        serde_json::json!(true);
     let mut wrong_shape = initial.clone();
     wrong_shape["body"]["frozen_credit_v1"]["rows"][0]["signed_drive_q24"] = serde_json::json!([1]);
     let mut unknown_split = initial;
@@ -236,7 +270,13 @@ fn frozen_credit_fields_remain_bound_and_nested_profile_violations_are_rejected(
     let mut over_body_bound = envelope;
     let row = over_body_bound.body.frozen_credit_v1.as_ref().unwrap().rows[0].clone();
     while serde_json::to_vec(&over_body_bound.body).unwrap().len() <= 48 * 1024 {
-        over_body_bound.body.frozen_credit_v1.as_mut().unwrap().rows.push(row.clone());
+        over_body_bound
+            .body
+            .frozen_credit_v1
+            .as_mut()
+            .unwrap()
+            .rows
+            .push(row.clone());
     }
     let raw = serde_json::to_string(&over_body_bound).unwrap();
     assert!(raw.len() < MAX_ORIGINAL_BYTES);
