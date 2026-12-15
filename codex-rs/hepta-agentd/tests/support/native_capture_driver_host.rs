@@ -101,7 +101,13 @@ impl DriverHost {
         let fleet_path = canonical.join("fleet");
         let fleet = HeptaFleetRoot::parse(fleet_path.clone())?;
         let layout = fleet.layout().agent(&agent);
-        for socket in [layout.agentd_control_socket(), layout.app_server_socket()] {
+        let observer_socket = canonical.join("observer-timeout/observer.sock");
+        for socket in [
+            layout.agentd_control_socket(),
+            layout.matrixd_control_socket(),
+            layout.app_server_socket(),
+            observer_socket.as_path(),
+        ] {
             if socket.as_os_str().as_bytes().len() >= 104 {
                 return Err(format!(
                     "fixture socket exceeds portable Unix limit: {}",

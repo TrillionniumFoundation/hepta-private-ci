@@ -150,6 +150,9 @@ fn daemon_product_tempdir() -> Result<(tempfile::TempDir, PathBuf)> {
         );
         let candidate = builder.tempdir_in(socket_tmp.canonicalize()?)?;
         let root = candidate.path().canonicalize()?;
+        let fleet = HeptaFleetRoot::parse(root.join("fleet"))?;
+        std::os::unix::net::SocketAddr::from_pathname(fleet.layout().supervisor_socket())
+            .context("select a shorter HEPTA_TEST_SOCKET_TMPDIR for the Supervisor socket")?;
         return Ok((candidate, root));
     }
 
