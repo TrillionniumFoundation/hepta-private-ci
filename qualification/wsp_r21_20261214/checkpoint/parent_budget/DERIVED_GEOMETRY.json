@@ -1,0 +1,118 @@
+{
+  "schema": "hepta.wsp.parent-budget-derived-geometry-bound.v1",
+  "source_result_sha256": "dad27765159a3cf52d84ccb9f84bd5058302124bd1dd24bfa891d4db3ca93d55",
+  "new_experiment": false,
+  "new_holdout": false,
+  "total_inputs": 935,
+  "labeled_inputs": 834,
+  "source_correct": 30,
+  "currently_wrong": 804,
+  "exact_real_affine": {
+    "wrong_certified_unrepairable": 804,
+    "maximum_correct_upper_bound": 30,
+    "accuracy_upper_bound": 0.03597122302158273,
+    "derivation": [
+      "Frozen solve.py predicates imply fp32_stable is a subset of real_stable because nonnegative per-logit errors only tighten the same signed pairwise bound.",
+      "B: all 192 currently wrong labeled rows are fp32_stable, hence all 192 are real_stable.",
+      "C: all 229 rows are real_stable, hence all 203 currently wrong labeled rows are real_stable.",
+      "F: all 482 rows are real_stable, hence all 409 currently wrong labeled rows are real_stable.",
+      "192+203+409=804; this uses existing published aggregate counts and predicate implication, not a new forward or fit."
+    ]
+  },
+  "conditional_fp32": {
+    "wrong_certified_unrepairable": 802,
+    "maximum_correct_upper_bound": 32,
+    "accuracy_upper_bound": 0.03836930455635491,
+    "conditions": [
+      "fixed source cached H treated as exact F32 inputs",
+      "only model.scorer.3.A varies; source B3 and all upstream/other parameters remain fixed",
+      "actual configured-parent full merged output row is the center; exact rational layer radius 1/200; this WSP additionally enforces the exact global 1/400 budget; not the trainer's unrestricted F64-only acceptance set",
+      "round-to-nearest ties-to-even arithmetic; this mode is an assumption, not established by underflow probes",
+      "gradual underflow; source CPU probes passed FTZ/DAZ checks",
+      "finite values, no intermediate overflow; all-candidate bound passed",
+      "locked CPU eight-lane PRICE logit formula and error operation budget; no GPU/FMA/TF32 extrapolation"
+    ]
+  },
+  "not_excluded_is_not_existence": true,
+  "not_an_end_to_end_or_ndu_bound": true,
+  "all_class_pair_counts": {
+    "B": {
+      "all_class_pairs": 4704,
+      "currently_wrong_labeled": 192,
+      "fp32_argmax_change_impossible": 222,
+      "fp32_not_excluded": 2,
+      "fp32_robust_pair_orders": 4695,
+      "inputs": 224,
+      "labeled": 200,
+      "real_linear_argmax_change_impossible": 223,
+      "real_linear_not_excluded": 1,
+      "real_robust_pair_orders": 4703,
+      "wrong_labels_certified_unrepairable_by_this_slice_fp32": 192
+    },
+    "C": {
+      "all_class_pairs": 4809,
+      "currently_wrong_labeled": 203,
+      "fp32_argmax_change_impossible": 227,
+      "fp32_not_excluded": 2,
+      "fp32_robust_pair_orders": 4798,
+      "inputs": 229,
+      "labeled": 208,
+      "real_linear_argmax_change_impossible": 229,
+      "real_linear_not_excluded": 0,
+      "real_robust_pair_orders": 4809,
+      "wrong_labels_certified_unrepairable_by_this_slice_fp32": 202
+    },
+    "F": {
+      "all_class_pairs": 10122,
+      "currently_wrong_labeled": 409,
+      "fp32_argmax_change_impossible": 481,
+      "fp32_not_excluded": 1,
+      "fp32_robust_pair_orders": 10100,
+      "inputs": 482,
+      "labeled": 426,
+      "real_linear_argmax_change_impossible": 482,
+      "real_linear_not_excluded": 0,
+      "real_robust_pair_orders": 10120,
+      "wrong_labels_certified_unrepairable_by_this_slice_fp32": 408
+    },
+    "all": {
+      "all_class_pairs": 19635,
+      "currently_wrong_labeled": 804,
+      "fp32_argmax_change_impossible": 930,
+      "fp32_not_excluded": 5,
+      "fp32_robust_pair_orders": 19593,
+      "inputs": 935,
+      "labeled": 834,
+      "real_linear_argmax_change_impossible": 934,
+      "real_linear_not_excluded": 1,
+      "real_robust_pair_orders": 19632,
+      "wrong_labels_certified_unrepairable_by_this_slice_fp32": 802
+    }
+  },
+  "public_numeric_display_bounds_are_not_certification_values": true,
+  "private_pair_artifact": {
+    "bytes": 312399,
+    "sha256": "b214393b8a7ff2e509fe1c5419e7b2293be45757d97829355573c3253502dee6",
+    "local_complete_copy_verified": true,
+    "remote_original_retained": true,
+    "complete_version_bound_download_verified": true,
+    "readback_summary": "GEOMETRY_ARTIFACT_READBACK.json"
+  },
+  "private_profile_snapshot": {
+    "bytes": 2775150,
+    "sha256": "50ec76539118f5e666b58d4387616c8a85261660a396d06ee915b8a3e153254e",
+    "remote_original_retained": true
+  },
+  "whole_model_editing_feasibility_not_tested": true,
+  "budget_admission_scope": {
+    "protocol": "LOCK.json serialization, frozen before experiment",
+    "exact_layer": "40000*N <= D, corresponding to rational 1/200",
+    "exact_global": "160000*sum(N) <= sum(D), corresponding to rational 1/400",
+    "actual_trainer_norm_report_additionally_required": true,
+    "all_four_observed_candidates_pass_both": true,
+    "floating_only_trainer_boundary_acceptance_set_covered": false,
+    "outward_budget_inflation_proof_provided": false,
+    "reason": "Actual trainer uses F64 reduction/division/sqrt and Python float thresholds; its boundary acceptance set is not proved equal to or contained in the exact rational ball.",
+    "applies_to": "Both real-affine 804/804 and conditional-FP32 802/804 impossibility counts and their 30/834,32/834 upper bounds."
+  }
+}
