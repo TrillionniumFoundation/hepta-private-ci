@@ -52,6 +52,9 @@ const MAX_RUN_START_RECORDS: usize = 4_096;
 const RUN_START_DIRECTORY: &str = "objective-run-start-v1";
 const RUN_START_FILE: &str = "journal.bin";
 
+#[path = "objective_history.rs"]
+mod history;
+
 #[path = "objective_input.rs"]
 mod input;
 pub use input::AgentdObjectiveInputOwnerV1;
