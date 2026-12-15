@@ -27,7 +27,10 @@ pub(crate) struct SetupMutexGuard {
 }
 
 pub(crate) fn acquire_named_mutex(name: &str) -> Result<SetupMutexGuard> {
-    let name: Vec<u16> = name.encode_utf16().chain(std::iter::once(/*value*/ 0)).collect();
+    let name: Vec<u16> = name
+        .encode_utf16()
+        .chain(std::iter::once(/*value*/ 0))
+        .collect();
     let handle = unsafe {
         CreateMutexExW(
             std::ptr::null(),
@@ -72,4 +75,3 @@ impl Drop for SetupMutexGuard {
         }
     }
 }
-

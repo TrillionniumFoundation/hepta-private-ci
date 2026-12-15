@@ -46,14 +46,21 @@ fn open_mutex(name: &str) -> OwnedHandle {
             MUTEX_MODIFY_STATE | SYNCHRONIZATION_SYNCHRONIZE,
         )
     };
-    assert_ne!(handle, 0, "open test mutex: {}", std::io::Error::last_os_error());
+    assert_ne!(
+        handle,
+        0,
+        "open test mutex: {}",
+        std::io::Error::last_os_error()
+    );
     unsafe { OwnedHandle::from_raw_handle(handle as _) }
 }
 
 fn try_ownership(name: &str) -> u32 {
     let handle = open_mutex(name);
     let raw = handle.as_raw_handle() as HANDLE;
-    let outcome = unsafe { WaitForSingleObject(raw, /*dwmilliseconds*/ 0) };
+    let outcome = unsafe {
+        WaitForSingleObject(raw, /*dwmilliseconds*/ 0)
+    };
     if matches!(outcome, WAIT_OBJECT_0 | WAIT_ABANDONED) {
         assert_ne!(unsafe { ReleaseMutex(raw) }, 0);
     }
@@ -87,7 +94,9 @@ fn abandoned_setup_mutex_still_excludes_another_initializer() {
     std::thread::spawn(move || {
         let handle = open_mutex(&owner_name);
         assert_eq!(
-            unsafe { WaitForSingleObject(handle.as_raw_handle() as HANDLE, /*dwmilliseconds*/ 0) },
+            unsafe {
+                WaitForSingleObject(handle.as_raw_handle() as HANDLE, /*dwmilliseconds*/ 0)
+            },
             WAIT_OBJECT_0
         );
         // Closing this handle and ending the owning thread deliberately abandons ownership.
@@ -169,13 +178,23 @@ fn setup_mutex_serializes_a_real_second_process() {
         }
     });
     assert_eq!(
-        receiver.recv_timeout(Duration::from_secs(/*secs*/ 5)).expect("child contention result"),
+        receiver
+            .recv_timeout(Duration::from_secs(/*secs*/ 5))
+            .expect("child contention result"),
         BLOCKED
     );
     drop(owner);
-    child.0.stdin.as_mut().expect("child stdin").write_all(b"R").expect("release child handshake");
+    child
+        .0
+        .stdin
+        .as_mut()
+        .expect("child stdin")
+        .write_all(b"R")
+        .expect("release child handshake");
     assert_eq!(
-        receiver.recv_timeout(Duration::from_secs(/*secs*/ 5)).expect("child ownership result"),
+        receiver
+            .recv_timeout(Duration::from_secs(/*secs*/ 5))
+            .expect("child ownership result"),
         OWNED
     );
     assert!(child.0.wait().expect("wait for owned child").success());
@@ -191,7 +210,10 @@ fn setup_mutex_child() {
     writeln!(stdout, "\n{BLOCKED}").expect("write contention result");
     stdout.flush().expect("flush contention result");
     let mut release = [0];
-    std::io::stdin().lock().read_exact(&mut release).expect("read release handshake");
+    std::io::stdin()
+        .lock()
+        .read_exact(&mut release)
+        .expect("read release handshake");
     assert_eq!(release, *b"R");
     let _owner = acquire_named_mutex(&name).expect("child setup owner after parent release");
     writeln!(stdout, "{OWNED}").expect("write ownership result");
