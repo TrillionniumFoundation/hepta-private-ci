@@ -2,7 +2,7 @@
 
 **本包补上一个本机证据接口：声明的风险登记、挑战保留、崩溃后回读和每次执行的费用，现在能连接到 Chain 原有的 V2 Measurement。没有产生新的真实用户收益或生产采用。**
 
-R17 已有固定快照残差 verifier，明确留下全局尝试历史；R19/cost 已给出包括实际回退的完整费用恒等式。本轮推进的是二者之间的可执行接口：同一声明的挑战只生成一次，实际重算另外计费，失败和崩溃不能从费用中消失。推导在 [THEORY.zh-CN.md](THEORY.zh-CN.md)，运行前输入及源码哈希在 [reviewed_results/FROZEN.json](reviewed_results/FROZEN.json)。
+R17 已有固定快照残差 verifier，明确留下全局尝试历史；R19/cost 已给出包括实际回退的完整费用恒等式。本轮推进的是二者之间的可执行接口：同一声明的挑战只生成一次，实际重算另外计费，失败和崩溃不能从费用中消失。推导在 [THEORY.zh-CN.md](THEORY.zh-CN.md)，运行前输入及源码哈希在 [portable_results/FROZEN.json](portable_results/FROZEN.json)。
 
 ## 已实跑的验证
 
@@ -47,7 +47,7 @@ R17 已有固定快照残差 verifier，明确留下全局尝试历史；R19/cos
 
 把两种增益分别送入同一个原 V2 资本函数 128 次，完整费用的保守下界得到 **0.6674770473742974**；上述漏记规则得到 **578.9325531181106**。例如在示例门槛 240 下，后者会虚构足够的资本。程序及只读复验均从保存的票据、主 episode 和合同独立推出这两个增益，再调用原递推；没有把硬编码数字冒充端到端成本结果。两条资本序列均是算术对照，没有注册新的 V2 试验。
 
-完整日志在 [reviewed_results/attempts.sqlite](reviewed_results/attempts.sqlite)，可读导出在 [reviewed_results/retained.json](reviewed_results/retained.json)，主要结果在 [reviewed_results/summary.json](reviewed_results/summary.json)。
+完整日志以 UTF8 保存于 [portable_results/database.json](portable_results/database.json)，可读导出在 [portable_results/retained.json](portable_results/retained.json)，主要结果在 [portable_results/summary.json](portable_results/summary.json)。数据库使用 xz + base64 归档，29,063 字节的 JSON 精确恢复原 225,280 字节 SQLite；原数据库 SHA256 为 `e5deeb871841068c830d3cb075440818d5d29feac0cd453bafc3566c31e27eeb`。这是原字节归档，不是从结果重新制作的数据库。
 
 ## 接口实际要求
 
@@ -74,17 +74,17 @@ R17 已有固定快照残差 verifier，明确留下全局尝试历史；R19/cos
 在有 `r17`、`r19` 和 `chain` 源码的工作区运行，源路径也可传绝对路径。输入均按 SHA256 固定；不匹配会拒绝。
 
 ```bash
-python -B cand_ledger16/check.py \
+python -B ledger/portable.py verify \
   --r17 r17 --r19 r19 --chain chain \
-  --result cand_ledger16/reviewed_results
+  --result ledger/portable_results
 ```
 
-该命令只读保存结果，不启动新工作、不生成挑战、不注册 α。要独立执行新的本机崩溃检验，使用不存在的目录：
+该命令先在临时目录恢复并核对原 SQLite 字节，再调用已冻结的 `check.py` 和独立 `audit.py`。它只读保存结果，不启动新工作、不生成挑战、不注册 α，最后删除临时恢复文件。已完成的回执在 [PORTABLE_VERIFICATION.json](PORTABLE_VERIFICATION.json)。要独立执行新的本机崩溃检验，使用不存在的目录：
 
 ```bash
-python -B cand_ledger16/study.py run \
+python -B ledger/study.py run \
   --r17 r17 --r19 r19 --chain chain \
-  --output cand_ledger16/new_local_run
+  --output ledger/new_local_run
 ```
 
-新运行会形成自己的开发账本；它不继承原账本的全局风险资格，也不能把相同旧样本当成新的泛化证据。初版 `results_v1` 和复审前 `results` 仅为开发记录；当前可复验交付以 `reviewed_results` 及其冻结文件为准。修订过程及输入身份见 [SOURCES.md](SOURCES.md)。
+新运行会形成自己的开发账本；它不继承原账本的全局风险资格，也不能把相同旧样本当成新的泛化证据。初版 `results_v1` 和复审前 `results` 仅为本机开发记录；最终 `reviewed_results` 原字节已转为 `portable_results` 发布。修订过程及输入身份见 [SOURCES.md](SOURCES.md)。
