@@ -142,7 +142,7 @@ fn runtime_receipt_rechecks_tool_outcome_digest() {
         stderr_digest: None,
         retryable: false,
     };
-    let receipt = RuntimeReceiptV1 {
+    let mut receipt = RuntimeReceiptV1 {
         execution: ExecutionReceiptV1 {
             operation_id: value.cell.operation_id.clone(),
             intent_digest: value.cell.intent_digest(),
@@ -156,6 +156,60 @@ fn runtime_receipt_rechecks_tool_outcome_digest() {
         tool_outcome: outcome,
     };
     assert_eq!(receipt.validate_against(&value), Ok(()));
+    receipt.tool_outcome.exit_code = None;
+    receipt.execution.outcome_digest = Some(receipt.tool_outcome.outcome_digest());
+    assert_eq!(receipt.validate_against(&value), Ok(()));
+
+    receipt.tool_outcome.exit_code = Some(1);
+    receipt.execution.outcome_digest = Some(receipt.tool_outcome.outcome_digest());
+    assert_eq!(
+        receipt.validate_against(&value),
+        Err(ExecutionContractError::StatusOutcomeMismatch)
+    );
+}
+
+#[test]
+fn runtime_receipt_accepts_pre_admission_retry_and_same_operation_reconciliation() {
+    let value = intent();
+    for (status, recovery, outcome) in [
+        (
+            ExecutionStatusV1::Rejected,
+            RecoveryDispositionV1::RetryBeforeAdmission,
+            ToolOutcomeV1 {
+                terminal_observed: false,
+                exit_code: None,
+                stdout_digest: None,
+                stderr_digest: None,
+                retryable: true,
+            },
+        ),
+        (
+            ExecutionStatusV1::Indeterminate,
+            RecoveryDispositionV1::ReconcileSameOperation,
+            ToolOutcomeV1 {
+                terminal_observed: false,
+                exit_code: None,
+                stdout_digest: Some(digest("partial output")),
+                stderr_digest: None,
+                retryable: false,
+            },
+        ),
+    ] {
+        let receipt = RuntimeReceiptV1 {
+            execution: ExecutionReceiptV1 {
+                operation_id: value.cell.operation_id.clone(),
+                intent_digest: value.cell.intent_digest(),
+                generation: value.cell.generation,
+                final_payload_digest: value.cell.final_payload.clone(),
+                outcome_digest: Some(outcome.outcome_digest()),
+                status,
+                recovery,
+                authority: AuthorityPosture::DENY_ALL,
+            },
+            tool_outcome: outcome,
+        };
+        assert_eq!(receipt.validate_against(&value), Ok(()));
+    }
 }
 
 #[test]
