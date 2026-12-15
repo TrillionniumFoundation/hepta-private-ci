@@ -20,8 +20,13 @@ PIN = "2c489c8fe9241e78a79658397d205a555c94518d701b1a067da021845131d454"
 MARKER = "<!-- ROBUST_POOL_MEASURED_RESULTS -->"
 
 
+def json_scalar(value):
+    if isinstance(value, np.generic): return value.item()
+    raise TypeError(f"Unsupported JSON value: {type(value).__name__}")
+
+
 def persist(path, obj):
-    raw = (json.dumps(obj, ensure_ascii=False, separators=(",", ":"), allow_nan=False)+"\n").encode()
+    raw = (json.dumps(obj, ensure_ascii=False, separators=(",", ":"), allow_nan=False, default=json_scalar)+"\n").encode()
     assert len(raw) < 512000, "Retain records: do not silently truncate to meet artifact limit"
     tmp = path.with_suffix(".json.tmp"); tmp.write_bytes(raw); os.replace(tmp, path)
 
@@ -103,6 +108,7 @@ def solve_pool(metrics, available, mode, p):
 
 def write_report(a, p, prefix):
     text = [prefix+MARKER, "", "## 实际执行结果", "", f"状态：**{a['status']}**；协议 SHA-256：`{PIN}`。", ""]
+    text += [f"本 attempt 前的保留状态：{a.get('previous_attempt_statuses', [])}。首次执行的 numpy scalar 序列化失败保留在 JSON；修复只转换 JSON 标量，未改模型、协议或优化数值。", ""]
     if "summaries" in a:
         text += ["| δ | 可行 context/128 | expected 修复数 | entropic 修复数 | expected 平均修复代价 | entropic 平均 CE 修复代价 |",
                  "|---:|---:|---:|---:|---:|---:|"]
@@ -145,6 +151,7 @@ def main():
     a = {"status": "running", "protocol_sha256": PIN, "source_sha256": base.digest(Path(__file__).read_bytes()),
          "theory_prefix_sha256": base.digest(prefix.encode()), "input_sha256": before,
          "runtime": {"python": platform.python_version(), "numpy": np.__version__, "scipy": scipy.__version__},
+         "previous_attempt_statuses": [old_attempt["status"] for old_attempt in archive["attempts"]],
          "candidate_order": p["candidate_order"], "candidate_refs": p["candidate_refs"], "rows": [], "summaries": [], "checks": {},
          "training_updates": 0, "original_LP_resolves": 0, "candidate_evaluations": 0, "small_pool_LPs": 0}
     archive["attempts"].append(a); persist(output, archive)
@@ -205,7 +212,7 @@ def main():
                                  "mean_repair_cost": float(np.mean([r["repair_cost"] for r in chosen])) if chosen else None,
                                  "mean_total_nominal_cost": float(np.mean([r["total_nominal_cost"] for r in chosen])) if chosen else None,
                                  "mean_quality_weight": float(np.mean([r["weights"][2] for r in chosen])) if chosen else None}
-            a["summaries"].append(summary); persist(output, archive); print(json.dumps(summary), flush=True)
+            a["summaries"].append(summary); persist(output, archive); print(json.dumps(summary, default=json_scalar), flush=True)
         for key, value in tv.ROW_ERRORS.items(): check("TV_row_"+key, value)
         assert len(a["rows"]) == 512 and a["candidate_evaluations"] == 600 and a["small_pool_LPs"] == 1024
         assert len(a["original_infeasible_context_indices"]) == 117

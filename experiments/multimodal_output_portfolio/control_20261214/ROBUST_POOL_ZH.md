@@ -135,4 +135,4 @@ b_j(i)=\pi_j(0|i)1_{A_i}
 
 <!-- ROBUST_POOL_MEASURED_RESULTS -->
 
-尚未执行。源代码、协议和上述理论先冻结并提交 GitHub，再开展首次计算。
+首次执行失败：JSON 序列化遇到 numpy.int64；finally 写盘也遇到同一类型错误。保留初始 checkpoint 并附失败恢复记录；内存中的未落盘进度、实际 CPU/wall 不可恢复，不用于结论。只修复 JSON 标量转换；等待修复源码提交后追加新 attempt。原冻结协议不变。
