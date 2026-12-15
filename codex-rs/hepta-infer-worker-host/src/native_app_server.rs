@@ -71,6 +71,10 @@ use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 use codex_utils_absolute_path::AbsolutePathBuf;
 
+#[path = "native_agent_output.rs"]
+mod agent_output;
+use agent_output::AgentOutput;
+
 #[path = "native_turn_capture.rs"]
 mod capture;
 #[path = "native_run_control.rs"]
@@ -981,10 +985,11 @@ impl AppServerModelDriver {
                 binding.intent.deadline_ms,
                 monotonic_deadline.saturating_duration_since(now),
             );
+        let mut agent_output = AgentOutput::default();
         let result = self
             .observe(
                 &mut client,
-                &mut output,
+                (&mut output, &mut agent_output),
                 deadline,
                 cancellation,
                 Some(&owner),
@@ -1023,7 +1028,7 @@ impl AppServerModelDriver {
             let _ = self
                 .observe(
                     &mut client,
-                    &mut output,
+                    (&mut output, &mut agent_output),
                     Instant::now() + INTERRUPT_GRACE,
                     &grace,
                     /*owner*/ None,
@@ -1092,12 +1097,13 @@ impl AppServerModelDriver {
     async fn observe(
         &self,
         client: &mut RemoteAppServerClient,
-        output: &mut NativeRunOutput,
+        observation: (&mut NativeRunOutput, &mut AgentOutput),
         deadline: Instant,
         cancellation: &CancellationToken,
         owner: Option<&AgentdClient>,
         binding: &CodexTurnBinding,
     ) -> std::result::Result<Option<RemoteAppServerObservedEvent>, String> {
+        let (output, agent_output) = observation;
         let mut health_tick = tokio::time::interval(Duration::from_millis(500));
         loop {
             let event = tokio::select! {
@@ -1114,7 +1120,7 @@ impl AppServerModelDriver {
             };
             match event.event() {
                 AppServerEvent::ServerNotification(_) => {
-                    if observe_event(output, &event, binding)? {
+                    if observe_event(output, agent_output, &event, binding)? {
                         return Ok(self.observation_owner.as_ref().map(|_| event));
                     }
                 }
@@ -1528,21 +1534,15 @@ async fn interrupt(client: &mut RemoteAppServerClient, output: &NativeRunOutput)
 
 fn observe_event(
     output: &mut NativeRunOutput,
+    agent_output: &mut AgentOutput,
     observed: &RemoteAppServerObservedEvent,
     binding: &CodexTurnBinding,
 ) -> std::result::Result<bool, String> {
     let AppServerEvent::ServerNotification(notification) = observed.event() else {
         return Ok(false);
     };
+    agent_output.observe(output, notification)?;
     match notification.as_ref() {
-        ServerNotification::AgentMessageDelta(delta)
-            if delta.thread_id == output.thread_id && delta.turn_id == output.turn_id =>
-        {
-            if delta.delta.len() > MAX_OUTPUT_BYTES.saturating_sub(output.output.len()) {
-                return Err("output byte limit exceeded".to_string());
-            }
-            output.output.push_str(&delta.delta);
-        }
         ServerNotification::ThreadTokenUsageUpdated(usage)
             if usage.thread_id == output.thread_id && usage.turn_id == output.turn_id =>
         {
