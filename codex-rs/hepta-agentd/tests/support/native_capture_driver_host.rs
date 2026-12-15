@@ -1,7 +1,6 @@
 //! Public AgentdConfig/run composition; no private AgentdState test export.
 use std::fs::Permissions;
 use std::os::unix::fs::PermissionsExt;
-#[cfg(any(target_os = "linux", target_os = "macos"))]
 use std::path::PathBuf;
 use std::sync::Arc;
 use std::time::Duration;
@@ -53,22 +52,36 @@ impl DriverHost {
             .prefix("ncap")
             .permissions(Permissions::from_mode(0o700));
         let agent = AgentId::parse("00000000-0000-4000-8000-000000000032")?;
-        // An explicit private directory can avoid a local /tmp quota. Keep
-        // the existing Bazel short-directory fallback and Observer checks.
+        let socket_tmp = std::env::var_os("HEPTA_TEST_SOCKET_TMPDIR").map(PathBuf::from);
+        if socket_tmp.as_ref().is_some_and(|path| !path.is_absolute()) {
+            return Err("HEPTA_TEST_SOCKET_TMPDIR must be an absolute directory".into());
+        }
+        // Honor the explicit common root first. Otherwise retain the native
+        // capture override and Bazel's short-directory fallback on Linux.
         #[cfg(target_os = "linux")]
-        let root = fixture.tempdir_in(
-            std::env::var_os("HEPTA_NATIVE_CAPTURE_TEST_TMPDIR")
-                .or_else(|| std::env::var_os("CODEX_BAZEL_LINUX_SOCKET_TMPDIR"))
-                .map_or_else(|| PathBuf::from("/tmp"), PathBuf::from),
-        )?;
-        // The root-owned sticky system directory keeps Darwin sockets short.
+        let root = if let Some(socket_tmp) = socket_tmp.as_deref() {
+            fixture.tempdir_in(socket_tmp)?
+        } else {
+            fixture.tempdir_in(
+                std::env::var_os("HEPTA_NATIVE_CAPTURE_TEST_TMPDIR")
+                    .or_else(|| std::env::var_os("CODEX_BAZEL_LINUX_SOCKET_TMPDIR"))
+                    .map_or_else(|| PathBuf::from("/tmp"), PathBuf::from),
+            )?
+        };
+        // Preserve Darwin's native override and short system-root default.
         #[cfg(target_os = "macos")]
-        let root = fixture.tempdir_in(
-            std::env::var_os("HEPTA_NATIVE_CAPTURE_TEST_TMPDIR")
-                .map_or_else(|| PathBuf::from("/tmp"), PathBuf::from),
-        )?;
+        let root = if let Some(socket_tmp) = socket_tmp.as_deref() {
+            fixture.tempdir_in(socket_tmp)?
+        } else {
+            fixture.tempdir_in(
+                std::env::var_os("HEPTA_NATIVE_CAPTURE_TEST_TMPDIR")
+                    .map_or_else(|| PathBuf::from("/tmp"), PathBuf::from),
+            )?
+        };
         #[cfg(not(any(target_os = "linux", target_os = "macos")))]
-        let root = {
+        let root = if let Some(socket_tmp) = socket_tmp.as_deref() {
+            fixture.tempdir_in(socket_tmp)?
+        } else {
             let root = fixture.tempdir()?;
             let fleet = HeptaFleetRoot::parse(root.path().canonicalize()?.join("fleet"))?;
             let layout = fleet.layout().agent(&agent);
@@ -81,6 +94,23 @@ impl DriverHost {
         let canonical = root.path().canonicalize()?;
         let fleet_path = canonical.join("fleet");
         let fleet = HeptaFleetRoot::parse(fleet_path.clone())?;
+        if socket_tmp.is_some() {
+            let layout = fleet.layout().agent(&agent);
+            let observer_socket = canonical.join("observer-timeout/observer.sock");
+            for socket in [
+                layout.agentd_control_socket(),
+                layout.matrixd_control_socket(),
+                layout.app_server_socket(),
+                observer_socket.as_path(),
+            ] {
+                std::os::unix::net::SocketAddr::from_pathname(socket).map_err(|error| {
+                    format!(
+                        "cannot use socket {}: {error}; select a shorter HEPTA_TEST_SOCKET_TMPDIR",
+                        socket.display(),
+                    )
+                })?;
+            }
+        }
         let registry = FleetRegistry::initialize(fleet.clone())?;
         let workspace = canonical.join("workspace");
         std::fs::create_dir(&workspace)?;
