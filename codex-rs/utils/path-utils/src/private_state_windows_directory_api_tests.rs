@@ -104,8 +104,8 @@ fn create_new_directory_rejects_existing_directory_and_file() -> io::Result<()> 
 
     let file = temporary.path().join("existing-file");
     fs::write(&file, b"original file")?;
-    let error = create_private_state_directory(&file)
-        .expect_err("an occupied file must not be replaced");
+    let error =
+        create_private_state_directory(&file).expect_err("an occupied file must not be replaced");
     assert_eq!(error.kind(), io::ErrorKind::AlreadyExists);
     assert_eq!(fs::read(&file)?, b"original file");
     Ok(())
