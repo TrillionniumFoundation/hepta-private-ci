@@ -77,7 +77,9 @@ jobs:
   qualification:
     name: context.compiler exact-head qualification
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    # Cold hermetic LLVM compilation shares this job with the native gates.
+    # Test case deadlines and retries remain in their existing test configs.
+    timeout-minutes: 360
     env:
       CARGO_TERM_COLOR: always
       QUALIFICATION_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -124,10 +126,28 @@ jobs:
         run: python3 scripts/hepta_ci_v8.py
 
       - name: Prepare Bazel
+        id: prepare_bazel
         uses: ./.github/actions/prepare-bazel-ci
         with:
           target: x86_64-unknown-linux-gnu
           cache-scope: context-compiler-qualification
+
+      - name: Keep Bazel test execution fresh
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Reuse compiled actions while executing this candidate's test targets.
+          printf 'test --nocache_test_results\n' >> "$HOME/.bazelrc"
+
+      - name: Restore Bazel compiled action cache
+        id: bazel_actions
+        continue-on-error: true
+        uses: actions/cache/restore@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
+        with:
+          path: ~/.cache/bazel-disk-cache
+          key: context-bazel-actions-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.bazelversion', '.bazelrc', 'MODULE.bazel', 'MODULE.bazel.lock', 'defs.bzl', '**/BUILD', '**/BUILD.bazel', '**/*.bzl') }}-${{ env.QUALIFICATION_HEAD_SHA }}
+          restore-keys: |
+            context-bazel-actions-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.bazelversion', '.bazelrc', 'MODULE.bazel', 'MODULE.bazel.lock', 'defs.bzl', '**/BUILD', '**/BUILD.bazel', '**/*.bzl') }}-
 
       - name: Run qualification and write exact-head receipt
         id: qualification
@@ -143,6 +163,22 @@ jobs:
           exit_code=$?
           echo "exit_code=$exit_code" >> "$GITHUB_OUTPUT"
           exit "$exit_code"
+
+      - name: Save Bazel compiled action cache
+        if: ${{ always() && !cancelled() && steps.bazel_actions.outputs.cache-primary-key != '' && steps.bazel_actions.outputs.cache-hit != 'true' }}
+        continue-on-error: true
+        uses: actions/cache/save@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
+        with:
+          path: ~/.cache/bazel-disk-cache
+          key: ${{ steps.bazel_actions.outputs.cache-primary-key }}
+
+      - name: Save Bazel repository cache
+        if: ${{ always() && !cancelled() && steps.prepare_bazel.outputs.repository-cache-key != '' && steps.prepare_bazel.outputs.repository-cache-hit != 'true' }}
+        continue-on-error: true
+        uses: actions/cache/save@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
+        with:
+          path: ${{ steps.prepare_bazel.outputs.repository-cache-path }}
+          key: ${{ steps.prepare_bazel.outputs.repository-cache-key }}
 
       - name: Publish receipt summary
         if: always()

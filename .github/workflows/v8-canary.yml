@@ -77,7 +77,8 @@ jobs:
         uses: ./.github/actions/check-clean-worktree
 
   build:
-    timeout-minutes: 30
+    # Native cold builds need compilation time in addition to the smoke gate.
+    timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && 180 || 30 }}
     name: Build ${{ matrix.variant }} ${{ matrix.target }}
     needs: metadata
     # Metadata always runs; only relevant changes pay for the large matrix.
@@ -220,6 +221,7 @@ jobs:
           echo "CARGO_1_95=${cargo_bin}" >> "${GITHUB_ENV}"
 
       - name: Build Bazel V8 release pair
+        timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && 120 || 30 }}
         env:
           BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
           PLATFORM: ${{ matrix.platform }}
@@ -300,6 +302,8 @@ jobs:
           python3 .github/scripts/rusty_v8_bazel.py stage-release-pair "${stage_args[@]}"
 
       - name: Smoke test staged artifact with Cargo
+        # Preserve the old 30-minute upper bound on the native smoke phase.
+        timeout-minutes: 30
         env:
           SANDBOX: ${{ matrix.sandbox }}
           TARGET: ${{ matrix.target }}
@@ -357,8 +361,8 @@ jobs:
         uses: ./.github/actions/check-clean-worktree
 
   build-windows-source:
-    # ARM64 cold source compilation exceeded the previous 30-minute job budget.
-    timeout-minutes: ${{ matrix.target == 'aarch64-pc-windows-msvc' && 90 || 30 }}
+    # Both native Windows source builds need the existing cold-build allowance.
+    timeout-minutes: ${{ (github.repository == 'TrillionniumFoundation/hepta-private-ci' || matrix.target == 'aarch64-pc-windows-msvc') && 90 || 30 }}
     name: Build ptrcomp-sandbox ${{ matrix.target }} from source
     needs: metadata
     if: ${{ needs.metadata.outputs.windows_source_required == 'true' }}
