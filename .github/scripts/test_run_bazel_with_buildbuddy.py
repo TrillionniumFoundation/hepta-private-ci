@@ -202,7 +202,8 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
                         "BUILDBUDDY_API_KEY": "test-only-token",
                     }
                     args = [
-                        "build", f"--config={config}",
+                        "build",
+                        f"--config={config}",
                         f"--platforms=@llvm//platforms:{platform}",
                         "--config=rusty-v8-upstream-libcxx",
                         f"--config=v8-target-{cpu}",
@@ -213,11 +214,15 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
                     actual = run_bazel_with_buildbuddy.bazel_args_with_remote_config(
                         args, env
                     )
-                    self.assertEqual(actual, [
-                        "build", "--config=buildbuddy-generic-native",
-                        "--remote_header=x-buildbuddy-api-key=test-only-token",
-                        *args[1:],
-                    ])
+                    self.assertEqual(
+                        actual,
+                        [
+                            "build",
+                            "--config=buildbuddy-generic-native",
+                            "--remote_header=x-buildbuddy-api-key=test-only-token",
+                            *args[1:],
+                        ],
+                    )
 
     def test_native_availability_profile_is_private_workflow_only(self) -> None:
         env = {
