@@ -33,6 +33,11 @@ use crate::RuntimeComposition;
 mod control;
 #[path = "state_generation_read.rs"]
 mod generation_read;
+#[path = "state_current_objective.rs"]
+mod objective_current;
+
+pub(crate) use objective_current::CurrentObjectiveReadV1;
+pub(crate) use objective_current::CurrentObjectiveSnapshotV1;
 
 pub(crate) struct AgentdState {
     pub(crate) context_plans: crate::cognitive_context::ContextPlanningHostV1,
@@ -1039,3 +1044,12 @@ fn poisoned_state<T>(_error: std::sync::PoisonError<T>) -> AgentdError {
 #[cfg(test)]
 #[path = "state_isolation_tests.rs"]
 mod isolation_tests;
+
+#[cfg(all(test, unix))]
+#[path = "objective_runtime_current_tests.rs"]
+mod objective_current_tests;
+
+#[cfg(all(test, unix))]
+pub(crate) use objective_current_tests::ClockCase as TestObjectiveClockCase;
+#[cfg(all(test, unix))]
+pub(crate) use objective_current_tests::fixture as test_current_objective_fixture;
