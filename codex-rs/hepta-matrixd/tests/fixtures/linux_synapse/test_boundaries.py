@@ -1,6 +1,7 @@
 """Real small-file/process failures, never a fake Synapse qualification."""
 
 import copy
+import io
 import json
 import os
 from pathlib import Path
@@ -289,6 +290,95 @@ print(json.dumps({"arguments": sys.argv[1:], "cwd": os.getcwd(), "environment": 
         reject_compiler_overrides(
             {"LANG": "C", "PATH": "/untrusted-but-never-inherited"}
         )
+
+
+    def configured_synapse_fixture(self):
+        # Exercise the emitted configuration's dictionary and receipt boundary.
+        # JSON is a YAML subset here; this does not qualify the pinned server's
+        # YAML parser or a running Matrix deployment.
+        from .synapse import CONFIGURE
+
+        path = self.root / "homeserver-fixture.json"
+        original = {
+            "registration_shared_secret": "unit-fixture-only",
+            "rc_login": {
+                "account": {"per_second": 0.003, "burst_count": 5},
+                "failed_attempts": {"per_second": 0.17, "burst_count": 3},
+            },
+        }
+        path.write_text(json.dumps(original))
+        yaml = mock.Mock(
+            safe_load=json.loads,
+            safe_dump=lambda value, **_kwargs: json.dumps(value, sort_keys=True),
+        )
+        output = io.StringIO()
+        with (
+            mock.patch.dict(sys.modules, {"yaml": yaml}),
+            mock.patch("pathlib.Path", return_value=path),
+            mock.patch("sys.stdout", output),
+        ):
+            exec(compile(CONFIGURE, "<synapse-configure>", "exec"), {})
+        return original, json.loads(path.read_text()), json.loads(output.getvalue())
+
+    def test_isolated_login_budget_preserves_other_login_and_public_limits(self):
+        original, actual, receipt = self.configured_synapse_fixture()
+        self.assertEqual(
+            actual["rc_login"]["address"],
+            {"per_second": 0.003, "burst_count": 15},
+        )
+        # Two human-device logins, two temporary membership-device logins,
+        # and two initial product logins share the one loopback address.
+        self.assertGreaterEqual(actual["rc_login"]["address"]["burst_count"], 2 + 2 + 2)
+        for key in ("account", "failed_attempts"):
+            self.assertEqual(actual["rc_login"][key], original["rc_login"][key])
+        self.assertEqual(receipt["login_address"], actual["rc_login"]["address"])
+        self.assertFalse(actual["enable_registration"])
+        self.assertFalse(actual["enable_registration_without_verification"])
+        self.assertFalse(actual["allow_public_rooms_over_federation"])
+        self.assertFalse(actual["allow_public_rooms_without_auth"])
+        self.assertEqual(actual["federation_domain_whitelist"], {})
+        self.assertEqual(actual["trusted_key_servers"], [])
+
+    def test_changed_login_budget_receipt_stops_before_server_network(self):
+        from .synapse import start_synapse
+
+        _, _, valid = self.configured_synapse_fixture()
+
+        class NetworkBoundaryReached(Exception):
+            pass
+
+        for mutation in ("none", "missing", "old_burst", "zero_burst", "zero_rate", "changed_rate"):
+            with self.subTest(mutation=mutation):
+                receipt = copy.deepcopy(valid)
+                if mutation == "missing":
+                    del receipt["login_address"]
+                elif mutation == "old_burst":
+                    receipt["login_address"]["burst_count"] = 5
+                elif mutation == "zero_burst":
+                    receipt["login_address"]["burst_count"] = 0
+                elif mutation == "zero_rate":
+                    receipt["login_address"]["per_second"] = 0
+                elif mutation == "changed_rate":
+                    receipt["login_address"]["per_second"] = 1
+                log = self.root / f"configuration-{mutation}.json"
+                write_json(log, receipt)
+                control = mock.Mock(prefix="owned-fixture", label="owned=true", volumes=[], networks=[])
+                control.inspect.return_value = {"State": {"ExitCode": 0}}
+
+                def run(_tool, _args, *, label, **_kwargs):
+                    if label == "public-server-configuration":
+                        return None, log
+                    if label == "internal-network":
+                        raise NetworkBoundaryReached
+                    return None, None
+
+                control.commands.run.side_effect = run
+                expected = NetworkBoundaryReached if mutation == "none" else ValueError
+                with self.assertRaises(expected):
+                    start_synapse(control, self.root)
+                self.assertEqual([call.args[0] for call in control.create.call_args_list], ["generate", "configure"])
+                labels = [call.kwargs["label"] for call in control.commands.run.call_args_list]
+                self.assertEqual("internal-network" in labels, mutation == "none")
 
 
 if __name__ == "__main__":

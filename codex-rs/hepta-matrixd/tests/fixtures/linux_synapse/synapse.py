@@ -14,6 +14,10 @@ import hashlib, json, pathlib, yaml
 p = pathlib.Path('/data/homeserver.yaml')
 c = yaml.safe_load(p.read_text())
 assert c.get('registration_shared_secret')
+# This isolated three-account fixture shares one loopback proxy address.
+# Six logins are needed before initial readiness; pool the three existing
+# five-login account bursts without disabling or changing account limits.
+c.setdefault('rc_login', {})['address'] = {'per_second': 0.003, 'burst_count': 15}
 c.update({'allow_public_rooms_over_federation': False, 'allow_public_rooms_without_auth': False,
           'enable_metrics': False, 'enable_registration': False,
           'enable_registration_without_verification': False, 'federation_domain_whitelist': {},
@@ -24,6 +28,7 @@ print(json.dumps({'homeserver_config_sha256': hashlib.sha256(p.read_bytes()).hex
                   'public_rooms_without_auth': c['allow_public_rooms_without_auth'],
                   'registration': c['enable_registration'], 'registration_without_verification': c['enable_registration_without_verification'],
                   'metrics': c['enable_metrics'], 'report_stats': c['report_stats'],
+                  'login_address': c['rc_login']['address'],
                   'federation_domain_whitelist': c['federation_domain_whitelist'], 'trusted_key_servers': c['trusted_key_servers']}))
 """
 
@@ -106,6 +111,7 @@ def start_synapse(control, credentials):
         "report_stats": False,
         "federation_domain_whitelist": {},
         "trusted_key_servers": [],
+        "login_address": {"per_second": 0.003, "burst_count": 15},
     }
     if {key: config.get(key) for key in expected} != expected:
         raise ValueError("Synapse public configuration constraints differ")
