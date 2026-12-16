@@ -680,6 +680,50 @@
       "source_revision": "483277f1d82cc668ad7e22fe973c598b79e386fd",
       "source_git_blob": "830bf2e0ebcd70f3d125b86e84ae2fffb9cb1333",
       "source_sha256": "15652f6fdc0226b7f59fb2792ac91e65c64319300007378b7171c54de532fe94"
+    },
+    {
+      "module": "wire_frame",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/wire_frame.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "EnvelopeV2::decode header and exact frame boundaries before existing identity and digest validation",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-wire",
+          "path": "codex-rs/hepta-wire"
+        }
+      ],
+      "raw_abi_gate": "test_wire_frame_abi.py",
+      "source_revision": "6e4fe4423a6017ad430199e4562157d6c0f7e8d8",
+      "source_git_blob": "54d18c20b7748ae9d662fd611dbe5411b18a8d86",
+      "source_sha256": "b628290cda6ebef32e4d6bdba0132cf067b944a365e8bef3fc2c47635e6b99e9"
+    },
+    {
+      "module": "types_fixed",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/types_fixed.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "FixedQ32 checked add/sub/mul/div/clamp and ProbabilityQ32::from_raw",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-types",
+          "path": "codex-rs/hepta-types"
+        }
+      ],
+      "raw_abi_gate": "test_types_fixed_abi.py",
+      "source_revision": "424bedf98c15558727edc0fb073e80e18c156867",
+      "source_git_blob": "2e6b23c5a6b4388380b7d0a19e73f124113245c9",
+      "source_sha256": "35d9f7b126cf768a36254d11bed259be747eff4adbdb396eafef4b430b7fc556"
     }
   ]
 }
