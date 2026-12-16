@@ -58,7 +58,7 @@ fn outcome() -> AuthenticatedOutcomeRecordV2 {
         observer_scope_digest: digest("scope"),
         observer_authority_epoch: 7,
         observed_at: Some(40),
-        value: Some(FixedQ32::from_raw(120)),
+        value: Some(FixedQ32::from_raw(/*raw*/ 120)),
         unit_profile_digest: digest("unit"),
         support_digest: digest("outcome-support"),
         latest_observable_at: 45,
@@ -83,7 +83,7 @@ fn batch() -> CreditAllocationBatchRecordV2 {
         allocator_signing_key_digest: digest("allocator-key"),
         allocator_scope_digest: digest("scope"),
         allocator_authority_epoch: 7,
-        terminal_outcome: FixedQ32::from_raw(120),
+        terminal_outcome: FixedQ32::from_raw(/*raw*/ 120),
         allocations: vec![
             CreditAllocationRecordV2 {
                 target_artifact_id: id("artifact-a"),
@@ -94,7 +94,7 @@ fn batch() -> CreditAllocationBatchRecordV2 {
                 credit: FixedQ32::from_raw(50),
             },
         ],
-        conservation_residual: FixedQ32::from_raw(10),
+        conservation_residual: FixedQ32::from_raw(/*raw*/ 10),
         support_digest: digest("credit-rule"),
         authentication_digest: digest("credit-auth"),
     }
