@@ -696,6 +696,36 @@
         {
           "package": "codex-hepta-wire",
           "path": "codex-rs/hepta-wire"
+        },
+        {
+          "package": "codex-hepta-context-compiler",
+          "path": "codex-rs/hepta-context-compiler",
+          "via": [
+            {
+              "package": "codex-hepta-wire",
+              "path": "codex-rs/hepta-wire"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-runtime",
+          "path": "codex-rs/hepta-runtime",
+          "via": [
+            {
+              "package": "codex-hepta-wire",
+              "path": "codex-rs/hepta-wire"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-codex-adapter",
+          "path": "codex-rs/hepta-codex-adapter",
+          "via": [
+            {
+              "package": "codex-hepta-wire",
+              "path": "codex-rs/hepta-wire"
+            }
+          ]
         }
       ],
       "raw_abi_gate": "test_wire_frame_abi.py",
@@ -718,6 +748,16 @@
         {
           "package": "codex-hepta-types",
           "path": "codex-rs/hepta-types"
+        },
+        {
+          "package": "codex-hepta-context-compiler",
+          "path": "codex-rs/hepta-context-compiler",
+          "via": [
+            {
+              "package": "codex-hepta-types",
+              "path": "codex-rs/hepta-types"
+            }
+          ]
         }
       ],
       "raw_abi_gate": "test_types_fixed_abi.py",
