@@ -615,7 +615,7 @@ async fn late_attempt_cannot_enqueue_or_settle_a_newer_attempt() -> anyhow::Resu
     let newer = fixture
         .runtime
         .store()
-        .begin_inbox_recovery(&fixture.id, MatrixRecoveryPurpose::Projection, 5_001)
+        .begin_inbox_recovery(&fixture.id, MatrixRecoveryPurpose::Scheduled, 35_001)
         .await?
         .expect("newer attempt");
     fixture
@@ -625,7 +625,7 @@ async fn late_attempt_cannot_enqueue_or_settle_a_newer_attempt() -> anyhow::Resu
             &fixture.id,
             newer,
             codex_hepta_matrix_store::MatrixRecoveryDisposition::Ready,
-            5_001,
+            35_001,
         )
         .await?;
     fixture.bridge.release.notify_one();
@@ -640,7 +640,7 @@ async fn late_attempt_cannot_enqueue_or_settle_a_newer_attempt() -> anyhow::Resu
         fixture
             .runtime
             .store()
-            .due_inbox_recovery(10, 5_002)
+            .due_inbox_recovery(10, 35_002)
             .await?,
         vec![fixture.id.clone()]
     );
@@ -701,7 +701,7 @@ async fn every_durable_prefix_rechecks_input_binding_and_running_attempt() -> an
                 let newer = fixture
                     .runtime
                     .store()
-                    .begin_inbox_recovery(&fixture.id, MatrixRecoveryPurpose::Projection, 5_001)
+                    .begin_inbox_recovery(&fixture.id, MatrixRecoveryPurpose::Scheduled, 35_001)
                     .await?
                     .expect("newer attempt");
                 assert!(newer > attempt);
@@ -713,6 +713,11 @@ async fn every_durable_prefix_rechecks_input_binding_and_running_attempt() -> an
             turn_id: "turn-1".to_string(),
             status: "completed",
         };
+        let expected_error = if mutation == 1 {
+            MatrixDurableError::AccessDenied
+        } else {
+            MatrixDurableError::Conflict
+        };
         // Even replaying a previous prefix cannot authorize a fresh mutation
         // after input retirement, a new room generation, or attempt replacement.
         for event in [&first, &terminal] {
@@ -721,10 +726,7 @@ async fn every_durable_prefix_rechecks_input_binding_and_running_attempt() -> an
                     .runtime
                     .enqueue_projection_inner(&dispatch, event, 5_002, Some((&inbox, attempt)),)
                     .await,
-                Err(MatrixRuntimeError::StoreOperation {
-                    source: MatrixDurableError::Conflict,
-                    ..
-                })
+                Err(MatrixRuntimeError::StoreOperation { source, .. }) if source == expected_error
             ));
         }
         assert!(matches!(
@@ -733,7 +735,7 @@ async fn every_durable_prefix_rechecks_input_binding_and_running_attempt() -> an
                 .store()
                 .complete_recovered_inbox_dispatch(&inbox, &dispatch, attempt, 5_002,)
                 .await,
-            Err(MatrixDurableError::Conflict)
+            Err(error) if error == expected_error
         ));
         let rows = fixture.runtime.store().pending_outbox(10).await?;
         // A redaction may revoke the already-written prefix under the existing
