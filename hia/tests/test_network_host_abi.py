@@ -15,6 +15,8 @@ import random
 import struct
 import threading
 
+from toolchain_identity import compiler_identity
+
 
 INVALID, SHORT, MAX = 0xFFFFFFFF, 0xFFFFFFFE, (1 << 64) - 1
 GUARD = bytes(range(1, 34))
@@ -102,6 +104,7 @@ def sha(path):
 
 def native_inputs(library, source, profile, report):
     """Bind existing artifacts only; never load or execute native code here."""
+    compiler_sha = COMPILER_SHA
     library = library.resolve(strict=True)
     directory = library.parent
     build_path = directory / 'build.json'
@@ -128,7 +131,7 @@ def native_inputs(library, source, profile, report):
                 or build.get('passed') is not True
                 or build.get('compiler_bootstrap_rerun') is not False
                 or build.get('source_sha256') != source_sha
-                or build.get('compiler_sha256') != COMPILER_SHA
+                or build.get('compiler_sha256') != compiler_sha
                 or build.get('entry_profile') != 'borrowed-buffers-u32-v1'
                 or build.get('protected_unchanged') is not True
                 or build.get('inputs_unchanged') is not True
@@ -141,11 +144,11 @@ def native_inputs(library, source, profile, report):
         for name in names:
             expected = build['artifacts'][name]
             bind(directory / name, expected['sha256'], expected['bytes'])
-        if (inputs[str(directory / 'compiler.image.bin')] != COMPILER_SHA
+        if (inputs[str(directory / 'compiler.image.bin')] != compiler_sha
                 or inputs[str(directory / 'network_host.hepta')] != source_sha
                 or build['compilation']['status'] != 'returned'
                 or build['compilation']['abi_status'] != 0
-                or build['compilation']['image_sha256'] != COMPILER_SHA
+                or build['compilation']['image_sha256'] != compiler_sha
                 or build['compilation']['produced_sha256'] != inputs[str(directory / 'network_host.o')]
                 or build['object_inventory']['object_sha256'] != inputs[str(directory / 'network_host.o')]):
             raise RuntimeError('incremental compiler/object binding is invalid')
@@ -160,12 +163,15 @@ def native_inputs(library, source, profile, report):
             raise RuntimeError(f'{profile} profile rejects incremental or unknown schemas')
         lock_path = source.parent / 'toolchain.json'
         lock = json.loads(lock_path.read_bytes())
+        expected_revision = HEPTA_REVISION
+        if profile == 'full-native44':
+            expected_revision, compiler_sha = compiler_identity(lock)
         if (schema != 'codex.hia.native-build.v1' or build.get('status') != 'built'
                 or build.get('build_mode') != 'native-selfhost'
                 or build.get('compiler_fixed_point') is not True
-                or build.get('compiler_sha256') != COMPILER_SHA
+                or build.get('compiler_sha256') != compiler_sha
                 or build.get('toolchain') != lock
-                or lock.get('revision') != HEPTA_REVISION
+                or lock.get('revision') != expected_revision
                 or lock.get('target') != 'x86_64-unknown-linux-gnu'
                 or lock.get('modules') != modules
                 or set(build.get('modules', {})) != set(modules)
@@ -182,12 +188,12 @@ def native_inputs(library, source, profile, report):
             image = directory / 'bootstrap' / f'{name}.image.bin'
             if (generation['status'] != 'returned' or generation['abi_status'] != 0
                     or generation['source_unchanged'] is not True
-                    or generation['produced_sha256'] != COMPILER_SHA
+                    or generation['produced_sha256'] != compiler_sha
                     or generation['format'] != ('seed-shared' if index == 0 else 'flat-x86-64')
                     or generation['forbidden_compiler_modules_loaded']
-                    or (index and generation['artifact_sha256'] != COMPILER_SHA)):
+                    or (index and generation['artifact_sha256'] != compiler_sha)):
                 raise RuntimeError(f'{profile} compiler generation is invalid: {name}')
-            bind(image, COMPILER_SHA, generation['produced_bytes'])
+            bind(image, compiler_sha, generation['produced_bytes'])
         for name in modules:
             module = build['modules'][name]
             link = module['codex_link_abi']
@@ -196,7 +202,7 @@ def native_inputs(library, source, profile, report):
             if (module['entry_profile'] != profile_name
                     or module['compilation']['status'] != 'returned'
                     or module['compilation']['abi_status'] != 0
-                    or module['compilation']['image_sha256'] != COMPILER_SHA
+                    or module['compilation']['image_sha256'] != compiler_sha
                     or module['compilation']['source_unchanged'] is not True
                     or link['symbol'] != symbol or link['defined_symbols'] != [symbol]
                     or link['undefined_symbols'] or link['archive_member'] != 'hia.o'
@@ -216,7 +222,7 @@ def native_inputs(library, source, profile, report):
             compiler_input = directory / f'{name}.input.bin'
             input_sha = bind(compiler_input, compilation['source_sha256'], compilation['input_bytes'])
             if (compilation['input_sha256'] != input_sha
-                    or compilation['artifact_sha256'] != COMPILER_SHA
+                    or compilation['artifact_sha256'] != compiler_sha
                     or compilation['forbidden_compiler_modules_loaded']):
                 raise RuntimeError(f'{profile} actual compiler input mismatch: {name}')
             fields = {
@@ -228,7 +234,7 @@ def native_inputs(library, source, profile, report):
                 'build_driver_sha256': build['build_driver_sha256'],
                 'cargo_helper_sha256': build['cargo_helper_sha256'],
                 'object_sha256': link['object_sha256'], 'text_sha256': link['text_sha256'],
-                'archive_sha256': link['archive_sha256'], 'compiler_sha256': COMPILER_SHA,
+                'archive_sha256': link['archive_sha256'], 'compiler_sha256': compiler_sha,
                 'build_report_sha256': inputs[str(build_path)],
             }
             # Exact field order from the unchanged builder and Cargo helper.
@@ -262,7 +268,7 @@ def native_inputs(library, source, profile, report):
             'scope': f'Existing native-selfhost report, all {len(modules)} module artifacts and three fixed-point image identities; no compilation performed by this raw gate.'}
     else:
         raise RuntimeError('unknown native build profile')
-    report['compiler_sha256'] = COMPILER_SHA
+    report['compiler_sha256'] = compiler_sha
     report['compiler_bootstrap_executed_by_raw_gate'] = False
 
 

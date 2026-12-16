@@ -16,7 +16,6 @@ from threading import Lock
 
 INVALID, SHORT, INVALID_UTF8 = 0xFFFFFFFF, 0xFFFFFFFE, 0xFFFFFFFD
 MAX = (1 << 64) - 1
-COMPILER_SHA = "76fe758bc49499046169a5b4798c31d57366344c23530b35bc489e4008639273"
 CRATE_ARCHIVE_SHA = "bbbb5d9659141646ae647b42fe094daf6c6192d1620870b449d9557f748b2daa"
 HEADER_NAMES = (
     "revision", "output_capacity", "workspace_capacity", "plan_bytes",

@@ -207,6 +207,10 @@ def main():
     helper_path = ROOT / "cargo_build.rs"
     helper_bytes = helper_path.read_bytes()
     lock = json.loads(lock_bytes)
+    expected_bootstrap = lock.get("bootstrap_sha256")
+    if (not isinstance(expected_bootstrap, str) or len(expected_bootstrap) != 64
+            or any(c not in "0123456789abcdef" for c in expected_bootstrap)):
+        parser.error("toolchain lock requires a lowercase bootstrap SHA256")
     hepta = args.hepta_root.resolve()
     output = args.output.resolve()
     if platform.system() != "Linux" or platform.machine().lower() not in ("x86_64", "amd64"):
@@ -255,6 +259,8 @@ def main():
                 raise RuntimeError("native compiler generations did not reproduce identical bytes")
             record["compiler_fixed_point"] = True
             record["compiler_sha256"] = hashes.pop()
+            if record["compiler_sha256"] != expected_bootstrap:
+                raise RuntimeError("native compiler differs from the locked bootstrap SHA256")
             record["compiler_qualification_scope"] = "three generation rebuild; component differential tests separate"
         source_inputs = {}
         for name in lock["modules"]:

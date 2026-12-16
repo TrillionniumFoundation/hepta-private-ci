@@ -4,9 +4,10 @@ import json
 from pathlib import Path
 import sys
 
+from toolchain_identity import compiler_identity
+
 SOURCE_SHA = "36e347f329d061af2e6f45fbd7f0897b3c0a870a54b3d05090b335bfbce72ef5"
 CONTRACT_SHA = "758ffca2ba472ba7e8cd0618a92b5867c611efcdbc633d00ecae9bbafea1045e"
-COMPILER_SHA = "76fe758bc49499046169a5b4798c31d57366344c23530b35bc489e4008639273"
 RAW_OBJECT_SHA = "c4c7b2930c2d4b4da1f7cde9338f0e29f817ae6e89547b7fda4abdc20776f96c"
 NAMED_OBJECT_SHA = "f0e851f0b7fcaead0d249183e204fd1ade33e033ef14f56d701ecc7c20ab495e"
 SYMBOL = "codex_hia_unified_diff"
@@ -74,20 +75,20 @@ def admit(library_path, symbol, source_path, report_path, contract_path):
             report_path.name == "build.json" and symbol == SYMBOL,
             "the canonical library/report/symbol identity differs")
     build = json.loads(report_path.read_text())
+    lock_path = repo / "hia/toolchain.json"
+    lock = json.loads(lock_path.read_text())
+    _, compiler_sha = compiler_identity(lock)
     require(build.get("schema") == "codex.hia.native-build.v1" and
             build.get("status") == "built" and
             build.get("build_mode") == "native-selfhost" and
             build.get("compiler_fixed_point") is True and
-            build.get("compiler_sha256") == COMPILER_SHA,
+            build.get("compiler_sha256") == compiler_sha,
             "a genuine complete fixed-point native build is required")
-    lock_path = repo / "hia/toolchain.json"
-    lock = json.loads(lock_path.read_text())
     require(build["toolchain"] == lock and
             build["toolchain_lock_sha256"] == sha256(lock_path) and
             set(build["modules"]) == set(lock["modules"]),
             "the complete build does not match the current toolchain lock")
-    require(lock["revision"] == "0de5657a80f96b138525ac7ee9ce11712a83a10d" and
-            lock.get("entry_profiles", {}).get("unified_diff", PROFILE) == PROFILE,
+    require(lock.get("entry_profiles", {}).get("unified_diff", PROFILE) == PROFILE,
             "the unified entry requires the fixed buffer compiler profile")
     driver, helper = repo / "hia/build.py", repo / "hia/cargo_build.rs"
     require(build["build_driver_sha256"] == sha256(driver) and
@@ -136,7 +137,7 @@ def admit(library_path, symbol, source_path, report_path, contract_path):
             compilation["source_unchanged"] is True and
             compilation["forbidden_compiler_modules_loaded"] == [] and
             compilation["produced_sha256"] == sha256(raw) and
-            compilation["image_sha256"] == compilation["artifact_sha256"] == COMPILER_SHA,
+            compilation["image_sha256"] == compilation["artifact_sha256"] == compiler_sha,
             "the actual native compilation receipt differs")
     generations = build["bootstrap_generations"]
     require([entry["case"] for entry in generations] == ["B1", "B2", "B3"],
@@ -147,7 +148,7 @@ def admit(library_path, symbol, source_path, report_path, contract_path):
         require(entry["status"] == "returned" and entry["abi_status"] == 0 and
                 entry["source_unchanged"] is True and
                 entry["forbidden_compiler_modules_loaded"] == [] and
-                entry["produced_sha256"] == sha256(image) == COMPILER_SHA,
+                entry["produced_sha256"] == sha256(image) == compiler_sha,
                 "a compiler generation does not reproduce the fixed point")
         images.append(image)
     return [binding(path) for path in (

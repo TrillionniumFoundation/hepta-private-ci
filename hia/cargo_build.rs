@@ -418,6 +418,11 @@ pub fn link_native(module: &str) {
         hia_json_field(lock_text, "target"),
         format!("\"{}\"", get("target"))
     );
+    assert_eq!(
+        hia_json_field(lock_text, "bootstrap_sha256"),
+        format!("\"{}\"", get("compiler_sha256")),
+        "native compiler differs from the toolchain lock"
+    );
     hia_checked(&root.join(format!("{module}.hepta")), get("source_sha256"));
     hia_checked(&root.join("build.py"), get("build_driver_sha256"));
     hia_checked(&root.join("cargo_build.rs"), get("cargo_helper_sha256"));
