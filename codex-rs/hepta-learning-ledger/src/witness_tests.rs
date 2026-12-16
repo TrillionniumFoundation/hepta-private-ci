@@ -134,3 +134,6 @@ fn witness_rejects_skips_and_binding_mismatch() {
         Err(DurableLedgerError::BindingMismatch)
     ));
 }
+
+#[path = "witness_recovery_tests.rs"]
+mod recovery;
