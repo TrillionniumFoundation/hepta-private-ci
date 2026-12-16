@@ -29,7 +29,14 @@ reported as unknown, never as successful recovery. A successful restoration does
 not turn the failed deletion operation into a successful receipt.
 
 HIA branches are always preserved, including merged heads: detection uses the
-case-insensitive branch name and HIA entries in the source-tree root. Pass
+case-insensitive branch name and recursively inspected Git trees, including
+`.hepta`/`.hia` files under ordinary research directory names. Tree objects are
+cached across branch tips; symlinks and submodules are not followed. Migration
+manifests in or above native source directories preserve differing consumer, test,
+build and ABI inputs, including enclosing Cargo build owners. Additional shared
+inputs can be frozen with `--preserve-path PATH` (repository file or directory);
+these are compared by exact Git entry identity against main. This protection is
+conservative and does not qualify a dependency variant. Pass
 `--preserve-branch NAME` for each additional exact branch identified by the audit
 when creating the plan. These exclusions are retained in the hashed plan and
 checked again when applying it. They are not an assertion that every other

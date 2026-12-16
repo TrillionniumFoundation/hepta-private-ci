@@ -9,7 +9,7 @@ from unittest.mock import patch
 import hepta_branch_consolidation as tool
 
 
-class RetirementTests(unittest.TestCase):
+class GitRetirementFixture(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
@@ -72,6 +72,7 @@ class RetirementTests(unittest.TestCase):
         self.assertEqual(tool.remote_heads(self.root)["main"], replacement)
         return json.loads((self.out / "receipt.json").read_text())
 
+class RetirementTests(GitRetirementFixture):
     def test_only_merged_ref_is_deleted_and_source_is_unchanged(self):
         before = tool.remote_heads(self.root)
         plan, digest = self.prepare()
