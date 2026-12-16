@@ -12,6 +12,7 @@ use std::sync::Arc;
 use std::time::Duration;
 
 use codex_hepta_cognitive_store::CognitiveAccess;
+use codex_hepta_cognitive_store::CognitiveRecoveryAnchor;
 use codex_hepta_cognitive_store::CognitiveRecoveryRequirement;
 use codex_hepta_cognitive_store::DurableCognitiveStore as CognitiveStore;
 use codex_hepta_cognitive_store::ForgetMemoryDraft;
@@ -220,6 +221,8 @@ impl AgentdProductionOperationRuntimeConfig {
 /// mutate Agentd's runtime configuration; callers explicitly attach/use it.
 #[derive(Clone)]
 pub struct AgentdProductionWriterHost {
+    // Original process generation is independent of the persistent lease CAS.
+    spawn_generation: u64,
     writer: Arc<ProductionDurableWriter>,
     dispatchers: BTreeMap<String, ProductionFinalUseOutboxDispatcher>,
     grants: Option<Arc<GrantProviderWorker>>,
@@ -228,6 +231,7 @@ pub struct AgentdProductionWriterHost {
     // exposing ProductionDurableWriter's crate-private raw-store handle.
     cognitive_runtime: codex_hepta_memory::CognitiveRuntime,
     mutation: Option<Arc<ProductionCognitiveMutationCapability>>,
+    recovered_source_anchor: Option<CognitiveRecoveryAnchor>,
 }
 
 impl fmt::Debug for AgentdProductionWriterHost {
@@ -247,6 +251,10 @@ impl fmt::Debug for AgentdProductionWriterHost {
 }
 
 impl AgentdProductionWriterHost {
+    pub(crate) fn spawn_generation(&self) -> u64 {
+        self.spawn_generation
+    }
+
     /// Open a production writer only from an independently authenticated exact
     /// current cut. No ordinary writable `CognitiveStore::open` fallback exists
     /// at this product boundary.
@@ -281,6 +289,17 @@ impl AgentdProductionWriterHost {
         lease_id: impl Into<String>,
         lease_generation: u64,
     ) -> Result<Self, AgentdError> {
+        let lease_id = lease_id.into();
+        let spawn_generation = config.identity().spawn_generation;
+        verifier
+            .verify_sender_process_binding(
+                &authority,
+                &config.identity().agent_id,
+                &lease_id,
+                lease_generation,
+                spawn_generation,
+            )
+            .map_err(AgentdError::GenerationFenced)?;
         let store = CognitiveStore::open_with_recovery(
             &config.identity().layout,
             requirement,
@@ -291,24 +310,39 @@ impl AgentdProductionWriterHost {
         .map_err(|error| {
             AgentdError::Protocol(format!("recover production cognitive store: {error}"))
         })?;
+        // Retain the actual recovered cut before acquiring the writer lease.
+        let recovered_source_anchor = store.recovery_anchor().await.map_err(|error| {
+            AgentdError::Protocol(format!("observe recovered cognitive store: {error}"))
+        })?;
         let runtime_store = store.clone();
         let writer = Arc::new(
             ProductionDurableWriter::open_with_live_verifier(
                 store,
                 authority,
-                verifier,
+                Arc::clone(&verifier),
                 lease_id,
                 lease_generation,
             )
             .await?,
         );
+        verifier
+            .verify_sender_process_binding(
+                writer.authority(),
+                writer.owner_agent_id(),
+                writer.lease_id(),
+                writer.generation(),
+                spawn_generation,
+            )
+            .map_err(AgentdError::GenerationFenced)?;
         let mutation = Arc::new(writer.cognitive_mutation_capability()?);
         Ok(Self {
+            spawn_generation,
             writer,
             cognitive_runtime: codex_hepta_memory::CognitiveRuntime::Available(Arc::new(
                 runtime_store,
             )),
             mutation: Some(mutation),
+            recovered_source_anchor: Some(recovered_source_anchor),
             dispatchers: BTreeMap::new(),
             grants: None,
         })
@@ -334,6 +368,7 @@ impl AgentdProductionWriterHost {
             ProductionDurableWriter::open(store, authority, verifier, lease_id, lease_generation)
                 .await?;
         Ok(Self {
+            spawn_generation: lease_generation,
             writer: Arc::new(writer),
             dispatchers: BTreeMap::new(),
             grants: None,
@@ -341,7 +376,27 @@ impl AgentdProductionWriterHost {
                 runtime_store,
             )),
             mutation: None,
+            recovered_source_anchor: None,
         })
+    }
+
+    /// Import only through the retained production writer and the original
+    /// host's independently supplied source admission. No default verifier exists.
+    pub async fn import_episodic_snapshot(
+        &self,
+        access: &CognitiveAccess,
+        scope: &codex_hepta_cognitive_store::CognitiveScope,
+        snapshot_json: &str,
+        admission: &dyn codex_hepta_memory::EpisodicSnapshotVerifier,
+    ) -> Result<codex_hepta_memory::EpisodicImportReceipt, AgentdError> {
+        let mutation = self.mutation.as_ref().ok_or_else(|| {
+            AgentdError::Protocol(
+                "production cognitive mutation capability is not attached".to_string(),
+            )
+        })?;
+        Ok(mutation
+            .import_episodic_snapshot(access, scope, snapshot_json, admission)
+            .await?)
     }
 
     pub async fn remember_with_kg(
@@ -400,6 +455,13 @@ impl AgentdProductionWriterHost {
 
     pub fn writer(&self) -> Arc<ProductionDurableWriter> {
         Arc::clone(&self.writer)
+    }
+
+    /// Actual state observed after exact-cut recovery and before writer lease
+    /// acquisition. The qualification-only already-open-store seam has none.
+    /// This historical receipt is not the writer's current recovery anchor.
+    pub fn recovered_source_anchor(&self) -> Option<&CognitiveRecoveryAnchor> {
+        self.recovered_source_anchor.as_ref()
     }
 
     /// Reuse the exact recovered generation for Agentd's read side without

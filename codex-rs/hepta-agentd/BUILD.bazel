@@ -21,6 +21,10 @@ _PRODUCTION_HOST_FIXTURES = [
     "tests/fixtures/notes-bootstrap-v2.json",
 ]
 
+_NATIVE_MEMORY_TEST_DATA = [
+    "//scripts/memory_cell_native:native_tick_interop",
+]
+
 codex_rust_crate(
     name = "hepta-agentd",
     compile_data = _HCSN_PEN_FIXTURES + _PRODUCTION_HOST_FIXTURES + ["tests/support/intuition_policy_v3_fixture.rs"],
@@ -30,6 +34,7 @@ codex_rust_crate(
     integration_test_timeout = "long",
     # Real Agentd tests bind Unix sockets under the launcher's short macOS temp root.
     integration_test_use_workspace_launcher = True,
+    test_data_extra = _NATIVE_MEMORY_TEST_DATA,
     unit_test_dependency_replacements = _UNIT_TEST_DEPENDENCIES,
 )
 
@@ -57,6 +62,7 @@ rust_library(
 
 rust_test(
     name = "hepta-agentd-cognitive-write-qualification-test-bin",
+    data = _NATIVE_MEMORY_TEST_DATA,
     compile_data = _PRODUCTION_HOST_FIXTURES,
     crate = ":hepta-agentd-cognitive-write-qualification-lib",
     crate_features = _COGNITIVE_WRITE_QUALIFICATION_FEATURES,
@@ -277,6 +283,7 @@ rust_library(
 
 rust_test(
     name = "hepta-agentd-desktop-objective-test-bin",
+    data = _NATIVE_MEMORY_TEST_DATA,
     compile_data = _HCSN_PEN_FIXTURES + _PRODUCTION_HOST_FIXTURES + ["tests/support/intuition_policy_v3_fixture.rs"],
     crate = ":hepta-agentd-desktop-objective-test-lib",
     crate_features = _DESKTOP_OBJECTIVE_FEATURES,

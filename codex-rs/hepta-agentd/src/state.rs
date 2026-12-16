@@ -37,7 +37,6 @@ mod generation_read;
 mod objective_current;
 
 pub(crate) use objective_current::CurrentObjectiveReadV1;
-pub(crate) use objective_current::CurrentObjectiveSnapshotV1;
 
 pub(crate) struct AgentdState {
     pub(crate) context_plans: crate::cognitive_context::ContextPlanningHostV1,
@@ -58,6 +57,7 @@ pub(crate) struct AgentdState {
     pub(crate) evidence: std::sync::OnceLock<Arc<crate::evidence_host::EvidenceHost>>,
     pub(crate) automation_effect:
         std::sync::OnceLock<Arc<crate::automation_effect_host::AgentdAutomationEffectHost>>,
+    pub(crate) native_memory_cell: std::sync::OnceLock<Arc<crate::AgentdNativeMemoryCell>>,
     pub(crate) objective_input_owner: std::sync::OnceLock<Arc<crate::AgentdObjectiveInputOwnerV1>>,
     pub(crate) objective_runtime:
         std::sync::OnceLock<Arc<crate::objective_runtime::ObjectiveRuntimeHost>>,
@@ -210,6 +210,7 @@ impl AgentdState {
             evidence: std::sync::OnceLock::new(),
             automation_effect: std::sync::OnceLock::new(),
             objective_runtime: std::sync::OnceLock::new(),
+            native_memory_cell: std::sync::OnceLock::new(),
             objective_input_owner: std::sync::OnceLock::new(),
             cognitive_ranker: std::sync::OnceLock::new(),
             production_operations: std::sync::OnceLock::new(),
@@ -609,6 +610,9 @@ impl AgentdState {
     }
 
     pub(crate) fn mark_draining(&self) -> Result<(), AgentdError> {
+        if let Some(cell) = self.native_memory_cell.get() {
+            cell.cancellation.cancel();
+        }
         let mut runtime = self.runtime.lock().map_err(poisoned_state)?;
         runtime.drain_requested = true;
         runtime.app_server_ready = false;
@@ -679,6 +683,9 @@ impl AgentdState {
     }
 
     pub(crate) fn mark_fenced(&self) {
+        if let Some(cell) = self.native_memory_cell.get() {
+            cell.cancellation.cancel();
+        }
         if let Ok(mut runtime) = self.runtime.lock() {
             runtime.app_server_ready = false;
             runtime.required_ports_ready = false;
@@ -1053,3 +1060,7 @@ mod objective_current_tests;
 pub(crate) use objective_current_tests::ClockCase as TestObjectiveClockCase;
 #[cfg(all(test, unix))]
 pub(crate) use objective_current_tests::fixture as test_current_objective_fixture;
+#[cfg(all(test, unix))]
+pub(crate) use objective_current_tests::CurrentFixture as TestCurrentObjectiveFixture;
+#[cfg(all(test, unix))]
+pub(crate) use objective_current_tests::unadmitted_fixture_with_state as test_unadmitted_objective_fixture_with_state;
