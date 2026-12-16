@@ -230,6 +230,25 @@ pub(super) fn sealed_publication(
     predecessor: Option<Digest32>,
     nonce_label: &str,
 ) -> VerifiedCompactionPublicationV1 {
+    try_sealed_publication(
+        fixture,
+        record_ids,
+        compact_generation,
+        checkpoint_generation,
+        predecessor,
+        nonce_label,
+    )
+    .expect("sealed publication")
+}
+
+fn try_sealed_publication(
+    fixture: &ProductTrustFixture,
+    record_ids: &[&str],
+    compact_generation: u64,
+    checkpoint_generation: u64,
+    predecessor: Option<Digest32>,
+    nonce_label: &str,
+) -> Result<VerifiedCompactionPublicationV1, CompactionAdmissionErrorV1> {
     let source_snapshot = snapshot_key(compact_generation, checkpoint_generation + 20);
     let mut inputs = Vec::with_capacity(record_ids.len());
     let mut heads = BTreeMap::<StableId, MemoryRecord>::new();
@@ -445,7 +464,6 @@ pub(super) fn sealed_publication(
         &fixture.registry,
         NOW,
     )
-    .expect("sealed publication")
 }
 
 fn database_url(temp: &TempDir) -> String {
@@ -668,3 +686,6 @@ async fn public_v2_path_publishes_restarts_reconstructs_and_advances() {
             .any(|window| window == b"memory:e2e:b")
     );
 }
+
+#[path = "product_owner_contract_tests.rs"]
+mod owner_contract_tests;

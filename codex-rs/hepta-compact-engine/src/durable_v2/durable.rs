@@ -1554,3 +1554,7 @@ fn corrupt(message: impl Into<String>) -> DurableCompactionError {
 #[cfg(test)]
 #[path = "durable_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "durable_fence_tests.rs"]
+mod fence_contract_tests;
