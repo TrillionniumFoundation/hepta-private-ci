@@ -1713,6 +1713,16 @@ impl BottomPane {
         self.composer.flush_paste_burst_if_due()
     }
 
+    #[cfg(test)]
+    pub(crate) fn handle_composer_input_with_time_for_test(
+        &mut self,
+        key_event: KeyEvent,
+        now: std::time::Instant,
+    ) {
+        self.composer
+            .handle_input_basic_with_time_for_test(key_event, now);
+    }
+
     pub(crate) fn is_in_paste_burst(&self) -> bool {
         // A view can hold paste-burst state independently of the primary
         // composer, so check it first.

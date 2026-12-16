@@ -3,7 +3,7 @@
 //! Secret Service encryption claim. Live encrypted vendor tests are separate.
 use codex_keyring_store::KeyringStore;
 use codex_keyring_store::tests::MockKeyringStore;
-use keyring::Error as KeyringError;
+use keyring_core::Error as KeyringError;
 
 #[test]
 fn mock_store_keeps_secret_roundtrip_and_deletion_idempotent() {
