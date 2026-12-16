@@ -35,3 +35,29 @@ impl LearningArtifactOwnerService {
         )?)
     }
 }
+
+#[cfg(target_os = "linux")]
+impl LearningArtifactOwnerService {
+    /// Obtain a complete physical reader from this actual fenced owner.
+    ///
+    /// The already persisted private withdrawal floor must match before and
+    /// after discovery. This is the delivery fence used by the Root withdrawal
+    /// route; it does not install a public file or authenticate a new registry.
+    /// Non-Root consumers retain the separate authenticated descriptor channel.
+    pub fn current_delivery_reader(
+        &self,
+        now: u64,
+    ) -> Result<crate::ArtifactOwnerCurrentReaderV1, LearningArtifactOwnerServiceError> {
+        self.require_durable_withdrawal_floor()?;
+        if now < self.last_now {
+            return Err(LearningArtifactOwnerServiceError::NonMonotonicTime);
+        }
+        let reader = self
+            .host
+            .complete_delivery_reader(&self.withdrawal_registry, now)?;
+        let view = reader.current_registry_view(now)?;
+        self.revalidate_current_registry_view(&view, now)?;
+        self.host.require_complete_delivery_writer(now)?;
+        Ok(reader)
+    }
+}

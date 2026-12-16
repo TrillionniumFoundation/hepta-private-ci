@@ -55,6 +55,22 @@ use crate::write_candidate_payload_beneath;
 use crate::write_registry_head_witness_beneath;
 use crate::write_registry_snapshot_beneath;
 
+#[cfg(target_os = "linux")]
+#[path = "owner_read_channel.rs"]
+pub(crate) mod read_channel;
+#[cfg(target_os = "linux")]
+pub use read_channel::ArtifactOwnerReadErrorV1;
+#[cfg(target_os = "linux")]
+pub use read_channel::ArtifactReadLocalProgramV1;
+#[cfg(target_os = "linux")]
+pub use read_channel::ArtifactReadProcessV1;
+#[cfg(target_os = "linux")]
+pub use read_channel::ArtifactReadSessionPolicyV1;
+#[cfg(target_os = "linux")]
+pub use read_channel::ArtifactRootReadClientV1;
+#[cfg(target_os = "linux")]
+pub use read_channel::RootArtifactCurrentReadV1;
+
 #[path = "owner_current_reader.rs"]
 mod current_reader;
 

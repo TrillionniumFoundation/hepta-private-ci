@@ -35,6 +35,24 @@ pub(super) fn read(
     let mut frame = checkpoint_frame::CheckpointFrame::default();
     let mut dependency_cut = None;
     loop {
+        // Empty historical lines carry no state. Consume the buffered run
+        // while charging every byte to the same journal limit. Checkpoint and
+        // dependency-cut offsets still include all skipped bytes.
+        let blank_bytes = reader
+            .fill_buf()?
+            .iter()
+            .take_while(|byte| **byte == b'\n')
+            .count();
+        if blank_bytes > 0 {
+            journal_bytes = journal_bytes
+                .checked_add(blank_bytes as u64)
+                .ok_or(Error::ArithmeticOverflow)?;
+            if journal_bytes > MAX_JOURNAL_BYTES {
+                return Err(Error::CapacityExceeded);
+            }
+            reader.consume(blank_bytes);
+            continue;
+        }
         line.clear();
         // Bound actual reads and allocation, including files whose metadata
         // races with open. One extra byte distinguishes EOF from overflow.

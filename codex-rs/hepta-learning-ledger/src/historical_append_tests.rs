@@ -77,7 +77,7 @@ fn reopen(fixture: &Fixture, readonly_witness: bool) -> LedgerWriter {
     must(LedgerWriter::from_durable(
         ledger,
         witness,
-        activated_trust(),
+        activated_trust_until(/*expires_at*/ 100, /*now*/ 50),
         &directory,
         &directory,
     ))
@@ -120,7 +120,10 @@ fn expected_history(
 #[test]
 fn expired_lost_ack_reads_exact_history_before_and_after_owner_reopen() {
     let fixture = Fixture::new();
-    let mut writer = fixture.writer();
+    // Keep the trust distribution current while the original evidence expires.
+    let mut writer = fixture.writer_with_trust(activated_trust_until(
+        /*expires_at*/ 100, /*now*/ 50,
+    ));
     let episode = append_episode(&mut writer);
     let before = persistent_state(&mut writer);
     let retry = must(writer.append_decision(
@@ -374,7 +377,10 @@ fn all_evidence_dimensions_and_even_valid_resigning_must_match_original_commitme
 #[test]
 fn poisoned_witness_is_unreadable_and_reopen_keeps_last_commit_unacknowledged() {
     let fixture = Fixture::new();
-    let mut writer = fixture.writer();
+    // Keep the trust distribution current while the original evidence expires.
+    let mut writer = fixture.writer_with_trust(activated_trust_until(
+        /*expires_at*/ 100, /*now*/ 50,
+    ));
     let decision = decision();
     let evidence = sign(
         writer.verifier(),

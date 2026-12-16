@@ -34,6 +34,11 @@ impl VerifiedCurrentRegistryUseWindowV1 {
         }
     }
 
+    #[cfg(target_os = "linux")]
+    pub(super) fn provenance_expires_at(&self) -> Option<u64> {
+        self.provenance_expires_at
+    }
+
     pub(crate) fn bind_provenance_expiry(&mut self, expires_at: Option<u64>) {
         self.provenance_expires_at = expires_at;
     }

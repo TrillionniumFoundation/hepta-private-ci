@@ -23,6 +23,10 @@ serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true }
 tempfile = { workspace = true }
 
+[target.'cfg(target_os = "linux")'.dependencies]
+codex-hepta-contracts = { path = "../hepta-contracts" }
+rustix = { workspace = true, features = ["event", "net"] }
+
 [target.'cfg(windows)'.dependencies]
 codex-utils-path = { workspace = true }
 

@@ -1,5 +1,6 @@
 //! Original incremental-record controls compatible with the current owner.
 use super::*;
+use crate::durable_control::tests::held_journal_bytes;
 
 fn assert_active(control: &DurableInferenceControl, expected: usize) {
     assert_eq!(control.native.active_reservations, expected);
@@ -132,5 +133,87 @@ fn active_count_survives_unknown_outcome_reopen_and_terminal_refinement() {
     assert_active(&control, /*expected*/ 1);
     assert_eq!(control.native.records, before);
     drop(control);
+    std::fs::remove_file(path).unwrap();
+}
+
+#[test]
+fn rejected_transition_and_failed_append_preserve_records_and_slot_count() {
+    let path = path("incremental-atomicity");
+    let mut control = DurableInferenceControl::open(&path, 8).unwrap();
+    control.reserve_native(request("one"), 2).unwrap();
+    control.reserve_native(request("two"), 2).unwrap();
+    assert_active(&control, 2);
+    let before = control.native.records.clone();
+    let bytes = held_journal_bytes(&control.file).expect("held journal bytes");
+    let invalid = Event::Started {
+        request_id: "one".to_string(),
+        turn_id: "turn".to_string(),
+    };
+    assert_eq!(
+        control.commit_native("one", invalid),
+        Err(Error::InvalidTransition)
+    );
+    assert_eq!(control.native.records, before);
+    assert_active(&control, 2);
+    assert_eq!(
+        held_journal_bytes(&control.file).expect("held journal bytes"),
+        bytes
+    );
+    // Keep the original locked descriptor alive while forcing an actual I/O
+    // failure on the append descriptor. No production fault hook is introduced.
+    let locked = std::mem::replace(&mut control.file, std::fs::File::open(&path).unwrap());
+    assert!(
+        control
+            .stop_native_before_dispatch("one", "stop".to_string())
+            .is_err()
+    );
+    assert!(control.poisoned);
+    assert_active(&control, 2);
+    assert_eq!(control.native.records, before);
+    assert_eq!(
+        held_journal_bytes(&locked).expect("held journal bytes"),
+        bytes
+    );
+    drop(control);
+    drop(locked);
+    let control = DurableInferenceControl::open(&path, 8).unwrap();
+    assert_eq!(control.native.records, before);
+    assert_active(&control, 2);
+    drop(control);
+    std::fs::remove_file(path).unwrap();
+}
+
+#[test]
+fn owner_drop_releases_locks_held_by_duplicate_descriptors() {
+    let path = path("owner-drop-duplicates");
+    let mut owner = DurableInferenceControl::open(&path, 8).unwrap();
+    start(&mut owner, "held");
+    let records = owner.native.records.clone();
+    // A forked child can briefly retain these open file descriptions until exec.
+    // Duplicates must not keep a retired owner locked, nor unlock its successor.
+    let data = owner.file.try_clone().unwrap();
+    let lock = owner
+        ._writer_lock
+        .as_ref()
+        .expect("path-owned writer")
+        .try_clone()
+        .unwrap();
+    assert_eq!(
+        DurableInferenceControl::open(&path, 8).unwrap_err(),
+        Error::WriterUnavailable
+    );
+    drop(owner);
+    let successor = DurableInferenceControl::open(&path, 8).unwrap();
+    assert_eq!(successor.native.records, records);
+    drop(data);
+    drop(lock);
+    assert_eq!(
+        DurableInferenceControl::open(&path, 8).unwrap_err(),
+        Error::WriterUnavailable
+    );
+    drop(successor);
+    let reopened = DurableInferenceControl::open(&path, 8).unwrap();
+    assert_eq!(reopened.native.records, records);
+    drop(reopened);
     std::fs::remove_file(path).unwrap();
 }

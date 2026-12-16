@@ -36,9 +36,17 @@ use crate::owner_host::PublicationPayloadV1;
 use crate::validate_registry_head_witness;
 use crate::verify_artifact_admission_v3;
 
+#[cfg(target_os = "linux")]
+#[path = "owner_service_read_channel.rs"]
+mod read_channel;
+
 #[path = "owner_service_clock.rs"]
 mod clock;
 use clock::PublicationClock;
+
+#[path = "owner_service_status.rs"]
+mod status;
+pub use status::LearningArtifactPublicationStatusV1;
 
 #[path = "owner_service_suffix.rs"]
 mod suffix;
