@@ -68,4 +68,25 @@ impl SparseJournal {
             RecoveryPolicy::SealedPrefix,
         )
     }
+
+    /// A witness beyond this segment has acknowledged every frame in it.
+    /// Reject any missing frame or trailing bytes before modifying the file.
+    pub(crate) fn recover_sealed_successor(
+        &self,
+        file: File,
+        max_records: usize,
+    ) -> Result<Self, JournalError> {
+        if self.poisoned {
+            return Err(JournalError::Poisoned);
+        }
+        let seed = self.current.as_ref().ok_or(JournalError::InvalidAnchor)?;
+        Self::open_successor_with_policy(
+            file,
+            self.config.clone(),
+            self.scope,
+            max_records,
+            seed,
+            RecoveryPolicy::SealedPrefix,
+        )
+    }
 }

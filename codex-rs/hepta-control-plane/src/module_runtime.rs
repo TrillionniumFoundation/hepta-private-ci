@@ -191,7 +191,7 @@ impl fmt::Display for RuntimeModuleRegistryError {
 
 impl StdError for RuntimeModuleRegistryError {}
 
-#[derive(Clone, Debug, Default)]
+#[derive(Clone, Debug, Default, Eq, PartialEq)]
 pub struct RuntimeModuleRegistryV1 {
     records: BTreeMap<(StableId, Generation), RuntimeModuleRecordV1>,
     active: BTreeMap<StableId, Generation>,

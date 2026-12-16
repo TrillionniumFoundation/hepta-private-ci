@@ -228,7 +228,7 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
         if latest.sequence <= max_records as u64 {
             return Self::recover(file, native, scope, max_records, config, latest, witness);
         }
-        let journal = SparseJournal::open(file, native, scope, max_records)?;
+        let journal = SparseJournal::recover_sealed_root(file, native, scope, max_records)?;
         let current = journal
             .current()?
             .ok_or(NeuronRuntimeError::RecoveryWitnessMismatch)?;
@@ -286,7 +286,7 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
                     JournalError::AcknowledgedHistoryMissing,
                 ));
             }
-            let recovered = self.journal.start_successor(file, max_records)?;
+            let recovered = self.journal.recover_sealed_successor(file, max_records)?;
             let current = recovered
                 .current()?
                 .ok_or(NeuronRuntimeError::RecoveryWitnessMismatch)?;

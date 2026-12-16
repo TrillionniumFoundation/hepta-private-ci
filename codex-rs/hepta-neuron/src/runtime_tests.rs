@@ -974,3 +974,6 @@ fn witness_preflight_partial_cold_chain_never_reexecutes_an_acknowledged_tick() 
 
 #[path = "runtime_shadow_tests.rs"]
 mod shadow_tests;
+
+#[path = "runtime_chain_recovery_tests.rs"]
+mod chain_recovery_tests;
