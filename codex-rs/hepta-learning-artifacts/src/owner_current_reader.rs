@@ -203,13 +203,14 @@ impl ArtifactOwnerStoreReader<'_> {
         let current = self
             .discover_current_head(now)?
             .ok_or(ArtifactOwnerHostError::CurrentHeadContext)?;
-        let registry = self.registry_at_current(&current)?;
+        let registry = self.registry_at_current(&current, now)?;
         Ok((registry, current))
     }
 
     pub(super) fn registry_at_current(
         &self,
         current: &VerifiedCurrentArtifactHeadV1,
+        now: u64,
     ) -> Result<VerifiedCurrentRegistryViewV1, ArtifactOwnerHostError> {
         let receipt = self.current_registry_receipt(current)?;
         let registry = read_registry_snapshot(
@@ -219,13 +220,26 @@ impl ArtifactOwnerStoreReader<'_> {
         if registry.snapshot().head_digest != current.signed.witness.head_digest {
             return Err(ArtifactOwnerHostError::CurrentHeadConflict);
         }
-        Ok(VerifiedCurrentRegistryViewV1::new(
+        let mut view = VerifiedCurrentRegistryViewV1::new(
             receipt,
             registry,
             current.witness_digest,
             current.trust_digest,
             current.signed.clone(),
-        ))
+        );
+        let signer = self
+            .verifier
+            .head_signers
+            .get(&current.signed.witness.signer_id)
+            .ok_or(ArtifactOwnerHostError::UnknownSigner)?;
+        view.bind_use_window(
+            crate::VerifiedCurrentRegistryUseWindowV1::from_verified_head(
+                &current.signed.witness,
+                signer,
+                now,
+            ),
+        );
+        Ok(view)
     }
 
     pub(super) fn recover_current_registry(

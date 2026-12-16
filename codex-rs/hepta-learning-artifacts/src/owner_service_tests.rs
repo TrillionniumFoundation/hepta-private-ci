@@ -820,3 +820,6 @@ mod original_read_view;
 
 #[path = "owner_service_clock_tests.rs"]
 mod clock_recovery_tests;
+
+#[path = "owner_service_withdrawal_tests.rs"]
+mod complete_withdrawal_tests;
