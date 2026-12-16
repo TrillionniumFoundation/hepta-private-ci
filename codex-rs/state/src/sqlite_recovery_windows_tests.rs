@@ -687,3 +687,99 @@ fn recovery_parent_accepts_only_the_same_local_disk_namespace_and_components() {
         !network.has_recovery_parent(Path::new(r"\\?\UNC\server\share\private\source.sqlite3"))
     );
 }
+
+#[test]
+fn retained_windows_guard_never_creates_missing_sources() -> anyhow::Result<()> {
+    let fixture = Fixture::bundle()?;
+    let original = fixture
+        .paths()
+        .iter()
+        .map(std::fs::read)
+        .collect::<std::io::Result<Vec<_>>>()?;
+    let missing = fixture.home.join("missing.sqlite3");
+    for suffix in ["", "-wal", "-shm", "-journal"] {
+        assert!(!super::super::sqlite_sidecar_path(&missing, suffix).try_exists()?);
+    }
+    assert!(matches!(
+        fixture.sqlite.bind_existing_recovery_database(&missing),
+        Err(SqliteRecoveryError::Indeterminate)
+    ));
+    for suffix in ["", "-wal", "-shm", "-journal"] {
+        assert!(!super::super::sqlite_sidecar_path(&missing, suffix).try_exists()?);
+    }
+    assert_eq!(
+        fixture
+            .paths()
+            .iter()
+            .map(std::fs::read)
+            .collect::<std::io::Result<Vec<_>>>()?,
+        original
+    );
+    Ok(())
+}
+
+#[test]
+fn retained_windows_sidecar_drift_refuses_before_candidate_creation() -> anyhow::Result<()> {
+    for suffix in ["-wal", "-shm", "-journal"] {
+        let fixture = Fixture::new()?;
+        let original = std::fs::read(&fixture.path)?;
+        let guard = fixture
+            .sqlite
+            .bind_existing_recovery_database(&fixture.path)?;
+        let sidecar = super::super::sqlite_sidecar_path(&fixture.path, suffix);
+        std::fs::write(&sidecar, b"appeared")?;
+        let candidate = fixture.home.join("candidate.sqlite3");
+        assert_eq!(
+            fixture
+                .sqlite
+                .materialize_identity_bound_recovery_copy(&guard, &candidate),
+            Err(SqliteRecoveryError::Indeterminate)
+        );
+        for candidate_suffix in ["", "-wal", "-shm", "-journal"] {
+            assert!(!super::super::sqlite_sidecar_path(&candidate, candidate_suffix).try_exists()?);
+        }
+        assert_eq!(std::fs::read(&fixture.path)?, original);
+        assert_eq!(std::fs::read(&sidecar)?, b"appeared");
+    }
+    Ok(())
+}
+
+#[test]
+fn retained_windows_materialization_preserves_an_occupied_target_bundle() -> anyhow::Result<()> {
+    let fixture = Fixture::bundle()?;
+    let original = fixture
+        .paths()
+        .iter()
+        .map(std::fs::read)
+        .collect::<std::io::Result<Vec<_>>>()?;
+    let target = fixture.home.join("occupied.sqlite3");
+    let targets = ["", "-wal", "-shm", "-journal"]
+        .map(|suffix| super::super::sqlite_sidecar_path(&target, suffix));
+    for path in &targets {
+        std::fs::write(path, b"pre-existing target bytes")?;
+    }
+    // Bind after fixture creation so refusal cannot be attributed to a stale
+    // parent-directory snapshot instead of the already occupied destination.
+    let guard = fixture
+        .sqlite
+        .bind_existing_recovery_database(&fixture.path)?;
+    guard.verify_inspection_unchanged()?;
+    assert_eq!(
+        fixture
+            .sqlite
+            .materialize_identity_bound_recovery_copy(&guard, &target),
+        Err(SqliteRecoveryError::Indeterminate)
+    );
+    for path in &targets {
+        assert_eq!(std::fs::read(path)?, b"pre-existing target bytes");
+    }
+    assert_eq!(
+        fixture
+            .paths()
+            .iter()
+            .map(std::fs::read)
+            .collect::<std::io::Result<Vec<_>>>()?,
+        original
+    );
+    Ok(())
+}
