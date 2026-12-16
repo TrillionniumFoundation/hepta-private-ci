@@ -78,7 +78,7 @@ jobs:
 
   build:
     # Native cold builds need compilation time in addition to the smoke gate.
-    timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && 180 || 30 }}
+    timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && 360 || 30 }}
     name: Build ${{ matrix.variant }} ${{ matrix.target }}
     needs: metadata
     # Metadata always runs; only relevant changes pay for the large matrix.
@@ -221,7 +221,8 @@ jobs:
           echo "CARGO_1_95=${cargo_bin}" >> "${GITHUB_ENV}"
 
       - name: Build Bazel V8 release pair
-        timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && 120 || 30 }}
+        # The cold Intel/MUSL builds still compiled at the previous two-hour cap.
+        timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && 300 || 30 }}
         env:
           BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
           PLATFORM: ${{ matrix.platform }}
@@ -361,8 +362,8 @@ jobs:
         uses: ./.github/actions/check-clean-worktree
 
   build-windows-source:
-    # Both native Windows source builds need the existing cold-build allowance.
-    timeout-minutes: ${{ (github.repository == 'TrillionniumFoundation/hepta-private-ci' || matrix.target == 'aarch64-pc-windows-msvc') && 90 || 30 }}
+    # Keep a separate compilation budget for the native Windows source pair.
+    timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && 240 || matrix.target == 'aarch64-pc-windows-msvc' && 90 || 30 }}
     name: Build ptrcomp-sandbox ${{ matrix.target }} from source
     needs: metadata
     if: ${{ needs.metadata.outputs.windows_source_required == 'true' }}
@@ -468,13 +469,14 @@ jobs:
         run: python3 tools/clang/scripts/update.py
 
       - name: Build upstream rusty_v8 sandbox release pair
+        timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && 180 || 90 }}
         env:
           SCCACHE_IDLE_TIMEOUT: 0
           TARGET: ${{ matrix.target }}
           V8_FROM_SOURCE: "1"
         shell: bash
         working-directory: upstream-rusty-v8
-        run: cargo +1.91.0 build --locked --release --target "${TARGET}" --features v8_enable_sandbox
+        run: cargo +1.91.0 build -vv --locked --release --target "${TARGET}" --features v8_enable_sandbox
 
       - name: Stage upstream sandbox release pair
         env:
@@ -489,6 +491,7 @@ jobs:
             --sandbox
 
       - name: Smoke link staged artifact with Cargo
+        timeout-minutes: 30
         env:
           TARGET: ${{ matrix.target }}
         shell: bash
