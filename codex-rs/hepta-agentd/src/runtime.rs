@@ -36,9 +36,17 @@ const RUN_RECONCILE_GRACE: Duration = Duration::from_secs(2);
 
 const TASK_SHUTDOWN_GRACE: Duration = Duration::from_secs(3);
 
-pub async fn run(
+pub async fn run(config: AgentdConfig, arg0_paths: Arg0DispatchPaths) -> Result<(), AgentdError> {
+    run_with_shutdown(config, arg0_paths, shutdown_signal()).await
+}
+
+/// Run the ordinary composition with an explicit embedded-host stop request.
+/// Startup, readiness, generation fences and the existing drain sequence remain
+/// unchanged. Completing the future requests shutdown; it grants no authority.
+pub async fn run_with_shutdown(
     mut config: AgentdConfig,
     arg0_paths: Arg0DispatchPaths,
+    shutdown: impl Future<Output = Result<(), AgentdError>> + Send,
 ) -> Result<(), AgentdError> {
     let compaction_recovery = config.take_compaction_recovery_runtime();
     if let Some(recovery) = &compaction_recovery {
@@ -363,7 +371,7 @@ pub async fn run(
     }
     tasks
         .run_until(async move {
-            shutdown_signal().await?;
+            shutdown.await?;
             // Keep control and owner reconciliation alive throughout drain.
             drain_runtime(state).await
         })

@@ -347,6 +347,7 @@ pub use provider_bound_prompt_runtime::ProviderBoundRuntimeSnapshotV2;
 pub use provider_bound_prompt_runtime::ProviderBoundStageDispositionV2;
 pub use provider_bound_prompt_runtime::ProviderBoundTerminalDispositionV2;
 pub use runtime::run;
+pub use runtime::run_with_shutdown;
 pub use runtime_tasks::RuntimeTaskFailure;
 pub use runtime_tasks::RuntimeTasks;
 pub use self_iteration::SelfIterationParameterReceiptV1;
