@@ -20,6 +20,7 @@ mod fixed;
 #[cfg(feature = "hia-native")]
 mod hia_native_fixed;
 mod identity;
+mod ndu_snapshot_ref;
 mod numeric_conversion;
 mod numeric_profile;
 mod prompt_delivery;
@@ -129,6 +130,8 @@ pub use identity::NonAuthorizingPosture;
 pub use identity::Revision;
 pub use identity::StableId;
 pub use identity::validate_id;
+pub use ndu_snapshot_ref::NduSnapshotRefErrorV1;
+pub use ndu_snapshot_ref::NduSnapshotRefV1;
 pub use numeric_conversion::NumericConversionReceiptV1;
 pub use numeric_conversion::NumericErrorBoundV1;
 pub use numeric_conversion::NumericSignalV1;
