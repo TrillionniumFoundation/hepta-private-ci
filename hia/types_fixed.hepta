@@ -67,10 +67,10 @@ block other(oo:mutbuf,oop:u64,oa:u64,ob:u64,oc:u64)
 block mul(mo:mutbuf,ma:u64,mb:u64)
   _ = call(mo,ma,mb) {"function":"multiply"}
   ret()
-block after_mul(fo:mutbuf,fop:u64,fa:u64,fb:u64,fc:u64)
+block after_mul(after_output:mutbuf,fop:u64,fa:u64,fb:u64,fc:u64)
   three:u64 = const() {"value":3}
   division:bool = compare.eq(fop,three)
-  branch division div(fo,fa,fb) after_div(fo,fop,fa,fb,fc)
+  branch division div(after_output,fa,fb) after_div(after_output,fop,fa,fb,fc)
 block div(do_:mutbuf,da:u64,db:u64)
   _ = call(do_,da,db) {"function":"divide"}
   ret()
