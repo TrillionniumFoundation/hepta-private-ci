@@ -13887,6 +13887,7 @@ async fn normal_completion_observer_excludes_start_abort_and_suspend_owners() {
                 None,
                 None,
                 "observed-normal-turn".to_string(),
+                None,
             ));
     }
     assert!(session.pending_admission_fence_completion().is_some());

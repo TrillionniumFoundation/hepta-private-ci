@@ -819,6 +819,7 @@ impl Session {
                 abort_handoff,
                 finish_handoff,
                 turn_id,
+                None,
             ));
     }
 
@@ -837,7 +838,16 @@ impl Session {
             })
             .iter()
             .filter_map(
-                |(identity, _, kind, handoff, _abort_handoff, _finish_handoff, _turn_id)| {
+                |(
+                    identity,
+                    _,
+                    kind,
+                    handoff,
+                    _abort_handoff,
+                    _finish_handoff,
+                    _turn_id,
+                    _epoch,
+                )| {
                     if *kind != TaskTerminalizationKind::Suspend
                         || excluded_identity.is_some_and(|excluded| Arc::ptr_eq(identity, excluded))
                     {
@@ -878,6 +888,7 @@ impl Session {
                     abort_handoff,
                     _finish_handoff,
                     _turn_id,
+                    _epoch,
                 )| {
                     if *kind != TaskTerminalizationKind::Abort
                         || excluded_identity.is_some_and(|excluded| Arc::ptr_eq(identity, excluded))
@@ -924,6 +935,7 @@ impl Session {
                     _abort_handoff,
                     finish_handoff,
                     _turn_id,
+                    _epoch,
                 )| {
                     if *kind != TaskTerminalizationKind::Finish
                         || excluded_identity.is_some_and(|excluded| Arc::ptr_eq(identity, excluded))
@@ -965,6 +977,7 @@ impl Session {
                 _abort_handoff,
                 _finish_handoff,
                 _turn_id,
+                _epoch,
             )| {
                 !(Arc::ptr_eq(current_identity, identity)
                     && Arc::ptr_eq(current_completion, completion))
@@ -984,10 +997,10 @@ impl Session {
                 panic!("task terminalization completion registry mutex poisoned: {error:?}")
             })
             .iter()
-            .filter(|(identity, _, _, _, _, _, _)| {
+            .filter(|(identity, _, _, _, _, _, _, _)| {
                 excluded_identity.is_none_or(|excluded| !Arc::ptr_eq(identity, excluded))
             })
-            .map(|(_, completion, _, _, _, _, _)| Arc::clone(completion))
+            .map(|(_, completion, _, _, _, _, _, _)| Arc::clone(completion))
             .collect()
     }
 
@@ -1094,10 +1107,10 @@ impl Session {
                 panic!("task terminalization completion registry mutex poisoned: {error:?}")
             })
             .iter()
-            .filter(|(_, _, kind, _, _, _, owner_turn_id)| {
+            .filter(|(_, _, kind, _, _, _, owner_turn_id, _)| {
                 *kind == TaskTerminalizationKind::Finish && owner_turn_id == turn_id
             })
-            .map(|(_, completion, _, _, _, _, _)| Arc::clone(completion))
+            .map(|(_, completion, _, _, _, _, _, _)| Arc::clone(completion))
             .collect();
         if completions.is_empty() {
             return None;
@@ -1107,6 +1120,48 @@ impl Session {
                 completion.wait().await;
             }
         }))
+    }
+
+    /// Publishes an exact witness before sending the recoverable interruption
+    /// event. The RPC can then wait for this owner without waiting on any
+    /// unrelated turn or a later recovery that reuses the same turn ID.
+    fn note_interrupted_recovery_fence(&self, identity: &Arc<()>, epoch: u64) {
+        let mut pending = self
+            .pending_task_terminalization_completions
+            .lock()
+            .unwrap_or_else(|error| {
+                panic!("task terminalization completion registry mutex poisoned: {error:?}")
+            });
+        if let Some((_, _, _, _, _, _, _, interrupted_epoch)) = pending
+            .iter_mut()
+            .find(|(owner, _, _, _, _, _, _, _)| Arc::ptr_eq(owner, identity))
+        {
+            *interrupted_epoch = Some(epoch);
+        }
+    }
+
+    pub(crate) async fn wait_for_interrupted_recovery_fence(
+        &self,
+        turn_id: &str,
+        epoch: u64,
+    ) -> Option<()> {
+        let completion = self
+            .pending_task_terminalization_completions
+            .lock()
+            .unwrap_or_else(|error| {
+                panic!("task terminalization completion registry mutex poisoned: {error:?}")
+            })
+            .iter()
+            .find(|(_, _, _, _, _, _, owner_turn, owner_epoch)| {
+                owner_turn == turn_id && *owner_epoch == Some(epoch)
+            })
+            .map(|(_, completion, _, _, _, _, _, _)| Arc::clone(completion));
+        if let Some(completion) = completion {
+            tokio::time::timeout(TERMINALIZER_WATCHDOG_TIMEOUT, completion.wait())
+                .await
+                .ok()?;
+        }
+        Some(())
     }
 
     pub(crate) fn has_pending_start_transition(&self) -> bool {
@@ -1147,7 +1202,7 @@ impl Session {
                 panic!("task terminalization completion registry mutex poisoned: {error:?}")
             })
             .iter()
-            .any(|(identity, _, _, _, _, _, _)| {
+            .any(|(identity, _, _, _, _, _, _, _)| {
                 ignored_identity.is_none_or(|ignored| !Arc::ptr_eq(identity, ignored))
             })
     }
@@ -3517,6 +3572,12 @@ impl Session {
             })
         };
         handoff.phase = TaskFinishHandoffPhase::PersistencePublishing;
+        if let Some(seed) = handoff.recovery_seed.as_ref() {
+            self.note_interrupted_recovery_fence(
+                &handoff.terminalization_identity,
+                seed.attach_epoch,
+            );
+        }
         let terminal_persistence_generation = self
             .send_terminal_event_and_flush(turn_context.as_ref(), event)
             .await;
@@ -3715,6 +3776,7 @@ impl Session {
                 handoff.reason.clone(),
                 handoff.recovery_seed.clone(),
                 handoff.recovery_authority.clone(),
+                Some(&handoff.terminalization_identity),
             )
             .await;
         handoff.task_quiesced = outcome.task_quiesced;
@@ -3982,6 +4044,7 @@ impl Session {
                 reason.clone(),
                 /*recovery_seed*/ None,
                 /*recovery_authority*/ None,
+                /*terminalization_identity*/ None,
             )
             .await;
         self.emit_turn_abort_lifecycle(reason.clone(), turn_context.extension_data.as_ref())
@@ -4262,6 +4325,7 @@ impl Session {
         reason: TurnAbortReason,
         recovery_seed: Option<RecoverySeed>,
         recovery_authority: Option<Arc<TurnRecoveryAuthority>>,
+        terminalization_identity: Option<&Arc<()>>,
     ) -> TaskAbortOutcome {
         let sub_id = task.turn_context.sub_id.clone();
         // The caller already persisted Unready while holding the active-turn
@@ -4382,6 +4446,9 @@ impl Session {
             completed_at,
             duration_ms,
         });
+        if let (Some(identity), Some(seed)) = (terminalization_identity, recovery_seed.as_ref()) {
+            self.note_interrupted_recovery_fence(identity, seed.attach_epoch);
+        }
         let terminal_persistence_generation = self
             .send_terminal_event_and_flush(task.turn_context.as_ref(), event)
             .await;
