@@ -9,6 +9,12 @@ pub const DURABLE_BACKEND_ID: &str = "hepta-memory::CognitiveStore";
 pub const DURABLE_DATABASE_BASENAME: &str = "cognitive_1.sqlite3";
 pub const DURABLE_SINGLE_WRITER: bool = true;
 
+pub use codex_hepta_memory::AdmittedEpisodicSnapshot;
+pub use codex_hepta_memory::EpisodicImportReceipt;
+pub use codex_hepta_memory::EpisodicMemoryBinding;
+pub use codex_hepta_memory::EpisodicRecordAdmission;
+pub use codex_hepta_memory::EpisodicSnapshotAdmission;
+pub use codex_hepta_memory::EpisodicSnapshotVerifier;
 pub use codex_hepta_memory::CognitiveAccess;
 pub use codex_hepta_memory::CognitiveRecoveryAnchor;
 pub use codex_hepta_memory::CognitiveRecoveryError;

@@ -22,6 +22,9 @@ mod cognitive_retrieval_adapter;
 mod cognitive_runtime;
 mod cognitive_store;
 mod compact_persistence;
+mod episodic_source;
+#[cfg(test)]
+mod episodic_test_support;
 mod framing;
 mod h7_feedback;
 mod h7_runtime;
@@ -49,6 +52,13 @@ mod recall;
 mod shadow_advisory;
 mod shadow_model_runtime;
 mod shared_experience;
+
+pub use episodic_source::AdmittedEpisodicSnapshot;
+pub use episodic_source::EpisodicImportReceipt;
+pub use episodic_source::EpisodicMemoryBinding;
+pub use episodic_source::EpisodicRecordAdmission;
+pub use episodic_source::EpisodicSnapshotAdmission;
+pub use episodic_source::EpisodicSnapshotVerifier;
 
 pub use production_hos2::HOS2_CPU_PERIOD_NS;
 pub use production_hos2::HOS2_DESTINATION_V1;

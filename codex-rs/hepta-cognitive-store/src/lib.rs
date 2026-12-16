@@ -19,6 +19,12 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::LogicalSequence;
 use codex_hepta_types::StableId;
 
+pub use durable::AdmittedEpisodicSnapshot;
+pub use durable::EpisodicImportReceipt;
+pub use durable::EpisodicMemoryBinding;
+pub use durable::EpisodicRecordAdmission;
+pub use durable::EpisodicSnapshotAdmission;
+pub use durable::EpisodicSnapshotVerifier;
 pub use durable::CognitiveAccess;
 pub use durable::CognitiveRecoveryAnchor;
 pub use durable::CognitiveRecoveryError;
