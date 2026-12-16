@@ -276,7 +276,8 @@ fn trust_distribution_rejects_root_substitution_and_revocation() {
 }
 
 #[test]
-fn admitted_distribution_retains_activation_clock_and_strict_expiry_at_owner_use() -> Result<(), Box<dyn std::error::Error>> {
+fn admitted_distribution_retains_activation_clock_and_strict_expiry_at_owner_use()
+-> Result<(), Box<dyn std::error::Error>> {
     let key = SigningKey::from_bytes(&[99; 32]);
     let signed = signed_distribution(
         &key,
@@ -316,7 +317,8 @@ fn admitted_distribution_retains_activation_clock_and_strict_expiry_at_owner_use
 }
 
 #[test]
-fn trust_distribution_cannot_outlive_scheduled_root_revocation() -> Result<(), Box<dyn std::error::Error>> {
+fn trust_distribution_cannot_outlive_scheduled_root_revocation()
+-> Result<(), Box<dyn std::error::Error>> {
     let root_key = SigningKey::from_bytes(&[99; 32]);
     let mut root = root(&root_key);
     root.revoked_at = Some(60);

@@ -12,8 +12,7 @@ fn populated_writer(fixture: &Fixture) -> TestResult<LedgerWriter> {
         LearningEvidenceRoleV1::Generator,
         &decision_signing_payload_v2(&request)?,
     );
-    let receipt = writer
-        .append_decision(Digest32::ZERO, request, &evidence, 50)?;
+    let receipt = writer.append_decision(Digest32::ZERO, request, &evidence, 50)?;
     let observed = outcome("outcome-record-2", "outcome-2", None, 120);
     let evidence = sign(
         writer.verifier(),
@@ -21,8 +20,7 @@ fn populated_writer(fixture: &Fixture) -> TestResult<LedgerWriter> {
         LearningEvidenceRoleV1::Observer,
         &outcome_signing_payload_v2(&observed),
     );
-    writer
-        .append_outcome(receipt.chain_digest, observed, &evidence, 50)?;
+    writer.append_outcome(receipt.chain_digest, observed, &evidence, 50)?;
     Ok(writer)
 }
 
@@ -75,8 +73,7 @@ fn credit_admission_rejects_another_objective_after_trust_rotation() -> TestResu
     let mut writer = populated_writer(&fixture)?;
     rotate_objective(&mut writer)?;
     let batch = credit_batch();
-    let batch_digest = finalize_credit_batch(batch.clone(), 50)?
-        .batch_digest;
+    let batch_digest = finalize_credit_batch(batch.clone(), 50)?.batch_digest;
     let evidence = sign_current(
         &writer,
         "allocator",
@@ -146,24 +143,21 @@ fn writer_with_unwitnessed_outcome(fixture: &Fixture) -> TestResult<LedgerWriter
     let writer = populated_writer(&source)?;
     let records = writer.records()?;
     let mut ledger = DurableLedger::create(fixture.file("ledger"), binding(), 64)?;
-    let first = ledger
-        .append(Digest32::ZERO, records[0].event.clone())?;
+    let first = ledger.append(Digest32::ZERO, records[0].event.clone())?;
     let mut witness = LedgerWitnessStore::create(fixture.file("witness"), binding())?;
-    witness
-        .advance(
-            LedgerWitnessFrontier::empty(),
-            LedgerWitnessFrontier {
-                anchor: LedgerAnchor {
-                    sequence: 1,
-                    chain_digest: first.chain_digest,
-                },
-                segment: None,
-                sealed: false,
+    witness.advance(
+        LedgerWitnessFrontier::empty(),
+        LedgerWitnessFrontier {
+            anchor: LedgerAnchor {
+                sequence: 1,
+                chain_digest: first.chain_digest,
             },
-        )?;
+            segment: None,
+            sealed: false,
+        },
+    )?;
     // Simulate death after canonical ledger sync, before witness advancement.
-    ledger
-        .append(first.chain_digest, records[1].event.clone())?;
+    ledger.append(first.chain_digest, records[1].event.clone())?;
     drop(ledger);
     drop(witness);
     let ledger = DurableLedger::recover(
@@ -178,7 +172,11 @@ fn writer_with_unwitnessed_outcome(fixture: &Fixture) -> TestResult<LedgerWriter
     let witness = LedgerWitnessStore::recover(fixture.file("witness"), binding())?;
     let directory = fixture.directory();
     Ok(LedgerWriter::from_durable(
-        ledger, witness, activated_trust(), &directory, &directory,
+        ledger,
+        witness,
+        activated_trust(),
+        &directory,
+        &directory,
     )?)
 }
 
@@ -210,8 +208,7 @@ fn dataset_freeze_waits_for_independent_witness_reconciliation() -> TestResult {
         &outcome_signing_payload_v2(&observed),
     );
     let before = writer.records()?;
-    let replay = writer
-        .append_outcome(before[0].chain_digest, observed, &signed, 50)?;
+    let replay = writer.append_outcome(before[0].chain_digest, observed, &signed, 50)?;
     assert_eq!(replay.disposition, AppendDisposition::IdempotentReplay);
     assert_eq!(writer.records()?, before);
     writer.freeze_dataset(plan, &evidence, 50)?;
@@ -227,12 +224,8 @@ fn dataset_final_use_waits_for_independent_witness_reconciliation() -> TestResul
         objective_digest: digest("objective"),
         inclusion_policy_digest: digest("inclusion-policy"),
     };
-    let receipt = freeze_dataset_from_ledger(
-        &writer.snapshot()?,
-        plan,
-        principal("evaluator"),
-        50,
-    )?;
+    let receipt =
+        freeze_dataset_from_ledger(&writer.snapshot()?, plan, principal("evaluator"), 50)?;
     assert!(
         writer.revalidate_dataset_snapshot(&receipt, 50).is_err(),
         "self-consistent receipt cannot promote an unwitnessed terminal fact"
@@ -315,12 +308,8 @@ fn dataset_final_use_rejects_objective_rotation_without_rewriting_receipt() -> T
         objective_digest: digest("objective"),
         inclusion_policy_digest: digest("inclusion-policy"),
     };
-    let receipt = freeze_dataset_from_ledger(
-        &writer.snapshot()?,
-        plan,
-        principal("evaluator"),
-        50,
-    )?;
+    let receipt =
+        freeze_dataset_from_ledger(&writer.snapshot()?, plan, principal("evaluator"), 50)?;
     writer.revalidate_dataset_snapshot(&receipt, 50)?;
     rotate_objective(&mut writer)?;
     assert!(writer.revalidate_dataset_snapshot(&receipt, 50).is_err());

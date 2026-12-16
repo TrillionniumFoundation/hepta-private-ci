@@ -29,7 +29,10 @@ fn activated_trust_until(expires_at: u64, now: u64) -> ActivatedLearningTrustV1 
 
 fn writer_with_trust(fixture: &Fixture, trust: ActivatedLearningTrustV1) -> LedgerWriter {
     let ledger = must(DurableLedger::create(fixture.file("ledger"), binding(), 64));
-    let witness = must(LedgerWitnessStore::create(fixture.file("witness"), binding()));
+    let witness = must(LedgerWitnessStore::create(
+        fixture.file("witness"),
+        binding(),
+    ));
     let ledger_directory = fixture.directory();
     let witness_directory = fixture.directory();
     must(LedgerWriter::from_durable(
