@@ -8,6 +8,7 @@ import resource
 import stat
 import subprocess
 import time
+import tomllib
 import types
 
 BASE = "aeb88f596b83186456caac577080bcb2f253ad32"
@@ -124,7 +125,10 @@ class Context:
         target = args.target_dir or Path(env.get("CARGO_TARGET_DIR", self.output / "target"))
         target = target.resolve()
         require(not target.is_relative_to(self.repo), "Cargo target must be outside the source checkout")
-        env.update(RUSTC=str(self.rustc), RUSTC_WRAPPER=wrapper, RUSTUP_TOOLCHAIN="1.96.1",
+        channel = tomllib.loads((self.repo / "codex-rs/rust-toolchain.toml").read_text())["toolchain"]["channel"]
+        version = subprocess.check_output([str(self.rustc), "-Vv"], text=True)
+        require(f"release: {channel}\n" in version, "policy compiler differs from the producing Rust lock")
+        env.update(RUSTC=str(self.rustc), RUSTC_WRAPPER=wrapper, RUSTUP_TOOLCHAIN=channel,
                    CARGO_BUILD_JOBS="1", CARGO_INCREMENTAL="0", CARGO_PROFILE_DEV_DEBUG="0",
                    CARGO_PROFILE_TEST_DEBUG="0", CARGO_TARGET_DIR=str(target),
                    CODEX_HIA_NATIVE_LIB_DIR=str(self.library_dir), PYTHONDONTWRITEBYTECODE="1")

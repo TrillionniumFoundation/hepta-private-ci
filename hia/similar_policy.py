@@ -20,8 +20,8 @@ import sys
 import tempfile
 import time
 
-RUSTC_SHA = '4a84e05991ad6f2a84c1361c29b52b38c390365bd1fc269b1936c88d482a8928'
-CLIPPY_SHA = '4b6976de2e62e12adaa5e6ef190b1d3f3fbf062e0f8ea5f4014fca45fb918a66'
+RUSTC_SHA = 'ba4b837efb6612dfa8d941c5a72b8a50d1d03a0f36216743b173949aa8d9eb75'
+CLIPPY_SHA = 'a257170cec8a94b74792022936c574fc602330ce1c53b041074666f3f8977de2'
 CATALOG_SHA = '7fceb120e1cefbf4de7677fbc15dfe65ce845c23fb23b64eb73fede8afb8999f'
 TARGET = 'x86_64-unknown-linux-gnu'
 SCHEMA = 'codex.hia.similar-policy-receipt.v3'
