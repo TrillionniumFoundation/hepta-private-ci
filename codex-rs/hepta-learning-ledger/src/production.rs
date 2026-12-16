@@ -60,6 +60,7 @@ use crate::verify_dataset_snapshot_receipt_v3;
 mod active_trust;
 #[path = "production_unlearning.rs"]
 mod unlearning;
+pub use unlearning::RetainedUnlearningLineageV1;
 pub use unlearning::UnlearningLineagePreviewV1;
 
 #[path = "historical_append.rs"]
