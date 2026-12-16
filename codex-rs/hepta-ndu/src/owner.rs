@@ -28,9 +28,9 @@ use crate::evaluate_candidates_with_policy;
 #[path = "owner_current.rs"]
 mod current;
 
+use current::CurrentReadTrust;
 pub use current::NduCurrentProjectionV1;
 pub use current::NduProjectionReadRequestV1;
-use current::CurrentReadTrust;
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct NduOwnerContextV1 {

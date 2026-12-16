@@ -13,9 +13,9 @@ use codex_hepta_contracts::FinalUseControlProfileV1;
 use codex_hepta_contracts::FinalUseError;
 use codex_hepta_contracts::FinalUseFrontier;
 use codex_hepta_contracts::FinalUseIssuerTrustKey;
-use codex_hepta_contracts::FinalUseTrustKey;
 use codex_hepta_contracts::FinalUseRevocationFeedVerifier;
 use codex_hepta_contracts::FinalUseRevocationUpdate;
+use codex_hepta_contracts::FinalUseTrustKey;
 use codex_hepta_contracts::SignedFinalUseRevocationUpdate;
 use pretty_assertions::assert_eq;
 
@@ -304,7 +304,10 @@ impl AuthorityFrontierStore<FinalUseFrontier> for MemoryFrontier {
         expected: &FinalUseFrontier,
         next: &FinalUseFrontier,
     ) -> Result<(), AuthorityTrustError> {
-        let mut current = self.0.lock().map_err(|_| AuthorityTrustError::Unavailable)?;
+        let mut current = self
+            .0
+            .lock()
+            .map_err(|_| AuthorityTrustError::Unavailable)?;
         if *current != *expected {
             return Err(AuthorityTrustError::Conflict);
         }
@@ -395,7 +398,10 @@ fn current_reads_never_downgrade_a_controlled_authority() {
     let mutation = append_mutation("controlled");
     let signed = fixture.sign(&mutation, "controlled-read");
     assert_eq!(
-        fixture.authority.claim(&signed, &signed.grant.binding).unwrap_err(),
+        fixture
+            .authority
+            .claim(&signed, &signed.grant.binding)
+            .unwrap_err(),
         FinalUseError::ControlRequired
     );
     assert!(matches!(
@@ -403,7 +409,12 @@ fn current_reads_never_downgrade_a_controlled_authority() {
         Err(NduOwnerError::Authority(FinalUseError::ControlRequired))
     ));
     assert!(matches!(
-        fixture.owner.apply_read_revocation_update(&feed(now, /*epoch*/ 1, /*revision*/ 2, &[])),
+        fixture.owner.apply_read_revocation_update(&feed(
+            now,
+            /*epoch*/ 1,
+            /*revision*/ 2,
+            &[]
+        )),
         Err(NduOwnerError::ReadTrust(FinalUseControlError::Authority(
             FinalUseError::ControlRequired
         )))
@@ -411,8 +422,12 @@ fn current_reads_never_downgrade_a_controlled_authority() {
     // No authenticated feed was installed. The wrapper refuses before claim;
     // it does not manufacture a legacy authority or silently change profiles.
     assert!(matches!(
-        fixture.owner.read_current_projection(&request("controlled-read"), &signed),
-        Err(NduOwnerError::InvalidContext("authenticated revocation feed unavailable"))
+        fixture
+            .owner
+            .read_current_projection(&request("controlled-read"), &signed),
+        Err(NduOwnerError::InvalidContext(
+            "authenticated revocation feed unavailable"
+        ))
     ));
     assert_eq!(fixture.owner.context(), &context);
     assert_eq!(must(fixture.authority.revocation_head()), head);

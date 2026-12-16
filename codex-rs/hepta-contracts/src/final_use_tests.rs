@@ -952,11 +952,15 @@ fn readonly_head_digest_refuses_after_durable_owner_failure() {
     std::fs::rename(
         directory.path().join("authority.claims"),
         directory.path().join("saved.claims"),
-    ).unwrap();
+    )
+    .unwrap();
     std::fs::create_dir(directory.path().join("authority.claims")).unwrap();
     assert_eq!(
         authority.claim(&signed, &signed.grant.binding).unwrap_err(),
         FinalUseError::Unavailable
     );
-    assert_eq!(authority.revocation_head_sha256(), Err(FinalUseError::Unavailable));
+    assert_eq!(
+        authority.revocation_head_sha256(),
+        Err(FinalUseError::Unavailable)
+    );
 }
