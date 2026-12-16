@@ -4,6 +4,7 @@ use std::pin::Pin;
 use codex_app_server_client::AppServerEvent;
 use codex_app_server_protocol::ServerNotification;
 use codex_app_server_protocol::ThreadItem;
+use codex_app_server_protocol::Turn;
 use codex_app_server_protocol::TurnStatus;
 use codex_app_server_protocol::UserInput;
 use codex_hepta_matrix_protocol::MatrixEventId;
@@ -26,6 +27,7 @@ use codex_hepta_matrix_store::OutboxKind;
 use codex_hepta_matrix_store::RoomThreadBindingDraft;
 use tokio::sync::Semaphore;
 
+use crate::BridgePage;
 use crate::MatrixAdmissionMode;
 use crate::MatrixAppServerBridge;
 use crate::MatrixAppServerTransport;
@@ -35,6 +37,7 @@ use crate::MatrixSubmissionState;
 use crate::RoomThreadBinding;
 
 mod input;
+mod persisted_recovery;
 mod recovery;
 mod telemetry;
 
@@ -44,11 +47,27 @@ pub use recovery::MatrixRecoveryPolicy;
 use telemetry::GateKind;
 use telemetry::RuntimeTelemetry;
 
+const TURN_PAGE_BUDGET: usize = 16;
+
 pub type MatrixRuntimeFuture<'a, T> =
     Pin<Box<dyn Future<Output = Result<T, MatrixBridgeError>> + Send + 'a>>;
 
 /// Narrow seam between the durable runtime and Codex App Server admission.
 pub trait MatrixRuntimeBridge: Send + Sync {
+    /// Bounded read-only history for an already reconciled admitted turn.
+    fn list_persisted_turns<'a>(
+        &'a self,
+        thread_id: &'a str,
+        cursor: Option<&'a str>,
+    ) -> MatrixRuntimeFuture<'a, BridgePage<Turn>> {
+        let _ = (thread_id, cursor);
+        Box::pin(async {
+            Err(MatrixBridgeError::Protocol(
+                "runtime bridge does not support persisted Matrix turn recovery".to_string(),
+            ))
+        })
+    }
+
     fn ensure_room_thread<'a>(
         &'a self,
         room_id: &'a MatrixRoomId,
@@ -69,6 +88,14 @@ impl<T> MatrixRuntimeBridge for MatrixAppServerBridge<T>
 where
     T: MatrixAppServerTransport,
 {
+    fn list_persisted_turns<'a>(
+        &'a self,
+        thread_id: &'a str,
+        cursor: Option<&'a str>,
+    ) -> MatrixRuntimeFuture<'a, BridgePage<Turn>> {
+        self.transport.list_persisted_turns(thread_id, cursor)
+    }
+
     fn ensure_room_thread<'a>(
         &'a self,
         room_id: &'a MatrixRoomId,
@@ -133,6 +160,7 @@ pub struct MatrixRuntime<B> {
     bridge: B,
     operation: Semaphore,
     projection: Semaphore,
+    recovery_attempt: Semaphore,
     recovery_policy: MatrixRecoveryPolicy,
     telemetry: RuntimeTelemetry,
 }
@@ -147,6 +175,7 @@ where
             bridge,
             operation: Semaphore::new(1),
             projection: Semaphore::new(1),
+            recovery_attempt: Semaphore::new(/*permits*/ 1),
             recovery_policy: MatrixRecoveryPolicy::default(),
             telemetry: RuntimeTelemetry::default(),
         }
@@ -165,7 +194,10 @@ where
         event_id: &MatrixEventId,
         now_ms: u64,
     ) -> Result<MatrixDispatchOutcome, MatrixRuntimeError> {
-        let _operation = self
+        // Scheduled attempts retain this gate through history and durable finish.
+        // Projection fallback never takes it and can still reconcile known work.
+        let _recovery_attempt = self.acquire_recovery_attempt().await?;
+        let operation = self
             .telemetry
             .acquire(&self.operation, GateKind::Admission)
             .await?;
@@ -175,14 +207,43 @@ where
             .await
             .store_operation("load inbox event")?
             .ok_or(MatrixRuntimeError::MissingInbox)?;
-        if inbox.state == InboxState::Processed {
-            return self
-                .process_inbox_locked(&inbox, MatrixRecoveryPurpose::Scheduled, now_ms)
-                .await;
+        let (attempt, result) = if inbox.state == InboxState::Processed {
+            (
+                None,
+                self.process_inbox_locked(&inbox, MatrixRecoveryPurpose::Scheduled, now_ms)
+                    .await,
+            )
+        } else {
+            let attempt = self
+                .store
+                .begin_inbox_recovery(event_id, MatrixRecoveryPurpose::Scheduled, now_ms)
+                .await
+                .map_err(MatrixRuntimeError::RecoveryPersistence)?
+                .ok_or(MatrixRuntimeError::RecoveryDeferred)?;
+            (
+                Some(attempt),
+                self.reconcile_recovery_locked(event_id, MatrixRecoveryPurpose::Scheduled, now_ms)
+                    .await,
+            )
+        };
+        let mut remaining_pages = TURN_PAGE_BUDGET;
+        match attempt {
+            Some(attempt) => self
+                .finish_scheduled_recovery(
+                    event_id,
+                    attempt,
+                    result,
+                    now_ms,
+                    &mut remaining_pages,
+                    operation,
+                )
+                .await?
+                .ok_or(MatrixRuntimeError::RecoveryDeferred),
+            None => {
+                drop(operation);
+                result
+            }
         }
-        self.recover_one_locked(event_id, MatrixRecoveryPurpose::Scheduled, now_ms)
-            .await?
-            .ok_or(MatrixRuntimeError::RecoveryDeferred)
     }
 
     /// A cooperative budget bounds a pass, not an in-flight external effect.
@@ -224,6 +285,12 @@ where
         let Some(dispatch) = self.dispatch_for_projection(&projectable, now_ms).await? else {
             return Ok(MatrixEventProjection::Ignored);
         };
+
+        if dispatch.state == InboxDispatchState::Completed
+            && matches!(projectable, ProjectableEvent::Delta { .. })
+        {
+            return Ok(MatrixEventProjection::Ignored);
+        }
 
         let disposition = self
             .enqueue_projection(&dispatch, &projectable, now_ms)

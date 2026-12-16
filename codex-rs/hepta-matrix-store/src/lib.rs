@@ -11,6 +11,7 @@ mod dispatch;
 mod model;
 mod rand;
 mod store;
+mod turn_recovery;
 
 pub use claim::MatrixAttemptFailureClass;
 pub use claim::MatrixDispatchAttemptEvent;

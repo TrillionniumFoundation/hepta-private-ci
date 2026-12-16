@@ -293,6 +293,15 @@ impl LedgerWriter {
         ])
     }
 
+    /// Qualification-only failure at the existing witness write boundary.
+    /// The ledger still commits through its ordinary durable owner; the failed
+    /// witness stays poisoned and never manufactures an acknowledgement.
+    #[cfg(feature = "qualification-legacy-write")]
+    #[doc(hidden)]
+    pub fn qualification_fail_next_witness_write(&mut self) {
+        self.witness.qualification_fail_next_advance_write();
+    }
+
     pub fn snapshot(&self) -> Result<LedgerSnapshot, ProductionLedgerError> {
         self.backend.snapshot().map_err(Into::into)
     }

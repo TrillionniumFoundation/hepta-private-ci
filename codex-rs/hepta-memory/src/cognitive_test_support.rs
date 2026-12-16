@@ -18,6 +18,19 @@ pub(crate) fn workspace(value: &str) -> Sha256Digest {
     Sha256Digest::for_bytes(value.as_bytes())
 }
 
+// Create a new host-owned fleet parent with the platform's private-state policy.
+pub(crate) fn create_private_fleet_root(path: &std::path::Path) -> std::io::Result<()> {
+    #[cfg(not(windows))]
+    {
+        std::fs::create_dir(path)
+    }
+    #[cfg(windows)]
+    {
+        let _directory = codex_utils_path::create_private_state_directory(path)?;
+        Ok(())
+    }
+}
+
 // Establish only the host-owned fleet parent. CognitiveStore still creates
 // its own per-agent directory and database through the public open path.
 #[cfg(windows)]

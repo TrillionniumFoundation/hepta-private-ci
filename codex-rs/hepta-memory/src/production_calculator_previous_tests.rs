@@ -67,7 +67,7 @@ async fn calculator_previous_recovery_preserves_exact_terminal_and_retries_only_
 -> TestResult {
     let temp = tempfile::tempdir()?;
     let fleet_path = temp.path().join("fleet");
-    std::fs::create_dir(&fleet_path)?;
+    crate::cognitive_test_support::create_private_fleet_root(&fleet_path)?;
     let fleet = HeptaFleetRoot::parse(fleet_path.canonicalize()?)?;
     let owner = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2d18")?;
     let layout = fleet.layout().agent(&owner);
@@ -177,7 +177,7 @@ async fn calculator_previous_recovery_refuses_missing_queued_and_other_incarnati
 -> TestResult {
     let temp = tempfile::tempdir()?;
     let fleet_path = temp.path().join("fleet");
-    std::fs::create_dir(&fleet_path)?;
+    crate::cognitive_test_support::create_private_fleet_root(&fleet_path)?;
     let fleet = HeptaFleetRoot::parse(fleet_path.canonicalize()?)?;
     let owner = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2d18")?;
     let store = CognitiveStore::open(&fleet.layout().agent(&owner)).await?;

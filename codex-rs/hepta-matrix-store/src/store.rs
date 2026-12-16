@@ -90,6 +90,7 @@ const MATRIX_DISPATCH_SCHEMA_SOURCES: &[&str] = &[
     include_str!("../migrations/0012_matrix_terminal_any_entered_attempt.sql"),
     include_str!("../migrations/0013_matrix_inbox_recovery.sql"),
     include_str!("../migrations/0016_outbox_fragment_length_index.sql"),
+    include_str!("../migrations/0017_matrix_turn_recovery.sql"),
 ];
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, thiserror::Error)]
@@ -1156,6 +1157,11 @@ impl MatrixDurableStore {
             completed_at_ms,
         )
         .await?;
+        sqlx::query("DELETE FROM matrix_turn_recovery WHERE event_id = ?")
+            .bind(draft.event_id.as_str())
+            .execute(&mut *transaction)
+            .await
+            .map_err(unavailable)?;
         let record = InboxDispatchRecord {
             state: InboxDispatchState::Completed,
             updated_at_ms: completed_at_ms,
