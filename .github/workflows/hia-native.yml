@@ -114,7 +114,13 @@ jobs:
       - name: Install native build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential binutils pkg-config libssl-dev libcap-dev strace
+          sudo apt-get install -y build-essential binutils pkg-config libssl-dev libcap-dev strace bubblewrap
+
+      - name: Verify Linux runtime prerequisites
+        working-directory: source/codex-rs
+        run: |
+          python3 ../hia/check_linux_runtime_prerequisites.py \
+            "${{ runner.temp }}/hia-native-prerequisites-${{ github.run_id }}-${{ github.run_attempt }}.json"
 
       - name: Test validation orchestration
         working-directory: source
@@ -141,6 +147,7 @@ jobs:
         with:
           name: "hia-native-evidence-${{ github.run_id }}-${{ github.run_attempt }}"
           path: |
+            ${{ runner.temp }}/hia-native-prerequisites-${{ github.run_id }}-${{ github.run_attempt }}.json
             ${{ runner.temp }}/hia-native-${{ github.run_id }}-${{ github.run_attempt }}/summary.json
             ${{ runner.temp }}/hia-native-${{ github.run_id }}-${{ github.run_attempt }}/logs/*.stdout
             ${{ runner.temp }}/hia-native-${{ github.run_id }}-${{ github.run_attempt }}/logs/*.stderr
@@ -158,6 +165,7 @@ jobs:
         with:
           name: "hia-native-${{ github.run_id }}-${{ github.run_attempt }}"
           path: |
+            ${{ runner.temp }}/hia-native-prerequisites-${{ github.run_id }}-${{ github.run_attempt }}.json
             ${{ runner.temp }}/hia-native-${{ github.run_id }}-${{ github.run_attempt }}/summary.json
             ${{ runner.temp }}/hia-native-${{ github.run_id }}-${{ github.run_attempt }}/logs
             ${{ runner.temp }}/hia-native-${{ github.run_id }}-${{ github.run_attempt }}/reports
