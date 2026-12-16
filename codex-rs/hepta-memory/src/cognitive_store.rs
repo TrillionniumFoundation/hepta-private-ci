@@ -1,3 +1,4 @@
+#[cfg(not(windows))]
 use std::fs;
 use std::fs::File;
 use std::fs::OpenOptions;
@@ -44,11 +45,15 @@ use crate::cognitive_model::MAX_SOURCE_BYTES;
 use crate::cognitive_model::SourceDraft;
 use crate::cognitive_model::SourceEventId;
 use crate::cognitive_model::SourceRevisionId;
+#[cfg(not(windows))]
 use crate::cognitive_path::canonical_path_without_redirection;
 use crate::framing::frame_part;
 
 #[path = "cognitive_store_recovery.rs"]
 mod recovery;
+#[cfg(windows)]
+#[path = "cognitive_store_windows.rs"]
+mod windows;
 pub use recovery::CognitiveRecoveryAnchor;
 pub use recovery::CognitiveRecoveryError;
 pub use recovery::CognitiveRecoveryRequirement;
@@ -318,6 +323,9 @@ impl CognitiveStore {
     /// must use `open_with_recovery` and never fall back here on recovery failure.
     /// Existing Unix main files must be owner-held, single-link and mode 0600.
     /// New files are created privately before SQLite creates any sidecars.
+    /// On Windows, the nearest existing ancestor must already be private. Missing
+    /// descendants and the main file are created with current-user ownership;
+    /// existing objects are validated without repairing their owner or ACL.
     pub async fn open(layout: &HeptaAgentLayout) -> Result<Self, CognitiveStoreError> {
         let root = create_private_directory(layout.cognitive_root())?;
         let open_guard = CognitiveStoreOpenGuard::acquire_shared(&root)?;
@@ -330,6 +338,8 @@ impl CognitiveStore {
         sqlite_config
             .prepare_private_bootstrap_database(&path)
             .map_err(unavailable)?;
+        #[cfg(windows)]
+        windows::prepare_private_bootstrap_database(&root, &path)?;
         let pool = sqlite_config
             .open_durable_evidence_pool(&path)
             .await
@@ -514,6 +524,8 @@ pub(crate) async fn open_v2_test_pool(
     let root = layout.cognitive_root();
     create_private_directory(root)?;
     let path = root.join(COGNITIVE_DB_FILENAME);
+    #[cfg(windows)]
+    windows::prepare_private_bootstrap_database(root, &path)?;
     let sqlite_home = AbsolutePathBuf::try_from(root.to_path_buf())
         .map_err(|error| CognitiveStoreError::Invalid(error.to_string()))?;
     let pool = SqliteConfig::from_sqlite_home(sqlite_home)
@@ -1544,6 +1556,7 @@ fn valid_recovered_database_filename(value: &str) -> bool {
             .all(|byte| byte.is_ascii_digit() || (b'a'..=b'f').contains(&byte))
 }
 
+#[cfg(not(windows))]
 fn resolve_active_database_path(root: &Path) -> Result<PathBuf, CognitiveStoreError> {
     let pointer = root.join(COGNITIVE_ACTIVE_DB_POINTER);
 
@@ -1626,6 +1639,12 @@ fn resolve_active_database_path(root: &Path) -> Result<PathBuf, CognitiveStoreEr
     Ok(path)
 }
 
+#[cfg(windows)]
+fn resolve_active_database_path(root: &Path) -> Result<PathBuf, CognitiveStoreError> {
+    windows::resolve_active_database_path(root)
+}
+
+#[cfg(not(windows))]
 pub(crate) fn publish_active_database(
     root: &Path,
     database: &Path,
@@ -1689,6 +1708,20 @@ pub(crate) fn publish_active_database(
     result
 }
 
+#[cfg(windows)]
+pub(crate) fn publish_active_database(
+    root: &Path,
+    database: &Path,
+) -> Result<(), CognitiveStoreError> {
+    windows::publish_active_database(root, database)
+}
+
+#[cfg(windows)]
+fn create_private_directory(path: &Path) -> Result<PathBuf, CognitiveStoreError> {
+    windows::create_private_directory(path)
+}
+
+#[cfg(not(windows))]
 fn create_private_directory(path: &Path) -> Result<PathBuf, CognitiveStoreError> {
     fs::create_dir_all(path).map_err(unavailable)?;
     let canonical = canonical_path_without_redirection(path)
