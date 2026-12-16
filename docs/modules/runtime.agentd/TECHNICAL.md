@@ -103,6 +103,76 @@ Typed owner attachments in `AgentdState` remain explicit fields. `RuntimeTasks` 
 
 Configuration is immutable for one process generation. Changes affecting authority, schema, compatibility, model identity, objective semantics or resource policy create a new revision or generation. Hidden mutable singletons, unbounded queues and implicit store fallback are prohibited.
 
+### Native HOS2 observation and original-owner Notes composition
+
+[`AgentdHos2Device::read_usage(request_id)`](../../../codex-rs/hepta-agentd/src/hos2_device.rs)
+reads the bootstrap's existing observe handle once. Its nonzero request ID
+correlates the bounded HOS2 response without consuming the original delivery
+sequence. The adapter validates the response identity, revision and single-CPU
+accounting fields. `observer_space_id` identifies the observer's CapSpace,
+rather than the controlled resource's stable object identity. A read revision
+can become the CAS expectation for a newly prepared `install_request`; it does
+not settle an existing operation. Lowering a cap preserves consumed CPU time.
+Transport failure returns an error without retry or a substitute snapshot.
+
+[`ProductionNotesTarget`](../../../codex-rs/hepta-memory/src/production_notes.rs)
+receives `trill.notes.replace.v1` through the original FinalUse outbox path.
+The target identity selects
+`trill.notes:{session_instance}:{task_id}:{incarnation}`. Before an effect, the
+original owner checks the raw request bytes, operation identity, destination,
+semantic and scope digests, and the revision-bound predecessor. The target
+adds neither an issuer nor a durable writer. The shared request fixture is
+[`notes-target-v1.json`](../../../codex-rs/hepta-memory/tests/fixtures/notes-target-v1.json).
+
+On Linux, the trusted parent supplies an unnamed `UnixDatagram::pair` to the
+existing [Session handoff](../../../codex-rs/hepta-agentd/src/notes_bootstrap.rs).
+The current offer and registration ACK use **schema 2**. The offer carries
+exactly two `SCM_RIGHTS` descriptors: an unnamed stream for effects and an
+unnamed datagram for recovery. The receiver checks socket domain/type,
+anonymous addresses, strict bounded JSON, the initial task ID and the derived
+destination, and receives descriptors with `MSG_CMSG_CLOEXEC`. Rejected frames
+close all received descriptors. The previous single-descriptor offer is not
+the current protocol.
+
+`AgentdProductionOperationRuntimeConfig::with_notes_from_session` validates
+the original unregistered recovered writer before adding Notes alongside the
+existing primary target and grant provider. Owner validation, receipt and acknowledgement share the original two-second
+handoff deadline. Direct embeddings use
+`attach_notes_from_session` for the first target, or
+`attach_additional_notes_from_session` to preserve an existing provider; these
+consume and return the original host and the fixed Notes identity. A second
+offer cannot replace the target. An `attached` ACK establishes this explicit
+composition; subsequent startup, current-cut publication and live-authority
+checks can still refuse installation.
+
+The effect stream and recovery datagram retain distinct roles. Ambiguous
+effect exchange never authorizes replay; recovery observes the original
+operation through its separate channel. Matching visible text, application
+restart or timeout is not a durable source outcome. The original writer owns
+terminal publication and retirement after the corresponding current checks.
+Application pixels and document crash durability require their own evidence.
+
+Host integrations should use the protected factory described in
+[`PRODUCTION_COMPOSITION.md`](../../../codex-rs/hepta-agentd/PRODUCTION_COMPOSITION.md)
+and the existing
+[`FINAL_USE_ISSUER_PORT.md`](../../../codex-rs/hepta-agentd/FINAL_USE_ISSUER_PORT.md).
+The factory requires the independently authenticated current cut, the original
+live writer authority/verifier, protected FinalUse clock and external frontier,
+pinned issuer trust and revocations, and an authenticated issuer descriptor.
+It also requires the explicit checkpoint publisher and a positive ACK deadline
+of at most five seconds. The post-recovery cut is acknowledged through that
+same writer before both configuration handles are installed. Successful
+attachment returns the optional Notes identity and an Objective sender bound
+to the same writer and checkpoint. A local digest, fixture signer, ordinary
+control request or environment selector cannot provide those host inputs.
+
+The current [HOS2 tests](../../../codex-rs/hepta-agentd/src/hos2_device_tests.rs),
+[Notes handoff tests](../../../codex-rs/hepta-agentd/src/notes_bootstrap_tests.rs)
+and [composition tests](../../../codex-rs/hepta-agentd/src/production_composition_tests.rs)
+cover their source contracts. Their presence is not a native-host pass receipt.
+Owning-package execution, real Session/Notes handoff and deployment authority
+remain separately observable qualifications.
+
 ### Multiscale DecisionCell integration target
 
 Compose cells through existing organ/Neuron/inference owners, not one service or database per node. Preserve cancellation, bounded task lifetime, generation fencing and terminal reconciliation. Attach the same product decision path rather than extending several bespoke main-loop branches per new backend.
@@ -439,3 +509,15 @@ This receipt records repository source bindings for the current documentation ca
 - Exact module-local source/test provenance is recorded as `currentSourceEvidence` and is verified by the Agentd process qualification workflow; the legacy repository-wide `sourceBase` remains a separate common baseline until the repository-wide migration.
 - Consumer callsites and durable owner stores remain an explicit follow-up when not listed above.
 - Production implementation, runtime composition, independent acceptance, activation, and release remain false until their separate evidence gates pass.
+
+### Exact Objective publication history
+
+The schema-2 `ObjectiveAdmission` query reads publication metadata from the
+original Objective journal owner using the retained signed request and optional
+caller-retained sequence/chain anchor. A published result describes durable
+publication; current runtime admission and external effects remain separate.
+Unknown reasons are finite and must not trigger blind resubmission, recovery
+or historical run restart. The query performs no journal append or replay
+advance. See the [history reader](../../../codex-rs/hepta-agentd/src/objective_history.rs),
+[client reconciliation](../../../codex-rs/hepta-agentd/src/objective_client.rs)
+and [history tests](../../../codex-rs/hepta-agentd/src/objective_history_tests.rs).
