@@ -1033,7 +1033,7 @@ async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
     };
     let (evaluation_trust, signed_evaluation) =
         super::evaluation_tests::evidence_fixture(&eval_binding, wall_clock_ms().expect("clock"));
-    fixture.inputs.signed_evaluation = Some(signed_evaluation);
+    fixture.inputs.signed_evaluation = Some(signed_evaluation.into());
     let tmp = tempfile::tempdir().expect("temporary authority root");
     let root = tmp.path().canonicalize().expect("absolute path");
     let fleet = HeptaFleetRoot::parse(root.join("fleet")).expect("fleet");
