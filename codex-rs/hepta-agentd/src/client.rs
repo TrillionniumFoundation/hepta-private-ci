@@ -230,6 +230,46 @@ impl AgentdClient {
         }
     }
 
+    /// Start an explicitly requested memory-cell read on the current Agentd owner.
+    pub async fn memory_cell_read_start(
+        &self,
+        request: codex_hepta_agent_protocol::MemoryCellReadIngress,
+    ) -> Result<codex_hepta_agent_protocol::MemoryCellReadSnapshot, AgentdError> {
+        match self
+            .send(AgentdRequest {
+                schema_version: AGENTD_CONTROL_SCHEMA_VERSION,
+                request_id: self.request_id(),
+                spawn_generation: self.spawn_generation,
+                method: crate::AgentdMethod::MemoryCellReadStart { request },
+            })
+            .await?
+            .payload
+        {
+            AgentdPayload::MemoryCellRead(snapshot) => Ok(snapshot),
+            payload => unexpected(payload),
+        }
+    }
+
+    /// Observe an existing memory-cell read without starting another operation.
+    pub async fn memory_cell_read_status(
+        &self,
+        invocation_id: String,
+    ) -> Result<codex_hepta_agent_protocol::MemoryCellReadSnapshot, AgentdError> {
+        match self
+            .send(AgentdRequest {
+                schema_version: AGENTD_CONTROL_SCHEMA_VERSION,
+                request_id: self.request_id(),
+                spawn_generation: self.spawn_generation,
+                method: crate::AgentdMethod::MemoryCellReadStatus { invocation_id },
+            })
+            .await?
+            .payload
+        {
+            AgentdPayload::MemoryCellRead(snapshot) => Ok(snapshot),
+            payload => unexpected(payload),
+        }
+    }
+
     /// Submit text signed by a separately trusted owner-configured issuer.
     pub async fn submit_authbus_text(
         &self,

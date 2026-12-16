@@ -6,11 +6,14 @@ use ed25519_dalek::SigningKey;
 
 use super::*;
 
-fn fixture() -> (tempfile::TempDir, AgentdIdentity) {
-    let (root, _, state) = crate::state::isolation_tests::fixture().unwrap();
-    let identity = state.identity().clone();
+async fn fixture() -> (crate::state::TestCurrentObjectiveFixture, AgentdIdentity) {
+    let owner =
+        crate::state::test_current_objective_fixture(crate::state::TestObjectiveClockCase::Current)
+            .await
+            .unwrap();
+    let identity = owner.state.identity().clone();
     std::fs::set_permissions(&identity.home_root, std::fs::Permissions::from_mode(0o700)).unwrap();
-    (root, identity)
+    (owner, identity)
 }
 
 fn pin(identity: &AgentdIdentity, name: &str, bytes: &[u8]) -> FilePin {
@@ -49,9 +52,9 @@ fn verifier(identity: &AgentdIdentity, expired: bool) -> ProcessSourceVerifier {
     }
 }
 
-#[test]
-fn signed_source_revalidation_latches_withdrawal_and_refuses_another_owner() {
-    let (_root, identity) = fixture();
+#[tokio::test]
+async fn signed_source_revalidation_latches_withdrawal_and_refuses_another_owner() {
+    let (_root, identity) = fixture().await;
     let verifier = verifier(&identity, /*expired*/ false);
     let lease = verifier.current().unwrap();
     assert_eq!((lease.authority_epoch, lease.owner_epoch), (7, 9));
@@ -68,9 +71,9 @@ fn signed_source_revalidation_latches_withdrawal_and_refuses_another_owner() {
     );
 }
 
-#[test]
-fn expired_or_wrong_issuer_source_cannot_bootstrap_a_verified_lease() {
-    let (_root, identity) = fixture();
+#[tokio::test]
+async fn expired_or_wrong_issuer_source_cannot_bootstrap_a_verified_lease() {
+    let (_root, identity) = fixture().await;
     assert_eq!(
         verifier(&identity, /*expired*/ true).current().unwrap_err(),
         "source lease identity or time rejected"
@@ -83,9 +86,9 @@ fn expired_or_wrong_issuer_source_cannot_bootstrap_a_verified_lease() {
     assert!(wrong.poisoned.load(Ordering::SeqCst));
 }
 
-#[test]
-fn pin_rejects_links_widened_permissions_content_and_length() {
-    let (_root, identity) = fixture();
+#[tokio::test]
+async fn pin_rejects_links_widened_permissions_content_and_length() {
+    let (_root, identity) = fixture().await;
     let file = pin(&identity, "pin.json", b"retained input");
     assert_eq!(
         file.read(&identity, /*limit*/ 128).unwrap(),
@@ -109,9 +112,9 @@ fn pin_rejects_links_widened_permissions_content_and_length() {
     assert!(file.read(&identity, /*limit*/ 128).is_err());
 }
 
-#[test]
-fn real_linux_clock_refuses_boot_change_and_latches_feed_drift() {
-    let (_root, identity) = fixture();
+#[tokio::test]
+async fn real_linux_clock_refuses_boot_change_and_latches_feed_drift() {
+    let (_root, identity) = fixture().await;
     let feed = pin(
         &identity,
         "feed.json",
