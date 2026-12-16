@@ -287,4 +287,3 @@ def build_drivers(rustc, original_root, producer, driver, default, native, env, 
             if found != (name == "native"):
                 raise RuntimeError(f"{name} executable has wrong real HIA linkage for {module}")
     return binaries
-

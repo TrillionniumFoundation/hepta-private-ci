@@ -99,4 +99,3 @@ def admit(producer, library_dir):
         Path(__file__).resolve(), source, contract_path, lock_path, driver_path, helper_path,
         build_path, raw, compiler_input, *artifacts.values(), *images, *module_sources)}
     return build, artifacts["library"], inputs
-

@@ -470,4 +470,3 @@ def recheck(captured):
         historical_policy.recheck(receipt["producer_root"], receipt["arithmetic_policy"])
     require(native_search_inputs(captured["graph"], Path(receipt["target"]), receipt["registry_search_inputs"]) == receipt["native_search_inputs"],
             "complete native search inventory changed after consumers")
-

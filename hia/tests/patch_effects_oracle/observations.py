@@ -357,4 +357,3 @@ def run(binaries, producer, env, output, *, baseline="original", candidate="nati
         raise
     finally:
         save(output / "report.json", report)
-

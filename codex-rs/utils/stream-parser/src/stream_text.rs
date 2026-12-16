@@ -18,6 +18,13 @@ impl<T> Default for StreamTextChunk<T> {
 
 impl<T> StreamTextChunk<T> {
     /// Returns true when no visible text or extracted payloads were produced.
+    #[cfg(feature = "hia-native")]
+    pub fn is_empty(&self) -> bool {
+        crate::hia_native_stream_text_helpers::is_empty(self)
+    }
+
+    /// Returns true when no visible text or extracted payloads were produced.
+    #[cfg(not(feature = "hia-native"))]
     pub fn is_empty(&self) -> bool {
         self.visible_text.is_empty() && self.extracted.is_empty()
     }

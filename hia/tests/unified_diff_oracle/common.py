@@ -208,4 +208,3 @@ class Context:
         create(self.report_path, self.report)
         print(json.dumps({"passed": self.report["passed"], "report": bind(self.report_path)}), flush=True)
         return 0 if self.report["passed"] else 1
-

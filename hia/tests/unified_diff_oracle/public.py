@@ -224,4 +224,3 @@ def verify(context):
     if context.args.dependency_domain in dependency_domain.CURRENT_DOMAINS:
         assert dependency_domain.source_inputs(REPO, BASE, context.args.dependency_domain) == REPORT['dependency_source_domain']
     assert REPORT['source_unchanged'] and REPORT['original_sources_unchanged']
-

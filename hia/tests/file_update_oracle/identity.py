@@ -309,4 +309,3 @@ def native_inputs(producer, library_dir):
                          "symbol": abi["symbol"]}
     return {"build_report_sha256": sha(report_path), "modules": modules,
             "compiler_sha256": build["compiler_sha256"]}
-
