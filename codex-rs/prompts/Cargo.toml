@@ -9,6 +9,12 @@ doctest = false
 name = "codex_prompts"
 path = "src/lib.rs"
 
+[features]
+# Checked native HIA components for Linux x86-64 GNU.
+hia-native = [
+    "codex-utils-template/hia-native",
+]
+
 [lints]
 workspace = true
 
