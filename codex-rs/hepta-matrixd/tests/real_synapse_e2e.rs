@@ -1085,9 +1085,15 @@ async fn run_real_synapse_qualification_inner(
         &peer_b,
         &fleet.wait_ready(&agent_b, agent_b_generation).await?,
     )?;
-    encrypted_matrix_a
+    if let Err(error) = encrypted_matrix_a
         .wait_for_body(AGENT_A_MXID, "agent-a-network-recovered")
-        .await?;
+        .await
+    {
+        // Preserve the original encrypted-delivery error after its existing
+        // deadline, before unconditional shutdown discards bounded child logs.
+        fleet.dump_process_failure_diagnostics("network_recovery_wait_for_body");
+        return Err(error);
+    }
     wait_matrix_store_drained(&agent_a.layout).await?;
     ensure!(
         model_a_mock.requests().len() == 3,
