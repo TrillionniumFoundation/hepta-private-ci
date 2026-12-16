@@ -144,7 +144,8 @@ impl Session {
             .into_iter()
             .map(|item| self.annotate_client_response_item(item))
             .collect::<Vec<_>>();
-        self.inject_response_item_envelopes(items, turn_context).await
+        self.inject_response_item_envelopes(items, turn_context)
+            .await
     }
 
     /// Accepts internally authored context under the same admission and recovery
@@ -985,8 +986,19 @@ mod tests {
             .await
             .expect_err("internal injection must preserve strict revoke failure");
 
-        assert!(error.to_string().contains("recovery provenance is poisoned"));
-        assert!(session.input_queue.get_pending_input(&session.active_turn).await.0.is_empty());
+        assert!(
+            error
+                .to_string()
+                .contains("recovery provenance is poisoned")
+        );
+        assert!(
+            session
+                .input_queue
+                .get_pending_input(&session.active_turn)
+                .await
+                .0
+                .is_empty()
+        );
         pretty_assertions::assert_eq!(
             recovery_markers(session.as_ref(), turn_id).await,
             vec![TurnRecoveryCandidateState::Ready]

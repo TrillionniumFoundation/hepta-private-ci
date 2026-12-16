@@ -305,7 +305,10 @@ async fn schedule_startup_prewarm_inner(
         /*status*/ None,
     );
     let responses_metadata = session
-        .responses_metadata(startup_turn_context.as_ref(), CodexResponsesRequestKind::Prewarm)
+        .responses_metadata(
+            startup_turn_context.as_ref(),
+            CodexResponsesRequestKind::Prewarm,
+        )
         .await;
     let mut client_session = session.services.model_client.new_session();
     let provider_policy_context = ModelProviderPolicyContext {
