@@ -26,6 +26,92 @@ def sha(value):
     return hashlib.sha256(value).hexdigest()
 
 
+def fingerprint_libraries(target, parent, names, emitted=None, parent_unit=None):
+    """Resolve direct dependencies from the exact contracts compilation unit."""
+    suffix = parent.stem.removeprefix("libcodex_hepta_contracts-")
+    parent_json = target / "debug/.fingerprint" / ("codex-hepta-contracts-" + suffix) / "lib-codex_hepta_contracts.json"
+    parent_data = json.loads(parent_json.read_bytes())
+    if emitted is not None:
+        require(parent_unit is not None
+                and sorted(json.loads(parent_data["features"])) == sorted(parent_unit["features"]),
+                "parent fingerprint features differ from Cargo")
+    selection = {str(path): sha(path.read_bytes()) for path in (parent, parent_json)}
+    libraries = {}
+    for name in names:
+        edges = [row for row in parent_data["deps"] if row[1] == name]
+        require(len(edges) == 1, "original dependency edge is missing or ambiguous: " + name)
+        matches = []
+        for fingerprint in (target / "debug/.fingerprint").glob("*/lib-" + name + ".json"):
+            stamp = fingerprint.with_suffix("")
+            raw_stamp = stamp.read_bytes()
+            require(re.fullmatch(rb"[0-9a-f]{16}", raw_stamp), "invalid dependency fingerprint stamp")
+            if int.from_bytes(bytes.fromhex(raw_stamp.decode()), "little") != edges[0][3]:
+                continue
+            data = json.loads(fingerprint.read_bytes())
+            require(data["rustc"] == parent_data["rustc"]
+                    and data["compile_kind"] == parent_data["compile_kind"],
+                    "original dependency compiler/target differs")
+            suffix = fingerprint.parent.name.rsplit("-", 1)[1]
+            library = target / "debug/deps" / f"lib{name}-{suffix}.rlib"
+            require(library.is_file(), "original dependency artifact missing")
+            if emitted is not None:
+                require(library in emitted.get(name, {}), "dependency fingerprint was not emitted by Cargo: " + name)
+                require(sorted(json.loads(data["features"])) == sorted(emitted[name][library]["features"]),
+                        "dependency fingerprint features differ from Cargo")
+            matches.append(library)
+            selection[str(fingerprint)] = sha(fingerprint.read_bytes())
+            selection[str(stamp)] = sha(raw_stamp)
+        require(len(matches) == 1, "original dependency fingerprint is ambiguous: " + name)
+        libraries[name] = matches[0]
+    return libraries, selection
+
+
+def cargo_dependency_libraries(stdout, target, root, names):
+    """Bind Cargo's selected contracts rmeta to its direct dependency fingerprints."""
+    emitted = {name: {} for name in names}
+    parents = []
+    for line in stdout.read_bytes().splitlines():
+        row = json.loads(line)
+        if row.get("reason") != "compiler-artifact":
+            continue
+        name = row["target"]["name"]
+        if name == "codex_hepta_contracts":
+            require(Path(row["manifest_path"]).resolve() == root / "codex-rs/hepta-contracts/Cargo.toml"
+                    and Path(row["target"]["src_path"]).resolve() == root / "codex-rs/hepta-contracts/src/lib.rs",
+                    "Cargo contracts source identity differs")
+            parents.append(row)
+        elif name in names:
+            require(row["target"]["kind"] == ["lib"] and row["profile"]["test"] is False,
+                    "unexpected original dependency target kind")
+            paths = [Path(path).resolve() for path in row["filenames"] if path.endswith(".rlib")]
+            require(len(paths) == 1 and paths[0].parent == target / "debug/deps",
+                    "ambiguous dependency artifact")
+            prior = emitted[name].get(paths[0])
+            require(prior is None or prior == row, "conflicting Cargo dependency records")
+            emitted[name][paths[0]] = row
+    require(len(parents) == 1, "Cargo contracts compilation unit is ambiguous")
+    parent_row = parents[0]
+    require(parent_row["target"]["kind"] == ["lib"] and parent_row["profile"]["test"] is False,
+            "unexpected contracts target kind")
+    # Cargo reports the selected root's un-hashed rlib alias alongside the exact
+    # hashed rmeta. The rmeta binds the unit; no cache glob or first/newest choice.
+    metadata = [Path(path).resolve() for path in parent_row["filenames"] if path.endswith(".rmeta")]
+    aliases = [Path(path).resolve() for path in parent_row["filenames"] if path.endswith(".rlib")]
+    require(len(metadata) == len(aliases) == 1 and metadata[0].parent == target / "debug/deps"
+            and re.fullmatch(r"libcodex_hepta_contracts-[0-9a-f]{16}\.rmeta", metadata[0].name),
+            "ambiguous contracts artifact")
+    parent = metadata[0].with_suffix(".rlib")
+    require(aliases[0].parent in (target / "debug", target / "debug/deps")
+            and sha(parent.read_bytes()) == sha(aliases[0].read_bytes()),
+            "Cargo contracts alias differs from its compilation unit")
+    libraries, selection = fingerprint_libraries(target, parent, names, emitted, parent_row)
+    selection.update({str(path): sha(path.read_bytes()) for path in (stdout, metadata[0], aliases[0])})
+    units = {"contracts": parent_row,
+             "selected": {name: emitted[name][path] for name, path in libraries.items()},
+             "candidates": {name: list(rows.values()) for name, rows in emitted.items()}}
+    return libraries, selection, units
+
+
 def frozen_sources(fixtures=FIXTURES):
     archive = Path(fixtures) / "cognitive_revision_original.tar.gz"
     manifest = Path(fixtures) / "cognitive_revision_original.manifest.json"
@@ -111,6 +197,7 @@ def build_original(output, dependency_target=None, fixtures=FIXTURES, root=ROOT)
     names = ("ed25519_dalek", "rustix", "serde", "serde_json", "sha2", "zeroize")
     libraries = {}
     dependency_selection = {}
+    dependency_units = None
     dependency_command = None
     if dependency_target is None:
         target = output / "dependency-target"
@@ -122,15 +209,8 @@ def build_original(output, dependency_target=None, fixtures=FIXTURES, root=ROOT)
         (output / "dependencies.stdout").write_bytes(result.stdout)
         (output / "dependencies.stderr").write_bytes(result.stderr)
         require(result.returncode == 0, "original oracle dependency build failed")
-        for line in result.stdout.decode().splitlines():
-            row = json.loads(line)
-            if row.get("reason") != "compiler-artifact" or row["target"]["name"] not in names:
-                continue
-            paths = [Path(p) for p in row["filenames"] if p.endswith(".rlib")]
-            require(len(paths) == 1, "ambiguous dependency artifact")
-            name = row["target"]["name"]
-            require(name not in libraries or libraries[name] == paths[0], "duplicate dependency builds")
-            libraries[name] = paths[0]
+        libraries, dependency_selection, dependency_units = cargo_dependency_libraries(
+            output / "dependencies.stdout", target, root, names)
     else:
         target = Path(dependency_target).resolve()
         # A Cargo test target can retain host/target or earlier feature variants.
@@ -138,36 +218,10 @@ def build_original(output, dependency_target=None, fixtures=FIXTURES, root=ROOT)
         # artifact. Never select the newest file or an arbitrary matching rlib.
         parents = list((target / "debug/deps").glob("libcodex_hepta_contracts-*.rlib"))
         require(len(parents) == 1, "explicit cache contracts artifact is ambiguous")
-        parent = parents[0]
-        parent_suffix = parent.stem.removeprefix("libcodex_hepta_contracts-")
-        parent_json = target / "debug/.fingerprint" / ("codex-hepta-contracts-" + parent_suffix) / "lib-codex_hepta_contracts.json"
-        parent_data = json.loads(parent_json.read_bytes())
-        parent_dependencies = {row[1]: row[3] for row in parent_data["deps"]}
         require(all((root / name).read_bytes() == raw for name, raw in sources.items()
                     if name.startswith("codex-rs/hepta-contracts/")),
                 "cached contracts source differs from the immutable original")
-        dependency_selection[str(parent)] = sha(parent.read_bytes())
-        dependency_selection[str(parent_json)] = sha(parent_json.read_bytes())
-        for name in names:
-            require(name in parent_dependencies, "original dependency absent from parent fingerprint")
-            matches = []
-            for fingerprint in (target / "debug/.fingerprint").glob("*/lib-" + name + ".json"):
-                raw_fingerprint = fingerprint.with_suffix("").read_bytes()
-                value = int.from_bytes(bytes.fromhex(raw_fingerprint.decode()), "little")
-                if value != parent_dependencies[name]:
-                    continue
-                data = json.loads(fingerprint.read_bytes())
-                require(data["rustc"] == parent_data["rustc"]
-                        and data["compile_kind"] == parent_data["compile_kind"],
-                        "original dependency compiler/target differs")
-                suffix = fingerprint.parent.name.rsplit("-", 1)[1]
-                library = target / "debug/deps" / f"lib{name}-{suffix}.rlib"
-                require(library.is_file(), "original dependency artifact missing")
-                matches.append(library)
-                dependency_selection[str(fingerprint)] = sha(fingerprint.read_bytes())
-                dependency_selection[str(fingerprint.with_suffix(""))] = sha(raw_fingerprint)
-            require(len(matches) == 1, "original dependency fingerprint is ambiguous: " + name)
-            libraries[name] = matches[0]
+        libraries, dependency_selection = fingerprint_libraries(target, parents[0], names)
     require(set(libraries) == set(names), "missing original dependency")
     dependency_hashes = {str(path): sha(path.read_bytes()) for path in libraries.values()}
     common = ["rustc", "+1.96.0", "--edition=2024", "-C", "opt-level=2", "-L",
@@ -203,6 +257,7 @@ def build_original(output, dependency_target=None, fixtures=FIXTURES, root=ROOT)
         "original_archive_sha256": inventory["archive_sha256"], "original_manifest_sha256": MANIFEST_SHA,
         "commands": commands, "dependency_command": dependency_command,
         "dependency_hashes": dependency_hashes, "dependency_selection": dependency_selection,
+        "dependency_units": dependency_units,
         "decision_blocks": blocks,
         "adaptation": "Exact original validation function, scope_ref implementation and post-authorization transition block; wrapper supplies observations only. The exact error enum retains variants/payloads with Display-only derive attributes removed. Full original model, framing and contracts compiled unchanged. SQL and authority remain covered by the original package tests.",
         "driver_sha256": sha(driver.read_bytes()), "generated_logic_sha256": sha(logic.encode()),
