@@ -219,9 +219,9 @@ def validate_native_target(target: str, environment: dict, compiler: str) -> Non
             "the requested test target must match the actual Windows OS architecture"
         )
     fields = dict(line.split(": ", 1) for line in compiler.splitlines() if ": " in line)
-    if fields.get("release") != "1.96.0" or fields.get("host") not in NATIVE_TARGETS:
+    if fields.get("release") != "1.99.0" or fields.get("host") not in NATIVE_TARGETS:
         raise RuntimeError(
-            "native qualification requires the pinned Windows Rust 1.96.0 compiler"
+            "native qualification requires the pinned Windows Rust 1.99.0 compiler"
         )
 
 

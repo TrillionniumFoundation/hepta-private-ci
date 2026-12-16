@@ -51,9 +51,8 @@ jobs:
       - uses: ./.github/actions/setup-ci
 
       - name: Install pinned Rust toolchain
-        uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489 # 1.96.0
+        uses: dtolnay/rust-toolchain@c45f46d541e3dc26a86abfd256b18729ac90892f # 1.99.0
         with:
-          toolchain: 1.96.0
           components: rustfmt
           targets: ${{ matrix.target }}
 
