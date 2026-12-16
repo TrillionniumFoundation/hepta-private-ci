@@ -12,6 +12,10 @@ mod compiler;
 mod desktop_thread_source;
 mod error;
 mod error_policy;
+#[cfg(not(feature = "hia-native"))]
+mod feasibility;
+#[cfg(feature = "hia-native")]
+#[path = "feasibility_native.rs"]
 mod feasibility;
 mod feasibility_model;
 mod model;
@@ -129,3 +133,6 @@ pub fn compile_prevalidated_legacy_objective_v1(
 ) -> Result<Result<ObjectiveCompileReceipt, ObjectiveConflictReceipt>, ObjectiveError> {
     crate::compiler::compile(source)
 }
+
+#[cfg(test)]
+mod feasibility_migration_tests;
