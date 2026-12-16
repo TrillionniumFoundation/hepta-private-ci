@@ -62,8 +62,11 @@ use crate::model::MAX_PAYLOAD_BYTES;
 #[path = "admission_diagnostics.rs"]
 mod admission_diagnostics;
 
+#[path = "recovered_projection.rs"]
+mod recovered_projection;
 #[path = "recovery.rs"]
 mod recovery;
+use recovered_projection::RecoveredProjection;
 pub use recovery::MatrixRecoveryDisposition;
 pub use recovery::MatrixRecoveryFailure;
 pub use recovery::MatrixRecoveryPurpose;
@@ -1113,7 +1116,22 @@ impl MatrixDurableStore {
         draft: &InboxAdmissionDraft,
         completed_at_ms: u64,
     ) -> Result<InboxDispatchRecord, MatrixDurableError> {
-        let mut transaction = self.pool.begin().await.map_err(unavailable)?;
+        self.complete_inbox_dispatch_inner(draft, completed_at_ms, /*recovery*/ None)
+            .await
+    }
+
+    async fn complete_inbox_dispatch_inner(
+        &self,
+        draft: &InboxAdmissionDraft,
+        completed_at_ms: u64,
+        recovery: Option<RecoveredProjection<'_>>,
+    ) -> Result<InboxDispatchRecord, MatrixDurableError> {
+        let mut transaction = if recovery.is_some() {
+            self.pool.begin_with("BEGIN IMMEDIATE").await
+        } else {
+            self.pool.begin().await
+        }
+        .map_err(unavailable)?;
         let existing = inbox_dispatch_by_event_tx(&mut transaction, &draft.event_id)
             .await?
             .ok_or(MatrixDurableError::Conflict)?;
@@ -1133,6 +1151,10 @@ impl MatrixDurableStore {
             || completed_at_ms < existing.updated_at_ms
         {
             return Err(MatrixDurableError::Conflict);
+        }
+        if let Some(recovery) = &recovery {
+            recovered_projection::require_current(&mut transaction, &self.owner_agent_id, recovery)
+                .await?;
         }
         let inbox = inbox_by_event_tx(&mut transaction, &draft.event_id)
             .await?
@@ -1165,6 +1187,32 @@ impl MatrixDurableStore {
         .map_err(unavailable)?;
         if inbox_updated.rows_affected() != 1 {
             return Err(MatrixDurableError::Conflict);
+        }
+        if recovery.is_some() {
+            // This settlement is committed with the first inbox completion.
+            // An already-cleared or newer active turn is left untouched, and
+            // replay cannot append another recovered control completion.
+            let cleared = sqlx::query(
+                "UPDATE matrix_control_state
+                 SET active_thread_id = NULL, active_turn_id = NULL
+                 WHERE singleton = 1 AND active_thread_id = ? AND active_turn_id = ?",
+            )
+            .bind(&draft.thread_id)
+            .bind(&draft.turn_id)
+            .execute(&mut *transaction)
+            .await
+            .map_err(unavailable)?;
+            if cleared.rows_affected() == 1 {
+                self.append_control_event(
+                    &mut transaction,
+                    MatrixdEventKind::TurnCompleted {
+                        thread_id: draft.thread_id.clone(),
+                        turn_id: draft.turn_id.clone(),
+                    },
+                    completed_at_ms,
+                )
+                .await?;
+            }
         }
         self.append_change(
             &mut transaction,
@@ -1265,6 +1313,14 @@ impl MatrixDurableStore {
         &self,
         draft: &OutboxDraft,
     ) -> Result<OutboxDisposition, MatrixDurableError> {
+        self.enqueue_outbox_inner(draft, /*recovery*/ None).await
+    }
+
+    async fn enqueue_outbox_inner(
+        &self,
+        draft: &OutboxDraft,
+        recovery: Option<RecoveredProjection<'_>>,
+    ) -> Result<OutboxDisposition, MatrixDurableError> {
         validate_payload(&draft.payload)?;
         validate_local_identity(&draft.logical_outbox_id)?;
         if draft.revision == 0
@@ -1285,6 +1341,12 @@ impl MatrixDurableStore {
             .begin_with("BEGIN IMMEDIATE")
             .await
             .map_err(unavailable)?;
+        if let Some(recovery) = &recovery {
+            // Recovered output must recheck the original visible input and
+            // exact running attempt even for an idempotent outbox prefix.
+            recovered_projection::require_current(&mut transaction, &self.owner_agent_id, recovery)
+                .await?;
+        }
         if let Some((existing, fragment)) =
             outbox_by_logical_txn_tx(&mut transaction, &draft.txn_id).await?
         {
