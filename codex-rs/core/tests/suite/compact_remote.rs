@@ -1367,7 +1367,7 @@ async fn remote_compact_v2_charges_retained_images_to_token_budget(
             image::codecs::png::PngEncoder::new_with_quality(
                 &mut bytes,
                 image::codecs::png::CompressionType::Fast,
-                image::codecs::png::FilterType::NoFilter,
+                image::codecs::png::FilterType::Sub,
             )
             .write_image(
                 image.as_raw(),
