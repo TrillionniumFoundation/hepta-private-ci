@@ -63,3 +63,29 @@ nine marker-scoped filesystem behaviors, and supplies it only to
 `codex-hepta-runtime` test invocations. This source remains an active test input.
 Other owners receive no inherited `LD_PRELOAD`; a missing or failed fixture blocks
 runtime qualification while independent owner tests continue.
+
+
+## Descriptor platform component
+
+Pure HIA modules retain their one-member static archives and zero-import object
+checks. `platform_components` is a separate inventory for an explicitly bounded
+platform adapter. The FD profile contains exactly `adapter.o` and `policy.o`;
+the adapter has one internal call to the HIA policy and supplies the read/write
+syscall boundary. Both objects, that relocation, source inputs, compiler
+generations and captured archive bytes are checked before linking. The ordinary
+pure-module helper does not include or admit this platform profile.
+
+The HIA policy owns exact-transfer progress, short transfers, EINTR, EOF,
+backpressure, cancellation and explicit resume. The synchronous Rust bridge
+keeps the original File and buffer alive, passes the descriptor through unchanged,
+and returns errors without a Rust write fallback. The exec-server no-follow
+consumer retains path resolution, open flags, regular-file checks, truncation,
+scheduling and File ownership. A successful prefix can remain after an error.
+This component provides no open, close, seek, fsync or crash recovery.
+
+The unified gate records pure-module and platform-component counts separately,
+resolves actual consumer feature routes for both, and runs the FD archive
+admission and real syscall tests. The descriptor tests include independent
+states, exact offsets and bytes, nonblocking pipes, terminal states, and a
+statically linked process under actual kernel EINTR injection. A component build
+alone does not qualify its consumer or the forty product domains.

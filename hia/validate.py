@@ -29,6 +29,8 @@ import xml.etree.ElementTree as ET
 
 
 from consumer_manifest import select_consumers
+from crash_fixture_policy import admit_result, has_fixture, prepare_selection
+from platform_manifest import native_links, platform_entries
 from runtime_test_support import owner_dependencies, owner_environment, prepare_runtime_support
 
 
@@ -65,7 +67,10 @@ def manifest(repo):
     require(modules and len(modules) == len(set(modules)), "empty or duplicate module inventory")
     require(len(rows) == len(modules) and {r["module"] for r in rows} == set(modules),
             "joint roles and locked modules differ")
-    owners, expected, sources, domain_abi = {}, {}, {}, []
+    platform_rows, platform_sources = platform_entries(repo, lock, roles)
+    platform_names = [row["module"] for row in platform_rows]
+    rows = [*rows, *platform_rows]
+    owners, expected, sources, domain_abi = {}, {}, dict(platform_sources), []
     for row in rows:
         name = row["module"]
         require(re.fullmatch(r"[a-z0-9_]+", name), "invalid module name")
@@ -73,8 +78,9 @@ def manifest(repo):
         path = repo / row["hia_source"]
         sources[row["hia_source"]] = sha(path)
         require(sources[row["hia_source"]] == row["source_sha256"], f"source hash differs: {name}")
-        require(row["entry_profile"] == lock.get("entry_profiles", {}).get(
-            name, "borrowed-buffers-u32-v1"), f"entry profile differs: {name}")
+        profile = (lock["fd_transfer_profile"] if name in platform_names else
+                   lock.get("entry_profiles", {}).get(name, "borrowed-buffers-u32-v1"))
+        require(row["entry_profile"] == profile, f"entry profile differs: {name}")
         if "raw_abi_gate" in row:
             require(row["raw_abi_gate"] == f"test_{name}_abi.py" and
                     (repo / "hia/tests" / row["raw_abi_gate"]).is_file(),
@@ -92,7 +98,7 @@ def manifest(repo):
             expected.setdefault(site, set()).add(name)
     actual = {}
     for path in sorted((repo / "codex-rs").rglob("build.rs")):
-        linked = re.findall(r'\blink_native\s*\(\s*"([a-z0-9_]+)"\s*\)', path.read_text())
+        linked = native_links(path.read_text(), platform_names)
         if linked:
             require(len(linked) == len(set(linked)), f"duplicate native link: {path}")
             site = path.relative_to(repo).as_posix()
@@ -108,6 +114,7 @@ def manifest(repo):
             "link_owners": [owners[p] for p in sorted(owners)],
             "domain_abi_modules": domain_abi,
             "source_hashes": sources, "module_count": len(modules),
+            "platform_components": platform_names, "platform_count": len(platform_rows),
             "roles_sha256": sha(repo / "hia/joint_module_roles.json")}
 
 
@@ -155,7 +162,7 @@ def positive_report(path, count):
     return {"report": str(path), "sha256": sha(path), count: observed}
 
 
-def junit_result(path, log):
+def junit_result(path, log, selection=None):
     root = ET.parse(path).getroot()
     cases = list(root.iter("testcase"))
     require(cases, "nextest produced no executed test cases")
@@ -167,11 +174,15 @@ def junit_result(path, log):
                 "nextest JUnit test count differs from actual case records")
         require(all(int(suite.get(k, "0")) == 0 for k in ("failures", "errors", "skipped")),
                 "nextest JUnit contains unsuccessful suite counts")
-    # Nextest 0.9.111 omits ignored tests from JUnit. Run ignored tests explicitly
-    # and also reject a nonzero skip count in its ordinary runner summary.
+    # Ordinary owners run every test. A reviewed crash worker is driven only by
+    # its required parents; its compiled identity and actual JUnit selection must match.
     skipped = re.findall(r"(\d+)\s+(?:tests?\s+)?skipped\b", log.read_text(errors="replace"))
-    require(not any(int(n) for n in skipped), "nextest reported skipped tests")
-    return {"tests": len(cases), "junit": str(path), "sha256": sha(path)}
+    result = {"tests": len(cases), "junit": str(path), "sha256": sha(path)}
+    if selection is None:
+        require(not any(int(n) for n in skipped), "nextest reported skipped tests")
+    else:
+        result.update(admit_result(selection, cases, skipped))
+    return result
 
 
 class Run:
@@ -242,8 +253,9 @@ class Run:
 
 def owner_command(package, native, config):
     args = ["just", "test", "-p", package, "--locked", "--config-file", str(config),
-            "--profile", "local", "--run-ignored", "all", "--ignore-default-filter",
-            "--no-tests", "fail", "--retries", "0"]
+            "--profile", "local", "--ignore-default-filter", "--no-tests", "fail", "--retries", "0"]
+    if not has_fixture(package):
+        args.extend(["--run-ignored", "all"])
     if native:
         args.extend(["--features", f"{package}/hia-native"])
     return args
@@ -261,6 +273,9 @@ def owner_tests(run, repo, owners, native, config, environment, dependencies, ru
         env = owner_environment(environment, owner["package"], runtime_support)
         deps = owner_dependencies(dependencies, owner["package"], runtime_support)
         name = f"{mode}-{owner['package']}"
+        selection = prepare_selection(run, repo, owner["package"], native, config, env, deps)
+        if selection is not None:
+            deps += (selection,)
         # Preserve an earlier manual/cached run before requiring a fresh receipt.
         if junit.exists():
             shutil.copyfile(junit, run.output / "reports" / f"{name}-previous.xml")
@@ -268,7 +283,8 @@ def owner_tests(run, repo, owners, native, config, environment, dependencies, ru
         def result(item):
             saved = run.output / "reports" / f"{name}.xml"
             shutil.copyfile(junit, saved)
-            return junit_result(saved, Path(item["stderr"]))
+            return junit_result(saved, Path(item["stderr"]),
+                                selection["result"] if selection is not None else None)
         run.stage(name, owner_command(owner["package"], native, config), cwd=repo / "codex-rs",
                   env=env, check=result, depends=deps)
 
@@ -309,7 +325,8 @@ def validate(repo, output, hepta_root, rustc, targets=None):
         lock, owners = data["lock"], data["owners"]
         oracle = run.stage("dispatch-original", check=lambda _: admit_git_oracles(repo))
         run.summary["raw_abi_modules"].extend(data["domain_abi_modules"])
-        run.summary.update(source_root=str(repo), owner_count=len(owners),
+        run.summary.update(source_root=str(repo), platform_count=data["platform_count"],
+                           platform_components=data["platform_components"], owner_count=len(owners),
                            link_owner_count=len(data["link_owners"]), toolchain=lock)
         run.save()
         hepta = hepta_root or output / "hepta"
@@ -361,6 +378,9 @@ def validate(repo, output, hepta_root, rustc, targets=None):
              "--symbol", "codex_hia_seek_sequence"], "boundary_calls"),
             ("token-abi", "test_token_budget_abi.py", ["--library-dir", native], "native_calls"),
         ]
+        if "fd_transfer" in data["platform_components"]:
+            checks.append(("fd-build-receipt", "test_fd_transfer_build.py",
+                           ["--artifacts", native], "checks"))
         for module in run.summary["raw_abi_modules"][2:]:
             checks.append((f"{module}-abi", f"test_{module}_abi.py",
                            ["--library-dir", native, "--build-profile", "current-locked"],
@@ -368,7 +388,8 @@ def validate(repo, output, hepta_root, rustc, targets=None):
         for name, script, arguments, count in checks:
             report = output / "reports" / f"{name}.json"
             command = [sys.executable, repo / "hia/tests" / script, *arguments, "--report", report]
-            if script in ("test_build_receipt.py", "test_seek_sequence.py") and "RUSTC" in base:
+            if script in ("test_build_receipt.py", "test_seek_sequence.py",
+                          "test_fd_transfer_build.py") and "RUSTC" in base:
                 command.extend(["--rustc", base["RUSTC"]])
             deps = (build, rust, oracle) if script == "test_responses_dispatch_abi.py" else (build, rust)
             run.stage(name, command, cwd=repo, env=native_env, depends=deps,

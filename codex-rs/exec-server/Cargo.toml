@@ -15,6 +15,7 @@ path = "src/bin/codex-fs-helper.rs"
 workspace = true
 
 [features]
+hia-native = ["hia-native-fd"]
 hia-native-fd = ["dep:codex-utils-hia-native", "codex-utils-hia-native/fd-transfer"]
 
 [dependencies]

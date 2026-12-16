@@ -584,6 +584,34 @@ Every package declares exact paths, predecessors, exit criteria, stop conditions
 
 ## 19. Delivery roadmap
 
+### HIA implementation migration
+
+The HIA migration follows the existing forty domain owners and execution
+boundaries. It preserves the product's public behavior while replacing complete
+called implementations. Component count is independent of domain completion.
+
+| Phase | Work | Exit condition |
+| --- | --- | --- |
+| HIA P0-A | Freeze source refs and PRs; select per-domain sources; build an independent recoverable object store | Every frozen ref is independently restorable; every retained or retired source has an exact identity and reason |
+| HIA P0-B | Establish runnable original behavior; remove proven unused inputs; keep active fixtures under explicit ownership | Baseline failures are attributed; current evidence and historical material have separate custody |
+| HIA P0-C | Lock the compiler, module ABI, numerical and I/O substrate | Clean builds and actual consumers pass current source-bound tests on the supported target |
+| HIA P1 | Port types, wire, objective and other pure computations | Production callers invoke HIA and preserve complete observable behavior |
+| HIA P2 | Port stores, operations, ledger, supervisor, agentd and servers | Transactions, upgrade, replay, duplicate delivery, cancellation, backpressure and crash recovery pass |
+| HIA P3 | Port learning, inference and external adapters | Numerical behavior, task quality, performance, device behavior and protocols are independently accepted |
+| HIA P4 | Switch CLI, UI, SDK, build, installation and release defaults; retire old business implementations | A fresh environment runs the intended HIA product, with the applicable platform matrix, rollback and performance requirements met |
+
+Source convergence, compiler/runtime work, domain implementation and product
+compatibility may proceed concurrently. Each durable domain keeps one active
+writer. Shared ABI, feature and registry edits are coordinated through one
+integration owner. Selected contributions are integrated with their actual
+consumers; unrelated branch trees are not mechanically overlaid.
+
+Current measurements belong in immutable external evidence bound to the exact
+source and executable. A behavior pass does not imply a performance pass.
+Default activation waits for the affected end-to-end measurements and release
+conditions; opt-in native implementations must report boundary failures rather
+than silently execute an old business implementation.
+
 ### P0 — V8 document convergence
 
 - Materialize this complete V8 set as one commit on the observed default baseline.

@@ -826,6 +826,80 @@
       "source_revision": "0c0d8dfe8e2a9f4193bcce171cc702208c1d401a",
       "source_git_blob": "d34ca9ecbd5169490d54448f902c8fefb5588903",
       "source_sha256": "294c2773b1ae2eec06bec17c16418327a013f05d7245dcf8fbd4676b034da0ab"
+    },
+    {
+      "module": "wire_digest",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/wire_digest.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "EnvelopeV2::new and EnvelopeV2::decode complete canonical digest with borrowed payload; native opt-in pending the independent performance acceptance",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-wire",
+          "path": "codex-rs/hepta-wire"
+        }
+      ],
+      "raw_abi_gate": "test_wire_digest_abi.py",
+      "source_revision": "10b31aac80508dc178a35cd8fa078f005594bcd9",
+      "source_git_blob": "c0ff007a27af9d6e6b588025bd375704c0c4cf8f",
+      "source_sha256": "b3ded6d025177821b6312a7866156499f21afa14b9b26b374c12356d2be737a1"
+    },
+    {
+      "module": "operations_lease_snapshot",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/operations_lease_snapshot.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing validate_claim_snapshot at the transaction-local lease and final dispatch boundary; SQL, nonce, issuer owner, actual clock and effect ownership remain unchanged",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-operations",
+          "path": "codex-rs/hepta-operations"
+        }
+      ],
+      "raw_abi_gate": "test_operations_lease_snapshot_abi.py",
+      "source_revision": "de2ad41cc56f47b84742bda8cf98a43a471c87de",
+      "source_git_blob": "cb118605cc14859ea8fae0ce23d9d5994b593acc",
+      "source_sha256": "f264ae31a4a4642aa506058569dac7b261dcb7593e991fd970c5ca15d52c61d3"
+    }
+  ],
+  "platform_components": [
+    {
+      "module": "fd_transfer",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "inherited-fd-transfer-v1",
+      "hia_source": "hia/fd_transfer.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "exec-server no-follow Unix write_file final descriptor write after existing open, regular-file check and truncation; HIA owns transfer progress and syscall outcomes",
+      "consumer_packages": [
+        {
+          "package": "codex-exec-server",
+          "path": "codex-rs/exec-server",
+          "link_feature": "fd-transfer"
+        }
+      ],
+      "raw_abi_gate": "test_fd_transfer_abi.py",
+      "source_revision": "c7f3879531bce927a2c72393bf9cc7ab5ce849c7",
+      "source_git_blob": "df60a541abe91b91fd81894eb43657db9954df87",
+      "source_sha256": "5c02f93d3dbf91fc4a892df43181d7f899774e17089e9b62d6ded7590b29b1d6",
+      "additional_sources": {
+        "hia/fd_transfer_syscalls.S": "cb290cdedbdb11e68dd27c356dff6e7a8a0192133b50494fecc8516c84e607c8",
+        "hia/fd_transfer.contract.json": "52c0d1f33fee4c6dc0161b4685dbcb7b3221f120ffb960081ced55880b8f0e9f",
+        "hia/fd_transfer.provenance.json": "e9e80ba5366edbe416f3a2f2ced57f4f525e6892020f027b1cd7b7c76a29141c"
+      }
     }
   ]
 }
