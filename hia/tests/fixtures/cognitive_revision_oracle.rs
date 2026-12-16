@@ -17,8 +17,8 @@ use cognitive_model::MemoryLifecycleState;
 use cognitive_model::MemoryRevisionDraft;
 use cognitive_model::MemoryVerification;
 use original_logic::CognitiveStoreError;
-use serde_json::Value;
 use serde_json::json;
+use serde_json::Value;
 
 fn scope(value: &Value, current: bool) -> CognitiveScope {
     match value["kind"].as_str().expect("scope kind") {
@@ -49,7 +49,11 @@ fn draft(value: &Value) -> MemoryRevisionDraft {
         other => panic!("unknown typed lifecycle {other}"),
     };
     MemoryRevisionDraft {
-        scope: if transition { scope(&value["draft_scope"], false) } else { CognitiveScope::AgentPrivate },
+        scope: if transition {
+            scope(&value["draft_scope"], false)
+        } else {
+            CognitiveScope::AgentPrivate
+        },
         content: value["content"].as_str().unwrap_or("x").to_string(),
         verification: MemoryVerification::Verified,
         lifecycle,
@@ -78,10 +82,17 @@ fn evaluate(value: &Value) -> Value {
             Err(value) => error(value),
         },
         1 => match original_logic::transition(
-            value["current_revision"].as_i64().expect("current signed revision"),
-            value["expected_revision"].as_u64().expect("expected unsigned revision"),
+            value["current_revision"]
+                .as_i64()
+                .expect("current signed revision"),
+            value["expected_revision"]
+                .as_u64()
+                .expect("expected unsigned revision"),
             scope(&value["current_scope"], true),
-            value["current_lifecycle"].as_str().expect("current lifecycle").to_string(),
+            value["current_lifecycle"]
+                .as_str()
+                .expect("current lifecycle")
+                .to_string(),
             &draft,
         ) {
             Ok(next_revision) => json!({"status": "accepted", "next_revision": next_revision}),
