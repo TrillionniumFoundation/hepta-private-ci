@@ -79,6 +79,9 @@ use agent_output::AgentOutput;
 mod capture;
 #[path = "native_run_control.rs"]
 mod control;
+#[path = "native_control_backend.rs"]
+mod control_backend;
+use control_backend::NativeRunControl;
 #[path = "native_observation_validation.rs"]
 mod validation;
 pub use capture::NativeObservedTurnV1;
@@ -491,7 +494,7 @@ impl AppServerModelDriver {
     /// must never be automatically replayed as a fresh request.
     async fn run_once(
         &self,
-        control: &mut DurableInferenceControl,
+        control: &mut NativeRunControl<'_>,
         request: NativeRunRequest<'_>,
         cancellation: &CancellationToken,
         pending_capture: &mut Option<PendingNativeTurn>,
@@ -651,7 +654,7 @@ impl AppServerModelDriver {
         let execution_timeout_ms = u64::try_from(self.config.timeout.as_millis())
             .map_err(|_| "native execution timeout does not fit u64 milliseconds")?;
         let source_admission_digest: Digest32 = control
-            .native_record(request_id)
+            .native_record(request_id).await?
             .ok_or("missing durable native admission")?
             .request
             .payload_digest
@@ -665,9 +668,11 @@ impl AppServerModelDriver {
             method_id: StableId::new(TURN_START_METHOD_ID)?,
             payload_digest,
             lease_payload_digest: payload_digest,
-            deadline_ms: adapted_at_ms
-                .checked_add(execution_timeout_ms)
-                .ok_or("native execution deadline overflow")?,
+            deadline_ms: control.execution_deadline_ms(
+                adapted_at_ms
+                    .checked_add(execution_timeout_ms)
+                    .ok_or("native execution deadline overflow")?,
+            ),
             app_server_binding: Some(AppServerRequestBinding {
                 source_admission_digest,
                 agent_generation: Generation::new(self.config.generation)?,
@@ -721,8 +726,8 @@ impl AppServerModelDriver {
             codex_authority_witness_sha256: Some(authority_witness),
         };
         let (_, pre_effect_abort) =
-            control.dispatch_native_with_pre_effect_abort(request_id, expected_dispatch.clone())?;
-        verify_persisted_dispatch_binding(control, request_id, &expected_dispatch)?;
+            control.dispatch_native_with_pre_effect_abort(request_id, expected_dispatch.clone()).await?;
+        control.verify_dispatch(request_id, &expected_dispatch).await?;
 
         if let Some(binding) = intelligence {
             let dispatched = match owner
@@ -737,7 +742,7 @@ impl AppServerModelDriver {
                     .chars()
                     .take(1024)
                     .collect();
-                    control.abort_native_before_effect(pre_effect_abort, reason.clone())?;
+                    control.abort_native_before_effect(pre_effect_abort, reason.clone()).await?;
                     let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
                     return Err(reason.into());
                 }
@@ -755,7 +760,7 @@ impl AppServerModelDriver {
             {
                 let reason =
                     "Agentd did not newly commit this exact intelligence dispatch".to_string();
-                control.abort_native_before_effect(pre_effect_abort, reason.clone())?;
+                control.abort_native_before_effect(pre_effect_abort, reason.clone()).await?;
                 let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
                 return Err(reason.into());
             }
@@ -766,7 +771,7 @@ impl AppServerModelDriver {
             Ok(health) => health,
             Err(error) => {
                 let reason = format!("owner health failed before final-use entry: {error}");
-                control.abort_native_before_effect(pre_effect_abort, reason.clone())?;
+                control.abort_native_before_effect(pre_effect_abort, reason.clone()).await?;
                 let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
                 return Err(reason.into());
             }
@@ -775,7 +780,7 @@ impl AppServerModelDriver {
             Ok(ingress) => ingress,
             Err(error) => {
                 let reason = format!("owner ingress failed before final-use entry: {error}");
-                control.abort_native_before_effect(pre_effect_abort, reason.clone())?;
+                control.abort_native_before_effect(pre_effect_abort, reason.clone()).await?;
                 let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
                 return Err(reason.into());
             }
@@ -789,7 +794,7 @@ impl AppServerModelDriver {
             adapter_intent.deadline_ms,
         ) {
             let reason: String = error.to_string().chars().take(1024).collect();
-            control.abort_native_before_effect(pre_effect_abort, reason.clone())?;
+            control.abort_native_before_effect(pre_effect_abort, reason.clone()).await?;
             let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
             return Err(reason.into());
         }
@@ -806,7 +811,7 @@ impl AppServerModelDriver {
                             .chars()
                             .take(1024)
                             .collect();
-                    let stopped = control.abort_native_before_effect(pre_effect_abort, reason);
+                    let stopped = control.abort_native_before_effect(pre_effect_abort, reason).await;
                     let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
                     stopped?;
                     return Err(error.into());
@@ -819,7 +824,7 @@ impl AppServerModelDriver {
                 let stopped = control.abort_native_before_effect(
                     pre_effect_abort,
                     "cognitive final-use revalidation returned a mismatched receipt".to_string(),
-                );
+                ).await;
                 let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
                 stopped?;
                 return Err(
@@ -831,7 +836,7 @@ impl AppServerModelDriver {
             let stopped = control.abort_native_before_effect(
                 pre_effect_abort,
                 "cancelled before model dispatch".to_string(),
-            );
+            ).await;
             let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
             stopped?;
             return Err("cancelled before model dispatch".into());
@@ -841,23 +846,34 @@ impl AppServerModelDriver {
             Ok(budget) => budget.min(RPC_TIMEOUT),
             Err(error) => {
                 let stopped =
-                    control.abort_native_before_effect(pre_effect_abort, error.to_string());
+                    control.abort_native_before_effect(pre_effect_abort, error.to_string()).await;
                 let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
                 stopped?;
                 return Err(error);
             }
         };
+        // The signed resource lease remains live at the actual final-use entry.
+        // No new await occurs between this check and the authority token entry.
+        if let Err(error) = control.assert_execution_live() {
+            let stopped = control.abort_native_before_effect(
+                pre_effect_abort,
+                error.to_string().chars().take(1024).collect(),
+            ).await;
+            let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
+            stopped?;
+            return Err(error);
+        }
         let entered_use = match verified_use.enter(&authority_binding) {
             Ok(entered) if entered.matches(&authority_binding) => entered,
             Ok(_) => {
                 let reason = "kernel.authority final-use binding mismatch at entry".to_string();
-                control.abort_native_before_effect(pre_effect_abort, reason.clone())?;
+                control.abort_native_before_effect(pre_effect_abort, reason.clone()).await?;
                 let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
                 return Err(reason.into());
             }
             Err(error) => {
                 let reason = format!("kernel.authority final-use entry denied: {error}");
-                control.abort_native_before_effect(pre_effect_abort, reason.clone())?;
+                control.abort_native_before_effect(pre_effect_abort, reason.clone()).await?;
                 let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
                 return Err(reason.into());
             }
@@ -895,7 +911,7 @@ impl AppServerModelDriver {
                                 response_digest: response_digest.to_string(),
                                 retry_safe_before_admission,
                             },
-                        )?;
+                        ).await?;
                         let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
                         return Err(format!("turn/start rejected by App Server: {reason}").into());
                     }
@@ -961,7 +977,7 @@ impl AppServerModelDriver {
             stop_reason: None,
             codex_terminal_correlation_digest: None,
         };
-        if let Err(error) = control.native_started(request_id, output.turn_id.clone()) {
+        if let Err(error) = control.native_started(request_id, output.turn_id.clone()).await {
             if let (Some(binding), Some(revision)) = (intelligence, intelligence_revision) {
                 let _ = owner
                     .run_cancel(
@@ -973,7 +989,7 @@ impl AppServerModelDriver {
             }
             interrupt(&mut client, &output).await;
             let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
-            return Err(error.into());
+            return Err(error);
         }
         let wall_now_ms = unix_time_ms()?;
         let now = Instant::now();
@@ -1015,12 +1031,12 @@ impl AppServerModelDriver {
             let loss_recorded =
                 if matches!(output.owner_authority, NativeOwnerAuthority::Lost { .. }) {
                     control
-                        .settle_native(request_id, output.clone())
+                        .settle_owner_loss(request_id, output.clone()).await
                         .map(|_| ())
                 } else {
                     Ok(())
                 };
-            let cancel_recorded = control.cancel_native(request_id);
+            let cancel_recorded = control.cancel_native(request_id).await;
             interrupt(&mut client, &output).await;
             let grace = CancellationToken::new();
             let _ = self
