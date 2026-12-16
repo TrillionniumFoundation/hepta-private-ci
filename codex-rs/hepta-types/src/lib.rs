@@ -17,6 +17,8 @@ mod cell_split_proposal;
 mod digest;
 mod execution_contract;
 mod fixed;
+#[cfg(feature = "hia-native")]
+mod hia_native_fixed;
 mod identity;
 mod numeric_conversion;
 mod numeric_profile;
