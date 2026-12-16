@@ -162,7 +162,10 @@ struct ProcessedInbox {
 
 impl From<MatrixDispatchOutcome> for ProcessedInbox {
     fn from(outcome: MatrixDispatchOutcome) -> Self {
-        Self { outcome, catch_up: None }
+        Self {
+            outcome,
+            catch_up: None,
+        }
     }
 }
 
@@ -216,9 +219,9 @@ where
                 .process_inbox_locked(&inbox, MatrixRecoveryPurpose::Scheduled, now_ms)
                 .await;
         }
-        let attempt = self.begin_recovery_attempt_locked(
-            event_id, MatrixRecoveryPurpose::Scheduled, now_ms,
-        ).await?;
+        let attempt = self
+            .begin_recovery_attempt_locked(event_id, MatrixRecoveryPurpose::Scheduled, now_ms)
+            .await?;
         drop(operation);
         let attempt = attempt.ok_or(MatrixRuntimeError::RecoveryDeferred)?;
         self.recover_after_admission(attempt, now_ms).await
@@ -299,7 +302,8 @@ where
         now_ms: u64,
     ) -> Result<MatrixDispatchOutcome, MatrixRuntimeError> {
         self.process_inbox_with_context_locked(inbox, purpose, now_ms)
-            .await.map(|processed| processed.outcome)
+            .await
+            .map(|processed| processed.outcome)
     }
 
     async fn process_inbox_with_context_locked(
@@ -323,7 +327,8 @@ where
                 )),
                 None => Ok(MatrixDispatchOutcome::IgnoredUnsupported {
                     event_id: inbox.event_id.clone(),
-                }.into()),
+                }
+                .into()),
             };
         }
 
@@ -337,7 +342,8 @@ where
                     .store_operation("mark unsupported inbox event processed")?;
                 return Ok(MatrixDispatchOutcome::IgnoredUnsupported {
                     event_id: inbox.event_id.clone(),
-                }.into());
+                }
+                .into());
             }
         };
 
@@ -453,7 +459,9 @@ where
                     return Ok(MatrixDispatchOutcome::Completed { dispatch: admitted }.into());
                 }
                 Ok(ProcessedInbox {
-                    outcome: MatrixDispatchOutcome::Admitted { dispatch: admitted.clone() },
+                    outcome: MatrixDispatchOutcome::Admitted {
+                        dispatch: admitted.clone(),
+                    },
                     catch_up: Some(RecoveredTurnContext {
                         inbox: inbox.clone(),
                         dispatch: admitted,
@@ -471,7 +479,8 @@ where
         projectable: &ProjectableEvent,
         now_ms: u64,
     ) -> Result<OutboxDisposition, MatrixRuntimeError> {
-        self.enqueue_projection_inner(dispatch, projectable, now_ms, /*recovery*/ None).await
+        self.enqueue_projection_inner(dispatch, projectable, now_ms, /*recovery*/ None)
+            .await
     }
 
     async fn enqueue_projection_inner(
@@ -521,22 +530,25 @@ where
         };
         let txn_id = transaction_id(&logical_outbox_id, revision)?;
         let draft = OutboxDraft {
-                logical_outbox_id,
-                revision,
-                txn_id,
-                room_id: dispatch.room_id.clone(),
-                kind,
-                payload: payload.to_vec(),
-                binding_revision: dispatch.binding_revision,
-                generation: dispatch.generation,
-                created_at_ms: now_ms,
-            };
+            logical_outbox_id,
+            revision,
+            txn_id,
+            room_id: dispatch.room_id.clone(),
+            kind,
+            payload: payload.to_vec(),
+            binding_revision: dispatch.binding_revision,
+            generation: dispatch.generation,
+            created_at_ms: now_ms,
+        };
         match recovery {
-            Some((inbox, attempt)) => self.store.enqueue_recovered_outbox(
-                inbox, dispatch, attempt, &draft,
-            ).await,
+            Some((inbox, attempt)) => {
+                self.store
+                    .enqueue_recovered_outbox(inbox, dispatch, attempt, &draft)
+                    .await
+            }
             None => self.store.enqueue_outbox(&draft).await,
-        }.store_operation("enqueue projected Matrix outbox message")
+        }
+        .store_operation("enqueue projected Matrix outbox message")
     }
 }
 

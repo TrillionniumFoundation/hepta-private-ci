@@ -955,10 +955,15 @@ impl RemoteMatrixAppServerEvents {
 impl MatrixAppServerTransport for RemoteMatrixAppServerTransport {
     fn read_thread(&self, thread_id: String) -> BridgeFuture<'_, BridgeHistoryThread> {
         Box::pin(async move {
-            let response: ThreadReadResponse = self.request(ClientRequest::ThreadRead {
-                request_id: self.request_id(),
-                params: ThreadReadParams { thread_id, include_turns: false },
-            }).await?;
+            let response: ThreadReadResponse = self
+                .request(ClientRequest::ThreadRead {
+                    request_id: self.request_id(),
+                    params: ThreadReadParams {
+                        thread_id,
+                        include_turns: false,
+                    },
+                })
+                .await?;
             Ok(BridgeHistoryThread {
                 history_mode: response.thread.history_mode,
                 thread: bridge_thread(response.thread),
@@ -966,21 +971,29 @@ impl MatrixAppServerTransport for RemoteMatrixAppServerTransport {
         })
     }
 
-    fn list_turns(&self, request: ThreadTurnsListParams) -> BridgeFuture<'_, ThreadTurnsListResponse> {
+    fn list_turns(
+        &self,
+        request: ThreadTurnsListParams,
+    ) -> BridgeFuture<'_, ThreadTurnsListResponse> {
         Box::pin(async move {
             self.request(ClientRequest::ThreadTurnsList {
                 request_id: self.request_id(),
                 params: request,
-            }).await
+            })
+            .await
         })
     }
 
-    fn list_items(&self, request: ThreadItemsListParams) -> BridgeFuture<'_, ThreadItemsListResponse> {
+    fn list_items(
+        &self,
+        request: ThreadItemsListParams,
+    ) -> BridgeFuture<'_, ThreadItemsListResponse> {
         Box::pin(async move {
             self.request(ClientRequest::ThreadItemsList {
                 request_id: self.request_id(),
                 params: request,
-            }).await
+            })
+            .await
         })
     }
 

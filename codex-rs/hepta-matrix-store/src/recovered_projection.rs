@@ -26,7 +26,15 @@ impl MatrixDurableStore {
         {
             return Err(MatrixDurableError::Conflict);
         }
-        self.enqueue_outbox_inner(draft, Some(RecoveredProjection { inbox, dispatch, attempt })).await
+        self.enqueue_outbox_inner(
+            draft,
+            Some(RecoveredProjection {
+                inbox,
+                dispatch,
+                attempt,
+            }),
+        )
+        .await
     }
 
     /// Settle only this admitted input and its exact active control turn. A
@@ -43,16 +51,27 @@ impl MatrixDurableStore {
             event_id: dispatch.event_id.clone(),
             client_user_message_id: dispatch.client_user_message_id.clone(),
             project_id: dispatch.project_id.clone(),
-            thread_id: dispatch.thread_id.clone().ok_or(MatrixDurableError::Conflict)?,
+            thread_id: dispatch
+                .thread_id
+                .clone()
+                .ok_or(MatrixDurableError::Conflict)?,
             queued_submission_id: dispatch.queued_submission_id.clone(),
-            turn_id: dispatch.turn_id.clone().ok_or(MatrixDurableError::Conflict)?,
+            turn_id: dispatch
+                .turn_id
+                .clone()
+                .ok_or(MatrixDurableError::Conflict)?,
             admitted_at_ms: dispatch.updated_at_ms,
         };
         self.complete_inbox_dispatch_inner(
             &draft,
             completed_at_ms,
-            Some(RecoveredProjection { inbox, dispatch, attempt }),
-        ).await
+            Some(RecoveredProjection {
+                inbox,
+                dispatch,
+                attempt,
+            }),
+        )
+        .await
     }
 }
 
@@ -75,22 +94,44 @@ pub(super) async fn require_current(
     let running: bool = sqlx::query_scalar(
         "SELECT EXISTS(SELECT 1 FROM matrix_inbox_recovery
          WHERE event_id = ? AND attempts = ? AND outcome = 'running')",
-    ).bind(expected.event_id.as_str()).bind(to_i64(recovery.attempt)?)
-        .fetch_one(&mut **transaction).await.map_err(unavailable)?;
+    )
+    .bind(expected.event_id.as_str())
+    .bind(to_i64(recovery.attempt)?)
+    .fetch_one(&mut **transaction)
+    .await
+    .map_err(unavailable)?;
     if !running
-        || inbox_by_event_tx(transaction, &expected.event_id).await?.as_ref() != Some(recovery.inbox)
-        || inbox_dispatch_by_event_tx(transaction, &expected.event_id).await?.as_ref() != Some(expected)
+        || inbox_by_event_tx(transaction, &expected.event_id)
+            .await?
+            .as_ref()
+            != Some(recovery.inbox)
+        || inbox_dispatch_by_event_tx(transaction, &expected.event_id)
+            .await?
+            .as_ref()
+            != Some(expected)
     {
         return Err(MatrixDurableError::Conflict);
     }
     require_current_binding(
-        transaction, owner, &expected.room_id, expected.binding_revision, expected.generation,
-    ).await?;
+        transaction,
+        owner,
+        &expected.room_id,
+        expected.binding_revision,
+        expected.generation,
+    )
+    .await?;
     let thread = room_thread_tx(
-        transaction, &expected.room_id, expected.binding_revision, expected.generation,
-    ).await?.ok_or(MatrixDurableError::Conflict)?;
-    if expected.thread_id.is_none() || expected.turn_id.is_none()
-        || thread.project_id != expected.project_id || thread.thread_id != expected.thread_id
+        transaction,
+        &expected.room_id,
+        expected.binding_revision,
+        expected.generation,
+    )
+    .await?
+    .ok_or(MatrixDurableError::Conflict)?;
+    if expected.thread_id.is_none()
+        || expected.turn_id.is_none()
+        || thread.project_id != expected.project_id
+        || thread.thread_id != expected.thread_id
     {
         return Err(MatrixDurableError::Conflict);
     }

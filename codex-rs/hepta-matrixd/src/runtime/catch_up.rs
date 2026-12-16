@@ -17,13 +17,25 @@ impl<B: MatrixRuntimeBridge> MatrixRuntime<B> {
         let Some(context) = processed.catch_up else {
             return Ok(processed.outcome);
         };
-        let turn_id = context.dispatch.turn_id.as_deref()
+        let turn_id = context
+            .dispatch
+            .turn_id
+            .as_deref()
             .ok_or(MatrixRuntimeError::IdentityConflict)?;
         // Admission has already been released. Awaiting this call also ends
         // the bridge's read permit before acquiring Projection below.
-        let persisted = self.bridge.read_persisted_turn(&context.binding, turn_id).await;
-        let _projection = self.telemetry.acquire(&self.projection, GateKind::Projection).await?;
-        let current = self.store.inbox_dispatch(&context.inbox.event_id).await?
+        let persisted = self
+            .bridge
+            .read_persisted_turn(&context.binding, turn_id)
+            .await;
+        let _projection = self
+            .telemetry
+            .acquire(&self.projection, GateKind::Projection)
+            .await?;
+        let current = self
+            .store
+            .inbox_dispatch(&context.inbox.event_id)
+            .await?
             .ok_or(MatrixRuntimeError::IdentityConflict)?;
         if !same_dispatch_identity(&context.dispatch, &current) {
             return Err(MatrixRuntimeError::IdentityConflict);
@@ -38,11 +50,20 @@ impl<B: MatrixRuntimeBridge> MatrixRuntime<B> {
         {
             return Err(MatrixRuntimeError::IdentityConflict);
         }
-        let room = self.store.room_binding(&context.inbox.room_id).await?
+        let room = self
+            .store
+            .room_binding(&context.inbox.room_id)
+            .await?
             .ok_or(MatrixRuntimeError::IdentityConflict)?;
-        let thread = self.store.room_thread(
-            &context.inbox.room_id, context.inbox.binding_revision, context.inbox.generation,
-        ).await?.ok_or(MatrixRuntimeError::IdentityConflict)?;
+        let thread = self
+            .store
+            .room_thread(
+                &context.inbox.room_id,
+                context.inbox.binding_revision,
+                context.inbox.generation,
+            )
+            .await?
+            .ok_or(MatrixRuntimeError::IdentityConflict)?;
         if room.owner_agent_id != *self.store.owner_agent_id()
             || room.revision != context.inbox.binding_revision
             || room.generation != context.inbox.generation
@@ -67,7 +88,8 @@ impl<B: MatrixRuntimeBridge> MatrixRuntime<B> {
             TurnStatus::Failed => "failed",
             TurnStatus::InProgress => return Ok(processed.outcome),
         };
-        let core_completed_at_ms = u64::try_from(completed_at).ok()
+        let core_completed_at_ms = u64::try_from(completed_at)
+            .ok()
             .and_then(|at| at.checked_mul(1_000))
             .filter(|at| *at <= i64::MAX as u64)
             .ok_or(MatrixRuntimeError::IdentityConflict)?;
@@ -78,7 +100,9 @@ impl<B: MatrixRuntimeBridge> MatrixRuntime<B> {
             if item.id().is_empty() || !ids.insert(item.id()) {
                 return Err(MatrixRuntimeError::IdentityConflict);
             }
-            if let ThreadItem::UserMessage { client_id, content, .. } = item
+            if let ThreadItem::UserMessage {
+                client_id, content, ..
+            } = item
                 && client_id.as_deref() == Some(context.dispatch.client_user_message_id.as_str())
             {
                 original_inputs += 1;
@@ -97,22 +121,36 @@ impl<B: MatrixRuntimeBridge> MatrixRuntime<B> {
             if let ThreadItem::AgentMessage { id, text, .. } = item
                 && !text.is_empty()
             {
-                self.enqueue_projection_inner(&current, &ProjectableEvent::Final {
-                    thread_id: context.binding.thread_id.clone(),
-                    turn_id: turn_id.to_string(),
-                    item_id: id,
-                    text,
-                }, at_ms, Some((&context.inbox, attempt))).await?;
+                self.enqueue_projection_inner(
+                    &current,
+                    &ProjectableEvent::Final {
+                        thread_id: context.binding.thread_id.clone(),
+                        turn_id: turn_id.to_string(),
+                        item_id: id,
+                        text,
+                    },
+                    at_ms,
+                    Some((&context.inbox, attempt)),
+                )
+                .await?;
             }
         }
-        self.enqueue_projection_inner(&current, &ProjectableEvent::Terminal {
-            thread_id: context.binding.thread_id,
-            turn_id: turn_id.to_string(),
-            status,
-        }, at_ms, Some((&context.inbox, attempt))).await?;
-        let dispatch = self.store.complete_recovered_inbox_dispatch(
-            &context.inbox, &current, attempt, at_ms,
-        ).await.store_operation("complete recovered persisted turn")?;
+        self.enqueue_projection_inner(
+            &current,
+            &ProjectableEvent::Terminal {
+                thread_id: context.binding.thread_id,
+                turn_id: turn_id.to_string(),
+                status,
+            },
+            at_ms,
+            Some((&context.inbox, attempt)),
+        )
+        .await?;
+        let dispatch = self
+            .store
+            .complete_recovered_inbox_dispatch(&context.inbox, &current, attempt, at_ms)
+            .await
+            .store_operation("complete recovered persisted turn")?;
         Ok(MatrixDispatchOutcome::Completed { dispatch })
     }
 }

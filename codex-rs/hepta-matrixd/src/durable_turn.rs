@@ -53,8 +53,15 @@ impl<T: MatrixAppServerTransport> MatrixAppServerBridge<T> {
         &self,
         binding: &RoomThreadBinding,
     ) -> Result<bool, MatrixBridgeError> {
-        let history = self.transport.read_thread(binding.thread_id.clone()).await?;
-        validate_thread(&history.thread, &binding.project_id, &self.config.workspace_root)?;
+        let history = self
+            .transport
+            .read_thread(binding.thread_id.clone())
+            .await?;
+        validate_thread(
+            &history.thread,
+            &binding.project_id,
+            &self.config.workspace_root,
+        )?;
         if history.thread.id != binding.thread_id {
             return Err(MatrixBridgeError::Protocol(
                 "persisted history returned a different thread".to_string(),
@@ -74,22 +81,29 @@ impl<T: MatrixAppServerTransport> MatrixAppServerBridge<T> {
         let mut cursors = HashSet::new();
         let mut turns = HashSet::new();
         for _ in 0..MAX_RECONCILIATION_PAGES {
-            let page = self.transport.list_turns(ThreadTurnsListParams {
-                thread_id: binding.thread_id.clone(),
-                cursor: cursor.clone(),
-                limit: Some(self.config.page_size),
-                sort_direction: Some(SortDirection::Desc),
-                items_view: Some(TurnItemsView::NotLoaded),
-            }).await?;
+            let page = self
+                .transport
+                .list_turns(ThreadTurnsListParams {
+                    thread_id: binding.thread_id.clone(),
+                    cursor: cursor.clone(),
+                    limit: Some(self.config.page_size),
+                    sort_direction: Some(SortDirection::Desc),
+                    items_view: Some(TurnItemsView::NotLoaded),
+                })
+                .await?;
             if page.data.len() > self.config.page_size as usize {
                 return Err(incomplete("turn history exceeded the requested page size"));
             }
             let mut found = None;
             for turn in page.data {
-                if turn.id.is_empty() || !turns.insert(turn.id.clone())
-                    || turn.items_view != TurnItemsView::NotLoaded || !turn.items.is_empty()
+                if turn.id.is_empty()
+                    || !turns.insert(turn.id.clone())
+                    || turn.items_view != TurnItemsView::NotLoaded
+                    || !turn.items.is_empty()
                 {
-                    return Err(incomplete("turn history has duplicate identities or a non-empty shell"));
+                    return Err(incomplete(
+                        "turn history has duplicate identities or a non-empty shell",
+                    ));
                 }
                 if turn.id == turn_id {
                     found = Some(turn);
@@ -106,7 +120,9 @@ impl<T: MatrixAppServerTransport> MatrixAppServerBridge<T> {
             };
             cursor = Some(next);
         }
-        Err(incomplete("turn history exceeded the reconciliation page bound"))
+        Err(incomplete(
+            "turn history exceeded the reconciliation page bound",
+        ))
     }
 
     async fn read_persisted_items(
@@ -119,13 +135,16 @@ impl<T: MatrixAppServerTransport> MatrixAppServerBridge<T> {
         let mut ids = HashSet::new();
         let mut items = Vec::new();
         for _ in 0..MAX_RECONCILIATION_PAGES {
-            let page = self.transport.list_items(ThreadItemsListParams {
-                thread_id: binding.thread_id.clone(),
-                turn_id: Some(turn_id.to_string()),
-                cursor: cursor.clone(),
-                limit: Some(self.config.page_size),
-                sort_direction: Some(SortDirection::Asc),
-            }).await?;
+            let page = self
+                .transport
+                .list_items(ThreadItemsListParams {
+                    thread_id: binding.thread_id.clone(),
+                    turn_id: Some(turn_id.to_string()),
+                    cursor: cursor.clone(),
+                    limit: Some(self.config.page_size),
+                    sort_direction: Some(SortDirection::Asc),
+                })
+                .await?;
             if page.data.len() > self.config.page_size as usize {
                 return Err(incomplete("item history exceeded the requested page size"));
             }
@@ -147,13 +166,17 @@ impl<T: MatrixAppServerTransport> MatrixAppServerBridge<T> {
             advance_cursor(&mut cursors, &next)?;
             cursor = Some(next);
         }
-        Err(incomplete("item history exceeded the reconciliation page bound"))
+        Err(incomplete(
+            "item history exceeded the reconciliation page bound",
+        ))
     }
 }
 
 fn advance_cursor(cursors: &mut HashSet<String>, next: &str) -> Result<(), MatrixBridgeError> {
     if next.is_empty() || !cursors.insert(next.to_string()) {
-        return Err(incomplete("persisted history repeated an opaque pagination cursor"));
+        return Err(incomplete(
+            "persisted history repeated an opaque pagination cursor",
+        ));
     }
     Ok(())
 }
