@@ -158,7 +158,7 @@ class NativeQualificationEvidenceTests(unittest.TestCase):
             validate_junit(report, expected, required_cases=TLS_REQUIRED_TESTS)
 
     def test_target_must_match_native_os_and_fixed_compiler(self):
-        compiler = "release: 1.96.0\nhost: x86_64-pc-windows-msvc\n"
+        compiler = "release: 1.99.0\nhost: x86_64-pc-windows-msvc\n"
         validate_native_target(
             "x86_64-pc-windows-msvc", {"architecture": "X64"}, compiler
         )
@@ -169,7 +169,7 @@ class NativeQualificationEvidenceTests(unittest.TestCase):
             ("aarch64-pc-windows-msvc", "X64", compiler),
             ("x86_64-pc-windows-msvc", "Arm64", compiler),
             ("x86_64-unknown-linux-gnu", "X64", compiler),
-            ("x86_64-pc-windows-msvc", "X64", compiler.replace("1.96.0", "1.95.0")),
+            ("x86_64-pc-windows-msvc", "X64", compiler.replace("1.99.0", "1.95.0")),
             (
                 "x86_64-pc-windows-msvc",
                 "X64",
