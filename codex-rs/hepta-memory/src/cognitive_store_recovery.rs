@@ -114,7 +114,9 @@ impl CognitiveStore {
             .await
             .map_err(unavailable)?;
         let anchor = capture(&mut transaction, &self.owner_agent_id).await?;
-        transaction.commit().await.map_err(unavailable)?;
+        // This captures a read-only snapshot. Releasing it must not request
+        // write permission from a checkpoint owner that may already be fenced.
+        transaction.rollback().await.map_err(unavailable)?;
         Ok(anchor)
     }
 

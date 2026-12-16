@@ -6,7 +6,7 @@ async fn retained_operation_reads_exact_original_bytes_without_a_new_event_or_di
 -> TestResult {
     let temp = tempfile::tempdir()?;
     let fleet_path = temp.path().join("fleet");
-    std::fs::create_dir(&fleet_path)?;
+    crate::cognitive_test_support::create_private_fleet_root(&fleet_path)?;
     let fleet = HeptaFleetRoot::parse(fleet_path.canonicalize()?)?;
     let owner = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2d38")?;
     let store = CognitiveStore::open(&fleet.layout().agent(&owner)).await?;

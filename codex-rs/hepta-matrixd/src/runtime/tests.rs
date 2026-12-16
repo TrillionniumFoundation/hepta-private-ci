@@ -56,6 +56,9 @@ struct FakeBridgeState {
     inputs: Vec<Vec<UserInput>>,
     admissions: usize,
     unbound_resolutions: usize,
+    persisted_turns: Option<Vec<Turn>>,
+    history_requests: Vec<(String, Option<String>)>,
+    force_next_cursor: Option<String>,
 }
 
 impl FakeRuntimeBridge {
@@ -109,7 +112,60 @@ impl FakeRuntimeBridge {
     }
 }
 
+impl FakeRuntimeBridge {
+    fn set_persisted_turns(&self, turns: Vec<Turn>) {
+        self.state
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .persisted_turns = Some(turns);
+    }
+}
+
 impl MatrixRuntimeBridge for FakeRuntimeBridge {
+    fn list_persisted_turns<'a>(
+        &'a self,
+        thread_id: &'a str,
+        cursor: Option<&'a str>,
+    ) -> MatrixRuntimeFuture<'a, BridgePage<Turn>> {
+        Box::pin(async move {
+            let mut state = self
+                .state
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
+            state
+                .history_requests
+                .push((thread_id.to_string(), cursor.map(str::to_owned)));
+            let default_turns;
+            let turns = if let Some(turns) = &state.persisted_turns {
+                turns
+            } else {
+                default_turns = state
+                    .turns
+                    .values()
+                    .map(|id| persisted_turn(id, TurnStatus::InProgress, Vec::new()))
+                    .collect::<Vec<_>>();
+                &default_turns
+            };
+            let offset: usize = cursor.unwrap_or("0").parse().map_err(|_| {
+                MatrixBridgeError::Protocol("invalid fake offset cursor".to_string())
+            })?;
+            let data = turns
+                .iter()
+                .skip(offset)
+                .take(crate::PERSISTED_TURN_PAGE_SIZE as usize)
+                .cloned()
+                .collect::<Vec<_>>();
+            let next_offset = offset + data.len();
+            Ok(BridgePage {
+                data,
+                next_cursor: state
+                    .force_next_cursor
+                    .clone()
+                    .or_else(|| (next_offset < turns.len()).then(|| next_offset.to_string())),
+            })
+        })
+    }
+
     fn ensure_room_thread<'a>(
         &'a self,
         room_id: &'a MatrixRoomId,
@@ -663,6 +719,43 @@ async fn queued_recovery_never_recreates_a_missing_core_record() -> anyhow::Resu
     runtime.store().close().await;
     Ok(())
 }
+
+fn persisted_turn(id: &str, status: TurnStatus, items: Vec<ThreadItem>) -> Turn {
+    let completed_at = (status != TurnStatus::InProgress).then_some(2);
+    Turn {
+        id: id.to_string(),
+        items,
+        items_view: TurnItemsView::Full,
+        status,
+        error: None,
+        started_at: Some(1),
+        completed_at,
+        duration_ms: Some(1_000),
+    }
+}
+
+fn terminal_items(client_id: &str) -> Vec<ThreadItem> {
+    vec![
+        ThreadItem::UserMessage {
+            id: "user-1".to_string(),
+            client_id: Some(client_id.to_string()),
+            content: vec![UserInput::Text {
+                text: "offline completion".to_string(),
+                text_elements: Vec::new(),
+            }],
+        },
+        ThreadItem::AgentMessage {
+            id: "agent-message-1".to_string(),
+            text: "durable final".to_string(),
+            phase: None,
+            memory_citation: None,
+            delivery: None,
+        },
+    ]
+}
+
+#[path = "persisted_recovery_tests.rs"]
+mod persisted_recovery_tests;
 
 #[path = "recovery_tests.rs"]
 mod recovery_tests;

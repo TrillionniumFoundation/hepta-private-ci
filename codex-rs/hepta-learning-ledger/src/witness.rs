@@ -51,7 +51,7 @@ pub struct LedgerWitnessStore {
     length: u64,
     history_digest: Digest32,
     poisoned: bool,
-    #[cfg(test)]
+    #[cfg(any(test, feature = "qualification-legacy-write"))]
     fail_next_advance_write: bool,
 }
 
@@ -77,7 +77,7 @@ impl LedgerWitnessStore {
             length: HEADER as u64,
             history_digest: Digest32::of_bytes(&header),
             poisoned: false,
-            #[cfg(test)]
+            #[cfg(any(test, feature = "qualification-legacy-write"))]
             fail_next_advance_write: false,
         })
     }
@@ -139,9 +139,17 @@ impl LedgerWitnessStore {
             length: cursor,
             history_digest,
             poisoned: false,
-            #[cfg(test)]
+            #[cfg(any(test, feature = "qualification-legacy-write"))]
             fail_next_advance_write: false,
         })
+    }
+
+    // Reuse the existing unit-only failure boundary in dependent qualification
+    // crates. This can only refuse a future write; it cannot clear poisoning or
+    // create an acknowledged frontier.
+    #[cfg(feature = "qualification-legacy-write")]
+    pub(crate) fn qualification_fail_next_advance_write(&mut self) {
+        self.fail_next_advance_write = true;
     }
 
     #[must_use]
@@ -271,7 +279,7 @@ impl LedgerWitnessStore {
         if self.file.seek(SeekFrom::End(0))? != self.length {
             return Err(DurableLedgerError::Corrupt);
         }
-        #[cfg(test)]
+        #[cfg(any(test, feature = "qualification-legacy-write"))]
         if std::mem::take(&mut self.fail_next_advance_write) {
             return Err(DurableLedgerError::Indeterminate);
         }

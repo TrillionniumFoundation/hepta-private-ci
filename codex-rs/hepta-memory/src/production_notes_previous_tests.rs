@@ -105,7 +105,7 @@ fn channel(
 async fn notes_explicit_previous_source_reopens_and_retires_without_discovery() -> TestResult {
     let temp = tempfile::tempdir()?;
     let fleet_path = temp.path().join("fleet");
-    std::fs::create_dir(&fleet_path)?;
+    crate::cognitive_test_support::create_private_fleet_root(&fleet_path)?;
     let fleet = HeptaFleetRoot::parse(fleet_path.canonicalize()?)?;
     let owner = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2d14")?;
     let layout = fleet.layout().agent(&owner);
@@ -199,7 +199,7 @@ async fn notes_explicit_previous_source_reopens_and_retires_without_discovery() 
 async fn notes_explicit_previous_refuses_unknown_queued_and_wrong_target_before_io() -> TestResult {
     let temp = tempfile::tempdir()?;
     let fleet_path = temp.path().join("fleet");
-    std::fs::create_dir(&fleet_path)?;
+    crate::cognitive_test_support::create_private_fleet_root(&fleet_path)?;
     let fleet = HeptaFleetRoot::parse(fleet_path.canonicalize()?)?;
     let owner = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2d15")?;
     let store = CognitiveStore::open(&fleet.layout().agent(&owner)).await?;
@@ -268,7 +268,7 @@ async fn notes_objective_previous_receipt_recovers_original_owner_and_retires_wi
 -> TestResult {
     let temp = tempfile::tempdir()?;
     let fleet_path = temp.path().join("fleet");
-    std::fs::create_dir(&fleet_path)?;
+    crate::cognitive_test_support::create_private_fleet_root(&fleet_path)?;
     let fleet = HeptaFleetRoot::parse(fleet_path.canonicalize()?)?;
     let owner = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2d12")?;
     let layout = fleet.layout().agent(&owner);
@@ -362,7 +362,7 @@ async fn notes_objective_previous_receipt_refuses_mismatched_discovery_and_unexe
 -> TestResult {
     let temp = tempfile::tempdir()?;
     let fleet_path = temp.path().join("fleet");
-    std::fs::create_dir(&fleet_path)?;
+    crate::cognitive_test_support::create_private_fleet_root(&fleet_path)?;
     let fleet = HeptaFleetRoot::parse(fleet_path.canonicalize()?)?;
     let owner = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2d13")?;
     let store = CognitiveStore::open(&fleet.layout().agent(&owner)).await?;
