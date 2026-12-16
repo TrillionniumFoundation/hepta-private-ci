@@ -217,6 +217,8 @@ pub enum CognitiveStoreError {
     Corrupt(String),
     #[error("cognitive store is unavailable: {0}")]
     Unavailable(String),
+    #[error("cognitive native execution failed integrity validation: {0}")]
+    NativeBoundary(String),
 }
 
 #[derive(Clone)]

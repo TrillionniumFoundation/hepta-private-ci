@@ -30,7 +30,7 @@ concurrency:
 jobs:
   native:
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 240
     env:
       PYTHONDONTWRITEBYTECODE: "1"
       CARGO_BUILD_JOBS: "2"
@@ -123,6 +123,9 @@ jobs:
           python3 hia/tests/test_consumer_runtime.py
           python3 hia/tests/test_platform_manifest.py
           python3 hia/tests/test_crash_fixture_policy.py
+          python3 hia/tests/test_memory_fixture_policy.py
+          python3 hia/tests/test_memory_owner_runtime.py
+          python3 hia/tests/test_cognitive_revision_cli.py
           python3 hia/tests/test_validation_paths.py
 
       - name: Build B1-B3 and validate current owners
@@ -145,6 +148,7 @@ jobs:
             ${{ runner.temp }}/hia-native-${{ github.run_id }}-${{ github.run_attempt }}/reports/*.xml
             ${{ runner.temp }}/hia-native-${{ github.run_id }}-${{ github.run_attempt }}/native/build.json
             ${{ runner.temp }}/hia-native-${{ github.run_id }}-${{ github.run_attempt }}/nextest.toml
+            ${{ runner.temp }}/hia-native-${{ github.run_id }}-${{ github.run_attempt }}/*-memory-nextest.toml
           if-no-files-found: warn
           retention-days: 14
 
@@ -160,5 +164,6 @@ jobs:
             ${{ runner.temp }}/hia-native-${{ github.run_id }}-${{ github.run_attempt }}/native
             ${{ runner.temp }}/hia-native-${{ github.run_id }}-${{ github.run_attempt }}/policy
             ${{ runner.temp }}/hia-native-${{ github.run_id }}-${{ github.run_attempt }}/nextest.toml
+            ${{ runner.temp }}/hia-native-${{ github.run_id }}-${{ github.run_attempt }}/*-memory-nextest.toml
           if-no-files-found: warn
           retention-days: 14

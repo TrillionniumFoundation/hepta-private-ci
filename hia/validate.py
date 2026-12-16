@@ -30,6 +30,7 @@ import xml.etree.ElementTree as ET
 
 from consumer_manifest import select_consumers
 from crash_fixture_policy import admit_result, has_fixture, prepare_selection
+import memory_fixture_policy
 from platform_manifest import native_links, platform_entries
 from runtime_test_support import owner_dependencies, owner_environment, prepare_runtime_support
 from validation_paths import create_validation_temporary_directory
@@ -197,6 +198,7 @@ class Run:
                         "whole_product_qualified": False,
                         "cargo_targets": {mode: str(output / "cargo" / mode)
                                           for mode in ("default", "native")},
+                        "external_configuration_hashes": {},
                         "driver": {"path": str(Path(__file__).resolve()),
                                    "sha256": sha(Path(__file__))},
                         "raw_abi_modules": ["seek_sequence", "token_budget", "responses_dispatch",
@@ -255,7 +257,9 @@ class Run:
 def owner_command(package, native, config):
     args = ["just", "test", "-p", package, "--locked", "--config-file", str(config),
             "--profile", "local", "--ignore-default-filter", "--no-tests", "fail", "--retries", "0"]
-    if not has_fixture(package):
+    if package == memory_fixture_policy.PACKAGE:
+        args.extend(memory_fixture_policy.command_arguments())
+    elif not has_fixture(package):
         args.extend(["--run-ignored", "all"])
     if native:
         args.extend(["--features", f"{package}/hia-native"])
@@ -274,9 +278,35 @@ def owner_tests(run, repo, owners, native, config, environment, dependencies, ru
         env = owner_environment(environment, owner["package"], runtime_support)
         deps = owner_dependencies(dependencies, owner["package"], runtime_support)
         name = f"{mode}-{owner['package']}"
-        selection = prepare_selection(run, repo, owner["package"], native, config, env, deps)
+        owner_config = config
+        owner_config_sha256 = None
+        if owner["package"] == memory_fixture_policy.PACKAGE:
+            owner_config = run.output / f"{mode}-memory-nextest.toml"
+            configured = run.stage(name + "-configuration", depends=deps,
+                check=lambda _, path=owner_config: memory_fixture_policy.write_configuration(config, path))
+            deps += (configured,)
+            if configured["status"] == "passed":
+                owner_config_sha256 = configured["result"]["sha256"]
+                run.summary["external_configuration_hashes"][str(owner_config)] = owner_config_sha256
+            environment_holder = dict(env)
+            evidence_root = run.output / "reports" / "memory-crash" / mode
+            def prepare_memory_environment(_):
+                prepared = memory_fixture_policy.owner_environment(env, evidence_root)
+                environment_holder.clear()
+                environment_holder.update(prepared)
+                return {"evidence_root": str(evidence_root),
+                        "inherited_fixture_keys_cleared": sorted(set(env) - set(prepared))}
+            prepared = run.stage(name + "-fixture-environment", depends=deps,
+                                 check=prepare_memory_environment)
+            deps += (prepared,)
+            env = environment_holder
+        selection = prepare_selection(run, repo, owner["package"], native, owner_config, env, deps)
         if selection is not None:
             deps += (selection,)
+        if owner["package"] == memory_fixture_policy.PACKAGE:
+            admitted = run.stage(name + "-configuration-admission", depends=deps,
+                check=lambda _: memory_fixture_policy.admit_configuration(owner_config, owner_config_sha256))
+            deps += (admitted,)
         # Preserve an earlier manual/cached run before requiring a fresh receipt.
         if junit.exists():
             shutil.copyfile(junit, run.output / "reports" / f"{name}-previous.xml")
@@ -284,9 +314,11 @@ def owner_tests(run, repo, owners, native, config, environment, dependencies, ru
         def result(item):
             saved = run.output / "reports" / f"{name}.xml"
             shutil.copyfile(junit, saved)
+            if owner_config_sha256 is not None:
+                memory_fixture_policy.admit_configuration(owner_config, owner_config_sha256)
             return junit_result(saved, Path(item["stderr"]),
                                 selection["result"] if selection is not None else None)
-        run.stage(name, owner_command(owner["package"], native, config), cwd=repo / "codex-rs",
+        run.stage(name, owner_command(owner["package"], native, owner_config), cwd=repo / "codex-rs",
                   env=env, check=result, depends=deps)
 
 
@@ -372,6 +404,8 @@ def validate(repo, output, hepta_root, rustc, targets=None):
         def nextest_configuration(_):
             return write_nextest_configuration(repo, config, output / "nextest")
         configured = run.stage("nextest-configuration", check=nextest_configuration)
+        if configured["status"] == "passed":
+            run.summary["external_configuration_hashes"][str(config)] = configured["result"]["sha256"]
         runtime_support = prepare_runtime_support(run, repo, owners, base)
         checks = [
             ("build-receipt", "test_build_receipt.py", ["--artifacts", native], "checks"),
@@ -452,6 +486,8 @@ def validate(repo, output, hepta_root, rustc, targets=None):
             require(source_state(repo) == source.get("result"), "source identity changed during validation")
             require(manifest(repo) == data, "HIA source/owner manifest changed during validation")
             require(source_state(hepta) == compiler.get("result"), "compiler source changed during validation")
+            for path, expected in run.summary["external_configuration_hashes"].items():
+                require(sha(Path(path)) == expected, "external nextest configuration changed: " + path)
             return {"unchanged": True}
         run.stage("inputs-unchanged", check=unchanged)
     except Exception as error:

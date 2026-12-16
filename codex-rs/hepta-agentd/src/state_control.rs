@@ -1063,6 +1063,9 @@ impl AgentdState {
             }
             CognitiveStoreError::Invalid(message) => Err(AgentdError::Invalid(message)),
             CognitiveStoreError::Conflict(message) => Err(AgentdError::Protocol(message)),
+            error @ CognitiveStoreError::NativeBoundary(_) => {
+                Err(AgentdError::CognitiveStore(error))
+            }
         }
     }
 
@@ -1417,3 +1420,7 @@ fn now_seconds() -> Result<i64, AgentdError> {
     i64::try_from(seconds)
         .map_err(|_| AgentdError::Protocol("system clock exceeds i64 seconds".to_string()))
 }
+
+#[cfg(test)]
+#[path = "state_cognitive_boundary_tests.rs"]
+mod cognitive_boundary_tests;

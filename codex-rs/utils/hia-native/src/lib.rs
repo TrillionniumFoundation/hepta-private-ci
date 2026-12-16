@@ -57,7 +57,8 @@ impl Error for NativeAbiError {}
     feature = "types-identity",
     feature = "wire-digest",
     feature = "operations-lease-snapshot",
-    feature = "objective-feasibility"
+    feature = "objective-feasibility",
+    feature = "cognitive-revision"
 ))]
 mod borrowed;
 #[cfg(feature = "wire-negotiation")]
@@ -95,6 +96,11 @@ pub use lease_snapshot::operations_lease_snapshot;
 mod objective;
 #[cfg(feature = "objective-feasibility")]
 pub use objective::objective_feasibility;
+
+#[cfg(feature = "cognitive-revision")]
+mod cognitive;
+#[cfg(feature = "cognitive-revision")]
+pub use cognitive::cognitive_revision;
 
 #[cfg(feature = "fd-transfer")]
 pub mod fd_transfer;

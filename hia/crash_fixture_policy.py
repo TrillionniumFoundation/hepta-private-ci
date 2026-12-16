@@ -2,6 +2,8 @@
 import hashlib
 import json
 
+import memory_fixture_policy
+
 PACKAGE = "codex-hepta-operations"
 BINARY = PACKAGE + "::destination_recovery_binding"
 WORKER = "destination_crash_worker"
@@ -19,7 +21,7 @@ def require(condition, message):
 
 
 def has_fixture(package):
-    return package == PACKAGE
+    return package in (PACKAGE, memory_fixture_policy.PACKAGE)
 
 
 def inventory_command(package, native, config):
@@ -29,6 +31,8 @@ def inventory_command(package, native, config):
                "--ignore-default-filter", "--message-format", "json"]
     if native:
         command.extend(["--features", package + "/hia-native"])
+    if package == memory_fixture_policy.PACKAGE:
+        command.extend(["--run-ignored", "all"])
     return command
 
 
@@ -78,13 +82,17 @@ def prepare_selection(run, repo, package, native, config, environment, dependenc
     if not has_fixture(package):
         return None
     name = ("native-" if native else "default-") + package + "-selection"
+    admit = (memory_fixture_policy.admit_inventory
+             if package == memory_fixture_policy.PACKAGE else admit_inventory)
     return run.stage(name, inventory_command(package, native, config),
                      cwd=repo / "codex-rs", env=environment, depends=dependencies,
-                     check=lambda item: admit_inventory(repo, run.output / "logs" /
+                     check=lambda item: admit(repo, run.output / "logs" /
                                                         (name + ".stdout")))
 
 
 def admit_result(selection, cases, skipped):
+    if selection.get("schema") == memory_fixture_policy.SCHEMA:
+        return memory_fixture_policy.admit_result(selection, cases, skipped)
     require(selection.get("schema") == "codex.hia.crash-fixture-selection.v1"
             and selection.get("source") == SOURCE
             and selection.get("source_sha256") == SOURCE_SHA256,

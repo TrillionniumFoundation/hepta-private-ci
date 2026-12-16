@@ -89,3 +89,22 @@ admission and real syscall tests. The descriptor tests include independent
 states, exact offsets and bytes, nonblocking pipes, terminal states, and a
 statically linked process under actual kernel EINTR injection. A component build
 alone does not qualify its consumer or the forty product domains.
+
+## Cognitive revision domain
+
+The `cognitive_revision` module owns complete draft validation and the pure
+revision decision after the existing row query, decode and authorization checks.
+The memory owner keeps SQLite transactions, source staging, CAS updates, commits,
+leases and recovery. An inconsistent native reply is a distinct boundary error;
+it cannot invoke the store-corruption recovery path or release an active owner.
+
+Memory qualification admits its actual compiled inventory before either feature
+mode executes. All 313 original test identities must remain present. It executes
+every ordinary test and all seven original manual qualification parents, including
+the unchanged 1,000-operation reopen and process-replay workloads. Three exact
+child helpers run only through their source-bound parents and are reported
+separately from passed tests. Additional ordinary tests are included automatically.
+The seven parents use a 30-minute qualification watchdog in a memory-only external
+nextest configuration; their original child deadlines and product latency checks
+remain in force. Both modes run serially with retries disabled and retain their
+actual JUnit cases, compiled selection, and bootstrap crash evidence.

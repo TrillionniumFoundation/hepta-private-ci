@@ -768,6 +768,16 @@
               "path": "codex-rs/hepta-types"
             }
           ]
+        },
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory",
+          "via": [
+            {
+              "package": "codex-hepta-types",
+              "path": "codex-rs/hepta-types"
+            }
+          ]
         }
       ],
       "raw_abi_gate": "test_types_fixed_abi.py",
@@ -840,6 +850,16 @@
               "path": "codex-rs/hepta-types"
             }
           ]
+        },
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory",
+          "via": [
+            {
+              "package": "codex-hepta-types",
+              "path": "codex-rs/hepta-types"
+            }
+          ]
         }
       ],
       "raw_abi_gate": "test_types_identity_abi.py",
@@ -885,6 +905,16 @@
         {
           "package": "codex-hepta-operations",
           "path": "codex-rs/hepta-operations"
+        },
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory",
+          "via": [
+            {
+              "package": "codex-hepta-operations",
+              "path": "codex-rs/hepta-operations"
+            }
+          ]
         }
       ],
       "raw_abi_gate": "test_operations_lease_snapshot_abi.py",
@@ -913,6 +943,28 @@
       "source_revision": "4173893c3be8b187b04daff55e3d65be4b664b00",
       "source_git_blob": "d442dd4b96ec481c9ba99861a313806fe6e3d192",
       "source_sha256": "acb9486915c746077ba782952d6d09c73701e6a1b2e66dbfb96d36a8b8c037e6"
+    },
+    {
+      "module": "cognitive_revision",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/cognitive_revision.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing complete validate_revision_draft and post-query/decode/authorization revision decision; SQLite, transactions, authority, source staging, CAS update, commit and recovery stay with their original owner",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory"
+        }
+      ],
+      "raw_abi_gate": "test_cognitive_revision_abi.py",
+      "source_revision": "f0d065324343fa6f2382e42f7f1e02100cf272a7",
+      "source_git_blob": "6c9a3b36b81c9f3bc50bed6574966938e8b36e31",
+      "source_sha256": "e7cb47f92538976d106591f639bf7602445630b4a282688124e7d0b38a1870ac"
     }
   ],
   "platform_components": [
