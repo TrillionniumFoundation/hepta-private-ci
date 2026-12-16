@@ -30,6 +30,21 @@ Missing legacy state is never manufactured for a preview. The owner-status
 adapter uses a weak link to an already-owning host, has bounded single-flight
 inspection and cannot mint authority, reopen a store or dispatch chat.
 
+## JavaScript reference boundary
+
+The retained JavaScript `RuntimeClient` and `NativeShellRuntime` are compatibility
+references imported by their corresponding contract tests. The active Robrix
+application uses the Rust `runtime_status::RuntimeClient`. The control package
+does not export the JavaScript reference modules as an installed runtime API.
+
+These references preserve the original sequential request, view and injected
+adapter examples. Their asynchronous methods do not provide the Rust client's
+epoch fencing or a pre-await reservation for concurrent requests, and ambiguous
+failures do not establish a durable unknown-operation record. The native-shell
+updater example likewise does not qualify concurrent or uncertain real updates.
+Reference tests and source mapping therefore do not transfer Rust product,
+browser, platform-permission, updater or deployment qualifications.
+
 ## Toolchain and commands
 
 Stable host commands use Rust 1.96.0. The independent WASM packager still uses
