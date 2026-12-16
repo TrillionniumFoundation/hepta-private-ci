@@ -762,3 +762,6 @@ fn product_cohort_respects_the_existing_temporal_row_limit() {
         ))
     ));
 }
+
+#[path = "product_consumption_tests.rs"]
+mod consumption_tests;
