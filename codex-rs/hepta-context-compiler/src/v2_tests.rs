@@ -1711,3 +1711,6 @@ fn delivery_preparation_preserves_attachment_cumulative_revocation_frontier() {
         );
     }
 }
+
+#[path = "v2_fixed_integration_tests.rs"]
+mod fixed_integration_tests;
