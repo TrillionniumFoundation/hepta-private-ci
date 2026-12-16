@@ -758,6 +758,16 @@
               "path": "codex-rs/hepta-types"
             }
           ]
+        },
+        {
+          "package": "codex-hepta-objective",
+          "path": "codex-rs/hepta-objective",
+          "via": [
+            {
+              "package": "codex-hepta-types",
+              "path": "codex-rs/hepta-types"
+            }
+          ]
         }
       ],
       "raw_abi_gate": "test_types_fixed_abi.py",
@@ -820,6 +830,16 @@
               "path": "codex-rs/hepta-types"
             }
           ]
+        },
+        {
+          "package": "codex-hepta-objective",
+          "path": "codex-rs/hepta-objective",
+          "via": [
+            {
+              "package": "codex-hepta-types",
+              "path": "codex-rs/hepta-types"
+            }
+          ]
         }
       ],
       "raw_abi_gate": "test_types_identity_abi.py",
@@ -871,6 +891,28 @@
       "source_revision": "de2ad41cc56f47b84742bda8cf98a43a471c87de",
       "source_git_blob": "cb118605cc14859ea8fae0ce23d9d5994b593acc",
       "source_sha256": "f264ae31a4a4642aa506058569dac7b261dcb7593e991fd970c5ca15d52c61d3"
+    },
+    {
+      "module": "objective_feasibility",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/objective_feasibility.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "check_feasibility_v1 validation, ordering, feasibility and inclusion-minimal core; the consumer retains original host-clock and oracle-call budget boundaries",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-objective",
+          "path": "codex-rs/hepta-objective"
+        }
+      ],
+      "raw_abi_gate": "test_objective_feasibility_abi.py",
+      "source_revision": "4173893c3be8b187b04daff55e3d65be4b664b00",
+      "source_git_blob": "d442dd4b96ec481c9ba99861a313806fe6e3d192",
+      "source_sha256": "acb9486915c746077ba782952d6d09c73701e6a1b2e66dbfb96d36a8b8c037e6"
     }
   ],
   "platform_components": [
