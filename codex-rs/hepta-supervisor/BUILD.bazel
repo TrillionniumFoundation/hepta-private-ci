@@ -9,7 +9,10 @@ codex_rust_crate(
         "hepta-supervisor-paired_process_product-test": "long",
         "hepta-supervisor-supervisor_hol_qualification-test": "long",
     },
-    test_data_extra = glob(["fixtures/robrix-control-v2/**"]),
+    test_data_extra = glob(
+        ["fixtures/robrix-control-v2/**"],
+        allow_empty = False,
+    ),
 )
 
 # Caller evidence inspected by the Hepta contracts tests.

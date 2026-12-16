@@ -160,7 +160,10 @@ mod tests {
     #[tokio::test]
     async fn unarchive_thread_restores_rollout_and_returns_updated_thread() {
         let home = TempDir::new().expect("temp dir");
-        let store = LocalThreadStore::new(test_config(home.path()), /*state_db*/ None);
+        let store = LocalThreadStore::new(
+            test_config(home.path()).expect("canonical test SQLite home"),
+            /*state_db*/ None,
+        );
         let uuid = Uuid::from_u128(203);
         let thread_id = ThreadId::from_string(&uuid.to_string()).expect("valid thread id");
         let archived_path = write_archived_session_file(home.path(), "2025-01-03T13-00-00", uuid)
@@ -190,8 +193,14 @@ mod tests {
     #[tokio::test]
     async fn unarchive_thread_rejects_a_cross_process_writer() {
         let home = TempDir::new().expect("temp dir");
-        let store = LocalThreadStore::new(test_config(home.path()), /*state_db*/ None);
-        let owner = LocalThreadStore::new(test_config(home.path()), /*state_db*/ None);
+        let store = LocalThreadStore::new(
+            test_config(home.path()).expect("canonical test SQLite home"),
+            /*state_db*/ None,
+        );
+        let owner = LocalThreadStore::new(
+            test_config(home.path()).expect("canonical test SQLite home"),
+            /*state_db*/ None,
+        );
         let uuid = Uuid::from_u128(205);
         let thread_id = ThreadId::from_string(&uuid.to_string()).expect("valid thread id");
         let archived_path = write_archived_session_file(home.path(), "2025-01-03T13-00-00", uuid)
@@ -218,7 +227,7 @@ mod tests {
     #[tokio::test]
     async fn unarchive_thread_deduplicates_rollout_paths_and_updates_sqlite_metadata() {
         let home = TempDir::new().expect("temp dir");
-        let config = test_config(home.path());
+        let config = test_config(home.path()).expect("canonical test SQLite home");
         let uuid = Uuid::from_u128(204);
         let thread_id = ThreadId::from_string(&uuid.to_string()).expect("valid thread id");
         let archived_path = write_archived_session_file(home.path(), "2025-01-03T13-00-00", uuid)
