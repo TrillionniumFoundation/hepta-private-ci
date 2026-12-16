@@ -78,9 +78,46 @@ pub fn scalar_mapping(input: &str) -> Result<Option<ScalarMapping>, Error> {
     Ok(Some(fields))
 }
 
+/// Extract migration frontmatter without accepting explicitly tagged documents
+/// or top-level field values. Scalar resolution, aliases, merge keys, and
+/// non-string keys otherwise retain the shared compatibility behavior.
+/// Consumers must reject collisions after normalizing field names.
+pub fn strict_frontmatter_mapping(input: &str) -> Result<Option<ScalarMapping>, Error> {
+    let root: Node = from_str(input)?;
+    if root.explicit_tag {
+        return Err(serde::de::Error::custom(
+            "frontmatter must not have an explicit YAML tag",
+        ));
+    }
+    let Kind::Mapping(entries) = root.kind else {
+        return Ok(None);
+    };
+    if entries.iter().any(|(_, value)| value.explicit_tag) {
+        return Err(serde::de::Error::custom(
+            "frontmatter values must not have explicit YAML tags",
+        ));
+    }
+    let fields = entries
+        .into_iter()
+        .filter_map(|(key, value)| {
+            let Kind::String(key) = key.kind else {
+                return None;
+            };
+            let scalar = match value.kind {
+                Kind::String(text) => Some(text.trim().to_string()),
+                Kind::Scalar(text) => Some(text),
+                Kind::Mapping(_) | Kind::Sequence(_) | Kind::Null => None,
+            };
+            Some((key, scalar))
+        })
+        .collect();
+    Ok(Some(fields))
+}
+
 struct Node {
     kind: Kind,
     application_tag: Option<String>,
+    explicit_tag: bool,
 }
 
 enum Kind {
@@ -109,6 +146,7 @@ impl<'de> Deserialize<'de> for Node {
         );
         Ok(Self {
             kind,
+            explicit_tag: tag.is_some(),
             application_tag: if ordinary_tag { None } else { tag },
         })
     }
