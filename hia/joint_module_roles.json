@@ -764,6 +764,68 @@
       "source_revision": "33da0f13768cde0b900564567dae29b096ceb219",
       "source_git_blob": "4939aad971eee711679927907d98f80a83675b5f",
       "source_sha256": "00d9d2ecdfba58ab2933c5f7190d578ce59e32efcba880ef125457c0d99cf2a1"
+    },
+    {
+      "module": "types_identity",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/types_identity.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "validate_id_profile_raw and existing StableId/namespace public callers for eight profile grammars; profile-name lookup, monotonic counters and authority postures remain outside this migration",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-types",
+          "path": "codex-rs/hepta-types"
+        },
+        {
+          "package": "codex-hepta-wire",
+          "path": "codex-rs/hepta-wire",
+          "via": [
+            {
+              "package": "codex-hepta-types",
+              "path": "codex-rs/hepta-types"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-context-compiler",
+          "path": "codex-rs/hepta-context-compiler",
+          "via": [
+            {
+              "package": "codex-hepta-types",
+              "path": "codex-rs/hepta-types"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-runtime",
+          "path": "codex-rs/hepta-runtime",
+          "via": [
+            {
+              "package": "codex-hepta-types",
+              "path": "codex-rs/hepta-types"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-codex-adapter",
+          "path": "codex-rs/hepta-codex-adapter",
+          "via": [
+            {
+              "package": "codex-hepta-types",
+              "path": "codex-rs/hepta-types"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_types_identity_abi.py",
+      "source_revision": "0c0d8dfe8e2a9f4193bcce171cc702208c1d401a",
+      "source_git_blob": "d34ca9ecbd5169490d54448f902c8fefb5588903",
+      "source_sha256": "294c2773b1ae2eec06bec17c16418327a013f05d7245dcf8fbd4676b034da0ab"
     }
   ]
 }
