@@ -561,6 +561,7 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
 pub struct PreparedAgentdIntelligenceRunV1 {
     pub envelope: IntelligenceHostEnvelopeV1,
     pub dispatch_proposal_digest: Digest32,
+    canonical_request_digest: Digest32,
     snapshot: CanonicalIntelligenceSnapshotV1,
     candidate_ids: Vec<StableId>,
     run_snapshot: crate::AgentRunSnapshot,
@@ -572,6 +573,11 @@ pub struct PreparedAgentdIntelligenceRunV1 {
 }
 
 impl PreparedAgentdIntelligenceRunV1 {
+    #[must_use]
+    pub const fn canonical_request_digest(&self) -> Digest32 {
+        self.canonical_request_digest
+    }
+
     #[must_use]
     pub fn run_snapshot(&self) -> crate::AgentRunSnapshot {
         self.run_snapshot.clone()
@@ -590,6 +596,12 @@ impl PreparedAgentdIntelligenceRunV1 {
         if self.run_start.as_ref() != Some(&original)
             || self.run_snapshot != original.runtime_snapshot()
             || self.context_attachment != original.context_attachment(&self.envelope)
+            || self.dispatch_proposal_digest
+                != canonical_dispatch_proposal_digest_v2(
+                    self.envelope.envelope_digest,
+                    self.snapshot.revocation_frontier_digest(),
+                    self.canonical_request_digest,
+                )
         {
             return Err(AgentdIntelligenceProductError::Run(
                 crate::AgentRunError::MixedSnapshot,
@@ -609,6 +621,18 @@ impl PreparedAgentdIntelligenceRunV1 {
         }
         Ok(())
     }
+}
+
+fn canonical_dispatch_proposal_digest_v2(
+    envelope_digest: Digest32,
+    revocation_frontier_digest: Digest32,
+    canonical_request_digest: Digest32,
+) -> Digest32 {
+    let mut bytes = b"hepta.agentd.intelligence-dispatch-proposal.v2\0".to_vec();
+    bytes.extend_from_slice(envelope_digest.as_array());
+    bytes.extend_from_slice(revocation_frontier_digest.as_array());
+    bytes.extend_from_slice(canonical_request_digest.as_array());
+    Digest32::of_bytes(&bytes)
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]

@@ -202,6 +202,7 @@ impl AgentdIntelligenceProductRunnerV1 {
                     return Err(AgentdIntelligenceProductError::TimedOut);
                 }
             }
+            let commitment_request = request.clone();
             let mut ports = AgentdOwnerPortsV1::new(inputs, evaluation_session);
             let mut oracle = FileBackedFreshnessOracleV1::new(authority_file, authority_verifier);
             // Reuse the existing absolute-window continuation without pausing or
@@ -213,6 +214,13 @@ impl AgentdIntelligenceProductRunnerV1 {
                 }
                 None => prepare_intelligence_run(request, &mut ports, &mut oracle),
             }
+            .and_then(|outcome| {
+                let canonical_request_digest =
+                    crate::intelligence_ingress::canonical_intelligence_request_digest_v1(
+                        &commitment_request,
+                    )?;
+                Ok((outcome, canonical_request_digest))
+            })
             .map_err(AgentdIntelligenceProductError::Canonical)
         })?;
         let joined = match durable_window {
@@ -221,7 +229,7 @@ impl AgentdIntelligenceProductRunnerV1 {
             }
             None => timeout(Duration::from_micros(timeout_micros), &mut worker).await,
         };
-        let outcome = joined
+        let (outcome, canonical_request_digest) = joined
             .map_err(|_| {
                 worker.abort();
                 AgentdIntelligenceProductError::TimedOut
@@ -246,10 +254,11 @@ impl AgentdIntelligenceProductRunnerV1 {
                 );
                 validate_current_snapshot(&snapshot, &mut oracle)
                     .map_err(AgentdIntelligenceProductError::Canonical)?;
-                let mut bytes = b"hepta.agentd.intelligence-dispatch-proposal.v1\0".to_vec();
-                bytes.extend_from_slice(envelope.envelope_digest.as_array());
-                bytes.extend_from_slice(snapshot.revocation_frontier_digest().as_array());
-                let dispatch_proposal_digest = Digest32::of_bytes(&bytes);
+                let dispatch_proposal_digest = canonical_dispatch_proposal_digest_v2(
+                    envelope.envelope_digest,
+                    snapshot.revocation_frontier_digest(),
+                    canonical_request_digest,
+                );
                 let mut body = b"hepta.agentd.intelligence-body.v1\0".to_vec();
                 body.extend_from_slice(snapshot.digest().as_array());
                 body.extend_from_slice(&snapshot.body_generation().get().to_be_bytes());
@@ -293,6 +302,7 @@ impl AgentdIntelligenceProductRunnerV1 {
                     PreparedAgentdIntelligenceRunV1 {
                         envelope,
                         dispatch_proposal_digest,
+                        canonical_request_digest,
                         snapshot,
                         candidate_ids,
                         run_snapshot,

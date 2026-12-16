@@ -1079,6 +1079,9 @@ async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
         &fixture.owners,
         fixture.request.snapshot.revocation_frontier_digest(),
     );
+    let expected_canonical_request_digest =
+        crate::intelligence_ingress::canonical_intelligence_request_digest_v1(&fixture.request)
+            .expect("canonical request commitment");
     let invocation = crate::AgentdIntelligenceInvocationV1 {
         request: fixture.request,
         inputs: fixture.inputs,
@@ -1104,6 +1107,10 @@ async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
     let AgentdIntelligenceProductOutcomeV1::Ready(prepared) = outcome else {
         panic!("expected ready fixture");
     };
+    assert_eq!(
+        prepared.canonical_request_digest(),
+        expected_canonical_request_digest
+    );
     assert_eq!(prepared.run_snapshot().generation, running);
     assert_eq!(prepared.context_attachment().generation, running);
     assert_eq!(prepared.run_snapshot().fence_digest, fence);
@@ -1128,6 +1135,22 @@ async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
     prepared
         .require_run_start(&record)
         .expect("exact original provenance");
+    let mut wrong_dispatch = prepared.clone();
+    wrong_dispatch.dispatch_proposal_digest = digest("other dispatch proposal");
+    assert!(matches!(
+        wrong_dispatch.require_run_start(&record),
+        Err(AgentdIntelligenceProductError::Run(
+            crate::AgentRunError::MixedSnapshot
+        ))
+    ));
+    let mut wrong_commitment = prepared.clone();
+    wrong_commitment.canonical_request_digest = digest("other canonical request");
+    assert!(matches!(
+        wrong_commitment.require_run_start(&record),
+        Err(AgentdIntelligenceProductError::Run(
+            crate::AgentRunError::MixedSnapshot
+        ))
+    ));
     let mut other = record.clone();
     other.authentication.sequence += 1;
     assert!(matches!(
@@ -1198,3 +1221,6 @@ async fn durable_preparation_does_not_restart_an_elapsed_original_budget() -> an
     );
     Ok(())
 }
+
+#[path = "intelligence_request_commitment_tests.rs"]
+mod request_commitment;
