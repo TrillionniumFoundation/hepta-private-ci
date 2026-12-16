@@ -39,6 +39,9 @@ impl<B: MatrixRuntimeBridge> MatrixRuntime<B> {
             {
                 Ok(reconciled)
             }
+            MatrixDispatchOutcome::Quarantined { event_id } if event_id == &dispatch.event_id => {
+                Ok(reconciled)
+            }
             _ => Err(MatrixRuntimeError::IdentityConflict),
         }
     }
@@ -70,6 +73,19 @@ impl<B: MatrixRuntimeBridge> MatrixRuntime<B> {
         if !same_history_identity(&dispatch, &current) {
             return Err(MatrixRuntimeError::IdentityConflict);
         }
+        if self
+            .store
+            .is_scope_quarantined(
+                &current.room_id,
+                current.binding_revision,
+                current.generation,
+            )
+            .await?
+        {
+            return Ok(MatrixDispatchOutcome::Quarantined {
+                event_id: current.event_id,
+            });
+        }
         match current.state {
             InboxDispatchState::Completed => {
                 Ok(MatrixDispatchOutcome::Completed { dispatch: current })
@@ -88,6 +104,19 @@ impl<B: MatrixRuntimeBridge> MatrixRuntime<B> {
         now_ms: u64,
         remaining_pages: &mut usize,
     ) -> Result<MatrixDispatchOutcome, MatrixRuntimeError> {
+        if self
+            .store
+            .is_scope_quarantined(
+                &dispatch.room_id,
+                dispatch.binding_revision,
+                dispatch.generation,
+            )
+            .await?
+        {
+            return Ok(MatrixDispatchOutcome::Quarantined {
+                event_id: dispatch.event_id,
+            });
+        }
         if *remaining_pages == 0 {
             return Ok(MatrixDispatchOutcome::Admitted { dispatch });
         }

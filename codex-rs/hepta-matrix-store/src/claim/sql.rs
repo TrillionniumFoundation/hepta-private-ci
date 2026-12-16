@@ -92,6 +92,11 @@ pub(super) async fn require_live_active_claim_tx(
     if recorded_at_ms < active.claimed_at_ms || recorded_at_ms >= active.lease_until_ms {
         return Err(MatrixDurableError::Conflict);
     }
+    if crate::quarantine::is_outbox_scope_quarantined_tx(transaction, expected.stable_txn_id)
+        .await?
+    {
+        return Err(MatrixDurableError::AccessDenied);
+    }
     Ok(active)
 }
 

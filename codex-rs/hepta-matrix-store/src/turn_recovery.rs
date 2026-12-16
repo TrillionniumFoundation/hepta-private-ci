@@ -92,7 +92,7 @@ impl MatrixDurableStore {
             return Err(MatrixDurableError::Invalid);
         }
         let exact: i64 = sqlx::query_scalar(
-            "SELECT COUNT(*) FROM matrix_actionable_inbox_dispatches_v2 d
+            "SELECT COUNT(*) FROM matrix_unquarantined_inbox_dispatches_v2 d
              JOIN room_bindings b ON b.room_id = d.room_id
              WHERE d.event_id = ? AND d.state = 'admitted'
                AND d.thread_id = ? AND d.turn_id = ? AND d.client_user_message_id = ? AND d.project_id = ?

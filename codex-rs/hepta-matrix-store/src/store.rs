@@ -91,6 +91,7 @@ const MATRIX_DISPATCH_SCHEMA_SOURCES: &[&str] = &[
     include_str!("../migrations/0013_matrix_inbox_recovery.sql"),
     include_str!("../migrations/0016_outbox_fragment_length_index.sql"),
     include_str!("../migrations/0017_matrix_turn_recovery.sql"),
+    include_str!("../migrations/0018_matrix_active_redaction_quarantine.sql"),
 ];
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, thiserror::Error)]
@@ -262,14 +263,26 @@ impl MatrixDurableStore {
                 {
                     return Err(MatrixDurableError::Conflict);
                 }
+                // Exact idempotent reads above retain the old binding. A new
+                // generation cannot erase an unresolved source quarantine.
+                if crate::quarantine::is_scope_quarantined_tx(
+                    &mut transaction,
+                    &existing.room_id,
+                    existing.revision,
+                    existing.generation,
+                )
+                .await?
+                {
+                    return Err(MatrixDurableError::AccessDenied);
+                }
                 let active_records: i64 = sqlx::query_scalar(
                     "SELECT
-                        (SELECT COUNT(*) FROM matrix_visible_inbox_events_v2
+                        (SELECT COUNT(*) FROM matrix_unquarantined_inbox_events_v2
                          WHERE room_id = ? AND state = 'pending'
                            AND (length(payload) > 0 OR state != 'processed'))
-                      + (SELECT COUNT(*) FROM matrix_actionable_inbox_dispatches_v2
+                      + (SELECT COUNT(*) FROM matrix_unquarantined_inbox_dispatches_v2
                          WHERE room_id = ? AND state IN ('begun', 'queued', 'admitted'))
-                      + (SELECT COUNT(*) FROM matrix_sendable_outbox_v2
+                      + (SELECT COUNT(*) FROM matrix_unquarantined_outbox_v2
                          WHERE room_id = ?
                            AND state IN ('pending', 'in_flight', 'retry_scheduled'))",
                 )
@@ -1116,6 +1129,16 @@ impl MatrixDurableStore {
         {
             return Err(MatrixDurableError::Conflict);
         }
+        if crate::quarantine::is_scope_quarantined_tx(
+            &mut transaction,
+            &existing.room_id,
+            existing.binding_revision,
+            existing.generation,
+        )
+        .await?
+        {
+            return Err(MatrixDurableError::AccessDenied);
+        }
         let inbox = inbox_by_event_tx(&mut transaction, &draft.event_id)
             .await?
             .ok_or(MatrixDurableError::Corrupt)?;
@@ -1217,7 +1240,7 @@ impl MatrixDurableStore {
                     project_id, state, thread_id, queued_submission_id, turn_id,
                     begun_at_ms, updated_at_ms,
                     completed_at_ms
-             FROM matrix_actionable_inbox_dispatches_v2
+             FROM matrix_unquarantined_inbox_dispatches_v2
              WHERE state IN ('begun', 'queued', 'admitted')
              ORDER BY begun_at_ms, event_id LIMIT ?",
         )
@@ -1238,7 +1261,7 @@ impl MatrixDurableStore {
                     payload, payload_sha256,
                     binding_revision, generation, origin_server_ts_ms, received_at_ms,
                     state, processed_at_ms
-             FROM matrix_visible_inbox_events_v2 WHERE state = 'pending'
+             FROM matrix_unquarantined_inbox_events_v2 WHERE state = 'pending'
              ORDER BY inbox_cursor LIMIT ?",
         )
         .bind(to_i64(limit as u64)?)
@@ -1604,7 +1627,7 @@ impl MatrixDurableStore {
                     outbox_messages.next_attempt_at_ms, outbox_messages.lease_until_ms,
                     outbox_messages.created_at_ms, outbox_messages.updated_at_ms,
                     outbox_messages.sent_event_id
-             FROM matrix_sendable_outbox_v2 AS outbox_messages
+             FROM matrix_unquarantined_outbox_v2 AS outbox_messages
              WHERE outbox_messages.logical_outbox_id = CAST(? AS TEXT)
                AND outbox_messages.room_id = CAST(? AS TEXT)
                AND outbox_messages.kind = 'text_delta'
@@ -1656,7 +1679,7 @@ impl MatrixDurableStore {
                     payload, payload_sha256, logical_txn_count,
                     binding_revision, generation, state, attempts, next_attempt_at_ms,
                     lease_until_ms, created_at_ms, updated_at_ms, sent_event_id
-             FROM matrix_sendable_outbox_v2 AS outbox
+             FROM matrix_unquarantined_outbox_v2 AS outbox
              WHERE NOT EXISTS (
                     SELECT 1 FROM matrix_dispatch_legacy_content_holds AS hold
                     WHERE hold.stable_txn_id = outbox.stable_txn_id
@@ -1909,7 +1932,7 @@ impl MatrixDurableStore {
                     payload, payload_sha256, logical_txn_count,
                     binding_revision, generation, state, attempts, next_attempt_at_ms,
                     lease_until_ms, created_at_ms, updated_at_ms, sent_event_id
-             FROM matrix_sendable_outbox_v2
+             FROM matrix_unquarantined_outbox_v2
              WHERE state IN ('pending', 'in_flight', 'retry_scheduled')
              ORDER BY outbox_id LIMIT ?",
         )
@@ -2581,7 +2604,7 @@ impl MatrixDurableStore {
                     payload, payload_sha256,
                     binding_revision, generation, origin_server_ts_ms, received_at_ms,
                     state, processed_at_ms
-             FROM matrix_visible_inbox_events_v2 WHERE state = 'pending'
+             FROM matrix_unquarantined_inbox_events_v2 WHERE state = 'pending'
              ORDER BY inbox_cursor LIMIT ?",
         )
         .bind(to_i64(fetch_limit as u64)?)
@@ -2599,7 +2622,7 @@ impl MatrixDurableStore {
                     project_id, state, thread_id, queued_submission_id, turn_id,
                     begun_at_ms, updated_at_ms,
                     completed_at_ms
-             FROM matrix_actionable_inbox_dispatches_v2
+             FROM matrix_unquarantined_inbox_dispatches_v2
              WHERE state IN ('begun', 'queued', 'admitted')
              ORDER BY begun_at_ms, event_id LIMIT ?",
         )
@@ -2618,7 +2641,7 @@ impl MatrixDurableStore {
                     payload, payload_sha256, logical_txn_count,
                     binding_revision, generation, state, attempts, next_attempt_at_ms,
                     lease_until_ms, created_at_ms, updated_at_ms, sent_event_id
-             FROM matrix_sendable_outbox_v2
+             FROM matrix_unquarantined_outbox_v2
              WHERE state IN ('pending', 'in_flight', 'retry_scheduled')
              ORDER BY outbox_id LIMIT ?",
         )
@@ -2795,6 +2818,11 @@ async fn require_current_binding(
     if sync_v2_tombstone::is_room_tombstoned_tx(transaction, room_id, revision, generation).await? {
         return Err(MatrixDurableError::AccessDenied);
     }
+    if crate::quarantine::is_scope_quarantined_tx(transaction, room_id, revision, generation)
+        .await?
+    {
+        return Err(MatrixDurableError::AccessDenied);
+    }
     Ok(())
 }
 
@@ -2807,7 +2835,7 @@ async fn inbox_by_event_tx(
                 payload, payload_sha256,
                 binding_revision, generation, origin_server_ts_ms, received_at_ms,
                 state, processed_at_ms
-         FROM matrix_visible_inbox_events_v2 WHERE event_id = ?",
+         FROM matrix_unquarantined_inbox_events_v2 WHERE event_id = ?",
     )
     .bind(event_id.as_str())
     .fetch_optional(&mut **transaction)
@@ -3267,14 +3295,14 @@ async fn queue_metrics_tx(
 ) -> Result<MatrixQueueMetrics, MatrixDurableError> {
     let inbox = sqlx::query(
         "SELECT COUNT(*) AS depth, MIN(received_at_ms) AS oldest
-         FROM matrix_visible_inbox_events_v2 WHERE state = 'pending'",
+         FROM matrix_unquarantined_inbox_events_v2 WHERE state = 'pending'",
     )
     .fetch_one(&mut **transaction)
     .await
     .map_err(unavailable)?;
     let dispatch = sqlx::query(
         "SELECT COUNT(*) AS depth, MIN(begun_at_ms) AS oldest
-         FROM matrix_actionable_inbox_dispatches_v2
+         FROM matrix_unquarantined_inbox_dispatches_v2
          WHERE state IN ('begun', 'queued', 'admitted')",
     )
     .fetch_one(&mut **transaction)
@@ -3282,7 +3310,7 @@ async fn queue_metrics_tx(
     .map_err(unavailable)?;
     let outbox = sqlx::query(
         "SELECT COUNT(*) AS depth, MIN(created_at_ms) AS oldest
-         FROM matrix_sendable_outbox_v2
+         FROM matrix_unquarantined_outbox_v2
          WHERE state IN ('pending', 'in_flight', 'retry_scheduled')",
     )
     .fetch_one(&mut **transaction)
