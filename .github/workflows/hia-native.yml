@@ -114,13 +114,23 @@ jobs:
       - name: Install native build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential binutils pkg-config libssl-dev libcap-dev strace bubblewrap
+          sudo apt-get install -y build-essential binutils pkg-config libssl-dev libcap-dev strace bubblewrap apparmor-profiles
+
+      - name: Load Ubuntu bwrap namespace profile
+        run: |
+          apparmor_userns_before="$(cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns)"
+          sudo install -m 0644 \
+            /usr/share/apparmor/extra-profiles/bwrap-userns-restrict \
+            /etc/apparmor.d/bwrap-userns-restrict
+          sudo apparmor_parser -r /etc/apparmor.d/bwrap-userns-restrict
+          test "$(cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns)" = "$apparmor_userns_before"
 
       - name: Verify Linux runtime prerequisites
         working-directory: source/codex-rs
         run: |
           python3 ../hia/check_linux_runtime_prerequisites.py \
-            "${{ runner.temp }}/hia-native-prerequisites-${{ github.run_id }}-${{ github.run_attempt }}.json"
+            "${{ runner.temp }}/hia-native-prerequisites-${{ github.run_id }}-${{ github.run_attempt }}.json" \
+            --require-apparmor-profile
 
       - name: Test validation orchestration
         working-directory: source
