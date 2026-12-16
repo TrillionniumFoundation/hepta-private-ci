@@ -18,6 +18,14 @@ use std::io::Write;
 use std::path::Component;
 use std::path::Path;
 use std::path::PathBuf;
+use std::sync::Arc;
+use std::sync::atomic::AtomicU64;
+use std::sync::atomic::Ordering;
+
+use codex_hepta_types::Digest32;
+use codex_hepta_types::PhaseMetricEventV1;
+use codex_hepta_types::PhaseMetricKindV1;
+use codex_hepta_types::PhaseMetricSinkV1;
 
 #[path = "journal_checkpoint_frame.rs"]
 mod checkpoint_frame;
@@ -251,6 +259,8 @@ pub struct DurableInferenceControl {
     // Legacy/native liabilities; the other four families retain their own reserves.
     reserved_headroom_bytes: u64,
     poisoned: bool,
+    metrics: Option<Arc<dyn PhaseMetricSinkV1>>,
+    failed_metrics: AtomicU64,
 }
 
 #[cfg(unix)]
@@ -486,7 +496,33 @@ impl DurableInferenceControl {
             journal_bytes,
             reserved_headroom_bytes,
             poisoned: false,
+            metrics: None,
+            failed_metrics: AtomicU64::new(0),
         })
+    }
+
+    /// Evidence owns WAL telemetry persistence; attaching a sink grants no authority.
+    pub fn with_metrics_sink(mut self, sink: Arc<dyn PhaseMetricSinkV1>) -> Self {
+        self.metrics = Some(sink);
+        self
+    }
+
+    /// Strict qualification requires a healthy, non-lossy sink and a durable flush.
+    pub fn production_metrics_ready(&self) -> bool {
+        !self.poisoned
+            && self.metrics.as_ref().is_some_and(|sink| sink.healthy())
+            && self.failed_metrics.load(Ordering::Acquire) == 0
+    }
+
+    pub fn flush_production_metrics(&self) -> bool {
+        let Some(sink) = &self.metrics else {
+            return false;
+        };
+        if sink.flush().is_err() {
+            self.failed_metrics.fetch_add(1, Ordering::Release);
+            return false;
+        }
+        self.production_metrics_ready()
     }
 
     pub fn submit(
@@ -681,18 +717,23 @@ impl DurableInferenceControl {
         if self.poisoned {
             return Err(Error::WriterUnavailable);
         }
-        // Reject invalid transitions before durable append; a rejected command
-        // must not poison the next reopen with an invalid journal event.
-        let mut next = self.records.clone();
-        apply_event(&mut next, &event, /*replay*/ false)?;
-        let request_id = event.request_id();
+        // Validate only the affected immutable predecessor. Events have no
+        // cross-record transitions; global capacity/namespace admission remains
+        // with submit. A rejected event or uncertain append leaves every live
+        // record untouched, without cloning unrelated historical payloads.
+        let request_id = event.request_id().to_string();
+        let mut staged = BTreeMap::new();
+        if let Some(previous) = self.records.get(&request_id) {
+            staged.insert(request_id.clone(), previous.clone());
+        }
+        apply_event(&mut staged, &event, /*replay*/ false)?;
+        let prepared = staged.remove(&request_id).ok_or(Error::RequestNotFound)?;
+        let result = receipt(&prepared, /*idempotent*/ false);
         let previous_headroom = self
             .records
-            .get(request_id)
+            .get(&request_id)
             .map_or(/*default*/ 0, maintenance::legacy_record_headroom);
-        let next_headroom = next
-            .get(request_id)
-            .map_or(/*default*/ 0, maintenance::legacy_record_headroom);
+        let next_headroom = maintenance::legacy_record_headroom(&prepared);
         let headroom_after = maintenance::replace_headroom(
             self.reserved_headroom_bytes,
             previous_headroom,
@@ -700,14 +741,9 @@ impl DurableInferenceControl {
         )?;
         let encoded = format!("{}\n", encode_event(&event));
         self.append_preserving_headroom(&encoded, headroom_after)?;
+        self.records.insert(request_id, prepared);
         self.reserved_headroom_bytes = headroom_after;
-        let request_id = event.request_id().to_string();
-        self.records = next;
-        let record = self
-            .records
-            .get(&request_id)
-            .ok_or(Error::RequestNotFound)?;
-        Ok(receipt(record, /*idempotent*/ false))
+        Ok(result)
     }
 }
 
@@ -1132,3 +1168,11 @@ mod history_tests;
 #[cfg(all(test, target_os = "linux"))]
 #[path = "durable_control_file_constructor_tests.rs"]
 mod owned_file_constructor_tests;
+
+#[cfg(test)]
+#[path = "durable_scaling_tests.rs"]
+mod scaling_tests;
+
+#[cfg(test)]
+#[path = "durable_metrics_panic_tests.rs"]
+mod metrics_panic_tests;

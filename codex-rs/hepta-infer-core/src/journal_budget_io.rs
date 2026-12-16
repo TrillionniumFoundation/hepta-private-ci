@@ -1,6 +1,12 @@
 //! Shared append accounting for the journal's existing owner and file.
 
 use std::io::Write;
+use std::sync::atomic::Ordering;
+use std::time::Instant;
+
+use super::Digest32;
+use super::PhaseMetricEventV1;
+use super::PhaseMetricKindV1;
 
 use super::DurableInferenceControl;
 use super::Error;
@@ -194,18 +200,37 @@ impl DurableInferenceControl {
             pending_neuron_bytes,
             pending_generation_bytes,
         )?;
+        let started = Instant::now();
+        // Unwinding from observational callbacks after an append must not
+        // leave a live writer whose in-memory history missed durable bytes.
+        self.poisoned = true;
         let persisted = self
             .file
             .write_all(encoded.as_bytes())
             .and_then(|()| self.file.flush())
             .and_then(|()| self.file.sync_all());
+        // WAL telemetry is observational only. An Evidence outage never masks a
+        // successfully fsynced event or makes the control owner retry its effect.
+        if let Some(sink) = &self.metrics
+            && sink
+                .record(PhaseMetricEventV1 {
+                    scope_digest: Digest32::of_bytes(self.path.to_string_lossy().as_bytes()),
+                    operation_digest: Digest32::of_bytes(encoded.as_bytes()),
+                    phase: PhaseMetricKindV1::Wal,
+                    latency_micros: u64::try_from(started.elapsed().as_micros())
+                        .unwrap_or(u64::MAX),
+                    succeeded: persisted.is_ok(),
+                })
+                .is_err()
+        {
+            self.failed_metrics.fetch_add(1, Ordering::Release);
+        }
         if let Err(error) = persisted {
-            // A partial write or failed sync has an unknown durable outcome.
-            // Keep this owner fenced until explicit inspection and reopen.
             self.poisoned = true;
             return Err(error.into());
         }
         self.journal_bytes = next_bytes;
+        self.poisoned = false;
         Ok(())
     }
 }

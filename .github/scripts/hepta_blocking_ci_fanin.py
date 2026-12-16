@@ -28,6 +28,7 @@ EXPECTED_JOBS = frozenset(
         "rust-ci",
         "sdk",
         "hepta-scoped",
+        "cognitive-schema",
         "windows-scope-wal",
         "lightweight",
     }
@@ -71,6 +72,7 @@ def allowed_skipped(
         allowed.update(FULL_REPO_ONLY)
     if not has_native:
         allowed.add("hepta-scoped")
+        allowed.add("cognitive-schema")
     if has_native:
         allowed.add("lightweight")
     if not has_windows_wal:
