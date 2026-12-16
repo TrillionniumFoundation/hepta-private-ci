@@ -353,7 +353,7 @@ impl CognitiveStore {
         Self {
             pool,
             owner_agent_id,
-            commit_gate: gate::CognitiveCommitGate::default(),
+            commit_gate: gate::CognitiveCommitGate::for_read_only_view(),
             path,
             _open_guard: None,
         }

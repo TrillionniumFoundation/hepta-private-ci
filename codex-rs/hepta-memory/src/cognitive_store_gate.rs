@@ -19,6 +19,12 @@ use super::unavailable;
 pub(crate) struct CognitiveCommitGate(Arc<AtomicBool>);
 
 impl CognitiveCommitGate {
+    /// A read-only adapter did not install this gate on its borrowed pool.
+    /// It can keep using read APIs, but must never enter guarded writes.
+    pub(crate) fn for_read_only_view() -> Self {
+        Self(Arc::new(AtomicBool::new(/*v*/ true)))
+    }
+
     pub(crate) fn commit_allowed(&self) -> bool {
         !self.0.load(Ordering::SeqCst)
     }
@@ -26,8 +32,7 @@ impl CognitiveCommitGate {
     pub(crate) fn require_open(&self) -> Result<(), CognitiveStoreError> {
         if !self.commit_allowed() {
             return Err(CognitiveStoreError::Unavailable(
-                "cognitive owner generation is fenced after uncertain transaction settlement"
-                    .to_string(),
+                "cognitive pool is not admitted for guarded writes".to_string(),
             ));
         }
         Ok(())

@@ -123,3 +123,34 @@ async fn acknowledged_commit_and_rollback_leave_owner_pool_usable() -> anyhow::R
     store.close().await;
     Ok(())
 }
+
+#[tokio::test]
+async fn read_only_adapter_rejects_guarded_begin_without_fencing_its_owner() -> anyhow::Result<()> {
+    let temp = TempDir::new()?;
+    let owner = agent_id(/*suffix*/ 92);
+    let store = CognitiveStore::open(&layout(&temp, &owner)).await?;
+    let view = CognitiveStore::from_read_only_pool(
+        store.pool.clone(),
+        owner.clone(),
+        store.path.clone(),
+    );
+    assert!(!view.commit_gate.commit_allowed());
+    assert!(matches!(
+        view.begin_write_transaction().await,
+        Err(CognitiveStoreError::Unavailable(_))
+    ));
+    assert!(store.commit_gate.commit_allowed());
+    store
+        .append_source(
+            &CognitiveAccess::agent_private(owner),
+            &source(CognitiveScope::AgentPrivate, "owner", "owner remains writable"),
+        )
+        .await?;
+    let rows: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM source_ledger")
+        .fetch_one(&view.pool)
+        .await?;
+    assert_eq!(rows, 1);
+    drop(view);
+    store.close().await;
+    Ok(())
+}
