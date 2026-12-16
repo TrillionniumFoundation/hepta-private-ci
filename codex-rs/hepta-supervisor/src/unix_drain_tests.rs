@@ -19,9 +19,12 @@ use codex_hepta_contracts::AgentId;
 use codex_hepta_fleet::AgentLifecycle;
 
 use super::AgentHealthProbeIdentity;
+use super::DrainIoError;
+use super::drain_io_error;
 use super::finish_control_request;
 use super::parse_agent_drain_response;
 use super::query_agent_drain_once;
+use super::read_agent_drain_response;
 use crate::ProcessDriverError;
 
 type TestResult<T = ()> = Result<T, Box<dyn std::error::Error>>;
@@ -200,6 +203,46 @@ fn wrong_socket_protocol_remains_a_driver_fault() -> TestResult {
     assert_eq!(error.raw_os_error(), Some(libc::EPROTOTYPE));
     let fault = query_agent_drain_once(&identity, /*request_id*/ 17)
         .expect_err("a wrong socket protocol must remain a driver fault");
-    assert_eq!(fault.to_string(), error.to_string());
+    assert_eq!(fault.to_string(), format!("Agentd drain connect: {error}"));
+    Ok(())
+}
+
+// Consume a complete response already written by a normally closed peer.
+// This uses no timing, retry or half-close.
+#[test]
+fn completed_reply_survives_peer_close_before_response_read() -> TestResult {
+    let temp = tempfile::tempdir()?;
+    let identity = identity(&temp)?;
+    let expected = frame(&acknowledgement(&identity))?;
+    let (client, mut peer) = UnixStream::pair()?;
+    peer.write_all(&expected)?;
+    drop(peer);
+    let observed = read_agent_drain_response(client)?;
+    assert_eq!(observed, expected);
+    assert!(parse_agent_drain_response(
+        &identity, /*request_id*/ 17, &observed
+    )?);
+    Ok(())
+}
+
+#[test]
+fn transport_context_retains_error_kind_and_original_errno() -> TestResult {
+    // Synthetic I/O values only; no denied operation or permission probe.
+    for code in [libc::EACCES, libc::ENOTCONN, libc::ECONNRESET] {
+        let original = std::io::Error::from_raw_os_error(code);
+        let original_kind = original.kind();
+        let original_text = original.to_string();
+        let error = drain_io_error("read_response", original);
+        assert_eq!(error.kind(), original_kind);
+        assert_eq!(
+            error.to_string(),
+            format!("Agentd drain read_response: {original_text}")
+        );
+        let source = error
+            .get_ref()
+            .and_then(|value| value.downcast_ref::<DrainIoError>())
+            .ok_or_else(|| std::io::Error::other("missing original drain error"))?;
+        assert_eq!(source.source.raw_os_error(), Some(code));
+    }
     Ok(())
 }
