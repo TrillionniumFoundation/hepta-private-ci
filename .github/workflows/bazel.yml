@@ -28,9 +28,9 @@ jobs:
     # Allow the job to finish and upload its Bazel diagnostics.
     # Linux and xcode exhausted the old job budget while building cold toolchains.
     # Preserve every test deadline and target.
-    # The private repository compiles both host and target V8 graphs on cold
-    # macOS Intel runners. Keep every test's timeout and target selection intact.
-    timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && matrix.os == 'macos-15-intel' && 360 || (matrix.os == 'ubuntu-24.04' || matrix.os == 'xcode-27') && 180 || matrix.os == 'macos-15-intel' && 150 || startsWith(matrix.os, 'macos-') && 90 || 60 }}
+    # Cold Linux LLVM/V8 builds also exceeded three hours in the private repository.
+    # Preserve every target and test deadline while allowing the job to finish.
+    timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && (matrix.os == 'macos-15-intel' || matrix.os == 'ubuntu-24.04') && 360 || (matrix.os == 'ubuntu-24.04' || matrix.os == 'xcode-27') && 180 || matrix.os == 'macos-15-intel' && 150 || startsWith(matrix.os, 'macos-') && 90 || 60 }}
     strategy:
       fail-fast: false
       matrix:
@@ -501,8 +501,9 @@ jobs:
 
   clippy:
     # The observed platforms were still compiling their full cold lint graphs.
-    # Use smaller Windows headroom without removing any lint flag or target.
-    timeout-minutes: ${{ matrix.os == 'windows-latest' && 90 || (matrix.os == 'ubuntu-24.04' || matrix.os == 'xcode-27') && 180 || 60 }}
+    # The private Linux LLVM/V8 lint graph exceeded three hours; keep its full target set.
+    # Other platforms retain their existing budgets and lint flags.
+    timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && matrix.os == 'ubuntu-24.04' && 360 || matrix.os == 'windows-latest' && 90 || (matrix.os == 'ubuntu-24.04' || matrix.os == 'xcode-27') && 180 || 60 }}
     strategy:
       fail-fast: false
       matrix:
@@ -615,9 +616,9 @@ jobs:
         uses: ./.github/actions/check-clean-worktree
 
   verify-release-build:
-    # Cold release-configuration checks need toolchain build headroom.
+    # The private Linux release graph exceeded three hours of cold LLVM/V8 compilation.
     # Keep debug-assertion flags, native ABI selection, and every release target.
-    timeout-minutes: ${{ matrix.os == 'windows-latest' && 90 || (matrix.os == 'ubuntu-24.04' || matrix.os == 'xcode-27') && 180 || 60 }}
+    timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && matrix.os == 'ubuntu-24.04' && 360 || matrix.os == 'windows-latest' && 90 || (matrix.os == 'ubuntu-24.04' || matrix.os == 'xcode-27') && 180 || 60 }}
     strategy:
       fail-fast: false
       matrix:
