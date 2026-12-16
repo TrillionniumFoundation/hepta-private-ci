@@ -29,7 +29,12 @@ pub(super) struct Fixture {
 
 impl Fixture {
     pub(super) async fn close(self) -> Result<(), Box<dyn std::error::Error>> {
-        let Self { directory, store, writer, .. } = self;
+        let Self {
+            directory,
+            store,
+            writer,
+            ..
+        } = self;
         drop(writer);
         store.close().await;
         directory.close()?;

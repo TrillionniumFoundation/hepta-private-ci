@@ -11,8 +11,8 @@ use crate::episodic_test_support::SourceWitness;
 use crate::episodic_test_support::TestResult;
 
 #[tokio::test]
-async fn recovered_episodic_pool_rejects_implicit_commit_after_uncertain_settlement()
--> TestResult {
+async fn recovered_episodic_pool_rejects_implicit_commit_after_uncertain_settlement() -> TestResult
+{
     let Fixture {
         directory,
         store,
@@ -47,10 +47,16 @@ async fn recovered_episodic_pool_rejects_implicit_commit_after_uncertain_settlem
     let result = sqlx::query("CREATE TABLE refused_recovery_commit (value INTEGER)")
         .execute(&recovered.pool)
         .await;
-    assert!(result.is_err(), "recovered connection must retain the commit interlock");
+    assert!(
+        result.is_err(),
+        "recovered connection must retain the commit interlock"
+    );
     if let Err(error) = result {
         assert_eq!(
-            error.as_database_error().and_then(|error| error.code()).as_deref(),
+            error
+                .as_database_error()
+                .and_then(|error| error.code())
+                .as_deref(),
             Some("531")
         );
     }
