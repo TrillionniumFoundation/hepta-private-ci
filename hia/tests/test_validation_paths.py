@@ -7,6 +7,7 @@ import stat
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -16,7 +17,7 @@ from validation_paths import create_validation_temporary_directory
 @unittest.skipUnless(sys.platform == "linux", "native qualification currently targets Linux")
 class ValidationTemporaryDirectoryTests(unittest.TestCase):
     def test_deep_evidence_paths_keep_real_socket_fixtures_short_and_isolated(self):
-        with tempfile.TemporaryDirectory(prefix="hia-paths-", dir="/tmp") as root:
+        with tempfile.TemporaryDirectory(prefix="hia-paths-") as root:
             output = Path(root) / ("long-evidence-directory-" * 5)
             output.mkdir()
             records = []
@@ -45,6 +46,20 @@ class ValidationTemporaryDirectoryTests(unittest.TestCase):
             finally:
                 for record in records:
                     shutil.rmtree(record["path"])
+
+    def test_rejects_shared_and_symlinked_bases_before_allocating_a_job(self):
+        with tempfile.TemporaryDirectory(prefix="hia-base-") as root:
+            shared = Path(root) / "shared"
+            shared.mkdir(mode=0o755)
+            shared.chmod(0o755)
+            alias = Path(root) / "alias"
+            alias.symlink_to(shared, target_is_directory=True)
+            for base in (shared, alias):
+                with self.subTest(base=str(base)):
+                    with patch.dict(os.environ, {"HIA_VALIDATION_TMP_ROOT": str(base)}):
+                        with self.assertRaisesRegex(ValueError, "private directory"):
+                            create_validation_temporary_directory(Path(root))
+                    self.assertEqual(list(shared.iterdir()), [])
 
 
 if __name__ == "__main__":
