@@ -1,0 +1,663 @@
+{
+  "schema": "codex.hia.joint-module-roles.v1",
+  "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+  "integration_baseline": "5d2675d280af50bc653fcd5dddec83af27f2c699",
+  "historical_qualification_transferred": false,
+  "qualification_policy": "Build, ABI, current consumer and installed product results are produced independently for the current committed tree. Source selection does not transfer historical passes.",
+  "modules": [
+    {
+      "module": "seek_sequence",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/seek_sequence.hepta",
+      "production_link_sites": [
+        "codex-rs/apply-patch/build.rs"
+      ],
+      "production_entry": "seek_sequence",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "a67e4089177b94a1b4bb0f066c8f0faff76c666c",
+      "source_sha256": "6e5933d271073e4bb526c26e269863c8347eb14e4461d6d9e380cc5f3753f71c"
+    },
+    {
+      "module": "utf8_boundaries",
+      "role": "retained_oracle_only",
+      "production_protocol_superseded": true,
+      "replacement": "utf8_prefix",
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/utf8_boundaries.hepta",
+      "production_link_sites": [],
+      "production_entry": "take_bytes_at_char_boundary",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "fad44da7e56a70b94b823a1acaf85fc1c74a6b04",
+      "source_sha256": "52afe38653a3c145a7f25c457f06d276e9b06ee5e4a7f19d670dcd635fe027a3"
+    },
+    {
+      "module": "utf8_prefix",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/utf8_prefix.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/string/build.rs"
+      ],
+      "production_entry": "take_bytes_at_char_boundary",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "353dd2d16f0dbd9189e702d93d5b8da21645d727",
+      "source_sha256": "a80d29ca048d723232e9178c8960959a6908ce30d182f26cece2208d244db2e9"
+    },
+    {
+      "module": "metric_tag",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/metric_tag.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/string/build.rs"
+      ],
+      "production_entry": "sanitize_metric_tag_value",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "c148420d5422a7e81260b44f5d5ec76cbdcc510e",
+      "source_sha256": "00859a6a0e9f43f25dd43bd73cdc563a7fc9f02dc6d66d84cbfac6e54ce24abe"
+    },
+    {
+      "module": "markdown_location",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/markdown_location.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/string/build.rs"
+      ],
+      "production_entry": "normalize_markdown_hash_location_suffix",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "71cd6f3e0bc9e4f27ed6ce1979946fb9e284eb2a",
+      "source_sha256": "7e7ac2af1e42cea783aaed234da18bc6fb4f6df4a952b501e94ea2e728feeebe"
+    },
+    {
+      "module": "ascii_json_fragment",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/ascii_json_fragment.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/string/build.rs"
+      ],
+      "production_entry": "AsciiJsonFormatter::write_string_fragment",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "fd48b7ad074fb48496eece4a4c484e7329d2b479",
+      "source_sha256": "97990d5e58da77639dfd248f62e0b77597e060b4bd5b188b3f30ffc7f0f8df5a"
+    },
+    {
+      "module": "truncate",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/truncate.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/string/build.rs"
+      ],
+      "production_entry": "codex-rs/utils/string/src/truncate.rs",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "e3e1b632507592422e4d62a110865ccab06d76bf",
+      "source_sha256": "9eb40af80a77e5c7658de82cb13580e133931c0273a9cb0466e43c25bc2d1744"
+    },
+    {
+      "module": "token_budget",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "u64-pair-to-u64-v1",
+      "hia_source": "hia/token_budget.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/string/build.rs"
+      ],
+      "production_entry": "codex-rs/utils/string/src/truncate.rs",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "67ebbc7ceaa9acdef2ab25512509649649a8f539",
+      "source_sha256": "44090a84b91590a53ef3b1ffe92b7674b218044091f0ebd838d29517e3102bda"
+    },
+    {
+      "module": "source_file",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/source_file.hepta",
+      "production_link_sites": [
+        "codex-rs/apply-patch/build.rs"
+      ],
+      "production_entry": "codex-rs/apply-patch/src/text_file.rs",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "c69934fbfb5acc1d08b2d37f596554d439522e73",
+      "source_sha256": "773bd290570ecd9e404ea3a393a2974981f4ac3f194daf452d79ffc21af71d70"
+    },
+    {
+      "module": "file_update",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/file_update.hepta",
+      "production_link_sites": [
+        "codex-rs/apply-patch/build.rs"
+      ],
+      "production_entry": "codex-rs/apply-patch/src/file_update.rs",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "b20d0ba7a397adc7914ef1935d8e2c0d0f7bf956",
+      "source_sha256": "aaf5a14f8ba8627275b406c1f5ad26fffc6628048b68cdac7d732013491a2ddc"
+    },
+    {
+      "module": "parser",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/parser.hepta",
+      "production_link_sites": [
+        "codex-rs/apply-patch/build.rs"
+      ],
+      "production_entry": null,
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "5da0349922c7be57b3914315dd29a805c63a054f",
+      "source_sha256": "4bc5c33576b56b27214d21dae686a7242f81ea01ac81516bd0be6583424b827f"
+    },
+    {
+      "module": "patch_effects",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/patch_effects.hepta",
+      "production_link_sites": [
+        "codex-rs/apply-patch/build.rs"
+      ],
+      "production_entry": "codex-rs/apply-patch/src/lib.rs",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "3e9b0085d2513345424759ee0864844549ccbfc6",
+      "source_sha256": "3fa4152c1737970f67d4ab24594870c38f3f03a774ffa151a256da6cf3c026b8"
+    },
+    {
+      "module": "unified_diff",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/unified_diff.hepta",
+      "production_link_sites": [
+        "codex-rs/apply-patch/build.rs"
+      ],
+      "production_entry": "unified_diff_from_chunks_with_context_and_mode",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "ec798a500a6164c30783584b4dcd7693851563f4",
+      "source_sha256": "36e347f329d061af2e6f45fbd7f0897b3c0a870a54b3d05090b335bfbce72ef5"
+    },
+    {
+      "module": "patch_summary",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/patch_summary.hepta",
+      "production_link_sites": [
+        "codex-rs/apply-patch/build.rs"
+      ],
+      "production_entry": "print_summary",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "e3b62b1fc21081bfd4f388be9ebdd3b8fc630564",
+      "source_sha256": "50dd79660f44dd6ed5bcaf835364478875528a2050fdaad2199077b74529b84e"
+    },
+    {
+      "module": "patch_application",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/patch_application.hepta",
+      "production_link_sites": [
+        "codex-rs/apply-patch/build.rs"
+      ],
+      "production_entry": "codex-rs/apply-patch/src/lib.rs",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "bbbd784b703ab74a0aa7a9bcfdca9373c169865b",
+      "source_sha256": "bdb1c92db9470c2f6d4b5208ac72107538a3e29a4dbe14c0390bc25db6b907ae"
+    },
+    {
+      "module": "patch_standalone",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/patch_standalone.hepta",
+      "production_link_sites": [
+        "codex-rs/apply-patch/build.rs"
+      ],
+      "production_entry": "codex-rs/apply-patch/src/standalone_executable.rs",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "b63dd7a6dcc6be64da5e52a32e2c48059bd46b94",
+      "source_sha256": "328598b4d03b2852329d780500a9135c2c990a260926b480bbf97e2a75afc263"
+    },
+    {
+      "module": "uuid_find",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/uuid_find.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/string/build.rs"
+      ],
+      "production_entry": "codex-rs/utils/string/src/lib.rs",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "3065a3c76a4b10589b6b5475eab304f78ed2a0e8",
+      "source_sha256": "796df10f9f61aa1422fe7361f34ee171b137e1062cf3acf88a4fe15d91bcd778"
+    },
+    {
+      "module": "template_parse",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/template_parse.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/template/build.rs"
+      ],
+      "production_entry": "codex-rs/utils/template/src/lib.rs",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "e557da731fb611ae2a8af7cbcabc0e9b342acdc3",
+      "source_sha256": "7e9d067faf27c0fff4863b880e5f429a2e430bdedbe9c29268c1b0159f880f8b"
+    },
+    {
+      "module": "template_render",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/template_render.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/template/build.rs"
+      ],
+      "production_entry": "codex-rs/utils/template/src/lib.rs",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "cab8c72fab3e99c3aedd6247252f89e69721cc3a",
+      "source_sha256": "55fb74a3573ae586d3c234725c58c038accb56c7424d59ed45edaceced48ef81"
+    },
+    {
+      "module": "template_index",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/template_index.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/template/build.rs"
+      ],
+      "production_entry": "Template placeholder ordering/deduplication through HIAIndexBuilder",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "c3a8e70b7427831150bb03aa083e8d85d4dcda1b",
+      "source_sha256": "e839d8dcbd7ec81721b79b6cdba490a3e951b1eab55f29d04e11e61c8f12575a"
+    },
+    {
+      "module": "uuid_matches",
+      "role": "retained_oracle_only",
+      "production_protocol_superseded": true,
+      "replacement": "uuid_find",
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/uuid_matches.hepta",
+      "production_link_sites": [],
+      "production_entry": "find_uuids",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "2a8b83b8554bb10a0ea70f6a46e8188b24289533",
+      "source_sha256": "e116c61efea7c0fbc5ba7f9589e3e0ca6e7b4b653f3fb2ba9f788ad3709fcea0"
+    },
+    {
+      "module": "template_parser",
+      "role": "retained_oracle_only",
+      "production_protocol_superseded": true,
+      "replacement": "template_parse",
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/template_parser.hepta",
+      "production_link_sites": [],
+      "production_entry": "Template::parse",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "c2c88f635ee5937f3ee258d906e612c89a9c556a",
+      "source_sha256": "7ac923fac32fef0cac8c8c671cf5b11f6e5b904e86e1511422f8c522738b3fe1"
+    },
+    {
+      "module": "prefix_match",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/prefix_match.hepta",
+      "production_link_sites": [
+        "codex-rs/execpolicy/build.rs"
+      ],
+      "production_entry": "PrefixPattern::matches_prefix",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "0842617d0ed4a9f55eba166765613a5e48eb5634",
+      "source_sha256": "5502f02c6b7e18cb88ca48323d3cebcd9bf95e43f8557556f52bfb39fad215ee"
+    },
+    {
+      "module": "prefix_admission",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "u64-pair-to-u64-v1",
+      "hia_source": "hia/prefix_admission.hepta",
+      "production_link_sites": [
+        "codex-rs/execpolicy/build.rs"
+      ],
+      "production_entry": "PrefixPattern::matches_prefix count admission",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "5ed3841a965c449ae533e60d09ddc0002de68317",
+      "source_sha256": "2ad0a3454b58901fa52c3dd48dd37e4b18e38560c97f279aab755f1a31383cdb"
+    },
+    {
+      "module": "policy_summary",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/policy_summary.hepta",
+      "production_link_sites": [
+        "codex-rs/execpolicy/build.rs"
+      ],
+      "production_entry": "Evaluation::from_matches / Evaluation::is_match / CLI result reduction",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "0a857aecab7c39282d0738d19a7b40835d79f3f6",
+      "source_sha256": "f6b6f44bffaf5984116d6c5b3b3e0b619c5a944b0becd9a3e4bd7c6dbc9cc5ef"
+    },
+    {
+      "module": "network_domains",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/network_domains.hepta",
+      "production_link_sites": [
+        "codex-rs/execpolicy/build.rs"
+      ],
+      "production_entry": "Policy::compiled_network_domains / upsert_domain",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "fbe14a9d681b3dd8e481b8de9b281a76d96d2f2d",
+      "source_sha256": "7ef166afa54278b0ec0957a9e210141cc58ca31652518a5d127ffff4a0eb9859"
+    },
+    {
+      "module": "allowed_prefixes",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/allowed_prefixes.hepta",
+      "production_link_sites": [
+        "codex-rs/execpolicy/build.rs"
+      ],
+      "production_entry": "Policy::get_allowed_prefixes / render_pattern_token",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "f9462d04819f238fa758a8f898cae14490ba91c0",
+      "source_sha256": "257184be5851e53a4c95deb70dc7e980a7dbafa131a4562cb9b6274c00116fc0"
+    },
+    {
+      "module": "command_dispatch",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/command_dispatch.hepta",
+      "production_link_sites": [
+        "codex-rs/execpolicy/build.rs"
+      ],
+      "production_entry": "Policy::matches_for_command / check_matches / match_with_heuristics",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "56a5dea620cbe0589aa465e4066145ff94599d6d",
+      "source_sha256": "b45b7592b5df2df5fee21ccec693fc9c8e12f445c3883a96b1ab7581cdf4a9c7"
+    },
+    {
+      "module": "network_host",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/network_host.hepta",
+      "production_link_sites": [
+        "codex-rs/execpolicy/build.rs"
+      ],
+      "production_entry": "normalize_network_rule_host",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "a8ec3308fe5de16a6e83050a9b72a4d0df7d23ac",
+      "source_sha256": "752c579a495e8bbbd044a214ea9325692fe43f31efc073f70f1fb1c4969cdb1b"
+    },
+    {
+      "module": "output_lines",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/output_lines.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/string/build.rs"
+      ],
+      "production_entry": "codex_utils_string::count_lines, used by formatted_truncate_text",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "698cccefdbd04c83dc52c9680a71637d7e41aa77",
+      "source_sha256": "9abf072acb819d8a85c8d51ed078d8b0ebce963b80cf53d610de010203f995d0"
+    },
+    {
+      "module": "output_item_budget",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/output_item_budget.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/output-truncation/build.rs"
+      ],
+      "production_entry": "codex_utils_output_truncation::truncate_function_output_items_with_policy; Core history/code-mode callers through codex-core/hia-native and the CLI feature",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "ae957a5f1826bf4352662ddef54697b19b23cf5f",
+      "source_sha256": "4700c1fd61778ef0eaf479f7be8ada24d9a65daff5e65324a504fb51f867c814"
+    },
+    {
+      "module": "format_env_display",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/format_env_display.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/cli/build.rs"
+      ],
+      "production_entry": "codex_utils_cli::format_env_display; two CLI MCP views and the TUI MCP environment view",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "0f24969be5dc22f29e5b7b58cc0e0ec19e3acfdc",
+      "source_sha256": "03e02924aa02c32e52027a321af777ad6ddc5bc4cb622c0b2fad949be4d5e922"
+    },
+    {
+      "module": "citation_stream_parser",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/citation_stream_parser.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/stream-parser/build.rs"
+      ],
+      "production_entry": "codex_utils_stream_parser::CitationStreamParser push_str/finish and strip_citations; AssistantTextStreamParser and Core streaming/finalization callers through codex-core/hia-native and the existing CLI feature",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "e0c936e7c646c0f1aa903b47ba96acb27be74601",
+      "source_sha256": "a73619f953b10636e6201515fb324f5a9dcf0806df5ccd968dd3eda5b028b354"
+    },
+    {
+      "module": "proposed_plan_parser",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/proposed_plan_parser.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/stream-parser/build.rs"
+      ],
+      "production_entry": "codex_utils_stream_parser::ProposedPlanParser push_str/finish, strip_proposed_plan_blocks and extract_proposed_plan_text; existing AssistantTextStreamParser and Core streaming/finalization callers through the existing codex-core and CLI hia-native feature route",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "31e29d47a34f5db006319bf1b60c3285564e94c6",
+      "source_sha256": "b8abe8bee8dc945bacd313f201af792b56134ad2d867231da43e91fafd64b755"
+    },
+    {
+      "module": "fuzzy_match",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/fuzzy_match.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/fuzzy-match/build.rs"
+      ],
+      "production_entry": "codex_utils_fuzzy_match::fuzzy_match, selected by codex-utils-fuzzy-match/hia-native and forwarded by the existing TUI/CLI feature route; existing ranking and scalar-index highlight consumers retain their APIs",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "27c9136b4dd3229a9c4536164b06af61acf90e3e",
+      "source_sha256": "db0747f09baab8bdb477118059895b7a49fade002b573256e0aab730d131b661"
+    },
+    {
+      "module": "utf8_stream",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/utf8_stream.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/stream-parser/build.rs"
+      ],
+      "production_entry": "Public Utf8StreamParser<P> byte validation through hia-native; original generic inner parser and container effects remain in Rust.",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "1ca698b92767507ff68de4b7fad120079a044c83",
+      "source_sha256": "00e8aa9e262d0cff4685c6755671495eaf60111401dd5e477c864a19a3388e63"
+    },
+    {
+      "module": "inline_hidden_tag",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/inline_hidden_tag.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/stream-parser/build.rs"
+      ],
+      "production_entry": "Public InlineHiddenTagParser<T> generic delimiter decisions through hia-native; original generic fields, containers and effect order remain in Rust.",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "b0a2502a5c95dbe1f888b8ef82412a8445d7a257",
+      "source_sha256": "4170045f784ac4c9ffd1f48e0d6ae78b82d49a092863afc28499598c7289d879"
+    },
+    {
+      "module": "assistant_text",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/assistant_text.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/stream-parser/build.rs"
+      ],
+      "production_entry": "AssistantTextParser::push_str/finish and AssistantTextChunk::is_empty use HIA commands; Rust retains child parsers and owned containers.",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "b2776c361809ac045b7805be9d069ecfb0040c01",
+      "source_sha256": "849d40266d15d7b0c92a6be427b4806f515eff347006d08bacd567845f6171df"
+    },
+    {
+      "module": "stream_text_helpers",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/stream_text_helpers.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/stream-parser/build.rs"
+      ],
+      "production_entry": "StreamTextChunk<T>::is_empty, strip_citations, strip_proposed_plan_blocks, extract_proposed_plan_text and ProposedPlanParser segment mapping use HIA decisions; Rust retains owned containers and commanded effects.",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "8e7153941770317e4a05ba2cea46ba6cc67ac63b",
+      "source_sha256": "716545f02d5e68e86fadd56442c2ca8285d07198c86182b29d703ec3cf3ffce9"
+    },
+    {
+      "module": "output_text_helpers",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/output_text_helpers.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/output-truncation/build.rs"
+      ],
+      "production_entry": "formatted_truncate_text, truncate_text, formatted_truncate_text_content_items_with_policy and approx_tokens_from_byte_count_i64 use HIA decisions; Rust retains original child calls, containers and commanded effects.",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "08617fe4dde98dd7c0ee59b36e8e5430acaad417",
+      "source_sha256": "4ce1c6f9608a0c10fe55a4b06caebc960d8965e2d9590429b1e2f5f183a0007d"
+    },
+    {
+      "module": "responses_dispatch",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/responses_dispatch.hepta",
+      "production_link_sites": [
+        "codex-rs/codex-api/build.rs"
+      ],
+      "production_entry": "process_responses_event_with_diagnostics for ordinary SSE, and process_responses_event for WebSocket, select HIA event/failure decisions; HTTP/TLS, serde and async I/O remain Rust.",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "45379f76812467037347c4c899215d0f0e0b86fb",
+      "source_sha256": "a4c1af199c466d62783469e8b88049e2db42f995cd81a50dc70d839106977203"
+    },
+    {
+      "module": "responses_stream_state",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/responses_stream_state.hepta",
+      "production_link_sites": [
+        "codex-rs/codex-api/build.rs"
+      ],
+      "production_entry": "spawn_response_stream / process_sse_with_treatment call responses_stream_state::run; HIA selects lifecycle/error-retention/termination commands and Rust performs checked payload effects.",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "32a57e8a6e8da71925a1bc7313dd5c8016039b8c",
+      "source_sha256": "ad2d23f86faef4825091ba7e1fb9dff09d8ab4c63ee3939c7fd53ff8e740a9a3"
+    },
+    {
+      "module": "responses_websocket_state",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/responses_websocket_state.hepta",
+      "production_link_sites": [
+        "codex-rs/codex-api/build.rs"
+      ],
+      "production_entry": "ResponsesWebsocketConnection::stream_request_with_optional_dispatch invokes the HIA-command effect driver; outer connection retention consumes the checked HIA terminal command.",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "6827d8bbb53bc6bcdf3065cebd7bd37abe418d1e",
+      "source_sha256": "2d520c813cc5e22f1884bebf74cdf28717b6a73e57c02b08d45e71a9faca1dea"
+    },
+    {
+      "module": "request_retry",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/request_retry.hepta",
+      "production_link_sites": [
+        "codex-rs/codex-client/build.rs"
+      ],
+      "production_entry": "RetryOn::next_retry_attempt is consumed by run_with_retry and Provider/Core retry callers before host effects.",
+      "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
+      "source_git_blob": "0a36a209a65de3b2aa6a320854ec050c4a5f2cd0",
+      "source_sha256": "03316045c7bfc63be0aa4865f4141141154fba1475d7c60c1aaf0cb5e959e413"
+    }
+  ]
+}
