@@ -658,6 +658,28 @@
       "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
       "source_git_blob": "0a36a209a65de3b2aa6a320854ec050c4a5f2cd0",
       "source_sha256": "03316045c7bfc63be0aa4865f4141141154fba1475d7c60c1aaf0cb5e959e413"
+    },
+    {
+      "module": "wire_negotiation",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/wire_negotiation.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "codex_hepta_wire::negotiate with current domain errors and validated native result",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-wire",
+          "path": "codex-rs/hepta-wire"
+        }
+      ],
+      "raw_abi_gate": "test_wire_negotiation_abi.py",
+      "source_revision": "483277f1d82cc668ad7e22fe973c598b79e386fd",
+      "source_git_blob": "830bf2e0ebcd70f3d125b86e84ae2fffb9cb1333",
+      "source_sha256": "15652f6fdc0226b7f59fb2792ac91e65c64319300007378b7171c54de532fe94"
     }
   ]
 }
