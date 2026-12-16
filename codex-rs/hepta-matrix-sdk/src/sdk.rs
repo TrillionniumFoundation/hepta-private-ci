@@ -25,11 +25,11 @@ use crate::content::outbound_message_content;
 // Retain the existing session persistence, durable sync and error classifiers
 // byte-for-byte. This module and its Client type cannot escape the facade.
 mod implementation {
-    include!("sdk_implementation.rs");
-
     pub(super) fn classify_send_error(error: &MatrixSdkTransportError) -> MatrixTransportError {
         classify_sdk_send_error(error)
     }
+
+    include!("sdk_implementation.rs");
 }
 
 pub use implementation::MatrixSdkError;
@@ -130,6 +130,12 @@ impl MatrixOutboundTransport for MatrixSdkClient {
         // This body is lazy: all physical work begins when the final gate polls
         // the future after another live authority/session/deadline check.
         Box::pin(async move {
+            #[cfg(feature = "qualification-failpoints")]
+            let qualification_send = self
+                .inner
+                .qualification_sync_gate()
+                .before_send(self.paths().root(), record)
+                .map_err(|_| MatrixTransportError::Permanent)?;
             let config = self.config();
             if !config.binding.allowed_rooms.contains(&record.room_id)
                 || record.binding_revision != config.binding.revision
@@ -158,14 +164,19 @@ impl MatrixOutboundTransport for MatrixSdkClient {
             let event_id = MatrixEventId::parse(response.response.event_id.as_str())
                 .map_err(|_| MatrixTransportError::ResponseLost)?;
             #[cfg(feature = "qualification-failpoints")]
-            if crate::qualification::consume_post_send_pre_mark_ack_drop(
-                self.paths().root(),
-                record,
-                &event_id,
-            )
-            .map_err(|_| MatrixTransportError::ResponseLost)?
             {
-                return Err(MatrixTransportError::ResponseLost);
+                let dropped = crate::qualification::consume_post_send_pre_mark_ack_drop(
+                    self.paths().root(),
+                    record,
+                    &event_id,
+                )
+                .map_err(|_| MatrixTransportError::ResponseLost)?;
+                qualification_send
+                    .response(record, &event_id, dropped)
+                    .map_err(|_| MatrixTransportError::ResponseLost)?;
+                if dropped {
+                    return Err(MatrixTransportError::ResponseLost);
+                }
             }
             Ok(event_id)
         })

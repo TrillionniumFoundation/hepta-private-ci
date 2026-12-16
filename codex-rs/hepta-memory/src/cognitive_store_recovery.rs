@@ -216,11 +216,16 @@ impl CognitiveStore {
             cleanup_candidate_sidecars(&candidate)?;
             protect_database_file(&candidate)
                 .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?;
+            #[cfg(not(windows))]
             std::fs::File::open(&candidate)
                 .and_then(|file| file.sync_all())
                 .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?;
+            #[cfg(not(windows))]
             std::fs::File::open(&canonical_root)
                 .and_then(|directory| directory.sync_all())
+                .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?;
+            #[cfg(windows)]
+            super::windows::sync_recovery_candidate(&canonical_root, &candidate)
                 .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?;
 
             let pool = config
@@ -290,14 +295,18 @@ fn reconcile_failed_recovery_candidate(
     // an error. In that state publication durability is unknown: never launder
     // it into ordinary Unavailable and never delete the possibly-active
     // generation. A later trusted recovery ceremony must reconcile it.
-    let active = resolve_active_database_path(root).ok();
-    if active.as_deref() == Some(candidate) {
-        return CognitiveRecoveryError::Indeterminate(format!(
+    match resolve_active_database_path(root) {
+        Ok(active) if active == candidate => CognitiveRecoveryError::Indeterminate(format!(
             "active generation publication became ambiguous after pointer rename: {error}"
-        ));
+        )),
+        Ok(_) => {
+            cleanup_recovery_candidate(candidate);
+            error
+        }
+        Err(resolution_error) => CognitiveRecoveryError::Indeterminate(format!(
+            "active generation publication could not be resolved: {error}; pointer resolution failed: {resolution_error}"
+        )),
     }
-    cleanup_recovery_candidate(candidate);
-    error
 }
 
 fn cleanup_candidate_sidecars(path: &std::path::Path) -> Result<(), CognitiveRecoveryError> {
@@ -359,7 +368,7 @@ fn recovery_error(error: SqliteRecoveryError) -> CognitiveRecoveryError {
     }
 }
 
-async fn capture(
+pub(crate) async fn capture(
     connection: &mut SqliteConnection,
     owner: &AgentId,
 ) -> Result<CognitiveRecoveryAnchor, CognitiveStoreError> {
@@ -622,3 +631,7 @@ async fn capture(
 #[cfg(test)]
 #[path = "cognitive_store_recovery_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "cognitive_store_recovery_publication_tests.rs"]
+mod publication_tests;

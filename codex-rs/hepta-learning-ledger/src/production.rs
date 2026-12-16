@@ -61,6 +61,13 @@ mod historical_append;
 pub use historical_append::HistoricalAppendReceiptV1;
 pub use historical_append::HistoricalAppendStateV1;
 
+#[path = "feedback_projection.rs"]
+mod feedback_projection;
+pub use feedback_projection::FeedbackProjectionError;
+pub use feedback_projection::FeedbackReplayProfileV1;
+pub use feedback_projection::TerminalFeedbackProjectionV1;
+pub use feedback_projection::TerminalFeedbackSampleV1;
+
 const MAX_PRODUCTION_CANDIDATES: usize = 128;
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -258,6 +265,26 @@ impl LedgerWriter {
         Ok(self.backend.core()?.records().to_vec())
     }
 
+    /// Observe the two retained files for qualification without reopening paths,
+    /// releasing locks, repairing history, or changing either cursor.
+    /// Each file is bounded to 8 MiB; segmented backends are explicitly unsupported.
+    #[cfg(feature = "qualification-state-observation")]
+    pub fn durable_file_bytes_for_qualification(
+        &mut self,
+    ) -> Result<(Vec<u8>, Vec<u8>), ProductionLedgerError> {
+        let ledger_bytes = match &mut self.backend {
+            LedgerBackend::Durable(ledger) => ledger
+                .bytes_for_qualification()
+                .map_err(DurableLedgerError::from)?,
+            LedgerBackend::Segmented(_) => return Err(ProductionLedgerError::UnsupportedBackend),
+        };
+        let witness_bytes = self
+            .witness
+            .bytes_for_qualification()
+            .map_err(DurableLedgerError::from)?;
+        Ok((ledger_bytes, witness_bytes))
+    }
+
     /// Verify that a currently active authenticated Decision binds this exact
     /// product run identity to the supplied learning episode. Product callers
     /// use this before recording externally observed outcomes so a terminal fact
@@ -282,6 +309,72 @@ impl LedgerWriter {
         } else {
             Err(ProductionLedgerError::Binding(
                 "active decision run/episode binding",
+            ))
+        }
+    }
+
+    /// Verify the complete active intelligence Decision identity before an
+    /// Outcome append. This closes run/episode-only substitution: snapshot,
+    /// selected candidate and decision support must all match the active fact.
+    pub fn verify_active_intelligence_decision_binding(
+        &self,
+        record_id: &StableId,
+        episode_id: &StableId,
+        run_snapshot_digest: Digest32,
+        selected_candidate_id: &StableId,
+        decision_digest: Digest32,
+    ) -> Result<(), ProductionLedgerError> {
+        let ledger = self.backend.core()?;
+        if ledger
+            .active_record_by_id(record_id)?
+            .is_some_and(|record| {
+                matches!(
+                    &record.event,
+                    LedgerEvent::AuthenticatedDecisionV2(value)
+                        if &value.record_id == record_id
+                            && &value.episode_id == episode_id
+                            && value.run_snapshot_digest == run_snapshot_digest
+                            && &value.selected_candidate_id == selected_candidate_id
+                            && value.support_digest == decision_digest
+                )
+            })
+        {
+            Ok(())
+        } else {
+            Err(ProductionLedgerError::Binding(
+                "active intelligence decision binding",
+            ))
+        }
+    }
+
+    /// Check the recorded run relationship for historical Outcome reconciliation.
+    ///
+    /// This includes revoked history and grants no current append authority.
+    /// New Outcome admission must use the active check and normal signed append.
+    pub fn verify_recorded_intelligence_decision_binding(
+        &self,
+        record_id: &StableId,
+        episode_id: &StableId,
+        run_snapshot_digest: Digest32,
+        selected_candidate_id: &StableId,
+        decision_digest: Digest32,
+    ) -> Result<(), ProductionLedgerError> {
+        let ledger = self.backend.core()?;
+        if ledger.record_by_id(record_id)?.is_some_and(|record| {
+            matches!(
+                &record.event,
+                LedgerEvent::AuthenticatedDecisionV2(value)
+                    if &value.record_id == record_id
+                        && &value.episode_id == episode_id
+                        && value.run_snapshot_digest == run_snapshot_digest
+                        && &value.selected_candidate_id == selected_candidate_id
+                        && value.support_digest == decision_digest
+            )
+        }) {
+            Ok(())
+        } else {
+            Err(ProductionLedgerError::Binding(
+                "recorded intelligence decision binding",
             ))
         }
     }

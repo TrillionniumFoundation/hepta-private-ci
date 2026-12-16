@@ -6,6 +6,7 @@ mod authbus;
 mod capabilities;
 mod evidence;
 pub mod frozen_credit;
+mod objective_history;
 pub use authbus::AuthBusObjectiveBody;
 pub use authbus::AuthBusObjectiveIngress;
 pub use authbus::AuthBusTextBody;
@@ -29,6 +30,12 @@ pub use evidence::KernelEvidenceResult;
 pub use evidence::KernelEvidenceVerifyV1;
 pub use evidence::MAX_KERNEL_EVIDENCE_ENVELOPE_BYTES;
 pub use evidence::MAX_KERNEL_EVIDENCE_REQUIRED_ROLES;
+pub use objective_history::ObjectiveAdmissionOutcome;
+pub use objective_history::ObjectiveAdmissionPublication;
+pub use objective_history::ObjectiveAdmissionQuery;
+pub use objective_history::ObjectiveAdmissionUnknownReason;
+pub use objective_history::ObjectiveJournalAnchor;
+pub use objective_history::ObjectivePublicationOutcome;
 
 use std::path::PathBuf;
 
@@ -339,7 +346,7 @@ impl AgentdRequest {
             method: AgentdMethod::AutomationExecuteEffect {
                 intent,
                 wire_payload_hex,
-                signed_grant,
+                signed_grant: Box::new(signed_grant),
                 command_id,
             },
         }
@@ -581,6 +588,9 @@ pub enum AgentdMethod {
     ObjectiveStart {
         request: AuthBusObjectiveIngress,
     },
+    ObjectiveAdmission {
+        query: ObjectiveAdmissionQuery,
+    },
     AuthBusText {
         request: AuthBusTextIngress,
     },
@@ -652,7 +662,7 @@ pub enum AgentdMethod {
     AutomationExecuteEffect {
         intent: AuthorizedEffectIntent,
         wire_payload_hex: String,
-        signed_grant: SignedFinalUseGrant,
+        signed_grant: Box<SignedFinalUseGrant>,
         command_id: String,
     },
     AutomationReconcileEffect {
@@ -714,11 +724,56 @@ pub enum AutomationEffectReconcileState {
     ProvenAbsent,
 }
 
+/// Current read-only Chain observation attached to an already-owned effect.
+///
+/// This is not a provider acknowledgement, final-use token, confirmation/finality
+/// certificate, or proof that another peer did not receive the packet.  It exists
+/// so callers can distinguish an irreversible local submit fact from current
+/// active-chain state after a reorganization.
+#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct AutomationEffectChainObservation {
+    pub schema_version: u32,
+    pub block_id: String,
+    pub stored_exact: bool,
+    pub block_height: Option<u64>,
+    pub block_chainwork_hex: Option<String>,
+    pub active_tip: String,
+    pub active_tip_height: u64,
+    pub active_tip_chainwork_hex: String,
+    pub active_chain_member: bool,
+    pub active_depth: Option<u64>,
+    pub active_work_depth_hex: Option<String>,
+    pub active_membership_sql_lookups: Option<u64>,
+    pub active_membership_sql_budget: u64,
+    /// Signed local confirmation policy result. This never represents
+    /// consensus finality, execution authority, or model-install authority.
+    pub confirmation_policy_min_depth: u64,
+    pub confirmation_policy_min_work_depth_hex: String,
+    pub confirmation_policy_satisfied: bool,
+    /// Exact durable provider-effect occurrence whose original wire bytes were
+    /// used for this observation. Older responses may omit this binding.
+    #[serde(default)]
+    pub provider_effect_key: Option<String>,
+    /// SHA-256 of the exact durable provider wire bytes used by packet-status.
+    /// This is an effect binding only; it grants no selection or final-use authority.
+    #[serde(default)]
+    pub payload_sha256: Option<String>,
+    pub owner_generation: u64,
+    pub local_target_only: bool,
+    pub global_absence_authority: bool,
+    pub confirmation_authority: bool,
+    pub finality_authority: bool,
+    pub execution_authority: bool,
+}
+
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct AutomationEffectReconcileSnapshot {
     pub state: AutomationEffectReconcileState,
     pub effect: Option<AutomationEffectSnapshot>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub chain: Option<AutomationEffectChainObservation>,
 }
 
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
@@ -742,6 +797,9 @@ pub enum AgentdPayload {
     Drain(DrainSnapshot),
     SessionIngress(SessionIngress),
     ObjectiveRun(ObjectiveRunAdmission),
+    ObjectiveAdmission {
+        outcome: ObjectiveAdmissionOutcome,
+    },
     ObjectiveConflict {
         run_id: String,
         conflict_digest: String,
@@ -1073,7 +1131,7 @@ mod tests {
                 read_digest: snapshot.read_digest.clone(),
                 omitted_records: snapshot.omitted_records,
                 items: snapshot.items.clone(),
-                plan: snapshot.plan.clone(),
+                plan: snapshot.plan,
             },
         };
         let bytes = serde_json::to_vec(&request).expect("serialize revalidation request");
@@ -1181,6 +1239,24 @@ mod tests {
 
     #[test]
     fn automation_effect_wire_round_trip_is_strict_and_bounded() {
+        #[derive(Serialize)]
+        struct LegacyEffectMethod<'a> {
+            #[serde(rename = "type")]
+            kind: &'static str,
+            intent: &'a AuthorizedEffectIntent,
+            wire_payload_hex: &'a str,
+            signed_grant: &'a SignedFinalUseGrant,
+            command_id: &'a str,
+        }
+
+        #[derive(Serialize)]
+        struct LegacyEffectRequest<'a> {
+            schema_version: u32,
+            request_id: u64,
+            spawn_generation: u64,
+            method: LegacyEffectMethod<'a>,
+        }
+
         let payload = b"{\"effect\":\"test\"}";
         let payload_digest = Sha256Digest::for_bytes(payload);
         let intent = AuthorizedEffectIntent {
@@ -1215,6 +1291,21 @@ mod tests {
             .iter()
             .flat_map(|byte| format!("{byte:02x}").chars().collect::<Vec<_>>())
             .collect::<String>();
+        let signed_grant_wire =
+            serde_json::to_value(&signed_grant).expect("serialize unboxed effect grant");
+        let legacy_bytes = serde_json::to_vec(&LegacyEffectRequest {
+            schema_version: AGENTD_CONTROL_SCHEMA_VERSION,
+            request_id: 11,
+            spawn_generation: 3,
+            method: LegacyEffectMethod {
+                kind: "automation_execute_effect",
+                intent: &intent,
+                wire_payload_hex: &wire_payload_hex,
+                signed_grant: &signed_grant,
+                command_id: "effect-command",
+            },
+        })
+        .expect("serialize the original by-value wire layout");
         let request = AgentdRequest::automation_execute_effect(
             11,
             3,
@@ -1224,16 +1315,29 @@ mod tests {
             "effect-command".to_string(),
         );
         let bytes = serde_json::to_vec(&request).expect("serialize effect request");
+        assert_eq!(bytes, legacy_bytes);
+        assert!(std::mem::size_of::<AgentdMethod>() < 512);
+        let method_wire = serde_json::to_value(&request.method).expect("serialize effect method");
+        assert_eq!(method_wire["type"], "automation_execute_effect");
+        assert_eq!(method_wire["signed_grant"], signed_grant_wire);
         assert!(bytes.len() as u64 <= MAX_CONTROL_FRAME_BYTES);
         assert_eq!(
             serde_json::from_slice::<AgentdRequest>(&bytes).expect("parse effect request"),
             request
         );
 
+        let mut unknown = serde_json::to_value(&request).expect("effect JSON");
+        unknown["method"]["unexpected"] = serde_json::json!(true);
+        assert!(serde_json::from_value::<AgentdRequest>(unknown).is_err());
+        let mut null_grant = serde_json::to_value(&request).expect("effect JSON");
+        null_grant["method"]["signed_grant"] = serde_json::Value::Null;
+        assert!(serde_json::from_value::<AgentdRequest>(null_grant).is_err());
+
         let response =
             AgentdPayload::AutomationEffectReconcile(AutomationEffectReconcileSnapshot {
                 state: AutomationEffectReconcileState::Indeterminate,
                 effect: None,
+                chain: None,
             });
         let response_bytes = serde_json::to_vec(&response).expect("serialize effect response");
         assert_eq!(
@@ -1244,25 +1348,40 @@ mod tests {
     }
 
     #[test]
-    fn effect_reconcile_rejects_unsupported_chain_extension() {
+    fn effect_reconcile_supports_typed_optional_chain_and_rejects_unknown_fields() {
         let wire = r#"{"state":"indeterminate","effect":null}"#;
         let expected = AutomationEffectReconcileSnapshot {
             state: AutomationEffectReconcileState::Indeterminate,
             effect: None,
+            chain: None,
         };
         assert_eq!(
             serde_json::from_str::<AutomationEffectReconcileSnapshot>(wire)
                 .expect("parse the current reconcile snapshot"),
             expected,
         );
+        assert_eq!(
+            serde_json::to_string(&expected).expect("serialize legacy shape"),
+            wire
+        );
 
         let with_chain = r#"{"state":"indeterminate","effect":null,"chain":null}"#;
-        let error = serde_json::from_str::<AutomationEffectReconcileSnapshot>(with_chain)
-            .expect_err("an unsupported chain field must not be silently ignored");
+        assert_eq!(
+            serde_json::from_str::<AutomationEffectReconcileSnapshot>(with_chain)
+                .expect("parse an explicitly absent optional observation"),
+            expected,
+        );
+        let unknown = r#"{"state":"indeterminate","effect":null,"unsupported_chain":null}"#;
+        let error = serde_json::from_str::<AutomationEffectReconcileSnapshot>(unknown)
+            .expect_err("unknown fields must not be silently ignored");
         assert!(
-            error.to_string().contains("unknown field `chain`"),
+            error
+                .to_string()
+                .contains("unknown field `unsupported_chain`"),
             "{error}"
         );
+        let malformed = r#"{"state":"indeterminate","effect":null,"chain":{}}"#;
+        assert!(serde_json::from_str::<AutomationEffectReconcileSnapshot>(malformed).is_err());
     }
 
     #[test]
@@ -1341,13 +1460,8 @@ mod tests {
             attach
         );
 
-        let cancel = AgentdRequest::run_cancel(
-            14,
-            3,
-            snapshot.run_id.clone(),
-            2,
-            "operator_request".to_string(),
-        );
+        let cancel =
+            AgentdRequest::run_cancel(14, 3, snapshot.run_id, 2, "operator_request".to_string());
         let cancel_bytes = serde_json::to_vec(&cancel).expect("serialize cancellation");
         assert!(cancel_bytes.len() as u64 <= MAX_CONTROL_FRAME_BYTES);
         assert_eq!(
@@ -1413,3 +1527,7 @@ mod tests {
 #[cfg(test)]
 #[path = "objective_tests.rs"]
 mod objective_tests;
+
+#[cfg(test)]
+#[path = "automation_effect_chain_tests.rs"]
+mod automation_effect_chain_tests;

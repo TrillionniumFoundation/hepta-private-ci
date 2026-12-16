@@ -1,0 +1,89 @@
+{
+  "schema": "hepta.cell-circuit-native-rerun.v1",
+  "candidate": "0a665e1bdf7fea3991c4bc42318a37ddd7f253ef",
+  "candidate_tree": "3417755bcf9d7e7a6a387afbcfcf9fe4d3dbb1dc",
+  "target": "/home/qian-qi/hepta-rust-audit-20261209-60d150e3/target",
+  "started_at_utc": "2026-12-09T12:53:16.829355+00:00",
+  "source_sha256": {
+    "test_native_inference_port.py": "7f3a925987fd6871351446e1a66e2940b7f44ad9b2025b7a9c51426cfb0941a7",
+    "native_inference_port.py": "acb4fd616e2d89b7f43ad9920f3e6c990ec2dcc15ff9915b1fd440e2ea314b2f",
+    "fit_router.py": "aa206c60c8dc92dbd2ac818b25bd29c544f32003a86e8a94a8ea07c475705b8f",
+    "router_math.py": "df62aff3d50ff044f92043ee06755e78aadd961b13de56e329ddccb7aa3739bb",
+    "native_driver.rs": "05a9b8636ccabee18ca8d9f79f1279f7b2d38f87aa77168f8fa805244f823d84",
+    "native_profile.rs": "06e7849fee3dd34138a0401a9e5c786a87a0fd8adb74e7f14175c7e593d3176b",
+    "export_router_data.py": "691eb7add84b75c5d3bf408bd32a5a8873ce7851849fa7e033acd687fcd71491",
+    "native_graph.rs": "7aeff70883d685f304518550293d0560f8f9fd510597cb936103f022af33724d",
+    "build_native.py": "13387c84e2af38e4fd80645988a853e72a749edca663ec411c648da2a54bfe0d",
+    "qualify_native.py": "7b3c436a88e8db7fe76740832b986f21268be9fae6125db4819003e0d05b0ab2",
+    "qualify_port.py": "a7e5d549343116fd93a087426d67ee2856e1ec6ac9fb307e28e21b80ad1b1fd0",
+    "test_build_native.py": "aba36301c0650c5579eac01a2ad899ab49892141008871aa81f64831a1a92ca6",
+    "qualify_identity.py": "bfed1bdcfc2d24debf42bffb98d3c928957ea934e4ed8e0e22464a8dc6b5f836"
+  },
+  "stages": [
+    {
+      "name": "build",
+      "command": [
+        "python3",
+        "/home/qian-qi/hepta-cell-circuit-8286-60d150e3/worktree/qualification/cell_circuit_route_20261208/build_native.py",
+        "/home/qian-qi/hepta-cell-circuit-8286-60d150e3/worktree",
+        "/home/qian-qi/hepta-rust-audit-20261209-60d150e3/target",
+        "/home/qian-qi/hepta-cell-circuit-8286-60d150e3/native-rerun-v3/build"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 18.835,
+      "log": "build.log",
+      "log_sha256": "c5f5e218fbb40b0f042102486f99ec2ed02d43b25fd1c2ce6302bfe3d9a855c4"
+    },
+    {
+      "name": "native",
+      "command": [
+        "python3",
+        "/home/qian-qi/hepta-cell-circuit-8286-60d150e3/worktree/qualification/cell_circuit_route_20261208/qualify_native.py",
+        "/home/qian-qi/hepta-cell-circuit-8286-60d150e3/native-rerun-v3/build/native_driver",
+        "/home/qian-qi/hepta-cell-circuit-8286-60d150e3/native-rerun-v3/native"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 4.723,
+      "log": "native.log",
+      "log_sha256": "b7c058b1d1dd496bbd22541defccd9b524701e7dbad4442ed0592684d30d34ab",
+      "qualification_sha256": "87f89da268cc4b6eef162aebe342976ee7516458c11b0e86413a37b4672beb1a",
+      "qualification_status": "passed",
+      "same_binary": true
+    },
+    {
+      "name": "identity",
+      "command": [
+        "python3",
+        "/home/qian-qi/hepta-cell-circuit-8286-60d150e3/worktree/qualification/cell_circuit_route_20261208/qualify_identity.py",
+        "/home/qian-qi/hepta-cell-circuit-8286-60d150e3/native-rerun-v3/build/native_driver",
+        "/home/qian-qi/hepta-cell-circuit-8286-60d150e3/native-rerun-v3/identity"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 1.959,
+      "log": "identity.log",
+      "log_sha256": "18a146bbf63c1de29540b606d0fa441eb3364d41a6e19227ab67d6410100023f",
+      "qualification_sha256": "0febffcbfa4e5fc035072928630e989fe6c5c3333e3a6244292bc7bde9565a35",
+      "qualification_status": "passed",
+      "same_binary": true
+    },
+    {
+      "name": "port",
+      "command": [
+        "python3",
+        "/home/qian-qi/hepta-cell-circuit-8286-60d150e3/worktree/qualification/cell_circuit_route_20261208/qualify_port.py",
+        "/home/qian-qi/hepta-cell-circuit-8286-60d150e3/native-rerun-v3/build/native_driver",
+        "/home/qian-qi/hepta-cell-circuit-8286-60d150e3/native-rerun-v3/port"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 10.371,
+      "log": "port.log",
+      "log_sha256": "fe314377a596fb92c0e2518f8d9327226a30d73e0d92545d1a80245349f05032",
+      "qualification_sha256": "a3ef24adceec4481c719b2a6d0f8c349aaf73511a1c6563dfc3263d910e7ad05",
+      "qualification_status": "passed",
+      "same_binary": true
+    }
+  ],
+  "status": "passed",
+  "binary_sha256": "b228aa5cd8ac7d7b2857a5791bf8496258d4238ac6cf5639988ad6665372d93e",
+  "finished_at_utc": "2026-12-09T12:53:52.992685+00:00"
+}

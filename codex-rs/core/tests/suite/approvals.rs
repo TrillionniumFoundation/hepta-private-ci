@@ -1990,12 +1990,31 @@ async fn run_scenario_group(group: ScenarioGroup) -> Result<()> {
         .collect::<Vec<_>>();
     assert!(!scenarios.is_empty(), "expected scenarios for {group:?}");
 
+    let group_started = std::time::Instant::now();
+    eprintln!(
+        "approval_group_phase group={group:?} phase=group.start elapsed_ms={}",
+        group_started.elapsed().as_millis()
+    );
     for scenario in scenarios {
+        eprintln!(
+            "approval_group_phase group={group:?} phase=scenario.start scenario={} elapsed_ms={}",
+            scenario.name,
+            group_started.elapsed().as_millis()
+        );
         run_scenario(&scenario)
             .await
             .with_context(|| format!("approval scenario failed: {}", scenario.name))?;
+        eprintln!(
+            "approval_group_phase group={group:?} phase=scenario.returned_ok scenario={} elapsed_ms={}",
+            scenario.name,
+            group_started.elapsed().as_millis()
+        );
     }
 
+    eprintln!(
+        "approval_group_phase group={group:?} phase=group.finished elapsed_ms={}",
+        group_started.elapsed().as_millis()
+    );
     Ok(())
 }
 
@@ -2020,8 +2039,18 @@ fn scenario_group(scenario: &ScenarioSpec) -> ScenarioGroup {
 }
 
 async fn run_scenario(scenario: &ScenarioSpec) -> Result<()> {
+    let scenario_started = std::time::Instant::now();
+    let trace_phase = |phase: &'static str| {
+        eprintln!(
+            "approval_scenario_phase scenario={} phase={phase} elapsed_ms={}",
+            scenario.name,
+            scenario_started.elapsed().as_millis()
+        );
+    };
+    trace_phase(/*phase*/ "scenario.start");
     eprintln!("running approval scenario: {}", scenario.name);
     let server = start_mock_server().await;
+    trace_phase(/*phase*/ "mock.ready");
     let approval_policy = scenario.approval_policy;
     let sandbox_policy = scenario.sandbox_policy.clone();
     let features = scenario.features.clone();
@@ -2055,13 +2084,17 @@ async fn run_scenario(scenario: &ScenarioSpec) -> Result<()> {
             fs::write(rules_dir.join("default.rules"), policy_src).expect("write policy");
         });
     }
+    trace_phase(/*phase*/ "builder.start");
     let test = builder.build(&server).await?;
+    trace_phase(/*phase*/ "builder.ready");
 
     let call_id = scenario.name;
+    trace_phase(/*phase*/ "action.start");
     let (event, expected_command) = scenario
         .action
         .prepare(&test, &server, call_id, scenario.sandbox_permissions)
         .await?;
+    trace_phase(/*phase*/ "action.ready");
     if let Some(command) = expected_command.as_deref() {
         eprintln!("approval scenario {} command: {command}", scenario.name);
     }
@@ -2084,6 +2117,7 @@ async fn run_scenario(scenario: &ScenarioSpec) -> Result<()> {
     )
     .await;
 
+    trace_phase(/*phase*/ "turn.submit.start");
     submit_turn(
         &test,
         scenario.name,
@@ -2092,6 +2126,8 @@ async fn run_scenario(scenario: &ScenarioSpec) -> Result<()> {
     )
     .await?;
 
+    trace_phase(/*phase*/ "turn.submitted");
+    trace_phase(/*phase*/ "outcome.start");
     match &scenario.outcome {
         Outcome::Auto => {
             wait_for_completion_without_approval(&test).await;
@@ -2184,6 +2220,7 @@ async fn run_scenario(scenario: &ScenarioSpec) -> Result<()> {
         }
     }
 
+    trace_phase(/*phase*/ "completion.observed");
     let output_request = results_mock.single_request();
     let output_item = if matches!(scenario.action, ActionKind::ApplyPatchFreeform { .. }) {
         output_request.custom_tool_call_output(call_id)
@@ -2196,7 +2233,10 @@ async fn run_scenario(scenario: &ScenarioSpec) -> Result<()> {
         scenario.name, result.exit_code, result.stdout
     );
     let verification_result = scenario.expectation.verify(&test, &result);
+    trace_phase(/*phase*/ "verification.finished");
+    trace_phase(/*phase*/ "shutdown.start");
     test.codex.shutdown_and_wait().await?;
+    trace_phase(/*phase*/ "shutdown.finished");
     verification_result
 }
 

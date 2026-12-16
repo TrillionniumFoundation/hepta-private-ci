@@ -990,7 +990,9 @@ mod tests {
             ..NetworkProxyConfig::default()
         };
         settings.set_allowed_domains(vec!["api.openai.com".to_string()]);
-        let state = state_for_settings(settings);
+        let mut state = state_for_settings(settings);
+        Arc::make_mut(&mut state)
+            .set_dns_lookup_for_test(|_, port| Ok(vec![([8, 8, 8, 8], port).into()]));
         let mut env = HashMap::from([("OPENAI_API_KEY".to_string(), "sk-real".to_string())]);
         state.virtualize_child_credentials(&mut env);
         let request = TcpRequest::new(

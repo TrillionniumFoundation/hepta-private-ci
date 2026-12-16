@@ -28,6 +28,24 @@ use std::str::FromStr;
 use std::time::Duration;
 use std::time::Instant;
 
+fn observe_sqlite_startup_phase(phase: &'static str, elapsed: Duration) {
+    use std::io::Write as _;
+
+    static ENABLED: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    if !*ENABLED.get_or_init(|| {
+        std::env::var_os("HEPTA_SQLITE_STARTUP_PHASES").as_deref()
+            == Some(std::ffi::OsStr::new("1"))
+    }) {
+        return;
+    }
+    let process_id = std::process::id();
+    let elapsed_us = elapsed.as_micros();
+    let _ = writeln!(
+        std::io::stdout().lock(),
+        "SQLITE_STARTUP phase={phase} pid={process_id} elapsed_us={elapsed_us}"
+    );
+}
+
 fn durable_evidence_url_options(database_url: &str) -> Result<SqliteConnectOptions, Error> {
     Ok(SqliteConnectOptions::from_str(database_url)?
         .foreign_keys(true)
@@ -294,10 +312,14 @@ impl SqliteConfig {
             .auto_vacuum(SqliteAutoVacuum::Incremental)
             .busy_timeout(Duration::from_secs(5))
             .log_statements(LevelFilter::Off);
-        SqlitePoolOptions::new()
+        observe_sqlite_startup_phase("runtime-pool-enter", Duration::ZERO);
+        let startup_started = Instant::now();
+        let result = SqlitePoolOptions::new()
             .max_connections(5)
             .connect_with(options)
-            .await
+            .await;
+        observe_sqlite_startup_phase("runtime-pool-return", startup_started.elapsed());
+        result
     }
 
     /// Open an append-only evidence database with full synchronous durability.
@@ -318,10 +340,14 @@ impl SqliteConfig {
             .pragma("recursive_triggers", "ON")
             .busy_timeout(Duration::from_secs(5))
             .log_statements(LevelFilter::Off);
-        SqlitePoolOptions::new()
+        observe_sqlite_startup_phase("evidence-pool-enter", Duration::ZERO);
+        let startup_started = Instant::now();
+        let result = SqlitePoolOptions::new()
             .max_connections(5)
             .connect_with(options)
-            .await
+            .await;
+        observe_sqlite_startup_phase("evidence-pool-return", startup_started.elapsed());
+        result
     }
 
     /// Open an owner-scoped durable evidence database specified by a SQLite URL.

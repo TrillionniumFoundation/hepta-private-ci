@@ -19,13 +19,20 @@ published as local-pending -> external fsync/rename/directory-sync -> local
 promotion before admission success is reported. An older restored evidence
 database therefore fails closed against the newer external witness.
 
-The policy/quota owner is `AuthBusAuthorityHost`, backed by
-`AuthBusAuthorityStore`. It owns durable policy revisions, issuer lifecycle,
-trusted-time floor, quota registry, reservation state and settlement. The host
-requires its own independently retained authority checkpoint outside the
-authority database directory. Every authoritative table mutation marks the
-semantic frontier dirty in the same SQLite commit; the host publishes the exact
-successor frontier before returning from mutating owner operations.
+The public policy/quota owner is `AuthBusAuthorityOwner`. Its borrowed
+`AuthBusAdminPort`, `AuthBusEffectPort` and `AuthBusReadPort` expose separate
+administrative, effect and observation operations. The crate-private
+`AuthBusAuthorityHost` and private store module implement durable policy
+revisions, issuer lifecycle, trusted-time floor, quota, reservations and
+settlement behind that owner.
+
+The owner retains distinct writer leases for the database and independently
+retained authority checkpoint in separate canonical private parent directories.
+Mutations enter a bounded 64-command owner queue; accepted commands remain owned
+by the worker when a caller drops its response wait. Every authoritative table
+mutation marks the semantic frontier dirty in the same SQLite commit, and
+mutating owner calls acknowledge success only after the matching checkpoint
+publication and writer-lease revalidation.
 
 Trusted time can no longer be fabricated by external callers:
 `TrustedTimeSample` is opaque outside the crate and is produced by verification
@@ -61,9 +68,11 @@ restart, reserve quota or grant effect authority.
 - signed authentication: `IssuerRegistration`, `SignedMessageClaims`,
   `SignedMessage::authenticate`, `AuthenticatedMessage` in
   `codex-rs/hepta-authbus/src/signed.rs`;
-- durable authority owner: `AuthBusAuthorityHost`,
-  `AuthBusAuthorityStore`, `PolicyDecision`, `QuotaReservation`,
-  `Settlement` in `codex-rs/hepta-authbus/src/{host,authority_store,quota_store,settlement_store}.rs`;
+- public durable owner and borrowed ports: `AuthBusAuthorityOwner`,
+  `AuthBusAdminPort`, `AuthBusEffectPort`, `AuthBusReadPort` in
+  `codex-rs/hepta-authbus/src/owner.rs`, re-exported by `src/lib.rs`;
+- public policy/reservation/settlement values and private implementation in
+  `codex-rs/hepta-authbus/src/{authority,quota,settlement,host,authority_store,quota_store,settlement_store}.rs`;
 - issuer/trusted-time lifecycle in
   `codex-rs/hepta-authbus/src/{trust,trust_store}.rs`;
 - authority rollback/restart reconciliation in
@@ -107,16 +116,18 @@ The following are not established by this candidate:
 
 ## Known limits and non-claims
 
-`AuthBusAuthorityStore` remains a lower-level source API for focused tests and
-owner construction; production mutation is expected to pass through
-`AuthBusAuthorityHost` so external checkpoint publication cannot be skipped.
-The external checkpoint file hardening currently relies on Unix ownership,
-single-link, private-directory and fsync semantics.
+`AuthBusAuthorityHost` is crate-private and `AuthBusAuthorityStore` is in a
+private module. External product callers use the owner ports, so a public
+low-level store cannot bypass checkpoint acknowledgement. The owner leases and
+external checkpoint hardening currently rely on Unix ownership, single-link,
+private-directory and fsync semantics; the non-Unix owner path fails closed.
 
 The Bao path still consumes a caller-provided stable operation identity.
-`codex-rs/hepta-operations` contains the bounded reference semantics; the durable
-SQLite implementation is in `codex-rs/hepta-memory/src/production_writer.rs`,
-using the local lease/outbox journal and `operation_claims.rs`.
+`codex-rs/hepta-operations` contains both bounded reference semantics and a
+standalone durable SQLite owner. The separate integrated SQLite implementation
+is in `codex-rs/hepta-memory/src/production_writer.rs`, using the local
+lease/outbox journal and `operation_claims.rs`. Neither owner is implicitly
+selected by the Bao quota API.
 `production_cognitive_source_target.rs` implements the explicit cognitive-source
 destination. The lower-level `local_lease_outbox.rs` development API does not
 itself grant production authority.

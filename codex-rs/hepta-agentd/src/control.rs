@@ -24,6 +24,12 @@ use crate::AgentdState;
 use crate::MAX_CONTROL_FRAME_BYTES;
 use crate::error::io_context;
 
+#[path = "control_diagnostics.rs"]
+mod diagnostics;
+
+pub(crate) use diagnostics::ControlPhase;
+pub(crate) use diagnostics::record_phase;
+
 const CONNECTION_CAPACITY: usize = 32;
 const IO_TIMEOUT: Duration = Duration::from_secs(2);
 const OVERLOAD_WRITE_TIMEOUT: Duration = Duration::from_millis(50);
@@ -31,6 +37,8 @@ const OVERLOAD_WRITE_TIMEOUT: Duration = Duration::from_millis(50);
 pub(crate) struct AgentdControlServer {
     listener: UnixListener,
     socket_path: PathBuf,
+    #[cfg(unix)]
+    socket_identity: (u64, u64),
     state: Arc<AgentdState>,
     cancellation: CancellationToken,
     connections: Arc<Semaphore>,
@@ -46,14 +54,38 @@ impl AgentdControlServer {
         let listener = UnixListener::bind(&socket_path)
             .await
             .map_err(|error| io_context("bind agentd control socket", &socket_path, error))?;
-        set_owner_only(&socket_path).await?;
-        Ok(Self {
+        #[cfg(unix)]
+        let socket_identity = control_socket_identity(&socket_path)
+            .map_err(|error| {
+                io_context("identify bound agentd control socket", &socket_path, error)
+            })?
+            .ok_or_else(|| {
+                AgentdError::Protocol("bound control path is not a socket".to_string())
+            })?;
+        let server = Self {
             listener,
             socket_path,
+            #[cfg(unix)]
+            socket_identity,
             state,
             cancellation,
             connections: Arc::new(Semaphore::new(CONNECTION_CAPACITY)),
-        })
+        };
+        set_owner_only(&server.socket_path).await?;
+        #[cfg(unix)]
+        if control_socket_identity(&server.socket_path).map_err(|error| {
+            io_context(
+                "recheck bound agentd control socket",
+                &server.socket_path,
+                error,
+            )
+        })? != Some(socket_identity)
+        {
+            return Err(AgentdError::Protocol(
+                "bound control socket changed during permission setup".to_string(),
+            ));
+        }
+        Ok(server)
     }
 
     pub(crate) async fn run(mut self) -> Result<(), AgentdError> {
@@ -82,7 +114,20 @@ impl AgentdControlServer {
             let state = Arc::clone(&self.state);
             tokio::spawn(async move {
                 let _permit = permit;
-                let _ = timeout(IO_TIMEOUT, serve_connection(stream, state)).await;
+                let observation = Arc::new(diagnostics::ConnectionObservation::default());
+                let result = timeout(
+                    IO_TIMEOUT,
+                    diagnostics::observe(Arc::clone(&observation), serve_connection(stream, state)),
+                )
+                .await;
+                match result {
+                    Ok(Ok(())) => {}
+                    Ok(Err(error)) => eprintln!(
+                        "{}",
+                        observation.failure(diagnostics::handler_error_class(&error))
+                    ),
+                    Err(_elapsed) => eprintln!("{}", observation.failure("timeout")),
+                }
             });
         }
     }
@@ -90,6 +135,20 @@ impl AgentdControlServer {
 
 impl Drop for AgentdControlServer {
     fn drop(&mut self) {
+        // Cleanup is scoped to the original rendezvous in the private directory.
+        #[cfg(unix)]
+        match control_socket_identity(&self.socket_path) {
+            Ok(Some(identity)) if identity == self.socket_identity => {}
+            Ok(_) => return,
+            Err(error) if error.kind() == ErrorKind::NotFound => return,
+            Err(error) => {
+                eprintln!(
+                    "failed to inspect owned agentd control socket {}: {error}",
+                    self.socket_path.display()
+                );
+                return;
+            }
+        }
         if let Err(error) = std::fs::remove_file(&self.socket_path)
             && error.kind() != ErrorKind::NotFound
         {
@@ -99,6 +158,18 @@ impl Drop for AgentdControlServer {
             );
         }
     }
+}
+
+#[cfg(unix)]
+fn control_socket_identity(path: &Path) -> std::io::Result<Option<(u64, u64)>> {
+    use std::os::unix::fs::FileTypeExt;
+    use std::os::unix::fs::MetadataExt;
+
+    let metadata = std::fs::symlink_metadata(path)?;
+    Ok(metadata
+        .file_type()
+        .is_socket()
+        .then_some((metadata.dev(), metadata.ino())))
 }
 
 async fn serve_connection(stream: UnixStream, state: Arc<AgentdState>) -> Result<(), AgentdError> {
@@ -111,6 +182,7 @@ async fn serve_connection(stream: UnixStream, state: Arc<AgentdState>) -> Result
             "agentd control request must be one bounded newline JSON frame".to_string(),
         ));
     }
+    record_phase(ControlPhase::DecodeFrame);
     let request: AgentdRequest = serde_json::from_slice(&frame)?;
     let response = if request.schema_version != AGENTD_CONTROL_SCHEMA_VERSION {
         error_response(
@@ -135,6 +207,7 @@ async fn serve_connection(stream: UnixStream, state: Arc<AgentdState>) -> Result
             ),
         }
     };
+    record_phase(ControlPhase::EncodeResponse);
     let mut bytes = serde_json::to_vec(&response)?;
     bytes.push(b'\n');
     if bytes.len() as u64 > MAX_CONTROL_FRAME_BYTES {
@@ -142,7 +215,9 @@ async fn serve_connection(stream: UnixStream, state: Arc<AgentdState>) -> Result
             "agentd control response exceeded frame bound".to_string(),
         ));
     }
+    record_phase(ControlPhase::WriteResponse);
     writer.write_all(&bytes).await?;
+    record_phase(ControlPhase::Shutdown);
     writer.shutdown().await?;
     Ok(())
 }
@@ -260,6 +335,108 @@ fn ensure_control_peer(stream: &UnixStream) -> Result<(), AgentdError> {
 #[cfg(all(test, unix))]
 mod tests {
     use super::*;
+
+    fn control_owner_test_state(root: &Path) -> anyhow::Result<Arc<AgentdState>> {
+        let fleet_path = root.join("fleet");
+        let fleet_root = codex_hepta_paths::HeptaFleetRoot::parse(fleet_path.clone())?;
+        let registry = codex_hepta_fleet::FleetRegistry::initialize(fleet_root.clone())?;
+        let workspace = root.join("workspace");
+        std::fs::create_dir(&workspace)?;
+        let agent_id =
+            codex_hepta_contracts::AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12")?;
+        let record = registry.register(codex_hepta_fleet::AgentManifest::new(
+            agent_id.clone(),
+            codex_hepta_fleet::WorkspaceBinding::new(&workspace, &fleet_root)?,
+            codex_hepta_fleet::ResourceBudget::local_default(),
+        )?)?;
+        registry.compare_and_transition(
+            &agent_id,
+            /* expected_generation */ 0,
+            codex_hepta_fleet::AgentLifecycle::Starting,
+        )?;
+        let identity = crate::AgentdIdentity {
+            agent_id,
+            layout: record.layout.clone(),
+            spawn_generation: 1,
+            fleet_root: fleet_path,
+            workspace,
+            resources: record.manifest.resources,
+            home_root: record.layout.home_root().to_path_buf(),
+            run_root: record.layout.run_root().to_path_buf(),
+            control_socket: root.join("control.sock"),
+            app_server_socket: root.join("app.sock"),
+        };
+        Ok(Arc::new(AgentdState::new_with_intuition_profile(
+            identity,
+            registry,
+            /* event_capacity */ 16,
+            crate::intuition_policy_serving::ServingProfile::Production,
+        )?))
+    }
+
+    #[tokio::test]
+    async fn control_server_drop_removes_its_own_socket() -> anyhow::Result<()> {
+        let temp = tempfile::tempdir()?;
+        let root = temp.path().canonicalize()?;
+        let state = control_owner_test_state(&root)?;
+        let socket = root.join("control.sock");
+        let server =
+            AgentdControlServer::bind(socket.clone(), state, CancellationToken::new()).await?;
+        assert!(control_socket_identity(&socket)?.is_some());
+        drop(server);
+        assert!(matches!(
+            std::fs::symlink_metadata(&socket),
+            Err(error) if error.kind() == ErrorKind::NotFound
+        ));
+        Ok(())
+    }
+
+    #[tokio::test]
+    async fn control_server_drop_keeps_a_live_successor_socket() -> anyhow::Result<()> {
+        let temp = tempfile::tempdir()?;
+        let root = temp.path().canonicalize()?;
+        let state = control_owner_test_state(&root)?;
+        let socket = root.join("control.sock");
+        let predecessor =
+            AgentdControlServer::bind(socket.clone(), Arc::clone(&state), CancellationToken::new())
+                .await?;
+        let predecessor_identity = control_socket_identity(&socket)?;
+        // This fixture owns the private directory and replaces its own rendezvous.
+        std::fs::remove_file(&socket)?;
+        let mut successor =
+            AgentdControlServer::bind(socket.clone(), state, CancellationToken::new()).await?;
+        let successor_identity = control_socket_identity(&socket)?;
+        assert_ne!(predecessor_identity, successor_identity);
+        drop(predecessor);
+        assert_eq!(control_socket_identity(&socket)?, successor_identity);
+        let client = UnixStream::connect(&socket).await?;
+        let peer = successor.listener.accept().await?;
+        ensure_control_peer(&peer)?;
+        drop(peer);
+        drop(client);
+        drop(successor);
+        assert!(matches!(
+            std::fs::symlink_metadata(&socket),
+            Err(error) if error.kind() == ErrorKind::NotFound
+        ));
+        Ok(())
+    }
+
+    #[tokio::test]
+    async fn control_socket_identity_matches_the_bound_path_after_permission_setup()
+    -> anyhow::Result<()> {
+        let temp = tempfile::tempdir()?;
+        let socket = temp.path().join("control.sock");
+        let unrelated = temp.path().join("state");
+        std::fs::write(&unrelated, b"state")?;
+        let _listener = UnixListener::bind(&socket).await?;
+        let identity = control_socket_identity(&socket)?;
+        assert!(identity.is_some());
+        set_owner_only(&socket).await?;
+        assert_eq!(control_socket_identity(&socket)?, identity);
+        assert_eq!(control_socket_identity(&unrelated)?, None);
+        Ok(())
+    }
 
     #[tokio::test]
     async fn control_peer_check_runs_before_control_frames() {

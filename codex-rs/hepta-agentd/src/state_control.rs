@@ -54,7 +54,9 @@ impl AgentdState {
                 self.identity.spawn_generation
             )));
         }
-        self.refresh_generation()?;
+        crate::control::record_phase(crate::control::ControlPhase::GenerationBefore);
+        self.refresh_generation_async().await?;
+        crate::control::record_phase(crate::control::ControlPhase::Dispatch);
         let (
             current_generation,
             lifecycle,
@@ -88,8 +90,8 @@ impl AgentdState {
                 let mut capabilities = vec![
                     crate::AgentdCapability::new(
                         crate::AGENTD_CAPABILITY_AUTOMATION_CALENDAR_V2,
-                        1,
-                        0,
+                        /*major*/ 1,
+                        /*minor*/ 0,
                     )
                     .map_err(AgentdError::Protocol)?,
                 ];
@@ -97,23 +99,27 @@ impl AgentdState {
                     capabilities.push(
                         crate::AgentdCapability::new(
                             crate::AGENTD_CAPABILITY_AUTOMATION_EXTERNAL_EFFECT,
-                            1,
-                            0,
+                            /*major*/ 1,
+                            /*minor*/ 0,
                         )
                         .map_err(AgentdError::Protocol)?,
                     );
                 }
                 if self.evidence.get().is_some() {
                     capabilities.push(
-                        crate::AgentdCapability::new("kernel.evidence", 1, 0)
-                            .map_err(AgentdError::Protocol)?,
+                        crate::AgentdCapability::new(
+                            "kernel.evidence",
+                            /*major*/ 1,
+                            /*minor*/ 0,
+                        )
+                        .map_err(AgentdError::Protocol)?,
                     );
                 }
                 capabilities.push(
                     crate::AgentdCapability::new(
                         crate::COGNITIVE_CONTEXT_REVALIDATION_CAPABILITY,
-                        1,
-                        0,
+                        /*major*/ 1,
+                        /*minor*/ 0,
                     )
                     .map_err(AgentdError::Protocol)?,
                 );
@@ -127,16 +133,28 @@ impl AgentdState {
                 );
                 if self.objective_runtime.get().is_some() {
                     capabilities.push(
-                        crate::AgentdCapability::new("objective.start", 1, 0)
-                            .map_err(AgentdError::Protocol)?,
+                        crate::AgentdCapability::new(
+                            "objective.start",
+                            /*major*/ 1,
+                            /*minor*/ 0,
+                        )
+                        .map_err(AgentdError::Protocol)?,
+                    );
+                    capabilities.push(
+                        crate::AgentdCapability::new(
+                            "objective.admission.read",
+                            /*major*/ 1,
+                            /*minor*/ 0,
+                        )
+                        .map_err(AgentdError::Protocol)?,
                     );
                 }
                 if self.canonical_intelligence_enabled() {
                     capabilities.push(
                         crate::AgentdCapability::new(
                             crate::AGENTD_CAPABILITY_CANONICAL_INTELLIGENCE_V1,
-                            1,
-                            0,
+                            /*major*/ 1,
+                            /*minor*/ 0,
                         )
                         .map_err(AgentdError::Protocol)?,
                     );
@@ -227,6 +245,15 @@ impl AgentdState {
                     },
                 }
             }
+            crate::AgentdMethod::ObjectiveAdmission { query } => {
+                let outcome = match self.objective_runtime.get() {
+                    Some(host) => host.admission_history(self.identity(), query),
+                    None => crate::ObjectiveAdmissionOutcome::Unknown {
+                        reason: crate::ObjectiveAdmissionUnknownReason::OwnerUnavailable,
+                    },
+                };
+                AgentdPayload::ObjectiveAdmission { outcome }
+            }
             crate::AgentdMethod::AuthBusText { request } => AgentdPayload::AuthBusTextStatus(
                 crate::authbus_ingress::submit(self, request).await?,
             ),
@@ -269,6 +296,7 @@ impl AgentdState {
                 };
                 // The model and context plan bind to the body that was launched.
                 // Current lifecycle authority remains fenced before and after I/O.
+                crate::control::record_phase(crate::control::ControlPhase::CognitiveRead);
                 let result = crate::cognitive_context::read_with_retrieval_context_and_learning(
                     &self.context_plans,
                     &store,
@@ -277,12 +305,18 @@ impl AgentdState {
                     &query,
                     limit,
                     self.cognitive_ranker.get(),
+                    self.cognitive_retrieval_mode
+                        .get()
+                        .copied()
+                        .unwrap_or(crate::CognitiveRetrievalMode::Compatibility)
+                        .application(request_id),
                     self.cognitive_retrieval_context.get(),
                     self.cognitive_retrieval_learning.get(),
                     Some(request_id),
                 )
                 .await;
-                self.refresh_generation()?;
+                crate::control::record_phase(crate::control::ControlPhase::GenerationAfter);
+                self.refresh_generation_async().await?;
                 {
                     let runtime = self.runtime.lock().map_err(poisoned_state)?;
                     require_cognitive_control_ready(
@@ -350,6 +384,7 @@ impl AgentdState {
                         cognitive_control_unavailable(),
                     );
                 };
+                crate::control::record_phase(crate::control::ControlPhase::CognitiveRevalidate);
                 let result = crate::cognitive_context::revalidate_with_retrieval_context(
                     &self.context_plans,
                     store.as_ref(),
@@ -364,7 +399,8 @@ impl AgentdState {
                     self.cognitive_retrieval_context.get(),
                 )
                 .await;
-                self.refresh_generation()?;
+                crate::control::record_phase(crate::control::ControlPhase::GenerationAfter);
+                self.refresh_generation_async().await?;
                 {
                     let runtime = self.runtime.lock().map_err(poisoned_state)?;
                     require_cognitive_control_ready(
@@ -669,17 +705,27 @@ impl AgentdState {
                     ) => crate::AutomationEffectReconcileSnapshot {
                         state: crate::AutomationEffectReconcileState::Terminal,
                         effect: Some(effect_snapshot(*receipt)?),
+                        chain: None,
+                    },
+                    crate::automation_effect_host::AgentdAutomationEffectReconcileOutcome::ObservedWithChain(
+                        observed,
+                    ) => crate::AutomationEffectReconcileSnapshot {
+                        state: crate::AutomationEffectReconcileState::Terminal,
+                        effect: Some(effect_snapshot(observed.receipt)?),
+                        chain: Some(observed.chain),
                     },
                     crate::automation_effect_host::AgentdAutomationEffectReconcileOutcome::Indeterminate => {
                         crate::AutomationEffectReconcileSnapshot {
                             state: crate::AutomationEffectReconcileState::Indeterminate,
                             effect: None,
+                            chain: None,
                         }
                     }
                     crate::automation_effect_host::AgentdAutomationEffectReconcileOutcome::ProvenAbsent => {
                         crate::AutomationEffectReconcileSnapshot {
                             state: crate::AutomationEffectReconcileState::ProvenAbsent,
                             effect: None,
+                            chain: None,
                         }
                     }
                 };

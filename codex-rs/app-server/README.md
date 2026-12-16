@@ -2437,6 +2437,11 @@ requests. This limitation will be addressed in a follow-up.
 
 These experimental methods require the client to initialize with `experimentalApi: true`.
 
+Requests use the same account-auth serialization and forced-login restrictions as
+other account operations. Discovery has shared-read access; setup has exclusive
+access. Setup validates the selected local credential path and supported region;
+it does not call Bedrock to verify service authorization.
+
 Discover AWS profiles and credentials already visible to the app-server process:
 
 ```json

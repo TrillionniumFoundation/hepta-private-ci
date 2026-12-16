@@ -24,6 +24,8 @@ thiserror = { workspace = true }
 tokio = { workspace = true, features = ["sync"] }
 
 [dev-dependencies]
+pretty_assertions = { workspace = true }
+codex-hepta-authbus = { path = "../hepta-authbus", features = ["qualification-issuer-retirement"] }
 ed25519-dalek = { workspace = true }
 codex-utils-absolute-path = { workspace = true }
 tempfile = { workspace = true }

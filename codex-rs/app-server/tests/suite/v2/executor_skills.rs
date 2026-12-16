@@ -168,6 +168,19 @@ stream_max_retries = 0
         .build()
         .await?;
     let auto_env = app_server.auto_env()?;
+    let remote_authorized_read_unsupported = if auto_env.environment().is_remote()
+        && matches!(
+            scenario,
+            ExecutorSkillScenario::RestrictedPermittedReference
+                | ExecutorSkillScenario::RestrictedVisible
+        ) {
+        !timeout(READ_TIMEOUT, auto_env.environment().info())
+            .await??
+            .capabilities
+            .stable_handle_authorized_read
+    } else {
+        false
+    };
     let environment_id = auto_env.selection().environment_id.clone();
     let plugin_dir = auto_env.selection().cwd.join("plugin")?;
     let manifest_dir = plugin_dir.join(".codex-plugin")?;
@@ -594,6 +607,15 @@ stream_max_retries = 0
             .function_call_output_text("approved-reference")
             .expect("approved skill reference output");
         assert!(approved_reference_output.contains(REFERENCE_MARKER));
+        return Ok(());
+    }
+    if remote_authorized_read_unsupported {
+        // The real read still runs; an endpoint without this capability must
+        // return the existing redacted refusal instead of reference contents.
+        assert_eq!(reference_output_text, "failed to read skill resource");
+        assert!(!reference_output_text.contains(REFERENCE_MARKER));
+        assert!(!reference_output_text.contains(&reference_resource));
+        assert!(!reference_output_text.contains(&reference_path.inferred_native_path_string()));
         return Ok(());
     }
     let reference_output = serde_json::from_str::<serde_json::Value>(&reference_output_text)?;

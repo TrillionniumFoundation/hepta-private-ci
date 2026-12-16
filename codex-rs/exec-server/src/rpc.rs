@@ -29,6 +29,8 @@ use tokio::sync::watch;
 use tokio::task::JoinHandle;
 use tokio::time::timeout;
 
+#[cfg(all(test, not(windows)))]
+use crate::client::stdio_initialization_phases;
 use crate::connection::JsonRpcConnection;
 use crate::connection::JsonRpcConnectionEvent;
 use crate::connection::JsonRpcTransport;
@@ -300,6 +302,8 @@ where
 }
 
 pub(crate) struct RpcClient {
+    #[cfg(all(test, not(windows)))]
+    stdio_observation: Option<Arc<stdio_initialization_phases::Observation>>,
     write_tx: mpsc::Sender<JSONRPCMessage>,
     pending: Arc<Mutex<HashMap<RequestId, PendingRequest>>>,
     inbound_request_ids: Arc<StdMutex<HashSet<RequestId>>>,
@@ -325,6 +329,10 @@ impl RpcClient {
             task_handles: transport_tasks,
             transport,
         } = connection;
+        #[cfg(all(test, not(windows)))]
+        let stdio_observation = stdio_initialization_phases::observation_for_sender(&write_tx);
+        #[cfg(all(test, not(windows)))]
+        let stdio_observation_for_reader = stdio_observation.clone();
         let pending = Arc::new(Mutex::new(HashMap::<RequestId, PendingRequest>::new()));
         let closed = Arc::new(AtomicBool::new(false));
         let (event_tx, event_rx) = mpsc::channel(128);
@@ -339,8 +347,14 @@ impl RpcClient {
                 };
                 match event {
                     JsonRpcConnectionEvent::Message(message) => {
-                        if let Err(err) =
-                            handle_server_message(&pending_for_reader, &event_tx, message).await
+                        if let Err(err) = handle_server_message(
+                            &pending_for_reader,
+                            &event_tx,
+                            message,
+                            #[cfg(all(test, not(windows)))]
+                            stdio_observation_for_reader.as_deref(),
+                        )
+                        .await
                         {
                             let _ = err;
                             break None;
@@ -384,6 +398,8 @@ impl RpcClient {
 
         (
             Self {
+                #[cfg(all(test, not(windows)))]
+                stdio_observation,
                 write_tx,
                 pending,
                 inbound_request_ids: Arc::new(StdMutex::new(HashSet::new())),
@@ -398,6 +414,16 @@ impl RpcClient {
             },
             event_rx,
         )
+    }
+
+    #[cfg(all(test, not(windows)))]
+    pub(crate) fn observe_stdio_initialize_timeout(&self) {
+        if let Some(observation) = &self.stdio_observation {
+            observation.record(
+                stdio_initialization_phases::Phase::InitializeTimeout,
+                /*detail*/ 0,
+            );
+        }
     }
 
     pub(crate) fn admit_inbound_request(
@@ -592,6 +618,10 @@ impl RpcClient {
         T: DeserializeOwned,
     {
         let request_id = RequestId::Integer(self.next_request_id.fetch_add(1, Ordering::SeqCst));
+        #[cfg(all(test, not(windows)))]
+        if let Some(observation) = &self.stdio_observation {
+            observation.bind_request(method, &request_id);
+        }
         let (response_tx, response_rx) = oneshot::channel();
         {
             let mut pending = self.pending.lock().await;
@@ -603,6 +633,13 @@ impl RpcClient {
             }
             pending.retain(|_, response_tx| !response_tx.is_closed());
             pending.insert(request_id.clone(), response_tx);
+        }
+        #[cfg(all(test, not(windows)))]
+        if let Some(observation) = &self.stdio_observation {
+            observation.request_phase(
+                &request_id,
+                stdio_initialization_phases::Phase::RequestRegistered,
+            );
         }
 
         let params = match serde_json::to_value(params) {
@@ -623,8 +660,22 @@ impl RpcClient {
             .await
             .is_err()
         {
+            #[cfg(all(test, not(windows)))]
+            if let Some(observation) = &self.stdio_observation {
+                observation.request_phase(
+                    &request_id,
+                    stdio_initialization_phases::Phase::RequestEnqueueClosed,
+                );
+            }
             self.pending.lock().await.remove(&request_id);
             return Err(RpcCallError::Closed);
+        }
+        #[cfg(all(test, not(windows)))]
+        if let Some(observation) = &self.stdio_observation {
+            observation.request_phase(
+                &request_id,
+                stdio_initialization_phases::Phase::RequestEnqueued,
+            );
         }
 
         // Do not race in-flight requests directly against the transport-close
@@ -777,16 +828,55 @@ async fn handle_server_message(
     pending: &Mutex<HashMap<RequestId, PendingRequest>>,
     event_tx: &mpsc::Sender<RpcClientEvent>,
     message: JSONRPCMessage,
+    #[cfg(all(test, not(windows)))] stdio_observation: Option<
+        &stdio_initialization_phases::Observation,
+    >,
 ) -> Result<(), String> {
     match message {
         JSONRPCMessage::Response(JSONRPCResponse { id, result }) => {
+            #[cfg(all(test, not(windows)))]
+            let mut delivered = None;
             if let Some(pending) = pending.lock().await.remove(&id) {
+                #[cfg(not(all(test, not(windows))))]
                 let _ = pending.send(Ok(result));
+                #[cfg(all(test, not(windows)))]
+                {
+                    delivered = Some(pending.send(Ok(result)).is_ok());
+                }
+            }
+            #[cfg(all(test, not(windows)))]
+            if let Some(observation) =
+                stdio_observation.filter(|observation| observation.matches_id(&id))
+            {
+                let phase = match delivered {
+                    Some(true) => stdio_initialization_phases::Phase::ReplyDelivered,
+                    Some(false) => stdio_initialization_phases::Phase::ReplyReceiverClosed,
+                    None => stdio_initialization_phases::Phase::ReplyWithoutPending,
+                };
+                observation.record(phase, /*detail*/ 0);
             }
         }
         JSONRPCMessage::Error(JSONRPCError { id, error }) => {
+            #[cfg(all(test, not(windows)))]
+            let mut delivered = None;
             if let Some(pending) = pending.lock().await.remove(&id) {
+                #[cfg(not(all(test, not(windows))))]
                 let _ = pending.send(Err(RpcCallError::Server(error)));
+                #[cfg(all(test, not(windows)))]
+                {
+                    delivered = Some(pending.send(Err(RpcCallError::Server(error))).is_ok());
+                }
+            }
+            #[cfg(all(test, not(windows)))]
+            if let Some(observation) =
+                stdio_observation.filter(|observation| observation.matches_id(&id))
+            {
+                let phase = match delivered {
+                    Some(true) => stdio_initialization_phases::Phase::ReplyDelivered,
+                    Some(false) => stdio_initialization_phases::Phase::ReplyReceiverClosed,
+                    None => stdio_initialization_phases::Phase::ReplyWithoutPending,
+                };
+                observation.record(phase, /*detail*/ 0);
             }
         }
         JSONRPCMessage::Notification(notification) => {

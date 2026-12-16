@@ -3,29 +3,38 @@
 set -euo pipefail
 
 bazel_lint_args=("$@")
+bazel_lint_request_args=("$@")
 bazel_wrapper_args=()
 if [[ "${RUNNER_OS:-}" == "Windows" ]]; then
   # Older callers passed the generic local Windows platform explicitly. That
   # platform selects gnullvm for host-loaded proc macros and overrides the
-  # coherent split supplied below. Drop only that obsolete exact spelling;
+  # coherent native MSVC platform below. Drop only that obsolete spelling;
   # every other explicit caller platform remains authoritative.
   sanitized_bazel_lint_args=()
+  has_target_platform=0
   for arg in "${bazel_lint_args[@]}"; do
     if [[ "$arg" == "--platforms=//:local_windows" ]]; then
       continue
     fi
+    if [[ "$arg" == "--platforms" || "$arg" == --platforms=* ]]; then
+      has_target_platform=1
+    fi
     sanitized_bazel_lint_args+=("$arg")
   done
   bazel_lint_args=("${sanitized_bazel_lint_args[@]}")
+  if [[ $has_target_platform -eq 0 ]]; then
+    bazel_lint_args+=("--platforms=//:windows_x86_64_msvc")
+  fi
 
   # Some Rust top-level targets are still intentionally incompatible with the
   # local Windows exec platform. Skip those explicit targets so the native
   # lint aspect can run across the compatible crate graph instead of failing the
   # whole build after analysis.
   bazel_lint_args+=("--skip_incompatible_explicit_targets")
-  # Use the same keyless Windows split as test, Clippy, and release lanes:
-  # MSVC for host-loaded proc macros and gnullvm for target code.
-  bazel_wrapper_args+=("--windows-cross-compile")
+  # The nightly lint bootstrap resolves Windows executables. Keep their
+  # execution, proc macros and target libraries on the native MSVC lane used
+  # by Clippy and release builds, including when BuildBuddy caching is keyed.
+  bazel_wrapper_args+=("--windows-msvc-host-platform")
 fi
 
 read_query_labels() {
@@ -88,10 +97,11 @@ if [[ "${RUNNER_OS:-}" == "Windows" &&
       -n "${BUILDBUDDY_API_KEY:-}" ]]; then
   allow_native_fallback=1
   has_lint_config=0
-  for arg in "${bazel_lint_args[@]}"; do
+  # Inspect caller input before adding the native MSVC default platform.
+  for arg in "${bazel_lint_request_args[@]}"; do
     case "$arg" in
       --config=argument-comment-lint) has_lint_config=1 ;;
-      --keep_going | --skip_incompatible_explicit_targets | --build_metadata=*) ;;
+      --platforms=//:local_windows | --keep_going | --skip_incompatible_explicit_targets | --build_metadata=*) ;;
       *) allow_native_fallback=0 ;;
     esac
   done
@@ -122,8 +132,9 @@ if [[ $bazel_lint_status -eq 2 ]] &&
    grep -Eq 'RemoteExecutionCapabilitiesException: .*UNAVAILABLE: .*https://buildbuddy[.]io/contact' "$bazel_lint_console_log" &&
    ! grep -Eq '(^|[[:space:]])error(\[[^]]+\])?:|^(FAIL|TIMEOUT):|^ERROR: .* (Compiling|Linking|Testing|Running).*failed' "$bazel_lint_console_log"; then
   echo "::warning::BuildBuddy capabilities unavailable; running the complete Windows lint build locally once."
-  # Rebuild from the original arrays: the keyed call injected Linux RBE
-  # options which must not leak into the existing MSVC-host/gnullvm-target path.
+  # Bazel already tried its native-cache fallbacks inside the first process.
+  # Only this residual capabilities failure rebuilds the same native MSVC
+  # invocation once without optional cache, downloader, or reporting endpoints.
   BUILDBUDDY_API_KEY="" run_lint_build
   exit $?
 fi

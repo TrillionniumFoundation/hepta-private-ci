@@ -86,6 +86,15 @@ jobs:
     permissions:
       contents: read
       actions: read
+    # Only this repository selects native builds for its existing V8 matrix.
+    # Build and staging share one explicit configuration; other callers
+    # retain the matrix's original remote execution policy.
+    env:
+      BAZEL_CONFIG: >-
+        ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' &&
+            (matrix.bazel_config == 'ci-v8' && 'ci-v8-native' ||
+             matrix.bazel_config == 'ci-macos' && 'ci-macos-native') ||
+            matrix.bazel_config }}
     environment:
       name: bazel
       deployment: false
@@ -196,6 +205,7 @@ jobs:
         uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489 # 1.96.0
         with:
           toolchain: "1.96.0"
+          components: rust-src
 
       - name: Pin installed Cargo binary
         shell: bash
@@ -243,7 +253,7 @@ jobs:
             ./.github/scripts/run_bazel_with_buildbuddy.py \
               --noexperimental_remote_repo_contents_cache \
               "${bazel_args[@]}" \
-              "--config=${{ matrix.bazel_config }}"
+              "--config=${BAZEL_CONFIG}"
           }
 
           set +e
@@ -265,7 +275,6 @@ jobs:
 
       - name: Stage release pair
         env:
-          BAZEL_CONFIG: ${{ matrix.bazel_config }}
           BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
           PLATFORM: ${{ matrix.platform }}
           SANDBOX: ${{ matrix.sandbox }}
@@ -315,7 +324,7 @@ jobs:
             exit 1
           fi
 
-          cargo_args=(test -p codex-v8-poc)
+          cargo_args=(test -p codex-v8-poc --no-default-features)
           if [[ "${SANDBOX}" == "true" ]]; then
             cargo_args+=(--features sandbox)
           fi
@@ -324,6 +333,12 @@ jobs:
             cd codex-rs
             # Use the workspace compiler even inside a registry crate's source tree.
             workspace_toolchain="$(rustup show active-toolchain)"
+            cargo_version="$("${CARGO_1_95}" --version)"
+            rustc_version="$(RUSTUP_TOOLCHAIN="${workspace_toolchain%% *}" rustc --version)"
+            if [[ "${cargo_version}" != "cargo 1.96.0 "* || "${rustc_version}" != "rustc 1.96.0 "* ]]; then
+              printf 'Cargo/rustc toolchains differ from pinned 1.96.0: %s / %s\n' "${cargo_version}" "${rustc_version}" >&2
+              exit 1
+            fi
             RUSTUP_TOOLCHAIN="${workspace_toolchain%% *}" \
             CARGO_TARGET_DIR="${RUNNER_TEMP}/rusty-v8-cargo-smoke-${TARGET}-${SANDBOX}" \
             RUSTY_V8_ARCHIVE="${GITHUB_WORKSPACE}/${archive}" \
@@ -342,7 +357,8 @@ jobs:
         uses: ./.github/actions/check-clean-worktree
 
   build-windows-source:
-    timeout-minutes: 30
+    # ARM64 cold source compilation exceeded the previous 30-minute job budget.
+    timeout-minutes: ${{ matrix.target == 'aarch64-pc-windows-msvc' && 90 || 30 }}
     name: Build ptrcomp-sandbox ${{ matrix.target }} from source
     needs: metadata
     if: ${{ needs.metadata.outputs.windows_source_required == 'true' }}
@@ -359,6 +375,15 @@ jobs:
             target: aarch64-pc-windows-msvc
 
     steps:
+      - name: Enable Git long paths before checkout
+        if: runner.os == 'Windows'
+        shell: bash
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          git config --global core.longpaths true
+          test "$(git config --get --bool core.longpaths)" = true
+
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
         with:
           persist-credentials: false

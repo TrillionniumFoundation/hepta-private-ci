@@ -3,6 +3,7 @@
 
 use std::sync::Arc;
 use std::sync::atomic::Ordering;
+use std::task::Poll;
 use std::time::Duration;
 
 use codex_hepta_agentd::NativeTerminalSignedOutcomeWireV1;
@@ -38,11 +39,10 @@ async fn cold_history_preserves_outcome_ack_without_claiming_relation_admission(
 {
     let server = responses::start_mock_server().await;
     let physical = response::mount_response(&server, "durable-history-scope").await;
-    let host = host::DriverHost::start(&server.uri()).await?;
+    let (host, _identity, _registry) = host::DriverHost::start(&server.uri()).await?;
     let journal = host.root.path().join("history-scope.journal");
     let mut control = DurableInferenceControl::open(&journal, 8)?;
-    let observer =
-        observer::Observer::new(Arc::clone(&host.signing), observer::ObserverMode::Censored);
+    let observer = observer::Observer::new(Arc::clone(&host.signing), Poll::Ready(()));
     let directory = host.root.path().join("history-observer");
     let endpoint = endpoint::Endpoint::start(
         &directory,

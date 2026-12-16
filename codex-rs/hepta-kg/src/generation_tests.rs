@@ -602,6 +602,10 @@ fn generation_validation_rejects_conflicting_support_identity_with_valid_digest(
             graph.validate(),
             Err(KnowledgeGenerationErrorV2::DuplicateSupport),
         );
+        assert_eq!(
+            build_complete_generation(generation(1), input(graph.nodes, graph.edges)),
+            Err(KnowledgeGenerationErrorV2::DuplicateSupport),
+        );
     }
 }
 
@@ -692,10 +696,12 @@ fn indexed_relation_queries_preserve_full_scan_receipts_and_request_errors() {
 
     for at in [
         None,
+        Some(0),
         Some(9),
         Some(10),
         Some(14),
         Some(15),
+        Some(19),
         Some(20),
         Some(25),
     ] {
@@ -709,6 +715,7 @@ fn indexed_relation_queries_preserve_full_scan_receipts_and_request_errors() {
             for kinds in [
                 vec![],
                 vec![KnowledgeRelationKindV2::Supports],
+                vec![KnowledgeRelationKindV2::Causes],
                 vec![KnowledgeRelationKindV2::Causes; 2],
             ] {
                 for maximum_edges in [0, 1, 2, 8] {
@@ -720,14 +727,46 @@ fn indexed_relation_queries_preserve_full_scan_receipts_and_request_errors() {
                         valid_at_unix_seconds: at,
                         maximum_edges,
                     };
-                    assert_eq!(
-                        indexed.query_relations(query.clone()),
-                        query_relations(&graph, query)
-                    );
+                    let expected = query_relations(&graph, query.clone());
+                    assert_eq!(indexed.query_relations(query.clone()), expected);
+                    let invalid_request = maximum_edges == 0
+                        || (seeds.len() == 2 && seeds[0] == seeds[1])
+                        || (kinds.len() == 2 && kinds[0] == kinds[1]);
+                    if invalid_request {
+                        assert!(expected.is_err());
+                    } else {
+                        let (observed, work) = indexed
+                            .query_relations_with_work(query)
+                            .expect("indexed receipt for a valid request");
+                        assert_eq!(Ok(observed), expected);
+                        assert_eq!(
+                            (
+                                work.validated_nodes,
+                                work.validated_edges,
+                                work.validated_supports
+                            ),
+                            (0, 0, 0)
+                        );
+                    }
                 }
             }
         }
     }
+
+    let stale_query = KnowledgeRelationQueryV2 {
+        query_id: id("query:stale-indexed"),
+        generation_digest: digest("another-scope-or-generation"),
+        seed_node_ids: vec![id("node:a")],
+        relation_kinds: vec![],
+        valid_at_unix_seconds: None,
+        maximum_edges: 1,
+    };
+    assert_eq!(
+        indexed.query_relations(stale_query),
+        Err(KnowledgeGenerationErrorV2::DigestMismatch(
+            "query_generation"
+        ))
+    );
 
     let mut tampered = graph;
     tampered.nodes[0].payload_digest = digest("different-payload");
@@ -763,26 +802,95 @@ fn sparse_indexed_queries_only_inspect_incident_edges_and_their_endpoints() {
         valid_at_unix_seconds: Some(10),
         maximum_edges: 1,
     };
-    let reference = query_relations(&graph, query.clone()).expect("full-scan receipt");
-    let (observed, work) = indexed
-        .query_relations_with_work(query)
-        .expect("indexed receipt");
-    assert_eq!(observed, reference);
-    assert_eq!(
-        (
-            work.validated_nodes,
-            work.validated_edges,
-            work.validated_supports
+    for _ in 0..8 {
+        let reference = query_relations(&graph, query.clone()).expect("full-scan receipt");
+        let (observed, work) = indexed
+            .query_relations_with_work(query.clone())
+            .expect("indexed receipt");
+        assert_eq!(observed, reference);
+        assert_eq!(
+            (
+                work.validated_nodes,
+                work.validated_edges,
+                work.validated_supports
+            ),
+            (0, 0, 0)
+        );
+        assert_eq!(
+            (
+                work.relation_edges_scanned,
+                work.visibility_nodes_scanned,
+                work.omitted_edges
+            ),
+            (2, 3, 1)
+        );
+        assert_eq!(work.selected_edges_cloned, 1);
+    }
+}
+
+#[test]
+fn external_support_budget_preserves_exact_results_and_distinguishes_exhaustion() {
+    let graph = build_complete_generation(
+        generation(1),
+        input(
+            vec![
+                node("a", "origin"),
+                node("b", "target"),
+                node("c", "omitted"),
+            ],
+            vec![
+                edge("a", "b", KnowledgeRelationKindV2::Supports, "edge-a"),
+                edge("a", "c", KnowledgeRelationKindV2::Supports, "edge-b"),
+            ],
         ),
-        (0, 0, 0)
+    )
+    .expect("complete graph");
+    let verified = VerifiedKnowledgeGenerationV2::new(graph.clone()).expect("verified graph");
+    let query = KnowledgeRelationQueryV2 {
+        query_id: id("query:bounded-support"),
+        generation_digest: graph.generation_digest,
+        seed_node_ids: vec![id("node:a")],
+        relation_kinds: vec![],
+        valid_at_unix_seconds: Some(10),
+        maximum_edges: 1,
+    };
+    let expected = query_relations(&graph, query.clone()).expect("complete reference query");
+    assert_eq!(expected.edges.len(), 1);
+    assert_eq!(expected.omitted_count, 1);
+
+    // Three visible node supports, one selected support inspected and copied,
+    // and one omitted edge support inspected to preserve the exact count.
+    let budget = 6;
+    let (bounded, work) = verified
+        .query_relations_external(query.clone(), Some(budget))
+        .expect("exact work budget admitted");
+    assert_eq!(bounded, expected);
+    assert_eq!(work.visibility_supports_inspected, 3);
+    assert_eq!(work.relation_supports_inspected, 2);
+    assert_eq!(work.selected_supports_cloned, 1);
+    assert_eq!(
+        query_relations_external(&graph, query.clone(), Some(budget))
+            .expect("borrowed exact work budget admitted")
+            .0,
+        expected,
     );
     assert_eq!(
-        (
-            work.relation_edges_scanned,
-            work.visibility_nodes_scanned,
-            work.omitted_edges
-        ),
-        (2, 3, 1)
+        verified.query_relations_external(query.clone(), Some(budget - 1)),
+        Err(KnowledgeQueryAdmissionErrorV2::BudgetExceeded {
+            maximum_support_work: budget - 1,
+            attempted_support_work: budget,
+        }),
+    );
+    assert_eq!(
+        verified.query_relations_external(query.clone(), Some(0)),
+        Err(KnowledgeQueryAdmissionErrorV2::InvalidBudget {
+            requested_support_work: 0,
+            maximum_support_work: MAX_QUERY_SUPPORT_WORK_V2,
+        }),
+    );
+    assert_eq!(
+        verified.query_relations_with_work_budget(query, budget - 1),
+        Err(KnowledgeGenerationErrorV2::InvalidQueryLimit),
     );
 }
 

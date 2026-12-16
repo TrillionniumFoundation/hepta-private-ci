@@ -39,6 +39,10 @@ pub(crate) struct AgentRuntime<P> {
     pub phase: RuntimePhase,
     pub healthy: bool,
     pub fenced: bool,
+    #[cfg(unix)]
+    pub pending_exit: Option<crate::process_exit_settlement::PendingExit>,
+    #[cfg(unix)]
+    pub pending_launch_ack: bool,
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -87,6 +91,10 @@ pub(crate) struct MatrixCompanionSlot<P> {
     pub restart_after_exit: bool,
     pub restart_exhausted: bool,
     pub last_error: Option<String>,
+    /// ACK of this slot's empty Matrix projection, not the main budget or
+    /// current file identity. A recovered slot must obtain its own ACK.
+    #[cfg(unix)]
+    pub empty_restart_budget_ack: Option<ReleaseId>,
 }
 
 impl<P> MatrixCompanionSlot<P> {
@@ -102,6 +110,8 @@ impl<P> MatrixCompanionSlot<P> {
             restart_after_exit: false,
             restart_exhausted: false,
             last_error: None,
+            #[cfg(unix)]
+            empty_restart_budget_ack: None,
         }
     }
 }
@@ -150,12 +160,8 @@ pub(crate) struct AgentSlot<P> {
     pub restart_pending: bool,
     pub restart_not_before: Option<Instant>,
     pub restart_attempt: u32,
-    pub restart_window_started_at: Option<Instant>,
-    pub restart_window_started_unix_millis: Option<u64>,
     pub restart_retry_at: Option<Instant>,
-    pub restart_automatic: bool,
     pub restart_after_exit: bool,
-    pub restart_exhausted: bool,
     pub active_release: Option<AgentRelease>,
     pub previous_release: Option<AgentRelease>,
     pub release_change: Option<ReleaseChange>,
@@ -181,12 +187,8 @@ impl<P> AgentSlot<P> {
             restart_pending: false,
             restart_not_before: None,
             restart_attempt: 0,
-            restart_window_started_at: None,
-            restart_window_started_unix_millis: None,
             restart_retry_at: None,
-            restart_automatic: false,
             restart_after_exit: false,
-            restart_exhausted: false,
             active_release: None,
             previous_release: None,
             release_change: None,

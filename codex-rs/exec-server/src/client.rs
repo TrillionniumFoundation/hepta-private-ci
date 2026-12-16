@@ -135,6 +135,9 @@ pub(crate) mod http_client;
 mod network_policy_audit;
 #[path = "client_recovery.rs"]
 mod recovery;
+#[cfg(all(test, not(windows)))]
+#[path = "client_stdio_initialization_phase_tests.rs"]
+pub(crate) mod stdio_initialization_phases;
 #[cfg(test)]
 pub(crate) use recovery::is_environment_offline_error;
 pub(crate) use recovery::is_retryable_recovery_error;
@@ -762,8 +765,12 @@ impl ExecServerClient {
             Ok(response)
         })
         .await
-        .map_err(|_| ExecServerError::InitializeTimedOut {
-            timeout: initialize_timeout,
+        .map_err(|_| {
+            #[cfg(all(test, not(windows)))]
+            rpc_client.observe_stdio_initialize_timeout();
+            ExecServerError::InitializeTimedOut {
+                timeout: initialize_timeout,
+            }
         })?
     }
 
@@ -2009,6 +2016,37 @@ mod tests {
         assert_eq!(trace.tracestate, expected_trace.tracestate);
     }
 
+    fn record_deadline_phase(started: std::time::Instant, case: &'static str, phase: &'static str) {
+        use std::io::Write as _;
+        let _ = writeln!(
+            std::io::stderr().lock(),
+            "exec_deadline_phase case={case} phase={phase} pid={} elapsed_us={}",
+            std::process::id(),
+            started.elapsed().as_micros(),
+        );
+    }
+
+    async fn accept_deadline_observed_websocket(
+        listener: &TcpListener,
+        started: std::time::Instant,
+        case: &'static str,
+    ) -> WebSocketStream<TcpStream> {
+        record_deadline_phase(started, case, "accept-begin");
+        let (stream, _) = listener.accept().await.expect("listener should accept");
+        record_deadline_phase(started, case, "tcp-accepted");
+        let result = accept_async(stream).await;
+        record_deadline_phase(
+            started,
+            case,
+            if result.is_ok() {
+                "websocket-ok"
+            } else {
+                "websocket-error"
+            },
+        );
+        result.expect("websocket handshake should succeed")
+    }
+
     async fn accept_websocket(listener: &TcpListener) -> WebSocketStream<TcpStream> {
         let (stream, _) = listener.accept().await.expect("listener should accept");
         accept_async(stream)
@@ -2105,7 +2143,9 @@ mod tests {
     #[cfg(not(windows))]
     #[tokio::test]
     async fn connect_stdio_command_initializes_json_rpc_client() {
-        let client = ExecServerClient::connect_stdio_command(StdioExecServerConnectArgs {
+        let started = std::time::Instant::now();
+        record_deadline_phase(started, "stdio", "connect-begin");
+        let result = super::stdio_initialization_phases::observe(ExecServerClient::connect_stdio_command(StdioExecServerConnectArgs {
             command: StdioExecServerCommand {
                 program: "sh".to_string(),
                 args: vec![
@@ -2118,9 +2158,18 @@ mod tests {
             client_name: "stdio-test-client".to_string(),
             initialize_timeout: Duration::from_secs(1),
             resume_session_id: None,
-        })
-        .await
-        .expect("stdio client should connect");
+        }))
+        .await;
+        record_deadline_phase(
+            started,
+            "stdio",
+            if result.is_ok() {
+                "connect-ok"
+            } else {
+                "connect-error"
+            },
+        );
+        let client = result.expect("stdio client should connect");
 
         assert_eq!(client.session_id().as_deref(), Some("stdio-test"));
     }
@@ -2548,14 +2597,24 @@ mod tests {
     async fn environment_info_is_cached(
         initial_environment_info: Option<EnvironmentInfo>,
     ) -> anyhow::Result<()> {
+        let started = std::time::Instant::now();
+        let case = if initial_environment_info.is_some() {
+            "environment-from-initialize"
+        } else {
+            "environment-legacy"
+        };
+        record_deadline_phase(started, case, "bind-begin");
         let listener = TcpListener::bind("127.0.0.1:0").await?;
+        record_deadline_phase(started, case, "bound");
         let websocket_url = format!("ws://{}", listener.local_addr()?);
         let expected_info = initial_environment_info
             .clone()
             .unwrap_or_else(EnvironmentInfo::local);
         let server_info = expected_info.clone();
         let server = tokio::spawn(async move {
-            let mut websocket = accept_websocket(&listener).await;
+            record_deadline_phase(started, case, "server-polled");
+            let mut websocket = accept_deadline_observed_websocket(&listener, started, case).await;
+            record_deadline_phase(started, case, "initialize-begin");
             complete_websocket_initialize_with_environment_info(
                 &mut websocket,
                 "session-1",
@@ -2563,6 +2622,7 @@ mod tests {
                 initial_environment_info.clone(),
             )
             .await;
+            record_deadline_phase(started, case, "initialize-done");
             if initial_environment_info.is_none() {
                 let JSONRPCMessage::Request(request) = read_jsonrpc_websocket(&mut websocket).await
                 else {
@@ -2580,7 +2640,8 @@ mod tests {
                 .await;
             }
         });
-        let client = ExecServerClient::connect_websocket(RemoteExecServerConnectArgs {
+        record_deadline_phase(started, case, "client-connect-begin");
+        let result = ExecServerClient::connect_websocket(RemoteExecServerConnectArgs {
             websocket_url,
             client_name: "metadata-test".to_string(),
             connect_timeout: Duration::from_secs(1),
@@ -2588,7 +2649,17 @@ mod tests {
             resume_session_id: None,
             http_client_factory: HttpClientFactory::new(OutboundProxyPolicy::ReqwestDefault),
         })
-        .await?;
+        .await;
+        record_deadline_phase(
+            started,
+            case,
+            if result.is_ok() {
+                "client-connect-ok"
+            } else {
+                "client-connect-error"
+            },
+        );
+        let client = result?;
 
         assert_eq!(client.environment_info().await?, expected_info);
         server.await?;
@@ -2770,6 +2841,9 @@ mod tests {
 
     #[tokio::test]
     async fn explicit_resume_drains_notifications_before_initialize_response() {
+        let started = std::time::Instant::now();
+        let case = "explicit-resume";
+        record_deadline_phase(started, case, "bind-begin");
         let listener = TcpListener::bind("127.0.0.1:0")
             .await
             .expect("listener should bind");
@@ -2780,8 +2854,10 @@ mod tests {
         let (initialized_tx, initialized_rx) = oneshot::channel();
         let (finish_tx, finish_rx) = oneshot::channel();
         let server = tokio::spawn(async move {
-            let mut websocket = accept_websocket(&listener).await;
+            record_deadline_phase(started, case, "server-polled");
+            let mut websocket = accept_deadline_observed_websocket(&listener, started, case).await;
             let initialize = read_jsonrpc_websocket(&mut websocket).await;
+            record_deadline_phase(started, case, "initialize-received");
             let request = match initialize {
                 JSONRPCMessage::Request(request) if request.method == INITIALIZE_METHOD => request,
                 other => panic!("expected initialize request, got {other:?}"),
@@ -2809,6 +2885,7 @@ mod tests {
                 )
                 .await;
             }
+            record_deadline_phase(started, case, "all-256-notifications-sent");
             write_jsonrpc_websocket(
                 &mut websocket,
                 JSONRPCMessage::Response(JSONRPCResponse {
@@ -2821,6 +2898,7 @@ mod tests {
                 }),
             )
             .await;
+            record_deadline_phase(started, case, "initialize-response-sent");
 
             let initialized = read_jsonrpc_websocket(&mut websocket).await;
             match initialized {
@@ -2834,7 +2912,8 @@ mod tests {
             finish_rx.await.expect("test should finish");
         });
 
-        let client = timeout(
+        record_deadline_phase(started, case, "client-connect-begin");
+        let result = timeout(
             Duration::from_secs(1),
             ExecServerClient::connect_websocket(RemoteExecServerConnectArgs {
                 websocket_url,
@@ -2847,9 +2926,19 @@ mod tests {
                 ),
             }),
         )
-        .await
-        .expect("explicit resume should not time out")
-        .expect("explicit resume should connect");
+        .await;
+        record_deadline_phase(
+            started,
+            case,
+            if result.is_ok() {
+                "outer-returned"
+            } else {
+                "outer-timeout"
+            },
+        );
+        let client = result
+            .expect("explicit resume should not time out")
+            .expect("explicit resume should connect");
         assert_eq!(client.session_id().as_deref(), Some("session-1"));
 
         timeout(Duration::from_secs(1), initialized_rx)
