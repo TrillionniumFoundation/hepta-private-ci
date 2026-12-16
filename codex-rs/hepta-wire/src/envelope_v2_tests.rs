@@ -87,3 +87,68 @@ fn every_v2_truncation_rejects() -> Result<(), Box<dyn Error>> {
     assert_eq!(WireEnvelopeV2::decode(&encoded)?, envelope);
     Ok(())
 }
+
+#[test]
+fn maximum_v2_frame_retains_full_payload_and_metadata() -> Result<(), Box<dyn Error>> {
+    let envelope = WireEnvelopeV2::new(
+        id(&"s".repeat(MAX_ID_BYTES))?,
+        id(&"p".repeat(MAX_ID_BYTES))?,
+        Generation::new(u64::MAX)?,
+        vec![b'x'; MAX_WIRE_PAYLOAD_BYTES],
+    )?;
+    let encoded = envelope.encode();
+    assert!(encoded.len() > MAX_WIRE_PAYLOAD_BYTES);
+    assert_eq!(WireEnvelopeV2::decode(&encoded)?, envelope);
+    Ok(())
+}
+
+#[test]
+fn v2_header_error_order_precedes_identity_and_digest_checks() -> Result<(), Box<dyn Error>> {
+    let envelope = WireEnvelopeV2::new(
+        id("s")?,
+        id("p")?,
+        Generation::new(/*value*/ 1)?,
+        vec![0xaa],
+    )?;
+    let mut encoded = envelope.encode();
+    encoded[0] = 0;
+    encoded[4..6].copy_from_slice(&3_u16.to_be_bytes());
+    encoded[6..10].fill(/*value*/ 0);
+    encoded[10..18].fill(/*value*/ 0);
+    encoded[50..54].fill(/*value*/ 0);
+    encoded.push(/*value*/ 0xff);
+    assert_eq!(
+        WireEnvelopeV2::decode(&encoded[..53]),
+        Err(WireV2Error::Truncated)
+    );
+    assert_eq!(WireEnvelopeV2::decode(&encoded), Err(WireV2Error::Magic));
+    encoded[..4].copy_from_slice(&MAGIC);
+    assert_eq!(
+        WireEnvelopeV2::decode(&encoded),
+        Err(WireV2Error::Version(3))
+    );
+    encoded[4..6].copy_from_slice(&WIRE_V2_VERSION.to_be_bytes());
+    assert_eq!(
+        WireEnvelopeV2::decode(&encoded),
+        Err(WireV2Error::IdentityLength)
+    );
+    encoded[6..8].copy_from_slice(&1_u16.to_be_bytes());
+    encoded[8..10].copy_from_slice(&1_u16.to_be_bytes());
+    assert_eq!(
+        WireEnvelopeV2::decode(&encoded),
+        Err(WireV2Error::Generation)
+    );
+    encoded[10..18].copy_from_slice(&1_u64.to_be_bytes());
+    assert_eq!(
+        WireEnvelopeV2::decode(&encoded),
+        Err(WireV2Error::PayloadLength)
+    );
+    encoded[50..54].copy_from_slice(&1_u32.to_be_bytes());
+    assert_eq!(
+        WireEnvelopeV2::decode(&encoded),
+        Err(WireV2Error::LengthMismatch)
+    );
+    let _ = encoded.pop();
+    assert_eq!(WireEnvelopeV2::decode(&encoded)?, envelope);
+    Ok(())
+}

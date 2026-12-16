@@ -1,6 +1,10 @@
 use std::error::Error;
 use std::fmt;
 
+#[cfg(feature = "hia-native")]
+#[path = "hia_native_frame.rs"]
+mod native;
+
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
@@ -85,46 +89,15 @@ impl WireEnvelopeV2 {
     }
 
     pub fn decode(encoded: &[u8]) -> Result<Self, WireV2Error> {
-        if encoded.len() < HEADER_FIXED_BYTES {
-            return Err(WireV2Error::Truncated);
-        }
-        if encoded[..4] != MAGIC {
-            return Err(WireV2Error::Magic);
-        }
-        let version = read_u16(encoded, /*start*/ 4)?;
-        if version != WIRE_V2_VERSION {
-            return Err(WireV2Error::Version(version));
-        }
-        let schema_length = usize::from(read_u16(encoded, /*start*/ 6)?);
-        let producer_length = usize::from(read_u16(encoded, /*start*/ 8)?);
-        if !(1..=MAX_ID_BYTES).contains(&schema_length)
-            || !(1..=MAX_ID_BYTES).contains(&producer_length)
-        {
-            return Err(WireV2Error::IdentityLength);
-        }
-        let generation = Generation::new(read_u64(encoded, /*start*/ 10)?)
-            .map_err(|_| WireV2Error::Generation)?;
-        let digest_start = 18;
-        let digest_end = digest_start + 32;
+        let FrameHeader {
+            schema_end,
+            producer_end,
+            payload_end,
+            generation,
+        } = frame_header(encoded)?;
         let mut digest = [0_u8; 32];
-        digest.copy_from_slice(&encoded[digest_start..digest_end]);
-        let payload_length = usize::try_from(read_u32(encoded, digest_end)?)
-            .map_err(|_| WireV2Error::PayloadLength)?;
-        validate_payload_length(payload_length)?;
-
+        digest.copy_from_slice(&encoded[18..50]);
         let body_start = HEADER_FIXED_BYTES;
-        let schema_end = body_start
-            .checked_add(schema_length)
-            .ok_or(WireV2Error::LengthMismatch)?;
-        let producer_end = schema_end
-            .checked_add(producer_length)
-            .ok_or(WireV2Error::LengthMismatch)?;
-        let payload_end = producer_end
-            .checked_add(payload_length)
-            .ok_or(WireV2Error::LengthMismatch)?;
-        if payload_end != encoded.len() {
-            return Err(WireV2Error::LengthMismatch);
-        }
 
         let schema = std::str::from_utf8(&encoded[body_start..schema_end])
             .map_err(|_| WireV2Error::IdentityEncoding)
@@ -148,6 +121,72 @@ impl WireEnvelopeV2 {
             payload: payload.to_vec(),
         })
     }
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+struct FrameHeader {
+    schema_end: usize,
+    producer_end: usize,
+    payload_end: usize,
+    generation: Generation,
+}
+
+fn frame_header(encoded: &[u8]) -> Result<FrameHeader, WireV2Error> {
+    #[cfg(feature = "hia-native")]
+    {
+        native::frame_header(encoded)
+    }
+    #[cfg(not(feature = "hia-native"))]
+    {
+        reference_frame_header(encoded)
+    }
+}
+
+#[cfg(any(not(feature = "hia-native"), test))]
+fn reference_frame_header(encoded: &[u8]) -> Result<FrameHeader, WireV2Error> {
+    if encoded.len() < HEADER_FIXED_BYTES {
+        return Err(WireV2Error::Truncated);
+    }
+    if encoded[..4] != MAGIC {
+        return Err(WireV2Error::Magic);
+    }
+    let version = read_u16(encoded, /*start*/ 4)?;
+    if version != WIRE_V2_VERSION {
+        return Err(WireV2Error::Version(version));
+    }
+    let schema_length = usize::from(read_u16(encoded, /*start*/ 6)?);
+    let producer_length = usize::from(read_u16(encoded, /*start*/ 8)?);
+    if !(1..=MAX_ID_BYTES).contains(&schema_length)
+        || !(1..=MAX_ID_BYTES).contains(&producer_length)
+    {
+        return Err(WireV2Error::IdentityLength);
+    }
+    let generation =
+        Generation::new(read_u64(encoded, /*start*/ 10)?).map_err(|_| WireV2Error::Generation)?;
+    let payload_length = usize::try_from(read_u32(encoded, /*start*/ 50)?)
+        .map_err(|_| WireV2Error::PayloadLength)?;
+    validate_payload_length(payload_length)?;
+
+    let body_start = HEADER_FIXED_BYTES;
+    let schema_end = body_start
+        .checked_add(schema_length)
+        .ok_or(WireV2Error::LengthMismatch)?;
+    let producer_end = schema_end
+        .checked_add(producer_length)
+        .ok_or(WireV2Error::LengthMismatch)?;
+    let payload_end = producer_end
+        .checked_add(payload_length)
+        .ok_or(WireV2Error::LengthMismatch)?;
+    if payload_end != encoded.len() {
+        return Err(WireV2Error::LengthMismatch);
+    }
+
+    Ok(FrameHeader {
+        schema_end,
+        producer_end,
+        payload_end,
+        generation,
+    })
 }
 
 fn compute_frame_digest(
@@ -228,6 +267,8 @@ pub enum WireV2Error {
     Generation,
     PayloadLength,
     LengthMismatch,
+    /// The native ABI rejected the call or returned inconsistent frame metadata.
+    NativeBoundary,
     DigestMismatch {
         expected: Digest32,
         observed: Digest32,
@@ -247,6 +288,7 @@ impl fmt::Display for WireV2Error {
             Self::Generation => formatter.write_str("wire V2 generation must be non-zero"),
             Self::PayloadLength => formatter.write_str("wire V2 payload length is outside bounds"),
             Self::LengthMismatch => formatter.write_str("wire V2 envelope length mismatch"),
+            Self::NativeBoundary => formatter.write_str("native wire frame boundary failure"),
             Self::DigestMismatch { expected, observed } => write!(
                 formatter,
                 "wire V2 frame digest mismatch: expected {expected}, observed {observed}"
