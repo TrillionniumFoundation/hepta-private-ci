@@ -217,10 +217,10 @@ impl CognitiveStore {
                     "a tombstoned memory cannot be resurrected by correction".to_string(),
                 ));
             }
-            let next_revision = current_revision.checked_add(1).ok_or_else(|| {
+
+            current_revision.checked_add(1).ok_or_else(|| {
                 CognitiveStoreError::Corrupt("memory revision overflow".to_string())
-            })?;
-            next_revision
+            })?
         };
         insert_revision(
             transaction,
