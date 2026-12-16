@@ -71,6 +71,7 @@ use core_test_support::test_path_buf;
 use core_test_support::wait_for_event;
 use core_test_support::wait_for_event_match;
 use core_test_support::wait_for_event_with_timeout;
+use image::ImageEncoder;
 use pretty_assertions::assert_eq;
 use serde_json::Value;
 use serde_json::json;
@@ -1361,13 +1362,21 @@ async fn remote_compact_v2_charges_retained_images_to_token_budget(
                 /*height*/ 3200,
                 image::Luma([number as u8]),
             );
-            let mut bytes = std::io::Cursor::new(Vec::new());
-            image.write_to(&mut bytes, image::ImageFormat::Png)?;
+            let mut bytes = Vec::new();
+            // These fixtures exercise retained-image budgets, not adaptive PNG filters.
+            image::codecs::png::PngEncoder::new_with_quality(
+                &mut bytes,
+                image::codecs::png::CompressionType::Fast,
+                image::codecs::png::FilterType::NoFilter,
+            )
+            .write_image(
+                image.as_raw(),
+                image.width(),
+                image.height(),
+                image::ColorType::L8.into(),
+            )?;
             Ok(UserInput::Image {
-                image_url: format!(
-                    "data:image/png;base64,{}",
-                    BASE64_STANDARD.encode(bytes.get_ref())
-                ),
+                image_url: format!("data:image/png;base64,{}", BASE64_STANDARD.encode(&bytes)),
                 detail: Some(codex_protocol::models::ImageDetail::Original),
             })
         })
