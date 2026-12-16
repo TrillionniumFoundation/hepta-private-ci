@@ -32,6 +32,7 @@ from consumer_manifest import select_consumers
 from crash_fixture_policy import admit_result, has_fixture, prepare_selection
 from platform_manifest import native_links, platform_entries
 from runtime_test_support import owner_dependencies, owner_environment, prepare_runtime_support
+from validation_paths import create_validation_temporary_directory
 
 
 def require(condition, message):
@@ -307,9 +308,14 @@ def validate(repo, output, hepta_root, rustc, targets=None):
     run = Run(output)
     if targets:
         run.summary["cargo_targets"] = {key: str(value) for key, value in targets.items()}
+    temporary = run.stage("temporary-directory",
+                          check=lambda _: create_validation_temporary_directory(output))
+    if temporary["status"] != "passed":
+        return run.finish()
+    run.summary["temporary_directory"] = temporary["result"]
     base = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1", "CARGO_TERM_COLOR": "never",
             "GIT_NO_LAZY_FETCH": "1",
-            "TMPDIR": str(output / "tmp"), "TEMP": str(output / "tmp"), "TMP": str(output / "tmp")}
+            **{name: temporary["result"]["path"] for name in ("TMPDIR", "TEMP", "TMP")}}
     # Avoid inheriting an unrecorded compiler wrapper, native artifact selection
     # or flags. Callers must make these choices in checked repository config.
     for name in ("RUSTC_WRAPPER", "RUSTC_WORKSPACE_WRAPPER", "CARGO_BUILD_RUSTC_WRAPPER",
