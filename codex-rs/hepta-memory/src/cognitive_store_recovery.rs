@@ -228,8 +228,10 @@ impl CognitiveStore {
             super::windows::sync_recovery_candidate(&canonical_root, &candidate)
                 .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?;
 
+            let commit_gate = super::gate::CognitiveCommitGate::default();
+            let pool_gate = commit_gate.clone();
             let pool = config
-                .open_durable_evidence_pool(&candidate)
+                .open_durable_evidence_pool_guarded(&candidate, move || pool_gate.commit_allowed())
                 .await
                 .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?;
             let final_check = async {
@@ -269,6 +271,7 @@ impl CognitiveStore {
             Ok(CognitiveStore {
                 pool,
                 owner_agent_id: layout.agent_id().clone(),
+                commit_gate,
                 path: candidate.clone(),
                 _open_guard: Some(std::sync::Arc::new(exclusive_guard)),
             })

@@ -49,6 +49,12 @@ use crate::cognitive_model::SourceRevisionId;
 use crate::cognitive_path::canonical_path_without_redirection;
 use crate::framing::frame_part;
 
+#[path = "cognitive_store_gate.rs"]
+mod gate;
+#[cfg(test)]
+#[path = "cognitive_store_gate_tests.rs"]
+mod gate_tests;
+
 #[path = "cognitive_store_recovery.rs"]
 mod recovery;
 #[cfg(windows)]
@@ -259,6 +265,7 @@ pub enum CognitiveStoreError {
 pub struct CognitiveStore {
     pub(crate) pool: SqlitePool,
     pub(crate) owner_agent_id: AgentId,
+    pub(crate) commit_gate: gate::CognitiveCommitGate,
     path: PathBuf,
     _open_guard: Option<Arc<CognitiveStoreOpenGuard>>,
 }
@@ -346,6 +353,7 @@ impl CognitiveStore {
         Self {
             pool,
             owner_agent_id,
+            commit_gate: gate::CognitiveCommitGate::default(),
             path,
             _open_guard: None,
         }
@@ -374,8 +382,10 @@ impl CognitiveStore {
             .map_err(unavailable)?;
         #[cfg(windows)]
         windows::prepare_private_bootstrap_database(&root, &path)?;
+        let commit_gate = gate::CognitiveCommitGate::default();
+        let pool_gate = commit_gate.clone();
         let pool = sqlite_config
-            .open_durable_evidence_pool(&path)
+            .open_durable_evidence_pool_guarded(&path, move || pool_gate.commit_allowed())
             .await
             .map_err(unavailable)?;
         let mut migration = pool
@@ -402,6 +412,7 @@ impl CognitiveStore {
         Ok(Self {
             pool,
             owner_agent_id: layout.agent_id().clone(),
+            commit_gate,
             path,
             _open_guard: Some(open_guard),
         })
