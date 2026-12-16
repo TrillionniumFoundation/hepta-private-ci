@@ -50,6 +50,8 @@ pub struct LedgerWitnessStore {
     frontier: LedgerWitnessFrontier,
     length: u64,
     poisoned: bool,
+    #[cfg(feature = "qualification-legacy-write")]
+    qualification_append_file: Option<File>,
 }
 
 impl LedgerWitnessStore {
@@ -73,6 +75,8 @@ impl LedgerWitnessStore {
             frontier: LedgerWitnessFrontier::empty(),
             length: HEADER as u64,
             poisoned: false,
+            #[cfg(feature = "qualification-legacy-write")]
+            qualification_append_file: None,
         })
     }
 
@@ -129,6 +133,8 @@ impl LedgerWitnessStore {
             frontier,
             length: cursor,
             poisoned: false,
+            #[cfg(feature = "qualification-legacy-write")]
+            qualification_append_file: None,
         })
     }
 
@@ -169,12 +175,14 @@ impl LedgerWitnessStore {
         validate_advance(expected, next)?;
         let frame = encode_frontier(next)?;
         self.poisoned = true;
-        if self.file.seek(SeekFrom::End(0))? != self.length {
+        let file: &mut File = &mut self.file;
+        #[cfg(feature = "qualification-legacy-write")]
+        let file = self.qualification_append_file.as_mut().unwrap_or(file);
+        if file.seek(SeekFrom::End(0))? != self.length {
             return Err(DurableLedgerError::Corrupt);
         }
-        self.file
-            .write_all(&frame)
-            .and_then(|()| self.file.sync_all())
+        file.write_all(&frame)
+            .and_then(|()| file.sync_all())
             .map_err(|_| DurableLedgerError::Indeterminate)?;
         self.length += frame.len() as u64;
         self.frontier = next;
@@ -293,3 +301,7 @@ fn decode_frontier(bytes: &[u8]) -> Result<LedgerWitnessFrontier, DurableLedgerE
 #[cfg(test)]
 #[path = "witness_tests.rs"]
 mod tests;
+
+#[cfg(feature = "qualification-legacy-write")]
+#[path = "witness_qualification.rs"]
+mod qualification;

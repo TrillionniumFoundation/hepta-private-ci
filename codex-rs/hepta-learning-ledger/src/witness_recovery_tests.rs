@@ -53,3 +53,17 @@ fn complete_witness_recovery_rejects_sync_failure_and_releases_lock() {
     assert_eq!(must(recovered.advance(one, one)), one);
     assert_eq!(must(recovered.bytes_for_test()), original);
 }
+
+#[cfg(windows)]
+#[test]
+fn readonly_handle_cannot_publish_a_recovered_witness_frontier() {
+    let fixture = Fixture::new();
+    drop(must(LedgerWitnessStore::create(fixture.file(), binding())));
+    let readonly = must(File::open(fixture.root.join("witness")));
+    assert_eq!(
+        LedgerWitnessStore::recover(readonly, binding()).err(),
+        Some(DurableLedgerError::Indeterminate)
+    );
+    let recovered = must(LedgerWitnessStore::recover(fixture.file(), binding()));
+    assert_eq!(must(recovered.frontier()), LedgerWitnessFrontier::empty());
+}
