@@ -393,6 +393,7 @@ fn fill_with_native_observations(control: &mut DurableInferenceControl, target_b
         observed.observed_output_tokens = Some(observed.observed_output_tokens.unwrap() + 1);
         observed.output.clear();
         let event = Event::Observe {
+            protected_output: None,
             request_id: "filler".to_string(),
             output: observed.clone(),
         };
