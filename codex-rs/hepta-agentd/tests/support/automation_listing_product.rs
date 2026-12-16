@@ -3,12 +3,9 @@ use codex_hepta_automation::AutomationStore;
 
 async fn owner_observation(agent: &AgentFixture) -> Result<(i64, i64, Vec<Vec<u8>>)> {
     let database = agent.layout.automation_root().join("automation_1.sqlite3");
-    let options = sqlx::sqlite::SqliteConnectOptions::new()
-        .filename(database)
-        .read_only(true);
-    let pool = sqlx::sqlite::SqlitePoolOptions::new()
-        .max_connections(/*max*/ 1)
-        .connect_with(options)
+    let sqlite_home = AbsolutePathBuf::from_absolute_path(agent.layout.automation_root())?;
+    let pool = SqliteConfig::from_sqlite_home(sqlite_home)
+        .open_read_only_pool(&database)
         .await?;
     let schema = sqlx::query_scalar("SELECT schema_version FROM automation_meta WHERE singleton=1")
         .fetch_one(&pool)
