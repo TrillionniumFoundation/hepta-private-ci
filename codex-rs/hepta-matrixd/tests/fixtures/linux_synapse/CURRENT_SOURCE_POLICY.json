@@ -44,6 +44,13 @@
       "required_features": []
     },
     {
+      "name": "codex-keyring-store",
+      "version": "0.0.0",
+      "source": "path",
+      "manifest_path": "codex-rs/keyring-store/Cargo.toml",
+      "required_features": []
+    },
+    {
       "name": "hyper",
       "version": "1.11.1",
       "source": "registry",
@@ -56,15 +63,6 @@
       "source": "path",
       "manifest_path": "codex-rs/third_party/i18n-config-0.4.8/Cargo.toml",
       "required_features": []
-    },
-    {
-      "name": "keyring",
-      "version": "4.2.0",
-      "source": "registry",
-      "manifest_path": null,
-      "required_features": [
-        "v1"
-      ]
     },
     {
       "name": "keyring-core",
@@ -132,6 +130,7 @@
     }
   ],
   "forbidden_packages": [
+    "keyring",
     "pin-utils",
     "serde_yaml",
     "serde_yml",
