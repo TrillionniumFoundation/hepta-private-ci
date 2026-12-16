@@ -16,6 +16,7 @@ pub mod send_observer;
 
 mod config;
 mod control;
+mod durable_turn;
 mod final_use;
 mod runner;
 
@@ -46,6 +47,8 @@ use codex_app_server_protocol::QueuedSubmission;
 use codex_app_server_protocol::RequestId;
 use codex_app_server_protocol::SortDirection;
 use codex_app_server_protocol::ThreadHistoryMode;
+use codex_app_server_protocol::ThreadItemsListParams;
+use codex_app_server_protocol::ThreadItemsListResponse;
 use codex_app_server_protocol::ThreadListCwdFilter;
 use codex_app_server_protocol::ThreadListParams;
 use codex_app_server_protocol::ThreadListResponse;
@@ -53,12 +56,16 @@ use codex_app_server_protocol::ThreadQueueReconcileMode;
 use codex_app_server_protocol::ThreadQueueReconcileOutcome;
 use codex_app_server_protocol::ThreadQueueReconcileParams;
 use codex_app_server_protocol::ThreadQueueReconcileResponse;
+use codex_app_server_protocol::ThreadReadParams;
+use codex_app_server_protocol::ThreadReadResponse;
 use codex_app_server_protocol::ThreadResumeParams;
 use codex_app_server_protocol::ThreadResumeResponse;
 use codex_app_server_protocol::ThreadSortKey;
 use codex_app_server_protocol::ThreadSource;
 use codex_app_server_protocol::ThreadStartParams;
 use codex_app_server_protocol::ThreadStartResponse;
+use codex_app_server_protocol::ThreadTurnsListParams;
+use codex_app_server_protocol::ThreadTurnsListResponse;
 use codex_app_server_protocol::TurnInterruptParams;
 use codex_app_server_protocol::TurnInterruptResponse;
 use codex_app_server_protocol::UserInput;
@@ -156,6 +163,19 @@ pub trait MatrixAppServerTransport: Send + Sync {
         &self,
         request: BridgeQueueReconcile,
     ) -> BridgeFuture<'_, BridgeQueueReconcileResponse>;
+
+    /// Read-only canonical history. These calls never authorize queue admission.
+    fn read_thread(&self, thread_id: String) -> BridgeFuture<'_, BridgeHistoryThread>;
+
+    fn list_turns(
+        &self,
+        request: ThreadTurnsListParams,
+    ) -> BridgeFuture<'_, ThreadTurnsListResponse>;
+
+    fn list_items(
+        &self,
+        request: ThreadItemsListParams,
+    ) -> BridgeFuture<'_, ThreadItemsListResponse>;
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -194,6 +214,12 @@ pub struct BridgeThread {
     pub cwd: AbsolutePathBuf,
     pub ephemeral: bool,
     pub thread_source: Option<String>,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct BridgeHistoryThread {
+    pub thread: BridgeThread,
+    pub history_mode: ThreadHistoryMode,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -927,6 +953,37 @@ impl RemoteMatrixAppServerEvents {
 }
 
 impl MatrixAppServerTransport for RemoteMatrixAppServerTransport {
+    fn read_thread(&self, thread_id: String) -> BridgeFuture<'_, BridgeHistoryThread> {
+        Box::pin(async move {
+            let response: ThreadReadResponse = self.request(ClientRequest::ThreadRead {
+                request_id: self.request_id(),
+                params: ThreadReadParams { thread_id, include_turns: false },
+            }).await?;
+            Ok(BridgeHistoryThread {
+                history_mode: response.thread.history_mode,
+                thread: bridge_thread(response.thread),
+            })
+        })
+    }
+
+    fn list_turns(&self, request: ThreadTurnsListParams) -> BridgeFuture<'_, ThreadTurnsListResponse> {
+        Box::pin(async move {
+            self.request(ClientRequest::ThreadTurnsList {
+                request_id: self.request_id(),
+                params: request,
+            }).await
+        })
+    }
+
+    fn list_items(&self, request: ThreadItemsListParams) -> BridgeFuture<'_, ThreadItemsListResponse> {
+        Box::pin(async move {
+            self.request(ClientRequest::ThreadItemsList {
+                request_id: self.request_id(),
+                params: request,
+            }).await
+        })
+    }
+
     fn create_project(&self, request: BridgeProjectCreate) -> BridgeFuture<'_, BridgeProject> {
         Box::pin(async move {
             let response: ProjectCreateResponse = self
@@ -1133,6 +1190,8 @@ pub enum MatrixBridgeError {
     Protocol(String),
     #[error("Matrix App Server request failed: {0}")]
     AppServer(String),
+    #[error("Matrix persisted turn evidence is incomplete: {0}")]
+    IncompleteHistory(String),
     #[error(transparent)]
     Agentd(#[from] codex_hepta_agentd::AgentdError),
     #[error(transparent)]
