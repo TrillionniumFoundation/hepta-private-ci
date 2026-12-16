@@ -75,9 +75,12 @@ async fn source_projection_uses_real_consent_signed_ledger_and_durable_readback(
         /*now*/ 50,
     )
     .unwrap();
-    ledger
-        .revalidate_dataset_snapshot(&forged, /*now*/ 50)
-        .unwrap();
+    assert!(matches!(
+        ledger.revalidate_dataset_snapshot(&forged, /*now*/ 50),
+        Err(ProductionLedgerError::Binding(
+            "dataset unwitnessed or invalid prefix"
+        ))
+    ));
     assert!(matches!(
         freeze_shared_dense_source_v1(
             &source.store,

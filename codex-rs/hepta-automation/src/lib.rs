@@ -57,6 +57,7 @@ mod taskflow_kernel;
 mod taskflow_recovery;
 mod taskflow_step;
 mod timer_lifecycle;
+mod timer_retirement;
 
 pub use action_check::ActionCheckAssessmentV1;
 pub use action_check::ActionCheckClockV1;
@@ -175,8 +176,10 @@ pub use model::AutomationLease;
 pub use model::AutomationQueueReceipt;
 pub use model::AutomationSchedule;
 pub use model::AutomationTask;
+pub use model::AutomationTaskCursorV1;
 pub use model::AutomationTaskDraft;
 pub use model::AutomationTaskId;
+pub use model::AutomationTaskPageV1;
 pub use model::AutomationTaskState;
 pub use model::AutomationTick;
 pub use neural_circuit::CircuitCompilationReceiptV1;
@@ -272,7 +275,7 @@ pub use taskflow_step::TaskFlowStepState;
 pub use timer_lifecycle::TimerDrainStatus;
 pub use timer_lifecycle::TimerPhase;
 
-pub const AUTOMATION_SCHEMA_VERSION: u32 = 23;
+pub const AUTOMATION_SCHEMA_VERSION: u32 = 25;
 
 #[cfg(test)]
 #[path = "circuit_runtime_tests.rs"]

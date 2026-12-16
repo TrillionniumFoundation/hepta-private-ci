@@ -8,6 +8,7 @@
 
 use std::panic::AssertUnwindSafe;
 use std::panic::catch_unwind;
+use std::time::Instant;
 
 use codex_hepta_contracts::FinalUseAuthority;
 use codex_hepta_contracts::FinalUseBinding;
@@ -45,6 +46,15 @@ use super::NeuronFeatureIntentPlanV1;
 #[derive(Debug)]
 pub struct CurrentNeuronFeatureAssignmentV1 {
     intent: NeuronFeatureIntentPlanV1,
+    // Installed by read after the actual current-owner checks. It is private,
+    // process-local state and is never recovered from a receipt or journal.
+    time_anchor: Option<NeuronFeatureTimeAnchorV1>,
+}
+
+#[derive(Debug)]
+struct NeuronFeatureTimeAnchorV1 {
+    observed_unix_ms: u64,
+    sampled_at: Instant,
 }
 
 impl CurrentNeuronFeatureAssignmentV1 {
@@ -56,16 +66,24 @@ impl CurrentNeuronFeatureAssignmentV1 {
         authority: &FinalUseAuthority,
         request_id: &str,
     ) -> Result<Self, NeuronFeatureDispatchErrorV1> {
-        let assignment = Self {
+        let mut assignment = Self {
             intent: NeuronFeatureIntentPlanV1::from_owner(owner, request_id)
                 .map_err(intent_before)?,
+            time_anchor: None,
         };
         assignment
             .require_ndu(ndu, projection)
             .map_err(ndu_before)?;
+        // Capture before the clock callback: subsequent owner reads, token
+        // claims, WAL sync and time spent retaining this assignment all count.
+        let sampled_at = Instant::now();
         let now = authority
             .observe_authority_time_unix_ms()
             .map_err(authority_before)?;
+        assignment.time_anchor = Some(NeuronFeatureTimeAnchorV1 {
+            observed_unix_ms: now,
+            sampled_at,
+        });
         worker
             .check_neuron_feature_assignment(now, assignment.intent.retained.binding())
             .map_err(worker_before)?;
@@ -74,6 +92,35 @@ impl CurrentNeuronFeatureAssignmentV1 {
             .require_current(owner)
             .map_err(|error| intent_before(NeuronFeatureIntentError::Control(error)))?;
         Ok(assignment)
+    }
+
+    // Supplement every fresh owner-clock sample with elapsed process time.
+    // A retained assignment cannot reuse an earlier timestamp if that source
+    // pauses. Absolute time and restart trust still belong to the authority.
+    fn observe_current_time(
+        &self,
+        authority: &FinalUseAuthority,
+    ) -> Result<(u64, u64), FinalUseError> {
+        let now = authority.observe_authority_time_unix_ms()?;
+        let anchor = self
+            .time_anchor
+            .as_ref()
+            .ok_or(FinalUseError::Unavailable)?;
+        if now < anchor.observed_unix_ms {
+            return Err(FinalUseError::Unavailable);
+        }
+        let elapsed = Instant::now()
+            .checked_duration_since(anchor.sampled_at)
+            .ok_or(FinalUseError::Unavailable)?;
+        let elapsed_ms =
+            u64::try_from(elapsed.as_millis()).map_err(|_| FinalUseError::Unavailable)?;
+        let minimum = anchor
+            .observed_unix_ms
+            .checked_add(elapsed_ms)
+            .ok_or(FinalUseError::Unavailable)?;
+        // Keep the raw sample separate: the effect-entry guard must still
+        // reject a clock that moved behind its actual admission witness.
+        Ok((now, now.max(minimum)))
     }
 
     pub fn final_use_binding(&self) -> &FinalUseBinding {
@@ -244,7 +291,8 @@ fn retain_unresolved(
 ///
 /// Grant/control validity is checked at the original active-effect entry.
 /// The configured owner clock and request deadlines are checked again after
-/// WAL sync; this does not renew a grant or create a second FinalUse entry.
+/// WAL sync, with the assignment's checked monotonic elapsed-time lower bound.
+/// This does not renew a grant or create a second FinalUse entry.
 /// A pre-effect refusal does not refund the token's already consumed nonce.
 ///
 /// No production metered Driver is installed by this API. The embedding host
@@ -266,8 +314,8 @@ pub fn dispatch_neuron_feature_with_current_owners<D: MeteredNeuronFeatureDriver
     assignment
         .require_ndu(ndu, projection)
         .map_err(ndu_before)?;
-    let now = authority
-        .observe_authority_time_unix_ms()
+    let (_, now) = assignment
+        .observe_current_time(authority)
         .map_err(authority_before)?;
     worker
         .check_neuron_feature_assignment(now, intent.retained.binding())
@@ -347,9 +395,9 @@ fn run_inside_effect<D: MeteredNeuronFeatureDriver>(
             NeuronFeatureDispatchCauseV1::Ndu(error),
         ));
     }
-    let now = match authority.observe_authority_time_unix_ms() {
-        Ok(now)
-            if now >= entry.verified_at_unix_ms
+    let now = match assignment.observe_current_time(authority) {
+        Ok((observed_now, now))
+            if observed_now >= entry.verified_at_unix_ms
                 && now < dispatch.binding().context().deadline_ms
                 && now < dispatch.binding().context().reservation_valid_until_ms =>
         {

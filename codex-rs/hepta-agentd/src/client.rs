@@ -56,6 +56,9 @@ pub struct AgentdClient {
     timeout: Duration,
 }
 
+#[path = "client_automation_listing.rs"]
+mod automation_listing;
+
 impl AgentdClient {
     pub fn new(
         socket_path: PathBuf,
@@ -604,21 +607,6 @@ impl AgentdClient {
             .payload
         {
             AgentdPayload::AutomationEffectReconcile(receipt) => Ok(receipt),
-            payload => unexpected(payload),
-        }
-    }
-
-    pub async fn automation_list(&self, limit: u16) -> Result<Vec<AutomationTask>, AgentdError> {
-        match self
-            .send(AgentdRequest::automation_list(
-                self.request_id(),
-                self.spawn_generation,
-                limit,
-            ))
-            .await?
-            .payload
-        {
-            AgentdPayload::AutomationTasks { tasks } => Ok(tasks),
             payload => unexpected(payload),
         }
     }

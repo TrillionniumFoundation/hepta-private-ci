@@ -500,3 +500,292 @@ fn signed_current_neuron_dispatch_preserves_full_terminal_and_unknown_quota_on_r
 
 #[path = "neuron_worker_control_positive_tests.rs"]
 mod typed_port;
+
+// Original 7b3980e2/f57e95f9 retained-port deadline controls, adapted to the
+// current opaque-token/current-owner route. The private monotonic anchor is
+// aged without sleeping while the owner clock stays fixed. No caller-provided
+// WorkerRequest or claim-time timestamp is used.
+struct RetainedPortClock(Arc<std::sync::atomic::AtomicU64>);
+
+impl AuthorityClock for RetainedPortClock {
+    fn now_unix_ms(&self) -> Result<u64, AuthorityTrustError> {
+        Ok(self.0.load(Ordering::SeqCst))
+    }
+}
+
+struct RetainedPortFixture {
+    owner: DurableInferenceControl,
+    worker: InferenceWorker<ObservedDriver>,
+    ndu: NduAuthenticatedOwnerV1,
+    projection: NduCurrentProjectionV1,
+    authority: FinalUseAuthority,
+    signer: SigningKey,
+    request: NeuronFeatureRequestV1,
+    clock: Arc<std::sync::atomic::AtomicU64>,
+    calls: Arc<AtomicUsize>,
+    // Keep both private namespaces alive until all their owners are dropped.
+    _root: tempfile::TempDir,
+    _ndu_root: tempfile::TempDir,
+}
+
+impl RetainedPortFixture {
+    fn new(worker_expires_at_ms: u64, generation: Generation) -> FixtureResult<Self> {
+        let root = tempfile::tempdir()?;
+        let signer = SigningKey::from_bytes(&[51; 32]);
+        let clock = Arc::new(std::sync::atomic::AtomicU64::new(NOW));
+        let authority = FinalUseAuthority::open_state_dir_with_clock(
+            &root.path().join("authority"),
+            "feature.fixture.issuer".into(),
+            signer.verifying_key().to_bytes(),
+            FinalUseRevocations {
+                authority_epoch: 7,
+                revision: 1,
+                revoked_grant_ids: BTreeSet::new(),
+            },
+            Arc::new(RetainedPortClock(Arc::clone(&clock))),
+        )?;
+        let ndu_root = tempfile::tempdir()?;
+        let (ndu, projection) = current_ndu(ndu_root.path(), &authority, &signer)?;
+        let calls = Arc::new(AtomicUsize::new(0));
+        let mut worker = InferenceWorker::new(
+            NOW,
+            "feature.worker".into(),
+            9,
+            ResourceGrant {
+                grant_id: "fixture.worker.grant".into(),
+                authority_epoch: 7,
+                generation: 9,
+                expires_at_ms: worker_expires_at_ms,
+                revoked: false,
+                maximum_models: 1,
+                maximum_active_requests: 1,
+                maximum_memory_bytes: 8_192,
+                semantic_digest: digest("fixture worker grant").to_string(),
+            },
+            ObservedDriver {
+                calls: Arc::clone(&calls),
+            },
+        )?;
+        let request = NeuronFeatureRequestV1 {
+            request_id: id("feature.request")?,
+            generation,
+            model_id: id("feature.model")?,
+            encoder_digest: digest("encoder"),
+            head_digest: digest("head"),
+            weights_digest: digest("weights"),
+            input_digest: digest("full input"),
+            feature_vector_q24: vec![1 << 24, 2 << 24],
+            expected_output_width: 2,
+        };
+        let runtime = NeuronModelRuntimeTupleV1 {
+            model_id: request.model_id.clone(),
+            model_manifest_digest: digest("manifest"),
+            weights_digest: request.weights_digest,
+            tokenizer_digest: digest("tokenizer"),
+            preprocessor_digest: digest("preprocessor"),
+            quantization_digest: digest("quantization"),
+            runtime_digest: digest("runtime"),
+            device_digest: digest("device"),
+        };
+        worker.load_model(
+            NOW,
+            ModelManifest {
+                model_id: request.model_id.to_string(),
+                model_digest: runtime.model_manifest_digest.to_string(),
+                weights_digest: runtime.weights_digest.to_string(),
+                tokenizer_digest: runtime.tokenizer_digest.to_string(),
+                preprocessor_digest: runtime.preprocessor_digest.to_string(),
+                quantization_digest: runtime.quantization_digest.to_string(),
+                runtime_digest: runtime.runtime_digest.to_string(),
+                device_digest: runtime.device_digest.to_string(),
+                maximum_tokens: 16,
+            },
+        )?;
+        let binding = NeuronFeatureBindingV1::new(
+            &request,
+            &runtime,
+            NeuronFeatureOwnerContextV1 {
+                reservation_id: "feature.reservation".into(),
+                principal_id: ndu.context().principal_id.to_string(),
+                owner_revision: 4,
+                worker_id: worker.worker_id().into(),
+                worker_generation: 9,
+                scope_digest: ndu.context().principal_scope_digest.to_string(),
+                ndu_snapshot_digest: projection.digest().to_string(),
+                authority_epoch: 7,
+                maximum_tokens: 8,
+                quota_units: 10,
+                deadline_ms: 3_000,
+                reservation_valid_until_ms: 3_500,
+            },
+        )?;
+        let mut owner = DurableInferenceControl::open(&root.path().join("control.wal"), 8)?;
+        owner.reserve_neuron_feature(NOW, binding)?;
+        Ok(Self {
+            owner,
+            worker,
+            ndu,
+            projection,
+            authority,
+            signer,
+            request,
+            clock,
+            calls,
+            _root: root,
+            _ndu_root: ndu_root,
+        })
+    }
+
+    fn port(
+        &mut self,
+        retained_elapsed: std::time::Duration,
+    ) -> FixtureResult<crate::neuron_worker_control::WorkerNeuronControlPort<'_, ObservedDriver>>
+    {
+        let mut assignment = CurrentNeuronFeatureAssignmentV1::read(
+            &self.owner,
+            &self.worker,
+            &self.ndu,
+            &self.projection,
+            &self.authority,
+            self.request.request_id.as_str(),
+        )?;
+        // This child module may adjust the private process-local timestamp to
+        // model a previously retained assignment; production has no such API.
+        let anchor = assignment
+            .time_anchor
+            .as_mut()
+            .ok_or("missing actual owner-time anchor")?;
+        anchor.sampled_at = anchor
+            .sampled_at
+            .checked_sub(retained_elapsed)
+            .ok_or("retained interval exceeds the monotonic clock range")?;
+        let grant = signed(
+            &self.signer,
+            assignment.final_use_binding().clone(),
+            "feature.effect.grant",
+            4,
+        )?;
+        let token = self
+            .authority
+            .claim(&grant, assignment.final_use_binding())?;
+        Ok(
+            crate::neuron_worker_control::WorkerNeuronControlPort::from_current_assignment(
+                &mut self.owner,
+                &mut self.worker,
+                &self.ndu,
+                &self.projection,
+                &self.authority,
+                assignment,
+                token,
+            )?,
+        )
+    }
+}
+
+#[test]
+fn retained_model_port_expires_with_monotonic_time_without_invoking_driver() -> FixtureResult<()> {
+    use codex_hepta_neuron::NeuronInferenceControlPort;
+    use codex_hepta_neuron::NeuronModelError;
+
+    let mut fixture =
+        RetainedPortFixture::new(4_000, Generation::new(2).expect("logical generation"))?;
+    let clock = Arc::clone(&fixture.clock);
+    let calls = Arc::clone(&fixture.calls);
+    let authority = fixture.authority.clone();
+    let request = fixture.request.clone();
+    let mut port = fixture.port(std::time::Duration::from_millis(2_000))?;
+    let capacity_after_claim = authority.capacity()?;
+
+    // Only the retained monotonic interval reaches the request deadline;
+    // the external owner clock has not advanced.
+    assert_eq!(clock.load(Ordering::SeqCst), NOW);
+    assert_eq!(
+        port.execute_feature(&request),
+        Err(NeuronModelError::Rejected)
+    );
+    assert!(!port.reservation_unconsumed());
+    assert_eq!(calls.load(Ordering::SeqCst), 0);
+    assert!(matches!(
+        port.consumed_dispatch_outcome_v1(),
+        Some(Err(NeuronFeatureDispatchErrorV1 {
+            cause: NeuronFeatureDispatchCauseV1::Worker(WorkerError::DeadlineExpired),
+            effect: NeuronFeatureEffectCertaintyV1::NotStarted,
+            journal: NeuronFeatureJournalOutcomeV1::Persisted(record),
+            observation: None,
+            witness: None,
+        })) if record.state() == NeuronFeatureStateV1::CancelledBeforeDispatch
+    ));
+    assert!(port.metered_result_v1().is_none());
+    assert_eq!(
+        port.execute_feature(&request),
+        Err(NeuronModelError::Rejected)
+    );
+    assert_eq!(calls.load(Ordering::SeqCst), 0);
+    drop(port);
+
+    // Current durable cancellation replaces the old Worker-local tombstone.
+    // Reconstructing an assignment fails before any new grant can be claimed.
+    assert!(matches!(
+        CurrentNeuronFeatureAssignmentV1::read(
+            &fixture.owner,
+            &fixture.worker,
+            &fixture.ndu,
+            &fixture.projection,
+            &authority,
+            request.request_id.as_str(),
+        ),
+        Err(NeuronFeatureDispatchErrorV1 {
+            cause: NeuronFeatureDispatchCauseV1::Intent(NeuronFeatureIntentError::Control(
+                ControlError::InvalidTransition
+            )),
+            ..
+        })
+    ));
+    assert_eq!(calls.load(Ordering::SeqCst), 0);
+    assert_eq!(authority.capacity()?, capacity_after_claim);
+    Ok(())
+}
+
+#[test]
+fn retained_model_port_propagates_monotonic_elapsed_to_worker_grant_gate() -> FixtureResult<()> {
+    use codex_hepta_neuron::NeuronInferenceControlPort;
+    use codex_hepta_neuron::NeuronModelError;
+
+    let mut fixture =
+        RetainedPortFixture::new(2_000, Generation::new(2).expect("logical generation"))?;
+    let clock = Arc::clone(&fixture.clock);
+    let calls = Arc::clone(&fixture.calls);
+    let authority = fixture.authority.clone();
+    let request = fixture.request.clone();
+    let mut port = fixture.port(std::time::Duration::from_millis(1_000))?;
+    let capacity_after_claim = authority.capacity()?;
+
+    // The retained monotonic interval expires only the Worker grant while
+    // the owner clock stays fixed. Proven pre-Driver refusal remains Rejected.
+    assert_eq!(clock.load(Ordering::SeqCst), NOW);
+    assert_eq!(
+        port.execute_feature(&request),
+        Err(NeuronModelError::Rejected)
+    );
+    assert_eq!(calls.load(Ordering::SeqCst), 0);
+    assert!(!port.reservation_unconsumed());
+    assert!(matches!(
+        port.consumed_dispatch_outcome_v1(),
+        Some(Err(NeuronFeatureDispatchErrorV1 {
+            cause: NeuronFeatureDispatchCauseV1::Worker(WorkerError::GrantExpired),
+            effect: NeuronFeatureEffectCertaintyV1::NotStarted,
+            journal: NeuronFeatureJournalOutcomeV1::Persisted(record),
+            observation: None,
+            witness: None,
+        })) if record.state() == NeuronFeatureStateV1::CancelledBeforeDispatch
+    ));
+    assert!(port.metered_result_v1().is_none());
+    assert_eq!(
+        port.execute_feature(&request),
+        Err(NeuronModelError::Rejected)
+    );
+    assert_eq!(calls.load(Ordering::SeqCst), 0);
+    drop(port);
+    assert_eq!(authority.capacity()?, capacity_after_claim);
+    Ok(())
+}

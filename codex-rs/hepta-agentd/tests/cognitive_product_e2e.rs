@@ -67,6 +67,9 @@ use wiremock::matchers::path;
 
 mod support;
 
+#[path = "support/automation_listing_product.rs"]
+mod automation_listing_product;
+
 use support::fleet::AgentFixture;
 use support::fleet::FleetHarness;
 use support::fleet::connect_app_server;

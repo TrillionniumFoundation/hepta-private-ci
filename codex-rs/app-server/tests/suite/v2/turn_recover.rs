@@ -880,6 +880,13 @@ async fn assert_cold_recovery_obeys_current_profile(
                 extends: Some(BUILT_IN_PERMISSION_PROFILE_WORKSPACE.to_string()),
             })
         );
+        // Response cwd is the legacy thread fallback. The selected environment
+        // has its own cwd, which Core verifies before replaying the turn.
+        let original_thread_cwd = started.cwd;
+        assert_ne!(
+            original_thread_cwd, persistent_workspace,
+            "the fixture must distinguish the thread cwd from the environment cwd"
+        );
         let original_roots = started.runtime_workspace_roots;
         assert!(!original_roots.is_empty());
         let thread_id = started.thread.id;
@@ -916,7 +923,7 @@ async fn assert_cold_recovery_obeys_current_profile(
         // Frozen runtime roots are reusable only while their profile identity survives.
         // Current config remains the source of permissions for every cold resume.
         if matches!(profile_change, RecoveryPermissionChange::Unchanged) {
-            assert_eq!(resumed.cwd, persistent_workspace);
+            assert_eq!(resumed.cwd, original_thread_cwd);
             assert_eq!(resumed.runtime_workspace_roots, original_roots);
             assert!(matches!(
                 resumed.sandbox,
