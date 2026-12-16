@@ -44,6 +44,7 @@ PACKAGES = (
     "git",
     "libasound2-dev",
     "libcap-dev",
+    "libclang-dev",
     "libssl-dev",
     "libudev-dev",
     "make",
