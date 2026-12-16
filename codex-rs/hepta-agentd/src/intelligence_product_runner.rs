@@ -22,6 +22,11 @@ impl AgentdIntelligenceProductRunnerV1 {
             authority_file,
             authority_verifier,
             evaluation_trust: None,
+            worker_telemetry: std::sync::Arc::new(
+                crate::intelligence_observability::AgentdIntelligenceWorkerTelemetryV1::new(
+                    MAX_CANONICAL_OWNER_WORKERS,
+                ),
+            ),
         })
     }
 
@@ -36,26 +41,6 @@ impl AgentdIntelligenceProductRunnerV1 {
         }
         self.evaluation_trust = Some(std::sync::Arc::new(trust));
         Ok(self)
-    }
-
-    // The permit belongs to the worker, not the request future. Aborting a
-    // running spawn_blocking task cannot stop its computation; releasing its
-    // permit on request timeout would allow unbounded abandoned work.
-    pub(super) fn spawn_owner_work<F, T>(
-        &self,
-        work: F,
-    ) -> Result<tokio::task::JoinHandle<T>, AgentdIntelligenceProductError>
-    where
-        F: FnOnce() -> T + Send + 'static,
-        T: Send + 'static,
-    {
-        let permit = std::sync::Arc::clone(&self.worker_slots)
-            .try_acquire_owned()
-            .map_err(|_| AgentdIntelligenceProductError::Busy)?;
-        Ok(tokio::task::spawn_blocking(move || {
-            let _permit = permit;
-            work()
-        }))
     }
 
     pub async fn prepare(
@@ -190,7 +175,15 @@ impl AgentdIntelligenceProductRunnerV1 {
             }
         };
         let worker_original = run_start.clone();
-        let mut worker = self.spawn_owner_work(move || {
+        // Durable work keeps its original absolute window. For the other entry,
+        // observation starts at worker admission; the caller timeout below is unchanged.
+        let worker_deadline = match durable_window {
+            Some((_, deadline)) => deadline,
+            None => Instant::now()
+                .checked_add(Duration::from_micros(timeout_micros))
+                .ok_or(AgentdIntelligenceProductError::Clock)?,
+        };
+        let mut worker = self.spawn_owner_work_until(worker_deadline, move || {
             if let (Some(original), Some((entered, deadline))) = (&worker_original, durable_window)
             {
                 let now = crate::intelligence_run_start::wall_clock_micros()?;
@@ -231,10 +224,14 @@ impl AgentdIntelligenceProductRunnerV1 {
         };
         let (outcome, canonical_request_digest) = joined
             .map_err(|_| {
+                worker.observe_request_timeout();
                 worker.abort();
                 AgentdIntelligenceProductError::TimedOut
             })?
-            .map_err(|_| AgentdIntelligenceProductError::WorkerCrashed)??;
+            .map_err(|_| {
+                self.worker_telemetry.record_worker_crash();
+                AgentdIntelligenceProductError::WorkerCrashed
+            })??;
         if let (Some(original), Some((entered, deadline))) = (&run_start, durable_window) {
             let now = crate::intelligence_run_start::wall_clock_micros()?;
             if now < entered {
