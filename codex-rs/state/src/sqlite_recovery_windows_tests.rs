@@ -736,9 +736,7 @@ fn retained_windows_sidecar_drift_refuses_before_candidate_creation() -> anyhow:
             Err(SqliteRecoveryError::Indeterminate)
         );
         for candidate_suffix in ["", "-wal", "-shm", "-journal"] {
-            assert!(
-                !super::super::sqlite_sidecar_path(&candidate, candidate_suffix).try_exists()?
-            );
+            assert!(!super::super::sqlite_sidecar_path(&candidate, candidate_suffix).try_exists()?);
         }
         assert_eq!(std::fs::read(&fixture.path)?, original);
         assert_eq!(std::fs::read(&sidecar)?, b"appeared");
