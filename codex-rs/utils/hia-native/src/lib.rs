@@ -50,10 +50,24 @@ impl fmt::Display for NativeAbiError {
 
 impl Error for NativeAbiError {}
 
-#[cfg(feature = "wire-negotiation")]
+#[cfg(any(
+    feature = "wire-negotiation",
+    feature = "wire-frame",
+    feature = "types-fixed"
+))]
 mod borrowed;
 #[cfg(feature = "wire-negotiation")]
 mod wire;
 
 #[cfg(feature = "wire-negotiation")]
 pub use wire::wire_negotiation;
+
+#[cfg(feature = "wire-frame")]
+mod frame;
+#[cfg(feature = "wire-frame")]
+pub use frame::wire_frame;
+
+#[cfg(feature = "types-fixed")]
+mod fixed;
+#[cfg(feature = "types-fixed")]
+pub use fixed::types_fixed;
