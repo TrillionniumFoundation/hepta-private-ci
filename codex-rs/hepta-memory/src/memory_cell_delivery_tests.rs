@@ -16,7 +16,11 @@ async fn completed_source_revalidation_does_not_reopen_admission() {
         .await
         .unwrap();
     let digest = Digest32::of_bytes(b"completed-execution");
-    let receipt = f.writer.finish_memory_cell(&admission, digest).await.unwrap();
+    let receipt = f
+        .writer
+        .finish_memory_cell(&admission, digest)
+        .await
+        .unwrap();
     assert_eq!(&receipt.binding, admission.binding());
 
     f.writer
@@ -63,15 +67,12 @@ async fn completed_source_revalidation_keeps_the_original_owner_fence() {
         /*authority_epoch*/ 1,
         /*owner_epoch*/ 2,
         now_unix_seconds().unwrap() + 3600,
-        ProductionAuthorityToken::from_verified_bytes(b"delivery-successor-token".to_vec()).unwrap(),
+        ProductionAuthorityToken::from_verified_bytes(b"delivery-successor-token".to_vec())
+            .unwrap(),
     )
     .unwrap();
     let successor = ProductionDurableWriter::open_with_live_verifier(
-        store,
-        authority,
-        f.verifier,
-        lease_id,
-        /*generation*/ 2,
+        store, authority, f.verifier, lease_id, /*generation*/ 2,
     )
     .await
     .unwrap();
@@ -143,7 +144,10 @@ async fn default_sender_process_binding_preserves_verifier_and_generation_checks
             spawn_generation,
         )
     };
-    assert_eq!(verify(/*local_generation*/ 1, /*spawn_generation*/ 1), Ok(()));
+    assert_eq!(
+        verify(/*local_generation*/ 1, /*spawn_generation*/ 1),
+        Ok(())
+    );
     for (local, spawn) in [(1, 0), (1, 2), (0, 0)] {
         assert_eq!(
             verify(local, spawn),

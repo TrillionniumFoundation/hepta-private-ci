@@ -97,14 +97,14 @@ pub use memory_cell_types::MemoryCellSourceBindingV1;
 pub use memory_cell_types::MemoryCellSourceClaimV1;
 pub use memory_cell_types::MemoryCellSourceError;
 #[cfg(test)]
+#[path = "memory_cell_delivery_tests.rs"]
+mod memory_cell_delivery_tests;
+#[cfg(test)]
 #[path = "memory_cell_test_support.rs"]
 mod memory_cell_test_support;
 #[cfg(test)]
 #[path = "memory_cell_tests.rs"]
 mod memory_cell_tests;
-#[cfg(test)]
-#[path = "memory_cell_delivery_tests.rs"]
-mod memory_cell_delivery_tests;
 
 #[path = "production_cognitive_readback.rs"]
 mod cognitive_readback;
