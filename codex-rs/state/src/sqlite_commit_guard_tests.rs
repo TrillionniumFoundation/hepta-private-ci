@@ -12,7 +12,10 @@ fn assert_commit_hook_rejected<T>(result: Result<T, sqlx::Error>) {
     assert!(result.is_err(), "owner commit hook must reject the write");
     if let Err(error) = result {
         assert_eq!(
-            error.as_database_error().and_then(|error| error.code()).as_deref(),
+            error
+                .as_database_error()
+                .and_then(|error| error.code())
+                .as_deref(),
             Some("531"),
             "the owner commit hook must be the reason for the rejection"
         );
@@ -73,12 +76,18 @@ async fn guarded_pool_blocks_implicit_commits_on_existing_and_replacement_connec
     )
     .fetch_one(&mut *replacement)
     .await?;
-    assert_eq!(previous_marker, 0, "a physical replacement connection was opened");
+    assert_eq!(
+        previous_marker, 0,
+        "a physical replacement connection was opened"
+    );
     let recursive: i64 = sqlx::query_scalar("PRAGMA recursive_triggers")
         .fetch_one(&mut *replacement)
         .await?;
     assert_eq!(recursive, 1);
-    for connection in connections.iter_mut().chain(std::iter::once(&mut replacement)) {
+    for connection in connections
+        .iter_mut()
+        .chain(std::iter::once(&mut replacement))
+    {
         assert_commit_hook_rejected(
             sqlx::query("INSERT INTO evidence (value) VALUES (2)")
                 .execute(&mut **connection)
@@ -88,7 +97,10 @@ async fn guarded_pool_blocks_implicit_commits_on_existing_and_replacement_connec
     let rows: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM evidence")
         .fetch_one(&mut *replacement)
         .await?;
-    assert_eq!(rows, 5, "none of the five refused implicit writes committed");
+    assert_eq!(
+        rows, 5,
+        "none of the five refused implicit writes committed"
+    );
     drop((connections, replacement));
     pool.close().await;
     Ok(())

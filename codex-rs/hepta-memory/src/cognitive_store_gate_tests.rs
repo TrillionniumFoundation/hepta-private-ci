@@ -10,8 +10,7 @@ use crate::cognitive_test_support::layout;
 use crate::cognitive_test_support::source;
 
 #[tokio::test]
-async fn cancelled_owner_transaction_fences_shared_pool_before_returning()
--> anyhow::Result<()> {
+async fn cancelled_owner_transaction_fences_shared_pool_before_returning() -> anyhow::Result<()> {
     let temp = TempDir::new()?;
     let owner = agent_id(/*suffix*/ 90);
     let store = CognitiveStore::open(&layout(&temp, &owner)).await?;
@@ -29,7 +28,10 @@ async fn cancelled_owner_transaction_fences_shared_pool_before_returning()
             .execute(&mut *transaction)
             .await
             .map_err(super::unavailable)?;
-        assert!(ready.send(()).is_ok(), "test admission receiver was dropped");
+        assert!(
+            ready.send(()).is_ok(),
+            "test admission receiver was dropped"
+        );
         std::future::pending::<()>().await;
         Ok::<(), CognitiveStoreError>(())
     });
@@ -40,10 +42,16 @@ async fn cancelled_owner_transaction_fences_shared_pool_before_returning()
     let result = sqlx::query("INSERT INTO settlement_probe (value) VALUES (2)")
         .execute(&mut *held)
         .await;
-    assert!(result.is_err(), "checked-out connection must share the owner fence");
+    assert!(
+        result.is_err(),
+        "checked-out connection must share the owner fence"
+    );
     if let Err(error) = result {
         assert_eq!(
-            error.as_database_error().and_then(|error| error.code()).as_deref(),
+            error
+                .as_database_error()
+                .and_then(|error| error.code())
+                .as_deref(),
             Some("531")
         );
     }
@@ -55,7 +63,11 @@ async fn cancelled_owner_transaction_fences_shared_pool_before_returning()
         store
             .append_source(
                 &CognitiveAccess::agent_private(owner),
-                &source(CognitiveScope::AgentPrivate, "after-uncertainty", "must not commit"),
+                &source(
+                    CognitiveScope::AgentPrivate,
+                    "after-uncertainty",
+                    "must not commit"
+                ),
             )
             .await,
         Err(CognitiveStoreError::Unavailable(_))
@@ -100,7 +112,11 @@ async fn acknowledged_commit_and_rollback_leave_owner_pool_usable() -> anyhow::R
     clone
         .append_source(
             &CognitiveAccess::agent_private(owner),
-            &source(CognitiveScope::AgentPrivate, "settled", "subsequent owned write"),
+            &source(
+                CognitiveScope::AgentPrivate,
+                "settled",
+                "subsequent owned write",
+            ),
         )
         .await?;
     drop(clone);
