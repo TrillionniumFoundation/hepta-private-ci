@@ -14,6 +14,7 @@ use codex_hepta_types::StableId;
 use ed25519_dalek::Signature;
 use ed25519_dalek::VerifyingKey;
 
+use crate::ArtifactEvent;
 use crate::ArtifactOwnerHostError;
 use crate::ArtifactOwnerPublicationCheckpointV1;
 use crate::ArtifactOwnerTrustV1;
@@ -38,6 +39,10 @@ use crate::verify_artifact_admission_v3;
 #[path = "owner_service_clock.rs"]
 mod clock;
 use clock::PublicationClock;
+
+#[path = "owner_service_suffix.rs"]
+mod suffix;
+pub use suffix::ArtifactPublicationHeadPreviewV1;
 
 #[path = "owner_service_current_closure.rs"]
 mod current_closure;
@@ -433,8 +438,18 @@ impl LearningArtifactOwnerService {
 
     fn publish_payload_with_clock(
         &mut self,
+        request: LearningArtifactPublishRequestV1,
+        payload: PublicationPayloadV1<'_>,
+        source: &mut dyn FnMut() -> Result<u64, LearningArtifactOwnerServiceError>,
+    ) -> Result<ArtifactPublicationReceiptV1, LearningArtifactOwnerServiceError> {
+        self.publish_payload_with_state_changes_and_clock(request, payload, None, source)
+    }
+
+    fn publish_payload_with_state_changes_and_clock(
+        &mut self,
         mut request: LearningArtifactPublishRequestV1,
         payload: PublicationPayloadV1<'_>,
+        state_changes: Option<&[ArtifactEvent]>,
         source: &mut dyn FnMut() -> Result<u64, LearningArtifactOwnerServiceError>,
     ) -> Result<ArtifactPublicationReceiptV1, LearningArtifactOwnerServiceError> {
         self.require_durable_withdrawal_floor()?;
@@ -467,7 +482,7 @@ impl LearningArtifactOwnerService {
             return Err(error.into());
         }
         let mut clock = PublicationClock::new(request.now, source);
-        match self.publish_inner(&mut request, &payload, &mut clock) {
+        match self.publish_inner(&mut request, &payload, state_changes, &mut clock) {
             Ok(receipt) => {
                 self.recovery_required = None;
                 self.successful_requests = self.successful_requests.saturating_add(1);
@@ -524,6 +539,7 @@ impl LearningArtifactOwnerService {
         &mut self,
         request: &mut LearningArtifactPublishRequestV1,
         payload: &PublicationPayloadV1<'_>,
+        state_changes: Option<&[ArtifactEvent]>,
         clock: &mut PublicationClock<'_>,
     ) -> Result<ArtifactPublicationReceiptV1, LearningArtifactOwnerServiceError> {
         self.validate_request(request)?;
@@ -534,6 +550,13 @@ impl LearningArtifactOwnerService {
             validate_request_against_checkpoint(request, &recovery.checkpoint)?;
             if recovery.checkpoint.phase == ArtifactPublicationPhaseV1::Acknowledged {
                 let receipt = self.authenticated_receipt(request, &recovery.checkpoint)?;
+                // Even the ordinary API must not omit a previously committed suffix.
+                suffix::replay_acknowledged_suffix(
+                    &self.host,
+                    request,
+                    &recovery.checkpoint,
+                    state_changes.unwrap_or(&[]),
+                )?;
                 payload.recheck_ack(&self.host, &recovery.checkpoint, request)?;
                 if self.recovery_required.is_some() {
                     self.registry = self.host.recover_current_registry(request.now)?;
@@ -579,6 +602,13 @@ impl LearningArtifactOwnerService {
         )?;
         self.host
             .stage_compatibility_registration(&preview, &mut staged, request.now)?;
+        if let Some(state_changes) = state_changes {
+            crate::publication_registry_suffix::stage_state_changes(
+                preview.intent(),
+                &mut staged,
+                state_changes,
+            )?;
+        }
         if staged.snapshot().head_digest != request.signed_current_head.witness.head_digest {
             return Err(LearningArtifactOwnerServiceError::RequestMismatch);
         }
@@ -613,6 +643,18 @@ impl LearningArtifactOwnerService {
             )?,
         };
         self.refresh_publication_time(request, clock)?;
+        if let Some(state_changes) = state_changes
+            && !state_changes.is_empty()
+        {
+            // The pure preview is rechecked under the actual persisted phase.
+            // Replaying these exact event IDs does not append a second suffix.
+            self.host.stage_publication_state_changes(
+                &transaction,
+                &mut staged,
+                state_changes,
+                request.now,
+            )?;
+        }
         let sidecars = payload.persist(&self.host, &transaction, request)?;
         if transaction.phase() == ArtifactPublicationPhaseV1::Prepared {
             self.refresh_publication_time(request, clock)?;
@@ -697,7 +739,7 @@ impl LearningArtifactOwnerService {
         &self,
         request: &LearningArtifactPublishRequestV1,
     ) -> Result<Option<ArtifactPublicationReceiptV1>, LearningArtifactOwnerServiceError> {
-        self.acknowledged_receipt(request, PublicationPayloadV1::Ordinary)
+        self.acknowledged_receipt(request, PublicationPayloadV1::Ordinary, None)
     }
 
     /// Recheck an exact historical sharded ACK without writing or renewing a lease.
@@ -712,6 +754,7 @@ impl LearningArtifactOwnerService {
                 verified,
                 payloads: &[],
             },
+            None,
         )
     }
 
@@ -719,6 +762,7 @@ impl LearningArtifactOwnerService {
         &self,
         request: &LearningArtifactPublishRequestV1,
         payload: PublicationPayloadV1<'_>,
+        state_changes: Option<&[ArtifactEvent]>,
     ) -> Result<Option<ArtifactPublicationReceiptV1>, LearningArtifactOwnerServiceError> {
         self.validate_request(request)?;
         payload.validate_descriptor(request)?;
@@ -730,6 +774,13 @@ impl LearningArtifactOwnerService {
             return Ok(None);
         }
         let receipt = self.authenticated_receipt(request, &recovery.checkpoint)?;
+        // Even the ordinary API must not omit a previously committed suffix.
+        suffix::replay_acknowledged_suffix(
+            &self.host,
+            request,
+            &recovery.checkpoint,
+            state_changes.unwrap_or(&[]),
+        )?;
         payload.recheck_ack(&self.host, &recovery.checkpoint, request)?;
         Ok(Some(receipt))
     }
@@ -979,3 +1030,7 @@ impl From<ArtifactPublicationError> for LearningArtifactOwnerServiceError {
 #[cfg(test)]
 #[path = "owner_service_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "owner_service_original_publication_tests.rs"]
+mod original_publication_tests;

@@ -63,6 +63,8 @@ mod drain_control;
 
 #[path = "owner_pft_sidecars.rs"]
 mod pft_sidecars;
+#[path = "owner_publication_suffix.rs"]
+mod publication_suffix;
 #[path = "owner_withdrawal_floor.rs"]
 mod withdrawal_floor;
 
@@ -668,6 +670,15 @@ impl LearningArtifactOwnerHost {
     ) -> Result<RegistrySnapshotReceipt, ArtifactOwnerHostError> {
         self.require_current_writer(now)?;
         self.require_unretired_operation(&transaction.intent().operation_id)?;
+        if registry.records().last().is_some_and(|record| {
+            matches!(
+                &record.event,
+                ArtifactEvent::Quarantine(_) | ArtifactEvent::Revoke(_)
+            )
+        }) {
+            self.require_state_change_transaction(transaction, now)?;
+            Self::require_suffix_registry_binding(transaction, registry)?;
+        }
         let encoded = encode_snapshot(registry, binding)?;
         let expected = RegistrySnapshotReceipt {
             binding,
