@@ -188,6 +188,8 @@ async fn spawn_process_portable(
     let (writer_tx, writer_rx) = mpsc::channel::<Vec<u8>>(128);
     let (stdout_tx, stdout_rx) = mpsc::channel::<Vec<u8>>(128);
     let (_stderr_tx, stderr_rx) = mpsc::channel::<Vec<u8>>(1);
+    #[cfg(all(test, unix))]
+    let pty_io_diagnostics = io.diagnostics();
     #[cfg(unix)]
     let (reader_handle, writer_handle) = io.spawn(
         stdout_tx,
@@ -278,6 +280,8 @@ async fn spawn_process_portable(
         Some(handles),
         /*resizer*/ None,
     );
+    #[cfg(all(test, unix))]
+    let handle = handle.with_pty_io_diagnostics(pty_io_diagnostics);
 
     Ok(SpawnedProcess {
         session: handle,
@@ -364,6 +368,8 @@ async fn spawn_process_preserving_fds(
     let (writer_tx, writer_rx) = mpsc::channel::<Vec<u8>>(128);
     let (stdout_tx, stdout_rx) = mpsc::channel::<Vec<u8>>(128);
     let (_stderr_tx, stderr_rx) = mpsc::channel::<Vec<u8>>(1);
+    #[cfg(test)]
+    let pty_io_diagnostics = io.diagnostics();
     let (reader_handle, writer_handle) = io.spawn(
         stdout_tx,
         writer_rx,
@@ -407,6 +413,8 @@ async fn spawn_process_preserving_fds(
         Some(handles),
         /*resizer*/ None,
     );
+    #[cfg(all(test, unix))]
+    let handle = handle.with_pty_io_diagnostics(pty_io_diagnostics);
 
     Ok(SpawnedProcess {
         session: handle,
