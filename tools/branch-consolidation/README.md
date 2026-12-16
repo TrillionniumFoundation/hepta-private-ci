@@ -13,7 +13,9 @@ The live default and `main` are never deleted.
 It freezes all branch heads, reports unmerged deltas and real Git merge previews,
 and creates and checks a local Git bundle before attempting any deletion.
 Only a frozen, unchanged head already retained by `main` is eligible. An explicit
-per-ref lease and an atomic push reject candidate-ref races or server protection failures.
+per-ref lease and an atomic push for each batch of at most 100 heads reject
+candidate-ref races or server protection failures. Before each batch the tool
+refreshes the live heads and retains the last verified main across all batches.
 Unmerged, newly created, or advanced branches remain for content-level review.
 
 After a deletion push, the observed live `main` must descend from the exact
@@ -32,8 +34,15 @@ heads, and the verified bundle path and digest. An unavailable final inventory i
 reported as unknown, never as successful recovery. A successful restoration does
 not turn the failed deletion operation into a successful receipt.
 
+The receipt is replaced atomically before each push and after each observation.
+It distinguishes confirmed deletions from branches merely observed absent and
+records a separate result for every batch. A rejected, unobservable or unsent
+push stops later batches. If main retention fails, recovery covers all actually
+attempted heads, including earlier batches; a recreated head is never overwritten.
+These checkpoints do not claim a filesystem-crash durability guarantee.
+
 HIA branches are always preserved, including merged heads: detection uses the
-case-insensitive branch name and HIA entries in the source-tree root. Pass
+case-insensitive branch name and recursive HIA entries in the source tree. Pass
 `--preserve-branch NAME` for each additional exact branch identified by the audit
 when creating the plan. These exclusions are retained in the hashed plan and
 checked again when applying it. They are not an assertion that every other

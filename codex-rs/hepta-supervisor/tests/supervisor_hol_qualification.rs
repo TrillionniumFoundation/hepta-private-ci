@@ -7,6 +7,7 @@ use std::sync::Mutex;
 use std::time::Duration;
 use std::time::Instant;
 
+use anyhow::Context;
 use codex_hepta_contracts::AgentId;
 use codex_hepta_fleet::AgentManifest;
 use codex_hepta_fleet::FleetRegistry;
@@ -70,18 +71,13 @@ impl QualificationControl {
         }
     }
 
-    fn set_poll_delay(&self, delay: Duration) {
-        self.world
-            .lock()
-            .unwrap_or_else(|error| panic!("qualification world: {error:?}"))
-            .poll_delay = delay;
+    fn set_poll_delay(&self, delay: Duration) -> Result<(), ProcessDriverError> {
+        lock_world(&self.world)?.poll_delay = delay;
+        Ok(())
     }
 
-    fn crash_prefix(&self, agents: &[AgentId], count: usize) {
-        let mut world = self
-            .world
-            .lock()
-            .unwrap_or_else(|error| panic!("qualification world: {error:?}"));
+    fn crash_prefix(&self, agents: &[AgentId], count: usize) -> Result<(), ProcessDriverError> {
+        let mut world = lock_world(&self.world)?;
         for agent_id in agents.iter().take(count) {
             if let Some(state) = world
                 .processes
@@ -95,7 +91,16 @@ impl QualificationControl {
                 });
             }
         }
+        Ok(())
     }
+}
+
+fn lock_world(
+    world: &Mutex<QualificationWorld>,
+) -> Result<std::sync::MutexGuard<'_, QualificationWorld>, ProcessDriverError> {
+    world
+        .lock()
+        .map_err(|_| ProcessDriverError::new("qualification world lock poisoned"))
 }
 
 impl ProcessDriver for QualificationDriver {
@@ -105,10 +110,7 @@ impl ProcessDriver for QualificationDriver {
         &mut self,
         spec: &SpawnSpec,
     ) -> Result<SpawnedProcess<Self::Process>, ProcessDriverError> {
-        let mut world = self
-            .world
-            .lock()
-            .map_err(|error| ProcessDriverError::new(format!("qualification world: {error}")))?;
+        let mut world = lock_world(&self.world)?;
         world.next_id = world.next_id.saturating_add(1);
         let id = world.next_id;
         let identity = ProcessIdentity::new(id, format!("qualification-{id}-{}", spec.generation))
@@ -133,10 +135,7 @@ impl ProcessDriver for QualificationDriver {
     }
 
     fn adopt(&mut self, spec: &AdoptSpec) -> Result<Adoption<Self::Process>, ProcessDriverError> {
-        let world = self
-            .world
-            .lock()
-            .map_err(|error| ProcessDriverError::new(format!("qualification world: {error}")))?;
+        let world = lock_world(&self.world)?;
         let Some((&id, _)) = world.processes.iter().find(|(_, state)| {
             state.agent_id == spec.agent_id
                 && state.identity == spec.identity
@@ -153,22 +152,14 @@ impl ProcessDriver for QualificationDriver {
 
 impl ManagedProcess for QualificationProcess {
     fn poll(&mut self, _max_logs: usize) -> Result<ProcessObservation, ProcessDriverError> {
-        let delay = self
-            .world
-            .lock()
-            .map_err(|error| ProcessDriverError::new(format!("qualification world: {error}")))?
-            .poll_delay;
+        let delay = lock_world(&self.world)?.poll_delay;
         if !delay.is_zero() {
             std::thread::sleep(delay);
         }
-        let world = self
-            .world
-            .lock()
-            .map_err(|error| ProcessDriverError::new(format!("qualification world: {error}")))?;
-        let state = world
-            .processes
-            .get(&self.id)
-            .ok_or_else(|| ProcessDriverError::new("missing qualification process"))?;
+        let world = lock_world(&self.world)?;
+        let state = world.processes.get(&self.id).ok_or_else(|| {
+            ProcessDriverError::new(format!("missing qualification process {}", self.id))
+        })?;
         Ok(ProcessObservation {
             state: state.exit.map_or(
                 ProcessState::Running {
@@ -182,23 +173,23 @@ impl ManagedProcess for QualificationProcess {
     }
 
     fn request_drain(&mut self) -> Result<(), ProcessDriverError> {
-        self.world
-            .lock()
-            .map_err(|error| ProcessDriverError::new(format!("qualification world: {error}")))?
+        lock_world(&self.world)?
             .processes
             .get_mut(&self.id)
-            .ok_or_else(|| ProcessDriverError::new("missing qualification process"))?
+            .ok_or_else(|| {
+                ProcessDriverError::new(format!("missing qualification process {}", self.id))
+            })?
             .drained = true;
         Ok(())
     }
 
     fn request_stop(&mut self) -> Result<(), ProcessDriverError> {
-        self.world
-            .lock()
-            .map_err(|error| ProcessDriverError::new(format!("qualification world: {error}")))?
+        lock_world(&self.world)?
             .processes
             .get_mut(&self.id)
-            .ok_or_else(|| ProcessDriverError::new("missing qualification process"))?
+            .ok_or_else(|| {
+                ProcessDriverError::new(format!("missing qualification process {}", self.id))
+            })?
             .exit = Some(ProcessExit {
             success: true,
             code: Some(0),
@@ -207,12 +198,12 @@ impl ManagedProcess for QualificationProcess {
     }
 
     fn kill(&mut self) -> Result<(), ProcessDriverError> {
-        self.world
-            .lock()
-            .map_err(|error| ProcessDriverError::new(format!("qualification world: {error}")))?
+        lock_world(&self.world)?
             .processes
             .get_mut(&self.id)
-            .ok_or_else(|| ProcessDriverError::new("missing qualification process"))?
+            .ok_or_else(|| {
+                ProcessDriverError::new(format!("missing qualification process {}", self.id))
+            })?
             .exit = Some(ProcessExit {
             success: false,
             code: Some(137),
@@ -222,7 +213,7 @@ impl ManagedProcess for QualificationProcess {
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
-async fn qualifies_256_instances_fault_waves_and_global_lock_hol() -> Result<(), SupervisorError> {
+async fn qualifies_256_instances_fault_waves_and_global_lock_hol() -> anyhow::Result<()> {
     let temp = tempfile::tempdir()?;
     let root = HeptaFleetRoot::parse(temp.path().join("fleet"))
         .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
@@ -266,27 +257,28 @@ async fn qualifies_256_instances_fault_waves_and_global_lock_hol() -> Result<(),
         Duration::from_millis(5),
     ));
 
-    let healthy = run_tick_with_readers(&supervisor, &agents, start).await;
+    let healthy = run_tick_with_readers(&supervisor, &agents, start).await?;
 
-    control.set_poll_delay(Duration::from_micros(100));
+    control.set_poll_delay(Duration::from_micros(100))?;
     let slow_driver =
-        run_tick_with_readers(&supervisor, &agents, start + Duration::from_secs(1)).await;
-    control.set_poll_delay(Duration::ZERO);
+        run_tick_with_readers(&supervisor, &agents, start + Duration::from_secs(1)).await?;
+    control.set_poll_delay(Duration::ZERO)?;
 
     let slow_fs_started = Instant::now();
     let slow_fs_lock = supervisor.clone();
     let slow_fs_dir = temp.path().join("slow-fs");
     let slow_fs = tokio::spawn(async move {
-        std::fs::create_dir_all(&slow_fs_dir).expect("slow fs directory");
+        std::fs::create_dir_all(&slow_fs_dir)?;
         let _guard = slow_fs_lock.lock().await;
         let path = slow_fs_dir.join("probe");
-        let file = std::fs::File::create(path).expect("slow fs probe");
-        file.sync_all().expect("sync slow fs probe");
+        let file = std::fs::File::create(path)?;
+        file.sync_all()?;
         std::thread::sleep(Duration::from_millis(20));
+        Ok::<(), std::io::Error>(())
     });
     tokio::time::sleep(Duration::from_millis(1)).await;
-    let slow_fs_waiters = spawn_readers(&supervisor, &agents[..64]).await;
-    slow_fs.await.expect("slow fs holder");
+    let slow_fs_waiters = spawn_readers(&supervisor, &agents[..64]).await?;
+    slow_fs.await.context("slow fs holder task")??;
     let slow_fs_elapsed = slow_fs_started.elapsed();
 
     let concurrent_drain =
@@ -299,13 +291,13 @@ async fn qualifies_256_instances_fault_waves_and_global_lock_hol() -> Result<(),
         ("50_percent", INSTANCE_COUNT / 2),
         ("100_percent", INSTANCE_COUNT),
     ] {
-        control.crash_prefix(&agents, count);
+        control.crash_prefix(&agents, count)?;
         let sample = run_tick_with_readers(
             &supervisor,
             &agents,
             start + Duration::from_secs(3 + fault_wave_metrics.len() as u64),
         )
-        .await;
+        .await?;
         fault_wave_metrics.push((label, sample));
     }
 
@@ -365,7 +357,7 @@ async fn run_concurrent_drain_status_mutation(
     supervisor: &Arc<MeasuredMutex<Supervisor<QualificationDriver>>>,
     agents: &[AgentId],
     now: Instant,
-) -> Result<serde_json::Value, SupervisorError> {
+) -> anyhow::Result<serde_json::Value> {
     let before = supervisor.telemetry();
     let mutation_supervisor = supervisor.clone();
     let mutation_agents = agents[..8].to_vec();
@@ -385,13 +377,9 @@ async fn run_concurrent_drain_status_mutation(
         let report = tick_supervisor.lock().await.tick(now);
         (started.elapsed(), report.faults.len())
     });
-    let reader_latencies = spawn_readers(supervisor, &agents[..64]).await;
-    let mutation_elapsed = mutation
-        .await
-        .unwrap_or_else(|error| panic!("drain mutation task: {error:?}"))?;
-    let (tick_elapsed, fault_count) = tick
-        .await
-        .unwrap_or_else(|error| panic!("concurrent tick task: {error:?}"));
+    let reader_latencies = spawn_readers(supervisor, &agents[..64]).await?;
+    let mutation_elapsed = mutation.await.context("drain mutation task")??;
+    let (tick_elapsed, fault_count) = tick.await.context("concurrent tick task")?;
     Ok(json!({
         "drain_mutation_elapsed_ns": duration_ns(mutation_elapsed),
         "tick_elapsed_ns": duration_ns(tick_elapsed),
@@ -405,7 +393,7 @@ async fn run_tick_with_readers(
     supervisor: &Arc<MeasuredMutex<Supervisor<QualificationDriver>>>,
     agents: &[AgentId],
     now: Instant,
-) -> serde_json::Value {
+) -> anyhow::Result<serde_json::Value> {
     let before = supervisor.telemetry();
     let tick_supervisor = supervisor.clone();
     let tick_started = Instant::now();
@@ -414,23 +402,21 @@ async fn run_tick_with_readers(
         (tick_started.elapsed(), report.faults.len())
     });
     tokio::task::yield_now().await;
-    let reader_latencies = spawn_readers(supervisor, &agents[..64]).await;
-    let (tick_elapsed, fault_count) = tick
-        .await
-        .unwrap_or_else(|error| panic!("tick task: {error:?}"));
+    let reader_latencies = spawn_readers(supervisor, &agents[..64]).await?;
+    let (tick_elapsed, fault_count) = tick.await.context("tick task")?;
     let delta = supervisor.telemetry().delta(before);
-    json!({
+    Ok(json!({
         "tick_elapsed_ns": duration_ns(tick_elapsed),
         "fault_count": fault_count,
         "reader_latency": summarize(&reader_latencies),
         "lock_delta": delta,
-    })
+    }))
 }
 
 async fn spawn_readers(
     supervisor: &Arc<MeasuredMutex<Supervisor<QualificationDriver>>>,
     agents: &[AgentId],
-) -> Vec<Duration> {
+) -> anyhow::Result<Vec<Duration>> {
     let mut tasks = Vec::with_capacity(agents.len());
     for agent_id in agents {
         let supervisor = supervisor.clone();
@@ -444,12 +430,9 @@ async fn spawn_readers(
     }
     let mut latencies = Vec::with_capacity(tasks.len());
     for task in tasks {
-        latencies.push(
-            task.await
-                .unwrap_or_else(|error| panic!("reader task: {error:?}")),
-        );
+        latencies.push(task.await.context("reader task")?);
     }
-    latencies
+    Ok(latencies)
 }
 
 fn summarize(samples: &[Duration]) -> serde_json::Value {

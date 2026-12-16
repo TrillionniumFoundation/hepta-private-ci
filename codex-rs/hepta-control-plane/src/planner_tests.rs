@@ -160,7 +160,7 @@ fn coherent_snapshot_prepares_finalizes_and_emits_authority_free_grant_requests(
         Some(id("work")),
     );
     let receipt = must(finalize_plan(
-        &snapshot, &prepared, &ndu, /*now_micros*/ 1_100,
+        &snapshot, &prepared, &ndu, /*now_micros*/ 1_025,
     ));
 
     assert_eq!(receipt.chosen_candidate_id, Some(id("work")));
@@ -170,7 +170,7 @@ fn coherent_snapshot_prepares_finalizes_and_emits_authority_free_grant_requests(
     assert_eq!(receipt.ndu_evaluation_digest, ndu.evaluation_digest);
 
     let grants = must(request_execution_grants(
-        &snapshot, &prepared, &receipt, /*now_micros*/ 1_200,
+        &snapshot, &prepared, &receipt, /*now_micros*/ 1_050,
     ));
     assert_eq!(grants.requests.len(), 1);
     assert_eq!(
@@ -273,7 +273,7 @@ fn essential_floor_survives_overload_before_ndu_evaluation() {
         Some(id("abstain")),
     );
     let receipt = must(finalize_plan(
-        &snapshot, &prepared, &ndu, /*now_micros*/ 1_100,
+        &snapshot, &prepared, &ndu, /*now_micros*/ 1_025,
     ));
     assert_eq!(receipt.chosen_candidate_id, Some(id("abstain")));
     assert_eq!(receipt.chosen_plan_digest, Some(digest("plan:abstain")));
@@ -300,7 +300,7 @@ fn changed_configuration_invalidates_prepared_plan() {
         Some(id("work")),
     );
     let receipt = must(finalize_plan(
-        &snapshot, &prepared, &ndu, /*now_micros*/ 1_100,
+        &snapshot, &prepared, &ndu, /*now_micros*/ 1_025,
     ));
 
     let mut changed_request = snapshot_request();
@@ -315,7 +315,7 @@ fn changed_configuration_invalidates_prepared_plan() {
 
     assert_eq!(
         must_err(request_execution_grants(
-            &changed, &prepared, &receipt, /*now_micros*/ 1_200,
+            &changed, &prepared, &receipt, /*now_micros*/ 1_050,
         )),
         PlannerError::PreparedPlanMismatch
     );
@@ -350,7 +350,7 @@ fn evaluation_must_cover_exact_prepared_candidate_set() {
 
     assert_eq!(
         must_err(finalize_plan(
-            &snapshot, &prepared, &ndu, /*now_micros*/ 1_100
+            &snapshot, &prepared, &ndu, /*now_micros*/ 1_025
         )),
         PlannerError::EvaluationCandidateSetMismatch
     );
@@ -380,7 +380,7 @@ fn tampered_ndu_binding_is_rejected() {
 
     assert_eq!(
         must_err(finalize_plan(
-            &snapshot, &prepared, &ndu, /*now_micros*/ 1_100
+            &snapshot, &prepared, &ndu, /*now_micros*/ 1_025
         )),
         PlannerError::EvaluationBindingMismatch
     );
@@ -429,7 +429,7 @@ fn tampered_candidate_payload_is_rejected_before_grant_request() {
         Some(id("work")),
     );
     let receipt = must(finalize_plan(
-        &snapshot, &prepared, &ndu, /*now_micros*/ 1_100,
+        &snapshot, &prepared, &ndu, /*now_micros*/ 1_025,
     ));
     let mut tampered = prepared;
     let candidate = tampered
@@ -441,7 +441,7 @@ fn tampered_candidate_payload_is_rejected_before_grant_request() {
 
     assert_eq!(
         must_err(request_execution_grants(
-            &snapshot, &tampered, &receipt, /*now_micros*/ 1_200,
+            &snapshot, &tampered, &receipt, /*now_micros*/ 1_050,
         )),
         PlannerError::PreparedPlanMismatch
     );
@@ -468,14 +468,14 @@ fn tampered_candidate_operation_resource_or_owner_is_rejected() {
         Some(id("work")),
     );
     let receipt = must(finalize_plan(
-        &snapshot, &prepared, &ndu, /*now_micros*/ 1_100,
+        &snapshot, &prepared, &ndu, /*now_micros*/ 1_025,
     ));
 
     let mut operation = prepared.clone();
     operation.feasible_candidates[1].operation_id = id("tampered-operation");
     assert_eq!(
         must_err(request_execution_grants(
-            &snapshot, &operation, &receipt, /*now_micros*/ 1_200
+            &snapshot, &operation, &receipt, /*now_micros*/ 1_050
         )),
         PlannerError::PreparedPlanMismatch
     );
@@ -484,7 +484,7 @@ fn tampered_candidate_operation_resource_or_owner_is_rejected() {
     resource.feasible_candidates[1].resource_costs[0].value = q32(/*value*/ 2);
     assert_eq!(
         must_err(request_execution_grants(
-            &snapshot, &resource, &receipt, /*now_micros*/ 1_200
+            &snapshot, &resource, &receipt, /*now_micros*/ 1_050
         )),
         PlannerError::PreparedPlanMismatch
     );
@@ -493,7 +493,7 @@ fn tampered_candidate_operation_resource_or_owner_is_rejected() {
     owner.feasible_candidates[1].required_owner_ids.clear();
     assert_eq!(
         must_err(request_execution_grants(
-            &snapshot, &owner, &receipt, /*now_micros*/ 1_200
+            &snapshot, &owner, &receipt, /*now_micros*/ 1_050
         )),
         PlannerError::PreparedPlanMismatch
     );
@@ -520,14 +520,14 @@ fn grant_request_revalidates_snapshot_masks_and_digest() {
         Some(id("work")),
     );
     let receipt = must(finalize_plan(
-        &snapshot, &prepared, &ndu, /*now_micros*/ 1_100,
+        &snapshot, &prepared, &ndu, /*now_micros*/ 1_025,
     ));
     let mut tampered = snapshot;
     tampered.stale_owner_ids.push(id("planner"));
 
     assert_eq!(
         must_err(request_execution_grants(
-            &tampered, &prepared, &receipt, /*now_micros*/ 1_200,
+            &tampered, &prepared, &receipt, /*now_micros*/ 1_050,
         )),
         PlannerError::PreparedPlanMismatch
     );
@@ -566,7 +566,7 @@ fn evaluation_policy_is_frozen_before_ndu_evaluation() {
 
     assert_eq!(
         must_err(finalize_plan(
-            &snapshot, &prepared, &ndu, /*now_micros*/ 1_100
+            &snapshot, &prepared, &ndu, /*now_micros*/ 1_025
         )),
         PlannerError::EvaluationBindingMismatch
     );

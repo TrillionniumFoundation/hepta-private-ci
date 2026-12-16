@@ -883,7 +883,7 @@ class RetirementTests(unittest.TestCase):
         self.assertEqual(receipt["longGitTimeoutSeconds"], 902)
         self.assertEqual(receipt["branchesDeleted"], ["merged"])
         for prefix, expected in (
-            (["fetch", "--no-tags", "origin"], [901, 902]),
+            (["fetch", "--no-tags", "origin"], [901, 902, 902]),
             (["bundle", "create"], [901]),
             (["bundle", "verify"], [901, 902]),
             (["-c", "fetch.fsckObjects=true", "fetch"], [901]),
@@ -975,6 +975,92 @@ class RetirementTests(unittest.TestCase):
                 self.assertEqual(error.exception.code, 2)
                 self.assertFalse(self.out.exists())
         self.assertEqual(tool.remote_heads(self.root), before)
+
+
+    def test_main_replaced_during_later_batch_restores_every_attempted_head(self):
+        tool.git(self.root, "branch", "merged-a")
+        tool.git(self.root, "push", "origin", "merged-a")
+        plan, digest = self.prepare()
+        replacement = self.remote_commit()
+        original_git = tool.git
+        pushes = 0
+
+        def replace_during_second_push(root, *args, **kwargs):
+            nonlocal pushes
+            if args and args[0] == "push" and "--atomic" in args:
+                pushes += 1
+                if pushes == 2:
+                    original_git(self.remote, "update-ref", "refs/heads/main", replacement)
+            return original_git(root, *args, **kwargs)
+
+        with patch.object(tool, "DELETE_BATCH_SIZE", 1), patch.object(tool, "git", replace_during_second_push):
+            with self.assertRaisesRegex(tool.RefSafetyError, "Post-push main retention"):
+                tool.apply_retirement(self.root, self.out, digest)
+        receipt = json.loads((self.out / "receipt.json").read_text())
+        self.assertEqual(pushes, 2)
+        self.assertEqual(receipt["branchesDeletedBeforeRecovery"], ["merged", "merged-a"])
+        self.assertEqual(receipt["branchesRestored"], ["merged", "merged-a"])
+        self.assertEqual(receipt["branchesDeleted"], [])
+        self.assertTrue(receipt["recoveryComplete"])
+        self.assertEqual(tool.remote_heads(self.root)["merged"], plan["main"])
+        self.assertEqual(tool.remote_heads(self.root)["main"], replacement)
+
+    def test_main_replaced_between_batches_restores_prior_batch_only(self):
+        tool.git(self.root, "branch", "merged-a")
+        tool.git(self.root, "push", "origin", "merged-a")
+        plan, digest = self.prepare()
+        replacement = self.remote_commit()
+        original_git = tool.git
+        pushes = 0
+        raced = False
+
+        def replace_before_second_refresh(root, *args, **kwargs):
+            nonlocal pushes, raced
+            if args and args[0] == "push" and "--atomic" in args:
+                pushes += 1
+            elif args and args[0] == "fetch" and pushes == 1 and not raced:
+                raced = True
+                original_git(self.remote, "update-ref", "refs/heads/main", replacement)
+            return original_git(root, *args, **kwargs)
+
+        with patch.object(tool, "DELETE_BATCH_SIZE", 1), patch.object(tool, "git", replace_before_second_refresh):
+            with self.assertRaisesRegex(tool.RefSafetyError, "Post-push main retention"):
+                tool.apply_retirement(self.root, self.out, digest)
+        receipt = json.loads((self.out / "receipt.json").read_text())
+        self.assertTrue(raced)
+        self.assertEqual(pushes, 1)
+        self.assertEqual(receipt["branchesRestored"], ["merged"])
+        self.assertEqual(receipt["originalHeadsPresent"], ["merged"])
+        self.assertEqual(tool.remote_heads(self.root)["merged-a"], plan["main"])
+        self.assertEqual(tool.remote_heads(self.root)["main"], replacement)
+
+    def test_unobservable_recovery_is_reported_unknown(self):
+        plan, digest = self.prepare()
+        original_git = tool.git
+        pushed = False
+
+        def lose_inventory(root, *args, **kwargs):
+            nonlocal pushed
+            if args and args[0] == "push" and "--atomic" in args:
+                pushed = True
+            elif args == ("ls-remote", "--heads", "origin") and pushed:
+                raise tool.RefSafetyError("simulated unavailable inventory")
+            return original_git(root, *args, **kwargs)
+
+        with patch.object(tool, "git", lose_inventory):
+            with self.assertRaisesRegex(tool.RefSafetyError, "Post-push main retention"):
+                tool.apply_retirement(self.root, self.out, digest)
+        receipt = json.loads((self.out / "receipt.json").read_text())
+        self.assertFalse(receipt["deletionStateKnown"])
+        self.assertFalse(receipt["recoveryComplete"])
+        self.assertIsNone(receipt["remainingHeads"])
+        self.assertIsNone(receipt["branchesAbsentAfter"])
+        self.assertEqual(receipt["branchesRestored"], [])
+        self.assertEqual(receipt["branchesUnrestored"], [{
+            "branch": "merged", "expectedSha": plan["main"], "observedSha": None,
+            "reason": "remote_state_unavailable",
+        }])
+        self.assertEqual(tool.remote_heads(self.root)["merged"], plan["main"])
 
 
 if __name__ == "__main__":
