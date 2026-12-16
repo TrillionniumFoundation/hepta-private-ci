@@ -32,6 +32,10 @@ use super::phase_code;
 use super::read_small_record;
 use super::verify_signer_context;
 
+#[cfg(target_os = "linux")]
+#[path = "owner_current_reader_complete.rs"]
+mod complete;
+
 /// Read the existing owner's CURRENT store without acquiring its writer fence.
 ///
 /// This reader accepts no writer lease and exposes no publication operation.
@@ -42,6 +46,8 @@ pub struct ArtifactOwnerCurrentReaderV1 {
     root: PathBuf,
     verifier: ArtifactOwnerVerifierV1,
     required_current_head: SignedCurrentArtifactHeadV1,
+    #[cfg(target_os = "linux")]
+    complete_withdrawals: Option<crate::DatasetWithdrawalRegistry>,
 }
 
 impl ArtifactOwnerCurrentReaderV1 {
@@ -66,6 +72,8 @@ impl ArtifactOwnerCurrentReaderV1 {
             root,
             verifier: ArtifactOwnerVerifierV1::new(trust)?,
             required_current_head,
+            #[cfg(target_os = "linux")]
+            complete_withdrawals: None,
         };
         reader.store_reader().discover_current_head(now)?;
         Ok(reader)
@@ -91,9 +99,15 @@ impl ArtifactOwnerCurrentReaderV1 {
     ) -> Result<VerifiedCurrentRegistryViewV1, ArtifactOwnerHostError> {
         let store = self.store_reader();
         for _ in 0..2 {
+            #[cfg(target_os = "linux")]
+            self.require_complete_profile_floor()?;
             let (view, before) = store.current_registry_view(now)?;
+            #[cfg(target_os = "linux")]
+            let view = self.apply_complete_profile(view, now)?;
             let after = store.discover_current_head(now)?;
             if after.as_ref() == Some(&before) {
+                #[cfg(target_os = "linux")]
+                self.require_complete_profile_floor()?;
                 return Ok(view);
             }
         }

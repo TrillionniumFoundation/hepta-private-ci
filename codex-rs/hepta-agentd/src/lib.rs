@@ -84,6 +84,8 @@ mod intuition_policy;
 mod intuition_policy_service;
 mod intuition_policy_serving;
 mod lane_b_runtime;
+#[cfg(target_os = "linux")]
+mod learning_withdrawal;
 mod native_memory;
 mod native_memory_context_binding;
 #[cfg(test)]
@@ -211,6 +213,18 @@ pub use hcsn_pen_model::HcsnPenModelErrorV1;
 pub use hcsn_pen_model::HcsnPenModelPredictionV1;
 pub use hcsn_pen_model::HcsnPenPhaseProfileV1;
 pub use hcsn_pen_model::PublishedHcsnPenPhaseModelV1;
+#[cfg(target_os = "linux")]
+pub use learning_withdrawal::HostLearningWithdrawalErrorV1;
+#[cfg(target_os = "linux")]
+pub use learning_withdrawal::HostLearningWithdrawalIntentV1;
+#[cfg(target_os = "linux")]
+pub use learning_withdrawal::HostLearningWithdrawalPhaseV1;
+#[cfg(target_os = "linux")]
+pub use learning_withdrawal::HostLearningWithdrawalReceiptV1;
+#[cfg(target_os = "linux")]
+pub use learning_withdrawal::recover_learning_dataset_withdrawal_v1;
+#[cfg(target_os = "linux")]
+pub use learning_withdrawal::withdraw_learning_dataset_v1;
 #[cfg(target_os = "linux")]
 pub use root_observation_stream::AgentdRootAuthorityPeer;
 #[cfg(target_os = "linux")]

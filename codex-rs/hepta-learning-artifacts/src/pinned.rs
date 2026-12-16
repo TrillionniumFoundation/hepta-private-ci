@@ -482,6 +482,10 @@ impl RevalidatingCandidate {
 #[path = "pinned_tests.rs"]
 mod tests;
 
+#[cfg(target_os = "linux")]
+#[path = "pinned_read_channel.rs"]
+mod read_channel;
+
 #[path = "pinned_currentness.rs"]
 mod currentness;
 pub use currentness::VerifiedCurrentRegistryUseWindowV1;

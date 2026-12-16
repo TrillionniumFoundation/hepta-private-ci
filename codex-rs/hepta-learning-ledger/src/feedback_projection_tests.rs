@@ -402,12 +402,15 @@ fn crash_controls(stages: &[(&str, i32)]) -> TestResult {
             String::from_utf8_lossy(&output.stderr)
         );
         let mut recovered = recover(&fixture, fixture.file("witness"));
-        let current = freeze_current(&recovered)?;
         if *stage == "witness" {
+            assert!(matches!(
+                freeze_current(&recovered),
+                Err(ProductionLedgerError::WitnessLag)
+            ));
             let calls = Cell::new(/*value*/ 0);
             assert!(matches!(
                 recovered.rebuild_terminal_feedback_v1(
-                    &current,
+                    &old,
                     profile(),
                     /*now*/ 50,
                     (),
@@ -427,6 +430,7 @@ fn crash_controls(stages: &[(&str, i32)]) -> TestResult {
                 .disposition,
             AppendDisposition::IdempotentReplay
         );
+        let current = freeze_current(&recovered)?;
         assert!(
             recovered
                 .rebuild_terminal_feedback_v1(
