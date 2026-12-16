@@ -18,18 +18,22 @@ pub(super) fn prepare_shadow_output(
 ) -> Result<NeuronShadowOutputV1, NeuronRuntimeError> {
     let checkpoint_bytes = u64::try_from(checkpoint.bounded_encoded_bytes())
         .map_err(|_| NeuronRuntimeError::Arithmetic)?;
-    let journal_bytes_written = config.state_width.checked_mul(16)
+    let journal_bytes_written = config
+        .state_width
+        .checked_mul(16)
         .and_then(|width| width.checked_add(304))
         .and_then(|bytes| u64::try_from(bytes).ok())
         .ok_or(NeuronRuntimeError::Arithmetic)?;
-    let numerator = u128::from(journal_bytes_written).checked_mul(1_000_000)
+    let numerator = u128::from(journal_bytes_written)
+        .checked_mul(1_000_000)
         .ok_or(NeuronRuntimeError::Arithmetic)?;
     let denominator = u128::from(checkpoint_bytes);
-    let rounded_up = numerator.checked_add(denominator.saturating_sub(1))
+    let rounded_up = numerator
+        .checked_add(denominator.saturating_sub(1))
         .and_then(|value| value.checked_div(denominator))
         .ok_or(NeuronRuntimeError::Arithmetic)?;
-    let write_amplification_ppm = u32::try_from(rounded_up)
-        .map_err(|_| NeuronRuntimeError::Arithmetic)?;
+    let write_amplification_ppm =
+        u32::try_from(rounded_up).map_err(|_| NeuronRuntimeError::Arithmetic)?;
     Ok(NeuronShadowOutputV1 {
         tick_id: input.tick_id.clone(),
         input_digest: input.semantic_digest()?,

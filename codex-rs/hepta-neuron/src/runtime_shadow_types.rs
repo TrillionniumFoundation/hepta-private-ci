@@ -3,13 +3,13 @@
 use crate::JournalError;
 use crate::SparseConfig;
 use crate::runtime_types::LocalModelRuntimeReceiptV1;
+use crate::runtime_types::NeuronModelOutputV1;
 use crate::runtime_types::NeuronResourceEnvelopeV1;
 use crate::runtime_types::NeuronResourceReceiptV1;
 use crate::runtime_types::NeuronRuntimeConfigV1;
-use crate::runtime_types::NeuronModelOutputV1;
+use crate::runtime_types::NeuronRuntimeError;
 use crate::runtime_types::NeuronTickInputV1;
 use crate::runtime_types::canonical_model_output_digest_v1;
-use crate::runtime_types::NeuronRuntimeError;
 use crate::runtime_types::push_id;
 use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;

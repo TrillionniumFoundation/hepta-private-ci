@@ -42,7 +42,12 @@ impl<W: AnchorWitnessStore> NeuronShadowRuntimeV1<W> {
         let (checkpoint, preview) = self.journal.preview(input.checkpoint_digest, &tick)?;
         let execution_micros = u64::try_from(started.elapsed().as_micros()).unwrap_or(u64::MAX);
         let mut output = super::output::prepare_shadow_output(
-            &self.config, &input, &model_output, &checkpoint, &preview, execution_micros,
+            &self.config,
+            &input,
+            &model_output,
+            &checkpoint,
+            &preview,
+            execution_micros,
         )?;
         // The synchronous borrow keeps preparation in this owner. Recheck its
         // frontier and independent witness after the callback, before append.
@@ -60,9 +65,15 @@ impl<W: AnchorWitnessStore> NeuronShadowRuntimeV1<W> {
         };
         if let Err(error) = self.witness.compare_and_swap(expected_anchor, next) {
             self.pending = Some(PendingShadowWitness {
-                input_digest: request.input_digest, expected: expected_anchor, next, output,
+                input_digest: request.input_digest,
+                expected: expected_anchor,
+                next,
+                output,
             });
-            return Err(NeuronRuntimeError::WitnessAfterCommit { anchor: next, error });
+            return Err(NeuronRuntimeError::WitnessAfterCommit {
+                anchor: next,
+                error,
+            });
         }
         Ok(output)
     }
@@ -71,19 +82,28 @@ impl<W: AnchorWitnessStore> NeuronShadowRuntimeV1<W> {
         &mut self,
         input: &NeuronTickInputV1,
     ) -> Result<NeuronShadowOutputV1, NeuronRuntimeError> {
-        let pending = self.pending.clone().ok_or(NeuronRuntimeError::PendingReconciliation)?;
+        let pending = self
+            .pending
+            .clone()
+            .ok_or(NeuronRuntimeError::PendingReconciliation)?;
         if self.model_request(input)?.input_digest != pending.input_digest {
             return Err(NeuronRuntimeError::PendingReconciliation);
         }
         if self.current_anchor()? != Some(pending.next) {
             return Err(NeuronRuntimeError::CheckpointMismatch);
         }
-        match self.witness.compare_and_swap(pending.expected, pending.next) {
+        match self
+            .witness
+            .compare_and_swap(pending.expected, pending.next)
+        {
             Ok(()) => {
                 self.pending = None;
                 Ok(pending.output)
             }
-            Err(error) => Err(NeuronRuntimeError::WitnessAfterCommit { anchor: pending.next, error }),
+            Err(error) => Err(NeuronRuntimeError::WitnessAfterCommit {
+                anchor: pending.next,
+                error,
+            }),
         }
     }
 
@@ -100,25 +120,37 @@ impl<W: AnchorWitnessStore> NeuronShadowRuntimeV1<W> {
         if input.checkpoint_digest != expected_checkpoint {
             return Err(NeuronRuntimeError::CheckpointMismatch);
         }
-        self.journal.verify_owner_context(subject_scope_digest(&input.subject_id)?, input.objective_digest)?;
+        self.journal.verify_owner_context(
+            subject_scope_digest(&input.subject_id)?,
+            input.objective_digest,
+        )?;
         if let Some(checkpoint) = current {
             if checkpoint.sequence().checked_add(1) != Some(input.logical_sequence) {
-                return Err(NeuronRuntimeError::Journal(JournalError::Mechanism(crate::SparseError::Sequence)));
+                return Err(NeuronRuntimeError::Journal(JournalError::Mechanism(
+                    crate::SparseError::Sequence,
+                )));
             }
             if input.monotonic_time_micros <= checkpoint.monotonic_micros() {
-                return Err(NeuronRuntimeError::Journal(JournalError::Mechanism(crate::SparseError::Clock)));
+                return Err(NeuronRuntimeError::Journal(JournalError::Mechanism(
+                    crate::SparseError::Clock,
+                )));
             }
             if checkpoint.body_digest() != self.config.body_digest(input) {
-                return Err(NeuronRuntimeError::Journal(JournalError::Mechanism(crate::SparseError::ScopeDrift)));
+                return Err(NeuronRuntimeError::Journal(JournalError::Mechanism(
+                    crate::SparseError::ScopeDrift,
+                )));
             }
         } else if input.logical_sequence != 1 {
-            return Err(NeuronRuntimeError::Journal(JournalError::Mechanism(crate::SparseError::Sequence)));
+            return Err(NeuronRuntimeError::Journal(JournalError::Mechanism(
+                crate::SparseError::Sequence,
+            )));
         }
         if self.journal.remaining_capacity()? == 0 {
             return Err(NeuronRuntimeError::Journal(JournalError::Capacity));
         }
         let anchor = current.map(|checkpoint| JournalAnchor {
-            sequence: checkpoint.sequence(), checkpoint_digest: checkpoint.digest(),
+            sequence: checkpoint.sequence(),
+            checkpoint_digest: checkpoint.digest(),
         });
         if self.witness.current()? != anchor {
             return Err(NeuronRuntimeError::Witness(WitnessStoreError::Conflict));

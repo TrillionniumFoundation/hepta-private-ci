@@ -17,10 +17,10 @@ use crate::runtime_shadow_types::NeuronShadowConfigV1;
 use crate::runtime_shadow_types::NeuronShadowOutputV1;
 use crate::runtime_types::*;
 
-#[path = "runtime_shadow_tick.rs"]
-mod tick;
 #[path = "runtime_shadow_output.rs"]
 mod output;
+#[path = "runtime_shadow_tick.rs"]
+mod tick;
 
 #[derive(Clone)]
 struct PendingShadowWitness {
@@ -56,7 +56,12 @@ impl<W: AnchorWitnessStore> NeuronShadowRuntimeV1<W> {
             return Err(NeuronRuntimeError::BootstrapWitnessPresent);
         }
         let journal = SparseJournal::open(file, native, scope, max_records)?;
-        Ok(Self { config, journal, witness, pending: None })
+        Ok(Self {
+            config,
+            journal,
+            witness,
+            pending: None,
+        })
     }
 
     /// The host authenticates the source/profile namespace and supplies an
@@ -75,17 +80,25 @@ impl<W: AnchorWitnessStore> NeuronShadowRuntimeV1<W> {
             return Err(NeuronRuntimeError::RecoveryWitnessMismatch);
         }
         let journal = SparseJournal::open_anchored(file, native, scope, max_records, anchor)?;
-        let recovered = journal.current()?.map(|checkpoint| JournalAnchor {
-            sequence: checkpoint.sequence(),
-            checkpoint_digest: checkpoint.digest(),
-        }).ok_or(NeuronRuntimeError::RecoveryWitnessMismatch)?;
+        let recovered = journal
+            .current()?
+            .map(|checkpoint| JournalAnchor {
+                sequence: checkpoint.sequence(),
+                checkpoint_digest: checkpoint.digest(),
+            })
+            .ok_or(NeuronRuntimeError::RecoveryWitnessMismatch)?;
         if recovered.sequence < anchor.sequence {
             return Err(NeuronRuntimeError::RecoveryWitnessMismatch);
         }
         if recovered != anchor {
             witness.compare_and_swap(Some(anchor), recovered)?;
         }
-        Ok(Self { config, journal, witness, pending: None })
+        Ok(Self {
+            config,
+            journal,
+            witness,
+            pending: None,
+        })
     }
 
     pub fn model_request(
@@ -152,7 +165,15 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
         anchor: JournalAnchor,
         witness: W,
     ) -> Result<NeuronShadowRuntimeV1<W>, NeuronRuntimeError> {
-        NeuronShadowRuntimeV1::recover_shadow(file, native, scope, max_records, config, anchor, witness)
+        NeuronShadowRuntimeV1::recover_shadow(
+            file,
+            native,
+            scope,
+            max_records,
+            config,
+            anchor,
+            witness,
+        )
     }
 
     /// Existing calibrated owners cannot be relabelled as shadow owners.
