@@ -224,3 +224,42 @@ fn identity_native_boundary_is_distinct_from_noncanonical_input() {
         WireV2Error::NativeBoundary,
     );
 }
+
+#[test]
+fn maximum_v2_digest_round_trip_matches_reference_and_complete_frame() -> Result<(), Box<dyn Error>>
+{
+    let schema = id(&"s".repeat(MAX_ID_BYTES))?;
+    let producer = id(&"p".repeat(MAX_ID_BYTES))?;
+    let generation = Generation::new(u64::MAX)?;
+    let payload: Vec<u8> = (0..MAX_WIRE_PAYLOAD_BYTES)
+        .map(|index| (index.wrapping_mul(/*rhs*/ 17) ^ (index >> 8)) as u8)
+        .collect();
+    let reference = reference_frame_digest(&schema, &producer, generation, &payload);
+    let envelope = WireEnvelopeV2::new(
+        schema.clone(),
+        producer.clone(),
+        generation,
+        payload.clone(),
+    )?;
+    assert_eq!(envelope.frame_digest(), reference);
+    let encoded = envelope.encode();
+    assert_eq!(encoded.len(), 1_048_886);
+    assert!(encoded.len() > MAX_WIRE_PAYLOAD_BYTES);
+    assert_eq!(
+        &encoded[..10],
+        &[b'H', b'P', b'T', b'A', 0, 2, 0, 128, 0, 128]
+    );
+    assert_eq!(&encoded[10..18], &u64::MAX.to_be_bytes());
+    assert_eq!(&encoded[18..50], reference.as_array());
+    assert_eq!(&encoded[50..54], &[0, 16, 0, 0]);
+    assert_eq!(&encoded[54..182], schema.as_str().as_bytes());
+    assert_eq!(&encoded[182..310], producer.as_str().as_bytes());
+    assert_eq!(&encoded[310..], payload);
+    let decoded = WireEnvelopeV2::decode(&encoded)?;
+    assert_eq!(decoded, envelope);
+    assert_eq!(decoded.frame_digest(), reference);
+    assert_eq!(decoded.payload().len(), MAX_WIRE_PAYLOAD_BYTES);
+    assert_eq!(decoded.payload(), payload);
+    assert_eq!(decoded.encode(), encoded);
+    Ok(())
+}
