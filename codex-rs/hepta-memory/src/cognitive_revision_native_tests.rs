@@ -187,6 +187,37 @@ fn impossible_native_overflow_cannot_enter_corrupt_recovery() {
             Ok(OUTPUT_BYTES as u32)
         }));
     }
+    let current_scope = CognitiveScope::WorkspacePrivate {
+        workspace_sha256: Sha256Digest::parse("a".repeat(64)).expect("current scope"),
+    };
+    for scope in [
+        CognitiveScope::AgentPrivate,
+        CognitiveScope::WorkspacePrivate {
+            workspace_sha256: Sha256Digest::parse("b".repeat(64)).expect("different digest"),
+        },
+        CognitiveScope::WorkspacePrivate {
+            workspace_sha256: serde_json::from_value(serde_json::json!(format!(
+                "{}x",
+                "a".repeat(64)
+            )))
+            .expect("long digest with the current prefix"),
+        },
+    ] {
+        let mut draft = draft();
+        draft.scope = scope;
+        let source = encode_transition(
+            /*current_revision*/ i64::MAX,
+            /*expected_revision*/ i64::MAX as u64,
+            &current_scope,
+            "active",
+            &draft,
+        )
+        .expect("source");
+        is_boundary(invoke_with(&source, |source, output, _| {
+            reply(source, output, /*status*/ 8, /*next*/ 0);
+            Ok(OUTPUT_BYTES as u32)
+        }));
+    }
 }
 
 #[test]
@@ -268,6 +299,13 @@ fn native_transition_preserves_scope_range_cas_and_lifecycle_priority() {
         )
         .expect("nonmatching original lifecycle"),
         2
+    );
+    let mut scoped = draft;
+    scoped.scope = workspace.clone();
+    assert!(
+        matches!(next_revision(/*current_revision*/ i64::MAX, /*expected_revision*/ i64::MAX as u64,
+        &workspace, "active", &scoped), Err(CognitiveStoreError::Corrupt(message))
+        if message == "memory revision overflow")
     );
 }
 

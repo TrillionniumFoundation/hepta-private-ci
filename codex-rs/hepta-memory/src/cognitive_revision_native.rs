@@ -160,6 +160,9 @@ fn invoke_with(
         } else if status == 8
             && (current != i64::MAX
                 || word(source, /*offset*/ 72) != i64::MAX as u64
+                || word(source, /*offset*/ 80) != word(source, /*offset*/ 88)
+                || source[112..176] != source[176..240]
+                || (word(source, /*offset*/ 80) == 1 && word(source, /*offset*/ 104) != 64)
                 || (word(source, /*offset*/ 48) == 0
                     && word(source, /*offset*/ 96) == 10
                     && &source[240..250] == b"tombstoned"))
