@@ -5384,7 +5384,8 @@ async fn inbound_handoff_before_terminal_publication_waits_for_terminalization()
 
     let terminalizer_entered = Arc::new(Notify::new());
     let terminalizer_release = Arc::new(Notify::new());
-    let terminalizer_release_guard = RealtimeTerminalizerReleaseGuard(Arc::clone(&terminalizer_release));
+    let terminalizer_release_guard =
+        RealtimeTerminalizerReleaseGuard(Arc::clone(&terminalizer_release));
     let mut extensions = ExtensionRegistryBuilder::<Config>::new();
     extensions.turn_lifecycle_contributor(Arc::new(BlockingFirstRealtimeTerminalizer {
         entered: Arc::clone(&terminalizer_entered),
@@ -5647,7 +5648,8 @@ async fn start_realtime_with_blocked_terminalizer(
 
     let terminalizer_entered = Arc::new(Notify::new());
     let terminalizer_release = Arc::new(Notify::new());
-    let terminalizer_release_guard = RealtimeTerminalizerReleaseGuard(Arc::clone(&terminalizer_release));
+    let terminalizer_release_guard =
+        RealtimeTerminalizerReleaseGuard(Arc::clone(&terminalizer_release));
     let mut extensions = ExtensionRegistryBuilder::<Config>::new();
     extensions.turn_lifecycle_contributor(Arc::new(BlockingFirstRealtimeTerminalizer {
         entered: Arc::clone(&terminalizer_entered),
@@ -5812,7 +5814,13 @@ async fn inbound_handoff_overflow_closes_while_terminalizer_is_blocked() -> Resu
     })
     .await
     .context("overflow must close the input task while the turn-stop gate is still held")??;
-    assert!(fixture.test.codex.pending_admission_fence_completion().is_some());
+    assert!(
+        fixture
+            .test
+            .codex
+            .pending_admission_fence_completion()
+            .is_some()
+    );
     assert_eq!(fixture.response_mock.requests().len(), 1);
     fixture.release();
     timeout(Duration::from_secs(10), first_completion)
@@ -5887,7 +5895,13 @@ async fn conversation_close_cancels_handoff_waiting_for_terminalization() -> Res
     })
     .await
     .context("explicit close must finish before the old turn-stop gate is released")??;
-    assert!(fixture.test.codex.pending_admission_fence_completion().is_some());
+    assert!(
+        fixture
+            .test
+            .codex
+            .pending_admission_fence_completion()
+            .is_some()
+    );
     assert_eq!(fixture.response_mock.requests().len(), 1);
     fixture.release();
     timeout(Duration::from_secs(10), first_completion)
@@ -6092,7 +6106,8 @@ async fn realtime_v2_queued_handoffs_preserve_guidance_and_call_completion() -> 
             config.realtime.version = RealtimeWsVersion::V2;
         });
     let test = builder.build_with_streaming_server(&api_server).await?;
-    let terminalizer_release_guard = RealtimeTerminalizerReleaseGuard(Arc::clone(&terminalizer_release));
+    let terminalizer_release_guard =
+        RealtimeTerminalizerReleaseGuard(Arc::clone(&terminalizer_release));
     test.codex
         .submit(Op::RealtimeConversationStart(ConversationStartParams {
             client_managed_handoffs: false,
@@ -6225,7 +6240,10 @@ async fn realtime_v2_queued_handoffs_preserve_guidance_and_call_completion() -> 
     .context("V2 queued guidance must not block 500ms audio forwarding")??;
     assert_eq!(audio.data, "AQID");
     assert!(saw_task && saw_guidance);
-    assert!(saw_initial_completion, "public terminal FIFO must precede later audio");
+    assert!(
+        saw_initial_completion,
+        "public terminal FIFO must precede later audio"
+    );
 
     timeout(
         Duration::from_secs(10),
