@@ -4,6 +4,7 @@ use std::path::Path;
 
 use codex_hepta_contracts::FinalUseAuthority;
 use codex_hepta_contracts::FinalUseBinding;
+use codex_hepta_contracts::FinalUseControlError;
 use codex_hepta_contracts::FinalUseError;
 use codex_hepta_contracts::SignedFinalUseGrant;
 use codex_hepta_types::Digest32;
@@ -23,6 +24,13 @@ use crate::canonical_evaluation_policy_digest;
 use crate::canonical_scalarization_digest;
 use crate::canonical_utility_profile_digest;
 use crate::evaluate_candidates_with_policy;
+
+#[path = "owner_current.rs"]
+mod current;
+
+pub use current::NduCurrentProjectionV1;
+pub use current::NduProjectionReadRequestV1;
+use current::CurrentReadTrust;
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct NduOwnerContextV1 {
@@ -129,6 +137,7 @@ pub enum NduOwnerError {
     InvalidContext(&'static str),
     Ndu(NduError),
     Authority(FinalUseError),
+    ReadTrust(FinalUseControlError),
     Store(NduProjectionStoreError),
 }
 
@@ -170,6 +179,7 @@ pub struct NduAuthenticatedOwnerV1 {
     production_policy_digest: Digest32,
     authority: FinalUseAuthority,
     store: NduProjectionStoreV1,
+    current_reads: Option<CurrentReadTrust>,
 }
 
 impl NduAuthenticatedOwnerV1 {
@@ -188,6 +198,7 @@ impl NduAuthenticatedOwnerV1 {
             production_policy_digest,
             authority,
             store,
+            current_reads: None,
         })
     }
 
