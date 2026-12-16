@@ -947,13 +947,13 @@ async fn run_review_on_session(
     {
         return (outcome, false, analytics_result);
     }
-    if send_followup_reminder {
-        append_guardian_followup_reminder(review_session).await;
-    }
     let prompt_items = run_before_review_deadline(
         deadline,
         params.external_cancel.as_ref(),
         Box::pin(async {
+            if send_followup_reminder {
+                append_guardian_followup_reminder(review_session).await?;
+            }
             params
                 .parent_session
                 .services
@@ -1256,12 +1256,16 @@ async fn run_review_on_session(
     (outcome.0, outcome.1, analytics_result)
 }
 
-async fn append_guardian_followup_reminder(review_session: &GuardianReviewSession) {
+async fn append_guardian_followup_reminder(
+    review_session: &GuardianReviewSession,
+) -> anyhow::Result<()> {
     let reminder: ResponseItem = ContextualUserFragment::into(GuardianFollowupReviewReminder);
+    let turn_context = review_session.session.new_default_turn().await;
     review_session
         .session
-        .inject_no_new_turn(vec![reminder], /*current_turn_context*/ None)
-        .await;
+        .inject_internal_response_items(vec![reminder], turn_context.as_ref())
+        .await?;
+    Ok(())
 }
 
 async fn load_rollout_items_for_fork(
