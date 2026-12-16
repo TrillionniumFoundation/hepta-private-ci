@@ -10,7 +10,8 @@ use crate::cognitive_test_support::layout;
 use crate::cognitive_test_support::source;
 
 #[tokio::test]
-async fn cancelled_owner_transaction_fences_shared_pool_before_returning() -> anyhow::Result<()> {
+async fn cancelled_owner_transaction_fences_shared_pool_before_returning()
+-> Result<(), Box<dyn std::error::Error>> {
     let temp = TempDir::new()?;
     let owner = agent_id(/*suffix*/ 90);
     let store = CognitiveStore::open(&layout(&temp, &owner)).await?;
@@ -78,7 +79,8 @@ async fn cancelled_owner_transaction_fences_shared_pool_before_returning() -> an
 }
 
 #[tokio::test]
-async fn acknowledged_commit_and_rollback_leave_owner_pool_usable() -> anyhow::Result<()> {
+async fn acknowledged_commit_and_rollback_leave_owner_pool_usable()
+-> Result<(), Box<dyn std::error::Error>> {
     let temp = TempDir::new()?;
     let owner = agent_id(/*suffix*/ 91);
     let store = CognitiveStore::open(&layout(&temp, &owner)).await?;
@@ -125,7 +127,8 @@ async fn acknowledged_commit_and_rollback_leave_owner_pool_usable() -> anyhow::R
 }
 
 #[tokio::test]
-async fn read_only_adapter_rejects_guarded_begin_without_fencing_its_owner() -> anyhow::Result<()> {
+async fn read_only_adapter_rejects_guarded_begin_without_fencing_its_owner()
+-> Result<(), Box<dyn std::error::Error>> {
     let temp = TempDir::new()?;
     let owner = agent_id(/*suffix*/ 92);
     let store = CognitiveStore::open(&layout(&temp, &owner)).await?;
