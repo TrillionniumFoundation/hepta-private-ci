@@ -243,7 +243,9 @@ def owner_tests(run, repo, owners, native, config, environment, dependencies):
     env = {**environment, "CARGO_TARGET_DIR": run.summary["cargo_targets"][mode]}
     if not native:
         env.pop("CODEX_HIA_NATIVE_LIB_DIR", None)
-    junit = Path(env["CARGO_TARGET_DIR"]) / "nextest/local/junit.xml"
+    store = Path(tomllib.loads(config.read_text())["store"]["dir"])
+    require(store.is_absolute(), "nextest store must use an explicit external path")
+    junit = store / "local/junit.xml"
     for owner in owners:
         name = f"{mode}-{owner['package']}"
         # Preserve an earlier manual/cached run before requiring a fresh receipt.
@@ -256,6 +258,20 @@ def owner_tests(run, repo, owners, native, config, environment, dependencies):
             return junit_result(saved, Path(item["stderr"]))
         run.stage(name, owner_command(owner["package"], native, config), cwd=repo / "codex-rs",
                   env=env, check=result, depends=dependencies)
+
+
+
+def write_nextest_configuration(repo, config, store):
+    text = (repo / "codex-rs/.config/nextest.toml").read_text()
+    parsed = tomllib.loads(text)
+    require(not parsed.get("store") and
+            parsed["profile"]["local"]["junit"]["path"] == "junit.xml",
+            "expected the existing local JUnit profile without a custom store")
+    require(store.is_absolute() and not store.is_relative_to(repo),
+            "nextest store must be outside the source checkout")
+    config.write_text("[store]\ndir = " + json.dumps(str(store)) + "\n\n" + text)
+    return {"path": str(config), "sha256": sha(config), "profile": "local",
+            "store": str(store)}
 
 
 def validate(repo, output, hepta_root, rustc, targets=None):
@@ -316,13 +332,7 @@ def validate(repo, output, hepta_root, rustc, targets=None):
         run.save()
         config = output / "nextest.toml"
         def nextest_configuration(_):
-            text = (repo / "codex-rs/.config/nextest.toml").read_text()
-            parsed = tomllib.loads(text)
-            require(not parsed.get("store") and
-                    parsed["profile"]["local"]["junit"]["path"] == "junit.xml",
-                    "expected the existing local JUnit profile and Cargo target store")
-            config.write_text(text)
-            return {"path": str(config), "sha256": sha(config), "profile": "local"}
+            return write_nextest_configuration(repo, config, output / "nextest")
         configured = run.stage("nextest-configuration", check=nextest_configuration)
         checks = [
             ("build-receipt", "test_build_receipt.py", ["--artifacts", native], "checks"),

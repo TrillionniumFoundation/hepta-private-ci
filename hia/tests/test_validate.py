@@ -7,6 +7,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import tomllib
 import unittest
 
 
@@ -147,10 +148,11 @@ class ValidationTests(unittest.TestCase):
         bin_dir.mkdir()
         executable = bin_dir / "just"
         executable.write_text("#!" + sys.executable + "\n" + r'''
-import json, os, sys
+import json, os, sys, tomllib
 from pathlib import Path
 target = Path(os.environ["CARGO_TARGET_DIR"])
-report = target / "nextest/local/junit.xml"
+config = Path(sys.argv[sys.argv.index("--config-file") + 1])
+report = Path(tomllib.loads(config.read_text())["store"]["dir"]) / "local/junit.xml"
 report.parent.mkdir(parents=True, exist_ok=True)
 report.write_text('<testsuite tests="1"><testcase name="executed"/></testsuite>')
 with Path(os.environ["CAPTURE"]).open("a") as output:
@@ -166,10 +168,11 @@ raise SystemExit(int(os.environ.get("EXIT_CODE", "0")))
         self.run.summary["cargo_targets"] = {mode: str(self.root / ("reused-" + mode))
                                              for mode in ("default", "native")}
         owners = [{"package": "codex-example", "modules": ["alpha"]}]
-        prior = self.root / "reused-default/nextest/local/junit.xml"
+        prior = self.output / "nextest/local/junit.xml"
         prior.parent.mkdir(parents=True)
         prior.write_text("<previous-attempt/>")
         config = self.root / "nextest.toml"
+        config.write_text("[store]\ndir = " + json.dumps(str(self.output / "nextest")) + "\n")
         for native in (False, True):
             validate.owner_tests(self.run, repo, owners, native, config, env, ())
         invocations = [json.loads(line) for line in capture.read_text().splitlines()]
@@ -191,6 +194,39 @@ raise SystemExit(int(os.environ.get("EXIT_CODE", "0")))
         self.assertEqual(self.run.finish(), 1)
         self.assertTrue((self.output / "reports/native-codex-failing.xml").is_file())
 
+
+    def test_real_nextest_writes_to_configured_store_independent_of_cargo_cache(self):
+        repo = self.root / "real-repo"
+        crate = repo / "codex-rs"
+        (crate / "src").mkdir(parents=True)
+        (crate / ".config").mkdir()
+        (crate / "Cargo.toml").write_text(
+            '[package]\nname = "codex-report-fixture"\nversion = "0.0.0"\n'
+            'edition = "2021"\n[workspace]\n')
+        (crate / "src/lib.rs").write_text(
+            '#[test]\nfn real_process_runs() { '
+            'assert!(std::env::current_dir().unwrap().is_dir()); }\n')
+        (crate / "justfile").write_text(
+            'test *args:\n    cargo nextest run --no-fail-fast {{args}}\n')
+        (crate / ".config/nextest.toml").write_text(
+            '[profile.default.junit]\npath = "junit.xml"\n'
+            '[profile.local]\ninherits = "default"\n'
+            '[profile.local.junit]\npath = "junit.xml"\n')
+        subprocess.run(["cargo", "generate-lockfile"], cwd=crate, check=True,
+                       stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        config = self.output / "nextest.toml"
+        store = self.output / "nextest"
+        record = validate.write_nextest_configuration(repo, config, store)
+        self.assertEqual(tomllib.loads(config.read_text())["store"]["dir"], str(store))
+        self.assertEqual(record["sha256"], validate.sha(config))
+        self.run.summary["cargo_targets"]["default"] = str(self.root / "real-cargo-cache")
+        validate.owner_tests(self.run, repo, [{"package": "codex-report-fixture"}],
+                             False, config, dict(os.environ), ())
+        self.assertEqual(self.run.summary["stages"][-1]["status"], "passed",
+                         self.run.summary["stages"][-1])
+        self.assertEqual(self.run.summary["stages"][-1]["result"]["tests"], 1)
+        self.assertTrue((store / "local/junit.xml").is_file())
+        self.assertFalse((crate / "target/nextest").exists())
 
     def test_oracle_uses_exact_history_and_never_falls_back_to_current_code(self):
         repo = self.root / "history"
