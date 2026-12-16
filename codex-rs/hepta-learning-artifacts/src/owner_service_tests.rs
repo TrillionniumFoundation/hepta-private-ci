@@ -817,3 +817,6 @@ mod typed_candidate_owner_positive_tests;
 #[cfg(target_os = "linux")]
 #[path = "owner_read_view_tests.rs"]
 mod original_read_view;
+
+#[path = "owner_service_clock_tests.rs"]
+mod clock_recovery_tests;
