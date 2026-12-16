@@ -28,10 +28,10 @@ rust_library(
     testonly = True,
     srcs = glob(
         ["src/**/*.rs"],
-        exclude = DEP_DATA[native.package_name()]["binaries"].values(),
+        exclude = DEP_DATA[package_name()]["binaries"].values(),
     ),
     aliases = crate_aliases(
-        DEP_DATA[native.package_name()],
+        DEP_DATA[package_name()],
         RESOLVED_PLATFORMS,
         replacements = _AGENTD_TEST_DEPENDENCIES,
     ),
@@ -39,7 +39,7 @@ rust_library(
     crate_name = "codex_hepta_supervisor",
     crate_root = "src/lib.rs",
     edition = "2024",
-    rustc_env = {"BAZEL_PACKAGE": native.package_name()},
+    rustc_env = {"BAZEL_PACKAGE": package_name()},
     visibility = ["//codex-rs/hepta-agentd:__pkg__"],
     deps = rust_test_dependencies(_AGENTD_TEST_DEPENDENCIES),
 )
