@@ -219,3 +219,24 @@ def preservation_reason(
                for path in protected_paths):
             return "hia_dependency_delta"
     return None
+
+
+def retirement_disposition(name: str, default: str, included: bool, keep: str | None, has_pr: bool) -> str:
+    if name == "main":
+        return "keep_main"
+    if name == default:
+        return "keep_default"
+    if keep:
+        return "keep_preserved"
+    if has_pr:
+        return "keep_pull_request"
+    return "eligible_merged" if included else "keep_unmerged"
+
+
+def alias_groups(rows: list[dict]) -> dict:
+    groups = {"sameCommit": {}, "sameTree": {}}
+    for field, key in (("sha", "sameCommit"), ("tree", "sameTree")):
+        for row in rows:
+            groups[key].setdefault(row[field], []).append(row["branch"])
+        groups[key] = {identity: names for identity, names in groups[key].items() if len(names) > 1}
+    return groups

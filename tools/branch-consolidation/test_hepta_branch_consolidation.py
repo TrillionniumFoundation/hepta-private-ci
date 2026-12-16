@@ -11,6 +11,9 @@ import hepta_branch_consolidation as tool
 
 class GitRetirementFixture(unittest.TestCase):
     def setUp(self):
+        observation = patch.object(tool, "observe_pull_requests", return_value=[])
+        observation.start()
+        self.addCleanup(observation.stop)
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.home = Path(self.temp.name)

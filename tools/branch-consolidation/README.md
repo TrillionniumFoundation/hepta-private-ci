@@ -8,7 +8,14 @@ The workflow attempts the default-branch change once with its own runtime token.
 A permission refusal is not bypassed. The live default and `main` are never deleted.
 It freezes all branch heads, reports unmerged deltas and real Git merge previews,
 and verifies and uploads a full Git bundle before attempting any deletion.
-Only a frozen, unchanged head already retained by `main` is eligible. An explicit
+Only a frozen, unchanged head already retained by `main` and unused by an open
+PR is eligible. Open PR heads and bases are observed through the paginated GitHub
+API when planning, when applying, and immediately before a deletion push. Set
+`GH_TOKEN` or `GITHUB_TOKEN` when authenticated API access is required. An
+unavailable, malformed or incomplete observation stops retirement. Fork head
+names are kept separate from local branch names. Plans record same-commit and
+same-tree alias groups; tree equality never authorizes deletion of unmerged
+commit history. An explicit
 per-ref lease and an atomic push reject candidate-ref races or server protection failures.
 Unmerged, newly created, or advanced branches remain for content-level review.
 
@@ -45,6 +52,9 @@ The inventory accepts up to 20,000 heads, covering the current large repository
 without removing its resource bound. `singleMainRefVerified` remains false while
 any preserved HIA branch exists; it never describes Rust-only convergence as a
 repository with literally one branch.
+PR observations and Git ref updates are separate operations; the final read is
+not an atomic lock against PR creation. Ref leases and main-retention checks still
+apply, and the tool never claims that ancestry proves current behavior.
 The program never replaces source trees, resolves conflicts, changes protection,
 or treats ancestry, a successful cleanup, or a CI job as source qualification.
 

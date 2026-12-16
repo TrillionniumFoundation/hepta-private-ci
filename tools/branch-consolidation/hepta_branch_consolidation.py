@@ -10,7 +10,10 @@ import subprocess
 import sys
 from typing import Any
 
-from hepta_source_inspection import SourceIndex, preservation_reason, repository_path
+from hepta_source_inspection import (
+    SourceIndex, alias_groups, preservation_reason, repository_path, retirement_disposition,
+)
+from hepta_pr_observation import observe_pull_requests, pull_request_references
 
 REPOSITORY = "TrillionniumFoundation/hepta-private-ci"
 REMOTE_URL = f"https://github.com/{REPOSITORY}.git"
@@ -79,6 +82,8 @@ def plan_retirement(
     heads = remote_heads(root)
     default = remote_default(root)
     preserved = set(preserve_branches)
+    pull_requests = observe_pull_requests(REPOSITORY)
+    pr_references = pull_request_references(pull_requests, REPOSITORY)
     unknown = preserved.difference(heads)
     if unknown:
         raise RefSafetyError(f"Preserved branches are absent from the inventory: {sorted(unknown)}")
@@ -102,13 +107,8 @@ def plan_retirement(
                 "branch": name, "sha": sha,
                 "tree": index.tree(sha),
                 "ancestorOfMain": included,
-                "disposition": "keep_main" if name == "main" else (
-                    "keep_default" if name == default else (
-                        "keep_preserved" if keep else (
-                            "eligible_merged" if included else "keep_unmerged"
-                        )
-                    )
-                ),
+                "disposition": retirement_disposition(name, default, included, keep, name in pr_references),
+                "pullRequests": pr_references.get(name, []),
             }
             if keep:
                 row["preservationReason"] = keep
@@ -143,6 +143,7 @@ def plan_retirement(
         "schema": SCHEMA, "repository": REPOSITORY,
         "remoteUrl": git(root, "remote", "get-url", "origin").stdout.strip(),
         "main": heads["main"], "defaultBranch": default, "branches": rows,
+        "aliases": alias_groups(rows), "openPullRequests": pull_requests,
         "preserveBranches": sorted(preserved), "preservePaths": list(protected_paths),
         "bundleSha256": sha256(bundle), "backupVerified": True,
         "allHeadsRetainedByMain": all(row["ancestorOfMain"] for row in rows),
@@ -239,6 +240,7 @@ def apply_retirement(root: Path, output: Path, expected_plan_sha256: str) -> dic
     fetch_heads(root)
     current = remote_heads(root)
     default = remote_default(root)
+    pr_references = pull_request_references(observe_pull_requests(REPOSITORY), REPOSITORY)
     preserved = set(plan.get("preserveBranches", []))
     if not ancestor(root, plan["main"], current["main"]):
         raise RefSafetyError("Main history was replaced; abort all deletions")
@@ -258,6 +260,8 @@ def apply_retirement(root: Path, output: Path, expected_plan_sha256: str) -> dic
                 main=current["main"], protected_paths=protected_paths,
             ):
                 skipped.append({"branch": name, "reason": "preserved_branch"})
+            elif name in pr_references:
+                skipped.append({"branch": name, "reason": "open_pull_request_reference"})
             elif row["disposition"] != "eligible_merged":
                 skipped.append({"branch": name, "reason": "not_approved_in_frozen_plan"})
             elif current.get(name) != sha:
@@ -273,6 +277,9 @@ def apply_retirement(root: Path, output: Path, expected_plan_sha256: str) -> dic
         "branchesDeleted": [], "sourceChangesMade": False, "singleMainRefVerified": False,
     }
     if deletions:
+        latest_prs = pull_request_references(observe_pull_requests(REPOSITORY), REPOSITORY)
+        if any(name in latest_prs for name, _ in deletions):
+            raise RefSafetyError("A candidate gained an open pull-request reference; no deletion attempted")
         args = ["push", "--atomic", "--porcelain"]
         args += [f"--force-with-lease=refs/heads/{name}:{sha}" for name, sha in deletions]
         args += ["origin"] + [f":refs/heads/{name}" for name, _ in deletions]
