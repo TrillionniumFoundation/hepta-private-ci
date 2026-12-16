@@ -349,5 +349,53 @@ class CurrentSourceCandidate(unittest.TestCase):
             )
 
 
+    def test_committed_policy_rejects_retired_keyring_facades(self):
+        repo = Path(__file__).resolve().parents[5]
+        committed = self.common.load_recipe(repo)
+        expected = {item["name"]: item for item in committed["expected_packages"]}
+        self.assertNotIn("keyring", expected)
+        self.assertEqual(expected["keyring-core"]["version"], "1.0.0")
+        self.assertEqual(expected["keyring-core"]["source"], "registry")
+        self.assertEqual(
+            expected["zbus-secret-service-keyring-store"]["required_features"],
+            ["crypto-rust"],
+        )
+        self.assertIn("keyring", committed["forbidden_packages"])
+        recipe = copy.deepcopy(self.recipe)
+        recipe["forbidden_packages"] = committed["forbidden_packages"]
+        self.common.validate_graph(self.root, recipe, self.metadata)
+        lock = self.root / "codex-rs/Cargo.lock"
+        original = lock.read_bytes()
+        registry = "registry+https://github.com/rust-lang/crates.io-index"
+        try:
+            for version in ("3.6.3", "4.2.0"):
+                for metadata_has_facade in (False, True):
+                    value = copy.deepcopy(self.metadata)
+                    package_id = f"{registry}#keyring@{version}"
+                    changed = original + (
+                        f'[[package]]\nname="keyring"\nversion="{version}"\n'
+                        f'source="{registry}"\nchecksum="{"1" * 64}"\n'
+                    ).encode()
+                    lock.write_bytes(changed)
+                    if metadata_has_facade:
+                        value["packages"].append({
+                            "name": "keyring", "version": version, "source": registry,
+                            "id": package_id, "manifest_path": "/registry/keyring/Cargo.toml",
+                        })
+                        value["resolve"]["nodes"].append({
+                            "id": package_id, "features": ["v1"], "dependencies": [],
+                        })
+                    original_metadata = copy.deepcopy(value)
+                    with (
+                        self.subTest(version=version, metadata_has_facade=metadata_has_facade),
+                        self.assertRaisesRegex(ValueError, "Retired forbidden package reappeared"),
+                    ):
+                        self.common.validate_graph(self.root, recipe, value)
+                    self.assertEqual(lock.read_bytes(), changed)
+                    self.assertEqual(value, original_metadata)
+        finally:
+            lock.write_bytes(original)
+
+
 if __name__ == "__main__":
     unittest.main()
