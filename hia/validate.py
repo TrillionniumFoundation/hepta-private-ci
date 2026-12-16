@@ -387,10 +387,17 @@ def validate(repo, output, hepta_root, rustc, targets=None):
         # A real Cargo artifact event is necessary to admit both fresh and cached
         # similar arithmetic policy receipts; configuration alone is not evidence.
         policy_env = {**native_env, "CARGO_TARGET_DIR": run.summary["cargo_targets"]["native"]}
+        # A new qualification has a new receipt root. Cargo may otherwise reuse
+        # similar without invoking its wrapper, leaving no defining-crate receipt
+        # for this run. Refresh only this crate in the owned native cache.
+        refreshed = run.stage("policy-defining-crate-refresh",
+                              ["cargo", "clean", "--locked", "-p", "similar", "--target-dir",
+                               run.summary["cargo_targets"]["native"]],
+                              cwd=repo / "codex-rs", env=policy_env, depends=(build, prepare))
         policy_build = run.stage("policy-consumer-build", ["cargo", "build", "--locked",
                                  "-p", "codex-apply-patch", "--lib", "--features",
                                  "codex-apply-patch/hia-native", "--message-format=json"],
-                                 cwd=repo / "codex-rs", env=policy_env, depends=(build, prepare))
+                                 cwd=repo / "codex-rs", env=policy_env, depends=(refreshed,))
         def policy_admission(item):
             value = json.loads(Path(item["stdout"]).read_text())
             require(value.get("passed") is True and value.get("consumer_artifacts"),
