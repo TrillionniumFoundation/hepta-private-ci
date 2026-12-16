@@ -186,7 +186,7 @@ impl CognitiveStore {
         request: &RetrievalRequest,
         fts_query: &str,
     ) -> Result<GeneratedRetrieval, CognitiveStoreError> {
-        self.generate_retrieval_scoped_tx(transaction, access, request, fts_query, None)
+        self.generate_retrieval_scoped_tx(transaction, access, request, fts_query, /*exact_scope*/ None)
             .await
     }
 

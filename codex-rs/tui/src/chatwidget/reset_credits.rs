@@ -28,7 +28,7 @@ pub(super) fn reset_credit_options(
         .take(detail_limit)
         .map(|credit| {
             let expiration = match credit.expires_at {
-                Some(expires_at) => codex_utils_time::Timestamp::from_timestamp(expires_at, 0)
+                Some(expires_at) => codex_utils_time::Timestamp::from_timestamp(expires_at, /*nanoseconds*/ 0)
                     .map(|expires_at| {
                         format!(
                             "Expires {}",
