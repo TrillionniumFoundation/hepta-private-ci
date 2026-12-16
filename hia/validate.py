@@ -129,11 +129,19 @@ def admit_git_oracles(repo):
 
 def positive_report(path, count):
     value = json.loads(path.read_text())
-    passed = value["passed"] is True if "passed" in value else value.get("status") == "passed"
-    require(passed, f"report did not pass: {path}")
+    passed = value.get("passed") is True or value.get("status") == "passed"
+    require(passed and value.get("passed", True) is True
+            and value.get("status", "passed") == "passed", f"report did not pass: {path}")
     require(value.get("skipped", 0) == 0, f"report contains skipped checks: {path}")
-    require(type(value.get(count)) is int and value[count] > 0, f"zero or missing {count}: {path}")
-    return {"report": str(path), "sha256": sha(path), count: value[count]}
+    observed = value.get(count)
+    if count == "checks" and isinstance(observed, list):
+        # Current build admission records both accepted inputs and successful
+        # rejection cases. accepted=False is an expected outcome, not a failure.
+        require(all(isinstance(row, dict) and row for row in observed),
+                f"invalid check records: {path}")
+        observed = len(observed)
+    require(type(observed) is int and observed > 0, f"zero or missing {count}: {path}")
+    return {"report": str(path), "sha256": sha(path), count: observed}
 
 
 def junit_result(path, log):

@@ -57,6 +57,23 @@ class ValidationTests(unittest.TestCase):
                     check=lambda _, p=report: validate.positive_report(p, "checks"))
                 self.assertEqual((stage["returncode"], stage["status"]), (0, "failed"))
 
+
+    def test_admission_record_list_counts_successful_rejections(self):
+        report = self.root / "current-admission.json"
+        value = {"schema": "codex.hia.current-build-admission.v1", "passed": True,
+                 "skipped": 0, "checks": [
+                     {"name": "current-complete-network-admission", "accepted": True},
+                     {"name": "changed-B2-image", "accepted": False,
+                      "reason": "native input identity mismatch"}]}
+        report.write_text(json.dumps(value))
+        self.assertEqual(validate.positive_report(report, "checks")["checks"], 2)
+        for changes in ({"checks": []}, {"passed": False}, {"skipped": 1},
+                        {"status": "failed"}, {"checks": ["unstructured"]}):
+            with self.subTest(changes=changes):
+                report.write_text(json.dumps({**value, **changes}))
+                with self.assertRaises(ValueError):
+                    validate.positive_report(report, "checks")
+
     def test_nonzero_exit_cannot_be_overridden_by_a_passing_report(self):
         report = self.root / "passing.json"
         report.write_text('{"passed": true, "checks": 2}')
