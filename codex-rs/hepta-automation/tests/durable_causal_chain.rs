@@ -931,9 +931,38 @@ async fn reopen_rejects_tampered_canonical_occurrence_identity_after_first_page(
     let store = AutomationStore::open(&fixture.layout).await.expect("store");
     let interval_ms = 1_000;
     let first_due_ms = 100;
-    let last_occurrence = 257;
+    // The verifier pages at 256 rows. Materialize the first 255 canonical
+    // identities without dispatching unrelated TaskFlow runs. The final two
+    // rows share a task so the page boundary still exercises both cursor keys.
+    for index in 1..=255 {
+        let preceding = draft(
+            &format!("019153a4-3088-7000-a56a-{index:012x}"),
+            AutomationSchedule::Once,
+            first_due_ms,
+        );
+        store
+            .create_task(&preceding)
+            .await
+            .expect("create preceding task");
+        let lease = store
+            .claim_due(
+                first_due_ms,
+                /*generation*/ 1,
+                /*lease_duration_ms*/ 30_000,
+            )
+            .await
+            .expect("claim preceding task")
+            .expect("preceding lease");
+        assert_eq!(lease.task.task_id, preceding.task_id);
+        let occurrence = store
+            .materialize_occurrence(&lease, first_due_ms)
+            .await
+            .expect("materialize preceding occurrence");
+        assert_eq!(occurrence.occurrence, 1);
+    }
+    let last_occurrence = 2;
     let task = draft(
-        "019153a4-3088-7000-a56a-9b1964f75107",
+        "019153a4-3088-7000-a56a-000000000100",
         AutomationSchedule::FixedInterval { interval_ms },
         first_due_ms,
     );
@@ -942,8 +971,8 @@ async fn reopen_rejects_tampered_canonical_occurrence_identity_after_first_page(
         store.clone(),
         Arc::new(SuccessQueue),
         /*generation*/ 1,
-        Duration::from_secs(30),
-        Duration::from_secs(2),
+        Duration::from_secs(/*secs*/ 30),
+        Duration::from_secs(/*secs*/ 2),
     )
     .expect("scheduler");
     for expected in 1..=last_occurrence {
@@ -979,11 +1008,25 @@ async fn reopen_rejects_tampered_canonical_occurrence_identity_after_first_page(
         .open_durable_evidence_pool(&database_path)
         .await
         .expect("inspection pool");
+    let first_after_page: (String, i64) = sqlx::query_as(
+        "SELECT task_id, occurrence FROM automation_occurrence_lifecycle
+         ORDER BY task_id, occurrence LIMIT 1 OFFSET 256",
+    )
+    .fetch_one(&pool)
+    .await
+    .expect("first occurrence after the verification page");
+    assert_eq!(
+        first_after_page,
+        (
+            task.task_id.to_string(),
+            i64::try_from(last_occurrence).expect("SQLite occurrence"),
+        )
+    );
     sqlx::query("DROP TRIGGER automation_occurrence_identity_no_update")
         .execute(&pool)
         .await
         .expect("drop identity trigger");
-    let forged = format!("automation-occurrence:{}", "a".repeat(64));
+    let forged = format!("automation-occurrence:{}", "a".repeat(/*n*/ 64));
     assert_ne!(forged, occurrence.occurrence_id);
     sqlx::query(
         "UPDATE automation_occurrence_lifecycle

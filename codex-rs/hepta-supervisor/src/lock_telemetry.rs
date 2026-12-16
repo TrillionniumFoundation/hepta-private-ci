@@ -156,11 +156,14 @@ impl<T> MeasuredMutex<T> {
         self.telemetry
             .record_wait(wait_started.elapsed(), contended, self.slow_wait, self.name);
         MeasuredMutexGuard {
-            guard: Some(guard),
-            telemetry: &self.telemetry,
+            guard,
             hold_started: Instant::now(),
-            slow_hold: self.slow_hold,
-            name: self.name,
+            hold: GuardHoldTelemetry {
+                telemetry: &self.telemetry,
+                elapsed: Duration::ZERO,
+                slow_hold: self.slow_hold,
+                name: self.name,
+            },
         }
     }
 
@@ -170,9 +173,16 @@ impl<T> MeasuredMutex<T> {
 }
 
 pub struct MeasuredMutexGuard<'a, T> {
-    guard: Option<MutexGuard<'a, T>>,
-    telemetry: &'a LockTelemetry,
+    // Fields drop in declaration order: release the mutex before recording
+    // hold telemetry, whose slow-hold logging must not extend the lock hold.
+    guard: MutexGuard<'a, T>,
     hold_started: Instant,
+    hold: GuardHoldTelemetry<'a>,
+}
+
+struct GuardHoldTelemetry<'a> {
+    telemetry: &'a LockTelemetry,
+    elapsed: Duration,
     slow_hold: Duration,
     name: &'static str,
 }
@@ -181,27 +191,26 @@ impl<T> Deref for MeasuredMutexGuard<'_, T> {
     type Target = T;
 
     fn deref(&self) -> &Self::Target {
-        let Some(guard) = self.guard.as_deref() else {
-            unreachable!("a measured guard is only removed during drop");
-        };
-        guard
+        &self.guard
     }
 }
 
 impl<T> DerefMut for MeasuredMutexGuard<'_, T> {
     fn deref_mut(&mut self) -> &mut Self::Target {
-        let Some(guard) = self.guard.as_deref_mut() else {
-            unreachable!("a measured guard is only removed during drop");
-        };
-        guard
+        &mut self.guard
     }
 }
 
 impl<T> Drop for MeasuredMutexGuard<'_, T> {
     fn drop(&mut self) {
-        let hold = self.hold_started.elapsed();
-        drop(self.guard.take());
-        self.telemetry.record_hold(hold, self.slow_hold, self.name);
+        self.hold.elapsed = self.hold_started.elapsed();
+    }
+}
+
+impl Drop for GuardHoldTelemetry<'_> {
+    fn drop(&mut self) {
+        self.telemetry
+            .record_hold(self.elapsed, self.slow_hold, self.name);
     }
 }
 

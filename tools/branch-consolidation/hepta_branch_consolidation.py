@@ -17,6 +17,7 @@ REPOSITORY = "TrillionniumFoundation/hepta-private-ci"
 REMOTE_URL = f"https://github.com/{REPOSITORY}.git"
 SCHEMA = "hepta.branch-retirement.v1"
 MAX_REMOTE_HEADS = 20_000
+DELETE_BATCH_SIZE = 100
 DEFAULT_LONG_GIT_TIMEOUT_SECONDS = 7_200
 
 
@@ -383,6 +384,12 @@ def plan_retirement(
     return plan
 
 
+def write_receipt(output: Path, receipt: dict[str, Any]) -> None:
+    temporary = output / "receipt.json.tmp"
+    temporary.write_text(json.dumps(receipt, indent=2) + "\n")
+    temporary.replace(output / "receipt.json")
+
+
 def verify_post_push_main(
     root: Path, previous_main: str, deletions: list[tuple[str, str]], heads: dict[str, str],
 ) -> None:
@@ -504,69 +511,123 @@ def apply_retirement(
             raise RefSafetyError("Candidate no longer retained by main")
         else:
             deletions.append((name, sha))
+    preservation_baseline = dict(current)
     receipt: dict[str, Any] = {
         "schema": "hepta.branch-retirement-receipt.v1", "planSha256": expected_plan_sha256,
         "main": current["main"], "defaultBranch": default,
         "longGitTimeoutSeconds": long_git_timeout_seconds,
         "requestedDeletions": [name for name, _ in deletions], "skipped": skipped,
-        "branchesDeleted": [], "sourceChangesMade": False, "singleMainRefVerified": False,
+        "branchesDeleted": [], "batches": [], "pushAttempted": False,
+        "sourceChangesMade": False, "singleMainRefVerified": False,
     }
-    if deletions:
-        args = ["push", "--atomic", "--porcelain"]
-        args += [f"--force-with-lease=refs/heads/{name}:{sha}" for name, sha in deletions]
-        args += ["origin"] + [f":refs/heads/{name}" for name, _ in deletions]
-        receipt["pushAttempted"] = False
-        try:
-            validated_remote_url(root, expected_url=plan["remoteUrl"])
-            receipt["pushAttempted"] = True
-            result = git(root, *args, check=False)
-            receipt["pushExitCode"] = result.returncode
-            receipt["pushOutput"] = result.stdout + result.stderr
-            if result.returncode:
-                receipt["error"] = "Atomic deletion rejected; no permissions or protection bypass attempted"
-        except (RefSafetyError, OSError, subprocess.TimeoutExpired) as error:
-            state = "outcome could not be confirmed" if receipt["pushAttempted"] else "was not sent"
-            receipt["error"] = f"Deletion push {state}: {error}"
-        after = None
-        try:
+    after = current
+    attempted: list[tuple[str, str]] = []
+    previous_main = current["main"]
+    write_receipt(output, receipt)
+    try:
+        for offset in range(0, len(deletions), DELETE_BATCH_SIZE):
+            # Retain the last verified main across batches, including any safe
+            # advance observed after planning or after an earlier deletion.
+            after = None
+            fetch_heads(root, long_git_timeout_seconds=long_git_timeout_seconds)
+            current = remote_heads(root, require_main=False)
+            after = current
+            verify_post_push_main(root, previous_main, attempted, current)
+            previous_main = current["main"]
+            default = remote_default(root)
+            batch = []
+            for name, sha in deletions[offset:offset + DELETE_BATCH_SIZE]:
+                if name == default or current.get(name) != sha:
+                    skipped.append({"branch": name, "reason": "changed_before_batch"})
+                elif not ancestor(root, sha, current["main"]):
+                    raise RefSafetyError("Candidate no longer retained by main")
+                else:
+                    batch.append((name, sha))
+            if not batch:
+                continue
+            args = ["push", "--atomic", "--porcelain"]
+            args += [f"--force-with-lease=refs/heads/{name}:{sha}" for name, sha in batch]
+            args += ["origin"] + [f":refs/heads/{name}" for name, _ in batch]
+            batch_receipt = {"requested": [name for name, _ in batch],
+                             "main": current["main"], "defaultBranch": default,
+                             "status": "pending", "pushAttempted": False, "deleted": []}
+            receipt["batches"].append(batch_receipt)
+            write_receipt(output, receipt)
+            result = None
+            try:
+                validated_remote_url(root, expected_url=plan["remoteUrl"])
+                batch_receipt["pushAttempted"] = True
+                receipt["pushAttempted"] = True
+                attempted.extend(batch)
+                write_receipt(output, receipt)
+                result = git(root, *args, check=False)
+                receipt["pushExitCode"] = result.returncode
+                receipt["pushOutput"] = result.stdout + result.stderr
+                batch_receipt.update({"exitCode": result.returncode,
+                                      "pushOutput": receipt["pushOutput"], "status": "sent"})
+                if result.returncode:
+                    receipt["error"] = "Atomic deletion rejected; stopped remaining batches without changing protections"
+            except (RefSafetyError, OSError, subprocess.TimeoutExpired) as error:
+                state = "outcome could not be confirmed" if batch_receipt["pushAttempted"] else "was not sent"
+                batch_receipt.update({"status": "outcome_unknown" if batch_receipt["pushAttempted"] else "not_sent", "error": str(error)})
+                receipt["error"] = f"Deletion push {state}: {error}"
+            write_receipt(output, receipt)
+            after = None
             after = remote_heads(root, require_main=False)
             receipt["observedMainAfterPush"] = after.get("main")
-            verify_post_push_main(root, current["main"], deletions, after)
+            removed = [name for name, _ in batch if name not in after]
+            batch_receipt["absentAfter"] = removed
+            if result is not None and result.returncode == 0:
+                batch_receipt["deleted"] = removed
+                receipt["branchesDeleted"].extend(removed)
+            verify_post_push_main(root, previous_main, attempted, after)
+            previous_main = after["main"]
             receipt["retentionVerifiedAfterPush"] = True
-        except (RefSafetyError, OSError, subprocess.TimeoutExpired) as error:
-            receipt["retentionVerifiedAfterPush"] = False
-            receipt["mainVerificationError"] = str(error)
-            receipt["error"] = "Post-push main retention verification failed; original-ref recovery attempted"
-            receipt["branchesDeletedBeforeRecovery"] = (
-                None if after is None else [name for name, _ in deletions if name not in after]
-            )
-            receipt["recoveryBundle"] = {
-                "path": str(bundle.resolve()), "sha256": plan["bundleSha256"],
-                "refPrefix": "refs/remotes/origin/",
-            }
-            after = restore_original_heads(
-                root, deletions, after, receipt, expected_remote_url=plan["remoteUrl"],
-            )
-            if receipt["branchesUnrestored"]:
-                receipt["error"] += "; some original heads remain unrestored; use the verified bundle"
-    else:
-        after = current
+            batch_receipt["retentionVerifiedAfterPush"] = True
+            if result is not None:
+                batch_receipt["status"] = "verified" if result.returncode == 0 else "rejected"
+            write_receipt(output, receipt)
+            if receipt.get("error"):
+                break
+            if remote_default(root) != default:
+                receipt["error"] = "Default changed during deletion; stopped remaining batches"
+                break
+    except (RefSafetyError, OSError, subprocess.TimeoutExpired) as error:
+        receipt["retentionVerifiedAfterPush"] = False
+        receipt["mainVerificationError"] = str(error)
+        receipt["error"] = "Post-push main retention verification failed; original-ref recovery attempted"
+        receipt["branchesDeletedBeforeRecovery"] = (
+            None if after is None else [name for name, _ in attempted if name not in after]
+        )
+        receipt["recoveryBundle"] = {
+            "path": str(bundle.resolve()), "sha256": plan["bundleSha256"],
+            "refPrefix": "refs/remotes/origin/",
+        }
+        write_receipt(output, receipt)
+        after = restore_original_heads(
+            root, attempted, after, receipt, expected_remote_url=plan["remoteUrl"],
+        )
+        if receipt["branchesUnrestored"]:
+            receipt["error"] += "; some original heads remain unrestored; use the verified bundle"
     receipt["deletionStateKnown"] = after is not None
-    receipt["branchesDeleted"] = (
-        [] if after is None else [name for name, _ in deletions if name not in after]
+    receipt["branchesDeleted"] = [
+        name for name in receipt["branchesDeleted"] if after is not None and name not in after
+    ]
+    receipt["branchesAbsentAfter"] = (
+        None if after is None else [name for name, _ in attempted if name not in after]
     )
     receipt["remainingHeads"] = after
+    receipt["preservedHeadsUnchanged"] = after is not None and all(
+        after.get(row["branch"]) == preservation_baseline.get(row["branch"])
+        for row in plan["branches"]
+        if row.get("preservationReason")
+    )
     if not receipt.get("error") and after is not None and list(after) == ["main"]:
         try:
             receipt["singleMainRefVerified"] = remote_default(root) == "main"
         except (RefSafetyError, OSError, subprocess.TimeoutExpired) as error:
             receipt["error"] = f"Cannot verify the final default branch: {error}"
-    receipt["preservedHeadsUnchanged"] = after is not None and all(
-        after.get(row["branch"]) == current.get(row["branch"])
-        for row in plan["branches"]
-        if row.get("preservationReason")
-    )
-    (output / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
+    write_receipt(output, receipt)
     if receipt.get("error"):
         raise RefSafetyError(receipt["error"])
     return receipt
