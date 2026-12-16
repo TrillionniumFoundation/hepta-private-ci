@@ -124,7 +124,9 @@ fn files(root: &Path, at: &Path) -> io::Result<BTreeMap<PathBuf, (Vec<u8>, u32)>
             result.extend(files(root, &path)?);
         } else if metadata.is_file() {
             result.insert(
-                path.strip_prefix(root).expect("descendant").to_path_buf(),
+                path.strip_prefix(root)
+                    .map_err(io::Error::other)?
+                    .to_path_buf(),
                 (fs::read(&path)?, metadata.permissions().mode()),
             );
         }
@@ -138,7 +140,12 @@ fn live_descriptors(root: &Path) -> io::Result<Vec<PathBuf>> {
         if let Ok(target) = fs::read_link(entry?.path())
             && target.starts_with(root)
         {
-            descriptors.push(target.strip_prefix(root).expect("descendant").to_path_buf());
+            descriptors.push(
+                target
+                    .strip_prefix(root)
+                    .map_err(io::Error::other)?
+                    .to_path_buf(),
+            );
         }
     }
     descriptors.sort();

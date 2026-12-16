@@ -112,7 +112,10 @@ fn isolated_transfer(root: &Path, mode: &str, fault: Fault) -> anyhow::Result<Va
     anyhow::ensure!(output.stderr.is_empty(), "unexpected fixture stderr");
     if matches!(fault, Fault::Interrupted | Fault::Zero) {
         let log = fs::read_to_string(&trace)?;
-        let first = log.lines().next().expect("actual write syscall");
+        let first = log
+            .lines()
+            .next()
+            .ok_or_else(|| anyhow::anyhow!("missing actual write syscall"))?;
         anyhow::ensure!(
             first.contains(&path.display().to_string()) && first.contains("(INJECTED)"),
             "fault must reach the opened data descriptor: {first}"
