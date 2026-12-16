@@ -69,9 +69,10 @@ fn try_ownership(name: &str) -> u32 {
 
 fn other_thread_ownership(name: &str) -> u32 {
     let name = name.to_owned();
-    std::thread::spawn(move || try_ownership(&name))
-        .join()
-        .expect("join contender")
+    match std::thread::spawn(move || try_ownership(&name)).join() {
+        Ok(outcome) => outcome,
+        Err(panic) => std::panic::resume_unwind(panic),
+    }
 }
 
 #[test]
