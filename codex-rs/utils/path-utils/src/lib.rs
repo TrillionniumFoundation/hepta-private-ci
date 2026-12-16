@@ -12,6 +12,8 @@ pub use private_state_windows::PrivateFileAccess;
 #[cfg(windows)]
 pub use private_state_windows::PrivateStateSnapshot;
 #[cfg(windows)]
+pub use private_state_windows::canonical_existing_path_without_reparse;
+#[cfg(windows)]
 pub use private_state_windows::create_new_private_state_child;
 #[cfg(windows)]
 pub use private_state_windows::create_private_state_child;
