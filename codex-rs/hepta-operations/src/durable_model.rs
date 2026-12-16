@@ -316,6 +316,7 @@ pub enum DurableOperationError {
         to: &'static str,
     },
     ClockRollback,
+    NativeBoundary,
     Authority(FinalUseError),
     Corrupt(String),
     Unavailable(String),
@@ -338,6 +339,7 @@ impl fmt::Display for DurableOperationError {
                 )
             }
             Self::ClockRollback => formatter.write_str("wall clock moved behind durable state"),
+            Self::NativeBoundary => formatter.write_str("native lease snapshot boundary failed"),
             Self::Authority(error) => write!(formatter, "final-use authority rejected: {error}"),
             Self::Corrupt(message) => {
                 write!(formatter, "durable operation store corrupt: {message}")

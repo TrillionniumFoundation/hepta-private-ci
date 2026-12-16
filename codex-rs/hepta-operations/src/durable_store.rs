@@ -1059,6 +1059,16 @@ async fn require_current_lease(
     Ok(status)
 }
 
+#[cfg(feature = "hia-native")]
+fn validate_claim_snapshot(
+    status: &OutboxStatusV1,
+    claim: &DispatchClaim,
+    now: i64,
+) -> Result<(), DurableOperationError> {
+    crate::lease_native::validate(status, claim, now)
+}
+
+#[cfg(not(feature = "hia-native"))]
 fn validate_claim_snapshot(
     status: &OutboxStatusV1,
     claim: &DispatchClaim,

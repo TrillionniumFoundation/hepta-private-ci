@@ -16,6 +16,8 @@ mod durable_model;
 mod durable_store;
 mod error;
 mod exact_claim;
+#[cfg(any(feature = "hia-native", test))]
+mod lease_native;
 mod ledger;
 mod model;
 mod outbox;

@@ -13,11 +13,15 @@ doctest = false
 [lints]
 workspace = true
 
+[features]
+hia-native = ["dep:codex-utils-hia-native"]
+
 [dependencies]
 codex-hepta-contracts = { workspace = true }
 codex-hepta-types = { workspace = true }
 codex-state = { workspace = true }
 codex-utils-absolute-path = { workspace = true }
+codex-utils-hia-native = { workspace = true, optional = true, features = ["operations-lease-snapshot"] }
 sqlx = { workspace = true }
 
 [dev-dependencies]
