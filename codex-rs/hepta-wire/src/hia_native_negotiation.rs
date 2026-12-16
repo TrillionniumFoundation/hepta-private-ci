@@ -47,7 +47,7 @@ fn negotiate_with<E>(
         .copied()
         .map(u64::from);
     for (bytes, word) in source
-        .chunks_exact_mut(8)
+        .chunks_exact_mut(/*chunk_size*/ 8)
         .zip(header.into_iter().chain(versions))
     {
         bytes.copy_from_slice(&word.to_le_bytes());
@@ -60,7 +60,7 @@ fn negotiate_with<E>(
         return Err(NegotiationError::NativeBoundary);
     }
     let mut words = [0_u64; 4];
-    for (word, bytes) in words.iter_mut().zip(output.chunks_exact(8)) {
+    for (word, bytes) in words.iter_mut().zip(output.chunks_exact(/*chunk_size*/ 8)) {
         *word = u64::from_le_bytes(
             bytes
                 .try_into()

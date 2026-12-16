@@ -8,7 +8,7 @@ fn with_reply(
     words: [u64; 4],
 ) -> Result<NegotiatedWire, NegotiationError> {
     negotiate_with(local, remote, required, |_, output, _| {
-        for (bytes, word) in output.chunks_exact_mut(8).zip(words) {
+        for (bytes, word) in output.chunks_exact_mut(/*chunk_size*/ 8).zip(words) {
             bytes.copy_from_slice(&word.to_le_bytes());
         }
         Ok::<_, ()>(written)
@@ -29,12 +29,15 @@ fn source_encodes_offers_without_narrowing_future_versions() {
         WireCapabilities::SCHEMA_ADMISSION,
         |source, output, workspace| {
             let words: Vec<u64> = source
-                .chunks_exact(8)
+                .chunks_exact(/*chunk_size*/ 8)
                 .map(|word| u64::from_le_bytes(word.try_into().unwrap()))
                 .collect();
             assert_eq!(words, vec![1, 2, 1, 3, 7, 2, 1, 65535, 1]);
             assert!(workspace.is_empty());
-            for (bytes, word) in output.chunks_exact_mut(8).zip([1_u64, 0, 1, 2]) {
+            for (bytes, word) in output
+                .chunks_exact_mut(/*chunk_size*/ 8)
+                .zip([1_u64, 0, 1, 2])
+            {
                 bytes.copy_from_slice(&word.to_le_bytes());
             }
             Ok::<_, ()>(32)
