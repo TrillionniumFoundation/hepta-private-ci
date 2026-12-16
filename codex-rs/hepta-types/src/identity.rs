@@ -6,6 +6,10 @@ use crate::BoundedValueError;
 
 const MAX_STABLE_ID_BYTES: usize = 128;
 
+#[cfg(feature = "hia-native")]
+#[path = "identity_native.rs"]
+mod native;
+
 /// Versioned identifier profiles. `Stable` preserves the original V1 grammar;
 /// stricter profiles make module and namespace semantics explicit.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -84,6 +88,18 @@ pub(crate) fn validate_id_profile_raw(
     raw: &str,
     profile: IdProfileV1,
 ) -> Result<(), IdentityError> {
+    #[cfg(feature = "hia-native")]
+    {
+        native::validate(raw, profile)
+    }
+    #[cfg(not(feature = "hia-native"))]
+    {
+        validate_id_profile_raw_rust(raw, profile)
+    }
+}
+
+#[cfg(any(not(feature = "hia-native"), test))]
+fn validate_id_profile_raw_rust(raw: &str, profile: IdProfileV1) -> Result<(), IdentityError> {
     validate_bound(raw)?;
     match profile {
         IdProfileV1::Stable => validate_stable(raw),
@@ -97,6 +113,7 @@ pub(crate) fn validate_id_profile_raw(
     }
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 fn validate_bound(raw: &str) -> Result<(), IdentityError> {
     if raw.is_empty() {
         return Err(IdentityError::Bounded(BoundedValueError::Empty));
@@ -113,6 +130,7 @@ fn validate_bound(raw: &str) -> Result<(), IdentityError> {
     Ok(())
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 fn validate_stable(raw: &str) -> Result<(), IdentityError> {
     if raw
         .bytes()
@@ -124,6 +142,7 @@ fn validate_stable(raw: &str) -> Result<(), IdentityError> {
     }
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 fn validate_module(raw: &str) -> Result<(), IdentityError> {
     if raw.bytes().any(|byte| {
         !(byte.is_ascii_lowercase() || byte.is_ascii_digit() || matches!(byte, b'.' | b'_' | b'-'))
@@ -142,6 +161,7 @@ fn validate_module(raw: &str) -> Result<(), IdentityError> {
     Ok(())
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 fn validate_namespaced(raw: &str) -> Result<(), IdentityError> {
     let Some((namespace, local)) = raw.split_once(':') else {
         return Err(IdentityError::NonCanonical);
@@ -153,6 +173,7 @@ fn validate_namespaced(raw: &str) -> Result<(), IdentityError> {
     validate_local(local)
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 fn validate_prefixed(raw: &str, prefix: &str) -> Result<(), IdentityError> {
     let Some(local) = raw.strip_prefix(prefix) else {
         return Err(IdentityError::NonCanonical);
@@ -163,6 +184,7 @@ fn validate_prefixed(raw: &str, prefix: &str) -> Result<(), IdentityError> {
     validate_local(local)
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 fn validate_local(local: &str) -> Result<(), IdentityError> {
     let bytes = local.as_bytes();
     if bytes.is_empty()
@@ -406,6 +428,7 @@ pub enum IdentityError {
     UnknownProfile,
     Zero,
     Overflow,
+    NativeBoundary,
 }
 
 impl fmt::Display for IdentityError {
@@ -421,6 +444,7 @@ impl fmt::Display for IdentityError {
             Self::UnknownProfile => formatter.write_str("unknown identifier profile"),
             Self::Zero => formatter.write_str("monotonic identity must be non-zero"),
             Self::Overflow => formatter.write_str("monotonic identity overflow"),
+            Self::NativeBoundary => formatter.write_str("identifier native boundary failed"),
         }
     }
 }
@@ -430,3 +454,7 @@ impl Error for IdentityError {}
 #[cfg(test)]
 #[path = "identity_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "identity_profile_tests.rs"]
+mod profile_tests;
