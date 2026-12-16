@@ -2,6 +2,7 @@ use std::error::Error;
 use std::fs;
 use std::os::unix::fs::PermissionsExt;
 use std::sync::Arc;
+use std::time::Duration;
 
 use codex_hepta_contracts::AgentId;
 use codex_hepta_fleet::AgentLifecycle;
@@ -11,6 +12,8 @@ use codex_hepta_fleet::ResourceBudget;
 use codex_hepta_fleet::WorkspaceBinding;
 use codex_hepta_paths::HeptaFleetRoot;
 use codex_uds::UnixListener;
+use codex_uds::UnixStream;
+use tokio::time::timeout;
 use tokio_util::sync::CancellationToken;
 
 use super::AgentdControlServer;
@@ -118,5 +121,60 @@ async fn preflight_preserves_unrelated_regular_file() -> TestResult {
         "a regular file cannot be reclaimed as a stale control socket"
     );
     assert_eq!(std::fs::read(&socket)?, b"not a control socket");
+    Ok(())
+}
+
+#[tokio::test]
+async fn retired_control_server_preserves_a_successor_socket() -> anyhow::Result<()> {
+    let (temp, state) = fixture()?;
+    let socket = temp.path().join("control.sock");
+    let server = AgentdControlServer::bind(socket.clone(), state, CancellationToken::new()).await?;
+    fs::remove_file(&socket)?;
+    let mut successor = UnixListener::bind(&socket).await?;
+    drop(server);
+    let connected = timeout(Duration::from_secs(1), UnixStream::connect(&socket)).await??;
+    timeout(Duration::from_secs(1), successor.accept()).await??;
+    drop(connected);
+    Ok(())
+}
+
+#[tokio::test]
+async fn retired_control_server_preserves_a_replacement_file() -> anyhow::Result<()> {
+    let (temp, state) = fixture()?;
+    let socket = temp.path().join("control.sock");
+    let server = AgentdControlServer::bind(socket.clone(), state, CancellationToken::new()).await?;
+    fs::remove_file(&socket)?;
+    fs::write(&socket, b"successor-owned content")?;
+    drop(server);
+    assert_eq!(fs::read(&socket)?, b"successor-owned content");
+    Ok(())
+}
+
+#[tokio::test]
+async fn retired_control_server_preserves_a_replacement_symlink() -> anyhow::Result<()> {
+    let (temp, state) = fixture()?;
+    let socket = temp.path().join("control.sock");
+    let target = temp.path().join("replacement-owner");
+    fs::write(&target, b"replacement target")?;
+    let server = AgentdControlServer::bind(socket.clone(), state, CancellationToken::new()).await?;
+    fs::remove_file(&socket)?;
+    std::os::unix::fs::symlink(&target, &socket)?;
+    drop(server);
+    assert_eq!(fs::read_link(&socket)?, target);
+    assert_eq!(fs::read(&target)?, b"replacement target");
+    Ok(())
+}
+
+#[tokio::test]
+async fn retired_control_server_tolerates_an_already_removed_socket() -> anyhow::Result<()> {
+    let (temp, state) = fixture()?;
+    let socket = temp.path().join("control.sock");
+    let server = AgentdControlServer::bind(socket.clone(), state, CancellationToken::new()).await?;
+    fs::remove_file(&socket)?;
+    drop(server);
+    assert!(matches!(
+        fs::symlink_metadata(&socket),
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound
+    ));
     Ok(())
 }
