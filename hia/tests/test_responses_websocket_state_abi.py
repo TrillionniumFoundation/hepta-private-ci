@@ -428,11 +428,11 @@ def verify(args, report):
             == (ORIGINAL, OWNER, OWNER_BLOB, OWNER_SHA, OWNER_BYTES), "original authority changed")
     probe = ReferenceProbe()
     if args.mode == "native":
-        from test_network_host_abi import native_inputs, recheck_inputs
+        from test_network_host_abi import native_inputs, recheck_inputs, profile_module_count
         require(args.library_dir is not None, "--library-dir is required")
         directory = args.library_dir.resolve(strict=True)
         native_inputs(directory / "network_host.so", ROOT / "hia/network_host.hepta", args.build_profile, report)
-        expected_count = {"full-native43": 43, "full-native44": 44}[args.build_profile]
+        expected_count = profile_module_count(ROOT / "hia/network_host.hepta", args.build_profile)
         require(report["native_build"]["module_count"] == expected_count,
                 f"complete {args.build_profile} build required")
         library = directory / "libcodex_hia_responses_websocket_state.so"
@@ -460,7 +460,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mode", choices=("reference", "native"), default="native")
     parser.add_argument("--library-dir", type=Path)
-    parser.add_argument("--build-profile", choices=("full-native43", "full-native44",), default="full-native43")
+    parser.add_argument("--build-profile", choices=("full-native43", "full-native44", "current-locked",), default="full-native43")
     parser.add_argument("--report", type=Path, required=True)
     args = parser.parse_args()
     require(not args.report.exists(), "use a fresh report path")

@@ -28,6 +28,9 @@ import tomllib
 import xml.etree.ElementTree as ET
 
 
+from consumer_manifest import select_consumers
+
+
 def require(condition, message):
     if not condition:
         raise ValueError(message)
@@ -61,7 +64,7 @@ def manifest(repo):
     require(modules and len(modules) == len(set(modules)), "empty or duplicate module inventory")
     require(len(rows) == len(modules) and {r["module"] for r in rows} == set(modules),
             "joint roles and locked modules differ")
-    owners, expected, sources = {}, {}, {}
+    owners, expected, sources, domain_abi = {}, {}, {}, []
     for row in rows:
         name = row["module"]
         require(re.fullmatch(r"[a-z0-9_]+", name), "invalid module name")
@@ -71,6 +74,11 @@ def manifest(repo):
         require(sources[row["hia_source"]] == row["source_sha256"], f"source hash differs: {name}")
         require(row["entry_profile"] == lock.get("entry_profiles", {}).get(
             name, "borrowed-buffers-u32-v1"), f"entry profile differs: {name}")
+        if "raw_abi_gate" in row:
+            require(row["raw_abi_gate"] == f"test_{name}_abi.py" and
+                    (repo / "hia/tests" / row["raw_abi_gate"]).is_file(),
+                    f"missing domain ABI gate: {name}")
+            domain_abi.append(name)
         sites = row["production_link_sites"]
         require(len(sites) == len(set(sites)), f"duplicate link sites: {name}")
         require((row["role"] == "current_opt_in_production" and bool(sites))
@@ -95,7 +103,9 @@ def manifest(repo):
             owners[package] = {"package": package, "path": str(path.parent.relative_to(repo)),
                                "modules": sorted(linked)}
     require(actual == expected and owners, "manifest and actual native link sites differ")
-    return {"lock": lock, "owners": [owners[p] for p in sorted(owners)],
+    return {"lock": lock, "owners": select_consumers(repo, rows, owners),
+            "link_owners": [owners[p] for p in sorted(owners)],
+            "domain_abi_modules": domain_abi,
             "source_hashes": sources, "module_count": len(modules),
             "roles_sha256": sha(repo / "hia/joint_module_roles.json")}
 
@@ -295,7 +305,9 @@ def validate(repo, output, hepta_root, rustc, targets=None):
         data = inventory["result"]
         lock, owners = data["lock"], data["owners"]
         oracle = run.stage("dispatch-original", check=lambda _: admit_git_oracles(repo))
-        run.summary.update(source_root=str(repo), owner_count=len(owners), toolchain=lock)
+        run.summary["raw_abi_modules"].extend(data["domain_abi_modules"])
+        run.summary.update(source_root=str(repo), owner_count=len(owners),
+                           link_owner_count=len(data["link_owners"]), toolchain=lock)
         run.save()
         hepta = hepta_root or output / "hepta"
         if hepta_root is None:
@@ -347,7 +359,7 @@ def validate(repo, output, hepta_root, rustc, targets=None):
         ]
         for module in run.summary["raw_abi_modules"][2:]:
             checks.append((f"{module}-abi", f"test_{module}_abi.py",
-                           ["--library-dir", native, "--build-profile", f"full-native{len(lock['modules'])}"],
+                           ["--library-dir", native, "--build-profile", "current-locked"],
                            "native_calls"))
         for name, script, arguments, count in checks:
             report = output / "reports" / f"{name}.json"

@@ -12,6 +12,7 @@ import itertools
 import json
 from pathlib import Path
 import random
+import re
 import struct
 import threading
 
@@ -102,6 +103,22 @@ def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def profile_module_count(source, profile):
+    """Return the exact requested inventory size, including the current lock."""
+    if profile in FULL_MODULE_PROFILES:
+        return len(FULL_MODULE_PROFILES[profile])
+    if profile != 'current-locked':
+        raise RuntimeError('unknown complete build profile: ' + profile)
+    lock = json.loads((source.parent / 'toolchain.json').read_bytes())
+    modules = lock.get('modules')
+    if (not isinstance(modules, list) or not modules
+            or any(not isinstance(name, str) or not re.fullmatch(r'[a-z0-9_]+', name)
+                   for name in modules)
+            or len(modules) != len(set(modules))):
+        raise RuntimeError('current lock has an empty or invalid module inventory')
+    return len(modules)
+
+
 def native_inputs(library, source, profile, report):
     """Bind existing artifacts only; never load or execute native code here."""
     compiler_sha = COMPILER_SHA
@@ -157,15 +174,18 @@ def native_inputs(library, source, profile, report):
             'compiler_generations_verified': [], 'full29_manifest_verified': False,
             'compiler_bootstrap_rerun': False,
             'scope': 'One existing module compiled by a reused B3; no full twenty-nine-module bootstrap claim.'}
-    elif profile in FULL_MODULE_PROFILES:
-        modules = FULL_MODULE_PROFILES[profile]
+    elif profile in FULL_MODULE_PROFILES or profile == 'current-locked':
+        modules = FULL_MODULE_PROFILES.get(profile)
         if schema != 'codex.hia.native-build.v1':
             raise RuntimeError(f'{profile} profile rejects incremental or unknown schemas')
         lock_path = source.parent / 'toolchain.json'
         lock = json.loads(lock_path.read_bytes())
         expected_revision = HEPTA_REVISION
-        if profile == 'full-native44':
+        if profile in ('full-native44', 'current-locked'):
             expected_revision, compiler_sha = compiler_identity(lock)
+        if profile == 'current-locked':
+            profile_module_count(source, profile)
+            modules = lock['modules']
         if (schema != 'codex.hia.native-build.v1' or build.get('status') != 'built'
                 or build.get('build_mode') != 'native-selfhost'
                 or build.get('compiler_fixed_point') is not True
@@ -244,6 +264,21 @@ def native_inputs(library, source, profile, report):
             bind(receipt)
             if receipt.read_bytes() != expected_link.encode('ascii'):
                 raise RuntimeError(f'{profile} actual static-link receipt mismatch: {name}')
+        if profile == 'current-locked':
+            roles_path = source.parent / 'joint_module_roles.json'
+            bind(roles_path)
+            roles = json.loads(roles_path.read_bytes())
+            rows = roles.get('modules', [])
+            if (roles.get('schema') != 'codex.hia.joint-module-roles.v1'
+                    or len(rows) != len(modules)
+                    or {row['module'] for row in rows} != set(modules)):
+                raise RuntimeError('current source roles differ from the complete build')
+            for row in rows:
+                name = row['module']
+                if (row['hia_source'] != f'hia/{name}.hepta'
+                        or row['source_sha256'] != build['modules'][name]['source_sha256']
+                        or row['entry_profile'] != build['modules'][name]['entry_profile']):
+                    raise RuntimeError('current source role binding differs: ' + name)
         if build['modules']['network_host']['source_sha256'] != source_sha:
             raise RuntimeError(f'{profile} network-host source mismatch')
         report['native_build'] = {
@@ -265,6 +300,7 @@ def native_inputs(library, source, profile, report):
             'full42_manifest_verified': profile == 'full-native42',
             'full43_manifest_verified': profile == 'full-native43',
             'full44_manifest_verified': profile == 'full-native44',
+            'current_manifest_verified': profile == 'current-locked',
             'scope': f'Existing native-selfhost report, all {len(modules)} module artifacts and three fixed-point image identities; no compilation performed by this raw gate.'}
     else:
         raise RuntimeError('unknown native build profile')
@@ -413,7 +449,7 @@ def verify(args, report):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--library', type=Path, required=True)
-    parser.add_argument('--build-profile', choices=['full-native29', 'full-native30', 'full-native31', 'full-native32', 'full-native33', 'full-native34', 'full-native35', 'full-native36', 'full-native37', 'full-native38', 'full-native39', 'full-native40', 'full-native41', 'full-native42', 'full-native43', 'full-native44', 'local-incremental'],
+    parser.add_argument('--build-profile', choices=['full-native29', 'full-native30', 'full-native31', 'full-native32', 'full-native33', 'full-native34', 'full-native35', 'full-native36', 'full-native37', 'full-native38', 'full-native39', 'full-native40', 'full-native41', 'full-native42', 'full-native43', 'full-native44', 'current-locked', 'local-incremental'],
                         default='full-native29', help='Default requires all twenty-nine modules; local incremental evidence must be selected explicitly.')
     parser.add_argument('--report', type=Path, required=True)
     args = parser.parse_args()

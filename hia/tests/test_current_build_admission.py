@@ -25,7 +25,7 @@ def main():
             artifacts = Path(temporary) / "artifacts"
             shutil.copytree(args.artifacts, artifacts)
 
-            def network(profile="full-native44"):
+            def network(profile="current-locked"):
                 observed = {}
                 native_inputs(artifacts / "network_host.so",
                               ROOT / "hia/network_host.hepta", profile, observed)
@@ -66,7 +66,7 @@ def main():
 
             check("current-complete-network-admission", network, True)
             check("current-complete-unified-admission", unified, True)
-            check("current44-cannot-claim-historical43",
+            check("current-build-cannot-claim-historical43",
                   lambda: network("full-native43"), False)
             damage("changed-B2-image", artifacts / "bootstrap/B2.image.bin",
                    lambda raw: bytes([raw[0] ^ 1]) + raw[1:])
@@ -75,6 +75,10 @@ def main():
             damage("seed-only-is-not-native", artifacts / "build.json",
                    change_report("build_mode", "seed-only"))
             original = json.loads((artifacts / "build.json").read_bytes())
+            incomplete = dict(original["modules"])
+            incomplete.pop(next(reversed(incomplete)))
+            damage("omitted-current-module", artifacts / "build.json",
+                   change_report("modules", incomplete))
             toolchain = dict(original["toolchain"])
             toolchain["revision"] = "0" * 40
             damage("changed-producing-revision", artifacts / "build.json",

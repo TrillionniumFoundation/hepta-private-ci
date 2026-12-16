@@ -193,11 +193,13 @@ def verify(args, report):
              authority["sha256"], authority["bytes"], authority["fixture"])
             == (ORIGINAL, OWNER, OWNER_BLOB, OWNER_SHA, OWNER_BYTES, FIXTURE),
             "contract behavioral authority changed")
-    from test_network_host_abi import native_inputs, recheck_inputs
+    from test_network_host_abi import native_inputs, recheck_inputs, profile_module_count
     directory = args.library_dir.resolve(strict=True)
     native_inputs(directory / "network_host.so", ROOT / "hia/network_host.hepta",
                   args.build_profile, report)
-    require(report["native_build"]["module_count"] == 44, "complete native44 build required")
+    expected_count = profile_module_count(ROOT / "hia/network_host.hepta", args.build_profile)
+    require(report["native_build"]["module_count"] == expected_count,
+            "complete requested native build required")
     library = directory / "libcodex_hia_request_retry.so"
     require(str(library) in report["inputs"], "native retry library not admitted")
     for path in (Path(__file__).resolve(), contract_path, source, fixture_path):
@@ -220,7 +222,7 @@ def verify(args, report):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--library-dir", type=Path, required=True)
-    parser.add_argument("--build-profile", choices=("full-native44",), default="full-native44")
+    parser.add_argument("--build-profile", choices=("full-native44", "current-locked",), default="full-native44")
     parser.add_argument("--report", type=Path, required=True)
     args = parser.parse_args()
     require(not args.report.exists(), "use a fresh report path")

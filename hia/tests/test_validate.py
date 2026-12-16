@@ -11,6 +11,8 @@ import tomllib
 import unittest
 
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 SPEC = importlib.util.spec_from_file_location("hia_validate", Path(__file__).resolve().parents[1] / "validate.py")
 validate = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(validate)
@@ -133,6 +135,53 @@ class ValidationTests(unittest.TestCase):
             '[package]\nname = "codex-unlisted"\n[features]\nhia-native = []\n')
         (extra / "build.rs").write_text('fn main() { hia::link_native("alpha"); }\n')
         with self.assertRaisesRegex(ValueError, "actual native link sites"):
+            validate.manifest(repo)
+
+    def test_bridged_domain_selects_actual_consumer_and_requires_native_forwarding(self):
+        repo = self.make_manifest()
+        domain = repo / "codex-rs/domain"
+        domain.mkdir()
+        (repo / "codex-rs/Cargo.toml").write_text(
+            '[workspace.dependencies]\ncodex-example = { path = "example" }\n')
+        bridge = repo / "codex-rs/example"
+        (bridge / "Cargo.toml").write_text(
+            '[package]\nname = "codex-example"\n[features]\n'
+            'hia-native = []\nalpha = ["hia-native"]\n')
+        (bridge / "build.rs").write_text(
+            'fn main() { if std::env::var_os("CARGO_FEATURE_ALPHA").is_some() '
+            '{ hia::link_native("alpha"); } }\n')
+        declaration = ('[package]\nname = "codex-domain"\n[features]\n'
+            'hia-native = ["dep:codex-example", "codex-example/alpha"]\n'
+            '[dependencies]\ncodex-example = { workspace = true, optional = true }\n')
+        (domain / "Cargo.toml").write_text(declaration)
+        roles_path = repo / "hia/joint_module_roles.json"
+        roles = json.loads(roles_path.read_text())
+        roles["modules"][0]["consumer_packages"] = [
+            {"package": "codex-domain", "path": "codex-rs/domain"}]
+        roles_path.write_text(json.dumps(roles))
+        selected = validate.manifest(repo)
+        self.assertEqual(selected["owners"], [
+            {"package": "codex-domain", "path": "codex-rs/domain", "modules": ["alpha"]}])
+        self.assertEqual(selected["link_owners"][0]["package"], "codex-example")
+        for broken in (declaration.replace(', "codex-example/alpha"', ''),
+                       declaration.replace("optional = true", "optional = false")):
+            with self.subTest(declaration=broken):
+                (domain / "Cargo.toml").write_text(broken)
+                with self.assertRaises(ValueError):
+                    validate.manifest(repo)
+        (domain / "Cargo.toml").write_text(declaration)
+        (repo / "codex-rs/Cargo.toml").write_text(
+            '[workspace.dependencies]\ncodex-example = { path = "domain" }\n')
+        with self.assertRaisesRegex(ValueError, "dependency path"):
+            validate.manifest(repo)
+
+    def test_declared_production_module_cannot_omit_real_consumers(self):
+        repo = self.make_manifest()
+        path = repo / "hia/joint_module_roles.json"
+        roles = json.loads(path.read_text())
+        roles["modules"][0]["consumer_packages"] = []
+        path.write_text(json.dumps(roles))
+        with self.assertRaisesRegex(ValueError, "consumer packages"):
             validate.manifest(repo)
 
     def test_changed_source_is_not_admitted_by_an_unchanged_manifest(self):
