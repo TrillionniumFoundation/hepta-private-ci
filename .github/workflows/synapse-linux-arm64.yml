@@ -180,6 +180,21 @@ jobs:
               --docker-socket /var/run/docker.sock
           fi
 
+      - name: Summarize native Synapse phase without raw evidence
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 1
+        env:
+          BOUND_PYTHON: ${{ steps.inputs.outputs.python }}
+        shell: bash
+        run: |
+          if [[ -n "$BOUND_PYTHON" && -f scripts/hepta_synapse_phase_summary.py ]]; then
+            "$BOUND_PYTHON" -I scripts/hepta_synapse_phase_summary.py >> "$GITHUB_STEP_SUMMARY"
+          else
+            printf '%s\n' '### Synapse runtime diagnostic (not qualification)' \
+              '- Runtime status: `unknown`' '- Last observed allowlisted stage: `unknown`' >> "$GITHUB_STEP_SUMMARY"
+          fi
+
       - name: Upload the complete producer, failed attempts and native evidence
         if: always()
         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
