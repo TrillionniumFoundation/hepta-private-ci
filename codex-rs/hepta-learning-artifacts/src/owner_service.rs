@@ -42,6 +42,8 @@ use clock::PublicationClock;
 
 #[path = "owner_service_suffix.rs"]
 mod suffix;
+#[path = "owner_service_withdrawal.rs"]
+mod withdrawal;
 pub use suffix::ArtifactPublicationHeadPreviewV1;
 
 #[path = "owner_service_current_closure.rs"]
@@ -123,31 +125,66 @@ impl LearningArtifactOwnerService {
     pub fn open(
         config: LearningArtifactOwnerServiceConfigV1,
     ) -> Result<Self, LearningArtifactOwnerServiceError> {
+        Self::open_internal(config, /*complete_provenance*/ false)
+    }
+
+    /// Open the existing writer with complete V2 admission preservation and
+    /// current provenance checks. This creates no signer or publication authority.
+    /// Existing stores require their independently retained signed CURRENT floor.
+    pub fn open_with_complete_provenance(
+        config: LearningArtifactOwnerServiceConfigV1,
+    ) -> Result<Self, LearningArtifactOwnerServiceError> {
+        Self::open_internal(config, /*complete_provenance*/ true)
+    }
+
+    fn open_internal(
+        config: LearningArtifactOwnerServiceConfigV1,
+        complete_provenance: bool,
+    ) -> Result<Self, LearningArtifactOwnerServiceError> {
         if config.storage_binding.is_zero()
             || config.withdrawal_registry.scope_digest()
                 != Some(config.trust.withdrawal_scope_digest)
         {
             return Err(LearningArtifactOwnerServiceError::InvalidConfiguration);
         }
+        let independently_anchored = config.required_current_head.is_some();
         let trust = config.trust.clone();
         let lease = config.writer_lease.clone();
-        let mut host = match config.required_current_head {
-            Some(current) => LearningArtifactOwnerHost::open_with_required_current_head(
+        let mut host = if complete_provenance {
+            LearningArtifactOwnerHost::open_with_complete_provenance(
                 &config.root,
                 config.trust,
                 config.writer_lease,
-                current,
+                config.required_current_head,
                 config.now,
-            )?,
-            None => LearningArtifactOwnerHost::open(
-                &config.root,
-                config.trust,
-                config.writer_lease,
-                config.now,
-            )?,
+            )?
+        } else {
+            match config.required_current_head {
+                Some(current) => LearningArtifactOwnerHost::open_with_required_current_head(
+                    &config.root,
+                    config.trust,
+                    config.writer_lease,
+                    current,
+                    config.now,
+                )?,
+                None => LearningArtifactOwnerHost::open(
+                    &config.root,
+                    config.trust,
+                    config.writer_lease,
+                    config.now,
+                )?,
+            }
         };
         let draining = host.has_durable_drain(config.storage_binding)?;
         let registry = host.recover_current_registry(config.now)?;
+        if complete_provenance {
+            if let Some(current) = host.discover_current_head(config.now)?
+                && (!independently_anchored || current.signed.binding != config.storage_binding)
+            {
+                return Err(LearningArtifactOwnerServiceError::InvalidConfiguration);
+            }
+            host.current_provenance(&registry, &config.withdrawal_registry, config.now)?;
+        }
         let recovery = host.recovery_required_operations()?;
         let recovery = host.reconcile_retired_operations(
             recovery,
@@ -214,7 +251,19 @@ impl LearningArtifactOwnerService {
                 operation_id.clone(),
             ));
         }
-        Ok(self.host.current_registry_view(now)?)
+        let mut view = self.host.current_registry_view(now)?;
+        if self.host.requires_complete_provenance() {
+            let provenance =
+                self.host
+                    .current_provenance(view.registry(), &self.withdrawal_registry, now)?;
+            view.restrict_eligibility(provenance.ineligible);
+            view.bind_source_datasets(provenance.source_datasets);
+            view.bind_provenance_currentness(
+                self.withdrawal_registry.head_digest(),
+                provenance.eligible_until,
+            );
+        }
+        Ok(view)
     }
 
     /// Recheck a previously owner-read opaque view immediately before bounded
@@ -249,7 +298,11 @@ impl LearningArtifactOwnerService {
         {
             return Err(ArtifactOwnerHostError::CurrentHeadConflict.into());
         }
-        Ok(self.host.revalidate_current_registry_view(view, now)?)
+        self.host.revalidate_current_registry_view(view, now)?;
+        if self.host.requires_complete_provenance() {
+            view.revalidate_provenance_currentness(self.withdrawal_registry.head_digest(), now)?;
+        }
+        Ok(())
     }
 
     #[must_use]
@@ -992,6 +1045,7 @@ const fn phase_rank(phase: ArtifactPublicationPhaseV1) -> u8 {
 pub enum LearningArtifactOwnerServiceError {
     Host(ArtifactOwnerHostError),
     Publication(ArtifactPublicationError),
+    DatasetRevocation(crate::DatasetRevocationError),
     InvalidConfiguration,
     WithdrawalFrontierConflict,
     WithdrawalDurabilityUnknown,
@@ -1024,6 +1078,12 @@ impl From<ArtifactOwnerHostError> for LearningArtifactOwnerServiceError {
 impl From<ArtifactPublicationError> for LearningArtifactOwnerServiceError {
     fn from(value: ArtifactPublicationError) -> Self {
         Self::Publication(value)
+    }
+}
+
+impl From<crate::DatasetRevocationError> for LearningArtifactOwnerServiceError {
+    fn from(value: crate::DatasetRevocationError) -> Self {
+        Self::DatasetRevocation(value)
     }
 }
 

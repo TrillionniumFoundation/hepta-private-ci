@@ -415,3 +415,6 @@ fn current_view_acquisition_failure_permanently_closes_cached_consumer() {
         Err::<(), _>(PinnedCandidateLoadError::Unavailable)
     );
 }
+
+#[path = "pinned_provenance_tests.rs"]
+mod provenance_tests;

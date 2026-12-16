@@ -124,7 +124,7 @@ impl LearningArtifactReadViewV1 {
         let before = view
             .discover_current_head(now)?
             .ok_or(ArtifactOwnerHostError::CurrentHeadContext)?;
-        let registry = view.registry_at_current(&before)?;
+        let registry = view.registry_at_current(&before, now)?;
         let after = view
             .discover_current_head(now)?
             .ok_or(ArtifactOwnerHostError::CurrentHeadContext)?;

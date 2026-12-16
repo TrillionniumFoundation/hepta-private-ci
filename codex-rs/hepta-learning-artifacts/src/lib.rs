@@ -6,6 +6,7 @@
 #![forbid(unsafe_code)]
 
 mod admin;
+mod admission_storage;
 mod admission_v3;
 mod cell_bundle;
 mod cell_definition_owner;
@@ -99,6 +100,11 @@ pub use learning_iteration_types::LearningTrainingNoUpdateV2;
 
 pub use admin::ArtifactOwnerStatusV1;
 pub use admin::inspect_artifact_owner_status_v1;
+pub use admission_storage::ArtifactAdmissionReceiptV3;
+pub use admission_storage::read_artifact_admission;
+pub use admission_storage::read_artifact_admission_by_digest;
+pub use admission_storage::read_artifact_admission_by_manifest_digest;
+pub use admission_storage::write_artifact_admission_beneath;
 pub use admission_v3::ArtifactAdmissionError;
 pub use admission_v3::WithdrawalBoundArtifactAdmissionV3;
 pub use admission_v3::admit_manifest_at_withdrawal_head_v3;
@@ -254,6 +260,7 @@ pub use pinned::LoadedPinnedCandidate;
 pub use pinned::PinnedCandidateLoadError;
 pub use pinned::PinnedCandidateSpec;
 pub use pinned::RevalidatingCandidate;
+pub use pinned::VerifiedCurrentRegistryUseWindowV1;
 pub use pinned::VerifiedCurrentRegistryViewV1;
 pub use pinned::load_pinned_candidate;
 pub use publication::ArtifactPublicationError;
