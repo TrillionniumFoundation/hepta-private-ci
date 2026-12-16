@@ -10,4 +10,7 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_TYPES_FIXED").is_some() {
         link_native("types_fixed");
     }
+    if std::env::var_os("CARGO_FEATURE_TYPES_IDENTITY").is_some() {
+        link_native("types_identity");
+    }
 }
