@@ -79,6 +79,8 @@ use agent_output::AgentOutput;
 mod capture;
 #[path = "native_run_control.rs"]
 mod control;
+#[path = "native_observation_validation.rs"]
+mod validation;
 pub use capture::NativeObservedTurnV1;
 pub use capture::NativeTurnCaptureCapacityV1;
 pub use capture::NativeTurnObservationOwnerV1;
@@ -429,13 +431,7 @@ impl AppServerModelDriver {
             .as_ref()
             .ok_or("reconciled terminal receipt omitted turn id")?
             .as_str();
-        let turn = observed
-            .response()
-            .thread
-            .turns
-            .iter()
-            .find(|turn| turn.id == turn_id)
-            .ok_or("reconciled terminal receipt turn disappeared")?;
+        let turn = validation::reconciled_turn(record, &observed.response().thread.turns, turn_id)?;
 
         let mut output_text = String::new();
         for item in &turn.items {
@@ -1421,20 +1417,7 @@ async fn commit_intelligence_terminal(
     expected_revision: u64,
     output: &NativeRunOutput,
 ) -> Result<()> {
-    if !output.terminal_observed
-        || !matches!(output.owner_authority, NativeOwnerAuthority::ObservedReady)
-        || output.codex_terminal_correlation_digest.is_none()
-    {
-        return Err("intelligence terminal publication requires exact observed correlation and current owner authority".into());
-    }
-    let phase = match output.status {
-        NativeRunStatus::Completed => AgentRunPhase::Succeeded,
-        NativeRunStatus::Failed => AgentRunPhase::Failed,
-        NativeRunStatus::Interrupted => AgentRunPhase::Cancelled,
-        NativeRunStatus::Indeterminate => {
-            return Err("cannot commit a nonterminal intelligence observation".into());
-        }
-    };
+    let phase = validation::intelligence_terminal_phase(output)?;
     let receipt = owner
         .run_observe_terminal(
             binding.run_id.clone(),
