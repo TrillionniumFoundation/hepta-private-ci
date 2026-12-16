@@ -120,7 +120,7 @@ def plan_retirement(
                 if len(row["mergeBases"]) == 1:
                     row["changedPaths"] = git(
                         root, "diff", "--name-only", "-z", row["mergeBases"][0], sha,
-                    ).stdout.rstrip("\0").split("\0")
+                    ).stdout.split("\0")[:-1]
                     preview = git(root, "merge-tree", "--write-tree", heads["main"], sha, check=False)
                     if preview.returncode not in (0, 1):
                         raise RefSafetyError("Cannot compute merge preview")
@@ -336,7 +336,7 @@ def apply_retirement(root: Path, output: Path, expected_plan_sha256: str) -> dic
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["plan", "apply"])
+    parser.add_argument("action", choices=["inventory", "plan", "apply"])
     parser.add_argument("--root", type=Path, default=Path.cwd())
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--expected-plan-sha256")
@@ -348,7 +348,38 @@ def main() -> int:
         "--preserve-path", action="append", default=[],
         help="Additional repository file/directory whose differing versions must be preserved",
     )
+    parser.add_argument("--heads-file", type=Path)
+    parser.add_argument("--pull-requests-file", type=Path)
+    parser.add_argument("--module-sources", type=Path)
+    parser.add_argument("--default-branch")
     args = parser.parse_args()
+    if args.action == "inventory":
+        from hepta_source_inventory import inventory_sources, read_heads
+
+        if not args.heads_file or not args.pull_requests_file:
+            raise RefSafetyError("Frozen heads and open pull-request files are required")
+        if args.expected_plan_sha256:
+            raise RefSafetyError("A retirement plan digest does not authorize an inventory action")
+        result = inventory_sources(
+            args.root, read_heads(args.heads_file),
+            json.loads(args.pull_requests_file.read_text(encoding="utf-8")), REPOSITORY,
+            default=args.default_branch or "main",
+            preserve_branches=tuple(args.preserve_branch),
+            preserve_paths=tuple(args.preserve_path),
+            selections=(json.loads(args.module_sources.read_text(encoding="utf-8"))
+                        if args.module_sources else None),
+        )
+        args.output.mkdir(parents=True, exist_ok=False)
+        path = args.output / "inventory.json"
+        path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+        print(json.dumps({
+            "branches": len(result["branches"]), "modules": len(result["moduleSources"]),
+            "main": result["main"], "inventorySha256": sha256(path),
+            "retirementAuthorized": False,
+        }))
+        return 0
+    if args.heads_file or args.pull_requests_file or args.module_sources or args.default_branch:
+        raise RefSafetyError("Frozen source inputs belong to the read-only inventory action")
     if git(args.root, "remote", "get-url", "origin").stdout.strip() not in (REMOTE_URL, REMOTE_URL.removesuffix(".git")):
         raise RefSafetyError("CLI is restricted to the user-selected repository")
     if args.action == "plan":

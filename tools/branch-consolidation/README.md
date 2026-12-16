@@ -58,10 +58,56 @@ apply, and the tool never claims that ancestry proves current behavior.
 The program never replaces source trees, resolves conflicts, changes protection,
 or treats ancestry, a successful cleanup, or a CI job as source qualification.
 
-Run `python3 -m unittest -v test_hepta_branch_consolidation.py` in this directory.
-The CLI defaults to no action unless `plan` or `apply` is supplied; `apply` also
+Run `python3 -m unittest discover -v -p "test_hepta*.py"` in this directory.
+The CLI requires an explicit `inventory`, `plan` or `apply` action; `apply` also
 requires the independently retained SHA-256 of `plan.json`. Backup artifact
 retention is 30 days. Preserve the bundle elsewhere before its artifact expires
 when a separate long-term backup is required. Historical objects also remain in
 `main` ancestry. A deleted name can be restored using the exact branch/SHA pair
 in `plan.json`; the bundle contains `refs/remotes/origin/<original-name>`.
+
+
+## Frozen source inventory
+
+The read-only `inventory` action accepts an existing full heads snapshot and an
+open-PR snapshot. It reads immutable Git objects, reuses the same HIA/dependency
+and PR preservation decisions as retirement, and emits `inventory.json`. It
+does not fetch moving refs, compute merge previews, create a backup, merge code,
+or delete branches. A partial clone may download missing immutable objects while
+reading them. Missing objects or malformed source declarations stop the action.
+
+Run from the repository root, with locally available objects for the frozen heads:
+
+```sh
+python3 tools/branch-consolidation/hepta_branch_consolidation.py inventory \
+  --heads-file audit/remote-heads.tsv \
+  --pull-requests-file audit/open-prs.json \
+  --output audit/source-inventory
+```
+
+The heads file is the unmodified output of `git ls-remote --heads origin`.
+The PR file is a JSON array of all open PRs, using either GitHub REST records or
+normalized records with `number`, `state`, `head_ref`, `head_sha`, `head_repo`,
+`base_ref`, and `base_sha`. Supply `--default-branch NAME` when the frozen default
+is not main. The caller must retain complete observations; the command labels
+them `frozen_inputs` and never claims to have verified the current remote state.
+
+An optional `--module-sources audit/sources.json` binds reviewed source choices
+to the existing module IDs in `docs/modules/MODULES.json` at the frozen main SHA.
+That JSON has a `sources` array; each record has `module`, a full `revision` SHA,
+a nonempty `paths` list and a nonempty review `reason`. Revisions must be reachable
+from the frozen heads, and each selected path must exist as a regular file or
+directory in that exact tree. Symlinks, submodules, unknown module IDs and
+ambiguous duplicate choices are refused.
+
+The output records reference roots, donor commit/tree/blob identities, ancestry,
+PR head/base dependencies, same-commit and same-tree aliases, and preservation
+reasons. Unselected modules remain `needs_source_selection`; selected modules
+remain `source_selected_pending_behavior_validation` with `runtimeQualified`
+false. Neither ancestry nor an exact source selection proves behavioral parity.
+The existing module registry remains the only module list.
+
+Identical frozen inputs produce identical output and a printed SHA-256 digest.
+`retirementAuthorized`, `backupVerified` and every `automaticallyDelete` field
+remain false. An inventory is not an apply plan; actual retirement still requires
+a separately reviewed, verified bundle and the plan/apply checks above.

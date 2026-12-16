@@ -75,6 +75,7 @@ class PullRequestRetirementTests(GitRetirementFixture):
         plan, digest = self.prepare()
         rows = {row["branch"]: row for row in plan["branches"]}
         self.assertEqual(rows["same-tree-history"]["tree"], rows["main"]["tree"])
+        self.assertEqual(rows["same-tree-history"]["changedPaths"], [])
         self.assertEqual(rows["same-tree-history"]["disposition"], "keep_unmerged")
         self.assertEqual(rows["same-commit-alias"]["disposition"], "keep_unmerged")
         receipt = tool.apply_retirement(self.root, self.out, digest)
