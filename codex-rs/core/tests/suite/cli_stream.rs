@@ -31,6 +31,10 @@ const WHOAMI_PATH: &str = "/v1/user-auth-credential/whoami";
 const CLOUD_CONFIG_BUNDLE_PATH: &str = "/backend-api/wham/config/bundle";
 const CLI_TIMEOUT: Duration = Duration::from_secs(30);
 
+#[path = "cli_stream_process_diagnostics.rs"]
+mod process_diagnostics;
+use process_diagnostics::CliProcessObservation;
+
 fn repo_root() -> std::path::PathBuf {
     codex_utils_cargo_bin::repo_root().expect("failed to resolve repo root")
 }
@@ -91,9 +95,16 @@ struct ChildProcessCleanupGuard(Option<u32>);
 
 impl ChildProcessCleanupGuard {
     fn terminate(&mut self) {
+        self.terminate_with_observation(None);
+    }
+
+    fn terminate_with_observation(&mut self, observation: Option<&CliProcessObservation>) {
         let Some(process_id) = self.0.take() else {
             return;
         };
+        if let Some(observation) = observation {
+            observation.report(/*phase*/ 2);
+        }
         #[cfg(unix)]
         {
             let _ = codex_utils_pty::process_group::kill_process_group(process_id);
@@ -101,12 +112,20 @@ impl ChildProcessCleanupGuard {
 
         #[cfg(windows)]
         {
-            let _ = Command::new("taskkill")
+            let status = Command::new("taskkill")
                 .args(["/PID", &process_id.to_string(), "/T", "/F"])
                 .stdin(Stdio::null())
                 .stdout(Stdio::null())
                 .stderr(Stdio::null())
                 .status();
+            if let Some(observation) = observation {
+                observation.report_termination(&status);
+            }
+        }
+
+        #[cfg(not(windows))]
+        if let Some(observation) = observation {
+            observation.report(/*phase*/ 3);
         }
 
         #[cfg(not(any(unix, windows)))]
@@ -135,6 +154,18 @@ fn run_cli_command(command: &mut Command) -> io::Result<Output> {
 }
 
 fn run_cli_command_with_timeout(command: &mut Command, timeout: Duration) -> io::Result<Output> {
+    run_cli_command_with_timeout_and_observation(command, timeout, false)
+}
+
+fn run_cli_command_observed(command: &mut Command) -> io::Result<Output> {
+    run_cli_command_with_timeout_and_observation(command, CLI_TIMEOUT, true)
+}
+
+fn run_cli_command_with_timeout_and_observation(
+    command: &mut Command,
+    timeout: Duration,
+    observe: bool,
+) -> io::Result<Output> {
     #[cfg(unix)]
     command.process_group(0);
 
@@ -145,6 +176,7 @@ fn run_cli_command_with_timeout(command: &mut Command, timeout: Duration) -> io:
 
     let child = command.spawn()?;
     let mut cleanup = ChildProcessCleanupGuard(Some(child.id()));
+    let observation = observe.then(|| CliProcessObservation::capture(&child));
     let (sender, receiver) = mpsc::sync_channel(1);
     let _waiter = thread::spawn(move || {
         let _ = sender.send(child.wait_with_output());
@@ -155,8 +187,21 @@ fn run_cli_command_with_timeout(command: &mut Command, timeout: Duration) -> io:
         Err(mpsc::RecvTimeoutError::Timeout) => {
             // Execution has exhausted its unchanged deadline. Attempt termination once,
             // then allow only a bounded drain of the already captured output.
-            cleanup.terminate();
-            let detail = match receiver.recv_timeout(Duration::from_secs(/*secs*/ 2)) {
+            if let Some(observation) = &observation {
+                observation.report(/*phase*/ 1);
+            }
+            cleanup.terminate_with_observation(observation.as_ref());
+            let drained = receiver.recv_timeout(Duration::from_secs(/*secs*/ 2));
+            if let Some(observation) = &observation {
+                let outcome = match &drained {
+                    Ok(Ok(_)) => 0,
+                    Ok(Err(_)) => 1,
+                    Err(mpsc::RecvTimeoutError::Timeout) => 2,
+                    Err(mpsc::RecvTimeoutError::Disconnected) => 3,
+                };
+                observation.report_drain(outcome);
+            }
+            let detail = match drained {
                 Ok(Ok(output)) => format!(
                     "status={}; stdout_tail={:?}; stderr_tail={:?}",
                     output.status,
@@ -537,7 +582,14 @@ async fn integration_creates_and_checks_session_file() -> anyhow::Result<()> {
     cmd.env("CODEX_HOME", home.path())
         .env(CODEX_API_KEY_ENV_VAR, "dummy");
 
-    let output = run_cli_command(&mut cmd).unwrap();
+    let output = run_cli_command_observed(&mut cmd);
+    if output.is_err() {
+        eprintln!(
+            "CLI_SESSION_FIXTURE phase=initial responses={}",
+            resp_mock.requests().len(),
+        );
+    }
+    let output = output.unwrap();
     assert!(
         output.status.success(),
         "codex-cli exec failed: {}",
@@ -655,7 +707,14 @@ async fn integration_creates_and_checks_session_file() -> anyhow::Result<()> {
     cmd2.env("CODEX_HOME", home.path())
         .env("OPENAI_API_KEY", "dummy");
 
-    let output2 = run_cli_command(&mut cmd2).unwrap();
+    let output2 = run_cli_command_observed(&mut cmd2);
+    if output2.is_err() {
+        eprintln!(
+            "CLI_SESSION_FIXTURE phase=resume responses={}",
+            resp_mock.requests().len(),
+        );
+    }
+    let output2 = output2.unwrap();
     assert!(output2.status.success(), "resume codex-cli run failed");
     assert_eq!(resp_mock.requests().len(), 2);
 
