@@ -48,9 +48,9 @@ fn main() -> anyhow::Result<()> {
                         plasticity_bootstrap_descriptor_digest.is_none(),
                         "duplicate --plasticity-bootstrap-descriptor-digest"
                     );
-                    let value = path
-                        .into_string()
-                        .map_err(|_| anyhow::anyhow!("plasticity descriptor digest must be UTF-8"))?;
+                    let value = path.into_string().map_err(|_| {
+                        anyhow::anyhow!("plasticity descriptor digest must be UTF-8")
+                    })?;
                     plasticity_bootstrap_descriptor_digest =
                         Some(value.parse::<Digest32>().map_err(|error| {
                             anyhow::anyhow!("invalid plasticity descriptor digest: {error}")
