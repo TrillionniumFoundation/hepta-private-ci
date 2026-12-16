@@ -26,10 +26,10 @@ impl LedgerWriter {
         payload: &[u8],
         now: u64,
     ) -> Result<VerifiedLearningEvidenceV1, ProductionLedgerError> {
+        // Preserve the established evidence error for invalid or expired input.
+        // Both checks complete before any backend admission or mutation.
+        let verified = self.trust.verifier().verify(role, evidence, payload, now)?;
         self.ensure_current_trust(now)?;
-        self.trust
-            .verifier()
-            .verify(role, evidence, payload, now)
-            .map_err(Into::into)
+        Ok(verified)
     }
 }

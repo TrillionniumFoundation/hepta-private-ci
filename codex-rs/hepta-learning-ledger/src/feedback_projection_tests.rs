@@ -402,7 +402,26 @@ fn crash_controls(stages: &[(&str, i32)]) -> TestResult {
             String::from_utf8_lossy(&output.stderr)
         );
         let mut recovered = recover(&fixture, fixture.file("witness"));
-        let current = freeze_current(&recovered)?;
+        let current = if *stage == "witness" {
+            assert!(matches!(
+                freeze_current(&recovered),
+                Err(ProductionLedgerError::WitnessLag)
+            ));
+            // A metadata-only receipt exercises the independent replay refusal.
+            // It is not a successful freeze or a signed issuance claim.
+            freeze_dataset_from_ledger(
+                &recovered.snapshot()?,
+                DatasetFreezePlanV2 {
+                    snapshot_id: old.snapshot.snapshot_id.clone(),
+                    objective_digest: old.snapshot.objective_digest,
+                    inclusion_policy_digest: old.inclusion_policy_digest,
+                },
+                old.producer.clone(),
+                /*now*/ 50,
+            )?
+        } else {
+            freeze_current(&recovered)?
+        };
         if *stage == "witness" {
             let calls = Cell::new(/*value*/ 0);
             assert!(matches!(
@@ -427,6 +446,7 @@ fn crash_controls(stages: &[(&str, i32)]) -> TestResult {
                 .disposition,
             AppendDisposition::IdempotentReplay
         );
+        assert_eq!(freeze_current(&recovered)?, current);
         assert!(
             recovered
                 .rebuild_terminal_feedback_v1(
