@@ -145,3 +145,81 @@ fn cognitive_open_guard_rejects_hard_linked_lock_without_changing_bytes()
     assert_eq!(std::fs::read(&other)?, b"existing lock bytes");
     Ok(())
 }
+
+#[test]
+fn bootstrap_creates_private_source_and_preserves_existing_bytes()
+-> Result<(), Box<dyn std::error::Error>> {
+    let temporary = tempfile::tempdir()?;
+    let host = temporary.path().join("private-host");
+    let _host = create_private_state_directory(&host)?;
+    let root = super::create_private_directory(&host.join("agent").join("cognitive"))?;
+    let path = root.join(COGNITIVE_DB_FILENAME);
+    super::prepare_private_bootstrap_database(&root, &path)?;
+    std::fs::write(&path, b"existing source")?;
+    super::prepare_private_bootstrap_database(&root, &path)?;
+    let directory = codex_utils_path::open_existing_private_state_directory(&root)?;
+    let _validated =
+        open_private_state_child(&directory, COGNITIVE_DB_FILENAME, PrivateFileAccess::Read)?;
+    assert_eq!(std::fs::read(&path)?, b"existing source");
+    let retained =
+        codex_utils_path::open_frozen_private_state_child(&directory, COGNITIVE_DB_FILENAME)?;
+    assert!(std::fs::OpenOptions::new().write(true).open(&path).is_err());
+    drop(retained);
+    Ok(())
+}
+
+#[test]
+fn bootstrap_refuses_existing_hard_link_without_adopting_or_changing_it()
+-> Result<(), Box<dyn std::error::Error>> {
+    let temporary = tempfile::tempdir()?;
+    let host = temporary.path().join("private-host");
+    let _host = create_private_state_directory(&host)?;
+    let root = super::create_private_directory(&host.join("cognitive"))?;
+    let path = root.join(COGNITIVE_DB_FILENAME);
+    super::prepare_private_bootstrap_database(&root, &path)?;
+    std::fs::write(&path, b"original")?;
+    std::fs::hard_link(&path, root.join("alias"))?;
+    assert!(super::prepare_private_bootstrap_database(&root, &path).is_err());
+    let directory = codex_utils_path::open_existing_private_state_directory(&root)?;
+    assert!(
+        open_private_state_child(&directory, COGNITIVE_DB_FILENAME, PrivateFileAccess::Read)
+            .is_err()
+    );
+    assert_eq!(std::fs::read(&path)?, b"original");
+    assert_eq!(std::fs::read(root.join("alias"))?, b"original");
+    Ok(())
+}
+
+#[test]
+fn pointer_stage_collision_preserves_the_original_private_file()
+-> Result<(), Box<dyn std::error::Error>> {
+    let temporary = tempfile::tempdir()?;
+    let root = temporary.path().join("private-memory");
+    let directory = create_private_state_directory(&root)?;
+    let root = root.canonicalize()?;
+    let generation = "c".repeat(64);
+    let name = format!("{COGNITIVE_RECOVERED_DB_PREFIX}{generation}.sqlite3");
+    let path = root.join(&name);
+    let mut candidate = create_private_state_child(&directory, &name)?;
+    candidate.write_all(b"retained candidate")?;
+    candidate.sync_all()?;
+    drop(candidate);
+    let temporary_name = format!(
+        "{COGNITIVE_ACTIVE_DB_POINTER}.tmp-{}-{}",
+        std::process::id(),
+        &generation[..16]
+    );
+    let temporary_path = root.join(&temporary_name);
+    let mut stage = create_private_state_child(&directory, &temporary_name)?;
+    stage.write_all(b"original generation\n")?;
+    stage.sync_all()?;
+    drop(stage);
+    assert!(publish_active_database(&root, &path).is_err());
+    assert_eq!(std::fs::read(&temporary_path)?, b"original generation\n");
+    assert_eq!(std::fs::read(&path)?, b"retained candidate");
+    assert!(!private_state_child_exists(
+        &directory,
+        COGNITIVE_ACTIVE_DB_POINTER
+    )?);
+    Ok(())
+}

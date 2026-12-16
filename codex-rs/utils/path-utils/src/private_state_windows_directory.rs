@@ -6,6 +6,7 @@ use std::io;
 use std::mem::size_of;
 use std::os::windows::io::FromRawHandle;
 use std::path::Path;
+use std::path::PathBuf;
 use std::ptr;
 
 use windows_sys::Win32::Foundation::HANDLE;
@@ -14,8 +15,10 @@ use windows_sys::Win32::Foundation::NTSTATUS;
 use windows_sys::Win32::Foundation::RtlNtStatusToDosError;
 use windows_sys::Win32::Foundation::UNICODE_STRING;
 use windows_sys::Win32::Storage::FileSystem::FILE_ATTRIBUTE_NORMAL;
+use windows_sys::Win32::Storage::FileSystem::FILE_ATTRIBUTE_REPARSE_POINT;
 use windows_sys::Win32::Storage::FileSystem::FILE_GENERIC_READ;
 use windows_sys::Win32::Storage::FileSystem::FILE_GENERIC_WRITE;
+use windows_sys::Win32::Storage::FileSystem::FILE_READ_ATTRIBUTES;
 use windows_sys::Win32::Storage::FileSystem::FILE_SHARE_READ;
 use windows_sys::Win32::Storage::FileSystem::FILE_SHARE_WRITE;
 use windows_sys::Win32::System::IO::IO_STATUS_BLOCK;
@@ -32,6 +35,8 @@ const FILE_CREATE: u32 = 2;
 const FILE_OPEN_IF: u32 = 3;
 const FILE_DIRECTORY_FILE: u32 = 1;
 const FILE_SYNCHRONOUS_IO_NONALERT: u32 = 0x20;
+const FILE_OPEN_REPARSE_POINT: u32 = 0x0020_0000;
+const SYNCHRONIZE: u32 = 0x0010_0000;
 const STATUS_REPARSE_POINT_ENCOUNTERED: NTSTATUS = 0xC000_050B_u32 as i32;
 
 // Match the existing windows-sandbox no_reparse_dir NtCreateFile ABI. Keep the
@@ -67,13 +72,34 @@ pub(super) enum DirectoryDisposition {
     OpenOrCreate,
     CreateNew,
     OpenExisting,
+    ExistingPathIdentity,
+}
+
+/// Return the final spelling of an existing file or directory opened without
+/// reparse traversal. The handle pins the actual object while its name is read;
+/// case and 8.3 aliases are never compared by lowercasing path strings.
+///
+/// This path observation does not qualify a private owner/DACL or retain a
+/// recovery guard for the caller. Those checks remain at the owning API.
+pub fn canonical_existing_path_without_reparse(path: &Path) -> io::Result<PathBuf> {
+    let file = open(path, DirectoryDisposition::ExistingPathIdentity)?;
+    if winapi_util::file::information(&file)?.file_attributes()
+        & u64::from(FILE_ATTRIBUTE_REPARSE_POINT)
+        != 0
+    {
+        return Err(unsafe_state("identity path is a reparse point"));
+    }
+    super::final_path(&file)
 }
 
 pub(super) fn open(root: &Path, access: DirectoryDisposition) -> io::Result<File> {
+    let identity_only = matches!(&access, DirectoryDisposition::ExistingPathIdentity);
     let disposition = match access {
         DirectoryDisposition::OpenOrCreate => FILE_OPEN_IF,
         DirectoryDisposition::CreateNew => FILE_CREATE,
-        DirectoryDisposition::OpenExisting => FILE_OPEN,
+        DirectoryDisposition::OpenExisting | DirectoryDisposition::ExistingPathIdentity => {
+            FILE_OPEN
+        }
     };
     let mut name = wide_path(root)?;
     // Convert the already absolute Win32 verbatim spelling to the NT namespace.
@@ -104,7 +130,11 @@ pub(super) fn open(root: &Path, access: DirectoryDisposition) -> io::Result<File
             attributes: OBJ_CASE_INSENSITIVE as u32 | OBJ_DONT_REPARSE as u32,
             // Applied only if the leaf is created. Existing security is never
             // repaired; the caller validates the exact returned handle.
-            security_descriptor: security.lpSecurityDescriptor,
+            security_descriptor: if identity_only {
+                ptr::null()
+            } else {
+                security.lpSecurityDescriptor
+            },
             security_quality_of_service: ptr::null(),
         };
         let mut io_status = IO_STATUS_BLOCK {
@@ -117,7 +147,11 @@ pub(super) fn open(root: &Path, access: DirectoryDisposition) -> io::Result<File
         let status = unsafe {
             NtCreateFile(
                 &mut handle,
-                FILE_GENERIC_READ | FILE_GENERIC_WRITE,
+                if identity_only {
+                    FILE_READ_ATTRIBUTES | SYNCHRONIZE
+                } else {
+                    FILE_GENERIC_READ | FILE_GENERIC_WRITE
+                },
                 &attributes,
                 &mut io_status,
                 ptr::null(),
@@ -128,7 +162,11 @@ pub(super) fn open(root: &Path, access: DirectoryDisposition) -> io::Result<File
                 // FILE_DIRECTORY_FILE does not allow FILE_OPEN_REPARSE_POINT.
                 // OBJ_DONT_REPARSE still rejects redirections during lookup,
                 // and the caller checks attributes on this exact handle.
-                FILE_DIRECTORY_FILE | FILE_SYNCHRONOUS_IO_NONALERT,
+                if identity_only {
+                    FILE_OPEN_REPARSE_POINT | FILE_SYNCHRONOUS_IO_NONALERT
+                } else {
+                    FILE_DIRECTORY_FILE | FILE_SYNCHRONOUS_IO_NONALERT
+                },
                 ptr::null(),
                 /*ea_length*/ 0,
             )
