@@ -233,8 +233,8 @@ impl AgentdClient {
     /// Start an explicitly requested memory-cell read on the current Agentd owner.
     pub async fn memory_cell_read_start(
         &self,
-        request: crate::MemoryCellReadIngress,
-    ) -> Result<crate::MemoryCellReadSnapshot, AgentdError> {
+        request: codex_hepta_agent_protocol::MemoryCellReadIngress,
+    ) -> Result<codex_hepta_agent_protocol::MemoryCellReadSnapshot, AgentdError> {
         match self
             .send(AgentdRequest {
                 schema_version: AGENTD_CONTROL_SCHEMA_VERSION,
@@ -254,7 +254,7 @@ impl AgentdClient {
     pub async fn memory_cell_read_status(
         &self,
         invocation_id: String,
-    ) -> Result<crate::MemoryCellReadSnapshot, AgentdError> {
+    ) -> Result<codex_hepta_agent_protocol::MemoryCellReadSnapshot, AgentdError> {
         match self
             .send(AgentdRequest {
                 schema_version: AGENTD_CONTROL_SCHEMA_VERSION,
