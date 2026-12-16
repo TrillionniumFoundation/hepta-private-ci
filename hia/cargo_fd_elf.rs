@@ -48,7 +48,7 @@ fn hia_fd_members(data: &[u8]) -> (&[u8], &[u8]) {
             );
             members.push(payload);
         }
-        if size % 2 != 0 {
+        if !size.is_multiple_of(2) {
             assert_eq!(data.get(end), Some(&b'\n'), "FD archive padding");
         }
         at = end
