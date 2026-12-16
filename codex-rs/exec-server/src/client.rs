@@ -2153,42 +2153,27 @@ mod tests {
 
     #[cfg(windows)]
     #[tokio::test]
-    async fn connect_stdio_command_initializes_json_rpc_client_on_windows() -> anyhow::Result<()> {
-        let tempdir = tempfile::tempdir()?;
-        // Keep the one-second handshake independent of PowerShell startup. The
-        // final read keeps this real stdio peer alive until the client closes it.
-        std::fs::write(
-            tempdir.path().join("stdio-server.cmd"),
-            concat!(
-                "@echo off\r\n",
-                "set /p _initialize=\r\n",
-                "echo {\"id\":1,\"result\":{\"sessionId\":\"stdio-test\"}}\r\n",
-                "set /p _initialized=\r\n",
-                "set /p _keepalive=\r\n",
-            ),
-        )?;
+    async fn connect_stdio_command_initializes_json_rpc_client_on_windows() {
+        let program = std::env::current_exe()
+            .expect("current native test binary")
+            .into_os_string()
+            .into_string()
+            .expect("stdio fixture executable path must be UTF-8");
         let client = ExecServerClient::connect_stdio_command(StdioExecServerConnectArgs {
             command: StdioExecServerCommand {
-                program: "cmd.exe".to_string(),
-                args: vec![
-                    "/D".to_string(),
-                    "/Q".to_string(),
-                    "/C".to_string(),
-                    "stdio-server.cmd".to_string(),
-                ],
+                program,
+                args: vec![crate::client_stdio_fixture::ARGUMENT.to_string()],
                 env: HashMap::new(),
-                cwd: Some(tempdir.path().to_path_buf()),
+                cwd: None,
             },
             client_name: "stdio-test-client".to_string(),
-            // A cold PowerShell process can take longer than one second to start.
-            initialize_timeout: super::INITIALIZE_TIMEOUT,
+            initialize_timeout: Duration::from_secs(1),
             resume_session_id: None,
         })
         .await
         .expect("stdio client should connect");
 
         assert_eq!(client.session_id().as_deref(), Some("stdio-test"));
-        Ok(())
     }
 
     #[cfg(unix)]
