@@ -127,6 +127,7 @@ where
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum MatrixDispatchOutcome {
     IgnoredUnsupported { event_id: MatrixEventId },
+    Quarantined { event_id: MatrixEventId },
     Queued { dispatch: InboxDispatchRecord },
     Admitted { dispatch: InboxDispatchRecord },
     Completed { dispatch: InboxDispatchRecord },
@@ -201,12 +202,17 @@ where
             .telemetry
             .acquire(&self.operation, GateKind::Admission)
             .await?;
-        let inbox = self
+        let Some(inbox) = self
             .store
             .inbox(event_id)
             .await
             .store_operation("load inbox event")?
-            .ok_or(MatrixRuntimeError::MissingInbox)?;
+        else {
+            return self
+                .quarantined_dispatch_outcome(event_id)
+                .await?
+                .ok_or(MatrixRuntimeError::MissingInbox);
+        };
         let (attempt, result) = if inbox.state == InboxState::Processed {
             (
                 None,
@@ -286,38 +292,93 @@ where
             return Ok(MatrixEventProjection::Ignored);
         };
 
+        if self
+            .store
+            .is_scope_quarantined(
+                &dispatch.room_id,
+                dispatch.binding_revision,
+                dispatch.generation,
+            )
+            .await?
+        {
+            return Ok(MatrixEventProjection::Ignored);
+        }
+
         if dispatch.state == InboxDispatchState::Completed
             && matches!(projectable, ProjectableEvent::Delta { .. })
         {
             return Ok(MatrixEventProjection::Ignored);
         }
 
-        let disposition = self
-            .enqueue_projection(&dispatch, &projectable, now_ms)
-            .await?;
-        if !projectable.is_terminal() {
-            return Ok(MatrixEventProjection::Stored {
-                kind: projectable.kind(),
-                disposition,
-            });
-        }
+        let result: Result<MatrixEventProjection, MatrixRuntimeError> = async {
+            let disposition = self
+                .enqueue_projection(&dispatch, &projectable, now_ms)
+                .await?;
+            if !projectable.is_terminal() {
+                return Ok(MatrixEventProjection::Stored {
+                    kind: projectable.kind(),
+                    disposition,
+                });
+            }
 
-        let admission = admission_from_dispatch(&dispatch, projectable.turn_id(), now_ms)?;
-        let admitted = self
+            let admission = admission_from_dispatch(&dispatch, projectable.turn_id(), now_ms)?;
+            let admitted = self
+                .store
+                .record_inbox_admitted(&admission)
+                .await
+                .store_operation("record projected turn admission")?;
+            let completed_at_ms = now_ms.max(admitted.updated_at_ms);
+            let completed = self
+                .store
+                .complete_inbox_dispatch(&admission, completed_at_ms)
+                .await
+                .store_operation("complete projected inbox dispatch")?;
+            Ok(MatrixEventProjection::TurnCompleted {
+                dispatch: Box::new(completed),
+                disposition,
+            })
+        }
+        .await;
+        match result {
+            Err(error)
+                if error.is_scope_fence_error()
+                    && self
+                        .store
+                        .is_scope_quarantined(
+                            &dispatch.room_id,
+                            dispatch.binding_revision,
+                            dispatch.generation,
+                        )
+                        .await? =>
+            {
+                Ok(MatrixEventProjection::Ignored)
+            }
+            other => other,
+        }
+    }
+
+    async fn quarantined_dispatch_outcome(
+        &self,
+        event_id: &MatrixEventId,
+    ) -> Result<Option<MatrixDispatchOutcome>, MatrixRuntimeError> {
+        let Some(dispatch) = self.store.inbox_dispatch(event_id).await? else {
+            return Ok(None);
+        };
+        if self
             .store
-            .record_inbox_admitted(&admission)
-            .await
-            .store_operation("record projected turn admission")?;
-        let completed_at_ms = now_ms.max(admitted.updated_at_ms);
-        let completed = self
-            .store
-            .complete_inbox_dispatch(&admission, completed_at_ms)
-            .await
-            .store_operation("complete projected inbox dispatch")?;
-        Ok(MatrixEventProjection::TurnCompleted {
-            dispatch: Box::new(completed),
-            disposition,
-        })
+            .is_scope_quarantined(
+                &dispatch.room_id,
+                dispatch.binding_revision,
+                dispatch.generation,
+            )
+            .await?
+        {
+            Ok(Some(MatrixDispatchOutcome::Quarantined {
+                event_id: event_id.clone(),
+            }))
+        } else {
+            Ok(None)
+        }
     }
 
     async fn process_inbox_locked(
@@ -326,6 +387,15 @@ where
         purpose: MatrixRecoveryPurpose,
         now_ms: u64,
     ) -> Result<MatrixDispatchOutcome, MatrixRuntimeError> {
+        if self
+            .store
+            .is_scope_quarantined(&inbox.room_id, inbox.binding_revision, inbox.generation)
+            .await?
+        {
+            return Ok(MatrixDispatchOutcome::Quarantined {
+                event_id: inbox.event_id.clone(),
+            });
+        }
         if inbox.state == InboxState::Processed {
             return match self
                 .store
@@ -662,6 +732,20 @@ impl ProjectableEvent {
 
     fn is_terminal(&self) -> bool {
         matches!(self, Self::Terminal { .. })
+    }
+}
+
+impl MatrixRuntimeError {
+    fn is_scope_fence_error(&self) -> bool {
+        matches!(
+            self,
+            Self::MissingInbox
+                | Self::Store(MatrixDurableError::AccessDenied)
+                | Self::StoreOperation {
+                    source: MatrixDurableError::AccessDenied,
+                    ..
+                }
+        )
     }
 }
 

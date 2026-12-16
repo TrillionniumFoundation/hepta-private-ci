@@ -62,6 +62,14 @@ impl MatrixDurableStore {
             if current != 1 {
                 return Err(MatrixDurableError::Conflict);
             }
+            if crate::quarantine::is_outbox_scope_quarantined_tx(
+                &mut transaction,
+                identity.stable_txn_id,
+            )
+            .await?
+            {
+                return Err(MatrixDurableError::AccessDenied);
+            }
             if let Some(previous) =
                 active_claim_tx(&mut transaction, identity.stable_txn_id).await?
             {

@@ -103,6 +103,10 @@ impl<B: MatrixRuntimeBridge> MatrixRuntime<B> {
                 Ok(None)
             };
             match result {
+                Ok(Some(outcome @ MatrixDispatchOutcome::Quarantined { .. })) => {
+                    report.quarantined = report.quarantined.saturating_add(1);
+                    report.outcomes.push(outcome);
+                }
                 Ok(Some(outcome)) => report.outcomes.push(outcome),
                 Ok(None) => report.deferred = report.deferred.saturating_add(1),
                 Err(error) => match recovery_disposition(&error) {
@@ -203,7 +207,20 @@ impl<B: MatrixRuntimeBridge> MatrixRuntime<B> {
         result: Result<MatrixDispatchOutcome, MatrixRuntimeError>,
         now_ms: u64,
     ) -> Result<Option<MatrixDispatchOutcome>, MatrixRuntimeError> {
+        let result = match result {
+            Err(error) if error.is_scope_fence_error() => {
+                match self.quarantined_dispatch_outcome(id).await? {
+                    Some(outcome) => Ok(outcome),
+                    None => Err(error),
+                }
+            }
+            other => other,
+        };
         let (disposition, next) = match &result {
+            Ok(MatrixDispatchOutcome::Quarantined { .. }) => (
+                MatrixRecoveryDisposition::Quarantine(MatrixRecoveryFailure::BindingUnrecoverable),
+                now_ms,
+            ),
             Ok(_) => (MatrixRecoveryDisposition::Ready, now_ms),
             Err(error) => {
                 let Some(disposition) = recovery_disposition(error) else {
