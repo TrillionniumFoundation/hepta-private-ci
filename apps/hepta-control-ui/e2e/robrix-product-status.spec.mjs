@@ -121,7 +121,7 @@ for(const width of [1280,640])for(const scenario of ['timeout','navigation','bac
   if(!requestRecords.has(request)){const record={id:++nextRequestId,url:request.url(),method:request.method(),phase};requestRecords.set(request,record);requests.push(record);}
   return requestRecords.get(request);
  }
- function rawAudit(){return {binding,scenario,errors,requests,responses,failures:networkFailures,cancellations,proofs,sdkUrl,runtimeUrl,ownerUrl,faults,apiDiagnostics:{network:apiNetworkEvents,waits:apiWaits},fontDiagnostics:{fontRequests,fontEvents,cdpFontEvents,consoleEvents,browserLifecycle,diagnosticOverflow,diagnosticWaits}};}
+ function rawAudit(){return {binding,scenario,errors,requests,responses,failures:networkFailures,cancellations,proofs,sdkUrl,runtimeUrl,ownerUrl,faults,faultCases,apiDiagnostics:{network:apiNetworkEvents,waits:apiWaits},fontDiagnostics:{fontRequests,fontEvents,cdpFontEvents,consoleEvents,browserLifecycle,diagnosticOverflow,diagnosticWaits}};}
  async function audit(name){
   await Promise.all(finishedResponses);
   await settleFontObservations(name);
@@ -196,9 +196,9 @@ for(const width of [1280,640])for(const scenario of ['timeout','navigation','bac
  }
  const pendingHolds=new Set();
  async function holdOwner(name){
-  const held=await holdOwnerResponse(page,ownerUrl,request=>requestRecord(request).id,name);
+  const held=await holdOwnerResponse(page,ownerUrl,request=>requestRecord(request).id,name,record=>faultCases.push(record));
   pendingHolds.add(held);
-  return {ready:held.ready,get requestId(){return held.requestId;},async finish(){const record=await held.finish();pendingHolds.delete(held);faultCases.push(record);}};
+  return {ready:held.ready,get requestId(){return held.requestId;},async finish(){try{return await held.finish();}finally{pendingHolds.delete(held);}}};
  }
  // Hold a real response, then exercise the actual Rust five-second timeout and
  // disabled/single-flight control. No fabricated success body is injected.
