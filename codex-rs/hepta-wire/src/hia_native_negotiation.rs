@@ -84,6 +84,14 @@ fn negotiate_with<E>(
     let has_common_version = WireVersion::SUPPORTED_DESCENDING.iter().any(|version| {
         local.versions.contains(&version.as_u16()) && remote.versions.contains(&version.as_u16())
     });
+    let is_viable = |candidate: WireVersion| {
+        local.versions.contains(&candidate.as_u16())
+            && remote.versions.contains(&candidate.as_u16())
+            && candidate
+                .provided_version_semantics()
+                .contains(required.intersection(WireCapabilities::VERSION_SCOPED))
+            && common.contains(required.union(candidate.required_capabilities()))
+    };
     match tag {
         0 => {
             let version = match a {
@@ -101,6 +109,10 @@ fn negotiate_with<E>(
                 || !semantics.contains(required.intersection(WireCapabilities::VERSION_SCOPED))
                 || !capabilities.contains(required.union(version.required_capabilities()))
                 || capabilities.bits() != common.bits() & !unavailable
+                || WireVersion::SUPPORTED_DESCENDING
+                    .into_iter()
+                    .take_while(|candidate| *candidate != version)
+                    .any(is_viable)
             {
                 return Err(NegotiationError::NativeBoundary);
             }
@@ -110,7 +122,11 @@ fn negotiate_with<E>(
             })
         }
         1 if a == 0 && b == 0 && !has_common_version => Err(NegotiationError::NoCommonVersion),
-        2 if a == required.bits() && b == common.bits() && has_common_version => {
+        2 if a == required.bits()
+            && b == common.bits()
+            && has_common_version
+            && !WireVersion::SUPPORTED_DESCENDING.into_iter().any(is_viable) =>
+        {
             Err(NegotiationError::MissingRequiredCapabilities {
                 required: a,
                 common: b,
