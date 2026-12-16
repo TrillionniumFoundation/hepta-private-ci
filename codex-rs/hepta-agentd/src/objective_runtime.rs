@@ -403,7 +403,7 @@ fn permits_frozen_credit_preview(disposition: &str) -> bool {
     matches!(disposition, "compiled" | "canonical_ready")
 }
 
-fn objective_payload(
+pub(super) fn objective_payload(
     identity: &AgentdIdentity,
     body: &AuthBusObjectiveBody,
     current_generation: u64,

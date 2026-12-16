@@ -555,7 +555,8 @@ impl AppServerModelDriver {
                 /*event_channel_capacity*/ 256,
             ),
         )
-        .await??;
+        .await
+        .map_err(|error| format!("App Server connect/initialize RPC timed out: {error}"))??;
         let codex_home = client
             .codex_home()
             .ok_or("App Server initialize response omitted codex home")?
@@ -585,7 +586,8 @@ impl AppServerModelDriver {
                 },
             }),
         )
-        .await??;
+        .await
+        .map_err(|error| format!("App Server thread/start RPC timed out: {error}"))??;
         if started.model != self.config.model {
             let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
             return Err("provider substituted the requested model".into());

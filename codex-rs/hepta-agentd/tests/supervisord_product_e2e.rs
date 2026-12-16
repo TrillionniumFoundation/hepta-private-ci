@@ -3,6 +3,8 @@
 use std::collections::BTreeMap;
 use std::collections::BTreeSet;
 use std::fs::OpenOptions;
+#[cfg(target_os = "linux")]
+use std::io::Read;
 use std::os::unix::fs::PermissionsExt;
 use std::path::Path;
 use std::path::PathBuf;
@@ -83,6 +85,12 @@ async fn five_real_agents_survive_daemon_restart_and_isolate_one_agent_release_c
 -> Result<()> {
     let scenario_started = Instant::now();
     observe_supervisord_phase(scenario_started, "case-entered");
+    // Keep real Darwin control socket names within the kernel limit.
+    #[cfg(target_os = "macos")]
+    let temp = tempfile::Builder::new()
+        .prefix("agentd-")
+        .tempdir_in("/tmp")?;
+    #[cfg(not(target_os = "macos"))]
     let temp = tempfile::tempdir()?;
     let root = temp.path().canonicalize()?;
     let fleet_root = HeptaFleetRoot::parse(root.join("fleet"))?;
@@ -204,11 +212,12 @@ async fn five_real_agents_survive_daemon_restart_and_isolate_one_agent_release_c
         "the five-Agent fleet did not become independently healthy: {five:?}"
     );
     for status in &five {
-        assert_status_fence_coherent(status)?;
-        assert_exact_status(
+        // Roster and point queries acquire independent read locks. A health
+        // probe may complete between them without replacing this Agent.
+        assert_observed_identity_stable(
             status,
             &client.snapshot(status.agent_id.clone()).await?,
-            "roster and point snapshot observed different authority state",
+            "roster and point snapshot observed different runtime identity",
         )?;
     }
 
@@ -772,7 +781,10 @@ fn require_pid(status: &SupervisordAgentStatus) -> Result<u64> {
         .context("active agent has no process identity")
 }
 
-struct DaemonChild(Child);
+struct DaemonChild {
+    child: Child,
+    log_path: PathBuf,
+}
 
 impl DaemonChild {
     fn spawn(fleet_root: &HeptaFleetRoot, log_path: &Path) -> Result<Self> {
@@ -791,28 +803,139 @@ impl DaemonChild {
             .stdout(Stdio::from(log.try_clone()?))
             .stderr(Stdio::from(log))
             .spawn()?;
-        Ok(Self(child))
+        Ok(Self {
+            child,
+            log_path: log_path.to_path_buf(),
+        })
     }
 
     fn try_wait(&mut self) -> Result<Option<std::process::ExitStatus>> {
-        Ok(self.0.try_wait()?)
+        Ok(self.child.try_wait()?)
     }
 
     fn kill(&mut self) -> Result<()> {
-        if self.0.try_wait()?.is_none() {
-            self.0.kill()?;
+        if self.child.try_wait()?.is_none() {
+            self.child.kill()?;
         }
-        self.0.wait()?;
+        self.child.wait()?;
         Ok(())
     }
 }
 
 impl Drop for DaemonChild {
     fn drop(&mut self) {
-        if self.0.try_wait().ok().flatten().is_none() {
-            let _ = self.0.kill();
-            let _ = self.0.wait();
+        let observed_exit = self.child.try_wait();
+        #[cfg(target_os = "linux")]
+        if matches!(&observed_exit, Ok(None)) {
+            // The unreaped Child still owns this PID, so observe only its tasks
+            // before the original cleanup removes the diagnostic state.
+            report_owned_daemon_tasks(self.child.id());
         }
+        if observed_exit.ok().flatten().is_none() {
+            let _ = self.child.kill();
+            let _ = self.child.wait();
+        }
+        // Reuse the existing 32-KiB tail limit. This observes only the
+        // test-owned log and never changes a failed snapshot into readiness.
+        eprintln!(
+            "SUPERVISORD_OWNED_LOG tail={:?}",
+            health_diagnostics::log_tail(&self.log_path)
+        );
+    }
+}
+
+#[cfg(target_os = "linux")]
+fn read_owned_proc_text(path: &Path, max_bytes: u64) -> std::io::Result<String> {
+    let mut bytes = Vec::new();
+    std::fs::File::open(path)?
+        .take(max_bytes)
+        .read_to_end(&mut bytes)?;
+    Ok(String::from_utf8_lossy(&bytes).into_owned())
+}
+
+#[cfg(target_os = "linux")]
+fn report_owned_daemon_tasks(process_id: u32) {
+    const MAX_TASKS: usize = 64;
+    const FIELDS: [&str; 10] = [
+        "Name",
+        "State",
+        "Tgid",
+        "Pid",
+        "PPid",
+        "Threads",
+        "VmRSS",
+        "VmSwap",
+        "voluntary_ctxt_switches",
+        "nonvoluntary_ctxt_switches",
+    ];
+    let task_root = PathBuf::from(format!("/proc/{process_id}/task"));
+    let entries = match std::fs::read_dir(&task_root) {
+        Ok(entries) => entries,
+        Err(error) => {
+            eprintln!(
+                "SUPERVISORD_OWNED_TASKS pid={process_id} read_error={:?} os_error={:?}",
+                error.kind(),
+                error.raw_os_error()
+            );
+            return;
+        }
+    };
+    let mut task_ids = Vec::new();
+    for entry in entries.take(MAX_TASKS + 1) {
+        match entry {
+            Ok(entry) => {
+                if let Some(task_id) = entry
+                    .file_name()
+                    .to_str()
+                    .and_then(|name| name.parse::<u32>().ok())
+                {
+                    task_ids.push(task_id);
+                }
+            }
+            Err(error) => eprintln!(
+                "SUPERVISORD_OWNED_TASKS pid={process_id} entry_error={:?} os_error={:?}",
+                error.kind(),
+                error.raw_os_error()
+            ),
+        }
+    }
+    let truncated = task_ids.len() > MAX_TASKS;
+    task_ids.sort_unstable();
+    task_ids.truncate(MAX_TASKS);
+    eprintln!(
+        "SUPERVISORD_OWNED_TASKS pid={process_id} sampled_tasks={} truncated={truncated}",
+        task_ids.len()
+    );
+    for task_id in task_ids {
+        let task = task_root.join(task_id.to_string());
+        let status = match read_owned_proc_text(&task.join("status"), 8 * 1024) {
+            Ok(text) => text
+                .lines()
+                .filter_map(|line| line.split_once(':'))
+                .filter(|(field, _)| FIELDS.contains(field))
+                .map(|(field, value)| {
+                    let value = value.trim().chars().take(128).collect::<String>();
+                    format!("{field}={value}")
+                })
+                .collect::<Vec<_>>()
+                .join("; "),
+            Err(error) => format!(
+                "read_error={:?} os_error={:?}",
+                error.kind(),
+                error.raw_os_error()
+            ),
+        };
+        let wait_channel = match read_owned_proc_text(&task.join("wchan"), 128) {
+            Ok(text) => text.trim().to_string(),
+            Err(error) => format!(
+                "read_error={:?} os_error={:?}",
+                error.kind(),
+                error.raw_os_error()
+            ),
+        };
+        eprintln!(
+            "SUPERVISORD_OWNED_TASK pid={process_id} tid={task_id} status={status:?} wchan={wait_channel:?}"
+        );
     }
 }
 
@@ -846,4 +969,262 @@ impl Drop for AgentProcessGuard {
                 .status();
         }
     }
+}
+
+fn assert_observed_identity_stable(
+    expected: &SupervisordAgentStatus,
+    actual: &SupervisordAgentStatus,
+    message: &str,
+) -> Result<()> {
+    ensure!(
+        expected.control_fence.validate().is_ok(),
+        "expected status has an invalid control fence: {expected:?}"
+    );
+    ensure!(
+        actual.control_fence.validate().is_ok(),
+        "actual status has an invalid control fence: {actual:?}"
+    );
+    assert_status_fence_coherent(expected)?;
+    assert_status_fence_coherent(actual)?;
+
+    // Compare every public field other than the sampled health and its
+    // opaque digest. Keep the original observations intact: these are not
+    // replacement fences and neither may be reused as mutation authority.
+    ensure!(
+        observed_identity(expected) == observed_identity(actual),
+        "{message}: expected={expected:?} actual={actual:?}"
+    );
+    if expected.healthy == actual.healthy {
+        // With no observed health transition, retain the original complete
+        // equality check, including any otherwise hidden state digest drift.
+        assert_exact_status(expected, actual, message)?;
+    } else {
+        ensure!(
+            expected.control_fence.state_digest != actual.control_fence.state_digest,
+            "health changed without a fresh control-state digest: expected={expected:?} actual={actual:?}"
+        );
+    }
+    Ok(())
+}
+
+fn observed_identity(status: &SupervisordAgentStatus) -> impl Eq + std::fmt::Debug + '_ {
+    let SupervisordAgentStatus {
+        agent_id,
+        lifecycle,
+        lifecycle_generation,
+        active,
+        healthy: _,
+        process_id,
+        spawn_generation,
+        runtime_generation,
+        current_release,
+        previous_release,
+        release_change_pending,
+        control_fence,
+        matrix,
+    } = status;
+    // Repeated identity fields are checked by assert_status_fence_coherent.
+    // Exhaustive destructuring makes a future wire field require a decision.
+    let SupervisordControlFence {
+        agent_id: _,
+        supervisor_epoch,
+        lifecycle: _,
+        lifecycle_generation: _,
+        spawn_generation: _,
+        runtime_generation: _,
+        current_release: _,
+        previous_release: _,
+        release_change_pending: _,
+        state_digest: _,
+    } = control_fence;
+    (
+        agent_id,
+        lifecycle,
+        lifecycle_generation,
+        active,
+        process_id,
+        spawn_generation,
+        runtime_generation,
+        current_release,
+        previous_release,
+        release_change_pending,
+        supervisor_epoch,
+        matrix,
+    )
+}
+
+#[test]
+fn separate_status_observations_accept_health_change_only_with_new_digest() -> Result<()> {
+    let healthy = observed_status_fixture()?;
+    assert_observed_identity_stable(&healthy, &healthy, "unchanged")?;
+    let mut unhealthy = healthy.clone();
+    unhealthy.healthy = false;
+    unhealthy.control_fence.state_digest =
+        codex_hepta_supervisor::ControlStateDigest::parse("b".repeat(64))
+            .map_err(anyhow::Error::msg)?;
+    assert_observed_identity_stable(&healthy, &unhealthy, "became unhealthy")?;
+    assert_observed_identity_stable(&unhealthy, &healthy, "became healthy")?;
+    ensure!(
+        healthy.healthy && !unhealthy.healthy,
+        "observations were rewritten"
+    );
+    Ok(())
+}
+
+#[test]
+fn separate_status_observations_reject_unexplained_or_missing_digest_change() -> Result<()> {
+    let before = observed_status_fixture()?;
+    let mut changed = before.clone();
+    changed.healthy = false;
+    ensure!(assert_observed_identity_stable(&before, &changed, "missing digest change").is_err());
+    changed.healthy = true;
+    changed.control_fence.state_digest =
+        codex_hepta_supervisor::ControlStateDigest::parse("b".repeat(64))
+            .map_err(anyhow::Error::msg)?;
+    ensure!(
+        assert_observed_identity_stable(&before, &changed, "unexplained digest change").is_err()
+    );
+    changed.healthy = false;
+    changed.control_fence.lifecycle_generation += 1;
+    ensure!(assert_observed_identity_stable(&before, &changed, "incoherent new fence").is_err());
+    let mut incoherent_before = before.clone();
+    incoherent_before.control_fence.spawn_generation = None;
+    ensure!(
+        assert_observed_identity_stable(&incoherent_before, &before, "invalid old fence").is_err()
+    );
+    Ok(())
+}
+
+#[test]
+fn separate_status_observations_reject_every_stable_field_during_health_change() -> Result<()> {
+    let before = observed_status_fixture()?;
+    let mut health_only = before.clone();
+    health_only.healthy = false;
+    health_only.control_fence.state_digest =
+        codex_hepta_supervisor::ControlStateDigest::parse("b".repeat(64))
+            .map_err(anyhow::Error::msg)?;
+    let mut variants = Vec::new();
+
+    let mut changed = health_only.clone();
+    changed.agent_id = AgentId::parse(AGENT_IDS[1])?;
+    changed.control_fence.agent_id = changed.agent_id.clone();
+    variants.push(changed);
+    let mut changed = health_only.clone();
+    changed.lifecycle = AgentLifecycle::Draining;
+    changed.control_fence.lifecycle = changed.lifecycle;
+    variants.push(changed);
+    let mut changed = health_only.clone();
+    changed.lifecycle_generation += 1;
+    changed.control_fence.lifecycle_generation = changed.lifecycle_generation;
+    variants.push(changed);
+    let mut changed = health_only.clone();
+    changed.active = false;
+    variants.push(changed);
+    let mut changed = health_only.clone();
+    changed.process_id = Some(4322);
+    variants.push(changed);
+    let mut changed = health_only.clone();
+    changed.spawn_generation = Some(2);
+    changed.control_fence.spawn_generation = changed.spawn_generation;
+    variants.push(changed);
+    let mut changed = health_only.clone();
+    changed.runtime_generation = Some(3);
+    changed.control_fence.runtime_generation = changed.runtime_generation;
+    variants.push(changed);
+    let mut changed = health_only.clone();
+    changed.current_release = Some(ReleaseId::parse("agentd-v2")?);
+    changed.control_fence.current_release = changed.current_release.clone();
+    variants.push(changed);
+    let mut changed = health_only.clone();
+    changed.previous_release = Some(ReleaseId::parse("agentd-v0")?);
+    changed.control_fence.previous_release = changed.previous_release.clone();
+    variants.push(changed);
+    let mut changed = health_only.clone();
+    changed.release_change_pending = true;
+    changed.control_fence.release_change_pending = true;
+    variants.push(changed);
+    let mut changed = health_only.clone();
+    changed.control_fence.supervisor_epoch =
+        codex_hepta_supervisor::SupervisorEpoch::parse("019153a4-3088-4e03-a56a-9b1964f75dd3")
+            .map_err(anyhow::Error::msg)?;
+    variants.push(changed);
+
+    let matrix_updates: [fn(&mut codex_hepta_supervisor::SupervisordMatrixStatus); 9] = [
+        |matrix: &mut codex_hepta_supervisor::SupervisordMatrixStatus| matrix.configured = true,
+        |matrix: &mut codex_hepta_supervisor::SupervisordMatrixStatus| matrix.active = true,
+        |matrix: &mut codex_hepta_supervisor::SupervisordMatrixStatus| matrix.healthy = true,
+        |matrix: &mut codex_hepta_supervisor::SupervisordMatrixStatus| matrix.degraded = true,
+        |matrix: &mut codex_hepta_supervisor::SupervisordMatrixStatus| matrix.process_id = Some(99),
+        |matrix: &mut codex_hepta_supervisor::SupervisordMatrixStatus| {
+            matrix.attached_agent_generation = Some(2)
+        },
+        |matrix: &mut codex_hepta_supervisor::SupervisordMatrixStatus| {
+            matrix.binding_revision = Some(1)
+        },
+        |matrix: &mut codex_hepta_supervisor::SupervisordMatrixStatus| matrix.restart_attempt = 1,
+        |matrix: &mut codex_hepta_supervisor::SupervisordMatrixStatus| {
+            matrix.last_error = Some("bounded fault".to_owned())
+        },
+    ];
+    for update in matrix_updates {
+        let mut changed = health_only.clone();
+        update(&mut changed.matrix);
+        variants.push(changed);
+    }
+    ensure!(
+        variants.len() == 20,
+        "stable-field mutation coverage changed"
+    );
+    for changed in variants {
+        ensure!(
+            assert_observed_identity_stable(&before, &changed, "stable field changed").is_err(),
+            "accepted a concurrent stable-field change: {changed:?}"
+        );
+    }
+    Ok(())
+}
+
+fn observed_status_fixture() -> Result<SupervisordAgentStatus> {
+    let agent_id = AgentId::parse(AGENT_IDS[0])?;
+    let current_release = Some(ReleaseId::parse("agentd-v1")?);
+    Ok(SupervisordAgentStatus {
+        agent_id: agent_id.clone(),
+        lifecycle: AgentLifecycle::Running,
+        lifecycle_generation: 2,
+        active: true,
+        healthy: true,
+        process_id: Some(4321),
+        spawn_generation: Some(1),
+        runtime_generation: Some(2),
+        current_release: current_release.clone(),
+        previous_release: None,
+        release_change_pending: false,
+        control_fence: SupervisordControlFence {
+            agent_id,
+            supervisor_epoch: codex_hepta_supervisor::SupervisorEpoch::parse(
+                "018f4f72-5f8f-4cc1-8f55-df9fb3aa2c12",
+            )
+            .map_err(anyhow::Error::msg)?,
+            lifecycle: AgentLifecycle::Running,
+            lifecycle_generation: 2,
+            spawn_generation: Some(1),
+            runtime_generation: Some(2),
+            current_release,
+            previous_release: None,
+            release_change_pending: false,
+            state_digest: codex_hepta_supervisor::ControlStateDigest::parse("a".repeat(64))
+                .map_err(anyhow::Error::msg)?,
+        },
+        matrix: codex_hepta_supervisor::SupervisordMatrixStatus {
+            configured: false,
+            active: false,
+            healthy: false,
+            degraded: false,
+            process_id: None,
+            attached_agent_generation: None,
+            binding_revision: None,
+            restart_attempt: 0,
+            last_error: None,
+        },
+    })
 }

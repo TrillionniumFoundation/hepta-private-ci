@@ -1,11 +1,21 @@
+#[cfg(not(windows))]
 use std::io::ErrorKind;
+#[cfg(not(windows))]
 use std::path::Path;
 use std::path::PathBuf;
 use std::sync::Arc;
 use std::time::Duration;
 
+#[cfg(windows)]
+use codex_uds::OwnerLocalListener;
+#[cfg(windows)]
+use codex_uds::OwnerLocalStream as ControlStream;
+#[cfg(not(windows))]
 use codex_uds::UnixListener;
+#[cfg(not(windows))]
 use codex_uds::UnixStream;
+#[cfg(not(windows))]
+use codex_uds::UnixStream as ControlStream;
 use tokio::io::AsyncBufReadExt;
 use tokio::io::AsyncReadExt;
 use tokio::io::AsyncWriteExt;
@@ -14,6 +24,7 @@ use tokio::sync::Semaphore;
 use tokio::time::timeout;
 use tokio_util::sync::CancellationToken;
 
+#[cfg(not(windows))]
 use crate::AGENTD_CONTROL_OVERLOAD_FRAME;
 use crate::AGENTD_CONTROL_SCHEMA_VERSION;
 use crate::AgentdError;
@@ -32,10 +43,15 @@ pub(crate) use diagnostics::record_phase;
 
 const CONNECTION_CAPACITY: usize = 32;
 const IO_TIMEOUT: Duration = Duration::from_secs(2);
+#[cfg(not(windows))]
 const OVERLOAD_WRITE_TIMEOUT: Duration = Duration::from_millis(50);
 
 pub(crate) struct AgentdControlServer {
+    #[cfg(not(windows))]
     listener: UnixListener,
+    #[cfg(windows)]
+    listener: OwnerLocalListener,
+    #[cfg(not(windows))]
     socket_path: PathBuf,
     #[cfg(unix)]
     socket_identity: (u64, u64),
@@ -50,8 +66,14 @@ impl AgentdControlServer {
         state: Arc<AgentdState>,
         cancellation: CancellationToken,
     ) -> Result<Self, AgentdError> {
+        #[cfg(not(windows))]
         prepare_socket(&socket_path).await?;
+        #[cfg(not(windows))]
         let listener = UnixListener::bind(&socket_path)
+            .await
+            .map_err(|error| io_context("bind agentd control socket", &socket_path, error))?;
+        #[cfg(windows)]
+        let listener = OwnerLocalListener::bind(&socket_path)
             .await
             .map_err(|error| io_context("bind agentd control socket", &socket_path, error))?;
         #[cfg(unix)]
@@ -64,6 +86,7 @@ impl AgentdControlServer {
             })?;
         let server = Self {
             listener,
+            #[cfg(not(windows))]
             socket_path,
             #[cfg(unix)]
             socket_identity,
@@ -71,6 +94,7 @@ impl AgentdControlServer {
             cancellation,
             connections: Arc::new(Semaphore::new(CONNECTION_CAPACITY)),
         };
+        #[cfg(not(windows))]
         set_owner_only(&server.socket_path).await?;
         #[cfg(unix)]
         if control_socket_identity(&server.socket_path).map_err(|error| {
@@ -103,12 +127,17 @@ impl AgentdControlServer {
                 continue;
             }
             let Ok(permit) = Arc::clone(&self.connections).try_acquire_owned() else {
-                let mut stream = stream;
-                let _ = timeout(OVERLOAD_WRITE_TIMEOUT, async {
-                    stream.write_all(AGENTD_CONTROL_OVERLOAD_FRAME).await?;
-                    stream.shutdown().await
-                })
-                .await;
+                // Windows is still pending authentication here. Closing it must
+                // not emit application JSON or allocate an unbounded handler.
+                #[cfg(not(windows))]
+                {
+                    let mut stream = stream;
+                    let _ = timeout(OVERLOAD_WRITE_TIMEOUT, async {
+                        stream.write_all(AGENTD_CONTROL_OVERLOAD_FRAME).await?;
+                        stream.shutdown().await
+                    })
+                    .await;
+                }
                 continue;
             };
             let state = Arc::clone(&self.state);
@@ -117,7 +146,11 @@ impl AgentdControlServer {
                 let observation = Arc::new(diagnostics::ConnectionObservation::default());
                 let result = timeout(
                     IO_TIMEOUT,
-                    diagnostics::observe(Arc::clone(&observation), serve_connection(stream, state)),
+                    diagnostics::observe(Arc::clone(&observation), async move {
+                        #[cfg(windows)]
+                        let stream = stream.authenticate().await?;
+                        serve_connection(stream, state).await
+                    }),
                 )
                 .await;
                 match result {
@@ -133,6 +166,7 @@ impl AgentdControlServer {
     }
 }
 
+#[cfg(not(windows))]
 impl Drop for AgentdControlServer {
     fn drop(&mut self) {
         // Cleanup is scoped to the original rendezvous in the private directory.
@@ -172,7 +206,10 @@ fn control_socket_identity(path: &Path) -> std::io::Result<Option<(u64, u64)>> {
         .then_some((metadata.dev(), metadata.ino())))
 }
 
-async fn serve_connection(stream: UnixStream, state: Arc<AgentdState>) -> Result<(), AgentdError> {
+async fn serve_connection(
+    stream: ControlStream,
+    state: Arc<AgentdState>,
+) -> Result<(), AgentdError> {
     let (reader, mut writer) = tokio::io::split(stream);
     let mut reader = BufReader::new(reader).take(MAX_CONTROL_FRAME_BYTES + 1);
     let mut frame = Vec::new();
@@ -246,6 +283,7 @@ fn bounded_message(message: &str) -> String {
     message.chars().take(512).collect()
 }
 
+#[cfg(not(windows))]
 async fn prepare_socket(socket_path: &Path) -> Result<(), AgentdError> {
     let parent = socket_path.parent().ok_or_else(|| {
         AgentdError::Invalid("agentd control socket has no parent directory".to_string())
@@ -322,7 +360,7 @@ async fn set_owner_only(path: &Path) -> Result<(), AgentdError> {
     Ok(())
 }
 
-#[cfg(not(unix))]
+#[cfg(all(not(unix), not(windows)))]
 async fn set_owner_only(_path: &Path) -> Result<(), AgentdError> {
     Ok(())
 }
@@ -331,6 +369,14 @@ async fn set_owner_only(_path: &Path) -> Result<(), AgentdError> {
 fn ensure_control_peer(stream: &UnixStream) -> Result<(), AgentdError> {
     stream.ensure_current_user_peer().map_err(AgentdError::Io)
 }
+
+#[cfg(test)]
+#[path = "control_native_tests.rs"]
+mod native_tests;
+
+#[cfg(all(test, windows))]
+#[path = "control_peer_tests.rs"]
+mod peer_auth_tests;
 
 #[cfg(all(test, unix))]
 mod tests {

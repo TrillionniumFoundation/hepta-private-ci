@@ -48,6 +48,8 @@ use tokio_util::sync::CancellationToken;
 
 use super::AgentdIdentity;
 use super::AgentdState;
+use pretty_assertions::assert_eq;
+
 use super::EVENT_CAPACITY;
 use super::drain_runtime;
 use super::monitor_runtime;
@@ -71,10 +73,11 @@ use codex_hepta_memory::LocalLeaseHeadDisposition;
 const AGENT_ID: &str = "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12";
 
 struct RuntimeFixture {
-    _temp: tempfile::TempDir,
     state: Arc<AgentdState>,
     registry: FleetRegistry,
     identity: AgentdIdentity,
+    // Close owned state before removing the temporary directory on Windows.
+    _temp: tempfile::TempDir,
 }
 
 fn runtime_fixture() -> RuntimeFixture {
@@ -83,6 +86,16 @@ fn runtime_fixture() -> RuntimeFixture {
         .path()
         .canonicalize()
         .expect("canonical temporary root");
+    #[cfg(windows)]
+    let root = {
+        // Keep this positive owner fixture independent of the runner's inherited ACL.
+        let private = root.join("private-fixture");
+        drop(
+            codex_utils_path::open_private_state_directory(&private)
+                .expect("new private fixture root"),
+        );
+        private
+    };
     let fleet_path = root.join("fleet");
     let fleet_root = HeptaFleetRoot::parse(fleet_path.clone()).expect("valid fleet root");
     let registry = FleetRegistry::initialize(fleet_root.clone()).expect("initialize registry");
@@ -778,6 +791,15 @@ async fn qualification_prepare_quarantines_expired_registry_attempt_with_h7_evid
         .duration_since(SystemTime::now())
         .unwrap_or_default();
     tokio::time::sleep(remaining).await;
+    let expired = store
+        .inspect_local_lease_head(&attempt.lease_id)
+        .await
+        .expect("inspect expired fixture head");
+    assert_eq!(
+        expired.disposition,
+        LocalLeaseHeadDisposition::ExpiredActive,
+        "qualification prepare must observe an already-expired active head"
+    );
 
     let result = prepare_qualification_turn_writer_input(
         Arc::clone(&fixture.state),
@@ -799,6 +821,10 @@ async fn qualification_prepare_quarantines_expired_registry_attempt_with_h7_evid
         inspected.disposition,
         LocalLeaseHeadDisposition::ExpiredActive,
         "registry-backed H7 quarantine must not mutate the active registry head"
+    );
+    assert_eq!(
+        inspected, expired,
+        "quarantine must preserve the exact head"
     );
 }
 

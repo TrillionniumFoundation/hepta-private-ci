@@ -53,7 +53,11 @@ impl DriverHost {
         observe_capture_host_phase(observed_start, "start-enter");
         // The Observer requires protected socket ancestry even under a
         // group-writable umask.
+        let retain_fixture = std::env::var("HEPTA_CAPTURE_RETAIN_FIXTURE").as_deref() == Ok("1");
         let mut fixture = tempfile::Builder::new();
+        if retain_fixture {
+            fixture.disable_cleanup(/*disable_cleanup*/ true);
+        }
         fixture
             .prefix("ncap")
             .permissions(Permissions::from_mode(0o700));
@@ -98,6 +102,9 @@ impl DriverHost {
             }
         };
         let canonical = root.path().canonicalize()?;
+        if retain_fixture {
+            eprintln!("CAPTURE_HOST_RETAINED_ROOT path={}", canonical.display());
+        }
         let fleet_path = canonical.join("fleet");
         let fleet = HeptaFleetRoot::parse(fleet_path.clone())?;
         let layout = fleet.layout().agent(&agent);

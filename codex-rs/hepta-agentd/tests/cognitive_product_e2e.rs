@@ -750,6 +750,12 @@ async fn real_agentd_final_use_revalidation_rejects_concurrent_tombstone() -> Re
     let stale = control
         .cognitive_context(QUERY.to_string(), /*limit*/ 4)
         .await
+        .inspect_err(|_| {
+            fleet.record_failed_control_operation(
+                &agent.agent_id,
+                /*operation*/ "read the owner cut before the tombstone",
+            );
+        })
         .context("read the owner cut before the tombstone")?;
     ensure!(
         stale.items.iter().any(|item| item.content == MEMORY),
