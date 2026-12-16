@@ -760,3 +760,94 @@ async fn delayed_generation_observation_cannot_undo_a_newer_drain() -> anyhow::R
     assert_eq!(after, (3, AgentLifecycle::Draining, false));
     Ok(())
 }
+
+#[tokio::test]
+async fn late_readiness_cannot_reopen_a_draining_agent() -> anyhow::Result<()> {
+    for trigger in ["local_running", "local_starting", "supervisor"] {
+        let (_temp, registry, previous) = fixture()?;
+        let identity = previous.identity.clone();
+        drop(previous);
+        let state = AgentdState::new(identity, registry.clone(), /*event_capacity*/ 16)?;
+        let cognitive =
+            codex_hepta_cognitive_store::DurableCognitiveStore::open(&state.identity.layout)
+                .await?;
+        state.attach_cognitive_store(Arc::new(cognitive))?;
+        state.mark_runtime_prerequisites_ready()?;
+        if trigger != "local_starting" {
+            state.refresh_generation_async().await?;
+        }
+        state.mark_app_server_ready()?;
+        {
+            let runtime = state.runtime.lock().map_err(poisoned_state)?;
+            assert!(runtime.app_server_ready);
+            assert!(runtime.required_ports_ready);
+            assert!(runtime.critical_stores_ready);
+            assert!(runtime.revocation_ready);
+            assert_eq!(runtime.admission_open, trigger != "local_starting");
+        }
+
+        if trigger == "supervisor" {
+            registry.compare_and_transition(
+                &state.identity.agent_id,
+                /*expected_generation*/ 2,
+                AgentLifecycle::Draining,
+            )?;
+            state.refresh_generation_async().await?;
+        } else {
+            state.mark_draining()?;
+        }
+        // An already queued readiness callback may arrive after drain starts.
+        state.mark_app_server_ready()?;
+        // In the starting case, this is also a late, valid Running observation.
+        state.refresh_generation_async().await?;
+        let generation = {
+            let runtime = state.runtime.lock().map_err(poisoned_state)?;
+            assert_eq!(
+                (
+                    runtime.app_server_ready,
+                    runtime.required_ports_ready,
+                    runtime.admission_open,
+                ),
+                (false, false, false),
+                "{trigger}",
+            );
+            runtime.current_generation
+        };
+
+        let response = state
+            .response(
+                /*request_id*/ 30,
+                /*spawn_generation*/ 1,
+                crate::AgentdMethod::Lifecycle,
+            )
+            .await?;
+        let AgentdPayload::Lifecycle(lifecycle) = response.payload else {
+            anyhow::bail!("lifecycle response expected");
+        };
+        assert!(!lifecycle.app_server_ready, "{trigger}");
+        assert!(
+            state
+                .response(
+                    /*request_id*/ 31,
+                    /*spawn_generation*/ 1,
+                    crate::AgentdMethod::RunStart {
+                        snapshot: crate::AgentRunSnapshot {
+                            run_id: format!("run.late-ready.{trigger}"),
+                            request_digest: digest('1'),
+                            objective_digest: digest('2'),
+                            body_digest: digest('3'),
+                            artifact_set_digest: digest('4'),
+                            authority_epoch: 7,
+                            generation,
+                            fence_digest: run_fence(&state, generation),
+                            deadline_ms: u64::MAX - 1,
+                        },
+                    },
+                )
+                .await
+                .is_err(),
+            "{trigger}",
+        );
+    }
+    Ok(())
+}
