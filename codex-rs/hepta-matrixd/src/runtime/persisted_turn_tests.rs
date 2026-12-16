@@ -233,9 +233,12 @@ impl Fixture {
         // The existing store refuses redaction of an admitted input. Keep
         // that refusal and use a real room leave to retire its visibility.
         assert!(matches!(
-            self.runtime.store().apply_sync_decision_v2(
-                &MatrixSyncDecisionV2::Commit { batch: batch.clone() }
-            ).await,
+            self.runtime
+                .store()
+                .apply_sync_decision_v2(&MatrixSyncDecisionV2::Commit {
+                    batch: batch.clone()
+                })
+                .await,
             Err(MatrixDurableError::Conflict)
         ));
         assert!(self.runtime.store().inbox(&self.id).await?.is_some());
@@ -245,9 +248,11 @@ impl Fixture {
         batch.mutations[0].body = MatrixSyncMutationBodyV2::RoomLeave {
             departed_user_id: MatrixUserId::parse("@agent:example.test")?,
         };
-        let result = self.runtime.store().apply_sync_decision_v2(
-            &MatrixSyncDecisionV2::Commit { batch }
-        ).await?;
+        let result = self
+            .runtime
+            .store()
+            .apply_sync_decision_v2(&MatrixSyncDecisionV2::Commit { batch })
+            .await?;
         assert!(matches!(
             result,
             codex_hepta_matrix_protocol::MatrixSyncResultV2::Committed { outcomes, .. }
@@ -744,9 +749,13 @@ async fn every_durable_prefix_rechecks_input_binding_and_running_attempt() -> an
             // The original stale-binding AccessDenied oracle remains on a
             // fresh terminal projection, where no historical duplicate exists.
             assert!(matches!(
-                fixture.runtime.enqueue_projection(&dispatch, &terminal, 5_002).await,
+                fixture
+                    .runtime
+                    .enqueue_projection(&dispatch, &terminal, 5_002)
+                    .await,
                 Err(MatrixRuntimeError::StoreOperation {
-                    source: MatrixDurableError::AccessDenied, ..
+                    source: MatrixDurableError::AccessDenied,
+                    ..
                 })
             ));
         }
