@@ -7,9 +7,11 @@ use super::sync_directory;
 #[test]
 fn sync_directory_accepts_only_directories() -> Result<(), Box<dyn Error>> {
     let directory = tempfile::tempdir()?;
-    sync_directory(directory.path())?;
+    let store = directory.path().join("store");
+    super::private_dir(&store)?;
+    sync_directory(&store)?;
 
-    let file = directory.path().join("regular-file");
+    let file = store.join("regular-file");
     std::fs::write(&file, b"preserved")?;
     assert!(sync_directory(&file).is_err());
     assert_eq!(std::fs::read(&file)?, b"preserved");
