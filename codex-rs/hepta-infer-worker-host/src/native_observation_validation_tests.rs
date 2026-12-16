@@ -19,8 +19,8 @@ use codex_hepta_types::StableId;
 use pretty_assertions::assert_eq;
 use serde_json::json;
 
-use super::*;
 use super::super::retain_reconciled_native_facts;
+use super::*;
 
 const REQUEST: &str = "request:observation";
 const THREAD: &str = "thread:observation";
@@ -111,7 +111,9 @@ fn fixture() -> Result<(NativeRunRecord, CodexOperationIntent)> {
             codex_authority_epoch: Some(1),
             codex_revocation_revision: Some(1),
             codex_revocation_head_sha256: Some(Digest32::of_bytes(b"revocation-head").to_string()),
-            codex_authority_witness_sha256: Some(Digest32::of_bytes(b"authority-witness").to_string()),
+            codex_authority_witness_sha256: Some(
+                Digest32::of_bytes(b"authority-witness").to_string(),
+            ),
         }),
         turn_id: Some(TURN.to_string()),
         cancel_requested: false,
@@ -182,13 +184,19 @@ fn intelligence_terminal_publication_requires_authority_and_exact_terminal_corre
     cases.push(output);
     for authority in [
         NativeOwnerAuthority::Unverified,
-        NativeOwnerAuthority::Lost { reason: "owner fenced".to_string() },
+        NativeOwnerAuthority::Lost {
+            reason: "owner fenced".to_string(),
+        },
     ] {
         let mut output = terminal();
         output.owner_authority = authority;
         cases.push(output);
     }
-    for correlation in [None, Some("0000000000000000000000000000000000000000000000000000000000000000".to_string()), Some("malformed".to_string())] {
+    for correlation in [
+        None,
+        Some("0000000000000000000000000000000000000000000000000000000000000000".to_string()),
+        Some("malformed".to_string()),
+    ] {
         let mut output = terminal();
         output.codex_terminal_correlation_digest = correlation;
         cases.push(output);
@@ -214,26 +222,39 @@ fn intelligence_terminal_publication_requires_authority_and_exact_terminal_corre
 fn reconciliation_rejects_ambiguous_turn_identity_after_opaque_adapter() -> Result<()> {
     let (record, intent) = fixture()?;
     let mut matched = turn(TURN);
-    matched.items.push(serde_json::from_value::<ThreadItem>(json!({
-        "type": "userMessage", "id": "input:observation",
-        "clientId": REQUEST, "content": input()
-    }))?);
-    matched.items.push(serde_json::from_value::<ThreadItem>(json!({
-        "type": "agentMessage", "id": "answer:observation", "text": "observed terminal"
-    }))?);
+    matched
+        .items
+        .push(serde_json::from_value::<ThreadItem>(json!({
+            "type": "userMessage", "id": "input:observation",
+            "clientId": REQUEST, "content": input()
+        }))?);
+    matched
+        .items
+        .push(serde_json::from_value::<ThreadItem>(json!({
+            "type": "agentMessage", "id": "answer:observation", "text": "observed terminal"
+        }))?);
     let mut shadow = turn(TURN);
-    shadow.items.push(serde_json::from_value::<ThreadItem>(json!({
-        "type": "agentMessage", "id": "answer:other", "text": "unassigned output"
-    }))?);
+    shadow
+        .items
+        .push(serde_json::from_value::<ThreadItem>(json!({
+            "type": "agentMessage", "id": "answer:other", "text": "unassigned output"
+        }))?);
     let observed = observed(vec![shadow, matched.clone()])?;
     let receipt = adapt_observed_thread_read_reconciliation(&intent, REQUEST, &input(), &observed)?
         .ok_or("fixture did not produce an opaque terminal receipt")?;
-    let turn_id = receipt.turn_id.as_ref().ok_or("fixture receipt has no turn")?.as_str();
+    let turn_id = receipt
+        .turn_id
+        .as_ref()
+        .ok_or("fixture receipt has no turn")?
+        .as_str();
     assert_eq!(turn_id, TURN);
     let Err(error) = reconciled_turn(&record, &observed.response().thread.turns, turn_id) else {
         return Err("ambiguous turn identity was accepted".into());
     };
-    assert_eq!(error.to_string(), "reconciled terminal receipt has an ambiguous turn identity");
+    assert_eq!(
+        error.to_string(),
+        "reconciled terminal receipt has an ambiguous turn identity"
+    );
     let unique = vec![turn("unrelated:turn"), matched.clone()];
     assert_eq!(reconciled_turn(&record, &unique, TURN)?, &matched);
     assert!(reconciled_turn(&record, &unique, "missing:turn").is_err());
@@ -244,7 +265,10 @@ fn reconciliation_rejects_ambiguous_turn_identity_after_opaque_adapter() -> Resu
 fn reconciliation_rejects_mixed_prior_assignments_before_reusing_usage() -> Result<()> {
     let (record, _) = fixture()?;
     let turns = vec![turn(TURN)];
-    let previous = record.observation.clone().ok_or("fixture observation is missing")?;
+    let previous = record
+        .observation
+        .clone()
+        .ok_or("fixture observation is missing")?;
     let mut mismatches = Vec::new();
     let mut mismatch = previous.clone();
     mismatch.thread_id = "other:thread".to_string();
