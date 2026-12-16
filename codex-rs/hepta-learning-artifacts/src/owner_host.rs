@@ -15,6 +15,8 @@ use std::fs::TryLockError;
 use std::io::Read;
 use std::io::Write;
 #[cfg(unix)]
+use std::os::unix::fs::MetadataExt;
+#[cfg(unix)]
 use std::os::unix::fs::OpenOptionsExt;
 use std::path::Path;
 use std::path::PathBuf;
@@ -55,6 +57,9 @@ use crate::write_registry_snapshot_beneath;
 
 #[path = "owner_current_reader.rs"]
 mod current_reader;
+
+#[path = "owner_drain_control.rs"]
+mod drain_control;
 
 #[path = "owner_pft_sidecars.rs"]
 mod pft_sidecars;
@@ -1434,6 +1439,43 @@ fn write_create_only_or_exact(path: &Path, bytes: &[u8]) -> Result<(), ArtifactO
 
 fn read_small_record(path: &Path, limit: usize) -> Result<Vec<u8>, ArtifactOwnerHostError> {
     open_small_record(path, limit).map(|(_, bytes)| bytes)
+}
+
+fn owner_file_metadata(path: &Path) -> Result<fs::Metadata, ArtifactOwnerHostError> {
+    let located = fs::symlink_metadata(path)?;
+    if !located.is_file() {
+        return Err(ArtifactOwnerHostError::PathBoundary);
+    }
+    #[cfg(unix)]
+    if located.nlink() != 1 || located.mode() & 0o077 != 0 {
+        return Err(ArtifactOwnerHostError::PathBoundary);
+    }
+    Ok(located)
+}
+
+fn verify_owner_file(file: &File, path: &Path) -> Result<(), ArtifactOwnerHostError> {
+    let located = owner_file_metadata(path)?;
+    let opened = file.metadata()?;
+    if !opened.is_file() {
+        return Err(ArtifactOwnerHostError::PathBoundary);
+    }
+    #[cfg(unix)]
+    if (opened.dev(), opened.ino()) != (located.dev(), located.ino())
+        || opened.nlink() != 1
+        || opened.mode() & 0o077 != 0
+    {
+        return Err(ArtifactOwnerHostError::PathBoundary);
+    }
+    #[cfg(not(unix))]
+    let _ = located;
+    Ok(())
+}
+
+fn open_owner_file(path: &Path) -> Result<File, ArtifactOwnerHostError> {
+    owner_file_metadata(path)?;
+    let file = File::open(path)?;
+    verify_owner_file(&file, path)?;
+    Ok(file)
 }
 
 fn open_small_record(path: &Path, limit: usize) -> Result<(File, Vec<u8>), ArtifactOwnerHostError> {

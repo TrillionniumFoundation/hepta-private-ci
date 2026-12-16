@@ -5,7 +5,6 @@
 
 use std::collections::BTreeMap;
 use std::fs;
-use std::fs::File;
 use std::path::Path;
 use std::path::PathBuf;
 
@@ -28,6 +27,7 @@ use super::VerifiedCurrentArtifactHeadV1;
 use super::decode_checkpoint;
 use super::decode_signed_head;
 use super::encode_signed_head;
+use super::open_owner_file;
 use super::phase_code;
 use super::read_small_record;
 use super::verify_signer_context;
@@ -172,8 +172,10 @@ impl ArtifactOwnerStoreReader<'_> {
             .discover_current_head(now)?
             .ok_or(ArtifactOwnerHostError::CurrentHeadContext)?;
         let receipt = self.current_registry_receipt(&current)?;
-        let registry =
-            read_registry_snapshot(File::open(self.registry_snapshot_path(receipt))?, receipt)?;
+        let registry = read_registry_snapshot(
+            open_owner_file(&self.registry_snapshot_path(receipt))?,
+            receipt,
+        )?;
         if registry.snapshot().head_digest != current.signed.witness.head_digest {
             return Err(ArtifactOwnerHostError::CurrentHeadConflict);
         }
@@ -197,8 +199,10 @@ impl ArtifactOwnerStoreReader<'_> {
             return Ok(ArtifactRegistry::new());
         };
         let receipt = self.current_registry_receipt(&current)?;
-        let registry =
-            read_registry_snapshot(File::open(self.registry_snapshot_path(receipt))?, receipt)?;
+        let registry = read_registry_snapshot(
+            open_owner_file(&self.registry_snapshot_path(receipt))?,
+            receipt,
+        )?;
         if registry.snapshot().head_digest != current.signed.witness.head_digest {
             return Err(ArtifactOwnerHostError::CurrentHeadConflict);
         }
