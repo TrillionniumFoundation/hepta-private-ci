@@ -176,10 +176,7 @@ impl DurableInferenceControl {
                 verified.operator_ids()[0].clone(),
                 verified.operator_ids()[1].clone(),
             ],
-            key_ids: [
-                verified.key_ids()[0].clone(),
-                verified.key_ids()[1].clone(),
-            ],
+            key_ids: [verified.key_ids()[0].clone(), verified.key_ids()[1].clone()],
             reason_code: retirement.reason_code.clone(),
             reason: retirement.reason.clone(),
         };

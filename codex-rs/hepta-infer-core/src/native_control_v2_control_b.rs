@@ -53,7 +53,11 @@ impl DurableInferenceControl {
         }
         let protected = if no_data_object {
             if policy_expired {
-                if output.stop_reason.as_ref().is_some_and(|reason| reason.len() > 4096) {
+                if output
+                    .stop_reason
+                    .as_ref()
+                    .is_some_and(|reason| reason.len() > 4096)
+                {
                     return Err(Error::CapacityExceeded);
                 }
                 // Preserve correlation, owner loss, cancellation and terminal
@@ -229,10 +233,7 @@ impl DurableInferenceControl {
                 verified.operator_ids()[0].clone(),
                 verified.operator_ids()[1].clone(),
             ],
-            key_ids: [
-                verified.key_ids()[0].clone(),
-                verified.key_ids()[1].clone(),
-            ],
+            key_ids: [verified.key_ids()[0].clone(), verified.key_ids()[1].clone()],
             reason_code: retirement.reason_code.clone(),
             reason: retirement.reason.clone(),
         };

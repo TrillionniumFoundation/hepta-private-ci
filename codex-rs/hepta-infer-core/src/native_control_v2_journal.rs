@@ -213,10 +213,7 @@ impl NativeJournal {
                     return Err(Error::InvalidTransition);
                 }
                 validate_digest(&audit.receipt_digest, "native reconciliation receipt")?;
-                validate_identity(
-                    &audit.authenticated_key_id,
-                    "native reconciliation key",
-                )?;
+                validate_identity(&audit.authenticated_key_id, "native reconciliation key")?;
                 if audit.terminal_sequence == 0 {
                     return Err(Error::InvalidIdentity(
                         "native reconciliation terminal sequence",
@@ -296,9 +293,7 @@ impl NativeJournal {
             }
         }
         let bytes = fs::read(path)?;
-        if sha256_hex(b"hepta.inference-control.checkpoint.v1\0", &bytes)
-            != checkpoint_digest
-        {
+        if sha256_hex(b"hepta.inference-control.checkpoint.v1\0", &bytes) != checkpoint_digest {
             return Err(Error::CorruptJournal("native checkpoint digest"));
         }
         let checkpoint: NativeCheckpoint = serde_json::from_slice(&bytes)

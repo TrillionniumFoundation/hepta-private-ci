@@ -64,11 +64,11 @@ fn sigkill_at_every_maintenance_boundary_recovers_one_complete_generation() {
         let mut child = Command::new(
             codex_utils_cargo_bin::cargo_bin("hepta-infer-maintenance-fault-child").unwrap(),
         )
-            .arg(&paths.journal)
-            .arg(&marker)
-            .arg(stage)
-            .spawn()
-            .unwrap();
+        .arg(&paths.journal)
+        .arg(&marker)
+        .arg(stage)
+        .spawn()
+        .unwrap();
         wait_for_marker(&marker, &mut child);
         let status = Command::new("kill")
             .arg("-KILL")

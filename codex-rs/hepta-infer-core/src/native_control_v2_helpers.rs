@@ -28,7 +28,10 @@ fn validate_execution_binding(
         (&binding.quota_lease_digest, "native quota lease"),
         (&binding.resource_lease_digest, "native resource lease"),
         (&binding.output_policy_digest, "native output policy"),
-        (&binding.execution_binding_digest, "native execution binding"),
+        (
+            &binding.execution_binding_digest,
+            "native execution binding",
+        ),
         (&binding.model_digest, "native model"),
         (&binding.tokenizer_digest, "native tokenizer"),
         (&binding.template_digest, "native template"),
@@ -61,9 +64,7 @@ fn validate_dispatch(dispatch: &NativeDispatch) -> Result<(), Error> {
         dispatch.app_server_version.is_some(),
         dispatch.protocol_id.is_some(),
     ];
-    if codex_fields.iter().any(|present| *present)
-        && !codex_fields.iter().all(|present| *present)
-    {
+    if codex_fields.iter().any(|present| *present) && !codex_fields.iter().all(|present| *present) {
         return Err(Error::InvalidIdentity("native codex dispatch binding"));
     }
     let extended_codex_fields = [
@@ -296,7 +297,9 @@ fn validate_checkpoint_record(record: &NativeRunRecord) -> Result<(), Error> {
         }
         NativeReservationState::Indeterminate => {
             if record.dispatch.is_none() {
-                return Err(Error::CorruptJournal("native checkpoint indeterminate state"));
+                return Err(Error::CorruptJournal(
+                    "native checkpoint indeterminate state",
+                ));
             }
         }
         NativeReservationState::Released => {}

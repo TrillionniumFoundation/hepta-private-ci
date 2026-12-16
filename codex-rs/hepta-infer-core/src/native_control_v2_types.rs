@@ -432,4 +432,3 @@ pub struct NativeControlMetrics {
     pub protected_outputs: usize,
     pub expired_output_references: usize,
 }
-

@@ -98,21 +98,32 @@ fn legacy_record_digest_and_mixed_historical_cuts_survive_cold_reopen() {
     control
         .begin_native_turn_material("request-1", input, /*teacher_profile_digest*/ None)
         .unwrap();
-    control.native_started("request-1", "turn-1".to_string()).unwrap();
+    control
+        .native_started("request-1", "turn-1".to_string())
+        .unwrap();
     let observed = terminal_output("thread-1", "turn-1", "the actual terminal answer");
-    let physical = control.settle_native("request-1", observed.clone()).unwrap();
+    let physical = control
+        .settle_native("request-1", observed.clone())
+        .unwrap();
     let legacy = legacy_record_bytes(&physical);
     assert_eq!(serde_json::to_vec(&physical).unwrap(), legacy);
-    assert_eq!(serde_json::from_slice::<NativeRunRecord>(&legacy).unwrap(), physical);
-    let expected_digest = Digest32::of_parts(&[
-        b"hepta.native-capture.physical-record.v1\0",
-        &legacy,
-    ]);
-    assert_eq!(native_capture_record_digest_v1(&physical).unwrap(), expected_digest);
+    assert_eq!(
+        serde_json::from_slice::<NativeRunRecord>(&legacy).unwrap(),
+        physical
+    );
+    let expected_digest =
+        Digest32::of_parts(&[b"hepta.native-capture.physical-record.v1\0", &legacy]);
+    assert_eq!(
+        native_capture_record_digest_v1(&physical).unwrap(),
+        expected_digest
+    );
     let material = control
         .complete_native_turn_material("request-1", /*observed*/ None)
         .unwrap();
-    assert_eq!(material.completion.as_ref().unwrap().native_record_digest, expected_digest);
+    assert_eq!(
+        material.completion.as_ref().unwrap().native_record_digest,
+        expected_digest
+    );
     let capture_request = native_capture_request_v1(
         &physical,
         Digest32::of_bytes(b"ledger"),
@@ -121,7 +132,9 @@ fn legacy_record_digest_and_mixed_historical_cuts_survive_cold_reopen() {
         r#"{"observation":"fixture"}"#.to_string(),
     )
     .unwrap();
-    control.begin_native_capture(capture_request.clone()).unwrap();
+    control
+        .begin_native_capture(capture_request.clone())
+        .unwrap();
     let capture = control
         .record_native_capture_response(
             "request-1",
@@ -131,28 +144,48 @@ fn legacy_record_digest_and_mixed_historical_cuts_survive_cold_reopen() {
         )
         .unwrap();
     let journal = owned_bytes(&mut control.file).unwrap();
-    for absent in ["execution_binding", "protected_output", "reconciliation", "retirement"] {
+    for absent in [
+        "execution_binding",
+        "protected_output",
+        "reconciliation",
+        "retirement",
+    ] {
         assert!(!String::from_utf8_lossy(&journal).contains(absent));
     }
     drop(control);
 
     let mut reopened = DurableInferenceControl::open(&paths.journal, /*capacity*/ 8).unwrap();
     assert_eq!(reopened.native_record("request-1"), Some(&physical));
-    assert_eq!(reopened.native_capture_record("request-1").unwrap(), Some(&capture));
-    assert_eq!(reopened.native_turn_material("request-1").unwrap(), Some(&material));
+    assert_eq!(
+        reopened.native_capture_record("request-1").unwrap(),
+        Some(&capture)
+    );
+    assert_eq!(
+        reopened.native_turn_material("request-1").unwrap(),
+        Some(&material)
+    );
     assert_eq!(owned_bytes(&mut reopened.file).unwrap(), journal);
     let mut refined = observed;
     refined.observed_output_tokens = Some(8);
     let latest = reopened.settle_native("request-1", refined).unwrap();
-    assert_ne!(native_capture_record_digest_v1(&latest).unwrap(), expected_digest);
+    assert_ne!(
+        native_capture_record_digest_v1(&latest).unwrap(),
+        expected_digest
+    );
     drop(reopened);
 
     let reopened = DurableInferenceControl::open(&paths.journal, /*capacity*/ 8).unwrap();
     assert_eq!(reopened.native_record("request-1"), Some(&latest));
-    assert_eq!(reopened.native_turn_material("request-1").unwrap(), Some(&material));
+    assert_eq!(
+        reopened.native_turn_material("request-1").unwrap(),
+        Some(&material)
+    );
     // The capture API still refuses to reinterpret its older snapshot as the
     // later physical revision, while replay preserves the original event cut.
-    assert_eq!(reopened.native_capture_record("request-1"), Err(Error::Conflict));
+    assert_eq!(
+        reopened.native_capture_record("request-1"),
+        Err(Error::Conflict)
+    );
 }
 
 #[test]
@@ -172,11 +205,17 @@ fn each_mixed_record_family_refuses_native_only_maintenance_before_io() {
         match kind {
             MixedRecord::Material => {
                 control
-                    .begin_native_turn_material("request-1", input, /*teacher_profile_digest*/ None)
+                    .begin_native_turn_material(
+                        "request-1",
+                        input,
+                        /*teacher_profile_digest*/ None,
+                    )
                     .unwrap();
             }
             MixedRecord::Capture => {
-                control.native_started("request-1", "turn-1".to_string()).unwrap();
+                control
+                    .native_started("request-1", "turn-1".to_string())
+                    .unwrap();
                 let native = control
                     .settle_native("request-1", terminal_output("thread-1", "turn-1", "answer"))
                     .unwrap();
@@ -212,12 +251,12 @@ fn each_mixed_record_family_refuses_native_only_maintenance_before_io() {
 
         // Admission must retain the old capacity error even when maintenance
         // could otherwise be attempted. The real pending reservation counts.
-        let pending = control.capture.pending_response_bytes()
-            + control.material.pending_completion_bytes();
+        let pending =
+            control.capture.pending_response_bytes() + control.material.pending_completion_bytes();
         assert!(pending > 0);
         let actual_bytes = control.journal_bytes;
-        control.journal_bytes = crate::durable_control::MAX_JOURNAL_BYTES
-            - COMPACTION_HEADROOM_BYTES - pending + 1;
+        control.journal_bytes =
+            crate::durable_control::MAX_JOURNAL_BYTES - COMPACTION_HEADROOM_BYTES - pending + 1;
         assert_eq!(
             control.reserve_native(request("request-2"), /*maximum_in_flight*/ 1),
             Err(Error::CapacityExceeded)
@@ -227,12 +266,23 @@ fn each_mixed_record_family_refuses_native_only_maintenance_before_io() {
         assert!(!sibling_directory(&paths.journal, "archive").exists());
         assert!(!sibling_directory(&paths.journal, "checkpoints").exists());
         // A logical refusal must not poison the same owner.
-        assert_eq!(control.reserve_native(request("request-1"), /*maximum_in_flight*/ 1).unwrap(), native);
+        assert_eq!(
+            control
+                .reserve_native(request("request-1"), /*maximum_in_flight*/ 1)
+                .unwrap(),
+            native
+        );
         drop(control);
         let reopened = DurableInferenceControl::open(&paths.journal, /*capacity*/ 8).unwrap();
         assert_eq!(reopened.native_record("request-1"), Some(&native));
-        assert_eq!(reopened.native_capture_record("request-1").unwrap(), capture.as_ref());
-        assert_eq!(reopened.native_turn_material("request-1").unwrap(), material.as_ref());
+        assert_eq!(
+            reopened.native_capture_record("request-1").unwrap(),
+            capture.as_ref()
+        );
+        assert_eq!(
+            reopened.native_turn_material("request-1").unwrap(),
+            material.as_ref()
+        );
     }
 }
 
@@ -240,20 +290,35 @@ fn each_mixed_record_family_refuses_native_only_maintenance_before_io() {
 fn pure_native_checkpoint_keeps_legacy_record_digest_and_exclusive_owner() {
     let paths = TestPaths::new("legacy-pure-checkpoint");
     let mut control = DurableInferenceControl::open(&paths.journal, /*capacity*/ 8).unwrap();
-    control.reserve_native(request("request-1"), /*maximum_in_flight*/ 1).unwrap();
-    let stopped = control.stop_native_before_dispatch("request-1", "proven-unsent".to_string()).unwrap();
+    control
+        .reserve_native(request("request-1"), /*maximum_in_flight*/ 1)
+        .unwrap();
+    let stopped = control
+        .stop_native_before_dispatch("request-1", "proven-unsent".to_string())
+        .unwrap();
     let legacy = legacy_record_bytes(&stopped);
     let digest = native_capture_record_digest_v1(&stopped).unwrap();
     let receipt = control.compact_native_journal().unwrap();
     assert_eq!(receipt.generation, 1);
     assert_eq!(control.native_record("request-1"), Some(&stopped));
-    assert_eq!(serde_json::to_vec(control.native_record("request-1").unwrap()).unwrap(), legacy);
-    assert!(matches!(DurableInferenceControl::open(&paths.journal, /*capacity*/ 8), Err(Error::WriterUnavailable)));
+    assert_eq!(
+        serde_json::to_vec(control.native_record("request-1").unwrap()).unwrap(),
+        legacy
+    );
+    assert!(matches!(
+        DurableInferenceControl::open(&paths.journal, /*capacity*/ 8),
+        Err(Error::WriterUnavailable)
+    ));
     drop(control);
     let mut reopened = DurableInferenceControl::open(&paths.journal, /*capacity*/ 8).unwrap();
     assert_eq!(reopened.native_record("request-1"), Some(&stopped));
-    assert_eq!(native_capture_record_digest_v1(reopened.native_record("request-1").unwrap()).unwrap(), digest);
-    reopened.reserve_native(request("request-2"), /*maximum_in_flight*/ 1).unwrap();
+    assert_eq!(
+        native_capture_record_digest_v1(reopened.native_record("request-1").unwrap()).unwrap(),
+        digest
+    );
+    reopened
+        .reserve_native(request("request-2"), /*maximum_in_flight*/ 1)
+        .unwrap();
 }
 
 #[test]
@@ -265,19 +330,37 @@ fn authorized_cancelled_terminal_retry_preserves_protected_metadata_without_appe
     control.cancel_native("request-1").unwrap();
     let observed = terminal_output("thread-1", "turn-1", "private terminal answer");
     let settled = control
-        .settle_native_authorized("request-1", &fixture.plan, NOW, observed.clone(), /*protected_output*/ None)
+        .settle_native_authorized(
+            "request-1",
+            &fixture.plan,
+            NOW,
+            observed.clone(),
+            /*protected_output*/ None,
+        )
         .unwrap();
-    assert_eq!(settled.observation.as_ref().unwrap().boundary_status, NativeBoundaryStatus::Cancelled);
+    assert_eq!(
+        settled.observation.as_ref().unwrap().boundary_status,
+        NativeBoundaryStatus::Cancelled
+    );
     assert!(!settled.observation.as_ref().unwrap().succeeded());
     assert!(settled.protected_output.is_some());
     let before = owned_bytes(&mut control.file).unwrap();
     let retry = control
-        .settle_native_authorized("request-1", &fixture.plan, NOW, observed, /*protected_output*/ None)
+        .settle_native_authorized(
+            "request-1",
+            &fixture.plan,
+            NOW,
+            observed,
+            /*protected_output*/ None,
+        )
         .unwrap();
     assert_eq!(retry, settled);
     assert_eq!(owned_bytes(&mut control.file).unwrap(), before);
     let encoded = serde_json::to_vec(&settled).unwrap();
-    assert_eq!(serde_json::from_slice::<NativeRunRecord>(&encoded).unwrap(), settled);
+    assert_eq!(
+        serde_json::from_slice::<NativeRunRecord>(&encoded).unwrap(),
+        settled
+    );
     drop(control);
     let reopened = DurableInferenceControl::open(&paths.journal, /*capacity*/ 8).unwrap();
     assert_eq!(reopened.native_record("request-1"), Some(&settled));
@@ -317,7 +400,12 @@ fn authority_with_output_policy(
         ]
         .into_iter()
         .map(|(key_id, signer_id, secret)| {
-            signature(key_id, signer_id, &SigningKey::from_bytes(&secret), &message)
+            signature(
+                key_id,
+                signer_id,
+                &SigningKey::from_bytes(&secret),
+                &message,
+            )
         })
         .collect(),
     };
@@ -328,42 +416,81 @@ fn authority_with_output_policy(
 #[test]
 fn expired_dispatch_lease_preserves_cancelled_and_owner_lost_terminal_facts() {
     for owner_lost in [false, true] {
-        let paths = TestPaths::new(if owner_lost { "expired-owner-loss" } else { "expired-cancel" });
-        let fixture = authority_with_output_policy("request-1", OutputStorageMode::DigestOnly, NOW + 2_000);
+        let paths = TestPaths::new(if owner_lost {
+            "expired-owner-loss"
+        } else {
+            "expired-cancel"
+        });
+        let fixture =
+            authority_with_output_policy("request-1", OutputStorageMode::DigestOnly, NOW + 2_000);
         let mut control = DurableInferenceControl::open(&paths.journal, /*capacity*/ 8).unwrap();
         start_bound(&mut control, &fixture, "request-1", "thread-1", "turn-1");
-        let mut observed = terminal_output("thread-1", "turn-1", "terminal output already observed");
+        let mut observed =
+            terminal_output("thread-1", "turn-1", "terminal output already observed");
         if owner_lost {
-            observed.owner_authority = NativeOwnerAuthority::Lost { reason: "owner lease lost after dispatch".to_string() };
+            observed.owner_authority = NativeOwnerAuthority::Lost {
+                reason: "owner lease lost after dispatch".to_string(),
+            };
         } else {
             control.cancel_native("request-1").unwrap();
         }
         let after_lease = NOW + 1_001;
         assert!(fixture.plan.assert_valid_at(after_lease).is_err());
         assert_eq!(
-            control.dispatch_native_authorized("request-1", dispatch("thread-1"), &fixture.plan, after_lease),
+            control.dispatch_native_authorized(
+                "request-1",
+                dispatch("thread-1"),
+                &fixture.plan,
+                after_lease
+            ),
             Err(Error::InvalidTime)
         );
         let settled = control
-            .settle_native_authorized("request-1", &fixture.plan, after_lease, observed.clone(), /*protected_output*/ None)
+            .settle_native_authorized(
+                "request-1",
+                &fixture.plan,
+                after_lease,
+                observed.clone(),
+                /*protected_output*/ None,
+            )
             .unwrap();
         assert_eq!(settled.state, NativeReservationState::Released);
         assert!(!settled.observation.as_ref().unwrap().succeeded());
-        assert_eq!(settled.observation.as_ref().unwrap().owner_authority, observed.owner_authority);
+        assert_eq!(
+            settled.observation.as_ref().unwrap().owner_authority,
+            observed.owner_authority
+        );
         if !owner_lost {
-            assert_eq!(settled.observation.as_ref().unwrap().boundary_status, NativeBoundaryStatus::Cancelled);
+            assert_eq!(
+                settled.observation.as_ref().unwrap().boundary_status,
+                NativeBoundaryStatus::Cancelled
+            );
         }
         assert!(settled.protected_output.is_some());
         let before = owned_bytes(&mut control.file).unwrap();
         assert_eq!(
-            control.settle_native_authorized("request-1", &fixture.plan, after_lease, observed.clone(), /*protected_output*/ None).unwrap(),
+            control
+                .settle_native_authorized(
+                    "request-1",
+                    &fixture.plan,
+                    after_lease,
+                    observed.clone(),
+                    /*protected_output*/ None
+                )
+                .unwrap(),
             settled
         );
         assert_eq!(owned_bytes(&mut control.file).unwrap(), before);
         if owner_lost {
             observed.owner_authority = NativeOwnerAuthority::ObservedReady;
             assert_eq!(
-                control.settle_native_authorized("request-1", &fixture.plan, after_lease, observed, /*protected_output*/ None),
+                control.settle_native_authorized(
+                    "request-1",
+                    &fixture.plan,
+                    after_lease,
+                    observed,
+                    /*protected_output*/ None
+                ),
                 Err(Error::Conflict)
             );
             assert_eq!(owned_bytes(&mut control.file).unwrap(), before);
@@ -381,30 +508,58 @@ fn expired_data_policy_retains_empty_owner_loss_without_renewing_output_authorit
     let mut control = DurableInferenceControl::open(&paths.journal, /*capacity*/ 8).unwrap();
     start_bound(&mut control, &fixture, "request-1", "thread-1", "turn-1");
     let mut observed = indeterminate_output("thread-1", "turn-1");
-    observed.owner_authority = NativeOwnerAuthority::Lost { reason: "owner loss already observed".to_string() };
+    observed.owner_authority = NativeOwnerAuthority::Lost {
+        reason: "owner loss already observed".to_string(),
+    };
     let after_policy = NOW + 1_001;
     assert!(fixture.plan.assert_valid_at(after_policy).is_err());
     let held = control
-        .settle_native_authorized("request-1", &fixture.plan, after_policy, observed.clone(), /*protected_output*/ None)
+        .settle_native_authorized(
+            "request-1",
+            &fixture.plan,
+            after_policy,
+            observed.clone(),
+            /*protected_output*/ None,
+        )
         .unwrap();
     assert_eq!(held.state, NativeReservationState::Indeterminate);
     assert_eq!(held.protected_output, None);
-    assert_eq!(held.observation.as_ref().unwrap().owner_authority, observed.owner_authority);
+    assert_eq!(
+        held.observation.as_ref().unwrap().owner_authority,
+        observed.owner_authority
+    );
     assert!(!held.observation.as_ref().unwrap().succeeded());
     let before = owned_bytes(&mut control.file).unwrap();
     assert_eq!(
-        control.dispatch_native_authorized("request-1", dispatch("thread-1"), &fixture.plan, after_policy),
+        control.dispatch_native_authorized(
+            "request-1",
+            dispatch("thread-1"),
+            &fixture.plan,
+            after_policy
+        ),
         Err(Error::InvalidTime)
     );
     observed.owner_authority = NativeOwnerAuthority::ObservedReady;
     assert_eq!(
-        control.settle_native_authorized("request-1", &fixture.plan, after_policy, observed, /*protected_output*/ None),
+        control.settle_native_authorized(
+            "request-1",
+            &fixture.plan,
+            after_policy,
+            observed,
+            /*protected_output*/ None
+        ),
         Err(Error::Conflict)
     );
     let mut terminal = terminal_output("thread-1", "turn-1", "data after retention expired");
     terminal.owner_authority = held.observation.as_ref().unwrap().owner_authority.clone();
     assert_eq!(
-        control.settle_native_authorized("request-1", &fixture.plan, after_policy, terminal, /*protected_output*/ None),
+        control.settle_native_authorized(
+            "request-1",
+            &fixture.plan,
+            after_policy,
+            terminal,
+            /*protected_output*/ None
+        ),
         Err(Error::InvalidIdentity("native output policy"))
     );
     assert_eq!(owned_bytes(&mut control.file).unwrap(), before);
@@ -416,14 +571,23 @@ fn expired_data_policy_retains_empty_owner_loss_without_renewing_output_authorit
 
 #[test]
 fn live_empty_terminal_needs_no_fabricated_output_object() {
-    for storage_mode in [OutputStorageMode::DigestOnly, OutputStorageMode::ExternalEncrypted] {
+    for storage_mode in [
+        OutputStorageMode::DigestOnly,
+        OutputStorageMode::ExternalEncrypted,
+    ] {
         let paths = TestPaths::new("empty-live-terminal");
         let fixture = authority_with_output_policy("request-1", storage_mode, NOW + 1_000);
         let mut control = DurableInferenceControl::open(&paths.journal, /*capacity*/ 8).unwrap();
         start_bound(&mut control, &fixture, "request-1", "thread-1", "turn-1");
         let observed = terminal_output("thread-1", "turn-1", "");
         let settled = control
-            .settle_native_authorized("request-1", &fixture.plan, NOW, observed.clone(), /*protected_output*/ None)
+            .settle_native_authorized(
+                "request-1",
+                &fixture.plan,
+                NOW,
+                observed.clone(),
+                /*protected_output*/ None,
+            )
             .unwrap();
         assert_eq!(settled.state, NativeReservationState::Released);
         assert_eq!(settled.observation, Some(observed));
@@ -437,7 +601,10 @@ fn live_empty_terminal_needs_no_fabricated_output_object() {
 
 #[test]
 fn expired_empty_terminal_is_quarantined_and_reopens_without_output_authority() {
-    for storage_mode in [OutputStorageMode::DigestOnly, OutputStorageMode::ExternalEncrypted] {
+    for storage_mode in [
+        OutputStorageMode::DigestOnly,
+        OutputStorageMode::ExternalEncrypted,
+    ] {
         let paths = TestPaths::new("empty-expired-terminal");
         let fixture = authority_with_output_policy("request-1", storage_mode, NOW + 1_000);
         let mut control = DurableInferenceControl::open(&paths.journal, /*capacity*/ 8).unwrap();
@@ -445,12 +612,28 @@ fn expired_empty_terminal_is_quarantined_and_reopens_without_output_authority() 
         control.cancel_native("request-1").unwrap();
         let after_policy = NOW + 1_001;
         let mut lost = indeterminate_output("thread-1", "turn-1");
-        lost.owner_authority = NativeOwnerAuthority::Lost { reason: "owner lost before terminal observation".to_string() };
-        control.settle_native_authorized("request-1", &fixture.plan, after_policy, lost.clone(), /*protected_output*/ None).unwrap();
+        lost.owner_authority = NativeOwnerAuthority::Lost {
+            reason: "owner lost before terminal observation".to_string(),
+        };
+        control
+            .settle_native_authorized(
+                "request-1",
+                &fixture.plan,
+                after_policy,
+                lost.clone(),
+                /*protected_output*/ None,
+            )
+            .unwrap();
         let mut observed = terminal_output("thread-1", "turn-1", "");
         observed.owner_authority = lost.owner_authority;
         let settled = control
-            .settle_native_authorized("request-1", &fixture.plan, after_policy, observed.clone(), /*protected_output*/ None)
+            .settle_native_authorized(
+                "request-1",
+                &fixture.plan,
+                after_policy,
+                observed.clone(),
+                /*protected_output*/ None,
+            )
             .unwrap();
         assert_eq!(settled.state, NativeReservationState::Released);
         assert!(settled.cancel_requested);
@@ -461,16 +644,45 @@ fn expired_empty_terminal_is_quarantined_and_reopens_without_output_authority() 
         assert_eq!(actual.status, observed.status);
         assert_eq!(actual.turn_id, observed.turn_id);
         assert_eq!(actual.owner_authority, observed.owner_authority);
-        assert_eq!(actual.codex_terminal_correlation_digest, observed.codex_terminal_correlation_digest);
+        assert_eq!(
+            actual.codex_terminal_correlation_digest,
+            observed.codex_terminal_correlation_digest
+        );
         assert_eq!(actual.boundary_status, NativeBoundaryStatus::Quarantined);
-        assert!(actual.stop_reason.as_ref().unwrap().contains("output data policy expired"));
+        assert!(
+            actual
+                .stop_reason
+                .as_ref()
+                .unwrap()
+                .contains("output data policy expired")
+        );
         assert!(actual.stop_reason.as_ref().unwrap().len() <= 4096);
         assert!(!actual.succeeded());
         let before = owned_bytes(&mut control.file).unwrap();
-        assert_eq!(control.settle_native_authorized("request-1", &fixture.plan, after_policy, observed.clone(), /*protected_output*/ None).unwrap(), settled);
+        assert_eq!(
+            control
+                .settle_native_authorized(
+                    "request-1",
+                    &fixture.plan,
+                    after_policy,
+                    observed.clone(),
+                    /*protected_output*/ None
+                )
+                .unwrap(),
+            settled
+        );
         assert_eq!(owned_bytes(&mut control.file).unwrap(), before);
         observed.owner_authority = NativeOwnerAuthority::ObservedReady;
-        assert_eq!(control.settle_native_authorized("request-1", &fixture.plan, after_policy, observed, /*protected_output*/ None), Err(Error::Conflict));
+        assert_eq!(
+            control.settle_native_authorized(
+                "request-1",
+                &fixture.plan,
+                after_policy,
+                observed,
+                /*protected_output*/ None
+            ),
+            Err(Error::Conflict)
+        );
         assert_eq!(owned_bytes(&mut control.file).unwrap(), before);
         drop(control);
         let reopened = DurableInferenceControl::open(&paths.journal, /*capacity*/ 8).unwrap();
@@ -481,32 +693,59 @@ fn expired_empty_terminal_is_quarantined_and_reopens_without_output_authority() 
 #[test]
 fn expired_encrypted_reference_is_rejected_before_any_journal_append() {
     let paths = TestPaths::new("expired-encrypted-reference");
-    let fixture = authority_with_output_policy("request-1", OutputStorageMode::ExternalEncrypted, NOW + 1_000);
+    let fixture = authority_with_output_policy(
+        "request-1",
+        OutputStorageMode::ExternalEncrypted,
+        NOW + 1_000,
+    );
     let mut control = DurableInferenceControl::open(&paths.journal, /*capacity*/ 8).unwrap();
     start_bound(&mut control, &fixture, "request-1", "thread-1", "turn-1");
-    let observed = terminal_output("thread-1", "turn-1", "plaintext protected while policy was live");
+    let observed = terminal_output(
+        "thread-1",
+        "turn-1",
+        "plaintext protected while policy was live",
+    );
     let protected = ProtectedOutput::external_encrypted(
         NOW,
         fixture.plan.output_policy(),
         observed.output.as_bytes(),
         "vault-output/ciphertext-1".to_string(),
         "a".repeat(64),
-    ).unwrap();
+    )
+    .unwrap();
     let before = owned_bytes(&mut control.file).unwrap();
     let record = control.native_record("request-1").unwrap().clone();
     let after_policy = NOW + 1_001;
     assert_eq!(
-        control.settle_native_authorized("request-1", &fixture.plan, after_policy, observed.clone(), Some(protected.clone())),
+        control.settle_native_authorized(
+            "request-1",
+            &fixture.plan,
+            after_policy,
+            observed.clone(),
+            Some(protected.clone())
+        ),
         Err(Error::InvalidIdentity("native output policy"))
     );
     let mut empty = observed.clone();
     empty.output.clear();
     assert_eq!(
-        control.settle_native_authorized("request-1", &fixture.plan, after_policy, empty, Some(protected)),
+        control.settle_native_authorized(
+            "request-1",
+            &fixture.plan,
+            after_policy,
+            empty,
+            Some(protected)
+        ),
         Err(Error::InvalidIdentity("native output policy"))
     );
     assert_eq!(
-        control.settle_native_authorized("request-1", &fixture.plan, after_policy, observed, /*protected_output*/ None),
+        control.settle_native_authorized(
+            "request-1",
+            &fixture.plan,
+            after_policy,
+            observed,
+            /*protected_output*/ None
+        ),
         Err(Error::InvalidIdentity("native output policy"))
     );
     assert_eq!(owned_bytes(&mut control.file).unwrap(), before);

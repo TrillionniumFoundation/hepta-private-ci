@@ -125,7 +125,10 @@ impl DurableInferenceControl {
             b"hepta.inference-control.archive-chain.v1\0",
             format!(
                 "{}:{}",
-                self.native.archive_chain_digest.as_deref().unwrap_or("genesis"),
+                self.native
+                    .archive_chain_digest
+                    .as_deref()
+                    .unwrap_or("genesis"),
                 archive_segment_digest
             )
             .as_bytes(),
@@ -236,13 +239,15 @@ impl DurableInferenceControl {
         failpoint.hit(NativeMaintenanceStage::AfterGenerationSync)?;
 
         fs::rename(&temp_path, &self.path)?;
-        failpoint.hit(NativeMaintenanceStage::AfterGenerationRename)
+        failpoint
+            .hit(NativeMaintenanceStage::AfterGenerationRename)
             .map_err(|error| {
                 self.poisoned = true;
                 error
             })?;
         sync_directory(&parent)?;
-        failpoint.hit(NativeMaintenanceStage::AfterParentSync)
+        failpoint
+            .hit(NativeMaintenanceStage::AfterParentSync)
             .map_err(|error| {
                 self.poisoned = true;
                 error
