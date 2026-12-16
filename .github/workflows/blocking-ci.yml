@@ -207,6 +207,22 @@ jobs:
           --shard-count 4 --shard-index "$SHARD_INDEX"
           --output "$RUNNER_TEMP/cargo-impact.json" --run
 
+      - name: Install pinned Supervisor qualification tools
+        if: matrix.shard == 0
+        uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.43.0,nextest@0.9.111
+
+      - name: Verify Supervisor authority distribution and production caller
+        if: matrix.shard == 0
+        working-directory: codex-rs
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo build --locked -p codex-hepta-supervisor --features qualification,production-authority --bin hepta-supervisor-production-caller
+          just test --locked -p codex-hepta-supervisor --features qualification,production-authority --lib --test authority_distribution --test production_caller --test qualification_256 --retries 0
+          git diff --exit-code
+
       - name: Record disk and target usage after native checks
         if: always()
         run: >-

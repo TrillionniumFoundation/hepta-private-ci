@@ -27,8 +27,10 @@ jobs:
     # Intel can exceed 90 minutes while running the unchanged full suite.
     # Allow the job to finish and upload its Bazel diagnostics.
     # Linux and xcode exhausted the old job budget while building cold toolchains.
-    # Keep every test deadline and target; Intel retains its existing limit.
-    timeout-minutes: ${{ (matrix.os == 'ubuntu-24.04' || matrix.os == 'xcode-27') && 180 || matrix.os == 'macos-15-intel' && 150 || startsWith(matrix.os, 'macos-') && 90 || 60 }}
+    # Preserve every test deadline and target.
+    # The private repository compiles both host and target V8 graphs on cold
+    # macOS Intel runners. Keep every test's timeout and target selection intact.
+    timeout-minutes: ${{ github.repository == 'TrillionniumFoundation/hepta-private-ci' && matrix.os == 'macos-15-intel' && 360 || (matrix.os == 'ubuntu-24.04' || matrix.os == 'xcode-27') && 180 || matrix.os == 'macos-15-intel' && 150 || startsWith(matrix.os, 'macos-') && 90 || 60 }}
     strategy:
       fail-fast: false
       matrix:
