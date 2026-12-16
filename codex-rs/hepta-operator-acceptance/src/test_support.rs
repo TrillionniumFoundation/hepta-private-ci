@@ -33,9 +33,14 @@ pub(crate) fn test_ssh_identity(root: &std::path::Path) -> TestSshIdentity {
     let generated = ssh_keygen()
         .args(["-q", "-t", "ed25519", "-N", "", "-f"])
         .arg(&private_key)
-        .status()
+        .output()
         .expect("start test-only ssh-keygen");
-    assert!(generated.success(), "generate test-only Ed25519 key");
+    assert!(
+        generated.status.success(),
+        "generate test-only Ed25519 key (path length {}): {}",
+        private_key.as_os_str().len(),
+        oracle_exit_diagnostic(&generated)
+    );
     let public_key = private_key.with_extension("pub");
     let public = std::fs::read_to_string(&public_key).expect("read generated public key");
     let mut fields = public.split_ascii_whitespace();
@@ -59,6 +64,21 @@ pub(crate) fn test_ssh_identity(root: &std::path::Path) -> TestSshIdentity {
         public_blob,
         fingerprint,
     }
+}
+
+pub(crate) fn oracle_exit_diagnostic(output: &std::process::Output) -> String {
+    let format_stream =
+        |bytes: &[u8]| String::from_utf8_lossy(&bytes[..bytes.len().min(512)]).into_owned();
+    let code = output.status.code().map_or_else(
+        || "no exit code".to_string(),
+        |code| format!("{:#010x}", code as u32),
+    );
+    format!(
+        "{} ({code}); stdout={:?}; stderr={:?}",
+        output.status,
+        format_stream(&output.stdout),
+        format_stream(&output.stderr)
+    )
 }
 
 pub(crate) const MALFORMED_SSHSIG_TEST_ENVELOPE: &[u8] =

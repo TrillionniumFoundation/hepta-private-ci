@@ -128,8 +128,9 @@ fn native_version_and_reserved_compatibility_matches_real_openssh() {
                     .expect("wait for independent oracle");
                 assert!(
                     output.status.success(),
-                    "OpenSSH version={version}, reserved={reserved:?}: {}",
-                    String::from_utf8_lossy(&output.stderr)
+                    "OpenSSH version={version}, reserved={reserved:?}, signature path length {}: {}",
+                    signature_path.as_os_str().len(),
+                    crate::test_support::oracle_exit_diagnostic(&output)
                 );
                 packet
                     .verify()
