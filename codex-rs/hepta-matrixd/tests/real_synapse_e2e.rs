@@ -1085,9 +1085,16 @@ async fn run_real_synapse_qualification_inner(
         &peer_b,
         &fleet.wait_ready(&agent_b, agent_b_generation).await?,
     )?;
-    encrypted_matrix_a
+    if let Err(error) = encrypted_matrix_a
         .wait_for_body(AGENT_A_MXID, "agent-a-network-recovered")
-        .await?;
+        .await
+    {
+        // Preserve the original deadline/error and only inspect snapshots
+        // from the last supervisor poll; this failure exit must not restart.
+        eprintln!("R4_DIAGNOSTIC stage=network_recovery_wait_for_body snapshot_cached=true");
+        fleet.dump_process_snapshot_diagnostics();
+        return Err(error);
+    }
     wait_matrix_store_drained(&agent_a.layout).await?;
     ensure!(
         model_a_mock.requests().len() == 3,
@@ -5614,6 +5621,10 @@ impl FleetHarness {
             "R4_DIAGNOSTIC stage={stage} supervisor_tick_faults={:?}",
             report.faults
         );
+        self.dump_process_snapshot_diagnostics();
+    }
+
+    fn dump_process_snapshot_diagnostics(&self) {
         for agent_id in self.agent_ids.clone() {
             let Some(snapshot) = self.supervisor.snapshot(&agent_id) else {
                 eprintln!("R4_DIAGNOSTIC agent={agent_id} snapshot=missing");

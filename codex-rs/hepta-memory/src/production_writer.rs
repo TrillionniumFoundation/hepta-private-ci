@@ -80,12 +80,15 @@ pub(crate) use objective_sender::verify_sender_store;
 
 #[path = "memory_cell_invocation.rs"]
 mod memory_cell_invocation;
+#[path = "memory_cell_retained.rs"]
+mod memory_cell_retained;
 #[path = "memory_cell_source.rs"]
 mod memory_cell_source;
 #[path = "memory_cell_types.rs"]
 mod memory_cell_types;
 pub use memory_cell_invocation::MemoryCellAdmissionV1;
 pub use memory_cell_invocation::MemoryCellUseReceiptV1;
+pub use memory_cell_retained::decode_retained_memory_cell_source_claim_v1;
 pub use memory_cell_types::MemoryCellDocumentV1;
 pub use memory_cell_types::MemoryCellKeyV1;
 pub use memory_cell_types::MemoryCellQueryV1;
@@ -93,6 +96,9 @@ pub use memory_cell_types::MemoryCellRoleV1;
 pub use memory_cell_types::MemoryCellSourceBindingV1;
 pub use memory_cell_types::MemoryCellSourceClaimV1;
 pub use memory_cell_types::MemoryCellSourceError;
+#[cfg(test)]
+#[path = "memory_cell_delivery_tests.rs"]
+mod memory_cell_delivery_tests;
 #[cfg(test)]
 #[path = "memory_cell_test_support.rs"]
 mod memory_cell_test_support;
@@ -352,6 +358,26 @@ pub trait ProductionAuthorityVerifier: Send + Sync {
         authority: &ProductionAuthorityLease,
         expected_agent: &AgentId,
     ) -> Result<(), String>;
+
+    /// Authenticate a sender's process generation separately from the local
+    /// lease CAS generation. Existing verifiers retain the original equal-
+    /// generation profile. A verifier admitting different values must bind
+    /// both and the lease id to its independently verified live registration;
+    /// possession of a writer handle alone does not authorize a new process.
+    fn verify_sender_process_binding(
+        &self,
+        authority: &ProductionAuthorityLease,
+        expected_agent: &AgentId,
+        _local_lease_id: &str,
+        local_generation: u64,
+        spawn_generation: u64,
+    ) -> Result<(), String> {
+        self.verify(authority, expected_agent)?;
+        if spawn_generation == 0 || spawn_generation != local_generation {
+            return Err("sender process generation is not authorized by this verifier".into());
+        }
+        Ok(())
+    }
 }
 
 impl<F> ProductionAuthorityVerifier for F

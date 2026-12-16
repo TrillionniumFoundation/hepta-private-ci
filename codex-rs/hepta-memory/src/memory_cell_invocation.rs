@@ -150,6 +150,23 @@ impl ProductionDurableWriter {
         Ok(())
     }
 
+    /// Recheck a completed read's source under its original owner fence.
+    /// This does not require a pending occurrence or authorize another model
+    /// invocation: the original durable nonce remains spent.
+    pub async fn revalidate_memory_cell_source(
+        &self,
+        admission: &MemoryCellAdmissionV1,
+    ) -> Result<(), MemoryCellSourceError> {
+        self.memory_cell_admission_owner(admission)?;
+        let current = self
+            .authorize_memory_cell(&admission.access, &admission.query, &admission.claim)
+            .await?;
+        if current != admission.binding {
+            return Err(MemoryCellSourceError::Invalid("source binding changed"));
+        }
+        Ok(())
+    }
+
     /// Atomically check the final source head and record one completion. A
     /// failed, timed-out or abandoned admission remains spent across restart.
     pub async fn finish_memory_cell(
@@ -201,9 +218,8 @@ impl ProductionDurableWriter {
         })
     }
 
-    async fn memory_cell_pending_tx(
+    fn memory_cell_admission_owner(
         &self,
-        tx: &mut Transaction<'_, Sqlite>,
         admission: &MemoryCellAdmissionV1,
     ) -> Result<(), MemoryCellSourceError> {
         // A lease id survives takeover; an admission stays with its original fence.
@@ -213,6 +229,15 @@ impl ProductionDurableWriter {
         {
             return Err(MemoryCellSourceError::Invalid("admission owner changed"));
         }
+        Ok(())
+    }
+
+    async fn memory_cell_pending_tx(
+        &self,
+        tx: &mut Transaction<'_, Sqlite>,
+        admission: &MemoryCellAdmissionV1,
+    ) -> Result<(), MemoryCellSourceError> {
+        self.memory_cell_admission_owner(admission)?;
         let payload = serde_json::to_string(&admission.binding)
             .map_err(|_| MemoryCellSourceError::Invalid("admission encoding"))?;
         let rows: Vec<(String, String)> = sqlx::query_as("SELECT event_kind, payload_json FROM cognitive_local_events WHERE lease_id = ? AND occurrence_key = ? AND owner_agent_id = ?")
