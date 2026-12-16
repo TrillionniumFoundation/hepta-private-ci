@@ -80,3 +80,35 @@ Its fixed-source commands, failure propagation and seven-day artifact
 declaration do not qualify current policy, availability or runtime behavior.
 No browser, historical mixed control, policy command or new normal fixture
 was executed for this static adaptation review.
+
+## Retained shipping SDK extraction check
+
+The original `d18e1642` shipping-byte extraction helper and its four regression
+controls are retained at `tools/http-boundary-sdk.mjs` and
+`test/http-boundary-sdk.test.mjs`. The helper checks the ordinary build manifest,
+Makepad revision `337566c8b25d47f7e4fff6a202157b65bf183330`, four unique ordered
+method boundaries, and the exact compact HTTP method fragment SHA-256
+`4694a1d1de93b18c2eb14efdbccc8e13fe6fc2eeea106676c7dee236689bb9d1`.
+It preserves the shipped method bytes, including nested closures and cancellation.
+
+After an ordinary UI build, the separate artifact check is available through
+`node --test apps/hepta-control-ui/test/http-boundary-sdk.test.mjs` from the
+repository root. The compatibility selector remains `test/*.test.js`; this
+post-build `.mjs` control is outside that selector. Source retention and syntax
+validation alone do not qualify a current packaged artifact or browser run.
+
+The current product transport controls load the entire leased
+`WasmWebBrowser` SDK and keep their existing ten transport cases. The six product
+status cases and pinned product-browser identity checks also remain unchanged.
+They use a different entry point from the retired 96-case HTTP diagnostic.
+
+The retired `verify-http-boundaries.mjs` driver, its browser-compatibility page,
+and the old automatic UI workflow remain in native Git history. Restoring that
+driver would also require its retired HTTP/proxy/browser dependencies and an
+adaptation to the current `recordProductBrowser` identity API. Its old
+`recordPinnedChromium` import is not a current entry point. The one-job
+`76388d27` / `50e3bdfa` cargo-deny log retrieval workflow likewise remains in
+history; its fixed October job and raw ANSI artifact are historical diagnostics.
+The archived `ui-product-foundation.85c03628.yml.txt` fixture stays byte-for-byte
+unchanged with SHA-256
+`1593ea0c27030672472b0554d3dc5d426e984ee8cf6bc3190fb71d02492d8f94`.
