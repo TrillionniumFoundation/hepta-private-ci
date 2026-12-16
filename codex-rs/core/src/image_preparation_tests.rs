@@ -34,18 +34,14 @@ fn budget_png_data_url(width: u32, height: u32) -> String {
     let image = ImageBuffer::from_pixel(width, height, Rgba([10u8, 20, 30, 255]));
     let mut encoded = Vec::new();
     // These fixtures exercise image budgets, not adaptive PNG filter selection.
-    PngEncoder::new_with_quality(
-        &mut encoded,
-        CompressionType::Fast,
-        PngFilterType::NoFilter,
-    )
-    .write_image(
-        image.as_raw(),
-        width,
-        height,
-        image::ColorType::Rgba8.into(),
-    )
-    .expect("encode budget PNG");
+    PngEncoder::new_with_quality(&mut encoded, CompressionType::Fast, PngFilterType::NoFilter)
+        .write_image(
+            image.as_raw(),
+            width,
+            height,
+            image::ColorType::Rgba8.into(),
+        )
+        .expect("encode budget PNG");
     data_url_from_bytes("image/png", &encoded)
 }
 

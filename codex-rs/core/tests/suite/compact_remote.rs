@@ -1376,10 +1376,7 @@ async fn remote_compact_v2_charges_retained_images_to_token_budget(
                 image::ColorType::L8.into(),
             )?;
             Ok(UserInput::Image {
-                image_url: format!(
-                    "data:image/png;base64,{}",
-                    BASE64_STANDARD.encode(&bytes)
-                ),
+                image_url: format!("data:image/png;base64,{}", BASE64_STANDARD.encode(&bytes)),
                 detail: Some(codex_protocol::models::ImageDetail::Original),
             })
         })
