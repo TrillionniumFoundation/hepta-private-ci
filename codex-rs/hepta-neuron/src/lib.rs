@@ -411,6 +411,8 @@ pub use weight_edit::WeightOutputGroupV1;
 pub use weight_edit::WeightTargetV1;
 pub use weight_edit::compile_affine_weight_edit_v1;
 pub use witness::FileAnchorWitnessStore;
+#[cfg(target_os = "linux")]
+pub use witness::observe_original_file_anchor_v1;
 
 // Pure state split planning is independent of worker and journal ownership.
 mod cell_split;
