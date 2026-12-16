@@ -1,0 +1,59 @@
+//! Safe slice boundary for admitted HIA native modules.
+//!
+//! The bridge owns the FFI calls. Domain crates retain their typed protocols
+//! and can continue to forbid unsafe code. Every enabled symbol is linked by
+//! the shared HIA build helper, which checks source and compiler identities.
+
+use std::error::Error;
+use std::fmt;
+
+/// The memory limit of the locked borrowed-buffer execution profile.
+const MAX_BUFFER_BYTES: usize = 1_048_576;
+
+/// Identifies the borrowed buffer rejected before native execution.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum NativeBuffer {
+    Source,
+    Output,
+    Workspace,
+}
+
+/// An ABI failure, distinct from domain errors encoded in a valid reply.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum NativeAbiError {
+    BufferTooLarge { buffer: NativeBuffer, actual: usize },
+    InvalidRequest,
+    InsufficientBuffer,
+    InvalidResult(u64),
+}
+
+impl fmt::Display for NativeAbiError {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::BufferTooLarge { buffer, actual } => {
+                write!(
+                    formatter,
+                    "{buffer:?} buffer has {actual} bytes; native limit is {MAX_BUFFER_BYTES}"
+                )
+            }
+            Self::InvalidRequest => formatter.write_str("native module rejected the request frame"),
+            Self::InsufficientBuffer => {
+                formatter.write_str("native module requires a larger buffer")
+            }
+            Self::InvalidResult(value) => write!(
+                formatter,
+                "native module returned an invalid length or status: {value}"
+            ),
+        }
+    }
+}
+
+impl Error for NativeAbiError {}
+
+#[cfg(feature = "wire-negotiation")]
+mod borrowed;
+#[cfg(feature = "wire-negotiation")]
+mod wire;
+
+#[cfg(feature = "wire-negotiation")]
+pub use wire::wire_negotiation;
