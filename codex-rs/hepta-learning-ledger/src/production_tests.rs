@@ -979,3 +979,9 @@ mod growth;
 
 #[path = "historical_append_tests.rs"]
 mod historical_append_tests;
+
+#[path = "production_active_trust_tests.rs"]
+mod active_trust_tests;
+
+#[path = "production_binding_audit_tests.rs"]
+mod binding_audit_tests;
