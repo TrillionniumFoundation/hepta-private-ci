@@ -1224,3 +1224,6 @@ async fn durable_preparation_does_not_restart_an_elapsed_original_budget() -> an
 
 #[path = "intelligence_request_commitment_tests.rs"]
 mod request_commitment;
+
+#[path = "intelligence_product_worker_tests.rs"]
+mod worker_lifecycle;
