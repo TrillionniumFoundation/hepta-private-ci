@@ -2,6 +2,7 @@ use super::*;
 
 use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
+use pretty_assertions::assert_eq;
 
 use crate::AuthenticatedPrincipalV1;
 use crate::LearningEvidenceRoleV1;
@@ -123,6 +124,10 @@ fn trust_distribution_rotation_is_monotonic_and_content_addressed() {
     assert_eq!(first.generation(), 1);
     assert_eq!(second.generation(), 2);
     assert_eq!(first.root_id(), &id("root"));
+    assert_eq!(first.expires_at(), 90);
+    assert!(first.is_current_at(/*now*/ 89));
+    assert!(!first.is_current_at(/*now*/ 90));
+    assert!(!first.is_current_at(/*now*/ 91));
     assert_ne!(first.root_digest(), Digest32::ZERO);
     assert_ne!(first.distribution_digest(), second.distribution_digest());
     assert_eq!(second.verifier().authority_epoch(), 8);
@@ -277,4 +282,86 @@ fn trust_distribution_rejects_root_substitution_and_revocation() {
         )),
         LearningTrustDistributionError::InvalidRoot
     );
+}
+
+fn resign(root_key: &SigningKey, signed: &mut SignedLearningTrustDistributionV1) {
+    signed.signature = root_key.sign(&must(signed.signing_bytes())).to_bytes();
+}
+
+#[test]
+fn admitted_distribution_retains_activation_clock_and_strict_expiry_at_owner_use() {
+    let key = SigningKey::from_bytes(&[99; 32]);
+    let signed = signed_distribution(
+        &key,
+        LearningTrustDistributionV1 {
+            distribution_id: id("current-original-distribution"),
+            generation: 1,
+            effective_at: 20,
+            trust: trust(/*epoch*/ 7, /*seed*/ 1),
+        },
+    );
+    assert!(
+        activate_learning_trust(
+            &root(&key),
+            signed.clone(),
+            /*previous*/ None,
+            /*now*/ 90
+        )
+        .is_err()
+    );
+    let admitted =
+        activate_learning_trust(&root(&key), signed, /*previous*/ None, /*now*/ 50).unwrap();
+    assert_eq!(admitted.revalidate_at(/*now*/ 50), Ok(()));
+    assert_eq!(admitted.revalidate_at(/*now*/ 89), Ok(()));
+    assert_eq!(
+        admitted.revalidate_at(/*now*/ 49),
+        Err(LearningTrustDistributionError::ClockRegression)
+    );
+    assert_eq!(
+        admitted.revalidate_at(/*now*/ 90),
+        Err(LearningTrustDistributionError::DistributionWindow)
+    );
+    assert!(!admitted.is_current_at(/*now*/ 49));
+    assert!(!admitted.is_current_at(/*now*/ 90));
+}
+
+#[test]
+fn trust_distribution_cannot_outlive_scheduled_root_revocation() {
+    let root_key = SigningKey::from_bytes(&[99; 32]);
+    let mut root = root(&root_key);
+    root.revoked_at = Some(60);
+
+    let mut crossing = signed_distribution(
+        &root_key,
+        LearningTrustDistributionV1 {
+            distribution_id: id("trust-crossing-root-revocation"),
+            generation: 1,
+            effective_at: 20,
+            trust: trust(/*epoch*/ 7, /*seed*/ 1),
+        },
+    );
+    crossing.expires_at = 60;
+    resign(&root_key, &mut crossing);
+    assert_eq!(
+        activate_learning_trust(&root, crossing, /*previous*/ None, /*now*/ 50).unwrap_err(),
+        LearningTrustDistributionError::DistributionWindow
+    );
+
+    let mut bounded = signed_distribution(
+        &root_key,
+        LearningTrustDistributionV1 {
+            distribution_id: id("trust-bounded-by-root-revocation"),
+            generation: 1,
+            effective_at: 20,
+            trust: trust(/*epoch*/ 7, /*seed*/ 1),
+        },
+    );
+    bounded.expires_at = 59;
+    resign(&root_key, &mut bounded);
+    let activated =
+        activate_learning_trust(&root, bounded, /*previous*/ None, /*now*/ 50).unwrap();
+    assert_eq!(activated.expires_at(), 59);
+    assert!(activated.is_current_at(/*now*/ 58));
+    assert!(!activated.is_current_at(/*now*/ 59));
+    assert!(!activated.is_current_at(/*now*/ 60));
 }
