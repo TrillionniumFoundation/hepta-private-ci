@@ -1059,8 +1059,8 @@ mod objective_current_tests;
 #[cfg(all(test, unix))]
 pub(crate) use objective_current_tests::ClockCase as TestObjectiveClockCase;
 #[cfg(all(test, unix))]
-pub(crate) use objective_current_tests::fixture as test_current_objective_fixture;
-#[cfg(all(test, unix))]
 pub(crate) use objective_current_tests::CurrentFixture as TestCurrentObjectiveFixture;
+#[cfg(all(test, unix))]
+pub(crate) use objective_current_tests::fixture as test_current_objective_fixture;
 #[cfg(all(test, unix))]
 pub(crate) use objective_current_tests::unadmitted_fixture_with_state as test_unadmitted_objective_fixture_with_state;

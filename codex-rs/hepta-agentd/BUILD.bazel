@@ -62,10 +62,10 @@ rust_library(
 
 rust_test(
     name = "hepta-agentd-cognitive-write-qualification-test-bin",
-    data = _NATIVE_MEMORY_TEST_DATA,
     compile_data = _PRODUCTION_HOST_FIXTURES,
     crate = ":hepta-agentd-cognitive-write-qualification-lib",
     crate_features = _COGNITIVE_WRITE_QUALIFICATION_FEATURES,
+    data = _NATIVE_MEMORY_TEST_DATA,
     rustc_flags = WINDOWS_RUSTC_LINK_FLAGS + [
         "--remap-path-prefix=../codex-rs=",
         "--remap-path-prefix=codex-rs=",
@@ -283,10 +283,10 @@ rust_library(
 
 rust_test(
     name = "hepta-agentd-desktop-objective-test-bin",
-    data = _NATIVE_MEMORY_TEST_DATA,
     compile_data = _HCSN_PEN_FIXTURES + _PRODUCTION_HOST_FIXTURES + ["tests/support/intuition_policy_v3_fixture.rs"],
     crate = ":hepta-agentd-desktop-objective-test-lib",
     crate_features = _DESKTOP_OBJECTIVE_FEATURES,
+    data = _NATIVE_MEMORY_TEST_DATA,
     rustc_flags = [
         "--remap-path-prefix=../codex-rs=",
         "--remap-path-prefix=codex-rs=",

@@ -39,11 +39,7 @@ struct RegisteredSourceVerifier {
 }
 
 impl ProductionAuthorityVerifier for RegisteredSourceVerifier {
-    fn verify(
-        &self,
-        authority: &ProductionAuthorityLease,
-        owner: &AgentId,
-    ) -> Result<(), String> {
+    fn verify(&self, authority: &ProductionAuthorityLease, owner: &AgentId) -> Result<(), String> {
         self.inner.verify(authority, owner)?;
         if authority != &self.authority {
             return Err("controlled registered source authority differs".into());

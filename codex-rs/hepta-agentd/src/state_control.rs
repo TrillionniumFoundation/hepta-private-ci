@@ -163,8 +163,12 @@ impl AgentdState {
                 }
                 if self.native_memory_cell.get().is_some() {
                     capabilities.push(
-                        crate::AgentdCapability::new("memory.cell.native", /*major*/ 1, /*minor*/ 0)
-                            .map_err(AgentdError::Protocol)?,
+                        crate::AgentdCapability::new(
+                            "memory.cell.native",
+                            /*major*/ 1,
+                            /*minor*/ 0,
+                        )
+                        .map_err(AgentdError::Protocol)?,
                     );
                 }
                 if self.canonical_intelligence_enabled() {

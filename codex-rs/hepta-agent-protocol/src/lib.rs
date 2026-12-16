@@ -5,8 +5,8 @@
 mod authbus;
 mod capabilities;
 mod evidence;
-mod memory_cell;
 pub mod frozen_credit;
+mod memory_cell;
 mod objective_history;
 pub use authbus::AuthBusObjectiveBody;
 pub use authbus::AuthBusObjectiveIngress;

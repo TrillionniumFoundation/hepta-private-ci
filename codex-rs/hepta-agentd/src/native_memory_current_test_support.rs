@@ -44,8 +44,8 @@ use crate::NativeMemoryClockObservationV1;
 use crate::NativeMemoryError;
 use crate::NativeMemoryTickClockV1;
 use crate::native_memory_subject_digest_v1;
-use crate::state::TestObjectiveClockCase as ClockCase;
 use crate::state::TestCurrentObjectiveFixture as CurrentFixture;
+use crate::state::TestObjectiveClockCase as ClockCase;
 
 pub(crate) fn id(value: &str) -> Result<StableId, String> {
     StableId::new(value).map_err(|error| error.to_string())
@@ -164,7 +164,9 @@ pub(crate) fn fixture_with_objective(
             principal_scope_digest: digest("current-principal-scope"),
             fence_digest: digest("current-ndu-fence"),
             revocation_frontier_digest: Digest32::from_array(
-                authority.revocation_head_sha256().map_err(|error| error.to_string())?,
+                authority
+                    .revocation_head_sha256()
+                    .map_err(|error| error.to_string())?,
             ),
         },
         policy,
