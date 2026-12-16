@@ -486,6 +486,12 @@ fn native_deny_sid_spans_reject_truncated_sub_authorities() {
 fn native_file_and_directory_denies_retain_full_masks_and_are_idempotent() -> Result<()> {
     let fixture = tempfile::tempdir()?;
     let sid = LocalSid::from_string("S-1-5-21-191-292-393-494")?;
+    let mapping = GENERIC_MAPPING {
+        GenericRead: FILE_GENERIC_READ,
+        GenericWrite: FILE_GENERIC_WRITE,
+        GenericExecute: FILE_GENERIC_EXECUTE,
+        GenericAll: FILE_ALL_ACCESS,
+    };
     for (kind, name, expected_mask) in [
         (DenyAceKind::Read, "read", FILE_GENERIC_READ),
         (
@@ -516,7 +522,11 @@ fn native_file_and_directory_denies_retain_full_masks_and_are_idempotent() -> Re
             let mut effective_mask = 0;
             let mut object_inherit_mask = 0;
             let mut container_inherit_mask = 0;
-            for (flags, mask) in after_first {
+            for (flags, mut mask) in after_first {
+                // Native ACEs may retain generic rights. Compare their file rights;
+                // the raw before/after equality above still checks idempotence.
+                // SAFETY: both pointers refer to initialized stack values.
+                unsafe { MapGenericMask(&mut mask, &mapping) };
                 assert_eq!(mask, expected_mask);
                 assert_eq!(u32::from(flags) & !known_flags, 0);
                 if flags & INHERIT_ONLY_ACE == 0 {
