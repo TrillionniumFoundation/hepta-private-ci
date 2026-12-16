@@ -1301,6 +1301,7 @@ def public_rust_functions(root: str) -> set[str]:
 
 def verify(
     *,
+    selected_modules: list[str] | None = None,
     require_current_source: bool = True,
     expected_sha: str | None = None,
     expected_tree: str | None = None,
@@ -1340,6 +1341,21 @@ def verify(
         ids = [module["id"] for module in modules]
         if len(set(ids)) != len(ids):
             raise ValueError("duplicate module identity")
+        if selected_modules is not None:
+            if (
+                not isinstance(selected_modules, list)
+                or not selected_modules
+                or any(not isinstance(mid, str) or not mid for mid in selected_modules)
+                or len(set(selected_modules)) != len(selected_modules)
+            ):
+                raise ValueError(
+                    "module selection must contain distinct nonempty identities"
+                )
+            unknown = set(selected_modules) - set(ids)
+            if unknown:
+                raise ValueError("unknown modules: " + ", ".join(sorted(unknown)))
+            selected = set(selected_modules)
+            modules = [module for module in modules if module["id"] in selected]
         lanes = lane_by_module()
     except (ValueError, OSError, subprocess.CalledProcessError) as exc:
         raise SystemExit(f"FAIL_HEPTA_IMPLEMENTATION_MAPS: {exc}") from exc
@@ -1584,6 +1600,8 @@ def verify(
                 "productionImplementationProved": False,
                 "candidateSource": candidate,
                 "verificationProfile": profile,
+                "moduleSelection": "all" if selected_modules is None else "explicit",
+                "selectedModules": [module["id"] for module in modules],
                 "currentSourceIdentityRequired": profile == "qualification",
                 "historicalEvidenceRevalidated": profile == "qualification",
                 "candidateBoundMaps": candidate_bound_maps,
@@ -1608,7 +1626,7 @@ def main():
         "--module",
         action="append",
         dest="modules",
-        help="rebind only this module (repeatable; migrate only)",
+        help="select only this module (repeatable; migrate or verify)",
     )
     parser.add_argument(
         "--require-current-source",
@@ -1634,8 +1652,8 @@ def main():
         parser.error("--require-current-source requires the qualification profile")
     if args.require_current_source and args.command != "verify":
         parser.error("--require-current-source applies only to verify")
-    if args.modules is not None and args.command != "migrate":
-        parser.error("--module applies only to migrate")
+    if args.modules is not None and args.command not in {"migrate", "verify"}:
+        parser.error("--module applies only to migrate or verify")
     if (
         args.expected_sha is not None or args.expected_tree is not None
     ) and args.command != "verify":
@@ -1646,6 +1664,7 @@ def main():
         {
             "generate": generate,
             "verify": lambda: verify(
+                selected_modules=args.modules,
                 expected_sha=args.expected_sha,
                 expected_tree=args.expected_tree,
                 profile=args.profile,
