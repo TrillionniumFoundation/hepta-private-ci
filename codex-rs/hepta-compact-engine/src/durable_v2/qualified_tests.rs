@@ -671,3 +671,6 @@ fn large_input_remains_deterministic_and_bounded() {
         u64::from(RETAINED_RECORDS) * RECORD_BYTES
     );
 }
+
+#[path = "qualified_contract_tests.rs"]
+mod contract_tests;

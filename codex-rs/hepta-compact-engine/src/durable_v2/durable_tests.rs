@@ -53,6 +53,7 @@ async fn claimed_outbox_is_reconciled_after_restart_and_completed_once() {
         manifest_digest: trust.registry.manifest_digest(),
         lease_token_digest: Digest32::of_bytes(b"outbox-test-lease"),
         lease_epoch: 1,
+        minimum_expiry_unix_seconds: now + 100,
         now_unix_seconds: time,
     };
     let store = DurableCompactionStoreV1::open(&url, "agent-owner")
