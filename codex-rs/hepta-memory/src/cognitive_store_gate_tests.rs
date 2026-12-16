@@ -129,11 +129,8 @@ async fn read_only_adapter_rejects_guarded_begin_without_fencing_its_owner() -> 
     let temp = TempDir::new()?;
     let owner = agent_id(/*suffix*/ 92);
     let store = CognitiveStore::open(&layout(&temp, &owner)).await?;
-    let view = CognitiveStore::from_read_only_pool(
-        store.pool.clone(),
-        owner.clone(),
-        store.path.clone(),
-    );
+    let view =
+        CognitiveStore::from_read_only_pool(store.pool.clone(), owner.clone(), store.path.clone());
     assert!(!view.commit_gate.commit_allowed());
     assert!(matches!(
         view.begin_write_transaction().await,
@@ -143,7 +140,11 @@ async fn read_only_adapter_rejects_guarded_begin_without_fencing_its_owner() -> 
     store
         .append_source(
             &CognitiveAccess::agent_private(owner),
-            &source(CognitiveScope::AgentPrivate, "owner", "owner remains writable"),
+            &source(
+                CognitiveScope::AgentPrivate,
+                "owner",
+                "owner remains writable",
+            ),
         )
         .await?;
     let rows: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM source_ledger")
