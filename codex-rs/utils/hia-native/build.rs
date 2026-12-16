@@ -20,6 +20,9 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_OPERATIONS_LEASE_SNAPSHOT").is_some() {
         link_native("operations_lease_snapshot");
     }
+    if std::env::var_os("CARGO_FEATURE_OPERATIONS_CLAIM_TRANSITION").is_some() {
+        link_native("operations_claim_transition");
+    }
     if std::env::var_os("CARGO_FEATURE_OBJECTIVE_FEASIBILITY").is_some() {
         link_native("objective_feasibility");
     }

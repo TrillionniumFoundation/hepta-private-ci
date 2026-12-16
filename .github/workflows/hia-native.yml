@@ -87,6 +87,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import base64, hashlib, json, os, subprocess
+          from pathlib import Path
           rows = json.loads(subprocess.check_output(
               ["python3", "source/hia/validate.py", "--list-oracles"], text=True))
           auth = base64.b64encode(("x-access-token:" + os.environ["GH_TOKEN"]).encode()).decode()
@@ -102,6 +103,16 @@ jobs:
                                              row["revision"] + ":" + row["path"]], env=env)
               if hashlib.sha256(raw).hexdigest() != row["sha256"]:
                   raise ValueError("historical oracle hash differs")
+              if "workspace" in row:
+                  if row["workspace"] != "operations-claim":
+                      raise ValueError("unknown historical workspace")
+                  tree = subprocess.check_output(["git", "-C", "source", "rev-parse",
+                                                  row["revision"] + "^{tree}"], env=env, text=True).strip()
+                  if tree != row["tree"]:
+                      raise ValueError("historical workspace tree differs")
+                  directory = Path(os.environ["RUNNER_TEMP"]) / "hia-native-original-operations-claim"
+                  subprocess.run(["git", "-C", "source", "worktree", "add", "--detach",
+                                  str(directory), row["revision"]], check=True, env=env)
           PY
 
       - uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489 # 1.96.0
@@ -145,12 +156,14 @@ jobs:
           python3 hia/tests/test_cognitive_revision_cli.py
           python3 hia/tests/test_cognitive_revision_dependencies.py
           python3 hia/tests/test_validation_paths.py
+          python3 hia/tests/test_operations_claim_transition_workspace.py
 
       - name: Build B1-B3 and validate current owners
         env:
           HIA_SOURCE: "${{ github.workspace }}/compiler"
         run: |
           python3 source/hia/validate.py \
+            --operations-original-workspace "${{ runner.temp }}/hia-native-original-operations-claim" \
             --output "${{ runner.temp }}/hia-native-${{ github.run_id }}-${{ github.run_attempt }}"
 
       - name: Retain compact qualification evidence

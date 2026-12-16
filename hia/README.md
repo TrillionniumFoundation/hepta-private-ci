@@ -108,3 +108,35 @@ The seven parents use a 30-minute qualification watchdog in a memory-only extern
 nextest configuration; their original child deadlines and product latency checks
 remain in force. Both modes run serially with retries disabled and retain their
 actual JUnit cases, compiled selection, and bootstrap crash evidence.
+
+## Operations claim decisions
+
+The `operations_claim_transition` module owns five pure decisions used by the
+existing `claim_operation` and `claim_next` paths: exact-claim eligibility,
+owner-generation selection, attempt-limit and increment checks, full-width
+counter increments, and signed lease deadlines. Each decision runs at the
+original observation point. The operations owner retains SQLite transactions,
+row selection and decoding, clock-frontier checks, authorization, quarantine,
+signed SQL bindings, commits, and crash recovery.
+
+The two claim paths retain their distinct generation rules. Exact claims compare
+the ledger and outbox generations; next claims advance the selected outbox
+generation. The host still checks the durable clock before selecting an exact
+candidate, including when the requested operation is absent or the stored row is
+malformed. Native evaluation must preserve these error priorities and transaction
+outcomes.
+
+The borrowed-buffer protocol uses a 64-byte request and an 80-byte reply. Reply
+admission binds the schema, decision kind, all five request words, reserved
+bytes, and the decision-specific status shape before the owner uses a result.
+A rejected native reply is a boundary error and cannot invoke a Rust decision
+fallback.
+
+The raw ABI gate uses the source revision, tree, dependency manifest, and
+`Cargo.lock` recorded by the original-claim fixture. Supply that checkout with
+`hia/validate.py --operations-original-workspace /absolute/path/to/original`;
+the validator verifies its identity before building the reference implementation.
+The current consumer lock remains a separate input. The current operations
+package and its SQLite boundary cases must also pass through `just test` in
+both default and `hia-native` modes; an ABI comparison alone does not qualify
+the durable store.

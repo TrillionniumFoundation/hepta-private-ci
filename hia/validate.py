@@ -121,7 +121,7 @@ def manifest(repo):
 
 
 def git_oracles(repo):
-    """Expose the exact historical object needed by the current dispatch gate."""
+    """Expose immutable historical inputs for explicit setup; never fetch."""
     tree = ast.parse((repo / "hia/tests/test_responses_dispatch_abi.py").read_text())
     values = {n.targets[0].id: n.value.value for n in tree.body
               if isinstance(n, ast.Assign) and len(n.targets) == 1
@@ -130,7 +130,21 @@ def git_oracles(repo):
     require(re.fullmatch(r"[0-9a-f]{40}", revision), "oracle revision must be an exact commit")
     require(re.fullmatch(r"[0-9a-f]{64}", digest), "oracle requires an exact SHA256")
     require(path.startswith("codex-rs/") and ".." not in Path(path).parts, "invalid oracle path")
-    return [{"revision": revision, "path": path, "sha256": digest}]
+    rows = [{"revision": revision, "path": path, "sha256": digest}]
+    claim = repo / "hia/tests/operations_claim_transition_oracle.py"
+    if claim.is_file():
+        tree = ast.parse(claim.read_text())
+        values = {n.targets[0].id: n.value.value for n in tree.body
+                  if isinstance(n, ast.Assign) and len(n.targets) == 1
+                  and isinstance(n.targets[0], ast.Name) and isinstance(n.value, ast.Constant)}
+        revision, tree, path, digest = (values[key] for key in ("REVISION", "TREE", "LOCK_PATH", "LOCK_SHA"))
+        require(re.fullmatch(r"[0-9a-f]{40}", revision) and re.fullmatch(r"[0-9a-f]{40}", tree),
+                "original claim workspace requires exact commit and tree identities")
+        require(path == "codex-rs/Cargo.lock" and re.fullmatch(r"[0-9a-f]{64}", digest),
+                "original claim workspace requires an exact historical lock")
+        rows.append({"revision": revision, "tree": tree, "path": path, "sha256": digest,
+                     "workspace": "operations-claim"})
+    return rows
 
 
 def admit_git_oracles(repo):
@@ -144,6 +158,9 @@ def admit_git_oracles(repo):
                 f"missing historical oracle {object_id}; explicitly fetch --list-oracles inputs first")
         require(hashlib.sha256(result.stdout).hexdigest() == row["sha256"],
                 f"historical oracle hash differs: {object_id}")
+        if "tree" in row:
+            require(git(repo, "rev-parse", row["revision"] + "^{tree}") == row["tree"],
+                    "historical oracle workspace tree differs")
     return rows
 
 
@@ -336,7 +353,7 @@ def write_nextest_configuration(repo, config, store):
             "store": str(store)}
 
 
-def validate(repo, output, hepta_root, rustc, targets=None):
+def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=None):
     run = Run(output)
     if targets:
         run.summary["cargo_targets"] = {key: str(value) for key, value in targets.items()}
@@ -422,8 +439,11 @@ def validate(repo, output, hepta_root, rustc, targets=None):
             checks.append(("fd-build-receipt", "test_fd_transfer_build.py",
                            ["--artifacts", native], "checks"))
         for module in run.summary["raw_abi_modules"][2:]:
+            arguments = ["--library-dir", native, "--build-profile", "current-locked"]
+            if module == "operations_claim_transition" and original_workspace is not None:
+                arguments.extend(["--original-workspace", original_workspace])
             checks.append((f"{module}-abi", f"test_{module}_abi.py",
-                           ["--library-dir", native, "--build-profile", "current-locked"],
+                           arguments,
                            "native_calls"))
         for name, script, arguments, count in checks:
             report = output / "reports" / f"{name}.json"
@@ -431,7 +451,9 @@ def validate(repo, output, hepta_root, rustc, targets=None):
             if script in ("test_build_receipt.py", "test_seek_sequence.py",
                           "test_fd_transfer_build.py") and "RUSTC" in base:
                 command.extend(["--rustc", base["RUSTC"]])
-            deps = (build, rust, oracle) if script == "test_responses_dispatch_abi.py" else (build, rust)
+            deps = ((build, rust, oracle) if script in
+                    ("test_responses_dispatch_abi.py", "test_operations_claim_transition_abi.py")
+                    else (build, rust))
             run.stage(name, command, cwd=repo, env=native_env, depends=deps,
                       check=lambda _, p=report, key=count: positive_report(p, key))
         owner_tests(run, repo, owners, False, config, base, (source, rust, configured), runtime_support)
@@ -509,6 +531,8 @@ def main():
     parser.add_argument("--rustc", type=Path, help="actual rustc binary; default: rustup which rustc")
     parser.add_argument("--default-target-dir", type=Path, help="external reusable default Cargo cache")
     parser.add_argument("--native-target-dir", type=Path, help="separate external native Cargo cache")
+    parser.add_argument("--operations-original-workspace", type=Path,
+                        help="prepared historical operations oracle checkout; no current lock substitution")
     args = parser.parse_args()
     repo = args.repo.resolve(strict=True)
     if args.list_oracles:
@@ -520,6 +544,10 @@ def main():
     if output.is_relative_to(repo):
         parser.error("--output must be outside the source checkout")
     hepta = args.hepta_root.resolve(strict=True) if args.hepta_root else None
+    original = args.operations_original_workspace.resolve(strict=True) if args.operations_original_workspace else None
+    if original and (original.is_relative_to(repo) or repo.is_relative_to(original)
+                     or output.is_relative_to(original)):
+        parser.error("the original oracle workspace must be separate from the current checkout and output")
     if hepta and output.is_relative_to(hepta):
         parser.error("--output must be outside the Hepta checkout")
     targets = {mode: (getattr(args, mode + "_target_dir") or output / "cargo" / mode).resolve()
@@ -527,6 +555,8 @@ def main():
     for target in targets.values():
         if target.is_relative_to(repo) or (hepta and target.is_relative_to(hepta)):
             parser.error("Cargo target directories must be outside both source checkouts")
+        if original and target.is_relative_to(original):
+            parser.error("Cargo target directories must be outside the original oracle workspace")
     if any(targets[a].is_relative_to(targets[b])
            for a, b in (("default", "native"), ("native", "default"))):
         parser.error("default and native Cargo target directories must be separate")
@@ -534,7 +564,7 @@ def main():
         output.mkdir(parents=True, exist_ok=False)
     except FileExistsError:
         parser.error("--output already exists; preserve prior attempts and choose a new directory")
-    return validate(repo, output, hepta, args.rustc, targets)
+    return validate(repo, output, hepta, args.rustc, targets, original)
 
 
 if __name__ == "__main__":

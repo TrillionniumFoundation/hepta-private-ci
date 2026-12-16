@@ -9,6 +9,7 @@ import sys
 import tempfile
 import tomllib
 import unittest
+from unittest.mock import patch
 
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -307,6 +308,94 @@ raise SystemExit(int(os.environ.get("EXIT_CODE", "0")))
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("already exists", result.stderr)
         self.assertEqual(marker.read_text(), "keep this attempt")
+
+    def claim_history(self):
+        repo = self.root / "claim-history"
+        (repo / "codex-rs/example").mkdir(parents=True)
+        (repo / "hia/tests").mkdir(parents=True)
+        owner = repo / "codex-rs/example/original.rs"
+        owner.write_text("the original dispatch owner\n")
+        lock = repo / "codex-rs/Cargo.lock"
+        lock.write_text("the original dependency graph\n")
+        for arguments in (["init", "-q"], ["add", "codex-rs"],
+                          ["-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid",
+                           "commit", "-qm", "originals"]):
+            subprocess.run(["git", *arguments], cwd=repo, check=True)
+        revision = validate.git(repo, "rev-parse", "HEAD")
+        tree = validate.git(repo, "rev-parse", "HEAD^{tree}")
+        (repo / "hia/tests/test_responses_dispatch_abi.py").write_text(
+            f"ORIGINAL = {revision!r}\nOWNER = 'codex-rs/example/original.rs'\n"
+            f"OWNER_SHA = {validate.sha(owner)!r}\n")
+        declaration = repo / "hia/tests/operations_claim_transition_oracle.py"
+        declaration.write_text(f"REVISION = {revision!r}\nTREE = {tree!r}\n"
+                               f"LOCK_PATH = 'codex-rs/Cargo.lock'\nLOCK_SHA = {validate.sha(lock)!r}\n")
+        expected = {"revision": revision, "tree": tree, "path": "codex-rs/Cargo.lock",
+                    "sha256": validate.sha(lock), "workspace": "operations-claim"}
+        lock.write_text("the current dependency graph differs\n")
+        return repo, declaration, expected
+
+    def test_claim_history_discovery_rejects_changed_tree_and_original_lock(self):
+        repo, declaration, expected = self.claim_history()
+        rows = validate.git_oracles(repo)
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[1], expected)
+        self.assertEqual(validate.admit_git_oracles(repo), rows)
+        original = declaration.read_text()
+        for field, reason in (("tree", "workspace tree differs"), ("sha256", "oracle hash differs")):
+            with self.subTest(field=field):
+                declaration.write_text(original.replace(expected[field], "b" * len(expected[field])))
+                with self.assertRaisesRegex(ValueError, reason):
+                    validate.admit_git_oracles(repo)
+        declaration.write_text(original)
+
+    def test_claim_gate_receives_original_workspace_and_obeys_history_admission(self):
+        repo, declaration, expected = self.claim_history()
+        script = repo / "hia/tests/test_operations_claim_transition_abi.py"
+        script.write_text("import json, sys\nfrom pathlib import Path\n"
+                          "report = Path(sys.argv[sys.argv.index('--report') + 1])\n"
+                          "report.with_suffix('.argv.json').write_text(json.dumps(sys.argv[1:]))\n"
+                          "report.write_text(json.dumps(dict(passed=True, skipped=0, native_calls=1)))\n")
+        original = self.root / "independent-original"
+        subprocess.run(["git", "-C", str(repo), "worktree", "add", "--detach",
+                        str(original), expected["revision"]], check=True,
+                       stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        history = declaration.read_text()
+        real_stage = validate.Run.stage
+        data = {"lock": {"revision": "a" * 40}, "owners": [], "link_owners": [],
+                "domain_abi_modules": ["operations_claim_transition"],
+                "platform_count": 0, "platform_components": []}
+
+        def stage(run, name, command=None, **options):
+            if name in ("dispatch-original", "operations_claim_transition-abi"):
+                return real_stage(run, name, command, **options)
+            result = {"temporary-directory": {"path": str(self.root)}, "manifest": data,
+                      "rustc": {"path": sys.executable},
+                      "nextest-configuration": {"sha256": "fixture"}}.get(name, {})
+            item = {"name": name, "status": "passed", "result": result}
+            run.summary["stages"].append(item)
+            return item
+
+        for admitted in (True, False):
+            with self.subTest(admitted=admitted):
+                output = self.root / ("claim-pass" if admitted else "claim-blocked")
+                output.mkdir()
+                declaration.write_text(history if admitted else history.replace(expected["sha256"], "b" * 64))
+                with patch.object(validate.Run, "stage", stage), \
+                     patch.object(validate, "prepare_runtime_support", return_value={}), \
+                     patch.object(validate, "owner_tests"):
+                    returned = validate.validate(repo, output, self.root / "compiler", None,
+                                                 original_workspace=original)
+                capture = output / "reports/operations_claim_transition-abi.argv.json"
+                self.assertEqual(returned, 0 if admitted else 1)
+                if admitted:
+                    arguments = json.loads(capture.read_text())
+                    self.assertEqual(arguments[arguments.index("--original-workspace") + 1], str(original))
+                else:
+                    self.assertFalse(capture.exists())
+                    summary = json.loads((output / "summary.json").read_text())
+                    claim = next(row for row in summary["stages"] if row["name"] == "operations_claim_transition-abi")
+                    self.assertEqual((claim["status"], claim["dependencies"]),
+                                     ("blocked", ["dispatch-original"]))
 
 
 if __name__ == "__main__":

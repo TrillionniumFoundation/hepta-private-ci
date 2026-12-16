@@ -27,7 +27,6 @@ use crate::DurableOperationState;
 use crate::DurableOutboxState;
 use crate::MAX_DURABLE_CLAIM_BATCH;
 use crate::MAX_DURABLE_LEASE_MS;
-use crate::MAX_DURABLE_OUTBOX_ATTEMPTS;
 use crate::MAX_DURABLE_PENDING_OPERATIONS;
 use crate::OperationBacklogMetrics;
 use crate::OutboxStatusV1;
@@ -292,30 +291,29 @@ impl DurableOperationStore {
                 .try_get::<Vec<u8>, _>("owner_generation")
                 .map_err(sqlx_error)?,
         )?;
-        if owner_generation.get() < current_generation.get() {
-            return Err(DurableOperationError::StaleGeneration);
-        }
+        crate::claim_transition::generation(
+            owner_generation.get(),
+            current_generation.get(),
+            /*outbox*/ 0,
+        )?;
         let attempts = to_u32(
             candidate
                 .try_get::<i64, _>("attempts")
                 .map_err(sqlx_error)?,
         )?;
-        if attempts >= MAX_DURABLE_OUTBOX_ATTEMPTS {
+        let Some(next_attempts) = crate::claim_transition::next_attempt(attempts)? else {
             quarantine_attempt_limit_tx(&mut tx, destination, &scope, &operation_id, now).await?;
             tx.commit().await.map_err(sqlx_error)?;
             return Err(DurableOperationError::Capacity);
-        }
-        let fence = to_u64(candidate.try_get::<i64, _>("fence").map_err(sqlx_error)?)?
-            .checked_add(1)
-            .ok_or(DurableOperationError::Capacity)?;
-        let next_attempts = attempts + 1;
-        let lease_until = now
-            .checked_add(i64::try_from(lease_ms).map_err(|_| DurableOperationError::Capacity)?)
-            .ok_or(DurableOperationError::Capacity)?;
+        };
+        let fence = crate::claim_transition::next_counter(to_u64(
+            candidate.try_get::<i64, _>("fence").map_err(sqlx_error)?,
+        )?)?;
+        let lease_until = crate::claim_transition::deadline(now, lease_ms)?;
         let operation = load_operation_tx(&mut tx, &scope, &operation_id)
             .await?
             .ok_or_else(|| DurableOperationError::Missing(operation_id.clone()))?;
-        let revision = next_revision(operation.revision)?;
+        let revision = crate::claim_transition::next_counter(operation.revision)?;
         sqlx::query(
             "UPDATE cross_owner_outbox SET state = 'leased', fence = ?, attempts = ?,
              worker_id = ?, owner_generation = ?, lease_until_ms = ?, updated_at_ms = ?

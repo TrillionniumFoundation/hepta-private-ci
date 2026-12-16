@@ -965,6 +965,38 @@
       "source_revision": "f0d065324343fa6f2382e42f7f1e02100cf272a7",
       "source_git_blob": "6c9a3b36b81c9f3bc50bed6574966938e8b36e31",
       "source_sha256": "e7cb47f92538976d106591f639bf7602445630b4a282688124e7d0b38a1870ac"
+    },
+    {
+      "module": "operations_claim_transition",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/operations_claim_transition.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Five pure decisions at original claim_operation and claim_next observation points: exact eligibility, owner generation, attempt limit and increment, full-width counter increment, signed deadline. Existing SQL transactions, decoding order, recovery, quarantine SQL, commits and signed binds stay with the owner.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-operations",
+          "path": "codex-rs/hepta-operations"
+        },
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory",
+          "via": [
+            {
+              "package": "codex-hepta-operations",
+              "path": "codex-rs/hepta-operations"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_operations_claim_transition_abi.py",
+      "source_revision": "d60390c952e1e8eab64377f1a3bcc3e5e9d1df55",
+      "source_git_blob": "c209e415a0510269aa279a3910d1ec7f8942b42c",
+      "source_sha256": "65d913d85bf6dcf11b06427ee62c0d9e708b14e5c88df192f59100907fc59cfe"
     }
   ],
   "platform_components": [

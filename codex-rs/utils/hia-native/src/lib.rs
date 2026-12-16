@@ -57,6 +57,7 @@ impl Error for NativeAbiError {}
     feature = "types-identity",
     feature = "wire-digest",
     feature = "operations-lease-snapshot",
+    feature = "operations-claim-transition",
     feature = "objective-feasibility",
     feature = "cognitive-revision"
 ))]
@@ -91,6 +92,11 @@ pub use digest::wire_digest;
 mod lease_snapshot;
 #[cfg(feature = "operations-lease-snapshot")]
 pub use lease_snapshot::operations_lease_snapshot;
+
+#[cfg(feature = "operations-claim-transition")]
+mod claim_transition;
+#[cfg(feature = "operations-claim-transition")]
+pub use claim_transition::operations_claim_transition;
 
 #[cfg(feature = "objective-feasibility")]
 mod objective;
