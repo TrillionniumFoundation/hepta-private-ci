@@ -208,33 +208,77 @@ impl Fixture {
     }
 
     async fn retire_input(&self) -> anyhow::Result<()> {
-        self.runtime
-            .store()
-            .apply_sync_decision_v2(&MatrixSyncDecisionV2::Commit {
-                batch: MatrixSyncBatchV2 {
-                    schema_version: MATRIX_SYNC_MUTATION_SCHEMA_VERSION_V2,
-                    operation_id: "redact-during-persisted-read".to_string(),
-                    checkpoint_revision: 1,
-                    checkpoint_generation: 1,
-                    expected_next_batch: None,
-                    next_batch: "after-redaction".to_string(),
-                    observed_at_ms: 5_001,
-                    mutations: vec![MatrixSyncMutationV2 {
-                        source_event_id: event_id("$redaction"),
-                        room_id: room_id(),
-                        sender: MatrixUserId::parse("@owner:example.test")?,
-                        transaction_id: None,
-                        binding_revision: 1,
-                        generation: 1,
-                        origin_server_ts_ms: 5_001,
-                        received_at_ms: 5_001,
-                        body: MatrixSyncMutationBodyV2::Redaction {
-                            target_event_id: self.id.clone(),
-                        },
-                    }],
+        let mut batch = MatrixSyncBatchV2 {
+            schema_version: MATRIX_SYNC_MUTATION_SCHEMA_VERSION_V2,
+            operation_id: "redact-during-persisted-read".to_string(),
+            checkpoint_revision: 1,
+            checkpoint_generation: 1,
+            expected_next_batch: None,
+            next_batch: "after-redaction".to_string(),
+            observed_at_ms: 5_001,
+            mutations: vec![MatrixSyncMutationV2 {
+                source_event_id: event_id("$redaction"),
+                room_id: room_id(),
+                sender: MatrixUserId::parse("@owner:example.test")?,
+                transaction_id: None,
+                binding_revision: 1,
+                generation: 1,
+                origin_server_ts_ms: 5_001,
+                received_at_ms: 5_001,
+                body: MatrixSyncMutationBodyV2::Redaction {
+                    target_event_id: self.id.clone(),
                 },
-            })
-            .await?;
+            }],
+        };
+        // The existing store refuses redaction of an admitted input. Keep
+        // that refusal and use a real room leave to retire its visibility.
+        assert!(matches!(
+            self.runtime.store().apply_sync_decision_v2(
+                &MatrixSyncDecisionV2::Commit { batch: batch.clone() }
+            ).await,
+            Err(MatrixDurableError::Conflict)
+        ));
+        assert!(self.runtime.store().inbox(&self.id).await?.is_some());
+        batch.operation_id = "leave-during-persisted-read".to_string();
+        batch.next_batch = "after-leave".to_string();
+        batch.mutations[0].source_event_id = event_id("$leave");
+        batch.mutations[0].body = MatrixSyncMutationBodyV2::RoomLeave {
+            departed_user_id: MatrixUserId::parse("@agent:example.test")?,
+        };
+        let result = self.runtime.store().apply_sync_decision_v2(
+            &MatrixSyncDecisionV2::Commit { batch }
+        ).await?;
+        assert!(matches!(
+            result,
+            codex_hepta_matrix_protocol::MatrixSyncResultV2::Committed { outcomes, .. }
+                if outcomes.len() == 1
+                    && outcomes[0].disposition
+                        == codex_hepta_matrix_protocol::MatrixSyncMutationDispositionV2::Applied
+        ));
+        assert!(self.runtime.store().inbox(&self.id).await?.is_none());
+        Ok(())
+    }
+
+    async fn rebind_after_room_leave(&self) -> anyhow::Result<()> {
+        let draft = RoomBindingDraft {
+            room_id: room_id(),
+            agent_user_id: MatrixUserId::parse("@agent:example.test")?,
+            expected_revision: Some(1),
+            generation: 2,
+            changed_at_ms: 5_001,
+        };
+        // Active input prevents a generation change. A committed room leave
+        // removes the old generation's actionable rows before the real CAS.
+        assert!(matches!(
+            self.runtime.store().bind_room(&draft).await,
+            Err(MatrixDurableError::Conflict)
+        ));
+        self.retire_input().await?;
+        let rebound = self.runtime.store().bind_room(&draft).await?;
+        assert_eq!(rebound.revision, 2);
+        assert_eq!(rebound.generation, 2);
+        assert_eq!(rebound.owner_agent_id, agent_id());
+        assert!(self.runtime.store().inbox(&self.id).await?.is_none());
         Ok(())
     }
 }
@@ -500,17 +544,7 @@ async fn binding_change_during_history_read_rejects_every_recovered_output() -> 
         .try_acquire()
         .expect("Admission released before read");
     drop(admission);
-    fixture
-        .runtime
-        .store()
-        .bind_room(&RoomBindingDraft {
-            room_id: room_id(),
-            agent_user_id: MatrixUserId::parse("@agent:example.test")?,
-            expected_revision: Some(1),
-            generation: 2,
-            changed_at_ms: 5_001,
-        })
-        .await?;
+    fixture.rebind_after_room_leave().await?;
     fixture.bridge.release.notify_one();
     assert!(matches!(
         tokio::time::timeout(Duration::from_secs(20), recovery).await??,
@@ -685,17 +719,7 @@ async fn every_durable_prefix_rechecks_input_binding_and_running_attempt() -> an
         match mutation {
             0 => fixture.retire_input().await?,
             1 => {
-                fixture
-                    .runtime
-                    .store()
-                    .bind_room(&RoomBindingDraft {
-                        room_id: room_id(),
-                        agent_user_id: MatrixUserId::parse("@agent:example.test")?,
-                        expected_revision: Some(1),
-                        generation: 2,
-                        changed_at_ms: 5_001,
-                    })
-                    .await?;
+                fixture.rebind_after_room_leave().await?;
             }
             2 => {
                 let newer = fixture
@@ -713,11 +737,19 @@ async fn every_durable_prefix_rechecks_input_binding_and_running_attempt() -> an
             turn_id: "turn-1".to_string(),
             status: "completed",
         };
-        let expected_error = if mutation == 1 {
-            MatrixDurableError::AccessDenied
-        } else {
-            MatrixDurableError::Conflict
-        };
+        // The legal generation change first retires the old input. Recovered
+        // prefixes reject that stale input before reaching the binding check.
+        let expected_error = MatrixDurableError::Conflict;
+        if mutation == 1 {
+            // The original stale-binding AccessDenied oracle remains on a
+            // fresh terminal projection, where no historical duplicate exists.
+            assert!(matches!(
+                fixture.runtime.enqueue_projection(&dispatch, &terminal, 5_002).await,
+                Err(MatrixRuntimeError::StoreOperation {
+                    source: MatrixDurableError::AccessDenied, ..
+                })
+            ));
+        }
         // Even replaying a previous prefix cannot authorize a fresh mutation
         // after input retirement, a new room generation, or attempt replacement.
         for event in [&first, &terminal] {
@@ -738,7 +770,7 @@ async fn every_durable_prefix_rechecks_input_binding_and_running_attempt() -> an
             Err(error) if error == expected_error
         ));
         let rows = fixture.runtime.store().pending_outbox(10).await?;
-        // A redaction may revoke the already-written prefix under the existing
+        // A room leave may revoke the already-written prefix under the existing
         // store policy. It must not introduce a terminal or a new revision.
         assert!(rows.len() <= 1);
         for row in rows {
