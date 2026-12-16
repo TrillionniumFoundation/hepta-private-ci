@@ -11,6 +11,7 @@ use codex_hepta_types::FixedQ32;
 use codex_hepta_types::ProbabilityQ32;
 use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
+use pretty_assertions::assert_eq;
 
 use crate::AppendDisposition;
 use crate::CreditAllocationV1;
@@ -156,6 +157,34 @@ fn activated_trust() -> ActivatedLearningTrustV1 {
     ))
 }
 
+fn activated_trust_until(expires_at: u64, now: u64) -> ActivatedLearningTrustV1 {
+    let root_key = trust_root_key();
+    let root = LearningTrustRootV1 {
+        root_id: id("learning-root"),
+        scope_digest: digest("scope"),
+        verifying_key: root_key.verifying_key().to_bytes(),
+        valid_from: 1,
+        expires_at: 200,
+        revoked_at: None,
+    };
+    let mut signed = SignedLearningTrustDistributionV1 {
+        distribution: LearningTrustDistributionV1 {
+            distribution_id: id("trust-distribution"),
+            generation: 1,
+            effective_at: 20,
+            trust: trust(),
+        },
+        root_id: root.root_id.clone(),
+        issued_at: 15,
+        expires_at,
+        signature: [0; 64],
+    };
+    signed.signature = root_key.sign(&must(signed.signing_bytes())).to_bytes();
+    must(activate_learning_trust(
+        &root, signed, /*previous*/ None, now,
+    ))
+}
+
 fn seed(name: &str) -> u8 {
     match name {
         "generator" => 1,
@@ -245,6 +274,24 @@ impl Fixture {
         ));
         let witness = must(LedgerWitnessStore::create(self.file("witness"), binding()));
         let trust = activated_trust();
+        let ledger_directory = self.directory();
+        let witness_directory = self.directory();
+        must(LedgerWriter::from_durable(
+            ledger,
+            witness,
+            trust,
+            &ledger_directory,
+            &witness_directory,
+        ))
+    }
+
+    fn writer_with_trust(&self, trust: ActivatedLearningTrustV1) -> LedgerWriter {
+        let ledger = must(DurableLedger::create(
+            self.file("ledger"),
+            binding(),
+            /*max_records*/ 64,
+        ));
+        let witness = must(LedgerWitnessStore::create(self.file("witness"), binding()));
         let ledger_directory = self.directory();
         let witness_directory = self.directory();
         must(LedgerWriter::from_durable(
@@ -476,6 +523,72 @@ fn production_writer_closes_authenticated_causal_chain_and_witnesses_each_commit
         LearningEvidenceRoleV1::UnlearningAuthority,
         &unlearning_signing_payload_v1(&unlearning),
     );
+    let before_preview = must(writer.snapshot());
+    let before_witness = must(writer.witness_frontier());
+    let preview = writer
+        .preview_unlearning(
+            credit_receipt.chain_digest,
+            &unlearning,
+            &dataset,
+            &unlearning_evidence,
+            /*now*/ 50,
+        )
+        .expect("authenticated canonical no-effect preview");
+    assert_eq!(must(writer.snapshot()), before_preview);
+    assert_eq!(must(writer.witness_frontier()), before_witness);
+    assert_eq!(preview.principal().principal_id, id("privacy-owner"));
+    assert!(
+        writer
+            .preview_unlearning(
+                Digest32::ZERO,
+                &unlearning,
+                &dataset,
+                &unlearning_evidence,
+                /*now*/ 50
+            )
+            .is_err()
+    );
+    assert!(
+        writer
+            .preview_unlearning(
+                credit_receipt.chain_digest,
+                &unlearning,
+                &dataset,
+                &unlearning_evidence,
+                unlearning_evidence.expires_at + 1
+            )
+            .is_err()
+    );
+    let mut substituted = unlearning.clone();
+    substituted.reason_digest = digest("different-reason");
+    assert!(
+        writer
+            .preview_unlearning(
+                credit_receipt.chain_digest,
+                &substituted,
+                &dataset,
+                &unlearning_evidence,
+                /*now*/ 50
+            )
+            .is_err()
+    );
+    let wrong_role = sign(
+        writer.verifier(),
+        "observer",
+        LearningEvidenceRoleV1::Observer,
+        &unlearning_signing_payload_v1(&unlearning),
+    );
+    assert!(
+        writer
+            .preview_unlearning(
+                credit_receipt.chain_digest,
+                &unlearning,
+                &dataset,
+                &wrong_role,
+                /*now*/ 50
+            )
+            .is_err()
+    );
     let receipt = must(writer.append_unlearning(
         credit_receipt.chain_digest,
         unlearning,
@@ -483,6 +596,9 @@ fn production_writer_closes_authenticated_causal_chain_and_witnesses_each_commit
         &unlearning_evidence,
         /*now*/ 50,
     ));
+
+    assert_eq!(receipt.append.event_digest, preview.event_digest());
+    assert_eq!(receipt.source_event_digest, preview.source_event_digest());
 
     let frontier = must(writer.witness_frontier());
     assert_eq!(frontier.anchor.sequence, 5);
@@ -1016,3 +1132,9 @@ mod growth;
 
 #[path = "historical_append_tests.rs"]
 mod historical_append_tests;
+
+#[path = "production_active_trust_tests.rs"]
+mod active_trust_tests;
+
+#[path = "production_binding_audit_tests.rs"]
+mod binding_audit;
