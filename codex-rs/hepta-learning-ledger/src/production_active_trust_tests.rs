@@ -44,6 +44,21 @@ fn writer_with_trust(fixture: &Fixture, trust: ActivatedLearningTrustV1) -> Ledg
     ))
 }
 
+fn writer_file_bytes(
+    writer: &mut LedgerWriter,
+) -> Result<(Vec<u8>, Vec<u8>), ProductionLedgerError> {
+    let LedgerBackend::Durable(ledger) = &mut writer.backend else {
+        return Err(ProductionLedgerError::UnsupportedBackend);
+    };
+    Ok((
+        ledger.bytes_for_test().map_err(DurableLedgerError::from)?,
+        writer
+            .witness
+            .bytes_for_test()
+            .map_err(DurableLedgerError::from)?,
+    ))
+}
+
 #[test]
 fn signed_decision_requires_current_distribution_without_writes_after_expiry()
 -> Result<(), Box<dyn std::error::Error>> {
@@ -66,10 +81,7 @@ fn signed_decision_requires_current_distribution_without_writes_after_expiry()
         writer
             .verifier()
             .verify(LearningEvidenceRoleV1::Generator, &evidence, &payload, now)?;
-        let before = (
-            fs::read(fixture.root.join("ledger"))?,
-            fs::read(fixture.root.join("witness"))?,
-        );
+        let before = writer_file_bytes(&mut writer)?;
         let frontier = writer.witness_frontier()?;
         let result = writer.append_decision(Digest32::ZERO, request, &evidence, now);
         if now == 49 {
@@ -85,13 +97,7 @@ fn signed_decision_requires_current_distribution_without_writes_after_expiry()
             ));
             assert!(writer.records()?.is_empty());
             assert_eq!(writer.witness_frontier()?, frontier);
-            assert_eq!(
-                (
-                    fs::read(fixture.root.join("ledger"))?,
-                    fs::read(fixture.root.join("witness"))?,
-                ),
-                before
-            );
+            assert_eq!(writer_file_bytes(&mut writer)?, before);
         }
     }
     Ok(())
