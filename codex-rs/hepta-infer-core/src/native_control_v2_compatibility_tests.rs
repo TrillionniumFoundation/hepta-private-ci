@@ -580,6 +580,12 @@ fn live_empty_terminal_needs_no_fabricated_output_object() {
         let mut control = DurableInferenceControl::open(&paths.journal, /*capacity*/ 8).unwrap();
         start_bound(&mut control, &fixture, "request-1", "thread-1", "turn-1");
         let observed = terminal_output("thread-1", "turn-1", "");
+        let before = owned_bytes(&mut control.file).unwrap();
+        assert_eq!(
+            control.settle_native("request-1", observed.clone()),
+            Err(Error::InvalidIdentity("native protected output"))
+        );
+        assert_eq!(owned_bytes(&mut control.file).unwrap(), before);
         let settled = control
             .settle_native_authorized(
                 "request-1",
@@ -626,6 +632,32 @@ fn expired_empty_terminal_is_quarantined_and_reopens_without_output_authority() 
             .unwrap();
         let mut observed = terminal_output("thread-1", "turn-1", "");
         observed.owner_authority = lost.owner_authority;
+        let before_rejections = owned_bytes(&mut control.file).unwrap();
+        let mut wrong_turn = observed.clone();
+        wrong_turn.turn_id = "other-turn".to_string();
+        assert_eq!(
+            control.settle_native_authorized(
+                "request-1",
+                &fixture.plan,
+                after_policy,
+                wrong_turn,
+                /*protected_output*/ None
+            ),
+            Err(Error::AssignmentMismatch)
+        );
+        let mut oversized_reason = observed.clone();
+        oversized_reason.stop_reason = Some("x".repeat(4097));
+        assert_eq!(
+            control.settle_native_authorized(
+                "request-1",
+                &fixture.plan,
+                after_policy,
+                oversized_reason,
+                /*protected_output*/ None
+            ),
+            Err(Error::CapacityExceeded)
+        );
+        assert_eq!(owned_bytes(&mut control.file).unwrap(), before_rejections);
         let settled = control
             .settle_native_authorized(
                 "request-1",

@@ -14,6 +14,17 @@ impl DurableInferenceControl {
         if record.observation.as_ref() == Some(&output) {
             return Ok(record.clone());
         }
+        // A bound empty terminal still needs the authorized entrypoint so its
+        // data-policy time is checked. Retain the historical raw-port refusal.
+        if record.execution_binding.is_some()
+            && output.output.is_empty()
+            && output.terminal_observed
+        {
+            if record.dispatch_rejection.is_some() {
+                return Err(Error::InvalidTransition);
+            }
+            return Err(Error::InvalidIdentity("native protected output"));
+        }
         self.commit_native(
             request_id,
             Event::Observe {
