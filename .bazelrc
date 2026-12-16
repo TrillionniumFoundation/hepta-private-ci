@@ -233,6 +233,8 @@ common:ci-windows-cross --extra_toolchains=//:windows_gnullvm_tests_on_msvc_host
 common:ci-v8 --config=ci
 common:ci-v8 --build_metadata=TAG_workflow=v8
 common:ci-v8 --build_metadata=TAG_os=linux
+# Allow 60-second HTTP reads for pinned source archives; keep the existing retry limits.
+common:ci-v8 --http_timeout_scaling=3
 # If the remote artifact proxy is unavailable, retain the pinned checksum locally.
 # This does not change remote execution or cache failure policy.
 common:ci-v8 --experimental_remote_downloader_local_fallback
