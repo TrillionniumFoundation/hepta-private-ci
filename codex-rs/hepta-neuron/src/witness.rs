@@ -85,7 +85,9 @@ pub struct FileAnchorWitnessStore {
 impl FileAnchorWitnessStore {
     #[cfg(test)]
     pub(crate) fn snapshot_bytes(&mut self) -> std::io::Result<Vec<u8>> {
-        let file = self.file.get_mut()
+        let file = self
+            .file
+            .get_mut()
             .map_err(|_| std::io::Error::other("witness mutex is poisoned"))?;
         crate::journal_lock::snapshot_bytes(file)
     }
