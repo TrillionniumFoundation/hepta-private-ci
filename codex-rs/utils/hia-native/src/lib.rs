@@ -89,3 +89,6 @@ pub use digest::wire_digest;
 mod lease_snapshot;
 #[cfg(feature = "operations-lease-snapshot")]
 pub use lease_snapshot::operations_lease_snapshot;
+
+#[cfg(feature = "fd-transfer")]
+pub mod fd_transfer;

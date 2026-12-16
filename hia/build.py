@@ -195,6 +195,8 @@ def git(root, *args):
 
 
 def main():
+    import fd_build
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--hepta-root", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
@@ -207,6 +209,7 @@ def main():
     helper_path = ROOT / "cargo_build.rs"
     helper_bytes = helper_path.read_bytes()
     lock = json.loads(lock_bytes)
+    platform_inputs = fd_build.capture(ROOT, lock)
     expected_bootstrap = lock.get("bootstrap_sha256")
     if (not isinstance(expected_bootstrap, str) or len(expected_bootstrap) != 64
             or any(c not in "0123456789abcdef" for c in expected_bootstrap)):
@@ -237,6 +240,9 @@ def main():
         "bootstrap_generations": [], "modules": {},
         "whole_codex_rewritten": False, "production_dispatch_migrated": False,
     }
+    record["platform_components"] = {}
+    record.update({key: hashlib.sha256(platform_inputs[ROOT / name]).hexdigest()
+                   for key, name in fd_build.INPUTS.items() if ROOT / name in platform_inputs})
     report = output / "build.json"
     report.write_text(json.dumps(record, indent=2) + "\n")
     try:
@@ -262,7 +268,7 @@ def main():
             if record["compiler_sha256"] != expected_bootstrap:
                 raise RuntimeError("native compiler differs from the locked bootstrap SHA256")
             record["compiler_qualification_scope"] = "three generation rebuild; component differential tests separate"
-        source_inputs = {}
+        source_inputs = dict(platform_inputs)
         for name in lock["modules"]:
             source_path = ROOT / f"{name}.hepta"
             source = source_path.read_bytes()
@@ -351,6 +357,14 @@ def main():
             row["library_bytes"] = library.stat().st_size
             row["build_status"] = "built_not_yet_behaviorally_verified"
             record["modules"][name] = row
+        for name in lock.get("platform_components", []):
+            source_path = ROOT / f"{name}.hepta"
+            source = source_path.read_bytes()
+            source_inputs[source_path] = source
+            checked = assemble_program(source)
+            record["platform_components"][name] = fd_build.build(
+                ROOT, output, compiler, source, checked, compile_stage, inspect_selfhost_object,
+                inspect_object_symbols, selfhost_object_source, text_section)
         if git(hepta, "rev-parse", "HEAD") != lock["revision"] or git(hepta, "status", "--porcelain"):
             raise RuntimeError("Hepta checkout changed during build")
         if (lock_path.read_bytes() != lock_bytes or driver_path.read_bytes() != driver_bytes
@@ -369,6 +383,7 @@ def main():
         report_hash = digest(report)
         for name, row in record["modules"].items():
             write_link_receipt(output, name, row, record, report_hash)
+        fd_build.write_receipt(output, record, report_hash)
     print(json.dumps({"status": record["status"], "build_mode": record["build_mode"],
                       "report": str(report), "modules": list(record["modules"])}))
 

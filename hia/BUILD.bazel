@@ -3,9 +3,20 @@ filegroup(
     srcs = glob(["*.hepta"]) + [
         "build.py",
         "cargo_build.rs",
+        "cargo_fd_build.rs",
+        "cargo_fd_elf.rs",
+        "fd_archive.py",
+        "fd_build.py",
+        "fd_transfer.contract.json",
+        "fd_transfer.provenance.json",
+        "fd_transfer_syscalls.S",
         "toolchain.json",
     ],
     visibility = ["//visibility:public"],
 )
 
-exports_files(["cargo_build.rs"])
+exports_files([
+    "cargo_build.rs",
+    "cargo_fd_build.rs",
+    "cargo_fd_elf.rs",
+])
