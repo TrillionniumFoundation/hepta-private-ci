@@ -12,9 +12,7 @@ use codex_hepta_infer_core::durable_control::native::NativeRunRecord;
 use crate::control_port::NativeControlPort;
 use crate::output_protection::NativeOutputProtector;
 use super::NativeBoundaryStatus;
-use super::NativeOwnerAuthority;
 use super::NativeRunOutput;
-use super::NativeRunStatus;
 use super::Result;
 use super::unix_time_ms;
 
@@ -167,35 +165,26 @@ impl NativeRunControl<'_> {
         }
     }
     pub(super) async fn settle_native(
-        &mut self, request_id: &str, output: NativeRunOutput,
+        &mut self, request_id: &str, mut output: NativeRunOutput,
     ) -> Result<NativeRunRecord> {
         match self {
             Self::Direct(control) => Ok(control.settle_native(request_id, output)?),
             Self::Authorized { control, authority } => {
-                let protected_output = if !output.output.is_empty()
+                let observed_at = unix_time_ms()?;
+                if authority.plan.output_policy().delete_after_unix_ms <= observed_at {
+                    output.output.clear();
+                    return Ok(control.settle_native_authorized(
+                        request_id, authority.plan, observed_at, output, None,
+                    ).await?);
+                }
+                let mut protected_output = if !output.output.is_empty()
                     && authority.plan.output_policy().storage_mode == OutputStorageMode::ExternalEncrypted
                 {
                     let protector = authority.output_protector.ok_or("missing native output protector")?;
                     match protector.protect(authority.plan, output.output.as_bytes(), unix_time_ms()?).await {
                         Ok(protected) => Some(protected),
                         Err(error) => {
-                            let quarantine = NativeRunOutput {
-                                thread_id: output.thread_id.clone(),
-                                turn_id: output.turn_id.clone(),
-                                model: output.model.clone(),
-                                model_provider: output.model_provider.clone(),
-                                status: NativeRunStatus::Indeterminate,
-                                boundary_status: NativeBoundaryStatus::Quarantined,
-                                output: String::new(),
-                                observed_output_tokens: output.observed_output_tokens,
-                                terminal_observed: false,
-                                owner_authority: NativeOwnerAuthority::Unverified,
-                                stop_reason: Some(
-                                    format!("output protection failed after effect: {error}")
-                                        .chars().take(1024).collect(),
-                                ),
-                                codex_terminal_correlation_digest: None,
-                            };
+                            let quarantine = quarantine_output_protection_failure(output, &error);
                             control.settle_native_authorized(
                                 request_id, authority.plan, unix_time_ms()?, quarantine, None,
                             ).await?;
@@ -205,12 +194,34 @@ impl NativeRunControl<'_> {
                         }
                     }
                 } else { None };
+                let settled_at = unix_time_ms()?;
+                if authority.plan.output_policy().delete_after_unix_ms <= settled_at {
+                    output.output.clear();
+                    protected_output = None;
+                }
                 Ok(control.settle_native_authorized(
-                    request_id, authority.plan, unix_time_ms()?, output, protected_output,
+                    request_id, authority.plan, settled_at, output, protected_output,
                 ).await?)
             }
         }
     }
+}
+
+fn quarantine_output_protection_failure(
+    mut output: NativeRunOutput,
+    error: &str,
+) -> NativeRunOutput {
+    output.output.clear();
+    output.boundary_status = NativeBoundaryStatus::Quarantined;
+    let note = format!("output protection failed after effect: {error}");
+    let reason = match output.stop_reason.take() {
+        Some(previous) => format!("{previous}; {note}"),
+        None => note,
+    };
+    output.stop_reason = Some(
+        super::truncate_utf8(&reason, super::MAX_STOP_REASON_BYTES).to_string(),
+    );
+    output
 }
 
 #[cfg(test)]

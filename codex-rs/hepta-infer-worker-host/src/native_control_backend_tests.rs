@@ -68,7 +68,11 @@ async fn authorized_live_result_keeps_durable_cancellation_and_storage_policy() 
         let record = control.settle_native(
             "settled", fixture::terminal_output("thread-settled", "turn-1", plaintext),
         ).await?;
-        assert!(record.observation.as_ref().is_some_and(|output| output.output.is_empty()));
+        assert!(record.protected_output.is_some());
+        assert!(record.observation.as_ref().is_some_and(|output|
+            output.output.starts_with("hepta-protected-output-v1:")
+                && !output.output.contains(plaintext)
+        ));
         let live = super::super::control::normalized_live_output(record, Some(plaintext.to_string()))?;
         assert_eq!(live.succeeded(), !cancelled);
         if cancelled {
@@ -128,4 +132,23 @@ async fn authorized_owner_loss_is_retained_without_partial_plaintext() -> Result
     actor.shutdown().await?;
     directory.close()?;
     Ok(())
+}
+
+#[test]
+fn output_protection_failure_keeps_terminal_and_owner_loss_facts() {
+    let mut observed = fixture::terminal_output("thread-protection", "turn-1", "private-text");
+    observed.owner_authority = NativeOwnerAuthority::Lost { reason: "owner changed".to_string() };
+    observed.stop_reason = Some("original stop".to_string());
+    let quarantined = super::quarantine_output_protection_failure(observed.clone(), "vault unavailable");
+    assert!(quarantined.terminal_observed);
+    assert_eq!(quarantined.status, observed.status);
+    assert_eq!(quarantined.owner_authority, observed.owner_authority);
+    assert_eq!(quarantined.codex_terminal_correlation_digest, observed.codex_terminal_correlation_digest);
+    assert_eq!(quarantined.observed_output_tokens, observed.observed_output_tokens);
+    assert_eq!(quarantined.boundary_status, NativeBoundaryStatus::Quarantined);
+    assert!(quarantined.output.is_empty());
+    assert!(!quarantined.succeeded());
+    assert!(quarantined.stop_reason.as_ref().is_some_and(|reason|
+        reason.contains("original stop") && reason.contains("vault unavailable")
+    ));
 }

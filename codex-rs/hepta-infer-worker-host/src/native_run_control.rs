@@ -268,10 +268,8 @@ pub(super) fn normalized_live_output(
     let mut output = record
         .observation
         .ok_or("durable execution settlement omitted its normalized observation")?;
-    if output.succeeded()
-        && let Some(plaintext) = transient_plaintext
-    {
-        output.output = plaintext;
+    if let Some(plaintext) = transient_plaintext {
+        output.output = if output.succeeded() { plaintext } else { String::new() };
     }
     Ok(output)
 }
