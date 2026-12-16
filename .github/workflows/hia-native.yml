@@ -132,6 +132,22 @@ jobs:
           python3 source/hia/validate.py \
             --output "${{ runner.temp }}/hia-native-${{ github.run_id }}-${{ github.run_attempt }}"
 
+      - name: Retain compact qualification evidence
+        if: always()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: "hia-native-evidence-${{ github.run_id }}-${{ github.run_attempt }}"
+          path: |
+            ${{ runner.temp }}/hia-native-${{ github.run_id }}-${{ github.run_attempt }}/summary.json
+            ${{ runner.temp }}/hia-native-${{ github.run_id }}-${{ github.run_attempt }}/logs/*.stdout
+            ${{ runner.temp }}/hia-native-${{ github.run_id }}-${{ github.run_attempt }}/logs/*.stderr
+            ${{ runner.temp }}/hia-native-${{ github.run_id }}-${{ github.run_attempt }}/reports/*.json
+            ${{ runner.temp }}/hia-native-${{ github.run_id }}-${{ github.run_attempt }}/reports/*.xml
+            ${{ runner.temp }}/hia-native-${{ github.run_id }}-${{ github.run_attempt }}/native/build.json
+            ${{ runner.temp }}/hia-native-${{ github.run_id }}-${{ github.run_attempt }}/nextest.toml
+          if-no-files-found: warn
+          retention-days: 14
+
       - name: Retain reports and failures
         if: always()
         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
