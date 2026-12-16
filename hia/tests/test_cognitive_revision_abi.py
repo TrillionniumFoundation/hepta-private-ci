@@ -197,9 +197,11 @@ def run(artifacts, report_path, dependency_target=None, development_build=None,
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
-    mode.add_argument("--artifacts", type=Path)
+    mode.add_argument("--artifacts", "--library-dir", dest="artifacts", type=Path)
     mode.add_argument("--development-build", type=Path,
                       help="explicit development receipt; never grants production admission")
+    parser.add_argument("--build-profile", choices=("current-locked",), default="current-locked",
+                        help="formal admission always binds the complete current module inventory")
     parser.add_argument("--report", type=Path, required=True)
     parser.add_argument("--original-dependency-target", type=Path)
     args = parser.parse_args()
