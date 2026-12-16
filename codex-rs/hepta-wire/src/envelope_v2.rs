@@ -5,6 +5,10 @@ use std::fmt;
 #[path = "hia_native_frame.rs"]
 mod native;
 
+#[cfg(feature = "hia-native")]
+#[path = "hia_native_digest.rs"]
+mod native_digest;
+
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
@@ -15,6 +19,7 @@ const MAGIC: [u8; 4] = *b"HPTA";
 pub const WIRE_V2_VERSION: u16 = 2;
 const HEADER_FIXED_BYTES: usize = 4 + 2 + 2 + 2 + 8 + 32 + 4;
 const MAX_ID_BYTES: usize = 128;
+#[cfg(any(not(feature = "hia-native"), test))]
 const FRAME_DIGEST_DOMAIN: &[u8] = b"HPTA-WIRE-V2\0";
 
 /// HPTA V2 envelope.
@@ -39,7 +44,7 @@ impl WireEnvelopeV2 {
         payload: Vec<u8>,
     ) -> Result<Self, WireV2Error> {
         validate_payload_length(payload.len())?;
-        let frame_digest = compute_frame_digest(&schema, &producer, generation, &payload);
+        let frame_digest = compute_frame_digest(&schema, &producer, generation, &payload)?;
         Ok(Self {
             schema,
             producer,
@@ -108,7 +113,7 @@ impl WireEnvelopeV2 {
         let payload = &encoded[producer_end..payload_end];
 
         let expected = Digest32::from_array(digest);
-        let observed = compute_frame_digest(&schema, &producer, generation, payload);
+        let observed = compute_frame_digest(&schema, &producer, generation, payload)?;
         if observed != expected {
             return Err(WireV2Error::DigestMismatch { expected, observed });
         }
@@ -194,6 +199,25 @@ fn compute_frame_digest(
     producer: &StableId,
     generation: Generation,
     payload: &[u8],
+) -> Result<Digest32, WireV2Error> {
+    #[cfg(feature = "hia-native")]
+    {
+        native_digest::frame_digest(schema, producer, generation, payload)
+    }
+    #[cfg(not(feature = "hia-native"))]
+    {
+        Ok(reference_frame_digest(
+            schema, producer, generation, payload,
+        ))
+    }
+}
+
+#[cfg(any(not(feature = "hia-native"), test))]
+fn reference_frame_digest(
+    schema: &StableId,
+    producer: &StableId,
+    generation: Generation,
+    payload: &[u8],
 ) -> Digest32 {
     let version = WIRE_V2_VERSION.to_be_bytes();
     let schema_bytes = schema.as_str().as_bytes();
@@ -217,7 +241,14 @@ fn compute_frame_digest(
 }
 
 fn parse_id(value: &str) -> Result<StableId, WireV2Error> {
-    StableId::new(value).map_err(|_| WireV2Error::IdentityEncoding)
+    StableId::new(value).map_err(identity_error)
+}
+
+fn identity_error(error: codex_hepta_types::IdentityError) -> WireV2Error {
+    match error {
+        codex_hepta_types::IdentityError::NativeBoundary => WireV2Error::NativeBoundary,
+        _ => WireV2Error::IdentityEncoding,
+    }
 }
 
 fn validate_payload_length(length: usize) -> Result<(), WireV2Error> {
@@ -267,7 +298,7 @@ pub enum WireV2Error {
     Generation,
     PayloadLength,
     LengthMismatch,
-    /// The native ABI rejected the call or returned inconsistent frame metadata.
+    /// The native ABI rejected a frame, identity or digest call, or returned inconsistent metadata.
     NativeBoundary,
     DigestMismatch {
         expected: Digest32,

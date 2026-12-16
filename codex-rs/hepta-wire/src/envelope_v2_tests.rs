@@ -152,3 +152,75 @@ fn v2_header_error_order_precedes_identity_and_digest_checks() -> Result<(), Box
     assert_eq!(WireEnvelopeV2::decode(&encoded)?, envelope);
     Ok(())
 }
+
+#[test]
+fn v2_new_and_decode_match_the_original_digest_across_padding_and_generation_boundaries()
+-> Result<(), Box<dyn Error>> {
+    for schema_length in [1, 31, 55, 64, MAX_ID_BYTES] {
+        for producer_length in [1, 31, 55, 64, MAX_ID_BYTES] {
+            let schema = id(&"s".repeat(schema_length))?;
+            let producer = id(&"p".repeat(producer_length))?;
+            for length in [1, 18, 19, 20, 26, 27, 28, 55, 56, 63, 64, 65, 127, 128, 129] {
+                let payload: Vec<u8> = (0..length)
+                    .map(|index| (index * 17 + length) as u8)
+                    .collect();
+                for raw_generation in [1, 255, 256, u32::MAX as u64, 1 << 63, u64::MAX] {
+                    let generation = Generation::new(raw_generation)?;
+                    let expected = reference_frame_digest(&schema, &producer, generation, &payload);
+                    let envelope = WireEnvelopeV2::new(
+                        schema.clone(),
+                        producer.clone(),
+                        generation,
+                        payload.clone(),
+                    )?;
+                    assert_eq!(envelope.frame_digest(), expected);
+                    assert_eq!(WireEnvelopeV2::decode(&envelope.encode())?, envelope);
+                }
+            }
+        }
+    }
+    Ok(())
+}
+
+#[test]
+fn identity_errors_still_precede_v2_digest_mismatch() -> Result<(), Box<dyn Error>> {
+    let envelope = WireEnvelopeV2::new(
+        id("schema")?,
+        id("producer")?,
+        Generation::new(/*value*/ 1)?,
+        b"payload".to_vec(),
+    )?;
+    let mut encoded = envelope.encode();
+    encoded[18..50].fill(/*value*/ 0);
+    for position in [54, 60] {
+        for invalid in [0, b' ', 0xff] {
+            let mut changed = encoded.clone();
+            changed[position] = invalid;
+            assert_eq!(
+                WireEnvelopeV2::decode(&changed),
+                Err(WireV2Error::IdentityEncoding)
+            );
+        }
+    }
+    assert_eq!(
+        WireEnvelopeV2::decode(&encoded),
+        Err(WireV2Error::DigestMismatch {
+            expected: Digest32::ZERO,
+            observed: reference_frame_digest(
+                envelope.schema(),
+                envelope.producer(),
+                envelope.generation(),
+                envelope.payload(),
+            ),
+        }),
+    );
+    Ok(())
+}
+
+#[test]
+fn identity_native_boundary_is_distinct_from_noncanonical_input() {
+    assert_eq!(
+        identity_error(codex_hepta_types::IdentityError::NativeBoundary),
+        WireV2Error::NativeBoundary,
+    );
+}
