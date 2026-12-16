@@ -25,6 +25,7 @@ const CHAIN_DIGEST_DOMAIN: &[u8] = b"hepta.learning-artifact.chain.v1";
 struct ArtifactEntry {
     manifest: ArtifactManifest,
     state: ArtifactState,
+    registered_at: usize,
 }
 
 /// Immutable lineage registry. It can classify candidates as eligible but has
@@ -133,6 +134,14 @@ impl ArtifactRegistry {
     #[must_use]
     pub fn records(&self) -> &[ArtifactRecord] {
         &self.records
+    }
+
+    /// Current validated tail without copying the registry; this grants no authority.
+    #[must_use]
+    pub fn head_digest(&self) -> Digest32 {
+        self.records
+            .last()
+            .map_or(Digest32::ZERO, |record| record.chain_digest)
     }
 
     #[must_use]
@@ -252,6 +261,12 @@ impl ArtifactRegistry {
         Ok(())
     }
 
+    pub(crate) fn registered_before(&self, artifact_id: &StableId, position: usize) -> bool {
+        self.artifacts
+            .get(artifact_id)
+            .is_some_and(|entry| entry.registered_at < position)
+    }
+
     fn lineage_is_eligible(&self, artifact_id: &StableId) -> bool {
         let mut current = Some(artifact_id);
         let mut visited = BTreeSet::new();
@@ -280,6 +295,7 @@ impl ArtifactRegistry {
                     ArtifactEntry {
                         manifest: manifest.clone(),
                         state: ArtifactState::Candidate,
+                        registered_at: self.records.len(),
                     },
                 );
             }
