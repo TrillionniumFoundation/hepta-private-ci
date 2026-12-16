@@ -198,7 +198,9 @@ async fn pure_decision_rejection_rolls_back_real_writer_source_staging() {
         .fetch_one(&store.pool)
         .await
         .expect("before");
-    draft.content.clear();
+    draft.content = "staged source".to_string();
+    draft.citations.clear();
+    draft.valid_to_unix_seconds = Some(draft.valid_from_unix_seconds);
     let correction_source = source(
         CognitiveScope::AgentPrivate,
         "rejected-revision-source",
@@ -207,7 +209,7 @@ async fn pure_decision_rejection_rolls_back_real_writer_source_staging() {
     assert!(
         matches!(store.correct_with_kg(&access, &id, /*expected_revision*/ 1,
         &correction_source, &draft, &KgFactSetDraft::default()).await,
-        Err(CognitiveStoreError::Invalid(message)) if message == "memory content must contain 1..=65536 bytes")
+        Err(CognitiveStoreError::Invalid(message)) if message == "memory valid_to must be after valid_from")
     );
     let after: (i64, i64, i64) = sqlx::query_as(count)
         .fetch_one(&store.pool)
