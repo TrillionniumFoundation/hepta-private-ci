@@ -35,6 +35,9 @@ use crate::PreparedIntent;
 use crate::ReconciliationOutcome;
 use crate::ReconciliationReceiptV1;
 
+#[path = "durable_dispatch.rs"]
+mod dispatch;
+
 static MIGRATOR: sqlx::migrate::Migrator = sqlx::migrate!("./migrations");
 
 const OPERATION_SELECT: &str = r#"
@@ -550,42 +553,9 @@ impl DurableOperationStore {
             .await
             .map_err(sqlx_error)?;
         let now = now_millis()?;
-        require_current_lease(&mut tx, claim, now).await?;
-        let operation =
-            load_operation_tx(&mut tx, &claim.intent.scope_id, &claim.intent.operation_id)
-                .await?
-                .ok_or_else(|| DurableOperationError::Missing(claim.intent.operation_id.clone()))?;
-        if operation.state == DurableOperationState::Dispatched
-            && operation.dispatch_digest == Some(dispatch_digest)
-        {
-            tx.commit().await.map_err(sqlx_error)?;
-            return Ok(operation);
-        }
-        if operation.state != DurableOperationState::Dispatching {
-            return Err(DurableOperationError::InvalidTransition {
-                from: operation.state,
-                to: "dispatched",
-            });
-        }
-        let revision = next_revision(operation.revision)?;
-        sqlx::query(
-            "UPDATE operation_ledger SET state = 'dispatched', dispatch_digest = ?,
-             revision = ?, updated_at_ms = ? WHERE scope_id = ? AND operation_id = ?",
-        )
-        .bind(dispatch_digest.as_array().as_slice())
-        .bind(to_i64(revision)?)
-        .bind(now)
-        .bind(claim.intent.scope_id.as_str())
-        .bind(claim.intent.operation_id.as_str())
-        .execute(&mut *tx)
-        .await
-        .map_err(sqlx_error)?;
-        let operation =
-            load_operation_tx(&mut tx, &claim.intent.scope_id, &claim.intent.operation_id)
-                .await?
-                .ok_or_else(|| DurableOperationError::Missing(claim.intent.operation_id.clone()))?;
+        let result = dispatch::record_dispatch_tx(&mut tx, claim, dispatch_digest, now).await?;
         tx.commit().await.map_err(sqlx_error)?;
-        Ok(operation)
+        Ok(result)
     }
 
     pub async fn acknowledge_outbox(
@@ -602,55 +572,8 @@ impl DurableOperationStore {
             .await
             .map_err(sqlx_error)?;
         let now = now_millis()?;
-        let status = load_outbox_tx(
-            &mut tx,
-            &claim.intent.destination,
-            &claim.intent.scope_id,
-            &claim.intent.operation_id,
-        )
-        .await?
-        .ok_or_else(|| DurableOperationError::Missing(claim.intent.operation_id.clone()))?;
-        if status.state == DurableOutboxState::Acknowledged {
-            if status.acknowledgement_digest == Some(acknowledgement_digest) {
-                tx.commit().await.map_err(sqlx_error)?;
-                return Ok(());
-            }
-            return Err(DurableOperationError::Conflict(
-                claim.intent.operation_id.clone(),
-            ));
-        }
-        require_current_lease(&mut tx, claim, now).await?;
-        let operation =
-            load_operation_tx(&mut tx, &claim.intent.scope_id, &claim.intent.operation_id)
-                .await?
-                .ok_or_else(|| DurableOperationError::Missing(claim.intent.operation_id.clone()))?;
-        if operation.state != DurableOperationState::Dispatched {
-            return Err(DurableOperationError::InvalidTransition {
-                from: operation.state,
-                to: "outbox_acknowledged",
-            });
-        }
-        let fence = status
-            .fence
-            .checked_add(1)
-            .ok_or(DurableOperationError::Capacity)?;
-        sqlx::query(
-            "UPDATE cross_owner_outbox SET state = 'acked', fence = ?, worker_id = NULL,
-             lease_until_ms = NULL, acknowledgement_digest = ?, updated_at_ms = ?, terminal_at_ms = ?
-             WHERE destination = ? AND scope_id = ? AND operation_id = ?",
-        )
-        .bind(to_i64(fence)?)
-        .bind(acknowledgement_digest.as_array().as_slice())
-        .bind(now)
-        .bind(now)
-        .bind(claim.intent.destination.as_str())
-        .bind(claim.intent.scope_id.as_str())
-        .bind(claim.intent.operation_id.as_str())
-        .execute(&mut *tx)
-        .await
-        .map_err(sqlx_error)?;
-        tx.commit().await.map_err(sqlx_error)?;
-        Ok(())
+        dispatch::acknowledge_outbox_tx(&mut tx, claim, acknowledgement_digest, now).await?;
+        tx.commit().await.map_err(sqlx_error)
     }
 
     pub async fn mark_indeterminate(
@@ -667,71 +590,9 @@ impl DurableOperationStore {
             .await
             .map_err(sqlx_error)?;
         let now = now_millis()?;
-        let operation =
-            load_operation_tx(&mut tx, &claim.intent.scope_id, &claim.intent.operation_id)
-                .await?
-                .ok_or_else(|| DurableOperationError::Missing(claim.intent.operation_id.clone()))?;
-        if operation.state == DurableOperationState::Indeterminate
-            && operation.indeterminate_digest == Some(reason_digest)
-        {
-            tx.commit().await.map_err(sqlx_error)?;
-            return Ok(operation);
-        }
-        require_current_lease(&mut tx, claim, now).await?;
-        if !matches!(
-            operation.state,
-            DurableOperationState::Dispatching | DurableOperationState::Dispatched
-        ) {
-            return Err(DurableOperationError::InvalidTransition {
-                from: operation.state,
-                to: "indeterminate",
-            });
-        }
-        let revision = next_revision(operation.revision)?;
-        let status = load_outbox_tx(
-            &mut tx,
-            &claim.intent.destination,
-            &claim.intent.scope_id,
-            &claim.intent.operation_id,
-        )
-        .await?
-        .ok_or_else(|| DurableOperationError::Missing(claim.intent.operation_id.clone()))?;
-        let fence = status
-            .fence
-            .checked_add(1)
-            .ok_or(DurableOperationError::Capacity)?;
-        sqlx::query(
-            "UPDATE operation_ledger SET state = 'indeterminate', indeterminate_digest = ?,
-             revision = ?, updated_at_ms = ? WHERE scope_id = ? AND operation_id = ?",
-        )
-        .bind(reason_digest.as_array().as_slice())
-        .bind(to_i64(revision)?)
-        .bind(now)
-        .bind(claim.intent.scope_id.as_str())
-        .bind(claim.intent.operation_id.as_str())
-        .execute(&mut *tx)
-        .await
-        .map_err(sqlx_error)?;
-        sqlx::query(
-            "UPDATE cross_owner_outbox SET state = 'indeterminate', fence = ?, worker_id = NULL,
-             lease_until_ms = NULL, updated_at_ms = ?, terminal_at_ms = ?
-             WHERE destination = ? AND scope_id = ? AND operation_id = ?",
-        )
-        .bind(to_i64(fence)?)
-        .bind(now)
-        .bind(now)
-        .bind(claim.intent.destination.as_str())
-        .bind(claim.intent.scope_id.as_str())
-        .bind(claim.intent.operation_id.as_str())
-        .execute(&mut *tx)
-        .await
-        .map_err(sqlx_error)?;
-        let operation =
-            load_operation_tx(&mut tx, &claim.intent.scope_id, &claim.intent.operation_id)
-                .await?
-                .ok_or_else(|| DurableOperationError::Missing(claim.intent.operation_id.clone()))?;
+        let result = dispatch::mark_indeterminate_tx(&mut tx, claim, reason_digest, now).await?;
         tx.commit().await.map_err(sqlx_error)?;
-        Ok(operation)
+        Ok(result)
     }
 
     pub async fn release_not_dispatched(
@@ -756,63 +617,9 @@ impl DurableOperationStore {
             .await
             .map_err(sqlx_error)?;
         let now = now_millis()?;
-        let next_eligible = now
-            .checked_add(i64::try_from(retry_ms).map_err(|_| DurableOperationError::Capacity)?)
-            .ok_or(DurableOperationError::Capacity)?;
-        require_current_lease(&mut tx, claim, now).await?;
-        let operation =
-            load_operation_tx(&mut tx, &claim.intent.scope_id, &claim.intent.operation_id)
-                .await?
-                .ok_or_else(|| DurableOperationError::Missing(claim.intent.operation_id.clone()))?;
-        if operation.state != DurableOperationState::Dispatching {
-            return Err(DurableOperationError::InvalidTransition {
-                from: operation.state,
-                to: "prepared",
-            });
-        }
-        let revision = next_revision(operation.revision)?;
-        let status = load_outbox_tx(
-            &mut tx,
-            &claim.intent.destination,
-            &claim.intent.scope_id,
-            &claim.intent.operation_id,
-        )
-        .await?
-        .ok_or_else(|| DurableOperationError::Missing(claim.intent.operation_id.clone()))?;
-        let fence = status
-            .fence
-            .checked_add(1)
-            .ok_or(DurableOperationError::Capacity)?;
-        sqlx::query(
-            "UPDATE operation_ledger SET state = 'prepared', authority_epoch = NULL,
-             authority_digest = NULL, dispatch_digest = NULL, indeterminate_digest = NULL,
-             revision = ?, writer_fence = ?, updated_at_ms = ?
-             WHERE scope_id = ? AND operation_id = ?",
-        )
-        .bind(to_i64(revision)?)
-        .bind(to_i64(fence)?)
-        .bind(now)
-        .bind(claim.intent.scope_id.as_str())
-        .bind(claim.intent.operation_id.as_str())
-        .execute(&mut *tx)
-        .await
-        .map_err(sqlx_error)?;
-        sqlx::query(
-            "UPDATE cross_owner_outbox SET state = 'queued', fence = ?, worker_id = NULL,
-             lease_until_ms = NULL, next_eligible_at_ms = ?, updated_at_ms = ?
-             WHERE destination = ? AND scope_id = ? AND operation_id = ?",
-        )
-        .bind(to_i64(fence)?)
-        .bind(next_eligible)
-        .bind(now)
-        .bind(claim.intent.destination.as_str())
-        .bind(claim.intent.scope_id.as_str())
-        .bind(claim.intent.operation_id.as_str())
-        .execute(&mut *tx)
-        .await
-        .map_err(sqlx_error)?;
-        tx.commit().await.map_err(sqlx_error)?;
-        Ok(())
+        dispatch::release_not_dispatched_tx(&mut tx, claim, reason_digest, retry_after, now)
+            .await?;
+        tx.commit().await.map_err(sqlx_error)
     }
 
     /// Settle a dispatched or unknown operation only from independently supplied
