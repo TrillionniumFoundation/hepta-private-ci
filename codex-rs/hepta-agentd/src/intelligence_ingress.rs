@@ -8,8 +8,8 @@
 
 use codex_hepta_intelligence::CanonicalIntelligenceError;
 use codex_hepta_intelligence::CanonicalIntelligenceRunRequestV1;
-use codex_hepta_intelligence::build_legal_candidates;
 use codex_hepta_intelligence::IntuitionQualificationEvidenceV2;
+use codex_hepta_intelligence::build_legal_candidates;
 use codex_hepta_intuition::AssignmentCommitmentV2;
 use codex_hepta_intuition::CanonicalPolicyProfileV1;
 use codex_hepta_intuition::ScoringCommitmentV2;
