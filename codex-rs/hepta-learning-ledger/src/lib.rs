@@ -132,6 +132,7 @@ pub use production::HistoricalAppendStateV1;
 pub use production::LedgerWriter;
 pub use production::ProductionDecisionV2;
 pub use production::ProductionLedgerError;
+pub use production::RetainedUnlearningLineageV1;
 pub use production::TerminalFeedbackProjectionV1;
 pub use production::TerminalFeedbackSampleV1;
 pub use production::UnlearningLineagePreviewV1;

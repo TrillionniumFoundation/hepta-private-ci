@@ -1138,3 +1138,6 @@ mod active_trust_tests;
 
 #[path = "production_binding_audit_tests.rs"]
 mod binding_audit;
+
+#[path = "production_unlearning_recovery_tests.rs"]
+mod production_unlearning_recovery_tests;
