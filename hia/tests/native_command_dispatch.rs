@@ -2,8 +2,8 @@
 
 #[macro_use]
 mod command_dispatch_fixtures;
-use command_dispatch_fixtures::Case;
 use command_dispatch_fixtures::scenarios;
+use command_dispatch_fixtures::Case;
 use serde_json::json;
 use std::os::unix::ffi::OsStringExt;
 

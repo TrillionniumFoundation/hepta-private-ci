@@ -180,19 +180,15 @@ fn main() {
         }
     }
     let direct_error = native::direct("http://bad", Some(" "));
-    assert!(
-        direct_error["result"]["Err"]["display"]
-            .as_str()
-            .unwrap_or_else(|| panic!("missing direct error"))
-            .contains("without scheme or path")
-    );
+    assert!(direct_error["result"]["Err"]["display"]
+        .as_str()
+        .unwrap_or_else(|| panic!("missing direct error"))
+        .contains("without scheme or path"));
     let parser_error = native::parse("http://bad", "https", "allow", Some(" "));
-    assert!(
-        parser_error["result"]["Err"]["display"]
-            .as_str()
-            .unwrap_or_else(|| panic!("missing parser error"))
-            .contains("justification cannot be empty")
-    );
+    assert!(parser_error["result"]["Err"]["display"]
+        .as_str()
+        .unwrap_or_else(|| panic!("missing parser error"))
+        .contains("justification cannot be empty"));
     let suffix = hia_native_network_host::normalize(" [a]oops ")
         .expect_err("suffix must be rejected")
         .to_string();

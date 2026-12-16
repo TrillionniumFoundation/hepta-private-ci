@@ -1,5 +1,8 @@
 //! Transport-only public API driver. All update algorithms and types come from
 //! the complete original or actual feature-selected production crate.
+use codex_apply_patch::apply_hunks;
+use codex_apply_patch::apply_patch_with_options;
+use codex_apply_patch::verify_apply_patch_args_with_mode;
 use codex_apply_patch::AppliedPatchDelta;
 use codex_apply_patch::ApplyPatchArgs;
 use codex_apply_patch::ApplyPatchError;
@@ -9,9 +12,6 @@ use codex_apply_patch::ApplyPatchOptions;
 use codex_apply_patch::Hunk;
 use codex_apply_patch::MaybeApplyPatchVerified;
 use codex_apply_patch::UpdateFileChunk;
-use codex_apply_patch::apply_hunks;
-use codex_apply_patch::apply_patch_with_options;
-use codex_apply_patch::verify_apply_patch_args_with_mode;
 use codex_exec_server::LOCAL_FS;
 use codex_utils_path_uri::PathUri;
 use std::io::Read;

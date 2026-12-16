@@ -3,12 +3,12 @@
 //! by this driver. All fixture paths and patches belong to a fixed local corpus.
 mod observed_fs;
 
+use codex_apply_patch::apply_patch_with_options;
 use codex_apply_patch::AppliedPatchDelta;
 use codex_apply_patch::AppliedPatchFileChange;
 use codex_apply_patch::ApplyPatchError;
 use codex_apply_patch::ApplyPatchFileUpdateMode;
 use codex_apply_patch::ApplyPatchOptions;
-use codex_apply_patch::apply_patch_with_options;
 use codex_exec_server::FileSystemSandboxContext;
 use codex_exec_server::LOCAL_FS;
 use codex_utils_path_uri::PathUri;

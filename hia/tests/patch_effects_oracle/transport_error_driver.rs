@@ -1,9 +1,9 @@
 //! Observe the public API when its own native planner reports a transport error.
 //! Every filesystem operation uses LOCAL_FS in one newly created fixture folder.
+use codex_apply_patch::apply_hunks;
 use codex_apply_patch::ApplyPatchError;
 use codex_apply_patch::Hunk;
 use codex_apply_patch::UpdateFileChunk;
-use codex_apply_patch::apply_hunks;
 use codex_exec_server::LOCAL_FS;
 use codex_utils_path_uri::PathUri;
 use std::path::PathBuf;
@@ -167,7 +167,10 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     println!("stdout_hex={}", hex(&stdout));
     println!("stderr_hex={}", hex(&stderr));
     println!("planner_call_attempts={}", CALLS.load(Ordering::SeqCst));
-    println!("native_forwarded_calls={}", FORWARDED.load(Ordering::SeqCst));
+    println!(
+        "native_forwarded_calls={}",
+        FORWARDED.load(Ordering::SeqCst)
+    );
     for name in ["first.txt", "source.txt", "target.txt"] {
         match std::fs::read(directory.join(name)) {
             Ok(bytes) => println!("file_{name}={}", hex(&bytes)),

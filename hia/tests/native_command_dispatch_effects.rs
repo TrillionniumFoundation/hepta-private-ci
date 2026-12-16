@@ -2,9 +2,9 @@
 
 #[macro_use]
 mod command_dispatch_fixtures;
+use command_dispatch_fixtures::log;
 use command_dispatch_fixtures::Case;
 use command_dispatch_fixtures::Trace;
-use command_dispatch_fixtures::log;
 use serde_json::json;
 
 dispatch_owner!(old, original);

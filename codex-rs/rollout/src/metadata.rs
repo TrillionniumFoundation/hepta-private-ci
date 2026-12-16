@@ -82,8 +82,11 @@ pub fn builder_from_items(
     let file_name = rollout_path.file_name()?.to_str()?;
     let file_name = RolloutFileName::parse(file_name)?;
     let created_ts = file_name.timestamp();
-    let created_at = codex_utils_time::Timestamp::from_timestamp(created_ts.unix_timestamp(), /*nanoseconds*/ 0)?
-        .with_nanosecond(/*nanoseconds*/ 0)?;
+    let created_at = codex_utils_time::Timestamp::from_timestamp(
+        created_ts.unix_timestamp(),
+        /*nanoseconds*/ 0,
+    )?
+    .with_nanosecond(/*nanoseconds*/ 0)?;
     Some(ThreadMetadataBuilder::new(
         file_name.thread_id(),
         rollout_path.to_path_buf(),

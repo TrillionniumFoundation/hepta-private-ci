@@ -146,12 +146,16 @@ async fn dispatch_boundary_failure_stops_before_a_queued_completion() {
         /*redact_provider_diagnostics*/ false,
         |_, _| {
             dispatches += 1;
-            Err(super::ResponsesEventError::Boundary("rejected native reply"))
+            Err(super::ResponsesEventError::Boundary(
+                "rejected native reply",
+            ))
         },
     )
     .await;
     assert_eq!(
-        result.expect_err("boundary rejection must terminate the stream").to_string(),
+        result
+            .expect_err("boundary rejection must terminate the stream")
+            .to_string(),
         "stream error: response dispatch boundary: rejected native reply",
     );
     assert_eq!(dispatches, 1);

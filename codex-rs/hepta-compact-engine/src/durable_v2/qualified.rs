@@ -838,7 +838,8 @@ pub fn build_qualified_candidate(
             deleted_input_digests.push(head.digest());
             deleted_records = checked_add(deleted_records, /*right*/ 1)?;
             if protected.contains(&record_id) {
-                protected_deleted_records = checked_add(protected_deleted_records, /*right*/ 1)?;
+                protected_deleted_records =
+                    checked_add(protected_deleted_records, /*right*/ 1)?;
             }
         } else {
             live_heads.push(head);

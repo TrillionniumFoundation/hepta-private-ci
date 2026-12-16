@@ -1963,8 +1963,16 @@ fn row_from_app_server_thread(thread: Thread) -> Option<Row> {
         },
         thread_id: Some(thread_id),
         thread_name: thread.name,
-        created_at: codex_utils_time::Timestamp::from_timestamp(thread.created_at, /*nanoseconds*/ 0).map(|dt| dt),
-        updated_at: codex_utils_time::Timestamp::from_timestamp(thread.updated_at, /*nanoseconds*/ 0).map(|dt| dt),
+        created_at: codex_utils_time::Timestamp::from_timestamp(
+            thread.created_at,
+            /*nanoseconds*/ 0,
+        )
+        .map(|dt| dt),
+        updated_at: codex_utils_time::Timestamp::from_timestamp(
+            thread.updated_at,
+            /*nanoseconds*/ 0,
+        )
+        .map(|dt| dt),
         cwd: Some(thread.cwd.to_path_buf()),
         git_branch: thread.git_info.and_then(|git_info| git_info.branch),
     })
