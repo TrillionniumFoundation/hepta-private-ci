@@ -54,7 +54,9 @@ impl Error for NativeAbiError {}
     feature = "wire-negotiation",
     feature = "wire-frame",
     feature = "types-fixed",
-    feature = "types-identity"
+    feature = "types-identity",
+    feature = "wire-digest",
+    feature = "operations-lease-snapshot"
 ))]
 mod borrowed;
 #[cfg(feature = "wire-negotiation")]
@@ -77,3 +79,13 @@ pub use fixed::types_fixed;
 mod identity;
 #[cfg(feature = "types-identity")]
 pub use identity::types_identity;
+
+#[cfg(feature = "wire-digest")]
+mod digest;
+#[cfg(feature = "wire-digest")]
+pub use digest::wire_digest;
+
+#[cfg(feature = "operations-lease-snapshot")]
+mod lease_snapshot;
+#[cfg(feature = "operations-lease-snapshot")]
+pub use lease_snapshot::operations_lease_snapshot;

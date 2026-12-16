@@ -13,4 +13,10 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_TYPES_IDENTITY").is_some() {
         link_native("types_identity");
     }
+    if std::env::var_os("CARGO_FEATURE_WIRE_DIGEST").is_some() {
+        link_native("wire_digest");
+    }
+    if std::env::var_os("CARGO_FEATURE_OPERATIONS_LEASE_SNAPSHOT").is_some() {
+        link_native("operations_lease_snapshot");
+    }
 }
