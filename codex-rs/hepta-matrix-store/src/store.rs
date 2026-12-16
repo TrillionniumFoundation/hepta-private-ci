@@ -671,6 +671,18 @@ impl MatrixDurableStore {
         if draft.binding_revision == 0 || draft.generation == 0 {
             return Err(MatrixDurableError::Invalid);
         }
+        // Quarantine denies fresh ingress before source replay or collision
+        // classification can bypass the scope's durable refusal.
+        if crate::quarantine::is_scope_quarantined_tx(
+            transaction,
+            &draft.room_id,
+            draft.binding_revision,
+            draft.generation,
+        )
+        .await?
+        {
+            return Err(MatrixDurableError::AccessDenied);
+        }
         let v2_kind = sqlx::query_scalar::<_, String>(
             "SELECT mutation_kind FROM matrix_sync_mutations_v2 WHERE source_event_id = ?",
         )
@@ -833,6 +845,25 @@ impl MatrixDurableStore {
         begun_at_ms: u64,
     ) -> Result<InboxDispatchRecord, MatrixDurableError> {
         let mut transaction = self.pool.begin().await.map_err(unavailable)?;
+        // The public inbox view hides quarantined rows. Consult their retained
+        // scope first so that quarantine cannot be misclassified as absence.
+        let quarantined: i64 = sqlx::query_scalar(
+            "SELECT EXISTS(
+                SELECT 1 FROM inbox_events AS inbox
+                JOIN matrix_redaction_quarantines AS quarantine
+                  ON quarantine.room_id = inbox.room_id
+                 AND quarantine.binding_revision = inbox.binding_revision
+                 AND quarantine.generation = inbox.generation
+                WHERE inbox.event_id = ?
+             )",
+        )
+        .bind(event_id.as_str())
+        .fetch_one(&mut *transaction)
+        .await
+        .map_err(unavailable)?;
+        if quarantined == 1 {
+            return Err(MatrixDurableError::AccessDenied);
+        }
         let inbox = inbox_by_event_tx(&mut transaction, event_id)
             .await?
             .ok_or(MatrixDurableError::Conflict)?;
