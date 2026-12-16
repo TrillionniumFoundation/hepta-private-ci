@@ -13,5 +13,10 @@ doctest = false
 [lints]
 workspace = true
 
+[features]
+default = []
+hia-native = ["dep:codex-utils-hia-native", "codex-utils-hia-native/wire-negotiation"]
+
 [dependencies]
 codex-hepta-types = { workspace = true }
+codex-utils-hia-native = { workspace = true, optional = true }
