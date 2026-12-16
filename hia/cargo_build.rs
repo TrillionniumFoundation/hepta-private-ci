@@ -1,5 +1,3 @@
-include!("cargo_fd_build.rs");
-
 // Shared build-script support. Validates input/artifact identity, not compiler
 // correctness or authenticity against a malicious owner of the whole build.
 
@@ -368,10 +366,6 @@ pub fn link_native(module: &str) {
         .find(|p| p.join("hia/toolchain.json").is_file())
         .unwrap_or_else(|| panic!("HIA source root"))
         .join("hia");
-    if module == "fd_transfer" {
-        hia_link_fd(&root, &dir);
-        return;
-    }
     let receipt_bytes = hia_read(&dir.join(format!("{module}.link")));
     assert!(
         receipt_bytes.is_ascii()

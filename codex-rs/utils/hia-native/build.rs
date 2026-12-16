@@ -1,4 +1,5 @@
 include!("../../../hia/cargo_build.rs");
+include!("../../../hia/cargo_fd_build.rs");
 
 fn main() {
     if std::env::var_os("CARGO_FEATURE_WIRE_NEGOTIATION").is_some() {
@@ -20,6 +21,6 @@ fn main() {
         link_native("operations_lease_snapshot");
     }
     if std::env::var_os("CARGO_FEATURE_FD_TRANSFER").is_some() {
-        link_native("fd_transfer");
+        link_native_fd("fd_transfer");
     }
 }

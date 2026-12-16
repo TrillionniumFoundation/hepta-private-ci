@@ -9,23 +9,33 @@ fn hia_fd_members(data: &[u8]) -> (&[u8], &[u8]) {
     let mut members = Vec::new();
     while at < data.len() {
         let header = data
-            .get(at..at.checked_add(60).expect("FD archive header"))
-            .expect("truncated FD archive header");
+            .get(
+                at..at
+                    .checked_add(60)
+                    .unwrap_or_else(|| panic!("FD archive header")),
+            )
+            .unwrap_or_else(|| panic!("truncated FD archive header"));
         assert_eq!(&header[58..], b"`\n", "FD archive header");
         let name = std::str::from_utf8(&header[..16])
-            .expect("FD member name")
+            .unwrap_or_else(|_| panic!("FD member name"))
             .trim_end_matches(' ');
         let digits = std::str::from_utf8(&header[48..58])
-            .expect("FD member size")
+            .unwrap_or_else(|_| panic!("FD member size"))
             .trim_matches(' ');
         assert!(
             !digits.is_empty() && digits.bytes().all(|v| v.is_ascii_digit()),
             "FD member size"
         );
-        let size: usize = digits.parse().expect("FD member size overflow");
+        let size: usize = digits
+            .parse()
+            .unwrap_or_else(|_| panic!("FD member size overflow"));
         at += 60;
-        let end = at.checked_add(size).expect("FD member extent");
-        let payload = data.get(at..end).expect("truncated FD member");
+        let end = at
+            .checked_add(size)
+            .unwrap_or_else(|| panic!("FD member extent"));
+        let payload = data
+            .get(at..end)
+            .unwrap_or_else(|| panic!("truncated FD member"));
         if name == "/" {
             index_count += 1;
             assert!(index_count <= 1, "duplicate FD symbol index");
@@ -43,7 +53,7 @@ fn hia_fd_members(data: &[u8]) -> (&[u8], &[u8]) {
         }
         at = end
             .checked_add(size % 2)
-            .expect("FD archive padding overflow");
+            .unwrap_or_else(|| panic!("FD archive padding overflow"));
     }
     assert_eq!(at, data.len());
     assert_eq!(members.len(), 2, "FD two-member inventory");
@@ -99,16 +109,21 @@ fn hia_fd_adapter_text(data: &[u8]) -> &[u8] {
     let payload = |row: [usize; 10]| {
         assert_eq!(row[3], 0, "FD section address");
         assert!(row[4] >= 64, "FD section offset");
-        let end = row[4].checked_add(row[5]).expect("FD section overflow");
+        let end = row[4]
+            .checked_add(row[5])
+            .unwrap_or_else(|| panic!("FD section overflow"));
         assert!(end <= table, "FD section outside payload");
-        data.get(row[4]..end).expect("FD section extent")
+        data.get(row[4]..end)
+            .unwrap_or_else(|| panic!("FD section extent"))
     };
     let name = |strings: &[u8], offset: usize, expected: &str| {
-        let tail = strings.get(offset..).expect("FD string offset");
+        let tail = strings
+            .get(offset..)
+            .unwrap_or_else(|| panic!("FD string offset"));
         let end = tail
             .iter()
             .position(|v| *v == 0)
-            .expect("FD string terminator");
+            .unwrap_or_else(|| panic!("FD string terminator"));
         assert_eq!(&tail[..end], expected.as_bytes(), "FD name");
     };
     let names = payload(rows[8]);

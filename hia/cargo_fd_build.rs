@@ -49,10 +49,10 @@ fn hia_link_fd(root: &std::path::Path, dir: &std::path::Path) {
         raw.is_ascii() && !raw.contains(&b'\r') && raw.ends_with(b"\n"),
         "FD canonical receipt"
     );
-    let text = std::str::from_utf8(&raw).expect("FD ASCII receipt");
+    let text = std::str::from_utf8(&raw).unwrap_or_else(|_| panic!("FD ASCII receipt"));
     let lines: Vec<_> = text
         .strip_suffix('\n')
-        .expect("FD receipt newline")
+        .unwrap_or_else(|| panic!("FD receipt newline"))
         .split('\n')
         .collect();
     assert_eq!(lines[0], "codex.hia.fd-static-link.v1");
@@ -61,11 +61,15 @@ fn hia_link_fd(root: &std::path::Path, dir: &std::path::Path) {
     for (key, line) in HIA_FD_FIELDS.iter().zip(&lines[1..]) {
         let value = line
             .strip_prefix(&format!("{key}="))
-            .expect("FD field order");
+            .unwrap_or_else(|| panic!("FD field order"));
         assert!(!value.is_empty(), "FD empty field");
         values.insert(*key, value);
     }
-    let get = |key| *values.get(key).expect("FD receipt field");
+    let get = |key| {
+        *values
+            .get(key)
+            .unwrap_or_else(|| panic!("FD receipt field"))
+    };
     for (key, expected) in [
         ("module", "fd_transfer"),
         ("target", "x86_64-unknown-linux-gnu"),
@@ -82,7 +86,7 @@ fn hia_link_fd(root: &std::path::Path, dir: &std::path::Path) {
         assert_eq!(get(key), expected, "FD fixed profile {key}");
     }
     let lock = hia_checked(&root.join("toolchain.json"), get("toolchain_lock_sha256"));
-    let lock = std::str::from_utf8(&lock).expect("FD toolchain JSON");
+    let lock = std::str::from_utf8(&lock).unwrap_or_else(|_| panic!("FD toolchain JSON"));
     for (key, value) in [
         ("revision", get("revision")),
         ("target", get("target")),
@@ -102,7 +106,7 @@ fn hia_link_fd(root: &std::path::Path, dir: &std::path::Path) {
         hia_checked(&root.join(file), get(key));
     }
     let report = hia_checked(&dir.join("build.json"), get("build_report_sha256"));
-    let report = std::str::from_utf8(&report).expect("FD build JSON");
+    let report = std::str::from_utf8(&report).unwrap_or_else(|_| panic!("FD build JSON"));
     for (key, expected) in [
         ("status", "\"built\""),
         ("build_mode", "\"native-selfhost\""),
@@ -156,14 +160,56 @@ fn hia_link_fd(root: &std::path::Path, dir: &std::path::Path) {
     let (captured_adapter, captured_policy) = hia_fd_members(&archive);
     assert_eq!(captured_adapter, adapter, "FD archive adapter identity");
     assert_eq!(captured_policy, policy, "FD archive policy identity");
-    let out = std::path::PathBuf::from(std::env::var_os("OUT_DIR").expect("FD Cargo output"));
-    std::fs::create_dir_all(&out).expect("FD create staging directory");
+    let out = std::path::PathBuf::from(
+        std::env::var_os("OUT_DIR").unwrap_or_else(|| panic!("FD Cargo output")),
+    );
+    std::fs::create_dir_all(&out).unwrap_or_else(|_| panic!("FD create staging directory"));
     let staged = out.join(get("archive"));
-    std::fs::write(&staged, &archive).expect("FD stage checked archive");
+    std::fs::write(&staged, &archive).unwrap_or_else(|_| panic!("FD stage checked archive"));
     assert_eq!(
-        std::fs::read(&staged).expect("FD read staged archive"),
+        std::fs::read(&staged).unwrap_or_else(|_| panic!("FD read staged archive")),
         archive
     );
     println!("cargo:rustc-link-search=native={}", out.display());
     println!("cargo:rustc-link-lib=static=codex_hia_fd_transfer");
+}
+
+/// Link the separately inventoried inherited-descriptor platform component.
+pub fn link_native_fd(module: &str) {
+    if std::env::var_os("CARGO_FEATURE_HIA_NATIVE").is_none() {
+        return;
+    }
+    assert_eq!(module, "fd_transfer", "unknown FD platform component");
+    assert!(
+        std::env::var_os("CARGO_FEATURE_FD_TRANSFER").is_some(),
+        "FD linking requires its explicit module feature"
+    );
+    for (key, value) in [
+        ("CARGO_CFG_TARGET_OS", "linux"),
+        ("CARGO_CFG_TARGET_ARCH", "x86_64"),
+        ("CARGO_CFG_TARGET_ENV", "gnu"),
+        ("CARGO_CFG_TARGET_POINTER_WIDTH", "64"),
+        ("CARGO_CFG_TARGET_ENDIAN", "little"),
+    ] {
+        assert_eq!(
+            std::env::var(key).as_deref(),
+            Ok(value),
+            "unsupported FD target {key}"
+        );
+    }
+    println!("cargo:rerun-if-env-changed=CODEX_HIA_NATIVE_LIB_DIR");
+    let dir = std::path::PathBuf::from(
+        std::env::var_os("CODEX_HIA_NATIVE_LIB_DIR")
+            .unwrap_or_else(|| panic!("FD feature requires CODEX_HIA_NATIVE_LIB_DIR")),
+    );
+    let manifest = std::path::PathBuf::from(
+        std::env::var_os("CARGO_MANIFEST_DIR")
+            .unwrap_or_else(|| panic!("FD Cargo manifest directory")),
+    );
+    let root = manifest
+        .ancestors()
+        .find(|path| path.join("hia/toolchain.json").is_file())
+        .unwrap_or_else(|| panic!("FD source root"))
+        .join("hia");
+    hia_link_fd(&root, &dir);
 }
