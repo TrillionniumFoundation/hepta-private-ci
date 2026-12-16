@@ -261,7 +261,6 @@ jobs:
       CARGO_PROFILE_DEV_DEBUG: "0"
       CARGO_PROFILE_TEST_DEBUG: "0"
       CARGO_NET_GIT_FETCH_WITH_CLI: "true"
-      CARGO_TARGET_DIR: ${{ runner.temp }}/cognitive-schema-target
       EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
       EXPECTED_HOST: ${{ matrix.target }}
     steps:
@@ -284,6 +283,8 @@ jobs:
           targets: ${{ matrix.target }}
 
       - name: Bind the exact native host and immutable source
+        env:
+          CARGO_TARGET_DIR: ${{ runner.temp }}/cognitive-schema-target
         shell: bash
         run: |
           set -euo pipefail
@@ -300,6 +301,7 @@ jobs:
         if: runner.os == 'Linux'
         shell: bash
         env:
+          CARGO_TARGET_DIR: ${{ runner.temp }}/cognitive-schema-target
           SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
           TESTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
@@ -318,6 +320,8 @@ jobs:
       - name: Discover and execute the exact native Windows Cognitive Schema control
         if: runner.os == 'Windows'
         shell: pwsh
+        env:
+          CARGO_TARGET_DIR: ${{ runner.temp }}/cognitive-schema-target
         run: |
           $ErrorActionPreference = "Stop"
           $schemaTest = "cognitive_store::schema_tests::compiled_migrations_match_schema_oracle_and_weakened_trigger_is_rejected"
