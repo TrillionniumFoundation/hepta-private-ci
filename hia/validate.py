@@ -29,6 +29,7 @@ import xml.etree.ElementTree as ET
 
 
 from consumer_manifest import select_consumers
+from runtime_test_support import owner_dependencies, owner_environment, prepare_runtime_support
 
 
 def require(condition, message):
@@ -248,15 +249,17 @@ def owner_command(package, native, config):
     return args
 
 
-def owner_tests(run, repo, owners, native, config, environment, dependencies):
+def owner_tests(run, repo, owners, native, config, environment, dependencies, runtime_support=None):
     mode = "native" if native else "default"
-    env = {**environment, "CARGO_TARGET_DIR": run.summary["cargo_targets"][mode]}
+    environment = {**environment, "CARGO_TARGET_DIR": run.summary["cargo_targets"][mode]}
     if not native:
-        env.pop("CODEX_HIA_NATIVE_LIB_DIR", None)
+        environment.pop("CODEX_HIA_NATIVE_LIB_DIR", None)
     store = Path(tomllib.loads(config.read_text())["store"]["dir"])
     require(store.is_absolute(), "nextest store must use an explicit external path")
     junit = store / "local/junit.xml"
     for owner in owners:
+        env = owner_environment(environment, owner["package"], runtime_support)
+        deps = owner_dependencies(dependencies, owner["package"], runtime_support)
         name = f"{mode}-{owner['package']}"
         # Preserve an earlier manual/cached run before requiring a fresh receipt.
         if junit.exists():
@@ -267,7 +270,7 @@ def owner_tests(run, repo, owners, native, config, environment, dependencies):
             shutil.copyfile(junit, saved)
             return junit_result(saved, Path(item["stderr"]))
         run.stage(name, owner_command(owner["package"], native, config), cwd=repo / "codex-rs",
-                  env=env, check=result, depends=dependencies)
+                  env=env, check=result, depends=deps)
 
 
 
@@ -295,7 +298,7 @@ def validate(repo, output, hepta_root, rustc, targets=None):
     # or flags. Callers must make these choices in checked repository config.
     for name in ("RUSTC_WRAPPER", "RUSTC_WORKSPACE_WRAPPER", "CARGO_BUILD_RUSTC_WRAPPER",
                  "RUSTFLAGS", "CARGO_ENCODED_RUSTFLAGS", "CODEX_HIA_SIMILAR_POLICY_CONFIG",
-                 "CODEX_HIA_NATIVE_LIB_DIR"):
+                 "CODEX_HIA_NATIVE_LIB_DIR", "LD_PRELOAD"):
         base.pop(name, None)
     try:
         source = run.stage("source", check=lambda _: source_state(repo))
@@ -346,6 +349,7 @@ def validate(repo, output, hepta_root, rustc, targets=None):
         def nextest_configuration(_):
             return write_nextest_configuration(repo, config, output / "nextest")
         configured = run.stage("nextest-configuration", check=nextest_configuration)
+        runtime_support = prepare_runtime_support(run, repo, owners, base)
         checks = [
             ("build-receipt", "test_build_receipt.py", ["--artifacts", native], "checks"),
             ("current-admission", "test_current_build_admission.py", ["--artifacts", native], "checks"),
@@ -369,7 +373,7 @@ def validate(repo, output, hepta_root, rustc, targets=None):
             deps = (build, rust, oracle) if script == "test_responses_dispatch_abi.py" else (build, rust)
             run.stage(name, command, cwd=repo, env=native_env, depends=deps,
                       check=lambda _, p=report, key=count: positive_report(p, key))
-        owner_tests(run, repo, owners, False, config, base, (source, rust, configured))
+        owner_tests(run, repo, owners, False, config, base, (source, rust, configured), runtime_support)
         policy_report = output / "reports/policy-prepare.json"
         def policy_configuration(_):
             value = json.loads(policy_report.read_text())
@@ -414,7 +418,7 @@ def validate(repo, output, hepta_root, rustc, targets=None):
                   "CODEX_HIA_NATIVE_LIB_DIR": str(native)}
             if "unified_diff" in owner["modules"]:
                 deps += (admitted,)
-            owner_tests(run, repo, [owner], True, config, env, deps)
+            owner_tests(run, repo, [owner], True, config, env, deps, runtime_support)
         def unchanged(_):
             require(sha(Path(__file__)) == run.summary["driver"]["sha256"],
                     "validation driver changed during execution")

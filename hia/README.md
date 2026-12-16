@@ -2,7 +2,9 @@
 
 This directory restores 44 checked HIA component sources and their build and
 compatibility tests from commit `c51d6b43e34fcad84dede68f4824ed89780e31b4` onto the
-current product mainline. `joint_module_roles.json` records each selected source
+current product mainline. Subsequent domain migrations extend that initial set;
+`toolchain.json` and `joint_module_roles.json` define the current inventory.
+`joint_module_roles.json` records each selected source
 blob, hash, entry profile and intended consumer. Existing historical source and
 experiment records remain in Git history; their test results are not current
 qualification results.
@@ -11,12 +13,12 @@ qualification results.
 
 `toolchain.json` pins the exact Hepta compiler revision and the module inventory.
 `codex_baseline` identifies the original Rust oracle revision, not the moving
-product branch. Twenty-five modules use Core v8 and nineteen use the v9 word
-memory extension. The v9 extension must remain available when updating the pin.
+product branch. Of the initial 44 modules, twenty-five use Core v8 and nineteen
+use the v9 word memory extension. The v9 extension must remain available when updating the pin.
 The supported native link target is currently Linux x86-64 GNU.
 
 ```sh
-python3 hia/build.py --hepta-root /absolute/path/to/Hepta --output /absolute/path/outside/this/repository/native44
+python3 hia/build.py --hepta-root /absolute/path/to/Hepta --output /absolute/path/outside/this/repository/native
 ```
 
 The normal path builds three native compiler generations (B1, B2, B3), requires
@@ -47,3 +49,17 @@ retained only for comparison; their successors own the intended product paths.
 
 The canonical product architecture, domain ownership and development process
 remain in `docs/DEVELOPMENT.md` and its existing registries.
+
+The unified validator checks each registered consumer's complete Cargo feature
+route to its native link owner. An upper consumer declares its intermediate
+packages with `via`; each edge must resolve to the recorded package path and
+forward `hia-native`. The final optional bridge must enable the specific module.
+A transitive dependency without that feature route does not qualify a consumer.
+
+Linux runtime tests include the existing ignored directory-fsync failure cases.
+The validator builds the SHA-bound fixture retained at
+`qualification/cell-split-combined-20261209/directory_fsync_fault.c`, verifies its
+nine marker-scoped filesystem behaviors, and supplies it only to
+`codex-hepta-runtime` test invocations. This source remains an active test input.
+Other owners receive no inherited `LD_PRELOAD`; a missing or failed fixture blocks
+runtime qualification while independent owner tests continue.
