@@ -51,7 +51,7 @@ async fn cancelled_owner_transaction_fences_shared_pool_before_returning()
         assert_eq!(
             error
                 .as_database_error()
-                .and_then(|error| error.code())
+                .and_then(sqlx::error::DatabaseError::code)
                 .as_deref(),
             Some("531")
         );

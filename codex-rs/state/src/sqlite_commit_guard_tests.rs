@@ -14,7 +14,7 @@ fn assert_commit_hook_rejected<T>(result: Result<T, sqlx::Error>) {
         assert_eq!(
             error
                 .as_database_error()
-                .and_then(|error| error.code())
+                .and_then(sqlx::error::DatabaseError::code)
                 .as_deref(),
             Some("531"),
             "the owner commit hook must be the reason for the rejection"
