@@ -2,6 +2,7 @@
 
 import copy
 import os
+import subprocess
 import tempfile
 import tomllib
 import unittest
@@ -401,6 +402,65 @@ class ReceiptTests(unittest.TestCase):
         wrong_local_path["profile"]["local"]["junit"]["path"] = "another.xml"
         with self.assertRaises(RuntimeError):
             audit.junit_path(metadata, wrong_local_path)
+
+
+    def test_only_generated_junit_is_ignored_and_source_guard_stays_strict(self):
+        relative = Path("qualification/windows-delete-authorization-20261125/probe")
+        policy_path = relative / ".gitignore"
+        self.assertIn(policy_path.as_posix(), audit.base.SOURCES)
+        policy = (Path(__file__).parent / "probe/.gitignore").read_bytes()
+        rules = [line for line in policy.decode().splitlines()
+                 if line and not line.startswith("#")]
+        self.assertEqual(rules, ["/target/nextest/local/junit.xml"])
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            probe = root / relative
+            probe.mkdir(parents=True)
+            (probe / ".gitignore").write_bytes(policy)
+            source = probe / "lib.rs"
+            source.write_text("// tracked source fixture\n")
+
+            def git(*args):
+                return subprocess.check_output(
+                    ["git", "-c", "core.excludesFile=", "-c", "core.autocrlf=false",
+                     "-c", "core.hooksPath=" + str(root / "no-hooks"),
+                     "-c", "commit.gpgSign=false", "-c", "user.name=Fixture",
+                     "-c", "user.email=fixture@example.invalid", *args],
+                    cwd=root, text=True,
+                ).strip()
+
+            git("init", "--quiet")
+            git("add", "--", policy_path.as_posix(), (relative / "lib.rs").as_posix())
+            git("commit", "--quiet", "-m", "Synthetic source guard fixture")
+            report = probe / "target/nextest/local/junit.xml"
+            report.parent.mkdir(parents=True)
+            report.write_bytes(b"synthetic report, never native evidence")
+            self.assertEqual(git("status", "--porcelain", "--untracked-files=all"), "")
+            for other in (
+                "target/nextest/local/other.xml", "target/nextest/ci/junit.xml",
+                "target/nextest/local/junit.xml.extra", "target/unknown.exe",
+                "elsewhere/target/nextest/local/junit.xml",
+            ):
+                with self.subTest(other=other):
+                    path = probe / other
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_bytes(b"unexpected generated file")
+                    self.assertIn((relative / other).as_posix(),
+                                  git("status", "--porcelain", "--untracked-files=all"))
+                    path.unlink()
+            # Ignore patterns never excuse a mutation to a tracked source/policy.
+            for path in (source, probe / ".gitignore"):
+                old = path.read_bytes()
+                path.write_bytes(old + b"changed\n")
+                self.assertIn(path.relative_to(root).as_posix(),
+                              git("status", "--porcelain", "--untracked-files=all"))
+                path.write_bytes(old)
+            # Even a force-tracked file at the report path remains protected.
+            git("add", "--force", "--", report.relative_to(root).as_posix())
+            git("commit", "--quiet", "-m", "Synthetic tracked output fixture")
+            report.write_bytes(b"changed tracked report")
+            self.assertIn(report.relative_to(root).as_posix(),
+                          git("status", "--porcelain", "--untracked-files=all"))
 
 
 if __name__ == "__main__":

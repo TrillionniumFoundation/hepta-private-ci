@@ -51,6 +51,7 @@ SOURCES = [
     "qualification/windows-delete-authorization-20261125/probe/Cargo.toml",
     "qualification/windows-delete-authorization-20261125/probe/Cargo.lock",
     "qualification/windows-delete-authorization-20261125/probe/nextest.toml",
+    "qualification/windows-delete-authorization-20261125/probe/.gitignore",
     "qualification/windows-delete-authorization-20261125/run_native.py",
     "qualification/windows-delete-authorization-20261125/LIST_FACTOR_PROTOCOL.md",
     "qualification/windows-delete-authorization-20261125/NATIVE_OPEN_PROTOCOL.md",
