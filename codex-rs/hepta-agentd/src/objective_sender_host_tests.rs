@@ -151,8 +151,11 @@ async fn retained_signed_body_hash_matches_original_agentd_wire_projection()
                 authority_epoch: 13,
                 frozen_credit_v1: None,
             };
-            let original_payload =
-                crate::objective_ingress::objective_payload(config.identity(), &body)?;
+            let original_payload = crate::objective_runtime::objective_payload(
+                config.identity(),
+                &body,
+                config.identity().spawn_generation,
+            )?;
             assert_eq!(original_payload, serde_json::to_vec(&body)?);
             let mut ingress = AuthBusObjectiveIngress {
                 issuer_id: "composition-original-issuer".to_string(),
@@ -163,6 +166,11 @@ async fn retained_signed_body_hash_matches_original_agentd_wire_projection()
                 signature_hex: "ab".repeat(64),
                 body,
             };
+            let claims = crate::authbus_objective_claims(config.identity(), &ingress)?;
+            assert_eq!(
+                claims.payload_digest,
+                codex_hepta_types::Digest32::of_bytes(&original_payload)
+            );
             let raw = serde_json::to_string(&ingress)?;
             let retained = ObjectiveSenderRequest::from_original(raw.clone(), origin.clone())?;
             assert_eq!(
@@ -172,8 +180,12 @@ async fn retained_signed_body_hash_matches_original_agentd_wire_projection()
             assert_eq!(retained.exact_original(), raw.as_bytes());
             ingress.body.source_envelope_json.clear();
             assert!(
-                crate::objective_ingress::objective_payload(config.identity(), &ingress.body)
-                    .is_err()
+                crate::objective_runtime::objective_payload(
+                    config.identity(),
+                    &ingress.body,
+                    config.identity().spawn_generation
+                )
+                .is_err()
             );
             assert!(
                 ObjectiveSenderRequest::from_original(

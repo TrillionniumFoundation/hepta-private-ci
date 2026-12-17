@@ -277,7 +277,7 @@ fn objective_body_payload(body: &AuthBusObjectiveBody) -> Result<Vec<u8>, Agentd
     Ok(bytes)
 }
 
-fn objective_payload(
+pub(crate) fn objective_payload(
     identity: &AgentdIdentity,
     body: &AuthBusObjectiveBody,
     current_generation: u64,
