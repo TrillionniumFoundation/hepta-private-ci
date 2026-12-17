@@ -1,0 +1,70 @@
+{
+  "schema": "muni-natural-feature-dense-cost-v1",
+  "images": 8,
+  "feature_dim": 768,
+  "flow_seeds": [
+    1011101,
+    1011102,
+    1011103
+  ],
+  "posterior_seed_offset": 10000,
+  "context_types": [
+    "matched",
+    "cyclic_shift_1"
+  ],
+  "posterior_types": [
+    "mean",
+    "sampled"
+  ],
+  "steps": [
+    1,
+    7,
+    25
+  ],
+  "clip": {
+    "source_commit": "d05afc436d78f1c48dc0dbf8e5980a9d471f35f6",
+    "architecture": "OpenAI CLIP ViT-L/14",
+    "resolution": 224,
+    "tokens": 257,
+    "width": 1024,
+    "transformer_layers": 24,
+    "heads": 16,
+    "mlp_width": 4096,
+    "output_dim": 768,
+    "per_image_patch_conv_mac": 154140672,
+    "per_image_transformer_linear_mac": 77611401216,
+    "per_image_attention_pair_mac": 3246440448,
+    "per_image_final_projection_mac": 786432,
+    "per_image_total_dense_mac": 81012768768,
+    "executed_visual_parameters": 303966208
+  },
+  "muni": {
+    "encoder_parameters": 29924864,
+    "image_flow_parameters": 69275136,
+    "selected_parameters": 99200000,
+    "encoder_per_image_mac": 29884416,
+    "flow_conditional_per_sample_mac": 69206016,
+    "flow_unconditional_per_sample_mac": 68026368
+  },
+  "batch_nfe": 792,
+  "sample_nfe": 6336,
+  "main_final_features": 288,
+  "retrieval_rows_including_baselines": 328,
+  "retrieval_gallery_mac": 2015232,
+  "neural_dense_total": 1083093417984,
+  "neural_plus_gallery_dense_total": 1083095433216,
+  "excluded_from_mac": [
+    "bias",
+    "LayerNorm",
+    "activation",
+    "softmax",
+    "RNG",
+    "preprocessing",
+    "normalization",
+    "MSE",
+    "serialization",
+    "data movement"
+  ],
+  "status": "prospective algebra; all observed shapes/calls must be verified, not an executed cost receipt"
+}
+
