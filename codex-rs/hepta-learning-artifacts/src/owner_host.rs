@@ -82,6 +82,9 @@ mod admissions;
 #[path = "owner_read_admissions.rs"]
 mod read_admissions;
 
+#[path = "owner_file_boundary.rs"]
+mod file_boundary;
+
 #[path = "owner_drain_control.rs"]
 mod drain_control;
 
@@ -510,16 +513,21 @@ impl LearningArtifactOwnerHost {
         let verifier = ArtifactOwnerVerifierV1::new(trust)?;
         let verified_lease = verifier.verify_writer_lease(&lease, now)?;
         let fence_path = root.join("writer").join("owner.lock");
+        match owner_file_metadata(&fence_path) {
+            Ok(_) | Err(ArtifactOwnerHostError::Io(std::io::ErrorKind::NotFound)) => {}
+            Err(error) => return Err(error),
+        }
         let mut options = OpenOptions::new();
         options.read(true).write(true).create(true);
         #[cfg(unix)]
         options.mode(0o600);
-        let writer_fence = options.open(fence_path)?;
+        let writer_fence = options.open(&fence_path)?;
         match writer_fence.try_lock() {
             Ok(()) => {}
             Err(TryLockError::WouldBlock) => return Err(ArtifactOwnerHostError::WriterFenceBusy),
             Err(TryLockError::Error(error)) => return Err(error.into()),
         }
+        verify_owner_file(&writer_fence, &fence_path)?;
         Ok(Self {
             root,
             writer_fence,
@@ -550,6 +558,10 @@ impl LearningArtifactOwnerHost {
         &self,
         now: u64,
     ) -> Result<VerifiedArtifactWriterLeaseV1, ArtifactOwnerHostError> {
+        verify_owner_file(
+            &self.writer_fence,
+            &self.root.join("writer").join("owner.lock"),
+        )?;
         self.verifier.verify_writer_lease(&self.lease, now)
     }
 
@@ -678,12 +690,14 @@ impl LearningArtifactOwnerHost {
         ) {
             Ok(digest) => (digest, bytes.len() as u64),
             Err(crate::ArtifactStorageError::AlreadyExists) => {
-                let file = File::open(self.root.join(&relative))?;
+                let path = self.root.join(&relative);
+                let file = open_owner_file(&path)?;
                 let loaded = read_candidate_payload(
                     file.try_clone()?,
                     staged_registry,
                     &manifest.artifact_id,
                 )?;
+                verify_owner_file(&file, &path)?;
                 sync_recovered_owner_file(&file)?;
                 (Digest32::of_bytes(&loaded), loaded.len() as u64)
             }
@@ -742,8 +756,10 @@ impl LearningArtifactOwnerHost {
             match write_registry_snapshot_beneath(&self.root, &relative, registry, binding) {
                 Ok(receipt) => receipt,
                 Err(crate::ArtifactStorageError::AlreadyExists) => {
-                    let file = File::open(self.root.join(&relative))?;
+                    let path = self.root.join(&relative);
+                    let file = open_owner_file(&path)?;
                     let reopened = read_registry_snapshot(file.try_clone()?, expected)?;
+                    verify_owner_file(&file, &path)?;
                     if reopened.snapshot().head_digest != expected.head_digest {
                         return Err(ArtifactOwnerHostError::CheckpointMismatch);
                     }
@@ -850,9 +866,11 @@ impl LearningArtifactOwnerHost {
         ) {
             Ok(receipt) => receipt,
             Err(crate::ArtifactStorageError::AlreadyExists) => {
-                let file = File::open(self.root.join(&relative))?;
+                let path = self.root.join(&relative);
+                let file = open_owner_file(&path)?;
                 let reopened =
                     read_registry_head_witness(file.try_clone()?, expected_receipt, &requirement)?;
+                verify_owner_file(&file, &path)?;
                 if reopened != signed.witness {
                     return Err(ArtifactOwnerHostError::CurrentHeadConflict);
                 }
@@ -922,10 +940,12 @@ impl LearningArtifactOwnerHost {
             witness.generation,
             witness_receipt.witness_digest,
         ));
-        if read_registry_head_witness(File::open(path)?, witness_receipt, &requirement)? != *witness
+        let file = open_owner_file(&path)?;
+        if read_registry_head_witness(file.try_clone()?, witness_receipt, &requirement)? != *witness
         {
             return Err(ArtifactOwnerHostError::CurrentHeadConflict);
         }
+        verify_owner_file(&file, &path)?;
         let receipt = transaction.acknowledge(withdrawal_registry, now)?;
         self.persist_checkpoint(transaction)?;
         Ok(receipt)
@@ -993,14 +1013,10 @@ impl LearningArtifactOwnerHost {
             "{}-{}.snapshot",
             receipt.head_digest, receipt.file_digest
         ));
-        if self.complete_provenance_required {
-            let file = open_owner_file(&path)?;
-            let registry = read_registry_snapshot(file.try_clone()?, receipt)?;
-            verify_owner_file(&file, &path)?;
-            Ok(registry)
-        } else {
-            Ok(read_registry_snapshot(File::open(path)?, receipt)?)
-        }
+        let file = open_owner_file(&path)?;
+        let registry = read_registry_snapshot(file.try_clone()?, receipt)?;
+        verify_owner_file(&file, &path)?;
+        Ok(registry)
     }
 
     /// Return the authenticated exact registry view backing the newest signed
@@ -1112,17 +1128,20 @@ impl LearningArtifactOwnerHost {
         }
         let mut latest = None;
         let mut missing_seen = false;
-        let mut invariant: Option<(Digest32, Digest32, Digest32, Digest32)> = None;
+        let mut invariant: Option<(Digest32, Digest32, Digest32, Digest32, Digest32)> = None;
         for phase in ordered_phases() {
             let path = self.checkpoint_path(operation_id, phase);
-            if !path.exists() {
-                missing_seen = true;
-                continue;
-            }
+            let bytes = match read_small_record(&path, MAX_SMALL_RECORD_BYTES) {
+                Ok(bytes) => bytes,
+                Err(ArtifactOwnerHostError::Io(std::io::ErrorKind::NotFound)) => {
+                    missing_seen = true;
+                    continue;
+                }
+                Err(error) => return Err(error),
+            };
             if missing_seen {
                 return Err(ArtifactOwnerHostError::CheckpointGap);
             }
-            let bytes = read_small_record(&path, MAX_SMALL_RECORD_BYTES)?;
             let checkpoint = decode_checkpoint(&bytes)?;
             if checkpoint.operation_id != *operation_id || checkpoint.phase != phase {
                 return Err(ArtifactOwnerHostError::CheckpointMismatch);
@@ -1131,6 +1150,7 @@ impl LearningArtifactOwnerHost {
                 checkpoint.intent_digest,
                 checkpoint.admission_digest,
                 checkpoint.withdrawal_scope_digest,
+                checkpoint.withdrawal_head_digest,
                 checkpoint.expected_registry_predecessor_head,
             );
             if invariant.is_some_and(|value| value != key) {
@@ -1603,22 +1623,9 @@ fn open_owner_file(path: &Path) -> Result<File, ArtifactOwnerHostError> {
 }
 
 fn open_small_record(path: &Path, limit: usize) -> Result<(File, Vec<u8>), ArtifactOwnerHostError> {
-    let metadata = fs::symlink_metadata(path)?;
-    if metadata.file_type().is_symlink() || !metadata.is_file() || metadata.len() > limit as u64 {
-        return Err(ArtifactOwnerHostError::Capacity);
-    }
-    let mut file = File::open(path)?;
-    match file.try_lock_shared() {
-        Ok(()) => {}
-        Err(TryLockError::WouldBlock) => return Err(ArtifactOwnerHostError::WriterFenceBusy),
-        Err(TryLockError::Error(error)) => return Err(error.into()),
-    }
-    let mut bytes = Vec::new();
-    (&mut file).take(limit as u64 + 1).read_to_end(&mut bytes)?;
+    let (file, bytes) = file_boundary::read_locked_small_record(open_owner_file(path)?, limit)?;
+    verify_owner_file(&file, path)?;
     let _ = file.unlock();
-    if bytes.len() > limit {
-        return Err(ArtifactOwnerHostError::Capacity);
-    }
     Ok((file, bytes))
 }
 
@@ -1758,6 +1765,10 @@ impl From<ArtifactRegistryError> for ArtifactOwnerHostError {
         Self::Registry(value)
     }
 }
+
+#[cfg(all(test, unix))]
+#[path = "owner_file_boundary_tests.rs"]
+mod file_boundary_tests;
 
 #[cfg(test)]
 #[path = "owner_host_witness_preflight_tests.rs"]

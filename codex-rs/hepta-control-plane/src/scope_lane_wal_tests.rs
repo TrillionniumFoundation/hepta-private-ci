@@ -335,3 +335,36 @@ fn torn_tail_recovery_can_append_again_without_overwriting_predecessor() {
     assert_eq!(entries[0].envelope, first);
     assert_eq!(entries[1].envelope, second);
 }
+
+#[cfg(any(target_os = "linux", target_os = "android", target_vendor = "apple"))]
+#[test]
+fn directory_sync_failure_keeps_initialization_retryable() {
+    use std::os::unix::fs::PermissionsExt;
+
+    let root = must(tempdir());
+    let directory = root.path().join("owner");
+    must(std::fs::create_dir(&directory));
+    let path = directory.join("scope.wal");
+    must(std::fs::set_permissions(
+        &directory,
+        std::fs::Permissions::from_mode(/*mode*/ 0o300),
+    ));
+    let parent_can_be_read = std::fs::File::open(&directory).is_ok();
+    let first_open = ScopeLaneFileWalV1::open(&path);
+    must(std::fs::set_permissions(
+        &directory,
+        std::fs::Permissions::from_mode(/*mode*/ 0o700),
+    ));
+    // Privileged callers can bypass directory read permissions entirely.
+    if parent_can_be_read {
+        return;
+    }
+
+    pretty_assertions::assert_eq!(
+        first_open.map(drop),
+        Err(ScopeLaneWalError::Io(std::io::ErrorKind::PermissionDenied))
+    );
+    pretty_assertions::assert_eq!(must(std::fs::metadata(&path)).len(), 0);
+    let reopened = must(ScopeLaneFileWalV1::open(&path));
+    pretty_assertions::assert_eq!(reopened.wal().record_count(), 0);
+}

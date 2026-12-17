@@ -697,10 +697,12 @@ impl DurableInferenceControl {
 }
 
 impl NativeJournal {
-    pub(super) fn replay(&mut self, json: &str) -> Result<(), Error> {
-        let event =
+    pub(super) fn replay(&mut self, json: &str) -> Result<String, Error> {
+        let event: Event =
             serde_json::from_str(json).map_err(|_| Error::CorruptJournal("native decode"))?;
-        self.apply(event)
+        let request_id = event.request_id().to_string();
+        self.apply(event)?;
+        Ok(request_id)
     }
 
     fn apply(&mut self, event: Event) -> Result<(), Error> {

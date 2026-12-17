@@ -5,6 +5,8 @@
 //! CURRENT check and terminal write. Raw store mutation and owner downgrade are
 //! outside that contract; original checkpoints and CURRENT are never removed.
 
+use super::file_boundary::open_terminal_record;
+use super::file_boundary::read_terminal_record;
 use super::*;
 
 const RETIREMENT_MAGIC: &str = "HEPTA-ARTIFACT-UNPUBLISHED-RETIREMENT-V1";
@@ -149,8 +151,10 @@ impl LearningArtifactOwnerHost {
             if entry.path().extension().and_then(|value| value.to_str()) != Some("retired") {
                 continue;
             }
-            let record =
-                decode_retirement(&read_small_record(&entry.path(), MAX_SMALL_RECORD_BYTES)?)?;
+            let record = decode_retirement(&read_terminal_record(
+                &entry.path(),
+                MAX_SMALL_RECORD_BYTES,
+            )?)?;
             if entry.path() != self.retirement_path(&record.checkpoint.operation_id)
                 || !retired.insert(record.checkpoint.operation_id.clone())
                 || pending.iter().any(|checkpoint| {
@@ -178,7 +182,7 @@ impl LearningArtifactOwnerHost {
         operation: &StableId,
     ) -> Result<Option<ArtifactPublicationRetirementV1>, ArtifactOwnerHostError> {
         let bytes =
-            match read_small_record(&self.retirement_path(operation), MAX_SMALL_RECORD_BYTES) {
+            match read_terminal_record(&self.retirement_path(operation), MAX_SMALL_RECORD_BYTES) {
                 Ok(bytes) => bytes,
                 Err(ArtifactOwnerHostError::Io(std::io::ErrorKind::NotFound)) => return Ok(None),
                 Err(error) => return Err(error),
@@ -242,7 +246,7 @@ pub(super) fn write_retirement_atomically_or_exact(
     }
     let parent = path.parent().ok_or(ArtifactOwnerHostError::PathBoundary)?;
     let temporary = path.with_extension("retiring");
-    match open_small_record(path, MAX_SMALL_RECORD_BYTES) {
+    match open_terminal_record(path, MAX_SMALL_RECORD_BYTES) {
         Ok((file, existing)) => {
             if existing != bytes {
                 return Err(ArtifactOwnerHostError::IdentityConflict);
@@ -269,7 +273,7 @@ pub(super) fn write_retirement_atomically_or_exact(
     match fs::hard_link(&temporary, path) {
         Ok(()) => {}
         Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => {
-            let (file, existing) = open_small_record(path, MAX_SMALL_RECORD_BYTES)?;
+            let (file, existing) = open_terminal_record(path, MAX_SMALL_RECORD_BYTES)?;
             if existing != bytes {
                 return Err(ArtifactOwnerHostError::IdentityConflict);
             }

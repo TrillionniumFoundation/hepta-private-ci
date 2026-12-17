@@ -14,7 +14,7 @@ use codex_hepta_types::Digest32;
 use super::ArtifactOwnerHostError;
 use super::LearningArtifactOwnerHost;
 #[cfg(unix)]
-use super::open_small_record;
+use super::file_boundary::read_locked_small_record;
 #[cfg(unix)]
 use super::pending_retirement::write_retirement_atomically_or_exact;
 use super::read_small_record;
@@ -157,7 +157,7 @@ fn open_drain_recovery_record(
     {
         return Err(ArtifactOwnerHostError::PathBoundary);
     }
-    let (file, bytes) = open_small_record(path, MAX_DRAIN_RECORD_BYTES)?;
+    let (file, bytes) = read_locked_small_record(File::open(path)?, MAX_DRAIN_RECORD_BYTES)?;
     let held = file.metadata()?;
     let named = fs::symlink_metadata(path)?;
     if held.len() != bytes.len() as u64
@@ -166,6 +166,7 @@ fn open_drain_recovery_record(
     {
         return Err(ArtifactOwnerHostError::PathBoundary);
     }
+    let _ = file.unlock();
     Ok((file, held, bytes))
 }
 
