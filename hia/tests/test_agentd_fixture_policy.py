@@ -7,6 +7,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import tempfile
+import tomllib
 import unittest
 import xml.etree.ElementTree as ET
 
@@ -88,6 +89,34 @@ class AgentdProfileTests(unittest.TestCase):
         self.assertEqual(report["excluded_test_ids"], policy.excluded_ids())
         self.assertIs(report["whole_product_qualified"], False)
         self.assertTrue(all(row["qualified"] is False for row in report["provider_obligations"]))
+
+    def test_history_watchdog_and_exclusive_slots_change_only_the_exact_case(self):
+        original = self.root / "original-nextest.toml"
+        repository = Path(__file__).resolve().parents[2]
+        original.write_text((repository / "codex-rs/.config/nextest.toml").read_text())
+        before = tomllib.loads(original.read_text())
+        output = self.root / "agentd-nextest.toml"
+        report = policy.write_configuration(original, output)
+        after = tomllib.loads(output.read_text())
+        overrides = after["profile"]["local"].pop("overrides")
+        if "overrides" in before["profile"]["local"]:
+            after["profile"]["local"]["overrides"] = overrides[1:]
+        self.assertEqual(after, before)
+        self.assertEqual(overrides[:1], [{
+            "filter": "binary_id(=" + policy.HISTORY[0] + ") & test(=" + policy.HISTORY[1] + ")",
+            "slow-timeout": {"period": "30s", "terminate-after": 20},
+            "threads-required": "num-test-threads", "retries": 0}])
+        self.assertEqual(report["history_watchdog_seconds"], 600)
+        self.assertTrue(report["workloads_and_internal_deadlines_unchanged"])
+        with self.assertRaises(FileExistsError):
+            policy.write_configuration(original, output)
+        original.write_text(original.read_text() +
+                            "\n[[profile.local.overrides]]\nfilter='all()'\nretries=1\n")
+        extended = self.root / "extended.toml"
+        policy.write_configuration(original, extended)
+        rules = tomllib.loads(extended.read_text())["profile"]["local"]["overrides"]
+        self.assertEqual(rules[0], overrides[0])
+        self.assertEqual(rules[-1], {"filter": "all()", "retries": 1})
 
     def test_source_drift_requires_renewed_review(self):
         for name in policy.SOURCES:
@@ -257,7 +286,14 @@ class AgentdProfileTests(unittest.TestCase):
         # feature, JUnit and profile-union behavior. It is not an Agentd receipt.
         workspace = self.root / "codex-rs"
         crate = workspace / "hepta-agentd"
-        (workspace / "Cargo.toml").write_text('[workspace]\nmembers=["hepta-agentd"]\nresolver="2"\n')
+        (workspace / "Cargo.toml").write_text('[workspace]\nmembers=["hepta-agentd","cli"]\nresolver="2"\n')
+        cli = workspace / "cli"
+        cli.mkdir()
+        (cli / "Cargo.toml").write_text(
+            '[package]\nname="codex-cli"\nversion="0.0.0"\nedition="2021"\n'
+            '[[bin]]\nname="codex"\npath="main.rs"\n[features]\nhia-native=[]\n')
+        (cli / "main.rs").write_text(
+            'fn main() { println!("{}", if cfg!(feature="hia-native") { "1" } else { "0" }); }\n')
         cargo = ('[package]\nname="codex-hepta-agentd"\nversion="0.0.0"\n'
                  'edition="2021"\nautotests=false\n[lib]\npath="fixture/lib.rs"\ndoctest=false\n'
                  '[features]\ndefault = ["production-cognitive-write"]\n'
@@ -278,6 +314,11 @@ class AgentdProfileTests(unittest.TestCase):
 } }
 #[test] fn ordinary_owner_case() {
     assert_eq!(cfg!(feature="hia-native"), std::env::var("HIA_FIXTURE_NATIVE").unwrap()=="1");
+    let output = std::process::Command::new(std::env::var("HEPTA_COGNITIVE_TEST_CODEX_EXE").unwrap())
+        .output().unwrap();
+    assert!(output.status.success());
+    assert_eq!(std::str::from_utf8(&output.stdout).unwrap().trim(),
+               std::env::var("HIA_FIXTURE_NATIVE").unwrap());
 }
 #[cfg(not(feature="production-cognitive-write"))]
 #[test] fn read_only_cfg_case() {}
@@ -291,18 +332,28 @@ class AgentdProfileTests(unittest.TestCase):
             'assert!(std::process::Command::new(std::env::current_exe().unwrap())'
             '.args(["--ignored","--exact","optional_module_process_entrypoint"])'
             '.env("HIA_FIXTURE_CHILD","1").status().unwrap().success()); }\n')
-        product = ''
+        product = '''
+fn source_built_cli() {
+    let output = std::process::Command::new(std::env::var("HEPTA_COGNITIVE_TEST_CODEX_EXE").unwrap())
+        .output().unwrap();
+    assert!(output.status.success());
+    assert_eq!(std::str::from_utf8(&output.stdout).unwrap().trim(),
+               std::env::var("HIA_FIXTURE_NATIVE").unwrap());
+}
+'''
         for _, name in policy.READ_ONLY:
             product += ('#[test] #[cfg_attr(feature="qualification-cognitive-write",ignore)] '
-                        f'fn {name}() {{ assert!(!cfg!(feature="production-cognitive-write")); }}\n')
+                        f'fn {name}() {{ source_built_cli(); assert!(!cfg!(feature="production-cognitive-write")); }}\n')
         for _, name in policy.QUALIFICATION:
             product += ('#[test] #[cfg_attr(not(feature="qualification-cognitive-write"),ignore)] '
-                        f'fn {name}() {{ assert!(cfg!(feature="qualification-cognitive-write")); }}\n')
+                        f'fn {name}() {{ source_built_cli(); assert!(cfg!(feature="qualification-cognitive-write")); }}\n')
         for _, name in policy.EXTERNAL:
             product += f'#[test] #[ignore] fn {name}() {{ panic!("provider must remain unqualified"); }}\n'
         (crate / "fixture/cognitive_product_e2e.rs").write_text(product)
+        # Only this exact test may exceed the fixture's ordinary 200ms deadline.
         (crate / "fixture/terminal_cell_owner.rs").write_text(
-            '#[test] #[ignore] fn ' + policy.HISTORY[1] + '() {}\n')
+            '#[test] #[ignore] fn ' + policy.HISTORY[1] +
+            '() { std::thread::sleep(std::time::Duration::from_millis(350)); }\n')
         (self.root / "scripts").mkdir()
         shutil.copyfile(Path(__file__).resolve().parents[2] / "scripts/run-nextest.py",
                         self.root / "scripts/run-nextest.py")
@@ -310,6 +361,7 @@ class AgentdProfileTests(unittest.TestCase):
             'set positional-arguments\ntest *args:\n    python3 ../scripts/run-nextest.py "$@"\n')
         (workspace / ".config").mkdir()
         (workspace / ".config/nextest.toml").write_text(
+            '[profile.default]\nslow-timeout={period="100ms",terminate-after=2}\n'
             '[profile.default.junit]\npath="junit.xml"\n'
             '[profile.local]\ninherits="default"\n[profile.local.junit]\npath="junit.xml"\n')
         subprocess.run(["cargo", "generate-lockfile"], cwd=workspace, check=True,
@@ -322,7 +374,8 @@ class AgentdProfileTests(unittest.TestCase):
             run = fixture.validate.Run(output)
             config = output / "nextest.toml"
             fixture.validate.write_nextest_configuration(self.root, config, output / "nextest")
-            environment = {**os.environ, "HIA_FIXTURE_NATIVE": "1" if native else "0"}
+            environment = {**os.environ, "HIA_FIXTURE_NATIVE": "1" if native else "0",
+                           "HEPTA_COGNITIVE_TEST_CODEX_EXE": "/unrecorded/cli-must-not-be-used"}
             fixture.validate.owner_tests(run, self.root, [{"package": policy.PACKAGE}],
                                          native, config, environment, ())
             failures = [{"name": item["name"], "error": item.get("error"),
@@ -333,6 +386,14 @@ class AgentdProfileTests(unittest.TestCase):
             self.assertEqual(coverage["executed_test_count"], 12)
             self.assertEqual(coverage["excluded_test_ids"], policy.excluded_ids())
             self.assertIs(coverage["whole_product_qualified"], False)
+            built = next(row for row in run.summary["stages"] if row["name"].endswith("-agentd-codex-build"))
+            self.assertEqual("hia-native" in built["result"]["features"], native)
+            self.assertIn(built["result"]["executable"], run.summary["external_artifact_hashes"])
+            production = next(row for row in run.summary["stages"]
+                              if row["name"].endswith(policy.PACKAGE + "-production"))
+            history = next(case for case in ET.parse(production["result"]["junit"]).iter("testcase")
+                           if case.get("name") == policy.HISTORY[1])
+            self.assertGreaterEqual(float(history.get("time")), 0.3)
 
 
 if __name__ == "__main__":

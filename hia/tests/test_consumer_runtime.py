@@ -9,7 +9,8 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from consumer_manifest import select_consumers
-from runtime_test_support import prepare_runtime_support
+from runtime_test_support import (CLI_ENVIRONMENT, admit_codex_cli, bind_codex_cli,
+                                  codex_cli_command, prepare_codex_cli, prepare_runtime_support)
 
 SPEC = importlib.util.spec_from_file_location("hia_validation", Path(__file__).resolve().parents[1] / "validate.py")
 validate = importlib.util.module_from_spec(SPEC)
@@ -107,6 +108,121 @@ class ConsumerRouteTests(unittest.TestCase):
         path.write_text(self.files["domain"].replace("optional=true", "optional=false"))
         with self.assertRaisesRegex(ValueError, "optional"):
             self.select()
+
+
+class CodexCliFixtureTests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory(prefix="hia-cli-fixture-test-")
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.repo = self.root / "repo"
+        manifest = self.repo / "codex-rs/cli/Cargo.toml"
+        manifest.parent.mkdir(parents=True)
+        manifest.write_text('[package]\nname="codex-cli"\n[[bin]]\nname="codex"\n'
+                            '[features]\nhia-native=[]\n')
+        (self.repo / "codex-rs/Cargo.lock").write_text("# locked fixture inputs\n")
+        self.target = self.root / "target"
+        self.target.mkdir()
+        self.binary = self.target / "codex"
+        self.binary.write_text("#!/bin/sh\nexit 0\n")
+        self.binary.chmod(0o755)
+        self.log = self.root / "cargo.jsonl"
+        self.snapshot = self.root / "snapshot/codex"
+        self.artifact = {"reason": "compiler-artifact", "manifest_path": str(manifest),
+                         "target": {"name": "codex", "kind": ["bin"]},
+                         "profile": {"test": False}, "features": [], "fresh": False,
+                         "executable": str(self.binary), "filenames": [str(self.binary)]}
+
+    def write_log(self, artifact=None, finished=True, duplicate=False):
+        rows = [self.artifact if artifact is None else artifact]
+        if duplicate:
+            rows += rows
+        rows.append({"reason": "build-finished", "success": finished})
+        self.log.write_text("".join(json.dumps(row) + "\n" for row in rows))
+
+    def bind(self, native=False):
+        return bind_codex_cli(self.repo, self.log, self.target, native, self.snapshot)
+
+    def test_actual_artifact_snapshot_survives_target_rebuild_and_rechecks_inputs(self):
+        self.write_log()
+        receipt = self.bind()
+        self.binary.write_text("a later Cargo feature mode replaced this path\n")
+        self.assertTrue(admit_codex_cli(receipt, False)["unchanged"])
+        for path in receipt["input_hashes"]:
+            with self.subTest(input=path):
+                bound = Path(path)
+                original = bound.read_bytes()
+                bound.write_bytes(original + b"changed")
+                with self.assertRaisesRegex(ValueError, "inputs changed"):
+                    admit_codex_cli(receipt, False)
+                bound.write_bytes(original)
+        with self.assertRaisesRegex(ValueError, "unbound"):
+            admit_codex_cli(receipt, True)
+
+    def test_cli_feature_mode_is_forwarded_and_attested_by_cargo_artifact(self):
+        self.assertNotIn("--features", codex_cli_command(False))
+        self.assertEqual(codex_cli_command(True)[-2:], ["--features", "codex-cli/hia-native"])
+        self.write_log()
+        with self.assertRaisesRegex(ValueError, "feature mode"):
+            self.bind(True)
+        self.artifact["features"] = ["hia-native"]
+        self.write_log()
+        with self.assertRaisesRegex(ValueError, "feature mode"):
+            self.bind(False)
+        receipt = self.bind(True)
+        self.assertTrue(admit_codex_cli(receipt, True)["unchanged"])
+
+    def test_wrong_missing_nonexecutable_or_duplicate_artifact_cannot_be_admitted(self):
+        foreign = self.root / "foreign-codex"
+        foreign.write_bytes(self.binary.read_bytes())
+        foreign.chmod(0o755)
+        variants = [
+            {"manifest_path": str(self.root / "other/Cargo.toml")},
+            {"target": {"name": "hepta", "kind": ["bin"]}},
+            {"profile": {"test": True}},
+            {"executable": None},
+            {"executable": str(foreign), "filenames": [str(foreign)]},
+            {"filenames": []},
+        ]
+        for changes in variants:
+            with self.subTest(changes=changes):
+                self.write_log({**self.artifact, **changes})
+                with self.assertRaises(ValueError):
+                    self.bind()
+                self.assertFalse(self.snapshot.exists())
+        self.write_log(duplicate=True)
+        with self.assertRaisesRegex(ValueError, "exactly one"):
+            self.bind()
+        self.write_log(finished=False)
+        with self.assertRaisesRegex(ValueError, "did not finish"):
+            self.bind()
+        self.write_log()
+        self.binary.chmod(0o644)
+        with self.assertRaisesRegex(ValueError, "executable"):
+            self.bind()
+
+    def test_failed_build_clears_inherited_executable_and_keeps_dependency_failed(self):
+        tools = self.root / "bin"
+        tools.mkdir()
+        cargo = tools / "cargo"
+        cargo.write_text("#!" + sys.executable + "\nimport os, sys\n"
+                         "assert 'HEPTA_COGNITIVE_TEST_CODEX_EXE' not in os.environ\n"
+                         "raise SystemExit(27)\n")
+        cargo.chmod(0o755)
+        output = self.root / "evidence"
+        output.mkdir()
+        run = validate.Run(output)
+        environment = {**os.environ, "PATH": str(tools) + os.pathsep + os.environ["PATH"],
+                       "CARGO_TARGET_DIR": str(self.target), CLI_ENVIRONMENT: str(self.binary)}
+        env, stage = prepare_codex_cli(run, self.repo, False, environment, ())
+        self.assertEqual((stage["status"], stage["returncode"]), ("failed", 27))
+        self.assertNotIn(CLI_ENVIRONMENT, env)
+        self.assertEqual(environment[CLI_ENVIRONMENT], str(self.binary))
+        dependent = run.stage("agentd-tests", [sys.executable, "-c", "raise SystemExit(99)"],
+                              cwd=self.repo, depends=(stage,))
+        independent = run.stage("independent-owner", [sys.executable, "-c", "pass"], cwd=self.repo)
+        self.assertEqual((dependent["status"], independent["status"]), ("blocked", "passed"))
+        self.assertFalse((output / "agentd-codex/default/codex").exists())
 
 
 class RuntimeFixtureTests(unittest.TestCase):

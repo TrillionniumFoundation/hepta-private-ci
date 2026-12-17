@@ -33,7 +33,8 @@ from consumer_manifest import select_consumers
 from crash_fixture_policy import admit_result, has_fixture, prepare_selection
 import memory_fixture_policy
 from platform_manifest import native_links, platform_entries
-from runtime_test_support import owner_dependencies, owner_environment, prepare_runtime_support
+from runtime_test_support import (admit_codex_cli, owner_dependencies, owner_environment,
+                                  prepare_codex_cli, prepare_runtime_support)
 from validation_paths import create_validation_temporary_directory
 
 
@@ -220,6 +221,7 @@ class Run:
                         "cargo_targets": {mode: str(output / "cargo" / mode)
                                           for mode in ("default", "native")},
                         "external_configuration_hashes": {},
+                        "external_artifact_hashes": {},
                         "driver": {"path": str(Path(__file__).resolve()),
                                    "sha256": sha(Path(__file__))},
                         "raw_abi_modules": ["seek_sequence", "token_budget", "responses_dispatch",
@@ -294,8 +296,21 @@ def agentd_owner_tests(run, repo, native, config, environment, dependencies, jun
     """Keep incompatible Agentd writer profiles separate and require their full union."""
     policy = agentd_fixture_policy
     prefix = ("native-" if native else "default-") + policy.PACKAGE
-    config_sha = sha(config)
-    run.summary["external_configuration_hashes"][str(config)] = config_sha
+    original = config
+    config = run.output / (("native" if native else "default") + "-agentd-nextest.toml")
+    configured = run.stage(prefix + "-configuration", depends=dependencies,
+        check=lambda _: policy.write_configuration(original, config))
+    dependencies = (*dependencies, configured)
+    config_sha = configured.get("result", {}).get("sha256")
+    if configured["status"] == "passed":
+        run.summary["external_configuration_hashes"][str(config)] = config_sha
+    environment, cli = prepare_codex_cli(run, repo, native, environment, dependencies)
+    dependencies = (*dependencies, cli)
+
+    def configuration_admission(_):
+        require(sha(config) == config_sha, "Agentd nextest configuration changed")
+        return admit_codex_cli(cli["result"], native)
+
     inventories = {}
     for profile in policy.PROFILES:
         name = prefix + "-" + profile + "-selection"
@@ -315,14 +330,14 @@ def agentd_owner_tests(run, repo, native, config, environment, dependencies, jun
             continue
         selection = planned["result"]["profiles"][profile]
         admitted = run.stage(name + "-configuration-admission", depends=(planned,),
-            check=lambda _: require(sha(config) == config_sha, "Agentd nextest configuration changed"))
+            check=configuration_admission)
         if junit.exists():
             shutil.copyfile(junit, run.output / "reports" / f"{name}-previous.xml")
             junit.unlink()
         def result(item, current=selection, stage_name=name):
             saved = run.output / "reports" / f"{stage_name}.xml"
             shutil.copyfile(junit, saved)
-            require(sha(config) == config_sha, "Agentd nextest configuration changed")
+            configuration_admission(item)
             return junit_result(saved, Path(item["stderr"]), current)
         results[profile] = run.stage(name, owner_command(policy.PACKAGE, native, config, selection),
             cwd=repo / "codex-rs", env=environment, check=result, depends=(planned, admitted))
@@ -561,6 +576,8 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
             require(source_state(hepta) == compiler.get("result"), "compiler source changed during validation")
             for path, expected in run.summary["external_configuration_hashes"].items():
                 require(sha(Path(path)) == expected, "external nextest configuration changed: " + path)
+            for path, expected in run.summary["external_artifact_hashes"].items():
+                require(sha(Path(path)) == expected, "external runtime fixture changed: " + path)
             return {"unchanged": True}
         run.stage("inputs-unchanged", check=unchanged)
     except Exception as error:

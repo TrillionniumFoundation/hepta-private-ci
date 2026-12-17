@@ -78,6 +78,45 @@ def feature_arguments(profile):
     return []
 
 
+def configuration_overrides():
+    # The original ignored test includes 64/256/1024-record history, training,
+    # recovery and four concurrent owners. It explicitly is not a latency SLO.
+    # Reserve every nextest slot without changing its own worker count or any
+    # product deadline. Use the same bounded watchdog as other durable owners.
+    return ("\n[[profile.local.overrides]]\n"
+            "filter = 'binary_id(=" + HISTORY[0] + ") & test(=" + HISTORY[1] + ")'\n"
+            'slow-timeout = { period = "30s", terminate-after = 20 }\n'
+            'threads-required = "num-test-threads"\n'
+            "retries = 0\n")
+
+
+def write_configuration(original, output):
+    original_text = original.read_text()
+    before = tomllib.loads(original_text)
+    # Nextest uses the first matching profile-local override for each setting.
+    # Put this exact case first and retain every existing rule in its old order.
+    offset = original_text.find("[[profile.local.overrides]]")
+    if offset == -1:
+        offset = len(original_text)
+    text = original_text[:offset] + configuration_overrides() + "\n" + original_text[offset:]
+    after = tomllib.loads(text)
+    expected = tomllib.loads(configuration_overrides())["profile"]["local"]["overrides"]
+    overrides = after["profile"]["local"].pop("overrides")
+    require(overrides[:1] == expected,
+            "Agentd history watchdog overrides differ")
+    if "overrides" in before["profile"]["local"]:
+        after["profile"]["local"]["overrides"] = overrides[1:]
+    else:
+        require(len(overrides) == 1, "unexpected Agentd local overrides")
+    require(after == before, "Agentd configuration changed unrelated settings")
+    with output.open("x") as stream:
+        stream.write(text)
+    return {"path": str(output), "sha256": hashlib.sha256(output.read_bytes()).hexdigest(),
+            "original_sha256": hashlib.sha256(original.read_bytes()).hexdigest(),
+            "history_test_id": list(HISTORY), "history_watchdog_seconds": 600,
+            "history_exclusive": True, "workloads_and_internal_deadlines_unchanged": True}
+
+
 def inventory_command(profile, native, config):
     command = ["cargo", "nextest", "list", "--locked", "-p", PACKAGE,
                "--config-file", str(config), "--profile", "local",
