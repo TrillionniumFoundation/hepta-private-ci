@@ -1,0 +1,142 @@
+{
+  "schema": "ordinary-ndu-v6-plan-training-source-retention/v1",
+  "original": {
+    "commit": "3c9a622f3eedb3bbf0944de4a15a38bcb236c8a3",
+    "orderedParents": [
+      "542631e0e16bb22ea3f1d45bc0a0cc2c78c10e78"
+    ],
+    "tree": "a38dbb4626eb51c680ad60a96d99f7918f24f771",
+    "firstParentPatchSha256": "bad43a98d97234355bb0268e135f2a582467e204ddb0fc11a0af8038ac488be7"
+  },
+  "reviewedCurrent": {
+    "commit": "c92d50b4d5e995042e3f6bab6ced775f6eee74a4",
+    "tree": "fc3a8dbccf940b89e71258da1ecf628d6c5fb0aa"
+  },
+  "decision": "EXACT_INERT_THREE_SOURCE_ARCHIVE_AND_GENUINE_ORIGINAL_HISTORY_KEEP_CURRENT_RUNTIME",
+  "sourceVersions": [
+    {
+      "path": "experiments/multimodal_output_portfolio/v6/observer.py",
+      "mode": "100644",
+      "blob": "9ab280a340de0062261a088811cb1a0203d05164",
+      "bytes": 7652,
+      "sha256": "5e9c6444e43ae3ccd44b1683a94f6d6487d8956534e4bfc6c2fcfa069bbf716e",
+      "archive_member": "snapshots/3c9a622f3eedb3bbf0944de4a15a38bcb236c8a3/experiments/multimodal_output_portfolio/v6/observer.py"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/v6/plan_training.py",
+      "mode": "100644",
+      "blob": "a63583ff78a84246d59afc1779a217e98662a144",
+      "bytes": 17864,
+      "sha256": "514f9897d45150d4f8463a712c79fb7bfb65d8e39aaa24d4061e1ec0602f483e",
+      "archive_member": "snapshots/3c9a622f3eedb3bbf0944de4a15a38bcb236c8a3/experiments/multimodal_output_portfolio/v6/plan_training.py"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/v6/plan_training_tests.py",
+      "mode": "100644",
+      "blob": "634c3d47e27df0ea16a4b2e6fa4566fb62dc4bf2",
+      "bytes": 6420,
+      "sha256": "26357d91d8f0b829c71fee667819fd7a761a5d2202688f9c93afe9cf26f118c4",
+      "archive_member": "snapshots/3c9a622f3eedb3bbf0944de4a15a38bcb236c8a3/experiments/multimodal_output_portfolio/v6/plan_training_tests.py"
+    }
+  ],
+  "sourceArchive": {
+    "path": "qualification/main-consolidation/ndu-v6-plan3c9a-retention-7e588/SOURCE_ARCHIVE.tar.xz",
+    "blob": "9241e0fc0ce074cf3d83aaf45ddadf17f396f391",
+    "bytes": 9156,
+    "sha256": "cebf35065921e0e1fa392d34fd9dd450622662f542b63b547e3dfaf9a068dea9",
+    "decodedBytes": 40960,
+    "decodedSha256": "59fa85ee99a82a477912845aa153f07be96933f6b48b3ed68fdadd79141a23cd",
+    "members": 3,
+    "sourceBytes": 31936,
+    "allMembersExact": true
+  },
+  "parentDependencyRetention": "qualification/main-consolidation/ndu-v6-542631-retention-7e588/SOURCE_RETENTION.json",
+  "parentDependencyArchive": "qualification/main-consolidation/ndu-v6-542631-retention-7e588/SOURCE_ARCHIVE.tar.xz",
+  "parentArchiveExactSixSourcesVerified": true,
+  "currentPreserved": [
+    {
+      "path": "experiments/multimodal_output_portfolio/v6/CONTINUATION_NATIVE.md",
+      "mode": "100644",
+      "blob": "8803678a50bf33e550e727a053a3b0045e112807",
+      "sha256": "5a969407468ed827533cac611cba740ac31acd2bd77c814c0fd8f53c085a5061"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/v6/continuation_differential.py",
+      "mode": "100644",
+      "blob": "c06fbfa0f3695e89d432ea4bad5c5b2dd3afb3d5",
+      "sha256": "1cac8b0c774c2c613e3d6ac488b7c7679ec2a185fc98a4043f00c54fa86b4487"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/v6/continuation_native.rs",
+      "mode": "100644",
+      "blob": "6fff03e3fc5b7955a43bfda0f20a3e45a3a359d5",
+      "sha256": "90d8ab52a813d235c4f7bbdb5862cee43bd46cbf0af7e1f1aec23fd925f922d9"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/bin/ndu-generation-rollout.rs",
+      "mode": "100644",
+      "blob": "f5fbd8fe58dfffe71ba82fe955117d1d11f39476",
+      "sha256": "8931035195eb25aa3e7b22302fccf7051809b471d4b57d73ea6037a4e35c6b28"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/generation_rollout.rs",
+      "mode": "100644",
+      "blob": "abf18e6da5af97fe5960c1a73e278a465f2dcd9d",
+      "sha256": "cd1425743a005ebb1d6667d80239a30f66a9db59606bb27dba2aec7691396243"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/Cargo.toml",
+      "mode": "100644",
+      "blob": "c60ae101a27c04d65ecbea3766635b745938c6c6",
+      "sha256": "ea3738a737f25377ac5b020972c93b4b3d7ae23049594867b80b30dfdadb8329"
+    }
+  ],
+  "controls": [
+    {
+      "name": "test_gradient_matches_exact_probability_derivative_and_detaches_rewards",
+      "completeFunctionSha256": "26a5fffb1c7b1a8f85e03d09ec94100a159349ce2cca3c9fb0c0f4551277e608",
+      "assertionSourceCalls": 2
+    },
+    {
+      "name": "test_entropic_control_distinguishes_tail_risk_from_mean",
+      "completeFunctionSha256": "65c242fe7c97cb71b5cfbca5c55bbbe149ede2d69a9c3cd3620c61bc3185895e",
+      "assertionSourceCalls": 2
+    },
+    {
+      "name": "test_gate_executes_actual_plan_and_preserves_observation_identity",
+      "completeFunctionSha256": "ac8f54e8953ac66f05724440759a9e3cb5a61ddb70b5a800dbd4972ea933dd0b",
+      "assertionSourceCalls": 5
+    },
+    {
+      "name": "test_single_file_roundtrip_and_gate_integrity",
+      "completeFunctionSha256": "fecaeb0c0497480ce53f58e73c1ea88a2fadfefa9dd7c710b614c4172c28b461",
+      "assertionSourceCalls": 4
+    },
+    {
+      "name": "test_allocation_ablation_disables_shared_controls_including_initial_plan",
+      "completeFunctionSha256": "f1c2cfd5f7984ef881dc3d93c57ec7622774daaa81cc4f1ba883efe97e9b7511",
+      "assertionSourceCalls": 5
+    },
+    {
+      "name": "test_real_decode_training_has_matched_initialization_and_no_runtime_reward_table",
+      "completeFunctionSha256": "cd7fb610ba0802b032f6fa745b32a189beb7cb503b5677891f745b7252c60e05",
+      "assertionSourceCalls": 5
+    }
+  ],
+  "controlFunctions": 6,
+  "assertionSourceCalls": 23,
+  "limitations": [
+    "Bounded MNIST-pair research only; finite plan/noise objective is not general NDU FBSDE or true-world risk calibration.",
+    "The observer and its local pool provenance are not an authenticated production outcome owner.",
+    "Detached rewards train finite plan probabilities; deterministic deployed argmax is distinct from the training mixture.",
+    "Snapshot parameter/state hashes are research identity only; explicit integrity boundaries are not automatic rehash at every decode or step.",
+    "Public dataclasses/tensors/digests are not opaque authority; metadata and all runtime behavior are not fully committed by the hashes.",
+    "Filesystem bundle and torch snapshot helpers provide no retained-descriptor, writer-lease, fsync/witness or crash-recovery authority.",
+    "All six controls and23 source assertions are retained verbatim; no fixture, model, dataset, script or CI was run.",
+    "Existing Rust continuation and generation rollout remain unchanged, including DENY_ALL and observation_attestation_verified=false.",
+    "Three active research source paths remain absent consistently with parent542 inert retention; original requirements are not installed or reactivated.",
+    "This source retention does not approve descendant nodes, live use, scientific efficacy or branch retirement."
+  ],
+  "sourceProgramsExecuted": false,
+  "runtimeSourceDelta": 0
+}
