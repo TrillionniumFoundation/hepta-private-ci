@@ -1,0 +1,85 @@
+{
+  "schema": "hepta-original-projection-recovery-plan-independent-review-v2",
+  "plan_blob": "69b31dbac1d85a0764d20cbf64473cc935704b5d",
+  "inventory_blob": "daaae20f9e1340eec60b664b7e5addedf7de6a50",
+  "contract_derivation_blob": "cc428dd7532f44b7751cdf5ea1e3644eb1a791d8",
+  "independent_arithmetic_blob": "b44d18ee4af924f2711e3442199249f087b797ba",
+  "status": "PROSPECTIVE_PLAN_REVIEWED_IMPLEMENTATION_AND_GATE_REQUIRED",
+  "read_scope": "Full original/revised proposal and inventory; original wrapper; relevant frozen contract, training, runner and helper writers; original full transport reader and science-auditor admission/manifest/selection/finite/pairing sections; exact matched Colab adapter terminal/cache path and public router collect/release path.",
+  "science_contract": {
+    "scientific_commit": "0258ddd19087b9b55c33b6df80abd253eb3ccf2c",
+    "unchanged_18_cells": true,
+    "selected_epoch_primary_unchanged": true,
+    "selection_before_heldout_preserved": true,
+    "contract_bytes": 1565,
+    "contract_sha256": "8ba3afe92ffc63742d0d143ebf374af19f4a49a49aab13cffe08eccdc7937c9f",
+    "contract_cost_recomputed": true
+  },
+  "coverage": {
+    "primary": 95,
+    "finite": 131,
+    "full_science": 167,
+    "inner_manifest_entries": 166,
+    "source_provenance_logs": 14,
+    "full_reconstruction": 181,
+    "filenames_independently_regenerated_and_equal": true,
+    "primary_npz": 73,
+    "full_npz": 109,
+    "all_counts_source_derived_not_recovered": true
+  },
+  "resolved_plan_findings": [
+    {
+      "finding": "normal router collect releases the runtime after outer artifact verification, before an independent scientific reader can run",
+      "source_blob": "1a24cf0895ec7a6efec9d68618af33ca0f9d88b2",
+      "source_section": "collect:1040-1057",
+      "v2_resolution": "same-job status -> preserved execute/terminal/manifest anchors -> new pinned provider-cache reconstruction/tier audit -> scientific outcome or failure accounting -> only then normal auto-release collect"
+    },
+    {
+      "finding": "matched Colab adapter rejects succeeded state with missing declared artifact or manifest errors before ledger reconcile and cache",
+      "source_blob": "cecd2673c5976f816f334afce68f6f603a80bd19",
+      "source_section": "_refresh:497-510",
+      "v2_resolution": "prepare all 30 declared paths before scientific preparation; missing JSON is explicitly transport-only; unwritten parts valid empty ZIP; any missing science/partial/archive failure requires nonzero wrapper outcome; original result bytes remain unchanged"
+    },
+    {
+      "finding": "24 individual 22 MiB limits do not enforce 512 MiB aggregate including aliases and metadata",
+      "v2_resolution": "reserve actual immutable aliases/closed logs and fixed caps for index,delivery,optional Kaggle manifest,outer stdout/stderr,ZIP structures before payload; recheck actual all-output total"
+    }
+  ],
+  "reader_scope": {
+    "legacy_transport_blob": "66cbfb4ebd03e8210eeb5f054eb19843f0facc30",
+    "legacy_cache_core_blob": "d0c3d955ce7461f43ec226c8916b688d916a4d54",
+    "legacy_science_auditor_blob": "e54701149e3bde10253199f6684af4b220250022",
+    "legacy_unchanged": true,
+    "reason_new_entry_required": "Legacy full science audit requires old wrapper 6b09 pin, full transport integrity, all inner-manifest entries and per-cell weights/witness references; 95 or 131 scientific files cannot satisfy it.",
+    "tier_flags_separate": [
+      "core_bytes_received",
+      "primary_arrays_received",
+      "independent_metrics_verified",
+      "finite_diagnostics_verified",
+      "full_scientific_evidence_received",
+      "router_collection_verified",
+      "runtime_release_verified"
+    ],
+    "bytes_only_tier_reader_must_not_claim_independent_metrics": true
+  },
+  "remaining_required_before_execution": [
+    "Freeze new writer/reader/wrapper source and exact provider contract; source8 roles/input17/frozen167 remain unchanged.",
+    "Test typed missing, partial archive, alias/hash errors, aggregate cap and no premature complete/release using synthetic bytes only.",
+    "Current installed provider ABI, ownership resolution, input readiness and durable collection capacity remain real prerequisites; public source does not establish installed readiness.",
+    "New attempt remains replacement materialization of the same three paired seeds, never three extra independent replications."
+  ],
+  "execution": {
+    "science": false,
+    "model": false,
+    "provider": false,
+    "H": false,
+    "synthetic_transport_gate": false,
+    "arithmetic_only": true,
+    "git_ref_changed": false
+  },
+  "limitations": [
+    "Old scientific arrays and inner transport index are still unavailable.",
+    "No actual download performance, new scientific quality or new full scientific completion is established.",
+    "Kaggle installed identity and current readiness are not verified by this review."
+  ]
+}
