@@ -1,0 +1,71 @@
+{
+  "status": "passed",
+  "scope": "AST/source-diff checks only, no import or gate",
+  "python": "3.12.16",
+  "candidate_imported": false,
+  "cases_executed": 0,
+  "random_draws": 0,
+  "scientific_trials": 0,
+  "old_failed_verification_sha256": "43bb402cd97e77341457371592b4c2900485c08f59bba9160e92d4d8454bb379",
+  "checks": {
+    "all_git_bytes_match": true,
+    "same_kernel_function_set": true,
+    "only_changed_kernel_function": true,
+    "verifier_identical_except_kernel_pin": true,
+    "runner_identical_except_source_pins": true
+  },
+  "changed_kernel_functions": [
+    "truncated_hit_time"
+  ],
+  "kernel_unified_diff": "--- frozen_run_01/one_hit_clock.py\n+++ repair_candidate/one_hit_clock.py\n@@ -108,6 +108,11 @@\n         stopped = \"uniform_one_boundary\"\n     else:\n         for _ in range(MAX_BISECTIONS):\n+            if (low > 0.0 and low < clock\n+                    and 0.0 <= (target - f_low) / total <= CDF_RESIDUAL_LIMIT\n+                    and high - low <= 16.0 * math.ulp(clock)):\n+                stopped = \"existing_criteria_met\"\n+                break\n             middle = low + (high - low) / 2.0\n             if middle == low or middle == high:\n                 stopped = \"adjacent_floats\"\n",
+  "sources": [
+    {
+      "filename": "one_hit_clock.py",
+      "bytes": 10528,
+      "lines": 257,
+      "sha256": "67af785fcb5db7ac0dda5df231dbbe494183f52bef7f74d1924d7e427a0e7979",
+      "git_blob": "a9e3220b448d62878c2fcc67c69f540817cb2551",
+      "expected_git_blob": "a9e3220b448d62878c2fcc67c69f540817cb2551"
+    },
+    {
+      "filename": "initial_gap_kernel.py",
+      "bytes": 7663,
+      "lines": 179,
+      "sha256": "09195505f4d9d40155e1a52a5fff8b3ab5002c0b17ba14411269dbd9df4228ac",
+      "git_blob": "607ec103d97a4abb6fa4805a658b5abbfb5fc996",
+      "expected_git_blob": "607ec103d97a4abb6fa4805a658b5abbfb5fc996"
+    },
+    {
+      "filename": "verify_one_hit_clock.py",
+      "bytes": 16302,
+      "lines": 375,
+      "sha256": "b8e4034b78c7e869fddd8bf9335cd049765765e2210e62628659e0590c23f1ec",
+      "git_blob": "b59a74708669726ea72b36a8f895691afcd88b4d",
+      "expected_git_blob": "b59a74708669726ea72b36a8f895691afcd88b4d"
+    },
+    {
+      "filename": "README.md",
+      "bytes": 10093,
+      "lines": 97,
+      "sha256": "4bd44e72085487e6a1cacee4e950ebea370384b084d8033433853b5f744fa69a",
+      "git_blob": "47c75c596ab6cb16e0accb705ad641479f1c6b6c",
+      "expected_git_blob": "47c75c596ab6cb16e0accb705ad641479f1c6b6c"
+    },
+    {
+      "filename": "GATE_PROTOCOL_ZH.md",
+      "bytes": 5354,
+      "lines": 63,
+      "sha256": "0dfd40c3121c9439d4fc6186933bea6db6896508ac9b3b1742aafcf679c8c3b3",
+      "git_blob": "814559a948102b37ed14d7ba0f1ed4a9bd1c1cec",
+      "expected_git_blob": "814559a948102b37ed14d7ba0f1ed4a9bd1c1cec"
+    },
+    {
+      "filename": "run_bounded_gate.py",
+      "bytes": 12227,
+      "lines": 256,
+      "sha256": "af583fc1c23074721b0aac26641dcc0f81317905810bdd83d78fcc7796b05e15",
+      "git_blob": "9fdde2257df30d17b44aa08c4474bb6c22e17555",
+      "expected_git_blob": "9fdde2257df30d17b44aa08c4474bb6c22e17555"
+    }
+  ]
+}

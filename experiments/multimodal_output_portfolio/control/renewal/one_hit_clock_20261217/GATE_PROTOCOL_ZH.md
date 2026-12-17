@@ -1,15 +1,15 @@
 # one-hit/clock 工程 gate：冻结前方案
 
-状态：源码、协议和 verifier 候选；仅AST，未import候选、未运行cohort。执行需要root完成源码/独立静审后明确授权；不能先试跑再选择case、阈值或资源。
+状态：run_01已真实失败并保留原件；本页是仅改变提前停止规则的修复回归候选，尚未import/运行。原失败发生在near_certain的U_time=1/2，JSON有16个先前quantile记录但groups=[]。全部cohort、阈值与资源不变；执行需要root完成源码/独立静审后单独授权，不能先试跑。
 
 ## 1. 固定来源
 
 | 角色 | Git blob | SHA256 |
 | --- | --- | --- |
-| scalar kernel | 954557c8b6a0fa3f946d887f8a89c605543f194f | f764fb3b16bd764ae000ec2990a3613aeaab03932d2a578c5d138c9a8a8b908e |
+| scalar kernel | a9e3220b448d62878c2fcc67c69f540817cb2551 | 67af785fcb5db7ac0dda5df231dbbe494183f52bef7f74d1924d7e427a0e7979 |
 | frozen bridge | 607ec103d97a4abb6fa4805a658b5abbfb5fc996 | 09195505f4d9d40155e1a52a5fff8b3ab5002c0b17ba14411269dbd9df4228ac |
-| verifier | 25c6939ba32df7146e13e116b0b616df56279b0f | e19f4ecb741b30477acc44c74e219734a6e3a9eeae27f27e4bc38c0355e340e4 |
-| mathematical/API contract | 26760c9f19b64635d18b77f912541d25bd74b579 | 由static receipt记录实际UTF-8字节 |
+| verifier | b59a74708669726ea72b36a8f895691afcd88b4d | b8e4034b78c7e869fddd8bf9335cd049765765e2210e62628659e0590c23f1ec |
+| mathematical/API contract | 47c75c596ab6cb16e0accb705ad641479f1c6b6c | 由static receipt记录实际UTF-8字节 |
 
 运行目录必须新建，保留源码、完整JSON、stdout/stderr、launch/started/资源receipt。verifier从同次已哈希bytes编译载入两个依赖，并在退出时重新核SHA；不import科学训练或Torch。bridge blob来自既有initial-gap工程，既有gate不是本次gate的执行证据。
 
@@ -52,7 +52,7 @@ G2–G5公共账本：available=10、reserve=2、running resource rate=1/3、hit
 - Python -I -B，无-O；verifier和外层receipt均记录优化级别，非0不得通过。
 - 真正启动前写launch/started；外层实际wall>10s或任何资源/进程/source/output gate失败均不得标pass。
 - stdout/stderr与verification.json原字节、source前后hash、Python/NumPy版本、CPU/wall/RSS/affinity/nice/exitstatus都保存。完整原件以后由root入Git，不能用摘要重建丢失JSON。
-- 首次唯一固定cohort；timeout或数值拒绝即保留失败，任何再尝试须另经root审查并分开记录。
+- 本修复版本只进行一次另行授权的固定回归，使用全新run目录；保留run_01失败原件。timeout或数值拒绝仍保留失败，不能自动重试。
 
 这次只有工程级函数与独立高精度算术；random_draws=0、scientific_trials=0、模型/decoder/自然素材/HIA调用=0。报告中的Fraction费用是段模型费用，运行资源receipt是实际执行消耗，两者分别记录。
 

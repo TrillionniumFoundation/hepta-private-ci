@@ -14,7 +14,7 @@ import time
 import types
 
 
-KERNEL_SHA = "f764fb3b16bd764ae000ec2990a3613aeaab03932d2a578c5d138c9a8a8b908e"
+KERNEL_SHA = "67af785fcb5db7ac0dda5df231dbbe494183f52bef7f74d1924d7e427a0e7979"
 BRIDGE_SHA = "09195505f4d9d40155e1a52a5fff8b3ab5002c0b17ba14411269dbd9df4228ac"
 PROFILES = (
     ("zero_drift", 0.5, 0.0, 1.0, 0.5),

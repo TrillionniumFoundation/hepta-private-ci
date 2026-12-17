@@ -18,11 +18,11 @@ ROOT = Path(__file__).resolve().parent
 WALL_SECONDS = 10
 MEMORY_BYTES = 256 * 1024**2
 EXPECTED = {
-    "one_hit_clock.py": "954557c8b6a0fa3f946d887f8a89c605543f194f",
+    "one_hit_clock.py": "a9e3220b448d62878c2fcc67c69f540817cb2551",
     "initial_gap_kernel.py": "607ec103d97a4abb6fa4805a658b5abbfb5fc996",
-    "verify_one_hit_clock.py": "25c6939ba32df7146e13e116b0b616df56279b0f",
-    "README.md": "26760c9f19b64635d18b77f912541d25bd74b579",
-    "GATE_PROTOCOL_ZH.md": "a6d1a36c3dbbfb23243123ff764849dd83fd0712",
+    "verify_one_hit_clock.py": "b59a74708669726ea72b36a8f895691afcd88b4d",
+    "README.md": "47c75c596ab6cb16e0accb705ad641479f1c6b6c",
+    "GATE_PROTOCOL_ZH.md": "814559a948102b37ed14d7ba0f1ed4a9bd1c1cec",
 }
 THREAD_KEYS = (
     "OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS",

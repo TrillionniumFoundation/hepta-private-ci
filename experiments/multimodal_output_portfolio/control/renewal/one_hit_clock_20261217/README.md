@@ -50,7 +50,7 @@ one_hit_or_clock 为纯函数，physical/base 参数只接受 finite Python floa
 
 ## 4. 固定反演规则与尚未建立的误差界
 
-H 用两个非负 erfc 项及 math.fsum 求值，不相减，不把小量默认为0。有效 clock 的 CDF 和 U_time*H(clock) 必须是正规正 F64。CDF反演最多64次；每次中点必须严格位于当前端点之间，否则以 adjacent_floats 停止。每次观察到的 CDF 必须介于当前两端的已算值之间。
+H 用两个非负 erfc 项及 math.fsum 求值，不相减，不把小量默认为0。有效 clock 的 CDF 和 U_time*H(clock) 必须是正规正 F64。CDF反演最多64次；每次继续求值之前，若现有下端点已满足下段全部原验收条件，就以 existing_criteria_met 停止，不再作不必要的细分。否则中点必须严格位于当前端点之间，无法进展时以 adjacent_floats 停止。每次观察到的 CDF 必须介于当前两端的已算值之间。
 
 若 U_time<1，返回 computed bracket 的下端点，必须严格处于(0,h)；区间宽不超过16*ulp(h)，归一化计算残差 [U_time*Hhat(h)-Hhat(t)]/Hhat(h) 不超过2^-40。达到64次但未满足这些条件同样失败。U_time=1直接返回h，记录独立的 boundary stop-rule。
 
@@ -85,7 +85,7 @@ available_resource-emission_reserve >= running_resource_rate*h+hit_resource。
 
 ## 6. 前瞻工程验收
 
-状态：候选源码/契约，仅AST；尚未import候选、运行cohort、抽样或训练。拟独立保留以下固定证据，执行须root审查后单次有界授权：
+状态：原kernel 954557 的 run_01 已真实执行并失败：near_certain 的U_time=1/2触发 computed CDF lost bracket monotonicity，完整JSON保留16个先前quantile记录、groups=[]。原件42639B，SHA256=43bb402cd97e77341457371592b4c2900485c08f59bba9160e92d4d8454bb379。当前修复只在继续细分前使用原有验收条件提前停止，阈值/cohort不变；是否关闭本次失败须另经同固定gate的修复回归，不能把旧失败改记成功。新候选只有AST，未import/运行。以下证据范围保持不变，执行仍须root单次有界授权：
 
 1. 固定physical profiles与uniforms，独立Decimal Machin-pi/erf级数核reflection CDF与所返回tau的条件CDF残差；不是再调用实现的math.erfc。
 2. survival分支与冻结bridge端点逐字值相等；hit分支只暴露first-hit状态，替换auxiliary future而保持hit时结果不变。

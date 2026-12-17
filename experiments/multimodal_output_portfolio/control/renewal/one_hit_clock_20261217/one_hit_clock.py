@@ -108,6 +108,11 @@ def truncated_hit_time(initial_gap, mu, sigma, clock, time_uniform):
         stopped = "uniform_one_boundary"
     else:
         for _ in range(MAX_BISECTIONS):
+            if (low > 0.0 and low < clock
+                    and 0.0 <= (target - f_low) / total <= CDF_RESIDUAL_LIMIT
+                    and high - low <= 16.0 * math.ulp(clock)):
+                stopped = "existing_criteria_met"
+                break
             middle = low + (high - low) / 2.0
             if middle == low or middle == high:
                 stopped = "adjacent_floats"
