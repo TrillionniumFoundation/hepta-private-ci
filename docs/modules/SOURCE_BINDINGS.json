@@ -483,12 +483,14 @@
       ],
       "sourceEvidenceRoots": [
         "codex-rs/hepta-cognitive-store",
-        "codex-rs/hepta-memory"
+        "codex-rs/hepta-memory",
+        "hia/cognitive_retrieval_rank.hepta",
+        "codex-rs/utils/hia-native/src/retrieval_rank.rs"
       ],
       "missingDeclaredRoots": [],
       "bootstrapWorkPackage": "MEM-1-STORE",
       "technicalDocument": "docs/modules/cognitive.store/TECHNICAL.md",
-      "interpretation": "normal_agentd_runtime_accepts_only_the_sealed_exact_cut_recovered_cognitive_mutation_capability;_production_implementation_is_the_registered_product_callsite_and_executable_test_source_fact;_IMPLEMENTATION_MAP.productionImplementation_and_productExecutionProved_remain_false_pending_exact_candidate_execution_and_external_bootstrap_evidence"
+      "interpretation": "normal_agentd_runtime_accepts_only_the_sealed_exact_cut_recovered_cognitive_mutation_capability;_production_implementation_is_the_registered_product_callsite_and_executable_test_source_fact;_IMPLEMENTATION_MAP.productionImplementation_and_productExecutionProved_remain_false_pending_exact_candidate_execution_and_external_bootstrap_evidence;_cognitive_retrieval_rank_is_a_partial_read_only_HIA_computation_selected_by_codex-hepta-memory/hia-native;_its_Rust_owner_adapter_and_shared_ABI_bridge_do_not_replace_SQLite_queries_authorization_revalidation_transactions_or_the_authoritative_writer"
     },
     {
       "module": "cognitive.read",
@@ -523,12 +525,14 @@
         "codex-rs/hepta-memory-retrieval"
       ],
       "sourceEvidenceRoots": [
-        "codex-rs/hepta-memory-retrieval"
+        "codex-rs/hepta-memory-retrieval",
+        "codex-rs/hepta-memory/src/cognitive_retrieval_observation.rs",
+        "codex-rs/hepta-memory/src/cognitive_retrieval_adapter.rs"
       ],
       "missingDeclaredRoots": [],
       "bootstrapWorkPackage": "MEM-2-RETRIEVAL",
       "technicalDocument": "docs/modules/memory.retrieval/TECHNICAL.md",
-      "interpretation": "declared_root_is_materialized_but_activation_acceptance_promotion_and_release_remain_separate"
+      "interpretation": "declared_root_is_materialized_but_activation_acceptance_promotion_and_release_remain_separate;_execute_owner_observation_consumes_cognitive.store_owned_candidate_ranks_through_the_existing_Rust_adapter;_upstream_HIA_RRF_and_fixed_point_arithmetic_are_opt_in_partial_computation_not_a_migration_of_the_retrieval_engine_or_any_state_owner"
     },
     {
       "module": "memory.federation",
