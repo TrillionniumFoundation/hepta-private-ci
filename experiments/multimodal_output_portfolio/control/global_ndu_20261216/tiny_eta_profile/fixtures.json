@@ -501,8 +501,318 @@
       }
     }
   ],
-  "invalid_cases": [],
-  "analytic_cases": {},
+  "invalid_cases": [
+    {
+      "name": "negative_eta",
+      "input": {
+        "eta": "-1",
+        "bounds": [
+          "-1",
+          "1"
+        ],
+        "value_tolerance": "1e-12",
+        "sampling_error": "0",
+        "machine_error": "0"
+      },
+      "exception": "ValueError"
+    },
+    {
+      "name": "float_eta",
+      "input": {
+        "eta": 0.1,
+        "bounds": [
+          "-1",
+          "1"
+        ],
+        "value_tolerance": "1e-12",
+        "sampling_error": "0",
+        "machine_error": "0"
+      },
+      "exception": "TypeError"
+    },
+    {
+      "name": "binary_float_underflowed_eta",
+      "input": {
+        "eta": {
+          "$float": "1e-400"
+        },
+        "bounds": [
+          "-1",
+          "1"
+        ],
+        "value_tolerance": "1e-12",
+        "sampling_error": "0",
+        "machine_error": "0"
+      },
+      "exception": "TypeError"
+    },
+    {
+      "name": "nan_string",
+      "input": {
+        "eta": "NaN",
+        "bounds": [
+          "-1",
+          "1"
+        ],
+        "value_tolerance": "1e-12",
+        "sampling_error": "0",
+        "machine_error": "0"
+      },
+      "exception": "ValueError"
+    },
+    {
+      "name": "infinity_string",
+      "input": {
+        "eta": "Infinity",
+        "bounds": [
+          "-1",
+          "1"
+        ],
+        "value_tolerance": "1e-12",
+        "sampling_error": "0",
+        "machine_error": "0"
+      },
+      "exception": "ValueError"
+    },
+    {
+      "name": "decimal_nan",
+      "input": {
+        "eta": {
+          "$decimal": "NaN"
+        },
+        "bounds": [
+          "-1",
+          "1"
+        ],
+        "value_tolerance": "1e-12",
+        "sampling_error": "0",
+        "machine_error": "0"
+      },
+      "exception": "ValueError"
+    },
+    {
+      "name": "decimal_infinity",
+      "input": {
+        "eta": {
+          "$decimal": "Infinity"
+        },
+        "bounds": [
+          "-1",
+          "1"
+        ],
+        "value_tolerance": "1e-12",
+        "sampling_error": "0",
+        "machine_error": "0"
+      },
+      "exception": "ValueError"
+    },
+    {
+      "name": "negative_sampling_bound",
+      "input": {
+        "eta": "1e-200",
+        "bounds": [
+          "-1",
+          "1"
+        ],
+        "value_tolerance": "1e-12",
+        "sampling_error": "-1",
+        "machine_error": "0"
+      },
+      "exception": "ValueError"
+    },
+    {
+      "name": "negative_machine_bound",
+      "input": {
+        "eta": "1e-200",
+        "bounds": [
+          "-1",
+          "1"
+        ],
+        "value_tolerance": "1e-12",
+        "sampling_error": "0",
+        "machine_error": "-1"
+      },
+      "exception": "ValueError"
+    },
+    {
+      "name": "negative_value_tolerance",
+      "input": {
+        "eta": "1e-200",
+        "bounds": [
+          "-1",
+          "1"
+        ],
+        "value_tolerance": "-1",
+        "sampling_error": "0",
+        "machine_error": "0"
+      },
+      "exception": "ValueError"
+    },
+    {
+      "name": "reversed_bounds",
+      "input": {
+        "eta": "1e-200",
+        "bounds": [
+          "1",
+          "-1"
+        ],
+        "value_tolerance": "1e-12",
+        "sampling_error": "0",
+        "machine_error": "0"
+      },
+      "exception": "ValueError"
+    },
+    {
+      "name": "float_value_tolerance",
+      "input": {
+        "eta": "1e-200",
+        "bounds": [
+          "-1",
+          "1"
+        ],
+        "value_tolerance": 1e-12,
+        "sampling_error": "0",
+        "machine_error": "0"
+      },
+      "exception": "TypeError"
+    },
+    {
+      "name": "negative_gradient_moment",
+      "input": {
+        "eta": "1e-200",
+        "bounds": [
+          "-1",
+          "1"
+        ],
+        "value_tolerance": "1e-12",
+        "sampling_error": "0",
+        "machine_error": "0",
+        "gradient": {
+          "tolerance": "1",
+          "sampling_error": "0",
+          "machine_error": "0",
+          "path_l2": "-1",
+          "joint_score_l2": "2",
+          "regularity_declared": true
+        }
+      },
+      "exception": "ValueError"
+    },
+    {
+      "name": "gradient_contract_not_boolean",
+      "input": {
+        "eta": "1e-200",
+        "bounds": [
+          "-1",
+          "1"
+        ],
+        "value_tolerance": "1e-12",
+        "sampling_error": "0",
+        "machine_error": "0",
+        "gradient": {
+          "tolerance": "1",
+          "sampling_error": "0",
+          "machine_error": "0",
+          "path_l2": "1",
+          "joint_score_l2": "2",
+          "regularity_declared": "yes"
+        }
+      },
+      "exception": "TypeError"
+    },
+    {
+      "name": "unknown_gradient_field",
+      "input": {
+        "eta": "1e-200",
+        "bounds": [
+          "-1",
+          "1"
+        ],
+        "value_tolerance": "1e-12",
+        "sampling_error": "0",
+        "machine_error": "0",
+        "gradient": {
+          "tolerance": "1",
+          "sampling_error": "0",
+          "machine_error": "0",
+          "path_l2": "1",
+          "joint_score_l2": "2",
+          "regularity_declared": true,
+          "sample_error": "0"
+        }
+      },
+      "exception": "ValueError"
+    },
+    {
+      "name": "boolean_eta",
+      "input": {
+        "eta": true,
+        "bounds": [
+          "-1",
+          "1"
+        ],
+        "value_tolerance": "1e-12",
+        "sampling_error": "0",
+        "machine_error": "0"
+      },
+      "exception": "TypeError"
+    }
+  ],
+  "analytic_cases": {
+    "tiny_symmetric_rademacher": {
+      "eta": "1e-200",
+      "support": [
+        "-1",
+        "1"
+      ],
+      "mean": "0",
+      "ce_formula": "-log(cosh(eta))/eta",
+      "bias_lower_formula": "eta/2 - eta^3/12",
+      "bias_upper": "5e-201",
+      "strict_value_tolerance": "1e-210",
+      "expected_lower_exceeds_strict_tolerance": true
+    },
+    "finite_symmetric_rademacher": {
+      "eta": "1/2",
+      "decimal_precisions": [
+        80,
+        120
+      ],
+      "expected_bias_between": [
+        "0.24",
+        "0.241"
+      ],
+      "hoeffding_upper": "1/4",
+      "taylor_lower": "23/96"
+    },
+    "one_sided_policy_regret": {
+      "policies": [
+        "fair +/-1",
+        "constant -1/10"
+      ],
+      "eta": "1/2",
+      "mean_optimizer": "fair +/-1",
+      "ce_optimizer": "constant -1/10",
+      "mean_suboptimality": "0",
+      "expected_ce_regret_between": [
+        "0.14",
+        "0.15"
+      ],
+      "one_sided_bound": "1/4"
+    },
+    "gradient_counterexample": {
+      "payoff": "equiprobable +/-s(theta)",
+      "s": "(1+sin(K*theta))/2",
+      "theta": "0",
+      "mean_gradient": "0",
+      "ce_gradient": "-(K/2)*tanh(eta/2)",
+      "eta": "1e-200",
+      "K": "1e200",
+      "path_l2_at_zero": "5e199",
+      "joint_score_l2": "0",
+      "note": "Analytic scope illustration; no sampled gradient or Torch execution"
+    }
+  },
   "pre_execution_corrections": [
     {
       "original_fixture_git_blob": "605d0c42b41be33e39cfd4c0d609c760d612b56c",
@@ -517,6 +827,5 @@
       "change": "Failure guidance now refers to the declared CE and preservation of exact eta, including exact eta=0 with excessive sampling/machine bounds.",
       "decision_logic_changed": false
     }
-  ],
-  "publication_stage": "Exact value and gradient budget cases; rejection and analytic cases follow before the pinned gate is added."
+  ]
 }
