@@ -385,7 +385,17 @@ impl DurableInferenceControl {
         {
             return Err(Error::CapacityExceeded);
         }
-        self.ensure_native_dispatch_space()?;
+        // New work must fund its bounded terminal liability alongside every
+        // retained family's existing reserve. commit_native also charges the
+        // exact encoded reservation before any state or file change.
+        let committed_and_reserved = self
+            .journal_bytes
+            .checked_add(self.all_reserved_bytes()?)
+            .and_then(|bytes| bytes.checked_add(TERMINAL_HEADROOM_BYTES))
+            .ok_or(Error::ArithmeticOverflow)?;
+        if committed_and_reserved > super::MAX_JOURNAL_BYTES {
+            return Err(Error::CapacityExceeded);
+        }
         let id = request.request_id.clone();
         let event = match input {
             Some(input) => Event::ReservePreparedV2 {
@@ -409,7 +419,7 @@ impl DurableInferenceControl {
     ) -> Result<NativeRunRecord, Error> {
         // A fully funded existing reservation already owns this transition's
         // metadata. Its append still checks every family's remaining liability.
-        // New admissions and unfunded historical records keep the original gate.
+        // Unfunded historical records keep the original dispatch gate.
         let owns_dispatch_reserve = self
             .native
             .records
@@ -972,7 +982,14 @@ impl NativeJournal {
                 observation.observed_output_tokens = Some(observed_output_tokens);
             }
             Event::Observe { output, .. } => {
-                if record.dispatch_rejection.is_some() {
+                // A proven pre-admission refusal cannot later acquire a turn.
+                // Uncertain dispatch retains its rejection evidence while the
+                // ordinary observation checks reconcile what actually happened.
+                if record
+                    .dispatch_rejection
+                    .as_ref()
+                    .is_some_and(|rejection| rejection.retry_safe_before_admission)
+                {
                     return Err(Error::InvalidTransition);
                 }
                 apply_observation(record, output)?;
