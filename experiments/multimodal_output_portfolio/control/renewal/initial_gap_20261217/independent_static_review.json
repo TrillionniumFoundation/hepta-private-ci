@@ -1,0 +1,72 @@
+{
+  "schema": "hepta-initial-gap-kernel-independent-static-review-v1",
+  "source": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "git_blob": "607ec103d97a4abb6fa4805a658b5abbfb5fc996",
+    "sha256": "09195505f4d9d40155e1a52a5fff8b3ab5002c0b17ba14411269dbd9df4228ac",
+    "bytes": 7663,
+    "lines": 179,
+    "local_path": "/tmp/hepta-initial-gap-root-20261217/initial_gap_kernel.py"
+  },
+  "review_method": {
+    "github_source_read": true,
+    "local_file_bytes_sha256_checked": true,
+    "source_executed": false,
+    "law_evaluations": 0,
+    "sampling_calls": 0,
+    "random_draws": 0,
+    "model_calls": 0,
+    "training_updates": 0,
+    "scientific_trials": 0
+  },
+  "conclusion": "No mathematical or domain/boundary blocker identified within the declared NumPy/F64 reference contract. Independent execution and numerical-oracle acceptance remain separate.",
+  "checks": [
+    {
+      "topic": "Coordinate transformation",
+      "result": "pass",
+      "detail": "With v=b-g, d=n*b+g and d0=(n-1)*b+g. Gaussian score coordinates are (-z/q,z/sigma^2,(z^2/q-1)/sigma,-n*z/q,mu*z/q+(z^2/q-1)/(2*t)). These match the direct fixed-(N,U) derivatives."
+    },
+    {
+      "topic": "Zero-count barrier derivative",
+      "result": "pass",
+      "detail": "At n=0 the barrier Gaussian factor -n*z/q, masked c correction, and image derivative n/d are each zero directly. The implementation does not subtract the singular physical v/b scores."
+    },
+    {
+      "topic": "Negative-voltage correction",
+      "result": "pass",
+      "detail": "For n>=1,U>b, c=2*d0*(U-b)/q. Its barrier derivative at fixed g is 2*((n-1)*(U-b)-d0)/q. The log-image barrier derivative is 1/b+(n-1)/(U+d0). The initial-gap derivatives are 2*(U-b)/q for c and 1/(U+d0) for log k. Source signs and sigma/time corrections agree."
+    },
+    {
+      "topic": "Branch boundary and support",
+      "result": "pass",
+      "detail": "For n>=1,U=b the image terms and density agree across branches, but the barrier derivative has a kink; the source retains explicit derivative rejection. All accepted geometry has g,b,sigma,t,q,U positive and finite, count integer in [0,2^52]. Nonfinite output density/score is rejected."
+    },
+    {
+      "topic": "Exact bridge threshold equivalence",
+      "result": "pass",
+      "detail": "For h=g+(n-1)*b>0 and q*e>0, D=(delta+sqrt(delta^2+2*q*e))/2 satisfies D>=h iff delta>=h or q*e>=2*h*(h-delta). Fraction comparisons in crossed(n) implement this including equality."
+    },
+    {
+      "topic": "Monotonicity, cap and number of decisions",
+      "result": "pass",
+      "detail": "Threshold h strictly increases with n because b>0. Rejection of crossed(MAX_COUNT+1) and a true crossed(1) bracket the largest valid count. The initial integer interval has width 2^52; 52 binary decisions reduce it to width one, in addition to the two initial threshold checks. Thus accepted positive-count cases use at most 54 decisions; zero-count and over-cap cases terminate earlier."
+    },
+    {
+      "topic": "Terminal gap and one rounding",
+      "result": "pass",
+      "detail": "q*e>0 implies D>delta. For selected count N, the next threshold N*b+g is above D; for N=0, g>D. Therefore exact_gap=N*b+g-delta is strictly positive. Fraction arithmetic retains the represented-input sum and float conversion rounds once; nonpositive or nonfinite rounded gap is rejected."
+    },
+    {
+      "topic": "Stored gap versus payoff voltage",
+      "result": "pass",
+      "detail": "The returned voltage b-U is explicitly for payoff/diagnostics and may round to b while the stored U stays positive. The source says not to reconstruct the next gap from this voltage, preserving the intended shared-barrier state contract."
+    }
+  ],
+  "limits": [
+    "The exact rational decisions apply to already computed F64 delta and q, and F64 e,g,b. They do not establish a uniform exact-real error bound for mu*t, sigma*sigma*t, square root, normal generation or density/score arithmetic.",
+    "The static review proves the algebraic branches and cap logic; it is not a substitute for the separate Decimal density/derivative and deterministic boundary fixtures assigned to runtime_compute.",
+    "The source returns analytic first derivatives in fixed count/gap coordinates. It does not define higher-order autograd, differentiate the sampled floor, or provide a full native/GPU/HIA implementation.",
+    "Parameter-dependent physical output reconstruction needs the payoff transport derivative. Reference-coordinate Fisher is not automatically the Fisher or TV of the physical endpoint output.",
+    "Maintaining shared barrier identity across the parameter neighborhood and the absence of intervening voltage writes are architecture conditions outside this isolated kernel."
+  ]
+}
