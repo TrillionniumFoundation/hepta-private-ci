@@ -41,6 +41,14 @@ impl ProductionDurableWriter {
     ) -> Result<ProductionDispatchReceipt, ProductionWriterError> {
         self.verify_authority().await?;
         self.validate_queued_receipt(&receipt)?;
+        let target_entry = target.protected_entry();
+        if self.store.commit_gate.is_managed() {
+            target_entry.require_compatible(
+                &self.store,
+                target.destination_id(),
+                &receipt.topic,
+            )?;
+        }
         let durable_operation = self
             .lease
             .verify_operation_dispatch_binding(&receipt.occurrence_key, target.destination_id())
@@ -251,7 +259,11 @@ impl ProductionDurableWriter {
             if bound_entry.is_some() {
                 self.effect_entry_live_check(&entered_claim)?;
             }
-            Ok::<_, ProductionWriterError>(target.dispatch(request.clone()))
+            if bound_entry.is_some() {
+                target_entry.dispatch_sync(request.clone())
+            } else {
+                Ok(target.dispatch(request.clone()))
+            }
         }) {
             Ok(Ok(future)) => future,
             // A failed original-owner/claim check is not a FinalUse rejection

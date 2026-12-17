@@ -66,6 +66,11 @@ pub use retained_operation::ProductionRetainedOperation;
 mod checkpoint_observation;
 #[path = "production_effect_entry.rs"]
 mod effect_entry;
+#[path = "production_target_entry.rs"]
+mod target_entry;
+pub use target_entry::ProductionTargetEntry;
+#[path = "production_cognitive_entry.rs"]
+mod cognitive_entry;
 #[path = "production_owner_publication.rs"]
 mod owner_publication;
 
@@ -1433,6 +1438,14 @@ impl ProductionDurableWriter {
         }
         self.verify_authority().await?;
         self.validate_queued_receipt(&receipt)?;
+        let target_entry = target.protected_entry();
+        if self.store.commit_gate.is_managed() {
+            target_entry.require_compatible(
+                &self.store,
+                target.destination_id(),
+                &receipt.topic,
+            )?;
+        }
         if receipt.inherited_from_generation.is_none() {
             self.lease
                 .verify_queued_receipt_binding(
@@ -1533,75 +1546,97 @@ impl ProductionDurableWriter {
         let entered_claim =
             operation_claims::mark_entered(&self.store, &owner_claim, now_unix_ms()?).await?;
 
-        let bound_entry = self
-            .begin_bound_effect_entry(&entered_claim, &request, &dispatch_claim_event_id)
-            .await?;
+        // A same-pool destination owns its one real write transaction. Do not
+        // hold a separate Current-publication lock across its async work.
+        let outcome = if self.store.commit_gate.is_managed()
+            && let Some(cognitive) = target_entry.internal_cognitive()
+        {
+            self.dispatch_bound_cognitive_entry(cognitive_entry::BoundCognitiveDispatch {
+                target: cognitive,
+                final_use,
+                signed,
+                expected,
+                receipt: &receipt,
+                request: &request,
+                entered: &entered_claim,
+                dispatch_event_id: &dispatch_claim_event_id,
+            })
+            .await?
+        } else {
+            let bound_entry = self
+                .begin_bound_effect_entry(&entered_claim, &request, &dispatch_claim_event_id)
+                .await?;
 
-        // Then consume the single-use grant and revalidate it immediately at
-        // target entry. If either check fails before the adapter is entered we
-        // know no external effect happened, so settle local state as Rejected.
-        let token = match final_use.claim(signed, expected) {
-            Ok(token) => token,
-            Err(error) => {
-                if let Some(entry) = bound_entry {
-                    entry.release().await?;
+            // Then consume the single-use grant and revalidate it immediately at
+            // target entry. If either check fails before the adapter is entered we
+            // know no external effect happened, so settle local state as Rejected.
+            let token = match final_use.claim(signed, expected) {
+                Ok(token) => token,
+                Err(error) => {
+                    if let Some(entry) = bound_entry {
+                        entry.release().await?;
+                    }
+                    if self
+                        .settle_pre_dispatch_rejection(
+                            &receipt.occurrence_key,
+                            inherited_from_generation.is_some(),
+                            format!("final-use claim rejected: {error}"),
+                        )
+                        .await
+                        .is_ok()
+                    {
+                        let _ = operation_claims::mark_settled(
+                            &self.store,
+                            &entered_claim,
+                            now_unix_ms().unwrap_or(1),
+                        )
+                        .await;
+                    }
+                    return Err(ProductionWriterError::FinalUse(error));
                 }
-                if self
-                    .settle_pre_dispatch_rejection(
-                        &receipt.occurrence_key,
-                        inherited_from_generation.is_some(),
-                        format!("final-use claim rejected: {error}"),
-                    )
-                    .await
-                    .is_ok()
-                {
-                    let _ = operation_claims::mark_settled(
-                        &self.store,
-                        &entered_claim,
-                        now_unix_ms().unwrap_or(1),
-                    )
-                    .await;
+            };
+            let future = match final_use.with_verified_use(token, expected, || {
+                if bound_entry.is_some() {
+                    self.effect_entry_live_check(&entered_claim)?;
                 }
-                return Err(ProductionWriterError::FinalUse(error));
+                if bound_entry.is_some() {
+                    target_entry.dispatch_sync(request.clone())
+                } else {
+                    Ok(target.dispatch(request.clone()))
+                }
+            }) {
+                Ok(Ok(future)) => future,
+                // A failed original-owner/claim check is not a FinalUse rejection
+                // proof. Keep the durable entry Indeterminate and fence on drop.
+                Ok(Err(error)) => return Err(error),
+                Err(error) => {
+                    if let Some(entry) = bound_entry {
+                        entry.release().await?;
+                    }
+                    if self
+                        .settle_pre_dispatch_rejection(
+                            &receipt.occurrence_key,
+                            inherited_from_generation.is_some(),
+                            format!("final-use entry rejected: {error}"),
+                        )
+                        .await
+                        .is_ok()
+                    {
+                        let _ = operation_claims::mark_settled(
+                            &self.store,
+                            &entered_claim,
+                            now_unix_ms().unwrap_or(1),
+                        )
+                        .await;
+                    }
+                    return Err(ProductionWriterError::FinalUse(error));
+                }
+            };
+            if let Some(entry) = bound_entry {
+                entry.release().await?;
             }
+            future.await
         };
-        let future = match final_use.with_verified_use(token, expected, || {
-            if bound_entry.is_some() {
-                self.effect_entry_live_check(&entered_claim)?;
-            }
-            Ok::<_, ProductionWriterError>(target.dispatch(request.clone()))
-        }) {
-            Ok(Ok(future)) => future,
-            // A failed original-owner/claim check is not a FinalUse rejection
-            // proof. Keep the durable entry Indeterminate and fence on drop.
-            Ok(Err(error)) => return Err(error),
-            Err(error) => {
-                if let Some(entry) = bound_entry {
-                    entry.release().await?;
-                }
-                if self
-                    .settle_pre_dispatch_rejection(
-                        &receipt.occurrence_key,
-                        inherited_from_generation.is_some(),
-                        format!("final-use entry rejected: {error}"),
-                    )
-                    .await
-                    .is_ok()
-                {
-                    let _ = operation_claims::mark_settled(
-                        &self.store,
-                        &entered_claim,
-                        now_unix_ms().unwrap_or(1),
-                    )
-                    .await;
-                }
-                return Err(ProductionWriterError::FinalUse(error));
-            }
-        };
-        if let Some(entry) = bound_entry {
-            entry.release().await?;
-        }
-        let outcome = future.await;
         let settled = if inherited_from_generation.is_some() {
             self.settle_inherited_dispatch_outcome(request, dispatch_claim_event_id, outcome)
                 .await
@@ -2475,6 +2510,13 @@ pub trait ProductionOutboxTarget: Send + Sync {
 /// target cannot accidentally turn transport acknowledgement into terminality.
 pub trait FinalUseProductionOutboxTarget: ProductionOutboxTarget {
     fn destination_id(&self) -> &str;
+
+    /// Explicit concrete entry semantics for a managed checkpoint owner.
+    /// The default refuses managed dispatch before its one-shot claim; it
+    /// retains the original unmanaged asynchronous target contract.
+    fn protected_entry(&self) -> ProductionTargetEntry<'_> {
+        ProductionTargetEntry::unsupported()
+    }
 
     /// Metadata-only receipt acknowledgement. A target without the exact
     /// Notes recovery lane refuses it and retains its ordinary behavior.

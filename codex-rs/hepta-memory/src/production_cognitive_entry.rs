@@ -1,0 +1,163 @@
+//! Managed internal destination entry. Its effect is an atomic mutation of the
+//! SAME installed store generation, not an external future under a second lock.
+
+use super::*;
+use crate::CognitiveSourceOutboxTarget;
+use crate::production_cognitive_source_target::CognitiveSourceWriteTransaction;
+
+pub(super) struct BoundCognitiveDispatch<'a> {
+    pub(super) target: &'a CognitiveSourceOutboxTarget,
+    pub(super) final_use: &'a FinalUseAuthority,
+    pub(super) signed: &'a SignedFinalUseGrant,
+    pub(super) expected: &'a FinalUseBinding,
+    pub(super) receipt: &'a ProductionQueuedReceipt,
+    pub(super) request: &'a ProductionDispatchRequest,
+    pub(super) entered: &'a DurableDispatchClaim,
+    pub(super) dispatch_event_id: &'a str,
+}
+
+impl ProductionDurableWriter {
+    pub(super) async fn dispatch_bound_cognitive_entry(
+        &self,
+        input: BoundCognitiveDispatch<'_>,
+    ) -> Result<ProductionTargetOutcome, ProductionWriterError> {
+        let BoundCognitiveDispatch {
+            target,
+            final_use,
+            signed,
+            expected,
+            receipt,
+            request,
+            entered,
+            dispatch_event_id,
+        } = input;
+        // Path/owner equality alone does not identify the installed pool gate.
+        target.protected_entry().require_compatible(
+            &self.store,
+            &request.operation_destination_id,
+            &request.topic,
+        )?;
+        let mut write = CognitiveSourceWriteTransaction::begin(&self.store)
+            .await
+            .map_err(ProductionWriterError::Durability)?;
+        let checked = async {
+            operation_claims::require_entered_transaction(
+                &mut write.transaction,
+                &self.store,
+                entered,
+            )
+            .await?;
+            self.lease
+                .require_dispatch_entry_transaction(
+                    &mut write.transaction,
+                    &request.occurrence_key,
+                    dispatch_event_id,
+                    &request.operation_digest,
+                )
+                .await?;
+            self.effect_entry_live_check(entered)
+        }
+        .await;
+        if let Err(error) = checked {
+            write
+                .settle(false)
+                .await
+                .map_err(ProductionWriterError::Durability)?;
+            return Err(error);
+        }
+        // BeginWrites has acknowledged Dirty under THIS transaction. Publishing
+        // Current here would close commits and holding another barrier would
+        // self-deadlock. The original FinalUse still guards the actual entry.
+        let token = match final_use.claim(signed, expected) {
+            Ok(token) => token,
+            Err(error) => {
+                write
+                    .settle(false)
+                    .await
+                    .map_err(ProductionWriterError::Durability)?;
+                return self
+                    .reject_cognitive_entry(receipt, entered, error, "claim")
+                    .await;
+            }
+        };
+        match final_use.with_verified_use(token, expected, || self.effect_entry_live_check(entered))
+        {
+            Ok(Ok(())) => {}
+            Ok(Err(error)) => {
+                write
+                    .settle(false)
+                    .await
+                    .map_err(ProductionWriterError::Durability)?;
+                return Err(error);
+            }
+            Err(error) => {
+                write
+                    .settle(false)
+                    .await
+                    .map_err(ProductionWriterError::Durability)?;
+                return self
+                    .reject_cognitive_entry(receipt, entered, error, "entry")
+                    .await;
+            }
+        }
+        let result = target
+            .apply_transaction(&mut write.transaction, request)
+            .await;
+        #[cfg(all(test, unix))]
+        if let Ok(pause) = BEFORE_COGNITIVE_SETTLEMENT.try_with(Arc::clone) {
+            pause.reached.notify_one();
+            pause.resume.notified().await;
+        }
+        // All destination writes remain private to this transaction. A revoked,
+        // expired or fenced owner rolls them back instead of publishing a row.
+        if let Err(error) = self.effect_entry_live_check(entered) {
+            write
+                .settle(false)
+                .await
+                .map_err(ProductionWriterError::Durability)?;
+            return Err(error);
+        }
+        write
+            .settle(result.commit)
+            .await
+            .map_err(ProductionWriterError::Durability)?;
+        Ok(result.outcome)
+    }
+
+    async fn reject_cognitive_entry(
+        &self,
+        receipt: &ProductionQueuedReceipt,
+        entered: &DurableDispatchClaim,
+        error: FinalUseError,
+        stage: &str,
+    ) -> Result<ProductionTargetOutcome, ProductionWriterError> {
+        // Only the original FinalUse error after a completed SQL rollback may
+        // produce the existing non-entry rejection. An owner/SQL/cancel error
+        // never comes here and leaves the durable entered claim Indeterminate.
+        if self
+            .settle_pre_dispatch_rejection(
+                &receipt.occurrence_key,
+                receipt.inherited_from_generation.is_some(),
+                format!("final-use {stage} rejected: {error}"),
+            )
+            .await
+            .is_ok()
+        {
+            let _ =
+                operation_claims::mark_settled(&self.store, entered, now_unix_ms().unwrap_or(1))
+                    .await;
+        }
+        Err(ProductionWriterError::FinalUse(error))
+    }
+}
+
+#[cfg(all(test, unix))]
+pub(super) struct CognitiveEntryTestPause {
+    pub(super) reached: tokio::sync::Notify,
+    pub(super) resume: tokio::sync::Notify,
+}
+
+#[cfg(all(test, unix))]
+tokio::task_local! {
+    pub(super) static BEFORE_COGNITIVE_SETTLEMENT: Arc<CognitiveEntryTestPause>;
+}

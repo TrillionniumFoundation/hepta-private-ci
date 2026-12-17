@@ -38,6 +38,11 @@ impl Default for CognitiveCommitGate {
 }
 
 impl CognitiveCommitGate {
+    /// Exact pool generation, including its installed commit hook and fence.
+    pub(crate) fn shares_generation(&self, other: &Self) -> bool {
+        Arc::ptr_eq(&self.0, &other.0)
+    }
+
     /// A read-only adapter did not install this gate on its borrowed pool.
     /// It can keep using read APIs, but must never enter guarded writes.
     pub(crate) fn for_read_only_view() -> Self {
