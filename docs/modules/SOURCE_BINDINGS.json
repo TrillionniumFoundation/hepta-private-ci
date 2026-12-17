@@ -94,12 +94,16 @@
         "codex-rs/hepta-operations",
         "codex-rs/hepta-memory",
         "codex-rs/hepta-agentd",
-        "codex-rs/hepta-automation"
+        "codex-rs/hepta-automation",
+        "hia/memory_claim_transition.hepta",
+        "codex-rs/utils/hia-native/src/memory_claim_transition.rs",
+        "hia/memory_outcome_transition.hepta",
+        "codex-rs/utils/hia-native/src/memory_outcome_transition.rs"
       ],
       "missingDeclaredRoots": [],
       "bootstrapWorkPackage": "P0.7D-FAULT-MATRIX",
       "technicalDocument": "docs/modules/kernel.operations/TECHNICAL.md",
-      "interpretation": "exclusive contract root is hepta-operations; durable source implementation is delegated into the existing CognitiveStore owner, Agentd exposes a final-use-only host composition primitive, and current Automation consumes producer-owned OperationIntentV1; default daemon activation, remaining destinations, long-lived compaction, qualification and release remain separate"
+      "interpretation": "exclusive contract root is hepta-operations; durable source implementation is delegated into the existing CognitiveStore owner, Agentd exposes a final-use-only host composition primitive, and current Automation consumes producer-owned OperationIntentV1; default daemon activation, remaining destinations, long-lived compaction, qualification and release remain separate; opt-in HIA pure claim and outcome decisions are delegated from the existing CognitiveStore/ProductionDurableWriter transaction and replay callsites; SQL, CAS, outbox writes, external effects and recovery remain with the original owner; frozen 4333 behavior oracles are retained; default activation and release remain separate"
     },
     {
       "module": "kernel.evidence",
@@ -501,12 +505,16 @@
         "codex-rs/hepta-cognitive-store",
         "codex-rs/hepta-memory",
         "hia/cognitive_retrieval_rank.hepta",
-        "codex-rs/utils/hia-native/src/retrieval_rank.rs"
+        "codex-rs/utils/hia-native/src/retrieval_rank.rs",
+        "hia/memory_claim_transition.hepta",
+        "codex-rs/utils/hia-native/src/memory_claim_transition.rs",
+        "hia/memory_outcome_transition.hepta",
+        "codex-rs/utils/hia-native/src/memory_outcome_transition.rs"
       ],
       "missingDeclaredRoots": [],
       "bootstrapWorkPackage": "MEM-1-STORE",
       "technicalDocument": "docs/modules/cognitive.store/TECHNICAL.md",
-      "interpretation": "normal_agentd_runtime_accepts_only_the_sealed_exact_cut_recovered_cognitive_mutation_capability;_production_implementation_is_the_registered_product_callsite_and_executable_test_source_fact;_IMPLEMENTATION_MAP.productionImplementation_and_productExecutionProved_remain_false_pending_exact_candidate_execution_and_external_bootstrap_evidence;_cognitive_retrieval_rank_is_a_partial_read_only_HIA_computation_selected_by_codex-hepta-memory/hia-native;_its_Rust_owner_adapter_and_shared_ABI_bridge_do_not_replace_SQLite_queries_authorization_revalidation_transactions_or_the_authoritative_writer"
+      "interpretation": "normal_agentd_runtime_accepts_only_the_sealed_exact_cut_recovered_cognitive_mutation_capability;_production_implementation_is_the_registered_product_callsite_and_executable_test_source_fact;_IMPLEMENTATION_MAP.productionImplementation_and_productExecutionProved_remain_false_pending_exact_candidate_execution_and_external_bootstrap_evidence;_cognitive_retrieval_rank_is_a_partial_read_only_HIA_computation_selected_by_codex-hepta-memory/hia-native;_its_Rust_owner_adapter_and_shared_ABI_bridge_do_not_replace_SQLite_queries_authorization_revalidation_transactions_or_the_authoritative_writer; opt-in HIA pure claim and outcome decisions are delegated from the existing CognitiveStore/ProductionDurableWriter transaction and replay callsites; SQL, CAS, outbox writes, external effects and recovery remain with the original owner; frozen 4333 behavior oracles are retained; default activation and release remain separate"
     },
     {
       "module": "cognitive.read",

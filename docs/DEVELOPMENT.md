@@ -625,6 +625,13 @@ separate operation tags and frozen original consumer oracles for these profiles.
 A primitive pass is combined with complete owner-crate and real consumer tests;
 state ownership and product activation require their own gates.
 
+Port pure durable decisions at their original transaction and replay callsites.
+The existing CognitiveStore and ProductionDurableWriter continue to own SQL,
+fencing, CAS, append/commit and external effects while claim and outcome kernels
+are qualified. Preserve per-event decoding and error order during recovery. A
+native invocation failure remains NativeBoundary and cannot be reclassified as
+stored corruption, trigger repair, or fall back to the previous computation.
+
 Keep main as the formal product line and rewrite/hia-native as the temporary
 integration line. Retire a branch only after its source pins and selected behavior
 are accounted for and the complete source objects have been restored from an
