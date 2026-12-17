@@ -9,26 +9,25 @@ use codex_hepta_infer_core::durable_control::native::NativeRequest;
 use codex_hepta_infer_core::durable_control::native::NativeReservationState;
 use codex_hepta_infer_worker_host::NativeJournalWriterActor;
 
+type TestResult<T> = Result<T, Box<dyn std::error::Error>>;
+
 struct TestJournal {
     directory: PathBuf,
     journal: PathBuf,
 }
 
 impl TestJournal {
-    fn new() -> Self {
-        let nonce = SystemTime::now()
-            .duration_since(UNIX_EPOCH)
-            .unwrap()
-            .as_nanos();
+    fn new() -> TestResult<Self> {
+        let nonce = SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos();
         let directory = std::env::temp_dir().join(format!(
             "hepta-inference-control-actor-{}-{nonce}",
             std::process::id()
         ));
-        fs::create_dir_all(&directory).unwrap();
-        Self {
+        fs::create_dir_all(&directory)?;
+        Ok(Self {
             journal: directory.join("control.journal"),
             directory,
-        }
+        })
     }
 }
 
@@ -39,8 +38,8 @@ impl Drop for TestJournal {
 }
 
 #[tokio::test]
-async fn production_actor_denies_unsigned_dispatch_and_retains_one_writer() {
-    let paths = TestJournal::new();
+async fn production_actor_denies_unsigned_dispatch_and_retains_one_writer() -> TestResult<()> {
+    let paths = TestJournal::new()?;
     let actor = NativeJournalWriterActor::spawn(paths.journal.clone(), 8).unwrap();
     let writer = actor.handle();
     let request_id = "actor-request-1".to_string();
@@ -121,4 +120,5 @@ async fn production_actor_denies_unsigned_dispatch_and_retains_one_writer() {
         reopened.native_record(&request_id).unwrap().state,
         NativeReservationState::Released
     );
+    Ok(())
 }
