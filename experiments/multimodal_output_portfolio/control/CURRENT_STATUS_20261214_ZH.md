@@ -1,16 +1,18 @@
 # 递归 NDU、多输出生成与实际执行：当前状态
 
-## 2026-12-17 01:43 纽约：本轮实际进展
+## 2026-12-17 02:07 纽约：本轮实际进展
 
-当前时间对应 2026-12-17 06:43 UTC。本节更新 2026-12-16 夜间至本次观测的实际工作；后面的旧记录保留原始日期和实验口径。没有用等待、长时间挂计算或定时任务代替主动研究，也未宣称已完成 20 小时或关闭全部研究缺口。
+本次状态整理对应 2026-12-17 07:07 UTC；每项实际观测的时间保留在原回执。本节更新 2026-12-16 夜间至本次观测的实际工作；后面的旧记录保留原始日期和实验口径。没有用等待、长时间挂计算或定时任务代替主动研究，也未宣称已完成 20 小时或关闭全部研究缺口。
 
 ### 结论与审计基线
 
 encoder 将多模态输入转为受控生成过程的初值，再用递归 NDU 选择 refinement、停止和资源配置，是可以严格定义并逐层实现的研究方向。组合对象应当是联合输出质量的受控增量及算力动作；token、音频、像素和帧没有天然共同的加法单位。训练改变 encoder、transition、decoder 与策略参数；推理在当前参数下求控制，两者需要分别验证。
 
-本轮固定主树 `ce719c539b3b2e59be459aae7286c18f57cb0709`，完整清点 14,255 个树节点、12,586 个文件，随后审查相关 NDU、Stem、Neuron、反馈、Bellman 与训练实现。这个数字表示全树清点，不能解释为逐行审过所有文件或重现所有分支。主线快照中未找到 `.hia`/`.hepta` 文件；该结论不覆盖其他分支。最新实际 HIA runtime 配置和主线代码库存是两个不同证据对象。
+本轮完整清点所固定的主树为 `ce719c539b3b2e59be459aae7286c18f57cb0709`，完整清点 14,255 个树节点、12,586 个文件，随后审查相关 NDU、Stem、Neuron、反馈、Bellman 与训练实现。这个数字表示全树清点，不能解释为逐行审过所有文件或重现所有分支。主线快照中未找到 `.hia`/`.hepta` 文件；该结论不覆盖其他分支。最新实际 HIA runtime 配置和主线代码库存是两个不同证据对象。
 
 另沿固定 main 和两条研究分支核查模态表示边界，并读取 54 个相关执行/桥接源文件：未发现 MP1/feedback 数组无映射地作为 rollout bitmask 传入的当前调用点。它们属于不同合同，未来连接须按名称映射；[完整范围与源码身份](continuation_20261216/modality_order_boundary_audit.json) 保留。
+
+07:03:40 UTC 的真实 main 已推进到 `215ae819345d0211b512edcbfbe59a03176ee4b8`。从清点基线净增六个 `hepta-intelligence-eval` 文件、752 行；完整静审未发现对 NDU、Stem、reset、预算或五个 CI 修复文件的直接接口影响。新增 wrapper 将不可变 policy bytes 与评测身份绑定，哈希本身不证明推理已执行。[六文件原 patch 与审查](continuation_20261217/upstream_delta_215ae.json) 已保留；旧 head 的 CI 不覆盖这些新测试。
 
 原主线的有限 Q32 递归、外部价值表驱动的反馈、共享 Stem/Q24 构造和预算/STOP 组件均存在；它们尚未组成经过真实自然媒体验证的全模态训练器。具体清点、源码边界和当前 HIA profile 见 [本轮仓库审计](continuation_20261216/repository_audit.md) 与 [HIA 接口](global_ndu_20261216/HIA_RUNTIME_ZH.md)。
 
@@ -27,6 +29,8 @@ encoder 将多模态输入转为受控生成过程的初值，再用递归 NDU �
 | 有限时域策略价值误差 | [完整推导和 7 组实际代数验收](global_ndu_20261216/recursive_policy_regret/README.md) | 将截断、抽样、critic、模型与动作求解误差接到同一执行策略的 regret；明确条件抽样与网格覆盖 |
 | 固定采样误差的预算分配 | [推导、7 例双精度枚举与独立复核](global_ndu_20261216/ce_sampling_budget/README.md) | KKT 连续分配、可行整数取整及有限 DP；每精度 9,858 可行向量核对，保留两个不等成本贪心反例 |
 | Controlled CE 完整神经接线 | [新 API 与预声明验证](global_ndu_20261216/polynomial_cotangent/CONTROLLED_CE_TORCH.md) | encoder→五物理参数 reset→四头→联合 CE，18 参数；源码已冻结，[5 组实际验收与完整制品](global_ndu_20261216/polynomial_cotangent/CONTROLLED_CE_ENGINEERING_RESULT_20261217.md) 已核对；18/18 梯度非零，0.3898 秒，未训练 |
+| 加性 entropic 目标的完整轨迹展平 | [证明、6 组实际有限树验证](global_ndu_20261216/trajectory_ce_flattening/README.md) | 匹配折扣/风险日程后消去嵌套模拟树；同一根 CE 与仿射 partition 效用有相同总体最优，保留跨 prompt 目标反转的反例 |
+| 直接 gap 与多步训练图 | [新 API 和固定协议](global_ndu_20261216/trajectory_partition/ENGINEERING_PROTOCOL.md) | 三 reset 区间、23 参数、四头；源码和 13 项身份已固定，新 run `49996098646` 在 07:06 UTC 仍排队，尚无实际 Torch 结果 |
 | Fisher 到神经梯度矩条件 | [新接合推导](global_ndu_20261216/controlled_ce_variance/FISHER_TO_K2_ZH.md) | 复用旧 compact 证明，显式保留神经 Jacobian、trajectory score 与 STOP 条件 |
 | 初始 gap 与共享 barrier 的奇异项消去 | [推导、7 组实际代数验收和独立数学复核](global_ndu_20261216/gap_structure/README.md) | 真 Fisher 极点为 rank-one 的 1/g；共享 barrier 的后续 Jg=0，scaled-softplus 控制首步；可选 p3 STOP 单独改变策略 |
 | 未截断负电压的 reset Fisher 与有限轨迹矩 | [新证明和 6 组精确代数结果](global_ndu_20261216/reset_fisher_moments/README.md) | 去掉电压负方向紧界；以四次状态包络及轨迹矩接合 K2，仍明确 active gap、完整 Jacobian 和 STOP 条件 |
@@ -74,7 +78,9 @@ Colab T4 的实际科学阶段为 303.253993574 秒；provider 终态 `succeeded
 
 原 reset bridge CPU run [49971568312](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49971568312) 已成功：Python 3.12.16、NumPy 2.4.6、Torch 2.14.1+cpu，8 组、0.3211 秒。新增 cotangent 的独立 run [49978591303](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49978591303) 随后于 05:19 UTC 实际成功：9 组、2.1734 秒；同任务 controlled-CE 30 组也通过、0.3927 秒。已实际下载完整 91,177 字节 ZIP、核全部 20 成员与 10 源码身份；[完整结果](global_ndu_20261216/polynomial_cotangent/ENGINEERING_RESULT_20261217.md) 独立保存。该验收覆盖声明的一阶接口，不是完整神经训练。
 
-另一原控制分支 #8583 已修两处实际 Rust 格式问题，并合入当时主线 `ce719c539`。其 `65e8125f14742f2a3685ec012a3c0c842cbc7a1e` 的 architecture 源码/合并树检查已通过，完整 required gates 仍未全部完成。scoped shard 0 的真实失败是 3,600 秒命令超时：全部 196 个工作区 package 落在 shard 0，约 39 分 40 秒用于准备/编译，20,872 tests/411 binaries 才开始运行。完整工作区四路 nextest 分片已在 `8c87ca2bb688ae98e62c6e4bdc77b698c5a0f7cc` 推送：保留所有包的 feature 图，按测试用例哈希分片。最终格式化源码的 53 项 Python 回归实际通过；新 head 的真实 GitHub scope 测试已通过（78 项）；四个 native 分片已创建，33 测试 fixture 与全仓 Rust 结果仍待执行。原 3,600 秒命令期限及空桶失败语义不变。
+另一原控制分支 #8583 已修两处实际 Rust 格式问题，并合入当时主线 `ce719c539`。其 `65e8125f14742f2a3685ec012a3c0c842cbc7a1e` 的 architecture 源码/合并树检查已通过，完整 required gates 仍未全部完成。scoped shard 0 的真实失败是 3,600 秒命令超时：全部 196 个工作区 package 落在 shard 0，约 39 分 40 秒用于准备/编译，20,872 tests/411 binaries 才开始运行。完整工作区四路 nextest 分片已在 `8c87ca2bb688ae98e62c6e4bdc77b698c5a0f7cc` 推送：保留所有包的 feature 图，按测试用例哈希分片。本地 Ruff 后的 53 项 Python 回归实际通过；这不是本地 `just fmt` 回执。新 head 的 GitHub scope 测试已通过（78 项），[完整日志](continuation_20261217/full_workspace_ci/scope_78_tests.log) 已保存。原 shard0 的 33 测试真实 nextest fixture 已通过，涵盖 feature 图、四片并集/互斥和空桶失败语义，[原步骤观测](continuation_20261217/full_workspace_ci/native_fixture_step_observation.json) 保留。07:03:40 UTC shard0/shard2 已进入全仓测试、shard3 启动、shard1 仍排队；四片终态与 required 汇总尚未获得。原 3,600 秒命令期限不变。
+
+已推送的 [完整轨迹桥接](global_ndu_20261216/trajectory_ce_flattening/README.md) 给出一个可直接训练的明确子类：`eta_(k+1)=beta_k*eta_k` 时，加性净奖励递归精确等于完整折扣回报的一次根 CE。固定同一个根时 `J=E[-expm1(-eta*(T-c))/eta]` 保留总体最优策略，且完整轨迹提供无比值的一阶无偏梯度。平均逐 prompt 的条件 CE 与联合根 CE 必须分别声明；已保留共享参数策略类中选优反转的两 prompt 反例。6 组标准库验证实际通过，含 24 个有限策略/日程配置、12 个 joint-gradient 配置和 9 组各 64 个完整样本世界，没有训练。
 
 下一步必须按依赖关闭：先取回与独立审计已有 18 轨迹结果；将已通过一阶 Torch 验收的明确联合 law、递归目标和新估计器接进 encoder–Core–decoder 的训练图；随后以匹配预算与强基线验证多模态共同正确、语义一致和独立 OOD。真实自然媒体、在线状态充分性、混合 reset/STOP 的完整可微合同、一般递归 NDU 的全局训练最优、浮点/GPU/HIA 实现误差都仍是科学或实现缺口。
 

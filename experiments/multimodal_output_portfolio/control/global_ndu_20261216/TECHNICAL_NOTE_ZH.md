@@ -76,13 +76,15 @@ V=\tfrac12[(1-p)+p]=\tfrac12.
 
 因此最优值丢失 \(1/2\)，且后续只依赖这个 latent 和独立新噪声的生成过程无法恢复被抹掉的输入位。脚本枚举了 11 个策略概率作为具体 witness；对所有 \(p\in[0,1]\) 的结论来自上面的解析恒等式。
 
-若只能验证近似充分性，可以显式保留误差项。假设同一可行动作集合下，编码后的即时 backup 差至多 \(\epsilon_\Psi\)，下一状态核的 Wasserstein 距离至多 \(\epsilon_P\)，后续值为 \(L\)-Lipschitz，backup 对 continuation 的 Lipschitz 常数为 \(q\)，则相应一步误差至多
+若只能验证近似充分性，可以显式保留误差项。对明确的期望型算子 `E[Psi(V(S'))]`，假设同一可行动作集合下，确定的 aggregator 差至多 \(\epsilon_\Psi\)，下一状态核的 Wasserstein 距离至多 \(\epsilon_P\)，后续值为 \(L\)-Lipschitz，且 \(\Psi\) 对 continuation 的 Lipschitz 常数为 \(q\)，则相应一步误差至多
 
 \[
 \epsilon_\Psi+qL\epsilon_P.
 \]
 
 这是给定耦合和正则条件下的误差项，不是一般 encoder 自动拥有的保证。预算状态或动作可行性被混淆时，这个值误差公式不能修复非法动作。
+
+上述 `q*L*epsilon_P` 不能仅由 CE 的 sup 范数非扩张性推出。CE 对分布扰动的敏感性另含风险/奖励幅宽因子；例如 `[0,1]`、eta=ln4、P=delta_1、Q=.75*delta_1+.25*delta_0，W1=.25，而 CE 差为 `log(7/4)/log4 > .25`。近似状态压缩和模型核误差需要为所选风险算子单独建立 law 误差界。
 
 ## 3. 离散 NDU 目标与一致性
 
@@ -729,3 +731,44 @@ payoff 的 `V=b-U` 路径导数、完整 Jacobian 矩、固定预算 mask 及条
 约 1.018e-15。首轮 15 秒超时仍按未完成保留；同 40 cases 和容差的完整执行
 耗时 0.7204 秒。它解决声明输入下的具体消减问题，不给全域 F64 误差保证。
 
+
+## 17. 加性 entropic 子类的完整轨迹训练
+
+[完整证明与有限树原件](trajectory_ce_flattening/README.md) 明确采用
+`V_k=CE_eta_k(R_k+beta_k*V_(k+1)|F_k)`，`V_H=G`，固定正 beta。
+令 gamma 为此前 beta 的乘积，并令 `eta_k=eta_0*gamma_k`，则精确有
+`V_0=CE_eta_0(sum gamma_k*R_k+gamma_H*G|F_0)`。
+这是条件指数矩的 tower 结构；同一步奖励与后续状态可以相关，不能拆成独立期望。
+任意一般 NDU、错配风险日程或非线性 aggregator 不自动继承该恒等式。
+
+在充分状态、可拼接可行策略和可测选择条件下，最优控制满足乘法 Bellman：
+`Z_k^*=inf_a E[exp(-eta_k*R_k)*Z_(k+1)^*|s,a]`。
+中途 STOP 奖励应按实际时点折扣，路径预算纳入状态；期望耦合约束需要另行处理。
+
+对固定同一个根目标与全局固定中心 c，可训练
+`J_eta=E[-expm1(-eta*(T-c))/eta]`。
+它与真根 CE 的总体 argmax 相同，且
+`grad J=E[h*D-(h-1)*S/eta]=Z_c*grad CE`。
+这里 S 是完整联合轨迹 score，各随机因子计一次，D 固定共同随机坐标；
+共享输出头不增加同一噪声的 score 次数。eta=0 单列均值及其合法梯度。
+新 [直接 gap/Torch 三步图协议](trajectory_partition/ENGINEERING_PROTOCOL.md)
+使用 23 个参数和四个输出头；本节更新时 run49996098646 尚在排队。
+
+固定共同 reward bounds 时，已有根多项式还满足
+`grad P_d=[1-(-mu)^d]*grad CE`，`|mu|<1`，故任何 d>=1 的总体根目标
+均保留同一完整排序。高阶用于 value/梯度尺度近似，不保证单次随机排序或优化效率。
+平均逐 prompt CE 与联合根 CE 是不同目标：共享策略类的两 prompt 反例表明
+平均 J 可以反转平均条件 CE 的最优策略。平均条件目标可逐 prompt 展平后用
+受控 P_d 近似，统一 value 偏差 B_d 导出类内 regret<=2B_d+epsilon。
+
+对固定候选策略类，若 J 的统一评价误差为 b、估计 J 上求解 gap 为 epsilon、
+每策略 `Z_c>=z_min>0`，则根 CE regret 不超过
+`log(1+eta*(2b+epsilon)/z_min)/eta`。有限范围、全域误差与全局 solver
+条件须真实成立；单点无偏梯度不证明它们。M 条完整 H 步轨迹需 O(MH) 次转移，
+消去的是嵌套分叉树，风险权重的方差和求解/反传成本仍保留。
+
+6 组标准库工程实际一次通过：24 个有限策略/日程配置、partition Bellman、
+风险错配/终端缩放/双 prompt 反例、12 个完整 joint-gradient 配置、
+9 组各 64 个 distinct-index 样本世界。Fraction 恒等式精确，Decimal80/120
+最大值等式差 2e-79、有限差分差约 2.224e-36，外层 0.7123 秒。
+这些结果验证声明的有限代数与接口，没有运行自然媒体、reset law 或模型训练。

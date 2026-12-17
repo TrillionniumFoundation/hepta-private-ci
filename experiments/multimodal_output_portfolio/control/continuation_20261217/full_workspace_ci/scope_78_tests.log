@@ -1,0 +1,361 @@
+﻿2026-12-17T06:20:29.7378247Z Current runner version: '2.338.2'
+2026-12-17T06:20:29.7396136Z ##[group]Runner Image Provisioner
+2026-12-17T06:20:29.7396822Z Hosted Compute Agent
+2026-12-17T06:20:29.7397240Z Version: 20261207.648
+2026-12-17T06:20:29.7397723Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-17T06:20:29.7398225Z Build Date: 2026-12-07T12:11:09Z
+2026-12-17T06:20:29.7398699Z Worker ID: {69f81ee3-56e0-45df-89c4-9ee4af8957bf}
+2026-12-17T06:20:29.7399262Z Region: westus2
+2026-12-17T06:20:29.7399658Z Cloud: Azure
+2026-12-17T06:20:29.7400103Z ##[endgroup]
+2026-12-17T06:20:29.7400973Z ##[group]Operating System
+2026-12-17T06:20:29.7401396Z Ubuntu
+2026-12-17T06:20:29.7401829Z 24.04.5
+2026-12-17T06:20:29.7402194Z LTS
+2026-12-17T06:20:29.7402592Z ##[endgroup]
+2026-12-17T06:20:29.7402992Z ##[group]Runner Image
+2026-12-17T06:20:29.7403413Z Image: ubuntu-24.04-arm
+2026-12-17T06:20:29.7403877Z Version: 20261207.207.1
+2026-12-17T06:20:29.7404890Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24-arm64/20261207.207/images/ubuntu/Ubuntu2404-Arm64-Readme.md
+2026-12-17T06:20:29.7406022Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24-arm64%2F20261207.207
+2026-12-17T06:20:29.7406709Z ##[endgroup]
+2026-12-17T06:20:29.7407535Z ##[group]GITHUB_TOKEN Permissions
+2026-12-17T06:20:29.7408799Z Contents: read
+2026-12-17T06:20:29.7409246Z Metadata: read
+2026-12-17T06:20:29.7409639Z ##[endgroup]
+2026-12-17T06:20:29.7411154Z Secret source: Actions
+2026-12-17T06:20:29.7411770Z Cache mode: write
+2026-12-17T06:20:29.7412287Z Prepare workflow directory
+2026-12-17T06:20:29.7631573Z Prepare all required actions
+2026-12-17T06:20:29.7679951Z Getting action download info
+2026-12-17T06:20:30.2042862Z Download action repository 'actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd' (SHA:de0fac2e4500dabe0009e67214ff5f5447ce83dd)
+2026-12-17T06:20:30.3978402Z Complete job name: Select blocking CI scope
+2026-12-17T06:20:30.4578640Z ##[group]Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+2026-12-17T06:20:30.4579522Z with:
+2026-12-17T06:20:30.4580014Z   ref: 8c87ca2bb688ae98e62c6e4bdc77b698c5a0f7cc
+2026-12-17T06:20:30.4580580Z   fetch-depth: 1
+2026-12-17T06:20:30.4581020Z   persist-credentials: false
+2026-12-17T06:20:30.4581591Z   repository: TrillionniumFoundation/hepta-private-ci
+2026-12-17T06:20:30.4585309Z   token: ***
+2026-12-17T06:20:30.4585745Z   ssh-strict: true
+2026-12-17T06:20:30.4586216Z   ssh-user: git
+2026-12-17T06:20:30.4586622Z   clean: true
+2026-12-17T06:20:30.4587084Z   sparse-checkout-cone-mode: true
+2026-12-17T06:20:30.4587599Z   fetch-tags: false
+2026-12-17T06:20:30.4588044Z   show-progress: true
+2026-12-17T06:20:30.4588493Z   lfs: false
+2026-12-17T06:20:30.4588891Z   submodules: false
+2026-12-17T06:20:30.4589390Z   set-safe-directory: true
+2026-12-17T06:20:30.4589982Z ##[endgroup]
+2026-12-17T06:20:30.5247157Z Syncing repository: TrillionniumFoundation/hepta-private-ci
+2026-12-17T06:20:30.5249125Z ##[group]Getting Git version info
+2026-12-17T06:20:30.5249799Z Working directory is '/home/runner/work/hepta-private-ci/hepta-private-ci'
+2026-12-17T06:20:30.5250814Z [command]/usr/bin/git version
+2026-12-17T06:20:30.5318332Z git version 2.56.1
+2026-12-17T06:20:30.5331396Z ##[endgroup]
+2026-12-17T06:20:30.5339977Z Temporarily overriding HOME='/home/runner/work/_temp/a1436612-a671-4cf5-a6bf-7f9341f2c44d' before making global git config changes
+2026-12-17T06:20:30.5341224Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-17T06:20:30.5344623Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-17T06:20:30.5376870Z Deleting the contents of '/home/runner/work/hepta-private-ci/hepta-private-ci'
+2026-12-17T06:20:30.5380288Z ##[group]Initializing the repository
+2026-12-17T06:20:30.5383831Z [command]/usr/bin/git init /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-17T06:20:30.5458090Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-17T06:20:30.5459619Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-17T06:20:30.5461425Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-17T06:20:30.5462255Z hint: call:
+2026-12-17T06:20:30.5462657Z hint:
+2026-12-17T06:20:30.5463185Z hint: 	git config --global init.defaultBranch <name>
+2026-12-17T06:20:30.5463806Z hint:
+2026-12-17T06:20:30.5464335Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-17T06:20:30.5465218Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-17T06:20:30.5465893Z hint:
+2026-12-17T06:20:30.5466296Z hint: 	git branch -m <name>
+2026-12-17T06:20:30.5466810Z hint:
+2026-12-17T06:20:30.5467375Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-17T06:20:30.5468322Z Initialized empty Git repository in /home/runner/work/hepta-private-ci/hepta-private-ci/.git/
+2026-12-17T06:20:30.5470120Z [command]/usr/bin/git remote add origin https://github.com/TrillionniumFoundation/hepta-private-ci
+2026-12-17T06:20:30.5511232Z ##[endgroup]
+2026-12-17T06:20:30.5511994Z ##[group]Disabling automatic garbage collection
+2026-12-17T06:20:30.5512909Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-17T06:20:30.5535385Z ##[endgroup]
+2026-12-17T06:20:30.5536092Z ##[group]Setting up auth
+2026-12-17T06:20:30.5536698Z Removing SSH command configuration
+2026-12-17T06:20:30.5539309Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-17T06:20:30.5564041Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-17T06:20:30.5795826Z Removing HTTP extra header
+2026-12-17T06:20:30.5799288Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-17T06:20:30.5823461Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-17T06:20:30.5977695Z Removing includeIf entries pointing to credentials config files
+2026-12-17T06:20:30.5982528Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-17T06:20:30.6007931Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-17T06:20:30.6166262Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-18814a5c-bb6a-419a-8c5d-823a1d0f444d.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-17T06:20:30.6195892Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path /home/runner/work/_temp/git-credentials-18814a5c-bb6a-419a-8c5d-823a1d0f444d.config
+2026-12-17T06:20:30.6219721Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-18814a5c-bb6a-419a-8c5d-823a1d0f444d.config
+2026-12-17T06:20:30.6246802Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-18814a5c-bb6a-419a-8c5d-823a1d0f444d.config
+2026-12-17T06:20:30.6277275Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-18814a5c-bb6a-419a-8c5d-823a1d0f444d.config
+2026-12-17T06:20:30.6299852Z ##[endgroup]
+2026-12-17T06:20:30.6300547Z ##[group]Fetching the repository
+2026-12-17T06:20:30.6304755Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 8c87ca2bb688ae98e62c6e4bdc77b698c5a0f7cc
+2026-12-17T06:20:36.1775307Z From https://github.com/TrillionniumFoundation/hepta-private-ci
+2026-12-17T06:20:36.1776595Z  * branch            8c87ca2bb688ae98e62c6e4bdc77b698c5a0f7cc -> FETCH_HEAD
+2026-12-17T06:20:36.1780883Z [command]/usr/bin/git rev-parse --verify --quiet 8c87ca2bb688ae98e62c6e4bdc77b698c5a0f7cc^{object}
+2026-12-17T06:20:36.1803163Z 8c87ca2bb688ae98e62c6e4bdc77b698c5a0f7cc
+2026-12-17T06:20:36.1811634Z ##[endgroup]
+2026-12-17T06:20:36.1817258Z ##[group]Determining the checkout info
+2026-12-17T06:20:36.1817907Z ##[endgroup]
+2026-12-17T06:20:36.1818364Z [command]/usr/bin/git sparse-checkout disable
+2026-12-17T06:20:36.1843810Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-17T06:20:36.1868198Z ##[group]Checking out the ref
+2026-12-17T06:20:36.1870431Z [command]/usr/bin/git checkout --progress --force 8c87ca2bb688ae98e62c6e4bdc77b698c5a0f7cc
+2026-12-17T06:20:36.7311563Z Note: switching to '8c87ca2bb688ae98e62c6e4bdc77b698c5a0f7cc'.
+2026-12-17T06:20:36.7312122Z 
+2026-12-17T06:20:36.7312428Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-17T06:20:36.7312893Z changes and commit them, and you can discard any commits you make in this
+2026-12-17T06:20:36.7313382Z state without impacting any branches by switching back to a branch.
+2026-12-17T06:20:36.7313673Z 
+2026-12-17T06:20:36.7313860Z If you want to create a new branch to retain commits you create, you may
+2026-12-17T06:20:36.7314248Z do so (now or later) by using -c with the switch command. Example:
+2026-12-17T06:20:36.7314489Z 
+2026-12-17T06:20:36.7314709Z   git switch -c <new-branch-name>
+2026-12-17T06:20:36.7314916Z 
+2026-12-17T06:20:36.7315177Z Or undo this operation with:
+2026-12-17T06:20:36.7315374Z 
+2026-12-17T06:20:36.7315447Z   git switch -
+2026-12-17T06:20:36.7315611Z 
+2026-12-17T06:20:36.7315785Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-17T06:20:36.7316047Z 
+2026-12-17T06:20:36.7316603Z HEAD is now at 8c87ca2 fix(ci): partition full-workspace tests without changing the Cargo feature graph
+2026-12-17T06:20:36.7331116Z ##[endgroup]
+2026-12-17T06:20:36.7364946Z [command]/usr/bin/git log -1 --format=%H
+2026-12-17T06:20:36.7383014Z 8c87ca2bb688ae98e62c6e4bdc77b698c5a0f7cc
+2026-12-17T06:20:36.7392350Z ##[group]Removing auth
+2026-12-17T06:20:36.7392720Z Removing SSH command configuration
+2026-12-17T06:20:36.7393101Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-17T06:20:36.7418029Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-17T06:20:36.7578797Z Removing HTTP extra header
+2026-12-17T06:20:36.7580588Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-17T06:20:36.7607099Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-17T06:20:36.7769616Z Removing includeIf entries pointing to credentials config files
+2026-12-17T06:20:36.7772113Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-17T06:20:36.7791371Z includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path
+2026-12-17T06:20:36.7791892Z includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path
+2026-12-17T06:20:36.7792295Z includeif.gitdir:/github/workspace/.git.path
+2026-12-17T06:20:36.7792640Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-17T06:20:36.7797816Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path
+2026-12-17T06:20:36.7818717Z /home/runner/work/_temp/git-credentials-18814a5c-bb6a-419a-8c5d-823a1d0f444d.config
+2026-12-17T06:20:36.7824834Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path /home/runner/work/_temp/git-credentials-18814a5c-bb6a-419a-8c5d-823a1d0f444d.config
+2026-12-17T06:20:36.7849046Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path
+2026-12-17T06:20:36.7865440Z /home/runner/work/_temp/git-credentials-18814a5c-bb6a-419a-8c5d-823a1d0f444d.config
+2026-12-17T06:20:36.7872166Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-18814a5c-bb6a-419a-8c5d-823a1d0f444d.config
+2026-12-17T06:20:36.7896379Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-17T06:20:36.7915337Z /github/runner_temp/git-credentials-18814a5c-bb6a-419a-8c5d-823a1d0f444d.config
+2026-12-17T06:20:36.7918716Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-18814a5c-bb6a-419a-8c5d-823a1d0f444d.config
+2026-12-17T06:20:36.7943517Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-17T06:20:36.7963506Z /github/runner_temp/git-credentials-18814a5c-bb6a-419a-8c5d-823a1d0f444d.config
+2026-12-17T06:20:36.7971664Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-18814a5c-bb6a-419a-8c5d-823a1d0f444d.config
+2026-12-17T06:20:36.7990563Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-17T06:20:36.8147974Z Removing credentials config '/home/runner/work/_temp/git-credentials-18814a5c-bb6a-419a-8c5d-823a1d0f444d.config'
+2026-12-17T06:20:36.8154470Z ##[endgroup]
+2026-12-17T06:20:36.8320780Z ##[group]Run python3 scripts/hepta_ci_history.py --with-blobs --commit "$BASE_SHA"
+2026-12-17T06:20:36.8321415Z [36;1mpython3 scripts/hepta_ci_history.py --with-blobs --commit "$BASE_SHA"[0m
+2026-12-17T06:20:36.8365992Z shell: /usr/bin/bash -e {0}
+2026-12-17T06:20:36.8366344Z env:
+2026-12-17T06:20:36.8366571Z   BASE_SHA: ce719c539b3b2e59be459aae7286c18f57cb0709
+2026-12-17T06:20:36.8369464Z   GH_TOKEN: ***
+2026-12-17T06:20:36.8369658Z ##[endgroup]
+2026-12-17T06:20:42.9865952Z ##[group]Run set -euo pipefail
+2026-12-17T06:20:42.9866286Z [36;1mset -euo pipefail[0m
+2026-12-17T06:20:42.9866836Z [36;1mpython3 -m unittest -v scripts.tests.test_hepta_ci_scope scripts.tests.test_hepta_ci_dependencies scripts.test_run_nextest.FilterMetadataStrategyTests[0m
+2026-12-17T06:20:42.9867474Z [36;1mpython3 -m unittest -v scripts.test_hepta_readiness_semantics[0m
+2026-12-17T06:20:42.9867860Z [36;1mpython3 .github/scripts/test_hepta_blocking_ci_fanin.py[0m
+2026-12-17T06:20:42.9868231Z [36;1mpython3 .github/scripts/test_hepta_runner_disk.py[0m
+2026-12-17T06:20:42.9868624Z [36;1mpython3 -m unittest discover -s qa/hepta-p0-p7-readiness -p 'test_*.py' -v[0m
+2026-12-17T06:20:42.9869076Z [36;1margs=(--head "$HEAD_SHA" --github-output "$GITHUB_OUTPUT")[0m
+2026-12-17T06:20:42.9869416Z [36;1mif [ "$EVENT_NAME" = "pull_request" ]; then[0m
+2026-12-17T06:20:42.9869700Z [36;1m  args+=(--base "$BASE_SHA")[0m
+2026-12-17T06:20:42.9869924Z [36;1melse[0m
+2026-12-17T06:20:42.9870185Z [36;1m  args+=(--full)[0m
+2026-12-17T06:20:42.9870416Z [36;1mfi[0m
+2026-12-17T06:20:42.9870631Z [36;1mpython3 scripts/hepta_ci_scope.py "${args[@]}"[0m
+2026-12-17T06:20:42.9895098Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-17T06:20:42.9895504Z env:
+2026-12-17T06:20:42.9895696Z   EVENT_NAME: pull_request
+2026-12-17T06:20:42.9895972Z   BASE_SHA: ce719c539b3b2e59be459aae7286c18f57cb0709
+2026-12-17T06:20:42.9896276Z   HEAD_SHA: 8c87ca2bb688ae98e62c6e4bdc77b698c5a0f7cc
+2026-12-17T06:20:42.9896531Z ##[endgroup]
+2026-12-17T06:20:43.1749535Z test_bad_paths_fail_instead_of_selecting_nothing (scripts.tests.test_hepta_ci_scope.ScopeTests.test_bad_paths_fail_instead_of_selecting_nothing) ... ok
+2026-12-17T06:20:43.1750420Z test_code_owned_markdown_is_not_assumed_pure_prose (scripts.tests.test_hepta_ci_scope.ScopeTests.test_code_owned_markdown_is_not_assumed_pure_prose) ... ok
+2026-12-17T06:20:43.1752563Z test_commit_id_validation_precedes_subprocess (scripts.tests.test_hepta_ci_scope.ScopeTests.test_commit_id_validation_precedes_subprocess) ... ok
+2026-12-17T06:20:43.1753763Z test_dossier_detail_only_trusts_markdown_as_prose (scripts.tests.test_hepta_ci_scope.ScopeTests.test_dossier_detail_only_trusts_markdown_as_prose) ... ok
+2026-12-17T06:20:43.1754680Z test_effectful_retirement_keeps_lifecycle_and_effect_tests (scripts.tests.test_hepta_ci_scope.ScopeTests.test_effectful_retirement_keeps_lifecycle_and_effect_tests) ... ok
+2026-12-17T06:20:43.1755663Z test_full_repository_fallback_keeps_original_wal_shared_triggers (scripts.tests.test_hepta_ci_scope.ScopeTests.test_full_repository_fallback_keeps_original_wal_shared_triggers) ... ok
+2026-12-17T06:20:43.1756604Z test_generated_module_projections_do_not_force_native_builds (scripts.tests.test_hepta_ci_scope.ScopeTests.test_generated_module_projections_do_not_force_native_builds) ... ok
+2026-12-17T06:20:43.1757427Z test_generated_projection_is_derived_only (scripts.tests.test_hepta_ci_scope.ScopeTests.test_generated_projection_is_derived_only) ... ok
+2026-12-17T06:20:43.1985520Z test_git_diff_covers_real_rename_and_deleted_path (scripts.tests.test_hepta_ci_scope.ScopeTests.test_git_diff_covers_real_rename_and_deleted_path) ... ok
+2026-12-17T06:20:43.1986600Z test_hepta_prefix_only_shortcuts_direct_python_helpers (scripts.tests.test_hepta_ci_scope.ScopeTests.test_hepta_prefix_only_shortcuts_direct_python_helpers) ... ok
+2026-12-17T06:20:43.1987713Z test_inference_local_change_does_not_run_browser_learning_or_objective (scripts.tests.test_hepta_ci_scope.ScopeTests.test_inference_local_change_does_not_run_browser_learning_or_objective) ... ok
+2026-12-17T06:20:43.1988708Z test_manual_full_keeps_all_groups_even_with_no_paths (scripts.tests.test_hepta_ci_scope.ScopeTests.test_manual_full_keeps_all_groups_even_with_no_paths) ... ok
+2026-12-17T06:20:43.1989677Z test_plasticity_change_runs_learning_and_lifecycle_only (scripts.tests.test_hepta_ci_scope.ScopeTests.test_plasticity_change_runs_learning_and_lifecycle_only) ... ok
+2026-12-17T06:20:43.1991003Z test_plasticity_process_fixture_requires_full_repo_bazel_validation (scripts.tests.test_hepta_ci_scope.ScopeTests.test_plasticity_process_fixture_requires_full_repo_bazel_validation) ... ok
+2026-12-17T06:20:43.1992047Z test_readme_and_ordinary_prose_do_not_prepare_native_dependencies (scripts.tests.test_hepta_ci_scope.ScopeTests.test_readme_and_ordinary_prose_do_not_prepare_native_dependencies) ... ok
+2026-12-17T06:20:43.1993033Z test_registry_is_runtime_consumed_lifecycle_input (scripts.tests.test_hepta_ci_scope.ScopeTests.test_registry_is_runtime_consumed_lifecycle_input) ... ok
+2026-12-17T06:20:43.1993875Z test_rename_keeps_source_and_destination_groups (scripts.tests.test_hepta_ci_scope.ScopeTests.test_rename_keeps_source_and_destination_groups) ... ok
+2026-12-17T06:20:43.1995285Z test_repository_policy_regressions_keep_their_python_scope (scripts.tests.test_hepta_ci_scope.ScopeTests.test_repository_policy_regressions_keep_their_python_scope) ... ok
+2026-12-17T06:20:43.1996176Z test_runtime_module_abi_stays_on_lifecycle_boundary (scripts.tests.test_hepta_ci_scope.ScopeTests.test_runtime_module_abi_stays_on_lifecycle_boundary) ... ok
+2026-12-17T06:20:43.1997656Z test_shared_types_and_agentd_keep_cross_domain_coverage (scripts.tests.test_hepta_ci_scope.ScopeTests.test_shared_types_and_agentd_keep_cross_domain_coverage) ... ok
+2026-12-17T06:20:43.1999147Z test_taskflow_migration_fixture_requires_full_repo_bazel_validation (scripts.tests.test_hepta_ci_scope.ScopeTests.test_taskflow_migration_fixture_requires_full_repo_bazel_validation) ... ok
+2026-12-17T06:20:43.2000111Z test_topology_contract_stays_on_lifecycle_boundary (scripts.tests.test_hepta_ci_scope.ScopeTests.test_topology_contract_stays_on_lifecycle_boundary) ... ok
+2026-12-17T06:20:43.2001032Z test_unknown_or_executable_document_selects_full (scripts.tests.test_hepta_ci_scope.ScopeTests.test_unknown_or_executable_document_selects_full) ... ok
+2026-12-17T06:20:43.2002122Z test_unrelated_scoped_and_prose_changes_do_not_run_windows_wal (scripts.tests.test_hepta_ci_scope.ScopeTests.test_unrelated_scoped_and_prose_changes_do_not_run_windows_wal) ... ok
+2026-12-17T06:20:43.2003027Z test_wal_windows_inputs_keep_scoped_native_and_add_windows (scripts.tests.test_hepta_ci_scope.ScopeTests.test_wal_windows_inputs_keep_scoped_native_and_add_windows) ... ok
+2026-12-17T06:20:43.2175747Z test_blob_identity_keeps_unusual_paths_and_exact_revision (scripts.tests.test_hepta_ci_dependencies.BatchedExactTreeTests.test_blob_identity_keeps_unusual_paths_and_exact_revision) ... ok
+2026-12-17T06:20:43.2929011Z test_many_sources_keep_every_input_with_bounded_git_processes (scripts.tests.test_hepta_ci_dependencies.BatchedExactTreeTests.test_many_sources_keep_every_input_with_bounded_git_processes) ... ok
+2026-12-17T06:20:43.3152288Z test_missing_source_fragment_keeps_consumer_conservative (scripts.tests.test_hepta_ci_dependencies.BatchedExactTreeTests.test_missing_source_fragment_keeps_consumer_conservative) ... ok
+2026-12-17T06:20:43.3399350Z test_canonical_json_is_not_classified_as_prose (scripts.tests.test_hepta_ci_dependencies.DocumentInputTests.test_canonical_json_is_not_classified_as_prose) ... ok
+2026-12-17T06:20:43.3663574Z test_code_and_module_guide_stay_scoped (scripts.tests.test_hepta_ci_dependencies.DocumentInputTests.test_code_and_module_guide_stay_scoped) ... ok
+2026-12-17T06:20:43.3960680Z test_computed_include_is_conservative_per_consumer (scripts.tests.test_hepta_ci_dependencies.DocumentInputTests.test_computed_include_is_conservative_per_consumer) ... ok
+2026-12-17T06:20:43.4270281Z test_embedded_catalog_has_real_dependency (scripts.tests.test_hepta_ci_dependencies.DocumentInputTests.test_embedded_catalog_has_real_dependency) ... ok
+2026-12-17T06:20:43.4572687Z test_embedded_markdown_still_selects_its_consumer (scripts.tests.test_hepta_ci_dependencies.DocumentInputTests.test_embedded_markdown_still_selects_its_consumer) ... ok
+2026-12-17T06:20:43.4789081Z test_missing_base_does_not_become_document_only_success (scripts.tests.test_hepta_ci_dependencies.DocumentInputTests.test_missing_base_does_not_become_document_only_success) ... ok
+2026-12-17T06:20:43.5469895Z test_outer_scope_cannot_skip_an_embedded_document (scripts.tests.test_hepta_ci_dependencies.DocumentInputTests.test_outer_scope_cannot_skip_an_embedded_document) ... ok
+2026-12-17T06:20:43.6105998Z test_outer_scope_keeps_plain_documentation_lightweight (scripts.tests.test_hepta_ci_dependencies.DocumentInputTests.test_outer_scope_keeps_plain_documentation_lightweight) ... ok
+2026-12-17T06:20:43.6417131Z test_pure_documentation_requires_no_cargo (scripts.tests.test_hepta_ci_dependencies.DocumentInputTests.test_pure_documentation_requires_no_cargo) ... ok
+2026-12-17T06:20:43.6719166Z test_raw_multiline_include_and_filename_newline (scripts.tests.test_hepta_ci_dependencies.DocumentInputTests.test_raw_multiline_include_and_filename_newline) ... ok
+2026-12-17T06:20:43.7028702Z test_removed_include_edge_keeps_former_consumer (scripts.tests.test_hepta_ci_dependencies.DocumentInputTests.test_removed_include_edge_keeps_former_consumer) ... ok
+2026-12-17T06:20:43.7336147Z test_rust_includes_follow_external_rust_sources (scripts.tests.test_hepta_ci_dependencies.DocumentInputTests.test_rust_includes_follow_external_rust_sources) ... ok
+2026-12-17T06:20:43.7583093Z test_unknown_input_plus_prose_still_falls_back (scripts.tests.test_hepta_ci_dependencies.DocumentInputTests.test_unknown_input_plus_prose_still_falls_back) ... ok
+2026-12-17T06:20:43.7878140Z test_unrelated_workspace_does_not_force_all_packages (scripts.tests.test_hepta_ci_dependencies.DocumentInputTests.test_unrelated_workspace_does_not_force_all_packages) ... ok
+2026-12-17T06:20:43.7879812Z test_empty_packages_and_scoped_empty_shards_never_run (scripts.tests.test_hepta_ci_dependencies.ExecutionShardTests.test_empty_packages_and_scoped_empty_shards_never_run) ... ok
+2026-12-17T06:20:43.7881058Z test_full_workspace_format_and_lint_still_run_once (scripts.tests.test_hepta_ci_dependencies.ExecutionShardTests.test_full_workspace_format_and_lint_still_run_once) ... ok
+2026-12-17T06:20:43.7882056Z test_full_workspace_keeps_features_and_partitions_tests (scripts.tests.test_hepta_ci_dependencies.ExecutionShardTests.test_full_workspace_keeps_features_and_partitions_tests) ... ok
+2026-12-17T06:20:43.7882941Z test_out_of_range_and_unsorted_inputs_fail (scripts.tests.test_hepta_ci_dependencies.ExecutionShardTests.test_out_of_range_and_unsorted_inputs_fail) ... ok
+2026-12-17T06:20:43.7883809Z test_shards_run_every_selected_package_once (scripts.tests.test_hepta_ci_dependencies.ExecutionShardTests.test_shards_run_every_selected_package_once) ... ok
+2026-12-17T06:20:43.9725612Z test_cli_rejects_dirty_or_wrong_checkout (scripts.tests.test_hepta_ci_dependencies.GitGraphTests.test_cli_rejects_dirty_or_wrong_checkout) ... ok
+2026-12-17T06:20:44.0068017Z test_git_diff_is_zero_delimited_and_base_is_exact (scripts.tests.test_hepta_ci_dependencies.GitGraphTests.test_git_diff_is_zero_delimited_and_base_is_exact) ... ok
+2026-12-17T06:20:44.0208133Z test_git_fixture_disables_unowned_background_maintenance (scripts.tests.test_hepta_ci_dependencies.GitGraphTests.test_git_fixture_disables_unowned_background_maintenance) ... ok
+2026-12-17T06:20:44.0411458Z test_glob_members_and_excludes (scripts.tests.test_hepta_ci_dependencies.GitGraphTests.test_glob_members_and_excludes) ... ok
+2026-12-17T06:20:44.0596549Z test_malformed_head_does_not_silently_skip (scripts.tests.test_hepta_ci_dependencies.GitGraphTests.test_malformed_head_does_not_silently_skip) ... ok
+2026-12-17T06:20:44.0827287Z test_workspace_alias_optional_target_and_build_dependencies (scripts.tests.test_hepta_ci_dependencies.GitGraphTests.test_workspace_alias_optional_target_and_build_dependencies) ... ok
+2026-12-17T06:20:44.0828332Z test_raw_cfg_attr_keeps_conditional_module_input_opaque (scripts.tests.test_hepta_ci_dependencies.ModulePathTests.test_raw_cfg_attr_keeps_conditional_module_input_opaque) ... ok
+2026-12-17T06:20:44.0830441Z test_raw_path_attribute_retains_module_input (scripts.tests.test_hepta_ci_dependencies.ModulePathTests.test_raw_path_attribute_retains_module_input) ... ok
+2026-12-17T06:20:44.1815056Z test_artifacts_require_the_declared_owner_source_and_non_test_binary (scripts.tests.test_hepta_ci_dependencies.RuntimeBinaryTests.test_artifacts_require_the_declared_owner_source_and_non_test_binary) ... ok
+2026-12-17T06:20:44.2376958Z test_build_failure_is_propagated_before_tests (scripts.tests.test_hepta_ci_dependencies.RuntimeBinaryTests.test_build_failure_is_propagated_before_tests) ... ok
+2026-12-17T06:20:44.3436287Z test_each_shard_keeps_its_original_test_selection (scripts.tests.test_hepta_ci_dependencies.RuntimeBinaryTests.test_each_shard_keeps_its_original_test_selection) ... ok
+2026-12-17T06:20:44.3648476Z test_environment_binds_hashed_build_output_and_rechecks_changes (scripts.tests.test_hepta_ci_dependencies.RuntimeBinaryTests.test_environment_binds_hashed_build_output_and_rechecks_changes) ... ok
+2026-12-17T06:20:44.4419848Z test_full_workspace_keeps_preparation_features_and_infer_on_every_shard (scripts.tests.test_hepta_ci_dependencies.RuntimeBinaryTests.test_full_workspace_keeps_preparation_features_and_infer_on_every_shard) ... ok
+2026-12-17T06:20:44.4814844Z test_owner_manifest_must_be_in_the_expected_workspace_package (scripts.tests.test_hepta_ci_dependencies.RuntimeBinaryTests.test_owner_manifest_must_be_in_the_expected_workspace_package) ... ok
+2026-12-17T06:20:44.5593534Z test_plan_format_lint_and_empty_shards_never_build_binaries (scripts.tests.test_hepta_ci_dependencies.RuntimeBinaryTests.test_plan_format_lint_and_empty_shards_never_build_binaries) ... ok
+2026-12-17T06:20:44.6163329Z test_recorded_builds_keep_separate_records_and_the_original_test_command (scripts.tests.test_hepta_ci_dependencies.RuntimeBinaryTests.test_recorded_builds_keep_separate_records_and_the_original_test_command) ... ok
+2026-12-17T06:20:44.6368194Z test_shared_consumers_build_each_target_once_without_owner_tests (scripts.tests.test_hepta_ci_dependencies.RuntimeBinaryTests.test_shared_consumers_build_each_target_once_without_owner_tests) ... ok
+2026-12-17T06:20:44.6369605Z test_dev_edge_selects_direct_consumer_not_its_downstream (scripts.tests.test_hepta_ci_dependencies.SelectionTests.test_dev_edge_selects_direct_consumer_not_its_downstream) ... ok
+2026-12-17T06:20:44.6370522Z test_does_not_run_dependencies_own_unrelated_tests (scripts.tests.test_hepta_ci_dependencies.SelectionTests.test_does_not_run_dependencies_own_unrelated_tests) ... ok
+2026-12-17T06:20:44.6371370Z test_empty_exact_diff_runs_no_native_tests (scripts.tests.test_hepta_ci_dependencies.SelectionTests.test_empty_exact_diff_runs_no_native_tests) ... ok
+2026-12-17T06:20:44.6372126Z test_invalid_paths_rejected (scripts.tests.test_hepta_ci_dependencies.SelectionTests.test_invalid_paths_rejected) ... ok
+2026-12-17T06:20:44.6372906Z test_normal_edge_dominates_parallel_dev_edge (scripts.tests.test_hepta_ci_dependencies.SelectionTests.test_normal_edge_dominates_parallel_dev_edge) ... ok
+2026-12-17T06:20:44.6373716Z test_removed_dependency_edge_is_not_lost (scripts.tests.test_hepta_ci_dependencies.SelectionTests.test_removed_dependency_edge_is_not_lost) ... ok
+2026-12-17T06:20:44.6374498Z test_removed_package_is_not_passed_to_cargo (scripts.tests.test_hepta_ci_dependencies.SelectionTests.test_removed_package_is_not_passed_to_cargo) ... ok
+2026-12-17T06:20:44.6375398Z test_reverse_transitive_closure_not_all_packages (scripts.tests.test_hepta_ci_dependencies.SelectionTests.test_reverse_transitive_closure_not_all_packages) ... ok
+2026-12-17T06:20:44.6376306Z test_same_directory_package_rename_keeps_old_consumers (scripts.tests.test_hepta_ci_dependencies.SelectionTests.test_same_directory_package_rename_keeps_old_consumers) ... ok
+2026-12-17T06:20:44.6377224Z test_shared_unknown_and_build_inputs_fall_back (scripts.tests.test_hepta_ci_dependencies.SelectionTests.test_shared_unknown_and_build_inputs_fall_back) ... ok
+2026-12-17T06:20:44.6378253Z test_filter_flag_forms_multiple_filters_and_test_arguments (scripts.test_run_nextest.FilterMetadataStrategyTests.test_filter_flag_forms_multiple_filters_and_test_arguments) ... ok
+2026-12-17T06:20:44.6379268Z test_graph_expansion_unknown_and_opaque_syntax_keep_full_metadata (scripts.test_run_nextest.FilterMetadataStrategyTests.test_graph_expansion_unknown_and_opaque_syntax_keep_full_metadata) ... ok
+2026-12-17T06:20:44.6380297Z test_graph_words_inside_matchers_do_not_become_dependencies (scripts.test_run_nextest.FilterMetadataStrategyTests.test_graph_words_inside_matchers_do_not_become_dependencies) ... ok
+2026-12-17T06:20:44.6381345Z test_workspace_partition_keeps_full_metadata_and_exact_arguments (scripts.test_run_nextest.FilterMetadataStrategyTests.test_workspace_partition_keeps_full_metadata_and_exact_arguments) ... ok
+2026-12-17T06:20:44.6381886Z 
+2026-12-17T06:20:44.6382045Z ----------------------------------------------------------------------
+2026-12-17T06:20:44.6382372Z Ran 78 tests in 1.463s
+2026-12-17T06:20:44.6382492Z 
+2026-12-17T06:20:44.6382595Z OK
+2026-12-17T06:20:44.7008690Z test_authority_metadata_accepts_key_permutation_not_key_substitution (scripts.test_hepta_readiness_semantics.ReadinessSemanticsTests.test_authority_metadata_accepts_key_permutation_not_key_substitution) ... ok
+2026-12-17T06:20:44.7010848Z test_concise_contract_guide_is_not_rejected_by_arbitrary_size (scripts.test_hepta_readiness_semantics.ReadinessSemanticsTests.test_concise_contract_guide_is_not_rejected_by_arbitrary_size) ... ok
+2026-12-17T06:20:44.7016077Z test_empty_or_missing_module_guide_still_rejects (scripts.test_hepta_readiness_semantics.ReadinessSemanticsTests.test_empty_or_missing_module_guide_still_rejects) ... ok
+2026-12-17T06:20:44.7019724Z test_explicit_follow_up_marker_is_not_a_fabricated_closure (scripts.test_hepta_readiness_semantics.ReadinessSemanticsTests.test_explicit_follow_up_marker_is_not_a_fabricated_closure) ... ok
+2026-12-17T06:20:44.7021589Z test_falsey_non_boolean_and_positive_authority_still_reject (scripts.test_hepta_readiness_semantics.ReadinessSemanticsTests.test_falsey_non_boolean_and_positive_authority_still_reject) ... ok
+2026-12-17T06:20:44.7134900Z test_field_schema_object_key_order_is_not_semantic (scripts.test_hepta_readiness_semantics.ReadinessSemanticsTests.test_field_schema_object_key_order_is_not_semantic) ... ok
+2026-12-17T06:20:44.7136153Z test_field_schema_still_rejects_missing_and_unknown_keys (scripts.test_hepta_readiness_semantics.ReadinessSemanticsTests.test_field_schema_still_rejects_missing_and_unknown_keys) ... ok
+2026-12-17T06:20:44.7137285Z test_json_duplicate_schema_keys_are_not_collapsed (scripts.test_hepta_readiness_semantics.ReadinessSemanticsTests.test_json_duplicate_schema_keys_are_not_collapsed) ... ok
+2026-12-17T06:20:44.7141544Z test_missing_required_contract_section_still_rejects (scripts.test_hepta_readiness_semantics.ReadinessSemanticsTests.test_missing_required_contract_section_still_rejects) ... ok
+2026-12-17T06:20:44.7145216Z test_module_guide_edit_needs_no_prose_digest_or_section_inventory (scripts.test_hepta_readiness_semantics.ReadinessSemanticsTests.test_module_guide_edit_needs_no_prose_digest_or_section_inventory) ... ok
+2026-12-17T06:20:44.7152259Z test_unknown_or_uncited_protocol_and_gap_still_reject (scripts.test_hepta_readiness_semantics.ReadinessSemanticsTests.test_unknown_or_uncited_protocol_and_gap_still_reject) ... ok
+2026-12-17T06:20:44.7152822Z 
+2026-12-17T06:20:44.7152973Z ----------------------------------------------------------------------
+2026-12-17T06:20:44.7153303Z Ran 11 tests in 0.015s
+2026-12-17T06:20:44.7153418Z 
+2026-12-17T06:20:44.7153509Z OK
+2026-12-17T06:20:44.7516495Z .........
+2026-12-17T06:20:44.7517166Z ----------------------------------------------------------------------
+2026-12-17T06:20:44.7517512Z Ran 9 tests in 0.001s
+2026-12-17T06:20:44.7517630Z 
+2026-12-17T06:20:44.7517769Z OK
+2026-12-17T06:20:44.8465220Z ........................
+2026-12-17T06:20:44.8465660Z ----------------------------------------------------------------------
+2026-12-17T06:20:44.8466208Z Ran 24 tests in 0.044s
+2026-12-17T06:20:44.8466367Z 
+2026-12-17T06:20:44.8466444Z OK
+2026-12-17T06:20:44.9026154Z test_closed_pr_after_observation_is_not_current (test_audit.AdmissionTests.test_closed_pr_after_observation_is_not_current) ... ok
+2026-12-17T06:20:44.9028634Z test_current_head_mismatch_overrules_old_green_evidence (test_audit.AdmissionTests.test_current_head_mismatch_overrules_old_green_evidence) ... ok
+2026-12-17T06:20:44.9041346Z test_duplicate_and_nonfinite_json_disallowed (test_audit.AdmissionTests.test_duplicate_and_nonfinite_json_disallowed) ... ok
+2026-12-17T06:20:44.9043311Z test_invalid_plan_cannot_hide_required_stages_or_blocking_ci (test_audit.AdmissionTests.test_invalid_plan_cannot_hide_required_stages_or_blocking_ci) ... ok
+2026-12-17T06:20:44.9045002Z test_invalid_shas_prs_and_duplicate_workflow_names_rejected (test_audit.AdmissionTests.test_invalid_shas_prs_and_duplicate_workflow_names_rejected) ... ok
+2026-12-17T06:20:44.9047699Z test_missing_api_record_fails_closed_without_stopping_all_stages (test_audit.AdmissionTests.test_missing_api_record_fails_closed_without_stopping_all_stages) ... ok
+2026-12-17T06:20:44.9074051Z test_missing_or_ambiguous_workflow_path_is_not_a_pass (test_audit.AdmissionTests.test_missing_or_ambiguous_workflow_path_is_not_a_pass) ... ok
+2026-12-17T06:20:44.9100046Z test_missing_or_malformed_pr_link_fails_closed (test_audit.AdmissionTests.test_missing_or_malformed_pr_link_fails_closed) ... ok
+2026-12-17T06:20:44.9102713Z test_more_recent_cancelled_run_cannot_be_hidden_by_old_green (test_audit.AdmissionTests.test_more_recent_cancelled_run_cannot_be_hidden_by_old_green) ... ok
+2026-12-17T06:20:44.9105455Z test_newer_name_collision_does_not_replace_authentic_workflow (test_audit.AdmissionTests.test_newer_name_collision_does_not_replace_authentic_workflow) ... ok
+2026-12-17T06:20:44.9108061Z test_newer_other_pr_run_does_not_override_own_success (test_audit.AdmissionTests.test_newer_other_pr_run_does_not_override_own_success) ... ok
+2026-12-17T06:20:44.9110248Z test_other_sha_workflow_is_not_reused (test_audit.AdmissionTests.test_other_sha_workflow_is_not_reused) ... ok
+2026-12-17T06:20:44.9112320Z test_pinned_candidate_plan_has_only_approved_workflow_names (test_audit.AdmissionTests.test_pinned_candidate_plan_has_only_approved_workflow_names) ... ok
+2026-12-17T06:20:44.9114345Z test_same_name_different_yaml_cannot_forge_p0_success (test_audit.AdmissionTests.test_same_name_different_yaml_cannot_forge_p0_success) ... ok
+2026-12-17T06:20:44.9117054Z test_same_sha_other_pr_cannot_qualify_target (test_audit.AdmissionTests.test_same_sha_other_pr_cannot_qualify_target) ... ok
+2026-12-17T06:20:44.9119438Z test_skipped_native_job_is_not_a_pass (test_audit.AdmissionTests.test_skipped_native_job_is_not_a_pass) ... ok
+2026-12-17T06:20:44.9122143Z test_source_race_detected_on_second_read (test_audit.AdmissionTests.test_source_race_detected_on_second_read) ... ok
+2026-12-17T06:20:44.9124785Z test_successful_ci_is_not_scientific_or_production_qualification (test_audit.AdmissionTests.test_successful_ci_is_not_scientific_or_production_qualification) ... ok
+2026-12-17T06:20:44.9127028Z test_truncated_github_results_fail_closed (test_audit.AdmissionTests.test_truncated_github_results_fail_closed) ... ok
+2026-12-17T06:20:44.9127788Z test_unknown_workflow_name_fails_even_if_blocking_ci_remains (test_audit.AdmissionTests.test_unknown_workflow_name_fails_even_if_blocking_ci_remains) ... ok
+2026-12-17T06:20:44.9130336Z test_valid_plan_file_round_trips (test_audit.AdmissionTests.test_valid_plan_file_round_trips) ... ok
+2026-12-17T06:20:44.9130643Z 
+2026-12-17T06:20:44.9130792Z ----------------------------------------------------------------------
+2026-12-17T06:20:44.9131084Z Ran 21 tests in 0.012s
+2026-12-17T06:20:44.9131252Z 
+2026-12-17T06:20:44.9131327Z OK
+2026-12-17T06:20:44.9497378Z {"base": "ce719c539b3b2e59be459aae7286c18f57cb0709", "paths": [".github/workflows/blocking-ci.yml", "codex-rs/hepta-ndu/src/generation_control.rs", "codex-rs/hepta-ndu/src/generation_control_tests.rs", "codex-rs/hepta-ndu/src/lib.rs", "codex-rs/hepta-ndu/tests/generation_control_feedback.rs", "codex-rs/hepta-prompt-optimizer/src/lib.rs", "codex-rs/hepta-prompt-optimizer/src/resource_covariance.rs", "codex-rs/hepta-prompt-optimizer/src/resource_covariance_tests.rs", "codex-rs/hepta-prompt-optimizer/src/resource_portfolio.rs", "experiments/multimodal_output_portfolio/control/continuation_20261217/full_workspace_ci/README.md", "experiments/multimodal_output_portfolio/control/continuation_20261217/full_workspace_ci/formatter_receipt.json", "experiments/multimodal_output_portfolio/control/continuation_20261217/full_workspace_ci/original_timeout_receipt.json", "experiments/multimodal_output_portfolio/control/continuation_20261217/full_workspace_ci/python_preflight.json", "experiments/multimodal_output_portfolio/control/continuation_20261217/full_workspace_ci/python_tests.log", "experiments/multimodal_output_portfolio/control_20261214/.gitignore", "experiments/multimodal_output_portfolio/control_20261214/CI_OBSERVATIONS.json", "experiments/multimodal_output_portfolio/control_20261214/CI_OBSERVATIONS.md", "experiments/multimodal_output_portfolio/control_20261214/CONSTRAINED_PROTOCOL.json", "experiments/multimodal_output_portfolio/control_20261214/CONSTRAINED_REPLAY.json", "experiments/multimodal_output_portfolio/control_20261214/CONSTRAINED_REPORT_ZH.md", "experiments/multimodal_output_portfolio/control_20261214/CONSTRAINED_RESULTS.json", "experiments/multimodal_output_portfolio/control_20261214/CONSTRAINED_REVIEW_ZH.md", "experiments/multimodal_output_portfolio/control_20261214/CONTROL_CASES.json", "experiments/multimodal_output_portfolio/control_20261214/CONTROL_REVIEW_ZH.md", "experiments/multimodal_output_portfolio/control_20261214/COST_PROTOCOL.json", "experiments/multimodal_output_portfolio/control_20261214/COST_REPORT_ZH.md", "experiments/multimodal_output_portfolio/control_20261214/COST_RESULTS.json.gz", "experiments/multimodal_output_portfolio/control_20261214/COVARIANCE_ADMISSION_ZH.md", "experiments/multimodal_output_portfolio/control_20261214/COVARIANCE_REVIEW_ZH.md", "experiments/multimodal_output_portfolio/control_20261214/DIFFERENTIAL_ATTEMPTS.json", "experiments/multimodal_output_portfolio/control_20261214/DIFFERENTIAL_RESULTS.json", "experiments/multimodal_output_portfolio/control_20261214/DYNAMIC_RISK_BUDGET_ZH.md", "experiments/multimodal_output_portfolio/control_20261214/DYNAMIC_RISK_PROTOCOL.json", "experiments/multimodal_output_portfolio/control_20261214/DYNAMIC_RISK_RESULTS.json", "experiments/multimodal_output_portfolio/control_20261214/FORMATTED_MANIFEST.json", "experiments/multimodal_output_portfolio/control_20261214/GENERAL_NDU_SENSITIVITY_ZH.md", "experiments/multimodal_output_portfolio/control_20261214/INTEGRATION_REVIEW_ZH.md", "experiments/multimodal_output_portfolio/control_20261214/LEARNING_PROTOCOL.json", "experiments/multimodal_output_portfolio/control_20261214/LEARNING_REPLAY.json", "experiments/multimodal_output_portfolio/control_20261214/LEARNING_REPORT.md", "experiments/multimodal_output_portfolio/control_20261214/LEARNING_RESULTS.json", "experiments/multimodal_output_portfolio/control_20261214/LEARNING_REVIEW_ZH.md", "experiments/multimodal_output_portfolio/control_20261214/MODEL_CALIBRATION_ZH.md", "experiments/multimodal_output_portfolio/control_20261214/MOMENT_GRADIENT_PROTOCOL.json", "experiments/multimodal_output_portfolio/control_20261214/MOMENT_GRADIENT_RESULTS.json", "experiments/multimodal_output_portfolio/control_20261214/MONOTONE_CE_PROTOCOL.json", "experiments/multimodal_output_portfolio/control_20261214/MONOTONE_CE_REPORT_ZH.md", "experiments/multimodal_output_portfolio/control_20261214/MONOTONE_CE_RESULTS.json", "experiments/multimodal_output_portfolio/control_20261214/MONOTONE_NDU_RECURSION_ZH.md", "experiments/multimodal_output_portfolio/control_20261214/NATIVE_PROTOCOL_RESULTS.json", "experiments/multimodal_output_portfolio/control_20261214/NATIVE_REMOTE_RESULTS.json", "experiments/multimodal_output_portfolio/control_20261214/NATIVE_VALIDATION.md", "experiments/multimodal_output_portfolio/control_20261214/PORTABLE_REPLAY_VALIDATION.json", "experiments/multimodal_output_portfolio/control_20261214/QUALITY_PROTOCOL.json", "experiments/multimodal_output_portfolio/control_20261214/QUALITY_REPORT_ZH.md", "experiments/multimodal_output_portfolio/control_20261214/QUALITY_RESULTS.json", "experiments/multimodal_output_portfolio/control_20261214/README.md", "experiments/multimodal_output_portfolio/control_20261214/REFERENCE_RESULTS.json", "experiments/multimodal_output_portfolio/control_20261214/REPOSITORY_AUDIT_ZH.md", "experiments/multimodal_output_portfolio/control_20261214/RESOURCE_COVARIANCE_GATE_ATTEMPTS.json", "experiments/multimodal_output_portfolio/control_20261214/RESOURCE_DUALITY_ZH.md", "experiments/multimodal_output_portfolio/control_20261214/RESULT_ARCHIVES.json", "experiments/multimodal_output_portfolio/control_20261214/RESULT_ARCHIVE_VALIDATION.json", "experiments/multimodal_output_portfolio/control_20261214/RISK_PROTOCOL.json", "experiments/multimodal_output_portfolio/control_20261214/RISK_REPLAY.json", "experiments/multimodal_output_portfolio/control_20261214/RISK_REPORT.md", "experiments/multimodal_output_portfolio/control_20261214/RISK_RESULTS.json.gz", "experiments/multimodal_output_portfolio/control_20261214/RISK_REVIEW_ZH.md", "experiments/multimodal_output_portfolio/control_20261214/ROBUSTNESS_PROTOCOL.json", "experiments/multimodal_output_portfolio/control_20261214/ROBUSTNESS_RESULTS.json", "experiments/multimodal_output_portfolio/control_20261214/ROBUST_POOL_PROTOCOL.json", "experiments/multimodal_output_portfolio/control_20261214/ROBUST_POOL_RESULTS.json", "experiments/multimodal_output_portfolio/control_20261214/ROBUST_POOL_REVIEW_ZH.md", "experiments/multimodal_output_portfolio/control_20261214/ROBUST_POOL_ZH.md", "experiments/multimodal_output_portfolio/control_20261214/RUNTIME_HIA_AUDIT.md", "experiments/multimodal_output_portfolio/control_20261214/RUST_FEEDBACK_STATUS.json", "experiments/multimodal_output_portfolio/control_20261214/RUST_FIX_DIFF_AUDIT.json", "experiments/multimodal_output_portfolio/control_20261214/RUST_FIX_RESULTS.json", "experiments/multimodal_output_portfolio/control_20261214/RUST_GATE_RESULTS.json", "experiments/multimodal_output_portfolio/control_20261214/RUST_GATE_TEST_LOG.txt", "experiments/multimodal_output_portfolio/control_20261214/SUMMARY_FIGURE.json", "experiments/multimodal_output_portfolio/control_20261214/SUMMARY_FIGURE.png", "experiments/multimodal_output_portfolio/control_20261214/SUMMARY_FIGURE.svg", "experiments/multimodal_output_portfolio/control_20261214/THEORY.md", "experiments/multimodal_output_portfolio/control_20261214/TRANSITION_ROBUSTNESS_ZH.md", "experiments/multimodal_output_portfolio/control_20261214/constrained_generation.py", "experiments/multimodal_output_portfolio/control_20261214/cost_frontier.py", "experiments/multimodal_output_portfolio/control_20261214/differential_control.py", "experiments/multimodal_output_portfolio/control_20261214/hia_reserve/CASES.json", "experiments/multimodal_output_portfolio/control_20261214/hia_reserve/COST_POLICY.json", "experiments/multimodal_output_portfolio/control_20261214/hia_reserve/FILES.json", "experiments/multimodal_output_portfolio/control_20261214/hia_reserve/NATIVE_RESULTS.json", "experiments/multimodal_output_portfolio/control_20261214/hia_reserve/OBJECTIVE.json", "experiments/multimodal_output_portfolio/control_20261214/hia_reserve/README.md", "experiments/multimodal_output_portfolio/control_20261214/hia_reserve/RUST_COMPARISON.json", "experiments/multimodal_output_portfolio/control_20261214/hia_reserve/WORKLOAD.json", "experiments/multimodal_output_portfolio/control_20261214/hia_reserve/artifacts/reserve.o.gz", "experiments/multimodal_output_portfolio/control_20261214/hia_reserve/compare_rust.py", "experiments/multimodal_output_portfolio/control_20261214/hia_reserve/evidence/BUILD_RECEIPT.json", "experiments/multimodal_output_portfolio/control_20261214/hia_reserve/evidence/CORE_ADMISSION.json", "experiments/multimodal_output_portfolio/control_20261214/hia_reserve/evidence/DISCOVERY.json", "experiments/multimodal_output_portfolio/control_20261214/hia_reserve/evidence/ENCODING_CHECK.json", "experiments/multimodal_output_portfolio/control_20261214/hia_reserve/evidence/EVALUATION_RECEIPT.json", "experiments/multimodal_output_portfolio/control_20261214/hia_reserve/evidence/NATIVE_OBSERVATIONS.json", "experiments/multimodal_output_portfolio/control_20261214/hia_reserve/evidence/REQUESTS.json", "experiments/multimodal_output_portfolio/control_20261214/hia_reserve/prepare.py", "experiments/multimodal_output_portfolio/control_20261214/hia_reserve/reference.py", "experiments/multimodal_output_portfolio/control_20261214/hia_reserve/reserve.core.json", "experiments/multimodal_output_portfolio/control_20261214/hia_reserve/reserve.hia", "experiments/multimodal_output_portfolio/control_20261214/learned_control.py", "experiments/multimodal_output_portfolio/control_20261214/monotone_ce_checks.mjs", "experiments/multimodal_output_portfolio/control_20261214/native_control.rs", "experiments/multimodal_output_portfolio/control_20261214/ndu_moment_gradient.py", "experiments/multimodal_output_portfolio/control_20261214/plot_summary.py", "experiments/multimodal_output_portfolio/control_20261214/policy_risk_budget.py", "experiments/multimodal_output_portfolio/control_20261214/quality_feasibility.py", "experiments/multimodal_output_portfolio/control_20261214/reference_control.py", "experiments/multimodal_output_portfolio/control_20261214/replay_saved.py", "experiments/multimodal_output_portfolio/control_20261214/result_archives.py", "experiments/multimodal_output_portfolio/control_20261214/risk_recursive_control.py", "experiments/multimodal_output_portfolio/control_20261214/robust_pool_attempt1.stderr.log", "experiments/multimodal_output_portfolio/control_20261214/robust_pool_control.py", "experiments/multimodal_output_portfolio/control_20261214/test_reference_control.py", "experiments/multimodal_output_portfolio/control_20261214/transition_robustness.py", "scripts/hepta_ci_dependencies.py", "scripts/test_run_nextest.py", "scripts/tests/test_hepta_ci_dependencies.py", "scripts/tests/verify_hepta_full_workspace_partition.py"], "scope": {"derived": true, "effects": true, "full_repo": true, "inference": true, "learning": true, "lifecycle": true, "native": true, "objective": true, "windows_wal": true}, "source_head": "8c87ca2bb688ae98e62c6e4bdc77b698c5a0f7cc"}
+2026-12-17T06:20:44.9593637Z ##[group]Run set -euo pipefail
+2026-12-17T06:20:44.9593959Z [36;1mset -euo pipefail[0m
+2026-12-17T06:20:44.9594261Z [36;1mNEEDS='{"scope":{"result":"success"},"heavy":{"result":"skipped"}}' \[0m
+2026-12-17T06:20:44.9594724Z [36;1m  ALLOWED_SKIPPED='["heavy"]' \[0m
+2026-12-17T06:20:44.9595002Z [36;1m  python3 .github/scripts/check_ci_results.py[0m
+2026-12-17T06:20:44.9595364Z [36;1mif NEEDS='{"scope":{"result":"success"},"heavy":{"result":"skipped"}}' \[0m
+2026-12-17T06:20:44.9595764Z [36;1m  python3 .github/scripts/check_ci_results.py; then[0m
+2026-12-17T06:20:44.9596162Z [36;1m  echo "unscoped skipped dependency was incorrectly accepted" >&2[0m
+2026-12-17T06:20:44.9596484Z [36;1m  exit 1[0m
+2026-12-17T06:20:44.9596677Z [36;1mfi[0m
+2026-12-17T06:20:44.9619097Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-17T06:20:44.9619383Z ##[endgroup]
+2026-12-17T06:20:44.9771609Z All CI dependencies succeeded.
+2026-12-17T06:20:44.9913671Z CI gate rejected: CI dependencies did not succeed: heavy: skipped
+2026-12-17T06:20:45.0030944Z Post job cleanup.
+2026-12-17T06:20:45.0587890Z [command]/usr/bin/git version
+2026-12-17T06:20:45.0613389Z git version 2.56.1
+2026-12-17T06:20:45.0634120Z Temporarily overriding HOME='/home/runner/work/_temp/b1e304dd-a962-442e-ac1d-1bf7534f37ca' before making global git config changes
+2026-12-17T06:20:45.0634865Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-17T06:20:45.0637322Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-17T06:20:45.0661515Z Removing SSH command configuration
+2026-12-17T06:20:45.0665066Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-17T06:20:45.0688957Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-17T06:20:45.0855764Z Removing HTTP extra header
+2026-12-17T06:20:45.0859494Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-17T06:20:45.0883183Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-17T06:20:45.1050818Z Removing includeIf entries pointing to credentials config files
+2026-12-17T06:20:45.1065871Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-17T06:20:45.1085318Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-17T06:20:45.1369353Z Evaluate and set job outputs
+2026-12-17T06:20:45.1376487Z Set output 'inference'
+2026-12-17T06:20:45.1377821Z Set output 'effects'
+2026-12-17T06:20:45.1378340Z Set output 'lifecycle'
+2026-12-17T06:20:45.1378618Z Set output 'learning'
+2026-12-17T06:20:45.1378928Z Set output 'objective'
+2026-12-17T06:20:45.1379234Z Set output 'native'
+2026-12-17T06:20:45.1379518Z Set output 'derived'
+2026-12-17T06:20:45.1379831Z Set output 'full_repo'
+2026-12-17T06:20:45.1380108Z Set output 'windows_wal'
+2026-12-17T06:20:45.1380620Z Cleaning up orphan processes
