@@ -86,7 +86,16 @@ pub(super) async fn exercise(
     let current = fixture::current_retrieval(host, &memory).await?;
     let directory = tempfile::tempdir()?;
     let writer = fixture::ledger_writer(directory.path())?;
+    let selector_client = AgentdClient::new(
+        host.control_socket().to_path_buf(), host.agent_id().clone(), 1,
+    )?;
+    assert!(!selector_client.capabilities().await?.capabilities.iter().any(|capability| {
+        capability.id == COGNITIVE_RETRIEVAL_OWNER_SELECTOR_CAPABILITY && capability.major == 1
+    }));
     host.attach_retrieval_learning(current, Arc::new(CognitiveRetrievalLearningSink::new(writer)))?;
+    assert!(selector_client.capabilities().await?.capabilities.iter().any(|capability| {
+        capability.id == COGNITIVE_RETRIEVAL_OWNER_SELECTOR_CAPABILITY && capability.major == 1
+    }));
     let initial_ledger = std::fs::read(directory.path().join("ledger"))?;
     let initial_witness = std::fs::read(directory.path().join("witness"))?;
 
@@ -149,6 +158,11 @@ pub(super) async fn exercise(
         .and_then(|dispatch| dispatch.owner_context_digest.as_deref())
         .ok_or("cancelled consumer omitted its received context digest")?.parse()?;
     assert!(capture.get(CANCELLED)?.is_none());
+    let cancelled_binding = durable.native_retrieval_selector_binding_digest(CANCELLED)?;
+    let cancelled_physical = codex_hepta_infer_core::durable_control::capture::native_capture_record_digest_v1(&stopped)?;
+    assert!(durable.current_native_retrieval_assignment_terminal(
+        CANCELLED, cancelled_physical, cancelled_binding,
+    ).is_err(), "an ACK and a pre-effect stop must not manufacture Started");
     assert_eq!(server.received_requests().await.unwrap_or_default().iter()
         .filter(|request| request.url.path().ends_with("/responses")).count(), before_count);
     assert!(std::fs::metadata(directory.path().join("ledger"))?.len() > initial_ledger.len() as u64);
@@ -201,12 +215,49 @@ pub(super) async fn exercise(
     assert_eq!(replay, accepted);
     assert_eq!(response_mock.requests().len(), 1);
     assert_eq!(std::fs::read(directory.path().join("ledger"))?, ledger_before_replay);
+    // The serving lease expires, while its historical selector remains usable
+    // only through a fresh read of the original configured Ledger owner.
+    tokio::time::sleep(Duration::from_millis(1100)).await;
+    assert!(selector_client.revalidate_cognitive_context(&context).await.is_err());
+    let binding_digest = durable.native_retrieval_selector_binding_digest(ACCEPTED)?;
+    let physical_digest = codex_hepta_infer_core::durable_control::capture::native_capture_record_digest_v1(&accepted_record)?;
+    let ledger_before_relation = std::fs::read(directory.path().join("ledger"))?;
+    let witness_before_relation = std::fs::read(directory.path().join("witness"))?;
+    let journal_before_relation = std::fs::read(&journal)?;
+    let relation = driver.current_retrieval_relation_v1(
+        &durable, ACCEPTED, physical_digest, binding_digest,
+    ).await?;
+    assert_eq!(relation.native().terminal().record(), &accepted_record);
+    assert_eq!(relation.native().terminal().owner_context_digest(), accepted_context);
+    assert_eq!(relation.ledger_observation().selector.ledger_binding_digest, fixture::binding().to_string());
+    assert_eq!(relation.ledger_observation().selector.sequence, 2);
+    assert_eq!(relation.ledger_observation().witness_sequence, 2);
+    assert_eq!(relation.ledger_observation().selector.published_context_digest, Some(accepted_context.to_string()));
+    let original_selector = relation.ledger_observation().selector.clone();
+    drop(relation);
+    let mut foreign_ledger = original_selector.clone();
+    foreign_ledger.ledger_binding_digest = Digest32::of_bytes(b"different-owner-ledger").to_string();
+    assert!(selector_client.current_retrieval_assignment_v1(foreign_ledger).await.is_err());
+    let mut wrong_event = original_selector;
+    wrong_event.event_digest = Digest32::of_bytes(b"wrong-original-event").to_string();
+    assert!(selector_client.current_retrieval_assignment_v1(wrong_event).await.is_err());
+    assert_eq!(std::fs::read(directory.path().join("ledger"))?, ledger_before_relation);
+    assert_eq!(std::fs::read(directory.path().join("witness"))?, witness_before_relation);
+    assert_eq!(std::fs::read(&journal)?, journal_before_relation);
+    assert_eq!(response_mock.requests().len(), 1);
     issuer.await??;
     drop(durable);
     let reopened = DurableInferenceControl::open(&journal, 4)
         .map_err(|error| format!("reopen retrieval product inference journal: {error}"))?;
     assert_eq!(reopened.native_record(CANCELLED), Some(&stopped));
     assert_eq!(reopened.native_record(ACCEPTED), Some(&accepted_record));
+    let recovered_relation = driver.current_retrieval_relation_v1(
+        &reopened, ACCEPTED, physical_digest, binding_digest,
+    ).await?;
+    assert_eq!(recovered_relation.native().selector().sequence, 2);
+    assert_eq!(recovered_relation.ledger_observation().witness_sequence, 2);
+    drop(recovered_relation);
+    assert_eq!(std::fs::read(&journal)?, journal_before_relation);
     drop(reopened);
     Ok(ClosedRetrievalEvidence { directory, expected_contexts: [cancelled_context, accepted_context] })
 }

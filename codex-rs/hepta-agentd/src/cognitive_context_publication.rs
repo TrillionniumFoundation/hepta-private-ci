@@ -19,6 +19,9 @@ use codex_hepta_learning_ledger::RetrievalAssignmentFact;
 use codex_hepta_types::Digest32;
 
 use crate::CognitiveContextItem;
+use crate::CognitiveContextAcknowledgmentV1;
+use crate::COGNITIVE_RETRIEVAL_OWNER_SELECTOR_SCHEMA_V1;
+use crate::cognitive_retrieval_learning::RetainedRetrievalAssignmentReceiptV1;
 use crate::CognitiveContextPlan;
 use crate::CognitiveContextRevalidation;
 use crate::CognitiveContextSnapshot;
@@ -47,10 +50,10 @@ pub(super) struct ContextPlanLeaseV1 {
     pub(super) expires_at: Instant,
 }
 
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Debug)]
 pub(super) enum LearningAcknowledgmentState {
     Pending,
-    Committed,
+    Committed(Arc<RetainedRetrievalAssignmentReceiptV1>),
     Rejected,
 }
 
@@ -61,25 +64,30 @@ pub(super) struct ContextLearningPublication {
 }
 
 impl ContextLearningPublication {
-    fn acknowledge(&self, expires_at: Instant) -> Result<(), ()> {
+    fn acknowledge(
+        &self,
+        expires_at: Instant,
+    ) -> Result<Arc<RetainedRetrievalAssignmentReceiptV1>, ()> {
         let mut state = self.acknowledgment.lock().map_err(|_| ())?;
-        match *state {
-            LearningAcknowledgmentState::Committed => return Ok(()),
+        match &*state {
+            LearningAcknowledgmentState::Committed(receipt) => return Ok(Arc::clone(receipt)),
             LearningAcknowledgmentState::Rejected => return Err(()),
             LearningAcknowledgmentState::Pending => {}
         }
         if Instant::now() >= expires_at {
             return Err(());
         }
-        let result = self
-            .sink
-            .append_prepared_assignment(self.assignment.clone());
-        *state = if result.is_ok() {
-            LearningAcknowledgmentState::Committed
-        } else {
-            LearningAcknowledgmentState::Rejected
-        };
-        result.map(|_| ()).map_err(|_| ())
+        match self.sink.append_prepared_assignment(self.assignment.clone()) {
+            Ok(receipt) => {
+                let receipt = Arc::new(receipt);
+                *state = LearningAcknowledgmentState::Committed(Arc::clone(&receipt));
+                Ok(receipt)
+            }
+            Err(_) => {
+                *state = LearningAcknowledgmentState::Rejected;
+                Err(())
+            }
+        }
     }
 }
 
@@ -166,6 +174,14 @@ impl PreparedCognitiveContextAcknowledgment<'_> {
     pub(crate) async fn acknowledge(
         self,
     ) -> Result<CognitiveContextRevalidation, CognitiveContextError> {
+        self.acknowledge_with_selector()
+            .await
+            .map(|acknowledgment| acknowledgment.revalidation)
+    }
+
+    pub(crate) async fn acknowledge_with_selector(
+        self,
+    ) -> Result<CognitiveContextAcknowledgmentV1, CognitiveContextError> {
         require_current_registration(self.context_plans, &self.registration)?;
         if self.registration.publication.learning.is_some() {
             let publication = Arc::clone(&self.registration.publication);
@@ -184,14 +200,17 @@ impl PreparedCognitiveContextAcknowledgment<'_> {
                     .acknowledge(expires_at)
             })
             .await;
-            if !matches!(result, Ok(Ok(()))) {
-                remove_own_lease(
-                    self.context_plans,
-                    &self.registration.key,
-                    &self.registration.publication,
-                );
-                return Err(CognitiveContextError::RetrievalLearningUnavailable);
-            }
+            let retained = match result {
+                Ok(Ok(retained)) => retained,
+                _ => {
+                    remove_own_lease(
+                        self.context_plans,
+                        &self.registration.key,
+                        &self.registration.publication,
+                    );
+                    return Err(CognitiveContextError::RetrievalLearningUnavailable);
+                }
+            };
             // The consumer already possessed and echoed the original response.
             // Once the owner append begins, cancelling this ACK future does
             // not undo that exposure or launch another writer. The blocking
@@ -215,9 +234,20 @@ impl PreparedCognitiveContextAcknowledgment<'_> {
             )
             .await?;
             require_current_registration(self.context_plans, &self.registration)?;
-            return Ok(current.response);
+            let selector = retained
+                .selector(&self.owner, self.body_generation)
+                .map_err(|_| CognitiveContextError::RetrievalLearningUnavailable)?;
+            return Ok(CognitiveContextAcknowledgmentV1 {
+                schema_version: COGNITIVE_RETRIEVAL_OWNER_SELECTOR_SCHEMA_V1,
+                revalidation: current.response,
+                retrieval_assignment: Some(selector),
+            });
         }
-        Ok(self.response)
+        Ok(CognitiveContextAcknowledgmentV1 {
+            schema_version: COGNITIVE_RETRIEVAL_OWNER_SELECTOR_SCHEMA_V1,
+            revalidation: self.response,
+            retrieval_assignment: None,
+        })
     }
 }
 
@@ -488,3 +518,7 @@ pub(super) fn validate_plan_lease(
         expires_at: lease.expires_at,
     })
 }
+
+#[cfg(test)]
+#[path = "cognitive_context_selector_tests.rs"]
+mod selector_tests;

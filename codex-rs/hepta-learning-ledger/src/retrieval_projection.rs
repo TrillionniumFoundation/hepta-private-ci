@@ -12,6 +12,7 @@ use super::LedgerWriter;
 use super::ProductionLedgerError;
 use super::validate_witness_state;
 use crate::LedgerEvent;
+use crate::AppendReceipt;
 use crate::LedgerRecord;
 use crate::LedgerWitnessFrontier;
 use crate::RetrievalAssignmentFact;
@@ -51,6 +52,30 @@ impl VerifiedRetrievalAssignmentV1<'_> {
 }
 
 impl LedgerWriter {
+    /// Select the row named by an append result through this configured owner.
+    /// The original sequence and chain digest must still name that exact row;
+    /// its current active/witness checks are the same as every other projection.
+    /// This performs no append and does not promote the receipt to a grant.
+    pub fn current_retrieval_assignment_from_receipt(
+        &self,
+        record_id: &StableId,
+        receipt: &AppendReceipt,
+    ) -> Result<VerifiedRetrievalAssignmentV1<'_>, ProductionLedgerError> {
+        let view = self.current_retrieval_assignment(
+            self.backend.binding(),
+            record_id,
+            receipt.event_digest,
+        )?;
+        if view.record().sequence != receipt.sequence
+            || view.record().chain_digest != receipt.chain_digest
+        {
+            return Err(ProductionLedgerError::Binding(
+                "retrieval projection original append receipt",
+            ));
+        }
+        Ok(view)
+    }
+
     /// Read the exact active assignment from this already-open writer.
     ///
     /// The expected binding and event digest must come from the original owner

@@ -169,8 +169,9 @@ pub struct NativeDispatch {
 /// The token is deliberately non-cloneable and non-serializable. Recovery can
 /// never recreate it, so a recovered Dispatching record remains reconcile-only.
 pub struct NativePreEffectAbortToken {
-    request_id: String,
-    dispatch_revision: u64,
+    pub(super) request_id: String,
+    pub(super) dispatch_revision: u64,
+    pub(super) owner: std::sync::Arc<()>,
 }
 
 impl std::fmt::Debug for NativePreEffectAbortToken {
@@ -335,6 +336,7 @@ impl DurableInferenceControl {
             NativePreEffectAbortToken {
                 request_id: request_id.to_string(),
                 dispatch_revision: record.revision,
+                owner: std::sync::Arc::clone(&self.native_pre_effect_owner),
             },
         ))
     }
@@ -347,6 +349,9 @@ impl DurableInferenceControl {
         token: NativePreEffectAbortToken,
         reason: String,
     ) -> Result<NativeRunRecord, Error> {
+        if !std::sync::Arc::ptr_eq(&self.native_pre_effect_owner, &token.owner) {
+            return Err(Error::InvalidTransition);
+        }
         let record = self
             .native
             .records

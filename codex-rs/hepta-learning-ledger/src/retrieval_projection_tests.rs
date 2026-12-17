@@ -394,6 +394,7 @@ fn revocation_and_unlearning_refuse_fresh_views_but_keep_historical_bytes() {
         // Here its real durable/core state transition precedes the read boundary.
         must(writer.commit(append.chain_digest, event));
         let before = fixture.bytes();
+        assert!(writer.current_retrieval_assignment_from_receipt(&assignment.record_id, &append).is_err());
         assert!(
             writer
                 .current_retrieval_assignment(
@@ -431,6 +432,7 @@ fn real_witness_failure_is_never_repaired_by_projection_or_recovery_read() {
         other => panic!("expected real read-only witness failure: {other:?}"),
     };
     let before = fixture.bytes();
+    assert!(writer.current_retrieval_assignment_from_receipt(&assignment.record_id, &append).is_err());
     assert!(
         writer
             .current_retrieval_assignment(
@@ -444,6 +446,7 @@ fn real_witness_failure_is_never_repaired_by_projection_or_recovery_read() {
     drop(writer);
     let writer = fixture.reopen(must(File::open(fixture.root.join("witness"))));
     assert_eq!(must(writer.witness_frontier()).anchor.sequence, 0);
+    assert!(matches!(writer.current_retrieval_assignment_from_receipt(&assignment.record_id, &append), Err(ProductionLedgerError::WitnessLag)));
     assert!(matches!(
         writer.current_retrieval_assignment(
             fixture.binding,
@@ -477,5 +480,29 @@ fn empty_ack_remains_an_unexposed_assignment_without_decision_or_reward() {
             .is_err()
     );
     assert_eq!(must(writer.records()).len(), 1);
+    assert_eq!(fixture.bytes(), before);
+}
+
+#[test]
+fn original_append_receipt_selects_its_row_and_never_substitutes_the_current_tail() {
+    let fixture = Fixture::new("original-append-selector");
+    let mut writer = fixture.writer();
+    let first = assignment();
+    let receipt = must(writer.append_retrieval_assignment_current(first.clone()));
+    let mut second = assignment();
+    second.record_id = id("another-assignment");
+    second.episode_id = id("another-episode");
+    let later = must(writer.append_retrieval_assignment_current(second));
+    let before = fixture.bytes();
+    let view = must(writer.current_retrieval_assignment_from_receipt(&first.record_id, &receipt));
+    assert_eq!(view.record().sequence, receipt.sequence);
+    assert_eq!(view.record().chain_digest, receipt.chain_digest);
+    assert_eq!(view.witness().anchor.sequence, later.sequence.get());
+    let mut wrong_sequence = receipt.clone();
+    wrong_sequence.sequence = later.sequence;
+    assert!(writer.current_retrieval_assignment_from_receipt(&first.record_id, &wrong_sequence).is_err());
+    let mut wrong_chain = receipt.clone();
+    wrong_chain.chain_digest = later.chain_digest;
+    assert!(writer.current_retrieval_assignment_from_receipt(&first.record_id, &wrong_chain).is_err());
     assert_eq!(fixture.bytes(), before);
 }

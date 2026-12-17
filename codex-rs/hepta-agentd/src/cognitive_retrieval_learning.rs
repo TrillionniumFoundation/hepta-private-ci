@@ -16,6 +16,7 @@ use std::sync::atomic::AtomicUsize;
 use std::sync::atomic::Ordering;
 
 use codex_hepta_contracts::AgentId;
+#[cfg(test)]
 use codex_hepta_learning_ledger::AppendReceipt;
 use codex_hepta_learning_ledger::LedgerEvent;
 use codex_hepta_learning_ledger::LedgerWriter;
@@ -26,6 +27,10 @@ use codex_hepta_memory_retrieval::RetrievalCandidateIdentityV1;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::ProbabilityQ32;
 use codex_hepta_types::StableId;
+
+#[path = "cognitive_retrieval_selector.rs"]
+mod selector;
+pub(crate) use selector::RetainedRetrievalAssignmentReceiptV1;
 
 pub struct CognitiveRetrievalLearningSink {
     writer: Mutex<LedgerWriter>,
@@ -108,22 +113,12 @@ impl CognitiveRetrievalLearningSink {
         ))
         .map_err(|error| error.to_string())?;
 
-        let mut identity_bytes = b"hepta.agentd.retrieval-assignment.v2".to_vec();
-        let owner_bytes = owner.as_str().as_bytes();
-        identity_bytes.extend_from_slice(
-            &u64::try_from(owner_bytes.len())
-                .unwrap_or(u64::MAX)
-                .to_be_bytes(),
-        );
-        identity_bytes.extend_from_slice(owner_bytes);
-        identity_bytes.extend_from_slice(&body_generation.to_be_bytes());
-        identity_bytes.extend_from_slice(&request_id.to_be_bytes());
-        identity_bytes.extend_from_slice(publication_id.as_array());
-        let record_id = StableId::new(format!(
-            "retrieval-assignment-v2:{}",
-            Digest32::of_bytes(&identity_bytes)
-        ))
-        .map_err(|error| error.to_string())?;
+        let record_id = selector::record_id_for_publication(
+            owner,
+            body_generation,
+            request_id,
+            publication_id,
+        )?;
 
         let event = retrieval_assignment_event_with_delivery_policy(
             record_id,
@@ -145,7 +140,7 @@ impl CognitiveRetrievalLearningSink {
     pub(crate) fn append_prepared_assignment(
         &self,
         assignment: RetrievalAssignmentFact,
-    ) -> Result<AppendReceipt, String> {
+    ) -> Result<RetainedRetrievalAssignmentReceiptV1, String> {
         #[cfg(test)]
         self.append_attempts.fetch_add(1, Ordering::SeqCst);
         #[cfg(test)]
@@ -166,9 +161,10 @@ impl CognitiveRetrievalLearningSink {
             .lock()
             .map_err(|_| "retrieval learning ledger writer lock poisoned".to_string())
             .and_then(|mut writer| {
-                writer
-                    .append_retrieval_assignment_current(assignment)
-                    .map_err(|error| error.to_string())
+                let receipt = writer
+                    .append_retrieval_assignment_current(assignment.clone())
+                    .map_err(|error| error.to_string())?;
+                RetainedRetrievalAssignmentReceiptV1::from_owner(&writer, &assignment, receipt)
             });
         #[cfg(test)]
         if let Some(pause) = pause {
@@ -213,6 +209,7 @@ impl CognitiveRetrievalLearningSink {
             delivery_propensity,
         )?;
         self.append_prepared_assignment(assignment)
+            .map(|retained| retained.append_receipt().clone())
     }
 }
 
