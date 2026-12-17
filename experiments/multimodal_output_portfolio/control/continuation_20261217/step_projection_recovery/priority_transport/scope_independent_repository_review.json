@@ -1,0 +1,80 @@
+{
+  "schema": "hepta-priority-scoped-science-auditor-static-review-v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "reviewer": "repo_audit",
+  "reviewed_at_utc": "2026-12-17 18:38:52 UTC",
+  "disposition": "No remaining static blocker found in the reviewed evidence-binding and scope interfaces.",
+  "sources": {
+    "evidence_support": {
+      "path": "priority_science_evidence.py",
+      "git_blob": "09091b537cf3d7fedcfc9c52787d1404d86789f1",
+      "bytes": 16153,
+      "sha256": "f25e391d67efa627309bdac2535d6493c0eb7a7fc69b82cb6e1781349609c8ac",
+      "review": "full 296 source lines"
+    },
+    "main": {
+      "path": "audit_priority_step_projection.py",
+      "git_blob": "9dfee57483d4b97207d4634ebeb39d74004baf80",
+      "bytes": 39541,
+      "sha256": "c73df1c2adce01e8d894fe2417c1d1f3e6bd6b82c2aaf9ce88e2b4a5f9c6805d",
+      "review": "full 612 source lines"
+    },
+    "protocol": {
+      "git_blob": "dfef4e7328f037b5f32c33ef00fa54db03329373",
+      "bytes": 8328,
+      "sha256": "f58c7dfac522b3a3a5e529b255b4fdd2b5ece3cbc3a60d5e97ee1b69d82995b2",
+      "review": "full text"
+    },
+    "frozen_common": {
+      "git_blob": "231891c56ecda616bd7601baa145a8c5b1f9e869",
+      "review": "identity, budget, Science inventory/metadata interfaces cross-checked against retained exact source"
+    },
+    "frozen_reader": {
+      "git_blob": "bdaab2d8888011288b87493c77e3b08e1df95365",
+      "review": "actual direct_core, verified_files, tiers, transport_tiers, failure and original-manifest-bound field semantics cross-checked"
+    },
+    "original_numeric_auditor": {
+      "git_blob": "e54701149e3bde10253199f6684af4b220250022",
+      "review": "previously reviewed baseline; this review does not claim to repeat the full original mathematical validation"
+    },
+    "unchanged_metrics": {
+      "git_blob": "0f2b664d79a049f735883f9dcf130db9068b8dd4",
+      "review": "fixed runtime source hash required by the new entry; not re-executed"
+    },
+    "peer_ast_receipt": {
+      "git_blob": "e7a37b92cda81cb3b3a11c4f86e95446b529e499",
+      "scope": "Peer-reported static AST comparison, not rerun or independently executed by this reviewer."
+    }
+  },
+  "checks": [
+    "Three caller-authenticated raw execute/terminal/provider-manifest objects are read and hashed directly. Their byte identities must equal the pinned reader report anchors.",
+    "Actual execute ok/result envelope, new transport request/new wrapper SHA, T4/600, complete declared 30-export set, adapter UUID and five provider identity fields are cross-bound. Authoritative stopped process-group state is required.",
+    "Provider artifact paths, per-file caps, alias aggregate and total cap are checked; succeeded provider state cannot omit declared exports.",
+    "Caller-authenticated report SHA alone is explicitly insufficient to authenticate the producing reader. The protocol requires binding it to a real execution of the fixed bdaab reader; no fabricated receipt is accepted as scientific evidence.",
+    "Core requires four actual provider-bound non-placeholder JSON objects and rehashes them. It reports completion fields only; it does not set scientific-source, original-scientific-hash-link, independent-metric or full-evidence success flags.",
+    "Numeric scopes use original-inner-manifest-bound tiers, not transport_tiers. Complete original science and all 166 original manifest declarations remain mandatory.",
+    "Each recovered file identity is checked against the original inner manifest. Expected tier names and counts are recomputed from the frozen inventory, and report tier metadata must equal that recomputation.",
+    "Requested primary/finite/full must respectively rehash all 95/131/167 original scientific files. Missing a requested file is a failure; there is no automatic scope downgrade.",
+    "Unrequested finite and checkpoint/witness references remain exact same-cell basename/size/SHA metadata links. Their outputs explicitly deny independent rehash/deserialization; .pt files are only hashed in full scope.",
+    "The full source preserves the 18-cell cohort, seeds, validation-based selected epoch with earliest exact tie, whole-cohort freeze before heldouts, 320 updates, 640 shadow steps, original cost arithmetic and original numerical tolerance constants.",
+    "Primary checks independent selected-epoch metrics and scalar trace consistency; finite adds five-step diagnostics; full additionally hashes all .pt bytes without replaying parameter vectors or optimizer moments.",
+    "Array-read attempt is recorded before the first NPZ operation; successful array examination is recorded only after that load returns. Partial failures do not incorrectly report that no array access was attempted.",
+    "Completion rehashes actual used files, all external anchors, inventory/base/report, and audit source observations. The protocol expressly limits filesystem guarantees to stable exclusive parent directories.",
+    "No new provider, router collect/release, science-source execution, Torch pickle deserialization, or optimizer replay is performed by the entry."
+  ],
+  "limitations": [
+    "This is a static source review. No candidate module was imported and no fixture, numeric gate, model, provider or H request was executed by this reviewer.",
+    "No real step-projection arrays are available to this review. Scope-specific numerical success and genuine source/runtime receipts remain pending.",
+    "The externally authenticated report must come from the actual fixed reader execution; a self-chosen matching SHA is not a cryptographic proof of execution.",
+    "Source and stored scalar/array consistency do not establish independent parameter-vector replay, quality improvement, full-modal capability or global control optimality.",
+    "The original full evidence requirement remains 167 files. Primary or finite recovery is useful partial evidence and does not close that full requirement."
+  ],
+  "execution": {
+    "candidate_imports": 0,
+    "tests_run": 0,
+    "science_runs": 0,
+    "provider_requests": 0,
+    "h_requests": 0,
+    "refs_updated": 0
+  }
+}
