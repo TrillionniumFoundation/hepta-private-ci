@@ -348,12 +348,14 @@
         "codex-rs/hepta-neuron"
       ],
       "sourceEvidenceRoots": [
-        "codex-rs/hepta-neuron"
+        "codex-rs/hepta-neuron",
+        "hia/neuron_sparse.hepta",
+        "codex-rs/utils/hia-native/src/neuron_sparse.rs"
       ],
       "missingDeclaredRoots": [],
       "bootstrapWorkPackage": "BIO-0-NEURON-INTUITION-CONTRACTS",
       "technicalDocument": "docs/modules/neuron.runtime/TECHNICAL.md",
-      "interpretation": "source_root_present_is_separate_from_production_implementation; activation_acceptance_promotion_and_release_remain_separate"
+      "interpretation": "declared_root_is_materialized_but_activation_acceptance_promotion_and_release_remain_separate;_partial_opt_in_HIA_sparse_successor_in_original_sparse_tick_and_Agentd_neural_signal_consumer;_checkpoint_digests_journal_witness_currentness_and_single_state_owner_retained"
     },
     {
       "module": "intuition.policy",
