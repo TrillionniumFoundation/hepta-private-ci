@@ -1,0 +1,113 @@
+{
+  "schema": "hepta.ttt-pair-tightening.stage-manifest.v1",
+  "task_root": "/Users/qianqi/HeptaRuntimeTasks/ndu-teacher-ttt-tightening-20261217-v1",
+  "source_files": {
+    "strict_intervals.py": {
+      "bytes": 12547,
+      "sha256": "c946e41089631e26c7ed7943d651fcfd336ac129ace8822ca930b4b6da709f0d",
+      "git_blob": "44ce191bc6aa9abd3ad7816218f32cae67a0b1bc"
+    },
+    "partition_rows.py": {
+      "bytes": 10980,
+      "sha256": "165c1509b25bb4fe740cb3920f6c5fa82e609f5e2f2cafe55cb6e28a32a67897",
+      "git_blob": "c3e5c74bf0b0dd675aad08f984d28cd745a5e6c8"
+    },
+    "bounded_policy_partition_plan.py": {
+      "bytes": 8661,
+      "sha256": "dad3f7f8e47b6fc068f70cf7c557aa8bc9177f02cfe4ee4c556c7b6b5adfacc1",
+      "git_blob": "97cc35cb31aebf7f5c068f4cbd712c2a7218cd9d"
+    },
+    "evaluate_bounded_partition.py": {
+      "bytes": 14172,
+      "sha256": "591b0fd0fe931ac3bbd424297ce1fee4dea8d814a8f67bf90f76a52ccc392e16",
+      "git_blob": "6d45baf28faa556c60bdc0cc00a6ddf8f29735ad"
+    },
+    "tighten_ttt_pairs.py": {
+      "bytes": 17912,
+      "sha256": "86840a5c253d7f4c633e4f86d8545e440cc503ef94e53a0e571c1e46de274e0b",
+      "git_blob": "778abd4867393c4bffbf3934952fd71d4acfe523"
+    },
+    "INPUTS_TTT_TIGHTENING.json": {
+      "bytes": 3605,
+      "sha256": "c83ca0674162f0ab7f046da79212e49cac67f05ba9e8530c2fe35a9b1aa49765",
+      "git_blob": "49bdfda2b473405651dd2951e33d160d803e8ae8"
+    },
+    "PROTOCOL_ZH.md": {
+      "bytes": 8337,
+      "sha256": "6e3d80530a096702b5b4d9690112e2f85a75bf7bd502fb66e39a49d4cb77e732",
+      "git_blob": "bb668c9357e4a3a0b9bea96874957f971c39ef15"
+    },
+    "bounded_runner.py": {
+      "bytes": 25525,
+      "sha256": "e9470649ef74ae5c1a14272202191b482713ec7a42d3e24880377003fdeb4553",
+      "git_blob": "6bd3e693413a61957c0cc7bff54def3a88d7dfb5"
+    }
+  },
+  "stager": {
+    "bytes": 7530,
+    "sha256": "aa2d9762c70bd5c9e52e8497affbe13ffad908f492789ce82c181987a85c98ed",
+    "git_blob": "2d7c7ab7e25be3b6757ec43637a31b29754b143f"
+  },
+  "bundle_files": {
+    "bundle_01.json": {
+      "bytes": 62145,
+      "sha256": "c5580cd56b3f57e47ed2b6392d53ebb0f663d17e27a2c4703ea0097ac2563370",
+      "git_blob": "d1d030b851f8d903e91b339bc55e567b5a4a2cee"
+    },
+    "bundle_02.json": {
+      "bytes": 40169,
+      "sha256": "1c369901b892178a43fb5e0960720163bfc1214d985eb2deceb54690608a830d",
+      "git_blob": "ce11dc2d0873a609855c1d089a2621f0a16b941a"
+    },
+    "bundle_03.json": {
+      "bytes": 34196,
+      "sha256": "278e034ef904d8767370a68ba520783e6d504cd82e3ef284b4defaf91a66ba9a",
+      "git_blob": "0fc9261baeeaaee1ab547d832bf08817288e4e33"
+    }
+  },
+  "original_input_directory": "/Users/qianqi/HeptaRuntimeTasks/ndu-teacher-coarse-partition-20261217-v2/run_01/calculation",
+  "input_index": {
+    "bytes": 3605,
+    "sha256": "c83ca0674162f0ab7f046da79212e49cac67f05ba9e8530c2fe35a9b1aa49765",
+    "git_blob": "49bdfda2b473405651dd2951e33d160d803e8ae8"
+  },
+  "original_input_files": 17,
+  "original_input_bytes": 5202602,
+  "original_inventory_git_blob": "80955dc549b63dbb2815e045ecf37361a82a7ee6",
+  "original_result_git_blob": "593ab9a193a92cf5ab392d3dba66e5f9f3592d18",
+  "original_math_sources_unchanged": true,
+  "compile_order": [
+    "strict_intervals",
+    "bounded_policy_partition_plan",
+    "partition_rows",
+    "tighten_ttt_pairs"
+  ],
+  "evaluator_not_imported": true,
+  "work": {
+    "prompts": 16,
+    "LP_calls": 464,
+    "new_CDF_calls": 0,
+    "actor_calls": 0,
+    "RNG_calls": 0,
+    "mesh_refinements": 0
+  },
+  "limits": {
+    "stage_wall_seconds": 10,
+    "whole_parent_wall_seconds": 60,
+    "child_cpu_soft_seconds": 30,
+    "child_cpu_hard_seconds": 31,
+    "cleanup_seconds": 2,
+    "observed_sum_of_parent_and_child_peak_RSS_bytes": 268435456,
+    "AS_limit_claimed": false,
+    "cgroup_or_affinity_claimed": false,
+    "new_output_bytes_including_staging": 2097152,
+    "original_input_snapshot_bytes_separate": 5202602,
+    "per_output_JSON_bytes": 65536,
+    "each_child_log_bytes": 65536
+  },
+  "independent_mathematical_review": "e7d806e888807564c1a9f30dbd641167532872dc",
+  "resource_review_pending": true,
+  "execution_status": "candidate_not_AST_imported_or_executed",
+  "numerical_scope": "original16 prompts; only shared last-count TTT composition, original0D/1D unchanged, original tail once, same finite-lambda transfer",
+  "accepted": false
+}

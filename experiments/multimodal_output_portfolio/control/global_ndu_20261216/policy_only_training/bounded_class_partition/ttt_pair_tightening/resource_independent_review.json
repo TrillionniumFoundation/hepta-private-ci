@@ -1,0 +1,120 @@
+{
+  "schema": "hepta.ttt-tightening-independent-resource-review.v1",
+  "reviewer": "runtime_compute",
+  "status": "no_static_blocker_in_reviewed_resource_and_execution_closure",
+  "reviewed": {
+    "bounded_runner": {
+      "bytes": 25525,
+      "sha256": "e9470649ef74ae5c1a14272202191b482713ec7a42d3e24880377003fdeb4553",
+      "git_blob": "6bd3e693413a61957c0cc7bff54def3a88d7dfb5"
+    },
+    "stager": {
+      "bytes": 7530,
+      "sha256": "aa2d9762c70bd5c9e52e8497affbe13ffad908f492789ce82c181987a85c98ed",
+      "git_blob": "2d7c7ab7e25be3b6757ec43637a31b29754b143f"
+    },
+    "stage_manifest": {
+      "bytes": 4351,
+      "sha256": "ab004f639b0d642fecd3bd62fc70afb5e64e69906b72670cee8f0e9053cf400e",
+      "git_blob": "b2f801d6d882fcb38258baf4df8cde6a658634e2"
+    },
+    "protocol": {
+      "bytes": 8337,
+      "sha256": "6e3d80530a096702b5b4d9690112e2f85a75bf7bd502fb66e39a49d4cb77e732",
+      "git_blob": "bb668c9357e4a3a0b9bea96874957f971c39ef15"
+    },
+    "input_index": {
+      "bytes": 3605,
+      "sha256": "c83ca0674162f0ab7f046da79212e49cac67f05ba9e8530c2fe35a9b1aa49765",
+      "git_blob": "49bdfda2b473405651dd2951e33d160d803e8ae8"
+    },
+    "mathematical_module": {
+      "bytes": 17912,
+      "sha256": "86840a5c253d7f4c633e4f86d8545e440cc503ef94e53a0e571c1e46de274e0b",
+      "git_blob": "778abd4867393c4bffbf3934952fd71d4acfe523"
+    }
+  },
+  "scope": {
+    "runner_full_text_read": true,
+    "stager_full_text_read": true,
+    "protocol_full_text_read": true,
+    "core_scope_and_output_tail_read": true,
+    "core_full_math_reproved": false,
+    "actual_original_input_payloads_read": false,
+    "original_input_index_17_entries_read": true,
+    "numerical_validation_executed": false,
+    "python_AST_or_import": false,
+    "child_launched": false,
+    "H_or_host_request": false,
+    "ref_or_workflow_change": false
+  },
+  "source_closure": {
+    "source_count": 8,
+    "source_bytes": 101739,
+    "all_eight_actual_blob_text_bytes_sha_and_git_verified_in_JavaScript": true,
+    "stager_manifest_identity_verified": true,
+    "original_input_count": 17,
+    "original_input_bytes": 5202602,
+    "original_inventory_blob": "80955dc549b63dbb2815e045ecf37361a82a7ee6",
+    "original_result_blob": "593ab9a193a92cf5ab392d3dba66e5f9f3592d18",
+    "bundle_payloads_redecoded_by_this_review": false,
+    "stager_checks_all_three_bundle_bytes_and_all_eight_members_before_mkdir": true
+  },
+  "findings": [
+    {
+      "area": "Process-local clocks",
+      "conclusion": "Parent START+60 covers source/input reads, snapshots, child execution, final hashes, receipt and stdout. The child receives only a finite remaining duration and adds it to its own monotonic START; parent final checks retain authority."
+    },
+    {
+      "area": "CPU and memory",
+      "conclusion": "Only the child gets RLIMIT_CPU 30/31 and RLIMIT_CORE 0 plus actual nice15. Parent records own CPU and Darwin ru_maxrss; success checks the sum of observed parent and child peak RSS against 256MiB before receipt and again after publication/stdout. This is an observed acceptance threshold, not a hard RSS/AS/cgroup/affinity guarantee or an aggregate 30-second CPU claim."
+    },
+    {
+      "area": "Owned process group",
+      "conclusion": "A new child session is used. The parent checks group absence after leader exit; any remaining group marks failure before SIGKILL. All reap/absence polling shares one two-second cleanup deadline with clamped sleeps, and no inventory of an unquiet owned group is allowed."
+    },
+    {
+      "area": "Source and input binding",
+      "conclusion": "Eight fixed source files and external manifest/runner SHA are checked before and after. The child compiles exactly the same admitted bytes in the declared four-module order. Original 17 payload bytes are independently copied into a create-only snapshot, both original and snapshot are rehashed, and evaluate_bounded_partition.py is identity-only and never compiled."
+    },
+    {
+      "area": "No new CDF or scientific trial",
+      "conclusion": "Both public CDF entry points are replaced with a counted rejecting function before rows/new code compilation; final child/parent require zero attempts. Actual result must retain original16 grid, 464 LP, zero mesh/actor/RNG and accepted=false, alongside unchanged tail/lambda fields. This is one deterministic tightening calculation, not repeated training or a new world cohort."
+    },
+    {
+      "area": "Result predicates",
+      "conclusion": "Parent reads original child JSON and requires child exit0, source/input agreement, exact observed limits and local-clock scope, all16 per-prompt identity records, the expected 9/16/4 row shapes, original prompt/target links and interval nesting. It preserves all three allowed numerical verdicts; inconclusive is not a failure."
+    },
+    {
+      "area": "Output accounting",
+      "conclusion": "Original input snapshots total5,202,602B and are explicitly excluded from the separate2MiB new-task envelope. Incoming/staged source bytes, source snapshot, logs and all new results remain included. Per-JSON/log writes are64KiB bounded and child prompt payload reserves final JSON space. The pre-child one-MiB-plus-seven-JSON reservation leaves capacity for started/log/receipt/failure publication paths; actual final whole-task size is observed. This is a success-envelope check, not an OS storage quota."
+    },
+    {
+      "area": "Create-only state and publication",
+      "conclusion": "Stage validates all declared bundle/member bytes before creating the destination. The task/run directories and ordinary output files are create-only, with only failure-only receipt replacement permitted. Source/input/hash/cleanup/output/late-publication errors force passed=false, including post-stdout overruns; any unknown original host execution still requires normal reconciliation."
+    }
+  ],
+  "limits": {
+    "stage_wall_seconds": 10,
+    "whole_parent_wall_seconds": 60,
+    "child_cpu_soft_seconds": 30,
+    "child_cpu_hard_seconds": 31,
+    "cleanup_seconds": 2,
+    "observed_sum_of_parent_and_child_peak_RSS_bytes": 268435456,
+    "AS_limit_claimed": false,
+    "cgroup_or_affinity_claimed": false,
+    "new_output_bytes_including_staging": 2097152,
+    "original_input_snapshot_bytes_separate": 5202602,
+    "per_output_JSON_bytes": 65536,
+    "each_child_log_bytes": 65536
+  },
+  "unchanged_scientific_scope": {
+    "original_math_source_pins": true,
+    "original_16_prompts": true,
+    "original_coarse_results_preserved": true,
+    "no_new_CDF": true,
+    "no_training": true,
+    "no_natural_quality": true
+  },
+  "remaining_runtime_evidence": "Only the root-owned first actual execution can establish import/compute/resource success; this static review does not provide such an outcome."
+}
