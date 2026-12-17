@@ -78,14 +78,17 @@ pub(super) fn recover_checkpoint_chain(
     let mut invariant: Option<(Digest32, Digest32, Digest32, Digest32)> = None;
     for phase in ordered_phases() {
         let path = owner.checkpoint_path(operation_id, phase);
-        if !path.exists() {
-            missing_seen = true;
-            continue;
-        }
+        let bytes = match read_small_record(&path, MAX_SMALL_RECORD_BYTES) {
+            Ok(bytes) => bytes,
+            Err(ArtifactOwnerHostError::Io(std::io::ErrorKind::NotFound)) => {
+                missing_seen = true;
+                continue;
+            }
+            Err(error) => return Err(error),
+        };
         if missing_seen {
             return Err(ArtifactOwnerHostError::CheckpointGap);
         }
-        let bytes = read_small_record(&path, MAX_SMALL_RECORD_BYTES)?;
         let checkpoint = decode_checkpoint(&bytes)?;
         if checkpoint.operation_id != *operation_id
             || checkpoint.phase != phase

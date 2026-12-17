@@ -4,6 +4,7 @@
 //! The complete admission is retained so cold reconciliation can validate the
 //! original and closing withdrawal cuts without rolling back the live frontier.
 
+use super::file_boundary::read_terminal_record;
 use super::*;
 
 #[path = "owner_current_closure_codec.rs"]
@@ -179,8 +180,10 @@ impl LearningArtifactOwnerHost {
             if closed.len() >= MAX_HEAD_RECORDS {
                 return Err(ArtifactOwnerHostError::Capacity);
             }
-            let record =
-                decode_current_closure(&read_small_record(&entry.path(), MAX_SMALL_RECORD_BYTES)?)?;
+            let record = decode_current_closure(&read_terminal_record(
+                &entry.path(),
+                MAX_SMALL_RECORD_BYTES,
+            )?)?;
             let operation = &record.checkpoint.operation_id;
             if entry.path() != self.current_closure_path(operation)
                 || !closed.insert(operation.clone())
@@ -205,7 +208,7 @@ impl LearningArtifactOwnerHost {
         &self,
         operation: &StableId,
     ) -> Result<Option<ArtifactCurrentClosureV1>, ArtifactOwnerHostError> {
-        let bytes = match read_small_record(
+        let bytes = match read_terminal_record(
             &self.current_closure_path(operation),
             MAX_SMALL_RECORD_BYTES,
         ) {
