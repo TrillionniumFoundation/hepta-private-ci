@@ -137,11 +137,7 @@ fn one_raw_unit_beyond_the_singular_boundary_is_rejected() {
 #[test]
 fn arithmetic_exhaustion_rejects_without_changing_the_input_profile() {
     let scale = 1_i64 << 60;
-    let request = profile(&[
-        &[scale, 1, 1],
-        &[1, scale + 1, 1],
-        &[1, 1, scale + 2],
-    ]);
+    let request = profile(&[&[scale, 1, 1], &[1, scale + 1, 1], &[1, 1, scale + 2]]);
     let unchanged = request.clone();
     assert_eq!(
         validate_action_risk_profile_v1(&request, /*now_unix_ms*/ 1),
@@ -163,8 +159,8 @@ fn all_small_symmetric_three_by_three_matrices_match_principal_minors() {
                             let expected = a * b >= d * d
                                 && a * c >= e * e
                                 && b * c >= f * f
-                                && a * b * c + 2 * d * e * f
-                                    - a * f * f - b * e * e - c * d * d >= 0;
+                                && a * b * c + 2 * d * e * f - a * f * f - b * e * e - c * d * d
+                                    >= 0;
                             let mut matrix = vec![vec![a, d, e], vec![d, b, f], vec![e, f, c]];
                             assert_eq!(admit_psd_raw(&mut matrix).is_ok(), expected);
                         }
