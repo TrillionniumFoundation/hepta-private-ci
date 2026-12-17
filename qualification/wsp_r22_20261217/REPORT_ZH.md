@@ -19,6 +19,10 @@
 | 实际 checkpoint 与服务绑定 | 源/父/m1 adapter 完整取回；原 2.78 MB 数值 profile 全量恢复；当前 trainer 调用链与七份 CI 主线源码绑定 | 避免把另一模型、旧配置或守护进程存在当作当前训练效果 |
 | Standard Library 官方模块复现 | 五个未改模块、六个线性边界情形和 32 个固定 SwiGLU seeds | 找出保护子空间、序列化与预算检查的具体接口问题 |
 | MSP 官方原语复现 | 原始 protected_ridge.py，六类八次调用、89 条条件通过 | 验证闭式编辑可用性，并量化数值秩与完整实数行空间的差别 |
+| MSP 原任务 B-W01 | 同一官方 checkpoint，原直接 patch 与原 LoRA1000；全部六臂先冻结后评分 | 闭合一个实际官方任务的直接编辑/训练对照 |
+| T6 单共同 bias | 354 个原F64字、177种完整策略，原开发门通过数0；闭式BCE与Adam得到同一动作族 | 定位两个根风险约束覆盖该有限族的全部失败 |
+| 实际 ACT 输入 | 原 configured-parent 全模型4次前向，原缓存各层逐字一致，补齐ACT输入及完整头权重 | 后续可分析真实PRICE→ACT耦合 |
+| P1运行时修复 | 三源码已推实施分支，实际23/23定向测试通过；原工具精确恢复 | 完整19门仍在推进，不把23项扩写为完整CI |
 | 实际四态可达性证明 | 精确有理数和向外界定的 GELU；扩大实数候选族后仍有 4/4 winner、84/84 pair-order 保持 | 证明一个明确局部搜索域无法改变该缓存头部排序，减少重复试训 |
 | Hepta 终端风险推导 | 重算 256 条旧记录，排除原失败投影的所有统一正采用率 | 将“表示不变性修复”提升到原 root 价值与风险约束 |
 | 原生 HIA 约束执行 | 590 个 guard 案例；285 个 synthesis 案例、6591 个候选 | 原生生成、校验并选择有限候选族的精确最优编辑 |
@@ -55,7 +59,7 @@
 
 保护矩阵 diag(1,2^-56) 在实数中满秩，数值 SVD 却保留 rank 1。原始保护点上的漂移仅约 1.37e-17，但被舍弃方向的单位向量漂移约 0.9901。重标度为同一完整行空间的 I2 后返回零编辑。这里揭示的是保护合同和尺度依赖；原始保护样本本身没有大的数值漂移。[完整复现](msp_protected_ridge/README.md)。
 
-原 MSP 数据集的 API/manifest 后续已成功取回并固定 revision 469f8c659c5e67ebb6b9e70118fbad80e5a056ea。B-W01 的原始小网络入口及官方 LoRA 基线正在按同 checkpoint、同 calibration、先冻结后评分的顺序复现。完整 23 任务与其 Agent 自主研究流程仍未独立重现；原语成功不替代这项验收。
+原 MSP 数据集固定 revision 469f8c659c5e67ebb6b9e70118fbad80e5a056ea，官方程序固定提交9ed2aebf8a03c66efb418c1c19b5c4c096947ce6。**B-W01实际对照现已完成**，不再停留在原语或方案层。原8→4→8线性网络、64个F32权重及官方校准/评分字节均固定；官方直接patch/nullspace_solver与官方fit_w01 LoRA原样执行。具体结果见第4.4节和[全部六臂原件](msp_bw01_source_reproduction/README_BW01_ZH.md)。完整23任务及原Agent自主研究流程仍是更宽范围，未被这一个任务替代。
 
 ### 2.3 初始化与行为反馈的适用范围
 
@@ -126,6 +130,25 @@ CI main 的观察身份为 215ae819345d0211b512edcbfbe59a03176ee4b8；七份文�
 
 该结果支持原 SCAN 结构化编辑的有效性，但作者程序、未标注 grammar forwards、公开测试暴露和不同信息预算限制了更广泛推断。此前的程序重放耗时与这次八模型 F reader 的耗时不处于同一执行口径，不能据此计算速度倍数。[全部原始比较](scan_final_recovery/README.md)。
 
+### 4.4 MSP B-W01：闭式编辑与原 LoRA 的同任务结果
+
+所有方法使用同一原模型与16个校准输入；六个候选全部封存后才下载并读取8个评分输入。以下为64个输出残差的SSE，不能写成MSE。
+
+| 方法 | 校准SSE | 评分SSE | 原编码器保留 |
+|---|---:|---:|---|
+| 原模型 | 22.708399170912422 | 36.333438673459874 | 基线 |
+| 官方直接patch | 2.5 | 4.0（F64显示） | 32个编码器参数与128个已测输出word相同 |
+| 官方LoRA，rank8/alpha16，AdamW1000步 | 2.5065801066573967 | 4.010528170651836 | 同上 |
+| Identity架构控制 | 与原模型相同 | 与原模型相同 | 同上 |
+| 直接patch的F32增量转回F64 | 已保留 | 4.0000000000000115 | 同上 |
+| LoRA的F32增量转回F64 | 已保留 | 4.01052817299635 | 同上 |
+
+最后两臂测试增量的存储舍入，执行仍为适配器F64，不能称整个模型的F32前向。LoRA的临时A/B有96参数，合并后改变同一32参数decoder；实际1000次反向步骤与非零梯度都有记录。直接臂不执行反向。原32个编码器权重不变支持这些固定端点的保留，不证明整个网络所有函数值都被某个非空保护子空间保护；官方本任务的normal_features为空。
+
+在理想实数rank≤4模型中，评分SSE下界为4。原F64直接候选的精确dyadic残差略低于4，差约6.779e−17；报告保留这种浮点区别，不把打印为4当作全部F64权重的全局最优证明。原基准归一化S+使用base36.3334、ceiling4，而实际tied healthy模型为27.5497；因此对应3.681的gap recovery不代表能力提升3.681倍。
+
+直接方法核心CPU约0.005583秒，LoRA核心约0.450007秒；成功generation整体CPU2.818439秒、wall5.870650秒，后续六臂评分CPU1.508638秒、wall3.155060秒。这个单一微型任务不能给出大型模型的80倍训练成本结论。初次任务因Torch惰性导入触发零梯度审计而在科学调用前失败；原错误保留，之后仅修正可信Torch预导入顺序，官方算法、数据及超参数未变。原LoRA质量和保留门通过；其zero-gradient eligibility失败符合它使用训练的事实，不能被记作模型质量失败。
+
 ## 5. 精确可达性：用证明排除无效的局部搜索
 
 我们恢复了四个已使用训练态中的实际 post-LN F32 输入、parent hidden、base 参数及父本合并矩阵前四行。证明使用这些既有字节，不重新调用 encoder，也不把四态称作独立泛化样本。
@@ -142,6 +165,14 @@ $$
 决定性计算全部使用 Fraction：平方根以整数 isqrt 向外包围，π 用 Machin 交错级数，GELU 用带交错余项界的级数，最后按 dyadic 网格向外舍入。两个预算方案下，全部 84 个 pair order 与四个 winner 的下界均严格为正，最小 winner 安全量约 0.0096775。另有 31 项算术检查；高精度库交叉核对仅作诊断，没有取代有理数证明。[公式与原结果](reachability_exact/README.md)。
 
 这个结论严格限定于实数合并缓存头。实际 RowLoRA 执行 base(x)+B(Ax)，预算却测合并矩阵。保留相同 BA 的 factor gauge 可改变中间 F32 舍入；本轮给出了合并距离为零、unmerged FP32 结果不同的明确构造。因此完整实际图的可达性需要额外的 factor 范围、浮点 reduction/GELU 误差或等价的执行合同。不能把合并实数证明推广为整个当前 GPU/ACT/NDU 网络不可能改善。
+
+### 5.1 已补齐真实 ACT 捕获，继续约束可达范围
+
+缺失的pooled/ACT输入现已通过一次原四态全模型事实捕获补齐。120个原Python源、原来源验证器、base/tokenizer及旧缓存先绑定；在CPU两线程、batch1、FP32/eval/no_grad条件下完成4次前向。全部原marker features、hidden、probabilities与post-LN snapshot逐字匹配后才接收新ACT数组。实际15.194862秒，peak RSS2,791,178,240B，无optimizer或新质量测量。
+
+捕获基准是configured-parent52adec，按原构造恢复完整六factor且ACT B=0；source94a在此次仅验证身份，不能称它已完成训练后ACT全图评价。新私有快照含4×772 ACT输入、4×256第一层前后激活、4×2 logits及完整256×772/2×256头权重，SHA为5e33dafd52c752865bfbee8c49cf90da2f6d3f9a9e907a959dfe8f1d03e53ce3。公开包只含代码、协议、原回执和数组身份。[实际捕获](act_capture/README.md)。
+
+下一步将PRICE概率扰动、top1/gap/entropy与ACT两通道联合界定。合并算子实数证明、缓存数值诊断、实际F32/factor-gauge论证仍分别保留；四个旧训练态不会因此成为新泛化样本。
 
 ## 6. Belief 正确为什么仍然没有全局收益
 
@@ -178,6 +209,24 @@ $$
 
 已有 c6 的 [antichain 全阈值 LPM 定理](https://github.com/TrillionniumFoundation/hepta-runtime/blob/c6e41dde28bf828823ee10dca7d09a13af836209/examples/wsp_observable_head_realization_v1/antichain_risk_contract_v1/THEOREM.zh-CN.md) 提供更强、也更保守的全状态保护。当前工作引用该既有结果，不把它重称为新定理。两项路线都需要区分 stored primary 和 posterior/charges 风险收益对象，以及固定终端占用与改变完整策略后的候选占用。
 
+### 6.1 实际共同 bias：完整零通过结果已定位
+
+在原独立85→48→4 F64 Belief分支中，仅编辑末尾b2[3]一个word，绝对精确半径4；原A前缀、Q、STOP与合法动作门保持。438份源/旧投影原件完整SHA通过，15066行原4×48末层重放与缓存一致，随后执行先冻结的354个偏置字。它们对应177个不同完整策略，**通过数为0**。
+
+全部354候选中，343同时失败四组主值、CVaR及负收益概率；4个仅通过CVaR；7个通过四组主值和全部CVaR但负收益概率失败。事后只读精确核对发现，ood_13/independent与ood_12/independent两项负收益概率约束合起来覆盖全部354个候选，任何单项都不够。这是这个有限候选池的最小失败覆盖，尚未穷尽整个F64区间。[科学原件](terminal_bias/README_ZH.md)；[完整371成员公开归档与诊断](terminal_bias/posthoc/README_ZH.md)。
+
+同一标量BCE目标、同一数据和区间下，闭式一维求解与Adam256的loss分别为0.6037360352802450和0.6037360352802451，两者改变相同185个原动作，整体mean ΔJ约0.005882568，四组主值及全部64根CVaR均通过；仅ood_13/independent的P(R<0)上升约0.00326394745，故两者均拒绝。完整模型末层、序列化、只变一word、shadow读回及逆向恢复均实际执行。有限NDU风险搜索与BCE拟合的优化目标不同，不能把它们混写成严格同目标比较。
+
+整个科学执行15.194592秒wall、12.454478秒CPU；有192次原全根terminal replay，没有新encoder、早期层、DP、occupancy、world或seed。原负结果从未被重复训练或更换阈值抹去。
+
+### 6.2 扩大到共同可观察策略族的精确模型
+
+[共同CB策略推导](terminal_cb_policy/TERMINAL_CB_POLICY_BOUNDS.md)将每个正占用信息类的终端动作定义为共享的STOP/PUT/CALL。每个根的原完整law分解为固定前缀测度加类级终端混合；stored-primary与posterior风险对象分开，原A在同类内可能有不同动作，不能假设它本身属于新公共策略族。
+
+有限收益原子集合允许把CVaR写为全部原子阈值上的线性形式最大值，因而得到精确有限析取/MILP。固定原VaR的anchor只是保守内约束，不是全共同策略空间的上界。按根—正占用类二部图分解后，只在分量内筛原根风险，四组主值必须全局合并，不能在每根或每分量擅加非降要求。局部分量最优值之和给出上界；若其某个组合同时通过四组门，即达到该有限公共策略族的最优值，仍须单独证明神经权重可表示性。
+
+此数学模型已独立审阅；有界IR/分量求解实现正按冻结上限推进。真实结果中已有597-bit、非dyadic分母的精确全局主值，当前小维i64 HIA guard不能直接承载这些数值；扩展必须包含大整数或等价的严格数值处理，不能在宿主算出最终结论后冠以原生NDU求解。
+
 ## 7. HeptaRuntime 中已实现的原生子系统
 
 [REA 原项目](https://github.com/morluto/rea) 的价值在于把反向分析、定位和可执行工具组织给 Agent。Hepta 的相应系统应以真实模型语义、声明目标和效果验证为核心，而非仅提供任意张量写权限。
@@ -197,16 +246,22 @@ HIA source 直接产生原生对象，外部 cc 用于链接；两次构建对�
 
 真实 m1 事务通过所有原预算后，因缺少可信的新质量输入而拒绝采用并恢复；quality stage 没有被伪造为成功。已保留一次带无害末尾换行差异的 R2 与恢复原 runner 字节后的 R3，各有独立身份，未将二者拼成一次运行。
 
+### 7.1 运行时产品修复的实际资格
+
+SSH初始终态处理的三份Rust源已推入实现提交[711deab7](https://github.com/TrillionniumFoundation/hepta-runtime/commit/711deab7dcbec77a1a750d7b28c5b074aad649e0)。只有同一原始Child/PID/pidfd、初次try_wait仍未退出且身份读失败确为ENOENT时才等待该Child终态；保留原deadline/cancel/stop与stdin，不更换PID或重新spawn。
+
+实际23/23定向测试通过，原父测试44情景包含其中，所有后代回收、零重试。cargo fmt、cargo check全targets/allfeatures及原profile新编译均通过；实际756文件Cargo源码域、6GiB内存合同与完整结果逐字记录。它不是完整711树的19门CI。原nextest/rg归档、binary与版本输出也已精确恢复，运输失败保留；完整711源码和原19门继续独立推进。[167文件完整资格与工具原件](https://github.com/TrillionniumFoundation/hepta-runtime/tree/379ebd89f5031e5f875e9690b9cedc4ce7174f3d/qualification)。
+
 ## 8. 严格实验设计与剩余验收
 
 继续推进的顺序由实际依赖决定：
 
-1. 恢复原 October 88 小时 source 数据并逐 SHA 核对；只读 source 阶段与后续 C/F 严格分开。网络 503、reset、read/TLS timeout 保留在原请求历史中。
-2. 完成 MSP B-W01 的原始模型、官方直接编辑与官方 LoRA 同校准对照；先固定方法、mask、步数和停止条件，再读取评分数据。原公开任务可重放，不能变回未暴露 holdout。
-3. 将两-law/root-only 风险接口接到完整 T6 原件，先验证完整收益分布和 primary 的精确重构，再求共享权重。若输入不足，明确哪个原件缺失，不从 summary 猜出分布。
-4. 对当前 RowLoRA 增加实际 factor 与数值执行条件，验证 ACT 依赖；只有 PRICE 排序的证明不覆盖全系统目标。
-5. 继续现有 P1 SSH initial-terminal 修复及其 23 项目标资格，再返回原完整 CI。恢复的 c6 原完整运行在 gate7 为 2880 pass、1 fail、46 skip，后续 8..19 没有执行，不能按先前文档的 pending 或部分 product tests 宣布全绿。
-6. 按原 fresh32 协议完成源、输入、数值 profile、计划绑定及实际独立评价。已发生的环境资格与 55 项大输出 fixture 检查不代表模型泛化实验完成。
+1. October原source仍为40/88小时。连接复用pilot仅执行一次，首缺小时503，2次GET/2次TLS/0次socket复用，无新增小时；已保存全部回执，不把运输mock资格当真实吞吐改善。[运输原件](october_transport_pool/README.md)。
+2. MSP B-W01的实际模型、官方直接编辑及LoRA对照已经完成；后续跨任务扩展必须独立冻结数据与信息预算，不能把现有评分数据变成新holdout。
+3. T6有限共同bias族已精确拒绝，继续更大公共类策略的精确界及权重可表示性。保持原全部root风险和四组门，不通过改门完成任务。
+4. 原四态ACT输入已捕获；继续实际factor范围、PRICE→ACT耦合及浮点执行条件。单独说明configured parent、source94a与候选的身份。
+5. P1三源码已发布并通过23目标资格；继续完整711源与原19门CI。原gate7的2880 pass/1 fail/46 skip和后续未运行历史保持，平台跳过仍为跳过。
+6. fresh32及October未来完整质量评价仍需原数据、supported cloud plan、数值profile及实际独立运行；环境资格、运输成功和编译测试都不计作模型泛化实验。
 
 对比直接编辑、梯度训练及混合方法时，统一父模型、允许信息、实际质量口径和保留规则；分别记录数据取得、模型 forward、solver、梯度步、候选数、Agent 和编译成本。全部失败候选计入成本。改变表示的 MSP 臂单列其架构变化，并与拥有同等表示的训练臂比较。
 
@@ -214,6 +269,6 @@ HIA source 直接产生原生对象，外部 cc 用于链接；两次构建对�
 
 优先检查 HeptaRuntime 的 Colab/Kaggle。ROG 正式 evaluate 的三个 Colab 账户返回 AUTH_KEYRING_LOCKED，三个 Kaggle 账户返回 HTTP_ERROR；本轮没有为这些错误启动云科学任务。随后通过原固定 bootstrap 检查 registered completed-target route，返回 ADOPTION_TARGET_ALREADY_CLAIMED、available_targets=0，未覆盖或重用已被占用目标。Mac/desktop 的所查标准 hepta-compute 路径不存在，不能据此断言整机没有其他安装。[既有正式 evaluate](cloud/README.md)。
 
-本地会话工作区曾离线，随后恢复。持久 workspace 保留，而 /tmp 与 /dev/shm 清空；临时原件只从已绑定的远端文件或原运输 chunks 恢复，已有模型运行不重做。离线期间已发布 Git 对象、远端任务身份和原结果继续通过连接器核对。环境离线、SSH 运输错误和 provider 认证错误均不计作科学失败或新的模型样本。
+本地会话工作区曾离线并发生任务目录消失，/tmp及/dev/shm亦非持久存储。源码与结果从已发布Git对象、原远端文件及保留运输chunks恢复，并逐SHA核对；没有为重建文件重复科学实验。后续新源码和原件同时保留于工具会话存储与Git。环境离线、SSH运输错误和provider认证错误均不计作科学失败或新的模型样本。
 
 原目标仍有真实未闭合项，见 BLOCKERS.json。这里不报告虚构的连续运行时长、总完成百分比、全局最优或实盘收益。已经完成的代码、推导和实验逐批自动推送；后续更新以新实际证据修订同一报告。
