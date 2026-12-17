@@ -6,6 +6,7 @@ use super::UnixManagedProcess;
 use super::UnixProcessHandle;
 use super::process_ref::ProcessRef;
 use super::query_agent_drain_once;
+#[cfg(any(not(target_os = "macos"), test))]
 use super::send_signal;
 use crate::ManagedProcess;
 use crate::ProcessDriverError;
@@ -38,10 +39,18 @@ impl ManagedProcess for UnixManagedProcess {
         }
         if self.reaped_exit.is_none() {
             let exit = match &mut self.handle {
+                #[cfg(any(not(target_os = "macos"), test))]
                 UnixProcessHandle::Child(child) => child.try_wait()?.map(|status| ProcessExit {
                     success: status.success(),
                     code: status.code(),
                 }),
+                #[cfg(target_os = "macos")]
+                UnixProcessHandle::OwnedChild(child) => {
+                    child.try_wait()?.map(|status| ProcessExit {
+                        success: status.success(),
+                        code: status.code(),
+                    })
+                }
                 #[cfg(target_os = "linux")]
                 UnixProcessHandle::Adopted(reference) => reference.poll_exit()?,
                 #[cfg(not(target_os = "linux"))]
@@ -126,13 +135,17 @@ impl ManagedProcess for UnixManagedProcess {
 impl UnixProcessHandle {
     fn reference(&self) -> Option<&ProcessRef> {
         match self {
+            #[cfg(any(not(target_os = "macos"), test))]
             Self::Child(_) => None,
+            #[cfg(target_os = "macos")]
+            Self::OwnedChild(_) => None,
             Self::Adopted(reference) => Some(reference),
         }
     }
 
     fn signal(&mut self, signal: i32) -> Result<(), ProcessDriverError> {
         match self {
+            #[cfg(any(not(target_os = "macos"), test))]
             Self::Child(child) => {
                 // An unreaped owned child cannot have its PID reassigned. Once
                 // wait observes exit, there is no remaining signal authority.
@@ -141,6 +154,8 @@ impl UnixProcessHandle {
                 }
                 send_signal(child.id(), signal)
             }
+            #[cfg(target_os = "macos")]
+            Self::OwnedChild(child) => child.signal(signal),
             Self::Adopted(reference) => reference.signal(signal).map_err(Into::into),
         }
     }

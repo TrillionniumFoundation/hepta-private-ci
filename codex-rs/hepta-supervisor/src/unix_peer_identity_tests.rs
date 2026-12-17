@@ -1,7 +1,6 @@
 #![cfg(any(target_os = "linux", target_os = "macos"))]
 
 use std::io;
-use std::io::Read;
 use std::os::unix::net::UnixListener;
 use std::os::unix::net::UnixStream;
 use std::process::Child;
@@ -14,6 +13,8 @@ use super::AgentHealthProbeIdentity;
 use super::peer_identity;
 use super::process_ref::ProcessRef;
 use super::read_agent_drain_frame;
+use super::socket_fixture_io::FixtureIo;
+use super::socket_fixture_io::FrameEnd;
 
 struct OwnedChild(Child);
 
@@ -83,15 +84,19 @@ fn retired_lifetime_prevents_a_control_frame_write() -> Result<(), Box<dyn std::
         control_socket: temp.path().join("control.sock"),
     };
     let listener = UnixListener::bind(&identity.control_socket)?;
+    let (closed, wait_for_close) = std::sync::mpsc::sync_channel::<()>(/*bound*/ 1);
     let server = std::thread::spawn(move || -> io::Result<Vec<u8>> {
-        let (mut stream, _) = listener.accept()?;
-        stream.set_read_timeout(Some(Duration::from_secs(2)))?;
-        let mut received = Vec::new();
-        stream.read_to_end(&mut received)?;
-        Ok(received)
+        let (stream, _) = listener.accept()?;
+        wait_for_close
+            .recv_timeout(Duration::from_secs(/*secs*/ 2))
+            .expect("rejected client closes before accepted-peer I/O setup");
+        FixtureIo::new(stream, Duration::from_secs(/*secs*/ 2))?.read_frame(FrameEnd::Eof)
     });
     let error = read_agent_drain_frame(&identity, Some(&reference), b"control fixture\n")
         .expect_err("ended lifetime");
+    closed
+        .send(())
+        .expect("release accepted peer after client rejection");
     assert_eq!(error.kind(), io::ErrorKind::NotFound);
     assert_eq!(
         server.join().expect("owned server completes")?,
