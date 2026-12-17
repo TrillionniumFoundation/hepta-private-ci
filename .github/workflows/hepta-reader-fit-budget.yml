@@ -1,11 +1,5 @@
 name: Hepta fixed Reader fit budget and target audit
 on:
-  push:
-    branches: ["research/five-causal-experiments-20261013"]
-    paths:
-      - "scripts/memory_cell/reader_fit_*.py"
-      - "scripts/memory_cell/test_reader_fit_audit.py"
-      - ".github/workflows/hepta-reader-fit-budget.yml"
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,7 +9,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   fixed-dose-and-post-generation-audit:
-    if: github.repository == 'TrillionniumFoundation/hepta-private-ci'
+    if: github.event_name == 'workflow_dispatch' && (github.repository == 'TrillionniumFoundation/hepta-private-ci')
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:

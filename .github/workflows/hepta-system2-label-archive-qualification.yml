@@ -1,12 +1,6 @@
 name: Hepta System2 completed Reader label archive qualification
 on:
-  push:
-    branches: ["codex/system2-fbsde-ablation-20261011"]
-    paths:
-      - "scripts/memory_cell/system2_label_archive_qualification.py"
-      - "scripts/memory_cell/test_system2_label_archive_qualification.py"
-      - "codex-rs/hepta-ndu/research/SYSTEM2_LABEL_ARCHIVE_QUALIFICATION.md"
-      - ".github/workflows/hepta-system2-label-archive-qualification.yml"
+  workflow_dispatch:
 permissions:
   contents: read
   actions: read
@@ -15,7 +9,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   archive-qualification:
-    if: github.repository == 'TrillionniumFoundation/hepta-private-ci'
+    if: github.event_name == 'workflow_dispatch' && (github.repository == 'TrillionniumFoundation/hepta-private-ci')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:

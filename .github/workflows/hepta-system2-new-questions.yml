@@ -1,16 +1,6 @@
 name: Hepta System2 token-budget matched evidence Reader trial
 on:
-  push:
-    branches: ["codex/system2-fbsde-ablation-20261011"]
-    paths:
-      - "scripts/memory_cell/system2_frozen_cohort.py"
-      - "scripts/memory_cell/system2_new_questions.py"
-      - "scripts/memory_cell/system2_matched_evidence.py"
-      - "scripts/memory_cell/test_system2_matched_evidence.py"
-      - "scripts/memory_cell/test_system2_frozen_cohort.py"
-      - "scripts/memory_cell/test_system2_new_questions_wiring.py"
-      - "codex-rs/hepta-ndu/research/SYSTEM2_MATCHED_EVIDENCE.md"
-      - ".github/workflows/hepta-system2-new-questions.yml"
+  workflow_dispatch:
 permissions:
   contents: read
   actions: read
@@ -19,7 +9,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   matched-evidence-reader:
-    if: github.repository == 'TrillionniumFoundation/hepta-private-ci'
+    if: github.event_name == 'workflow_dispatch' && (github.repository == 'TrillionniumFoundation/hepta-private-ci')
     runs-on: ubuntu-latest
     timeout-minutes: 75
     env:

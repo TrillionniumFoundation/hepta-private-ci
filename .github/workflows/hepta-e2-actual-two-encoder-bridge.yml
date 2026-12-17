@@ -32,6 +32,7 @@ jobs:
           python -O -m unittest discover -s experiments/shared_stem_cell -p 'test_e2_crossmodal_physical.py' -v
           python -m compileall -q experiments/shared_stem_cell/e2_crossmodal_physical.py experiments/shared_stem_cell/e2_crossmodal_independent_score.py
   source-authoring:
+    if: github.event_name == 'workflow_dispatch'
     needs: mechanism-contract
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -67,7 +68,7 @@ jobs:
           retention-days: 3
   original-two-encoder-fit-and-seal:
     needs: source-authoring
-    if: github.repository == 'TrillionniumFoundation/hepta-private-ci'
+    if: github.event_name == 'workflow_dispatch' && (github.repository == 'TrillionniumFoundation/hepta-private-ci')
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
@@ -158,6 +159,7 @@ jobs:
           if-no-files-found: warn
           retention-days: 3
   independent-future-readout:
+    if: github.event_name == 'workflow_dispatch'
     needs: original-two-encoder-fit-and-seal
     runs-on: ubuntu-latest
     timeout-minutes: 75

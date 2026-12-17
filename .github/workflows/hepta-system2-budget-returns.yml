@@ -1,39 +1,6 @@
 name: Hepta System2 observed budget returns
 on:
-  push:
-    branches: ["codex/system2-fbsde-ablation-20261011"]
-    paths:
-      - "scripts/memory_cell/system2_budget_control.py"
-      - "scripts/memory_cell/system2_budget_trial.py"
-      - "scripts/memory_cell/test_system2_budget_control.py"
-      - "scripts/memory_cell/system2_budget_audit.py"
-      - "scripts/memory_cell/test_system2_budget_evidence.py"
-      - "codex-rs/hepta-ndu/research/SYSTEM2_BUDGET_EVIDENCE.md"
-      - "scripts/memory_cell/system2_resumable_search.py"
-      - "scripts/memory_cell/system2_resume_trial.py"
-      - "scripts/memory_cell/test_system2_resumable_search.py"
-      - "codex-rs/hepta-ndu/research/SYSTEM2_RESUME.md"
-      - "scripts/memory_cell/system2_canonical_generation.py"
-      - "scripts/memory_cell/system2_canonical_trial.py"
-      - "scripts/memory_cell/test_system2_canonical_generation.py"
-      - "scripts/memory_cell/system2_canonical_cpu.py"
-      - "scripts/memory_cell/test_system2_canonical_cpu.py"
-      - "codex-rs/hepta-ndu/research/SYSTEM2_CANONICAL_GENERATION.md"
-      - "codex-rs/hepta-ndu/research/SYSTEM2_CANONICAL_CPU.md"
-      - "scripts/memory_cell/system2_terminal_prefilter_trial.py"
-      - "scripts/memory_cell/test_system2_terminal_prefilter.py"
-      - "codex-rs/hepta-ndu/research/SYSTEM2_TERMINAL_PREFILTER.md"
-      - "scripts/memory_cell/system2_cpu_exchange.py"
-      - "scripts/memory_cell/test_system2_cpu_exchange.py"
-      - "scripts/memory_cell/system2_cpu_confirmation.py"
-      - "scripts/memory_cell/test_system2_cpu_confirmation.py"
-      - "codex-rs/hepta-ndu/research/SYSTEM2_CPU_EXCHANGE.md"
-      - "scripts/memory_cell/system2_frontier_value.py"
-      - "scripts/memory_cell/system2_frontier_trial.py"
-      - "scripts/memory_cell/test_system2_frontier_value.py"
-      - "codex-rs/hepta-ndu/research/SYSTEM2_FRONTIER_VALUE.md"
-      - "codex-rs/hepta-ndu/research/SYSTEM2_BUDGET_RETURNS.md"
-      - ".github/workflows/hepta-system2-budget-returns.yml"
+  workflow_dispatch:
 permissions:
   contents: read
   actions: read
@@ -42,7 +9,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   observed-returns:
-    if: github.repository == 'TrillionniumFoundation/hepta-private-ci'
+    if: github.event_name == 'workflow_dispatch' && (github.repository == 'TrillionniumFoundation/hepta-private-ci')
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:

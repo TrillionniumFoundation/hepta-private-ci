@@ -1,12 +1,6 @@
 name: Hepta SELECT content validation with fixed saved Readers
 on:
-  push:
-    branches: ["research/five-causal-experiments-20261013"]
-    paths:
-      - "scripts/memory_cell/select_content_inventory.py"
-      - "scripts/memory_cell/select_content_validation_trial.py"
-      - "scripts/memory_cell/test_select_content_inventory.py"
-      - ".github/workflows/hepta-select-content-validation.yml"
+  workflow_dispatch:
 permissions:
   contents: read
   actions: read
@@ -15,7 +9,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   fixed-select-inventory-and-saved-reader:
-    if: github.repository == 'TrillionniumFoundation/hepta-private-ci'
+    if: github.event_name == 'workflow_dispatch' && (github.repository == 'TrillionniumFoundation/hepta-private-ci')
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:

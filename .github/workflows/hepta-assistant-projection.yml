@@ -1,13 +1,6 @@
 name: Hepta exact assistant projection qualification
 on:
-  push:
-    branches: ["research/five-causal-experiments-20261013"]
-    paths:
-      - "scripts/memory_cell/assistant_projection*.py"
-      - "scripts/memory_cell/test_assistant_projection*.py"
-      - "scripts/memory_cell/five_reader_response_learning.py"
-      - "scripts/memory_cell/five_reader_evidence_pairs.py"
-      - ".github/workflows/hepta-assistant-projection.yml"
+  workflow_dispatch:
 permissions:
   contents: read
   actions: read
@@ -16,7 +9,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   loss-gradient-and-original-material:
-    if: github.repository == 'TrillionniumFoundation/hepta-private-ci'
+    if: github.event_name == 'workflow_dispatch' && (github.repository == 'TrillionniumFoundation/hepta-private-ci')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:

@@ -1,12 +1,6 @@
 name: Hepta System2 same-question original frozen 135M Reader control
 on:
-  push:
-    branches: ["codex/system2-fbsde-ablation-20261011"]
-    paths:
-      - "scripts/memory_cell/system2_reader_newcohort_135m.py"
-      - "scripts/memory_cell/test_system2_reader_newcohort_135m.py"
-      - "codex-rs/hepta-ndu/research/SYSTEM2_READER_NEWCOHORT_135M.md"
-      - ".github/workflows/hepta-system2-reader-newcohort-135m.yml"
+  workflow_dispatch:
 permissions:
   contents: read
   actions: read
@@ -15,7 +9,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   same-question-frozen-135m:
-    if: github.repository == 'TrillionniumFoundation/hepta-private-ci'
+    if: github.event_name == 'workflow_dispatch' && (github.repository == 'TrillionniumFoundation/hepta-private-ci')
     runs-on: ubuntu-latest
     timeout-minutes: 75
     env:

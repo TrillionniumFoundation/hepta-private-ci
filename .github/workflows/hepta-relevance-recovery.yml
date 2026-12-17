@@ -1,11 +1,6 @@
 name: Hepta explicit cancelled relevance recovery
 on:
-  push:
-    branches: ["research/five-causal-experiments-20261013"]
-    paths:
-      - "scripts/memory_cell/relevance_recovery.py"
-      - "scripts/memory_cell/test_relevance_recovery.py"
-      - ".github/workflows/hepta-relevance-recovery.yml"
+  workflow_dispatch:
 permissions:
   contents: read
   actions: read
@@ -14,7 +9,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   verify-reuse-and-restart-one-arm:
-    if: github.repository == 'TrillionniumFoundation/hepta-private-ci'
+    if: github.event_name == 'workflow_dispatch' && (github.repository == 'TrillionniumFoundation/hepta-private-ci')
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:

@@ -1,11 +1,5 @@
 name: Hepta cosine preserving residual gate v3
 on:
-  push:
-    branches: ["research/five-causal-experiments-20261013"]
-    paths:
-      - "scripts/memory_cell/shared_gate_cosine_residual_trial_v3.py"
-      - "scripts/memory_cell/test_shared_gate_cosine_residual_admission.py"
-      - ".github/workflows/hepta-cosine-residual-gate-v3.yml"
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,7 +9,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   train-residual-on-fixed-cosine-v3:
-    if: github.repository == 'TrillionniumFoundation/hepta-private-ci'
+    if: github.event_name == 'workflow_dispatch' && (github.repository == 'TrillionniumFoundation/hepta-private-ci')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:

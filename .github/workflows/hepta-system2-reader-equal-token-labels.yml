@@ -1,12 +1,6 @@
 name: Hepta System2 token-length matched E-label lexical placebo
 on:
-  push:
-    branches: ["codex/system2-fbsde-ablation-20261011"]
-    paths:
-      - "scripts/memory_cell/system2_reader_equal_token_labels.py"
-      - "scripts/memory_cell/test_system2_reader_equal_token_labels.py"
-      - "codex-rs/hepta-ndu/research/SYSTEM2_READER_EQUAL_TOKEN_LABELS.md"
-      - ".github/workflows/hepta-system2-reader-equal-token-labels.yml"
+  workflow_dispatch:
 permissions:
   contents: read
   actions: read
@@ -15,7 +9,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   equal-token-source-labels:
-    if: github.repository == 'TrillionniumFoundation/hepta-private-ci'
+    if: github.event_name == 'workflow_dispatch' && (github.repository == 'TrillionniumFoundation/hepta-private-ci')
     runs-on: ubuntu-latest
     timeout-minutes: 95
     env:

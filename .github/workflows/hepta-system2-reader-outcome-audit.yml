@@ -1,11 +1,6 @@
 name: Hepta System2 immutable Reader outcome audit
 on:
-  push:
-    branches: ["codex/system2-fbsde-ablation-20261011"]
-    paths:
-      - "scripts/memory_cell/system2_reader_outcome_audit.py"
-      - "scripts/memory_cell/test_system2_reader_outcome_audit.py"
-      - ".github/workflows/hepta-system2-reader-outcome-audit.yml"
+  workflow_dispatch:
 permissions:
   contents: read
   actions: read
@@ -14,6 +9,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   immutable-receipt:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

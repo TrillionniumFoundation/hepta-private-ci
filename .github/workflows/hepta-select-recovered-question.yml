@@ -1,11 +1,5 @@
 name: Hepta explicit recovered SELECT question followthrough
 on:
-  push:
-    branches: ["research/five-causal-experiments-20261013"]
-    paths:
-      - "scripts/memory_cell/select_recovery_origin.py"
-      - "scripts/memory_cell/test_select_recovery_origin.py"
-      - ".github/workflows/hepta-select-recovered-question.yml"
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,7 +9,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   contracts-and-dependency:
-    if: github.repository == 'TrillionniumFoundation/hepta-private-ci'
+    if: github.event_name == 'workflow_dispatch' && (github.repository == 'TrillionniumFoundation/hepta-private-ci')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
@@ -74,6 +68,7 @@ jobs:
           path: /tmp/recovered-select-contracts
           if-no-files-found: error
   official-regression-and-conditional-followthrough:
+    if: github.event_name == 'workflow_dispatch'
     needs: contracts-and-dependency
     runs-on: ubuntu-latest
     timeout-minutes: 35

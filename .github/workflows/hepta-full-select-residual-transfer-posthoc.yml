@@ -1,12 +1,5 @@
 name: Hepta full SELECT residual transfer post-hoc
 on:
-  push:
-    branches: ["research/five-causal-experiments-20261013"]
-    paths:
-      - "scripts/memory_cell/full_select_residual_transfer.py"
-      - "scripts/memory_cell/full_select_residual_transfer_trial.py"
-      - "scripts/memory_cell/test_full_select_residual_transfer.py"
-      - ".github/workflows/hepta-full-select-residual-transfer-posthoc.yml"
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,7 +9,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   audit-full-pool-residual-transfer:
-    if: github.repository == 'TrillionniumFoundation/hepta-private-ci'
+    if: github.event_name == 'workflow_dispatch' && (github.repository == 'TrillionniumFoundation/hepta-private-ci')
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:

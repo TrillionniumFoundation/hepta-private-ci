@@ -33,10 +33,24 @@ class E3GitHubActionsExpressionTests(unittest.TestCase):
                 self.assertTrue(all(ref == "${{ github.sha }}" for ref in sha_refs))
 
     def test_concurrency_uses_real_run_identity(self):
+        expected_prefixes = {
+            "hepta-e3-five-arm-historical-contract.yml": "hepta-e3-five-arm-contract",
+            "hepta-e3-five-arm-original-physical.yml": "hepta-e3-five-real",
+        }
         for workflow in WORKFLOWS:
             with self.subTest(workflow=workflow.name):
                 raw = workflow.read_text(encoding="utf-8")
-                self.assertRegex(raw, r"(?m)^  group: [^\n]*\$\{\{ github\.sha \}\}")
+                header = raw.split("\njobs:\n", 1)[0]
+                expected_group = (
+                    f"{expected_prefixes[workflow.name]}-${{{{ github.event_name }}}}-"
+                    "${{ github.event.pull_request.head.ref || github.ref_name }}"
+                )
+                self.assertEqual(
+                    re.findall(r"(?m)^  group: (.+)$", header), [expected_group]
+                )
+                self.assertEqual(
+                    re.findall(r"(?m)^  cancel-in-progress: (.+)$", header), ["true"]
+                )
 
 
 if __name__ == "__main__":

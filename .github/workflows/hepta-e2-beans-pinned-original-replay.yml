@@ -1,5 +1,6 @@
 name: Hepta E2 pinned natural Beans original archive replay (DENY_ALL)
 on:
+  workflow_dispatch:
   push:
     branches:
       - research/e2-beans-pinned-artifact-ridge-replay-20261015
@@ -70,7 +71,7 @@ jobs:
           fi
 
   original-label-blind-fit:
-    if: needs.pinned-original-intake.outputs.ready == 'true'
+    if: github.event_name == 'workflow_dispatch' && (needs.pinned-original-intake.outputs.ready == 'true')
     needs: pinned-original-intake
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -127,7 +128,7 @@ jobs:
           retention-days: 7
 
   independent-original-retrospective-readout:
-    if: needs.original-label-blind-fit.result == 'success'
+    if: github.event_name == 'workflow_dispatch' && (needs.original-label-blind-fit.result == 'success')
     needs: original-label-blind-fit
     runs-on: ubuntu-latest
     timeout-minutes: 25

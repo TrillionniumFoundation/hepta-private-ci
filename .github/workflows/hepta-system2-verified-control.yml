@@ -1,19 +1,6 @@
 name: Hepta System2 verified search and Riccati parity
 on:
-  push:
-    branches: ["codex/system2-fbsde-ablation-20261011"]
-    paths:
-      - "scripts/memory_cell/system2_verified_search.py"
-      - "scripts/memory_cell/system2_search_budget.py"
-      - "scripts/memory_cell/test_system2_verified_search.py"
-      - "scripts/memory_cell/test_system2_search_budget.py"
-      - "scripts/memory_cell/test_system2_riccati_lq.py"
-      - "scripts/memory_cell/test_system2_riccati_reuse.py"
-      - "codex-rs/hepta-ndu/research/riccati_lq.py"
-      - "codex-rs/hepta-ndu/research/riccati_reuse.py"
-      - "codex-rs/hepta-ndu/research/SYSTEM2_VERIFIED_CONTROL.md"
-      - "codex-rs/hepta-ndu/research/SYSTEM2_REUSE_BUDGET.md"
-      - ".github/workflows/hepta-system2-verified-control.yml"
+  workflow_dispatch:
 permissions:
   contents: read
   actions: read
@@ -22,7 +9,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   numerical-and-search:
-    if: github.repository == 'TrillionniumFoundation/hepta-private-ci'
+    if: github.event_name == 'workflow_dispatch' && (github.repository == 'TrillionniumFoundation/hepta-private-ci')
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:

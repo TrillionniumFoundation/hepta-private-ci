@@ -1,5 +1,6 @@
 name: Hepta E3 original physical job metadata admission (DENY_ALL)
 on:
+  workflow_dispatch:
   push:
     branches: ["research/e3-physical-run-metadata-gate-20261016"]
     paths:
@@ -82,7 +83,7 @@ jobs:
 
   audit-completed-historical-granite-ocr-zip-bytes:
     needs: pure-stdlib-physical-receipt-contract
-    if: github.repository == 'TrillionniumFoundation/hepta-private-ci'
+    if: github.event_name == 'workflow_dispatch' && (github.repository == 'TrillionniumFoundation/hepta-private-ci')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:

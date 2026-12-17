@@ -1,13 +1,5 @@
 name: Hepta shared Encoder small question gate
 on:
-  push:
-    branches: ["research/five-causal-experiments-20261013"]
-    paths:
-      - "scripts/memory_cell/shared_question_gate.py"
-      - "scripts/memory_cell/shared_question_gate_trial.py"
-      - "scripts/memory_cell/test_shared_question_gate.py"
-      - "scripts/memory_cell/test_shared_question_gate_entrypoint.py"
-      - ".github/workflows/hepta-shared-question-gate.yml"
   workflow_dispatch:
 permissions:
   contents: read
@@ -17,7 +9,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   real-encoder-small-heads:
-    if: github.repository == 'TrillionniumFoundation/hepta-private-ci'
+    if: github.event_name == 'workflow_dispatch' && (github.repository == 'TrillionniumFoundation/hepta-private-ci')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:

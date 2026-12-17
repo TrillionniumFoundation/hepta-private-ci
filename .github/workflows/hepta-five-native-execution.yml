@@ -1,32 +1,6 @@
 name: Hepta five native backends and pinned historical model execution
 on:
-  push:
-    branches: ["research/five-causal-experiments-20261013"]
-    paths:
-      - "scripts/memory_cell/five_causal_native.py"
-      - "scripts/memory_cell/five_native_historical_smoke.py"
-      - "scripts/memory_cell/test_five_causal_native.py"
-      - "scripts/memory_cell/test_five_encoder_snapshot.py"
-      - "scripts/memory_cell/five_reader_*.py"
-      - "scripts/memory_cell/test_five_reader*.py"
-      - "scripts/memory_cell/five_archived_torch_reference.py"
-      - "scripts/memory_cell/five_group_search.py"
-      - "scripts/memory_cell/test_five_group*.py"
-      - "experiments/shared_stem_cell/execution.py"
-      - ".github/workflows/hepta-five-native-execution.yml"
-  pull_request:
-    paths:
-      - "scripts/memory_cell/five_causal_native.py"
-      - "scripts/memory_cell/five_native_historical_smoke.py"
-      - "scripts/memory_cell/test_five_causal_native.py"
-      - "scripts/memory_cell/test_five_encoder_snapshot.py"
-      - "scripts/memory_cell/five_reader_*.py"
-      - "scripts/memory_cell/test_five_reader*.py"
-      - "scripts/memory_cell/five_archived_torch_reference.py"
-      - "scripts/memory_cell/five_group_search.py"
-      - "scripts/memory_cell/test_five_group*.py"
-      - "experiments/shared_stem_cell/execution.py"
-      - ".github/workflows/hepta-five-native-execution.yml"
+  workflow_dispatch:
 permissions:
   contents: read
   actions: read
@@ -35,7 +9,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   native-protocol-and-historical-diagnostic:
-    if: github.repository == 'TrillionniumFoundation/hepta-private-ci' && github.event_name == 'push'
+    if: github.event_name == 'workflow_dispatch' && (github.repository == 'TrillionniumFoundation/hepta-private-ci' && github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:

@@ -1,11 +1,6 @@
 name: Hepta frozen answer evidence review
 on:
-  push:
-    branches: ["research/five-causal-experiments-20261013"]
-    paths:
-      - "scripts/memory_cell/answer_evidence_review.py"
-      - "scripts/memory_cell/test_answer_evidence_review.py"
-      - ".github/workflows/hepta-answer-evidence-review.yml"
+  workflow_dispatch:
 permissions:
   contents: read
   actions: read
@@ -14,7 +9,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   sealed-answers-no-model-calls:
-    if: github.repository == 'TrillionniumFoundation/hepta-private-ci'
+    if: github.event_name == 'workflow_dispatch' && (github.repository == 'TrillionniumFoundation/hepta-private-ci')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

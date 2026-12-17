@@ -269,5 +269,24 @@ class FiveArmContract(unittest.TestCase):
         with self.assertRaises(m.FiveArmError):
             m.loads(b'{"p":1e999}')
 
+
+    def test_native_pinned_gemma_identity_cannot_be_replaced_by_granite(self):
+        q = panel()
+        result = compose(q)
+        self.assertEqual(len(result["cases"]), 64)
+        q = panel()
+        q[2]["model"]["repo"], q[2]["model"]["revision"] = m.GRANITE
+        with self.assertRaises(m.FiveArmError):
+            compose(q)
+
+    def test_native_model_binding_is_not_original_granite(self):
+        q=panel()
+        result=compose(q)
+        self.assertEqual(len(result["cases"]),64)
+        q=panel()
+        q[2]["model"]["repo"]=m.GRANITE[0]
+        q[2]["model"]["revision"]=m.GRANITE[1]
+        with self.assertRaises(m.FiveArmError):
+            compose(q)
 if __name__=="__main__":
     unittest.main()

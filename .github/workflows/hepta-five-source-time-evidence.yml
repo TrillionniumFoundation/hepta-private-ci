@@ -1,11 +1,5 @@
 name: Hepta source-session evidence ablation
 on:
-  push:
-    branches: ["research/five-causal-experiments-20261013"]
-    paths:
-      - "scripts/memory_cell/source_time_evidence*.py"
-      - "scripts/memory_cell/test_source_time_evidence*.py"
-      - ".github/workflows/hepta-five-source-time-evidence.yml"
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,7 +9,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   public-source-representation-study:
-    if: github.repository == 'TrillionniumFoundation/hepta-private-ci'
+    if: github.event_name == 'workflow_dispatch' && (github.repository == 'TrillionniumFoundation/hepta-private-ci')
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:

@@ -1,5 +1,6 @@
 name: Hepta V8-V9 public frozen Stem physical and verified handoff (NO-GO)
 on:
+  workflow_dispatch:
   push:
     branches: ["research/multimodal-stem-bridge-20261014"]
     paths:
@@ -64,7 +65,7 @@ jobs:
           python3 -m unittest discover -s experiments/shared_stem_cell -p test_public_stem_pair_handoff_v10.py -v
           python3 -m py_compile experiments/shared_stem_cell/public_stem_material_v8.py experiments/shared_stem_cell/test_public_stem_material_v8.py experiments/shared_stem_cell/public_stem_handoff_v9.py experiments/shared_stem_cell/test_public_stem_handoff_v9.py experiments/shared_stem_cell/public_stem_pair_handoff_v10.py experiments/shared_stem_cell/test_public_stem_pair_handoff_v10.py
   physical-pretrained-public-canary:
-    if: github.repository == 'TrillionniumFoundation/hepta-private-ci' && github.event_name == 'push'
+    if: github.event_name == 'workflow_dispatch' && (github.repository == 'TrillionniumFoundation/hepta-private-ci' && github.event_name == 'workflow_dispatch')
     needs: source-inventory-contracts
     runs-on: ubuntu-latest
     timeout-minutes: 90

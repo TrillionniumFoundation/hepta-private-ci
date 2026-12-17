@@ -1,26 +1,6 @@
 name: Hepta E3 original Granite97 DINOv2 physical-and-score (DENY_ALL)
 on:
-  push:
-    branches: ["research/e3-required-physical-score-pr-20261015"]
-    paths:
-      - "experiments/shared_stem_cell/e3_scienceqa_*.py"
-      - "experiments/shared_stem_cell/e3_granite_dino_real.py"
-      - "experiments/shared_stem_cell/test_e3_scienceqa_real.py"
-      - "experiments/shared_stem_cell/e3_physical_ci_gate.py"
-      - "experiments/shared_stem_cell/test_e3_physical_ci_gate.py"
-      - "experiments/shared_stem_cell/E3_REAL_GRANITE_DINO.md"
-      - "experiments/shared_stem_cell/E3_PHYSICAL_REQUIRED_20261015.md"
-      - ".github/workflows/hepta-e3-granite-dino-scienceqa.yml"
-  pull_request:
-    paths:
-      - "experiments/shared_stem_cell/e3_scienceqa_*.py"
-      - "experiments/shared_stem_cell/e3_granite_dino_real.py"
-      - "experiments/shared_stem_cell/test_e3_scienceqa_real.py"
-      - "experiments/shared_stem_cell/e3_physical_ci_gate.py"
-      - "experiments/shared_stem_cell/test_e3_physical_ci_gate.py"
-      - "experiments/shared_stem_cell/E3_REAL_GRANITE_DINO.md"
-      - "experiments/shared_stem_cell/E3_PHYSICAL_REQUIRED_20261015.md"
-      - ".github/workflows/hepta-e3-granite-dino-scienceqa.yml"
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
@@ -28,7 +8,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   e3-physical-required-not-contract-only:
-    if: github.repository == 'TrillionniumFoundation/hepta-private-ci' && (github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == 'TrillionniumFoundation/hepta-private-ci'))
+    if: github.event_name == 'workflow_dispatch' && (github.repository == 'TrillionniumFoundation/hepta-private-ci' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == 'TrillionniumFoundation/hepta-private-ci')))
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:

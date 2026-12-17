@@ -11,12 +11,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[2]
 PHYSICAL = ROOT / ".github/workflows/hepta-e3-five-arm-original-physical.yml"
 CONTRACT = ROOT / ".github/workflows/hepta-e3-five-arm-historical-contract.yml"
-CHILD = "research/e3-five-arm-merged-admission-decongestion-20261015"
-BYTE_CHILD = "research/e3-byte-bound-model-ledger-20261015"
-ARITY_CHILD = "fix/e3-advanced-byte-ledger-native-gemma-physical-arity-20261015"
-TOKEN_CHILD = "research/e3-byte-ledger-gemma2-no-truncation-convergence-20261015"
-SYNTAX_CHILD = "fix/e3-advanced-converged-ci-python-syntax-20261015"
-APPROVED = (CHILD, BYTE_CHILD, ARITY_CHILD, TOKEN_CHILD, SYNTAX_CHILD)
+APPROVED_SOURCE_BRANCHES = ("research/e3-five-arm-byte-mutation-audit-20261016",)
 
 def sections(text):
     starts=list(re.finditer(r"(?m)^  ([a-z][a-z0-9-]*):\n",text))
@@ -24,7 +19,7 @@ def sections(text):
             for i,m in enumerate(starts)}
 
 class Converged(unittest.TestCase):
-    def test_both_checklists_have_one_complete_branch_only_trigger(self):
+    def test_both_checklists_preserve_bounded_source_triggers(self):
         for file in (PHYSICAL,CONTRACT):
             with self.subTest(file=file):
                 raw=file.read_text()
@@ -32,18 +27,18 @@ class Converged(unittest.TestCase):
                 branches = [line.partition(":")[2].strip() for line in raw.splitlines()
                             if line.startswith("    branches: ")]
                 self.assertEqual(len(branches), 1, "one push branch list required")
-                self.assertEqual(json.loads(branches[0]), list(APPROVED),
-                                 "unexpected branch or incomplete research ancestry")
+                self.assertEqual(json.loads(branches[0]), list(APPROVED_SOURCE_BRANCHES),
+                                 "unexpected branch in the bounded automatic source checks")
                 self.assertIn('cancel-in-progress: true',raw)
                 self.assertIn('test_e3_runner_budget.py',raw)
                 self.assertIn('test_e3_model_entry_ledger.py',raw)
                 self.assertIn('test_e3_converged_ci_gates.py',raw)
 
-    def test_physical_jobs_push_only_and_prepost_receipts(self):
+    def test_physical_jobs_dispatch_only_and_prepost_receipts(self):
         raw=PHYSICAL.read_text()
         jobs=sections(raw.split("\njobs:\n",1)[1])
         for name in ('physical-ocr-granite','physical-native-gemma2','independent-five-arm-review'):
-            self.assertTrue(jobs[name].startswith("    if: github.event_name == 'push'\n"),name)
+            self.assertTrue(jobs[name].startswith("    if: github.event_name == 'workflow_dispatch'\n"),name)
         for job,mod in (('physical-ocr-granite','ocr'),('physical-native-gemma2','native')):
             section=jobs[job]
             self.assertIn(f'e3-{mod}-pre-view.json',section)

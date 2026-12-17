@@ -1,13 +1,5 @@
 name: Hepta saved-feature similarity controls
 on:
-  push:
-    branches: ["research/five-causal-experiments-20261013"]
-    paths:
-      - "scripts/memory_cell/shared_gate_similarity.py"
-      - "scripts/memory_cell/shared_gate_similarity_trial.py"
-      - "scripts/memory_cell/test_shared_gate_similarity.py"
-      - "scripts/memory_cell/test_shared_gate_similarity_cache.py"
-      - ".github/workflows/hepta-shared-gate-similarity.yml"
   workflow_dispatch:
 permissions:
   contents: read
@@ -17,7 +9,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   cached-features-no-model-or-optimizer:
-    if: github.repository == 'TrillionniumFoundation/hepta-private-ci'
+    if: github.event_name == 'workflow_dispatch' && (github.repository == 'TrillionniumFoundation/hepta-private-ci')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:

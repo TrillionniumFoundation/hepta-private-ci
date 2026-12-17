@@ -1,12 +1,5 @@
 name: Hepta full SELECT frozen-feature retrieval
 on:
-  push:
-    branches: ["research/five-causal-experiments-20261013"]
-    paths:
-      - "scripts/memory_cell/full_select_retrieval.py"
-      - "scripts/memory_cell/full_select_retrieval_trial.py"
-      - "scripts/memory_cell/test_full_select_retrieval.py"
-      - ".github/workflows/hepta-full-select-retrieval.yml"
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,7 +9,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   frozen-encoder-full-select:
-    if: github.repository == 'TrillionniumFoundation/hepta-private-ci'
+    if: github.event_name == 'workflow_dispatch' && (github.repository == 'TrillionniumFoundation/hepta-private-ci')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:

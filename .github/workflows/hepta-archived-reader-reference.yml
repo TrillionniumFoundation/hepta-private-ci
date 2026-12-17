@@ -1,16 +1,6 @@
 name: Hepta pinned archived Reader reference
 on:
-  push:
-    branches: ["research/five-causal-experiments-20261013"]
-    paths:
-      - "scripts/memory_cell/five_archived_*.py"
-      - "scripts/memory_cell/test_five_archived_reference.py"
-      - ".github/workflows/hepta-archived-reader-reference.yml"
-  pull_request:
-    paths:
-      - "scripts/memory_cell/five_archived_*.py"
-      - "scripts/memory_cell/test_five_archived_reference.py"
-      - ".github/workflows/hepta-archived-reader-reference.yml"
+  workflow_dispatch:
 permissions:
   contents: read
   actions: read
@@ -19,7 +9,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   archived-reference-not-formal-admission:
-    if: github.repository == 'TrillionniumFoundation/hepta-private-ci'
+    if: github.event_name == 'workflow_dispatch' && (github.repository == 'TrillionniumFoundation/hepta-private-ci')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:

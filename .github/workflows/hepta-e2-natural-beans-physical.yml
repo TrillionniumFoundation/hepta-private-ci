@@ -35,6 +35,7 @@ jobs:
             experiments/shared_stem_cell/e2_beans_independent_score.py
 
   independent-original-natural-source:
+    if: github.event_name == 'workflow_dispatch'
     needs: source-and-evaluator-contract
     runs-on: ubuntu-latest
     timeout-minutes: 35
@@ -98,7 +99,7 @@ jobs:
 
   original-vision-granite-bridge-fit-and-seal:
     needs: independent-original-natural-source
-    if: github.repository == 'TrillionniumFoundation/hepta-private-ci'
+    if: github.event_name == 'workflow_dispatch' && (github.repository == 'TrillionniumFoundation/hepta-private-ci')
     runs-on: ubuntu-latest
     timeout-minutes: 110
     env:
@@ -188,6 +189,7 @@ jobs:
           retention-days: 5
 
   independent-retrospective-natural-outcomes:
+    if: github.event_name == 'workflow_dispatch'
     needs: original-vision-granite-bridge-fit-and-seal
     runs-on: ubuntu-latest
     timeout-minutes: 85

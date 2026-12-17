@@ -1,12 +1,5 @@
 name: Hepta saved gate crossed evidence audit
 on:
-  push:
-    branches: ["research/five-causal-experiments-20261013"]
-    paths:
-      - "scripts/memory_cell/shared_gate_crossed_evidence.py"
-      - "scripts/memory_cell/shared_gate_crossed_trial.py"
-      - "scripts/memory_cell/test_shared_gate_crossed.py"
-      - ".github/workflows/hepta-shared-gate-crossed.yml"
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,6 +9,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   saved-heads-no-fitting:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:

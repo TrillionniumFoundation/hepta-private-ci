@@ -1,11 +1,6 @@
 name: Hepta saved Reader nonempty content controls
 on:
-  push:
-    branches: ["research/five-causal-experiments-20261013"]
-    paths:
-      - "scripts/memory_cell/reader_content_swap*.py"
-      - "scripts/memory_cell/test_reader_content_swap.py"
-      - ".github/workflows/hepta-reader-content-swap.yml"
+  workflow_dispatch:
 permissions:
   contents: read
   actions: read
@@ -14,7 +9,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   saved-candidates-no-refitting:
-    if: github.repository == 'TrillionniumFoundation/hepta-private-ci'
+    if: github.event_name == 'workflow_dispatch' && (github.repository == 'TrillionniumFoundation/hepta-private-ci')
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:

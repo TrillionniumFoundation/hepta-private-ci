@@ -1,13 +1,12 @@
 name: Hepta cancelled relevance recovery inventory
 on:
-  push:
-    branches: ["research/five-causal-experiments-20261013"]
-    paths: [".github/workflows/hepta-relevance-recovery-audit.yml"]
+  workflow_dispatch:
 permissions:
   contents: read
   actions: read
 jobs:
   inspect-before-restart:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

@@ -1,12 +1,5 @@
 name: Hepta cosine residual post-hoc shrinkage
 on:
-  push:
-    branches: ["research/five-causal-experiments-20261013"]
-    paths:
-      - "scripts/memory_cell/shared_gate_residual_shrinkage.py"
-      - "scripts/memory_cell/shared_gate_residual_shrinkage_trial.py"
-      - "scripts/memory_cell/test_shared_gate_residual_shrinkage.py"
-      - ".github/workflows/hepta-cosine-residual-shrinkage-posthoc.yml"
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,7 +9,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   audit-saved-residual-shrinkage:
-    if: github.repository == 'TrillionniumFoundation/hepta-private-ci'
+    if: github.event_name == 'workflow_dispatch' && (github.repository == 'TrillionniumFoundation/hepta-private-ci')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:

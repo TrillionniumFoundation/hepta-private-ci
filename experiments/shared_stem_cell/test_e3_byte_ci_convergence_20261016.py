@@ -19,9 +19,9 @@ def split():
     return text, header, ocr, native, review
 
 class SourceByteCiInvariant(unittest.TestCase):
-    def test_experimental_workflow_only_child_pushes(self):
+    def test_experimental_workflow_keeps_checks_and_manual_experiments(self):
         raw, header, *_ = split()
-        self.assertIn('branches: ["research/e3-five-arm-byte-mutation-audit-20261016"]', header)
+        self.assertIn("  workflow_dispatch:\n", header)
         self.assertIn("hepta-e3-five-real-", header)
         self.assertIn("github.event_name", header)
         self.assertNotIn("HELD_SHA", header)
@@ -31,7 +31,7 @@ class SourceByteCiInvariant(unittest.TestCase):
         _, _, ocr, native, _ = split()
         for job, name in ((ocr,"ocr"), (native,"native")):
             with self.subTest(name=name):
-                self.assertIn("if: github.event_name == 'push'", job)
+                self.assertIn("if: github.event_name == 'workflow_dispatch'", job)
                 self.assertIn("--predictor-source-only", job)
                 self.assertIn("private_test_labels_sha256", job)
                 self.assertIn(" is None", job)

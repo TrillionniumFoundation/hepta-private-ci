@@ -1,14 +1,6 @@
 name: Hepta System2 completed Reader prompt preflight
 on:
-  push:
-    branches: ["codex/system2-fbsde-ablation-20261011"]
-    paths:
-      - "scripts/memory_cell/system2_multihop_completed_audit.py"
-      - "scripts/memory_cell/test_system2_multihop_completed_audit.py"
-      - "scripts/memory_cell/system2_multihop_prompt_trial.py"
-      - "scripts/memory_cell/test_system2_multihop_prompt_trial.py"
-      - "codex-rs/hepta-ndu/research/SYSTEM2_READER_PROMPT_PREFLIGHT.md"
-      - ".github/workflows/hepta-system2-reader-prompt-preflight.yml"
+  workflow_dispatch:
 permissions:
   contents: read
   actions: read
@@ -17,7 +9,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   pinned-reader-prompt-preflight:
-    if: github.repository == 'TrillionniumFoundation/hepta-private-ci'
+    if: github.event_name == 'workflow_dispatch' && (github.repository == 'TrillionniumFoundation/hepta-private-ci')
     runs-on: ubuntu-latest
     timeout-minutes: 75
     env:

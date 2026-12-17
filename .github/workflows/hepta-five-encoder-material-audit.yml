@@ -1,11 +1,6 @@
 name: Hepta pinned Encoder material audit
 on:
-  push:
-    branches: ["research/five-causal-experiments-20261013"]
-    paths:
-      - ".github/workflows/hepta-five-encoder-material-audit.yml"
-      - "experiments/shared_stem_cell/execution.py"
-      - "scripts/memory_cell/test_five_encoder_snapshot.py"
+  workflow_dispatch:
 permissions:
   contents: read
   actions: read
@@ -14,7 +9,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   pinned-snapshot-audit:
-    if: github.repository == 'TrillionniumFoundation/hepta-private-ci'
+    if: github.event_name == 'workflow_dispatch' && (github.repository == 'TrillionniumFoundation/hepta-private-ci')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:

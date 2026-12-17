@@ -1,12 +1,6 @@
 name: Hepta System2 sealed paired frozen Reader capacity audit
 on:
-  push:
-    branches: ["codex/system2-fbsde-ablation-20261011"]
-    paths:
-      - "scripts/memory_cell/system2_reader_paired_capacity_audit.py"
-      - "scripts/memory_cell/test_system2_reader_paired_capacity_audit.py"
-      - "codex-rs/hepta-ndu/research/SYSTEM2_PAIRED_READER_CAPACITY.md"
-      - ".github/workflows/hepta-system2-paired-reader-capacity.yml"
+  workflow_dispatch:
 permissions:
   contents: read
   actions: read
@@ -15,7 +9,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   archived-reader-pair:
-    if: github.repository == 'TrillionniumFoundation/hepta-private-ci'
+    if: github.event_name == 'workflow_dispatch' && (github.repository == 'TrillionniumFoundation/hepta-private-ci')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:

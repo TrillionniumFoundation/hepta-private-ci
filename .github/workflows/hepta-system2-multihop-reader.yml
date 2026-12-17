@@ -1,15 +1,6 @@
 name: Hepta System2 synthetic multi-hop frozen Reader
 on:
-  push:
-    branches: ["codex/system2-fbsde-ablation-20261011"]
-    paths:
-      - "scripts/memory_cell/system2_multihop_evidence.py"
-      - "scripts/memory_cell/system2_multihop_trial.py"
-      - "scripts/memory_cell/test_system2_multihop.py"
-      - "scripts/memory_cell/system2_multihop_stress.py"
-      - "scripts/memory_cell/test_system2_multihop_stress.py"
-      - "codex-rs/hepta-ndu/research/SYSTEM2_SYNTHETIC_MULTIHOP.md"
-      - ".github/workflows/hepta-system2-multihop-reader.yml"
+  workflow_dispatch:
 permissions:
   contents: read
   actions: read
@@ -18,7 +9,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   frozen-reader-multihop:
-    if: github.repository == 'TrillionniumFoundation/hepta-private-ci'
+    if: github.event_name == 'workflow_dispatch' && (github.repository == 'TrillionniumFoundation/hepta-private-ci')
     runs-on: ubuntu-latest
     timeout-minutes: 75
     env:

@@ -13,6 +13,8 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -28,11 +30,14 @@ jobs:
           python -m compileall -q experiments/shared_stem_cell/e2_real_vision_features.py experiments/shared_stem_cell/e2_real_vision_bridge_ingress.py
 
   pinned-original-vision-forward:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     needs: source-contract
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'

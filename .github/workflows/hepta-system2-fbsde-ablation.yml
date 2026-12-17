@@ -1,12 +1,6 @@
 name: Hepta System2 finite-tree research ablation
 on:
-  push:
-    branches: ["codex/system2-fbsde-ablation-20261011"]
-    paths:
-      - "scripts/memory_cell/system2_*.py"
-      - "scripts/memory_cell/test_system2*.py"
-      - "codex-rs/hepta-ndu/research/**"
-      - ".github/workflows/hepta-system2-fbsde-ablation.yml"
+  workflow_dispatch:
 permissions:
   contents: read
   actions: read
@@ -15,7 +9,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   native-development:
-    if: github.repository == 'TrillionniumFoundation/hepta-private-ci'
+    if: github.event_name == 'workflow_dispatch' && (github.repository == 'TrillionniumFoundation/hepta-private-ci')
     runs-on: ubuntu-latest
     timeout-minutes: 75
     env:

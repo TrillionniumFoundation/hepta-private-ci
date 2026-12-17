@@ -1,11 +1,6 @@
 name: Hepta SELECT same-source question followthrough
 on:
-  push:
-    branches: ["research/five-causal-experiments-20261013"]
-    paths:
-      - "scripts/memory_cell/select_question_relevance*.py"
-      - "scripts/memory_cell/test_select_question_relevance*.py"
-      - ".github/workflows/hepta-select-question-relevance.yml"
+  workflow_dispatch:
 permissions:
   contents: read
   actions: read
@@ -14,7 +9,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   saved-candidates-no-new-fitting:
-    if: github.repository == 'TrillionniumFoundation/hepta-private-ci' && !contains(github.event.head_commit.message, '[recovered-select-only]')
+    if: github.event_name == 'workflow_dispatch' && (github.repository == 'TrillionniumFoundation/hepta-private-ci' && !contains(github.event.head_commit.message, '[recovered-select-only]'))
     runs-on: ubuntu-latest
     timeout-minutes: 35
     env:

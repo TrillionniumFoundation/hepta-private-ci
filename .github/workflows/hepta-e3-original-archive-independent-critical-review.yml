@@ -1,8 +1,6 @@
 name: Hepta E3 actual ScienceQA independent archive review (DENY_ALL)
 on:
-  push:
-    branches:
-      - research/e3-scienceqa-original-archive-review-20261015
+  workflow_dispatch:
 permissions:
   contents: read
   actions: read
@@ -11,7 +9,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   exact-original-independent-review:
-    if: github.repository == 'TrillionniumFoundation/hepta-private-ci'
+    if: github.event_name == 'workflow_dispatch' && (github.repository == 'TrillionniumFoundation/hepta-private-ci')
     runs-on: ubuntu-latest
     timeout-minutes: 12
     env:

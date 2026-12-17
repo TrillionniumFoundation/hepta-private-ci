@@ -1,12 +1,6 @@
 name: Hepta System2 one-hop three-presentation sealed Reader audit
 on:
-  push:
-    branches: ["codex/system2-fbsde-ablation-20261011"]
-    paths:
-      - "scripts/memory_cell/system2_onehop_label_triad_audit.py"
-      - "scripts/memory_cell/test_system2_onehop_label_triad_audit.py"
-      - "codex-rs/hepta-ndu/research/SYSTEM2_ONEHOP_LABEL_TRIAD.md"
-      - ".github/workflows/hepta-system2-onehop-label-triad.yml"
+  workflow_dispatch:
 permissions:
   contents: read
   actions: read
@@ -15,7 +9,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   sealed-no-new-model-calls:
-    if: github.repository == 'TrillionniumFoundation/hepta-private-ci'
+    if: github.event_name == 'workflow_dispatch' && (github.repository == 'TrillionniumFoundation/hepta-private-ci')
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:

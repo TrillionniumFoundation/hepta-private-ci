@@ -1,15 +1,6 @@
 name: Hepta System2 tiny Cell support gate replay
 on:
-  push:
-    branches: ["codex/system2-fbsde-ablation-20261011"]
-    paths:
-      - "scripts/memory_cell/system2_cell_support_gate.py"
-      - "scripts/memory_cell/test_system2_cell_support_gate.py"
-      - "scripts/memory_cell/system2_cell_action_menu.py"
-      - "scripts/memory_cell/test_system2_cell_action_menu.py"
-      - "codex-rs/hepta-ndu/research/SYSTEM2_CELL_SUPPORT_GATE.md"
-      - "codex-rs/hepta-ndu/research/SYSTEM2_CELL_ACTION_MENU.md"
-      - ".github/workflows/hepta-system2-cell-support-gate.yml"
+  workflow_dispatch:
 permissions:
   contents: read
   actions: read
@@ -18,7 +9,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   frozen-cell-support:
-    if: github.repository == 'TrillionniumFoundation/hepta-private-ci'
+    if: github.event_name == 'workflow_dispatch' && (github.repository == 'TrillionniumFoundation/hepta-private-ci')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
