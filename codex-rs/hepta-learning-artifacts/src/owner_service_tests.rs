@@ -48,7 +48,7 @@ fn trust(key: &SigningKey, scope_digest: Digest32) -> ArtifactOwnerTrustV1 {
     ArtifactOwnerTrustV1 {
         registry_id: id("learning-artifacts"),
         withdrawal_scope_digest: scope_digest,
-        minimum_registry_generation: Generation::new(1).fixture("generation"),
+        minimum_registry_generation: Generation::new(/*value*/ 1).fixture("generation"),
         genesis_predecessor_head_digest: Digest32::ZERO,
         minimum_authority_epoch: 1,
         writer_signers: vec![signer(key)],
@@ -76,7 +76,7 @@ fn manifest() -> LearningArtifactManifestV2 {
     LearningArtifactManifestV2 {
         artifact_id: id("candidate"),
         kind: ArtifactKind::Model,
-        generation: Generation::new(1).fixture("generation"),
+        generation: Generation::new(/*value*/ 1).fixture("generation"),
         provenance_mode: ProvenanceModeV1::DatasetDerived,
         source_dataset_digests: vec![digest("dataset")],
         lineage_digests: vec![digest("lineage")],
@@ -140,7 +140,7 @@ fn publish_request(service: &LearningArtifactOwnerService) -> LearningArtifactPu
         binding: digest("binding"),
         witness: RegistryHeadWitnessV1 {
             registry_id: id("learning-artifacts"),
-            generation: Generation::new(1).fixture("generation"),
+            generation: Generation::new(/*value*/ 1).fixture("generation"),
             head_digest: staged.snapshot().head_digest,
             predecessor_head_digest: predecessor,
             authority_epoch: 1,
@@ -299,6 +299,55 @@ fn owner_service_terminal_retry_rejects_payload_and_head_drift() {
         service.publish(request).fixture("unchanged terminal retry"),
         receipt
     );
+}
+
+#[cfg(unix)]
+#[test]
+fn owner_service_durable_drain_survives_reopen_and_exact_retry() {
+    let directory = artifact_test_dir();
+    let config = configuration(&directory);
+    let mut service = LearningArtifactOwnerService::open(config.clone()).fixture("service");
+    service.begin_drain_durable().fixture("persist stop");
+    service.begin_drain_durable().fixture("exact stop retry");
+    assert!(service.status(20).draining);
+    assert!(!service.status(20).ready);
+    drop(service);
+
+    let mut reopened = LearningArtifactOwnerService::open(config).fixture("recover durable stop");
+    assert!(reopened.status(20).draining);
+    assert!(!reopened.status(20).ready);
+    let request = publish_request(&reopened);
+    assert!(matches!(
+        reopened.publish(request),
+        Err(LearningArtifactOwnerServiceError::ShuttingDown)
+    ));
+}
+
+#[cfg(unix)]
+#[test]
+fn owner_service_invalid_durable_drain_does_not_acknowledge_or_reopen() {
+    let directory = artifact_test_dir();
+    let config = configuration(&directory);
+    let mut service = LearningArtifactOwnerService::open(config.clone()).fixture("service");
+    let marker = directory.path().join("writer/DRAIN.v1");
+    fs::write(&marker, b"incomplete drain record").fixture("write incomplete marker");
+
+    assert!(matches!(
+        service.begin_drain_durable(),
+        Err(LearningArtifactOwnerServiceError::Host(
+            ArtifactOwnerHostError::IdentityConflict
+        ))
+    ));
+    assert!(service.status(20).draining);
+    assert!(!service.status(20).ready);
+    drop(service);
+
+    assert!(matches!(
+        LearningArtifactOwnerService::open(config),
+        Err(LearningArtifactOwnerServiceError::Host(
+            ArtifactOwnerHostError::IdentityConflict
+        ))
+    ));
 }
 
 #[test]

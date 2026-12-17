@@ -15,6 +15,8 @@ use std::fs::TryLockError;
 use std::io::Read;
 use std::io::Write;
 #[cfg(unix)]
+use std::os::unix::fs::MetadataExt;
+#[cfg(unix)]
 use std::os::unix::fs::OpenOptionsExt;
 use std::path::Path;
 use std::path::PathBuf;
@@ -55,6 +57,9 @@ use crate::write_registry_snapshot_beneath;
 
 #[path = "owner_current_reader.rs"]
 mod current_reader;
+
+#[path = "owner_drain_control.rs"]
+mod drain_control;
 
 #[path = "owner_pft_sidecars.rs"]
 mod pft_sidecars;
@@ -252,7 +257,11 @@ impl ArtifactOwnerVerifierV1 {
         signed_head: &SignedCurrentArtifactHeadV1,
         requirement: &RegistryHeadRequirementV1,
     ) -> Result<VerifiedCurrentRegistryViewV1, ArtifactOwnerHostError> {
-        let verified = self.verify_signed_head(signed_head, requirement, true)?;
+        let verified = self.verify_signed_head(
+            signed_head,
+            requirement,
+            /*require_current_signer*/ true,
+        )?;
         if snapshot_receipt.binding != signed_head.binding
             || snapshot_receipt.head_digest != signed_head.witness.head_digest
         {
@@ -297,7 +306,7 @@ impl ArtifactOwnerVerifierV1 {
             lease.authority_epoch,
             lease.issued_at,
             now,
-            true,
+            /*require_current*/ true,
         )?;
         verify_signature(
             &signer.verifying_key,
@@ -397,7 +406,7 @@ impl LearningArtifactOwnerHost {
         lease: SignedArtifactWriterLeaseV1,
         now: u64,
     ) -> Result<Self, ArtifactOwnerHostError> {
-        Self::open_internal(root, trust, lease, None, now)
+        Self::open_internal(root, trust, lease, /*required_current_head*/ None, now)
     }
 
     /// Open with an independently retained signed current-head floor.
@@ -724,9 +733,11 @@ impl LearningArtifactOwnerHost {
             }
             Some(_) | None => return Err(ArtifactOwnerHostError::CurrentHeadConflict),
         };
-        let verified = self
-            .verifier
-            .verify_signed_head(signed, &requirement, true)?;
+        let verified = self.verifier.verify_signed_head(
+            signed,
+            &requirement,
+            /*require_current_signer*/ true,
+        )?;
         let encoded = encode_head_witness(&signed.witness, signed.binding)?;
         let expected_receipt = RegistryHeadWitnessReceipt {
             binding: signed.binding,
@@ -926,7 +937,7 @@ impl LearningArtifactOwnerHost {
             signed.witness.authority_epoch,
             signed.witness.issued_at,
             now,
-            true,
+            /*require_current*/ true,
         )?;
         if now > signed.witness.expires_at {
             return Err(ArtifactOwnerHostError::CurrentHeadExpired);
@@ -1430,6 +1441,43 @@ fn read_small_record(path: &Path, limit: usize) -> Result<Vec<u8>, ArtifactOwner
     open_small_record(path, limit).map(|(_, bytes)| bytes)
 }
 
+fn owner_file_metadata(path: &Path) -> Result<fs::Metadata, ArtifactOwnerHostError> {
+    let located = fs::symlink_metadata(path)?;
+    if !located.is_file() {
+        return Err(ArtifactOwnerHostError::PathBoundary);
+    }
+    #[cfg(unix)]
+    if located.nlink() != 1 || located.mode() & 0o077 != 0 {
+        return Err(ArtifactOwnerHostError::PathBoundary);
+    }
+    Ok(located)
+}
+
+fn verify_owner_file(file: &File, path: &Path) -> Result<(), ArtifactOwnerHostError> {
+    let located = owner_file_metadata(path)?;
+    let opened = file.metadata()?;
+    if !opened.is_file() {
+        return Err(ArtifactOwnerHostError::PathBoundary);
+    }
+    #[cfg(unix)]
+    if (opened.dev(), opened.ino()) != (located.dev(), located.ino())
+        || opened.nlink() != 1
+        || opened.mode() & 0o077 != 0
+    {
+        return Err(ArtifactOwnerHostError::PathBoundary);
+    }
+    #[cfg(not(unix))]
+    let _ = located;
+    Ok(())
+}
+
+fn open_owner_file(path: &Path) -> Result<File, ArtifactOwnerHostError> {
+    owner_file_metadata(path)?;
+    let file = File::open(path)?;
+    verify_owner_file(&file, path)?;
+    Ok(file)
+}
+
 fn open_small_record(path: &Path, limit: usize) -> Result<(File, Vec<u8>), ArtifactOwnerHostError> {
     let metadata = fs::symlink_metadata(path)?;
     if metadata.file_type().is_symlink() || !metadata.is_file() || metadata.len() > limit as u64 {
@@ -1626,7 +1674,7 @@ mod tests {
         ArtifactOwnerTrustV1 {
             registry_id: id("learning-artifacts"),
             withdrawal_scope_digest: scope_digest,
-            minimum_registry_generation: Generation::new(1).fixture("generation"),
+            minimum_registry_generation: Generation::new(/*value*/ 1).fixture("generation"),
             genesis_predecessor_head_digest: Digest32::ZERO,
             minimum_authority_epoch: 1,
             writer_signers: vec![trusted_signer(key)],
@@ -1664,7 +1712,7 @@ mod tests {
         LearningArtifactManifestV2 {
             artifact_id: id("candidate"),
             kind: ArtifactKind::Model,
-            generation: Generation::new(1).fixture("generation"),
+            generation: Generation::new(/*value*/ 1).fixture("generation"),
             provenance_mode: ProvenanceModeV1::DatasetDerived,
             source_dataset_digests: vec![digest("dataset")],
             lineage_digests: vec![digest("lineage")],
@@ -1695,7 +1743,7 @@ mod tests {
             binding: digest("binding"),
             witness: RegistryHeadWitnessV1 {
                 registry_id: id("learning-artifacts"),
-                generation: Generation::new(1).fixture("generation"),
+                generation: Generation::new(/*value*/ 1).fixture("generation"),
                 head_digest,
                 predecessor_head_digest: Digest32::ZERO,
                 authority_epoch: 1,
@@ -1955,7 +2003,7 @@ mod tests {
                 if stage == "head-effect" {
                     let requirement = RegistryHeadRequirementV1 {
                         registry_id: id("learning-artifacts"),
-                        minimum_generation: Generation::new(1).fixture("generation"),
+                        minimum_generation: Generation::new(/*value*/ 1).fixture("generation"),
                         expected_predecessor_head_digest: Digest32::ZERO,
                         minimum_authority_epoch: 1,
                         now: 20,
@@ -2150,7 +2198,7 @@ mod tests {
             binding: digest("binding"),
             witness: RegistryHeadWitnessV1 {
                 registry_id: id("learning-artifacts"),
-                generation: Generation::new(2).fixture("generation"),
+                generation: Generation::new(/*value*/ 2).fixture("generation"),
                 head_digest: digest("head-two"),
                 predecessor_head_digest: head_one.witness.head_digest,
                 authority_epoch: 2,
@@ -2194,7 +2242,7 @@ mod tests {
         stale_epoch.signature = new_key.sign(&stale_epoch.signing_bytes()).to_bytes();
         let requirement = RegistryHeadRequirementV1 {
             registry_id: id("learning-artifacts"),
-            minimum_generation: Generation::new(2).fixture("generation"),
+            minimum_generation: Generation::new(/*value*/ 2).fixture("generation"),
             expected_predecessor_head_digest: head_one.witness.head_digest,
             minimum_authority_epoch: 2,
             now: 30,
@@ -2223,7 +2271,7 @@ mod tests {
         let head = signed_head(&key, scope_digest, digest("head"));
         let requirement = RegistryHeadRequirementV1 {
             registry_id: id("learning-artifacts"),
-            minimum_generation: Generation::new(1).fixture("generation"),
+            minimum_generation: Generation::new(/*value*/ 1).fixture("generation"),
             expected_predecessor_head_digest: Digest32::ZERO,
             minimum_authority_epoch: 1,
             now: 20,

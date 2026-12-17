@@ -127,7 +127,7 @@ mod tests {
         TabularOperatorPlanV1 {
             artifact_id: id("artifact"),
             producer_id: id("producer"),
-            generation: Generation::new(1).expect("valid generation"),
+            generation: Generation::new(/*value*/ 1).expect("valid generation"),
             objective_digest: digest("objective"),
             dataset_digest: digest("dataset"),
             sensor_core_digest: digest("sensor-core"),

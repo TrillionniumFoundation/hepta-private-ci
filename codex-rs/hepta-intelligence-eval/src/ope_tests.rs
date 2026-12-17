@@ -272,7 +272,7 @@ fn missing_evidence_and_out_of_range_outcomes_are_rejected() {
     rows[0].outcome_evidence = Digest32::ZERO;
     assert_eq!(estimate_ope(&plan, &rows), Err(OpeError::MissingEvidence));
     rows[0].outcome_evidence = Digest32::of_bytes(b"observer");
-    rows[0].finalized_outcome = Some(FixedQ32::from_raw(-1));
+    rows[0].finalized_outcome = Some(FixedQ32::from_raw(/*raw*/ -1));
     assert_eq!(estimate_ope(&plan, &rows), Err(OpeError::InvalidOutcome));
 }
 
