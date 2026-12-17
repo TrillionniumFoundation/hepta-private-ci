@@ -1,0 +1,70 @@
+{
+  "schema": "hepta-hia-local-odds-quantization-candidate-v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "directory": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/bounded_odds_selector",
+  "status": "source-and-proof-only; no AST/import/helper/native/VM execution",
+  "sources": [
+    {
+      "path": "odds_interval_quantization.py",
+      "git_blob": "e5f9881eb2fd840dc5aebaa85a0525d074945d0b",
+      "bytes": 4585,
+      "sha256": "2a0a134881340d414b6ccfc70f289c587fee07cc6801d7ffe9034dfbe658dc6d",
+      "lines": 122
+    },
+    {
+      "path": "QUANTIZATION_BRIDGE_ZH.md",
+      "git_blob": "cc8f57e164865b94dc454e368417bdab0e8abe4c",
+      "bytes": 6299,
+      "sha256": "99d5abc9c866315c55088ac6e0e895eef075e615364462c800928d6c930fa103",
+      "lines": 106
+    }
+  ],
+  "unchanged_native_selectors": [
+    {
+      "path": "bounded_odds_r20.hepta",
+      "git_blob": "b9afa4e5c40402df7c14dade12d1727e0067224b",
+      "bytes": 9547,
+      "sha256": "aa3a2b092b05b0c980f19c16419f9c8d9cca503186a0b4061dbd8a5192c952b6"
+    },
+    {
+      "path": "bounded_odds_r20.core.json",
+      "git_blob": "e7ca732cfe732314346e547ac75cb9011a9b8d5e",
+      "bytes": 60086,
+      "sha256": "4822fb985298ca187a677ca4694d4f4c590ddbf7afb3e821880a6bce555b6f77"
+    },
+    {
+      "path": "bounded_odds_r21.hepta",
+      "git_blob": "2ec8962b8140c7bd4b596119af31db8eb9828a03",
+      "bytes": 9547,
+      "sha256": "283f5feecdc53b10a86755941f1cff66fcc172a5264d2cb3f778b821ade989c4"
+    },
+    {
+      "path": "bounded_odds_r21.core.json",
+      "git_blob": "653cd7216fc2fe45bb227ee6226ac2ef88cbbbee",
+      "bytes": 60086,
+      "sha256": "6950de5b66f54e54d08def73e4b3837de951073dee2ddb1bc242de7adf741891"
+    }
+  ],
+  "unchanged_native_oracle": {
+    "git_blob": "3ee910a72d6622c60ef9ac1d63c7a81d22c3a7c7",
+    "bytes": 8170,
+    "sha256": "52a4e8cf624ee2e9c3fff1597a89b551e129f757d0a2b27bcf688ae0df11f9b5"
+  },
+  "native_cohort_unchanged": {
+    "native_calls": 830,
+    "VM_calls": 830,
+    "pre_FFI_host_rejections": 15
+  },
+  "source_lineage": {
+    "previous_blob": "28175dea5395d7a780443cca68672096aeff05e9",
+    "change": "delete unused future annotations import to satisfy owning Python rule; all function/class bodies unchanged",
+    "verified_by": "exact JavaScript string inverse, no Python AST/import"
+  },
+  "scope": {
+    "local_interval_arguments_only": true,
+    "bounds_valid_not_supplied": true,
+    "provenance_not_proved": true,
+    "global_Bellman_bound_not_supplied": true,
+    "test_plan_unexecuted": true
+  }
+}
