@@ -288,6 +288,17 @@ pub struct VerifiedRecoveryReconciliationReceipt {
 }
 
 impl VerifiedRecoveryReconciliationReceipt {
+    /// Recheck this signed recovery capability's own window at final use.
+    /// The historical dispatch window is intentionally independent.
+    pub fn assert_valid_at(&self, now_unix_ms: u64) -> Result<(), RecoveryContractError> {
+        validate_fresh_window(
+            now_unix_ms,
+            self.receipt.issued_at_unix_ms,
+            self.receipt.expires_at_unix_ms,
+            MAX_RECEIPT_LIFETIME_MS,
+        )
+    }
+
     pub fn receipt(&self) -> &RecoveryReconciliationReceipt {
         &self.receipt
     }
@@ -380,6 +391,17 @@ pub struct VerifiedRecoveryRetirement {
 }
 
 impl VerifiedRecoveryRetirement {
+    /// Recheck this signed recovery capability's own window at final use.
+    /// The historical dispatch window is intentionally independent.
+    pub fn assert_valid_at(&self, now_unix_ms: u64) -> Result<(), RecoveryContractError> {
+        validate_fresh_window(
+            now_unix_ms,
+            self.retirement.issued_at_unix_ms,
+            self.retirement.expires_at_unix_ms,
+            MAX_RETIREMENT_LIFETIME_MS,
+        )
+    }
+
     pub fn retirement(&self) -> &RecoveryIndeterminateRetirement {
         &self.retirement
     }

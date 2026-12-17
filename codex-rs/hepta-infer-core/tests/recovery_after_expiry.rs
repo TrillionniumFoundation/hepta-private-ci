@@ -18,6 +18,7 @@ use codex_hepta_infer_core::control_contracts::TrustKey;
 use codex_hepta_infer_core::control_contracts::TrustRole;
 use codex_hepta_infer_core::control_contracts::verify_execution_plan;
 use codex_hepta_infer_core::durable_control::DurableInferenceControl;
+use codex_hepta_infer_core::durable_control::Error as DurableError;
 use codex_hepta_infer_core::durable_control::native::NativeBoundaryStatus;
 use codex_hepta_infer_core::durable_control::native::NativeDispatch;
 use codex_hepta_infer_core::durable_control::native::NativeOwnerAuthority;
@@ -25,6 +26,7 @@ use codex_hepta_infer_core::durable_control::native::NativeRequest;
 use codex_hepta_infer_core::durable_control::native::NativeReservationState;
 use codex_hepta_infer_core::durable_control::native::NativeRunOutput;
 use codex_hepta_infer_core::durable_control::native::NativeRunStatus;
+use codex_hepta_infer_core::recovery_contracts::RecoveryContractError;
 use codex_hepta_infer_core::recovery_contracts::RecoveryIndeterminateRetirement;
 use codex_hepta_infer_core::recovery_contracts::RecoveryReconciliationReceipt;
 use codex_hepta_infer_core::recovery_contracts::SignedRecoveryIndeterminateRetirement;
@@ -34,6 +36,7 @@ use codex_hepta_infer_core::recovery_contracts::verify_recovery_reconciliation_r
 use codex_hepta_infer_core::recovery_contracts::verify_recovery_retirement;
 use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
+use pretty_assertions::assert_eq;
 use serde::Serialize;
 use sha2::Digest;
 use sha2::Sha256;
@@ -404,8 +407,22 @@ fn fresh_rotated_terminal_receipt_releases_after_dispatch_lease_expiry() {
         &signed,
     )
     .unwrap();
+    let before = fs::read(&paths.journal).unwrap();
+    for (apply_at, expected) in [
+        (RECOVERY_NOW - 2, RecoveryContractError::NotYetValid),
+        (RECOVERY_NOW + 100, RecoveryContractError::Expired),
+        (RECOVERY_NOW + 101, RecoveryContractError::Expired),
+    ] {
+        assert_eq!(verified.assert_valid_at(apply_at), Err(expected));
+        assert_eq!(
+            control.reconcile_native_recovery("request-1", &recovery_plan, apply_at, &verified),
+            Err(DurableError::InvalidTime)
+        );
+        assert_eq!(control.native_record("request-1"), Some(&held));
+        assert_eq!(fs::read(&paths.journal).unwrap(), before);
+    }
     let released = control
-        .reconcile_native_recovery("request-1", &recovery_plan, &verified)
+        .reconcile_native_recovery("request-1", &recovery_plan, RECOVERY_NOW, &verified)
         .unwrap();
     assert_eq!(released.state, NativeReservationState::Released);
     assert_eq!(released.reconciliation.unwrap().terminal_sequence, 9);
@@ -456,8 +473,27 @@ fn fresh_rotated_dual_control_retirement_releases_after_lease_expiry() {
     let verified =
         verify_recovery_retirement(RECOVERY_NOW, &fixture.trust_keys, &recovery_plan, &signed)
             .unwrap();
+    let before = fs::read(&paths.journal).unwrap();
+    for (apply_at, expected) in [
+        (RECOVERY_NOW - 2, RecoveryContractError::NotYetValid),
+        (RECOVERY_NOW + 100, RecoveryContractError::Expired),
+        (RECOVERY_NOW + 101, RecoveryContractError::Expired),
+    ] {
+        assert_eq!(verified.assert_valid_at(apply_at), Err(expected));
+        assert_eq!(
+            control.retire_native_indeterminate_recovery(
+                "request-2",
+                &recovery_plan,
+                apply_at,
+                &verified
+            ),
+            Err(DurableError::InvalidTime)
+        );
+        assert_eq!(control.native_record("request-2"), Some(&held));
+        assert_eq!(fs::read(&paths.journal).unwrap(), before);
+    }
     let released = control
-        .retire_native_indeterminate_recovery("request-2", &recovery_plan, &verified)
+        .retire_native_indeterminate_recovery("request-2", &recovery_plan, RECOVERY_NOW, &verified)
         .unwrap();
     assert_eq!(released.state, NativeReservationState::Released);
     assert_eq!(

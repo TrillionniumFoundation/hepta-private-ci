@@ -38,14 +38,19 @@ impl DurableInferenceControl {
     /// Apply fresh signed terminal/usage evidence to a historical execution.
     /// The original dispatch lease may have expired, but every historical
     /// identity and the current receipt signature is re-verified before this
-    /// method is called. The durable pre-effect quota remains authoritative for
+    /// method is called. Its own signed time window is checked again here.
+    /// The durable pre-effect quota remains authoritative for
     /// settlement even after its dispatch window expires.
     pub fn reconcile_native_recovery(
         &mut self,
         request_id: &str,
         plan: &crate::recovery_contracts::RecoveryExecutionPlan,
+        now_unix_ms: u64,
         verified: &crate::recovery_contracts::VerifiedRecoveryReconciliationReceipt,
     ) -> Result<NativeRunRecord, Error> {
+        verified
+            .assert_valid_at(now_unix_ms)
+            .map_err(|_| Error::InvalidTime)?;
         self.assert_native_recovery_plan_identity(request_id, plan)?;
         let record = self
             .native
@@ -149,8 +154,12 @@ impl DurableInferenceControl {
         &mut self,
         request_id: &str,
         plan: &crate::recovery_contracts::RecoveryExecutionPlan,
+        now_unix_ms: u64,
         verified: &crate::recovery_contracts::VerifiedRecoveryRetirement,
     ) -> Result<NativeRunRecord, Error> {
+        verified
+            .assert_valid_at(now_unix_ms)
+            .map_err(|_| Error::InvalidTime)?;
         self.assert_native_recovery_plan_identity(request_id, plan)?;
         let record = self
             .native
