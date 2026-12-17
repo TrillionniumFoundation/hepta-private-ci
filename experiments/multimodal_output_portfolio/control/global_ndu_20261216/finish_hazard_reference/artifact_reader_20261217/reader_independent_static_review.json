@@ -1,0 +1,36 @@
+{
+  "schema": "hepta.muni-euler-artifact-reader-static-review.v1",
+  "reviewer": "control_theory",
+  "sources": {
+    "reader_git_blob": "0d7518494ab084023522de9f4cfde2217b93bb46",
+    "supervisor_git_blob": "5bf14cd9ad825f1d6eae4b46482d6cd8563b6047",
+    "source_manifest_git_blob": "09ad84fc57792233e66e4b6d347ecc1d27608973"
+  },
+  "scope": {
+    "reader_full_text_read": true,
+    "supervisor_three_predicates_compared_as_text": true,
+    "reader_executed": false,
+    "actual_zip_processed_here": false,
+    "archived_code_executed": false,
+    "torch_imported": false,
+    "scientific_trials": 0
+  },
+  "checks": [
+    "Independent hard-coded original ZIP length/SHA256 anchor precedes archive parsing; immutable manifest Git/SHA256 anchor precedes source identity checks.",
+    "ZIP member count, duplicate names, canonical relative paths, entry types, encryption/compression, per-member and aggregate expansion bounds are checked; sources are never extracted and executed.",
+    "Actual regular-file membership must equal the preserved inventory; every member hash and all 18 independently anchored source identities are checked.",
+    "Execution commit/run/attempt and immutable source manifests agree across preflight, install and gate receipts; individual command receipts/log identities and final result identity are linked.",
+    "The gate's saved observed limits are checked for 1 CPU, 4 GiB, CPU 90/100, nice 15, no core, no optimization and 120-second wall. Installation retains its separate 240-second aggregate deadline.",
+    "Installed wheel hashes/versions, actual formatting command arguments and zero return codes are checked.",
+    "The three checked_precision, good_report and validate_result function blocks are text-identical to frozen supervisor 5bf14cd9; this is JSON revalidation of the original evidence, not a second independent numerical implementation.",
+    "Saved JSON validation retains pure paid-field report status=open, 15 online terminals, 5 nondegenerate forced paths, 8 retained failures, 15 domain rejects and the reported 202 engineering probe dispatches.",
+    "Failure handling forces actual_uploaded_zip_verified=false, preserves traceback, and writes a new create-only review directory."
+  ],
+  "blocking_findings": [],
+  "limitations": [
+    "This static record does not establish that the downloaded ZIP has been read or that the reader has run.",
+    "The external artifact download anchor and CI run identity must originate from the parent's real acquisition evidence; the self-contained inventory is not the external trust anchor.",
+    "Pure result predicates are explicitly reused, and neither archived source execution nor natural-model quality verification occurs."
+  ],
+  "conclusion": "No remaining static envelope, identity, result-schema or false-positive blocker found within the fixed artifact-reader scope."
+}
