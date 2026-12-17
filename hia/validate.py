@@ -28,6 +28,7 @@ import tomllib
 import xml.etree.ElementTree as ET
 
 
+import agentd_fixture_policy
 from consumer_manifest import select_consumers
 from crash_fixture_policy import admit_result, has_fixture, prepare_selection
 import memory_fixture_policy
@@ -193,12 +194,15 @@ def junit_result(path, log, selection=None):
                 "nextest JUnit test count differs from actual case records")
         require(all(int(suite.get(k, "0")) == 0 for k in ("failures", "errors", "skipped")),
                 "nextest JUnit contains unsuccessful suite counts")
-    # Ordinary owners run every test. A reviewed crash worker is driven only by
-    # its required parents; its compiled identity and actual JUnit selection must match.
+    # Ordinary owners run every test. Reviewed fixture/profile selections must
+    # match their actual compiled identities, JUnit cases and precise skip counts.
     skipped = re.findall(r"(\d+)\s+(?:tests?\s+)?skipped\b", log.read_text(errors="replace"))
     result = {"tests": len(cases), "junit": str(path), "sha256": sha(path)}
     if selection is None:
         require(not any(int(n) for n in skipped), "nextest reported skipped tests")
+    elif selection.get("schema") == agentd_fixture_policy.SELECTION_SCHEMA:
+        result.update(agentd_fixture_policy.admit_result(selection, cases, skipped,
+                                                        log.read_text(errors="replace")))
     else:
         result.update(admit_result(selection, cases, skipped))
     return result
@@ -271,16 +275,60 @@ class Run:
         return 0 if passed else 1
 
 
-def owner_command(package, native, config):
+def owner_command(package, native, config, agentd_selection=None):
     args = ["just", "test", "-p", package, "--locked", "--config-file", str(config),
             "--profile", "local", "--ignore-default-filter", "--no-tests", "fail", "--retries", "0"]
     if package == memory_fixture_policy.PACKAGE:
         args.extend(memory_fixture_policy.command_arguments())
+    elif package == agentd_fixture_policy.PACKAGE:
+        require(agentd_selection is not None, "Agentd requires its compiled profile selection")
+        args.extend(agentd_fixture_policy.command_arguments(agentd_selection))
     elif not has_fixture(package):
         args.extend(["--run-ignored", "all"])
     if native:
         args.extend(["--features", f"{package}/hia-native"])
     return args
+
+
+def agentd_owner_tests(run, repo, native, config, environment, dependencies, junit):
+    """Keep incompatible Agentd writer profiles separate and require their full union."""
+    policy = agentd_fixture_policy
+    prefix = ("native-" if native else "default-") + policy.PACKAGE
+    config_sha = sha(config)
+    run.summary["external_configuration_hashes"][str(config)] = config_sha
+    inventories = {}
+    for profile in policy.PROFILES:
+        name = prefix + "-" + profile + "-selection"
+        def inventory_result(item, current=profile):
+            require(sha(config) == config_sha, "Agentd nextest configuration changed")
+            return policy.admit_inventory(repo, Path(item["stdout"]), current)
+        inventories[profile] = run.stage(name, policy.inventory_command(profile, native, config),
+            cwd=repo / "codex-rs", env=environment, depends=dependencies, check=inventory_result)
+    planned = run.stage(prefix + "-offline-plan", depends=tuple(inventories.values()),
+        check=lambda _: policy.plan_selections({profile: item["result"]
+                                                for profile, item in inventories.items()}))
+    results = {}
+    for profile in policy.PROFILES:
+        name = prefix + "-" + profile
+        if planned["status"] != "passed":
+            results[profile] = run.stage(name, depends=(planned,))
+            continue
+        selection = planned["result"]["profiles"][profile]
+        admitted = run.stage(name + "-configuration-admission", depends=(planned,),
+            check=lambda _: require(sha(config) == config_sha, "Agentd nextest configuration changed"))
+        if junit.exists():
+            shutil.copyfile(junit, run.output / "reports" / f"{name}-previous.xml")
+            junit.unlink()
+        def result(item, current=selection, stage_name=name):
+            saved = run.output / "reports" / f"{stage_name}.xml"
+            shutil.copyfile(junit, saved)
+            require(sha(config) == config_sha, "Agentd nextest configuration changed")
+            return junit_result(saved, Path(item["stderr"]), current)
+        results[profile] = run.stage(name, owner_command(policy.PACKAGE, native, config, selection),
+            cwd=repo / "codex-rs", env=environment, check=result, depends=(planned, admitted))
+    run.stage(prefix + "-offline-coverage", depends=tuple(results.values()),
+        check=lambda _: policy.admit_coverage(repo, planned["result"],
+                            {profile: item["result"] for profile, item in results.items()}))
 
 
 def owner_tests(run, repo, owners, native, config, environment, dependencies, runtime_support=None):
@@ -294,6 +342,9 @@ def owner_tests(run, repo, owners, native, config, environment, dependencies, ru
     for owner in owners:
         env = owner_environment(environment, owner["package"], runtime_support)
         deps = owner_dependencies(dependencies, owner["package"], runtime_support)
+        if owner["package"] == agentd_fixture_policy.PACKAGE:
+            agentd_owner_tests(run, repo, native, config, env, deps, junit)
+            continue
         name = f"{mode}-{owner['package']}"
         owner_config = config
         owner_config_sha256 = None

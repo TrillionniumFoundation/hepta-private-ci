@@ -778,6 +778,16 @@
               "path": "codex-rs/hepta-types"
             }
           ]
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-types",
+              "path": "codex-rs/hepta-types"
+            }
+          ]
         }
       ],
       "raw_abi_gate": "test_types_fixed_abi.py",
@@ -860,6 +870,16 @@
               "path": "codex-rs/hepta-types"
             }
           ]
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-types",
+              "path": "codex-rs/hepta-types"
+            }
+          ]
         }
       ],
       "raw_abi_gate": "test_types_identity_abi.py",
@@ -915,6 +935,20 @@
               "path": "codex-rs/hepta-operations"
             }
           ]
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-memory",
+              "path": "codex-rs/hepta-memory"
+            },
+            {
+              "package": "codex-hepta-operations",
+              "path": "codex-rs/hepta-operations"
+            }
+          ]
         }
       ],
       "raw_abi_gate": "test_operations_lease_snapshot_abi.py",
@@ -937,6 +971,16 @@
         {
           "package": "codex-hepta-objective",
           "path": "codex-rs/hepta-objective"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-objective",
+              "path": "codex-rs/hepta-objective"
+            }
+          ]
         }
       ],
       "raw_abi_gate": "test_objective_feasibility_abi.py",
@@ -959,6 +1003,16 @@
         {
           "package": "codex-hepta-memory",
           "path": "codex-rs/hepta-memory"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-memory",
+              "path": "codex-rs/hepta-memory"
+            }
+          ]
         }
       ],
       "raw_abi_gate": "test_cognitive_revision_abi.py",
@@ -991,6 +1045,20 @@
               "path": "codex-rs/hepta-operations"
             }
           ]
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-memory",
+              "path": "codex-rs/hepta-memory"
+            },
+            {
+              "package": "codex-hepta-operations",
+              "path": "codex-rs/hepta-operations"
+            }
+          ]
         }
       ],
       "raw_abi_gate": "test_operations_claim_transition_abi.py",
@@ -1013,6 +1081,16 @@
         {
           "package": "codex-hepta-memory",
           "path": "codex-rs/hepta-memory"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-memory",
+              "path": "codex-rs/hepta-memory"
+            }
+          ]
         }
       ],
       "raw_abi_gate": "test_cognitive_retrieval_rank_abi.py",
