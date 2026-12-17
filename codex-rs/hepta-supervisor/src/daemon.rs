@@ -291,8 +291,24 @@ async fn run_supervisord_inner_with_metrics(
             tokio::select! {
                 _ = tick_cancellation.cancelled() => return,
                 _ = interval.tick() => {
-                    let faults = tick_state.supervisor.lock(SupervisorLockClass::Tick).await.tick(Instant::now()).faults;
-                    tick_state.observed_faults.fetch_add(faults.len() as u64, Ordering::Relaxed);
+                    let agent_ids = tick_state
+                        .supervisor
+                        .lock(SupervisorLockClass::Tick)
+                        .await
+                        .agent_ids();
+                    for agent_id in agent_ids {
+                        if tick_cancellation.is_cancelled() {
+                            return;
+                        }
+                        let faults = {
+                            let mut supervisor =
+                                tick_state.supervisor.lock(SupervisorLockClass::Tick).await;
+                            supervisor.tick_agent(&agent_id, Instant::now()).faults
+                        };
+                        tick_state.observed_faults.fetch_add(faults.len() as u64, Ordering::Relaxed);
+                        // Let control requests enter between complete owner transitions.
+                        tokio::task::yield_now().await;
+                    }
                 }
             }
         }

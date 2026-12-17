@@ -43,7 +43,7 @@ use crate::AgentdPayload;
 use crate::LifecycleSnapshot;
 use crate::RunPhase;
 
-fn fixture() -> anyhow::Result<(tempfile::TempDir, FleetRegistry, AgentdState)> {
+fn starting_fixture() -> anyhow::Result<(tempfile::TempDir, FleetRegistry, AgentdState)> {
     let temp = tempfile::tempdir()?;
     let root = temp.path().canonicalize()?;
     #[cfg(unix)]
@@ -78,6 +78,11 @@ fn fixture() -> anyhow::Result<(tempfile::TempDir, FleetRegistry, AgentdState)> 
         app_server_socket: record.layout.app_server_socket().to_path_buf(),
     };
     let state = AgentdState::new(identity, registry.clone(), /*event_capacity*/ 16)?;
+    Ok((temp, registry, state))
+}
+
+fn fixture() -> anyhow::Result<(tempfile::TempDir, FleetRegistry, AgentdState)> {
+    let (temp, registry, state) = starting_fixture()?;
     registry.compare_and_transition(
         &state.identity.agent_id,
         /*expected_generation*/ 1,
@@ -745,7 +750,7 @@ async fn delayed_generation_observation_cannot_undo_a_newer_drain() -> anyhow::R
         )
     };
     assert!(matches!(
-        state.apply_generation_observation(Ok(prior)),
+        state.apply_generation_observation(before.0, Ok(prior)),
         Err(AgentdError::GenerationFenced(_))
     ));
     let after = {
@@ -758,5 +763,147 @@ async fn delayed_generation_observation_cannot_undo_a_newer_drain() -> anyhow::R
     };
     assert_eq!(after, before);
     assert_eq!(after, (3, AgentLifecycle::Draining, false));
+    Ok(())
+}
+
+#[tokio::test]
+async fn overlapping_generation_observations_preserve_newer_readiness_and_drain()
+-> anyhow::Result<()> {
+    let (_temp, registry, state) = starting_fixture()?;
+    let cognitive = CognitiveStore::open(&state.identity.layout).await?;
+    state.attach_cognitive_store(Arc::new(cognitive))?;
+    state.mark_runtime_prerequisites_ready()?;
+    state.mark_app_server_ready()?;
+
+    for (next_lifecycle, expected_generation, expected_ready) in [
+        (AgentLifecycle::Running, 2, true),
+        (AgentLifecycle::Draining, 3, false),
+    ] {
+        // Stop the first refresh at the exact read/apply boundary. A second
+        // refresh observes and applies the real durable successor first.
+        let generation_before_read = state
+            .runtime
+            .lock()
+            .map_err(poisoned_state)?
+            .current_generation;
+        let prior = registry.load_agent(&state.identity.agent_id)?;
+        registry.compare_and_transition(
+            &state.identity.agent_id,
+            generation_before_read,
+            next_lifecycle,
+        )?;
+        state.refresh_generation_async().await?;
+        let before = {
+            let runtime = state.runtime.lock().map_err(poisoned_state)?;
+            (
+                runtime.current_generation,
+                runtime.lifecycle,
+                runtime.app_server_ready,
+                runtime.required_ports_ready,
+                runtime.admission_open,
+                runtime.fenced,
+            )
+        };
+        assert_eq!(
+            before,
+            (
+                expected_generation,
+                next_lifecycle,
+                expected_ready,
+                expected_ready,
+                expected_ready,
+                false,
+            )
+        );
+
+        // Overlap does not excuse an identity/resource mismatch. These checks
+        // must precede the no-mutation branch for an older valid generation.
+        let mut invalid = prior.clone();
+        invalid.manifest.resources.turn_queue_capacity += 1;
+        assert!(matches!(
+            state.apply_generation_observation(generation_before_read, Ok(invalid)),
+            Err(AgentdError::GenerationFenced(_))
+        ));
+        assert_eq!(
+            state.apply_generation_observation(generation_before_read, Ok(prior))?,
+            GenerationObservationOutcome::Superseded
+        );
+        // The actual refresh must complete a fresh owner read before success.
+        state.refresh_generation_async().await?;
+        let after = {
+            let runtime = state.runtime.lock().map_err(poisoned_state)?;
+            (
+                runtime.current_generation,
+                runtime.lifecycle,
+                runtime.app_server_ready,
+                runtime.required_ports_ready,
+                runtime.admission_open,
+                runtime.fenced,
+            )
+        };
+        assert_eq!(after, before);
+    }
+    Ok(())
+}
+
+#[tokio::test(flavor = "current_thread")]
+async fn queued_generation_observation_does_not_hide_a_durable_regression() -> anyhow::Result<()> {
+    let (_temp, registry, state) = starting_fixture()?;
+    let held = Arc::clone(&state.generation_reads)
+        .acquire_many_owned(u32::try_from(generation_read::CAPACITY)?)
+        .await?;
+    let observation = state.refresh_generation_async();
+    tokio::pin!(observation);
+    // Poll the actual public refresh through its watermark capture. All read
+    // permits are held, so it must stop before starting its owner observation.
+    std::future::poll_fn(|context| {
+        assert!(matches!(
+            std::future::Future::poll(observation.as_mut(), context),
+            std::task::Poll::Pending
+        ));
+        std::task::Poll::Ready(())
+    })
+    .await;
+
+    let running = registry.compare_and_transition(
+        &state.identity.agent_id,
+        /*expected_generation*/ 1,
+        AgentLifecycle::Running,
+    )?;
+    // The synchronous observer applies the successor while the original async
+    // refresh remains queued. It does not use the async read permits.
+    state.refresh_generation()?;
+    let generation = running.generation;
+    fs::remove_file(
+        state
+            .identity
+            .run_root
+            .join(format!("lifecycle-{generation:020}.json")),
+    )?;
+    let regressed = registry.load_agent(&state.identity.agent_id)?;
+    assert_eq!(
+        (regressed.lifecycle.generation, regressed.lifecycle.lifecycle),
+        (1, AgentLifecycle::Starting)
+    );
+
+    drop(held);
+    // This SAME future first reads Starting with its old watermark, receives
+    // Superseded, then must read again with Running as its watermark and fail.
+    // Treating Superseded as success would make this assertion fail.
+    assert!(matches!(
+        observation.await,
+        Err(AgentdError::GenerationFenced(message))
+            if message == "agent lifecycle observation predates the applied generation"
+    ));
+    assert!(matches!(
+        state.refresh_generation(),
+        Err(AgentdError::GenerationFenced(message))
+            if message == "agent lifecycle observation predates the applied generation"
+    ));
+    let runtime = state.runtime.lock().map_err(poisoned_state)?;
+    assert_eq!(
+        (runtime.current_generation, runtime.lifecycle),
+        (generation, AgentLifecycle::Running)
+    );
     Ok(())
 }
