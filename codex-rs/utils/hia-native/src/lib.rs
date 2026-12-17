@@ -65,7 +65,8 @@ impl Error for NativeAbiError {}
     feature = "context-v1-selection",
     feature = "cognitive-context-delivery",
     feature = "ndu-pareto",
-    feature = "numeric-rescale"
+    feature = "numeric-rescale",
+    feature = "neuron-sparse"
 ))]
 mod borrowed;
 #[cfg(feature = "wire-negotiation")]
@@ -146,3 +147,8 @@ pub use numeric_rescale::numeric_rescale;
 
 #[cfg(feature = "fd-transfer")]
 pub mod fd_transfer;
+
+#[cfg(feature = "neuron-sparse")]
+mod neuron_sparse;
+#[cfg(feature = "neuron-sparse")]
+pub use neuron_sparse::neuron_sparse;
