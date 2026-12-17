@@ -329,3 +329,42 @@ job enforces the cap.
 No generation success or quality value is asserted by this prospective
 contract. Failure preserves partial artifacts with complete=false. All36plans
 are required; a completed subset is not presented as the full pilot.
+
+## Prospective precision admission amendment (2026-12-17)
+
+This amendment is frozen before the first natural quality output. It changes
+precision admission and its recorded evidence, not the eight images, 36 plans,
+seeds, grids, CFG, metrics, model weights, cost formulas or resource limits.
+
+Both admission and science use the same source-bound quality_precision.py.
+They explicitly select highest float32 matmul precision and check the effective
+flags, with CPU/CUDA autocast disabled and CUDA matmul/cuDNN TF32 disabled.
+On cpu_reference, MKLDNN matmul and convolution must both report ieee:
+the MUNI MLP uses matmul and CLIP's patch embedding includes Conv2d.
+No undeclared none, high, medium, BF16 or TF32 setting is accepted for these
+CPU operations. No mixed-API exception is swallowed as a successful admission.
+
+This distinction is pinned to PyTorch v2.14.1 Context.cpp
+(blob1198069340f1c51765938e15a28a6af34f1dac02), Context.h
+(blob5e60f3db9b0eb2363c2ac68a12c4b7b49efa1d23), and the MKLDNN backend
+(blob6c7326496a50727ad782e51891d245fc996908ba). The legacy CUDA allow_tf32
+setter alone does not update MKLDNN matmul; highest does. MKLDNN convolution
+has a separate effective precision setting. Its legacy allow_tf32 field is
+not used as a substitute for the CPU per-operation settings.
+
+Admission records the actual profile and binds the helper's bytes. Science
+requires a new matching admission, explicitly configures its own process, and
+checks precision at the existing cooperative guards, before/after the image
+encoder and every flow call, and after the CLIP call. These are boundary
+checks, not a claim to detect transient internal changes that are restored
+before a check. No extra neural forwards, optimizer steps or random draws are
+introduced. Guard overhead counts toward the original science time limit.
+
+These settings do not change the declared native-half CLIP on cuda_t4 or
+CPU CLIP upcast, and do not claim bitwise identity between devices. A missing
+API, incompatible inherited global setting, unavailable dependency or failed
+check stops admission/execution with its original error and partial artifacts;
+there is no silent numerical fallback. The standalone scripts own their
+process configuration; they do not claim to restore arbitrary caller flags.
+Prior source and failed transfer receipts remain historical evidence. This
+pre-execution source repair is not a natural experiment or a successful run.

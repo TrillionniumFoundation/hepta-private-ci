@@ -10,9 +10,10 @@ import time
 import traceback
 
 import quality_contract as C
+import quality_precision as P
 
 SOURCE_NAMES = ("PROTOCOL.md", "ACQUISITION_PROTOCOL.md", "SMALL_ASSET_RECOVERY_PROTOCOL.md", "CLIP_RANGE_PROTOCOL.md",
-                "quality_contract.py", "quality_components.py", "quality_metrics.py",
+                "quality_contract.py", "quality_components.py", "quality_metrics.py", "quality_precision.py",
                 "run_quality.py", "admit_quality.py", "image_assets.json", "cost_plan.json",
                 "prerequisite_summary.json", "upstream/clip_model.py", "upstream/clip_loader.py",
                 "upstream/CLIP_LICENSE")
@@ -48,6 +49,7 @@ def main(a):
             raise AssertionError("Reviewed CPU Torch identity")
         if route == "cuda_t4" and (not torch.cuda.is_available() or "T4" not in torch.cuda.get_device_name(0)):
             raise AssertionError("Actual normal T4 admission")
+        report["precision_profile"] = P.configure(torch, route)
         package_paths = {"torch": torch.__file__, "torchvision": torchvision.__file__,
                          "numpy": numpy.__file__, "Pillow": PIL.__file__, "einops": einops.__file__}
         paths = config["paths"]
@@ -100,6 +102,8 @@ def main(a):
                 mem[k.rstrip(":")] = int(value) * 1024
         if mem["MemAvailable"] < C.ROUTES[route]["memory_max_bytes"]:
             raise RuntimeError("Current available memory below explicit job cap")
+        if P.check(torch, route) != report["precision_profile"]:
+            raise AssertionError("Precision changed during asset admission")
         report.update(route=route, resource_contract=C.ROUTES[route], package_versions=versions,
                       package_module_paths=package_paths, paths=paths,
                       scientific_output=str(scientific_output.resolve()),
