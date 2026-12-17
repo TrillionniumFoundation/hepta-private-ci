@@ -1331,3 +1331,6 @@ mod worker_lifecycle;
 
 #[path = "intelligence_prepared_integrity_tests.rs"]
 mod prepared_integrity;
+
+#[path = "intelligence_product_observability_tests.rs"]
+mod observability;

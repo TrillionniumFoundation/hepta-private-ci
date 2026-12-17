@@ -499,12 +499,11 @@ impl AgentdState {
                     snapshot.generation,
                     &snapshot.fence_digest,
                 )?;
-                let receipt = self
-                    .runs
-                    .lock()
-                    .map_err(poisoned_state)?
+                let mut runs = self.runs.lock().map_err(poisoned_state)?;
+                let receipt = runs
                     .start_run(now_ms()?, internal_run_snapshot(snapshot))
                     .map_err(run_error)?;
+                self.observe_intelligence_receipt(&receipt);
                 AgentdPayload::RunReceipt(wire_run_receipt(receipt))
             }
             crate::AgentdMethod::RunAttachContext {
@@ -518,16 +517,15 @@ impl AgentdState {
                     attachment.generation,
                     &attachment.fence_digest,
                 )?;
-                let receipt = self
-                    .runs
-                    .lock()
-                    .map_err(poisoned_state)?
+                let mut runs = self.runs.lock().map_err(poisoned_state)?;
+                let receipt = runs
                     .attach_context(
                         now_ms()?,
                         expected_revision,
                         internal_context_attachment(attachment),
                     )
                     .map_err(run_error)?;
+                self.observe_intelligence_receipt(&receipt);
                 AgentdPayload::RunReceipt(wire_run_receipt(receipt))
             }
             crate::AgentdMethod::RunMarkDispatched {
@@ -535,12 +533,11 @@ impl AgentdState {
                 expected_revision,
             } => {
                 require_run_admission_ready(lifecycle, app_server_ready, fenced)?;
-                let receipt = self
-                    .runs
-                    .lock()
-                    .map_err(poisoned_state)?
+                let mut runs = self.runs.lock().map_err(poisoned_state)?;
+                let receipt = runs
                     .mark_dispatched(now_ms()?, &run_id, expected_revision)
                     .map_err(run_error)?;
+                self.observe_intelligence_receipt(&receipt);
                 AgentdPayload::RunReceipt(wire_run_receipt(receipt))
             }
             crate::AgentdMethod::RunCancel {
@@ -549,12 +546,11 @@ impl AgentdState {
                 reason,
             } => {
                 require_run_reconciliation_ready(lifecycle, fenced)?;
-                let (disposition, receipt) = self
-                    .runs
-                    .lock()
-                    .map_err(poisoned_state)?
+                let mut runs = self.runs.lock().map_err(poisoned_state)?;
+                let (disposition, receipt) = runs
                     .cancel_run(now_ms()?, &run_id, expected_revision, &reason)
                     .map_err(run_error)?;
+                self.observe_intelligence_receipt(&receipt);
                 AgentdPayload::RunCancellation(crate::AgentRunCancellation {
                     disposition: wire_cancellation_disposition(disposition),
                     receipt: wire_run_receipt(receipt),
@@ -567,10 +563,8 @@ impl AgentdState {
                 terminal_observed,
             } => {
                 require_run_reconciliation_ready(lifecycle, fenced)?;
-                let receipt = self
-                    .runs
-                    .lock()
-                    .map_err(poisoned_state)?
+                let mut runs = self.runs.lock().map_err(poisoned_state)?;
+                let receipt = runs
                     .observe_terminal(
                         &run_id,
                         expected_revision,
@@ -578,29 +572,30 @@ impl AgentdState {
                         terminal_observed,
                     )
                     .map_err(run_error)?;
+                self.observe_intelligence_receipt(&receipt);
                 AgentdPayload::RunReceipt(wire_run_receipt(receipt))
             }
             crate::AgentdMethod::RunStatus { run_id } => {
                 require_run_reconciliation_ready(lifecycle, fenced)?;
-                let run = self
-                    .runs
-                    .lock()
-                    .map_err(poisoned_state)?
-                    .run(&run_id)
-                    .map(wire_run_receipt);
-                AgentdPayload::RunStatus { run }
+                let runs = self.runs.lock().map_err(poisoned_state)?;
+                let run = runs.run(&run_id);
+                if let Some(receipt) = &run {
+                    self.observe_intelligence_receipt(receipt);
+                }
+                AgentdPayload::RunStatus {
+                    run: run.map(wire_run_receipt),
+                }
             }
             crate::AgentdMethod::RunReleaseClosed {
                 run_id,
                 expected_revision,
             } => {
                 require_run_reconciliation_ready(lifecycle, fenced)?;
-                let receipt = self
-                    .runs
-                    .lock()
-                    .map_err(poisoned_state)?
+                let mut runs = self.runs.lock().map_err(poisoned_state)?;
+                let receipt = runs
                     .remove_closed_run(&run_id, expected_revision)
                     .map_err(run_error)?;
+                self.observe_intelligence_receipt(&receipt);
                 AgentdPayload::RunReceipt(wire_run_receipt(receipt))
             }
             crate::AgentdMethod::AutomationCreate { draft } => {

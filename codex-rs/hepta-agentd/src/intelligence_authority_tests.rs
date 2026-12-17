@@ -232,3 +232,6 @@ fn authority_symlink_and_parent_redirect_are_rejected() {
     assert_eq!(floor.current().expect("checkpoint"), checkpoint);
     assert_eq!(std::fs::read(&real).expect("source unchanged"), before);
 }
+
+#[path = "intelligence_authority_observability_tests.rs"]
+mod observability;
