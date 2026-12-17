@@ -9,12 +9,10 @@ use codex_hepta_contracts::Sha256Digest;
 use codex_hepta_paths::HeptaFleetRoot;
 use codex_hepta_contracts::AgentId;
 use tempfile::TempDir;
+use pretty_assertions::assert_eq;
 
 mod original {
-    include!(concat!(
-        env!("CARGO_MANIFEST_DIR"),
-        "/../../hia/tests/fixtures/memory_claim_transition_original.rs"
-    ));
+    include!("../../../hia/tests/fixtures/memory_claim_transition_original.rs");
 
     pub(super) async fn invalid_target(
         store: &CognitiveStore,
@@ -253,10 +251,7 @@ async fn authority_rows(store: &CognitiveStore, operation: &str) -> Vec<String> 
 
 async fn compare(cases: Vec<Case>, label: &str) {
     assert_eq!(
-        Sha256Digest::for_bytes(include_bytes!(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/../../hia/tests/fixtures/memory_claim_transition_original.rs"
-        ))).as_str(),
+        Sha256Digest::for_bytes(include_bytes!("../../../hia/tests/fixtures/memory_claim_transition_original.rs")).as_str(),
         "bfd74ed21dcf3276d5eb4327ff7e0d9b37f87256764df356b3625b36afbff556",
     );
     let temp = TempDir::new().expect("fixture directory");
@@ -325,19 +320,19 @@ async fn full_original_claim_module_matches_native_states_fences_and_replays() {
 async fn full_original_claim_module_matches_attempts_and_unsigned_to_sqlite_boundaries() {
     let mut cases = Vec::new();
     for attempt in 1..=64 {
-        let mut takeover = Case::new(0);
+        let mut takeover = Case::new(/*action*/ 0);
         takeover.head.as_mut().expect("head").attempt = attempt;
         takeover.request.owner_generation = 8;
         takeover.lease_generation = 8;
         takeover.now = 1200;
         cases.push(takeover);
-        let mut renew = Case::new(1);
+        let mut renew = Case::new(/*action*/ 1);
         renew.head.as_mut().expect("head").attempt = attempt;
         renew.request.attempt = attempt as u32;
         cases.push(renew);
     }
     for now in [999, 1000, 1199, 1200] {
-        let mut case = Case::new(0);
+        let mut case = Case::new(/*action*/ 0);
         case.request.owner_generation = 8;
         case.lease_generation = 8;
         case.now = now;

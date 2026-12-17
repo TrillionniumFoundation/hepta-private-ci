@@ -228,6 +228,7 @@ def verify(args, report):
             "codex-rs/hepta-memory/src/operation_claims.rs",
             "codex-rs/hepta-memory/src/operation_claim_transition_native.rs",
             "codex-rs/hepta-memory/src/operation_claim_transition_tests.rs",
+            "codex-rs/hepta-memory/src/operation_claim_transition_native_tests.rs",
             "codex-rs/utils/hia-native/src/memory_claim_transition.rs",
         ))
     bindings.update({str(path): oracle.file_digest(path) for path in paths})

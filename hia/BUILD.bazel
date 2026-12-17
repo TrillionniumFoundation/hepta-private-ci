@@ -20,3 +20,10 @@ exports_files([
     "cargo_fd_build.rs",
     "cargo_fd_elf.rs",
 ])
+
+# Exact historical implementation compiled only by the Memory differential tests.
+filegroup(
+    name = "memory_claim_transition_original_fixture",
+    srcs = ["tests/fixtures/memory_claim_transition_original.rs"],
+    visibility = ["//codex-rs/hepta-memory:__pkg__"],
+)
