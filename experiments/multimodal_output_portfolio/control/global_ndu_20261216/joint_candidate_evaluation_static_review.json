@@ -1,0 +1,29 @@
+{
+  "schema": "hepta.independent-static-review.v1",
+  "reviewer": "repo_audit",
+  "reviewed_at_utc": "2026-12-17T09:34:51Z",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "document_blob": "b6ef45f58b16e50ab40729819ae20f29f4203bec",
+  "review_scope": "Read complete 176-line contract at 9592c5c922edfafe0d59a8808583e0b23caa21ce, then read exact final one-paragraph Rao-Blackwell scope change.",
+  "conclusion": "no_static_mathematical_blocker",
+  "checks": [
+    "Joint-root paired utility uses correct bounded range and Hoeffding radius; CE-margin exponential inequality has the correct direction and width.",
+    "Fixed-prompt conditional partition cells use both arms' confidence bounds in the correct log-ratio order; population prompt generalization adds a separate one-sided outer radius.",
+    "Polynomial fallback carries paired width 4*S_d and two-arm truncation penalty 2*B_d; it does not replace conditional CE with pooled J.",
+    "Finite frozen candidate families and countable predeclared looks are covered jointly; adaptive candidate/incumbent identities are frozen before each fresh round.",
+    "Numerical error is not assumed zero; bounded failure treatment is frozen before observing results; rejected trajectories are not silently resampled.",
+    "Direct-law sampling and correct paired marginals are required; unbounded importance ratios cannot reuse bounded-outcome Hoeffding.",
+    "Final Rao-Blackwell statement explicitly conditions the paired difference on one joint coupling and one sigma-algebra.",
+    "Caption-to-image-feature is prospective and externally scored; eight-image pilot, synthetic component receipts and learnable internal decoder scores are not natural heldout quality evidence."
+  ],
+  "executed": false,
+  "imported_code": false,
+  "new_oracle_runs": 0,
+  "new_training_runs": 0,
+  "new_science_runs": 0,
+  "empirical_quality_accepted": false,
+  "remaining_contracts": [
+    "Freeze the actual candidate, data split, text assets, cost/reward domain, numerical budgets and evaluation sampler before scientific use.",
+    "Obtain the claimed finite-sample coverage under actual independence/grouping conditions; this document itself is not such an empirical result."
+  ]
+}
