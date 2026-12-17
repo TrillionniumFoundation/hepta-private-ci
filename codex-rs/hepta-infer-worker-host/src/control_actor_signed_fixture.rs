@@ -73,7 +73,7 @@ pub(super) fn terminal_output(thread_id: &str, turn_id: &str, text: &str) -> Nat
     }
 }
 
-fn digest(domain: &[u8], payload: &[u8]) -> String {
+pub(super) fn digest(domain: &[u8], payload: &[u8]) -> String {
     let mut hash = Sha256::new();
     hash.update(domain);
     hash.update((payload.len() as u64).to_be_bytes());
@@ -81,7 +81,7 @@ fn digest(domain: &[u8], payload: &[u8]) -> String {
     format!("{:x}", hash.finalize())
 }
 
-fn trust_key(key_id: &str, signer_id: &str, role: TrustRole, key: &SigningKey) -> TrustKey {
+pub(super) fn trust_key(key_id: &str, signer_id: &str, role: TrustRole, key: &SigningKey) -> TrustKey {
     TrustKey {
         key_id: key_id.to_string(),
         signer_id: signer_id.to_string(),
@@ -93,7 +93,7 @@ fn trust_key(key_id: &str, signer_id: &str, role: TrustRole, key: &SigningKey) -
     }
 }
 
-fn signature(key_id: &str, signer_id: &str, key: &SigningKey, message: &[u8]) -> ControlSignature {
+pub(super) fn signature(key_id: &str, signer_id: &str, key: &SigningKey, message: &[u8]) -> ControlSignature {
     ControlSignature {
         key_id: key_id.to_string(),
         signer_id: signer_id.to_string(),
@@ -102,11 +102,29 @@ fn signature(key_id: &str, signer_id: &str, key: &SigningKey, message: &[u8]) ->
 }
 
 pub(super) fn plan(request_id: &str, now: u64) -> VerifiedExecutionPlan {
+    plan_with_storage(request_id, now, OutputStorageMode::DigestOnly)
+}
+
+pub(super) fn plan_with_storage(
+    request_id: &str,
+    now: u64,
+    storage_mode: OutputStorageMode,
+) -> VerifiedExecutionPlan {
+    let (keys, signed) = authority_bundle(request_id, now, storage_mode);
+    let trust = ControlTrustStore::new(keys).unwrap();
+    verify_execution_plan(now, &trust, &signed).unwrap()
+}
+
+pub(super) fn authority_bundle(
+    request_id: &str,
+    now: u64,
+    storage_mode: OutputStorageMode,
+) -> (Vec<TrustKey>, SignedExecutionAuthorityBundle) {
     let manifest_key = SigningKey::from_bytes(&[1; 32]);
     let quota_key = SigningKey::from_bytes(&[2; 32]);
     let resource_key = SigningKey::from_bytes(&[3; 32]);
     let data_key = SigningKey::from_bytes(&[4; 32]);
-    let trust = ControlTrustStore::new(vec![
+    let trust = vec![
         trust_key(
             "manifest-key",
             "manifest-authority",
@@ -131,8 +149,7 @@ pub(super) fn plan(request_id: &str, now: u64) -> VerifiedExecutionPlan {
             TrustRole::DataAuthority,
             &data_key,
         ),
-    ])
-    .unwrap();
+    ];
 
     let manifest = ExecutionManifest {
         schema_version: 1,
@@ -200,11 +217,13 @@ pub(super) fn plan(request_id: &str, now: u64) -> VerifiedExecutionPlan {
             authority_id: "data-authority".to_string(),
             authority_epoch: 3,
             classification: OutputClassification::Internal,
-            storage_mode: OutputStorageMode::DigestOnly,
+            storage_mode,
             maximum_retention_ms: 120_000,
             delete_after_unix_ms: now + 60_000,
-            encryption_key_id: None,
-            encrypted_store_namespace: None,
+            encryption_key_id: (storage_mode == OutputStorageMode::ExternalEncrypted)
+                .then(|| "key-1".to_string()),
+            encrypted_store_namespace: (storage_mode == OutputStorageMode::ExternalEncrypted)
+                .then(|| "vault-1".to_string()),
         },
     };
     let message = bundle.signing_bytes().unwrap();
@@ -227,5 +246,5 @@ pub(super) fn plan(request_id: &str, now: u64) -> VerifiedExecutionPlan {
             signature("data-key", "data-authority", &data_key, &message),
         ],
     };
-    verify_execution_plan(now, &trust, &signed).unwrap()
+    (trust, signed)
 }

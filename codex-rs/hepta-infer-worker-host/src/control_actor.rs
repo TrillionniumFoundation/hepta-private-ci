@@ -21,6 +21,7 @@ use crate::actor_record_observation::NativeRecordObservationCache;
 #[path = "control_actor_commands.rs"]
 mod commands;
 use commands::Command;
+use commands::WriterClock;
 
 use async_trait::async_trait;
 use codex_hepta_infer_core::control_contracts::ProtectedOutput;
@@ -112,6 +113,17 @@ impl NativeJournalWriterActor {
         capacity: usize,
         limits: NativeWriterLimits,
     ) -> ActorResult<Self> {
+        Self::spawn_with_clock(journal, capacity, limits, WriterClock::default())
+    }
+
+    // No production caller can supply a clock. Tests advance only their own
+    // actor's clock while the real writer is held at its existing pause gate.
+    fn spawn_with_clock(
+        journal: PathBuf,
+        capacity: usize,
+        limits: NativeWriterLimits,
+        clock: WriterClock,
+    ) -> ActorResult<Self> {
         if !limits.validate() {
             return Err(NativeControlActorError::Startup(
                 "invalid writer limits".to_string(),
@@ -148,6 +160,7 @@ impl NativeJournalWriterActor {
                         &mut control,
                         &publisher,
                         &writer_record_observations,
+                        &clock,
                     );
                     receiver.finish_command(outcome.successful_reply_lost);
                     if outcome.shutdown {
@@ -244,13 +257,12 @@ impl NativeJournalWriterHandle {
         &self,
         request_id: String,
         plan: Arc<VerifiedExecutionPlan>,
-        now_unix_ms: u64,
+        _submitted_at_unix_ms: u64,
     ) -> ActorResult<NativeRunRecord> {
         let (reply, response) = oneshot::channel();
         self.send(Command::BindExecution {
             request_id,
             plan,
-            now_unix_ms,
             reply,
         })?;
         self.receive(response).await
@@ -278,14 +290,13 @@ impl NativeJournalWriterHandle {
         request_id: String,
         dispatch: NativeDispatch,
         plan: Arc<VerifiedExecutionPlan>,
-        now_unix_ms: u64,
+        _submitted_at_unix_ms: u64,
     ) -> ActorResult<(NativeRunRecord, NativePreEffectAbortToken)> {
         let (reply, response) = oneshot::channel();
         self.send(Command::PrepareAuthorizedDispatch {
             request_id,
             dispatch,
             plan,
-            now_unix_ms,
             reply,
         })?;
         self.receive(response).await
@@ -319,14 +330,13 @@ impl NativeJournalWriterHandle {
         request_id: String,
         dispatch: NativeDispatch,
         plan: Arc<VerifiedExecutionPlan>,
-        now_unix_ms: u64,
+        _submitted_at_unix_ms: u64,
     ) -> ActorResult<PreparedNativeEffect> {
         let (reply, response) = oneshot::channel();
         self.send(Command::PrepareAuthorizedDispatch {
             request_id: request_id.clone(),
             dispatch,
             plan,
-            now_unix_ms,
             reply,
         })?;
         let (record, abort_token) = self.receive(response).await?;
@@ -421,7 +431,7 @@ impl NativeJournalWriterHandle {
         &self,
         request_id: String,
         plan: Arc<VerifiedExecutionPlan>,
-        now_unix_ms: u64,
+        _submitted_at_unix_ms: u64,
         output: NativeRunOutput,
         protected_output: Option<ProtectedOutput>,
     ) -> ActorResult<NativeRunRecord> {
@@ -429,7 +439,6 @@ impl NativeJournalWriterHandle {
         self.send(Command::SettleAuthorized {
             request_id,
             plan,
-            now_unix_ms,
             output,
             protected_output,
             reply,

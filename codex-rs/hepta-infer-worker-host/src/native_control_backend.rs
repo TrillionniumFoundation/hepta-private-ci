@@ -34,6 +34,16 @@ impl NativeRunControl<'_> {
     pub(super) fn is_authorized(&self) -> bool {
         matches!(self, Self::Authorized { .. })
     }
+    pub(super) fn transient_output(&self, plaintext: &str) -> Option<(String, u64)> {
+        match self {
+            Self::Direct(_) => None,
+            Self::Authorized { authority, .. } => Some((
+                plaintext.to_string(),
+                authority.plan.output_policy().delete_after_unix_ms,
+            )),
+        }
+    }
+
     pub(super) fn execution_deadline_ms(&self, configured_deadline_ms: u64) -> u64 {
         match self {
             Self::Direct(_) => configured_deadline_ms,
@@ -183,14 +193,12 @@ impl NativeRunControl<'_> {
                     let protector = authority.output_protector.ok_or("missing native output protector")?;
                     match protector.protect(authority.plan, output.output.as_bytes(), unix_time_ms()?).await {
                         Ok(protected) => Some(protected),
-                        Err(error) => {
-                            let quarantine = quarantine_output_protection_failure(output, &error);
+                        Err(_) => {
+                            let quarantine = quarantine_output_protection_failure(output);
                             control.settle_native_authorized(
                                 request_id, authority.plan, unix_time_ms()?, quarantine, None,
                             ).await?;
-                            return Err(format!(
-                                "output protection failed after effect; execution quarantined: {error}"
-                            ).into());
+                            return Err(OUTPUT_PROTECTION_FAILURE.into());
                         }
                     }
                 } else { None };
@@ -207,16 +215,17 @@ impl NativeRunControl<'_> {
     }
 }
 
-fn quarantine_output_protection_failure(
-    mut output: NativeRunOutput,
-    error: &str,
-) -> NativeRunOutput {
+const OUTPUT_PROTECTION_FAILURE: &str =
+    "output protection failed after effect; execution quarantined";
+
+fn quarantine_output_protection_failure(mut output: NativeRunOutput) -> NativeRunOutput {
     output.output.clear();
     output.boundary_status = NativeBoundaryStatus::Quarantined;
-    let note = format!("output protection failed after effect: {error}");
+    // A protector's error is untrusted free text and may echo the plaintext.
+    // Persist only this bounded local classification, retaining prior facts.
     let reason = match output.stop_reason.take() {
-        Some(previous) => format!("{previous}; {note}"),
-        None => note,
+        Some(previous) => format!("{previous}; {OUTPUT_PROTECTION_FAILURE}"),
+        None => OUTPUT_PROTECTION_FAILURE.to_string(),
     };
     output.stop_reason = Some(
         super::truncate_utf8(&reason, super::MAX_STOP_REASON_BYTES).to_string(),

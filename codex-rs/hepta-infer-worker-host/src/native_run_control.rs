@@ -236,7 +236,7 @@ impl AppServerModelDriver {
                 if !output.terminal_observed && cancellation.is_cancelled() {
                     control.cancel_native(&request_id).await?;
                 }
-                let transient_plaintext = control.is_authorized().then(|| output.output.clone());
+                let transient_plaintext = control.transient_output(&output.output);
                 let settled = control.settle_native(&request_id, output).await?;
                 let output = normalized_live_output(settled, transient_plaintext)?;
                 if let (Some(owner), Some(pending)) = (&self.observation_owner, pending_capture) {
@@ -263,13 +263,19 @@ impl AppServerModelDriver {
 /// successful signed result can attach its transient plaintext for this caller.
 pub(super) fn normalized_live_output(
     record: codex_hepta_infer_core::durable_control::native::NativeRunRecord,
-    transient_plaintext: Option<String>,
+    transient_plaintext: Option<(String, u64)>,
 ) -> Result<NativeRunOutput> {
     let mut output = record
         .observation
         .ok_or("durable execution settlement omitted its normalized observation")?;
-    if let Some(plaintext) = transient_plaintext {
-        output.output = if output.succeeded() { plaintext } else { String::new() };
+    if let Some((plaintext, delete_after_unix_ms)) = transient_plaintext {
+        // The owner may have committed before expiry while its reply was
+        // delayed. Recheck disclosure authority after that await.
+        output.output = if output.succeeded() && super::unix_time_ms()? < delete_after_unix_ms {
+            plaintext
+        } else {
+            String::new()
+        };
     }
     Ok(output)
 }
