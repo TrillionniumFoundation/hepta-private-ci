@@ -1,0 +1,31 @@
+{
+  "schema": "hepta-budgeted-reset-bridge-independent-static-review-v1",
+  "reviewed_final_blob": "8f7f7e16c89c282f746545a740f5efaeeeb8435a",
+  "full_body_read_blob": "c9f53dac0675cd88ad5159bd13e0d0ea035a2323",
+  "final_delta_read": true,
+  "scope": "Full 225-line mathematical note plus exact single-sentence correction; upstream sources cited in note were not all re-read in this review.",
+  "status": "NO_REMAINING_MATHEMATICAL_BLOCKER_WITH_STATED_CONDITIONS",
+  "checks": [
+    "Paid decision includes k_p and f_p once for both learned STOP and continuation; forced emission and cheaper static STOP have separate fee contracts.",
+    "Every non-forced successor budget is at most B-k_min, so floor(B/k_min) strictly falls. Finite horizon, bounded stage/entry/event/terminal rewards and finite rank give positive finite partition.",
+    "Emission resource reserve guarantees capacity only; emission utility fee remains in terminal payoff exactly once.",
+    "First-hit/clock backup preserves joint duration, event, post-state, running cost and hit cost. First-passage density plus killed endpoint density has total mass one, including negative-drift finite-horizon survival.",
+    "Stopped Ito lower test D_a F_L>=0 and lower boundary implies F_L<=H phi; upper signs reverse. Uniform boundary/residual error is bounded by exp(eta*r_minus*h)*(delta+h*epsilon) under stated martingale and integrability hypotheses.",
+    "Continuous free-control HJB differs from paid-decision class; entropic Brownian risk term is negative. Event-first, terminal-first, boundary corners and zero-cost alternatives are explicitly distinguished.",
+    "Age jump value term lambda/eta*(1-exp(-eta*(j+V_reset-V))) and eta=0 limit have correct signs; age alone need not be sufficient under changing controls.",
+    "HIA continuation lower envelope must cover every legal action, use same post-payment node and positive common scale, and cannot gain admission from an underflowed STOP upper.",
+    "Existing waiting-time primitives are acknowledged; complete joint one-hit/clock interface is not claimed implemented."
+  ],
+  "resolved_finding": {
+    "initial": "Verification proposition omitted D_a F=0 in its first sentence; smoothness, boundary data and a true stopped martingale alone are insufficient.",
+    "fix": "Final document explicitly requires D_a F=0 in the held-mode interior.",
+    "exact_doc_only_delta_verified": true
+  },
+  "not_performed": {
+    "oracle": false,
+    "model": false,
+    "HIA": false,
+    "training": false,
+    "source_execution": false
+  }
+}
