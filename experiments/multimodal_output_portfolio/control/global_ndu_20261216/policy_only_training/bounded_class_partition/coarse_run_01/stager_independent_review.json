@@ -1,0 +1,82 @@
+{
+  "schema": "hepta.bounded-partition.stager-independent-static-review.v1",
+  "reviewer": "runtime_compute",
+  "subject": {
+    "bytes": 7443,
+    "sha256": "ed0bd2a9530815648284ef7b0338aebf8de913ccc8e8654aece07df9ea8ab67c",
+    "git_blob": "fa94c0a07f06cf4db5ff53b79cbdc41842fc1ef8"
+  },
+  "manifest": {
+    "bytes": 2258,
+    "sha256": "eea134c02c77251e6c7498d3edf2a735ac000c46af8c02dab6d941de3010dd0c",
+    "git_blob": "6721d8cc6e706413969b6f9dcfa2856bf4366917"
+  },
+  "protocol": {
+    "bytes": 6572,
+    "sha256": "2a9afe3ad29d80321e4b8c7c091aec9c18ee48bbf8caa93a27c3286bebe951b1",
+    "git_blob": "5960e71b8d43db499b7f20ca3a26e8322ef9fab7"
+  },
+  "bundles": [
+    {
+      "bytes": 62145,
+      "sha256": "c5580cd56b3f57e47ed2b6392d53ebb0f663d17e27a2c4703ea0097ac2563370",
+      "git_blob": "d1d030b851f8d903e91b339bc55e567b5a4a2cee"
+    },
+    {
+      "bytes": 43861,
+      "sha256": "0561b41e891a50f5f31139c611244065912d678f962ff69954e7f5bd225e4150",
+      "git_blob": "e58c2c1ff12cb7f2c8e7854e2eb1fb660aba8f4e"
+    }
+  ],
+  "decoded_sources": {
+    "strict_intervals.py": {
+      "bytes": 12547,
+      "sha256": "c946e41089631e26c7ed7943d651fcfd336ac129ace8822ca930b4b6da709f0d",
+      "git_blob": "44ce191bc6aa9abd3ad7816218f32cae67a0b1bc"
+    },
+    "partition_rows.py": {
+      "bytes": 10980,
+      "sha256": "165c1509b25bb4fe740cb3920f6c5fa82e609f5e2f2cafe55cb6e28a32a67897",
+      "git_blob": "c3e5c74bf0b0dd675aad08f984d28cd745a5e6c8"
+    },
+    "bounded_policy_partition_plan.py": {
+      "bytes": 8661,
+      "sha256": "dad3f7f8e47b6fc068f70cf7c557aa8bc9177f02cfe4ee4c556c7b6b5adfacc1",
+      "git_blob": "97cc35cb31aebf7f5c068f4cbd712c2a7218cd9d"
+    },
+    "evaluate_bounded_partition.py": {
+      "bytes": 14172,
+      "sha256": "591b0fd0fe931ac3bbd424297ce1fee4dea8d814a8f67bf90f76a52ccc392e16",
+      "git_blob": "6d45baf28faa556c60bdc0cc00a6ddf8f29735ad"
+    },
+    "bounded_runner.py": {
+      "bytes": 26193,
+      "sha256": "bf6680cfec4f16f006f0c46e545b5031ee9853c87a9ac0867c8025eb15ce4fd3",
+      "git_blob": "42b504c2fa3527f7e59e541dc40b315fb4fb9d2b"
+    },
+    "PROTOCOL_ZH.md": {
+      "bytes": 6572,
+      "sha256": "2a9afe3ad29d80321e4b8c7c091aec9c18ee48bbf8caa93a27c3286bebe951b1",
+      "git_blob": "5960e71b8d43db499b7f20ca3a26e8322ef9fab7"
+    }
+  },
+  "outcome": "no_static_blocker",
+  "checks": [
+    "Full168-line source/protocol and manifest read. Fixed task/source names; external stager and manifest identity.",
+    "Two <=64KiB bundles independently decoded in JavaScript and all six original bytes/SHA256/Git blob match declared sources.",
+    "Strict duplicate JSON and noninteger metadata rejection; base64 validation; all input identities and aggregate budget precede new staged directory.",
+    "Create-only source and receipt semantics; no mathematical import/exec; partial stage remains if I/O fails.",
+    "Ten-second success deadline includes final receipt and stdout; late success becomes failure-only receipt/nonzero. Existing stage cannot be silently replayed.",
+    "Final source/incoming/own bytes rechecked. Stable exclusive parent namespace is explicit, not hostile-concurrency proof."
+  ],
+  "activity": {
+    "full_static_read": true,
+    "js_base64_hash_checks": true,
+    "python_AST": false,
+    "python_import": false,
+    "h_called": false,
+    "stage_executed": false,
+    "numerical_execution": false,
+    "ref_updated": false
+  }
+}
