@@ -422,7 +422,7 @@ symbol = "AuthorityLeaseVerifier::verify_use"
 call_pattern = '\bverifier\s*\.\s*verify_use\s*\('
 definition_path = "codex-rs/hepta-contracts/src/authority_lease.rs"
 definition_markers = ["pub struct AuthorityLeaseVerifier", "pub fn verify_use(", "LeaseVerifiedUseToken"]
-product_callers = ["codex-rs/hepta-fleet/src/authority_port.rs", "codex-rs/hepta-agentd/src/deployment_issuer_root.rs"]
+product_callers = ["codex-rs/hepta-fleet/src/authority_port.rs", "codex-rs/hepta-agentd/src/deployment_issuer_root.rs", "codex-rs/hepta-agentd/src/deployment_writer.rs"]
 caller_markers = ["AuthorityLeaseVerifier", ".verify_use("]
 
 [[boundary]]
@@ -455,8 +455,8 @@ id = "authority_lease_dispatch_witness"
 symbol = "dispatch_authority_lease_with_witness"
 definition_path = "codex-rs/hepta-contracts/src/authority_lease.rs"
 definition_markers = ["pub fn dispatch_authority_lease_with_witness", "VerifiedUseTokenWitnessV1", "with_dispatch_boundary_witness"]
-product_callers = ["codex-rs/hepta-fleet/src/authority_port.rs"]
-caller_markers = ["dispatch_authority_lease_with_witness", "issue_with_witness", "FleetAuthorityPort"]
+product_callers = ["codex-rs/hepta-fleet/src/authority_port.rs", "codex-rs/hepta-agentd/src/deployment_writer.rs"]
+caller_markers = ["dispatch_authority_lease_with_witness", "AuthorityLeaseVerifier"]
 
 [[protected_file]]
 path = "codex-rs/hepta-supervisor/src/main.rs"
@@ -814,6 +814,8 @@ required = [
   "AuthorityLeaseVerifier",
   ".verify_use(",
   "FleetAuthorityPort",
+  "dispatch_authority_lease_with_witness",
+  "issue_with_witness",
 ]
 forbidden = []
 
@@ -852,3 +854,31 @@ required = [
   "FinalUseError::Expired",
 ]
 forbidden = []
+
+# Retained writer registration uses the original lease fence and canonical issuer state.
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/deployment_writer.rs"
+required = [
+  "impl HostAuthorityWriterRegistration",
+  "pub(crate) fn with_live<T>",
+  "self.authority_lease.binding.operation_class != \"runtime.agentd.production_writer\"",
+  "if lease != self.authority_lease",
+  ".verify_use(&lease.lease_id, lease.revision, &lease.binding)",
+  "dispatch_authority_lease_with_witness(verifier, token, &lease.binding",
+  "VerifiedUseAuthorityRefV1::AuthorityLease",
+  "registration.with_live(verifier",
+  "self.lease.is_none()",
+  "request_lock",
+  ".checked_add(1)",
+  ".compare_and_set(STATE_OWNER, &state, &reserved)",
+  ".compare_and_set(STATE_OWNER, &reserved, &retained)",
+  "self.validate_writer_proof(&retained, registration, &proof)",
+  "if after < now",
+  "claims.authority_lease != registration.authority_lease",
+  "claims.authority_lease_sha256",
+  "proof.signature_hex.len() != 128",
+  ".verify_strict(&claims.signing_bytes()?, &signature)",
+  "lease.authority_epoch != epoch",
+  "now >= lease.expires_at_unix_ms",
+]
+forbidden = ["permit_all", "AllowVerifier", "AuthorityPosture::ALLOW_ALL"]

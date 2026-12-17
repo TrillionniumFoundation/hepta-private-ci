@@ -534,6 +534,27 @@ The existing explicit root peer fixture selects a two-second lease with
 closed observation stream and an original FinalUse denial. Its execution
 requires the existing privileged fixture environment.
 
+### Canonical retained writer registration
+
+The canonical issuer also has an explicit trusted-root writer registration API.
+It requires a separate original lease whose operation is
+`runtime.agentd.production_writer`; a per-effect FinalUse lease is rejected.
+The exact Agent, spawn, owner epoch, original local lease identity/generation
+and complete registry lease are signed in the shared typed domain. The original
+issuer counter is durably reserved before signing, and the complete proof is
+retained in that same issuer state before return. Expiry during either durable
+write refuses publication without refunding the sequence. Repeated exact
+registration returns the retained proof; different registration cannot overwrite
+it. This stage supplies no peer signing RPC, automatic renewal, genesis or cut.
+The original registry's global revision remains observation metadata: unrelated
+lease changes advance it without invalidating the exact registered writer lease.
+
+The registration type remains the shared
+`HostAuthorityWriterRegistration` in `authority_host_receiver_identity.rs`.
+Its serialized fields do not authenticate their own source. The retained-proof
+reader requires its caller's original live lease fence; receiving a signature
+does not activate the current Root session or its independent FinalUse owners.
+
 ## 8. Failure semantics, recovery and rollback
 
 Run deadlines remain live after admission: expiration before dispatch becomes a local terminal cancellation; expiration after dispatch moves the run to `Cancelling` and still requires owner terminal observation. Shutdown closes new admission before teardown, converts pre-dispatch work to local cancellation, moves dispatched work to cancelling, and keeps the control path running for a bounded drain. After the drain deadline, unresolved dispatched/cancelling work becomes `Indeterminate`; a second bounded reconciliation window accepts exact terminal observations. If uncertainty remains, shutdown reports recovery-required rather than fabricating success/failure.
