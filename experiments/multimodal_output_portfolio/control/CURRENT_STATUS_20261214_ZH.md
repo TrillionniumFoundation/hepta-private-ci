@@ -1,18 +1,44 @@
 # 递归 NDU、多输出生成与实际执行：当前状态
 
-## 2026-12-17 17:58 纽约：共同count约束实际收紧；仍未判定净收益
+## 2026-12-17 18:36 纽约：一维收紧和原生执行的实际结果
 
-[TTT实际后处理](global_ndu_20261216/policy_only_training/bounded_class_partition/ttt_pair_tightening/results/mac_20261217/)完成，job1a286389141-774e-3532 exit0。464 LP、0新增CDF、0训练，whole .56262575秒，childCPU .433301秒/RSS36634624B。finite ratio收紧至[.876218748,1.110105474]，宽约减21%；CE界[-.149221475,.188770724]仍跨0，**inconclusive**。32件原文件479139B完整回取核bytes/SHA/Git，原候选/0D/1D/尾项不变。
+### 数学与科学结果
 
-[原teacher ZIP只读报告](global_ndu_20261216/policy_only_training/posthoc_review/actions_readonly_20261217/results/actions_50170476194/)已实际完成：run50170476194/job154716864200检查原108文件、2576轨迹、85梯度坐标和62冻结坐标，原ZIP及reader前后身份相同。原61686字节报告通过3个日志base64块完整回取，字节/SHA/Git身份一致。唯一worker2.682101387秒、观察总CPU1.556718秒、child RSS69064KiB。原candidate−incumbent utility约+.000394715、candidate−static约−.065367958，accepted=false保留；没有重训或轨迹重放。数值诊断不代替实际F64采样偏差界。
+encoder初始化受控生成过程、再以递归NDU选择动作/停止/预算配置，是可以严格定义并实现的方向。自然全模态质量、受限85维类净收益、实际F64 sampler误差与一般全局最优仍按各自证据推进。
 
-[coarse v2原件](global_ndu_20261216/policy_only_training/bounded_class_partition/coarse_run_02/results/mac_20261217/)已完整回取：16点/160rows/2064terms/12208CDF，whole4.34235825秒、childCPU4.060987秒、RSS27951104B。finite-lambda normalized partition约[.851555214,1.148536367]，CE增益约[-.197840582,.229558483]，**inconclusive**。尾项约1.08e-8不是主要宽度。上方TTT结果已利用原CDF的共同count质量约束完成离线收紧，候选、cohort与原失败保持。
+[一维联合质量实际收紧](global_ndu_20261216/policy_only_training/bounded_class_partition/one_dimensional_tightening/results/mac_20261217/)已推6ad969ed：job1a286558fde-774e-3701 exit0，16提示/608 LP/0新增CDF/0训练，whole .713528166秒。原lambda500候选、网格、物理law、TTT与全局尾项保持。normalized partition由TTT的[.8762187484,1.1101054735]收紧为[.9630522142,1.0232720078]，宽度再减约74%；CE增益[-.03286477693,.05378235478]仍跨0，**inconclusive、accepted=false、F64_sampler_error_verified=false**。target0四个提示仍贡献主要宽度，正在针对其依赖及单元内变化推导。
 
-[priority窄修原件](continuation_20261217/step_projection_recovery/priority_transport/results/fix_50167243240/)已实际通过I1–I5，四件完整原文件已按SHA/Git核回。gate .719785839秒，CPU .432488+.132182秒，RSS29600KiB；科学调用0。actual just fmt通过覆盖c8595781，尚不覆盖后续新源。
+33件原文件1067213B直接完整回收，bytes/SHA/Git逐件匹配，包含16个prompt、结果、父子回执、清单、source snapshots和日志。新task1372539B低于2MiB；旧18输入5218212B单独保留并由父子before/after核验。child CPU .564779秒、RSS37502976B；Mac未强制AS/cgroup或单核affinity，回执明确false。
 
-[bounded-odds Bellman推导](global_ndu_20261216/policy_only_training/BOUNDED_ODDS_BELLMAN_RELAXATION_ZH.md)和[HIA整数选择器](global_ndu_20261216/bounded_odds_selector/)已推送。R21给包含e³-odds类的局部松弛，R20提供另一侧局部界；170op超出既有64op机器证明profile。原生门run50176610830/job154738275159已实际failure：setup-python的LD_LIBRARY_PATH触发原空加载环境检查，child_launches=0；完整失败回执已归档cae7a358。新workflow仅在native step清空LD_LIBRARY_PATH/LD_PRELOAD，原检查与830/830病例、资源均保持，待新原回执。6ab96395另加入向外有理量化及局部odds差span/150，未混入冻结病例。HIA/Runtime新源码能力与当前部署分开记录。
+前一[TTT结果](global_ndu_20261216/policy_only_training/bounded_class_partition/ttt_pair_tightening/results/mac_20261217/)为464 LP/whole .56262575秒；[coarse v2](global_ndu_20261216/policy_only_training/bounded_class_partition/coarse_run_02/results/mac_20261217/)为12208 CDF/whole4.34235825秒。各原件和原失败保留，没有换seed或重训覆盖。
 
-总体原目标的自然全模态质量、F64 sampler bridge、受限类净收益和一般全局最优仍开放。未宣称连续主动20小时或全部blocker闭合。更早各节保留各自时点。
+### HIA与费用归一化
+
+[R20/R21实际原生原件](global_ndu_20261216/bounded_odds_selector/native_verification/results/actions_50179761732/)已推9dabfa57。run50179761732/job154749239452/sourcefd4a4932实际成功：830次ctypes机器码调用与830次真实VM返回全部匹配精确Fraction oracle；760有效/70无效案例、24显式ratio ties、15宿主拒绝，全部172 VM ticks。parent whole6.054328369秒、总观察CPU5.876518秒、child RSS30908416B；单核/CPU20/21/AS256MiB/cleanup2秒保持，唯一child已回收且进程组不存在。
+
+五件原文件847128B完整日志分块恢复并核SHA/Git。原artifact17175127765有127件/985340B，root未下载完整ZIP或ELF本体。先前run50176610830的LD_LIBRARY_PATH检查失败与child_launches=0原件保留；新步骤仅清空本步骤LD_LIBRARY_PATH/LD_PRELOAD，原检查未放松。实际just fmt覆盖fd4a4932，不覆盖更晚新源；实验Python不归该formatter。
+
+[Rational赔率桥](global_ndu_20261216/bounded_odds_selector/RATIONAL_ODDS_BRIDGE_ZH.md)证明20085/1000 < exp(3) < 20086/1000，局部赔率误差常数为400/58011131 < 1/145000。新[173-op HIA实现](global_ndu_20261216/bounded_odds_selector/rational_v1/)和独立oracle已推dbfb7720并完整静审。输出可超过2^53，采用严格十进制字符串保留u64；新native组正在准备，不借用旧组执行结果。
+
+[费用势函数归一化](global_ndu_20261216/policy_only_training/BUDGET_POTENTIAL_NORMALIZATION_ZH.md)用Y=exp(-eta*rho*b)Z逐步抵消费用，b包含未付decoder reserve；当前理想B14/rho .01的root因子为exp(.098)。有限核非扩张与误差传播已有推导；F64费用/sampler、gamma≠1和自然媒体质量仍需各自桥接。170/173op均超过旧64op SafeCore范围；有限病例通过不构成全输入机器精化或全模型训练证明。
+
+### 自然图像36计划
+
+[desktop普通主机实现](real_backbone/muni_natural_features/desktop_portability_20261217/)已发布。原依赖job1a28643a517-774e-35d2实际创建venv，固定Torch2.14.1+cpu下载在360秒准备窗口失败；最终3479B回执及原日志已推adecb0b0，没有安装或科学调用。两个67880960B文件是相同前缀，不是完整wheel。未知只读metadata请求已正常retire设置future fence，历史执行仍unknown，未重放。
+
+[新显式恢复](real_backbone/muni_natural_features/desktop_portability_20261217/followup_transport/)已推41ef98ed；job1a286569b8f-774e-3715实际开始，只读核旧失败回执/旧前缀，复制到新目录后从准确offset继续公开HTTPS Range。完整固定SHA和独立复哈希通过后才读取真实METADATA。whole1800秒为公开数据准备；原科学120/300/360秒不变。最近读到两个Range成功、72075264/196253677B；未取得完整wheel或安装成功。
+
+42源stager已推d347f19d。完整source_stage.json记录complete=true、42文件597103B逐项匹配、elapsed .270020527秒；实际512MiB cgroup/CPU100/affinity[0]/nice15，import/forward为0。原job status/read最近SSH超时，暂确认原准备回执，待原id终态复核；不重放staging。12固定资产和依赖续接在审阅，36项科学评价尚未执行。
+
+Colab/Kaggle仍优先；当前工具入口和已查正常位置尚未找到可准入的新云任务通道。既有Kaggle/Colab失败、ROG断连及原Colab529MB科学结果缺失没有因此关闭。
+
+### 主线审计和原负结果
+
+[23:00 UTC主线原件](continuation_20261217/upstream_snapshot_2300/)已推3e9793dd。Hepta main189e32e、Runtime main2df89bb。Runtime原audited run50156245395实际117项native集成、11/11 cold、1330/1330 language通过，绑定Hepta21328c9，不能代称最新两仓配对。Hepta selected-proof run50167588185的96原文件完整解码核hash，16关键原件与96身份清单归档；其范围仅two-u32 literal/wrapping add/sub/return，不覆盖本173op selector。默认源码catalog12项与当前部署工具表分别对账。
+
+[teacher只读审计](global_ndu_20261216/policy_only_training/posthoc_review/actions_readonly_20261217/results/actions_50170476194/)完成原108文件/2576轨迹/85梯度/62冻结坐标检查；candidate−incumbent utility约+.000394715、candidate−static约−.065367958、accepted=false保留。没有RNG/重训/轨迹重放；数值诊断不是F64 backward逐位证明。
+
+固定main67a1b2ad、原12586文件树清点、54源重点审计和后续13关键变动均有固定来源。清点不等于逐行审完所有文件和分支。自然全模态质量、共享参数可实现的全局最优、实际数值/统计接受和HIA全张量运行仍开放。继续主动推导、实现、实验和Git发布；外部中断不计主动时长，未宣称连续20小时或全部blocker关闭。
 
 ## 2026-12-17 17:08 纽约：数值原语已通过，完整计算先修复跨进程计时
 
