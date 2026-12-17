@@ -762,3 +762,5 @@ fn product_cohort_respects_the_existing_temporal_row_limit() {
         ))
     ));
 }
+#[path = "artifact_product_runner_tests.rs"]
+mod artifact_tests;
