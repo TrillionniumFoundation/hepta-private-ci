@@ -6,11 +6,11 @@
 
 [原teacher ZIP只读报告](global_ndu_20261216/policy_only_training/posthoc_review/actions_readonly_20261217/results/actions_50170476194/)已实际完成：run50170476194/job154716864200检查原108文件、2576轨迹、85梯度坐标和62冻结坐标，原ZIP及reader前后身份相同。原61686字节报告通过3个日志base64块完整回取，字节/SHA/Git身份一致。唯一worker2.682101387秒、观察总CPU1.556718秒、child RSS69064KiB。原candidate−incumbent utility约+.000394715、candidate−static约−.065367958，accepted=false保留；没有重训或轨迹重放。数值诊断不代替实际F64采样偏差界。
 
-[coarse v2原件](global_ndu_20261216/policy_only_training/bounded_class_partition/coarse_run_02/results/mac_20261217/)已完整回取：16点/160rows/2064terms/12208CDF，whole4.34235825秒、childCPU4.060987秒、RSS27951104B。finite-lambda normalized partition约[.851555214,1.148536367]，CE增益约[-.197840582,.229558483]，**inconclusive**。尾项约1.08e-8不是主要宽度。正在利用原CDF的共同count质量约束离线收紧，候选、cohort与原失败保持。
+[coarse v2原件](global_ndu_20261216/policy_only_training/bounded_class_partition/coarse_run_02/results/mac_20261217/)已完整回取：16点/160rows/2064terms/12208CDF，whole4.34235825秒、childCPU4.060987秒、RSS27951104B。finite-lambda normalized partition约[.851555214,1.148536367]，CE增益约[-.197840582,.229558483]，**inconclusive**。尾项约1.08e-8不是主要宽度。上方TTT结果已利用原CDF的共同count质量约束完成离线收紧，候选、cohort与原失败保持。
 
 [priority窄修原件](continuation_20261217/step_projection_recovery/priority_transport/results/fix_50167243240/)已实际通过I1–I5，四件完整原文件已按SHA/Git核回。gate .719785839秒，CPU .432488+.132182秒，RSS29600KiB；科学调用0。actual just fmt通过覆盖c8595781，尚不覆盖后续新源。
 
-[bounded-odds Bellman推导](global_ndu_20261216/policy_only_training/BOUNDED_ODDS_BELLMAN_RELAXATION_ZH.md)和[HIA整数选择器](global_ndu_20261216/bounded_odds_selector/)已推送。R21给包含e³-odds类的局部松弛，R20提供另一侧局部界；170op超出既有64op机器证明profile。原生830+VM830门在1fd35c51触发run50176610830/job154738275159，最近queued，尚无实际通过。6ab96395另加入向外有理量化及局部odds差span/150，未混入冻结病例。HIA/Runtime新源码能力与当前部署分开记录。
+[bounded-odds Bellman推导](global_ndu_20261216/policy_only_training/BOUNDED_ODDS_BELLMAN_RELAXATION_ZH.md)和[HIA整数选择器](global_ndu_20261216/bounded_odds_selector/)已推送。R21给包含e³-odds类的局部松弛，R20提供另一侧局部界；170op超出既有64op机器证明profile。原生门run50176610830/job154738275159已实际failure：setup-python的LD_LIBRARY_PATH触发原空加载环境检查，child_launches=0；完整失败回执已归档cae7a358。新workflow仅在native step清空LD_LIBRARY_PATH/LD_PRELOAD，原检查与830/830病例、资源均保持，待新原回执。6ab96395另加入向外有理量化及局部odds差span/150，未混入冻结病例。HIA/Runtime新源码能力与当前部署分开记录。
 
 总体原目标的自然全模态质量、F64 sampler bridge、受限类净收益和一般全局最优仍开放。未宣称连续主动20小时或全部blocker闭合。更早各节保留各自时点。
 
