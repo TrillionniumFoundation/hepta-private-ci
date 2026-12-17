@@ -9,54 +9,59 @@ use std::os::unix::fs::MetadataExt;
 use std::path::PathBuf;
 
 impl Fixture {
-    fn material_profile(&self) -> RootMaterialProfile {
-        RootMaterialProfile {
+    fn material_profile(&self) -> Result<RootMaterialProfile, AuthorityTrustError> {
+        Ok(RootMaterialProfile {
             layout: HeptaFleetRoot::parse(self._temp.path().join("fleet"))
-                .unwrap()
+                .map_err(|_| AuthorityTrustError::Invalid)?
                 .layout()
                 .agent(&self.previous.head.owner_agent_id),
             root: self._temp.path().join("physical-material"),
             deadline: Duration::from_secs(5),
-        }
+        })
     }
 
-    fn image(&self) -> PathBuf {
-        let files: Vec<_> = std::fs::read_dir(self.material_profile().root)
-            .unwrap()
-            .map(|entry| entry.unwrap().path())
-            .filter(|path| {
-                path.file_name()
-                    .unwrap()
-                    .to_string_lossy()
-                    .starts_with("image-")
-            })
-            .collect();
+    fn image(&self) -> anyhow::Result<PathBuf> {
+        let mut files = Vec::new();
+        for entry in std::fs::read_dir(self.material_profile()?.root)? {
+            let path = entry?.path();
+            let name = path
+                .file_name()
+                .ok_or_else(|| anyhow::anyhow!("material entry has no filename"))?;
+            if name.to_string_lossy().starts_with("image-") {
+                files.push(path);
+            }
+        }
         assert_eq!(files.len(), 1);
-        files[0].clone()
+        files
+            .pop()
+            .ok_or_else(|| anyhow::anyhow!("original material image is missing"))
     }
 
     fn observe_recovery(&self) -> Result<PreparedMaterialRecovery, AuthorityTrustError> {
         PreparedMaterialRecovery::observe(
             self.directory.clone(),
-            self.material_profile(),
+            self.material_profile()?,
             self.registration.clone(),
             self.clock.clone(),
         )
     }
 
-    fn retire_for_material_recovery(&mut self) {
-        self.old.stop();
+    fn retire_for_material_recovery(&mut self) -> anyhow::Result<()> {
+        self.old.stop()?;
         self.registration.writer_binding.expires_at_unix_seconds = 20;
         self.clock.expire_on.store(1, Ordering::SeqCst);
+        Ok(())
     }
 }
 
 #[tokio::test]
 #[ignore = "explicit root-owned data-bind qualification"]
 async fn physical_current_survives_live_source_loss_and_refuses_corrupt_retained_image() {
-    let f = Fixture::with_material(FixtureMaterial::Physical).await;
+    let f = Fixture::with_material(FixtureMaterial::Physical)
+        .await
+        .unwrap();
     let current = f.backend.current_for_handoff().unwrap();
-    let image = f.image();
+    let image = f.image().unwrap();
     let metadata = image.metadata().unwrap();
     let observed = f.backend.observe_physical_current().unwrap();
     assert_eq!(observed.current(), &f.previous);
@@ -71,6 +76,7 @@ async fn physical_current_survives_live_source_loss_and_refuses_corrupt_retained
     );
     let live = f
         .material_profile()
+        .unwrap()
         .layout
         .cognitive_root()
         .join("cognitive_1.sqlite3");
@@ -94,21 +100,28 @@ async fn physical_current_survives_live_source_loss_and_refuses_corrupt_retained
 #[tokio::test]
 #[ignore = "explicit root-owned data-bind qualification"]
 async fn physical_recovery_requires_actual_old_exit_and_old_lease_expiry_before_installation() {
-    let mut f = Fixture::with_material(FixtureMaterial::Physical).await;
+    let mut f = Fixture::with_material(FixtureMaterial::Physical)
+        .await
+        .unwrap();
     f.registration.writer_binding.expires_at_unix_seconds = 20;
     assert_eq!(
         f.observe_recovery().err(),
         Some(AuthorityTrustError::Conflict)
     );
-    f.old.stop();
+    f.old.stop().unwrap();
     assert_eq!(
         f.observe_recovery().err(),
         Some(AuthorityTrustError::Unavailable)
     );
     assert_eq!(f.backend.load().unwrap(), f.previous.head);
     f.clock.expire_on.store(1, Ordering::SeqCst);
-    let bytes = std::fs::read(f.image()).unwrap();
-    let root = f.material_profile().layout.cognitive_root().to_path_buf();
+    let bytes = std::fs::read(f.image().unwrap()).unwrap();
+    let root = f
+        .material_profile()
+        .unwrap()
+        .layout
+        .cognitive_root()
+        .to_path_buf();
     let original = root.join("cognitive_1.sqlite3");
     std::fs::rename(&original, original.with_extension("suspect")).unwrap();
     let (adopted, installed) = f
@@ -127,7 +140,7 @@ async fn physical_recovery_requires_actual_old_exit_and_old_lease_expiry_before_
         .release_to_registered_owner(/*uid*/ 60001, /*gid*/ 60001)
         .unwrap();
     assert_eq!(root.metadata().unwrap().uid(), 60001);
-    assert_eq!(f.image().metadata().unwrap().uid(), 0);
+    assert_eq!(f.image().unwrap().metadata().unwrap().uid(), 0);
     assert_eq!(adopted.current_for_handoff().unwrap(), current);
     assert!(!original.exists());
 }
@@ -135,8 +148,10 @@ async fn physical_recovery_requires_actual_old_exit_and_old_lease_expiry_before_
 #[tokio::test]
 #[ignore = "explicit root-owned data-bind qualification"]
 async fn adopted_current_before_uid_release_cannot_be_adopted_again_or_reinitialized() {
-    let mut f = Fixture::with_material(FixtureMaterial::Physical).await;
-    f.retire_for_material_recovery();
+    let mut f = Fixture::with_material(FixtureMaterial::Physical)
+        .await
+        .unwrap();
+    f.retire_for_material_recovery().unwrap();
     let (adopted, installed) = f
         .observe_recovery()
         .unwrap()
@@ -146,7 +161,7 @@ async fn adopted_current_before_uid_release_cannot_be_adopted_again_or_reinitial
         .unwrap();
     let current = adopted.current_for_handoff().unwrap();
     drop(installed); // Controlled boundary: Root has not released the data UID.
-    let profile = f.material_profile();
+    let profile = f.material_profile().unwrap();
     assert_eq!(profile.layout.cognitive_root().metadata().unwrap().uid(), 0);
     // The actual protected head now names the still-live successor. Its real
     // pidfd retirement gate refuses before any generation/adoption validation.
@@ -171,6 +186,7 @@ async fn adopted_current_before_uid_release_cannot_be_adopted_again_or_reinitial
     assert_eq!(adopted.current_for_handoff().unwrap(), current);
     assert_eq!(
         f.material_profile()
+            .unwrap()
             .layout
             .cognitive_root()
             .metadata()
@@ -183,17 +199,20 @@ async fn adopted_current_before_uid_release_cannot_be_adopted_again_or_reinitial
 #[tokio::test]
 #[ignore = "explicit root-owned data-bind qualification"]
 async fn physical_material_never_promotes_actual_dirty_current_predecessor() {
-    let mut f = Fixture::with_material(FixtureMaterial::Physical).await;
-    f.mutate(CognitiveCheckpointCommand::BeginWrites, /*sequence*/ 1);
+    let mut f = Fixture::with_material(FixtureMaterial::Physical)
+        .await
+        .unwrap();
+    f.mutate(CognitiveCheckpointCommand::BeginWrites, /*sequence*/ 1)
+        .unwrap();
     let dirty = f.previous.head.clone();
-    f.retire_for_material_recovery();
+    f.retire_for_material_recovery().unwrap();
     assert_eq!(
         f.observe_recovery().err(),
         Some(AuthorityTrustError::Invalid)
     );
     assert_eq!(f.backend.load().unwrap(), dirty);
     assert_eq!(
-        std::fs::read_dir(f.material_profile().root)
+        std::fs::read_dir(f.material_profile().unwrap().root)
             .unwrap()
             .count(),
         2
@@ -203,10 +222,17 @@ async fn physical_material_never_promotes_actual_dirty_current_predecessor() {
 #[tokio::test]
 #[ignore = "explicit root-owned data-bind qualification"]
 async fn interrupted_install_resumes_same_original_current_cas_without_republication() {
-    let mut f = Fixture::with_material(FixtureMaterial::Physical).await;
-    f.retire_for_material_recovery();
+    let mut f = Fixture::with_material(FixtureMaterial::Physical)
+        .await
+        .unwrap();
+    f.retire_for_material_recovery().unwrap();
     let installed = f.observe_recovery().unwrap().install().unwrap();
-    let root = f.material_profile().layout.cognitive_root().to_path_buf();
+    let root = f
+        .material_profile()
+        .unwrap()
+        .layout
+        .cognitive_root()
+        .to_path_buf();
     let pointer = root.join(".cognitive-active-v1");
     let pointer_bytes = std::fs::read(&pointer).unwrap();
     let database = root.join(std::str::from_utf8(&pointer_bytes).unwrap().trim());
@@ -257,8 +283,10 @@ async fn failed_material_record_sync_cannot_authorize_retried_current_adoption()
     use crate::authority_host_checkpoint::material::durability::FailureGuard;
     use crate::authority_host_checkpoint::material::durability::SyncStage;
 
-    let mut f = Fixture::with_material(FixtureMaterial::Physical).await;
-    f.retire_for_material_recovery();
+    let mut f = Fixture::with_material(FixtureMaterial::Physical)
+        .await
+        .unwrap();
+    f.retire_for_material_recovery().unwrap();
     let mut expected = f.previous.head.clone();
     expected.publisher_epoch = f.registration.publisher_epoch;
     expected.counter += 1;
@@ -266,11 +294,11 @@ async fn failed_material_record_sync_cannot_authorize_retried_current_adoption()
     expected.last_request = None;
     expected.writer_binding = f.registration.writer_binding.clone();
     expected.peer_lifetime = f.registration.peer_lifetime.clone();
-    let path = f.material_profile().root.join(format!(
+    let path = f.material_profile().unwrap().root.join(format!(
         "current-{}.json",
         token_for(&expected).unwrap().head_sha256.as_str()
     ));
-    let failure = FailureGuard::enter(&path, SyncStage::Directory);
+    let failure = FailureGuard::enter(&path, SyncStage::Directory).unwrap();
 
     assert_eq!(
         f.observe_recovery()
@@ -330,13 +358,15 @@ async fn current_material_read_requires_both_syncs_and_never_revives_failed_publ
     use crate::authority_host_checkpoint::material::durability::SyncStage;
 
     for stage in [SyncStage::Record, SyncStage::Directory] {
-        let f = Fixture::with_material(FixtureMaterial::Physical).await;
-        let path = f.material_profile().root.join(format!(
+        let f = Fixture::with_material(FixtureMaterial::Physical)
+            .await
+            .unwrap();
+        let path = f.material_profile().unwrap().root.join(format!(
             "current-{}.json",
             f.previous.token.head_sha256.as_str()
         ));
         let original = std::fs::read(&path).unwrap();
-        let failure = FailureGuard::enter(&path, stage);
+        let failure = FailureGuard::enter(&path, stage).unwrap();
         assert_eq!(
             f.backend.current_for_handoff(),
             Err(AuthorityTrustError::Unavailable)
@@ -360,7 +390,7 @@ async fn current_material_read_requires_both_syncs_and_never_revives_failed_publ
         let reopened =
             HostCognitiveCheckpoint::open(Arc::clone(&f.directory), registration, f.clock.clone())
                 .unwrap()
-                .require_existing_material(f.material_profile())
+                .require_existing_material(f.material_profile().unwrap())
                 .unwrap();
         assert_eq!(reopened.current_for_handoff().unwrap(), f.previous.head);
         assert_eq!(std::fs::read(path).unwrap(), original);

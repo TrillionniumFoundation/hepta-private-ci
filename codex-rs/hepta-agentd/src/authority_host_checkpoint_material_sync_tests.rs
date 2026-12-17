@@ -3,6 +3,7 @@
 //! retain the ordinary file and directory synchronization paths.
 
 use super::*;
+use pretty_assertions::assert_eq;
 use std::collections::BTreeMap;
 use std::path::Path;
 use std::sync::LazyLock;
@@ -28,20 +29,25 @@ pub(in crate::authority_host_checkpoint) struct FailureGuard {
 }
 
 impl FailureGuard {
-    pub(in crate::authority_host_checkpoint) fn enter(path: &Path, stage: SyncStage) -> Self {
+    pub(in crate::authority_host_checkpoint) fn enter(
+        path: &Path,
+        stage: SyncStage,
+    ) -> Result<Self, AuthorityTrustError> {
         let failure = Arc::new(Failure {
             path: path.to_owned(),
             stage,
             attempts: AtomicUsize::new(0),
         });
-        let mut entries = FAILURES.lock().expect("material fault registry");
+        let mut entries = FAILURES
+            .lock()
+            .map_err(|_| AuthorityTrustError::Unavailable)?;
         assert!(
             entries
                 .insert(path.to_owned(), Arc::clone(&failure))
                 .is_none(),
             "one original material fault per candidate path"
         );
-        Self { failure }
+        Ok(Self { failure })
     }
 
     pub(in crate::authority_host_checkpoint) fn attempts(&self) -> usize {
@@ -51,12 +57,16 @@ impl FailureGuard {
 
 impl Drop for FailureGuard {
     fn drop(&mut self) {
-        let removed = FAILURES
+        let same_original = FAILURES
             .lock()
-            .expect("material fault registry")
-            .remove(&self.failure.path)
-            .expect("original scoped material fault");
-        assert!(Arc::ptr_eq(&removed, &self.failure));
+            .map_err(|_| "material fault registry poisoned")
+            .and_then(|mut entries| {
+                entries
+                    .remove(&self.failure.path)
+                    .ok_or("original scoped material fault missing")
+            })
+            .map(|removed| Arc::ptr_eq(&removed, &self.failure));
+        assert_eq!(same_original, Ok(true), "original material fault cleanup");
     }
 }
 

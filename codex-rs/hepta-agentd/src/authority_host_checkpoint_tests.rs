@@ -35,25 +35,26 @@ struct Fixture {
 }
 
 impl Fixture {
-    async fn new() -> Self {
-        let root = std::env::var_os("HEPTA_CHECKPOINT_TEST_ROOT")
-            .expect("explicit existing root-owned data-bind qualification root required");
-        let temp = tempfile::tempdir_in(root).unwrap();
-        std::fs::set_permissions(temp.path(), std::fs::Permissions::from_mode(0o700)).unwrap();
+    async fn new() -> anyhow::Result<Self> {
+        let root = std::env::var_os("HEPTA_CHECKPOINT_TEST_ROOT").ok_or_else(|| {
+            anyhow::anyhow!("explicit existing root-owned data-bind qualification root required")
+        })?;
+        let temp = tempfile::tempdir_in(root)?;
+        std::fs::set_permissions(temp.path(), std::fs::Permissions::from_mode(0o700))?;
         let fleet = temp.path().join("fleet");
-        std::fs::create_dir(&fleet).unwrap();
-        std::fs::set_permissions(&fleet, std::fs::Permissions::from_mode(0o700)).unwrap();
-        let agent = AgentId::parse("00000000-0000-4000-8000-000000000001").unwrap();
-        let layout = HeptaFleetRoot::parse(fleet).unwrap().layout().agent(&agent);
+        std::fs::create_dir(&fleet)?;
+        std::fs::set_permissions(&fleet, std::fs::Permissions::from_mode(0o700))?;
+        let agent = AgentId::parse("00000000-0000-4000-8000-000000000001")?;
+        let layout = HeptaFleetRoot::parse(fleet)?.layout().agent(&agent);
         // Original migrations, original coherent capture and awaited pool
         // close. This is a genuinely fresh private test directory, never a
         // fallback from an existing DB whose recovery failed.
-        let store = CognitiveStore::open(&layout).await.unwrap();
-        let initial_cut = store.recovery_anchor().await.unwrap();
+        let store = CognitiveStore::open(&layout).await?;
+        let initial_cut = store.recovery_anchor().await?;
         store.close().await;
         let path = temp.path().join("checkpoint");
-        std::fs::create_dir(&path).unwrap();
-        std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o700)).unwrap();
+        std::fs::create_dir(&path)?;
+        std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o700))?;
         let registration = HostCognitiveCheckpointRegistration {
             owner_agent_id: agent,
             publisher_epoch: 7,
@@ -74,32 +75,28 @@ impl Fixture {
             },
         };
         let clock = Arc::new(ControlledClock::default());
-        let backend = Arc::new(
-            HostCognitiveCheckpoint::initialize_fresh(
-                RootAuthorityDirectory::open(&path).unwrap(),
-                registration.clone(),
-                initial_cut.clone(),
-                clock.clone(),
-            )
-            .unwrap(),
-        );
-        Self {
+        let backend = Arc::new(HostCognitiveCheckpoint::initialize_fresh(
+            RootAuthorityDirectory::open(&path)?,
+            registration.clone(),
+            initial_cut.clone(),
+            clock.clone(),
+        )?);
+        Ok(Self {
             _temp: temp,
             path,
             clock,
             registration,
             initial_cut,
             backend,
-        }
+        })
     }
 
-    fn reopen(&self) -> HostCognitiveCheckpoint {
+    fn reopen(&self) -> Result<HostCognitiveCheckpoint, AuthorityTrustError> {
         HostCognitiveCheckpoint::open(
-            RootAuthorityDirectory::open(&self.path).unwrap(),
+            RootAuthorityDirectory::open(&self.path)?,
             self.registration.clone(),
             self.clock.clone(),
         )
-        .unwrap()
     }
 
     fn request(
@@ -143,30 +140,40 @@ impl Fixture {
 fn exchange(
     backend: &HostCognitiveCheckpoint,
     request: &CognitiveCheckpointRequest,
-) -> CognitiveCheckpointResponse {
-    serde_json::from_slice(
-        &backend
-            .exchange(&serde_json::to_vec(request).unwrap())
-            .unwrap(),
-    )
-    .unwrap()
+) -> anyhow::Result<CognitiveCheckpointResponse> {
+    Ok(serde_json::from_slice(
+        &backend.exchange(&serde_json::to_vec(request)?)?,
+    )?)
 }
 
-fn ack(value: &CognitiveCheckpointResponse, phase: CognitiveCheckpointPhase, counter: u64) {
+fn ack(
+    value: &CognitiveCheckpointResponse,
+    phase: CognitiveCheckpointPhase,
+    counter: u64,
+) -> anyhow::Result<()> {
     assert_eq!(value.status, CognitiveCheckpointStatus::Ack);
     assert_eq!(value.reason, None);
-    assert_eq!(value.head.as_ref().unwrap().phase, phase);
-    assert_eq!(value.head.as_ref().unwrap().counter, counter);
-    assert_eq!(value.token.as_ref().unwrap().counter, counter);
+    let head = value
+        .head
+        .as_ref()
+        .ok_or_else(|| anyhow::anyhow!("ACK has no head"))?;
+    let token = value
+        .token
+        .as_ref()
+        .ok_or_else(|| anyhow::anyhow!("ACK has no token"))?;
+    assert_eq!(head.phase, phase);
+    assert_eq!(head.counter, counter);
+    assert_eq!(token.counter, counter);
+    Ok(())
 }
 
 #[tokio::test]
 #[ignore = "explicit root-owned data-bind qualification"]
 async fn root_cycle_is_durable_exact_and_never_implicitly_reinitialized() {
-    let f = Fixture::new().await;
+    let f = Fixture::new().await.unwrap();
     let read = f.request(1, CognitiveCheckpointCommand::ReadHead, None, None);
-    let first = exchange(&f.backend, &read);
-    ack(&first, CognitiveCheckpointPhase::Current, 1);
+    let first = exchange(&f.backend, &read).unwrap();
+    ack(&first, CognitiveCheckpointPhase::Current, 1).unwrap();
     assert_eq!(first.head.as_ref().unwrap().last_current, f.initial_cut);
     let begin = f.request(
         2,
@@ -174,10 +181,10 @@ async fn root_cycle_is_durable_exact_and_never_implicitly_reinitialized() {
         first.token,
         None,
     );
-    let dirty = exchange(&f.backend, &begin);
-    ack(&dirty, CognitiveCheckpointPhase::Dirty, 2);
+    let dirty = exchange(&f.backend, &begin).unwrap();
+    ack(&dirty, CognitiveCheckpointPhase::Dirty, 2).unwrap();
     // Exact original raw request replays the retained ACK without another CAS.
-    assert_eq!(exchange(&f.backend, &begin), dirty);
+    assert_eq!(exchange(&f.backend, &begin).unwrap(), dirty);
     let raw = serde_json::to_string(&begin).unwrap() + " ";
     let changed_bytes: CognitiveCheckpointResponse =
         serde_json::from_slice(&f.backend.exchange(raw.as_bytes()).unwrap()).unwrap();
@@ -188,19 +195,25 @@ async fn root_cycle_is_durable_exact_and_never_implicitly_reinitialized() {
         dirty.token,
         Some(f.proposal()),
     );
-    let publishing = exchange(&f.backend, &prepare);
-    ack(&publishing, CognitiveCheckpointPhase::Publishing, 3);
-    assert_eq!(f.reopen().load().unwrap(), publishing.head.clone().unwrap());
+    let publishing = exchange(&f.backend, &prepare).unwrap();
+    ack(&publishing, CognitiveCheckpointPhase::Publishing, 3).unwrap();
+    assert_eq!(
+        f.reopen().unwrap().load().unwrap(),
+        publishing.head.clone().unwrap()
+    );
     let commit = f.request(
         4,
         CognitiveCheckpointCommand::CommitPublication,
         publishing.token,
         None,
     );
-    let current = exchange(&f.backend, &commit);
-    ack(&current, CognitiveCheckpointPhase::Current, 4);
-    assert_eq!(f.reopen().load().unwrap(), current.head.clone().unwrap());
-    assert_eq!(exchange(&f.backend, &commit), current);
+    let current = exchange(&f.backend, &commit).unwrap();
+    ack(&current, CognitiveCheckpointPhase::Current, 4).unwrap();
+    assert_eq!(
+        f.reopen().unwrap().load().unwrap(),
+        current.head.clone().unwrap()
+    );
+    assert_eq!(exchange(&f.backend, &commit).unwrap(), current);
     assert!(
         HostCognitiveCheckpoint::initialize_fresh(
             RootAuthorityDirectory::open(&f.path).unwrap(),
@@ -225,9 +238,9 @@ async fn root_cycle_is_durable_exact_and_never_implicitly_reinitialized() {
 #[tokio::test]
 #[ignore = "explicit root-owned data-bind qualification"]
 async fn root_read_ids_do_not_advance_mutation_highwater_or_revive_fenced_state() {
-    let f = Fixture::new().await;
+    let f = Fixture::new().await.unwrap();
     let read = f.request(100, CognitiveCheckpointCommand::ReadHead, None, None);
-    let first = exchange(&f.backend, &read);
+    let first = exchange(&f.backend, &read).unwrap();
     assert_eq!(first.head.as_ref().unwrap().last_mutation_sequence, 0);
     let fence = f.request(
         2,
@@ -235,8 +248,8 @@ async fn root_read_ids_do_not_advance_mutation_highwater_or_revive_fenced_state(
         first.token,
         None,
     );
-    let fenced = exchange(&f.backend, &fence);
-    ack(&fenced, CognitiveCheckpointPhase::Fenced, 2);
+    let fenced = exchange(&f.backend, &fence).unwrap();
+    ack(&fenced, CognitiveCheckpointPhase::Fenced, 2).unwrap();
     assert_eq!(fenced.head.as_ref().unwrap().last_mutation_sequence, 2);
     let begin = f.request(
         3,
@@ -245,29 +258,30 @@ async fn root_read_ids_do_not_advance_mutation_highwater_or_revive_fenced_state(
         None,
     );
     assert_eq!(
-        exchange(&f.backend, &begin).status,
+        exchange(&f.backend, &begin).unwrap().status,
         CognitiveCheckpointStatus::Refused
     );
-    let observed = exchange(&f.reopen(), &read);
-    ack(&observed, CognitiveCheckpointPhase::Fenced, 2);
+    let observed = exchange(&f.reopen().unwrap(), &read).unwrap();
+    ack(&observed, CognitiveCheckpointPhase::Fenced, 2).unwrap();
     assert_eq!(observed.head.as_ref().unwrap().last_current, f.initial_cut);
 }
 
 #[tokio::test]
 #[ignore = "explicit root-owned data-bind qualification"]
 async fn root_invalid_bindings_and_late_request_ids_leave_exact_head_unchanged() {
-    let f = Fixture::new().await;
+    let f = Fixture::new().await.unwrap();
     let first = exchange(
         &f.backend,
         &f.request(1, CognitiveCheckpointCommand::ReadHead, None, None),
-    );
+    )
+    .unwrap();
     let begin = f.request(
         3,
         CognitiveCheckpointCommand::BeginWrites,
         first.token,
         None,
     );
-    let dirty = exchange(&f.backend, &begin);
+    let dirty = exchange(&f.backend, &begin).unwrap();
     let mut proposal = f.proposal();
     proposal.writer_fence.owner_agent_id =
         AgentId::parse("00000000-0000-4000-8000-000000000002").unwrap();
@@ -278,7 +292,7 @@ async fn root_invalid_bindings_and_late_request_ids_leave_exact_head_unchanged()
         Some(proposal),
     );
     assert_eq!(
-        exchange(&f.backend, &bad).reason,
+        exchange(&f.backend, &bad).unwrap().reason,
         Some(CognitiveCheckpointReason::AuthorityDenied)
     );
     let stale = f.request(
@@ -288,7 +302,7 @@ async fn root_invalid_bindings_and_late_request_ids_leave_exact_head_unchanged()
         None,
     );
     assert_eq!(
-        exchange(&f.backend, &stale).reason,
+        exchange(&f.backend, &stale).unwrap().reason,
         Some(CognitiveCheckpointReason::StalePublisher)
     );
     let mut epoch = f.request(
@@ -299,7 +313,7 @@ async fn root_invalid_bindings_and_late_request_ids_leave_exact_head_unchanged()
     );
     epoch.request_id = "00000000000000080000000000000005".into();
     assert_eq!(
-        exchange(&f.backend, &epoch).reason,
+        exchange(&f.backend, &epoch).unwrap().reason,
         Some(CognitiveCheckpointReason::StalePublisher)
     );
     let duplicate =
@@ -310,17 +324,18 @@ async fn root_invalid_bindings_and_late_request_ids_leave_exact_head_unchanged()
         f.backend.exchange(duplicate.as_bytes()),
         Err(AuthorityTrustError::Invalid)
     );
-    assert_eq!(f.reopen().load().unwrap(), dirty.head.unwrap());
+    assert_eq!(f.reopen().unwrap().load().unwrap(), dirty.head.unwrap());
 }
 
 #[tokio::test]
 #[ignore = "explicit root-owned data-bind qualification"]
 async fn root_expiry_after_actual_cas_returns_unknown_and_permanently_closes_object() {
-    let f = Fixture::new().await;
+    let f = Fixture::new().await.unwrap();
     let first = exchange(
         &f.backend,
         &f.request(1, CognitiveCheckpointCommand::ReadHead, None, None),
-    );
+    )
+    .unwrap();
     f.clock
         .expire_on
         .store(f.clock.reads.load(Ordering::SeqCst) + 2, Ordering::SeqCst);
@@ -330,29 +345,30 @@ async fn root_expiry_after_actual_cas_returns_unknown_and_permanently_closes_obj
         first.token,
         None,
     );
-    let unknown = exchange(&f.backend, &begin);
+    let unknown = exchange(&f.backend, &begin).unwrap();
     assert_eq!(unknown.status, CognitiveCheckpointStatus::Unknown);
     assert_eq!(unknown.head, None);
     assert_eq!(unknown.token, None);
     // The real durable mutation occurred, but there was no successful ACK.
     assert_eq!(
-        f.reopen().load().unwrap().phase,
+        f.reopen().unwrap().load().unwrap().phase,
         CognitiveCheckpointPhase::Dirty
     );
     f.clock.expire_on.store(0, Ordering::SeqCst);
-    assert_eq!(exchange(&f.backend, &begin), unknown);
+    assert_eq!(exchange(&f.backend, &begin).unwrap(), unknown);
 }
 
 #[tokio::test]
 #[ignore = "explicit root-owned data-bind qualification"]
 async fn root_two_independent_handles_cannot_both_win_the_same_original_cas() {
-    let f = Fixture::new().await;
+    let f = Fixture::new().await.unwrap();
     let first = exchange(
         &f.backend,
         &f.request(1, CognitiveCheckpointCommand::ReadHead, None, None),
-    );
+    )
+    .unwrap();
     let left = f.backend.clone();
-    let right = Arc::new(f.reopen());
+    let right = Arc::new(f.reopen().unwrap());
     let a = f.request(
         2,
         CognitiveCheckpointCommand::BeginWrites,
@@ -369,12 +385,12 @@ async fn root_two_independent_handles_cannot_both_win_the_same_original_cas() {
     let one = barrier.clone();
     let a = std::thread::spawn(move || {
         one.wait();
-        exchange(&left, &a)
+        exchange(&left, &a).unwrap()
     });
     let two = barrier.clone();
     let b = std::thread::spawn(move || {
         two.wait();
-        exchange(&right, &b)
+        exchange(&right, &b).unwrap()
     });
     barrier.wait();
     let values = [a.join().unwrap(), b.join().unwrap()];
@@ -409,7 +425,7 @@ async fn root_two_independent_handles_cannot_both_win_the_same_original_cas() {
         }
         other => panic!("unexpected concurrent refusal: {other:?}; {values:?}"),
     }
-    let head = f.reopen().load().unwrap();
+    let head = f.reopen().unwrap().load().unwrap();
     assert_eq!(&head, winner.head.as_ref().unwrap());
     assert_eq!(head.counter, 2);
     assert_eq!(head.phase, CognitiveCheckpointPhase::Dirty);
@@ -418,7 +434,7 @@ async fn root_two_independent_handles_cannot_both_win_the_same_original_cas() {
 #[tokio::test]
 #[ignore = "explicit root-owned data-bind qualification"]
 async fn root_unavailable_read_permanently_fences_even_after_original_file_returns() {
-    let f = Fixture::new().await;
+    let f = Fixture::new().await.unwrap();
     let entries = std::fs::read_dir(&f.path)
         .unwrap()
         .map(|entry| entry.unwrap().path())
@@ -430,17 +446,17 @@ async fn root_unavailable_read_permanently_fences_even_after_original_file_retur
     let bytes = std::fs::read(original).unwrap();
     std::fs::rename(original, &backup).unwrap();
     let read = f.request(1, CognitiveCheckpointCommand::ReadHead, None, None);
-    let unknown = exchange(&f.backend, &read);
+    let unknown = exchange(&f.backend, &read).unwrap();
     assert_eq!(unknown.status, CognitiveCheckpointStatus::Unknown);
     assert_eq!(unknown.head, None);
     assert_eq!(unknown.token, None);
     std::fs::rename(&backup, original).unwrap();
     assert_eq!(std::fs::read(original).unwrap(), bytes);
-    assert_eq!(exchange(&f.backend, &read), unknown);
+    assert_eq!(exchange(&f.backend, &read).unwrap(), unknown);
     // A distinct explicit root open can observe the still-unmodified durable
     // original, but it cannot revive the uncertain existing publisher object.
     assert_eq!(
-        f.reopen().load().unwrap().phase,
+        f.reopen().unwrap().load().unwrap().phase,
         CognitiveCheckpointPhase::Current
     );
 }
@@ -448,7 +464,7 @@ async fn root_unavailable_read_permanently_fences_even_after_original_file_retur
 #[tokio::test]
 #[ignore = "explicit root-owned data-bind qualification"]
 async fn root_trusted_successor_keeps_global_counter_separate_from_publisher_sequence() {
-    let f = Fixture::new().await;
+    let f = Fixture::new().await.unwrap();
     let previous = f.backend.load().unwrap();
     // This is an explicit root-admin state fixture, not a runtime rotation API
     // or proof that the old actual process has quiesced. Runtime has no reset.
@@ -479,8 +495,8 @@ async fn root_trusted_successor_keeps_global_counter_separate_from_publisher_seq
         expected: Some(token_for(&successor).unwrap()),
         proposal: None,
     };
-    let changed = exchange(&next, &request);
-    ack(&changed, CognitiveCheckpointPhase::Dirty, 3);
+    let changed = exchange(&next, &request).unwrap();
+    ack(&changed, CognitiveCheckpointPhase::Dirty, 3).unwrap();
     assert_eq!(changed.head.as_ref().unwrap().last_mutation_sequence, 1);
     assert!(f.backend.load().is_err());
 }

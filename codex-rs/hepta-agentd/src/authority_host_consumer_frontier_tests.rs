@@ -32,11 +32,12 @@ struct Fixture {
     backend: HostConsumerFrontier,
 }
 impl Fixture {
-    fn new() -> Self {
-        let parent = std::env::var_os("HEPTA_CONSUMER_TEST_ROOT")
-            .expect("explicit root-owned data-bind qualification directory required");
-        let temp = tempfile::tempdir_in(parent).unwrap();
-        fs::set_permissions(temp.path(), fs::Permissions::from_mode(0o700)).unwrap();
+    fn new() -> anyhow::Result<Self> {
+        let parent = std::env::var_os("HEPTA_CONSUMER_TEST_ROOT").ok_or_else(|| {
+            anyhow::anyhow!("explicit root-owned data-bind qualification directory required")
+        })?;
+        let temp = tempfile::tempdir_in(parent)?;
+        fs::set_permissions(temp.path(), fs::Permissions::from_mode(0o700))?;
         let clock = Arc::new(Clock::default());
         let head = FinalUseRevocations {
             authority_epoch: 1,
@@ -44,33 +45,35 @@ impl Fixture {
             revoked_grant_ids: BTreeSet::new(),
         };
         let backend = HostConsumerFrontier::initialize_fresh(
-            RootAuthorityDirectory::open(temp.path()).unwrap(),
+            RootAuthorityDirectory::open(temp.path())?,
             "original-device".into(),
             &head,
             clock.clone(),
             /*expires_at_unix_ms*/ 2_000,
-        )
-        .unwrap();
-        Self {
+        )?;
+        Ok(Self {
             temp,
             clock,
             head,
             backend,
-        }
+        })
     }
-    fn reopen(&self) -> HostConsumerFrontier {
+    fn reopen(&self) -> Result<HostConsumerFrontier, AuthorityTrustError> {
         HostConsumerFrontier::open(
-            RootAuthorityDirectory::open(self.temp.path()).unwrap(),
+            RootAuthorityDirectory::open(self.temp.path())?,
             "original-device".into(),
             self.clock.clone(),
             /*expires_at_unix_ms*/ 2_000,
         )
-        .unwrap()
     }
-    fn initial(&self) -> FinalUseFrontier {
-        FinalUseFrontier::for_initial_head(&self.head).unwrap()
+    fn initial(&self) -> Result<FinalUseFrontier, AuthorityTrustError> {
+        FinalUseFrontier::for_initial_head(&self.head)
     }
-    fn response(&self, id: u64, update: Option<(FinalUseFrontier, FinalUseFrontier)>) -> Response {
+    fn response(
+        &self,
+        id: u64,
+        update: Option<(FinalUseFrontier, FinalUseFrontier)>,
+    ) -> anyhow::Result<Response> {
         exchange(&self.backend, &self.head, id, update)
     }
 }
@@ -79,7 +82,7 @@ fn exchange(
     head: &FinalUseRevocations,
     id: u64,
     update: Option<(FinalUseFrontier, FinalUseFrontier)>,
-) -> Response {
+) -> anyhow::Result<Response> {
     let request = match update {
         Some((expected, next)) => Request::CompareAndSet {
             schema_version: 1,
@@ -92,12 +95,9 @@ fn exchange(
             request_id: id,
         },
     };
-    serde_json::from_slice(
-        &backend
-            .exchange(&serde_json::to_vec(&request).unwrap(), head)
-            .unwrap(),
-    )
-    .unwrap()
+    Ok(serde_json::from_slice(
+        &backend.exchange(&serde_json::to_vec(&request)?, head)?,
+    )?)
 }
 fn changed(mut frontier: FinalUseFrontier, marker: u8) -> FinalUseFrontier {
     frontier.state_sha256 = [marker; 32];
@@ -107,10 +107,10 @@ fn changed(mut frontier: FinalUseFrontier, marker: u8) -> FinalUseFrontier {
 #[test]
 #[ignore = "requires explicit root-owned data bind; no production authority"]
 fn root_two_original_stores_are_isolated_and_exact_cas_survives_reopen() {
-    let f = Fixture::new();
+    let f = Fixture::new().unwrap();
     assert_eq!(
         f.backend.frontier_for_handoff(&f.head).unwrap(),
-        f.initial()
+        f.initial().unwrap()
     );
     let notes = HostConsumerFrontier::initialize_fresh(
         RootAuthorityDirectory::open(f.temp.path()).unwrap(),
@@ -120,9 +120,10 @@ fn root_two_original_stores_are_isolated_and_exact_cas_survives_reopen() {
         /*expires_at_unix_ms*/ 2_000,
     )
     .unwrap();
-    let next = changed(f.initial(), /*marker*/ 2);
+    let next = changed(f.initial().unwrap(), /*marker*/ 2);
     assert_eq!(
-        f.response(/*id*/ 1, Some((f.initial(), next))),
+        f.response(/*id*/ 1, Some((f.initial().unwrap(), next)))
+            .unwrap(),
         Response {
             schema_version: 1,
             request_id: 1,
@@ -131,22 +132,28 @@ fn root_two_original_stores_are_isolated_and_exact_cas_survives_reopen() {
         }
     );
     assert_eq!(
-        exchange(&f.reopen(), &f.head, /*id*/ 1, None).frontier,
+        exchange(&f.reopen().unwrap(), &f.head, /*id*/ 1, None)
+            .unwrap()
+            .frontier,
         Some(next)
     );
     assert_eq!(
-        exchange(&notes, &f.head, /*id*/ 1, None).frontier,
-        Some(f.initial())
+        exchange(&notes, &f.head, /*id*/ 1, None).unwrap().frontier,
+        Some(f.initial().unwrap())
     );
     assert_eq!(
         f.response(
             /*id*/ 2,
-            Some((f.initial(), changed(f.initial(), /*marker*/ 3)))
+            Some((
+                f.initial().unwrap(),
+                changed(f.initial().unwrap(), /*marker*/ 3)
+            ))
         )
+        .unwrap()
         .status,
         Status::Conflict
     );
-    assert_eq!(f.response(/*id*/ 3, None).frontier, Some(next));
+    assert_eq!(f.response(/*id*/ 3, None).unwrap().frontier, Some(next));
     assert_eq!(f.backend.frontier_for_handoff(&f.head).unwrap(), next);
     assert!(matches!(
         HostConsumerFrontier::initialize_fresh(
@@ -172,12 +179,13 @@ fn root_two_original_stores_are_isolated_and_exact_cas_survives_reopen() {
 #[test]
 #[ignore = "requires explicit root-owned data bind; no production authority"]
 fn root_post_cas_expiry_returns_no_ack_and_never_revives_the_uncertain_object() {
-    let f = Fixture::new();
-    let next = changed(f.initial(), /*marker*/ 2);
+    let f = Fixture::new().unwrap();
+    let next = changed(f.initial().unwrap(), /*marker*/ 2);
     f.clock.reads.store(0, Ordering::SeqCst);
     f.clock.expire_on.store(2, Ordering::SeqCst);
     assert_eq!(
-        f.response(/*id*/ 1, Some((f.initial(), next))),
+        f.response(/*id*/ 1, Some((f.initial().unwrap(), next)))
+            .unwrap(),
         Response {
             schema_version: 1,
             request_id: 1,
@@ -186,13 +194,15 @@ fn root_post_cas_expiry_returns_no_ack_and_never_revives_the_uncertain_object() 
         }
     );
     f.clock.expire_on.store(0, Ordering::SeqCst);
-    assert_eq!(f.response(/*id*/ 2, None).status, Status::Unknown);
+    assert_eq!(f.response(/*id*/ 2, None).unwrap().status, Status::Unknown);
     assert_eq!(
         f.backend.frontier_for_handoff(&f.head),
         Err(AuthorityTrustError::Unavailable)
     );
     assert_eq!(
-        exchange(&f.reopen(), &f.head, /*id*/ 1, None).frontier,
+        exchange(&f.reopen().unwrap(), &f.head, /*id*/ 1, None)
+            .unwrap()
+            .frontier,
         Some(next)
     );
 }
@@ -200,7 +210,7 @@ fn root_post_cas_expiry_returns_no_ack_and_never_revives_the_uncertain_object() 
 #[test]
 #[ignore = "requires explicit root-owned data bind; no production authority"]
 fn root_storage_disappearance_and_restoration_does_not_revive_a_lane() {
-    let f = Fixture::new();
+    let f = Fixture::new().unwrap();
     let path = fs::read_dir(f.temp.path())
         .unwrap()
         .map(|e| e.unwrap().path())
@@ -208,21 +218,23 @@ fn root_storage_disappearance_and_restoration_does_not_revive_a_lane() {
         .unwrap();
     let raw = fs::read(&path).unwrap();
     fs::remove_file(&path).unwrap();
-    assert_eq!(f.response(/*id*/ 1, None).status, Status::Unknown);
+    assert_eq!(f.response(/*id*/ 1, None).unwrap().status, Status::Unknown);
     fs::write(&path, &raw).unwrap();
     fs::set_permissions(&path, fs::Permissions::from_mode(0o600)).unwrap();
-    assert_eq!(f.response(/*id*/ 2, None).status, Status::Unknown);
+    assert_eq!(f.response(/*id*/ 2, None).unwrap().status, Status::Unknown);
     assert_eq!(
-        exchange(&f.reopen(), &f.head, /*id*/ 1, None).frontier,
-        Some(f.initial())
+        exchange(&f.reopen().unwrap(), &f.head, /*id*/ 1, None)
+            .unwrap()
+            .frontier,
+        Some(f.initial().unwrap())
     );
 }
 
 #[test]
 #[ignore = "requires explicit root-owned data bind; no production authority"]
 fn root_forged_epoch_revision_namespace_and_replayed_transport_ids_do_not_mutate() {
-    let f = Fixture::new();
-    let original = f.initial();
+    let f = Fixture::new().unwrap();
+    let original = f.initial().unwrap();
     for (index, mut next) in [
         changed(original, /*marker*/ 2),
         changed(original, /*marker*/ 3),
@@ -247,7 +259,7 @@ fn root_forged_epoch_revision_namespace_and_replayed_transport_ids_do_not_mutate
             Err(AuthorityTrustError::Invalid)
         );
     }
-    assert_eq!(f.response(/*id*/ 3, None).frontier, Some(original));
+    assert_eq!(f.response(/*id*/ 3, None).unwrap().frontier, Some(original));
     let replay = serde_json::to_vec(&Request::Load {
         schema_version: 1,
         request_id: 3,
@@ -265,16 +277,16 @@ fn root_forged_epoch_revision_namespace_and_replayed_transport_ids_do_not_mutate
         f.backend.exchange(&vec![b' '; FRAME_LIMIT + 1], &f.head),
         Err(AuthorityTrustError::Invalid)
     );
-    assert_eq!(f.response(/*id*/ 4, None).frontier, Some(original));
+    assert_eq!(f.response(/*id*/ 4, None).unwrap().frontier, Some(original));
 }
 
 #[test]
 #[ignore = "requires explicit root-owned data bind; no production authority"]
 fn root_two_real_handles_race_one_durable_cas_and_refuse_the_other() {
-    let f = Fixture::new();
-    let initial = f.initial();
+    let f = Fixture::new().unwrap();
+    let initial = f.initial().unwrap();
     let gate = Arc::new(Barrier::new(2));
-    let handles = [f.reopen(), f.reopen()]
+    let handles = [f.reopen().unwrap(), f.reopen().unwrap()]
         .into_iter()
         .enumerate()
         .map(|(index, backend)| {
@@ -288,6 +300,7 @@ fn root_two_real_handles_race_one_durable_cas_and_refuse_the_other() {
                     /*id*/ 1,
                     Some((initial, changed(initial, index as u8 + 2))),
                 )
+                .unwrap()
             })
         })
         .collect::<Vec<_>>();
@@ -311,5 +324,5 @@ fn root_two_real_handles_race_one_durable_cas_and_refuse_the_other() {
         .find(|r| r.status == Status::Ack)
         .unwrap()
         .frontier;
-    assert_eq!(f.response(/*id*/ 1, None).frontier, winner);
+    assert_eq!(f.response(/*id*/ 1, None).unwrap().frontier, winner);
 }

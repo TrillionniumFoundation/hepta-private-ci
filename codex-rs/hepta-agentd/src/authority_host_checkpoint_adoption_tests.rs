@@ -43,7 +43,7 @@ struct Publisher {
 }
 
 impl Publisher {
-    fn spawn() -> Self {
+    fn spawn() -> anyhow::Result<Self> {
         let mut child = Command::new("/usr/bin/setpriv")
             .args([
                 "--reuid=60001",
@@ -59,54 +59,77 @@ impl Publisher {
             .stdin(Stdio::null())
             .stdout(Stdio::null())
             .stderr(Stdio::null())
-            .spawn()
-            .unwrap();
-        let until = Instant::now() + Duration::from_secs(2);
-        loop {
-            assert!(child.try_wait().unwrap().is_none());
-            let stat = std::fs::read_to_string(format!("/proc/{}/stat", child.id())).unwrap();
-            let ticks = stat
-                .rsplit_once(") ")
-                .unwrap()
-                .1
-                .split_whitespace()
-                .nth(19)
-                .unwrap()
-                .parse()
-                .unwrap();
-            let lifetime = CognitiveCheckpointPeerLifetime {
-                uid: 60001,
-                pid: child.id(),
-                boot_id: std::fs::read_to_string("/proc/sys/kernel/random/boot_id")
-                    .unwrap()
-                    .trim()
-                    .into(),
-                process_start_ticks: ticks,
-            };
-            if let Ok(retained) = RetainedCheckpointPublisher::capture(lifetime) {
-                return Self { child, retained };
+            .spawn()?;
+        let captured = (|| -> anyhow::Result<RetainedCheckpointPublisher> {
+            let until = Instant::now() + Duration::from_secs(2);
+            loop {
+                anyhow::ensure!(
+                    child.try_wait()?.is_none(),
+                    "dedicated child exited before capture"
+                );
+                let stat = std::fs::read_to_string(format!("/proc/{}/stat", child.id()))?;
+                let ticks = stat
+                    .rsplit_once(") ")
+                    .ok_or_else(|| anyhow::anyhow!("publisher stat has no command delimiter"))?
+                    .1
+                    .split_whitespace()
+                    .nth(19)
+                    .ok_or_else(|| anyhow::anyhow!("publisher stat has no start ticks"))?
+                    .parse()?;
+                let lifetime = CognitiveCheckpointPeerLifetime {
+                    uid: 60001,
+                    pid: child.id(),
+                    boot_id: std::fs::read_to_string("/proc/sys/kernel/random/boot_id")?
+                        .trim()
+                        .into(),
+                    process_start_ticks: ticks,
+                };
+                if let Ok(retained) = RetainedCheckpointPublisher::capture(lifetime) {
+                    return Ok(retained);
+                }
+                anyhow::ensure!(
+                    Instant::now() < until,
+                    "dedicated child did not become ready"
+                );
+                std::thread::sleep(Duration::from_millis(5));
             }
-            assert!(
-                Instant::now() < until,
-                "dedicated child did not become ready"
-            );
-            std::thread::sleep(Duration::from_millis(5));
+        })();
+        match captured {
+            Ok(retained) => Ok(Self { child, retained }),
+            Err(error) => {
+                Self::reap(&mut child).map_err(|cleanup| {
+                    anyhow::anyhow!(
+                        "publisher capture failed: {error}; child cleanup failed: {cleanup}"
+                    )
+                })?;
+                Err(error)
+            }
         }
     }
 
-    fn stop(&mut self) {
-        self.child.kill().unwrap();
-        assert!(!self.child.wait().unwrap().success());
-        self.retained.require_exited().unwrap();
+    fn stop(&mut self) -> anyhow::Result<()> {
+        self.child.kill()?;
+        assert!(!self.child.wait()?.success());
+        self.retained.require_exited()?;
+        Ok(())
+    }
+
+    fn reap(child: &mut Child) -> std::io::Result<()> {
+        if child.try_wait()?.is_none() {
+            child.kill()?;
+            child.wait()?;
+        }
+        Ok(())
     }
 }
 
 impl Drop for Publisher {
     fn drop(&mut self) {
-        if self.child.try_wait().unwrap().is_none() {
-            self.child.kill().unwrap();
-            self.child.wait().unwrap();
-        }
+        let cleanup = Self::reap(&mut self.child);
+        assert!(
+            cleanup.is_ok(),
+            "publisher child cleanup failed: {cleanup:?}"
+        );
     }
 }
 
@@ -127,28 +150,29 @@ enum FixtureMaterial {
 }
 
 impl Fixture {
-    async fn new() -> Self {
+    async fn new() -> anyhow::Result<Self> {
         Self::with_material(FixtureMaterial::LogicalOnly).await
     }
 
-    async fn with_material(material: FixtureMaterial) -> Self {
-        let root = std::env::var_os("HEPTA_CHECKPOINT_TEST_ROOT")
-            .expect("explicit root-owned data-bind qualification root required");
-        let temp = tempfile::tempdir_in(root).unwrap();
-        std::fs::set_permissions(temp.path(), std::fs::Permissions::from_mode(0o700)).unwrap();
+    async fn with_material(material: FixtureMaterial) -> anyhow::Result<Self> {
+        let root = std::env::var_os("HEPTA_CHECKPOINT_TEST_ROOT").ok_or_else(|| {
+            anyhow::anyhow!("explicit root-owned data-bind qualification root required")
+        })?;
+        let temp = tempfile::tempdir_in(root)?;
+        std::fs::set_permissions(temp.path(), std::fs::Permissions::from_mode(0o700))?;
         let fleet = temp.path().join("fleet");
-        std::fs::create_dir(&fleet).unwrap();
-        let agent = AgentId::parse("00000000-0000-4000-8000-000000000001").unwrap();
-        let layout = HeptaFleetRoot::parse(fleet).unwrap().layout().agent(&agent);
-        let store = CognitiveStore::open(&layout).await.unwrap();
-        let cut = store.recovery_anchor().await.unwrap();
+        std::fs::create_dir(&fleet)?;
+        let agent = AgentId::parse("00000000-0000-4000-8000-000000000001")?;
+        let layout = HeptaFleetRoot::parse(fleet)?.layout().agent(&agent);
+        let store = CognitiveStore::open(&layout).await?;
+        let cut = store.recovery_anchor().await?;
         store.close().await;
         let path = temp.path().join("checkpoint");
-        std::fs::create_dir(&path).unwrap();
-        std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o700)).unwrap();
-        let directory = RootAuthorityDirectory::open(&path).unwrap();
-        let old = Publisher::spawn();
-        let new = Publisher::spawn();
+        std::fs::create_dir(&path)?;
+        std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o700))?;
+        let directory = RootAuthorityDirectory::open(&path)?;
+        let old = Publisher::spawn()?;
+        let new = Publisher::spawn()?;
         let old_registration = HostCognitiveCheckpointRegistration {
             owner_agent_id: agent,
             publisher_epoch: 7,
@@ -175,8 +199,7 @@ impl Fixture {
                 let material_root = temp.path().join("physical-material");
                 std::fs::DirBuilder::new()
                     .mode(0o700)
-                    .create(&material_root)
-                    .unwrap();
+                    .create(&material_root)?;
                 HostCognitiveCheckpoint::initialize_fresh_with_material(
                     directory.clone(),
                     old_registration.clone(),
@@ -189,11 +212,10 @@ impl Fixture {
                     },
                 )
             }
-        }
-        .unwrap();
-        let head = backend.load().unwrap();
+        }?;
+        let head = backend.load()?;
         let previous = CognitiveCheckpointReceipt {
-            token: token_for(&head).unwrap(),
+            token: token_for(&head)?,
             head,
         };
         let mut registration = old_registration;
@@ -205,7 +227,7 @@ impl Fixture {
         registration.writer_binding.fencing_token_digest =
             Sha256Digest::for_bytes(b"qualification-new-token");
         registration.peer_lifetime = new.retained.lifetime.clone();
-        Self {
+        Ok(Self {
             _temp: temp,
             directory,
             previous,
@@ -214,7 +236,7 @@ impl Fixture {
             clock,
             old,
             new,
-        }
+        })
     }
 
     fn adopt(&self) -> Result<HostCognitiveCheckpoint, AuthorityTrustError> {
@@ -228,7 +250,7 @@ impl Fixture {
         )
     }
 
-    fn mutate(&mut self, command: CognitiveCheckpointCommand, sequence: u64) {
+    fn mutate(&mut self, command: CognitiveCheckpointCommand, sequence: u64) -> anyhow::Result<()> {
         let writer = &self.previous.head.writer_binding;
         let proposal = (command == CognitiveCheckpointCommand::PreparePublication).then(|| {
             CognitiveCheckpointProposal {
@@ -254,34 +276,37 @@ impl Fixture {
             expected: Some(self.previous.token.clone()),
             proposal,
         };
-        let response: CognitiveCheckpointResponse = serde_json::from_slice(
-            &self
-                .backend
-                .exchange(&serde_json::to_vec(&request).unwrap())
-                .unwrap(),
-        )
-        .unwrap();
+        let response: CognitiveCheckpointResponse =
+            serde_json::from_slice(&self.backend.exchange(&serde_json::to_vec(&request)?)?)?;
         assert_eq!(response.status, CognitiveCheckpointStatus::Ack);
         self.previous = CognitiveCheckpointReceipt {
-            token: response.token.unwrap(),
-            head: response.head.unwrap(),
+            token: response
+                .token
+                .ok_or_else(|| anyhow::anyhow!("mutation ACK has no token"))?,
+            head: response
+                .head
+                .ok_or_else(|| anyhow::anyhow!("mutation ACK has no head"))?,
         };
+        Ok(())
     }
 }
 
 #[tokio::test]
 #[ignore = "explicit root-owned data-bind qualification"]
 async fn root_current_handoff_requires_actual_exit_and_preserves_cut_and_counter() {
-    let mut f = Fixture::new().await;
-    f.mutate(CognitiveCheckpointCommand::BeginWrites, 2);
-    f.mutate(CognitiveCheckpointCommand::PreparePublication, 3);
-    f.mutate(CognitiveCheckpointCommand::CommitPublication, 4);
+    let mut f = Fixture::new().await.unwrap();
+    f.mutate(CognitiveCheckpointCommand::BeginWrites, 2)
+        .unwrap();
+    f.mutate(CognitiveCheckpointCommand::PreparePublication, 3)
+        .unwrap();
+    f.mutate(CognitiveCheckpointCommand::CommitPublication, 4)
+        .unwrap();
     assert_eq!(f.adopt().err(), Some(AuthorityTrustError::Conflict));
     assert_eq!(f.backend.load().unwrap(), f.previous.head);
     let mut wrong = f.old.retained.lifetime.clone();
     wrong.process_start_ticks += 1;
     assert!(RetainedCheckpointPublisher::capture(wrong).is_err());
-    f.old.stop();
+    f.old.stop().unwrap();
     assert!(RetainedCheckpointPublisher::capture(f.old.retained.lifetime.clone()).is_err());
     let adopted = f.adopt().unwrap();
     let head = adopted.load().unwrap();
@@ -304,8 +329,8 @@ async fn root_current_handoff_requires_actual_exit_and_preserves_cut_and_counter
 #[tokio::test]
 #[ignore = "explicit root-owned data-bind qualification"]
 async fn root_current_handoff_refuses_changed_cut_phase_generation_and_dead_successor() {
-    let mut f = Fixture::new().await;
-    f.old.stop();
+    let mut f = Fixture::new().await.unwrap();
+    f.old.stop().unwrap();
     let original = f.registration.clone();
     f.registration.writer_binding.generation = f.previous.head.writer_binding.generation;
     assert_eq!(f.adopt().err(), Some(AuthorityTrustError::Invalid));
@@ -318,7 +343,7 @@ async fn root_current_handoff_refuses_changed_cut_phase_generation_and_dead_succ
     f.previous.token = token_for(&f.previous.head).unwrap();
     assert_eq!(f.adopt().err(), Some(AuthorityTrustError::Conflict));
     f.previous = previous;
-    f.new.stop();
+    f.new.stop().unwrap();
     assert_eq!(f.adopt().err(), Some(AuthorityTrustError::Conflict));
     assert_eq!(f.backend.load().unwrap(), f.previous.head);
 }
@@ -331,15 +356,18 @@ async fn root_current_handoff_never_promotes_actual_dirty_publishing_or_fenced()
         CognitiveCheckpointPhase::Publishing,
         CognitiveCheckpointPhase::Fenced,
     ] {
-        let mut f = Fixture::new().await;
-        f.mutate(CognitiveCheckpointCommand::BeginWrites, 2);
+        let mut f = Fixture::new().await.unwrap();
+        f.mutate(CognitiveCheckpointCommand::BeginWrites, 2)
+            .unwrap();
         if phase == CognitiveCheckpointPhase::Publishing {
-            f.mutate(CognitiveCheckpointCommand::PreparePublication, 3);
+            f.mutate(CognitiveCheckpointCommand::PreparePublication, 3)
+                .unwrap();
         } else if phase == CognitiveCheckpointPhase::Fenced {
-            f.mutate(CognitiveCheckpointCommand::FencePublisher, 3);
+            f.mutate(CognitiveCheckpointCommand::FencePublisher, 3)
+                .unwrap();
         }
         assert_eq!(f.previous.head.phase, phase);
-        f.old.stop();
+        f.old.stop().unwrap();
         assert_eq!(f.adopt().err(), Some(AuthorityTrustError::Invalid));
         assert_eq!(f.backend.load().unwrap(), f.previous.head);
     }
@@ -348,8 +376,8 @@ async fn root_current_handoff_never_promotes_actual_dirty_publishing_or_fenced()
 #[tokio::test]
 #[ignore = "explicit root-owned data-bind qualification"]
 async fn root_current_handoff_post_cas_expiry_is_unknown_but_new_head_is_reconciled() {
-    let mut f = Fixture::new().await;
-    f.old.stop();
+    let mut f = Fixture::new().await.unwrap();
+    f.old.stop().unwrap();
     f.clock
         .expire_on
         .store(f.clock.reads.load(Ordering::SeqCst) + 2, Ordering::SeqCst);
@@ -391,8 +419,8 @@ async fn root_current_handoff_post_cas_expiry_is_unknown_but_new_head_is_reconci
 #[tokio::test]
 #[ignore = "explicit root-owned data-bind qualification"]
 async fn root_current_handoff_two_real_cas_handles_choose_one_successor() {
-    let mut f = Fixture::new().await;
-    f.old.stop();
+    let mut f = Fixture::new().await.unwrap();
+    f.old.stop().unwrap();
     let barrier = Barrier::new(2);
     let outcomes = std::thread::scope(|scope| {
         let first = scope.spawn(|| {
@@ -425,8 +453,8 @@ async fn root_current_handoff_two_real_cas_handles_choose_one_successor() {
 #[tokio::test]
 #[ignore = "explicit root-owned data-bind qualification"]
 async fn root_current_handoff_post_cas_clock_failure_is_unknown_not_definite_conflict() {
-    let mut f = Fixture::new().await;
-    f.old.stop();
+    let mut f = Fixture::new().await.unwrap();
+    f.old.stop().unwrap();
     f.clock
         .reject_on
         .store(f.clock.reads.load(Ordering::SeqCst) + 2, Ordering::SeqCst);
@@ -446,7 +474,7 @@ async fn root_current_handoff_post_cas_clock_failure_is_unknown_not_definite_con
 #[tokio::test]
 #[ignore = "explicit root-owned data-bind qualification"]
 async fn root_retirement_observation_refuses_live_lifetime_uid_change_and_other_boot() {
-    let f = Fixture::new().await;
+    let f = Fixture::new().await.unwrap();
     let lifetime = f.old.retained.lifetime.clone();
     assert_eq!(
         RetiredCheckpointPublisher::observe(lifetime.clone()).err(),
@@ -470,9 +498,9 @@ async fn root_retirement_observation_refuses_live_lifetime_uid_change_and_other_
 #[tokio::test]
 #[ignore = "explicit root-owned data-bind qualification"]
 async fn root_current_adoption_without_any_retained_old_pidfd_preserves_exact_cut() {
-    let mut f = Fixture::new().await;
+    let mut f = Fixture::new().await.unwrap();
     let lifetime = f.previous.head.peer_lifetime.clone();
-    f.old.stop();
+    f.old.stop().unwrap();
     let Fixture {
         _temp,
         directory,
@@ -525,7 +553,7 @@ async fn root_current_adoption_without_any_retained_old_pidfd_preserves_exact_cu
 #[tokio::test]
 #[ignore = "explicit root-owned data-bind qualification"]
 async fn root_retirement_proof_cannot_replace_protected_predecessor_lifetime() {
-    let f = Fixture::new().await;
+    let f = Fixture::new().await.unwrap();
     let mut invented = f.old.retained.lifetime.clone();
     invented.process_start_ticks += 1;
     // A controlled nonmatching historical lifetime exercises the replacement
@@ -554,14 +582,17 @@ async fn root_retired_adoption_never_promotes_dirty_publishing_or_fenced() {
         CognitiveCheckpointPhase::Publishing,
         CognitiveCheckpointPhase::Fenced,
     ] {
-        let mut f = Fixture::new().await;
-        f.mutate(CognitiveCheckpointCommand::BeginWrites, 2);
+        let mut f = Fixture::new().await.unwrap();
+        f.mutate(CognitiveCheckpointCommand::BeginWrites, 2)
+            .unwrap();
         if phase == CognitiveCheckpointPhase::Publishing {
-            f.mutate(CognitiveCheckpointCommand::PreparePublication, 3);
+            f.mutate(CognitiveCheckpointCommand::PreparePublication, 3)
+                .unwrap();
         } else if phase == CognitiveCheckpointPhase::Fenced {
-            f.mutate(CognitiveCheckpointCommand::FencePublisher, 3);
+            f.mutate(CognitiveCheckpointCommand::FencePublisher, 3)
+                .unwrap();
         }
-        f.old.stop();
+        f.old.stop().unwrap();
         let retirement =
             RetiredCheckpointPublisher::observe(f.previous.head.peer_lifetime.clone()).unwrap();
         assert_eq!(
@@ -583,8 +614,8 @@ async fn root_retired_adoption_never_promotes_dirty_publishing_or_fenced() {
 #[tokio::test]
 #[ignore = "explicit root-owned data-bind qualification"]
 async fn root_retired_adoption_post_cas_clock_error_is_unknown_and_exactly_reconciled() {
-    let mut f = Fixture::new().await;
-    f.old.stop();
+    let mut f = Fixture::new().await.unwrap();
+    f.old.stop().unwrap();
     let retirement =
         RetiredCheckpointPublisher::observe(f.previous.head.peer_lifetime.clone()).unwrap();
     f.clock
