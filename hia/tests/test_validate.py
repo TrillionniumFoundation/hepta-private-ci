@@ -125,6 +125,23 @@ class ValidationTests(unittest.TestCase):
                 "production_link_sites": ["codex-rs/example/build.rs"]}]}))
         return repo
 
+    def test_colored_nextest_output_cannot_hide_skipped_tests(self):
+        report = self.root / "junit.xml"
+        report.write_text('<testsuite tests="1"><testcase name="real"/></testsuite>')
+        log = self.root / "stderr"
+        for color in ("", "\x1b[1m", "\x1b[33;1m", "\x1b[38:2:255:255:0m"):
+            for count in (0, 1, 19):
+                with self.subTest(color=color, skipped=count):
+                    text = (f"Summary: 1 test run, 1 passed, {color}{count}"
+                            f"\x1b[0m {color}skipped\x1b[0m\n")
+                    log.write_text(text)
+                    if count:
+                        with self.assertRaisesRegex(ValueError, "reported skipped tests"):
+                            validate.junit_result(report, log)
+                    else:
+                        self.assertEqual(validate.junit_result(report, log)["tests"], 1)
+                    self.assertEqual(log.read_text(), text)
+
     def test_selection_is_derived_from_real_links_and_rejects_unlisted_consumers(self):
         repo = self.make_manifest()
         selected = validate.manifest(repo)

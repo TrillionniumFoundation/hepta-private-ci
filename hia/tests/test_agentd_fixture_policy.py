@@ -213,6 +213,29 @@ class AgentdProfileTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "skip count differs"):
                     self.result(selection, skipped=skipped)
 
+    def test_colored_output_keeps_exact_test_and_binary_skip_counts(self):
+        for selection in self.plan()["profiles"].values():
+            with self.subTest(profile=selection["profile"]):
+                expected = self.result(selection)
+                skipped = selection["reported_test_skip_count"]
+                binaries = len(selection["skipped_binary_ids"])
+                text = (f"Starting 1 tests (\x1b[1m{skipped}\x1b[0m tests and "
+                        f"\x1b[1m{binaries}\x1b[0m binaries \x1b[33;1mskipped\x1b[0m)\n"
+                        f"Summary: \x1b[1m{skipped}\x1b[0m \x1b[33;1mskipped\x1b[0m\n")
+                self.log.write_text(text)
+                self.assertEqual(fixture.validate.junit_result(self.junit, self.log, selection), expected)
+                self.assertEqual(self.log.read_text(), text)
+                for before, after, reason in (
+                    (f"\x1b[1m{skipped}\x1b[0m \x1b[33;1mskipped", "999 skipped", "skip count differs"),
+                    (f"\x1b[1m{skipped}\x1b[0m \x1b[33;1mskipped", "unreported", "skip count differs"),
+                    (f"\x1b[1m{binaries}\x1b[0m binaries", "999 binaries", "binary skip count differs"),
+                    (f"\x1b[1m{binaries}\x1b[0m binaries", "unreported", "binary skip count differs"),
+                ):
+                    with self.subTest(changed=before, replacement=after):
+                        self.log.write_text(text.replace(before, after))
+                        with self.assertRaisesRegex(ValueError, reason):
+                            fixture.validate.junit_result(self.junit, self.log, selection)
+
     def test_result_rejects_provider_overclaim_and_selection_drift(self):
         original = self.plan()["profiles"]["production"]
         for change in ("providers", "whole-product", "source", "count", "duplicate", "profile"):
@@ -374,7 +397,8 @@ fn source_built_cli() {
             run = fixture.validate.Run(output)
             config = output / "nextest.toml"
             fixture.validate.write_nextest_configuration(self.root, config, output / "nextest")
-            environment = {**os.environ, "HIA_FIXTURE_NATIVE": "1" if native else "0",
+            environment = {**os.environ, "CARGO_TERM_COLOR": "always",
+                           "HIA_FIXTURE_NATIVE": "1" if native else "0",
                            "HEPTA_COGNITIVE_TEST_CODEX_EXE": "/unrecorded/cli-must-not-be-used"}
             fixture.validate.owner_tests(run, self.root, [{"package": policy.PACKAGE}],
                                          native, config, environment, ())

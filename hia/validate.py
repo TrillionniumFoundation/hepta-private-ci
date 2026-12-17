@@ -31,6 +31,7 @@ import xml.etree.ElementTree as ET
 import agentd_fixture_policy
 import app_server_fixture_policy
 import app_server_test_support
+import exec_server_version_support
 from consumer_manifest import select_consumers
 from crash_fixture_policy import admit_result, has_fixture, native_feature_arguments, prepare_selection
 import memory_fixture_policy
@@ -214,16 +215,19 @@ def junit_result(path, log, selection=None):
                 "nextest JUnit contains unsuccessful suite counts")
     # Ordinary owners run every test. Reviewed fixture/profile selections must
     # match their actual compiled identities, JUnit cases and precise skip counts.
-    skipped = re.findall(r"(\d+)\s+(?:tests?\s+)?skipped\b", log.read_text(errors="replace"))
+    # Cargo/nextest retain SGR color codes when CI requests colored output.
+    # Normalize only presentation in memory; keep the original evidence bytes.
+    output = re.sub(r"\x1b\[[0-9;:]*m", "", log.read_text(errors="replace"))
+    skipped = re.findall(r"(\d+)\s+(?:tests?\s+)?skipped\b", output)
     result = {"tests": len(cases), "junit": str(path), "sha256": sha(path)}
     if selection is None:
         require(not any(int(n) for n in skipped), "nextest reported skipped tests")
     elif selection.get("schema") == app_server_fixture_policy.SCHEMA:
         result.update(app_server_fixture_policy.admit_result(
-            selection, cases, skipped, log.read_text(errors="replace")))
+            selection, cases, skipped, output))
     elif selection.get("schema") == agentd_fixture_policy.SELECTION_SCHEMA:
         result.update(agentd_fixture_policy.admit_result(selection, cases, skipped,
-                                                        log.read_text(errors="replace")))
+                                                        output))
     else:
         result.update(admit_result(selection, cases, skipped))
     return result
@@ -383,6 +387,10 @@ def owner_tests(run, repo, owners, native, config, environment, dependencies, ru
         deps = owner_dependencies(dependencies, owner["package"], runtime_support)
         if owner["package"] == agentd_fixture_policy.PACKAGE:
             agentd_owner_tests(run, repo, native, config, env, deps, junit)
+            continue
+        if owner["package"] == exec_server_version_support.PACKAGE:
+            exec_server_version_support.run_owner(
+                run, repo, native, config, env, deps, owner_command)
             continue
         name = f"{mode}-{owner['package']}"
         owner_config = config
