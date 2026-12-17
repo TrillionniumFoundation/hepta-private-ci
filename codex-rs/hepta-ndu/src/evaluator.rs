@@ -30,7 +30,10 @@ use crate::evaluation_digest::digest_profile;
 use crate::evaluation_digest::push_axis_values;
 #[cfg(not(feature = "hia-native"))]
 use crate::scoring::pareto_frontier;
+#[cfg(not(feature = "hia-native"))]
 use crate::scoring::score_frontier;
+#[cfg(feature = "hia-native")]
+use crate::scalarization_native::score_frontier;
 
 const MAX_CONTRIBUTIONS: usize = 4096;
 const MAX_CANDIDATES: usize = 128;
