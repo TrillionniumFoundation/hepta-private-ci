@@ -78,6 +78,12 @@ pub(crate) struct AgentdState {
     pub(crate) prompt_pipeline: Arc<crate::AgentdPromptPipelineOwner>,
 }
 
+#[derive(Debug, Eq, PartialEq)]
+enum GenerationObservationOutcome {
+    Applied,
+    Superseded,
+}
+
 struct RuntimeState {
     current_generation: u64,
     lifecycle: AgentLifecycle,
@@ -436,31 +442,55 @@ impl AgentdState {
     pub(crate) fn refresh_generation(&self) -> Result<(), AgentdError> {
         // Registration/startup retains fleet-wide validation. Serving an
         // already admitted generation must not scan or depend on peer stores.
-        self.apply_generation_observation(self.registry.load_agent(&self.identity.agent_id))
+        loop {
+            let generation_before_read = self
+                .runtime
+                .lock()
+                .map_err(poisoned_state)?
+                .current_generation;
+            match self.apply_generation_observation(
+                generation_before_read,
+                self.registry.load_agent(&self.identity.agent_id),
+            )? {
+                GenerationObservationOutcome::Applied => return Ok(()),
+                GenerationObservationOutcome::Superseded => {}
+            }
+        }
     }
 
     pub(crate) async fn refresh_generation_async(&self) -> Result<(), AgentdError> {
-        let registry = self.registry.clone();
-        let agent_id = self.identity.agent_id.clone();
-        // The worker owns only a read-only registry observation and its capacity
-        // permit. It cannot mutate State after this awaiting request is dropped.
-        let record = generation_read::observe(Arc::clone(&self.generation_reads), move || {
-            registry.load_agent(&agent_id)
-        })
-        .await
-        .map_err(|_error| {
-            self.mark_fenced();
-            AgentdError::GenerationFenced(
-                "agent control observation worker is unavailable".to_string(),
-            )
-        })?;
-        self.apply_generation_observation(record)
+        loop {
+            let generation_before_read = self
+                .runtime
+                .lock()
+                .map_err(poisoned_state)?
+                .current_generation;
+            let registry = self.registry.clone();
+            let agent_id = self.identity.agent_id.clone();
+            // The worker owns only a read-only registry observation and its capacity
+            // permit. It cannot mutate State after this awaiting request is dropped.
+            let record = generation_read::observe(Arc::clone(&self.generation_reads), move || {
+                registry.load_agent(&agent_id)
+            })
+            .await
+            .map_err(|_error| {
+                self.mark_fenced();
+                AgentdError::GenerationFenced(
+                    "agent control observation worker is unavailable".to_string(),
+                )
+            })?;
+            match self.apply_generation_observation(generation_before_read, record)? {
+                GenerationObservationOutcome::Applied => return Ok(()),
+                GenerationObservationOutcome::Superseded => {}
+            }
+        }
     }
 
     fn apply_generation_observation(
         &self,
+        generation_before_read: u64,
         record: Result<AgentRecord, FleetRegistryError>,
-    ) -> Result<(), AgentdError> {
+    ) -> Result<GenerationObservationOutcome, AgentdError> {
         let record = record.map_err(|_| {
             self.mark_fenced();
             AgentdError::GenerationFenced(format!(
@@ -501,9 +531,18 @@ impl AgentdState {
         }
 
         let mut runtime = self.runtime.lock().map_err(poisoned_state)?;
-        // An observation may complete before a newer concurrent refresh but be
-        // applied later. It must not reopen admission after that newer cut.
+        // An older record may belong to an overlapping refresh, or to a real
+        // durable regression after this read began. Require a fresh owner read
+        // before returning success; neither case may overwrite the newer state.
+        // Each supersession advances the read's starting generation. This spawn
+        // accepts only Starting, Running, and Draining, so at most two such
+        // advances (three reads) are possible. No deadline or capacity is reset.
         if record.lifecycle.generation < runtime.current_generation {
+            if generation_before_read < runtime.current_generation
+                && record.lifecycle.generation >= generation_before_read
+            {
+                return Ok(GenerationObservationOutcome::Superseded);
+            }
             return Err(AgentdError::GenerationFenced(
                 "agent lifecycle observation predates the applied generation".to_string(),
             ));
@@ -548,7 +587,7 @@ impl AgentdState {
                 drained.map_err(run_error)?;
             }
         }
-        Ok(())
+        Ok(GenerationObservationOutcome::Applied)
     }
 
     /// Return the current fleet lifecycle generation after refreshing the

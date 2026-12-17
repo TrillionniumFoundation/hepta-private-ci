@@ -1220,14 +1220,20 @@ impl<D: ProcessDriver> Supervisor<D> {
 
     pub fn tick(&mut self, now: Instant) -> TickReport {
         let mut report = TickReport::default();
-        let agent_ids: Vec<_> = self.slots.keys().cloned().collect();
-        for agent_id in agent_ids {
-            let result = self.with_slot(&agent_id, |supervisor, slot| {
-                supervisor.tick_slot(&agent_id, slot, now)
-            });
-            if let Err(error) = result {
-                self.record_fault(&agent_id, &error, &mut report);
-            }
+        for agent_id in self.agent_ids() {
+            report.faults.extend(self.tick_agent(&agent_id, now).faults);
+        }
+        report
+    }
+
+    // Keep one complete owner transition and its fault recording under the caller's lock.
+    pub(crate) fn tick_agent(&mut self, agent_id: &AgentId, now: Instant) -> TickReport {
+        let mut report = TickReport::default();
+        let result = self.with_slot(agent_id, |supervisor, slot| {
+            supervisor.tick_slot(agent_id, slot, now)
+        });
+        if let Err(error) = result {
+            self.record_fault(agent_id, &error, &mut report);
         }
         report
     }

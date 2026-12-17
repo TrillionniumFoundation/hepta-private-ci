@@ -5912,6 +5912,57 @@ async fn conversation_close_cancels_handoff_waiting_for_terminalization() -> Res
     Ok(())
 }
 
+fn v2_peer_reset_after_requested_close(
+    error: &tokio_tungstenite::tungstenite::Error,
+    requested_close: bool,
+) -> bool {
+    if !requested_close {
+        return false;
+    }
+    match error {
+        tokio_tungstenite::tungstenite::Error::Protocol(
+            tokio_tungstenite::tungstenite::error::ProtocolError::ResetWithoutClosingHandshake,
+        ) => true,
+        tokio_tungstenite::tungstenite::Error::Io(error) => {
+            error.kind() == std::io::ErrorKind::ConnectionReset
+        }
+        _ => false,
+    }
+}
+
+#[test]
+fn v2_requested_close_reset_requires_exact_error_and_prior_request() {
+    use std::io::ErrorKind;
+    use tokio_tungstenite::tungstenite::Error;
+    use tokio_tungstenite::tungstenite::error::ProtocolError;
+
+    for error in [
+        Error::Protocol(ProtocolError::ResetWithoutClosingHandshake),
+        Error::Io(std::io::Error::from(ErrorKind::ConnectionReset)),
+    ] {
+        assert!(!v2_peer_reset_after_requested_close(
+            &error,
+            /*requested_close*/ false,
+        ));
+        assert!(v2_peer_reset_after_requested_close(
+            &error,
+            /*requested_close*/ true,
+        ));
+    }
+    for error in [
+        Error::Io(std::io::Error::from(ErrorKind::TimedOut)),
+        Error::Io(std::io::Error::from(ErrorKind::BrokenPipe)),
+        Error::Io(std::io::Error::from(ErrorKind::UnexpectedEof)),
+        Error::Io(std::io::Error::from(ErrorKind::ConnectionAborted)),
+        Error::ConnectionClosed,
+    ] {
+        assert!(!v2_peer_reset_after_requested_close(
+            &error,
+            /*requested_close*/ true,
+        ));
+    }
+}
+
 async fn wait_for_v2_guidance_output<F>(
     output: &Arc<Mutex<Vec<Value>>>,
     changed: &Notify,
@@ -6038,12 +6089,12 @@ async fn realtime_v2_queued_handoffs_preserve_guidance_and_call_completion() -> 
                 }
                 message = socket.next() => {
                     let Some(message) = message else { break };
-                    if matches!(
-                        &message,
-                        Err(tokio_tungstenite::tungstenite::Error::Protocol(
-                            tokio_tungstenite::tungstenite::error::ProtocolError::ResetWithoutClosingHandshake
-                        ))
-                    ) && peer_requested_close_started.load(Ordering::Acquire) {
+                    if let Err(error) = &message
+                        && v2_peer_reset_after_requested_close(
+                            error,
+                            peer_requested_close_started.load(Ordering::Acquire),
+                        )
+                    {
                         peer_reset_during_requested_close.store(true, Ordering::Release);
                     }
                     let message = message.context("V2 peer receive failed")?;
@@ -6358,6 +6409,8 @@ async fn realtime_v2_queued_handoffs_preserve_guidance_and_call_completion() -> 
     // All model, guidance, audio and call-resolution assertions above passed.
     // The production stop path cancels and drops the websocket transport; it
     // does not promise a websocket close-handshake exchange with this test peer.
+    // That drop can surface as a websocket reset or the exact OS ConnectionReset
+    // observed by the peer. All other errors and resets before this boundary fail.
     requested_close_started.store(true, Ordering::Release);
     test.codex.submit(Op::RealtimeConversationClose).await?;
     let closed = timeout(Duration::from_secs(10), async {
@@ -6381,13 +6434,14 @@ async fn realtime_v2_queued_handoffs_preserve_guidance_and_call_completion() -> 
     match peer_result {
         Ok(()) => {}
         Err(error)
-            if reset_during_requested_close.load(Ordering::Acquire)
-                && matches!(
-                    error.downcast_ref::<tokio_tungstenite::tungstenite::Error>(),
-                    Some(tokio_tungstenite::tungstenite::Error::Protocol(
-                        tokio_tungstenite::tungstenite::error::ProtocolError::ResetWithoutClosingHandshake
-                    ))
-                ) =>
+            if error
+                .downcast_ref::<tokio_tungstenite::tungstenite::Error>()
+                .is_some_and(|error| {
+                    v2_peer_reset_after_requested_close(
+                        error,
+                        reset_during_requested_close.load(Ordering::Acquire),
+                    )
+                }) =>
         {
             eprintln!(
                 "V2 peer termination: exact transport reset after explicit close; guidance, audio, call completion and requested-closure assertions passed"
