@@ -1,0 +1,194 @@
+hia-asm.v1 hepta.hia.program.v9 codex_ndu_pareto
+fn f0(source:readbuf,output:mutbuf,workspace:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,workspace:mutbuf)
+  entry_valid:bool = call(source) {"function":"valid_frame"}
+  branch entry_valid capacity(source,output) invalid()
+block capacity(cap_s:readbuf,cap_o:mutbuf)
+  cap_p8:usize = const() {"value":8}
+  cap_p16:usize = const() {"value":16}
+  cap_count:u64 = buffer.load.u64.le(cap_s,cap_p8)
+  cap_axes:u64 = buffer.load.u64.le(cap_s,cap_p16)
+  cap_n:usize = int.cast(cap_count) {"mode":"checked"}
+  cap_d:usize = int.cast(cap_axes) {"mode":"checked"}
+  cap_payload:usize = int.mul.checked(cap_n,cap_p8)
+  cap_size:usize = int.add.checked(cap_p16,cap_payload)
+  cap_actual:usize = buffer.len(cap_o)
+  cap_enough:bool = compare.ge(cap_actual,cap_size)
+  branch cap_enough begin(cap_s,cap_o,cap_n,cap_d,cap_size,cap_count) short()
+block begin(begin_s:readbuf,begin_o:mutbuf,begin_n:usize,begin_d:usize,begin_size:usize,begin_count:u64)
+  begin_zero:usize = const() {"value":0}
+  begin_p8:usize = const() {"value":8}
+  begin_version:u64 = const() {"value":1}
+  _ = buffer.store.u64.le(begin_o,begin_zero,begin_version)
+  _ = buffer.store.u64.le(begin_o,begin_p8,begin_count)
+  jump rows(begin_s,begin_o,begin_n,begin_d,begin_size,begin_zero)
+block rows(rows_s:readbuf,rows_o:mutbuf,rows_n:usize,rows_d:usize,rows_size:usize,rows_i:usize)
+  rows_more:bool = compare.lt(rows_i,rows_n)
+  branch rows_more row(rows_s,rows_o,rows_n,rows_d,rows_size,rows_i) done(rows_size)
+block row(row_s:readbuf,row_o:mutbuf,row_n:usize,row_d:usize,row_size:usize,row_i:usize)
+  row_dominated:bool = call(row_s,row_n,row_d,row_i) {"function":"dominated"}
+  row_one:u64 = const() {"value":1}
+  row_zero:u64 = const() {"value":0}
+  row_keep:u64 = select(row_dominated,row_zero,row_one)
+  row_eight:usize = const() {"value":8}
+  row_header:usize = const() {"value":16}
+  row_offset:usize = int.mul.checked(row_i,row_eight)
+  row_at:usize = int.add.checked(row_header,row_offset)
+  _ = buffer.store.u64.le(row_o,row_at,row_keep)
+  row_step:usize = const() {"value":1}
+  row_next:usize = int.add.checked(row_i,row_step)
+  jump rows(row_s,row_o,row_n,row_d,row_size,row_next)
+block done(done_size:usize)
+  done_written:u32 = int.cast(done_size) {"mode":"checked"}
+  ret(done_written)
+block invalid()
+  invalid_code:u32 = const() {"value":4294967295}
+  ret(invalid_code)
+block short()
+  short_code:u32 = const() {"value":4294967294}
+  ret(short_code)
+end
+fn valid_frame(source:readbuf) -> (bool) effects(read,trap) entry(entry)
+block entry(source:readbuf)
+  entry_length:usize = buffer.len(source)
+  entry_header:usize = const() {"value":24}
+  entry_enough:bool = compare.ge(entry_length,entry_header)
+  branch entry_enough header(source,entry_length) no()
+block header(head_s:readbuf,head_length:usize)
+  head_p0:usize = const() {"value":0}
+  head_p8:usize = const() {"value":8}
+  head_p16:usize = const() {"value":16}
+  head_v:u64 = buffer.load.u64.le(head_s,head_p0)
+  head_n:u64 = buffer.load.u64.le(head_s,head_p8)
+  head_d:u64 = buffer.load.u64.le(head_s,head_p16)
+  head_one:u64 = const() {"value":1}
+  head_max_n:u64 = const() {"value":128}
+  head_max_d:u64 = const() {"value":8}
+  head_version:bool = compare.eq(head_v,head_one)
+  head_count:bool = compare.le(head_n,head_max_n)
+  head_min_axes:bool = compare.ge(head_d,head_one)
+  head_max_axes:bool = compare.le(head_d,head_max_d)
+  head_a:bool = bool.and(head_version,head_count)
+  head_b:bool = bool.and(head_min_axes,head_max_axes)
+  head_valid:bool = bool.and(head_a,head_b)
+  branch head_valid extent(head_s,head_length,head_n,head_d) no()
+block extent(ext_s:readbuf,ext_length:usize,ext_count:u64,ext_axes:u64)
+  ext_n:usize = int.cast(ext_count) {"mode":"checked"}
+  ext_d:usize = int.cast(ext_axes) {"mode":"checked"}
+  ext_eight:usize = const() {"value":8}
+  ext_sixteen:usize = const() {"value":16}
+  ext_header:usize = const() {"value":24}
+  ext_axis_bytes:usize = int.mul.checked(ext_d,ext_sixteen)
+  ext_start:usize = int.add.checked(ext_header,ext_axis_bytes)
+  ext_cells:usize = int.mul.checked(ext_n,ext_d)
+  ext_payload:usize = int.mul.checked(ext_cells,ext_eight)
+  ext_expected:usize = int.add.checked(ext_start,ext_payload)
+  ext_exact:bool = compare.eq(ext_length,ext_expected)
+  ext_zero:usize = const() {"value":0}
+  branch ext_exact axes(ext_s,ext_d,ext_zero) no()
+block axes(axes_s:readbuf,axes_d:usize,axes_i:usize)
+  axes_more:bool = compare.lt(axes_i,axes_d)
+  branch axes_more axis(axes_s,axes_d,axes_i) yes()
+block axis(axis_s:readbuf,axis_d:usize,axis_i:usize)
+  axis_p0:usize = const() {"value":0}
+  axis_p8:usize = const() {"value":8}
+  axis_direction:u64 = call(axis_s,axis_i,axis_p0) {"function":"axis_field"}
+  axis_tolerance:u64 = call(axis_s,axis_i,axis_p8) {"function":"axis_field"}
+  axis_one:u64 = const() {"value":1}
+  axis_sign:u64 = const() {"value":9223372036854775808}
+  axis_dir_ok:bool = compare.le(axis_direction,axis_one)
+  axis_tol_ok:bool = compare.lt(axis_tolerance,axis_sign)
+  axis_valid:bool = bool.and(axis_dir_ok,axis_tol_ok)
+  axis_step:usize = const() {"value":1}
+  axis_next:usize = int.add.checked(axis_i,axis_step)
+  branch axis_valid axes(axis_s,axis_d,axis_next) no()
+block yes()
+  yes_value:bool = const() {"value":true}
+  ret(yes_value)
+block no()
+  no_value:bool = const() {"value":false}
+  ret(no_value)
+end
+fn axis_field(source:readbuf,index:usize,field:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(source:readbuf,index:usize,field:usize)
+  entry_stride:usize = const() {"value":16}
+  entry_header:usize = const() {"value":24}
+  entry_relative:usize = int.mul.checked(index,entry_stride)
+  entry_base:usize = int.add.checked(entry_relative,entry_header)
+  entry_at:usize = int.add.checked(entry_base,field)
+  entry_value:u64 = buffer.load.u64.le(source,entry_at)
+  ret(entry_value)
+end
+fn value(source:readbuf,dimensions:usize,row:usize,axis:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(source:readbuf,dimensions:usize,row:usize,axis:usize)
+  entry_sixteen:usize = const() {"value":16}
+  entry_eight:usize = const() {"value":8}
+  entry_header:usize = const() {"value":24}
+  entry_axes:usize = int.mul.checked(dimensions,entry_sixteen)
+  entry_base:usize = int.add.checked(entry_header,entry_axes)
+  entry_row:usize = int.mul.checked(row,dimensions)
+  entry_cell:usize = int.add.checked(entry_row,axis)
+  entry_relative:usize = int.mul.checked(entry_cell,entry_eight)
+  entry_at:usize = int.add.checked(entry_base,entry_relative)
+  entry_value:u64 = buffer.load.u64.le(source,entry_at)
+  ret(entry_value)
+end
+fn dominated(source:readbuf,count:usize,dimensions:usize,index:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(source:readbuf,count:usize,dimensions:usize,index:usize)
+  entry_zero:usize = const() {"value":0}
+  jump others(source,count,dimensions,index,entry_zero)
+block others(others_s:readbuf,others_n:usize,others_d:usize,others_i:usize,others_j:usize)
+  others_more:bool = compare.lt(others_j,others_n)
+  branch others_more candidate(others_s,others_n,others_d,others_i,others_j) no()
+block candidate(can_s:readbuf,can_n:usize,can_d:usize,can_i:usize,can_j:usize)
+  can_self:bool = compare.eq(can_i,can_j)
+  can_one:usize = const() {"value":1}
+  can_next:usize = int.add.checked(can_j,can_one)
+  branch can_self others(can_s,can_n,can_d,can_i,can_next) compare(can_s,can_n,can_d,can_i,can_j,can_next)
+block compare(cmp_s:readbuf,cmp_n:usize,cmp_d:usize,cmp_i:usize,cmp_j:usize,cmp_next:usize)
+  cmp_better:bool = call(cmp_s,cmp_d,cmp_j,cmp_i) {"function":"dominates"}
+  branch cmp_better yes() others(cmp_s,cmp_n,cmp_d,cmp_i,cmp_next)
+block yes()
+  yes_value:bool = const() {"value":true}
+  ret(yes_value)
+block no()
+  no_value:bool = const() {"value":false}
+  ret(no_value)
+end
+fn dominates(source:readbuf,dimensions:usize,left:usize,right:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(source:readbuf,dimensions:usize,left:usize,right:usize)
+  entry_zero:usize = const() {"value":0}
+  entry_false:bool = const() {"value":false}
+  jump axes(source,dimensions,left,right,entry_zero,entry_false)
+block axes(axes_s:readbuf,axes_d:usize,axes_left:usize,axes_right:usize,axes_i:usize,axes_strict:bool)
+  axes_more:bool = compare.lt(axes_i,axes_d)
+  branch axes_more axis(axes_s,axes_d,axes_left,axes_right,axes_i,axes_strict) done(axes_strict)
+block axis(axis_s:readbuf,axis_d:usize,axis_left:usize,axis_right:usize,axis_i:usize,axis_strict:bool)
+  axis_l:u64 = call(axis_s,axis_d,axis_left,axis_i) {"function":"value"}
+  axis_r:u64 = call(axis_s,axis_d,axis_right,axis_i) {"function":"value"}
+  axis_sign:u64 = const() {"value":9223372036854775808}
+  axis_l_order:u64 = bit.xor(axis_l,axis_sign)
+  axis_r_order:u64 = bit.xor(axis_r,axis_sign)
+  axis_p0:usize = const() {"value":0}
+  axis_p8:usize = const() {"value":8}
+  axis_direction:u64 = call(axis_s,axis_i,axis_p0) {"function":"axis_field"}
+  axis_tolerance:u64 = call(axis_s,axis_i,axis_p8) {"function":"axis_field"}
+  axis_zero:u64 = const() {"value":0}
+  axis_maximize:bool = compare.eq(axis_direction,axis_zero)
+  axis_best:u64 = select(axis_maximize,axis_l_order,axis_r_order)
+  axis_worst:u64 = select(axis_maximize,axis_r_order,axis_l_order)
+  axis_not_worse:bool = compare.ge(axis_best,axis_worst)
+  branch axis_not_worse improvement(axis_s,axis_d,axis_left,axis_right,axis_i,axis_strict,axis_best,axis_worst,axis_tolerance) no()
+block improvement(imp_s:readbuf,imp_d:usize,imp_left:usize,imp_right:usize,imp_i:usize,imp_strict:bool,imp_best:u64,imp_worst:u64,imp_tolerance:u64)
+  imp_gap:u64 = int.sub.checked(imp_best,imp_worst)
+  imp_better:bool = compare.gt(imp_gap,imp_tolerance)
+  imp_any:bool = bool.or(imp_strict,imp_better)
+  imp_one:usize = const() {"value":1}
+  imp_next:usize = int.add.checked(imp_i,imp_one)
+  jump axes(imp_s,imp_d,imp_left,imp_right,imp_next,imp_any)
+block done(done_strict:bool)
+  ret(done_strict)
+block no()
+  no_value:bool = const() {"value":false}
+  ret(no_value)
+end

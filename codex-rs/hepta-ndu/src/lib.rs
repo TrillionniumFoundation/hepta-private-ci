@@ -25,6 +25,8 @@ mod hardening;
 mod information_action;
 mod model;
 mod owner;
+#[cfg(feature = "hia-native")]
+mod pareto_native;
 mod preference;
 mod projection_journal;
 mod projection_store;

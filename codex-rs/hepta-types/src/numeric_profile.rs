@@ -286,6 +286,7 @@ pub enum NumericConversionError {
     OutOfRange,
     Overflow,
     CanonicalEncoding,
+    NativeBoundary,
 }
 
 impl fmt::Display for NumericConversionError {
