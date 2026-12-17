@@ -3,13 +3,23 @@
 //! This adapter owns one host-authorized DurableLedger handle. Agentd never
 //! invents a parallel file format or treats an in-memory callback as durable
 //! causal evidence.
+//!
+//! Reads that are never acknowledged, expire, or are evicted from the serving
+//! lease registry produce no assignment event. Their absence is unknown exposure,
+//! not a negative outcome or a complete sample of retrieval requests. An
+//! acknowledged empty/abstaining response is recorded with no exposed context.
 
 use std::sync::Mutex;
+#[cfg(test)]
+use std::sync::atomic::AtomicUsize;
+#[cfg(test)]
+use std::sync::atomic::Ordering;
 
 use codex_hepta_contracts::AgentId;
 use codex_hepta_learning_ledger::AppendReceipt;
 use codex_hepta_learning_ledger::LedgerEvent;
 use codex_hepta_learning_ledger::LedgerWriter;
+use codex_hepta_learning_ledger::RetrievalAssignmentFact;
 use codex_hepta_learning_ledger::retrieval_assignment_event_with_delivery_policy;
 use codex_hepta_memory_retrieval::RetrievalAssignmentObservationV1;
 use codex_hepta_memory_retrieval::RetrievalCandidateIdentityV1;
@@ -19,6 +29,24 @@ use codex_hepta_types::StableId;
 
 pub struct CognitiveRetrievalLearningSink {
     writer: Mutex<LedgerWriter>,
+    #[cfg(test)]
+    append_attempts: AtomicUsize,
+    #[cfg(test)]
+    append_pause: Mutex<Option<RetrievalAppendPause>>,
+}
+
+#[cfg(test)]
+struct RetrievalAppendPause {
+    entered: std::sync::mpsc::SyncSender<()>,
+    release: std::sync::mpsc::Receiver<()>,
+    completed: std::sync::mpsc::SyncSender<()>,
+}
+
+#[cfg(test)]
+pub(crate) struct RetrievalAppendPauseControl {
+    pub(crate) entered: std::sync::mpsc::Receiver<()>,
+    pub(crate) release: std::sync::mpsc::SyncSender<()>,
+    pub(crate) completed: std::sync::mpsc::Receiver<()>,
 }
 
 impl CognitiveRetrievalLearningSink {
@@ -26,6 +54,10 @@ impl CognitiveRetrievalLearningSink {
     pub fn new(writer: LedgerWriter) -> Self {
         Self {
             writer: Mutex::new(writer),
+            #[cfg(test)]
+            append_attempts: AtomicUsize::new(0),
+            #[cfg(test)]
+            append_pause: Mutex::new(None),
         }
     }
 
@@ -53,8 +85,7 @@ impl CognitiveRetrievalLearningSink {
     }
 
     #[allow(clippy::too_many_arguments)]
-    pub(crate) fn append_with_delivery_policy(
-        &self,
+    pub(crate) fn prepare_assignment(
         owner: &AgentId,
         body_generation: u64,
         request_id: u64,
@@ -64,7 +95,7 @@ impl CognitiveRetrievalLearningSink {
         published_context_digest: Option<Digest32>,
         downstream_policy_digest: Option<Digest32>,
         delivery_propensity: ProbabilityQ32,
-    ) -> Result<AppendReceipt, String> {
+    ) -> Result<RetrievalAssignmentFact, String> {
         let episode_id = StableId::new(format!(
             "retrieval-episode:{}:{body_generation}:{request_id}",
             owner.as_str()
@@ -98,19 +129,61 @@ impl CognitiveRetrievalLearningSink {
             delivery_propensity,
         )
         .map_err(|error| error.to_string())?;
-        let mut writer = self
-            .writer
-            .lock()
-            .map_err(|_| "retrieval learning ledger writer lock poisoned".to_string())?;
         let LedgerEvent::RetrievalAssignment(assignment) = event else {
             return Err("retrieval assignment bridge emitted wrong event kind".to_string());
         };
-        writer
-            .append_retrieval_assignment_current(assignment)
-            .map_err(|error| error.to_string())
+        Ok(assignment)
     }
+
+    pub(crate) fn append_prepared_assignment(
+        &self,
+        assignment: RetrievalAssignmentFact,
+    ) -> Result<AppendReceipt, String> {
+        #[cfg(test)]
+        self.append_attempts.fetch_add(1, Ordering::SeqCst);
+        #[cfg(test)]
+        let pause = self.append_pause.lock().expect("test append pause").take();
+        #[cfg(test)]
+        if let Some(pause) = &pause {
+            pause.entered.send(()).map_err(|_| "append test observer disconnected".to_string())?;
+            pause.release.recv_timeout(std::time::Duration::from_secs(10))
+                .map_err(|_| "append test release deadline exceeded".to_string())?;
+        }
+        let result = self.writer.lock()
+            .map_err(|_| "retrieval learning ledger writer lock poisoned".to_string())
+            .and_then(|mut writer| writer.append_retrieval_assignment_current(assignment)
+                .map_err(|error| error.to_string()));
+        #[cfg(test)]
+        if let Some(pause) = pause {
+            let _ = pause.completed.send(());
+        }
+        result
+    }
+
+    #[cfg(test)]
+    #[allow(clippy::too_many_arguments)]
+    pub(crate) fn append_with_delivery_policy(
+        &self,
+        owner: &AgentId,
+        body_generation: u64,
+        request_id: u64,
+        observation: &RetrievalAssignmentObservationV1,
+        delivered_candidates: &[RetrievalCandidateIdentityV1],
+        context_exposed: bool,
+        published_context_digest: Option<Digest32>,
+        downstream_policy_digest: Option<Digest32>,
+        delivery_propensity: ProbabilityQ32,
+    ) -> Result<AppendReceipt, String> {
+        let assignment = Self::prepare_assignment(
+            owner, body_generation, request_id, observation, delivered_candidates,
+            context_exposed, published_context_digest, downstream_policy_digest, delivery_propensity,
+        )?;
+        self.append_prepared_assignment(assignment)
+    }
+
+
 }
 
 #[cfg(test)]
 #[path = "cognitive_retrieval_learning_tests.rs"]
-mod tests;
+pub(crate) mod tests;

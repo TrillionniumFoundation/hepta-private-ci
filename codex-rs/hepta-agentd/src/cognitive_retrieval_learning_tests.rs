@@ -125,7 +125,7 @@ fn activated_trust() -> ActivatedLearningTrustV1 {
     activate_learning_trust(&root, signed, None, 50).expect("activate trust")
 }
 
-fn observation(label: &str) -> RetrievalAssignmentObservationV1 {
+pub(crate) fn observation(label: &str) -> RetrievalAssignmentObservationV1 {
     let candidate = RetrievalCandidateIdentityV1 {
         record_id: id("memory:1"),
         record_revision: Revision::new(1).expect("revision"),
@@ -174,6 +174,10 @@ fn open_directory_for_sync(path: &std::path::Path) -> std::io::Result<File> {
 }
 
 fn sink() -> (tempfile::TempDir, CognitiveRetrievalLearningSink) {
+    sink_with_capacity(128)
+}
+
+pub(crate) fn sink_with_capacity(max_records: usize) -> (tempfile::TempDir, CognitiveRetrievalLearningSink) {
     let temp = tempfile::tempdir().expect("temp");
     let binding = digest("agentd-retrieval-learning");
     let ledger_path = temp.path().join("learning.ledger");
@@ -190,7 +194,7 @@ fn sink() -> (tempfile::TempDir, CognitiveRetrievalLearningSink) {
         .write(true)
         .open(&witness_path)
         .expect("witness file");
-    let ledger = DurableLedger::create(ledger_file, binding, 128).expect("ledger");
+    let ledger = DurableLedger::create(ledger_file, binding, max_records).expect("ledger");
     let witness = LedgerWitnessStore::create(witness_file, binding).expect("witness");
     let ledger_directory = open_directory_for_sync(temp.path()).expect("ledger directory");
     let witness_directory = open_directory_for_sync(temp.path()).expect("witness directory");
@@ -203,6 +207,30 @@ fn sink() -> (tempfile::TempDir, CognitiveRetrievalLearningSink) {
     )
     .expect("product writer");
     (temp, CognitiveRetrievalLearningSink::new(writer))
+}
+
+impl CognitiveRetrievalLearningSink {
+    pub(crate) fn append_attempt_count(&self) -> usize {
+        self.append_attempts.load(Ordering::SeqCst)
+    }
+
+    pub(crate) fn snapshot_for_test(&self) -> codex_hepta_learning_ledger::LedgerSnapshot {
+        self.writer.lock().expect("test writer").snapshot().expect("test ledger snapshot")
+    }
+
+    pub(crate) fn witness_for_test(&self) -> codex_hepta_learning_ledger::LedgerWitnessFrontier {
+        self.writer.lock().expect("test writer").witness_frontier().expect("test witness")
+    }
+
+    pub(crate) fn pause_next_append(&self) -> RetrievalAppendPauseControl {
+        let (entered, enter_receiver) = std::sync::mpsc::sync_channel(1);
+        let (release_sender, release) = std::sync::mpsc::sync_channel(1);
+        let (completed, complete_receiver) = std::sync::mpsc::sync_channel(1);
+        let mut slot = self.append_pause.lock().expect("test append pause");
+        assert!(slot.is_none(), "one append pause at a time");
+        *slot = Some(RetrievalAppendPause { entered, release, completed });
+        RetrievalAppendPauseControl { entered: enter_receiver, release: release_sender, completed: complete_receiver }
+    }
 }
 
 #[test]

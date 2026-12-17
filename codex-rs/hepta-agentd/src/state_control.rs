@@ -277,7 +277,7 @@ impl AgentdState {
                 };
                 // The model and context plan bind to the body that was launched.
                 // Current lifecycle authority remains fenced before and after I/O.
-                let result = crate::cognitive_context::read_with_retrieval_context_and_learning(
+                let result = crate::cognitive_context::prepare_with_retrieval_context_and_learning(
                     &self.context_plans,
                     &store,
                     &self.identity.agent_id,
@@ -303,6 +303,10 @@ impl AgentdState {
                         runtime.fenced,
                     )?;
                 }
+                // Read preparation has performed no Ledger append. Only this
+                // dispatcher, after its original generation/readiness fences,
+                // admits the response lease that a later consumer may ACK.
+                let result = result.map(crate::cognitive_context::PreparedCognitiveContextPublication::publish);
                 match result {
                     Ok(snapshot) => AgentdPayload::CognitiveContext(snapshot),
                     Err(CognitiveContextError::Store(error)) => {
@@ -358,7 +362,7 @@ impl AgentdState {
                         cognitive_control_unavailable(),
                     );
                 };
-                let result = crate::cognitive_context::revalidate_with_retrieval_context(
+                let result = crate::cognitive_context::prepare_revalidation_with_retrieval_context(
                     &self.context_plans,
                     store.as_ref(),
                     &self.identity.agent_id,
@@ -372,6 +376,27 @@ impl AgentdState {
                     self.cognitive_retrieval_context.get(),
                 )
                 .await;
+                self.refresh_generation()?;
+                {
+                    let runtime = self.runtime.lock().map_err(poisoned_state)?;
+                    require_cognitive_control_ready(
+                        runtime.lifecycle,
+                        runtime.app_server_ready,
+                        runtime.critical_stores_ready,
+                        runtime.revocation_ready,
+                        runtime.required_ports_ready,
+                        runtime.admission_open,
+                        runtime.fenced,
+                    )?;
+                }
+                // The exact-response ACK has passed both owner and serving
+                // generation fences. Its durable exposure is historical fact;
+                // final use still needs fresh fences after the Ledger I/O.
+                // Physical model use is proved by the inference journal.
+                let result = match result {
+                    Ok(prepared) => prepared.acknowledge().await,
+                    Err(error) => Err(error),
+                };
                 self.refresh_generation()?;
                 {
                     let runtime = self.runtime.lock().map_err(poisoned_state)?;
