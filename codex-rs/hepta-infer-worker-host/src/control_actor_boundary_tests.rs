@@ -1,4 +1,5 @@
 use super::*;
+use crate::control_actor_signed_fixture as signed;
 use codex_hepta_infer_core::durable_control::native::NativeReservationState;
 
 fn request(id: &str) -> NativeRequest {
@@ -238,9 +239,6 @@ async fn dropped_accepted_sender_is_not_pre_admission_closed() {
         Err(NativeControlActorError::AcceptedReplyLost)
     );
 }
-
-#[path = "control_actor_signed_fixture.rs"]
-mod signed;
 
 #[tokio::test]
 async fn signed_post_effect_terminal_reply_loss_keeps_exact_durable_result() {

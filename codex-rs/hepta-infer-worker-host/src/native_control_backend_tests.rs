@@ -3,14 +3,12 @@ use super::NativeRunControl;
 use super::Result;
 use super::unix_time_ms;
 use crate::NativeJournalWriterActor;
+use crate::control_actor_signed_fixture as fixture;
 use codex_hepta_infer_core::durable_control::native::NativeBoundaryStatus;
 use codex_hepta_infer_core::durable_control::native::NativeOwnerAuthority;
 use codex_hepta_infer_core::durable_control::native::NativeReservationState;
 use codex_hepta_infer_core::durable_control::native::NativeRunStatus;
 use pretty_assertions::assert_eq;
-
-#[path = "control_actor_signed_fixture.rs"]
-mod fixture;
 
 #[tokio::test]
 async fn authorized_request_and_exact_dispatch_fail_before_unrelated_effects() -> Result<()> {
