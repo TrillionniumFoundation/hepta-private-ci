@@ -194,7 +194,7 @@ async fn long_poll_read_fails_after_session_resume() {
         process_id.as_str(),
         shell_argv(
             "IFS= read -r _wait && printf 'resumed\\n'",
-            r#"set /p "_wait="&& echo resumed"#,
+            "set /p _wait=&& echo resumed",
         ),
     );
     params.pipe_stdin = true;
