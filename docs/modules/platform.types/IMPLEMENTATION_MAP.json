@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "4ef23147934d6c9d4116646e0f02caba950ce709",
-    "tree": "b3b3aae760e4dc37d10e3b376a201b5d41c77769"
+    "commit": "b353eea38e70698cfbe4db276d5f3c1d6121b347",
+    "tree": "e33903b15a38f802ce647a297a115fffbb330f1a"
   },
   "laneId": "LANE-A-FOUNDATION",
   "module": "platform.types",
@@ -123,20 +123,37 @@
       "operation": "fixed_q32",
       "nativeSymbol": "FixedQ32",
       "sourcePath": "codex-rs/hepta-types/src/fixed.rs",
-      "state": "source_implemented_not_product_composed",
+      "state": "source_implemented_partial_hia_opt_in_existing_value_api",
       "authority": "none",
       "tests": [
-        "codex-rs/hepta-types/src/fixed_tests.rs"
+        "codex-rs/hepta-types/src/fixed_tests.rs",
+        "codex-rs/hepta-types/src/hia_native_fixed_tests.rs",
+        "hia/tests/test_types_fixed_abi.py",
+        "hia/tests/test_ndu_fixed_abi.py"
       ],
       "sourcePathExists": true,
       "designOperation": "fixed_q32",
       "mappingClass": "owner_native",
-      "delegatedCallees": [],
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-types/src/hia_native_fixed.rs",
+          "symbol": "evaluate"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/fixed.rs",
+          "symbol": "types_fixed"
+        },
+        {
+          "path": "hia/types_fixed.hepta",
+          "symbol": "f0"
+        }
+      ],
       "publicSymbols": [
         "FixedQ32",
         "ProbabilityQ32",
         "FIXED_Q32_ARITHMETIC_PROFILE_V1"
-      ]
+      ],
+      "sourceSemantics": "Existing fixed Q32 add, subtract, multiply, divide, clamp and probability APIs use their original HIA operations 0 through 5 under the native feature. Multiply and divide remain toward-zero. NDU's separately typed nearest-ties-even multiplication uses operation 6 of the same native component and does not change FixedQ32's public arithmetic profile."
     },
     {
       "operation": "contract_registry_v1",
@@ -309,8 +326,8 @@
   ],
   "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
   "observedAtHead": {
-    "commit": "4ef23147934d6c9d4116646e0f02caba950ce709",
-    "tree": "b3b3aae760e4dc37d10e3b376a201b5d41c77769"
+    "commit": "b353eea38e70698cfbe4db276d5f3c1d6121b347",
+    "tree": "e33903b15a38f802ce647a297a115fffbb330f1a"
   },
   "observedSourcePaths": [
     "codex-rs/Cargo.lock",
@@ -379,6 +396,14 @@
       "object": "0b6194dd7ec6f14c966faa951abbbc8289e3ffdb"
     },
     {
+      "path": "codex-rs/hepta-types/src/hia_native_fixed.rs",
+      "object": "08eaf701b37ba571ca56be34058dfa55c88000c1"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/hia_native_fixed_tests.rs",
+      "object": "52d541f0294e3e5c682c9007d71d6da10bd05d6b"
+    },
+    {
       "path": "codex-rs/hepta-types/src/identity.rs",
       "object": "1062733e9bcc294f6c04b8224eb604168ea729af"
     },
@@ -427,6 +452,10 @@
       "object": "53b879adcbdca12a910f975ab00c673c8b7d810a"
     },
     {
+      "path": "codex-rs/utils/hia-native/src/fixed.rs",
+      "object": "171ffbd009f2a00d87a71203e50404e12e5e6e9d"
+    },
+    {
       "path": "codex-rs/utils/hia-native/src/lib.rs",
       "object": "89d3c472411386889dd37839af85ee6dfba123b9"
     },
@@ -440,11 +469,15 @@
     },
     {
       "path": "hia/joint_module_roles.json",
-      "object": "2855e886dfe21482a7b84b512b390d001d5b5eb1"
+      "object": "50ad3c5a907484bce291fc2a11d02dd62c77483b"
     },
     {
       "path": "hia/numeric_rescale.hepta",
       "object": "8a1acf72a921072c37a25f00e965bc0d2f234896"
+    },
+    {
+      "path": "hia/tests/fixtures/ndu_pareto",
+      "object": "eec455533d9d71d1da13bc9ef57749812514a106"
     },
     {
       "path": "hia/tests/fixtures/numeric_rescale",
@@ -463,12 +496,28 @@
       "object": "0278d635a6e16e1713646642d0d12b920a78ae9f"
     },
     {
+      "path": "hia/tests/test_ndu_fixed_abi.py",
+      "object": "109a6ef9a6adeac9c338bf9b7df7e98046a692af"
+    },
+    {
       "path": "hia/tests/test_numeric_rescale_abi.py",
       "object": "ac6b37446475f2f0d6ad9fb156c2781d8247eae9"
     },
     {
+      "path": "hia/tests/test_types_fixed_abi.py",
+      "object": "fa0404c6fa2359d30fb8e727cf78da97dc5dc958"
+    },
+    {
       "path": "hia/toolchain.json",
       "object": "777e8d8d33d594445c3ce11b6e44238a07171d29"
+    },
+    {
+      "path": "hia/types_fixed.buffer_contract.json",
+      "object": "ea9345cf0f0909a3a5c5998a457c5cfbeb533f59"
+    },
+    {
+      "path": "hia/types_fixed.hepta",
+      "object": "5bf090bed27c7b4d8d634da2c412a11210fa5d68"
     }
   ]
 }
