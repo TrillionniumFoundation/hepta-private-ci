@@ -447,8 +447,8 @@ symbol = "AuthorityLeaseVerifier::with_dispatch_boundary"
 receiver_type = "AuthorityLeaseVerifier"
 definition_path = "codex-rs/hepta-contracts/src/authority_lease.rs"
 definition_markers = ["pub fn with_dispatch_boundary", "with_dispatch_boundary_witness", "dispatch_boundary"]
-product_callers = ["codex-rs/hepta-agentd/src/deployment_issuer_root.rs"]
-caller_markers = ["AuthorityLeaseVerifier", ".with_dispatch_boundary(", "ProtectedLease"]
+product_callers = ["codex-rs/hepta-agentd/src/deployment_issuer_root.rs", "codex-rs/hepta-contracts/src/authority_host_issuer.rs"]
+caller_markers = ["AuthorityLeaseVerifier", ".with_dispatch_boundary("]
 
 [[boundary]]
 id = "authority_lease_dispatch_witness"
@@ -833,5 +833,22 @@ required = [
   ".verify_use(&self.id, self.revision, &expected)",
   ".with_dispatch_boundary(token, &expected, || {",
   "dispatch(lease.authority_epoch, lease.expires_at_unix_ms)",
+]
+forbidden = []
+
+# Existing Contracts issuance remains inside the original lease owner fence.
+[[protected_file]]
+path = "codex-rs/hepta-contracts/src/authority_host_issuer.rs"
+required = [
+  "pub struct HostFinalUseIssuer",
+  "leases: &AuthorityLeaseVerifier",
+  ".read_lease(lease_id)",
+  "lease.revision != lease_revision",
+  ".verify_use(lease_id, lease_revision, &expected)",
+  ".with_dispatch_boundary(token, &expected, || {",
+  "lease.authority_epoch != self.authority_epoch",
+  ".min(lease.expires_at_unix_ms)",
+  "if self.clock.now_unix_ms().map_err(HostIssuerError::Trust)? >= expires",
+  "FinalUseError::Expired",
 ]
 forbidden = []
