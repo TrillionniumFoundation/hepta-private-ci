@@ -12,13 +12,24 @@ second journal is introduced, and no recovered effect is automatically
 dispatched. The existing output-protection and signed-recovery paths remain in
 force.
 
-The worker executable requires an explicit `--profile native-app-server` and
-uses the Direct compatibility APIs `run` or `run_intelligence`. It does not
+The `hepta-infer-worker` executable requires an explicit
+`--profile native-app-server` and uses the Direct compatibility APIs `run` or
+`run_intelligence`. It does not
 construct a sealed four-authority execution plan or use the journal actor's
 queue limits. Its parser rejects the historical `--execution-trust-store`,
 `--execution-authority-bundle`, `--output-protector-config` and `--writer-*`
 arguments before opening owner state or reading stdin. An old signed invocation
 therefore fails; it is not silently interpreted as Direct.
+
+The separate `hepta-infer-authorized-worker` executable is the signed Authorized
+CLI entry. It accepts the execution trust store, signed authority bundle,
+optional output-protector configuration and writer-limit arguments before
+passing the remaining arguments to the shared native-app-server parser. It
+verifies the plan after bounded stdin reading, checks the exact request, Agent,
+model and worker generation, and uses the journal actor with the Authorized
+APIs below. Its errors do not select Direct compatibility. The shared parser's
+rejection tests describe the Direct argument boundary; they do not show that
+this separate executable rejects its own Authorized options.
 
 Direct still requires the independently configured FinalUse authorizer, fresh
 Agentd health and ingress checks, exact context/run binding where applicable,
@@ -100,8 +111,9 @@ provider latency, or commit-to-external-publication latency.
 
 ## Host selection, not arbitrary capacity inflation
 
-`NativeWriterLimits` configures the actor API. The recovery and maintenance
-CLIs expose the corresponding settings below; the Direct worker CLI does not:
+`NativeWriterLimits` configures the actor API. The Authorized worker, recovery
+and maintenance CLIs expose the corresponding settings below; the Direct worker
+CLI does not:
 
 - `--writer-ordinary-capacity` (default 256) and `--writer-terminal-capacity` (64);
 - `--writer-record-observation-capacity` (default 1024);
