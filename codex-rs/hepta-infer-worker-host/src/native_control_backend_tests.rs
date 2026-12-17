@@ -220,7 +220,11 @@ fn output_protection_failure_keeps_terminal_and_owner_loss_facts() {
         quarantined.stop_reason.as_deref(),
         Some(super::OUTPUT_PROTECTION_FAILURE),
     );
-    assert!(!serde_json::to_string(&quarantined).unwrap().contains(PROVIDER_REASON_SENTINEL));
+    assert!(
+        !serde_json::to_string(&quarantined)
+            .unwrap()
+            .contains(PROVIDER_REASON_SENTINEL)
+    );
 }
 
 #[test]
@@ -448,27 +452,43 @@ async fn direct_actor_authorized_settlement_protects_provider_reason_and_reopens
     let plan = fixture::plan("actor-reason", unix_time_ms()?);
     let mut control = NativeRunControl::Authorized {
         control: &mut handle,
-        authority: NativeExecutionAuthority { plan: &plan, output_protector: None },
+        authority: NativeExecutionAuthority {
+            plan: &plan,
+            output_protector: None,
+        },
     };
-    let reserved = control.reserve_native(
-        fixture::request("actor-reason"), /*maximum_in_flight*/ 1,
-    ).await?;
+    let reserved = control
+        .reserve_native(
+            fixture::request("actor-reason"),
+            /*maximum_in_flight*/ 1,
+        )
+        .await?;
     control.bind_execution(reserved).await?;
-    let (_, abort) = control.dispatch_native_with_pre_effect_abort(
-        "actor-reason", fixture::dispatch("thread-actor-reason"),
-    ).await?;
+    let (_, abort) = control
+        .dispatch_native_with_pre_effect_abort(
+            "actor-reason",
+            fixture::dispatch("thread-actor-reason"),
+        )
+        .await?;
     drop(abort);
-    control.native_started("actor-reason", "turn-actor-reason".to_string()).await?;
+    control
+        .native_started("actor-reason", "turn-actor-reason".to_string())
+        .await?;
     drop(control);
 
     let mut raw = fixture::terminal_output("thread-actor-reason", "turn-actor-reason", "");
     raw.boundary_status = NativeBoundaryStatus::TimedOut;
     raw.stop_reason = Some(PROVIDER_REASON_SENTINEL.to_string());
     // Call the public actor directly, bypassing NativeRunControl's backend.
-    let record = handle.settle_authorized(
-        "actor-reason".to_string(), Arc::new(plan.clone()), unix_time_ms()?,
-        raw.clone(), /*protected_output*/ None,
-    ).await?;
+    let record = handle
+        .settle_authorized(
+            "actor-reason".to_string(),
+            Arc::new(plan.clone()),
+            unix_time_ms()?,
+            raw.clone(),
+            /*protected_output*/ None,
+        )
+        .await?;
     let mut expected = raw.clone();
     expected.stop_reason = Some(WITHHELD_REASON.to_string());
     assert_eq!(record.observation, Some(expected));
@@ -477,10 +497,15 @@ async fn direct_actor_authorized_settlement_protects_provider_reason_and_reopens
     assert!(record.protected_output.is_none());
     let bytes = handle.metrics(unix_time_ms()?).await?.journal_bytes;
     assert_eq!(
-        handle.settle_authorized(
-            "actor-reason".to_string(), Arc::new(plan.clone()), unix_time_ms()?,
-            raw, /*protected_output*/ None,
-        ).await?,
+        handle
+            .settle_authorized(
+                "actor-reason".to_string(),
+                Arc::new(plan.clone()),
+                unix_time_ms()?,
+                raw,
+                /*protected_output*/ None,
+            )
+            .await?,
         record,
     );
     assert_eq!(handle.metrics(unix_time_ms()?).await?.journal_bytes, bytes);
@@ -490,15 +515,24 @@ async fn direct_actor_authorized_settlement_protects_provider_reason_and_reopens
         recovered.stop_reason = reason;
         // Exercise the real recovery composition of fresh provider metadata
         // with the previous durable stop classification.
-        super::super::retain_reconciled_native_facts(
-            &mut recovered, record.observation.as_ref(),
+        super::super::retain_reconciled_native_facts(&mut recovered, record.observation.as_ref());
+        assert!(
+            recovered
+                .stop_reason
+                .as_ref()
+                .unwrap()
+                .contains(WITHHELD_REASON)
         );
-        assert!(recovered.stop_reason.as_ref().unwrap().contains(WITHHELD_REASON));
         assert_eq!(
-            handle.settle_authorized(
-                "actor-reason".to_string(), Arc::new(plan.clone()), unix_time_ms()?,
-                recovered, /*protected_output*/ None,
-            ).await?,
+            handle
+                .settle_authorized(
+                    "actor-reason".to_string(),
+                    Arc::new(plan.clone()),
+                    unix_time_ms()?,
+                    recovered,
+                    /*protected_output*/ None,
+                )
+                .await?,
             record,
         );
         assert_eq!(handle.metrics(unix_time_ms()?).await?.journal_bytes, bytes);
