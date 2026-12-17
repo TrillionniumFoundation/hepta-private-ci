@@ -1,0 +1,30 @@
+{
+  "schema": "hepta.independent-static-review.v1",
+  "reviewer": "control_theory",
+  "status": "no_static_blocker",
+  "scope": "Full 223-line strictwall fixture runner; result schema and final receipt deadline",
+  "runner_blob": "ab99ecab4ae0166c9768d339055837a3c3a652a8",
+  "fixture_blob": "92d679e407123df976c92f24fc3105a6226f0f86",
+  "prior_helper_review_blob": "4761e551b7d9db1aee63ab4c10e851b987a1bd7f",
+  "reviewed": [
+    "The twelve ordered case names and counts 8+4 match the reviewed fixture. Source/admission source before/after and verifier identity fields match its actual schema.",
+    "The successful predicate requires nonoptimized Python3.12.16, true per-case pass fields and no model/scientific/random/Torch activity.",
+    "Same pinned input bytes are staged and checked before launch; original, staged and own-runner bytes are checked again after execution.",
+    "Child resource record checks one CPU affinity, nice15, 256MiB address space, CPU5/6 seconds, isolated mode and core limit0.",
+    "Owned process-group absence is checked after the leader wait, including a successful leader with residual group; residual/timeout groups are killed and bounded cleanup is observed.",
+    "Artifact hashing and initial receipt writing precede the final deadline observation. A late receipt causes a failure-only rewrite and exit1; it cannot turn a previously failed gate into success.",
+    "The final stdout explicitly reports the post-receipt observation. It is not a claim that helper fixtures or the real natural pilot were executed by this review."
+  ],
+  "executed": {
+    "candidate_imported": false,
+    "runner_calls": 0,
+    "fixture_cases": 0,
+    "model_calls": 0,
+    "scientific_runs": 0
+  },
+  "limitations": [
+    "This review does not replace the single actual bounded fixture gate or the natural 36-plan pilot.",
+    "Filesystem/OS failure can still prevent final receipt publication; the runner must then be handled as a failed external process, not as successful evidence."
+  ],
+  "blocking_findings": []
+}
