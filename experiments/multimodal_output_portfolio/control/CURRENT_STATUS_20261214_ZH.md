@@ -1,8 +1,8 @@
 # 递归 NDU、多输出生成与实际执行：当前状态
 
-## 2026-12-17 00:15 纽约：本轮实际进展
+## 2026-12-17 00:48 纽约：本轮实际进展
 
-当前时间对应 2026-12-17 05:15 UTC。本节更新 2026-12-16 夜间至本次观测的实际工作；后面的旧记录保留原始日期和实验口径。没有用等待、长时间挂计算或定时任务代替主动研究，也未宣称已完成 20 小时或关闭全部研究缺口。
+当前时间对应 2026-12-17 05:48 UTC。本节更新 2026-12-16 夜间至本次观测的实际工作；后面的旧记录保留原始日期和实验口径。没有用等待、长时间挂计算或定时任务代替主动研究，也未宣称已完成 20 小时或关闭全部研究缺口。
 
 ### 结论与审计基线
 
@@ -27,6 +27,7 @@ encoder 将多模态输入转为受控生成过程的初值，再用递归 NDU �
 | frozen reset law 的一阶 Torch bridge | [实际 CPU 验收](continuation_20261216/torch_engineering_observed.json) | 8 组全通过，包含参数/广播梯度、极小 eta、拒绝非法域；不是完整神经训练已接通 |
 | Merton 条件高斯特例与同矩反例 | [推导和完整高精度结果](global_ndu_20261216/merton_gaussian_ce/README.md)，05:19 UTC 实际 ROG oracle 两例通过 | 明确精确 QP 的条件，以及均值方差相同仍有不同最优组合的非高斯情形 |
 | 原科学任务的结果回收验证 | [v3](neural/step_projection/transport_20261216/README_ZH.md)、[provider-cache](neural/step_projection/transport_20261216/provider_cache/README.md) | 15 与 19 组工程测试通过；明确区分数据完整性、router collection 与云资源释放 |
+| 独立科学结果读取器 | [完整源码、22 项实际工程验收与独立复核](neural/step_projection/science_auditor_20261217/README.md) | 固定 18 格原选择协议，重算媒体、U、320 步轨迹和账本；尚未在未取回的真实数据上执行 |
 
 有限优化例子的目标为 `J(theta)=.4 theta+.1 theta^3-theta^2`，其唯一真最优为 `0.20638949345104696`。same-batch 固定点约 `0.2319748181`，cross-fit 约 `0.2131000614`，两者真实目标损失分别约 `6.1240268e-4` 和 `4.2213281e-5`。每个更新实际调用新的有限矩核，所有轨迹都保留；这是有限机制验证，不能换算为自然媒体训练收益。
 
@@ -45,6 +46,8 @@ Colab T4 的实际科学阶段为 303.253993574 秒；provider 终态 `succeeded
 
 实际 provider-cache 校验读取了三个外部原始锚点后明确失败：仅 stdout/stderr 2 文件存在，19 个数据文件缺失。后续支持的非交互账号检查返回 `AUTH_KEYRING_LOCKED`，需在 ROG 本地桌面解锁现有登录钥匙串。先前三次下载只保留 `OSError` 类型，不能证明它们都由钥匙串锁定引起。
 
+另外已定位当前存储阻塞：ROG `/tmp` 有当前用户硬配额，剩余仅 39,936 字节，虽然全文件系统仍有空闲。标准 `TMPDIR` 已改用本任务在 home/ext4 的专用临时目录进行预检；同一 SDK Python 实际写入、fsync、读取并校验 32 MiB 后只清除自己的探针，0.212773 秒通过。源码、CAS 位置、原 provision/job 身份和 512 MiB 合同不变。已保存 [原配额观测](neural/step_projection/transport_20261216/attempt2/storage/own_user_quota.raw.json) 与 [实际存储回执](neural/step_projection/transport_20261216/attempt2/storage/temporary_storage_preflight.raw.json)。05:38 UTC 非交互复查仍返回 `AUTH_KEYRING_LOCKED`，因此未启动回收；这项配额证据不能追溯证明旧 OSError 的具体原因。
+
 - [原终态与已核对 stdout](neural/step_projection/transport_20261216/attempt2/cloud_terminal.public.json)
 - [实际缓存缺失与认证观测](neural/step_projection/transport_20261216/attempt2/cache_and_auth_observation.json)
 - [实际负向完整性校验](neural/step_projection/transport_20261216/attempt2/provider_cache_incomplete.json)
@@ -59,7 +62,7 @@ Colab T4 的实际科学阶段为 303.253993574 秒；provider 终态 `succeeded
 
 原 reset bridge CPU run [49971568312](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49971568312) 已成功：Python 3.12.16、NumPy 2.4.6、Torch 2.14.1+cpu，8 组、0.3211 秒。新增 cotangent 的独立 run [49978591303](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49978591303) 随后于 05:19 UTC 实际成功：9 组、2.1734 秒；同任务 controlled-CE 30 组也通过、0.3927 秒。已实际下载完整 91,177 字节 ZIP、核全部 20 成员与 10 源码身份；[完整结果](global_ndu_20261216/polynomial_cotangent/ENGINEERING_RESULT_20261217.md) 独立保存。该验收覆盖声明的一阶接口，不是完整神经训练。
 
-另一原控制分支 #8583 已修两处实际 Rust 格式问题，并合入当时主线 `ce719c539`。其 `65e8125f14742f2a3685ec012a3c0c842cbc7a1e` 的 architecture 源码/合并树检查已通过，完整 required gates 仍未全部完成。scoped shard 0 的真实失败是 3,600 秒命令超时：全部 196 个工作区 package 落在 shard 0，约 39 分 40 秒用于准备/编译，20,872 tests/411 binaries 才开始运行。当前正修复完整工作区的四路 nextest 分片，不删除测试、不把超时写成测试断言失败。
+另一原控制分支 #8583 已修两处实际 Rust 格式问题，并合入当时主线 `ce719c539`。其 `65e8125f14742f2a3685ec012a3c0c842cbc7a1e` 的 architecture 源码/合并树检查已通过，完整 required gates 仍未全部完成。scoped shard 0 的真实失败是 3,600 秒命令超时：全部 196 个工作区 package 落在 shard 0，约 39 分 40 秒用于准备/编译，20,872 tests/411 binaries 才开始运行。完整工作区四路 nextest 分片已在 `8c87ca2bb688ae98e62c6e4bdc77b698c5a0f7cc` 推送：保留所有包的 feature 图，按测试用例哈希分片。最终格式化源码的 53 项 Python 回归实际通过；新的 33 测试 native 分片 gate 与全仓四分片运行待当前 CI 观测。原 3,600 秒命令期限及空桶失败语义不变。
 
 下一步必须按依赖关闭：先取回与独立审计已有 18 轨迹结果；将已通过一阶 Torch 验收的明确联合 law、递归目标和新估计器接进 encoder–Core–decoder 的训练图；随后以匹配预算与强基线验证多模态共同正确、语义一致和独立 OOD。真实自然媒体、在线状态充分性、混合 reset/STOP 的完整可微合同、一般递归 NDU 的全局训练最优、浮点/GPU/HIA 实现误差都仍是科学或实现缺口。
 

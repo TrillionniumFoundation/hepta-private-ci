@@ -25,6 +25,48 @@ Unlock the existing login keyring in the ROG desktop session. Enter any credenti
 
 The installed authorization preflight only inspects whether the SecretService collection is locked; it deliberately does not unlock the collection.
 
+## Verified temporary-storage choice
+
+A read-only kernel quota query on 2026-12-17 found /tmp on tmpfs with user quotas.
+For the current UID, its hard and soft limit was 53,769,321,472 bytes, used
+53,769,281,536 bytes, leaving only 39,936 bytes. Its filesystem-wide free space
+did not represent the user's remaining quota. The existing Colab CAS and task
+directories are on a different ext4 filesystem; the same user-quota query there
+returned ESRCH. This current observation does not retroactively identify the
+exception message behind the earlier three type-only OSError events.
+
+Use the standard TMPDIR environment setting for future public status/collect
+processes, preserving the original account, provision key, adapter job, CAS
+location, source bytes and 32 MiB per-file / 512 MiB collection contracts:
+
+    TMPDIR=/home/qian-qi/.local/share/hepta-research/step-projection-attempt2-download-tmp-20261216-v1
+
+Pass this through the supported HeptaRuntime process_start env object. Do not
+edit the dispatcher, SDK, profile, ledger, mount or quota settings. The
+dispatcher retains TMPDIR, and the installed SDK uses Python's standard
+TemporaryDirectory for its content.bin download staging.
+
+The exact SDK interpreter already resolved TemporaryDirectory to this private
+task directory, wrote and fsynced 33,554,432 bytes, independently read and hashed
+them, and removed only its own probe. The operation took 0.212773 seconds.
+Receipt SHA256:
+bf68a042b620775d7237b6be266e5d40303e012f6da6b469cd184ccfff26cc4a.
+The receipt is 724 bytes. Free space was 43,538,440,192 bytes at that observation;
+this is a snapshot, not a reservation. Retain room for CAS, reconstructed output
+and normal router copies. The prepared directory remains, containing only its
+storage-preflight receipt until actual collection starts.
+
+No cloud access, science execution, CAS relocation, quota change or dispatcher
+configuration change occurred during this preflight. Its raw receipt and byte
+identity were recovered. One later native process_status observation timed out;
+do not replace that missing status observation with an invented native receipt.
+
+A subsequent supported noninteractive check, native job
+1a282822786-774e-7b2, still returned AUTH_KEYRING_LOCKED. No collection was launched
+after that rejection. Recheck once after a real unlock or an authorized bounded
+observation; do not busy-loop or change account.
+
+
 ## Resume automatically on the same identity
 
 Run each step through HeptaRuntime's public process tool with its own stable native-operation idempotency key. The native-operation key is not a new cloud transport request. Observe a launch_unknown operation by its original job ID; never start a replacement until its state is reconciled or its original launch is officially fenced.
@@ -39,7 +81,7 @@ Run each step through HeptaRuntime's public process tool with its own stable nat
 
    `/home/qian-qi/.local/bin/hepta-colab-account qiqian --provision-key hc-5b425d9f20ec0bd2f159f70d0159a5b0345504ea run status --job-id b41fd542-fcf8-4e60-9016-5abd8bfecb11`
 
-   Use a bounded collection-only native deadline of 900 seconds; poll without blocking longer than 60 seconds. This does not change the frozen provider/science limits of 600/480 seconds. The installed status command first retains terminal metadata and then eagerly visits all manifest files. Fresh terminal metadata is not proof that every file was cached. Inspect actual CAS hashes and any new artifact_cache_failed events.
+   Set the verified TMPDIR env above and use a bounded collection-only native deadline of 900 seconds; poll without blocking longer than 60 seconds. This does not change the frozen provider/science limits of 600/480 seconds. The installed status command first retains terminal metadata and then eagerly visits all manifest files. Fresh terminal metadata is not proof that every file was cached. Inspect actual CAS hashes and any new artifact_cache_failed events.
 
    Do not run competing cache writers. Do not invoke allocate, bind, submit, or run on this job again. Do not modify the installed dispatcher, ledger, release map, credentials, or ownership records.
 
@@ -62,13 +104,17 @@ Run each step through HeptaRuntime's public process tool with its own stable nat
 
    Use absolute paths for all three metadata files. Ensure the prepared module directory is the only explicitly added import path when using isolated Python. Rehash both verifier source files before execution. The verifier reads CAS files directly, verifies all 21 files and all anchors, reconstructs 19 transport inputs, checks every ZIP/member/chunk/file and the original wrapper source, then rehashes inputs before declaring integrity_complete=true. It never executes scientific members.
 
-4. Run normal router collection with the same transport request:
+4. Run normal router collection with the same transport request and the same verified TMPDIR environment:
 
    `/home/qian-qi/.local/bin/hepta-compute collect --request-id ndu-generator-step-projection-20261216-attempt2 --max-bytes 536870912`
 
    A real successful collect must supply its actual raw `outputs/router-receipt.json`. Do not manufacture this receipt from the provider manifest, a status response, or the execute envelope. The provider-cache report always keeps router_collection_verified=false and runtime_release_verified=false; later router and release evidence remain separate.
 
-5. Read all six experimental cells across all three seeds from verified reconstructed outputs. The frozen scientific protocol selected each checkpoint on the independent selection split (earliest candidate on a tie), froze all 18 selections, and only then generated held-out IID/OOD data. Preserve this selected-epoch protocol as the primary result, including joint metrics, factor accuracy, native objective, gradient/step cosines and projection dots, update counts, MAC accounting, and actual T4 time. Report a fixed epoch-20 evaluation only as a separately declared sensitivity analysis; it must not replace the original primary result. JSON/NPZ auditing may read arrays with allow_pickle=False; full saved AdamW step-vector replay from .pt files requires a separately controlled Torch environment. Wrapper completion is not the scientific comparison.
+5. Read all six experimental cells across all three seeds from verified reconstructed outputs. The primary comparison follows the original frozen independent-selection protocol: candidates at epochs 0/5/10/15/20 are compared on select U, ties choose the earliest epoch, all 18 choices are frozen before constructing IID/OOD, and those selected checkpoints are evaluated. Keep all candidates, seeds, arms and paired request arrays.
+
+   A fixed-epoch-20 sensitivity check is separate. It is available from existing heldout arrays only where selected_epoch is actually 20. Other cells currently lack epoch-20 heldout evaluations; this does not make the original selected-epoch experiment incomplete. Any extra evaluation must have its own clearly labelled posthoc protocol and must not overwrite the frozen original result.
+
+   The prepared NumPy science auditor requires a successful externally anchored transport-integrity report. It independently recomputes native U, primitive losses and generated-media correctness from JSON/NPZ with allow_pickle=False, checks all 320 scalar trace rows per cell and the work ledger, retains finite-step regressions, and reports cross-precision decoder ties. It does not import scientific source or deserialize .pt witnesses. Actual AdamW candidate-vector and moment replay therefore remains a separate unperformed check, not an inferred success. Its 22 engineering fixtures are not scientific execution.
 
 6. Confirm normal owned-runtime release using the supported manager/router path after artifact preservation. Cloud process-group stop does not imply runtime release. If authenticated release cannot be observed, record the exact pending state; do not claim cleanup or use unstarted-absent reconciliation for this job (kernel_submit_attempts=1).
 
