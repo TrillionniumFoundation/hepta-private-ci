@@ -1,0 +1,79 @@
+{
+  "schema": "hepta.independent-static-review.v1",
+  "reviewer": "/root/control_theory",
+  "subject": "Finite rational geometry producer for normalized STOP partition bounds",
+  "sources": {
+    "implementation": "bdf7fe7fbc25af292d20f628467e900800cec4f3",
+    "contract": "388cb0174d6dd3698e71888b5ae54dfdcd13f578",
+    "author_ast_receipt": "f3c1f8685f7b8e64c5b98fb3532c217163b3887b",
+    "quantizer_dependency": "99e9b2fb1b982166f6da0fb5fafd22f512ee1a73",
+    "prior_full_source_read": "55ddc18fc43aa42b2c97d8f93f09ba1993f464fe",
+    "prior_full_contract_read": "ba49f7cc8fdfc314aaa6c80ead06fce71305c148"
+  },
+  "method": {
+    "full_source_and_contract_read": true,
+    "final_exact_deltas_read": true,
+    "author_ast_receipt_read": true,
+    "source_imported": false,
+    "cases_executed": 0,
+    "native_calls": 0,
+    "model_calls": 0,
+    "proof_scope": "exact rational computations plus explicitly external model, cost, coverage and quality-error premises"
+  },
+  "status": "no_remaining_static_algorithm_blocker",
+  "findings": [
+    {
+      "id": "sqrt",
+      "status": "passed_static",
+      "detail": "Exact square numerator/denominator branch and dyadic isqrt(floor(n*2^(2p)/d)) branch enclose sqrt. Positive norm product has positive upper even when lower=0."
+    },
+    {
+      "id": "signed_cosine",
+      "status": "passed_static",
+      "detail": "dot>=0 uses upper denominator; dot<0 uses positive lower denominator, or -1 for zero lower. Clipping the proven lower at [-1,1] and the distance upper at 1 preserve directions."
+    },
+    {
+      "id": "coverage",
+      "status": "passed_static_with_external_premise",
+      "detail": "Contiguous IDs 1..K and separate expected K reject inconsistent declared banks. The minimum traverses every endpoint. True physical coverage remains external and is not inferred from length or metadata labels."
+    },
+    {
+      "id": "margin",
+      "status": "passed_static",
+      "detail": "margin_j=fee_lower-distance_upper-e0-ej; minimum covers all targets and all declared terminals. Negative fee lower is legal. The linear exp lower max(0,1+eta*margin) is sound for every real margin."
+    },
+    {
+      "id": "normalization",
+      "status": "passed_static_with_scope",
+      "detail": "U=1 is for common same-root normalization by true STOP partition, not an estimate of raw STOP Z. Valid application requires 0<Z_STOP<infinity and existence of compared expectations; fixed finite declared costs and bounded cosine/errors suffice. Cross-prompt equivalence is explicitly not claimed."
+    },
+    {
+      "id": "cost_and_provenance",
+      "status": "passed_static",
+      "detail": "Fees are additional still-unpaid costs versus STOP; shared sunk costs cannot be recounted. Source labels are expressly not independently verified identities. bounds_valid remains None; no arguments() or native dispatch is performed."
+    },
+    {
+      "id": "finite_domain",
+      "status": "passed_static",
+      "detail": "Exact Fraction types, nonzero equal-dimension tuple vectors, bounded counts, 256-bit inputs, checked retained 4096-bit rationals, and 1..256 sqrt bits are enforced. Inputs outside the finite domain are rejected without changing precision."
+    },
+    {
+      "id": "metadata_delta",
+      "status": "passed_static",
+      "detail": "Final code checks dict length before key-set construction and label length before strip. These two checks do not alter the mathematical algorithm."
+    }
+  ],
+  "resolved_findings": [
+    {
+      "id": "temporary_bit_claim",
+      "detail": "The original README's approximate 8193-bit temporary claim missed dot-squared cross-comparison. Final README correctly distinguishes retained 4096-bit rationals from approximately 12288-bit temporary comparison products."
+    }
+  ],
+  "limitations": [
+    "This review does not establish actual vector/scorer/model/coverage/error/cost provenance.",
+    "The author's receipt reports AST parsing only; no cohort or Torch/native execution is inferred.",
+    "The reference quantizer hash in a record does not itself verify the runtime imported module.",
+    "No real MUNI weights, useful global radius or numerical F32 envelope has been instantiated here.",
+    "The finite bank proof does not cover omitted random futures or adaptive control branches."
+  ]
+}
