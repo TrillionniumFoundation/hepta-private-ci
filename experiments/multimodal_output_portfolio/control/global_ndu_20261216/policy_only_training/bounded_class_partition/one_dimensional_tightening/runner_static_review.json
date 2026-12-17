@@ -1,0 +1,108 @@
+{
+  "schema": "hepta-one-dimensional-tightening-runner-static-review-v1",
+  "reviewer": "control_theory",
+  "status": "no_static_execution_adapter_blocker_in_reviewed_scope",
+  "runner": {
+    "git_blob": "1446be6198c2d8b8e3e7cf8c7ba0f4b550da5603",
+    "bytes": 26964,
+    "sha256": "d94c8be0feb6fac637d00759653b4a338924893a9f0bccaa08ccf51ea6cc6f6d"
+  },
+  "stager": {
+    "git_blob": "9a7870884a593adc71aec4cb1757978137d0370e",
+    "bytes": 7582,
+    "sha256": "fe00c70d59293ac3fe8e85a45233a06d3370dcc6a688e86fb8448f518a8dce3f"
+  },
+  "manifest": {
+    "git_blob": "a50df7b42455b879eaf12466b04c022685c83669",
+    "bytes": 2836,
+    "sha256": "d65a34cb7efc20c0d576cab051cfa6d66518818e0464f5c8e6323ff71b42ae99"
+  },
+  "original_runner": "6bd3e693413a61957c0cc7bff54def3a88d7dfb5",
+  "original_stager": "2d7c7ab7e25be3b6757ec43637a31b29754b143f",
+  "mathematical_core": "bc7f19c30515e258c3d303e44c212796d2f3d3d5",
+  "independent_core_review": "9fad22a0d95284a5661bff4f4c8b19d736d44b9f",
+  "read_scope": "Read the complete changed functions and source/header/schema delta against the previously reviewed TTT runner, with unchanged resource/publication/cleanup code rechecked. Read the complete stager. Decoded all three bundles and matched all nine sources byte-for-byte to reviewed originals.",
+  "findings": [
+    {
+      "topic": "Source closure and same-byte loading",
+      "conclusion": "Nine sources125912B match runner PINS plus own source and the manifest. Five modules load from authenticated snapshot bytes; the original evaluator is retained for identity only. Old TTT supplies helpers/initialization and serialization, not its prompt/tightening computation."
+    },
+    {
+      "topic": "18 immutable inputs",
+      "conclusion": "17 original coarse JSON files plus the exact15610B TTT result are authenticated. Original reads resolve ttt_result.json to PREVIOUS_TTT; child uses the same named snapshot bytes. Source and both original locations and snapshots are rechecked after completion."
+    },
+    {
+      "topic": "Schema and work",
+      "conclusion": "The call passes ttt_raw in the correct position to the new core. Validator requires16 prompts,608LP,64 operators,1024one-D atoms/512terminal pairs,38LP per prompt with child dimensions8/9/8/9 and no TTT rerun. Both historical result identities and original1D/retained and priorTTT retained nesting are checked."
+    },
+    {
+      "topic": "Unchanged resources",
+      "conclusion": "Parent60s authority, child-local duration rebase, CPU30/31, Core0,nice15, aggregate observed parent/child RSS256MiB, create-only snapshots, group disappearance with shared2s cleanup, and final publication/deadline/RSS checks remain unchanged. Neither AS/cgroup nor single-core affinity is falsely claimed."
+    },
+    {
+      "topic": "Output accounting",
+      "conclusion": "Original18-input snapshot5218212B is retained and separately counted. All new staging/source/log/JSON/inventory/receipt files remain within the original2MiB cap; each file/log64KiB and child aggregate1MiB reserves remain. No assumption that an output-budget failure can be retried with a different mesh."
+    },
+    {
+      "topic": "Stager",
+      "conclusion": "Only description,task,source-name set,schema names and eight-to-nine count change from the old stager. Reverse metadata substitutions recover it exactly. All three bundles are individually below64KiB; names and decoded byte identities match the fixed manifest."
+    }
+  ],
+  "static_byte_checks": {
+    "source_files": 9,
+    "source_bytes": 125912,
+    "source_bytes_match_reviewed_closure": true,
+    "runner_pins_equal_manifest": true,
+    "manifest_stager_matches": true,
+    "stager_reverse_metadata_diff_recovers_original": true,
+    "bundle_checks": [
+      {
+        "name": "bundle_01.json",
+        "bytes": 62293,
+        "sha256": "acecafe4278c95dcf78d8141e474feedd90b4047f21c8685906a351c8bdf1e4f",
+        "git_blob": "b176be92027c9a0d789246594b78f5a826ff8c05",
+        "below64KiB": true
+      },
+      {
+        "name": "bundle_02.json",
+        "bytes": 56166,
+        "sha256": "ff24bbabcd92d38fbab4c38a1e175ddcd6c57ce50e117ae74ad32593202efb52",
+        "git_blob": "46e3feefa300d9c2fba545ffc6667ec0f0be14d4",
+        "below64KiB": true
+      },
+      {
+        "name": "bundle_03.json",
+        "bytes": 50537,
+        "sha256": "8e0369d0877613b9e95a2f77ef9a3f7ea1a6e3da6765da779066efe610d9854c",
+        "git_blob": "49041e2a2f3fa359dc51876bcc81809ac7818e3e",
+        "below64KiB": true
+      }
+    ],
+    "input_files": 18,
+    "input_bytes": 5218212,
+    "previous_ttt_identity": {
+      "bytes": 15610,
+      "sha256": "f28a2e5f6ced51ee92f968f1f9f696e92ead11254f47553a9aedb50d0a2abd43",
+      "git_blob": "79e7f4755ecbb1fc96ffa4206f35ffd9dacf3b50"
+    }
+  },
+  "limits_of_review": [
+    "Core/proof author is this reviewer; their independent mathematical review is the separate repo_audit9fad22 record.",
+    "This is static adapter review, not an executed608LP result, successful staging or source compilation.",
+    "A completed calculation may remain inconclusive or make no improvement; accepted must remain false.",
+    "No original trial, candidate, prompt cohort, mesh, probability law or old artifact is changed."
+  ],
+  "execution": {
+    "AST": false,
+    "python_import": false,
+    "LP": false,
+    "CDF": false,
+    "exp": false,
+    "RNG": false,
+    "actor": false,
+    "H": false,
+    "native": false,
+    "CI": false,
+    "performed": "Git reads, file identity calculations, JSON/base64 source-byte decoding and reversible text/schema comparisons."
+  }
+}
