@@ -504,6 +504,36 @@ The run map is intentionally ephemeral and is not a second durable execution led
 
 The daemon coordinator exposes the owner-internal `start_revalidated_run_start` bridge for a `RunStartRecordV1` that has already been revalidated by the product owner against current trust. The bridge fixes the durable-owner → daemon-owner mapping: `admission.admitted_source_digest` is the runtime request identity, and objective/body/artifact/authority/generation/fence/deadline are copied from the durable record. `ExplicitAbstain` is terminal at objective admission and is never inserted as an executable run. A retained journal record is not, by itself, proof that its signer remains current; raw-record authentication is intentionally outside this bridge.
 
+### Protected host observation
+
+The registered host service produces each v1 observation through
+`DeploymentFinalUseIssuer::with_live_lease` in
+`codex-rs/hepta-agentd/src/deployment_issuer_root.rs`. It reads the configured
+original lease, rejects a cloned revision that differs from the pinned revision,
+and enters the same verifier's dispatch boundary. The callback retains that
+fence while reading the revocation head and sampling the final clock projection.
+
+`HostAuthorityService::observe` also checks the registered principal and
+requires the observed head epoch to equal the lease epoch. The post-I/O time
+must be at least the lease's issue time and strictly before its expiry.
+A refused observation emits no response prefix. The code performs no additional
+clock-writing verification after producing the projection. The current
+`serve_until` deadline still limits the original connection lifetime; a new
+observation cannot renew it.
+
+The original v1 wire remains an observation protocol. Consumers still require
+their separately authenticated frontier and writer recovery inputs.
+The unit cases
+`observation_discards_a_lease_expiring_during_io_or_a_different_epoch`,
+`deployment_live_observation_uses_the_original_revision_revocation_and_expiry_checks`
+and
+`deployment_live_observation_cannot_use_an_older_clone_for_a_requested_new_revision`
+cover post-I/O expiry, epoch, revocation and concurrent revision changes.
+The existing explicit root peer fixture selects a two-second lease with
+`HEPTA_SERVICE_EXPECT_EXPIRED_FEED`, waits three seconds, and requires both a
+closed observation stream and an original FinalUse denial. Its execution
+requires the existing privileged fixture environment.
+
 ## 8. Failure semantics, recovery and rollback
 
 Run deadlines remain live after admission: expiration before dispatch becomes a local terminal cancellation; expiration after dispatch moves the run to `Cancelling` and still requires owner terminal observation. Shutdown closes new admission before teardown, converts pre-dispatch work to local cancellation, moves dispatched work to cancelling, and keeps the control path running for a bounded drain. After the drain deadline, unresolved dispatched/cancelling work becomes `Indeterminate`; a second bounded reconciliation window accepts exact terminal observations. If uncertainty remains, shutdown reports recovery-required rather than fabricating success/failure.
