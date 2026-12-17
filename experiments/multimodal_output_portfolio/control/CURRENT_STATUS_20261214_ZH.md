@@ -1,8 +1,8 @@
 # 递归 NDU、多输出生成与实际执行：当前状态
 
-## 2026-12-17 02:20 纽约：本轮实际进展
+## 2026-12-17 02:54 纽约：本轮实际进展
 
-本次状态整理对应 2026-12-17 07:20 UTC；每项实际观测的时间保留在原回执。本节更新 2026-12-16 夜间至本次观测的实际工作；后面的旧记录保留原始日期和实验口径。没有用等待、长时间挂计算或定时任务代替主动研究，也未宣称已完成 20 小时或关闭全部研究缺口。
+本次状态整理对应 2026-12-17 07:54 UTC；每项实际观测的时间保留在原回执。本节更新 2026-12-16 夜间至本次观测的实际工作；后面的旧记录保留原始日期和实验口径。没有用等待、长时间挂计算或定时任务代替主动研究，也未宣称已完成 20 小时或关闭全部研究缺口。
 
 ### 结论与审计基线
 
@@ -30,7 +30,7 @@ encoder 将多模态输入转为受控生成过程的初值，再用递归 NDU �
 | 固定采样误差的预算分配 | [推导、7 例双精度枚举与独立复核](global_ndu_20261216/ce_sampling_budget/README.md) | KKT 连续分配、可行整数取整及有限 DP；每精度 9,858 可行向量核对，保留两个不等成本贪心反例 |
 | Controlled CE 完整神经接线 | [新 API 与预声明验证](global_ndu_20261216/polynomial_cotangent/CONTROLLED_CE_TORCH.md) | encoder→五物理参数 reset→四头→联合 CE，18 参数；源码已冻结，[5 组实际验收与完整制品](global_ndu_20261216/polynomial_cotangent/CONTROLLED_CE_ENGINEERING_RESULT_20261217.md) 已核对；18/18 梯度非零，0.3898 秒，未训练 |
 | 加性 entropic 目标的完整轨迹展平 | [证明、6 组实际有限树验证](global_ndu_20261216/trajectory_ce_flattening/README.md) | 匹配折扣/风险日程后消去嵌套模拟树；同一根 CE 与仿射 partition 效用有相同总体最优，保留跨 prompt 目标反转的反例 |
-| 直接 gap 与多步训练图 | [新 API 和固定协议](global_ndu_20261216/trajectory_partition/ENGINEERING_PROTOCOL.md) | 三 reset 区间、23 参数、四头；源码和 13 项身份已固定，新 run `49996098646` 在 07:06 UTC 仍排队，尚无实际 Torch 结果 |
+| 直接 gap 与多步训练图 | [完整实际结果与制品](global_ndu_20261216/trajectory_partition/ENGINEERING_RESULT_20261217.md) | run `49996098646` 实际 success；5组/0.6142秒，三 reset、23参数/三种eta全部非零，重组最大差4.164e-17；完整77,713B ZIP、20成员、13原pin独立核验。新四动作/STOP候选另需验收 |
 | 极小 eta 的明确均值近似预算 | [证明、API 与40项实际验收](global_ndu_20261216/tiny_eta_profile/RESULTS.md) | 保留正 eta，以精确有理值/梯度偏差分别核预算；1e-200的严格容差与已花满预算不被下溢掩盖 |
 | CE 核扰动与近似 encoder 部署 | [独立复核的完整修正](global_ndu_20261216/CE_KERNEL_STATE_ABSTRACTION_ZH.md) | 区分固定law非扩张与law TV/W1敏感性，纳入可行动作映射/遗漏动作/编码扰动；未声称真实encoder已满足uniform条件 |
 | Fisher 到神经梯度矩条件 | [新接合推导](global_ndu_20261216/controlled_ce_variance/FISHER_TO_K2_ZH.md) | 复用旧 compact 证明，显式保留神经 Jacobian、trajectory score 与 STOP 条件 |

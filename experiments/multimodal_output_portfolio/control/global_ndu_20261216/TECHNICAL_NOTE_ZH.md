@@ -752,7 +752,10 @@ payoff 的 `V=b-U` 路径导数、完整 Jacobian 矩、固定预算 mask 及条
 这里 S 是完整联合轨迹 score，各随机因子计一次，D 固定共同随机坐标；
 共享输出头不增加同一噪声的 score 次数。eta=0 单列均值及其合法梯度。
 新 [直接 gap/Torch 三步图协议](trajectory_partition/ENGINEERING_PROTOCOL.md)
-使用 23 个参数和四个输出头；本节更新时 run49996098646 尚在排队。
+使用 23 个参数和四个输出头。run49996098646 已实际 success，五组0.6142秒；
+23坐标在eta=0/.7/3均非零，完整joint-score/path重组最大差4.164e-17。
+[结果原件](trajectory_partition/ENGINEERING_RESULT_20261217.md) 包含独立核验的完整ZIP，
+固定bases工程结果不作为population或质量结论；后续动作/STOP候选另行验收。
 
 固定共同 reward bounds 时，已有根多项式还满足
 `grad P_d=[1-(-mu)^d]*grad CE`，`|mu|<1`，故任何 d>=1 的总体根目标
