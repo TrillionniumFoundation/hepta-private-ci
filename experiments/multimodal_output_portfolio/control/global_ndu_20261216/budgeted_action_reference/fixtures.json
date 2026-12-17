@@ -1,0 +1,418 @@
+{
+  "schema": "hepta-budgeted-four-neuron-predeclared-v1",
+  "status": "candidate_not_executed",
+  "source_git_blob": "39a098712a83959c9484a92588299a60b7d1aa37",
+  "channels": [
+    "TEXT",
+    "AUDIO",
+    "IMAGE",
+    "VIDEO"
+  ],
+  "actions": [
+    "TEXT",
+    "AUDIO",
+    "IMAGE",
+    "VIDEO",
+    "STOP"
+  ],
+  "prompt": [
+    -0.4,
+    0.7
+  ],
+  "parameter_initialization": {
+    "count": 147,
+    "formula": "(((17*i+11)%53)-26)/1000 for i=0..146",
+    "uses_rng": false,
+    "policy_block_half_open": [
+      42,
+      127
+    ]
+  },
+  "default_profile": {
+    "budget": 14,
+    "horizon": 4,
+    "cost_init": 2,
+    "cost_policy": 1,
+    "cost_refine": [
+      2,
+      3,
+      3,
+      4
+    ],
+    "cost_decoder": 2,
+    "price_init": 0.01,
+    "price_policy": 0.01,
+    "price_refine": [
+      0.01,
+      0.01,
+      0.01,
+      0.01
+    ],
+    "price_decoder": 0.01,
+    "gamma": 0.9
+  },
+  "replay_cases": [
+    {
+      "name": "voluntary_stop",
+      "profile_overrides": {},
+      "history": [
+        {
+          "action": "STOP"
+        }
+      ],
+      "expected": {
+        "terminal_reason": "stop",
+        "terminal_step": 0,
+        "policy_calls": 1,
+        "reset_calls": 0,
+        "spent": 5,
+        "remaining": 9,
+        "decoder_calls": 1
+      }
+    },
+    {
+      "name": "text_then_stop",
+      "profile_overrides": {},
+      "history": [
+        {
+          "action": "TEXT",
+          "count": 1,
+          "gap": 0.4
+        },
+        {
+          "action": "STOP"
+        }
+      ],
+      "expected": {
+        "terminal_reason": "stop",
+        "terminal_step": 1,
+        "policy_calls": 2,
+        "reset_calls": 1,
+        "spent": 8,
+        "remaining": 6,
+        "decoder_calls": 1
+      }
+    },
+    {
+      "name": "three_text_budget_forced",
+      "profile_overrides": {},
+      "history": [
+        {
+          "action": "TEXT",
+          "count": 0,
+          "gap": 0.6
+        },
+        {
+          "action": "TEXT",
+          "count": 1,
+          "gap": 0.35
+        },
+        {
+          "action": "TEXT",
+          "count": 1,
+          "gap": 1.2
+        }
+      ],
+      "expected": {
+        "terminal_reason": "budget",
+        "terminal_step": 3,
+        "policy_calls": 3,
+        "reset_calls": 3,
+        "spent": 13,
+        "remaining": 1,
+        "decoder_calls": 1
+      }
+    },
+    {
+      "name": "audio_image_budget_forced",
+      "profile_overrides": {},
+      "history": [
+        {
+          "action": "AUDIO",
+          "count": 1,
+          "gap": 0.45
+        },
+        {
+          "action": "IMAGE",
+          "count": 0,
+          "gap": 0.65
+        }
+      ],
+      "expected": {
+        "terminal_reason": "budget",
+        "terminal_step": 2,
+        "policy_calls": 2,
+        "reset_calls": 2,
+        "spent": 12,
+        "remaining": 2,
+        "decoder_calls": 1
+      }
+    },
+    {
+      "name": "video_then_stop",
+      "profile_overrides": {},
+      "history": [
+        {
+          "action": "VIDEO",
+          "count": 1,
+          "gap": 0.5
+        },
+        {
+          "action": "STOP"
+        }
+      ],
+      "expected": {
+        "terminal_reason": "stop",
+        "terminal_step": 1,
+        "policy_calls": 2,
+        "reset_calls": 1,
+        "spent": 10,
+        "remaining": 4,
+        "decoder_calls": 1
+      }
+    },
+    {
+      "name": "four_text_horizon_only",
+      "profile_overrides": {
+        "budget": 20
+      },
+      "history": [
+        {
+          "action": "TEXT",
+          "count": 0,
+          "gap": 0.6
+        },
+        {
+          "action": "TEXT",
+          "count": 1,
+          "gap": 0.35
+        },
+        {
+          "action": "TEXT",
+          "count": 1,
+          "gap": 1.2
+        },
+        {
+          "action": "TEXT",
+          "count": 0,
+          "gap": 0.25
+        }
+      ],
+      "expected": {
+        "terminal_reason": "horizon",
+        "terminal_step": 4,
+        "policy_calls": 4,
+        "reset_calls": 4,
+        "spent": 16,
+        "remaining": 4,
+        "decoder_calls": 1,
+        "another_text_would_fit_budget": true
+      }
+    },
+    {
+      "name": "zero_horizon",
+      "profile_overrides": {
+        "horizon": 0
+      },
+      "history": [],
+      "expected": {
+        "terminal_reason": "horizon",
+        "terminal_step": 0,
+        "policy_calls": 0,
+        "reset_calls": 0,
+        "spent": 4,
+        "remaining": 10,
+        "decoder_calls": 1
+      }
+    },
+    {
+      "name": "initialization_and_decoder_only_budget",
+      "profile_overrides": {
+        "budget": 4
+      },
+      "history": [],
+      "expected": {
+        "terminal_reason": "budget",
+        "terminal_step": 0,
+        "policy_calls": 0,
+        "reset_calls": 0,
+        "spent": 4,
+        "remaining": 0,
+        "decoder_calls": 1
+      }
+    }
+  ],
+  "supplied_base_cases": [
+    {
+      "name": "default_two_paths",
+      "profile_overrides": {},
+      "action_uniform": [
+        [
+          0.999,
+          0.999,
+          0.999,
+          0.999
+        ],
+        [
+          0.001,
+          0.001,
+          0.001,
+          0.001
+        ]
+      ],
+      "normal": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          -0.5,
+          0.5,
+          1.5,
+          2.5
+        ]
+      ],
+      "exponential": [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0.2,
+          0.7,
+          1.5,
+          2
+        ]
+      ],
+      "expected_actions": [
+        [
+          "STOP"
+        ],
+        [
+          "TEXT",
+          "TEXT",
+          "TEXT"
+        ]
+      ],
+      "expected_terminal_reasons": [
+        "stop",
+        "budget"
+      ],
+      "scope": "fixed engineering bases, not IID or a population estimate"
+    },
+    {
+      "name": "horizon_only_text_path",
+      "profile_overrides": {
+        "budget": 20
+      },
+      "action_uniform": [
+        [
+          0.001,
+          0.001,
+          0.001,
+          0.001
+        ]
+      ],
+      "normal": [
+        [
+          -0.5,
+          0.5,
+          1.5,
+          2.5
+        ]
+      ],
+      "exponential": [
+        [
+          0.2,
+          0.7,
+          1.5,
+          2
+        ]
+      ],
+      "expected_actions": [
+        [
+          "TEXT",
+          "TEXT",
+          "TEXT",
+          "TEXT"
+        ]
+      ],
+      "expected_terminal_reasons": [
+        "horizon"
+      ],
+      "scope": "fixed engineering bases, not IID or a population estimate"
+    }
+  ],
+  "static_stop_comparison": {
+    "profile_overrides": {},
+    "learned_replay_history": [
+      {
+        "action": "STOP"
+      }
+    ],
+    "static_policy_calls": 0,
+    "static_reset_calls": 0,
+    "static_spent": 4,
+    "static_remaining": 10,
+    "static_log_density": "0",
+    "expected_reward_static_minus_learned": "0.01",
+    "raw_reward_path_gradients_equal": true,
+    "transformed_utility_path_gradients_need_not_equal": true,
+    "full_law_gradients_need_not_equal": true
+  },
+  "numerical_gate_proposal": {
+    "etas": [
+      0,
+      0.7,
+      3
+    ],
+    "raw_value_and_vjp_atol": 2e-11,
+    "raw_value_and_vjp_rtol": 2e-9,
+    "likelihood_ratio_central_difference_step": 0.00001,
+    "likelihood_ratio_finite_difference_atol": 0.000003,
+    "likelihood_ratio_finite_difference_rtol": 0.0003,
+    "finite_difference_scope": "freeze all action/N/U histories, re-evaluate all state/control/log-density/payoff graphs; use exp(logp(theta)-logp(theta0))*u_eta(R(theta))",
+    "ordinary_sample_forward_finite_difference_is_not_the_oracle": true,
+    "no_requirement_that_every_parameter_gradient_is_nonzero": true
+  },
+  "planned_invalid_cases": [
+    "budget less than init plus decoder reserve",
+    "nonpositive policy/refine/init/decoder logical cost",
+    "negative/nonfinite fixed price",
+    "gamma outside (0,1]",
+    "invalid canonical action name",
+    "illegal mask action",
+    "missing required decision",
+    "action after STOP",
+    "action after horizon forced terminal",
+    "action after budget forced terminal",
+    "non-integer/negative/over-cap replay count",
+    "nonpositive/nonfinite replay gap",
+    "extra fields in replay STOP",
+    "base uniform at 0 or 1",
+    "nonpositive exponential",
+    "gradient-bearing base noise",
+    "wrong M/H shape",
+    "wrong parameter/prompt shape or dtype"
+  ],
+  "class_gap": {
+    "logit_bound": 1.5,
+    "conditional_legal_action_count": "K in [2,5] whenever the policy is evaluated",
+    "maximum_action_probability": "exp(3)/(exp(3)+K-1)",
+    "one_step_unique_best_unit_payoff_gap_regret_floor": "(K-1)/(exp(3)+K-1)",
+    "not_a_measured_fixture_regret": true
+  },
+  "scope_limits": {
+    "natural_media_decoder": false,
+    "training_updates": 0,
+    "random_draw_calls": 0,
+    "native_hia": false,
+    "work_units_are_measured_flops": false,
+    "observed_state_features_proven_sufficient": false,
+    "exact_score_of_quantized_sampler_program": false
+  }
+}
