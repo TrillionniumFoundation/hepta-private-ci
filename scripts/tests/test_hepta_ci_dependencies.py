@@ -497,6 +497,7 @@ class RuntimeBinaryTests(unittest.TestCase):
         self.runtime = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(self.runtime)
         owners = [
+            ("arg0", "codex-arg0", ["test_arg0_preflight"]),
             ("cli", "codex-cli", ["codex"]),
             ("code-mode-host", "codex-code-mode-host", ["codex-code-mode-host"]),
             (
@@ -718,6 +719,38 @@ class RuntimeBinaryTests(unittest.TestCase):
             self.test_environment["HEPTA_COGNITIVE_TEST_CODEX_EXE"], artifact["path"]
         )
         self.assertEqual(self.test_environment["CARGO_BIN_EXE_codex"], artifact["path"])
+
+    def test_arg0_shard_builds_and_binds_only_its_normal_main_fixture(self):
+        self.select("codex-arg0")
+        with patch.dict(
+            "os.environ", {"CARGO_BIN_EXE_test_arg0_preflight": "/unverified/fixture"}
+        ):
+            status, result = self.dispatch()
+        self.assertEqual(status, 0)
+        self.assertEqual(result["execution_shard"]["packages"], ["codex-arg0"])
+        self.assertEqual(
+            self.calls[-1], ["just", "test", "--locked", "-p", "codex-arg0"]
+        )
+        self.assertEqual(
+            result["test_binary_builds"],
+            [
+                [
+                    "cargo",
+                    "build",
+                    "--locked",
+                    "-p",
+                    "codex-arg0",
+                    "--bin",
+                    "test_arg0_preflight",
+                    "--message-format=json-render-diagnostics",
+                ]
+            ],
+        )
+        (artifact,) = result["runtime_binary_artifacts"]
+        self.assertEqual(artifact["target"], "test_arg0_preflight")
+        self.assertEqual(
+            self.test_environment["CARGO_BIN_EXE_test_arg0_preflight"], artifact["path"]
+        )
 
     def test_shared_consumers_build_each_target_once_without_owner_tests(self):
         plan = self.runtime.binary_plan(
