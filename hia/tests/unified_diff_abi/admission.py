@@ -13,6 +13,18 @@ NAMED_OBJECT_SHA = "f0e851f0b7fcaead0d249183e204fd1ade33e033ef14f56d701ecc7c20ab
 SYMBOL = "codex_hia_unified_diff"
 PROFILE = "borrowed-buffers-u32-v1"
 
+# Each compiler revision is bound to its independently reproduced fixed point
+# and exact output for the unchanged source/contract. Unknown pairs fail closed.
+OBJECT_PROFILES = {
+    ("ef784f65c50bcc3c72ffffbb715caadcf0f96b44",
+     "8aeb7481ff89ac73e4ba9fa6fb276302a967895d9d9528d456c1f541382caf0a"):
+        (RAW_OBJECT_SHA, NAMED_OBJECT_SHA),
+    ("dc7c2d68440cc030426054e19665b6f20a85290a",
+     "515c38463d19e40c88f136b70386902d5dfc9b6cc7ca8ddd2f18bee7a702aa3a"):
+        ("2ce094bdce32aa5170756a7832f478151e44eea281df6edbfafa67ad921108c7",
+         "4a514f2ed068ab4a11bdb7849376607c3ce4c52fe39ec9a007f6fbcd33f357ff"),
+}
+
 
 def require(condition, message):
     if not condition:
@@ -77,7 +89,10 @@ def admit(library_path, symbol, source_path, report_path, contract_path):
     build = json.loads(report_path.read_text())
     lock_path = repo / "hia/toolchain.json"
     lock = json.loads(lock_path.read_text())
-    _, compiler_sha = compiler_identity(lock)
+    compiler_revision, compiler_sha = compiler_identity(lock)
+    profile = OBJECT_PROFILES.get((compiler_revision, compiler_sha))
+    require(profile is not None, "the compiler revision/fixed-point pair has no admitted object profile")
+    expected_raw_sha, expected_named_sha = profile
     require(build.get("schema") == "codex.hia.native-build.v1" and
             build.get("status") == "built" and
             build.get("build_mode") == "native-selfhost" and
@@ -122,8 +137,8 @@ def admit(library_path, symbol, source_path, report_path, contract_path):
                 "stale canonical " + key + " binding")
         artifacts.append(path)
     raw = directory / "unified_diff.o"
-    require(sha256(raw) == RAW_OBJECT_SHA and sha256(artifacts[2]) == NAMED_OBJECT_SHA,
-            "the compiled machine objects differ from the frozen final source")
+    require(sha256(raw) == expected_raw_sha and sha256(artifacts[2]) == expected_named_sha,
+            "the compiled machine objects differ from the exact compiler/source profile")
     require(abi["archive_member"] == "hia.o" and
             archive_member(artifacts[1]) == artifacts[2].read_bytes(),
             "the actual canonical archive does not contain its namespaced object")
