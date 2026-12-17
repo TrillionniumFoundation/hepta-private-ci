@@ -480,6 +480,17 @@ impl DurableCompactionStoreV1 {
         scope_id: &str,
         purpose_id: &str,
     ) -> Result<Option<DurableCompactionSelectionV1>, DurableCompactionError> {
+        let mut connection = self.pool.acquire().await?;
+        self.select_current_tx(&mut connection, scope_id, purpose_id)
+            .await
+    }
+
+    pub(super) async fn select_current_tx(
+        &self,
+        connection: &mut SqliteConnection,
+        scope_id: &str,
+        purpose_id: &str,
+    ) -> Result<Option<DurableCompactionSelectionV1>, DurableCompactionError> {
         validate_text_identity("scope id", scope_id)?;
         validate_text_identity("purpose id", purpose_id)?;
         let active = sqlx::query(
@@ -489,7 +500,7 @@ impl DurableCompactionStoreV1 {
         .bind(&self.owner_id)
         .bind(scope_id)
         .bind(purpose_id)
-        .fetch_optional(&self.pool)
+        .fetch_optional(&mut *connection)
         .await?;
         let Some(active) = active else {
             return Ok(None);
@@ -518,7 +529,7 @@ impl DurableCompactionStoreV1 {
         .bind(scope_id)
         .bind(purpose_id)
         .bind(active_generation)
-        .fetch_optional(&self.pool)
+        .fetch_optional(&mut *connection)
         .await?;
         let Some(row) = row else {
             return Ok(None);

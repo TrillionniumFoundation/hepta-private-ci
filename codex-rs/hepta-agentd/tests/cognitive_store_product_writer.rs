@@ -50,7 +50,13 @@ use codex_hepta_compact_engine::durable_v2::CompactionTrustRoleV1;
 use codex_hepta_compact_engine::durable_v2::CompactionTrustedPrincipalV1;
 use codex_hepta_compact_engine::durable_v2::SignedCompactionTrustManifestV1;
 use codex_hepta_compact_engine::durable_v2::TrustEnrollmentV1;
+use codex_hepta_compact_engine::operational_contract::CurrentSourceUseBindingV1;
+use codex_hepta_compact_engine::operational_contract::CurrentSourceUseErrorV1;
+use codex_hepta_compact_engine::operational_contract::CurrentSourceUseFuture;
+use codex_hepta_compact_engine::operational_contract::CurrentSourceUseValidatorV1;
 use codex_hepta_contracts::AgentId;
+use codex_hepta_contracts::AuthorityClock;
+use codex_hepta_contracts::AuthorityTrustError;
 use codex_hepta_contracts::Sha256Digest;
 use codex_hepta_fleet::AgentLifecycle;
 use codex_hepta_fleet::AgentManifest;
@@ -69,6 +75,28 @@ use tempfile::TempDir;
 
 #[path = "support/cognitive_recovery_publication.rs"]
 mod recovery_publication;
+
+// This empty-selection fixture supplies its clock explicitly. Any unexpected
+// attempt to release a recovered payload fails at the source-owner boundary.
+struct FixedCompactionRecoveryClock(u64);
+
+impl AuthorityClock for FixedCompactionRecoveryClock {
+    fn now_unix_ms(&self) -> Result<u64, AuthorityTrustError> {
+        Ok(self.0)
+    }
+}
+
+struct UnavailableCompactionSourceValidator;
+
+impl CurrentSourceUseValidatorV1 for UnavailableCompactionSourceValidator {
+    fn validate_current_use<'a>(
+        &'a self,
+        _binding: &'a CurrentSourceUseBindingV1,
+        _now_unix_seconds: u64,
+    ) -> CurrentSourceUseFuture<'a> {
+        Box::pin(async { Err(CurrentSourceUseErrorV1::Unavailable) })
+    }
+}
 
 #[tokio::test]
 #[cfg(feature = "qualification-cognitive-write")]
@@ -354,12 +382,18 @@ async fn agentd_product_host_recovers_exact_cut_with_guarded_publication()
     assert_eq!(compaction.owner_agent_id(), owner.as_str());
     assert_eq!(compaction.reconcile_startup(compaction_now).await?, 0);
     assert_eq!(compaction.metrics_snapshot().await.sample_count, 0);
+    let compaction_clock = FixedCompactionRecoveryClock(
+        compaction_now
+            .checked_mul(1_000)
+            .ok_or("test compaction timestamp exceeds the clock range")?,
+    );
     assert!(
         compaction
             .recover_current_checkpoint(
                 "scope:product-recovery",
                 "purpose:product-recovery",
-                compaction_now
+                &compaction_clock,
+                &UnavailableCompactionSourceValidator,
             )
             .await?
             .is_none()

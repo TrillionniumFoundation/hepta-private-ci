@@ -313,7 +313,9 @@ const fn agentd_error_class(error: &AgentdError) -> &'static str {
         AgentdError::Invalid(_) => "invalid",
         AgentdError::GenerationFenced(_) => "generation_fenced",
         AgentdError::CognitiveWriteRuntimeUnavailable => "runtime_unavailable",
-        AgentdError::Protocol(_) | AgentdError::Compaction(_) => "protocol",
+        AgentdError::Protocol(_)
+        | AgentdError::Compaction(_)
+        | AgentdError::CompactionSourceUse(_) => "protocol",
         AgentdError::IntuitionPolicy(_) => "intuition_policy",
         AgentdError::Overloaded { .. } => "overloaded",
         AgentdError::Fleet(_) => "fleet",
