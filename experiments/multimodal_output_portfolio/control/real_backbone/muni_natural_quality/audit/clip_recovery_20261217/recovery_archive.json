@@ -1,0 +1,262 @@
+{
+  "schema": "natural-clip-original-job-readonly-reconciliation-v2",
+  "observed_at_utc": "2026-12-17 07:10:30 UTC",
+  "host": "rog",
+  "original_job_id": "1a2764ec7c9-10ced-1af13",
+  "actions": {
+    "new_downloads": 0,
+    "new_forward_runs": 0,
+    "new_process_starts": 0,
+    "new_operation_keys": 0,
+    "original_status_reads": 1,
+    "original_output_reads": 1,
+    "mutated_original_files": false
+  },
+  "original_status": {
+    "at_unix_ms": 1797281206375,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 4,
+    "job_id": "1a2764ec7c9-10ced-1af13",
+    "launch_nonce": "e2e4c703b4b577019e847cab3c712361",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 674,
+        "stored": 674
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "original_read": {
+    "audit_recorded": true,
+    "job_id": "1a2764ec7c9-10ced-1af13",
+    "stderr": {
+      "bytes_hex": "",
+      "eof": true,
+      "next_offset": 0,
+      "offset": 0,
+      "size": 0,
+      "text": ""
+    },
+    "stdout": {
+      "bytes_hex": "7b22636f6d706c657465223a2066616c73652c202272656365697074223a207b2270617468223a20222f686f6d652f7169616e2d71692f486570746152756e74696d655461736b732f6e64752d636c6f75642d76322d32303236313231342d76312f6d756e692d6e61747572616c2d6173736574732d76312f636c69702d72616e67652d76312f636f6e74696e756174696f6e2e6a736f6e222c20226279746573223a20313335392c2022736861323536223a202231656230366463656234306331633963656530666434316537633438353235346330303535663065616236386363343564636535643939613062376461636162227d2c20226173736574223a206e756c6c2c20226572726f7273223a205b2254726163656261636b20286d6f737420726563656e742063616c6c206c617374293a5c6e202046696c65205c222f686f6d652f7169616e2d71692f486570746152756e74696d655461736b732f6e64752d636c6f75642d76322d32303236313231342d76312f6d756e692d6e61747572616c2d6173736574732d76312f736f75726365732f726573756d655f636c69702e70795c222c206c696e652033312c20696e206d61696e5c6e2020202069662073687574696c2e6469736b5f7573616765286f7574292e667265653c322a313032342a2a333a72616973652052756e74696d654572726f72285c22526571756972652032204769422066726565206469736b5c22295c6e2020202020202020202020202020202020202020202020202020202020202020202020202020202020202020205e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5c6e52756e74696d654572726f723a20526571756972652032204769422066726565206469736b5c6e225d7d0a",
+      "eof": true,
+      "next_offset": 674,
+      "offset": 0,
+      "size": 674,
+      "text": "{\"complete\": false, \"receipt\": {\"path\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-cloud-v2-20261214-v1/muni-natural-assets-v1/clip-range-v1/continuation.json\", \"bytes\": 1359, \"sha256\": \"1eb06dceb40c1c9cee0fd41e7c485254c0055f0eab68cc45dce5d99a0b7dacab\"}, \"asset\": null, \"errors\": [\"Traceback (most recent call last):\\n  File \\\"/home/qian-qi/HeptaRuntimeTasks/ndu-cloud-v2-20261214-v1/muni-natural-assets-v1/sources/resume_clip.py\\\", line 31, in main\\n    if shutil.disk_usage(out).free<2*1024**3:raise RuntimeError(\\\"Require 2 GiB free disk\\\")\\n                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nRuntimeError: Require 2 GiB free disk\\n\"]}\n"
+    }
+  },
+  "recovered_files": [
+    {
+      "eof": true,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-cloud-v2-20261214-v1/muni-natural-assets-v1/clip-range-v1/continuation.json",
+      "sha256": "1eb06dceb40c1c9cee0fd41e7c485254c0055f0eab68cc45dce5d99a0b7dacab",
+      "size": 1359,
+      "text": "{\n  \"schema\": \"natural-clip-bounded-range-continuation-v1\",\n  \"operation_id\": \"ndu-natural-clip-range-20261214-v1\",\n  \"complete\": false,\n  \"source\": {\n    \"path\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-cloud-v2-20261214-v1/muni-natural-assets-v1/sources/resume_clip.py\",\n    \"bytes\": 4917,\n    \"sha256\": \"da21eb796a289c17833822a53a915f764e389c186c0b2120bd0e05fb2977bd31\"\n  },\n  \"prefix_bytes\": 212860928,\n  \"prefix_sha256\": \"a676cf1dcae52bcdc7c3de92110b1503aac7d643ab0fbe7fa531016a23d7c4bd\",\n  \"total_expected_bytes\": 932768134,\n  \"full_expected_sha256\": \"b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836\",\n  \"previous_failure_sha256\": \"1c9d69d20b3a267e401fed80ee0565a564ee2293a942c6f58e6b06ce15d1db67\",\n  \"network_seconds_cap\": 2400,\n  \"outer_seconds_cap\": 2460,\n  \"new_download_bytes\": 0,\n  \"quality_output_observed\": false,\n  \"automatic_retries\": 0,\n  \"cloud_input_split\": false,\n  \"errors\": [\n    \"Traceback (most recent call last):\\n  File \\\"/home/qian-qi/HeptaRuntimeTasks/ndu-cloud-v2-20261214-v1/muni-natural-assets-v1/sources/resume_clip.py\\\", line 31, in main\\n    if shutil.disk_usage(out).free<2*1024**3:raise RuntimeError(\\\"Require 2 GiB free disk\\\")\\n                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nRuntimeError: Require 2 GiB free disk\\n\"\n  ],\n  \"elapsed_seconds\": 0.4583941319724545\n}\n",
+      "version": "66306:46340985:1359:1797281206316659801:1797281206316659801"
+    },
+    {
+      "eof": true,
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-cloud-v2-20261214-v1/muni-natural-assets-v1/sources/resume_clip.py",
+      "sha256": "da21eb796a289c17833822a53a915f764e389c186c0b2120bd0e05fb2977bd31",
+      "size": 4917,
+      "text": "\"\"\"One bounded normal-host range continuation after the observed terminal timeout.\"\"\"\nimport argparse,hashlib,json,os,re,shutil,signal,time,traceback,urllib.request\nfrom pathlib import Path\nfrom quality_contract import CLIP_SHA,CLIP_URL,checked,descriptor,read_json,save\nfrom acquire_assets import deadline\nPREFIX_BYTES=212860928\nPREFIX_SHA=\"a676cf1dcae52bcdc7c3de92110b1503aac7d643ab0fbe7fa531016a23d7c4bd\"\nTOTAL_BYTES=932768134\nETAG=\"0x8D9E066B4FC06FA\"\nINSPECTION_SHA=\"619bf15e9ad38071de4351a29454ee4305b40d29f37e3eab52d386f431779053\"\nFAILURE_SHA=\"1c9d69d20b3a267e401fed80ee0565a564ee2293a942c6f58e6b06ce15d1db67\"\ndef atomic_save(p,v):\n q=p.with_suffix(p.suffix+\".tmp\");save(q,v);q.replace(p)\ndef main(a):\n start=time.perf_counter();root=Path(a.assets_root);out=Path(a.output)\n inspected=read_json(checked(root/\"clip_prefix_inspection.json\",INSPECTION_SHA))\n failed=read_json(checked(root/\"clip/acquisition.json\",FAILURE_SHA))\n if failed[\"complete\"] or inspected[\"bytes\"]!=PREFIX_BYTES or inspected[\"sha256\"]!=PREFIX_SHA:\n  raise AssertionError(\"Exact terminal prefix/failure\")\n out.mkdir(parents=True,exist_ok=True)\n with (out/\"operation_claim.json\").open(\"x\") as f:\n  json.dump({\"operation_id\":a.operation_id,\"source\":descriptor(__file__),\"previous_failure_sha256\":FAILURE_SHA},f);f.write(\"\\n\")\n report=dict(schema=\"natural-clip-bounded-range-continuation-v1\",operation_id=a.operation_id,\n  complete=False,source=descriptor(__file__),prefix_bytes=PREFIX_BYTES,prefix_sha256=PREFIX_SHA,\n  total_expected_bytes=TOTAL_BYTES,full_expected_sha256=CLIP_SHA,previous_failure_sha256=FAILURE_SHA,\n  network_seconds_cap=2400,outer_seconds_cap=2460,new_download_bytes=0,\n  quality_output_observed=False,automatic_retries=0,cloud_input_split=False,errors=[])\n signal.signal(signal.SIGALRM,deadline);signal.alarm(2400)\n try:\n  original=checked(root/\"clip/ViT-L-14.pt.partial\",PREFIX_SHA,PREFIX_BYTES)\n  if shutil.disk_usage(out).free<2*1024**3:raise RuntimeError(\"Require 2 GiB free disk\")\n  partial=out/\"ViT-L-14.pt.partial\";h=hashlib.sha256();copied=0\n  with original.open(\"rb\") as old,partial.open(\"xb\") as target:\n   while block:=old.read(1048576):target.write(block);h.update(block);copied+=len(block)\n   target.flush();os.fsync(target.fileno())\n  if copied!=PREFIX_BYTES or h.hexdigest()!=PREFIX_SHA:raise AssertionError(\"Prefix copy identity\")\n  req=urllib.request.Request(CLIP_URL,headers={\"User-Agent\":\"hepta-research-pinned-assets/1.0\",\n       \"Range\":\"bytes=\"+str(PREFIX_BYTES)+\"-\",\"If-Range\":'\"'+ETAG+'\"'})\n  with urllib.request.urlopen(req,timeout=30) as response:\n   report[\"http_status\"]=response.status\n   report[\"response_headers\"]={k:response.headers.get(k) for k in (\"Content-Length\",\"Content-Range\",\"ETag\",\"Last-Modified\")}\n   if response.status!=206 or not response.geturl().startswith(\"https://\"):\n    raise AssertionError(\"Require HTTPS206; never accept second full body\")\n   parsed=re.fullmatch(r\"bytes (\\d+)-(\\d+)/(\\d+)\",response.headers.get(\"Content-Range\",\"\"))\n   if parsed is None or tuple(map(int,parsed.groups()))!=(PREFIX_BYTES,TOTAL_BYTES-1,TOTAL_BYTES):\n    raise AssertionError(\"Exact remaining Content-Range\")\n   etag=response.headers.get(\"ETag\")\n   if etag is None or etag.strip('\"')!=ETAG:raise AssertionError(\"Entity identity changed\")\n   declared=response.headers.get(\"Content-Length\")\n   if declared is not None and int(declared)!=TOTAL_BYTES-PREFIX_BYTES:raise AssertionError(\"Remaining byte length\")\n   atomic_save(out/\"continuation.partial.json\",report)\n   with partial.open(\"ab\") as target:\n    while True:\n     if time.perf_counter()-start>2400:raise TimeoutError(\"2400-second source cap\")\n     block=response.read(1048576)\n     if not block:break\n     report[\"new_download_bytes\"]+=len(block)\n     if PREFIX_BYTES+report[\"new_download_bytes\"]>TOTAL_BYTES:raise AssertionError(\"Byte cap\")\n     target.write(block);h.update(block)\n     if report[\"new_download_bytes\"]%(16*1048576)==0:\n      report[\"elapsed_seconds\"]=time.perf_counter()-start;atomic_save(out/\"continuation.partial.json\",report)\n    target.flush();os.fsync(target.fileno())\n  if PREFIX_BYTES+report[\"new_download_bytes\"]!=TOTAL_BYTES or h.hexdigest()!=CLIP_SHA:\n   raise AssertionError(\"Full official byte identity\")\n  final=out/\"ViT-L-14.pt\";partial.rename(final);report[\"asset\"]=descriptor(final);report[\"complete\"]=True\n except Exception:report[\"errors\"].append(traceback.format_exc())\n finally:\n  signal.alarm(0);report[\"elapsed_seconds\"]=time.perf_counter()-start;atomic_save(out/\"continuation.json\",report)\n print(json.dumps({\"complete\":report[\"complete\"],\"receipt\":descriptor(out/\"continuation.json\"),\n                   \"asset\":report.get(\"asset\"),\"errors\":report[\"errors\"]}),flush=True)\n return 0 if report[\"complete\"] else 4\nif __name__==\"__main__\":\n p=argparse.ArgumentParser()\n for n in (\"assets-root\",\"output\",\"operation-id\"):p.add_argument(\"--\"+n,required=True)\n raise SystemExit(main(p.parse_args()))\n",
+      "version": "66306:46340980:4917:1797281179470353347:1797281179470353347"
+    }
+  ],
+  "frozen_repo_protocol": {
+    "head": "0258ddd19087b9b55c33b6df80abd253eb3ccf2c",
+    "contract_path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_natural_quality/audit/RECOVERY_CONTRACT.md",
+    "contract_git_blob": "b013b12a61150e9181ff56e7fb4aa0eab09d0225",
+    "driver_preparation_git_blob": "eaa38277f808d617ddc38e8be766d61d39f2c24c",
+    "preparation_receipt_git_blob": "59fc51e57b5462c8fc8a9ca9f3d34f33f39516ca"
+  },
+  "followup_read_observations": {
+    "batch_contract_read": {
+      "status": "fulfilled",
+      "value": {
+        "name": "remote_contract",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "multi-file read could not complete; verify configured read roots, regular single-link files, strict UTF-8 and byte budgets"
+            }
+          ],
+          "structuredContent": {
+            "error_code": "INVALID_ARGUMENT"
+          },
+          "isError": true
+        }
+      }
+    },
+    "prefix_file_info": {
+      "status": "fulfilled",
+      "value": {
+        "name": "prefix_file_info",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "remote helper on rog-ts failed with 255\nstdout:\n\nstderr:\nConnection closed by 10.77.0.1 port 22"
+            }
+          ],
+          "structuredContent": {
+            "error_code": "INVALID_ARGUMENT"
+          },
+          "isError": true
+        }
+      }
+    },
+    "quality_contract_view": {
+      "status": "fulfilled",
+      "value": {
+        "name": "quality_contract_view",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "remote helper on rog-ts failed with 255\nstdout:\n\nstderr:\nConnection closed by 10.77.0.1 port 22"
+            }
+          ],
+          "structuredContent": {
+            "error_code": "INVALID_ARGUMENT"
+          },
+          "isError": true
+        }
+      }
+    }
+  },
+  "interpretation": {
+    "original_execution_unknown_closed": true,
+    "terminal_state": "failed",
+    "exit_code": 4,
+    "reason": "Original source reported Require 2 GiB free disk before copying the old prefix or making the range HTTP request.",
+    "new_download_bytes": 0,
+    "quality_output_observed": false,
+    "natural_quality_complete": false,
+    "clip_weights_complete": false,
+    "current_partial_integrity_verified": false,
+    "current_filesystem_capacity_verified": false,
+    "frozen_clip_url_recovered": false,
+    "original_source_imports_clip_url_from": "quality_contract.py",
+    "limitation": "Current prefix metadata and quality_contract reads failed with SSH connection closure. They do not establish file absence. The exact assets-root argv has not been independently recovered; the inspected prefix path follows the staged directory layout and remains unverified. No new key or execution was issued.",
+    "protocol_official_clip_registry_url_recovered": true,
+    "frozen_local_clip_url_value_recovered": false
+  },
+  "git_artifact_blobs": [
+    {
+      "filename": "original_process_status.json",
+      "sha": "0be8b7e8ee358aec13aa02e67b3fd55219eb804e"
+    },
+    {
+      "filename": "original_stdout.json",
+      "sha": "1db92f3a9e86e20c3b562b8572dd4662fbf743ea"
+    },
+    {
+      "filename": "continuation.json",
+      "sha": "4e3511276a59849ad30249b63b680c74cea661f3"
+    },
+    {
+      "filename": "resume_clip.py",
+      "sha": "dc92d5d9374faf3fac63ff5c96b4a4f148723a22"
+    }
+  ],
+  "reconciled_at_utc": "2026-12-17 07:11:46 UTC",
+  "original_terminal_at_utc": "2026-12-14T20:46:46.375Z",
+  "additional_protocol_evidence": {
+    "protocol_git_blob": "8285a538b289cc3635f14221ce6ebef0cd971083",
+    "protocol_id": "muni-natural-image-feature-quality-v1",
+    "original_runner_git_blob": "8e1ab9e0d5a2a62488861e075231de058c6f7af4",
+    "unapplied_candidate_v2_git_blob": "d2a7a385eaf417c589adf3a409b2e927ae3f52fa",
+    "candidate_metadata_git_blob": "340aa9d1f85f67a0b57ec017bfa1bda41e1d8da3",
+    "accessible_target_dominance_git_blob": "41c34480d93e1355dfd040416e0386f1850d9643",
+    "official_clip": {
+      "source_commit": "d05afc436d78f1c48dc0dbf8e5980a9d471f35f6",
+      "registry_source_url": "https://github.com/openai/CLIP/blob/d05afc436d78f1c48dc0dbf8e5980a9d471f35f6/clip/clip.py",
+      "model_key": "ViT-L/14",
+      "registry_model_url": "https://openaipublic.azureedge.net/clip/models/b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836/ViT-L-14.pt",
+      "sha256": "b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836",
+      "expected_size_bytes_from_original_continuation": 932768134,
+      "registry_read": true,
+      "model_url_requested": false,
+      "local_quality_contract_bytes_read": false
+    },
+    "muni": {
+      "source_commit": "581bcab7921f2046342c294dc4559c806d5e301c",
+      "checkpoint_repository": "32V/MUNI",
+      "checkpoint_revision": "052aabbb6f07673a671edae187280a4196fb5917",
+      "checkpoint_name": "muni_poe.pth",
+      "bytes": 1315848919,
+      "sha256": "067063aa20bfd2c78f00557e21458228aa7e6db5c1542661b9fd3d13912ad523"
+    },
+    "cohort": {
+      "image_names": [
+        "astronaut",
+        "camera",
+        "Chelsea cat",
+        "motion-blurred clock",
+        "coffee",
+        "grass",
+        "Hubble deep field",
+        "rocket"
+      ],
+      "flow_seeds": [
+        1011101,
+        1011102,
+        1011103
+      ],
+      "posterior_seed_offset": 10000,
+      "posterior_types": [
+        "mean",
+        "sampled"
+      ],
+      "context_types": [
+        "matched",
+        "cyclic_shift_1"
+      ],
+      "steps": [
+        1,
+        7,
+        25
+      ],
+      "complete_batch_trajectories": 36,
+      "generated_feature_rows": 288,
+      "training_steps": 0,
+      "pixel_output": false,
+      "heldout_population_claim": false,
+      "learned_ndu_control": false
+    },
+    "cpu_reference": {
+      "torch": "2.14.1+cpu",
+      "threads": 1,
+      "memory_max_bytes": 4294967296,
+      "source_science_seconds": 300,
+      "supervisor_seconds": 360
+    },
+    "source_lineage_condition": "No frozen candidate installation or scientific admission was performed. Before applying candidate v2, independently establish no original scientific run occurred, recover exact staged sources and verify all originally admitted asset bytes."
+  }
+}
