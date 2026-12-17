@@ -578,3 +578,6 @@ fn acl_repair_rejects_replaced_path_with_different_object_type() -> Result<()> {
     }
     Ok(())
 }
+
+#[path = "acl_write_access_tests.rs"]
+mod acl_write_access_tests;

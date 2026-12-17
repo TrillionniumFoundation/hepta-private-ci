@@ -117,3 +117,6 @@ fn workspace_capability_token_has_no_broad_restricting_identity() -> Result<()> 
     }
     Ok(())
 }
+
+#[path = "token_acl_repair_tests.rs"]
+mod token_acl_repair_tests;
