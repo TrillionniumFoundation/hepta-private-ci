@@ -104,7 +104,8 @@ impl Endpoint {
                                     .map_err(std::io::Error::other)?
                             }
                             2 => {
-                                let payload: NativeRetrievalObserverPayloadV2 = serde_json::from_str(json)?;
+                                let payload: NativeRetrievalObserverPayloadV2 =
+                                    serde_json::from_str(json)?;
                                 let binding = payload.binding()?;
                                 observer
                                     .attest_retrieval(

@@ -62,18 +62,27 @@ impl Observer {
             .outcome_support_digest()
             .map_err(|error| error.to_string())?;
         let now = owners::now_ms().map_err(|error| error.to_string())?;
-        signed.outcome_evidence = self.signing.sign_until(
-            LearningEvidenceRoleV1::Observer,
-            &outcome_signing_payload_v2(&signed.outcome),
-            now + 15_000,
-        ).map_err(|error| error.to_string())?;
-        signed.relation_evidence = self.signing.sign_until(
-            LearningEvidenceRoleV1::Observer,
-            &native_retrieval_terminal_outcome_relation_payload_v2(binding, &signed.outcome)
-                .map_err(|error| error.to_string())?,
-            now + 15_000,
-        ).map_err(|error| error.to_string())?;
-        *self.intent.lock().map_err(|_| "fixture signed intent lock poisoned".to_string())? =
+        signed.outcome_evidence = self
+            .signing
+            .sign_until(
+                LearningEvidenceRoleV1::Observer,
+                &outcome_signing_payload_v2(&signed.outcome),
+                now + 15_000,
+            )
+            .map_err(|error| error.to_string())?;
+        signed.relation_evidence = self
+            .signing
+            .sign_until(
+                LearningEvidenceRoleV1::Observer,
+                &native_retrieval_terminal_outcome_relation_payload_v2(binding, &signed.outcome)
+                    .map_err(|error| error.to_string())?,
+                now + 15_000,
+            )
+            .map_err(|error| error.to_string())?;
+        *self
+            .intent
+            .lock()
+            .map_err(|_| "fixture signed intent lock poisoned".to_string())? =
             Some(NativeTerminalAppendIntentV1 {
                 predecessor: expected_predecessor,
                 outcome: signed.outcome.clone(),

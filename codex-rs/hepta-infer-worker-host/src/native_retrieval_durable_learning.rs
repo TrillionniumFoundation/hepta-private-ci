@@ -17,14 +17,14 @@ use codex_hepta_infer_core::durable_control::capture::native_capture_record_dige
 use codex_hepta_infer_core::durable_control::capture::native_capture_request_v1;
 use codex_hepta_types::Digest32;
 
-use super::AppServerModelDriver;
-use super::NativeDurableTerminalLearningV1;
-use super::NativeRunOutput;
-use super::Result;
 use super::super::observer_wire::NATIVE_OBSERVER_SCHEMA_V1;
 use super::super::observer_wire::NATIVE_RETRIEVAL_OBSERVER_SCHEMA_V2;
 use super::super::observer_wire::NativeObserverPayloadV1;
 use super::super::observer_wire::NativeRetrievalObserverPayloadV2;
+use super::AppServerModelDriver;
+use super::NativeDurableTerminalLearningV1;
+use super::NativeRunOutput;
+use super::Result;
 
 #[derive(Clone, Copy)]
 pub(super) enum CaptureProfile {
@@ -53,12 +53,15 @@ impl AppServerModelDriver {
                 decision: Box::new(learning.decision.clone()),
             },
             CaptureProfile::Retrieval => {
-                let record = control.native_record(request_id).ok_or("missing native record")?;
+                let record = control
+                    .native_record(request_id)
+                    .ok_or("missing native record")?;
                 let physical = native_capture_record_digest_v1(record)?;
-                let selector_digest = control.native_retrieval_selector_binding_digest(request_id)?;
-                let relation = self.current_retrieval_relation_v1(
-                    control, request_id, physical, selector_digest,
-                ).await?;
+                let selector_digest =
+                    control.native_retrieval_selector_binding_digest(request_id)?;
+                let relation = self
+                    .current_retrieval_relation_v1(control, request_id, physical, selector_digest)
+                    .await?;
                 let native = relation.native();
                 let terminal = native.terminal();
                 let record = terminal.record();
@@ -88,12 +91,16 @@ impl AppServerModelDriver {
             }
         };
         match (profile, learning.runtime.call(request).await?) {
-            (CaptureProfile::Ordinary, Reply::NativeTerminalPrepared(prepared)) =>
-                Ok(PreparedCapture::Ordinary(prepared)),
-            (CaptureProfile::Retrieval, Reply::NativeRetrievalTerminalPrepared(prepared)) =>
-                Ok(PreparedCapture::Retrieval(prepared)),
+            (CaptureProfile::Ordinary, Reply::NativeTerminalPrepared(prepared)) => {
+                Ok(PreparedCapture::Ordinary(prepared))
+            }
+            (CaptureProfile::Retrieval, Reply::NativeRetrievalTerminalPrepared(prepared)) => {
+                Ok(PreparedCapture::Retrieval(prepared))
+            }
             (CaptureProfile::Ordinary, _) => Err("unexpected capture preparation reply".into()),
-            (CaptureProfile::Retrieval, _) => Err("unexpected retrieval capture preparation reply".into()),
+            (CaptureProfile::Retrieval, _) => {
+                Err("unexpected retrieval capture preparation reply".into())
+            }
         }
     }
 }
@@ -107,7 +114,9 @@ impl PreparedCapture {
         learning: &NativeDurableTerminalLearningV1,
     ) -> Result<NativeCaptureRequestV1> {
         self.require_current_native(control, request_id)?;
-        let native = control.native_record(request_id).ok_or("missing physical record")?;
+        let native = control
+            .native_record(request_id)
+            .ok_or("missing physical record")?;
         let endpoint = learning.observer.endpoint_digest();
         let physical = native_capture_record_digest_v1(native)?.to_string();
         let (ledger, predecessor, json) = match self {
@@ -122,12 +131,18 @@ impl PreparedCapture {
                     output: output.clone(),
                 };
                 payload.binding()?;
-                (prepared.ledger_binding_digest(), prepared.expected_predecessor(), serde_json::to_string(&payload)?)
+                (
+                    prepared.ledger_binding_digest(),
+                    prepared.expected_predecessor(),
+                    serde_json::to_string(&payload)?,
+                )
             }
             Self::Retrieval(prepared) => {
                 let payload = NativeRetrievalObserverPayloadV2 {
                     schema_version: NATIVE_RETRIEVAL_OBSERVER_SCHEMA_V2,
-                    binding_bytes: native_retrieval_terminal_capture_payload_v2(prepared.binding())?,
+                    binding_bytes: native_retrieval_terminal_capture_payload_v2(
+                        prepared.binding(),
+                    )?,
                     expected_predecessor: prepared.expected_predecessor().to_string(),
                     ledger_binding_digest: prepared.ledger_binding_digest().to_string(),
                     native_record_digest: physical,
@@ -135,10 +150,20 @@ impl PreparedCapture {
                     output: output.clone(),
                 };
                 payload.binding()?;
-                (prepared.ledger_binding_digest(), prepared.expected_predecessor(), serde_json::to_string(&payload)?)
+                (
+                    prepared.ledger_binding_digest(),
+                    prepared.expected_predecessor(),
+                    serde_json::to_string(&payload)?,
+                )
             }
         };
-        Ok(native_capture_request_v1(native, ledger, endpoint, predecessor, json)?)
+        Ok(native_capture_request_v1(
+            native,
+            ledger,
+            endpoint,
+            predecessor,
+            json,
+        )?)
     }
 
     pub(super) fn require_current_native(
@@ -160,7 +185,11 @@ impl PreparedCapture {
             expected.selector_binding_digest.parse::<Digest32>()?,
         )?;
         let terminal = native.terminal();
-        let dispatch = terminal.record().dispatch.as_ref().ok_or("missing native dispatch")?;
+        let dispatch = terminal
+            .record()
+            .dispatch
+            .as_ref()
+            .ok_or("missing native dispatch")?;
         if native.dispatch_revision() != expected.dispatch_revision
             || native.native_request_digest() != expected.native_request_digest
             || native.native_dispatch_digest() != expected.native_dispatch_digest
@@ -168,7 +197,8 @@ impl PreparedCapture {
             || terminal.record().revision != expected.terminal_revision
             || terminal.owner_context_digest().to_string() != expected.owner_context_digest
             || dispatch.context_digest != expected.additional_context_digest
-            || serde_json::to_value(native.selector())? != serde_json::to_value(&binding.retrieval.selector)?
+            || serde_json::to_value(native.selector())?
+                != serde_json::to_value(&binding.retrieval.selector)?
         {
             return Err("retrieval capture native owner view changed".into());
         }
@@ -177,8 +207,14 @@ impl PreparedCapture {
 
     pub(super) fn commit_request(self, signed: SignedNativeTerminalOutcomeV1) -> Request {
         match self {
-            Self::Ordinary(prepared) => Request::CommitNativeTerminal { prepared, signed: Box::new(signed) },
-            Self::Retrieval(prepared) => Request::CommitNativeRetrievalTerminal { prepared, signed: Box::new(signed) },
+            Self::Ordinary(prepared) => Request::CommitNativeTerminal {
+                prepared,
+                signed: Box::new(signed),
+            },
+            Self::Retrieval(prepared) => Request::CommitNativeRetrievalTerminal {
+                prepared,
+                signed: Box::new(signed),
+            },
         }
     }
 }

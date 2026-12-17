@@ -77,18 +77,32 @@ fn actual_agent_and_inference_selector_types_preserve_original_canonical_golden(
     let selector = golden_selector();
     selector.validate().expect("actual protocol selector");
     let agent = serde_json::to_vec(&selector).expect("Agent protocol bytes");
-    let native: NativeRetrievalAssignmentSelectorV1 = serde_json::from_slice(&agent).expect("actual core selector");
+    let native: NativeRetrievalAssignmentSelectorV1 =
+        serde_json::from_slice(&agent).expect("actual core selector");
     assert_eq!(serde_json::to_vec(&native).expect("core bytes"), agent);
     let bytes = original_bytes(&native, "golden-native-request", 2);
     assert_eq!(bytes, original_bytes(&selector, "golden-native-request", 2));
     let expected = Digest32::of_bytes(&bytes);
-    assert_eq!(expected.to_string(), "53ed13b18db41816db69f89c7d3868d814a160c961226cdd8bafa908e865471c");
+    assert_eq!(
+        expected.to_string(),
+        "53ed13b18db41816db69f89c7d3868d814a160c961226cdd8bafa908e865471c"
+    );
     for observed in [
         native_retrieval_selector_binding_digest_v1(
-            "golden-native-request", 2, &"1".repeat(64), &"2".repeat(64), &"3".repeat(64), &native,
+            "golden-native-request",
+            2,
+            &"1".repeat(64),
+            &"2".repeat(64),
+            &"3".repeat(64),
+            &native,
         ),
         native_retrieval_selector_binding_digest_v1(
-            "golden-native-request", 2, &"1".repeat(64), &"2".repeat(64), &"3".repeat(64), &selector,
+            "golden-native-request",
+            2,
+            &"1".repeat(64),
+            &"2".repeat(64),
+            &"3".repeat(64),
+            &selector,
         ),
     ] {
         assert_eq!(observed.expect("shared canonical digest"), expected);
@@ -102,29 +116,71 @@ fn original_native_identity_and_integer_boundaries_fit_the_shared_codec() {
     selector.original_request_id = u64::MAX;
     selector.sequence = u64::MAX;
     selector.predecessor_chain_digest = "9".repeat(64);
-    selector.episode_id = format!("retrieval-episode-v2:{}:{}", u64::MAX, selector.publication_id);
+    selector.episode_id = format!(
+        "retrieval-episode-v2:{}:{}",
+        u64::MAX,
+        selector.publication_id
+    );
     selector.validate().expect("protocol maximum integer shape");
     let request = "r".repeat(128);
     let mut native: NativeRetrievalAssignmentSelectorV1 =
-        serde_json::from_slice(&serde_json::to_vec(&selector).expect("agent bytes")).expect("core shape");
+        serde_json::from_slice(&serde_json::to_vec(&selector).expect("agent bytes"))
+            .expect("core shape");
     // Native identity validation allows 128 ASCII identifier bytes; AgentId
     // is narrower at 36 canonical UUID bytes. These are the original limits.
     native.owner_agent_id = "a".repeat(128);
     for (json, observed) in [
-        (original_bytes(&selector, &request, u64::MAX),
-         native_retrieval_selector_binding_digest_v1(&request, u64::MAX, &"1".repeat(64), &"2".repeat(64), &"3".repeat(64), &selector)),
-        (original_bytes(&native, &request, u64::MAX),
-         native_retrieval_selector_binding_digest_v1(&request, u64::MAX, &"1".repeat(64), &"2".repeat(64), &"3".repeat(64), &native)),
+        (
+            original_bytes(&selector, &request, u64::MAX),
+            native_retrieval_selector_binding_digest_v1(
+                &request,
+                u64::MAX,
+                &"1".repeat(64),
+                &"2".repeat(64),
+                &"3".repeat(64),
+                &selector,
+            ),
+        ),
+        (
+            original_bytes(&native, &request, u64::MAX),
+            native_retrieval_selector_binding_digest_v1(
+                &request,
+                u64::MAX,
+                &"1".repeat(64),
+                &"2".repeat(64),
+                &"3".repeat(64),
+                &native,
+            ),
+        ),
     ] {
         assert!(json.len() < 4096);
-        assert_eq!(observed.expect("maximum legal original shape"), Digest32::of_bytes(&json));
+        assert_eq!(
+            observed.expect("maximum legal original shape"),
+            Digest32::of_bytes(&json)
+        );
     }
-    assert!(native_retrieval_selector_binding_digest_v1(
-        &"r".repeat(257), 2, &"1".repeat(64), &"2".repeat(64), &"3".repeat(64), &selector
-    ).is_err());
-    assert!(native_retrieval_selector_binding_digest_v1(
-        "request", 2, &"1".repeat(64), &"2".repeat(64), &"3".repeat(64), &"oversized".repeat(1024)
-    ).is_err());
+    assert!(
+        native_retrieval_selector_binding_digest_v1(
+            &"r".repeat(257),
+            2,
+            &"1".repeat(64),
+            &"2".repeat(64),
+            &"3".repeat(64),
+            &selector
+        )
+        .is_err()
+    );
+    assert!(
+        native_retrieval_selector_binding_digest_v1(
+            "request",
+            2,
+            &"1".repeat(64),
+            &"2".repeat(64),
+            &"3".repeat(64),
+            &"oversized".repeat(1024)
+        )
+        .is_err()
+    );
 }
 
 #[tokio::test]
@@ -133,23 +189,44 @@ async fn prepare_v2_keeps_distinct_ledgers_contexts_and_v1_wire_without_writes()
     let task = fixture.capture.fixture.start();
     let before = fixture.bytes();
     let original = fixture.capture.prepare().await;
-    let original_bytes = native_terminal_capture_payload_v1(original.binding()).expect("ordinary v1 bytes");
+    let original_bytes =
+        native_terminal_capture_payload_v1(original.binding()).expect("ordinary v1 bytes");
     let prepared = fixture.prepare().await;
     let binding = prepared.binding();
     assert_eq!(binding.terminal, *original.binding());
-    assert_ne!(binding.learning_ledger_binding_digest.to_string(), binding.retrieval.selector.ledger_binding_digest);
-    assert_ne!(binding.terminal.observation.context_digest.to_string(), binding.native_use.owner_context_digest);
-    assert_ne!(binding.terminal.observation.context_digest.to_string(), binding.native_use.additional_context_digest);
-    assert_ne!(binding.native_use.owner_context_digest, binding.native_use.additional_context_digest);
-    assert_eq!(native_terminal_capture_payload_v1(&binding.terminal).expect("unchanged v1"), original_bytes);
+    assert_ne!(
+        binding.learning_ledger_binding_digest.to_string(),
+        binding.retrieval.selector.ledger_binding_digest
+    );
+    assert_ne!(
+        binding.terminal.observation.context_digest.to_string(),
+        binding.native_use.owner_context_digest
+    );
+    assert_ne!(
+        binding.terminal.observation.context_digest.to_string(),
+        binding.native_use.additional_context_digest
+    );
+    assert_ne!(
+        binding.native_use.owner_context_digest,
+        binding.native_use.additional_context_digest
+    );
+    assert_eq!(
+        native_terminal_capture_payload_v1(&binding.terminal).expect("unchanged v1"),
+        original_bytes
+    );
     let encoded = native_retrieval_terminal_capture_payload_v2(binding).expect("v2 payload");
-    assert_eq!(decode_native_retrieval_terminal_capture_payload_v2(&encoded).expect("v2 roundtrip"), *binding);
+    assert_eq!(
+        decode_native_retrieval_terminal_capture_payload_v2(&encoded).expect("v2 roundtrip"),
+        *binding
+    );
     assert!(decode_native_terminal_capture_payload_v1(&encoded).is_err());
     assert!(decode_native_retrieval_terminal_capture_payload_v2(&original_bytes).is_err());
     let mut trailing = encoded.clone();
     trailing.push(0);
     assert!(decode_native_retrieval_terminal_capture_payload_v2(&trailing).is_err());
-    assert!(decode_native_retrieval_terminal_capture_payload_v2(&encoded[..encoded.len() - 1]).is_err());
+    assert!(
+        decode_native_retrieval_terminal_capture_payload_v2(&encoded[..encoded.len() - 1]).is_err()
+    );
     assert_eq!(fixture.bytes(), before);
     assert_eq!(fixture.sink.append_attempt_count(), 1);
     fixture.capture.fixture.cancellation.cancel();
@@ -166,10 +243,21 @@ async fn changed_request_dispatch_or_selector_digest_is_rejected_before_owner_wr
         match index {
             0 => input.native_use.native_request_digest = digest("foreign-request").to_string(),
             1 => input.native_use.native_dispatch_digest = digest("foreign-dispatch").to_string(),
-            _ => input.native_use.selector_binding_digest = digest("foreign-selector-binding").to_string(),
+            _ => {
+                input.native_use.selector_binding_digest =
+                    digest("foreign-selector-binding").to_string()
+            }
         }
         assert!(input.validate(&fixture.capture.observation).is_err());
-        assert!(fixture.capture.fixture.handle.call(fixture.prepare_request(input)).await.is_err());
+        assert!(
+            fixture
+                .capture
+                .fixture
+                .handle
+                .call(fixture.prepare_request(input))
+                .await
+                .is_err()
+        );
         assert_eq!(fixture.bytes(), before);
     }
     fixture.capture.fixture.cancellation.cancel();
@@ -186,12 +274,24 @@ async fn owner_generation_missing_started_and_changed_published_context_refuse_p
         match index {
             0 => input.selector.owner_generation += 1,
             1 => input.native_use.started_revision = input.native_use.dispatch_revision,
-            2 => input.native_use.owner_context_digest = digest("foreign-owner-context").to_string(),
-            _ => input.selector.owner_agent_id =
-                AgentId::parse("00000000-0000-4000-8000-000000000142").expect("other owner"),
+            2 => {
+                input.native_use.owner_context_digest = digest("foreign-owner-context").to_string()
+            }
+            _ => {
+                input.selector.owner_agent_id =
+                    AgentId::parse("00000000-0000-4000-8000-000000000142").expect("other owner")
+            }
         }
         rebind(&mut input);
-        assert!(fixture.capture.fixture.handle.call(fixture.prepare_request(input)).await.is_err());
+        assert!(
+            fixture
+                .capture
+                .fixture
+                .handle
+                .call(fixture.prepare_request(input))
+                .await
+                .is_err()
+        );
         assert_eq!(fixture.bytes(), before);
     }
     fixture.capture.fixture.cancellation.cancel();
@@ -203,22 +303,46 @@ async fn real_foreign_retrieval_ledger_cannot_replace_the_configured_owner() {
     let mut fixture = RetrievalCapture::new(true).await;
     let (other_root, other) = sink_with_binding(64, digest("different-physical-retrieval-ledger"));
     let other_selector = assignment(
-        &other, &fixture.capture.fixture.identity.agent_id,
-        fixture.capture.fixture.identity.spawn_generation, 7, "first-publication", true,
+        &other,
+        &fixture.capture.fixture.identity.agent_id,
+        fixture.capture.fixture.identity.spawn_generation,
+        7,
+        "first-publication",
+        true,
     );
     assert_eq!(other_selector.record_id, fixture.input.selector.record_id);
-    assert_eq!(other_selector.event_digest, fixture.input.selector.event_digest);
-    assert_ne!(other_selector.ledger_binding_digest, fixture.input.selector.ledger_binding_digest);
-    let foreign_bytes = std::fs::read(other_root.path().join("learning.ledger")).expect("foreign ledger");
+    assert_eq!(
+        other_selector.event_digest,
+        fixture.input.selector.event_digest
+    );
+    assert_ne!(
+        other_selector.ledger_binding_digest,
+        fixture.input.selector.ledger_binding_digest
+    );
+    let foreign_bytes =
+        std::fs::read(other_root.path().join("learning.ledger")).expect("foreign ledger");
     let task = fixture.capture.fixture.start();
     let before = fixture.bytes();
     let mut input = fixture.input.clone();
     input.selector = other_selector;
     rebind(&mut input);
-    input.validate(&fixture.capture.observation).expect("well formed foreign coordinates");
-    assert!(fixture.capture.fixture.handle.call(fixture.prepare_request(input)).await.is_err());
+    input
+        .validate(&fixture.capture.observation)
+        .expect("well formed foreign coordinates");
+    assert!(
+        fixture
+            .capture
+            .fixture
+            .handle
+            .call(fixture.prepare_request(input))
+            .await
+            .is_err()
+    );
     assert_eq!(fixture.bytes(), before);
-    assert_eq!(std::fs::read(other_root.path().join("learning.ledger")).expect("foreign bytes"), foreign_bytes);
+    assert_eq!(
+        std::fs::read(other_root.path().join("learning.ledger")).expect("foreign bytes"),
+        foreign_bytes
+    );
     fixture.capture.fixture.cancellation.cancel();
     task.await.expect("join").expect("shutdown");
 }
@@ -230,13 +354,20 @@ async fn configured_retrieval_owner_is_required_without_changing_ordinary_prepar
     let task = ordinary.fixture.start();
     let before = ordinary.records();
     ordinary.prepare().await;
-    let result = ordinary.fixture.handle.call(Request::PrepareNativeRetrievalTerminal {
-        policy_id: ordinary.source.policy_id().clone(),
-        observation: Box::new(ordinary.observation.clone()),
-        decision: Box::new(ordinary.original.clone()),
-        retrieval: Box::new(retrieval.input.clone()),
-    }).await;
-    assert!(matches!(result, Err(Error::Binding("retrieval capture owner not configured"))));
+    let result = ordinary
+        .fixture
+        .handle
+        .call(Request::PrepareNativeRetrievalTerminal {
+            policy_id: ordinary.source.policy_id().clone(),
+            observation: Box::new(ordinary.observation.clone()),
+            decision: Box::new(ordinary.original.clone()),
+            retrieval: Box::new(retrieval.input.clone()),
+        })
+        .await;
+    assert!(matches!(
+        result,
+        Err(Error::Binding("retrieval capture owner not configured"))
+    ));
     assert_eq!(ordinary.records(), before);
     ordinary.fixture.cancellation.cancel();
     task.await.expect("join").expect("shutdown");
@@ -250,27 +381,52 @@ async fn unrelated_retrieval_append_advances_witness_without_replacing_the_signe
     let original = prepared.binding().clone();
     let signed = fixture.signed(&original);
     let later = assignment(
-        &fixture.sink, &fixture.capture.fixture.identity.agent_id,
-        fixture.capture.fixture.identity.spawn_generation, 8, "second-publication", true,
+        &fixture.sink,
+        &fixture.capture.fixture.identity.agent_id,
+        fixture.capture.fixture.identity.spawn_generation,
+        8,
+        "second-publication",
+        true,
     );
-    let current = fixture.sink.current_assignment_selector(
-        &fixture.capture.fixture.identity.agent_id, &fixture.input.selector,
-    ).expect("fresh original owner read");
+    let current = fixture
+        .sink
+        .current_assignment_selector(
+            &fixture.capture.fixture.identity.agent_id,
+            &fixture.input.selector,
+        )
+        .expect("fresh original owner read");
     assert_eq!(current.selector, original.retrieval.selector);
     assert!(current.witness_sequence > original.retrieval.witness_sequence);
     assert_ne!(later.record_id, original.retrieval.selector.record_id);
     let before_retrieval = fixture.bytes()[..2].to_vec();
-    let Reply::Append(receipt) = fixture.capture.fixture.handle.call(
-        Request::CommitNativeRetrievalTerminal { prepared, signed: Box::new(signed.clone()) },
-    ).await.expect("same original assignment remains current") else { panic!("append receipt"); };
+    let Reply::Append(receipt) = fixture
+        .capture
+        .fixture
+        .handle
+        .call(Request::CommitNativeRetrievalTerminal {
+            prepared,
+            signed: Box::new(signed.clone()),
+        })
+        .await
+        .expect("same original assignment remains current")
+    else {
+        panic!("append receipt");
+    };
     let records = fixture.capture.records();
     assert_eq!(records.len(), 2);
     assert_eq!(receipt.event_digest, records[1].event_digest);
-    let LedgerEvent::AuthenticatedOutcomeV2(outcome) = &records[1].event else { panic!("original Outcome variant"); };
+    let LedgerEvent::AuthenticatedOutcomeV2(outcome) = &records[1].event else {
+        panic!("original Outcome variant");
+    };
     assert_eq!(outcome, &signed.outcome);
     assert_eq!(outcome.value, None);
     assert_eq!(outcome.observed_at, None);
-    assert_eq!(outcome.support_digest, original.outcome_support_digest().expect("original signed frontier"));
+    assert_eq!(
+        outcome.support_digest,
+        original
+            .outcome_support_digest()
+            .expect("original signed frontier")
+    );
     assert_eq!(fixture.bytes()[..2].to_vec(), before_retrieval);
     assert_eq!(fixture.sink.append_attempt_count(), 2);
     fixture.capture.fixture.cancellation.cancel();
@@ -283,21 +439,41 @@ async fn empty_ack_stays_unexposed_and_a_censored_observer_never_manufactures_re
     let task = fixture.capture.fixture.start();
     let prepared = fixture.prepare().await;
     assert!(!prepared.binding().retrieval.selector.context_exposed);
-    assert_eq!(prepared.binding().retrieval.selector.published_context_digest, None);
+    assert_eq!(
+        prepared
+            .binding()
+            .retrieval
+            .selector
+            .published_context_digest,
+        None
+    );
     let signed = fixture.signed(prepared.binding());
     let original_retrieval = fixture.bytes()[..2].to_vec();
-    assert!(matches!(fixture.capture.fixture.handle.call(
-        Request::CommitNativeRetrievalTerminal { prepared, signed: Box::new(signed) },
-    ).await, Ok(Reply::Append(_))));
+    assert!(matches!(
+        fixture
+            .capture
+            .fixture
+            .handle
+            .call(Request::CommitNativeRetrievalTerminal {
+                prepared,
+                signed: Box::new(signed)
+            },)
+            .await,
+        Ok(Reply::Append(_))
+    ));
     let records = fixture.capture.records();
     assert_eq!(records.len(), 2);
-    let LedgerEvent::AuthenticatedOutcomeV2(outcome) = &records[1].event else { panic!("censored Outcome"); };
+    let LedgerEvent::AuthenticatedOutcomeV2(outcome) = &records[1].event else {
+        panic!("censored Outcome");
+    };
     assert_eq!(outcome.value, None);
     assert_eq!(outcome.observed_at, None);
     let snapshot = fixture.sink.snapshot_for_test();
     assert_eq!(snapshot.records().len(), 1);
-    assert!(matches!(&snapshot.records()[0].event, LedgerEvent::RetrievalAssignment(fact)
-        if !fact.context_exposed && fact.published_context_digest.is_none()));
+    assert!(
+        matches!(&snapshot.records()[0].event, LedgerEvent::RetrievalAssignment(fact)
+        if !fact.context_exposed && fact.published_context_digest.is_none())
+    );
     assert_eq!(fixture.bytes()[..2].to_vec(), original_retrieval);
     fixture.capture.fixture.cancellation.cancel();
     task.await.expect("join").expect("shutdown");
@@ -313,15 +489,28 @@ async fn altered_signed_learning_binding_physical_record_or_additional_context_i
         let mut changed = prepared.binding().clone();
         match field {
             0 => changed.learning_ledger_binding_digest = digest("different-learning-ledger"),
-            1 => changed.native_use.physical_record_digest = digest("different-physical-record").to_string(),
-            _ => changed.native_use.additional_context_digest = digest("different-additional-context").to_string(),
+            1 => {
+                changed.native_use.physical_record_digest =
+                    digest("different-physical-record").to_string()
+            }
+            _ => {
+                changed.native_use.additional_context_digest =
+                    digest("different-additional-context").to_string()
+            }
         }
         let signed = fixture.signed(&changed);
-        assert!(matches!(fixture.capture.fixture.handle.call(
-            Request::CommitNativeRetrievalTerminal {
-                prepared: prepared.clone(), signed: Box::new(signed),
-            },
-        ).await, Err(Error::CaptureRefused(_))));
+        assert!(matches!(
+            fixture
+                .capture
+                .fixture
+                .handle
+                .call(Request::CommitNativeRetrievalTerminal {
+                    prepared: prepared.clone(),
+                    signed: Box::new(signed),
+                },)
+                .await,
+            Err(Error::CaptureRefused(_))
+        ));
         assert_eq!(fixture.bytes(), before);
     }
     fixture.capture.fixture.cancellation.cancel();
@@ -336,12 +525,24 @@ async fn prepared_v2_cannot_cross_live_runtime_owners_even_with_equal_learning_b
     let b = second.capture.fixture.start();
     let prepared = first.prepare().await;
     let other = second.prepare().await;
-    assert_eq!(prepared.ledger_binding_digest(), other.ledger_binding_digest());
+    assert_eq!(
+        prepared.ledger_binding_digest(),
+        other.ledger_binding_digest()
+    );
     let signed = first.signed(prepared.binding());
     let before = second.bytes();
-    assert!(matches!(second.capture.fixture.handle.call(Request::CommitNativeRetrievalTerminal {
-        prepared, signed: Box::new(signed),
-    }).await, Err(Error::Binding("retrieval capture runtime owner"))));
+    assert!(matches!(
+        second
+            .capture
+            .fixture
+            .handle
+            .call(Request::CommitNativeRetrievalTerminal {
+                prepared,
+                signed: Box::new(signed),
+            })
+            .await,
+        Err(Error::Binding("retrieval capture runtime owner"))
+    ));
     assert_eq!(second.bytes(), before);
     assert_eq!(first.capture.records().len(), 1);
     first.capture.fixture.cancellation.cancel();
@@ -359,19 +560,39 @@ async fn authorized_memory_source_revision_or_revocation_after_prepare_refuses_o
         let signed = fixture.signed(prepared.binding());
         let before = fixture.bytes();
         if revoke {
-            fixture.capture.fixture.source.revoke_shared_experience(
-                &fixture.capture.access, &fixture.capture.source,
-            ).await.expect("actual Memory owner's revocation");
+            fixture
+                .capture
+                .fixture
+                .source
+                .revoke_shared_experience(&fixture.capture.access, &fixture.capture.source)
+                .await
+                .expect("actual Memory owner's revocation");
         } else {
             fixture.capture.grant.expires_at_unix_seconds += 1;
-            fixture.capture.fixture.source.grant_shared_experience(
-                &fixture.capture.access, &fixture.capture.grant,
-                fixture.capture.source.policy_revision(),
-            ).await.expect("actual Memory policy revision");
+            fixture
+                .capture
+                .fixture
+                .source
+                .grant_shared_experience(
+                    &fixture.capture.access,
+                    &fixture.capture.grant,
+                    fixture.capture.source.policy_revision(),
+                )
+                .await
+                .expect("actual Memory policy revision");
         }
-        assert!(matches!(fixture.capture.fixture.handle.call(
-            Request::CommitNativeRetrievalTerminal { prepared, signed: Box::new(signed) },
-        ).await, Err(Error::CaptureRefused(_))));
+        assert!(matches!(
+            fixture
+                .capture
+                .fixture
+                .handle
+                .call(Request::CommitNativeRetrievalTerminal {
+                    prepared,
+                    signed: Box::new(signed)
+                },)
+                .await,
+            Err(Error::CaptureRefused(_))
+        ));
         assert_eq!(fixture.bytes(), before);
         assert_eq!(fixture.capture.records().len(), 1);
         fixture.capture.fixture.cancellation.cancel();
@@ -387,11 +608,24 @@ async fn actual_retrieval_witness_append_failure_after_prepare_refuses_learning_
     let signed = fixture.signed(prepared.binding());
     fixture.fail_retrieval_witness_with_real_append();
     let after_fault = fixture.bytes();
-    assert!(matches!(fixture.capture.fixture.handle.call(
-        Request::CommitNativeRetrievalTerminal { prepared, signed: Box::new(signed) },
-    ).await, Err(Error::CaptureRefused(_))));
+    assert!(matches!(
+        fixture
+            .capture
+            .fixture
+            .handle
+            .call(Request::CommitNativeRetrievalTerminal {
+                prepared,
+                signed: Box::new(signed)
+            },)
+            .await,
+        Err(Error::CaptureRefused(_))
+    ));
     assert_eq!(fixture.capture.records().len(), 1);
-    assert_eq!(fixture.bytes(), after_fault, "read refusal does not repair the witness");
+    assert_eq!(
+        fixture.bytes(),
+        after_fault,
+        "read refusal does not repair the witness"
+    );
     fixture.capture.fixture.cancellation.cancel();
     task.await.expect("join").expect("shutdown");
 }
@@ -400,23 +634,40 @@ async fn actual_retrieval_witness_append_failure_after_prepare_refuses_learning_
 async fn post_append_cancel_source_revoke_or_witness_failure_retains_the_real_acknowledgement() {
     for fault in 0..3 {
         let mut fixture = RetrievalCapture::new(true).await;
-        let (entered, release) = fixture.capture.fixture.owner.as_ref()
-            .expect("unstarted owner").pause_next_retrieval_append_for_test();
+        let (entered, release) = fixture
+            .capture
+            .fixture
+            .owner
+            .as_ref()
+            .expect("unstarted owner")
+            .pause_next_retrieval_append_for_test();
         let task = fixture.capture.fixture.start();
         let prepared = fixture.prepare().await;
         let signed = fixture.signed(prepared.binding());
         let handle = fixture.capture.fixture.handle.clone();
         let caller = tokio::spawn(async move {
-            handle.call(Request::CommitNativeRetrievalTerminal { prepared, signed: Box::new(signed) }).await
+            handle
+                .call(Request::CommitNativeRetrievalTerminal {
+                    prepared,
+                    signed: Box::new(signed),
+                })
+                .await
         });
         tokio::time::timeout(Duration::from_secs(5), entered.notified())
-            .await.expect("the original append reached its durable pause");
+            .await
+            .expect("the original append reached its durable pause");
         assert_eq!(fixture.capture.records().len(), 2);
         match fault {
             0 => fixture.capture.fixture.cancellation.cancel(),
-            1 => { fixture.capture.fixture.source.revoke_shared_experience(
-                &fixture.capture.access, &fixture.capture.source,
-            ).await.expect("source revoked after real append"); }
+            1 => {
+                fixture
+                    .capture
+                    .fixture
+                    .source
+                    .revoke_shared_experience(&fixture.capture.access, &fixture.capture.source)
+                    .await
+                    .expect("source revoked after real append");
+            }
             _ => fixture.fail_retrieval_witness_with_real_append(),
         }
         let after_fault = fixture.bytes();
@@ -442,8 +693,13 @@ async fn post_append_cancel_source_revoke_or_witness_failure_retains_the_real_ac
 #[tokio::test]
 async fn aborting_the_caller_after_append_leaves_one_exact_queryable_historical_outcome() {
     let mut fixture = RetrievalCapture::new(true).await;
-    let (entered, release) = fixture.capture.fixture.owner.as_ref()
-        .expect("unstarted owner").pause_next_retrieval_append_for_test();
+    let (entered, release) = fixture
+        .capture
+        .fixture
+        .owner
+        .as_ref()
+        .expect("unstarted owner")
+        .pause_next_retrieval_append_for_test();
     let task = fixture.capture.fixture.start();
     let prepared = fixture.prepare().await;
     let signed = fixture.signed(prepared.binding());
@@ -451,27 +707,45 @@ async fn aborting_the_caller_after_append_leaves_one_exact_queryable_historical_
     let intent = signed.clone();
     let handle = fixture.capture.fixture.handle.clone();
     let caller = tokio::spawn(async move {
-        handle.call(Request::CommitNativeRetrievalTerminal { prepared, signed: Box::new(signed) }).await
+        handle
+            .call(Request::CommitNativeRetrievalTerminal {
+                prepared,
+                signed: Box::new(signed),
+            })
+            .await
     });
     tokio::time::timeout(Duration::from_secs(5), entered.notified())
-        .await.expect("actual append completed before cancellation");
+        .await
+        .expect("actual append completed before cancellation");
     caller.abort();
     let cancellation = match caller.await {
         Err(error) => error,
         Ok(_) => panic!("caller was not cancelled"),
     };
     assert!(cancellation.is_cancelled());
-    fixture.capture.fixture.source.revoke_shared_experience(
-        &fixture.capture.access, &fixture.capture.source,
-    ).await.expect("subsequent authorization withdrawal");
+    fixture
+        .capture
+        .fixture
+        .source
+        .revoke_shared_experience(&fixture.capture.access, &fixture.capture.source)
+        .await
+        .expect("subsequent authorization withdrawal");
     let after_append = fixture.bytes();
     release.notify_one();
-    let Reply::HistoricalAppend(Some(receipt)) = fixture.capture.fixture.handle.call(
-        Request::HistoricalOutcome {
-            predecessor, outcome: Box::new(intent.outcome),
+    let Reply::HistoricalAppend(Some(receipt)) = fixture
+        .capture
+        .fixture
+        .handle
+        .call(Request::HistoricalOutcome {
+            predecessor,
+            outcome: Box::new(intent.outcome),
             evidence: Box::new(intent.outcome_evidence),
-        },
-    ).await.expect("historical query is not another append") else { panic!("historical receipt"); };
+        })
+        .await
+        .expect("historical query is not another append")
+    else {
+        panic!("historical receipt");
+    };
     assert_eq!(receipt.state, HistoricalAppendStateV1::WitnessAcknowledged);
     let records = fixture.capture.records();
     assert_eq!(records.len(), 2);

@@ -68,11 +68,18 @@ impl NativeRetrievalTerminalUseV1 {
         selector: &CognitiveRetrievalAssignmentSelectorV1,
     ) -> Result<(), Error> {
         self.validate()?;
-        selector.validate().map_err(|_| Error::Binding("retrieval selector shape"))?;
+        selector
+            .validate()
+            .map_err(|_| Error::Binding("retrieval selector shape"))?;
         let expected = codex_hepta_cognitive_types::native_retrieval_selector_binding_digest_v1(
-            &self.native_request_id, self.dispatch_revision, &self.native_request_digest,
-            &self.native_dispatch_digest, &self.owner_context_digest, selector,
-        ).map_err(|_| Error::Binding("retrieval native canonical binding"))?;
+            &self.native_request_id,
+            self.dispatch_revision,
+            &self.native_request_digest,
+            &self.native_dispatch_digest,
+            &self.owner_context_digest,
+            selector,
+        )
+        .map_err(|_| Error::Binding("retrieval native canonical binding"))?;
         if expected.to_string() != self.selector_binding_digest {
             return Err(Error::Binding("retrieval selector binding digest differs"));
         }
@@ -95,7 +102,10 @@ pub struct NativeRetrievalTerminalInputV1 {
 }
 
 impl NativeRetrievalTerminalInputV1 {
-    pub fn validate(&self, observation: &super::super::NativeTerminalObservationV1) -> Result<(), Error> {
+    pub fn validate(
+        &self,
+        observation: &super::super::NativeTerminalObservationV1,
+    ) -> Result<(), Error> {
         self.native_use.validate_selector(&self.selector)?;
         if self.selector.owner_agent_id != observation.agent_id
             || self.selector.owner_generation != observation.spawn_generation
@@ -117,7 +127,9 @@ pub struct NativeRetrievalTerminalCaptureBindingV2 {
 
 impl NativeRetrievalTerminalCaptureBindingV2 {
     pub fn outcome_support_digest(&self) -> Result<Digest32, Error> {
-        Ok(Digest32::of_bytes(&native_retrieval_terminal_capture_payload_v2(self)?))
+        Ok(Digest32::of_bytes(
+            &native_retrieval_terminal_capture_payload_v2(self)?,
+        ))
     }
 }
 
@@ -156,15 +168,23 @@ struct CaptureWireV2 {
 pub fn native_retrieval_terminal_capture_payload_v2(
     binding: &NativeRetrievalTerminalCaptureBindingV2,
 ) -> Result<Vec<u8>, Error> {
-    binding.retrieval.validate().map_err(|_| Error::Binding("retrieval current observation"))?;
-    binding.native_use.validate_selector(&binding.retrieval.selector)?;
+    binding
+        .retrieval
+        .validate()
+        .map_err(|_| Error::Binding("retrieval current observation"))?;
+    binding
+        .native_use
+        .validate_selector(&binding.retrieval.selector)?;
     let selector = &binding.retrieval.selector;
     let observation = &binding.terminal.observation;
     if binding.learning_ledger_binding_digest.is_zero()
         || selector.owner_agent_id != observation.agent_id
         || selector.owner_generation != observation.spawn_generation
         || binding.native_use.native_request_id != observation.operation_id.as_str()
-        || matches!(observation.boundary, NativeTerminalBoundaryV1::Quarantined | NativeTerminalBoundaryV1::Indeterminate)
+        || matches!(
+            observation.boundary,
+            NativeTerminalBoundaryV1::Quarantined | NativeTerminalBoundaryV1::Indeterminate
+        )
     {
         return Err(Error::Binding("retrieval native owner/terminal"));
     }
@@ -176,7 +196,9 @@ pub fn native_retrieval_terminal_capture_payload_v2(
         learning_ledger_binding_digest: binding.learning_ledger_binding_digest.to_string(),
     };
     let mut bytes = CAPTURE_DOMAIN.to_vec();
-    bytes.extend_from_slice(&serde_json::to_vec(&wire).map_err(|_| Error::Binding("retrieval capture encode"))?);
+    bytes.extend_from_slice(
+        &serde_json::to_vec(&wire).map_err(|_| Error::Binding("retrieval capture encode"))?,
+    );
     if bytes.len() > MAX_CAPTURE_BYTES {
         return Err(Error::Binding("retrieval capture bounds"));
     }
@@ -190,8 +212,11 @@ pub fn decode_native_retrieval_terminal_capture_payload_v2(
     if bytes.len() > MAX_CAPTURE_BYTES {
         return Err(Error::Binding("retrieval capture bounds"));
     }
-    let body = bytes.strip_prefix(CAPTURE_DOMAIN).ok_or(Error::Binding("retrieval capture domain"))?;
-    let wire: CaptureWireV2 = serde_json::from_slice(body).map_err(|_| Error::Binding("retrieval capture wire"))?;
+    let body = bytes
+        .strip_prefix(CAPTURE_DOMAIN)
+        .ok_or(Error::Binding("retrieval capture domain"))?;
+    let wire: CaptureWireV2 =
+        serde_json::from_slice(body).map_err(|_| Error::Binding("retrieval capture wire"))?;
     if wire.schema_version != 2 {
         return Err(Error::Binding("retrieval capture version"));
     }
@@ -225,7 +250,9 @@ pub fn native_retrieval_terminal_outcome_relation_payload_v2(
 }
 
 fn digest(text: &str) -> Result<Digest32, Error> {
-    let value = text.parse::<Digest32>().map_err(|_| Error::Binding("retrieval capture digest"))?;
+    let value = text
+        .parse::<Digest32>()
+        .map_err(|_| Error::Binding("retrieval capture digest"))?;
     if value.is_zero() || value.to_string() != text {
         return Err(Error::Binding("retrieval capture canonical digest"));
     }

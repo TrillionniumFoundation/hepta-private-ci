@@ -239,8 +239,13 @@ impl AppServerModelDriver {
         cancellation: &CancellationToken,
     ) -> Result<NativeDurableLearningRunOutputV1> {
         self.run_with_durable_capture_profile(
-            control, request, learning, cancellation, CaptureProfile::Ordinary,
-        ).await
+            control,
+            request,
+            learning,
+            cancellation,
+            CaptureProfile::Ordinary,
+        )
+        .await
     }
 
     /// Explicit opt-in retrieval relation. A serving ACK without a separate
@@ -254,8 +259,13 @@ impl AppServerModelDriver {
         cancellation: &CancellationToken,
     ) -> Result<NativeDurableLearningRunOutputV1> {
         self.run_with_durable_capture_profile(
-            control, request, learning, cancellation, CaptureProfile::Retrieval,
-        ).await
+            control,
+            request,
+            learning,
+            cancellation,
+            CaptureProfile::Retrieval,
+        )
+        .await
     }
 
     async fn run_with_durable_capture_profile(
@@ -322,7 +332,11 @@ impl AppServerModelDriver {
             Ok(observation) => {
                 let deadline = Instant::now() + learning.timeout;
                 let call = self.prepare_durable_capture(
-                    control, &request_id, observation, learning, profile,
+                    control,
+                    &request_id,
+                    observation,
+                    learning,
+                    profile,
                 );
                 let prepared = tokio::select! {
                     biased;
@@ -451,9 +465,8 @@ fn validate_request(
     request: &NativeCaptureRequestV1,
     observer: &UnixNativeTerminalObserverV1,
 ) -> Result<()> {
-    VersionedNativeObserverPayload::decode(&request.request_json)?.validate_request(
-        request, &observer.endpoint_digest().to_string(),
-    )
+    VersionedNativeObserverPayload::decode(&request.request_json)?
+        .validate_request(request, &observer.endpoint_digest().to_string())
 }
 
 fn signed_response(

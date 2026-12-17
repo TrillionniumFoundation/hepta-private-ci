@@ -246,7 +246,9 @@ impl SharedTerminalRuntimeHandleV1 {
             }
         }
         if let SharedTerminalRuntimeRequestV1::PrepareNativeRetrievalTerminal {
-            observation, retrieval, ..
+            observation,
+            retrieval,
+            ..
         } = &request
         {
             retrieval.validate(observation)?;

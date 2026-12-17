@@ -143,7 +143,10 @@ impl SharedTerminalRuntimeOwnerV1 {
     ) -> (Arc<tokio::sync::Notify>, Arc<tokio::sync::Notify>) {
         let entered = Arc::new(tokio::sync::Notify::new());
         let release = Arc::new(tokio::sync::Notify::new());
-        let mut slot = self.retrieval_post_append_pause.lock().expect("test pause lock");
+        let mut slot = self
+            .retrieval_post_append_pause
+            .lock()
+            .expect("test pause lock");
         assert!(slot.is_none(), "one original owner pause at a time");
         *slot = Some(RetrievalPostAppendPause {
             entered: Arc::clone(&entered),
@@ -290,11 +293,18 @@ impl SharedTerminalRuntimeOwnerV1 {
                 retrieval,
             } => Reply::NativeRetrievalTerminalPrepared(Box::new(
                 self.prepare_native_retrieval_terminal(
-                    policy_id, *observation, *decision, *retrieval, state, cancellation,
-                ).await?,
+                    policy_id,
+                    *observation,
+                    *decision,
+                    *retrieval,
+                    state,
+                    cancellation,
+                )
+                .await?,
             )),
             Request::CommitNativeRetrievalTerminal { prepared, signed } => Reply::Append(Box::new(
-                self.commit_native_retrieval_terminal(*prepared, *signed, state, cancellation).await?,
+                self.commit_native_retrieval_terminal(*prepared, *signed, state, cancellation)
+                    .await?,
             )),
             Request::PrepareNativeTerminal {
                 policy_id,

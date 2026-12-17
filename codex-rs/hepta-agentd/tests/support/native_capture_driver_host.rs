@@ -272,12 +272,12 @@ impl DriverHost {
                 "actual Agentd readiness exceeded 10s: {error}; promoted={promoted}; last_health={last_health:?}; last_health_error={last_health_error:?}"
             )
         })??;
-        let (authorizer, issuer) =
-            effect::start(
-                &canonical.join("effect"),
-                agent.clone().to_string(),
-                if retrieval_enabled { 3 } else { 2 },
-            ).await?;
+        let (authorizer, issuer) = effect::start(
+            &canonical.join("effect"),
+            agent.clone().to_string(),
+            if retrieval_enabled { 3 } else { 2 },
+        )
+        .await?;
         let driver = AppServerModelDriver::new(NativeWorkerConfig {
             agentd_socket: identity.control_socket.clone(),
             agent_id: agent,

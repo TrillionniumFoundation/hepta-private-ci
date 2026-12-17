@@ -51,7 +51,8 @@ impl NativeRetrievalObserverPayloadV2 {
             native_record_digest: self.native_record_digest.clone(),
             observer_endpoint_digest: self.observer_endpoint_digest.clone(),
             output: self.output.clone(),
-        }.binding()?;
+        }
+        .binding()?;
         Ok(binding)
     }
 }
@@ -64,7 +65,10 @@ pub(in crate::native_app_server) enum VersionedNativeObserverPayload {
 impl VersionedNativeObserverPayload {
     pub(in crate::native_app_server) fn decode(json: &str) -> Result<Self> {
         let value: serde_json::Value = serde_json::from_str(json)?;
-        match value.get("schema_version").and_then(serde_json::Value::as_u64) {
+        match value
+            .get("schema_version")
+            .and_then(serde_json::Value::as_u64)
+        {
             Some(1) => Ok(Self::Native(serde_json::from_str(json)?)),
             Some(2) => Ok(Self::Retrieval(serde_json::from_str(json)?)),
             _ => Err("unsupported durable Observer payload schema".into()),
@@ -110,10 +114,12 @@ impl VersionedNativeObserverPayload {
     ) -> Result<Vec<u8>> {
         match self {
             Self::Native(payload) => Ok(native_terminal_outcome_relation_payload_v1(
-                &payload.binding()?, &signed.outcome,
+                &payload.binding()?,
+                &signed.outcome,
             )?),
             Self::Retrieval(payload) => Ok(native_retrieval_terminal_outcome_relation_payload_v2(
-                &payload.binding()?, &signed.outcome,
+                &payload.binding()?,
+                &signed.outcome,
             )?),
         }
     }

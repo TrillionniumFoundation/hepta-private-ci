@@ -98,7 +98,8 @@ pub(super) struct RetrievalCapture {
 impl RetrievalCapture {
     pub async fn new(exposed: bool) -> Self {
         let capture = Capture::new().await;
-        let (retrieval_root, sink) = sink_with_binding(64, digest("retrieval-ledger-distinct-from-learning"));
+        let (retrieval_root, sink) =
+            sink_with_binding(64, digest("retrieval-ledger-distinct-from-learning"));
         let sink = Arc::new(sink);
         let owner = &capture.fixture.identity.agent_id;
         let generation = capture.fixture.identity.spawn_generation;
@@ -119,7 +120,9 @@ impl RetrievalCapture {
             },
         };
         rebind(&mut input);
-        input.validate(&capture.observation).expect("fixture native relation");
+        input
+            .validate(&capture.observation)
+            .expect("fixture native relation");
         capture
             .fixture
             .state
@@ -158,12 +161,17 @@ impl RetrievalCapture {
         prepared
     }
 
-    pub fn signed(&self, binding: &NativeRetrievalTerminalCaptureBindingV2) -> SignedNativeTerminalOutcomeV1 {
+    pub fn signed(
+        &self,
+        binding: &NativeRetrievalTerminalCaptureBindingV2,
+    ) -> SignedNativeTerminalOutcomeV1 {
         let expires = self.capture.fixture.signing.now + 30_000;
         // The original test credentials and explicitly synthetic outcome value
         // are reused; production receives its Observer's independent signature.
         let mut signed = self.capture.signed(&binding.terminal, true, expires);
-        signed.outcome.support_digest = binding.outcome_support_digest().expect("v2 complete support");
+        signed.outcome.support_digest = binding
+            .outcome_support_digest()
+            .expect("v2 complete support");
         signed.outcome_evidence = self.capture.fixture.signing.sign_until(
             LearningEvidenceRoleV1::Observer,
             &outcome_signing_payload_v2(&signed.outcome),
@@ -195,9 +203,14 @@ impl RetrievalCapture {
             true,
         );
         assert!(self.sink.append_prepared_assignment(fact).is_err());
-        assert!(self.sink.current_assignment_selector(
-            &self.capture.fixture.identity.agent_id, &self.input.selector,
-        ).is_err());
+        assert!(
+            self.sink
+                .current_assignment_selector(
+                    &self.capture.fixture.identity.agent_id,
+                    &self.input.selector,
+                )
+                .is_err()
+        );
     }
 
     pub fn bytes(&self) -> Vec<Vec<u8>> {
