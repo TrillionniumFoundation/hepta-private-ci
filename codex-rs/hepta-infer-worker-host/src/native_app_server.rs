@@ -97,6 +97,8 @@ pub use learning::NativeTerminalObserverV1;
 #[path = "native_terminal_observer_wire.rs"]
 mod observer_wire;
 pub use observer_wire::NATIVE_OBSERVER_SCHEMA_V1;
+pub use observer_wire::NATIVE_RETRIEVAL_OBSERVER_SCHEMA_V2;
+pub use observer_wire::NativeRetrievalObserverPayloadV2;
 pub use observer_wire::NativeObserverOperationV1;
 pub use observer_wire::NativeObserverPayloadV1;
 pub use observer_wire::NativeObserverRequestV1;

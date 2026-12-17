@@ -45,6 +45,7 @@ filter = '''
     (binary_id(=codex-hepta-agentd::native_terminal_capture_driver) & test(=actual_driver_captures_censored_evidence_and_recovers_cancelled_reply)) |
     (binary_id(=codex-hepta-agentd::native_terminal_capture_durable_driver) & test(=actual_driver_journals_before_observer_and_cold_recovery_never_resubmits_or_appends)) |
     (binary_id(=codex-hepta-agentd::native_terminal_capture_durable_history) & test(=cold_history_preserves_outcome_ack_without_claiming_relation_admission)) |
+    (binary_id(=codex-hepta-agentd::native_retrieval_terminal_capture_durable) & test(=retrieval_v2_uses_real_started_owner_and_cold_query_without_replaying_v1)) |
     (binary_id(=codex-hepta-agentd::five_agent_rolling_upgrade) & test(=five_real_agentd_processes_roll_one_agent_without_stopping_peers)) |
     (binary_id(=codex-hepta-agentd::five_agent_rolling_upgrade) & test(=six_agent_fleet_lifecycle_keeps_peers_fair_and_isolated)) |
     (binary_id(=codex-hepta-agentd::supervisord_product_e2e) & test(=five_real_agents_survive_daemon_restart_and_isolate_one_agent_release_changes)) |

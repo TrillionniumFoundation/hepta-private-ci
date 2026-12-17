@@ -21,7 +21,6 @@ use super::validate_digest;
 use super::validate_identity;
 
 pub(super) const JOURNAL_PREFIX: &str = "native-retrieval-selector-v1|";
-const BINDING_DIGEST_DOMAIN: &[u8] = b"hepta.native.retrieval-selector-binding.v1\0";
 
 /// Serializable coordinates, not an authenticated fact or a public constructor
 /// for the borrowed terminal view. The Worker explicitly adapts its negotiated
@@ -159,12 +158,18 @@ impl NativeRetrievalBindingV1 {
     }
 
     fn digest(&self) -> Result<Digest32, Error> {
-        let mut bytes = BINDING_DIGEST_DOMAIN.to_vec();
-        bytes.extend_from_slice(
-            &serde_json::to_vec(self)
-                .map_err(|_| Error::CorruptJournal("retrieval selector encode"))?,
-        );
-        Ok(Digest32::of_bytes(&bytes))
+        if self.schema_version != 1 {
+            return Err(Error::CorruptJournal("retrieval selector schema"));
+        }
+        codex_hepta_cognitive_types::native_retrieval_selector_binding_digest_v1(
+            &self.request_id,
+            self.dispatch_revision,
+            &self.native_request_digest,
+            &self.native_dispatch_digest,
+            &self.owner_context_digest,
+            &self.selector,
+        )
+        .map_err(|_| Error::CorruptJournal("retrieval selector encode"))
     }
 }
 
@@ -233,6 +238,18 @@ impl<'owner> NativeRetrievalAssignmentTerminalViewV1<'owner> {
 
     pub fn binding_digest(&self) -> Digest32 {
         self.binding_digest
+    }
+
+    pub fn dispatch_revision(&self) -> u64 {
+        self.binding.dispatch_revision
+    }
+
+    pub fn native_request_digest(&self) -> &str {
+        &self.binding.native_request_digest
+    }
+
+    pub fn native_dispatch_digest(&self) -> &str {
+        &self.binding.native_dispatch_digest
     }
 }
 

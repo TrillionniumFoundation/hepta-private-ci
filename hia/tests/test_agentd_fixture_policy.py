@@ -78,14 +78,14 @@ class AgentdProfileTests(unittest.TestCase):
         selected = plan["profiles"]
         self.assertIn(list(policy.HISTORY), selected["production"]["selected_test_ids"])
         self.assertIn(list(policy.PARENT), selected["production"]["selected_test_ids"])
-        self.assertEqual([selected[p]["selected_test_count"] for p in policy.PROFILES], [6, 3, 3])
+        self.assertEqual([selected[p]["selected_test_count"] for p in policy.PROFILES], [7, 3, 3])
         for key in policy.READ_ONLY:
             self.assertIn(list(key), selected["read-only"]["selected_test_ids"])
         for key in policy.QUALIFICATION:
             self.assertIn(list(key), selected["qualification"]["selected_test_ids"])
         results = {p: self.result(row) for p, row in selected.items()}
         report = policy.admit_coverage(self.root, plan, results)
-        self.assertEqual(report["executed_test_count"], 12)
+        self.assertEqual(report["executed_test_count"], 13)
         self.assertEqual(report["excluded_test_ids"], policy.excluded_ids())
         self.assertIs(report["whole_product_qualified"], False)
         self.assertTrue(all(row["qualified"] is False for row in report["provider_obligations"]))
@@ -327,11 +327,16 @@ class AgentdProfileTests(unittest.TestCase):
                  '[features]\ndefault = ["production-cognitive-write"]\n'
                  'production-cognitive-write = []\n'
                  'qualification-cognitive-write = ["production-cognitive-write"]\nhia-native=[]\n')
-        for binary in ("optional_module_restart", "cognitive_product_e2e", "terminal_cell_owner", "cfg_empty"):
+        for binary in ("optional_module_restart", "cognitive_product_e2e", "terminal_cell_owner",
+                       "native_retrieval_terminal_capture_durable", "cfg_empty"):
             cargo += f'[[test]]\nname="{binary}"\npath="fixture/{binary}.rs"\n'
         (crate / "Cargo.toml").write_text(cargo)
         (crate / "fixture").mkdir()
         (crate / "fixture/cfg_empty.rs").write_text("// A compiled target with no cases.\n")
+        (crate / "fixture/native_retrieval_terminal_capture_durable.rs").write_text(
+            '#[test] fn ' + policy.RETRIEVAL_CAPTURE[1] +
+            '() { assert_eq!(cfg!(feature="hia-native"), '
+            'std::env::var("HIA_FIXTURE_NATIVE").unwrap()=="1"); }\n')
         (crate / "fixture/lib.rs").write_text('''
 #[cfg(test)] mod cognitive_context { mod core { mod tests {
 #[test] fn context_reads_real_owner_content_and_removes_committed_tombstones() {}
@@ -412,7 +417,7 @@ fn source_built_cli() {
                         for item in run.summary["stages"] if item["status"] == "failed"]
             self.assertEqual(run.finish(), 0, failures)
             coverage = run.summary["stages"][-1]["result"]
-            self.assertEqual(coverage["executed_test_count"], 12)
+            self.assertEqual(coverage["executed_test_count"], 13)
             self.assertEqual(coverage["excluded_test_ids"], policy.excluded_ids())
             self.assertIs(coverage["whole_product_qualified"], False)
             built = next(row for row in run.summary["stages"] if row["name"].endswith("-agentd-codex-build"))

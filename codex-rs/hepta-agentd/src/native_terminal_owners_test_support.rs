@@ -104,6 +104,15 @@ pub(crate) fn learning(
     mode: WitnessMode,
     now: u64,
 ) -> TestResult<(LedgerWriter, Signing)> {
+    learning_with_binding(path, mode, now, digest("native-ledger-binding"))
+}
+
+pub(crate) fn learning_with_binding(
+    path: &Path,
+    mode: WitnessMode,
+    now: u64,
+    binding: Digest32,
+) -> TestResult<(LedgerWriter, Signing)> {
     std::fs::create_dir(path)?;
     let keys = [
         SigningKey::from_bytes(&[11; 32]),
@@ -181,7 +190,6 @@ pub(crate) fn learning(
             .write(true)
             .open(path.join(name))
     };
-    let binding = digest("native-ledger-binding");
     let ledger = DurableLedger::create(create("ledger")?, binding, 64)?;
     let writable = LedgerWitnessStore::create(create("witness")?, binding)?;
     let witness = match mode {
