@@ -18,6 +18,11 @@ pub mod capture;
 #[path = "native_control.rs"]
 pub mod native;
 
+#[path = "native_retrieval_terminal.rs"]
+mod retrieval_terminal;
+
+pub use retrieval_terminal::NativeRetrievalTerminalViewV1;
+
 const MAX_RECORDS: usize = 16_384;
 const MAX_JOURNAL_BYTES: u64 = 64 * 1024 * 1024;
 const MAX_JOURNAL_LINE_BYTES: usize = 8 * 1024 * 1024;
