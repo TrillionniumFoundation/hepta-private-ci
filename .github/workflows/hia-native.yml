@@ -167,14 +167,41 @@ jobs:
           python3 hia/tests/test_validation_paths.py
           python3 hia/tests/test_operations_claim_transition_workspace.py
 
+      - name: Test Linux sandbox library
+        id: linux_sandbox
+        # Independent owners still run; the combined gate below requires both results.
+        continue-on-error: true
+        working-directory: source
+        env:
+          CARGO_TARGET_DIR: "${{ runner.temp }}/hia-native-default-target-${{ github.run_id }}-${{ github.run_attempt }}"
+        run: |
+          set -o pipefail
+          just test -p codex-linux-sandbox --lib --locked --profile local --ignore-default-filter --no-tests fail --retries 0 --run-ignored all 2>&1 | tee "${{ runner.temp }}/hia-native-linux-sandbox-${{ github.run_id }}-${{ github.run_attempt }}.log"
+
       - name: Build B1-B3 and validate current owners
+        id: native_owners
         env:
           HIA_SOURCE: "${{ github.workspace }}/compiler"
         run: |
           python3 source/hia/validate.py \
+            --default-target-dir "${{ runner.temp }}/hia-native-default-target-${{ github.run_id }}-${{ github.run_attempt }}" \
             --operations-original-workspace "${{ runner.temp }}/hia-native-original-operations-claim" \
             --ndu-original-workspace "${{ runner.temp }}/hia-native-original-ndu-fixed" \
             --output "${{ runner.temp }}/hia-native-${{ github.run_id }}-${{ github.run_attempt }}"
+
+      - name: Require Linux sandbox and native owner results
+        if: always()
+        env:
+          LINUX_SANDBOX_OUTCOME: "${{ steps.linux_sandbox.outcome }}"
+          NATIVE_OWNERS_OUTCOME: "${{ steps.native_owners.outcome }}"
+        run: |
+          python3 - <<'PY'
+          import json, os
+          results = {"linux_sandbox": os.environ["LINUX_SANDBOX_OUTCOME"],
+                     "native_owners": os.environ["NATIVE_OWNERS_OUTCOME"]}
+          print(json.dumps(results, sort_keys=True))
+          raise SystemExit(0 if all(value == "success" for value in results.values()) else 1)
+          PY
 
       - name: Retain compact qualification evidence
         if: always()
@@ -183,6 +210,8 @@ jobs:
           name: "hia-native-evidence-${{ github.run_id }}-${{ github.run_attempt }}"
           path: |
             ${{ runner.temp }}/hia-exec-skew-nextest-control/
+            ${{ runner.temp }}/hia-native-linux-sandbox-${{ github.run_id }}-${{ github.run_attempt }}.log
+            ${{ runner.temp }}/hia-native-default-target-${{ github.run_id }}-${{ github.run_attempt }}/nextest/local/junit.xml
             ${{ runner.temp }}/hia-native-prerequisites-${{ github.run_id }}-${{ github.run_attempt }}.json
             ${{ runner.temp }}/hia-native-${{ github.run_id }}-${{ github.run_attempt }}/summary.json
             ${{ runner.temp }}/hia-native-${{ github.run_id }}-${{ github.run_attempt }}/logs/*.stdout
@@ -202,6 +231,8 @@ jobs:
           name: "hia-native-${{ github.run_id }}-${{ github.run_attempt }}"
           path: |
             ${{ runner.temp }}/hia-exec-skew-nextest-control/
+            ${{ runner.temp }}/hia-native-linux-sandbox-${{ github.run_id }}-${{ github.run_attempt }}.log
+            ${{ runner.temp }}/hia-native-default-target-${{ github.run_id }}-${{ github.run_attempt }}/nextest/local/junit.xml
             ${{ runner.temp }}/hia-native-prerequisites-${{ github.run_id }}-${{ github.run_attempt }}.json
             ${{ runner.temp }}/hia-native-${{ github.run_id }}-${{ github.run_attempt }}/summary.json
             ${{ runner.temp }}/hia-native-${{ github.run_id }}-${{ github.run_attempt }}/logs
