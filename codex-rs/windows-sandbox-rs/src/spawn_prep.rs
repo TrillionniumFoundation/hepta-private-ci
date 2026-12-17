@@ -530,7 +530,7 @@ mod tests {
     }
 
     #[test]
-    fn legacy_spawn_refusal_keeps_environment_unchanged() -> Result<()> {
+    fn legacy_spawn_refusal_keeps_environment_unchanged() -> anyhow::Result<()> {
         let codex_home = TempDir::new()?;
         let cwd = TempDir::new()?;
         let mut env_map = HashMap::new();

@@ -69,6 +69,7 @@ class MuslZigWrapperTests(unittest.TestCase):
                             optimization,
                             "-ffunction-sections",
                             "-mcpu=generic+v8a+crypto",
+                            "-Wa,-march=armv8-a+crypto",
                             "-pthread",
                             "-o",
                             "object with spaces.o",
