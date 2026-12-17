@@ -7,10 +7,6 @@ use sqlx::Row;
 use sqlx::Sqlite;
 use sqlx::Transaction;
 
-use crate::LocalLeaseOutboxError;
-use crate::local_lease_outbox::EventRow;
-use crate::local_lease_outbox::GENESIS_EVENT_SHA256;
-use crate::local_lease_outbox::MAX_EVENT_ROWS;
 use crate::local_lease_outbox::active_lease_fences;
 use crate::local_lease_outbox::checked_event_row;
 use crate::local_lease_outbox::digest_from_row;
@@ -18,6 +14,10 @@ use crate::local_lease_outbox::event_digest;
 use crate::local_lease_outbox::parse_agent;
 use crate::local_lease_outbox::read_u64;
 use crate::local_lease_outbox::validate_text;
+use crate::local_lease_outbox::EventRow;
+use crate::local_lease_outbox::GENESIS_EVENT_SHA256;
+use crate::local_lease_outbox::MAX_EVENT_ROWS;
+use crate::LocalLeaseOutboxError;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum LocalOutcomeState {

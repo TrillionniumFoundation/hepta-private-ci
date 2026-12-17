@@ -101,14 +101,20 @@ fn compare_step(
 
 #[test]
 fn frozen_original_blocks_match_exact_source() {
-    let source = include_str!("../../../hia/tests/fixtures/memory_outcome_transition/local_lease_outbox.rs.txt");
-    let selected = include_str!("../../../hia/tests/fixtures/memory_outcome_transition/original_step.rs");
+    let source = include_str!(
+        "../../../hia/tests/fixtures/memory_outcome_transition/local_lease_outbox.rs.txt"
+    );
+    let selected =
+        include_str!("../../../hia/tests/fixtures/memory_outcome_transition/original_step.rs");
     assert_eq!(
         Sha256Digest::for_bytes(source.as_bytes()).as_str(),
         "259da5a1511f832352a911c6e89e986574b7ab9afcc0921dc257c411ea47f75e"
     );
     for (start, end) in [
-        ("pub enum LocalOutcomeState {", "\n\nimpl LocalOutcomeState {"),
+        (
+            "pub enum LocalOutcomeState {",
+            "\n\nimpl LocalOutcomeState {",
+        ),
         (
             "impl LocalOutcomeState {",
             "\n\n#[derive(Clone, Debug, Eq, PartialEq)]\npub struct QueuedReceipt",

@@ -57,8 +57,8 @@ impl EventSpec {
 }
 
 async fn open_store(temp: &TempDir) -> CognitiveStore {
-    let fleet = HeptaFleetRoot::parse(temp.path().canonicalize().expect("canonical root"))
-        .expect("fleet");
+    let fleet =
+        HeptaFleetRoot::parse(temp.path().canonicalize().expect("canonical root")).expect("fleet");
     let owner = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2cee").expect("owner");
     CognitiveStore::open(&fleet.layout().agent(&owner))
         .await
@@ -165,13 +165,24 @@ async fn real_sqlite_replay_keeps_per_event_decode_owner_and_transition_error_or
                 EventSpec::new(/*sequence*/ 1, "reconcile_committed").foreign_owner(),
                 EventSpec::new(/*sequence*/ 2, "indeterminate").bad_payload(),
             ],
-            Err("local lease/outbox journal is corrupt: occurrence event belongs to a foreign owner"),
+            Err(
+                "local lease/outbox journal is corrupt: occurrence event belongs to a foreign owner",
+            ),
             Err("local lease/outbox journal is corrupt: event journal contains a foreign owner"),
         ),
         (
             vec![EventSpec::new(/*sequence*/ 1, "reconcile_committed").bad_payload()],
             Err("local lease/outbox journal is corrupt: incremental event payload digest mismatch"),
             Err("local lease/outbox journal is corrupt: event payload digest mismatch"),
+        ),
+        (
+            vec![
+                EventSpec::new(/*sequence*/ 1, "reconcile_committed")
+                    .foreign_owner()
+                    .bad_payload(),
+            ],
+            Err("local lease/outbox journal is corrupt: incremental event payload digest mismatch"),
+            Err("local lease/outbox journal is corrupt: event journal contains a foreign owner"),
         ),
         (
             vec![
@@ -191,7 +202,9 @@ async fn real_sqlite_replay_keeps_per_event_decode_owner_and_transition_error_or
         (
             vec![EventSpec::new(/*sequence*/ 1, "admitted").other_fence()],
             Ok("Queued"),
-            Err("local lease/outbox journal is corrupt: event row references a generation/fencing token never active in the lease history"),
+            Err(
+                "local lease/outbox journal is corrupt: event row references a generation/fencing token never active in the lease history",
+            ),
         ),
         (vec![], Ok("Queued"), Ok(())),
         (
@@ -250,7 +263,10 @@ async fn real_sqlite_replay_keeps_per_event_decode_owner_and_transition_error_or
         );
         transaction.rollback().await.expect("end current read");
 
-        assert_eq!(actual_current, expected_current, "SQLite current case {index}");
+        assert_eq!(
+            actual_current, expected_current,
+            "SQLite current case {index}"
+        );
         assert_eq!(actual_verify, expected_verify, "SQLite verify case {index}");
         assert_eq!(
             actual_current.map_err(|(_, display)| display),
@@ -263,7 +279,7 @@ async fn real_sqlite_replay_keeps_per_event_decode_owner_and_transition_error_or
         assert_eq!(rows(&store, &lease).await, before);
     }
     store.pool.close().await;
-    eprintln!("MEMORY_OUTCOME_SQLITE cases=9 observations=36 readonly_rows_unchanged=true");
+    eprintln!("MEMORY_OUTCOME_SQLITE cases=10 observations=40 readonly_rows_unchanged=true");
 }
 
 fn event(key: &str, kind: &str, generation: u64, fence: &str) -> EventRow {
@@ -272,8 +288,7 @@ fn event(key: &str, kind: &str, generation: u64, fence: &str) -> EventRow {
         sequence: 1,
         event_id: "unused-id".to_string(),
         occurrence_key: key.to_string(),
-        owner_agent_id: AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2cee")
-            .expect("owner"),
+        owner_agent_id: AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2cee").expect("owner"),
         generation,
         fencing_token: fence.to_string(),
         kind: kind.to_string(),
@@ -294,25 +309,16 @@ fn unresolved_replay_keeps_fence_filter_sorted_keys_and_post_replay_exclusion() 
     ];
     for excluded in [None, Some("a"), Some("记忆"), Some("missing")] {
         let current = observed(ensure_no_unresolved_outcomes_except(
-            &events,
-            /*generation*/ 2,
-            "fence-a",
-            excluded,
+            &events, /*generation*/ 2, "fence-a", excluded,
         ));
         let frozen = observed(original::unresolved(
-            &events,
-            /*generation*/ 2,
-            "fence-a",
-            excluded,
+            &events, /*generation*/ 2, "fence-a", excluded,
         ));
         assert_eq!(current, frozen);
     }
     assert_eq!(
         ensure_no_unresolved_outcomes_except(
-            &events,
-            /*generation*/ 2,
-            "fence-a",
-            /*excluded_occurrence*/ None,
+            &events, /*generation*/ 2, "fence-a", /*excluded_occurrence*/ None,
         )
         .expect_err("unresolved ordered keys")
         .to_string(),
@@ -340,4 +346,94 @@ fn unresolved_replay_keeps_fence_filter_sorted_keys_and_post_replay_exclusion() 
         )),
     );
     assert!(actual.is_err(), "exclusion cannot skip replay admission");
+}
+
+#[cfg(feature = "hia-native")]
+#[tokio::test]
+async fn real_reopen_keeps_native_boundary_without_repairing_the_store() {
+    use crate::CognitiveStoreError;
+    use crate::LocalLeaseAcquire;
+    use crate::local_lease_outbox::outcome_native::with_rejected_native_replies;
+
+    let temp = TempDir::new().expect("reopen fixture directory");
+    let fleet =
+        HeptaFleetRoot::parse(temp.path().canonicalize().expect("canonical root")).expect("fleet");
+    let owner = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2cee").expect("owner");
+    let layout = fleet.layout().agent(&owner);
+    let store = CognitiveStore::open(&layout).await.expect("initial open");
+    let lease_id = "native-outcome-reopen";
+    let lease = match store
+        .acquire_local_lease(lease_id, /*generation*/ 1, "fence-a")
+        .await
+        .expect("real lease acquisition")
+    {
+        LocalLeaseAcquire::Acquired(lease) => lease,
+        LocalLeaseAcquire::Replay(_) => panic!("new fixture cannot replay an existing lease"),
+    };
+    lease
+        .admit("occurrence", "outcome-reopen-fixture", "{}")
+        .await
+        .expect("real atomic event and outbox admission");
+    let path = store.path().to_path_buf();
+    let before_rows = rows(&store, lease_id).await;
+    let before_anchor = store.recovery_anchor().await.expect("complete owner cut");
+    let pointer = layout.cognitive_root().join(".cognitive-active-v1");
+    assert!(
+        !pointer.exists(),
+        "fresh ordinary store has no recovery pointer"
+    );
+    drop(lease);
+    store.close().await;
+
+    // Healthy input is accepted by the actual reopen path before injection.
+    let healthy = CognitiveStore::open(&layout).await.expect("healthy reopen");
+    assert_eq!(
+        healthy.recovery_anchor().await.expect("healthy cut"),
+        before_anchor
+    );
+    healthy.close().await;
+
+    let (rejected, native_calls) =
+        with_rejected_native_replies(CognitiveStore::open(&layout)).await;
+    let error = match rejected {
+        Ok(store) => {
+            store.close().await;
+            panic!("invalid native reply must reject a real reopen");
+        }
+        Err(error) => error,
+    };
+    assert_eq!(
+        native_calls, 1,
+        "first event must invoke the linked component"
+    );
+    match error {
+        CognitiveStoreError::NativeBoundary(message) => assert_eq!(
+            message,
+            "Memory outcome native reply length, version or request binding differs",
+        ),
+        other => panic!("native failure changed classification during reopen: {other:?}"),
+    }
+    assert!(
+        !pointer.exists(),
+        "rejection cannot activate a recovery generation"
+    );
+
+    // The scoped fault is gone. All registered tables and schema, including the
+    // authoritative lease/event/outbox records, must retain their exact cut.
+    let reopened = CognitiveStore::open(&layout)
+        .await
+        .expect("reopen after rejection");
+    assert_eq!(reopened.path(), path.as_path());
+    assert_eq!(rows(&reopened, lease_id).await, before_rows);
+    assert_eq!(
+        reopened
+            .recovery_anchor()
+            .await
+            .expect("unchanged complete owner cut"),
+        before_anchor,
+    );
+    reopened.close().await;
+    eprintln!(
+        "MEMORY_OUTCOME_REOPEN native_calls=1 category=NativeBoundary full_owner_cut_unchanged=true active_pointer_absent=true"
+    );
 }

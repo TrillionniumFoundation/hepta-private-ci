@@ -40,13 +40,43 @@ pub(super) fn advance(
     occurrence_key: &str,
     kind: &str,
 ) -> Result<(), LocalLeaseOutboxError> {
-    advance_with(
-        states,
-        seen_kinds,
-        occurrence_key,
-        kind,
-        codex_utils_hia_native::memory_outcome_transition,
-    )
+    advance_with(states, seen_kinds, occurrence_key, kind, invoke_native)
+}
+
+fn invoke_native(
+    source: &[u8],
+    output: &mut [u8],
+    workspace: &mut [u8],
+) -> Result<u32, NativeAbiError> {
+    let written = codex_utils_hia_native::memory_outcome_transition(source, output, workspace)?;
+    #[cfg(test)]
+    if REJECT_NATIVE_REPLIES
+        .try_with(|calls| calls.set(calls.get() + 1))
+        .is_ok()
+    {
+        // The real linked component ran. Only this test future receives an
+        // invalid length; no environment, thread or other task is affected.
+        return Ok(0);
+    }
+    Ok(written)
+}
+
+#[cfg(test)]
+tokio::task_local! {
+    static REJECT_NATIVE_REPLIES: std::cell::Cell<usize>;
+}
+
+#[cfg(test)]
+pub(super) async fn with_rejected_native_replies<T>(
+    future: impl std::future::Future<Output = T>,
+) -> (T, usize) {
+    REJECT_NATIVE_REPLIES
+        .scope(std::cell::Cell::new(0), async {
+            let result = future.await;
+            let calls = REJECT_NATIVE_REPLIES.with(std::cell::Cell::get);
+            (result, calls)
+        })
+        .await
 }
 
 fn advance_with(

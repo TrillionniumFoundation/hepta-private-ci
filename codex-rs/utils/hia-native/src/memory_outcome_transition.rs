@@ -17,5 +17,10 @@ pub fn memory_outcome_transition(
     output: &mut [u8],
     workspace: &mut [u8],
 ) -> Result<u32, NativeAbiError> {
-    crate::borrowed::invoke(codex_hia_memory_outcome_transition, source, output, workspace)
+    crate::borrowed::invoke(
+        codex_hia_memory_outcome_transition,
+        source,
+        output,
+        workspace,
+    )
 }

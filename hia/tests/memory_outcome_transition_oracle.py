@@ -130,7 +130,7 @@ def selected_blocks(source):
     return blocks
 
 
-STEP_PRELUDE = "use std::collections::BTreeMap;\nuse std::collections::BTreeSet;\n\nuse codex_hepta_contracts::AgentId;\nuse codex_hepta_contracts::Sha256Digest;\nuse sqlx::Row;\nuse sqlx::Sqlite;\nuse sqlx::Transaction;\n\nuse crate::LocalLeaseOutboxError;\nuse crate::local_lease_outbox::EventRow;\nuse crate::local_lease_outbox::GENESIS_EVENT_SHA256;\nuse crate::local_lease_outbox::MAX_EVENT_ROWS;\nuse crate::local_lease_outbox::active_lease_fences;\nuse crate::local_lease_outbox::checked_event_row;\nuse crate::local_lease_outbox::digest_from_row;\nuse crate::local_lease_outbox::event_digest;\nuse crate::local_lease_outbox::parse_agent;\nuse crate::local_lease_outbox::read_u64;\nuse crate::local_lease_outbox::validate_text;\n\n#[derive(Clone, Copy, Debug, Eq, PartialEq)]\n"
+STEP_PRELUDE = "use std::collections::BTreeMap;\nuse std::collections::BTreeSet;\n\nuse codex_hepta_contracts::AgentId;\nuse codex_hepta_contracts::Sha256Digest;\nuse sqlx::Row;\nuse sqlx::Sqlite;\nuse sqlx::Transaction;\n\nuse crate::local_lease_outbox::active_lease_fences;\nuse crate::local_lease_outbox::checked_event_row;\nuse crate::local_lease_outbox::digest_from_row;\nuse crate::local_lease_outbox::event_digest;\nuse crate::local_lease_outbox::parse_agent;\nuse crate::local_lease_outbox::read_u64;\nuse crate::local_lease_outbox::validate_text;\nuse crate::local_lease_outbox::EventRow;\nuse crate::local_lease_outbox::GENESIS_EVENT_SHA256;\nuse crate::local_lease_outbox::MAX_EVENT_ROWS;\nuse crate::LocalLeaseOutboxError;\n\n#[derive(Clone, Copy, Debug, Eq, PartialEq)]\n"
 
 
 def generated_step(source):

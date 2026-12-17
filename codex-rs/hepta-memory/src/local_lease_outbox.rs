@@ -4255,9 +4255,10 @@ fn advance_outcome_state(
                     "occurrence {occurrence_key} contains a late or duplicate admission"
                 )));
             }
-            (Some(LocalOutcomeState::Queued | LocalOutcomeState::Indeterminate), "indeterminate") => {
-                LocalOutcomeState::Indeterminate
-            }
+            (
+                Some(LocalOutcomeState::Queued | LocalOutcomeState::Indeterminate),
+                "indeterminate",
+            ) => LocalOutcomeState::Indeterminate,
             // Higher-level qualification sagas may learn that the target-side
             // write already committed while the local occurrence is still in its
             // durable Queued state.  They record that fact as a single
@@ -5457,7 +5458,12 @@ pub(crate) async fn verify_local_lease_outbox(
             .map_err(|error| CognitiveStoreError::Corrupt(error.to_string()))?;
         let events = verify_event_chain(&mut transaction, &lease_id, owner)
             .await
-            .map_err(|error| CognitiveStoreError::Corrupt(error.to_string()))?;
+            .map_err(|error| match error {
+                LocalLeaseOutboxError::Store(CognitiveStoreError::NativeBoundary(message)) => {
+                    CognitiveStoreError::NativeBoundary(message)
+                }
+                other => CognitiveStoreError::Corrupt(other.to_string()),
+            })?;
         let outbox = verify_outbox_chain(&mut transaction, &lease_id, owner)
             .await
             .map_err(|error| CognitiveStoreError::Corrupt(error.to_string()))?;

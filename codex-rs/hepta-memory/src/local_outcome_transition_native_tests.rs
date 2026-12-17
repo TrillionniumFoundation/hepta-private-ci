@@ -55,15 +55,12 @@ fn invocation_failures_preserve_seen_insertion_without_corruption_or_fallback() 
 #[test]
 fn malformed_reply_bytes_and_lengths_cannot_change_a_state() {
     for offset in 0..OUTPUT_BYTES {
-        rejected_without_state_change(
-            /*duplicate*/ false,
-            |source, output, workspace| {
-                assert!(workspace.is_empty());
-                encoded_reply(source, output, [1, 0, 1, 0]);
-                output[offset] ^= 0x80;
-                Ok(OUTPUT_BYTES as u32)
-            },
-        );
+        rejected_without_state_change(/*duplicate*/ false, |source, output, workspace| {
+            assert!(workspace.is_empty());
+            encoded_reply(source, output, [1, 0, 1, 0]);
+            output[offset] ^= 0x80;
+            Ok(OUTPUT_BYTES as u32)
+        });
     }
     for written in [0, 1, 71, 73, u32::MAX] {
         rejected_without_state_change(/*duplicate*/ false, |source, output, _| {
@@ -96,12 +93,7 @@ fn valid_but_wrong_successors_and_corruption_codes_are_boundary_errors() {
             Ok(OUTPUT_BYTES as u32)
         });
     }
-    for reply in [
-        [1, 0, 1, 0],
-        [1, 1, 0, 2],
-        [1, 1, 0, 3],
-        [1, 1, 0, 4],
-    ] {
+    for reply in [[1, 0, 1, 0], [1, 1, 0, 2], [1, 1, 0, 3], [1, 1, 0, 4]] {
         rejected_without_state_change(/*duplicate*/ true, |source, output, _| {
             encoded_reply(source, output, reply);
             Ok(OUTPUT_BYTES as u32)
