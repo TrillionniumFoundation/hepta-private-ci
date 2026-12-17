@@ -225,11 +225,13 @@ def junit_path(metadata, profile):
     require(
         workspace == (base.HERE / "probe").resolve(strict=True)
         and "store" not in profile
-        and profile["profile"]["local"] == {"inherits": "default"}
+        and profile["profile"]["local"]
+        == {"inherits": "default", "junit": {"path": "junit.xml"}}
         and profile["profile"]["default"]["junit"] == {"path": "junit.xml"},
         "unsupported auxiliary nextest store configuration",
     )
-    # Pinned 0.9.103 uses workspace_root/store.dir/profile, not CARGO_TARGET_DIR.
+    # Pinned 0.9.103 does not inherit the default JUnit path for a custom profile.
+    # Its explicit local path uses workspace_root/store.dir/profile.
     return workspace / "target/nextest/local/junit.xml"
 
 
@@ -470,6 +472,7 @@ def main():
             (evidence / "previous-junit.xml").write_bytes(predecessor)
             receipt["previous_junit_sha256"] = base.sha(predecessor)
         start_ns = time.time_ns()
+        receipt["native_start_ns"] = start_ns
         native = base.command(
             [
                 "just",
@@ -490,7 +493,8 @@ def main():
         receipt["commands"].append(native)
         failed = native["exit_code"] != 0
         # Preserve fresh execution output before post-listing can fail.
-        if junit.is_file():
+        receipt["junit_present_after_native"] = junit.is_file()
+        if receipt["junit_present_after_native"]:
             raw_junit = junit.read_bytes()
             (evidence / "junit.xml").write_bytes(raw_junit)
             receipt["junit_mtime_ns"] = junit.stat().st_mtime_ns
@@ -508,6 +512,10 @@ def main():
         receipt["observations"] = observations
         receipt["runtime_binary"] = verify_runtime_binary(
             observations, receipt["binary_before"]
+        )
+        require(
+            receipt["junit_present_after_native"],
+            "auxiliary JUnit is missing at the pinned workspace store path",
         )
         require(
             receipt.get("junit_mtime_ns", 0) >= start_ns,

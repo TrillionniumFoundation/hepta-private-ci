@@ -2,8 +2,10 @@
 
 This diagnostic follows the four original deletion tests and the three existing
 diagnostics. It does not change their assertions, APIs, selection, timeouts or
-qualification result. `run_native.py` and its original receipt remain unchanged.
-An auxiliary success is never an original-matrix pass.
+qualification result. The original receipt remains unchanged during auxiliary
+collection. The native collector's exact configuration schema includes explicit
+JUnit output for the pinned local profile; its test commands and assertions remain
+unchanged. An auxiliary success is never an original-matrix pass.
 
 ## Question and intervention
 
@@ -70,7 +72,10 @@ UTF-16 code-unit hex, alongside nextest's run UUID. The collector requires that
 path to identify the fresh inventory's same file, with the same size and SHA256.
 The UUID must still match the fresh one-case JUnit report. JUnit is read from the
 pinned version's workspace-relative `target/nextest/local` store, independently
-of `CARGO_TARGET_DIR`; the original config and budgets are unchanged.
+of `CARGO_TARGET_DIR`. Pinned 0.9.103 does not inherit the default profile's
+JUnit path into the custom local profile, so `profile.local.junit.path` explicitly
+selects `junit.xml`. This only enables report emission; all original test budgets,
+retry settings, source/binary/UUID checks and report freshness requirements remain.
 
 The auxiliary workflow step runs after a completed original step, including its
 failure, and propagates its own failures. It does not run after cancellation or

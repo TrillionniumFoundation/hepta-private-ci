@@ -3,6 +3,7 @@
 import copy
 import os
 import tempfile
+import tomllib
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -354,7 +355,7 @@ class ReceiptTests(unittest.TestCase):
             profile = {
                 "profile": {
                     "default": {"junit": {"path": "junit.xml"}},
-                    "local": {"inherits": "default"},
+                    "local": {"inherits": "default", "junit": {"path": "junit.xml"}},
                 }
             }
             with patch.object(audit.base, "HERE", here):
@@ -367,7 +368,7 @@ class ReceiptTests(unittest.TestCase):
                     {
                         "profile": {
                             "default": profile["profile"]["default"],
-                            "local": {},
+                            "local": {"inherits": "default"},
                         }
                     },
                     {
@@ -381,6 +382,25 @@ class ReceiptTests(unittest.TestCase):
                         audit.junit_path(metadata, changed)
                 with self.assertRaises(RuntimeError):
                     audit.junit_path(dict(metadata, workspace_root=str(here)), profile)
+
+    def test_checked_in_local_profile_explicitly_enables_junit(self):
+        profile = tomllib.loads((Path(__file__).parent / "probe/nextest.toml").read_text())
+        self.assertEqual(profile["profile"]["default"]["slow-timeout"],
+                         {"period": "30s", "terminate-after": 2})
+        self.assertEqual(profile["profile"]["default"]["retries"], 0)
+        self.assertEqual(profile["profile"]["local"],
+                         {"inherits": "default", "junit": {"path": "junit.xml"}})
+        metadata = {"workspace_root": str(audit.base.HERE / "probe")}
+        self.assertEqual(audit.junit_path(metadata, profile),
+                         audit.base.HERE / "probe/target/nextest/local/junit.xml")
+        missing_local_path = copy.deepcopy(profile)
+        del missing_local_path["profile"]["local"]["junit"]
+        with self.assertRaises(RuntimeError):
+            audit.junit_path(metadata, missing_local_path)
+        wrong_local_path = copy.deepcopy(profile)
+        wrong_local_path["profile"]["local"]["junit"]["path"] = "another.xml"
+        with self.assertRaises(RuntimeError):
+            audit.junit_path(metadata, wrong_local_path)
 
 
 if __name__ == "__main__":

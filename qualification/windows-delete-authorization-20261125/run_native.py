@@ -291,7 +291,7 @@ def main():
         expected_profile = {"profile": {
             "default": {"slow-timeout": production_profile["slow-timeout"],
                         "retries": 0, "junit": production_profile["junit"]},
-            "local": {"inherits": "default"},
+            "local": {"inherits": "default", "junit": production_profile["junit"]},
         }}
         if probe_profile != expected_profile:
             raise RuntimeError("probe timeout/JUnit profile differs from repository defaults")
