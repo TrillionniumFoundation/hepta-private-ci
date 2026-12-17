@@ -1,0 +1,288 @@
+{
+  "schema": "hepta.static-terminal-skeleton-enumeration.v1",
+  "runtime": "functions V8 integer enumeration",
+  "budget": 14,
+  "reserve": 2,
+  "init": 2,
+  "horizon": 4,
+  "cost_policy": 1,
+  "cost_refine": [
+    2,
+    3,
+    3,
+    4
+  ],
+  "leaves": [
+    {
+      "path": [
+        "STOP"
+      ],
+      "reason": "stop",
+      "remaining": 9,
+      "gap_dimension": 0
+    },
+    {
+      "path": [
+        "T",
+        "STOP"
+      ],
+      "reason": "stop",
+      "remaining": 6,
+      "gap_dimension": 0
+    },
+    {
+      "path": [
+        "T",
+        "T",
+        "STOP"
+      ],
+      "reason": "stop",
+      "remaining": 3,
+      "gap_dimension": 1
+    },
+    {
+      "path": [
+        "T",
+        "T",
+        "T"
+      ],
+      "reason": "budget",
+      "remaining": 1,
+      "gap_dimension": 2
+    },
+    {
+      "path": [
+        "T",
+        "T",
+        "A"
+      ],
+      "reason": "budget",
+      "remaining": 0,
+      "gap_dimension": 1
+    },
+    {
+      "path": [
+        "T",
+        "T",
+        "I"
+      ],
+      "reason": "budget",
+      "remaining": 0,
+      "gap_dimension": 1
+    },
+    {
+      "path": [
+        "T",
+        "A",
+        "STOP"
+      ],
+      "reason": "stop",
+      "remaining": 2,
+      "gap_dimension": 0
+    },
+    {
+      "path": [
+        "T",
+        "A",
+        "T"
+      ],
+      "reason": "budget",
+      "remaining": 0,
+      "gap_dimension": 1
+    },
+    {
+      "path": [
+        "T",
+        "I",
+        "STOP"
+      ],
+      "reason": "stop",
+      "remaining": 2,
+      "gap_dimension": 0
+    },
+    {
+      "path": [
+        "T",
+        "I",
+        "T"
+      ],
+      "reason": "budget",
+      "remaining": 0,
+      "gap_dimension": 1
+    },
+    {
+      "path": [
+        "T",
+        "V"
+      ],
+      "reason": "budget",
+      "remaining": 2,
+      "gap_dimension": 0
+    },
+    {
+      "path": [
+        "A",
+        "STOP"
+      ],
+      "reason": "stop",
+      "remaining": 5,
+      "gap_dimension": 0
+    },
+    {
+      "path": [
+        "A",
+        "T",
+        "STOP"
+      ],
+      "reason": "stop",
+      "remaining": 2,
+      "gap_dimension": 0
+    },
+    {
+      "path": [
+        "A",
+        "T",
+        "T"
+      ],
+      "reason": "budget",
+      "remaining": 0,
+      "gap_dimension": 1
+    },
+    {
+      "path": [
+        "A",
+        "A"
+      ],
+      "reason": "budget",
+      "remaining": 2,
+      "gap_dimension": 1
+    },
+    {
+      "path": [
+        "A",
+        "I"
+      ],
+      "reason": "budget",
+      "remaining": 2,
+      "gap_dimension": 0
+    },
+    {
+      "path": [
+        "A",
+        "V"
+      ],
+      "reason": "budget",
+      "remaining": 1,
+      "gap_dimension": 0
+    },
+    {
+      "path": [
+        "I",
+        "STOP"
+      ],
+      "reason": "stop",
+      "remaining": 5,
+      "gap_dimension": 0
+    },
+    {
+      "path": [
+        "I",
+        "T",
+        "STOP"
+      ],
+      "reason": "stop",
+      "remaining": 2,
+      "gap_dimension": 0
+    },
+    {
+      "path": [
+        "I",
+        "T",
+        "T"
+      ],
+      "reason": "budget",
+      "remaining": 0,
+      "gap_dimension": 1
+    },
+    {
+      "path": [
+        "I",
+        "A"
+      ],
+      "reason": "budget",
+      "remaining": 2,
+      "gap_dimension": 0
+    },
+    {
+      "path": [
+        "I",
+        "I"
+      ],
+      "reason": "budget",
+      "remaining": 2,
+      "gap_dimension": 1
+    },
+    {
+      "path": [
+        "I",
+        "V"
+      ],
+      "reason": "budget",
+      "remaining": 1,
+      "gap_dimension": 0
+    },
+    {
+      "path": [
+        "V",
+        "STOP"
+      ],
+      "reason": "stop",
+      "remaining": 4,
+      "gap_dimension": 0
+    },
+    {
+      "path": [
+        "V",
+        "T"
+      ],
+      "reason": "budget",
+      "remaining": 2,
+      "gap_dimension": 0
+    },
+    {
+      "path": [
+        "V",
+        "A"
+      ],
+      "reason": "budget",
+      "remaining": 1,
+      "gap_dimension": 0
+    },
+    {
+      "path": [
+        "V",
+        "I"
+      ],
+      "reason": "budget",
+      "remaining": 1,
+      "gap_dimension": 0
+    },
+    {
+      "path": [
+        "V",
+        "V"
+      ],
+      "reason": "budget",
+      "remaining": 0,
+      "gap_dimension": 1
+    }
+  ],
+  "histogram": {
+    "0": 17,
+    "1": 10,
+    "2": 1
+  },
+  "actors_run": 0,
+  "rng_calls": 0,
+  "integrals_run": 0
+}

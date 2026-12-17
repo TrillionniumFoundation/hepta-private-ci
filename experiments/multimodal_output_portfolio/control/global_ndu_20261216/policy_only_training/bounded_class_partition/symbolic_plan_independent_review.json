@@ -1,0 +1,66 @@
+{
+  "review_kind": "independent_static_mathematical_and_source_review",
+  "reviewer": "control_theory",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "examined": [
+    {
+      "name": "bounded_policy_partition_plan.py",
+      "bytes": 8661,
+      "sha256": "dad3f7f8e47b6fc068f70cf7c557aa8bc9177f02cfe4ee4c556c7b6b5adfacc1",
+      "git_blob": "97cc35cb31aebf7f5c068f4cbd712c2a7218cd9d",
+      "scope": "entire 192-line source read; no AST/import or execution"
+    },
+    {
+      "name": "positive-bin-operator technical note (repository filename assigned by parent)",
+      "bytes": 11920,
+      "sha256": "0966561ed356a1febc18317ebb9701034a56a949b8d65a4d9ac0d008b292fffa",
+      "git_blob": "cd35b3939f1cb9c2657f3a1cec7abad8fdda667d",
+      "scope": "entire 170-line note read"
+    }
+  ],
+  "findings": [
+    {
+      "topic": "finite budget and terminal skeletons",
+      "conclusion": "Integer budget recursion charges each actual policy call before its legal action, keeps explicit STOP fees, and omits policy fees at forced termination. Same-channel revisits retain only the corresponding gap. The 28 skeleton structure and 17/10/1 continuous-coordinate classification agree with this recursion."
+    },
+    {
+      "topic": "positive count grouping and overwrite",
+      "conclusion": "K0/Kplus carry the probability of an overwritten count without an obsolete terminal quality factor. M0/Mplus_target/Mplus_wrong carry the last count's quality. The positive mask clears a channel's prior count status before setting its latest status. The 129 positive factor graphs follow from 1+4*2+16*4+7*8."
+    },
+    {
+      "topic": "closed-form Gaussian difference and bin masses",
+      "conclusion": "Completed-square identities, low/high branches split at U=b, count survival differences, and reuse of C/D offset terms are algebraically consistent with the fixed initial-gap law. All gap domains are U>0; n=0 has no additional split at b."
+    },
+    {
+      "topic": "shared one-dimensional terms and TTT",
+      "conclusion": "Six I[rho,r;G] types at G=15 or 29 preserve the original truncation. TTT is two positive transition layers followed by a marginal final-count payoff. The second overwritten count is not scored twice."
+    },
+    {
+      "topic": "common row mass linear program",
+      "conclusion": "For simultaneous probability boxes and a feasible retained-mass interval, the proposed ascending/descending value allocation solves the stated box-plus-one-mass linear program. It is an outer relaxation of the true row. Tail mass completes unweighted probabilities; weighted M quantities are not normalized as probabilities. Infeasible intervals must fail."
+    },
+    {
+      "topic": "uniform input-bin domain",
+      "conclusion": "Normal-CDF endpoints enclose the entire composite argument over an input-gap interval. Endpoint monotonicity of mu and duration does not assert monotonicity of their product. Caches must include prompt, input interval and primitive identity, not only offsets."
+    },
+    {
+      "topic": "prospective strict primitives",
+      "conclusion": "The stated integrated exponential Taylor remainder, positive normalization, Machin/sqrt/exp/log routes and nonnegative interval intersections are compatible with an outward-enclosure implementation. The note does not claim these primitives are implemented or executed."
+    },
+    {
+      "topic": "truncation and finite-logit transfer",
+      "conclusion": "The retained kernel is not renormalized. Domain-tail and finite-lambda path-ratio errors remain separate. The final strict sign tests apply only to this fixed candidate and the declared ideal model."
+    }
+  ],
+  "limitations": [
+    "No Python AST, import, symbolic plan execution, CDF evaluation, quadrature, random draw, model invocation, HIA call or scientific trial was performed for this review.",
+    "The CDF query-count table was read as a prospective planning result, not independently executed or timed.",
+    "This review does not provide a positive value-gain result, a numerical partition interval, or a guarantee for the actual floating-point sampler.",
+    "A later full-TTT bound using forced-prefix probabilities would be a separate decomposition; it cannot silently replace truncated Kplus by the full positive-count law.",
+    "The future implementation must preserve all simultaneous row bounds and include primitive arithmetic/rounding and tail errors."
+  ],
+  "static_blocking_findings": [],
+  "status": "no_remaining_static_mathematical_blocker_in_examined_candidates",
+  "execution_performed": false,
+  "numerical_gain_proven": false
+}
