@@ -105,7 +105,9 @@ impl DurableInferenceControl {
         self.check_capacity_with_headroom(
             encoded,
             self.reserved_headroom_bytes,
-            pending_response_bytes,
+            pending_response_bytes
+                .checked_add(self.features.pending_response_bytes())
+                .ok_or(Error::ArithmeticOverflow)?,
             pending_material_bytes,
             pending_neuron_bytes,
             pending_generation_bytes,
@@ -184,6 +186,45 @@ impl DurableInferenceControl {
     }
 
     fn append_with_headroom_and_families(
+        &mut self,
+        encoded: &str,
+        headroom_after: u64,
+        pending_response_bytes: u64,
+        pending_material_bytes: u64,
+        pending_neuron_bytes: u64,
+        pending_generation_bytes: u64,
+    ) -> Result<(), Error> {
+        self.append_with_combined_responses(
+            encoded,
+            headroom_after,
+            pending_response_bytes
+                .checked_add(self.features.pending_response_bytes())
+                .ok_or(Error::ArithmeticOverflow)?,
+            pending_material_bytes,
+            pending_neuron_bytes,
+            pending_generation_bytes,
+        )
+    }
+
+    pub(super) fn append_with_legacy_feature_budget(
+        &mut self,
+        encoded: &str,
+        pending_feature_bytes: u64,
+    ) -> Result<(), Error> {
+        self.append_with_combined_responses(
+            encoded,
+            self.reserved_headroom_bytes,
+            self.capture
+                .pending_response_bytes()
+                .checked_add(pending_feature_bytes)
+                .ok_or(Error::ArithmeticOverflow)?,
+            self.material.pending_completion_bytes(),
+            self.neuron.pending_completion_bytes(),
+            self.generation.reserved_bytes()?,
+        )
+    }
+
+    fn append_with_combined_responses(
         &mut self,
         encoded: &str,
         headroom_after: u64,
