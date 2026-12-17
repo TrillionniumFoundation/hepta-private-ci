@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "4c2fe474101d4756202edd6d44e24588de144654",
-    "tree": "a8ad7887e95fc6693040ece09f32e7c38c3a4320"
+    "commit": "9a874fa32de81165b6a567fba6a87a516fa02208",
+    "tree": "c3f71ca2b98ff27db6ef9e481913e76c4afaa989"
   },
   "laneId": "LANE-C-MEMORY",
   "module": "context.compiler",
@@ -109,15 +109,31 @@
       "operation": "compile_v2",
       "nativeSymbol": "compile_v2",
       "sourcePath": "codex-rs/hepta-context-compiler/src/v2.rs",
-      "state": "source_implemented_not_product_composed",
+      "state": "source_implemented_partial_hia_opt_in_not_product_composed",
       "authority": "none",
       "tests": [
-        "codex-rs/hepta-context-compiler/src/v2_tests.rs"
+        "codex-rs/hepta-context-compiler/src/v2_tests.rs",
+        "codex-rs/hepta-context-compiler/src/v2/context_selection_native_tests.rs",
+        "hia/tests/test_context_selection_abi.py",
+        "hia/tests/context_selection_original.py"
       ],
       "sourcePathExists": true,
       "designOperation": "compile_context",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [
+        {
+          "symbol": "select",
+          "path": "codex-rs/hepta-context-compiler/src/v2/context_selection_native.rs"
+        },
+        {
+          "symbol": "codex_utils_hia_native::context_selection",
+          "path": "codex-rs/utils/hia-native/src/context_selection.rs"
+        },
+        {
+          "symbol": "f0",
+          "path": "hia/context_selection.hepta"
+        }
+      ]
     },
     {
       "operation": "record_serialization",
@@ -224,12 +240,20 @@
   ],
   "sourceObjects": [
     {
+      "path": "codex-rs/Cargo.lock",
+      "object": "52e0e33cf085db8a99105ca76a1d32c9b0ce8c20"
+    },
+    {
+      "path": "codex-rs/Cargo.toml",
+      "object": "596fef86a32d78399764e9b621ec1a86c96383c2"
+    },
+    {
       "path": "codex-rs/hepta-agentd/src/intelligence_product.rs",
       "object": "1781996175ec7f16f44b9f58ac3e2c2bd41358af"
     },
     {
       "path": "codex-rs/hepta-context-compiler",
-      "object": "e214f4be6e1268dcc22a4b6532a7595b4d4e05c8"
+      "object": "0eeeca87265286f4bb8bac8291ca0f1e9cfee3a0"
     },
     {
       "path": "codex-rs/hepta-context-compiler/src/candidate_bound.rs",
@@ -257,11 +281,19 @@
     },
     {
       "path": "codex-rs/hepta-context-compiler/src/v2.rs",
-      "object": "e47d9c98df94b05ca1fd179a019cc420774ac961"
+      "object": "f2a42a2838570b83bbba704fdb60a25b9defb696"
+    },
+    {
+      "path": "codex-rs/hepta-context-compiler/src/v2/context_selection_native.rs",
+      "object": "fb5fd764c8cc6dac50e06dcdc7eb2bccf998f402"
+    },
+    {
+      "path": "codex-rs/hepta-context-compiler/src/v2/context_selection_native_tests.rs",
+      "object": "9c758f9278e8ce52fbe2b2118e6d6e9942f31b97"
     },
     {
       "path": "codex-rs/hepta-context-compiler/src/v2_tests.rs",
-      "object": "d8f7712f641ec944545be5f4061d28173288a8c0"
+      "object": "629649f727c57d56a18d25392ceb3d38c94b915d"
     },
     {
       "path": "codex-rs/hepta-context-compiler/src/wire.rs",
@@ -269,11 +301,51 @@
     },
     {
       "path": "codex-rs/hepta-context-compiler/src/wire_tests.rs",
-      "object": "cface04709c5dee4f6cba410e137d4df3c1c46d6"
+      "object": "40de98a705a96ba2fb81ee5993e0d1f1b7928d0e"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/Cargo.toml",
+      "object": "1e26a7761a7235ee5bd95fe89efb2c63587c135d"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/build.rs",
+      "object": "248502dfc2869f71181a16ec374b5719d33fe66a"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/context_selection.rs",
+      "object": "aace4ba46dc25b9c87c0ef9668e6e8425835a6c1"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/lib.rs",
+      "object": "a8e6d6728f61134e08cbdca6e4c82eab6fb52c3e"
     },
     {
       "path": "docs/modules/context.compiler/TECHNICAL.md",
       "object": "bba347eebcdf9a9e93afaf5ae26798dee368bd0e"
+    },
+    {
+      "path": "hia/context_selection.hepta",
+      "object": "411b3d0a99b4533449b533dd6c59d291d7525e3f"
+    },
+    {
+      "path": "hia/joint_module_roles.json",
+      "object": "2f7b1f3ae717d1e742df75a5c7bf8482773b86c1"
+    },
+    {
+      "path": "hia/tests/context_selection_original.py",
+      "object": "4aaf33801ba21eb7fbdb2c6e0d94522cd09e4896"
+    },
+    {
+      "path": "hia/tests/fixtures/context_selection",
+      "object": "f81273ebae21c5882f7962d5b559641f27057f4a"
+    },
+    {
+      "path": "hia/tests/test_context_selection_abi.py",
+      "object": "1e1081b3202571f2d077476dcb1bb4fd8212ad31"
+    },
+    {
+      "path": "hia/toolchain.json",
+      "object": "de224b81f313c75750fa49ba7db1aa23a3942e18"
     }
   ]
 }
