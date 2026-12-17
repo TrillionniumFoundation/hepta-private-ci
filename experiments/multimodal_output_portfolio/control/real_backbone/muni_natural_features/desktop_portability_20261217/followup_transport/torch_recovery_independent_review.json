@@ -1,0 +1,60 @@
+{
+  "schema": "muni-desktop-wheel-recovery-independent-static-review-v1",
+  "status": "no_static_transport_or_record_boundary_blocker",
+  "reviewer": "repo_audit",
+  "bindings": {
+    "source": {
+      "git_blob": "d2d584bbc08b422a1a8cb294b003e64017c70734",
+      "bytes": 13948,
+      "sha256": "9812a505abb4352b8e43677b866f54b8e93bf03b0dcefaec4ffbc38286843018"
+    },
+    "protocol": {
+      "git_blob": "96b4f820c9630ec784f3762d966a63aa47942550",
+      "bytes": 4222,
+      "sha256": "94e8e3496deda84d4a40f8bebdd285106661c4678f23e69d2b1dea91ab34cee6"
+    },
+    "runtime": {
+      "git_blob": "67b78e9bdd7324b669fcddb787302b5ef1af2e93",
+      "sha256": "b8584781a91e088e9f882a6a57f2368afb590d3dfcae205d79699b8fcd80bc5c"
+    }
+  },
+  "read_scope": "Full261-line recovery source and full protocol; referenced common runtime was fully reviewed earlier with its final delta.",
+  "original_execution_scope": {
+    "original_plan_blob": "b43d9bd8025ad0aade2945ec7ceee7948d4cdf9f",
+    "original_runtime_blob": "5425a96daf1d83f4def0b57ba0f9e67cef726b2c",
+    "original_job": "1a28643a517-774e-35d2",
+    "status": "Root reports authoritative terminal failure; this source review does not reclassify it as unexecuted or apply later67b fixes retroactively.",
+    "required_failure_bytes": 3479,
+    "required_failure_sha256": "3079f23761b67bae0fc37cd74d19b62b6a8cab824686e93c3133135a1b6299b8",
+    "raw_failure_and_file_info_independently_read_by_this_reviewer": false
+  },
+  "checks": [
+    "The final official Torch URL and SHA256 exactly match the actually read original289f1d16 CPU lock line. No replacement wheel/version is proposed.",
+    "The observed67880960-byte original prefix is opened for reading only and copied into a new create-only directory/file. Its prefix SHA must match before any Range request. Original failed receipt must match exact bytes/SHA and report all old command groups absent.",
+    "Every request starts at the actually retained byte count. Only unencoded206 with exact Content-Range start/end, stable total<=256MiB and matching Content-Length when present is accepted. HTTP200 has no restart fallback.",
+    "A short read/write does not advance past confirmed written bytes. Transient continuation resumes from that confirmed offset, under132 logical attempts/3resumptions and at most5redirects per attempt. IncompleteRead bytes not written are fetched again from the confirmed offset.",
+    "Requests use a fresh public urllib opener without proxies, auth handlers or cookies; redirects are bounded HTTPS without userinfo and carry no credentials. Final pinned full SHA is mandatory regardless of ETag availability.",
+    "Final promotion is create-only within the new recovery directory. After full streamed SHA matches, both saved full wheel and original prefix are independently rehashed; original signature and failed receipt are rechecked. Only then is bounded real wheel METADATA read and Name/Version checked.",
+    "Failure retains the new partial and distinguishes confirmed streamed hash from an independent file rehash. Late receipt/stdout publication forces complete=false and nonzero exit; pre-final stdout identity may become historical after failure rewrite.",
+    "1core/nice15/cgroup<=512MiB must be observed. No AS or FSIZE is raised. Whole1800s success deadline includes prefix copy, transfer, full verification, METADATA and receipt/stdout; outer1830s must be established by root. A blocked socket may require the outer bound and may leave no receipt.",
+    "No pip/venv/package import/scientific model/forward is invoked. Preparation and data recovery do not extend the original120/300/360 scientific limits or alter the36 plans."
+  ],
+  "limitations": [
+    "Static source/protocol review only; no H/file access/network/download or execution by reviewer.",
+    "The original prefix and raw failed receipt observations are root-owned inputs; this helper checks their declared immutable identities before use.",
+    "Assumes ordinary stable task-owned paths and no hostile concurrent path substitution; not an adversarial filesystem race proof.",
+    "File-space availability is an observation, not a quota reservation. Full recovery is not predicted from the time budget."
+  ],
+  "execution": {
+    "python_ast": false,
+    "python_import": false,
+    "H": false,
+    "network": false,
+    "download": false,
+    "pip": false,
+    "venv": false,
+    "model": false,
+    "science": false,
+    "ref_update": false
+  }
+}
