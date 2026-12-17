@@ -430,6 +430,8 @@ fn set_owner_only_directory(path: &Path) -> Result<(), Error> {
         use std::os::unix::fs::PermissionsExt;
         fs::set_permissions(path, fs::Permissions::from_mode(0o700))?;
     }
+    #[cfg(not(unix))]
+    let _ = path;
     Ok(())
 }
 
@@ -438,5 +440,7 @@ fn sync_directory(path: &Path) -> Result<(), Error> {
     {
         File::open(path)?.sync_all()?;
     }
+    #[cfg(not(unix))]
+    let _ = path;
     Ok(())
 }

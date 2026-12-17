@@ -36,6 +36,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 -m venv /tmp/hepta-ndu-tree-venv
+          /tmp/hepta-ndu-tree-venv/bin/pip install numpy==1.26.4
           /tmp/hepta-ndu-tree-venv/bin/pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
           mkdir -p /tmp/hepta-ndu-tree-artifacts
           /tmp/hepta-ndu-tree-venv/bin/pip freeze > /tmp/hepta-ndu-tree-artifacts/requirements-observed.txt
