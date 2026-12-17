@@ -23,34 +23,23 @@ use crate::learned::validate_tabular_artifact;
 pub fn fit_tabular_operator_strict_v2(
     plan: TabularOperatorPlanV1,
 ) -> Result<TabularOperatorArtifactV1, StrictLearnedOperatorError> {
-    reject_duplicate_evidence(&plan)?;
-    Ok(fit_tabular_operator(plan)?)
+    fit_tabular_operator(plan).map_err(strict_fit_error)
 }
 
 pub fn fit_tabular_operator_strict_controlled_v3(
     plan: TabularOperatorPlanV1,
     control: &WorkControlV1,
 ) -> Result<TabularOperatorArtifactV1, StrictLearnedOperatorError> {
-    reject_duplicate_evidence(&plan)?;
-    Ok(fit_tabular_operator_controlled_v3(plan, control)?)
+    fit_tabular_operator_controlled_v3(plan, control).map_err(strict_fit_error)
 }
 
-fn reject_duplicate_evidence(
-    plan: &TabularOperatorPlanV1,
-) -> Result<(), StrictLearnedOperatorError> {
-    let mut evidence = plan
-        .samples
-        .iter()
-        .map(|sample| sample.evidence_digest)
-        .collect::<Vec<_>>();
-    evidence.sort_unstable();
-    if evidence
-        .windows(2)
-        .any(|adjacent| adjacent[0] == adjacent[1])
-    {
-        return Err(StrictLearnedOperatorError::DuplicateEvidence);
+// The bounded fitter already checks evidence uniqueness. Preserve the strict
+// error without allocating or sorting an unbounded duplicate prepass.
+fn strict_fit_error(error: LearnedOperatorError) -> StrictLearnedOperatorError {
+    match error {
+        LearnedOperatorError::DuplicateEvidence => StrictLearnedOperatorError::DuplicateEvidence,
+        other => StrictLearnedOperatorError::Learned(other),
     }
-    Ok(())
 }
 
 pub fn predict_tabular_operator_indexed_v2(
