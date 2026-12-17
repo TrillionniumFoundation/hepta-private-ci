@@ -1,8 +1,8 @@
 # 递归 NDU、多输出生成与实际执行：当前状态
 
-## 2026-12-17 01:28 纽约：本轮实际进展
+## 2026-12-17 01:43 纽约：本轮实际进展
 
-当前时间对应 2026-12-17 06:28 UTC。本节更新 2026-12-16 夜间至本次观测的实际工作；后面的旧记录保留原始日期和实验口径。没有用等待、长时间挂计算或定时任务代替主动研究，也未宣称已完成 20 小时或关闭全部研究缺口。
+当前时间对应 2026-12-17 06:43 UTC。本节更新 2026-12-16 夜间至本次观测的实际工作；后面的旧记录保留原始日期和实验口径。没有用等待、长时间挂计算或定时任务代替主动研究，也未宣称已完成 20 小时或关闭全部研究缺口。
 
 ### 结论与审计基线
 
@@ -30,6 +30,7 @@ encoder 将多模态输入转为受控生成过程的初值，再用递归 NDU �
 | Fisher 到神经梯度矩条件 | [新接合推导](global_ndu_20261216/controlled_ce_variance/FISHER_TO_K2_ZH.md) | 复用旧 compact 证明，显式保留神经 Jacobian、trajectory score 与 STOP 条件 |
 | 初始 gap 与共享 barrier 的奇异项消去 | [推导、7 组实际代数验收和独立数学复核](global_ndu_20261216/gap_structure/README.md) | 真 Fisher 极点为 rank-one 的 1/g；共享 barrier 的后续 Jg=0，scaled-softplus 控制首步；可选 p3 STOP 单独改变策略 |
 | 未截断负电压的 reset Fisher 与有限轨迹矩 | [新证明和 6 组精确代数结果](global_ndu_20261216/reset_fisher_moments/README.md) | 去掉电压负方向紧界；以四次状态包络及轨迹矩接合 K2，仍明确 active gap、完整 Jacobian 和 STOP 条件 |
+| 直接初始 gap 的浮点参考核 | [完整源、40 项独立高精度/边界验收](renewal/initial_gap_20261217/README.md) | 精确比较已表示输入的 bridge crossing，终 gap 一次舍入；120/180 位独立反射密度对照，最大 scaled 差约 1.018e-15；保留首轮 timeout |
 | frozen reset law 的一阶 Torch bridge | [实际 CPU 验收](continuation_20261216/torch_engineering_observed.json) | 8 组全通过，包含参数/广播梯度、极小 eta、拒绝非法域；不是完整神经训练已接通 |
 | Merton 条件高斯特例与同矩反例 | [推导和完整高精度结果](global_ndu_20261216/merton_gaussian_ce/README.md)，05:19 UTC 实际 ROG oracle 两例通过 | 明确精确 QP 的条件，以及均值方差相同仍有不同最优组合的非高斯情形 |
 | 原科学任务的结果回收验证 | [v3](neural/step_projection/transport_20261216/README_ZH.md)、[provider-cache](neural/step_projection/transport_20261216/provider_cache/README.md) | 15 与 19 组工程测试通过；明确区分数据完整性、router collection 与云资源释放 |
@@ -47,7 +48,7 @@ CE 误差定理要求固定奖励域、固定 eta、正确可微 law 及给定�
 新 controlled-CE 五组完整 CPU 图验收已实际通过，并下载/核对全部 20 个制品成员与 13 个源码身份。它证明固定输入的端到端一阶接线。另已记录极小 eta=1e-200 的浮点下溢反例，不能将该数值误差并入总体截断界；详见 [数值域记录](global_ndu_20261216/polynomial_cotangent/CE_NUMERICAL_DOMAIN_NOTE_ZH.md)。
 
 
-[初始 gap 的结构推导](global_ndu_20261216/gap_structure/README.md) 进一步移除统一 gap margin：固定共同 gap 历史并跨步共享同一 barrier 时，后续 Jg 精确为零，实际奇异方向在神经 Jacobian 拉回时消失。首步 scaled-softplus 给有限上界。完整 Jacobian 加权矩、payoff 路径导数和具体 Core 接续语义仍需匹配。7 组标准库代数验收已经实际通过；新的直接 gap 浮点 kernel 正在独立验收，不将解析消项当成浮点实现已无误差。
+[初始 gap 的结构推导](global_ndu_20261216/gap_structure/README.md) 进一步移除统一 gap margin：固定共同 gap 历史并跨步共享同一 barrier 时，后续 Jg 精确为零，实际奇异方向在神经 Jacobian 拉回时消失。首步 scaled-softplus 给有限上界。完整 Jacobian 加权矩、payoff 路径导数和具体 Core 接续语义仍需匹配。7 组标准库代数验收已经实际通过；新的直接 gap 浮点 reference 已完成 40 项独立验收；仍不将有限 fixtures 当成整个 F64 参数域的无误差证明。
 
 ### 科学运行已完成，19 个数据制品取回仍被认证阻塞
 

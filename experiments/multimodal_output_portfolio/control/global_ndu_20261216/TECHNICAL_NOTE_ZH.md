@@ -722,5 +722,10 @@ payoff 的 `V=b-U` 路径导数、完整 Jacobian 矩、固定预算 mask 及条
 
 7 组 Fraction/浮点代数验收已实际通过，完整结果与运行收据保存；
 [独立数学复核](gap_structure/independent_math_review.md) 逐项核对坐标、常数、
-边界和策略影响。该 oracle 未调用 reset law 或训练。直接 gap 的采样器还需
-另外解决 F64 阈值和终 gap 消减，不能从解析证明省略这一步。
+边界和策略影响。该 oracle 未调用 reset law 或训练。[直接初始 gap 的 reference](../renewal/initial_gap_20261217/README.md) 随后完成
+40 项独立验收。对已计算的 F64 delta/q/E/g/b，用 Fraction 比较 crossing 阈值，
+避免 rounded bridge maximum；终 gap 的有理和只舍入一次。独立反射 Gaussian
+密度在 120/180 位 Decimal 下做有限差分，12 密度/60 score 的最大 scaled 差
+约 1.018e-15。首轮 15 秒超时仍按未完成保留；同 40 cases 和容差的完整执行
+耗时 0.7204 秒。它解决声明输入下的具体消减问题，不给全域 F64 误差保证。
+
