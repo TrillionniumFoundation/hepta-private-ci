@@ -497,6 +497,8 @@ pub use hos2_device::AgentdHos2Device;
 pub use hos2_device::AgentdHos2Usage;
 #[cfg(unix)]
 pub use notes_channel::AgentdNotesChannel;
+#[cfg(unix)]
+pub use notes_channel::AgentdNotesRecoveryChannel;
 #[cfg(target_os = "linux")]
 pub use production_authority::AgentdFinalUseHostInputs;
 #[cfg(target_os = "linux")]
