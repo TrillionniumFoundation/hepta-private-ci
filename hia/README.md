@@ -140,3 +140,33 @@ The current consumer lock remains a separate input. The current operations
 package and its SQLite boundary cases must also pass through `just test` in
 both default and `hia-native` modes; an ABI comparison alone does not qualify
 the durable store.
+
+## Memory retrieval rank fusion
+
+The `cognitive_retrieval_rank` component consumes the seven existing owner
+channel lists after their unchanged SQLite queries. It deduplicates each channel
+before assigning ranks, sums the original integer `1_000_000 / (60 + rank)`
+contributions, and orders by descending total followed by the original
+`MemoryKey` order. The host maps keys to indices in exactly that string/revision
+order and admits the returned permutation, bounds and score/rank consistency.
+
+Each current channel produces at most 32 raw entries: FTS and recency queries use
+their existing SQL limit, while graph and typed-relation generators stop at the
+same bound. A producer exceeding that bound fails at the native boundary; raw
+lists are not truncated before deduplication. The maximum union is 224 keys.
+An all-empty set is valid. Native failure never invokes the Rust ranking path.
+
+The borrowed ABI has a 72-byte source header containing version, key count and
+seven channel lengths, followed by key indices. Output contains a 16-byte header
+and an 80-byte row per key: index, score, channel mask and seven ranks. Scratch
+space is 80 bytes per key and belongs only to the call. Invalid frames and short
+buffers leave output unchanged; scratch may change while detecting an unused
+declared key. No mutable store state crosses this boundary.
+
+The registered raw ABI gate compiles the unchanged original rank function and
+sort statements from the Git-blob-bound fixtures. It checks empty, duplicate,
+overlap, tie, maximum-size, malformed and concurrent calls. Current owner tests
+also compare full rank results using multibyte identifiers and revision ties,
+exercise malformed replies, and retain the original SQLite retrieval and
+revalidation suite in both feature modes. Complete build and consumer admission
+remain required for the current tree.
