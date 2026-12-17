@@ -578,6 +578,118 @@ current shared receiver types, full UID/GID process verification and absolute
 service deadline remain in force. The privileged source controls select this
 path with `HEPTA_SERVICE_WRITER_PROOF`; their presence is not an execution result.
 
+### Original Root observation and retained writer clients
+
+`AgentdRootAuthoritySession` is the Linux client for the original Root's
+closed observation V2 and retained writer authorization V1 protocols. The
+shared `authority_host_wire` types define the signing bytes and complete proof.
+The client creates no issuer, registration, signing key, writer ledger or
+recovery genesis.
+
+The trusted launcher supplies the connected observation stream, a pre-held
+Root pidfd, exact PID/boot ID/process-start identity, and
+`AgentdRootWriterTrust`. Trust includes the canonical issuer public key and
+ID, registered agent and spawn generation, owner epoch, local lease ID and
+generation, and the complete original `AuthorityLease`. Production bootstrap
+accepts these values from the original sealed handoff, verifies actual process
+credentials and fixed private paths, and pins every lane to the same Root.
+These are not caller-selected replacements for the Root registration.
+
+`connect` requires the actual peer to have UID 0, a request timeout no greater
+than 500 ms and a remaining stream lifetime no greater than 300 seconds. It
+reads the retained proof on the original stream, then uses observation V2.
+Strict verification checks the domain-separated Ed25519 signature, complete
+original lease and registration fields. The `ProductionAuthorityLease` carries
+the SHA-256 of the complete canonical signed proof, the verified lowercase
+signature text as its opaque token, and the original expiry rounded down to
+Unix seconds. `from_verified_parts` checks shape only; the retained verifier
+supplies current authority evidence.
+
+The production receive path connects all five original lanes before requesting
+an observation: observation, issuer, checkpoint, Device frontier and Notes
+frontier. This preserves the server's original acceptance barrier. It then
+checks the retained proof and exact captured revocation head, obtains the
+protected checkpoint inputs, and independently opens the original Device and
+Notes `FinalUseAuthority` owners with the session's clock. Each owner retains
+its own state directory and fixed external frontier; sharing the canonical
+issuer key does not merge the two journals.
+
+`activate_final_use_owners` synchronizes and reads back the exact heads of
+clones of those same owners before enabling the writer verifier. The runtime
+must receive those original owners, the original authority and verifier, and
+its independently retained Current checkpoint receipt. Sender verification
+also checks the registered local lease ID, generation and spawn generation.
+The operational session, observation worker and outstanding consumer-sync job
+retain the same registered writer `Arc<File>`; read-only clock and verifier
+clones do not become another owner of that file.
+
+Pure currentness checks use full original authority equality, the retained
+pidfd and the memory/BOOTTIME cache. They do not perform a network request or a
+durable consumer callback. The 500 ms freshness window starts before the
+observation request. Elapsed time is rounded up and cannot exceed the Root's
+durable clock ceiling. Identity or proof mismatch, non-overlapping clock
+rollback, stale evidence, peer death and uncertain exchange fence the session.
+The current cache preserves the maximum observed clock watermark across
+overlapping readers and detects a complete revocation update that crosses a
+read. It does not renew the enclosing absolute stream lifetime.
+
+Unrelated registry changes may increase the global revision; they cannot
+replace the fixed lease or proof. Revocation revisions cannot regress, equal
+revisions require the complete same head, and increasing revisions cannot
+remove revoked IDs. A changed head pauses public currentness while each
+original consumer persists the update through its own frontier and reads the
+exact head back. Only completion of the whole barrier can publish the new
+currentness. An unchanged-head refresh does not write consumer storage.
+
+A timeout or session drop fences public authority and stops the observation
+worker. It does not roll back a blocking persistence call already in progress.
+Such a call may finish after timeout, and its already-started consumer-sync
+loop may still perform later owner operations; the retained writer file and
+consumer owners remain held until that blocking work exits. A late completion
+cannot clear the session's fence. No cancellation result should be interpreted
+as proof that all durable writes were absent.
+
+The shared protected issuer lane separately supports typed Objective signing,
+text signing/lookup and FinalUse issuance under its original process and
+deadline checks. These operations do not turn observation or a historical
+receipt into fresh FinalUse authority. A successful client constructor also
+does not prove that the Root deployment, Current cut, physical attachment or
+Notes storage is ready.
+
+### Original consumer frontier client
+
+`RootFinalUseFrontierClient` implements the original consumer's external
+`AuthorityFrontierStore` over one connected Root channel. It fixes the owner
+at construction, verifies UID 0 and the exact Root process against its
+pre-held pidfd, and accepts bounded timeout and lifetime settings. Device and
+Notes use distinct clients and stores even when their canonical issuer is the
+same.
+
+The closed wire supports only load and compare-and-swap. Frames use a
+four-byte big-endian length and a 16 KiB bound; requests carry checked nonzero
+increasing IDs and replies must echo the exact operation and request ID.
+Compare-and-swap accepts success only for the exact proposed next frontier.
+A complete authenticated conflict is an explicit conflict and leaves the
+channel usable. A missing acknowledgement, partial or malformed frame,
+unknown reply, timeout, dead peer or exhausted request counter makes the
+channel permanently unavailable. It has no reset, initializer, owner override,
+automatic retry or reconnect operation. Concurrent use is refused before
+interleaving a second frame.
+
+The client is called at the original synchronous store boundary. It is not
+called from the pure clock or retained-verifier callback. The production
+receive path loads each captured frontier before opening that consumer's
+original local journal; a changed frontier is refused, rather than used to
+create a replacement recovery state.
+
+The source controls cover closed decoding, proof identity and signature
+conversion, framing and cancellation, retained process identity, clock and
+revocation rules, consumer-head synchronization and writer-file custody.
+Synthetic keys and same-UID socket fixtures do not qualify an installed Root
+service or a complete Device/Notes deployment. The presence and preservation
+of these controls is not a claim that they were executed during history
+integration.
+
 ## 8. Failure semantics, recovery and rollback
 
 Run deadlines remain live after admission: expiration before dispatch becomes a local terminal cancellation; expiration after dispatch moves the run to `Cancelling` and still requires owner terminal observation. Shutdown closes new admission before teardown, converts pre-dispatch work to local cancellation, moves dispatched work to cancelling, and keeps the control path running for a bounded drain. After the drain deadline, unresolved dispatched/cancelling work becomes `Indeterminate`; a second bounded reconciliation window accepts exact terminal observations. If uncertainty remains, shutdown reports recovery-required rather than fabricating success/failure.
