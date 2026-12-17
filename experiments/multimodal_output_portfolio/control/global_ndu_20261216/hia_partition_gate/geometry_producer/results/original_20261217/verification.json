@@ -1,0 +1,998 @@
+{
+  "schema": "hepta.finite-geometry-engineering.v1",
+  "complete": true,
+  "groups": {
+    "G1_exact_units": {
+      "passed": true,
+      "exact_unit_rows": [
+        {
+          "vector": [
+            "1",
+            "0"
+          ],
+          "known_distance": "0",
+          "actual": "0"
+        },
+        {
+          "vector": [
+            "-1",
+            "0"
+          ],
+          "known_distance": "1",
+          "actual": "1"
+        },
+        {
+          "vector": [
+            "7/25",
+            "24/25"
+          ],
+          "known_distance": "3/5",
+          "actual": "3/5"
+        },
+        {
+          "vector": [
+            "-7/25",
+            "24/25"
+          ],
+          "known_distance": "4/5",
+          "actual": "4/5"
+        },
+        {
+          "vector": [
+            "119/169",
+            "120/169"
+          ],
+          "known_distance": "5/13",
+          "actual": "5/13"
+        },
+        {
+          "vector": [
+            "161/289",
+            "240/289"
+          ],
+          "known_distance": "8/17",
+          "actual": "8/17"
+        },
+        {
+          "vector": [
+            "527/625",
+            "336/625"
+          ],
+          "known_distance": "7/25",
+          "actual": "7/25"
+        }
+      ],
+      "positive": {
+        "schema": "hepta.finite-rational-stop-geometry.v1",
+        "stop_vector": [
+          "1",
+          "0"
+        ],
+        "stop_norm_sq": "1",
+        "stop_quality_error": "0",
+        "eta": "3",
+        "margin_lower": "1/65",
+        "endpoint_count": 1,
+        "dimension": 2,
+        "sqrt_bits": 128,
+        "bit_caps": {
+          "input": 256,
+          "stored_work": 4096
+        },
+        "source_bindings": {
+          "objective": "finite-engineering-v1:objective",
+          "model": "finite-engineering-v1:model",
+          "state": "finite-engineering-v1:state",
+          "coverage": "finite-engineering-v1:coverage",
+          "cost_ledger": "finite-engineering-v1:cost_ledger",
+          "vector_provenance": "finite-engineering-v1:vector_provenance",
+          "quality_error": "finite-engineering-v1:quality_error"
+        },
+        "bindings_are_caller_labels_not_verified": true,
+        "required_external_conditions": [
+          "The declared bank covers every feasible continuation terminal for this same root, model, state and objective.",
+          "All raw vectors and the unknown target are nonzero; quality is the common normalized cosine score (1+dot)/2.",
+          "Each quality_error uniformly bounds actual quality minus the exact represented-vector score in absolute value.",
+          "Each fee lower bounds additional unpaid cost versus immediate STOP; common sunk computation is removed.",
+          "All model, vector, coverage, cost and error provenance is independently admitted before setting bounds_valid."
+        ],
+        "normalization": {
+          "common_positive_scale": "1 / Z_STOP",
+          "source_stop_upper": "1",
+          "cross_root_or_cross_prompt_objective_equivalence_claimed": false
+        },
+        "endpoints": [
+          {
+            "endpoint_id": 1,
+            "raw_vector": [
+              "119/169",
+              "120/169"
+            ],
+            "additional_remaining_fee_lower": "2/5",
+            "quality_error": "0",
+            "norm_sq": "1",
+            "dot_with_stop": "119/169",
+            "norm_product_sqrt_lower": "1",
+            "norm_product_sqrt_upper": "1",
+            "cosine_lower": "119/169",
+            "distance_upper": "5/13",
+            "margin_lower": "1/65"
+          }
+        ],
+        "outward_quantization": {
+          "schema": "hepta.partition-outward-quantization.v1",
+          "source_stop_upper": "1",
+          "source_continuation_lower": "68/65",
+          "delta": "1/65",
+          "stop_upper_u64_decimal": "65",
+          "continuation_lower_u64_decimal": "68",
+          "external_bound_soundness_established_here": false,
+          "native_execution_performed_here": false
+        },
+        "quantizer_reference_git_blob": "99e9b2fb1b982166f6da0fb5fafd22f512ee1a73",
+        "dependency_identity_verified_at_runtime": false,
+        "external_admission_established_here": false,
+        "bounds_valid": null,
+        "native_execution_performed_here": false
+      },
+      "negative": {
+        "schema": "hepta.finite-rational-stop-geometry.v1",
+        "stop_vector": [
+          "1",
+          "0"
+        ],
+        "stop_norm_sq": "1",
+        "stop_quality_error": "0",
+        "eta": "3",
+        "margin_lower": "-12/65",
+        "endpoint_count": 1,
+        "dimension": 2,
+        "sqrt_bits": 128,
+        "bit_caps": {
+          "input": 256,
+          "stored_work": 4096
+        },
+        "source_bindings": {
+          "objective": "finite-engineering-v1:objective",
+          "model": "finite-engineering-v1:model",
+          "state": "finite-engineering-v1:state",
+          "coverage": "finite-engineering-v1:coverage",
+          "cost_ledger": "finite-engineering-v1:cost_ledger",
+          "vector_provenance": "finite-engineering-v1:vector_provenance",
+          "quality_error": "finite-engineering-v1:quality_error"
+        },
+        "bindings_are_caller_labels_not_verified": true,
+        "required_external_conditions": [
+          "The declared bank covers every feasible continuation terminal for this same root, model, state and objective.",
+          "All raw vectors and the unknown target are nonzero; quality is the common normalized cosine score (1+dot)/2.",
+          "Each quality_error uniformly bounds actual quality minus the exact represented-vector score in absolute value.",
+          "Each fee lower bounds additional unpaid cost versus immediate STOP; common sunk computation is removed.",
+          "All model, vector, coverage, cost and error provenance is independently admitted before setting bounds_valid."
+        ],
+        "normalization": {
+          "common_positive_scale": "1 / Z_STOP",
+          "source_stop_upper": "1",
+          "cross_root_or_cross_prompt_objective_equivalence_claimed": false
+        },
+        "endpoints": [
+          {
+            "endpoint_id": 1,
+            "raw_vector": [
+              "119/169",
+              "120/169"
+            ],
+            "additional_remaining_fee_lower": "1/5",
+            "quality_error": "0",
+            "norm_sq": "1",
+            "dot_with_stop": "119/169",
+            "norm_product_sqrt_lower": "1",
+            "norm_product_sqrt_upper": "1",
+            "cosine_lower": "119/169",
+            "distance_upper": "5/13",
+            "margin_lower": "-12/65"
+          }
+        ],
+        "outward_quantization": {
+          "schema": "hepta.partition-outward-quantization.v1",
+          "source_stop_upper": "1",
+          "source_continuation_lower": "29/65",
+          "delta": "1/65",
+          "stop_upper_u64_decimal": "65",
+          "continuation_lower_u64_decimal": "29",
+          "external_bound_soundness_established_here": false,
+          "native_execution_performed_here": false
+        },
+        "quantizer_reference_git_blob": "99e9b2fb1b982166f6da0fb5fafd22f512ee1a73",
+        "dependency_identity_verified_at_runtime": false,
+        "external_admission_established_here": false,
+        "bounds_valid": null,
+        "native_execution_performed_here": false
+      },
+      "target_gain": "12/65"
+    },
+    "G2_full_bank": {
+      "passed": true,
+      "complete_bank": {
+        "schema": "hepta.finite-rational-stop-geometry.v1",
+        "stop_vector": [
+          "1",
+          "0"
+        ],
+        "stop_norm_sq": "1",
+        "stop_quality_error": "0",
+        "eta": "3",
+        "margin_lower": "-1",
+        "endpoint_count": 2,
+        "dimension": 2,
+        "sqrt_bits": 128,
+        "bit_caps": {
+          "input": 256,
+          "stored_work": 4096
+        },
+        "source_bindings": {
+          "objective": "finite-engineering-v1:objective",
+          "model": "finite-engineering-v1:model",
+          "state": "finite-engineering-v1:state",
+          "coverage": "finite-engineering-v1:coverage",
+          "cost_ledger": "finite-engineering-v1:cost_ledger",
+          "vector_provenance": "finite-engineering-v1:vector_provenance",
+          "quality_error": "finite-engineering-v1:quality_error"
+        },
+        "bindings_are_caller_labels_not_verified": true,
+        "required_external_conditions": [
+          "The declared bank covers every feasible continuation terminal for this same root, model, state and objective.",
+          "All raw vectors and the unknown target are nonzero; quality is the common normalized cosine score (1+dot)/2.",
+          "Each quality_error uniformly bounds actual quality minus the exact represented-vector score in absolute value.",
+          "Each fee lower bounds additional unpaid cost versus immediate STOP; common sunk computation is removed.",
+          "All model, vector, coverage, cost and error provenance is independently admitted before setting bounds_valid."
+        ],
+        "normalization": {
+          "common_positive_scale": "1 / Z_STOP",
+          "source_stop_upper": "1",
+          "cross_root_or_cross_prompt_objective_equivalence_claimed": false
+        },
+        "endpoints": [
+          {
+            "endpoint_id": 1,
+            "raw_vector": [
+              "119/169",
+              "120/169"
+            ],
+            "additional_remaining_fee_lower": "2/5",
+            "quality_error": "0",
+            "norm_sq": "1",
+            "dot_with_stop": "119/169",
+            "norm_product_sqrt_lower": "1",
+            "norm_product_sqrt_upper": "1",
+            "cosine_lower": "119/169",
+            "distance_upper": "5/13",
+            "margin_lower": "1/65"
+          },
+          {
+            "endpoint_id": 2,
+            "raw_vector": [
+              "-1",
+              "0"
+            ],
+            "additional_remaining_fee_lower": "0",
+            "quality_error": "0",
+            "norm_sq": "1",
+            "dot_with_stop": "-1",
+            "norm_product_sqrt_lower": "1",
+            "norm_product_sqrt_upper": "1",
+            "cosine_lower": "-1",
+            "distance_upper": "1",
+            "margin_lower": "-1"
+          }
+        ],
+        "outward_quantization": {
+          "schema": "hepta.partition-outward-quantization.v1",
+          "source_stop_upper": "1",
+          "source_continuation_lower": "0",
+          "delta": "1/65",
+          "stop_upper_u64_decimal": "65",
+          "continuation_lower_u64_decimal": "0",
+          "external_bound_soundness_established_here": false,
+          "native_execution_performed_here": false
+        },
+        "quantizer_reference_git_blob": "99e9b2fb1b982166f6da0fb5fafd22f512ee1a73",
+        "dependency_identity_verified_at_runtime": false,
+        "external_admission_established_here": false,
+        "bounds_valid": null,
+        "native_execution_performed_here": false
+      },
+      "coverage_rejections": [
+        {
+          "case": "missing endpoint",
+          "exception": "ValueError",
+          "message": "endpoint tuple must match the explicitly declared terminal count"
+        },
+        {
+          "case": "gap in endpoint IDs",
+          "exception": "ValueError",
+          "message": "endpoint IDs must be exactly the ordered contiguous sequence 1..K"
+        }
+      ]
+    },
+    "G3_irrational_enclosures": {
+      "passed": true,
+      "decimal_precision": 100,
+      "tolerance": "1e-90",
+      "Decimal_is_engineering_check_not_formal_interval_proof": true,
+      "rows": [
+        {
+          "stop": [
+            "1",
+            "0"
+          ],
+          "endpoint": [
+            "1",
+            "1"
+          ],
+          "decimal100_distance": "0.3826834323650897717284599840303988667613445624856270414338006356275460339600896922370137853422835473",
+          "upper": "32555106036655403880339071844407556999/85070591730234615865843651857942052864",
+          "sqrt_lower": "240615969168004511545033772477625056927/170141183460469231731687303715884105728"
+        },
+        {
+          "stop": [
+            "1",
+            "0"
+          ],
+          "endpoint": [
+            "-1",
+            "1"
+          ],
+          "decimal100_distance": "0.9238795325112867561281831893967882868224166258636424861150977312805350075011023587148399348503445960",
+          "upper": "314379914072750776175968446001973125505/340282366920938463463374607431768211456",
+          "sqrt_lower": "240615969168004511545033772477625056927/170141183460469231731687303715884105728"
+        },
+        {
+          "stop": [
+            "2",
+            "1",
+            "-1"
+          ],
+          "endpoint": [
+            "3",
+            "1",
+            "1"
+          ],
+          "decimal100_distance": "0.3615598526689624064645420288000335702173399891209088030140493508483006138918398842607861400307709399",
+          "upper": "61516221224890158801903198937160285635/170141183460469231731687303715884105728",
+          "sqrt_lower": "2764467017286129405622388544093738515623/340282366920938463463374607431768211456"
+        },
+        {
+          "stop": [
+            "2",
+            "1",
+            "-1"
+          ],
+          "endpoint": [
+            "1",
+            "-3",
+            "2"
+          ],
+          "decimal100_distance": "0.8146553981144384990231642361271384020621335494845663437078788091990597526317309106346637841660041130",
+          "upper": "277212867095300561800745729767793989987/340282366920938463463374607431768211456",
+          "sqrt_lower": "1559369704073937722176473648619057902943/170141183460469231731687303715884105728"
+        },
+        {
+          "stop": [
+            "1",
+            "0"
+          ],
+          "endpoint": [
+            "-1/1606938044258990275541962092341162602522202993782792835301376",
+            "1/1606938044258990275541962092341162602522202993782792835301376"
+          ],
+          "decimal100_distance": "0.9238795325112867561281831893967882868224166258636424861150977312805350075011023587148399348503445960",
+          "upper": "1",
+          "sqrt_lower": "0"
+        },
+        {
+          "stop": [
+            "1",
+            "0"
+          ],
+          "endpoint": [
+            "1/1606938044258990275541962092341162602522202993782792835301376",
+            "1/1606938044258990275541962092341162602522202993782792835301376"
+          ],
+          "decimal100_distance": "0.3826834323650897717284599840303988667613445624856270414338006356275460339600896922370137853422835471",
+          "upper": "240615969168004511545008296270934953837/340282366920938463463374607431768211456",
+          "sqrt_lower": "0"
+        }
+      ]
+    },
+    "G4_errors_and_paid_cache": {
+      "passed": true,
+      "error_rows": [
+        {
+          "schema": "hepta.finite-rational-stop-geometry.v1",
+          "stop_vector": [
+            "1",
+            "0"
+          ],
+          "stop_norm_sq": "1",
+          "stop_quality_error": "0",
+          "eta": "3",
+          "margin_lower": "1/65",
+          "endpoint_count": 1,
+          "dimension": 2,
+          "sqrt_bits": 128,
+          "bit_caps": {
+            "input": 256,
+            "stored_work": 4096
+          },
+          "source_bindings": {
+            "objective": "finite-engineering-v1:objective",
+            "model": "finite-engineering-v1:model",
+            "state": "finite-engineering-v1:state",
+            "coverage": "finite-engineering-v1:coverage",
+            "cost_ledger": "finite-engineering-v1:cost_ledger",
+            "vector_provenance": "finite-engineering-v1:vector_provenance",
+            "quality_error": "finite-engineering-v1:quality_error"
+          },
+          "bindings_are_caller_labels_not_verified": true,
+          "required_external_conditions": [
+            "The declared bank covers every feasible continuation terminal for this same root, model, state and objective.",
+            "All raw vectors and the unknown target are nonzero; quality is the common normalized cosine score (1+dot)/2.",
+            "Each quality_error uniformly bounds actual quality minus the exact represented-vector score in absolute value.",
+            "Each fee lower bounds additional unpaid cost versus immediate STOP; common sunk computation is removed.",
+            "All model, vector, coverage, cost and error provenance is independently admitted before setting bounds_valid."
+          ],
+          "normalization": {
+            "common_positive_scale": "1 / Z_STOP",
+            "source_stop_upper": "1",
+            "cross_root_or_cross_prompt_objective_equivalence_claimed": false
+          },
+          "endpoints": [
+            {
+              "endpoint_id": 1,
+              "raw_vector": [
+                "119/169",
+                "120/169"
+              ],
+              "additional_remaining_fee_lower": "2/5",
+              "quality_error": "0",
+              "norm_sq": "1",
+              "dot_with_stop": "119/169",
+              "norm_product_sqrt_lower": "1",
+              "norm_product_sqrt_upper": "1",
+              "cosine_lower": "119/169",
+              "distance_upper": "5/13",
+              "margin_lower": "1/65"
+            }
+          ],
+          "outward_quantization": {
+            "schema": "hepta.partition-outward-quantization.v1",
+            "source_stop_upper": "1",
+            "source_continuation_lower": "68/65",
+            "delta": "1/65",
+            "stop_upper_u64_decimal": "65",
+            "continuation_lower_u64_decimal": "68",
+            "external_bound_soundness_established_here": false,
+            "native_execution_performed_here": false
+          },
+          "quantizer_reference_git_blob": "99e9b2fb1b982166f6da0fb5fafd22f512ee1a73",
+          "dependency_identity_verified_at_runtime": false,
+          "external_admission_established_here": false,
+          "bounds_valid": null,
+          "native_execution_performed_here": false
+        },
+        {
+          "schema": "hepta.finite-rational-stop-geometry.v1",
+          "stop_vector": [
+            "1",
+            "0"
+          ],
+          "stop_norm_sq": "1",
+          "stop_quality_error": "1/65",
+          "eta": "3",
+          "margin_lower": "0",
+          "endpoint_count": 1,
+          "dimension": 2,
+          "sqrt_bits": 128,
+          "bit_caps": {
+            "input": 256,
+            "stored_work": 4096
+          },
+          "source_bindings": {
+            "objective": "finite-engineering-v1:objective",
+            "model": "finite-engineering-v1:model",
+            "state": "finite-engineering-v1:state",
+            "coverage": "finite-engineering-v1:coverage",
+            "cost_ledger": "finite-engineering-v1:cost_ledger",
+            "vector_provenance": "finite-engineering-v1:vector_provenance",
+            "quality_error": "finite-engineering-v1:quality_error"
+          },
+          "bindings_are_caller_labels_not_verified": true,
+          "required_external_conditions": [
+            "The declared bank covers every feasible continuation terminal for this same root, model, state and objective.",
+            "All raw vectors and the unknown target are nonzero; quality is the common normalized cosine score (1+dot)/2.",
+            "Each quality_error uniformly bounds actual quality minus the exact represented-vector score in absolute value.",
+            "Each fee lower bounds additional unpaid cost versus immediate STOP; common sunk computation is removed.",
+            "All model, vector, coverage, cost and error provenance is independently admitted before setting bounds_valid."
+          ],
+          "normalization": {
+            "common_positive_scale": "1 / Z_STOP",
+            "source_stop_upper": "1",
+            "cross_root_or_cross_prompt_objective_equivalence_claimed": false
+          },
+          "endpoints": [
+            {
+              "endpoint_id": 1,
+              "raw_vector": [
+                "119/169",
+                "120/169"
+              ],
+              "additional_remaining_fee_lower": "2/5",
+              "quality_error": "0",
+              "norm_sq": "1",
+              "dot_with_stop": "119/169",
+              "norm_product_sqrt_lower": "1",
+              "norm_product_sqrt_upper": "1",
+              "cosine_lower": "119/169",
+              "distance_upper": "5/13",
+              "margin_lower": "0"
+            }
+          ],
+          "outward_quantization": {
+            "schema": "hepta.partition-outward-quantization.v1",
+            "source_stop_upper": "1",
+            "source_continuation_lower": "1",
+            "delta": "1/65",
+            "stop_upper_u64_decimal": "65",
+            "continuation_lower_u64_decimal": "65",
+            "external_bound_soundness_established_here": false,
+            "native_execution_performed_here": false
+          },
+          "quantizer_reference_git_blob": "99e9b2fb1b982166f6da0fb5fafd22f512ee1a73",
+          "dependency_identity_verified_at_runtime": false,
+          "external_admission_established_here": false,
+          "bounds_valid": null,
+          "native_execution_performed_here": false
+        },
+        {
+          "schema": "hepta.finite-rational-stop-geometry.v1",
+          "stop_vector": [
+            "1",
+            "0"
+          ],
+          "stop_norm_sq": "1",
+          "stop_quality_error": "0",
+          "eta": "3",
+          "margin_lower": "0",
+          "endpoint_count": 1,
+          "dimension": 2,
+          "sqrt_bits": 128,
+          "bit_caps": {
+            "input": 256,
+            "stored_work": 4096
+          },
+          "source_bindings": {
+            "objective": "finite-engineering-v1:objective",
+            "model": "finite-engineering-v1:model",
+            "state": "finite-engineering-v1:state",
+            "coverage": "finite-engineering-v1:coverage",
+            "cost_ledger": "finite-engineering-v1:cost_ledger",
+            "vector_provenance": "finite-engineering-v1:vector_provenance",
+            "quality_error": "finite-engineering-v1:quality_error"
+          },
+          "bindings_are_caller_labels_not_verified": true,
+          "required_external_conditions": [
+            "The declared bank covers every feasible continuation terminal for this same root, model, state and objective.",
+            "All raw vectors and the unknown target are nonzero; quality is the common normalized cosine score (1+dot)/2.",
+            "Each quality_error uniformly bounds actual quality minus the exact represented-vector score in absolute value.",
+            "Each fee lower bounds additional unpaid cost versus immediate STOP; common sunk computation is removed.",
+            "All model, vector, coverage, cost and error provenance is independently admitted before setting bounds_valid."
+          ],
+          "normalization": {
+            "common_positive_scale": "1 / Z_STOP",
+            "source_stop_upper": "1",
+            "cross_root_or_cross_prompt_objective_equivalence_claimed": false
+          },
+          "endpoints": [
+            {
+              "endpoint_id": 1,
+              "raw_vector": [
+                "119/169",
+                "120/169"
+              ],
+              "additional_remaining_fee_lower": "2/5",
+              "quality_error": "1/65",
+              "norm_sq": "1",
+              "dot_with_stop": "119/169",
+              "norm_product_sqrt_lower": "1",
+              "norm_product_sqrt_upper": "1",
+              "cosine_lower": "119/169",
+              "distance_upper": "5/13",
+              "margin_lower": "0"
+            }
+          ],
+          "outward_quantization": {
+            "schema": "hepta.partition-outward-quantization.v1",
+            "source_stop_upper": "1",
+            "source_continuation_lower": "1",
+            "delta": "1/65",
+            "stop_upper_u64_decimal": "65",
+            "continuation_lower_u64_decimal": "65",
+            "external_bound_soundness_established_here": false,
+            "native_execution_performed_here": false
+          },
+          "quantizer_reference_git_blob": "99e9b2fb1b982166f6da0fb5fafd22f512ee1a73",
+          "dependency_identity_verified_at_runtime": false,
+          "external_admission_established_here": false,
+          "bounds_valid": null,
+          "native_execution_performed_here": false
+        },
+        {
+          "schema": "hepta.finite-rational-stop-geometry.v1",
+          "stop_vector": [
+            "1",
+            "0"
+          ],
+          "stop_norm_sq": "1",
+          "stop_quality_error": "1/65",
+          "eta": "3",
+          "margin_lower": "-1/65",
+          "endpoint_count": 1,
+          "dimension": 2,
+          "sqrt_bits": 128,
+          "bit_caps": {
+            "input": 256,
+            "stored_work": 4096
+          },
+          "source_bindings": {
+            "objective": "finite-engineering-v1:objective",
+            "model": "finite-engineering-v1:model",
+            "state": "finite-engineering-v1:state",
+            "coverage": "finite-engineering-v1:coverage",
+            "cost_ledger": "finite-engineering-v1:cost_ledger",
+            "vector_provenance": "finite-engineering-v1:vector_provenance",
+            "quality_error": "finite-engineering-v1:quality_error"
+          },
+          "bindings_are_caller_labels_not_verified": true,
+          "required_external_conditions": [
+            "The declared bank covers every feasible continuation terminal for this same root, model, state and objective.",
+            "All raw vectors and the unknown target are nonzero; quality is the common normalized cosine score (1+dot)/2.",
+            "Each quality_error uniformly bounds actual quality minus the exact represented-vector score in absolute value.",
+            "Each fee lower bounds additional unpaid cost versus immediate STOP; common sunk computation is removed.",
+            "All model, vector, coverage, cost and error provenance is independently admitted before setting bounds_valid."
+          ],
+          "normalization": {
+            "common_positive_scale": "1 / Z_STOP",
+            "source_stop_upper": "1",
+            "cross_root_or_cross_prompt_objective_equivalence_claimed": false
+          },
+          "endpoints": [
+            {
+              "endpoint_id": 1,
+              "raw_vector": [
+                "119/169",
+                "120/169"
+              ],
+              "additional_remaining_fee_lower": "2/5",
+              "quality_error": "1/65",
+              "norm_sq": "1",
+              "dot_with_stop": "119/169",
+              "norm_product_sqrt_lower": "1",
+              "norm_product_sqrt_upper": "1",
+              "cosine_lower": "119/169",
+              "distance_upper": "5/13",
+              "margin_lower": "-1/65"
+            }
+          ],
+          "outward_quantization": {
+            "schema": "hepta.partition-outward-quantization.v1",
+            "source_stop_upper": "1",
+            "source_continuation_lower": "62/65",
+            "delta": "1/65",
+            "stop_upper_u64_decimal": "65",
+            "continuation_lower_u64_decimal": "62",
+            "external_bound_soundness_established_here": false,
+            "native_execution_performed_here": false
+          },
+          "quantizer_reference_git_blob": "99e9b2fb1b982166f6da0fb5fafd22f512ee1a73",
+          "dependency_identity_verified_at_runtime": false,
+          "external_admission_established_here": false,
+          "bounds_valid": null,
+          "native_execution_performed_here": false
+        }
+      ],
+      "uncached_margin": "1/65",
+      "cached": {
+        "schema": "hepta.finite-rational-stop-geometry.v1",
+        "stop_vector": [
+          "1",
+          "0"
+        ],
+        "stop_norm_sq": "1",
+        "stop_quality_error": "0",
+        "eta": "3",
+        "margin_lower": "-5/13",
+        "endpoint_count": 1,
+        "dimension": 2,
+        "sqrt_bits": 128,
+        "bit_caps": {
+          "input": 256,
+          "stored_work": 4096
+        },
+        "source_bindings": {
+          "objective": "finite-engineering-v1:objective",
+          "model": "finite-engineering-v1:model",
+          "state": "finite-engineering-v1:state",
+          "coverage": "finite-engineering-v1:coverage",
+          "cost_ledger": "all-generation-already-paid",
+          "vector_provenance": "finite-engineering-v1:vector_provenance",
+          "quality_error": "finite-engineering-v1:quality_error"
+        },
+        "bindings_are_caller_labels_not_verified": true,
+        "required_external_conditions": [
+          "The declared bank covers every feasible continuation terminal for this same root, model, state and objective.",
+          "All raw vectors and the unknown target are nonzero; quality is the common normalized cosine score (1+dot)/2.",
+          "Each quality_error uniformly bounds actual quality minus the exact represented-vector score in absolute value.",
+          "Each fee lower bounds additional unpaid cost versus immediate STOP; common sunk computation is removed.",
+          "All model, vector, coverage, cost and error provenance is independently admitted before setting bounds_valid."
+        ],
+        "normalization": {
+          "common_positive_scale": "1 / Z_STOP",
+          "source_stop_upper": "1",
+          "cross_root_or_cross_prompt_objective_equivalence_claimed": false
+        },
+        "endpoints": [
+          {
+            "endpoint_id": 1,
+            "raw_vector": [
+              "119/169",
+              "120/169"
+            ],
+            "additional_remaining_fee_lower": "0",
+            "quality_error": "0",
+            "norm_sq": "1",
+            "dot_with_stop": "119/169",
+            "norm_product_sqrt_lower": "1",
+            "norm_product_sqrt_upper": "1",
+            "cosine_lower": "119/169",
+            "distance_upper": "5/13",
+            "margin_lower": "-5/13"
+          }
+        ],
+        "outward_quantization": {
+          "schema": "hepta.partition-outward-quantization.v1",
+          "source_stop_upper": "1",
+          "source_continuation_lower": "0",
+          "delta": "1/65",
+          "stop_upper_u64_decimal": "65",
+          "continuation_lower_u64_decimal": "0",
+          "external_bound_soundness_established_here": false,
+          "native_execution_performed_here": false
+        },
+        "quantizer_reference_git_blob": "99e9b2fb1b982166f6da0fb5fafd22f512ee1a73",
+        "dependency_identity_verified_at_runtime": false,
+        "external_admission_established_here": false,
+        "bounds_valid": null,
+        "native_execution_performed_here": false
+      },
+      "cached_true_gain": "5/13"
+    },
+    "G5_domain_rejections": {
+      "passed": true,
+      "rejections": [
+        {
+          "case": "float coordinate",
+          "exception": "TypeError",
+          "message": "STOP vector component must be an exact Fraction"
+        },
+        {
+          "case": "bool coordinate",
+          "exception": "TypeError",
+          "message": "STOP vector component must be an exact Fraction"
+        },
+        {
+          "case": "mutable vector",
+          "exception": "TypeError",
+          "message": "STOP vector must be an immutable tuple"
+        },
+        {
+          "case": "zero STOP",
+          "exception": "ValueError",
+          "message": "STOP vector must be nonzero"
+        },
+        {
+          "case": "zero endpoint",
+          "exception": "ValueError",
+          "message": "every endpoint vector must be nonzero"
+        },
+        {
+          "case": "dimension mismatch",
+          "exception": "ValueError",
+          "message": "endpoint vector has an invalid dimension"
+        },
+        {
+          "case": "empty vector",
+          "exception": "ValueError",
+          "message": "STOP vector has an invalid dimension"
+        },
+        {
+          "case": "dimension 769",
+          "exception": "ValueError",
+          "message": "STOP vector has an invalid dimension"
+        },
+        {
+          "case": "endpoint count 65",
+          "exception": "ValueError",
+          "message": "expected_terminal_count must be an integer in [1, 64]"
+        },
+        {
+          "case": "bool count",
+          "exception": "ValueError",
+          "message": "expected_terminal_count must be an integer in [1, 64]"
+        },
+        {
+          "case": "duplicate endpoint",
+          "exception": "ValueError",
+          "message": "endpoint IDs must be exactly the ordered contiguous sequence 1..K"
+        },
+        {
+          "case": "out-of-order endpoint",
+          "exception": "ValueError",
+          "message": "endpoint IDs must be exactly the ordered contiguous sequence 1..K"
+        },
+        {
+          "case": "bool endpoint ID",
+          "exception": "ValueError",
+          "message": "endpoint IDs must be exactly the ordered contiguous sequence 1..K"
+        },
+        {
+          "case": "negative STOP error",
+          "exception": "ValueError",
+          "message": "nonnegative error, positive eta and unit required"
+        },
+        {
+          "case": "negative endpoint error",
+          "exception": "ValueError",
+          "message": "endpoint quality error must be nonnegative"
+        },
+        {
+          "case": "zero eta",
+          "exception": "ValueError",
+          "message": "nonnegative error, positive eta and unit required"
+        },
+        {
+          "case": "negative eta",
+          "exception": "ValueError",
+          "message": "nonnegative error, positive eta and unit required"
+        },
+        {
+          "case": "zero unit",
+          "exception": "ValueError",
+          "message": "nonnegative error, positive eta and unit required"
+        },
+        {
+          "case": "negative unit",
+          "exception": "ValueError",
+          "message": "nonnegative error, positive eta and unit required"
+        },
+        {
+          "case": "missing binding",
+          "exception": "ValueError",
+          "message": "all seven explicit source bindings are required"
+        },
+        {
+          "case": "extra binding",
+          "exception": "ValueError",
+          "message": "all seven explicit source bindings are required"
+        },
+        {
+          "case": "oversize binding",
+          "exception": "ValueError",
+          "message": "source binding must be a nonempty bounded string: coverage"
+        },
+        {
+          "case": "blank binding",
+          "exception": "ValueError",
+          "message": "source binding must be a nonempty bounded string: coverage"
+        }
+      ]
+    },
+    "G6_finite_limits": {
+      "passed": true,
+      "rejections": [
+        {
+          "case": "257-bit numerator",
+          "exception": "ValueError",
+          "message": "STOP vector component exceeds the rational bit cap"
+        },
+        {
+          "case": "257-bit denominator",
+          "exception": "ValueError",
+          "message": "STOP vector component exceeds the rational bit cap"
+        },
+        {
+          "case": "intermediate norm overflow",
+          "exception": "ValueError",
+          "message": "inner product exceeds the rational bit cap"
+        },
+        {
+          "case": "sqrt_bits zero",
+          "exception": "ValueError",
+          "message": "sqrt_bits must be an integer in [1, 256]"
+        },
+        {
+          "case": "sqrt_bits 257",
+          "exception": "ValueError",
+          "message": "sqrt_bits must be an integer in [1, 256]"
+        },
+        {
+          "case": "u64 quantization overflow",
+          "exception": "OverflowError",
+          "message": "stop_upper is outside u64"
+        }
+      ],
+      "accepted_256_bit_scales": [
+        {
+          "coordinate": "57896044618658097711785492504343953926634992332820282019728792003956564819968",
+          "distance": "0"
+        },
+        {
+          "coordinate": "1/57896044618658097711785492504343953926634992332820282019728792003956564819968",
+          "distance": "0"
+        }
+      ],
+      "accepted_dimension": 768,
+      "accepted_endpoint_count": 64,
+      "combined_worst_case_not_benchmarked": true
+    },
+    "G7_withheld_admission": {
+      "passed": true,
+      "arguments_not_executed": [
+        "5",
+        "3",
+        "2",
+        "65",
+        "68",
+        "0"
+      ],
+      "rejection": {
+        "case": "None cannot be forwarded as bool",
+        "exception": "TypeError",
+        "message": "bounds_valid must be an explicit bool supplied by the caller"
+      }
+    }
+  },
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "flags": {
+    "optimize": 0,
+    "isolated": 1
+  },
+  "source_imported_from_same_hashed_bytes": true,
+  "model_calls": 0,
+  "native_calls": 0,
+  "training_updates": 0,
+  "source_before": {
+    "geometry_producer/rational_geometry.py": {
+      "bytes": 10092,
+      "git_blob": "bdf7fe7fbc25af292d20f628467e900800cec4f3",
+      "sha256": "91e62fe51e3c16e4a540445d9efa97935e374763374fce9a86340a84bfd304aa"
+    },
+    "quantization_bridge/partition_quantization.py": {
+      "bytes": 4881,
+      "git_blob": "99e9b2fb1b982166f6da0fb5fafd22f512ee1a73",
+      "sha256": "83b762fca413a05e38c3189534c029f53acc2659f3e2ee2305e6c8b5226e907f"
+    }
+  },
+  "source_after": {
+    "geometry_producer/rational_geometry.py": {
+      "bytes": 10092,
+      "git_blob": "bdf7fe7fbc25af292d20f628467e900800cec4f3",
+      "sha256": "91e62fe51e3c16e4a540445d9efa97935e374763374fce9a86340a84bfd304aa"
+    },
+    "quantization_bridge/partition_quantization.py": {
+      "bytes": 4881,
+      "git_blob": "99e9b2fb1b982166f6da0fb5fafd22f512ee1a73",
+      "sha256": "83b762fca413a05e38c3189534c029f53acc2659f3e2ee2305e6c8b5226e907f"
+    }
+  },
+  "groups_passed": 7
+}

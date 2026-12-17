@@ -1,0 +1,126 @@
+{
+  "schema": "hepta.finite-geometry-bounded-gate.v1",
+  "passed": true,
+  "source_before": {
+    "geometry_producer/rational_geometry.py": {
+      "bytes": 10092,
+      "sha256": "91e62fe51e3c16e4a540445d9efa97935e374763374fce9a86340a84bfd304aa"
+    },
+    "quantization_bridge/partition_quantization.py": {
+      "bytes": 4881,
+      "sha256": "83b762fca413a05e38c3189534c029f53acc2659f3e2ee2305e6c8b5226e907f"
+    },
+    "geometry_producer/verify_rational_geometry.py": {
+      "bytes": 15023,
+      "sha256": "689b009f0505e201bff1e0e01778025335391fd752ab7374830826806fe10420"
+    }
+  },
+  "runner": {
+    "bytes": 9956,
+    "sha256": "a0b44545f6723cfa2b34f76c110e36e95331481cb58bd9dcb42a73d7b4b8adca"
+  },
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-I",
+    "-B",
+    "/tmp/hepta-rational-geometry-20261217-v1/run_01/runner_snapshot.py",
+    "_child",
+    "0",
+    "/tmp/hepta-rational-geometry-20261217-v1/run_01/source_snapshot",
+    "/tmp/hepta-rational-geometry-20261217-v1/run_01"
+  ],
+  "limits": {
+    "child_cpu_affinity": [
+      0
+    ],
+    "address_space_bytes": 268435456,
+    "cpu_seconds": [
+      5,
+      6
+    ],
+    "whole_gate_wall_seconds": 10,
+    "child_wall_is_remaining_phase_budget": true,
+    "cleanup_only_seconds": 2
+  },
+  "model_calls": 0,
+  "native_calls": 0,
+  "training_updates": 0,
+  "automatic_retries": 0,
+  "exit_code": 0,
+  "group_absent": true,
+  "unexpected_group_after_leader": false,
+  "actual_cohort": {
+    "groups": 7,
+    "exact_unit_rows": 7,
+    "irrational_rows": 6,
+    "explicit_rejections": 32
+  },
+  "observed_limits": {
+    "pid": 5,
+    "optimize": 0,
+    "isolated": 1,
+    "cpu_affinity": [
+      0
+    ],
+    "address_space": [
+      268435456,
+      268435456
+    ],
+    "cpu_seconds": [
+      5,
+      6
+    ]
+  },
+  "source_after": {
+    "geometry_producer/rational_geometry.py": {
+      "bytes": 10092,
+      "sha256": "91e62fe51e3c16e4a540445d9efa97935e374763374fce9a86340a84bfd304aa"
+    },
+    "quantization_bridge/partition_quantization.py": {
+      "bytes": 4881,
+      "sha256": "83b762fca413a05e38c3189534c029f53acc2659f3e2ee2305e6c8b5226e907f"
+    },
+    "geometry_producer/verify_rational_geometry.py": {
+      "bytes": 15023,
+      "sha256": "689b009f0505e201bff1e0e01778025335391fd752ab7374830826806fe10420"
+    }
+  },
+  "staged_after": {
+    "geometry_producer/rational_geometry.py": {
+      "bytes": 10092,
+      "sha256": "91e62fe51e3c16e4a540445d9efa97935e374763374fce9a86340a84bfd304aa"
+    },
+    "quantization_bridge/partition_quantization.py": {
+      "bytes": 4881,
+      "sha256": "83b762fca413a05e38c3189534c029f53acc2659f3e2ee2305e6c8b5226e907f"
+    },
+    "geometry_producer/verify_rational_geometry.py": {
+      "bytes": 15023,
+      "sha256": "689b009f0505e201bff1e0e01778025335391fd752ab7374830826806fe10420"
+    }
+  },
+  "artifacts": {
+    "stdout.txt": {
+      "bytes": 99,
+      "sha256": "a13c4ffe4a7bd1daa7def1201e239c9438bda7dddd7e565dd13c2a60df6f067a"
+    },
+    "stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "verification.json": {
+      "bytes": 37633,
+      "sha256": "5712d90fb1682dcd7f09832aa0b6a5279c0dd707af19571f3ba2c243cd941bf2"
+    },
+    "child_limits.json": {
+      "bytes": 172,
+      "sha256": "9341a28b49b0fed8b9cf8961d2e29b20c5f691e7346b842be233880a74a92183"
+    }
+  },
+  "elapsed_wall_seconds": 0.16767114300455432,
+  "wall_exceeded_at_final_observation": false,
+  "timed_out": false,
+  "cpu_user_seconds": 0.125465,
+  "cpu_system_seconds": 0.021622,
+  "max_child_rss_kib": 15360
+}
