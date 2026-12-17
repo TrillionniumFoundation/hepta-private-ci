@@ -16,6 +16,8 @@ hia-native = [
     "codex-hepta-memory/hia-native",
     "codex-hepta-objective/hia-native",
     "codex-hepta-types/hia-native",
+    "dep:codex-utils-hia-native",
+    "codex-utils-hia-native/cognitive-context-delivery",
 ]
 # Agentd is the named Hepta product host for scoped cognitive mutations. This
 # default is local to the Agentd crate; ordinary Codex/App Server binaries do
@@ -89,6 +91,7 @@ codex-protocol = { workspace = true }
 codex-uds = { workspace = true }
 codex-utils-absolute-path = { workspace = true }
 codex-utils-cli = { workspace = true }
+codex-utils-hia-native = { workspace = true, optional = true }
 codex-utils-home-dir = { workspace = true }
 codex-state = { workspace = true }
 ed25519-dalek = { workspace = true }

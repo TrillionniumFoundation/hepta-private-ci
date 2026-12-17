@@ -1119,6 +1119,28 @@
       "source_revision": "72aeeb7e3b67c7246da07d2c1a0c5e85dfd15b6c",
       "source_git_blob": "411b3d0a99b4533449b533dd6c59d291d7525e3f",
       "source_sha256": "f4e5228682eaa416c9e02e31a174b8b83cb8b48fc46dd34acfc55819f5c2203b"
+    },
+    {
+      "module": "cognitive_context_delivery",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/cognitive_context_delivery.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing Agentd cognitive_context_core read-only materialization loop: after the original push and exact JSON serialization, choose drop-and-continue, keep, or keep-and-finish with byte budget before item limit. Admission, ordering, canonical owner cuts, plan receipts, learning and writes retain their original owners.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd"
+        }
+      ],
+      "raw_abi_gate": "test_cognitive_context_delivery_abi.py",
+      "source_revision": "772e92ddd239b454ef258103da67093b038d9489",
+      "source_git_blob": "e93164215207f60dd9386a15e0784e29adf4682e",
+      "source_sha256": "dc762a8de8086f9cf70e30e6ae05b8f08b6c5ff040a93cf149c2c19c00990a26"
     }
   ],
   "platform_components": [
