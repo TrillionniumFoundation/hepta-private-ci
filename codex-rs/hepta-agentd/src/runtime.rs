@@ -110,7 +110,6 @@ pub async fn run_with_shutdown(
     let objective_input_owner = config.objective_input_owner();
     let memory_federation_host_profile = config.memory_federation_host_profile();
     let (identity, registry, writer_lock) = config.into_parts();
-    let writer_lock = Arc::new(writer_lock);
     let federation_owner_layouts = registry
         .load()?
         .agents

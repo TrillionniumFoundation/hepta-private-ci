@@ -300,7 +300,7 @@ impl AgentdProductionWriterHost {
         self.attach_additional_target(final_use, Arc::new(target))
     }
 
-    async fn notes_recoverable_target(
+    pub(crate) async fn notes_recoverable_target(
         &self,
         identity: NotesTargetIdentity,
         effect: UnixStream,
