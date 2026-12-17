@@ -139,6 +139,7 @@ impl DurableInferenceControl {
             .journal_bytes
             .checked_add(encoded.len() as u64)
             .and_then(|bytes| bytes.checked_add(self.capture.pending_response_bytes()))
+            .and_then(|bytes| bytes.checked_add(self.features.pending_response_bytes()))
             .and_then(|bytes| bytes.checked_add(self.material.pending_completion_bytes()))
             .and_then(|bytes| bytes.checked_add(self.neuron.pending_completion_bytes()))
             .and_then(|bytes| bytes.checked_add(generation_reserved))

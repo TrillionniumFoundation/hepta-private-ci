@@ -48,12 +48,17 @@ pub mod generation;
 
 #[path = "native_capture_journal.rs"]
 pub mod capture;
+#[path = "neuron_feature_journal.rs"]
+pub mod feature;
+#[path = "neuron_feature_readback.rs"]
+mod feature_readback;
 #[path = "native_turn_material.rs"]
 pub mod material;
 #[path = "native_control.rs"]
 pub mod native;
 #[path = "neuron_control.rs"]
 pub mod neuron;
+pub use feature_readback::NeuronFeatureRecordQuery;
 
 #[cfg(feature = "qualification-owned-file-read")]
 #[path = "durable_control_observation.rs"]
@@ -226,6 +231,7 @@ pub enum Error {
     Io(String),
     ArithmeticOverflow,
     WriterUnavailable,
+    FeatureContract,
 }
 
 impl fmt::Display for Error {
@@ -253,6 +259,7 @@ pub struct DurableInferenceControl {
     capture: capture::NativeCaptureJournal,
     material: material::NativeTurnMaterialJournal,
     neuron: neuron::NeuronJournal,
+    features: feature::NeuronFeatureJournal,
     generation: generation::GenerationJournal,
     capacity: usize,
     journal_bytes: u64,
@@ -478,6 +485,7 @@ impl DurableInferenceControl {
             capture,
             material,
             neuron,
+            features,
             generation,
             journal_bytes,
             ..
@@ -491,6 +499,7 @@ impl DurableInferenceControl {
             capture,
             material,
             neuron,
+            features,
             generation,
             capacity,
             journal_bytes,
@@ -651,6 +660,8 @@ impl DurableInferenceControl {
         validate_identity(request_id, "request")?;
         validate_digest(&observation_digest, "observation")?;
         validate_observation(&observation)?;
+        self.features
+            .validate_settlement(request_id, &observation)?;
         let record = self.records.get(request_id).ok_or(Error::RequestNotFound)?;
         if record.revision != expected_revision {
             return Err(Error::StaleRevision);

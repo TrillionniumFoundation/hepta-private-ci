@@ -53,7 +53,10 @@ impl DurableInferenceControl {
     pub(super) fn all_reserved_bytes(&self) -> Result<u64, Error> {
         budget_io::combined_bytes(
             self.reserved_headroom_bytes,
-            self.capture.pending_response_bytes(),
+            self.capture
+                .pending_response_bytes()
+                .checked_add(self.features.pending_response_bytes())
+                .ok_or(Error::ArithmeticOverflow)?,
             self.material.pending_completion_bytes(),
             self.neuron.pending_completion_bytes(),
             self.generation.reserved_bytes()?,
@@ -95,6 +98,11 @@ impl DurableInferenceControl {
         Ok(overcommitted
             && after_reserved < current_reserved
             && committed_and_family_bytes <= MAX_JOURNAL_BYTES)
+    }
+
+    #[cfg(test)]
+    pub(super) fn held_journal_bytes_for_test(&mut self) -> Result<Vec<u8>, Error> {
+        self.held_checkpoint_bytes()
     }
 
     fn held_checkpoint_bytes(&mut self) -> Result<Vec<u8>, Error> {
@@ -180,6 +188,7 @@ impl DurableInferenceControl {
             if !self.capture.records.is_empty()
                 || !self.material.records.is_empty()
                 || !self.neuron.records.is_empty()
+                || !self.features.records.is_empty()
             {
                 self.poisoned = true;
                 return Err(Error::CorruptJournal(
@@ -217,6 +226,8 @@ impl DurableInferenceControl {
             && self.material.records == replayed.material.records
             && self.material.pending_completion_bytes()
                 == replayed.material.pending_completion_bytes()
+            && self.features.records == replayed.features.records
+            && self.features.pending_response_bytes() == replayed.features.pending_response_bytes()
             && self.neuron.records == replayed.neuron.records
             && self.neuron.reservation_owners == replayed.neuron.reservation_owners
             && self.neuron.pending_completion_bytes() == replayed.neuron.pending_completion_bytes()

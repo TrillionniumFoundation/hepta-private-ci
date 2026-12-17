@@ -123,10 +123,14 @@ impl ProcessDriver for UnixProcessDriver {
         #[cfg(target_os = "macos")]
         let mut child = child_handoff::reserve(HealthProbeIdentity::Agentd(
             AgentHealthProbeIdentity::from_spawn(spec, /*process_id*/ 0),
-        ))?
-        .spawn(&mut command)?;
+        ))
+        .map_err(|error| ProcessDriverError::before_spawn(error.to_string()))?
+        .spawn(&mut command)
+        .map_err(|error| ProcessDriverError::before_spawn(error.to_string()))?;
         #[cfg(not(target_os = "macos"))]
-        let mut child = command.spawn()?;
+        let mut child = command
+            .spawn()
+            .map_err(|error| ProcessDriverError::before_spawn(error.to_string()))?;
         let agent_control = AgentHealthProbeIdentity::from_spawn(spec, child.id());
         let health_probe =
             match HealthProbe::spawn(HealthProbeIdentity::Agentd(agent_control.clone())) {

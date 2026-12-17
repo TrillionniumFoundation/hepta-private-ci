@@ -44,7 +44,6 @@ struct BlockingMetadataFileSystem {
     inner: Arc<dyn ExecutorFileSystem>,
     calls: Arc<BlockingMetadataCalls>,
     first_probe: PathUri,
-    skill_roots: [PathUri; 3],
 }
 
 struct BlockingMetadataCalls {
@@ -59,7 +58,7 @@ impl Default for BlockingMetadataCalls {
         Self {
             paths: Mutex::new(Vec::new()),
             started: Notify::new(),
-            release_first: Semaphore::new(0),
+            release_first: Semaphore::new(/*permits*/ 0),
             release: Semaphore::new(0),
         }
     }
@@ -140,18 +139,7 @@ impl ExecutorFileSystem for BlockingMetadataFileSystem {
                 .await
                 .expect("metadata release semaphore")
                 .forget();
-            if self.skill_roots.contains(path) {
-                Ok(FileMetadata {
-                    is_directory: true,
-                    is_file: false,
-                    is_symlink: false,
-                    size: 0,
-                    created_at_ms: 0,
-                    modified_at_ms: 0,
-                })
-            } else {
-                Err(std::io::Error::from(std::io::ErrorKind::NotFound))
-            }
+            self.inner.get_metadata(path, options, sandbox).await
         })
     }
 
@@ -624,8 +612,11 @@ async fn repo_ancestry_limits_concurrent_probes_and_preserves_order() {
     }
     fs::create_dir_all(&cwd).expect("create nested cwd");
 
-    let expected_roots = [0, CONCURRENCY_LIMIT / 2, CONCURRENCY_LIMIT]
-        .map(|index| directories[index].join(".agents/skills"));
+    let expected_roots = [0, CONCURRENCY_LIMIT / 2, CONCURRENCY_LIMIT].map(|index| {
+        let path = directories[index].join(".agents/skills");
+        fs::create_dir_all(&path).expect("create repo skill root");
+        path
+    });
     let expected_probes = directories
         .iter()
         .map(|directory| PathUri::from_abs_path(&directory.join(".agents/skills")))
@@ -635,7 +626,6 @@ async fn repo_ancestry_limits_concurrent_probes_and_preserves_order() {
         inner: Arc::clone(&LOCAL_FS),
         calls: Arc::clone(&calls),
         first_probe: expected_probes[0].clone(),
-        skill_roots: expected_roots.each_ref().map(PathUri::from_abs_path),
     });
 
     let assertions = async {

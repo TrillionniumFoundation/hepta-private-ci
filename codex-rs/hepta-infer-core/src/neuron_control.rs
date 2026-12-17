@@ -218,7 +218,7 @@ impl DurableInferenceControl {
     }
 
     /// Missing and unavailable are distinct. No poison path returns None.
-    pub fn neuron_feature_record(
+    pub(super) fn neuron_feature_record_by_id(
         &self,
         request_id: &str,
     ) -> Result<Option<&NeuronFeatureRecordV1>, Error> {

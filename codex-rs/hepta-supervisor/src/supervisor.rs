@@ -313,6 +313,8 @@ impl<D: ProcessDriver> Supervisor<D> {
         if crate::lease::read_lease(record.layout.run_root())?.is_some() {
             return Err(SupervisorError::UnresolvedLease(agent_id.clone()));
         }
+        crate::process_exit_witness::ensure_startable(record.layout.run_root(), agent_id)
+            .map_err(crate::process_exit_recovery::fault)?;
         if !matches!(
             record.lifecycle.lifecycle,
             AgentLifecycle::Stopped | AgentLifecycle::Failed
