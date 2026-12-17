@@ -155,8 +155,7 @@ async fn retained_signed_body_hash_matches_original_agentd_wire_projection()
                 config.identity(),
                 &body,
                 config.identity().spawn_generation,
-            )?;
-            assert_eq!(original_payload, serde_json::to_vec(&body)?);
+            );
             let mut ingress = AuthBusObjectiveIngress {
                 issuer_id: "composition-original-issuer".to_string(),
                 key_epoch: 3,
@@ -166,12 +165,26 @@ async fn retained_signed_body_hash_matches_original_agentd_wire_projection()
                 signature_hex: "ab".repeat(64),
                 body,
             };
+            let raw = serde_json::to_string(&ingress)?;
+            if ingress
+                .body
+                .runtime_body_digest
+                .bytes()
+                .any(|byte| byte.is_ascii_uppercase())
+            {
+                // The original shared Digest32 parser requires lowercase. Both
+                // the daemon projection and structural sender reject this case.
+                assert!(original_payload.is_err());
+                assert!(ObjectiveSenderRequest::from_original(raw, origin.clone()).is_err());
+                continue;
+            }
+            let original_payload = original_payload?;
+            assert_eq!(original_payload, serde_json::to_vec(&ingress.body)?);
             let claims = crate::authbus_objective_claims(config.identity(), &ingress)?;
             assert_eq!(
                 claims.payload_digest,
                 codex_hepta_types::Digest32::of_bytes(&original_payload)
             );
-            let raw = serde_json::to_string(&ingress)?;
             let retained = ObjectiveSenderRequest::from_original(raw.clone(), origin.clone())?;
             assert_eq!(
                 retained.identity().signed_body_sha256,
