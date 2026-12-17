@@ -23,6 +23,22 @@ use crate::ProductionTargetOutcome;
 use crate::ProductionTerminalObservation;
 use crate::ProductionTerminalObservationFuture;
 
+#[path = "production_notes_previous.rs"]
+mod previous;
+pub use previous::ProductionNotesRecoveryTarget;
+#[path = "production_notes_read.rs"]
+mod read;
+pub use read::NotesDocumentState;
+pub use read::ProductionNotesObserver;
+#[path = "production_notes_fence.rs"]
+mod fence;
+pub use fence::NOTES_FENCE_TOPIC_V1;
+pub(crate) use fence::NotesFenceProof;
+pub(crate) use fence::cancellation_payload;
+pub(crate) use fence::fence_settlement_reference;
+pub(crate) use fence::is_notes_topic;
+pub(crate) use fence::verify_fence_settlement;
+
 pub const NOTES_REPLACE_TOPIC_V1: &str = "trill.notes.replace.v1";
 pub const NOTES_REQUEST_MAX_BYTES: usize = 8192;
 pub const NOTES_RESPONSE_MAX_BYTES: usize = 2048;
@@ -75,6 +91,12 @@ impl NotesTargetIdentity {
     }
 }
 
+/// A narrowed recovery descriptor that cannot carry document effects.
+/// Implementations retain only the original inherited recovery endpoint.
+pub trait NotesRecoveryChannel: Send + Sync {
+    fn exchange(&self, request: &[u8]) -> Result<Vec<u8>, String>;
+}
+
 /// An already-private, inherited application channel. Implementations perform
 /// the exact write and bounded response read synchronously, without reconnect,
 /// replay, detached work, or retaining borrowed request bytes. `invalidate`
@@ -82,6 +104,11 @@ impl NotesTargetIdentity {
 pub trait NotesPrivateChannel: Send + Sync {
     fn exchange(&self, request: &[u8]) -> Result<Vec<u8>, String>;
     fn invalidate(&self);
+    /// Return a descriptor capability without access to the effect endpoint.
+    /// Legacy channels do not implicitly acquire a recovery capability.
+    fn recovery_handle(&self) -> Result<Arc<dyn NotesRecoveryChannel>, String> {
+        Err("Notes recovery-only capability was not supplied".into())
+    }
     /// A separately inherited recovery datagram lane. It accepts observation
     /// and exact durable-receipt retirement, never effect payloads. Legacy
     /// single-stream compositions explicitly have no recovery fallback.
@@ -108,7 +135,7 @@ enum ReplaceAction {
     ReplaceNote,
 }
 
-#[derive(Deserialize)]
+#[derive(Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 struct NotesResponse {
     schema_version: u16,
@@ -118,7 +145,7 @@ struct NotesResponse {
     result: NotesResult,
 }
 
-#[derive(Deserialize)]
+#[derive(Deserialize, Serialize)]
 #[serde(tag = "status", rename_all = "snake_case", deny_unknown_fields)]
 enum NotesResult {
     Applied {
@@ -135,7 +162,7 @@ enum NotesResult {
     },
 }
 
-#[derive(Deserialize)]
+#[derive(Deserialize, Serialize)]
 #[serde(rename_all = "snake_case")]
 enum NotAppliedReason {
     RevisionConflict,
@@ -302,6 +329,14 @@ pub(crate) struct NotesTerminalReceipt {
 
 impl NotesTerminalReceipt {
     pub(crate) fn from_json(payload: &str, evidence: &str) -> Result<Self, String> {
+        if payload.is_empty() || payload.len() > NOTES_REQUEST_MAX_BYTES {
+            return Err("Notes terminal original payload bound".into());
+        }
+        let value: serde_json::Value =
+            serde_json::from_str(payload).map_err(|_| "invalid Notes payload")?;
+        if value["action"] == "fence_note_operation" {
+            return fence::terminal_receipt(payload, evidence);
+        }
         let parsed: NotesReplace =
             serde_json::from_str(payload).map_err(|_| "invalid Notes payload")?;
         let parsed = parse_replace(&parsed.target, payload)?;
@@ -367,6 +402,10 @@ impl ProductionOutboxTarget for ProductionNotesTarget {
     fn dispatch<'a>(&'a self, request: ProductionDispatchRequest) -> ProductionDispatchFuture<'a> {
         // This entire exchange happens in the original synchronous FinalUse
         // consumer entry. Constructing an unpolled future cannot defer effect.
+        if request.topic == NOTES_FENCE_TOPIC_V1 {
+            let outcome = self.dispatch_fence(request);
+            return Box::pin(async move { outcome });
+        }
         let outcome = match self.decode(&request) {
             Err(reason) => ProductionTargetOutcome::Rejected { reason },
             Ok(parsed) => match self
@@ -421,7 +460,11 @@ impl FinalUseProductionOutboxTarget for ProductionNotesTarget {
         permit: &crate::NotesRetirementPermit,
     ) -> Result<crate::ProductionRetirementAck, String> {
         let request = permit.request();
-        self.decode(request)?;
+        if request.topic == NOTES_FENCE_TOPIC_V1 {
+            self.decode_fence(request)?;
+        } else {
+            self.decode(request)?;
+        }
         let receipt = NotesTerminalReceipt::from_json(&request.payload_json, permit.receipt())?;
         if receipt.outcome() != crate::LocalReconcileOutcome::Committed {
             return Err("only an applied Notes receipt occupies retirement capacity".to_string());
@@ -472,6 +515,10 @@ impl FinalUseProductionOutboxTarget for ProductionNotesTarget {
         &'a self,
         request: &'a ProductionDispatchRequest,
     ) -> ProductionTerminalObservationFuture<'a> {
+        if request.topic == NOTES_FENCE_TOPIC_V1 {
+            let observation = self.observe_fence(request);
+            return Box::pin(async move { observation });
+        }
         let observation = match self.decode(request) {
             Err(reason) => ProductionTerminalObservation::Unavailable { reason },
             Ok(parsed) => {

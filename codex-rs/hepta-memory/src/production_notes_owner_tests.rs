@@ -279,3 +279,11 @@ async fn inherited_notes_settlement_preserves_complete_receipt_under_successor_f
     assert_eq!(generation, 2);
     Ok(())
 }
+
+#[path = "production_notes_cancellation_owner_tests.rs"]
+mod cancellation;
+#[path = "production_notes_read_fence_tests.rs"]
+mod read_floor;
+
+#[path = "production_notes_previous_tests.rs"]
+mod previous;
