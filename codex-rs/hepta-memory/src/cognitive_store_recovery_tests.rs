@@ -711,3 +711,47 @@ async fn graceful_close_retains_store_fence_until_sqlite_connections_finish() {
     );
     recovered.close().await;
 }
+
+#[tokio::test]
+async fn retirement_schema_oracle_rejects_legacy_cut_before_recovery_io() {
+    let temp = TempDir::new().expect("temp dir");
+    let owner = agent_id(235);
+    let (store, _, _) = seeded(&temp, &owner).await;
+    let current = store.recovery_anchor().await.expect("schema20 current cut");
+    assert_eq!(
+        current.schema_digest.as_str(),
+        "67e37483d8290390cd8e47d2e0f8aff300cdf0621cb7e71183b354e9dec5747d"
+    );
+    // This is a negative lineage input, not an authenticated legacy witness.
+    // Only the schema digest is changed; current state/owner/profile stay exact.
+    let mut legacy_schema = current.clone();
+    legacy_schema.schema_digest =
+        Sha256Digest::parse("671f11ffb2885d55c549a33a7aeead91f5ba0daf0301026d9ee7790825e314cb")
+            .expect("the exact original19 schema digest");
+    store.close().await;
+
+    let owner_layout = layout(&temp, &owner);
+    let before = capture_recovery_tree(owner_layout.cognitive_root());
+    let rejected = CognitiveStore::open_with_recovery(
+        &owner_layout,
+        CognitiveRecoveryRequirement::ExactCurrentCut(&legacy_schema),
+        &recovery_authority(&owner),
+        &RecoveryVerifier,
+    )
+    .await;
+    assert!(matches!(
+        rejected,
+        Err(CognitiveRecoveryError::Invalid(reason))
+            if reason == "unsupported cognitive recovery profile or schema"
+    ));
+    assert_eq!(capture_recovery_tree(owner_layout.cognitive_root()), before);
+
+    let reopened = CognitiveStore::open(&owner_layout)
+        .await
+        .expect("unchanged schema20 store reopens");
+    assert_eq!(
+        reopened.recovery_anchor().await.expect("same current cut"),
+        current
+    );
+    reopened.close().await;
+}
