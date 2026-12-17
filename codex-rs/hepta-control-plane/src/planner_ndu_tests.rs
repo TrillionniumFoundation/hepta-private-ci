@@ -218,21 +218,28 @@ fn expired_snapshot_cannot_become_a_plan_despite_valid_ndu_scores() {
     );
 }
 
-
-fn scalarized_fixture(weights: [i64; 2]) -> (
+fn scalarized_fixture(
+    weights: [i64; 2],
+) -> (
     GlobalStateSnapshotV1,
     PreparedPlanInputV1,
     NduPlanningInputV1,
 ) {
     let (snapshot, _, mut input) = fixture();
-    input.profile.dimensions.push((id("latency"), AxisDirection::Minimize));
+    input
+        .profile
+        .dimensions
+        .push((id("latency"), AxisDirection::Minimize));
     input.policy = legacy_evaluation_policy(&input.profile).expect("two-axis policy");
     input.scalarization = Some(ScalarizationProfile {
         profile_id: id("registered-context-tradeoff"),
         weights: ["coverage", "latency"]
             .into_iter()
             .zip(weights)
-            .map(|(axis, value)| AxisValue { axis: id(axis), value: FixedQ32::from_raw(value) })
+            .map(|(axis, value)| AxisValue {
+                axis: id(axis),
+                value: FixedQ32::from_raw(value),
+            })
             .collect(),
     });
     for contribution in &mut input.contributions.contributions {
@@ -259,22 +266,40 @@ fn scalarized_fixture(weights: [i64; 2]) -> (
 fn scalarized_frontier_composes_winners_ties_and_negative_scores_into_the_real_planner() {
     let quarter = FixedQ32::ONE.raw() / 4;
     for (weights, read_score, chosen, disposition, projected) in [
-        ([3 * quarter, quarter], 2 * quarter, Some("read-context"),
-         EvaluationDisposition::ScalarizedRecommendation,
-         PlanningEvaluationDispositionV1::ScalarizedRecommendation),
-        ([2 * quarter, 2 * quarter], 0, None,
-         EvaluationDisposition::ScalarizationTieRequiresSlowPath,
-         PlanningEvaluationDispositionV1::ScalarizationTieRequiresSlowPath),
-        ([quarter, 3 * quarter], -2 * quarter, Some("abstain"),
-         EvaluationDisposition::ScalarizedRecommendation,
-         PlanningEvaluationDispositionV1::ScalarizedRecommendation),
+        (
+            [3 * quarter, quarter],
+            2 * quarter,
+            Some("read-context"),
+            EvaluationDisposition::ScalarizedRecommendation,
+            PlanningEvaluationDispositionV1::ScalarizedRecommendation,
+        ),
+        (
+            [2 * quarter, 2 * quarter],
+            0,
+            None,
+            EvaluationDisposition::ScalarizationTieRequiresSlowPath,
+            PlanningEvaluationDispositionV1::ScalarizationTieRequiresSlowPath,
+        ),
+        (
+            [quarter, 3 * quarter],
+            -2 * quarter,
+            Some("abstain"),
+            EvaluationDisposition::ScalarizedRecommendation,
+            PlanningEvaluationDispositionV1::ScalarizedRecommendation,
+        ),
     ] {
         let (snapshot, prepared, input) = scalarized_fixture(weights);
-        let policy_digest = canonical_ndu_planning_policy_digest(&input).expect("registered policy");
-        let result = evaluate_prepared_plan_with_ndu(&snapshot, &prepared, input, /*now_micros*/ 110)
-            .expect("actual owner scalarization and planner composition");
+        let policy_digest =
+            canonical_ndu_planning_policy_digest(&input).expect("registered policy");
+        let result =
+            evaluate_prepared_plan_with_ndu(&snapshot, &prepared, input, /*now_micros*/ 110)
+                .expect("actual owner scalarization and planner composition");
         let expected_candidate = chosen.map(id);
-        let scored: Vec<_> = result.ndu_evaluation.base.pareto_frontier.iter()
+        let scored: Vec<_> = result
+            .ndu_evaluation
+            .base
+            .pareto_frontier
+            .iter()
             .map(|candidate| (candidate.candidate_id.clone(), candidate.scalar_score))
             .collect();
         assert_eq!(
@@ -288,8 +313,10 @@ fn scalarized_frontier_composes_winners_ties_and_negative_scores_into_the_real_p
                 result.plan.ndu_evaluation_digest(),
             ),
             (
-                vec![(id("abstain"), Some(FixedQ32::ZERO)),
-                     (id("read-context"), Some(FixedQ32::from_raw(read_score)))],
+                vec![
+                    (id("abstain"), Some(FixedQ32::ZERO)),
+                    (id("read-context"), Some(FixedQ32::from_raw(read_score)))
+                ],
                 disposition,
                 expected_candidate.as_ref(),
                 expected_candidate.as_ref(),
@@ -299,9 +326,15 @@ fn scalarized_frontier_composes_winners_ties_and_negative_scores_into_the_real_p
             ),
         );
         assert!(!result.plan.authority().grants_any());
-        let requests = request_execution_grants(&snapshot, &prepared, &result.plan, /*now_micros*/ 110);
+        let requests =
+            request_execution_grants(&snapshot, &prepared, &result.plan, /*now_micros*/ 110);
         match expected_candidate {
-            Some(_) => assert!(requests.expect("read-only scalarized plan").requests().is_empty()),
+            Some(_) => assert!(
+                requests
+                    .expect("read-only scalarized plan")
+                    .requests()
+                    .is_empty()
+            ),
             None => assert_eq!(requests, Err(PlannerError::NoAdvisoryChoice)),
         }
     }
@@ -312,7 +345,10 @@ fn invalid_registered_scalarization_returns_the_original_error_without_a_plan() 
     let one = FixedQ32::ONE.raw();
     for (weights, error) in [
         ([one, one], NduError::IncompleteScalarization),
-        ([-1, one + 1], NduError::InvalidWeight("coverage".to_owned())),
+        (
+            [-1, one + 1],
+            NduError::InvalidWeight("coverage".to_owned()),
+        ),
     ] {
         let (snapshot, prepared, input) = scalarized_fixture(weights);
         assert_eq!(

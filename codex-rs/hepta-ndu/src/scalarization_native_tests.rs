@@ -89,13 +89,14 @@ fn scalarization_full_signed_values_rounding_and_ties_match_original_complete_ro
             let scalarization = weights(&profile, &[first, one - first]);
             for left in extremes {
                 for right in extremes {
-                    let mut native = candidates(&[
-                        vec![Some(left), Some(right)],
-                        vec![Some(right), Some(left)],
-                    ]);
+                    let mut native =
+                        candidates(&[vec![Some(left), Some(right)], vec![Some(right), Some(left)]]);
                     let mut original = native.clone();
-                    let expected =
-                        crate::scoring::score_frontier(&mut original, &profile, scalarization.clone());
+                    let expected = crate::scoring::score_frontier(
+                        &mut original,
+                        &profile,
+                        scalarization.clone(),
+                    );
                     let actual = score_frontier(&mut native, &profile, scalarization.clone());
                     assert_eq!((actual, native), (expected, original));
                 }
@@ -132,12 +133,13 @@ fn normalization_and_weight_lookup_keep_original_typed_errors() {
     let valid = weights(&profile, &[FixedQ32::ONE.raw(), 0]);
     let mut duplicate = valid.clone();
     duplicate.weights[1] = duplicate.weights[0].clone();
-    let mut absent = valid.clone();
+    let mut absent = valid;
     absent.weights.pop();
     for scalarization in [duplicate, absent] {
         let mut native = candidates(&[vec![Some(1), Some(2)]]);
         let mut original = native.clone();
-        let expected = crate::scoring::score_frontier(&mut original, &profile, scalarization.clone());
+        let expected =
+            crate::scoring::score_frontier(&mut original, &profile, scalarization.clone());
         let actual = score_frontier_with(&mut native, &profile, scalarization, |_, _, _| {
             panic!("normalization errors must precede native invocation")
         });
@@ -148,7 +150,8 @@ fn normalization_and_weight_lookup_keep_original_typed_errors() {
         scalarization.weights[1].axis = StableId::new("unknown-axis").expect("valid identity");
         let mut native = candidates(&[vec![Some(i64::MIN), None]]);
         let mut original = native.clone();
-        let expected = crate::scoring::score_frontier(&mut original, &profile, scalarization.clone());
+        let expected =
+            crate::scoring::score_frontier(&mut original, &profile, scalarization.clone());
         let actual = score_frontier(&mut native, &profile, scalarization);
         assert_eq!((actual, native), (expected, original));
     }
@@ -160,23 +163,40 @@ fn scalarization_boundary_errors_leave_every_original_score_and_payload_unchange
     let scalarization = weights(&profile, &[FixedQ32::ONE.raw()]);
     let initial = candidates(&[vec![Some(10)], vec![Some(20)], vec![Some(30)]]);
     let reply = [1_u64, 3, 1, 0, 3, 3, 1, 3, 1, 10, 20, 30];
-    for (field, value) in [(0, 2), (1, 4), (2, 2), (3, 99), (4, 4), (5, 0), (6, 0),
-                           (7, 1), (8, 2)] {
+    for (field, value) in [
+        (0, 2),
+        (1, 4),
+        (2, 2),
+        (3, 99),
+        (4, 4),
+        (5, 0),
+        (6, 0),
+        (7, 1),
+        (8, 2),
+    ] {
         let mut changed = reply;
         changed[field] = value;
         let mut native = initial.clone();
-        let result = score_frontier_with(&mut native, &profile, scalarization.clone(), |_, output, _| {
-            for (chunk, value) in output.chunks_exact_mut(8).zip(changed) {
-                chunk.copy_from_slice(&value.to_le_bytes());
-            }
-            Ok(output.len() as u32)
-        });
+        let result = score_frontier_with(
+            &mut native,
+            &profile,
+            scalarization.clone(),
+            |_, output, _| {
+                for (chunk, value) in output.chunks_exact_mut(8).zip(changed) {
+                    chunk.copy_from_slice(&value.to_le_bytes());
+                }
+                Ok(output.len() as u32)
+            },
+        );
         assert!(matches!(result, Err(NduError::NativeBoundary(_))));
         assert_eq!(native, initial);
     }
     for response in [Err(NativeAbiError::InvalidRequest), Ok(8)] {
         let mut native = initial.clone();
-        let result = score_frontier_with(&mut native, &profile, scalarization.clone(), |_, _, _| response);
+        let result =
+            score_frontier_with(&mut native, &profile, scalarization.clone(), |_, _, _| {
+                response
+            });
         assert!(matches!(result, Err(NduError::NativeBoundary(_))));
         assert_eq!(native, initial);
     }
@@ -186,12 +206,17 @@ fn scalarization_boundary_errors_leave_every_original_score_and_payload_unchange
         [1, 3, 1, 4, 1, 1, 0, 0, 0, 10, 0, 0],
     ] {
         let mut native = initial.clone();
-        let result = score_frontier_with(&mut native, &profile, scalarization.clone(), |_, output, _| {
-            for (chunk, value) in output.chunks_exact_mut(8).zip(reply) {
-                chunk.copy_from_slice(&value.to_le_bytes());
-            }
-            Ok(output.len() as u32)
-        });
+        let result = score_frontier_with(
+            &mut native,
+            &profile,
+            scalarization.clone(),
+            |_, output, _| {
+                for (chunk, value) in output.chunks_exact_mut(8).zip(reply) {
+                    chunk.copy_from_slice(&value.to_le_bytes());
+                }
+                Ok(output.len() as u32)
+            },
+        );
         assert!(matches!(result, Err(NduError::NativeBoundary(_))));
         assert_eq!(native, initial);
     }

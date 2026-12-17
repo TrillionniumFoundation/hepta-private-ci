@@ -110,11 +110,7 @@ fn score_frontier_with(
     let decoded = decode_reply(frontier, profile, &weights, &words)?;
     // A valid domain error commits only the original completed prefix. The
     // failing candidate and its successors retain their previous score values.
-    for (candidate, score) in frontier
-        .iter_mut()
-        .zip(&words[9..])
-        .take(decoded.completed)
-    {
+    for (candidate, score) in frontier.iter_mut().zip(&words[9..]).take(decoded.completed) {
         candidate.scalar_score = Some(FixedQ32::from_raw(*score as i64));
     }
     decoded.result
@@ -133,11 +129,15 @@ fn decode_reply(
     }
     let status = words[3];
     if words[4] > n as u64 {
-        return Err(boundary("native NDU scalarization completed prefix is invalid"));
+        return Err(boundary(
+            "native NDU scalarization completed prefix is invalid",
+        ));
     }
     let completed = words[4] as usize;
     if words[9 + completed..].iter().any(|word| *word != 0) {
-        return Err(boundary("native NDU scalarization has uncompleted score bytes"));
+        return Err(boundary(
+            "native NDU scalarization has uncompleted score bytes",
+        ));
     }
     let ci = words[5];
     let ai = words[6];
@@ -147,7 +147,9 @@ fn decode_reply(
     let result = match status {
         0 => {
             if n == 0 || completed != n || ci != n as u64 || ai != d as u64 {
-                return Err(boundary("native NDU scalarization success shape is invalid"));
+                return Err(boundary(
+                    "native NDU scalarization success shape is invalid",
+                ));
             }
             let maximum = words[9..]
                 .iter()
@@ -169,7 +171,10 @@ fn decode_reply(
                 return Err(boundary("native NDU scalarization winner binding differs"));
             }
             if winner == 0 {
-                Ok((EvaluationDisposition::ScalarizationTieRequiresSlowPath, None))
+                Ok((
+                    EvaluationDisposition::ScalarizationTieRequiresSlowPath,
+                    None,
+                ))
             } else {
                 Ok((
                     EvaluationDisposition::ScalarizedRecommendation,
@@ -179,36 +184,50 @@ fn decode_reply(
         }
         1 | 2 => {
             if completed != 0 || ci != n as u64 || ai >= d as u64 {
-                return Err(boundary("native NDU scalarization weight error shape is invalid"));
+                return Err(boundary(
+                    "native NDU scalarization weight error shape is invalid",
+                ));
             }
             let axis = &profile.dimensions[ai as usize].0;
             let weight = weights.get(axis);
             if status == 1 {
                 if weight.is_some() {
-                    return Err(boundary("native NDU scalarization missing weight is present"));
+                    return Err(boundary(
+                        "native NDU scalarization missing weight is present",
+                    ));
                 }
                 Err(NduError::IncompleteScalarization)
             } else {
                 if weight.is_none_or(|weight| (FixedQ32::ZERO..=FixedQ32::ONE).contains(weight)) {
-                    return Err(boundary("native NDU scalarization invalid weight is not invalid"));
+                    return Err(boundary(
+                        "native NDU scalarization invalid weight is not invalid",
+                    ));
                 }
                 Err(NduError::InvalidWeight(axis.to_string()))
             }
         }
         3 | 6 => {
             if completed != 0 || ci != n as u64 || ai != d as u64 || (status == 6 && n != 0) {
-                return Err(boundary("native NDU scalarization incomplete shape is invalid"));
+                return Err(boundary(
+                    "native NDU scalarization incomplete shape is invalid",
+                ));
             }
             Err(NduError::IncompleteScalarization)
         }
         4 | 5 => {
             if completed >= n || ci != completed as u64 || ai >= d as u64 {
-                return Err(boundary("native NDU scalarization row error shape is invalid"));
+                return Err(boundary(
+                    "native NDU scalarization row error shape is invalid",
+                ));
             }
             if status == 4 {
                 let candidate = &frontier[completed];
                 let axis = &profile.dimensions[ai as usize].0;
-                if candidate.utility.binary_search_by(|value| value.axis.cmp(axis)).is_ok() {
+                if candidate
+                    .utility
+                    .binary_search_by(|value| value.axis.cmp(axis))
+                    .is_ok()
+                {
                     return Err(boundary("native NDU scalarization missing axis is present"));
                 }
                 Err(NduError::MissingAxis {
