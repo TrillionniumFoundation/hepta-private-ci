@@ -5,6 +5,7 @@ use crate::ArtifactManifest;
 use crate::CellParameterBundleManifestV1;
 use crate::TypedRoleArtifactEvidenceV1;
 use crate::TypedRoleArtifactOwnerV1;
+use crate::test_support::artifact_test_dir;
 use codex_hepta_types::CellCapabilityProfileV1;
 use codex_hepta_types::CellPersistenceClassV1;
 use codex_hepta_types::CellRoleV1;
@@ -13,8 +14,6 @@ use codex_hepta_types::CellUpdateModeV1;
 use codex_hepta_types::Generation;
 use ed25519_dalek::SigningKey;
 use pretty_assertions::assert_eq;
-use std::sync::atomic::AtomicU64;
-use std::sync::atomic::Ordering;
 
 fn id(value: &str) -> StableId {
     StableId::new(value).expect("stable id")
@@ -126,15 +125,9 @@ impl RoleQualificationStepExecutorV1 for FixtureExecutor {
 
 fn setup() -> (
     ProductionRoleQualificationOwnerV1<FixtureExecutor>,
-    std::path::PathBuf,
+    tempfile::TempDir,
 ) {
-    static NEXT_FIXTURE: AtomicU64 = AtomicU64::new(0);
-    let root = std::env::temp_dir().join(format!(
-        "hepta-production-role-qualification-{}",
-        NEXT_FIXTURE.fetch_add(1, Ordering::Relaxed)
-    ));
-    let _ = std::fs::remove_dir_all(&root);
-    std::fs::create_dir_all(&root).expect("artifact root");
+    let root = artifact_test_dir();
     let artifact_relative = std::path::PathBuf::from("representation.bundle");
     let bytes = b"representation-parameter-bundle-v1";
     let mut definition = definition();
@@ -171,7 +164,7 @@ fn setup() -> (
     let artifact_write = artifact_owner
         .write_candidate(
             id("write.rep"),
-            &root,
+            root.path(),
             &artifact_relative,
             &registry,
             &manifest.artifact_id,
@@ -180,7 +173,8 @@ fn setup() -> (
             None,
         )
         .expect("write artifact");
-    let artifact_file = std::fs::File::open(root.join(&artifact_relative)).expect("artifact file");
+    let artifact_file =
+        std::fs::File::open(root.path().join(&artifact_relative)).expect("artifact file");
     let (loaded_bytes, artifact_load) = artifact_owner
         .load_candidate(
             id("load.rep"),
@@ -206,7 +200,7 @@ fn setup() -> (
             None,
         )
         .expect("genesis");
-    let state_path = root.join("state.snapshot");
+    let state_path = root.path().join("state.snapshot");
     state_owner.persist(&state_path).expect("state snapshot");
 
     let typed_owner = TypedRoleArtifactOwnerV1::new(id("typed.owner.rep")).expect("typed owner");
@@ -227,7 +221,7 @@ fn setup() -> (
         artifact_owner,
         artifact_write,
         registry,
-        &root,
+        root.path(),
         artifact_relative,
         state_owner,
         state_path,
@@ -260,7 +254,8 @@ fn qualification_owner_reloads_cas_commits_runtime_state_and_restarts() {
         .expect("restart");
     assert!(restart.recovered);
     assert!(!restart.no_resurrection_verified);
-    std::fs::remove_dir_all(root).expect("cleanup");
+    drop(owner);
+    root.close().expect("cleanup");
 }
 
 #[test]
@@ -281,5 +276,6 @@ fn qualification_owner_rollback_uses_checkpoint_owner_and_rejects_unsupported_fa
         owner.exercise_fault(RoleQualificationFaultKindV1::PowerLossRecovery),
         Err(RoleQualificationOwnerErrorV1::FaultUnavailable)
     );
-    std::fs::remove_dir_all(root).expect("cleanup");
+    drop(owner);
+    root.close().expect("cleanup");
 }
