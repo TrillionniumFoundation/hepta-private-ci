@@ -422,8 +422,8 @@ symbol = "AuthorityLeaseVerifier::verify_use"
 call_pattern = '\bverifier\s*\.\s*verify_use\s*\('
 definition_path = "codex-rs/hepta-contracts/src/authority_lease.rs"
 definition_markers = ["pub struct AuthorityLeaseVerifier", "pub fn verify_use(", "LeaseVerifiedUseToken"]
-product_callers = ["codex-rs/hepta-fleet/src/authority_port.rs"]
-caller_markers = ["AuthorityLeaseVerifier", ".verify_use(", "FleetAuthorityPort"]
+product_callers = ["codex-rs/hepta-fleet/src/authority_port.rs", "codex-rs/hepta-agentd/src/deployment_issuer_root.rs"]
+caller_markers = ["AuthorityLeaseVerifier", ".verify_use("]
 
 [[boundary]]
 id = "authority_lease_delivery"
@@ -444,10 +444,11 @@ caller_markers = []
 [[boundary]]
 id = "authority_lease_dispatch_raw"
 symbol = "AuthorityLeaseVerifier::with_dispatch_boundary"
+receiver_type = "AuthorityLeaseVerifier"
 definition_path = "codex-rs/hepta-contracts/src/authority_lease.rs"
 definition_markers = ["pub fn with_dispatch_boundary", "with_dispatch_boundary_witness", "dispatch_boundary"]
-product_callers = []
-caller_markers = []
+product_callers = ["codex-rs/hepta-agentd/src/deployment_issuer_root.rs"]
+caller_markers = ["AuthorityLeaseVerifier", ".with_dispatch_boundary(", "ProtectedLease"]
 
 [[boundary]]
 id = "authority_lease_dispatch_witness"
@@ -805,3 +806,32 @@ forbidden = [
   ".settle(",
   "unwrap_or(0)",
 ]
+
+# Preserve the original Fleet-specific caller markers at the same exact source.
+[[protected_file]]
+path = "codex-rs/hepta-fleet/src/authority_port.rs"
+required = [
+  "AuthorityLeaseVerifier",
+  ".verify_use(",
+  "FleetAuthorityPort",
+]
+forbidden = []
+
+# The admitted Root factory uses the same verifier for exact revision and dispatch.
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/deployment_issuer_root.rs"
+required = [
+  "pub(super) struct ProtectedLease",
+  "verifier: AuthorityLeaseVerifier",
+  ".read_lease(&self.id)",
+  "lease.revision != self.revision",
+  "principal_id: binding.subject_id.clone()",
+  "operation_class: \"runtime.agentd.production_operation\".into()",
+  "destination_id: binding.destination_id.clone()",
+  "scope_sha256: binding.scope_sha256",
+  "payload_sha256: binding.payload_sha256",
+  ".verify_use(&self.id, self.revision, &expected)",
+  ".with_dispatch_boundary(token, &expected, || {",
+  "dispatch(lease.authority_epoch, lease.expires_at_unix_ms)",
+]
+forbidden = []
