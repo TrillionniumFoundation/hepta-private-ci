@@ -1,6 +1,7 @@
 #[cfg(not(windows))]
 use std::fs;
 use std::fs::File;
+#[cfg(not(windows))]
 use std::fs::OpenOptions;
 use std::io::Read;
 use std::io::Write;

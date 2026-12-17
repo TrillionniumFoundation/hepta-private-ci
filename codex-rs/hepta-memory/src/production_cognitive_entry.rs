@@ -77,7 +77,14 @@ impl ProductionDurableWriter {
                     .await
                     .map_err(ProductionWriterError::Durability)?;
                 return self
-                    .reject_cognitive_entry(receipt, entered, error, "claim")
+                    .reject_cognitive_entry(
+                        receipt,
+                        request,
+                        entered,
+                        dispatch_event_id,
+                        error,
+                        "claim",
+                    )
                     .await;
             }
         };
@@ -149,8 +156,15 @@ impl ProductionDurableWriter {
                     .settle(false)
                     .await
                     .map_err(ProductionWriterError::Durability)?;
-                self.reject_cognitive_entry(receipt, entered, error, "settlement entry")
-                    .await
+                self.reject_cognitive_entry(
+                    receipt,
+                    request,
+                    entered,
+                    dispatch_event_id,
+                    error,
+                    "settlement entry",
+                )
+                .await
             }
         }
     }
@@ -158,7 +172,9 @@ impl ProductionDurableWriter {
     async fn reject_cognitive_entry(
         &self,
         receipt: &ProductionQueuedReceipt,
+        request: &ProductionDispatchRequest,
         entered: &DurableDispatchClaim,
+        dispatch_event_id: &str,
         error: FinalUseError,
         stage: &str,
     ) -> Result<ProductionTargetOutcome, ProductionWriterError> {
@@ -167,7 +183,8 @@ impl ProductionDurableWriter {
         // never comes here and leaves the durable entered claim Indeterminate.
         if self
             .settle_pre_dispatch_rejection(
-                &receipt.occurrence_key,
+                request,
+                dispatch_event_id,
                 receipt.inherited_from_generation.is_some(),
                 format!("final-use {stage} rejected: {error}"),
             )
