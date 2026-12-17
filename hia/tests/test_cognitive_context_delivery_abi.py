@@ -165,6 +165,9 @@ def run(args):
         require(len(results) == 32, "parallel delivery calls incomplete")
         report["concurrent_calls"] = 32
         report["native_calls"] += 32
+        require(sha(binary) == report["original"]["binary_sha256"]
+                and sha(work / "oracle/src/main.rs") == report["original"]["harness_sha256"],
+                "original delivery oracle or generated harness changed")
         require(all(sha(path) == digest for path, digest in {**bound, **original_inputs}.items()),
                 "delivery source, frozen Rust, dependency lock or native artifact changed")
         if args.library_dir is not None:
