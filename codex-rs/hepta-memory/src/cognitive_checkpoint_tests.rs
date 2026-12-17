@@ -413,6 +413,6 @@ mod owner_settlement_tests;
 #[path = "cognitive_checkpoint_effect_entry_tests.rs"]
 mod effect_entry_tests;
 
-#[cfg(test)]
+#[cfg(unix)]
 #[path = "cognitive_checkpoint_internal_entry_tests.rs"]
 mod internal_entry_tests;

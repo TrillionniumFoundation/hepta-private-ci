@@ -26,6 +26,7 @@ use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
+use pretty_assertions::assert_eq;
 use std::collections::BTreeSet;
 use std::os::unix::fs::PermissionsExt;
 use std::sync::atomic::AtomicUsize;
@@ -477,3 +478,6 @@ async fn managed_internal_final_use_rejection_rolls_back_before_original_settlem
         .await
         .unwrap();
 }
+
+#[path = "cognitive_checkpoint_final_use_settlement_tests.rs"]
+mod final_use_settlement_tests;

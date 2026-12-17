@@ -67,7 +67,8 @@ impl ProductionDurableWriter {
         }
         // BeginWrites has acknowledged Dirty under THIS transaction. Publishing
         // Current here would close commits and holding another barrier would
-        // self-deadlock. The original FinalUse still guards the actual entry.
+        // self-deadlock. Claim once, retaining the opaque token until the actual
+        // SQL settlement entry. Staged destination rows are not yet visible.
         let token = match final_use.claim(signed, expected) {
             Ok(token) => token,
             Err(error) => {
@@ -80,26 +81,6 @@ impl ProductionDurableWriter {
                     .await;
             }
         };
-        match final_use.with_verified_use(token, expected, || self.effect_entry_live_check(entered))
-        {
-            Ok(Ok(())) => {}
-            Ok(Err(error)) => {
-                write
-                    .settle(false)
-                    .await
-                    .map_err(ProductionWriterError::Durability)?;
-                return Err(error);
-            }
-            Err(error) => {
-                write
-                    .settle(false)
-                    .await
-                    .map_err(ProductionWriterError::Durability)?;
-                return self
-                    .reject_cognitive_entry(receipt, entered, error, "entry")
-                    .await;
-            }
-        }
         let result = target
             .apply_transaction(&mut write.transaction, request)
             .await;
@@ -117,11 +98,57 @@ impl ProductionDurableWriter {
                 .map_err(ProductionWriterError::Durability)?;
             return Err(error);
         }
-        write
-            .settle(result.commit)
-            .await
-            .map_err(ProductionWriterError::Durability)?;
-        Ok(result.outcome)
+        // Keep the original once-claimed token until all asynchronous staging
+        // has finished. This existing authority API revalidates grant/head/time
+        // at entry and retains its revocation fence across REAL SQL settlement.
+        // The Option is borrowed, not moved into a possibly uncalled closure:
+        // entry rejection must retain the transaction for an acknowledged rollback.
+        let mut pending = Some(write);
+        let pending_transaction = &mut pending;
+        let settled = final_use
+            .with_verified_use_async(token, expected, move || async move {
+                let write = pending_transaction.take().ok_or_else(|| {
+                    ProductionWriterError::Durability(
+                        "cognitive settlement transaction was already consumed".to_string(),
+                    )
+                })?;
+                #[cfg(all(test, unix))]
+                if let Ok(pause) = DURING_COGNITIVE_SETTLEMENT.try_with(Arc::clone) {
+                    pause.reached.notify_one();
+                    pause.resume.notified().await;
+                }
+                // The final-use guard does not replace the independent live
+                // operation/owner check or the irreversible SQLite commit gate.
+                if let Err(error) = self.effect_entry_live_check(entered) {
+                    write
+                        .settle(false)
+                        .await
+                        .map_err(ProductionWriterError::Durability)?;
+                    return Err(error);
+                }
+                write
+                    .settle(result.commit)
+                    .await
+                    .map_err(ProductionWriterError::Durability)?;
+                Ok(result.outcome)
+            })
+            .await;
+        match settled {
+            Ok(result) => result,
+            Err(error) => {
+                let write = pending.take().ok_or_else(|| {
+                    ProductionWriterError::Durability(
+                        "rejected cognitive entry lost its unsettled transaction".to_string(),
+                    )
+                })?;
+                write
+                    .settle(false)
+                    .await
+                    .map_err(ProductionWriterError::Durability)?;
+                self.reject_cognitive_entry(receipt, entered, error, "settlement entry")
+                    .await
+            }
+        }
     }
 
     async fn reject_cognitive_entry(
@@ -160,4 +187,5 @@ pub(super) struct CognitiveEntryTestPause {
 #[cfg(all(test, unix))]
 tokio::task_local! {
     pub(super) static BEFORE_COGNITIVE_SETTLEMENT: Arc<CognitiveEntryTestPause>;
+    pub(super) static DURING_COGNITIVE_SETTLEMENT: Arc<CognitiveEntryTestPause>;
 }
