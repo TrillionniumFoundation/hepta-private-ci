@@ -1,0 +1,442 @@
+﻿2026-12-17T23:00:06.7829767Z Current runner version: '2.338.2'
+2026-12-17T23:00:06.7848531Z ##[group]Runner Image Provisioner
+2026-12-17T23:00:06.7849418Z Hosted Compute Agent
+2026-12-17T23:00:06.7850092Z Version: 20261111.635
+2026-12-17T23:00:06.7850925Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-17T23:00:06.7851592Z Build Date: 2026-11-11T01:49:01Z
+2026-12-17T23:00:06.7852207Z Worker ID: {6511ca00-b6c2-4c3b-b761-866f4e1b5ae0}
+2026-12-17T23:00:06.7852854Z Region: centralus
+2026-12-17T23:00:06.7853369Z Cloud: Azure
+2026-12-17T23:00:06.7853842Z ##[endgroup]
+2026-12-17T23:00:06.7855046Z ##[group]Operating System
+2026-12-17T23:00:06.7855583Z Ubuntu
+2026-12-17T23:00:06.7856055Z 24.04.5
+2026-12-17T23:00:06.7856527Z LTS
+2026-12-17T23:00:06.7856962Z ##[endgroup]
+2026-12-17T23:00:06.7857473Z ##[group]Runner Image
+2026-12-17T23:00:06.7858027Z Image: ubuntu-24.04
+2026-12-17T23:00:06.7858536Z Version: 20261129.29.1
+2026-12-17T23:00:06.7860082Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-17T23:00:06.7861477Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-17T23:00:06.7862299Z ##[endgroup]
+2026-12-17T23:00:06.7863316Z ##[group]GITHUB_TOKEN Permissions
+2026-12-17T23:00:06.7865226Z Contents: read
+2026-12-17T23:00:06.7865784Z Metadata: read
+2026-12-17T23:00:06.7866284Z ##[endgroup]
+2026-12-17T23:00:06.7867983Z Secret source: Actions
+2026-12-17T23:00:06.7868819Z Cache mode: write
+2026-12-17T23:00:06.7869369Z Prepare workflow directory
+2026-12-17T23:00:06.8224788Z Prepare all required actions
+2026-12-17T23:00:06.8287519Z Getting action download info
+2026-12-17T23:00:07.2053419Z Download action repository 'actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd' (SHA:de0fac2e4500dabe0009e67214ff5f5447ce83dd)
+2026-12-17T23:00:07.4020623Z Download action repository 'actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405' (SHA:a309ff8b426b58ec0e2a45f0f869d46889d02405)
+2026-12-17T23:00:07.5764553Z Download action repository 'taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532' (SHA:44c6d64aa62cd779e873306675c7a58e86d6d532)
+2026-12-17T23:00:07.9222115Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-17T23:00:08.2535281Z Complete job name: ordinary-native
+2026-12-17T23:00:08.3354312Z ##[group]Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+2026-12-17T23:00:08.3355945Z with:
+2026-12-17T23:00:08.3356864Z   ref: 1fd35c517ef28e25cf63909b7e6ab4fe836d2052
+2026-12-17T23:00:08.3358414Z   persist-credentials: false
+2026-12-17T23:00:08.3359756Z   fetch-depth: 128
+2026-12-17T23:00:08.3360845Z   fetch-tags: false
+2026-12-17T23:00:08.3361700Z   lfs: false
+2026-12-17T23:00:08.3362557Z   submodules: false
+2026-12-17T23:00:08.3363477Z   sparse-checkout-cone-mode: false
+2026-12-17T23:00:08.3366681Z   sparse-checkout: /.github/workflows/ndu-hia-bounded-odds-native.yml
+/AGENTS.md
+/justfile
+/scripts/format.py
+/scripts/just-shell.py
+/codex-rs/rust-toolchain.toml
+/experiments/multimodal_output_portfolio/control/global_ndu_20261216/bounded_odds_selector/
+
+2026-12-17T23:00:08.3370050Z   repository: TrillionniumFoundation/hepta-private-ci
+2026-12-17T23:00:08.3377300Z   token: ***
+2026-12-17T23:00:08.3378174Z   ssh-strict: true
+2026-12-17T23:00:08.3379120Z   ssh-user: git
+2026-12-17T23:00:08.3379990Z   clean: true
+2026-12-17T23:00:08.3380919Z   show-progress: true
+2026-12-17T23:00:08.3381890Z   set-safe-directory: true
+2026-12-17T23:00:08.3383154Z env:
+2026-12-17T23:00:08.3383920Z   OMP_NUM_THREADS: 1
+2026-12-17T23:00:08.3384846Z   MKL_NUM_THREADS: 1
+2026-12-17T23:00:08.3385739Z   OPENBLAS_NUM_THREADS: 1
+2026-12-17T23:00:08.3386671Z   CUDA_VISIBLE_DEVICES: 
+2026-12-17T23:00:08.3387598Z   PYTHONUNBUFFERED: 1
+2026-12-17T23:00:08.3388536Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-17T23:00:08.3390456Z   NDU_HIA_GATE: experiments/multimodal_output_portfolio/control/global_ndu_20261216/bounded_odds_selector/native_verification
+2026-12-17T23:00:08.3392593Z ##[endgroup]
+2026-12-17T23:00:08.5631889Z Syncing repository: TrillionniumFoundation/hepta-private-ci
+2026-12-17T23:00:08.5634650Z ##[group]Getting Git version info
+2026-12-17T23:00:08.5636027Z Working directory is '/home/runner/work/hepta-private-ci/hepta-private-ci'
+2026-12-17T23:00:08.5638055Z [command]/usr/bin/git version
+2026-12-17T23:00:08.5670937Z git version 2.56.1
+2026-12-17T23:00:08.5687945Z ##[endgroup]
+2026-12-17T23:00:08.5698432Z Temporarily overriding HOME='/home/runner/work/_temp/d5f9dd61-23f8-431f-86dc-af4df12a1b74' before making global git config changes
+2026-12-17T23:00:08.5701610Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-17T23:00:08.5704580Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-17T23:00:08.5756600Z Deleting the contents of '/home/runner/work/hepta-private-ci/hepta-private-ci'
+2026-12-17T23:00:08.5778723Z ##[group]Initializing the repository
+2026-12-17T23:00:08.5781798Z [command]/usr/bin/git init /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-17T23:00:08.5868109Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-17T23:00:08.5870722Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-17T23:00:08.5873391Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-17T23:00:08.5874979Z hint: call:
+2026-12-17T23:00:08.5876240Z hint:
+2026-12-17T23:00:08.5877422Z hint: 	git config --global init.defaultBranch <name>
+2026-12-17T23:00:08.5878534Z hint:
+2026-12-17T23:00:08.5879655Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-17T23:00:08.5881924Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-17T23:00:08.5883595Z hint:
+2026-12-17T23:00:08.5884396Z hint: 	git branch -m <name>
+2026-12-17T23:00:08.5885282Z hint:
+2026-12-17T23:00:08.5886441Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-17T23:00:08.5888371Z Initialized empty Git repository in /home/runner/work/hepta-private-ci/hepta-private-ci/.git/
+2026-12-17T23:00:08.5893599Z [command]/usr/bin/git remote add origin https://github.com/TrillionniumFoundation/hepta-private-ci
+2026-12-17T23:00:08.5935762Z ##[endgroup]
+2026-12-17T23:00:08.5937650Z ##[group]Disabling automatic garbage collection
+2026-12-17T23:00:08.5939236Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-17T23:00:08.5969863Z ##[endgroup]
+2026-12-17T23:00:08.5971823Z ##[group]Setting up auth
+2026-12-17T23:00:08.5972819Z Removing SSH command configuration
+2026-12-17T23:00:08.5975301Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-17T23:00:08.6011756Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-17T23:00:08.6324384Z Removing HTTP extra header
+2026-12-17T23:00:08.6327848Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-17T23:00:08.6374950Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-17T23:00:08.6539708Z Removing includeIf entries pointing to credentials config files
+2026-12-17T23:00:08.6546291Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-17T23:00:08.6577059Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-17T23:00:08.6766055Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-260c847d-4543-4f6c-9f9a-13f6d66b026b.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-17T23:00:08.6796775Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path /home/runner/work/_temp/git-credentials-260c847d-4543-4f6c-9f9a-13f6d66b026b.config
+2026-12-17T23:00:08.6823127Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-260c847d-4543-4f6c-9f9a-13f6d66b026b.config
+2026-12-17T23:00:08.6849834Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-260c847d-4543-4f6c-9f9a-13f6d66b026b.config
+2026-12-17T23:00:08.6881875Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-260c847d-4543-4f6c-9f9a-13f6d66b026b.config
+2026-12-17T23:00:08.6905998Z ##[endgroup]
+2026-12-17T23:00:08.6907426Z ##[group]Fetching the repository
+2026-12-17T23:00:08.6911677Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=128 origin 1fd35c517ef28e25cf63909b7e6ab4fe836d2052
+2026-12-17T23:00:09.1834659Z From https://github.com/TrillionniumFoundation/hepta-private-ci
+2026-12-17T23:00:09.1837562Z  * branch            1fd35c517ef28e25cf63909b7e6ab4fe836d2052 -> FETCH_HEAD
+2026-12-17T23:00:09.1842693Z [command]/usr/bin/git rev-parse --verify --quiet 1fd35c517ef28e25cf63909b7e6ab4fe836d2052^{object}
+2026-12-17T23:00:09.1856788Z 1fd35c517ef28e25cf63909b7e6ab4fe836d2052
+2026-12-17T23:00:09.1862829Z ##[endgroup]
+2026-12-17T23:00:09.1865033Z ##[group]Determining the checkout info
+2026-12-17T23:00:09.1867734Z ##[endgroup]
+2026-12-17T23:00:09.1870340Z ##[group]Setting up sparse checkout
+2026-12-17T23:00:09.1872464Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-17T23:00:09.1904823Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-17T23:00:09.1927551Z .git/info/sparse-checkout
+2026-12-17T23:00:09.1935781Z ##[endgroup]
+2026-12-17T23:00:09.1937591Z ##[group]Checking out the ref
+2026-12-17T23:00:09.1939816Z [command]/usr/bin/git checkout --progress --force 1fd35c517ef28e25cf63909b7e6ab4fe836d2052
+2026-12-17T23:00:09.8284361Z Note: switching to '1fd35c517ef28e25cf63909b7e6ab4fe836d2052'.
+2026-12-17T23:00:09.8285417Z 
+2026-12-17T23:00:09.8285672Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-17T23:00:09.8286642Z changes and commit them, and you can discard any commits you make in this
+2026-12-17T23:00:09.8287236Z state without impacting any branches by switching back to a branch.
+2026-12-17T23:00:09.8287501Z 
+2026-12-17T23:00:09.8287739Z If you want to create a new branch to retain commits you create, you may
+2026-12-17T23:00:09.8288331Z do so (now or later) by using -c with the switch command. Example:
+2026-12-17T23:00:09.8288639Z 
+2026-12-17T23:00:09.8288799Z   git switch -c <new-branch-name>
+2026-12-17T23:00:09.8289005Z 
+2026-12-17T23:00:09.8289227Z Or undo this operation with:
+2026-12-17T23:00:09.8289461Z 
+2026-12-17T23:00:09.8289624Z   git switch -
+2026-12-17T23:00:09.8289867Z 
+2026-12-17T23:00:09.8290458Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-17T23:00:09.8290856Z 
+2026-12-17T23:00:09.8291652Z HEAD is now at 1fd35c5 ci(ndu): verify frozen bounded-odds HIA native and VM cohort once
+2026-12-17T23:00:09.8293954Z ##[endgroup]
+2026-12-17T23:00:09.8337977Z [command]/usr/bin/git log -1 --format=%H
+2026-12-17T23:00:09.8363091Z 1fd35c517ef28e25cf63909b7e6ab4fe836d2052
+2026-12-17T23:00:09.8370803Z ##[group]Removing auth
+2026-12-17T23:00:09.8371383Z Removing SSH command configuration
+2026-12-17T23:00:09.8374689Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-17T23:00:09.8403994Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-17T23:00:09.8600759Z Removing HTTP extra header
+2026-12-17T23:00:09.8604251Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-17T23:00:09.8634551Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-17T23:00:09.8815375Z Removing includeIf entries pointing to credentials config files
+2026-12-17T23:00:09.8818703Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-17T23:00:09.8841479Z includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path
+2026-12-17T23:00:09.8842768Z includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path
+2026-12-17T23:00:09.8843381Z includeif.gitdir:/github/workspace/.git.path
+2026-12-17T23:00:09.8843820Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-17T23:00:09.8851751Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path
+2026-12-17T23:00:09.8873919Z /home/runner/work/_temp/git-credentials-260c847d-4543-4f6c-9f9a-13f6d66b026b.config
+2026-12-17T23:00:09.8883267Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path /home/runner/work/_temp/git-credentials-260c847d-4543-4f6c-9f9a-13f6d66b026b.config
+2026-12-17T23:00:09.8914150Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path
+2026-12-17T23:00:09.8933482Z /home/runner/work/_temp/git-credentials-260c847d-4543-4f6c-9f9a-13f6d66b026b.config
+2026-12-17T23:00:09.8942662Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-260c847d-4543-4f6c-9f9a-13f6d66b026b.config
+2026-12-17T23:00:09.8983063Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-17T23:00:09.9003393Z /github/runner_temp/git-credentials-260c847d-4543-4f6c-9f9a-13f6d66b026b.config
+2026-12-17T23:00:09.9007990Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-260c847d-4543-4f6c-9f9a-13f6d66b026b.config
+2026-12-17T23:00:09.9036249Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-17T23:00:09.9054671Z /github/runner_temp/git-credentials-260c847d-4543-4f6c-9f9a-13f6d66b026b.config
+2026-12-17T23:00:09.9059629Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-260c847d-4543-4f6c-9f9a-13f6d66b026b.config
+2026-12-17T23:00:09.9086837Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-17T23:00:09.9263652Z Removing credentials config '/home/runner/work/_temp/git-credentials-260c847d-4543-4f6c-9f9a-13f6d66b026b.config'
+2026-12-17T23:00:09.9271977Z ##[endgroup]
+2026-12-17T23:00:09.9533836Z ##[group]Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+2026-12-17T23:00:09.9534259Z with:
+2026-12-17T23:00:09.9534593Z   python-version: 3.12.16
+2026-12-17T23:00:09.9534905Z   architecture: x64
+2026-12-17T23:00:09.9535181Z   check-latest: false
+2026-12-17T23:00:09.9537419Z   token: ***
+2026-12-17T23:00:09.9537709Z   update-environment: true
+2026-12-17T23:00:09.9538065Z   allow-prereleases: false
+2026-12-17T23:00:09.9538378Z   freethreaded: false
+2026-12-17T23:00:09.9538658Z env:
+2026-12-17T23:00:09.9538956Z   OMP_NUM_THREADS: 1
+2026-12-17T23:00:09.9539253Z   MKL_NUM_THREADS: 1
+2026-12-17T23:00:09.9539571Z   OPENBLAS_NUM_THREADS: 1
+2026-12-17T23:00:09.9539886Z   CUDA_VISIBLE_DEVICES: 
+2026-12-17T23:00:09.9540336Z   PYTHONUNBUFFERED: 1
+2026-12-17T23:00:09.9540693Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-17T23:00:09.9541214Z   NDU_HIA_GATE: experiments/multimodal_output_portfolio/control/global_ndu_20261216/bounded_odds_selector/native_verification
+2026-12-17T23:00:09.9542010Z ##[endgroup]
+2026-12-17T23:00:10.0698533Z ##[group]Installed versions
+2026-12-17T23:00:10.0932191Z Successfully set up CPython (3.12.16)
+2026-12-17T23:00:10.0933323Z ##[endgroup]
+2026-12-17T23:00:10.1099316Z ##[group]Run python -I -B "$NDU_HIA_GATE/native_ci.py" --phase preflight \
+2026-12-17T23:00:10.1099991Z [36;1mpython -I -B "$NDU_HIA_GATE/native_ci.py" --phase preflight \[0m
+2026-12-17T23:00:10.1100931Z [36;1m  --out "$RUNNER_TEMP/ndu-hia-ordinary-native"[0m
+2026-12-17T23:00:10.1212798Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-17T23:00:10.1213269Z env:
+2026-12-17T23:00:10.1213626Z   OMP_NUM_THREADS: 1
+2026-12-17T23:00:10.1213969Z   MKL_NUM_THREADS: 1
+2026-12-17T23:00:10.1214294Z   OPENBLAS_NUM_THREADS: 1
+2026-12-17T23:00:10.1214672Z   CUDA_VISIBLE_DEVICES: 
+2026-12-17T23:00:10.1215009Z   PYTHONUNBUFFERED: 1
+2026-12-17T23:00:10.1215439Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-17T23:00:10.1216112Z   NDU_HIA_GATE: experiments/multimodal_output_portfolio/control/global_ndu_20261216/bounded_odds_selector/native_verification
+2026-12-17T23:00:10.1216727Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T23:00:10.1217369Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-17T23:00:10.1217849Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T23:00:10.1218311Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T23:00:10.1218751Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T23:00:10.1219203Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-17T23:00:10.1219622Z ##[endgroup]
+2026-12-17T23:00:10.8972763Z ##[group]Run taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+2026-12-17T23:00:10.8973302Z with:
+2026-12-17T23:00:10.8973571Z   tool: just@1.51.0
+2026-12-17T23:00:10.8973876Z   checksum: true
+2026-12-17T23:00:10.8974174Z   fallback: cargo-binstall
+2026-12-17T23:00:10.8974454Z env:
+2026-12-17T23:00:10.8974739Z   OMP_NUM_THREADS: 1
+2026-12-17T23:00:10.8975005Z   MKL_NUM_THREADS: 1
+2026-12-17T23:00:10.8975288Z   OPENBLAS_NUM_THREADS: 1
+2026-12-17T23:00:10.8975578Z   CUDA_VISIBLE_DEVICES: 
+2026-12-17T23:00:10.8975878Z   PYTHONUNBUFFERED: 1
+2026-12-17T23:00:10.8976217Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-17T23:00:10.8976711Z   NDU_HIA_GATE: experiments/multimodal_output_portfolio/control/global_ndu_20261216/bounded_odds_selector/native_verification
+2026-12-17T23:00:10.8977279Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T23:00:10.8977720Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-17T23:00:10.8978285Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T23:00:10.8978679Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T23:00:10.8979057Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T23:00:10.8979455Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-17T23:00:10.8979819Z ##[endgroup]
+2026-12-17T23:00:10.9033542Z ##[start-action display=Run set -eu;id=just.__run]
+2026-12-17T23:00:10.9062534Z ##[group]Run set -eu
+2026-12-17T23:00:10.9062892Z [36;1mset -eu[0m
+2026-12-17T23:00:10.9063246Z [36;1mif ! command -v bash >/dev/null; then[0m
+2026-12-17T23:00:10.9063625Z [36;1m  if grep -Eq '^ID=alpine' /etc/os-release; then[0m
+2026-12-17T23:00:10.9064090Z [36;1m    printf '::group::Install packages required for install-action (bash)\n'[0m
+2026-12-17T23:00:10.9064510Z [36;1m    # NB: sync with apk_install in main.sh[0m
+2026-12-17T23:00:10.9064847Z [36;1m    if command -v sudo >/dev/null; then[0m
+2026-12-17T23:00:10.9065219Z [36;1m      sudo apk --no-cache add bash[0m
+2026-12-17T23:00:10.9065596Z [36;1m    elif command -v doas >/dev/null; then[0m
+2026-12-17T23:00:10.9066021Z [36;1m      doas apk --no-cache add bash[0m
+2026-12-17T23:00:10.9066314Z [36;1m    else[0m
+2026-12-17T23:00:10.9066711Z [36;1m      apk --no-cache add bash[0m
+2026-12-17T23:00:10.9067040Z [36;1m    fi[0m
+2026-12-17T23:00:10.9067313Z [36;1m    printf '::endgroup::\n'[0m
+2026-12-17T23:00:10.9067629Z [36;1m  else[0m
+2026-12-17T23:00:10.9067937Z [36;1m    printf '::error::install-action requires bash\n'[0m
+2026-12-17T23:00:10.9068259Z [36;1m    exit 1[0m
+2026-12-17T23:00:10.9068575Z [36;1m  fi[0m
+2026-12-17T23:00:10.9068870Z [36;1mfi[0m
+2026-12-17T23:00:10.9089287Z shell: /usr/bin/sh -e {0}
+2026-12-17T23:00:10.9089615Z env:
+2026-12-17T23:00:10.9089935Z   OMP_NUM_THREADS: 1
+2026-12-17T23:00:10.9090443Z   MKL_NUM_THREADS: 1
+2026-12-17T23:00:10.9091111Z   OPENBLAS_NUM_THREADS: 1
+2026-12-17T23:00:10.9091410Z   CUDA_VISIBLE_DEVICES: 
+2026-12-17T23:00:10.9091703Z   PYTHONUNBUFFERED: 1
+2026-12-17T23:00:10.9092049Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-17T23:00:10.9092591Z   NDU_HIA_GATE: experiments/multimodal_output_portfolio/control/global_ndu_20261216/bounded_odds_selector/native_verification
+2026-12-17T23:00:10.9093172Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T23:00:10.9093590Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-17T23:00:10.9093994Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T23:00:10.9094434Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T23:00:10.9094822Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T23:00:10.9095216Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-17T23:00:10.9095633Z ##[endgroup]
+2026-12-17T23:00:10.9144419Z ##[end-action id=just.__run;outcome=success;conclusion=success;duration_ms=11]
+2026-12-17T23:00:10.9164769Z ##[start-action display=Run bash --noprofile --norc "${GITHUB_ACTION_PATH:?}/main.sh";id=just.__run_2]
+2026-12-17T23:00:10.9182881Z ##[group]Run bash --noprofile --norc "${GITHUB_ACTION_PATH:?}/main.sh"
+2026-12-17T23:00:10.9183330Z [36;1mbash --noprofile --norc "${GITHUB_ACTION_PATH:?}/main.sh"[0m
+2026-12-17T23:00:10.9208600Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-17T23:00:10.9209031Z env:
+2026-12-17T23:00:10.9209289Z   OMP_NUM_THREADS: 1
+2026-12-17T23:00:10.9209549Z   MKL_NUM_THREADS: 1
+2026-12-17T23:00:10.9209877Z   OPENBLAS_NUM_THREADS: 1
+2026-12-17T23:00:10.9210370Z   CUDA_VISIBLE_DEVICES: 
+2026-12-17T23:00:10.9210776Z   PYTHONUNBUFFERED: 1
+2026-12-17T23:00:10.9211061Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-17T23:00:10.9211546Z   NDU_HIA_GATE: experiments/multimodal_output_portfolio/control/global_ndu_20261216/bounded_odds_selector/native_verification
+2026-12-17T23:00:10.9212161Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T23:00:10.9212594Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-17T23:00:10.9213068Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T23:00:10.9213451Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T23:00:10.9213818Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T23:00:10.9214276Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-17T23:00:10.9214628Z   INPUT_TOOL: just@1.51.0
+2026-12-17T23:00:10.9214899Z   INPUT_CHECKSUM: true
+2026-12-17T23:00:10.9215188Z   INPUT_FALLBACK: cargo-binstall
+2026-12-17T23:00:10.9217305Z   DEFAULT_GITHUB_TOKEN: ***
+2026-12-17T23:00:10.9217749Z   ACTION_USER_AGENT: taiki-e/install-action (44c6d64aa62cd779e873306675c7a58e86d6d532)
+2026-12-17T23:00:10.9218161Z ##[endgroup]
+2026-12-17T23:00:10.9386159Z info: host platform: x86_64_linux
+2026-12-17T23:00:10.9467424Z ##[warning]just@1.51.0 for 'x86_64_linux' is not supported; fallback to cargo-binstall
+2026-12-17T23:00:10.9468124Z info: install-action does not support just@1.51.0; fallback to cargo-binstall
+2026-12-17T23:00:10.9487946Z info: installing cargo-binstall@latest (1.15.11)
+2026-12-17T23:00:10.9741880Z info: downloading https://github.com/cargo-bins/cargo-binstall/releases/download/v1.15.11/cargo-binstall-x86_64-unknown-linux-musl.tgz
+2026-12-17T23:00:11.3034626Z info: verifying sha256 checksum for cargo-binstall-x86_64-unknown-linux-musl.tgz
+2026-12-17T23:00:11.4262353Z info: cargo-binstall installed at /home/runner/.cargo/bin/cargo-binstall
+2026-12-17T23:00:11.4264803Z + cargo-binstall binstall -V
+2026-12-17T23:00:11.4273216Z 1.15.11
+2026-12-17T23:00:11.4363305Z  INFO resolve: Resolving package: 'just@=1.51.0'
+2026-12-17T23:00:14.7153648Z  WARN The package just v1.51.0 (x86_64-unknown-linux-musl) has been downloaded from github.com
+2026-12-17T23:00:14.7154171Z  INFO This will install the following binaries:
+2026-12-17T23:00:14.7154573Z  INFO   - just => /home/runner/.cargo/bin/just
+2026-12-17T23:00:14.7155393Z  INFO Installing binaries...
+2026-12-17T23:00:14.7171803Z  INFO Done in 3.288355374s
+2026-12-17T23:00:14.7188472Z ##[end-action id=just.__run_2;outcome=success;conclusion=success;duration_ms=3802]
+2026-12-17T23:00:14.7247817Z ##[group]Run python -I -B "$NDU_HIA_GATE/native_ci.py" --phase format \
+2026-12-17T23:00:14.7248327Z [36;1mpython -I -B "$NDU_HIA_GATE/native_ci.py" --phase format \[0m
+2026-12-17T23:00:14.7248824Z [36;1m  --out "$RUNNER_TEMP/ndu-hia-ordinary-native"[0m
+2026-12-17T23:00:14.7281422Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-17T23:00:14.7281831Z env:
+2026-12-17T23:00:14.7282095Z   OMP_NUM_THREADS: 1
+2026-12-17T23:00:14.7282435Z   MKL_NUM_THREADS: 1
+2026-12-17T23:00:14.7282714Z   OPENBLAS_NUM_THREADS: 1
+2026-12-17T23:00:14.7282997Z   CUDA_VISIBLE_DEVICES: 
+2026-12-17T23:00:14.7283294Z   PYTHONUNBUFFERED: 1
+2026-12-17T23:00:14.7283603Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-17T23:00:14.7284152Z   NDU_HIA_GATE: experiments/multimodal_output_portfolio/control/global_ndu_20261216/bounded_odds_selector/native_verification
+2026-12-17T23:00:14.7284697Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T23:00:14.7285235Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-17T23:00:14.7285657Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T23:00:14.7286106Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T23:00:14.7286519Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T23:00:14.7286908Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-17T23:00:14.7287258Z ##[endgroup]
+2026-12-17T23:00:15.3539683Z {"phase": "format", "passed": true, "summary": {"actual_just_fmt_invoked": true, "format_base": "c85957819d29c603f648b896ab8315a0bb8a03f1", "experiments_python_owned_by_formatter": false}}
+2026-12-17T23:00:15.3657597Z ##[group]Run python -I -B "$NDU_HIA_GATE/native_ci.py" --phase native \
+2026-12-17T23:00:15.3658133Z [36;1mpython -I -B "$NDU_HIA_GATE/native_ci.py" --phase native \[0m
+2026-12-17T23:00:15.3658509Z [36;1m  --out "$RUNNER_TEMP/ndu-hia-ordinary-native"[0m
+2026-12-17T23:00:15.3689450Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-17T23:00:15.3689829Z env:
+2026-12-17T23:00:15.3690090Z   OMP_NUM_THREADS: 1
+2026-12-17T23:00:15.3690586Z   MKL_NUM_THREADS: 1
+2026-12-17T23:00:15.3690891Z   OPENBLAS_NUM_THREADS: 1
+2026-12-17T23:00:15.3691147Z   CUDA_VISIBLE_DEVICES: 
+2026-12-17T23:00:15.3691402Z   PYTHONUNBUFFERED: 1
+2026-12-17T23:00:15.3691707Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-17T23:00:15.3692194Z   NDU_HIA_GATE: experiments/multimodal_output_portfolio/control/global_ndu_20261216/bounded_odds_selector/native_verification
+2026-12-17T23:00:15.3692756Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T23:00:15.3693225Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-17T23:00:15.3693647Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T23:00:15.3694007Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T23:00:15.3694705Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T23:00:15.3695134Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-17T23:00:15.3695463Z ##[endgroup]
+2026-12-17T23:00:15.5043879Z {"phase": "native", "passed": false, "error": "ValueError"}
+2026-12-17T23:00:15.5130906Z ##[error]Process completed with exit code 1.
+2026-12-17T23:00:15.5169911Z ##[group]Run python -I -B "$NDU_HIA_GATE/native_ci.py" --phase inventory \
+2026-12-17T23:00:15.5170488Z [36;1mpython -I -B "$NDU_HIA_GATE/native_ci.py" --phase inventory \[0m
+2026-12-17T23:00:15.5170897Z [36;1m  --out "$RUNNER_TEMP/ndu-hia-ordinary-native"[0m
+2026-12-17T23:00:15.5196099Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-17T23:00:15.5196437Z env:
+2026-12-17T23:00:15.5196696Z   OMP_NUM_THREADS: 1
+2026-12-17T23:00:15.5196981Z   MKL_NUM_THREADS: 1
+2026-12-17T23:00:15.5197219Z   OPENBLAS_NUM_THREADS: 1
+2026-12-17T23:00:15.5197530Z   CUDA_VISIBLE_DEVICES: 
+2026-12-17T23:00:15.5197804Z   PYTHONUNBUFFERED: 1
+2026-12-17T23:00:15.5198091Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-17T23:00:15.5198593Z   NDU_HIA_GATE: experiments/multimodal_output_portfolio/control/global_ndu_20261216/bounded_odds_selector/native_verification
+2026-12-17T23:00:15.5199147Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T23:00:15.5199655Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-17T23:00:15.5200070Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T23:00:15.5200516Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T23:00:15.5200890Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T23:00:15.5201273Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-17T23:00:15.5201602Z ##[endgroup]
+2026-12-17T23:00:15.5627984Z HIA_NATIVE_EVIDENCE_BEGIN {"chunks":1,"encoding":"base64","identity":{"bytes":3015,"git_blob":"407930c61991a186cca61639bfa819bb3a6ae652","sha256":"74b36822047bd0546cbed54e127b4a6ee914b43301cf3e2e7c7bd6dd0464b444"},"inventory_bound":true,"path":"format_receipt.json","raw_chunk_bytes":24576}
+2026-12-17T23:00:15.5762036Z HIA_NATIVE_EVIDENCE_CHUNK {"data":"ewogICJjb21tYW5kcyI6IFsKICAgIHsKICAgICAgImFyZ3YiOiBbCiAgICAgICAgImp1c3QiLAogICAgICAgICItLXZlcnNpb24iCiAgICAgIF0sCiAgICAgICJhdXRvbWF0aWNfcmV0cmllcyI6IDAsCiAgICAgICJjbGVhbnVwX2J1ZGdldF9zZWNvbmRzIjogMiwKICAgICAgImNsZWFudXBfZGVhZGxpbmVfZXhjZWVkZWQiOiBmYWxzZSwKICAgICAgImNsZWFudXBfZWxhcHNlZF9zZWNvbmRzIjogMC4wLAogICAgICAiY29tcGxldGUiOiB0cnVlLAogICAgICAiZWxhcHNlZF9zZWNvbmRzIjogMC4wMDEzNzgzMTc5OTk5NzkxMTczLAogICAgICAiZXhpdF9jb2RlIjogMCwKICAgICAgImZpbmlzaGVkX21vbm90b25pYyI6IDY0Ny40NDY0NDQ5MDgsCiAgICAgICJncm91cF9hYnNlbnQiOiB0cnVlLAogICAgICAibG9nX2NhcF9wZXJfc3RyZWFtIjogMjYyMTQ0LAogICAgICAibG9nX292ZXJmbG93IjogW10sCiAgICAgICJsb2dzIjogewogICAgICAgICJzdGRlcnIiOiB7CiAgICAgICAgICAiYnl0ZXMiOiAwLAogICAgICAgICAgInNoYTI1NiI6ICJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IgogICAgICAgIH0sCiAgICAgICAgInN0ZG91dCI6IHsKICAgICAgICAgICJieXRlcyI6IDEyLAogICAgICAgICAgInNoYTI1NiI6ICI0ZTkxMzQ1MzY5NTM0MDE1ZmRlMWEzZTJmZWQ4NjJhZDkzOGJjZmRhNDdiOTkzZWIwMjUzNmY3YjNmMDk1Yjg3IgogICAgICAgIH0KICAgICAgfSwKICAgICAgInBpZCI6IDIzMzEsCiAgICAgICJzdGFydGVkX21vbm90b25pYyI6IDY0Ny40NDUwNjYxNTgsCiAgICAgICJ0aW1lb3V0IjogZmFsc2UsCiAgICAgICJ1bmV4cGVjdGVkX2dyb3VwX2FmdGVyX2xlYWRlciI6IGZhbHNlCiAgICB9LAogICAgewogICAgICAiYXJndiI6IFsKICAgICAgICAianVzdCIsCiAgICAgICAgImZtdCIsCiAgICAgICAgIi0tYmFzZSIsCiAgICAgICAgImM4NTk1NzgxOWQyOWM2MDNmNjQ4Yjg5NmFiODMxNWEwYmI4YTAzZjEiCiAgICAgIF0sCiAgICAgICJhdXRvbWF0aWNfcmV0cmllcyI6IDAsCiAgICAgICJjbGVhbnVwX2J1ZGdldF9zZWNvbmRzIjogMiwKICAgICAgImNsZWFudXBfZGVhZGxpbmVfZXhjZWVkZWQiOiBmYWxzZSwKICAgICAgImNsZWFudXBfZWxhcHNlZF9zZWNvbmRzIjogMC4wLAogICAgICAiY29tcGxldGUiOiB0cnVlLAogICAgICAiZWxhcHNlZF9zZWNvbmRzIjogMC40OTgyMjA2ODM5OTk5ODksCiAgICAgICJleGl0X2NvZGUiOiAwLAogICAgICAiZmluaXNoZWRfbW9ub3RvbmljIjogNjQ3Ljk0NDg3MDg4MiwKICAgICAgImdyb3VwX2Fic2VudCI6IHRydWUsCiAgICAgICJsb2dfY2FwX3Blcl9zdHJlYW0iOiAyNjIxNDQsCiAgICAgICJsb2dfb3ZlcmZsb3ciOiBbXSwKICAgICAgImxvZ3MiOiB7CiAgICAgICAgInN0ZGVyciI6IHsKICAgICAgICAgICJieXRlcyI6IDAsCiAgICAgICAgICAic2hhMjU2IjogImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiCiAgICAgICAgfSwKICAgICAgICAic3Rkb3V0IjogewogICAgICAgICAgImJ5dGVzIjogNzMsCiAgICAgICAgICAic2hhMjU2IjogImI2YTZkNWFkOTIwZjQ4YzliNDlhM2NhOGMyMzA4MjI3Yjc4NDliOWUwYTQ5OGRjNDUyZjNhN2JkMmY3ZmI3NTIiCiAgICAgICAgfQogICAgICB9LAogICAgICAicGlkIjogMjMzMiwKICAgICAgInN0YXJ0ZWRfbW9ub3RvbmljIjogNjQ3LjQ0NjY0OTU3MiwKICAgICAgInRpbWVvdXQiOiBmYWxzZSwKICAgICAgInVuZXhwZWN0ZWRfZ3JvdXBfYWZ0ZXJfbGVhZGVyIjogZmFsc2UKICAgIH0sCiAgICB7CiAgICAgICJhcmd2IjogWwogICAgICAgICJnaXQiLAogICAgICAgICJkaWZmIiwKICAgICAgICAiLS1leGl0LWNvZGUiLAogICAgICAgICItLSIKICAgICAgXSwKICAgICAgImF1dG9tYXRpY19yZXRyaWVzIjogMCwKICAgICAgImNsZWFudXBfYnVkZ2V0X3NlY29uZHMiOiAyLAogICAgICAiY2xlYW51cF9kZWFkbGluZV9leGNlZWRlZCI6IGZhbHNlLAogICAgICAiY2xlYW51cF9lbGFwc2VkX3NlY29uZHMiOiAwLjAsCiAgICAgICJjb21wbGV0ZSI6IHRydWUsCiAgICAgICJlbGFwc2VkX3NlY29uZHMiOiAwLjAwODAzNTkxMzk5OTk0NzI5NywKICAgICAgImV4aXRfY29kZSI6IDAsCiAgICAgICJmaW5pc2hlZF9tb25vdG9uaWMiOiA2NDcuOTUzMjgzNjgsCiAgICAgICJncm91cF9hYnNlbnQiOiB0cnVlLAogICAgICAibG9nX2NhcF9wZXJfc3RyZWFtIjogMjYyMTQ0LAogICAgICAibG9nX292ZXJmbG93IjogW10sCiAgICAgICJsb2dzIjogewogICAgICAgICJzdGRlcnIiOiB7CiAgICAgICAgICAiYnl0ZXMiOiAwLAogICAgICAgICAgInNoYTI1NiI6ICJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IgogICAgICAgIH0sCiAgICAgICAgInN0ZG91dCI6IHsKICAgICAgICAgICJieXRlcyI6IDAsCiAgICAgICAgICAic2hhMjU2IjogImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiCiAgICAgICAgfQogICAgICB9LAogICAgICAicGlkIjogMjM2NSwKICAgICAgInN0YXJ0ZWRfbW9ub3RvbmljIjogNjQ3Ljk0NTI0NzM3NCwKICAgICAgInRpbWVvdXQiOiBmYWxzZSwKICAgICAgInVuZXhwZWN0ZWRfZ3JvdXBfYWZ0ZXJfbGVhZGVyIjogZmFsc2UKICAgIH0KICBdLAogICJlbGFwc2VkX2JlZm9yZV9wdWJsaWNhdGlvbiI6IDAuNjA3MjMwMDE0MDAwMDM4LAogICJwYXNzZWQiOiB0cnVlLAogICJwaGFzZSI6ICJmb3JtYXQiLAogICJzdW1tYXJ5IjogewogICAgImFjdHVhbF9qdXN0X2ZtdF9pbnZva2VkIjogdHJ1ZSwKICAgICJleHBlcmltZW50c19weXRob25fb3duZWRfYnlfZm9ybWF0dGVyIjogZmFsc2UsCiAgICAiZm9ybWF0X2Jhc2UiOiAiYzg1OTU3ODE5ZDI5YzYwM2Y2NDhiODk2YWI4MzE1YTBiYjhhMDNmMSIKICB9Cn0K","index":0,"path":"format_receipt.json"}
+2026-12-17T23:00:15.5892959Z HIA_NATIVE_EVIDENCE_END {"chunks":1,"encoding":"base64","identity":{"bytes":3015,"git_blob":"407930c61991a186cca61639bfa819bb3a6ae652","sha256":"74b36822047bd0546cbed54e127b4a6ee914b43301cf3e2e7c7bd6dd0464b444"},"inventory_bound":true,"path":"format_receipt.json","raw_chunk_bytes":24576}
+2026-12-17T23:00:15.5894573Z HIA_NATIVE_EVIDENCE_BEGIN {"chunks":1,"encoding":"base64","identity":{"bytes":1838,"git_blob":"149a60488d26b6c7316c5917a804dd43edb16fe6","sha256":"928ef7f3b3bdc4074327caec8037709a19a1a1f2de8ffd6de5d5d3e579a726b4"},"inventory_bound":true,"path":"run_01/runner_receipt.json","raw_chunk_bytes":24576}
+2026-12-17T23:00:15.5946180Z HIA_NATIVE_EVIDENCE_CHUNK {"data":"ewogICJhY3R1YWxfZXhlY3V0aW9uIjogdHJ1ZSwKICAiYXJ0aWZhY3RfbWFuaWZlc3QiOiB7CiAgICAiYnl0ZXMiOiAxNzYsCiAgICAiZ2l0X2Jsb2IiOiAiNTQxZDY4ZWVjNTgyZjcxZjcwOTlkNTA3ZTc3ZGY0ODljNjlhMGRmOCIsCiAgICAic2hhMjU2IjogIjg2ZjAxOWVjODRhMzNhMjIzYTlkMTkyMzg1MjMxY2Y3NzAwNzQ0Y2ViMTc3OGEwMzI2MmE4YWMzNjdhNDYxOTYiCiAgfSwKICAiYXV0b21hdGljX3JldHJpZXMiOiAwLAogICJjaGlsZF9sYXVuY2hlcyI6IDAsCiAgImNsZWFudXBfc2Vjb25kcyI6IDIsCiAgImVsYXBzZWRfYmVmb3JlX3B1YmxpY2F0aW9uIjogMC4wNjY2MDkwOTkwMDAwNjExOCwKICAiZXJyb3IiOiB7CiAgICAibWVzc2FnZSI6ICJsb2FkZXIgb3ZlcnJpZGUgb3V0c2lkZSBwcm9maWxlIiwKICAgICJ0cmFjZWJhY2siOiAiVHJhY2ViYWNrIChtb3N0IHJlY2VudCBjYWxsIGxhc3QpOlxuICBGaWxlIFwiL2hvbWUvcnVubmVyL3dvcmsvX3RlbXAvbmR1LWhpYS1vcmRpbmFyeS1uYXRpdmUvc291cmNlL2V4cGVyaW1lbnRzL211bHRpbW9kYWxfb3V0cHV0X3BvcnRmb2xpby9jb250cm9sL2dsb2JhbF9uZHVfMjAyNjEyMTYvYm91bmRlZF9vZGRzX3NlbGVjdG9yL25hdGl2ZV92ZXJpZmljYXRpb24vYm91bmRlZF9ydW5uZXIucHlcIiwgbGluZSAyMjEsIGluIHBhcmVudFxuICAgIHJlY2VpcHRbXCJsaW1pdHNcIl0gPSBjb25maWd1cmUoKVxuICAgICAgICAgICAgICAgICAgICAgICAgXl5eXl5eXl5eXl5cbiAgRmlsZSBcIi9ob21lL3J1bm5lci93b3JrL190ZW1wL25kdS1oaWEtb3JkaW5hcnktbmF0aXZlL3NvdXJjZS9leHBlcmltZW50cy9tdWx0aW1vZGFsX291dHB1dF9wb3J0Zm9saW8vY29udHJvbC9nbG9iYWxfbmR1XzIwMjYxMjE2L2JvdW5kZWRfb2Rkc19zZWxlY3Rvci9uYXRpdmVfdmVyaWZpY2F0aW9uL2JvdW5kZWRfcnVubmVyLnB5XCIsIGxpbmUgMTI4LCBpbiBjb25maWd1cmVcbiAgICByZXF1aXJlKG5vdCBvcy5lbnZpcm9uLmdldChcIkxEX1BSRUxPQURcIikgYW5kIG5vdCBvcy5lbnZpcm9uLmdldChcIkxEX0xJQlJBUllfUEFUSFwiKSxcbiAgRmlsZSBcIi9ob21lL3J1bm5lci93b3JrL190ZW1wL25kdS1oaWEtb3JkaW5hcnktbmF0aXZlL3NvdXJjZS9leHBlcmltZW50cy9tdWx0aW1vZGFsX291dHB1dF9wb3J0Zm9saW8vY29udHJvbC9nbG9iYWxfbmR1XzIwMjYxMjE2L2JvdW5kZWRfb2Rkc19zZWxlY3Rvci9uYXRpdmVfdmVyaWZpY2F0aW9uL2JvdW5kZWRfcnVubmVyLnB5XCIsIGxpbmUgNzksIGluIHJlcXVpcmVcbiAgICByYWlzZSBWYWx1ZUVycm9yKHRleHQpXG5WYWx1ZUVycm9yOiBsb2FkZXIgb3ZlcnJpZGUgb3V0c2lkZSBwcm9maWxlXG4iLAogICAgInR5cGUiOiAiVmFsdWVFcnJvciIKICB9LAogICJtb2RlbF9vcl90cmFpbmluZ19leGVjdXRlZCI6IGZhbHNlLAogICJwYXNzZWQiOiBmYWxzZSwKICAicnVudGltZV9vcl9zaGFyZWRfd29ya2VyX2Fkb3B0ZWQiOiBmYWxzZSwKICAic2FmZV9jb3JlX3JlZmluZW1lbnRfcHJvdmVkIjogZmFsc2UsCiAgInNjaGVtYSI6ICJuZHUtaGlhLW5hdGl2ZS1ydW5uZXItdjEiLAogICJ1c2FnZSI6IHsKICAgICJwYXJlbnRfY3B1X3NlY29uZHMiOiAwLjAzOTk1Nzk5OTk5OTk5OTk5NCwKICAgICJwYXJlbnRfbWF4cnNzX2J5dGVzIjogMjA4MjQwNjQsCiAgICAicmVhcGVkX2NoaWxkX21heHJzc19ieXRlcyI6IDAsCiAgICAicmVhcGVkX2Rlc2NlbmRhbnRfY3B1X3NlY29uZHMiOiAwLjAsCiAgICAidG90YWxfb2JzZXJ2ZWRfY3B1X3NlY29uZHMiOiAwLjAzOTk1Nzk5OTk5OTk5OTk5NAogIH0sCiAgIndob2xlX3dhbGxfc2Vjb25kcyI6IDYwLjAKfQo=","index":0,"path":"run_01/runner_receipt.json"}
+2026-12-17T23:00:15.6000333Z HIA_NATIVE_EVIDENCE_END {"chunks":1,"encoding":"base64","identity":{"bytes":1838,"git_blob":"149a60488d26b6c7316c5917a804dd43edb16fe6","sha256":"928ef7f3b3bdc4074327caec8037709a19a1a1f2de8ffd6de5d5d3e579a726b4"},"inventory_bound":true,"path":"run_01/runner_receipt.json","raw_chunk_bytes":24576}
+2026-12-17T23:00:15.6001499Z HIA_NATIVE_EVIDENCE_STATUS {"identity":null,"path":"run_01/results/verification.json","status":"missing"}
+2026-12-17T23:00:15.6002224Z HIA_NATIVE_EVIDENCE_STATUS {"identity":null,"path":"run_01/child.stderr.txt","status":"missing"}
+2026-12-17T23:00:15.6002913Z HIA_NATIVE_EVIDENCE_STATUS {"identity":null,"path":"run_01/results/case_results.jsonl","status":"missing"}
+2026-12-17T23:00:15.6003772Z HIA_NATIVE_EVIDENCE_SUMMARY {"all_requested_files_forwarded":false,"completed_files":2,"completed_raw_bytes":4853,"selected_raw_bytes":4853}
+2026-12-17T23:00:15.6053379Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-17T23:00:15.6053786Z with:
+2026-12-17T23:00:15.6054056Z   name: ndu-hia-ordinary-native-50176610830-1
+2026-12-17T23:00:15.6054781Z   path: /home/runner/work/_temp/ndu-hia-ordinary-native/
+2026-12-17T23:00:15.6055121Z   include-hidden-files: true
+2026-12-17T23:00:15.6055399Z   if-no-files-found: warn
+2026-12-17T23:00:15.6055703Z   retention-days: 30
+2026-12-17T23:00:15.6055934Z   compression-level: 6
+2026-12-17T23:00:15.6056228Z   overwrite: false
+2026-12-17T23:00:15.6056462Z env:
+2026-12-17T23:00:15.6056687Z   OMP_NUM_THREADS: 1
+2026-12-17T23:00:15.6056944Z   MKL_NUM_THREADS: 1
+2026-12-17T23:00:15.6057187Z   OPENBLAS_NUM_THREADS: 1
+2026-12-17T23:00:15.6057479Z   CUDA_VISIBLE_DEVICES: 
+2026-12-17T23:00:15.6057736Z   PYTHONUNBUFFERED: 1
+2026-12-17T23:00:15.6057989Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-17T23:00:15.6058578Z   NDU_HIA_GATE: experiments/multimodal_output_portfolio/control/global_ndu_20261216/bounded_odds_selector/native_verification
+2026-12-17T23:00:15.6059167Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T23:00:15.6059571Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-17T23:00:15.6059958Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T23:00:15.6060484Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T23:00:15.6060840Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T23:00:15.6061211Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-17T23:00:15.6061554Z ##[endgroup]
+2026-12-17T23:00:15.7577637Z (node:2394) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-17T23:00:15.7578230Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-17T23:00:15.7743575Z With the provided path, there will be 47 files uploaded
+2026-12-17T23:00:15.7744281Z Artifact name is valid!
+2026-12-17T23:00:15.7744637Z Root directory input is valid!
+2026-12-17T23:00:16.0658959Z Beginning upload of artifact content to blob storage
+2026-12-17T23:00:16.1590898Z (node:2394) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-17T23:00:16.4408493Z Uploaded bytes 480831
+2026-12-17T23:00:16.4803400Z Finished uploading artifact content to blob storage!
+2026-12-17T23:00:16.4804382Z SHA256 digest of uploaded artifact zip is b2cb15cc86a4496c86663f1527d016674e68e06dd909bec5460eb0a450f23644
+2026-12-17T23:00:16.4805934Z Finalizing artifact upload
+2026-12-17T23:00:16.8016740Z Artifact ndu-hia-ordinary-native-50176610830-1.zip successfully finalized. Artifact ID 17174261317
+2026-12-17T23:00:16.8017851Z Artifact ndu-hia-ordinary-native-50176610830-1 has been successfully uploaded! Final size is 480831 bytes. Artifact ID is 17174261317
+2026-12-17T23:00:16.8023844Z Artifact download URL: https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/50176610830/artifacts/17174261317
+2026-12-17T23:00:16.8210896Z Post job cleanup.
+2026-12-17T23:00:16.8988180Z [command]/usr/bin/git version
+2026-12-17T23:00:16.9033473Z git version 2.56.1
+2026-12-17T23:00:16.9075221Z Temporarily overriding HOME='/home/runner/work/_temp/631c197b-5071-44d1-aa0c-a44f462bafca' before making global git config changes
+2026-12-17T23:00:16.9076519Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-17T23:00:16.9079376Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-17T23:00:16.9111248Z Removing SSH command configuration
+2026-12-17T23:00:16.9117281Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-17T23:00:16.9148490Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-17T23:00:16.9377740Z Removing HTTP extra header
+2026-12-17T23:00:16.9382050Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-17T23:00:16.9422756Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-17T23:00:16.9706500Z Removing includeIf entries pointing to credentials config files
+2026-12-17T23:00:16.9713422Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-17T23:00:16.9748992Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-17T23:00:17.0165851Z Cleaning up orphan processes
+2026-12-17T23:00:17.0439321Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
