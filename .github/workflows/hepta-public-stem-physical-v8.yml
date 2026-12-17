@@ -70,11 +70,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
-      OMP_NUM_THREADS: '2'
-      MKL_NUM_THREADS: '2'
-      TOKENIZERS_PARALLELISM: 'false'
-      HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
-      HF_HUB_ENABLE_HF_TRANSFER: '0'
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+      TOKENIZERS_PARALLELISM: "false"
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: "1"
+      HF_HUB_ENABLE_HF_TRANSFER: "0"
       PYTHONPATH: experiments/shared_stem_cell
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262

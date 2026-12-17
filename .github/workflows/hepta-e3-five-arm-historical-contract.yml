@@ -71,7 +71,7 @@ jobs:
     timeout-minutes: 12
     env:
       PYTHONPATH: experiments/shared_stem_cell
-      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONDONTWRITEBYTECODE: "1"
     steps:
       - name: Checkout exact source without write token
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262

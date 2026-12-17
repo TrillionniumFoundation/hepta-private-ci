@@ -13,11 +13,11 @@ jobs:
     timeout-minutes: 120
     env:
       PYTHONPATH: experiments/shared_stem_cell
-      TOKENIZERS_PARALLELISM: 'false'
-      OMP_NUM_THREADS: '2'
-      MKL_NUM_THREADS: '2'
-      HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
-      HF_HUB_ENABLE_HF_TRANSFER: '0'
+      TOKENIZERS_PARALLELISM: "false"
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: "1"
+      HF_HUB_ENABLE_HF_TRANSFER: "0"
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
