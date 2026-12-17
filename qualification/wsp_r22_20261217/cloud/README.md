@@ -18,3 +18,17 @@ substantial new experiment must re-evaluate an available supported route, freeze
 its source/data/budget and use the original plan/execute/inspect/collect identity.
 A keyring lock is not bypassed or treated as permission to extract credentials.
 Existing frozen research runs are recovered under their own original contracts.
+
+## Registered completed-target route
+
+The original installed fixed bootstrap was subsequently called in its documented
+adoption/readiness mode. Job `1a282d08300-774e-c13` completed durably with exit4,
+the CLI's not-ready outcome. Its complete 557-byte stdout reports
+`ADOPTION_TARGET_ALREADY_CLAIMED`, zero available targets and no cloud mutation.
+The original target was not overwritten, re-admitted or used as a new pool.
+The complete safe result and exact request are in `REGISTERED_READINESS.json`.
+
+The selected standard `hepta-compute` path on Mac and desktop also returned
+FileNotFoundError. This establishes only absence at those two paths, not absence
+of every possible installation on those machines. No credential stores were
+read or altered by this diagnostic.

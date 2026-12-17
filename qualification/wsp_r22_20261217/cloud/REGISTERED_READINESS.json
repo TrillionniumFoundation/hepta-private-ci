@@ -1,0 +1,82 @@
+{
+  "schema": "hepta.wsp.r22.registered-route-readiness.v1",
+  "observed_utc": "2026-12-17T07:03:54.100Z",
+  "request": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.hepta-kaggle-adoption-releases/sdk-20261109-v1/venv/bin/python",
+    "args": [
+      "-I",
+      "-B",
+      "/home/qian-qi/.hepta-kaggle-adoption-releases/v12-colab-live-capacity-6660/bootstrap_fixed.py",
+      "adoption",
+      "readiness"
+    ],
+    "cwd": "/",
+    "idempotency_key": "wsp-r22-cloud-registered-readiness-20261217-ef7f2d66edc9-v1",
+    "timeout_seconds": 75,
+    "cpu_quota_percent": 50,
+    "memory_max_bytes": 536870912,
+    "nice": 10
+  },
+  "job_id": "1a282d08300-774e-c13",
+  "request_digest": "88944d9827bf54353dfd3bed7ff91bd20be7c77779fad126555ef21001638ea8",
+  "source": {
+    "launcher_sha256": "66213676630370f9c65caec2d73aff3bc5083fe8ef6249939a9fea36a30cf4ef",
+    "bootstrap_sha256": "ae5ea9b7292b89d06993d4e3d587d276255a3feb308b41be4b37bd88355a5aff",
+    "compute_adoption_sha256": "b4251002dccb3721c02baed34bf8308fe78b8bb88e8fb594ca2ea0ca619d86e3",
+    "adoption_cli_sha256": "6d7be23d39f7379636ba8e231bae71c1587958d3b2febc7f67580bc3d863ae14",
+    "readiness_source_scope": "Read original Coordinator.readiness and its preceding fixed-target claim/authority guards; no modification or bypass."
+  },
+  "process": {
+    "state": "failed",
+    "exit_code": 4,
+    "output_complete": true,
+    "output_durable": true,
+    "timed_out": false,
+    "automatic_retry": false
+  },
+  "stdout_original": "{\"ok\":true,\"result\":{\"account\":\"tomas\",\"allocation_guaranteed\":false,\"authorization_required_per_request\":true,\"available_targets\":0,\"cloud_mutation_performed\":false,\"error\":{\"code\":\"ADOPTION_TARGET_ALREADY_CLAIMED\",\"details\":{},\"message\":\"Adoption evidence or authorization did not satisfy the fixed protocol.\"},\"max_artifact_bytes\":65536,\"max_timeout_seconds\":120,\"provider\":\"kaggle\",\"ready\":false,\"route\":\"registered_completed_target_adoption\",\"schema\":\"hepta-kaggle-adoption-readiness-v1\",\"supported_accelerators\":[\"cpu\"],\"target_reusable_pool\":false}}\n",
+  "stdout_bytes": 557,
+  "stdout_exact_hex_verified": true,
+  "stderr_bytes": 0,
+  "result": {
+    "ok": true,
+    "result": {
+      "account": "tomas",
+      "allocation_guaranteed": false,
+      "authorization_required_per_request": true,
+      "available_targets": 0,
+      "cloud_mutation_performed": false,
+      "error": {
+        "code": "ADOPTION_TARGET_ALREADY_CLAIMED",
+        "details": {},
+        "message": "Adoption evidence or authorization did not satisfy the fixed protocol."
+      },
+      "max_artifact_bytes": 65536,
+      "max_timeout_seconds": 120,
+      "provider": "kaggle",
+      "ready": false,
+      "route": "registered_completed_target_adoption",
+      "schema": "hepta-kaggle-adoption-readiness-v1",
+      "supported_accelerators": [
+        "cpu"
+      ],
+      "target_reusable_pool": false
+    }
+  },
+  "cloud_allocation_or_mutation": false,
+  "scientific_or_model_calls": 0,
+  "other_standard_paths": [
+    {
+      "host": "mac",
+      "path": "/Users/qianqi/.local/bin/hepta-compute",
+      "result": "FileNotFoundError for the selected path only"
+    },
+    {
+      "host": "desktop",
+      "path": "/home/qian-qi/.local/bin/hepta-compute",
+      "result": "FileNotFoundError for the selected path only"
+    }
+  ],
+  "scope": "This fixed registered target is already claimed. The observation does not establish that every possible supported cloud route is unavailable."
+}
