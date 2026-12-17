@@ -67,7 +67,8 @@ impl Error for NativeAbiError {}
     feature = "ndu-pareto",
     feature = "numeric-rescale",
     feature = "supervisor-restart",
-    feature = "ndu-fixed"
+    feature = "ndu-fixed",
+    feature = "app-thread-status"
 ))]
 mod borrowed;
 #[cfg(feature = "wire-negotiation")]
@@ -155,6 +156,11 @@ pub use supervisor_restart::supervisor_restart;
 mod ndu_fixed;
 #[cfg(feature = "ndu-fixed")]
 pub use ndu_fixed::ndu_fixed;
+
+#[cfg(feature = "app-thread-status")]
+mod app_thread_status;
+#[cfg(feature = "app-thread-status")]
+pub use app_thread_status::app_thread_status;
 
 #[cfg(feature = "fd-transfer")]
 pub mod fd_transfer;

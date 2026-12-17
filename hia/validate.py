@@ -29,6 +29,8 @@ import xml.etree.ElementTree as ET
 
 
 import agentd_fixture_policy
+import app_server_fixture_policy
+import app_server_test_support
 from consumer_manifest import select_consumers
 from crash_fixture_policy import admit_result, has_fixture, native_feature_arguments, prepare_selection
 import memory_fixture_policy
@@ -216,6 +218,9 @@ def junit_result(path, log, selection=None):
     result = {"tests": len(cases), "junit": str(path), "sha256": sha(path)}
     if selection is None:
         require(not any(int(n) for n in skipped), "nextest reported skipped tests")
+    elif selection.get("schema") == app_server_fixture_policy.SCHEMA:
+        result.update(app_server_fixture_policy.admit_result(
+            selection, cases, skipped, log.read_text(errors="replace")))
     elif selection.get("schema") == agentd_fixture_policy.SELECTION_SCHEMA:
         result.update(agentd_fixture_policy.admit_result(selection, cases, skipped,
                                                         log.read_text(errors="replace")))
@@ -302,6 +307,8 @@ def owner_command(package, native, config, agentd_selection=None):
         args.extend(agentd_fixture_policy.command_arguments(agentd_selection))
     elif package == supervisor_fixture_policy.PACKAGE:
         args.extend(supervisor_fixture_policy.command_arguments())
+    elif package == app_server_fixture_policy.PACKAGE:
+        args.extend(app_server_fixture_policy.command_arguments())
     elif not has_fixture(package):
         args.extend(["--run-ignored", "all"])
     if native:
@@ -400,10 +407,15 @@ def owner_tests(run, repo, owners, native, config, environment, dependencies, ru
                                  check=prepare_memory_environment)
             deps += (prepared,)
             env = environment_holder
-        supervisor_support = None
+        support_module = None
+        support_state = None
         support_dependencies = ()
         if owner["package"] == supervisor_fixture_policy.PACKAGE:
-            env, deps, supervisor_support = supervisor_test_support.prepare_support(
+            support_module = supervisor_test_support
+        elif owner["package"] == app_server_fixture_policy.PACKAGE:
+            support_module = app_server_test_support
+        if support_module is not None:
+            env, deps, support_state = support_module.prepare_support(
                 run, repo, native, owner_config, env, deps)
             support_dependencies = deps
         selection = prepare_selection(run, repo, owner["package"], native, owner_config, env, deps)
@@ -413,10 +425,10 @@ def owner_tests(run, repo, owners, native, config, environment, dependencies, ru
             admitted = run.stage(name + "-configuration-admission", depends=deps,
                 check=lambda _: memory_fixture_policy.admit_configuration(owner_config, owner_config_sha256))
             deps += (admitted,)
-        if supervisor_support is not None:
+        if support_state is not None:
             admitted = run.stage(name + "-support-admission", depends=deps,
-                check=lambda _: supervisor_test_support.recheck(
-                    repo, owner_config, env, supervisor_support))
+                check=lambda _: support_module.recheck(
+                    repo, owner_config, env, support_state))
             deps += (admitted,)
         # Preserve an earlier manual/cached run before requiring a fresh receipt.
         if junit.exists():
@@ -431,11 +443,11 @@ def owner_tests(run, repo, owners, native, config, environment, dependencies, ru
                                 selection["result"] if selection is not None else None)
         run.stage(name, owner_command(owner["package"], native, owner_config), cwd=repo / "codex-rs",
                   env=env, check=result, depends=deps)
-        if supervisor_support is not None:
+        if support_state is not None:
             # Retain input failures independently, including after a failing test.
             run.stage(name + "-support-posthash", depends=support_dependencies,
-                check=lambda _: supervisor_test_support.recheck(
-                    repo, owner_config, env, supervisor_support))
+                check=lambda _: support_module.recheck(
+                    repo, owner_config, env, support_state))
 
 
 

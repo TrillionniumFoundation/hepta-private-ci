@@ -2,6 +2,7 @@
 import hashlib
 import json
 
+import app_server_fixture_policy
 import memory_fixture_policy
 import supervisor_fixture_policy
 
@@ -22,12 +23,16 @@ def require(condition, message):
 
 
 def has_fixture(package):
-    return package in (PACKAGE, memory_fixture_policy.PACKAGE, supervisor_fixture_policy.PACKAGE)
+    return package in (PACKAGE, memory_fixture_policy.PACKAGE, supervisor_fixture_policy.PACKAGE,
+                       app_server_fixture_policy.PACKAGE)
 
 
 def native_feature_arguments(package):
-    features = (supervisor_fixture_policy.native_features()
-                if package == supervisor_fixture_policy.PACKAGE else [package + "/hia-native"])
+    if package == app_server_fixture_policy.PACKAGE:
+        features = app_server_fixture_policy.native_features()
+    else:
+        features = (supervisor_fixture_policy.native_features()
+                    if package == supervisor_fixture_policy.PACKAGE else [package + "/hia-native"])
     return ["--features", ",".join(features)]
 
 
@@ -36,6 +41,8 @@ def inventory_command(package, native, config):
     command = ["cargo", "nextest", "list", "--locked", "-p", package,
                "--config-file", str(config), "--profile", "local",
                "--ignore-default-filter", "--message-format", "json"]
+    if package == app_server_fixture_policy.PACKAGE:
+        command.extend(["--tests", "--run-ignored", "all"])
     if native:
         command.extend(native_feature_arguments(package))
     if package in (memory_fixture_policy.PACKAGE, supervisor_fixture_policy.PACKAGE):
@@ -91,7 +98,10 @@ def prepare_selection(run, repo, package, native, config, environment, dependenc
     name = ("native-" if native else "default-") + package + "-selection"
     admit = {memory_fixture_policy.PACKAGE: memory_fixture_policy.admit_inventory,
              supervisor_fixture_policy.PACKAGE: supervisor_fixture_policy.admit_inventory,
-             PACKAGE: admit_inventory}[package]
+             PACKAGE: admit_inventory,
+             app_server_fixture_policy.PACKAGE:
+                 lambda current_repo, current_path: app_server_fixture_policy.admit_inventory(
+                     current_repo, current_path, native)}[package]
     return run.stage(name, inventory_command(package, native, config),
                      cwd=repo / "codex-rs", env=environment, depends=dependencies,
                      check=lambda item: admit(repo, run.output / "logs" /

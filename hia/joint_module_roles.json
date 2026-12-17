@@ -1271,6 +1271,28 @@
       "source_sha256": "39dcc1c2179abff55de975d0cc5147c581cca79985f7e50eef7e4d60a5729c8e",
       "source_revision": "cd526cf13ec5a843462c86ad5fd6395ab60ae3e5",
       "source_git_blob": "32878c9c2f6659f8bdb0fba0c1f8d5ffbadfac5d"
+    },
+    {
+      "module": "app_thread_status",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/app_thread_status.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Complete pure thread-status reducer and projection for all current ThreadWatchManager events, saturating counters, notification decisions and status resolution. Rust retains its sole state owner, locks, watch channels, complete existing Active vectors and notification I/O.",
+      "consumer_packages": [
+        {
+          "package": "codex-app-server",
+          "path": "codex-rs/app-server"
+        }
+      ],
+      "raw_abi_gate": "test_app_thread_status_abi.py",
+      "source_revision": "4f5b98f10318a14a6d272a6f2b75e15c91aaeec4",
+      "source_git_blob": "4ca7ff3a6ca0f4cd9ca67da9122fa7057a63c1c3",
+      "source_sha256": "407b7593998dc6598a5d0fab538fc6a63eb1b1fcac10f98b38bf8cec8f566cf0"
     }
   ],
   "platform_components": [

@@ -66,8 +66,23 @@ def original_inputs(contract):
 
 
 def run_original(command, work, name, *, input_bytes=None, timeout=180):
-    result = subprocess.run(command, cwd=ROOT / "codex-rs", input=input_bytes,
-                            capture_output=True, timeout=timeout)
+    try:
+        result = subprocess.run(command, cwd=ROOT / "codex-rs", input=input_bytes,
+                                capture_output=True, timeout=timeout)
+    except subprocess.TimeoutExpired as error:
+        stdout = error.stdout or b""
+        stderr = error.stderr or b""
+        (work / (name + ".stdout")).write_bytes(stdout)
+        (work / (name + ".stderr")).write_bytes(stderr)
+        receipt = {
+            "command": list(command), "returncode": None,
+            "timeout_seconds": timeout, "timed_out": True, "passed": False,
+            "stdout": {"bytes": len(stdout), "sha256": digest(stdout)},
+            "stderr": {"bytes": len(stderr), "sha256": digest(stderr)},
+        }
+        (work / (name + ".timeout.json")).write_text(
+            json.dumps(receipt, indent=2, sort_keys=True) + "\n")
+        raise
     (work / (name + ".stdout")).write_bytes(result.stdout)
     (work / (name + ".stderr")).write_bytes(result.stderr)
     require(result.returncode == 0,
