@@ -56,7 +56,7 @@ pub(super) struct ControlFixture {
     pub relay_path: PathBuf,
     cancellation: CancellationToken,
     tasks: Vec<tokio::task::JoinHandle<Result<(), AgentdError>>>,
-    _writer_lock: File,
+    _writer_lock: Arc<File>,
     _issuer_peer: UnixStream,
     _fixture: Fixture,
 }
