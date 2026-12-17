@@ -1,0 +1,614 @@
+{
+  "schema": "hepta-current-head-covariance-execution-review-v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "head": "1d09b070c5e15400890483171d53275154f5d289",
+  "tree": "5de401e26502ed4026d122df5e875df5e82e7523",
+  "base": "215ae819345d0211b512edcbfbe59a03176ee4b8",
+  "run_id": 50012982639,
+  "run_attempt": 1,
+  "source_bindings": [
+    {
+      "path": "codex-rs/hepta-prompt-optimizer/src/lib.rs",
+      "git_blob": "5408a2b692b7da24226a5a3161d75b57eacd9266",
+      "role": "module linkage"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-optimizer/src/resource_covariance.rs",
+      "git_blob": "6c5fb5529ace7abe305ee04d091c4af2401943d5",
+      "role": "checked integer PSD covariance admission and test module linkage"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-optimizer/src/resource_covariance_tests.rs",
+      "git_blob": "6c35186d7c487fe4b8ce4017431bdd03a11ae6f2",
+      "role": "six declared dedicated tests"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-optimizer/src/resource_portfolio.rs",
+      "git_blob": "3fb62c3c82aeebad63e72b6a990e0a5b225e3770",
+      "role": "public profile validation calls covariance admission"
+    }
+  ],
+  "counts": {
+    "dedicated_covariance_tests": 6,
+    "dedicated_covariance_passes": 6,
+    "portfolio_tests": 7,
+    "portfolio_passes": 7,
+    "all_optimizer_observed_passes": 53,
+    "all_optimizer_observed_non_pass": 0,
+    "small_symmetric_matrices_checked_by_declared_test": 21952
+  },
+  "current_head_execution_qualified": true,
+  "historical_separate_covariance_job": "unobserved; unchanged by this qualification",
+  "overall_required_ci_succeeded": false,
+  "workloads_reexecuted": false,
+  "validation_method": "Read exact source module/test linkage and all four original decoded Actions job logs. Every declared dedicated covariance and resource-portfolio identity occurs exactly once as PASS. No optimizer FAIL, SKIP, FLAKY or TRY outcome is present. This is a new-head qualification using the existing full-workspace run, not recovery or replay of the old separate job.",
+  "original_logs": [
+    {
+      "shard": 0,
+      "job_id": 154188868225,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/50012982639/job/154188868225",
+      "decoded_log_bytes": 3829979,
+      "decoded_log_sha256": "12006e301f6851bd2d3b7e1c5a37671b7279fa821abfe1f9bf2ece8c12420d8a"
+    },
+    {
+      "shard": 1,
+      "job_id": 154188868290,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/50012982639/job/154188868290",
+      "decoded_log_bytes": 3792855,
+      "decoded_log_sha256": "b22c2b939f4cfe7b76aff02b4141e469d89cb14c39fd78901bf0ce139812b58e"
+    },
+    {
+      "shard": 2,
+      "job_id": 154188868231,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/50012982639/job/154188868231",
+      "decoded_log_bytes": 3816251,
+      "decoded_log_sha256": "c4f6f138fc3cbe5cf60723d38ab4074083879548ea2d76e955888a4137b22bcf"
+    },
+    {
+      "shard": 3,
+      "job_id": 154188868181,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/50012982639/job/154188868181",
+      "decoded_log_bytes": 3822067,
+      "decoded_log_sha256": "9c1d34c426c14837d9cce32d161873170a8626c181a4ca077fc2fbacd587bffb"
+    }
+  ],
+  "dedicated_covariance_tests": [
+    {
+      "shard": 1,
+      "job_id": 154188868290,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "resource_covariance::tests::public_profile_rejects_impossible_pair_and_incomplete_matrix",
+      "raw_line": "2026-12-17T10:31:56.9511221Z         PASS [   0.003s] codex-hepta-prompt-optimizer resource_covariance::tests::public_profile_rejects_impossible_pair_and_incomplete_matrix"
+    },
+    {
+      "shard": 1,
+      "job_id": 154188868290,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "resource_covariance::tests::pairwise_valid_indefinite_matrix_is_rejected_with_zero_risk_weight",
+      "raw_line": "2026-12-17T10:31:56.9502592Z         PASS [   0.003s] codex-hepta-prompt-optimizer resource_covariance::tests::pairwise_valid_indefinite_matrix_is_rejected_with_zero_risk_weight"
+    },
+    {
+      "shard": 2,
+      "job_id": 154188868231,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "resource_covariance::tests::singular_and_zero_variance_profiles_are_admitted_exactly",
+      "raw_line": "2026-12-17T10:47:49.1843643Z         PASS [   0.005s] codex-hepta-prompt-optimizer resource_covariance::tests::singular_and_zero_variance_profiles_are_admitted_exactly"
+    },
+    {
+      "shard": 1,
+      "job_id": 154188868290,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "resource_covariance::tests::one_raw_unit_beyond_the_singular_boundary_is_rejected",
+      "raw_line": "2026-12-17T10:31:56.9477700Z         PASS [   0.003s] codex-hepta-prompt-optimizer resource_covariance::tests::one_raw_unit_beyond_the_singular_boundary_is_rejected"
+    },
+    {
+      "shard": 0,
+      "job_id": 154188868225,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "resource_covariance::tests::arithmetic_exhaustion_rejects_without_changing_the_input_profile",
+      "raw_line": "2026-12-17T10:41:01.6297901Z         PASS [   0.005s] codex-hepta-prompt-optimizer resource_covariance::tests::arithmetic_exhaustion_rejects_without_changing_the_input_profile"
+    },
+    {
+      "shard": 0,
+      "job_id": 154188868225,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "resource_covariance::tests::all_small_symmetric_three_by_three_matrices_match_principal_minors",
+      "raw_line": "2026-12-17T10:41:01.6249094Z         PASS [   0.031s] codex-hepta-prompt-optimizer resource_covariance::tests::all_small_symmetric_three_by_three_matrices_match_principal_minors"
+    }
+  ],
+  "portfolio_tests": [
+    {
+      "shard": 0,
+      "job_id": 154188868225,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "resource_portfolio::tests::selects_one_action_under_incremental_budget_and_denies_authority",
+      "raw_line": "2026-12-17T10:41:01.6457340Z         PASS [   0.005s] codex-hepta-prompt-optimizer resource_portfolio::tests::selects_one_action_under_incremental_budget_and_denies_authority"
+    },
+    {
+      "shard": 1,
+      "job_id": 154188868290,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "resource_portfolio::tests::pricing_factors_must_bind_exactly_one_action_each",
+      "raw_line": "2026-12-17T10:31:56.9551650Z         PASS [   0.004s] codex-hepta-prompt-optimizer resource_portfolio::tests::pricing_factors_must_bind_exactly_one_action_each"
+    },
+    {
+      "shard": 1,
+      "job_id": 154188868290,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "resource_portfolio::tests::pricing_batch_must_match_the_requested_objective",
+      "raw_line": "2026-12-17T10:31:56.9542432Z         PASS [   0.004s] codex-hepta-prompt-optimizer resource_portfolio::tests::pricing_batch_must_match_the_requested_objective"
+    },
+    {
+      "shard": 3,
+      "job_id": 154188868181,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "resource_portfolio::tests::positive_covariance_prevents_second_action_when_budget_allows_both",
+      "raw_line": "2026-12-17T10:47:53.7175695Z         PASS [   0.007s] codex-hepta-prompt-optimizer resource_portfolio::tests::positive_covariance_prevents_second_action_when_budget_allows_both"
+    },
+    {
+      "shard": 3,
+      "job_id": 154188868181,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "resource_portfolio::tests::no_change_is_explicit_when_all_candidates_are_non_positive",
+      "raw_line": "2026-12-17T10:47:53.7102127Z         PASS [   0.010s] codex-hepta-prompt-optimizer resource_portfolio::tests::no_change_is_explicit_when_all_candidates_are_non_positive"
+    },
+    {
+      "shard": 0,
+      "job_id": 154188868225,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "resource_portfolio::tests::profile_digest_drift_is_rejected",
+      "raw_line": "2026-12-17T10:41:01.6402961Z         PASS [   0.005s] codex-hepta-prompt-optimizer resource_portfolio::tests::profile_digest_drift_is_rejected"
+    },
+    {
+      "shard": 0,
+      "job_id": 154188868225,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "resource_portfolio::tests::missing_covariance_fails_closed",
+      "raw_line": "2026-12-17T10:41:01.6353105Z         PASS [   0.005s] codex-hepta-prompt-optimizer resource_portfolio::tests::missing_covariance_fails_closed"
+    }
+  ],
+  "all_optimizer_observations": [
+    {
+      "shard": 0,
+      "job_id": 154188868225,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "canonical::tests::enumeration_selects_lowest_cost_compatible_realization_per_factor",
+      "raw_line": "2026-12-17T10:41:01.5539417Z         PASS [   0.060s] codex-hepta-prompt-optimizer canonical::tests::enumeration_selects_lowest_cost_compatible_realization_per_factor"
+    },
+    {
+      "shard": 0,
+      "job_id": 154188868225,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "canonical::tests::prerequisite_bundle_can_select_negative_prerequisite_for_positive_bundle",
+      "raw_line": "2026-12-17T10:41:01.5630120Z         PASS [   0.008s] codex-hepta-prompt-optimizer canonical::tests::prerequisite_bundle_can_select_negative_prerequisite_for_positive_bundle"
+    },
+    {
+      "shard": 0,
+      "job_id": 154188868225,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "local_shadow::tests::fixed_point_overflow_has_its_own_arithmetic_error_class",
+      "raw_line": "2026-12-17T10:41:01.5674736Z         PASS [   0.005s] codex-hepta-prompt-optimizer local_shadow::tests::fixed_point_overflow_has_its_own_arithmetic_error_class"
+    },
+    {
+      "shard": 0,
+      "job_id": 154188868225,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "local_shadow::tests::hard_conflict_cannot_be_outweighed_by_numeric_gain",
+      "raw_line": "2026-12-17T10:41:01.5722897Z         PASS [   0.005s] codex-hepta-prompt-optimizer local_shadow::tests::hard_conflict_cannot_be_outweighed_by_numeric_gain"
+    },
+    {
+      "shard": 0,
+      "job_id": 154188868225,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "local_shadow::tests::hard_constraint_edges_have_an_independent_resource_ceiling",
+      "raw_line": "2026-12-17T10:41:01.5803005Z         PASS [   0.008s] codex-hepta-prompt-optimizer local_shadow::tests::hard_constraint_edges_have_an_independent_resource_ceiling"
+    },
+    {
+      "shard": 0,
+      "job_id": 154188868225,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "local_shadow::tests::local_baseline_cannot_impersonate_canonical_abstain",
+      "raw_line": "2026-12-17T10:41:01.5853289Z         PASS [   0.005s] codex-hepta-prompt-optimizer local_shadow::tests::local_baseline_cannot_impersonate_canonical_abstain"
+    },
+    {
+      "shard": 0,
+      "job_id": 154188868225,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "local_shadow::tests::local_baseline_is_singular_and_cannot_alias_a_factor_candidate",
+      "raw_line": "2026-12-17T10:41:01.5895835Z         PASS [   0.004s] codex-hepta-prompt-optimizer local_shadow::tests::local_baseline_is_singular_and_cannot_alias_a_factor_candidate"
+    },
+    {
+      "shard": 0,
+      "job_id": 154188868225,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "local_shadow::tests::unknown_prerequisite_is_rejected_instead_of_ignored",
+      "raw_line": "2026-12-17T10:41:01.5943046Z         PASS [   0.005s] codex-hepta-prompt-optimizer local_shadow::tests::unknown_prerequisite_is_rejected_instead_of_ignored"
+    },
+    {
+      "shard": 0,
+      "job_id": 154188868225,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "resource_covariance::tests::all_small_symmetric_three_by_three_matrices_match_principal_minors",
+      "raw_line": "2026-12-17T10:41:01.6249094Z         PASS [   0.031s] codex-hepta-prompt-optimizer resource_covariance::tests::all_small_symmetric_three_by_three_matrices_match_principal_minors"
+    },
+    {
+      "shard": 0,
+      "job_id": 154188868225,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "resource_covariance::tests::arithmetic_exhaustion_rejects_without_changing_the_input_profile",
+      "raw_line": "2026-12-17T10:41:01.6297901Z         PASS [   0.005s] codex-hepta-prompt-optimizer resource_covariance::tests::arithmetic_exhaustion_rejects_without_changing_the_input_profile"
+    },
+    {
+      "shard": 0,
+      "job_id": 154188868225,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "resource_portfolio::tests::missing_covariance_fails_closed",
+      "raw_line": "2026-12-17T10:41:01.6353105Z         PASS [   0.005s] codex-hepta-prompt-optimizer resource_portfolio::tests::missing_covariance_fails_closed"
+    },
+    {
+      "shard": 0,
+      "job_id": 154188868225,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "resource_portfolio::tests::profile_digest_drift_is_rejected",
+      "raw_line": "2026-12-17T10:41:01.6402961Z         PASS [   0.005s] codex-hepta-prompt-optimizer resource_portfolio::tests::profile_digest_drift_is_rejected"
+    },
+    {
+      "shard": 0,
+      "job_id": 154188868225,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "resource_portfolio::tests::selects_one_action_under_incremental_budget_and_denies_authority",
+      "raw_line": "2026-12-17T10:41:01.6457340Z         PASS [   0.005s] codex-hepta-prompt-optimizer resource_portfolio::tests::selects_one_action_under_incremental_budget_and_denies_authority"
+    },
+    {
+      "shard": 0,
+      "job_id": 154188868225,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "tests::budget_and_selection_limits_are_enforced",
+      "raw_line": "2026-12-17T10:41:01.6502899Z         PASS [   0.005s] codex-hepta-prompt-optimizer tests::budget_and_selection_limits_are_enforced"
+    },
+    {
+      "shard": 0,
+      "job_id": 154188868225,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "tests::canonical_tie_breaking_uses_identifier_order",
+      "raw_line": "2026-12-17T10:41:01.6546241Z         PASS [   0.005s] codex-hepta-prompt-optimizer tests::canonical_tie_breaking_uses_identifier_order"
+    },
+    {
+      "shard": 0,
+      "job_id": 154188868225,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "tests::illegal_and_unadmitted_candidates_are_never_selected",
+      "raw_line": "2026-12-17T10:41:01.6591346Z         PASS [   0.005s] codex-hepta-prompt-optimizer tests::illegal_and_unadmitted_candidates_are_never_selected"
+    },
+    {
+      "shard": 0,
+      "job_id": 154188868225,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "verified::tests::rejects_changed_portfolio_utility",
+      "raw_line": "2026-12-17T10:41:01.6642979Z         PASS [   0.005s] codex-hepta-prompt-optimizer verified::tests::rejects_changed_portfolio_utility"
+    },
+    {
+      "shard": 1,
+      "job_id": 154188868290,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "local_shadow::tests::insufficient_pair_support_has_its_own_error_class",
+      "raw_line": "2026-12-17T10:31:56.9340506Z         PASS [   0.011s] codex-hepta-prompt-optimizer local_shadow::tests::insufficient_pair_support_has_its_own_error_class"
+    },
+    {
+      "shard": 1,
+      "job_id": 154188868290,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "local_shadow::tests::legacy_v1_surface_keeps_its_original_selection_limit",
+      "raw_line": "2026-12-17T10:31:56.9382264Z         PASS [   0.004s] codex-hepta-prompt-optimizer local_shadow::tests::legacy_v1_surface_keeps_its_original_selection_limit"
+    },
+    {
+      "shard": 1,
+      "job_id": 154188868290,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "local_shadow::tests::local_shadow_digest_domains_are_stable",
+      "raw_line": "2026-12-17T10:31:56.9409134Z         PASS [   0.003s] codex-hepta-prompt-optimizer local_shadow::tests::local_shadow_digest_domains_are_stable"
+    },
+    {
+      "shard": 1,
+      "job_id": 154188868290,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "local_shadow::tests::interaction_ceiling_is_not_a_token_budget",
+      "raw_line": "2026-12-17T10:31:56.9419078Z         PASS [   0.019s] codex-hepta-prompt-optimizer local_shadow::tests::interaction_ceiling_is_not_a_token_budget"
+    },
+    {
+      "shard": 1,
+      "job_id": 154188868290,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "local_shadow::tests::noncanonical_candidate_interaction_and_constraint_inputs_are_rejected",
+      "raw_line": "2026-12-17T10:31:56.9446539Z         PASS [   0.004s] codex-hepta-prompt-optimizer local_shadow::tests::noncanonical_candidate_interaction_and_constraint_inputs_are_rejected"
+    },
+    {
+      "shard": 1,
+      "job_id": 154188868290,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "local_shadow::tests::total_candidate_limit_includes_the_local_baseline",
+      "raw_line": "2026-12-17T10:31:56.9468134Z         PASS [   0.005s] codex-hepta-prompt-optimizer local_shadow::tests::total_candidate_limit_includes_the_local_baseline"
+    },
+    {
+      "shard": 1,
+      "job_id": 154188868290,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "resource_covariance::tests::one_raw_unit_beyond_the_singular_boundary_is_rejected",
+      "raw_line": "2026-12-17T10:31:56.9477700Z         PASS [   0.003s] codex-hepta-prompt-optimizer resource_covariance::tests::one_raw_unit_beyond_the_singular_boundary_is_rejected"
+    },
+    {
+      "shard": 1,
+      "job_id": 154188868290,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "resource_covariance::tests::pairwise_valid_indefinite_matrix_is_rejected_with_zero_risk_weight",
+      "raw_line": "2026-12-17T10:31:56.9502592Z         PASS [   0.003s] codex-hepta-prompt-optimizer resource_covariance::tests::pairwise_valid_indefinite_matrix_is_rejected_with_zero_risk_weight"
+    },
+    {
+      "shard": 1,
+      "job_id": 154188868290,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "resource_covariance::tests::public_profile_rejects_impossible_pair_and_incomplete_matrix",
+      "raw_line": "2026-12-17T10:31:56.9511221Z         PASS [   0.003s] codex-hepta-prompt-optimizer resource_covariance::tests::public_profile_rejects_impossible_pair_and_incomplete_matrix"
+    },
+    {
+      "shard": 1,
+      "job_id": 154188868290,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "resource_portfolio::tests::pricing_batch_must_match_the_requested_objective",
+      "raw_line": "2026-12-17T10:31:56.9542432Z         PASS [   0.004s] codex-hepta-prompt-optimizer resource_portfolio::tests::pricing_batch_must_match_the_requested_objective"
+    },
+    {
+      "shard": 1,
+      "job_id": 154188868290,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "resource_portfolio::tests::pricing_factors_must_bind_exactly_one_action_each",
+      "raw_line": "2026-12-17T10:31:56.9551650Z         PASS [   0.004s] codex-hepta-prompt-optimizer resource_portfolio::tests::pricing_factors_must_bind_exactly_one_action_each"
+    },
+    {
+      "shard": 1,
+      "job_id": 154188868290,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "verified::tests::rejects_noncanonical_candidate_order",
+      "raw_line": "2026-12-17T10:31:56.9573302Z         PASS [   0.003s] codex-hepta-prompt-optimizer verified::tests::rejects_noncanonical_candidate_order"
+    },
+    {
+      "shard": 1,
+      "job_id": 154188868290,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "verified::tests::valid_solver_disclosure_is_admitted",
+      "raw_line": "2026-12-17T10:31:56.9586388Z         PASS [   0.003s] codex-hepta-prompt-optimizer verified::tests::valid_solver_disclosure_is_admitted"
+    },
+    {
+      "shard": 1,
+      "job_id": 154188868290,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "verified::tests::verified_enumeration_recomputes_every_binding_and_digest",
+      "raw_line": "2026-12-17T10:31:56.9607208Z         PASS [   0.003s] codex-hepta-prompt-optimizer verified::tests::verified_enumeration_recomputes_every_binding_and_digest"
+    },
+    {
+      "shard": 2,
+      "job_id": 154188868231,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "local_shadow::tests::empty_support_references_fail_as_insufficient_evidence",
+      "raw_line": "2026-12-17T10:47:49.1755903Z         PASS [   0.007s] codex-hepta-prompt-optimizer local_shadow::tests::empty_support_references_fail_as_insufficient_evidence"
+    },
+    {
+      "shard": 2,
+      "job_id": 154188868231,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "local_shadow::tests::hard_constraints_are_canonical_unique_and_digest_bound",
+      "raw_line": "2026-12-17T10:47:49.1775619Z         PASS [   0.008s] codex-hepta-prompt-optimizer local_shadow::tests::hard_constraints_are_canonical_unique_and_digest_bound"
+    },
+    {
+      "shard": 2,
+      "job_id": 154188868231,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "local_shadow::tests::invalid_input_has_its_own_error_class",
+      "raw_line": "2026-12-17T10:47:49.1805923Z         PASS [   0.004s] codex-hepta-prompt-optimizer local_shadow::tests::invalid_input_has_its_own_error_class"
+    },
+    {
+      "shard": 2,
+      "job_id": 154188868231,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "canonical::tests::hard_conflict_cannot_be_outweighed_by_positive_numeric_utility",
+      "raw_line": "2026-12-17T10:47:49.1807181Z         PASS [   0.012s] codex-hepta-prompt-optimizer canonical::tests::hard_conflict_cannot_be_outweighed_by_positive_numeric_utility"
+    },
+    {
+      "shard": 2,
+      "job_id": 154188868231,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "local_shadow::tests::prerequisite_must_be_selected_before_dependent_factor",
+      "raw_line": "2026-12-17T10:47:49.1817930Z         PASS [   0.004s] codex-hepta-prompt-optimizer local_shadow::tests::prerequisite_must_be_selected_before_dependent_factor"
+    },
+    {
+      "shard": 2,
+      "job_id": 154188868231,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "local_shadow::tests::registry_mismatch_has_its_own_integrity_error_class",
+      "raw_line": "2026-12-17T10:47:49.1838121Z         PASS [   0.004s] codex-hepta-prompt-optimizer local_shadow::tests::registry_mismatch_has_its_own_integrity_error_class"
+    },
+    {
+      "shard": 2,
+      "job_id": 154188868231,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "resource_covariance::tests::singular_and_zero_variance_profiles_are_admitted_exactly",
+      "raw_line": "2026-12-17T10:47:49.1843643Z         PASS [   0.005s] codex-hepta-prompt-optimizer resource_covariance::tests::singular_and_zero_variance_profiles_are_admitted_exactly"
+    },
+    {
+      "shard": 2,
+      "job_id": 154188868231,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "tests::registry_snapshot_drift_is_rejected",
+      "raw_line": "2026-12-17T10:47:49.1857829Z         PASS [   0.004s] codex-hepta-prompt-optimizer tests::registry_snapshot_drift_is_rejected"
+    },
+    {
+      "shard": 2,
+      "job_id": 154188868231,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "verified::tests::portfolio_context_only_reopens_its_original_selection",
+      "raw_line": "2026-12-17T10:47:49.1890688Z         PASS [   0.005s] codex-hepta-prompt-optimizer verified::tests::portfolio_context_only_reopens_its_original_selection"
+    },
+    {
+      "shard": 3,
+      "job_id": 154188868181,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "canonical::tests::incomplete_candidate_completeness_cannot_be_authenticated_for_pricing",
+      "raw_line": "2026-12-17T10:47:53.6554548Z         PASS [   0.014s] codex-hepta-prompt-optimizer canonical::tests::incomplete_candidate_completeness_cannot_be_authenticated_for_pricing"
+    },
+    {
+      "shard": 3,
+      "job_id": 154188868181,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "local_shadow::tests::explicit_zero_edges_make_a_multi_factor_pair_complete",
+      "raw_line": "2026-12-17T10:47:53.6623162Z         PASS [   0.007s] codex-hepta-prompt-optimizer local_shadow::tests::explicit_zero_edges_make_a_multi_factor_pair_complete"
+    },
+    {
+      "shard": 3,
+      "job_id": 154188868181,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "local_shadow::tests::factor_and_realization_aliases_are_rejected",
+      "raw_line": "2026-12-17T10:47:53.6686935Z         PASS [   0.006s] codex-hepta-prompt-optimizer local_shadow::tests::factor_and_realization_aliases_are_rejected"
+    },
+    {
+      "shard": 3,
+      "job_id": 154188868181,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "local_shadow::tests::pair_completeness_fails_closed_before_sparse_graph_is_treated_as_zero",
+      "raw_line": "2026-12-17T10:47:53.6803352Z         PASS [   0.012s] codex-hepta-prompt-optimizer local_shadow::tests::pair_completeness_fails_closed_before_sparse_graph_is_treated_as_zero"
+    },
+    {
+      "shard": 3,
+      "job_id": 154188868181,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "local_shadow::tests::result_discloses_local_scope_heuristic_status_and_no_authority",
+      "raw_line": "2026-12-17T10:47:53.6878688Z         PASS [   0.006s] codex-hepta-prompt-optimizer local_shadow::tests::result_discloses_local_scope_heuristic_status_and_no_authority"
+    },
+    {
+      "shard": 3,
+      "job_id": 154188868181,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "local_shadow::tests::unadmitted_illegal_and_zero_cost_factors_fail_closed",
+      "raw_line": "2026-12-17T10:47:53.6931772Z         PASS [   0.006s] codex-hepta-prompt-optimizer local_shadow::tests::unadmitted_illegal_and_zero_cost_factors_fail_closed"
+    },
+    {
+      "shard": 3,
+      "job_id": 154188868181,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "local_shadow::tests::unavailable_prerequisite_blocks_high_gain_dependent_factor",
+      "raw_line": "2026-12-17T10:47:53.7002528Z         PASS [   0.007s] codex-hepta-prompt-optimizer local_shadow::tests::unavailable_prerequisite_blocks_high_gain_dependent_factor"
+    },
+    {
+      "shard": 3,
+      "job_id": 154188868181,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "resource_portfolio::tests::no_change_is_explicit_when_all_candidates_are_non_positive",
+      "raw_line": "2026-12-17T10:47:53.7102127Z         PASS [   0.010s] codex-hepta-prompt-optimizer resource_portfolio::tests::no_change_is_explicit_when_all_candidates_are_non_positive"
+    },
+    {
+      "shard": 3,
+      "job_id": 154188868181,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "resource_portfolio::tests::positive_covariance_prevents_second_action_when_budget_allows_both",
+      "raw_line": "2026-12-17T10:47:53.7175695Z         PASS [   0.007s] codex-hepta-prompt-optimizer resource_portfolio::tests::positive_covariance_prevents_second_action_when_budget_allows_both"
+    },
+    {
+      "shard": 3,
+      "job_id": 154188868181,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "verified::tests::rejects_changed_pricing_utility",
+      "raw_line": "2026-12-17T10:47:53.7242289Z         PASS [   0.007s] codex-hepta-prompt-optimizer verified::tests::rejects_changed_pricing_utility"
+    },
+    {
+      "shard": 3,
+      "job_id": 154188868181,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "verified::tests::rejects_changed_realization_binding",
+      "raw_line": "2026-12-17T10:47:53.7300054Z         PASS [   0.006s] codex-hepta-prompt-optimizer verified::tests::rejects_changed_realization_binding"
+    },
+    {
+      "shard": 3,
+      "job_id": 154188868181,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "canonical::tests::revocation_after_selection_rejects_exercise_at_delivery_boundary",
+      "raw_line": "2026-12-17T10:47:53.7363643Z         PASS [   0.092s] codex-hepta-prompt-optimizer canonical::tests::revocation_after_selection_rejects_exercise_at_delivery_boundary"
+    },
+    {
+      "shard": 3,
+      "job_id": 154188868181,
+      "status": "PASS",
+      "binary_id": "codex-hepta-prompt-optimizer",
+      "test_name": "verified::tests::rejects_portfolio_state_drift",
+      "raw_line": "2026-12-17T10:47:53.7372244Z         PASS [   0.006s] codex-hepta-prompt-optimizer verified::tests::rejects_portfolio_state_drift"
+    }
+  ],
+  "limitations": [
+    "53 observed optimizer tests are a log observation; no claim to enumerate all workspace tests from this subset.",
+    "The complete CI gate remains failed/incomplete because independent Bazel/SDK/canary conditions are not closed.",
+    "No new tests or scientific experiments were executed for this review."
+  ]
+}
