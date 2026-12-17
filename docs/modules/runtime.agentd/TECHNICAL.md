@@ -555,6 +555,29 @@ Its serialized fields do not authenticate their own source. The retained-proof
 reader requires its caller's original live lease fence; receiving a signature
 does not activate the current Root session or its independent FinalUse owners.
 
+### Explicit writer registration and V2 observation service
+
+The root0600 service configuration can optionally register `writer`, with the
+exact `HostAuthorityWriterRegistration` fields. The explicit administrator command
+`hepta-authority-host register-writer --config /protected/service.json` installs
+that new original writer lease in the existing protected registry and retains the
+proof using the same canonical issuer. An existing different lease or proof is
+refused. `serve-session` only opens this registration; absent proof/lease or a
+mismatched Agent/spawn refuses startup. It never invokes registration itself.
+
+On the observation stream, `runtime.authority.writer_authorization.v1` returns
+that exact retained proof; it does not sign or spend another sequence.
+`runtime.authority.observation.v2` returns the shared V2 DTO, including the exact
+original writer lease, its digest and original registry global revision. Both
+operations hold the original writer lease dispatch fence through local reads and
+the final post-I/O clock observation. They share the original 16KiB bound; an
+oversized complete head is refused without truncation. V1 remains available.
+
+The retained proof is an observation of the registered writer identity. The
+current shared receiver types, full UID/GID process verification and absolute
+service deadline remain in force. The privileged source controls select this
+path with `HEPTA_SERVICE_WRITER_PROOF`; their presence is not an execution result.
+
 ## 8. Failure semantics, recovery and rollback
 
 Run deadlines remain live after admission: expiration before dispatch becomes a local terminal cancellation; expiration after dispatch moves the run to `Cancelling` and still requires owner terminal observation. Shutdown closes new admission before teardown, converts pre-dispatch work to local cancellation, moves dispatched work to cancelling, and keeps the control path running for a bounded drain. After the drain deadline, unresolved dispatched/cancelling work becomes `Indeterminate`; a second bounded reconciliation window accepts exact terminal observations. If uncertainty remains, shutdown reports recovery-required rather than fabricating success/failure.
