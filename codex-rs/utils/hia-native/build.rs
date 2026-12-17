@@ -35,6 +35,9 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_CONTEXT_SELECTION").is_some() {
         link_native("context_selection");
     }
+    if std::env::var_os("CARGO_FEATURE_CONTEXT_V1_SELECTION").is_some() {
+        link_native("context_v1_selection");
+    }
     if std::env::var_os("CARGO_FEATURE_COGNITIVE_CONTEXT_DELIVERY").is_some() {
         link_native("cognitive_context_delivery");
     }
