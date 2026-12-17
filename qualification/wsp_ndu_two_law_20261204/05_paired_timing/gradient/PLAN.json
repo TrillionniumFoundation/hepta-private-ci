@@ -1,0 +1,19 @@
+{
+  "algorithm": "projected FISTA, Frobenius power-of-two Lipschitz bound, no restart",
+  "algorithm_source_sha256": "6f236e02d1c9ec3f58167ccf0607217ceb473849ae475c7affa8217dddcaedde",
+  "candidate_already_frozen": true,
+  "constraints_sha256": "d0d79ec790fb76fb2abd9d66b16927fbc954014a8f4417f67aff04612bf0bab9",
+  "initialization": "same joint head; zero displacement; no repair LP output is read",
+  "native_calls_max": 1,
+  "no_claim": "not full-network BP, not global training-time comparison; minimum L1 is not gradient objective",
+  "objective": "same 651 internal squared-hinge constraints; same Q147 coordinates, Linf16/L1 128 projection; final margin 2^-20",
+  "overrides": {
+    "CHECK_INTERVAL": 1000,
+    "MAXIMUM_ITERATIONS": 100000,
+    "MAXIMUM_TRAIN_SECONDS": 15.0
+  },
+  "primary_plan_sha256": "2fe023e729328052e2106c42e3e66f910cfc476065c747004ea8daaa0a6eba47",
+  "production_adoption": false,
+  "schema": "hepta.ndu-retention-matched-gradient-plan.v1",
+  "stop": "first declared residual <= margin/4 or fixed resource cap; no alternative run"
+}

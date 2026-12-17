@@ -28,7 +28,7 @@ fn fixture() -> (
 ) {
     let temp = tempfile::tempdir().expect("tempdir");
     let (registry, tuple, _, _, _) = admitted_registry(&temp.path().join("registry"), b"payload:a");
-    let selected = canonical_selection(&registry, &tuple, 100);
+    let selected = canonical_selection(&registry, &tuple, /*now*/ 100);
     (
         temp,
         registry,
@@ -295,7 +295,7 @@ fn revocation_after_compilation_blocks_attachment_preparation() {
     let temp = tempfile::tempdir().expect("tempdir");
     let (mut registry, tuple, authority, signing_key, now) =
         admitted_registry(&temp.path().join("registry"), b"payload:a");
-    let selected = canonical_selection(&registry, &tuple, 100);
+    let selected = canonical_selection(&registry, &tuple, /*now*/ 100);
     let prepared = compile_exercised_prompt_context_v1(
         &registry,
         &selected.portfolio,
@@ -323,4 +323,43 @@ fn revocation_after_compilation_blocks_attachment_preparation() {
             codex_hepta_prompt_optimizer::canonical::PromptExerciseActionV1::RejectStale
         )
     );
+}
+
+#[test]
+fn prompt_pipeline_diagnostics_do_not_render_opaque_source_details() {
+    let detail = "an opaque registry diagnostic supplied by a component";
+    for (error, category) in [
+        (
+            PromptPipelineErrorV1::Registry(detail.to_owned()),
+            "Registry",
+        ),
+        (
+            PromptPipelineErrorV1::Optimizer(detail.to_owned()),
+            "Optimizer",
+        ),
+        (
+            PromptPipelineErrorV1::ContextCompiler(detail.to_owned()),
+            "ContextCompiler",
+        ),
+        (
+            PromptPipelineErrorV1::DuplicateContextItem(detail.to_owned()),
+            "DuplicateContextItem",
+        ),
+        (
+            PromptPipelineErrorV1::SelectedRealizationMissing(detail.to_owned()),
+            "SelectedRealizationMissing",
+        ),
+        (
+            PromptPipelineErrorV1::SerializedPayloadMissing(detail.to_owned()),
+            "SerializedPayloadMissing",
+        ),
+        (
+            PromptPipelineErrorV1::TokenCostMismatch(detail.to_owned()),
+            "TokenCostMismatch",
+        ),
+    ] {
+        assert_eq!(format!("{error}"), category);
+        assert_eq!(format!("{error:?}"), category);
+        assert_eq!(format!("{error:#?}"), category);
+    }
 }

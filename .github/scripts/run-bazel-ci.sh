@@ -371,6 +371,23 @@ if [[ -n "$default_jobs" ]]; then
   fi
 fi
 
+if [[ "$ci_config" == *-native && -n "${BAZEL_NATIVE_DISK_CACHE:-}" ]]; then
+  has_disk_cache_override=0
+  for arg in "${bazel_args[@]}"; do
+    case "$arg" in
+      --disk_cache|--disk_cache=*)
+        has_disk_cache_override=1
+        break
+        ;;
+    esac
+  done
+  if [[ $has_disk_cache_override -eq 0 ]]; then
+    # The CI config disables disk caching for remote workers. Override that
+    # setting only for the restored private native cache, after --config.
+    post_config_bazel_args+=("--disk_cache=${BAZEL_NATIVE_DISK_CACHE}")
+  fi
+fi
+
 if [[ -n "${BAZEL_REPO_CONTENTS_CACHE:-}" ]]; then
   # Windows self-hosted runners can run multiple Bazel jobs concurrently. Give
   # each job its own repo contents cache so they do not fight over the shared

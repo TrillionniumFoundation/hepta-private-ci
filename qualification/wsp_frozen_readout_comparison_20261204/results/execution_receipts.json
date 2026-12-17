@@ -1,0 +1,120 @@
+{
+  "schema": "authoritative_h_process_response_field_extraction_v1",
+  "note": "These are selected fields from original process_start/process_status responses, not new cloud control receipts or fabricated terminal states.",
+  "records": [
+    {
+      "stage": "v1_fit",
+      "host": "rog",
+      "job_id": "1a240253157-e37d-87e0",
+      "idempotency_key": "wsp-frozen-readout-fit-20261204-v1",
+      "executable": "/usr/bin/python3",
+      "request_digest": "50c797bc49a71316163868b490205f7c9457d3580cf4498af51de5c5ab8b94c6",
+      "created_unix_ms": 1796372509015,
+      "authoritative_status": {
+        "state": "succeeded",
+        "exit_code": 0,
+        "at_unix_ms": 1796372521832,
+        "output_complete": true,
+        "output_durable": true,
+        "terminal_publication_confirmed": true,
+        "timed_out": false,
+        "cancelled": false
+      }
+    },
+    {
+      "stage": "v1_test",
+      "host": "rog",
+      "job_id": "1a24025a22a-e37d-87e5",
+      "idempotency_key": "wsp-frozen-readout-test-20261204-v1",
+      "executable": "/usr/bin/python3",
+      "request_digest": "a13541f75364a0f2f66a15431c8273ce795a24117bbc5e04f5b1348f73a03ee6",
+      "created_unix_ms": 1796372537898,
+      "authoritative_status": {
+        "state": "succeeded",
+        "exit_code": 0,
+        "at_unix_ms": 1796372539132,
+        "output_complete": true,
+        "output_durable": true,
+        "terminal_publication_confirmed": true,
+        "timed_out": false,
+        "cancelled": false
+      }
+    },
+    {
+      "stage": "v1_audit",
+      "host": "rog",
+      "job_id": "1a2402c1f0d-e37d-883d",
+      "idempotency_key": "wsp-frozen-readout-independent-arithmetic-audit-20261204-v1",
+      "executable": "/usr/bin/python3",
+      "request_digest": "b638fc88e8bf912b325bc503445a91d68def3c1ad1e1031eefb41d217c276233",
+      "created_unix_ms": 1796372963085,
+      "authoritative_status": {
+        "state": "succeeded",
+        "exit_code": 0,
+        "at_unix_ms": 1796372966069,
+        "output_complete": true,
+        "output_durable": true,
+        "terminal_publication_confirmed": true,
+        "timed_out": false,
+        "cancelled": false
+      }
+    },
+    {
+      "stage": "v2_fit",
+      "host": "rog",
+      "job_id": "1a24033929f-e37d-88b9",
+      "idempotency_key": "wsp-frozen-readout-convergence-fit-20261204-v2",
+      "executable": "/usr/bin/python3",
+      "request_digest": "185fcd665a70c479500625dde83ff33d5e5336d33b9cf4cf6d775c44d0ac7e11",
+      "created_unix_ms": 1796373451423,
+      "authoritative_status": {
+        "state": "succeeded",
+        "exit_code": 0,
+        "at_unix_ms": 1796373468348,
+        "output_complete": true,
+        "output_durable": true,
+        "terminal_publication_confirmed": true,
+        "timed_out": false,
+        "cancelled": false
+      }
+    },
+    {
+      "stage": "v2_test",
+      "host": "rog",
+      "job_id": "1a240345c2e-e37d-88cc",
+      "idempotency_key": "wsp-frozen-readout-convergence-test-20261204-v2",
+      "executable": "/usr/bin/python3",
+      "request_digest": "ca8ee15daac6164f1408d252901617589b5a4583b4f8e25ecccb6f38a7560449",
+      "created_unix_ms": 1796373503022,
+      "authoritative_status": {
+        "state": "succeeded",
+        "exit_code": 0,
+        "at_unix_ms": 1796373504110,
+        "output_complete": true,
+        "output_durable": true,
+        "terminal_publication_confirmed": true,
+        "timed_out": false,
+        "cancelled": false
+      }
+    },
+    {
+      "stage": "v2_audit",
+      "host": "rog",
+      "job_id": "1a2403776cc-e37d-8900",
+      "idempotency_key": "wsp-frozen-readout-convergence-independent-audit-20261204-v2",
+      "executable": "/usr/bin/python3",
+      "request_digest": "eac40f3d8e0767079b9647a2ca95e6081c38737f3a86f7733a3a125c5216337b",
+      "created_unix_ms": 1796373706444,
+      "authoritative_status": {
+        "state": "succeeded",
+        "exit_code": 0,
+        "at_unix_ms": 1796373708743,
+        "output_complete": true,
+        "output_durable": true,
+        "terminal_publication_confirmed": true,
+        "timed_out": false,
+        "cancelled": false
+      }
+    }
+  ]
+}

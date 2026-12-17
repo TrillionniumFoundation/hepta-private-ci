@@ -65,7 +65,7 @@ async fn kernel_destination_rejects_new_schedule_while_timer_is_draining() {
     let intent = automation_task_operation_intent(
         store.owner_agent_id(),
         &draft,
-        Generation::new(1).expect("epoch"),
+        Generation::new(/*value*/ 1).expect("epoch"),
     )
     .expect("intent");
     store.quiesce_timer().await.expect("quiesce");
@@ -99,7 +99,7 @@ async fn predecessor_kernel_destination_cannot_write_after_timer_handoff() {
     let intent = automation_task_operation_intent(
         old.owner_agent_id(),
         &draft,
-        Generation::new(1).expect("epoch"),
+        Generation::new(/*value*/ 1).expect("epoch"),
     )
     .expect("intent");
     old.quiesce_timer().await.expect("quiesce");
@@ -133,7 +133,7 @@ async fn retirement_blocks_new_effects_after_restart_but_preserves_old_receipts(
     let intent = automation_task_operation_intent(
         store.owner_agent_id(),
         &original,
-        Generation::new(1).expect("epoch"),
+        Generation::new(/*value*/ 1).expect("epoch"),
     )
     .expect("intent");
     let first = store
@@ -150,7 +150,7 @@ async fn retirement_blocks_new_effects_after_restart_but_preserves_old_receipts(
     let next = automation_task_operation_intent(
         recovered.owner_agent_id(),
         &new,
-        Generation::new(2).expect("epoch"),
+        Generation::new(/*value*/ 2).expect("epoch"),
     )
     .expect("new intent");
     assert_eq!(
@@ -173,10 +173,131 @@ async fn retirement_blocks_new_effects_after_restart_but_preserves_old_receipts(
         DestinationApplyDisposition::AlreadyApplied
     );
     assert_eq!(replay.destination_receipt, first.destination_receipt);
-    assert_eq!(recovered.list_tasks(10).await.expect("tasks").len(), 1);
+    assert_eq!(
+        recovered
+            .list_tasks(/*limit*/ 10)
+            .await
+            .expect("tasks")
+            .len(),
+        1
+    );
     assert_eq!(
         recovered.resume_timer().await,
         Err(AutomationError::TimerFenced)
     );
     recovered.close().await;
+}
+
+#[tokio::test]
+async fn restoring_pre_retirement_database_cannot_resurrect_timer() {
+    let fixture = Fixture::new();
+    let owner = AutomationStore::open(&fixture.layout).await.expect("owner");
+    owner
+        .create_task(&draft())
+        .await
+        .expect("original schedule");
+    let database = owner.path().to_path_buf();
+    owner.close().await;
+    let backup = fixture._directory.path().join("pre-retirement.sqlite3");
+    std::fs::copy(&database, &backup).expect("quiescent database snapshot");
+    let owner = AutomationStore::open(&fixture.layout).await.expect("owner");
+    owner.quiesce_timer().await.expect("quiesce");
+    owner.retire_timer().await.expect("durable retirement");
+    owner.close().await;
+    // Restore only the historical SQLite snapshot. The current owner's
+    // independent retirement fence must not be included in that rollback.
+    std::fs::copy(backup, database).expect("restore old SQLite snapshot");
+    assert!(
+        matches!(
+            AutomationStore::open(&fixture.layout).await,
+            Err(AutomationError::Corrupt)
+        ),
+        "a pre-retirement database must be quarantined, never reactivated"
+    );
+}
+
+#[tokio::test]
+async fn interrupted_retirement_fences_live_handles_and_reopened_database() {
+    let fixture = Fixture::new();
+    let owner = AutomationStore::open(&fixture.layout).await.expect("owner");
+    let draining = owner.quiesce_timer().await.expect("quiesce");
+    let fence = fixture.layout.automation_root().join("timer-retired.v1");
+    let contents = format!(
+        "hepta.automation.timer-retirement.v1\n{}\n{}\n",
+        owner.owner_agent_id().as_str(),
+        draining.writer_epoch + 1
+    );
+    // Reconstruct the cut after the retirement file became visible and before
+    // its SQLite terminal commit. No test-only writer path exists in product.
+    std::fs::write(&fence, contents).expect("retirement publication cut");
+    assert_eq!(
+        owner.resume_timer().await,
+        Err(AutomationError::TimerFenced)
+    );
+    let new = draft();
+    let intent = automation_task_operation_intent(
+        owner.owner_agent_id(),
+        &new,
+        Generation::new(/*value*/ 1).expect("generation"),
+    )
+    .expect("intent");
+    assert_eq!(
+        owner.create_task_from_operation(&intent, &new).await,
+        Err(AutomationError::TimerFenced)
+    );
+    assert!(
+        owner
+            .observe_task_operation(&intent)
+            .await
+            .expect("no new receipt")
+            .is_none()
+    );
+    owner.close().await;
+    assert!(matches!(
+        AutomationStore::open(&fixture.layout).await,
+        Err(AutomationError::Corrupt)
+    ));
+}
+
+#[tokio::test]
+async fn malformed_retirement_publication_never_reopens_admission() {
+    for contents in [Vec::new(), b"invalid retirement".to_vec(), vec![b'x'; 257]] {
+        let fixture = Fixture::new();
+        let owner = AutomationStore::open(&fixture.layout).await.expect("owner");
+        owner.quiesce_timer().await.expect("quiesce");
+        std::fs::write(
+            fixture.layout.automation_root().join("timer-retired.v1"),
+            contents,
+        )
+        .expect("incomplete retirement file");
+        assert_eq!(owner.resume_timer().await, Err(AutomationError::Corrupt));
+        owner.close().await;
+        assert!(matches!(
+            AutomationStore::open(&fixture.layout).await,
+            Err(AutomationError::Corrupt)
+        ));
+    }
+}
+
+#[tokio::test]
+async fn legacy_retired_database_acquires_an_immutable_restore_fence() {
+    let fixture = Fixture::new();
+    let owner = AutomationStore::open(&fixture.layout).await.expect("owner");
+    owner.quiesce_timer().await.expect("quiesce");
+    let retired = owner.retire_timer().await.expect("retire");
+    owner.close().await;
+    let fence = fixture.layout.automation_root().join("timer-retired.v1");
+    // This fixture reconstructs a retirement by a pre-fence implementation;
+    // deleting a current owner's fence is not a supported restore operation.
+    std::fs::remove_file(&fence).expect("pre-fence fixture");
+    let reopened = AutomationStore::open(&fixture.layout)
+        .await
+        .expect("legacy retired owner");
+    assert_eq!(reopened.timer_status().await.expect("status"), retired);
+    assert!(fence.is_file());
+    assert_eq!(
+        reopened.resume_timer().await,
+        Err(AutomationError::TimerFenced)
+    );
+    reopened.close().await;
 }

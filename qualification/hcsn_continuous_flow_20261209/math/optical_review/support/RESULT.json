@@ -1,0 +1,935 @@
+{
+  "cpu_sha": "0d84633176e7560df4fbcb85e6868b9a80a020ae202dae8bfee627760e2598c7",
+  "held_sha": "36a2e29dc60bf15a45a9b14eff8a2cdf95563ae825aea69ef2ec13eedf328db8",
+  "seed_order": [
+    271,
+    577,
+    911
+  ],
+  "folds": 45,
+  "initial_predictions": 16173,
+  "steps": 1800,
+  "predictions": 646920,
+  "initial_ties": 0,
+  "post_update_ties": 0,
+  "matched_margin_min": 0.00015774941917690022,
+  "groups": {
+    "RBF_adjacent": {
+      "initial": 5102,
+      "eligible": 22,
+      "across": 267,
+      "n": 5391,
+      "max_correct": 5124,
+      "routing": {
+        "full": 5299,
+        "ramp": 92,
+        "zero_on_route": 0,
+        "nonzero_gate_outside": 0,
+        "max_gap_identity_error": 4.440892098500626e-16,
+        "max_current_gate_error": 0.0,
+        "max_reverse_error": 0.0,
+        "min_top_gap": 0.0005535443947081164
+      },
+      "models": {
+        "old": {
+          "final": 5109,
+          "lost": 10,
+          "gained": 17,
+          "outside_lost": 0,
+          "outside_gained": 0,
+          "outside_prediction_changes": 15,
+          "final_changed_group": 0,
+          "per_seed": [
+            1698,
+            1702,
+            1709
+          ],
+          "per_step": [
+            5102,
+            5103,
+            5103,
+            5103,
+            5109
+          ],
+          "diagnostics": {
+            "ties": 0,
+            "changes": 42,
+            "outside": 21564,
+            "outside_nll_up": 267,
+            "outside_nll_sum": 41.767452773685555,
+            "outside_true_score_changes": 0,
+            "outside_logits_changed": 267,
+            "routed_gap_override": 2,
+            "outside_correctness_changed": 0,
+            "outside_nll_max": 0.9740524878035948
+          }
+        },
+        "fixed": {
+          "final": 5112,
+          "lost": 10,
+          "gained": 20,
+          "outside_lost": 0,
+          "outside_gained": 0,
+          "outside_prediction_changes": 17,
+          "final_changed_group": 0,
+          "per_seed": [
+            1699,
+            1704,
+            1709
+          ],
+          "per_step": [
+            5102,
+            5102,
+            5102,
+            5102,
+            5112
+          ],
+          "diagnostics": {
+            "ties": 0,
+            "changes": 47,
+            "outside": 21564,
+            "outside_nll_up": 267,
+            "outside_nll_sum": 41.94596420992115,
+            "outside_true_score_changes": 0,
+            "outside_logits_changed": 267,
+            "routed_gap_override": 3,
+            "outside_correctness_changed": 0,
+            "outside_nll_max": 1.0106861355968393
+          }
+        },
+        "updated": {
+          "final": 5110,
+          "lost": 12,
+          "gained": 20,
+          "outside_lost": 0,
+          "outside_gained": 0,
+          "outside_prediction_changes": 18,
+          "final_changed_group": 0,
+          "per_seed": [
+            1699,
+            1703,
+            1708
+          ],
+          "per_step": [
+            5102,
+            5101,
+            5101,
+            5101,
+            5110
+          ],
+          "diagnostics": {
+            "ties": 0,
+            "changes": 50,
+            "outside": 21564,
+            "outside_nll_up": 267,
+            "outside_nll_sum": 40.31256344070492,
+            "outside_true_score_changes": 0,
+            "outside_logits_changed": 267,
+            "routed_gap_override": 1,
+            "outside_correctness_changed": 0,
+            "outside_nll_max": 1.0530755129862084
+          }
+        },
+        "unrestricted": {
+          "final": 2476,
+          "lost": 3817,
+          "gained": 1191,
+          "outside_lost": 3721,
+          "outside_gained": 0,
+          "outside_prediction_changes": 5375,
+          "final_changed_group": 2881,
+          "per_seed": [
+            840,
+            827,
+            809
+          ],
+          "per_step": [
+            3890,
+            3084,
+            2954,
+            2975,
+            2476
+          ],
+          "diagnostics": {
+            "ties": 0,
+            "changes": 6669,
+            "outside": 21564,
+            "outside_nll_up": 21564,
+            "outside_nll_sum": 4572.0919589021505,
+            "outside_true_score_changes": 0,
+            "outside_logits_changed": 21564,
+            "routed_gap_override": 1388,
+            "outside_correctness_changed": 3721,
+            "outside_nll_max": 2.556365981168799
+          }
+        }
+      }
+    },
+    "RBF_matched": {
+      "initial": 5102,
+      "eligible": 51,
+      "across": 238,
+      "n": 5391,
+      "max_correct": 5153,
+      "routing": {
+        "full": 5304,
+        "ramp": 87,
+        "zero_on_route": 0,
+        "nonzero_gate_outside": 0,
+        "max_gap_identity_error": 4.440892098500626e-16,
+        "max_current_gate_error": 0.0,
+        "max_reverse_error": 0.0,
+        "min_top_gap": 0.0005620654461457875
+      },
+      "models": {
+        "old": {
+          "final": 5115,
+          "lost": 20,
+          "gained": 33,
+          "outside_lost": 0,
+          "outside_gained": 0,
+          "outside_prediction_changes": 18,
+          "final_changed_group": 0,
+          "per_seed": [
+            1702,
+            1701,
+            1712
+          ],
+          "per_step": [
+            5107,
+            5114,
+            5115,
+            5115,
+            5115
+          ],
+          "diagnostics": {
+            "ties": 0,
+            "changes": 71,
+            "outside": 21564,
+            "outside_nll_up": 238,
+            "outside_nll_sum": 46.50024802892236,
+            "outside_true_score_changes": 0,
+            "outside_logits_changed": 238,
+            "routed_gap_override": 5,
+            "outside_correctness_changed": 0,
+            "outside_nll_max": 0.887653038662731
+          }
+        },
+        "fixed": {
+          "final": 5119,
+          "lost": 15,
+          "gained": 32,
+          "outside_lost": 0,
+          "outside_gained": 0,
+          "outside_prediction_changes": 16,
+          "final_changed_group": 0,
+          "per_seed": [
+            1703,
+            1701,
+            1715
+          ],
+          "per_step": [
+            5107,
+            5116,
+            5119,
+            5119,
+            5119
+          ],
+          "diagnostics": {
+            "ties": 0,
+            "changes": 63,
+            "outside": 21564,
+            "outside_nll_up": 238,
+            "outside_nll_sum": 46.16329574773906,
+            "outside_true_score_changes": 0,
+            "outside_logits_changed": 238,
+            "routed_gap_override": 4,
+            "outside_correctness_changed": 0,
+            "outside_nll_max": 0.9584617354493994
+          }
+        },
+        "updated": {
+          "final": 5116,
+          "lost": 18,
+          "gained": 32,
+          "outside_lost": 0,
+          "outside_gained": 0,
+          "outside_prediction_changes": 19,
+          "final_changed_group": 0,
+          "per_seed": [
+            1699,
+            1702,
+            1715
+          ],
+          "per_step": [
+            5108,
+            5115,
+            5117,
+            5117,
+            5116
+          ],
+          "diagnostics": {
+            "ties": 0,
+            "changes": 69,
+            "outside": 21564,
+            "outside_nll_up": 238,
+            "outside_nll_sum": 45.066028553814846,
+            "outside_true_score_changes": 0,
+            "outside_logits_changed": 238,
+            "routed_gap_override": 3,
+            "outside_correctness_changed": 0,
+            "outside_nll_max": 0.7921069630139788
+          }
+        },
+        "unrestricted": {
+          "final": 1714,
+          "lost": 4194,
+          "gained": 806,
+          "outside_lost": 4093,
+          "outside_gained": 0,
+          "outside_prediction_changes": 5774,
+          "final_changed_group": 3633,
+          "per_seed": [
+            556,
+            575,
+            583
+          ],
+          "per_step": [
+            3011,
+            2488,
+            2162,
+            1740,
+            1714
+          ],
+          "diagnostics": {
+            "ties": 0,
+            "changes": 6694,
+            "outside": 21564,
+            "outside_nll_up": 21563,
+            "outside_nll_sum": 4673.706167507593,
+            "outside_true_score_changes": 0,
+            "outside_logits_changed": 21564,
+            "routed_gap_override": 2467,
+            "outside_correctness_changed": 4093,
+            "outside_nll_max": 3.0858144266659835
+          }
+        }
+      }
+    },
+    "CountExact_adjacent": {
+      "initial": 5125,
+      "eligible": 30,
+      "across": 236,
+      "n": 5391,
+      "max_correct": 5155,
+      "routing": {
+        "full": 5307,
+        "ramp": 84,
+        "zero_on_route": 0,
+        "nonzero_gate_outside": 0,
+        "max_gap_identity_error": 4.440892098500626e-16,
+        "max_current_gate_error": 0.0,
+        "max_reverse_error": 0.0,
+        "min_top_gap": 0.0003030318151311939
+      },
+      "models": {
+        "old": {
+          "final": 5122,
+          "lost": 19,
+          "gained": 16,
+          "outside_lost": 0,
+          "outside_gained": 0,
+          "outside_prediction_changes": 10,
+          "final_changed_group": 0,
+          "per_seed": [
+            1704,
+            1709,
+            1709
+          ],
+          "per_step": [
+            5125,
+            5121,
+            5119,
+            5119,
+            5122
+          ],
+          "diagnostics": {
+            "ties": 0,
+            "changes": 45,
+            "outside": 21564,
+            "outside_nll_up": 236,
+            "outside_nll_sum": 28.719925825283827,
+            "outside_true_score_changes": 0,
+            "outside_logits_changed": 236,
+            "routed_gap_override": 6,
+            "outside_correctness_changed": 0,
+            "outside_nll_max": 0.7458486749871318
+          }
+        },
+        "fixed": {
+          "final": 5134,
+          "lost": 12,
+          "gained": 21,
+          "outside_lost": 0,
+          "outside_gained": 0,
+          "outside_prediction_changes": 11,
+          "final_changed_group": 0,
+          "per_seed": [
+            1708,
+            1714,
+            1712
+          ],
+          "per_step": [
+            5125,
+            5122,
+            5123,
+            5123,
+            5134
+          ],
+          "diagnostics": {
+            "ties": 0,
+            "changes": 44,
+            "outside": 21564,
+            "outside_nll_up": 236,
+            "outside_nll_sum": 28.552932530243936,
+            "outside_true_score_changes": 0,
+            "outside_logits_changed": 236,
+            "routed_gap_override": 5,
+            "outside_correctness_changed": 0,
+            "outside_nll_max": 0.6447697699146804
+          }
+        },
+        "updated": {
+          "final": 5132,
+          "lost": 12,
+          "gained": 19,
+          "outside_lost": 0,
+          "outside_gained": 0,
+          "outside_prediction_changes": 7,
+          "final_changed_group": 0,
+          "per_seed": [
+            1709,
+            1713,
+            1710
+          ],
+          "per_step": [
+            5125,
+            5121,
+            5122,
+            5122,
+            5132
+          ],
+          "diagnostics": {
+            "ties": 0,
+            "changes": 38,
+            "outside": 21564,
+            "outside_nll_up": 236,
+            "outside_nll_sum": 26.540435662935014,
+            "outside_true_score_changes": 0,
+            "outside_logits_changed": 236,
+            "routed_gap_override": 6,
+            "outside_correctness_changed": 0,
+            "outside_nll_max": 0.5999521592889394
+          }
+        },
+        "unrestricted": {
+          "final": 2507,
+          "lost": 3603,
+          "gained": 985,
+          "outside_lost": 3504,
+          "outside_gained": 0,
+          "outside_prediction_changes": 5084,
+          "final_changed_group": 2873,
+          "per_seed": [
+            812,
+            878,
+            817
+          ],
+          "per_step": [
+            3855,
+            2950,
+            2805,
+            2783,
+            2507
+          ],
+          "diagnostics": {
+            "ties": 0,
+            "changes": 6176,
+            "outside": 21564,
+            "outside_nll_up": 21563,
+            "outside_nll_sum": 4348.653520217143,
+            "outside_true_score_changes": 0,
+            "outside_logits_changed": 21564,
+            "routed_gap_override": 1663,
+            "outside_correctness_changed": 3504,
+            "outside_nll_max": 2.5436983581844905
+          }
+        }
+      }
+    },
+    "CountExact_matched": {
+      "initial": 5125,
+      "eligible": 28,
+      "across": 238,
+      "n": 5391,
+      "max_correct": 5153,
+      "routing": {
+        "full": 5312,
+        "ramp": 79,
+        "zero_on_route": 0,
+        "nonzero_gate_outside": 0,
+        "max_gap_identity_error": 4.440892098500626e-16,
+        "max_current_gate_error": 0.0,
+        "max_reverse_error": 0.0,
+        "min_top_gap": 0.0003030318151311939
+      },
+      "models": {
+        "old": {
+          "final": 5108,
+          "lost": 32,
+          "gained": 15,
+          "outside_lost": 0,
+          "outside_gained": 0,
+          "outside_prediction_changes": 29,
+          "final_changed_group": 0,
+          "per_seed": [
+            1699,
+            1708,
+            1701
+          ],
+          "per_step": [
+            5119,
+            5109,
+            5107,
+            5109,
+            5108
+          ],
+          "diagnostics": {
+            "ties": 0,
+            "changes": 76,
+            "outside": 21564,
+            "outside_nll_up": 238,
+            "outside_nll_sum": 31.180742194490005,
+            "outside_true_score_changes": 0,
+            "outside_logits_changed": 238,
+            "routed_gap_override": 5,
+            "outside_correctness_changed": 0,
+            "outside_nll_max": 0.6219381407972888
+          }
+        },
+        "fixed": {
+          "final": 5116,
+          "lost": 24,
+          "gained": 15,
+          "outside_lost": 0,
+          "outside_gained": 0,
+          "outside_prediction_changes": 22,
+          "final_changed_group": 0,
+          "per_seed": [
+            1700,
+            1711,
+            1705
+          ],
+          "per_step": [
+            5128,
+            5118,
+            5115,
+            5116,
+            5116
+          ],
+          "diagnostics": {
+            "ties": 0,
+            "changes": 61,
+            "outside": 21564,
+            "outside_nll_up": 238,
+            "outside_nll_sum": 30.004813833267807,
+            "outside_true_score_changes": 0,
+            "outside_logits_changed": 238,
+            "routed_gap_override": 6,
+            "outside_correctness_changed": 0,
+            "outside_nll_max": 0.8773378949044655
+          }
+        },
+        "updated": {
+          "final": 5116,
+          "lost": 25,
+          "gained": 16,
+          "outside_lost": 0,
+          "outside_gained": 0,
+          "outside_prediction_changes": 21,
+          "final_changed_group": 0,
+          "per_seed": [
+            1700,
+            1709,
+            1707
+          ],
+          "per_step": [
+            5128,
+            5116,
+            5115,
+            5117,
+            5116
+          ],
+          "diagnostics": {
+            "ties": 0,
+            "changes": 62,
+            "outside": 21564,
+            "outside_nll_up": 238,
+            "outside_nll_sum": 27.532302758461533,
+            "outside_true_score_changes": 0,
+            "outside_logits_changed": 238,
+            "routed_gap_override": 7,
+            "outside_correctness_changed": 0,
+            "outside_nll_max": 0.6642735297423468
+          }
+        },
+        "unrestricted": {
+          "final": 1695,
+          "lost": 4228,
+          "gained": 798,
+          "outside_lost": 4117,
+          "outside_gained": 0,
+          "outside_prediction_changes": 5921,
+          "final_changed_group": 3710,
+          "per_seed": [
+            579,
+            587,
+            529
+          ],
+          "per_step": [
+            3266,
+            2591,
+            2145,
+            1807,
+            1695
+          ],
+          "diagnostics": {
+            "ties": 0,
+            "changes": 6844,
+            "outside": 21564,
+            "outside_nll_up": 21564,
+            "outside_nll_sum": 4712.031511921355,
+            "outside_true_score_changes": 0,
+            "outside_logits_changed": 21564,
+            "routed_gap_override": 2401,
+            "outside_correctness_changed": 4117,
+            "outside_nll_max": 3.1563620890962967
+          }
+        }
+      }
+    },
+    "SmoothExact_adjacent": {
+      "initial": 5125,
+      "eligible": 29,
+      "across": 237,
+      "n": 5391,
+      "max_correct": 5154,
+      "routing": {
+        "full": 5312,
+        "ramp": 79,
+        "zero_on_route": 0,
+        "nonzero_gate_outside": 0,
+        "max_gap_identity_error": 4.440892098500626e-16,
+        "max_current_gate_error": 0.0,
+        "max_reverse_error": 0.0,
+        "min_top_gap": 0.0009696739336641225
+      },
+      "models": {
+        "old": {
+          "final": 5125,
+          "lost": 18,
+          "gained": 18,
+          "outside_lost": 0,
+          "outside_gained": 0,
+          "outside_prediction_changes": 10,
+          "final_changed_group": 0,
+          "per_seed": [
+            1704,
+            1709,
+            1712
+          ],
+          "per_step": [
+            5125,
+            5123,
+            5121,
+            5121,
+            5125
+          ],
+          "diagnostics": {
+            "ties": 0,
+            "changes": 46,
+            "outside": 21564,
+            "outside_nll_up": 237,
+            "outside_nll_sum": 28.470504169035912,
+            "outside_true_score_changes": 0,
+            "outside_logits_changed": 237,
+            "routed_gap_override": 5,
+            "outside_correctness_changed": 0,
+            "outside_nll_max": 0.7163220660462768
+          }
+        },
+        "fixed": {
+          "final": 5135,
+          "lost": 12,
+          "gained": 22,
+          "outside_lost": 0,
+          "outside_gained": 0,
+          "outside_prediction_changes": 11,
+          "final_changed_group": 0,
+          "per_seed": [
+            1708,
+            1714,
+            1713
+          ],
+          "per_step": [
+            5125,
+            5123,
+            5124,
+            5124,
+            5135
+          ],
+          "diagnostics": {
+            "ties": 0,
+            "changes": 45,
+            "outside": 21564,
+            "outside_nll_up": 237,
+            "outside_nll_sum": 28.293652228204884,
+            "outside_true_score_changes": 0,
+            "outside_logits_changed": 237,
+            "routed_gap_override": 4,
+            "outside_correctness_changed": 0,
+            "outside_nll_max": 0.6535579243902299
+          }
+        },
+        "updated": {
+          "final": 5133,
+          "lost": 12,
+          "gained": 20,
+          "outside_lost": 0,
+          "outside_gained": 0,
+          "outside_prediction_changes": 8,
+          "final_changed_group": 0,
+          "per_seed": [
+            1708,
+            1713,
+            1712
+          ],
+          "per_step": [
+            5125,
+            5122,
+            5123,
+            5123,
+            5133
+          ],
+          "diagnostics": {
+            "ties": 0,
+            "changes": 40,
+            "outside": 21564,
+            "outside_nll_up": 237,
+            "outside_nll_sum": 26.34010063682391,
+            "outside_true_score_changes": 0,
+            "outside_logits_changed": 237,
+            "routed_gap_override": 6,
+            "outside_correctness_changed": 0,
+            "outside_nll_max": 0.6050153974205903
+          }
+        },
+        "unrestricted": {
+          "final": 2472,
+          "lost": 3616,
+          "gained": 963,
+          "outside_lost": 3513,
+          "outside_gained": 0,
+          "outside_prediction_changes": 5075,
+          "final_changed_group": 2908,
+          "per_seed": [
+            802,
+            862,
+            808
+          ],
+          "per_step": [
+            3870,
+            2954,
+            2787,
+            2758,
+            2472
+          ],
+          "diagnostics": {
+            "ties": 0,
+            "changes": 6150,
+            "outside": 21564,
+            "outside_nll_up": 21563,
+            "outside_nll_sum": 4356.69825313885,
+            "outside_true_score_changes": 0,
+            "outside_logits_changed": 21564,
+            "routed_gap_override": 1678,
+            "outside_correctness_changed": 3513,
+            "outside_nll_max": 2.5450823080457736
+          }
+        }
+      }
+    },
+    "SmoothExact_matched": {
+      "initial": 5125,
+      "eligible": 29,
+      "across": 237,
+      "n": 5391,
+      "max_correct": 5154,
+      "routing": {
+        "full": 5317,
+        "ramp": 74,
+        "zero_on_route": 0,
+        "nonzero_gate_outside": 0,
+        "max_gap_identity_error": 4.440892098500626e-16,
+        "max_current_gate_error": 0.0,
+        "max_reverse_error": 0.0,
+        "min_top_gap": 0.0010451714736563478
+      },
+      "models": {
+        "old": {
+          "final": 5110,
+          "lost": 31,
+          "gained": 16,
+          "outside_lost": 0,
+          "outside_gained": 0,
+          "outside_prediction_changes": 30,
+          "final_changed_group": 0,
+          "per_seed": [
+            1699,
+            1708,
+            1703
+          ],
+          "per_step": [
+            5120,
+            5110,
+            5109,
+            5111,
+            5110
+          ],
+          "diagnostics": {
+            "ties": 0,
+            "changes": 77,
+            "outside": 21564,
+            "outside_nll_up": 237,
+            "outside_nll_sum": 30.837231540192608,
+            "outside_true_score_changes": 0,
+            "outside_logits_changed": 237,
+            "routed_gap_override": 5,
+            "outside_correctness_changed": 0,
+            "outside_nll_max": 0.6039038033613977
+          }
+        },
+        "fixed": {
+          "final": 5117,
+          "lost": 24,
+          "gained": 16,
+          "outside_lost": 0,
+          "outside_gained": 0,
+          "outside_prediction_changes": 22,
+          "final_changed_group": 0,
+          "per_seed": [
+            1700,
+            1711,
+            1706
+          ],
+          "per_step": [
+            5128,
+            5118,
+            5116,
+            5117,
+            5117
+          ],
+          "diagnostics": {
+            "ties": 0,
+            "changes": 62,
+            "outside": 21564,
+            "outside_nll_up": 237,
+            "outside_nll_sum": 29.639314883598306,
+            "outside_true_score_changes": 0,
+            "outside_logits_changed": 237,
+            "routed_gap_override": 5,
+            "outside_correctness_changed": 0,
+            "outside_nll_max": 0.8746721409135794
+          }
+        },
+        "updated": {
+          "final": 5117,
+          "lost": 24,
+          "gained": 16,
+          "outside_lost": 0,
+          "outside_gained": 0,
+          "outside_prediction_changes": 21,
+          "final_changed_group": 0,
+          "per_seed": [
+            1699,
+            1709,
+            1709
+          ],
+          "per_step": [
+            5129,
+            5117,
+            5116,
+            5118,
+            5117
+          ],
+          "diagnostics": {
+            "ties": 0,
+            "changes": 61,
+            "outside": 21564,
+            "outside_nll_up": 237,
+            "outside_nll_sum": 27.220500207743193,
+            "outside_true_score_changes": 0,
+            "outside_logits_changed": 237,
+            "routed_gap_override": 7,
+            "outside_correctness_changed": 0,
+            "outside_nll_max": 0.6629138062779081
+          }
+        },
+        "unrestricted": {
+          "final": 1679,
+          "lost": 4234,
+          "gained": 788,
+          "outside_lost": 4118,
+          "outside_gained": 0,
+          "outside_prediction_changes": 5926,
+          "final_changed_group": 3724,
+          "per_seed": [
+            575,
+            580,
+            524
+          ],
+          "per_step": [
+            3264,
+            2601,
+            2157,
+            1791,
+            1679
+          ],
+          "diagnostics": {
+            "ties": 0,
+            "changes": 6845,
+            "outside": 21564,
+            "outside_nll_up": 21564,
+            "outside_nll_sum": 4727.609087554839,
+            "outside_true_score_changes": 0,
+            "outside_logits_changed": 21564,
+            "routed_gap_override": 2397,
+            "outside_correctness_changed": 4118,
+            "outside_nll_max": 3.162951749241401
+          }
+        }
+      }
+    }
+  },
+  "gpu": {
+    "sha": "5a948721c29310922b0a834955499367e752f15a5b1fcfcde002f7783c5cab6b",
+    "torch": "2.14.1+cu130",
+    "hardware": "Tesla T4",
+    "root_error": 8.637535131583718e-14,
+    "folds_exact": 45,
+    "pairings_exact": 90,
+    "step_rows_exact": 1800,
+    "integer_step_fields_exact": 12600,
+    "provider_prediction_hashes": false
+  }
+}

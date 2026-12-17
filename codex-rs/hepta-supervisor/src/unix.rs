@@ -1,8 +1,4 @@
-use std::io::BufRead;
-use std::io::BufReader;
 use std::io::Read;
-use std::io::Write;
-use std::net::Shutdown;
 use std::path::PathBuf;
 use std::process::Child;
 use std::process::Command;
@@ -37,7 +33,6 @@ use crate::MatrixAdoptSpec;
 use crate::MatrixSpawnSpec;
 use crate::ProcessDriver;
 use crate::ProcessDriverError;
-use crate::ProcessExit;
 use crate::ProcessIdentity;
 use crate::ProcessLog;
 use crate::ProcessStream;
@@ -47,7 +42,16 @@ use crate::driver::SpawnedProcess;
 #[path = "unix_process.rs"]
 mod process;
 
+#[path = "unix_control_io.rs"]
+mod control_io;
+
+#[path = "unix_peer_identity.rs"]
+mod peer_identity;
+#[path = "unix_process_ref.rs"]
+mod process_ref;
+
 use process::ReapedExit;
+use process_ref::ProcessRef;
 
 const LOG_CHUNK_BYTES: usize = 4_096;
 const HEALTH_PROBE_INTERVAL: Duration = Duration::from_millis(50);
@@ -84,16 +88,7 @@ pub struct UnixManagedProcess {
 
 enum UnixProcessHandle {
     Child(Child),
-    Adopted { process_id: u32 },
-}
-
-impl UnixProcessHandle {
-    fn process_id(&self) -> u32 {
-        match self {
-            Self::Child(child) => child.id(),
-            Self::Adopted { process_id } => *process_id,
-        }
-    }
+    Adopted(ProcessRef),
 }
 
 impl ProcessDriver for UnixProcessDriver {
@@ -163,13 +158,19 @@ impl ProcessDriver for UnixProcessDriver {
         }
         let process_id = u32::try_from(spec.identity.system_id())
             .map_err(|_| ProcessDriverError::new("stored child PID does not fit u32"))?;
+        let Some(reference) = ProcessRef::open(process_id)? else {
+            return Ok(Adoption::Missing);
+        };
         let agent_control = AgentHealthProbeIdentity::from_adopt(spec, process_id);
         let health_identity = HealthProbeIdentity::Agentd(agent_control.clone());
         if prove_adoption_identity(&health_identity) {
+            if reference.exited()? {
+                return Ok(Adoption::Missing);
+            }
             let health_probe = HealthProbe::spawn(health_identity)?;
             let (_sender, logs) = std::sync::mpsc::sync_channel(1);
             return Ok(Adoption::Adopted(UnixManagedProcess {
-                handle: UnixProcessHandle::Adopted { process_id },
+                handle: UnixProcessHandle::Adopted(reference),
                 reaped_exit: None,
                 logs,
                 health_probe,
@@ -270,13 +271,19 @@ impl ProcessDriver for UnixProcessDriver {
         }
         let process_id = u32::try_from(spec.identity.system_id())
             .map_err(|_| ProcessDriverError::new("stored matrixd PID does not fit u32"))?;
+        let Some(reference) = ProcessRef::open(process_id)? else {
+            return Ok(Adoption::Missing);
+        };
         let health_identity =
             HealthProbeIdentity::Matrixd(MatrixHealthProbeIdentity::from_adopt(spec, process_id));
         if prove_adoption_identity(&health_identity) {
+            if reference.exited()? {
+                return Ok(Adoption::Missing);
+            }
             let health_probe = HealthProbe::spawn(health_identity)?;
             let (_sender, logs) = std::sync::mpsc::sync_channel(1);
             return Ok(Adoption::Adopted(UnixManagedProcess {
-                handle: UnixProcessHandle::Adopted { process_id },
+                handle: UnixProcessHandle::Adopted(reference),
                 reaped_exit: None,
                 logs,
                 health_probe,
@@ -497,15 +504,15 @@ fn query_agent_health_once(
         });
     }
 
-    let mut stream = std::os::unix::net::UnixStream::connect(&identity.control_socket)?;
-    stream.set_read_timeout(Some(HEALTH_PROBE_IO_TIMEOUT))?;
-    stream.set_write_timeout(Some(HEALTH_PROBE_IO_TIMEOUT))?;
-    stream.write_all(&bytes)?;
-    finish_control_request(stream.shutdown(Shutdown::Write))?;
-
-    let mut reader = BufReader::new(stream).take(MAX_CONTROL_FRAME_BYTES + 1);
-    let mut response_bytes = Vec::new();
-    let count = reader.read_until(b'\n', &mut response_bytes)?;
+    let response_bytes = control_io::exchange_frame(
+        &identity.control_socket,
+        identity.process_id,
+        /*reference*/ None,
+        &bytes,
+        MAX_CONTROL_FRAME_BYTES,
+        HEALTH_PROBE_IO_TIMEOUT,
+    )?;
+    let count = response_bytes.len();
     if count == 0 || count as u64 > MAX_CONTROL_FRAME_BYTES || !response_bytes.ends_with(b"\n") {
         return Ok(HealthProbeObservation {
             exact_identity: false,
@@ -567,36 +574,24 @@ fn drain_io_error(stage: &'static str, source: std::io::Error) -> std::io::Error
     std::io::Error::new(source.kind(), DrainIoError { stage, source })
 }
 
-fn read_agent_drain_response(stream: std::os::unix::net::UnixStream) -> std::io::Result<Vec<u8>> {
-    let mut reader = BufReader::new(stream).take(MAX_CONTROL_FRAME_BYTES + 1);
-    let mut response = Vec::new();
-    reader
-        .read_until(b'\n', &mut response)
-        .map_err(|error| drain_io_error("read_response", error))?;
-    Ok(response)
-}
-
 fn read_agent_drain_frame(
     identity: &AgentHealthProbeIdentity,
+    reference: Option<&ProcessRef>,
     request: &[u8],
 ) -> std::io::Result<Vec<u8>> {
-    let mut stream = std::os::unix::net::UnixStream::connect(&identity.control_socket)
-        .map_err(|error| drain_io_error("connect", error))?;
-    stream
-        .set_read_timeout(Some(HEALTH_PROBE_IO_TIMEOUT))
-        .map_err(|error| drain_io_error("set_read_timeout", error))?;
-    stream
-        .set_write_timeout(Some(HEALTH_PROBE_IO_TIMEOUT))
-        .map_err(|error| drain_io_error("set_write_timeout", error))?;
-    stream
-        .write_all(request)
-        .map_err(|error| drain_io_error("write_request", error))?;
-    // Agentd responds to the complete newline frame; a half-close is unnecessary.
-    read_agent_drain_response(stream)
+    control_io::exchange_drain_frame(
+        &identity.control_socket,
+        identity.process_id,
+        reference,
+        request,
+        MAX_CONTROL_FRAME_BYTES,
+        HEALTH_PROBE_IO_TIMEOUT,
+    )
 }
 
 fn query_agent_drain_once(
     identity: &AgentHealthProbeIdentity,
+    reference: Option<&ProcessRef>,
     request_id: u64,
 ) -> Result<bool, ProcessDriverError> {
     let request = AgentdRequest::drain(request_id, identity.spawn_generation);
@@ -607,7 +602,7 @@ fn query_agent_drain_once(
             "Agentd drain request exceeded the bounded control frame",
         ));
     }
-    let response_bytes = match read_agent_drain_frame(identity, &bytes) {
+    let response_bytes = match read_agent_drain_frame(identity, reference, &bytes) {
         Ok(response) => response,
         Err(error)
             if matches!(
@@ -693,15 +688,15 @@ fn query_matrix_health_once(
         });
     }
 
-    let mut stream = std::os::unix::net::UnixStream::connect(&identity.control_socket)?;
-    stream.set_read_timeout(Some(HEALTH_PROBE_IO_TIMEOUT))?;
-    stream.set_write_timeout(Some(HEALTH_PROBE_IO_TIMEOUT))?;
-    stream.write_all(&bytes)?;
-    finish_control_request(stream.shutdown(Shutdown::Write))?;
-
-    let mut reader = BufReader::new(stream).take(MAX_MATRIXD_CONTROL_FRAME_BYTES + 1);
-    let mut response_bytes = Vec::new();
-    let count = reader.read_until(b'\n', &mut response_bytes)?;
+    let response_bytes = control_io::exchange_frame(
+        &identity.control_socket,
+        identity.process_id,
+        /*reference*/ None,
+        &bytes,
+        MAX_MATRIXD_CONTROL_FRAME_BYTES,
+        HEALTH_PROBE_IO_TIMEOUT,
+    )?;
+    let count = response_bytes.len();
     if count == 0
         || count as u64 > MAX_MATRIXD_CONTROL_FRAME_BYTES
         || !response_bytes.ends_with(b"\n")
@@ -799,41 +794,6 @@ fn process_exists(system_id: u64) -> Result<bool, ProcessDriverError> {
     }
 }
 
-/// Poll an adopted process without confusing a terminated child zombie for a
-/// live process. After supervisor recovery the process normally is not our
-/// child, in which case `waitpid` returns `ECHILD` and the exact UDS adoption
-/// proof remains the sole source of signal authority; here we only observe its
-/// continued existence with signal 0.
-fn poll_adopted_process(process_id: u32) -> Result<Option<ProcessExit>, ProcessDriverError> {
-    let pid = i32::try_from(process_id)
-        .map_err(|_| ProcessDriverError::new("adopted child PID does not fit Unix pid_t"))?;
-    let mut status = 0_i32;
-    // SAFETY: `pid` is the exact process identity proven during adoption,
-    // `status` points to writable storage, and WNOHANG never blocks.
-    let waited = unsafe { libc::waitpid(pid, &mut status, libc::WNOHANG) };
-    if waited > 0 {
-        let exited = libc::WIFEXITED(status);
-        return Ok(Some(ProcessExit {
-            success: exited && libc::WEXITSTATUS(status) == 0,
-            code: exited.then(|| libc::WEXITSTATUS(status)),
-        }));
-    }
-    if waited == 0 {
-        return Ok(None);
-    }
-
-    let error = std::io::Error::last_os_error();
-    if error.raw_os_error() == Some(libc::ECHILD) {
-        return process_exists(u64::from(process_id)).map(|exists| {
-            (!exists).then_some(ProcessExit {
-                success: false,
-                code: None,
-            })
-        });
-    }
-    Err(error.into())
-}
-
 #[cfg(test)]
 #[path = "unix_tests.rs"]
 mod tests;
@@ -845,3 +805,11 @@ mod drain_tests;
 #[cfg(test)]
 #[path = "unix_exit_log_tests.rs"]
 mod exit_log_tests;
+
+#[cfg(test)]
+#[path = "unix_peer_identity_tests.rs"]
+mod peer_identity_tests;
+
+#[cfg(test)]
+#[path = "unix_socket_fixture_io.rs"]
+mod socket_fixture_io;

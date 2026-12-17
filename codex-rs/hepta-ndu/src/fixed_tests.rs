@@ -21,10 +21,10 @@ fn multiplication_rounds_half_to_even_for_positive_and_negative_values() {
     let three_raw = FixedQ32::from_raw(/*raw*/ 3);
     assert_eq!(
         must(mul_q32_ties_even(three_raw, half)),
-        FixedQ32::from_raw(2)
+        FixedQ32::from_raw(/*raw*/ 2)
     );
     assert_eq!(
-        must(mul_q32_ties_even(FixedQ32::from_raw(-3), half)),
-        FixedQ32::from_raw(-2)
+        must(mul_q32_ties_even(FixedQ32::from_raw(/*raw*/ -3), half)),
+        FixedQ32::from_raw(/*raw*/ -2)
     );
 }

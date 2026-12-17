@@ -256,19 +256,19 @@ mod tests {
                 trusted(
                     "generator",
                     "generator-controller",
-                    1,
+                    /*seed*/ 1,
                     LearningEvidenceRoleV1::Generator,
                 ),
                 trusted(
                     "observer",
                     "observer-controller",
-                    2,
+                    /*seed*/ 2,
                     LearningEvidenceRoleV1::Observer,
                 ),
                 trusted(
                     "allocator",
                     "allocator-controller",
-                    3,
+                    /*seed*/ 3,
                     LearningEvidenceRoleV1::CreditAllocator,
                 ),
             ],
@@ -309,7 +309,8 @@ mod tests {
         signed.signature = root_key
             .sign(&signed.signing_bytes().expect("trust payload"))
             .to_bytes();
-        activate_learning_trust(&root, signed, None, 50).expect("activated trust")
+        activate_learning_trust(&root, signed, /*previous*/ None, /*now*/ 50)
+            .expect("activated trust")
     }
 
     fn seed(name: &str) -> u8 {
@@ -394,8 +395,12 @@ mod tests {
 
         fn writer(&self) -> LedgerWriter {
             let binding = digest("production-ledger-binding");
-            let ledger =
-                DurableLedger::create(Self::open(&self.ledger_path), binding, 32).expect("ledger");
+            let ledger = DurableLedger::create(
+                Self::open(&self.ledger_path),
+                binding,
+                /*max_records*/ 32,
+            )
+            .expect("ledger");
             let witness = LedgerWitnessStore::create(Self::open(&self.witness_path), binding)
                 .expect("witness");
             let ledger_directory = self.directory();
@@ -450,7 +455,7 @@ mod tests {
             &payload,
         );
         writer
-            .append_decision(Digest32::ZERO, request, &evidence, 50)
+            .append_decision(Digest32::ZERO, request, &evidence, /*now*/ 50)
             .expect("decision")
     }
 
@@ -524,7 +529,7 @@ mod tests {
         credit: CreditAllocationBatchV1,
     ) -> OutcomeCreditClosureRequestV2 {
         let observed = observed_request(writer, expected, outcome);
-        let batch_digest = finalize_credit_batch(credit.clone(), 50)
+        let batch_digest = finalize_credit_batch(credit.clone(), /*now*/ 50)
             .expect("credit finalize")
             .batch_digest;
         let payload = credit_batch_signing_payload_v2(&credit, batch_digest);
@@ -547,19 +552,29 @@ mod tests {
         let mut writer = fixture.writer();
         let decision = append_decision(&mut writer);
 
-        let initial = outcome("outcome-record-1", "outcome-1", None, 100);
+        let initial = outcome(
+            "outcome-record-1",
+            "outcome-1",
+            /*predecessor*/ None,
+            /*value*/ 100,
+        );
         let initial_request = observed_request(&writer, decision.chain_digest, initial);
-        let first =
-            append_observed_outcome_v2(&mut writer, initial_request, 50).expect("initial outcome");
+        let first = append_observed_outcome_v2(&mut writer, initial_request, /*now*/ 50)
+            .expect("initial outcome");
 
-        let corrected = outcome("outcome-record-2", "outcome-2", Some("outcome-1"), 120);
+        let corrected = outcome(
+            "outcome-record-2",
+            "outcome-2",
+            Some("outcome-1"),
+            /*value*/ 120,
+        );
         let request = closure_request(
             &writer,
             first.chain_digest,
             corrected,
-            credit("outcome-2", 120),
+            credit("outcome-2", /*value*/ 120),
         );
-        let receipt = append_outcome_credit_v2(&mut writer, request.clone(), 50)
+        let receipt = append_outcome_credit_v2(&mut writer, request.clone(), /*now*/ 50)
             .expect("corrected terminal closure");
         assert_eq!(receipt.outcome.disposition, AppendDisposition::Appended);
         assert_eq!(receipt.credit.disposition, AppendDisposition::Appended);
@@ -569,7 +584,7 @@ mod tests {
             4
         );
 
-        let replay = append_outcome_credit_v2(&mut writer, request, 50).expect("replay");
+        let replay = append_outcome_credit_v2(&mut writer, request, /*now*/ 50).expect("replay");
         assert_eq!(
             replay.outcome.disposition,
             AppendDisposition::IdempotentReplay
@@ -586,15 +601,20 @@ mod tests {
         let fixture = Fixture::new();
         let mut writer = fixture.writer();
         let decision = append_decision(&mut writer);
-        let terminal = outcome("outcome-record-1", "outcome-1", None, 100);
+        let terminal = outcome(
+            "outcome-record-1",
+            "outcome-1",
+            /*predecessor*/ None,
+            /*value*/ 100,
+        );
         let mut request = closure_request(
             &writer,
             decision.chain_digest,
             terminal,
-            credit("outcome-1", 100),
+            credit("outcome-1", /*value*/ 100),
         );
         request.credit_evidence.signature[0] ^= 0x80;
-        let error = append_outcome_credit_v2(&mut writer, request.clone(), 50)
+        let error = append_outcome_credit_v2(&mut writer, request.clone(), /*now*/ 50)
             .expect_err("credit signature must fail");
         let committed = match error {
             OutcomeCreditClosureErrorV2::Credit { outcome, .. } => outcome,
@@ -606,7 +626,7 @@ mod tests {
             2
         );
 
-        let batch_digest = finalize_credit_batch(request.credit.clone(), 50)
+        let batch_digest = finalize_credit_batch(request.credit.clone(), /*now*/ 50)
             .expect("credit finalize")
             .batch_digest;
         let payload = credit_batch_signing_payload_v2(&request.credit, batch_digest);
@@ -616,7 +636,7 @@ mod tests {
             LearningEvidenceRoleV1::CreditAllocator,
             &payload,
         );
-        let reconciled = append_outcome_credit_v2(&mut writer, request, 50)
+        let reconciled = append_outcome_credit_v2(&mut writer, request, /*now*/ 50)
             .expect("reconcile exact outcome then credit");
         assert_eq!(
             reconciled.outcome.disposition,
@@ -634,12 +654,17 @@ mod tests {
         let fixture = Fixture::new();
         let mut writer = fixture.writer();
         let decision = append_decision(&mut writer);
-        let terminal = outcome("outcome-record-1", "outcome-1", None, 100);
+        let terminal = outcome(
+            "outcome-record-1",
+            "outcome-1",
+            /*predecessor*/ None,
+            /*value*/ 100,
+        );
         let mut observed = observed_request(&writer, decision.chain_digest, terminal);
         observed.run_id = id("different-run");
 
         assert!(matches!(
-            append_observed_outcome_v2(&mut writer, observed, 50),
+            append_observed_outcome_v2(&mut writer, observed, /*now*/ 50),
             Err(OutcomeCreditClosureErrorV2::Outcome(
                 ProductionLedgerError::Binding("active decision run/episode binding")
             ))

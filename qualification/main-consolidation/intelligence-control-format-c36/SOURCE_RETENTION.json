@@ -1,0 +1,52 @@
+{
+  "schema": "hepta.rust-source-retention.v1",
+  "original_nodes": [
+    "9cb86d2779c3a6ba238e8b0965081e7273cb6bf2",
+    "c36e6075092c9ed1116bf71475b1ef5b61cde857"
+  ],
+  "original_parent_already_in_current": "c935d1cdcea2d4563d1572351f80636981013d73",
+  "reviewed_source": "324c8327eaecd92b2737bde0bb909ee382222cd6",
+  "guard_intersections": {
+    "actual": [],
+    "pending": [],
+    "preserved": [],
+    "conservative": []
+  },
+  "files": [
+    {
+      "path": ".github/workflows/intelligence-control-format-helper.yml",
+      "archive_path": "qualification/main-consolidation/intelligence-control-format-c36/original/intelligence-control-format-helper.yml.txt",
+      "original_blob": "c9ebd74397dc3d8fabb198dfcd489deba57541e4",
+      "bytes": 1470,
+      "sha256": "c3488787fabd024731ad6caa66364eb199ffff8f1e1cf15242c284b1356f9527",
+      "decision": "Keep this exact branch-specific self-pushing cargo fmt helper as inactive text; do not reinstall a legacy workflow or run it."
+    },
+    {
+      "path": "codex-rs/hepta-operations/src/durable_store_tests.rs",
+      "original_before_blob": "05a5213b31fff2d46d6699cd69e687ccf82ed260",
+      "original_after_blob": "9f4babb88674764371172637455f7efcbbdcd821",
+      "current_blob": "3906a6ccba979665c3807a2c762d608f23f35a9d",
+      "current_sha256": "75002202f659bf115035c147567203c663a2731e304c1ab1a8336ddd8599f344",
+      "decision": "Retain the complete current file. The original increment changes one method-chain line break only, proven by exact byte replacement and equal complete rustfmt output. Its surrounding historical clock/recovery test definitions are absent by exact current name census. This decision does not claim those retired controls are semantically subsumed or restore the old parent implementation."
+    }
+  ],
+  "normal_merge_resolution": "Start from the actual normal merge. Resolve only the durable_store_tests conflict to the pinned current file and move only the exact helper workflow to inactive text. All other source remains the normal merge result.",
+  "qualification": {
+    "runtime_source_delta": false,
+    "fixtures_executed": false,
+    "workflow_enabled": false,
+    "new_product_claim": false
+  },
+  "evidence": {
+    "original_proof": {
+      "bytes": 57407,
+      "sha256": "ccb1d53ce11c55530e765dd053a010352ae2d27bdaa5f4b660e4b51e415a7ee4"
+    },
+    "normal_format": {
+      "bytes": 7987,
+      "sha256": "00d0c981c3e3b15fee2a75b3ba77cf40b1fdd419a3d46aae4f382ef1dbd4ac11"
+    },
+    "current_control_names_census": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "registration": "fc5755b0a460261b143f6cc27915a161d5eaeb0c73b74a52036da3003bdc3731"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "actual_TRAIN_rows_read": 0,
+  "model_calls": 0,
+  "phase": "synthetic gradient central difference",
+  "reason": "The first synthetic residual was exactly zero. Squared hinge is differentiable there, but its central finite difference has order-h bias across the second-derivative discontinuity; the check incorrectly assumed an interior point. Keep the tolerance and move the declared synthetic point off that boundary.",
+  "source_sha256": "9a7c72509eb4b37aa6e62695c35d10a35604a53f7733762b4ec0e36bcb298e8f",
+  "status": "FAIL",
+  "training_loop_started": false
+}

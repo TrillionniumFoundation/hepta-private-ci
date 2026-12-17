@@ -1,0 +1,1085 @@
+{
+  "schema": "hepta-reviewed-readiness-and-observer-history/v1",
+  "base_commit": "7d26916d1550953b6ef0d58f53df9c40e98a4a6e",
+  "reviewed_original_history_base": "c71cddf485054418795f28e5ebccc9f62d0208d2",
+  "original_nodes": 8,
+  "original_groups": [
+    {
+      "head": "6d5d2cce8997edbb0648c6983f092cf66e81580b",
+      "nodes": [
+        {
+          "commit": "62f0e44470f8b5218f96475627e2440678bc0a76",
+          "parents": [
+            "7b19b2269f57776d464d0f5364dd601a2765ba2b"
+          ],
+          "subject": "fix(readiness): reconcile source states and native entrypoint navigation",
+          "raw_sha256": "fe6b32c1bc9956d763f983066f7ce9708e9123918b2fcd62b46fce1769fe0560",
+          "parent_diffs": [
+            {
+              "parent": "7b19b2269f57776d464d0f5364dd601a2765ba2b",
+              "changes": [
+                {
+                  "path": "docs/modules/MODULE_DOCS.json",
+                  "old_mode": "100644",
+                  "new_mode": "100644",
+                  "old_blob": "1ac87f5e5d295510524239da07537ee5b183d3c2",
+                  "new_blob": "d9b2f12395291b7e4529585b84565e0ccdc1e8fb",
+                  "status": "M"
+                },
+                {
+                  "path": "docs/modules/intelligence.control/IMPLEMENTATION_MAP.json",
+                  "old_mode": "100644",
+                  "new_mode": "100644",
+                  "old_blob": "a787ea0b2d6f09ad8b8615ccc19873ad371a1af8",
+                  "new_blob": "c5b599382259e2711772a205cc5c7a7675cc4159",
+                  "status": "M"
+                },
+                {
+                  "path": "qualification/module-execution-dossiers/DETAILS.json",
+                  "old_mode": "100644",
+                  "new_mode": "100644",
+                  "old_blob": "972c39f0ed2cde8d5c78c391b33f4867496e1d06",
+                  "new_blob": "27da7f92f3b0ba4febdae47e35d2a6c28b0e546f",
+                  "status": "M"
+                },
+                {
+                  "path": "qualification/module-execution-dossiers/IMPLEMENTATION_PROFILES.json",
+                  "old_mode": "100644",
+                  "new_mode": "100644",
+                  "old_blob": "5e0514dd7b105c5644b6c2f02b4ec7447e438738",
+                  "new_blob": "94116e81be7fc756a251666c490ed984dfa901de",
+                  "status": "M"
+                },
+                {
+                  "path": "qualification/module-execution-dossiers/NATIVE_BINDINGS.json",
+                  "old_mode": "100644",
+                  "new_mode": "100644",
+                  "old_blob": "3d06ae5e66695fd90d915451e556935f1b859385",
+                  "new_blob": "0f8e4d6032863772287dacbc6b39a101ac124c10",
+                  "status": "M"
+                },
+                {
+                  "path": "qualification/module-execution-dossiers/implementation_contract_tests_bindings.py",
+                  "old_mode": "100644",
+                  "new_mode": "100644",
+                  "old_blob": "2c5b6f65a5512d45adffa3714cde52dfed2e0117",
+                  "new_blob": "84c66688449cbeec091a71ff650c534c9b33c2a3",
+                  "status": "M"
+                },
+                {
+                  "path": "qualification/module-execution-dossiers/implementation_contract_tests_core.py",
+                  "old_mode": "100644",
+                  "new_mode": "100644",
+                  "old_blob": "634ae3a6574919e12798a7bda3d6b943b01b7440",
+                  "new_blob": "7e08dd3a098f3c01faccda5d9396627b2a801443",
+                  "status": "M"
+                },
+                {
+                  "path": "qualification/module-execution-dossiers/implementation_contracts.py",
+                  "old_mode": "100644",
+                  "new_mode": "100644",
+                  "old_blob": "8821a91d2418a2c4744ed1952f50d616e6fdd3d9",
+                  "new_blob": "9b21acc9a738a7c89ef12ce25a3f27249b950e1d",
+                  "status": "M"
+                },
+                {
+                  "path": "qualification/module-execution-dossiers/native_source_bindings.py",
+                  "old_mode": "100644",
+                  "new_mode": "100644",
+                  "old_blob": "6b17c308b8586c2a70b8015253d643760cbae1cd",
+                  "new_blob": "9b09d547c69d138d48ae2c4d6e50ac28e3820000",
+                  "status": "M"
+                }
+              ],
+              "raw_bytes": 1456,
+              "raw_sha256": "7927f1d6f46fc66190ff9d5d9d264616081a814f04d6a01907766ae12cc6758b"
+            }
+          ]
+        },
+        {
+          "commit": "10c22b68703b1e02cab52212ae3884fea84484df",
+          "parents": [
+            "62f0e44470f8b5218f96475627e2440678bc0a76"
+          ],
+          "subject": "fix(readiness): exclude unexpanded Rust macro tokens from method navigation",
+          "raw_sha256": "7f9d31379834105011570962369639a8b82bc6636dbc13d20b3fc4535d18881d",
+          "parent_diffs": [
+            {
+              "parent": "62f0e44470f8b5218f96475627e2440678bc0a76",
+              "changes": [
+                {
+                  "path": "qualification/module-execution-dossiers/implementation_contract_tests_bindings.py",
+                  "old_mode": "100644",
+                  "new_mode": "100644",
+                  "old_blob": "84c66688449cbeec091a71ff650c534c9b33c2a3",
+                  "new_blob": "26dba128d026296bd6a10690a642f3c91b846e1f",
+                  "status": "M"
+                },
+                {
+                  "path": "qualification/module-execution-dossiers/native_source_bindings.py",
+                  "old_mode": "100644",
+                  "new_mode": "100644",
+                  "old_blob": "9b09d547c69d138d48ae2c4d6e50ac28e3820000",
+                  "new_blob": "630f2b46122f570e5a0150020c807bc61c77bb93",
+                  "status": "M"
+                }
+              ],
+              "raw_bytes": 346,
+              "raw_sha256": "2be4d6b159dfdd3fe5767fc3cc51b8e42bdeef261dde8c53a92fa1b37936c900"
+            }
+          ]
+        },
+        {
+          "commit": "f690ee358ef6d5ac53465b2c9e610ba23a3f5e5a",
+          "parents": [
+            "10c22b68703b1e02cab52212ae3884fea84484df"
+          ],
+          "subject": "fix(readiness): refresh source observations without transferring execution evidence",
+          "raw_sha256": "9523bcbbfc8406497463dbdcf6fd3b1424d3ece793d0f49f5f2d5d6f63009f8e",
+          "parent_diffs": [
+            {
+              "parent": "10c22b68703b1e02cab52212ae3884fea84484df",
+              "changes": [
+                {
+                  "path": "docs/modules/auth.authbus/IMPLEMENTATION_MAP.json",
+                  "old_mode": "100644",
+                  "new_mode": "100644",
+                  "old_blob": "21c2b8d5c0311e9f32ecee08f8fb3c967483d907",
+                  "new_blob": "7989813958854c31e7468dfe7b5128277cd116ab",
+                  "status": "M"
+                },
+                {
+                  "path": "docs/modules/automation.taskflow/IMPLEMENTATION_MAP.json",
+                  "old_mode": "100644",
+                  "new_mode": "100644",
+                  "old_blob": "44753d0f6dfe14cee0b8fc4bbcb117b8b05cb3c3",
+                  "new_blob": "6f5253cdd8726d9e228566210ebcf5066ffb2086",
+                  "status": "M"
+                },
+                {
+                  "path": "docs/modules/browser.servo/IMPLEMENTATION_MAP.json",
+                  "old_mode": "100644",
+                  "new_mode": "100644",
+                  "old_blob": "95232cb60bc15e0787122e49b12f0a451c58f8e1",
+                  "new_blob": "d6dfac3a88a4c5715784f1584ba9d4c48dfed6db",
+                  "status": "M"
+                },
+                {
+                  "path": "docs/modules/channel.matrix/IMPLEMENTATION_MAP.json",
+                  "old_mode": "100644",
+                  "new_mode": "100644",
+                  "old_blob": "b8ceabd47570c614067ee57a36edee1309045d9b",
+                  "new_blob": "6bfd71980a63f4900df787fd562675b363d7ed54",
+                  "status": "M"
+                },
+                {
+                  "path": "docs/modules/cognitive.read/IMPLEMENTATION_MAP.json",
+                  "old_mode": "100644",
+                  "new_mode": "100644",
+                  "old_blob": "757935cc9c1a034a3b4ee55104ae813687012c63",
+                  "new_blob": "664c02febaf5635846244ae7716428e26275d7b2",
+                  "status": "M"
+                },
+                {
+                  "path": "docs/modules/cognitive.store/IMPLEMENTATION_MAP.json",
+                  "old_mode": "100644",
+                  "new_mode": "100644",
+                  "old_blob": "9c3c8c641f9ff62db3850be510aaf7fc6409aa6f",
+                  "new_blob": "7ed6ba9fcb2dfa667bad9da75cc2b2fbdb3da679",
+                  "status": "M"
+                },
+                {
+                  "path": "docs/modules/cognitive.types/IMPLEMENTATION_MAP.json",
+                  "old_mode": "100644",
+                  "new_mode": "100644",
+                  "old_blob": "a58d2d826998d3fc4a445774529a8f1a9770cc18",
+                  "new_blob": "834539ef6d8d8cbd675934f9d98b4dd2dec7ce2d",
+                  "status": "M"
+                },
+                {
+                  "path": "docs/modules/context.compiler/IMPLEMENTATION_MAP.json",
+                  "old_mode": "100644",
+                  "new_mode": "100644",
+                  "old_blob": "b982d3e96ae12f35929e7c148d3d13cb74ab6b90",
+                  "new_blob": "a748452416bd550da1e319eb26447c00c1a0f54e",
+                  "status": "M"
+                },
+                {
+                  "path": "docs/modules/control.runtime/IMPLEMENTATION_MAP.json",
+                  "old_mode": "100644",
+                  "new_mode": "100644",
+                  "old_blob": "15e2ee01e8b0e625de1345b1eec34857f7c262dc",
+                  "new_blob": "ae6155c0aaaa8f5e5c499be5bf5ba4afd5460b48",
+                  "status": "M"
+                },
+                {
+                  "path": "docs/modules/inference.control/IMPLEMENTATION_MAP.json",
+                  "old_mode": "100644",
+                  "new_mode": "100644",
+                  "old_blob": "35c0b9d2745b09809c50e70b669b60cece74a90f",
+                  "new_blob": "a7ad7c88db0e20bf0fd4e0d50720a6e7f9f0569e",
+                  "status": "M"
+                },
+                {
+                  "path": "docs/modules/inference.worker/IMPLEMENTATION_MAP.json",
+                  "old_mode": "100644",
+                  "new_mode": "100644",
+                  "old_blob": "222790209b2b29f131efe8de1c1a006777d9a450",
+                  "new_blob": "84d35f5436e9b114c35cd8182411269b5c7d96ae",
+                  "status": "M"
+                },
+                {
+                  "path": "docs/modules/intuition.policy/IMPLEMENTATION_MAP.json",
+                  "old_mode": "100644",
+                  "new_mode": "100644",
+                  "old_blob": "12a89204b51165f6db3e3f6f34f42c20b048ae46",
+                  "new_blob": "242c9ab922ed5c6cceaf23c215492da3f53517df",
+                  "status": "M"
+                },
+                {
+                  "path": "docs/modules/kernel.authority/IMPLEMENTATION_MAP.json",
+                  "old_mode": "100644",
+                  "new_mode": "100644",
+                  "old_blob": "a1596883896b812b81becf8a7850aaa4f6e0d657",
+                  "new_blob": "2740d357f51ab49d3e258a2276285c8f94ed23c9",
+                  "status": "M"
+                },
+                {
+                  "path": "docs/modules/kernel.evidence/IMPLEMENTATION_MAP.json",
+                  "old_mode": "100644",
+                  "new_mode": "100644",
+                  "old_blob": "6e8e1e74516dc1fbd622bd3321519f31169727af",
+                  "new_blob": "fafc6199d3243e5797188f9a71f93d54af7e5e33",
+                  "status": "M"
+                },
+                {
+                  "path": "docs/modules/kernel.operations/IMPLEMENTATION_MAP.json",
+                  "old_mode": "100644",
+                  "new_mode": "100644",
+                  "old_blob": "d372ee420a45cb8ec236bee1f384da825f5430b4",
+                  "new_blob": "070ec8d3673632214739dd29b00428b6920a0e67",
+                  "status": "M"
+                },
+                {
+                  "path": "docs/modules/knowledge.graph/IMPLEMENTATION_MAP.json",
+                  "old_mode": "100644",
+                  "new_mode": "100644",
+                  "old_blob": "6f19021fa142d34f0bac40f1a8874766fba01c4e",
+                  "new_blob": "d262e12f2b0249dabd4fba62cce5e908a3b10150",
+                  "status": "M"
+                },
+                {
+                  "path": "docs/modules/learning.artifacts/IMPLEMENTATION_MAP.json",
+                  "old_mode": "100644",
+                  "new_mode": "100644",
+                  "old_blob": "ce691a34d5a7b4f2cc3cd3925b09d7576f88ff4d",
+                  "new_blob": "157ea4868eefe6c50f05d2de8466cc165b760cdb",
+                  "status": "M"
+                },
+                {
+                  "path": "docs/modules/learning.eval/IMPLEMENTATION_MAP.json",
+                  "old_mode": "100644",
+                  "new_mode": "100644",
+                  "old_blob": "3f7e86fc34cedf4155081886b94b9c424e0ca1e5",
+                  "new_blob": "b10b71a88b9923dd71c680b498c5d42b1c062742",
+                  "status": "M"
+                },
+                {
+                  "path": "docs/modules/learning.ledger/IMPLEMENTATION_MAP.json",
+                  "old_mode": "100644",
+                  "new_mode": "100644",
+                  "old_blob": "c7e3294b4d009e90d25984715001b3df719483c5",
+                  "new_blob": "2d129f0518694d27fe7d742555ddf4db6c8c63b3",
+                  "status": "M"
+                },
+                {
+                  "path": "docs/modules/learning.operator/IMPLEMENTATION_MAP.json",
+                  "old_mode": "100644",
+                  "new_mode": "100644",
+                  "old_blob": "89a7280561c415d049a2af5cdd6091fb30586b07",
+                  "new_blob": "9b6efb6f38f9881ada82d1fa97a39083295670c9",
+                  "status": "M"
+                },
+                {
+                  "path": "docs/modules/learning.plasticity/CURRENT_STATE.json",
+                  "old_mode": "100644",
+                  "new_mode": "100644",
+                  "old_blob": "650d888ccf61f8d15ee5fd4cf03e47a3ba870183",
+                  "new_blob": "5b93ede3d429308347bd7a4093cb003b55847e1f",
+                  "status": "M"
+                },
+                {
+                  "path": "docs/modules/learning.plasticity/IMPLEMENTATION_MAP.json",
+                  "old_mode": "100644",
+                  "new_mode": "100644",
+                  "old_blob": "8fb2b0d865d77be13e62cd69c50a295f40170747",
+                  "new_blob": "9fd961a54a8062c7e658bc5e43528d4e4e1f8626",
+                  "status": "M"
+                },
+                {
+                  "path": "docs/modules/memory.federation/IMPLEMENTATION_MAP.json",
+                  "old_mode": "100644",
+                  "new_mode": "100644",
+                  "old_blob": "15ac734cf551d8c976cb7e8a00db378554c5d1d0",
+                  "new_blob": "cd0e680b43879822ad6ec4cc17dfee1184659aa6",
+                  "status": "M"
+                },
+                {
+                  "path": "docs/modules/memory.retrieval/IMPLEMENTATION_MAP.json",
+                  "old_mode": "100644",
+                  "new_mode": "100644",
+                  "old_blob": "8fd94e7a29b72137a3cb73bdd5dda33804892877",
+                  "new_blob": "fce0cf428ce626b02ec2ec0a89da4e5c6e28234d",
+                  "status": "M"
+                },
+                {
+                  "path": "docs/modules/neuron.runtime/IMPLEMENTATION_MAP.json",
+                  "old_mode": "100644",
+                  "new_mode": "100644",
+                  "old_blob": "ebdd189e9406b12c27f04d8b93f7d144ad3bbbd9",
+                  "new_blob": "46238b05148c9295a7b6021060a762a1050d5fe7",
+                  "status": "M"
+                },
+                {
+                  "path": "docs/modules/objective.compiler/IMPLEMENTATION_MAP.json",
+                  "old_mode": "100644",
+                  "new_mode": "100644",
+                  "old_blob": "9690eb4d3e4bed54237ecb06a9c5df89e82ad18d",
+                  "new_blob": "5e5282b2257635a76b73b763bcff79d9c0043f0b",
+                  "status": "M"
+                },
+                {
+                  "path": "docs/modules/platform.types/IMPLEMENTATION_MAP.json",
+                  "old_mode": "100644",
+                  "new_mode": "100644",
+                  "old_blob": "ec940aa0d3b29400b8e7b9ff471d686139588086",
+                  "new_blob": "668ff53dc918004f19b63779239310e9dfa1cac3",
+                  "status": "M"
+                },
+                {
+                  "path": "docs/modules/platform.wire/IMPLEMENTATION_MAP.json",
+                  "old_mode": "100644",
+                  "new_mode": "100644",
+                  "old_blob": "97ee679d191e09b1441d86586eaddd8171c45884",
+                  "new_blob": "a33305641ee5ad22524ab78cd4bd95bc7adc2c94",
+                  "status": "M"
+                },
+                {
+                  "path": "docs/modules/prompt.optimizer/IMPLEMENTATION_MAP.json",
+                  "old_mode": "100644",
+                  "new_mode": "100644",
+                  "old_blob": "0f4f5e74eed0251c4b5b2103c80dc4c079ece50b",
+                  "new_blob": "76bb8d31493faa91630322a27893be3efa8bffae",
+                  "status": "M"
+                },
+                {
+                  "path": "docs/modules/prompt.registry/IMPLEMENTATION_MAP.json",
+                  "old_mode": "100644",
+                  "new_mode": "100644",
+                  "old_blob": "24d364dae1194ec8832abbe0cad9fd55d74c28f5",
+                  "new_blob": "282c82aa8d07bf24427a29770027d290b4cdbe21",
+                  "status": "M"
+                },
+                {
+                  "path": "docs/modules/runtime.agentd/IMPLEMENTATION_MAP.json",
+                  "old_mode": "100644",
+                  "new_mode": "100644",
+                  "old_blob": "a3d1558c5328a43e5cc9af4010b58bd4a6cceb83",
+                  "new_blob": "c2c4ca7857cc458f702823053b5d6848da8b62b1",
+                  "status": "M"
+                },
+                {
+                  "path": "docs/modules/runtime.codex/IMPLEMENTATION_MAP.json",
+                  "old_mode": "100644",
+                  "new_mode": "100644",
+                  "old_blob": "a78fc528a83438da44f3dcb77d7c89082efde107",
+                  "new_blob": "eb440c7f94bc79e80ee22a45c3c7ec5d94f8d15a",
+                  "status": "M"
+                },
+                {
+                  "path": "docs/modules/runtime.fleet/IMPLEMENTATION_MAP.json",
+                  "old_mode": "100644",
+                  "new_mode": "100644",
+                  "old_blob": "da7869258e2af13035181c007744c3ca135424df",
+                  "new_blob": "11809b090219ed735ebc22f808536a7de81c5509",
+                  "status": "M"
+                },
+                {
+                  "path": "docs/modules/runtime.supervisor/IMPLEMENTATION_MAP.json",
+                  "old_mode": "100644",
+                  "new_mode": "100644",
+                  "old_blob": "7e6f5145baacbc1c63079eb9ee96b8ac56c3d41e",
+                  "new_blob": "613e3ae349fdbdda1ecdefc3dc8f52da468268e1",
+                  "status": "M"
+                },
+                {
+                  "path": "docs/modules/secrets.heptabao/IMPLEMENTATION_MAP.json",
+                  "old_mode": "100644",
+                  "new_mode": "100644",
+                  "old_blob": "51aad2529e2fe4976f1f16d0a7fb9b9b99acde6e",
+                  "new_blob": "9876bf29151ec5741a5d4eafe2a845c20e70f18d",
+                  "status": "M"
+                },
+                {
+                  "path": "docs/modules/ui.control/IMPLEMENTATION_MAP.json",
+                  "old_mode": "100644",
+                  "new_mode": "100644",
+                  "old_blob": "fa5917610230237c1feec8e3c42f6bc618936d97",
+                  "new_blob": "333bc37f292d28af2511e987b40952ae9dbbd6ce",
+                  "status": "M"
+                },
+                {
+                  "path": "scripts/hepta-implementation-maps.py",
+                  "old_mode": "100755",
+                  "new_mode": "100755",
+                  "old_blob": "e8ae0fd675b7e3ca2911b80af92cc21021789fbe",
+                  "new_blob": "f51b0d3395fd1d4bc58c8b4edc76ac643efedfe0",
+                  "status": "M"
+                },
+                {
+                  "path": "scripts/test_hepta_implementation_identity.py",
+                  "old_mode": "100644",
+                  "new_mode": "100644",
+                  "old_blob": "01b7a34a0da284fe895c758aff79502e4f3f939e",
+                  "new_blob": "18ba193f6329fd885631bf8bf0343cb0ecfc602a",
+                  "status": "M"
+                },
+                {
+                  "path": "scripts/test_hepta_implementation_maps.py",
+                  "old_mode": "100644",
+                  "new_mode": "100644",
+                  "old_blob": "21b7194491f8a80946cd7fdd02ec1ca18e67bbe7",
+                  "new_blob": "febbe97901cf7958f6ca16ab226ee5803df64718",
+                  "status": "M"
+                }
+              ],
+              "raw_bytes": 5902,
+              "raw_sha256": "71cc91d738cffae59760366675b8419c708526d0b946ff74f6262f537758f7f3"
+            }
+          ]
+        },
+        {
+          "commit": "784898725ca72ddca3e53e471915c8eb74a5895a",
+          "parents": [
+            "f690ee358ef6d5ac53465b2c9e610ba23a3f5e5a"
+          ],
+          "subject": "docs(ndu): retain scoped native evidence and preserve historical caller qualification",
+          "raw_sha256": "74015ecc855edc52426b740a7ad21c212885bdc41877ea82121945ef1426e3fe",
+          "parent_diffs": [
+            {
+              "parent": "f690ee358ef6d5ac53465b2c9e610ba23a3f5e5a",
+              "changes": [
+                {
+                  "path": "docs/modules/utility.ndu/IMPLEMENTATION_MAP.json",
+                  "old_mode": "100644",
+                  "new_mode": "100644",
+                  "old_blob": "0e8b30848604c045e2cb7b1e89bae008d4772e32",
+                  "new_blob": "a2ef73001902601854bb16401d3cca536eb9676c",
+                  "status": "M"
+                },
+                {
+                  "path": "qualification/ndu-current-source-20261210-rog/INDEX.json",
+                  "old_mode": "000000",
+                  "new_mode": "100644",
+                  "old_blob": "0000000000000000000000000000000000000000",
+                  "new_blob": "626e7b3382867dd6502ce848cb6b2be5f2ff34ff",
+                  "status": "A"
+                },
+                {
+                  "path": "qualification/ndu-current-source-20261210-rog/RAW_EVIDENCE.tar.gz.b64",
+                  "old_mode": "000000",
+                  "new_mode": "100644",
+                  "old_blob": "0000000000000000000000000000000000000000",
+                  "new_blob": "59fb5033ccc37c06cb79dcbfa6915fad18445c9d",
+                  "status": "A"
+                }
+              ],
+              "raw_bytes": 473,
+              "raw_sha256": "d3cc27754439f58c9d51bf6232557fb5ca804f0fe173b420ce660e522df2796d"
+            }
+          ]
+        },
+        {
+          "commit": "6d5d2cce8997edbb0648c6983f092cf66e81580b",
+          "parents": [
+            "784898725ca72ddca3e53e471915c8eb74a5895a"
+          ],
+          "subject": "qualify NDU request-local readonly Agentd routes with retained native evidence",
+          "raw_sha256": "9d1ec96a860b329a49cacf5d0d58c2201c43a46efd1bc964b1f26b6fd1305379",
+          "parent_diffs": [
+            {
+              "parent": "784898725ca72ddca3e53e471915c8eb74a5895a",
+              "changes": [
+                {
+                  "path": "docs/modules/utility.ndu/IMPLEMENTATION_MAP.json",
+                  "old_mode": "100644",
+                  "new_mode": "100644",
+                  "old_blob": "a2ef73001902601854bb16401d3cca536eb9676c",
+                  "new_blob": "b1a32ab0f09ad78a6bac35fd1a64efb7c9527617",
+                  "status": "M"
+                },
+                {
+                  "path": "qualification/ndu-agentd-readonly-20261210-rog/INDEX.json",
+                  "old_mode": "000000",
+                  "new_mode": "100644",
+                  "old_blob": "0000000000000000000000000000000000000000",
+                  "new_blob": "d914b47d4719b17fac6a582ae889e6b15d90b87a",
+                  "status": "A"
+                },
+                {
+                  "path": "qualification/ndu-agentd-readonly-20261210-rog/RAW_EVIDENCE.tar.gz.b64",
+                  "old_mode": "000000",
+                  "new_mode": "100644",
+                  "old_blob": "0000000000000000000000000000000000000000",
+                  "new_blob": "2092b6faf272544f56cdf467b1b5f17ebb945dd1",
+                  "status": "A"
+                }
+              ],
+              "raw_bytes": 475,
+              "raw_sha256": "16ceda0c394fbbc0d149b93f9957e9a06eee51f35093adc4eef4cf36db947e94"
+            }
+          ]
+        }
+      ],
+      "protected_overlap": []
+    },
+    {
+      "head": "0c53ad9468e1d8cb1111c6dc0dd120e4efc24366",
+      "nodes": [
+        {
+          "commit": "43cba2262c8391e49b72586e5fb9180d319ad142",
+          "parents": [
+            "f9f06efa11dae886e02958188b8fcbf3a904877c"
+          ],
+          "subject": "research(neuron): preserve reject-all result under fixed risk selection",
+          "raw_sha256": "feb780d5f516bfe05e5144dfe0e843d04a2ec9f64b4aa6db1887530a2092b7a1",
+          "parent_diffs": [
+            {
+              "parent": "f9f06efa11dae886e02958188b8fcbf3a904877c",
+              "changes": [
+                {
+                  "path": "qa/stem-bakeoff/evidence/20261024-cell-risk-selection/PROPOSAL.md",
+                  "old_mode": "000000",
+                  "new_mode": "100644",
+                  "old_blob": "0000000000000000000000000000000000000000",
+                  "new_blob": "2b0d29b722c725e0f3a83889cf08d91f5c156ac3",
+                  "status": "A"
+                },
+                {
+                  "path": "qa/stem-bakeoff/evidence/20261024-cell-risk-selection/README.md",
+                  "old_mode": "000000",
+                  "new_mode": "100644",
+                  "old_blob": "0000000000000000000000000000000000000000",
+                  "new_blob": "2af6c62a91faf621af65dac4cdcf91989e2d94e1",
+                  "status": "A"
+                },
+                {
+                  "path": "qa/stem-bakeoff/evidence/20261024-cell-risk-selection/freeze.json",
+                  "old_mode": "000000",
+                  "new_mode": "100644",
+                  "old_blob": "0000000000000000000000000000000000000000",
+                  "new_blob": "5d51432496f6251539ffa85eb94f2c7029721c4a",
+                  "status": "A"
+                },
+                {
+                  "path": "qa/stem-bakeoff/evidence/20261024-cell-risk-selection/independent-verification.json",
+                  "old_mode": "000000",
+                  "new_mode": "100644",
+                  "old_blob": "0000000000000000000000000000000000000000",
+                  "new_blob": "3fc3ae1ba3dba953c7940088257b9d8a3e03f282",
+                  "status": "A"
+                },
+                {
+                  "path": "qa/stem-bakeoff/evidence/20261024-cell-risk-selection/observed/source/freeze.py",
+                  "old_mode": "000000",
+                  "new_mode": "100644",
+                  "old_blob": "0000000000000000000000000000000000000000",
+                  "new_blob": "8d7c847609e8cc856d4a43d5b250d499623de876",
+                  "status": "A"
+                },
+                {
+                  "path": "qa/stem-bakeoff/evidence/20261024-cell-risk-selection/observed/source/independent_verify.py",
+                  "old_mode": "000000",
+                  "new_mode": "100644",
+                  "old_blob": "0000000000000000000000000000000000000000",
+                  "new_blob": "a90c135204850618269ef4a83d835ffa89975d9c",
+                  "status": "A"
+                },
+                {
+                  "path": "qa/stem-bakeoff/evidence/20261024-cell-risk-selection/observed/source/run.py",
+                  "old_mode": "000000",
+                  "new_mode": "100644",
+                  "old_blob": "0000000000000000000000000000000000000000",
+                  "new_blob": "d272a36b61851cf99df05cc9e6edb057b853182e",
+                  "status": "A"
+                },
+                {
+                  "path": "qa/stem-bakeoff/evidence/20261024-cell-risk-selection/protocol.json",
+                  "old_mode": "000000",
+                  "new_mode": "100644",
+                  "old_blob": "0000000000000000000000000000000000000000",
+                  "new_blob": "434fc6a2d55908e3bf5718006c6db36bc0a911ec",
+                  "status": "A"
+                },
+                {
+                  "path": "qa/stem-bakeoff/evidence/20261024-cell-risk-selection/replay.py",
+                  "old_mode": "000000",
+                  "new_mode": "100644",
+                  "old_blob": "0000000000000000000000000000000000000000",
+                  "new_blob": "5d4aedfaf6c6cba239093f62bca04ba69e2d22ba",
+                  "status": "A"
+                },
+                {
+                  "path": "qa/stem-bakeoff/evidence/20261024-cell-risk-selection/results.json",
+                  "old_mode": "000000",
+                  "new_mode": "100644",
+                  "old_blob": "0000000000000000000000000000000000000000",
+                  "new_blob": "523680273e8632ee3f3a2ab17b83f7d6e57682d2",
+                  "status": "A"
+                },
+                {
+                  "path": "qa/stem-bakeoff/evidence/20261024-cell-risk-selection/selection-freeze.json",
+                  "old_mode": "000000",
+                  "new_mode": "100644",
+                  "old_blob": "0000000000000000000000000000000000000000",
+                  "new_blob": "01d2e23bab909840f54a3b512555f48bf5090c54",
+                  "status": "A"
+                },
+                {
+                  "path": "qa/stem-bakeoff/evidence/20261024-cell-risk-selection/source-contrasts.json",
+                  "old_mode": "000000",
+                  "new_mode": "100644",
+                  "old_blob": "0000000000000000000000000000000000000000",
+                  "new_blob": "0bf587729d41dafeac7fdf1adb8e3c6c8c28440f",
+                  "status": "A"
+                }
+              ],
+              "raw_bytes": 2068,
+              "raw_sha256": "38cb41df342755c19e3f77c377a7ffd780c10355fb5676a1fd68b135f2569fd5"
+            }
+          ]
+        },
+        {
+          "commit": "c45843e6ef3e9801f89a47672d375744ce2d49b0",
+          "parents": [
+            "43cba2262c8391e49b72586e5fb9180d319ad142"
+          ],
+          "subject": "research(neuron): audit BFCL grouping and typed-interface prerequisites",
+          "raw_sha256": "671271d2d4e69eabb1b45edb1e5f13004d31850ddec9ce5a7366127df2346f25",
+          "parent_diffs": [
+            {
+              "parent": "43cba2262c8391e49b72586e5fb9180d319ad142",
+              "changes": [
+                {
+                  "path": "qa/stem-bakeoff/evidence/20261024-bfcl-interface-audit/INTERFACE_AUDIT.md",
+                  "old_mode": "000000",
+                  "new_mode": "100644",
+                  "old_blob": "0000000000000000000000000000000000000000",
+                  "new_blob": "d98bf1b0a94f8fd09a2eb35511ff453ffb6888c8",
+                  "status": "A"
+                },
+                {
+                  "path": "qa/stem-bakeoff/evidence/20261024-bfcl-interface-audit/LICENSE.upstream",
+                  "old_mode": "000000",
+                  "new_mode": "100644",
+                  "old_blob": "0000000000000000000000000000000000000000",
+                  "new_blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+                  "status": "A"
+                },
+                {
+                  "path": "qa/stem-bakeoff/evidence/20261024-bfcl-interface-audit/README.md",
+                  "old_mode": "000000",
+                  "new_mode": "100644",
+                  "old_blob": "0000000000000000000000000000000000000000",
+                  "new_blob": "309c652bc12c4ad18863d56895a52af977bc9c16",
+                  "status": "A"
+                },
+                {
+                  "path": "qa/stem-bakeoff/evidence/20261024-bfcl-interface-audit/audit-results.json",
+                  "old_mode": "000000",
+                  "new_mode": "100644",
+                  "old_blob": "0000000000000000000000000000000000000000",
+                  "new_blob": "17eea49c490e1be1c16a606d9f1a03541c854d3a",
+                  "status": "A"
+                },
+                {
+                  "path": "qa/stem-bakeoff/evidence/20261024-bfcl-interface-audit/audit.py",
+                  "old_mode": "000000",
+                  "new_mode": "100644",
+                  "old_blob": "0000000000000000000000000000000000000000",
+                  "new_blob": "1346c4ae05d90d9d7b5294ce358e37a3863fff46",
+                  "status": "A"
+                },
+                {
+                  "path": "qa/stem-bakeoff/evidence/20261024-bfcl-interface-audit/extra-source-manifest.json",
+                  "old_mode": "000000",
+                  "new_mode": "100644",
+                  "old_blob": "0000000000000000000000000000000000000000",
+                  "new_blob": "b681ddcd89d76fc6a41ad28fb5e92414fc91aab4",
+                  "status": "A"
+                },
+                {
+                  "path": "qa/stem-bakeoff/evidence/20261024-bfcl-interface-audit/function-interface-inventory.json",
+                  "old_mode": "000000",
+                  "new_mode": "100644",
+                  "old_blob": "0000000000000000000000000000000000000000",
+                  "new_blob": "0425457284672e4b3dad69fdc174cbe2d4199592",
+                  "status": "A"
+                },
+                {
+                  "path": "qa/stem-bakeoff/evidence/20261024-bfcl-interface-audit/group_risks.py",
+                  "old_mode": "000000",
+                  "new_mode": "100644",
+                  "old_blob": "0000000000000000000000000000000000000000",
+                  "new_blob": "c88860d3af2d22f36735e87b13030ad791c18801",
+                  "status": "A"
+                },
+                {
+                  "path": "qa/stem-bakeoff/evidence/20261024-bfcl-interface-audit/grouping-risk-summary.json",
+                  "old_mode": "000000",
+                  "new_mode": "100644",
+                  "old_blob": "0000000000000000000000000000000000000000",
+                  "new_blob": "82aadf8d62396a929b3212844b6d480863c5208d",
+                  "status": "A"
+                },
+                {
+                  "path": "qa/stem-bakeoff/evidence/20261024-bfcl-interface-audit/groups.json",
+                  "old_mode": "000000",
+                  "new_mode": "100644",
+                  "old_blob": "0000000000000000000000000000000000000000",
+                  "new_blob": "d787ee1258fc4946e3c18679b5bd12867d435790",
+                  "status": "A"
+                },
+                {
+                  "path": "qa/stem-bakeoff/evidence/20261024-bfcl-interface-audit/observed/source/verification.json",
+                  "old_mode": "000000",
+                  "new_mode": "100644",
+                  "old_blob": "0000000000000000000000000000000000000000",
+                  "new_blob": "f98c46fee922dd726a7efe1ae5200a40d338835c",
+                  "status": "A"
+                },
+                {
+                  "path": "qa/stem-bakeoff/evidence/20261024-bfcl-interface-audit/observed/source/verify.py",
+                  "old_mode": "000000",
+                  "new_mode": "100644",
+                  "old_blob": "0000000000000000000000000000000000000000",
+                  "new_blob": "3aeec61c40a21030e6ad6368e92028b55680a339",
+                  "status": "A"
+                },
+                {
+                  "path": "qa/stem-bakeoff/evidence/20261024-bfcl-interface-audit/source-methods.json",
+                  "old_mode": "000000",
+                  "new_mode": "100644",
+                  "old_blob": "0000000000000000000000000000000000000000",
+                  "new_blob": "72a0cb7e8c700168ef09adf35cf9714865f57c43",
+                  "status": "A"
+                },
+                {
+                  "path": "qa/stem-bakeoff/evidence/20261024-bfcl-interface-audit/upstream-manifest.json",
+                  "old_mode": "000000",
+                  "new_mode": "100644",
+                  "old_blob": "0000000000000000000000000000000000000000",
+                  "new_blob": "763f3f2e4b158bd6bbe65ad3331a1b60d8d879f4",
+                  "status": "A"
+                },
+                {
+                  "path": "qa/stem-bakeoff/evidence/20261024-bfcl-interface-audit/verified-source-manifest.json",
+                  "old_mode": "000000",
+                  "new_mode": "100644",
+                  "old_blob": "0000000000000000000000000000000000000000",
+                  "new_blob": "8e332f6c16aca5e65bfbd5472bb884fdbdf5c6ff",
+                  "status": "A"
+                },
+                {
+                  "path": "qa/stem-bakeoff/evidence/20261024-bfcl-interface-audit/verify_sources.py",
+                  "old_mode": "000000",
+                  "new_mode": "100644",
+                  "old_blob": "0000000000000000000000000000000000000000",
+                  "new_blob": "48e88f90babe632042f435bbf03646aab4873aaa",
+                  "status": "A"
+                }
+              ],
+              "raw_bytes": 2804,
+              "raw_sha256": "137bc2e006ef0fcb3cb256644d43962276a7050c8951c0f4ba36e5e24c50e378"
+            }
+          ]
+        },
+        {
+          "commit": "0c53ad9468e1d8cb1111c6dc0dd120e4efc24366",
+          "parents": [
+            "c45843e6ef3e9801f89a47672d375744ce2d49b0"
+          ],
+          "subject": "research(neuron): preserve narrow observer boundary and correct filtering inference",
+          "raw_sha256": "31acef4877e873aeac6dfc594a1685fd9059e5b6bddacc13237ac248b7f1a2a6",
+          "parent_diffs": [
+            {
+              "parent": "c45843e6ef3e9801f89a47672d375744ce2d49b0",
+              "changes": [
+                {
+                  "path": "qa/stem-bakeoff/evidence/20261024-bfcl-interface-audit/INTERFACE_AUDIT.md",
+                  "old_mode": "100644",
+                  "new_mode": "100644",
+                  "old_blob": "d98bf1b0a94f8fd09a2eb35511ff453ffb6888c8",
+                  "new_blob": "66e2ea4c8ffd3e931fa8a8df39779406cead268f",
+                  "status": "M"
+                },
+                {
+                  "path": "qa/stem-bakeoff/evidence/20261024-bfcl-observer-boundary/DESIGN.md",
+                  "old_mode": "000000",
+                  "new_mode": "100644",
+                  "old_blob": "0000000000000000000000000000000000000000",
+                  "new_blob": "0c13f0d101c8789f473346ea5e0a9998930c1dd7",
+                  "status": "A"
+                },
+                {
+                  "path": "qa/stem-bakeoff/evidence/20261024-bfcl-observer-boundary/README.md",
+                  "old_mode": "000000",
+                  "new_mode": "100644",
+                  "old_blob": "0000000000000000000000000000000000000000",
+                  "new_blob": "5d85b38e3091efbb28c0fbc42e4bea8e38ae1148",
+                  "status": "A"
+                },
+                {
+                  "path": "qa/stem-bakeoff/evidence/20261024-bfcl-observer-boundary/boundary.py",
+                  "old_mode": "000000",
+                  "new_mode": "100644",
+                  "old_blob": "0000000000000000000000000000000000000000",
+                  "new_blob": "581b8afb74b7fc01b20d192ec361cf334d015acc",
+                  "status": "A"
+                },
+                {
+                  "path": "qa/stem-bakeoff/evidence/20261024-bfcl-observer-boundary/independent-review.json",
+                  "old_mode": "000000",
+                  "new_mode": "100644",
+                  "old_blob": "0000000000000000000000000000000000000000",
+                  "new_blob": "07930e62764dd16dc903273a3a0d6f6365a5b7d7",
+                  "status": "A"
+                },
+                {
+                  "path": "qa/stem-bakeoff/evidence/20261024-bfcl-observer-boundary/test-receipt.json",
+                  "old_mode": "000000",
+                  "new_mode": "100644",
+                  "old_blob": "0000000000000000000000000000000000000000",
+                  "new_blob": "bbfa04de988190377e0696db7dc4dcac3fee09e8",
+                  "status": "A"
+                },
+                {
+                  "path": "qa/stem-bakeoff/evidence/20261024-bfcl-observer-boundary/test.log",
+                  "old_mode": "000000",
+                  "new_mode": "100644",
+                  "old_blob": "0000000000000000000000000000000000000000",
+                  "new_blob": "7a9825c3f650f0ff6654d1c4b401b2de97f72463",
+                  "status": "A"
+                },
+                {
+                  "path": "qa/stem-bakeoff/evidence/20261024-bfcl-observer-boundary/test_boundary.py",
+                  "old_mode": "000000",
+                  "new_mode": "100644",
+                  "old_blob": "0000000000000000000000000000000000000000",
+                  "new_blob": "7d223e934efbf482cdcf8273537fae703a9a5786",
+                  "status": "A"
+                },
+                {
+                  "path": "qa/stem-bakeoff/evidence/20261024-bfcl-observer-boundary/upstream-manifest.json",
+                  "old_mode": "000000",
+                  "new_mode": "100644",
+                  "old_blob": "0000000000000000000000000000000000000000",
+                  "new_blob": "adec44f6f8f3120b304dd3974a4220b789e03f67",
+                  "status": "A"
+                }
+              ],
+              "raw_bytes": 1544,
+              "raw_sha256": "121e5e7eac5b732222772874580c8dc21e558253f897e72442643bb2d2376f19"
+            }
+          ]
+        }
+      ],
+      "protected_overlap": []
+    }
+  ],
+  "protected_overlap": [],
+  "protected_union_count": 2009,
+  "frozen_reference_observation": {
+    "frozen_file": "branch-audit/branches-current-v4.json",
+    "frozen_file_sha256": "fc2518544035d2c269012c15ff227ad639c2e86a5fad526ca22823c275f57040",
+    "frozen_observed_at_utc": "2026-12-11T09:26:08.407375+00:00",
+    "inventory_is_live": false,
+    "groups": [
+      {
+        "head": "0c53ad9468e1d8cb1111c6dc0dd120e4efc24366",
+        "refs": [
+          {
+            "name": "dot/neuron-bfcl-interface-audit-20261024",
+            "frozen_value": "c45843e6ef3e9801f89a47672d375744ce2d49b0"
+          },
+          {
+            "name": "dot/neuron-observer-boundary-20261024",
+            "frozen_value": "0c53ad9468e1d8cb1111c6dc0dd120e4efc24366"
+          },
+          {
+            "name": "dot/neuron-risk-selection-20261024",
+            "frozen_value": "43cba2262c8391e49b72586e5fb9180d319ad142"
+          }
+        ]
+      },
+      {
+        "head": "6d5d2cce8997edbb0648c6983f092cf66e81580b",
+        "refs": [
+          {
+            "name": "fix/cell-audit-readiness-20261209-36b8",
+            "frozen_value": "10c22b68703b1e02cab52212ae3884fea84484df"
+          },
+          {
+            "name": "fix/ndu-agentd-readonly-evidence-36b8",
+            "frozen_value": "6d5d2cce8997edbb0648c6983f092cf66e81580b"
+          },
+          {
+            "name": "fix/ndu-current-evidence-20261209-36b8",
+            "frozen_value": "784898725ca72ddca3e53e471915c8eb74a5895a"
+          },
+          {
+            "name": "fix/strict-source-observations-36b8",
+            "frozen_value": "f690ee358ef6d5ac53465b2c9e610ba23a3f5e5a"
+          }
+        ]
+      }
+    ]
+  },
+  "all_93_introduced_versions_byte_and_mode_exact": true,
+  "complete_original_context_count": 8,
+  "source_archive_members": 647,
+  "unique_original_member_blobs": 197,
+  "container_count": 10,
+  "archive_containers": [
+    {
+      "path": "qualification/main-consolidation/readiness_source_history_20261211/snapshots/62f0e44470f8b5218f96475627e2440678bc0a76.part01.zip",
+      "original_commit": "62f0e44470f8b5218f96475627e2440678bc0a76",
+      "part": 1,
+      "total_parts": 1,
+      "members": 113,
+      "bytes": 457567,
+      "sha256": "c66149a7eac4839c0860c2308364d08ac7e68e39b6c5b37e2ef5950c5682f3ba",
+      "git_blob": "4c8c0e211cd6be3bb3413f525642819b15a6be78"
+    },
+    {
+      "path": "qualification/main-consolidation/readiness_source_history_20261211/snapshots/10c22b68703b1e02cab52212ae3884fea84484df.part01.zip",
+      "original_commit": "10c22b68703b1e02cab52212ae3884fea84484df",
+      "part": 1,
+      "total_parts": 1,
+      "members": 113,
+      "bytes": 458547,
+      "sha256": "657c27705ce3889e245785855cc15f4b05aa07b8721ef39e6976c524ba3d1a6f",
+      "git_blob": "b6c923f9035659b3b07a087a45175037d926b3c9"
+    },
+    {
+      "path": "qualification/main-consolidation/readiness_source_history_20261211/snapshots/f690ee358ef6d5ac53465b2c9e610ba23a3f5e5a.part01.zip",
+      "original_commit": "f690ee358ef6d5ac53465b2c9e610ba23a3f5e5a",
+      "part": 1,
+      "total_parts": 1,
+      "members": 113,
+      "bytes": 458931,
+      "sha256": "5ec0ad5c9c05aad8639a5bd3586e58a0a46f310204edcfa1ba7f6ed9d9e3b579",
+      "git_blob": "0fe4ee6609aa7cbacd365709b5c5894db8ec0acd"
+    },
+    {
+      "path": "qualification/main-consolidation/readiness_source_history_20261211/snapshots/784898725ca72ddca3e53e471915c8eb74a5895a.part01.zip",
+      "original_commit": "784898725ca72ddca3e53e471915c8eb74a5895a",
+      "part": 1,
+      "total_parts": 2,
+      "members": 107,
+      "bytes": 427170,
+      "sha256": "0f19b406d75d89e5bc02aa8d29682eb59eb34dfcda74b3c01269d804dbfc7812",
+      "git_blob": "82eb7fafe7c3b0855b9ee872dcc600e908894999"
+    },
+    {
+      "path": "qualification/main-consolidation/readiness_source_history_20261211/snapshots/784898725ca72ddca3e53e471915c8eb74a5895a.part02.zip",
+      "original_commit": "784898725ca72ddca3e53e471915c8eb74a5895a",
+      "part": 2,
+      "total_parts": 2,
+      "members": 8,
+      "bytes": 354102,
+      "sha256": "39ce7ee9bfe95a6817affb8993f86b33a0ac7e324bede8d36299c0fcb005b8c7",
+      "git_blob": "9db55303743ff03e0e52cbf5d93e1413e99e15ed"
+    },
+    {
+      "path": "qualification/main-consolidation/readiness_source_history_20261211/snapshots/6d5d2cce8997edbb0648c6983f092cf66e81580b.part01.zip",
+      "original_commit": "6d5d2cce8997edbb0648c6983f092cf66e81580b",
+      "part": 1,
+      "total_parts": 2,
+      "members": 107,
+      "bytes": 430365,
+      "sha256": "d0e6a2271930de5bc6d4632a5404996181df4b9a6724cd1bf4618a7349b9673a",
+      "git_blob": "9375e5a2074b42304b7c0b2d01beff711bbc541a"
+    },
+    {
+      "path": "qualification/main-consolidation/readiness_source_history_20261211/snapshots/6d5d2cce8997edbb0648c6983f092cf66e81580b.part02.zip",
+      "original_commit": "6d5d2cce8997edbb0648c6983f092cf66e81580b",
+      "part": 2,
+      "total_parts": 2,
+      "members": 10,
+      "bytes": 455436,
+      "sha256": "25cf49819a6a194d98750918ac702382c34c65773b49548a8632f34a88f1cf0a",
+      "git_blob": "be80e0068c08ddcd23afc6055918febf05f66d8d"
+    },
+    {
+      "path": "qualification/main-consolidation/neuron_observer_history_20261211/snapshots/43cba2262c8391e49b72586e5fb9180d319ad142.part01.zip",
+      "original_commit": "43cba2262c8391e49b72586e5fb9180d319ad142",
+      "part": 1,
+      "total_parts": 1,
+      "members": 12,
+      "bytes": 22312,
+      "sha256": "2f1616254524ef9e871e2c4a124fb5f1fd45514d6eaddd04a95f1bc903454431",
+      "git_blob": "df13793543a0e2f919caf538aaad9a74b87598f5"
+    },
+    {
+      "path": "qualification/main-consolidation/neuron_observer_history_20261211/snapshots/c45843e6ef3e9801f89a47672d375744ce2d49b0.part01.zip",
+      "original_commit": "c45843e6ef3e9801f89a47672d375744ce2d49b0",
+      "part": 1,
+      "total_parts": 1,
+      "members": 28,
+      "bytes": 103637,
+      "sha256": "b4549683b829f4e45b7d0b892b400b478c34a76586f429c38e0a253b9033b6f4",
+      "git_blob": "e671dab33e422e9300e1994a737270bf9250e4f0"
+    },
+    {
+      "path": "qualification/main-consolidation/neuron_observer_history_20261211/snapshots/0c53ad9468e1d8cb1111c6dc0dd120e4efc24366.part01.zip",
+      "original_commit": "0c53ad9468e1d8cb1111c6dc0dd120e4efc24366",
+      "part": 1,
+      "total_parts": 1,
+      "members": 36,
+      "bytes": 116663,
+      "sha256": "6129131c181982be221916134b8c3cb5e89177ad780318b20c0e8dcd7e55be2f",
+      "git_blob": "cdb8824656defa96f7de30381d29e26d9fecf3ca"
+    }
+  ],
+  "source_index": {
+    "path": "qualification/main-consolidation/source_navigation_observer_history_20261211/SOURCE_INDEX.json.xz",
+    "bytes": 113280,
+    "sha256": "2713f30905e2aea641c4ef7dd86cce76e02d491d7f054d36c54c82c25312ade3",
+    "git_blob": "8819fbf54bd90dacc2d4114b5772c9e3c208c413",
+    "decoded_bytes": 4449617,
+    "decoded_sha256": "2bcc6ffe7ead9b6d2b64a394125d8a1a6c123068fed52037739f14124072a9c1"
+  },
+  "active_source_resolution": "Original source binding and operation identity improvements are integrated into the current producer while preserving current public export traversal and current execution claim guards. Current source navigation is corrected against the actual unchanged Rust tree. Original NDU execution observations are retained only in their original source context.",
+  "observer_resolution": "The original risk selection result, BFCL interface audit, both interface document versions and narrow observer boundary are retained as historical research. No renewed scientific, observer capture, deployment or runtime claim is made.",
+  "original_ndu_evidence": {
+    "outer_members": 40,
+    "nested_members_hashed": 271,
+    "explicit_source_pins": 19,
+    "additional_source_object_records": 31,
+    "current_source_byte_equal_explicit_pins": 7,
+    "full_archive_proof_sha256": "38f92b3c0962403e8d3198c9ae41e5693f54f4ac86c75190a119f9476d15ac7c",
+    "native_source_pin_proof_sha256": "bddddcbb500e65ff73c8f4c7d62a0736ffdad2bae47fe9f2d9a84781c21f1d39",
+    "source_commit": "f690ee358ef6d5ac53465b2c9e610ba23a3f5e5a",
+    "declared_synthetic_commit": "c13432da22fcbae5c0e27a1bfc55da4a76759e4f",
+    "synthetic_commit_native_object_available": false,
+    "synthetic_commit_scope": "Original producer record only; its native commit object was unavailable."
+  },
+  "external_input_boundary": "Original experiment features, labels, model weights, upstream BFCL inputs and runtime prerequisites remain external historical dependencies. Static dependency and hash references are recorded without substituting new data.",
+  "all_current_paths_preserved": true,
+  "all_execution_claims_preserved": true,
+  "historical_programs_executed": false,
+  "negative_probes_executed": false,
+  "remote_refs_changed": false,
+  "main_merge_completed": false
+}

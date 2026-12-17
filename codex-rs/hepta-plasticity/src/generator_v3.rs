@@ -1045,7 +1045,7 @@ mod coverage_tests {
         );
         verify_generator_coverage_receipt_v1(&profile, &generated, &receipt).expect("verify");
 
-        let mut changed = receipt.clone();
+        let mut changed = receipt;
         changed.owner_frontier_digest = digest(b"other-frontier");
         assert_eq!(
             verify_generator_coverage_receipt_v1(&profile, &generated, &changed),

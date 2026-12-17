@@ -229,10 +229,10 @@ mod tests {
         let h7 = SigningKey::from_bytes(&[7; 32]);
         let bundle = ProductionAuthorityBundle::new(
             "release-policy",
-            4,
+            /*grant_signer_epoch*/ 4,
             grant.verifying_key(),
             "h7-policy",
-            9,
+            /*h7_signer_epoch*/ 9,
             h7.verifying_key(),
         )
         .expect("bundle");

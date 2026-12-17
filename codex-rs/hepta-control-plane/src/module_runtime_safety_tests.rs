@@ -33,29 +33,29 @@ fn abi(module: &str, epoch: u64) -> RuntimeModuleAbiV1 {
 fn draining_writer_is_not_dispatchable_but_keeps_its_domain() {
     let mut registry = RuntimeModuleRegistryV1::new();
     registry
-        .register_candidate(abi("old", 1))
+        .register_candidate(abi("old", /*epoch*/ 1))
         .expect("register");
     registry
-        .activate_bootstrap(&id("old"), generation(1))
+        .activate_bootstrap(&id("old"), generation(/*value*/ 1))
         .expect("bootstrap");
     registry
-        .begin_retire(&id("old"), generation(1))
+        .begin_retire(&id("old"), generation(/*value*/ 1))
         .expect("drain");
     assert!(registry.snapshot().active.is_empty());
     registry
-        .register_candidate(abi("new", 2))
+        .register_candidate(abi("new", /*epoch*/ 2))
         .expect("register peer");
     assert_eq!(
-        registry.activate_bootstrap(&id("new"), generation(2)),
+        registry.activate_bootstrap(&id("new"), generation(/*value*/ 2)),
         Err(RuntimeModuleRegistryError::AuthoritativeWriterConflict(id(
             "ledger"
         )))
     );
     registry
-        .finish_retire(&id("old"), generation(1))
+        .finish_retire(&id("old"), generation(/*value*/ 1))
         .expect("reconciled retirement");
     let snapshot = registry
-        .activate_bootstrap(&id("new"), generation(2))
+        .activate_bootstrap(&id("new"), generation(/*value*/ 2))
         .expect("new owner");
     assert_eq!(snapshot.active[0].module_id, id("new"));
 }
@@ -64,32 +64,32 @@ fn draining_writer_is_not_dispatchable_but_keeps_its_domain() {
 fn quarantined_active_writer_requires_reconciliation_before_domain_reuse() {
     let mut registry = RuntimeModuleRegistryV1::new();
     registry
-        .register_candidate(abi("old", 1))
+        .register_candidate(abi("old", /*epoch*/ 1))
         .expect("register");
     registry
-        .activate_bootstrap(&id("old"), generation(1))
+        .activate_bootstrap(&id("old"), generation(/*value*/ 1))
         .expect("bootstrap");
     registry
-        .quarantine(&id("old"), generation(1))
+        .quarantine(&id("old"), generation(/*value*/ 1))
         .expect("quarantine");
     assert!(registry.snapshot().active.is_empty());
     registry
-        .register_candidate(abi("new", 2))
+        .register_candidate(abi("new", /*epoch*/ 2))
         .expect("register peer");
     assert_eq!(
-        registry.activate_bootstrap(&id("new"), generation(2)),
+        registry.activate_bootstrap(&id("new"), generation(/*value*/ 2)),
         Err(RuntimeModuleRegistryError::AuthoritativeWriterConflict(id(
             "ledger"
         )))
     );
     registry
-        .begin_retire(&id("old"), generation(1))
+        .begin_retire(&id("old"), generation(/*value*/ 1))
         .expect("reconcile");
     registry
-        .finish_retire(&id("old"), generation(1))
+        .finish_retire(&id("old"), generation(/*value*/ 1))
         .expect("retire");
     registry
-        .activate_bootstrap(&id("new"), generation(2))
+        .activate_bootstrap(&id("new"), generation(/*value*/ 2))
         .expect("new owner");
 }
 
@@ -97,16 +97,16 @@ fn quarantined_active_writer_requires_reconciliation_before_domain_reuse() {
 fn quarantining_an_unselected_candidate_does_not_acquire_a_writer_domain() {
     let mut registry = RuntimeModuleRegistryV1::new();
     registry
-        .register_candidate(abi("candidate", 1))
+        .register_candidate(abi("candidate", /*epoch*/ 1))
         .expect("register");
     registry
-        .quarantine(&id("candidate"), generation(1))
+        .quarantine(&id("candidate"), generation(/*value*/ 1))
         .expect("quarantine");
     registry
-        .register_candidate(abi("owner", 2))
+        .register_candidate(abi("owner", /*epoch*/ 2))
         .expect("register owner");
     registry
-        .activate_bootstrap(&id("owner"), generation(2))
+        .activate_bootstrap(&id("owner"), generation(/*value*/ 2))
         .expect("no phantom reservation");
 }
 
@@ -114,26 +114,26 @@ fn quarantining_an_unselected_candidate_does_not_acquire_a_writer_domain() {
 fn retirement_does_not_reopen_bootstrap_or_rewind_generation() {
     let mut registry = RuntimeModuleRegistryV1::new();
     registry
-        .register_candidate(abi("module", 7))
+        .register_candidate(abi("module", /*epoch*/ 7))
         .expect("register");
     registry
-        .activate_bootstrap(&id("module"), generation(7))
+        .activate_bootstrap(&id("module"), generation(/*value*/ 7))
         .expect("bootstrap");
     registry
-        .begin_retire(&id("module"), generation(7))
+        .begin_retire(&id("module"), generation(/*value*/ 7))
         .expect("drain");
     registry
-        .finish_retire(&id("module"), generation(7))
+        .finish_retire(&id("module"), generation(/*value*/ 7))
         .expect("retire");
     assert_eq!(
-        registry.register_candidate(abi("module", 6)),
+        registry.register_candidate(abi("module", /*epoch*/ 6)),
         Err(RuntimeModuleRegistryError::InvalidGeneration)
     );
     registry
-        .register_candidate(abi("module", 8))
+        .register_candidate(abi("module", /*epoch*/ 8))
         .expect("future candidate");
     assert_eq!(
-        registry.activate_bootstrap(&id("module"), generation(8)),
+        registry.activate_bootstrap(&id("module"), generation(/*value*/ 8)),
         Err(RuntimeModuleRegistryError::InvalidLifecycleTransition)
     );
 }
@@ -145,21 +145,21 @@ fn effectful_or_stateful_candidate_cannot_take_stateless_promotion_shortcut() {
         RuntimeModuleStateClassV1::ExternalStateful,
     ] {
         let mut registry = RuntimeModuleRegistryV1::new();
-        let mut candidate = abi("module", 1);
+        let mut candidate = abi("module", /*epoch*/ 1);
         candidate.state_class = state_class;
         candidate.authoritative_domains.clear();
         candidate.effect_scope.insert(id("browser.dispatch"));
         registry.register_candidate(candidate).expect("register");
         registry
-            .enter_shadow(&id("module"), generation(1))
+            .enter_shadow(&id("module"), generation(/*value*/ 1))
             .expect("shadow");
         registry
-            .enter_canary(&id("module"), generation(1))
+            .enter_canary(&id("module"), generation(/*value*/ 1))
             .expect("canary");
         assert_eq!(
             registry.promote_after_handoff(
                 &id("module"),
-                generation(1),
+                generation(/*value*/ 1),
                 RuntimeModulePromotionWitnessV1 {
                     selection_digest: Digest32::of_bytes(b"selection"),
                     canary_digest: Digest32::of_bytes(b"canary"),

@@ -4,33 +4,34 @@ Status: source recovery protocol and qualification plan. This document does not 
 
 ## 1. Automatic restart policy
 
-The native supervisor applies one bounded automatic restart policy to the main agent process and the optional Matrix companion:
+The main process and the optional Matrix companion have separate restart-budget owners. The local default main configuration and the Matrix policy both allow three restart attempts in a 300-second window, with initial delays of 250 ms, 500 ms and 1 s. These matching defaults do not make their persistence or recovery protocols interchangeable.
 
-- recovery window: 300 seconds;
-- automatic restart attempt budget: 3;
-- exponential delay: 250 ms, 500 ms, 1 s for attempts 1-3;
-- the delay function is capped at 30 seconds if the fixed budget is changed in a future reviewed revision;
-- a fourth restart request inside the active window is not executed. The main agent records `AutomaticRestartBudgetExhausted`; Matrix records `MatrixRestartBudgetExhausted` and remains degraded;
-- explicit operator restart/new release start resets the recovery budget for that release;
-- explicit stop/kill never schedules an automatic restart;
-- an unexpected main-process exit while Starting/AwaitingHealth or Running schedules restart; a health-deadline failure schedules restart after the failed child exits;
-- a missing/rejected live child discovered during supervisor recovery enters the same bounded restart path;
-- Matrix readiness recovery does not immediately zero the flap counter, preventing short healthy intervals from bypassing the fixed budget.
+### Main-process claims
 
-### Durable restart counter
+The main owner uses the validated `SupervisorConfig` budget, window and base delay. Its checked exponential delay is distinct from the Matrix helper's 30-second cap.
 
-The restart counter is persisted in the agent run root as `supervisor-restart-budget.json`. The journal:
+- An explicit main-process restart consumes the same durable budget as an automatic restart. Starting a process or changing releases does not erase the persisted main attempt count.
+- An unfinished claim is reused before considering window expiry. Only a completed window can be replenished by a later claim; repeated recovery must not create a new attempt for an existing pending operation.
+- A new automatic claim is eligible after an unexpected exit from an unfenced `Running` runtime with no release transition or restart already pending. Startup and health-deadline failures do not independently create a new claim through this Running-exit path.
+- A successful automatic claim records both `RestartQueued` and `AutomaticRestartQueued`. Budget exhaustion records `AutomaticRestartBudgetExhausted` and returns the typed `RestartBudgetExhausted` fault; these automatic-event variants are active current behavior.
+- Explicit stop/kill does not schedule an automatic restart. Main-process recovery preserves consumed attempts and resumes an already durable pending claim. Merely finding a missing or rejected child does not authorize a fresh claim.
 
-- is bound to the exact `agent_id` and active `release_id`;
-- stores independent main-agent and Matrix restart windows;
-- is bounded in size and digest-protected;
-- is written to a same-directory staging file, file-synchronized, and atomically published with a durable same-directory replacement;
-- is restored before daemon recovery decides whether a missing/rejected live child may consume another automatic attempt;
-- is reset when an explicit start/restart begins a new operator-directed recovery sequence or when the active release identity changes;
-- treats wall-clock rollback conservatively: rollback cannot buy additional attempts and restores the affected window as exhausted;
-- fails safe on journal persistence failure: the automatic retry is disabled/exhausted rather than proceeding without a durable counter witness.
+### Matrix companion
 
-The restart-attempt count therefore survives supervisord process restart. The exact pending retry timer is intentionally not a durable command queue: a supervisord crash may lose a future retry deadline and therefore perform **fewer** automatic restarts, but it must not gain an additional attempt. Target-host SIGKILL/fault-injection evidence is still required before claiming this behavior is deployment-qualified.
+Matrix uses the fixed policy in `restart_policy.rs`, including its 30-second backoff cap. Readiness recovery does not clear the consumed attempt count. Exhaustion records `MatrixRestartBudgetExhausted` and leaves the companion degraded. Its release-bound companion projection may be reset independently; that reset must not overwrite the durable main budget.
+
+### Durable restart record
+
+The agent run root stores `supervisor-restart-budget.json` through the canonical schema-2 owner codec. Its `main` and `companion` fields are separate domains:
+
+- The main record stores `window_started_unix_ms`, `attempts`, `pending` and `next_eligible_unix_ms`. Healthy completion clears pending state without resetting the consumed attempt count.
+- The companion projection is bound to the exact agent and active release. Updates to either domain preserve the other domain; a companion release change is not a main-budget reset.
+- The bounded record is digest-checked and published through the existing durable file/parent synchronization path. An unchanged-byte retry still performs the required synchronization.
+- Recovery validates the main record and reconstructs the remaining delay from its persisted wall-clock deadline. A pending claim without a live runtime is queued using that same attempt. An adopted replacement is reconciled against the existing pending claim rather than authorizing another spawn.
+- A main claim or recovery rejects a clock earlier than its recorded window origin. Companion window restoration conservatively treats rollback as exhaustion. Neither outcome supplies a new budget.
+- Persistence errors are returned or disable the affected retry path. An error is not a successful durable receipt, and no claim here implies atomicity between journal publication and process effects.
+
+The main pending deadline is durable data, but recovery derives a new monotonic deadline from wall time. It does not promise identical elapsed delay across clock changes. Controlled process-driver tests and source review do not prove target-host behavior under daemon SIGKILL, filesystem faults or OS process adoption; those execution claims still require their own receipts.
 
 ## 2. Signed production mutation effect boundary
 
@@ -50,7 +51,9 @@ The signed path runs inside `with_slot()`, which temporarily removes the agent s
 
 The supervisor deliberately does not infer success from `Running + target release`. An unresolved signed intent remains fail-closed because those observations do not independently prove that the exact grant caused the current state.
 
-The repository-controlled recovery ceremony currently supports one conservative terminal action: **abort the ambiguous grant after fencing its effects**. It does not support an operator command that simply marks the target successful.
+The current source has two distinct explicit recovery mechanisms: a local, exact-digest directive can conservatively abort an ambiguous grant; the daemon can also accept an independently signed `ProductionRecoveryDecision` through `ResolveProductionRecovery`. The latter requires an externally pinned verifier and the observed release and transaction bindings described in section 3.4. Neither mechanism permits an operator to mark a target successful merely because it is running.
+
+Startup recovery also reconciles an already terminal durable release transaction before considering a local abort directive. When its grant, transition and source/target bindings and the required current/previous release state match the intent, it writes the corresponding terminal intent. This closes the existing transaction-to-intent crash cut; it does not create a new signed decision or infer an outcome from a healthy process.
 
 ### 3.1 Inspect
 
@@ -73,7 +76,7 @@ Record at minimum:
 
 Do not proceed if the run root or agent binding is uncertain.
 
-### 3.2 Authorize abort
+### 3.2 Request conservative abort
 
 Use the exact `intent_sha256` returned by the immediately preceding inspection:
 
@@ -87,15 +90,34 @@ The tool publishes `supervisor-signed-intent-recovery.json`. The directive is di
 
 On recovery, supervisord:
 
-- refuses to infer target success;
-- fences/kills an adopted main child and Matrix companion if either is still present;
-- remains fail-closed while an ambiguous adopted process is still present;
-- only when no ambiguous process remains, persists the intent as terminal `Aborted` and clears pending automatic main restart state;
-- then permits normal supervisor recovery to continue.
+- refuses to infer target success and keeps an unresolved signed intent quarantined;
+- requires both the main and Matrix lease files to have been absent before process adoption or lease removal, and requires process recovery to have completed without an error, before considering the local abort directive;
+- also requires no main or Matrix runtime, no release change in progress, and either no release transaction or a transaction matching the intent's agent, grant, source, target and transition in `RecoveryRequired` or `Aborted`;
+- durably clears the pending main restart claim, marks a matching recovery-required transaction `Aborted` if present, and then publishes the intent as terminal `Aborted` before clearing the in-memory pending restart state.
+
+Fencing or requesting termination is not proof of process exit. The clean startup cut is stricter than observing no process later in the same recovery pass. These durable writes are separate operations; a write failure requires fresh intent, transaction and restart-journal readback rather than an assumption that none of them changed.
 
 If startup still reports `signed_intent_recovery_required`, verify that the fenced child actually exited and start supervisord again. Do not delete the intent or lease by hand merely to make startup pass.
 
 `Aborted` means “this grant is terminal and must not be resumed or inferred successful.” It does **not** assert that the source release remained active. A subsequent desired release state must go through a fresh independently authorized transition.
+
+### 3.4 Independently signed terminal recovery
+
+The Unix daemon method `ResolveProductionRecovery { fence, decision }` is a separate path from the local abort tool. It is available only when production authority is enabled in the build and the daemon has an externally pinned `H7H89ProductionGrantVerifier`. The daemon checks the current control fence under the supervisor lock before calling `Supervisor::resolve_production_recovery`.
+
+This path requires a `RecoveryRequired` signed intent and a `RecoveryRequired` release transaction bound to the same grant. The ambiguous main runtime must be fenced or absent. The durable current release must already be the release permitted by the requested outcome:
+
+| Admitted transition | Signed recovery outcome | Required durable current release |
+| --- | --- | --- |
+| Upgrade | `Committed` | Intent target |
+| Upgrade | `RolledBack` | Intent source |
+| Rollback | `RolledBack` | Intent target |
+
+A rollback cannot be resolved as a committed upgrade. Recovery does not select or install a release. The registered release binding must still match the transaction's recorded release, manifest, Agentd executable, optional Matrix executable and admission-frontier digests.
+
+`H7H89ProductionGrantVerifier::verify_recovery` validates the decision shape and exact agent, grant, intent, transaction, observed release, manifest and executable bindings, the current lifecycle generation and daemon authority epoch, the pinned signer identity and epoch, and the validity window. It then verifies the canonical 64-byte Ed25519 signature against the decision's signing bytes. A matching digest or an unsigned local directive cannot replace that verification.
+
+After verification, the supervisor records the decision digest in the terminal release transaction, publishes the terminal signed intent, and advances the control revision. Read the current production mutation and release-selection status after a response or transport failure; these writes and the response are not one atomic operation. Their stored outcome does not itself establish signer custody, target-host crash durability, independent operational acceptance or the qualification receipts required below.
 
 ## 4. Crash-consistency qualification matrix
 
@@ -121,7 +143,7 @@ The following are required target-host tests. Source/unit tests are not substitu
 | atomic rename/replace failure | prior valid journal remains authoritative or startup/retry fails closed |
 | supervisord SIGKILL | process/lease/release/intent/restart-budget reconciliation satisfies the same invariants after daemon restart |
 | repeated child flapping | no more than three automatic restarts per recovery window, including across supervisord SIGKILL/restart |
-| wall-clock rollback | rollback never yields a fresh restart budget; the window is conservatively exhausted |
+| wall-clock rollback | rollback never yields a fresh restart budget; main claim/recovery rejects a clock before its window origin, while companion restoration conservatively exhausts its window |
 
 Each receipt must include commit SHA, binary digest, target host identity, OS/kernel/runtime versions, exact fault injection point, before/after durable files, lifecycle/release generations, process identity, restart-journal contents, elapsed timings and final operator-visible outcome.
 
@@ -156,7 +178,8 @@ Repository-controlled verification for this change includes at least:
 
 - `restart_policy` unit tests for exponential delay, fixed budget and window reset;
 - `restart_journal` unit tests for durable round-trip and conservative clock rollback handling;
-- `tests/restart_budget.rs` for real supervisor crash/restart scheduling behavior inside one daemon lifetime;
+- `tests/restart_budget.rs` for scheduling, automatic events, backoff and exhaustion with a controlled process driver inside one daemon lifetime;
+- `tests/restart_budget_recovery.rs` for adopted controlled children, consumed attempts across recovery, and the current durable exhausted-state assertions;
 - `tests/signed_intent_recovery.rs` for fail-closed unresolved intent and exact-digest abort terminalization;
 - the existing release-transition, Matrix companion, lease/adoption, daemon protocol and production-authority tests.
 

@@ -18,7 +18,7 @@ fn binding() -> CodexTurnBinding {
             deadline_ms: 10_000,
             app_server_binding: Some(AppServerRequestBinding {
                 source_admission_digest: Digest32::of_bytes(b"test-durable-admission"),
-                agent_generation: Generation::new(1).unwrap(),
+                agent_generation: Generation::new(/*value*/ 1).unwrap(),
                 session_id: StableId::new("session-a").unwrap(),
                 client_user_message_id: StableId::new("message-a").unwrap(),
                 user_input_digest: Digest32::of_bytes(b"test-user-input"),
@@ -35,7 +35,7 @@ fn binding() -> CodexTurnBinding {
 fn observed(notification: ServerNotification) -> RemoteAppServerObservedEvent {
     RemoteAppServerObservedEvent::from_test_event(
         AppServerEvent::ServerNotification(Box::new(notification)),
-        7,
+        /*connection_id*/ 7,
         Some("test-app-server".to_string()),
         Some("/home/agent".to_string()),
     )
@@ -70,19 +70,35 @@ fn output() -> NativeRunOutput {
 fn native_turn_budget_cannot_be_extended_by_wall_clock_rollback() {
     let signed_deadline_ms = 10_000;
     assert_eq!(
-        remaining_budget(7_500, signed_deadline_ms, Duration::from_secs(1)),
+        remaining_budget(
+            /*wall_now_ms*/ 7_500,
+            signed_deadline_ms,
+            Duration::from_secs(1)
+        ),
         Duration::from_secs(1)
     );
     assert_eq!(
-        remaining_budget(7_500, signed_deadline_ms, Duration::ZERO),
+        remaining_budget(
+            /*wall_now_ms*/ 7_500,
+            signed_deadline_ms,
+            Duration::ZERO
+        ),
         Duration::ZERO
     );
     assert_eq!(
-        remaining_budget(9_750, signed_deadline_ms, Duration::from_secs(1)),
+        remaining_budget(
+            /*wall_now_ms*/ 9_750,
+            signed_deadline_ms,
+            Duration::from_secs(1)
+        ),
         Duration::from_millis(250)
     );
     assert_eq!(
-        remaining_budget(10_001, signed_deadline_ms, Duration::from_secs(1)),
+        remaining_budget(
+            /*wall_now_ms*/ 10_001,
+            signed_deadline_ms,
+            Duration::from_secs(1)
+        ),
         Duration::ZERO
     );
 }
@@ -530,12 +546,15 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
     const CORRECTED_MEMORY: &str = "corrected kumquat orchard final-use marker";
 
     let server = responses::start_mock_server().await;
+    let mut completed_usage = responses::ev_completed("resp-cognitive-worker");
+    completed_usage["response"]["usage"]["output_tokens"] = 7.into();
+    completed_usage["response"]["usage"]["total_tokens"] = 7.into();
     let response = responses::sse(vec![
         responses::ev_response_created("resp-cognitive-worker"),
         responses::ev_message_item_added("msg-cognitive-worker", ""),
         responses::ev_output_text_delta("fresh context accepted"),
         responses::ev_assistant_message("msg-cognitive-worker", "fresh context accepted"),
-        responses::ev_completed("resp-cognitive-worker"),
+        completed_usage,
     ]);
     let response_mock = responses::mount_sse_once(&server, response).await;
 
@@ -559,7 +578,7 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
         codex_utils_cargo_bin::cargo_bin("codex")?
     };
     let host = CognitiveTestHost::start(
-        root,
+        root.clone(),
         agent_id,
         MODEL,
         &format!("{}/v1", server.uri()),
@@ -573,12 +592,12 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
     let authority_directory = tempfile::tempdir()?;
     let (authorizer, issuer) = crate::final_use_authorizer::tests::independent_test_authorizer(
         authority_directory.path(),
-        4,
+        /*expected_claims*/ 5,
     )
     .await?;
     let capture = Arc::new(NativeTurnObservationOwnerV1::new(
         host.agent_id().clone(),
-        1,
+        /*generation*/ 1,
         MODEL.to_string(),
         NativeTurnCaptureCapacityV1 {
             maximum_records: 1,
@@ -595,7 +614,7 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
     .with_turn_start_authorizer(Arc::new(authorizer))
     .with_observation_owner(Arc::clone(&capture))?;
     let journal = temporary.path().join("journal");
-    let mut durable = DurableInferenceControl::open(&journal, 8)
+    let mut durable = DurableInferenceControl::open(&journal, /*capacity*/ 8)
         .map_err(|error| format!("open physical worker journal: {error}"))?;
 
     let accepted = driver
@@ -615,6 +634,7 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
         "fresh context must reach a successful real TurnStart"
     );
     assert!(accepted.output.contains("fresh context accepted"));
+    assert_eq!(accepted.observed_output_tokens, Some(7));
     let accepted_record = durable
         .native_record(ACCEPT_REQUEST_ID)
         .cloned()
@@ -668,10 +688,21 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
             .as_str()
     );
 
+    persistent_history_tests::exercise_ephemeral_unavailable(
+        &driver,
+        &accepted_record,
+        temporary.path(),
+    )
+    .await?;
+    assert_eq!(
+        capture.get(ACCEPT_REQUEST_ID)?.unwrap().digest(),
+        captured.digest()
+    );
+    assert_eq!(capture.capacity_refusals()?, 0);
     assert_eq!(
         response_mock.requests().len(),
         1,
-        "only the fresh-context run may reach the physical Responses API",
+        "default ephemeral history refusal must not invoke the model again",
     );
     let requests = server.received_requests().await.unwrap_or_default();
     assert!(
@@ -686,6 +717,7 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
         .seed_verified_memory("worker-final-use-race", RACE_MEMORY)
         .await?;
     let hook = Arc::new(FinalRevalidationTestHook {
+        request_id: RACE_REQUEST_ID,
         reached: tokio::sync::Notify::new(),
         release: tokio::sync::Notify::new(),
     });
@@ -742,6 +774,7 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
         .seed_verified_memory("worker-final-use-correction-race", CORRECTION_MEMORY)
         .await?;
     let correction_hook = Arc::new(FinalRevalidationTestHook {
+        request_id: CORRECTION_REQUEST_ID,
         reached: tokio::sync::Notify::new(),
         release: tokio::sync::Notify::new(),
     });
@@ -804,7 +837,7 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
     );
 
     drop(durable);
-    let mut reopened = DurableInferenceControl::open(&journal, 8)
+    let mut reopened = DurableInferenceControl::open(&journal, /*capacity*/ 8)
         .map_err(|error| format!("reopen journal after physical worker checks: {error}"))?;
     assert_eq!(
         reopened.native_record(ACCEPT_REQUEST_ID),
@@ -838,7 +871,7 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
                 maximum_in_flight: 1,
             },
             "a separately authorized second turn".into(),
-            None,
+            /*context_query*/ None,
             &CancellationToken::new(),
         )
         .await?;
@@ -861,7 +894,7 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
                 maximum_in_flight: 1,
             },
             "a separately authorized second turn".into(),
-            None,
+            /*context_query*/ None,
             &CancellationToken::new(),
         )
         .await?;
@@ -873,6 +906,28 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
     );
     assert_eq!(capture.capacity_refusals()?, 1);
     drop(reopened);
+    let plain_response = responses::sse(vec![
+        responses::ev_response_created("resp-native-plain-replay"),
+        responses::ev_message_item_added("msg-native-plain-replay", ""),
+        responses::ev_output_text_delta("observed response without a correctness claim"),
+        responses::ev_assistant_message(
+            "msg-native-plain-replay",
+            "observed response without a correctness claim",
+        ),
+        responses::ev_completed("resp-native-plain-replay"),
+    ]);
+    let plain_mock = responses::mount_sse_once(&server, plain_response).await;
+    let mut for_replay = DurableInferenceControl::open(&journal, /*capacity*/ 8)?;
+    replay_physical_tests::exercise_physical_replay(
+        &driver,
+        &mut for_replay,
+        &capture,
+        &captured,
+        &root,
+    )
+    .await?;
+    assert_eq!(plain_mock.requests().len(), 1);
+    drop(for_replay);
     let _ = std::fs::remove_file(&journal);
     issuer.await??;
     host.shutdown().await;
@@ -936,9 +991,9 @@ fn final_use_fence_rejects_owner_ingress_cancel_and_deadline_drift() {
             &ready,
             Path::new("/tmp/hepta-app.sock"),
             Path::new("/tmp/hepta-app.sock"),
-            false,
-            99,
-            100,
+            /*cancelled*/ false,
+            /*now_ms*/ 99,
+            /*deadline_ms*/ 100,
         )
         .is_ok()
     );
@@ -950,9 +1005,9 @@ fn final_use_fence_rejects_owner_ingress_cancel_and_deadline_drift() {
             &fenced,
             Path::new("/tmp/hepta-app.sock"),
             Path::new("/tmp/hepta-app.sock"),
-            false,
-            99,
-            100,
+            /*cancelled*/ false,
+            /*now_ms*/ 99,
+            /*deadline_ms*/ 100,
         )
         .is_err()
     );
@@ -961,9 +1016,9 @@ fn final_use_fence_rejects_owner_ingress_cancel_and_deadline_drift() {
             &ready,
             Path::new("/tmp/hepta-app.sock"),
             Path::new("/tmp/other.sock"),
-            false,
-            99,
-            100,
+            /*cancelled*/ false,
+            /*now_ms*/ 99,
+            /*deadline_ms*/ 100,
         )
         .is_err()
     );
@@ -972,9 +1027,9 @@ fn final_use_fence_rejects_owner_ingress_cancel_and_deadline_drift() {
             &ready,
             Path::new("/tmp/hepta-app.sock"),
             Path::new("/tmp/hepta-app.sock"),
-            true,
-            99,
-            100,
+            /*cancelled*/ true,
+            /*now_ms*/ 99,
+            /*deadline_ms*/ 100,
         )
         .is_err()
     );
@@ -983,9 +1038,9 @@ fn final_use_fence_rejects_owner_ingress_cancel_and_deadline_drift() {
             &ready,
             Path::new("/tmp/hepta-app.sock"),
             Path::new("/tmp/hepta-app.sock"),
-            false,
-            100,
-            100,
+            /*cancelled*/ false,
+            /*now_ms*/ 100,
+            /*deadline_ms*/ 100,
         )
         .is_err()
     );
@@ -993,3 +1048,19 @@ fn final_use_fence_rejects_owner_ingress_cancel_and_deadline_drift() {
 
 #[path = "native_turn_capture_tests.rs"]
 mod capture_tests;
+#[cfg(unix)]
+#[path = "native_persistent_history_tests.rs"]
+mod persistent_history_tests;
+#[cfg(unix)]
+#[path = "native_reconciliation_physical_tests.rs"]
+mod reconciliation_physical_tests;
+#[cfg(unix)]
+#[path = "native_turn_record_tests.rs"]
+mod record_tests;
+#[cfg(unix)]
+#[path = "native_turn_remote_memory_tests.rs"]
+mod remote_memory_tests;
+#[path = "native_turn_replay_physical_tests.rs"]
+mod replay_physical_tests;
+#[path = "native_turn_replay_tests.rs"]
+mod replay_tests;

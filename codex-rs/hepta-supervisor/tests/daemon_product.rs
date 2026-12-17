@@ -68,25 +68,25 @@ async fn product_binary_is_single_instance_owner_only_and_bad_frames_are_isolate
     );
 
     let malformed = send_bounded_frame(registry.layout().supervisor_socket(), b"{bad json}\n")?;
-    assert_wire_error(&malformed, 0, "invalid_frame")?;
+    assert_wire_error(&malformed, /*request_id*/ 0, "invalid_frame")?;
     let old_schema = send_bounded_frame(
         registry.layout().supervisor_socket(),
         br#"{"schema_version":1,"request_id":9,"method":{"type":"health"}}
 "#,
     )?;
-    assert_wire_error(&old_schema, 9, "unsupported_schema")?;
+    assert_wire_error(&old_schema, /*request_id*/ 9, "unsupported_schema")?;
     let zero_request = send_bounded_frame(
         registry.layout().supervisor_socket(),
         br#"{"schema_version":2,"request_id":0,"method":{"type":"health"}}
 "#,
     )?;
-    assert_wire_error(&zero_request, 0, "invalid_frame")?;
+    assert_wire_error(&zero_request, /*request_id*/ 0, "invalid_frame")?;
     let unknown_field = send_bounded_frame(
         registry.layout().supervisor_socket(),
         br#"{"schema_version":2,"request_id":10,"method":{"type":"health"},"program":"/secret/agentd"}
 "#,
     )?;
-    assert_wire_error(&unknown_field, 0, "invalid_frame")?;
+    assert_wire_error(&unknown_field, /*request_id*/ 0, "invalid_frame")?;
     ensure!(
         !unknown_field.to_string().contains("/secret/agentd"),
         "invalid frame reflected private request content"
@@ -121,7 +121,7 @@ async fn product_binary_is_single_instance_owner_only_and_bad_frames_are_isolate
         restarted_health.supervisor_epoch != initial_epoch,
         "supervisord reused its authority epoch after daemon restart"
     );
-    let roster = restarted_client.roster(16).await?;
+    let roster = restarted_client.roster(/*limit*/ 16).await?;
     ensure!(roster.len() == 1 && roster[0].agent_id == agent_id);
     restarted.terminate()?;
     Ok(())

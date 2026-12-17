@@ -1,0 +1,142 @@
+{
+  "schema": "hepta.digits-kernel-router.continuous-calibration-final.protocol.v1",
+  "created_utc": "2026-12-01T01:56:08Z",
+  "source_epoch": "new development-calibration experiment after observing all prior development diagnostics; does not alter the previous seven-threshold protocol",
+  "source_base": "1f53dbb7b34b622ea68947f21635201d868cb665",
+  "prior_native_study": {
+    "source": "1f53dbb7b34b622ea68947f21635201d868cb665",
+    "local_job": "1a22f2e84a3-4d5a-284",
+    "ci_run": 46551858486,
+    "ci_job": 142316969235,
+    "original_candidates": 56,
+    "eligible": 0,
+    "selected": null,
+    "final_scored": false,
+    "retention_gate_unchanged": true
+  },
+  "motivation": {
+    "development_diagnostics_already_seen": true,
+    "independent_development_validation_claim": false,
+    "reason": "Two exact integer threshold intervals fall between the original seven thresholds. The fixed fitted margins permit a retained candidate; this requires a new explicit calibration procedure and an untouched final pool.",
+    "no_representation_or_ridge_search": true
+  },
+  "fitting": {
+    "new_fits_permitted": false,
+    "parent_sha256": "0f818635e2ecdc63f7cdd180564eed7f0d929335a9cba3480d889d031d7ff500",
+    "child_sha256": "b2a34d0f0230c94601a9755a5979e59c11f9d078be176102f917232b453dd3c2",
+    "router_source": "Reuse all four exact native fit artifacts and the one exact training-only Cauchy encoder from the completed original 1f53 study.",
+    "training_rows": 160,
+    "encoder_centers": 64,
+    "original_parent_training_rows": 125,
+    "anchors_used_for_new_fits": false
+  },
+  "calibration": {
+    "input": "Only the exact original 160 development rows, 60 labels5..9 followed by 100 labels0..4; their already retained native t0 predictions and margins",
+    "candidate_names": [
+      "0.01/full",
+      "0.01/new_only",
+      "0.1/full",
+      "0.1/new_only",
+      "1/full",
+      "1/new_only",
+      "10/full",
+      "10/new_only"
+    ],
+    "arithmetic": "Parse route margins as arbitrary-precision signed integers; threshold is an integer in inclusive [-16777216,16777216]. Route to child if and only if margin > threshold.",
+    "intervals": "Partition the threshold domain at all distinct row margins. Equal margins switch as one tied group at threshold=margin. Evaluate every inclusive constant-decision interval after clipping to the permitted threshold domain.",
+    "interval_merge": "Do not merge adjacent intervals merely because aggregate scores coincide; they may have different row predictions.",
+    "old_regression_definition": "A development row with actual<5 for which the unchanged full ten-way parent is correct and the routed prediction is wrong.",
+    "eligible": {
+      "old_regressions_max": 0,
+      "new_correct_min": 48,
+      "new_rows": 60,
+      "old_rows": 100
+    },
+    "ranking": [
+      "new_correct descending",
+      "old_correct descending",
+      "inclusive interval width U-L+1 descending",
+      "candidate_name literal ASCII lexicographic ascending",
+      "interval lower endpoint L ascending",
+      "interval upper endpoint U ascending"
+    ],
+    "selected_threshold": "Mathematical floor((L+U)/2). Python integer floor division is allowed; truncation toward zero for negative sums is not.",
+    "retain": "All eight groups, every interval including ineligible intervals, all input/fit/encoder hashes, selected rank and all arithmetic controls.",
+    "no_eligible_action": "Persist no selection and terminate without opening or scoring final data."
+  },
+  "freeze_before_final": {
+    "required": "Publish the exact selected artifact manifest, candidate name, parent/child/router/encoder SHA256, selected interval/threshold, calibration input/result hashes, this protocol SHA256 and calibrated native source commit before final scoring.",
+    "native_development_confirmation": "The new explicit predict_calibrated command must reproduce every selected development index, parent prediction, child prediction, route margin, route choice and prediction from the exact offline integer calculation. Require actual native scores to match that result and pass the unchanged development gate.",
+    "original_mode": "The existing predict command retains its seven-threshold acceptance rule and original result schema. New integer-range behavior uses a separate command and declared result schema.",
+    "final_access_guard": "No final dataset path is passed to calibration or native development confirmation. Final data can be opened for scoring only by a separate invocation using the published selected manifest.",
+    "failure_policy": "Any calibration, integrity, native confirmation or isolation failure stops before final; no replacement candidate is chosen."
+  },
+  "final": {
+    "source_freeze_commit": "84b0c94271a07d4cd2b1ee43d6e153dd451f6cfa",
+    "source_url": "https://archive.ics.uci.edu/ml/machine-learning-databases/optdigits/optdigits.tra",
+    "source_raw_bytes": 563639,
+    "source_raw_sha256": "e1b683cc211604fe8fd8c4417e6a69f31380e0c61d4af22e93cc21e9257ffedd",
+    "canonical_pool_sha256": "a7229c5b6dc2a0fd6c4c872cd3577f3e5b893f44f5f1fe4336e6a9d692997dd3",
+    "pool_schema": "hepta.digits-uci-final-rows.v1",
+    "source_role": "UCI's original training partition is used solely as this study's independent final evaluation pool. It is disjoint from every one of the 1797 images previously used in development.",
+    "source_writer_scope": "UCI describes 30 original training writers and 13 different original test writers; per-row writer identity is not authenticated.",
+    "rows": 3823,
+    "old_rows": 1921,
+    "new_rows": 1902,
+    "per_class": [
+      376,
+      389,
+      380,
+      389,
+      387,
+      376,
+      377,
+      387,
+      380,
+      382
+    ],
+    "retained_order": "All rows in original source order; no exclusions or outcome-based sampling beyond the already published input-integrity freeze.",
+    "candidate_count": 1,
+    "primary_intervention": "intact",
+    "primary_gate": {
+      "old_regressions_max": 0,
+      "new_correct_min": 1522,
+      "new_accuracy_rational_min": "4/5",
+      "gate_arithmetic": "5*new_correct >= 4*1902",
+      "original_parent_argmax": "Full ten-way parent over all ten logits, unchanged"
+    },
+    "diagnostics": [
+      "cut_parent",
+      "cut_child",
+      "mismatch"
+    ],
+    "mismatch": "Use row (i+floor(3823/2)) mod 3823 for the route margin only; retain each row's original parent and child input/output.",
+    "diagnostics_not_candidate_selection": true,
+    "final_label_isolation": "Change only every final label to (label+3)%10 for the selected intact native invocation. Compare all index/parent/child/margin/choice/prediction fields exactly; do not treat permuted-label accuracy as a candidate.",
+    "no_reselection": true,
+    "no_refitting": true,
+    "no_posthoc_threshold_change": true,
+    "failure_consequence": "Publish the exact failed final gate or control and retain all rows. This final pool is consumed by this epoch and cannot be reused as an untouched holdout for a repaired candidate.",
+    "success_scope": "A successful primary gate is one fixed public image-domain retention/transfer result. It establishes no real-user learning, multiple-teacher language transfer, learned topology, foundation-model capability or production useful-work reward."
+  },
+  "execution": {
+    "original_native_heads_and_owner": true,
+    "all_three_heads_and_encoders_per_row": true,
+    "all_four_interventions_retained": true,
+    "native_cold_artifact_binding_required": true,
+    "source_and_elf_sha256_recorded": true,
+    "original_native_package_and_example_controls_before_tooling": true,
+    "tests_after_fix_or_fmt": false,
+    "failures_preserved": true,
+    "preprocessing_and_every_subprocess_cpu_wall_included": true,
+    "selected_model_may_not_change_after_final": true
+  },
+  "authority": {
+    "policy": "DENY_ALL",
+    "production_adoption": false,
+    "actual_consumer_use_verified": false,
+    "learning_reward_authorized": false,
+    "consensus_credit_authorized": false,
+    "proof_of_useful_work_established": false
+  }
+}

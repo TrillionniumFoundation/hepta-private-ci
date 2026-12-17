@@ -1,0 +1,510 @@
+{
+  "schema": "reviewed-rust-history-source-retention/v1",
+  "base": "5ea878a68a2eff7f123f12b5364c7e58741a4286",
+  "incoming": "4b707548c5b1fc52c72e919b22bdd9e8e5883484",
+  "ordered_parents": [
+    "5ea878a68a2eff7f123f12b5364c7e58741a4286",
+    "4b707548c5b1fc52c72e919b22bdd9e8e5883484"
+  ],
+  "original_normal_merge_tree": "15d77dc8674dd4fbe3ff4a9fce1b287e55962739",
+  "formatted_source_tree": "1012ecd9f984724112c145f70c947335b4235792",
+  "true_incoming_commits": 120,
+  "source_paths": 31,
+  "decision": "Accept the 31 reviewed incoming paths plus the exact inverse-proven comments, existing-dependency test import and two original rustfmt layout changes. Retain current sources outside this set, all five prior CI repairs and all four Cargo/MODULE inputs. Current-head tests and required gates remain pending.",
+  "source_reviews": {
+    "complete": {
+      "path": "/Users/qianqi/hepta-private-ci-audit-7e588/ci-pr8510-dda6-concurrent-incoming-native-review-v1/new4b7-incoming-v1/final-complete-semantic-handoff-v1/complete-semantic-and-native-handoff.json",
+      "bytes": 56338,
+      "sha256": "afb8ba55b379dc501abb20932ee354459d68f7791f3ba6ca71bcd48f984a05bf"
+    },
+    "historical_python_completion": {
+      "path": "/Users/qianqi/hepta-private-ci-audit-7e588/ci-pr8510-dda6-concurrent-incoming-native-review-v1/new4b7-incoming-v1/final-complete-semantic-handoff-v1/historical-python-review-completion-supplement.json",
+      "bytes": 5668,
+      "sha256": "60ce9902c2dc3c21a3dc736ef5ba0a004442c676e5b37df8bd26de7b81e64378"
+    },
+    "native_stage": {
+      "path": "/Users/qianqi/hepta-private-ci-audit-7e588/root-incoming4b7-style-followup-v2941/receipt.json",
+      "bytes": 24252,
+      "sha256": "fac6f09e3b7f6ca217a502bf79af0d2a552ecfcae53e8c92f7a82cf9c2ab22fc"
+    },
+    "formatter": {
+      "path": "/Users/qianqi/hepta-private-ci-audit-7e588/root-incoming4b7-final-format-inspection-v2943/inspection.json",
+      "bytes": 6883,
+      "sha256": "8c4c31766dfd845a1d2c805370af97a13c8ef746ed909ab6df9ef93300c1bca3"
+    }
+  },
+  "history_and_retention": {
+    "four_frozen_guard_new_hits": {
+      "actual": [],
+      "pending": [],
+      "preserved": [],
+      "conservative": []
+    },
+    "all_other_current_modes_blobs_preserved": {
+      "all_modes_blobs_exact": true,
+      "absent_paths": [],
+      "lock_and_manifest": [
+        {
+          "repo_path": "codex-rs/Cargo.lock",
+          "current": {
+            "mode": "100644",
+            "kind": "blob",
+            "oid": "3d4cc931237d5a8ac4d3971ba07809eeb05238b6"
+          },
+          "incoming": {
+            "mode": "100644",
+            "kind": "blob",
+            "oid": "e3a200e8ecabcf765aba1d91ad0efa12c8fd82a7"
+          },
+          "merged": {
+            "mode": "100644",
+            "kind": "blob",
+            "oid": "3d4cc931237d5a8ac4d3971ba07809eeb05238b6"
+          },
+          "merged_preserves_current": true
+        },
+        {
+          "repo_path": "codex-rs/Cargo.toml",
+          "current": {
+            "mode": "100644",
+            "kind": "blob",
+            "oid": "d37d4c8f7924e6122622fa3cece240bef9cbb094"
+          },
+          "incoming": {
+            "mode": "100644",
+            "kind": "blob",
+            "oid": "d37d4c8f7924e6122622fa3cece240bef9cbb094"
+          },
+          "merged": {
+            "mode": "100644",
+            "kind": "blob",
+            "oid": "d37d4c8f7924e6122622fa3cece240bef9cbb094"
+          },
+          "merged_preserves_current": true
+        },
+        {
+          "repo_path": "MODULE.bazel",
+          "current": {
+            "mode": "100644",
+            "kind": "blob",
+            "oid": "3a58f4bb2bf370113a6e44b1c77b79b9df07e617"
+          },
+          "incoming": {
+            "mode": "100644",
+            "kind": "blob",
+            "oid": "3a58f4bb2bf370113a6e44b1c77b79b9df07e617"
+          },
+          "merged": {
+            "mode": "100644",
+            "kind": "blob",
+            "oid": "3a58f4bb2bf370113a6e44b1c77b79b9df07e617"
+          },
+          "merged_preserves_current": true
+        },
+        {
+          "repo_path": "MODULE.bazel.lock",
+          "current": {
+            "mode": "100644",
+            "kind": "blob",
+            "oid": "f9601fc206601fc9adbade12c65a6f5a9f5edbf0"
+          },
+          "incoming": {
+            "mode": "100644",
+            "kind": "blob",
+            "oid": "f9601fc206601fc9adbade12c65a6f5a9f5edbf0"
+          },
+          "merged": {
+            "mode": "100644",
+            "kind": "blob",
+            "oid": "f9601fc206601fc9adbade12c65a6f5a9f5edbf0"
+          },
+          "merged_preserves_current": true
+        }
+      ]
+    },
+    "five_repair_paths": [
+      {
+        "repo_path": "codex-rs/hepta-learning-artifacts/src/durable_definition_positive_tests.rs",
+        "mode_blob": {
+          "mode": "100644",
+          "kind": "blob",
+          "oid": "31bec224c461e3446336e12f9cc54427f7bf39ca"
+        },
+        "postimage": {
+          "path": "/Users/qianqi/hepta-private-ci-audit-7e588/ci-pr8510-dda6-concurrent-incoming-native-review-v1/new4b7-incoming-v1/exact5ea-normal-merge-and-preservation-v1/preserved-five-fixes/codex-rs/hepta-learning-artifacts/src/durable_definition_positive_tests.rs",
+          "bytes": 5530,
+          "sha256": "0dc47ba3ecea8f9c8434a239d0d2d5c786887d5a76a231a362b1d073b7e8fe4d"
+        }
+      },
+      {
+        "repo_path": "codex-rs/hepta-native-gateway/src/ui_bundle_tests.rs",
+        "mode_blob": {
+          "mode": "100644",
+          "kind": "blob",
+          "oid": "7fe05b06ac861c35605711cd4c55b1e1c6857f00"
+        },
+        "postimage": {
+          "path": "/Users/qianqi/hepta-private-ci-audit-7e588/ci-pr8510-dda6-concurrent-incoming-native-review-v1/new4b7-incoming-v1/exact5ea-normal-merge-and-preservation-v1/preserved-five-fixes/codex-rs/hepta-native-gateway/src/ui_bundle_tests.rs",
+          "bytes": 20479,
+          "sha256": "59922ca76a2d9892cd7df98f26e71fb71b04fdd0e4e7459ff9ec9f947914bb1f"
+        }
+      },
+      {
+        "repo_path": "codex-rs/hepta-native-journal/src/test_support.rs",
+        "mode_blob": {
+          "mode": "100644",
+          "kind": "blob",
+          "oid": "52e31ad0cc6a485ff7a9bd6323c301c3348389b3"
+        },
+        "postimage": {
+          "path": "/Users/qianqi/hepta-private-ci-audit-7e588/ci-pr8510-dda6-concurrent-incoming-native-review-v1/new4b7-incoming-v1/exact5ea-normal-merge-and-preservation-v1/preserved-five-fixes/codex-rs/hepta-native-journal/src/test_support.rs",
+          "bytes": 1040,
+          "sha256": "066c6bdafa9cfc7c51b1d0dcb17bf2a0bb7b5f930c48fa5584298bc432565db8"
+        }
+      },
+      {
+        "repo_path": "codex-rs/hepta-operator-acceptance/src/cell_split_target_host_tests.rs",
+        "mode_blob": {
+          "mode": "100644",
+          "kind": "blob",
+          "oid": "77b661a2e7a490f1075ffac13b12fa18b7360b28"
+        },
+        "postimage": {
+          "path": "/Users/qianqi/hepta-private-ci-audit-7e588/ci-pr8510-dda6-concurrent-incoming-native-review-v1/new4b7-incoming-v1/exact5ea-normal-merge-and-preservation-v1/preserved-five-fixes/codex-rs/hepta-operator-acceptance/src/cell_split_target_host_tests.rs",
+          "bytes": 4920,
+          "sha256": "e8b1bf48d00952ecaa5faba90b18383009de351a83d36366305a29c6f4d310e8"
+        }
+      },
+      {
+        "repo_path": "codex-rs/utils/windows-private-state/tests/native_owner_lock.rs",
+        "mode_blob": {
+          "mode": "100644",
+          "kind": "blob",
+          "oid": "4377cdc584c2806f82c5e9316d5655bb32f8da94"
+        },
+        "postimage": {
+          "path": "/Users/qianqi/hepta-private-ci-audit-7e588/ci-pr8510-dda6-concurrent-incoming-native-review-v1/new4b7-incoming-v1/exact5ea-normal-merge-and-preservation-v1/preserved-five-fixes/codex-rs/utils/windows-private-state/tests/native_owner_lock.rs",
+          "bytes": 11460,
+          "sha256": "7e997eb35c668d5657765adb532be6c8586462232481093abd1a0bdd4ba7cf7d"
+        }
+      }
+    ],
+    "complete_original_parent_commit": {
+      "path": "/Users/qianqi/hepta-private-ci-audit-7e588/ci-pr8510-dda6-concurrent-incoming-native-review-v1/new4b7-incoming-v1/exact5ea-incoming-history-transfer-v1/flat-verification-v2/4b7.commit",
+      "bytes": 917,
+      "sha256": "4e8969882e299b04bd2617aa4450e5ebd9b1bb2e1856307d652ce5d9b6111082"
+    },
+    "original_parent_chain": [
+      "f1ac8b0c8f92fda56ffbd5a8fd66fbaa3852ba6d",
+      "d9f64e9b8373ec7be4f4c5cf23526dfd29673c99"
+    ],
+    "no_ref_retirement": true,
+    "protected_HIA_unchanged": true
+  },
+  "root_adjustments": {
+    "six_parameter_comments": {
+      "path": "codex-rs/hepta-infer-core/src/stem_feature_binding_tests.rs",
+      "six_exact_parameter_comments": true,
+      "incoming_sha256": "067f5fcd1d606e63b229babee9420587f0e30029dfadde261c64e281e0245d59",
+      "after_sha256": "b17e267a36d13d1f22a1a203aa82374f45484fbd0f19112c3ad10e678c9e8a94",
+      "inverse_exact": true
+    },
+    "original_formatter": {
+      "job": "1a273f95eb4-10ced-17e12",
+      "exit": 0,
+      "inspection_sha256": "b90d287e6e78720f472defd98843c19403bd83e6c7dd98be7bc04ea50f00e38c",
+      "complete_formatter_patch_sha256": "9f4648952c72c50e580b34f12e7c71bd8689144616e9634ae32223c28fb8bb0f",
+      "only_two_reviewed_layout_changes": true
+    },
+    "existing_dependency_import_and_two_parameter_comments": {
+      "paths": [
+        {
+          "path": "codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs",
+          "before": {
+            "bytes": 12356,
+            "sha256": "0ea42a29ba39de635f3aae01743139974e7fb8b6af0ea0288ce6b3489a2ac069",
+            "blob": "fe1aa0a884cf6150b5c9bad1a87c77fdea2b09dc"
+          },
+          "after": {
+            "path": "/Users/qianqi/hepta-private-ci-audit-7e588/repoaudit-incoming4b7-agentd-la-static-peer-v1/final-five-path-static-peer-v3/style-only-proposal/postimages/codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs",
+            "bytes": 12364,
+            "sha256": "21b506597f4a6081a6e106b4d68b0c9eba1d6148552d4820831e96100df5d1a9",
+            "blob": "ff596570a9b1eaf511efe37326ba58f029457f61"
+          }
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/compaction_checkpoint_host_tests.rs",
+          "before": {
+            "bytes": 1047,
+            "sha256": "de3b98f1166105a295211b68702542ed0ef7f69c99c690f430a7138117ebf2cc",
+            "blob": "dbc88f3593900f676432314317d4f6e7dd9e9088"
+          },
+          "after": {
+            "path": "/Users/qianqi/hepta-private-ci-audit-7e588/repoaudit-incoming4b7-agentd-la-static-peer-v1/final-five-path-static-peer-v3/style-only-proposal/postimages/codex-rs/hepta-agentd/src/compaction_checkpoint_host_tests.rs",
+            "bytes": 1090,
+            "sha256": "ec9b5c9f2194fa497bb28d5a737ef5d8fa3054fe4ab9cddfede0bc4d08314f98",
+            "blob": "4287288fdbcd826532a92100ede1fd8bf89f0202"
+          }
+        }
+      ],
+      "patch": {
+        "path": "/Users/qianqi/hepta-private-ci-audit-7e588/repoaudit-incoming4b7-agentd-la-static-peer-v1/final-five-path-static-peer-v3/style-only-proposal/complete.patch",
+        "bytes": 1182,
+        "sha256": "d63038ac830147b33940501063cd23b0ae5067bbfec13093628dfcf949a44a43",
+        "blob": "dfcc12f096d78589825e40c3fd8fd2bf167e330b"
+      },
+      "forward_and_reverse_exact": true
+    },
+    "final_original_just_fmt": {
+      "job": "1a274019407-10ced-17f48",
+      "exit": 0,
+      "source_delta_bytes": 0
+    }
+  },
+  "semantic_limits": {
+    "compaction": "512 completed process-local samples; not durable ACK or cancelled-future coverage.",
+    "stem": "Additive immutable bound feature representation remains DENY_ALL; no product owner/runtime grant claimed.",
+    "owner_and_matrix": "Preserves signed owner/floor/current rules; strengthened static permission and path preflight is not atomic hostile-namespace protection.",
+    "drain": "Retains exact peer and ProcessRef lifetime, absolute deadline and bounded newline protocol.",
+    "receipt": "Tightens terminal/exit/retry consistency without inventing OS exit status for generic terminals.",
+    "image": "Lossless PNG encoder configuration change; no speed/size result claimed.",
+    "V8": "Explicit true/false canaries remain; absent SANDBOX default-false branch no longer asserts disabled status, a documented coverage change."
+  },
+  "validation": {
+    "native_normal_merge_exit": 0,
+    "complete_source_objects": 25137,
+    "strict_transfer_objects": 571,
+    "strict_transfer_sha256": "bb18b86410b32e4c7fd0f6580dad2d036f22ed1304d6623074e264ddcadba555",
+    "original_just_fmt_exit": 0,
+    "current_head_tests": "pending",
+    "current_required_gates": "pending",
+    "current_Bazel_lock_producer": "pending",
+    "prior_HOS2": {
+      "head": "c74e62f8bf25c3dabba5d97622d5e514035d4bad",
+      "tests_passed": 6,
+      "qualification_transfers_to_new_head": false,
+      "final_handoff_sha256": "0e00c7202a12c513f4723041d4e83ed01617113c4a964c25acf5350f0151ca20"
+    },
+    "old_b112_lock_results_not_transferred": true,
+    "historical_or_fault_or_model_runs": 0
+  },
+  "files": [
+    {
+      "path": ".bazelrc",
+      "mode": "100644",
+      "blob": "2a65cdb98f29e28a0cdd5e6a456684a2b4a4a2f6",
+      "bytes": 15191,
+      "sha256": "04b3d887e61d1dc87032702de6c394f1329654607943b8e98a9420ec98c13d61"
+    },
+    {
+      "path": ".github/actionlint.yaml",
+      "mode": "100644",
+      "blob": "e6a2391c1a4121f5d715e1cd25512ee2bc4aef6f",
+      "bytes": 120,
+      "sha256": "12186ceefa9307690d29f304a19f744d3a3ee3189ed66f5985e8808b13915b9d"
+    },
+    {
+      "path": ".github/actions/prepare-bazel-ci/action.yml",
+      "mode": "100644",
+      "blob": "a78c647008d8eb7782461dec0e017b54242c9b8a",
+      "bytes": 5687,
+      "sha256": "d7127783900687017a16a5bf0d85b5ce15735fcfc9c2e11187d042f04ace9b59"
+    },
+    {
+      "path": ".github/scripts/run-bazel-ci.sh",
+      "mode": "100755",
+      "blob": "b24a638deeb4d354c2a033318a3919170a4959be",
+      "bytes": 16393,
+      "sha256": "4b904fc71b782843c4e37f037f4f01b7c5d45ce4479b1d9f1081c03066a7a3b0"
+    },
+    {
+      "path": ".github/scripts/test_run_bazel_ci.py",
+      "mode": "100644",
+      "blob": "4ed541377a0773cad7f779379e0f0255fc2f2a3b",
+      "bytes": 36618,
+      "sha256": "4e9400dcc079ee3ace5295e16f1948a6e27a3bde55f42fea0f95ebefbde38dab"
+    },
+    {
+      "path": ".github/workflows/bazel.yml",
+      "mode": "100644",
+      "blob": "77046fe4dd1b20eca033e0c7762d45d3f474fc94",
+      "bytes": 31610,
+      "sha256": "90ba1b7047b593c171138698bd2da86bd2b2516da8f2f78b6dac4e21df822f17"
+    },
+    {
+      "path": "codex-rs/exec-server/src/server/handler/tests.rs",
+      "mode": "100644",
+      "blob": "618d3525ce1a5d3f867ce51e89cac8f40890be89",
+      "bytes": 13153,
+      "sha256": "54ac873bb7ff12ec22c0d6021248b9848017ae4004e456a5e2873d65a5dfc82e"
+    },
+    {
+      "path": "codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
+      "mode": "100644",
+      "blob": "16fea277e9ba4b264d02abe8ea29ff7cd55627a0",
+      "bytes": 67374,
+      "sha256": "0d09a7cc29b63cf26151f62d30729c13d5b57b230f0c66f12bc36178530adcec"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs",
+      "mode": "100644",
+      "blob": "ff596570a9b1eaf511efe37326ba58f029457f61",
+      "bytes": 12364,
+      "sha256": "21b506597f4a6081a6e106b4d68b0c9eba1d6148552d4820831e96100df5d1a9"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/compaction_checkpoint_host_tests.rs",
+      "mode": "100644",
+      "blob": "4287288fdbcd826532a92100ede1fd8bf89f0202",
+      "bytes": 1090,
+      "sha256": "ec9b5c9f2194fa497bb28d5a737ef5d8fa3054fe4ab9cddfede0bc4d08314f98"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/native_memory_context_binding_tests.rs",
+      "mode": "100644",
+      "blob": "6531d066879bacc3290873627ab146bb8c110be8",
+      "bytes": 5754,
+      "sha256": "d9f0adfd37d62bd03ff3a933c4611fa1b3062972e421c2c0f1cde152b5826e5f"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/native_memory_process_tests.rs",
+      "mode": "100644",
+      "blob": "8093da2a95075234a0d03954efe52c03c9b728d5",
+      "bytes": 3300,
+      "sha256": "4a90902ce51857798efa0e33f78b4994c72d20e60a7c5595c3e0405012d5ac12"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/cognitive_store_product_writer.rs",
+      "mode": "100644",
+      "blob": "21ca7c5a5b1bde0bc1499403c2f1f015f95b1b3d",
+      "bytes": 23418,
+      "sha256": "74b0f8cc4892d22d1991fa1bf7df9ced91c39577b28c39dfe7e56f2c602c93bd"
+    },
+    {
+      "path": "codex-rs/hepta-codex-adapter/src/execution_contract_tests.rs",
+      "mode": "100644",
+      "blob": "f8bef7dd099dfb709bb22e7ee0ab31e6963b342f",
+      "bytes": 8363,
+      "sha256": "9c6fb9b77b35ff0a25939d0473ed1db2ea0366f6267f986fa2a2b8d5c2becd27"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/lib.rs",
+      "mode": "100644",
+      "blob": "df0e09201549ab71c53836979b8c17927957900d",
+      "bytes": 9342,
+      "sha256": "6209a45d473e1e600df1e6409367f22e2d4e8a44f1c061b0a7919561d867ffc3"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/shared_feature_v2.rs",
+      "mode": "100644",
+      "blob": "888d5610562bd928671f2dc8e6e4ec21565f092e",
+      "bytes": 41708,
+      "sha256": "3cf130fd58c18e2290c964f37f6caf1f6098861d02870a15bc636d22599a22ac"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/stem_feature_binding.rs",
+      "mode": "100644",
+      "blob": "1830ff2ead109637e9995b0f81b0b32e29cdc860",
+      "bytes": 19589,
+      "sha256": "bdc90cc12b593ca62125c683face4dfbff39f211f05492e78509391d9627784c"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/stem_feature_binding_tests.rs",
+      "mode": "100644",
+      "blob": "11fb65336766eaf6251298d27908f6493eecdb27",
+      "bytes": 20483,
+      "sha256": "b17e267a36d13d1f22a1a203aa82374f45484fbd0f19112c3ad10e678c9e8a94"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_current_reader.rs",
+      "mode": "100644",
+      "blob": "019ec47d3b0507b11dde9d9fd1f4019c4d17246e",
+      "bytes": 13919,
+      "sha256": "f34c66777ddd1a7f6ce2e73142bfbc6e721bd3d1fec1f284295f7fce80bcf38a"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_host.rs",
+      "mode": "100644",
+      "blob": "23f2b6840eb357dc8b26f66fd632fba14799a6bc",
+      "bytes": 89462,
+      "sha256": "6b9a711986940d0ef91ebb6f995d55d782ab7057a09ff31d0114755f97e70c8d"
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/src/store.rs",
+      "mode": "100644",
+      "blob": "7fa87bcbe30b6ccd3ab216419eb1fce5284f5d02",
+      "bytes": 173687,
+      "sha256": "79a7aa08c674aed629e760ae07291adaf57433cb50581f26c6182b4d72053c5d"
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/tests/durable_core.rs",
+      "mode": "100644",
+      "blob": "5ab2df9e0a6a4ce9c7e3f7608925df39621f5fbc",
+      "bytes": 43960,
+      "sha256": "ef02132d0eecc471a93527b81c2d952c837f47617d476ac2d82e1012286d6117"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/lock_telemetry.rs",
+      "mode": "100644",
+      "blob": "2a8a82750e85e6e75afb703c8656be5645273546",
+      "bytes": 8478,
+      "sha256": "fe5b682e698a472089d16e4d7a072af72de1368df19caf2e33b5a8c2ade3fdea"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/unix.rs",
+      "mode": "100644",
+      "blob": "b856b51dffee8100d26b057c65a951892228e59a",
+      "bytes": 28487,
+      "sha256": "407c9291c4a559afc58e14fef23783f6036150b6c662ed6fd5809ab2745e7c3f"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/unix_control_io.rs",
+      "mode": "100644",
+      "blob": "329344dc261fea4d53701cded6fed5b33bdf89f6",
+      "bytes": 14318,
+      "sha256": "c307a7f9095e8bf6d706dc90b24634b7415b7a2210badc682375bd4ba8e13baa"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/unix_drain_tests.rs",
+      "mode": "100644",
+      "blob": "08685797c11a8d03a8cfc5f2a1b54cbcc6cc6f61",
+      "bytes": 7133,
+      "sha256": "3d548d1336bf4cd04a5e88559fc06fdf1dc0fd88da45f92735391dea13ce6a2c"
+    },
+    {
+      "path": "codex-rs/hepta-types/src/execution_contract.rs",
+      "mode": "100644",
+      "blob": "e704520b165782d04a32d3d3795ec1c62157d3b7",
+      "bytes": 14878,
+      "sha256": "039f6aa3250dfd9b6dd9356ef643c079c310ef38f0e1e797b61f7cd38d0e8e34"
+    },
+    {
+      "path": "codex-rs/http-client/src/outbound_proxy_redirect_coverage_tests.rs",
+      "mode": "100644",
+      "blob": "1b55403fb6374709a40cbe0467977dfe69f75881",
+      "bytes": 8817,
+      "sha256": "80f5b008977c922427753e16bad24000f661132f53c9eb875f79efb6c3527372"
+    },
+    {
+      "path": "codex-rs/utils/image/src/image_tests.rs",
+      "mode": "100644",
+      "blob": "ef104606eb68f49bc4a2687cc584e1a142ad2f68",
+      "bytes": 14215,
+      "sha256": "c4eb4bbebe3c79634ae15fdd25a320ad32960384701fa5f6a9477894f0410c47"
+    },
+    {
+      "path": "codex-rs/utils/image/src/lib.rs",
+      "mode": "100644",
+      "blob": "3a4caaa2e0612e8636c4da90ec4039df4739993a",
+      "bytes": 16134,
+      "sha256": "1db07e1ca13d021c64638b4953e1f9382c794dd074c132c50a5a27ce9b9922b6"
+    },
+    {
+      "path": "codex-rs/v8-poc/src/lib.rs",
+      "mode": "100644",
+      "blob": "3b0a55baa35f035630bca8b2bf1e775a2b9f7508",
+      "bytes": 3629,
+      "sha256": "62b7eb1ebb8f5996e5359e21a2065717910a355b7cabaaa75468fd06966c8194"
+    }
+  ]
+}

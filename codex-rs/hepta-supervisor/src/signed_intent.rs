@@ -320,9 +320,9 @@ mod tests {
             H7H89ProductionTransition::Upgrade,
             "v1",
             "v2",
-            0,
-            1,
-            1,
+            /*expected_control_revision*/ 0,
+            /*expected_lifecycle_generation*/ 1,
+            /*authority_epoch*/ 1,
             SignedIntentStatus::Queued,
         )
         .expect("first");
@@ -334,9 +334,9 @@ mod tests {
             H7H89ProductionTransition::Upgrade,
             "v2",
             "v3",
-            1,
-            2,
-            1,
+            /*expected_control_revision*/ 1,
+            /*expected_lifecycle_generation*/ 2,
+            /*authority_epoch*/ 1,
             SignedIntentStatus::Prepared,
         )
         .expect("other");
@@ -358,9 +358,9 @@ mod tests {
             H7H89ProductionTransition::Upgrade,
             "v1",
             "v2",
-            0,
-            1,
-            1,
+            /*expected_control_revision*/ 0,
+            /*expected_lifecycle_generation*/ 1,
+            /*authority_epoch*/ 1,
             SignedIntentStatus::RecoveryRequired,
         )?;
         let directive = SignedIntentRecoveryDirective::abort(intent.intent_sha256)?;

@@ -1175,13 +1175,24 @@ mod tests {
     async fn prepared() -> (TempDir, CognitiveStore, QualificationTurnWriterInput) {
         let temp = TempDir::new().expect("temp");
         let fleet_root = temp.path().join("fleet");
+        #[cfg(windows)]
+        let _fleet_directory = codex_utils_path::open_private_state_directory(&fleet_root)
+            .expect("private fixture fleet root");
+        #[cfg(not(windows))]
         fs::create_dir_all(&fleet_root).expect("fleet root");
+        let fleet_root = fs::canonicalize(&fleet_root).expect("canonical fleet root");
         let fleet = HeptaFleetRoot::parse(fleet_root).expect("fleet");
         let owner = AgentId::parse("00000000-0000-4000-8000-000000000981").expect("owner");
         let store = CognitiveStore::open(&fleet.layout().agent(&owner))
             .await
             .expect("store");
-        let fence = CompactFence::new(17, 19, 1, "writer-e26-fence").expect("fence");
+        let fence = CompactFence::new(
+            /*authority_epoch*/ 17,
+            /*owner_epoch*/ 19,
+            /*generation*/ 1,
+            "writer-e26-fence",
+        )
+        .expect("fence");
         let expires = SystemTime::now()
             .duration_since(UNIX_EPOCH)
             .expect("clock")
@@ -1313,7 +1324,11 @@ mod tests {
             .await;
         assert!(
             store
-                .reopen_local_lease(LEASE_ID, 1, input.lease.fencing_token().to_string())
+                .reopen_local_lease(
+                    LEASE_ID,
+                    /*generation*/ 1,
+                    input.lease.fencing_token().to_string()
+                )
                 .await
                 .is_err()
         );
@@ -1581,16 +1596,23 @@ mod tests {
         drop(store);
 
         let fleet_root = temp.path().join("fleet");
+        let fleet_root = fs::canonicalize(&fleet_root).expect("canonical fleet root");
         let fleet = HeptaFleetRoot::parse(fleet_root).expect("fleet reopen");
         let owner = AgentId::parse("00000000-0000-4000-8000-000000000981").expect("owner");
         let reopened_store = CognitiveStore::open(&fleet.layout().agent(&owner))
             .await
             .expect("reopen store");
         let lease = reopened_store
-            .reopen_local_lease(LEASE_ID, 1, "writer-e26-fence")
+            .reopen_local_lease(LEASE_ID, /*generation*/ 1, "writer-e26-fence")
             .await
             .expect("reopen lease");
-        let fence = CompactFence::new(17, 19, 1, "writer-e26-fence").expect("fence");
+        let fence = CompactFence::new(
+            /*authority_epoch*/ 17,
+            /*owner_epoch*/ 19,
+            /*generation*/ 1,
+            "writer-e26-fence",
+        )
+        .expect("fence");
         let executor = reopened_store
             .open_local_compact_executor_bound("journal:writer-e26", fence, &lease)
             .await
@@ -1656,16 +1678,23 @@ mod tests {
         drop(input);
         drop(store);
 
-        let fleet = HeptaFleetRoot::parse(temp.path().join("fleet")).expect("fleet reopen");
+        let fleet_root = fs::canonicalize(temp.path().join("fleet")).expect("canonical fleet root");
+        let fleet = HeptaFleetRoot::parse(fleet_root).expect("fleet reopen");
         let owner = AgentId::parse("00000000-0000-4000-8000-000000000981").expect("owner");
         let reopened_store = CognitiveStore::open(&fleet.layout().agent(&owner))
             .await
             .expect("reopen store");
         let lease = reopened_store
-            .reopen_local_lease(LEASE_ID, 1, "writer-e26-fence")
+            .reopen_local_lease(LEASE_ID, /*generation*/ 1, "writer-e26-fence")
             .await
             .expect("reopen active lease");
-        let fence = CompactFence::new(17, 19, 1, "writer-e26-fence").expect("fence");
+        let fence = CompactFence::new(
+            /*authority_epoch*/ 17,
+            /*owner_epoch*/ 19,
+            /*generation*/ 1,
+            "writer-e26-fence",
+        )
+        .expect("fence");
         let executor = reopened_store
             .open_local_compact_executor_bound("journal:writer-e26", fence, &lease)
             .await
@@ -1723,7 +1752,7 @@ mod tests {
         );
         assert!(
             reopened_store
-                .reopen_local_lease(LEASE_ID, 1, "writer-e26-fence")
+                .reopen_local_lease(LEASE_ID, /*generation*/ 1, "writer-e26-fence")
                 .await
                 .is_err(),
             "replay must release the leftover active lease after terminal H7"
@@ -1818,11 +1847,11 @@ mod tests {
             .verify_memory_candidate(
                 &access,
                 &candidate.candidate_id,
-                1,
+                /*expected_revision*/ 1,
                 candidate.origin,
                 &verify_source,
                 content.to_string(),
-                101,
+                /*valid_from_unix_seconds*/ 101,
                 &evidence,
                 &KgFactSetDraft::default(),
             )
@@ -1835,7 +1864,10 @@ mod tests {
         assert_eq!(verified.write.projection.relation_count, 0);
 
         let before_forget = store
-            .retrieve_memory_candidates(&access, &RetrievalRequest::new("withdrawn host", 200))
+            .retrieve_memory_candidates(
+                &access,
+                &RetrievalRequest::new("withdrawn host", /*now_unix_seconds*/ 200),
+            )
             .await
             .expect("pre-forget retrieval");
         assert_eq!(before_forget.candidates.len(), 1);
@@ -1905,11 +1937,11 @@ mod tests {
             .tombstone_memory_candidate(
                 &access,
                 &candidate.candidate_id,
-                2,
+                /*expected_revision*/ 2,
                 candidate.origin,
                 &tombstone_source,
                 reason,
-                102,
+                /*valid_from_unix_seconds*/ 102,
             )
             .await
             .expect("host tombstone");
@@ -1924,7 +1956,10 @@ mod tests {
         ));
         assert!(
             store
-                .retrieve_memory_candidates(&access, &RetrievalRequest::new("withdrawn host", 200))
+                .retrieve_memory_candidates(
+                    &access,
+                    &RetrievalRequest::new("withdrawn host", /*now_unix_seconds*/ 200)
+                )
                 .await
                 .expect("post-forget retrieval")
                 .candidates
@@ -1940,7 +1975,8 @@ mod tests {
         drop(prepared_input);
         drop(store);
 
-        let fleet = HeptaFleetRoot::parse(temp.path().join("fleet")).expect("fleet reopen");
+        let fleet_root = fs::canonicalize(temp.path().join("fleet")).expect("canonical fleet root");
+        let fleet = HeptaFleetRoot::parse(fleet_root).expect("fleet reopen");
         let reopened_store = CognitiveStore::open(&fleet.layout().agent(&owner))
             .await
             .expect("reopen store");
@@ -1958,7 +1994,7 @@ mod tests {
             reopened_store
                 .retrieve_memory_candidates(
                     &reopened_access,
-                    &RetrievalRequest::new("withdrawn host", 200)
+                    &RetrievalRequest::new("withdrawn host", /*now_unix_seconds*/ 200)
                 )
                 .await
                 .expect("reopened post-forget retrieval")
@@ -1967,7 +2003,7 @@ mod tests {
         );
 
         let reopened_lease = reopened_store
-            .reopen_local_lease(LEASE_ID, 1, "writer-e26-fence")
+            .reopen_local_lease(LEASE_ID, /*generation*/ 1, "writer-e26-fence")
             .await
             .expect("reopen active Saga lease");
         let replay = reopened_lease

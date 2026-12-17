@@ -1,0 +1,179 @@
+--- early/INDEPENDENT_REVIEW.md
++++ reviewed/INDEPENDENT_REVIEW.md
+@@ -21,6 +21,18 @@
+ two historically disclosed schedules; this does not pre-qualify efficacy
+ on the 64 new schedules.
+ 
++The same independent reviewer then read evaluate_once.py,
++new_schedule_readback.py, execution_validation.py and prepare_execution.py.
++It checked the coupled value-difference direction, shared terminal
++posterior, reverse-tick DAG evaluation, eight fixed files per world,
++and preservation of failed executions without replacement schedules.
++Two resource semantics findings were corrected before sealing: the
++600-second limit is explicitly parent CPU, and output reservation covers
++stderr, bounded call receipts and a reserved final report in addition to
++stdout and requests. Its subsequent static review found no remaining
++blocking defect. The final source hashes, rather than this prose alone,
++define the code executed.
++
+ No entropy, new schedule, model forward, DP evaluation or optimizer was
+-run by this review. A later runner review and the final execution freeze
+-will be recorded separately before sampling.
++run by these reviews. The final execution freeze will separately bind the
++qualified native reader and physical invocation paths before sampling.
+--- early/PLAN.md
++++ reviewed/PLAN.md
+@@ -233,6 +233,17 @@
+ complete small schedule/entropy/aggregate receipts, source and exact
+ private evidence pins. The execution freeze must state final CPU/wall,
+ per-response and total-storage budgets before entropy is read.
++The fixed runner limits are 1 GiB address space, one allowed CPU, 900 seconds
++wall time, and 600 seconds of parent CPU. The parent CPU limit is not a
++parent-plus-descendant 600-second accounting claim. Each reader child has
++35 seconds CPU, a 40-second wait limit, and its own 30-second mathematical
++deadline. The 3 GiB evaluation-output budget reserves both stdout and stderr,
++the request, call receipt, and a 64 MiB final-report allowance before each
++child starts; independently calculated detail records are size-checked
++before publication. If the final report exceeds its reserved allowance,
++the run is marked incomplete and its per-call/per-world raw files remain.
++Immutable staged inputs and the already completed small draw records are
++outside this evaluation-output counter and have separately bound sizes.
+ 
+ Freeze all candidate, law, historical exclusion, protocol, sampler,
+ statistics, reader/source, limit and invocation identities before sampling.
+--- early/evaluate_once.py
++++ reviewed/evaluate_once.py
+@@ -16,6 +16,9 @@
+ from new_schedule_readback import inspect_world, load_support
+ from sample_once import encoded, sha, snapshot, synced_new, sync_directory
+ 
++FINAL_REPORT_RESERVATION = 64*1024**2
++CALL_RECEIPT_MAXIMUM = 65536
++
+ 
+ def now():
+     return datetime.now(timezone.utc).isoformat()
+@@ -33,7 +36,7 @@
+     assert cpu in os.sched_getaffinity(0)
+     os.sched_setaffinity(0, {cpu})
+     resource.setrlimit(resource.RLIMIT_AS, (limits["memory_bytes"], limits["memory_bytes"]))
+-    resource.setrlimit(resource.RLIMIT_CPU, (limits["cpu_seconds"], limits["cpu_seconds"]+2))
++    resource.setrlimit(resource.RLIMIT_CPU, (limits["parent_cpu_seconds"], limits["parent_cpu_seconds"]+2))
+     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+ 
+     def fail(signum, frame):
+@@ -101,7 +104,9 @@
+         after = resource.getrusage(resource.RUSAGE_CHILDREN)
+         record.update(wall_seconds=time.monotonic()-start, finished_utc=now(),
+                       child_cpu_seconds=after.ru_utime+after.ru_stime-cpu_before.ru_utime-cpu_before.ru_stime)
+-        synced_new(prefix.with_suffix(".call.json"), encoded(record)+b"\n")
++        receipt = encoded(record)+b"\n"
++        assert len(receipt) <= CALL_RECEIPT_MAXIMUM
++        synced_new(prefix.with_suffix(".call.json"), receipt)
+ 
+ 
+ def validate_response(value, request, inputs, scheduled):
+@@ -172,6 +177,14 @@
+     synced_new(evaluation/"EVALUATION_STARTED.json", encoded(report)+b"\n")
+     sync_directory(evaluation)
+     evidence_bytes = 0
++
++    def evidence_size():
++        return sum(path.stat().st_size for path in evaluation.iterdir() if path.is_file())
++
++    def save_evidence(path, raw):
++        assert evidence_size()+len(raw)+FINAL_REPORT_RESERVATION <= limits["maximum_evidence_bytes"]
++        synced_new(path, raw)
++
+     try:
+         configure(limits, freeze["cpu_affinity"])
+         d, r = load_support(artifacts)
+@@ -191,7 +204,11 @@
+             for label in LABELS:
+                 request = dict(common, candidate_json=captures["model_"+label].decode(),
+                                expected_candidate_sha256=inputs["model_sha256"][label], worlds=request_worlds)
+-                assert evidence_bytes+limits["maximum_request_bytes"]+limits["maximum_raw_response_bytes"] < limits["maximum_evidence_bytes"]
++                # Both stdout and stderr have the same inherited RLIMIT_FSIZE.
++                # Reserve each, the request, the bounded receipt, and final summary.
++                reservation = (limits["maximum_request_bytes"]+2*limits["maximum_raw_response_bytes"]
++                               +CALL_RECEIPT_MAXIMUM+FINAL_REPORT_RESERVATION)
++                assert evidence_size()+reservation <= limits["maximum_evidence_bytes"]
+                 prefix = evaluation/f"batch_{batch_index:02d}_{label}"
+                 try:
+                     value, call = run_child(Path(freeze["execution_artifacts"]["reader_binary"]["path"]),
+@@ -206,7 +223,7 @@
+                     # Keep this pair and try the remaining fixed requests once.
+                     # Missing results will prohibit final population statistics.
+                 finally:
+-                    evidence_bytes = sum(path.stat().st_size for path in evaluation.iterdir() if path.is_file())
++                    evidence_bytes = evidence_size()
+                     assert evidence_bytes < limits["maximum_evidence_bytes"]
+             if set(responses) != set(LABELS):
+                 continue
+@@ -216,9 +233,8 @@
+                                            {label: value["worlds"][i] for label, value in responses.items()},
+                                            {label: value["quality"]["worlds"][i] for label, value in responses.items()}, deadline)
+                     detail = encoded(result)+b"\n"
+-                    assert evidence_bytes+len(detail) < limits["maximum_evidence_bytes"]
+                     path = evaluation/f"{selected_world['domain']}_{selected_world['ordinal']:02d}_independent.json"
+-                    synced_new(path, detail)
++                    save_evidence(path, detail)
+                     evidence_bytes += len(detail)
+                     result.pop("all_state_values_and_deltas")
+                     result.update({k: selected_world[k] for k in ("domain", "ordinal", "schedule13_sha256", "public_json_sha256")})
+@@ -229,7 +245,7 @@
+                     report["failures"].append({"batch": batch_index, "domain": selected_world["domain"],
+                                                "ordinal": selected_world["ordinal"], "kind": "independent_readback",
+                                                "error": repr(error), "traceback": traceback.format_exc()})
+-            synced_new(evaluation/f"batch_{batch_index:02d}.complete.json", encoded({
++            save_evidence(evaluation/f"batch_{batch_index:02d}.complete.json", encoded({
+                 "batch": batch_index, "successful_native_calls": len(responses),
+                 "completed_worlds_so_far": len(report["worlds"]), "failures_so_far": len(report["failures"]),
+                 "wall_seconds": time.monotonic()-started})+b"\n")
+@@ -248,7 +264,18 @@
+         report.update(finished_utc=now(), wall_seconds=time.monotonic()-started,
+                       self_cpu_seconds=time.process_time(), evidence_bytes_accounted=evidence_bytes,
+                       child_cpu_seconds=usage.ru_utime+usage.ru_stime, peak_child_rss_kib=usage.ru_maxrss)
+-        synced_new(evaluation/"RESULTS.json", encoded(report)+b"\n")
++        final_raw = encoded(report)+b"\n"
++        if len(final_raw) > FINAL_REPORT_RESERVATION:
++            report = {"schema": report["schema"], "status": "INCOMPLETE_OR_VERIFICATION_FAILED",
++                      "fully_completed": False, "worlds": [], "native_calls": [],
++                      "failures": [{"kind": "final_report_size", "bytes": len(final_raw)}],
++                      "execution_freeze_sha256": sha(freeze_raw),
++                      "all_per_call_and_world_evidence_retained": True,
++                      "wall_seconds": time.monotonic()-started}
++            final_raw = encoded(report)+b"\n"
++        assert len(final_raw) <= FINAL_REPORT_RESERVATION
++        assert evidence_size()+len(final_raw) <= limits["maximum_evidence_bytes"]
++        synced_new(evaluation/"RESULTS.json", final_raw)
+         sync_directory(evaluation)
+         print(json.dumps({"status": report["status"], "worlds": len(report["worlds"]),
+                           "native_calls": len(report["native_calls"]), "failures": len(report["failures"]),
+--- early/execution_validation.py
++++ reviewed/execution_validation.py
+@@ -106,9 +106,10 @@
+     verify_fee(json.loads(artifacts["charge_bound_certificate"]),
+                json.loads(captures["original_protocol"]), source_manifest, inputs)
+     limits = freeze["limits"]
++    assert freeze["evidence_budget_scope"] == "evaluation output directory; excludes immutable staged inputs and completed draw records"
+     assert limits == {
+         "worlds_per_domain": 32, "max_states_per_world": 20000,
+-        "memory_bytes": 1024**3, "wall_seconds": 900, "cpu_seconds": 600,
++        "memory_bytes": 1024**3, "wall_seconds": 900, "parent_cpu_seconds": 600,
+         "per_child_cpu_seconds": 35, "per_child_wall_seconds": 40,
+         "maximum_raw_response_bytes": 8*1024**2+1,
+         "maximum_request_bytes": 4*1024**2,
+--- early/prepare_execution.py
++++ reviewed/prepare_execution.py
+@@ -65,8 +65,9 @@
+         "output_directory": str(ROOT/"draw_once"), "artifact_locations": locations,
+         "reader_source_root": str(READER_ROOT), "execution_artifacts": execution_artifacts,
+         "cpu_affinity": cpu, "memory_available_at_freeze": memory_available,
++        "evidence_budget_scope": "evaluation output directory; excludes immutable staged inputs and completed draw records",
+         "limits": {"worlds_per_domain": 32, "max_states_per_world": 20000,
+-                   "memory_bytes": 1024**3, "wall_seconds": 900, "cpu_seconds": 600,
++                   "memory_bytes": 1024**3, "wall_seconds": 900, "parent_cpu_seconds": 600,
+                    "per_child_cpu_seconds": 35, "per_child_wall_seconds": 40,
+                    "maximum_raw_response_bytes": 8*1024**2+1, "maximum_request_bytes": 4*1024**2,
+                    "maximum_evidence_bytes": 3*1024**3, "max_native_calls": 256, "models_per_pair": 8},

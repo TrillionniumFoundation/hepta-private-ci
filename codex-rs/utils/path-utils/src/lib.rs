@@ -1,7 +1,14 @@
 //! Path normalization, symlink resolution, and atomic writes shared across Codex crates.
 
+mod durable_publish;
 pub(crate) mod env;
+pub use durable_publish::publish_synced_file;
 pub use env::is_wsl;
+
+#[cfg(windows)]
+mod file_identity_windows;
+#[cfg(windows)]
+pub use file_identity_windows::same_file_handles;
 
 #[cfg(windows)]
 mod private_state_windows;

@@ -52,7 +52,7 @@ async fn recovered_generation_abrupt_exit_recovers_exact_cut() {
 }
 
 async fn exercise_crash(generation: Generation, test_name: &str) {
-    let owner = agent_id(198);
+    let owner = agent_id(/*suffix*/ 198);
     if let Some(root) = std::env::var_os(CHILD_ROOT) {
         let root = PathBuf::from(root);
         let phase = std::env::var(CHILD_PHASE).expect("child phase");

@@ -1,0 +1,52 @@
+{
+  "algorithm": "independent IEEE bit decoding and greedy simplex allocation; full local Bellman certificate verification",
+  "checker_sha256": "4c6a5fdb63bfaac065c3159476ab0894dda567a55e0f5738815a5a0588b718a8",
+  "created_utc": "2026-12-05T04:34:25.187877+00:00",
+  "expected_augmented_states": 199931,
+  "expected_native_states": 29215,
+  "expected_worlds": 64,
+  "inputs": [
+    {
+      "bytes": 3738,
+      "path": "/home/qian-qi/.local/state/wsp-ndu-bellman-envelope-20261205-v1/PLAN.json",
+      "role": "producer_plan",
+      "sha256": "ac25e36c352ca97b75093fad9f379d8477a259589164f6f420a572470d972694"
+    },
+    {
+      "bytes": 260218,
+      "path": "/home/qian-qi/.local/state/wsp-ndu-bellman-envelope-20261205-v1/output/RESULT.json",
+      "role": "producer_result",
+      "sha256": "91867e50ee82168deb42055fe9f142cec2c26a5e1e5962136bdd5a8c7ec40d78"
+    },
+    {
+      "bytes": 35857,
+      "path": "/home/qian-qi/.local/state/wsp-ndu-bellman-envelope-20261205-v1/SCIENCE_PROTOCOL.json",
+      "role": "science_protocol",
+      "sha256": "89b723cecf76720ae061482c9091f9d48aa43a7c5c8247f8c97ad461bb303162"
+    },
+    {
+      "bytes": 780935,
+      "path": "/home/qian-qi/.local/state/wsp-train64-joint-safe-native-20261205-v1/output/RESULT.json",
+      "role": "prior_result",
+      "sha256": "71fa3d4f2cf6638cdf159a0f0c9ade65f633e760d1ce024b593e9ea0d285f9c9"
+    }
+  ],
+  "no_model_or_new_data": true,
+  "original_pure_control_source_sha256": "ae7c31ee98cef551f1477b30a456526849abf7b581250cb8f984c468f86a1ba7",
+  "owned_root": "/home/qian-qi/.local/state/wsp-ndu-bellman-independent-20261205-v1",
+  "producer_plan_sha256": "ac25e36c352ca97b75093fad9f379d8477a259589164f6f420a572470d972694",
+  "resources": {
+    "cleanup_seconds": 15,
+    "cpu_hard_seconds": 195,
+    "cpu_quota_percent": 100,
+    "cpu_seconds": 180,
+    "memory_bytes": 1073741824,
+    "minimum_disk_free_bytes": 268435456,
+    "minimum_mem_available_bytes": 2147483648,
+    "nice": 19,
+    "outer_seconds": 240,
+    "wall_seconds": 210
+  },
+  "schema": "hepta.train64.finite-ndu-bellman-independent-plan.v1",
+  "scope": "fixed TRAIN64 finite enriched observable world/state/cost policy class; no weight realizability, continuous-cost or market claim"
+}

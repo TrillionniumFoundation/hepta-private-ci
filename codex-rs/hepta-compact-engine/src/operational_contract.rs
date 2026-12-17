@@ -306,11 +306,17 @@ mod tests {
     fn mutation_fence_rejects_empty_owner_and_zero_epoch() {
         let digest = Digest32::of_bytes(b"fence");
         assert_eq!(
-            MutationFenceContextV1::new("", digest, digest, digest, 1, 0),
+            MutationFenceContextV1::new(
+                "", digest, digest, digest, /*lease_epoch*/ 1,
+                /*execution_now_unix_seconds*/ 0
+            ),
             Err(MutationFenceContextErrorV1::InvalidOwner)
         );
         assert_eq!(
-            MutationFenceContextV1::new("owner", digest, digest, digest, 0, 0),
+            MutationFenceContextV1::new(
+                "owner", digest, digest, digest, /*lease_epoch*/ 0,
+                /*execution_now_unix_seconds*/ 0
+            ),
             Err(MutationFenceContextErrorV1::InvalidLeaseEpoch)
         );
     }

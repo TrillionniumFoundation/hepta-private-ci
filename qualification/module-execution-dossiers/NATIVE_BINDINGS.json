@@ -35,13 +35,13 @@
     },
     {
       "module": "kernel.authority",
-      "path": "codex-rs/hepta-contracts/src/final_use.rs",
-      "blobSha": "7b9158657df7d76e8e9a46e1b5fa1da50473f390",
+      "path": "codex-rs/hepta-contracts/src/final_use_claim.rs",
+      "blobSha": "af3cb49414aac6c3a62730874bb1d64d5acd8173",
       "exports": [
         "FinalUseAuthority",
         "VerifiedUseToken",
         "claim",
-        "with_verified_use",
+        "claim_controlled",
         "verify_strict"
       ]
     },
@@ -143,9 +143,12 @@
       "blobSha": "c81c3ec10dd11a85ed28cf71207ff0f973329c17",
       "exports": [
         "CodexOperationIntent",
-        "AppServerObservation",
+        "AppServerRequestBinding",
         "CodexAdapterReceipt",
-        "adapt"
+        "adapt_request",
+        "adapt_observed_event",
+        "adapt_observed_server_rejection",
+        "adapt_observed_thread_read_reconciliation"
       ]
     },
     {
@@ -196,8 +199,7 @@
         "MatrixRuntimeBridge",
         "MatrixDispatchOutcome",
         "MatrixRuntimeRecovery",
-        "process_event",
-        "recover_pending"
+        "process_event"
       ]
     },
     {
