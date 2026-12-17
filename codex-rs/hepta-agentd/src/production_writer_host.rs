@@ -11,6 +11,17 @@ use std::fmt;
 use std::sync::Arc;
 use std::time::Duration;
 
+#[cfg(target_os = "linux")]
+#[path = "notes_runtime_recovery.rs"]
+mod notes_runtime_recovery;
+#[cfg(target_os = "linux")]
+use notes_runtime_recovery::NotesRuntimeRecovery;
+#[cfg(target_os = "linux")]
+#[path = "calculator_runtime_recovery.rs"]
+mod calculator_runtime_recovery;
+#[cfg(target_os = "linux")]
+use calculator_runtime_recovery::CalculatorRuntimeRecovery;
+
 use codex_hepta_cognitive_store::CognitiveAccess;
 use codex_hepta_cognitive_store::CognitiveRecoveryAnchor;
 use codex_hepta_cognitive_store::CognitiveRecoveryRequirement;
@@ -43,6 +54,9 @@ use crate::grant_provider_worker::GrantProviderWorker;
 
 #[path = "production_protected_host.rs"]
 mod protected_host;
+
+#[path = "production_writer_reconcile.rs"]
+mod reconcile;
 pub use protected_host::AgentdProtectedCheckpointInputs;
 
 /// Externally owned grant source. Agentd asks for a grant bound to the exact
@@ -74,6 +88,10 @@ pub struct AgentdProductionOperationRuntimeConfig {
     pub grants: Arc<dyn AgentdFinalUseGrantProvider>,
     pub reconcile_interval: Duration,
     additional_targets: Vec<(FinalUseAuthority, Arc<dyn FinalUseProductionOutboxTarget>)>,
+    #[cfg(target_os = "linux")]
+    notes_recovery: Option<NotesRuntimeRecovery>,
+    #[cfg(target_os = "linux")]
+    calculator_recovery: Option<CalculatorRuntimeRecovery>,
 }
 
 impl fmt::Debug for AgentdProductionOperationRuntimeConfig {
@@ -112,6 +130,10 @@ impl AgentdProductionOperationRuntimeConfig {
             grants,
             reconcile_interval,
             additional_targets: Vec::new(),
+            #[cfg(target_os = "linux")]
+            notes_recovery: None,
+            #[cfg(target_os = "linux")]
+            calculator_recovery: None,
         }
     }
 
@@ -207,6 +229,10 @@ impl AgentdProductionOperationRuntimeConfig {
             grants,
             reconcile_interval,
             additional_targets,
+            #[cfg(target_os = "linux")]
+            notes_recovery,
+            #[cfg(target_os = "linux")]
+            calculator_recovery,
             ..
         } = self;
         let mut host = recovered_host.as_ref().clone().attach_target(
@@ -217,6 +243,17 @@ impl AgentdProductionOperationRuntimeConfig {
         for (additional_final_use, additional_target) in additional_targets {
             host = host.attach_additional_target(additional_final_use, additional_target)?;
         }
+        #[cfg(target_os = "linux")]
+        if let Some(recovery) = notes_recovery {
+            host = recovery.attach(host).await?;
+        }
+        #[cfg(target_os = "linux")]
+        if let Some(recovery) = calculator_recovery {
+            host = recovery.attach(host).await?;
+        }
+        // Recovery may await while the original Root authority advances.
+        // Publish only the same still-live recovered writer after both lanes.
+        host.writer.verify_current_authority().await?;
         Ok((Arc::new(host), reconcile_interval))
     }
 }
@@ -230,6 +267,14 @@ pub struct AgentdProductionWriterHost {
     writer: Arc<ProductionDurableWriter>,
     dispatchers: BTreeMap<String, ProductionFinalUseOutboxDispatcher>,
     grants: Option<Arc<GrantProviderWorker>>,
+    previous_notes: Option<(
+        String,
+        Arc<codex_hepta_memory::ProductionNotesRecoveryTarget>,
+    )>,
+    previous_calculator: Option<(
+        String,
+        Arc<codex_hepta_memory::ProductionCalculatorRecoveryTarget>,
+    )>,
     // Private read-side clone of the exact recovered generation. Runtime
     // composition can reuse the same fenced owner without reopening by path or
     // exposing ProductionDurableWriter's crate-private raw-store handle.
@@ -336,6 +381,7 @@ impl AgentdProductionWriterHost {
         lease_generation: u64,
     ) -> Result<Self, AgentdError> {
         let spawn_generation = config.identity().spawn_generation;
+        let verifier = config.retain_production_verifier(verifier);
         // Retain the actual recovered cut before acquiring the writer lease.
         let recovered_source_anchor = store.recovery_anchor().await.map_err(|error| {
             AgentdError::Protocol(format!("observe recovered cognitive store: {error}"))
@@ -371,6 +417,8 @@ impl AgentdProductionWriterHost {
             recovered_source_anchor: Some(recovered_source_anchor),
             dispatchers: BTreeMap::new(),
             grants: None,
+            previous_notes: None,
+            previous_calculator: None,
         })
     }
 
@@ -398,6 +446,8 @@ impl AgentdProductionWriterHost {
             writer: Arc::new(writer),
             dispatchers: BTreeMap::new(),
             grants: None,
+            previous_notes: None,
+            previous_calculator: None,
             cognitive_runtime: codex_hepta_memory::CognitiveRuntime::Available(Arc::new(
                 runtime_store,
             )),
@@ -552,6 +602,10 @@ impl AgentdProductionWriterHost {
         !self.dispatchers.is_empty() && self.grants.is_some()
     }
 
+    pub(crate) fn has_destination(&self, destination: &str) -> bool {
+        self.dispatchers.contains_key(destination) && self.grants.is_some()
+    }
+
     pub fn destination_count(&self) -> usize {
         self.dispatchers.len()
     }
@@ -608,78 +662,56 @@ impl AgentdProductionWriterHost {
             .await?)
     }
 
-    /// Bounded observer-only reconciliation. This never invokes target
-    /// dispatch, so an acknowledgement-loss/restart cannot become a resend.
-    pub async fn reconcile(&self, limit: usize) -> Result<usize, AgentdError> {
-        if !(1..=256).contains(&limit) {
-            return Err(AgentdError::Protocol(
-                "production operation reconcile limit must be 1..=256".to_string(),
+    /// Discover one older pending receipt through the already attached current
+    /// Notes observer. The original writer validates every retained binding.
+    /// This adds no dispatcher or grant provider and never changes the current
+    /// destination used for new Notes intents. Call on the trusted worker.
+    #[cfg(target_os = "linux")]
+    pub async fn attach_previous_notes_recovery(
+        mut self,
+        observer: &crate::AgentdNotesDocumentObserver,
+    ) -> Result<Self, AgentdError> {
+        if self.previous_notes.is_some()
+            || !self.has_destination(&observer.target().destination_id())
+        {
+            return Err(AgentdError::Invalid(
+                "previous Notes recovery requires its fixed current target and a single attachment"
+                    .into(),
             ));
         }
-        if self.dispatchers.is_empty() {
-            return Err(AgentdError::Protocol(
-                "production final-use outbox dispatcher is not explicitly attached".to_string(),
-            ));
-        }
-        let mut total = 0_usize;
-        for dispatcher in self.dispatchers.values() {
-            if total >= limit {
-                break;
-            }
-            total += dispatcher
-                .reconcile(self.writer.as_ref(), limit - total)
-                .await?;
-        }
-        Ok(total)
+        self.previous_notes = observer
+            .previous_recovery_target(self.writer.as_ref())
+            .await?
+            .map(|previous| (observer.target().destination_id(), Arc::new(previous)));
+        Ok(self)
     }
 
-    /// Retry only an internally proved pre-boundary rejection, with a fresh
-    /// grant from the already attached external issuer. Source-unknown rows
-    /// are absent from this discovery path and can only use `reconcile`.
-    pub async fn reauthorize_pending(&self, limit: usize) -> Result<usize, AgentdError> {
-        if !(1..=256).contains(&limit) {
-            return Err(AgentdError::Protocol(
-                "reauthorization limit must be 1..=256".to_string(),
+    /// Trusted startup selects one exact old retained operation and a narrowed
+    /// recovery capability. A fresh document's `previous_receipt: null` is not
+    /// changed, and an already-retired application receipt can still receive
+    /// its original committed source owner's idempotent acknowledgement.
+    pub async fn attach_explicit_previous_notes_recovery(
+        mut self,
+        current: &codex_hepta_memory::NotesTargetIdentity,
+        previous: codex_hepta_memory::NotesTargetIdentity,
+        operation_id: &str,
+        channel: Arc<dyn codex_hepta_memory::NotesRecoveryChannel>,
+    ) -> Result<Self, AgentdError> {
+        current.validate().map_err(AgentdError::Invalid)?;
+        if self.previous_notes.is_some()
+            || previous == *current
+            || !self.has_destination(&current.destination_id())
+        {
+            return Err(AgentdError::Invalid(
+                "explicit Notes recovery requires a distinct old target and one fixed current destination".into(),
             ));
         }
-        let grants = self.grants.as_ref().ok_or_else(|| {
-            AgentdError::Protocol("production grant provider is not attached".to_string())
-        })?;
-        let mut attempted = 0;
-        for dispatcher in self.dispatchers.values() {
-            if attempted >= limit {
-                break;
-            }
-            let receipts = self
-                .writer
-                .awaiting_authorization(dispatcher.destination_id(), limit - attempted)
-                .await?;
-            for receipt in receipts {
-                attempted += 1;
-                let binding = self
-                    .writer
-                    .final_use_binding(&receipt, dispatcher.destination_id())
-                    .await?;
-                // An issuer refusal does not mutate the original operation or
-                // manufacture a grant. The same proof remains pending.
-                let Ok(signed) = grants.signed_grant(&binding).await else {
-                    continue;
-                };
-                match dispatcher
-                    .dispatch(self.writer.as_ref(), &signed, &binding, receipt)
-                    .await
-                {
-                    Ok(_) | Err(codex_hepta_memory::ProductionWriterError::FinalUse(_)) => {}
-                    Err(codex_hepta_memory::ProductionWriterError::Local(
-                        codex_hepta_memory::LocalLeaseOutboxError::StaleFence(_)
-                        | codex_hepta_memory::LocalLeaseOutboxError::IllegalTransition(_),
-                    ))
-                    | Err(codex_hepta_memory::ProductionWriterError::StaleReceipt) => {}
-                    Err(error) => return Err(error.into()),
-                }
-            }
-        }
-        Ok(attempted)
+        let recovery = self
+            .writer
+            .notes_recovery_target_for_retained_operation(previous, operation_id, channel)
+            .await?;
+        self.previous_notes = Some((current.destination_id(), Arc::new(recovery)));
+        Ok(self)
     }
 
     pub async fn dispatch(

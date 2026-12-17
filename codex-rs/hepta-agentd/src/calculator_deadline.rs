@@ -21,6 +21,18 @@ impl Deadline {
     pub(crate) fn remaining(self) -> io::Result<Duration> {
         self.remaining_at(now()?)
     }
+    /// Preserve the original absolute deadline while applying a shorter stage
+    /// budget. Passing through another bootstrap phase never refreshes time.
+    pub(crate) fn capped(self, budget: Duration) -> io::Result<Self> {
+        self.remaining()?;
+        let stage = Self::after(budget)?;
+        let end = Self {
+            started_ns: self.started_ns,
+            end_ns: self.end_ns.min(stage.end_ns),
+        };
+        end.remaining()?;
+        Ok(end)
+    }
     fn remaining_at(self, observed_ns: u64) -> io::Result<Duration> {
         if observed_ns < self.started_ns {
             return Err(expired());
