@@ -1,0 +1,54 @@
+{
+  "base_commit": "e3b801afa2f6d8db3bdef847a99c1c5fa012a3cb",
+  "base_tree": "96a8c5870e42eff5ab861d4f06c46d8952382743",
+  "branch": "fix/artifact-witness-preflight-20261203-3f50",
+  "files": [
+    {
+      "after_git_blob": "870021eb8edf82fd425df3298506fb08dee10f07",
+      "after_sha256": "7afeb3b5b02cb6482703229543a6a21ac35203695e679ccd4422c87a718f0953",
+      "before_git_blob": "5d931c9800e28d9f0b92cc5fb3cf87d8cb1bd361",
+      "before_sha256": "6f3cbffd58e568aa8b3984277616745082eb3d98629a6eaa0350569dc20b9319",
+      "bytes": 85147,
+      "git_mode": "100644",
+      "lines": 2264,
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_host.rs",
+      "source_origin": "manual semantic fix and meaningful real-filesystem tests"
+    },
+    {
+      "after_git_blob": "0308342b6c62fefa245ac580c01d583e39830dae",
+      "after_sha256": "3ea959a0529373659f5827a8e59dbb40927daf612b9be7ef207768f8faf59225",
+      "before_git_blob": null,
+      "before_sha256": null,
+      "bytes": 9431,
+      "git_mode": "100644",
+      "lines": 254,
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_host_witness_preflight_tests.rs",
+      "source_origin": "manual semantic fix and meaningful real-filesystem tests"
+    }
+  ],
+  "original_functions_sha256": "4d3f08be68d6ef09a5319702a7b67e8b8839c64ff6fb4fa158f79ecb4e067616",
+  "patch": {
+    "bytes": 11603,
+    "path": "SOURCE_DIFF.patch",
+    "sha256": "042a9fe34cc5fc8437dbe01aaf1c56522f4ae3c6f2b756c47b16ba14028addbf"
+  },
+  "production_changed": [
+    "codex-rs/hepta-learning-artifacts/src/owner_host.rs"
+  ],
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "schema": "artifact-witness-preflight-source-only-v1",
+  "scope_limits": [
+    "A only: rejects semantically invalid transition before witness/CURRENT writes",
+    "B pending-withdrawal retirement is not implemented",
+    "No native red/green/fmt result claimed",
+    "Existing checkpoint-after-CURRENT recovery order retained"
+  ],
+  "source_recovery_receipt_sha256": "5745fc143ea72aa86086378baf71b20685baf5ce2aa2a4cea9a90218df0e71d3",
+  "status": "SOURCE_ONLY_NOT_FORMATTED_NOT_COMPILED_NOT_EXECUTED",
+  "test_names": [
+    "owner_witness_rejects_advanced_withdrawal_before_any_store_write",
+    "owner_witness_rejects_validly_signed_receipt_mismatches_before_writes",
+    "owner_witness_io_failure_keeps_the_original_transaction_phase",
+    "owner_witness_current_before_checkpoint_failure_reconciles_exactly"
+  ]
+}

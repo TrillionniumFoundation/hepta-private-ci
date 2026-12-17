@@ -1,0 +1,27 @@
+{
+  "schema": "root-native-material-format-readback-v1",
+  "source_base": "9b9ed8bc02ffc256b1e88c6c5507fd69cf477b43",
+  "preformat_manifest_sha256": "8f9467908ceae1995f56bccd6886eddeb4b52ed122b95b2d82e7072ec74683f2",
+  "actual_source_manifest_sha256": "2274f4a8f442b7f1c49661a45dba7045fda13ce34a62cfef10cb8e19ebec21d7",
+  "format_diff_sha256": "b8d5b2687e7a892df40ef2fd9fe7e7be9ade71969264bad8e7d542eb9d40a394",
+  "original_receipt_sha256": "be8e2379d9c26d3bdf9438feea2605e89962e226ebffc149778883cdd07f224e",
+  "original_commands_read": 11,
+  "all_exit_zero": true,
+  "changed_paths": [
+    "codex-rs/hepta-infer-core/src/durable_control.rs",
+    "codex-rs/hepta-infer-core/src/native_capture_journal.rs",
+    "codex-rs/hepta-infer-core/src/native_turn_material.rs",
+    "codex-rs/hepta-infer-core/src/native_turn_material_tests.rs",
+    "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+    "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
+    "codex-rs/hepta-infer-worker-host/src/native_run_control.rs",
+    "codex-rs/hepta-infer-worker-host/src/native_turn_material.rs"
+  ],
+  "review": "Read complete formatting diff; changes consist of layout, legal trailing commas and ordinary module ordering. The actual original formatter command factory generated the 11 rustfmt invocations. No model/teacher/native test was run during this formatting gate.",
+  "source_review_limits": "Preformat behavioral v2 readback was completed earlier. This readback verifies the retained format manifests, diff and original receipt, not a new native execution or a rehash of every mutable physical file.",
+  "stage_decision": {
+    "core": "Keep all six core paths together: journal events/replay, both pending budgets, dispatch/reserve gates and all six tests. 972 additions + 5 deletions; 461 production additions, 511 tests including declaration. Documented coherent-stage exception to the 800-line guideline.",
+    "worker": "Five real live-path and test files: 198 additions + 1 deletion."
+  },
+  "tests_executed": false
+}
