@@ -98,10 +98,18 @@ jobs:
             archive_sha256 = $digest
           } | ConvertTo-Json | Set-Content -Encoding utf8 (Join-Path $env:RUNNER_TEMP 'hepta-delete-evidence/just-install.json')
       - name: Execute all four native tests and retain exact-source receipts
+        id: original_native
         shell: pwsh
         run: |
           $env:CARGO_TARGET_DIR = Join-Path $env:RUNNER_TEMP 'hepta-delete-target'
           python qualification/windows-delete-authorization-20261125/run_native.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Observe auxiliary directory access without qualifying the original matrix
+        if: ${{ always() && !cancelled() && (steps.original_native.outcome == 'success' || steps.original_native.outcome == 'failure') }}
+        shell: pwsh
+        run: |
+          $env:CARGO_TARGET_DIR = Join-Path $env:RUNNER_TEMP 'hepta-delete-target'
+          python qualification/windows-delete-authorization-20261125/run_aux_mask.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Preserve successes and failures without rerunning
         if: always()
