@@ -3,6 +3,7 @@ import hashlib
 import json
 
 import memory_fixture_policy
+import supervisor_fixture_policy
 
 PACKAGE = "codex-hepta-operations"
 BINARY = PACKAGE + "::destination_recovery_binding"
@@ -21,7 +22,13 @@ def require(condition, message):
 
 
 def has_fixture(package):
-    return package in (PACKAGE, memory_fixture_policy.PACKAGE)
+    return package in (PACKAGE, memory_fixture_policy.PACKAGE, supervisor_fixture_policy.PACKAGE)
+
+
+def native_feature_arguments(package):
+    features = (supervisor_fixture_policy.native_features()
+                if package == supervisor_fixture_policy.PACKAGE else [package + "/hia-native"])
+    return ["--features", ",".join(features)]
 
 
 def inventory_command(package, native, config):
@@ -30,8 +37,8 @@ def inventory_command(package, native, config):
                "--config-file", str(config), "--profile", "local",
                "--ignore-default-filter", "--message-format", "json"]
     if native:
-        command.extend(["--features", package + "/hia-native"])
-    if package == memory_fixture_policy.PACKAGE:
+        command.extend(native_feature_arguments(package))
+    if package in (memory_fixture_policy.PACKAGE, supervisor_fixture_policy.PACKAGE):
         command.extend(["--run-ignored", "all"])
     return command
 
@@ -82,8 +89,9 @@ def prepare_selection(run, repo, package, native, config, environment, dependenc
     if not has_fixture(package):
         return None
     name = ("native-" if native else "default-") + package + "-selection"
-    admit = (memory_fixture_policy.admit_inventory
-             if package == memory_fixture_policy.PACKAGE else admit_inventory)
+    admit = {memory_fixture_policy.PACKAGE: memory_fixture_policy.admit_inventory,
+             supervisor_fixture_policy.PACKAGE: supervisor_fixture_policy.admit_inventory,
+             PACKAGE: admit_inventory}[package]
     return run.stage(name, inventory_command(package, native, config),
                      cwd=repo / "codex-rs", env=environment, depends=dependencies,
                      check=lambda item: admit(repo, run.output / "logs" /
@@ -91,6 +99,8 @@ def prepare_selection(run, repo, package, native, config, environment, dependenc
 
 
 def admit_result(selection, cases, skipped):
+    if selection.get("schema") == supervisor_fixture_policy.SCHEMA:
+        return supervisor_fixture_policy.admit_result(selection, cases, skipped)
     if selection.get("schema") == memory_fixture_policy.SCHEMA:
         return memory_fixture_policy.admit_result(selection, cases, skipped)
     require(selection.get("schema") == "codex.hia.crash-fixture-selection.v1"

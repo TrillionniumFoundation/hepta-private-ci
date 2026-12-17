@@ -170,3 +170,25 @@ also compare full rank results using multibyte identifiers and revision ties,
 exercise malformed replies, and retain the original SQLite retrieval and
 revalidation suite in both feature modes. Complete build and consumer admission
 remain required for the current tree.
+
+## Supervisor restart calculations
+
+The `supervisor_restart` module computes the pure claim decision at the existing
+journal observation point and the exact exponential backoff. The supervisor
+continues to own clock reads, journal decoding, publication and recovery. Pending
+claims reuse their persisted attempt and remaining delay before backoff is
+recomputed; invalid bounds and clock rollback retain their original error order.
+The backoff preserves the complete `Duration` range, nanosecond carry, the shift
+cap, and checked overflow behavior.
+
+Its borrowed-buffer ABI uses an 88-byte request and a 120-byte reply. The Rust
+consumer admits the exact schema, step, request echo, reserved word and status
+shape before using a reply. Invalid input, insufficient output capacity and a
+nonempty workspace leave buffers unchanged. A native boundary error is returned
+to the caller without a Rust calculation fallback.
+
+The raw gate compiles the unmodified calculation blocks from the retained Rust
+fixture, whose source revision, blob and hashes are recorded beside it. The
+unified validator supplies its selected Rust compiler explicitly. Consumer tests
+must additionally cover the real journal bytes, reopen behavior and original
+process recovery cases in both default and `hia-native` modes.

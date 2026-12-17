@@ -63,7 +63,9 @@ impl Error for NativeAbiError {}
     feature = "cognitive-retrieval-rank",
     feature = "context-selection",
     feature = "context-v1-selection",
-    feature = "cognitive-context-delivery"
+    feature = "cognitive-context-delivery",
+    feature = "supervisor-restart",
+    feature = "ndu-fixed"
 ))]
 mod borrowed;
 #[cfg(feature = "wire-negotiation")]
@@ -131,6 +133,16 @@ pub use context_v1_selection::context_v1_selection;
 mod context_delivery;
 #[cfg(feature = "cognitive-context-delivery")]
 pub use context_delivery::cognitive_context_delivery;
+
+#[cfg(feature = "supervisor-restart")]
+mod supervisor_restart;
+#[cfg(feature = "supervisor-restart")]
+pub use supervisor_restart::supervisor_restart;
+
+#[cfg(feature = "ndu-fixed")]
+mod ndu_fixed;
+#[cfg(feature = "ndu-fixed")]
+pub use ndu_fixed::ndu_fixed;
 
 #[cfg(feature = "fd-transfer")]
 pub mod fd_transfer;

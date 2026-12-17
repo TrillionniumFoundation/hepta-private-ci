@@ -41,6 +41,12 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_COGNITIVE_CONTEXT_DELIVERY").is_some() {
         link_native("cognitive_context_delivery");
     }
+    if std::env::var_os("CARGO_FEATURE_SUPERVISOR_RESTART").is_some() {
+        link_native("supervisor_restart");
+    }
+    if std::env::var_os("CARGO_FEATURE_NDU_FIXED").is_some() {
+        link_native("ndu_fixed");
+    }
     if std::env::var_os("CARGO_FEATURE_FD_TRANSFER").is_some() {
         link_native_fd("fd_transfer");
     }

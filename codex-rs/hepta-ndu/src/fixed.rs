@@ -1,11 +1,19 @@
+#[cfg(not(feature = "hia-native"))]
 use codex_hepta_types::FixedQ32;
 
+#[cfg(not(feature = "hia-native"))]
 use crate::NduError;
 
+#[cfg(not(feature = "hia-native"))]
 const SCALE: i128 = 1_i128 << 32;
+#[cfg(not(feature = "hia-native"))]
 const HALF_SCALE: i128 = SCALE / 2;
 
+#[cfg(feature = "hia-native")]
+pub use crate::hia_native_fixed::mul_q32_ties_even;
+
 /// Multiplies two signed Q32 values with round-to-nearest, ties-to-even.
+#[cfg(not(feature = "hia-native"))]
 pub fn mul_q32_ties_even(left: FixedQ32, right: FixedQ32) -> Result<FixedQ32, NduError> {
     let product = i128::from(left.raw()) * i128::from(right.raw());
     let negative = product.is_negative();

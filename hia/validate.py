@@ -30,8 +30,10 @@ import xml.etree.ElementTree as ET
 
 import agentd_fixture_policy
 from consumer_manifest import select_consumers
-from crash_fixture_policy import admit_result, has_fixture, prepare_selection
+from crash_fixture_policy import admit_result, has_fixture, native_feature_arguments, prepare_selection
 import memory_fixture_policy
+import supervisor_fixture_policy
+import supervisor_test_support
 from platform_manifest import native_links, platform_entries
 from runtime_test_support import owner_dependencies, owner_environment, prepare_runtime_support
 from validation_paths import create_validation_temporary_directory
@@ -145,6 +147,19 @@ def git_oracles(repo):
                 "original claim workspace requires an exact historical lock")
         rows.append({"revision": revision, "tree": tree, "path": path, "sha256": digest,
                      "workspace": "operations-claim"})
+    ndu = repo / "hia/tests/ndu_fixed_oracle.py"
+    if ndu.is_file():
+        tree = ast.parse(ndu.read_text())
+        values = {n.targets[0].id: n.value.value for n in tree.body
+                  if isinstance(n, ast.Assign) and len(n.targets) == 1
+                  and isinstance(n.targets[0], ast.Name) and isinstance(n.value, ast.Constant)}
+        revision, tree, path, digest = (values[key] for key in ("REVISION", "TREE", "LOCK_PATH", "LOCK_SHA"))
+        require(re.fullmatch(r"[0-9a-f]{40}", revision) and re.fullmatch(r"[0-9a-f]{40}", tree),
+                "original NDU workspace requires exact commit and tree identities")
+        require(path == "codex-rs/Cargo.lock" and re.fullmatch(r"[0-9a-f]{64}", digest),
+                "original NDU workspace requires an exact historical lock")
+        rows.append({"revision": revision, "tree": tree, "path": path, "sha256": digest,
+                     "workspace": "ndu-fixed"})
     return rows
 
 
@@ -283,10 +298,12 @@ def owner_command(package, native, config, agentd_selection=None):
     elif package == agentd_fixture_policy.PACKAGE:
         require(agentd_selection is not None, "Agentd requires its compiled profile selection")
         args.extend(agentd_fixture_policy.command_arguments(agentd_selection))
+    elif package == supervisor_fixture_policy.PACKAGE:
+        args.extend(supervisor_fixture_policy.command_arguments())
     elif not has_fixture(package):
         args.extend(["--run-ignored", "all"])
     if native:
-        args.extend(["--features", f"{package}/hia-native"])
+        args.extend(native_feature_arguments(package))
     return args
 
 
@@ -368,12 +385,23 @@ def owner_tests(run, repo, owners, native, config, environment, dependencies, ru
                                  check=prepare_memory_environment)
             deps += (prepared,)
             env = environment_holder
+        supervisor_support = None
+        support_dependencies = ()
+        if owner["package"] == supervisor_fixture_policy.PACKAGE:
+            env, deps, supervisor_support = supervisor_test_support.prepare_support(
+                run, repo, native, owner_config, env, deps)
+            support_dependencies = deps
         selection = prepare_selection(run, repo, owner["package"], native, owner_config, env, deps)
         if selection is not None:
             deps += (selection,)
         if owner["package"] == memory_fixture_policy.PACKAGE:
             admitted = run.stage(name + "-configuration-admission", depends=deps,
                 check=lambda _: memory_fixture_policy.admit_configuration(owner_config, owner_config_sha256))
+            deps += (admitted,)
+        if supervisor_support is not None:
+            admitted = run.stage(name + "-support-admission", depends=deps,
+                check=lambda _: supervisor_test_support.recheck(
+                    repo, owner_config, env, supervisor_support))
             deps += (admitted,)
         # Preserve an earlier manual/cached run before requiring a fresh receipt.
         if junit.exists():
@@ -388,6 +416,11 @@ def owner_tests(run, repo, owners, native, config, environment, dependencies, ru
                                 selection["result"] if selection is not None else None)
         run.stage(name, owner_command(owner["package"], native, owner_config), cwd=repo / "codex-rs",
                   env=env, check=result, depends=deps)
+        if supervisor_support is not None:
+            # Retain input failures independently, including after a failing test.
+            run.stage(name + "-support-posthash", depends=support_dependencies,
+                check=lambda _: supervisor_test_support.recheck(
+                    repo, owner_config, env, supervisor_support))
 
 
 
@@ -500,10 +533,12 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
             report = output / "reports" / f"{name}.json"
             command = [sys.executable, repo / "hia/tests" / script, *arguments, "--report", report]
             if script in ("test_build_receipt.py", "test_seek_sequence.py",
-                          "test_fd_transfer_build.py") and "RUSTC" in base:
+                          "test_fd_transfer_build.py", "test_supervisor_restart_abi.py",
+                          "test_ndu_fixed_abi.py") and "RUSTC" in base:
                 command.extend(["--rustc", base["RUSTC"]])
             deps = ((build, rust, oracle) if script in
-                    ("test_responses_dispatch_abi.py", "test_operations_claim_transition_abi.py")
+                    ("test_responses_dispatch_abi.py", "test_operations_claim_transition_abi.py",
+                     "test_ndu_fixed_abi.py")
                     else (build, rust))
             run.stage(name, command, cwd=repo, env=native_env, depends=deps,
                       check=lambda _, p=report, key=count: positive_report(p, key))
