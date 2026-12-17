@@ -47,6 +47,56 @@ impl ProcessRef {
         Ok(event.revents & (libc::POLLIN | libc::POLLHUP) != 0)
     }
 
+    /// Recover a waitable child's exact status through its retained pidfd.
+    /// A recovered non-child has no wait authority; keep the original stable
+    /// exit observation for that case, without any numeric-PID fallback.
+    pub(in crate::unix) fn poll_exit(&self) -> io::Result<Option<crate::ProcessExit>> {
+        // SAFETY: zero is a valid empty siginfo_t observation. WNOHANG can
+        // return without reporting a child, which is distinguished by si_pid.
+        let mut info: libc::siginfo_t = unsafe { std::mem::zeroed() };
+        // SAFETY: the owned pidfd selects the exact acquired process lifetime;
+        // info is writable, WEXITED excludes stops, and WNOHANG never blocks.
+        let result = unsafe {
+            libc::waitid(
+                libc::P_PIDFD,
+                self.fd.as_raw_fd() as libc::id_t,
+                &mut info,
+                libc::WEXITED | libc::WNOHANG,
+            )
+        };
+        if result < 0 {
+            let error = io::Error::last_os_error();
+            return match error.raw_os_error() {
+                Some(libc::ECHILD) => Ok(self.exited()?.then_some(crate::ProcessExit {
+                    success: false,
+                    code: None,
+                })),
+                Some(libc::EINTR) => Ok(None),
+                _ => Err(error),
+            };
+        }
+        // SAFETY: waitid supplies SIGCHLD fields or leaves the initialized zero
+        // observation when no exit is waitable.
+        if unsafe { info.si_pid() } == 0 {
+            return Ok(None);
+        }
+        match info.si_code {
+            libc::CLD_EXITED => {
+                // SAFETY: CLD_EXITED selects the child-exit union fields.
+                let code = unsafe { info.si_status() };
+                Ok(Some(crate::ProcessExit {
+                    success: code == 0,
+                    code: Some(code),
+                }))
+            }
+            libc::CLD_KILLED | libc::CLD_DUMPED => Ok(Some(crate::ProcessExit {
+                success: false,
+                code: None,
+            })),
+            _ => Err(io::Error::other("unexpected adopted-child wait status")),
+        }
+    }
+
     pub(in crate::unix) fn signal(&self, signal: i32) -> io::Result<()> {
         if !matches!(signal, libc::SIGTERM | libc::SIGKILL) {
             return Err(io::Error::new(

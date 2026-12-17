@@ -42,6 +42,9 @@ impl ManagedProcess for UnixManagedProcess {
                     success: status.success(),
                     code: status.code(),
                 }),
+                #[cfg(target_os = "linux")]
+                UnixProcessHandle::Adopted(reference) => reference.poll_exit()?,
+                #[cfg(not(target_os = "linux"))]
                 UnixProcessHandle::Adopted(reference) => {
                     reference.exited()?.then_some(ProcessExit {
                         success: false,
@@ -142,3 +145,7 @@ impl UnixProcessHandle {
         }
     }
 }
+
+#[cfg(all(test, target_os = "linux"))]
+#[path = "unix_process_adopted_exit_tests.rs"]
+mod adopted_exit_tests;
