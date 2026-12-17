@@ -1,0 +1,305 @@
+{
+  "schema": "ordinary-mem1-228f-controls-history-retention/v1",
+  "original": {
+    "commit": "228f46c896aec3d912d91e9309b8815ed62d0ce3",
+    "parents": [
+      "1e16679474ee0d2f1b0d90f427559c12ed28f4ec"
+    ],
+    "tree": "e59bded48775e0e827430a5982d7cbf73487b666",
+    "changed_path": "scripts/memory_cell_mem1/test_verify_results.py",
+    "mode": "100644",
+    "blob": "6c584773f167fba24f4c6066158f010d2640df15",
+    "bytes": 18640,
+    "sha256": "0a0b5e918cb1d902ed2ceb51e03139c5496f9591bdf10432bb15704409f289c6",
+    "first_parent_patch_bytes": 19400,
+    "first_parent_patch_sha256": "e3163aac11140047bcc3c24fc4e22e80941c993d027e22870c4cc6705e1ceb57"
+  },
+  "reviewed_current": {
+    "commit": "effc9542078e58f663e4a59246967c552897da7d",
+    "tree": "73a8783df1f74a2dd92ff5791949dc1caac3ec9f"
+  },
+  "intent": "Extend the already-reviewed coherent CB2/1e166 history-only retention with the twenty exact original controls. This JSON is an inert source index, not an executable, passing receipt, model evaluation or authority grant.",
+  "head_disposition": {
+    "original_test_path": "absent; genuine original ancestry only",
+    "historical_verifier_and_audit": "remain absent consistently with both existing indexes",
+    "current_environment_native_run": "preserved byte-identically",
+    "new_active_source_paths": 0
+  },
+  "prior_retention_indexes": [
+    {
+      "path": "qualification/main-consolidation/common-six-ready-079-retention-7e588/SOURCE_RETENTION.json",
+      "mode": "100644",
+      "blob": "185149658812a9dae835c6b845de9dd8f03089a0",
+      "bytes": 42820,
+      "sha256": "54c86ddd821a747acb5b90d18b53a924c74b4761c6164e2adbbbb1c841d76841"
+    },
+    {
+      "path": "qualification/main-consolidation/mem1-cb2d4b-retention-7e588/SOURCE_RETENTION.json",
+      "mode": "100644",
+      "blob": "308f77476cf4e1315139cf54d25c907452a05cc7",
+      "bytes": 11106,
+      "sha256": "91236986d35fd8e96a4031b4b8e94676fbbde966c40029a9ba7b8e7ab39c94c3"
+    }
+  ],
+  "controls": [
+    {
+      "name": "test_stabilized_reference_charges_rebuild_and_teacher_work",
+      "line_start": 221,
+      "line_end": 227,
+      "function_sha256": "489c65e5b7836714397dd91c9c94875e2e1da9d1fd77918d35b34062b64be800",
+      "obligation": "The stabilized reference must recompute 256000 kernel multiplications, including eight owner-boundary rebuild updates and teacher predictions after A1.",
+      "actual_callee": "audit_run: recomputed kernel_multiplications; operation_roster: frozen eligible rebuild",
+      "head_disposition": "genuine_original_history_only_current_test_absent",
+      "original_assertion_call_expressions": 1
+    },
+    {
+      "name": "test_review_underreporting_attacks_are_rejected",
+      "line_start": 229,
+      "line_end": 271,
+      "function_sha256": "e545b6afc47c22e9ab951d382d3a4fed6b37f4f9c4d37f478dfd6dc1fc7d3811",
+      "obligation": "Three distinct attacks (late boundary at 229376, deleted rebuild at 252672, relocated sleep at 247808) must fail the exact raw operation roster before altered cost totals can pass.",
+      "actual_callee": "operation_roster; audit_run positional event comparison",
+      "head_disposition": "genuine_original_history_only_current_test_absent",
+      "original_assertion_call_expressions": 1
+    },
+    {
+      "name": "test_same_step_boundary_must_follow_a1_probes_and_rebuild",
+      "line_start": 273,
+      "line_end": 280,
+      "function_sha256": "c4c4620a9047f9880633b118f8763db93473b7fb6ace5425dc15a4b317602f29",
+      "obligation": "Moving the owner transition ahead of A1 probes/rebuild at the same stream step must fail order validation.",
+      "actual_callee": "operation_roster preserves phase, same-step order and generation",
+      "head_disposition": "genuine_original_history_only_current_test_absent",
+      "original_assertion_call_expressions": 1
+    },
+    {
+      "name": "test_rebuild_must_use_the_frozen_eligible_sources",
+      "line_start": 282,
+      "line_end": 288,
+      "function_sha256": "8953d109c4c80a6d5f7b87a5912ffc623d61a73d01dc4a0bb992f51cb4c5bf35",
+      "obligation": "A rebuild substituted with B:0 must fail the original eligible-source roster.",
+      "actual_callee": "operation_roster sorted last-A1 source occurrence plus A:0..A:7 restriction",
+      "head_disposition": "genuine_original_history_only_current_test_absent",
+      "original_assertion_call_expressions": 1
+    },
+    {
+      "name": "test_replay_candidate_json_cannot_be_removed",
+      "line_start": 290,
+      "line_end": 295,
+      "function_sha256": "a76ee320d24227ab1c0b5f45d8a5dc3357e0ce5a105da39fbb6c5b6021a9ba2f",
+      "obligation": "A missing candidate receipt JSON must fail the exact candidate artifact roster.",
+      "actual_callee": "audit_candidates expected bin/json set",
+      "head_disposition": "genuine_original_history_only_current_test_absent",
+      "original_assertion_call_expressions": 1
+    },
+    {
+      "name": "test_candidate_bytes_lineage_and_adoption_are_bound",
+      "line_start": 297,
+      "line_end": 314,
+      "function_sha256": "0fd1be47f7a48ad510e3c454818b5a774ec5c5407d30a473df99af3f78e66676",
+      "obligation": "Even mutually matching altered candidate event/receipt cannot replace actual binary digest, full source lineage, or NoUpdate constraints.",
+      "actual_callee": "audit_candidates actual bytes, full event payload, 64 updates and NoUpdate checks",
+      "head_disposition": "genuine_original_history_only_current_test_absent",
+      "original_assertion_call_expressions": 1
+    },
+    {
+      "name": "test_candidate_lineage_cannot_count_a_probe_as_training",
+      "line_start": 316,
+      "line_end": 327,
+      "function_sha256": "b85eeae45e48f698ef3ce0e53700412715377c7de9206399a0aa25c6b4597d1f",
+      "obligation": "Changing a probe into alleged training cannot increase authorized candidate lineage.",
+      "actual_callee": "audit_candidates exact retained sleep update lineage",
+      "head_disposition": "genuine_original_history_only_current_test_absent",
+      "original_assertion_call_expressions": 1
+    },
+    {
+      "name": "test_reference_checks_remain_explicitly_partial",
+      "line_start": 329,
+      "line_end": 353,
+      "function_sha256": "061dcddf988c31f14f121a15462e8184b5871d7589a3111d575d12ad58f1d89d",
+      "obligation": "Preserve PARTIAL cost status, complete_cost_verified=false and the supplied-bytes/not-execution-attestation boundary.",
+      "actual_callee": "verify result scope and binary_identity return",
+      "head_disposition": "genuine_original_history_only_current_test_absent",
+      "original_assertion_call_expressions": 3
+    },
+    {
+      "name": "test_zero_costs_do_not_pass_the_budget_check",
+      "line_start": 355,
+      "line_end": 360,
+      "function_sha256": "f849cd0f80ef98e30a88646ea99edc6261f537cd9350359f98cc6306b4aeb0af",
+      "obligation": "Zero reported resource totals must fail event-derived kernel recomputation rather than merely fit budget caps.",
+      "actual_callee": "audit_run exact recomputed count equality before caps",
+      "head_disposition": "genuine_original_history_only_current_test_absent",
+      "original_assertion_call_expressions": 1
+    },
+    {
+      "name": "test_recomputed_counters_reject_underreporting_and_nonintegers",
+      "line_start": 362,
+      "line_end": 380,
+      "function_sha256": "80b1e858f8fce236fa300bf665f3539e1a7799eaba135e34bb2bce960bac3ef8",
+      "obligation": "Recomputed counters cannot change by one or use bool, negative values or NaN instead of nonnegative integers.",
+      "actual_callee": "audit_run; nonnegative_int type(value) is int",
+      "head_disposition": "genuine_original_history_only_current_test_absent",
+      "original_assertion_call_expressions": 2
+    },
+    {
+      "name": "test_recovery_summary_requires_three_actual_booleans",
+      "line_start": 382,
+      "line_end": 387,
+      "function_sha256": "e3380ebf551e280724c8d5177cf2ea23349a0c8a40935ca429715fb665adf14e",
+      "obligation": "Recovery summary must contain exactly three actual True booleans; truthy integers and missing/false flags cannot pass.",
+      "actual_callee": "audit_run exact len(plan), flag is True",
+      "head_disposition": "genuine_original_history_only_current_test_absent",
+      "original_assertion_call_expressions": 1
+    },
+    {
+      "name": "test_duplicate_recovery_phase_is_not_three_recoveries",
+      "line_start": 389,
+      "line_end": 393,
+      "function_sha256": "7c4ffd5430f66a73059cdcd9317fe30e1aa5e328287b28021b6442ca64ec272c",
+      "obligation": "Three rows with a duplicated phase are not the complete planned recovery roster.",
+      "actual_callee": "audit_run full expected positional roster",
+      "head_disposition": "genuine_original_history_only_current_test_absent",
+      "original_assertion_call_expressions": 1
+    },
+    {
+      "name": "test_recovery_requires_the_exact_step",
+      "line_start": 395,
+      "line_end": 398,
+      "function_sha256": "c91aba92537d8b86c1f7ebdea7ca2c54d9408abb321bccb0d1e737485f7c7ee1",
+      "obligation": "A recovery moved away from the frozen mid-phase stream step must fail.",
+      "actual_callee": "operation_roster recovery step",
+      "head_disposition": "genuine_original_history_only_current_test_absent",
+      "original_assertion_call_expressions": 1
+    },
+    {
+      "name": "test_recovery_state_bytes_must_match_despite_true_flags",
+      "line_start": 400,
+      "line_end": 405,
+      "function_sha256": "fb01210160f73b12ec6ab131312e695fcef47424d55d0f9ea462b5dc21f80ac8",
+      "obligation": "True summary flags cannot override corrupted retained state bytes or disagreeing witness/event digest.",
+      "actual_callee": "audit_run state bytes SHA, owner-witness and event equality",
+      "head_disposition": "genuine_original_history_only_current_test_absent",
+      "original_assertion_call_expressions": 1
+    },
+    {
+      "name": "test_missing_witness_cannot_pass",
+      "line_start": 407,
+      "line_end": 410,
+      "function_sha256": "069baaa8e16cf45a58c6722e3e65f957e2486441c906560a67ed3282c38282c0",
+      "obligation": "Absent retained owner-witness file must propagate FileNotFoundError; no fallback fabricated witness.",
+      "actual_callee": "audit_run Path.read_text of exact restart phase",
+      "head_disposition": "genuine_original_history_only_current_test_absent",
+      "original_assertion_call_expressions": 1
+    },
+    {
+      "name": "test_binary_identity_is_checked_against_actual_bytes",
+      "line_start": 412,
+      "line_end": 415,
+      "function_sha256": "4bde60820d61f2e5df2516cb4c014086bc3e9d86552867f2713622bea458d61a",
+      "obligation": "A manifest binary digest incompatible with supplied artifact bytes must fail.",
+      "actual_callee": "verify -> binary_identity actual supplied file stream",
+      "head_disposition": "genuine_original_history_only_current_test_absent",
+      "original_assertion_call_expressions": 1
+    },
+    {
+      "name": "test_replaced_binary_cannot_reuse_the_original_identity",
+      "line_start": 417,
+      "line_end": 420,
+      "function_sha256": "8ce02b3aaea2c00468a78fa6f3a9926b9de7089b1243b7c6f41e5a72f86ed303",
+      "obligation": "Replacing the supplied binary while keeping the historical digest cannot pass.",
+      "actual_callee": "binary_identity SHA and nonempty length",
+      "head_disposition": "genuine_original_history_only_current_test_absent",
+      "original_assertion_call_expressions": 1
+    },
+    {
+      "name": "test_pool_peak_cannot_undercut_a_retained_snapshot",
+      "line_start": 422,
+      "line_end": 428,
+      "function_sha256": "43d39622683c6eb850602f460673f4e1728856f407eb3ede0ee8e0c1cdb93cc4",
+      "obligation": "Claimed peak pool payload cannot be below any retained working snapshot; this remains a lower bound, not proof of true peak.",
+      "actual_callee": "audit_run pool_lower_bound=max(snapshot sizes)",
+      "head_disposition": "genuine_original_history_only_current_test_absent",
+      "original_assertion_call_expressions": 1
+    },
+    {
+      "name": "test_duplicate_probe_does_not_preserve_the_registered_roster",
+      "line_start": 430,
+      "line_end": 434,
+      "function_sha256": "a3eb1b8c6421c93c08977ae7f0139bf2e5aa5dfe8e5945f189dc0b6b60722d6a",
+      "obligation": "Duplicated probe source/position cannot preserve the registered full event roster.",
+      "actual_callee": "operation_roster probes and panel/source order",
+      "head_disposition": "genuine_original_history_only_current_test_absent",
+      "original_assertion_call_expressions": 1
+    },
+    {
+      "name": "test_cli_requires_explicit_native_artifact",
+      "line_start": 436,
+      "line_end": 449,
+      "function_sha256": "d8bb224c62b480bbfb62de123a719c801d56537d0de75af21137f486720e714a",
+      "obligation": "CLI with no --native must return argparse status 2 and name --native. It launches only the Python verifier when the historical test is executed, not a supplied model binary.",
+      "actual_callee": "verify_results main required --native; original test subprocess argv",
+      "head_disposition": "genuine_original_history_only_current_test_absent",
+      "original_assertion_call_expressions": 2
+    }
+  ],
+  "total_controls": 20,
+  "total_original_assertion_call_expressions": 24,
+  "actual_reference_callees": [
+    {
+      "path": "scripts/memory_cell_mem1/audit_evidence.py",
+      "blob": "2763b80443ecf70e9d359f8511ae15277ed620f6",
+      "bytes": 11747,
+      "sha256": "f4ada0efeb82d3ef045e1936a40e8bd797674b574e5cc5b68763bb1a78eb68f3"
+    },
+    {
+      "path": "scripts/memory_cell_mem1/environment.py",
+      "blob": "1305015ff6fc1eaee708deb17321908346118fee",
+      "bytes": 4658,
+      "sha256": "fddc89c1d3536ed5712d034d8551819658800aff655b0683a4af2301e5136039"
+    },
+    {
+      "path": "scripts/memory_cell_mem1/verify_results.py",
+      "blob": "a78aed6b7a4413c91da1bcbec91dd3726cfe26d5",
+      "bytes": 7669,
+      "sha256": "515f47a57dfb07fcac0d5260f3eed1e53c4cd2e51660782ee2e6088a07446448"
+    }
+  ],
+  "current_preserved": [
+    {
+      "path": "scripts/memory_cell_mem1/environment.py",
+      "blob": "411a7f5cece0d9b58b9d19fcd788a0de61d8dc40",
+      "bytes": 5054,
+      "sha256": "6d0460e0c7ea83a49d5ab260b12d2125675f5b441273b928a4b3ece14474f394"
+    },
+    {
+      "path": "scripts/memory_cell_mem1/native.py",
+      "blob": "fe58e9d8ffb27ead999e2555ed2e684ef19acf27",
+      "bytes": 5391,
+      "sha256": "0a07d51e5b1fbb25e8f5c9acec3c8e7bc6b1818de1b07ada7f93f902b78164c3"
+    },
+    {
+      "path": "scripts/memory_cell_mem1/run.py",
+      "blob": "5496ac8c66cf75673417e0c32d4db1e60262856a",
+      "bytes": 22748,
+      "sha256": "56fe3f7cfb195acf688079222d31f282f65df390020e05efa969774fd16c8445"
+    }
+  ],
+  "limits": [
+    "Controls are preserved in history, not registered or executed at current HEAD.",
+    "The verifier checks supplied artifact bytes, not authenticated execution.",
+    "Accounting is PARTIAL: owner checks remain reported; pool snapshots prove only a lower bound.",
+    "Scientific and production qualification remain HOLD; shared-model adoption remains NoUpdate.",
+    "No live owner/current-use/Recall/Replay/adoption or complete owner crash recovery is established.",
+    "Potential descendant coverage is navigation only; no descendant or held/HIA scope is accepted."
+  ],
+  "reconstruction": "Use git show 228f46c896aec3d912d91e9309b8815ed62d0ce3:scripts/memory_cell_mem1/test_verify_results.py and the exact original parent/callee blobs listed here. No original file is split or rewritten.",
+  "native_semantic_review": {
+    "bytes": 37294,
+    "sha256": "471f0370de6f7047ca1fca13edfb118f7af845555897c09a074ed77acc7b3652",
+    "controls_bytes": 32149,
+    "controls_sha256": "ee04bb53b1b9553fdc418bcc754f546d04d1167aac2a7cde225c8c6ed918b051"
+  },
+  "execution": "Static source/data and native Git only. No fixture, script, model, SQL, format, compile, service, workflow or hosted CI executed.",
+  "publication": "Root-controlled normal ancestry merge and current gates remain separate. No remote refs, shared source or index modified."
+}
