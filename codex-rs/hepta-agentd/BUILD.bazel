@@ -33,6 +33,7 @@ codex_rust_crate(
         "//codex-rs/hepta-infer-worker-host:hepta-infer-worker",
     ],
     integration_compile_data_extra = [
+        "//codex-rs/hepta-automation:migration-sql",
         "src/dev_memory_owner_protocol.rs",
         "src/native_terminal_owners_test_support.rs",
         "//codex-rs/hepta-infer-worker-host:src/final_use_issuer_test_support.rs",
@@ -156,6 +157,7 @@ rust_binary(
 rust_test(
     name = "hepta-agentd-cognitive-product-qualification-test-bin",
     srcs = ["tests/cognitive_product_e2e.rs"] + glob(["tests/support/**/*.rs"]),
+    compile_data = ["//codex-rs/hepta-automation:migration-sql"],
     crate_features = _COGNITIVE_WRITE_QUALIFICATION_FEATURES,
     crate_name = "cognitive_product_e2e",
     crate_root = "tests/cognitive_product_e2e.rs",

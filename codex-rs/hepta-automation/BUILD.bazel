@@ -77,3 +77,10 @@ exports_files(
     ],
     visibility = ["//codex-rs/hepta-contracts:__pkg__"],
 )
+
+# Original Agentd owner-migration controls embed these SQL files at compile time.
+filegroup(
+    name = "migration-sql",
+    srcs = glob(["migrations/*.sql"]),
+    visibility = ["//codex-rs/hepta-agentd:__pkg__"],
+)

@@ -67,6 +67,9 @@ use wiremock::matchers::path;
 
 mod support;
 
+#[path = "support/automation_evolution.rs"]
+mod automation_evolution;
+
 #[path = "support/automation_listing_product.rs"]
 mod automation_listing_product;
 
