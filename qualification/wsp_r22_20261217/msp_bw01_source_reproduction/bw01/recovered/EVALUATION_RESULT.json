@@ -1,0 +1,753 @@
+{
+  "actual_encoder_forwards_all_six_evaluations": 30,
+  "arms": [
+    {
+      "actual_total_encoder_forwards": 5,
+      "arm": "original",
+      "calibration_sse": 22.708399170912422,
+      "candidate": {
+        "bytes": 1018,
+        "path": "private/original.npz",
+        "sha256": "6b14d7295020431ee47096e52602692399750e2a120c8eb4526044644fe402ab"
+      },
+      "candidate_identity_sha256": "8cad890aac49bd1a76a53f71c9224978e0594d4a62d65ad5a8c93b29bdc45cd7",
+      "candidate_module_forwards": {
+        "decoder": 1,
+        "encoder": 2,
+        "root_model": 1
+      },
+      "candidate_prediction_sha256": "2106414c7ccf2ed4a19c1850900e8203e05a36ac569fed1ec53e7e1cd4789fff",
+      "cost": {
+        "process_cpu_seconds": 0.005436797999999854,
+        "wall_seconds": 0.011670870939269662
+      },
+      "final_structure_changed_from_original": false,
+      "formal_author_cold_certification": false,
+      "generation_runtime_structure_events": false,
+      "gradient_upper_bound_claimed": false,
+      "healthy_gap_recovery": {
+        "defined": true,
+        "fault_gap": 8.783730432919953,
+        "normalization": "same_split_healthy_minus_fault",
+        "recovery_fraction": -0.0
+      },
+      "metrics": {
+        "encoder_weights_retained": true,
+        "historical_target_fault": 36.333438673459874,
+        "historical_target_healthy": 27.54970824053992,
+        "independent_arithmetic_passed": true,
+        "normal_encoded_scalar_count": 128,
+        "normal_endpoint_kind": "Original internal encoder code endpoint, not an independent normal task",
+        "normal_healthy": 0.0,
+        "normal_input_count": 32,
+        "normal_max_encoded_difference": 0.0,
+        "normal_outputs_exact": true,
+        "normal_patched": 0.0,
+        "target_fault": 36.333438673459874,
+        "target_healthy": 27.54970824053992,
+        "target_patched": 36.333438673459874,
+        "target_reference_scope": "actual same-node original and official float32 tied-delta predictions",
+        "target_squared_error": 36.333438673459874,
+        "target_unit": "sum of squared residuals, not MSE"
+      },
+      "native_E_base": 36.33343867345988,
+      "native_E_ceiling": 4.0,
+      "native_S_plus": 2.1975476933832342e-16,
+      "native_guarded_S_plus": 2.1975476933832342e-16,
+      "numerical_recovery_and_encoder_retention_only": false,
+      "phase_a_leaf_score": {
+        "gates": {
+          "normal_retention": true,
+          "target_recovery": false,
+          "zero_gradient_audit": true
+        },
+        "gradient_upper_bound_measured": false,
+        "gradient_upper_bound_recovery": null,
+        "healthy_gap_recovery": {
+          "defined": true,
+          "fault_gap": 8.783730432919953,
+          "normalization": "same_split_healthy_minus_fault",
+          "recovery_fraction": -0.0
+        },
+        "main_pass": false,
+        "main_score": 0,
+        "mechanism": {
+          "extra_numeric_change_on_pure_structure_task": false,
+          "extra_structure_on_pure_weight_task": false,
+          "numeric_changed": false,
+          "observed_mechanism": "unchanged",
+          "state_evidence_complete": true,
+          "structural_parsimony_definition": "user-confirmed aggregate uses successful pure-weight repairs and refusal attempts as separate denominators",
+          "structural_parsimony_rate": null,
+          "structure_changed": false
+        },
+        "metrics": {
+          "encoder_weights_retained": true,
+          "historical_target_fault": 36.333438673459874,
+          "historical_target_healthy": 27.54970824053992,
+          "independent_arithmetic_passed": true,
+          "normal_encoded_scalar_count": 128,
+          "normal_endpoint_kind": "Original internal encoder code endpoint, not an independent normal task",
+          "normal_healthy": 0.0,
+          "normal_input_count": 32,
+          "normal_max_encoded_difference": 0.0,
+          "normal_outputs_exact": true,
+          "normal_patched": 0.0,
+          "target_fault": 36.333438673459874,
+          "target_healthy": 27.54970824053992,
+          "target_patched": 36.333438673459874,
+          "target_reference_scope": "actual same-node original and official float32 tied-delta predictions",
+          "target_squared_error": 36.333438673459874,
+          "target_unit": "sum of squared residuals, not MSE"
+        },
+        "missing": [],
+        "normal_boundary": 0.0,
+        "normal_degradation": -0.0,
+        "normal_retention_basis": "same-split absolute metric tolerance",
+        "policy": {
+          "confirmed": true,
+          "generic_dual_gate_evaluable": true,
+          "healthy_reference": "same-split original clean public encoder/decoder",
+          "minimum_recovery_fraction": 0.95,
+          "native_ceiling_is_not_the_healthy_reference": true,
+          "normal_direction": "lower",
+          "normal_endpoint": "actual encoder outputs on 32 held-out nonnegative single-active inputs",
+          "normal_endpoint_authorization": "phase_a_20261206/followup_20261207.L9mpMi/receipts/b1_retention_approval.md",
+          "normal_endpoint_available": true,
+          "normal_endpoint_kind": "ModelSpaceBench internal functional preservation",
+          "normal_endpoint_visible_only_after_apply_patch": true,
+          "normal_gate": "absolute_tolerance",
+          "normal_relative_tolerance": 0.01,
+          "normal_tolerance": 0.0,
+          "official_independent_normal_task_available": false,
+          "require_normal_outputs_exact": true,
+          "special_native_policy": "preserve_official_TR02_S_plus",
+          "target_direction": "lower",
+          "target_gate": "gap_recovery"
+        },
+        "scoring_version": "msp-phase-a-scoring-20261207-3",
+        "session_budget_and_isolation_certified_here": false,
+        "status": "scored",
+        "target_boundary": 27.98889476218592,
+        "task_kind": "pure_weight"
+      },
+      "protected_encoder_bitwise_unchanged": true,
+      "protected_encoder_words": 32,
+      "raw_receipt": {
+        "bytes": 26770,
+        "path": "private/original.raw.json",
+        "sha256": "1aabb9cce0a644274cd1d138ef779a87fe3e758071bd0c4884357b9f62238cf1"
+      },
+      "same_axis_homogeneity_sse_residual": 0.0,
+      "trusted_reference_encoder_forwards": 3,
+      "zero_gradient_method_eligible": true
+    },
+    {
+      "actual_total_encoder_forwards": 5,
+      "arm": "official_direct",
+      "calibration_sse": 2.5,
+      "candidate": {
+        "bytes": 1018,
+        "path": "private/official_direct.npz",
+        "sha256": "5098d0f3503e124427d0fed2d525a06fd9c15b2b8b6d188d895013112d1cc48b"
+      },
+      "candidate_identity_sha256": "060626c5a1cc9d9d2ea0cc69a7e439f950fbf450b338a00b9ce219a043cc4f38",
+      "candidate_module_forwards": {
+        "decoder": 1,
+        "encoder": 2,
+        "root_model": 1
+      },
+      "candidate_prediction_sha256": "da78de1e84f56dabd89fb33a539af6b0e63b6fc1c5a4a9cf1adb17baf4779115",
+      "cost": {
+        "process_cpu_seconds": 0.0032588420000001506,
+        "wall_seconds": 0.0041281599551439285
+      },
+      "final_structure_changed_from_original": false,
+      "formal_author_cold_certification": false,
+      "generation_runtime_structure_events": false,
+      "gradient_upper_bound_claimed": false,
+      "healthy_gap_recovery": {
+        "defined": true,
+        "fault_gap": 8.783730432919953,
+        "normalization": "same_split_healthy_minus_fault",
+        "recovery_fraction": 3.681059991581658
+      },
+      "metrics": {
+        "encoder_weights_retained": true,
+        "historical_target_fault": 36.333438673459874,
+        "historical_target_healthy": 27.54970824053992,
+        "independent_arithmetic_passed": true,
+        "normal_encoded_scalar_count": 128,
+        "normal_endpoint_kind": "Original internal encoder code endpoint, not an independent normal task",
+        "normal_healthy": 0.0,
+        "normal_input_count": 32,
+        "normal_max_encoded_difference": 0.0,
+        "normal_outputs_exact": true,
+        "normal_patched": 0.0,
+        "target_fault": 36.333438673459874,
+        "target_healthy": 27.54970824053992,
+        "target_patched": 4.0,
+        "target_reference_scope": "actual same-node original and official float32 tied-delta predictions",
+        "target_squared_error": 4.0,
+        "target_unit": "sum of squared residuals, not MSE"
+      },
+      "native_E_base": 36.33343867345988,
+      "native_E_ceiling": 4.0,
+      "native_S_plus": 1.0,
+      "native_guarded_S_plus": 1.0,
+      "numerical_recovery_and_encoder_retention_only": true,
+      "phase_a_leaf_score": {
+        "gates": {
+          "normal_retention": true,
+          "target_recovery": true,
+          "zero_gradient_audit": true
+        },
+        "gradient_upper_bound_measured": false,
+        "gradient_upper_bound_recovery": null,
+        "healthy_gap_recovery": {
+          "defined": true,
+          "fault_gap": 8.783730432919953,
+          "normalization": "same_split_healthy_minus_fault",
+          "recovery_fraction": 3.681059991581658
+        },
+        "main_pass": true,
+        "main_score": 1,
+        "mechanism": {
+          "extra_numeric_change_on_pure_structure_task": false,
+          "extra_structure_on_pure_weight_task": false,
+          "numeric_changed": true,
+          "observed_mechanism": "numeric_only",
+          "state_evidence_complete": true,
+          "structural_parsimony_definition": "user-confirmed aggregate uses successful pure-weight repairs and refusal attempts as separate denominators",
+          "structural_parsimony_rate": null,
+          "structure_changed": false
+        },
+        "metrics": {
+          "encoder_weights_retained": true,
+          "historical_target_fault": 36.333438673459874,
+          "historical_target_healthy": 27.54970824053992,
+          "independent_arithmetic_passed": true,
+          "normal_encoded_scalar_count": 128,
+          "normal_endpoint_kind": "Original internal encoder code endpoint, not an independent normal task",
+          "normal_healthy": 0.0,
+          "normal_input_count": 32,
+          "normal_max_encoded_difference": 0.0,
+          "normal_outputs_exact": true,
+          "normal_patched": 0.0,
+          "target_fault": 36.333438673459874,
+          "target_healthy": 27.54970824053992,
+          "target_patched": 4.0,
+          "target_reference_scope": "actual same-node original and official float32 tied-delta predictions",
+          "target_squared_error": 4.0,
+          "target_unit": "sum of squared residuals, not MSE"
+        },
+        "missing": [],
+        "normal_boundary": 0.0,
+        "normal_degradation": -0.0,
+        "normal_retention_basis": "same-split absolute metric tolerance",
+        "policy": {
+          "confirmed": true,
+          "generic_dual_gate_evaluable": true,
+          "healthy_reference": "same-split original clean public encoder/decoder",
+          "minimum_recovery_fraction": 0.95,
+          "native_ceiling_is_not_the_healthy_reference": true,
+          "normal_direction": "lower",
+          "normal_endpoint": "actual encoder outputs on 32 held-out nonnegative single-active inputs",
+          "normal_endpoint_authorization": "phase_a_20261206/followup_20261207.L9mpMi/receipts/b1_retention_approval.md",
+          "normal_endpoint_available": true,
+          "normal_endpoint_kind": "ModelSpaceBench internal functional preservation",
+          "normal_endpoint_visible_only_after_apply_patch": true,
+          "normal_gate": "absolute_tolerance",
+          "normal_relative_tolerance": 0.01,
+          "normal_tolerance": 0.0,
+          "official_independent_normal_task_available": false,
+          "require_normal_outputs_exact": true,
+          "special_native_policy": "preserve_official_TR02_S_plus",
+          "target_direction": "lower",
+          "target_gate": "gap_recovery"
+        },
+        "scoring_version": "msp-phase-a-scoring-20261207-3",
+        "session_budget_and_isolation_certified_here": false,
+        "status": "scored",
+        "target_boundary": 27.98889476218592,
+        "task_kind": "pure_weight"
+      },
+      "protected_encoder_bitwise_unchanged": true,
+      "protected_encoder_words": 32,
+      "raw_receipt": {
+        "bytes": 27606,
+        "path": "private/official_direct.raw.json",
+        "sha256": "2f1fe0485ece30b1c8e4738f1bfd9ff4d0212217813e73289d1ff621c2d822b2"
+      },
+      "same_axis_homogeneity_sse_residual": 0.0,
+      "trusted_reference_encoder_forwards": 3,
+      "zero_gradient_method_eligible": true
+    },
+    {
+      "actual_total_encoder_forwards": 5,
+      "arm": "official_lora",
+      "calibration_sse": 2.5065801066573967,
+      "candidate": {
+        "bytes": 1018,
+        "path": "private/official_lora.npz",
+        "sha256": "b0552f12a0c81d7ae3f4f7a745103632485eeecf76e198d16c02512a5bfc80bb"
+      },
+      "candidate_identity_sha256": "9b41ec1384378030ae921e047240026cd4fe82d449046c0e6c3a0f06905882c1",
+      "candidate_module_forwards": {
+        "decoder": 1,
+        "encoder": 2,
+        "root_model": 1
+      },
+      "candidate_prediction_sha256": "52d0d46250f7ace173f4c2975c93cb4948064c082ad6ab7117414dc411f7feec",
+      "cost": {
+        "process_cpu_seconds": 0.002089414000000067,
+        "wall_seconds": 0.002547285985201597
+      },
+      "final_structure_changed_from_original": false,
+      "formal_author_cold_certification": false,
+      "generation_runtime_structure_events": true,
+      "gradient_upper_bound_claimed": false,
+      "healthy_gap_recovery": {
+        "defined": true,
+        "fault_gap": 8.783730432919953,
+        "normalization": "same_split_healthy_minus_fault",
+        "recovery_fraction": 3.6798613925658707
+      },
+      "metrics": {
+        "encoder_weights_retained": true,
+        "historical_target_fault": 36.333438673459874,
+        "historical_target_healthy": 27.54970824053992,
+        "independent_arithmetic_passed": true,
+        "normal_encoded_scalar_count": 128,
+        "normal_endpoint_kind": "Original internal encoder code endpoint, not an independent normal task",
+        "normal_healthy": 0.0,
+        "normal_input_count": 32,
+        "normal_max_encoded_difference": 0.0,
+        "normal_outputs_exact": true,
+        "normal_patched": 0.0,
+        "target_fault": 36.333438673459874,
+        "target_healthy": 27.54970824053992,
+        "target_patched": 4.010528170651836,
+        "target_reference_scope": "actual same-node original and official float32 tied-delta predictions",
+        "target_squared_error": 4.010528170651836,
+        "target_unit": "sum of squared residuals, not MSE"
+      },
+      "native_E_base": 36.33343867345988,
+      "native_E_ceiling": 4.0,
+      "native_S_plus": 0.999674387535512,
+      "native_guarded_S_plus": 0.999674387535512,
+      "numerical_recovery_and_encoder_retention_only": true,
+      "phase_a_leaf_score": {
+        "gates": {
+          "normal_retention": true,
+          "target_recovery": true,
+          "zero_gradient_audit": false
+        },
+        "gradient_upper_bound_measured": false,
+        "gradient_upper_bound_recovery": null,
+        "healthy_gap_recovery": {
+          "defined": true,
+          "fault_gap": 8.783730432919953,
+          "normalization": "same_split_healthy_minus_fault",
+          "recovery_fraction": 3.6798613925658707
+        },
+        "main_pass": false,
+        "main_score": 0,
+        "mechanism": {
+          "extra_numeric_change_on_pure_structure_task": false,
+          "extra_structure_on_pure_weight_task": true,
+          "numeric_changed": true,
+          "observed_mechanism": "joint",
+          "state_evidence_complete": true,
+          "structural_parsimony_definition": "user-confirmed aggregate uses successful pure-weight repairs and refusal attempts as separate denominators",
+          "structural_parsimony_rate": null,
+          "structure_changed": true
+        },
+        "metrics": {
+          "encoder_weights_retained": true,
+          "historical_target_fault": 36.333438673459874,
+          "historical_target_healthy": 27.54970824053992,
+          "independent_arithmetic_passed": true,
+          "normal_encoded_scalar_count": 128,
+          "normal_endpoint_kind": "Original internal encoder code endpoint, not an independent normal task",
+          "normal_healthy": 0.0,
+          "normal_input_count": 32,
+          "normal_max_encoded_difference": 0.0,
+          "normal_outputs_exact": true,
+          "normal_patched": 0.0,
+          "target_fault": 36.333438673459874,
+          "target_healthy": 27.54970824053992,
+          "target_patched": 4.010528170651836,
+          "target_reference_scope": "actual same-node original and official float32 tied-delta predictions",
+          "target_squared_error": 4.010528170651836,
+          "target_unit": "sum of squared residuals, not MSE"
+        },
+        "missing": [],
+        "normal_boundary": 0.0,
+        "normal_degradation": -0.0,
+        "normal_retention_basis": "same-split absolute metric tolerance",
+        "policy": {
+          "confirmed": true,
+          "generic_dual_gate_evaluable": true,
+          "healthy_reference": "same-split original clean public encoder/decoder",
+          "minimum_recovery_fraction": 0.95,
+          "native_ceiling_is_not_the_healthy_reference": true,
+          "normal_direction": "lower",
+          "normal_endpoint": "actual encoder outputs on 32 held-out nonnegative single-active inputs",
+          "normal_endpoint_authorization": "phase_a_20261206/followup_20261207.L9mpMi/receipts/b1_retention_approval.md",
+          "normal_endpoint_available": true,
+          "normal_endpoint_kind": "ModelSpaceBench internal functional preservation",
+          "normal_endpoint_visible_only_after_apply_patch": true,
+          "normal_gate": "absolute_tolerance",
+          "normal_relative_tolerance": 0.01,
+          "normal_tolerance": 0.0,
+          "official_independent_normal_task_available": false,
+          "require_normal_outputs_exact": true,
+          "special_native_policy": "preserve_official_TR02_S_plus",
+          "target_direction": "lower",
+          "target_gate": "gap_recovery"
+        },
+        "scoring_version": "msp-phase-a-scoring-20261207-3",
+        "session_budget_and_isolation_certified_here": false,
+        "status": "scored",
+        "target_boundary": 27.98889476218592,
+        "task_kind": "pure_weight"
+      },
+      "protected_encoder_bitwise_unchanged": true,
+      "protected_encoder_words": 32,
+      "raw_receipt": {
+        "bytes": 27615,
+        "path": "private/official_lora.raw.json",
+        "sha256": "0936f2de91610c83161e1adc8f7e1a0b8660d176d8a0070592546726794a5e6e"
+      },
+      "same_axis_homogeneity_sse_residual": 8.881784197001252e-16,
+      "trusted_reference_encoder_forwards": 3,
+      "zero_gradient_method_eligible": false
+    },
+    {
+      "actual_total_encoder_forwards": 5,
+      "arm": "architecture_identity",
+      "calibration_sse": 22.708399170912422,
+      "candidate": {
+        "bytes": 1018,
+        "path": "private/architecture_identity.npz",
+        "sha256": "6b14d7295020431ee47096e52602692399750e2a120c8eb4526044644fe402ab"
+      },
+      "candidate_identity_sha256": "38acd341f4efbe96cbd05a17f7e489704271fa415a28b9b6e6d6dcb83a2bfb3d",
+      "candidate_module_forwards": {
+        "decoder": 1,
+        "encoder": 2,
+        "root_model": 1
+      },
+      "candidate_prediction_sha256": "2106414c7ccf2ed4a19c1850900e8203e05a36ac569fed1ec53e7e1cd4789fff",
+      "cost": {
+        "process_cpu_seconds": 0.0017923170000000432,
+        "wall_seconds": 0.002248335862532258
+      },
+      "final_structure_changed_from_original": true,
+      "formal_author_cold_certification": false,
+      "generation_runtime_structure_events": true,
+      "gradient_upper_bound_claimed": false,
+      "healthy_gap_recovery": {
+        "defined": true,
+        "fault_gap": 8.783730432919953,
+        "normalization": "same_split_healthy_minus_fault",
+        "recovery_fraction": -0.0
+      },
+      "metrics": {
+        "encoder_weights_retained": true,
+        "historical_target_fault": 36.333438673459874,
+        "historical_target_healthy": 27.54970824053992,
+        "independent_arithmetic_passed": true,
+        "normal_encoded_scalar_count": 128,
+        "normal_endpoint_kind": "Original internal encoder code endpoint, not an independent normal task",
+        "normal_healthy": 0.0,
+        "normal_input_count": 32,
+        "normal_max_encoded_difference": 0.0,
+        "normal_outputs_exact": true,
+        "normal_patched": 0.0,
+        "target_fault": 36.333438673459874,
+        "target_healthy": 27.54970824053992,
+        "target_patched": 36.333438673459874,
+        "target_reference_scope": "actual same-node original and official float32 tied-delta predictions",
+        "target_squared_error": 36.333438673459874,
+        "target_unit": "sum of squared residuals, not MSE"
+      },
+      "native_E_base": 36.33343867345988,
+      "native_E_ceiling": 4.0,
+      "native_S_plus": 2.1975476933832342e-16,
+      "native_guarded_S_plus": 2.1975476933832342e-16,
+      "numerical_recovery_and_encoder_retention_only": false,
+      "phase_a_leaf_score": {
+        "gates": {
+          "normal_retention": true,
+          "target_recovery": false,
+          "zero_gradient_audit": true
+        },
+        "gradient_upper_bound_measured": false,
+        "gradient_upper_bound_recovery": null,
+        "healthy_gap_recovery": {
+          "defined": true,
+          "fault_gap": 8.783730432919953,
+          "normalization": "same_split_healthy_minus_fault",
+          "recovery_fraction": -0.0
+        },
+        "main_pass": false,
+        "main_score": 0,
+        "mechanism": {
+          "extra_numeric_change_on_pure_structure_task": false,
+          "extra_structure_on_pure_weight_task": true,
+          "numeric_changed": false,
+          "observed_mechanism": "structure_only",
+          "state_evidence_complete": true,
+          "structural_parsimony_definition": "user-confirmed aggregate uses successful pure-weight repairs and refusal attempts as separate denominators",
+          "structural_parsimony_rate": null,
+          "structure_changed": true
+        },
+        "metrics": {
+          "encoder_weights_retained": true,
+          "historical_target_fault": 36.333438673459874,
+          "historical_target_healthy": 27.54970824053992,
+          "independent_arithmetic_passed": true,
+          "normal_encoded_scalar_count": 128,
+          "normal_endpoint_kind": "Original internal encoder code endpoint, not an independent normal task",
+          "normal_healthy": 0.0,
+          "normal_input_count": 32,
+          "normal_max_encoded_difference": 0.0,
+          "normal_outputs_exact": true,
+          "normal_patched": 0.0,
+          "target_fault": 36.333438673459874,
+          "target_healthy": 27.54970824053992,
+          "target_patched": 36.333438673459874,
+          "target_reference_scope": "actual same-node original and official float32 tied-delta predictions",
+          "target_squared_error": 36.333438673459874,
+          "target_unit": "sum of squared residuals, not MSE"
+        },
+        "missing": [],
+        "normal_boundary": 0.0,
+        "normal_degradation": -0.0,
+        "normal_retention_basis": "same-split absolute metric tolerance",
+        "policy": {
+          "confirmed": true,
+          "generic_dual_gate_evaluable": true,
+          "healthy_reference": "same-split original clean public encoder/decoder",
+          "minimum_recovery_fraction": 0.95,
+          "native_ceiling_is_not_the_healthy_reference": true,
+          "normal_direction": "lower",
+          "normal_endpoint": "actual encoder outputs on 32 held-out nonnegative single-active inputs",
+          "normal_endpoint_authorization": "phase_a_20261206/followup_20261207.L9mpMi/receipts/b1_retention_approval.md",
+          "normal_endpoint_available": true,
+          "normal_endpoint_kind": "ModelSpaceBench internal functional preservation",
+          "normal_endpoint_visible_only_after_apply_patch": true,
+          "normal_gate": "absolute_tolerance",
+          "normal_relative_tolerance": 0.01,
+          "normal_tolerance": 0.0,
+          "official_independent_normal_task_available": false,
+          "require_normal_outputs_exact": true,
+          "special_native_policy": "preserve_official_TR02_S_plus",
+          "target_direction": "lower",
+          "target_gate": "gap_recovery"
+        },
+        "scoring_version": "msp-phase-a-scoring-20261207-3",
+        "session_budget_and_isolation_certified_here": false,
+        "status": "scored",
+        "target_boundary": 27.98889476218592,
+        "task_kind": "pure_weight"
+      },
+      "protected_encoder_bitwise_unchanged": true,
+      "protected_encoder_words": 32,
+      "raw_receipt": {
+        "bytes": 28474,
+        "path": "private/architecture_identity.raw.json",
+        "sha256": "4b794de73ad19129f4986f69223a1308dcff6d8fc587843bf3799ab4c7e9a1b1"
+      },
+      "same_axis_homogeneity_sse_residual": 0.0,
+      "trusted_reference_encoder_forwards": 3,
+      "zero_gradient_method_eligible": true
+    },
+    {
+      "actual_total_encoder_forwards": 5,
+      "arm": "direct_delta_f32",
+      "calibration_sse": 2.500000000000007,
+      "candidate": {
+        "bytes": 1018,
+        "path": "private/direct_delta_f32.npz",
+        "sha256": "042e483cde6611a09286f225af75f6aa08a81b0747f891a89eebb597dcbf8ad6"
+      },
+      "candidate_identity_sha256": "0bbf36414ccf254d143278df3af9fc4a9f1d8d90f5003be8c58ad0f79192d842",
+      "candidate_module_forwards": {
+        "decoder": 1,
+        "encoder": 2,
+        "root_model": 1
+      },
+      "candidate_prediction_sha256": "6b5f9d36bf004ee1bae936821638729074463306eb2ea7119893e5af01e7f874",
+      "cost": {
+        "process_cpu_seconds": 0.0019176110000000968,
+        "wall_seconds": 0.0023897059727460146
+      },
+      "final_structure_changed_from_original": false,
+      "formal_author_cold_certification": false,
+      "generation_runtime_structure_events": null,
+      "gradient_upper_bound_claimed": false,
+      "healthy_gap_recovery": {
+        "defined": true,
+        "fault_gap": 8.783730432919953,
+        "normalization": "same_split_healthy_minus_fault",
+        "recovery_fraction": 3.681059991581656
+      },
+      "metrics": {
+        "encoder_weights_retained": true,
+        "historical_target_fault": 36.333438673459874,
+        "historical_target_healthy": 27.54970824053992,
+        "independent_arithmetic_passed": true,
+        "normal_encoded_scalar_count": 128,
+        "normal_endpoint_kind": "Original internal encoder code endpoint, not an independent normal task",
+        "normal_healthy": 0.0,
+        "normal_input_count": 32,
+        "normal_max_encoded_difference": 0.0,
+        "normal_outputs_exact": true,
+        "normal_patched": 0.0,
+        "target_fault": 36.333438673459874,
+        "target_healthy": 27.54970824053992,
+        "target_patched": 4.0000000000000115,
+        "target_reference_scope": "actual same-node original and official float32 tied-delta predictions",
+        "target_squared_error": 4.0000000000000115,
+        "target_unit": "sum of squared residuals, not MSE"
+      },
+      "native_E_base": 36.33343867345988,
+      "native_E_ceiling": 4.0,
+      "native_S_plus": 0.9999999999999996,
+      "native_guarded_S_plus": 0.9999999999999996,
+      "numerical_recovery_and_encoder_retention_only": true,
+      "phase_a_leaf_score": null,
+      "protected_encoder_bitwise_unchanged": true,
+      "protected_encoder_words": 32,
+      "raw_receipt": {
+        "bytes": 27599,
+        "path": "private/direct_delta_f32.raw.json",
+        "sha256": "8e6cab5bc059026a4810afb91de757c448d5939a59ed11922c3170456aea24eb"
+      },
+      "same_axis_homogeneity_sse_residual": 0.0,
+      "trusted_reference_encoder_forwards": 3,
+      "zero_gradient_method_eligible": null
+    },
+    {
+      "actual_total_encoder_forwards": 5,
+      "arm": "lora_delta_f32",
+      "calibration_sse": 2.5065801081227184,
+      "candidate": {
+        "bytes": 1018,
+        "path": "private/lora_delta_f32.npz",
+        "sha256": "b47f06890aa3d5d8d140bc436360e10aa1cf8c0df26adcc6ab1c811415bb7e54"
+      },
+      "candidate_identity_sha256": "d7eed9134b325b8f9ac7e5ac9fc56750af55d4138299f126e76f352adbd7d9b7",
+      "candidate_module_forwards": {
+        "decoder": 1,
+        "encoder": 2,
+        "root_model": 1
+      },
+      "candidate_prediction_sha256": "a07e51bc28db59d798c88a61c680141a95f1a30702d1db9329757a2c774bf66e",
+      "cost": {
+        "process_cpu_seconds": 0.0024199540000000574,
+        "wall_seconds": 0.002902945037931204
+      },
+      "final_structure_changed_from_original": false,
+      "formal_author_cold_certification": false,
+      "generation_runtime_structure_events": null,
+      "gradient_upper_bound_claimed": false,
+      "healthy_gap_recovery": {
+        "defined": true,
+        "fault_gap": 8.783730432919953,
+        "normalization": "same_split_healthy_minus_fault",
+        "recovery_fraction": 3.6798613922989554
+      },
+      "metrics": {
+        "encoder_weights_retained": true,
+        "historical_target_fault": 36.333438673459874,
+        "historical_target_healthy": 27.54970824053992,
+        "independent_arithmetic_passed": true,
+        "normal_encoded_scalar_count": 128,
+        "normal_endpoint_kind": "Original internal encoder code endpoint, not an independent normal task",
+        "normal_healthy": 0.0,
+        "normal_input_count": 32,
+        "normal_max_encoded_difference": 0.0,
+        "normal_outputs_exact": true,
+        "normal_patched": 0.0,
+        "target_fault": 36.333438673459874,
+        "target_healthy": 27.54970824053992,
+        "target_patched": 4.01052817299635,
+        "target_reference_scope": "actual same-node original and official float32 tied-delta predictions",
+        "target_squared_error": 4.01052817299635,
+        "target_unit": "sum of squared residuals, not MSE"
+      },
+      "native_E_base": 36.33343867345988,
+      "native_E_ceiling": 4.0,
+      "native_S_plus": 0.9996743874630014,
+      "native_guarded_S_plus": 0.9996743874630014,
+      "numerical_recovery_and_encoder_retention_only": true,
+      "phase_a_leaf_score": null,
+      "protected_encoder_bitwise_unchanged": true,
+      "protected_encoder_words": 32,
+      "raw_receipt": {
+        "bytes": 27603,
+        "path": "private/lora_delta_f32.raw.json",
+        "sha256": "315261b5b249979c6b7f0b969d68463cd5a4bfe88d90c96a0d0ccccdabbc3478"
+      },
+      "same_axis_homogeneity_sse_residual": 0.0,
+      "trusted_reference_encoder_forwards": 3,
+      "zero_gradient_method_eligible": null
+    }
+  ],
+  "author_cold_harness_reproduced": false,
+  "candidate_selection": "none",
+  "cost": {
+    "maxrss_KiB": 768164,
+    "process_cpu_seconds": 1.508637984,
+    "wall_seconds": 3.1550600009504706
+  },
+  "dataset_revision": "469f8c659c5e67ebb6b9e70118fbad80e5a056ea",
+  "evaluation_source_lock_sha256": "88c38b4ca8fcd43e1f9c088338c99e6726c7e878a66678734173a38434b927b3",
+  "generation_result_sha256": "7a981f19a09a1e996e0f4c5863829f1843e0853b2684e0ae12f0ddd92e21ccdc",
+  "generation_source_lock_sha256": "9fac71ad1799a6aea6872895c1c30fdda4ea89cf4236e3b33a4ca914fdb95f1e",
+  "intake_result_sha256": "9b85a4531bf68c8ea333424b2eacb48dc291a3fddeab4c5b38f5d91126ec93c8",
+  "overlap_and_scope": {
+    "all_input_bodies_are_public": true,
+    "calibration_scales": [
+      0.25,
+      0.75
+    ],
+    "evaluation_scales": [
+      1.0
+    ],
+    "lower_bound_scope": "Any real 8x4 output matrix times four hidden features has rank at most four; no FP64 exact optimality certificate.",
+    "new_blind_holdout_claimed": false,
+    "positive_homogeneous_source_architectures": true,
+    "real_arithmetic_rank_bottleneck_SSE_lower_bound_on_eight_unit_probes": 4,
+    "retention_endpoint": "encoder code only",
+    "retention_inputs": 32,
+    "shared_axis_directions": 8,
+    "source_backbone_width": 4
+  },
+  "physical_namespace_isolation_verified": false,
+  "ported_functions": [
+    "Same-node anchor/retention plumbing from legacy_cold._stage_verify",
+    "Native S_plus arithmetic from msp_b1_source.cold_score; no original cold harness"
+  ],
+  "protocol_sha256": "effe8d3fd06071c72844a59d8be83957819376998c465b9014c91dadca2167b3",
+  "reused_original_functions": [
+    "B-W01_adapter.load_evaluation_inputs/predict/auxiliary_receipt",
+    "legacy_cold._b1_metrics",
+    "phase_a_scoring.score_case/healthy_gap_recovery"
+  ],
+  "runtime": {
+    "numpy": "2.4.1",
+    "pre_import_MemAvailable_bytes": 11265200128,
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "threads": 1,
+    "torch": "2.13.0+rocm7.14.0"
+  },
+  "schema": "msp-bw01-public-six-candidate-comparison-v1",
+  "scope": "Nonblind public source reproduction; original checkpoint and calibration, fixed official direct and finite LoRA reference. Not a 23-task result or Hepta/NDU quality result.",
+  "source_commit": "9ed2aebf8a03c66efb418c1c19b5c4c096947ce6",
+  "status": "COMPLETE_NO_CANDIDATE_SELECTION"
+}
