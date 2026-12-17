@@ -1,5 +1,24 @@
 # 递归 NDU、多输出生成与实际执行：当前状态
 
+## 2026-12-17 16:44 纽约：首次训练成功退出，但未取得目标收益
+
+[首轮原日志与结果](global_ndu_20261216/policy_only_training/results/actions_50148127313/)已取得。run50148127313/job154638181071在固定75efa615源上执行了512条训练、一次更新、candidate与incumbent各1024条fresh评价、16次真实static STOP；实际执行发生在21:34 UTC，root于21:41首次读取数值。原job全部steps成功，原artifact17166970556为950629B、108-file上传，SHA4364a898bd901874fcf77c94ce4043328ed8a84369b6cd4bfcc8ea497faf7059。
+
+| 实际描述统计 | Incumbent | Candidate | Static STOP |
+| --- | ---: | ---: | ---: |
+| mean quality | .7591493298882879 | .7597908184215111 | .7953921243924478 |
+| mean complete cost | .10687500000000001 | .10690429687500003 | .04 |
+| mean utility | .5209133912527438 | .5213081062490933 | .5866760644788783 |
+| descriptive CE plug-in | .6479464659111015 | .6485678466360659 | .7553921243924477 |
+
+**Candidate仅比incumbent的utility均值高0.0003947149963494965，比static低0.06536795822978506。** 原两个下界均为负，paired numeric error为null，accepted=false。这里闭合的是首次训练和完整评价的实际运行；总体改善、自然媒体收益与全局最优并未闭合。原负结果不删除，不用补训或换seed覆盖。
+
+当前已归档原645行日志及明确标记的log-derived summary；原ZIP内部参数、梯度、完整轨迹和资源receipt尚待独立posthoc读取。不能以外层约11秒的日志间隔代替child CPU/RSS回执。此前已固定的lambda500解析候选独立于本次SGD候选，严格coarse积分尚在准备，未读取结果后修改其参数或网格。
+
+21:40附近对其他主线的新读取也更新了HIA状态：Hepta为dc7c2d68440cc030426054e19665b6f20a85290a，Runtime为2df89bbe46897e5de35e67a1c95d46047f260afc。Runtime默认源码catalog现为12工具并含hia_slot_status，旧C703族仍11；此前源缺项已在该新默认源闭合。当前会话工具表仍未出现该工具，不能把源码合入视为本会话部署成功。Hepta新增v5模块编译器及工作区开发源；本次文件差异清单没有新增浮点超越函数、tensor或GPU算子。
+
+Runtime原07dc候选返回五个PR workflow全部success；新main的Runtime CI与Audited仍in_progress。Hepta新main formal workflow成功、Core-only仍in_progress。具体旧测试数量不转记到新head。原priority只读取回run50151721572仍queued，原I1–I5内层错误待恢复。
+
 ## 2026-12-17 16:32 纽约：真实标量验证与受限策略价值计算
 
 本次更新基于21:32 UTC附近的实际观测。更早各节按原时点保留；本节区分已执行数值检查、已审源码、尚排队的训练与未得到的科学收益。
