@@ -1,0 +1,178 @@
+name: NDU research formatting engineering
+
+on:
+  push:
+    branches:
+      - research/ndu-controlled-generation-20261213
+    paths:
+      - experiments/multimodal_output_portfolio/control/continuation_20261217/format/RUN_FORMAT_20261217.json
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ndu-research-format-engineering
+  cancel-in-progress: false
+
+jobs:
+  repository-format:
+    if: github.repository == 'TrillionniumFoundation/hepta-private-ci'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      PYTHONUNBUFFERED: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      NDU_FORMAT_ROOT: experiments/multimodal_output_portfolio/control/continuation_20261217/format
+      NDU_FORMAT_BASE: 'b99de85284d9418af4c71a46c7bc0e14bdbfc6f1'
+    steps:
+      - name: Read the exact source commit
+        id: checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 64
+          fetch-tags: false
+          lfs: false
+          submodules: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /justfile
+            /scripts/format.py
+            /scripts/just-shell.py
+            /scripts/pyproject.toml
+            /scripts/uv.lock
+            /codex-rs/rust-toolchain.toml
+            /.github/workflows/ndu-research-format-engineering.yml
+            /experiments/multimodal_output_portfolio/control/continuation_20261217/format/
+            /experiments/multimodal_output_portfolio/control/global_ndu_20261216/
+            /experiments/multimodal_output_portfolio/control/renewal/initial_gap_20261217/
+            /experiments/multimodal_output_portfolio/control/renewal/torch_adapter_20261216/requirements_cpu.lock
+            /experiments/multimodal_output_portfolio/control/real_backbone/muni_natural_quality/audit/clip_recovery_20261217/
+      - name: Set the pinned CPython version
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: '3.12.16'
+          architecture: x64
+          check-latest: false
+      - name: Verify and preserve the exact formatting inputs
+        id: inputs
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, platform, subprocess, traceback
+          from pathlib import Path
+          repo = Path.cwd()
+          out = Path(os.environ["RUNNER_TEMP"]) / "ndu-research-format-engineering"
+          out.mkdir()
+          manifest_path = repo / os.environ["NDU_FORMAT_ROOT"] / "RUN_FORMAT_20261217.json"
+          report = {"status": "pending", "files": [], "oracle_executed": False, "model_executed": False}
+          try:
+              raw_manifest = manifest_path.read_bytes()
+              (out / manifest_path.name).write_bytes(raw_manifest)
+              manifest = json.loads(raw_manifest)
+              assert manifest["format_base"] == os.environ["NDU_FORMAT_BASE"]
+              assert platform.python_version() == "3.12.16"
+              commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+              assert commit == os.environ["GITHUB_SHA"]
+              report.update(commit=commit, format_base=manifest["format_base"], scope=manifest["scope"])
+              required = {"justfile", "scripts/format.py", "scripts/just-shell.py", "codex-rs/rust-toolchain.toml"}
+              assert required <= manifest["files"].keys()
+              changed = subprocess.check_output([
+                  "git", "diff", "--name-only", "--diff-filter=ACDMRT", "--no-renames",
+                  "-z", manifest["format_base"], "HEAD", "--"
+              ]).decode().split("\0")
+              changed = [name for name in changed if name]
+              (out / "changed_paths.json").write_text(json.dumps(changed, indent=2) + "\n")
+              research_python = [name for name in changed if name.startswith("experiments/") and name.endswith((".py", ".pyi"))]
+              assert set(research_python) <= manifest["files"].keys(), "Unpinned changed research Python"
+              for name, expected in sorted(manifest["files"].items()):
+                  relative = Path(name)
+                  assert not relative.is_absolute() and ".." not in relative.parts
+                  path = repo / relative
+                  assert path.resolve().is_relative_to(repo.resolve()) and not path.is_symlink()
+                  raw = path.read_bytes()
+                  observed = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+                  target = out / "source" / relative
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  target.write_bytes(raw)
+                  report["files"].append({"path": name, "expected_git_blob": expected, "observed_git_blob": observed,
+                                          "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()})
+                  assert observed == expected, name
+              report["status"] = "passed"
+              print("Exact source pins and all changed research Python verified; no scientific execution.")
+          except BaseException:
+              report.update(status="failed", error=traceback.format_exc())
+              raise
+          finally:
+              (out / "source_verification.json").write_text(json.dumps(report, indent=2) + "\n")
+          PY
+      - name: Install the pinned repository command runner
+        uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.51.0
+      - name: Run the repository formatting entry point and inspect its diff
+        id: format
+        working-directory: codex-rs
+        shell: bash
+        run: |
+          out="$RUNNER_TEMP/ndu-research-format-engineering"
+          just --version >"$out/just_version.stdout" 2>"$out/just_version.stderr"
+          if [ "$(cat "$out/just_version.stdout")" != "just 1.51.0" ]; then exit 2; fi
+          set +e
+          just fmt --base "$NDU_FORMAT_BASE" >"$out/fmt.stdout" 2>"$out/fmt.stderr"
+          format_exit=$?
+          printf '%s\n' "$format_exit" >"$out/fmt.exitcode"
+          git diff --exit-code >"$out/diff.stdout" 2>"$out/diff.stderr"
+          diff_exit=$?
+          printf '%s\n' "$diff_exit" >"$out/diff.exitcode"
+          cat "$out/fmt.stdout" "$out/fmt.stderr" "$out/diff.stdout" "$out/diff.stderr"
+          if [ "$format_exit" -ne 0 ]; then exit "$format_exit"; fi
+          exit "$diff_exit"
+      - name: Record the actual outcome and complete artifact identities
+        if: always()
+        shell: bash
+        env:
+          NDU_INPUTS_OUTCOME: ${{ steps.inputs.outcome }}
+          NDU_FORMAT_OUTCOME: ${{ steps.format.outcome }}
+          NDU_CHECKOUT_OUTCOME: ${{ steps.checkout.outcome }}
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, platform
+          from pathlib import Path
+          out = Path(os.environ["RUNNER_TEMP"]) / "ndu-research-format-engineering"
+          out.mkdir(exist_ok=True)
+          def exit_code(name):
+              path = out / name
+              return int(path.read_text()) if path.is_file() else None
+          receipt = {
+              "schema": "hepta.research-format-engineering.v1",
+              "commit": os.environ["GITHUB_SHA"], "run_id": os.environ["GITHUB_RUN_ID"],
+              "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"], "python": platform.python_version(),
+              "format_base": os.environ["NDU_FORMAT_BASE"], "working_directory": "codex-rs",
+              "commands": [["just", "fmt", "--base", os.environ["NDU_FORMAT_BASE"]], ["git", "diff", "--exit-code"]],
+              "checkout_outcome": os.environ["NDU_CHECKOUT_OUTCOME"],
+              "source_verification_outcome": os.environ["NDU_INPUTS_OUTCOME"],
+              "format_step_outcome": os.environ["NDU_FORMAT_OUTCOME"],
+              "format_exit_code": exit_code("fmt.exitcode"), "diff_exit_code": exit_code("diff.exitcode"),
+              "scope": "Repository-selected formatting only. An empty owning-formatter set is not a claim that Ruff formatted experiments.",
+              "oracle_executed": False, "model_executed": False, "scientific_trial": False
+          }
+          (out / "execution_receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          rows = [{"path": str(path.relative_to(out)), "bytes": path.stat().st_size,
+                   "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+                  for path in sorted(out.rglob("*")) if path.is_file() and path.name != "artifact_manifest.json"]
+          (out / "artifact_manifest.json").write_text(json.dumps({"files": rows}, indent=2) + "\n")
+          print(json.dumps(receipt))
+          PY
+      - name: Preserve source, formatting output and failure evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ndu-research-format-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ndu-research-format-engineering/
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 6
+          overwrite: false
+
