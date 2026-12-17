@@ -507,6 +507,16 @@ pub enum McpElicitationStringFormat {
     DateTime,
 }
 
+// Keep JSON numbers exact on the wire without advertising a floating-point format.
+#[cfg(test)]
+fn nullable_json_number_schema(
+    generator: &mut schemars::r#gen::SchemaGenerator,
+) -> schemars::schema::Schema {
+    let mut schema = generator.subschema_for::<Option<f64>>().into_object();
+    schema.format = None;
+    schema.into()
+}
+
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq, JsonSchema, TS)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 #[ts(export_to = "v2/")]
@@ -521,15 +531,15 @@ pub struct McpElicitationNumberSchema {
     #[ts(optional)]
     pub description: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    #[schemars(with = "Option<f64>")]
+    #[schemars(default, schema_with = "nullable_json_number_schema")]
     #[ts(optional, type = "number")]
     pub minimum: Option<JsonNumber>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    #[schemars(with = "Option<f64>")]
+    #[schemars(default, schema_with = "nullable_json_number_schema")]
     #[ts(optional, type = "number")]
     pub maximum: Option<JsonNumber>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    #[schemars(with = "Option<f64>")]
+    #[schemars(default, schema_with = "nullable_json_number_schema")]
     #[ts(optional, type = "number")]
     pub default: Option<JsonNumber>,
 }
