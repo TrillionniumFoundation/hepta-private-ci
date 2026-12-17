@@ -20,3 +20,13 @@ exports_files([
     "cargo_fd_build.rs",
     "cargo_fd_elf.rs",
 ])
+
+filegroup(
+    name = "ndu_fixed_original",
+    srcs = [
+        "tests/fixtures/ndu_pareto/fixed.rs.txt",
+        "tests/fixtures/ndu_pareto/fixed_tests.rs",
+    ],
+    visibility = ["//visibility:public"],
+)
+

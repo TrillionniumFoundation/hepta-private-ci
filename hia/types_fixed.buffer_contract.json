@@ -1,7 +1,7 @@
 {
   "schema": "codex.hia.types-fixed-buffer-contract.v1",
-  "source_sha256": "00d9d2ecdfba58ab2933c5f7190d578ce59e32efcba880ef125457c0d99cf2a1",
-  "source_bytes": 13579,
+  "source_sha256": "94a5c4ede2749fc9cfe101cf10c626ef40c3c322c738dc5b6dc10d0de185539b",
+  "source_bytes": 14400,
   "source_authority": {
     "revision": "5d2675d280af50bc653fcd5dddec83af27f2c699",
     "path": "codex-rs/hepta-types/src/fixed.rs",
@@ -28,7 +28,8 @@
       "2": "signed product divided by 2^32 toward zero, using complete 128-bit intermediate precision",
       "3": "signed a multiplied by 2^32 then divided by b toward zero",
       "4": "signed clamp(a,b,c)",
-      "5": "probability in [0,2^32]"
+      "5": "probability in [0,2^32]",
+      "6": "signed product divided by 2^32 with round-to-nearest ties-to-even, using complete 128-bit intermediate precision"
     },
     "canonical_unused_words": "c=0 except clamp; b=0 for probability"
   },
@@ -55,5 +56,19 @@
     "source_unchanged": true,
     "workspace_unchanged": true,
     "output_unchanged_on_abi_rejection": true
+  },
+  "arithmetic_profiles": {
+    "0..5": "fixed-q32-toward-zero-v1",
+    "6": "signed-q32-nearest-ties-even-v1"
+  },
+  "ties_even_authority": {
+    "revision": "abf7367b744829bf0fc1a052c756e7e2549de821",
+    "current_baseline": "1ab482d98ad848f0f024a77a5278b6b9311757c4",
+    "path": "codex-rs/hepta-ndu/src/fixed.rs",
+    "git_blob": "eb6b1fe339c7ebdfc2d647cebebd899e7a0a507a",
+    "bytes": 935,
+    "sha256": "f400db811f757422339f5800de2451a7250bc582726c70c617138461ea52ead2",
+    "fixture": "hia/tests/fixtures/ndu_pareto/fixed.rs.txt",
+    "original_manifest": "hia/tests/fixtures/ndu_pareto/original.json"
   }
 }
