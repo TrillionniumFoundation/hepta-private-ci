@@ -6,12 +6,17 @@ impl AgentdIntelligenceProductRunnerV1 {
     pub fn new(
         authority_file: PathBuf,
         authority_verifier: IntelligenceAuthorityVerifierV1,
+        authority_rollback: std::sync::Arc<IntelligenceAuthorityRollbackGuardV1>,
     ) -> Result<Self, AgentdIntelligenceProductError> {
         if !authority_file.is_absolute()
             || authority_verifier.signer_id.is_empty()
             || authority_verifier.signer_id.len() > 128
             || authority_verifier.signer_id.as_bytes().contains(&0)
-            || VerifyingKey::from_bytes(&authority_verifier.verifying_key).is_err()
+            || authority_verifier.signer_key_epoch == 0
+            || !VerifyingKey::from_bytes(&authority_verifier.verifying_key)
+                .is_ok_and(|key| !key.is_weak())
+            || authority_file == authority_rollback.path()
+            || authority_rollback.current().is_err()
         {
             return Err(AgentdIntelligenceProductError::InvalidAuthorityVerifier);
         }
@@ -21,6 +26,7 @@ impl AgentdIntelligenceProductRunnerV1 {
             )),
             authority_file,
             authority_verifier,
+            authority_rollback,
             evaluation_trust: None,
             worker_telemetry: std::sync::Arc::new(
                 crate::intelligence_observability::AgentdIntelligenceWorkerTelemetryV1::new(
@@ -150,6 +156,7 @@ impl AgentdIntelligenceProductRunnerV1 {
         };
         let authority_file = self.authority_file.clone();
         let authority_verifier = self.authority_verifier.clone();
+        let authority_rollback = std::sync::Arc::clone(&self.authority_rollback);
         let evaluation_session = match inputs.signed_evaluation.take() {
             None => None,
             Some(signed) => {
@@ -160,6 +167,7 @@ impl AgentdIntelligenceProductRunnerV1 {
                 let mut oracle = FileBackedFreshnessOracleV1::new(
                     authority_file.clone(),
                     authority_verifier.clone(),
+                    std::sync::Arc::clone(&authority_rollback),
                 );
                 let owner_id = StableId::new("learning.eval")
                     .map_err(|_| AgentdIntelligenceProductError::InvalidAuthorityVerifier)?;
@@ -197,7 +205,11 @@ impl AgentdIntelligenceProductRunnerV1 {
             }
             let commitment_request = request.clone();
             let mut ports = AgentdOwnerPortsV1::new(inputs, evaluation_session);
-            let mut oracle = FileBackedFreshnessOracleV1::new(authority_file, authority_verifier);
+            let mut oracle = FileBackedFreshnessOracleV1::new(
+                authority_file,
+                authority_verifier,
+                authority_rollback,
+            );
             // Reuse the existing absolute-window continuation without pausing or
             // rerunning any owner stage. Each stage retains its original budget.
             match durable_window {
@@ -248,6 +260,7 @@ impl AgentdIntelligenceProductRunnerV1 {
                 let mut oracle = FileBackedFreshnessOracleV1::new(
                     self.authority_file.clone(),
                     self.authority_verifier.clone(),
+                    std::sync::Arc::clone(&self.authority_rollback),
                 );
                 validate_current_snapshot(&snapshot, &mut oracle)
                     .map_err(AgentdIntelligenceProductError::Canonical)?;
@@ -460,6 +473,7 @@ impl AgentdIntelligenceProductRunnerV1 {
         let mut oracle = FileBackedFreshnessOracleV1::new(
             self.authority_file.clone(),
             self.authority_verifier.clone(),
+            std::sync::Arc::clone(&self.authority_rollback),
         );
         validate_current_snapshot(&snapshot, &mut oracle)
             .map_err(AgentdIntelligenceLedgerError::Currentness)?;
@@ -487,6 +501,7 @@ impl AgentdIntelligenceProductRunnerV1 {
         let mut oracle = FileBackedFreshnessOracleV1::new(
             self.authority_file.clone(),
             self.authority_verifier.clone(),
+            std::sync::Arc::clone(&self.authority_rollback),
         );
         validate_current_snapshot(&pending.snapshot, &mut oracle)
             .map_err(AgentdIntelligenceLedgerError::Currentness)?;

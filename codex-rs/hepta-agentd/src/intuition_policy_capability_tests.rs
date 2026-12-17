@@ -24,7 +24,6 @@ use crate::AgentdError;
 use crate::AgentdIdentity;
 use crate::AgentdIntelligenceInvocationProviderV1;
 use crate::AgentdIntelligenceInvocationV1;
-use crate::AgentdIntelligenceProductRunnerV1;
 use crate::AgentdIntuitionPolicyHostV1;
 use crate::AgentdIntuitionPolicyPinsV1;
 use crate::AgentdMethod;
@@ -111,11 +110,12 @@ impl StateFixture {
 
     fn attach_runner(&self) -> Result<()> {
         let key = SigningKey::from_bytes(&[41; 32]);
-        let runner = AgentdIntelligenceProductRunnerV1::new(
+        let runner = crate::intelligence_authority_test_support::fixture_runner(
             self.root.path().join("intelligence-authority.json"),
             IntelligenceAuthorityVerifierV1 {
                 signer_id: "authority.owner".to_string(),
                 verifying_key: key.verifying_key().to_bytes(),
+                signer_key_epoch: 1,
             },
         )?;
         self.state

@@ -2,6 +2,7 @@ use std::path::PathBuf;
 
 use codex_hepta_agentd::AgentdConfig;
 use codex_hepta_agentd::AgentdIntelligenceProductRunnerV1;
+use codex_hepta_agentd::IntelligenceAuthorityRollbackGuardV1;
 use codex_hepta_agentd::IntelligenceAuthorityVerifierV1;
 use codex_hepta_agentd::load_plasticity_process_bootstrap_v1;
 use codex_hepta_types::Digest32;
@@ -22,6 +23,10 @@ fn main() -> anyhow::Result<()> {
             let mut intelligence_authority_file = None;
             let mut intelligence_authority_signer = None;
             let mut intelligence_authority_verifying_key = None;
+            let mut intelligence_authority_key_epoch = None;
+            let mut intelligence_authority_rollback_file = None;
+            let mut intelligence_authority_initial_epoch = None;
+            let mut intelligence_authority_initial_manifest_digest = None;
             let mut plasticity_bootstrap_descriptor: Option<PathBuf> = None;
             let mut plasticity_bootstrap_descriptor_digest: Option<Digest32> = None;
             let mut objective_profile = None;
@@ -76,6 +81,41 @@ fn main() -> anyhow::Result<()> {
                         "duplicate --intelligence-authority-verifying-key"
                     );
                     intelligence_authority_verifying_key = Some(parse_verifying_key_hex(path)?);
+                } else if flag == "--intelligence-authority-key-epoch" {
+                    anyhow::ensure!(
+                        intelligence_authority_key_epoch.is_none(),
+                        "duplicate --intelligence-authority-key-epoch"
+                    );
+                    intelligence_authority_key_epoch = Some(parse_positive_epoch(path)?);
+                } else if flag == "--intelligence-authority-rollback-file" {
+                    anyhow::ensure!(
+                        intelligence_authority_rollback_file.is_none(),
+                        "duplicate --intelligence-authority-rollback-file"
+                    );
+                    intelligence_authority_rollback_file = Some(PathBuf::from(path));
+                } else if flag == "--intelligence-authority-initial-epoch" {
+                    anyhow::ensure!(
+                        intelligence_authority_initial_epoch.is_none(),
+                        "duplicate --intelligence-authority-initial-epoch"
+                    );
+                    intelligence_authority_initial_epoch = Some(parse_positive_epoch(path)?);
+                } else if flag == "--intelligence-authority-initial-manifest-digest" {
+                    anyhow::ensure!(
+                        intelligence_authority_initial_manifest_digest.is_none(),
+                        "duplicate --intelligence-authority-initial-manifest-digest"
+                    );
+                    let digest = path
+                        .into_string()
+                        .map_err(|_| anyhow::anyhow!("intelligence floor digest must be UTF-8"))?
+                        .parse::<Digest32>()
+                        .map_err(|error| {
+                            anyhow::anyhow!("invalid intelligence floor digest: {error}")
+                        })?;
+                    anyhow::ensure!(
+                        !digest.is_zero(),
+                        "intelligence floor digest must be nonzero"
+                    );
+                    intelligence_authority_initial_manifest_digest = Some(digest);
                 } else if flag == "--objective-profile-file" {
                     anyhow::ensure!(
                         objective_profile.is_none(),
@@ -117,21 +157,42 @@ fn main() -> anyhow::Result<()> {
                 intelligence_authority_file,
                 intelligence_authority_signer,
                 intelligence_authority_verifying_key,
+                intelligence_authority_key_epoch,
+                intelligence_authority_rollback_file,
+                intelligence_authority_initial_epoch,
+                intelligence_authority_initial_manifest_digest,
             ) {
-                (None, None, None) => {}
-                (Some(path), Some(signer_id), Some(verifying_key)) => {
+                (None, None, None, None, None, None, None) => {}
+                (
+                    Some(path),
+                    Some(signer_id),
+                    Some(verifying_key),
+                    Some(key_epoch),
+                    Some(rollback_file),
+                    Some(initial_epoch),
+                    Some(initial_manifest_digest),
+                ) => {
+                    // These are host-owned inputs. Never derive a new checkpoint
+                    // from the candidate manifest or silently reset a missing floor.
+                    let rollback = Arc::new(IntelligenceAuthorityRollbackGuardV1::open(
+                        &rollback_file,
+                        initial_epoch,
+                        initial_manifest_digest,
+                    )?);
                     let runner = AgentdIntelligenceProductRunnerV1::new(
                         path,
                         IntelligenceAuthorityVerifierV1 {
                             signer_id,
                             verifying_key,
+                            signer_key_epoch: key_epoch,
                         },
+                        rollback,
                     )?;
                     config = config.with_intelligence_product_runner(Arc::new(runner))?;
                 }
                 _ => {
                     return Err(anyhow::anyhow!(
-                        "--intelligence-authority-file, --intelligence-authority-signer and --intelligence-authority-verifying-key must be supplied together"
+                        "intelligence authority requires file, signer, verifying-key, key-epoch, rollback-file, initial-epoch and initial-manifest-digest together"
                     ));
                 }
             }
@@ -203,4 +264,14 @@ fn parse_verifying_key_hex(value: OsString) -> anyhow::Result<[u8; 32]> {
             .map_err(|_| anyhow::anyhow!("invalid intelligence verifying key hex"))?;
     }
     Ok(output)
+}
+
+fn parse_positive_epoch(value: OsString) -> anyhow::Result<u64> {
+    let epoch = value
+        .into_string()
+        .map_err(|_| anyhow::anyhow!("intelligence epoch must be UTF-8"))?
+        .parse::<u64>()
+        .map_err(|error| anyhow::anyhow!("invalid intelligence epoch: {error}"))?;
+    anyhow::ensure!(epoch != 0, "intelligence epoch must be nonzero");
+    Ok(epoch)
 }
