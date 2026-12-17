@@ -61,6 +61,10 @@ mod historical_append;
 pub use historical_append::HistoricalAppendReceiptV1;
 pub use historical_append::HistoricalAppendStateV1;
 
+#[path = "retrieval_projection.rs"]
+mod retrieval_projection;
+pub use retrieval_projection::VerifiedRetrievalAssignmentV1;
+
 const MAX_PRODUCTION_CANDIDATES: usize = 128;
 
 #[derive(Clone, Debug, Eq, PartialEq)]
