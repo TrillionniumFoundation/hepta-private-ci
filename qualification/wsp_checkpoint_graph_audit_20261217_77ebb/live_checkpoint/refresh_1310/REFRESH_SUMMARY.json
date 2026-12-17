@@ -1,0 +1,228 @@
+{
+  "schema": "wsp77ebb.pocket4.readonly.refresh-public-summary.v1",
+  "observed_utc": {
+    "state": "2026-12-17T18:10:14.367084+00:00",
+    "candidate": "2026-12-17T18:14:26.852127+00:00"
+  },
+  "observed_america_new_york": {
+    "state": "2026-12-17 13:10:14 EST",
+    "candidate": "2026-12-17 13:14:26 EST"
+  },
+  "read_scope": "One current state snapshot plus one targeted candidate artifact-layout correction. No new model input, inference, training, broker query or deployment.",
+  "source_evidence": {
+    "snapshot_source_sha256": "249c9ec53c822ee950bb5a73f107c5642088e9d28e9f1544bb271728ea51d1af",
+    "candidate_source_sha256": "1d301fb307c4f94dc33ada658580335f8ffdeded1512c6718bdf4587f2accd8f",
+    "snapshot_payload_sha256": "0969fd5bea1d1ade7ddaf1e1c809e28ad7f315be32dfeb28c6edfa4466fa6f21",
+    "candidate_payload_sha256": "d16cfe9ddf0cfe50a29b31abcff28739364304125b57705f0bef541c5c6bafe3",
+    "bridge_raw_sha256": "d5b685099980fdd26a1185b495cc744ad0620bd0e667d577240bb8f88508004c",
+    "candidate_bridge_raw_sha256": "891f1ca17a07ebb43e3db2ae7dafb4f1395354653512394cc423a7e0865f8c4c"
+  },
+  "jobs": {
+    "published_counts": {
+      "ADMITTED": 0,
+      "COMPLETED": 114,
+      "FAILED": 2,
+      "RUNNING": 0
+    },
+    "state": "HOLD_NEW_TRAINING_FORWARD_WINDOW",
+    "reason": "TRAINING_AND_FORWARD_WINDOW_DO_NOT_FIT",
+    "current_blockers": [
+      "HOST_AVAILABLE_MEMORY_BELOW_8GIB",
+      "TRAINING_AND_FORWARD_WINDOW_DO_NOT_FIT"
+    ],
+    "next_training_utc": "2026-12-17T22:15:00Z",
+    "next_training_america_new_york": "2026-12-17 17:15 EST",
+    "calendar_eligibility_is_not_worker_or_data_admission": true,
+    "training_data_refresh_performed": false,
+    "control_file_sha256": "1d6de6d2878a771c92cef2d076280b6dfb151baf1577ef297b13b6b0444b7837"
+  },
+  "services": [
+    {
+      "unit": "heptatrader-execution.service",
+      "state": "activating",
+      "substate": "auto-restart",
+      "pid": 0,
+      "exec_status": 6,
+      "restarts": 37838
+    },
+    {
+      "unit": "heptatrader-gateway.service",
+      "state": "active",
+      "substate": "running",
+      "pid": 330646,
+      "exec_status": 0,
+      "restarts": 4753
+    },
+    {
+      "unit": "heptatrader-laya-evaluator.service",
+      "state": "active",
+      "substate": "running",
+      "pid": 3209,
+      "exec_status": 0,
+      "restarts": 0
+    },
+    {
+      "unit": "heptatrader-laya-feed.service",
+      "state": "active",
+      "substate": "running",
+      "pid": 2111034,
+      "exec_status": 0,
+      "restarts": 0
+    },
+    {
+      "unit": "heptatrader-laya-trainer.service",
+      "state": "active",
+      "substate": "running",
+      "pid": 3298,
+      "exec_status": 0,
+      "restarts": 0
+    },
+    {
+      "unit": "heptatrader-learning-source-health.service",
+      "state": "active",
+      "substate": "running",
+      "pid": 3214,
+      "exec_status": 0,
+      "restarts": 0
+    }
+  ],
+  "trainer_evaluator_processes": [
+    {
+      "children": [],
+      "cwd": "/home/alex/.local/share/heptatrader/laya-resident/releases/08082d837b9c3d27ed2dc8dd1c87250536880120abec26a9861f983e7c08e223",
+      "name": "python",
+      "pid": 3209,
+      "ppid": 2744,
+      "rss": "20404 kB",
+      "starttime_ticks": "723",
+      "state": "S (sleeping)",
+      "stime_ticks": 536978,
+      "threads": 1,
+      "torch_or_hip_mapped": false,
+      "utime_ticks": 1792459,
+      "wchan": "hrtimer_nanosleep"
+    },
+    {
+      "children": [],
+      "cwd": "/home/alex/.local/share/heptatrader/laya-resident/releases/08082d837b9c3d27ed2dc8dd1c87250536880120abec26a9861f983e7c08e223",
+      "name": "python",
+      "pid": 3298,
+      "ppid": 2744,
+      "rss": "509408 kB",
+      "starttime_ticks": "728",
+      "state": "S (sleeping)",
+      "stime_ticks": 965912,
+      "threads": 1,
+      "torch_or_hip_mapped": false,
+      "utime_ticks": 33447301,
+      "wchan": "hrtimer_nanosleep"
+    }
+  ],
+  "gpu_instantaneous": [
+    {
+      "gpu_busy_percent": "0",
+      "mem_info_gtt_used": "2083966976",
+      "mem_info_vram_used": "501862400",
+      "path": "/sys/class/drm/card1/device"
+    }
+  ],
+  "checkpoint": {
+    "job_directories": 116,
+    "completed_candidate_records_at_job_root_or_artifact": 114,
+    "latest_candidate_id": "8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a",
+    "latest_candidate_json_sha256": "4e394fc98e2cce78629ca38f024b403f9fbcf236f5c521167a1dd6861e0ca6a9",
+    "latest_adapter_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+    "latest_adapter_bytes": 9988,
+    "latest_adapter_tensors": 6,
+    "latest_adapter_factor_scalars": 2379,
+    "latest_adapter_matches_morning_full_sha": true,
+    "latest_candidate_status": "REQUIRES_INDEPENDENT_FUTURE_EVALUATION",
+    "configured_parent_id": "76d6b1bf3d1b00505277c88a6d93159f3f17fe2511a65f21fc99647cf56b8ff6",
+    "configured_parent_adapter_sha256": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73",
+    "configured_parent_adapter_bytes": 9572,
+    "configured_parent_tensor_count": 4,
+    "configured_parent_factor_scalars": 2313,
+    "configured_parent_matches_morning_full_sha": true,
+    "base_bytes": 643835514,
+    "base_tensor_count": 170,
+    "base_tensor_scalars_including_buffers": 321908998,
+    "temperature_buffer_scalars": 3,
+    "base_scalar_count_excluding_known_temperature_buffer": 321908995,
+    "runtime_named_parameters_not_enumerated": true,
+    "base_metadata_and_header_match_morning": true,
+    "base_header_sha256": "22ab94329063133fdd2944997b906bb6076d2cfd3e43eb05d7ea92187e9c3984",
+    "prior_base_full_sha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+    "base_full_sha256_freshly_recomputed": false,
+    "base_full_bytes_hashed": 0
+  },
+  "source_readiness": {
+    "at_ms": 1797531010481,
+    "automatic_trial_registration": false,
+    "counts": {
+      "INPUT_UNAVAILABLE": 24
+    },
+    "latest_quote_age_ms": 3762657491,
+    "latest_source_quote_ms": 1793768352990,
+    "orders_sent": 0,
+    "period_sha256": "61995fcedc2993d7ac33d2ed86c9613068c5a3ecd0d1c377e612639cd5a0958f",
+    "published_at_ms": 1797531010510,
+    "reasons": [
+      "INSUFFICIENT_COMPLETE_HISTORY_SPAN",
+      "LATEST_AUTHORITATIVE_QUOTE_NOT_FRESH",
+      "INSUFFICIENT_ENDPOINT_AND_PATH_COVERAGE"
+    ],
+    "schema": "heptatrader.quote-readiness-status.v1",
+    "source_revalidation_pending": true,
+    "state": "HOLD_NEW_FUSION_WINDOW",
+    "trading_authority": false,
+    "unusable": 24,
+    "usable": 0,
+    "record_sha256": "6975533ba0da3385650309dce02dd4eb5bbac44ee519dda25c68781b53368319",
+    "latest_quote_america_new_york": "2026-11-03 23:59:12.990 EST",
+    "latest_quote_age_days": 43.549276516203705
+  },
+  "gateway_socket_exists": {
+    "/run/user/1000/heptatrader/tools.sock": false,
+    "/run/user/1000/heptatrader/supervisor.sock": false
+  },
+  "config_sha256": [
+    {
+      "role": "trainer",
+      "sha256": "ffde1187e1fc0d28c893328920ae0f6a6a70615adad51fadcdfc85287bd54527",
+      "matches_morning": true
+    },
+    {
+      "role": "evaluator",
+      "sha256": "eba10ebcc1abdfa047144bc9cf252c7a9720c9fc4b2f44d99b9d1787fdf59bb1",
+      "matches_morning": true
+    }
+  ],
+  "corrections_and_limits": [
+    "The initial current scanner looked only for candidate.json at each job root and returned 0. The targeted second read checked artifact/candidate.json and verified 114 records; the initial number is not evidence of deleted or absent checkpoints.",
+    "The current base was checked by size, mtime, header digest and stable read metadata only. Its morning full digest is retained with explicit provenance; no fresh 643,835,514-byte whole-base digest is claimed.",
+    "Trainer/evaluator lack children and libtorch/HIP mappings at this instant; GPU busy=0 is instantaneous. Service liveness is not active gradient training.",
+    "Current execution auto-restart/exit 6 and absent sockets agree with the earlier source-chain diagnosis, but this refresh did not re-read any execution journal or re-run catch-up.",
+    "Current training preflight/calendar/resource limits and source-readiness HOLD are distinct gates. The source HOLD is not asserted as the sole cause of the trainer's current calendar preflight.",
+    "The h_process_status read for the first refresh timed out at its transport boundary. The same job's complete stdout was retrieved losslessly in two pages and contains the actual SSH returncode 0. No second state-snapshot process was launched to replace it.",
+    "These are fresh operational observations, not fresh model-quality samples."
+  ],
+  "remote_operations": [
+    {
+      "job_id": "1a285328c75-774e-2b43",
+      "stable_key": "wsp77-pocket4-readonly-refresh-20261217-1800-v1",
+      "ssh_returncode": 0,
+      "complete_stdout_bytes": 23264
+    },
+    {
+      "job_id": "1a285366b57-774e-2b5c",
+      "stable_key": "wsp77-pocket4-readonly-candidate-layout-20261217-1810-v1",
+      "ssh_returncode": 0,
+      "complete_stdout_bytes": 6890
+    }
+  ],
+  "live_writes": 0,
+  "model_calls": 0,
+  "optimizer_calls": 0,
+  "broker_requests": 0,
+  "mac_evidence_root": "/Users/qianqi/.local/state/hepta-research/wsp77-pocket4-refresh-20261217-1800"
+}
