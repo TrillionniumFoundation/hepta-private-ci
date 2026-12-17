@@ -26,12 +26,14 @@
         "codex-rs/hepta-types"
       ],
       "sourceEvidenceRoots": [
-        "codex-rs/hepta-types"
+        "codex-rs/hepta-types",
+        "hia/numeric_rescale.hepta",
+        "codex-rs/utils/hia-native/src/numeric_rescale.rs"
       ],
       "missingDeclaredRoots": [],
       "bootstrapWorkPackage": "PLATFORM-0-TYPE-BOUNDARY",
       "technicalDocument": "docs/modules/platform.types/TECHNICAL.md",
-      "interpretation": "declared_root_is_materialized_but_activation_and_release_remain_separate"
+      "interpretation": "declared_root_is_materialized_but_activation_acceptance_promotion_and_release_remain_separate;_partial_opt_in_HIA_exact_signed_signal_rescaling_at_existing_rescale_signal_and_registered_APIs;_schema_registry_shape_checks_and_canonical_receipts_retained;_no_additional_product_consumer_claimed"
     },
     {
       "module": "platform.wire",
@@ -324,12 +326,14 @@
         "codex-rs/hepta-ndu"
       ],
       "sourceEvidenceRoots": [
-        "codex-rs/hepta-ndu"
+        "codex-rs/hepta-ndu",
+        "hia/ndu_pareto.hepta",
+        "codex-rs/utils/hia-native/src/ndu_pareto.rs"
       ],
       "missingDeclaredRoots": [],
       "bootstrapWorkPackage": "NDU-0-PREFERENCE-UTILITY-CONTRACTS",
       "technicalDocument": "docs/modules/utility.ndu/TECHNICAL.md",
-      "interpretation": "source_root_present_is_separate_from_production_implementation; activation_acceptance_promotion_and_release_remain_separate"
+      "interpretation": "declared_root_is_materialized_but_activation_acceptance_promotion_and_release_remain_separate;_partial_opt_in_HIA_native_Pareto_frontier_in_original_policy_evaluator_with_existing_Agentd_consumer;_aggregation_scalarization_receipt_digests_and_durable_projection_owner_retained"
     },
     {
       "module": "neuron.runtime",

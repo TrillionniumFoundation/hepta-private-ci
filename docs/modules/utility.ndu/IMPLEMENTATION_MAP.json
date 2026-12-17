@@ -28,7 +28,7 @@
       "outputs": [
         "NduEvaluationReceipt"
       ],
-      "state": "source_implemented_compatibility_entry",
+      "state": "source_implemented_partial_hia_opt_in_existing_product_caller",
       "authority": "none",
       "semanticProfile": "legacy-sum-max-zero-tolerance-v1",
       "tests": [
@@ -39,13 +39,35 @@
         {
           "path": "codex-rs/hepta-ndu/src/evaluator_tests.rs",
           "symbol": "non_dominated_candidates_without_scalarization_require_slow_path"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/pareto_native_tests.rs",
+          "symbol": "full_signed_range_and_tolerance_match_the_original_complete_rows"
+        },
+        {
+          "path": "hia/tests/test_ndu_pareto_abi.py",
+          "symbol": "run"
         }
       ],
       "designOperation": "evaluate_candidates",
       "mappingClass": "owner_native",
-      "delegatedCallees": [],
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-ndu/src/pareto_native.rs",
+          "symbol": "frontier"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/ndu_pareto.rs",
+          "symbol": "ndu_pareto"
+        },
+        {
+          "path": "hia/ndu_pareto.hepta",
+          "symbol": "f0"
+        }
+      ],
       "sourcePathExists": true,
-      "sourceBlob": "072b84f7abd0cd4276092b0afd24af22a49f4032"
+      "sourceBlob": "46a48c6af42436276b746faee3dc231fa8c1841a",
+      "sourceSemantics": "After all original preflight, aggregation, required-organ, feasibility and axis completion checks, HIA selects the non-deteriorating strict tolerant Pareto frontier over full signed Q32 values. Stable candidate identity and every complete receipt, error, scalarization and digest field retain the original semantics. The owner never falls back to Rust after native failure."
     },
     {
       "operation": "evaluate_candidates_with_policy",
@@ -60,7 +82,7 @@
       "outputs": [
         "NduEvaluationReceiptV2"
       ],
-      "state": "source_implemented_owner_local_v2",
+      "state": "source_implemented_partial_hia_opt_in_existing_product_caller",
       "authority": "none",
       "tests": [
         {
@@ -82,13 +104,35 @@
         {
           "path": "codex-rs/hepta-ndu/src/evaluator_tests.rs",
           "symbol": "candidate_support_digest_binds_organ_and_contribution_semantics"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/pareto_native_tests.rs",
+          "symbol": "full_signed_range_and_tolerance_match_the_original_complete_rows"
+        },
+        {
+          "path": "hia/tests/test_ndu_pareto_abi.py",
+          "symbol": "run"
         }
       ],
       "designOperation": "evaluate_candidates_with_policy",
       "mappingClass": "owner_native",
-      "delegatedCallees": [],
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-ndu/src/pareto_native.rs",
+          "symbol": "frontier"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/ndu_pareto.rs",
+          "symbol": "ndu_pareto"
+        },
+        {
+          "path": "hia/ndu_pareto.hepta",
+          "symbol": "f0"
+        }
+      ],
       "sourcePathExists": true,
-      "sourceBlob": "072b84f7abd0cd4276092b0afd24af22a49f4032"
+      "sourceBlob": "46a48c6af42436276b746faee3dc231fa8c1841a",
+      "sourceSemantics": "After all original preflight, aggregation, required-organ, feasibility and axis completion checks, HIA selects the non-deteriorating strict tolerant Pareto frontier over full signed Q32 values. Stable candidate identity and every complete receipt, error, scalarization and digest field retain the original semantics. The owner never falls back to Rust after native failure."
     },
     {
       "operation": "canonical_evaluation_policy_digest",
@@ -113,7 +157,7 @@
       "mappingClass": "owner_native",
       "delegatedCallees": [],
       "sourcePathExists": true,
-      "sourceBlob": "072b84f7abd0cd4276092b0afd24af22a49f4032"
+      "sourceBlob": "46a48c6af42436276b746faee3dc231fa8c1841a"
     },
     {
       "operation": "solve_preference_target",
@@ -195,7 +239,7 @@
       "mappingClass": "owner_native",
       "delegatedCallees": [],
       "sourcePathExists": true,
-      "sourceBlob": "6740841eebb1c4a540971989cf1e6dcf0db3deb6"
+      "sourceBlob": "d00981d06b3cc5242cd8220109b240dd8d32a090"
     },
     {
       "operation": "solve_backward_regression",
@@ -263,7 +307,7 @@
       "mappingClass": "owner_native",
       "delegatedCallees": [],
       "sourcePathExists": true,
-      "sourceBlob": "91e51909b9231686e8218e1f5564c3025859418b"
+      "sourceBlob": "23e9ef7089e59b5e7fdeafd1a8a8d26751deebc6"
     },
     {
       "operation": "NduProjectionJournalV1",
@@ -313,7 +357,7 @@
       "mappingClass": "owner_native",
       "delegatedCallees": [],
       "sourcePathExists": true,
-      "sourceBlob": "3cc7db74bac5014b1ed5a8c50c4e8da7f98bc75f"
+      "sourceBlob": "4e71c9bb2a127d356994ac1bb82740bd8489e59f"
     },
     {
       "operation": "NduProjectionStoreV1",
@@ -362,7 +406,7 @@
       "mappingClass": "owner_native",
       "delegatedCallees": [],
       "sourcePathExists": true,
-      "sourceBlob": "7ffa8e5f0e4dff4ae6031e3c3d3bf9b1d391ad7e"
+      "sourceBlob": "4fb64e91b45e3653b77a59f6f5ed3e2650929b0e"
     },
     {
       "operation": "admit_ndu_coefficient_profile",
@@ -544,8 +588,8 @@
     "implementedOperationMappingComplete": true
   },
   "sourceBase": {
-    "commit": "4c2fe474101d4756202edd6d44e24588de144654",
-    "tree": "a8ad7887e95fc6693040ece09f32e7c38c3a4320"
+    "commit": "a095c62e7ea9e9b17c3a6ca059225dad66182e2a",
+    "tree": "bc7e94e036133cfbbfec4973c388bcf42112c26d"
   },
   "repositoryControlledGaps": [
     "Run the exact-current-head and deterministic synthetic-merge NDU workflow after the final documentation/source commit; workflow definitions and earlier heads are not receipts.",
@@ -599,10 +643,14 @@
     {
       "sourcePath": "codex-rs/hepta-agentd/src/intelligence_product.rs",
       "nativeSymbol": "evaluate_utility",
-      "state": "compiled_owner_adapter_canonical_daemon_ingress_pending"
+      "state": "existing_evaluate_utility_partial_hia_opt_in_canonical_daemon_ingress_pending"
     }
   ],
   "sourceObjects": [
+    {
+      "path": "codex-rs/hepta-agentd/Cargo.toml",
+      "object": "cb6ed7a590e0c4066f1dfdb3f109edc4b97308f7"
+    },
     {
       "path": "codex-rs/hepta-agentd/src/intelligence_product.rs",
       "object": "1781996175ec7f16f44b9f58ac3e2c2bd41358af"
@@ -613,7 +661,7 @@
     },
     {
       "path": "codex-rs/hepta-ndu",
-      "object": "f56c38e97c31f0805b108b6077b387d11994b23f"
+      "object": "7319ddb01069681483da8808e745c36e59da42f0"
     },
     {
       "path": "codex-rs/hepta-ndu/src/coefficient_profile.rs",
@@ -633,7 +681,7 @@
     },
     {
       "path": "codex-rs/hepta-ndu/src/evaluator.rs",
-      "object": "072b84f7abd0cd4276092b0afd24af22a49f4032"
+      "object": "46a48c6af42436276b746faee3dc231fa8c1841a"
     },
     {
       "path": "codex-rs/hepta-ndu/src/evaluator_tests.rs",
@@ -646,6 +694,14 @@
     {
       "path": "codex-rs/hepta-ndu/src/owner_tests.rs",
       "object": "10e11464f64cc4cf9cb0a99046aed31bc0131f8d"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/pareto_native.rs",
+      "object": "fc4368c110ada7f9fd2d83fb4185575a779fb3ac"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/pareto_native_tests.rs",
+      "object": "327864cac2cb3d70b1c8492c9291571c6d996894"
     },
     {
       "path": "codex-rs/hepta-ndu/src/preference.rs",
@@ -688,8 +744,52 @@
       "object": "69664c267c19eb7c0204367a949e45e66b033f1b"
     },
     {
+      "path": "codex-rs/utils/hia-native/Cargo.toml",
+      "object": "afd5813d74b37962b59525ef5f5385edefa3269c"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/build.rs",
+      "object": "e6fb5045b643a096be33dd9112e7ba3e7d045da1"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/lib.rs",
+      "object": "10119e8d70763c472aa377afc00a7fe437b3e3ca"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/ndu_pareto.rs",
+      "object": "63a5eac3497aceeaeede39610207ab3957b3b5a7"
+    },
+    {
       "path": "docs/modules/utility.ndu/TECHNICAL.md",
       "object": "ad0623f414e9ef4e53a5f431b9fe4a0625c09001"
+    },
+    {
+      "path": "hia/joint_module_roles.json",
+      "object": "bf866c27e50d5b6ee551a1f4fe46a72ff52575e1"
+    },
+    {
+      "path": "hia/ndu_pareto.hepta",
+      "object": "be18698aa7e4f5ea33b902c51df56d43c418acb5"
+    },
+    {
+      "path": "hia/tests/fixtures/ndu_pareto",
+      "object": "5778e2fa3205fef0e6843f4310d8c7d241e34222"
+    },
+    {
+      "path": "hia/tests/ndu_pareto_consumer_oracle.py",
+      "object": "d4e59d9399963f240be13033d5ca31776571a701"
+    },
+    {
+      "path": "hia/tests/ndu_pareto_original.py",
+      "object": "7d885068a7572452c1c62323333348ec3054454c"
+    },
+    {
+      "path": "hia/tests/test_ndu_pareto_abi.py",
+      "object": "af66e16d618bd68776db2f4357cdfd9c7d359bee"
+    },
+    {
+      "path": "hia/toolchain.json",
+      "object": "ebb16c80e9b1423a6c31465098e35f2553a5429c"
     }
   ],
   "historicalExecutionAssertions": [
