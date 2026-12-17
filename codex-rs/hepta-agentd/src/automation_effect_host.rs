@@ -769,7 +769,7 @@ fn decode_hex_array<const N: usize>(value: &str, label: &str) -> Result<[u8; N],
         )));
     }
     let mut output = [0_u8; N];
-    for (index, pair) in value.as_bytes().chunks_exact(2).enumerate() {
+    for (index, pair) in value.as_bytes().as_chunks::<2>().0.iter().enumerate() {
         let high = hex_nibble(pair[0])
             .ok_or_else(|| AgentdError::Invalid(format!("{label} contains non-hex data")))?;
         let low = hex_nibble(pair[1])

@@ -81,7 +81,7 @@ pub(super) fn parse(
         ));
     }
     let mut admission = BTreeSet::new();
-    for pair in ordinary.chunks_exact(2) {
+    for pair in ordinary.as_chunks::<2>().0 {
         let flag = pair[0]
             .to_str()
             .filter(|flag| ADMISSION_FLAGS.contains(flag))
