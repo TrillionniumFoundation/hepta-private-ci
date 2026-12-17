@@ -1,0 +1,60 @@
+{
+  "admissible_positive_partial_t_second_bound": "1/10",
+  "arithmetic": "fractions.Fraction only",
+  "field": "v(x,t)=x",
+  "fixed_x_partial_t_second_derivative": "0",
+  "python": "3.12.16",
+  "rows": [
+    {
+      "closed_form_difference": "1/27",
+      "exact_euler_terminal": "64/27",
+      "grid_h": "1/3",
+      "initial_state": "1",
+      "relaxed_claimed_upper_using_exp1_lt_3": "1/180",
+      "secant_terminal": "7/3",
+      "skipped_velocity_index": 2,
+      "skipped_velocity_mismatch": "1/9",
+      "strict_violation_of_relaxed_upper": true,
+      "terminal_difference": "1/27",
+      "total_steps": 3
+    },
+    {
+      "closed_form_difference": "59049/16777216",
+      "exact_euler_terminal": "43046721/16777216",
+      "grid_h": "1/8",
+      "initial_state": "1",
+      "relaxed_claimed_upper_using_exp1_lt_3": "3/10240",
+      "secant_terminal": "5373459/2097152",
+      "skipped_velocity_index": 2,
+      "skipped_velocity_mismatch": "1/64",
+      "strict_violation_of_relaxed_upper": true,
+      "terminal_difference": "59049/16777216",
+      "total_steps": 8
+    },
+    {
+      "closed_form_difference": "108869005682301795684211705446369982097742753/1461501637330902918203684832716283019655932542976",
+      "exact_euler_terminal": "3912425457204879631503516058626198046646581314561/1461501637330902918203684832716283019655932542976",
+      "grid_h": "1/32",
+      "initial_state": "1",
+      "relaxed_claimed_upper_using_exp1_lt_3": "3/655360",
+      "secant_terminal": "122259893381224916553369745216273489895765111619/45671926166590716193865151022383844364247891968",
+      "skipped_velocity_index": 2,
+      "skipped_velocity_mismatch": "1/1024",
+      "strict_violation_of_relaxed_upper": true,
+      "terminal_difference": "108869005682301795684211705446369982097742753/1461501637330902918203684832716283019655932542976",
+      "total_steps": 32
+    }
+  ],
+  "schema": "hepta.external_baseline.secant_bound_algebra.v1",
+  "scope": {
+    "natural_model_executed": false,
+    "official_code_executed": false,
+    "paper_equation_4_one_skip_interpretation": true,
+    "random_sampling": false,
+    "speedup_measured": false,
+    "training": false,
+    "universal_failure_of_method_claimed": false
+  },
+  "source_sha256": "15d028b482c8b5f3a13530fdc987cb349ec02c4f7b239fd043661d4a3626be6d",
+  "spatial_lipschitz": "1"
+}
