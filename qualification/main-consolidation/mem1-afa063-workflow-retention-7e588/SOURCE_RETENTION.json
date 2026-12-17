@@ -1,0 +1,61 @@
+{
+  "schema": "ordinary-mem1-afa063-workflow-history-retention/v1",
+  "original": {
+    "commit": "afa0638cc26792772830f1f9ec87bc154a20a430",
+    "orderedParents": [
+      "25199d10f9b7751f034da63027822a7edac13068"
+    ],
+    "tree": "27abbb3fad409e0d81ec35f9d2f1e124b44bd5ff",
+    "path": ".github/workflows/hepta-mem1-evidence-verifier.yml",
+    "mode": "100644",
+    "blob": "b7786b847b5f91f45ef66c09eebf21c0482f65e7",
+    "bytes": 2562,
+    "sha256": "70cd968383610c9e06947a428fb9aeed9f368986436efcfa239901c73753d492"
+  },
+  "reviewed_current": {
+    "commit": "189838be011319967401ac18b48103348c5df6d8",
+    "tree": "43e0ac8a3bf8b44cc140f15a98cf569b3b18b02e"
+  },
+  "head_disposition": "Keep the historical workflow absent from active .github/workflows; retain its exact blob through genuine original Git ancestry and this inert index.",
+  "prior_retention_indexes": [
+    "qualification/main-consolidation/mem1-cb2d4b-retention-7e588/SOURCE_RETENTION.json",
+    "qualification/main-consolidation/mem1-228f-controls-retention-7e588/SOURCE_RETENTION.json",
+    "qualification/main-consolidation/mem1-25199-audit-retention-7e588/SOURCE_RETENTION.json"
+  ],
+  "original_command_scope": {
+    "lane": "source-head",
+    "source_and_tested_sha": "actual pull-request head or push SHA",
+    "normal": "python3 -B -m unittest discover -s scripts/memory_cell_mem1 -p 'test_*.py' -v",
+    "optimized": "python3 -B -O -m unittest discover -s scripts/memory_cell_mem1 -p 'test_*.py' -v",
+    "minimum_observed_passing_tests_each": 27,
+    "timeout_seconds_each": 120,
+    "original_controls": {
+      "owner_environment": 7,
+      "retained_evidence": 20
+    },
+    "source_checks": "Exact clean source before and after; original executor unchanged."
+  },
+  "current_disposition": {
+    "missing_active_paths": [
+      ".github/workflows/hepta-mem1-evidence-verifier.yml",
+      "scripts/memory_cell_mem1/test_environment.py",
+      "scripts/memory_cell_mem1/test_verify_results.py",
+      "scripts/memory_cell_mem1/verify_results.py",
+      "scripts/memory_cell_mem1/audit_evidence.py"
+    ],
+    "current_three_reference_scripts": "Preserved exactly; they are not replacement evidence tests.",
+    "active_equivalent_suite_proved": false,
+    "reason": "The three prior retention indexes deliberately keep the coupled historical reference tests/checker/audit absent. Restoring only this workflow would fail its unchanged27-test gate."
+  },
+  "qualification": {
+    "accounting": "PARTIAL",
+    "complete_cost_verified": false,
+    "scientific": "HOLD",
+    "production": "NoUpdate",
+    "current_test_execution": false,
+    "native_model_execution": false
+  },
+  "reconstruction": "git show afa0638cc26792772830f1f9ec87bc154a20a430:.github/workflows/hepta-mem1-evidence-verifier.yml; use the existing three retention indexes for the exact original27 controls and reference callees.",
+  "execution": "Static source and native Git review only. No workflow, repository script, fixture, model or hostedCI action was run.",
+  "authority": "No gate is weakened and no runtime/scientific qualification or branch-retirement authority is granted."
+}
