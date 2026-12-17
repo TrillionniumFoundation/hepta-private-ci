@@ -1227,6 +1227,38 @@
       "source_revision": "285cf28620b6d42e02984469005284b0731d865d",
       "source_git_blob": "8a1acf72a921072c37a25f00e965bc0d2f234896",
       "source_sha256": "09a336fef3339caf817e291f19b8ff1502a33d06795561c2f29e7ef1f650aa53"
+    },
+    {
+      "module": "neuron_sparse",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/neuron_sparse.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing sparse_tick after unchanged configuration, input and checkpoint-frontier validation: complete pure Q24 successor with inhibition, temporal recurrence, stable top-k, activity, adaptive thresholds, eligibility and L1 projection. Agentd collect_neural_signal invokes this actual kernel and retains its original Objective/NDU binding, wall budget and deny-all checks. Original checkpoint/receipt encoding and journal/CAS publication remain with the host.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-neuron",
+          "path": "codex-rs/hepta-neuron"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-neuron",
+              "path": "codex-rs/hepta-neuron"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_neuron_sparse_abi.py",
+      "source_revision": "4ee3466e9dcb08932f01bda511903a9e939ccd79",
+      "source_git_blob": "ba9607bbfd602a985e4afa94c40c58e1536664c9",
+      "source_sha256": "db6d4370ff078e5c0879dcfa477cb307dff0c338489f926162bd860da52805ae"
     }
   ],
   "platform_components": [
