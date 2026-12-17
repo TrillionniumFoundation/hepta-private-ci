@@ -243,6 +243,34 @@ class AgentdProfileTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "binary skip count differs"):
                 fixture.validate.junit_result(self.junit, self.log, selection)
 
+    def test_colored_output_preserves_exact_test_and_binary_skip_counts(self):
+        for profile, selection in self.plan()["profiles"].items():
+            with self.subTest(profile=profile):
+                self.result(selection)
+                tests = selection["selected_test_count"]
+                skipped = selection["reported_test_skip_count"]
+                binaries = len(selection["skipped_binary_ids"])
+
+                def colored(test_skips, binary_skips):
+                    return (f"Starting \x1b[1m{tests}\x1b[0m tests "
+                            f"(\x1b[1m{test_skips}\x1b[0m tests and "
+                            f"\x1b[1m{binary_skips}\x1b[0m binaries \x1b[33;1mskipped\x1b[0m)\n"
+                            f"Summary: \x1b[1m{tests}\x1b[0m tests run, "
+                            f"\x1b[1m{tests}\x1b[0m passed, "
+                            f"\x1b[1m{test_skips}\x1b[0m \x1b[33;1mskipped\x1b[0m\n")
+
+                self.log.write_text(colored(skipped, binaries))
+                result = fixture.validate.junit_result(self.junit, self.log, selection)
+                self.assertEqual(result["reported_test_skip_count"], skipped)
+                self.assertEqual(result["skipped_binary_ids"], selection["skipped_binary_ids"])
+                for test_skips, binary_skips, error in (
+                    (skipped + 1, binaries, "skip count differs"),
+                    (skipped, binaries + 1, "binary skip count differs"),
+                ):
+                    self.log.write_text(colored(test_skips, binary_skips))
+                    with self.assertRaisesRegex(ValueError, error):
+                        fixture.validate.junit_result(self.junit, self.log, selection)
+
     def test_final_coverage_rechecks_results_inventory_and_source(self):
         plan = self.plan()
         results = {p: self.result(row) for p, row in plan["profiles"].items()}
@@ -375,6 +403,7 @@ fn source_built_cli() {
             config = output / "nextest.toml"
             fixture.validate.write_nextest_configuration(self.root, config, output / "nextest")
             environment = {**os.environ, "HIA_FIXTURE_NATIVE": "1" if native else "0",
+                           "CARGO_TERM_COLOR": "always",
                            "HEPTA_COGNITIVE_TEST_CODEX_EXE": "/unrecorded/cli-must-not-be-used"}
             fixture.validate.owner_tests(run, self.root, [{"package": policy.PACKAGE}],
                                          native, config, environment, ())
@@ -391,6 +420,7 @@ fn source_built_cli() {
             self.assertIn(built["result"]["executable"], run.summary["external_artifact_hashes"])
             production = next(row for row in run.summary["stages"]
                               if row["name"].endswith(policy.PACKAGE + "-production"))
+            self.assertIn("\x1b[", Path(production["stderr"]).read_text())
             history = next(case for case in ET.parse(production["result"]["junit"]).iter("testcase")
                            if case.get("name") == policy.HISTORY[1])
             self.assertGreaterEqual(float(history.get("time")), 0.3)

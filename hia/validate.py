@@ -197,13 +197,15 @@ def junit_result(path, log, selection=None):
                 "nextest JUnit contains unsuccessful suite counts")
     # Ordinary owners run every test. Reviewed fixture/profile selections must
     # match their actual compiled identities, JUnit cases and precise skip counts.
-    skipped = re.findall(r"(\d+)\s+(?:tests?\s+)?skipped\b", log.read_text(errors="replace"))
+    # Nextest can style the count and label separately. Remove SGR presentation
+    # bytes before checking the same exact test and whole-binary skip counts.
+    log_text = re.sub(r"\x1b\[[0-9;:]*m", "", log.read_text(errors="replace"))
+    skipped = re.findall(r"(\d+)\s+(?:tests?\s+)?skipped\b", log_text)
     result = {"tests": len(cases), "junit": str(path), "sha256": sha(path)}
     if selection is None:
         require(not any(int(n) for n in skipped), "nextest reported skipped tests")
     elif selection.get("schema") == agentd_fixture_policy.SELECTION_SCHEMA:
-        result.update(agentd_fixture_policy.admit_result(selection, cases, skipped,
-                                                        log.read_text(errors="replace")))
+        result.update(agentd_fixture_policy.admit_result(selection, cases, skipped, log_text))
     else:
         result.update(admit_result(selection, cases, skipped))
     return result
