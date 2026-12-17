@@ -219,6 +219,8 @@ pub struct NativeRunRecord {
 pub(super) struct NativeJournal {
     maximum_in_flight: Option<usize>,
     pub(super) records: BTreeMap<String, NativeRunRecord>,
+    // Rebuilt only from persisted Started events, never from Observe turn IDs.
+    pub(super) started_revisions: BTreeMap<String, u64>,
 }
 
 #[derive(Clone, Deserialize, Serialize)]
@@ -576,6 +578,7 @@ impl NativeJournal {
             | Event::AbortBeforeEffect { request_id, .. }
             | Event::Observe { request_id, .. } => request_id,
         };
+        let started_event = matches!(&event, Event::Started { .. });
         let record = self.records.get_mut(id).ok_or(Error::RequestNotFound)?;
         match event {
             Event::Reserve { .. } => return Err(Error::InvalidTransition),
@@ -757,6 +760,10 @@ impl NativeJournal {
             .revision
             .checked_add(1)
             .ok_or(Error::ArithmeticOverflow)?;
+        if started_event {
+            self.started_revisions
+                .insert(record.request.request_id.clone(), record.revision);
+        }
         Ok(())
     }
 }
