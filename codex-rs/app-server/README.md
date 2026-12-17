@@ -188,7 +188,7 @@ Example with notification opt-out:
 - `thread/goal/updated` — notification emitted whenever a thread goal changes; includes the full current goal.
 - `thread/goal/cleared` — notification emitted whenever a thread goal is removed.
 - `thread/queue/add` — experimental; persist a user turn for automatic FIFO submission when the thread next becomes idle.
-- `thread/queue/reconcile` — experimental; atomically reconcile or admit one text-only user turn against a durable `(threadId, clientUserMessageId, payload SHA-256)` binding. `allowIfAbsent` may create one queue row; `reconcileOnly` never creates one.
+- `thread/queue/reconcile` — experimental; atomically reconcile or admit one text-only user turn against a durable `(threadId, clientUserMessageId, payload SHA-256)` binding. `allowIfAbsent` may create one queue row; `reconcileOnly` never creates one; `closeIfAbsent` durably cancels an exact message only when both its queue row and persisted turn are absent.
 - `thread/queue/list` — experimental; return one page of a thread's queued turns.
 - `thread/queue/update` — experimental; edit a queued turn while preserving its stable submission ID, client message ID, and position.
 - `thread/queue/delete` — experimental; remove a queued turn by submission ID.
@@ -817,7 +817,7 @@ A queued submission contains its user input and a required, client-provided `cli
 { "method": "thread/queue/changed", "params": { "threadId": "thr_123" } }
 ```
 
-Use `thread/queue/reconcile` when a transport needs one correctness operation instead of a paginated `queue/list` → `turns/list` → `queue/add` sequence. The request is limited to text input and includes the caller's canonical digest; the server normalizes the input, recomputes that digest, and returns the authoritative value. Reusing a client message ID with different content fails closed before admission. A queued outcome includes `created: true` only for the transaction that inserted the row; retries return the same row with `created: false`. Persisted, missing, and cancelled are separate outcomes.
+Use `thread/queue/reconcile` when a transport needs one correctness operation instead of a paginated `queue/list` → `turns/list` → `queue/add` sequence. The request is limited to text input and includes the caller's canonical digest; the server normalizes the input, recomputes that digest, and returns the authoritative value. Reusing a client message ID with different content fails closed before admission. A queued outcome includes `created: true` only for the transaction that inserted the row; retries return the same row with `created: false`. Persisted, missing, and cancelled are separate outcomes. `closeIfAbsent` retains a durable cancellation for that exact client ID and payload after the server verifies absence from both the queue and rollout. A later `allowIfAbsent` for the same binding remains cancelled. This mode preserves an already queued item or persisted turn; it does not delete a queued message. Absence reported by `reconcileOnly` alone is not a cancellation.
 
 ```json
 { "method": "thread/queue/reconcile", "id": 41, "params": {
