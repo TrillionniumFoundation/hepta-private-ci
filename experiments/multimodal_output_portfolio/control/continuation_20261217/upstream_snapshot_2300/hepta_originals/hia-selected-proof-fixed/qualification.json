@@ -1,0 +1,168 @@
+{
+  "certificate_theorems": {
+    "actual_certificate_checked": [
+      "propext"
+    ],
+    "actual_export_matches_certificate": [
+      "propext"
+    ],
+    "actual_export_matches_ssa": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "actual_ssa_meets_fixed_specification": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "claims": {
+    "actual_core_operations_reverified_before_export": true,
+    "changed_actual_core_rejected_against_fixed_specification": true,
+    "independent_lean_register_semantics_used": true,
+    "llvm_or_native_refinement_proved": false,
+    "python_exporter_refinement_proved": false,
+    "python_verifier_soundness_proved": false,
+    "resource_lifetimes_or_concurrency_proved": false,
+    "selected_imported_program_all_u32_inputs_proved": true,
+    "whole_language_soundness_proved": false
+  },
+  "core_sha256": "dc4bd02b9ef128369c341128ccf151e2e844ca5a1d4addc9024b605cdc4ff340",
+  "external_specification": "for all x,y : BitVec 32, result = x + y modulo 2^32",
+  "generated_lean_sha256": "f57ca60e8e99aeeb64b6510efcf59132b0618b47dc4f83b0fffd60a2a74c3aa2",
+  "input_domain_size": "18446744073709551616",
+  "instruction_map_sha256": "8ffc7eac8e56491e31764057f5f376bd1bc461e128d8c462e2eb8263c0b33463",
+  "lean_binary_sha256": "92c3d35b5bfaa5e0fea413a775d504cf46cd95e1345df61c2274f76779e7e023",
+  "lean_support_manifest_sha256": "71579207c54095efa4d808d9a076274a1831735e746256bedb027b16645028a4",
+  "limits": [
+    "The all-input theorem concerns the generated Lean Program under the independent Lean semantics.",
+    "The Python exporter-to-HIA correspondence is audited and hash-bound, not proved by Lean.",
+    "The selected profile is one straight-line function with two u32 inputs, u32 constants, wrapping add/sub and one u32 return.",
+    "Memory, borrowing, resource cancellation, control-flow loops, FFI and concurrent programs are outside this theorem.",
+    "Optional native execution is a finite differential check and does not prove LLVM/native refinement.",
+    "Lean standard libraries/runtime, the kernel executable and host are trusted; receipts do not attest a hostile producer.",
+    "Four separate certificate dependencies bind the rendered actual SSA and mapping to the original exported Program; Python rendering is still not proved."
+  ],
+  "native": {
+    "passed": false,
+    "performed": false,
+    "refinement_proved": false
+  },
+  "negative_mutations": [
+    {
+      "certificate_theorems": {
+        "actual_certificate_checked": [
+          "propext"
+        ],
+        "actual_export_matches_certificate": [
+          "propext"
+        ],
+        "actual_export_matches_ssa": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "actual_ssa_meets_fixed_specification": [
+          "propext",
+          "sorryAx",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "core_sha256": "e8e41830875e63c79d70cf50cbe75c661ed3a58bd4725775e3e3de7a64d2595c",
+      "generated_lean_sha256": "fe613d50f32067c28a19dea8ed82caaa0a2a2cb3cc09889353e2e3a23489d3d0",
+      "mutation": "first_add_becomes_sub",
+      "output_sha256": "cf50d31624ab11eb7f188145f6e9da0d5adbf436e4c1d5522670b16f58ceb0f1",
+      "returncode": 1,
+      "status": "rejected_as_expected",
+      "stderr": "",
+      "stdout": "/home/runner/work/_temp/hia-selected-proof-fixed/first_add_becomes_sub.lean:62:65: error: unsolved goals\nx y : Word\n\u22a2 x - y = x + y\n'HiaSelectedCore.run_append' depends on axioms: [propext]\n'HiaSelectedCore.selected_program_correct' depends on axioms: [propext, sorryAx, Quot.sound]\n'HiaSelectedProgramCertificate.actual_certificate_checked' depends on axioms: [propext]\n'HiaSelectedProgramCertificate.actual_export_matches_certificate' depends on axioms: [propext]\n'HiaSelectedProgramCertificate.actual_export_matches_ssa' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HiaSelectedProgramCertificate.actual_ssa_meets_fixed_specification' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n",
+      "theorems": {
+        "run_append": [
+          "propext"
+        ],
+        "selected_program_correct": [
+          "propext",
+          "sorryAx",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "certificate_theorems": {
+        "actual_certificate_checked": [
+          "propext"
+        ],
+        "actual_export_matches_certificate": [
+          "propext"
+        ],
+        "actual_export_matches_ssa": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "actual_ssa_meets_fixed_specification": [
+          "propext",
+          "sorryAx",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "core_sha256": "01faeb615b9406c09167b1524a8fc0e7e0c5fbedb74626c7e1a13dc419b0175e",
+      "generated_lean_sha256": "6c5cd6730a77ec663761b7c4e96c50464e16e90cd56d2ceccbbe93e74c1cf81c",
+      "mutation": "return_first_argument",
+      "output_sha256": "f18c86856a33b113daecc3bcf4be403c6c624a88be791fdd3d209565de1563d9",
+      "returncode": 1,
+      "status": "rejected_as_expected",
+      "stderr": "",
+      "stdout": "/home/runner/work/_temp/hia-selected-proof-fixed/return_first_argument.lean:62:65: error: unsolved goals\nx y : Word\n\u22a2 y = 0#32\n'HiaSelectedCore.run_append' depends on axioms: [propext]\n'HiaSelectedCore.selected_program_correct' depends on axioms: [propext, sorryAx, Quot.sound]\n'HiaSelectedProgramCertificate.actual_certificate_checked' depends on axioms: [propext]\n'HiaSelectedProgramCertificate.actual_export_matches_certificate' depends on axioms: [propext]\n'HiaSelectedProgramCertificate.actual_export_matches_ssa' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HiaSelectedProgramCertificate.actual_ssa_meets_fixed_specification' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n",
+      "theorems": {
+        "run_append": [
+          "propext"
+        ],
+        "selected_program_correct": [
+          "propext",
+          "sorryAx",
+          "Quot.sound"
+        ]
+      }
+    }
+  ],
+  "ok": true,
+  "positive": {
+    "output_sha256": "a695c23ec29e7f3525f22621e271f4d8ed745a00a31088a6de0b62b8f8410da7",
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "'HiaSelectedCore.run_append' depends on axioms: [propext]\n'HiaSelectedCore.selected_program_correct' depends on axioms: [propext, Quot.sound]\n'HiaSelectedProgramCertificate.actual_certificate_checked' depends on axioms: [propext]\n'HiaSelectedProgramCertificate.actual_export_matches_certificate' depends on axioms: [propext]\n'HiaSelectedProgramCertificate.actual_export_matches_ssa' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HiaSelectedProgramCertificate.actual_ssa_meets_fixed_specification' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+  },
+  "schema": "hepta.hia.selected-formal.v1",
+  "source_identity": {
+    "docs/audit/components/selected_ssa_certificate_soundness_v1/HiaSsaCertificateSoundness.lean": "12a28d9e33997b38c0b5c61693645ca792c14791cb767e7b5a5eea008c32f988",
+    "docs/audit/components/selected_ssa_reflection_v1/HiaSelectedSsaReflection.lean": "715dc98923b712cd4c7f4c9967532aa4212859186dd2982c168b3bf47606b6b9",
+    "formal/HiaRegisterSafety.lean": "40f10041a8031f5f459d30229d42528b2f990d88c0035b5c6d31d76608f7b10a",
+    "formal/HiaSelectedCore.lean": "6e3ead9a3b3dc54a9a0aaa1748b4efc3274bbe8a24387fdc5702cb2ef7059b4d",
+    "formal/proof-dependencies.txt": "77616e1c541092ffc3f6c32b02cf37746bef0466732c381e99e28de1b23310fa",
+    "formal/toolchain-lock.json": "af6824b79535fcf144ff823444649ef218b8af84a211cb2e9fa3082629003036",
+    "hepta/hia_bounded_memory.py": "3413e3f7dfb77b7672eba6b99b1a2320cb6bd61c3842f37976ee4507ed1a4a3d",
+    "hepta/hia_capability_flow.py": "305b5f747761f72c57dd5ff726ef6ef1350242cbdd5524931b7548eb5d7a5587",
+    "hepta/hia_opcodes.py": "529e955982e6db362cd8d9f73543aed28e5fb8c0dbb107364e3eb919987fd58f",
+    "hepta/hia_program.py": "7406078ff8a1d1b0d2e5981cefb6124858b846fcaa2ffb6701e02f0cb340f363",
+    "hepta/hia_program_runtime.py": "db118314608168799a0d2c1210cec04ba38981a329e8da6cf4debcd07b267aa0",
+    "hepta/hia_schema.py": "5fcd97ac08de8ab618f047a47388e15c543c0ec7ac109cb9666eedae670e067d",
+    "tools/evidence_checks.py": "720a9f55e73e3af3467918efabf0db8b5ff85da8ab07c3efd115d8b1423bd3d7",
+    "tools/hia_selected_certificate.py": "f505878bc048360df01be6d07721bb6a00cdaf415d6973a439d35c055ebf467a",
+    "tools/qualify_hia_selected_formal.py": "a87bc207e2fe25482947dfd437324fe53c8b9c70ce04ec4375fd6ce1d36a71c0"
+  },
+  "source_sha256": "e06a4ecd471ce2381140b51e89a08d39eed9809cea9e84788b4a7dff57d0d377",
+  "status": "passed",
+  "theorems": {
+    "run_append": [
+      "propext"
+    ],
+    "selected_program_correct": [
+      "propext",
+      "Quot.sound"
+    ]
+  }
+}

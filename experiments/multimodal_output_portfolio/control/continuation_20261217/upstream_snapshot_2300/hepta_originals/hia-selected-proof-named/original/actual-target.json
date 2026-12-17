@@ -1,0 +1,30 @@
+{
+  "code": [
+    {
+      "left": 0,
+      "operation": "add",
+      "right": 1
+    },
+    {
+      "operation": "literal",
+      "value": 17
+    },
+    {
+      "left": 2,
+      "operation": "add",
+      "right": 3
+    },
+    {
+      "left": 4,
+      "operation": "sub",
+      "right": 3
+    }
+  ],
+  "result": 5,
+  "tokens": [
+    ".add 0 1",
+    ".literal (BitVec.ofNat 32 17)",
+    ".add 2 3",
+    ".sub 4 3"
+  ]
+}
