@@ -113,7 +113,11 @@ impl AppServerModelDriver {
         if let Some(reason) = &record.pre_dispatch_stop {
             return Err(format!("request stopped before dispatch: {reason}").into());
         }
-        if let Some(rejection) = &record.dispatch_rejection {
+        // Only a proven pre-admission refusal is final here. An uncertain
+        // response follows retained read-only reconciliation, never a new turn.
+        if let Some(rejection) = &record.dispatch_rejection
+            && rejection.retry_safe_before_admission
+        {
             return Err(format!(
                 "turn/start was explicitly rejected before start ({:?}): {}",
                 rejection.status, rejection.reason
