@@ -29,13 +29,13 @@ use serde::Serialize;
 use crate::DeploymentFinalUseIssuer;
 use crate::DeploymentGrantPolicy;
 use crate::HostAuthorityLane;
+use crate::HostAuthorityRegistration;
 use crate::HostAuthorityService;
 use crate::authority_host_config::HostAuthorityBindIdentity;
-use crate::HostAuthorityRegistration;
-use crate::authority_host_receiver_validation::verify_process;
-use crate::authority_host_receiver_validation::validate_lane_paths;
 use crate::authority_host_config::HostAuthorityServiceConfig;
 use crate::authority_host_config::read_root_json;
+use crate::authority_host_receiver_validation::validate_lane_paths;
+use crate::authority_host_receiver_validation::verify_process;
 
 const CLOCK_OWNER: &str = "root-authority-clock-v1";
 const LEASE_OWNER: &str = "root-authority-leases-v1";
@@ -310,7 +310,8 @@ fn serve_lanes(
                 request_bound: 1,
                 response_bound: 1,
             };
-            workers.push(scope.spawn(move || service.serve_until(lane, stream, policy, pidfd, end)));
+            workers
+                .push(scope.spawn(move || service.serve_until(lane, stream, policy, pidfd, end)));
         }
         for worker in workers {
             worker
