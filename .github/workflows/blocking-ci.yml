@@ -7,7 +7,8 @@ on:
 
 concurrency:
   group: blocking-ci-${{ github.event.pull_request.head.ref || github.ref_name }}
-  cancel-in-progress: true
+  # Let running HIA qualification finish; retain the latest pending revision.
+  cancel-in-progress: ${{ (github.event.pull_request.head.ref || github.ref_name) != 'rewrite/hia-native' }}
 
 permissions:
   contents: read
