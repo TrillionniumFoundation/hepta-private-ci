@@ -67,6 +67,30 @@
         {
           "path": "hia/tests/ndu_fixed_consumer_oracle.py",
           "symbol": "compare_preference_consumers"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/scalarization_native_tests.rs",
+          "symbol": "scalarization_full_signed_values_rounding_and_ties_match_original_complete_rows"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/scalarization_native_tests.rs",
+          "symbol": "scalarization_preserves_error_precedence_and_only_commits_completed_candidates"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/scalarization_native_tests.rs",
+          "symbol": "normalization_and_weight_lookup_keep_original_typed_errors"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/scalarization_native_tests.rs",
+          "symbol": "scalarization_boundary_errors_leave_every_original_score_and_payload_unchanged"
+        },
+        {
+          "path": "hia/tests/test_ndu_scalarization_abi.py",
+          "symbol": "run"
+        },
+        {
+          "path": "hia/tests/ndu_pareto_consumer_oracle.py",
+          "symbol": "compare_consumers"
         }
       ],
       "designOperation": "evaluate_candidates",
@@ -85,21 +109,21 @@
           "symbol": "f0"
         },
         {
-          "path": "codex-rs/hepta-ndu/src/fixed_native.rs",
-          "symbol": "multiply"
+          "path": "codex-rs/hepta-ndu/src/scalarization_native.rs",
+          "symbol": "score_frontier"
         },
         {
-          "path": "codex-rs/utils/hia-native/src/fixed.rs",
-          "symbol": "types_fixed"
+          "path": "codex-rs/utils/hia-native/src/ndu_scalarization.rs",
+          "symbol": "ndu_scalarization"
         },
         {
-          "path": "hia/types_fixed.hepta",
-          "symbol": "multiply"
+          "path": "hia/ndu_scalarization.hepta",
+          "symbol": "f0"
         }
       ],
       "sourcePathExists": true,
       "sourceBlob": "46a48c6af42436276b746faee3dc231fa8c1841a",
-      "sourceSemantics": "After all original preflight, aggregation, required-organ, feasibility and axis completion checks, HIA selects the non-deteriorating strict tolerant Pareto frontier over full signed Q32 values. Stable candidate identity and every complete receipt, error, scalarization and digest field retain the original semantics. The owner never falls back to Rust after native failure. The unchanged score_frontier caller also delegates each full signed scalarization product to the separately admitted nearest-ties-even HIA operation; legacy FixedQ32 toward-zero arithmetic remains distinct."
+      "sourceSemantics": "The original owner retains identifier normalization, contribution preflight, aggregation, required-organ and feasibility checks, receipt construction and digests. Opt-in HIA executes the full signed tolerant Pareto frontier and, when the active profile requests scalarization, the complete frontier scoring and winner selection. The scalarization kernel validates weights in original order, uses signed Q32 nearest ties to even and checked accumulation, and preserves original error precedence. A valid domain error updates only fully completed candidates; existing scores on the failing candidate and its successors remain unchanged. Invalid ABI replies return NativeBoundary before any candidate mutation. The public evaluator keeps the original receipt, tie, abstention and typed-error semantics and has no fallback."
     },
     {
       "operation": "evaluate_candidates_with_policy",
@@ -164,6 +188,42 @@
         {
           "path": "hia/tests/ndu_fixed_consumer_oracle.py",
           "symbol": "compare_preference_consumers"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/scalarization_native_tests.rs",
+          "symbol": "scalarization_full_signed_values_rounding_and_ties_match_original_complete_rows"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/scalarization_native_tests.rs",
+          "symbol": "scalarization_preserves_error_precedence_and_only_commits_completed_candidates"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/scalarization_native_tests.rs",
+          "symbol": "normalization_and_weight_lookup_keep_original_typed_errors"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/scalarization_native_tests.rs",
+          "symbol": "scalarization_boundary_errors_leave_every_original_score_and_payload_unchanged"
+        },
+        {
+          "path": "hia/tests/test_ndu_scalarization_abi.py",
+          "symbol": "run"
+        },
+        {
+          "path": "hia/tests/ndu_pareto_consumer_oracle.py",
+          "symbol": "compare_consumers"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_ndu_tests.rs",
+          "symbol": "scalarized_frontier_composes_winners_ties_and_negative_scores_into_the_real_planner"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_ndu_tests.rs",
+          "symbol": "invalid_registered_scalarization_returns_the_original_error_without_a_plan"
+        },
+        {
+          "path": "codex-rs/hepta-control-plane/src/planner_weight_tests.rs",
+          "symbol": "pareto_incomparability_and_exact_scalarization_tie_stay_slow_path"
         }
       ],
       "designOperation": "evaluate_candidates_with_policy",
@@ -182,21 +242,21 @@
           "symbol": "f0"
         },
         {
-          "path": "codex-rs/hepta-ndu/src/fixed_native.rs",
-          "symbol": "multiply"
+          "path": "codex-rs/hepta-ndu/src/scalarization_native.rs",
+          "symbol": "score_frontier"
         },
         {
-          "path": "codex-rs/utils/hia-native/src/fixed.rs",
-          "symbol": "types_fixed"
+          "path": "codex-rs/utils/hia-native/src/ndu_scalarization.rs",
+          "symbol": "ndu_scalarization"
         },
         {
-          "path": "hia/types_fixed.hepta",
-          "symbol": "multiply"
+          "path": "hia/ndu_scalarization.hepta",
+          "symbol": "f0"
         }
       ],
       "sourcePathExists": true,
       "sourceBlob": "46a48c6af42436276b746faee3dc231fa8c1841a",
-      "sourceSemantics": "After all original preflight, aggregation, required-organ, feasibility and axis completion checks, HIA selects the non-deteriorating strict tolerant Pareto frontier over full signed Q32 values. Stable candidate identity and every complete receipt, error, scalarization and digest field retain the original semantics. The owner never falls back to Rust after native failure. The unchanged score_frontier caller also delegates each full signed scalarization product to the separately admitted nearest-ties-even HIA operation; legacy FixedQ32 toward-zero arithmetic remains distinct."
+      "sourceSemantics": "The original owner retains identifier normalization, contribution preflight, aggregation, required-organ and feasibility checks, receipt construction and digests. Opt-in HIA executes the full signed tolerant Pareto frontier and, when the active profile requests scalarization, the complete frontier scoring and winner selection. The scalarization kernel validates weights in original order, uses signed Q32 nearest ties to even and checked accumulation, and preserves original error precedence. A valid domain error updates only fully completed candidates; existing scores on the failing candidate and its successors remain unchanged. Invalid ABI replies return NativeBoundary before any candidate mutation. The public evaluator keeps the original receipt, tie, abstention and typed-error semantics and has no fallback."
     },
     {
       "operation": "canonical_evaluation_policy_digest",
@@ -632,7 +692,7 @@
       "sourcePathExists": true,
       "sourceBlob": "3111b64a669a64527d115c08def12b9d25f0d6b1",
       "mappingClass": "owner_native",
-      "state": "source_implemented_partial_hia_opt_in_existing_scoring_and_preference_callers",
+      "state": "source_implemented_partial_hia_opt_in_existing_preference_callers",
       "authority": "none",
       "delegatedCallees": [
         {
@@ -670,7 +730,7 @@
           "symbol": "compare_preference_consumers"
         }
       ],
-      "sourceSemantics": "HIA computes the original full signed 64-by-64 product, scales by 2^32 with nearest ties to even, propagates rounding carry and preserves signed overflow. Arithmetic errors retain their original meaning; malformed native replies return NativeBoundary and never trigger the old implementation. Shared operations 0 through 5 retain their original toward-zero and validation behavior."
+      "sourceSemantics": "HIA computes the original full signed 64-by-64 product, scales by 2^32 with nearest ties to even, propagates rounding carry and preserves signed overflow. Arithmetic errors retain their original meaning; malformed native replies return NativeBoundary and never trigger the old implementation. Shared operations 0 through 5 retain their original toward-zero and validation behavior. Native preference updates use this primitive. Opt-in frontier scalarization executes its complete HIA kernel with the same nearest-ties-even numerical profile."
     }
   ],
   "canonicalReadinessProtocols": [
