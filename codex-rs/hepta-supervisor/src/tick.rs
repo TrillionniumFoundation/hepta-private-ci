@@ -36,9 +36,10 @@ impl<D: ProcessDriver> Supervisor<D> {
         agent_id: &AgentId,
         slot: &mut AgentSlot<D::Process>,
         now: Instant,
+        #[cfg(unix)] launch_fleet: &crate::process_launch_settlement::TickLaunchFleet,
     ) -> Result<(), SupervisorError> {
         #[cfg(unix)]
-        self.resume_launch_refusal(agent_id, slot)?;
+        self.resume_launch_refusal(agent_id, slot, launch_fleet)?;
         let mut post_exit_fault = None;
         if let Some(mut runtime) = slot.runtime.take() {
             #[cfg(unix)]

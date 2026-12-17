@@ -84,6 +84,33 @@ impl ProcessDriver for ToggleDriver {
 }
 
 #[test]
+fn idle_tick_checks_the_launch_witness_without_starting_or_rewriting() -> Result<(), SupervisorError>
+{
+    let fleet = TestFleet::new()?;
+    let control = FakeControl::default();
+    let now = Instant::now();
+    let (mut supervisor, _) =
+        Supervisor::recover(fleet.registry.clone(), control.driver(), config(), now)?;
+    let before = first_record(&fleet)?;
+    let witness = before
+        .layout
+        .run_root()
+        .join("supervisor-launch-attempt.json");
+    assert_eq!(supervisor.tick(now), TickReport::default());
+    assert!(!witness.exists());
+
+    let malformed = b"not a launch witness\n";
+    std::fs::write(&witness, malformed)?;
+    let report = supervisor.tick(now);
+    assert_eq!(report.faults.len(), 1);
+    assert_eq!(report.faults[0].agent_id, fleet.first);
+    assert_eq!(std::fs::read(&witness)?, malformed);
+    assert_eq!(first_record(&fleet)?.lifecycle, before.lifecycle);
+    assert_eq!(control.spawn_count(&fleet.first), 0);
+    Ok(())
+}
+
+#[test]
 fn actual_child_after_generic_error_stays_fenced_across_recovery() -> Result<(), SupervisorError> {
     let fleet = TestFleet::new()?;
     let owned = Arc::new(Mutex::new(OwnedTestChild::default()));

@@ -1221,9 +1221,17 @@ impl<D: ProcessDriver> Supervisor<D> {
     pub fn tick(&mut self, now: Instant) -> TickReport {
         let mut report = TickReport::default();
         let agent_ids: Vec<_> = self.slots.keys().cloned().collect();
+        #[cfg(unix)]
+        let launch_fleet = std::cell::OnceCell::new();
         for agent_id in agent_ids {
             let result = self.with_slot(&agent_id, |supervisor, slot| {
-                supervisor.tick_slot(&agent_id, slot, now)
+                supervisor.tick_slot(
+                    &agent_id,
+                    slot,
+                    now,
+                    #[cfg(unix)]
+                    &launch_fleet,
+                )
             });
             if let Err(error) = result {
                 self.record_fault(&agent_id, &error, &mut report);
