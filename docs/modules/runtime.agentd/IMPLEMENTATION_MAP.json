@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "863a51afb3a8ca8ce2d8beae4fbaa50ca1f99659",
-    "tree": "f8d1f0255afbc7ef6fe47a38ae8e39425714291c"
+    "commit": "fcd6f66a7c4613210a16ca951046efabace72759",
+    "tree": "4cffcc5101ade3b83781adeb607ca926aa594c46"
   },
   "laneId": "LANE-B-RUNTIME",
   "module": "runtime.agentd",
@@ -311,6 +311,34 @@
         "hia/tests/cognitive_context_delivery_original.py"
       ],
       "sourceSemantics": "After the existing ordered, owner-authorized candidate has been materialized, pushed and serialized by real serde JSON, HIA decides DropOversized, Keep or KeepAndFinish. The original 8192-byte maximum, 1024-byte reserve, oversize-before-limit ordering, pop/continue/break, final complete owner-cut revalidation, receipt digests and idempotent learning remain in the caller. A native refusal is ReadUnavailable for this read and does not invalidate the storage owner."
+    },
+    {
+      "operation": "compile_canonical_context_v1",
+      "designOperation": "compile_canonical_context_v1",
+      "nativeSymbol": "fn compile_context(",
+      "sourcePath": "codex-rs/hepta-agentd/src/intelligence_product.rs",
+      "sourcePathExists": true,
+      "mappingClass": "canonical_bridge",
+      "state": "source_composed_existing_v1_partial_hia_opt_in_not_product_qualified",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "symbol": "compile",
+          "path": "codex-rs/hepta-context-compiler/src/lib.rs",
+          "ownerModule": "context.compiler"
+        },
+        {
+          "symbol": "select",
+          "path": "codex-rs/hepta-context-compiler/src/context_v1_selection_native.rs",
+          "ownerModule": "context.compiler"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-agentd/src/intelligence_product_tests.rs",
+        "codex-rs/hepta-context-compiler/src/lib_tests.rs",
+        "hia/tests/test_context_v1_selection_abi.py"
+      ],
+      "sourceSemantics": "The existing canonical owner-port implementation takes the original CompilationRequest, checks objective and snapshot binding, calls V1 compile, checks the real budget deadline and deny-all receipt, and binds its context digest. The opt-in HIA feature reaches the original V1 selector; this does not claim verified V2 product admission or provider-send completion."
     }
   ],
   "repositoryControlledGaps": [
@@ -417,6 +445,14 @@
       "object": "21b5cb0e03f66fc86645a73fd978626ce1e9638a"
     },
     {
+      "path": "codex-rs/hepta-agentd/src/intelligence_product.rs",
+      "object": "1781996175ec7f16f44b9f58ac3e2c2bd41358af"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intelligence_product_tests.rs",
+      "object": "2406d2e71efaabded835b0a0bcda1ec7b51c8b2d"
+    },
+    {
       "path": "codex-rs/hepta-agentd/src/lane_b_runtime.rs",
       "object": "dfba6f9599d2736f977a84ad36482f8a0319935b"
     },
@@ -461,6 +497,26 @@
       "object": "4fd8855f1b4fec0f9c2343b0cc1872ba01f2ef28"
     },
     {
+      "path": "codex-rs/hepta-context-compiler/Cargo.toml",
+      "object": "721f097e8ecc0cf06f02e7882f2d739f27869526"
+    },
+    {
+      "path": "codex-rs/hepta-context-compiler/src/context_v1_selection_native.rs",
+      "object": "6ef77f6d7d650a3e877b8758fd40d81acc4a0bf9"
+    },
+    {
+      "path": "codex-rs/hepta-context-compiler/src/context_v1_selection_native_tests.rs",
+      "object": "4f503e0ef0d406d50dd81d6540e64b32fe9b31c3"
+    },
+    {
+      "path": "codex-rs/hepta-context-compiler/src/lib.rs",
+      "object": "efb4b088c269a8c993a94f0dfc80331d090ea6ac"
+    },
+    {
+      "path": "codex-rs/hepta-context-compiler/src/lib_tests.rs",
+      "object": "c9350dda2d75a4937fd77b1310cfaa2edafa8c59"
+    },
+    {
       "path": "codex-rs/hepta-learning-ledger/src/run_start.rs",
       "object": "2308ca13fef7fc862554860c2f6bc62c0e887745"
     },
@@ -474,19 +530,23 @@
     },
     {
       "path": "codex-rs/utils/hia-native/Cargo.toml",
-      "object": "18da84bdf47972424f334a12f0805a7ef3e6f338"
+      "object": "bd07bb6b95d5da11e0cb3d46c155247b3ac50df4"
     },
     {
       "path": "codex-rs/utils/hia-native/build.rs",
-      "object": "0ae4e9aa59f219aa7d611ea8fe014e0ed3604db4"
+      "object": "9764b52de9466044d115a8c76c64dc5053de0bb0"
     },
     {
       "path": "codex-rs/utils/hia-native/src/context_delivery.rs",
       "object": "31f938669bb020b9269df34d0d3629afcf30df76"
     },
     {
+      "path": "codex-rs/utils/hia-native/src/context_v1_selection.rs",
+      "object": "8ad9b62e948b173214a2a6a41e09ea42cb438e4c"
+    },
+    {
       "path": "codex-rs/utils/hia-native/src/lib.rs",
-      "object": "64d93bfdfce89f3df44a180e8021aaa632e49542"
+      "object": "55e7bce8bfa64c9482828eea686ccd6e3d9663d9"
     },
     {
       "path": "docs/modules/runtime.agentd/TECHNICAL.md",
@@ -501,24 +561,48 @@
       "object": "e93164215207f60dd9386a15e0784e29adf4682e"
     },
     {
+      "path": "hia/context_v1_selection.hepta",
+      "object": "e20fa4fd1aea453828574056aa837d3121f0e463"
+    },
+    {
       "path": "hia/joint_module_roles.json",
-      "object": "943e5d85aa9af8a78cd2410253e34c60b4c80ebc"
+      "object": "940902a1766f7940fac3fe5bbd942dcf9ecfcd5a"
     },
     {
       "path": "hia/tests/cognitive_context_delivery_original.py",
       "object": "cba92749ec5a19f16c143bf8a5d9ecf85fd0d6f2"
     },
     {
+      "path": "hia/tests/context_v1_consumer_cases.py",
+      "object": "03120c992912c9a0bc8bc02eb81e8374c64da650"
+    },
+    {
+      "path": "hia/tests/context_v1_consumer_oracle.py",
+      "object": "c3e984b653fe00c715e072c43340d3ab418c293b"
+    },
+    {
+      "path": "hia/tests/context_v1_selection_original.py",
+      "object": "cd4f433961f6f968863df602feff8ba1f916faa7"
+    },
+    {
       "path": "hia/tests/fixtures/cognitive_context_delivery",
       "object": "b8c4134ad0d689ad9d1487381109146fcd4f76b1"
+    },
+    {
+      "path": "hia/tests/fixtures/context_v1_selection",
+      "object": "a6684ec550e172db38fb82a08f642bc69de860b6"
     },
     {
       "path": "hia/tests/test_cognitive_context_delivery_abi.py",
       "object": "613d36c70f876c90a6db04f9d62023acd2f7e439"
     },
     {
+      "path": "hia/tests/test_context_v1_selection_abi.py",
+      "object": "f886a307759bea7aee1e2666f1c9bb1ea1c73ad2"
+    },
+    {
       "path": "hia/toolchain.json",
-      "object": "5b4f68da5dae30b4aafd2b73d0c35a80e0fe2bff"
+      "object": "7070c9f3e48249315570845db13633fc2dfbb6d0"
     },
     {
       "path": "hia/validate.py",
