@@ -41,6 +41,8 @@ use serde::Serialize;
 use sha2::Digest;
 use sha2::Sha256;
 
+type TestResult<T> = Result<T, Box<dyn std::error::Error>>;
+
 const DISPATCH_NOW: u64 = 1_000_000;
 const RECOVERY_NOW: u64 = DISPATCH_NOW + 100_000;
 
@@ -59,20 +61,17 @@ struct TestJournal {
 }
 
 impl TestJournal {
-    fn new(label: &str) -> Self {
-        let nonce = SystemTime::now()
-            .duration_since(UNIX_EPOCH)
-            .unwrap()
-            .as_nanos();
+    fn new(label: &str) -> TestResult<Self> {
+        let nonce = SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos();
         let directory = std::env::temp_dir().join(format!(
             "hepta-inference-recovery-{label}-{}-{nonce}",
             std::process::id()
         ));
-        fs::create_dir_all(&directory).unwrap();
-        Self {
+        fs::create_dir_all(&directory)?;
+        Ok(Self {
             journal: directory.join("control.journal"),
             directory,
-        }
+        })
     }
 }
 
@@ -82,7 +81,7 @@ impl Drop for TestJournal {
     }
 }
 
-fn fixture(request_id: &str) -> Fixture {
+fn fixture(request_id: &str) -> TestResult<Fixture> {
     let manifest_key = SigningKey::from_bytes(&[1; 32]);
     let quota_key = SigningKey::from_bytes(&[2; 32]);
     let resource_key = SigningKey::from_bytes(&[3; 32]);
@@ -171,7 +170,7 @@ fn fixture(request_id: &str) -> Fixture {
         payload_digest: "6".repeat(64),
         policy_digest: "7".repeat(64),
     };
-    let manifest_digest = digest_json(b"hepta.inference-control.manifest.v1\0", &manifest);
+    let manifest_digest = digest_json(b"hepta.inference-control.manifest.v1\0", &manifest)?;
     let bundle = ExecutionAuthorityBundle {
         schema_version: 1,
         request_id: request_id.to_string(),
@@ -220,7 +219,7 @@ fn fixture(request_id: &str) -> Fixture {
             encrypted_store_namespace: None,
         },
     };
-    let message = bundle.signing_bytes().unwrap();
+    let message = bundle.signing_bytes()?;
     let signed_bundle = SignedExecutionAuthorityBundle {
         bundle,
         signatures: vec![
@@ -240,16 +239,16 @@ fn fixture(request_id: &str) -> Fixture {
             signature("data-key-v1", "data-authority", &data_key, &message),
         ],
     };
-    let trust_store = ControlTrustStore::new(trust_keys.clone()).unwrap();
-    let live_plan = verify_execution_plan(DISPATCH_NOW, &trust_store, &signed_bundle).unwrap();
-    Fixture {
+    let trust_store = ControlTrustStore::new(trust_keys.clone())?;
+    let live_plan = verify_execution_plan(DISPATCH_NOW, &trust_store, &signed_bundle)?;
+    Ok(Fixture {
         trust_keys,
         signed_bundle,
         live_plan,
         reconciliation_key,
         operator_a,
         operator_b,
-    }
+    })
 }
 
 fn trust_key(
@@ -285,55 +284,45 @@ fn prepare_indeterminate(
     request_id: &str,
     thread_id: &str,
     turn_id: &str,
-) -> codex_hepta_infer_core::durable_control::native::NativeRunRecord {
-    control
-        .reserve_native(
-            NativeRequest {
-                request_id: request_id.to_string(),
-                principal_id: "principal-1".to_string(),
-                worker_generation: 4,
-                model: "model-1".to_string(),
-                payload_digest: "6".repeat(64),
-            },
-            1,
-        )
-        .unwrap();
-    control
-        .bind_native_execution(request_id, &fixture.live_plan, DISPATCH_NOW)
-        .unwrap();
-    control
-        .dispatch_native_authorized(
-            request_id,
-            dispatch(thread_id),
-            &fixture.live_plan,
-            DISPATCH_NOW,
-        )
-        .unwrap();
-    control
-        .native_started(request_id, turn_id.to_string())
-        .unwrap();
-    control
-        .settle_native_authorized(
-            request_id,
-            &fixture.live_plan,
-            DISPATCH_NOW,
-            NativeRunOutput {
-                thread_id: thread_id.to_string(),
-                turn_id: turn_id.to_string(),
-                model: "model-1".to_string(),
-                model_provider: "provider-1".to_string(),
-                status: NativeRunStatus::Indeterminate,
-                boundary_status: NativeBoundaryStatus::Indeterminate,
-                output: String::new(),
-                observed_output_tokens: None,
-                terminal_observed: false,
-                stop_reason: Some("terminal state unavailable".to_string()),
-                owner_authority: NativeOwnerAuthority::Unverified,
-                codex_terminal_correlation_digest: None,
-            },
-            None,
-        )
-        .unwrap()
+) -> TestResult<codex_hepta_infer_core::durable_control::native::NativeRunRecord> {
+    control.reserve_native(
+        NativeRequest {
+            request_id: request_id.to_string(),
+            principal_id: "principal-1".to_string(),
+            worker_generation: 4,
+            model: "model-1".to_string(),
+            payload_digest: "6".repeat(64),
+        },
+        1,
+    )?;
+    control.bind_native_execution(request_id, &fixture.live_plan, DISPATCH_NOW)?;
+    control.dispatch_native_authorized(
+        request_id,
+        dispatch(thread_id),
+        &fixture.live_plan,
+        DISPATCH_NOW,
+    )?;
+    control.native_started(request_id, turn_id.to_string())?;
+    Ok(control.settle_native_authorized(
+        request_id,
+        &fixture.live_plan,
+        DISPATCH_NOW,
+        NativeRunOutput {
+            thread_id: thread_id.to_string(),
+            turn_id: turn_id.to_string(),
+            model: "model-1".to_string(),
+            model_provider: "provider-1".to_string(),
+            status: NativeRunStatus::Indeterminate,
+            boundary_status: NativeBoundaryStatus::Indeterminate,
+            output: String::new(),
+            observed_output_tokens: None,
+            terminal_observed: false,
+            stop_reason: Some("terminal state unavailable".to_string()),
+            owner_authority: NativeOwnerAuthority::Unverified,
+            codex_terminal_correlation_digest: None,
+        },
+        None,
+    )?)
 }
 
 fn dispatch(thread_id: &str) -> NativeDispatch {
@@ -359,13 +348,13 @@ fn dispatch(thread_id: &str) -> NativeDispatch {
 }
 
 #[test]
-fn fresh_rotated_terminal_receipt_releases_after_dispatch_lease_expiry() {
-    let paths = TestJournal::new("reconcile");
-    let fixture = fixture("request-1");
+fn fresh_rotated_terminal_receipt_releases_after_dispatch_lease_expiry() -> TestResult<()> {
+    let paths = TestJournal::new("reconcile")?;
+    let fixture = fixture("request-1")?;
     let recovery_plan =
         verify_execution_plan_for_recovery(&fixture.trust_keys, &fixture.signed_bundle).unwrap();
     let mut control = DurableInferenceControl::open(&paths.journal, 8).unwrap();
-    let held = prepare_indeterminate(&mut control, &fixture, "request-1", "thread-1", "turn-1");
+    let held = prepare_indeterminate(&mut control, &fixture, "request-1", "thread-1", "turn-1")?;
     assert_eq!(held.state, NativeReservationState::Indeterminate);
     assert!(fixture.live_plan.assert_valid_at(RECOVERY_NOW).is_err());
 
@@ -377,7 +366,7 @@ fn fresh_rotated_terminal_receipt_releases_after_dispatch_lease_expiry() {
         request_id: "request-1".to_string(),
         principal_id: "principal-1".to_string(),
         execution_binding_digest: recovery_plan.execution_binding_digest().to_string(),
-        dispatch_digest: dispatch_digest(held.dispatch.as_ref().unwrap()),
+        dispatch_digest: dispatch_digest(held.dispatch.as_ref().unwrap())?,
         thread_id: "thread-1".to_string(),
         turn_id: "turn-1".to_string(),
         provider_id: "provider-1".to_string(),
@@ -426,16 +415,17 @@ fn fresh_rotated_terminal_receipt_releases_after_dispatch_lease_expiry() {
         .unwrap();
     assert_eq!(released.state, NativeReservationState::Released);
     assert_eq!(released.reconciliation.unwrap().terminal_sequence, 9);
+    Ok(())
 }
 
 #[test]
-fn fresh_rotated_dual_control_retirement_releases_after_lease_expiry() {
-    let paths = TestJournal::new("retire");
-    let fixture = fixture("request-2");
+fn fresh_rotated_dual_control_retirement_releases_after_lease_expiry() -> TestResult<()> {
+    let paths = TestJournal::new("retire")?;
+    let fixture = fixture("request-2")?;
     let recovery_plan =
         verify_execution_plan_for_recovery(&fixture.trust_keys, &fixture.signed_bundle).unwrap();
     let mut control = DurableInferenceControl::open(&paths.journal, 8).unwrap();
-    let held = prepare_indeterminate(&mut control, &fixture, "request-2", "thread-2", "turn-2");
+    let held = prepare_indeterminate(&mut control, &fixture, "request-2", "thread-2", "turn-2")?;
     assert_eq!(held.state, NativeReservationState::Indeterminate);
 
     let retirement = RecoveryIndeterminateRetirement {
@@ -445,7 +435,7 @@ fn fresh_rotated_dual_control_retirement_releases_after_lease_expiry() {
         request_id: "request-2".to_string(),
         principal_id: "principal-1".to_string(),
         execution_binding_digest: recovery_plan.execution_binding_digest().to_string(),
-        dispatch_digest: dispatch_digest(held.dispatch.as_ref().unwrap()),
+        dispatch_digest: dispatch_digest(held.dispatch.as_ref().unwrap())?,
         record_revision: held.revision,
         reason_code: "provider_unrecoverable".to_string(),
         reason: "provider has no independently recoverable terminal record".to_string(),
@@ -500,15 +490,19 @@ fn fresh_rotated_dual_control_retirement_releases_after_lease_expiry() {
         released.retirement.unwrap().operator_ids,
         ["operator-a".to_string(), "operator-b".to_string()]
     );
+    Ok(())
 }
 
-fn dispatch_digest(dispatch: &NativeDispatch) -> String {
-    let bytes = serde_json::to_vec(dispatch).unwrap();
-    digest_bytes(b"hepta.inference-control.native-dispatch.v1\0", &bytes)
+fn dispatch_digest(dispatch: &NativeDispatch) -> TestResult<String> {
+    let bytes = serde_json::to_vec(dispatch)?;
+    Ok(digest_bytes(
+        b"hepta.inference-control.native-dispatch.v1\0",
+        &bytes,
+    ))
 }
 
-fn digest_json<T: Serialize>(domain: &[u8], value: &T) -> String {
-    digest_bytes(domain, &serde_json::to_vec(value).unwrap())
+fn digest_json<T: Serialize>(domain: &[u8], value: &T) -> TestResult<String> {
+    Ok(digest_bytes(domain, &serde_json::to_vec(value)?))
 }
 
 fn digest_bytes(domain: &[u8], value: &[u8]) -> String {

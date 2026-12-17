@@ -31,6 +31,8 @@ use ed25519_dalek::SigningKey;
 use sha2::Digest;
 use sha2::Sha256;
 
+type TestResult<T> = Result<T, Box<dyn std::error::Error>>;
+
 const NOW: u64 = 2_000_000;
 const DELETE_AFTER: u64 = NOW + 100;
 
@@ -40,20 +42,17 @@ struct Paths {
 }
 
 impl Paths {
-    fn new() -> Self {
-        let nonce = SystemTime::now()
-            .duration_since(UNIX_EPOCH)
-            .unwrap()
-            .as_nanos();
+    fn new() -> TestResult<Self> {
+        let nonce = SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos();
         let directory = std::env::temp_dir().join(format!(
             "hepta-output-retention-{}-{nonce}",
             std::process::id()
         ));
-        fs::create_dir_all(&directory).unwrap();
-        Self {
+        fs::create_dir_all(&directory)?;
+        Ok(Self {
             journal: directory.join("control.journal"),
             directory,
-        }
+        })
     }
 }
 
@@ -91,11 +90,11 @@ fn signature(key_id: &str, signer_id: &str, key: &SigningKey, message: &[u8]) ->
     }
 }
 
-fn signed_plan() -> (
+fn signed_plan() -> TestResult<(
     ControlTrustStore,
     SignedExecutionAuthorityBundle,
     OutputDataPolicy,
-) {
+)> {
     let manifest_key = SigningKey::from_bytes(&[11; 32]);
     let quota_key = SigningKey::from_bytes(&[12; 32]);
     let resource_key = SigningKey::from_bytes(&[13; 32]);
@@ -125,8 +124,7 @@ fn signed_plan() -> (
             TrustRole::DataAuthority,
             &data_key,
         ),
-    ])
-    .unwrap();
+    ])?;
     let manifest = ExecutionManifest {
         schema_version: 1,
         manifest_id: "manifest-output-retention".to_string(),
@@ -150,7 +148,7 @@ fn signed_plan() -> (
     };
     let manifest_digest = digest(
         b"hepta.inference-control.manifest.v1\0",
-        &serde_json::to_vec(&manifest).unwrap(),
+        &serde_json::to_vec(&manifest)?,
     );
     let output_policy = OutputDataPolicy {
         schema_version: 1,
@@ -201,7 +199,7 @@ fn signed_plan() -> (
         },
         output_policy: output_policy.clone(),
     };
-    let message = bundle.signing_bytes().unwrap();
+    let message = bundle.signing_bytes()?;
     let signed = SignedExecutionAuthorityBundle {
         bundle,
         signatures: vec![
@@ -221,13 +219,13 @@ fn signed_plan() -> (
             signature("data-key", "data-authority", &data_key, &message),
         ],
     };
-    (trust, signed, output_policy)
+    Ok((trust, signed, output_policy))
 }
 
 #[test]
-fn compaction_reports_expiry_without_manufacturing_vault_deletion() {
-    let paths = Paths::new();
-    let (trust, signed, output_policy) = signed_plan();
+fn compaction_reports_expiry_without_manufacturing_vault_deletion() -> TestResult<()> {
+    let paths = Paths::new()?;
+    let (trust, signed, output_policy) = signed_plan()?;
     let plan = verify_execution_plan(NOW, &trust, &signed).unwrap();
     let mut control = DurableInferenceControl::open(&paths.journal, 8).unwrap();
     control
@@ -328,4 +326,5 @@ fn compaction_reports_expiry_without_manufacturing_vault_deletion() {
     );
     assert_eq!(retained.ciphertext_digest, Some("c".repeat(64)));
     assert_eq!(retained.encryption_key_id.as_deref(), Some("kms-key-1"));
+    Ok(())
 }

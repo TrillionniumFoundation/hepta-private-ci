@@ -53,7 +53,6 @@ async fn authorized_request_and_exact_dispatch_fail_before_unrelated_effects() -
         stopped.pre_dispatch_stop.as_deref(),
         Some("no effect was sent")
     );
-    drop(control);
     drop(handle);
     actor.shutdown().await?;
     directory.close()?;
@@ -116,7 +115,6 @@ async fn authorized_live_result_keeps_durable_cancellation_and_storage_policy() 
             assert_eq!(live.output, plaintext);
         }
         assert!(!std::fs::read_to_string(&journal)?.contains(plaintext));
-        drop(control);
         drop(handle);
         actor.shutdown().await?;
         directory.close()?;
@@ -184,7 +182,6 @@ async fn authorized_owner_loss_is_retained_without_partial_plaintext() -> Result
     let journal_text = std::fs::read_to_string(&journal)?;
     assert!(!journal_text.contains("partial-private-text"));
     assert!(!journal_text.contains("later-private-text"));
-    drop(control);
     drop(handle);
     actor.shutdown().await?;
     directory.close()?;
@@ -366,7 +363,6 @@ async fn protector_error_cannot_echo_plaintext_into_return_or_durable_terminal()
     assert!(!serde_json::to_string(&record)?.contains(PROVIDER_REASON_SENTINEL));
     assert!(!std::fs::read_to_string(&journal)?.contains(VAULT_SENTINEL));
     assert!(!std::fs::read_to_string(&journal)?.contains(PROVIDER_REASON_SENTINEL));
-    drop(control);
     drop(handle);
     actor.shutdown().await?;
     let reopened = DurableInferenceControl::open(&journal, /*capacity*/ 8)?;
@@ -474,7 +470,6 @@ async fn direct_actor_authorized_settlement_protects_provider_reason_and_reopens
     control
         .native_started("actor-reason", "turn-actor-reason".to_string())
         .await?;
-    drop(control);
 
     let mut raw = fixture::terminal_output("thread-actor-reason", "turn-actor-reason", "");
     raw.boundary_status = NativeBoundaryStatus::TimedOut;
