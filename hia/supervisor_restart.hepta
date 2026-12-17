@@ -159,14 +159,14 @@ block no_backoff(zo:mutbuf)
   _ = call(zo,zzero,zzero,zzero,zzero) {"function":"reply"}
   ret()
 block multiply(mo:mutbuf,ma:u64,ms:u64,mn:u64)
-  mone:u64 = const() {"value":1}
+  multiply_one:u64 = const() {"value":1}
   cap:u64 = const() {"value":16}
   billion:u64 = const() {"value":1000000000}
   u64max:u64 = const() {"value":18446744073709551615}
-  prior:u64 = int.sub.checked(ma,mone)
+  prior:u64 = int.sub.checked(ma,multiply_one)
   below:bool = compare.lt(prior,cap)
   shift:u64 = select(below,prior,cap)
-  multiplier:u64 = int.shl.checked(mone,shift)
+  multiplier:u64 = int.shl.checked(multiply_one,shift)
   subsecond:u64 = int.mul.checked(mn,multiplier)
   carry:u64 = int.div.checked(subsecond,billion)
   fraction:u64 = int.rem.checked(subsecond,billion)

@@ -167,9 +167,9 @@ block bad_prefix(bpo:mutbuf,bpp:u64,bpc:u64,bpa:usize)
 block more(mo:mutbuf,mp:u64,mc:u64,ma:usize)
   more_status:u64 = const() {"value":5}
   jump finish(mo,more_status,mp,mc,ma)
-block finish(fo:mutbuf,fs:u64,fp:u64,fc:u64,fa:usize)
+block finish(finish_output:mutbuf,fs:u64,fp:u64,fc:u64,fa:usize)
   operation_scan:u64 = const() {"value":2}
-  _ = call(fo,operation_scan,fs,fp,fc) {"function":"write_header"}
+  _ = call(finish_output,operation_scan,fs,fp,fc) {"function":"write_header"}
   written:u32 = int.cast(fa) {"mode":"checked"}
   ret(written)
 end
