@@ -32,7 +32,7 @@ SOURCES = {
     "codex-rs/hepta-memory/src/cognitive_store_tests.rs":
         "a0607cfa75d8eda0f65c4117156d030075048282ac622fb97c4605b888d48857",
     "codex-rs/hepta-memory/src/local_compact_executor_tests.rs":
-        "7c2f82651f2386ada60282779d3b42b6061bcc4e06f5f7d2a62701cb804b1d50",
+        "d30af80ee456a6a385d48c39c3f8c236104e52895100642944710eda82d7ea48",
     "codex-rs/hepta-memory/src/local_lease_outbox_tests.rs":
         "03a9cba1b1a4f3547491ed0185814d2155eaa7f952185a88361c77a9e0d76e7b",
     "codex-rs/hepta-memory/src/cognitive_kg_benchmark_tests.rs":
