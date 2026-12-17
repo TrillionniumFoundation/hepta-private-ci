@@ -62,7 +62,7 @@ root 已阅读完整复核源码、结果、原始执行及格式收据；没有
 它没有证明自然多模态质量优势，没有训练 encoder、MUNI 或 decoder，
 也没有证明任意非线性 NDU 的全局最优控制。
 
-已有 DEFAULT_OBJECTIVE_DOMINANCE_ZH.md 的目标退化分析继续有效：
+已有 OBJECTIVE_DEGENERACY_ZH.md 的目标退化分析继续有效：
 冻结默认质量函数下，refine 的收益不足以抵消费用；
 不能把本次梯度通过当作 refine 更优或训练目标合理的证据。
 自然模型的 FINISH/CONTINUE 控制器使用独立源码、独立协议与独立验证。

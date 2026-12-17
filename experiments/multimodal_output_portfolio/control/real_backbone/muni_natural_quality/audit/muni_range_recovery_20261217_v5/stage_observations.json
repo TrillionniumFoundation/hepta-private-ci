@@ -1,0 +1,48 @@
+{
+  "initial": {
+    "content": [
+      {
+        "type": "text",
+        "text": "remote helper on rog-ts failed with 255\nstdout:\n\nstderr:\nConnection closed by 192.168.0.10 port 22"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "after_absence_retry": {
+    "content": [
+      {
+        "type": "text",
+        "text": "remote helper on rog-ts failed with 255\nstdout:\n\nstderr:\nConnection closed by 10.77.0.1 port 22"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "reconciled_absent": {
+    "content": [
+      {
+        "type": "text",
+        "text": "remote helper on rog-ts failed with 1\nstdout:\n\nstderr:\nFileNotFoundError: [Errno 2] No such file or directory: 'restore_checkpoint_ranges_20261217_v5.py'"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "serial_stage": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"mode\":384,\"sha256\":\"0defa5e579a576766694f6b9b70eca228c1d92211a8812f83dacac281a0f109a\",\"size\":11933,\"version\":\"66306:47010275:11933:1797520945643714198:1797520945644143986\",\"written\":11933}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}
