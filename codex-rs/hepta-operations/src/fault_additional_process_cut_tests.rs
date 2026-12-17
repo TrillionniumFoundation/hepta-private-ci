@@ -283,7 +283,8 @@ async fn after_claim_requeues_only_after_real_expiry_and_fences_successor() {
 
 #[tokio::test]
 async fn before_provider_entry_remains_indeterminate_without_marker() {
-    let (_directory, path, marker) = crash_child("before-provider-entry", /*expected_code*/ 89);
+    let (_directory, path, marker) =
+        crash_child("before-provider-entry", /*expected_code*/ 89);
     let store = DurableOperationStore::open(&path)
         .await
         .expect("parent reopen");
@@ -307,11 +308,7 @@ async fn before_provider_entry_remains_indeterminate_without_marker() {
     assert_eq!(outbox.state, DurableOutboxState::Leased);
     assert!(!marker.exists(), "provider callback has not entered");
     let adopted = store
-        .adopt_unsettled_generation(
-            &operation.scope_id,
-            &operation.operation_id,
-            generation(2),
-        )
+        .adopt_unsettled_generation(&operation.scope_id, &operation.operation_id, generation(2))
         .await
         .expect("adopt admitted but unresolved dispatch");
     let expected_intent = OperationIntentV1 {

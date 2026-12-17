@@ -71,7 +71,6 @@ class CapacityTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             evaluate(self.profile)
 
-
     def test_finite_inputs_with_overflowing_record_product_are_rejected(self):
         self.profile.update(
             peak_distinct_requests_per_second=1e308,

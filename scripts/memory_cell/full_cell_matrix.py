@@ -31,8 +31,15 @@ MODALITIES = ("text", "image", "audio", "video")
 INFERENCE = ("no_recurrent", "recurrent", "system2", "system2_ndu")
 STRUCTURES = ("no_split", "offline_split", "split_merge")
 METRICS = (
-    "task_score", "evidence_precision", "unsupported_claim_rate", "ece", "brier",
-    "p95_latency_ms", "active_flops", "peak_memory_bytes", "energy_joules",
+    "task_score",
+    "evidence_precision",
+    "unsupported_claim_rate",
+    "ece",
+    "brier",
+    "p95_latency_ms",
+    "active_flops",
+    "peak_memory_bytes",
+    "energy_joules",
     "incremental_cell_params",
 )
 BOUND_FIELDS = ("weights_sha256", "tokenizer_sha256", "prompt_sha256", "dataset_sha256")
@@ -60,7 +67,9 @@ def _digest(value: object) -> str:
 
 def _digest_bytes(value: object) -> str:
     return hashlib.sha256(
-        json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+        json.dumps(
+            value, sort_keys=True, separators=(",", ":"), allow_nan=False
+        ).encode()
     ).hexdigest()
 
 
@@ -79,15 +88,19 @@ def _arm(conditions: dict, name: str, cohort: list[str]) -> tuple[int, int] | No
     total = row.get("total")
     grounded = row.get("grounded_and_cited")
     refusal = row.get("exact_refusal")
-    if type(total) is not int or total != len(cohort) or any(
-        type(x) is not int or x < 0 or x > total for x in (grounded, refusal)
+    if (
+        type(total) is not int
+        or total != len(cohort)
+        or any(type(x) is not int or x < 0 or x > total for x in (grounded, refusal))
     ):
         return None
     return grounded, refusal
 
 
 def evaluate_reader_gate(
-    payload: dict | None, trust_manifest: dict | None = None, *,
+    payload: dict | None,
+    trust_manifest: dict | None = None,
+    *,
     trusted_review_sha256: str | None = None,
     reviewer_roster: dict | None = None,
     trusted_roster_sha256: str | None = None,
@@ -105,7 +118,10 @@ def evaluate_reader_gate(
     keys in an independently operator-pinned reviewer roster are required.
     Absent external authorization and actual reviewed results, rows stay blocked.
     """
-    if not isinstance(payload, dict) or payload.get("schema") not in ("hepta.reader-gate.v2", "hepta.reader-gate.v3"):
+    if not isinstance(payload, dict) or payload.get("schema") not in (
+        "hepta.reader-gate.v2",
+        "hepta.reader-gate.v3",
+    ):
         return _empty_gate("missing-or-unknown-reader-gate")
     cohort = payload.get("cohort")
     conditions = payload.get("conditions")
@@ -114,86 +130,130 @@ def evaluate_reader_gate(
     capabilities = payload.get("capabilities")
     if not isinstance(cohort, list) or not cohort or len(cohort) > 10000:
         return _empty_gate("invalid-reader-cohort")
-    if not isinstance(conditions, dict) or not isinstance(binding, dict) or not isinstance(review, dict):
+    if (
+        not isinstance(conditions, dict)
+        or not isinstance(binding, dict)
+        or not isinstance(review, dict)
+    ):
         return _empty_gate("reader-gate-fields-missing")
-    if any(not isinstance(item, str) or not item for item in cohort) or len(set(cohort)) != len(cohort):
+    if any(not isinstance(item, str) or not item for item in cohort) or len(
+        set(cohort)
+    ) != len(cohort):
         return _empty_gate("invalid-reader-item-id")
     if any(not _valid_sha(binding.get(field)) for field in BOUND_FIELDS):
         return _empty_gate("reader-model-binding-incomplete")
     if not isinstance(binding.get("revision"), str) or not binding["revision"]:
         return _empty_gate("reader-revision-missing")
-    if type(binding.get("decode_budget")) is not int or not 1 <= binding["decode_budget"] <= 65536:
+    if (
+        type(binding.get("decode_budget")) is not int
+        or not 1 <= binding["decode_budget"] <= 65536
+    ):
         return _empty_gate("reader-decode-budget-invalid")
-    rows = {name: _arm(conditions, name, cohort) for name in (
-        "no_evidence", "ordinary_retrieval", "human_sufficient", "critical_premise_removed")}
+    rows = {
+        name: _arm(conditions, name, cohort)
+        for name in (
+            "no_evidence",
+            "ordinary_retrieval",
+            "human_sufficient",
+            "critical_premise_removed",
+        )
+    }
     if any(value is None for value in rows.values()):
         return _empty_gate("reader-arm-denominator-or-cohort-mismatch")
     if not isinstance(capabilities, dict) or any(
-        not isinstance(capabilities.get(key), list) or not capabilities[key]
-        or any(type(value) is not str or value not in allowed
-               for value in capabilities[key])
+        not isinstance(capabilities.get(key), list)
+        or not capabilities[key]
+        or any(
+            type(value) is not str or value not in allowed
+            for value in capabilities[key]
+        )
         or len(set(capabilities[key])) != len(capabilities[key])
         for key, allowed in (("modalities", MODALITIES), ("inference", INFERENCE))
     ):
         return _empty_gate("invalid-reader-capabilities")
-    if not isinstance(trust_manifest, dict) or not _valid_sha(review.get("trust_manifest_sha256")):
+    if not isinstance(trust_manifest, dict) or not _valid_sha(
+        review.get("trust_manifest_sha256")
+    ):
         return _empty_gate("external-trust-manifest-required")
     # A self-referential pair of hashes is not an external trust root.
     if not _valid_sha(trusted_review_sha256):
         return _empty_gate("out-of-band-trust-pin-required")
     manifest_digest = _digest_bytes(trust_manifest)
-    if (manifest_digest != review["trust_manifest_sha256"]
-            or trust_manifest.get("schema") != "hepta.reader.trust.v1"):
+    if (
+        manifest_digest != review["trust_manifest_sha256"]
+        or trust_manifest.get("schema") != "hepta.reader.trust.v1"
+    ):
         return _empty_gate("trust-manifest-digest-or-schema-mismatch")
     if manifest_digest != trusted_review_sha256:
         return _empty_gate("out-of-band-trust-pin-mismatch")
     reviewed_content = {
-        name: payload[name] for name in (
-            "schema", "cohort", "model_binding", "conditions", "capabilities"
-        )
+        name: payload[name]
+        for name in ("schema", "cohort", "model_binding", "conditions", "capabilities")
     }
-    if trust_manifest.get("reviewed_gate_content_sha256") != _digest_bytes(reviewed_content):
+    if trust_manifest.get("reviewed_gate_content_sha256") != _digest_bytes(
+        reviewed_content
+    ):
         return _empty_gate("review-not-bound-to-observed-reader-results")
     reviewers = trust_manifest.get("independent_reviewers")
-    if (not isinstance(reviewers, list) or len(reviewers) < 2
-            or any(not isinstance(item, dict) or type(item.get("id")) is not str
-                   or not item["id"] or item.get("revoked") is not False
-                   for item in reviewers)
-            or len({item["id"] for item in reviewers}) != len(reviewers)):
+    if (
+        not isinstance(reviewers, list)
+        or len(reviewers) < 2
+        or any(
+            not isinstance(item, dict)
+            or type(item.get("id")) is not str
+            or not item["id"]
+            or item.get("revoked") is not False
+            for item in reviewers
+        )
+        or len({item["id"] for item in reviewers}) != len(reviewers)
+    ):
         return _empty_gate("no-current-independent-reviewer-in-trust-manifest")
     if not isinstance(reviewer_roster, dict) or not _valid_sha(trusted_roster_sha256):
         return _empty_gate("out-of-band-reviewer-roster-required")
     roster_digest = _digest_bytes(reviewer_roster)
-    if (roster_digest != trusted_roster_sha256
-            or trust_manifest.get("authorized_reviewer_roster_sha256") != roster_digest):
+    if (
+        roster_digest != trusted_roster_sha256
+        or trust_manifest.get("authorized_reviewer_roster_sha256") != roster_digest
+    ):
         return _empty_gate("reviewer-roster-pin-mismatch")
     if reviewer_roster.get("schema") != "hepta.reader.authorized-reviewers.v1":
         return _empty_gate("invalid-authorized-reviewer-roster")
     roster = reviewer_roster.get("reviewers")
-    if (not isinstance(roster, list) or len(roster) < 2
-            or any(not isinstance(item, dict)
-                   or type(item.get("id")) is not str or not item["id"]
-                   or type(item.get("public_key_hex")) is not str
-                   or re.fullmatch(r"[0-9a-f]{64}", item["public_key_hex"]) is None
-                   or item.get("authorized") is not True
-                   or item.get("independent_of_model_owner") is not True
-                   or item.get("independent_of_dataset_owner") is not True
-                   for item in roster)):
+    if (
+        not isinstance(roster, list)
+        or len(roster) < 2
+        or any(
+            not isinstance(item, dict)
+            or type(item.get("id")) is not str
+            or not item["id"]
+            or type(item.get("public_key_hex")) is not str
+            or re.fullmatch(r"[0-9a-f]{64}", item["public_key_hex"]) is None
+            or item.get("authorized") is not True
+            or item.get("independent_of_model_owner") is not True
+            or item.get("independent_of_dataset_owner") is not True
+            for item in roster
+        )
+    ):
         return _empty_gate("invalid-authorized-reviewer-roster")
     roster_keys = {entry["id"]: entry["public_key_hex"] for entry in roster}
-    if (len(roster_keys) != len(roster)
-            or len(set(roster_keys.values())) != len(roster)):
+    if len(roster_keys) != len(roster) or len(set(roster_keys.values())) != len(roster):
         return _empty_gate("duplicated-authorized-reviewer-key")
-    if (any(type(entry.get("signature_hex")) is not str
+    if (
+        any(
+            type(entry.get("signature_hex")) is not str
             or re.fullmatch(r"[0-9a-f]{128}", entry["signature_hex"]) is None
-            or entry["id"] not in roster_keys for entry in reviewers)
-            or len({roster_keys[entry["id"]] for entry in reviewers}) < 2):
+            or entry["id"] not in roster_keys
+            for entry in reviewers
+        )
+        or len({roster_keys[entry["id"]] for entry in reviewers}) < 2
+    ):
         return _empty_gate("missing-or-unauthorized-reviewer-signature")
     # Domain-separated signatures bind the exact graded cohort, four-arm
     # answers, model and capabilities, never a reviewer ID alone. The roster
     # and review manifest must be pinned through TWO out-of-band owner inputs.
-    signed_message = ((payload["schema"] + ".ed25519\x00").encode("ascii")
-                      + bytes.fromhex(trust_manifest["reviewed_gate_content_sha256"]))
+    signed_message = (payload["schema"] + ".ed25519\x00").encode(
+        "ascii"
+    ) + bytes.fromhex(trust_manifest["reviewed_gate_content_sha256"])
     try:
         from cryptography.exceptions import InvalidSignature
         from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
@@ -213,25 +273,41 @@ def evaluate_reader_gate(
     total = len(cohort)
     passed = (
         human_grounded / total >= 0.75
-        and (payload["schema"] == "hepta.reader-gate.v3" or human_grounded > ordinary_grounded)
+        and (
+            payload["schema"] == "hepta.reader-gate.v3"
+            or human_grounded > ordinary_grounded
+        )
         and empty_refusal / total >= 0.90
         and removed_refusal / total >= 0.90
     )
     reason = "passed" if passed else "reader-adequacy-rate-gate-not-met"
     model_digest = _digest(binding)
     return ReaderGate(
-        passed, reason, total, human_grounded, ordinary_grounded,
-        empty_refusal, removed_refusal, model_digest, manifest_digest,
-        roster_digest, capabilities if isinstance(capabilities, dict) else {},
+        passed,
+        reason,
+        total,
+        human_grounded,
+        ordinary_grounded,
+        empty_refusal,
+        removed_refusal,
+        model_digest,
+        manifest_digest,
+        roster_digest,
+        capabilities if isinstance(capabilities, dict) else {},
     )
 
 
-def resource_estimate(stem: str, head: str, modality: str, inference: str,
-                      structure: str, cells: int) -> dict:
+def resource_estimate(
+    stem: str, head: str, modality: str, inference: str, structure: str, cells: int
+) -> dict:
     stem_row = next(row for row in STEMS if row[0] == stem)
     head_params = next(row[1] for row in HEADS if row[0] == head)
-    modality_params = {"text": 500_000, "image": 8_000_000,
-                       "audio": 6_000_000, "video": 12_000_000}[modality]
+    modality_params = {
+        "text": 500_000,
+        "image": 8_000_000,
+        "audio": 6_000_000,
+        "video": 12_000_000,
+    }[modality]
     stem_params, sharing, cell_trainable = stem_row[1], stem_row[2], stem_row[3]
     per_cell = head_params if cell_trainable else 0
     if sharing == "replicated":
@@ -244,7 +320,9 @@ def resource_estimate(stem: str, head: str, modality: str, inference: str,
         "parameter_budget": {
             "unique_parameters": unique_params,
             "shared_stem_parameters": stem_params if sharing == "shared" else 0,
-            "replicated_stem_parameters": stem_params * cells if sharing == "replicated" else 0,
+            "replicated_stem_parameters": stem_params * cells
+            if sharing == "replicated"
+            else 0,
             "modality_adapter_parameters": modality_params,
             "cell_head_parameters": per_cell,
             "incremental_cell_parameters": incremental,
@@ -270,18 +348,28 @@ def enumerate_matrix(cells: int = 32) -> list[dict]:
         STEMS, HEADS, MODALITIES, INFERENCE, STRUCTURES
     ):
         stem, head = stem_row[0], head_row[0]
-        config = dict(stem=stem, head=head, modality=modality,
-                      inference=inference, structure=structure, cells=cells,
-                      stem_training_policy="frozen" if not stem_row[3] else "cell_delta")
-        records.append({
-            "schema": "hepta.full-cell-matrix.record.v2",
-            "config_id": _digest(config)[:16],
-            "config": config,
-            "resource_estimate": resource_estimate(stem, head, modality, inference, structure, cells),
-            "metrics": {name: None for name in METRICS},
-            "status": "planned",
-            "efficacy_claim": False,
-        })
+        config = dict(
+            stem=stem,
+            head=head,
+            modality=modality,
+            inference=inference,
+            structure=structure,
+            cells=cells,
+            stem_training_policy="frozen" if not stem_row[3] else "cell_delta",
+        )
+        records.append(
+            {
+                "schema": "hepta.full-cell-matrix.record.v2",
+                "config_id": _digest(config)[:16],
+                "config": config,
+                "resource_estimate": resource_estimate(
+                    stem, head, modality, inference, structure, cells
+                ),
+                "metrics": {name: None for name in METRICS},
+                "status": "planned",
+                "efficacy_claim": False,
+            }
+        )
     return records
 
 
@@ -289,17 +377,28 @@ def _capability_allows(gate: ReaderGate, record: dict) -> bool:
     capabilities = gate.capabilities
     modalities = capabilities.get("modalities", [])
     inference = capabilities.get("inference", [])
-    return record["config"]["modality"] in modalities and record["config"]["inference"] in inference
+    return (
+        record["config"]["modality"] in modalities
+        and record["config"]["inference"] in inference
+    )
 
 
-def plan(output: Path, *, cells: int = 32, reader_gate: dict | None = None,
-         trust_manifest: dict | None = None,
-         trusted_review_sha256: str | None = None,
-         reviewer_roster: dict | None = None,
-         trusted_roster_sha256: str | None = None) -> dict:
+def plan(
+    output: Path,
+    *,
+    cells: int = 32,
+    reader_gate: dict | None = None,
+    trust_manifest: dict | None = None,
+    trusted_review_sha256: str | None = None,
+    reviewer_roster: dict | None = None,
+    trusted_roster_sha256: str | None = None,
+) -> dict:
     gate = evaluate_reader_gate(
-        reader_gate, trust_manifest, trusted_review_sha256=trusted_review_sha256,
-        reviewer_roster=reviewer_roster, trusted_roster_sha256=trusted_roster_sha256,
+        reader_gate,
+        trust_manifest,
+        trusted_review_sha256=trusted_review_sha256,
+        reviewer_roster=reviewer_roster,
+        trusted_roster_sha256=trusted_roster_sha256,
     )
     records = enumerate_matrix(cells)
     for record in records:
@@ -313,16 +412,27 @@ def plan(output: Path, *, cells: int = 32, reader_gate: dict | None = None,
     output.mkdir(parents=True, exist_ok=True)
     with (output / "matrix-plan.jsonl").open("w", encoding="utf-8") as stream:
         for record in records:
-            stream.write(json.dumps(record, sort_keys=True, separators=(",", ":")) + "\n")
+            stream.write(
+                json.dumps(record, sort_keys=True, separators=(",", ":")) + "\n"
+            )
     summary = {
         "schema": "hepta.full-cell-matrix.summary.v2",
-        "planned_records": len(records), "recorded_records": len(records),
+        "planned_records": len(records),
+        "recorded_records": len(records),
         "reader_gate": asdict(gate),
-        "blocked_reader_records": sum(r["status"] == "blocked_reader_gate" for r in records),
-        "blocked_capability_records": sum(r["status"] == "blocked_capability_binding" for r in records),
-        "planned_neural_records": sum(r["status"] == "planned_neural_execution" for r in records),
-        "metrics_are_unpopulated": True, "neural_calls": 0,
-        "production_accepted": False, "native_reasoning_superiority": False,
+        "blocked_reader_records": sum(
+            r["status"] == "blocked_reader_gate" for r in records
+        ),
+        "blocked_capability_records": sum(
+            r["status"] == "blocked_capability_binding" for r in records
+        ),
+        "planned_neural_records": sum(
+            r["status"] == "planned_neural_execution" for r in records
+        ),
+        "metrics_are_unpopulated": True,
+        "neural_calls": 0,
+        "production_accepted": False,
+        "native_reasoning_superiority": False,
     }
     (output / "run-summary.json").write_text(
         json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8"
@@ -332,13 +442,30 @@ def plan(output: Path, *, cells: int = 32, reader_gate: dict | None = None,
 
 def main(argv: list[str]) -> int:
     if len(argv) not in (2, 3, 4, 5):
-        print("usage: full_cell_matrix.py OUTPUT [READER_GATE_JSON TRUST_MANIFEST_JSON AUTHORIZED_ROSTER_JSON]", file=sys.stderr)
+        print(
+            "usage: full_cell_matrix.py OUTPUT [READER_GATE_JSON TRUST_MANIFEST_JSON AUTHORIZED_ROSTER_JSON]",
+            file=sys.stderr,
+        )
         return 2
-    gate = json.loads(Path(argv[2]).read_text(encoding="utf-8")) if len(argv) >= 3 else None
-    trust = json.loads(Path(argv[3]).read_text(encoding="utf-8")) if len(argv) >= 4 else None
-    roster = json.loads(Path(argv[4]).read_text(encoding="utf-8")) if len(argv) == 5 else None
+    gate = (
+        json.loads(Path(argv[2]).read_text(encoding="utf-8"))
+        if len(argv) >= 3
+        else None
+    )
+    trust = (
+        json.loads(Path(argv[3]).read_text(encoding="utf-8"))
+        if len(argv) >= 4
+        else None
+    )
+    roster = (
+        json.loads(Path(argv[4]).read_text(encoding="utf-8"))
+        if len(argv) == 5
+        else None
+    )
     summary = plan(
-        Path(argv[1]), reader_gate=gate, trust_manifest=trust,
+        Path(argv[1]),
+        reader_gate=gate,
+        trust_manifest=trust,
         trusted_review_sha256=os.environ.get("HEPTA_READER_TRUST_SHA256") or None,
         reviewer_roster=roster,
         trusted_roster_sha256=os.environ.get("HEPTA_REVIEWER_ROSTER_SHA256") or None,

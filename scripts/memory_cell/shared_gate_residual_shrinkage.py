@@ -5,6 +5,7 @@ alpha, threshold or checkpoint is chosen from SELECT. A fixed geometric grid
 scales each saved residual around the authenticated frozen-cosine baseline.
 This is exposed-development mechanism evidence, never independent task quality.
 """
+
 from __future__ import annotations
 
 from pathlib import Path
@@ -44,9 +45,12 @@ def name_alpha(alpha):
 
 
 def _index(rows, key):
-    c.require(isinstance(rows, list) and rows
-              and all(isinstance(row, dict) and key in row for row in rows),
-              "invalid shrinkage inventory")
+    c.require(
+        isinstance(rows, list)
+        and rows
+        and all(isinstance(row, dict) and key in row for row in rows),
+        "invalid shrinkage inventory",
+    )
     result = {row[key]: row for row in rows}
     c.require(len(result) == len(rows), "duplicate shrinkage identity")
     return result
@@ -54,25 +58,40 @@ def _index(rows, key):
 
 def scaled_predict(units, features, threshold, model, alpha):
     """Apply a fixed scalar to the saved residual; alpha zero is exact cosine."""
-    c.require(isinstance(model, residual.ResidualGate)
-              and type(alpha) is float and alpha in ALPHAS,
-              "registered saved residual and scale required")
+    c.require(
+        isinstance(model, residual.ResidualGate)
+        and type(alpha) is float
+        and alpha in ALPHAS,
+        "registered saved residual and scale required",
+    )
     before = parameters(model)
     rows = []
     with torch.no_grad():
         for unit in units:
             row = {"pair_id": unit["pair_id"], "status": "unavailable", "logits": None}
             if unit["status"] == "available":
-                c.require(tuple(v["role"] for v in unit["variants"]) == residual.ORDER,
-                          "shrinkage corner order changed")
-                question = torch.stack([residual._feature(features, v["question_key"])
-                                        for v in unit["variants"]])
-                evidence = torch.stack([residual._feature(features, v["evidence_key"])
-                                        for v in unit["variants"]])
+                c.require(
+                    tuple(v["role"] for v in unit["variants"]) == residual.ORDER,
+                    "shrinkage corner order changed",
+                )
+                question = torch.stack(
+                    [
+                        residual._feature(features, v["question_key"])
+                        for v in unit["variants"]
+                    ]
+                )
+                evidence = torch.stack(
+                    [
+                        residual._feature(features, v["evidence_key"])
+                        for v in unit["variants"]
+                    ]
+                )
                 value = residual.base_scores(question, evidence, threshold)
                 if alpha:
                     value = value + alpha * model(question, evidence).double()
-                c.require(bool(torch.isfinite(value).all()), "nonfinite scaled residual")
+                c.require(
+                    bool(torch.isfinite(value).all()), "nonfinite scaled residual"
+                )
                 row.update(status="succeeded", logits=value.tolist())
             else:
                 c.require(not unit["variants"], "unavailable shrinkage pair imputed")
@@ -93,29 +112,41 @@ def select_train_alpha(summaries, names):
     fixed-threshold signs, per-pair separability, and a common threshold interval.
     It never reads SELECT and never chooses a seed or checkpoint.
     """
-    c.require(isinstance(summaries, dict) and isinstance(names, set) and names,
-              "complete shrinkage summaries and checkpoint census required")
+    c.require(
+        isinstance(summaries, dict) and isinstance(names, set) and names,
+        "complete shrinkage summaries and checkpoint census required",
+    )
     selected = {}
     candidates = ALPHAS[1:]
     for name in sorted(names):
         choice = None
         for alpha in candidates:
             key = name + "@" + name_alpha(alpha)
-            c.require(key in summaries and set(summaries[key]) == {"train", "select"},
-                      "missing shrinkage summary")
+            c.require(
+                key in summaries and set(summaries[key]) == {"train", "select"},
+                "missing shrinkage summary",
+            )
             train = summaries[key]["train"]
             crossed = train["crossed"]
             geometry = train["threshold_geometry"]
             scored = crossed["scored_pairs"]
-            c.require(scored == geometry["scored_pairs"] and scored > 0,
-                      "TRAIN shrinkage denominator mismatch")
-            if (crossed["both_question_rankings"] == scored
-                    and crossed["both_evidence_rankings"] == scored
-                    and crossed["all_four_threshold_directions"] == scored
-                    and geometry["per_pair_separable"] == scored
-                    and geometry["common_threshold_exists"] is True):
-                choice = {"alpha": alpha, "alpha_name": name_alpha(alpha),
-                          "summary_key": key, "select_summary": summaries[key]["select"]}
+            c.require(
+                scored == geometry["scored_pairs"] and scored > 0,
+                "TRAIN shrinkage denominator mismatch",
+            )
+            if (
+                crossed["both_question_rankings"] == scored
+                and crossed["both_evidence_rankings"] == scored
+                and crossed["all_four_threshold_directions"] == scored
+                and geometry["per_pair_separable"] == scored
+                and geometry["common_threshold_exists"] is True
+            ):
+                choice = {
+                    "alpha": alpha,
+                    "alpha_name": name_alpha(alpha),
+                    "summary_key": key,
+                    "select_summary": summaries[key]["select"],
+                }
                 break
         selected[name] = choice
     return {
@@ -132,9 +163,12 @@ def validate_completed(root, crossed_root):
     """Bind exact successful v3 result, crossed inputs, seals and checkpoint set."""
     root, crossed_root = Path(root), Path(crossed_root)
     study, crossed_study = root / "study", crossed_root / "study"
-    c.require((root / "source/tested-commit.txt").read_text().strip() == ORIGIN["source"]
-              and (crossed_root / "source/tested-commit.txt").read_text().strip() == CROSSED["source"],
-              "wrong shrinkage source artifacts")
+    c.require(
+        (root / "source/tested-commit.txt").read_text().strip() == ORIGIN["source"]
+        and (crossed_root / "source/tested-commit.txt").read_text().strip()
+        == CROSSED["source"],
+        "wrong shrinkage source artifacts",
+    )
     disposition = c.load(root / "execution-disposition.json")
     report = c.load(study / "report.json")
     plan = c.load(study / "plan.json")
@@ -142,26 +176,44 @@ def validate_completed(root, crossed_root):
     raw = c.load(study / "raw-logits.json")
     select = c.load(crossed_study / "crossed-inputs.json")
     seal = c.load(study / "prediction-seal.json")
-    c.require(disposition == {"model_execution_completed": True, "new_reader_calls": 0,
-                              "semantic_accuracy": None, "production_accepted": False}
-              and report["schema"] == residual.PROFILE + ".result"
-              and report["errors"] == [] and report["plan_sha256"] == c.digest(plan)
-              and report["raw_sha256"] == c.file_sha(study / "raw-logits.json")
-              and seal == {"sha256": report["raw_sha256"], "before_summary": True}
-              and report["new_pretrained_model_loads"] == 1
-              and report["new_encoder_forwards"] == 6
-              and report["new_head_optimizer_updates"] == 9 * residual.STEPS
-              and report["new_reader_calls"] == 0 and report["select_fit"] is False,
-              "incomplete or reinterpreted residual v3 result")
-    c.require(train["schema"] == residual.PROFILE + ".train-inputs"
-              and select["schema"] == "hepta.cell.saved-gate-crossed-evidence.v1.inputs"
-              and len(train["units"]) == 14 and len(select["units"]) == 4
-              and sum(u["status"] == "available" for u in train["units"]) == 13
-              and sum(u["status"] == "available" for u in select["units"]) == 3,
-              "residual denominator changed")
-    names = {arm + "-" + str(seed) for arm in residual.TRAINABLE_ARMS for seed in residual.SEEDS}
-    c.require(set(raw) == {"cosine_frozen"} | names
-              and set(report["head_parameters"]) == names
-              and {p.name for p in (study / "heads").iterdir() if p.is_dir()} == names,
-              "residual checkpoint census changed")
+    c.require(
+        disposition
+        == {
+            "model_execution_completed": True,
+            "new_reader_calls": 0,
+            "semantic_accuracy": None,
+            "production_accepted": False,
+        }
+        and report["schema"] == residual.PROFILE + ".result"
+        and report["errors"] == []
+        and report["plan_sha256"] == c.digest(plan)
+        and report["raw_sha256"] == c.file_sha(study / "raw-logits.json")
+        and seal == {"sha256": report["raw_sha256"], "before_summary": True}
+        and report["new_pretrained_model_loads"] == 1
+        and report["new_encoder_forwards"] == 6
+        and report["new_head_optimizer_updates"] == 9 * residual.STEPS
+        and report["new_reader_calls"] == 0
+        and report["select_fit"] is False,
+        "incomplete or reinterpreted residual v3 result",
+    )
+    c.require(
+        train["schema"] == residual.PROFILE + ".train-inputs"
+        and select["schema"] == "hepta.cell.saved-gate-crossed-evidence.v1.inputs"
+        and len(train["units"]) == 14
+        and len(select["units"]) == 4
+        and sum(u["status"] == "available" for u in train["units"]) == 13
+        and sum(u["status"] == "available" for u in select["units"]) == 3,
+        "residual denominator changed",
+    )
+    names = {
+        arm + "-" + str(seed)
+        for arm in residual.TRAINABLE_ARMS
+        for seed in residual.SEEDS
+    }
+    c.require(
+        set(raw) == {"cosine_frozen"} | names
+        and set(report["head_parameters"]) == names
+        and {p.name for p in (study / "heads").iterdir() if p.is_dir()} == names,
+        "residual checkpoint census changed",
+    )
     return study, train, select, report, raw, names

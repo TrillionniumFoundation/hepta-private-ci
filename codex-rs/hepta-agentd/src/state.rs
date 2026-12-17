@@ -820,12 +820,13 @@ impl AgentdState {
         // checks at the host-owned provider boundary before any owner work.
         self.require_current_run_start(record)
             .inspect_err(|_| runner.telemetry().record_run_identity_rejection())?;
-        let invocation = runner.build_host_invocation(
-            std::sync::Arc::clone(provider),
-            self.identity.clone(),
-            record.clone(),
-        )
-        .await?;
+        let invocation = runner
+            .build_host_invocation(
+                std::sync::Arc::clone(provider),
+                self.identity.clone(),
+                record.clone(),
+            )
+            .await?;
         self.require_current_run_start(record)
             .inspect_err(|_| runner.telemetry().record_run_identity_rejection())?;
         invocation.validate(&self.identity, record)?;

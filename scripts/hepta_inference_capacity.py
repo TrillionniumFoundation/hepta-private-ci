@@ -4,6 +4,7 @@
 A service-time assumption is not a measured or enforced filesystem bound.
 The output is a capacity-planning calculation, not a production pass receipt.
 """
+
 from __future__ import annotations
 import argparse
 import json
@@ -65,9 +66,7 @@ def evaluate(profile: dict) -> dict:
     if profile["record_observation_capacity"] > 65536:
         raise ValueError("record observation capacity exceeds the writer's hard bound")
     utilization = (
-        profile["peak_commands_per_second"]
-        * profile["assumed_service_bound_ms"]
-        / 1000
+        profile["peak_commands_per_second"] * profile["assumed_service_bound_ms"] / 1000
     )
     # At most total-1 queued predecessors plus one already applying command.
     wait_ms = total * profile["assumed_service_bound_ms"]
@@ -77,8 +76,7 @@ def evaluate(profile: dict) -> dict:
         * profile["record_observation_retention_seconds"]
     )
     if not all(
-        _is_finite(value)
-        for value in (utilization, wait_ms, drain_ms, record_workload)
+        _is_finite(value) for value in (utilization, wait_ms, drain_ms, record_workload)
     ):
         raise ValueError("capacity calculation overflowed")
     if record_workload <= 0:
@@ -90,8 +88,7 @@ def evaluate(profile: dict) -> dict:
         "reply": drain_ms <= profile["reply_budget_ms"],
         "shutdown": drain_ms <= profile["shutdown_budget_ms"],
         "record_observation": (
-            profile["record_observation_capacity"]
-            >= required_record_observations
+            profile["record_observation_capacity"] >= required_record_observations
         ),
     }
     return {

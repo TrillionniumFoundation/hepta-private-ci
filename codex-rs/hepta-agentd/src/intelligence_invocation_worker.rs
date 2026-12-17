@@ -30,8 +30,7 @@ impl InvocationWindow {
         let started = Instant::now();
         let original = RunStartProvenance::from_record(record)?;
         let entered_wall_micros = wall_clock_micros()?;
-        let remaining = original
-            .remaining_budget_at(entered_wall_micros, MAX_INVOCATION_MICROS)?;
+        let remaining = original.remaining_budget_at(entered_wall_micros, MAX_INVOCATION_MICROS)?;
         let deadline = started
             .checked_add(Duration::from_micros(remaining))
             .ok_or(AgentdIntelligenceProductError::Clock)?;

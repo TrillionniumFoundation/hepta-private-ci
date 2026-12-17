@@ -5941,12 +5941,10 @@ fn v2_requested_close_reset_requires_exact_error_and_prior_request() {
         Error::Io(std::io::Error::from(ErrorKind::ConnectionReset)),
     ] {
         assert!(!v2_peer_reset_after_requested_close(
-            &error,
-            /*requested_close*/ false,
+            &error, /*requested_close*/ false,
         ));
         assert!(v2_peer_reset_after_requested_close(
-            &error,
-            /*requested_close*/ true,
+            &error, /*requested_close*/ true,
         ));
     }
     for error in [
@@ -5957,8 +5955,7 @@ fn v2_requested_close_reset_requires_exact_error_and_prior_request() {
         Error::ConnectionClosed,
     ] {
         assert!(!v2_peer_reset_after_requested_close(
-            &error,
-            /*requested_close*/ true,
+            &error, /*requested_close*/ true,
         ));
     }
 }
@@ -6448,9 +6445,8 @@ async fn realtime_v2_queued_handoffs_preserve_guidance_and_call_completion() -> 
             );
         }
         Err(error) => {
-            return Err(error).context(
-                "V2 peer completion rejected an early or unexpected transport failure",
-            );
+            return Err(error)
+                .context("V2 peer completion rejected an early or unexpected transport failure");
         }
     }
     api_server.shutdown().await;

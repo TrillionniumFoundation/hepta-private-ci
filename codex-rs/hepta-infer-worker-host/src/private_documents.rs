@@ -51,7 +51,9 @@ fn read_document(path: &Path, label: &str, maximum_bytes: u64) -> Result<Vec<u8>
         return Err(format!("{label} size is outside the accepted bound").into());
     }
     let mut bytes = Vec::new();
-    file.by_ref().take(maximum_bytes + 1).read_to_end(&mut bytes)?;
+    file.by_ref()
+        .take(maximum_bytes + 1)
+        .read_to_end(&mut bytes)?;
     if bytes.is_empty() || bytes.len() as u64 > maximum_bytes {
         return Err(format!("{label} size is outside the accepted bound").into());
     }

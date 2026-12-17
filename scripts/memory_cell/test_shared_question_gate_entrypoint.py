@@ -1,4 +1,5 @@
 """Run the REAL CLI in subprocesses, without inherited PYTHONPATH or models."""
+
 import os
 from pathlib import Path
 import subprocess
@@ -14,9 +15,19 @@ class EntryPointTests(unittest.TestCase):
     def run_cli(self, arguments, cwd):
         env = dict(os.environ)
         env.pop("PYTHONPATH", None)
-        env.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", HF_HUB_DISABLE_IMPLICIT_TOKEN="1")
-        return subprocess.run([sys.executable, str(SCRIPT), *arguments], cwd=cwd, env=env,
-                              text=True, capture_output=True, timeout=40)
+        env.update(
+            HF_HUB_OFFLINE="1",
+            TRANSFORMERS_OFFLINE="1",
+            HF_HUB_DISABLE_IMPLICIT_TOKEN="1",
+        )
+        return subprocess.run(
+            [sys.executable, str(SCRIPT), *arguments],
+            cwd=cwd,
+            env=env,
+            text=True,
+            capture_output=True,
+            timeout=40,
+        )
 
     def test_absolute_cli_help_from_foreign_directory(self):
         with tempfile.TemporaryDirectory() as d:
@@ -44,7 +55,9 @@ class EntryPointTests(unittest.TestCase):
 
     def test_working_directory_cannot_supply_the_execution_module(self):
         with tempfile.TemporaryDirectory() as d:
-            Path(d, "experiments.py").write_text("raise RuntimeError('wrong directory module')\n")
+            Path(d, "experiments.py").write_text(
+                "raise RuntimeError('wrong directory module')\n"
+            )
             result = self.run_cli(["--help"], d)
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertNotIn("wrong directory module", result.stderr)

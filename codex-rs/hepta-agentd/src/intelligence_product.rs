@@ -259,16 +259,16 @@ pub struct AgentdIntelligenceProductRunnerV1 {
     evaluation_trust: Option<std::sync::Arc<codex_hepta_learning_ledger::ActivatedLearningTrustV1>>,
 }
 
-#[path = "intelligence_prepared_integrity.rs"]
-mod prepared_integrity;
+#[path = "intelligence_invocation_worker.rs"]
+mod invocation_worker;
 #[path = "intelligence_product_prepare.rs"]
 mod prepare;
+#[path = "intelligence_prepared_integrity.rs"]
+mod prepared_integrity;
 #[path = "intelligence_product_runner.rs"]
 mod runner;
 #[path = "intelligence_product_worker.rs"]
 mod worker;
-#[path = "intelligence_invocation_worker.rs"]
-mod invocation_worker;
 
 fn wall_clock_ms() -> Result<u64, AgentdIntelligenceProductError> {
     let millis = SystemTime::now()

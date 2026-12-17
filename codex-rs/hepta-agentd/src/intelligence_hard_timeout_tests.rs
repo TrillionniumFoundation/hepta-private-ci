@@ -47,14 +47,11 @@ fn explicit_hard_timeout_terminates_a_real_child_process() {
         runtime.block_on(async {
             let (release, finish) = std::sync::mpsc::sync_channel::<()>(1);
             let worker = runner
-                .spawn_owner_work_until(
-                    Instant::now() + Duration::from_millis(50),
-                    move || {
-                        finish
-                            .recv_timeout(Duration::from_secs(10))
-                            .expect("completion child releases worker");
-                    },
-                )
+                .spawn_owner_work_until(Instant::now() + Duration::from_millis(50), move || {
+                    finish
+                        .recv_timeout(Duration::from_secs(10))
+                        .expect("completion child releases worker");
+                })
                 .expect("supervised worker");
             // Losing the requester must not disarm the real worker's policy.
             drop(worker);
@@ -69,8 +66,7 @@ fn explicit_hard_timeout_terminates_a_real_child_process() {
                 release.send(()).expect("release within grace");
                 timeout(Duration::from_secs(1), async {
                     while runner.worker_telemetry().active_workers != 0
-                        || runner.worker_slots.available_permits()
-                            != MAX_CANONICAL_OWNER_WORKERS
+                        || runner.worker_slots.available_permits() != MAX_CANONICAL_OWNER_WORKERS
                     {
                         tokio::time::sleep(Duration::from_millis(1)).await;
                     }
@@ -95,8 +91,7 @@ fn explicit_hard_timeout_terminates_a_real_child_process() {
     // This is the already-running libtest executable, not a separately located
     // workspace binary. Its exact test identity works under Cargo and Bazel.
     let (_, module) = module_path!().split_once("::").expect("test module");
-    let test_name =
-        format!("{module}::explicit_hard_timeout_terminates_a_real_child_process");
+    let test_name = format!("{module}::explicit_hard_timeout_terminates_a_real_child_process");
     for (mode, expected) in [("exit", 70), ("completion", 0)] {
         let mut child = TestChild(
             Command::new(std::env::current_exe().expect("native test executable"))

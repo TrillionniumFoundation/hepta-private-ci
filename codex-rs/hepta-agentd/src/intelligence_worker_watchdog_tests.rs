@@ -61,7 +61,6 @@ fn independent_watchdog_observes_detached_work() {
     assert_eq!(snapshot.late_worker_completions, 1);
 }
 
-
 #[test]
 fn completion_between_timeout_and_final_decision_disarms_hard_timeout() {
     let telemetry = Arc::new(AgentdIntelligenceWorkerTelemetryV1::new(
@@ -100,7 +99,9 @@ fn completion_between_timeout_and_final_decision_disarms_hard_timeout() {
         Instant::now() + Duration::from_secs(2)
     ));
     resume.send(()).expect("release observer");
-    completing_worker.join().expect("completion joined observer");
+    completing_worker
+        .join()
+        .expect("completion joined observer");
     drop(guard);
     let snapshot = telemetry.snapshot();
     assert_eq!(snapshot.hard_timeout_trips, 0);
@@ -162,7 +163,9 @@ fn hard_timeout_decision_serializes_with_actual_completion_drop() {
     completion_finished
         .recv_timeout(Duration::from_secs(2))
         .expect("completion returned after decision released lock");
-    completing_worker.join().expect("completion joined observer");
+    completing_worker
+        .join()
+        .expect("completion joined observer");
     drop(guard);
     assert!(*completed.0.lock().expect("completed state"));
     let snapshot = telemetry.snapshot();

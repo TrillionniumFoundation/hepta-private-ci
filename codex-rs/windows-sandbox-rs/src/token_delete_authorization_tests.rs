@@ -38,12 +38,10 @@ fn set_matrix_target_policy(path: &std::path::Path, kind: Kind, policy: Dacl) ->
                 support::CAPABILITY,
             ),
         ),
-        Dacl::Capability(mask) => {
-            support::set_dacl(
-                path,
-                Dacl::Capability(mask | WIN32_DIRECTORY_AUXILIARY_ACCESS),
-            )
-        }
+        Dacl::Capability(mask) => support::set_dacl(
+            path,
+            Dacl::Capability(mask | WIN32_DIRECTORY_AUXILIARY_ACCESS),
+        ),
         // A NULL DACL stays NULL; no ACE is manufactured for that control.
         _ => support::set_dacl(path, policy),
     }

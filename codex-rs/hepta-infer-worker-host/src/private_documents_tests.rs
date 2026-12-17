@@ -60,7 +60,12 @@ fn authority_readers_reject_fifo_without_waiting_for_a_writer() -> super::Result
     for (name, read) in readers {
         let directory = tempfile::tempdir()?;
         let fifo = directory.path().join("authority.fifo");
-        assert!(std::process::Command::new("mkfifo").arg(&fifo).status()?.success());
+        assert!(
+            std::process::Command::new("mkfifo")
+                .arg(&fifo)
+                .status()?
+                .success()
+        );
         let reader_path = fifo.clone();
         let (sender, receiver) = std::sync::mpsc::channel();
         let reader = std::thread::spawn(move || {

@@ -1,4 +1,5 @@
 """Prove the controller can change candidate order with state: fixtures only."""
+
 from pathlib import Path
 import tempfile
 import unittest
@@ -15,15 +16,15 @@ class StateCandidateInteractionTests(unittest.TestCase):
         with torch.no_grad():
             model.project.weight.copy_(torch.eye(2))
             model.project.bias.zero_()
-            model.proposal.weight.copy_(torch.tensor([[0., 0., 1., 1.]]))
+            model.proposal.weight.copy_(torch.tensor([[0.0, 0.0, 1.0, 1.0]]))
             model.proposal.bias.zero_()
         return model
 
     def test_state_can_reverse_same_candidates_with_identical_weights(self):
         model = self.model()
         candidates = torch.eye(2)
-        first = model.predict(candidates, torch.tensor([3., -3.]))
-        second = model.predict(candidates, torch.tensor([-3., 3.]))
+        first = model.predict(candidates, torch.tensor([3.0, -3.0]))
+        second = model.predict(candidates, torch.tensor([-3.0, 3.0]))
         self.assertEqual(int(first.argmax()), 0)
         self.assertEqual(int(second.argmax()), 1)
         self.assertGreater(float(first[0]), float(first[1]))
@@ -33,7 +34,13 @@ class StateCandidateInteractionTests(unittest.TestCase):
         model = self.model()
         candidates = torch.eye(2)
         state = torch.zeros(2)
-        plain = torch.sigmoid(model.proposal(torch.cat((state.expand(2, -1), torch.tanh(model.project(candidates))), -1))).flatten()
+        plain = torch.sigmoid(
+            model.proposal(
+                torch.cat(
+                    (state.expand(2, -1), torch.tanh(model.project(candidates))), -1
+                )
+            )
+        ).flatten()
         self.assertTrue(torch.equal(model.predict(candidates, state), plain))
 
     def test_rank_difference_has_nonzero_state_gradient(self):
@@ -53,15 +60,25 @@ class StateCandidateInteractionTests(unittest.TestCase):
         bindings = {k: c.digest(k) for k in c.BINDINGS}
         bindings["action_menu"] = c.digest(g.MENU)
         bindings["preprocessor"] = c.digest(g.PREPROCESSOR)
-        spec = {"schema": g.SCHEMA, "profile": g.PROFILE, "scope": "fixture", "purpose": "test",
-                "generation": "one", "menu": g.MENU, "reader_checkpoint_sha256": "a"*64,
-                "maximum_reader_calls": 2, "call_cost": 0.1, "confidence_threshold": 0.8,
-                "bindings": bindings, "controller": {}}
+        spec = {
+            "schema": g.SCHEMA,
+            "profile": g.PROFILE,
+            "scope": "fixture",
+            "purpose": "test",
+            "generation": "one",
+            "menu": g.MENU,
+            "reader_checkpoint_sha256": "a" * 64,
+            "maximum_reader_calls": 2,
+            "call_cost": 0.1,
+            "confidence_threshold": 0.8,
+            "bindings": bindings,
+            "controller": {},
+        }
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            (root/"bundles").mkdir()
+            (root / "bundles").mkdir()
             sha = c.digest(spec)
-            (root/"bundles"/(sha+".json")).write_bytes(c.canonical(spec))
+            (root / "bundles" / (sha + ".json")).write_bytes(c.canonical(spec))
             with self.assertRaisesRegex(c.Invalid, "unregistered Group architecture"):
                 g.NativeGroupOwner(root, sha)
 

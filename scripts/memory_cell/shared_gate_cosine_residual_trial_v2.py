@@ -8,6 +8,7 @@ fixed run, source, artifact ID, artifact ZIP SHA and attempt, while retaining
 both well-formed observation digests. It then delegates every scientific check
 and all model execution to the original frozen implementation.
 """
+
 from __future__ import annotations
 
 from copy import deepcopy
@@ -28,44 +29,59 @@ _ORIGINAL_VALIDATE_SIMILARITY = legacy.validate_similarity
 def bind_saved_similarity_origins(saved, current):
     """Bind immutable origin identity, not equality of two observation times."""
     roles = ("heads", "crossed")
-    c.require(isinstance(saved, dict) and isinstance(current, dict)
-              and set(saved) == set(roles) and set(current) >= set(roles),
-              "complete saved/current similarity origins required")
+    c.require(
+        isinstance(saved, dict)
+        and isinstance(current, dict)
+        and set(saved) == set(roles)
+        and set(current) >= set(roles),
+        "complete saved/current similarity origins required",
+    )
     for role in roles:
         expected = residual.ORIGINS[role]
         old, now = saved[role], current[role]
         for record in (old, now):
-            c.require(isinstance(record, dict)
-                      and all(record.get(key) == value for key, value in expected.items())
-                      and record.get("ready") is True
-                      and record.get("observed_status") == "completed"
-                      and record.get("observed_conclusion") == "success"
-                      and type(record.get("run_attempt")) is int
-                      and record["run_attempt"] >= 1
-                      and type(record.get("artifact_id")) is int
-                      and record["artifact_id"] > 0
-                      and c.sha(record.get("artifact_sha256"))
-                      and c.sha(record.get("metadata_sha256")),
-                      "invalid fixed similarity origin receipt")
-        c.require(old["run_attempt"] == now["run_attempt"]
-                  and old["artifact_id"] == now["artifact_id"]
-                  and old["artifact_sha256"] == now["artifact_sha256"],
-                  "saved similarity bytes differ from current fixed origin")
-    return {role: {"saved_metadata_sha256": saved[role]["metadata_sha256"],
-                   "current_metadata_sha256": current[role]["metadata_sha256"],
-                   "same_observation_digest": saved[role]["metadata_sha256"] == current[role]["metadata_sha256"],
-                   "artifact_id": saved[role]["artifact_id"],
-                   "artifact_sha256": saved[role]["artifact_sha256"]}
-            for role in roles}
+            c.require(
+                isinstance(record, dict)
+                and all(record.get(key) == value for key, value in expected.items())
+                and record.get("ready") is True
+                and record.get("observed_status") == "completed"
+                and record.get("observed_conclusion") == "success"
+                and type(record.get("run_attempt")) is int
+                and record["run_attempt"] >= 1
+                and type(record.get("artifact_id")) is int
+                and record["artifact_id"] > 0
+                and c.sha(record.get("artifact_sha256"))
+                and c.sha(record.get("metadata_sha256")),
+                "invalid fixed similarity origin receipt",
+            )
+        c.require(
+            old["run_attempt"] == now["run_attempt"]
+            and old["artifact_id"] == now["artifact_id"]
+            and old["artifact_sha256"] == now["artifact_sha256"],
+            "saved similarity bytes differ from current fixed origin",
+        )
+    return {
+        role: {
+            "saved_metadata_sha256": saved[role]["metadata_sha256"],
+            "current_metadata_sha256": current[role]["metadata_sha256"],
+            "same_observation_digest": saved[role]["metadata_sha256"]
+            == current[role]["metadata_sha256"],
+            "artifact_id": saved[role]["artifact_id"],
+            "artifact_sha256": saved[role]["artifact_sha256"],
+        }
+        for role in roles
+    }
 
 
 def validate_similarity(root, dependency_receipt, select_inputs):
     """Verify immutable bytes, then reuse the original complete validator."""
     root = Path(root)
     plan = c.load(root / "study" / "plan.json")
-    c.require(isinstance(dependency_receipt, dict)
-              and isinstance(dependency_receipt.get("origins"), dict),
-              "current residual dependency receipt missing")
+    c.require(
+        isinstance(dependency_receipt, dict)
+        and isinstance(dependency_receipt.get("origins"), dict),
+        "current residual dependency receipt missing",
+    )
     saved = plan.get("origins")
     current = dependency_receipt["origins"]
     bind_saved_similarity_origins(saved, current)

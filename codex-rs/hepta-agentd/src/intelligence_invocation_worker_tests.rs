@@ -19,7 +19,10 @@ struct Provider<F>(Mutex<Option<F>>);
 
 impl<F> AgentdIntelligenceInvocationProviderV1 for Provider<F>
 where
-    F: FnOnce(&AgentdIdentity, &RunStartRecordV1) -> Result<AgentdIntelligenceInvocationV1, AgentdError>
+    F: FnOnce(
+            &AgentdIdentity,
+            &RunStartRecordV1,
+        ) -> Result<AgentdIntelligenceInvocationV1, AgentdError>
         + Send,
 {
     fn build(
@@ -27,7 +30,9 @@ where
         identity: &AgentdIdentity,
         record: &RunStartRecordV1,
     ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
-        let call = self.0.lock()
+        let call = self
+            .0
+            .lock()
             .map_err(|_| AgentdError::Protocol("fixture provider lock".to_owned()))?
             .take()
             .ok_or_else(|| AgentdError::Protocol("provider called twice".to_owned()))?;
@@ -37,15 +42,25 @@ where
 
 fn provider<F>(call: F) -> Arc<dyn AgentdIntelligenceInvocationProviderV1>
 where
-    F: FnOnce(&AgentdIdentity, &RunStartRecordV1) -> Result<AgentdIntelligenceInvocationV1, AgentdError>
-        + Send + 'static,
+    F: FnOnce(
+            &AgentdIdentity,
+            &RunStartRecordV1,
+        ) -> Result<AgentdIntelligenceInvocationV1, AgentdError>
+        + Send
+        + 'static,
 {
     Arc::new(Provider(Mutex::new(Some(call))))
 }
 
 fn invocation_fixture(
     budget_micros: u64,
-) -> (tempfile::TempDir, AgentdIntelligenceProductRunnerV1, AgentdIdentity, RunStartRecordV1, AgentdIntelligenceInvocationV1) {
+) -> (
+    tempfile::TempDir,
+    AgentdIntelligenceProductRunnerV1,
+    AgentdIdentity,
+    RunStartRecordV1,
+    AgentdIntelligenceInvocationV1,
+) {
     let fixture = fixture();
     let temp = authority_test_directory().expect("temporary host root");
     let root = temp.path().canonicalize().expect("absolute host root");
@@ -73,9 +88,9 @@ fn invocation_fixture(
     record.snapshot.objective_digest = fixture.request.snapshot.objective_digest();
     record.snapshot.authority_epoch = fixture.request.snapshot.authority_epoch();
     record.snapshot.generation = generation;
-    record.snapshot.fence_digest = Digest32::from_str(
-        &crate::state::objective_run_fence(&identity, generation),
-    ).expect("original fence");
+    record.snapshot.fence_digest =
+        Digest32::from_str(&crate::state::objective_run_fence(&identity, generation))
+            .expect("original fence");
     let now = crate::intelligence_run_start::wall_clock_micros().expect("clock");
     record.admission.observed_at_unix_micros = now;
     record.admission.deadline_unix_micros = now.checked_add(budget_micros).expect("deadline");
@@ -95,14 +110,18 @@ fn invocation_fixture(
 
 #[tokio::test(flavor = "current_thread")]
 async fn blocked_invocation_keeps_event_loop_live_and_permit_until_real_completion() {
-    let (_temp, runner, identity, record, invocation) = invocation_fixture(/*budget_micros*/ 2_000_000);
+    let (_temp, runner, identity, record, invocation) =
+        invocation_fixture(/*budget_micros*/ 2_000_000);
     let (started, ready) = tokio::sync::oneshot::channel();
     let (release, finish) = std::sync::mpsc::sync_channel::<()>(1);
     let finished = Arc::new(AtomicBool::new(false));
     let worker_finished = Arc::clone(&finished);
     let blocking = provider(move |_, _| {
-        started.send(()).map_err(|_| AgentdError::Protocol("start receiver closed".to_owned()))?;
-        finish.recv_timeout(Duration::from_secs(5))
+        started
+            .send(())
+            .map_err(|_| AgentdError::Protocol("start receiver closed".to_owned()))?;
+        finish
+            .recv_timeout(Duration::from_secs(5))
             .map_err(|_| AgentdError::Protocol("test did not release provider".to_owned()))?;
         worker_finished.store(true, Ordering::Release);
         Ok(invocation)
@@ -113,81 +132,112 @@ async fn blocked_invocation_keeps_event_loop_live_and_permit_until_real_completi
     let worker_record = record.clone();
     let started_at = Instant::now();
     let task = tokio::spawn(async move {
-        worker_runner.build_host_invocation(blocking, worker_identity, worker_record).await
+        worker_runner
+            .build_host_invocation(blocking, worker_identity, worker_record)
+            .await
     });
-    timeout(Duration::from_secs(3), ready).await
-        .expect("provider starts").expect("start acknowledgement");
+    timeout(Duration::from_secs(3), ready)
+        .await
+        .expect("provider starts")
+        .expect("start acknowledgement");
     tokio::time::sleep(Duration::from_millis(10)).await;
-    assert!(started_at.elapsed() < Duration::from_secs(1), "current-thread timer must run while provider blocks");
+    assert!(
+        started_at.elapsed() < Duration::from_secs(1),
+        "current-thread timer must run while provider blocks"
+    );
     assert!(!finished.load(Ordering::Acquire));
-    let outcome = timeout(Duration::from_secs(3), task).await
-        .expect("original deadline is enforced").expect("task joins");
+    let outcome = timeout(Duration::from_secs(3), task)
+        .await
+        .expect("original deadline is enforced")
+        .expect("task joins");
     assert!(matches!(outcome, Err(AgentdError::Protocol(message))
         if message == "canonical intelligence invocation failed: TimedOut"));
     assert!(!finished.load(Ordering::Acquire));
-    assert_eq!(runner.worker_slots.available_permits(), MAX_CANONICAL_OWNER_WORKERS - 1);
+    assert_eq!(
+        runner.worker_slots.available_permits(),
+        MAX_CANONICAL_OWNER_WORKERS - 1
+    );
     release.send(()).expect("release real provider");
     timeout(Duration::from_secs(3), async {
         while runner.worker_slots.available_permits() != MAX_CANONICAL_OWNER_WORKERS {
             tokio::task::yield_now().await;
         }
-    }).await.expect("actual completion releases permit");
+    })
+    .await
+    .expect("actual completion releases permit");
     assert!(finished.load(Ordering::Acquire));
 }
 
 #[tokio::test(flavor = "current_thread")]
 async fn expired_original_invocation_never_calls_provider() {
-    let (_temp, runner, identity, mut record, _) = invocation_fixture(/*budget_micros*/ 2_000_000);
+    let (_temp, runner, identity, mut record, _) =
+        invocation_fixture(/*budget_micros*/ 2_000_000);
     let now = crate::intelligence_run_start::wall_clock_micros().expect("clock");
     record.admission.observed_at_unix_micros = now.checked_sub(2_000).expect("earlier observation");
     record.admission.deadline_unix_micros = now.checked_sub(1).expect("expired microsecond");
     let called = Arc::new(AtomicBool::new(false));
     let worker_called = Arc::clone(&called);
-    let outcome = runner.build_host_invocation(
-        provider(move |_, _| {
-            worker_called.store(true, Ordering::Release);
-            Err(AgentdError::Protocol("expired provider entered".to_owned()))
-        }),
-        identity,
-        record,
-    ).await;
+    let outcome = runner
+        .build_host_invocation(
+            provider(move |_, _| {
+                worker_called.store(true, Ordering::Release);
+                Err(AgentdError::Protocol("expired provider entered".to_owned()))
+            }),
+            identity,
+            record,
+        )
+        .await;
     assert!(matches!(outcome, Err(AgentdError::Protocol(message))
         if message == "canonical intelligence invocation failed: TimedOut"));
     assert!(!called.load(Ordering::Acquire));
-    assert_eq!(runner.worker_slots.available_permits(), MAX_CANONICAL_OWNER_WORKERS);
+    assert_eq!(
+        runner.worker_slots.available_permits(),
+        MAX_CANONICAL_OWNER_WORKERS
+    );
 }
 
 #[tokio::test(flavor = "current_thread")]
 async fn invocation_preserves_live_provider_error_and_releases_capacity() {
     let (_temp, runner, identity, record, _) = invocation_fixture(/*budget_micros*/ 2_000_000);
-    let outcome = runner.build_host_invocation(
-        provider(|_, _| Err(AgentdError::Protocol("original provider error".to_owned()))),
-        identity,
-        record,
-    ).await;
+    let outcome = runner
+        .build_host_invocation(
+            provider(|_, _| Err(AgentdError::Protocol("original provider error".to_owned()))),
+            identity,
+            record,
+        )
+        .await;
     assert!(matches!(outcome, Err(AgentdError::Protocol(message))
         if message == "original provider error"));
-    assert_eq!(runner.worker_slots.available_permits(), MAX_CANONICAL_OWNER_WORKERS);
+    assert_eq!(
+        runner.worker_slots.available_permits(),
+        MAX_CANONICAL_OWNER_WORKERS
+    );
 }
 
 #[tokio::test(flavor = "current_thread")]
 async fn invocation_success_preserves_original_identity_and_validation() {
-    let (_temp, runner, identity, record, invocation) = invocation_fixture(/*budget_micros*/ 2_000_000);
+    let (_temp, runner, identity, record, invocation) =
+        invocation_fixture(/*budget_micros*/ 2_000_000);
     let expected_record = record.clone();
     let expected_identity = identity.clone();
-    let expected_digest = crate::intelligence_ingress::canonical_intelligence_request_digest_v1(
-        &invocation.request,
-    ).expect("original request digest");
-    let built = runner.build_host_invocation(
-        provider(move |actual_identity, actual_record| {
-            assert_eq!(actual_identity, &expected_identity);
-            assert_eq!(actual_record, &expected_record);
-            Ok(invocation)
-        }),
-        identity.clone(),
-        record.clone(),
-    ).await.expect("host invocation succeeds");
-    built.validate(&identity, &record).expect("same original durable binding");
+    let expected_digest =
+        crate::intelligence_ingress::canonical_intelligence_request_digest_v1(&invocation.request)
+            .expect("original request digest");
+    let built = runner
+        .build_host_invocation(
+            provider(move |actual_identity, actual_record| {
+                assert_eq!(actual_identity, &expected_identity);
+                assert_eq!(actual_record, &expected_record);
+                Ok(invocation)
+            }),
+            identity.clone(),
+            record.clone(),
+        )
+        .await
+        .expect("host invocation succeeds");
+    built
+        .validate(&identity, &record)
+        .expect("same original durable binding");
     assert_eq!(
         crate::intelligence_ingress::canonical_intelligence_request_digest_v1(&built.request)
             .expect("returned request digest"),

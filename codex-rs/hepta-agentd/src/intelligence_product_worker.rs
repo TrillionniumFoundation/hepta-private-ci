@@ -102,20 +102,17 @@ impl AgentdIntelligenceProductRunnerV1 {
             }
             result
         })?;
-        let result = tokio::time::timeout_at(
-            tokio::time::Instant::from_std(deadline),
-            &mut worker,
-        )
-        .await
-        .map_err(|_| {
-            worker.observe_request_timeout();
-            worker.abort();
-            AgentdIntelligenceProductError::TimedOut
-        })?
-        .map_err(|_| {
-            self.worker_telemetry.record_worker_crash();
-            AgentdIntelligenceProductError::WorkerCrashed
-        })?;
+        let result = tokio::time::timeout_at(tokio::time::Instant::from_std(deadline), &mut worker)
+            .await
+            .map_err(|_| {
+                worker.observe_request_timeout();
+                worker.abort();
+                AgentdIntelligenceProductError::TimedOut
+            })?
+            .map_err(|_| {
+                self.worker_telemetry.record_worker_crash();
+                AgentdIntelligenceProductError::WorkerCrashed
+            })?;
         if Instant::now() >= deadline {
             // If completion already won, the original mutex state deliberately
             // refuses a retroactive active-worker timeout.

@@ -3788,15 +3788,20 @@ name = "codex-hepta-infer-core"
 version = "0.0.0"
 dependencies = [
  "codex-hepta-types",
+ "codex-utils-cargo-bin",
+ "ed25519-dalek",
+ "libc",
  "pretty_assertions",
  "serde",
  "serde_json",
+ "sha2 0.10.9",
 ]
 
 [[package]]
 name = "codex-hepta-infer-worker-host"
 version = "0.0.0"
 dependencies = [
+ "async-trait",
  "codex-app-server-client",
  "codex-app-server-protocol",
  "codex-hepta-agentd",
@@ -4135,6 +4140,7 @@ dependencies = [
  "codex-state",
  "codex-utils-absolute-path",
  "ed25519-dalek",
+ "pretty_assertions",
  "sqlx",
  "tempfile",
  "tokio",

@@ -883,7 +883,10 @@ async fn queued_generation_observation_does_not_hide_a_durable_regression() -> a
     )?;
     let regressed = registry.load_agent(&state.identity.agent_id)?;
     assert_eq!(
-        (regressed.lifecycle.generation, regressed.lifecycle.lifecycle),
+        (
+            regressed.lifecycle.generation,
+            regressed.lifecycle.lifecycle
+        ),
         (1, AgentLifecycle::Starting)
     );
 

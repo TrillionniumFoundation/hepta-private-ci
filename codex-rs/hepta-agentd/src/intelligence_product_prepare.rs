@@ -78,66 +78,70 @@ impl AgentdIntelligenceProductRunnerV1 {
                 .checked_add(Duration::from_micros(timeout_micros))
                 .ok_or(AgentdIntelligenceProductError::Clock)?,
         };
-        let (outcome, canonical_request_digest) = self.run_owner_work_until(worker_deadline, move || {
-            if let (Some(original), Some((entered, deadline))) = (&worker_original, durable_window)
-            {
-                let now = crate::intelligence_run_start::wall_clock_micros()?;
-                if now < entered {
-                    return Err(AgentdIntelligenceProductError::Clock);
+        let (outcome, canonical_request_digest) = self
+            .run_owner_work_until(worker_deadline, move || {
+                if let (Some(original), Some((entered, deadline))) =
+                    (&worker_original, durable_window)
+                {
+                    let now = crate::intelligence_run_start::wall_clock_micros()?;
+                    if now < entered {
+                        return Err(AgentdIntelligenceProductError::Clock);
+                    }
+                    original.require_live_at(now)?;
+                    if Instant::now() >= deadline {
+                        return Err(AgentdIntelligenceProductError::TimedOut);
+                    }
                 }
-                original.require_live_at(now)?;
-                if Instant::now() >= deadline {
-                    return Err(AgentdIntelligenceProductError::TimedOut);
-                }
-            }
-            let evaluation_session = match signed_evaluation {
-                None => None,
-                Some((trust, signed)) => {
-                    let mut oracle = FileBackedFreshnessOracleV1::new(
-                        authority_file.clone(),
-                        authority_verifier.clone(),
-                        std::sync::Arc::clone(&authority_rollback),
-                    )
-                    .with_telemetry(std::sync::Arc::clone(&worker_telemetry));
-                    let owner_id = StableId::new("learning.eval")
-                        .map_err(|_| AgentdIntelligenceProductError::InvalidAuthorityVerifier)?;
-                    let current_owner = oracle
-                        .current(&owner_id)
-                        .inspect_err(|error| worker_telemetry.record_canonical_error(error))
-                        .map_err(AgentdIntelligenceProductError::Canonical)?;
-                    Some(AgentdEvaluationSessionV1 {
-                        run_id: request.run_id.clone(),
-                        current_owner,
-                        trust,
-                        signed,
+                let evaluation_session = match signed_evaluation {
+                    None => None,
+                    Some((trust, signed)) => {
+                        let mut oracle = FileBackedFreshnessOracleV1::new(
+                            authority_file.clone(),
+                            authority_verifier.clone(),
+                            std::sync::Arc::clone(&authority_rollback),
+                        )
+                        .with_telemetry(std::sync::Arc::clone(&worker_telemetry));
+                        let owner_id = StableId::new("learning.eval").map_err(|_| {
+                            AgentdIntelligenceProductError::InvalidAuthorityVerifier
+                        })?;
+                        let current_owner = oracle
+                            .current(&owner_id)
+                            .inspect_err(|error| worker_telemetry.record_canonical_error(error))
+                            .map_err(AgentdIntelligenceProductError::Canonical)?;
+                        Some(AgentdEvaluationSessionV1 {
+                            run_id: request.run_id.clone(),
+                            current_owner,
+                            trust,
+                            signed,
+                        })
+                    }
+                };
+                let commitment_request = request.clone();
+                let mut ports = ObservedAgentdOwnerPortsV1::new(
+                    AgentdOwnerPortsV1::new(inputs, evaluation_session),
+                    std::sync::Arc::clone(&worker_telemetry),
+                );
+                let mut oracle = FileBackedFreshnessOracleV1::new(
+                    authority_file,
+                    authority_verifier,
+                    authority_rollback,
+                )
+                .with_telemetry(std::sync::Arc::clone(&worker_telemetry));
+                // Reuse the existing absolute-window continuation without pausing or
+                // rerunning any owner stage. Each stage retains its original budget.
+                suspend_after_ndu(request, &mut ports, &mut oracle, worker_deadline)
+                    .and_then(codex_hepta_intelligence::CanonicalNduPrefixV1::resume)
+                    .and_then(|outcome| {
+                        let canonical_request_digest =
+                            crate::intelligence_ingress::canonical_intelligence_request_digest_v1(
+                                &commitment_request,
+                            )?;
+                        Ok((outcome, canonical_request_digest))
                     })
-                }
-            };
-            let commitment_request = request.clone();
-            let mut ports = ObservedAgentdOwnerPortsV1::new(
-                AgentdOwnerPortsV1::new(inputs, evaluation_session),
-                std::sync::Arc::clone(&worker_telemetry),
-            );
-            let mut oracle = FileBackedFreshnessOracleV1::new(
-                authority_file,
-                authority_verifier,
-                authority_rollback,
-            )
-            .with_telemetry(std::sync::Arc::clone(&worker_telemetry));
-            // Reuse the existing absolute-window continuation without pausing or
-            // rerunning any owner stage. Each stage retains its original budget.
-            suspend_after_ndu(request, &mut ports, &mut oracle, worker_deadline)
-            .and_then(codex_hepta_intelligence::CanonicalNduPrefixV1::resume)
-            .and_then(|outcome| {
-                let canonical_request_digest =
-                    crate::intelligence_ingress::canonical_intelligence_request_digest_v1(
-                        &commitment_request,
-                    )?;
-                Ok((outcome, canonical_request_digest))
+                    .inspect_err(|error| worker_telemetry.record_canonical_error(error))
+                    .map_err(AgentdIntelligenceProductError::Canonical)
             })
-            .inspect_err(|error| worker_telemetry.record_canonical_error(error))
-            .map_err(AgentdIntelligenceProductError::Canonical)
-        }).await?;
+            .await?;
         if let (Some(original), Some((entered, deadline))) = (&run_start, durable_window) {
             let now = crate::intelligence_run_start::wall_clock_micros()?;
             if now < entered {
@@ -166,7 +170,8 @@ impl AgentdIntelligenceProductRunnerV1 {
                     validate_current_snapshot(&final_snapshot, &mut oracle)
                         .inspect_err(|error| final_telemetry.record_canonical_error(error))
                         .map_err(AgentdIntelligenceProductError::Canonical)
-                }).await?;
+                })
+                .await?;
                 let dispatch_proposal_digest = canonical_dispatch_proposal_digest_v2(
                     envelope.envelope_digest,
                     snapshot.revocation_frontier_digest(),

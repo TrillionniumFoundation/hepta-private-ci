@@ -652,7 +652,10 @@ fn tick_sweep_rechecks_a_witness_created_between_owners() -> Result<(), Supervis
         supervisor.tick_agent(&fleet.first, now, &launch_fleet),
         TickReport::default()
     );
-    let cached = launch_fleet.get().expect("validated sweep snapshot").clone();
+    let cached = launch_fleet
+        .get()
+        .expect("validated sweep snapshot")
+        .clone();
     let before = fleet.registry.load_agent(&fleet.second)?;
     let witness_path = before
         .layout
@@ -703,7 +706,10 @@ fn tick_sweep_revalidates_peers_before_resuming_refusal() -> Result<(), Supervis
         supervisor.tick_agent(&fleet.first, now, &launch_fleet),
         TickReport::default()
     );
-    let cached = launch_fleet.get().expect("validated sweep snapshot").clone();
+    let cached = launch_fleet
+        .get()
+        .expect("validated sweep snapshot")
+        .clone();
     let refused_command = command()?;
     let refused = crate::durability::with_qualification_fault(
         "launch_lifecycle.directory_sync",
