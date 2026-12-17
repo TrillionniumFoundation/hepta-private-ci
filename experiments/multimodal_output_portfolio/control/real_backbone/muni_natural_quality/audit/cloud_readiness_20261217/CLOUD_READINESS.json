@@ -1,0 +1,105 @@
+{
+  "schema": "hepta.natural-pilot-cloud-readiness-observation.v1",
+  "observed_utc": "2026-12-17T17:43:13.909960+00:00",
+  "root_observation": true,
+  "scope": {
+    "normal_read_only_evaluate": true,
+    "cloud_allocation": false,
+    "scientific_execution": false,
+    "checkpoint_transfer": false,
+    "credential_contents_read": false
+  },
+  "job_id": "1a28519ccc5-774e-2a78",
+  "normal_request": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.local/bin/hepta-compute",
+    "args": [
+      "evaluate",
+      "--provider",
+      "kaggle",
+      "--accelerator",
+      "T4",
+      "--timeout",
+      "360",
+      "--json"
+    ],
+    "idempotency_key": "ndu-natural-kaggle-readiness-20261217-v1",
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "nice": 15,
+    "timeout_seconds": 240
+  },
+  "result": {
+    "ok": true,
+    "result": {
+      "automatic_account_rotation": false,
+      "candidates": [
+        {
+          "account": "qiqian",
+          "authenticated": false,
+          "blockers": [
+            "HTTP_ERROR"
+          ],
+          "completed_at": "2026-12-17T17:43:13.893647+00:00",
+          "observed_at": "2026-12-17T17:43:12.064864+00:00",
+          "provider": "kaggle",
+          "ready": false,
+          "resource": {
+            "accelerator": "T4"
+          }
+        },
+        {
+          "account": "sunfo",
+          "authenticated": false,
+          "blockers": [
+            "HTTP_ERROR"
+          ],
+          "completed_at": "2026-12-17T17:43:13.909427+00:00",
+          "observed_at": "2026-12-17T17:43:12.065280+00:00",
+          "provider": "kaggle",
+          "ready": false,
+          "resource": {
+            "accelerator": "T4"
+          }
+        },
+        {
+          "account": "tomas",
+          "authenticated": false,
+          "blockers": [
+            "HTTP_ERROR"
+          ],
+          "completed_at": "2026-12-17T17:43:13.823425+00:00",
+          "observed_at": "2026-12-17T17:43:12.065503+00:00",
+          "provider": "kaggle",
+          "ready": false,
+          "resource": {
+            "accelerator": "T4"
+          }
+        }
+      ],
+      "elapsed_seconds": 1.846,
+      "observed_at": "2026-12-17T17:43:13.909960+00:00",
+      "quota_is_allocation_guarantee": false,
+      "schema": "hepta-compute-evaluation-v1"
+    }
+  },
+  "interpretation": [
+    "All three configured candidates returned HTTP_ERROR at this observation. ready=false is an observation, not proof that credentials are invalid.",
+    "No quota or capacity is inferred beyond returned data; no new allocation occurred.",
+    "The installed Kaggle private-manifest path caps each file and aggregate inputs at 67108864 bytes. Other mounted public references may exist in general, but no full admitted MUNI/CLIP cloud cache was observed for this task.",
+    "Use the already frozen CPU reference route after its unchanged source, asset and dependency admission; no altered cohort or resource cap is implied."
+  ],
+  "installed_sources": {
+    "bootstrap": "1b34a13a2bd9b4b243d7f7930d2782e667137309",
+    "adoption": "91f279cbcf0e0c18eb67d14d1ce9bd3c1c33d60b",
+    "base_relevant_sections": "8694dfae1cf73c0f4d3ee080ff4424e8c9bf51f3"
+  },
+  "original_metadata_request": {
+    "job_id": "1a2850f5739-774e-2a0c",
+    "terminal_status_blob": "cbc83502d2529d25400dde06c487e5792f5150f8",
+    "exit_code": 0,
+    "stdout_bytes": 6031,
+    "stderr_bytes": 0,
+    "all_stdout_read": true
+  }
+}
