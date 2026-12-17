@@ -1,0 +1,954 @@
+{
+  "checks": [
+    {
+      "condition": "frozen input identity: CONTRACT.json",
+      "passed": true
+    },
+    {
+      "condition": "frozen input identity: run_primitive.py",
+      "passed": true
+    },
+    {
+      "condition": "frozen input identity: vendor/LICENSE",
+      "passed": true
+    },
+    {
+      "condition": "frozen input identity: vendor/protected_ridge.py",
+      "passed": true
+    },
+    {
+      "condition": "eight predeclared calls",
+      "passed": true
+    },
+    {
+      "condition": "Python assertions are not optimized (require itself uses explicit exceptions)",
+      "passed": true
+    },
+    {
+      "condition": "available host RAM at least frozen pre-import minimum",
+      "passed": true
+    },
+    {
+      "condition": "all requested CPU thread environments equal one",
+      "passed": true
+    },
+    {
+      "condition": "expected previously captured Torch build",
+      "passed": true
+    },
+    {
+      "condition": "one intra-op and one inter-op thread",
+      "passed": true
+    },
+    {
+      "condition": "protected_rank2: ridge uses pre-projection feature scale",
+      "passed": true
+    },
+    {
+      "condition": "protected_rank2: CPU binary64 output",
+      "passed": true
+    },
+    {
+      "condition": "protected_rank2: detached output without backward graph",
+      "passed": true
+    },
+    {
+      "condition": "protected_rank2: inputs unchanged and gradients untouched",
+      "passed": true
+    },
+    {
+      "condition": "protected_rank2: finite correct output extent",
+      "passed": true
+    },
+    {
+      "condition": "protected_rank2: independent exact-rational oracle agreement",
+      "passed": true
+    },
+    {
+      "condition": "protected_rank2: constrained stationarity residual",
+      "passed": true
+    },
+    {
+      "condition": "protected_rank2: frozen retained numerical rank",
+      "passed": true
+    },
+    {
+      "condition": "protected_rank2: raw protected-row numeric error within tolerance",
+      "passed": true
+    },
+    {
+      "condition": "unprotected: ridge uses pre-projection feature scale",
+      "passed": true
+    },
+    {
+      "condition": "unprotected: CPU binary64 output",
+      "passed": true
+    },
+    {
+      "condition": "unprotected: detached output without backward graph",
+      "passed": true
+    },
+    {
+      "condition": "unprotected: inputs unchanged and gradients untouched",
+      "passed": true
+    },
+    {
+      "condition": "unprotected: finite correct output extent",
+      "passed": true
+    },
+    {
+      "condition": "unprotected: independent exact-rational oracle agreement",
+      "passed": true
+    },
+    {
+      "condition": "unprotected: constrained stationarity residual",
+      "passed": true
+    },
+    {
+      "condition": "unprotected: frozen retained numerical rank",
+      "passed": true
+    },
+    {
+      "condition": "unprotected: raw protected-row numeric error within tolerance",
+      "passed": true
+    },
+    {
+      "condition": "fully_protected: ridge uses pre-projection feature scale",
+      "passed": true
+    },
+    {
+      "condition": "fully_protected: CPU binary64 output",
+      "passed": true
+    },
+    {
+      "condition": "fully_protected: detached output without backward graph",
+      "passed": true
+    },
+    {
+      "condition": "fully_protected: inputs unchanged and gradients untouched",
+      "passed": true
+    },
+    {
+      "condition": "fully_protected: finite correct output extent",
+      "passed": true
+    },
+    {
+      "condition": "fully_protected: independent exact-rational oracle agreement",
+      "passed": true
+    },
+    {
+      "condition": "fully_protected: constrained stationarity residual",
+      "passed": true
+    },
+    {
+      "condition": "fully_protected: frozen retained numerical rank",
+      "passed": true
+    },
+    {
+      "condition": "fully_protected: raw protected-row numeric error within tolerance",
+      "passed": true
+    },
+    {
+      "condition": "zero_features: ridge uses pre-projection feature scale",
+      "passed": true
+    },
+    {
+      "condition": "zero_features: CPU binary64 output",
+      "passed": true
+    },
+    {
+      "condition": "zero_features: detached output without backward graph",
+      "passed": true
+    },
+    {
+      "condition": "zero_features: inputs unchanged and gradients untouched",
+      "passed": true
+    },
+    {
+      "condition": "zero_features: finite correct output extent",
+      "passed": true
+    },
+    {
+      "condition": "zero_features: independent exact-rational oracle agreement",
+      "passed": true
+    },
+    {
+      "condition": "zero_features: constrained stationarity residual",
+      "passed": true
+    },
+    {
+      "condition": "zero_features: frozen retained numerical rank",
+      "passed": true
+    },
+    {
+      "condition": "zero_features: raw protected-row numeric error within tolerance",
+      "passed": true
+    },
+    {
+      "condition": "threshold_weak: ridge uses pre-projection feature scale",
+      "passed": true
+    },
+    {
+      "condition": "threshold_weak: CPU binary64 output",
+      "passed": true
+    },
+    {
+      "condition": "threshold_weak: detached output without backward graph",
+      "passed": true
+    },
+    {
+      "condition": "threshold_weak: inputs unchanged and gradients untouched",
+      "passed": true
+    },
+    {
+      "condition": "threshold_weak: finite correct output extent",
+      "passed": true
+    },
+    {
+      "condition": "threshold_weak: independent exact-rational oracle agreement",
+      "passed": true
+    },
+    {
+      "condition": "threshold_weak: constrained stationarity residual",
+      "passed": true
+    },
+    {
+      "condition": "threshold_weak: frozen retained numerical rank",
+      "passed": true
+    },
+    {
+      "condition": "threshold_weak: raw protected-row numeric error within tolerance",
+      "passed": true
+    },
+    {
+      "condition": "threshold_rescaled: ridge uses pre-projection feature scale",
+      "passed": true
+    },
+    {
+      "condition": "threshold_rescaled: CPU binary64 output",
+      "passed": true
+    },
+    {
+      "condition": "threshold_rescaled: detached output without backward graph",
+      "passed": true
+    },
+    {
+      "condition": "threshold_rescaled: inputs unchanged and gradients untouched",
+      "passed": true
+    },
+    {
+      "condition": "threshold_rescaled: finite correct output extent",
+      "passed": true
+    },
+    {
+      "condition": "threshold_rescaled: independent exact-rational oracle agreement",
+      "passed": true
+    },
+    {
+      "condition": "threshold_rescaled: constrained stationarity residual",
+      "passed": true
+    },
+    {
+      "condition": "threshold_rescaled: frozen retained numerical rank",
+      "passed": true
+    },
+    {
+      "condition": "threshold_rescaled: raw protected-row numeric error within tolerance",
+      "passed": true
+    },
+    {
+      "condition": "colliding_features: ridge uses pre-projection feature scale",
+      "passed": true
+    },
+    {
+      "condition": "colliding_features: CPU binary64 output",
+      "passed": true
+    },
+    {
+      "condition": "colliding_features: detached output without backward graph",
+      "passed": true
+    },
+    {
+      "condition": "colliding_features: inputs unchanged and gradients untouched",
+      "passed": true
+    },
+    {
+      "condition": "colliding_features: finite correct output extent",
+      "passed": true
+    },
+    {
+      "condition": "colliding_features: independent exact-rational oracle agreement",
+      "passed": true
+    },
+    {
+      "condition": "colliding_features: constrained stationarity residual",
+      "passed": true
+    },
+    {
+      "condition": "colliding_features: frozen retained numerical rank",
+      "passed": true
+    },
+    {
+      "condition": "colliding_features: raw protected-row numeric error within tolerance",
+      "passed": true
+    },
+    {
+      "condition": "augmented_features: ridge uses pre-projection feature scale",
+      "passed": true
+    },
+    {
+      "condition": "augmented_features: CPU binary64 output",
+      "passed": true
+    },
+    {
+      "condition": "augmented_features: detached output without backward graph",
+      "passed": true
+    },
+    {
+      "condition": "augmented_features: inputs unchanged and gradients untouched",
+      "passed": true
+    },
+    {
+      "condition": "augmented_features: finite correct output extent",
+      "passed": true
+    },
+    {
+      "condition": "augmented_features: independent exact-rational oracle agreement",
+      "passed": true
+    },
+    {
+      "condition": "augmented_features: constrained stationarity residual",
+      "passed": true
+    },
+    {
+      "condition": "augmented_features: frozen retained numerical rank",
+      "passed": true
+    },
+    {
+      "condition": "augmented_features: raw protected-row numeric error within tolerance",
+      "passed": true
+    },
+    {
+      "condition": "rank threshold: unit e2 in the exact full span can drift substantially",
+      "passed": true
+    },
+    {
+      "condition": "rank threshold: rescaled same exact span is fully protected",
+      "passed": true
+    },
+    {
+      "condition": "feature collision: identical features cannot fit opposite targets",
+      "passed": true
+    },
+    {
+      "condition": "explicit observable channel: frozen synthetic residual is fitted",
+      "passed": true
+    },
+    {
+      "condition": "explicit observable channel: both predeclared signs correct",
+      "passed": true
+    },
+    {
+      "condition": "exact predeclared official call budget",
+      "passed": true
+    },
+    {
+      "condition": "original upstream source still unchanged",
+      "passed": true
+    }
+  ],
+  "contract_sha256": "dffccded2a8a9cfbaf57ffda2dfe27aacd9736b6c7820a3e99243a28abfffcc4",
+  "cost": {
+    "api_generation_calls": 0,
+    "backward_calls": 0,
+    "model_forwards": 0,
+    "optimizer_steps": 0,
+    "process_cpu_seconds": 1.244332267,
+    "ru_maxrss_KiB": 648740,
+    "wall_seconds": 2.607691280776635
+  },
+  "cross_case": {
+    "augmented_sign_correct_on_two_predeclared_points": 2,
+    "feature_collision_real_mse_lower_bound": "1 (any deterministic scalar output on identical features)",
+    "same_exact_full_span_rank_threshold_unit_e2_drift": 0.9900990099009901
+  },
+  "limits": [
+    "Synthetic primitive only; no MSP-Bench model/task/dataset results",
+    "Numeric tolerances are not outward-rounded certificates",
+    "Thresholded numerical rank is not scale-invariant exact-real span preservation",
+    "Added observable feature is an explicit representation change, not a weight-only solution"
+  ],
+  "lock_sha256": "26bd2ad0e813efa92f55f780c99bc4d999bfcd6c856415adc84fadad7c3cae11",
+  "number_of_groups": 6,
+  "official_call_attempts": 8,
+  "official_call_count": 8,
+  "results": [
+    {
+      "after_mse": 1.9301192494808248,
+      "before_mse": 3.1666666666666665,
+      "case_id": "protected_rank2",
+      "constrained_stationarity_max_abs": 8.43769498715119e-15,
+      "delta": [
+        [
+          0.02172732210760792,
+          -3.0526887561108045
+        ],
+        [
+          -0.021727322107508298,
+          3.0526887561108222
+        ],
+        [
+          0.4888647474198926,
+          1.3145029875068133
+        ],
+        [
+          -0.4888647474198571,
+          -1.3145029875067706
+        ]
+      ],
+      "group": "protected_rank2",
+      "objective": 2.0241716458445373,
+      "oracle_max_abs_error": 5.767523425463786e-14,
+      "output_shape": [
+        4,
+        2
+      ],
+      "prediction_on_declared_points": [
+        [
+          0.5105920695275006,
+          -1.7381857686039912
+        ],
+        [
+          -0.5105920695273654,
+          1.7381857686040516
+        ],
+        [
+          3.552713678800501e-14,
+          4.263256414560601e-14
+        ],
+        [
+          1.4883215643672503,
+          0.8908202064095927
+        ],
+        [
+          -1.488321564367115,
+          -0.8908202064095323
+        ],
+        [
+          9.962169977839608e-14,
+          1.7763568394002505e-14
+        ]
+      ],
+      "protected_shape": [
+        3,
+        4
+      ],
+      "rational_oracle": [
+        [
+          "8307674973655724090356643666067456/382360740662504705867468239396625449",
+          "-1167228333798629250836009499578335232/382360740662504705867468239396625449"
+        ],
+        [
+          "-8307674973655724090356643666067456/382360740662504705867468239396625449",
+          "1167228333798629250836009499578335232/382360740662504705867468239396625449"
+        ],
+        [
+          "186922686907253794338867491700211712/382360740662504705867468239396625449",
+          "502614335906171314384105969438162944/382360740662504705867468239396625449"
+        ],
+        [
+          "-186922686907253794338867491700211712/382360740662504705867468239396625449",
+          "-502614335906171314384105969438162944/382360740662504705867468239396625449"
+        ]
+      ],
+      "raw_protected_row_max_abs_drift": 1.9924339955679216e-13,
+      "retained_numerical_rank": 2,
+      "ridge": 0.008333333333333333,
+      "ridge_hex": "0x1.1111111111111p-7",
+      "svd_rank_cutoff": 2.80866677486136e-15,
+      "svd_singular_values": [
+        3.1622776601683786,
+        1.4142135623730951,
+        1.8150676025358864e-17
+      ],
+      "x_shape": [
+        6,
+        4
+      ]
+    },
+    {
+      "after_mse": 0.7081999161194057,
+      "before_mse": 3.1666666666666665,
+      "case_id": "unprotected",
+      "constrained_stationarity_max_abs": 7.401197710255047e-15,
+      "delta": [
+        [
+          1.33194703587494,
+          -3.0486573108376795
+        ],
+        [
+          1.2884923916598332,
+          3.056720201383939
+        ],
+        [
+          0.33566982704092396,
+          1.806339310828701
+        ],
+        [
+          -0.6420596677988364,
+          -0.8226666641848723
+        ]
+      ],
+      "group": "unprotected",
+      "objective": 0.818769509178655,
+      "oracle_max_abs_error": 6.553646508051786e-15,
+      "output_shape": [
+        4,
+        2
+      ],
+      "prediction_on_declared_points": [
+        [
+          1.6676168629158639,
+          -1.2423180000089786
+        ],
+        [
+          0.6464327238609968,
+          2.234053537199067
+        ],
+        [
+          -0.3063898407579124,
+          0.9836726466438286
+        ],
+        [
+          2.645346357755624,
+          1.3866879750045946
+        ],
+        [
+          -0.33129677097876353,
+          -0.3949524378145064
+        ],
+        [
+          2.620439427534773,
+          0.008062890546259638
+        ]
+      ],
+      "protected_shape": [
+        0,
+        4
+      ],
+      "rational_oracle": [
+        [
+          "74963687682077143618207480054591584321204649504409276321007628359565312/56281282710941003420005354251434853501403247084602130307656868265604775",
+          "-400358802666742620842952837514281709943094989711787919009639241326002176/131322992992195674646679159920014658169940909864071637384532692619744475"
+        ],
+        [
+          "72518004565903716014009058065894474703300301206681493947071195735130112/56281282710941003420005354251434853501403247084602130307656868265604775",
+          "401417645585446073154049139373946218145881455628152032501544906259431424/131322992992195674646679159920014658169940909864071637384532692619744475"
+        ],
+        [
+          "18891928433222949084617096850466007468888345856975170871237805172850688/56281282710941003420005354251434853501403247084602130307656868265604775",
+          "237213884657485025964057199528127656096643853013676124248284955909554176/131322992992195674646679159920014658169940909864071637384532692619744475"
+        ],
+        [
+          "-36135941680679172688660824523404193118816690539951889476353785134579712/56281282710941003420005354251434853501403247084602130307656868265604775",
+          "-108035048575663842246980690940244290924853712901926186077227776710017024/131322992992195674646679159920014658169940909864071637384532692619744475"
+        ]
+      ],
+      "raw_protected_row_max_abs_drift": 0.0,
+      "retained_numerical_rank": 0,
+      "ridge": 0.008333333333333333,
+      "ridge_hex": "0x1.1111111111111p-7",
+      "svd_rank_cutoff": 0.0,
+      "svd_singular_values": [],
+      "x_shape": [
+        6,
+        4
+      ]
+    },
+    {
+      "after_mse": 3.1666666666666665,
+      "before_mse": 3.1666666666666665,
+      "case_id": "fully_protected",
+      "constrained_stationarity_max_abs": 0.0,
+      "delta": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "group": "fully_protected",
+      "objective": 3.1666666666666665,
+      "oracle_max_abs_error": 0.0,
+      "output_shape": [
+        4,
+        2
+      ],
+      "prediction_on_declared_points": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "protected_shape": [
+        4,
+        4
+      ],
+      "rational_oracle": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "raw_protected_row_max_abs_drift": 0.0,
+      "retained_numerical_rank": 4,
+      "ridge": 0.008333333333333333,
+      "ridge_hex": "0x1.1111111111111p-7",
+      "svd_rank_cutoff": 8.881784197001252e-16,
+      "svd_singular_values": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "x_shape": [
+        6,
+        4
+      ]
+    },
+    {
+      "after_mse": 4.666666666666667,
+      "before_mse": 4.666666666666667,
+      "case_id": "zero_features",
+      "constrained_stationarity_max_abs": 0.0,
+      "delta": [
+        [
+          0.0
+        ],
+        [
+          0.0
+        ]
+      ],
+      "group": "zero_features",
+      "objective": 2.3333333333333335,
+      "oracle_max_abs_error": 0.0,
+      "output_shape": [
+        2,
+        1
+      ],
+      "prediction_on_declared_points": [
+        [
+          0.0
+        ],
+        [
+          0.0
+        ],
+        [
+          0.0
+        ]
+      ],
+      "protected_shape": [
+        0,
+        2
+      ],
+      "rational_oracle": [
+        [
+          "0"
+        ],
+        [
+          "0"
+        ]
+      ],
+      "raw_protected_row_max_abs_drift": 0.0,
+      "retained_numerical_rank": 0,
+      "ridge": 2.220446049250313e-16,
+      "ridge_hex": "0x1.0000000000000p-52",
+      "svd_rank_cutoff": 0.0,
+      "svd_singular_values": [],
+      "x_shape": [
+        3,
+        2
+      ]
+    },
+    {
+      "after_mse": 4.901480247034613e-05,
+      "before_mse": 0.5,
+      "case_id": "threshold_weak",
+      "constrained_stationarity_max_abs": 4.336808689942018e-18,
+      "delta": [
+        [
+          0.0
+        ],
+        [
+          0.9900990099009901
+        ]
+      ],
+      "group": "rank_threshold",
+      "objective": 0.0024752475247524753,
+      "oracle_max_abs_error": 8.58978063116758e-18,
+      "output_shape": [
+        2,
+        1
+      ],
+      "prediction_on_declared_points": [
+        [
+          0.0
+        ],
+        [
+          0.9900990099009901
+        ]
+      ],
+      "protected_shape": [
+        2,
+        2
+      ],
+      "rational_oracle": [
+        [
+          "0"
+        ],
+        [
+          "576460752303423488/582225359826457723"
+        ]
+      ],
+      "raw_protected_row_max_abs_drift": 1.3740383968133125e-17,
+      "retained_numerical_rank": 1,
+      "ridge": 0.005,
+      "ridge_hex": "0x1.47ae147ae147bp-8",
+      "svd_rank_cutoff": 4.440892098500626e-16,
+      "svd_singular_values": [
+        1.0,
+        1.3877787807814457e-17
+      ],
+      "x_shape": [
+        2,
+        2
+      ]
+    },
+    {
+      "after_mse": 0.5,
+      "before_mse": 0.5,
+      "case_id": "threshold_rescaled",
+      "constrained_stationarity_max_abs": 0.0,
+      "delta": [
+        [
+          0.0
+        ],
+        [
+          0.0
+        ]
+      ],
+      "group": "rank_threshold",
+      "objective": 0.25,
+      "oracle_max_abs_error": 0.0,
+      "output_shape": [
+        2,
+        1
+      ],
+      "prediction_on_declared_points": [
+        [
+          0.0
+        ],
+        [
+          0.0
+        ]
+      ],
+      "protected_shape": [
+        2,
+        2
+      ],
+      "rational_oracle": [
+        [
+          "0"
+        ],
+        [
+          "0"
+        ]
+      ],
+      "raw_protected_row_max_abs_drift": 0.0,
+      "retained_numerical_rank": 2,
+      "ridge": 0.005,
+      "ridge_hex": "0x1.47ae147ae147bp-8",
+      "svd_rank_cutoff": 4.440892098500626e-16,
+      "svd_singular_values": [
+        1.0,
+        1.0
+      ],
+      "x_shape": [
+        2,
+        2
+      ]
+    },
+    {
+      "after_mse": 1.0,
+      "before_mse": 1.0,
+      "case_id": "colliding_features",
+      "constrained_stationarity_max_abs": 0.0,
+      "delta": [
+        [
+          0.0
+        ]
+      ],
+      "group": "architecture",
+      "objective": 0.5,
+      "oracle_max_abs_error": 0.0,
+      "output_shape": [
+        1,
+        1
+      ],
+      "prediction_on_declared_points": [
+        [
+          0.0
+        ],
+        [
+          0.0
+        ]
+      ],
+      "protected_shape": [
+        1,
+        1
+      ],
+      "rational_oracle": [
+        [
+          "0"
+        ]
+      ],
+      "raw_protected_row_max_abs_drift": 0.0,
+      "retained_numerical_rank": 1,
+      "ridge": 0.01,
+      "ridge_hex": "0x1.47ae147ae147bp-7",
+      "svd_rank_cutoff": 2.220446049250313e-16,
+      "svd_singular_values": [
+        1.0
+      ],
+      "x_shape": [
+        2,
+        1
+      ]
+    },
+    {
+      "after_mse": 9.802960494069226e-05,
+      "before_mse": 1.0,
+      "case_id": "augmented_features",
+      "constrained_stationarity_max_abs": 8.673617379884035e-18,
+      "delta": [
+        [
+          0.0
+        ],
+        [
+          0.9900990099009901
+        ]
+      ],
+      "group": "architecture",
+      "objective": 0.0049504950495049506,
+      "oracle_max_abs_error": 8.58978063116758e-18,
+      "output_shape": [
+        2,
+        1
+      ],
+      "prediction_on_declared_points": [
+        [
+          -0.9900990099009901
+        ],
+        [
+          0.9900990099009901
+        ]
+      ],
+      "protected_shape": [
+        1,
+        2
+      ],
+      "rational_oracle": [
+        [
+          "0"
+        ],
+        [
+          "576460752303423488/582225359826457723"
+        ]
+      ],
+      "raw_protected_row_max_abs_drift": 0.0,
+      "retained_numerical_rank": 1,
+      "ridge": 0.01,
+      "ridge_hex": "0x1.47ae147ae147bp-7",
+      "svd_rank_cutoff": 4.440892098500626e-16,
+      "svd_singular_values": [
+        1.0
+      ],
+      "x_shape": [
+        2,
+        2
+      ]
+    }
+  ],
+  "runtime": {
+    "cpu_model": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+    "executable": "/home/alex/.local/share/heptatrader/laya-runtime/venvs/20261021-rocm714-torch213-transformers5202/bin/python",
+    "interop_threads": 1,
+    "intraop_threads": 1,
+    "mem_available_before_import_bytes": 7442198528,
+    "platform": "Linux-7.0.14-p4cred1-x86_64-with-glibc2.43",
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "python_binary_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+    "thread_environment": {
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "torch": "2.13.0+rocm7.14.0",
+    "torch_module_sha256": "cf40c075c95864036e835795756d69b8cccfafa76f3bcde5eba9d06065ccd3d1"
+  },
+  "schema": "msp-protected-ridge-primitive-result-v1",
+  "scope": "Unmodified official primitive, synthetic matrices only; not MSP-Bench or model capability reproduction.",
+  "source": {
+    "commit": "9ed2aebf8a03c66efb418c1c19b5c4c096947ce6",
+    "git_blob_sha1": "2728a7bba3162257009118d88471345e95230409",
+    "license": "MIT",
+    "path": "baselines/fwsp/native/protected_ridge.py",
+    "repository": "dengzhe-hou/Model-Space-Programming",
+    "sha256": "05343fe260aee58a6ae7211c8f2b7f9fc741d64cb849e88fca1006f450764cc0"
+  },
+  "status": "PASS"
+}
