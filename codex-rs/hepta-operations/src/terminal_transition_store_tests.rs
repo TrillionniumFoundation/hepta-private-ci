@@ -20,7 +20,7 @@ async fn state(
     )
 }
 
-async fn claim(store: &DurableOperationStore, intent: &OperationIntentV1) {
+async fn prepare_indeterminate(store: &DurableOperationStore, intent: &OperationIntentV1) {
     store
         .prepare_intent(intent)
         .await
@@ -35,6 +35,49 @@ async fn claim(store: &DurableOperationStore, intent: &OperationIntentV1) {
         .await
         .expect("claim operation")
         .expect("claim row");
+    let claimed = state(store, intent).await;
+    assert_eq!(claimed.0.state, DurableOperationState::Prepared);
+    assert_eq!(claimed.1.state, DurableOutboxState::Leased);
+
+    // A claim leaves the operation prepared. These tests start at the existing
+    // terminal-observer entry, using the unresolved fixture pattern from the
+    // retirement tests. Keep both rows unleased so reopen cannot race expiry.
+    let mut tx = store
+        .pool
+        .begin_with("BEGIN IMMEDIATE")
+        .await
+        .expect("fixture transaction");
+    let now = now_millis().expect("fixture clock");
+    sqlx::query(
+        "UPDATE operation_ledger SET state = 'indeterminate', indeterminate_digest = ?,
+         revision = revision + 1, updated_at_ms = ? WHERE scope_id = ? AND operation_id = ?",
+    )
+    .bind(Digest32::of_bytes(b"unresolved terminal fixture").as_array().as_slice())
+    .bind(now)
+    .bind(intent.scope_id.as_str())
+    .bind(intent.operation_id.as_str())
+    .execute(&mut *tx)
+    .await
+    .expect("fixture indeterminate operation");
+    sqlx::query(
+        "UPDATE cross_owner_outbox SET state = 'indeterminate', fence = fence + 1,
+         worker_id = NULL, lease_until_ms = NULL, updated_at_ms = ?, terminal_at_ms = ?
+         WHERE destination = ? AND scope_id = ? AND operation_id = ?",
+    )
+    .bind(now)
+    .bind(now)
+    .bind(intent.destination.as_str())
+    .bind(intent.scope_id.as_str())
+    .bind(intent.operation_id.as_str())
+    .execute(&mut *tx)
+    .await
+    .expect("fixture indeterminate outbox");
+    tx.commit().await.expect("commit unresolved fixture");
+
+    let unresolved = state(store, intent).await;
+    assert_eq!(unresolved.0.state, DurableOperationState::Indeterminate);
+    assert_eq!(unresolved.1.state, DurableOutboxState::Indeterminate);
+    assert_eq!(unresolved.1.lease_until_unix_ms, None);
 }
 
 fn observation(intent: &OperationIntentV1) -> ReconciliationReceiptV1 {
@@ -52,7 +95,7 @@ async fn terminal_outbox_signed_fence_failure_rolls_back_prior_ledger_update() {
     let path = directory.path().join("operations.sqlite3");
     let store = DurableOperationStore::open(&path).await.expect("open");
     let intent = intent(b"outbox fence boundary");
-    claim(&store, &intent).await;
+    prepare_indeterminate(&store, &intent).await;
     sqlx::query("UPDATE cross_owner_outbox SET fence = ? WHERE operation_id = ?")
         .bind(i64::MAX)
         .bind(intent.operation_id.as_str())
@@ -83,7 +126,7 @@ async fn terminal_revision_signed_failure_does_not_acknowledge_outbox() {
         .await
         .expect("open");
     let intent = intent(b"revision boundary");
-    claim(&store, &intent).await;
+    prepare_indeterminate(&store, &intent).await;
     sqlx::query("UPDATE operation_ledger SET revision = ? WHERE operation_id = ?")
         .bind(i64::MAX)
         .bind(intent.operation_id.as_str())
@@ -110,7 +153,7 @@ async fn terminal_replay_after_reopen_and_conflict_preserve_both_rows() {
     let path = directory.path().join("operations.sqlite3");
     let store = DurableOperationStore::open(&path).await.expect("open");
     let intent = intent(b"terminal replay");
-    claim(&store, &intent).await;
+    prepare_indeterminate(&store, &intent).await;
     let receipt = observation(&intent);
     let terminal = store
         .observe_terminal(&intent.scope_id, &intent.operation_id, &receipt)
@@ -149,7 +192,7 @@ async fn acknowledged_outbox_keeps_full_row_when_operation_first_becomes_termina
         .await
         .expect("open");
     let intent = intent(b"acknowledged outbox");
-    claim(&store, &intent).await;
+    prepare_indeterminate(&store, &intent).await;
     sqlx::query(
         "UPDATE cross_owner_outbox SET state = 'acked', fence = ?, worker_id = NULL,
          lease_until_ms = NULL, acknowledgement_digest = ?, terminal_at_ms = updated_at_ms

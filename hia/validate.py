@@ -567,8 +567,19 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                     ("test_responses_dispatch_abi.py", "test_operations_claim_transition_abi.py",
                      "test_ndu_fixed_abi.py")
                     else (build, rust))
-            run.stage(name, command, cwd=repo, env=native_env, depends=deps,
-                      check=lambda _, p=report, key=count: positive_report(p, key))
+            checked = run.stage(name, command, cwd=repo, env=native_env, depends=deps,
+                                check=lambda _, p=report, key=count: positive_report(p, key))
+            if name == "ndu_fixed-abi":
+                # Retain the complete original 32-byte ABI gate. Its actual Rust
+                # answer stream is the sole arithmetic oracle for both wire formats.
+                convergence_report = output / "reports/ndu-fixed-convergence-abi.json"
+                legacy_sha = sha(report) if checked["status"] == "passed" else "unavailable"
+                run.stage("ndu-fixed-convergence-abi",
+                          [sys.executable, repo / "hia/tests/test_ndu_fixed_convergence_abi.py",
+                           "--library-dir", native, "--legacy-report", report,
+                           "--legacy-report-sha256", legacy_sha, "--report", convergence_report],
+                          cwd=repo, env=native_env, depends=(checked,),
+                          check=lambda _, p=convergence_report: positive_report(p, "native_calls"))
         owner_tests(run, repo, owners, False, config, base, (source, rust, configured), runtime_support)
         policy_report = output / "reports/policy-prepare.json"
         def policy_configuration(_):

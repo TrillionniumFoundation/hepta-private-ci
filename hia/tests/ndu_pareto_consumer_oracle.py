@@ -41,7 +41,7 @@ def build_consumers(work, directory, report):
     (types / "src/lib.rs").write_text(
         "mod bounded;\nmod digest;\nmod identity;\nmod fixed;\n"
         "pub use bounded::{BoundedText, BoundedValueError};\n"
-        "pub use digest::Digest32;\npub use identity::{StableId, Generation};\n"
+        "pub use digest::Digest32;\npub use identity::{StableId, Generation, Revision};\n"
         "pub use fixed::FixedQ32;\n")
     for name in ("bounded", "digest", "identity", "fixed"):
         (types / "src" / (name + ".rs")).write_text(sources["types_" + name + ".rs.txt"])
@@ -55,7 +55,7 @@ def build_consumers(work, directory, report):
     (current / "src").mkdir(parents=True)
     shutil.copy2(FIXTURES / "consumer_main.rs", current / "src/main.rs")
     crate = ROOT / "codex-rs/hepta-ndu/src"
-    for name in (*names, "pareto_native"):
+    for name in (*names, "pareto_native", "fixed_native"):
         path = crate / (name + ".rs")
         bind(inputs, path)
         shutil.copy2(path, current / "src" / path.name)
@@ -64,10 +64,13 @@ def build_consumers(work, directory, report):
     bind(inputs, ROOT / "codex-rs/utils/hia-native/src/lib.rs",
          ROOT / "codex-rs/utils/hia-native/src/borrowed.rs",
          ROOT / "codex-rs/utils/hia-native/src/ndu_pareto.rs",
-         directory / "libcodex_hia_ndu_pareto.a")
+         ROOT / "codex-rs/utils/hia-native/src/fixed.rs",
+         directory / "libcodex_hia_ndu_pareto.a",
+         directory / "libcodex_hia_types_fixed.a")
     commands.append(command(
         [rustc, "--edition=2024", "--crate-name", "codex_utils_hia_native", "--crate-type", "rlib",
-         "--cfg", 'feature="ndu-pareto"', "--cfg", 'feature="hia-native"',
+         "--cfg", 'feature="ndu-pareto"', "--cfg", 'feature="types-fixed"',
+         "--cfg", 'feature="hia-native"',
          str(ROOT / "codex-rs/utils/hia-native/src/lib.rs"), "-o", str(bridge)], work, "bridge-build"))
     libraries = list(dependencies.glob("libcodex_hepta_types-*.rlib"))
     require(len(libraries) == 1, "ambiguous frozen NDU primitive library")
@@ -77,6 +80,7 @@ def build_consumers(work, directory, report):
         [rustc, "--edition=2024", "-C", "overflow-checks=yes", "--cfg", 'feature="hia-native"',
          str(current / "src/main.rs"), "-L", "dependency=" + str(dependencies),
          "-L", "native=" + str(directory), "-l", "static=codex_hia_ndu_pareto",
+         "-l", "static=codex_hia_types_fixed",
          "--extern", "codex_utils_hia_native=" + str(bridge),
          "--extern", "codex_hepta_types=" + str(libraries[0]), "-o", str(binary)],
         work, "current-build"))
@@ -131,4 +135,10 @@ def compare_consumers(work, directory, report):
     report["consumer_current_output_sha256"] = sha(work / "current.stdout")
     require(all(sha(path) == digest for path, digest in inputs.items()),
             "NDU consumer source, generated harness, dependency or executable changed")
+    from ndu_fixed_consumer_oracle import compare_preference_consumers
+    inputs.update(compare_preference_consumers(
+        work / "preference", directory, report,
+        work / "original-consumer/target/debug/deps",
+        work / "current-consumer/libcodex_utils_hia_native.rlib"))
     return inputs
+

@@ -1,7 +1,7 @@
 {
   "schema": "codex.hia.joint-module-roles.v1",
-  "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
-  "integration_baseline": "5d2675d280af50bc653fcd5dddec83af27f2c699",
+  "source_revision": "78dcadcd35237d4570624e26919628d33e5ad767",
+  "integration_baseline": "868fdf210000ca15115b25d405a477a71fdd85f8",
   "historical_qualification_transferred": false,
   "qualification_policy": "Build, ABI, current consumer and installed product results are produced independently for the current committed tree. Source selection does not transfer historical passes.",
   "modules": [
@@ -743,7 +743,7 @@
       "production_link_sites": [
         "codex-rs/utils/hia-native/build.rs"
       ],
-      "production_entry": "FixedQ32 checked add/sub/mul/div/clamp and ProbabilityQ32::from_raw",
+      "production_entry": "FixedQ32 checked add/sub/mul/div/clamp and ProbabilityQ32::from_raw; NDU mul_q32_ties_even through separate nearest-even operation 6",
       "consumer_packages": [
         {
           "package": "codex-hepta-types",
@@ -788,12 +788,16 @@
               "path": "codex-rs/hepta-types"
             }
           ]
+        },
+        {
+          "package": "codex-hepta-ndu",
+          "path": "codex-rs/hepta-ndu"
         }
       ],
       "raw_abi_gate": "test_types_fixed_abi.py",
-      "source_revision": "33da0f13768cde0b900564567dae29b096ceb219",
-      "source_git_blob": "4939aad971eee711679927907d98f80a83675b5f",
-      "source_sha256": "00d9d2ecdfba58ab2933c5f7190d578ce59e32efcba880ef125457c0d99cf2a1"
+      "source_revision": "10eb1c9a022552166bfe3742656bb13aa6ceba8b",
+      "source_git_blob": "5bf090bed27c7b4d8d634da2c412a11210fa5d68",
+      "source_sha256": "4419e6abbbfa3cd92ffa19e70fde4d64cedc935d965220f9f0d0f2d36adc35f8"
     },
     {
       "module": "types_identity",
@@ -1252,21 +1256,14 @@
     },
     {
       "module": "ndu_fixed",
-      "role": "current_opt_in_production",
-      "production_protocol_superseded": false,
-      "replacement": null,
+      "role": "retained_oracle_only",
+      "production_protocol_superseded": true,
+      "replacement": "types_fixed",
       "entry_profile": "borrowed-buffers-u32-v1",
       "hia_source": "hia/ndu_fixed.hepta",
-      "production_link_sites": [
-        "codex-rs/utils/hia-native/build.rs"
-      ],
-      "production_entry": "Existing mul_q32_ties_even API: complete signed i64 product, nearest-even Q32 rounding and the original Arithmetic error. Other NDU algorithms and state owners remain unchanged.",
-      "consumer_packages": [
-        {
-          "package": "codex-hepta-ndu",
-          "path": "codex-rs/hepta-ndu"
-        }
-      ],
+      "production_link_sites": [],
+      "production_entry": "Historical 32-byte signed Q32 nearest-even multiplier retained only for original Rust and dual-ABI differential qualification. Current NDU production uses types_fixed operation 6.",
+      "consumer_packages": [],
       "raw_abi_gate": "test_ndu_fixed_abi.py",
       "source_sha256": "39dcc1c2179abff55de975d0cc5147c581cca79985f7e50eef7e4d60a5729c8e",
       "source_revision": "cd526cf13ec5a843462c86ad5fd6395ab60ae3e5",
@@ -1325,6 +1322,60 @@
       "source_revision": "826eb731e308cb827cf8b60db415c866892fc1d7",
       "source_git_blob": "b35cd1b6a2b1a79e7d64b6fa4bfbebba3a303e34",
       "source_sha256": "3309342c5827446a32a36bb477f83b908ca33ab4a0539843c03689098d3064b3"
+    },
+    {
+      "module": "neuron_sparse",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/neuron_sparse.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing sparse_tick after unchanged configuration, input and checkpoint-frontier validation: complete pure Q24 successor with inhibition, temporal recurrence, stable top-k, activity, adaptive thresholds, eligibility and L1 projection. Agentd collect_neural_signal invokes this actual kernel and retains its original Objective/NDU binding, wall budget and deny-all checks. Original checkpoint/receipt encoding and journal/CAS publication remain with the host.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-neuron",
+          "path": "codex-rs/hepta-neuron"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-neuron",
+              "path": "codex-rs/hepta-neuron"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_neuron_sparse_abi.py",
+      "source_revision": "4ee3466e9dcb08932f01bda511903a9e939ccd79",
+      "source_git_blob": "ba9607bbfd602a985e4afa94c40c58e1536664c9",
+      "source_sha256": "db6d4370ff078e5c0879dcfa477cb307dff0c338489f926162bd860da52805ae"
+    },
+    {
+      "module": "exec_noise_framing",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/exec_noise_framing.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing decrypted Noise message framing: four-byte big-endian prefix, plaintext record admission, complete frame scanning and original error precedence/consumption. Rust retains BytesMut ownership, JSON serialization and existing transport scheduling.",
+      "consumer_packages": [
+        {
+          "package": "codex-exec-server",
+          "path": "codex-rs/exec-server"
+        }
+      ],
+      "raw_abi_gate": "test_exec_noise_framing_abi.py",
+      "source_git_blob": "2e6f80bc6e85ddb6d6a2a9f1044ad4ac1cdb676d",
+      "source_sha256": "72eecfe45d4ebdb33f8091a44b110bc2b31e058379c125f5fdfb5f1984b8e280",
+      "source_revision": "51d03034db75e5d6358bfa44b86875decd03a694"
     }
   ],
   "platform_components": [

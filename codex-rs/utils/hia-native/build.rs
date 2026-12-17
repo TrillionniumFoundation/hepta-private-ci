@@ -50,14 +50,17 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_NUMERIC_RESCALE").is_some() {
         link_native("numeric_rescale");
     }
+    if std::env::var_os("CARGO_FEATURE_NEURON_SPARSE").is_some() {
+        link_native("neuron_sparse");
+    }
     if std::env::var_os("CARGO_FEATURE_SUPERVISOR_RESTART").is_some() {
         link_native("supervisor_restart");
     }
-    if std::env::var_os("CARGO_FEATURE_NDU_FIXED").is_some() {
-        link_native("ndu_fixed");
-    }
     if std::env::var_os("CARGO_FEATURE_APP_THREAD_STATUS").is_some() {
         link_native("app_thread_status");
+    }
+    if std::env::var_os("CARGO_FEATURE_EXEC_NOISE_FRAMING").is_some() {
+        link_native("exec_noise_framing");
     }
     if std::env::var_os("CARGO_FEATURE_FD_TRANSFER").is_some() {
         link_native_fd("fd_transfer");

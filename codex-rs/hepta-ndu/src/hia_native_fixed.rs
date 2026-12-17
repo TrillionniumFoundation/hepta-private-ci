@@ -3,11 +3,8 @@ use codex_utils_hia_native::NativeAbiError;
 
 use crate::NduError;
 
-/// Multiplies two signed Q32 values with round-to-nearest, ties-to-even.
-pub fn mul_q32_ties_even(left: FixedQ32, right: FixedQ32) -> Result<FixedQ32, NduError> {
-    multiply_with(left, right, codex_utils_hia_native::ndu_fixed)
-}
-
+// Historical 32-byte adapter helper contract, compiled only for tests.
+// The production entry is fixed::native::multiply using types_fixed opcode 6.
 fn multiply_with(
     left: FixedQ32,
     right: FixedQ32,

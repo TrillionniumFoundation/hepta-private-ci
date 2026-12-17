@@ -95,7 +95,7 @@ fn terminal_tuple_conflicts_keep_caller_identity_before_counter_overflow() {
         revision: u64::MAX,
         ..terminal_record(&receipt)
     };
-    let mut variants = vec![original.clone(); 8];
+    let mut variants = vec![original; 8];
     variants[0].terminal_outcome = None;
     variants[1].terminal_outcome = Some(ReconciliationOutcome::NotApplied);
     variants[2].terminal_evidence_digest = None;

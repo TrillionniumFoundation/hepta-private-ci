@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "a095c62e7ea9e9b17c3a6ca059225dad66182e2a",
-    "tree": "bc7e94e036133cfbbfec4973c388bcf42112c26d"
+    "commit": "4ef23147934d6c9d4116646e0f02caba950ce709",
+    "tree": "b3b3aae760e4dc37d10e3b376a201b5d41c77769"
   },
   "laneId": "LANE-B-RUNTIME",
   "module": "runtime.agentd",
@@ -367,6 +367,34 @@
         "hia/tests/test_ndu_pareto_abi.py"
       ],
       "sourceSemantics": "The existing owner port binds the request objective and utility inputs, invokes the policy evaluator and consumes its full receipt. Agentd's opt-in feature now reaches the HIA Pareto implementation. Projection persistence and effects retain their original single owners."
+    },
+    {
+      "operation": "collect_canonical_neural_signal",
+      "designOperation": "collect_canonical_neural_signal",
+      "nativeSymbol": "fn collect_neural_signal(",
+      "sourcePath": "codex-rs/hepta-agentd/src/intelligence_product.rs",
+      "sourcePathExists": true,
+      "mappingClass": "canonical_bridge",
+      "state": "source_composed_existing_sparse_tick_partial_hia_opt_in",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-neuron/src/sparse.rs",
+          "symbol": "sparse_tick",
+          "ownerModule": "neuron.runtime"
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/sparse_native.rs",
+          "symbol": "compute",
+          "ownerModule": "neuron.runtime"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-agentd/src/intelligence_product_tests.rs",
+        "codex-rs/hepta-neuron/src/sparse_tests.rs",
+        "hia/tests/test_neuron_sparse_abi.py"
+      ],
+      "sourceSemantics": "The original agent objective, NDU receipt and neural feature binding invoke the existing sparse_tick API. Agentd's opt-in feature now reaches the HIA successor; typed receipts and the existing checkpoint, journal, witness and effect owners retain their contracts."
     }
   ],
   "repositoryControlledGaps": [
@@ -438,7 +466,7 @@
   "sourceObjects": [
     {
       "path": "codex-rs/Cargo.lock",
-      "object": "87333892bab25b716a3abb30db31e7f1ab2b8894"
+      "object": "f590396d3c65467a4a024d0a084514b525959abb"
     },
     {
       "path": "codex-rs/Cargo.toml",
@@ -446,11 +474,11 @@
     },
     {
       "path": "codex-rs/hepta-agentd",
-      "object": "7ab81f4d23dc2f78f029e7f8fa2af916fea95682"
+      "object": "b53b6e8e51e835cb5ddc6109944e0a0c05d02266"
     },
     {
       "path": "codex-rs/hepta-agentd/Cargo.toml",
-      "object": "cb6ed7a590e0c4066f1dfdb3f109edc4b97308f7"
+      "object": "b0fd65cd1d606b23d04b49e775c251e8b4799717"
     },
     {
       "path": "codex-rs/hepta-agentd/src/cognitive_context_budget_tests.rs",
@@ -569,12 +597,24 @@
       "object": "2495a6f7ade8534c8a144e592d83171d78194311"
     },
     {
+      "path": "codex-rs/hepta-neuron/src/sparse.rs",
+      "object": "59761ef047348cce033fe760ba00bb341367a9ff"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/sparse_native.rs",
+      "object": "eca13ed48906e1d95b49602421a1b73bc1c1c888"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/sparse_tests.rs",
+      "object": "2724f18dcffc795cf234d272453cd960ae6ad12d"
+    },
+    {
       "path": "codex-rs/utils/hia-native/Cargo.toml",
-      "object": "afd5813d74b37962b59525ef5f5385edefa3269c"
+      "object": "08b33d2b972295e278d02fb8070110bce59e8ff5"
     },
     {
       "path": "codex-rs/utils/hia-native/build.rs",
-      "object": "e6fb5045b643a096be33dd9112e7ba3e7d045da1"
+      "object": "53b879adcbdca12a910f975ab00c673c8b7d810a"
     },
     {
       "path": "codex-rs/utils/hia-native/src/context_delivery.rs",
@@ -586,7 +626,7 @@
     },
     {
       "path": "codex-rs/utils/hia-native/src/lib.rs",
-      "object": "10119e8d70763c472aa377afc00a7fe437b3e3ca"
+      "object": "89d3c472411386889dd37839af85ee6dfba123b9"
     },
     {
       "path": "docs/modules/runtime.agentd/TECHNICAL.md",
@@ -606,11 +646,15 @@
     },
     {
       "path": "hia/joint_module_roles.json",
-      "object": "bf866c27e50d5b6ee551a1f4fe46a72ff52575e1"
+      "object": "50ad3c5a907484bce291fc2a11d02dd62c77483b"
     },
     {
       "path": "hia/ndu_pareto.hepta",
       "object": "be18698aa7e4f5ea33b902c51df56d43c418acb5"
+    },
+    {
+      "path": "hia/neuron_sparse.hepta",
+      "object": "ba9607bbfd602a985e4afa94c40c58e1536664c9"
     },
     {
       "path": "hia/tests/cognitive_context_delivery_original.py",
@@ -649,8 +693,12 @@
       "object": "af66e16d618bd68776db2f4357cdfd9c7d359bee"
     },
     {
+      "path": "hia/tests/test_neuron_sparse_abi.py",
+      "object": "1fdbfbb7e9c6512c9ea1014c0e30d8ad1bc79406"
+    },
+    {
       "path": "hia/toolchain.json",
-      "object": "ebb16c80e9b1423a6c31465098e35f2553a5429c"
+      "object": "777e8d8d33d594445c3ce11b6e44238a07171d29"
     },
     {
       "path": "hia/validate.py",

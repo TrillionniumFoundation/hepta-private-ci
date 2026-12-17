@@ -67,9 +67,10 @@ impl Error for NativeAbiError {}
     feature = "cognitive-context-delivery",
     feature = "ndu-pareto",
     feature = "numeric-rescale",
+    feature = "neuron-sparse",
     feature = "supervisor-restart",
-    feature = "ndu-fixed",
-    feature = "app-thread-status"
+    feature = "app-thread-status",
+    feature = "exec-noise-framing"
 ))]
 mod borrowed;
 #[cfg(feature = "wire-negotiation")]
@@ -158,15 +159,20 @@ mod supervisor_restart;
 #[cfg(feature = "supervisor-restart")]
 pub use supervisor_restart::supervisor_restart;
 
-#[cfg(feature = "ndu-fixed")]
-mod ndu_fixed;
-#[cfg(feature = "ndu-fixed")]
-pub use ndu_fixed::ndu_fixed;
-
 #[cfg(feature = "app-thread-status")]
 mod app_thread_status;
 #[cfg(feature = "app-thread-status")]
 pub use app_thread_status::app_thread_status;
 
+#[cfg(feature = "exec-noise-framing")]
+mod exec_noise_framing;
+#[cfg(feature = "exec-noise-framing")]
+pub use exec_noise_framing::exec_noise_framing;
+
 #[cfg(feature = "fd-transfer")]
 pub mod fd_transfer;
+
+#[cfg(feature = "neuron-sparse")]
+mod neuron_sparse;
+#[cfg(feature = "neuron-sparse")]
+pub use neuron_sparse::neuron_sparse;

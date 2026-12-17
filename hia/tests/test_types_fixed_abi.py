@@ -125,7 +125,7 @@ def exercise(library, report):
         for length in (*range(48), *range(49, 80)):
             malformed = (valid + b"\0" * 80)[:length]
             probe.check(malformed, b"", INVALID)
-        for position, values in ((0, (0, 2, MASK)), (8, (6, MASK)), (32, (1, MASK)), (40, (1, MASK))):
+        for position, values in ((0, (0, 2, MASK)), (8, (7, MASK)), (32, (1, MASK)), (40, (1, MASK))):
             for value in values:
                 raw = bytearray(valid)
                 struct.pack_into("<Q", raw, position, value)
@@ -173,6 +173,9 @@ def main():
         require(recheck_inputs(report), "native inputs changed before calls")
         report["production_admission"] = True
         exercise(library, report)
+        from ndu_fixed_types6_original import exercise as exercise_ties_even
+        exercise_ties_even(library, report,
+                           args.report.parent / (args.report.stem + "-ties-even-original"))
         require(recheck_inputs(report), "native inputs changed during qualification")
         report["passed"] = True
     except BaseException as error:
@@ -187,3 +190,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

@@ -618,6 +618,13 @@ while the HIA substrate is developed. P6 qualifies their replacements and P7
 retires the temporary hosts. Numerical equivalence and migration compatibility
 are evaluated separately from improvements in learned task quality.
 
+Preserve each numerical profile at its public API. FixedQ32 compatibility
+multiplication and division round toward zero; NDU scalarization and preference
+updates use signed Q32 nearest ties to even. Shared native code must retain
+separate operation tags and frozen original consumer oracles for these profiles.
+A primitive pass is combined with complete owner-crate and real consumer tests;
+state ownership and product activation require their own gates.
+
 Keep main as the formal product line and rewrite/hia-native as the temporary
 integration line. Retire a branch only after its source pins and selected behavior
 are accounted for and the complete source objects have been restored from an
