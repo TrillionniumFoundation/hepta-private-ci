@@ -1203,6 +1203,26 @@
               "path": "codex-rs/hepta-ndu"
             }
           ]
+        },
+        {
+          "package": "codex-hepta-control-plane",
+          "path": "codex-rs/hepta-control-plane",
+          "via": [
+            {
+              "package": "codex-hepta-ndu",
+              "path": "codex-rs/hepta-ndu"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-intelligence",
+          "path": "codex-rs/hepta-intelligence",
+          "via": [
+            {
+              "package": "codex-hepta-ndu",
+              "path": "codex-rs/hepta-ndu"
+            }
+          ]
         }
       ],
       "raw_abi_gate": "test_ndu_pareto_abi.py",
@@ -1283,6 +1303,26 @@
         {
           "package": "codex-hepta-agentd",
           "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-ndu",
+              "path": "codex-rs/hepta-ndu"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-control-plane",
+          "path": "codex-rs/hepta-control-plane",
+          "via": [
+            {
+              "package": "codex-hepta-ndu",
+              "path": "codex-rs/hepta-ndu"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-intelligence",
+          "path": "codex-rs/hepta-intelligence",
           "via": [
             {
               "package": "codex-hepta-ndu",
