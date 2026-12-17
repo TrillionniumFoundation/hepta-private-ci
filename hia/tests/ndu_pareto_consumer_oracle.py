@@ -41,7 +41,7 @@ def build_consumers(work, directory, report):
     (types / "src/lib.rs").write_text(
         "mod bounded;\nmod digest;\nmod identity;\nmod fixed;\n"
         "pub use bounded::{BoundedText, BoundedValueError};\n"
-        "pub use digest::Digest32;\npub use identity::{StableId, Generation};\n"
+        "pub use digest::Digest32;\npub use identity::{StableId, Generation, Revision};\n"
         "pub use fixed::FixedQ32;\n")
     for name in ("bounded", "digest", "identity", "fixed"):
         (types / "src" / (name + ".rs")).write_text(sources["types_" + name + ".rs.txt"])
@@ -135,5 +135,10 @@ def compare_consumers(work, directory, report):
     report["consumer_current_output_sha256"] = sha(work / "current.stdout")
     require(all(sha(path) == digest for path, digest in inputs.items()),
             "NDU consumer source, generated harness, dependency or executable changed")
+    from ndu_fixed_consumer_oracle import compare_preference_consumers
+    inputs.update(compare_preference_consumers(
+        work / "preference", directory, report,
+        work / "original-consumer/target/debug/deps",
+        work / "current-consumer/libcodex_utils_hia_native.rlib"))
     return inputs
 
