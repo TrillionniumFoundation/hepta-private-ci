@@ -1,0 +1,583 @@
+{
+  "schema": "hepta-owned-stale-workflow-queue-audit-v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "primary_branch": "research/ndu-controlled-generation-20261213",
+  "current_head_ref_observed": "75ee512ee62550a08ac92a9ef43706bd1b257220",
+  "candidate_jobs_observed_at": "2026-12-17 08:34:17 UTC",
+  "inventory_scope": {
+    "branch_runs_pages": [
+      100,
+      100,
+      96
+    ],
+    "branch_runs_total": 296,
+    "dynamic_pr8570_runs_pages": [
+      100,
+      4
+    ],
+    "dynamic_pr8570_runs_total": 104,
+    "pagination_snapshot_precedes_commit_75ee": true,
+    "old_pages_additional_active_runs": 0
+  },
+  "ancestry": [
+    {
+      "sha": "75ee512ee62550a08ac92a9ef43706bd1b257220",
+      "parents": [
+        "bf665d2c1c2a89f2e75da67ceb959cd8d267cd0d"
+      ],
+      "message": "Connect actor and risk-policy results to current research status"
+    },
+    {
+      "sha": "bf665d2c1c2a89f2e75da67ceb959cd8d267cd0d",
+      "parents": [
+        "6756d4d66e5840a6aed5fae83a47cb49476988e2"
+      ],
+      "message": "Record actual repository formatting and original artifact readback"
+    },
+    {
+      "sha": "6756d4d66e5840a6aed5fae83a47cb49476988e2",
+      "parents": [
+        "f6ffe6931a9a3df974f7d4a6db31922292dc8f73"
+      ],
+      "message": "Preserve original four-shard native results and V8 failure provenance"
+    },
+    {
+      "sha": "f6ffe6931a9a3df974f7d4a6db31922292dc8f73",
+      "parents": [
+        "ec8fe23c8e6dfe51526cd32cbec27b472117daf2"
+      ],
+      "message": "Record seven exact risk-sensitive policy improvement checks"
+    },
+    {
+      "sha": "ec8fe23c8e6dfe51526cd32cbec27b472117daf2",
+      "parents": [
+        "23277b27c9604c73c3a1ec99f9ceae2f2e3c9971"
+      ],
+      "message": "Freeze actor verification cohorts and independent static review"
+    },
+    {
+      "sha": "23277b27c9604c73c3a1ec99f9ceae2f2e3c9971",
+      "parents": [
+        "5492da3412c6a8be95ee53d66f02fb89bdbeb37c"
+      ],
+      "message": "Add fixed first-order budgeted actor engineering verifier"
+    },
+    {
+      "sha": "5492da3412c6a8be95ee53d66f02fb89bdbeb37c",
+      "parents": [
+        "115964a1dcd847cdf1af02c547ecf68de365acab"
+      ],
+      "message": "Preserve failed MUNI restore and freeze bounded contiguous recovery"
+    }
+  ],
+  "source_workflow_head": "bf665d2c1c2a89f2e75da67ceb959cd8d267cd0d",
+  "workflows": [
+    {
+      "path": ".github/workflows/blocking-ci.yml",
+      "trigger": "pull_request: {}; push only main",
+      "concurrency_group": "blocking-ci-${{ github.event.pull_request.head.ref || github.ref_name }}",
+      "cancel_in_progress": true
+    },
+    {
+      "path": ".github/workflows/hepta-architecture-convergence.yml",
+      "trigger": "pull_request; workflow_dispatch",
+      "concurrency_group": "hepta-architecture-convergence-${{ github.event.pull_request.head.ref || github.ref_name }}",
+      "cancel_in_progress": true,
+      "required_job_if": "${{ always() }}"
+    },
+    {
+      "path": ".github/workflows/v8-canary.yml",
+      "trigger": "pull_request: {}; workflow_call; workflow_dispatch",
+      "concurrency_group": "${{ github.workflow }}::${{ github.event.pull_request.head.ref || github.ref_name }}",
+      "cancel_in_progress": "${{ github.ref_name != 'main' }}"
+    },
+    {
+      "path": "dynamic/github-code-scanning/codeql",
+      "trigger": "dynamic; head_branch refs/pull/8570/head",
+      "repository_controlled_yaml_inspected": false
+    }
+  ],
+  "candidates": [
+    {
+      "id": 50009709813,
+      "status": "queued",
+      "conclusion": null,
+      "name": "Hepta architecture convergence",
+      "event": "pull_request",
+      "head_branch": "research/ndu-controlled-generation-20261213",
+      "head_sha": "5492da3412c6a8be95ee53d66f02fb89bdbeb37c",
+      "run_attempt": 1,
+      "created_at": "2026-12-17T08:24:20Z",
+      "updated_at": "2026-12-17T08:25:38Z",
+      "jobs": [
+        {
+          "id": 154156301675,
+          "name": "Architecture convergence (source-head)",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "run_id": 50009709813,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 154156302365,
+          "name": "Architecture convergence (base-merge)",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "run_id": 50009709813,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 154156707412,
+          "name": "Architecture required",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 50009709813,
+          "logs_url": null,
+          "steps": null
+        }
+      ],
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/50009709813",
+      "head_is_confirmed_ancestor_of_75ee": true,
+      "queued_job_count": 1,
+      "running_job_count": 0
+    },
+    {
+      "id": 50010450465,
+      "status": "queued",
+      "conclusion": null,
+      "name": "PR #8570",
+      "event": "dynamic",
+      "head_branch": "refs/pull/8570/head",
+      "head_sha": "6756d4d66e5840a6aed5fae83a47cb49476988e2",
+      "run_attempt": 1,
+      "created_at": "2026-12-17T08:28:48Z",
+      "updated_at": "2026-12-17T08:28:48Z",
+      "jobs": [
+        {
+          "id": 154158514201,
+          "name": "Analyze (actions)",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 50010450465,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 154158514481,
+          "name": "Analyze (c-cpp)",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 50010450465,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 154158514519,
+          "name": "Analyze (python)",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 50010450465,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 154158514578,
+          "name": "Analyze (javascript-typescript)",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 50010450465,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 154158514667,
+          "name": "Analyze (rust)",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 50010450465,
+          "logs_url": null,
+          "steps": null
+        }
+      ],
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/50010450465",
+      "head_is_confirmed_ancestor_of_75ee": true,
+      "queued_job_count": 5,
+      "running_job_count": 0
+    },
+    {
+      "id": 50010001707,
+      "status": "queued",
+      "conclusion": null,
+      "name": "PR #8570",
+      "event": "dynamic",
+      "head_branch": "refs/pull/8570/head",
+      "head_sha": "f6ffe6931a9a3df974f7d4a6db31922292dc8f73",
+      "run_attempt": 1,
+      "created_at": "2026-12-17T08:26:04Z",
+      "updated_at": "2026-12-17T08:26:04Z",
+      "jobs": [
+        {
+          "id": 154156976269,
+          "name": "Analyze (actions)",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 50010001707,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 154156976699,
+          "name": "Analyze (python)",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 50010001707,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 154156976761,
+          "name": "Analyze (rust)",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 50010001707,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 154156976868,
+          "name": "Analyze (javascript-typescript)",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 50010001707,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 154156976988,
+          "name": "Analyze (c-cpp)",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 50010001707,
+          "logs_url": null,
+          "steps": null
+        }
+      ],
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/50010001707",
+      "head_is_confirmed_ancestor_of_75ee": true,
+      "queued_job_count": 5,
+      "running_job_count": 0
+    },
+    {
+      "id": 50009909845,
+      "status": "queued",
+      "conclusion": null,
+      "name": "PR #8570",
+      "event": "dynamic",
+      "head_branch": "refs/pull/8570/head",
+      "head_sha": "ec8fe23c8e6dfe51526cd32cbec27b472117daf2",
+      "run_attempt": 1,
+      "created_at": "2026-12-17T08:25:30Z",
+      "updated_at": "2026-12-17T08:25:31Z",
+      "jobs": [
+        {
+          "id": 154156650544,
+          "name": "Analyze (c-cpp)",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 50009909845,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 154156650905,
+          "name": "Analyze (rust)",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 50009909845,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 154156650978,
+          "name": "Analyze (javascript-typescript)",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 50009909845,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 154156651069,
+          "name": "Analyze (python)",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 50009909845,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 154156651080,
+          "name": "Analyze (actions)",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 50009909845,
+          "logs_url": null,
+          "steps": null
+        }
+      ],
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/50009909845",
+      "head_is_confirmed_ancestor_of_75ee": true,
+      "queued_job_count": 5,
+      "running_job_count": 0
+    },
+    {
+      "id": 50009903758,
+      "status": "queued",
+      "conclusion": null,
+      "name": "PR #8570",
+      "event": "dynamic",
+      "head_branch": "refs/pull/8570/head",
+      "head_sha": "23277b27c9604c73c3a1ec99f9ceae2f2e3c9971",
+      "run_attempt": 1,
+      "created_at": "2026-12-17T08:25:28Z",
+      "updated_at": "2026-12-17T08:25:28Z",
+      "jobs": [
+        {
+          "id": 154156629539,
+          "name": "Analyze (actions)",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 50009903758,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 154156629579,
+          "name": "Analyze (javascript-typescript)",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 50009903758,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 154156629703,
+          "name": "Analyze (c-cpp)",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 50009903758,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 154156629715,
+          "name": "Analyze (python)",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 50009903758,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 154156629814,
+          "name": "Analyze (rust)",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 50009903758,
+          "logs_url": null,
+          "steps": null
+        }
+      ],
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/50009903758",
+      "head_is_confirmed_ancestor_of_75ee": true,
+      "queued_job_count": 5,
+      "running_job_count": 0
+    },
+    {
+      "id": 50009707342,
+      "status": "queued",
+      "conclusion": null,
+      "name": "PR #8570",
+      "event": "dynamic",
+      "head_branch": "refs/pull/8570/head",
+      "head_sha": "5492da3412c6a8be95ee53d66f02fb89bdbeb37c",
+      "run_attempt": 1,
+      "created_at": "2026-12-17T08:24:19Z",
+      "updated_at": "2026-12-17T08:24:19Z",
+      "jobs": [
+        {
+          "id": 154155948677,
+          "name": "Analyze (rust)",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 50009707342,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 154155949034,
+          "name": "Analyze (actions)",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 50009707342,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 154155949065,
+          "name": "Analyze (javascript-typescript)",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 50009707342,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 154155949072,
+          "name": "Analyze (python)",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 50009707342,
+          "logs_url": null,
+          "steps": null
+        },
+        {
+          "id": 154155949078,
+          "name": "Analyze (c-cpp)",
+          "status": "queued",
+          "conclusion": null,
+          "run_id": 50009707342,
+          "logs_url": null,
+          "steps": null
+        }
+      ],
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/50009707342",
+      "head_is_confirmed_ancestor_of_75ee": true,
+      "queued_job_count": 5,
+      "running_job_count": 0
+    }
+  ],
+  "observed_queued_jobs_across_candidates": 26,
+  "sampled_step_reads": {
+    "architecture_source": [],
+    "architecture_base_merge": [],
+    "architecture_required": [],
+    "codeql_154158514201": [],
+    "codeql_154155948677": []
+  },
+  "protected_runs": [
+    50006564807,
+    50006564889,
+    50006564667,
+    50000893140,
+    49996098646
+  ],
+  "protected_engineering_statuses": [
+    {
+      "run_id": 50000893140,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "bb1b3bcf1993b524d6ea4c9c79911fdaa6e07904"
+    },
+    {
+      "run_id": 49996098646,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "445a1e9ec3b604720c578a2addd5052326577167"
+    }
+  ],
+  "recommendations": [
+    "Parent may consider only these six old owned runs after a fresh pre-mutation queued/non-running and head-ancestry check.",
+    "Retain every gate for the latest primary head, exact 17216fa gates, original engineering runs, and all other contributors' runs.",
+    "Use standard cancellation first; GitHub documents force-cancel only when standard cancellation does not respond, including always() cases.",
+    "Do not change trigger coverage or mark skipped jobs successful; batch prepared small commits before updating the branch ref to reduce redundant synchronization events."
+  ],
+  "limits": [
+    "Queued requests can contribute to the common backlog, but account-level runner scheduling or proof that these requests caused the 17216fa delay was not available.",
+    "Most recent primary conventional workflow runs were already automatically cancelled before expensive execution; triggering a workflow does not establish a full-workspace execution.",
+    "The old architecture run's two qualification jobs are cancelled, leaving one queued required fan-in job; this is not two running full-workspace jobs.",
+    "Status and branch heads can change after the recorded observation; no future cancellation was authorized or performed by this audit."
+  ],
+  "primary_documentation": [
+    "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-cancellation",
+    "https://docs.github.com/en/rest/actions/workflow-runs#force-cancel-a-workflow-run"
+  ],
+  "mutations_performed": [],
+  "model_or_test_runs_started": 0,
+  "cli_attempt": {
+    "approval_scope": "Only six exact superseded queued runs, normal cancel only, fresh check required before each mutation",
+    "original_probe_job": "1a28326fdd6-774e-119e",
+    "host": "rog",
+    "authoritative_status": {
+      "at_unix_ms": 1797496701202,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a28326fdd6-774e-119e",
+      "launch_nonce": "53c5128b8910482c2e5a572b96e53988",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 13,
+          "stored": 13
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "original_read": {
+      "audit_recorded": true,
+      "job_id": "1a28326fdd6-774e-119e",
+      "stderr": {
+        "bytes_hex": "",
+        "eof": true,
+        "next_offset": 0,
+        "offset": 0,
+        "size": 0,
+        "text": ""
+      },
+      "stdout": {
+        "bytes_hex": "7b226768223a206e756c6c7d0a",
+        "eof": true,
+        "next_offset": 13,
+        "offset": 0,
+        "size": 13,
+        "text": "{\"gh\": null}\n"
+      }
+    },
+    "interpreted_stdout": {
+      "gh": null
+    },
+    "result": "normal_PATH_has_no_gh_executable",
+    "auth_status_attempted": false,
+    "credential_files_read": false,
+    "login_started": false,
+    "packages_installed": false,
+    "cancel_commands_started": 0,
+    "workflow_mutations": 0,
+    "limits": "PATH discovery does not prove no gh binary exists anywhere on the host; no undeclared global search was performed."
+  },
+  "record_updated_at": "2026-12-17 08:39:21 UTC"
+}
