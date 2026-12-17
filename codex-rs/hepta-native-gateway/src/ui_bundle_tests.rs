@@ -220,11 +220,20 @@ fn nonregular_and_oversize_resources_fail_before_unbounded_read() -> Result<()> 
     let directory = reader::Directory::open(&fixture.0)?;
     assert!(directory.read("large.txt", 4).is_err());
     assert!(directory.read("large.txt", 0).is_err());
-    rustix::fs::mkfifoat(
-        rustix::fs::CWD,
-        fixture.0.join("pipe.txt"),
-        rustix::fs::Mode::RUSR | rustix::fs::Mode::WUSR,
-    )?;
+    let fifo_path = fixture.0.join("pipe.txt");
+    let output = std::process::Command::new("mkfifo")
+        .args(["-m", "600"])
+        .arg(&fifo_path)
+        .output()?;
+    anyhow::ensure!(
+        output.status.success(),
+        "mkfifo failed: stdout={} stderr={}",
+        String::from_utf8_lossy(&output.stdout),
+        String::from_utf8_lossy(&output.stderr),
+    );
+    assert!(std::os::unix::fs::FileTypeExt::is_fifo(
+        &fs::symlink_metadata(&fifo_path)?.file_type()
+    ));
     assert!(directory.read("pipe.txt", 16).is_err());
     assert!(
         reader::Directory::open(Path::new("/dev"))?
