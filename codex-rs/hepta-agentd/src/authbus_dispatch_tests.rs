@@ -483,3 +483,6 @@ async fn matching_receipt_metadata_with_different_queue_input_never_acknowledges
 
 #[path = "objective_input_tests.rs"]
 mod objective_input_tests;
+
+#[path = "authbus_lookup_tests.rs"]
+mod authbus_lookup_tests;
