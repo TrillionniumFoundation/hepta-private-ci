@@ -1293,6 +1293,38 @@
       "source_revision": "4f5b98f10318a14a6d272a6f2b75e15c91aaeec4",
       "source_git_blob": "4ca7ff3a6ca0f4cd9ca67da9122fa7057a63c1c3",
       "source_sha256": "407b7593998dc6598a5d0fab538fc6a63eb1b1fcac10f98b38bf8cec8f566cf0"
+    },
+    {
+      "module": "operations_terminal_transition",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/operations_terminal_transition.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Two pure decisions at original observe_terminal read points: full terminal observation tuple replay/conflict and allowed state transition with checked u64 revision; later outbox acknowledgement no-op/checked u64 fence after original ledger UPDATE. Receipt validation, generation checks, signed SQL binds, transactions, readback and commits remain with the owner.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-operations",
+          "path": "codex-rs/hepta-operations"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-operations",
+              "path": "codex-rs/hepta-operations"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_operations_terminal_transition_abi.py",
+      "source_revision": "826eb731e308cb827cf8b60db415c866892fc1d7",
+      "source_git_blob": "b35cd1b6a2b1a79e7d64b6fa4bfbebba3a303e34",
+      "source_sha256": "3309342c5827446a32a36bb477f83b908ca33ab4a0539843c03689098d3064b3"
     }
   ],
   "platform_components": [

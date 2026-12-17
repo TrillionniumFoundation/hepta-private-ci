@@ -24,6 +24,7 @@ mod model;
 mod outbox;
 mod split_receipt_gate;
 mod sqlite;
+mod terminal_transition;
 
 pub use destination_dedupe::DestinationApplyStart;
 pub use destination_dedupe::DestinationApplyTransaction;

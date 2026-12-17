@@ -58,6 +58,7 @@ impl Error for NativeAbiError {}
     feature = "wire-digest",
     feature = "operations-lease-snapshot",
     feature = "operations-claim-transition",
+    feature = "operations-terminal-transition",
     feature = "objective-feasibility",
     feature = "cognitive-revision",
     feature = "cognitive-retrieval-rank",
@@ -106,6 +107,11 @@ pub use lease_snapshot::operations_lease_snapshot;
 mod claim_transition;
 #[cfg(feature = "operations-claim-transition")]
 pub use claim_transition::operations_claim_transition;
+
+#[cfg(feature = "operations-terminal-transition")]
+mod terminal_transition;
+#[cfg(feature = "operations-terminal-transition")]
+pub use terminal_transition::operations_terminal_transition;
 
 #[cfg(feature = "objective-feasibility")]
 mod objective;
