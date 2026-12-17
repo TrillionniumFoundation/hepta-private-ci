@@ -1,0 +1,53 @@
+{
+  "schema": "muni-restoration-readonly-preflight-evidence-v1",
+  "request": {
+    "host": "rog",
+    "executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-cloud-v2-20261214-v1/affine_cpu_venv/bin/python",
+    "args": [
+      "-c",
+      "import hashlib,json,os,resource,time\nfrom pathlib import Path\nroot=Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-cloud-v2-20261214-v1\")\ncache=root/\"muni-checkpoint-root-20261214-v1/cache\"\nr={\"schema\":\"muni-named-cache-restoration-preflight-v1\",\"time_unix_ns\":str(time.time_ns()),\"cache\":str(cache),\"file_size_rlimit\":list(resource.getrlimit(resource.RLIMIT_FSIZE)),\"entries\":[],\"writes\":0,\"network_requests\":0,\"model_loaded\":False}\nfor p in sorted(cache.iterdir()):\n    if len(r[\"entries\"])>=16: raise RuntimeError(\"unexpected cache inventory size\")\n    s=p.lstat();r[\"entries\"].append({\"name\":p.name,\"bytes\":s.st_size,\"mode\":s.st_mode})\nv=os.statvfs(cache);r[\"available_bytes\"]=v.f_bavail*v.f_frsize;r[\"filesystem_device\"]=cache.stat().st_dev\nr[\"memory\"]={}\nfor line in Path(\"/proc/meminfo\").read_text().splitlines():\n    if line.startswith((\"MemAvailable:\",\"MemTotal:\")):\n        k,v,u=line.split();r[\"memory\"][k.rstrip(\":\")]=int(v)*1024\nr[\"named_sources\"]={}\nfor relative in (\"muni-checkpoint-root-20261214-v1/inventory_checkpoint.py\",\"muni-checkpoint-root-20261214-v1/PROTOCOL.md\",\"muni-natural-quality-v2/sources/quality_contract.py\"):\n    p=root/relative;b=p.read_bytes();r[\"named_sources\"][relative]={\"bytes\":len(b),\"sha256\":hashlib.sha256(b).hexdigest()}\nprint(json.dumps(r,sort_keys=True),flush=True)\n"
+    ],
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-cloud-v2-20261214-v1",
+    "idempotency_key": "ndu-muni-named-cache-restoration-preflight-20261217-v1",
+    "timeout_seconds": 15,
+    "memory_max_bytes": 134217728,
+    "cpu_quota_percent": 100,
+    "nice": 10
+  },
+  "launch": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"import hashlib,json,os,resource,time\\nfrom pathlib import Path\\nroot=Path(\\\"/home/qian-qi/HeptaRuntimeTasks/ndu-cloud-v2-20261214-v1\\\")\\ncache=root/\\\"muni-checkpoint-root-20261214-v1/cache\\\"\\nr={\\\"schema\\\":\\\"muni-named-cache-restoration-preflight-v1\\\",\\\"time_unix_ns\\\":str(time.time_ns()),\\\"cache\\\":str(cache),\\\"file_size_rlimit\\\":list(resource.getrlimit(resource.RLIMIT_FSIZE)),\\\"entries\\\":[],\\\"writes\\\":0,\\\"network_requests\\\":0,\\\"model_loaded\\\":False}\\nfor p in sorted(cache.iterdir()):\\n    if len(r[\\\"entries\\\"])>=16: raise RuntimeError(\\\"unexpected cache inventory size\\\")\\n    s=p.lstat();r[\\\"entries\\\"].append({\\\"name\\\":p.name,\\\"bytes\\\":s.st_size,\\\"mode\\\":s.st_mode})\\nv=os.statvfs(cache);r[\\\"available_bytes\\\"]=v.f_bavail*v.f_frsize;r[\\\"filesystem_device\\\"]=cache.stat().st_dev\\nr[\\\"memory\\\"]={}\\nfor line in Path(\\\"/proc/meminfo\\\").read_text().splitlines():\\n    if line.startswith((\\\"MemAvailable:\\\",\\\"MemTotal:\\\")):\\n        k,v,u=line.split();r[\\\"memory\\\"][k.rstrip(\\\":\\\")]=int(v)*1024\\nr[\\\"named_sources\\\"]={}\\nfor relative in (\\\"muni-checkpoint-root-20261214-v1/inventory_checkpoint.py\\\",\\\"muni-checkpoint-root-20261214-v1/PROTOCOL.md\\\",\\\"muni-natural-quality-v2/sources/quality_contract.py\\\"):\\n    p=root/relative;b=p.read_bytes();r[\\\"named_sources\\\"][relative]={\\\"bytes\\\":len(b),\\\"sha256\\\":hashlib.sha256(b).hexdigest()}\\nprint(json.dumps(r,sort_keys=True),flush=True)\\n\"\n    ],\n    \"created_unix_ms\": 1797494334534,\n    \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-cloud-v2-20261214-v1\",\n    \"env_keys\": [],\n    \"executable\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-cloud-v2-20261214-v1/affine_cpu_venv/bin/python\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a28302e446-774e-f94\",\n    \"idempotency_key\": \"ndu-muni-named-cache-restoration-preflight-20261217-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a28302e446-774e-f94\",\n    \"request_digest\": \"42d1e5b3680b93aaeb36ea426e3b8b5c13829e4d56e5baca53fa3062f51aa669\",\n    \"request_fingerprint\": 4814882035343266730,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a28302e446-774e-f94\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a28302e446-774e-f94\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "status": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1797494335749,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a28302e446-774e-f94\",\n  \"launch_nonce\": \"55cf80e6782779fca908d6e5cce25f7c\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 900,\n      \"stored\": 900\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "read": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a28302e446-774e-f94\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22617661696c61626c655f6279746573223a2033383731393039303638382c20226361636865223a20222f686f6d652f7169616e2d71692f486570746152756e74696d655461736b732f6e64752d636c6f75642d76322d32303236313231342d76312f6d756e692d636865636b706f696e742d726f6f742d32303236313231342d76312f6361636865222c2022656e7472696573223a205b5d2c202266696c655f73697a655f726c696d6974223a205b2d312c202d315d2c202266696c6573797374656d5f646576696365223a2036363330362c20226d656d6f7279223a207b224d656d417661696c61626c65223a20383736383234313636342c20224d656d546f74616c223a203133313733383935313638307d2c20226d6f64656c5f6c6f61646564223a2066616c73652c20226e616d65645f736f7572636573223a207b226d756e692d636865636b706f696e742d726f6f742d32303236313231342d76312f50524f544f434f4c2e6d64223a207b226279746573223a20323433322c2022736861323536223a202233363931386633306234336366356661376533643066343235353736613966666430623166303832343830363435316261376230633062313061393539313262227d2c20226d756e692d636865636b706f696e742d726f6f742d32303236313231342d76312f696e76656e746f72795f636865636b706f696e742e7079223a207b226279746573223a20383431302c2022736861323536223a202261623733653334336564623930303931373362636566323431376431323239323539623264653639633266656434383762313335646562303639623436333938227d2c20226d756e692d6e61747572616c2d7175616c6974792d76322f736f75726365732f7175616c6974795f636f6e74726163742e7079223a207b226279746573223a20353232392c2022736861323536223a202236623963313836363032353932373263306533383237663437376234633433366534376262393233323438666664623735636166643030656461653161373835227d7d2c20226e6574776f726b5f7265717565737473223a20302c2022736368656d61223a20226d756e692d6e616d65642d63616368652d726573746f726174696f6e2d707265666c696768742d7631222c202274696d655f756e69785f6e73223a202231373937343934333335373131363334343637222c2022777269746573223a20307d0a\",\n    \"eof\": true,\n    \"next_offset\": 900,\n    \"offset\": 0,\n    \"size\": 900,\n    \"text\": \"{\\\"available_bytes\\\": 38719090688, \\\"cache\\\": \\\"/home/qian-qi/HeptaRuntimeTasks/ndu-cloud-v2-20261214-v1/muni-checkpoint-root-20261214-v1/cache\\\", \\\"entries\\\": [], \\\"file_size_rlimit\\\": [-1, -1], \\\"filesystem_device\\\": 66306, \\\"memory\\\": {\\\"MemAvailable\\\": 8768241664, \\\"MemTotal\\\": 131738951680}, \\\"model_loaded\\\": false, \\\"named_sources\\\": {\\\"muni-checkpoint-root-20261214-v1/PROTOCOL.md\\\": {\\\"bytes\\\": 2432, \\\"sha256\\\": \\\"36918f30b43cf5fa7e3d0f425576a9ffd0b1f0824806451ba7b0c0b10a95912b\\\"}, \\\"muni-checkpoint-root-20261214-v1/inventory_checkpoint.py\\\": {\\\"bytes\\\": 8410, \\\"sha256\\\": \\\"ab73e343edb9009173bcef2417d1229259b2de69c2fed487b135deb069b46398\\\"}, \\\"muni-natural-quality-v2/sources/quality_contract.py\\\": {\\\"bytes\\\": 5229, \\\"sha256\\\": \\\"6b9c18660259272c0e3827f477b4c436e47bb923248ffdb75cafd00edae1a785\\\"}}, \\\"network_requests\\\": 0, \\\"schema\\\": \\\"muni-named-cache-restoration-preflight-v1\\\", \\\"time_unix_ns\\\": \\\"1797494335711634467\\\", \\\"writes\\\": 0}\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  }
+}

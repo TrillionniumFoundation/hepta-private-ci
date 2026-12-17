@@ -1,8 +1,8 @@
 # 递归 NDU、多输出生成与实际执行：当前状态
 
-## 2026-12-17 02:54 纽约：本轮实际进展
+## 2026-12-17 03:03 纽约：本轮实际进展
 
-本次状态整理对应 2026-12-17 07:54 UTC；每项实际观测的时间保留在原回执。本节更新 2026-12-16 夜间至本次观测的实际工作；后面的旧记录保留原始日期和实验口径。没有用等待、长时间挂计算或定时任务代替主动研究，也未宣称已完成 20 小时或关闭全部研究缺口。
+本次状态整理对应 2026-12-17 08:03 UTC；每项实际观测的时间保留在原回执。本节更新 2026-12-16 夜间至本次观测的实际工作；后面的旧记录保留原始日期和实验口径。没有用等待、长时间挂计算或定时任务代替主动研究，也未宣称已完成 20 小时或关闭全部研究缺口。
 
 ### 结论与审计基线
 
@@ -84,7 +84,7 @@ Colab T4 的实际科学阶段为 303.253993574 秒；provider 终态 `succeeded
 
 已推送的 [完整轨迹桥接](global_ndu_20261216/trajectory_ce_flattening/README.md) 给出一个可直接训练的明确子类：`eta_(k+1)=beta_k*eta_k` 时，加性净奖励递归精确等于完整折扣回报的一次根 CE。固定同一个根时 `J=E[-expm1(-eta*(T-c))/eta]` 保留总体最优策略，且完整轨迹提供无比值的一阶无偏梯度。平均逐 prompt 的条件 CE 与联合根 CE 必须分别声明；已保留共享参数策略类中选优反转的两 prompt 反例。6 组标准库验证实际通过，含 24 个有限策略/日程配置、12 个 joint-gradient 配置和 9 组各 64 个完整样本世界，没有训练。
 
-旧自然 CLIP 续传的未知状态已关闭：[本次只读恢复证据](real_backbone/muni_natural_quality/audit/clip_recovery_20261217/recovery_archive.json) 取得原 job `1a2764ec7c9-10ced-1af13` 在 2026-12-14 20:46:46 UTC 的权威 failed/exit4 终态。原源码在复制/HTTP前因2GiB磁盘预检失败，新增下载0字节，没有自然模型执行。原212,860,928字节prefix身份与预计932,768,134字节CLIP合同已恢复；当前空间和断点文件完整性仍因SSH连接关闭未核。官方固定CLIP registry URL已核，原本机quality_contract字节和启动argv尚未取回，未新启动下载或forward。这个八图feature pilot的identity-copy目标可直接取得，仍只作机制验证。
+自然资产已恢复到当前可核验状态：[CLIP完整原件](real_backbone/muni_natural_quality/audit/clip_recovery_20261217/canonical_clip_recovery_v4.json) 证明原v4文件仍在，932,768,134B/完整SHA匹配；旧v1 failed/exit4记录继续保留。本轮未重下CLIP。[原环境与MUNI恢复记录](real_backbone/muni_natural_quality/audit/clip_recovery_20261217/canonical_muni_environment_recovery.json) 定位了原CPU Python3.14.4、Torch2.14.1+cpu的安装身份，但不把metadata当作实际import。原MUNI指定缓存为空、实际FileNotFound，正在按[独立下载恢复合同](real_backbone/muni_natural_quality/audit/clip_recovery_20261217/RESTORE_MUNI_PROTOCOL.md)恢复同一固定SHA外部资产，复用既有成功inventory。自然v2源码早在12月15日已stage、无已观察admission/result；本轮尚未执行自然forward。八图feature重建的identity-copy目标可直接取得，仍是机制pilot。
 
 下一步必须按依赖关闭：先取回与独立审计已有 18 轨迹结果；将已通过一阶 Torch 验收的明确联合 law、递归目标和新估计器接进 encoder–Core–decoder 的训练图；随后以匹配预算与强基线验证多模态共同正确、语义一致和独立 OOD。真实自然媒体、在线状态充分性、混合 reset/STOP 的完整可微合同、一般递归 NDU 的全局训练最优、浮点/GPU/HIA 实现误差都仍是科学或实现缺口。
 

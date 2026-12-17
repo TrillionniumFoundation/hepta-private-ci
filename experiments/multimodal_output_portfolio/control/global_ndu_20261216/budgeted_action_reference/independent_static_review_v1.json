@@ -1,0 +1,56 @@
+{
+  "review_type": "independent_static_mathematical_and_interface_review",
+  "status": "passed_with_explicit_scope_no_execution",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "candidate_source": {
+    "path": "global_ndu_20261216/budgeted_action_reference/budgeted_four_neuron.py",
+    "git_blob": "7a6b5f6a03d42e676f7196d3bf5fb411d5b99f46",
+    "read_completely": true
+  },
+  "dependency_read": {
+    "git_blob": "9934243e291e1d5f78091b75c786f09694052bb7",
+    "description": "first-order initial-gap Torch bridge; frozen NumPy reference identity gate 607ec103d97a4abb6fa4805a658b5abbfb5fc996",
+    "read_completely": true
+  },
+  "accompanying_protocol": {
+    "filename": "LEARNED_ACTION_STOP_ZH.md",
+    "git_blob": "ca78ca598d01739d90e16161ad51a8496e5b9986"
+  },
+  "execution": {
+    "torch_imported": false,
+    "source_executed": false,
+    "fixtures_executed": false,
+    "scientific_trials": 0,
+    "existing_receipt_reused_as_new_execution": false
+  },
+  "reviewed_properties": [
+    "147 parameter coordinates partition into encoder 0:6, barriers 6:18, initial gaps 18:30, selected physical controls 30:42, policy 42:127, and four terminal heads 127:147.",
+    "Policy feature dimension is 16: encoded 2, gap 4, voltage 4, last count 4, remaining budget/refine index 2. Full live feature graph enters selected log probability.",
+    "Shared per-channel barrier and differentiable initial softplus gap are encoded once. Selected sampling returns detached N/U; only the selected channel receives observed gap U. Unselected state remains unchanged.",
+    "The candidate records last count, not cumulative count. The protocol has been aligned to this explicit profile.",
+    "Budget subtracts initialization and reserves decoder. Horizon or inability to afford policy plus at least one refine terminates before any policy call or policy fee.",
+    "At a decision node, policy resource and utility fee are paid before action choice. Explicit STOP contributes exactly one selected log probability and no reset. Refine contributes one selected reset joint density and one state update.",
+    "Forced termination has no artificial STOP factor. Decoder reserve becomes spent exactly once. Per-trajectory logical ledger is distinguished from actual encoder caching across Monte Carlo replicas.",
+    "Refine index determines discount gamma**step. Physical duration is separately recorded and does not silently change discount, resource cost, or horizon.",
+    "Replay fixes complete action/N/U coordinates, enforces legal history and exact required field sets, rejects missing decisions and actions after terminal, and does not invoke sampling.",
+    "Joint log density is the sum of policy factors and selected reset factors once. Frozen bridge preserves first-order score cotangents and rejects gradient through observed U.",
+    "G=0.55*mean(sigmoid heads)+0.45*product(sigmoid heads) lies in [0,1]; profile reward lower bound minus initialization, at most H policy/refine fees, and decoder fee is conservative.",
+    "BudgetProfile fees are fixed cost times explicitly declared per-component price. This is compatible with separate resource/utility contracts once the complete profile is frozen."
+  ],
+  "necessary_distinctions": [
+    "N=0 direct reset partial with respect to barrier at fixed gap, drift, sigma and duration is zero. Full model barrier gradients need not be zero because policy, drift, duration and payoff depend on barrier.",
+    "Only a bounded stochastic policy class with the declared mandatory decision-call contract is represented. Cheap static STOP algorithms that skip the policy network must use their own actual cost ledger.",
+    "Fixed replay histories validate an engineering derivative; they are not automatically IID trajectories or unbiased population-gradient samples.",
+    "Ordinary fixed-sample forward finite differences omit law terms. Use likelihood-ratio replay with a fixed reference denominator for comparison to the custom score/path VJP.",
+    "Mathematical score identities concern the ideal common-coordinate law. Exact comparisons between represented F64 categorical weights do not by themselves prove zero numerical error for the ideal law.",
+    "Named TEXT/AUDIO/IMAGE/VIDEO mechanisms and four scalar heads are not a natural-modality generation or training result."
+  ],
+  "required_next_gate": [
+    "Freeze source/dependency identities, all parameters, prompt, full replay N/U, fee profile and finite-difference tolerances before execution.",
+    "Verify the six predeclared action skeletons, including B20/H4 all-T where horizon alone binds and B14 budget-only examples.",
+    "Verify actual full-graph first-order gradients and structural zeros on the frozen cohort; do not infer coverage from all coordinates being nonzero on each individual path.",
+    "Retain numeric-domain failures without discarding or resampling trajectories. A new bounded Torch receipt is required for this exact candidate."
+  ],
+  "blocking_findings": [],
+  "conclusion": "No mathematical or source-interface blocker was found in the reviewed candidate. Actual Torch behavior, full-cohort gradient tolerances and runtime evidence remain the separate next engineering gate."
+}
