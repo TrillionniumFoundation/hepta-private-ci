@@ -149,7 +149,7 @@ fn digest_bytes(digest: &Sha256Digest) -> [u8; 32] {
     let value = digest.as_str().as_bytes();
     assert_eq!(value.len(), 64);
     let mut output = [0_u8; 32];
-    for (index, pair) in value.chunks_exact(2).enumerate() {
+    for (index, pair) in value.as_chunks::<2>().0.iter().enumerate() {
         output[index] = (hex(pair[0]) << 4) | hex(pair[1]);
     }
     output

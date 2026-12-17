@@ -5,7 +5,6 @@ use std::time::Duration;
 use codex_hepta_contracts::ProviderEffectAdapter;
 use codex_hepta_contracts::ProviderEffectIdempotencyCapability;
 use codex_hepta_contracts::ProviderEffectIntent;
-use codex_hepta_contracts::ProviderEffectKey;
 use codex_hepta_contracts::Sha256Digest;
 
 use crate::AsyncAuthorizedEffectDriver;
@@ -28,6 +27,7 @@ use crate::action_skill::ActionSkillInvocationV1;
 use crate::action_skill::ActionSkillObservationV1;
 use crate::action_skill::ActionSkillObserver;
 use crate::action_skill::evidence_digest;
+use crate::authorized_effect::provider_recovery_key;
 
 /// Use through `AutomationStore::execute_authorized_taskflow_effect_async`.
 /// The existing owner persists the intent, verifies final use and fences the
@@ -192,16 +192,7 @@ impl<A: ProviderEffectAdapter, O: ActionSkillObserver> GoalCheckedActionSkillDri
         if pending.destination_id != self.contract.destination_id {
             return Err(ActionSkillError::Invocation);
         }
-        let logical_id = format!("taskflow:{}:{}", pending.run_id, pending.step_id);
-        let key = ProviderEffectKey::for_logical_effect(&pending.destination_id, &logical_id)
-            .map_err(|_| ActionSkillError::Invocation)?;
-        if pending
-            .provider_effect_key
-            .as_ref()
-            .is_some_and(|durable| durable != &key)
-        {
-            return Err(ActionSkillError::Invocation);
-        }
+        let key = provider_recovery_key(pending).map_err(|_| ActionSkillError::Invocation)?;
         let intent = ProviderEffectIntent::new(key, pending.payload_digest.clone());
         self.bind_invocation(&pending.intent_digest, &intent, wire_payload)
             .map(|(binding, _)| binding)

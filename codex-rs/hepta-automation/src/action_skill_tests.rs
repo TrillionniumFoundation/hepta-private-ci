@@ -523,3 +523,187 @@ async fn bound_provider_observation_keeps_terminal_state_without_dispatch() {
     assert!(Sha256Digest::parse(receipt.receipt_digest.as_str()).is_ok());
     assert_eq!(calls.load(Ordering::SeqCst), 0);
 }
+
+// Count both observation lookups and physical dispatches at the real adapter
+// seam. Recovery of a stored identity must never cross the dispatch boundary.
+struct RecoveryLookupProbeProvider {
+    provider: ProbeProvider,
+    lookup_keys: Arc<std::sync::Mutex<Vec<ProviderEffectKey>>>,
+}
+
+impl ProviderEffectAdapter for RecoveryLookupProbeProvider {
+    fn capability(&self) -> ProviderEffectIdempotencyCapability {
+        self.provider.capability()
+    }
+
+    fn dispatch<'a>(
+        &'a self,
+        intent: &'a ProviderEffectIntent,
+    ) -> ProviderEffectFuture<'a, ProviderEffectDispatch> {
+        self.provider.dispatch(intent)
+    }
+
+    fn lookup<'a>(
+        &'a self,
+        key: &'a ProviderEffectKey,
+    ) -> ProviderEffectFuture<'a, ProviderEffectLookup> {
+        self.lookup_keys
+            .lock()
+            .expect("lookup key log")
+            .push(key.clone());
+        Box::pin(async { ProviderEffectLookup::NotFound })
+    }
+
+    fn lookup_for_intent<'a>(
+        &'a self,
+        intent: &'a ProviderEffectIntent,
+    ) -> ProviderEffectFuture<'a, ProviderEffectLookup> {
+        self.lookup_keys
+            .lock()
+            .expect("lookup key log")
+            .push(intent.key.clone());
+        Box::pin(async move {
+            ProviderEffectLookup::Ack(ProviderEffectAck::new(
+                intent.key.clone(),
+                intent.payload_sha256.clone(),
+                Sha256Digest::for_bytes(b"provider-operation"),
+                ProviderEffectAckStatus::Completed,
+            ))
+        })
+    }
+}
+
+#[tokio::test]
+async fn action_skill_recovery_retains_current_legacy_and_keyless_provider_identity() {
+    let contract = contract();
+    let wire = contract
+        .encode_invocation(b"create".to_vec())
+        .expect("wire");
+    let intent = effect(&wire);
+    let current_key = ProviderEffectKey::for_taskflow_step(
+        &intent.destination_id,
+        &intent.run_id,
+        &intent.step_id,
+    )
+    .expect("current provider identity");
+    let logical_id = format!("taskflow:{}:{}", intent.run_id, intent.step_id);
+    let legacy_key = ProviderEffectKey::for_logical_effect(&intent.destination_id, &logical_id)
+        .expect("legacy provider identity");
+
+    for (stored_key, expected_key) in [
+        (Some(current_key.clone()), current_key),
+        (Some(legacy_key.clone()), legacy_key.clone()),
+        (None, legacy_key),
+    ] {
+        let pending = AuthorizedEffectPending {
+            provider_effect_key: stored_key,
+            run_id: intent.run_id.clone(),
+            step_id: intent.step_id.clone(),
+            attempt: intent.attempt,
+            intent_digest: intent.digest().expect("intent"),
+            payload_digest: intent.payload_digest.clone(),
+            binding_digest: Sha256Digest::for_bytes(b"binding"),
+            destination_id: intent.destination_id.clone(),
+            authority_epoch: 1,
+            grant_id: "grant".to_string(),
+            started_at_ms: 1,
+        };
+        let calls = Arc::new(AtomicUsize::new(/*v*/ 0));
+        let lookup_keys = Arc::new(std::sync::Mutex::new(Vec::new()));
+        let driver = GoalCheckedActionSkillDriver::new(
+            contract.clone(),
+            RecoveryLookupProbeProvider {
+                provider: ProbeProvider {
+                    calls: Arc::clone(&calls),
+                    status: ProviderEffectAckStatus::Completed,
+                },
+                lookup_keys: Arc::clone(&lookup_keys),
+            },
+            ProbeObserver(ObservationCase::Satisfied),
+        )
+        .expect("driver");
+
+        let view = driver
+            .observe_pending_state(&pending, &wire)
+            .await
+            .expect("stored identity must remain observable");
+        assert_eq!(
+            view.observation.binding.provider_intent,
+            ProviderEffectIntent::new(expected_key.clone(), intent.payload_digest.clone())
+        );
+        assert_eq!(view.provider_outcome, AuthorizedEffectOutcome::Succeeded);
+        assert_eq!(
+            view.state,
+            ActionRuntimeStateV1::Terminal {
+                outcome: ActionTerminalOutcomeV1::Succeeded,
+            }
+        );
+        let AuthorizedProviderEffectLookup::Observed(receipt) =
+            driver.lookup(&pending, &wire).await
+        else {
+            panic!("the original identity must retain the completed provider and satisfied goal");
+        };
+        assert_eq!(receipt.outcome, AuthorizedEffectOutcome::Succeeded);
+        assert_eq!(
+            *lookup_keys.lock().expect("lookup key log"),
+            vec![expected_key.clone(), expected_key]
+        );
+        assert_eq!(calls.load(Ordering::SeqCst), 0);
+    }
+}
+
+#[tokio::test]
+async fn action_skill_recovery_rejects_foreign_provider_identity_before_lookup() {
+    let contract = contract();
+    let wire = contract
+        .encode_invocation(b"create".to_vec())
+        .expect("wire");
+    let intent = effect(&wire);
+    let foreign_key = ProviderEffectKey::for_taskflow_step(
+        &intent.destination_id,
+        &intent.run_id,
+        "another-step",
+    )
+    .expect("another effect identity");
+    let pending = AuthorizedEffectPending {
+        provider_effect_key: Some(foreign_key),
+        run_id: intent.run_id.clone(),
+        step_id: intent.step_id.clone(),
+        attempt: intent.attempt,
+        intent_digest: intent.digest().expect("intent"),
+        payload_digest: intent.payload_digest.clone(),
+        binding_digest: Sha256Digest::for_bytes(b"binding"),
+        destination_id: intent.destination_id.clone(),
+        authority_epoch: 1,
+        grant_id: "grant".to_string(),
+        started_at_ms: 1,
+    };
+    let calls = Arc::new(AtomicUsize::new(/*v*/ 0));
+    let lookup_keys = Arc::new(std::sync::Mutex::new(Vec::new()));
+    let driver = GoalCheckedActionSkillDriver::new(
+        contract,
+        RecoveryLookupProbeProvider {
+            provider: ProbeProvider {
+                calls: Arc::clone(&calls),
+                status: ProviderEffectAckStatus::Completed,
+            },
+            lookup_keys: Arc::clone(&lookup_keys),
+        },
+        ProbeObserver(ObservationCase::Satisfied),
+    )
+    .expect("driver");
+
+    assert_eq!(
+        driver.observe_pending_state(&pending, &wire).await,
+        Err(ActionSkillError::Invocation)
+    );
+    assert_eq!(
+        driver.lookup(&pending, &wire).await,
+        AuthorizedProviderEffectLookup::Unresolved
+    );
+    assert_eq!(
+        *lookup_keys.lock().expect("lookup key log"),
+        Vec::<ProviderEffectKey>::new()
+    );
+    assert_eq!(calls.load(Ordering::SeqCst), 0);
+}
