@@ -1,8 +1,8 @@
 # 递归 NDU、多输出生成与实际执行：当前状态
 
-## 2026-12-17 02:07 纽约：本轮实际进展
+## 2026-12-17 02:20 纽约：本轮实际进展
 
-本次状态整理对应 2026-12-17 07:07 UTC；每项实际观测的时间保留在原回执。本节更新 2026-12-16 夜间至本次观测的实际工作；后面的旧记录保留原始日期和实验口径。没有用等待、长时间挂计算或定时任务代替主动研究，也未宣称已完成 20 小时或关闭全部研究缺口。
+本次状态整理对应 2026-12-17 07:20 UTC；每项实际观测的时间保留在原回执。本节更新 2026-12-16 夜间至本次观测的实际工作；后面的旧记录保留原始日期和实验口径。没有用等待、长时间挂计算或定时任务代替主动研究，也未宣称已完成 20 小时或关闭全部研究缺口。
 
 ### 结论与审计基线
 
@@ -31,6 +31,8 @@ encoder 将多模态输入转为受控生成过程的初值，再用递归 NDU �
 | Controlled CE 完整神经接线 | [新 API 与预声明验证](global_ndu_20261216/polynomial_cotangent/CONTROLLED_CE_TORCH.md) | encoder→五物理参数 reset→四头→联合 CE，18 参数；源码已冻结，[5 组实际验收与完整制品](global_ndu_20261216/polynomial_cotangent/CONTROLLED_CE_ENGINEERING_RESULT_20261217.md) 已核对；18/18 梯度非零，0.3898 秒，未训练 |
 | 加性 entropic 目标的完整轨迹展平 | [证明、6 组实际有限树验证](global_ndu_20261216/trajectory_ce_flattening/README.md) | 匹配折扣/风险日程后消去嵌套模拟树；同一根 CE 与仿射 partition 效用有相同总体最优，保留跨 prompt 目标反转的反例 |
 | 直接 gap 与多步训练图 | [新 API 和固定协议](global_ndu_20261216/trajectory_partition/ENGINEERING_PROTOCOL.md) | 三 reset 区间、23 参数、四头；源码和 13 项身份已固定，新 run `49996098646` 在 07:06 UTC 仍排队，尚无实际 Torch 结果 |
+| 极小 eta 的明确均值近似预算 | [证明、API 与40项实际验收](global_ndu_20261216/tiny_eta_profile/RESULTS.md) | 保留正 eta，以精确有理值/梯度偏差分别核预算；1e-200的严格容差与已花满预算不被下溢掩盖 |
+| CE 核扰动与近似 encoder 部署 | [独立复核的完整修正](global_ndu_20261216/CE_KERNEL_STATE_ABSTRACTION_ZH.md) | 区分固定law非扩张与law TV/W1敏感性，纳入可行动作映射/遗漏动作/编码扰动；未声称真实encoder已满足uniform条件 |
 | Fisher 到神经梯度矩条件 | [新接合推导](global_ndu_20261216/controlled_ce_variance/FISHER_TO_K2_ZH.md) | 复用旧 compact 证明，显式保留神经 Jacobian、trajectory score 与 STOP 条件 |
 | 初始 gap 与共享 barrier 的奇异项消去 | [推导、7 组实际代数验收和独立数学复核](global_ndu_20261216/gap_structure/README.md) | 真 Fisher 极点为 rank-one 的 1/g；共享 barrier 的后续 Jg=0，scaled-softplus 控制首步；可选 p3 STOP 单独改变策略 |
 | 未截断负电压的 reset Fisher 与有限轨迹矩 | [新证明和 6 组精确代数结果](global_ndu_20261216/reset_fisher_moments/README.md) | 去掉电压负方向紧界；以四次状态包络及轨迹矩接合 K2，仍明确 active gap、完整 Jacobian 和 STOP 条件 |
@@ -81,6 +83,8 @@ Colab T4 的实际科学阶段为 303.253993574 秒；provider 终态 `succeeded
 另一原控制分支 #8583 已修两处实际 Rust 格式问题，并合入当时主线 `ce719c539`。其 `65e8125f14742f2a3685ec012a3c0c842cbc7a1e` 的 architecture 源码/合并树检查已通过，完整 required gates 仍未全部完成。scoped shard 0 的真实失败是 3,600 秒命令超时：全部 196 个工作区 package 落在 shard 0，约 39 分 40 秒用于准备/编译，20,872 tests/411 binaries 才开始运行。完整工作区四路 nextest 分片已在 `8c87ca2bb688ae98e62c6e4bdc77b698c5a0f7cc` 推送：保留所有包的 feature 图，按测试用例哈希分片。本地 Ruff 后的 53 项 Python 回归实际通过；这不是本地 `just fmt` 回执。新 head 的 GitHub scope 测试已通过（78 项），[完整日志](continuation_20261217/full_workspace_ci/scope_78_tests.log) 已保存。原 shard0 的 33 测试真实 nextest fixture 已通过，涵盖 feature 图、四片并集/互斥和空桶失败语义，[原步骤观测](continuation_20261217/full_workspace_ci/native_fixture_step_observation.json) 保留。07:03:40 UTC shard0/shard2 已进入全仓测试、shard3 启动、shard1 仍排队；四片终态与 required 汇总尚未获得。原 3,600 秒命令期限不变。
 
 已推送的 [完整轨迹桥接](global_ndu_20261216/trajectory_ce_flattening/README.md) 给出一个可直接训练的明确子类：`eta_(k+1)=beta_k*eta_k` 时，加性净奖励递归精确等于完整折扣回报的一次根 CE。固定同一个根时 `J=E[-expm1(-eta*(T-c))/eta]` 保留总体最优策略，且完整轨迹提供无比值的一阶无偏梯度。平均逐 prompt 的条件 CE 与联合根 CE 必须分别声明；已保留共享参数策略类中选优反转的两 prompt 反例。6 组标准库验证实际通过，含 24 个有限策略/日程配置、12 个 joint-gradient 配置和 9 组各 64 个完整样本世界，没有训练。
+
+旧自然 CLIP 续传的未知状态已关闭：[本次只读恢复证据](real_backbone/muni_natural_quality/audit/clip_recovery_20261217/recovery_archive.json) 取得原 job `1a2764ec7c9-10ced-1af13` 在 2026-12-14 20:46:46 UTC 的权威 failed/exit4 终态。原源码在复制/HTTP前因2GiB磁盘预检失败，新增下载0字节，没有自然模型执行。原212,860,928字节prefix身份与预计932,768,134字节CLIP合同已恢复；当前空间和断点文件完整性仍因SSH连接关闭未核。官方固定CLIP registry URL已核，原本机quality_contract字节和启动argv尚未取回，未新启动下载或forward。这个八图feature pilot的identity-copy目标可直接取得，仍只作机制验证。
 
 下一步必须按依赖关闭：先取回与独立审计已有 18 轨迹结果；将已通过一阶 Torch 验收的明确联合 law、递归目标和新估计器接进 encoder–Core–decoder 的训练图；随后以匹配预算与强基线验证多模态共同正确、语义一致和独立 OOD。真实自然媒体、在线状态充分性、混合 reset/STOP 的完整可微合同、一般递归 NDU 的全局训练最优、浮点/GPU/HIA 实现误差都仍是科学或实现缺口。
 

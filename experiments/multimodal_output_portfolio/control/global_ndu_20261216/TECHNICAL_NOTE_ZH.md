@@ -84,7 +84,7 @@ V=\tfrac12[(1-p)+p]=\tfrac12.
 
 这是给定耦合和正则条件下的误差项，不是一般 encoder 自动拥有的保证。预算状态或动作可行性被混淆时，这个值误差公式不能修复非法动作。
 
-上述 `q*L*epsilon_P` 不能仅由 CE 的 sup 范数非扩张性推出。CE 对分布扰动的敏感性另含风险/奖励幅宽因子；例如 `[0,1]`、eta=ln4、P=delta_1、Q=.75*delta_1+.25*delta_0，W1=.25，而 CE 差为 `log(7/4)/log4 > .25`。近似状态压缩和模型核误差需要为所选风险算子单独建立 law 误差界。
+上述 `q*L*epsilon_P` 不能仅由 CE 的 sup 范数非扩张性推出。CE 对分布扰动的敏感性另含风险/奖励幅宽因子；例如 `[0,1]`、eta=ln4、P=delta_1、Q=.75*delta_1+.25*delta_0，W1=.25，而 CE 差为 `log(7/4)/log4 > .25`。近似状态压缩和模型核误差需要为所选风险算子单独建立 law 误差界；[完整修正与部署定理](CE_KERNEL_STATE_ABSTRACTION_ZH.md) 给出 TV/W1 模量、可实施动作映射和有限时域 regret。
 
 ## 3. 离散 NDU 目标与一致性
 
@@ -772,3 +772,46 @@ payoff 的 `V=b-U` 路径导数、完整 Jacobian 矩、固定预算 mask 及条
 9 组各 64 个 distinct-index 样本世界。Fraction 恒等式精确，Decimal80/120
 最大值等式差 2e-79、有限差分差约 2.224e-36，外层 0.7123 秒。
 这些结果验证声明的有限代数与接口，没有运行自然媒体、reset law 或模型训练。
+
+## 18. 极小风险参数使用明确误差预算
+
+[near-neutral 数学合同](tiny_eta_profile/NEAR_NEUTRAL_BOUNDS_ZH.md) 对固定
+`R in [L,U]`、`W=U-L` 给出单侧 `0<=E R-CE_eta<=eta*W^2/8`。
+参数梯度还要求共同坐标、可交换导数/积分、完整零均值 score S 和 payoff 导数 D。
+以 `D2=sqrt(E||D||^2)`、`S2=sqrt(E||S||^2)`，有
+`||grad mean-grad CE|| <= .5*expm1(eta*W)*(D2+W*S2)`。
+当 `t=eta*W<1`，可用精确有理上包络 `t*(D2+W*S2)/(2*(1-t))`。
+eta=0 单列目标相同的精确分支，不能经下溢或0/0推断它。
+
+[预算 API](tiny_eta_profile/README.md) 保留原 eta，使用 Fraction 比较近似偏差、
+调用者提供的 sampling/machine 误差与 tolerance；不自行证明这些外部界。
+value 和 gradient 分别判断，有限 value 偏差不自动保证梯度。
+eta=1e-200、范围[-1,1] 给严格正偏差界5e-201；1e-12允许、1e-210不允许。
+若采样/机器误差已花完1e-12，再小的正风险项也不能静默丢弃。
+
+同一个固定策略类上 uniform 风险偏差 b、均值评价误差 e 及求解 gap epsilon
+给真 CE regret<=b+2e+epsilon，单侧风险项出现一次。平均 conditional CE 用
+各输入偏差的均值，联合根 CE 必须使用覆盖输入之间差异的总幅宽。
+[40项实际验收](tiny_eta_profile/RESULTS.md) 已完成：20个合法合同、16个拒绝案例、
+4组解析例。1 CPU/256MiB，实际外层0.1669秒、源码前后身份一致；无训练。
+固定高频 payoff 例在 value 偏差5e-201时仍有约.25梯度差，保留完整有理上下界。
+
+## 19. 将 encoder 与模型核误差接到部署价值
+
+[CE_KERNEL_STATE_ABSTRACTION_ZH.md](CE_KERNEL_STATE_ABSTRACTION_ZH.md) 修正第2节
+原概括公式的适用范围。固定law的sup范数非扩张不能替代law的W1稳定性。
+若 `delta=TV(P,Q)=sup_A|P(A)-Q(A)|`，则固定payoff范围W下准确模量为
+`log(1+delta*expm1(eta*W))/eta`，端点二原子例达到该界。
+同一状态度量下payoff为L_V-Lip时，W1可用
+`min(W,log(1+eta*exp(eta*W)*L_V*W1)/eta)`。
+eta=0分别使用delta*W和min(W,L_V*W1)；随机即时奖励须比较joint reward/state核。
+
+假设可测encoder和实际可行动作映射、全部相关状态上的统一backup误差b_k，
+未覆盖动作的单侧损失alpha_k、抽象Q上策略求解gap epsilon_k、终端误差delta_H，
+真实backup对continuation的sup-Lip为beta_k，则部署regret不超过
+`2*gamma_H*delta_H+sum gamma_k*(2*b_k+alpha_k+epsilon_k)`。
+近似critic另加`2*sum gamma_k*zeta_k`。gamma是此前beta乘积。
+若部署编码误差delta_E且Q对状态统一L_Q-Lip、可行动作集合对齐，
+可再计`epsilon_net+2*L_Q*delta_E`；L_Q需保留风险放大因子。
+小重建MSE、少量已见状态或单点梯度不能充当这些uniform合同；此补遗为证明，
+未额外执行或声称真实encoder的质量验收。
