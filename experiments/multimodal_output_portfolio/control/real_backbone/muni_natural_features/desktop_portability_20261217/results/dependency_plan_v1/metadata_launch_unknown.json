@@ -1,0 +1,37 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "import os, json, pathlib, stat, hashlib, time\nstart=time.monotonic()\nroot=pathlib.Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1\")\nos.sched_setaffinity(0,{min(os.sched_getaffinity(0))})\nrows=[]; totals={}; count=0\nfor name in (\"dependencies_plan\",\"venv\"):\n total=0\n for base,dirs,files in os.walk(root/name,followlinks=False):\n  dirs[:]=[d for d in dirs if not (pathlib.Path(base)/d).is_symlink()]\n  for f in files:\n   p=pathlib.Path(base)/f;s=p.lstat();count+=1\n   if count>100000 or time.monotonic()-start>20: raise RuntimeError(\"metadata traversal bound\")\n   if stat.S_ISREG(s.st_mode):\n    total+=s.st_size\n    if name==\"dependencies_plan\" and (\"tmp\" in p.relative_to(root/name).parts or \"pip_cache\" in p.relative_to(root/name).parts):\n     rows.append({\"path\":str(p),\"bytes\":s.st_size,\"mtime_ns\":str(s.st_mtime_ns),\"nlink\":s.st_nlink})\n totals[name]=total\nif len(rows)>200: raise RuntimeError(\"metadata response bound\")\nraw=(root/\"dependencies_plan/receipt.json\").read_bytes()\nprint(json.dumps({\"read_only\":True,\"totals\":totals,\"total\":sum(totals.values()),\"files_observed\":count,\"partial_candidates\":rows,\"receipt\":{\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()},\"elapsed\":time.monotonic()-start,\"models_imported\":False,\"network_requests\":0},sort_keys=True))\n"
+    ],
+    "created_unix_ms": 1797549344494,
+    "cwd": null,
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "desktop",
+    "id": "1a2864a46ee-774e-364b",
+    "idempotency_key": "ndu-natural36-dependency-partials-readonly-20261217-v1",
+    "launch_error": "Remote launch outcome unavailable",
+    "launch_state": "launch_unknown",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2864a46ee-774e-364b",
+    "request_digest": "648988771f4b630ca548dc86c998bce3f78d1825f379d7e82e6e2d4f96c9d181",
+    "request_fingerprint": 7244471520809673484,
+    "ssh_target": "desktop-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2864a46ee-774e-364b"
+  },
+  "launch": {
+    "automatic_retry": false,
+    "job_id": "1a2864a46ee-774e-364b",
+    "outcome": "unknown",
+    "reconcile_via": "process_status",
+    "state": "launch_unknown",
+    "status_authoritative": false
+  },
+  "local_record_pending": false,
+  "reused": false
+}
