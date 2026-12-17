@@ -582,3 +582,49 @@ HIA 有用的位置是把状态和控制变成可执行、可审计的程序：�
 ~~~bash
 python experiments/multimodal_output_portfolio/control/global_ndu_20261216/verify_finite_witnesses.py --output artifacts/global_ndu_finite_witnesses.json
 ~~~
+
+## 12. 后续实现：有控制误差的 CE 多项式与一阶 cotangent
+
+上述独立乘积机制已实现为 [polynomial_moments](polynomial_moments/README.md)，并由固定的有限优化问题验证。对 `J(theta)=.4 theta+.1 theta^3-theta^2`，3 个估计法、2 个初值、每条 200 更新的完整轨迹保存在 [CONTROL_MECHANISM.md](polynomial_moments/CONTROL_MECHANISM.md)。新核每次对 16 个可能世界实际求有限期望，得到真最优 `theta≈.206389493451047`；same-batch 和 cross-fit 的固定点及非零真实损失均保留。这个结果说明估计偏差可以改变最终控制，不是自然媒体质量实验。
+
+### 不显式形成样本数乘参数数的梯度矩阵
+
+对关于每个 `R_i` 都线性的 distinct-index 统计量，可写 `Uhat=A_i(R_-i)+w_i(R_-i) R_i`，其中 `w_i` 不依赖自身样本。于是固定共同观测坐标的一阶梯度可以通过 reward cotangent `w_i` 和 joint log-density cotangent `w_i*(R_i-baseline)` 接入神经图。baseline 必须满足声明的条件；一个随机因子的 score 只能由一个 owner 负责，不能同时在子节点和父节点重复计入。
+
+[polynomial_cotangent](polynomial_cotangent/README.md) 用动态规划形成这些权重，额外工作和 tape 为 `O(Md)`，避免显式保存 `M×P` 梯度矩阵；网络本身的 activation memory 并未消失。当前 Torch primitive 固定系数并只承诺一阶 law/pathwise VJP；它的 log-density 导数定义不是把任意数组值视为独立数值输入做有限差分的普通导数。任意同批次的非线性外层 cotangent 仍可能重新引入嵌套偏差。
+
+实际 NumPy 预检与独立有限例子已通过，完整 9 组 Torch 工程验证绑定精确源码的 [run 49978591303](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49978591303)；2026-12-17 05:15 UTC 观测仍为 queued。不得以旧 reset bridge 的 8 组成功替代新接口验收。
+
+### 有界 CE 的总体近似、样本估计和递归稳定性
+
+固定 `eta>0`、`R∈[L,U]`，令 `m=(L+U)/2`、`t=eta*(U-L)/2`、`c=cosh(t)`、`r=tanh(t)<1`，并令 `Z=exp(-eta*(R-m))/c-1`。则 `Z∈[-r,r]`，CE 等于 `m-log(c)/eta-log(1+E Z)/eta`。截到 d 阶得固定系数多项式 `P_d(E Z)`，可用 distinct-index 核无偏估计其值及梯度。它对原 CE 的值偏差满足
+
+\[
+|P_d-\mathrm{CE}|\le\frac{r^{d+1}}{\eta(d+1)(1-r)},
+\qquad
+\|\nabla P_d-\nabla\mathrm{CE}\|
+\le\frac{r^d}{\eta(1-r)}\|\nabla E Z\|.
+\]
+
+该界针对固定总体目标。即使总体算子可证明单调或非扩张，单次随机估计也可能不满足；已保存的平移例子导数约为 1.0382874。偶数 d 的总体 payoff 导数总质量不超过 1，奇数 d 的上界是 `1+r^d`；折扣递归采用奇数 d 时，需要另查 `beta*(1+r^d)<1`。完整证明、30 个枚举期望案例和反例见 [controlled_ce_approximation](controlled_ce_approximation/README.md)。
+
+例如固定 `eta=.7、R∈[0,1]、d=6` 时，统一值误差界约 `1.4984851e-4`。枚举例子可以验证该条件下的代数与数值实现，不证明实际神经 trajectory 满足同一奖励域、独立性或正确 score，也没有把旧 ratio 对照写成匹配计算成本的训练优势。
+
+### 有限二阶矩给出的梯度方差与一致性
+
+若正确的独立样本对满足 `E G=∇E Z`、`E||G||²≤K2²`，样本内 `Z,G` 可以相关。以 `C_d=sum_{j=0}^{d-1}(j+1)r^j`，逐样本替换配合向量 Efron–Stein 不等式给
+
+\[
+\operatorname{Var}(\widehat g_d)
+\le\frac{2C_d^2K_2^2}{\eta^2M},
+\qquad
+E\|\widehat g_d-\nabla\mathrm{CE}\|^2
+\le\frac{K_2^2}{\eta^2}
+\left[\frac{2}{M(1-r)^4}+\frac{r^{2d}}{(1-r)^2}\right].
+\]
+
+固定 law、统一 `r<1` 与有限 `K2` 时，`d≤M` 且适当增长可以得到 L2 一致性；取 `d` 按 `log M` 增长，可令该界为 `O(1/M)`，cotangent 工作为 `O(M log M)`。这不是总训练成本界，亦不证明 K2 与网络参数数目无关。36 个实际 oracle 案例包含 18 个高斯梯度噪声、梯度无界的情形，其矩被解析积分，没有随机采样或训练。见 [controlled_ce_variance](controlled_ce_variance/README.md)。
+
+[Fisher 到 K2 的接合](controlled_ce_variance/FISHER_TO_K2_ZH.md) 进一步利用仓内已有 compact 物理 Fisher 上界，但保留完整神经参数 Jacobian 与 payoff 偏导矩。固定有限 trajectory 下，正确条件 score 是鞅差，其二阶矩交叉项消失；active 状态的原参数域、policy/STOP score 和支持边界仍须分别验证。这些条件不能由 bounded 控制或有界 payoff 自动推出。
+
+以上新增结果为后续真实训练提供明确定义的估计器与误差接口。新的 step-projection Colab 科学阶段已经运行完，数据回收和认证状态以 [当前状态页](../CURRENT_STATUS_20261214_ZH.md) 为准；在读回并独立审计原数据前，不给出新的语义质量或 OOD 改善结论。
