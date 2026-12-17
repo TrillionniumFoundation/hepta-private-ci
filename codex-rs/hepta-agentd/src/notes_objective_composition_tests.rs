@@ -26,8 +26,12 @@ struct ConstructionPeer {
 impl CognitiveCheckpointTransport for ConstructionPeer {
     async fn exchange(&self, bytes: &[u8]) -> Result<Vec<u8>, ObjectiveSenderCheckpointError> {
         self.calls.fetch_add(1, Ordering::SeqCst);
-        let request: CognitiveCheckpointRequest = serde_json::from_slice(bytes).unwrap();
-        let mut current = self.receipt.lock().unwrap();
+        let request: CognitiveCheckpointRequest = serde_json::from_slice(bytes)
+            .map_err(|_| ObjectiveSenderCheckpointError::Unavailable)?;
+        let mut current = self
+            .receipt
+            .lock()
+            .map_err(|_| ObjectiveSenderCheckpointError::Unavailable)?;
         match request.command {
             CognitiveCheckpointCommand::ReadHead => {}
             CognitiveCheckpointCommand::BeginWrites => {
@@ -37,7 +41,8 @@ impl CognitiveCheckpointTransport for ConstructionPeer {
                 current.head.phase = CognitiveCheckpointPhase::Dirty;
                 current.head.counter += 1;
                 current.head.last_mutation_sequence =
-                    u64::from_str_radix(&request.request_id[16..], 16).unwrap();
+                    u64::from_str_radix(&request.request_id[16..], 16)
+                        .map_err(|_| ObjectiveSenderCheckpointError::Unavailable)?;
                 current.head.last_request = Some(CognitiveCheckpointRetainedRequest {
                     request_id: request.request_id.clone(),
                     request_sha256: Sha256Digest::for_bytes(bytes),
@@ -45,8 +50,10 @@ impl CognitiveCheckpointTransport for ConstructionPeer {
                     predecessor_token,
                 });
                 current.token.counter = current.head.counter;
-                current.token.head_sha256 =
-                    Sha256Digest::for_bytes(&serde_json::to_vec(&current.head).unwrap());
+                current.token.head_sha256 = Sha256Digest::for_bytes(
+                    &serde_json::to_vec(&current.head)
+                        .map_err(|_| ObjectiveSenderCheckpointError::Unavailable)?,
+                );
             }
             CognitiveCheckpointCommand::PreparePublication
             | CognitiveCheckpointCommand::CommitPublication
@@ -54,7 +61,7 @@ impl CognitiveCheckpointTransport for ConstructionPeer {
                 return Err(ObjectiveSenderCheckpointError::Refused);
             }
         }
-        Ok(serde_json::to_vec(&CognitiveCheckpointResponse {
+        serde_json::to_vec(&CognitiveCheckpointResponse {
             schema_version: 1,
             request_id: request.request_id,
             status: CognitiveCheckpointStatus::Ack,
@@ -62,7 +69,7 @@ impl CognitiveCheckpointTransport for ConstructionPeer {
             token: Some(current.token.clone()),
             head: Some(current.head.clone()),
         })
-        .unwrap())
+        .map_err(|_| ObjectiveSenderCheckpointError::Unavailable)
     }
 }
 
