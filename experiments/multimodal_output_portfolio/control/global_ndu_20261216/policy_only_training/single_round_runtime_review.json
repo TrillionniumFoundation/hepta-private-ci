@@ -1,0 +1,131 @@
+{
+  "schema": "hepta.policy-only-round.independent-runtime-review.v1",
+  "reviewer": "runtime_compute",
+  "status": "no_remaining_static_blocker_for_the_frozen_prospective_single_round",
+  "subjects": {
+    "policy_only_step": "e608fb62e6bfd9df7615c1b3eb3be48bbd24cae5",
+    "held_clock_features": "ab1ab98344b197e59ffae591afb2c5a2ec3bfba3",
+    "plan": "d8ea2c973d72c2362a78d46c56ec4dc8f3cc894c",
+    "entry": "f4bb6270d3d64887a20a66021149886129a082c5",
+    "io": "943b83f506a8e675779f417389ab141aebca1e23",
+    "supervisor": "600328ef2a4ac5c56ddea23293495089f2047c48",
+    "execution_contract": "77541e58c024c41a75e459a79dad878c93f7c6f2",
+    "cpu_lock": "289f1d16a94510d97255b08926dca12d01303c1f"
+  },
+  "review_method": {
+    "full_static_source_read": true,
+    "final_entry_delta_read": true,
+    "python_ast_executed": false,
+    "torch_or_numpy_imported": false,
+    "rng_drawn": false,
+    "child_executed": false,
+    "training_executed": false,
+    "hosted_runtime_called": false,
+    "ref_updated": false,
+    "final_supervisor_delta_read": true,
+    "supervisor_original_full_static_lines": 304,
+    "final_supervisor_lines": 315,
+    "entry_original_full_static_lines": 343,
+    "final_entry_lines": 349,
+    "io_full_static_lines": 195,
+    "execution_contract_final_full_or_delta_read": true
+  },
+  "fixed_contract": {
+    "task": "fixed quadrant teacher on two disjoint finite prompt grids; four frozen sigmoid features",
+    "train_prompts": 16,
+    "train_worlds": 512,
+    "evaluation_prompts": 16,
+    "evaluation_worlds_per_stochastic_arm": 1024,
+    "actual_static_calls": 16,
+    "updates": 1,
+    "parameter_count": 147,
+    "policy_coordinates": [
+      42,
+      127
+    ],
+    "frozen_coordinates": 62,
+    "eta": 0.7,
+    "center": 0,
+    "gamma": 1,
+    "learning_rate": 1,
+    "train_seed": 2026121701,
+    "evaluation_seed": 2026121702,
+    "accepted": false,
+    "natural_media": false,
+    "whole_model_optimum_claimed": false
+  },
+  "checked": [
+    "External targets are constructed from prompt signs and supplied to the fixed score, not to the collector, policy, physical transition, or RNG.",
+    "The original internal trainable-head self-score is not optimized; the separately defined fixed target score uses frozen output features.",
+    "Only the actual selected categorical policy log probabilities are in the policy-only likelihood term. Physical reset scores are not duplicated in the loss.",
+    "Initializer, decoder, transition, prices, discount, budget, eta, prompt grids and seeds are fixed before the single gradient. Incumbent and the other 62 coordinates are checked unchanged.",
+    "Candidate and its gradient are saved and the candidate freeze file is published before creating evaluation RNG. Evaluations do not update or select another candidate.",
+    "Each paired arm actually follows its own state/action path on the shared evaluation tape. Pairing preserves the declared marginals; no universal variance-reduction claim.",
+    "Static STOP really runs 16 encoder/decoder evaluations and has zero policy calls; broadcasting deterministic constants for paired differences does not claim 1024 static model calls.",
+    "Fixed prompt strata define a finite mixture. Hoeffding is stated for the ideal independent-world model; the unknown numerical error bound is not replaced by zero and acceptance remains false.",
+    "Training serializes 512 complete returned traces; two evaluation arms serialize 1024 each and static 16. Failed calls preserve input bases and returned prefixes, without synthesizing unavailable internal trace.",
+    "Same-byte source admission and explicit namespace compilation close the Python source set; the supervisor pins 13 inputs plus its own independently anchored source. The wheel installation receipt remains an external requirement.",
+    "After imported dependencies are admitted, RSS/deadline is checked before RNG; before every actor call the existing peak RSS and shared deadline are checked.",
+    "One CPU affinity, nice15, CORE0, CPU soft/hard300/301 and seven thread variables are applied before scientific imports. RLIMIT_AS is not changed.",
+    "The parent begins one 300-second deadline before source reads, includes source snapshot and final hashing/publication, and requires actual zero exit as well as reported success.",
+    "The owned process group is tested after leader exit; any lingering group fails and is killed/reaped within one separate two-second cleanup window.",
+    "Final leader-completion fstat checks close the log cap gap between the last poll and process exit; each stream must be at most4MiB.",
+    "Successful outer artifacts before the two final JSON files must fit256MiB. Each final JSON is admitted before writing under2MiB, including the failure-only replacement, so the successful final envelope is at most260MiB.",
+    "Final entry changes preserve all fixed prompts, targets,512/1024/16 counts, seeds, eta, SGD rate and algorithm. They only add pre-work resource checks, release already-persisted in-memory duplicate objects, and consistently clear completion on late publication."
+  ],
+  "resource_admission": {
+    "exact_interpreter": "CPython 3.12.16 Linux x86_64 isolated, optimize=0",
+    "exact_packages": [
+      "NumPy 2.4.6",
+      "Torch 2.14.1+cpu"
+    ],
+    "wheel_provenance": "require the independently retained successful hash-locked installation receipt; version strings and __init__.py hashes alone are insufficient",
+    "peak_rss_bytes": 1073741824,
+    "memory_semantics": "an observed/rejected Linux child peak-RSS threshold, not a 1GiB address-space limit or a private cgroup hard cap",
+    "no_assertion_of_feasibility_before_actual_run": true,
+    "known_older_local_or_rog_environment_is_not_substituted": true,
+    "hard_memory_if_required": "a separately supported and observed dedicated cgroup contract is needed; current supervisor does not create one",
+    "outer_job_budget": "freeze enough workflow wall time for separately admitted installation, the unchanged300s experiment, format checks and artifact preservation; do not count install time as extra experimental budget",
+    "primary_doc_references": [
+      {
+        "url": "https://docs.python.org/3.12/library/resource.html#resource.RLIMIT_AS",
+        "supports": "RLIMIT_AS controls virtual address space, while ru_maxrss records peak resident use."
+      },
+      {
+        "url": "https://docs.kernel.org/admin-guide/cgroup-v2.html#memory",
+        "supports": "memory.current covers cgroup/descendant charges and memory.max is a different enforcement mechanism."
+      }
+    ]
+  },
+  "remaining_preexecution_deltas": [],
+  "scope_limits": [
+    "This is an actual prospective synthetic training round, not a zero-science engineering fixture.",
+    "Static review does not establish imports, performance, memory feasibility, gradient improvement, native media quality, or successful output collection.",
+    "The existing actor engineering receipts do not substitute for the first real round.",
+    "An experiment failure must remain the original attempt with original sources/seeds and partial output; no automatic resource enlargement or rerun."
+  ],
+  "closed_preexecution_findings": [
+    {
+      "finding": "Imports could exceed observed RSS before the first rollout checkpoint.",
+      "resolution": "Final entry checks imported core admission and the shared deadline before any RNG/actor invocation."
+    },
+    {
+      "finding": "Prompt-level checkpoints alone could start later trajectories after the shared deadline.",
+      "resolution": "Each world begins with deadline and existing ru_maxrss checks."
+    },
+    {
+      "finding": "Late publication cleared complete but left synthetic_training_round_complete true.",
+      "resolution": "Both completion fields are cleared by both late-publication branches."
+    },
+    {
+      "finding": "A child could exceed a log cap and exit between polling observations.",
+      "resolution": "Final supervisor rechecks both stream sizes with fstat after leader completion."
+    },
+    {
+      "finding": "Final inventory/receipt were excluded from the claimed outer artifact envelope.",
+      "resolution": "Final supervisor reserves two2MiB metadata slots within260MiB and enforces each serialized write cap, including late failure-only replacement."
+    }
+  ],
+  "actual_execution_status": "not_executed; no AST/import/RNG/rollout/SGD/child was performed by this reviewer",
+  "conclusion": "Static admission is coherent for one bounded synthetic teacher training round. The first actual run and its whole artifact, installation, resource, and termination evidence are still required. No result or quality improvement has been inferred."
+}
