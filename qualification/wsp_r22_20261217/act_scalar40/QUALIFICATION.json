@@ -1,0 +1,108 @@
+{
+  "schema": "wsp.r22.ACT40.preparation-qualification.v1",
+  "status": "PURE_CODE_PREPARATION_PASS_ACTUAL_CAPTURE_NOT_RUN",
+  "as_of_utc": "2026-12-17T10:44:47Z",
+  "scalar_contract": {
+    "test_source_sha256": "cfdebbf5650a28618240c9a46a56978adc92f28ad497b942f68ff52692974473",
+    "scalar_source_sha256": "99e533d6f83ca7c0ad91fb56666433839149a997d78d80c86f0138412e54a895",
+    "command": "python3 -m unittest -v test_scalar_math.py",
+    "passed": 6,
+    "total": 6,
+    "exit_code": 0,
+    "reported_test_seconds": 0.002,
+    "tool_chunk_id": "440f52",
+    "cases": [
+      "known log(3) optimum and80/80 budgets",
+      "both monotone endpoint optima",
+      "flat and singleton preserve projected source",
+      "label-feature complement symmetry",
+      "independent global curvature bound and projected descent",
+      "stable extreme logits and invalid contract rejection"
+    ]
+  },
+  "exact_norm_contract": {
+    "test_source_sha256": "1bfb2209e5ebf546bd74857fb41392c850be5de9226ea08f28c8888a8c0dcc35",
+    "command": "python3 -m unittest -v test_budget_contract.py",
+    "passed": 4,
+    "total": 4,
+    "exit_code": 0,
+    "reported_test_seconds": 0.001,
+    "tool_chunk_id": "f66cae",
+    "cases": [
+      "exact F32 full-range integer decode incl subnormals/signed zero",
+      "independent Fraction squared norm equality",
+      "layer pass alone insufficient forglobal",
+      "nonfinite F32 rejected"
+    ],
+    "tested_solver_sha256": "bcb9e7838c34f5b1d7a9bce95c26b0dba3ff556221ca94130e6a44a98c86b1b7",
+    "current_solver_exact_helpers_AST_unchanged": true,
+    "helper_equivalence_chunk_id": "0e12a4"
+  },
+  "existing_source_factor_check": {
+    "npz_sha256": "1b1e62af65cbc5f050278ecd9a624b3e676d89c1314ffd8009e1697b9185b73c",
+    "private_cache_previously_full_SHA_verified": true,
+    "source_B_shape": [
+      2,
+      1
+    ],
+    "source_A_shape": [
+      1,
+      64
+    ],
+    "source_B_antisymmetric_exact": true,
+    "source_A_finite_nonzero": true,
+    "tool_chunk_id": "f55f16",
+    "encoder_forwards": 0
+  },
+  "local_environment": {
+    "numpy_available": true,
+    "torch_available": false,
+    "actual_Torch_class_execution_done": false
+  },
+  "current_syntax_check": {
+    "source": "ast.parse without executing modules",
+    "exit_code": 0,
+    "tool_chunk_id": "65f386",
+    "files": {
+      "capture40.py": {
+        "bytes": 18520,
+        "sha256": "540c57c4c972210fbf958b32e8bd968e4b535577f65d7d49b29a37ab9f8fb9fc",
+        "syntax_ok": true
+      },
+      "scalar_math.py": {
+        "bytes": 3512,
+        "sha256": "99e533d6f83ca7c0ad91fb56666433839149a997d78d80c86f0138412e54a895",
+        "syntax_ok": true
+      },
+      "solve40.py": {
+        "sha256": "4307de840541b6dc81b91aebd5f13390315e129852c13107eb45ea1d8492d241",
+        "syntax_ok": true,
+        "bytes": 21946
+      },
+      "test_budget_contract.py": {
+        "bytes": 1873,
+        "sha256": "1bfb2209e5ebf546bd74857fb41392c850be5de9226ea08f28c8888a8c0dcc35",
+        "syntax_ok": true
+      },
+      "test_scalar_math.py": {
+        "bytes": 2598,
+        "sha256": "cfdebbf5650a28618240c9a46a56978adc92f28ad497b942f68ff52692974473",
+        "syntax_ok": true
+      }
+    },
+    "additional_solver_patch_chunk_id": "f38164"
+  },
+  "new40_model_forwards": 0,
+  "new40_cached_rows_read": 0,
+  "source_or_production_modified": false,
+  "independent_agent_code_review": "Root capture/protocol/scalar/main-solver review completed; secondary scalar review pending",
+  "not_a_replacement_for_actual_capture_and_head_bit_gates": true,
+  "pre_execution_root_review": {
+    "capture": "Complete source and protocol read; source trainable_state detach().clone() confirmed",
+    "solver_fix": "After create-only write, stable full-file SHA/header/protected-word readback; B loaded only from readback snapshot; final artifact SHA rechecked",
+    "algorithm_and_mathematical_locks_changed": false,
+    "capture_request_changed": false,
+    "original_prepare_tree": "b5318914deec8af47851687d31ddec3445f1212c",
+    "actual_Torch_head_gate_not_executed": true
+  }
+}
