@@ -1,0 +1,313 @@
+{
+  "schema": "hepta.priority-interface-actions.frozen-run.v1",
+  "scope": "two_new_synthetic_interfaces_only",
+  "source_code_commit": "dd7bd13a68f8ad74f08c7cf4afdcd752c699f35d",
+  "source_code_commit_scope": "Read-only baseline layout and original dependencies. New candidate sources and this workflow are individually pinned below; this field does not claim they already exist at the baseline.",
+  "format_base": "dd7bd13a68f8ad74f08c7cf4afdcd752c699f35d",
+  "workflow_path": ".github/workflows/ndu-priority-interfaces-engineering.yml",
+  "trigger_path": "experiments/multimodal_output_portfolio/control/continuation_20261217/step_projection_recovery/priority_transport/RUN_PRIORITY_INTERFACES_20261217.json",
+  "source_count": 36,
+  "source_payload_bytes": 459887,
+  "expected_python": "3.12.16",
+  "expected_just": "1.51.0",
+  "expected_python_optimization": 0,
+  "expected_numpy_wheel": {
+    "name": "numpy",
+    "version": "2.4.6",
+    "sha256": "90f9849678c75fe7afa2d348ac842c168b0a4d3d61919687216dfc547976d853"
+  },
+  "numpy_requirement": "numpy @ https://files.pythonhosted.org/packages/99/60/14115e6364fa676c5397c2ad3004e527e9aa487abf5d0706ec81bbd08529/numpy-2.4.6-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl --hash=sha256:90f9849678c75fe7afa2d348ac842c168b0a4d3d61919687216dfc547976d853",
+  "original_requirements_lock": "experiments/multimodal_output_portfolio/control/renewal/torch_adapter_20261216/requirements_cpu.lock",
+  "numpy_profile_scope": "This Actions gate uses the original official 2.4.6 lock row. Historical local NumPy 2.3.5 observations are a different environment; neither of these new synthetic interface gates has executed yet. No old numerical result is rerun or claimed numerically equivalent.",
+  "installation": {
+    "isolated_new_venv": true,
+    "wheels_installed": [
+      "numpy"
+    ],
+    "torch_installed": false,
+    "require_hashes": true,
+    "no_deps": true,
+    "no_cache": true,
+    "pip_retries": 0,
+    "pip_socket_timeout_seconds": 30,
+    "wall_seconds": 240,
+    "deadline_includes_final_checks_and_initial_receipt": true,
+    "installation_is_not_scientific_compute": true
+  },
+  "original_gates": {
+    "integration": {
+      "runner_blob": "492c7ec0bd0cd9aa399ee9c264c8aa47b7b52951",
+      "verifier_blob": "d1b54c948194587cd59eef28bb5d0c1cbba7d157",
+      "groups": 5,
+      "wrapper_stub_cases": 7,
+      "real_short_stdlib_children": 3,
+      "simulated_phase_cases": 3,
+      "wall_seconds": 10,
+      "cpu_soft_hard_seconds": [
+        5,
+        6
+      ],
+      "child_address_space_bytes": 268435456,
+      "cleanup_seconds": 2
+    },
+    "scope": {
+      "runner_blob": "0ab2855213bb6aab69ac68291968d9773a071420",
+      "verifier_blob": "6bf854bb4f4f7da62b809bc9b5747561b051099b",
+      "cases": 20,
+      "positive": 5,
+      "negative": 15,
+      "wall_seconds": 15,
+      "cpu_soft_hard_seconds": [
+        8,
+        9
+      ],
+      "child_address_space_bytes": 1073741824,
+      "nice": 15,
+      "core_limit_bytes": 0,
+      "cleanup_seconds": 2,
+      "torch_imported_allowed": false,
+      "real_scientific_arrays_read": false
+    }
+  },
+  "wrapper_limits": {
+    "job_timeout_minutes": 10,
+    "format_phase_seconds": 90,
+    "each_gate_launcher_seconds": 30,
+    "gate_launcher_scope": "Source admission, original bounded runner process and receipt capture. The original 10-second and 15-second budgets are unchanged.",
+    "source_per_file_bytes": 262144,
+    "source_total_bytes": 2097152,
+    "log_bytes_per_stream_per_command": 262144,
+    "final_artifact_payload_bytes": 33554432,
+    "artifact_inventory_reserve_bytes": 2097152,
+    "final_artifact_envelope_is_not_a_filesystem_quota": true
+  },
+  "thread_environment": {
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "NUMEXPR_MAX_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "BLIS_NUM_THREADS": "1"
+  },
+  "cuda_visible_devices": "",
+  "execution_policy": {
+    "schedule": false,
+    "workflow_dispatch": false,
+    "trigger_only_exact_run_path": true,
+    "github_run_attempt_required": "1",
+    "automatic_retries": 0,
+    "rerun_old_T1_T8": false,
+    "execute_old_science": false,
+    "new_provider_allocation": false,
+    "source_and_workflow_commits_precede_trigger_commit": true,
+    "results_commit_must_not_change_trigger": true,
+    "independent_gates": "A failed integration gate does not suppress installation/scope when source and formatting preflights passed."
+  },
+  "artifact_contract": {
+    "source_and_protocol_files": 36,
+    "include_hidden_workflow": true,
+    "old_reference_science_sources_are_bytes_only": true,
+    "venv_not_uploaded": true,
+    "all_available_gate_artifacts_retained": true,
+    "failed_checkout_or_setup_can_prevent_complete_local_artifacts": true,
+    "actual_uploaded_zip_verified": false,
+    "zip_validation_required_after_download": true
+  },
+  "permission_review": {
+    "root_agents_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+    "additional_agents_in_workflow_and_experiment_ancestors": "No additional applicable AGENTS found in the fetched directories and explicit path reads.",
+    "rulesets_observation": [],
+    "required_workflows_modified": false
+  },
+  "static_status": {
+    "new_helper_python_ast": false,
+    "new_workflow_yaml_parse": false,
+    "new_gate_executions": 0,
+    "scientific_executions": 0,
+    "provider_requests": 0
+  },
+  "scientific_executions": 0,
+  "files": {
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/step_projection_recovery/priority_transport/audit_priority_step_projection.py": {
+      "bytes": 39541,
+      "sha256": "c73df1c2adce01e8d894fe2417c1d1f3e6bd6b82c2aaf9ce88e2b4a5f9c6805d",
+      "git_blob": "9dfee57483d4b97207d4634ebeb39d74004baf80"
+    },
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/step_projection_recovery/priority_transport/priority_science_evidence.py": {
+      "bytes": 16153,
+      "sha256": "f25e391d67efa627309bdac2535d6493c0eb7a7fc69b82cb6e1781349609c8ac",
+      "git_blob": "09091b537cf3d7fedcfc9c52787d1404d86789f1"
+    },
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/step_projection_recovery/priority_transport/priority_common.py": {
+      "bytes": 10494,
+      "sha256": "5d4a74a429bb453e4d863d6569c9cf762e70c3962c2e574e60fc08375ce01b4e",
+      "git_blob": "231891c56ecda616bd7601baa145a8c5b1f9e869"
+    },
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/step_projection_recovery/priority_transport/science_metrics.py": {
+      "bytes": 12499,
+      "sha256": "306f8ce973ecc7013d1477b841acbdb7d9d87727f8daade64fee35129607d995",
+      "git_blob": "0f2b664d79a049f735883f9dcf130db9068b8dd4"
+    },
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/step_projection_recovery/priority_transport/verify_priority_science_interface.py": {
+      "bytes": 21381,
+      "sha256": "97af0e751e3c35536e16cd3fb796b12d7cd881393a7a376beffca460006abef0",
+      "git_blob": "6bf854bb4f4f7da62b809bc9b5747561b051099b"
+    },
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/step_projection_recovery/priority_transport/references/frozen_inventory.json": {
+      "bytes": 26093,
+      "sha256": "fa3a594f21f21681ca3c93823dafb5a8bb37e1842801619951912f362296ff9c",
+      "git_blob": "daaae20f9e1340eec60b664b7e5addedf7de6a50"
+    },
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/step_projection_recovery/priority_transport/references/original_base_manifest.json": {
+      "bytes": 2155,
+      "sha256": "520ddcf4982d881eb9daa7b4fe6543830904ceb999d02b050e004acf12536c1d",
+      "git_blob": "fdeee5dca08ed32289772b54c0746501ae096de3"
+    },
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/step_projection_recovery/priority_transport/references/contract_derivation.json": {
+      "bytes": 2518,
+      "sha256": "856492a0197fea1eb97cbcd550e1e9271d9cdcb4751721c7ba8b636644155a1d",
+      "git_blob": "cc428dd7532f44b7751cdf5ea1e3644eb1a791d8"
+    },
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/step_projection_recovery/priority_transport/references/sources/source_manifest.json": {
+      "bytes": 3561,
+      "sha256": "12710d79c2158bbd1a8c2fb129adcb83fd87a4f9410e8cfcc0153e48d3d66ea7",
+      "git_blob": "748f3f661c36263132bfc49b665820759b04ae54"
+    },
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/step_projection_recovery/priority_transport/references/sources/PROTOCOL.md": {
+      "bytes": 15037,
+      "sha256": "32c5b7e28e8e4bbf8db328af90fddc97a1634cd8596b2f3568003abd4473c04d",
+      "git_blob": "a5a71fe604d19680fdabeb1573f50e167a059ec0"
+    },
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/step_projection_recovery/priority_transport/references/sources/run_generator_step_projection.py": {
+      "bytes": 27393,
+      "sha256": "527c5e06ec502814a62fb5e3fce1537733879acb1e8cde706ff86da6da498f3e",
+      "git_blob": "9002f5e822f51b359392649a680084c98b699365"
+    },
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/step_projection_recovery/priority_transport/references/sources/run_neural_portfolio.py": {
+      "bytes": 19981,
+      "sha256": "9ba7ff07db3a3666290b8911b6668cfae8aa93f387ed11ffc2ae860af7ec7804",
+      "git_blob": "c40eaff83cd2b9a83f28fa1ddec386145819872c"
+    },
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/step_projection_recovery/priority_transport/references/sources/projection_contract.py": {
+      "bytes": 4718,
+      "sha256": "cd730e1ccc81f5d620b4ebbbc271b3960fc654baffa161419a38f3fa3c7150a2",
+      "git_blob": "8345fc1ca53f24d7ab82bef4c4d2b79130e7dfc1"
+    },
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/step_projection_recovery/priority_transport/references/sources/legacy_generator_repair.py": {
+      "bytes": 47643,
+      "sha256": "1b9fc429d1c57f712790f743b56057157ff509f80a3160d914ff30f8b6ab2563",
+      "git_blob": "aed1e8c4103917bb2fa70508e1c74ba8096cd305"
+    },
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/step_projection_recovery/priority_transport/references/sources/step_projection.py": {
+      "bytes": 9698,
+      "sha256": "65ca4743a3ec350d7e81b32fee4287a89d0a4a7d8471d7afbf40124c3bc360c1",
+      "git_blob": "70023b431c4d5c8ccddbb625d43ee47c0a805041"
+    },
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/step_projection_recovery/priority_transport/references/sources/train_projection.py": {
+      "bytes": 10949,
+      "sha256": "0978083012220e1b8ce49a604f721153befa6e1e9d27a9e5f287082c68a2626b",
+      "git_blob": "9ace4ae38b3af878c8a728b0f091cae82ac38d41"
+    },
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/step_projection_recovery/priority_transport/references/sources/preflight_projection.py": {
+      "bytes": 7796,
+      "sha256": "a35571c22bb05be0fc46b079dff6bc5905e8415216ba569b54a1f1bc8a6e42b9",
+      "git_blob": "6a6c86da37b3489988a3a447ce2fca14527254ea"
+    },
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/step_projection_recovery/priority_transport/priority_writer.py": {
+      "bytes": 13175,
+      "sha256": "d0486a1e847da35e97f0100418b4df15e06ccd8d45a2d6b7c873432c1d08d46a",
+      "git_blob": "10a93c1b6263b6bbd450ce9df4c0b696c1837715"
+    },
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/step_projection_recovery/priority_transport/provider_export_mirror.py": {
+      "bytes": 9889,
+      "sha256": "222a86b7b484dc2e65304ba04f15893f759e19392c9cf10889e849b421c7f185",
+      "git_blob": "7779e1ca63ca68eb3350a1e30b3e5dda69c3b7ac"
+    },
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/step_projection_recovery/priority_transport/priority_phase.py": {
+      "bytes": 5614,
+      "sha256": "20baba3f3f348a419fc113b807783d2afa8e0548584d8139b6d3b52800144d71",
+      "git_blob": "b6e6ffa8e1fad77d9f23b217582d38409198567e"
+    },
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/step_projection_recovery/priority_transport/cloud_priority_wrapper_template.py": {
+      "bytes": 11672,
+      "sha256": "dfeb21502554de2239d016250cd079e6c14a54e42e003588877e3d16bcdcbf03",
+      "git_blob": "8915fd8f1a14b87e5c1377d446843f3ec7b045c3"
+    },
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/step_projection_recovery/priority_transport/verify_priority_integration.py": {
+      "bytes": 17600,
+      "sha256": "c38373649a844dc661504fa692b81c63db67aa06cbaf6b96b91bcd2c41c62dc6",
+      "git_blob": "d1b54c948194587cd59eef28bb5d0c1cbba7d157"
+    },
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/step_projection_recovery/priority_transport/run_priority_integration_bounded.py": {
+      "bytes": 13049,
+      "sha256": "83f2df0b42c3f644ce6a3c0cb4c627245e630947784a49a6c287d4f56c2f5ede",
+      "git_blob": "492c7ec0bd0cd9aa399ee9c264c8aa47b7b52951"
+    },
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/step_projection_recovery/priority_transport/run_priority_science_interface_bounded.py": {
+      "bytes": 16544,
+      "sha256": "34246b6a4b2959ad0a5f0d8f4f68d227d0e0e6ba309663b3094560325b86974e",
+      "git_blob": "0ab2855213bb6aab69ac68291968d9773a071420"
+    },
+    "justfile": {
+      "bytes": 7838,
+      "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+      "git_blob": "a215a76cf407ace9715bca39c20497014e7dd4dc"
+    },
+    "scripts/format.py": {
+      "bytes": 18117,
+      "sha256": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5",
+      "git_blob": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb"
+    },
+    "codex-rs/rust-toolchain.toml": {
+      "bytes": 78,
+      "sha256": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380",
+      "git_blob": "917d2492264a35bc9c0feaef41878d8825870866"
+    },
+    "experiments/multimodal_output_portfolio/control/renewal/torch_adapter_20261216/requirements_cpu.lock": {
+      "bytes": 2726,
+      "sha256": "3de3095b88055a3f36418d27e007c579f18bb4f04548ec84f0232b8cfb69184c",
+      "git_blob": "289f1d16a94510d97255b08926dca12d01303c1f"
+    },
+    "AGENTS.md": {
+      "bytes": 22519,
+      "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480",
+      "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a"
+    },
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/step_projection_recovery/priority_transport/priority_interfaces_ci.py": {
+      "bytes": 12167,
+      "sha256": "1a5ba71190486700ab8128de80858c873d67cf946d20afa01cc03846be1421bd",
+      "git_blob": "871800b9d05ccd4e28269892aaf248a06370d091"
+    },
+    ".github/workflows/ndu-priority-interfaces-engineering.yml": {
+      "bytes": 5259,
+      "sha256": "c5fb08e734b25a5ce20840a73e75220ae48399552798b5053b3d081882e5f6ff",
+      "git_blob": "6799ada1f4ba6682faea24112ea29d2f95a473c9"
+    },
+    "scripts/just-shell.py": {
+      "bytes": 2030,
+      "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9",
+      "git_blob": "bb2db6ebc4312a301ee39d2793fde16289d046d8"
+    },
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/step_projection_recovery/priority_transport/PRIORITY_INTEGRATION_GATE_ZH.md": {
+      "bytes": 7555,
+      "sha256": "ff382380bb2af6d48cca64d4e87178977f5a33f1ee0533225004f04441c91a5c",
+      "git_blob": "3784756e2c57fb34536bfa50d1b8e6d501f74149"
+    },
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/step_projection_recovery/priority_transport/priority_integration_source_manifest.json": {
+      "bytes": 2670,
+      "sha256": "9fb65098b5d3e9103b3fd2219437f8d4224b1e5c351e56ace535a067a7bb8ef8",
+      "git_blob": "cdd04e16dae1a4ce0831bd14aa3db6d69e791be9"
+    },
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/step_projection_recovery/priority_transport/SCOPED_SCIENCE_INTERFACE_GATE_ZH.md": {
+      "bytes": 8392,
+      "sha256": "f3e32bea75e1c07d5c7506096ad239c9ff0f1e409a0d17097a0515ba99805ec3",
+      "git_blob": "53255c16b4e7f3ee49ef57b01bcf88cbc76f8a20"
+    },
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/step_projection_recovery/priority_transport/scoped_science_interface_source_manifest.json": {
+      "bytes": 5383,
+      "sha256": "1409b1590ee9494399167cb3c19e974a64cf9a290d04c956b65390ba25278977",
+      "git_blob": "a580c1e29d169db1b859c6657fe79dfafd4c0d5c"
+    }
+  }
+}
