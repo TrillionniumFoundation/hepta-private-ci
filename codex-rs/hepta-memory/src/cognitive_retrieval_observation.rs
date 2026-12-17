@@ -268,12 +268,32 @@ impl CognitiveStore {
             )
             .await?;
         let channel_inputs = [
-            (RetrievalChannel::MemoryFts, memory.values.as_slice(), memory.limit),
+            (
+                RetrievalChannel::MemoryFts,
+                memory.values.as_slice(),
+                memory.limit,
+            ),
             (RetrievalChannel::EntityFts, entity.as_slice(), seeds.limit),
-            (RetrievalChannel::GraphOneHop, graph.values.as_slice(), graph.limit),
-            (RetrievalChannel::Recency, recency.values.as_slice(), recency.limit),
-            (RetrievalChannel::Causal, causal.values.as_slice(), causal.limit),
-            (RetrievalChannel::Procedural, procedural.values.as_slice(), procedural.limit),
+            (
+                RetrievalChannel::GraphOneHop,
+                graph.values.as_slice(),
+                graph.limit,
+            ),
+            (
+                RetrievalChannel::Recency,
+                recency.values.as_slice(),
+                recency.limit,
+            ),
+            (
+                RetrievalChannel::Causal,
+                causal.values.as_slice(),
+                causal.limit,
+            ),
+            (
+                RetrievalChannel::Procedural,
+                procedural.values.as_slice(),
+                procedural.limit,
+            ),
             (
                 RetrievalChannel::ContradictionSupport,
                 contradiction.values.as_slice(),

@@ -18,5 +18,10 @@ pub fn cognitive_retrieval_rank(
     output: &mut [u8],
     workspace: &mut [u8],
 ) -> Result<u32, NativeAbiError> {
-    borrowed::invoke(codex_hia_cognitive_retrieval_rank, source, output, workspace)
+    borrowed::invoke(
+        codex_hia_cognitive_retrieval_rank,
+        source,
+        output,
+        workspace,
+    )
 }

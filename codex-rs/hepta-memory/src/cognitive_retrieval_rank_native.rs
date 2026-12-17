@@ -73,7 +73,11 @@ fn rank_with(
         .map(|(index, key)| (key.clone(), index as u64))
         .collect::<BTreeMap<_, _>>();
     let mut source = Vec::with_capacity(
-        HEADER_BYTES + channels.iter().map(|(_, keys, _)| keys.len() * 8).sum::<usize>(),
+        HEADER_BYTES
+            + channels
+                .iter()
+                .map(|(_, keys, _)| keys.len() * 8)
+                .sum::<usize>(),
     );
     source.extend_from_slice(&1_u64.to_le_bytes());
     source.extend_from_slice(&(keys.len() as u64).to_le_bytes());
