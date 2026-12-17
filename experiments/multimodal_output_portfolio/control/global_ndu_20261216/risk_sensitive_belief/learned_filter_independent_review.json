@@ -1,0 +1,19 @@
+{
+  "schema": "hepta.learned-filter-regret.independent-static-review.v1",
+  "reviewer": "repo_audit",
+  "proof_git_blob": "33e4b4f4c99a1287f76f47c3bf3aaa958a9bb3a9",
+  "proof_sha256": "a7b7018461cb32cf4da1037a4f473718bc83bff8d1d1e2c04c0ace38adb7934d",
+  "review_scope": "Complete 384-line proof read. Deterministic mathematical error contracts and six analytic boundary examples; no oracle, model, sampling, training or code execution.",
+  "checks": [
+    "Common admissible future observation-tree class, zero-probability history extension and pasting permit the lower-envelope TV bound without claiming a fixed belief-feedback network is linear.",
+    "The actual history-dependent policy residual is bounded by min(L,2 L TV+2 e+epsilon); constants two for filtering and critic errors have valid two-action witnesses.",
+    "Conditional m_k Z*_k telescoping uses the deployed policy's physical history law, exact risk filtering and a single terminal payment; history dependence of the approximate filter does not invalidate it.",
+    "The root partition gap is converted through log(1+B/lower_Z0)/eta0; reward-unit cap, eta0=0 branch and common-root versus averaged-conditional objectives are distinguished.",
+    "Discount identity cancels reward-location constants, and the suffix-width sum has the stated w/(1-beta)^2+g/(1-beta) bound. Critic/control residuals still require separate weighted summability.",
+    "A learned optimal-critic claim is not inferred from a small old-policy rollout-critic error. Arbitrary shared neural policy classes are not assumed closed under branchwise optimal pasting.",
+    "Finite-particle TV failure, support mismatch for approximate filters, and the complete future-tree function-class IPM alternative are correctly scoped."
+  ],
+  "statistical_scope": "The proof states deterministic error conditions on all required deployed histories/actions. It does not claim such a simultaneous statistical event has been obtained. Additional training-data and adaptive-query confidence contracts were discussed separately and are not part of this frozen proof.",
+  "blocking_findings": [],
+  "result": "complete_static_review_no_blocking_finding"
+}

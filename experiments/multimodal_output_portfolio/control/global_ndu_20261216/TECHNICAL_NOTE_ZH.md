@@ -931,3 +931,24 @@ static STOP又节省policy费用，bounded logits不能表示确定STOP，因而
 新的训练研究须冻结外部targets/评分、偏好及费用；joint encoder/core/decoder学习不能通过改写自己的分数获得结论。
 实际多模态输入还须核对预训练encoder的真实坐标空间；相同维度不代表可以互换。
 默认STOP及bias-only方向保留为负对照；已验收工程和真实自然媒体泛化分别报告。
+
+## 24. 学习后验误差怎样变成真实控制损失
+
+[完整近似filter定理](risk_sensitive_belief/LEARNED_FILTER_REGRET_ZH.md)使用共同可行的未来观察策略树族。
+每棵固定树的suffix partition对起始隐藏测度线性，完整最优值是这些线性式的inf。
+若suffix指数回报幅宽为L_k，则最优值及每个最优动作值的后验TV模量不超过L_k。
+
+对实际history-dependent部署策略q，后验误差eps_u、最优动作critic误差e和实际动作残差eps_control给出
+
+`A*_k <= min(L_k, 2 L_k eps_u + 2 e + eps_control)`。
+
+真实物理历史下的m_k Z*_k条件期望逐步telescoping，得到
+`Zq_0-Z*_0 = E_q sum m_k A*_k`。
+同一个真实终端支付不额外添加终端误差；固定环境之外的encoder/decoder改动要另计。
+若右侧上界为B，则根CE regret不超过`log(1+B/lower_Z0)/eta0`。
+折扣已在eta_k和风险前缀中，不能再重复乘gamma_k；均值目标和极小eta分支另处理。
+
+该结论需要实际新策略历史上的误差，而非旧训练分布平均loss。
+有限粒子与无原子后验的TV恒为1；可改用完整未来树函数类的IPM，只有额外统一Lipschitz时才有W1替换。
+近似posterior的稀有支持也不自动由实际物理观察覆盖。六个解析边界保留这些限制，
+本补遗经过两名审阅者全文核对，没有新增oracle、抽样或训练。

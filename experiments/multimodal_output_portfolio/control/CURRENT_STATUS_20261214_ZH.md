@@ -1,8 +1,8 @@
 # 递归 NDU、多输出生成与实际执行：当前状态
 
-## 2026-12-17 04:09 纽约：本轮实际进展
+## 2026-12-17 04:18 纽约：本轮实际进展
 
-状态整理时间：2026-12-17 09:08:52 UTC。原始观测、源码、失败和实际执行分别保存。完整联合轨迹梯度、预算/STOP、固定环境策略改进已接上风险信息状态；同时查明默认 actor 的 STOP 占优与自评分退化。真实自然媒体质量、原 Colab 数据回收和后续原生 gate 继续按证据推进。尚未声明完成 20 小时或关闭全部研究缺口。
+状态整理时间：2026-12-17 09:18:44 UTC。原始观测、源码、失败和实际执行分别保存。完整联合轨迹梯度、预算/STOP、固定环境策略改进已接上风险信息状态；同时查明默认 actor 的 STOP 占优与自评分退化。真实自然媒体质量、原 Colab 数据回收和后续原生 gate 继续按证据推进。尚未声明完成 20 小时或关闭全部研究缺口。
 
 ### 研究结论与仓库基线
 
@@ -41,7 +41,7 @@
 
 策略改进的单次七组 oracle 已完整保存：旧 partition 19/16，一次 Gibbs 改进后134/135，有限树最优3/4；正确正权重差−421/2160与错误普通occupancy−23/135明确不同。共享参数投影的平均loss下降仍可能让root目标变差，反例保留。当前定理固定生成环境，只更新策略；147参数模型中对应policy slice42:127，其余部分联合训练需重新评价环境与目标。
 
-部分可观测证明和四组oracle已推：已观察的阶段费用加充分状态可使用普通后验；隐藏中间奖励则可能需要风险加权后验。正确更新区分physical观察分母与参考测度，质量不从价值或性能差分中消失。四组唯一实际运行0.116143秒、1CPU/256MiB/10秒，Decimal80/120差1.536e-79以下；未训练或重复执行。近似filter/critic/control到root regret的新桥接证明正在独立审阅。
+部分可观测证明和四组oracle已推：已观察的阶段费用加充分状态可使用普通后验；隐藏中间奖励则可能需要风险加权后验。正确更新区分physical观察分母与参考测度，质量不从价值或性能差分中消失。四组唯一实际运行0.116143秒、1CPU/256MiB/10秒，Decimal80/120差1.536e-79以下；未训练或重复执行。近似filter/critic/control到root regret的[完整证明](global_ndu_20261216/risk_sensitive_belief/LEARNED_FILTER_REGRET_ZH.md)现已通过双重全文静审：真实新策略的风险质量加权误差，经log界进入根CE；不把有限粒子当作TV收敛。该证明没有新增实验。
 
 默认decoder的20个系数给出全状态质量上下界，因此在原费用和gamma=.9下，一次refinement的最佳可能未来仍比立即learned STOP至少差0.031615；bounded logits又不能表示确定STOP。全147维若优化内部G，四个decoder bias存在不改动作law即可抬分的方向。原模型保留为工程和解析负对照；实际训练须声明固定外部target/score和非平凡可达收益，不能把自评分提升当输出质量。
 
@@ -59,7 +59,7 @@
 
 CLIP v4完整932,768,134字节文件当前存在、SHA匹配，[原件记录](real_backbone/muni_natural_quality/audit/clip_recovery_20261217/canonical_clip_recovery_v4.json)已推。本轮没有重下CLIP。原CPU环境metadata是Python3.14.4/Torch2.14.1+cpu，实际import仍由独立admission确认。
 
-MUNI原1,315,848,919字节checkpoint缓存缺失。本轮首次恢复在263.787秒、97,517,568字节处peer reset。随后v2在1585.810秒再次peer reset，真实exit4/timed_out=false，保留612,368,384字节及完整SHA。两次失败和全部原始日志均保留。[v3前瞻修复](real_backbone/muni_natural_quality/audit/muni_range_recovery_20261217_v3/PROTOCOL.md)把单次range降为16MiB，固定同一asset/最终SHA/单一cache文件，仍零自动重试、source3600s/supervisor3660s、1CPU512MiB。唯一新job `1a2833ba86f-774e-12c2` 已启动；后续只读status/read暂返回INVALID_ARGUMENT，尚未确认终态，不重新launch。v3会先独立全量重哈希既有prefix，才允许追加网络字节。
+MUNI原1,315,848,919字节checkpoint缓存缺失。本轮首次恢复在263.787秒、97,517,568字节处peer reset。随后v2在1585.810秒再次peer reset，真实exit4/timed_out=false，保留612,368,384字节及完整SHA。两次失败和全部原始日志均保留。[v3前瞻修复](real_backbone/muni_natural_quality/audit/muni_range_recovery_20261217_v3/PROTOCOL.md)把单次range降为16MiB，固定同一asset/最终SHA/单一cache文件，仍零自动重试、source3600s/supervisor3660s、1CPU512MiB。唯一新job `1a2833ba86f-774e-12c2` 已启动；直接只读status/read曾返回INVALID_ARGUMENT；改用支持的异步原payload读取后，09:14确认原job仍running，终态尚未观察，不重新launch。v3会先独立全量重哈希既有prefix，才允许追加网络字节。
 
 原自然v2的18份完整源码与合同现已按原字节恢复到[muni_natural_features](real_backbone/muni_natural_features/README.md)，每份SHA/Git身份和Python AST已实际核验。八张照片、stats与既有成功inventory继续使用原合同；固定36计划、3seed、mean/sampled、matched/shifted、1/7/25步Euler，300s/360s/4GiB CPU，资产完整后先admission再执行。当前没有本轮自然forward结果。identity-copy目标可直接取得，该试验是自然feature机制pilot，不等于像素生成、持出泛化或NDU控制最优性。
 
