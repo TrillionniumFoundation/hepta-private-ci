@@ -26,12 +26,15 @@ use sqlx::TypeInfo;
 use sqlx::ValueRef;
 
 use super::CognitiveCommitGate;
+use super::CognitiveRecoveryPublication;
 use super::CognitiveStore;
 use super::CognitiveStoreError;
 use super::CognitiveStoreOpenGuard;
 use super::REQUIRED_SCHEMA_OBJECTS;
 use super::REQUIRED_SCHEMA_ORACLE_SHA256;
 use super::protect_database_file;
+use super::publication::RecoveryPublication;
+#[cfg(test)]
 use super::publish_active_database;
 use super::recovered_database_filename;
 use super::resolve_active_database_path;
@@ -133,11 +136,60 @@ impl CognitiveStore {
     /// independent production-authority verification. Activation is one atomic
     /// pointer rename; the predecessor database is left untouched.
     /// Platforms without the retained-descriptor backend cannot recover a writer.
+    ///
+    /// Compatibility boundary: the verifier is re-read before publication, but
+    /// a successful read does not fence concurrent external revocation through
+    /// rename. Product hosts needing that ordering must use
+    /// `open_with_recovery_guarded`; there is no automatic guarded fallback.
     pub async fn open_with_recovery<V>(
         layout: &HeptaAgentLayout,
         requirement: CognitiveRecoveryRequirement<'_>,
         authority: &ProductionAuthorityLease,
         verifier: &V,
+    ) -> Result<Self, CognitiveRecoveryError>
+    where
+        V: ProductionAuthorityVerifier + ?Sized,
+    {
+        Self::open_recovery(
+            layout,
+            requirement,
+            authority,
+            verifier,
+            RecoveryPublication::VerifierOnly,
+        )
+        .await
+    }
+
+    /// Recover with a signed, exact-candidate, single-use publication effect.
+    /// The external host must coordinate lease revocation with the supplied
+    /// final-use owner. Its active-effect fence spans rename and directory
+    /// fsync; missing/invalid grants fail closed without using the legacy path.
+    pub async fn open_with_recovery_guarded<V>(
+        layout: &HeptaAgentLayout,
+        requirement: CognitiveRecoveryRequirement<'_>,
+        authority: &ProductionAuthorityLease,
+        verifier: &V,
+        publication: CognitiveRecoveryPublication<'_>,
+    ) -> Result<Self, CognitiveRecoveryError>
+    where
+        V: ProductionAuthorityVerifier + ?Sized,
+    {
+        Self::open_recovery(
+            layout,
+            requirement,
+            authority,
+            verifier,
+            RecoveryPublication::Guarded(publication),
+        )
+        .await
+    }
+
+    async fn open_recovery<V>(
+        layout: &HeptaAgentLayout,
+        requirement: CognitiveRecoveryRequirement<'_>,
+        authority: &ProductionAuthorityLease,
+        verifier: &V,
+        publication: RecoveryPublication<'_>,
     ) -> Result<Self, CognitiveRecoveryError>
     where
         V: ProductionAuthorityVerifier + ?Sized,
@@ -161,8 +213,12 @@ impl CognitiveStore {
                     "cognitive recovery root is redirected".to_string(),
                 )
             })?;
-        let exclusive_guard = CognitiveStoreOpenGuard::acquire_exclusive(&canonical_root)
-            .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?;
+        // Keep the outer owner alive through error reconciliation as well as
+        // publication. The candidate future must not consume the only guard.
+        let exclusive_guard = std::sync::Arc::new(
+            CognitiveStoreOpenGuard::acquire_exclusive(&canonical_root)
+                .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?,
+        );
         let source_path = resolve_active_database_path(&canonical_root)
             .map_err(|error| CognitiveRecoveryError::Indeterminate(error.to_string()))?;
         let sqlite_home = AbsolutePathBuf::try_from(canonical_root.clone())
@@ -283,6 +339,15 @@ impl CognitiveStore {
                         "recovered generation changed during checkpoint/reopen".to_string(),
                     ));
                 }
+                // Entry admission predates asynchronous verification and
+                // checkpointing. Revalidate at the actual activation boundary;
+                // refusal closes this private pool before candidate cleanup.
+                verifier
+                    .verify(authority, layout.agent_id())
+                    .map_err(CognitiveRecoveryError::AccessDenied)?;
+                authority
+                    .validate_for_agent(layout.agent_id())
+                    .map_err(|error| CognitiveRecoveryError::AccessDenied(error.to_string()))?;
                 Ok(())
             }
             .await;
@@ -291,8 +356,12 @@ impl CognitiveStore {
                 return Err(error);
             }
 
-            publish_active_database(&canonical_root, &candidate)
-                .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?;
+            if let Err(error) =
+                publication.publish(&canonical_root, &candidate, expected, authority, verifier)
+            {
+                pool.close().await;
+                return Err(error);
+            }
             // Keep the recovery fence exclusive for this recovered writer
             // generation. Callers that need additional handles clone this
             // store; reopening by path would otherwise create a second writer
@@ -305,7 +374,7 @@ impl CognitiveStore {
                 owner_agent_id: layout.agent_id().clone(),
                 path: candidate.clone(),
                 commit_gate,
-                _open_guard: Some(std::sync::Arc::new(exclusive_guard)),
+                _open_guard: Some(std::sync::Arc::clone(&exclusive_guard)),
             })
         }
         .await;
@@ -326,6 +395,8 @@ fn reconcile_failed_recovery_candidate(
     candidate: &std::path::Path,
     error: CognitiveRecoveryError,
 ) -> CognitiveRecoveryError {
+    #[cfg(all(test, unix))]
+    super::publication::tests::before_candidate_reconciliation(root);
     // A pointer rename can succeed while the following directory fsync reports
     // an error. In that state publication durability is unknown: never launder
     // it into ordinary Unavailable and never delete the possibly-active

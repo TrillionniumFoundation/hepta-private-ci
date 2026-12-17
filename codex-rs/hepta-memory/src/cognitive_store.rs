@@ -3,7 +3,6 @@ use std::fs;
 use std::fs::File;
 use std::fs::OpenOptions;
 use std::io::Read;
-use std::io::Write;
 use std::path::Path;
 use std::path::PathBuf;
 use std::sync::Arc;
@@ -64,6 +63,11 @@ pub(crate) use gate::CognitiveCommitGate;
 #[path = "cognitive_checkpoint_bind.rs"]
 mod checkpoint_bind;
 
+#[path = "cognitive_store_publication.rs"]
+mod publication;
+pub use publication::CognitiveRecoveryGrantProvider;
+pub use publication::CognitiveRecoveryPublication;
+
 #[path = "cognitive_store_recovery.rs"]
 mod recovery;
 #[cfg(windows)]
@@ -82,6 +86,10 @@ const COGNITIVE_RECOVERED_DB_PREFIX: &str = "cognitive_recovered_v1_";
 static MIGRATOR: sqlx::migrate::Migrator = sqlx::migrate!("./migrations");
 
 const REQUIRED_SCHEMA_OBJECTS: &[(&str, &str)] = &[
+    ("replay_grant_effect_v1", "table"),
+    ("replay_grant_effect_v1_no_replace", "trigger"),
+    ("replay_grant_effect_v1_no_update", "trigger"),
+    ("replay_grant_effect_v1_no_delete", "trigger"),
     ("cognitive_objective_sender_requests", "table"),
     ("cognitive_objective_sender_requests_no_update", "trigger"),
     ("cognitive_objective_sender_requests_no_delete", "trigger"),
@@ -258,7 +266,7 @@ const REQUIRED_SCHEMA_OBJECTS: &[(&str, &str)] = &[
     ),
 ];
 const REQUIRED_SCHEMA_ORACLE_SHA256: &str =
-    "2b8f272f51d99825f6a2e87ec015215017851bb1c1199b54bbc6d44301ca64b1";
+    "1da33d701c2e6d0e538f8a825e3eddebef19513d7a6cb9d9e28cefea606174cc";
 
 #[derive(Debug, thiserror::Error)]
 pub enum CognitiveStoreError {
@@ -1735,80 +1743,7 @@ pub(crate) fn publish_active_database(
     root: &Path,
     database: &Path,
 ) -> Result<(), CognitiveStoreError> {
-    if database.parent() != Some(root) {
-        return Err(CognitiveStoreError::Invalid(
-            "recovered cognitive database must remain in the private root".to_string(),
-        ));
-    }
-    let file_name = database
-        .file_name()
-        .and_then(|value| value.to_str())
-        .filter(|value| valid_recovered_database_filename(value))
-        .ok_or_else(|| {
-            CognitiveStoreError::Invalid(
-                "recovered cognitive database has an invalid generation name".to_string(),
-            )
-        })?;
-    let pointer = root.join(COGNITIVE_ACTIVE_DB_POINTER);
-    let generation = file_name
-        .strip_prefix(COGNITIVE_RECOVERED_DB_PREFIX)
-        .and_then(|value| value.strip_suffix(".sqlite3"))
-        .unwrap_or("invalid");
-    let temporary = root.join(format!(
-        "{COGNITIVE_ACTIVE_DB_POINTER}.tmp-{}-{}",
-        std::process::id(),
-        &generation[..generation.len().min(16)]
-    ));
-
-    #[cfg(unix)]
-    let mut file = {
-        use std::os::unix::fs::OpenOptionsExt;
-        OpenOptions::new()
-            .write(true)
-            .create_new(true)
-            .mode(0o600)
-            .custom_flags(libc::O_CLOEXEC | libc::O_NOFOLLOW)
-            .open(&temporary)
-            .map_err(|error| {
-                unavailable(format!(
-                    "open cognitive active pointer temporary file: {error}"
-                ))
-            })?
-    };
-    #[cfg(not(unix))]
-    let mut file = OpenOptions::new()
-        .write(true)
-        .create_new(true)
-        .open(&temporary)
-        .map_err(|error| {
-            unavailable(format!(
-                "open cognitive active pointer temporary file: {error}"
-            ))
-        })?;
-
-    let result = (|| {
-        file.write_all(file_name.as_bytes()).map_err(|error| {
-            unavailable(format!("write cognitive active pointer payload: {error}"))
-        })?;
-        file.write_all(b"\n").map_err(|error| {
-            unavailable(format!(
-                "write cognitive active pointer terminator: {error}"
-            ))
-        })?;
-        file.sync_all().map_err(|error| {
-            unavailable(format!(
-                "sync cognitive active pointer temporary file: {error}"
-            ))
-        })?;
-        fs::rename(&temporary, &pointer)
-            .map_err(|error| unavailable(format!("rename cognitive active pointer: {error}")))?;
-        sync_cognitive_directory(root)?;
-        Ok(())
-    })();
-    if result.is_err() {
-        let _ = fs::remove_file(&temporary);
-    }
-    result
+    publication::PreparedActiveDatabase::prepare(root, database)?.publish()
 }
 
 #[cfg(windows)]

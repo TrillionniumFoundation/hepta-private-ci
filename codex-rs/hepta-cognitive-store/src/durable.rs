@@ -12,6 +12,8 @@ pub const DURABLE_SINGLE_WRITER: bool = true;
 pub use codex_hepta_memory::CognitiveAccess;
 pub use codex_hepta_memory::CognitiveRecoveryAnchor;
 pub use codex_hepta_memory::CognitiveRecoveryError;
+pub use codex_hepta_memory::CognitiveRecoveryGrantProvider;
+pub use codex_hepta_memory::CognitiveRecoveryPublication;
 pub use codex_hepta_memory::CognitiveRecoveryRequirement;
 pub use codex_hepta_memory::CognitiveScope;
 pub use codex_hepta_memory::CognitiveStore as DurableCognitiveStore;

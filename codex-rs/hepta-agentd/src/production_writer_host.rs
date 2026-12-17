@@ -48,6 +48,9 @@ pub use protected_host::AgentdProtectedCheckpointInputs;
 #[path = "production_writer_reconcile.rs"]
 mod reconcile;
 
+#[path = "production_writer_recovery.rs"]
+mod recovery;
+
 /// Externally owned grant source. Agentd asks for a grant bound to the exact
 /// FinalUseBinding; it never receives or constructs the issuer signing key.
 /// Implementations must bound their synchronous work. The original host runs
@@ -292,6 +295,8 @@ impl AgentdProductionWriterHost {
     /// bind the recovered generation to the same externally verified authority
     /// lease used by the production writer. Recovery keeps its exclusive store
     /// fence for the lifetime of the returned writer generation.
+    /// This compatibility entry rechecks the verifier before publication. Use
+    /// open_with_recovery_guarded to coordinate revocation through FinalUse.
     pub async fn open_with_recovery(
         config: &AgentdConfig,
         requirement: CognitiveRecoveryRequirement<'_>,
@@ -333,7 +338,7 @@ impl AgentdProductionWriterHost {
         .await
     }
 
-    // Both callers retain the original config File and verifier before their
+    // All callers retain the original config File and verifier before their
     // first verification or database await. Accept that same retained verifier;
     // this private seam never accepts an ordinary writable store from callers.
     async fn from_recovered_store(
