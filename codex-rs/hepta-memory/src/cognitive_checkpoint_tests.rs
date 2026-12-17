@@ -402,3 +402,6 @@ mod gate_interleaving_tests;
 
 #[path = "cognitive_checkpoint_retained_operation_tests.rs"]
 mod retained_operation_tests;
+
+#[path = "cognitive_checkpoint_hos2_retirement_tests.rs"]
+mod hos2_retirement_tests;
