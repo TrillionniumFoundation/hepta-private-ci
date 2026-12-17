@@ -1591,3 +1591,7 @@ fn observe_event(
 #[cfg(test)]
 #[path = "native_app_server_tests.rs"]
 mod tests;
+
+#[cfg(all(test, unix))]
+#[path = "native_retrieval_learning_tests.rs"]
+mod retrieval_learning_tests;
