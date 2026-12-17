@@ -398,7 +398,12 @@ jobs:
 
       - name: Verify tracked sources before Clippy
         shell: bash
-        run: git -C "${GITHUB_WORKSPACE}" diff --exit-code HEAD --
+        run: |
+          set -euo pipefail
+          test "$(git --no-replace-objects -C "${GITHUB_WORKSPACE}" rev-parse HEAD)" = "${GITHUB_SHA}"
+          git --no-replace-objects -C "${GITHUB_WORKSPACE}" diff --exit-code --quiet
+          git --no-replace-objects -C "${GITHUB_WORKSPACE}" diff --cached --exit-code --quiet
+          git --no-replace-objects -C "${GITHUB_WORKSPACE}" rev-parse HEAD 'HEAD^{tree}'
 
       - name: cargo clippy
         run: cargo clippy --locked --target ${{ matrix.target }} --tests --profile ${{ matrix.profile }} --timings -- -D clippy::correctness -D clippy::await_holding_lock -D clippy::await_holding_invalid_type
@@ -406,7 +411,12 @@ jobs:
       - name: Verify tracked sources after Clippy
         if: always() && !cancelled()
         shell: bash
-        run: git -C "${GITHUB_WORKSPACE}" diff --exit-code HEAD --
+        run: |
+          set -euo pipefail
+          test "$(git --no-replace-objects -C "${GITHUB_WORKSPACE}" rev-parse HEAD)" = "${GITHUB_SHA}"
+          git --no-replace-objects -C "${GITHUB_WORKSPACE}" diff --exit-code --quiet
+          git --no-replace-objects -C "${GITHUB_WORKSPACE}" diff --cached --exit-code --quiet
+          git --no-replace-objects -C "${GITHUB_WORKSPACE}" rev-parse HEAD 'HEAD^{tree}'
 
       - name: Upload Cargo timings (clippy)
         if: always()
