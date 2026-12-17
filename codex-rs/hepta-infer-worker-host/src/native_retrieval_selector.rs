@@ -28,7 +28,9 @@ pub(super) async fn retain_acknowledged_selector(
     let selector = validated_selector(snapshot, acknowledgment)?;
     selector
         .map(|selector| {
-            control.retain_native_retrieval_selector(token, native_selector(selector)).map_err(Into::into)
+            control
+                .retain_native_retrieval_selector(token, native_selector(selector))
+                .map_err(Into::into)
         })
         .transpose()
 }
@@ -50,7 +52,9 @@ fn validated_selector(
             return Err("retrieval ACK exposure differs from the actual context".into());
         }
         let expected = (!snapshot.items.is_empty())
-            .then(|| serde_json::to_vec(snapshot).map(|bytes| Digest32::of_bytes(&bytes).to_string()))
+            .then(|| {
+                serde_json::to_vec(snapshot).map(|bytes| Digest32::of_bytes(&bytes).to_string())
+            })
             .transpose()?;
         if selector.published_context_digest != expected {
             return Err("retrieval ACK does not bind the exact serialized owner context".into());
@@ -59,7 +63,9 @@ fn validated_selector(
     Ok(acknowledgment.retrieval_assignment)
 }
 
-fn native_selector(value: CognitiveRetrievalAssignmentSelectorV1) -> NativeRetrievalAssignmentSelectorV1 {
+fn native_selector(
+    value: CognitiveRetrievalAssignmentSelectorV1,
+) -> NativeRetrievalAssignmentSelectorV1 {
     NativeRetrievalAssignmentSelectorV1 {
         schema_version: value.schema_version,
         owner_agent_id: value.owner_agent_id.to_string(),
@@ -78,7 +84,9 @@ fn native_selector(value: CognitiveRetrievalAssignmentSelectorV1) -> NativeRetri
     }
 }
 
-fn owner_selector(value: &NativeRetrievalAssignmentSelectorV1) -> Result<CognitiveRetrievalAssignmentSelectorV1> {
+fn owner_selector(
+    value: &NativeRetrievalAssignmentSelectorV1,
+) -> Result<CognitiveRetrievalAssignmentSelectorV1> {
     let selector = CognitiveRetrievalAssignmentSelectorV1 {
         schema_version: value.schema_version,
         owner_agent_id: codex_hepta_contracts::AgentId::parse(&value.owner_agent_id)?,

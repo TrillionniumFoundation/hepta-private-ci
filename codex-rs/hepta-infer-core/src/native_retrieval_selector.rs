@@ -85,8 +85,7 @@ impl NativeRetrievalAssignmentSelectorV1 {
         identity.extend_from_slice(&self.owner_generation.to_be_bytes());
         identity.extend_from_slice(&self.original_request_id.to_be_bytes());
         identity.extend_from_slice(publication.as_array());
-        if self.record_id
-            != format!("retrieval-assignment-v2:{}", Digest32::of_bytes(&identity))
+        if self.record_id != format!("retrieval-assignment-v2:{}", Digest32::of_bytes(&identity))
             || self.episode_id
                 != format!(
                     "retrieval-episode-v2:{}:{}",
@@ -125,7 +124,10 @@ pub(super) struct NativeRetrievalBindingV1 {
 }
 
 impl NativeRetrievalBindingV1 {
-    fn new(record: &NativeRunRecord, selector: NativeRetrievalAssignmentSelectorV1) -> Result<Self, Error> {
+    fn new(
+        record: &NativeRunRecord,
+        selector: NativeRetrievalAssignmentSelectorV1,
+    ) -> Result<Self, Error> {
         selector.validate_for(record)?;
         let dispatch = record.dispatch.as_ref().ok_or(Error::InvalidTransition)?;
         Ok(Self {
@@ -134,7 +136,10 @@ impl NativeRetrievalBindingV1 {
             dispatch_revision: record.revision,
             native_request_digest: json_digest(&record.request)?.to_string(),
             native_dispatch_digest: json_digest(dispatch)?.to_string(),
-            owner_context_digest: dispatch.owner_context_digest.clone().ok_or(Error::AssignmentMismatch)?,
+            owner_context_digest: dispatch
+                .owner_context_digest
+                .clone()
+                .ok_or(Error::AssignmentMismatch)?,
             selector,
         })
     }
@@ -155,7 +160,10 @@ impl NativeRetrievalBindingV1 {
 
     fn digest(&self) -> Result<Digest32, Error> {
         let mut bytes = BINDING_DIGEST_DOMAIN.to_vec();
-        bytes.extend_from_slice(&serde_json::to_vec(self).map_err(|_| Error::CorruptJournal("retrieval selector encode"))?);
+        bytes.extend_from_slice(
+            &serde_json::to_vec(self)
+                .map_err(|_| Error::CorruptJournal("retrieval selector encode"))?,
+        );
         Ok(Digest32::of_bytes(&bytes))
     }
 }
@@ -186,11 +194,17 @@ impl NativeRetrievalSelectorJournal {
         binding: &NativeRetrievalBindingV1,
         records: &BTreeMap<String, NativeRunRecord>,
     ) -> Result<bool, Error> {
-        let record = records.get(&binding.request_id).ok_or(Error::RequestNotFound)?;
+        let record = records
+            .get(&binding.request_id)
+            .ok_or(Error::RequestNotFound)?;
         require_pre_effect_record(record, binding.dispatch_revision)?;
         binding.validate_record(record)?;
         if let Some(previous) = self.records.get(&binding.request_id) {
-            return if previous == binding { Ok(false) } else { Err(Error::Conflict) };
+            return if previous == binding {
+                Ok(false)
+            } else {
+                Err(Error::Conflict)
+            };
         }
         // Every entry requires an existing bounded native request. One request
         // has one immutable binding, so this index cannot outgrow that owner.
@@ -238,10 +252,16 @@ impl DurableInferenceControl {
         if !Arc::ptr_eq(&self.native_pre_effect_owner, &token.owner) {
             return Err(Error::InvalidTransition);
         }
-        let record = self.native.records.get(&token.request_id).ok_or(Error::RequestNotFound)?;
+        let record = self
+            .native
+            .records
+            .get(&token.request_id)
+            .ok_or(Error::RequestNotFound)?;
         require_pre_effect_record(record, token.dispatch_revision)?;
         let binding = NativeRetrievalBindingV1::new(record, selector)?;
-        let is_new = self.retrieval_selectors.validate_binding(&binding, &self.native.records)?;
+        let is_new = self
+            .retrieval_selectors
+            .validate_binding(&binding, &self.native.records)?;
         let digest = binding.digest()?;
         if !is_new {
             return Ok(digest);
@@ -249,7 +269,9 @@ impl DurableInferenceControl {
         let json = serde_json::to_string(&binding)
             .map_err(|_| Error::CorruptJournal("retrieval selector encode"))?;
         self.append(&format!("{JOURNAL_PREFIX}{json}\n"))?;
-        self.retrieval_selectors.records.insert(binding.request_id.clone(), binding);
+        self.retrieval_selectors
+            .records
+            .insert(binding.request_id.clone(), binding);
         Ok(digest)
     }
 
@@ -262,7 +284,11 @@ impl DurableInferenceControl {
         if self.poisoned {
             return Err(Error::WriterUnavailable);
         }
-        self.retrieval_selectors.records.get(request_id).ok_or(Error::RequestNotFound)?.digest()
+        self.retrieval_selectors
+            .records
+            .get(request_id)
+            .ok_or(Error::RequestNotFound)?
+            .digest()
     }
 
     pub fn current_native_retrieval_assignment_terminal(
@@ -277,19 +303,33 @@ impl DurableInferenceControl {
         if expected_binding_digest.is_zero() {
             return Err(Error::InvalidDigest("retrieval selector binding"));
         }
-        let binding = self.retrieval_selectors.records.get(request_id).ok_or(Error::RequestNotFound)?;
+        let binding = self
+            .retrieval_selectors
+            .records
+            .get(request_id)
+            .ok_or(Error::RequestNotFound)?;
         let digest = binding.digest()?;
         if digest != expected_binding_digest {
             return Err(Error::Conflict);
         }
-        let context = binding.owner_context_digest.parse::<Digest32>()
+        let context = binding
+            .owner_context_digest
+            .parse::<Digest32>()
             .map_err(|_| Error::InvalidDigest("retrieval selector context"))?;
-        let terminal = self.current_native_retrieval_terminal(request_id, expected_physical_record_digest, context)?;
+        let terminal = self.current_native_retrieval_terminal(
+            request_id,
+            expected_physical_record_digest,
+            context,
+        )?;
         binding.validate_record(terminal.record())?;
         if binding.dispatch_revision >= terminal.started_revision() {
             return Err(Error::TerminalObservationMissing);
         }
-        Ok(NativeRetrievalAssignmentTerminalViewV1 { terminal, binding, binding_digest: digest })
+        Ok(NativeRetrievalAssignmentTerminalViewV1 {
+            terminal,
+            binding,
+            binding_digest: digest,
+        })
     }
 }
 
@@ -307,7 +347,8 @@ fn require_pre_effect_record(record: &NativeRunRecord, revision: u64) -> Result<
 }
 
 fn json_digest(value: &impl Serialize) -> Result<Digest32, Error> {
-    serde_json::to_vec(value).map(|bytes| Digest32::of_bytes(&bytes))
+    serde_json::to_vec(value)
+        .map(|bytes| Digest32::of_bytes(&bytes))
         .map_err(|_| Error::CorruptJournal("retrieval selector binding encode"))
 }
 

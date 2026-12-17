@@ -231,11 +231,14 @@ impl CognitiveTestHost {
     pub async fn retrieval_owner_snapshot(
         &self,
     ) -> TestResult<codex_hepta_memory::DurableCognitiveSnapshot> {
-        Ok(self.store.lane_c_snapshot(
-            &CognitiveAccess::agent_private(self.agent_id.clone()),
-            &CognitiveScope::AgentPrivate,
-            now_seconds()?,
-        ).await?)
+        Ok(self
+            .store
+            .lane_c_snapshot(
+                &CognitiveAccess::agent_private(self.agent_id.clone()),
+                &CognitiveScope::AgentPrivate,
+                now_seconds()?,
+            )
+            .await?)
     }
 
     /// Enroll one explicit current profile and durable learning owner in this
@@ -250,10 +253,16 @@ impl CognitiveTestHost {
         {
             return Err("retrieval learning fixture already enrolled".into());
         }
-        current.current(&self.agent_id, /*body_generation*/ 1)?.validate()?;
-        self.state.cognitive_retrieval_context.set(current)
+        current
+            .current(&self.agent_id, /*body_generation*/ 1)?
+            .validate()?;
+        self.state
+            .cognitive_retrieval_context
+            .set(current)
             .map_err(|_| "retrieval context already enrolled")?;
-        self.state.cognitive_retrieval_learning.set(sink)
+        self.state
+            .cognitive_retrieval_learning
+            .set(sink)
             .map_err(|_| "retrieval learning writer already enrolled")?;
         Ok(())
     }

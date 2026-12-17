@@ -18,16 +18,16 @@ use codex_hepta_contracts::AgentId;
 use codex_hepta_learning_ledger::RetrievalAssignmentFact;
 use codex_hepta_types::Digest32;
 
-use crate::CognitiveContextItem;
-use crate::CognitiveContextAcknowledgmentV1;
 use crate::COGNITIVE_RETRIEVAL_OWNER_SELECTOR_SCHEMA_V1;
-use crate::cognitive_retrieval_learning::RetainedRetrievalAssignmentReceiptV1;
+use crate::CognitiveContextAcknowledgmentV1;
+use crate::CognitiveContextItem;
 use crate::CognitiveContextPlan;
 use crate::CognitiveContextRevalidation;
 use crate::CognitiveContextSnapshot;
 use crate::CognitiveRetrievalLearningSink;
 use crate::CurrentMemoryRetrievalContext;
 use crate::PinnedCognitiveRanker;
+use crate::cognitive_retrieval_learning::RetainedRetrievalAssignmentReceiptV1;
 
 use super::CognitiveContextError;
 use super::conflict;
@@ -77,7 +77,10 @@ impl ContextLearningPublication {
         if Instant::now() >= expires_at {
             return Err(());
         }
-        match self.sink.append_prepared_assignment(self.assignment.clone()) {
+        match self
+            .sink
+            .append_prepared_assignment(self.assignment.clone())
+        {
             Ok(receipt) => {
                 let receipt = Arc::new(receipt);
                 *state = LearningAcknowledgmentState::Committed(Arc::clone(&receipt));

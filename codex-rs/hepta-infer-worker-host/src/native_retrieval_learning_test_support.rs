@@ -52,7 +52,11 @@ struct CurrentRetrieval {
 }
 
 impl CurrentMemoryRetrievalContext for CurrentRetrieval {
-    fn current(&self, owner: &AgentId, body_generation: u64) -> std::result::Result<RetrievalExecutionContextV1, String> {
+    fn current(
+        &self,
+        owner: &AgentId,
+        body_generation: u64,
+    ) -> std::result::Result<RetrievalExecutionContextV1, String> {
         if owner != &self.owner || body_generation != 1 {
             return Err("retrieval fixture owner or generation differs".to_string());
         }
@@ -112,7 +116,10 @@ pub(super) async fn current_retrieval(
         dynamics_policy: EngramDynamicsPolicyV1::product_default()?,
     };
     context.validate()?;
-    Ok(Arc::new(CurrentRetrieval { owner: host.agent_id().clone(), context }))
+    Ok(Arc::new(CurrentRetrieval {
+        owner: host.agent_id().clone(),
+        context,
+    }))
 }
 
 pub(super) fn ledger_writer(directory: &Path) -> Result<LedgerWriter> {
@@ -120,8 +127,11 @@ pub(super) fn ledger_writer(directory: &Path) -> Result<LedgerWriter> {
     // independent learning acceptance or production artifact promotion.
     let now = super::super::unix_time_ms()?;
     let scope = Digest32::of_bytes(b"native-retrieval-learning-fixture-scope");
-    let roles = [LearningEvidenceRoleV1::Generator, LearningEvidenceRoleV1::Observer,
-                 LearningEvidenceRoleV1::Evaluator];
+    let roles = [
+        LearningEvidenceRoleV1::Generator,
+        LearningEvidenceRoleV1::Observer,
+        LearningEvidenceRoleV1::Evaluator,
+    ];
     let mut signers = Vec::new();
     for (index, role) in roles.into_iter().enumerate() {
         let seed = u8::try_from(index + 31)?;
@@ -172,10 +182,17 @@ pub(super) fn ledger_writer(directory: &Path) -> Result<LedgerWriter> {
     };
     distribution.signature = key.sign(&distribution.signing_bytes()?).to_bytes();
     let activated = activate_learning_trust(&root, distribution, None, now)?;
-    let create = |name: &str| OpenOptions::new().create_new(true).read(true).write(true)
-        .open(directory.join(name));
+    let create = |name: &str| {
+        OpenOptions::new()
+            .create_new(true)
+            .read(true)
+            .write(true)
+            .open(directory.join(name))
+    };
     let ledger = DurableLedger::create(create("ledger")?, binding(), MAX_RECORDS)?;
     let witness = LedgerWitnessStore::create(create("witness")?, binding())?;
     let parent = File::open(directory)?;
-    Ok(LedgerWriter::from_durable(ledger, witness, activated, &parent, &parent)?)
+    Ok(LedgerWriter::from_durable(
+        ledger, witness, activated, &parent, &parent,
+    )?)
 }

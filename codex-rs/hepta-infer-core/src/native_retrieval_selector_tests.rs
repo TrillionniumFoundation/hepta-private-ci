@@ -9,10 +9,10 @@ use std::sync::atomic::Ordering;
 use pretty_assertions::assert_eq;
 
 use super::*;
-use crate::durable_control::native::NativeDispatch;
-use crate::durable_control::native::NativeBoundaryStatus;
-use crate::durable_control::native::NativeOwnerAuthority;
 use crate::durable_control::capture::native_capture_record_digest_v1;
+use crate::durable_control::native::NativeBoundaryStatus;
+use crate::durable_control::native::NativeDispatch;
+use crate::durable_control::native::NativeOwnerAuthority;
 use crate::durable_control::native::NativeRequest;
 use crate::durable_control::native::NativeRunOutput;
 use crate::durable_control::native::NativeRunStatus;
@@ -135,11 +135,15 @@ fn ack_selector() -> NativeRetrievalAssignmentSelectorV1 {
 
 fn prepare(owner: &mut DurableInferenceControl, id: &str) -> TestResult<NativePreEffectAbortToken> {
     owner.reserve_native(request(id), 1)?;
-    Ok(owner.dispatch_native_with_pre_effect_abort(id, dispatch())?.1)
+    Ok(owner
+        .dispatch_native_with_pre_effect_abort(id, dispatch())?
+        .1)
 }
 
 fn physical(owner: &DurableInferenceControl, id: &str) -> TestResult<Digest32> {
-    Ok(native_capture_record_digest_v1(owner.native_record(id).ok_or("missing request")?)?)
+    Ok(native_capture_record_digest_v1(
+        owner.native_record(id).ok_or("missing request")?,
+    )?)
 }
 
 #[test]
@@ -157,34 +161,64 @@ fn original_selector_and_real_started_terminal_survive_reopen_without_writes() -
     let view = owner.current_native_retrieval_assignment_terminal("one", record_digest, binding)?;
     assert_eq!(view.selector(), &ack_selector());
     assert_eq!(view.terminal().started_revision(), 3);
-    assert_eq!(view.terminal().record().observation.as_ref().ok_or("missing output")?.observed_output_tokens, None);
+    assert_eq!(
+        view.terminal()
+            .record()
+            .observation
+            .as_ref()
+            .ok_or("missing output")?
+            .observed_output_tokens,
+        None
+    );
     assert_eq!(view.binding_digest(), binding);
     drop(view);
     drop(owner);
     let reopened = DurableInferenceControl::open(&path, 4)?;
-    assert_eq!(reopened.native_retrieval_selector_binding_digest("one")?, binding);
-    assert_eq!(reopened.current_native_retrieval_assignment_terminal("one", record_digest, binding)?.selector(), &ack_selector());
+    assert_eq!(
+        reopened.native_retrieval_selector_binding_digest("one")?,
+        binding
+    );
+    assert_eq!(
+        reopened
+            .current_native_retrieval_assignment_terminal("one", record_digest, binding)?
+            .selector(),
+        &ack_selector()
+    );
     assert_eq!(fs::read(&path)?, original);
     Ok(())
 }
 
 #[test]
-fn exact_binding_retry_is_read_only_different_selector_cannot_replace_it_and_abort_stays_valid() -> TestResult {
+fn exact_binding_retry_is_read_only_different_selector_cannot_replace_it_and_abort_stays_valid()
+-> TestResult {
     let directory = Directory::new()?;
     let path = directory.journal();
     let mut owner = DurableInferenceControl::open(&path, 4)?;
     let token = prepare(&mut owner, "one")?;
     let binding = owner.retain_native_retrieval_selector(&token, ack_selector())?;
     let original = fs::read(&path)?;
-    assert_eq!(owner.retain_native_retrieval_selector(&token, ack_selector())?, binding);
+    assert_eq!(
+        owner.retain_native_retrieval_selector(&token, ack_selector())?,
+        binding
+    );
     let mut different = ack_selector();
     different.event_digest = digest("another-event").to_string();
-    assert_eq!(owner.retain_native_retrieval_selector(&token, different).unwrap_err(), Error::Conflict);
+    assert_eq!(
+        owner
+            .retain_native_retrieval_selector(&token, different)
+            .unwrap_err(),
+        Error::Conflict
+    );
     assert_eq!(fs::read(&path)?, original);
-    let stopped = owner.abort_native_before_effect(token, "cancelled before model dispatch".to_string())?;
+    let stopped =
+        owner.abort_native_before_effect(token, "cancelled before model dispatch".to_string())?;
     assert_eq!(stopped.state, NativeReservationState::Released);
     assert_eq!(stopped.turn_id, None);
-    assert!(owner.current_native_retrieval_assignment_terminal("one", physical(&owner, "one")?, binding).is_err());
+    assert!(
+        owner
+            .current_native_retrieval_assignment_terminal("one", physical(&owner, "one")?, binding)
+            .is_err()
+    );
     Ok(())
 }
 
@@ -198,16 +232,27 @@ fn two_real_journals_with_equal_request_and_revision_reject_each_others_live_tok
     let second_token = prepare(&mut second, "same")?;
     assert_eq!(first.native_record("same"), second.native_record("same"));
     let original = fs::read(second_directory.journal())?;
-    assert_eq!(second.retain_native_retrieval_selector(&first_token, ack_selector()).unwrap_err(), Error::InvalidTransition);
+    assert_eq!(
+        second
+            .retain_native_retrieval_selector(&first_token, ack_selector())
+            .unwrap_err(),
+        Error::InvalidTransition
+    );
     first.retain_native_retrieval_selector(&first_token, ack_selector())?;
-    assert_eq!(second.abort_native_before_effect(first_token, "foreign".to_string()).unwrap_err(), Error::InvalidTransition);
+    assert_eq!(
+        second
+            .abort_native_before_effect(first_token, "foreign".to_string())
+            .unwrap_err(),
+        Error::InvalidTransition
+    );
     assert_eq!(fs::read(second_directory.journal())?, original);
     second.abort_native_before_effect(second_token, "same live owner".to_string())?;
     Ok(())
 }
 
 #[test]
-fn reopening_never_revives_the_old_pre_effect_token_even_when_the_record_is_unchanged() -> TestResult {
+fn reopening_never_revives_the_old_pre_effect_token_even_when_the_record_is_unchanged() -> TestResult
+{
     let directory = Directory::new()?;
     let path = directory.journal();
     let mut owner = DurableInferenceControl::open(&path, 4)?;
@@ -215,8 +260,18 @@ fn reopening_never_revives_the_old_pre_effect_token_even_when_the_record_is_unch
     let original = fs::read(&path)?;
     drop(owner);
     let mut reopened = DurableInferenceControl::open(&path, 4)?;
-    assert_eq!(reopened.retain_native_retrieval_selector(&token, ack_selector()).unwrap_err(), Error::InvalidTransition);
-    assert_eq!(reopened.abort_native_before_effect(token, "old process".to_string()).unwrap_err(), Error::InvalidTransition);
+    assert_eq!(
+        reopened
+            .retain_native_retrieval_selector(&token, ack_selector())
+            .unwrap_err(),
+        Error::InvalidTransition
+    );
+    assert_eq!(
+        reopened
+            .abort_native_before_effect(token, "old process".to_string())
+            .unwrap_err(),
+        Error::InvalidTransition
+    );
     assert_eq!(fs::read(&path)?, original);
     Ok(())
 }
@@ -229,30 +284,71 @@ fn wrong_owner_generation_publication_or_context_never_persists_a_selector() -> 
     let token = prepare(&mut owner, "one")?;
     let original = fs::read(&path)?;
     let mut variants = Vec::new();
-    let mut value = ack_selector(); value.owner_agent_id = "another-agent".to_string(); variants.push(value);
-    let mut value = ack_selector(); value.owner_generation += 1; variants.push(value);
-    let mut value = ack_selector(); value.original_request_id += 1; variants.push(value);
-    let mut value = ack_selector(); value.published_context_digest = Some(digest("wrong-context").to_string()); variants.push(value);
-    let mut value = ack_selector(); value.sequence = 2; variants.push(value);
-    let mut value = ack_selector(); value.schema_version = 2; variants.push(value);
-    for value in variants { assert!(owner.retain_native_retrieval_selector(&token, value).is_err()); }
-    assert!(owner.native_retrieval_selector_binding_digest("one").is_err());
+    let mut value = ack_selector();
+    value.owner_agent_id = "another-agent".to_string();
+    variants.push(value);
+    let mut value = ack_selector();
+    value.owner_generation += 1;
+    variants.push(value);
+    let mut value = ack_selector();
+    value.original_request_id += 1;
+    variants.push(value);
+    let mut value = ack_selector();
+    value.published_context_digest = Some(digest("wrong-context").to_string());
+    variants.push(value);
+    let mut value = ack_selector();
+    value.sequence = 2;
+    variants.push(value);
+    let mut value = ack_selector();
+    value.schema_version = 2;
+    variants.push(value);
+    for value in variants {
+        assert!(
+            owner
+                .retain_native_retrieval_selector(&token, value)
+                .is_err()
+        );
+    }
+    assert!(
+        owner
+            .native_retrieval_selector_binding_digest("one")
+            .is_err()
+    );
     assert_eq!(fs::read(&path)?, original);
     Ok(())
 }
 
 #[test]
-fn started_or_observed_records_cannot_acquire_a_late_selector_and_observe_does_not_prove_started() -> TestResult {
+fn started_or_observed_records_cannot_acquire_a_late_selector_and_observe_does_not_prove_started()
+-> TestResult {
     let directory = Directory::new()?;
     let mut owner = DurableInferenceControl::open(directory.journal(), 4)?;
     let token = prepare(&mut owner, "observed")?;
     let binding = owner.retain_native_retrieval_selector(&token, ack_selector())?;
     owner.settle_native("observed", output(NativeRunStatus::Completed))?;
-    assert!(owner.retain_native_retrieval_selector(&token, ack_selector()).is_err());
-    assert_eq!(owner.current_native_retrieval_assignment_terminal("observed", physical(&owner, "observed")?, binding).unwrap_err(), Error::TerminalObservationMissing);
+    assert!(
+        owner
+            .retain_native_retrieval_selector(&token, ack_selector())
+            .is_err()
+    );
+    assert_eq!(
+        owner
+            .current_native_retrieval_assignment_terminal(
+                "observed",
+                physical(&owner, "observed")?,
+                binding
+            )
+            .unwrap_err(),
+        Error::TerminalObservationMissing
+    );
     let token = prepare(&mut owner, "started")?;
     owner.native_started("started", "fixture-turn".to_string())?;
-    assert_eq!(owner.retain_native_retrieval_selector(&token, ack_selector()).unwrap_err(), Error::InvalidTransition);
+    assert_eq!(
+        owner
+            .retain_native_retrieval_selector(&token, ack_selector())
+            .unwrap_err(),
+        Error::InvalidTransition
+    );
     Ok(())
 }
 
@@ -265,14 +361,22 @@ fn failed_binding_append_poisons_writer_without_publishing_the_derived_index() -
     let original = fs::read(&path)?;
     let lock = owner.file.try_clone()?;
     owner.file = File::open(&path)?;
-    assert!(owner.retain_native_retrieval_selector(&token, ack_selector()).is_err());
+    assert!(
+        owner
+            .retain_native_retrieval_selector(&token, ack_selector())
+            .is_err()
+    );
     assert!(owner.poisoned);
     assert!(!owner.retrieval_selectors.records.contains_key("one"));
     assert_eq!(fs::read(&path)?, original);
     drop(owner);
     drop(lock);
     let reopened = DurableInferenceControl::open(&path, 4)?;
-    assert!(reopened.native_retrieval_selector_binding_digest("one").is_err());
+    assert!(
+        reopened
+            .native_retrieval_selector_binding_digest("one")
+            .is_err()
+    );
     Ok(())
 }
 
@@ -282,14 +386,23 @@ fn replay_rejects_late_binding_and_explicit_new_codec_is_not_a_legacy_native_eve
     let path = directory.journal();
     let mut owner = DurableInferenceControl::open(&path, 4)?;
     let _token = prepare(&mut owner, "one")?;
-    let binding = NativeRetrievalBindingV1::new(owner.native_record("one").ok_or("missing")?, ack_selector())?;
+    let binding = NativeRetrievalBindingV1::new(
+        owner.native_record("one").ok_or("missing")?,
+        ack_selector(),
+    )?;
     let json = serde_json::to_string(&binding)?;
     let line = format!("{JOURNAL_PREFIX}{json}\n");
     assert!(super::super::decode_event(line.trim_end()).is_err());
     owner.native_started("one", "fixture-turn".to_string())?;
     drop(owner);
-    OpenOptions::new().append(true).open(&path)?.write_all(line.as_bytes())?;
-    assert!(matches!(DurableInferenceControl::open(&path, 4), Err(Error::InvalidTransition)));
+    OpenOptions::new()
+        .append(true)
+        .open(&path)?
+        .write_all(line.as_bytes())?;
+    assert!(matches!(
+        DurableInferenceControl::open(&path, 4),
+        Err(Error::InvalidTransition)
+    ));
     Ok(())
 }
 
@@ -308,9 +421,24 @@ fn empty_ack_remains_unexposed_and_stale_binding_or_physical_digest_is_rejected(
     let view = owner.current_native_retrieval_assignment_terminal("one", record, binding)?;
     assert!(!view.selector().context_exposed);
     assert_eq!(view.selector().published_context_digest, None);
-    assert_eq!(view.terminal().record().observation.as_ref().ok_or("output")?.status, NativeRunStatus::Failed);
-    assert!(owner.current_native_retrieval_assignment_terminal("one", digest("stale-record"), binding).is_err());
-    assert!(owner.current_native_retrieval_assignment_terminal("one", record, digest("stale-binding")).is_err());
+    assert_eq!(
+        view.terminal()
+            .record()
+            .observation
+            .as_ref()
+            .ok_or("output")?
+            .status,
+        NativeRunStatus::Failed
+    );
+    assert!(
+        owner
+            .current_native_retrieval_assignment_terminal("one", digest("stale-record"), binding)
+            .is_err()
+    );
+    assert!(
+        owner
+            .current_native_retrieval_assignment_terminal("one", record, digest("stale-binding"))
+            .is_err()
+    );
     Ok(())
 }
-

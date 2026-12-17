@@ -229,10 +229,14 @@ impl AgentdClient {
         match response.payload {
             AgentdPayload::CognitiveContextAcknowledgedV1(acknowledgment) => {
                 acknowledgment.validate().map_err(AgentdError::Protocol)?;
-                if acknowledgment.retrieval_assignment.as_ref().is_some_and(|selector| {
-                    selector.owner_agent_id != self.expected_agent_id
-                        || selector.owner_generation != self.spawn_generation
-                }) {
+                if acknowledgment
+                    .retrieval_assignment
+                    .as_ref()
+                    .is_some_and(|selector| {
+                        selector.owner_agent_id != self.expected_agent_id
+                            || selector.owner_generation != self.spawn_generation
+                    })
+                {
                     return Err(AgentdError::Protocol(
                         "retrieval ACK came from another Agent generation".to_string(),
                     ));

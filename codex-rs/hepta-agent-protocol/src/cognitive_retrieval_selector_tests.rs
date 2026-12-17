@@ -33,7 +33,10 @@ fn legacy() -> CognitiveContextRevalidation {
 fn legacy_revalidation_stays_exact_and_rejects_an_added_optional_selector() {
     let value = serde_json::to_value(legacy()).expect("old shape");
     assert_eq!(value.as_object().expect("object").len(), 3);
-    assert_eq!(serde_json::from_value::<CognitiveContextRevalidation>(value.clone()).expect("old decode"), legacy());
+    assert_eq!(
+        serde_json::from_value::<CognitiveContextRevalidation>(value.clone()).expect("old decode"),
+        legacy()
+    );
     let mut extended = value;
     extended["retrieval_assignment"] = serde_json::to_value(selector()).expect("selector");
     assert!(serde_json::from_value::<CognitiveContextRevalidation>(extended).is_err());
@@ -41,7 +44,10 @@ fn legacy_revalidation_stays_exact_and_rejects_an_added_optional_selector() {
     let encoded = serde_json::to_value(&old_payload).expect("old payload");
     assert_eq!(encoded["type"], "cognitive_context_revalidated");
     assert!(encoded.get("retrieval_assignment").is_none());
-    assert_eq!(serde_json::from_value::<AgentdPayload>(encoded).expect("roundtrip"), old_payload);
+    assert_eq!(
+        serde_json::from_value::<AgentdPayload>(encoded).expect("roundtrip"),
+        old_payload
+    );
 }
 
 #[test]
@@ -55,11 +61,19 @@ fn explicit_ack_and_current_methods_roundtrip_without_changing_legacy_tags() {
     let payload = AgentdPayload::CognitiveContextAcknowledgedV1(acknowledgment);
     let encoded = serde_json::to_value(&payload).expect("payload");
     assert_eq!(encoded["type"], "cognitive_context_acknowledged_v1");
-    assert_eq!(serde_json::from_value::<AgentdPayload>(encoded).expect("roundtrip"), payload);
-    let method = AgentdMethod::CognitiveRetrievalAssignmentCurrentV1 { selector: selector() };
+    assert_eq!(
+        serde_json::from_value::<AgentdPayload>(encoded).expect("roundtrip"),
+        payload
+    );
+    let method = AgentdMethod::CognitiveRetrievalAssignmentCurrentV1 {
+        selector: selector(),
+    };
     let encoded = serde_json::to_value(&method).expect("method");
     assert_eq!(encoded["type"], "cognitive_retrieval_assignment_current_v1");
-    assert_eq!(serde_json::from_value::<AgentdMethod>(encoded).expect("roundtrip"), method);
+    assert_eq!(
+        serde_json::from_value::<AgentdMethod>(encoded).expect("roundtrip"),
+        method
+    );
 }
 
 #[test]
@@ -69,10 +83,15 @@ fn missing_selector_is_explicit_and_does_not_imply_an_empty_learning_fact() {
         revalidation: legacy(),
         retrieval_assignment: None,
     };
-    acknowledgment.validate().expect("no configured learning evidence");
+    acknowledgment
+        .validate()
+        .expect("no configured learning evidence");
     let encoded = serde_json::to_value(&acknowledgment).expect("encode");
     assert!(encoded["retrieval_assignment"].is_null());
-    assert_eq!(serde_json::from_value::<CognitiveContextAcknowledgmentV1>(encoded).expect("decode"), acknowledgment);
+    assert_eq!(
+        serde_json::from_value::<CognitiveContextAcknowledgmentV1>(encoded).expect("decode"),
+        acknowledgment
+    );
     let mut empty = selector();
     empty.context_exposed = false;
     empty.published_context_digest = None;
@@ -82,15 +101,33 @@ fn missing_selector_is_explicit_and_does_not_imply_an_empty_learning_fact() {
 #[test]
 fn future_version_wrong_episode_and_malformed_digest_fail_validation() {
     let mut values = Vec::new();
-    let mut value = selector(); value.schema_version = 2; values.push(value);
-    let mut value = selector(); value.owner_generation = 0; values.push(value);
-    let mut value = selector(); value.sequence = 0; values.push(value);
-    let mut value = selector(); value.original_request_id += 1; values.push(value);
-    let mut value = selector(); value.publication_id = "A".repeat(64); values.push(value);
-    let mut value = selector(); value.event_digest = "0".repeat(64); values.push(value);
-    let mut value = selector(); value.predecessor_chain_digest = "a".repeat(64); values.push(value);
-    let mut value = selector(); value.context_exposed = false; values.push(value);
-    for value in values { assert!(value.validate().is_err(), "accepted {value:?}"); }
+    let mut value = selector();
+    value.schema_version = 2;
+    values.push(value);
+    let mut value = selector();
+    value.owner_generation = 0;
+    values.push(value);
+    let mut value = selector();
+    value.sequence = 0;
+    values.push(value);
+    let mut value = selector();
+    value.original_request_id += 1;
+    values.push(value);
+    let mut value = selector();
+    value.publication_id = "A".repeat(64);
+    values.push(value);
+    let mut value = selector();
+    value.event_digest = "0".repeat(64);
+    values.push(value);
+    let mut value = selector();
+    value.predecessor_chain_digest = "a".repeat(64);
+    values.push(value);
+    let mut value = selector();
+    value.context_exposed = false;
+    values.push(value);
+    for value in values {
+        assert!(value.validate().is_err(), "accepted {value:?}");
+    }
     let mut encoded = serde_json::to_value(selector()).expect("encode");
     encoded["reward"] = serde_json::json!(1);
     assert!(serde_json::from_value::<CognitiveRetrievalAssignmentSelectorV1>(encoded).is_err());
@@ -111,5 +148,7 @@ fn current_observation_requires_real_witness_coverage_and_exact_equal_height_cha
     observed.witness_chain_digest = "d".repeat(64);
     assert!(observed.validate().is_err());
     observed.witness_sequence = 2;
-    observed.validate().expect("later witness is a separate historical observation");
+    observed
+        .validate()
+        .expect("later witness is a separate historical observation");
 }

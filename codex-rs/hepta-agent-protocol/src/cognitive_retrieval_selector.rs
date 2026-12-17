@@ -55,7 +55,10 @@ impl CognitiveRetrievalAssignmentSelectorV1 {
         }
         digest(&self.predecessor_chain_digest, self.sequence == 1)?;
         if (self.sequence == 1)
-            != self.predecessor_chain_digest.bytes().all(|byte| byte == b'0')
+            != self
+                .predecessor_chain_digest
+                .bytes()
+                .all(|byte| byte == b'0')
         {
             return Err("retrieval selector predecessor disagrees with sequence".to_string());
         }
@@ -70,7 +73,9 @@ impl CognitiveRetrievalAssignmentSelectorV1 {
                 self.original_request_id, self.publication_id
             )
         {
-            return Err("retrieval selector episode disagrees with original publication".to_string());
+            return Err(
+                "retrieval selector episode disagrees with original publication".to_string(),
+            );
         }
         if self.context_exposed != self.published_context_digest.is_some() {
             return Err("retrieval selector exposure disagrees with context binding".to_string());

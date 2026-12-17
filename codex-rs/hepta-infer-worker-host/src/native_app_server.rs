@@ -797,24 +797,23 @@ impl AppServerModelDriver {
             pause_before_final_revalidation_for_test().await;
         }
         if let Some(snapshot) = context.as_ref() {
-            if supports_owner_selector {
-                if let Err(error) = retrieval_selector::retain_acknowledged_selector(
+            if supports_owner_selector
+                && let Err(error) = retrieval_selector::retain_acknowledged_selector(
                     &owner,
                     control,
                     &pre_effect_abort,
                     snapshot,
                 )
                 .await
-                {
-                    let reason: String = format!("retrieval ACK retention failed: {error}")
-                        .chars()
-                        .take(1024)
-                        .collect();
-                    let stopped = control.abort_native_before_effect(pre_effect_abort, reason);
-                    let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
-                    stopped?;
-                    return Err(error);
-                }
+            {
+                let reason: String = format!("retrieval ACK retention failed: {error}")
+                    .chars()
+                    .take(1024)
+                    .collect();
+                let stopped = control.abort_native_before_effect(pre_effect_abort, reason);
+                let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
+                stopped?;
+                return Err(error);
             }
             // Retaining a selector adds journal I/O. Reacquire the original
             // owner/lease/readiness fences after that I/O. The shared publication

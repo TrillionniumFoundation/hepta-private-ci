@@ -370,7 +370,8 @@ impl AgentdState {
                         current_generation,
                         AgentdPayload::Error {
                             code: "cognitive_retrieval_selector_unavailable".to_string(),
-                            message: "this Agent has no configured retrieval Ledger owner".to_string(),
+                            message: "this Agent has no configured retrieval Ledger owner"
+                                .to_string(),
                         },
                     );
                 };
@@ -398,7 +399,8 @@ impl AgentdState {
                     }
                     _ => AgentdPayload::Error {
                         code: "cognitive_retrieval_selector_unavailable".to_string(),
-                        message: "the original active witnessed assignment is unavailable".to_string(),
+                        message: "the original active witnessed assignment is unavailable"
+                            .to_string(),
                     },
                 }
             }

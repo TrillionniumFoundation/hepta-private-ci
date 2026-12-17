@@ -27,7 +27,10 @@ fn acknowledgment(snapshot: &CognitiveContextSnapshot) -> CognitiveContextAcknow
         },
         retrieval_assignment: Some(CognitiveRetrievalAssignmentSelectorV1 {
             schema_version: 1,
-            owner_agent_id: codex_hepta_contracts::AgentId::parse("00000000-0000-4000-8000-000000000141").expect("owner"),
+            owner_agent_id: codex_hepta_contracts::AgentId::parse(
+                "00000000-0000-4000-8000-000000000141",
+            )
+            .expect("owner"),
             owner_generation: 7,
             publication_id: "c".repeat(64),
             original_request_id: 3,
@@ -52,7 +55,10 @@ fn exact_snapshot_and_all_selector_coordinates_survive_explicit_domain_adaptatio
     let selector = validated_selector(&snapshot, acknowledgment(&snapshot))?.ok_or("selector")?;
     let adapted = native_selector(selector.clone());
     assert_eq!(owner_selector(&adapted)?, selector);
-    assert_eq!(serde_json::to_value(&adapted)?, serde_json::to_value(&selector)?);
+    assert_eq!(
+        serde_json::to_value(&adapted)?,
+        serde_json::to_value(&selector)?
+    );
     Ok(())
 }
 
@@ -60,12 +66,37 @@ fn exact_snapshot_and_all_selector_coordinates_survive_explicit_domain_adaptatio
 fn wrong_response_or_published_context_is_refused_before_journal_retention() {
     let snapshot = snapshot();
     let mut variants = Vec::new();
-    let mut value = acknowledgment(&snapshot); value.revalidation.snapshot_digest = "2".repeat(64); variants.push(value);
-    let mut value = acknowledgment(&snapshot); value.revalidation.read_digest = "2".repeat(64); variants.push(value);
-    let mut value = acknowledgment(&snapshot); value.revalidation.verified_item_count = 0; variants.push(value);
-    let mut value = acknowledgment(&snapshot); value.retrieval_assignment.as_mut().expect("selector").published_context_digest = Some("2".repeat(64)); variants.push(value);
-    let mut value = acknowledgment(&snapshot); value.retrieval_assignment.as_mut().expect("selector").context_exposed = false; value.retrieval_assignment.as_mut().expect("selector").published_context_digest = None; variants.push(value);
-    for value in variants { assert!(validated_selector(&snapshot, value).is_err()); }
+    let mut value = acknowledgment(&snapshot);
+    value.revalidation.snapshot_digest = "2".repeat(64);
+    variants.push(value);
+    let mut value = acknowledgment(&snapshot);
+    value.revalidation.read_digest = "2".repeat(64);
+    variants.push(value);
+    let mut value = acknowledgment(&snapshot);
+    value.revalidation.verified_item_count = 0;
+    variants.push(value);
+    let mut value = acknowledgment(&snapshot);
+    value
+        .retrieval_assignment
+        .as_mut()
+        .expect("selector")
+        .published_context_digest = Some("2".repeat(64));
+    variants.push(value);
+    let mut value = acknowledgment(&snapshot);
+    value
+        .retrieval_assignment
+        .as_mut()
+        .expect("selector")
+        .context_exposed = false;
+    value
+        .retrieval_assignment
+        .as_mut()
+        .expect("selector")
+        .published_context_digest = None;
+    variants.push(value);
+    for value in variants {
+        assert!(validated_selector(&snapshot, value).is_err());
+    }
 }
 
 #[test]
