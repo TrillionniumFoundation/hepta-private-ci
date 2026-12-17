@@ -1,0 +1,73 @@
+{
+  "schema": "hepta-provider-cache-independent-review-v1",
+  "status": "static_review_no_blocker",
+  "reviewed_source_sha256": {
+    "multipart_core.py": "2a64854683613182a4e5ce23740d6a123dab522ba8e23711327bf7fcf21e8f73",
+    "verify_provider_cache.py": "371ba3551ca57e1a3d2e40c4163d281358d30713798a3551b3ab8d9b45abf5fc",
+    "test_provider_cache.py": "3f3fe88d4e6d0212e1e2c80fd32887dceb46433bab1dca26dd8a630c254ed1e4",
+    "README.md": "53fb30e1cc8968dfdffc995af2ae0f2442c155f07d73f09c52764a3f708dc04a"
+  },
+  "frozen_prior_verifier_blob": "66cbfb4ebd03e8210eeb5f054eb19843f0facc30",
+  "reconstruction_body_check": {
+    "identical": true,
+    "compared_characters": 5556,
+    "allowed_differences": [
+      "one indentation level after extracting helper",
+      "ZipFile(artifacts / name) replaced by ZipFile(paths[name])"
+    ],
+    "new_guard": "reconstructed wrapper SHA-256 equals frozen source"
+  },
+  "evidence_contract": {
+    "raw_manifest": {
+      "bytes": 4872,
+      "sha256": "556af5468101d280f94654e212f760d6242cc1c71cc71e6e4bf83307589b7013"
+    },
+    "raw_terminal": {
+      "bytes": 648,
+      "sha256": "0547e5290b9a0072674dffa9e5adc536b5719c9c4a80e4f89449a7b52ab845ab"
+    },
+    "raw_execute": {
+      "bytes": 5418,
+      "sha256": "4ff04ad0ffa1548019a556f77a0f8580e0ada3616bab4a352d4e81e8e3aa045e"
+    },
+    "transport_request_id": "ndu-generator-step-projection-20261216-attempt2",
+    "payload_sha256": "dad710895916736892ae99e92fb80513fc17403db604e82c6acb4eb8dfb8ccad",
+    "source_sha256": "6b09ad437608897f05be1b18be7b21bfbcdaf951285deea862603ee66cab7866",
+    "expected_provider_files": 21,
+    "data_artifacts": 19,
+    "declared_total_bytes": 529038644
+  },
+  "findings": [
+    "Three separately supplied SHA anchors bind the raw JSON bytes used for parsing; the explicit execute envelope is required.",
+    "The five-field provider identity agrees across submit receipt, manifest and terminal; payload identity is correctly distinct from source identity.",
+    "Frozen source, T4, 600-second timeout and exact artifact set are checked before reconstruction.",
+    "Remote paths, content-addressed names, sizes, exact provider set, bounded stored ZIP members, offsets, chunks and reconstructed-file hashes are checked.",
+    "Missing or corrupted cache entries fail closed and retain an integrity_complete=false report.",
+    "Metadata is parsed from the same hashed read; all 21 inputs and all three external evidence files are rechecked after reconstruction.",
+    "Router collection and resource release remain explicitly unverified; scientific booleans are reported rather than independently certified."
+  ],
+  "observed_engineering_receipt": {
+    "sha256": "06537d3844f95792d00dc21c7ae16458c9bf21f3f9e31cffc10181163ac7911a",
+    "tests_run": 19,
+    "failures": 0,
+    "errors": 0,
+    "python": "3.12.16",
+    "independently_read": true,
+    "rerun_by_reviewer": false,
+    "scope": "author synthetic protocol fixture receipt"
+  },
+  "observed_negative_check": {
+    "sha256": "dc853b79025dcbddbdbcadc0b0a023434949353ef397d0f8391d97b7210768ce",
+    "anchors_accepted": true,
+    "integrity_complete": false,
+    "missing_provider_files": 21,
+    "available_provider_files": 0,
+    "scope": "intentionally empty local cache; does not describe actual remote cache contents"
+  },
+  "limitations": [
+    "No real provider cache reconstruction was performed in this review.",
+    "The two remote log files and nineteen missing data artifacts reported by runtime remain separate observations.",
+    "This review does not assert scientific success, router COLLECTED state, or runtime release.",
+    "No scientific source, member, provider submission, or resource mutation was executed."
+  ]
+}
