@@ -525,6 +525,62 @@
       ],
       "sourcePathExists": true,
       "sourceBlob": "b178fa45920c465d038d57569c4f6556a2dabc84"
+    },
+    {
+      "operation": "mul_q32_ties_even",
+      "nativeSymbol": "codex_hepta_ndu::mul_q32_ties_even",
+      "sourcePath": "codex-rs/hepta-ndu/src/fixed.rs",
+      "inputs": [
+        "left: FixedQ32",
+        "right: FixedQ32"
+      ],
+      "outputs": [
+        "Result<FixedQ32, NduError>"
+      ],
+      "state": "source_implemented",
+      "authority": "none",
+      "semanticProfile": "signed-q32-nearest-ties-even-v1",
+      "tests": [
+        {
+          "path": "codex-rs/hepta-ndu/src/fixed_tests.rs",
+          "symbol": "multiplication_rounds_half_to_even_for_positive_and_negative_values"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/fixed_tests.rs",
+          "symbol": "exact_half_at_signed_limit_keeps_the_even_negative_boundary"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/hia_native_fixed_tests.rs",
+          "symbol": "forwards_signed_bits_and_decodes_the_full_lower_boundary"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/hia_native_fixed_tests.rs",
+          "symbol": "rejects_unusable_native_replies_as_existing_arithmetic_error"
+        },
+        {
+          "path": "hia/tests/test_ndu_fixed_abi.py",
+          "symbol": "run"
+        }
+      ],
+      "designOperation": "mul_q32_ties_even",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-ndu/src/hia_native_fixed.rs",
+          "symbol": "mul_q32_ties_even"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/ndu_fixed.rs",
+          "symbol": "ndu_fixed"
+        },
+        {
+          "path": "hia/ndu_fixed.hepta",
+          "symbol": "f0"
+        }
+      ],
+      "sourcePathExists": true,
+      "sourceBlob": "1c75eeb0716ece17e0772c141458450acd1a14a3",
+      "sourceSemantics": "With the hia-native feature, the existing typed multiplication entry calls ndu_fixed through the shared borrowed-buffer bridge. The original default Rust path and NduError::Arithmetic remain. The 32-byte request and 24-byte reply retain full signed Q32 nearest-even rounding and overflow behavior, including the negative 2^63 + 0.5 tie. Native failure returns the existing arithmetic error without a Rust fallback. Current integrated-source execution remains pending."
     }
   ],
   "canonicalReadinessProtocols": [
@@ -661,7 +717,7 @@
     },
     {
       "path": "codex-rs/hepta-ndu",
-      "object": "7319ddb01069681483da8808e745c36e59da42f0"
+      "object": "b8f69d41cba51dc2a3ebf68bb1cc07662a295eb4"
     },
     {
       "path": "codex-rs/hepta-ndu/src/coefficient_profile.rs",
@@ -745,15 +801,15 @@
     },
     {
       "path": "codex-rs/utils/hia-native/Cargo.toml",
-      "object": "afd5813d74b37962b59525ef5f5385edefa3269c"
+      "object": "b9b1cd5852bf0eee046e30d01b62832dfe670fda"
     },
     {
       "path": "codex-rs/utils/hia-native/build.rs",
-      "object": "e6fb5045b643a096be33dd9112e7ba3e7d045da1"
+      "object": "31203d56f5e678869f80798a7e767911f6de3596"
     },
     {
       "path": "codex-rs/utils/hia-native/src/lib.rs",
-      "object": "10119e8d70763c472aa377afc00a7fe437b3e3ca"
+      "object": "fac65ddb6293a679db921180c6802bb0246d8974"
     },
     {
       "path": "codex-rs/utils/hia-native/src/ndu_pareto.rs",
@@ -765,7 +821,7 @@
     },
     {
       "path": "hia/joint_module_roles.json",
-      "object": "bf866c27e50d5b6ee551a1f4fe46a72ff52575e1"
+      "object": "0240daf8e78de5c57e502c61a3764f44aa4d2cd2"
     },
     {
       "path": "hia/ndu_pareto.hepta",
@@ -789,7 +845,63 @@
     },
     {
       "path": "hia/toolchain.json",
-      "object": "ebb16c80e9b1423a6c31465098e35f2553a5429c"
+      "object": "e7e8bb9754e99d57110055c40b4ba540a61ff1ac"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/Cargo.toml",
+      "object": "2a18c8bf2375cef2b110faffcd977f05109730ef"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/lib.rs",
+      "object": "6ecf3a38cb127915e6717874705420f2c58d48a5"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/fixed.rs",
+      "object": "1c75eeb0716ece17e0772c141458450acd1a14a3"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/fixed_tests.rs",
+      "object": "860e2311381c423ec9fe821e50509fedcd35a7c0"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/hia_native_fixed.rs",
+      "object": "12b46b890e0c6b054106438037e786dde321faf5"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/hia_native_fixed_tests.rs",
+      "object": "7b4f608e7abb8183a9de1601e90b6302f7537d80"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/ndu_fixed.rs",
+      "object": "f9c6be97309de1d2bb6f96fd0cfe9492ed572b63"
+    },
+    {
+      "path": "hia/ndu_fixed.hepta",
+      "object": "32878c9c2f6659f8bdb0fba0c1f8d5ffbadfac5d"
+    },
+    {
+      "path": "hia/ndu_fixed.buffer_contract.json",
+      "object": "1e4e7530b2409db6dcfc2a7853832de6fc075737"
+    },
+    {
+      "path": "hia/tests/test_ndu_fixed_abi.py",
+      "object": "7f9b5e8b357e45841317f8fd57b9f46e81401d21"
+    },
+    {
+      "path": "hia/tests/ndu_fixed_oracle.py",
+      "object": "3b84c1583b098c2208f1672dc677b33bbdb933c5"
+    },
+    {
+      "path": "hia/tests/ndu_fixed_dependencies.py",
+      "object": "eb9be1daae1fd2681497d9b008a844a84ea928b6"
+    },
+    {
+      "path": "hia/tests/ndu_fixed_cases.py",
+      "object": "20d342677e00ace5314212f24abc6532a737fad9"
+    },
+    {
+      "path": "hia/tests/ndu_fixed_support.py",
+      "object": "1decbb8c4e17ce74ded967722d358422ec35588d"
     }
   ],
   "historicalExecutionAssertions": [

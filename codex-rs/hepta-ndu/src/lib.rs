@@ -22,6 +22,8 @@ mod fixed;
 mod generation_rollout;
 mod group;
 mod hardening;
+#[cfg(feature = "hia-native")]
+mod hia_native_fixed;
 mod information_action;
 mod model;
 mod owner;

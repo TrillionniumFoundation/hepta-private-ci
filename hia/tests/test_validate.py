@@ -398,5 +398,155 @@ raise SystemExit(int(os.environ.get("EXIT_CODE", "0")))
                                      ("blocked", ["dispatch-original"]))
 
 
+    def test_restart_gate_receives_the_selected_rust_compiler(self):
+        repo = self.root / "restart-repo"
+        (repo / "hia/tests").mkdir(parents=True)
+        script = repo / "hia/tests/test_supervisor_restart_abi.py"
+        script.write_text("import argparse, json\nfrom pathlib import Path\n"
+                          "parser = argparse.ArgumentParser()\n"
+                          "parser.add_argument('--library-dir', required=True)\n"
+                          "parser.add_argument('--build-profile', required=True)\n"
+                          "parser.add_argument('--rustc', required=True)\n"
+                          "parser.add_argument('--report', type=Path, required=True)\n"
+                          "args = parser.parse_args()\n"
+                          "args.report.with_suffix('.compiler.json').write_text(\n"
+                          "    json.dumps(dict(rustc=args.rustc, profile=args.build_profile)))\n"
+                          "args.report.write_text(json.dumps(dict(passed=True, skipped=0, native_calls=1)))\n")
+        compiler = self.root / "qualified-rustc"
+        data = {"lock": {"revision": "a" * 40}, "owners": [], "link_owners": [],
+                "domain_abi_modules": ["supervisor_restart"],
+                "platform_count": 0, "platform_components": []}
+        real_stage = validate.Run.stage
+
+        def stage(run, name, command=None, **options):
+            if name == "supervisor_restart-abi":
+                return real_stage(run, name, command, **options)
+            result = {"temporary-directory": {"path": str(self.root)}, "manifest": data,
+                      "rustc": {"path": str(compiler)},
+                      "nextest-configuration": {"sha256": "fixture"}}.get(name, {})
+            item = {"name": name, "status": "passed", "result": result}
+            run.summary["stages"].append(item)
+            return item
+
+        output = self.root / "restart-validation"
+        output.mkdir()
+        with patch.object(validate.Run, "stage", stage), \
+             patch.object(validate, "prepare_runtime_support", return_value={}), \
+             patch.object(validate, "owner_tests"):
+            returned = validate.validate(repo, output, self.root / "compiler", None)
+        self.assertEqual(returned, 0)
+        capture = output / "reports/supervisor_restart-abi.compiler.json"
+        self.assertEqual(json.loads(capture.read_text()),
+                         {"rustc": str(compiler), "profile": "current-locked"})
+
+
+class NduValidationTests(unittest.TestCase):
+    """Routing fixtures execute only Python/Git, never a substituted Rust oracle."""
+
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory(prefix="ndu-validation-routing-")
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.repo = self.root / "history"
+        (self.repo / "codex-rs/example").mkdir(parents=True)
+        (self.repo / "hia/tests").mkdir(parents=True)
+        owner = self.repo / "codex-rs/example/original.rs"
+        owner.write_text("historical routing fixture, not compiled Rust\n")
+        lock = self.repo / "codex-rs/Cargo.lock"
+        lock.write_text("historical dependency graph fixture\n")
+        for arguments in (["init", "-q"], ["add", "codex-rs"],
+                          ["-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid",
+                           "-c", "commit.gpgsign=false", "commit", "-qm", "history fixture"]):
+            subprocess.run(["git", *arguments], cwd=self.repo, check=True,
+                           stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        revision = validate.git(self.repo, "rev-parse", "HEAD")
+        tree = validate.git(self.repo, "rev-parse", "HEAD^{tree}")
+        (self.repo / "hia/tests/test_responses_dispatch_abi.py").write_text(
+            f"ORIGINAL = {revision!r}\nOWNER = 'codex-rs/example/original.rs'\n"
+            f"OWNER_SHA = {validate.sha(owner)!r}\n")
+        self.declaration = self.repo / "hia/tests/ndu_fixed_oracle.py"
+        self.declaration.write_text(f"REVISION = {revision!r}\nTREE = {tree!r}\n"
+                                    f"LOCK_PATH = 'codex-rs/Cargo.lock'\nLOCK_SHA = {validate.sha(lock)!r}\n")
+        (self.repo / "hia/tests/operations_claim_transition_oracle.py").write_text(self.declaration.read_text())
+        self.expected = {"revision": revision, "tree": tree, "path": "codex-rs/Cargo.lock",
+                         "sha256": validate.sha(lock), "workspace": "ndu-fixed"}
+        lock.write_text("current checkout deliberately has another lock\n")
+
+    def test_ndu_discovery_preserves_dispatch_and_claim_and_is_exposed_by_cli(self):
+        rows = validate.git_oracles(self.repo)
+        self.assertEqual(len(rows), 3)
+        self.assertEqual(rows[-1], self.expected)
+        self.assertEqual(rows[1]["workspace"], "operations-claim")
+        self.assertEqual(validate.admit_git_oracles(self.repo), rows)
+        result = subprocess.run([sys.executable, "-B", str(Path(validate.__file__)),
+                                 "--repo", str(self.repo), "--list-oracles"],
+                                check=True, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        self.assertEqual(json.loads(result.stdout), rows)
+
+    def test_ndu_history_rejects_malformed_identity_and_wrong_original_bytes(self):
+        original = self.declaration.read_text()
+        for old, replacement, reason in (
+            (self.expected["revision"], "main", "exact commit"),
+            (self.expected["tree"], "b" * 40, "workspace tree differs"),
+            (self.expected["sha256"], "b" * 64, "oracle hash differs"),
+            (self.expected["path"], "codex-rs/../different.lock", "historical lock"),
+        ):
+            with self.subTest(reason=reason):
+                self.declaration.write_text(original.replace(old, replacement))
+                with self.assertRaisesRegex(ValueError, reason):
+                    validate.admit_git_oracles(self.repo)
+        self.declaration.write_text(original)
+
+    def test_ndu_gate_receives_exact_rustc_and_is_blocked_by_failed_history(self):
+        script = self.repo / "hia/tests/test_ndu_fixed_abi.py"
+        script.write_text("import argparse, json\nfrom pathlib import Path\n"
+                          "p = argparse.ArgumentParser()\n"
+                          "p.add_argument('--library-dir', required=True)\n"
+                          "p.add_argument('--build-profile', required=True)\n"
+                          "p.add_argument('--rustc', required=True)\n"
+                          "p.add_argument('--report', type=Path, required=True)\n"
+                          "a = p.parse_args()\n"
+                          "a.report.with_suffix('.argv.json').write_text(json.dumps(dict(\n"
+                          "    rustc=a.rustc, profile=a.build_profile, library=a.library_dir,\n"
+                          "    report=str(a.report), routing_fixture=True)))\n"
+                          "a.report.write_text(json.dumps(dict(passed=True, skipped=0, native_calls=1)))\n")
+        rustc = self.root / "selected-real-compiler-path-fixture"
+        data = {"lock": {"revision": "a" * 40}, "owners": [], "link_owners": [],
+                "domain_abi_modules": ["ndu_fixed"], "platform_count": 0, "platform_components": []}
+        real_stage = validate.Run.stage
+
+        def stage(run, name, command=None, **options):
+            if name in ("dispatch-original", "ndu_fixed-abi"):
+                return real_stage(run, name, command, **options)
+            result = {"temporary-directory": {"path": str(self.root)}, "manifest": data,
+                      "rustc": {"path": str(rustc)},
+                      "nextest-configuration": {"sha256": "fixture"}}.get(name, {})
+            item = {"name": name, "status": "passed", "result": result}
+            run.summary["stages"].append(item)
+            return item
+
+        history = self.declaration.read_text()
+        for admitted in (True, False):
+            with self.subTest(admitted=admitted):
+                output = self.root / ("admitted" if admitted else "blocked")
+                output.mkdir()
+                self.declaration.write_text(history if admitted else history.replace(self.expected["sha256"], "b" * 64))
+                with patch.object(validate.Run, "stage", stage), \
+                     patch.object(validate, "prepare_runtime_support", return_value={}), \
+                     patch.object(validate, "owner_tests"):
+                    returned = validate.validate(self.repo, output, self.root / "compiler", None)
+                capture = output / "reports/ndu_fixed-abi.argv.json"
+                self.assertEqual(returned, 0 if admitted else 1)
+                if admitted:
+                    self.assertEqual(json.loads(capture.read_text()), {
+                        "rustc": str(rustc), "profile": "current-locked", "library": str(output / "native"),
+                        "report": str(output / "reports/ndu_fixed-abi.json"), "routing_fixture": True})
+                else:
+                    self.assertFalse(capture.exists())
+                    summary = json.loads((output / "summary.json").read_text())
+                    gate = next(row for row in summary["stages"] if row["name"] == "ndu_fixed-abi")
+                    self.assertEqual((gate["status"], gate["dependencies"]), ("blocked", ["dispatch-original"]))
+
+
 if __name__ == "__main__":
     unittest.main()

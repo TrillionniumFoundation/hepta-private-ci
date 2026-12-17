@@ -65,7 +65,9 @@ impl Error for NativeAbiError {}
     feature = "context-v1-selection",
     feature = "cognitive-context-delivery",
     feature = "ndu-pareto",
-    feature = "numeric-rescale"
+    feature = "numeric-rescale",
+    feature = "supervisor-restart",
+    feature = "ndu-fixed"
 ))]
 mod borrowed;
 #[cfg(feature = "wire-negotiation")]
@@ -143,6 +145,16 @@ pub use ndu_pareto::ndu_pareto;
 mod numeric_rescale;
 #[cfg(feature = "numeric-rescale")]
 pub use numeric_rescale::numeric_rescale;
+
+#[cfg(feature = "supervisor-restart")]
+mod supervisor_restart;
+#[cfg(feature = "supervisor-restart")]
+pub use supervisor_restart::supervisor_restart;
+
+#[cfg(feature = "ndu-fixed")]
+mod ndu_fixed;
+#[cfg(feature = "ndu-fixed")]
+pub use ndu_fixed::ndu_fixed;
 
 #[cfg(feature = "fd-transfer")]
 pub mod fd_transfer;
