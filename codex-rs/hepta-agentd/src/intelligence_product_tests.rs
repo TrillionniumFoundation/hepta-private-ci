@@ -18,6 +18,8 @@ use crate::RuntimeComposition;
 use std::fs::OpenOptions;
 
 use super::*;
+use crate::intelligence_authority_test_support::authority_test_directory;
+use crate::intelligence_authority_test_support::fixture_runner;
 use codex_hepta_context_compiler::ContextItem;
 use codex_hepta_context_compiler::ContextRole;
 use codex_hepta_intelligence::CanonicalBudgetV1;
@@ -82,10 +84,12 @@ use codex_hepta_objective::admit_and_compile_objective_v1;
 use codex_hepta_objective::canonical_objective_intent_digest_v1;
 use codex_hepta_prompt_optimizer::PromptCandidate;
 use codex_hepta_types::FixedQ32;
+use codex_hepta_types::Generation;
 use codex_hepta_types::ProbabilityQ32;
 use codex_hepta_types::Revision;
 use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
+use std::str::FromStr;
 
 const Q24: i64 = 1 << 24;
 const OBSERVED_MICROS: u64 = 1_788_861_600_000_000;
@@ -332,13 +336,36 @@ fn authority_verifier() -> IntelligenceAuthorityVerifierV1 {
     IntelligenceAuthorityVerifierV1 {
         signer_id: "qualification.intelligence-authority".to_string(),
         verifying_key: signing.verifying_key().to_bytes(),
+        signer_key_epoch: 1,
     }
 }
 
 fn write_authority_file(path: &std::path::Path, owners: &[OwnerBindingV1], frontier: Digest32) {
+    let not_before_ms = wall_clock_ms().expect("authority fixture clock");
+    write_authority_file_with_window(
+        path,
+        owners,
+        frontier,
+        not_before_ms,
+        not_before_ms.checked_add(60_000).expect("fixture expiry"),
+        /*signer_key_epoch*/ 1,
+    );
+}
+
+fn write_authority_file_with_window(
+    path: &std::path::Path,
+    owners: &[OwnerBindingV1],
+    frontier: Digest32,
+    not_before_ms: u64,
+    expires_at_ms: u64,
+    signer_key_epoch: u64,
+) {
     let file = IntelligenceAuthorityFileV1 {
-        schema_version: 1,
+        schema_version: 2,
         authority_epoch: 11,
+        not_before_ms,
+        expires_at_ms,
+        signer_key_epoch,
         revocation_frontier_digest: frontier.to_string(),
         owners: owners
             .iter()
@@ -364,7 +391,7 @@ fn write_authority_file(path: &std::path::Path, owners: &[OwnerBindingV1], front
     #[cfg(unix)]
     {
         use std::os::unix::fs::PermissionsExt;
-        std::fs::set_permissions(path, std::fs::Permissions::from_mode(0o600))
+        std::fs::set_permissions(path, std::fs::Permissions::from_mode(/*mode*/ 0o600))
             .expect("private authority file");
     }
 }
@@ -667,14 +694,14 @@ fn fixture_with_owners(owners: Vec<OwnerBindingV1>) -> Fixture {
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn real_owner_product_path_records_decision_outcome_and_reopens() {
     let (fixture, evaluation_trust) = signed::signed_fixture();
-    let temp = tempfile::tempdir().expect("tempdir");
+    let temp = authority_test_directory().expect("tempdir");
     let authority = temp.path().join("intelligence-authority.json");
     write_authority_file(
         &authority,
         &fixture.owners,
         fixture.request.snapshot.revocation_frontier_digest(),
     );
-    let runner = AgentdIntelligenceProductRunnerV1::new(authority, authority_verifier())
+    let runner = fixture_runner(authority, authority_verifier())
         .expect("runner")
         .with_evaluation_trust(evaluation_trust)
         .expect("host-root evaluator trust");
@@ -804,7 +831,7 @@ async fn real_owner_product_path_records_decision_outcome_and_reopens() {
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn unsigned_currentness_substitution_fails_before_owner_use() {
     let fixture = fixture();
-    let temp = tempfile::tempdir().expect("tempdir");
+    let temp = authority_test_directory().expect("tempdir");
     let authority = temp.path().join("intelligence-authority.json");
     write_authority_file(
         &authority,
@@ -820,8 +847,7 @@ async fn unsigned_currentness_substitution_fails_before_owner_use() {
         serde_json::to_vec(&value).expect("tampered authority json"),
     )
     .expect("tamper authority");
-    let runner =
-        AgentdIntelligenceProductRunnerV1::new(authority, authority_verifier()).expect("runner");
+    let runner = fixture_runner(authority, authority_verifier()).expect("runner");
     assert!(matches!(
         runner
             .prepare(&product_test_coordinator(), fixture.request, fixture.inputs)
@@ -836,14 +862,14 @@ async fn unsigned_currentness_substitution_fails_before_owner_use() {
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn final_use_revocation_race_fails_before_decision_publication() {
     let (fixture, evaluation_trust) = signed::signed_fixture();
-    let temp = tempfile::tempdir().expect("tempdir");
+    let temp = authority_test_directory().expect("tempdir");
     let authority = temp.path().join("intelligence-authority.json");
     write_authority_file(
         &authority,
         &fixture.owners,
         fixture.request.snapshot.revocation_frontier_digest(),
     );
-    let runner = AgentdIntelligenceProductRunnerV1::new(authority.clone(), authority_verifier())
+    let runner = fixture_runner(authority.clone(), authority_verifier())
         .expect("runner")
         .with_evaluation_trust(evaluation_trust)
         .expect("host-root evaluator trust");
@@ -854,6 +880,12 @@ async fn final_use_revocation_race_fails_before_decision_publication() {
     let AgentdIntelligenceProductOutcomeV1::Ready(prepared) = outcome else {
         panic!("ready");
     };
+    let checkpoint = runner
+        .authority_rollback
+        .current()
+        .expect("accepted checkpoint");
+    let floor_path = runner.authority_rollback.path().to_owned();
+    let floor_bytes = std::fs::read(&floor_path).expect("durable checkpoint bytes");
 
     write_authority_file(
         &authority,
@@ -878,16 +910,26 @@ async fn final_use_revocation_race_fails_before_decision_publication() {
             id("intuition.policy"),
         ),
         Err(AgentdIntelligenceLedgerError::Currentness(
-            CanonicalIntelligenceError::RevocationFrontierDrift(_)
+            CanonicalIntelligenceError::FreshnessUnavailable(_)
         ))
     ));
+    // The same epoch now names a different signed manifest. The independent
+    // floor rejects it before the canonical frontier comparison can run.
+    assert_eq!(
+        runner.authority_rollback.current().expect("checkpoint"),
+        checkpoint
+    );
+    assert_eq!(
+        std::fs::read(&floor_path).expect("durable checkpoint"),
+        floor_bytes
+    );
     assert!(ledger.records().expect("records").is_empty());
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn missing_current_owner_fails_before_product_use() {
     let fixture = fixture();
-    let temp = tempfile::tempdir().expect("tempdir");
+    let temp = authority_test_directory().expect("tempdir");
     let authority = temp.path().join("intelligence-authority.json");
     let mut owners = fixture.owners.clone();
     owners.retain(|owner| owner.owner_id.as_str() != "utility.ndu");
@@ -896,8 +938,7 @@ async fn missing_current_owner_fails_before_product_use() {
         &owners,
         fixture.request.snapshot.revocation_frontier_digest(),
     );
-    let runner =
-        AgentdIntelligenceProductRunnerV1::new(authority, authority_verifier()).expect("runner");
+    let runner = fixture_runner(authority, authority_verifier()).expect("runner");
     assert!(matches!(
         runner
             .prepare(&product_test_coordinator(), fixture.request, fixture.inputs)
@@ -906,6 +947,70 @@ async fn missing_current_owner_fails_before_product_use() {
             CanonicalIntelligenceError::FreshnessUnavailable(_)
         ))
     ));
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn authority_manifest_validity_and_signer_epoch_fail_closed() {
+    // Keep the original three manifest failures at the real product runner,
+    // in addition to the lower-level whole-manifest and durable-floor cases.
+    for case in 0..3 {
+        let fixture = fixture();
+        let temp = authority_test_directory().expect("private authority directory");
+        let authority = temp.path().join("intelligence-authority.json");
+        let now_ms = wall_clock_ms().expect("authority wall clock");
+        let (not_before_ms, expires_at_ms, signer_key_epoch) = match case {
+            0 => (
+                now_ms.checked_sub(2_000).expect("past issue"),
+                now_ms.checked_sub(1_000).expect("past expiry"),
+                3,
+            ),
+            1 => (
+                now_ms.checked_add(60_000).expect("future issue"),
+                now_ms.checked_add(61_000).expect("future expiry"),
+                3,
+            ),
+            2 => (
+                now_ms.checked_sub(1_000).expect("current issue"),
+                now_ms.checked_add(60_000).expect("current expiry"),
+                4,
+            ),
+            _ => unreachable!("three original authority cases"),
+        };
+        write_authority_file_with_window(
+            &authority,
+            &fixture.owners,
+            fixture.request.snapshot.revocation_frontier_digest(),
+            not_before_ms,
+            expires_at_ms,
+            signer_key_epoch,
+        );
+        let mut verifier = authority_verifier();
+        verifier.signer_key_epoch = 3;
+        let runner = fixture_runner(authority, verifier).expect("runner");
+        let before = runner
+            .authority_rollback
+            .current()
+            .expect("trusted checkpoint");
+        assert!(
+            matches!(
+                runner
+                    .prepare(&product_test_coordinator(), fixture.request, fixture.inputs)
+                    .await,
+                Err(AgentdIntelligenceProductError::Canonical(
+                    CanonicalIntelligenceError::FreshnessUnavailable(_)
+                ))
+            ),
+            "original authority case {case}"
+        );
+        assert_eq!(
+            runner
+                .authority_rollback
+                .current()
+                .expect("unchanged floor"),
+            before,
+            "original authority case {case}"
+        );
+    }
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
@@ -921,15 +1026,14 @@ async fn total_budget_timeout_never_creates_a_dispatch_or_ledger_capability() {
         context_micros: 1,
         evaluation_micros: 1,
     };
-    let temp = tempfile::tempdir().expect("tempdir");
+    let temp = authority_test_directory().expect("tempdir");
     let authority = temp.path().join("intelligence-authority.json");
     write_authority_file(
         &authority,
         &fixture.owners,
         fixture.request.snapshot.revocation_frontier_digest(),
     );
-    let runner =
-        AgentdIntelligenceProductRunnerV1::new(authority, authority_verifier()).expect("runner");
+    let runner = fixture_runner(authority, authority_verifier()).expect("runner");
     let result = runner
         .prepare(&product_test_coordinator(), fixture.request, fixture.inputs)
         .await;
@@ -950,12 +1054,9 @@ async fn total_budget_timeout_never_creates_a_dispatch_or_ledger_capability() {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn aborted_owner_work_retains_its_budget_until_computation_finishes() {
-    let temp = tempfile::tempdir().expect("tempdir");
-    let runner = AgentdIntelligenceProductRunnerV1::new(
-        temp.path().join("authority.json"),
-        authority_verifier(),
-    )
-    .expect("runner");
+    let temp = authority_test_directory().expect("tempdir");
+    let runner =
+        fixture_runner(temp.path().join("authority.json"), authority_verifier()).expect("runner");
     let mut releases = Vec::new();
     let mut workers = Vec::new();
     for _ in 0..MAX_CANONICAL_OWNER_WORKERS {
@@ -1037,7 +1138,7 @@ async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
     let (evaluation_trust, signed_evaluation) =
         super::evaluation_tests::evidence_fixture(&eval_binding, wall_clock_ms().expect("clock"));
     fixture.inputs.signed_evaluation = Some(signed_evaluation);
-    let tmp = tempfile::tempdir().expect("temporary authority root");
+    let tmp = authority_test_directory().expect("temporary authority root");
     let root = tmp.path().canonicalize().expect("absolute path");
     let fleet = HeptaFleetRoot::parse(root.join("fleet")).expect("fleet");
     let agent_id = AgentId::parse("00000000-0000-4000-8000-000000000032").expect("test agent");
@@ -1096,7 +1197,7 @@ async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
     shifted.snapshot.generation = running;
     shifted.snapshot.fence_digest = digest("foreign process fence");
     assert!(invocation.validate(&identity, &shifted).is_err());
-    let runner = AgentdIntelligenceProductRunnerV1::new(authority, authority_verifier())
+    let runner = fixture_runner(authority, authority_verifier())
         .expect("registered seven-owner runner")
         .with_evaluation_trust(evaluation_trust)
         .expect("activated independent evaluator trust");
@@ -1203,8 +1304,8 @@ async fn durable_preparation_does_not_restart_an_elapsed_original_budget() -> an
     record.admission.deadline_unix_micros = now
         .checked_sub(1_000)
         .ok_or_else(|| anyhow::anyhow!("fixture deadline"))?;
-    let root = tempfile::tempdir()?;
-    let runner = AgentdIntelligenceProductRunnerV1::new(
+    let root = authority_test_directory()?;
+    let runner = fixture_runner(
         root.path()
             .join("authority-not-needed-for-expired-admission.json"),
         authority_verifier(),

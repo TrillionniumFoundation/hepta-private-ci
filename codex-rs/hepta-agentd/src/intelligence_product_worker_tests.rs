@@ -3,12 +3,9 @@ use pretty_assertions::assert_eq;
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn dropped_owner_result_retains_supervision_and_capacity() {
-    let temp = tempfile::tempdir().expect("tempdir");
-    let runner = AgentdIntelligenceProductRunnerV1::new(
-        temp.path().join("authority.json"),
-        authority_verifier(),
-    )
-    .expect("runner");
+    let temp = authority_test_directory().expect("tempdir");
+    let runner =
+        fixture_runner(temp.path().join("authority.json"), authority_verifier()).expect("runner");
     let (started, ready) = tokio::sync::oneshot::channel();
     let (release, finish) = std::sync::mpsc::sync_channel::<()>(1);
     let worker = runner

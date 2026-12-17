@@ -131,11 +131,12 @@ async fn configured_intelligence_runner_is_not_advertised_without_daemon_ingress
         .await
         .expect("initial capabilities");
     let signer = ed25519_dalek::SigningKey::from_bytes(&[41; 32]);
-    let runner = crate::AgentdIntelligenceProductRunnerV1::new(
+    let runner = crate::intelligence_authority_test_support::fixture_runner(
         temp.path().join("intelligence-authority.json"),
         crate::IntelligenceAuthorityVerifierV1 {
             signer_id: "authority.owner".to_string(),
             verifying_key: signer.verifying_key().to_bytes(),
+            signer_key_epoch: 1,
         },
     )
     .expect("valid runner");

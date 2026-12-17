@@ -34,11 +34,9 @@ pub use evaluation::AgentdIntelligenceEvaluationError;
 pub use evaluation::AgentdSignedEvaluationV1;
 pub use evaluation::intelligence_evaluation_binding_payload_v1;
 
-use std::collections::BTreeMap;
 use std::error::Error as StdError;
 use std::fmt;
 use std::path::PathBuf;
-use std::str::FromStr;
 use std::time::Duration;
 use std::time::Instant;
 use std::time::SystemTime;
@@ -58,7 +56,6 @@ use codex_hepta_intelligence::CanonicalPortInputV1;
 use codex_hepta_intelligence::CanonicalPortReceiptV1;
 use codex_hepta_intelligence::CanonicalRunOutcomeV1;
 use codex_hepta_intelligence::CanonicalStageV1;
-use codex_hepta_intelligence::CurrentOwnerStateV1;
 use codex_hepta_intelligence::IntelligenceHostEnvelopeV1;
 use codex_hepta_intelligence::prepare_intelligence_run;
 use codex_hepta_intelligence::suspend_after_ndu;
@@ -89,127 +86,17 @@ use codex_hepta_prompt_optimizer::OptimizationRequest;
 use codex_hepta_prompt_optimizer::optimize;
 use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
-use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
-use ed25519_dalek::Signature;
-use ed25519_dalek::Verifier;
 use ed25519_dalek::VerifyingKey;
-use serde::Deserialize;
-use serde::Serialize;
 use tokio::time::timeout;
 
-#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
-#[serde(deny_unknown_fields)]
-pub struct IntelligenceAuthorityOwnerFileV1 {
-    pub owner_id: String,
-    pub generation: u64,
-    pub implementation_digest: String,
-    pub key_digest: String,
-    pub key_epoch: u64,
-}
-
-#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
-#[serde(deny_unknown_fields)]
-pub struct IntelligenceAuthorityFileV1 {
-    pub schema_version: u32,
-    pub authority_epoch: u64,
-    pub revocation_frontier_digest: String,
-    pub owners: Vec<IntelligenceAuthorityOwnerFileV1>,
-    pub signer_id: String,
-    pub signature: Vec<u8>,
-}
-
-#[derive(Clone, Debug, Eq, PartialEq)]
-pub struct IntelligenceAuthorityVerifierV1 {
-    pub signer_id: String,
-    pub verifying_key: [u8; 32],
-}
-
-const MAX_INTELLIGENCE_AUTHORITY_FILE_BYTES: u64 = 64 * 1024;
-
-struct FileBackedFreshnessOracleV1 {
-    path: PathBuf,
-    verifier: IntelligenceAuthorityVerifierV1,
-}
-
-impl FileBackedFreshnessOracleV1 {
-    fn new(path: PathBuf, verifier: IntelligenceAuthorityVerifierV1) -> Self {
-        Self { path, verifier }
-    }
-
-    fn read(
-        &self,
-        requested: &StableId,
-    ) -> Result<CurrentOwnerStateV1, CanonicalIntelligenceError> {
-        validate_authority_file_path(&self.path, requested)?;
-        let metadata = std::fs::metadata(&self.path)
-            .map_err(|_| CanonicalIntelligenceError::FreshnessUnavailable(requested.clone()))?;
-        if metadata.len() == 0 || metadata.len() > MAX_INTELLIGENCE_AUTHORITY_FILE_BYTES {
-            return Err(CanonicalIntelligenceError::FreshnessUnavailable(
-                requested.clone(),
-            ));
-        }
-        let bytes = std::fs::read(&self.path)
-            .map_err(|_| CanonicalIntelligenceError::FreshnessUnavailable(requested.clone()))?;
-        let file: IntelligenceAuthorityFileV1 = serde_json::from_slice(&bytes)
-            .map_err(|_| CanonicalIntelligenceError::FreshnessUnavailable(requested.clone()))?;
-        verify_authority_file(&file, &self.verifier, requested)?;
-        if file.schema_version != 1 || file.authority_epoch == 0 {
-            return Err(CanonicalIntelligenceError::FreshnessUnavailable(
-                requested.clone(),
-            ));
-        }
-        let frontier = Digest32::from_str(&file.revocation_frontier_digest)
-            .map_err(|_| CanonicalIntelligenceError::FreshnessUnavailable(requested.clone()))?;
-        if frontier.is_zero() {
-            return Err(CanonicalIntelligenceError::FreshnessUnavailable(
-                requested.clone(),
-            ));
-        }
-        let mut seen = BTreeMap::new();
-        for owner in file.owners {
-            let owner_id = StableId::new(owner.owner_id.clone())
-                .map_err(|_| CanonicalIntelligenceError::FreshnessUnavailable(requested.clone()))?;
-            if seen.insert(owner_id.clone(), owner).is_some() {
-                return Err(CanonicalIntelligenceError::FreshnessUnavailable(
-                    requested.clone(),
-                ));
-            }
-        }
-        let owner = seen
-            .remove(requested)
-            .ok_or_else(|| CanonicalIntelligenceError::FreshnessUnavailable(requested.clone()))?;
-        let generation = Generation::new(owner.generation)
-            .map_err(|_| CanonicalIntelligenceError::FreshnessUnavailable(requested.clone()))?;
-        let implementation_digest = Digest32::from_str(&owner.implementation_digest)
-            .map_err(|_| CanonicalIntelligenceError::FreshnessUnavailable(requested.clone()))?;
-        let key_digest = Digest32::from_str(&owner.key_digest)
-            .map_err(|_| CanonicalIntelligenceError::FreshnessUnavailable(requested.clone()))?;
-        if implementation_digest.is_zero() || key_digest.is_zero() || owner.key_epoch == 0 {
-            return Err(CanonicalIntelligenceError::FreshnessUnavailable(
-                requested.clone(),
-            ));
-        }
-        Ok(CurrentOwnerStateV1 {
-            owner_id: requested.clone(),
-            generation,
-            implementation_digest,
-            key_digest,
-            key_epoch: owner.key_epoch,
-            authority_epoch: file.authority_epoch,
-            revocation_frontier_digest: frontier,
-        })
-    }
-}
-
-impl CanonicalFreshnessOracleV1 for FileBackedFreshnessOracleV1 {
-    fn current(
-        &mut self,
-        owner_id: &StableId,
-    ) -> Result<CurrentOwnerStateV1, CanonicalIntelligenceError> {
-        self.read(owner_id)
-    }
-}
+use crate::intelligence_authority::FileBackedFreshnessOracleV1;
+pub use crate::intelligence_authority::IntelligenceAuthorityFileV1;
+pub use crate::intelligence_authority::IntelligenceAuthorityOwnerFileV1;
+pub use crate::intelligence_authority::IntelligenceAuthorityVerifierV1;
+#[cfg(test)]
+use crate::intelligence_authority::intelligence_authority_signing_payload_v2 as authority_signing_payload;
+use crate::intelligence_authority_rollback::IntelligenceAuthorityRollbackGuardV1;
 
 pub struct AgentdIntelligenceOwnerInputsV1 {
     pub objective_envelope: ObjectiveSourceEnvelopeV1,
@@ -681,6 +568,7 @@ pub struct AgentdIntelligenceProductRunnerV1 {
         std::sync::Arc<crate::intelligence_observability::AgentdIntelligenceWorkerTelemetryV1>,
     authority_file: PathBuf,
     authority_verifier: IntelligenceAuthorityVerifierV1,
+    authority_rollback: std::sync::Arc<IntelligenceAuthorityRollbackGuardV1>,
     evaluation_trust: Option<std::sync::Arc<codex_hepta_learning_ledger::ActivatedLearningTrustV1>>,
 }
 
@@ -688,79 +576,6 @@ pub struct AgentdIntelligenceProductRunnerV1 {
 mod runner;
 #[path = "intelligence_product_worker.rs"]
 mod worker;
-
-fn authority_signing_payload(
-    file: &IntelligenceAuthorityFileV1,
-) -> Result<Vec<u8>, serde_json::Error> {
-    serde_json::to_vec(&(
-        "hepta.agentd.intelligence-authority.v1",
-        file.schema_version,
-        file.authority_epoch,
-        &file.revocation_frontier_digest,
-        &file.owners,
-        &file.signer_id,
-    ))
-}
-
-fn verify_authority_file(
-    file: &IntelligenceAuthorityFileV1,
-    verifier: &IntelligenceAuthorityVerifierV1,
-    requested: &StableId,
-) -> Result<(), CanonicalIntelligenceError> {
-    if file.signer_id != verifier.signer_id || file.signature.len() != 64 {
-        return Err(CanonicalIntelligenceError::FreshnessUnavailable(
-            requested.clone(),
-        ));
-    }
-    let verifying_key = VerifyingKey::from_bytes(&verifier.verifying_key)
-        .map_err(|_| CanonicalIntelligenceError::FreshnessUnavailable(requested.clone()))?;
-    let signature_bytes: [u8; 64] = file
-        .signature
-        .as_slice()
-        .try_into()
-        .map_err(|_| CanonicalIntelligenceError::FreshnessUnavailable(requested.clone()))?;
-    let signature = Signature::from_bytes(&signature_bytes);
-    let payload = authority_signing_payload(file)
-        .map_err(|_| CanonicalIntelligenceError::FreshnessUnavailable(requested.clone()))?;
-    verifying_key
-        .verify(&payload, &signature)
-        .map_err(|_| CanonicalIntelligenceError::FreshnessUnavailable(requested.clone()))
-}
-
-#[cfg(unix)]
-fn validate_authority_file_path(
-    path: &std::path::Path,
-    requested: &StableId,
-) -> Result<(), CanonicalIntelligenceError> {
-    use std::os::unix::fs::PermissionsExt;
-
-    let metadata = std::fs::symlink_metadata(path)
-        .map_err(|_| CanonicalIntelligenceError::FreshnessUnavailable(requested.clone()))?;
-    if metadata.file_type().is_symlink()
-        || !metadata.is_file()
-        || metadata.permissions().mode() & 0o022 != 0
-    {
-        return Err(CanonicalIntelligenceError::FreshnessUnavailable(
-            requested.clone(),
-        ));
-    }
-    Ok(())
-}
-
-#[cfg(not(unix))]
-fn validate_authority_file_path(
-    path: &std::path::Path,
-    requested: &StableId,
-) -> Result<(), CanonicalIntelligenceError> {
-    let metadata = std::fs::metadata(path)
-        .map_err(|_| CanonicalIntelligenceError::FreshnessUnavailable(requested.clone()))?;
-    if !metadata.is_file() {
-        return Err(CanonicalIntelligenceError::FreshnessUnavailable(
-            requested.clone(),
-        ));
-    }
-    Ok(())
-}
 
 fn wall_clock_ms() -> Result<u64, AgentdIntelligenceProductError> {
     let millis = SystemTime::now()

@@ -28,15 +28,14 @@ async fn prepared_run_preserves_the_shorter_budget_until_actual_admission() -> a
         .checked_add(original_window_micros)
         .ok_or_else(|| anyhow::anyhow!("bounded original deadline"))?;
     let original_record = record.clone();
-    let directory = tempfile::tempdir()?;
+    let directory = authority_test_directory()?;
     let authority = directory.path().join("authority.json");
     write_authority_file(
         &authority,
         &fixture.owners,
         fixture.request.snapshot.revocation_frontier_digest(),
     );
-    let runner = AgentdIntelligenceProductRunnerV1::new(authority, authority_verifier())?
-        .with_evaluation_trust(trust)?;
+    let runner = fixture_runner(authority, authority_verifier())?.with_evaluation_trust(trust)?;
     let outcome = runner
         .prepare_for_run_start(&record, fixture.request, fixture.inputs)
         .await?;
