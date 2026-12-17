@@ -16,7 +16,7 @@ PINS = {
     "provider_export_mirror.py": (9889, "222a86b7b484dc2e65304ba04f15893f759e19392c9cf10889e849b421c7f185"),
     "priority_phase.py": (5614, "20baba3f3f348a419fc113b807783d2afa8e0548584d8139b6d3b52800144d71"),
     "cloud_priority_wrapper_template.py": (11672, "dfeb21502554de2239d016250cd079e6c14a54e42e003588877e3d16bcdcbf03"),
-    "verify_priority_integration.py": (17600, "c38373649a844dc661504fa692b81c63db67aa06cbaf6b96b91bcd2c41c62dc6"),
+    "verify_priority_integration.py": (17613, "3f767a2a0f4a46c8b32a25b13486cf9257bacfb045596a93a4692ca5f794b25e"),
 }
 GROUPS = tuple(f"I{i}" for i in range(1, 6))
 MEMORY, CPU, WALL, CLEANUP = 268435456, (5, 6), 10, 2

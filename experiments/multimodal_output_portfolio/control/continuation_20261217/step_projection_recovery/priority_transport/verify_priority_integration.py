@@ -249,7 +249,7 @@ def wrapper_checks(c, w, mirror, template, root):
 def real_phase_checks(phase, root):
     results = []
     for mode in ("success", "stdout_overflow", "stderr_overflow"):
-        folder = root/mode
+        folder = root/("phase_" + mode)
         folder.mkdir()
         code = "import os; os.write(1,b'ok'); os.write(2,b'err')"
         if mode.endswith("overflow"):
