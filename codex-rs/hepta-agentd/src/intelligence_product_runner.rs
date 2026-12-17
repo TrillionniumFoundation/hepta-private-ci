@@ -310,6 +310,7 @@ impl AgentdIntelligenceProductRunnerV1 {
                 };
                 Ok(AgentdIntelligenceProductOutcomeV1::Ready(Box::new(
                     PreparedAgentdIntelligenceRunV1 {
+                        original_envelope: std::sync::Arc::new(envelope.clone()),
                         envelope,
                         dispatch_proposal_digest,
                         canonical_request_digest,
@@ -341,6 +342,9 @@ impl AgentdIntelligenceProductRunnerV1 {
     ) -> Result<AgentdIntelligenceAdmittedOutcomeV1, AgentdIntelligenceProductError> {
         match self.prepare(coordinator, request, inputs).await? {
             AgentdIntelligenceProductOutcomeV1::Ready(prepared) => {
+                prepared
+                    .validate_integrity()
+                    .map_err(AgentdIntelligenceProductError::Canonical)?;
                 let snapshot = prepared.run_snapshot();
                 let admitted = coordinator
                     .start_run(
@@ -408,6 +412,9 @@ impl AgentdIntelligenceProductRunnerV1 {
         else {
             return Err(AgentdIntelligenceLedgerError::NotSelected);
         };
+        prepared
+            .validate_integrity()
+            .map_err(AgentdIntelligenceLedgerError::Currentness)?;
         let event = LedgerEvent::Decision(EpisodeDecision {
             record_id: prepared.envelope.run_id.clone(),
             episode_id,
@@ -445,6 +452,9 @@ impl AgentdIntelligenceProductRunnerV1 {
         if support_digest.is_zero() {
             return Err(AgentdIntelligenceLedgerError::InvalidOutcome);
         }
+        prepared
+            .validate_integrity()
+            .map_err(AgentdIntelligenceLedgerError::Currentness)?;
         let event = LedgerEvent::Outcome(OutcomeObservation {
             record_id: outcome_record_id,
             outcome_id,
@@ -513,7 +523,8 @@ impl AgentdIntelligenceProductRunnerV1 {
 
 impl PreparedAgentdIntelligenceRunV1 {
     /// Consume the exact original projection after the caller has revalidated its
-    /// live authority. This checks time and provenance only; it grants no authority.
+    /// live authority. This checks time, provenance and the retained canonical
+    /// result; it grants no authority.
     /// Call with the run-coordinator lock held and no further State/Fleet/AuthBus lock.
     pub(crate) fn admit_revalidated_run_start(
         &self,
