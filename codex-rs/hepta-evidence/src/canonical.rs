@@ -28,3 +28,7 @@ fn sort_value(value: &mut Value) {
         _ => {}
     }
 }
+
+#[cfg(test)]
+#[path = "canonical_tests.rs"]
+mod tests;
