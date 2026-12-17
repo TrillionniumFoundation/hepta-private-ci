@@ -55,7 +55,7 @@ async fn recovered_episodic_pool_rejects_implicit_commit_after_uncertain_settlem
         assert_eq!(
             error
                 .as_database_error()
-                .and_then(|error| error.code())
+                .and_then(sqlx::error::DatabaseError::code)
                 .as_deref(),
             Some("531")
         );

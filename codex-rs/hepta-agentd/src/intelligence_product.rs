@@ -677,6 +677,8 @@ const MAX_CANONICAL_OWNER_WORKERS: usize = 4;
 
 pub struct AgentdIntelligenceProductRunnerV1 {
     worker_slots: std::sync::Arc<tokio::sync::Semaphore>,
+    worker_telemetry:
+        std::sync::Arc<crate::intelligence_observability::AgentdIntelligenceWorkerTelemetryV1>,
     authority_file: PathBuf,
     authority_verifier: IntelligenceAuthorityVerifierV1,
     evaluation_trust: Option<std::sync::Arc<codex_hepta_learning_ledger::ActivatedLearningTrustV1>>,
@@ -684,6 +686,8 @@ pub struct AgentdIntelligenceProductRunnerV1 {
 
 #[path = "intelligence_product_runner.rs"]
 mod runner;
+#[path = "intelligence_product_worker.rs"]
+mod worker;
 
 fn authority_signing_payload(
     file: &IntelligenceAuthorityFileV1,

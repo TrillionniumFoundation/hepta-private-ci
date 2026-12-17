@@ -1,5 +1,6 @@
 use super::*;
 use crate::NeuronShadowConfigV1;
+use pretty_assertions::assert_eq;
 
 #[test]
 fn shadow_rechecks_current_witness_before_model_dispatch() {

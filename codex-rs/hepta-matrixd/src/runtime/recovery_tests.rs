@@ -20,6 +20,14 @@ struct FaultBridge {
 }
 
 impl MatrixRuntimeBridge for FaultBridge {
+    fn read_persisted_turn<'a>(
+        &'a self,
+        binding: &'a RoomThreadBinding,
+        turn_id: &'a str,
+    ) -> MatrixRuntimeFuture<'a, Option<Turn>> {
+        self.inner.read_persisted_turn(binding, turn_id)
+    }
+
     fn ensure_room_thread<'a>(
         &'a self,
         room: &'a MatrixRoomId,

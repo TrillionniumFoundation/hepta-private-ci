@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Print only fixed-enum diagnostics for the isolated native Synapse job."""
+
 import json
 import os
 import re
@@ -37,6 +38,7 @@ def read_bounded(path, limit, *, tail=False):
         if not path.is_absolute() or ".." in path.parts:
             return b""
         with ExitStack() as stack:
+
             def owned_open(name, flags, parent=None):
                 fd = os.open(name, flags | os.O_NOFOLLOW, dir_fd=parent)
                 stack.callback(os.close, fd)
@@ -66,26 +68,37 @@ def summarize(evidence):
         item = json.loads(read_bounded(root / "EXECUTION_RESULT.json", RECEIPT_LIMIT))
     except (UnicodeError, ValueError, RecursionError):
         item = None
-    if not isinstance(item, dict) or item.get("schema") != "hepta.synapse.linux.execution.v1":
+    if (
+        not isinstance(item, dict)
+        or item.get("schema") != "hepta.synapse.linux.execution.v1"
+    ):
         return "unknown", "unknown"
     observed = item.get("status")
-    status = STATUSES.get(observed, "unknown") if isinstance(observed, str) else "unknown"
+    status = (
+        STATUSES.get(observed, "unknown") if isinstance(observed, str) else "unknown"
+    )
     matches = set()
     commands = item.get("commands")
-    for entry in (commands[:256] if isinstance(commands, list) else []):
+    for entry in commands[:256] if isinstance(commands, list) else []:
         if not isinstance(entry, dict):
             continue
         for kind in ("stdout", "stderr"):
             metadata = entry.get(kind)
             name = metadata.get("path") if isinstance(metadata, dict) else None
-            if isinstance(name, str) and CAPTURE.fullmatch(name) and name.endswith("." + kind):
+            if (
+                isinstance(name, str)
+                and CAPTURE.fullmatch(name)
+                and name.endswith("." + kind)
+            ):
                 matches.add(name)
     if len({name.split("-", 1)[0] for name in matches}) > 1:
         return status, "unknown"
     phases = set()
     for name in matches:
         latest = None
-        for line in read_bounded(root / "commands" / name, LOG_LIMIT, tail=True).splitlines():
+        for line in read_bounded(
+            root / "commands" / name, LOG_LIMIT, tail=True
+        ).splitlines():
             stage = STAGE.fullmatch(line.strip())
             if stage and stage[1] in STAGES:
                 latest = f"{stage[1].decode()}:{stage[2].decode()}"
