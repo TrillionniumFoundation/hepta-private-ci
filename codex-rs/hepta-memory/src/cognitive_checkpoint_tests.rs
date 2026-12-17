@@ -405,3 +405,6 @@ mod retained_operation_tests;
 
 #[path = "cognitive_checkpoint_hos2_retirement_tests.rs"]
 mod hos2_retirement_tests;
+
+#[path = "cognitive_checkpoint_owner_settlement_tests.rs"]
+mod owner_settlement_tests;

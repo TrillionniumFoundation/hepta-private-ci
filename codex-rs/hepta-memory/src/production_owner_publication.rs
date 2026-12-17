@@ -5,6 +5,14 @@ use crate::cognitive_store::capture_recovery_anchor;
 use sqlx::Sqlite;
 use sqlx::Transaction;
 
+#[cfg(test)]
+tokio::task_local! {
+    // A test-only cut after the actual protected protocol ACK, while the actual
+    // SQLite barrier is still held and before its rollback has settled.
+    pub(super) static CURRENT_ACK_SETTLEMENT_PAUSE:
+        (Arc<tokio::sync::Notify>, Arc<tokio::sync::Notify>);
+}
+
 impl ProductionDurableWriter {
     /// Acknowledge this original managed owner's exact current cut without
     /// sending an Objective or retiring native history. The same live authority,
@@ -23,17 +31,31 @@ impl ProductionDurableWriter {
                 "Current acknowledgement requires the original bound protected owner".to_string(),
             ));
         }
+        let attempt = self.store.commit_gate.transition_attempt();
         let mut transaction = self
             .store
             .begin_checkpoint_barrier()
             .await
             .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
-        self.acknowledge_bound_owner_transaction(&mut transaction)
-            .await?;
+        // Drop the settlement guard before the transaction queues a rollback.
+        // A protected protocol ACK does not acknowledge SQLite settlement.
+        let settlement = attempt;
+        let publication = self
+            .acknowledge_bound_owner_transaction(&mut transaction)
+            .await;
+        #[cfg(test)]
+        if publication.is_ok()
+            && let Ok((arrived, release)) = CURRENT_ACK_SETTLEMENT_PAUSE.try_with(Clone::clone)
+        {
+            arrived.notify_one();
+            release.notified().await;
+        }
         transaction
             .rollback()
             .await
             .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
+        settlement.acknowledge();
+        publication?;
         self.retirement_live_check()
     }
 
