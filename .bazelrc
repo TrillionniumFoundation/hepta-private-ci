@@ -40,6 +40,9 @@ common:macos --test_env=PATH=/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr
 common:windows --test_env=SYSTEMROOT
 common:windows --test_env=COMSPEC
 common:windows --test_env=WINDIR
+# PowerShell appends .CPL during startup. Without the inherited PATHEXT,
+# native .exe hooks are treated as documents and lose their standard streams.
+common:windows --test_env=PATHEXT
 # Win32-OpenSSH initializes its system paths before running any command.
 common:windows --test_env=ProgramData
 # Rust's libtest harness runs test bodies on std-spawned threads. The default
