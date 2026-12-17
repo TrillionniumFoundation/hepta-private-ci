@@ -818,3 +818,76 @@ eta=0分别使用delta*W和min(W,L_V*W1)；随机即时奖励须比较joint rewa
 可再计`epsilon_net+2*L_Q*delta_E`；L_Q需保留风险放大因子。
 小重建MSE、少量已见状态或单点梯度不能充当这些uniform合同；此补遗为证明，
 未额外执行或声称真实encoder的质量验收。
+
+
+## 20. 将可学习模态动作和 STOP 接到同一轨迹梯度
+
+[147 参数参考图](budgeted_action_reference/README.md) 将 encoder、四通道 barrier/gap、
+五动作策略和四个终端读出接在一起。canonical动作顺序为
+TEXT/AUDIO/IMAGE/VIDEO/STOP。各名称在当前fixture中对应标量neuron机制；
+真实媒体decoder需另外连接和验证。
+
+默认资源总额14，初始化2、decoder reserve2，每次策略调用1，
+四种refinement分别消耗2/3/3/4。始终保持
+`spent+reserved+remaining=budget`。先检查horizon与可负担动作，
+强制终止时不调用策略、也不收策略费用；实际learned STOP收当次策略费并计入其score。
+选中动作只推进一个通道，其余保持原state张量；同通道再次访问使用观测U作为gap，
+保留初次g0的完整Jacobian和跨步同一个barrier身份。
+
+对固定完整action/N/U历史，联合log law为每次实际策略因子与选中reset因子的和。
+四输出读出不产生四份相同noise law。根回报为
+`T=-f_init+sum_k gamma^k*(-f_policy-1_refine*f_action)+gamma^tau*(G-f_decoder)`，
+`G=.55*mean(sigmoid(heads))+.45*product(sigmoid(heads))`。
+policy的bounded logits属于明确随机策略类；例如五个合法动作时，
+最大单动作概率不超过`e^3/(e^3+4)`，不能将其类内最优写成全部确定策略最优。
+
+新[工程合同](budgeted_action_reference/GATE_PROTOCOL.md)及独立静审已冻结：
+8条replay分4种profile，3种eta给12个完整147坐标VJP，
+3密方向×2步长×3eta×4profile给72对LR中央差分；
+另有两个supplied-base profile、static/learned STOP费用及46项拒绝。
+这些数字目前是待执行cohort，不是通过结果。旧23参数三步图的实际回执不能替代它。
+
+static STOP是跳过策略网络与其费用的另一个算法。它与learned immediate STOP
+共享raw payoff Jacobian，但指数权重差`exp(eta*f_policy)`，
+而learned STOP还有真实categorical score；不能把两者的完整梯度直接等同。
+147参数分片42:127是策略，其他参数改变生成环境；下一节的固定环境改进只直接适用前者。
+
+## 21. 固定生成环境的风险策略改进与可核验最优性界
+
+[完整推导](risk_sensitive_policy_improvement/README.md) 固定encoder、transition、
+decoder、reward、预算和风险日程，仅更新可行随机策略。
+令`Z_pi=exp(-eta*V_pi)`，
+`K_pi(s,a)=E[exp(-eta_k*R_k)*Z_pi_next|s,a]`，
+`A_k=(q-pi)K_pi`。有限时域精确有
+
+`Z_q(0)-Z_pi(0)=E_q[sum_k W_k*A_k]`，
+`W_k=exp(-sum_(j<k) eta_j*R_j)>0`。
+
+这里是新策略下未归一化的正权重occupancy。逐状态A<=0给根CE改善；
+普通occupancy、旧策略occupancy或只看平均训练loss不能替代它。
+随机动作已位于CE之内，定义K时也不能先平均各动作CE。
+
+同支持Gibbs更新`q(a) proportional pi(a)*exp(-lambda*K_pi(a))`满足
+`lambda*(pi-q)K_pi=KL(q||pi)+KL(pi||q)`。
+若实际网络投影p在每个相关状态满足
+`KL(p||q)<=KL(pi||q)`，则由三点恒等式保留改善；
+共享网络的平均forward/reverse KL下降都不自动提供这项逐状态条件。
+
+估计K误差e、理想更新裕度m与投影误差可显式给
+`(p-pi)K <= -m+2e*TV(q,pi)+osc(K)*TV(p,q)`。
+全动作同时区间[L,U]下，更紧的可实施判据是
+`sum d_positive*U+sum d_negative*L<=0`，d=p-pi。
+固定样本量界依赖固定critic或适用的统一事件；逐步看数据停采样需另用时间一致控制。
+
+最优性残差`rho_pi=Z_pi-min_a K_pi>=0`，全域rho=0才给固定环境的全局策略最优。
+统一正残差和即时reward下界产生正权重传播界B，再经
+`log(1+B/z_min)/eta`转为CE regret。单点梯度零或训练loss下降都不是这项条件。
+eta=0时partition常数不提供策略方向，应独立使用期望reward的正向tilt。
+
+[单次七组实际oracle](risk_sensitive_policy_improvement/RUN_01_ZH.md)
+枚举五条完整树路径、八个确定策略与所有区间顶点，保留80/120位独立数值。
+旧Z=19/16，新Z=134/135，最优Z=3/4；正确差−421/2160，
+误用普通occupancy得−23/135。共享投影反例让rootZ从2变为94/45，
+即平均loss下降仍损害CE。外层实际0.1176秒，1CPU/256MiB/10秒合同，
+无RNG或训练。经典风险敏感DP与信息态理论按原论文归属；
+这里的贡献是本仓预算、STOP、生成law与可执行误差接口的接合及明确反例。
