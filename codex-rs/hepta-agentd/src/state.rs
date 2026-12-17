@@ -35,6 +35,8 @@ mod control;
 mod generation_read;
 #[path = "state_current_objective.rs"]
 mod objective_current;
+#[path = "state_intelligence_observability.rs"]
+mod intelligence_observability;
 
 pub(crate) use objective_current::CurrentObjectiveReadV1;
 
@@ -540,11 +542,10 @@ impl AgentdState {
                     generation: record.lifecycle.generation,
                 });
             if runtime.lifecycle == AgentLifecycle::Draining {
-                self.runs
-                    .lock()
-                    .map_err(poisoned_state)?
-                    .begin_drain(unix_now_ms()?, "supervisor_draining")
+                let mut runs = self.runs.lock().map_err(poisoned_state)?;
+                runs.begin_drain(unix_now_ms()?, "supervisor_draining")
                     .map_err(run_error)?;
+                self.observe_intelligence_runs(&runs);
             }
         }
         Ok(())
@@ -624,11 +625,10 @@ impl AgentdState {
             .map_err(poisoned_state)?
             .push(AgentdEventKind::Draining);
         drop(runtime);
-        self.runs
-            .lock()
-            .map_err(poisoned_state)?
-            .begin_drain(unix_now_ms()?, "agentd_shutdown")
+        let mut runs = self.runs.lock().map_err(poisoned_state)?;
+        runs.begin_drain(unix_now_ms()?, "agentd_shutdown")
             .map_err(run_error)?;
+        self.observe_intelligence_runs(&runs);
         Ok(())
     }
 
@@ -701,6 +701,7 @@ impl AgentdState {
                 let _ = runs.begin_drain(now_ms, "generation_fenced");
             }
             let _ = runs.mark_unresolved_indeterminate("generation_fenced");
+            self.observe_intelligence_runs(&runs);
         }
     }
 
@@ -773,9 +774,11 @@ impl AgentdState {
             return Ok(None);
         };
 
+        runner.telemetry().set_provider_configured(/*configured*/ true);
         // The caller authenticates ObjectiveStart; repeat the current trust and Fleet
         // checks at the host-owned provider boundary before any owner work.
-        self.require_current_run_start(record)?;
+        self.require_current_run_start(record)
+            .inspect_err(|_| runner.telemetry().record_run_identity_rejection())?;
         let invocation = provider.build(&self.identity, record)?;
         invocation.validate(&self.identity, record)?;
         let crate::AgentdIntelligenceInvocationV1 {
@@ -855,6 +858,7 @@ impl AgentdState {
                             AgentdError::Protocol(format!("original RunStart admission: {source}"))
                         }
                     })?;
+                self.track_intelligence_receipt(&run_receipt);
                 Ok(crate::AgentdIntelligenceAdmittedOutcomeV1::Ready {
                     prepared,
                     run_receipt,
@@ -903,11 +907,10 @@ impl AgentdState {
         // first validation must not survive into runtime admission.
         let final_now_ms = self.require_current_run_start(record)?;
         let now_ms = now_ms.max(final_now_ms);
-        self.runs
-            .lock()
-            .map_err(poisoned_state)?
-            .start_revalidated_run_start(now_ms, record)
-            .map_err(run_error)
+        let mut runs = self.runs.lock().map_err(poisoned_state)?;
+        let receipt = runs.start_revalidated_run_start(now_ms, record).map_err(run_error)?;
+        self.track_intelligence_receipt(&receipt);
+        Ok(receipt)
     }
 
     fn require_current_policy_run_start(
@@ -986,11 +989,10 @@ impl AgentdState {
     }
 
     pub(crate) fn expire_run_deadlines(&self) -> Result<usize, AgentdError> {
-        self.runs
-            .lock()
-            .map_err(poisoned_state)?
-            .expire_deadlines(unix_now_ms()?)
-            .map_err(run_error)
+        let mut runs = self.runs.lock().map_err(poisoned_state)?;
+        let expired = runs.expire_deadlines(unix_now_ms()?).map_err(run_error)?;
+        self.observe_intelligence_runs(&runs);
+        Ok(expired)
     }
 
     pub(crate) fn active_run_count(&self) -> Result<usize, AgentdError> {
@@ -1009,11 +1011,10 @@ impl AgentdState {
         &self,
         reason: &str,
     ) -> Result<usize, AgentdError> {
-        self.runs
-            .lock()
-            .map_err(poisoned_state)?
-            .mark_unresolved_indeterminate(reason)
-            .map_err(run_error)
+        let mut runs = self.runs.lock().map_err(poisoned_state)?;
+        let changed = runs.mark_unresolved_indeterminate(reason).map_err(run_error)?;
+        self.observe_intelligence_runs(&runs);
+        Ok(changed)
     }
 }
 

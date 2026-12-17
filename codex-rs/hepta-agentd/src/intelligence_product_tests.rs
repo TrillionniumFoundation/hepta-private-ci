@@ -1328,3 +1328,6 @@ mod request_commitment;
 
 #[path = "intelligence_product_worker_tests.rs"]
 mod worker_lifecycle;
+
+#[path = "intelligence_product_observability_tests.rs"]
+mod observability;

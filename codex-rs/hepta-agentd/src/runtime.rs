@@ -157,6 +157,9 @@ pub async fn run_with_shutdown(
             AgentdError::Invalid("intelligence invocation provider already attached".to_string())
         })?;
     }
+    if let Some(runner) = state.intelligence_product.get() {
+        runner.telemetry().set_provider_configured(state.intelligence_invocation.get().is_some());
+    }
     if let Some(owner) = objective_input_owner {
         owner.require_identity(&identity)?;
         state.objective_input_owner.set(owner).map_err(|_| {

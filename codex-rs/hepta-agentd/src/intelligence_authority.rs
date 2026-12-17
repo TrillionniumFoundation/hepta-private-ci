@@ -7,6 +7,7 @@ use std::collections::BTreeMap;
 use std::path::PathBuf;
 use std::str::FromStr;
 use std::sync::Arc;
+use std::time::Instant;
 use std::time::SystemTime;
 use std::time::UNIX_EPOCH;
 
@@ -73,6 +74,7 @@ pub(crate) struct FileBackedFreshnessOracleV1 {
     path: PathBuf,
     verifier: IntelligenceAuthorityVerifierV1,
     rollback: Arc<IntelligenceAuthorityRollbackGuardV1>,
+    telemetry: Option<Arc<crate::AgentdIntelligenceTelemetryV1>>,
 }
 
 impl FileBackedFreshnessOracleV1 {
@@ -85,13 +87,20 @@ impl FileBackedFreshnessOracleV1 {
             path,
             verifier,
             rollback,
+            telemetry: None,
         }
+    }
+
+    pub(crate) fn with_telemetry(mut self, telemetry: Arc<crate::AgentdIntelligenceTelemetryV1>) -> Self {
+        self.telemetry = Some(telemetry);
+        self
     }
 
     fn read(
         &self,
         requested: &StableId,
     ) -> Result<CurrentOwnerStateV1, CanonicalIntelligenceError> {
+        let started = Instant::now();
         let unavailable = || CanonicalIntelligenceError::FreshnessUnavailable(requested.clone());
         let bytes =
             crate::intelligence_authority_files::read_bounded(&self.path, MAX_AUTHORITY_FILE_BYTES)
@@ -110,8 +119,15 @@ impl FileBackedFreshnessOracleV1 {
             .admit(file.authority_epoch, manifest_digest)
             .map_err(|_| unavailable())?;
         // Signature and durable I/O may have crossed the validity boundary.
-        validate_time(&file, wall_clock_ms().ok_or_else(unavailable)?)
-            .map_err(|_| unavailable())?;
+        let observed_at_ms = wall_clock_ms().ok_or_else(unavailable)?;
+        validate_time(&file, observed_at_ms).map_err(|_| unavailable())?;
+        if let Some(telemetry) = &self.telemetry {
+            telemetry.record_authority_manifest(
+                file.authority_epoch,
+                observed_at_ms,
+                u64::try_from(started.elapsed().as_micros()).unwrap_or(u64::MAX),
+            );
+        }
         Ok(owner)
     }
 }
