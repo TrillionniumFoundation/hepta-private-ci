@@ -1,0 +1,122 @@
+{
+  "schema": "hepta.euler-original-artifact-reader-bounded.v1",
+  "passed": true,
+  "run_id": 50100629981,
+  "artifact_id": 17140596911,
+  "run_attempt": 1,
+  "head": "ccb16d202710bc5c0472ba4ca3afd6782049a9f6",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "automatic_retries": 0,
+  "limits": {
+    "child_address_space_bytes": 268435456,
+    "child_cpu_seconds": [
+      5,
+      6
+    ],
+    "child_affinity_count": 1,
+    "nice": 15,
+    "whole_phase_wall_seconds": 10,
+    "cleanup_only_seconds": 2
+  },
+  "archived_source_execution": false,
+  "torch_imported": false,
+  "model_calls": 0,
+  "new_engineering_gate_execution": false,
+  "inputs_before": {
+    "reader.py": {
+      "bytes": 21804,
+      "sha256": "49f12783dcbe93119b3489874a388b38e48122cbda2d4cee23a5f1ba84d090c6"
+    },
+    "original.zip": {
+      "bytes": 206543,
+      "sha256": "cbfa2fd58df16ea93abff7a68022f37e1d76f580655ed97e6ea4b7f5be0faad8"
+    }
+  },
+  "runner": {
+    "bytes": 9745,
+    "sha256": "e7377d9120d09ef15c838216a5f203c4116797cc58cc53bdf5d883838500035b"
+  },
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-I",
+    "-B",
+    "/tmp/hepta-euler-artifact-read-50100629981-v1/read_01/runner_snapshot.py",
+    "_child",
+    "0",
+    "/tmp/hepta-euler-artifact-read-50100629981-v1/read_01/source_snapshot",
+    "/tmp/hepta-euler-artifact-read-50100629981-v1/read_01"
+  ],
+  "pid": 6,
+  "exit_code": 0,
+  "group_absent": true,
+  "unexpected_group_after_leader": false,
+  "review": {
+    "bytes": 61133,
+    "sha256": "735aa4295666d08b9d61eb8bd0767ac181367f79183179a7ffa435b16a93e615"
+  },
+  "observed_limits": {
+    "pid": 6,
+    "optimize": 0,
+    "isolated": 1,
+    "affinity": [
+      0
+    ],
+    "nice": 15,
+    "address_space": [
+      268435456,
+      268435456
+    ],
+    "cpu_seconds": [
+      5,
+      6
+    ],
+    "core_bytes": [
+      0,
+      0
+    ]
+  },
+  "inputs_after": {
+    "reader.py": {
+      "bytes": 21804,
+      "sha256": "49f12783dcbe93119b3489874a388b38e48122cbda2d4cee23a5f1ba84d090c6"
+    },
+    "original.zip": {
+      "bytes": 206543,
+      "sha256": "cbfa2fd58df16ea93abff7a68022f37e1d76f580655ed97e6ea4b7f5be0faad8"
+    }
+  },
+  "snapshot_after": {
+    "reader.py": {
+      "bytes": 21804,
+      "sha256": "49f12783dcbe93119b3489874a388b38e48122cbda2d4cee23a5f1ba84d090c6"
+    },
+    "original.zip": {
+      "bytes": 206543,
+      "sha256": "cbfa2fd58df16ea93abff7a68022f37e1d76f580655ed97e6ea4b7f5be0faad8"
+    }
+  },
+  "artifacts": {
+    "stdout.txt": {
+      "bytes": 110,
+      "sha256": "63700955e1df56bb18c5923b26a78c264d5921943439a8329ed7efae1083aec8"
+    },
+    "stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "child_limits.json": {
+      "bytes": 218,
+      "sha256": "fcc511d29b350f75d4ac12385b7f8e87b074b76b65c858002c55c82a5dd2f647"
+    },
+    "review/independent_review.json": {
+      "bytes": 61133,
+      "sha256": "735aa4295666d08b9d61eb8bd0767ac181367f79183179a7ffa435b16a93e615"
+    }
+  },
+  "elapsed_wall_seconds": 0.32530993499676697,
+  "wall_exceeded_at_final_observation": false,
+  "timed_out": false,
+  "cpu_user_seconds": 0.204929,
+  "cpu_system_seconds": 0.09525399999999999,
+  "max_child_rss_kib": 25148
+}
