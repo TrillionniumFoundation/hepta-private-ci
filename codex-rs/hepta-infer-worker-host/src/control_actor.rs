@@ -23,7 +23,6 @@ mod commands;
 use commands::Command;
 use commands::WriterClock;
 
-use async_trait::async_trait;
 use codex_hepta_infer_core::control_contracts::ProtectedOutput;
 use codex_hepta_infer_core::control_contracts::VerifiedExecutionPlan;
 use codex_hepta_infer_core::durable_control::DurableInferenceControl;
@@ -44,7 +43,7 @@ use crate::actor_mailbox;
 pub use crate::actor_mailbox::NativeWriterQueueMetrics;
 use crate::control_port::NativeControlPort;
 use crate::control_port::NativeControlPortError;
-use crate::control_port::NativeControlPortResult;
+use crate::control_port::NativeControlPortFuture;
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum NativeControlActorError {
@@ -506,151 +505,174 @@ impl NativeJournalWriterHandle {
     }
 }
 
-#[async_trait]
 impl NativeControlPort for NativeJournalWriterHandle {
-    async fn reserve_native(
-        &mut self,
+    fn reserve_native<'a>(
+        &'a mut self,
         request: NativeRequest,
         maximum_in_flight: usize,
-    ) -> NativeControlPortResult<NativeRunRecord> {
-        self.reserve(request, maximum_in_flight)
-            .await
-            .map_err(NativeControlPortError::Actor)
-    }
-
-    async fn bind_native_execution(
-        &mut self,
-        request_id: &str,
-        plan: &VerifiedExecutionPlan,
-        now_unix_ms: u64,
-    ) -> NativeControlPortResult<NativeRunRecord> {
-        self.bind_execution(request_id.to_string(), Arc::new(plan.clone()), now_unix_ms)
-            .await
-            .map_err(NativeControlPortError::Actor)
-    }
-
-    async fn dispatch_native_with_pre_effect_abort(
-        &mut self,
-        request_id: &str,
-        dispatch: NativeDispatch,
-    ) -> NativeControlPortResult<(NativeRunRecord, NativePreEffectAbortToken)> {
-        // The App Server compatibility spelling is bound-only in production.
-        // The actor validates its durable plan binding and real wall clock at
-        // application time; an unbound caller cannot use this as a raw port.
-        let (reply, response) = oneshot::channel();
-        self.send(Command::PrepareDispatch {
-            request_id: request_id.to_string(),
-            dispatch,
-            reply,
+    ) -> NativeControlPortFuture<'a, NativeRunRecord> {
+        Box::pin(async move {
+            self.reserve(request, maximum_in_flight)
+                .await
+                .map_err(NativeControlPortError::Actor)
         })
-        .map_err(NativeControlPortError::Actor)?;
-        self.receive(response)
+    }
+
+    fn bind_native_execution<'a>(
+        &'a mut self,
+        request_id: &'a str,
+        plan: &'a VerifiedExecutionPlan,
+        now_unix_ms: u64,
+    ) -> NativeControlPortFuture<'a, NativeRunRecord> {
+        Box::pin(async move {
+            self.bind_execution(request_id.to_string(), Arc::new(plan.clone()), now_unix_ms)
+                .await
+                .map_err(NativeControlPortError::Actor)
+        })
+    }
+
+    fn dispatch_native_with_pre_effect_abort<'a>(
+        &'a mut self,
+        request_id: &'a str,
+        dispatch: NativeDispatch,
+    ) -> NativeControlPortFuture<'a, (NativeRunRecord, NativePreEffectAbortToken)> {
+        Box::pin(async move {
+            // The App Server compatibility spelling is bound-only in production.
+            // The actor validates its durable plan binding and real wall clock at
+            // application time; an unbound caller cannot use this as a raw port.
+            let (reply, response) = oneshot::channel();
+            self.send(Command::PrepareDispatch {
+                request_id: request_id.to_string(),
+                dispatch,
+                reply,
+            })
+            .map_err(NativeControlPortError::Actor)?;
+            self.receive(response)
+                .await
+                .map_err(NativeControlPortError::Actor)
+        })
+    }
+
+    fn dispatch_native_authorized_with_pre_effect_abort<'a>(
+        &'a mut self,
+        request_id: &'a str,
+        dispatch: NativeDispatch,
+        plan: &'a VerifiedExecutionPlan,
+        now_unix_ms: u64,
+    ) -> NativeControlPortFuture<'a, (NativeRunRecord, NativePreEffectAbortToken)> {
+        Box::pin(async move {
+            self.prepare_authorized_dispatch_raw(
+                request_id.to_string(),
+                dispatch,
+                Arc::new(plan.clone()),
+                now_unix_ms,
+            )
             .await
             .map_err(NativeControlPortError::Actor)
+        })
     }
 
-    async fn dispatch_native_authorized_with_pre_effect_abort(
-        &mut self,
-        request_id: &str,
-        dispatch: NativeDispatch,
-        plan: &VerifiedExecutionPlan,
-        now_unix_ms: u64,
-    ) -> NativeControlPortResult<(NativeRunRecord, NativePreEffectAbortToken)> {
-        self.prepare_authorized_dispatch_raw(
-            request_id.to_string(),
-            dispatch,
-            Arc::new(plan.clone()),
-            now_unix_ms,
-        )
-        .await
-        .map_err(NativeControlPortError::Actor)
-    }
-
-    async fn abort_native_before_effect(
-        &mut self,
+    fn abort_native_before_effect<'a>(
+        &'a mut self,
         token: NativePreEffectAbortToken,
         reason: String,
-    ) -> NativeControlPortResult<NativeRunRecord> {
-        self.abort_raw(token, reason)
-            .await
-            .map_err(NativeControlPortError::Actor)
+    ) -> NativeControlPortFuture<'a, NativeRunRecord> {
+        Box::pin(async move {
+            self.abort_raw(token, reason)
+                .await
+                .map_err(NativeControlPortError::Actor)
+        })
     }
 
-    async fn native_started(
-        &mut self,
-        request_id: &str,
+    fn native_started<'a>(
+        &'a mut self,
+        request_id: &'a str,
         turn_id: String,
-    ) -> NativeControlPortResult<NativeRunRecord> {
-        self.started(request_id.to_string(), turn_id)
-            .await
-            .map_err(NativeControlPortError::Actor)
+    ) -> NativeControlPortFuture<'a, NativeRunRecord> {
+        Box::pin(async move {
+            self.started(request_id.to_string(), turn_id)
+                .await
+                .map_err(NativeControlPortError::Actor)
+        })
     }
 
-    async fn reject_native_before_start(
-        &mut self,
-        request_id: &str,
+    fn reject_native_before_start<'a>(
+        &'a mut self,
+        request_id: &'a str,
         rejection: NativeDispatchRejection,
-    ) -> NativeControlPortResult<NativeRunRecord> {
-        self.reject_before_start(request_id.to_string(), rejection)
-            .await
-            .map_err(NativeControlPortError::Actor)
+    ) -> NativeControlPortFuture<'a, NativeRunRecord> {
+        Box::pin(async move {
+            self.reject_before_start(request_id.to_string(), rejection)
+                .await
+                .map_err(NativeControlPortError::Actor)
+        })
     }
 
-    async fn cancel_native(
-        &mut self,
-        request_id: &str,
-    ) -> NativeControlPortResult<NativeRunRecord> {
-        self.cancel(request_id.to_string())
-            .await
-            .map_err(NativeControlPortError::Actor)
+    fn cancel_native<'a>(
+        &'a mut self,
+        request_id: &'a str,
+    ) -> NativeControlPortFuture<'a, NativeRunRecord> {
+        Box::pin(async move {
+            self.cancel(request_id.to_string())
+                .await
+                .map_err(NativeControlPortError::Actor)
+        })
     }
 
-    async fn stop_native_before_dispatch(
-        &mut self,
-        request_id: &str,
+    fn stop_native_before_dispatch<'a>(
+        &'a mut self,
+        request_id: &'a str,
         reason: String,
-    ) -> NativeControlPortResult<NativeRunRecord> {
-        self.stop_before_dispatch(request_id.to_string(), reason)
-            .await
-            .map_err(NativeControlPortError::Actor)
+    ) -> NativeControlPortFuture<'a, NativeRunRecord> {
+        Box::pin(async move {
+            self.stop_before_dispatch(request_id.to_string(), reason)
+                .await
+                .map_err(NativeControlPortError::Actor)
+        })
     }
 
-    async fn settle_native(
-        &mut self,
-        request_id: &str,
+    fn settle_native<'a>(
+        &'a mut self,
+        request_id: &'a str,
         output: NativeRunOutput,
-    ) -> NativeControlPortResult<NativeRunRecord> {
-        self.settle_legacy(request_id.to_string(), output)
-            .await
-            .map_err(NativeControlPortError::Actor)
+    ) -> NativeControlPortFuture<'a, NativeRunRecord> {
+        Box::pin(async move {
+            self.settle_legacy(request_id.to_string(), output)
+                .await
+                .map_err(NativeControlPortError::Actor)
+        })
     }
 
-    async fn settle_native_authorized(
-        &mut self,
-        request_id: &str,
-        plan: &VerifiedExecutionPlan,
+    fn settle_native_authorized<'a>(
+        &'a mut self,
+        request_id: &'a str,
+        plan: &'a VerifiedExecutionPlan,
         now_unix_ms: u64,
         output: NativeRunOutput,
         protected_output: Option<ProtectedOutput>,
-    ) -> NativeControlPortResult<NativeRunRecord> {
-        self.settle_authorized(
-            request_id.to_string(),
-            Arc::new(plan.clone()),
-            now_unix_ms,
-            output,
-            protected_output,
-        )
-        .await
-        .map_err(NativeControlPortError::Actor)
-    }
-
-    async fn native_record(
-        &self,
-        request_id: &str,
-    ) -> NativeControlPortResult<Option<NativeRunRecord>> {
-        self.record(request_id.to_string())
+    ) -> NativeControlPortFuture<'a, NativeRunRecord> {
+        Box::pin(async move {
+            self.settle_authorized(
+                request_id.to_string(),
+                Arc::new(plan.clone()),
+                now_unix_ms,
+                output,
+                protected_output,
+            )
             .await
             .map_err(NativeControlPortError::Actor)
+        })
+    }
+
+    fn native_record<'a>(
+        &'a self,
+        request_id: &'a str,
+    ) -> NativeControlPortFuture<'a, Option<NativeRunRecord>> {
+        Box::pin(async move {
+            self.record(request_id.to_string())
+                .await
+                .map_err(NativeControlPortError::Actor)
+        })
     }
 }
 

@@ -120,6 +120,10 @@ fn fixture() -> Result<(NativeRunRecord, CodexOperationIntent)> {
         pre_dispatch_stop: None,
         dispatch_rejection: None,
         observation: Some(previous),
+        execution_binding: None,
+        protected_output: None,
+        reconciliation: None,
+        retirement: None,
     };
     Ok((record, intent))
 }

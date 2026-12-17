@@ -7,8 +7,9 @@
 
 use std::error::Error as StdError;
 use std::fmt;
+use std::future::Future;
+use std::pin::Pin;
 
-use async_trait::async_trait;
 use codex_hepta_infer_core::control_contracts::ProtectedOutput;
 use codex_hepta_infer_core::control_contracts::VerifiedExecutionPlan;
 #[cfg(test)]
@@ -56,6 +57,10 @@ impl From<Error> for NativeControlPortError {
 
 pub type NativeControlPortResult<T> = Result<T, NativeControlPortError>;
 
+/// Object-safe command future with the port borrow and Send guarantee explicit.
+pub type NativeControlPortFuture<'a, T> =
+    Pin<Box<dyn Future<Output = NativeControlPortResult<T>> + Send + 'a>>;
+
 mod sealed {
     pub trait Sealed {}
     impl Sealed for crate::control_actor::NativeJournalWriterHandle {}
@@ -65,205 +70,232 @@ mod sealed {
 
 /// Durable transition port. Each method completes one bounded journal command.
 /// Provider and network awaits occur outside the unique writer actor.
-#[async_trait]
 pub trait NativeControlPort: Send + Sync + sealed::Sealed {
-    async fn reserve_native(
-        &mut self,
+    fn reserve_native<'a>(
+        &'a mut self,
         request: NativeRequest,
         maximum_in_flight: usize,
-    ) -> NativeControlPortResult<NativeRunRecord>;
+    ) -> NativeControlPortFuture<'a, NativeRunRecord>;
 
-    async fn bind_native_execution(
-        &mut self,
-        request_id: &str,
-        plan: &VerifiedExecutionPlan,
+    fn bind_native_execution<'a>(
+        &'a mut self,
+        request_id: &'a str,
+        plan: &'a VerifiedExecutionPlan,
         now_unix_ms: u64,
-    ) -> NativeControlPortResult<NativeRunRecord>;
+    ) -> NativeControlPortFuture<'a, NativeRunRecord>;
 
-    async fn dispatch_native_with_pre_effect_abort(
-        &mut self,
-        request_id: &str,
+    fn dispatch_native_with_pre_effect_abort<'a>(
+        &'a mut self,
+        request_id: &'a str,
         dispatch: NativeDispatch,
-    ) -> NativeControlPortResult<(NativeRunRecord, NativePreEffectAbortToken)>;
+    ) -> NativeControlPortFuture<'a, (NativeRunRecord, NativePreEffectAbortToken)>;
 
-    async fn dispatch_native_authorized_with_pre_effect_abort(
-        &mut self,
-        request_id: &str,
+    fn dispatch_native_authorized_with_pre_effect_abort<'a>(
+        &'a mut self,
+        request_id: &'a str,
         dispatch: NativeDispatch,
-        plan: &VerifiedExecutionPlan,
+        plan: &'a VerifiedExecutionPlan,
         now_unix_ms: u64,
-    ) -> NativeControlPortResult<(NativeRunRecord, NativePreEffectAbortToken)>;
+    ) -> NativeControlPortFuture<'a, (NativeRunRecord, NativePreEffectAbortToken)>;
 
-    async fn abort_native_before_effect(
-        &mut self,
+    fn abort_native_before_effect<'a>(
+        &'a mut self,
         token: NativePreEffectAbortToken,
         reason: String,
-    ) -> NativeControlPortResult<NativeRunRecord>;
+    ) -> NativeControlPortFuture<'a, NativeRunRecord>;
 
-    async fn native_started(
-        &mut self,
-        request_id: &str,
+    fn native_started<'a>(
+        &'a mut self,
+        request_id: &'a str,
         turn_id: String,
-    ) -> NativeControlPortResult<NativeRunRecord>;
+    ) -> NativeControlPortFuture<'a, NativeRunRecord>;
 
-    async fn reject_native_before_start(
-        &mut self,
-        request_id: &str,
+    fn reject_native_before_start<'a>(
+        &'a mut self,
+        request_id: &'a str,
         rejection: NativeDispatchRejection,
-    ) -> NativeControlPortResult<NativeRunRecord>;
+    ) -> NativeControlPortFuture<'a, NativeRunRecord>;
 
-    async fn cancel_native(&mut self, request_id: &str)
-    -> NativeControlPortResult<NativeRunRecord>;
+    fn cancel_native<'a>(
+        &'a mut self,
+        request_id: &'a str,
+    ) -> NativeControlPortFuture<'a, NativeRunRecord>;
 
-    async fn stop_native_before_dispatch(
-        &mut self,
-        request_id: &str,
+    fn stop_native_before_dispatch<'a>(
+        &'a mut self,
+        request_id: &'a str,
         reason: String,
-    ) -> NativeControlPortResult<NativeRunRecord>;
+    ) -> NativeControlPortFuture<'a, NativeRunRecord>;
 
-    async fn settle_native(
-        &mut self,
-        request_id: &str,
+    fn settle_native<'a>(
+        &'a mut self,
+        request_id: &'a str,
         output: NativeRunOutput,
-    ) -> NativeControlPortResult<NativeRunRecord>;
+    ) -> NativeControlPortFuture<'a, NativeRunRecord>;
 
-    async fn settle_native_authorized(
-        &mut self,
-        request_id: &str,
-        plan: &VerifiedExecutionPlan,
+    fn settle_native_authorized<'a>(
+        &'a mut self,
+        request_id: &'a str,
+        plan: &'a VerifiedExecutionPlan,
         now_unix_ms: u64,
         output: NativeRunOutput,
         protected_output: Option<ProtectedOutput>,
-    ) -> NativeControlPortResult<NativeRunRecord>;
+    ) -> NativeControlPortFuture<'a, NativeRunRecord>;
 
     /// Returns an owned snapshot so callers never borrow writer state across an
     /// await or provider boundary.
-    async fn native_record(
-        &self,
-        request_id: &str,
-    ) -> NativeControlPortResult<Option<NativeRunRecord>>;
+    fn native_record<'a>(
+        &'a self,
+        request_id: &'a str,
+    ) -> NativeControlPortFuture<'a, Option<NativeRunRecord>>;
 }
 
 #[cfg(test)]
-#[async_trait]
 impl NativeControlPort for DurableInferenceControl {
-    async fn reserve_native(
-        &mut self,
+    fn reserve_native<'a>(
+        &'a mut self,
         request: NativeRequest,
         maximum_in_flight: usize,
-    ) -> NativeControlPortResult<NativeRunRecord> {
-        DurableInferenceControl::reserve_native(self, request, maximum_in_flight)
-            .map_err(Into::into)
+    ) -> NativeControlPortFuture<'a, NativeRunRecord> {
+        Box::pin(async move {
+            DurableInferenceControl::reserve_native(self, request, maximum_in_flight)
+                .map_err(Into::into)
+        })
     }
 
-    async fn bind_native_execution(
-        &mut self,
-        request_id: &str,
-        plan: &VerifiedExecutionPlan,
+    fn bind_native_execution<'a>(
+        &'a mut self,
+        request_id: &'a str,
+        plan: &'a VerifiedExecutionPlan,
         now_unix_ms: u64,
-    ) -> NativeControlPortResult<NativeRunRecord> {
-        DurableInferenceControl::bind_native_execution(self, request_id, plan, now_unix_ms)
-            .map_err(Into::into)
+    ) -> NativeControlPortFuture<'a, NativeRunRecord> {
+        Box::pin(async move {
+            DurableInferenceControl::bind_native_execution(self, request_id, plan, now_unix_ms)
+                .map_err(Into::into)
+        })
     }
 
-    async fn dispatch_native_with_pre_effect_abort(
-        &mut self,
-        request_id: &str,
+    fn dispatch_native_with_pre_effect_abort<'a>(
+        &'a mut self,
+        request_id: &'a str,
         dispatch: NativeDispatch,
-    ) -> NativeControlPortResult<(NativeRunRecord, NativePreEffectAbortToken)> {
-        DurableInferenceControl::dispatch_native_with_pre_effect_abort(self, request_id, dispatch)
+    ) -> NativeControlPortFuture<'a, (NativeRunRecord, NativePreEffectAbortToken)> {
+        Box::pin(async move {
+            DurableInferenceControl::dispatch_native_with_pre_effect_abort(
+                self, request_id, dispatch,
+            )
             .map_err(Into::into)
+        })
     }
 
-    async fn dispatch_native_authorized_with_pre_effect_abort(
-        &mut self,
-        request_id: &str,
+    fn dispatch_native_authorized_with_pre_effect_abort<'a>(
+        &'a mut self,
+        request_id: &'a str,
         dispatch: NativeDispatch,
-        plan: &VerifiedExecutionPlan,
+        plan: &'a VerifiedExecutionPlan,
         now_unix_ms: u64,
-    ) -> NativeControlPortResult<(NativeRunRecord, NativePreEffectAbortToken)> {
-        DurableInferenceControl::dispatch_native_authorized_with_pre_effect_abort(
-            self,
-            request_id,
-            dispatch,
-            plan,
-            now_unix_ms,
-        )
-        .map_err(Into::into)
+    ) -> NativeControlPortFuture<'a, (NativeRunRecord, NativePreEffectAbortToken)> {
+        Box::pin(async move {
+            DurableInferenceControl::dispatch_native_authorized_with_pre_effect_abort(
+                self,
+                request_id,
+                dispatch,
+                plan,
+                now_unix_ms,
+            )
+            .map_err(Into::into)
+        })
     }
 
-    async fn abort_native_before_effect(
-        &mut self,
+    fn abort_native_before_effect<'a>(
+        &'a mut self,
         token: NativePreEffectAbortToken,
         reason: String,
-    ) -> NativeControlPortResult<NativeRunRecord> {
-        DurableInferenceControl::abort_native_before_effect(self, token, reason).map_err(Into::into)
+    ) -> NativeControlPortFuture<'a, NativeRunRecord> {
+        Box::pin(async move {
+            DurableInferenceControl::abort_native_before_effect(self, token, reason)
+                .map_err(Into::into)
+        })
     }
 
-    async fn native_started(
-        &mut self,
-        request_id: &str,
+    fn native_started<'a>(
+        &'a mut self,
+        request_id: &'a str,
         turn_id: String,
-    ) -> NativeControlPortResult<NativeRunRecord> {
-        DurableInferenceControl::native_started(self, request_id, turn_id).map_err(Into::into)
+    ) -> NativeControlPortFuture<'a, NativeRunRecord> {
+        Box::pin(async move {
+            DurableInferenceControl::native_started(self, request_id, turn_id).map_err(Into::into)
+        })
     }
 
-    async fn reject_native_before_start(
-        &mut self,
-        request_id: &str,
+    fn reject_native_before_start<'a>(
+        &'a mut self,
+        request_id: &'a str,
         rejection: NativeDispatchRejection,
-    ) -> NativeControlPortResult<NativeRunRecord> {
-        DurableInferenceControl::reject_native_before_start(self, request_id, rejection)
-            .map_err(Into::into)
+    ) -> NativeControlPortFuture<'a, NativeRunRecord> {
+        Box::pin(async move {
+            DurableInferenceControl::reject_native_before_start(self, request_id, rejection)
+                .map_err(Into::into)
+        })
     }
 
-    async fn cancel_native(
-        &mut self,
-        request_id: &str,
-    ) -> NativeControlPortResult<NativeRunRecord> {
-        DurableInferenceControl::cancel_native(self, request_id).map_err(Into::into)
+    fn cancel_native<'a>(
+        &'a mut self,
+        request_id: &'a str,
+    ) -> NativeControlPortFuture<'a, NativeRunRecord> {
+        Box::pin(async move {
+            DurableInferenceControl::cancel_native(self, request_id).map_err(Into::into)
+        })
     }
 
-    async fn stop_native_before_dispatch(
-        &mut self,
-        request_id: &str,
+    fn stop_native_before_dispatch<'a>(
+        &'a mut self,
+        request_id: &'a str,
         reason: String,
-    ) -> NativeControlPortResult<NativeRunRecord> {
-        DurableInferenceControl::stop_native_before_dispatch(self, request_id, reason)
-            .map_err(Into::into)
+    ) -> NativeControlPortFuture<'a, NativeRunRecord> {
+        Box::pin(async move {
+            DurableInferenceControl::stop_native_before_dispatch(self, request_id, reason)
+                .map_err(Into::into)
+        })
     }
 
-    async fn settle_native(
-        &mut self,
-        request_id: &str,
+    fn settle_native<'a>(
+        &'a mut self,
+        request_id: &'a str,
         output: NativeRunOutput,
-    ) -> NativeControlPortResult<NativeRunRecord> {
-        DurableInferenceControl::settle_native(self, request_id, output).map_err(Into::into)
+    ) -> NativeControlPortFuture<'a, NativeRunRecord> {
+        Box::pin(async move {
+            DurableInferenceControl::settle_native(self, request_id, output).map_err(Into::into)
+        })
     }
 
-    async fn settle_native_authorized(
-        &mut self,
-        request_id: &str,
-        plan: &VerifiedExecutionPlan,
+    fn settle_native_authorized<'a>(
+        &'a mut self,
+        request_id: &'a str,
+        plan: &'a VerifiedExecutionPlan,
         now_unix_ms: u64,
         output: NativeRunOutput,
         protected_output: Option<ProtectedOutput>,
-    ) -> NativeControlPortResult<NativeRunRecord> {
-        DurableInferenceControl::settle_native_authorized(
-            self,
-            request_id,
-            plan,
-            now_unix_ms,
-            output,
-            protected_output,
-        )
-        .map_err(Into::into)
+    ) -> NativeControlPortFuture<'a, NativeRunRecord> {
+        Box::pin(async move {
+            DurableInferenceControl::settle_native_authorized(
+                self,
+                request_id,
+                plan,
+                now_unix_ms,
+                output,
+                protected_output,
+            )
+            .map_err(Into::into)
+        })
     }
 
-    async fn native_record(
-        &self,
-        request_id: &str,
-    ) -> NativeControlPortResult<Option<NativeRunRecord>> {
-        Ok(DurableInferenceControl::native_record(self, request_id).cloned())
+    fn native_record<'a>(
+        &'a self,
+        request_id: &'a str,
+    ) -> NativeControlPortFuture<'a, Option<NativeRunRecord>> {
+        Box::pin(
+            async move { Ok(DurableInferenceControl::native_record(self, request_id).cloned()) },
+        )
     }
 }

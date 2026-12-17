@@ -925,10 +925,12 @@ time.sleep(10)
         let (session, mut output_rx, exit_rx) = combine_spawned_output(spawned);
         let child_pid = wait_for_marker_pid(&mut output_rx, marker, /*timeout_ms*/ 2_000)
             .await
-            .map_err(|error| error.context(format!(
-                "PTY detached shutdown pid marker: {}",
-                session.pty_io_diagnostic_snapshot(),
-            )))?;
+            .map_err(|error| {
+                error.context(format!(
+                    "PTY detached shutdown pid marker: {}",
+                    session.pty_io_diagnostic_snapshot(),
+                ))
+            })?;
         let writer = session.writer_sender();
         writer.send(vec![b'x'; 1024 * 1024]).await?;
         writer.send(b"pending".to_vec()).await?;
@@ -940,10 +942,12 @@ time.sleep(10)
             /*timeout_ms*/ 2_000,
         )
         .await
-        .map_err(|error| error.context(format!(
-            "PTY detached shutdown input ready: {}",
-            session.pty_io_diagnostic_snapshot(),
-        )))?;
+        .map_err(|error| {
+            error.context(format!(
+                "PTY detached shutdown input ready: {}",
+                session.pty_io_diagnostic_snapshot(),
+            ))
+        })?;
         assert_eq!(writer.capacity(), writer.max_capacity() - 1);
         drop(writer);
         let session = match shutdown {
@@ -1141,12 +1145,15 @@ async fn pty_dropped_output_receiver_keeps_draining_child() -> anyhow::Result<()
         // exit status if its large write stops draining.
         let code = tokio::time::timeout(std::time::Duration::from_secs(12), exit_rx)
             .await
-            .map_err(|error| anyhow::Error::new(error).context(format!(
-                "PTY dropped receiver: {}",
-                session.pty_io_diagnostic_snapshot(),
-            )))??;
+            .map_err(|error| {
+                anyhow::Error::new(error).context(format!(
+                    "PTY dropped receiver: {}",
+                    session.pty_io_diagnostic_snapshot(),
+                ))
+            })??;
         assert_eq!(
-            code, 0,
+            code,
+            0,
             "child should finish even when output is discarded; {}",
             session.pty_io_diagnostic_snapshot(),
         );
@@ -1451,10 +1458,12 @@ async fn pty_preserving_inherited_fds_keeps_python_repl_running() -> anyhow::Res
     // it. Wait for output from the interpreter's startup command instead.
     wait_for_python_repl_ready(&mut output_rx, /*timeout_ms*/ 5_000, ready_marker)
         .await
-        .map_err(|error| error.context(format!(
-            "PTY preserved-fd REPL readiness: {}",
-            session.pty_io_diagnostic_snapshot(),
-        )))?;
+        .map_err(|error| {
+            error.context(format!(
+                "PTY preserved-fd REPL readiness: {}",
+                session.pty_io_diagnostic_snapshot(),
+            ))
+        })?;
     let marker = "__codex_preserved_py_pid:";
     writer
         .send(

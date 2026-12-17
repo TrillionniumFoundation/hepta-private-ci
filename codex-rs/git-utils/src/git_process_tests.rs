@@ -72,7 +72,8 @@ async fn assert_timed_out_git_wrapper_does_not_leave_child_process_running(
     command.args(["--ignored", "--exact", FIXTURE_TEST]);
     #[cfg(windows)]
     command.args([GIT_PROCESS_FIXTURE_ARG, role]);
-    command.env(FIXTURE_ROLE, role)
+    command
+        .env(FIXTURE_ROLE, role)
         .env("CHILD_PID_FILE", &child_pid_file)
         .env("CHILD_READY_FILE", &child_ready_file)
         .env("RELEASE_CHILD_FILE", &release_child_file)
@@ -95,39 +96,38 @@ async fn assert_timed_out_git_wrapper_does_not_leave_child_process_running(
         }
     })
     .await;
-    let child_pid = match ready {
-        Ok(Ok(pid)) => pid,
-        outcome => {
-            let wrapper_status = wrapper.try_wait();
-            let child_pid_contents = std::fs::read_to_string(&child_pid_file);
-            let child_ready = child_ready_file.try_exists();
-            // Do not leave a failed fixture's processes running. The production
-            // success path preserves descendants, so drop the containment guard.
-            drop(process_tree);
-            let output = match tokio::time::timeout(
-                Duration::from_secs(5),
-                wrapper.wait_with_output(),
-            )
-            .await
-            {
-                Ok(Ok(output)) => format!(
-                    "status: {}; stdout:\n{}\nstderr:\n{}",
-                    output.status,
-                    String::from_utf8_lossy(&output.stdout),
-                    String::from_utf8_lossy(&output.stderr),
-                ),
-                Ok(Err(error)) => format!("could not collect wrapper output: {error}"),
-                Err(error) => format!("timed out collecting wrapper output: {error}"),
-            };
-            panic!(
-                "Git wrapper child did not reach readiness: {outcome:?}; \
+    let child_pid =
+        match ready {
+            Ok(Ok(pid)) => pid,
+            outcome => {
+                let wrapper_status = wrapper.try_wait();
+                let child_pid_contents = std::fs::read_to_string(&child_pid_file);
+                let child_ready = child_ready_file.try_exists();
+                // Do not leave a failed fixture's processes running. The production
+                // success path preserves descendants, so drop the containment guard.
+                drop(process_tree);
+                let output =
+                    match tokio::time::timeout(Duration::from_secs(5), wrapper.wait_with_output())
+                        .await
+                    {
+                        Ok(Ok(output)) => format!(
+                            "status: {}; stdout:\n{}\nstderr:\n{}",
+                            output.status,
+                            String::from_utf8_lossy(&output.stdout),
+                            String::from_utf8_lossy(&output.stderr),
+                        ),
+                        Ok(Err(error)) => format!("could not collect wrapper output: {error}"),
+                        Err(error) => format!("timed out collecting wrapper output: {error}"),
+                    };
+                panic!(
+                    "Git wrapper child did not reach readiness: {outcome:?}; \
                  wrapper status before cleanup: {wrapper_status:?}; \
                  child PID file {child_pid_file:?}: {child_pid_contents:?}; \
                  child ready file {child_ready_file:?}: {child_ready:?}; \
                  wrapper output after cleanup: {output}"
-            );
-        }
-    };
+                );
+            }
+        };
 
     if matches!(wrapper_lifetime, GitWrapperLifetime::ExitBeforeTimeout) {
         std::fs::write(&release_wrapper_file, "release").expect("release Git wrapper");
