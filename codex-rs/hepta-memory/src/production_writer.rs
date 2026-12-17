@@ -165,7 +165,12 @@ mod hos2_tests;
 
 #[path = "production_notes_owner.rs"]
 mod notes_owner;
+pub(crate) use notes_owner::NotesPreDispatchRejection;
 pub use notes_owner::NotesRetirementPermit;
+#[path = "production_notes_cancellation.rs"]
+mod notes_cancellation;
+#[path = "production_notes_read_fence.rs"]
+mod notes_read_fence;
 
 #[path = "production_reconciliation_cursor.rs"]
 mod reconciliation_cursor;
@@ -1138,7 +1143,7 @@ impl ProductionDurableWriter {
                     reconciled += 1;
                 }
                 ProductionTerminalObservation::Applied { receipt } => {
-                    if request.topic == crate::NOTES_REPLACE_TOPIC_V1 {
+                    if crate::production_notes::is_notes_topic(&request.topic) {
                         self.settle_notes_terminal(
                             &request,
                             &receipt,
@@ -1155,7 +1160,7 @@ impl ProductionDurableWriter {
                     reconciled += 1;
                 }
                 ProductionTerminalObservation::NotApplied { reason } => {
-                    if request.topic == crate::NOTES_REPLACE_TOPIC_V1 {
+                    if crate::production_notes::is_notes_topic(&request.topic) {
                         self.settle_notes_terminal(
                             &request,
                             &reason,
@@ -1582,7 +1587,8 @@ impl ProductionDurableWriter {
                     }
                     if self
                         .settle_pre_dispatch_rejection(
-                            &receipt.occurrence_key,
+                            &request,
+                            &dispatch_claim_event_id,
                             inherited_from_generation.is_some(),
                             format!("final-use claim rejected: {error}"),
                         )
@@ -1619,7 +1625,8 @@ impl ProductionDurableWriter {
                     }
                     if self
                         .settle_pre_dispatch_rejection(
-                            &receipt.occurrence_key,
+                            &request,
+                            &dispatch_claim_event_id,
                             inherited_from_generation.is_some(),
                             format!("final-use entry rejected: {error}"),
                         )
@@ -1667,7 +1674,7 @@ impl ProductionDurableWriter {
             .await;
         }
         if let Ok(receipt) = &settled
-            && receipt.request.topic == crate::NOTES_REPLACE_TOPIC_V1
+            && crate::production_notes::is_notes_topic(&receipt.request.topic)
             && receipt.state == LocalOutcomeState::Committed
         {
             let _ = self
@@ -1679,15 +1686,25 @@ impl ProductionDurableWriter {
 
     async fn settle_pre_dispatch_rejection(
         &self,
-        occurrence_key: &str,
+        request: &ProductionDispatchRequest,
+        dispatch_event_id: &str,
         inherited: bool,
         reason: String,
     ) -> Result<ProductionOutcomeReceipt, ProductionWriterError> {
-        if inherited {
-            self.reconcile(occurrence_key, LocalReconcileOutcome::Rejected)
+        if crate::production_notes::is_notes_topic(&request.topic) {
+            self.verify_authority().await?;
+            let proof =
+                NotesPreDispatchRejection::at_rejected_entry(request, dispatch_event_id, reason);
+            Ok(self
+                .lease
+                .reject_notes_before_dispatch(&proof)
+                .await?
+                .into())
+        } else if inherited {
+            self.reconcile(&request.occurrence_key, LocalReconcileOutcome::Rejected)
                 .await
         } else {
-            self.reject(occurrence_key, reason).await
+            self.reject(&request.occurrence_key, reason).await
         }
     }
 
@@ -1705,7 +1722,7 @@ impl ProductionDurableWriter {
                 let local = if request.topic == crate::HOS2_INSTALL_TOPIC_V1 {
                     self.settle_hos2_terminal(&request, &receipt, LocalReconcileOutcome::Committed)
                         .await?
-                } else if request.topic == crate::NOTES_REPLACE_TOPIC_V1 {
+                } else if crate::production_notes::is_notes_topic(&request.topic) {
                     self.settle_notes_terminal(&request, &receipt, LocalReconcileOutcome::Committed)
                         .await?
                 } else {
@@ -1729,7 +1746,7 @@ impl ProductionDurableWriter {
                 let local = if request.topic == crate::HOS2_INSTALL_TOPIC_V1 {
                     self.settle_hos2_terminal(&request, &reason, LocalReconcileOutcome::Rejected)
                         .await?
-                } else if request.topic == crate::NOTES_REPLACE_TOPIC_V1 {
+                } else if crate::production_notes::is_notes_topic(&request.topic) {
                     self.settle_notes_terminal(&request, &reason, LocalReconcileOutcome::Rejected)
                         .await?
                 } else {
@@ -1799,7 +1816,7 @@ impl ProductionDurableWriter {
                         LocalReconcileOutcome::Committed,
                     )
                     .await
-                } else if request.topic == crate::NOTES_REPLACE_TOPIC_V1 {
+                } else if crate::production_notes::is_notes_topic(&request.topic) {
                     self.settle_notes_terminal(
                         &request,
                         &target_receipt,
@@ -1828,7 +1845,7 @@ impl ProductionDurableWriter {
                 let local = if request.topic == crate::HOS2_INSTALL_TOPIC_V1 {
                     self.settle_hos2_terminal(&request, &reason, LocalReconcileOutcome::Rejected)
                         .await?
-                } else if request.topic == crate::NOTES_REPLACE_TOPIC_V1 {
+                } else if crate::production_notes::is_notes_topic(&request.topic) {
                     self.settle_notes_terminal(&request, &reason, LocalReconcileOutcome::Rejected)
                         .await?
                 } else {
@@ -3973,7 +3990,7 @@ mod final_use_dispatch_tests {
 
     type FixtureResult<T> = Result<T, Box<dyn std::error::Error>>;
 
-    async fn store(temp: &TempDir) -> FixtureResult<CognitiveStore> {
+    pub(super) async fn store(temp: &TempDir) -> FixtureResult<CognitiveStore> {
         let root = temp.path().join("fleet-final-use");
         std::fs::create_dir_all(&root)?;
         let fleet = HeptaFleetRoot::parse(root.canonicalize()?)?;
@@ -3981,7 +3998,7 @@ mod final_use_dispatch_tests {
         Ok(CognitiveStore::open(&fleet.layout().agent(&agent)).await?)
     }
 
-    struct FinalUseVerifier;
+    pub(super) struct FinalUseVerifier;
 
     impl ProductionAuthorityVerifier for FinalUseVerifier {
         fn verify(
@@ -4049,7 +4066,7 @@ mod final_use_dispatch_tests {
         )?)
     }
 
-    fn production_authority(owner: AgentId) -> FixtureResult<ProductionAuthorityLease> {
+    pub(super) fn production_authority(owner: AgentId) -> FixtureResult<ProductionAuthorityLease> {
         Ok(ProductionAuthorityLease::from_verified_parts(
             owner,
             Sha256Digest::for_bytes(b"production-grant"),
@@ -4060,14 +4077,14 @@ mod final_use_dispatch_tests {
         )?)
     }
 
-    fn test_nonce(label: &str) -> FixtureResult<[u8; 32]> {
+    pub(super) fn test_nonce(label: &str) -> FixtureResult<[u8; 32]> {
         let now_nanos = SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos();
         let material = format!("{label}:{now_nanos}:{}", std::process::id());
         let digest = <sha2::Sha256 as sha2::Digest>::digest(material.as_bytes());
         Ok(digest.into())
     }
 
-    fn signed_final_use(
+    pub(super) fn signed_final_use(
         issuer: &SigningKey,
         binding: FinalUseBinding,
         grant_id: &str,
@@ -4539,3 +4556,7 @@ mod final_use_dispatch_tests {
         Ok(())
     }
 }
+
+#[cfg(all(test, unix))]
+#[path = "production_notes_pre_entry_tests.rs"]
+mod notes_pre_entry_tests;

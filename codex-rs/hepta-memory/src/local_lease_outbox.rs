@@ -39,6 +39,9 @@ use crate::production_hos2::Hos2TerminalReceipt;
 #[path = "local_retirement_ack.rs"]
 mod retirement_ack;
 
+#[path = "local_notes_pre_entry.rs"]
+mod notes_pre_entry;
+
 #[path = "local_effect_entry.rs"]
 mod effect_entry;
 
@@ -46,9 +49,17 @@ mod effect_entry;
 mod hos2_ordering;
 pub(crate) use hos2_ordering::validate_hos2_predecessor;
 
+#[cfg(test)]
+tokio::task_local! {
+    pub(crate) static NOTES_RECONCILIATION_SQL_SETTLEMENT_PAUSE:
+        (std::sync::Arc<tokio::sync::Notify>, std::sync::Arc<tokio::sync::Notify>);
+}
+
 #[derive(Clone, Copy)]
 enum DestinationReconciliationEvidence<'a> {
     Notes(&'a crate::production_notes::NotesTerminalReceipt),
+    NotesPreDispatchRejected(&'a crate::production_writer::NotesPreDispatchRejection),
+    NotesFenceExcluded(&'a crate::production_notes::NotesFenceProof),
     Hos2Terminal(&'a Hos2TerminalReceipt),
     Hos2ProtocolConflict(&'a Hos2ProtocolConflict),
 }
@@ -2394,6 +2405,36 @@ impl LocalLeaseOutbox {
         .await
     }
 
+    pub(crate) async fn reject_notes_before_dispatch(
+        &self,
+        proof: &crate::production_writer::NotesPreDispatchRejection,
+    ) -> Result<LocalOutcomeReceipt, LocalLeaseOutboxError> {
+        self.reconcile_with_destination_evidence(
+            proof.parts().0.occurrence_key.clone(),
+            LocalReconcileOutcome::Rejected,
+            proof.parts().2.to_string(),
+            Some(DestinationReconciliationEvidence::NotesPreDispatchRejected(
+                proof,
+            )),
+        )
+        .await
+    }
+
+    pub(crate) async fn reconcile_notes_fenced_original(
+        &self,
+        proof: &crate::production_notes::NotesFenceProof,
+    ) -> Result<LocalOutcomeReceipt, LocalLeaseOutboxError> {
+        self.reconcile_with_destination_evidence(
+            proof.original_operation_id().to_string(),
+            LocalReconcileOutcome::Rejected,
+            proof
+                .settlement_json()
+                .map_err(LocalLeaseOutboxError::Invalid)?,
+            Some(DestinationReconciliationEvidence::NotesFenceExcluded(proof)),
+        )
+        .await
+    }
+
     pub(crate) async fn reconcile_hos2_terminal(
         &self,
         occurrence_key: &str,
@@ -2428,7 +2469,7 @@ impl LocalLeaseOutbox {
         &self,
         occurrence_key: String,
         outcome: LocalReconcileOutcome,
-        payload: String,
+        mut payload: String,
         evidence: Option<DestinationReconciliationEvidence<'_>>,
     ) -> Result<LocalOutcomeReceipt, LocalLeaseOutboxError> {
         validate_text(&occurrence_key, "occurrence key", /*max_bytes*/ 512)?;
@@ -2438,6 +2479,11 @@ impl LocalLeaseOutbox {
             /*max_bytes*/ 65_536,
         )?;
         let (kind, resulting_state) = if matches!(
+            evidence,
+            Some(DestinationReconciliationEvidence::NotesFenceExcluded(_))
+        ) {
+            ("notes_fence_excluded", LocalOutcomeState::Rejected)
+        } else if matches!(
             evidence,
             Some(DestinationReconciliationEvidence::Hos2ProtocolConflict(_))
         ) {
@@ -2458,190 +2504,264 @@ impl LocalLeaseOutbox {
                 ),
             }
         };
-        let payload_sha256 = Sha256Digest::for_bytes(payload.as_bytes());
 
-        let mut transaction = self.store.begin_write_transaction().await?;
-        let lease = self.current_lease(&mut transaction).await?;
-        ensure_current_active(&lease, self)?;
-        let admission = find_admission(
-            &mut transaction,
-            &self.lease_id,
-            &occurrence_key,
-            &self.owner_agent_id,
-        )
-        .await?
-        .ok_or_else(|| {
-            LocalLeaseOutboxError::IllegalTransition(format!(
-                "occurrence {occurrence_key} has no admitted event"
-            ))
-        })?;
-        let outbox = find_outbox(
-            &mut transaction,
-            &self.lease_id,
-            &occurrence_key,
-            &self.owner_agent_id,
-        )
-        .await?
-        .ok_or_else(|| corrupt("event admission has no paired outbox row"))?;
-        verify_occurrence_pair_incremental(
-            &self.lease_id,
-            &self.owner_agent_id,
-            &admission,
-            &outbox,
-        )?;
+        let acquisition_guard = self.store.commit_gate.transition_attempt();
+        let mut acquisition = Box::pin(self.store.begin_write_transaction());
+        let acquisition_attempt = acquisition_guard;
+        let mut transaction = acquisition.as_mut().await?;
+        drop(acquisition);
+        let settlement = acquisition_attempt;
+        let result = async {
+            let lease = self.current_lease(&mut transaction).await?;
+            ensure_current_active(&lease, self)?;
+            let admission = find_admission(
+                &mut transaction,
+                &self.lease_id,
+                &occurrence_key,
+                &self.owner_agent_id,
+            )
+            .await?
+            .ok_or_else(|| {
+                LocalLeaseOutboxError::IllegalTransition(format!(
+                    "occurrence {occurrence_key} has no admitted event"
+                ))
+            })?;
+            let outbox = find_outbox(
+                &mut transaction,
+                &self.lease_id,
+                &occurrence_key,
+                &self.owner_agent_id,
+            )
+            .await?
+            .ok_or_else(|| corrupt("event admission has no paired outbox row"))?;
+            verify_occurrence_pair_incremental(
+                &self.lease_id,
+                &self.owner_agent_id,
+                &admission,
+                &outbox,
+            )?;
 
-        if outbox.topic == crate::HOS2_INSTALL_TOPIC_V1 {
-            match evidence {
-                Some(DestinationReconciliationEvidence::Hos2Terminal(receipt)) => receipt
-                    .matches(&outbox.payload_json)
-                    .map_err(LocalLeaseOutboxError::Invalid)?,
-                Some(DestinationReconciliationEvidence::Hos2ProtocolConflict(conflict)) => conflict
-                    .matches(&occurrence_key, &outbox.payload_json)
-                    .map_err(LocalLeaseOutboxError::Invalid)?,
-                Some(DestinationReconciliationEvidence::Notes(_)) => {
-                    return Err(LocalLeaseOutboxError::Invalid(
-                        "Notes evidence targets HOS2".to_string(),
-                    ));
+            if outbox.topic == crate::HOS2_INSTALL_TOPIC_V1 {
+                match evidence {
+                    Some(DestinationReconciliationEvidence::Hos2Terminal(receipt)) => receipt
+                        .matches(&outbox.payload_json)
+                        .map_err(LocalLeaseOutboxError::Invalid)?,
+                    Some(DestinationReconciliationEvidence::Hos2ProtocolConflict(conflict)) => conflict
+                        .matches(&occurrence_key, &outbox.payload_json)
+                        .map_err(LocalLeaseOutboxError::Invalid)?,
+                    Some(
+                        DestinationReconciliationEvidence::Notes(_)
+                        | DestinationReconciliationEvidence::NotesPreDispatchRejected(_)
+                        | DestinationReconciliationEvidence::NotesFenceExcluded(_),
+                    ) => {
+                        return Err(LocalLeaseOutboxError::Invalid(
+                            "Notes evidence targets HOS2".to_string(),
+                        ));
+                    }
+                    None if outcome == LocalReconcileOutcome::StillIndeterminate => {}
+                    None => {
+                        return Err(LocalLeaseOutboxError::AccessDenied(
+                            "HOS2 terminal settlement requires the native observation owner".to_string(),
+                        ));
+                    }
                 }
-                None if outcome == LocalReconcileOutcome::StillIndeterminate => {}
-                None => {
-                    return Err(LocalLeaseOutboxError::AccessDenied(
-                        "HOS2 terminal settlement requires the native observation owner"
+            } else if crate::production_notes::is_notes_topic(&outbox.topic) {
+                match evidence {
+                    Some(DestinationReconciliationEvidence::Notes(receipt)) => receipt
+                        .matches(&outbox.payload_json)
+                        .map_err(LocalLeaseOutboxError::Invalid)?,
+                    Some(DestinationReconciliationEvidence::NotesPreDispatchRejected(proof)) => {
+                        let (request, _, _) = proof.parts();
+                        if request.lease_id != self.lease_id
+                            || request.occurrence_key != occurrence_key
+                            || request.topic != outbox.topic
+                            || request.payload_json != outbox.payload_json
+                        {
+                            return Err(LocalLeaseOutboxError::AccessDenied(
+                                "Notes pre-entry proof targets a different operation".to_string(),
+                            ));
+                        }
+                    }
+                    Some(DestinationReconciliationEvidence::NotesFenceExcluded(proof)) => {
+                        verify_notes_fence_proof_in_transaction(
+                            &mut transaction, self, &occurrence_key, &outbox, proof,
+                        )
+                        .await?;
+                    }
+                    None if outcome == LocalReconcileOutcome::StillIndeterminate => {}
+                    None => {
+                        return Err(LocalLeaseOutboxError::AccessDenied(
+                            "Notes terminal settlement requires the original observation owner".to_string(),
+                        ));
+                    }
+                    Some(
+                        DestinationReconciliationEvidence::Hos2Terminal(_)
+                        | DestinationReconciliationEvidence::Hos2ProtocolConflict(_),
+                    ) => {
+                        return Err(LocalLeaseOutboxError::Invalid(
+                            "another destination's evidence targets Notes".to_string(),
+                        ));
+                    }
+                }
+            } else if evidence.is_some() {
+                return Err(LocalLeaseOutboxError::Invalid(
+                    "typed observation targets a different outbox".to_string(),
+                ));
+            }
+
+            let current = current_outcome(
+                &mut transaction,
+                &self.lease_id,
+                &occurrence_key,
+                &self.owner_agent_id,
+            )
+            .await?;
+            if current != LocalOutcomeState::Indeterminate {
+                return Err(LocalLeaseOutboxError::IllegalTransition(format!(
+                    "occurrence is already in {} state",
+                    current.as_str()
+                )));
+            }
+
+            let latest = latest_occurrence_event(
+                &mut transaction,
+                &self.lease_id,
+                &occurrence_key,
+                &self.owner_agent_id,
+            )
+            .await?
+            .ok_or_else(|| corrupt("occurrence event chain is missing"))?;
+            if let Some(DestinationReconciliationEvidence::NotesPreDispatchRejected(proof)) = evidence
+                && (latest.event_id != proof.parts().1
+                    || latest.generation != self.generation
+                    || latest.fencing_token != self.fencing_token)
+            {
+                return Err(LocalLeaseOutboxError::AccessDenied(
+                    "Notes pre-entry proof is not the current dispatch claim".to_string(),
+                ));
+            }
+            if let Some(DestinationReconciliationEvidence::NotesPreDispatchRejected(proof)) = evidence {
+                payload = notes_pre_entry::record_payload(proof, &self.owner_agent_id, &latest)?;
+                validate_text(&payload, "reconciliation payload", /*max_bytes*/ 65_536)?;
+            }
+            let payload_sha256 = Sha256Digest::for_bytes(payload.as_bytes());
+            let current_fence =
+                latest.generation == self.generation && latest.fencing_token == self.fencing_token;
+            let admission_fence = admission.generation == self.generation
+                && admission.fencing_token == self.fencing_token
+                && outbox.generation == self.generation
+                && outbox.fencing_token == self.fencing_token;
+            if !current_fence
+                && !admission_fence
+                && (latest.generation >= self.generation
+                    || !lease_fence_is_terminal(
+                        &mut transaction,
+                        &self.lease_id,
+                        latest.generation,
+                        &latest.fencing_token,
+                    )
+                    .await?)
+            {
+                return Err(LocalLeaseOutboxError::StaleFence(
+                        "indeterminate occurrence source fence is not terminal for successor reconciliation"
                             .to_string(),
                     ));
+            }
+
+            if let Some(existing) = find_transition(
+                &mut transaction,
+                &self.lease_id,
+                &occurrence_key,
+                kind,
+                &self.owner_agent_id,
+            )
+            .await?
+            {
+                if existing.payload_sha256 != payload_sha256 {
+                    return Err(LocalLeaseOutboxError::CasConflict(
+                        "reconciliation replay changed its outcome payload".to_string(),
+                    ));
                 }
+                return Ok(LocalOutcomeReceipt {
+                    lease_id: self.lease_id.clone(),
+                    occurrence_key,
+                    state: resulting_state,
+                    event_id: existing.event_id.clone(),
+                    external_effect: false,
+                });
             }
-        } else if let Some(DestinationReconciliationEvidence::Notes(receipt)) = evidence {
-            if outbox.topic != crate::NOTES_REPLACE_TOPIC_V1 {
-                return Err(LocalLeaseOutboxError::Invalid(
-                    "Notes evidence targets another outbox".to_string(),
-                ));
-            }
-            receipt
-                .matches(&outbox.payload_json)
-                .map_err(LocalLeaseOutboxError::Invalid)?;
-        } else if evidence.is_some() {
-            return Err(LocalLeaseOutboxError::Invalid(
-                "HOS2 observation targets a different outbox".to_string(),
-            ));
-        }
 
-        let current = current_outcome(
-            &mut transaction,
-            &self.lease_id,
-            &occurrence_key,
-            &self.owner_agent_id,
-        )
-        .await?;
-        if current != LocalOutcomeState::Indeterminate {
-            return Err(LocalLeaseOutboxError::IllegalTransition(format!(
-                "occurrence is already in {} state",
-                current.as_str()
-            )));
-        }
-
-        let latest = latest_occurrence_event(
-            &mut transaction,
-            &self.lease_id,
-            &occurrence_key,
-            &self.owner_agent_id,
-        )
-        .await?
-        .ok_or_else(|| corrupt("occurrence event chain is missing"))?;
-        let current_fence =
-            latest.generation == self.generation && latest.fencing_token == self.fencing_token;
-        let admission_fence = admission.generation == self.generation
-            && admission.fencing_token == self.fencing_token
-            && outbox.generation == self.generation
-            && outbox.fencing_token == self.fencing_token;
-        if !current_fence
-            && !admission_fence
-            && (latest.generation >= self.generation
-                || !lease_fence_is_terminal(
-                    &mut transaction,
-                    &self.lease_id,
-                    latest.generation,
-                    &latest.fencing_token,
-                )
-                .await?)
-        {
-            return Err(LocalLeaseOutboxError::StaleFence(
-                    "indeterminate occurrence source fence is not terminal for successor reconciliation"
-                        .to_string(),
-                ));
-        }
-
-        if let Some(existing) = find_transition(
-            &mut transaction,
-            &self.lease_id,
-            &occurrence_key,
-            kind,
-            &self.owner_agent_id,
-        )
-        .await?
-        {
-            if existing.payload_sha256 != payload_sha256 {
-                return Err(LocalLeaseOutboxError::CasConflict(
-                    "reconciliation replay changed its outcome payload".to_string(),
-                ));
-            }
-            transaction
-                .commit()
-                .await
-                .map_err(crate::cognitive_store::unavailable)?;
-            return Ok(LocalOutcomeReceipt {
+            let sequence = next_event_sequence(&mut transaction, &self.lease_id).await?;
+            let previous = event_head(&mut transaction, &self.lease_id).await?;
+            let event_id = journal_row_id("event", &self.lease_id, sequence);
+            let digest = event_digest(
+                &self.lease_id,
+                sequence,
+                &event_id,
+                &occurrence_key,
+                &self.owner_agent_id,
+                self.generation,
+                &self.fencing_token,
+                kind,
+                &payload_sha256,
+                &previous,
+            );
+            insert_event(
+                &mut transaction,
+                EventInsert {
+                    lease_id: &self.lease_id,
+                    sequence,
+                    event_id: &event_id,
+                    occurrence_key: &occurrence_key,
+                    owner: &self.owner_agent_id,
+                    generation: self.generation,
+                    fencing_token: &self.fencing_token,
+                    kind,
+                    payload_json: &payload,
+                    payload_sha256: &payload_sha256,
+                    previous_sha256: &previous,
+                    event_sha256: &digest,
+                },
+            )
+            .await?;
+            Ok(LocalOutcomeReceipt {
                 lease_id: self.lease_id.clone(),
                 occurrence_key,
                 state: resulting_state,
-                event_id: existing.event_id.clone(),
+                event_id,
                 external_effect: false,
-            });
+            })
+        }.await;
+        #[cfg(test)]
+        if result.is_ok()
+            && let Ok((arrived, release)) =
+                NOTES_RECONCILIATION_SQL_SETTLEMENT_PAUSE.try_with(Clone::clone)
+        {
+            arrived.notify_one();
+            release.notified().await;
         }
-
-        let sequence = next_event_sequence(&mut transaction, &self.lease_id).await?;
-        let previous = event_head(&mut transaction, &self.lease_id).await?;
-        let event_id = journal_row_id("event", &self.lease_id, sequence);
-        let digest = event_digest(
-            &self.lease_id,
-            sequence,
-            &event_id,
-            &occurrence_key,
-            &self.owner_agent_id,
-            self.generation,
-            &self.fencing_token,
-            kind,
-            &payload_sha256,
-            &previous,
-        );
-        insert_event(
-            &mut transaction,
-            EventInsert {
-                lease_id: &self.lease_id,
-                sequence,
-                event_id: &event_id,
-                occurrence_key: &occurrence_key,
-                owner: &self.owner_agent_id,
-                generation: self.generation,
-                fencing_token: &self.fencing_token,
-                kind,
-                payload_json: &payload,
-                payload_sha256: &payload_sha256,
-                previous_sha256: &previous,
-                event_sha256: &digest,
-            },
-        )
-        .await?;
-        transaction
-            .commit()
-            .await
-            .map_err(crate::cognitive_store::unavailable)?;
-        Ok(LocalOutcomeReceipt {
-            lease_id: self.lease_id.clone(),
-            occurrence_key,
-            state: resulting_state,
-            event_id,
-            external_effect: false,
-        })
+        match result {
+            Ok(receipt) => {
+                let mut pending = Box::pin(transaction.commit());
+                let commit_attempt = settlement;
+                pending
+                    .as_mut()
+                    .await
+                    .map_err(crate::cognitive_store::unavailable)?;
+                commit_attempt.acknowledge();
+                Ok(receipt)
+            }
+            Err(error) => {
+                let mut pending = Box::pin(transaction.rollback());
+                let rollback_attempt = settlement;
+                pending
+                    .as_mut()
+                    .await
+                    .map_err(crate::cognitive_store::unavailable)?;
+                rollback_attempt.acknowledge();
+                Err(error)
+            }
+        }
     }
 
     /// Append an explicit local rollback marker.  This does not delete the
@@ -2793,6 +2913,13 @@ impl LocalLeaseOutbox {
                     .map_err(LocalLeaseOutboxError::Corrupt)?;
                 validate_hos2_predecessor(transaction, &self.owner_agent_id, &request).await?;
             }
+        }
+        if crate::production_notes::is_notes_topic(&outbox.topic)
+            && matches!(kind, "reconcile_committed" | "reconcile_rejected")
+        {
+            return Err(LocalLeaseOutboxError::AccessDenied(
+                "Notes terminal settlement requires the original observation owner".to_string(),
+            ));
         }
         let current = current_outcome(
             transaction,
@@ -4326,6 +4453,7 @@ async fn verify_event_chain(
         });
     }
     retirement_ack::verify_retirement_lease(lease_id, &events)?;
+    notes_pre_entry::verify_event_lease(lease_id, &events)?;
     Ok(events)
 }
 
@@ -4390,6 +4518,9 @@ fn advance_outcome_state(
             Some(LocalOutcomeState::Queued | LocalOutcomeState::Indeterminate),
             "reconcile_rejected",
         ) => LocalOutcomeState::Rejected,
+        (Some(LocalOutcomeState::Indeterminate), "notes_fence_excluded") => {
+            LocalOutcomeState::Rejected
+        }
         (Some(LocalOutcomeState::Indeterminate), "reconcile_still_indeterminate") => {
             LocalOutcomeState::Indeterminate
         }
@@ -4653,6 +4784,67 @@ fn verify_event_outbox_pairing(
         )));
     }
     retirement_ack::verify_retirement_pairing(events, outbox_rows)?;
+    notes_pre_entry::verify_pairing(events, outbox_rows)?;
+    verify_notes_fence_settlement_pairing(events, outbox_rows)?;
+    Ok(())
+}
+
+fn verify_notes_fence_settlement_pairing(
+    events: &[EventRow],
+    outbox_rows: &[OutboxRow],
+) -> Result<(), LocalLeaseOutboxError> {
+    for settlement_event in events
+        .iter()
+        .filter(|event| event.kind == "notes_fence_excluded")
+    {
+        let (original_id, cancellation_id, terminal_event_id, terminal_event_sha256) =
+            crate::production_notes::fence_settlement_reference(&settlement_event.payload_json)
+                .map_err(corrupt)?;
+        if original_id != settlement_event.occurrence_key || cancellation_id == original_id {
+            return Err(corrupt(
+                "Notes fence settlement occurrence identity mismatch",
+            ));
+        }
+        let original_outbox = outbox_rows
+            .iter()
+            .find(|outbox| outbox.occurrence_key == original_id)
+            .ok_or_else(|| corrupt("Notes fence settlement original outbox is absent"))?;
+        let cancellation_outbox = outbox_rows
+            .iter()
+            .find(|outbox| outbox.occurrence_key == cancellation_id)
+            .ok_or_else(|| corrupt("Notes fence settlement cancellation outbox is absent"))?;
+        if original_outbox.topic != crate::NOTES_REPLACE_TOPIC_V1
+            || cancellation_outbox.topic != crate::NOTES_FENCE_TOPIC_V1
+        {
+            return Err(corrupt("Notes fence settlement outbox topics mismatch"));
+        }
+        let terminal_event = events
+            .iter()
+            .find(|event| {
+                event.event_id == terminal_event_id
+                    && event.occurrence_key == cancellation_id
+                    && event.kind == "reconcile_committed"
+            })
+            .ok_or_else(|| corrupt("Notes fence settlement terminal event is absent"))?;
+        if terminal_event.sequence >= settlement_event.sequence
+            || terminal_event.event_sha256.as_str() != terminal_event_sha256
+        {
+            return Err(corrupt(
+                "Notes fence settlement does not follow its exact terminal event",
+            ));
+        }
+        crate::production_notes::verify_fence_settlement(
+            &settlement_event.payload_json,
+            &original_id,
+            &original_outbox.payload_json,
+            &cancellation_id,
+            &cancellation_outbox.payload_json,
+            &terminal_event.event_id,
+            &terminal_event.event_sha256,
+            &terminal_event.payload_json,
+        )
+        .map_err(corrupt)?;
+    }
     Ok(())
 }
 
@@ -4824,6 +5016,85 @@ async fn find_transition(
         Ok(event)
     })
     .transpose()
+}
+
+async fn verify_notes_fence_proof_in_transaction(
+    transaction: &mut Transaction<'_, Sqlite>,
+    handle: &LocalLeaseOutbox,
+    original_operation_id: &str,
+    original_outbox: &OutboxRow,
+    proof: &crate::production_notes::NotesFenceProof,
+) -> Result<(), LocalLeaseOutboxError> {
+    // Verify the complete source journal and operation ledger under the same
+    // SQLite write transaction that will append the settlement.  The proof is
+    // only a non-serializable carrier; these durable rows remain authoritative.
+    handle.verify_current_in_transaction(transaction).await?;
+    if proof.original_operation_id() != original_operation_id
+        || original_outbox.topic != crate::NOTES_REPLACE_TOPIC_V1
+        || proof.cancellation_operation_id() == original_operation_id
+    {
+        return Err(LocalLeaseOutboxError::AccessDenied(
+            "Notes fence proof targets a different original operation".to_string(),
+        ));
+    }
+    let cancellation_outbox = find_outbox(
+        transaction,
+        &handle.lease_id,
+        proof.cancellation_operation_id(),
+        &handle.owner_agent_id,
+    )
+    .await?
+    .ok_or_else(|| {
+        LocalLeaseOutboxError::Invalid("Notes fence proof has no cancellation outbox".to_string())
+    })?;
+    if cancellation_outbox.topic != crate::NOTES_FENCE_TOPIC_V1 {
+        return Err(LocalLeaseOutboxError::Invalid(
+            "Notes fence proof references a non-fence operation".to_string(),
+        ));
+    }
+    let cancellation_state = current_outcome(
+        transaction,
+        &handle.lease_id,
+        proof.cancellation_operation_id(),
+        &handle.owner_agent_id,
+    )
+    .await?;
+    if cancellation_state != LocalOutcomeState::Committed {
+        return Err(LocalLeaseOutboxError::IllegalTransition(
+            "Notes cancellation is not durably committed".to_string(),
+        ));
+    }
+    let terminal = find_transition(
+        transaction,
+        &handle.lease_id,
+        proof.cancellation_operation_id(),
+        "reconcile_committed",
+        &handle.owner_agent_id,
+    )
+    .await?
+    .ok_or_else(|| corrupt("committed Notes cancellation has no terminal event"))?;
+    if terminal.event_id != proof.cancellation_terminal_event_id()
+        || terminal.event_sha256.as_str() != proof.cancellation_terminal_event_sha256()
+        || terminal.payload_json != proof.cancellation_receipt()
+    {
+        return Err(LocalLeaseOutboxError::AccessDenied(
+            "Notes fence proof differs from the committed source event".to_string(),
+        ));
+    }
+    let settlement = proof
+        .settlement_json()
+        .map_err(LocalLeaseOutboxError::Invalid)?;
+    crate::production_notes::verify_fence_settlement(
+        &settlement,
+        original_operation_id,
+        &original_outbox.payload_json,
+        proof.cancellation_operation_id(),
+        &cancellation_outbox.payload_json,
+        &terminal.event_id,
+        &terminal.event_sha256,
+        &terminal.payload_json,
+    )
+    .map_err(LocalLeaseOutboxError::Invalid)
 }
 
 async fn latest_occurrence_event(

@@ -47,7 +47,8 @@ impl<'a> ProductionTargetEntry<'a> {
         let valid = match self.0 {
             EntryKind::Unsupported => false,
             EntryKind::Notes(target) => {
-                destination == target.destination_id() && topic == crate::NOTES_REPLACE_TOPIC_V1
+                destination == target.destination_id()
+                    && crate::production_notes::is_notes_topic(topic)
             }
             EntryKind::Hos2(target) => {
                 destination == target.destination_id() && topic == crate::HOS2_INSTALL_TOPIC_V1

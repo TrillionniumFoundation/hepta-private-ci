@@ -244,3 +244,6 @@ async fn retirement_migration_late_ledger_failure_preserves_all_prior_rows_and_s
     assert_settled_foreign_keys(&pool).await;
     pool.close().await;
 }
+
+#[path = "cognitive_notes_fence_migration_tests.rs"]
+mod notes_fence_tests;
