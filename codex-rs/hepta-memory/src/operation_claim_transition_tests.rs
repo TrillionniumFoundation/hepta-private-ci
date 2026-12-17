@@ -5,11 +5,11 @@ use super::ClaimState;
 use super::DurableDispatchClaim;
 use crate::CognitiveStore;
 use crate::LocalLeaseOutboxError;
+use codex_hepta_contracts::AgentId;
 use codex_hepta_contracts::Sha256Digest;
 use codex_hepta_paths::HeptaFleetRoot;
-use codex_hepta_contracts::AgentId;
-use tempfile::TempDir;
 use pretty_assertions::assert_eq;
+use tempfile::TempDir;
 
 mod original {
     include!("../../../hia/tests/fixtures/memory_claim_transition_original.rs");
@@ -24,7 +24,11 @@ mod original {
             store,
             claim,
             now,
-            if renewed { ClaimState::Renewed } else { ClaimState::Claimed },
+            if renewed {
+                ClaimState::Renewed
+            } else {
+                ClaimState::Claimed
+            },
         )
         .await
     }
@@ -60,8 +64,13 @@ impl Case {
         Self {
             action,
             head: Some(Head {
-                sequence: 1, attempt: 1, generation: 7, fence: "fence-a".to_string(),
-                state: "claimed", expiry: 1000, eligible: 1200,
+                sequence: 1,
+                attempt: 1,
+                generation: 7,
+                fence: "fence-a".to_string(),
+                state: "claimed",
+                expiry: 1000,
+                eligible: 1200,
             }),
             ledger: true,
             foreign_owner: false,
@@ -106,10 +115,17 @@ fn original_receipt(value: &DurableDispatchClaim) -> original::DurableDispatchCl
 async fn invoke_original(store: &CognitiveStore, case: &Case) -> Observation {
     let claim = original_receipt(&case.request);
     let result = match case.action {
-        0 => original::claim(
-            store, &claim.operation_id, claim.owner_generation, &claim.fencing_token,
-            case.now, case.duration,
-        ).await,
+        0 => {
+            original::claim(
+                store,
+                &claim.operation_id,
+                claim.owner_generation,
+                &claim.fencing_token,
+                case.now,
+                case.duration,
+            )
+            .await
+        }
         1 => original::renew(store, &claim, case.now, case.duration).await,
         2 => original::mark_entered(store, &claim, case.now).await,
         3 => original::mark_settled(store, &claim, case.now).await,
@@ -130,17 +146,33 @@ async fn invoke_original(store: &CognitiveStore, case: &Case) -> Observation {
 
 async fn invoke_current(store: &CognitiveStore, case: &Case) -> Observation {
     observed(match case.action {
-        0 => super::claim(
-            store, &case.request.operation_id, case.request.owner_generation,
-            &case.request.fencing_token, case.now, case.duration,
-        ).await,
+        0 => {
+            super::claim(
+                store,
+                &case.request.operation_id,
+                case.request.owner_generation,
+                &case.request.fencing_token,
+                case.now,
+                case.duration,
+            )
+            .await
+        }
         1 => super::renew(store, &case.request, case.now, case.duration).await,
         2 => super::mark_entered(store, &case.request, case.now).await,
         3 => super::mark_settled(store, &case.request, case.now).await,
-        4 | 5 => super::transition_claim(
-            store, &case.request, case.now,
-            if case.action == 5 { ClaimState::Renewed } else { ClaimState::Claimed },
-        ).await,
+        4 | 5 => {
+            super::transition_claim(
+                store,
+                &case.request,
+                case.now,
+                if case.action == 5 {
+                    ClaimState::Renewed
+                } else {
+                    ClaimState::Claimed
+                },
+            )
+            .await
+        }
         _ => unreachable!("test action"),
     })
 }
@@ -148,10 +180,12 @@ async fn invoke_current(store: &CognitiveStore, case: &Case) -> Observation {
 async fn store(temp: &TempDir, name: &str) -> CognitiveStore {
     let root = temp.path().join(name);
     std::fs::create_dir_all(&root).expect("fixture root");
-    let fleet = HeptaFleetRoot::parse(root.canonicalize().expect("canonical fixture"))
-        .expect("fleet");
+    let fleet =
+        HeptaFleetRoot::parse(root.canonicalize().expect("canonical fixture")).expect("fleet");
     let owner = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2cee").expect("owner");
-    CognitiveStore::open(&fleet.layout().agent(&owner)).await.expect("migrated SQLite store")
+    CognitiveStore::open(&fleet.layout().agent(&owner))
+        .await
+        .expect("migrated SQLite store")
 }
 
 async fn seed(store: &CognitiveStore, operation: &str, case: &Case) {
@@ -168,16 +202,27 @@ async fn seed(store: &CognitiveStore, operation: &str, case: &Case) {
     } else {
         store.owner_agent_id().as_str()
     };
-    let mut transaction = store.pool.begin_with("BEGIN IMMEDIATE").await.expect("fixture transaction");
+    let mut transaction = store
+        .pool
+        .begin_with("BEGIN IMMEDIATE")
+        .await
+        .expect("fixture transaction");
     sqlx::query(
         "INSERT INTO cognitive_local_leases
          (lease_id, lease_sequence, owner_agent_id, generation, fencing_token, state,
           previous_sha256, lease_sha256, recorded_at_unix_seconds)
          VALUES (?, 1, ?, ?, ?, ?, ?, ?, 1)",
     )
-    .bind(&lease).bind(store.owner_agent_id().as_str()).bind(case.lease_generation)
-    .bind(&case.lease_fence).bind(case.lease_state).bind(zero.as_str()).bind(hash.as_str())
-    .execute(&mut *transaction).await.expect("lease fixture");
+    .bind(&lease)
+    .bind(store.owner_agent_id().as_str())
+    .bind(case.lease_generation)
+    .bind(&case.lease_fence)
+    .bind(case.lease_state)
+    .bind(zero.as_str())
+    .bind(hash.as_str())
+    .execute(&mut *transaction)
+    .await
+    .expect("lease fixture");
     sqlx::query(
         "INSERT INTO cognitive_local_events
          (lease_id, event_sequence, event_id, occurrence_key, owner_agent_id, generation,
@@ -185,9 +230,16 @@ async fn seed(store: &CognitiveStore, operation: &str, case: &Case) {
           event_sha256, recorded_at_unix_seconds)
          VALUES (?, 1, ?, ?, ?, 7, 'fence-a', 'admitted', '{}', ?, ?, ?, 1)",
     )
-    .bind(&lease).bind(&event).bind(operation).bind(store.owner_agent_id().as_str())
-    .bind(hash.as_str()).bind(zero.as_str()).bind(hash.as_str())
-    .execute(&mut *transaction).await.expect("event fixture");
+    .bind(&lease)
+    .bind(&event)
+    .bind(operation)
+    .bind(store.owner_agent_id().as_str())
+    .bind(hash.as_str())
+    .bind(zero.as_str())
+    .bind(hash.as_str())
+    .execute(&mut *transaction)
+    .await
+    .expect("event fixture");
     sqlx::query(
         "INSERT INTO cognitive_local_outbox
          (lease_id, outbox_sequence, outbox_id, event_id, occurrence_key, owner_agent_id,
@@ -205,9 +257,17 @@ async fn seed(store: &CognitiveStore, operation: &str, case: &Case) {
           generation, fencing_token, authority_epoch, owner_epoch, prepared_at_unix_seconds)
          VALUES (?, ?, 'subject', 'destination', ?, ?, 1, ?, ?, ?, ?, 7, 'fence-a', 1, 1, 1)",
     )
-    .bind(operation).bind(hash.as_str()).bind(hash.as_str()).bind(hash.as_str())
-    .bind(&lease).bind(&event).bind(&outbox).bind(ledger_owner)
-    .execute(&mut *transaction).await.expect("operation fixture");
+    .bind(operation)
+    .bind(hash.as_str())
+    .bind(hash.as_str())
+    .bind(hash.as_str())
+    .bind(&lease)
+    .bind(&event)
+    .bind(&outbox)
+    .bind(ledger_owner)
+    .execute(&mut *transaction)
+    .await
+    .expect("operation fixture");
     if let Some(head) = &case.head {
         sqlx::query(
             "INSERT INTO cognitive_operation_dispatch_claims
@@ -216,10 +276,19 @@ async fn seed(store: &CognitiveStore, operation: &str, case: &Case) {
               previous_sha256, claim_sha256, recorded_at_unix_ms)
              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)",
         )
-        .bind(operation).bind(head.sequence).bind(head.attempt).bind(head.generation)
-        .bind(&head.fence).bind(head.state).bind(head.expiry).bind(head.eligible)
-        .bind(zero.as_str()).bind(Sha256Digest::for_bytes(b"head-a").as_str())
-        .execute(&mut *transaction).await.expect("previous claim fixture");
+        .bind(operation)
+        .bind(head.sequence)
+        .bind(head.attempt)
+        .bind(head.generation)
+        .bind(&head.fence)
+        .bind(head.state)
+        .bind(head.expiry)
+        .bind(head.eligible)
+        .bind(zero.as_str())
+        .bind(Sha256Digest::for_bytes(b"head-a").as_str())
+        .execute(&mut *transaction)
+        .await
+        .expect("previous claim fixture");
     }
     transaction.commit().await.expect("fixture commit");
 }
@@ -234,7 +303,10 @@ async fn rows(store: &CognitiveStore, operation: &str) -> Vec<String> {
          FROM cognitive_operation_dispatch_claims
          WHERE operation_id = ? ORDER BY claim_sequence",
     )
-    .bind(operation).fetch_all(&store.pool).await.expect("claim rows")
+    .bind(operation)
+    .fetch_all(&store.pool)
+    .await
+    .expect("claim rows")
 }
 
 async fn authority_rows(store: &CognitiveStore, operation: &str) -> Vec<String> {
@@ -246,12 +318,18 @@ async fn authority_rows(store: &CognitiveStore, operation: &str) -> Vec<String> 
          FROM cognitive_operation_ledger o JOIN cognitive_local_leases l ON o.lease_id = l.lease_id
          WHERE o.operation_id = ? ORDER BY l.lease_sequence",
     )
-    .bind(operation).fetch_all(&store.pool).await.expect("authority rows")
+    .bind(operation)
+    .fetch_all(&store.pool)
+    .await
+    .expect("authority rows")
 }
 
 async fn compare(cases: Vec<Case>, label: &str) {
     assert_eq!(
-        Sha256Digest::for_bytes(include_bytes!("../../../hia/tests/fixtures/memory_claim_transition_original.rs")).as_str(),
+        Sha256Digest::for_bytes(include_bytes!(
+            "../../../hia/tests/fixtures/memory_claim_transition_original.rs"
+        ))
+        .as_str(),
         "bfd74ed21dcf3276d5eb4327ff7e0d9b37f87256764df356b3625b36afbff556",
     );
     let temp = TempDir::new().expect("fixture directory");
@@ -272,14 +350,24 @@ async fn compare(cases: Vec<Case>, label: &str) {
         assert_eq!(before, rows(&old, &operation).await);
         let expected = invoke_original(&old, &case).await;
         let actual = invoke_current(&current, &case).await;
-        assert_eq!(actual, expected, "{label} case {index}, action {}", case.action);
-        assert_eq!(rows(&current, &operation).await, rows(&old, &operation).await,
-                   "{label} case {index}: committed rows and digest framing");
+        assert_eq!(
+            actual, expected,
+            "{label} case {index}, action {}",
+            case.action
+        );
+        assert_eq!(
+            rows(&current, &operation).await,
+            rows(&old, &operation).await,
+            "{label} case {index}: committed rows and digest framing"
+        );
         assert_eq!(authority_rows(&current, &operation).await, authority);
         assert_eq!(authority_rows(&old, &operation).await, authority);
         if actual.is_err() {
-            assert_eq!(rows(&current, &operation).await, before,
-                       "{label} case {index}: rejected call mutated the journal");
+            assert_eq!(
+                rows(&current, &operation).await,
+                before,
+                "{label} case {index}: rejected call mutated the journal"
+            );
         }
     }
     println!("MEMORY_CLAIM_FULL_TYPED_ORACLE label={label} cases={count} passed={count}");
@@ -291,7 +379,13 @@ async fn compare(cases: Vec<Case>, label: &str) {
 async fn full_original_claim_module_matches_native_states_fences_and_replays() {
     let mut cases = Vec::new();
     for action in 0..6 {
-        for state in [None, Some("claimed"), Some("renewed"), Some("entered"), Some("settled")] {
+        for state in [
+            None,
+            Some("claimed"),
+            Some("renewed"),
+            Some("entered"),
+            Some("settled"),
+        ] {
             for (same_fence, same_digest) in [(true, true), (false, true), (true, false)] {
                 for now in [900, 1200] {
                     let mut case = Case::new(action);
@@ -339,8 +433,14 @@ async fn full_original_claim_module_matches_attempts_and_unsigned_to_sqlite_boun
         cases.push(case);
     }
     for action in 0..4 {
-        for now in [(i64::MAX as u64) - 250, (i64::MAX as u64) - 200,
-                    i64::MAX as u64, (i64::MAX as u64) + 1, u64::MAX - 1, u64::MAX] {
+        for now in [
+            (i64::MAX as u64) - 250,
+            (i64::MAX as u64) - 200,
+            i64::MAX as u64,
+            (i64::MAX as u64) + 1,
+            u64::MAX - 1,
+            u64::MAX,
+        ] {
             let mut case = Case::new(action);
             case.now = now;
             if action == 0 {
@@ -349,7 +449,9 @@ async fn full_original_claim_module_matches_attempts_and_unsigned_to_sqlite_boun
                 let head = case.head.as_mut().expect("head");
                 head.expiry = i64::MAX;
                 head.eligible = i64::MAX;
-                if action == 3 { head.state = "entered"; }
+                if action == 3 {
+                    head.state = "entered";
+                }
             }
             cases.push(case);
         }
@@ -393,7 +495,12 @@ async fn full_original_claim_module_keeps_admission_and_authority_error_order() 
         }
     }
     for action in [0, 1] {
-        for id in ["<empty>".to_string(), " \u{2003}".to_string(), "x".repeat(129), "a\0b".to_string()] {
+        for id in [
+            "<empty>".to_string(),
+            " \u{2003}".to_string(),
+            "x".repeat(129),
+            "a\0b".to_string(),
+        ] {
             let mut case = Case::new(action);
             case.request.operation_id = id;
             case.request.owner_generation = 0;
@@ -432,7 +539,11 @@ async fn full_original_claim_module_keeps_frontdoor_errors_before_closed_databas
             case.now = if zero_time { 0 } else { 900 };
             let expected = invoke_original(&old, &case).await;
             let actual = invoke_current(&current, &case).await;
-            assert_eq!(actual, expected, "closed database action={action} now={}", case.now);
+            assert_eq!(
+                actual, expected,
+                "closed database action={action} now={}",
+                case.now
+            );
             assert!(actual.is_err());
         }
     }

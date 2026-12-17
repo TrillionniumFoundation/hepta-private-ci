@@ -1,10 +1,18 @@
 use super::*;
 
 fn initial_words() -> [u64; 14] {
-    frame(/*previous*/ None, Request {
-        action: 0, attempt: 0, generation: 7, fence: "fence",
-        same_digest: false, now: 1000, duration: 200,
-    })
+    frame(
+        /*previous*/ None,
+        Request {
+            action: 0,
+            attempt: 0,
+            generation: 7,
+            fence: "fence",
+            same_digest: false,
+            now: 1000,
+            duration: 200,
+        },
+    )
 }
 
 fn encoded_reply(source: &[u8], output: &mut [u8], result: [u64; 6]) {
@@ -17,7 +25,9 @@ fn encoded_reply(source: &[u8], output: &mut [u8], result: [u64; 6]) {
 fn assert_boundary(result: Result<Decision, LocalLeaseOutboxError>) {
     assert!(matches!(
         result,
-        Err(LocalLeaseOutboxError::Store(CognitiveStoreError::NativeBoundary(_)))
+        Err(LocalLeaseOutboxError::Store(
+            CognitiveStoreError::NativeBoundary(_)
+        ))
     ));
 }
 
@@ -40,12 +50,15 @@ fn invocation_failures_cannot_become_stored_corruption_or_domain_failures() {
 fn malformed_replies_are_rejected_before_any_writer_append() {
     let good = [1, 0, 0, 1, 1200, 1250];
     for offset in 0..OUTPUT_BYTES {
-        assert_boundary(execute_with(initial_words(), |source, output, workspace| {
-            assert!(workspace.is_empty());
-            encoded_reply(source, output, good);
-            output[offset] ^= 0x80;
-            Ok(OUTPUT_BYTES as u32)
-        }));
+        assert_boundary(execute_with(
+            initial_words(),
+            |source, output, workspace| {
+                assert!(workspace.is_empty());
+                encoded_reply(source, output, good);
+                output[offset] ^= 0x80;
+                Ok(OUTPUT_BYTES as u32)
+            },
+        ));
     }
     for written in [0, 1, 159, 161, u32::MAX] {
         assert_boundary(execute_with(initial_words(), |source, output, _| {

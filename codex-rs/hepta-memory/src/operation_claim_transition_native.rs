@@ -34,10 +34,18 @@ pub(super) fn claim(
     now: u64,
     duration: u64,
 ) -> Result<Decision, LocalLeaseOutboxError> {
-    let words = frame(previous, Request {
-        action: 0, attempt: 0, generation: owner_generation, fence: fencing_token,
-        same_digest: false, now, duration,
-    });
+    let words = frame(
+        previous,
+        Request {
+            action: 0,
+            attempt: 0,
+            generation: owner_generation,
+            fence: fencing_token,
+            same_digest: false,
+            now,
+            duration,
+        },
+    );
     execute(words)
 }
 
@@ -47,12 +55,18 @@ pub(super) fn renew(
     now: u64,
     duration: u64,
 ) -> Result<Deadlines, LocalLeaseOutboxError> {
-    let words = frame(previous, Request {
-        action: 1, attempt: claim.attempt, generation: claim.owner_generation,
-        fence: &claim.fencing_token,
-        same_digest: previous.is_some_and(|row| row.claim_sha256 == claim.claim_sha256),
-        now, duration,
-    });
+    let words = frame(
+        previous,
+        Request {
+            action: 1,
+            attempt: claim.attempt,
+            generation: claim.owner_generation,
+            fence: &claim.fencing_token,
+            same_digest: previous.is_some_and(|row| row.claim_sha256 == claim.claim_sha256),
+            now,
+            duration,
+        },
+    );
     match execute(words)? {
         Decision::Append(value) => Ok(value),
         Decision::ReusePrevious => Err(boundary("renewal returned an unsupported replay")),
@@ -71,12 +85,18 @@ pub(super) fn transition(
         ClaimState::Claimed => 4,
         ClaimState::Renewed => 5,
     };
-    execute(frame(previous, Request {
-        action, attempt: claim.attempt, generation: claim.owner_generation,
-        fence: &claim.fencing_token,
-        same_digest: previous.is_some_and(|row| row.claim_sha256 == claim.claim_sha256),
-        now, duration: 0,
-    }))
+    execute(frame(
+        previous,
+        Request {
+            action,
+            attempt: claim.attempt,
+            generation: claim.owner_generation,
+            fence: &claim.fencing_token,
+            same_digest: previous.is_some_and(|row| row.claim_sha256 == claim.claim_sha256),
+            now,
+            duration: 0,
+        },
+    ))
 }
 
 struct Request<'a> {
@@ -90,7 +110,15 @@ struct Request<'a> {
 }
 
 fn frame(previous: Option<&ClaimRow>, request: Request<'_>) -> [u64; 14] {
-    let Request { action, attempt, generation, fence, same_digest, now, duration } = request;
+    let Request {
+        action,
+        attempt,
+        generation,
+        fence,
+        same_digest,
+        now,
+        duration,
+    } = request;
     let state = previous.map_or(0, |row| match row.state {
         ClaimState::Claimed => 0,
         ClaimState::Renewed => 1,
@@ -130,8 +158,13 @@ fn execute_with(
     let mut output = [0_u8; OUTPUT_BYTES];
     let written = invoke(&source, &mut output, &mut [])
         .map_err(|error| boundary(format!("Memory claim native invocation failed: {error}")))?;
-    if written != OUTPUT_BYTES as u32 || output[48..] != source || output[..8] != 1_u64.to_le_bytes() {
-        return Err(boundary("Memory claim native reply length, version or request binding differs"));
+    if written != OUTPUT_BYTES as u32
+        || output[48..] != source
+        || output[..8] != 1_u64.to_le_bytes()
+    {
+        return Err(boundary(
+            "Memory claim native reply length, version or request binding differs",
+        ));
     }
     let mut result = [0_u64; 6];
     for (word, source) in result.iter_mut().zip(output[..48].chunks_exact(8)) {
@@ -189,12 +222,18 @@ fn decode(words: [u64; 14], result: [u64; 6]) -> Result<Decision, LocalLeaseOutb
                         || expiry != words[6]
                         || eligible != words[7]
                     {
-                        return Err(boundary("Memory claim transition reply changed stored fields"));
+                        return Err(boundary(
+                            "Memory claim transition reply changed stored fields",
+                        ));
                     }
                 }
                 _ => return Err(boundary("Memory claim action cannot append")),
             }
-            Ok(Decision::Append(Deadlines { attempt, expiry, eligible }))
+            Ok(Decision::Append(Deadlines {
+                attempt,
+                expiry,
+                eligible,
+            }))
         }
         1 if code == 0 && [attempt, expiry, eligible] == [0, 0, 0] => {
             let claim_replay = words[1] == 0
@@ -223,7 +262,9 @@ fn decode(words: [u64; 14], result: [u64; 6]) -> Result<Decision, LocalLeaseOutb
                 _ => false,
             };
             if !allowed {
-                return Err(boundary("Memory claim reply has an invalid domain error for this action"));
+                return Err(boundary(
+                    "Memory claim reply has an invalid domain error for this action",
+                ));
             }
             Err(domain_error(code, words[7]))
         }
@@ -243,7 +284,8 @@ fn domain_error(code: u64, next_eligible: u64) -> LocalLeaseOutboxError {
             "durable dispatch retry is not eligible until {next_eligible}"
         )),
         4 => LocalLeaseOutboxError::IllegalTransition(
-            "durable dispatch already entered the effect boundary; reconcile instead of retry".to_string(),
+            "durable dispatch already entered the effect boundary; reconcile instead of retry"
+                .to_string(),
         ),
         5 => LocalLeaseOutboxError::IllegalTransition(
             "durable dispatch claim is already terminal".to_string(),
