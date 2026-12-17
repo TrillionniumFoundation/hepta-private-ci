@@ -23,9 +23,9 @@ impl ProductionDurableWriter {
     ) -> Result<ProductionTargetOutcome, ProductionWriterError> {
         let BoundCognitiveDispatch {
             target,
-            final_use,
+            final_use: authority,
             signed,
-            expected,
+            expected: binding,
             receipt,
             request,
             entered,
@@ -69,7 +69,7 @@ impl ProductionDurableWriter {
         // Current here would close commits and holding another barrier would
         // self-deadlock. Claim once, retaining the opaque token until the actual
         // SQL settlement entry. Staged destination rows are not yet visible.
-        let token = match final_use.claim(signed, expected) {
+        let token = match FinalUseAuthority::claim(authority, signed, binding) {
             Ok(token) => token,
             Err(error) => {
                 write
@@ -105,8 +105,11 @@ impl ProductionDurableWriter {
         // entry rejection must retain the transaction for an acknowledged rollback.
         let mut pending = Some(write);
         let pending_transaction = &mut pending;
-        let settled = final_use
-            .with_verified_use_async(token, expected, move || async move {
+        let settled = FinalUseAuthority::with_verified_use_async(
+            authority,
+            token,
+            binding,
+            move || async move {
                 let write = pending_transaction.take().ok_or_else(|| {
                     ProductionWriterError::Durability(
                         "cognitive settlement transaction was already consumed".to_string(),
@@ -131,8 +134,9 @@ impl ProductionDurableWriter {
                     .await
                     .map_err(ProductionWriterError::Durability)?;
                 Ok(result.outcome)
-            })
-            .await;
+            },
+        )
+        .await;
         match settled {
             Ok(result) => result,
             Err(error) => {
