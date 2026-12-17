@@ -16,6 +16,110 @@ pub(super) struct ReplayState {
     pub(super) generation: generation::GenerationJournal,
     pub(super) journal_bytes: u64,
     pub(super) dependency_cut: Option<DependencyCut>,
+    #[cfg(test)]
+    identity_work: usize,
+}
+
+#[derive(Clone, Copy)]
+enum ReplayFamily {
+    Legacy,
+    Native,
+    Neuron,
+    Generation,
+}
+
+#[derive(Default)]
+struct ReplayConflictIndex {
+    // Accepted legacy records retain their reservation even after cancellation
+    // or settlement. This index is monotone and bounded by the record capacity.
+    legacy_reservations: std::collections::BTreeSet<String>,
+    #[cfg(test)]
+    identity_work: usize,
+}
+
+impl ReplayConflictIndex {
+    fn count_work(&mut self) {
+        #[cfg(test)]
+        {
+            self.identity_work += 1;
+        }
+    }
+
+    fn contains<T>(&mut self, records: &BTreeMap<String, T>, id: &str) -> bool {
+        self.count_work();
+        records.contains_key(id)
+    }
+
+    fn check(
+        &mut self,
+        family: ReplayFamily,
+        id: &str,
+        records: &BTreeMap<String, RequestRecord>,
+        native: &native::NativeJournal,
+        neuron: &neuron::NeuronJournal,
+        generation: &generation::GenerationJournal,
+    ) -> Result<(), Error> {
+        // Earlier accepted frames were already disjoint. Each of these four
+        // families changes only this ID; Capture and Material change neither
+        // primary identities nor reservations and use their existing validators.
+        let collision = match family {
+            ReplayFamily::Legacy => {
+                self.contains(&native.records, id)
+                    || self.contains(&neuron.records, id)
+                    || self.contains(&generation.records, id)
+            }
+            ReplayFamily::Native => {
+                self.contains(records, id)
+                    || self.contains(&neuron.records, id)
+                    || self.contains(&generation.records, id)
+            }
+            ReplayFamily::Neuron => {
+                self.contains(records, id)
+                    || self.contains(&native.records, id)
+                    || self.contains(&generation.records, id)
+            }
+            ReplayFamily::Generation => {
+                self.contains(records, id)
+                    || self.contains(&native.records, id)
+                    || self.contains(&neuron.records, id)
+            }
+        };
+        if collision {
+            return Err(Error::CapacityExceeded);
+        }
+        let reservation_collision = match family {
+            ReplayFamily::Legacy => {
+                self.count_work();
+                let record = records.get(id).ok_or(Error::RequestNotFound)?;
+                if let Some(reservation) = &record.reservation {
+                    if self.contains(&neuron.reservation_owners, &reservation.reservation_id) {
+                        true
+                    } else {
+                        self.count_work();
+                        self.legacy_reservations
+                            .insert(reservation.reservation_id.clone());
+                        false
+                    }
+                } else {
+                    false
+                }
+            }
+            ReplayFamily::Neuron => {
+                self.count_work();
+                let record = neuron.records.get(id).ok_or(Error::RequestNotFound)?;
+                self.count_work();
+                self.legacy_reservations
+                    .contains(&record.binding().context().reservation_id)
+            }
+            ReplayFamily::Native | ReplayFamily::Generation => false,
+        };
+        if reservation_collision {
+            return Err(Error::CorruptJournal(
+                "Neuron reservation overlaps legacy history",
+            ));
+        }
+        Ok(())
+    }
 }
 
 pub(super) fn read(
@@ -34,6 +138,7 @@ pub(super) fn read(
     let mut line = Vec::new();
     let mut frame = checkpoint_frame::CheckpointFrame::default();
     let mut dependency_cut = None;
+    let mut conflicts = ReplayConflictIndex::default();
     loop {
         // Empty historical lines carry no state. Consume the buffered run
         // while charging every byte to the same journal limit. Checkpoint and
@@ -91,57 +196,50 @@ pub(super) fn read(
                 prefix,
             });
         }
-        if let Some(json) = line.strip_prefix(native::CHECKPOINT_PREFIX) {
-            native.replay_checkpoint(json)?;
+        let changed = if let Some(json) = line.strip_prefix(native::CHECKPOINT_PREFIX) {
+            Some((ReplayFamily::Native, native.replay_checkpoint(json)?))
         } else if let Some(json) = line.strip_prefix(native::LEGACY_CHECKPOINT_PREFIX) {
-            native.replay_legacy_checkpoint(json)?;
+            Some((ReplayFamily::Native, native.replay_legacy_checkpoint(json)?))
         } else if let Some(json) = line.strip_prefix(LEGACY_CHECKPOINT_PREFIX) {
-            maintenance::replay_legacy_checkpoint(&mut records, json)?;
+            Some((
+                ReplayFamily::Legacy,
+                maintenance::replay_legacy_checkpoint(&mut records, json)?,
+            ))
         } else if let Some(json) = line.strip_prefix(generation::CHECKPOINT_PREFIX) {
-            generation.replay_checkpoint(json)?;
+            Some((
+                ReplayFamily::Generation,
+                generation.replay_checkpoint(json)?,
+            ))
         } else if let Some(json) = line.strip_prefix(native::JOURNAL_PREFIX) {
-            native.replay(json)?;
+            Some((ReplayFamily::Native, native.replay(json)?))
         } else if let Some(json) = line.strip_prefix(capture::JOURNAL_PREFIX) {
             capture.replay(json, &native.records)?;
+            None
         } else if let Some(json) = line.strip_prefix(material::JOURNAL_PREFIX) {
             material.replay(json, &native.records)?;
+            None
         } else if let Some(json) = line.strip_prefix(neuron::JOURNAL_PREFIX) {
             if count as u64 > neuron::MAX_FRAME_BYTES {
                 return Err(Error::CapacityExceeded);
             }
-            neuron.replay(json)?;
+            Some((ReplayFamily::Neuron, neuron.replay(json)?))
         } else if let Some(json) = line.strip_prefix(generation::JOURNAL_PREFIX) {
-            generation.replay(json)?;
+            Some((ReplayFamily::Generation, generation.replay(json)?))
         } else {
-            apply_event(&mut records, &decode_event(line)?, /*replay*/ true)?;
-        }
+            let event = decode_event(line)?;
+            let request_id = event.request_id().to_string();
+            apply_event(&mut records, &event, /*replay*/ true)?;
+            Some((ReplayFamily::Legacy, request_id))
+        };
         if records.len() + native.records.len() + neuron.records.len() + generation.records.len()
             > capacity
             || capture.records.len() > capacity
             || material.records.len() > capacity
-            || records.keys().any(|id| native.records.contains_key(id))
-            || neuron
-                .records
-                .keys()
-                .any(|id| records.contains_key(id) || native.records.contains_key(id))
-            || generation.records.keys().any(|id| {
-                records.contains_key(id)
-                    || native.records.contains_key(id)
-                    || neuron.records.contains_key(id)
-            })
         {
             return Err(Error::CapacityExceeded);
         }
-        if records.values().any(|record| {
-            record.reservation.as_ref().is_some_and(|reservation| {
-                neuron
-                    .reservation_owners
-                    .contains_key(&reservation.reservation_id)
-            })
-        }) {
-            return Err(Error::CorruptJournal(
-                "Neuron reservation overlaps legacy history",
-            ));
+        if let Some((family, request_id)) = changed {
+            conflicts.check(family, &request_id, &records, &native, &neuron, &generation)?;
         }
         if !generation.records.is_empty() {
             let committed_and_reserved = budget_io::combined_bytes(
@@ -178,5 +276,11 @@ pub(super) fn read(
         generation,
         journal_bytes,
         dependency_cut,
+        #[cfg(test)]
+        identity_work: conflicts.identity_work,
     })
 }
+
+#[cfg(test)]
+#[path = "journal_checkpoint_replay_tests.rs"]
+mod tests;

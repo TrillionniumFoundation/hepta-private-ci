@@ -220,15 +220,16 @@ impl NeuronJournal {
         self.pending_bytes
     }
 
-    pub(crate) fn replay(&mut self, json: &str) -> Result<(), Error> {
+    pub(crate) fn replay(&mut self, json: &str) -> Result<String, Error> {
         if json.len() as u64 + JOURNAL_PREFIX.len() as u64 + 1 > MAX_FRAME_BYTES {
             return Err(Error::CapacityExceeded);
         }
         let event: Event =
             serde_json::from_str(json).map_err(|_| Error::CorruptJournal("neuron JSON"))?;
         let staged = self.stage(&event)?;
+        let request_id = staged.request_id.clone();
         self.publish(staged);
-        Ok(())
+        Ok(request_id)
     }
 
     pub(super) fn stage(&self, event: &Event) -> Result<Staged, Error> {
