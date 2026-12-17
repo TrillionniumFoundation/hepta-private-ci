@@ -1,0 +1,213 @@
+{
+  "schema": "hepta-rational-odds-selector-static-review-v1",
+  "reviewer": "control_theory",
+  "status": "no_static_mathematical_or_word_layout_blocker_in_reviewed_scope",
+  "sources": [
+    {
+      "role": "odds_lo_asm",
+      "git_blob": "646831e46590d1f0227797e5baaa204a7b9b0724",
+      "bytes": 9721,
+      "sha256": "da8d31b37fa81301be98aa6430991854d3bf4755f0f942f90b24324312c8eb40"
+    },
+    {
+      "role": "odds_hi_asm",
+      "git_blob": "8b791f795741f50a4e36a4d1d761c2053df18abe",
+      "bytes": 9721,
+      "sha256": "53dd1da0252b0c64a4fb2a686b8c2b1acf3dbdc33d1a150c96a468086e9414e1"
+    },
+    {
+      "role": "odds_lo_core",
+      "git_blob": "e7f4d4500d03a5e6a217069542437dadcb397f43",
+      "bytes": 61089,
+      "sha256": "6d3a2d8ebf56621fe237efc26eacfd21a8dc6ff0c674e4dee05f89a86256165f"
+    },
+    {
+      "role": "odds_hi_core",
+      "git_blob": "2f6d7473d723f0fbac49021face737df4386b767",
+      "bytes": 61089,
+      "sha256": "e90bea4fbe35ceed06cc0193fb80210c21c4871e646f10dba2991f40239f392a"
+    },
+    {
+      "role": "oracle",
+      "git_blob": "e335a8eed002888d9738c77beadea55c263623a6",
+      "bytes": 6430,
+      "sha256": "d2b13dbfdb30eeee3048d7b875b69c36a8bd416ca4e795b1be3eb16b719d0994"
+    }
+  ],
+  "proof_basis": "1b04213b9eb77bbf5dbd06e01cbf302de7ad80d5",
+  "scope": {
+    "assembly": "Read the complete lower ASM; upper ASM is byte-identical after only the 20085/19085 to 20086/19086 substitutions.",
+    "core": "Read the header/return schema and mechanically reconstructed every one of the173 Core operation records as its ASM line; all matched. This is source-structure inspection, not compiler/VM execution.",
+    "python": "Read all139 lines of the new Fraction oracle and frozen-case definitions. No AST, import or case generator execution.",
+    "retained_baseline": "Reverse three added operations, base substitutions, odds/layout constants and names recovers old R21 ASM2ec8962 exactly."
+  },
+  "findings": [
+    {
+      "topic": "Scaled prefix arithmetic",
+      "conclusion": "base_num=1000*S and base_den=1000*K are used in every candidate, in the first cross comparison and in k0 fallback. Extra coefficient19085/19086 and cumulative denominator give the declared rational odds exactly."
+    },
+    {
+      "topic": "Mask, sorting and canonical tie",
+      "conclusion": "All five q values are validated as u16, including inactive slots. Existing stable strict-greater sorting, rank-zero padding, strict-less candidate folds and invalid final zero are retained. Earliest k wins equal objectives; highmask0 is a valid k0 result."
+    },
+    {
+      "topic": "Unsigned bounds",
+      "conclusion": "On the valid domain N<=6581680050,D<=100430,cross<=660998127421500 fit u64. The new N*2^22+D*32+mask layout is collision-free below2^55 and valid>=32000. Invalid paths may wrap internally but contain no division/trap and their final select returns0."
+    },
+    {
+      "topic": "Independent objective oracle",
+      "conclusion": "Oracle enumerates every2^K corner, not the prefix algorithm. Fraction objective, minimum high-count and sorted(q,index) tie key agree with the canonical prefix optimum. Whole packed word is checked before decoding, then distribution mass/odds/objective are independently checked."
+    },
+    {
+      "topic": "Declared cohort",
+      "conclusion": "Static counts are31*8+120+12=380 valid and5+30=35 invalid,415 per variant. The new nonuniform rational tie and odd valid word above2^53 are declared checks, not executed passes. Old830+830 evidence is untouched."
+    },
+    {
+      "topic": "Lossless transport",
+      "conclusion": "wire_record emits every u64 and a/b as canonical decimal strings; parse_wire_word rejects noncanonical or out-of-u64 strings. This does not repair an upstream float-rounded actual value. A future native wrapper must obtain actual directly as u64 bytes/int or lossless raw text before calling these helpers."
+    }
+  ],
+  "source_structure_checks": {
+    "lo": {
+      "ops": 173,
+      "all_operation_lines_equal": true,
+      "functions": 1,
+      "blocks": 1,
+      "params": [
+        {
+          "name": "q0",
+          "type": "u64"
+        },
+        {
+          "name": "q1",
+          "type": "u64"
+        },
+        {
+          "name": "q2",
+          "type": "u64"
+        },
+        {
+          "name": "q3",
+          "type": "u64"
+        },
+        {
+          "name": "q4",
+          "type": "u64"
+        },
+        {
+          "name": "legal_mask",
+          "type": "u64"
+        }
+      ],
+      "returns": [
+        "u64"
+      ],
+      "effects": [],
+      "term": {
+        "op": "ret",
+        "values": [
+          "result"
+        ]
+      },
+      "opcodes": [
+        "bit.and",
+        "bit.or",
+        "bool.and",
+        "bool.or",
+        "compare.eq",
+        "compare.gt",
+        "compare.le",
+        "compare.lt",
+        "compare.ne",
+        "const",
+        "int.add.wrap",
+        "int.mul.wrap",
+        "select"
+      ]
+    },
+    "hi": {
+      "ops": 173,
+      "all_operation_lines_equal": true,
+      "functions": 1,
+      "blocks": 1,
+      "params": [
+        {
+          "name": "q0",
+          "type": "u64"
+        },
+        {
+          "name": "q1",
+          "type": "u64"
+        },
+        {
+          "name": "q2",
+          "type": "u64"
+        },
+        {
+          "name": "q3",
+          "type": "u64"
+        },
+        {
+          "name": "q4",
+          "type": "u64"
+        },
+        {
+          "name": "legal_mask",
+          "type": "u64"
+        }
+      ],
+      "returns": [
+        "u64"
+      ],
+      "effects": [],
+      "term": {
+        "op": "ret",
+        "values": [
+          "result"
+        ]
+      },
+      "opcodes": [
+        "bit.and",
+        "bit.or",
+        "bool.and",
+        "bool.or",
+        "compare.eq",
+        "compare.gt",
+        "compare.le",
+        "compare.lt",
+        "compare.ne",
+        "const",
+        "int.add.wrap",
+        "int.mul.wrap",
+        "select"
+      ]
+    },
+    "core_variant_text_equal": true
+  },
+  "inverse_diff": {
+    "inverse_restores_old_asm": true,
+    "old_identity": {
+      "bytes": 9547,
+      "sha256": "283f5feecdc53b10a86755941f1cff66fcc172a5264d2cb3f778b821ade989c4",
+      "git_blob": "2ec8962b8140c7bd4b596119af31db8eb9828a03"
+    }
+  },
+  "limitations": [
+    "173ops exceeds the independent64-op SafeCore profile; no old proof is relabeled.",
+    "No native artifact, compiler correctness, VM equivalence, resource gate or new program acceptance is inferred.",
+    "This is a local selector for externally valid action-value bounds, not an85-parameter policy realization or full Bellman proof."
+  ],
+  "execution": {
+    "AST": false,
+    "python_import": false,
+    "oracle_cases": false,
+    "native": false,
+    "VM": false,
+    "H": false,
+    "RNG": false,
+    "science": false,
+    "performed": "Git byte reads, JSON source mapping, line counts and reversible text comparison only."
+  },
+  "role_clarification": "odds_lo R20085/1000 supplies the partition upper endpoint; odds_hi R20086/1000 supplies the partition lower endpoint. These roles name odds, not bound direction.",
+  "prior_metadata_review": "f9f05ca43e5240400449b41b190e579469669aa7"
+}
