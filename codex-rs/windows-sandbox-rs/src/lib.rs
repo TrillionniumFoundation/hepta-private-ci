@@ -71,6 +71,11 @@ mod hide_users;
 #[cfg(target_os = "windows")]
 mod identity;
 #[cfg(target_os = "windows")]
+mod legacy_admission;
+#[cfg(all(test, target_os = "windows"))]
+#[path = "legacy_admission_tests.rs"]
+mod legacy_admission_tests;
+#[cfg(target_os = "windows")]
 mod logging;
 #[cfg(target_os = "windows")]
 mod path_normalization;
@@ -239,6 +244,8 @@ pub use ipc_framed::encode_bytes;
 pub use ipc_framed::read_frame;
 #[cfg(target_os = "windows")]
 pub use ipc_framed::write_frame;
+#[cfg(target_os = "windows")]
+pub use legacy_admission::LegacyWindowsSandboxIsolationUnavailable;
 #[cfg(target_os = "windows")]
 pub use logging::current_log_file_path;
 #[cfg(target_os = "windows")]
@@ -531,6 +538,7 @@ mod windows_impl {
         additional_deny_write_paths: &[AbsolutePathBuf],
         use_private_desktop: bool,
     ) -> Result<CaptureResult> {
+        crate::legacy_admission::require_legacy_filesystem_isolation()?;
         let additional_deny_read_paths = additional_deny_read_paths
             .iter()
             .map(AbsolutePathBuf::to_path_buf)
@@ -752,6 +760,7 @@ mod windows_impl {
         cwd: &Path,
         env_map: &HashMap<String, String>,
     ) -> Result<()> {
+        crate::legacy_admission::require_legacy_filesystem_isolation()?;
         let Ok(permissions) = super::resolved_permissions::ResolvedWindowsSandboxPermissions::try_from_permission_profile_for_workspace_roots(
             permission_profile,
             workspace_roots,
@@ -830,21 +839,22 @@ mod windows_impl {
         }
 
         #[test]
-        fn legacy_preflight_skips_profiles_without_managed_filesystem_permissions() {
+        fn legacy_preflight_rejects_profiles_without_managed_filesystem_permissions() {
             for permission_profile in [
                 PermissionProfile::Disabled,
                 PermissionProfile::External {
                     network: NetworkSandboxPolicy::Restricted,
                 },
             ] {
-                super::run_windows_sandbox_legacy_preflight(
-                    &permission_profile,
-                    &[],
-                    Path::new("."),
-                    Path::new("."),
-                    &HashMap::new(),
-                )
-                .expect("unsupported profiles do not need ACL preflight");
+                crate::legacy_admission_tests::assert_unavailable(
+                    super::run_windows_sandbox_legacy_preflight(
+                        &permission_profile,
+                        &[],
+                        Path::new("."),
+                        Path::new("."),
+                        &HashMap::new(),
+                    ),
+                );
             }
         }
     }
