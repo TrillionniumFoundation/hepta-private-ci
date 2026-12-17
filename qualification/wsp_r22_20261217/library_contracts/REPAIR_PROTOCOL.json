@@ -1,0 +1,19 @@
+{
+  "schema": "hepta.wsp.r22.dyadic_repair_protocol.v1",
+  "declared_before_repair_execution": true,
+  "motivation": "The already observed non-axis-aligned linear kernel regression in the pinned upstream reproduction",
+  "inputs": "Stored F32 patch and constraints in RESULT.json; source-inspected constructed regression, no holdout",
+  "mutable_coordinates": [1, 2],
+  "radius": 2,
+  "cases": [
+    "bounded_exact_repair_with_budget_269231_over_250000",
+    "reject_at_unattainable_real_minimum_budget_14_over_13",
+    "zero_radius_reports_only_neighborhood_failure",
+    "globally_inconsistent_linear_constraints_abstain",
+    "axis_aligned_already_exact_identity"
+  ],
+  "optimality": "Exhaustively enumerate declared F32 neighbors, minimize exact squared patch norm, then exact distance and stored words",
+  "floating_point_execution_check": "Additional three-coordinate ordered F32 multiply/add diagnostic with no FMA; not an arbitrary kernel guarantee",
+  "production_activation": false,
+  "quality_evaluation": null
+}
