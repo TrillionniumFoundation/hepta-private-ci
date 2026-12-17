@@ -1,5 +1,13 @@
 # 递归 NDU、多输出生成与实际执行：当前状态
 
+## 2026-12-17 17:08 纽约：数值原语已通过，完整计算先修复跨进程计时
+
+[primitive实际原件](global_ndu_20261216/policy_only_training/bounded_class_partition/primitive_verification/results/mac_20261217/)已推368e2218：五组全过，childCPU1.22555秒/RSS24395776B，全部14manifest成员和17原text文件回取核hash。它不替代候选完整价值计算。
+
+随后固定coarse第一次调用job1a286093e1a-774e-321f在0.164126208秒内exit1，原错误是child拒绝父进程绝对monotonic deadline，尚未创建calculation或载入数学模块。[失败原件](global_ndu_20261216/policy_only_training/bounded_class_partition/coarse_run_01/results/mac_20261217/)保留。已核CPython3.9.6的Apple源有进程内t0，不能跨解释器比较这个绝对值；修复只传remaining duration，parent原240秒全phase权威窗口及180/181CPU保持。候选、网格、公式、样本均不改；目前仍无候选完整积分判号。
+
+priority窄修已在c8595781触发新run50167243240，截至最近读取仍queued。原失败与scope20全过结论保持。首轮teacher原ZIP独立posthoc wrapper正在按950629B原制品准备，未重训。
+
 ## 2026-12-17 16:53 纽约：原 priority 内层错误已恢复
 
 [原恢复日志及13件完整原成员](continuation_20261217/step_projection_recovery/priority_transport/results/recovery_50151721572/)已经推送。恢复run50151721572实际success，核验原2794076B ZIP；新完整恢复artifact17166946516为5169321B。原I1–I5 failure原因定位为两个fixture组重复创建root/success，触发FileExistsError；不是模型或资源超时。原scope组20项（5正向/15拒绝）全部通过，仍仅是合成接口范围。修复代码91bd4fef仅改一行夹具命名与对应pin，并经独立静审；本次新trigger冻结15源/149053B，在原5/6 CPU、256MiB AS、whole10秒与cleanup2秒内只验证受影响的五组。源与协议逐件匹配；不重跑已通过的scope/T1–T8，不改原失败结论。

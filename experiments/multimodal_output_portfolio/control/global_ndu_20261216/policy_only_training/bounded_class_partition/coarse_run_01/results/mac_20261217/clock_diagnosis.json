@@ -1,0 +1,20 @@
+{
+  "original_job": "1a286093e1a-774e-321f",
+  "original_source": "42b504c2fa3527f7e59e541dc40b315fb4fb9d2b",
+  "failure_before_calculation_directory": true,
+  "original_exit": 1,
+  "original_parent_wall_seconds": 0.164126208,
+  "original_child_cpu_seconds": 0.08525899999999999,
+  "original_child_rss_bytes": 22134784,
+  "original_stderr_sha256": "13e125e9104b6cb48a91569483558179e520c63a3a64c244d5076dd2258b1ffe",
+  "official_current_doc": "https://docs.python.org/3/library/time.html#time.monotonic",
+  "official_exact_source": "https://github.com/python/cpython/blob/v3.9.6/Python/pytime.c",
+  "hypothesis": "Mac CPython3.9 uses interpreter-local mach start; absolute parent monotonic deadline is not a portable child argument",
+  "source_check_pending_excerpt": false,
+  "scope": "source-level diagnosis aligned with the original traceback; no extra timing experiment",
+  "source_fact": "CPython v3.9.6 Apple monotonic implementation initializes a static t0 from mach_absolute_time and subtracts it; these interpreter-local reference origins are not transferable between separately started processes.",
+  "repair_contract": "Pass finite positive remaining duration; child rebases locally; parent remains authoritative for the unchanged 240-second whole phase.",
+  "mathematical_source_changes": 0,
+  "candidate_or_mesh_changes": 0,
+  "original_failure_preserved": true
+}

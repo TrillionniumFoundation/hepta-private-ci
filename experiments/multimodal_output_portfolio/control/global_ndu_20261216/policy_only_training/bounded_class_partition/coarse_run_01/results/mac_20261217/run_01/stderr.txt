@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/Users/qianqi/HeptaRuntimeTasks/ndu-teacher-coarse-partition-20261217-v1/run_01/source_snapshot/bounded_runner.py", line 528, in <module>
+    raise SystemExit(main())
+  File "/Users/qianqi/HeptaRuntimeTasks/ndu-teacher-coarse-partition-20261217-v1/run_01/source_snapshot/bounded_runner.py", line 344, in main
+    return child_main(args)
+  File "/Users/qianqi/HeptaRuntimeTasks/ndu-teacher-coarse-partition-20261217-v1/run_01/source_snapshot/bounded_runner.py", line 210, in child_main
+    need(math.isfinite(deadline) and START < deadline <= START + WALL,
+  File "/Users/qianqi/HeptaRuntimeTasks/ndu-teacher-coarse-partition-20261217-v1/run_01/source_snapshot/bounded_runner.py", line 59, in need
+    raise ValueError(message)
+ValueError: inherited finite whole-phase deadline
