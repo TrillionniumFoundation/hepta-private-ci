@@ -1,0 +1,69 @@
+{
+  "schema": "hepta-independent-static-finish-adapter-review-v2",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "review_kind": "complete static read of prior core/contract plus complete exact precision delta; no import or execution",
+  "source_bindings": [
+    {
+      "path": "muni_euler_field.py",
+      "git_blob": "88bef75c7ab8212c34de31d0f51cf3405f484c68",
+      "bytes": 15956,
+      "sha256": "7cda8daf4133abce3d1647fade31ca39b62e9b35c5ba223ed28ba73212d0ffd7",
+      "lines": 311
+    },
+    {
+      "path": "muni_finish_execution.py",
+      "git_blob": "2e380e522a828b3a3d104eae350a8a2fe69c3ff2",
+      "bytes": 11423,
+      "sha256": "0e1189f3e94a4cb82cdcff6cbfa2350f976d551dc24c54a08985229fc6679cf6",
+      "lines": 210
+    },
+    {
+      "path": "finish_budget.py",
+      "git_blob": "a98a8f811ffd4295b7ae9dc4b674e40a09a74356",
+      "bytes": 3977,
+      "sha256": "8822cce0c99507795834d2114ac0e7cf5dcc8067136a142ffbff543c489c1c1e"
+    },
+    {
+      "path": "adapter_contract",
+      "git_blob": "025b6cd7bb2e605f5ed72121348aa5fdf863bcec",
+      "bytes": 11023,
+      "sha256": "024dcb9b3967e1e2b3b1d651b52457a326c44c882d247785f1d01d40a497d34f",
+      "lines": 89
+    }
+  ],
+  "verdict": "no blocking static issue found within the declared contract",
+  "checks": [
+    "Canonical topology is checked by equality to build_topology, all terminals satisfy 0 <= k < grid_steps, potential voluntary prefixes are contiguous, and the forced endpoint is guaranteed.",
+    "One field query charges before model dispatch and calls conditional and unconditional branches with class zero; the unconditional branch drops context only. Started/returned/completed counters preserve partial CFG failure.",
+    "PaidField caches by target grid index. next/finish share one velocity; the last segment aliases the same target and avoids duplicate Euler work. Low-level u=1 performs no model query and the paid execution path rejects u=1.",
+    "Online reserve equals one future field plus output. Voluntary policy is charged before callback; observation's spendable budget is deliberately the common pre-policy value. A forced finish has no callback, policy fee, or invented action probability.",
+    "Online constructor rejects batch sizes other than one. Explicit uniforms and canonical decision count eliminate hidden action sampling in this module.",
+    "Offline bank has no policy callback, records all actual field/output work, and separates counterfactual online terminal plans. Batch sample counts and B-scaled logical fees are not represented as hardware cost.",
+    "Fixed-plan affordability and total rational fee <= 1 are checked before _begin mutates the execution ledger. Policy bypass is explicit.",
+    "Precision guards cover construction, query validation, each model call before/after, Euler use, transform and seal. No precision globals are modified. All devices require highest F32 matmul precision; CPU explicitly requires MKLDNN fp32_precision == ieee, CUDA requires both TF32 flags false; both autocast modes are rejected. Missing/ambiguous backend API or conflicting precision query fails rather than silently reducing precision.",
+    "Observation state/context mutation, full model/input boundary integrity, RNG boundary state and failure reports remain observable. Failed attempts are retained rather than silently retried or resampled."
+  ],
+  "limitations": [
+    "Static review is not the prospective Torch engineering gate and is not a natural MUNI execution or quality result.",
+    "The 409-line engineering verifier is being reviewed separately; it was not imported or executed by this reviewer.",
+    "External admission hashes, class names and state hashes are caller bindings, not source authentication or protection against malicious hooks, restored mutations or callback closure access to future/target information.",
+    "Per-input logical work omits independently unmetered feature/audit costs; total wall includes audit overhead and is not bare inference latency.",
+    "The exact upstream FlowSampler/MLP identities are retained by the contract; this review did not repeat a full independent read of all upstream source files.",
+    "Average conditional CE, general recursive NDU, training quality and all-modality generation remain outside this adapter's execution claim."
+  ],
+  "execution": {
+    "python_imports": 0,
+    "torch_imports": 0,
+    "oracle_runs": 0,
+    "model_calls": 0,
+    "scientific_runs": 0,
+    "refs_updated": 0
+  },
+  "supersedes_static_review": "f189d9e5122848a38a2a2166d799dc77ec218afe",
+  "precision_delta_scope": {
+    "complete_changed_source_block_read": true,
+    "complete_changed_contract_paragraphs_read": true,
+    "official_pytorch_v2_14_1_sources_independently_reread_here": false,
+    "official_version_evidence": "The final contract and peer review cite Context.cpp 1198069340f1c51765938e15a28a6af34f1dac02 and mkldnn backend 6c7326496a50727ad782e51891d245fc996908ba; this reviewer checks the adapter's explicit rejection logic, not a new backend experiment."
+  }
+}
