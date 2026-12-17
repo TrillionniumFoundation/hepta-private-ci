@@ -1,0 +1,78 @@
+{
+  "schema": "hepta.natural-cpu-prospective-stage-diff.v1",
+  "status": "PROSPECTIVE_NOT_STAGED_NOT_ADMITTED",
+  "paths": {
+    "task_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-cloud-v2-20261214-v1/muni-natural-quality-v2",
+    "original_config": "/home/qian-qi/HeptaRuntimeTasks/ndu-cloud-v2-20261214-v1/muni-natural-quality-v2/config_20261217_v1.json",
+    "original_route": "/home/qian-qi/HeptaRuntimeTasks/ndu-cloud-v2-20261214-v1/muni-natural-quality-v2/route_evidence_20261217_v1.json",
+    "original_stage": "/home/qian-qi/HeptaRuntimeTasks/ndu-cloud-v2-20261214-v1/muni-natural-quality-v2/source-stage.json",
+    "source_directory": "/home/qian-qi/HeptaRuntimeTasks/ndu-cloud-v2-20261214-v1/muni-natural-quality-v2/sources_precision_publication_20261217_v1",
+    "source_closure": "/home/qian-qi/HeptaRuntimeTasks/ndu-cloud-v2-20261214-v1/muni-natural-quality-v2/source-closure_precision_publication_20261217_v1.json",
+    "source_stage_receipt": "/home/qian-qi/HeptaRuntimeTasks/ndu-cloud-v2-20261214-v1/muni-natural-quality-v2/source-stage_precision_publication_20261217_v1.json",
+    "config": "/home/qian-qi/HeptaRuntimeTasks/ndu-cloud-v2-20261214-v1/muni-natural-quality-v2/config_precision_publication_20261217_v1.json",
+    "route": "/home/qian-qi/HeptaRuntimeTasks/ndu-cloud-v2-20261214-v1/muni-natural-quality-v2/route_evidence_precision_publication_20261217_v1.json",
+    "admission": "/home/qian-qi/HeptaRuntimeTasks/ndu-cloud-v2-20261214-v1/muni-natural-quality-v2/admission_precision_publication_20261217_v1.json",
+    "science_output": "/home/qian-qi/HeptaRuntimeTasks/ndu-cloud-v2-20261214-v1/muni-natural-quality-v2/science_precision_publication_20261217_v1",
+    "python": "/home/qian-qi/HeptaRuntimeTasks/ndu-cloud-v2-20261214-v1/affine_cpu_venv/bin/python"
+  },
+  "source_closure_git_blob": "e88cda304471862ef4fbf70d0c6b12cf3df0b7bc",
+  "historical_config": {
+    "git_blob": "e278866fb63a74245dae1800495bbaba63abda11",
+    "bytes": 1433,
+    "sha256": "94114479e7e89844be1f92a5c5219cc51aad9d85d5f58698e3ddd1959f214656"
+  },
+  "historical_route": {
+    "git_blob": "8514c1ea1b0ae0e67dbe9480e174e8e5d1d1ef24",
+    "bytes": 1564,
+    "sha256": "89847cc4653fe30b154f2e3620d3171aa32ed56178ac5696917eb131c3a38e40"
+  },
+  "historical_stage": {
+    "git_blob": "1458f7218bc63ad4e06e25aec15544758f78059b",
+    "bytes": 6685,
+    "sha256": "72501dd4494da0ffe57e43b22adff9b396fa9c21af3cce61390575fdbb3f2a56"
+  },
+  "preserved_without_modification": [
+    "historical config",
+    "historical route",
+    "historical source-stage",
+    "historical sources",
+    "all pretrained checkpoints",
+    "all image/statistics assets",
+    "original prerequisite result"
+  ],
+  "source_diff": {
+    "previous_count": 18,
+    "new_count": 19,
+    "replaced": [
+      "PROTOCOL.md",
+      "run_quality.py",
+      "admit_quality.py"
+    ],
+    "added": [
+      "quality_precision.py"
+    ],
+    "unchanged_count": 15,
+    "bytes": 142649
+  },
+  "config_diff": {
+    "unchanged_fields": [
+      "route",
+      "dependency_receipt",
+      "paths"
+    ],
+    "storage_path_changes": [
+      "route_evidence",
+      "scientific_output"
+    ],
+    "added_metadata": "source_stage with actual hash/bytes populated only after successful remote staging"
+  },
+  "scientific_cases_seeds_metrics_costs_and_caps_unchanged": true,
+  "actual_remote_required": [
+    "Create fresh source directory exclusively, writing all nineteen fixed file bytes and no model assets.",
+    "Re-read all nineteen identities, check set equality, and emit source-stage receipt with complete flag, closure identity, exact destination root, per-file identities, before/after observation and no model execution.",
+    "Read full stage receipt and independent file SHA using normal H; do not use a fabricated success receipt.",
+    "Freeze final route/config with the real stage identity; verify proposed output and admission paths have never been used.",
+    "Bind process argv, configuration/source-stage receipts and actual admission output before root's only original-profile science launch."
+  ],
+  "remote_actions_performed_by_this_preparation": 0
+}
