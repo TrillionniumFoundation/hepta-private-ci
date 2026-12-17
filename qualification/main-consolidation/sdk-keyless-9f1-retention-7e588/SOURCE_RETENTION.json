@@ -1,0 +1,75 @@
+{
+  "schema": "historical-diagnostic-source-retention/v1",
+  "original": {
+    "commit": "9f1b330e90197d25e7524864d01129b28a0a3d44",
+    "ordered_parents": [
+      "a32d73f00cfc292ff1ed4ac5cef958ca9f238020"
+    ],
+    "historical_ref": "refs/heads/diagnostic/a32-sdk-repaired-keyless-20261022"
+  },
+  "reviewed_current": "e76103ba0fb920391d441c66ec6c3617f06fe8c5",
+  "source_files": [
+    {
+      "path": ".github/scripts/sdk_diagnostic.py",
+      "mode": "100644",
+      "original_blob": "b5a0823b16fbfc0565946df63ddc8e40ac2bed40",
+      "retained_at": "qualification/main-consolidation/sdk-keyless-9f1-retention-7e588/original-tree/.github/scripts/sdk_diagnostic.py.txt",
+      "reuse_existing_exact_blob": false,
+      "bytes": 18309,
+      "sha256": "a900deb39dba6db1f39ba3d911016436131174245b79acbdf38b446ce7b5b802"
+    },
+    {
+      "path": ".github/sdk-diagnostic/source.json",
+      "mode": "100644",
+      "original_blob": "d5311e9890d4afa74cbf17c321a97b6465077c42",
+      "retained_at": "qualification/main-consolidation/sdk-keyless-9f1-retention-7e588/original-tree/.github/sdk-diagnostic/source.json.txt",
+      "reuse_existing_exact_blob": false,
+      "bytes": 822,
+      "sha256": "9eb67cd7fc16942b6cf3b4da5ffa77e301dba5bba34ea4c72d129aa7f70ab2c1"
+    },
+    {
+      "path": ".github/sdk-diagnostic/tools.json",
+      "mode": "100644",
+      "original_blob": "15316a81336a0646a16dce60f04cf13ad55ec561",
+      "retained_at": "qualification/main-consolidation/sdk-capability-2b2c7f0b9b01/original/2b2c7f0b9b01/.github/sdk-diagnostic/tools.json.txt",
+      "reuse_existing_exact_blob": true,
+      "bytes": 1247,
+      "sha256": "394c568da25bffe4a98e20bf07910a3add13aa9ff3a4ca28acd5f496280881e0"
+    },
+    {
+      "path": ".github/workflows/a32-sdk-keyless-diagnostic.yml",
+      "mode": "100644",
+      "original_blob": "f3fdd63ee8c97a91ad93c23b7571b68260242d77",
+      "retained_at": "qualification/main-consolidation/sdk-keyless-9f1-retention-7e588/original-tree/.github/workflows/a32-sdk-keyless-diagnostic.yml.txt",
+      "reuse_existing_exact_blob": false,
+      "bytes": 8730,
+      "sha256": "63cd34fb6dedeb571f4055853e35a1f4b3a9d6a7ed8ade030028ab600f8877bc"
+    }
+  ],
+  "disposition": [
+    "Preserve the three distinct original keyless diagnostic sources as inactive text and reuse the byte-identical tool manifest already retained for 2b2c.",
+    "Preserve current .github/workflows/sdk.yml. The original cache restore, cquery exit propagation and cache-save guard are present verbatim. The complete current file differs from the original postimage only by the already adopted SDK timeout expression and its two explanatory comments.",
+    "Keep all four historical diagnostic paths absent from active .github configuration. Their exact a32 parent, source-tree, repaired-workflow, branch and tool manifest contracts remain in the unmodified retained sources.",
+    "Retaining a diagnostic does not establish a tool download, namespace probe, SDK build/test pass, or current runner qualification."
+  ],
+  "complete_semantic_review_performed": true,
+  "diagnostic_controls": {
+    "additional_control_module": false
+  },
+  "source_history_scope": "This single original node and its explicit path dispositions; no recursive ancestor source acceptance.",
+  "execution": {
+    "original_scripts_run": false,
+    "fixtures_run": false,
+    "workflows_dispatched": false,
+    "tools_downloaded": false,
+    "runtime_pass_claimed": false
+  },
+  "workflow_activation_authorized": false,
+  "production_preserved": {
+    "path": ".github/workflows/sdk.yml",
+    "original_blob": "86646d2848b29c76630cb12f132373410f4fa40c",
+    "current_blob": "fa5b198b622b0c4b2c2f838132fa4426a7077898",
+    "current_sha256": "ebd59bb5068b901dc24b60a9baecf409413723728dfdd19cb10d2b310a723522",
+    "only_fullfile_difference": "Current SDK timeout successor and its two explanatory comments, retained unchanged."
+  }
+}
