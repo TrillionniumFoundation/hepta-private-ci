@@ -1,0 +1,54 @@
+{
+  "schema": "hepta-rational-native-independent-static-review-v1",
+  "reviewer": "control_theory",
+  "status": "no_static_blocker_in_reviewed_numeric_wire_scope",
+  "verifier": {
+    "git_blob": "3cd3cb5f164f874353d55e78fa98ab8249f01dde",
+    "bytes": 21417,
+    "sha256": "cc6834cdeb253470d24539ebab0d1388b47ae4439e5aa061153188b79d5103b7"
+  },
+  "protocol": {
+    "git_blob": "2d1db7cf12644469d2ab79a056970c69f90d7b4f",
+    "bytes": 10248,
+    "sha256": "1a24eecc0ecf547463214fc9ae75ca28b94a11f45522b584caf9765acffa86cd"
+  },
+  "oracle": "e335a8eed002888d9738c77beadea55c263623a6",
+  "prior_selector_and_oracle_review": "7ff898b2da0809d593a5487cf037fbcc903ff779",
+  "scope": "Read the full 435-line verifier and 70-line protocol, with focused comparison of compare_case, source binding, result schema and fixed oracle/cohort declarations. Re-read the already reviewed 139-line frozen corner oracle. Did not repeat compiler allocation or VM implementation proofs, resource supervision review, or any execution.",
+  "findings": [
+    {
+      "topic": "Exact integer transport",
+      "conclusion": "The native ABI is six c_uint64 arguments and one c_uint64 result. Raw native and VM results must be built-in Python int in the u64 range before whole-word equality or oracle validation. ABI integers, exact oracle fields and VM integer fields are converted directly to decimal strings in Python before JSON; no float-to-int repair is accepted."
+    },
+    {
+      "topic": "Round trip and canonical comparison",
+      "conclusion": "Each captured six-word input is passed once to each engine. wire_record/parse_wire_word checks q, mask, numerator, denominator and complete packed word. Independent Fraction corner oracle compares the entire word before decoded mass/odds/objective checks. Existing nonuniform ties require minimum k, and the prescribed odd word above 2^53 is checked before serialization."
+    },
+    {
+      "topic": "Fixed prospective counts",
+      "conclusion": "The unchanged frozen oracle yields 415 cases per ratio, comprising 380 valid and 35 invalid. The verifier separately requires 13 ratio ties, 14 required high-count checks and one large-odd witness per ratio, plus 15 host-only rejection cases. Totals are 830 native and 830 VM calls, not an expansion or replay of the earlier integer-odds cohort."
+    },
+    {
+      "topic": "Source and actual-path checks",
+      "conclusion": "Six pinned inputs are read once and compiled/imported from the authenticated bytes. Assembly and separately verified Core must have identical canonical bytes, 173 operations and the new schema. The actual emitted frame is required to be 1536 and each VM run to return at 175 ticks. These remain prospective checks; this review does not claim that either engine has run."
+    },
+    {
+      "topic": "Failure evidence",
+      "conclusion": "Case rows start incomplete and are serialized in finally. Only returned native/VM/oracle values are attached; attempts and successful returns have separate counters. An exception preserves available fields and stops the cohort. A prefix log, a successful build or outer status alone does not establish all cases passed."
+    },
+    {
+      "topic": "Integration boundary",
+      "conclusion": "The adapted parent must check the new decimal-word schema, 175 ticks, 13/14/1 per-ratio counters and all 830 unique completed rows. The old integer-odds validator cannot be reused unchanged. No <=64-op SafeCore proof, all-input compiler theorem, actor/quantizer/producer validation or shared85 optimality is inferred."
+    }
+  ],
+  "execution": {
+    "AST": false,
+    "import": false,
+    "cases": false,
+    "native": false,
+    "VM": false,
+    "H": false,
+    "science": false,
+    "performed": "Read-only Git source retrieval, text inspection and byte hashes only."
+  }
+}
