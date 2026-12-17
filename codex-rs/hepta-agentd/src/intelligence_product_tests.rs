@@ -1329,6 +1329,12 @@ mod request_commitment;
 #[path = "intelligence_product_worker_tests.rs"]
 mod worker_lifecycle;
 
+#[path = "intelligence_invocation_worker_tests.rs"]
+mod invocation_worker;
+
+#[path = "intelligence_owner_work_tests.rs"]
+mod owner_work;
+
 #[path = "intelligence_prepared_integrity_tests.rs"]
 mod prepared_integrity;
 

@@ -50,12 +50,85 @@ impl<T> Future for AgentdIntelligenceWorkerV1<T> {
 }
 
 impl AgentdIntelligenceProductRunnerV1 {
+    /// Opt in to process exit code 70 when a worker outlives its original
+    /// deadline and this additional grace period. The host must arrange process
+    /// recovery; request data cannot enable this policy. It is disabled by default.
+    pub fn with_hard_timeout_process_exit(
+        mut self,
+        grace: std::time::Duration,
+    ) -> Result<Self, AgentdIntelligenceProductError> {
+        if grace.is_zero() || grace > std::time::Duration::from_secs(300) {
+            return Err(AgentdIntelligenceProductError::InvalidWorkerPolicy);
+        }
+        self.hard_timeout_process_exit_grace = Some(grace);
+        Ok(self)
+    }
+
     /// Worker observations only; these counters neither certify owner freshness
     /// nor authorize a prepared result.
     pub fn worker_telemetry(&self) -> AgentdIntelligenceWorkerSnapshotV1 {
         self.worker_telemetry.snapshot()
     }
 
+    /// Bound every blocking owner operation by the caller's original cutoff.
+    /// A timeout drops the result, while the actual worker retains its permit.
+    pub(super) async fn run_owner_work_until<F, T>(
+        &self,
+        deadline: Instant,
+        work: F,
+    ) -> Result<T, AgentdIntelligenceProductError>
+    where
+        F: FnOnce() -> Result<T, AgentdIntelligenceProductError> + Send + 'static,
+        T: Send + 'static,
+    {
+        if Instant::now() >= deadline {
+            return Err(AgentdIntelligenceProductError::TimedOut);
+        }
+        let mut worker = self.spawn_observed_owner_work_until(deadline, move |timeout_state| {
+            let result = (|| {
+                if Instant::now() >= deadline {
+                    return Err(AgentdIntelligenceProductError::TimedOut);
+                }
+                let result = work();
+                if Instant::now() >= deadline {
+                    return Err(AgentdIntelligenceProductError::TimedOut);
+                }
+                result
+            })();
+            if matches!(&result, Err(AgentdIntelligenceProductError::TimedOut)) {
+                // Record an in-worker cutoff before completion settles the
+                // shared lifecycle; the request/watchdog transition is idempotent.
+                timeout_state.observe_timeout(AgentdIntelligenceTimeoutSourceV1::Request);
+            }
+            result
+        })?;
+        let result = tokio::time::timeout_at(
+            tokio::time::Instant::from_std(deadline),
+            &mut worker,
+        )
+        .await
+        .map_err(|_| {
+            worker.observe_request_timeout();
+            worker.abort();
+            AgentdIntelligenceProductError::TimedOut
+        })?
+        .map_err(|_| {
+            self.worker_telemetry.record_worker_crash();
+            AgentdIntelligenceProductError::WorkerCrashed
+        })?;
+        if Instant::now() >= deadline {
+            // If completion already won, the original mutex state deliberately
+            // refuses a retroactive active-worker timeout.
+            worker.observe_request_timeout();
+            return Err(AgentdIntelligenceProductError::TimedOut);
+        }
+        if matches!(&result, Err(AgentdIntelligenceProductError::TimedOut)) {
+            worker.observe_request_timeout();
+        }
+        result
+    }
+
+    #[cfg(test)]
     pub(super) fn spawn_owner_work_until<F, T>(
         &self,
         deadline: Instant,
@@ -65,29 +138,51 @@ impl AgentdIntelligenceProductRunnerV1 {
         F: FnOnce() -> T + Send + 'static,
         T: Send + 'static,
     {
-        let permit = Arc::clone(&self.worker_slots)
-            .try_acquire_owned()
-            .map_err(|_| {
-                self.worker_telemetry.record_busy();
-                AgentdIntelligenceProductError::Busy
-            })?;
+        self.spawn_observed_owner_work_until(deadline, move |_| work())
+    }
+
+    fn spawn_observed_owner_work_until<F, T>(
+        &self,
+        deadline: Instant,
+        work: F,
+    ) -> Result<AgentdIntelligenceWorkerV1<T>, AgentdIntelligenceProductError>
+    where
+        F: FnOnce(&AgentdIntelligenceWorkerTimeoutStateV1) -> T + Send + 'static,
+        T: Send + 'static,
+    {
+        let admission_started = Instant::now();
+        let permit = Arc::clone(&self.worker_slots).try_acquire_owned();
+        self.worker_telemetry.record_queue_wait(
+            u64::try_from(admission_started.elapsed().as_micros()).unwrap_or(u64::MAX),
+        );
+        let permit = permit.map_err(|_| {
+            self.worker_telemetry.record_busy();
+            AgentdIntelligenceProductError::Busy
+        })?;
         let guard = self.worker_telemetry.worker_started();
         let timeout_state = guard.timeout_state();
-        let completion =
-            watchdog::WorkerCompletionV1::supervise(deadline, Arc::clone(&timeout_state)).map_err(
-                |_| {
-                    self.worker_telemetry.record_worker_crash();
-                    AgentdIntelligenceProductError::WorkerCrashed
-                },
-            )?;
+        let hard_exit = self.hard_timeout_process_exit_grace.map_or(
+            watchdog::HardExitPolicyV1::ObserveOnly,
+            watchdog::HardExitPolicyV1::ExitAfterGrace,
+        );
+        let completion = watchdog::WorkerCompletionV1::supervise(
+            deadline,
+            Arc::clone(&timeout_state),
+            hard_exit,
+        )
+        .map_err(|_| {
+            self.worker_telemetry.record_worker_crash();
+            AgentdIntelligenceProductError::WorkerCrashed
+        })?;
         let lifetime = WorkerLifetimeV1 {
             _completion: completion,
             _guard: guard,
             _permit: permit,
         };
+        let worker_timeout = Arc::clone(&timeout_state);
         let handle = tokio::task::spawn_blocking(move || {
             let _lifetime = lifetime;
-            work()
+            work(&worker_timeout)
         });
         Ok(AgentdIntelligenceWorkerV1 {
             handle,

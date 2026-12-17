@@ -543,9 +543,9 @@ impl AgentdState {
                 });
             if runtime.lifecycle == AgentLifecycle::Draining {
                 let mut runs = self.runs.lock().map_err(poisoned_state)?;
-                runs.begin_drain(unix_now_ms()?, "supervisor_draining")
-                    .map_err(run_error)?;
+                let drained = runs.begin_drain(unix_now_ms()?, "supervisor_draining");
                 self.observe_intelligence_runs(&runs);
+                drained.map_err(run_error)?;
             }
         }
         Ok(())
@@ -626,9 +626,9 @@ impl AgentdState {
             .push(AgentdEventKind::Draining);
         drop(runtime);
         let mut runs = self.runs.lock().map_err(poisoned_state)?;
-        runs.begin_drain(unix_now_ms()?, "agentd_shutdown")
-            .map_err(run_error)?;
+        let drained = runs.begin_drain(unix_now_ms()?, "agentd_shutdown");
         self.observe_intelligence_runs(&runs);
+        drained.map_err(run_error)?;
         Ok(())
     }
 
@@ -781,7 +781,14 @@ impl AgentdState {
         // checks at the host-owned provider boundary before any owner work.
         self.require_current_run_start(record)
             .inspect_err(|_| runner.telemetry().record_run_identity_rejection())?;
-        let invocation = provider.build(&self.identity, record)?;
+        let invocation = runner.build_host_invocation(
+            std::sync::Arc::clone(provider),
+            self.identity.clone(),
+            record.clone(),
+        )
+        .await?;
+        self.require_current_run_start(record)
+            .inspect_err(|_| runner.telemetry().record_run_identity_rejection())?;
         invocation.validate(&self.identity, record)?;
         let crate::AgentdIntelligenceInvocationV1 {
             request,
@@ -994,9 +1001,9 @@ impl AgentdState {
 
     pub(crate) fn expire_run_deadlines(&self) -> Result<usize, AgentdError> {
         let mut runs = self.runs.lock().map_err(poisoned_state)?;
-        let expired = runs.expire_deadlines(unix_now_ms()?).map_err(run_error)?;
+        let expired = runs.expire_deadlines(unix_now_ms()?);
         self.observe_intelligence_runs(&runs);
-        Ok(expired)
+        expired.map_err(run_error)
     }
 
     pub(crate) fn active_run_count(&self) -> Result<usize, AgentdError> {
@@ -1016,11 +1023,9 @@ impl AgentdState {
         reason: &str,
     ) -> Result<usize, AgentdError> {
         let mut runs = self.runs.lock().map_err(poisoned_state)?;
-        let changed = runs
-            .mark_unresolved_indeterminate(reason)
-            .map_err(run_error)?;
+        let changed = runs.mark_unresolved_indeterminate(reason);
         self.observe_intelligence_runs(&runs);
-        Ok(changed)
+        changed.map_err(run_error)
     }
 }
 

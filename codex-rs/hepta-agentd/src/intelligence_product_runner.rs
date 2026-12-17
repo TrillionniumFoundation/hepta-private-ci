@@ -31,6 +31,7 @@ impl AgentdIntelligenceProductRunnerV1 {
             authority_verifier,
             authority_rollback,
             evaluation_trust: None,
+            hard_timeout_process_exit_grace: None,
             worker_telemetry: std::sync::Arc::clone(&telemetry.worker),
             telemetry,
         })

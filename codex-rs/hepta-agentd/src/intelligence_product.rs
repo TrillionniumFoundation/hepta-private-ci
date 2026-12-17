@@ -57,7 +57,6 @@ use codex_hepta_intelligence::CanonicalPortReceiptV1;
 use codex_hepta_intelligence::CanonicalRunOutcomeV1;
 use codex_hepta_intelligence::CanonicalStageV1;
 use codex_hepta_intelligence::IntelligenceHostEnvelopeV1;
-use codex_hepta_intelligence::prepare_intelligence_run;
 use codex_hepta_intelligence::suspend_after_ndu;
 use codex_hepta_intelligence::validate_current_snapshot;
 use codex_hepta_intelligence_eval::EvaluationRequest;
@@ -88,6 +87,7 @@ use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 use ed25519_dalek::VerifyingKey;
+#[cfg(test)]
 use tokio::time::timeout;
 
 use crate::intelligence_authority::FileBackedFreshnessOracleV1;
@@ -227,6 +227,7 @@ pub enum AgentdIntelligenceProductError {
     CandidateSetMismatch,
     Clock,
     InvalidAuthorityVerifier,
+    InvalidWorkerPolicy,
     Run(crate::AgentRunError),
 }
 
@@ -251,6 +252,7 @@ pub struct AgentdIntelligenceProductRunnerV1 {
     telemetry: std::sync::Arc<crate::AgentdIntelligenceTelemetryV1>,
     worker_telemetry:
         std::sync::Arc<crate::intelligence_observability::AgentdIntelligenceWorkerTelemetryV1>,
+    hard_timeout_process_exit_grace: Option<Duration>,
     authority_file: PathBuf,
     authority_verifier: IntelligenceAuthorityVerifierV1,
     authority_rollback: std::sync::Arc<IntelligenceAuthorityRollbackGuardV1>,
@@ -265,6 +267,8 @@ mod prepare;
 mod runner;
 #[path = "intelligence_product_worker.rs"]
 mod worker;
+#[path = "intelligence_invocation_worker.rs"]
+mod invocation_worker;
 
 fn wall_clock_ms() -> Result<u64, AgentdIntelligenceProductError> {
     let millis = SystemTime::now()

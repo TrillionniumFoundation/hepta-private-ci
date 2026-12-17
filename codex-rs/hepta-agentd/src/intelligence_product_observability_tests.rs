@@ -56,7 +56,7 @@ async fn actual_seven_owner_work_and_admission_feed_observability() {
             .any(|row| row.phase == crate::RunPhase::ContextAttached && row.current)
     );
     assert_eq!(runner.worker_telemetry().active_workers, 0);
-    assert_eq!(snapshot.permit_hold_observations, 1);
+    assert_eq!(snapshot.permit_hold_observations, 2);
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]

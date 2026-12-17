@@ -31,9 +31,9 @@ impl AgentdIntelligenceProductRunnerV1 {
         self.telemetry.record_candidate_count(candidate_ids.len());
         let snapshot = request.snapshot.clone();
         let timeout_micros = request.budget.total_micros;
+        let started = Instant::now();
         let durable_window = match &run_start {
             Some(original) => {
-                let started = Instant::now();
                 let now = crate::intelligence_run_start::wall_clock_micros()?;
                 let remaining = original.remaining_budget_at(now, timeout_micros)?;
                 let deadline = started
@@ -56,44 +56,29 @@ impl AgentdIntelligenceProductRunnerV1 {
         let authority_file = self.authority_file.clone();
         let authority_verifier = self.authority_verifier.clone();
         let authority_rollback = std::sync::Arc::clone(&self.authority_rollback);
-        let evaluation_session = match inputs.signed_evaluation.take() {
+        // Reject an untrusted signed input before admitting any blocking work.
+        // Its current-owner file read belongs to the same bounded worker below.
+        let signed_evaluation = match inputs.signed_evaluation.take() {
             None => None,
             Some(signed) => {
                 let trust = self
                     .evaluation_trust
                     .as_ref()
                     .ok_or(AgentdIntelligenceProductError::InvalidAuthorityVerifier)?;
-                let mut oracle = FileBackedFreshnessOracleV1::new(
-                    authority_file.clone(),
-                    authority_verifier.clone(),
-                    std::sync::Arc::clone(&authority_rollback),
-                )
-                .with_telemetry(std::sync::Arc::clone(&self.telemetry));
-                let owner_id = StableId::new("learning.eval")
-                    .map_err(|_| AgentdIntelligenceProductError::InvalidAuthorityVerifier)?;
-                let current_owner = oracle
-                    .current(&owner_id)
-                    .inspect_err(|error| self.telemetry.record_canonical_error(error))
-                    .map_err(AgentdIntelligenceProductError::Canonical)?;
-                Some(AgentdEvaluationSessionV1 {
-                    run_id: request.run_id.clone(),
-                    current_owner,
-                    trust: std::sync::Arc::clone(trust),
-                    signed,
-                })
+                Some((std::sync::Arc::clone(trust), signed))
             }
         };
         let worker_original = run_start.clone();
         let worker_telemetry = std::sync::Arc::clone(&self.telemetry);
-        // Durable work keeps its original absolute window. For the other entry,
-        // observation starts at worker admission; the caller timeout below is unchanged.
+        // File reads, owner work and the final freshness fence all share this
+        // first absolute cutoff, including the non-durable entry.
         let worker_deadline = match durable_window {
             Some((_, deadline)) => deadline,
-            None => Instant::now()
+            None => started
                 .checked_add(Duration::from_micros(timeout_micros))
                 .ok_or(AgentdIntelligenceProductError::Clock)?,
         };
-        let mut worker = self.spawn_owner_work_until(worker_deadline, move || {
+        let (outcome, canonical_request_digest) = self.run_owner_work_until(worker_deadline, move || {
             if let (Some(original), Some((entered, deadline))) = (&worker_original, durable_window)
             {
                 let now = crate::intelligence_run_start::wall_clock_micros()?;
@@ -105,6 +90,29 @@ impl AgentdIntelligenceProductRunnerV1 {
                     return Err(AgentdIntelligenceProductError::TimedOut);
                 }
             }
+            let evaluation_session = match signed_evaluation {
+                None => None,
+                Some((trust, signed)) => {
+                    let mut oracle = FileBackedFreshnessOracleV1::new(
+                        authority_file.clone(),
+                        authority_verifier.clone(),
+                        std::sync::Arc::clone(&authority_rollback),
+                    )
+                    .with_telemetry(std::sync::Arc::clone(&worker_telemetry));
+                    let owner_id = StableId::new("learning.eval")
+                        .map_err(|_| AgentdIntelligenceProductError::InvalidAuthorityVerifier)?;
+                    let current_owner = oracle
+                        .current(&owner_id)
+                        .inspect_err(|error| worker_telemetry.record_canonical_error(error))
+                        .map_err(AgentdIntelligenceProductError::Canonical)?;
+                    Some(AgentdEvaluationSessionV1 {
+                        run_id: request.run_id.clone(),
+                        current_owner,
+                        trust,
+                        signed,
+                    })
+                }
+            };
             let commitment_request = request.clone();
             let mut ports = ObservedAgentdOwnerPortsV1::new(
                 AgentdOwnerPortsV1::new(inputs, evaluation_session),
@@ -118,13 +126,8 @@ impl AgentdIntelligenceProductRunnerV1 {
             .with_telemetry(std::sync::Arc::clone(&worker_telemetry));
             // Reuse the existing absolute-window continuation without pausing or
             // rerunning any owner stage. Each stage retains its original budget.
-            match durable_window {
-                Some((_, deadline)) => {
-                    suspend_after_ndu(request, &mut ports, &mut oracle, deadline)
-                        .and_then(codex_hepta_intelligence::CanonicalNduPrefixV1::resume)
-                }
-                None => prepare_intelligence_run(request, &mut ports, &mut oracle),
-            }
+            suspend_after_ndu(request, &mut ports, &mut oracle, worker_deadline)
+            .and_then(codex_hepta_intelligence::CanonicalNduPrefixV1::resume)
             .and_then(|outcome| {
                 let canonical_request_digest =
                     crate::intelligence_ingress::canonical_intelligence_request_digest_v1(
@@ -134,23 +137,7 @@ impl AgentdIntelligenceProductRunnerV1 {
             })
             .inspect_err(|error| worker_telemetry.record_canonical_error(error))
             .map_err(AgentdIntelligenceProductError::Canonical)
-        })?;
-        let joined = match durable_window {
-            Some((_, deadline)) => {
-                tokio::time::timeout_at(tokio::time::Instant::from_std(deadline), &mut worker).await
-            }
-            None => timeout(Duration::from_micros(timeout_micros), &mut worker).await,
-        };
-        let (outcome, canonical_request_digest) = joined
-            .map_err(|_| {
-                worker.observe_request_timeout();
-                worker.abort();
-                AgentdIntelligenceProductError::TimedOut
-            })?
-            .map_err(|_| {
-                self.worker_telemetry.record_worker_crash();
-                AgentdIntelligenceProductError::WorkerCrashed
-            })??;
+        }).await?;
         if let (Some(original), Some((entered, deadline))) = (&run_start, durable_window) {
             let now = crate::intelligence_run_start::wall_clock_micros()?;
             if now < entered {
@@ -164,15 +151,22 @@ impl AgentdIntelligenceProductRunnerV1 {
 
         match outcome {
             CanonicalRunOutcomeV1::Ready(envelope) => {
-                let mut oracle = FileBackedFreshnessOracleV1::new(
-                    self.authority_file.clone(),
-                    self.authority_verifier.clone(),
-                    std::sync::Arc::clone(&self.authority_rollback),
-                )
-                .with_telemetry(std::sync::Arc::clone(&self.telemetry));
-                validate_current_snapshot(&snapshot, &mut oracle)
-                    .inspect_err(|error| self.telemetry.record_canonical_error(error))
-                    .map_err(AgentdIntelligenceProductError::Canonical)?;
+                let final_snapshot = snapshot.clone();
+                let authority_file = self.authority_file.clone();
+                let authority_verifier = self.authority_verifier.clone();
+                let authority_rollback = std::sync::Arc::clone(&self.authority_rollback);
+                let final_telemetry = std::sync::Arc::clone(&self.telemetry);
+                self.run_owner_work_until(worker_deadline, move || {
+                    let mut oracle = FileBackedFreshnessOracleV1::new(
+                        authority_file,
+                        authority_verifier,
+                        authority_rollback,
+                    )
+                    .with_telemetry(std::sync::Arc::clone(&final_telemetry));
+                    validate_current_snapshot(&final_snapshot, &mut oracle)
+                        .inspect_err(|error| final_telemetry.record_canonical_error(error))
+                        .map_err(AgentdIntelligenceProductError::Canonical)
+                }).await?;
                 let dispatch_proposal_digest = canonical_dispatch_proposal_digest_v2(
                     envelope.envelope_digest,
                     snapshot.revocation_frontier_digest(),
@@ -217,8 +211,7 @@ impl AgentdIntelligenceProductRunnerV1 {
                     context_digest: envelope.context_receipt_digest.to_string(),
                     compilation_receipt_digest: envelope.envelope_digest.to_string(),
                 };
-                self.telemetry.record_ready();
-                Ok(AgentdIntelligenceProductOutcomeV1::Ready(Box::new(
+                let outcome = AgentdIntelligenceProductOutcomeV1::Ready(Box::new(
                     PreparedAgentdIntelligenceRunV1 {
                         original_envelope: std::sync::Arc::new(envelope.clone()),
                         envelope,
@@ -231,7 +224,14 @@ impl AgentdIntelligenceProductRunnerV1 {
                         run_start,
                         run_start_deadline: durable_window.map(|(_, deadline)| deadline),
                     },
-                )))
+                ));
+                // Assembly shares the original cutoff for both entry routes.
+                // It cannot return Ready after the final IO worker's window.
+                if Instant::now() >= worker_deadline {
+                    return Err(AgentdIntelligenceProductError::TimedOut);
+                }
+                self.telemetry.record_ready();
+                Ok(outcome)
             }
             CanonicalRunOutcomeV1::Abstained(_) => {
                 self.telemetry.record_abstained();

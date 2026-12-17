@@ -53,3 +53,6 @@ async fn dropped_owner_result_retains_supervision_and_capacity() {
     assert_eq!(finished.late_worker_completions, 1);
     assert_eq!(finished.permit_hold_observations, 1);
 }
+
+#[path = "intelligence_hard_timeout_tests.rs"]
+mod hard_timeout;
