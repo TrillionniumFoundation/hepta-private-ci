@@ -368,3 +368,51 @@ there is no silent numerical fallback. The standalone scripts own their
 process configuration; they do not claim to restore arbitrary caller flags.
 Prior source and failed transfer receipts remain historical evidence. This
 pre-execution source repair is not a natural experiment or a successful run.
+
+## Final publication deadline amendment (2026-12-17)
+
+This second amendment is frozen before the first natural quality output. It
+changes only completion publication and its failure evidence. The eight images,
+36 plans, every seed, asset identity, metric, precision route, dependency,
+300-second source cap, 360-second outer cap and 120-second admission cap stay fixed.
+
+The source's final 300-second observation now follows all NPZ and binding JSON
+serialization, result.json, the manifest's complete file hashes, the manifest
+write, and both final result/manifest descriptor hashes. A late successful
+provisional report is demoted to complete=false and exits 4. Exactly one
+failure-only publication is permitted to retain an updated result and matching
+manifest; it does not repeat preprocessing, model calls, samples or plans.
+The manifest excludes itself during both initial and failure publication.
+An I/O failure also forces failure. If even the failure receipt cannot be
+written, the available partial files remain and stdout reports null descriptors
+and publication_complete=false; it never claims those files were committed.
+
+The existing result.elapsed_seconds is explicitly labeled as an observation
+before final result/manifest publication. The retained stdout adds
+final_publication_observed_seconds, source_deadline_met, publication_complete,
+final_publication_attempts and required_exit_code. Only a completed publication,
+a non-late final observation and the original full scientific completion can
+produce exit 0. The final stdout write is covered by the unchanged 360-second
+outer supervisor. Failure publication may use remaining cleanup time but can
+never convert an exceeded 300-second source cap into success.
+
+A separate prospective stdlib-only gate extracts this one pinned helper from
+the source AST without importing the natural runner, Torch or NumPy. Its fixed
+eight fixtures cover normal completion, exactly 300 seconds, overruns caused
+by the result write, manifest write and final descriptor, a prior science
+failure, a single injected manifest I/O failure, and permanent result-write
+failure. These are clock/I/O fixtures and byte-integrity checks, not neural
+execution or a second scientific cohort. No execution is asserted by this
+amendment or its source freeze.
+
+The separate admission path has the corresponding correction: its receipt
+save and final descriptor hash precede the last 120-second observation.
+A late or failed admission publication forces complete=false and a nonzero
+return, with at most one failure-only receipt publication. Admission stdout
+records its final observation and is covered by its normal outer supervisor;
+no asset, package, tensor or model operation is added by this correction.
+The same first engineering gate keeps the original eight final-result fixtures
+and adds four admission fixtures: normal completion, exactly 120 seconds,
+overrun in the final descriptor and permanent admission-write failure.
+This explicit pre-execution expansion produces twelve cases in one gate.
+The earlier eight-case candidate was not executed or used as evidence.

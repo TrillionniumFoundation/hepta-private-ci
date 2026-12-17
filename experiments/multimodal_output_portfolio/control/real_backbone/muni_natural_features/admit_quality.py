@@ -19,6 +19,40 @@ SOURCE_NAMES = ("PROTOCOL.md", "ACQUISITION_PROTOCOL.md", "SMALL_ASSET_RECOVERY_
                 "upstream/CLIP_LICENSE")
 PACKAGES = ("torch", "torchvision", "numpy", "Pillow", "einops")
 
+def finalize_admission(output, report, started):
+    """Include the admission receipt write and descriptor in the same 120s cap."""
+    report["elapsed_seconds_scope"] = "before_final_admission_publication"
+
+    def publish():
+        C.save(output, report)
+        return C.descriptor(output)
+
+    attempts, publication_complete = 1, True
+    try:
+        descriptor = publish()
+        observed = time.perf_counter() - started
+        if not 0 <= observed <= 120:
+            raise TimeoutError("Final admission publication exceeded its 120-second bound.")
+    except Exception:
+        report["complete"] = False
+        report["errors"].append("Admission publication failure:\n" + traceback.format_exc())
+        attempts = 2
+        try:
+            descriptor = publish()
+        except Exception:
+            publication_complete = False
+            descriptor = None
+            report["errors"].append("Admission failure receipt also failed:\n" + traceback.format_exc())
+        observed = time.perf_counter() - started
+    deadline_met = 0 <= observed <= 120
+    complete = report["complete"] and publication_complete and deadline_met
+    return {"complete": complete, "admission": descriptor, "errors": list(report["errors"]),
+            "publication_complete": publication_complete,
+            "final_publication_observed_seconds": observed,
+            "admission_deadline_met": deadline_met, "final_publication_attempts": attempts,
+            "final_stdout_covered_by_outer_supervisor": True,
+            "required_exit_code": 0 if complete else 4}
+
 def main(a):
     started = time.perf_counter()
     output = Path(a.output).resolve()
@@ -119,13 +153,9 @@ def main(a):
     except Exception:
         report["errors"].append(traceback.format_exc())
     report["elapsed_seconds"] = time.perf_counter() - started
-    if report["elapsed_seconds"] > 120:
-        report["complete"] = False
-        report["errors"].append("Admission exceeded its separate 120-second bound")
-    C.save(output, report)
-    print(json.dumps({"complete": report["complete"], "admission": C.descriptor(output),
-                      "errors": report["errors"]}), flush=True)
-    return 0 if report["complete"] else 4
+    summary = finalize_admission(output, report, started)
+    print(json.dumps(summary), flush=True)
+    return summary["required_exit_code"]
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()

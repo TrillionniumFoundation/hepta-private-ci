@@ -110,6 +110,57 @@ def load_images(root, source_root, manifest):
         raise AssertionError("Complete image cohort")
     return torch.stack(tensors), rows, ast_sha
 
+def finalize_publication(output, report, started):
+    """Check source time after all final writes and descriptor hashes.
+
+    At most one failure-only republication is allowed. It never reruns neural
+    work. The final stdout write itself remains inside the outer 360s bound.
+    """
+    report["elapsed_seconds_scope"] = "before_final_result_manifest_publication"
+
+    def publish():
+        C.save(output / "result.json", report)
+        files = [{**C.descriptor(path), "path": path.name}
+                 for path in sorted(output.iterdir())
+                 if path.is_file() and path.name != "artifact-manifest.json"]
+        C.save(output / "artifact-manifest.json", {
+            "schema": "muni-natural-feature-science-manifest-v1",
+            "complete": report["complete"], "weights_bundled": False, "files": files})
+        return {"complete": report["complete"],
+                "result": C.descriptor(output / "result.json"),
+                "manifest": C.descriptor(output / "artifact-manifest.json"),
+                "completed_plans": len(report["rows"]), "errors": list(report["failures"])}
+
+    attempts, publication_complete = 1, True
+    try:
+        summary = publish()
+        observed = time.perf_counter() - started
+        if not 0 <= observed <= C.SCIENCE_SECONDS:
+            raise TimeoutError("Final result/manifest publication exceeded 300-second source cap.")
+    except Exception:
+        report["complete"] = False
+        report["failures"].append("Final publication failure:\n" + traceback.format_exc())
+        attempts = 2
+        try:
+            summary = publish()
+        except Exception:
+            publication_complete = False
+            report["failures"].append("Failure receipt publication also failed:\n" + traceback.format_exc())
+            summary = {"complete": False, "result": None, "manifest": None,
+                       "completed_plans": len(report["rows"])}
+        observed = time.perf_counter() - started
+    deadline_met = 0 <= observed <= C.SCIENCE_SECONDS
+    summary.update(
+        complete=report["complete"] and publication_complete and deadline_met,
+        errors=list(report["failures"]),
+        publication_complete=publication_complete,
+        final_publication_observed_seconds=observed,
+        source_deadline_met=deadline_met,
+        final_publication_attempts=attempts,
+        final_stdout_covered_by_outer_supervisor=True)
+    summary["required_exit_code"] = 0 if summary["complete"] else 4
+    return summary
+
 def main(args):
     started, cpu_started = time.perf_counter(), time.process_time()
     here = Path(__file__).resolve().parent
@@ -400,15 +451,9 @@ def main(args):
     if report.get("resource_contract") and report["peak_rss_bytes"] > report["resource_contract"]["memory_max_bytes"]:
         report["complete"] = False
         report["failures"].append("Observed RSS exceeded declared route memory cap.")
-    C.save(output / "result.json", report)
-    files = [{**C.descriptor(p), "path": p.name} for p in sorted(output.iterdir()) if p.is_file()]
-    C.save(output / "artifact-manifest.json", {"schema": "muni-natural-feature-science-manifest-v1",
-                                               "complete": report["complete"], "weights_bundled": False,
-                                               "files": files})
-    print(json.dumps({"complete": report["complete"], "result": C.descriptor(output / "result.json"),
-                      "manifest": C.descriptor(output / "artifact-manifest.json"),
-                      "completed_plans": len(report["rows"]), "errors": report["failures"]}), flush=True)
-    return 0 if report["complete"] else 4
+    summary = finalize_publication(output, report, started)
+    print(json.dumps(summary), flush=True)
+    return summary["required_exit_code"]
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
