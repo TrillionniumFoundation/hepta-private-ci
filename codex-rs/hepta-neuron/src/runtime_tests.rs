@@ -977,3 +977,6 @@ mod shadow_tests;
 
 #[path = "runtime_chain_recovery_tests.rs"]
 mod chain_recovery_tests;
+
+#[path = "runtime_terminal_tests.rs"]
+mod terminal_tests;

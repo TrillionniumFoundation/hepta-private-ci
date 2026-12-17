@@ -25,6 +25,8 @@ mod output;
 mod prepared;
 #[path = "runtime_shadow.rs"]
 mod shadow;
+#[path = "runtime_terminal.rs"]
+mod terminal;
 #[path = "runtime_transaction.rs"]
 mod transaction;
 
@@ -45,6 +47,7 @@ pub struct NeuronRuntime<W: AnchorWitnessStore> {
     witness: W,
     pending: Option<PendingWitness>,
     binding: Option<crate::runtime_binding::RuntimeBindingRecordV2>,
+    terminals: Option<crate::terminal_store::NeuronTerminalStore>,
 }
 
 impl<W: AnchorWitnessStore> NeuronRuntime<W> {
@@ -71,6 +74,7 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
             pending: None,
             owner_incarnation: std::sync::Arc::new(()),
             binding: None,
+            terminals: None,
         })
     }
 
@@ -141,6 +145,7 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
             pending: None,
             owner_incarnation: std::sync::Arc::new(()),
             binding: None,
+            terminals: None,
         })
     }
 
@@ -185,6 +190,7 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
             pending: None,
             owner_incarnation: std::sync::Arc::new(()),
             binding: None,
+            terminals: None,
         })
     }
 
@@ -244,6 +250,7 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
             pending: None,
             owner_incarnation: std::sync::Arc::new(()),
             binding: None,
+            terminals: None,
         })
     }
 
@@ -253,6 +260,7 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
         if self.pending.is_some() {
             return Err(NeuronRuntimeError::PendingReconciliation);
         }
+        self.ensure_terminal_single_segment()?;
         self.journal = self.journal.start_successor(file, max_records)?;
         Ok(())
     }
@@ -268,6 +276,7 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
         if self.pending.is_some() {
             return Err(NeuronRuntimeError::PendingReconciliation);
         }
+        self.ensure_terminal_single_segment()?;
         let latest = self
             .witness
             .current()?
@@ -343,6 +352,9 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
         model: &mut impl NeuronModelPort,
         input: NeuronTickInputV1,
     ) -> Result<NeuronRuntimeOutputV1, NeuronRuntimeError> {
+        if self.terminals.is_some() {
+            return self.apply_terminal_tick(model, input);
+        }
         if let Some(anchor) = self.pending.as_ref().map(|pending| pending.next) {
             return self.reconcile_pending_tick(&input, anchor);
         }
