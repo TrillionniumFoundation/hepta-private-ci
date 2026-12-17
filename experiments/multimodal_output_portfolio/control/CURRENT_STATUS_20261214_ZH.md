@@ -19,7 +19,7 @@ encoder 将多模态输入转为受控生成过程的初值，再用递归 NDU �
 | 全局 NDU 接口、联合 score、嵌套偏差与控制约束 | [技术补遗](global_ndu_20261216/TECHNICAL_NOTE_ZH.md)，8 组 Fraction 精确例子 | 明确共享噪声只计一次、cross-fit 不能通用去偏、normalize 不是 QP、局部 QP 大步可能降低真实目标 |
 | distinct-index 多项式矩核 | [实现和结果](global_ndu_20261216/polynomial_moments/README.md)，6 组实际检查 | 对固定系数多项式及正确 IID `(Y,G)` 构造无偏值与梯度；不替代一般递归条件 |
 | 有限优化机制对照 | [完整 6 条轨迹](global_ndu_20261216/polynomial_moments/CONTROL_MECHANISM.md) | 3 方法 × 2 初值 × 200 更新；新方法收敛到该严格凹目标真最优，保留 same-batch/cross-fit 的真实偏差 |
-| 一阶 cotangent 与 Torch 接线 | [源码与预检](global_ndu_20261216/polynomial_cotangent/README.md) | `O(Md)` 中间工作量，避免显式 `M×P` 样本梯度表；4 组 NumPy 与独立 28 案例通过；9 组 Torch 新 CI 尚排队 |
+| 一阶 cotangent 与 Torch 接线 | [源码与预检](global_ndu_20261216/polynomial_cotangent/README.md) | `O(Md)` 中间工作量，避免显式 `M×P` 样本梯度表；4 组 NumPy 与独立 28 案例通过；9 组实际 Torch 验收也已通过，见独立结果页 |
 | bounded CE 多项式近似 | [证明、程序和 30 组实际结果](global_ndu_20261216/controlled_ce_approximation/README.md) | 将非线性 ratio 目标转为有显式截断界的多项式总体目标，再用 distinct-index 估计；单个随机实现不保证单调/非扩张 |
 | 有限二阶矩方差定理 | [证明和 36 组实际结果](global_ndu_20261216/controlled_ce_variance/README.md) | `1/M` 方差加几何阶数截断误差；包含梯度无界但二阶矩有限的解析 oracle |
 | Fisher 到神经梯度矩条件 | [新接合推导](global_ndu_20261216/controlled_ce_variance/FISHER_TO_K2_ZH.md) | 复用旧 compact 证明，显式保留神经 Jacobian、trajectory score 与 STOP 条件 |
@@ -53,11 +53,11 @@ Colab T4 的实际科学阶段为 303.253993574 秒；provider 终态 `succeeded
 
 ### 当前工程门与真实科学缺口
 
-原 reset bridge CPU run [49971568312](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49971568312) 已成功：Python 3.12.16、NumPy 2.4.6、Torch 2.14.1+cpu，8 组、0.3211 秒。新增 cotangent 的独立 run [49978591303](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49978591303) 在本节时间仍排队，不能借用原 8 组结果给新 9 组盖通过结论。
+原 reset bridge CPU run [49971568312](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49971568312) 已成功：Python 3.12.16、NumPy 2.4.6、Torch 2.14.1+cpu，8 组、0.3211 秒。新增 cotangent 的独立 run [49978591303](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49978591303) 随后于 05:19 UTC 实际成功：9 组、2.1734 秒；同任务 controlled-CE 30 组也通过、0.3927 秒。已实际下载完整 91,177 字节 ZIP、核全部 20 成员与 10 源码身份；[完整结果](global_ndu_20261216/polynomial_cotangent/ENGINEERING_RESULT_20261217.md) 独立保存。该验收覆盖声明的一阶接口，不是完整神经训练。
 
 另一原控制分支 #8583 已修两处实际 Rust 格式问题，并合入当时主线 `ce719c539`。其 `65e8125f14742f2a3685ec012a3c0c842cbc7a1e` 的 architecture 源码/合并树检查已通过，完整 required gates 仍未全部完成。scoped shard 0 的真实失败是 3,600 秒命令超时：全部 196 个工作区 package 落在 shard 0，约 39 分 40 秒用于准备/编译，20,872 tests/411 binaries 才开始运行。当前正修复完整工作区的四路 nextest 分片，不删除测试、不把超时写成测试断言失败。
 
-下一步必须按依赖关闭：先取回与独立审计已有 18 轨迹结果；完成新一阶 cotangent 的实际 Torch 验收；将明确的联合 law、递归目标和新估计器接进 encoder–Core–decoder 的训练图；随后以匹配预算与强基线验证多模态共同正确、语义一致和独立 OOD。真实自然媒体、在线状态充分性、混合 reset/STOP 的完整可微合同、一般递归 NDU 的全局训练最优、浮点/GPU/HIA 实现误差都仍是科学或实现缺口。
+下一步必须按依赖关闭：先取回与独立审计已有 18 轨迹结果；将已通过一阶 Torch 验收的明确联合 law、递归目标和新估计器接进 encoder–Core–decoder 的训练图；随后以匹配预算与强基线验证多模态共同正确、语义一致和独立 OOD。真实自然媒体、在线状态充分性、混合 reset/STOP 的完整可微合同、一般递归 NDU 的全局训练最优、浮点/GPU/HIA 实现误差都仍是科学或实现缺口。
 
 现有历史神经结果保持：完整初始生成器三 seed IID 共同正确约 8%，加 factor 监督降至约 4.9%，持出 OOD 均为 0；raw MLP 的共同因素 IID 86.5885%、OOD 11.2305%。这些证据说明表示、目标与联合生成需要继续改进；方法正确或控制收益不能替代语义质量。
 

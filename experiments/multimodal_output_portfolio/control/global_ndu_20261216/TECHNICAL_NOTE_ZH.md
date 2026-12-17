@@ -601,7 +601,7 @@ python experiments/multimodal_output_portfolio/control/global_ndu_20261216/verif
 
 [polynomial_cotangent](polynomial_cotangent/README.md) 用动态规划形成这些权重，额外工作和 tape 为 `O(Md)`，避免显式保存 `M×P` 梯度矩阵；网络本身的 activation memory 并未消失。当前 Torch primitive 固定系数并只承诺一阶 law/pathwise VJP；它的 log-density 导数定义不是把任意数组值视为独立数值输入做有限差分的普通导数。任意同批次的非线性外层 cotangent 仍可能重新引入嵌套偏差。
 
-实际 NumPy 预检与独立有限例子已通过，完整 9 组 Torch 工程验证绑定精确源码的 [run 49978591303](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49978591303)；2026-12-17 05:15 UTC 观测仍为 queued。不得以旧 reset bridge 的 8 组成功替代新接口验收。
+实际 NumPy 预检与独立有限例子已通过。完整 9 组 Torch 工程验证绑定精确源码的 [run 49978591303](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49978591303) 随后于 2026-12-17 05:19 UTC 实际 success，2.1734 秒；fixed-gap 五坐标 VJP 对照最大差 `4.4408920985e-16`。完整两份结果 JSON 已从实际下载并核验的 Actions ZIP 归档，见 [工程结果](polynomial_cotangent/ENGINEERING_RESULT_20261217.md)。这是新接口独立的 9 组验收，非复用旧 reset bridge 的 8 组结论。
 
 ### 有界 CE 的总体近似、样本估计和递归稳定性
 
