@@ -1,0 +1,630 @@
+{
+  "schema": "hepta.natural-finalization-engineering.v1",
+  "status": "passed",
+  "python": "3.12.16",
+  "optimization": 0,
+  "expected_cases": 12,
+  "cases": [
+    {
+      "name": "within_deadline",
+      "passed": true,
+      "result": {
+        "complete": true,
+        "result": {
+          "path": "/tmp/hepta-natural-publication-runtime-20261217-v1/run_01/fixtures/within_deadline/result.json",
+          "bytes": 490,
+          "sha256": "4fff45722305c76c4a033bb0bc14eff1e4826d50a418eab659083befbbcdbbdd"
+        },
+        "manifest": {
+          "path": "/tmp/hepta-natural-publication-runtime-20261217-v1/run_01/fixtures/within_deadline/artifact-manifest.json",
+          "bytes": 422,
+          "sha256": "e61c9ade57b3e19841ead752a4779e8b7ff3cb9fc3809b6abf21641403d686dc"
+        },
+        "completed_plans": 36,
+        "errors": [],
+        "publication_complete": true,
+        "final_publication_observed_seconds": 100.0,
+        "source_deadline_met": true,
+        "final_publication_attempts": 1,
+        "final_stdout_covered_by_outer_supervisor": true,
+        "required_exit_code": 0
+      },
+      "events": [
+        "save:result.json",
+        "descriptor:result.json",
+        "descriptor:retained_partial.bin",
+        "save:artifact-manifest.json",
+        "descriptor:result.json",
+        "descriptor:artifact-manifest.json",
+        "clock"
+      ],
+      "retained_input": {
+        "bytes": 48,
+        "sha256": "4cec1e73be079fa5df1644a2deea99ad46592f7d303318a10cb6858e4ce5c0b3",
+        "git_blob": "9b660025ef18601a2a82d8b49d023ae9ef3e63c5"
+      },
+      "files": {
+        "artifact-manifest.json": {
+          "bytes": 422,
+          "sha256": "e61c9ade57b3e19841ead752a4779e8b7ff3cb9fc3809b6abf21641403d686dc",
+          "git_blob": "cb1a9782b344e90104923b98e1027b4de30e9a02"
+        },
+        "result.json": {
+          "bytes": 490,
+          "sha256": "4fff45722305c76c4a033bb0bc14eff1e4826d50a418eab659083befbbcdbbdd",
+          "git_blob": "1f8aa339da31910cecffa5597861ea1a94b8ba67"
+        },
+        "retained_partial.bin": {
+          "bytes": 48,
+          "sha256": "4cec1e73be079fa5df1644a2deea99ad46592f7d303318a10cb6858e4ce5c0b3",
+          "git_blob": "9b660025ef18601a2a82d8b49d023ae9ef3e63c5"
+        }
+      }
+    },
+    {
+      "name": "exact_deadline",
+      "passed": true,
+      "result": {
+        "complete": true,
+        "result": {
+          "path": "/tmp/hepta-natural-publication-runtime-20261217-v1/run_01/fixtures/exact_deadline/result.json",
+          "bytes": 490,
+          "sha256": "4fff45722305c76c4a033bb0bc14eff1e4826d50a418eab659083befbbcdbbdd"
+        },
+        "manifest": {
+          "path": "/tmp/hepta-natural-publication-runtime-20261217-v1/run_01/fixtures/exact_deadline/artifact-manifest.json",
+          "bytes": 422,
+          "sha256": "e61c9ade57b3e19841ead752a4779e8b7ff3cb9fc3809b6abf21641403d686dc"
+        },
+        "completed_plans": 36,
+        "errors": [],
+        "publication_complete": true,
+        "final_publication_observed_seconds": 300.0,
+        "source_deadline_met": true,
+        "final_publication_attempts": 1,
+        "final_stdout_covered_by_outer_supervisor": true,
+        "required_exit_code": 0
+      },
+      "events": [
+        "save:result.json",
+        "descriptor:result.json",
+        "descriptor:retained_partial.bin",
+        "save:artifact-manifest.json",
+        "descriptor:result.json",
+        "descriptor:artifact-manifest.json",
+        "clock"
+      ],
+      "retained_input": {
+        "bytes": 48,
+        "sha256": "4cec1e73be079fa5df1644a2deea99ad46592f7d303318a10cb6858e4ce5c0b3",
+        "git_blob": "9b660025ef18601a2a82d8b49d023ae9ef3e63c5"
+      },
+      "files": {
+        "artifact-manifest.json": {
+          "bytes": 422,
+          "sha256": "e61c9ade57b3e19841ead752a4779e8b7ff3cb9fc3809b6abf21641403d686dc",
+          "git_blob": "cb1a9782b344e90104923b98e1027b4de30e9a02"
+        },
+        "result.json": {
+          "bytes": 490,
+          "sha256": "4fff45722305c76c4a033bb0bc14eff1e4826d50a418eab659083befbbcdbbdd",
+          "git_blob": "1f8aa339da31910cecffa5597861ea1a94b8ba67"
+        },
+        "retained_partial.bin": {
+          "bytes": 48,
+          "sha256": "4cec1e73be079fa5df1644a2deea99ad46592f7d303318a10cb6858e4ce5c0b3",
+          "git_blob": "9b660025ef18601a2a82d8b49d023ae9ef3e63c5"
+        }
+      }
+    },
+    {
+      "name": "late_result_write",
+      "passed": true,
+      "result": {
+        "complete": false,
+        "result": {
+          "path": "/tmp/hepta-natural-publication-runtime-20261217-v1/run_01/fixtures/late_result_write/result.json",
+          "bytes": 720,
+          "sha256": "160468f28e4e5f934c523384079601741deb4d0f1566c76cb404c5a741f5fc74"
+        },
+        "manifest": {
+          "path": "/tmp/hepta-natural-publication-runtime-20261217-v1/run_01/fixtures/late_result_write/artifact-manifest.json",
+          "bytes": 423,
+          "sha256": "28356bc394116ce929bf156dc84712a35693ba396bd82984ef130e117a2f4c60"
+        },
+        "completed_plans": 36,
+        "errors": [
+          "Final publication failure:\nTraceback (most recent call last):\n  File \"<pinned-finalization-only>\", line 139, in finalize_publication\nTimeoutError: Final result/manifest publication exceeded 300-second source cap.\n"
+        ],
+        "publication_complete": true,
+        "final_publication_observed_seconds": 300.25,
+        "source_deadline_met": false,
+        "final_publication_attempts": 2,
+        "final_stdout_covered_by_outer_supervisor": true,
+        "required_exit_code": 4
+      },
+      "events": [
+        "save:result.json",
+        "descriptor:result.json",
+        "descriptor:retained_partial.bin",
+        "save:artifact-manifest.json",
+        "descriptor:result.json",
+        "descriptor:artifact-manifest.json",
+        "clock",
+        "save:result.json",
+        "descriptor:result.json",
+        "descriptor:retained_partial.bin",
+        "save:artifact-manifest.json",
+        "descriptor:result.json",
+        "descriptor:artifact-manifest.json",
+        "clock"
+      ],
+      "retained_input": {
+        "bytes": 48,
+        "sha256": "4cec1e73be079fa5df1644a2deea99ad46592f7d303318a10cb6858e4ce5c0b3",
+        "git_blob": "9b660025ef18601a2a82d8b49d023ae9ef3e63c5"
+      },
+      "files": {
+        "artifact-manifest.json": {
+          "bytes": 423,
+          "sha256": "28356bc394116ce929bf156dc84712a35693ba396bd82984ef130e117a2f4c60",
+          "git_blob": "61a110dbd630c595e822fe43f650a3bcd4109187"
+        },
+        "result.json": {
+          "bytes": 720,
+          "sha256": "160468f28e4e5f934c523384079601741deb4d0f1566c76cb404c5a741f5fc74",
+          "git_blob": "d27ae94accfd0800bf20911cc532717488fcae24"
+        },
+        "retained_partial.bin": {
+          "bytes": 48,
+          "sha256": "4cec1e73be079fa5df1644a2deea99ad46592f7d303318a10cb6858e4ce5c0b3",
+          "git_blob": "9b660025ef18601a2a82d8b49d023ae9ef3e63c5"
+        }
+      }
+    },
+    {
+      "name": "late_manifest_write",
+      "passed": true,
+      "result": {
+        "complete": false,
+        "result": {
+          "path": "/tmp/hepta-natural-publication-runtime-20261217-v1/run_01/fixtures/late_manifest_write/result.json",
+          "bytes": 720,
+          "sha256": "160468f28e4e5f934c523384079601741deb4d0f1566c76cb404c5a741f5fc74"
+        },
+        "manifest": {
+          "path": "/tmp/hepta-natural-publication-runtime-20261217-v1/run_01/fixtures/late_manifest_write/artifact-manifest.json",
+          "bytes": 423,
+          "sha256": "28356bc394116ce929bf156dc84712a35693ba396bd82984ef130e117a2f4c60"
+        },
+        "completed_plans": 36,
+        "errors": [
+          "Final publication failure:\nTraceback (most recent call last):\n  File \"<pinned-finalization-only>\", line 139, in finalize_publication\nTimeoutError: Final result/manifest publication exceeded 300-second source cap.\n"
+        ],
+        "publication_complete": true,
+        "final_publication_observed_seconds": 300.25,
+        "source_deadline_met": false,
+        "final_publication_attempts": 2,
+        "final_stdout_covered_by_outer_supervisor": true,
+        "required_exit_code": 4
+      },
+      "events": [
+        "save:result.json",
+        "descriptor:result.json",
+        "descriptor:retained_partial.bin",
+        "save:artifact-manifest.json",
+        "descriptor:result.json",
+        "descriptor:artifact-manifest.json",
+        "clock",
+        "save:result.json",
+        "descriptor:result.json",
+        "descriptor:retained_partial.bin",
+        "save:artifact-manifest.json",
+        "descriptor:result.json",
+        "descriptor:artifact-manifest.json",
+        "clock"
+      ],
+      "retained_input": {
+        "bytes": 48,
+        "sha256": "4cec1e73be079fa5df1644a2deea99ad46592f7d303318a10cb6858e4ce5c0b3",
+        "git_blob": "9b660025ef18601a2a82d8b49d023ae9ef3e63c5"
+      },
+      "files": {
+        "artifact-manifest.json": {
+          "bytes": 423,
+          "sha256": "28356bc394116ce929bf156dc84712a35693ba396bd82984ef130e117a2f4c60",
+          "git_blob": "61a110dbd630c595e822fe43f650a3bcd4109187"
+        },
+        "result.json": {
+          "bytes": 720,
+          "sha256": "160468f28e4e5f934c523384079601741deb4d0f1566c76cb404c5a741f5fc74",
+          "git_blob": "d27ae94accfd0800bf20911cc532717488fcae24"
+        },
+        "retained_partial.bin": {
+          "bytes": 48,
+          "sha256": "4cec1e73be079fa5df1644a2deea99ad46592f7d303318a10cb6858e4ce5c0b3",
+          "git_blob": "9b660025ef18601a2a82d8b49d023ae9ef3e63c5"
+        }
+      }
+    },
+    {
+      "name": "late_final_descriptor",
+      "passed": true,
+      "result": {
+        "complete": false,
+        "result": {
+          "path": "/tmp/hepta-natural-publication-runtime-20261217-v1/run_01/fixtures/late_final_descriptor/result.json",
+          "bytes": 720,
+          "sha256": "160468f28e4e5f934c523384079601741deb4d0f1566c76cb404c5a741f5fc74"
+        },
+        "manifest": {
+          "path": "/tmp/hepta-natural-publication-runtime-20261217-v1/run_01/fixtures/late_final_descriptor/artifact-manifest.json",
+          "bytes": 423,
+          "sha256": "28356bc394116ce929bf156dc84712a35693ba396bd82984ef130e117a2f4c60"
+        },
+        "completed_plans": 36,
+        "errors": [
+          "Final publication failure:\nTraceback (most recent call last):\n  File \"<pinned-finalization-only>\", line 139, in finalize_publication\nTimeoutError: Final result/manifest publication exceeded 300-second source cap.\n"
+        ],
+        "publication_complete": true,
+        "final_publication_observed_seconds": 300.25,
+        "source_deadline_met": false,
+        "final_publication_attempts": 2,
+        "final_stdout_covered_by_outer_supervisor": true,
+        "required_exit_code": 4
+      },
+      "events": [
+        "save:result.json",
+        "descriptor:result.json",
+        "descriptor:retained_partial.bin",
+        "save:artifact-manifest.json",
+        "descriptor:result.json",
+        "descriptor:artifact-manifest.json",
+        "clock",
+        "save:result.json",
+        "descriptor:result.json",
+        "descriptor:retained_partial.bin",
+        "save:artifact-manifest.json",
+        "descriptor:result.json",
+        "descriptor:artifact-manifest.json",
+        "clock"
+      ],
+      "retained_input": {
+        "bytes": 48,
+        "sha256": "4cec1e73be079fa5df1644a2deea99ad46592f7d303318a10cb6858e4ce5c0b3",
+        "git_blob": "9b660025ef18601a2a82d8b49d023ae9ef3e63c5"
+      },
+      "files": {
+        "artifact-manifest.json": {
+          "bytes": 423,
+          "sha256": "28356bc394116ce929bf156dc84712a35693ba396bd82984ef130e117a2f4c60",
+          "git_blob": "61a110dbd630c595e822fe43f650a3bcd4109187"
+        },
+        "result.json": {
+          "bytes": 720,
+          "sha256": "160468f28e4e5f934c523384079601741deb4d0f1566c76cb404c5a741f5fc74",
+          "git_blob": "d27ae94accfd0800bf20911cc532717488fcae24"
+        },
+        "retained_partial.bin": {
+          "bytes": 48,
+          "sha256": "4cec1e73be079fa5df1644a2deea99ad46592f7d303318a10cb6858e4ce5c0b3",
+          "git_blob": "9b660025ef18601a2a82d8b49d023ae9ef3e63c5"
+        }
+      }
+    },
+    {
+      "name": "prior_science_failure",
+      "passed": true,
+      "result": {
+        "complete": false,
+        "result": {
+          "path": "/tmp/hepta-natural-publication-runtime-20261217-v1/run_01/fixtures/prior_science_failure/result.json",
+          "bytes": 537,
+          "sha256": "5a48da7d3f5f2c6729c6f73fd590ab68a359be654506781e2948cccd4ec50350"
+        },
+        "manifest": {
+          "path": "/tmp/hepta-natural-publication-runtime-20261217-v1/run_01/fixtures/prior_science_failure/artifact-manifest.json",
+          "bytes": 423,
+          "sha256": "4e73d4a3f1d6387524d4af4835cd62c31d38d86c0742e44c23dd35a866404400"
+        },
+        "completed_plans": 36,
+        "errors": [
+          "predeclared original science failure"
+        ],
+        "publication_complete": true,
+        "final_publication_observed_seconds": 100.0,
+        "source_deadline_met": true,
+        "final_publication_attempts": 1,
+        "final_stdout_covered_by_outer_supervisor": true,
+        "required_exit_code": 4
+      },
+      "events": [
+        "save:result.json",
+        "descriptor:result.json",
+        "descriptor:retained_partial.bin",
+        "save:artifact-manifest.json",
+        "descriptor:result.json",
+        "descriptor:artifact-manifest.json",
+        "clock"
+      ],
+      "retained_input": {
+        "bytes": 48,
+        "sha256": "4cec1e73be079fa5df1644a2deea99ad46592f7d303318a10cb6858e4ce5c0b3",
+        "git_blob": "9b660025ef18601a2a82d8b49d023ae9ef3e63c5"
+      },
+      "files": {
+        "artifact-manifest.json": {
+          "bytes": 423,
+          "sha256": "4e73d4a3f1d6387524d4af4835cd62c31d38d86c0742e44c23dd35a866404400",
+          "git_blob": "7fbe0c4ba6c4bc2339df7bc8dc95937ff80409ca"
+        },
+        "result.json": {
+          "bytes": 537,
+          "sha256": "5a48da7d3f5f2c6729c6f73fd590ab68a359be654506781e2948cccd4ec50350",
+          "git_blob": "a5fe616c45cb5e3169d95ebc96f5a60b32663021"
+        },
+        "retained_partial.bin": {
+          "bytes": 48,
+          "sha256": "4cec1e73be079fa5df1644a2deea99ad46592f7d303318a10cb6858e4ce5c0b3",
+          "git_blob": "9b660025ef18601a2a82d8b49d023ae9ef3e63c5"
+        }
+      }
+    },
+    {
+      "name": "one_manifest_write_error",
+      "passed": true,
+      "result": {
+        "complete": false,
+        "result": {
+          "path": "/tmp/hepta-natural-publication-runtime-20261217-v1/run_01/fixtures/one_manifest_write_error/result.json",
+          "bytes": 921,
+          "sha256": "6f0acf62be2aaee797d3e2fd8b5aaff136b44eee6d598335b536a06267a67710"
+        },
+        "manifest": {
+          "path": "/tmp/hepta-natural-publication-runtime-20261217-v1/run_01/fixtures/one_manifest_write_error/artifact-manifest.json",
+          "bytes": 423,
+          "sha256": "813ee94bc7b964195f6860fa52803e9b78369ae8d2b6f9b23380a48bf294f7b6"
+        },
+        "completed_plans": 36,
+        "errors": [
+          "Final publication failure:\nTraceback (most recent call last):\n  File \"<pinned-finalization-only>\", line 136, in finalize_publication\n  File \"<pinned-finalization-only>\", line 126, in publish\n  File \"/tmp/hepta-natural-publication-runtime-20261217-v1/run_01/source_snapshot/verify_finalization.py\", line 67, in save\n    raise OSError(\"predeclared publication fault\")\nOSError: predeclared publication fault\n"
+        ],
+        "publication_complete": true,
+        "final_publication_observed_seconds": 100.0,
+        "source_deadline_met": true,
+        "final_publication_attempts": 2,
+        "final_stdout_covered_by_outer_supervisor": true,
+        "required_exit_code": 4
+      },
+      "events": [
+        "save:result.json",
+        "descriptor:result.json",
+        "descriptor:retained_partial.bin",
+        "failure:save:artifact-manifest.json",
+        "save:result.json",
+        "descriptor:result.json",
+        "descriptor:retained_partial.bin",
+        "save:artifact-manifest.json",
+        "descriptor:result.json",
+        "descriptor:artifact-manifest.json",
+        "clock"
+      ],
+      "retained_input": {
+        "bytes": 48,
+        "sha256": "4cec1e73be079fa5df1644a2deea99ad46592f7d303318a10cb6858e4ce5c0b3",
+        "git_blob": "9b660025ef18601a2a82d8b49d023ae9ef3e63c5"
+      },
+      "files": {
+        "artifact-manifest.json": {
+          "bytes": 423,
+          "sha256": "813ee94bc7b964195f6860fa52803e9b78369ae8d2b6f9b23380a48bf294f7b6",
+          "git_blob": "ac52f958263c6096e685a7b5489e2b67c1d92d70"
+        },
+        "result.json": {
+          "bytes": 921,
+          "sha256": "6f0acf62be2aaee797d3e2fd8b5aaff136b44eee6d598335b536a06267a67710",
+          "git_blob": "1c70833e232064a2f31c6597aacc741630c717c5"
+        },
+        "retained_partial.bin": {
+          "bytes": 48,
+          "sha256": "4cec1e73be079fa5df1644a2deea99ad46592f7d303318a10cb6858e4ce5c0b3",
+          "git_blob": "9b660025ef18601a2a82d8b49d023ae9ef3e63c5"
+        }
+      }
+    },
+    {
+      "name": "permanent_result_write_error",
+      "passed": true,
+      "result": {
+        "complete": false,
+        "result": null,
+        "manifest": null,
+        "completed_plans": 36,
+        "errors": [
+          "Final publication failure:\nTraceback (most recent call last):\n  File \"<pinned-finalization-only>\", line 136, in finalize_publication\n  File \"<pinned-finalization-only>\", line 122, in publish\n  File \"/tmp/hepta-natural-publication-runtime-20261217-v1/run_01/source_snapshot/verify_finalization.py\", line 67, in save\n    raise OSError(\"predeclared publication fault\")\nOSError: predeclared publication fault\n",
+          "Failure receipt publication also failed:\nTraceback (most recent call last):\n  File \"<pinned-finalization-only>\", line 136, in finalize_publication\n  File \"<pinned-finalization-only>\", line 122, in publish\n  File \"/tmp/hepta-natural-publication-runtime-20261217-v1/run_01/source_snapshot/verify_finalization.py\", line 67, in save\n    raise OSError(\"predeclared publication fault\")\nOSError: predeclared publication fault\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"<pinned-finalization-only>\", line 145, in finalize_publication\n  File \"<pinned-finalization-only>\", line 122, in publish\n  File \"/tmp/hepta-natural-publication-runtime-20261217-v1/run_01/source_snapshot/verify_finalization.py\", line 67, in save\n    raise OSError(\"predeclared publication fault\")\nOSError: predeclared publication fault\n"
+        ],
+        "publication_complete": false,
+        "final_publication_observed_seconds": 100.0,
+        "source_deadline_met": true,
+        "final_publication_attempts": 2,
+        "final_stdout_covered_by_outer_supervisor": true,
+        "required_exit_code": 4
+      },
+      "events": [
+        "failure:save:result.json",
+        "failure:save:result.json",
+        "clock"
+      ],
+      "retained_input": {
+        "bytes": 48,
+        "sha256": "4cec1e73be079fa5df1644a2deea99ad46592f7d303318a10cb6858e4ce5c0b3",
+        "git_blob": "9b660025ef18601a2a82d8b49d023ae9ef3e63c5"
+      },
+      "files": {
+        "retained_partial.bin": {
+          "bytes": 48,
+          "sha256": "4cec1e73be079fa5df1644a2deea99ad46592f7d303318a10cb6858e4ce5c0b3",
+          "git_blob": "9b660025ef18601a2a82d8b49d023ae9ef3e63c5"
+        }
+      }
+    },
+    {
+      "name": "admission_within_deadline",
+      "passed": true,
+      "result": {
+        "complete": true,
+        "admission": {
+          "path": "/tmp/hepta-natural-publication-runtime-20261217-v1/run_01/fixtures/admission_within_deadline/admission.json",
+          "bytes": 218,
+          "sha256": "f6cec0931626b21cca437de73e7340c977e963d0f598e1313bd97006a7c759d1"
+        },
+        "errors": [],
+        "publication_complete": true,
+        "final_publication_observed_seconds": 100.0,
+        "admission_deadline_met": true,
+        "final_publication_attempts": 1,
+        "final_stdout_covered_by_outer_supervisor": true,
+        "required_exit_code": 0
+      },
+      "events": [
+        "save:admission.json",
+        "descriptor:admission.json",
+        "clock"
+      ],
+      "files": {
+        "admission.json": {
+          "bytes": 218,
+          "sha256": "f6cec0931626b21cca437de73e7340c977e963d0f598e1313bd97006a7c759d1",
+          "git_blob": "24b214794a40652b2224b344c19d667ef97e7236"
+        }
+      }
+    },
+    {
+      "name": "admission_exact_deadline",
+      "passed": true,
+      "result": {
+        "complete": true,
+        "admission": {
+          "path": "/tmp/hepta-natural-publication-runtime-20261217-v1/run_01/fixtures/admission_exact_deadline/admission.json",
+          "bytes": 218,
+          "sha256": "f6cec0931626b21cca437de73e7340c977e963d0f598e1313bd97006a7c759d1"
+        },
+        "errors": [],
+        "publication_complete": true,
+        "final_publication_observed_seconds": 120.0,
+        "admission_deadline_met": true,
+        "final_publication_attempts": 1,
+        "final_stdout_covered_by_outer_supervisor": true,
+        "required_exit_code": 0
+      },
+      "events": [
+        "save:admission.json",
+        "descriptor:admission.json",
+        "clock"
+      ],
+      "files": {
+        "admission.json": {
+          "bytes": 218,
+          "sha256": "f6cec0931626b21cca437de73e7340c977e963d0f598e1313bd97006a7c759d1",
+          "git_blob": "24b214794a40652b2224b344c19d667ef97e7236"
+        }
+      }
+    },
+    {
+      "name": "admission_late_descriptor",
+      "passed": true,
+      "result": {
+        "complete": false,
+        "admission": {
+          "path": "/tmp/hepta-natural-publication-runtime-20261217-v1/run_01/fixtures/admission_late_descriptor/admission.json",
+          "bytes": 439,
+          "sha256": "1439b2eb3b7bceccaea7979a28f1644ab278f3d054d49b0a196b502eab15d22c"
+        },
+        "errors": [
+          "Admission publication failure:\nTraceback (most recent call last):\n  File \"<pinned-admission-only>\", line 35, in finalize_admission\nTimeoutError: Final admission publication exceeded its 120-second bound.\n"
+        ],
+        "publication_complete": true,
+        "final_publication_observed_seconds": 120.25,
+        "admission_deadline_met": false,
+        "final_publication_attempts": 2,
+        "final_stdout_covered_by_outer_supervisor": true,
+        "required_exit_code": 4
+      },
+      "events": [
+        "save:admission.json",
+        "descriptor:admission.json",
+        "clock",
+        "save:admission.json",
+        "descriptor:admission.json",
+        "clock"
+      ],
+      "files": {
+        "admission.json": {
+          "bytes": 439,
+          "sha256": "1439b2eb3b7bceccaea7979a28f1644ab278f3d054d49b0a196b502eab15d22c",
+          "git_blob": "b1d57d6b6a2258ade72a95eab6793a2ac7f5edaf"
+        }
+      }
+    },
+    {
+      "name": "admission_permanent_write_error",
+      "passed": true,
+      "result": {
+        "complete": false,
+        "admission": null,
+        "errors": [
+          "Admission publication failure:\nTraceback (most recent call last):\n  File \"<pinned-admission-only>\", line 32, in finalize_admission\n  File \"<pinned-admission-only>\", line 27, in publish\n  File \"/tmp/hepta-natural-publication-runtime-20261217-v1/run_01/source_snapshot/verify_finalization.py\", line 67, in save\n    raise OSError(\"predeclared publication fault\")\nOSError: predeclared publication fault\n",
+          "Admission failure receipt also failed:\nTraceback (most recent call last):\n  File \"<pinned-admission-only>\", line 32, in finalize_admission\n  File \"<pinned-admission-only>\", line 27, in publish\n  File \"/tmp/hepta-natural-publication-runtime-20261217-v1/run_01/source_snapshot/verify_finalization.py\", line 67, in save\n    raise OSError(\"predeclared publication fault\")\nOSError: predeclared publication fault\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"<pinned-admission-only>\", line 41, in finalize_admission\n  File \"<pinned-admission-only>\", line 27, in publish\n  File \"/tmp/hepta-natural-publication-runtime-20261217-v1/run_01/source_snapshot/verify_finalization.py\", line 67, in save\n    raise OSError(\"predeclared publication fault\")\nOSError: predeclared publication fault\n"
+        ],
+        "publication_complete": false,
+        "final_publication_observed_seconds": 100.0,
+        "admission_deadline_met": true,
+        "final_publication_attempts": 2,
+        "final_stdout_covered_by_outer_supervisor": true,
+        "required_exit_code": 4
+      },
+      "events": [
+        "failure:save:admission.json",
+        "failure:save:admission.json",
+        "clock"
+      ],
+      "files": {}
+    }
+  ],
+  "expected_natural_cases": 8,
+  "expected_admission_cases": 4,
+  "source_expected_git_blob": "cd8c8fd0e6c9705c3bda62476b7cb953a37ecd40",
+  "admission_expected_git_blob": "d65f4da0313e9fc0fdf241923ed7e4c2cc5001d4",
+  "torch_imported": false,
+  "natural_runner_imported": false,
+  "model_calls": 0,
+  "scientific_runs": 0,
+  "random_draws": 0,
+  "source_before": {
+    "bytes": 28023,
+    "sha256": "d4aafd242e5b965389a0c40f568170ff61e9f2c2466fd182f908ec8e0696e11b",
+    "git_blob": "cd8c8fd0e6c9705c3bda62476b7cb953a37ecd40"
+  },
+  "verifier": {
+    "bytes": 13413,
+    "sha256": "ec515e100b197c75ebece655169edf59cb9e9ee2374c73eb342cd7ff29b2e403",
+    "git_blob": "92d679e407123df976c92f24fc3105a6226f0f86"
+  },
+  "admission_source_before": {
+    "bytes": 9117,
+    "sha256": "63bba8d04fa9d963be2349a9d5e4e2d8c88948283d985e57c0c43083d0c53efd",
+    "git_blob": "d65f4da0313e9fc0fdf241923ed7e4c2cc5001d4"
+  },
+  "current_case": "admission_permanent_write_error",
+  "source_after": {
+    "bytes": 28023,
+    "sha256": "d4aafd242e5b965389a0c40f568170ff61e9f2c2466fd182f908ec8e0696e11b",
+    "git_blob": "cd8c8fd0e6c9705c3bda62476b7cb953a37ecd40"
+  },
+  "admission_source_after": {
+    "bytes": 9117,
+    "sha256": "63bba8d04fa9d963be2349a9d5e4e2d8c88948283d985e57c0c43083d0c53efd",
+    "git_blob": "d65f4da0313e9fc0fdf241923ed7e4c2cc5001d4"
+  }
+}
