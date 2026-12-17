@@ -1,6 +1,8 @@
 # 递归 NDU、多输出生成与实际执行：当前状态
 
-## 2026-12-17 17:42 纽约：原训练制品独审完成；严格候选区间尚未判号
+## 2026-12-17 17:58 纽约：共同count约束实际收紧；仍未判定净收益
+
+[TTT实际后处理](global_ndu_20261216/policy_only_training/bounded_class_partition/ttt_pair_tightening/results/mac_20261217/)完成，job1a286389141-774e-3532 exit0。464 LP、0新增CDF、0训练，whole .56262575秒，childCPU .433301秒/RSS36634624B。finite ratio收紧至[.876218748,1.110105474]，宽约减21%；CE界[-.149221475,.188770724]仍跨0，**inconclusive**。32件原文件479139B完整回取核bytes/SHA/Git，原候选/0D/1D/尾项不变。
 
 [原teacher ZIP只读报告](global_ndu_20261216/policy_only_training/posthoc_review/actions_readonly_20261217/results/actions_50170476194/)已实际完成：run50170476194/job154716864200检查原108文件、2576轨迹、85梯度坐标和62冻结坐标，原ZIP及reader前后身份相同。原61686字节报告通过3个日志base64块完整回取，字节/SHA/Git身份一致。唯一worker2.682101387秒、观察总CPU1.556718秒、child RSS69064KiB。原candidate−incumbent utility约+.000394715、candidate−static约−.065367958，accepted=false保留；没有重训或轨迹重放。数值诊断不代替实际F64采样偏差界。
 
@@ -8,7 +10,7 @@
 
 [priority窄修原件](continuation_20261217/step_projection_recovery/priority_transport/results/fix_50167243240/)已实际通过I1–I5，四件完整原文件已按SHA/Git核回。gate .719785839秒，CPU .432488+.132182秒，RSS29600KiB；科学调用0。actual just fmt通过覆盖c8595781，尚不覆盖后续新源。
 
-[bounded-odds Bellman推导](global_ndu_20261216/policy_only_training/BOUNDED_ODDS_BELLMAN_RELAXATION_ZH.md)和[HIA整数选择器](global_ndu_20261216/bounded_odds_selector/)已推送。R21给包含e³-odds类的局部松弛，R20提供另一侧局部界；170op超出既有64op机器证明profile。原生830+VM830验证仍待唯一冻结入口执行，不能把静审算作实际原生通过。HIA/Runtime新源码能力与当前部署分开记录。
+[bounded-odds Bellman推导](global_ndu_20261216/policy_only_training/BOUNDED_ODDS_BELLMAN_RELAXATION_ZH.md)和[HIA整数选择器](global_ndu_20261216/bounded_odds_selector/)已推送。R21给包含e³-odds类的局部松弛，R20提供另一侧局部界；170op超出既有64op机器证明profile。原生830+VM830门在1fd35c51触发run50176610830/job154738275159，最近queued，尚无实际通过。6ab96395另加入向外有理量化及局部odds差span/150，未混入冻结病例。HIA/Runtime新源码能力与当前部署分开记录。
 
 总体原目标的自然全模态质量、F64 sampler bridge、受限类净收益和一般全局最优仍开放。未宣称连续主动20小时或全部blocker闭合。更早各节保留各自时点。
 
