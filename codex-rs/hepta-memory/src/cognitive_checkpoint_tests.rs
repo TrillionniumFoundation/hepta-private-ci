@@ -416,3 +416,6 @@ mod effect_entry_tests;
 #[cfg(unix)]
 #[path = "cognitive_checkpoint_internal_entry_tests.rs"]
 mod internal_entry_tests;
+
+#[path = "cognitive_checkpoint_notes_retirement_tests.rs"]
+mod notes_retirement_tests;

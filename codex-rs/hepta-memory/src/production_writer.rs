@@ -64,6 +64,10 @@ pub use retained_operation::ProductionRetainedOperation;
 
 #[path = "production_checkpoint_observation.rs"]
 mod checkpoint_observation;
+#[path = "production_retirement_ack.rs"]
+mod retirement_ack;
+pub use retirement_ack::ProductionRetirementAck;
+pub(crate) use retirement_ack::RecordedRetirementAck;
 #[path = "production_effect_entry.rs"]
 mod effect_entry;
 #[path = "production_target_entry.rs"]
@@ -2522,6 +2526,15 @@ pub trait FinalUseProductionOutboxTarget: ProductionOutboxTarget {
     /// Notes recovery lane refuses it and retains its ordinary behavior.
     fn retire_notes_receipt(&self, _permit: &NotesRetirementPermit) -> Result<(), String> {
         Err("target does not provide Notes receipt retirement".to_string())
+    }
+
+    /// Typed acknowledgement from a validated Notes recovery response. A legacy
+    /// metadata-only success cannot stand in for this durable observation.
+    fn retire_notes_receipt_ack(
+        &self,
+        _permit: &NotesRetirementPermit,
+    ) -> Result<ProductionRetirementAck, String> {
+        Err("target does not provide a validated Notes retirement acknowledgement".to_string())
     }
 
     fn observe_terminal<'a>(

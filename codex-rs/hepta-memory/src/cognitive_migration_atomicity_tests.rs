@@ -50,7 +50,7 @@ async fn schema_inventory(pool: &SqlitePool) -> Vec<(String, String, String, Opt
 
 async fn assert_complete_compiled_ledger(pool: &SqlitePool) {
     let ledger = migration_ledger(pool).await;
-    assert_eq!(MIGRATOR.migrations.len(), 19, "the reviewed migration set");
+    assert_eq!(MIGRATOR.migrations.len(), 20, "the reviewed migration set");
     assert_eq!(ledger.len(), MIGRATOR.migrations.len());
     for (row, migration) in ledger.iter().zip(MIGRATOR.iter()) {
         assert_eq!(row.version, migration.version);
@@ -125,16 +125,16 @@ async fn failed_late_migration_preserves_committed_prefix_without_partial_schema
         .expect("real committed version-two store");
     assert_eq!(
         MIGRATOR.iter().last().expect("compiled migrations").version,
-        19
+        20
     );
-    // The real nineteenth script executes before SQLx inserts its ledger row.
+    // The real twentieth script executes before SQLx inserts its ledger row.
     // An actual SQLite trigger aborts that final insertion, after all earlier
     // pending scripts have run. No migration SQL or checksum is substituted.
     sqlx::raw_sql(
         "CREATE TABLE migration_atomicity_fixture (value TEXT NOT NULL);
          INSERT INTO migration_atomicity_fixture(value) VALUES ('retained owner data');
          CREATE TRIGGER migration_atomicity_fail_last
-         BEFORE INSERT ON _sqlx_migrations WHEN NEW.version = 19
+         BEFORE INSERT ON _sqlx_migrations WHEN NEW.version = 20
          BEGIN
              SELECT RAISE(ABORT, 'cognitive migration atomicity fixture');
          END;",
@@ -157,7 +157,7 @@ async fn failed_late_migration_preserves_committed_prefix_without_partial_schema
     let error = match CognitiveStore::open(&agent_layout).await {
         Ok(store) => {
             store.close().await;
-            panic!("the genuine nineteenth-migration failure must propagate");
+            panic!("the genuine twentieth-migration failure must propagate");
         }
         Err(error) => error,
     };
@@ -206,3 +206,6 @@ async fn failed_late_migration_preserves_committed_prefix_without_partial_schema
     assert_eq!(retained, vec!["retained owner data".to_owned()]);
     reopened.close().await;
 }
+
+#[path = "cognitive_retirement_ack_migration_tests.rs"]
+mod retirement_ack;

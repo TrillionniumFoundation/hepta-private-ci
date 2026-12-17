@@ -36,6 +36,9 @@ use crate::framing::frame_part;
 use crate::production_hos2::Hos2ProtocolConflict;
 use crate::production_hos2::Hos2TerminalReceipt;
 
+#[path = "local_retirement_ack.rs"]
+mod retirement_ack;
+
 #[path = "local_effect_entry.rs"]
 mod effect_entry;
 
@@ -4322,6 +4325,7 @@ async fn verify_event_chain(
             event_sha256,
         });
     }
+    retirement_ack::verify_retirement_lease(lease_id, &events)?;
     Ok(events)
 }
 
@@ -4330,9 +4334,9 @@ pub(crate) async fn verify_event_chain_integrity(
     lease_id: &str,
     expected_owner: &AgentId,
 ) -> Result<(), LocalLeaseOutboxError> {
-    verify_event_chain(transaction, lease_id, expected_owner)
-        .await
-        .map(|_| ())
+    let events = verify_event_chain(transaction, lease_id, expected_owner).await?;
+    let outboxes = verify_outbox_chain(transaction, lease_id, expected_owner).await?;
+    verify_event_outbox_pairing(&events, &outboxes)
 }
 
 /// Apply one event kind to the per-occurrence outcome state while replaying
@@ -4397,6 +4401,9 @@ fn advance_outcome_state(
             ),
             "rolled_back",
         ) => LocalOutcomeState::RolledBack,
+        (Some(LocalOutcomeState::Committed), retirement_ack::RETIREMENT_ACK_KIND) => {
+            LocalOutcomeState::Committed
+        }
         (Some(state), _) => {
             return Err(corrupt(format!(
                 "occurrence {occurrence_key} has invalid {kind} transition from {}",
@@ -4645,6 +4652,7 @@ fn verify_event_outbox_pairing(
             outbox_rows.len()
         )));
     }
+    retirement_ack::verify_retirement_pairing(events, outbox_rows)?;
     Ok(())
 }
 
