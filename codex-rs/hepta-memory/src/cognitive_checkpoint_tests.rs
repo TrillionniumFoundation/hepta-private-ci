@@ -422,3 +422,10 @@ mod notes_retirement_tests;
 
 #[path = "cognitive_checkpoint_notes_fence_tests.rs"]
 mod notes_fence_tests;
+
+#[path = "cognitive_checkpoint_calculator_retirement_tests.rs"]
+mod calculator_retirement_tests;
+
+#[cfg(unix)]
+#[path = "cognitive_checkpoint_calculator_entry_tests.rs"]
+mod calculator_entry_tests;

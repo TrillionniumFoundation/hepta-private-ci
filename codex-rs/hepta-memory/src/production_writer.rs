@@ -163,6 +163,11 @@ mod hos2_reconcile;
 #[path = "production_hos2_tests.rs"]
 mod hos2_tests;
 
+#[path = "production_calculator_owner.rs"]
+mod calculator_owner;
+pub(crate) use calculator_owner::CalculatorPreDispatchRejection;
+pub use calculator_owner::CalculatorRetirementPermit;
+
 #[path = "production_notes_owner.rs"]
 mod notes_owner;
 pub(crate) use notes_owner::NotesPreDispatchRejection;
@@ -1150,6 +1155,13 @@ impl ProductionDurableWriter {
                             LocalReconcileOutcome::Committed,
                         )
                         .await?;
+                    } else if request.topic == crate::CALCULATOR_EVALUATE_TOPIC_V1 {
+                        self.settle_calculator_terminal(
+                            &request,
+                            &receipt,
+                            LocalReconcileOutcome::Committed,
+                        )
+                        .await?;
                     } else {
                         self.reconcile_terminal_observation(
                             &request,
@@ -1162,6 +1174,13 @@ impl ProductionDurableWriter {
                 ProductionTerminalObservation::NotApplied { reason } => {
                     if crate::production_notes::is_notes_topic(&request.topic) {
                         self.settle_notes_terminal(
+                            &request,
+                            &reason,
+                            LocalReconcileOutcome::Rejected,
+                        )
+                        .await?;
+                    } else if request.topic == crate::CALCULATOR_EVALUATE_TOPIC_V1 {
+                        self.settle_calculator_terminal(
                             &request,
                             &reason,
                             LocalReconcileOutcome::Rejected,
@@ -1194,6 +1213,7 @@ impl ProductionDurableWriter {
         }
         // Failure retains source terminality and permits a later exact ACK.
         let _ = self.retry_notes_retirement(target).await;
+        let _ = self.retry_calculator_retirement(target).await;
         Ok(reconciled)
     }
 
@@ -1681,6 +1701,14 @@ impl ProductionDurableWriter {
                 .retire_notes_receipt(target, &receipt.request.occurrence_key)
                 .await;
         }
+        if let Ok(receipt) = &settled
+            && receipt.request.topic == crate::CALCULATOR_EVALUATE_TOPIC_V1
+            && receipt.state == LocalOutcomeState::Committed
+        {
+            let _ = self
+                .retire_calculator_receipt(target, &receipt.request.occurrence_key)
+                .await;
+        }
         settled
     }
 
@@ -1698,6 +1726,18 @@ impl ProductionDurableWriter {
             Ok(self
                 .lease
                 .reject_notes_before_dispatch(&proof)
+                .await?
+                .into())
+        } else if request.topic == crate::CALCULATOR_EVALUATE_TOPIC_V1 {
+            self.verify_authority().await?;
+            let proof = CalculatorPreDispatchRejection::at_rejected_entry(
+                request,
+                dispatch_event_id,
+                reason,
+            );
+            Ok(self
+                .lease
+                .reject_calculator_before_dispatch(&proof)
                 .await?
                 .into())
         } else if inherited {
@@ -1725,6 +1765,13 @@ impl ProductionDurableWriter {
                 } else if crate::production_notes::is_notes_topic(&request.topic) {
                     self.settle_notes_terminal(&request, &receipt, LocalReconcileOutcome::Committed)
                         .await?
+                } else if request.topic == crate::CALCULATOR_EVALUATE_TOPIC_V1 {
+                    self.settle_calculator_terminal(
+                        &request,
+                        &receipt,
+                        LocalReconcileOutcome::Committed,
+                    )
+                    .await?
                 } else {
                     self.reconcile_terminal_observation(
                         &request,
@@ -1749,6 +1796,13 @@ impl ProductionDurableWriter {
                 } else if crate::production_notes::is_notes_topic(&request.topic) {
                     self.settle_notes_terminal(&request, &reason, LocalReconcileOutcome::Rejected)
                         .await?
+                } else if request.topic == crate::CALCULATOR_EVALUATE_TOPIC_V1 {
+                    self.settle_calculator_terminal(
+                        &request,
+                        &reason,
+                        LocalReconcileOutcome::Rejected,
+                    )
+                    .await?
                 } else {
                     self.reconcile_terminal_observation(
                         &request,
@@ -1823,6 +1877,13 @@ impl ProductionDurableWriter {
                         LocalReconcileOutcome::Committed,
                     )
                     .await
+                } else if request.topic == crate::CALCULATOR_EVALUATE_TOPIC_V1 {
+                    self.settle_calculator_terminal(
+                        &request,
+                        &target_receipt,
+                        LocalReconcileOutcome::Committed,
+                    )
+                    .await
                 } else {
                     self.apply(occurrence_key, target_receipt.clone()).await
                 };
@@ -1848,6 +1909,13 @@ impl ProductionDurableWriter {
                 } else if crate::production_notes::is_notes_topic(&request.topic) {
                     self.settle_notes_terminal(&request, &reason, LocalReconcileOutcome::Rejected)
                         .await?
+                } else if request.topic == crate::CALCULATOR_EVALUATE_TOPIC_V1 {
+                    self.settle_calculator_terminal(
+                        &request,
+                        &reason,
+                        LocalReconcileOutcome::Rejected,
+                    )
+                    .await?
                 } else {
                     self.reject(occurrence_key, &reason).await?
                 };
@@ -2552,6 +2620,15 @@ pub trait FinalUseProductionOutboxTarget: ProductionOutboxTarget {
         _permit: &NotesRetirementPermit,
     ) -> Result<ProductionRetirementAck, String> {
         Err("target does not provide a validated Notes retirement acknowledgement".to_string())
+    }
+
+    /// The Calculator adapter must return a typed acknowledgement from its
+    /// exact recovery response. An unsupported target cannot synthesize it.
+    fn retire_calculator_receipt(
+        &self,
+        _permit: &CalculatorRetirementPermit,
+    ) -> Result<ProductionRetirementAck, String> {
+        Err("target does not provide a validated Calculator retirement acknowledgement".to_string())
     }
 
     fn observe_terminal<'a>(

@@ -39,6 +39,8 @@ use crate::production_hos2::Hos2TerminalReceipt;
 #[path = "local_retirement_ack.rs"]
 mod retirement_ack;
 
+#[path = "local_calculator_pre_entry.rs"]
+mod calculator_pre_entry;
 #[path = "local_notes_pre_entry.rs"]
 mod notes_pre_entry;
 
@@ -58,6 +60,8 @@ tokio::task_local! {
 #[derive(Clone, Copy)]
 enum DestinationReconciliationEvidence<'a> {
     Notes(&'a crate::production_notes::NotesTerminalReceipt),
+    Calculator(&'a crate::production_calculator::CalculatorTerminalReceipt),
+    CalculatorPreDispatchRejected(&'a crate::production_writer::CalculatorPreDispatchRejection),
     NotesPreDispatchRejected(&'a crate::production_writer::NotesPreDispatchRejection),
     NotesFenceExcluded(&'a crate::production_notes::NotesFenceProof),
     Hos2Terminal(&'a Hos2TerminalReceipt),
@@ -2420,6 +2424,33 @@ impl LocalLeaseOutbox {
         .await
     }
 
+    pub(crate) async fn reconcile_calculator_terminal(
+        &self,
+        occurrence_key: &str,
+        receipt: &crate::production_calculator::CalculatorTerminalReceipt,
+    ) -> Result<LocalOutcomeReceipt, LocalLeaseOutboxError> {
+        self.reconcile_with_destination_evidence(
+            occurrence_key.to_string(),
+            receipt.outcome(),
+            receipt.as_str().to_string(),
+            Some(DestinationReconciliationEvidence::Calculator(receipt)),
+        )
+        .await
+    }
+
+    pub(crate) async fn reject_calculator_before_dispatch(
+        &self,
+        proof: &crate::production_writer::CalculatorPreDispatchRejection,
+    ) -> Result<LocalOutcomeReceipt, LocalLeaseOutboxError> {
+        self.reconcile_with_destination_evidence(
+            proof.parts().0.occurrence_key.clone(),
+            LocalReconcileOutcome::Rejected,
+            proof.parts().2.to_string(),
+            Some(DestinationReconciliationEvidence::CalculatorPreDispatchRejected(proof)),
+        )
+        .await
+    }
+
     pub(crate) async fn reconcile_notes_fenced_original(
         &self,
         proof: &crate::production_notes::NotesFenceProof,
@@ -2558,6 +2589,14 @@ impl LocalLeaseOutbox {
                             "Notes evidence targets HOS2".to_string(),
                         ));
                     }
+                    Some(
+                        DestinationReconciliationEvidence::Calculator(_)
+                        | DestinationReconciliationEvidence::CalculatorPreDispatchRejected(_),
+                    ) => {
+                        return Err(LocalLeaseOutboxError::Invalid(
+                            "Calculator evidence targets HOS2".to_string(),
+                        ));
+                    }
                     None if outcome == LocalReconcileOutcome::StillIndeterminate => {}
                     None => {
                         return Err(LocalLeaseOutboxError::AccessDenied(
@@ -2596,10 +2635,47 @@ impl LocalLeaseOutbox {
                     }
                     Some(
                         DestinationReconciliationEvidence::Hos2Terminal(_)
-                        | DestinationReconciliationEvidence::Hos2ProtocolConflict(_),
+                        | DestinationReconciliationEvidence::Hos2ProtocolConflict(_)
+                        | DestinationReconciliationEvidence::Calculator(_)
+                        | DestinationReconciliationEvidence::CalculatorPreDispatchRejected(_),
                     ) => {
                         return Err(LocalLeaseOutboxError::Invalid(
                             "another destination's evidence targets Notes".to_string(),
+                        ));
+                    }
+                }
+            } else if outbox.topic == crate::CALCULATOR_EVALUATE_TOPIC_V1 {
+                match evidence {
+                    Some(DestinationReconciliationEvidence::Calculator(receipt)) => receipt
+                        .matches(&outbox.payload_json)
+                        .map_err(LocalLeaseOutboxError::Invalid)?,
+                    Some(DestinationReconciliationEvidence::CalculatorPreDispatchRejected(proof)) => {
+                        let (request, _, _) = proof.parts();
+                        if request.lease_id != self.lease_id
+                            || request.occurrence_key != occurrence_key
+                            || request.topic != outbox.topic
+                            || request.payload_json != outbox.payload_json
+                        {
+                            return Err(LocalLeaseOutboxError::AccessDenied(
+                                "Calculator pre-entry proof targets a different operation".to_string(),
+                            ));
+                        }
+                    }
+                    None if outcome == LocalReconcileOutcome::StillIndeterminate => {}
+                    None => {
+                        return Err(LocalLeaseOutboxError::AccessDenied(
+                            "Calculator terminal settlement requires the original observation owner".to_string(),
+                        ));
+                    }
+                    Some(
+                        DestinationReconciliationEvidence::Hos2Terminal(_)
+                        | DestinationReconciliationEvidence::Hos2ProtocolConflict(_)
+                        | DestinationReconciliationEvidence::Notes(_)
+                        | DestinationReconciliationEvidence::NotesPreDispatchRejected(_)
+                        | DestinationReconciliationEvidence::NotesFenceExcluded(_),
+                    ) => {
+                        return Err(LocalLeaseOutboxError::Invalid(
+                            "another destination's evidence targets Calculator".to_string(),
                         ));
                     }
                 }
@@ -2642,6 +2718,19 @@ impl LocalLeaseOutbox {
             }
             if let Some(DestinationReconciliationEvidence::NotesPreDispatchRejected(proof)) = evidence {
                 payload = notes_pre_entry::record_payload(proof, &self.owner_agent_id, &latest)?;
+                validate_text(&payload, "reconciliation payload", /*max_bytes*/ 65_536)?;
+            }
+            if let Some(DestinationReconciliationEvidence::CalculatorPreDispatchRejected(proof)) = evidence
+                && (latest.event_id != proof.parts().1
+                    || latest.generation != self.generation
+                    || latest.fencing_token != self.fencing_token)
+            {
+                return Err(LocalLeaseOutboxError::AccessDenied(
+                    "Calculator pre-entry proof is not the current dispatch claim".to_string(),
+                ));
+            }
+            if let Some(DestinationReconciliationEvidence::CalculatorPreDispatchRejected(proof)) = evidence {
+                payload = calculator_pre_entry::record_payload(proof, &self.owner_agent_id, &latest)?;
                 validate_text(&payload, "reconciliation payload", /*max_bytes*/ 65_536)?;
             }
             let payload_sha256 = Sha256Digest::for_bytes(payload.as_bytes());
@@ -2921,6 +3010,14 @@ impl LocalLeaseOutbox {
                 "Notes terminal settlement requires the original observation owner".to_string(),
             ));
         }
+        if outbox.topic == crate::CALCULATOR_EVALUATE_TOPIC_V1
+            && matches!(kind, "reconcile_committed" | "reconcile_rejected")
+        {
+            return Err(LocalLeaseOutboxError::AccessDenied(
+                "Calculator terminal settlement requires the original observation owner"
+                    .to_string(),
+            ));
+        }
         let current = current_outcome(
             transaction,
             &self.lease_id,
@@ -2928,6 +3025,14 @@ impl LocalLeaseOutbox {
             &self.owner_agent_id,
         )
         .await?;
+        if outbox.topic == crate::CALCULATOR_EVALUATE_TOPIC_V1
+            && kind == "rolled_back"
+            && current == LocalOutcomeState::Indeterminate
+        {
+            return Err(LocalLeaseOutboxError::AccessDenied(
+                "unknown Calculator effects require observation before cancellation".to_string(),
+            ));
+        }
         if !allowed.contains(&current) {
             match (
                 allow_exact_replay,
@@ -4454,6 +4559,7 @@ async fn verify_event_chain(
     }
     retirement_ack::verify_retirement_lease(lease_id, &events)?;
     notes_pre_entry::verify_event_lease(lease_id, &events)?;
+    calculator_pre_entry::verify_event_lease(lease_id, &events)?;
     Ok(events)
 }
 
@@ -4785,6 +4891,7 @@ fn verify_event_outbox_pairing(
     }
     retirement_ack::verify_retirement_pairing(events, outbox_rows)?;
     notes_pre_entry::verify_pairing(events, outbox_rows)?;
+    calculator_pre_entry::verify_pairing(events, outbox_rows)?;
     verify_notes_fence_settlement_pairing(events, outbox_rows)?;
     Ok(())
 }
