@@ -1141,6 +1141,38 @@
       "source_revision": "772e92ddd239b454ef258103da67093b038d9489",
       "source_git_blob": "e93164215207f60dd9386a15e0784e29adf4682e",
       "source_sha256": "dc762a8de8086f9cf70e30e6ae05b8f08b6c5ff040a93cf149c2c19c00990a26"
+    },
+    {
+      "module": "context_v1_selection",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/context_v1_selection.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing compile_internal V1 after ordered item and mandatory-requirement validation: exact u128 mandatory floor over unrestricted nonzero u64 costs, then optional selection in existing role/StableId order. Existing validation errors, requirements digests, compilation and candidate-bound receipt bytes, authority and provider effects remain with their host.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-context-compiler",
+          "path": "codex-rs/hepta-context-compiler"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-context-compiler",
+              "path": "codex-rs/hepta-context-compiler"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_context_v1_selection_abi.py",
+      "source_revision": "81f93dcbdb2ea55395cfcc5233f7e106693ccf70",
+      "source_git_blob": "e20fa4fd1aea453828574056aa837d3121f0e463",
+      "source_sha256": "fabe245415307e9df414a75a414e1625bd0ed5303a1725d91aec8441e843cd9d"
     }
   ],
   "platform_components": [
