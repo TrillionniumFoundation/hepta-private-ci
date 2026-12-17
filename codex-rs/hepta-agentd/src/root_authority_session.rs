@@ -214,12 +214,52 @@ impl AgentdRootAuthoritySession {
             RootObservationStream::from_stream(stream, peer, root_pidfd, timeout, lifetime)?;
         Self::connect_owned_stream(stream, boot_id, created, lifetime, trust).await
     }
+
+    /// The production receiver supplies the same received writer File before
+    /// the initial observation/consumer work can be queued.
+    pub(crate) async fn connect_retaining_writer(
+        stream: UnixStream,
+        peer: AgentdRootAuthorityPeer,
+        root_pidfd: OwnedFd,
+        timeout: Duration,
+        lifetime: Duration,
+        trust: AgentdRootWriterTrust,
+        file: Arc<File>,
+    ) -> Result<Self, AgentdRootAuthorityError> {
+        let created = boottime_ns()?;
+        let boot_id = peer.boot_id.clone();
+        let stream =
+            RootObservationStream::from_stream(stream, peer, root_pidfd, timeout, lifetime)?;
+        let custody = Arc::new(OnceLock::from(file));
+        Self::connect_owned_stream_with_custody(stream, boot_id, created, lifetime, trust, custody)
+            .await
+    }
+
     async fn connect_owned_stream(
         stream: RootObservationStream,
         boot_id: String,
         created: u64,
         lifetime: Duration,
         trust: AgentdRootWriterTrust,
+    ) -> Result<Self, AgentdRootAuthorityError> {
+        Self::connect_owned_stream_with_custody(
+            stream,
+            boot_id,
+            created,
+            lifetime,
+            trust,
+            Arc::new(OnceLock::new()),
+        )
+        .await
+    }
+
+    async fn connect_owned_stream_with_custody(
+        stream: RootObservationStream,
+        boot_id: String,
+        created: u64,
+        lifetime: Duration,
+        trust: AgentdRootWriterTrust,
+        writer_file: WriterCustody,
     ) -> Result<Self, AgentdRootAuthorityError> {
         let response: HostWriterAuthorizationReadResponseV1 = stream
             .read(&HostWriterAuthorizationReadRequestV1 {
@@ -247,7 +287,6 @@ impl AgentdRootAuthoritySession {
             #[cfg(test)]
             refresh_failed: AtomicBool::new(false),
         });
-        let writer_file = Arc::new(OnceLock::new());
         refresh(&live, &stream, &writer_file).await?;
         let background = Arc::clone(&live);
         let background_file = Arc::clone(&writer_file);
@@ -278,7 +317,8 @@ impl AgentdRootAuthoritySession {
             writer_file,
         })
     }
-    /// Called only with Config's already acquired original registered File.
+    /// Bind custody of the same received File, then confirm that allocation
+    /// again during full Config admission. This does not acquire its lock.
     /// A static proof mismatch never binds a foreign owner. Once bound, only
     /// the SAME Arc allocation is accepted; a cache/peer failure cannot clear
     /// custody or make a postload guard refusal release a still-live Root.
@@ -300,6 +340,13 @@ impl AgentdRootAuthoritySession {
             return Err(AgentdRootAuthorityError::Refused);
         }
         Ok(())
+    }
+
+    pub(crate) fn registered_writer_file(&self) -> Result<Arc<File>, AgentdRootAuthorityError> {
+        self.writer_file
+            .get()
+            .map(Arc::clone)
+            .ok_or(AgentdRootAuthorityError::Refused)
     }
 
     pub fn clock(&self) -> Arc<dyn AuthorityClock> {

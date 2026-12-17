@@ -9,10 +9,38 @@ const WRITER_FRAME: &[u8] = b"HEPTA_ROOT_PRODUCTION_WRITER_INPUTS_V1";
 /// One purpose-checked Root descriptor. No public File/raw-FD constructor,
 /// Clone, descriptor accessor or deserializer permits another startup from a
 /// copied DTO or an aliased file description.
-pub struct RootProductionWriterDescriptor(File);
+pub struct RootProductionWriterDescriptor(std::sync::Arc<File>);
 
 impl RootProductionWriterDescriptor {
-    pub(crate) fn into_file(self) -> File {
+    /// Retain the received original description before any queued owner work.
+    /// This is custody, not writer admission; Config still performs its full
+    /// Registry, live-authority and original lock checks after the Root reply.
+    pub(crate) fn retain_for(
+        &self,
+        expected: &crate::AgentdIdentity,
+    ) -> Result<std::sync::Arc<File>, AgentdError> {
+        validate_writer(&self.0)?;
+        let descriptor = self.0.metadata()?;
+        let named = std::fs::symlink_metadata(expected.layout.writer_lock())?;
+        if !named.is_file()
+            || named.uid() != 0
+            || named.nlink() != 1
+            || named.mode() & 0o7777 != 0o600
+            || (named.dev(), named.ino()) != (descriptor.dev(), descriptor.ino())
+        {
+            return Err(refused(
+                "received writer differs from its registered original inode",
+            ));
+        }
+        Ok(std::sync::Arc::clone(&self.0))
+    }
+
+    #[cfg(test)]
+    pub(crate) fn for_custody_test(file: File) -> Self {
+        Self(std::sync::Arc::new(file))
+    }
+
+    pub(crate) fn into_file(self) -> std::sync::Arc<File> {
         self.0
     }
 }
@@ -108,7 +136,11 @@ pub fn receive_root_production_writer_handoff(
     validate_bootstrap(&bootstrap)?;
     require_root_pin(&root, peer.pid as u32)?;
     validate_writer(&writer)?;
-    Ok((bootstrap, root, RootProductionWriterDescriptor(writer)))
+    Ok((
+        bootstrap,
+        root,
+        RootProductionWriterDescriptor(std::sync::Arc::new(writer)),
+    ))
 }
 
 fn validate_writer(file: &File) -> Result<(), AgentdError> {

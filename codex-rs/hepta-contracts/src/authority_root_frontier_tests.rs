@@ -306,3 +306,19 @@ fn public_constructor_requires_root_and_exact_preheld_process_identity() {
         assert_closed(&mut server);
     }
 }
+
+#[test]
+fn elapsed_original_deadline_refuses_before_any_frontier_request() {
+    let (stream, mut server) = UnixStream::pair().unwrap();
+    let end = Instant::now();
+    let result = RootFinalUseFrontierClient::from_stream_until(
+        stream,
+        "original".into(),
+        identity(),
+        pidfd(),
+        Duration::from_secs(1),
+        end,
+    );
+    assert!(matches!(result, Err(AuthorityTrustError::Unavailable)));
+    assert_closed(&mut server);
+}

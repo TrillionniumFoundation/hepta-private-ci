@@ -12,7 +12,6 @@ use std::sync::Arc;
 use std::time::Duration;
 use std::time::Instant;
 
-use codex_hepta_contracts::AuthorityClock;
 use codex_hepta_contracts::AuthorityFrontierStore;
 use codex_hepta_contracts::FinalUseAuthority;
 use codex_hepta_contracts::FinalUseIssuerTrustKey;
@@ -35,6 +34,9 @@ use crate::HostAuthorityPublicBootstrapV1;
 use crate::HostAuthorityPublicConsumerV1;
 use crate::authority_host_config::HostAuthorityRegistration;
 
+#[path = "root_consumer_custody.rs"]
+mod consumer_custody;
+
 /// Retain `session` until the original runtime and recovered writer stop.
 /// Device and Notes are the actual two journal owners installed in that same
 /// live verifier; their clones share those owners, never a replacement ledger.
@@ -54,6 +56,7 @@ pub struct AgentdRootProductionInputs {
 pub async fn receive_root_production_inputs(
     bootstrap: File,
     root_pidfd: OwnedFd,
+    writer: &crate::RootProductionWriterDescriptor,
     expected: &AgentdIdentity,
     timeout: Duration,
     lifetime: Duration,
@@ -67,6 +70,7 @@ pub async fn receive_root_production_inputs(
     }
     let end = Instant::now() + lifetime;
     let bundle = read_bootstrap(bootstrap, expected)?;
+    let writer_file = writer.retain_for(expected)?;
     let root = &bundle.root;
     crate::root_observation_stream::check_lifetime(&root_pidfd).map_err(protocol)?;
     // The original server accepts all fixed lanes before serving any request.
@@ -80,7 +84,7 @@ pub async fn receive_root_production_inputs(
     let trust = writer_trust(&bundle);
     crate::root_writer_proof::VerifiedRootWriterProof::verify(bundle.writer_proof.clone(), &trust)
         .map_err(protocol)?;
-    let session = AgentdRootAuthoritySession::connect(
+    let session = AgentdRootAuthoritySession::connect_retaining_writer(
         observation,
         AgentdRootAuthorityPeer {
             pid: root.pid,
@@ -91,9 +95,13 @@ pub async fn receive_root_production_inputs(
         timeout,
         remaining(end)?,
         trust,
+        Arc::clone(&writer_file),
     )
     .await
     .map_err(protocol)?;
+    session
+        .retain_registered_writer(&expected.agent_id, expected.spawn_generation, &writer_file)
+        .map_err(protocol)?;
     if session.revocations().map_err(protocol)? != bundle.revocations
         || session.authority().grant_digest != bundle.writer_proof.sha256().map_err(protocol)?
     {
@@ -129,9 +137,9 @@ pub async fn receive_root_production_inputs(
         bundle.consumers.device.clone(),
         &bundle,
         root_pidfd.try_clone()?,
-        session.clock(),
+        &session,
         timeout,
-        remaining(end)?,
+        end,
     )
     .await?;
     let notes = open_consumer(
@@ -139,9 +147,9 @@ pub async fn receive_root_production_inputs(
         bundle.consumers.notes.clone(),
         &bundle,
         root_pidfd,
-        session.clock(),
+        &session,
         timeout,
-        remaining(end)?,
+        end,
     )
     .await?;
     session
@@ -334,9 +342,9 @@ async fn open_consumer(
     consumer: HostAuthorityPublicConsumerV1,
     bundle: &HostAuthorityPublicBootstrapV1,
     root_pidfd: OwnedFd,
-    clock: Arc<dyn AuthorityClock>,
+    session: &AgentdRootAuthoritySession,
     timeout: Duration,
-    lifetime: Duration,
+    end: Instant,
 ) -> Result<FinalUseAuthority, AgentdError> {
     let root = RootPeerIdentity {
         pid: bundle.root.pid,
@@ -345,15 +353,17 @@ async fn open_consumer(
     };
     let key = FinalUseIssuerTrustKey::from(bundle.issuer_key.clone());
     let revocations: FinalUseRevocations = bundle.revocations.clone();
-    tokio::task::spawn_blocking(move || {
+    let clock = session.clock();
+    let writer_file = session.registered_writer_file().map_err(protocol)?;
+    consumer_custody::open_before(writer_file, end, move |end| {
         let frontier = Arc::new(
-            RootFinalUseFrontierClient::from_stream(
+            RootFinalUseFrontierClient::from_stream_until(
                 stream,
                 consumer.owner_id.clone(),
                 root,
                 root_pidfd,
                 timeout,
-                lifetime,
+                end,
             )
             .map_err(protocol)?,
         );
@@ -374,8 +384,8 @@ async fn open_consumer(
         )
         .map_err(protocol)
     })
-    .await
-    .map_err(protocol)?
+    .await?
+    .into_owner(session)
 }
 
 fn remaining(end: Instant) -> Result<Duration, AgentdError> {

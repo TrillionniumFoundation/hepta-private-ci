@@ -13,6 +13,7 @@ use std::os::fd::OwnedFd;
 use std::os::unix::net::UnixStream;
 use std::sync::Mutex;
 use std::time::Duration;
+use std::time::Instant;
 
 const FRAME_LIMIT: usize = 16 * 1024;
 
@@ -54,6 +55,26 @@ impl RootFinalUseFrontierClient {
         lifetime: Duration,
     ) -> Result<Self, AuthorityTrustError> {
         Self::from_stream_for_uid(stream, owner_id, peer, root_pidfd, timeout, lifetime, 0)
+    }
+
+    /// Retain the caller's original absolute end across queued construction.
+    /// Construction emits no frame. The existing owner deadline is shortened
+    /// before this client can issue its first load or compare-and-set.
+    pub fn from_stream_until(
+        stream: UnixStream,
+        owner_id: String,
+        peer: RootPeerIdentity,
+        root_pidfd: OwnedFd,
+        timeout: Duration,
+        end: Instant,
+    ) -> Result<Self, AuthorityTrustError> {
+        let lifetime = end
+            .checked_duration_since(Instant::now())
+            .filter(|remaining| !remaining.is_zero())
+            .ok_or(AuthorityTrustError::Unavailable)?;
+        let mut client = Self::from_stream(stream, owner_id, peer, root_pidfd, timeout, lifetime)?;
+        client.root.limit_original_end(end).map_err(unavailable)?;
+        Ok(client)
     }
 
     fn from_stream_for_uid(

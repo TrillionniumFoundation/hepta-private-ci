@@ -112,7 +112,7 @@ fn cognitive_retrieval_mode_from_process_environment() -> Result<CognitiveRetrie
 enum WriterSource {
     OrdinaryPath,
     #[cfg(target_os = "linux")]
-    RootDescriptor(File),
+    RootDescriptor(std::sync::Arc<File>),
 }
 
 pub struct AgentdConfig {
@@ -246,12 +246,14 @@ impl AgentdConfig {
         }
 
         let writer_lock = match writer_source {
-            WriterSource::OrdinaryPath => OpenOptions::new()
-                .create(true)
-                .truncate(false)
-                .read(true)
-                .write(true)
-                .open(record.layout.writer_lock())?,
+            WriterSource::OrdinaryPath => std::sync::Arc::new(
+                OpenOptions::new()
+                    .create(true)
+                    .truncate(false)
+                    .read(true)
+                    .write(true)
+                    .open(record.layout.writer_lock())?,
+            ),
             #[cfg(target_os = "linux")]
             WriterSource::RootDescriptor(file) => file,
         };
@@ -278,7 +280,7 @@ impl AgentdConfig {
                 app_server_socket,
             },
             registry,
-            _writer_lock: std::sync::Arc::new(writer_lock),
+            _writer_lock: writer_lock,
             authbus_trust_file: None,
             evidence_trust_file: None,
             automation_effect_host_file: None,

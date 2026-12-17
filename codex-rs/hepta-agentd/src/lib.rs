@@ -72,6 +72,8 @@ mod root_writer_proof;
 #[cfg(target_os = "linux")]
 mod root_writer_registration;
 #[cfg(target_os = "linux")]
+mod root_writer_startup;
+#[cfg(target_os = "linux")]
 pub use authority_host_bootstrap::HOST_AUTHORITY_BOOTSTRAP_BOUND;
 #[cfg(target_os = "linux")]
 pub use authority_host_bootstrap::HOST_AUTHORITY_BOOTSTRAP_V1;
@@ -143,6 +145,8 @@ pub use root_writer_proof::AgentdRootAuthorityError;
 pub use root_writer_proof::AgentdRootWriterTrust;
 #[cfg(target_os = "linux")]
 pub use root_writer_registration::HostAuthorityWriterRegistration;
+#[cfg(target_os = "linux")]
+pub use root_writer_startup::AgentdRootWriterStartup;
 mod authbus_checkpoint;
 mod authbus_dispatch;
 mod authbus_ingress;

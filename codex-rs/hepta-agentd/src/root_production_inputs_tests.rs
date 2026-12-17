@@ -89,6 +89,7 @@ async fn invalid_timing_refuses_before_any_descriptor_or_connection_use() {
         let error = receive_root_production_inputs(
             File::open("/dev/null").unwrap(),
             File::open("/dev/null").unwrap().into(),
+            &crate::RootProductionWriterDescriptor::for_custody_test(tempfile::tempfile().unwrap()),
             &identity,
             timeout,
             lifetime,
