@@ -219,14 +219,24 @@ def verify(args, report):
         require(str(library) in report["inputs"], "Memory claim library not admitted")
         bindings.update(report["inputs"])
         report["production_admission"] = True
-    _, manifest, fixture_inputs = oracle.frozen_source()
+    original, manifest, fixture_inputs = oracle.frozen_source()
     bindings.update(fixture_inputs)
-    paths = (source, library, Path(__file__).resolve(), Path(oracle.__file__).resolve())
+    paths = [source, library, Path(__file__).resolve(), Path(oracle.__file__).resolve()]
+    if not args.development_library:
+        paths.extend(ROOT / name for name in (
+            "codex-rs/Cargo.lock",
+            "codex-rs/hepta-memory/src/operation_claims.rs",
+            "codex-rs/hepta-memory/src/operation_claim_transition_native.rs",
+            "codex-rs/hepta-memory/src/operation_claim_transition_tests.rs",
+            "codex-rs/utils/hia-native/src/memory_claim_transition.rs",
+        ))
     bindings.update({str(path): oracle.file_digest(path) for path in paths})
     contract_path = ROOT / "hia/memory_claim_transition.buffer_contract.json"
     if contract_path.exists():
         contract = json.loads(contract_path.read_bytes())
-        require(contract["source_sha256"] == bindings[str(source)]
+        require(contract["schema"] == "codex.hia.memory-claim-transition-buffer-contract.v1"
+                and contract["selected_original_blocks"] == oracle.selected_blocks(original)[1]
+                and contract["source_sha256"] == bindings[str(source)]
                 and contract["source_bytes"] == source.stat().st_size
                 and contract["source_authority"] == manifest,
                 "Memory claim contract/source differs")

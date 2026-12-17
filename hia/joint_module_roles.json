@@ -1227,6 +1227,38 @@
       "source_revision": "285cf28620b6d42e02984469005284b0731d865d",
       "source_git_blob": "8a1acf72a921072c37a25f00e965bc0d2f234896",
       "source_sha256": "09a336fef3339caf817e291f19b8ff1502a33d06795561c2f29e7ef1f650aa53"
+    },
+    {
+      "module": "memory_claim_transition",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/memory_claim_transition.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Memory-private operation_claims claim, renew, enter and settle decisions after the original transaction-local active-owner fence and latest-row decoding. SQL writer, immutable journal hash framing, SQLite integer conversions, commit, final-use and external-effect boundaries remain in their original owner.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-memory",
+              "path": "codex-rs/hepta-memory"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_memory_claim_transition_abi.py",
+      "source_revision": "409539ce5bef44f72fa0cb8d64458389ba352934",
+      "source_git_blob": "55a44e235621f686c5307e5c0d1406161fee18a3",
+      "source_sha256": "e7bb3f5abfe828201e136893af76158b793e07d2f9402285d5d9a3eff4cc9746"
     }
   ],
   "platform_components": [

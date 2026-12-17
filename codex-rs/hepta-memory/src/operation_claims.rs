@@ -6,8 +6,16 @@ use sqlx::Transaction;
 use crate::CognitiveStore;
 use crate::LocalLeaseOutboxError;
 
+#[cfg(feature = "hia-native")]
+#[path = "operation_claim_transition_native.rs"]
+mod native_transition;
+#[cfg(all(test, feature = "hia-native"))]
+#[path = "operation_claim_transition_tests.rs"]
+mod native_tests;
+
 pub(crate) const MAX_DURABLE_DISPATCH_ATTEMPTS: u32 = 64;
 pub(crate) const MAX_DURABLE_CLAIM_LEASE_MS: u64 = 60_000;
+#[cfg(not(feature = "hia-native"))]
 const MAX_RETRY_BACKOFF_MS: u64 = 5_000;
 const CLAIM_GENESIS: &[u8] = b"hepta:kernel.operations:dispatch-claim:genesis:v1";
 
@@ -96,6 +104,8 @@ pub(crate) async fn claim(
     .await?;
     let previous = latest_claim(&mut transaction, operation_id).await?;
 
+    #[cfg(not(feature = "hia-native"))]
+    let (attempt, lease_expires_at_unix_ms, next_eligible_at_unix_ms) = {
     if let Some(previous) = previous.as_ref() {
         match previous.state {
             ClaimState::Claimed | ClaimState::Renewed => {
@@ -160,6 +170,31 @@ pub(crate) async fn claim(
         .ok_or_else(|| {
             LocalLeaseOutboxError::Invalid("dispatch retry deadline overflow".to_string())
         })?;
+        (attempt, lease_expires_at_unix_ms, next_eligible_at_unix_ms)
+    };
+    #[cfg(feature = "hia-native")]
+    let (attempt, lease_expires_at_unix_ms, next_eligible_at_unix_ms) =
+        match native_transition::claim(
+            previous.as_ref(),
+            owner_generation,
+            fencing_token,
+            now_unix_ms,
+            lease_duration_ms,
+        )? {
+            native_transition::Decision::Append(value) => {
+                (value.attempt, value.expiry, value.eligible)
+            }
+            native_transition::Decision::ReusePrevious => {
+                let previous = previous.as_ref().ok_or_else(|| {
+                    native_transition::boundary("Memory claim replay has no previous row")
+                })?;
+                transaction
+                    .commit()
+                    .await
+                    .map_err(crate::cognitive_store::unavailable)?;
+                return Ok(to_receipt(operation_id, previous));
+            }
+        };
     let row = append_claim(
         &mut transaction,
         operation_id,
@@ -206,11 +241,16 @@ pub(crate) async fn renew(
         &claim.fencing_token,
     )
     .await?;
-    let previous = latest_claim(&mut transaction, &claim.operation_id)
-        .await?
-        .ok_or_else(|| {
-            LocalLeaseOutboxError::StaleFence("dispatch claim is missing".to_string())
-        })?;
+    let previous = latest_claim(&mut transaction, &claim.operation_id).await?;
+    #[cfg(feature = "hia-native")]
+    let deadlines = native_transition::renew(
+        previous.as_ref(), claim, now_unix_ms, lease_duration_ms,
+    )?;
+    let previous = previous.ok_or_else(|| {
+        LocalLeaseOutboxError::StaleFence("dispatch claim is missing".to_string())
+    })?;
+    #[cfg(not(feature = "hia-native"))]
+    let (lease_expires_at_unix_ms, next_eligible_at_unix_ms) = {
     if !matches!(previous.state, ClaimState::Claimed | ClaimState::Renewed)
         || previous.attempt != claim.attempt
         || previous.owner_generation != claim.owner_generation
@@ -239,6 +279,11 @@ pub(crate) async fn renew(
         .ok_or_else(|| {
             LocalLeaseOutboxError::Invalid("dispatch retry deadline overflow".to_string())
         })?;
+        (lease_expires_at_unix_ms, next_eligible_at_unix_ms)
+    };
+    #[cfg(feature = "hia-native")]
+    let (lease_expires_at_unix_ms, next_eligible_at_unix_ms) =
+        (deadlines.expiry, deadlines.eligible);
     let row = append_claim(
         &mut transaction,
         &claim.operation_id,
@@ -299,12 +344,15 @@ async fn transition_claim(
         &claim.fencing_token,
     )
     .await?;
-    let previous = latest_claim(&mut transaction, &claim.operation_id)
-        .await?
-        .ok_or_else(|| {
-            LocalLeaseOutboxError::StaleFence("dispatch claim is missing".to_string())
-        })?;
+    let previous = latest_claim(&mut transaction, &claim.operation_id).await?;
+    #[cfg(feature = "hia-native")]
+    let decision = native_transition::transition(previous.as_ref(), claim, now_unix_ms, target)?;
+    let previous = previous.ok_or_else(|| {
+        LocalLeaseOutboxError::StaleFence("dispatch claim is missing".to_string())
+    })?;
 
+    #[cfg(not(feature = "hia-native"))]
+    {
     if target == ClaimState::Settled
         && previous.state == ClaimState::Settled
         && previous.attempt == claim.attempt
@@ -336,6 +384,16 @@ async fn transition_claim(
         return Err(LocalLeaseOutboxError::StaleFence(
             "dispatch claim expired before effect entry".to_string(),
         ));
+    }
+
+    }
+    #[cfg(feature = "hia-native")]
+    if matches!(decision, native_transition::Decision::ReusePrevious) {
+        transaction
+            .commit()
+            .await
+            .map_err(crate::cognitive_store::unavailable)?;
+        return Ok(to_receipt(&claim.operation_id, &previous));
     }
 
     let row = append_claim(
@@ -609,6 +667,7 @@ fn validate_claim_input(
     Ok(())
 }
 
+#[cfg(not(feature = "hia-native"))]
 fn retry_backoff_ms(attempt: u32) -> u64 {
     let exponent = attempt.saturating_sub(1).min(10);
     50_u64
