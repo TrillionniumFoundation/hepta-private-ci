@@ -1,0 +1,84 @@
+{
+  "schema": "hepta.policy-only-held-clock.independent-static-review.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "reviewed_at_utc": "2026-12-17 19:09:02 UTC",
+  "reviewer": "repo_audit",
+  "status": "no_static_blocker_found_in_reviewed_sources",
+  "inputs": [
+    {
+      "path": "policy_only_step.py",
+      "git_blob": "e608fb62e6bfd9df7615c1b3eb3be48bbd24cae5",
+      "lines": 204,
+      "scope": "complete_source"
+    },
+    {
+      "path": "held_clock_features.py",
+      "git_blob": "ab1ab98344b197e59ffae591afb2c5a2ec3bfba3",
+      "lines": 104,
+      "scope": "complete_source"
+    },
+    {
+      "path": "budgeted_action_reference/budgeted_four_neuron.py",
+      "git_blob": "39a098712a83959c9484a92588299a60b7d1aa37",
+      "lines": 391,
+      "scope": "complete_frozen_actor_source"
+    },
+    {
+      "path": "trajectory_partition/partition_utility.py",
+      "git_blob": "a30362c156377ba8538e813210a15735d5bf9fc8",
+      "lines": 94,
+      "scope": "complete_frozen_utility_source"
+    }
+  ],
+  "checked": [
+    {
+      "area": "parameter_layout",
+      "finding": "Only theta[42:127] (80 policy weights and 5 policy biases) is differentiable in the proposed update. The 42 encoder/physical and 20 decoder coordinates retain exact incumbent values. The returned proposal does not mutate or replace the incumbent."
+    },
+    {
+      "area": "original_environment",
+      "finding": "The adapter calls the frozen rollout or distinct static_stop directly. It changes neither the held-count/gap law, selected-channel evolution, history-dependent fixed-cost masks, pre-policy affordability guard, horizon, nor stopping clock."
+    },
+    {
+      "area": "one_policy_score",
+      "finding": "The collected log density sums only selected_policy_log_density once for every actual decision including sampled STOP. The original joint physical log density is not supplied to the utility. With fixed non-policy parameters and detached sampled states and emissions, this is the correct policy-only likelihood-ratio component at fixed complete histories."
+    },
+    {
+      "area": "external_objective",
+      "finding": "The old learned-head internal quality is discarded. Detached actual four-feature outputs are scored by a separate fixed external callback under no_grad; the supplied alignment helper uses fixed targets in [0,1] and returns a value in [0,1]. These four coordinates remain synthetic features, not natural text/audio/image/video emissions."
+    },
+    {
+      "area": "cost_and_discount",
+      "finding": "The reconstructed return is gamma^tau*Q - f_init - sum_actual_decisions gamma^k*(f_policy + f_refine_selected) - gamma^tau*f_decoder. The sampled STOP event pays its policy fee; static STOP, budget-forced termination and horizon-forced termination introduce no new policy call. Per-trajectory logical init fees are distinguished from the actor's one actual cached encoder call per prompt batch."
+    },
+    {
+      "area": "zero_call_graph",
+      "finding": "Zero-call logs must be exactly zero; adding 0*phi[0] retains a mathematically zero dependency so a wholly forced/static batch can produce a zero gradient without claiming unused policy execution."
+    },
+    {
+      "area": "risk_objective",
+      "finding": "fixed_prompt and joint_root use the frozen expected exponential-utility surrogate J with one fixed global center, not a CE numeric value. At one root its population gradient equals positive Z_c times the CE gradient. average_conditional_ce explicitly uses a supplied detached inverse normalizer and documents that independent estimated Z does not remove inverse-normalizer bias."
+    },
+    {
+      "area": "domain_and_proposal",
+      "finding": "Finite CPU/F64, shape, detached fixed inputs, behavior-parameter identity, prompt weights, quality range, and frozen-coordinate checks are present. The candidate carries accepted=false and requires fresh independent evaluation."
+    }
+  ],
+  "limitations": [
+    "No AST, import, Torch computation, finite-difference check, rollout, training, heldout evaluation, H request, provider request, or native execution was performed for this review.",
+    "Blob constants and callback identity declarations do not authenticate loaded modules, randomness, source provenance, target isolation or history causality. The frozen execution gate and caller admission must bind those separately.",
+    "The likelihood-ratio statement is for the admitted mathematical trajectory law. Existing represented-F64 categorical sampling, reset sampling and numerical guards retain their prior numerical limitations; no new unbiasedness claim for every finite-precision program is made.",
+    "A requires_grad flag alone cannot prove an arbitrary collect callback returned the proper policy graph. The reviewed held-clock adapter constructs that graph from the actual frozen selected-policy log probabilities.",
+    "The original utility's tiny-eta/cancellation domain limitations remain; finite-range guards are not a uniform numerical error guarantee.",
+    "No policy improvement, nonzero gradient, optimality, global bound or natural multimodal quality improvement has been demonstrated. Default small-head degeneracy must not be treated as a training success. A separately frozen synthetic task can test learnability without changing these source contracts.",
+    "This review does not inspect a not-yet-executed training protocol, supervisor, acceptance gate, or the transitive polynomial utility implementation anew."
+  ],
+  "execution": {
+    "ast_checks": 0,
+    "imports": 0,
+    "torch_cases": 0,
+    "training_updates": 0,
+    "scientific_executions": 0,
+    "provider_requests": 0
+  }
+}
