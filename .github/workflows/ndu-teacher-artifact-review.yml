@@ -1,0 +1,71 @@
+name: NDU original teacher artifact posthoc review
+
+on:
+  push:
+    branches:
+      - research/ndu-controlled-generation-20261213
+    paths:
+      - experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/posthoc_review/actions_readonly_20261217/RUN_TEACHER_ARTIFACT_REVIEW_20261217.json
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: ndu-teacher-original-artifact-review-20261217
+  cancel-in-progress: false
+
+jobs:
+  original-artifact-only:
+    if: github.repository == 'TrillionniumFoundation/hepta-private-ci'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      PYTHONUNBUFFERED: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      CUDA_VISIBLE_DEVICES: ''
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      NDU_TEACHER_REVIEW: experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/posthoc_review/actions_readonly_20261217
+    steps:
+      - name: Check out the exact new read-only source event
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+          fetch-tags: false
+          lfs: false
+          submodules: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/ndu-teacher-artifact-review.yml
+            /experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/posthoc_review/
+      - name: Use exact CPython with its standard library
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: '3.12.16'
+          architecture: x64
+          check-latest: false
+      - name: Download the original ZIP and call its frozen read-only inspector once
+        timeout-minutes: 4
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python -I -B "$NDU_TEACHER_REVIEW/read_original_teacher_artifact.py" \
+            --repository "$GITHUB_WORKSPACE" \
+            --output "$RUNNER_TEMP/ndu-teacher-posthoc-20261217-v1"
+      - name: Preserve original ZIP, exact sources, reports and failure receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ndu-teacher-original-posthoc-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ndu-teacher-posthoc-20261217-v1/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 30
+          compression-level: 6
+          overwrite: false

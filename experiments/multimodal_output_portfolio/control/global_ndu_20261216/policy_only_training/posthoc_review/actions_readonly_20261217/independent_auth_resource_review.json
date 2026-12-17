@@ -1,0 +1,111 @@
+{
+  "schema": "hepta.teacher-posthoc-actions.independent-static-review.v1",
+  "reviewer": "repo_audit",
+  "sources": {
+    "helper": "29a0f8c3d413ed95ee66182d168551951f2df8f8",
+    "workflow": "592a05e27bddc980974366bad4f4d02453ed850e",
+    "protocol": "66f3383d48c89d39670fac687382ff5ac68928f1",
+    "run": "edcebeaa5a7c1115ff86895f23eca1eef82541cb",
+    "phase": "b6e6ffa8e1fad77d9f23b217582d38409198567e",
+    "frozen_reader": "9879f77dcbedb3422856765d330df47115811159",
+    "frozen_io": "7fb18ef98bdff95cc589e908c136f1c52496a390",
+    "frozen_numeric": "6d777e159841b9b33575dcd06ec3bb1a7b3db480"
+  },
+  "scope": {
+    "helper_full_482_lines": true,
+    "workflow_full": true,
+    "protocol_full": true,
+    "run_full": true,
+    "phase_full_reread": true,
+    "frozen_reader_invocation_and_main_return_contract_checked": true,
+    "old_numeric_algorithms_retested": false
+  },
+  "actual_javascript_identity_check": {
+    "count": 8,
+    "total": 92550,
+    "rows": [
+      {
+        "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/posthoc_review/verify_policy_round_artifact.py",
+        "git_blob": "9879f77dcbedb3422856765d330df47115811159",
+        "bytes": 28543,
+        "sha256_matches": true
+      },
+      {
+        "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/posthoc_review/policy_artifact_io.py",
+        "git_blob": "7fb18ef98bdff95cc589e908c136f1c52496a390",
+        "bytes": 11491,
+        "sha256_matches": true
+      },
+      {
+        "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/posthoc_review/policy_artifact_numeric.py",
+        "git_blob": "6d777e159841b9b33575dcd06ec3bb1a7b3db480",
+        "bytes": 9554,
+        "sha256_matches": true
+      },
+      {
+        "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/posthoc_review/POSTHOC_REVIEW_PROTOCOL_ZH.md",
+        "git_blob": "0cc7f042cb7976e923fe5b3adf057329bef46863",
+        "bytes": 6571,
+        "sha256_matches": true
+      },
+      {
+        "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/posthoc_review/actions_readonly_20261217/read_original_teacher_artifact.py",
+        "git_blob": "29a0f8c3d413ed95ee66182d168551951f2df8f8",
+        "bytes": 23561,
+        "sha256_matches": true
+      },
+      {
+        "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/posthoc_review/actions_readonly_20261217/frozen_phase.py",
+        "git_blob": "b6e6ffa8e1fad77d9f23b217582d38409198567e",
+        "bytes": 5614,
+        "sha256_matches": true
+      },
+      {
+        "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/posthoc_review/actions_readonly_20261217/PROTOCOL_ZH.md",
+        "git_blob": "66f3383d48c89d39670fac687382ff5ac68928f1",
+        "bytes": 4460,
+        "sha256_matches": true
+      },
+      {
+        "path": ".github/workflows/ndu-teacher-artifact-review.yml",
+        "git_blob": "592a05e27bddc980974366bad4f4d02453ed850e",
+        "bytes": 2756,
+        "sha256_matches": true
+      }
+    ]
+  },
+  "findings": [
+    "Authorization is constructed only for four allowlisted api.github.com resource suffixes. NoRedirect prevents its propagation; only artifact ZIP 302 is accepted.",
+    "Archive retrieval uses a new Request/opener with no Authorization/cookies, HTTPS endpoint checks and at most five further redirects. Token/URL strings do not enter saved receipts and external exceptions are sanitized.",
+    "Original artifact/run/job identities include fixed IDs, original commit/attempt/name/bytes/digest. Raw three metadata JSONs are saved and the exact ZIP is hashed before rename and after review.",
+    "Parent captures eight sources plus RUN; phase/reader compile the admitted bytes, support modules remain pinned, source and snapshot identities are checked at finalization.",
+    "Exactly one worker is started. The frozen posthoc main runs once in the same worker PID; no ZIP code, actor, trajectory replay, model, RNG or scientific rerun is introduced.",
+    "Original phase owns the worker process group, checks it even after leader exit, and uses one shared two-second cleanup deadline; phase complete requires exit0, group absence and no timeout/overflow/cleanup overrun.",
+    "Success requires frozen report review_complete and structural_checks_passed, accepted=false, training_rerun=false, trajectory_replay=false and zero RNG/original-module imports.",
+    "Parent and worker each set/read one CPU affinity, nice15, AS768MiB, CPU90/91, CORE0 and isolated unoptimized CPython3.12.16. Combined observed parent+reaped-child CPU<=90 is additionally required.",
+    "Absolute whole-phase180 includes input admission, network, reader, report, inventory, receipt and stdout. Worker gets deadline minus five seconds; late receipt/stdout success is downgraded to failure.",
+    "Source and output paths are create-only. Immutable original ZIP/partial, source snapshots including hidden workflow, worker logs, report and receipts are preserved; upload is always attempted.",
+    "Report forwarding is bounded, indexed base64 of original bytes with full SHA/length. It does not rerun numerical diagnostics for display.",
+    "Only one dedicated push path triggers this prospective workflow; original teacher run and original training acceptance remain unchanged."
+  ],
+  "limitations": [
+    "This is static source/identity review, not an actual API download, YAML/AST parse, runtime resource observation or posthoc numerical result.",
+    "Output16MiB is a checked retained-payload envelope with final JSON reserve, not a filesystem quota or guaranteed physical disk reservation.",
+    "Per-process limits and the final combined CPU test are not aggregate cgroup memory/CPU enforcement.",
+    "Stable exclusive task and snapshot directories remain assumed; path checks are not a proof against hostile concurrent filesystem mutation.",
+    "New uploaded archive needs independent byte/member validation after execution; producer inventory alone does not establish that transfer.",
+    "Finite reader diagnostics do not establish unbiased ideal-law gradients, IID PRNG worlds or accepted task improvement."
+  ],
+  "static_blockers": [],
+  "execution": {
+    "python_ast": false,
+    "yaml_parse": false,
+    "python_import": false,
+    "download": false,
+    "reader_run": false,
+    "rng": false,
+    "h": false,
+    "ref": false,
+    "ci_trigger": false
+  }
+}

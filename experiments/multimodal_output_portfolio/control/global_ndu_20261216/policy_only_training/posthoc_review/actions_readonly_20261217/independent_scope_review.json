@@ -1,0 +1,32 @@
+{
+  "schema": "hepta.teacher-original-artifact-actions.scope-static-review.v1",
+  "reviewer": "control_theory",
+  "status": "no_static_scope_blocker",
+  "candidate": "29a0f8c3d413ed95ee66182d168551951f2df8f8",
+  "prior_full_source_read": "cbfa0227aff7bb7817b32e0991e321b9541fea6e",
+  "final_delta": {
+    "lines": 482,
+    "only_changes": "READER_PROTOCOL and matching pin key renamed to the actual POSTHOC_REVIEW_PROTOCOL_ZH.md; all function bodies unchanged."
+  },
+  "frozen_reader": {
+    "main": "9879f77dcbedb3422856765d330df47115811159",
+    "io": "7fb18ef98bdff95cc589e908c136f1c52496a390",
+    "numeric": "6d777e159841b9b33575dcd06ec3bb1a7b3db480",
+    "protocol": "0cc7f042cb7976e923fe5b3adf057329bef46863"
+  },
+  "examined_scope": [
+    "Full original 482-line wrapper; actual two-line final delta; targeted frozen main load_support and main/result contract; IO source inspection for archived-code execution.",
+    "Original archive pinned by artifact ID 17166970556, run 50148127313 attempt 1, job 154638181071, 950629 bytes and SHA256 4364a898bd901874fcf77c94ce4043328ed8a84369b6cd4bfcc8ea497faf7059.",
+    "Worker hashes/checks its frozen source snapshot, compiles its admitted main raw bytes under a non-__main__ name, sets the required original ZIP CLI, and explicitly calls reader.main exactly once.",
+    "Frozen main reads each support module once, verifies its Git blob, then compiles those same bytes. It interprets archived data and source identities; it does not import archived actor/training modules. Its NPZ header uses ast.literal_eval.",
+    "Wrapper validates the actual frozen report schema and success return: review_complete and structural_checks_passed, while accepted remains false and training_rerun/trajectory_replay false, rng_calls/original_module_imports zero.",
+    "Original ZIP and frozen source identities are rechecked after review. Raw report is retained and logged as identity-bound base64 chunks rather than replaced by an invented numerical summary."
+  ],
+  "limits": [
+    "Static scope review only: no AST, import, download, subprocess, CI, reader execution, numerical recalculation or scientific rerun was performed by this reviewer.",
+    "This does not independently repeat prior numerical diagnostic derivations or review transport credentials, API authorization or process/resource enforcement; those scopes belong to the other designated reviewer.",
+    "A structurally successful reader does not establish task improvement, ideal-law sampling validity, error bounds or acceptance of the original candidate.",
+    "Original candidate-static negative observed log difference and original accepted=false are not altered."
+  ],
+  "blocking_findings": []
+}
