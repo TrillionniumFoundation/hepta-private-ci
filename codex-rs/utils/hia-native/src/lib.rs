@@ -60,6 +60,7 @@ impl Error for NativeAbiError {}
     feature = "operations-claim-transition",
     feature = "memory-claim-transition",
     feature = "memory-outcome-transition",
+    feature = "memory-recall-decision",
     feature = "objective-feasibility",
     feature = "cognitive-revision",
     feature = "cognitive-retrieval-rank",
@@ -115,6 +116,11 @@ pub use memory_claim_transition::memory_claim_transition;
 mod memory_outcome_transition;
 #[cfg(feature = "memory-outcome-transition")]
 pub use memory_outcome_transition::memory_outcome_transition;
+
+#[cfg(feature = "memory-recall-decision")]
+mod memory_recall_decision;
+#[cfg(feature = "memory-recall-decision")]
+pub use memory_recall_decision::memory_recall_decision;
 
 #[cfg(feature = "objective-feasibility")]
 mod objective;
