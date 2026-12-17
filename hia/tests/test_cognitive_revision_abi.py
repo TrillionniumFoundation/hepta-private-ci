@@ -180,7 +180,7 @@ def run(artifacts, report_path, dependency_target=None, development_build=None,
                 "native source or artifact changed during ABI qualification")
         require(sha(oracle.read_bytes()) == receipt["executable_sha256"], "original oracle changed")
         if formal:
-            recheck_inputs(report)
+            require(recheck_inputs(report), "native build inputs changed during ABI qualification")
         report["source_and_native_inputs_unchanged"] = True
         report["checks"] += 1
         report["passed"] = report["failed"] == 0 and report["original_cases"] == len(labels) > 0

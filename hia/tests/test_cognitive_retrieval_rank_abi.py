@@ -185,7 +185,7 @@ def run(args):
                 "rank source/library/original fixture changed during execution")
         require(sha(original) == report["original"]["binary_sha256"], "original oracle changed")
         if args.library_dir is not None:
-            recheck_inputs(report)
+            require(recheck_inputs(report), "native build inputs changed during ABI qualification")
         report["source_and_native_inputs_unchanged"] = True
         report["passed"] = report["native_calls"] > 0 and report["original_cases"] == len(corpus)
     except BaseException as error:
