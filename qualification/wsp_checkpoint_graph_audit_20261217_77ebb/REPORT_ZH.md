@@ -26,7 +26,7 @@
 
 08:31–08:42 EST 的只读检查确认 feed、trainer、evaluator 服务存活。两次调度状态都是 COMPLETED=114、FAILED=2、RUNNING=0、ADMITTED=0，没有训练子进程、Torch/HIP 映射；GPU busy 的当次读取为 0。
 
-直接调度状态为 HOLD_NEW_TRAINING_FORWARD_WINDOW，原因 TRAINING_AND_FORWARD_WINDOW_DO_NOT_FIT，停在 NEW_TRAINING_FORWARD_WINDOW_PREFLIGHT。当时没有进行新数据刷新或 source check。下一日历资格时刻为 **2026-12-17 17:15 EST**，并不保证届时启动训练。08:35 的资源检查没有内存压力阻塞，08:42 则出现 HOST_FULL_MEMORY_PSI_PRESSURE，不能把某个快照写成永久原因。
+直接调度状态为 HOLD_NEW_TRAINING_FORWARD_WINDOW，原因 TRAINING_AND_FORWARD_WINDOW_DO_NOT_FIT，停在 NEW_TRAINING_FORWARD_WINDOW_PREFLIGHT。这次新训练 admission 在窗口 preflight 阶段返回，未进入该轮训练的数据刷新或 source-check 阶段；独立 source-readiness 服务仍在运行。下一日历资格时刻为 **2026-12-17 17:15 EST**，并不保证届时启动训练。08:35 的资源检查没有内存压力阻塞，08:42 则出现 HOST_FULL_MEMORY_PSI_PRESSURE，不能把某个快照写成永久原因。
 
 当前 lineage 说明每个 episode 从 configured parent 开始，并在 job 间重置 optimizer。因此 114 个完成计数不能直接解释为同一模型连续累计训练 114 轮。本次没有逐一审计全部历史 job 原件。
 
@@ -111,7 +111,7 @@ $$
 
 ### 4.2 真实 ACT 的保留约束非常强
 
-四态激活 H 为 4×64、秩 4、条件数约 2,835。固定 A 只改 B 时，margin 变化只有一维；四态投影都非零，保留任何一个其他态 margin 就排除这种非零 margin 编辑。允许 A/B 一起变时，source 的局部切空间秩为 4，而 parent 的 B=0 初始点只有秩 1。
+四态激活 H 为 4×64、秩 4、条件数约 2,835。固定 A 只改 B 时，margin 变化只有一维；四态投影都非零，保留任何一个其他态 margin 就排除这种非零 margin 编辑。允许 A/B 一起变时，四个捕获状态的 margin 对 A/B 参数的 Jacobian 在 source 处秩为 4，在 parent 的 B=0 初始点秩为 1；这不是整个参数空间或有效矩阵切空间的维数。
 
 进一步放松成任意 2×64 矩阵编辑，保留其他三态的两个完整 logits，在 parent-centered ACT 半径 0.00413920695 下，四个状态各自可增加的 margin 上界为：
 
@@ -328,7 +328,7 @@ $$
 
 非负乘法、signed nearest/ties-to-even、平移和clip均保序，因此对continuation非减。舍入平台、零折扣、饱和使它通常只有弱单调。i128容纳允许域内的乘积与加法。另有2310边界顺序对和50000固定种子精确整数/有理数检查；全域结论来自证明，不来自有限随机检查。
 
-若完整有限DAG使用同一目标与对后继各坐标非减的G，且每态实际候选动作满足G(s,a_new,V_parent_successors)≥V_parent(s)，反向归纳可保留全部状态价值。必须固定共同状态、legal set、law、单位、终端与舍入位置。当前scalar API本身没有分支图；Reset环需有限时域展开。clip(EV)与Eclip(V)不能互换。
+若完整有限DAG使用同一目标与对后继各坐标非减的G，且每态实际候选动作满足G(s,a_new,V_parent_successors)≥V_parent(s)，反向归纳可保留全部状态价值。必须固定共同状态、legal set、law、单位、终端与舍入位置。当前scalar API本身没有分支图。若控制状态递归含环，要使用上述有限DAG定理，须在明确有限时域建立无环展开；一般含环问题需另立不动点及比较证明。已经包含在单步解析转移核中的内部CTMC Reset，不要求逐次展开微观跳变。clip(EV)与Eclip(V)不能互换。
 
 对固定PRICE行和时间，逐行Brier不增加足够保证路径效用不降；平均Brier下降不够。两行一小时的反例：
 
@@ -357,7 +357,7 @@ $$
 
 release ELF为972192 B，SHA d6753ed6419004d378de89f0caf0ed526e1cd2df3f34e4bc97d374e99e2c8383。实际Python→release的两条路径得到上表值；篡改instant_q32的请求exit2并拒绝，无receipt。没有neuron、proposal、broker或生产调用。
 
-源码已推[HeptaTrader 6a447c7b](https://github.com/TrillionniumFoundation/heptatrader/commit/6a447c7b41c984fb6b3dc6c43a4622e793b2ec67)。该版本修复的是目标身份入口，仍需把ACT、信息成本、Continuation Q与终局后果接入共同NDU目标。
+源码已推[HeptaTrader 6a447c7b](https://github.com/TrillionniumFoundation/heptatrader/commit/6a447c7b41c984fb6b3dc6c43a4622e793b2ec67)。完整构建与调用证据已进入[HeptaTrader PR #543](https://github.com/TrillionniumFoundation/heptatrader/pull/543)。该版本修复的是目标身份入口，仍需把ACT、信息成本、Continuation Q与终局后果接入共同NDU目标。
 
 ## 十、HeptaRuntime已实现什么
 

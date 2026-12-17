@@ -2,6 +2,8 @@
 
 Research date: 2026-12-17 (America/New_York). This directory preserves the complete sequence of successful and failed edits, fixed protocols, actual model identities, and numerical evidence. Raw checkpoints, private state graphs, captured activations, candidate tensors, and broker-related source records remain in the separately saved private evidence archives.
 
+[完整中文报告](REPORT_ZH.md)
+
 ## Current findings
 
 1. Pocket4's resident trainer/evaluator services were alive at the observed times, but no gradient worker was running. The newest completed Laya PRICE+ACT adapter remained the November 4 artifact. The scheduler's next calendar eligibility is not evidence of actual training.
@@ -11,7 +13,7 @@ Research date: 2026-12-17 (America/New_York). This directory preserves the compl
 5. Removing that dependence changes one important READ decision and damages state value. A minimum-norm Q compensation repairs the old world's complete state set, but its preregistered test on new worlds fails generalization: 411 of 14,885 states and 3 of 32 roots decline under the independent law.
 6. In the fresh-world eight-arm comparison, exact editing and 2,048-step projected gradient produce identical actions and all-state values. Their fitting kernels have different costs; this does not establish better model quality or total-pipeline speed.
 7. Posthoc occupancy decomposition locates 73.4% of the joint exact candidate's negative root contributions in WAIT-to-READ switches. Terminal Belief sign errors cannot be fixed by changing only the 147 Continuation-Q coordinates.
-8. The actual signed-Q32 scalar NDU recursion is monotone in continuation on its declared domain, including ties-to-even rounding and clipping. Applying this property to a complete control DAG still requires a common target and monotone branch aggregation. The legacy PRICE caller's Brier values also expose a mismatched historical Huber/return unit label; a separately versioned contract is being validated in HeptaTrader.
+8. The actual signed-Q32 scalar NDU recursion is monotone in continuation on its declared domain, including ties-to-even rounding and clipping. Applying this property to a complete control DAG still requires a common target and monotone branch aggregation. The legacy PRICE caller's Brier values also expose a mismatched historical Huber/return unit label; a separately versioned contract has passed Python/native/wire qualification in [HeptaTrader PR #543](https://github.com/TrillionniumFoundation/heptatrader/pull/543).
 
 ## Evidence map
 
