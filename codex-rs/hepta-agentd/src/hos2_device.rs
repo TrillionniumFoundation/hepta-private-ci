@@ -18,6 +18,10 @@ use codex_hepta_memory::Hos2RetirementObservation;
 use codex_hepta_memory::Hos2RetirementPermit;
 
 const HEADER_BYTES: usize = 64;
+// The libc request ABI differs, while HOS2 retains the same 32 request bits.
+#[cfg(target_env = "musl")]
+const HOS2_IOCTL: libc::c_int = libc::c_int::from_ne_bytes(0xc020_4802_u32.to_ne_bytes());
+#[cfg(not(target_env = "musl"))]
 const HOS2_IOCTL: libc::c_ulong = 0xc020_4802;
 
 /// Retains a control file for the current manager or recovery image. The
