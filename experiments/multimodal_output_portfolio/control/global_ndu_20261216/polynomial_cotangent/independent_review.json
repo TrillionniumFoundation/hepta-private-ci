@@ -1,0 +1,284 @@
+{
+  "schema": "hepta-cotangent-independent-review-v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "status": "numpy_boundary_verification_passed_and_static_review_no_blocker",
+  "scope": "Engineering and first-order mathematical review; not multimodal training, GPU science, or full recursive optimal-control proof.",
+  "reviewed_files": {
+    "polynomial_cotangent.py": {
+      "git_blob": "4288aef86f1b57718c6d499f5feaf88127c36c4f",
+      "sha256": "eea2320de43bd5ec3307e4e55f47b58c99e847d28005bf70d8d1da299e53d4af"
+    },
+    "torch_polynomial.py": {
+      "sha256": "0705f5351c91995fd0a19cd7c87aabddeeb138d6d0215f6877131abfe3c8526b",
+      "executed": false
+    },
+    "polynomial_moments.py": {
+      "git_blob": "8a3e317ab2a38cc6293b2829b17d21a750a31a29",
+      "sha256": "595bf4a3f6d09cef24ec295e36cfeb5197b1177453630bfd537ec04fc26a29aa"
+    }
+  },
+  "mathematics": {
+    "estimand": "psi(E[Y]) with fixed polynomial coefficients",
+    "decomposition": "For each i, Uhat = F_i(Y_-i) + w_i(Y_-i)Y_i; w_i excludes its own sample.",
+    "gradient": "sum_i w_i [partial_theta R_i + (R_i - b) score_i]; pointwise identical to the old DP contraction with per-sample G_i.",
+    "unbiasedness": "Conditional IID complete joint-law samples, integrable required moments, a valid fixed-observation score with zero conditional mean, correct reward partials, and fixed sample-independent coefficients/baseline yield the first-order derivative of psi(E[R]).",
+    "reverse_recursion": "A fresh previous-adjoint vector accumulates both keep and take contributions, so no update overwrites another predecessor contribution.",
+    "complexity": "O(M*d) time and O(M*d) tape memory for each branch, with O(M) saved scalar weights; eliminates explicit [M,P] parameter-gradient arrays, not general model activation memory."
+  },
+  "static_findings": [
+    "Forward and reverse normalized elementary-symmetric recursions agree with combinatorial derivatives.",
+    "Shape-equal reward/log_density, negative sample axes, noncontiguous inputs, branch batches, and upstream unsqueeze have consistent shapes.",
+    "Fixed coefficients and scalar baseline reject learned inputs; create_graph is explicitly rejected before once_differentiable.",
+    "Reset-law fixture reconstructs V=b-U with detached fixed gap and retains dV/db=1.",
+    "Fixed-observation score contract is now explicit in the Torch API docstring.",
+    "No blocking issue found in the reviewed source or the independently executed NumPy boundary cases."
+  ],
+  "limitations": [
+    "Torch was not executed in this independent review; the author's five Torch fixture groups await their own actual receipt.",
+    "Arbitrary sample-dependent outer upstream cotangents can reintroduce nested bias; this local result does not assert unbiased arbitrary composition.",
+    "The sample axis consists of complete conditional-IID joint rollouts, not separate non-IID modalities.",
+    "A biased child gradient, correlated replicas, or a reparameterized total log-probability derivative violates the stated estimator contract.",
+    "Floating-point roundoff remains; high degree or heavy tails may yield high variance.",
+    "Constant coefficients omit coefficient derivatives; this is a first-order CPU/F64 implementation."
+  ],
+  "independent_execution": {
+    "status": "passed",
+    "scope": "independent exact subset oracle at degree=M boundary and lower degrees",
+    "numpy": "2.3.5",
+    "torch_executed": false,
+    "training_updates": 0,
+    "random_draws": 0,
+    "source_sha256": {
+      "polynomial_cotangent_20261216/polynomial_cotangent.py": "eea2320de43bd5ec3307e4e55f47b58c99e847d28005bf70d8d1da299e53d4af",
+      "polynomial_cotangent_20261216/torch_polynomial.py": "0705f5351c91995fd0a19cd7c87aabddeeb138d6d0215f6877131abfe3c8526b",
+      "polynomial_moments_20261216/polynomial_moments.py": "595bf4a3f6d09cef24ec295e36cfeb5197b1177453630bfd537ec04fc26a29aa"
+    },
+    "cases": [
+      {
+        "M": 1,
+        "degree": 0,
+        "value_error": 0,
+        "cotangent_error": 0,
+        "contraction_error": 0,
+        "own_sample_invariance_cases": 1
+      },
+      {
+        "M": 1,
+        "degree": 1,
+        "value_error": 6.938893903907228e-18,
+        "cotangent_error": 0,
+        "contraction_error": 0,
+        "own_sample_invariance_cases": 1
+      },
+      {
+        "M": 2,
+        "degree": 0,
+        "value_error": 0,
+        "cotangent_error": 0,
+        "contraction_error": 0,
+        "own_sample_invariance_cases": 2
+      },
+      {
+        "M": 2,
+        "degree": 1,
+        "value_error": 0,
+        "cotangent_error": 0,
+        "contraction_error": 8.896017825522087e-19,
+        "own_sample_invariance_cases": 2
+      },
+      {
+        "M": 2,
+        "degree": 2,
+        "value_error": 1.3877787807814457e-17,
+        "cotangent_error": 0,
+        "contraction_error": 6.938893903907228e-18,
+        "own_sample_invariance_cases": 2
+      },
+      {
+        "M": 3,
+        "degree": 0,
+        "value_error": 0,
+        "cotangent_error": 0,
+        "contraction_error": 0,
+        "own_sample_invariance_cases": 3
+      },
+      {
+        "M": 3,
+        "degree": 1,
+        "value_error": 6.938893903907228e-18,
+        "cotangent_error": 6.938893903907228e-18,
+        "contraction_error": 6.938893903907228e-18,
+        "own_sample_invariance_cases": 3
+      },
+      {
+        "M": 3,
+        "degree": 3,
+        "value_error": 6.938893903907228e-18,
+        "cotangent_error": 1.3877787807814457e-17,
+        "contraction_error": 4.336808689942018e-18,
+        "own_sample_invariance_cases": 3
+      },
+      {
+        "M": 4,
+        "degree": 0,
+        "value_error": 0,
+        "cotangent_error": 0,
+        "contraction_error": 0,
+        "own_sample_invariance_cases": 4
+      },
+      {
+        "M": 4,
+        "degree": 1,
+        "value_error": 0,
+        "cotangent_error": 6.938893903907228e-18,
+        "contraction_error": 6.938893903907228e-18,
+        "own_sample_invariance_cases": 4
+      },
+      {
+        "M": 4,
+        "degree": 2,
+        "value_error": 1.3877787807814457e-17,
+        "cotangent_error": 6.938893903907228e-18,
+        "contraction_error": 3.469446951953614e-18,
+        "own_sample_invariance_cases": 4
+      },
+      {
+        "M": 4,
+        "degree": 4,
+        "value_error": 0,
+        "cotangent_error": 1.5612511283791264e-17,
+        "contraction_error": 6.938893903907228e-18,
+        "own_sample_invariance_cases": 4
+      },
+      {
+        "M": 5,
+        "degree": 0,
+        "value_error": 0,
+        "cotangent_error": 0,
+        "contraction_error": 0,
+        "own_sample_invariance_cases": 5
+      },
+      {
+        "M": 5,
+        "degree": 1,
+        "value_error": 0,
+        "cotangent_error": 3.469446951953614e-18,
+        "contraction_error": 6.938893903907228e-18,
+        "own_sample_invariance_cases": 5
+      },
+      {
+        "M": 5,
+        "degree": 2,
+        "value_error": 6.938893903907228e-18,
+        "cotangent_error": 1.0408340855860843e-17,
+        "contraction_error": 1.3877787807814457e-17,
+        "own_sample_invariance_cases": 5
+      },
+      {
+        "M": 5,
+        "degree": 5,
+        "value_error": 6.938893903907228e-18,
+        "cotangent_error": 3.469446951953614e-18,
+        "contraction_error": 1.3877787807814457e-17,
+        "own_sample_invariance_cases": 5
+      },
+      {
+        "M": 6,
+        "degree": 0,
+        "value_error": 0,
+        "cotangent_error": 0,
+        "contraction_error": 0,
+        "own_sample_invariance_cases": 6
+      },
+      {
+        "M": 6,
+        "degree": 1,
+        "value_error": 0,
+        "cotangent_error": 1.0408340855860843e-17,
+        "contraction_error": 2.2981379382598726e-18,
+        "own_sample_invariance_cases": 6
+      },
+      {
+        "M": 6,
+        "degree": 3,
+        "value_error": 0,
+        "cotangent_error": 3.469446951953614e-18,
+        "contraction_error": 1.3877787807814457e-17,
+        "own_sample_invariance_cases": 6
+      },
+      {
+        "M": 6,
+        "degree": 6,
+        "value_error": 0,
+        "cotangent_error": 6.938893903907228e-18,
+        "contraction_error": 1.3877787807814457e-17,
+        "own_sample_invariance_cases": 6
+      },
+      {
+        "M": 7,
+        "degree": 0,
+        "value_error": 0,
+        "cotangent_error": 0,
+        "contraction_error": 0,
+        "own_sample_invariance_cases": 7
+      },
+      {
+        "M": 7,
+        "degree": 1,
+        "value_error": 1.3877787807814457e-17,
+        "cotangent_error": 6.938893903907228e-18,
+        "contraction_error": 1.3877787807814457e-17,
+        "own_sample_invariance_cases": 7
+      },
+      {
+        "M": 7,
+        "degree": 3,
+        "value_error": 6.938893903907228e-18,
+        "cotangent_error": 6.938893903907228e-18,
+        "contraction_error": 3.469446951953614e-18,
+        "own_sample_invariance_cases": 7
+      },
+      {
+        "M": 7,
+        "degree": 7,
+        "value_error": 6.938893903907228e-18,
+        "cotangent_error": 6.938893903907228e-18,
+        "contraction_error": 1.734723475976807e-18,
+        "own_sample_invariance_cases": 7
+      },
+      {
+        "M": 8,
+        "degree": 0,
+        "value_error": 0,
+        "cotangent_error": 0,
+        "contraction_error": 0,
+        "own_sample_invariance_cases": 8
+      },
+      {
+        "M": 8,
+        "degree": 1,
+        "value_error": 0,
+        "cotangent_error": 6.938893903907228e-18,
+        "contraction_error": 1.3877787807814457e-17,
+        "own_sample_invariance_cases": 8
+      },
+      {
+        "M": 8,
+        "degree": 4,
+        "value_error": 0,
+        "cotangent_error": 5.204170427930421e-18,
+        "contraction_error": 1.3877787807814457e-17,
+        "own_sample_invariance_cases": 8
+      },
+      {
+        "M": 8,
+        "degree": 8,
+        "value_error": 0,
+        "cotangent_error": 1.0408340855860843e-17,
+        "contraction_error": 2.7755575615628914e-17,
+        "own_sample_invariance_cases": 8
+      }
+    ],
+    "case_count": 28
+  }
+}

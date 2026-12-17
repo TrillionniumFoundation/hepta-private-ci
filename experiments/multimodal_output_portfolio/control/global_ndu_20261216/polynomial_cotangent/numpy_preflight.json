@@ -1,0 +1,53 @@
+{
+  "status": "passed",
+  "scope": "deterministic polynomial cotangent engineering",
+  "torch_executed": false,
+  "scientific_trial": false,
+  "training_updates": 0,
+  "random_draws": 0,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "torch": null,
+  "wall_seconds": 0.05211273199529387,
+  "failure": null,
+  "source_sha256": {
+    "/workspace/scratch/722d298732ac/polynomial_cotangent_20261216/verify_cotangents.py": "e1cb465804566efe39db2ffd0e292f2bb6b24972f053d9167c1af4b3162b906c",
+    "/workspace/scratch/722d298732ac/polynomial_cotangent_20261216/polynomial_cotangent.py": "eea2320de43bd5ec3307e4e55f47b58c99e847d28005bf70d8d1da299e53d4af",
+    "/workspace/scratch/722d298732ac/polynomial_cotangent_20261216/torch_polynomial.py": "0705f5351c91995fd0a19cd7c87aabddeeb138d6d0215f6877131abfe3c8526b",
+    "/workspace/scratch/722d298732ac/polynomial_moments_20261216/polynomial_moments.py": "595bf4a3f6d09cef24ec295e36cfeb5197b1177453630bfd537ec04fc26a29aa"
+  },
+  "checks": [
+    {
+      "name": "core_oracle",
+      "status": "passed",
+      "metrics": {
+        "parameters_in_reference_only": 3,
+        "max_contraction_error": 4.163336342344337e-17
+      }
+    },
+    {
+      "name": "core_pathwise_difference",
+      "status": "passed",
+      "metrics": {
+        "max_abs_finite_difference_error": 1.3606643589625378e-11
+      }
+    },
+    {
+      "name": "core_own_sample_and_baseline",
+      "status": "passed",
+      "metrics": {
+        "own_sample_invariance_cases": 4,
+        "nonzero_baseline": 0.75,
+        "law_gradient": 0.45000000000000007
+      }
+    },
+    {
+      "name": "core_domain_and_edges",
+      "status": "passed",
+      "metrics": {
+        "invalid_cases": 10,
+        "constant_and_affine": "passed"
+      }
+    }
+  ]
+}
