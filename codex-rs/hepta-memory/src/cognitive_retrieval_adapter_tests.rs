@@ -12,6 +12,7 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::Revision;
 use codex_hepta_types::StableId;
+use pretty_assertions::assert_eq;
 use tempfile::TempDir;
 
 use crate::CognitiveAccess;
@@ -367,4 +368,52 @@ async fn owner_adapter_rejects_observation_from_a_different_cut() {
         generated_input_from_owner_observation(&observation, &snapshot_key, cut.snapshot()),
         Err(CognitiveStoreError::Conflict(_))
     ));
+}
+
+#[test]
+fn normalized_reciprocal_rank_matches_original_at_every_owner_rank() {
+    for rank in 1..=32 {
+        let original_raw = (61_u128 << 32) / (60_u128 + u128::from(rank));
+        let actual = reciprocal_rank_score(rank).expect("normalized rank");
+        assert_eq!(
+            actual.raw(),
+            i64::try_from(original_raw).expect("bounded original score"),
+            "rank {rank}"
+        );
+    }
+    assert_eq!(
+        reciprocal_rank_score(/*rank*/ 1).expect("first rank"),
+        FixedQ32::ONE
+    );
+}
+
+#[test]
+fn normalized_reciprocal_rank_refuses_invalid_ranks_before_arithmetic() {
+    for rank in [0, 33, u32::MAX] {
+        let result = reciprocal_rank_score_with(rank, |_, _| {
+            panic!("invalid rank reached fixed-point arithmetic")
+        });
+        assert!(matches!(
+            result,
+            Err(CognitiveStoreError::Corrupt(message))
+                if message == "owner retrieval channel rank is outside bounds"
+        ));
+    }
+}
+
+#[test]
+fn normalized_reciprocal_rank_keeps_native_failures_out_of_recovery() {
+    for error in [
+        FixedQ32Error::NativeBoundary,
+        FixedQ32Error::Overflow,
+        FixedQ32Error::DivisionByZero,
+        FixedQ32Error::InvalidRange,
+        FixedQ32Error::ProbabilityOutOfRange(u64::MAX),
+    ] {
+        let result = reciprocal_rank_score_with(/*rank*/ 1, |_, _| Err(error));
+        assert!(matches!(
+            result,
+            Err(CognitiveStoreError::NativeBoundary(_))
+        ));
+    }
 }
