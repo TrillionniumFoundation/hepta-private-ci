@@ -23,11 +23,17 @@ mod root_production_inputs;
 
 mod app_runtime;
 #[cfg(target_os = "linux")]
+mod authority_host_checkpoint;
+#[cfg(target_os = "linux")]
 mod authority_host_config;
 #[cfg(target_os = "linux")]
 mod authority_host_runtime;
 #[cfg(target_os = "linux")]
 mod authority_host_service;
+#[cfg(target_os = "linux")]
+pub use authority_host_checkpoint::HostCognitiveCheckpoint;
+#[cfg(target_os = "linux")]
+pub use authority_host_checkpoint::HostCognitiveCheckpointRegistration;
 #[cfg(target_os = "linux")]
 pub use authority_host_runtime::initialize_host_authority;
 #[cfg(target_os = "linux")]
