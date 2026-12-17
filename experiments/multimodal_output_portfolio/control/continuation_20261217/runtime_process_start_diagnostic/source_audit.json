@@ -1,0 +1,269 @@
+{
+  "schema": "hepta.process-start-transport-static-audit.v1",
+  "repository": "TrillionniumFoundation/hepta-runtime",
+  "current_source_commit": "4c68a0c961904d57d6d3366e8f9126486b28594e",
+  "current_source_tree": "cbf4d0da660a60729b8e3dbd33f7c12397fb23eb",
+  "old_source_commit": "09464736e815940ee4c5bf91d36f6c84a3faee2c",
+  "scope": "Ordinary operator process_start Rust -> owned direct SSH -> fixed Python START helper -> staged stdin -> Linux systemd or configured detached backend. Source and existing receipt only.",
+  "current_sources": [
+    {
+      "path": "src/mcp/runtime/jobs.rs",
+      "bytes": 195130,
+      "sha256": "f14702433010512a1476460d02c94c094f6f104d68f1dca8174c267555c16548",
+      "git_blob": "e95517d52f6ff0ca822184c889c4d2088d740571"
+    },
+    {
+      "path": "src/mcp/runtime/ssh.rs",
+      "bytes": 21121,
+      "sha256": "d6db5e40f3a1cccf4ceca9177447c8d461a355cbcac4260684287d14299b5dac",
+      "git_blob": "19aceb849581697e604132c7c842d39786ba0758"
+    },
+    {
+      "path": "src/mcp/runtime/ssh_direct.rs",
+      "bytes": 19732,
+      "sha256": "9d95906ae766c429f3366fbe3cbd1ef5c408382c6ed78edf03a5c87687c30c38",
+      "git_blob": "e99c84fa6633a4aca6aa8c47693c695a490e6258"
+    },
+    {
+      "path": "src/mcp/runtime/jobs_tests.rs",
+      "bytes": 107236,
+      "sha256": "09b9081590f02bd78406fd5f4cb4ef1f3231ed4c0e25a0c2029be7c9cb706a3f",
+      "git_blob": "c183a28a61edd5bf4a1df327a84f01af7550f209"
+    },
+    {
+      "path": "src/mcp/runtime/jobs_start_io_tests.rs",
+      "bytes": 15325,
+      "sha256": "7ccc0010991a1573aef356d01ee75d2e50875bb20bb67129157b2a16595b52c2",
+      "git_blob": "70788050e30cefabe4741674172cb5596ff9cbab"
+    },
+    {
+      "path": "src/mcp/runtime/jobs_staging_durability_tests.rs",
+      "bytes": 6816,
+      "sha256": "4a9a6e23db513e21de489e75693c9de33e745f14b0c000493671856253769343",
+      "git_blob": "528d13de0ae758e2e15d1932fe1c0e052e23060f"
+    },
+    {
+      "path": "src/mcp/runtime/ssh_direct_tests.rs",
+      "bytes": 26394,
+      "sha256": "62077156702960edd98e923b99a0973fff78a6278e9e8cd9cb4ca4d49108fc4e",
+      "git_blob": "34dedc0adc5af9516442c832d6a28cc3ebe7a8be"
+    },
+    {
+      "path": "src/mcp/runtime/ssh_tests.rs",
+      "bytes": 5834,
+      "sha256": "fa29f0e98b816461e6cc6a200500bca6c258c8f3fd01c9c692e7c97f7f030f90",
+      "git_blob": "2f75d39952b1051ba400e1b5e02cee183fe45591"
+    }
+  ],
+  "old_sources": [
+    {
+      "path": "src/mcp/runtime/jobs.rs",
+      "bytes": 176777,
+      "sha256": "9e180c37355d08179483e5c1f558cb54bd02df5fed1bf9a9d85f44a9b87a8321",
+      "git_blob": "7b9ca9d1c00f31411265c1dc26a18ead79907ec9"
+    },
+    {
+      "path": "src/mcp/runtime/ssh.rs",
+      "bytes": 19571,
+      "sha256": "d9ed9c49b16e31a098f3a3197966ef06e233d3985cb1e33db22e86ce94a9ca91",
+      "git_blob": "35f54b9abb26e3f5c61750766168fa4084117362"
+    },
+    {
+      "path": "src/mcp/runtime/ssh_direct.rs",
+      "bytes": 19289,
+      "sha256": "3f37ddf55a1b0d643639b630817c1fdba16d1c68dc65d2822a77f09ab1ab93f3",
+      "git_blob": "610c0dfe11b3c607d4bbed05ef29b2dbf9c2b38b"
+    }
+  ],
+  "extracted_helpers": {
+    "old_start": {
+      "source_blob": "7b9ca9d1c00f31411265c1dc26a18ead79907ec9",
+      "constant": "START_CODE",
+      "bytes": 43190,
+      "sha256": "b4a01e3fb1f7f24b174948d804dab7857e339900d36f29436e1023750166c2ec",
+      "git_blob": "6a2ad18b52104eaeb7a68438050978b5347288ec"
+    },
+    "current_start": {
+      "source_blob": "e95517d52f6ff0ca822184c889c4d2088d740571",
+      "constant": "START_CODE",
+      "bytes": 49558,
+      "sha256": "2060af6ecbee6a552a879c94402de6c1cd25811fb9f4cae5e80e964302832143",
+      "git_blob": "27c122867341b0f5827cbfa90d97ca9a7862e96c"
+    },
+    "current_ordinary_remote_wrapper": {
+      "derivation": "private_remote_code(START_CODE), excluding selected HIA Worker additions",
+      "bytes": 54441,
+      "sha256": "44ce2b193d716f0ca558830c6dd799358de723c4d46e04ada316eecf7186ecea",
+      "git_blob": "ac1067f507d09a95bec7371938f629ec8338f1a6"
+    }
+  },
+  "existing_observation": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "retirement_receipt": {
+      "bytes": 1156,
+      "sha256": "52c5041632a863783a330682d0cb7aa0eff45f29708f32bae9b6f7c27435ee55",
+      "git_blob": "18636aaa597297af3b24029117de8ee76a48871c",
+      "job_id": "1a285ae6791-774e-2ed3"
+    },
+    "old_start_helper_sha256_matches_exact_old_constant": true,
+    "future_original_launch_fenced": true,
+    "historical_execution_outcome": "unknown",
+    "current_process_quiescence_verified": false,
+    "original_request_must_not_be_replayed": true,
+    "current_live_binary_to_source_commit_binding_verified": false,
+    "old_full_rust_ssh_binary_binding_verified": false
+  },
+  "source_chain": [
+    {
+      "step": "validate",
+      "source": "src/mcp/runtime/jobs.rs",
+      "lines": [
+        3862,
+        3924
+      ],
+      "fact": "stdin is limited to 1048576 Rust string bytes; ordinary request data is not appended to the fixed helper source."
+    },
+    {
+      "step": "bind",
+      "source": "src/mcp/runtime/jobs.rs",
+      "lines": [
+        4251,
+        4331
+      ],
+      "fact": "stdin is a JSON field distinct from executable and args; ordinary launch transport deadline is 20 seconds."
+    },
+    {
+      "step": "ssh",
+      "source": "src/mcp/runtime/ssh.rs",
+      "lines": [
+        479,
+        594
+      ],
+      "fact": "Fixed Python code is in the remote command; serialized JSON is passed separately to piped SSH stdin."
+    },
+    {
+      "step": "concurrent_io",
+      "source": "src/mcp/runtime/ssh_direct.rs",
+      "lines": [
+        313,
+        360
+      ],
+      "fact": "write_all plus shutdown/drop run concurrently with bounded stdout/stderr readers and owned child wait, under the original deadline; errors trigger original local-child stop/reap."
+    },
+    {
+      "step": "remote_parse_and_stage",
+      "source": "src/mcp/runtime/jobs.rs",
+      "lines": [
+        2479,
+        2561
+      ],
+      "fact": "Remote json.load(sys.stdin) precedes job-directory creation; stdin.bin is exclusive-created and synchronized before durable request metadata."
+    },
+    {
+      "step": "linux_backend",
+      "source": "src/mcp/runtime/jobs.rs",
+      "lines": [
+        3412,
+        3482
+      ],
+      "fact": "Trusted runner source is passed inline to systemd-run; workload stdin is the staged file. Linux systemd invocation occurs after job directory, stdin and request/runner staging."
+    },
+    {
+      "step": "unknown_policy",
+      "source": "src/mcp/runtime/jobs.rs",
+      "lines": [
+        4101,
+        4153
+      ],
+      "fact": "Invalid ACK and transport errors preserve launch_unknown and original identity, forbid automatic retry, and omit raw underlying exception."
+    },
+    {
+      "step": "privacy_regression_source",
+      "source": "src/mcp/runtime/jobs_tests.rs",
+      "lines": [
+        877,
+        931
+      ],
+      "fact": "Existing source tests explicitly reject secret fragments in untrusted ACKs/errors; these tests were inspected, not run in this audit."
+    }
+  ],
+  "conclusions": {
+    "request_stdin_expands_helper_argv": false,
+    "source_demonstrates_stdin_write_then_output_read_deadlock": false,
+    "large_stdin_specific_functional_bug_proved": false,
+    "actual_unknown_launch_root_cause_identified": false,
+    "source_observability_gap_proved": true,
+    "observability_gap": "The public launch_unknown envelope intentionally collapses distinct local/SSH/helper/backend failures; it provides neither a typed stage nor safe errno/exit/deadline detail.",
+    "systemd_subprocess_has_inner_timeout": false,
+    "systemd_timeout_interpretation": "A slow/hung systemd invocation may outlive the 20-second observation deadline, so unknown is required. This is not evidence that it happened in the observed requests and not grounds for resubmission.",
+    "absent_directory_interpretation": "Only conditional on the exact remote helper, namespace and immutable historical observation can branch order constrain a failure to pre-directory execution. The supplied observations do not establish that stronger condition or no historical workload.",
+    "no_effect_state_upgrade": true
+  },
+  "prospective_diagnostic_design": {
+    "status": "design_only_not_implemented_or_deployed",
+    "unchanged_state_contract": [
+      "launch_unknown remains unknown",
+      "automatic_retry remains false",
+      "same request/digest/owner fencing remains enforced",
+      "retired original requests are never replayed",
+      "raw stderr/stdout/payload/paths/credentials are never exposed"
+    ],
+    "fields": {
+      "origin": [
+        "local_transport",
+        "trusted_helper_envelope"
+      ],
+      "stage": [
+        "local_spawn",
+        "stdin_write",
+        "stdin_shutdown",
+        "stdout_read",
+        "stderr_read",
+        "local_wait",
+        "remote_parse",
+        "remote_directory",
+        "remote_stage",
+        "remote_request_sync",
+        "backend_submit",
+        "backend_ack",
+        "response_decode",
+        "unknown"
+      ],
+      "numeric_fields": [
+        "safe_errno_if_observed",
+        "ssh_exit_if_observed",
+        "deadline_expired",
+        "elapsed_ms"
+      ],
+      "identity_fields": [
+        "job_id",
+        "request_digest",
+        "trusted_helper_sha256",
+        "diagnostic_schema"
+      ]
+    },
+    "validation_requirements": [
+      "Stage is recorded only at the actual origin, never inferred from generic exit 255 or missing files.",
+      "A remote diagnostic requires an explicitly versioned fixed-helper envelope and strict bounded parsing; arbitrary remote stderr is not trusted structured evidence.",
+      "Diagnostics cannot promote unknown to failed/success/no-effects or establish current quiescence.",
+      "Privacy regressions, invalid envelopes, lost ACKs, partial writes, early EOF, disk errors and caller cancellation need isolated future tests before release."
+    ],
+    "historical_backfill_supported": false
+  },
+  "execution": {
+    "h_calls": 0,
+    "new_processes": 0,
+    "new_scientific_runs": 0,
+    "tests_run": 0,
+    "ast_compiles": 0,
+    "new_ci_runs": 0,
+    "ref_updates": 0,
+    "service_changes": 0
+  },
+  "limitations": [
+    "No live MCP binary/source binding is available.",
+    "The old helper match binds the constant identified by the retirement receipt, not the full live Rust/SSH program or proof that it executed.",
+    "No raw launch-stage errno/SSH stderr/deadline trace was supplied by the observed unknown envelopes.",
+    "No causal patch is justified by the available evidence; the prospective change is strictly diagnostic."
+  ]
+}
