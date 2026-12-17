@@ -1,4 +1,6 @@
 use super::*;
+use crate::token::legacy_characterization::create_readonly_token_with_cap_from;
+use crate::token::legacy_characterization::create_workspace_write_token_with_caps_from;
 use windows_sys::Win32::Security::EqualSid;
 use windows_sys::Win32::Security::TokenRestrictedSids;
 struct OwnedToken(HANDLE);

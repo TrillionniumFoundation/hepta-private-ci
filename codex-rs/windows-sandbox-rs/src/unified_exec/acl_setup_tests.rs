@@ -360,9 +360,11 @@ impl AclSetupFailureFixture {
     }
 
     fn assert_rejected_before_spawn(&self, error: anyhow::Error) {
-        assert_eq!(
-            error.to_string(),
-            "write-capable filesystem policies require the elevated Windows sandbox"
+        assert!(
+            error
+                .downcast_ref::<crate::LegacyWindowsSandboxIsolationUnavailable>()
+                .is_some(),
+            "unexpected error: {error:#}"
         );
         assert!(!self.marker.try_exists().expect("inspect process marker"));
     }

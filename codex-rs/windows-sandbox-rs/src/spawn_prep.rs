@@ -129,6 +129,7 @@ pub(crate) fn prepare_legacy_spawn_context(
     command: &[String],
     options: SpawnPrepOptions,
 ) -> Result<SpawnContext> {
+    crate::legacy_admission::require_legacy_filesystem_isolation()?;
     let common = prepare_spawn_context_common(
         permission_profile,
         workspace_roots,
@@ -153,6 +154,7 @@ pub(crate) fn prepare_legacy_session_security(
     cwd: &Path,
     capability_roots: impl IntoIterator<Item = PathBuf>,
 ) -> Result<LegacySessionSecurity> {
+    crate::legacy_admission::require_legacy_filesystem_isolation()?;
     let caps = load_or_create_cap_sids(codex_home)?;
     let (h_token, readonly_sid, readonly_sid_str, write_root_sids) = unsafe {
         if uses_write_capabilities {
@@ -528,13 +530,14 @@ mod tests {
     }
 
     #[test]
-    fn legacy_spawn_env_applies_offline_network_rewrite() {
-        let codex_home = TempDir::new().expect("tempdir");
-        let cwd = TempDir::new().expect("tempdir");
+    fn legacy_spawn_refusal_keeps_environment_unchanged() -> Result<()> {
+        let codex_home = TempDir::new()?;
+        let cwd = TempDir::new()?;
         let mut env_map = HashMap::new();
+        let original_env = env_map.clone();
         let workspace_roots = workspace_roots_for(cwd.path());
 
-        let _context = prepare_legacy_spawn_context(
+        crate::legacy_admission_tests::assert_unavailable(prepare_legacy_spawn_context(
             &PermissionProfile::read_only(),
             workspace_roots.as_slice(),
             codex_home.path(),
@@ -545,14 +548,11 @@ mod tests {
                 inherit_path: true,
                 add_git_safe_directory: false,
             },
-        )
-        .expect("legacy env prep");
+        ));
 
-        assert_eq!(env_map.get("SBX_NONET_ACTIVE"), Some(&"1".to_string()));
-        assert_eq!(
-            env_map.get("HTTP_PROXY"),
-            Some(&"http://127.0.0.1:9".to_string())
-        );
+        assert_eq!(env_map, original_env);
+        assert!(std::fs::read_dir(codex_home.path())?.next().is_none());
+        Ok(())
     }
 
     #[test]

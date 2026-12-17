@@ -12,6 +12,8 @@ use crate::WindowsSandboxCancellationToken;
 use crate::ipc_framed::Message;
 use crate::ipc_framed::decode_bytes;
 use crate::ipc_framed::read_frame;
+use crate::legacy_admission_tests::LegacySessionCase;
+use crate::legacy_admission_tests::assert_legacy_session_refused;
 use crate::run_windows_sandbox_capture;
 use crate::run_windows_sandbox_capture_for_permission_profile_elevated;
 use anyhow::Context;
@@ -21,7 +23,6 @@ use codex_protocol::config_types::WindowsSandboxLevel;
 use codex_protocol::models::PermissionProfile;
 use codex_utils_absolute_path::AbsolutePathBuf;
 use codex_utils_pty::ProcessDriver;
-use codex_utils_pty::ProcessSignal;
 use pretty_assertions::assert_eq;
 use std::collections::HashMap;
 use std::fs;
@@ -379,50 +380,29 @@ fn restricted_token_rejects_managed_network_before_spawn() {
         .await
         .expect_err("managed networking must fail before spawning an unelevated sandbox");
 
-        assert_eq!(
-            error.to_string(),
-            "managed networking requires the elevated Windows sandbox backend"
+        assert!(
+            error
+                .downcast_ref::<crate::LegacyWindowsSandboxIsolationUnavailable>()
+                .is_some(),
+            "unexpected error: {error:#}"
         );
     });
 }
 
-#[test]
-fn legacy_non_tty_cmd_emits_output() {
-    let _guard = legacy_process_test_guard();
-    let runtime = current_thread_runtime();
-    runtime.block_on(async move {
-        let cwd = sandbox_cwd();
-        let codex_home = sandbox_home("legacy-non-tty-cmd");
-        println!("cmd codex_home={}", codex_home.path().display());
-        let permission_profile = PermissionProfile::read_only();
-        let spawned = spawn_windows_sandbox_session_legacy(
-            &permission_profile,
-            workspace_roots_for(cwd.as_path()).as_slice(),
-            codex_home.path(),
-            vec![
-                "C:\\Windows\\System32\\cmd.exe".to_string(),
-                "/c".to_string(),
-                "echo LEGACY-NONTTY-CMD".to_string(),
-            ],
-            cwd.as_path(),
-            HashMap::new(),
-            Some(5_000),
-            &[],
-            &[],
-            /*tty*/ false,
-            /*stdin_open*/ false,
-            /*use_private_desktop*/ true,
-        )
-        .await
-        .expect("spawn legacy non-tty cmd session");
-        println!("cmd spawn returned");
-        let (stdout, exit_code) =
-            collect_stdout_and_exit(spawned, codex_home.path(), Duration::from_secs(10)).await;
-        println!("cmd collect returned exit_code={exit_code}");
-        let stdout = String::from_utf8_lossy(&stdout);
-        assert_eq!(exit_code, 0, "stdout={stdout:?}");
-        assert!(stdout.contains("LEGACY-NONTTY-CMD"), "stdout={stdout:?}");
-    });
+#[tokio::test(flavor = "current_thread")]
+async fn legacy_non_tty_cmd_refuses_before_spawn() -> anyhow::Result<()> {
+    assert_legacy_session_refused(LegacySessionCase {
+        command: vec![
+            "C:\\Windows\\System32\\cmd.exe".to_string(),
+            "/c".to_string(),
+            "echo LEGACY-NONTTY-CMD".to_string(),
+        ],
+        timeout_ms: Some(5_000),
+        tty: false,
+        stdin_open: false,
+        use_private_desktop: true,
+    })
+    .await
 }
 
 #[test]
@@ -505,95 +485,30 @@ fn legacy_non_tty_cmd_rejects_deny_read_overrides() {
         .await
         .expect_err("legacy deny-read should require the elevated backend");
         assert!(
-            err.to_string()
-                .contains("deny-read overrides require the elevated Windows sandbox backend"),
+            err.downcast_ref::<crate::LegacyWindowsSandboxIsolationUnavailable>()
+                .is_some(),
             "unexpected error: {err:#}"
         );
     });
 }
 
-#[test]
-fn legacy_non_tty_powershell_interrupt_terminates_process() {
-    let Some(pwsh) = pwsh_path() else {
-        return;
-    };
-    let _guard = legacy_process_test_guard();
-    let runtime = current_thread_runtime();
-    runtime.block_on(async move {
-        let cwd = sandbox_cwd();
-        let codex_home = sandbox_home("legacy-non-tty-pwsh");
-        let diagnostic_started = Instant::now();
-        let _failure_diagnostics = FailureOnlyDiagnostics {
-            emit: || {
-                print_fixture_failure(
-                    codex_home.path(),
-                    /*workspace*/ None,
-                    diagnostic_started.elapsed(),
-                );
-            },
-        };
-        println!("pwsh codex_home={}", codex_home.path().display());
-        let permission_profile = PermissionProfile::read_only();
-        let spawned = spawn_windows_sandbox_session_legacy(
-            &permission_profile,
-            workspace_roots_for(cwd.as_path()).as_slice(),
-            codex_home.path(),
-            vec![
-                pwsh.display().to_string(),
-                "-NoProfile".to_string(),
-                "-Command".to_string(),
-                "Write-Output LEGACY-NONTTY-DIRECT; [System.Threading.ManualResetEvent]::new($false).WaitOne()".to_string(),
-            ],
-            cwd.as_path(),
-            powershell_test_environment(),
-            /*timeout_ms*/ None,
-            &[],
-            &[],
-            /*tty*/ false,
-            /*stdin_open*/ false,
-            /*use_private_desktop*/ true,
-        )
-        .await
-        .expect("spawn legacy non-tty powershell session");
-        println!("pwsh spawn returned");
-        let codex_utils_pty::SpawnedProcess {
-            session,
-            mut stdout_rx,
-            mut stderr_rx,
-            exit_rx,
-        } = spawned;
-        timeout(Duration::from_secs(5), async {
-            let mut stdout = Vec::new();
-            while let Some(chunk) = stdout_rx.recv().await {
-                stdout.extend(chunk);
-                if String::from_utf8_lossy(&stdout).contains("LEGACY-NONTTY-DIRECT") {
-                    return;
-                }
-            }
-            panic!(
-                "PowerShell exited before emitting its readiness marker\n{}\nstderr={:?}",
-                sandbox_log(codex_home.path()),
-                available_failure_output(&mut stderr_rx)
-            );
-        })
-        .await
-        .unwrap_or_else(|_| {
-            panic!(
-                "timed out waiting for PowerShell readiness marker\n{}\nstderr={:?}",
-                sandbox_log(codex_home.path()),
-                available_failure_output(&mut stderr_rx)
-            )
-        });
-
-        session
-            .signal(ProcessSignal::Interrupt)
-            .expect("interrupt should terminate the restricted-token process job");
-        let exit_code = timeout(Duration::from_secs(5), exit_rx)
-            .await
-            .unwrap_or_else(|_| panic!("timed out waiting for exit\n{}", sandbox_log(codex_home.path())))
-            .expect("interrupted process should report an exit code");
-        assert_eq!(exit_code, 1);
-    });
+#[tokio::test(flavor = "current_thread")]
+async fn legacy_non_tty_powershell_refuses_before_spawn() -> anyhow::Result<()> {
+    // No executable is launched: an unavailable PowerShell must not skip admission.
+    let pwsh = pwsh_path().unwrap_or_else(|| PathBuf::from("pwsh.exe"));
+    assert_legacy_session_refused(LegacySessionCase {
+        command: vec![
+            pwsh.display().to_string(),
+            "-NoProfile".to_string(),
+            "-Command".to_string(),
+            "Write-Output LEGACY-NONTTY-DIRECT; [System.Threading.ManualResetEvent]::new($false).WaitOne()".to_string(),
+        ],
+        timeout_ms: None,
+        tty: false,
+        stdin_open: false,
+        use_private_desktop: true,
+    })
+    .await
 }
 
 #[test]
@@ -865,9 +780,11 @@ fn legacy_capture_refuses_a_write_capable_policy_before_start() -> anyhow::Resul
     )
     .err()
     .ok_or_else(|| anyhow::anyhow!("legacy backend accepted an unsupported write policy"))?;
-    assert_eq!(
-        error.to_string(),
-        "write-capable filesystem policies require the elevated Windows sandbox"
+    assert!(
+        error
+            .downcast_ref::<crate::LegacyWindowsSandboxIsolationUnavailable>()
+            .is_some(),
+        "unexpected error: {error:#}"
     );
     Ok(())
 }
@@ -1119,174 +1036,55 @@ fn elevated_tty_job_terminates_and_preserves_descendants() {
     });
 }
 
-#[test]
-fn legacy_tty_powershell_emits_output_and_accepts_input() {
-    let Some(pwsh) = pwsh_path() else {
-        return;
-    };
-    let _guard = legacy_process_test_guard();
-    let runtime = current_thread_runtime();
-    runtime.block_on(async move {
-        let cwd = sandbox_cwd();
-        let codex_home = sandbox_home("legacy-tty-pwsh");
-        let diagnostic_started = Instant::now();
-        let _failure_diagnostics = FailureOnlyDiagnostics {
-            emit: || {
-                print_fixture_failure(
-                    codex_home.path(),
-                    /*workspace*/ None,
-                    diagnostic_started.elapsed(),
-                );
-            },
-        };
-        println!("tty pwsh codex_home={}", codex_home.path().display());
-        let permission_profile = PermissionProfile::read_only();
-        let spawned = spawn_windows_sandbox_session_legacy(
-            &permission_profile,
-            workspace_roots_for(cwd.as_path()).as_slice(),
-            codex_home.path(),
-            vec![
-                pwsh.display().to_string(),
-                "-NoLogo".to_string(),
-                "-NoProfile".to_string(),
-                "-NoExit".to_string(),
-                "-Command".to_string(),
-                "$PID; Write-Output ready".to_string(),
-            ],
-            cwd.as_path(),
-            powershell_test_environment(),
-            Some(10_000),
-            &[],
-            &[],
-            /*tty*/ true,
-            /*stdin_open*/ true,
-            /*use_private_desktop*/ true,
-        )
-        .await
-        .expect("spawn legacy tty powershell session");
-        println!("tty pwsh spawn returned");
-
-        let writer = spawned.session.writer_sender();
-        writer
-            .send(b"Write-Output second\n".to_vec())
-            .await
-            .expect("send second command");
-        writer
-            .send(b"exit\n".to_vec())
-            .await
-            .expect("send exit command");
-        spawned.session.close_stdin();
-
-        let (stdout, exit_code) =
-            collect_stdout_and_exit(spawned, codex_home.path(), Duration::from_secs(15)).await;
-        let stdout = String::from_utf8_lossy(&stdout);
-        assert_eq!(exit_code, 0, "stdout={stdout:?}");
-        assert!(stdout.contains("ready"), "stdout={stdout:?}");
-        assert!(stdout.contains("second"), "stdout={stdout:?}");
-    });
+#[tokio::test(flavor = "current_thread")]
+async fn legacy_tty_powershell_refuses_before_spawn() -> anyhow::Result<()> {
+    // No executable is launched: an unavailable PowerShell must not skip admission.
+    let pwsh = pwsh_path().unwrap_or_else(|| PathBuf::from("pwsh.exe"));
+    assert_legacy_session_refused(LegacySessionCase {
+        command: vec![
+            pwsh.display().to_string(),
+            "-NoLogo".to_string(),
+            "-NoProfile".to_string(),
+            "-NoExit".to_string(),
+            "-Command".to_string(),
+            "$PID; Write-Output ready".to_string(),
+        ],
+        timeout_ms: Some(10_000),
+        tty: true,
+        stdin_open: true,
+        use_private_desktop: true,
+    })
+    .await
 }
 
-#[test]
-#[ignore = "TODO: legacy ConPTY cmd.exe exits with STATUS_DLL_INIT_FAILED in CI"]
-fn legacy_tty_cmd_emits_output_and_accepts_input() {
-    let runtime = current_thread_runtime();
-    runtime.block_on(async move {
-        let cwd = sandbox_cwd();
-        let codex_home = sandbox_home("legacy-tty-cmd");
-        println!("tty cmd codex_home={}", codex_home.path().display());
-        let permission_profile = PermissionProfile::read_only();
-        let spawned = spawn_windows_sandbox_session_legacy(
-            &permission_profile,
-            workspace_roots_for(cwd.as_path()).as_slice(),
-            codex_home.path(),
-            vec![
-                "C:\\Windows\\System32\\cmd.exe".to_string(),
-                "/K".to_string(),
-                "echo ready".to_string(),
-            ],
-            cwd.as_path(),
-            HashMap::new(),
-            Some(10_000),
-            &[],
-            &[],
-            /*tty*/ true,
-            /*stdin_open*/ true,
-            /*use_private_desktop*/ true,
-        )
-        .await
-        .expect("spawn legacy tty cmd session");
-        println!("tty cmd spawn returned");
-
-        let writer = spawned.session.writer_sender();
-        writer
-            .send(b"echo second\n".to_vec())
-            .await
-            .expect("send second command");
-        writer
-            .send(b"exit\n".to_vec())
-            .await
-            .expect("send exit command");
-        spawned.session.close_stdin();
-
-        let (stdout, exit_code) =
-            collect_stdout_and_exit(spawned, codex_home.path(), Duration::from_secs(15)).await;
-        let stdout = String::from_utf8_lossy(&stdout);
-        assert_eq!(exit_code, 0, "stdout={stdout:?}");
-        assert!(stdout.contains("ready"), "stdout={stdout:?}");
-        assert!(stdout.contains("second"), "stdout={stdout:?}");
-    });
+#[tokio::test(flavor = "current_thread")]
+async fn legacy_tty_cmd_refuses_before_spawn() -> anyhow::Result<()> {
+    assert_legacy_session_refused(LegacySessionCase {
+        command: vec![
+            "C:\\Windows\\System32\\cmd.exe".to_string(),
+            "/K".to_string(),
+            "echo ready".to_string(),
+        ],
+        timeout_ms: Some(10_000),
+        tty: true,
+        stdin_open: true,
+        use_private_desktop: true,
+    })
+    .await
 }
 
-#[test]
-#[ignore = "TODO: legacy ConPTY cmd.exe exits with STATUS_DLL_INIT_FAILED in CI"]
-fn legacy_tty_cmd_default_desktop_emits_output_and_accepts_input() {
-    let runtime = current_thread_runtime();
-    runtime.block_on(async move {
-        let cwd = sandbox_cwd();
-        let codex_home = sandbox_home("legacy-tty-cmd-default-desktop");
-        println!(
-            "tty cmd default desktop codex_home={}",
-            codex_home.path().display()
-        );
-        let permission_profile = PermissionProfile::read_only();
-        let spawned = spawn_windows_sandbox_session_legacy(
-            &permission_profile,
-            workspace_roots_for(cwd.as_path()).as_slice(),
-            codex_home.path(),
-            vec![
-                "C:\\Windows\\System32\\cmd.exe".to_string(),
-                "/K".to_string(),
-                "echo ready".to_string(),
-            ],
-            cwd.as_path(),
-            HashMap::new(),
-            Some(10_000),
-            &[],
-            &[],
-            /*tty*/ true,
-            /*stdin_open*/ true,
-            /*use_private_desktop*/ false,
-        )
-        .await
-        .expect("spawn legacy tty cmd session");
-        println!("tty cmd default desktop spawn returned");
-
-        let writer = spawned.session.writer_sender();
-        writer
-            .send(b"echo second\n".to_vec())
-            .await
-            .expect("send second command");
-        writer
-            .send(b"exit\n".to_vec())
-            .await
-            .expect("send exit command");
-        spawned.session.close_stdin();
-
-        let (stdout, exit_code) =
-            collect_stdout_and_exit(spawned, codex_home.path(), Duration::from_secs(15)).await;
-        let stdout = String::from_utf8_lossy(&stdout);
-        assert_eq!(exit_code, 0, "stdout={stdout:?}");
-        assert!(stdout.contains("ready"), "stdout={stdout:?}");
-        assert!(stdout.contains("second"), "stdout={stdout:?}");
-    });
+#[tokio::test(flavor = "current_thread")]
+async fn legacy_tty_cmd_default_desktop_refuses_before_spawn() -> anyhow::Result<()> {
+    assert_legacy_session_refused(LegacySessionCase {
+        command: vec![
+            "C:\\Windows\\System32\\cmd.exe".to_string(),
+            "/K".to_string(),
+            "echo ready".to_string(),
+        ],
+        timeout_ms: Some(10_000),
+        tty: true,
+        stdin_open: true,
+        use_private_desktop: false,
+    })
+    .await
 }
