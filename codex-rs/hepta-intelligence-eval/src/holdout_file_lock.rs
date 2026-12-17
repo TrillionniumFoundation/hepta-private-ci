@@ -67,3 +67,7 @@ impl Drop for HoldoutFileLock {
         let _ = self.file.unlock();
     }
 }
+
+#[cfg(all(test, unix))]
+#[path = "holdout_file_lock_tests.rs"]
+mod tests;
