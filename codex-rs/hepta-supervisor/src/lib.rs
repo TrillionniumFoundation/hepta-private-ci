@@ -20,6 +20,8 @@ mod model;
 mod module_runtime;
 mod observation;
 mod process_deadline;
+mod process_exit_recovery;
+mod process_exit_witness;
 #[cfg(feature = "qualification")]
 mod qualification_faults;
 mod recovery;

@@ -17,7 +17,15 @@ pub(crate) struct ProcessLeaseRemoval {
     run_root: PathBuf,
     expected: ProcessLease,
     unlinked: bool,
-    failed_publication: bool,
+    failed_launch: bool,
+    initial_absence: InitialAbsence,
+}
+
+#[derive(Clone, Copy)]
+enum InitialAbsence {
+    Reject,
+    FailedPublication,
+    DurableExit,
 }
 
 impl ProcessLeaseRemoval {
@@ -26,7 +34,8 @@ impl ProcessLeaseRemoval {
             run_root: run_root.to_path_buf(),
             expected: expected.clone(),
             unlinked: false,
-            failed_publication: false,
+            failed_launch: false,
+            initial_absence: InitialAbsence::Reject,
         }
     }
 
@@ -34,15 +43,38 @@ impl ProcessLeaseRemoval {
     /// This witness remains in the same slot until that exact child exits.
     pub(crate) fn for_failed_publication(run_root: &Path, expected: &ProcessLease) -> Self {
         Self {
-            failed_publication: true,
+            failed_launch: true,
+            initial_absence: InitialAbsence::FailedPublication,
             ..Self::new(run_root, expected)
         }
     }
 
     pub(crate) fn is_unpublished_launch(&self) -> bool {
-        self.failed_publication
+        self.failed_launch
     }
 
+    /// This exact lease has a validated durable exit observation.
+    pub(crate) fn for_observed_exit(run_root: &Path, expected: &ProcessLease) -> Self {
+        Self {
+            initial_absence: InitialAbsence::DurableExit,
+            ..Self::new(run_root, expected)
+        }
+    }
+    /// The lease was published but its launch witness was not acknowledged.
+    /// Lifecycle cleanup is required; unexplained lease absence is still refused.
+    pub(crate) fn for_unacknowledged_launch(run_root: &Path, expected: &ProcessLease) -> Self {
+        Self {
+            failed_launch: true,
+            ..Self::new(run_root, expected)
+        }
+    }
+    pub(crate) fn absence_is_owned(&self) -> bool {
+        self.unlinked || !matches!(self.initial_absence, InitialAbsence::Reject)
+    }
+    /// Never forget a previous unlink when confirming its durable exit.
+    pub(crate) fn remember_durable_exit(&mut self) {
+        self.initial_absence = InitialAbsence::DurableExit;
+    }
     pub(crate) fn finish(
         &mut self,
         run_root: &Path,
@@ -83,7 +115,7 @@ impl ProcessLeaseRemoval {
                     }
                     std::fs::remove_file(lease_path(run_root))?;
                 }
-                None if self.failed_publication => {}
+                None if self.absence_is_owned() => {}
                 None => {
                     return Err(SupervisorError::CorruptLease(
                         "active process lease is missing".to_string(),

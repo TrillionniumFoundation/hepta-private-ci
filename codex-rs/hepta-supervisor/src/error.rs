@@ -6,13 +6,30 @@ use thiserror::Error;
 #[error("{message}")]
 pub struct ProcessDriverError {
     message: String,
+    no_child_created: bool,
 }
 
 impl ProcessDriverError {
     pub fn new(message: impl Into<String>) -> Self {
         Self {
             message: message.into(),
+            no_child_created: false,
         }
+    }
+
+    /// The failing spawn call is proven to have created no child.
+    ///
+    /// Use this only before a process is acquired. A failed signal or an
+    /// initialization error after creation cannot establish this guarantee.
+    pub fn before_spawn(message: impl Into<String>) -> Self {
+        Self {
+            message: message.into(),
+            no_child_created: true,
+        }
+    }
+
+    pub(crate) fn proves_no_spawn(&self) -> bool {
+        self.no_child_created
     }
 }
 

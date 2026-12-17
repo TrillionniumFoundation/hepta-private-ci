@@ -13,6 +13,11 @@ use crate::SupervisorEventKind;
 use crate::lease::PROCESS_LEASE_SCHEMA_VERSION;
 use crate::lease::ProcessLease;
 use crate::lease::ProcessLeaseRemoval;
+use crate::process_exit_recovery::fault as exit_witness_fault;
+use crate::process_exit_witness::ExitCleanup;
+use crate::process_exit_witness::ProcessExitObservationKind;
+use crate::process_exit_witness::ProcessExitWitnessPhase;
+use crate::process_exit_witness::{self};
 use crate::restart_budget::RestartBudgetError;
 use crate::runtime::AgentRuntime;
 use crate::runtime::AgentSlot;
@@ -329,44 +334,100 @@ impl<D: ProcessDriver> Supervisor<D> {
             .exit_lease_removal
             .as_ref()
             .is_some_and(ProcessLeaseRemoval::is_unpublished_launch);
-        slot.exit_lease_removal
-            .get_or_insert_with(|| ProcessLeaseRemoval::new(record.layout.run_root(), &lease))
-            .finish(record.layout.run_root(), &lease)?;
-        let mut generation = runtime.generation;
-        if unpublished_launch
-            && record.lifecycle.generation == runtime.generation
-            && record.lifecycle.lifecycle == AgentLifecycle::Starting
-        {
-            let failed = self.registry.compare_and_transition(
-                agent_id,
-                runtime.generation,
-                AgentLifecycle::Failed,
-            )?;
-            generation = failed.generation;
-            slot.event(
-                generation,
-                SupervisorEventKind::Lifecycle(AgentLifecycle::Failed),
-            );
-        } else if !fenced {
-            let target = match record.lifecycle.lifecycle {
-                AgentLifecycle::Starting
-                    if matches!(runtime.phase, RuntimePhase::AwaitingHealth { .. }) =>
+        let removal = slot
+            .exit_lease_removal
+            .get_or_insert_with(|| ProcessLeaseRemoval::new(record.layout.run_root(), &lease));
+        let current_witness =
+            process_exit_witness::read(record.layout.run_root()).map_err(exit_witness_fault)?;
+        let witness = match current_witness {
+            Some(witness)
+                if witness.matches_lease(&lease)
+                    && matches!(
+                        witness.phase,
+                        ProcessExitWitnessPhase::ExitObserved | ProcessExitWitnessPhase::Completed
+                    ) =>
+            {
+                if witness.exit() != Some(exit)
+                    || witness.observation_kind != Some(ProcessExitObservationKind::PolledExit)
+                {
+                    return Err(SupervisorError::CorruptLease(
+                        "exact durable exit changed during cleanup replay".to_string(),
+                    ));
+                }
+                process_exit_witness::observe(
+                    record.layout.run_root(),
+                    &lease,
+                    ProcessExitObservationKind::PolledExit,
+                    exit,
+                    witness
+                        .cleanup
+                        .expect("validated fixed cleanup observation"),
+                )
+                .map_err(exit_witness_fault)?
+            }
+            _ => {
+                let publication = match crate::lease::read_lease(record.layout.run_root())? {
+                    Some(actual) if actual == lease => {
+                        process_exit_witness::LeasePublication::Published
+                    }
+                    Some(_) => {
+                        return Err(SupervisorError::CorruptLease(
+                            "active process lease identity changed".to_string(),
+                        ));
+                    }
+                    None if removal.absence_is_owned() => {
+                        process_exit_witness::LeasePublication::BoundOnly
+                    }
+                    None => {
+                        return Err(SupervisorError::CorruptLease(
+                            "active process lease is missing".to_string(),
+                        ));
+                    }
+                };
+                process_exit_witness::ensure_bound_owner(
+                    record.layout.run_root(),
+                    &lease,
+                    publication,
+                )
+                .map_err(exit_witness_fault)?;
+                let lifecycle = if unpublished_launch
+                    && record.lifecycle.generation == runtime.generation
+                    && record.lifecycle.lifecycle == AgentLifecycle::Starting
                 {
                     Some(AgentLifecycle::Failed)
-                }
-                AgentLifecycle::Starting => Some(AgentLifecycle::Stopped),
-                AgentLifecycle::Running => Some(AgentLifecycle::Failed),
-                AgentLifecycle::Draining | AgentLifecycle::Failed => Some(AgentLifecycle::Stopped),
-                AgentLifecycle::Stopped => None,
-            };
-            if let Some(target) = target {
-                let next =
-                    self.registry
-                        .compare_and_transition(agent_id, runtime.generation, target)?;
-                generation = next.generation;
-                slot.event(next.generation, SupervisorEventKind::Lifecycle(target));
+                } else if fenced {
+                    None
+                } else {
+                    match record.lifecycle.lifecycle {
+                        AgentLifecycle::Starting
+                            if matches!(runtime.phase, RuntimePhase::AwaitingHealth { .. }) =>
+                        {
+                            Some(AgentLifecycle::Failed)
+                        }
+                        AgentLifecycle::Starting => Some(AgentLifecycle::Stopped),
+                        AgentLifecycle::Running => Some(AgentLifecycle::Failed),
+                        AgentLifecycle::Draining | AgentLifecycle::Failed => {
+                            Some(AgentLifecycle::Stopped)
+                        }
+                        AgentLifecycle::Stopped => None,
+                    }
+                };
+                process_exit_witness::observe(
+                    record.layout.run_root(),
+                    &lease,
+                    ProcessExitObservationKind::PolledExit,
+                    exit,
+                    ExitCleanup {
+                        generation: record.lifecycle.generation,
+                        lifecycle,
+                    },
+                )
+                .map_err(exit_witness_fault)?
             }
-        }
+        };
+        removal.remember_durable_exit();
+        removal.finish(record.layout.run_root(), &lease)?;
+        let generation = self.apply_exit_cleanup(agent_id, slot, &witness)?;
         if !runtime.fenced && fenced {
             slot.event(
                 runtime.generation,
@@ -376,6 +437,8 @@ impl<D: ProcessDriver> Supervisor<D> {
                 },
             );
         }
+        process_exit_witness::complete(record.layout.run_root(), &lease)
+            .map_err(exit_witness_fault)?;
         slot.event(generation, SupervisorEventKind::Exited(exit));
         slot.observed_exit = None;
         slot.exit_lease_removal = None;
