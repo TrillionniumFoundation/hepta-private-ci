@@ -1,0 +1,46 @@
+{
+  "schema": "hepta.bounded-odds.quantization.independent-static-review.v1",
+  "reviewer": "control_theory",
+  "status": "no_blocker_found_in_declared_scope",
+  "source": {
+    "bytes": 4585,
+    "sha256": "2a0a134881340d414b6ccfc70f289c587fee07cc6801d7ffe9034dfbe658dc6d",
+    "git_blob": "e5f9881eb2fd840dc5aebaa85a0525d074945d0b"
+  },
+  "proof": {
+    "bytes": 6299,
+    "sha256": "99d5abc9c866315c55088ac6e0e895eef075e615364462c800928d6c930fa103",
+    "git_blob": "cc8f57e164865b94dc454e368417bdab0e8abe4c"
+  },
+  "pin_manifest": "3afe38b643c3cba29d7efdf63d246064cee3803e",
+  "read_in_full": [
+    "source",
+    "proof",
+    "pin manifest"
+  ],
+  "checks": [
+    "Exact int/Fraction types, all five entries including inactive, nonnegative ordered endpoints and explicit bounded scale",
+    "Exact floor/ceil to u16; overflow rejects rather than clips or wraps",
+    "delta*T21(l) <= Texp3(q) <= delta*T20(u) by coordinate and odds monotonicity",
+    "Same-R point quantization <= delta; mixed-R interval retains a separate odds gap",
+    "Covering maxupper/65535 preserves u16 and adds at most sixteen denominator bits",
+    "Explicit all-zero scale and zero lower bound do not approve logarithm",
+    "Independently checked sharp K<=5 odds gap W/150, equality at one-low/four-high K5",
+    "Combined local width <= delta*maxlegal(u-l)+delta*spanlegal(l)/150"
+  ],
+  "actual_execution": [
+    "Git reads",
+    "JavaScript byte/hash identity checks"
+  ],
+  "not_performed": [
+    "Python AST/import/helper cases",
+    "HIA/native/VM",
+    "CDF/model/RNG"
+  ],
+  "not_claimed": [
+    "Provenance authentication or bounds_valid",
+    "Full Bellman coverage or shared85 realizability",
+    "Execution verification of unchanged native selectors"
+  ],
+  "remaining_blockers": []
+}
