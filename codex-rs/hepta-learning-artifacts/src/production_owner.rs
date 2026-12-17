@@ -472,11 +472,15 @@ impl StateCheckpointOwnerV1 {
         if self.tombstones.contains_key(&cell_id) {
             return Err(ProductionOwnerError::StateTombstoned(cell_id));
         }
-        let history = self.entries.entry(cell_id.clone()).or_default();
-        if let Some(existing) = history
-            .iter()
-            .find(|entry| entry.receipt.operation_id == operation_id)
-        {
+        // Validate against the immutable current state before ever creating
+        // a history entry. A rejected first commit must leave no ghost cell
+        // that can later be tombstoned or exported as a partial snapshot.
+        let history = self.entries.get(&cell_id);
+        if let Some(existing) = history.and_then(|history| {
+            history
+                .iter()
+                .find(|entry| entry.receipt.operation_id == operation_id)
+        }) {
             if existing.bytes == bytes
                 && existing.receipt.generation == generation
                 && existing.receipt.state_schema_digest == state_schema_digest
@@ -488,15 +492,16 @@ impl StateCheckpointOwnerV1 {
             }
             return Err(ProductionOwnerError::StateConflict(cell_id));
         }
-        let active_head = self
-            .active_heads
-            .get(&cell_id)
-            .copied()
-            .or_else(|| history.last().map(|entry| entry.receipt.state_digest));
+        let active_head = self.active_heads.get(&cell_id).copied().or_else(|| {
+            history.and_then(|history| history.last().map(|entry| entry.receipt.state_digest))
+        });
         if let Some(active_head) = active_head {
             let active_generation = history
-                .iter()
-                .find(|entry| entry.receipt.state_digest == active_head)
+                .and_then(|history| {
+                    history
+                        .iter()
+                        .find(|entry| entry.receipt.state_digest == active_head)
+                })
                 .map(|entry| entry.receipt.generation)
                 .ok_or(ProductionOwnerError::StateConflict(cell_id.clone()))?;
             // A byte-identical state can be committed in a newer generation.
@@ -504,9 +509,7 @@ impl StateCheckpointOwnerV1 {
             // older signed receipt with the same bytes must not reopen an old
             // generation after cutover or rollback.
             let highest_signed_generation = history
-                .iter()
-                .map(|entry| entry.receipt.generation)
-                .max()
+                .and_then(|history| history.iter().map(|entry| entry.receipt.generation).max())
                 .ok_or(ProductionOwnerError::StateConflict(cell_id.clone()))?;
             if predecessor_state_digest != active_head
                 || generation < active_generation
@@ -518,7 +521,7 @@ impl StateCheckpointOwnerV1 {
             return Err(ProductionOwnerError::StateConflict(cell_id));
         }
         let sequence = LogicalSequence::new(
-            u64::try_from(history.len())
+            u64::try_from(history.map_or(0, |history| history.len()))
                 .map_err(|_| ProductionOwnerError::InvalidSequence)?
                 .checked_add(1)
                 .ok_or(ProductionOwnerError::InvalidSequence)?,
@@ -542,10 +545,13 @@ impl StateCheckpointOwnerV1 {
         };
         receipt.receipt_digest = receipt.content_digest();
         receipt.signature = self.signing_key.sign(&receipt.signing_bytes()).to_bytes();
-        history.push(StateEntryV1 {
-            receipt: receipt.clone(),
-            bytes,
-        });
+        self.entries
+            .entry(receipt.cell_id.clone())
+            .or_default()
+            .push(StateEntryV1 {
+                receipt: receipt.clone(),
+                bytes,
+            });
         self.active_heads
             .insert(receipt.cell_id.clone(), receipt.state_digest);
         Ok(receipt)
@@ -572,6 +578,42 @@ impl StateCheckpointOwnerV1 {
             return Err(ProductionOwnerError::InvalidReceipt);
         }
         Ok(entry.bytes.clone())
+    }
+
+    /// Restore only the active state for serving. The ordinary `reload`
+    /// method can inspect historical signed bytes for audit/replay, but
+    /// production inference must never load a non-active predecessor or a
+    /// superseded generation simply because its signature is valid.
+    pub fn reload_active(
+        &self,
+        cell_id: &StableId,
+        receipt: &StateCommitReceiptV1,
+    ) -> Result<Vec<u8>, ProductionOwnerError> {
+        if self.tombstones.contains_key(cell_id) {
+            return Err(ProductionOwnerError::StateTombstoned(cell_id.clone()));
+        }
+        let active_digest = self
+            .active_heads
+            .get(cell_id)
+            .copied()
+            .ok_or_else(|| ProductionOwnerError::StateNotFound(cell_id.clone()))?;
+        let maximum_matching_generation = self
+            .entries
+            .get(cell_id)
+            .and_then(|history| {
+                history
+                    .iter()
+                    .filter(|entry| entry.receipt.state_digest == active_digest)
+                    .map(|entry| entry.receipt.generation)
+                    .max()
+            })
+            .ok_or_else(|| ProductionOwnerError::StateNotFound(cell_id.clone()))?;
+        if receipt.state_digest != active_digest
+            || receipt.generation != maximum_matching_generation
+        {
+            return Err(ProductionOwnerError::StateConflict(cell_id.clone()));
+        }
+        self.reload(cell_id, receipt)
     }
 
     pub fn rollback(
@@ -616,7 +658,12 @@ impl StateCheckpointOwnerV1 {
         host_evidence_digest: Option<Digest32>,
         observer_evidence_digest: Option<Digest32>,
     ) -> Result<StateTombstoneReceiptV1, ProductionOwnerError> {
-        if reason_digest.is_zero() || !self.entries.contains_key(&cell_id) {
+        if reason_digest.is_zero()
+            || !self
+                .entries
+                .get(&cell_id)
+                .is_some_and(|history| !history.is_empty())
+        {
             return Err(ProductionOwnerError::StateNotFound(cell_id));
         }
         if self.tombstones.contains_key(&cell_id) {

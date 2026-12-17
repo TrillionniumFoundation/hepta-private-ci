@@ -540,6 +540,11 @@ impl DurableMemoryReadStateOwnerV1 {
         self.require_durable_ready()?;
         let expected_snapshot =
             DurableStateOwnerV1::predecessor_for_snapshot(path.as_ref(), &self.state.snapshot())?;
+        if expected_snapshot.is_some() {
+            return Err(DurableMemoryReadStateOwnerErrorV1::Binding(
+                "initial checkpoint exists",
+            ));
+        }
         let mut candidate = self.clone();
         let receipt = candidate.seed_initial_state(
             operation_id,
@@ -602,7 +607,9 @@ impl DurableMemoryReadStateOwnerV1 {
         receipt: &StateCommitReceiptV1,
     ) -> Result<Vec<u8>, DurableMemoryReadStateOwnerErrorV1> {
         self.validate_receipt(receipt)?;
-        Ok(self.state.reload(&self.definition.cell_id, receipt)?)
+        Ok(self
+            .state
+            .reload_active(&self.definition.cell_id, receipt)?)
     }
 
     pub fn persist(
@@ -637,18 +644,38 @@ impl DurableMemoryReadStateOwnerV1 {
         owner_id: StableId,
         signing_key: SigningKey,
     ) -> Result<Self, DurableMemoryReadStateOwnerErrorV1> {
-        let snapshot = DurableStateOwnerV1::load(path.as_ref())?;
-        if !snapshot
+        // Reopen verifies signatures first. Inspect exactly that verified
+        // snapshot rather than an earlier unchecked read of the same path.
+        let owner = Self::new(definition, owner_id.clone(), signing_key.clone())?;
+        let state = DurableStateOwnerV1::reopen(path, owner_id, signing_key)?;
+        let snapshot = state.snapshot();
+        let active_head = snapshot
             .active_heads
             .iter()
-            .any(|(cell_id, _)| *cell_id == definition.cell_id)
+            .find(|(cell_id, _)| *cell_id == owner.definition.cell_id)
+            .map(|(_, digest)| *digest)
+            .ok_or(DurableMemoryReadStateOwnerErrorV1::Binding(
+                "active state head",
+            ))?;
+        let active_generation = snapshot
+            .entries
+            .iter()
+            .filter(|(receipt, _)| {
+                receipt.cell_id == owner.definition.cell_id && receipt.state_digest == active_head
+            })
+            .map(|(receipt, _)| receipt.generation)
+            .max();
+        if snapshot.active_heads.len() != 1
+            || snapshot.entries.iter().any(|(receipt, _)| {
+                receipt.cell_id != owner.definition.cell_id
+                    || receipt.state_schema_digest != owner.definition.state_schema_digest
+            })
+            || active_generation != Some(owner.definition.generation)
         {
             return Err(DurableMemoryReadStateOwnerErrorV1::Binding(
-                "active state head",
+                "checkpoint definition",
             ));
         }
-        let state = DurableStateOwnerV1::reopen(path, owner_id.clone(), signing_key.clone())?;
-        let owner = Self::new(definition, owner_id, signing_key)?;
         Ok(Self { state, ..owner })
     }
 
@@ -1092,11 +1119,46 @@ mod tests {
                 None,
             )
             .expect("successor");
-        let mut reopened = DurableMemoryReadStateOwnerV1::reopen(&path, definition, owner_id, key)
-            .expect("reopen");
+        let saved_digest = DurableStateOwnerV1::snapshot_digest(&path)
+            .expect("snapshot")
+            .expect("present");
+        assert!(
+            state_owner
+                .seed_initial_state_persisted(
+                    &path,
+                    id("memory-read.state.reseed"),
+                    b"foreign".to_vec(),
+                    None,
+                    None,
+                )
+                .is_err()
+        );
+        assert_eq!(
+            DurableStateOwnerV1::snapshot_digest(&path).expect("unchanged"),
+            Some(saved_digest),
+        );
+        let mut reopened = DurableMemoryReadStateOwnerV1::reopen(
+            &path,
+            definition.clone(),
+            owner_id.clone(),
+            key.clone(),
+        )
+        .expect("reopen");
         assert_eq!(
             reopened.reload(&successor).expect("reload"),
             b"initial-state"
+        );
+        let mut foreign = definition.clone();
+        foreign.cell_id = id("cell.foreign-memory-read");
+        assert!(
+            DurableMemoryReadStateOwnerV1::reopen(&path, foreign, owner_id.clone(), key.clone(),)
+                .is_err()
+        );
+        let mut future_generation = definition;
+        future_generation.generation = Generation::new(3).expect("generation");
+        assert!(
+            DurableMemoryReadStateOwnerV1::reopen(&path, future_generation, owner_id, key,)
+                .is_err()
         );
         reopened
             .rollback_persisted(&path, &initial)
@@ -1153,5 +1215,62 @@ mod tests {
         let mut self_evaluation = metrics;
         self_evaluation.evaluator_id = self_evaluation.proposer_id.clone();
         assert!(owner.record(&artifact, &profile, &self_evaluation).is_err());
+    }
+
+    #[test]
+    fn reopen_rejects_older_definition_for_byte_identical_new_generation() {
+        let mut original_definition = definition();
+        original_definition.generation = Generation::new(1).expect("generation");
+        let mut current_definition = original_definition.clone();
+        current_definition.generation = Generation::new(2).expect("generation");
+        let key = SigningKey::from_bytes(&[72; 32]);
+        let owner_id = id("owner.memory_read.generation-fence");
+        let mut state =
+            StateCheckpointOwnerV1::new(owner_id.clone(), key.clone()).expect("signed state owner");
+        let bytes = b"byte-identical-generation-state".to_vec();
+        let first = state
+            .commit(
+                id("operation.memory_read.generation.1"),
+                original_definition.cell_id.clone(),
+                original_definition.generation,
+                original_definition.state_schema_digest,
+                Digest32::ZERO,
+                bytes.clone(),
+                None,
+                None,
+            )
+            .expect("first generation");
+        let second = state
+            .commit(
+                id("operation.memory_read.generation.2"),
+                current_definition.cell_id.clone(),
+                current_definition.generation,
+                current_definition.state_schema_digest,
+                first.state_digest,
+                bytes.clone(),
+                None,
+                None,
+            )
+            .expect("same bytes next generation");
+        assert_eq!(first.state_digest, second.state_digest);
+        let directory = tempfile::tempdir().expect("temporary state directory");
+        let path = directory.path().join("state.snapshot");
+        DurableStateOwnerV1::persist(&path, &state.snapshot()).expect("signed snapshot");
+        assert!(matches!(
+            DurableMemoryReadStateOwnerV1::reopen(
+                &path,
+                original_definition,
+                owner_id.clone(),
+                key.clone(),
+            ),
+            Err(DurableMemoryReadStateOwnerErrorV1::Binding(
+                "checkpoint definition"
+            ))
+        ));
+        let reopened =
+            DurableMemoryReadStateOwnerV1::reopen(&path, current_definition, owner_id, key)
+                .expect("current generation reopen");
+        assert_eq!(reopened.reload(&second).expect("current bytes"), bytes);
+        assert!(reopened.reload(&first).is_err());
     }
 }

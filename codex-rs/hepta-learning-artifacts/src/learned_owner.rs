@@ -265,6 +265,11 @@ impl DurableLearnedRoleOwnerV1 {
         self.require_durable_ready()?;
         let expected_snapshot =
             DurableStateOwnerV1::predecessor_for_snapshot(path.as_ref(), &self.state.snapshot())?;
+        if expected_snapshot.is_some() {
+            return Err(DurableLearnedRoleOwnerErrorV1::Binding(
+                "initial checkpoint exists",
+            ));
+        }
         let mut candidate = self.clone();
         let receipt = candidate.seed_initial_state(
             operation_id,
@@ -286,7 +291,9 @@ impl DurableLearnedRoleOwnerV1 {
         {
             return Err(DurableLearnedRoleOwnerErrorV1::Binding("state receipt"));
         }
-        Ok(self.state.reload(&self.definition.cell_id, receipt)?)
+        Ok(self
+            .state
+            .reload_active(&self.definition.cell_id, receipt)?)
     }
 
     pub fn persist(
@@ -323,6 +330,35 @@ impl DurableLearnedRoleOwnerV1 {
     ) -> Result<Self, DurableLearnedRoleOwnerErrorV1> {
         let owner = Self::new(definition, owner_id.clone(), signing_key.clone())?;
         let state = DurableStateOwnerV1::reopen(path, owner_id, signing_key)?;
+        let snapshot = state.snapshot();
+        // A valid signature does not make a checkpoint belong to this cell.
+        // Never attach another role's or generation's durable state merely
+        // because it was signed by an otherwise trusted checkpoint owner.
+        let active_head = snapshot
+            .active_heads
+            .iter()
+            .find(|(cell_id, _)| *cell_id == owner.definition.cell_id)
+            .map(|(_, digest)| *digest)
+            .ok_or(DurableLearnedRoleOwnerErrorV1::Binding("active state head"))?;
+        let active_generation = snapshot
+            .entries
+            .iter()
+            .filter(|(receipt, _)| {
+                receipt.cell_id == owner.definition.cell_id && receipt.state_digest == active_head
+            })
+            .map(|(receipt, _)| receipt.generation)
+            .max();
+        if snapshot.active_heads.len() != 1
+            || snapshot.entries.iter().any(|(receipt, _)| {
+                receipt.cell_id != owner.definition.cell_id
+                    || receipt.state_schema_digest != owner.definition.state_schema_digest
+            })
+            || active_generation != Some(owner.definition.generation)
+        {
+            return Err(DurableLearnedRoleOwnerErrorV1::Binding(
+                "checkpoint definition",
+            ));
+        }
         Ok(Self { state, ..owner })
     }
 
@@ -336,8 +372,13 @@ impl DurableLearnedRoleOwnerV1 {
         receipt: &StateCommitReceiptV1,
     ) -> Result<Vec<u8>, DurableLearnedRoleOwnerErrorV1> {
         self.require_durable_ready()?;
-        if receipt.cell_id != self.definition.cell_id {
-            return Err(DurableLearnedRoleOwnerErrorV1::Binding("rollback cell"));
+        if receipt.cell_id != self.definition.cell_id
+            || receipt.generation != self.definition.generation
+            || receipt.state_schema_digest != self.definition.state_schema_digest
+        {
+            return Err(DurableLearnedRoleOwnerErrorV1::Binding(
+                "rollback definition",
+            ));
         }
         Ok(self.state.rollback(&self.definition.cell_id, receipt)?)
     }
@@ -499,13 +540,106 @@ mod tests {
         let path = std::env::temp_dir().join(format!("hepta-role-state-{}", std::process::id()));
         let _ = std::fs::remove_file(&path);
         owner.persist(&path).expect("persist");
-        let reopened =
-            DurableLearnedRoleOwnerV1::reopen(path.clone(), definition, id("owner.rep"), key)
-                .expect("reopen");
+        let saved_digest = DurableStateOwnerV1::snapshot_digest(&path)
+            .expect("snapshot")
+            .expect("present");
+        let mut fresh_instance =
+            DurableLearnedRoleOwnerV1::new(definition.clone(), id("owner.rep"), key.clone())
+                .expect("fresh");
+        assert!(
+            fresh_instance
+                .seed_initial_state_persisted(
+                    &path,
+                    id("op.rep.reseed"),
+                    b"foreign-genesis".to_vec(),
+                    None,
+                    None,
+                )
+                .is_err()
+        );
+        assert_eq!(
+            DurableStateOwnerV1::snapshot_digest(&path).expect("unchanged"),
+            Some(saved_digest),
+        );
+        let reopened = DurableLearnedRoleOwnerV1::reopen(
+            path.clone(),
+            definition.clone(),
+            id("owner.rep"),
+            key.clone(),
+        )
+        .expect("reopen");
         assert_eq!(
             reopened.reload(&receipt).expect("reloaded"),
             b"representation-state-v1"
         );
+        let mut foreign = definition.clone();
+        foreign.cell_id = id("cell.foreign");
+        assert!(
+            DurableLearnedRoleOwnerV1::reopen(&path, foreign, id("owner.rep"), key.clone(),)
+                .is_err()
+        );
+        let mut next_generation = definition;
+        next_generation.generation = Generation::new(2).expect("generation");
+        assert!(
+            DurableLearnedRoleOwnerV1::reopen(&path, next_generation, id("owner.rep"), key,)
+                .is_err()
+        );
         let _ = std::fs::remove_file(path);
+    }
+
+    #[test]
+    fn reopen_rejects_older_definition_for_byte_identical_new_generation() {
+        let mut original_definition = definition();
+        original_definition.generation = Generation::new(1).expect("generation");
+        let mut current_definition = original_definition.clone();
+        current_definition.generation = Generation::new(2).expect("generation");
+        let key = SigningKey::from_bytes(&[71; 32]);
+        let owner_id = id("owner.learned.generation-fence");
+        let mut state =
+            StateCheckpointOwnerV1::new(owner_id.clone(), key.clone()).expect("signed state owner");
+        let bytes = b"byte-identical-generation-state".to_vec();
+        let first = state
+            .commit(
+                id("operation.learned.generation.1"),
+                original_definition.cell_id.clone(),
+                original_definition.generation,
+                original_definition.state_schema_digest,
+                Digest32::ZERO,
+                bytes.clone(),
+                None,
+                None,
+            )
+            .expect("first generation");
+        let second = state
+            .commit(
+                id("operation.learned.generation.2"),
+                current_definition.cell_id.clone(),
+                current_definition.generation,
+                current_definition.state_schema_digest,
+                first.state_digest,
+                bytes.clone(),
+                None,
+                None,
+            )
+            .expect("same bytes next generation");
+        assert_eq!(first.state_digest, second.state_digest);
+        let directory = tempfile::tempdir().expect("temporary state directory");
+        let path = directory.path().join("state.snapshot");
+        DurableStateOwnerV1::persist(&path, &state.snapshot()).expect("signed snapshot");
+        assert!(matches!(
+            DurableLearnedRoleOwnerV1::reopen(
+                &path,
+                original_definition,
+                owner_id.clone(),
+                key.clone(),
+            ),
+            Err(DurableLearnedRoleOwnerErrorV1::Binding(
+                "checkpoint definition"
+            ))
+        ));
+        let reopened = DurableLearnedRoleOwnerV1::reopen(&path, current_definition, owner_id, key)
+            .expect("current generation reopen");
+        assert_eq!(reopened.reload(&second).expect("current bytes"), bytes);
+        assert!(reopened.reload(&first).is_err());
     }
 }

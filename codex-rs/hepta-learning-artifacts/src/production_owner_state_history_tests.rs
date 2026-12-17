@@ -303,3 +303,100 @@ fn reopen_rejects_a_validly_signed_generation_downgrade() {
         Err(ProductionOwnerError::InvalidReceipt)
     ));
 }
+
+#[test]
+fn rejected_first_commit_does_not_create_a_ghost_cell() {
+    let key = SigningKey::from_bytes(&[57; 32]);
+    let cell = id("cell.never-committed");
+    let mut owner = StateCheckpointOwnerV1::new(id("state.owner.ghost"), key).expect("owner");
+    assert_eq!(
+        owner.commit(
+            id("operation.rejected"),
+            cell.clone(),
+            Generation::new(1).expect("generation"),
+            Digest32::of_bytes(b"schema"),
+            Digest32::of_bytes(b"missing-parent"),
+            b"state".to_vec(),
+            None,
+            None,
+        ),
+        Err(ProductionOwnerError::StateConflict(cell.clone()))
+    );
+    assert!(owner.snapshot().entries.is_empty());
+    assert!(owner.snapshot().active_heads.is_empty());
+    assert_eq!(
+        owner.tombstone(
+            cell.clone(),
+            Generation::new(1).expect("generation"),
+            Digest32::of_bytes(b"reason"),
+        ),
+        Err(ProductionOwnerError::StateNotFound(cell))
+    );
+}
+
+#[test]
+fn serving_reload_requires_current_state_and_current_generation() {
+    let key = SigningKey::from_bytes(&[58; 32]);
+    let cell = id("cell.active-only");
+    let schema = Digest32::of_bytes(b"schema");
+    let gen1 = Generation::new(1).expect("generation");
+    let gen2 = Generation::new(2).expect("generation");
+    let mut owner = StateCheckpointOwnerV1::new(id("state.owner.active-only"), key).expect("owner");
+    let first = owner
+        .commit(
+            id("operation.active.1"),
+            cell.clone(),
+            gen1,
+            schema,
+            Digest32::ZERO,
+            b"first".to_vec(),
+            None,
+            None,
+        )
+        .expect("first");
+    let second = owner
+        .commit(
+            id("operation.active.2"),
+            cell.clone(),
+            gen1,
+            schema,
+            first.state_digest,
+            b"second".to_vec(),
+            None,
+            None,
+        )
+        .expect("second");
+    assert_eq!(
+        owner.reload_active(&cell, &second).expect("current"),
+        b"second"
+    );
+    assert_eq!(
+        owner.reload_active(&cell, &first),
+        Err(ProductionOwnerError::StateConflict(cell.clone()))
+    );
+    owner.rollback(&cell, &first).expect("rollback");
+    assert_eq!(
+        owner.reload_active(&cell, &first).expect("rollback head"),
+        b"first"
+    );
+    let third = owner
+        .commit(
+            id("operation.active.3"),
+            cell.clone(),
+            gen2,
+            schema,
+            first.state_digest,
+            b"first".to_vec(),
+            None,
+            None,
+        )
+        .expect("same bytes next generation");
+    assert_eq!(
+        owner.reload_active(&cell, &third).expect("latest gen"),
+        b"first"
+    );
+    assert_eq!(
+        owner.reload_active(&cell, &first),
+        Err(ProductionOwnerError::StateConflict(cell))
+    );
+}
