@@ -1,0 +1,1201 @@
+{
+  "purpose": "Exact historical source retention and fresh runtime implementation review. Integration/ref status and later CI status are recorded separately.",
+  "authorized_source_heads_only": [
+    "9b8be51d96adb331c695a62b351c179e90798434",
+    "df2c42a04c20cf3d9ba741a97cfbf0a5d92e48e4",
+    "e99ac7a1694ec6554375c6c8e46dc19f97186a0f"
+  ],
+  "old_pair_review_reused": false,
+  "final_runtime_manifest_sha256": "6b74b5dd2a7357861030a6255791f285c6794a998383098914d05fc86358a280",
+  "runtime_implementation_files": [
+    {
+      "path": "codex-rs/hepta-supervisor/src/driver.rs",
+      "mode": "100644",
+      "type": "blob",
+      "input_blob": "dc6257b501e9e652971c3b4444734247e1e16949",
+      "blob": "38949411ac5a06c6896e5724c7fc9affb8988e83",
+      "sha256": "c9ea424fcde7a55b1fda4d92781422d4c1f9fe9d03ae394ebb630e6c12ca6997"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/error.rs",
+      "mode": "100644",
+      "type": "blob",
+      "input_blob": "65c1977fb7404c8128059efda6a3d51291b6b3a8",
+      "blob": "c8626ccae22467efe0870f51aeb660fa29eb9155",
+      "sha256": "7a288c8d5566352906a7fce23eacbe5c4965880c2f63621d8d51e1fb126c4594"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/lease_removal.rs",
+      "mode": "100644",
+      "type": "blob",
+      "input_blob": "bc5087d64cecba2f0e65cf6e14d3bce6a85b71ed",
+      "blob": "df2bd2131bd500dac19806a6431ede8c66a7a5a7",
+      "sha256": "f6809730d3e2f2894404bdf8985427a5e5d9bf358330d2c36f9e30c88dd6af58"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/lib.rs",
+      "mode": "100644",
+      "type": "blob",
+      "input_blob": "e6d82b97433d941911f161092a9f8fe733a5eb64",
+      "blob": "f7a4d602634d1d0d250b5ff14ef88f85b088ff77",
+      "sha256": "d70adf8ed271d926d01cd7f56846385cab2b095660f80920aa989c0b35512a41"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/process_exit_diagnostic_tests.rs",
+      "mode": "100644",
+      "type": "blob",
+      "input_blob": null,
+      "blob": "f4d0180e4704bb930ad2b2a0b768c1e92811db2f",
+      "sha256": "40f6643aed641aa3cc44f7925697747a2a5fddb399dd8a071a216dcbd4dcd3e8"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/process_exit_record.rs",
+      "mode": "100644",
+      "type": "blob",
+      "input_blob": null,
+      "blob": "fceae92c5d125e7519fe06507a08d0e9df31909f",
+      "sha256": "7e5ab7d7494706a5c39f31ae023ec43937d16d0ffdb4aa95155e55c36800c84d"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/process_exit_recovery.rs",
+      "mode": "100644",
+      "type": "blob",
+      "input_blob": null,
+      "blob": "101567a4e3e6a1e890e1d19e9329a26660117df2",
+      "sha256": "f26ea5986219b55f49a7e8a4de5295a08376cae01aee0bf595e3b94a72a138e7"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/process_exit_recovery_tests.rs",
+      "mode": "100644",
+      "type": "blob",
+      "input_blob": null,
+      "blob": "aa83b4359eded45ac19bebc0f9f7691f511954bb",
+      "sha256": "c454a5e8b040d6583fdba061defbbc95024d94114056de3ab045e45b9588c5e4"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/process_exit_store.rs",
+      "mode": "100644",
+      "type": "blob",
+      "input_blob": null,
+      "blob": "260fff4688de32a48cb2aa97ed6737f539eaf50c",
+      "sha256": "0b6ba3bd753b39253d2a6ddbc83ad10a02c63158b0a7e80206612f27f75146e9"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/process_exit_witness.rs",
+      "mode": "100644",
+      "type": "blob",
+      "input_blob": null,
+      "blob": "0284a281df34e08aec18d44b0ef2603804f3242f",
+      "sha256": "dd32d6347047df0837fc07df8fb3e9a17f71723de57571469739ea90fb954b4a"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/process_exit_witness_tests.rs",
+      "mode": "100644",
+      "type": "blob",
+      "input_blob": null,
+      "blob": "b61ce18d97d7737398673d9da9c451c2fd8a644b",
+      "sha256": "1328aae7f3255cdde931112ad4a892a567956882b24761e3377664b2efbaa3c6"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/process_launch_failure_tests.rs",
+      "mode": "100644",
+      "type": "blob",
+      "input_blob": null,
+      "blob": "f9b506ba98ecffa025323cb23e927a75a8f365e3",
+      "sha256": "4bf9ca8e101702bb65006f80f430bf50ab3ccea2953302aa5df1d6efc02d28b5"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/recovery.rs",
+      "mode": "100644",
+      "type": "blob",
+      "input_blob": "abb275173b18ce0050409bd66a21f6c4004d9db8",
+      "blob": "813d20a685e4e577c3857f19947b0e97182eb263",
+      "sha256": "09ae32691bb98c3a24d00492e2640cf72264993455e1166cdfa223e75ec28d4d"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/recovery_diagnostics.rs",
+      "mode": "100644",
+      "type": "blob",
+      "input_blob": "552e295b1322958b1dcfa33fea1d1ecd6ae23c0a",
+      "blob": "4c40591f3a3e827277fec1a1eabc785ee04bdfd8",
+      "sha256": "3c3a2c908e09b65e66d84083f8fbb4e0b80fd978b934fc1799e7896e3e3e7f5e"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/supervisor.rs",
+      "mode": "100644",
+      "type": "blob",
+      "input_blob": "ecf5c86f2aabf221da59176cc94cb90c832d059c",
+      "blob": "8d2dba90cea8828a9d2c28a4f62bedbbefb16f2a",
+      "sha256": "a2473d8503bc159714ce5fd65493177d6a7ced4f9826505704e2a99eec3169aa"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/supervisor_tests.rs",
+      "mode": "100644",
+      "type": "blob",
+      "input_blob": "f99ce3a837bb043b844c700e47fbb5923f57b2aa",
+      "blob": "18c56fcff65fdec2d7f0d17daf650024e205df93",
+      "sha256": "a7e5404d64ef248d2ac4c709d358543867d47c968ca0007cf62f33d5b17832e8"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/tick.rs",
+      "mode": "100644",
+      "type": "blob",
+      "input_blob": "229d83309a06acea5efd31c21bb8e2d2fa096087",
+      "blob": "787831cbbd8a9de9c59a0f019c482ccb524bfc3c",
+      "sha256": "ef1468c13f1c0339dfd3a0c9044e6bf8dac77e01d11944e49a2a32c617fcb219"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/unix.rs",
+      "mode": "100644",
+      "type": "blob",
+      "input_blob": "5917f9ff8320c63fa4a8e46b4c940a2b86a84fad",
+      "blob": "5f4df48df1c8cd7b16d27d2dbcf59dc16042433e",
+      "sha256": "4e54bcccc3ec405257cefea38f8886ce0a6b8623896ba64e75b2be76eb4d5c3a"
+    }
+  ],
+  "native_validation": {
+    "host": "native macOS",
+    "toolchain": "1.99.0",
+    "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
+    "rustfmt": "rustfmt 1.10.0-stable (b940084d7e 2026-09-28)",
+    "argv": [
+      "/opt/homebrew/bin/just",
+      "test",
+      "--locked",
+      "-p",
+      "codex-hepta-supervisor"
+    ],
+    "exit": 0,
+    "nextest_run_id": "0a1de6f6-def5-416d-aacb-3c552f1dfe23",
+    "passed": 212,
+    "skipped": 1,
+    "nextest_seconds": 524.125,
+    "total_seconds": 592.869,
+    "hol_256_instances_seconds": 414.541,
+    "job": "1a284a61b84-774e-26b7",
+    "tested_review_manifest_sha256": "14d41ad6ecf951e09dd0ac63281293b22c46687c20dfa4435fb754f0013e84cf"
+  },
+  "final_fix_fmt": {
+    "job": "1a284b0fe48-774e-2757",
+    "fix_exit": 0,
+    "fmt_exit": 0,
+    "outside_scope_restored": 3,
+    "only_change_after_tests": "A redundant clone of a test-only ProcessIdentity moved into the fake state was removed; no production bytes or assertions changed.",
+    "optional_tests_after_final_fmt": false
+  },
+  "validation_boundary": "Actual native macOS Rust 1.99.0 nextest run. Publication faults are deterministic injections over real files; daemon-loss cuts reconstruct the supervisor from persisted state. No physical power-cut, Linux runtime, Windows runtime, or old workflow execution is claimed.",
+  "source_materialization": {
+    "status": "Read-only inactive archive proposal; nothing uploaded",
+    "authorized_source_heads_only": [
+      "9b8be51d96adb331c695a62b351c179e90798434",
+      "df2c42a04c20cf3d9ba741a97cfbf0a5d92e48e4",
+      "e99ac7a1694ec6554375c6c8e46dc19f97186a0f"
+    ],
+    "sources": [
+      {
+        "source": "9b8be51d96adb331c695a62b351c179e90798434",
+        "source_refs": [
+          "ops/runtime-supervisor-phase2-source-validate-20260930"
+        ],
+        "archive_entries": [
+          {
+            "source_path": ".github/runtime-supervisor/phase2_patch.b64",
+            "path": "qualification/rust-source-retention/phase2/9b8be51d96adb331c695a62b351c179e90798434/.github/runtime-supervisor/phase2_patch.b64",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a16aff82b9e08127ceffcf0d9a45ab50a2e6dfcf",
+            "sha256": "b4ef97e4a1593e3979c3886e76838285140da39fc19bc82fb87300e690128842",
+            "bytes": 12828
+          },
+          {
+            "source_path": ".github/workflows/runtime-supervisor-phase2-source-validation.yml",
+            "path": "qualification/rust-source-retention/phase2/9b8be51d96adb331c695a62b351c179e90798434/.github/workflows/runtime-supervisor-phase2-source-validation.yml",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "0664a580ae6bea5211e1149984dadca227df3265",
+            "sha256": "6c31a53c266991f2303c837f23fc6582298488d4087c9d0bb14e803ec1e4eb1c",
+            "bytes": 3702
+          }
+        ]
+      },
+      {
+        "source": "df2c42a04c20cf3d9ba741a97cfbf0a5d92e48e4",
+        "source_refs": [
+          "ops/runtime-supervisor-phase2-patch-inspect-20260930"
+        ],
+        "archive_entries": [
+          {
+            "source_path": ".github/runtime-supervisor/phase2_patch.b64",
+            "path": "qualification/rust-source-retention/phase2/df2c42a04c20cf3d9ba741a97cfbf0a5d92e48e4/.github/runtime-supervisor/phase2_patch.b64",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a16aff82b9e08127ceffcf0d9a45ab50a2e6dfcf",
+            "sha256": "b4ef97e4a1593e3979c3886e76838285140da39fc19bc82fb87300e690128842",
+            "bytes": 12828
+          },
+          {
+            "source_path": ".github/workflows/runtime-supervisor-phase2-patch-inspection.yml",
+            "path": "qualification/rust-source-retention/phase2/df2c42a04c20cf3d9ba741a97cfbf0a5d92e48e4/.github/workflows/runtime-supervisor-phase2-patch-inspection.yml",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1930e3242c1f7d92315693a064835bd3613fad95",
+            "sha256": "236bd83e80cc15f2bd40d1b3b3172d5c38f0b9e1c1b933bdfaf719d8cb08378e",
+            "bytes": 1549
+          }
+        ]
+      },
+      {
+        "source": "e99ac7a1694ec6554375c6c8e46dc19f97186a0f",
+        "source_refs": [
+          "ops/runtime-supervisor-phase2-materialize-clean-20260930"
+        ],
+        "archive_entries": [
+          {
+            "source_path": ".github/runtime-supervisor/phase2_patch.b64",
+            "path": "qualification/rust-source-retention/phase2/e99ac7a1694ec6554375c6c8e46dc19f97186a0f/.github/runtime-supervisor/phase2_patch.b64",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a16aff82b9e08127ceffcf0d9a45ab50a2e6dfcf",
+            "sha256": "b4ef97e4a1593e3979c3886e76838285140da39fc19bc82fb87300e690128842",
+            "bytes": 12828
+          },
+          {
+            "source_path": ".github/workflows/runtime-supervisor-phase2-clean-materializer.yml",
+            "path": "qualification/rust-source-retention/phase2/e99ac7a1694ec6554375c6c8e46dc19f97186a0f/.github/workflows/runtime-supervisor-phase2-clean-materializer.yml",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3f70a0d677c4cb6f985ef5c8f9a769f04250d4da",
+            "sha256": "99ca78ea920a33f4f26d1b9671cc3a67c98431588f02f035662283dcdfeaa6d2",
+            "bytes": 4749
+          }
+        ]
+      }
+    ],
+    "materialization_proof": [
+      {
+        "base": "fc1d42bb57c015fcdb62b52ee67d6e2bc1a5b438",
+        "receipt_sha256": "50613ada9926432f345446dacc7771b680ce2ec7b219969cdee165a80af00055",
+        "literal_operations": 21,
+        "all_match_counts_one": true,
+        "sources": [
+          {
+            "path": "codex-rs/hepta-supervisor/src/lib.rs",
+            "base_state": [
+              "100644",
+              "blob",
+              "24d46e61f15883763b2eb9c9551d6babe7bef189"
+            ],
+            "materialized_state": [
+              "100644",
+              "blob",
+              "46248f757b01851063630c97be24cb01cd80d458"
+            ],
+            "sha256": "55a5ec96d32eadf11a53fa76d23925aaf5aab0b1b5a8465c22aec3eb4fe2000c",
+            "bytes": 9644
+          },
+          {
+            "path": "codex-rs/hepta-supervisor/src/process_exit_witness.rs",
+            "base_state": null,
+            "materialized_state": [
+              "100644",
+              "blob",
+              "497233e62d4b6d05b47ef4362a0d301fcddf470d"
+            ],
+            "sha256": "f8d67293d4daf472dfe5aeb1a44197513e2007c766c2c0a13c8699bda11decad",
+            "bytes": 24756
+          },
+          {
+            "path": "codex-rs/hepta-supervisor/src/recovery.rs",
+            "base_state": [
+              "100644",
+              "blob",
+              "238cfac1b35764e0a3b05cf5eb5ec2054e9854f2"
+            ],
+            "materialized_state": [
+              "100644",
+              "blob",
+              "ca01b7be83897cb2cd91fa6cd73758f8bf91c6be"
+            ],
+            "sha256": "1e5dbe0fa2d7452adf0511cf239ac95bb3f5ce47763c427b6f1a76dbf168bff1",
+            "bytes": 37760
+          },
+          {
+            "path": "codex-rs/hepta-supervisor/src/recovery_diagnostics.rs",
+            "base_state": [
+              "100644",
+              "blob",
+              "b7f22384ddb2b1e4dc03ccef0e3155dd43bde928"
+            ],
+            "materialized_state": [
+              "100644",
+              "blob",
+              "c304c61cca8eb98f3e0ca2119d5cb19ec7e5a997"
+            ],
+            "sha256": "11fb93d53cbae0953c217f10437f80e7f4f12d2adcf81436c20584f2919eb81f",
+            "bytes": 17904
+          },
+          {
+            "path": "codex-rs/hepta-supervisor/src/restart_lineage.rs",
+            "base_state": [
+              "100644",
+              "blob",
+              "fcd1f790b5c7c98b1fbe4c19948f433db9064e6a"
+            ],
+            "materialized_state": [
+              "100644",
+              "blob",
+              "ec613cc910442ea2c9dc84815cbc9f64e9687c30"
+            ],
+            "sha256": "7642adb117be131929735948d5e9e1490ec4891c39d2809e2ba77ff87c75c1f8",
+            "bytes": 26477
+          },
+          {
+            "path": "codex-rs/hepta-supervisor/src/supervisor.rs",
+            "base_state": [
+              "100644",
+              "blob",
+              "f854f1a0c40024a5fe01ea42b5139d8c77bfc778"
+            ],
+            "materialized_state": [
+              "100644",
+              "blob",
+              "285ee54a069f4caea49f19c2dcd98882f863b8d1"
+            ],
+            "sha256": "40c508a67e882b73692b01249674c84d1a1e00d207b02aa39c7a89d353719a2b",
+            "bytes": 50433
+          },
+          {
+            "path": "codex-rs/hepta-supervisor/src/tick.rs",
+            "base_state": [
+              "100644",
+              "blob",
+              "e011d43df00254387359697a947260bdf52d7f93"
+            ],
+            "materialized_state": [
+              "100644",
+              "blob",
+              "a70ae45d9ab129b224b0ecf16a36f0193016cad3"
+            ],
+            "sha256": "180a2c1fe463db4c928cf1c3bf52d414517b680d88f337064015c619a45b13b5",
+            "bytes": 23300
+          }
+        ]
+      },
+      {
+        "base": "67f8c21b8b687d4e3ed1876dd782f2fde98ce7fd",
+        "receipt_sha256": "df9fb3498a9b9de78b2775379e819cf2e663907a9da22a2db5c4b856ade2ea9d",
+        "literal_operations": 21,
+        "all_match_counts_one": true,
+        "sources": [
+          {
+            "path": "codex-rs/hepta-supervisor/src/lib.rs",
+            "base_state": [
+              "100644",
+              "blob",
+              "24d46e61f15883763b2eb9c9551d6babe7bef189"
+            ],
+            "materialized_state": [
+              "100644",
+              "blob",
+              "46248f757b01851063630c97be24cb01cd80d458"
+            ],
+            "sha256": "55a5ec96d32eadf11a53fa76d23925aaf5aab0b1b5a8465c22aec3eb4fe2000c",
+            "bytes": 9644
+          },
+          {
+            "path": "codex-rs/hepta-supervisor/src/process_exit_witness.rs",
+            "base_state": null,
+            "materialized_state": [
+              "100644",
+              "blob",
+              "497233e62d4b6d05b47ef4362a0d301fcddf470d"
+            ],
+            "sha256": "f8d67293d4daf472dfe5aeb1a44197513e2007c766c2c0a13c8699bda11decad",
+            "bytes": 24756
+          },
+          {
+            "path": "codex-rs/hepta-supervisor/src/recovery.rs",
+            "base_state": [
+              "100644",
+              "blob",
+              "238cfac1b35764e0a3b05cf5eb5ec2054e9854f2"
+            ],
+            "materialized_state": [
+              "100644",
+              "blob",
+              "ca01b7be83897cb2cd91fa6cd73758f8bf91c6be"
+            ],
+            "sha256": "1e5dbe0fa2d7452adf0511cf239ac95bb3f5ce47763c427b6f1a76dbf168bff1",
+            "bytes": 37760
+          },
+          {
+            "path": "codex-rs/hepta-supervisor/src/recovery_diagnostics.rs",
+            "base_state": [
+              "100644",
+              "blob",
+              "b7f22384ddb2b1e4dc03ccef0e3155dd43bde928"
+            ],
+            "materialized_state": [
+              "100644",
+              "blob",
+              "c304c61cca8eb98f3e0ca2119d5cb19ec7e5a997"
+            ],
+            "sha256": "11fb93d53cbae0953c217f10437f80e7f4f12d2adcf81436c20584f2919eb81f",
+            "bytes": 17904
+          },
+          {
+            "path": "codex-rs/hepta-supervisor/src/restart_lineage.rs",
+            "base_state": [
+              "100644",
+              "blob",
+              "fcd1f790b5c7c98b1fbe4c19948f433db9064e6a"
+            ],
+            "materialized_state": [
+              "100644",
+              "blob",
+              "ec613cc910442ea2c9dc84815cbc9f64e9687c30"
+            ],
+            "sha256": "7642adb117be131929735948d5e9e1490ec4891c39d2809e2ba77ff87c75c1f8",
+            "bytes": 26477
+          },
+          {
+            "path": "codex-rs/hepta-supervisor/src/supervisor.rs",
+            "base_state": [
+              "100644",
+              "blob",
+              "f854f1a0c40024a5fe01ea42b5139d8c77bfc778"
+            ],
+            "materialized_state": [
+              "100644",
+              "blob",
+              "285ee54a069f4caea49f19c2dcd98882f863b8d1"
+            ],
+            "sha256": "40c508a67e882b73692b01249674c84d1a1e00d207b02aa39c7a89d353719a2b",
+            "bytes": 50433
+          },
+          {
+            "path": "codex-rs/hepta-supervisor/src/tick.rs",
+            "base_state": [
+              "100644",
+              "blob",
+              "e011d43df00254387359697a947260bdf52d7f93"
+            ],
+            "materialized_state": [
+              "100644",
+              "blob",
+              "a70ae45d9ab129b224b0ecf16a36f0193016cad3"
+            ],
+            "sha256": "180a2c1fe463db4c928cf1c3bf52d414517b680d88f337064015c619a45b13b5",
+            "bytes": 23300
+          }
+        ]
+      }
+    ],
+    "encoded_blob": "a16aff82b9e08127ceffcf0d9a45ab50a2e6dfcf",
+    "decoded_payload_sha256": "7771d7c2742743d5e3f50ce453f1bfad7ef6ee78359248095a211276d81d08f5",
+    "decoded_payload_is": "Python materializer, not git patch",
+    "original_generator_executed": false,
+    "all_materialized_postimages_equal_across_actual_bases": true
+  },
+  "source_delta_review": [
+    {
+      "path": "codex-rs/hepta-supervisor/src/lib.rs",
+      "decision": "retained_private_module_registration",
+      "implementation": [
+        "lib.rs",
+        "process_exit_witness.rs",
+        "process_exit_recovery.rs"
+      ],
+      "reason": "The source adds a private module only. The current port registers the witness and recovery modules and keeps record/store implementation modules private. No new source public re-export was omitted.",
+      "implementation_witnesses": [
+        {
+          "path": "codex-rs/hepta-supervisor/src/lib.rs",
+          "state": [
+            "100644",
+            "blob",
+            "f7a4d602634d1d0d250b5ff14ef88f85b088ff77"
+          ],
+          "sha256": "d70adf8ed271d926d01cd7f56846385cab2b095660f80920aa989c0b35512a41"
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/process_exit_witness.rs",
+          "state": [
+            "100644",
+            "blob",
+            "0284a281df34e08aec18d44b0ef2603804f3242f"
+          ],
+          "sha256": "dd32d6347047df0837fc07df8fb3e9a17f71723de57571469739ea90fb954b4a"
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/process_exit_recovery.rs",
+          "state": [
+            "100644",
+            "blob",
+            "101567a4e3e6a1e890e1d19e9329a26660117df2"
+          ],
+          "sha256": "f26ea5986219b55f49a7e8a4de5295a08376cae01aee0bf595e3b94a72a138e7"
+        }
+      ],
+      "materialized_source_state": [
+        "100644",
+        "blob",
+        "46248f757b01851063630c97be24cb01cd80d458"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/process_exit_witness.rs",
+      "decision": "fresh_port_with_stricter_durability_and_generation_binding",
+      "implementation": [
+        "process_exit_record.rs",
+        "process_exit_store.rs",
+        "process_exit_witness.rs",
+        "process_exit_witness_tests.rs"
+      ],
+      "reason": "Preserves exact agent, launch generation, release, process identity, operation/record digests, six lifecycle phases, bounded descriptor reads, owner/lease binding, polled exit versus exact identity absence, and terminal completion. All replay acknowledgements rewrite through durable publication after a previously visible but unacknowledged write. Exit facts include a fixed cleanup generation and cannot change on replay. Foreign/rebound ownership and malformed records fail closed. Version 2 rejects historical version 1 records that lack cleanup generation; original bytes remain unchanged, with no guessed migration or silent reset.",
+      "implementation_witnesses": [
+        {
+          "path": "codex-rs/hepta-supervisor/src/process_exit_record.rs",
+          "state": [
+            "100644",
+            "blob",
+            "fceae92c5d125e7519fe06507a08d0e9df31909f"
+          ],
+          "sha256": "7e5ab7d7494706a5c39f31ae023ec43937d16d0ffdb4aa95155e55c36800c84d"
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/process_exit_store.rs",
+          "state": [
+            "100644",
+            "blob",
+            "260fff4688de32a48cb2aa97ed6737f539eaf50c"
+          ],
+          "sha256": "0b6ba3bd753b39253d2a6ddbc83ad10a02c63158b0a7e80206612f27f75146e9"
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/process_exit_witness.rs",
+          "state": [
+            "100644",
+            "blob",
+            "0284a281df34e08aec18d44b0ef2603804f3242f"
+          ],
+          "sha256": "dd32d6347047df0837fc07df8fb3e9a17f71723de57571469739ea90fb954b4a"
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/process_exit_witness_tests.rs",
+          "state": [
+            "100644",
+            "blob",
+            "b61ce18d97d7737398673d9da9c451c2fd8a644b"
+          ],
+          "sha256": "1328aae7f3255cdde931112ad4a892a567956882b24761e3377664b2efbaa3c6"
+        }
+      ],
+      "materialized_source_state": [
+        "100644",
+        "blob",
+        "497233e62d4b6d05b47ef4362a0d301fcddf470d"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/recovery.rs",
+      "decision": "fresh_port_with_explicit_spawn_error_boundary",
+      "implementation": [
+        "recovery.rs",
+        "process_exit_recovery.rs",
+        "error.rs",
+        "driver.rs",
+        "unix.rs",
+        "process_exit_recovery_tests.rs",
+        "process_launch_failure_tests.rs"
+      ],
+      "reason": "Preserves prepare-before-spawn, owned handle installation before fallible publication, exact owner binding before lease publication, unpublished-owner recovery, exact absence observation and durable recovered-exit completion. A successful signal never proves exit. Unix errors after child creation remain ambiguous LaunchPrepared records. Only a typed error proving this call created no child permits AbortedBeforeOwner. Native macOS reservation performs every fallible slot check before Command::spawn succeeds. The canonical outer recovery loop still hydrates restart, release and signed-intent fences even after process recovery faults; old control_intent sidecar calls are not resurrected as a second control authority.",
+      "implementation_witnesses": [
+        {
+          "path": "codex-rs/hepta-supervisor/src/recovery.rs",
+          "state": [
+            "100644",
+            "blob",
+            "813d20a685e4e577c3857f19947b0e97182eb263"
+          ],
+          "sha256": "09ae32691bb98c3a24d00492e2640cf72264993455e1166cdfa223e75ec28d4d"
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/process_exit_recovery.rs",
+          "state": [
+            "100644",
+            "blob",
+            "101567a4e3e6a1e890e1d19e9329a26660117df2"
+          ],
+          "sha256": "f26ea5986219b55f49a7e8a4de5295a08376cae01aee0bf595e3b94a72a138e7"
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/error.rs",
+          "state": [
+            "100644",
+            "blob",
+            "c8626ccae22467efe0870f51aeb660fa29eb9155"
+          ],
+          "sha256": "7a288c8d5566352906a7fce23eacbe5c4965880c2f63621d8d51e1fb126c4594"
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/driver.rs",
+          "state": [
+            "100644",
+            "blob",
+            "38949411ac5a06c6896e5724c7fc9affb8988e83"
+          ],
+          "sha256": "c9ea424fcde7a55b1fda4d92781422d4c1f9fe9d03ae394ebb630e6c12ca6997"
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/unix.rs",
+          "state": [
+            "100644",
+            "blob",
+            "5f4df48df1c8cd7b16d27d2dbcf59dc16042433e"
+          ],
+          "sha256": "4e54bcccc3ec405257cefea38f8886ce0a6b8623896ba64e75b2be76eb4d5c3a"
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/process_exit_recovery_tests.rs",
+          "state": [
+            "100644",
+            "blob",
+            "aa83b4359eded45ac19bebc0f9f7691f511954bb"
+          ],
+          "sha256": "c454a5e8b040d6583fdba061defbbc95024d94114056de3ab045e45b9588c5e4"
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/process_launch_failure_tests.rs",
+          "state": [
+            "100644",
+            "blob",
+            "f9b506ba98ecffa025323cb23e927a75a8f365e3"
+          ],
+          "sha256": "4bf9ca8e101702bb65006f80f430bf50ab3ccea2953302aa5df1d6efc02d28b5"
+        }
+      ],
+      "materialized_source_state": [
+        "100644",
+        "blob",
+        "ca01b7be83897cb2cd91fa6cd73758f8bf91c6be"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/recovery_diagnostics.rs",
+      "decision": "retained_public_fields_and_read_only_recovery_projection",
+      "implementation": [
+        "recovery_diagnostics.rs",
+        "process_exit_diagnostic_tests.rs"
+      ],
+      "reason": "Preserves public process_exit_witness_phase: Option<String> and process_exit_witness_sha256: Option<Sha256Digest>, with serde defaults for older diagnostic payloads. Ambiguous/corrupt records produce bounded recovery blockers without modifying files or exposing stored private bytes. A LeasePublished witness with the currently held live process is ordinary running state rather than a false operator-recovery alert.",
+      "implementation_witnesses": [
+        {
+          "path": "codex-rs/hepta-supervisor/src/recovery_diagnostics.rs",
+          "state": [
+            "100644",
+            "blob",
+            "4c40591f3a3e827277fec1a1eabc785ee04bdfd8"
+          ],
+          "sha256": "3c3a2c908e09b65e66d84083f8fbb4e0b80fd978b934fc1799e7896e3e3e7f5e"
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/process_exit_diagnostic_tests.rs",
+          "state": [
+            "100644",
+            "blob",
+            "f4d0180e4704bb930ad2b2a0b768c1e92811db2f"
+          ],
+          "sha256": "40f6643aed641aa3cc44f7925697747a2a5fddb399dd8a071a216dcbd4dcd3e8"
+        }
+      ],
+      "materialized_source_state": [
+        "100644",
+        "blob",
+        "c304c61cca8eb98f3e0ca2119d5cb19ec7e5a997"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/restart_lineage.rs",
+      "decision": "reviewed_safety_supersession_by_existing_canonical_budget",
+      "implementation": [
+        "process_exit_recovery.rs",
+        "process_exit_recovery_tests.rs",
+        "tick.rs"
+      ],
+      "unchanged_witnesses": [
+        "restart_budget.rs",
+        "restart_journal.rs",
+        "restart_state.rs",
+        "runtime.rs"
+      ],
+      "reason": "The source's new mark_process_exited allows an exited replacement to return to ReplacementPending under the same claim. The current tree already has one canonical bounded restart budget and no restart_lineage module. Restoring the old sidecar would introduce a second authority and could requeue a failed replacement without charging another attempt. The port records the exact replacement exit in the new witness while preserving consumed canonical attempts. Its new failed_replacement_publication_consumes_one_canonical_attempt_without_retry_loop test proves one attempt remains consumed and no replacement loop appears. Existing backoff, exhaustion and repeated-daemon-recovery tests also pass. This is an explicit stricter policy decision, not a claim that the old same-claim retry behavior is identical; the exact old helper and test remain in the historical postimage archive.",
+      "implementation_witnesses": [
+        {
+          "path": "codex-rs/hepta-supervisor/src/process_exit_recovery.rs",
+          "state": [
+            "100644",
+            "blob",
+            "101567a4e3e6a1e890e1d19e9329a26660117df2"
+          ],
+          "sha256": "f26ea5986219b55f49a7e8a4de5295a08376cae01aee0bf595e3b94a72a138e7"
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/process_exit_recovery_tests.rs",
+          "state": [
+            "100644",
+            "blob",
+            "aa83b4359eded45ac19bebc0f9f7691f511954bb"
+          ],
+          "sha256": "c454a5e8b040d6583fdba061defbbc95024d94114056de3ab045e45b9588c5e4"
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/tick.rs",
+          "state": [
+            "100644",
+            "blob",
+            "787831cbbd8a9de9c59a0f019c482ccb524bfc3c"
+          ],
+          "sha256": "ef1468c13f1c0339dfd3a0c9044e6bf8dac77e01d11944e49a2a32c617fcb219"
+        }
+      ],
+      "materialized_source_state": [
+        "100644",
+        "blob",
+        "ec613cc910442ea2c9dc84815cbc9f64e9687c30"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/supervisor.rs",
+      "decision": "retained_public_start_preflight",
+      "implementation": [
+        "supervisor.rs",
+        "process_launch_failure_tests.rs"
+      ],
+      "reason": "The public start preflight now rejects unresolved/foreign launch-exit evidence before admission. Existing restart, release, signed-intent and lease guards remain in place. An ambiguous spawn failure is rejected both by the same supervisor and after a newly constructed daemon recovers the persisted record.",
+      "implementation_witnesses": [
+        {
+          "path": "codex-rs/hepta-supervisor/src/supervisor.rs",
+          "state": [
+            "100644",
+            "blob",
+            "8d2dba90cea8828a9d2c28a4f62bedbbefb16f2a"
+          ],
+          "sha256": "a2473d8503bc159714ce5fd65493177d6a7ced4f9826505704e2a99eec3169aa"
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/process_launch_failure_tests.rs",
+          "state": [
+            "100644",
+            "blob",
+            "f9b506ba98ecffa025323cb23e927a75a8f365e3"
+          ],
+          "sha256": "4bf9ca8e101702bb65006f80f430bf50ab3ccea2953302aa5df1d6efc02d28b5"
+        }
+      ],
+      "materialized_source_state": [
+        "100644",
+        "blob",
+        "285ee54a069f4caea49f19c2dcd98882f863b8d1"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/tick.rs",
+      "decision": "fresh_port_with_strict_lease_and_fixed_cleanup_replay",
+      "implementation": [
+        "tick.rs",
+        "lease_removal.rs",
+        "process_exit_recovery.rs",
+        "process_exit_witness_tests.rs",
+        "process_exit_recovery_tests.rs"
+      ],
+      "reason": "Preserves durable exact exit observation before lease deletion and completion before retiring the runtime. Fixed cleanup generation prevents a replay from applying an old terminal transition to a later lifecycle. Existing strict foreign/reappeared-lease rejection is preserved. Missing leases are accepted only for an owned failed-publication cut or a validated durable exact exit; an acknowledged lease whose journal acknowledgement failed cannot claim failed-publication absence. After observed exit, replay performs no extra process poll or signal, including across constructed daemon-loss cuts.",
+      "implementation_witnesses": [
+        {
+          "path": "codex-rs/hepta-supervisor/src/tick.rs",
+          "state": [
+            "100644",
+            "blob",
+            "787831cbbd8a9de9c59a0f019c482ccb524bfc3c"
+          ],
+          "sha256": "ef1468c13f1c0339dfd3a0c9044e6bf8dac77e01d11944e49a2a32c617fcb219"
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/lease_removal.rs",
+          "state": [
+            "100644",
+            "blob",
+            "df2bd2131bd500dac19806a6431ede8c66a7a5a7"
+          ],
+          "sha256": "f6809730d3e2f2894404bdf8985427a5e5d9bf358330d2c36f9e30c88dd6af58"
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/process_exit_recovery.rs",
+          "state": [
+            "100644",
+            "blob",
+            "101567a4e3e6a1e890e1d19e9329a26660117df2"
+          ],
+          "sha256": "f26ea5986219b55f49a7e8a4de5295a08376cae01aee0bf595e3b94a72a138e7"
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/process_exit_witness_tests.rs",
+          "state": [
+            "100644",
+            "blob",
+            "b61ce18d97d7737398673d9da9c451c2fd8a644b"
+          ],
+          "sha256": "1328aae7f3255cdde931112ad4a892a567956882b24761e3377664b2efbaa3c6"
+        },
+        {
+          "path": "codex-rs/hepta-supervisor/src/process_exit_recovery_tests.rs",
+          "state": [
+            "100644",
+            "blob",
+            "aa83b4359eded45ac19bebc0f9f7691f511954bb"
+          ],
+          "sha256": "c454a5e8b040d6583fdba061defbbc95024d94114056de3ab045e45b9588c5e4"
+        }
+      ],
+      "materialized_source_state": [
+        "100644",
+        "blob",
+        "a70ae45d9ab129b224b0ecf16a36f0193016cad3"
+      ]
+    }
+  ],
+  "unchanged_current_witnesses": [
+    {
+      "path": "codex-rs/hepta-supervisor/Cargo.toml",
+      "state": [
+        "100644",
+        "blob",
+        "11e9ab7006bb2486d092dee634c918fc83ca1e30"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/control_admission.rs",
+      "state": [
+        "100644",
+        "blob",
+        "07f5154a3f2cb04678f3cffb134aca01915bcfae"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/durability.rs",
+      "state": [
+        "100644",
+        "blob",
+        "02844664d888f0dae4995f68d0c9c9b98327e8aa"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/durable_publish.rs",
+      "state": [
+        "100644",
+        "blob",
+        "520cd7408475663ef49261cbedfa6b7312edb9d8"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/lease.rs",
+      "state": [
+        "100644",
+        "blob",
+        "9bbf6dce42af4e74d6e23f6b20c00c23043e8109"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/release_transaction.rs",
+      "state": [
+        "100644",
+        "blob",
+        "d7bb0ad96e394ed89487aad1a6190fbc0e973658"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/restart_budget.rs",
+      "state": [
+        "100644",
+        "blob",
+        "d54f84e722edb9418cc124a4201078bc7b1ed6c8"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/restart_journal.rs",
+      "state": [
+        "100644",
+        "blob",
+        "1d7694dc3f534d08416edb4271f900c59c2da09d"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/restart_state.rs",
+      "state": [
+        "100644",
+        "blob",
+        "1970b9551635ed8079bf852edf4822e06f55c106"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/runtime.rs",
+      "state": [
+        "100644",
+        "blob",
+        "041be7a8c0606a826ea8b633975b9fa9a25993c5"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/signed_intent.rs",
+      "state": [
+        "100644",
+        "blob",
+        "ad2387b01c6048324d2bc44355cdf6f822efcdf3"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/unix_child_handoff_macos.rs",
+      "state": [
+        "100644",
+        "blob",
+        "27fc2a4f9d63f6ebc00480d0378bf36af4cb5483"
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/unix_process.rs",
+      "state": [
+        "100644",
+        "blob",
+        "96d2dc99a2e8fb9afaa23aa038d894be74d15b1b"
+      ]
+    },
+    {
+      "path": "codex-rs/rust-toolchain.toml",
+      "state": [
+        "100644",
+        "blob",
+        "521289231ec9c516d957919aca4780862a4e044c"
+      ]
+    }
+  ],
+  "public_api_review": {
+    "new_source_external_exports": [],
+    "lib_change": "private mod process_exit_witness only",
+    "retained_public_fields": [
+      {
+        "field": "process_exit_witness_phase",
+        "type": "Option<String>"
+      },
+      {
+        "field": "process_exit_witness_sha256",
+        "type": "Option<Sha256Digest>"
+      }
+    ],
+    "crate_private_api_mapping": {
+      "observe_exit / observe_missing": "observe with explicit observation kind and fixed ExitCleanup",
+      "terminal_lifecycle getter": "ExitCleanup.lifecycle paired with the recorded generation",
+      "phase / operation_sha256 / record_sha256 getters": "crate-visible validated record fields",
+      "read": "bounded store::read re-export",
+      "mark_process_exited / mark_predecessor_exited": "canonical restart budget plus exact process-exit witness; stricter consumed-attempt policy documented in the seven-file review"
+    },
+    "new_current_public_api": "ProcessDriverError::before_spawn adds a documented no-child-created guarantee; unclassified errors remain ambiguous."
+  },
+  "schema_boundary": "Version 2 requires fixed cleanup generation. Version 1 records lacking that fact are rejected while original bytes are preserved; no inferred migration or silent reset.",
+  "ambiguity_boundary": "An error after possible OS child creation stays LaunchPrepared and blocks subsequent launches, including after daemon reconstruction. It is not silently promoted to AbortedBeforeOwner or exact ownership. Explicit reconciliation is required for that ambiguity.",
+  "workflow_review": [
+    {
+      "source": "9b8be51d96adb331c695a62b351c179e90798434",
+      "decision": "Exact source-validation workflow retained as inactive historical input; current native port validated directly using repository just recipes."
+    },
+    {
+      "source": "df2c42a04c20cf3d9ba741a97cfbf0a5d92e48e4",
+      "decision": "Exact inspection workflow retained. It decodes a Python materializer then calls git apply, which is the wrong payload format; it was not run or described as passing."
+    },
+    {
+      "source": "e99ac7a1694ec6554375c6c8e46dc19f97186a0f",
+      "decision": "Exact clean-materializer workflow retained outside active workflows. Its content-write, git-add/commit/push authoring steps were not run."
+    }
+  ],
+  "payload_archive_entries": [
+    {
+      "path": "qualification/rust-source-retention/phase2/9b8be51d96adb331c695a62b351c179e90798434/.github/runtime-supervisor/phase2_patch.b64",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a16aff82b9e08127ceffcf0d9a45ab50a2e6dfcf",
+      "sha256": "b4ef97e4a1593e3979c3886e76838285140da39fc19bc82fb87300e690128842",
+      "bytes": 12828,
+      "blob_known_on_remote": true,
+      "kind": "exact_original_source",
+      "source": "9b8be51d96adb331c695a62b351c179e90798434"
+    },
+    {
+      "path": "qualification/rust-source-retention/phase2/9b8be51d96adb331c695a62b351c179e90798434/.github/workflows/runtime-supervisor-phase2-source-validation.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0664a580ae6bea5211e1149984dadca227df3265",
+      "sha256": "6c31a53c266991f2303c837f23fc6582298488d4087c9d0bb14e803ec1e4eb1c",
+      "bytes": 3702,
+      "blob_known_on_remote": true,
+      "kind": "exact_original_source",
+      "source": "9b8be51d96adb331c695a62b351c179e90798434"
+    },
+    {
+      "path": "qualification/rust-source-retention/phase2/df2c42a04c20cf3d9ba741a97cfbf0a5d92e48e4/.github/runtime-supervisor/phase2_patch.b64",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a16aff82b9e08127ceffcf0d9a45ab50a2e6dfcf",
+      "sha256": "b4ef97e4a1593e3979c3886e76838285140da39fc19bc82fb87300e690128842",
+      "bytes": 12828,
+      "blob_known_on_remote": true,
+      "kind": "exact_original_source",
+      "source": "df2c42a04c20cf3d9ba741a97cfbf0a5d92e48e4"
+    },
+    {
+      "path": "qualification/rust-source-retention/phase2/df2c42a04c20cf3d9ba741a97cfbf0a5d92e48e4/.github/workflows/runtime-supervisor-phase2-patch-inspection.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1930e3242c1f7d92315693a064835bd3613fad95",
+      "sha256": "236bd83e80cc15f2bd40d1b3b3172d5c38f0b9e1c1b933bdfaf719d8cb08378e",
+      "bytes": 1549,
+      "blob_known_on_remote": true,
+      "kind": "exact_original_source",
+      "source": "df2c42a04c20cf3d9ba741a97cfbf0a5d92e48e4"
+    },
+    {
+      "path": "qualification/rust-source-retention/phase2/e99ac7a1694ec6554375c6c8e46dc19f97186a0f/.github/runtime-supervisor/phase2_patch.b64",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a16aff82b9e08127ceffcf0d9a45ab50a2e6dfcf",
+      "sha256": "b4ef97e4a1593e3979c3886e76838285140da39fc19bc82fb87300e690128842",
+      "bytes": 12828,
+      "blob_known_on_remote": true,
+      "kind": "exact_original_source",
+      "source": "e99ac7a1694ec6554375c6c8e46dc19f97186a0f"
+    },
+    {
+      "path": "qualification/rust-source-retention/phase2/e99ac7a1694ec6554375c6c8e46dc19f97186a0f/.github/workflows/runtime-supervisor-phase2-clean-materializer.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3f70a0d677c4cb6f985ef5c8f9a769f04250d4da",
+      "sha256": "99ca78ea920a33f4f26d1b9671cc3a67c98431588f02f035662283dcdfeaa6d2",
+      "bytes": 4749,
+      "blob_known_on_remote": true,
+      "kind": "exact_original_source",
+      "source": "e99ac7a1694ec6554375c6c8e46dc19f97186a0f"
+    },
+    {
+      "path": "qualification/rust-source-retention/phase2/materialized/codex-rs/hepta-supervisor/src/lib.rs.source",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "46248f757b01851063630c97be24cb01cd80d458",
+      "sha256": "55a5ec96d32eadf11a53fa76d23925aaf5aab0b1b5a8465c22aec3eb4fe2000c",
+      "bytes": 9644,
+      "blob_known_on_remote": false,
+      "kind": "historical_materialized_postimage"
+    },
+    {
+      "path": "qualification/rust-source-retention/phase2/materialized/codex-rs/hepta-supervisor/src/process_exit_witness.rs.source",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "497233e62d4b6d05b47ef4362a0d301fcddf470d",
+      "sha256": "f8d67293d4daf472dfe5aeb1a44197513e2007c766c2c0a13c8699bda11decad",
+      "bytes": 24756,
+      "blob_known_on_remote": false,
+      "kind": "historical_materialized_postimage"
+    },
+    {
+      "path": "qualification/rust-source-retention/phase2/materialized/codex-rs/hepta-supervisor/src/recovery.rs.source",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ca01b7be83897cb2cd91fa6cd73758f8bf91c6be",
+      "sha256": "1e5dbe0fa2d7452adf0511cf239ac95bb3f5ce47763c427b6f1a76dbf168bff1",
+      "bytes": 37760,
+      "blob_known_on_remote": false,
+      "kind": "historical_materialized_postimage"
+    },
+    {
+      "path": "qualification/rust-source-retention/phase2/materialized/codex-rs/hepta-supervisor/src/recovery_diagnostics.rs.source",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c304c61cca8eb98f3e0ca2119d5cb19ec7e5a997",
+      "sha256": "11fb93d53cbae0953c217f10437f80e7f4f12d2adcf81436c20584f2919eb81f",
+      "bytes": 17904,
+      "blob_known_on_remote": false,
+      "kind": "historical_materialized_postimage"
+    },
+    {
+      "path": "qualification/rust-source-retention/phase2/materialized/codex-rs/hepta-supervisor/src/restart_lineage.rs.source",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ec613cc910442ea2c9dc84815cbc9f64e9687c30",
+      "sha256": "7642adb117be131929735948d5e9e1490ec4891c39d2809e2ba77ff87c75c1f8",
+      "bytes": 26477,
+      "blob_known_on_remote": false,
+      "kind": "historical_materialized_postimage"
+    },
+    {
+      "path": "qualification/rust-source-retention/phase2/materialized/codex-rs/hepta-supervisor/src/supervisor.rs.source",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "285ee54a069f4caea49f19c2dcd98882f863b8d1",
+      "sha256": "40c508a67e882b73692b01249674c84d1a1e00d207b02aa39c7a89d353719a2b",
+      "bytes": 50433,
+      "blob_known_on_remote": false,
+      "kind": "historical_materialized_postimage"
+    },
+    {
+      "path": "qualification/rust-source-retention/phase2/materialized/codex-rs/hepta-supervisor/src/tick.rs.source",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a70ae45d9ab129b224b0ecf16a36f0193016cad3",
+      "sha256": "180a2c1fe463db4c928cf1c3bf52d414517b680d88f337064015c619a45b13b5",
+      "bytes": 23300,
+      "blob_known_on_remote": false,
+      "kind": "historical_materialized_postimage"
+    }
+  ],
+  "archive_format_boundary": {
+    "commit": "7e7f5defcd01c9d1d12891c5ffdec9fb56a16f55",
+    "format_script_sha256": "891bc7a85fad93376257df9f7c75ac3d2d06a38fa035241722028a188c2774dc",
+    "format_script_blob": "71dae9bad73d62b2355d68013463e0ae27744872",
+    "justfile_sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+    "default_changed_scope": "changed_paths(base) includes staged, unstaged, untracked and selected-base changed paths throughout the repository; rust_configuration_scope chooses every path ending .rs except five exact upstream fixtures",
+    "all_mode": "--all uses cargo fmt within codex-rs; that does not exempt qualification from the default changed-files mode",
+    "archive_decision": "Seven historical postimages use .rs.source paths while their original source paths, modes and exact bytes remain recorded. No formatter or CI rule is weakened."
+  },
+  "live_path_resolution": "At each normal source merge, retain the already reviewed current runtime port, preserve current absence of the legacy active generator/workflow paths, and add the exact source objects under this inactive archive.",
+  "history_review_anchor": {
+    "target": "a5c0151911667936e394c5a6d7fef384289452f4",
+    "all_actual_bases": [
+      {
+        "source": "9b8be51d96adb331c695a62b351c179e90798434",
+        "bases": [
+          "fc1d42bb57c015fcdb62b52ee67d6e2bc1a5b438"
+        ],
+        "introduced_commits": [
+          "9b8be51d96adb331c695a62b351c179e90798434"
+        ]
+      },
+      {
+        "source": "df2c42a04c20cf3d9ba741a97cfbf0a5d92e48e4",
+        "bases": [
+          "67f8c21b8b687d4e3ed1876dd782f2fde98ce7fd"
+        ],
+        "introduced_commits": [
+          "df2c42a04c20cf3d9ba741a97cfbf0a5d92e48e4"
+        ]
+      },
+      {
+        "source": "e99ac7a1694ec6554375c6c8e46dc19f97186a0f",
+        "bases": [
+          "fc1d42bb57c015fcdb62b52ee67d6e2bc1a5b438"
+        ],
+        "introduced_commits": [
+          "e99ac7a1694ec6554375c6c8e46dc19f97186a0f"
+        ]
+      }
+    ],
+    "guard_tip_count": 1582,
+    "protected_tip_intersections": [],
+    "note": "Final normal merge replay must use the actual current parent and refresh these history/ref checks; ancestor relationship alone is not semantic retention."
+  }
+}
