@@ -1,6 +1,6 @@
 # Fit53: chronology and reproduction boundaries
 
-The historical report and README_PUBLICATION.md preserve the state at their original freeze. Subsequent actual outcomes are in fresh_results/, extension_results/, and posthoc_mechanism/. Read the parent directory's README for the current synthesis.
+The historical report and README_PUBLICATION.md preserve the state at their original freeze. Subsequent actual outcomes are in fresh_results/, extension_results/, posthoc_mechanism/, fresh128_results/ and fresh128_mechanism/. Read the parent directory's README for the current synthesis.
 
 ## Completed stages
 
@@ -20,9 +20,18 @@ The historical report and README_PUBLICATION.md preserve the state at their orig
 13. Independent fixed-B/fixed-witness Q147 dual bound. All 19,801 original rows pass; gap about 8.2392e-10, without model edits or new scientific samples.
 14. Source-bound support and conditional rejection-sampling review for a proposed independent 128-world experiment. This entry records proof preparation, not a completed fresh experiment.
 
-## Current design result
+15. All-safe necessary lower bounds remain weak; they do not turn a fixed-witness QP result into a global optimum.
+16. A separately frozen 64 IID + 64 OOD test with seven fixed arms completed. All four primary tests failed; complete repair still harms states and nine roots under each law.
+17. Exact saved-value decomposition completed 112,194 state and 256 root occupancy identities. Original stdout and a clearly labeled deterministic audit reconstruction are separately preserved.
+18. The joint196 curvature compiler outside this subdirectory found a smaller edit preserving the parent, but two design roots declined relative to the previous reference. Its independent exact primal-dual check passed. A separately frozen reference-value precheck addresses this objective mismatch.
+
+## Sequential Belief-then-Q reference design result
 
 See [factorial_safeset](factorial_safeset/), [closest_belief](closest_belief/) and [q147_dual_bound](q147_dual_bound/). Independent-law design mean root gain is +0.04697042645 and learned-law gain is +0.04594129714. Both laws have zero state/root declines, 304 improved states and 9 improved roots. Training-state Brier slightly worsens; the complete calibration table is retained. Do not treat these exposed design worlds as a new holdout.
+
+The new test results in [fresh128_results](fresh128_results/) supersede any earlier prospective statement that this reference is awaiting its first independent evaluation. Positive averages did not pass the frozen statistical criteria, and all negative outcomes remain saved.
+
+The [joint curvature v1](../joint196_curvature_v1/) head norm is 0.07585931486 rather than 0.10591779846. On the same 33 design worlds it is no worse than the parent, while each law has 94 states and two roots worse than the prior repaired reference. This is a different optimization target, not a demonstrated quality win or a new independent test.
 
 ## Source layout
 
@@ -35,6 +44,8 @@ The frozen extension protocol is preserved both at EXTENSION_FROZEN.json and pro
 ## Exposed-data ledger
 
 All 64 new physical signatures are now development-exposed. Add the saved append-only appendix to the old 3,376-entry catalogue for 3,440 known signatures. Do not use a repaired candidate's results on these worlds as an independent future test.
+
+Fresh128's saved NEW_EXPOSURE_APPENDIX.private.json.gz adds 128 distinct signatures disjoint from those 3,440; the current combined count is 3,568. See the source-bound public [exposure custody appendix](future_exposure/EXPOSURE_CUSTODY_APPENDIX.json). Original files and sampling policy are unchanged. No new alpha or execution ledger is created by this identity summary.
 
 The public allowlists exclude checkpoints, raw states/graphs, activations, candidate deltas and optimization matrices. posthoc_mechanism/PUBLIC_MANIFEST.json governs that analysis; the larger private MECHANISM_RESULTS.json is deliberately omitted.
 

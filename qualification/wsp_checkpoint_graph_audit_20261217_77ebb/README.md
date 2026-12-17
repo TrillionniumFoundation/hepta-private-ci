@@ -16,9 +16,14 @@ Research date: 2026-12-17 (America/New_York). This directory preserves the compl
 8. The actual signed-Q32 scalar NDU recursion is monotone in continuation on its declared domain, including ties-to-even rounding and clipping. Applying this property to a complete control DAG still requires a common target and monotone branch aggregation. The legacy PRICE caller's Brier values also expose a mismatched historical Huber/return unit label; a separately versioned contract has passed Python/native/wire qualification in [HeptaTrader PR #543](https://github.com/TrillionniumFoundation/heptatrader/pull/543).
 
 9. Joint Q147/Belief49 sufficient constraints failed in two successive frozen designs. Exact separation, Gordan and Farkas arguments identified contradictions in fixed witness choices; they do not prove every safe policy impossible.
-10. The nearest-parent Belief QP satisfies all 5,290 original margin constraints and has an independently checked primal-dual gap of about 2.9681e-12. A subsequent frozen 2×2 Belief/witness ablation produced one unique candidate passing all 13,452 design states under both laws: zero declines, 304 improvements and 9 of 33 improved roots. Both successful cells have identical candidate bytes. These are design-set outcomes, pending new independent evaluation.
+10. The nearest-parent Belief QP satisfies all 5,290 original margin constraints and has an independently checked primal-dual gap of about 2.9681e-12. A subsequent frozen 2×2 Belief/witness ablation produced one unique candidate passing all 13,452 design states under both laws: zero declines, 304 improvements and 9 of 33 improved roots. Both successful cells have identical candidate bytes. The subsequent independently frozen Fresh128 experiment is complete and retains state/root regressions; its four primary tests did not pass.
 11. The selected fixed-B/fixed-witness Q147 QP now has an independent exact feasibility check and gap bound of 8.2392e-10. This is not a joint-head or global-NDU optimum.
 12. Finite ACT-only edits provably leave the current fixed-data PRICE-only numerical objective unchanged. A separate native cohort/Campaign/HIA research path completed synthetic edit, evaluation and restoration checks; its production and full-release boundaries remain explicit.
+
+13. The second, separately frozen 128-world experiment covers 56,097 states and 392,679 original Actor calls. Complete repair has positive descriptive means but fails all four primary Hoeffding tests. A world has some state harm under either law in 45/64 IID and 32/64 OOD worlds.
+14. Exact saved-value decomposition verifies 112,194 state identities and 256 root occupancy identities. The same nine worlds have harmed roots under both laws; their root actions are unchanged. Original posthoc stdout is preserved, and lost temporary detail was explicitly reconstructed from the original complete archive without new Actor calls or samples.
+15. A strict-interval joint Belief/Q QCQP lowers head edit norm from 0.10591779846 to 0.07585931486, with an independently verified primal-dual gap upper bound of 1.68977e-11. It preserves the parent on the 33 design worlds but reduces root value relative to the previous repaired reference in two worlds. Lower edit norm is not a quality improvement.
+16. Official WeightLoop source passes 18 tests and its published CPU feedback demo with actual weight write/reload. This does not reproduce the author's four scientific-data tasks or establish universal gradient-free optimization.
 
 ## Evidence map
 
@@ -43,7 +48,16 @@ Research date: 2026-12-17 (America/New_York). This directory preserves the compl
 | [fit53/fresh_holdout_support_review](fit53/fresh_holdout_support_review/) | Source-bound binary64 fee envelope and proposed fixed-blacklist sampling proof; no new quality run |
 | [fit53/cloud_attempt](fit53/cloud_attempt/) | Actual Colab lifecycle, failed-before-science scope and unresolved native ledger reconciliation |
 
-## Exact scope of the fresh experiment
+| [live_checkpoint/refresh_1310](live_checkpoint/refresh_1310/) | Afternoon read-only model/worker/source refresh, including corrected candidate directory scope |
+| [latest_method_integrity](latest_method_integrity/) | Official WeightLoop reproduction and precise method/protocol coverage |
+| [fit53/fresh128_protocol](fit53/fresh128_protocol/) | Source and candidate freeze before the second test's entropy |
+| [fit53/fresh128_results](fit53/fresh128_results/) | All seven arms, failed primary tests, chart and independent result review |
+| [fit53/fresh128_mechanism](fit53/fresh128_mechanism/) | Exact causal decomposition, original stdout and explicit reconstruction custody |
+| [joint196_curvature_v1](joint196_curvature_v1/) | Strict-interval joint solution, exact dual review and retained reference-value regressions |
+| [joint196_curvature_v2](joint196_curvature_v2/) | Separately frozen reference-value floor precheck; do not treat the protocol as a completed solver result |
+| [policy_geometry_ndu](policy_geometry_ndu/) | Policy-region stability, monotone recursive-value proof and sequential alpha accounting boundaries |
+
+## Exact scope of the first 64-world experiment
 
 The frozen protocol uses 16 training, 16 validation and 32 test worlds. Candidate freezing precedes test entropy. The original 3,376 known physical signatures are excluded; all 64 new signatures are now exposed, so future experiments must exclude the combined 3,440 known signatures.
 
@@ -62,6 +76,14 @@ Each arm changes the same global 196-coordinate final head, with Q-only and Beli
 
 The gated and raw exact names represent the same selected weight bytes in this run. Exact and gradient have tiny floating head differences but identical complete policies and values. Positive means do not override observed regressions. Retaining the original artifact after rejecting a research copy is not a claim of a production native rollback.
 
+## Second independent 128-world test and current exposure
+
+All seven arms and four tests were frozen before entropy. The fixed 3,440-entry historical rejection set was not augmented during sampling; all 128 accepted samples happened to have distinct new signatures. This preserves the declared conditional independent-world sampling law. The saved new exposure appendix and original catalogue now have 3,568 distinct signatures with no overlap. This identity accounting is not a replacement alpha ledger.
+
+For complete repair, independent-law mean root deltas are +0.00189690 IID and +0.03383762 OOD; descriptive SE values are 0.00907170 and 0.01351534. Learned-law means are +0.00319860 and +0.03328031. All four preregistered lower bounds remain negative. The earlier exact and gradient policies remain action/value-identical, but they have different design objectives from the repair, so those cross-method comparisons are descriptive.
+
+The four alpha allocations of 1/128 are retained even though no test passes. They cannot be refunded, reset through another directory, or confused with the separate Runtime synthetic Campaign events. New candidate selection must not use the same exposed test worlds as independent confirmation.
+
 ## Runtime implementation
 
 The separately published runtime work includes an actual HIA integer statistical gate and the upstream/numerical reproduction:
@@ -74,11 +96,13 @@ The separately published runtime work includes an actual HIA integer statistical
 
 The HIA machine-code kernel passed 11,007 native/reference comparisons and behavioral/campaign checks. Its Python assembler and research orchestration are explicit. This is not a claim that the whole agent planner, tensor editor, model evaluator, MCP route and deployment path have become self-hosted HIA.
 
+The newer [HIA F32 parameter-word kernel and owner proposal, 87f7f6b6](https://github.com/TrillionniumFoundation/hepta-runtime/commit/87f7f6b68a077a8222f95c5168d607afa75c344f) adds 480 actual native kernel checks and ten typed-installation metadata checks. The new Rust owner failed its first build, timed out after the source fix, and has an unresolved continuation launch. Its new native owner/full typed chain is not qualified; the successful earlier v4 synthetic chain remains a separate result.
+
 ## Reproduction and remaining gates
 
 Use the actual fixed source package and matching private inputs for exact replay; running the frozen wrapper anew draws new worlds. Public files provide auditable source, protocols and scalar results, while source pins identify the private reproduction closure. The stage-specific historical report and README preserve their original dates and scope; the completed fresh results supersede their prospective execution statements.
 
 Colab was attempted first. Assignment disappeared before any scientific submission. The same frozen scientific package ran locally on CPU, with 68.043 seconds total outer wall time. Provider inventory later showed no runtime, while the native ledger remained RECONCILIATION_REQUIRED. No cloud scientific success or completed release is claimed.
 
-Remaining work includes recovering actual fresh evaluation data, coupling ACT/information costs/terminal outcomes to a common NDU objective, new independently frozen evaluation of the design-qualified joint Q-and-Belief candidate, a real episode provider, full dev-host release gates and complete HIA ownership/deployment routing. The integrated cohort qualification uses a synthetic six-parameter F32 model; it is not a market or Hepta Neuron quality result. Existing negative results and exposed worlds must remain part of that work.
+Remaining work includes recovering actual fresh evaluation data, coupling ACT/information costs/terminal outcomes to a common NDU objective, fixing the reference-value objective and the regressions found by the completed independent Fresh128 evaluation, a real episode provider, full dev-host release gates and complete HIA ownership/deployment routing. The integrated cohort qualification uses a synthetic six-parameter F32 model; it is not a market or Hepta Neuron quality result. Existing negative results and exposed worlds must remain part of that work.
 
