@@ -1,0 +1,56 @@
+{
+  "schema": "hepta.fixed-belief.global-safe-necessary-dual.retained-tool-result.v1",
+  "provenance": {
+    "original_execution_tool": "exec_command",
+    "original_output_chunk_id": "dd5b0a",
+    "exit_code": 0,
+    "source_freeze_commit": "990e61915b801d19b718d724296d987c9cae2d43",
+    "protocol_sha256": "6362d6ed2e7f802719f313eae71761161530fb7a57fe86c84c6ff66952c1a",
+    "runner_sha256": "b2b1c7352b25b2347982d374241707f0820d7299a9282415ca2825467252e68b",
+    "origin": "Values transcribed from the successful tool stdout retained in the conversation. The executor reset before archival of the original /tmp output files.",
+    "recovered_original_output_file_bytes": false,
+    "reexecuted_scientific_scan": false,
+    "original_private_witness_sha256": "11395a7e494c9bd0a74d74331a86e376395cc53c089765ffbec5db2ae0d26bc1",
+    "original_private_witness_bytes": 29178,
+    "private_witness_availability": "Original /tmp file lost at executor reset; the published deterministic source and previously retained input artifacts permit reconstruction."
+  },
+  "run": {
+    "cpu_seconds": 0.704979262,
+    "wall_seconds": 0.7233142460027011,
+    "retained_dual_rows": 32,
+    "singleton_rows": 31,
+    "all_fixed_safe_rows": 1,
+    "dropped_nonnecessary_rows": 6,
+    "new_actor_calls": 0,
+    "new_worlds": 0,
+    "entropy_draws": 0,
+    "new_optimizer_calls": 0
+  },
+  "scope": {
+    "fixed_belief": true,
+    "real_rational_coefficient_model": true,
+    "positive_margin_removed": true,
+    "all_safe_necessary_weak_closure": true,
+    "actual_floating_argmax_implementation_guarantee": false,
+    "joint_196_or_global_ndu_optimality": false
+  },
+  "exact": {
+    "candidate_half_squared_q_distance": "932055015592542243716813460609023877/170141183460469231731687303715884105728",
+    "scaled_dual_objective": "37733959462112989301559900605438434895841244569895068066826449414999005144506421119922683661432753795130005/289398286275508709069878584209773206814523879356778700982227177110568520330711879770486702882915958502067273728",
+    "primal_dual_gap": "198096206627029505119256545839139122823632380329157715879699275208154679255069304428651027530887734649672067241/37042980643265114760944458778850970472259056557667673725725078670152770602331120610622297969013242688264611037184",
+    "half_stationarity_squared": "198095800913279119570195586141212120844829797786183113217847268331145863620337613381986657059899595635256458409/37042980643265114760944458778850970472259056557667673725725078670152770602331120610622297969013242688264611037184",
+    "complementarity": "396204834360887754843455006837869924397014623635411964850465828921518292667037758174288074354506265243/36174785784438588633734823026221650851815484919597337622778397138821065041338984971310837860364494812758409216",
+    "original_fixed_witness_dual": "2477826868005209256477051425379008492293404263946549910634874750845617331/452312848583266388373324160190187140051835877600158453279131187530910662656",
+    "unscaled_filtered_dual": "-1072570256142171834578328590767345432876835761386794233343575720967170760105/452312848583266388373324160190187140051835877600158453279131187530910662656",
+    "nonnegative_ray_scale": "1602510595226537028358211703116599824301580596674927259710635064600559616/217719072418887440972382141559702286223970313470708701188136414322635271253"
+  },
+  "reported_floats": {
+    "necessary_polyhedron_lower_q_norm": 0.01614853799176962,
+    "candidate_q_norm": 0.10467212644656707,
+    "squared_lower_to_candidate_ratio": 0.023801499852614472,
+    "previous_single_group_lower_q_norm": 0.023029648461429724,
+    "previous_single_group_squared_ratio": 0.04840748540532828
+  },
+  "interpretation": "The filtered dual is valid for a necessary polyhedron containing the all-safe weak closure, but is weaker than the earlier per-group union bound. Neither establishes near-global optimality."
+}
+
