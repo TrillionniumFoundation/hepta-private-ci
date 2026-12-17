@@ -1392,9 +1392,19 @@ fn exit_with_wait_status(status: libc::c_int) -> ! {
 
     if libc::WIFSIGNALED(status) {
         let signal = libc::WTERMSIG(status);
+        // Re-raise on this thread, after unblocking the signal. A process-directed
+        // kill can select a different thread and return before delivery, letting
+        // the fallback exit below replace the child's signal with an exit code.
+        // SAFETY: the signal comes from a signaled child's wait status, and the
+        // initialized mask is valid for the duration of pthread_sigmask. This
+        // process is terminating, so restoring its previous disposition is moot.
         unsafe {
+            let mut signal_set = std::mem::zeroed();
+            libc::sigemptyset(&mut signal_set);
+            libc::sigaddset(&mut signal_set, signal);
             libc::signal(signal, libc::SIG_DFL);
-            libc::kill(libc::getpid(), signal);
+            libc::pthread_sigmask(libc::SIG_UNBLOCK, &signal_set, std::ptr::null_mut());
+            libc::raise(signal);
         }
         std::process::exit(128 + signal);
     }

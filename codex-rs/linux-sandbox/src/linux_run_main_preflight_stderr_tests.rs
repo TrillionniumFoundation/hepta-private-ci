@@ -1,8 +1,10 @@
+use super::exit_with_wait_status;
 use super::run_bwrap_in_child_capture_stderr;
 use crate::bwrap::BwrapArgs;
 use pretty_assertions::assert_eq;
 use std::io::Write;
 use std::os::unix::fs::PermissionsExt;
+use std::os::unix::process::CommandExt;
 use std::os::unix::process::ExitStatusExt;
 use std::process::Command;
 
@@ -25,6 +27,54 @@ fn preserves_captured_stderr_and_sigterm() {
         "preserves_captured_stderr_and_sigterm",
         "kill -TERM \"$$\"\nexit 99",
         Some(libc::SIGTERM),
+    );
+}
+
+#[test]
+fn propagates_sigabrt_from_blocked_worker_thread() {
+    let test_id =
+        "linux_run_main::preflight_stderr_tests::propagates_sigabrt_from_blocked_worker_thread";
+    if std::env::var(WORKER_ENV).ok().as_deref() == Some(test_id) {
+        // Exercise the exit helper on a worker while every thread inherited the
+        // blocked signal. A process-directed kill followed by exit(134) cannot
+        // pass this test: the kernel must report actual SIGABRT termination.
+        std::thread::spawn(|| exit_with_wait_status(libc::SIGABRT))
+            .join()
+            .expect("signal propagation must terminate the process");
+        panic!("signal propagation unexpectedly returned");
+    }
+
+    let mut command = Command::new(std::env::current_exe().expect("locate test executable"));
+    command
+        .args(["--exact", test_id, "--nocapture", "--test-threads=1"])
+        .env(WORKER_ENV, test_id);
+    // SAFETY: this pre-exec callback uses only async-signal-safe libc functions
+    // and modifies only the disposable child, before it starts any test threads.
+    unsafe {
+        command.pre_exec(|| {
+            let core_limit = libc::rlimit {
+                rlim_cur: 0,
+                rlim_max: 0,
+            };
+            if libc::setrlimit(libc::RLIMIT_CORE, &core_limit) != 0 {
+                return Err(std::io::Error::last_os_error());
+            }
+            let mut signal_set = std::mem::zeroed();
+            libc::sigemptyset(&mut signal_set);
+            libc::sigaddset(&mut signal_set, libc::SIGABRT);
+            if libc::sigprocmask(libc::SIG_BLOCK, &signal_set, std::ptr::null_mut()) != 0 {
+                return Err(std::io::Error::last_os_error());
+            }
+            Ok(())
+        });
+    }
+    let output = command.output().expect("run blocked-signal worker");
+    assert_eq!(
+        output.status.signal(),
+        Some(libc::SIGABRT),
+        "status: {}; stderr: {}",
+        output.status,
+        String::from_utf8_lossy(&output.stderr)
     );
 }
 
