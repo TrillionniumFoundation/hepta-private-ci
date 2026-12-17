@@ -23,6 +23,12 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_OPERATIONS_CLAIM_TRANSITION").is_some() {
         link_native("operations_claim_transition");
     }
+    if std::env::var_os("CARGO_FEATURE_MEMORY_CLAIM_TRANSITION").is_some() {
+        link_native("memory_claim_transition");
+    }
+    if std::env::var_os("CARGO_FEATURE_MEMORY_OUTCOME_TRANSITION").is_some() {
+        link_native("memory_outcome_transition");
+    }
     if std::env::var_os("CARGO_FEATURE_OBJECTIVE_FEASIBILITY").is_some() {
         link_native("objective_feasibility");
     }

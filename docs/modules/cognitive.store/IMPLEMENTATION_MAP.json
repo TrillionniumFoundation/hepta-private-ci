@@ -43,7 +43,24 @@
       "authority": "externally_verified",
       "tests": [
         "codex-rs/hepta-memory/src/cognitive_store_tests.rs",
-        "codex-rs/hepta-memory/src/cognitive_store_recovery_tests.rs"
+        "codex-rs/hepta-memory/src/cognitive_store_recovery_tests.rs",
+        "codex-rs/hepta-memory/src/operation_claim_transition_tests.rs::full_original_claim_module_matches_native_states_fences_and_replays",
+        "codex-rs/hepta-memory/src/operation_claim_transition_tests.rs::full_original_claim_module_matches_attempts_and_unsigned_to_sqlite_boundaries",
+        "codex-rs/hepta-memory/src/operation_claim_transition_tests.rs::full_original_claim_module_keeps_admission_and_authority_error_order",
+        "codex-rs/hepta-memory/src/operation_claim_transition_tests.rs::full_original_claim_module_keeps_frontdoor_errors_before_closed_database",
+        "codex-rs/hepta-memory/src/operation_claim_transition_native_tests.rs",
+        "hia/tests/test_memory_claim_transition_abi.py",
+        "hia/tests/fixtures/memory_claim_transition_original.manifest.json",
+        "hia/tests/fixtures/memory_claim_transition_original.rs",
+        "codex-rs/hepta-memory/src/local_outcome_transition_tests.rs",
+        "codex-rs/hepta-memory/src/local_outcome_transition_native_tests.rs",
+        "codex-rs/hepta-memory/src/local_outcome_transition_store_tests.rs::real_sqlite_replay_keeps_per_event_decode_owner_and_transition_error_order",
+        "codex-rs/hepta-memory/src/local_outcome_transition_store_tests.rs::unresolved_replay_keeps_fence_filter_sorted_keys_and_post_replay_exclusion",
+        "codex-rs/hepta-memory/src/local_outcome_transition_store_tests.rs::real_reopen_keeps_native_boundary_without_repairing_the_store",
+        "hia/tests/test_memory_outcome_transition_abi.py",
+        "hia/tests/fixtures/memory_outcome_transition/original.json",
+        "hia/tests/fixtures/memory_outcome_transition/local_lease_outbox.rs.txt",
+        "hia/tests/fixtures/memory_outcome_transition/original_step.rs"
       ],
       "sourcePathExists": true,
       "designOperation": "authoritative_memory_and_memory_revision_bound_fact_set_storage",
@@ -52,8 +69,73 @@
         {
           "symbol": "hepta-memory::CognitiveStore",
           "path": "codex-rs/hepta-memory/src/cognitive_store.rs"
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/operation_claims.rs",
+          "symbol": "claim"
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/operation_claims.rs",
+          "symbol": "renew"
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/operation_claims.rs",
+          "symbol": "mark_entered"
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/operation_claims.rs",
+          "symbol": "mark_settled"
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/operation_claim_transition_native.rs",
+          "symbol": "claim"
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/operation_claim_transition_native.rs",
+          "symbol": "renew"
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/operation_claim_transition_native.rs",
+          "symbol": "transition"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/memory_claim_transition.rs",
+          "symbol": "memory_claim_transition"
+        },
+        {
+          "path": "hia/memory_claim_transition.hepta",
+          "symbol": "f0"
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/local_lease_outbox.rs",
+          "symbol": "current_outcome"
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/local_lease_outbox.rs",
+          "symbol": "ensure_no_unresolved_outcomes_except"
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/local_lease_outbox.rs",
+          "symbol": "verify_event_chain"
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/local_lease_outbox.rs",
+          "symbol": "advance_outcome_state"
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/local_outcome_transition_native.rs",
+          "symbol": "advance"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/memory_outcome_transition.rs",
+          "symbol": "memory_outcome_transition"
+        },
+        {
+          "path": "hia/memory_outcome_transition.hepta",
+          "symbol": "f0"
         }
-      ]
+      ],
+      "sourceSemantics": "The opt-in HIA claim and outcome kernels perform pure decisions inside the existing CognitiveStore and ProductionDurableWriter paths. BEGIN IMMEDIATE, authority admission, current-owner and fencing checks, SQL decoding, latest-claim reads, journal hashing, SQLite i64 conversion, append/CAS, commit markers and external effects remain with the original single writer. The complete original claim module and outcome/replay functions remain frozen at 4333c769158e26eda1ceb34878e1c6b45758e59d; source rebinding grants no production activation, owner replacement or product qualification."
     },
     {
       "operation": "lane_c_snapshot",
@@ -77,12 +159,55 @@
       "authority": "externally_verified",
       "tests": [
         "codex-rs/hepta-memory/src/cognitive_store_recovery_tests.rs",
-        "codex-rs/state/src/sqlite_recovery_tests.rs"
+        "codex-rs/state/src/sqlite_recovery_tests.rs",
+        "codex-rs/hepta-memory/src/local_outcome_transition_tests.rs",
+        "codex-rs/hepta-memory/src/local_outcome_transition_native_tests.rs",
+        "codex-rs/hepta-memory/src/local_outcome_transition_store_tests.rs::real_sqlite_replay_keeps_per_event_decode_owner_and_transition_error_order",
+        "codex-rs/hepta-memory/src/local_outcome_transition_store_tests.rs::unresolved_replay_keeps_fence_filter_sorted_keys_and_post_replay_exclusion",
+        "codex-rs/hepta-memory/src/local_outcome_transition_store_tests.rs::real_reopen_keeps_native_boundary_without_repairing_the_store",
+        "hia/tests/test_memory_outcome_transition_abi.py",
+        "hia/tests/fixtures/memory_outcome_transition/original.json",
+        "hia/tests/fixtures/memory_outcome_transition/local_lease_outbox.rs.txt",
+        "hia/tests/fixtures/memory_outcome_transition/original_step.rs"
       ],
       "sourcePathExists": true,
       "designOperation": "open_with_recovery",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-memory/src/local_lease_outbox.rs",
+          "symbol": "verify_local_lease_outbox"
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/local_lease_outbox.rs",
+          "symbol": "current_outcome"
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/local_lease_outbox.rs",
+          "symbol": "ensure_no_unresolved_outcomes_except"
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/local_lease_outbox.rs",
+          "symbol": "verify_event_chain"
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/local_lease_outbox.rs",
+          "symbol": "advance_outcome_state"
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/local_outcome_transition_native.rs",
+          "symbol": "advance"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/memory_outcome_transition.rs",
+          "symbol": "memory_outcome_transition"
+        },
+        {
+          "path": "hia/memory_outcome_transition.hepta",
+          "symbol": "f0"
+        }
+      ],
+      "sourceSemantics": "CognitiveStore reopen invokes verify_local_lease_outbox, then the original ordered verify_event_chain replay and advance_outcome_state. With hia-native, only the pure successor decision delegates to local_outcome_transition_native and the HIA kernel. Per-event SQL decoding, hash, owner and transition error order remains unchanged. NativeBoundary is preserved as NativeBoundary, does not become stored Corrupt, and cannot trigger database repair or a Rust computation fallback."
     },
     {
       "operation": "product_writer_host",

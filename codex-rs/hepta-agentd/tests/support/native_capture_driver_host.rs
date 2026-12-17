@@ -214,8 +214,10 @@ impl DriverHost {
             },
         ));
         let client = AgentdClient::new(identity.control_socket.clone(), agent.clone(), 1)?;
+        let mut promoted = false;
+        let mut last_health = None;
+        let mut last_health_error = None;
         tokio::time::timeout(Duration::from_secs(10), async {
-            let mut promoted = false;
             loop {
                 if runtime.is_finished() {
                     return Err(format!(
@@ -224,19 +226,29 @@ impl DriverHost {
                     )
                     .into());
                 }
-                if let Ok(health) = client.health().await {
-                    if health.promotion_ready && !promoted {
-                        registry.compare_and_transition(&agent, 1, AgentLifecycle::Running)?;
-                        promoted = true;
+                match client.health().await {
+                    Ok(health) => {
+                        last_health = Some(health.clone());
+                        last_health_error = None;
+                        if health.promotion_ready && !promoted {
+                            registry.compare_and_transition(&agent, 1, AgentLifecycle::Running)?;
+                            promoted = true;
+                        }
+                        if health.ready {
+                            return Ok::<(), Box<dyn std::error::Error + Send + Sync>>(());
+                        }
                     }
-                    if health.ready {
-                        return Ok::<(), Box<dyn std::error::Error + Send + Sync>>(());
-                    }
+                    Err(error) => last_health_error = Some(error.to_string()),
                 }
                 tokio::time::sleep(Duration::from_millis(10)).await;
             }
         })
-        .await??;
+        .await
+        .map_err(|error| {
+            format!(
+                "actual Agentd readiness exceeded 10s: {error}; promoted={promoted}; last_health={last_health:?}; last_health_error={last_health_error:?}"
+            )
+        })??;
         let (authorizer, issuer) =
             effect::start(&canonical.join("effect"), agent.clone().to_string(), 2).await?;
         let driver = AppServerModelDriver::new(NativeWorkerConfig {
