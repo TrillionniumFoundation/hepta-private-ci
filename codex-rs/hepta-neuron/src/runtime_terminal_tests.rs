@@ -140,7 +140,7 @@ fn terminal_capacity_and_exclusive_lock_precede_model_execution() {
     let mut model = FakeModel::new();
     let first_input = input(/*sequence*/ 1, Digest32::ZERO);
     let first = checked(runtime.tick(&mut model, first_input.clone()));
-    let before = checked(fs::read(fixture.0.join("journal")));
+    let before = checked(runtime.journal.snapshot_bytes());
     assert_eq!(
         runtime.tick(
             &mut model,
@@ -151,7 +151,7 @@ fn terminal_capacity_and_exclusive_lock_precede_model_execution() {
         ))
     );
     assert_eq!(model.calls, 1);
-    assert_eq!(checked(fs::read(fixture.0.join("journal"))), before);
+    assert_eq!(checked(runtime.journal.snapshot_bytes()), before);
     assert_eq!(
         checked(
             runtime.query_terminal_result(
@@ -167,8 +167,14 @@ fn terminal_capacity_and_exclusive_lock_precede_model_execution() {
 #[test]
 fn terminal_write_failure_after_commit_retains_no_successful_result() {
     let seed = Fixture::new();
-    let seed_owner = start(&seed, MemoryWitness::default(), /*limit*/ 16);
-    let header = checked(fs::read(seed.0.join("terminals")));
+    let mut seed_owner = start(&seed, MemoryWitness::default(), /*limit*/ 16);
+    let header = checked(
+        seed_owner
+            .terminals
+            .as_mut()
+            .expect("terminal owner")
+            .snapshot_bytes(),
+    );
     drop(seed_owner);
     let fixture = Fixture::new();
     checked(fs::write(fixture.0.join("terminals"), &header));
@@ -236,7 +242,13 @@ fn missing_acknowledged_terminal_record_never_rebuilds_a_result() {
     let mut model = FakeModel::new();
     let header = {
         let mut runtime = start(&fixture, witness.clone(), /*limit*/ 16);
-        let header = checked(fs::read(fixture.0.join("terminals")));
+        let header = checked(
+            runtime
+                .terminals
+                .as_mut()
+                .expect("terminal owner")
+                .snapshot_bytes(),
+        );
         checked(runtime.tick(&mut model, input(/*sequence*/ 1, Digest32::ZERO)));
         header
     };

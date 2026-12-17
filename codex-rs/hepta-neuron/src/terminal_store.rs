@@ -133,6 +133,11 @@ pub(crate) struct NeuronTerminalStore {
 }
 
 impl NeuronTerminalStore {
+    #[cfg(test)]
+    pub(crate) fn snapshot_bytes(&mut self) -> std::io::Result<Vec<u8>> {
+        crate::journal_lock::snapshot_bytes(&mut self.file)
+    }
+
     pub(crate) fn open(
         file: File,
         scope: JournalScope,
