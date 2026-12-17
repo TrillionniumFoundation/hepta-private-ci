@@ -498,11 +498,7 @@ impl LocalLeaseOutbox {
                 "host-bound lease requires an explicit authority/owner/expiry binding".to_string(),
             ));
         }
-        let mut transaction = store
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(crate::cognitive_store::unavailable)?;
+        let mut transaction = store.begin_write_transaction().await?;
         let (latest, _) =
             load_lease_chain(&mut transaction, &lease_id, store.owner_agent_id()).await?;
         let (state, replay) = match latest {
@@ -784,11 +780,7 @@ impl LocalLeaseOutbox {
             ));
         }
 
-        let mut transaction = store
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(crate::cognitive_store::unavailable)?;
+        let mut transaction = store.begin_write_transaction().await?;
         let (latest, _) =
             load_lease_chain(&mut transaction, &lease_id, store.owner_agent_id()).await?;
         let Some(previous) = latest else {
@@ -962,13 +954,13 @@ impl LocalLeaseOutbox {
         // recovery seam as proof that the lease is still current.
         let mut transaction = self
             .store
-            .pool
+            .observation_pool()
             .begin()
             .await
             .map_err(crate::cognitive_store::unavailable)?;
         self.verify_current_in_transaction(&mut transaction).await?;
         transaction
-            .commit()
+            .rollback()
             .await
             .map_err(crate::cognitive_store::unavailable)?;
         Ok(())
@@ -983,14 +975,14 @@ impl LocalLeaseOutbox {
     pub(crate) async fn verify_current_hot_path(&self) -> Result<(), LocalLeaseOutboxError> {
         let mut transaction = self
             .store
-            .pool
+            .observation_pool()
             .begin()
             .await
             .map_err(crate::cognitive_store::unavailable)?;
         let lease = self.current_lease(&mut transaction).await?;
         ensure_current_active(&lease, self)?;
         transaction
-            .commit()
+            .rollback()
             .await
             .map_err(crate::cognitive_store::unavailable)?;
         Ok(())
@@ -1220,12 +1212,7 @@ impl LocalLeaseOutbox {
         })?;
         validate_lease_binding(&handle_binding)?;
 
-        let mut transaction = self
-            .store
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(crate::cognitive_store::unavailable)?;
+        let mut transaction = self.store.begin_write_transaction().await?;
         let (latest, _) =
             load_lease_chain(&mut transaction, &self.lease_id, &self.owner_agent_id).await?;
         let Some(previous) = latest else {
@@ -1312,12 +1299,7 @@ impl LocalLeaseOutbox {
         &self,
         state: LocalLeaseState,
     ) -> Result<LocalLease, LocalLeaseOutboxError> {
-        let mut transaction = self
-            .store
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(crate::cognitive_store::unavailable)?;
+        let mut transaction = self.store.begin_write_transaction().await?;
         let (latest, _) =
             load_lease_chain(&mut transaction, &self.lease_id, &self.owner_agent_id).await?;
         let Some(previous) = latest else {
@@ -1449,12 +1431,7 @@ impl LocalLeaseOutbox {
         operation: Option<OperationIntentV1>,
         fault: Option<LocalAdmissionFault>,
     ) -> Result<LocalAdmission, LocalLeaseOutboxError> {
-        let mut transaction = self
-            .store
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(crate::cognitive_store::unavailable)?;
+        let mut transaction = self.store.begin_write_transaction().await?;
         let admission = self
             .admit_in_transaction_inner(
                 &mut transaction,
@@ -1759,7 +1736,7 @@ impl LocalLeaseOutbox {
     ) -> Result<DurableOperationDispatchBinding, LocalLeaseOutboxError> {
         let mut transaction = self
             .store
-            .pool
+            .observation_pool()
             .begin()
             .await
             .map_err(crate::cognitive_store::unavailable)?;
@@ -1825,7 +1802,7 @@ impl LocalLeaseOutbox {
             expected_predecessor_sha256,
         };
         transaction
-            .commit()
+            .rollback()
             .await
             .map_err(crate::cognitive_store::unavailable)?;
         Ok(binding)
@@ -2000,12 +1977,7 @@ impl LocalLeaseOutbox {
                 "inherited queued payload digest mismatch".to_string(),
             ));
         }
-        let mut transaction = self
-            .store
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(crate::cognitive_store::unavailable)?;
+        let mut transaction = self.store.begin_write_transaction().await?;
         let lease = self.current_lease(&mut transaction).await?;
         ensure_current_active(&lease, self)?;
         let admission = find_admission(
@@ -2482,12 +2454,7 @@ impl LocalLeaseOutbox {
         };
         let payload_sha256 = Sha256Digest::for_bytes(payload.as_bytes());
 
-        let mut transaction = self
-            .store
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(crate::cognitive_store::unavailable)?;
+        let mut transaction = self.store.begin_write_transaction().await?;
         let lease = self.current_lease(&mut transaction).await?;
         ensure_current_active(&lease, self)?;
         let admission = find_admission(
@@ -2721,12 +2688,7 @@ impl LocalLeaseOutbox {
         resulting_state: LocalOutcomeState,
         allow_exact_replay: bool,
     ) -> Result<LocalOutcomeReceipt, LocalLeaseOutboxError> {
-        let mut transaction = self
-            .store
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(crate::cognitive_store::unavailable)?;
+        let mut transaction = self.store.begin_write_transaction().await?;
         let outcome = self
             .append_outcome_in_transaction(
                 &mut transaction,
@@ -2938,7 +2900,7 @@ impl LocalLeaseOutbox {
         validate_text(&occurrence_key, "occurrence key", /*max_bytes*/ 512)?;
         let mut transaction = self
             .store
-            .pool
+            .observation_pool()
             .begin()
             .await
             .map_err(crate::cognitive_store::unavailable)?;
@@ -2980,7 +2942,7 @@ impl LocalLeaseOutbox {
         )
         .await?;
         transaction
-            .commit()
+            .rollback()
             .await
             .map_err(crate::cognitive_store::unavailable)?;
         Ok(state)
@@ -3019,7 +2981,7 @@ impl LocalLeaseOutbox {
 
         let mut transaction = self
             .store
-            .pool
+            .observation_pool()
             .begin()
             .await
             .map_err(crate::cognitive_store::unavailable)?;
@@ -3071,7 +3033,7 @@ impl LocalLeaseOutbox {
             ));
         }
         transaction
-            .commit()
+            .rollback()
             .await
             .map_err(crate::cognitive_store::unavailable)?;
         Ok(())
@@ -3095,12 +3057,7 @@ impl LocalLeaseOutbox {
     ) -> Result<LocalReplayFinalization, LocalLeaseOutboxError> {
         let occurrence_key = occurrence_key.into();
         validate_text(&occurrence_key, "occurrence key", /*max_bytes*/ 512)?;
-        let mut transaction = self
-            .store
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(crate::cognitive_store::unavailable)?;
+        let mut transaction = self.store.begin_write_transaction().await?;
         let lease = self.current_lease(&mut transaction).await?;
         ensure_current_active(&lease, self)?;
         let events =
@@ -3189,7 +3146,7 @@ impl LocalLeaseOutbox {
     pub async fn snapshot_counts(&self) -> Result<LocalLeaseOutboxCounts, LocalLeaseOutboxError> {
         let mut transaction = self
             .store
-            .pool
+            .observation_pool()
             .begin()
             .await
             .map_err(crate::cognitive_store::unavailable)?;
@@ -3200,7 +3157,7 @@ impl LocalLeaseOutbox {
         let outbox_rows =
             count_rows(&mut transaction, "cognitive_local_outbox", &self.lease_id).await?;
         transaction
-            .commit()
+            .rollback()
             .await
             .map_err(crate::cognitive_store::unavailable)?;
         Ok(LocalLeaseOutboxCounts {
@@ -5666,3 +5623,6 @@ pub(crate) async fn verify_local_lease_outbox(
         .map_err(crate::cognitive_store::unavailable)?;
     Ok(())
 }
+
+#[path = "local_retained_operation.rs"]
+mod retained_operation;

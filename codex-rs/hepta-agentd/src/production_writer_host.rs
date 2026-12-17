@@ -41,6 +41,10 @@ use crate::AgentdConfig;
 use crate::AgentdError;
 use crate::grant_provider_worker::GrantProviderWorker;
 
+#[path = "production_protected_host.rs"]
+mod protected_host;
+pub use protected_host::AgentdProtectedCheckpointInputs;
+
 /// Externally owned grant source. Agentd asks for a grant bound to the exact
 /// FinalUseBinding; it never receives or constructs the issuer signing key.
 /// Implementations must bound their synchronous work. The original host runs
@@ -310,6 +314,28 @@ impl AgentdProductionWriterHost {
         .map_err(|error| {
             AgentdError::Protocol(format!("recover production cognitive store: {error}"))
         })?;
+        Self::from_recovered_store(
+            config,
+            store,
+            authority,
+            verifier,
+            lease_id,
+            lease_generation,
+        )
+        .await
+    }
+
+    /// Preserve the recovered owner before creating any read-side clone.
+    /// Protected construction calls this only after binding that same store.
+    async fn from_recovered_store(
+        config: &AgentdConfig,
+        store: CognitiveStore,
+        authority: ProductionAuthorityLease,
+        verifier: Arc<dyn ProductionAuthorityVerifier>,
+        lease_id: String,
+        lease_generation: u64,
+    ) -> Result<Self, AgentdError> {
+        let spawn_generation = config.identity().spawn_generation;
         // Retain the actual recovered cut before acquiring the writer lease.
         let recovered_source_anchor = store.recovery_anchor().await.map_err(|error| {
             AgentdError::Protocol(format!("observe recovered cognitive store: {error}"))
