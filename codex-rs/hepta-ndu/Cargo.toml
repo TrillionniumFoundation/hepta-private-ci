@@ -13,9 +13,17 @@ doctest = false
 [lints]
 workspace = true
 
+[features]
+default = []
+hia-native = [
+    "dep:codex-utils-hia-native",
+    "codex-utils-hia-native/ndu-fixed",
+]
+
 [dependencies]
 codex-hepta-contracts = { path = "../hepta-contracts" }
 codex-hepta-types = { path = "../hepta-types" }
+codex-utils-hia-native = { path = "../utils/hia-native", optional = true }
 
 [dev-dependencies]
 ed25519-dalek = { workspace = true }

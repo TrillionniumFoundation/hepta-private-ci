@@ -19,6 +19,8 @@ mod evaluator;
 mod feedback_generation;
 mod feedback_generation_protocol;
 mod fixed;
+#[cfg(feature = "hia-native")]
+mod hia_native_fixed;
 mod generation_rollout;
 mod group;
 mod hardening;

@@ -1119,6 +1119,50 @@
       "source_revision": "72aeeb7e3b67c7246da07d2c1a0c5e85dfd15b6c",
       "source_git_blob": "411b3d0a99b4533449b533dd6c59d291d7525e3f",
       "source_sha256": "f4e5228682eaa416c9e02e31a174b8b83cb8b48fc46dd34acfc55819f5c2203b"
+    },
+    {
+      "module": "supervisor_restart",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/supervisor_restart.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Pure restart claim plan after original journal read and exact Duration backoff with nanosecond carry and overflow. Journal, clock, serialization, publication and recovery remain with the existing owner.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-supervisor",
+          "path": "codex-rs/hepta-supervisor"
+        }
+      ],
+      "raw_abi_gate": "test_supervisor_restart_abi.py",
+      "source_revision": "34d04fd58ac723f8ab3682fba01f47951fc5d54d",
+      "source_git_blob": "0be471f323bc3591b21ba4d8cbaf08ef7a01dcb3",
+      "source_sha256": "7db3e04735a3e5f760707ad81a7aff61a840279f996fa6259d514ad377846b91"
+    },
+    {
+      "module": "ndu_fixed",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/ndu_fixed.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing mul_q32_ties_even API: complete signed i64 product, nearest-even Q32 rounding and the original Arithmetic error. Other NDU algorithms and state owners remain unchanged.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-ndu",
+          "path": "codex-rs/hepta-ndu"
+        }
+      ],
+      "raw_abi_gate": "test_ndu_fixed_abi.py",
+      "source_sha256": "39dcc1c2179abff55de975d0cc5147c581cca79985f7e50eef7e4d60a5729c8e",
+      "source_revision": "cd526cf13ec5a843462c86ad5fd6395ab60ae3e5",
+      "source_git_blob": "32878c9c2f6659f8bdb0fba0c1f8d5ffbadfac5d"
     }
   ],
   "platform_components": [
