@@ -42,18 +42,34 @@ fn input_words<'a>(
     let n = artifact.input_dimension;
     let h = artifact.hidden_width;
     let b = artifact.output_bits;
-    [1, n as u64, h as u64, b as u64, (n * h) as u64,
-        ((h + 1) * b) as u64, 0, Q12 as u64]
-        .into_iter()
-        .chain(features.iter().map(|value| u64::from(*value as u16)))
-        .chain(artifact.weights[n * h * 2..].chunks_exact(2)
-            .map(|pair| u64::from(u16::from_le_bytes([pair[0], pair[1]]))))
+    [
+        1,
+        n as u64,
+        h as u64,
+        b as u64,
+        (n * h) as u64,
+        ((h + 1) * b) as u64,
+        0,
+        Q12 as u64,
+    ]
+    .into_iter()
+    .chain(features.iter().map(|value| u64::from(*value as u16)))
+    .chain(
+        artifact.weights[n * h * 2..]
+            .chunks_exact(2)
+            .map(|pair| u64::from(u16::from_le_bytes([pair[0], pair[1]]))),
+    )
 }
 
 fn word(bytes: &[u8], index: usize) -> Result<u64, MemoryCellModelError> {
-    let start = index.checked_mul(8).ok_or(MemoryCellModelError::NativeBoundary)?;
-    let end = start.checked_add(8).ok_or(MemoryCellModelError::NativeBoundary)?;
-    let raw: [u8; 8] = bytes.get(start..end)
+    let start = index
+        .checked_mul(8)
+        .ok_or(MemoryCellModelError::NativeBoundary)?;
+    let end = start
+        .checked_add(8)
+        .ok_or(MemoryCellModelError::NativeBoundary)?;
+    let raw: [u8; 8] = bytes
+        .get(start..end)
         .and_then(|slice| slice.try_into().ok())
         .ok_or(MemoryCellModelError::NativeBoundary)?;
     Ok(u64::from_le_bytes(raw))
@@ -83,7 +99,9 @@ where
         return Err(MemoryCellModelError::NativeBoundary);
     }
     if features.len() != n
-        || features.iter().any(|value| !(-Q12..=Q12).contains(&i64::from(*value)))
+        || features
+            .iter()
+            .any(|value| !(-Q12..=Q12).contains(&i64::from(*value)))
     {
         return Err(MemoryCellModelError::InvalidInput);
     }
@@ -100,7 +118,8 @@ where
         &artifact.weights[..layout.first_bytes],
         &mut output,
         &mut workspace,
-    ).map_err(|_| MemoryCellModelError::NativeBoundary)?;
+    )
+    .map_err(|_| MemoryCellModelError::NativeBoundary)?;
     if written as usize != layout.output_bytes {
         return Err(MemoryCellModelError::NativeBoundary);
     }
@@ -109,7 +128,10 @@ where
             return Err(MemoryCellModelError::NativeBoundary);
         }
     }
-    if word(&output, /*index*/ 0)? != 1 || word(&output, /*index*/ 1)? != b as u64 || word(&output, /*index*/ 3)? != 0 {
+    if word(&output, /*index*/ 0)? != 1
+        || word(&output, /*index*/ 1)? != b as u64
+        || word(&output, /*index*/ 3)? != 0
+    {
         return Err(MemoryCellModelError::NativeBoundary);
     }
     for index in 0..h {

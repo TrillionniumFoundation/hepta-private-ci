@@ -19,14 +19,26 @@ fn artifact(n: u16, h: u16, b: u16, weights: &[i16]) -> MemoryCellArtifactV1 {
 
 #[test]
 fn typed_forward_preserves_signed_half_rounding_and_bit_order() {
-    let model = artifact(/*n*/ 1, /*h*/ 1, /*b*/ 2, &[1, 0, 1, -1, 0, 0]);
+    let model = artifact(
+        /*n*/ 1,
+        /*h*/ 1,
+        /*b*/ 2,
+        &[1, 0, 1, -1, 0, 0],
+    );
     for (feature, hidden, value) in [
-        (-2049, -1, 2), (-2048, 0, 3), (-2047, 0, 3),
-        (2047, 0, 3), (2048, 1, 1), (4096, 1, 1),
+        (-2049, -1, 2),
+        (-2048, 0, 3),
+        (-2047, 0, 3),
+        (2047, 0, 3),
+        (2048, 1, 1),
+        (4096, 1, 1),
     ] {
         assert_eq!(
             model.predict_q12(&[feature]),
-            Ok(MemoryCellReadoutV1 { value, logits_q24: vec![hidden, -hidden] })
+            Ok(MemoryCellReadoutV1 {
+                value,
+                logits_q24: vec![hidden, -hidden]
+            })
         );
     }
 }
@@ -34,10 +46,18 @@ fn typed_forward_preserves_signed_half_rounding_and_bit_order() {
 #[test]
 fn original_maximum_shape_fits_the_existing_native_buffer_limit() {
     let count = (512 + 1) * 1024 + (1024 + 1) * 32;
-    let model = artifact(/*n*/ 512, /*h*/ 1024, /*b*/ 32, &vec![0; count]);
+    let model = artifact(
+        /*n*/ 512,
+        /*h*/ 1024,
+        /*b*/ 32,
+        &vec![0; count],
+    );
     assert_eq!(
         model.predict_q12(&[0; 512]),
-        Ok(MemoryCellReadoutV1 { value: u32::MAX, logits_q24: vec![0; 32] })
+        Ok(MemoryCellReadoutV1 {
+            value: u32::MAX,
+            logits_q24: vec![0; 32]
+        })
     );
     assert_eq!(layout(&model).first_bytes, 1_048_576);
     assert_eq!(layout(&model).workspace_bytes, 283_208);
@@ -60,7 +80,12 @@ fn malformed_features_are_refused_before_native_execution() {
 
 #[test]
 fn native_invocation_failure_never_falls_back_to_the_rust_algorithm() {
-    let model = artifact(/*n*/ 1, /*h*/ 1, /*b*/ 2, &[1, 0, 1, -1, 0, 0]);
+    let model = artifact(
+        /*n*/ 1,
+        /*h*/ 1,
+        /*b*/ 2,
+        &[1, 0, 1, -1, 0, 0],
+    );
     let result = predict_with(&model, &[2048], |_, _, _| {
         Err(NativeAbiError::InvalidResult(u64::MAX))
     });
@@ -73,7 +98,12 @@ fn overwrite(bytes: &mut [u8], index: usize, value: u64) {
 
 #[test]
 fn altered_native_reply_or_input_prefix_is_never_published_as_a_readout() {
-    let model = artifact(/*n*/ 1, /*h*/ 1, /*b*/ 2, &[1, 0, 1, -1, 0, 0]);
+    let model = artifact(
+        /*n*/ 1,
+        /*h*/ 1,
+        /*b*/ 2,
+        &[1, 0, 1, -1, 0, 0],
+    );
     let shape = layout(&model);
     for mutation in 0..18 {
         let result = predict_with(&model, &[2048], |source, output, workspace| {
@@ -104,6 +134,10 @@ fn altered_native_reply_or_input_prefix_is_never_published_as_a_readout() {
             }
             Ok(written)
         });
-        assert_eq!(result, Err(MemoryCellModelError::NativeBoundary), "mutation {mutation}");
+        assert_eq!(
+            result,
+            Err(MemoryCellModelError::NativeBoundary),
+            "mutation {mutation}"
+        );
     }
 }

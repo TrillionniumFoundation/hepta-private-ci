@@ -364,11 +364,10 @@ impl NeuronModelPort for MemoryCellModelPortV1 {
         #[cfg(not(feature = "hia-native"))]
         let model_buffer_bytes = (self.artifact.hidden_width + 1) * size_of::<i64>();
         let transient_allocation_bytes = (model_buffer_bytes
-            + (readout.logits_q24.capacity()
-                + drive_q24.capacity()
-                + prediction_q24.capacity())
+            + (readout.logits_q24.capacity() + drive_q24.capacity() + prediction_q24.capacity())
                 * size_of::<i64>()
-            + features.capacity() * size_of::<i16>()) as u64;
+            + features.capacity() * size_of::<i16>())
+            as u64;
         Ok(NeuronModelOutputV1 {
             encoder_digest: self.selected.encoder_digest,
             head_digest: self.artifact.head_digest(),
