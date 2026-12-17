@@ -28,12 +28,16 @@ fn compare(
     items: &[support::Item],
     now: i64,
 ) -> RecallObservationReason {
-    let current_inputs = items.iter().map(|item| {
-        RecallCandidate::new(&item.revision, &item.summary, item.time, item.tokens)
-    }).collect::<Vec<_>>();
-    let original_inputs = items.iter().map(|item| {
-        original::RecallCandidate::new(&item.revision, &item.summary, item.time, item.tokens)
-    }).collect::<Vec<_>>();
+    let current_inputs = items
+        .iter()
+        .map(|item| RecallCandidate::new(&item.revision, &item.summary, item.time, item.tokens))
+        .collect::<Vec<_>>();
+    let original_inputs = items
+        .iter()
+        .map(|item| {
+            original::RecallCandidate::new(&item.revision, &item.summary, item.time, item.tokens)
+        })
+        .collect::<Vec<_>>();
     let expected = original::shadow_recall(request, query, &original_inputs, now);
     let actual = shadow_recall(request, query, &current_inputs, now);
     assert_eq!(
@@ -47,9 +51,17 @@ fn compare(
 #[test]
 fn full_original_recall_prefix_and_contracts_are_exact_source() {
     let full = include_str!("../../../hia/tests/fixtures/memory_recall_decision/recall.rs.txt");
-    let prefix = include_str!("../../../hia/tests/fixtures/memory_recall_decision/recall_original.rs.txt");
-    let contracts = include_bytes!("../../../hia/tests/fixtures/memory_recall_decision/memory_contracts.rs.txt");
-    assert_eq!(full.split_once("#[cfg(test)]\nmod tests {").expect("original tests").0, prefix);
+    let prefix =
+        include_str!("../../../hia/tests/fixtures/memory_recall_decision/recall_original.rs.txt");
+    let contracts = include_bytes!(
+        "../../../hia/tests/fixtures/memory_recall_decision/memory_contracts.rs.txt"
+    );
+    assert_eq!(
+        full.split_once("#[cfg(test)]\nmod tests {")
+            .expect("original tests")
+            .0,
+        prefix
+    );
     assert_eq!(
         format!("{:x}", Sha256::digest(full.as_bytes())),
         "325d2c32764b20f85b4c939df07028f4ae4479c0f399511b0447751ff5eef2ed",
@@ -62,41 +74,100 @@ fn full_original_recall_prefix_and_contracts_are_exact_source() {
 
 #[test]
 fn full_original_observation_keeps_preflight_filter_priority_and_all_reasons() {
-    let limits = support::limits(/*items*/ 16, /*per_source*/ 16, /*tokens*/ 999);
+    let limits = support::limits(
+        /*items*/ 16, /*per_source*/ 16, /*tokens*/ 999,
+    );
     let request = support::request("rust", limits.clone());
     let base = support::items(/*count*/ 1);
     let mut cases = vec![
-        ("ranked".to_string(), request.clone(), "rust".to_string(), base.clone()),
-        ("empty".to_string(), request.clone(), "  \u{2003} ".to_string(), base.clone()),
-        ("query-budget".to_string(), request.clone(), "x".repeat(16_385), base.clone()),
-        ("utf8-query-budget".to_string(), request.clone(), "é".repeat(8193), base.clone()),
-        ("binding".to_string(), request.clone(), "else".to_string(), base.clone()),
-        ("candidate-budget".to_string(), request.clone(), "rust".to_string(), support::items(/*count*/ 513)),
-        ("duplicate".to_string(), request.clone(), "rust".to_string(), vec![base[0].clone(), base[0].clone()]),
-        ("no-candidates".to_string(), request.clone(), "rust".to_string(), Vec::new()),
+        (
+            "ranked".to_string(),
+            request.clone(),
+            "rust".to_string(),
+            base.clone(),
+        ),
+        (
+            "empty".to_string(),
+            request.clone(),
+            "  \u{2003} ".to_string(),
+            base.clone(),
+        ),
+        (
+            "query-budget".to_string(),
+            request.clone(),
+            "x".repeat(16_385),
+            base.clone(),
+        ),
+        (
+            "utf8-query-budget".to_string(),
+            request.clone(),
+            "é".repeat(8193),
+            base.clone(),
+        ),
+        (
+            "binding".to_string(),
+            request.clone(),
+            "else".to_string(),
+            base.clone(),
+        ),
+        (
+            "candidate-budget".to_string(),
+            request.clone(),
+            "rust".to_string(),
+            support::items(/*count*/ 513),
+        ),
+        (
+            "duplicate".to_string(),
+            request.clone(),
+            "rust".to_string(),
+            vec![base[0].clone(), base[0].clone()],
+        ),
+        (
+            "no-candidates".to_string(),
+            request.clone(),
+            "rust".to_string(),
+            Vec::new(),
+        ),
     ];
     let mut invalid = request.clone();
     invalid.schema_version += 1;
-    cases.push(("invalid-request-before-query".to_string(), invalid, "".to_string(), base.clone()));
+    cases.push((
+        "invalid-request-before-query".to_string(),
+        invalid,
+        "".to_string(),
+        base.clone(),
+    ));
     for query in ["token=abcdefgh", "-----BEGIN PRIVATE KEY-----", "!!! ---"] {
-        cases.push((query.to_string(), support::request(query, limits.clone()), query.to_string(), base.clone()));
+        cases.push((
+            query.to_string(),
+            support::request(query, limits.clone()),
+            query.to_string(),
+            base.clone(),
+        ));
     }
     cases.push((
         "no-lexical-match".to_string(),
         request.clone(),
         "rust".to_string(),
-        vec![support::item("unrelated cobalt", MemorySourceKind::ReviewedHeptaMemory)],
+        vec![support::item(
+            "unrelated cobalt",
+            MemorySourceKind::ReviewedHeptaMemory,
+        )],
     ));
     for variant in 0..13 {
         let mut values = base.clone();
         match variant {
             0 => {
                 values[0].revision.schema_version += 1;
-                values[0].revision.lifecycle = MemoryLifecycle::Tombstoned { reason_code: "bad-schema-first".to_string() };
+                values[0].revision.lifecycle = MemoryLifecycle::Tombstoned {
+                    reason_code: "bad-schema-first".to_string(),
+                };
                 values[0].tokens = 0;
             }
             1 => {
-                values[0].revision.lifecycle = MemoryLifecycle::Tombstoned { reason_code: "inactive-first".to_string() };
+                values[0].revision.lifecycle = MemoryLifecycle::Tombstoned {
+                    reason_code: "inactive-first".to_string(),
+                };
                 values[0].revision.valid_until_unix_seconds = Some(NOW);
                 values[0].tokens = 0;
             }
@@ -125,23 +196,31 @@ fn full_original_observation_keeps_preflight_filter_priority_and_all_reasons() {
                 values[0].summary = "wrong bytes with the old revision".to_string();
             }
             8 => {
-                values[0].revision.memory_id = MemoryId::for_content(&values[0].revision.scope, b"another identity");
+                values[0].revision.memory_id =
+                    MemoryId::for_content(&values[0].revision.scope, b"another identity");
             }
             9 => {
-                values[0] = support::item("rust token=abcdefgh", MemorySourceKind::ReviewedHeptaMemory);
+                values[0] =
+                    support::item("rust token=abcdefgh", MemorySourceKind::ReviewedHeptaMemory);
             }
             10 => {
                 values[0].revision.valid_until_unix_seconds = Some(NOW + 1);
             }
             11 => {
-                values[0].revision.revision = RevisionStamp::new(/*revision*/ 2, values[0].summary.as_bytes());
+                values[0].revision.revision =
+                    RevisionStamp::new(/*revision*/ 2, values[0].summary.as_bytes());
             }
             12 => {
                 values[0].time = i64::MIN;
             }
             _ => unreachable!(),
         }
-        cases.push((format!("ordered-filter-{variant}"), request.clone(), "rust".to_string(), values));
+        cases.push((
+            format!("ordered-filter-{variant}"),
+            request.clone(),
+            "rust".to_string(),
+            values,
+        ));
     }
     let mut reasons = BTreeSet::new();
     for (label, request, query, items) in &cases {
@@ -161,9 +240,16 @@ fn full_original_observation_keeps_preflight_filter_priority_and_all_reasons() {
         RecallObservationReason::CandidateIdentityConflict,
         RecallObservationReason::NoEligibleCandidates,
         RecallObservationReason::NoLexicalMatch,
-    ].into_iter().map(|reason| serde_json::to_string(&reason).expect("reason")).collect();
+    ]
+    .into_iter()
+    .map(|reason| serde_json::to_string(&reason).expect("reason"))
+    .collect();
     assert_eq!(reasons, expected);
-    println!("MEMORY_RECALL_PREFLIGHT original_current_cases={} original_reasons={}", cases.len(), reasons.len());
+    println!(
+        "MEMORY_RECALL_PREFLIGHT original_current_cases={} original_reasons={}",
+        cases.len(),
+        reasons.len()
+    );
 }
 
 #[test]
@@ -175,7 +261,13 @@ fn complete_original_counts_ranking_and_digest_match_at_every_budget_boundary() 
             item.time = [i64::MIN, -1, 0, 1, i64::MAX][index % 5];
             item.tokens = [1, 2, 998, 999][index % 4];
         }
-        for (items, per_source, tokens) in [(1, 1, 1), (2, 1, 2), (3, 1, 999), (16, 1, 999), (16, 16, 999)] {
+        for (items, per_source, tokens) in [
+            (1, 1, 1),
+            (2, 1, 2),
+            (3, 1, 999),
+            (16, 1, 999),
+            (16, 16, 999),
+        ] {
             let limits = support::limits(items, per_source, tokens);
             for query in ["rust", "rust durability", "CAFÉ 東京 rust", "nonmatching"] {
                 let request = support::request(query, limits.clone());
@@ -188,10 +280,21 @@ fn complete_original_counts_ranking_and_digest_match_at_every_budget_boundary() 
             }
         }
     }
-    for query in ["CAFÉ 東京 rust İSTANBUL", "e\u{301} é CAFÉ", "ß STRASSE rust", "a a b b c"] {
+    for query in [
+        "CAFÉ 東京 rust İSTANBUL",
+        "e\u{301} é CAFÉ",
+        "ß STRASSE rust",
+        "a a b b c",
+    ] {
         let mut values = vec![
-            support::item("café 東京 rust istanbul alpha", MemorySourceKind::CodexStage1Summary),
-            support::item("é e\u{301} café beta", MemorySourceKind::ReviewedHeptaMemory),
+            support::item(
+                "café 東京 rust istanbul alpha",
+                MemorySourceKind::CodexStage1Summary,
+            ),
+            support::item(
+                "é e\u{301} café beta",
+                MemorySourceKind::ReviewedHeptaMemory,
+            ),
             support::item("ß strasse rust gamma", MemorySourceKind::LocalKgEpisode),
             support::item("a b c delta", MemorySourceKind::CodexStage1Summary),
         ];
@@ -199,18 +302,31 @@ fn complete_original_counts_ranking_and_digest_match_at_every_budget_boundary() 
             item.time = [i64::MIN, i64::MAX, -1, 0][index];
             item.tokens = [999, 1, 2, 3][index];
         }
-        let request = support::request(query, support::limits(/*items*/ 3, /*per_source*/ 1, /*tokens*/ 999));
-        compare("unicode-normalization-and-skip-large", &request, query, &values, NOW);
+        let request = support::request(
+            query,
+            support::limits(/*items*/ 3, /*per_source*/ 1, /*tokens*/ 999),
+        );
+        compare(
+            "unicode-normalization-and-skip-large",
+            &request,
+            query,
+            &values,
+            NOW,
+        );
         count += 1;
     }
     assert_eq!(count, 364);
-    println!("MEMORY_RECALL_BUDGET original_current_cases={count} complete_observation_digest=true");
+    println!(
+        "MEMORY_RECALL_BUDGET original_current_cases={count} complete_observation_digest=true"
+    );
 }
 
 #[test]
 fn seeded_full_consumers_keep_filtering_order_and_native_identity_ties() {
     fn next(seed: &mut u64) -> u64 {
-        *seed = seed.wrapping_mul(6_364_136_223_846_793_005).wrapping_add(1_442_695_040_888_963_407);
+        *seed = seed
+            .wrapping_mul(6_364_136_223_846_793_005)
+            .wrapping_add(1_442_695_040_888_963_407);
         *seed
     }
     let mut seed = 0x8e65_8604_e8_u64;
@@ -221,7 +337,7 @@ fn seeded_full_consumers_keep_filtering_order_and_native_identity_ties() {
         for value in &mut values {
             value.time = next(&mut seed) as i64;
             value.tokens = 1 + (next(&mut seed) % 999) as u32;
-            if next(&mut seed) % 9 == 0 {
+            if next(&mut seed).is_multiple_of(9) {
                 value.revision.valid_until_unix_seconds = Some(NOW);
             }
         }
@@ -232,7 +348,13 @@ fn seeded_full_consumers_keep_filtering_order_and_native_identity_ties() {
         let request = support::request(query, support::limits(items, per_source, tokens));
         compare("seeded-full-original", &request, query, &values, NOW);
         values.reverse();
-        compare("seeded-full-original-reversed", &request, query, &values, NOW);
+        compare(
+            "seeded-full-original-reversed",
+            &request,
+            query,
+            &values,
+            NOW,
+        );
         count += 2;
     }
     assert_eq!(count, 384);
@@ -243,10 +365,14 @@ fn seeded_full_consumers_keep_filtering_order_and_native_identity_ties() {
 #[test]
 fn a_real_native_reply_rejection_is_explicit_and_does_not_fall_back() {
     let items = support::items(/*count*/ 3);
-    let request = support::request("rust", support::limits(/*items*/ 3, /*per_source*/ 3, /*tokens*/ 999));
-    let inputs = items.iter().map(|item| {
-        RecallCandidate::new(&item.revision, &item.summary, item.time, item.tokens)
-    }).collect::<Vec<_>>();
+    let request = support::request(
+        "rust",
+        support::limits(/*items*/ 3, /*per_source*/ 3, /*tokens*/ 999),
+    );
+    let inputs = items
+        .iter()
+        .map(|item| RecallCandidate::new(&item.revision, &item.summary, item.time, item.tokens))
+        .collect::<Vec<_>>();
     let before = shadow_recall(&request, "rust", &inputs, NOW);
     assert_eq!(before.reason, RecallObservationReason::Ranked);
     let (rejected, calls) = super::native::tests::with_rejected_native_reply(|| {
@@ -263,6 +389,11 @@ fn a_real_native_reply_rejection_is_explicit_and_does_not_fall_back() {
         shadow_recall(&request, "rust", &[], NOW)
     });
     assert_eq!(calls, 0);
-    assert_eq!(preflight.reason, RecallObservationReason::NoEligibleCandidates);
-    println!("MEMORY_RECALL_NATIVE_REJECTION actual_native_calls=1 preflight_native_calls=0 fallback=false");
+    assert_eq!(
+        preflight.reason,
+        RecallObservationReason::NoEligibleCandidates
+    );
+    println!(
+        "MEMORY_RECALL_NATIVE_REJECTION actual_native_calls=1 preflight_native_calls=0 fallback=false"
+    );
 }

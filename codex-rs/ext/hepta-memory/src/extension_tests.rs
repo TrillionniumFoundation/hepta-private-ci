@@ -953,26 +953,42 @@ fn native_boundary_observation_is_retained_and_never_attached() {
         &thread_state,
         workspace,
         ThreadId::try_from(THREAD_ID).expect("thread id"),
-    ).expect("valid source revision");
+    )
+    .expect("valid source revision");
     let request = RecallRequest::new(
         TURN_ID,
         thread_state.scope_for(THREAD_ID, workspace),
         RecallAuthority::SameThread,
         b"rust durability",
         thread_state.limits.clone(),
-    ).expect("valid recall request");
+    )
+    .expect("valid recall request");
     let input = codex_hepta_memory::RecallCandidate::new(
         &revision,
         &source.rollout_summary,
         source.source_updated_at.timestamp(),
         conservative_token_count(&source.rollout_summary),
     );
-    let mut failed = shadow_recall(&request, "rust durability", &[input], /*now_unix_seconds*/ 0);
+    let mut failed = shadow_recall(
+        &request,
+        "rust durability",
+        &[input],
+        /*now_unix_seconds*/ 0,
+    );
     pretty_assertions::assert_eq!(failed.reason, RecallObservationReason::Ranked);
-    assert!(prepare_memory_attachment(
-        &thread_state, &request, &failed, Some(&source), Some(&revision),
-        THREAD_ID, TURN_ID, workspace,
-    ).is_some());
+    assert!(
+        prepare_memory_attachment(
+            &thread_state,
+            &request,
+            &failed,
+            Some(&source),
+            Some(&revision),
+            THREAD_ID,
+            TURN_ID,
+            workspace,
+        )
+        .is_some()
+    );
 
     // The Memory crate separately injects an actual native reply rejection.
     // Here the extension consumes that typed failure and must retain its reason.
@@ -980,18 +996,32 @@ fn native_boundary_observation_is_retained_and_never_attached() {
     failed.ranked.clear();
     failed.counts.matched = 0;
     failed.counts.selected = 0;
-    assert!(prepare_memory_attachment(
-        &thread_state, &request, &failed, Some(&source), Some(&revision),
-        THREAD_ID, TURN_ID, workspace,
-    ).is_none());
+    assert!(
+        prepare_memory_attachment(
+            &thread_state,
+            &request,
+            &failed,
+            Some(&source),
+            Some(&revision),
+            THREAD_ID,
+            TURN_ID,
+            workspace,
+        )
+        .is_none()
+    );
     let failed = ShadowRecallTurnObservation::from_recall(failed);
     let empty = ShadowRecallTurnObservation::from_recall(shadow_recall(
-        &request, "rust durability", &[], /*now_unix_seconds*/ 0,
+        &request,
+        "rust durability",
+        &[],
+        /*now_unix_seconds*/ 0,
     ));
     pretty_assertions::assert_ne!(failed.observation_id, empty.observation_id);
     pretty_assertions::assert_eq!(
         failed.reason,
-        ShadowRecallTurnReason::Recall { reason: RecallObservationReason::NativeBoundary },
+        ShadowRecallTurnReason::Recall {
+            reason: RecallObservationReason::NativeBoundary
+        },
     );
     let store = ExtensionData::new(TURN_ID);
     pretty_assertions::assert_eq!(

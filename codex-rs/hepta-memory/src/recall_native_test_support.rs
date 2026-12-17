@@ -30,14 +30,10 @@ pub(super) fn scope(thread: &str) -> MemoryScope {
 
 pub(super) fn limits(items: u32, per_source: u32, tokens: u32) -> RecallLimits {
     RecallLimits::new(
-        /*max_query_bytes*/ 16_384,
-        /*max_candidates_scanned*/ 512,
-        per_source,
-        items,
-        tokens,
-        tokens,
-        /*max_context_window_ppm*/ 100_000,
-    ).expect("bounded recall test limits")
+        /*max_query_bytes*/ 16_384, /*max_candidates_scanned*/ 512, per_source, items,
+        tokens, tokens, /*max_context_window_ppm*/ 100_000,
+    )
+    .expect("bounded recall test limits")
 }
 
 pub(super) fn request(query: &str, limits: RecallLimits) -> RecallRequest {
@@ -47,7 +43,8 @@ pub(super) fn request(query: &str, limits: RecallLimits) -> RecallRequest {
         RecallAuthority::SameThread,
         query.as_bytes(),
         limits,
-    ).expect("valid recall test request")
+    )
+    .expect("valid recall test request")
 }
 
 pub(super) fn item(summary: &str, source_kind: MemorySourceKind) -> Item {
@@ -75,15 +72,17 @@ pub(super) fn item(summary: &str, source_kind: MemorySourceKind) -> Item {
 }
 
 pub(super) fn items(count: usize) -> Vec<Item> {
-    let mut values = (0..count).map(|index| {
-        let summary = format!("rust durability unique-item-{index}");
-        let kind = match index % 3 {
-            0 => MemorySourceKind::CodexStage1Summary,
-            1 => MemorySourceKind::ReviewedHeptaMemory,
-            _ => MemorySourceKind::LocalKgEpisode,
-        };
-        item(&summary, kind)
-    }).collect::<Vec<_>>();
+    let mut values = (0..count)
+        .map(|index| {
+            let summary = format!("rust durability unique-item-{index}");
+            let kind = match index % 3 {
+                0 => MemorySourceKind::CodexStage1Summary,
+                1 => MemorySourceKind::ReviewedHeptaMemory,
+                _ => MemorySourceKind::LocalKgEpisode,
+            };
+            item(&summary, kind)
+        })
+        .collect::<Vec<_>>();
     values.sort_by(|left, right| left.revision.memory_id.cmp(&right.revision.memory_id));
     values
 }

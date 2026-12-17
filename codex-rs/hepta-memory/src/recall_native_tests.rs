@@ -43,12 +43,16 @@ pub(in crate::recall) fn with_rejected_native_reply<T>(action: impl FnOnce() -> 
 }
 
 fn candidates(values: &[support::Item]) -> Vec<Candidate<'_>> {
-    values.iter().enumerate().map(|(index, item)| Candidate {
-        revision: &item.revision,
-        source_updated_at_unix_seconds: item.time,
-        token_count: item.tokens,
-        overlap: (values.len() - index) as u64,
-    }).collect()
+    values
+        .iter()
+        .enumerate()
+        .map(|(index, item)| Candidate {
+            revision: &item.revision,
+            source_updated_at_unix_seconds: item.time,
+            token_count: item.tokens,
+            overlap: (values.len() - index) as u64,
+        })
+        .collect()
 }
 
 fn write_word(output: &mut [u8], index: usize, value: u64) {
@@ -85,19 +89,30 @@ fn every_reply_byte_and_invalid_length_is_bound_to_the_source() {
     let candidates = candidates(&values);
     let limits = support::limits(/*items*/ 3, /*per_source*/ 3, /*tokens*/ 999);
     for offset in 0..160 {
-        let result = select_with(&candidates, /*query_tokens*/ 3, &limits, |source, output, workspace| {
-            let written = codex_utils_hia_native::memory_recall_decision(source, output, workspace)?;
-            assert_eq!(written, 160);
-            output[offset] ^= 0x80;
-            Ok(written)
-        });
+        let result = select_with(
+            &candidates,
+            /*query_tokens*/ 3,
+            &limits,
+            |source, output, workspace| {
+                let written =
+                    codex_utils_hia_native::memory_recall_decision(source, output, workspace)?;
+                assert_eq!(written, 160);
+                output[offset] ^= 0x80;
+                Ok(written)
+            },
+        );
         assert!(result.is_err(), "offset={offset}");
     }
     for written in [0, 1, 111, 159, 161, u32::MAX] {
-        let result = select_with(&candidates, /*query_tokens*/ 3, &limits, |source, output, workspace| {
-            let _ = codex_utils_hia_native::memory_recall_decision(source, output, workspace)?;
-            Ok(written)
-        });
+        let result = select_with(
+            &candidates,
+            /*query_tokens*/ 3,
+            &limits,
+            |source, output, workspace| {
+                let _ = codex_utils_hia_native::memory_recall_decision(source, output, workspace)?;
+                Ok(written)
+            },
+        );
         assert!(result.is_err(), "written={written}");
     }
 }
@@ -107,15 +122,20 @@ fn a_well_formed_reply_cannot_omit_a_candidate_that_fits() {
     let values = support::items(/*count*/ 3);
     let candidates = candidates(&values);
     let limits = support::limits(/*items*/ 3, /*per_source*/ 3, /*tokens*/ 999);
-    let result = select_with(&candidates, /*query_tokens*/ 3, &limits, |source, output, workspace| {
-        let _ = codex_utils_hia_native::memory_recall_decision(source, output, workspace)?;
-        write_word(output, /*index*/ 7, /*value*/ 2);
-        write_word(output, /*index*/ 8, /*value*/ 1);
-        write_word(output, /*index*/ 10, /*value*/ 2);
-        let last_kind = source_index(candidates[2].revision.provenance.source_kind);
-        write_word(output, 11 + last_kind, /*value*/ 0);
-        Ok(144)
-    });
+    let result = select_with(
+        &candidates,
+        /*query_tokens*/ 3,
+        &limits,
+        |source, output, workspace| {
+            let _ = codex_utils_hia_native::memory_recall_decision(source, output, workspace)?;
+            write_word(output, /*index*/ 7, /*value*/ 2);
+            write_word(output, /*index*/ 8, /*value*/ 1);
+            write_word(output, /*index*/ 10, /*value*/ 2);
+            let last_kind = source_index(candidates[2].revision.provenance.source_kind);
+            write_word(output, 11 + last_kind, /*value*/ 0);
+            Ok(144)
+        },
+    );
     assert!(result.is_err());
 }
 
@@ -124,16 +144,21 @@ fn a_later_candidate_cannot_replace_an_earlier_eligible_one() {
     let values = support::items(/*count*/ 3);
     let candidates = candidates(&values);
     let limits = support::limits(/*items*/ 1, /*per_source*/ 1, /*tokens*/ 999);
-    let result = select_with(&candidates, /*query_tokens*/ 3, &limits, |source, output, workspace| {
-        let _ = codex_utils_hia_native::memory_recall_decision(source, output, workspace)?;
-        write_word(output, /*index*/ 14, /*value*/ 2);
-        write_word(output, /*index*/ 15, /*value*/ 333_333);
-        let kind = source_index(candidates[2].revision.provenance.source_kind);
-        for source in 0..3 {
-            write_word(output, 11 + source, u64::from(source == kind));
-        }
-        Ok(128)
-    });
+    let result = select_with(
+        &candidates,
+        /*query_tokens*/ 3,
+        &limits,
+        |source, output, workspace| {
+            let _ = codex_utils_hia_native::memory_recall_decision(source, output, workspace)?;
+            write_word(output, /*index*/ 14, /*value*/ 2);
+            write_word(output, /*index*/ 15, /*value*/ 333_333);
+            let kind = source_index(candidates[2].revision.provenance.source_kind);
+            for source in 0..3 {
+                write_word(output, 11 + source, u64::from(source == kind));
+            }
+            Ok(128)
+        },
+    );
     assert!(result.is_err());
 }
 
@@ -143,12 +168,18 @@ fn unadmitted_candidate_frames_never_enter_native_code() {
     let mut candidates = candidates(&values);
     let limits = support::limits(/*items*/ 3, /*per_source*/ 3, /*tokens*/ 999);
     for query_tokens in [0, MAX_QUERY_TOKENS + 1] {
-        assert!(select_with(&candidates, query_tokens, &limits, |_, _, _| {
-            panic!("unadmitted frame called native")
-        }).is_err());
+        assert!(
+            select_with(&candidates, query_tokens, &limits, |_, _, _| {
+                panic!("unadmitted frame called native")
+            })
+            .is_err()
+        );
     }
     candidates.reverse();
-    assert!(select_with(&candidates, /*query_tokens*/ 3, &limits, |_, _, _| {
-        panic!("unordered identity frame called native")
-    }).is_err());
+    assert!(
+        select_with(&candidates, /*query_tokens*/ 3, &limits, |_, _, _| {
+            panic!("unordered identity frame called native")
+        })
+        .is_err()
+    );
 }

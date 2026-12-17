@@ -33,12 +33,18 @@ pub(super) fn select(
     query_tokens: usize,
     limits: &RecallLimits,
 ) -> Result<Selection, String> {
-    select_with(candidates, query_tokens, limits, |source, output, workspace| {
-        let written = codex_utils_hia_native::memory_recall_decision(source, output, workspace)?;
-        #[cfg(test)]
-        let written = tests::native_reply_length(written);
-        Ok(written)
-    })
+    select_with(
+        candidates,
+        query_tokens,
+        limits,
+        |source, output, workspace| {
+            let written =
+                codex_utils_hia_native::memory_recall_decision(source, output, workspace)?;
+            #[cfg(test)]
+            let written = tests::native_reply_length(written);
+            Ok(written)
+        },
+    )
 }
 
 fn select_with(
@@ -50,9 +56,9 @@ fn select_with(
     if candidates.len() > MAX_CANDIDATES
         || !(1..=MAX_QUERY_TOKENS).contains(&query_tokens)
         || limits.validate().is_err()
-        || candidates.windows(2).any(|pair| {
-            pair[0].revision.memory_id >= pair[1].revision.memory_id
-        })
+        || candidates
+            .windows(2)
+            .any(|pair| pair[0].revision.memory_id >= pair[1].revision.memory_id)
         || candidates.iter().any(|candidate| {
             candidate.overlap > query_tokens as u64
                 || candidate.token_count == 0
@@ -98,7 +104,8 @@ fn select_with(
     for (index, value) in reply.iter_mut().enumerate() {
         *value = word(&output, index)?;
     }
-    if reply[..6] != header || reply[7] > u64::from(limits.max_items())
+    if reply[..6] != header
+        || reply[7] > u64::from(limits.max_items())
         || reply[7] > candidates.len() as u64
     {
         return Err("native recall reply header differs from its request".to_string());
@@ -108,7 +115,10 @@ fn select_with(
     if written != REPLY_HEADER_BYTES + selected_count * 16 {
         return Err("native recall reply has trailing or missing selected rows".to_string());
     }
-    let matched = candidates.iter().filter(|candidate| candidate.overlap != 0).count();
+    let matched = candidates
+        .iter()
+        .filter(|candidate| candidate.overlap != 0)
+        .count();
     if reply[6] != matched as u64 {
         return Err("native recall matched count differs from its candidates".to_string());
     }
@@ -120,17 +130,20 @@ fn select_with(
     for rank in 0..selected_count {
         let index = usize::try_from(word(&output, 14 + rank * 2)?)
             .map_err(|_| "native recall candidate index is not addressable".to_string())?;
-        let candidate = candidates.get(index)
+        let candidate = candidates
+            .get(index)
             .ok_or_else(|| "native recall candidate index is outside its request".to_string())?;
         let score = word(&output, 15 + rank * 2)?;
         let numerator = candidate.overlap * u64::from(SCORE_SCALE_PPM);
-        if selected_mask[index] || candidate.overlap == 0
-            || score == 0 || score > u64::from(SCORE_SCALE_PPM)
+        if selected_mask[index]
+            || candidate.overlap == 0
+            || score == 0
+            || score > u64::from(SCORE_SCALE_PPM)
             || score * query_tokens as u64 > numerator
             || (score + 1) * query_tokens as u64 <= numerator
-            || selected.last().is_some_and(|previous| {
-                precedence(candidates, *previous, index) != Ordering::Less
-            })
+            || selected
+                .last()
+                .is_some_and(|previous| precedence(candidates, *previous, index) != Ordering::Less)
         {
             return Err("native recall selected identity, score or order is invalid".to_string());
         }
@@ -159,7 +172,8 @@ fn select_with(
         if selected_mask[index] || candidate.overlap == 0 {
             continue;
         }
-        let prefix = selected.iter()
+        let prefix = selected
+            .iter()
             .take_while(|picked| precedence(candidates, **picked, index) == Ordering::Less)
             .count();
         if prefix == selected_count && selected_count == limits.max_items() as usize {
@@ -172,21 +186,27 @@ fn select_with(
         } else if tokens + u64::from(candidate.token_count) > u64::from(limits.max_total_tokens()) {
             token_excluded += 1;
         } else {
-            return Err("native recall omitted a candidate that fits its returned prefix".to_string());
+            return Err(
+                "native recall omitted a candidate that fits its returned prefix".to_string(),
+            );
         }
     }
     let (source_counts, tokens) = prefixes[selected_count];
-    if reply[8] != source_excluded || reply[9] != token_excluded
-        || reply[10] != tokens || reply[11..14] != source_counts
+    if reply[8] != source_excluded
+        || reply[9] != token_excluded
+        || reply[10] != tokens
+        || reply[11..14] != source_counts
     {
-        return Err("native recall budget counters differ from its selection certificate".to_string());
+        return Err(
+            "native recall budget counters differ from its selection certificate".to_string(),
+        );
     }
 
     let mut ranked = Vec::with_capacity(selected_count);
     for (index, score) in selected.into_iter().zip(scores) {
         let candidate = &candidates[index];
-        let score = u32::try_from(score)
-            .map_err(|_| "native recall score is outside u32".to_string())?;
+        let score =
+            u32::try_from(score).map_err(|_| "native recall score is outside u32".to_string())?;
         let score_ppm = RecallScorePpm::new(score)
             .map_err(|_| "native recall score is outside the contract".to_string())?;
         ranked.push(RankedMemoryRef {
@@ -205,22 +225,29 @@ fn select_with(
 }
 
 fn precedence(candidates: &[Candidate<'_>], left: usize, right: usize) -> Ordering {
-    candidates[right].overlap.cmp(&candidates[left].overlap)
+    candidates[right]
+        .overlap
+        .cmp(&candidates[left].overlap)
         .then_with(|| {
-            candidates[right].source_updated_at_unix_seconds
+            candidates[right]
+                .source_updated_at_unix_seconds
                 .cmp(&candidates[left].source_updated_at_unix_seconds)
         })
         .then_with(|| left.cmp(&right))
 }
 
 fn word(bytes: &[u8], index: usize) -> Result<u64, String> {
-    let start = index.checked_mul(8)
+    let start = index
+        .checked_mul(8)
         .ok_or_else(|| "native recall word offset overflow".to_string())?;
-    let end = start.checked_add(8)
+    let end = start
+        .checked_add(8)
         .ok_or_else(|| "native recall word extent overflow".to_string())?;
-    let raw = bytes.get(start..end)
+    let raw = bytes
+        .get(start..end)
         .ok_or_else(|| "native recall reply word is missing".to_string())?;
-    let array = raw.try_into()
+    let array = raw
+        .try_into()
         .map_err(|_| "native recall reply word is incomplete".to_string())?;
     Ok(u64::from_le_bytes(array))
 }
