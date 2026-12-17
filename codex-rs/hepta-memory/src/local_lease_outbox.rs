@@ -2775,7 +2775,7 @@ impl LocalLeaseOutbox {
                     lease_id: self.lease_id.clone(),
                     occurrence_key,
                     state: resulting_state,
-                    event_id: existing.event_id.clone(),
+                    event_id: existing.event_id,
                     external_effect: false,
                 });
             }
@@ -4947,13 +4947,15 @@ fn verify_notes_fence_settlement_pairing(
         }
         crate::production_notes::verify_fence_settlement(
             &settlement_event.payload_json,
-            &original_id,
-            &original_outbox.payload_json,
-            &cancellation_id,
-            &cancellation_outbox.payload_json,
-            &terminal_event.event_id,
-            &terminal_event.event_sha256,
-            &terminal_event.payload_json,
+            crate::production_notes::NotesFenceSettlementInput {
+                original_operation_id: &original_id,
+                original_payload: &original_outbox.payload_json,
+                cancellation_operation_id: &cancellation_id,
+                cancellation_payload: &cancellation_outbox.payload_json,
+                cancellation_terminal_event_id: &terminal_event.event_id,
+                cancellation_terminal_event_sha256: &terminal_event.event_sha256,
+                cancellation_receipt: &terminal_event.payload_json,
+            },
         )
         .map_err(corrupt)?;
     }
@@ -5198,13 +5200,15 @@ async fn verify_notes_fence_proof_in_transaction(
         .map_err(LocalLeaseOutboxError::Invalid)?;
     crate::production_notes::verify_fence_settlement(
         &settlement,
-        original_operation_id,
-        &original_outbox.payload_json,
-        proof.cancellation_operation_id(),
-        &cancellation_outbox.payload_json,
-        &terminal.event_id,
-        &terminal.event_sha256,
-        &terminal.payload_json,
+        crate::production_notes::NotesFenceSettlementInput {
+            original_operation_id,
+            original_payload: &original_outbox.payload_json,
+            cancellation_operation_id: proof.cancellation_operation_id(),
+            cancellation_payload: &cancellation_outbox.payload_json,
+            cancellation_terminal_event_id: &terminal.event_id,
+            cancellation_terminal_event_sha256: &terminal.event_sha256,
+            cancellation_receipt: &terminal.payload_json,
+        },
     )
     .map_err(LocalLeaseOutboxError::Invalid)
 }
