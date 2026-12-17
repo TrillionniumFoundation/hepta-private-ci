@@ -1,0 +1,47 @@
+{
+  "schema": "hepta-stop-bound-producer-independent-static-review-v1",
+  "document": {
+    "git_blob": "e68b7e6b5767f2a392822076224a33680664ef5f",
+    "bytes": 19802,
+    "sha256": "c38ebfb44b6766c03bdd9e8b6f8bbe4585edbc7a8a9e6fc36d3114d1842c8624"
+  },
+  "reviewed_scope": "Complete original 244-line note plus the complete final section-10 Gaussian baseline/adaptivity correction. Complete frozen MLP and conditioning sources read for the new architecture-dependent bound.",
+  "upstream_source_bindings": [
+    {
+      "git_blob": "78250faa1392b28dc4f49c034592a083459ddccb",
+      "role": "MLPFlowFinalLayer affine-free LayerNorm eps1e-6, shift/scale modulation and final linear output; deterministic eval path"
+    },
+    {
+      "git_blob": "493b1dfc93b63dae8d1232e79aaac3177430a743",
+      "role": "modulate x*(1+scale)+shift; bounded sin/cos timestep embedding, SiLU/linear conditioning and eval label branch"
+    }
+  ],
+  "verdict": "no mathematical or scope blocker found within stated assumptions",
+  "checks": [
+    "Fixed deterministic world/field/scorer and complete FINISH prefix coverage imply every admissible stopping-policy partition is a convex combination of terminal exponentials. A minimum terminal lower bound covers the entire policy class; this argument does not require a shared neural subclass to realize every pure stopping time.",
+    "The target-independent cosine gain bound d_j=||normalized(y_j)-normalized(y_0)||/2 is valid for every nonzero target. A uniform remaining-fee margin gives a pointwise exponential ratio bound, hence the same conditional expectation bound without observing target.",
+    "Common positive normalization by true STOP partition is used only for within-root branch ranking. U=1 is explicitly not an estimate of the unscaled STOP partition or a replacement for averaged conditional-CE training.",
+    "The normalization inequality with denominator max(norm(a),norm(b)) follows by the two symmetric triangle bounds. The radius-derived bound d<=min(1,D/norm(y0)) is valid, with the separate nonzero-output premise correctly retained.",
+    "The final affine-free LayerNorm gives real-arithmetic norm <=sqrt(hidden_width); fixed-time/context modulation bounds and absolute output weights therefore give the stated coordinatewise field upper. CFG4 requires 4*conditional_bound+3*unconditional_bound.",
+    "Expanding Euler from the current paid velocity yields the displayed difference with nonnegative coefficients summing to T-h0. Positive image standard deviations scale the coordinate bounds and mean cancels. This proof is for the declared real network/Euler model, not an established F32 envelope.",
+    "The approximation/radius/scoring-error and discounted terminal-quality bounds preserve upper/lower directions. The discounted fee warning is necessary because a delayed decoder fee can reduce present-value cost.",
+    "The optimistic per-world minimum exponential is a valid all-policy lower envelope. The min-of-expectations replacement is invalid; the two-world example demonstrates the direction. Two one-sided Hoeffding events at delta/2 give the stated simultaneous interval under fresh IID worlds and fixed bounded range.",
+    "The exact numerical witnesses check: unit norms, distance 10/13, gain bound 5/13, margins 1/65 and -12/65, normalized lower bounds 68/65 and 29/65, integer gate inputs (5,3,2,65,68,1)/(5,3,2,65,29,1). The second target yields Q0=4/13,Q1=9/13 and net continuation gain 12/65.",
+    "The final Gaussian producer correctly limits static alpha, requires deterministic/conditionally independent baseline or joint-Gaussian covariance correction -eta Cov(epsilon,R0), and does not apply the static QP upper bound to arbitrary adapted controls."
+  ],
+  "implementation_requirements_retained": [
+    "Actual producer/feature/field/gate work must be paid before declaring current remaining budget and complete suffix class.",
+    "Cached future work is common sunk cost; it cannot remain a continuation-only fee in the margin.",
+    "Real-weight identities, useful numerical radii and an actual F32/intermediate-range error envelope remain unimplemented and unmeasured here; finite flags/checks alone do not supply them.",
+    "Unexpanded branches need conservative covering bounds, not omitted samples; hidden target and heldout labels cannot enter deployment features.",
+    "Zero norms/failure outcomes, shared positive scale, model/state/root/version and all numerical/statistical uncertainties must be bound before bounds_valid=1."
+  ],
+  "execution": {
+    "torch_imports": 0,
+    "model_calls": 0,
+    "oracle_runs": 0,
+    "HIA_runs": 0,
+    "scientific_runs": 0,
+    "refs_updated": 0
+  }
+}
