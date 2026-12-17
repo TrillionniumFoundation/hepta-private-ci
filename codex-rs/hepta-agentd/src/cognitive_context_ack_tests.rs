@@ -15,7 +15,12 @@ use codex_hepta_learning_ledger::RetrievalAssignmentFact;
 use codex_hepta_learning_ledger::inspect_ledger;
 use codex_hepta_memory::CognitiveStore;
 use codex_hepta_memory::RetrievalExecutionContextV1;
+use codex_hepta_memory_retrieval::EngramNodeV1;
+use codex_hepta_memory_retrieval::EngramSnapshotV1;
+use codex_hepta_memory_retrieval::EngramSupportV1;
 use codex_hepta_types::Digest32;
+use codex_hepta_types::Revision;
+use codex_hepta_types::StableId;
 use pretty_assertions::assert_eq;
 
 use crate::CognitiveContextRevalidation;
@@ -42,6 +47,7 @@ struct AcknowledgmentFixture {
     store: CognitiveStore,
     owner: AgentId,
     context: RetrievalExecutionContextV1,
+    first_record_id: String,
     current: Arc<dyn CurrentMemoryRetrievalContext>,
     plans: Arc<ContextPlanningHostV1>,
     sink: Arc<CognitiveRetrievalLearningSink>,
@@ -51,7 +57,7 @@ struct AcknowledgmentFixture {
 
 impl AcknowledgmentFixture {
     async fn new(suffix: u16, capacity: usize) -> Self {
-        let (memory, store, owner, context, _) = super::fixture(suffix).await;
+        let (memory, store, owner, context, first_record_id) = super::fixture(suffix).await;
         let current: Arc<dyn CurrentMemoryRetrievalContext> = Arc::new(super::SwitchingContext {
             owner: owner.clone(),
             generation: 1,
@@ -65,6 +71,7 @@ impl AcknowledgmentFixture {
             store,
             owner,
             context,
+            first_record_id,
             current,
             plans: Arc::default(),
             sink: Arc::new(sink),
@@ -73,10 +80,38 @@ impl AcknowledgmentFixture {
         }
     }
 
+    fn replace_engram_nodes(&mut self, nodes: Vec<EngramNodeV1>) {
+        self.context.engram_snapshot = EngramSnapshotV1::new(
+            self.context.generation_vector.digest(),
+            Digest32::of_bytes(b"acknowledgment-fixture-engram-generation"),
+            nodes,
+            Vec::new(),
+        )
+        .unwrap();
+        self.context.validate().unwrap();
+        self.current = Arc::new(super::SwitchingContext {
+            owner: self.owner.clone(),
+            generation: 1,
+            first: self.context.clone(),
+            later: self.context.clone(),
+            switch_after_first: false,
+            calls: Arc::new(AtomicUsize::new(0)),
+        });
+    }
+
     async fn prepare(
         &self,
         query: &str,
         request_id: u64,
+    ) -> Result<PreparedCognitiveContextPublication<'_>, CognitiveContextError> {
+        self.prepare_with_limit(query, request_id, 4).await
+    }
+
+    async fn prepare_with_limit(
+        &self,
+        query: &str,
+        request_id: u64,
+        limit: u16,
     ) -> Result<PreparedCognitiveContextPublication<'_>, CognitiveContextError> {
         prepare_with_retrieval_context_and_learning(
             &self.plans,
@@ -84,7 +119,7 @@ impl AcknowledgmentFixture {
             &self.owner,
             /*body_generation*/ 1,
             query,
-            /*limit*/ 4,
+            limit,
             /*ranker*/ None,
             Some(&self.current),
             Some(&self.sink),
@@ -326,12 +361,38 @@ async fn distinct_reads_of_same_context_keep_distinct_receipts_and_ack_in_revers
 
 #[tokio::test]
 async fn issued_publication_cannot_be_rebound_to_another_read_with_same_wire_id() {
-    let fixture = AcknowledgmentFixture::new(157, 128).await;
-    let original = fixture.read("lemon", 41).await;
-    let separate = fixture.read("quartz", 41).await;
+    let mut fixture = AcknowledgmentFixture::new(157, 128).await;
+    let mut nodes = fixture.context.engram_snapshot.nodes.clone();
+    nodes[0].support.push(EngramSupportV1 {
+        record_id: StableId::new(&fixture.first_record_id).unwrap(),
+        record_revision: Revision::new(1).unwrap(),
+    });
+    nodes[0].support.sort();
+    fixture.replace_engram_nodes(nodes);
+    // Both real reads use one fixed owner/retrieval cut and the same wire ID.
+    // Different limits must actually yield different payloads: merely changing
+    // query words is insufficient because HNMF can admit the same support.
+    let original = fixture
+        .prepare_with_limit("lemon", 41, 1)
+        .await
+        .unwrap()
+        .publish();
+    let separate = fixture
+        .prepare_with_limit("lemon", 41, 2)
+        .await
+        .unwrap()
+        .publish();
+    assert_eq!(original.items.len(), 1);
+    assert_eq!(separate.items.len(), 2);
+    assert_ne!(original.items, separate.items);
+    assert_ne!(original.read_digest, separate.read_digest);
     assert_ne!(original.plan, separate.plan);
     let mut forged = separate.clone();
     forged.plan = original.plan.clone();
+    assert_ne!(
+        serde_json::to_value(&forged).unwrap(),
+        serde_json::to_value(&original).unwrap()
+    );
     assert!(fixture.acknowledge(&forged).await.is_err());
     fixture.assert_no_append();
     assert_eq!(fixture.plans.leases.lock().unwrap().len(), 2);
@@ -622,8 +683,11 @@ async fn expired_or_evicted_unacknowledged_reads_do_not_create_negative_samples(
 
 #[tokio::test]
 async fn empty_abstaining_response_requires_ack_and_records_no_exposed_context() {
-    let fixture = AcknowledgmentFixture::new(162, 128).await;
-    let response = fixture.read("quartz", 41).await;
+    let mut fixture = AcknowledgmentFixture::new(162, 128).await;
+    // A validated empty engram has no selected support and explicitly abstains.
+    // An unmatched query alone can still recall real supported owner records.
+    fixture.replace_engram_nodes(Vec::new());
+    let response = fixture.read("lemon", 41).await;
     assert!(response.items.is_empty());
     assert!(!response.plan.as_ref().unwrap().read_allowed);
     fixture.assert_no_append();

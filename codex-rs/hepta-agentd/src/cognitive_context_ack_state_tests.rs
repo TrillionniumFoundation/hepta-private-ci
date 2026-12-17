@@ -205,7 +205,14 @@ async fn dispatcher_read_post_io_fence_drops_preparation_without_append_or_lease
             },
         )
         .await;
-    assert!(matches!(response, Err(AgentdError::GenerationFenced(_))));
+    assert!(
+        matches!(
+            &response,
+            Err(AgentdError::Protocol(message))
+                if message == "memory federation control is unavailable until this Agent generation is ready"
+        ),
+        "expected the existing serving-readiness rejection, got {response:?}"
+    );
     assert_eq!(fixture.provider.calls.load(Ordering::SeqCst), 3);
     assert_eq!(fixture.sink.append_attempt_count(), 0);
     assert!(fixture.sink.snapshot_for_test().records().is_empty());
@@ -233,7 +240,14 @@ async fn dispatcher_ack_post_io_fence_prevents_learning_append() {
             ack_method(&snapshot),
         )
         .await;
-    assert!(matches!(response, Err(AgentdError::GenerationFenced(_))));
+    assert!(
+        matches!(
+            &response,
+            Err(AgentdError::Protocol(message))
+                if message == "memory federation control is unavailable until this Agent generation is ready"
+        ),
+        "expected the existing serving-readiness rejection, got {response:?}"
+    );
     assert_eq!(fixture.provider.calls.load(Ordering::SeqCst), 5);
     assert_eq!(fixture.sink.append_attempt_count(), 0);
     assert!(fixture.sink.snapshot_for_test().records().is_empty());
@@ -285,10 +299,15 @@ async fn dispatcher_rechecks_real_generation_after_durable_ack_wait() {
         .await
         .unwrap()
         .unwrap();
-    assert!(matches!(
-        ack.await.unwrap(),
-        Err(AgentdError::GenerationFenced(_))
-    ));
+    let response = ack.await.unwrap();
+    assert!(
+        matches!(
+            &response,
+            Err(AgentdError::Protocol(message))
+                if message == "memory federation control is unavailable until this Agent generation is ready"
+        ),
+        "expected the existing serving-readiness rejection, got {response:?}"
+    );
     assert_eq!(fixture.sink.append_attempt_count(), 1);
     let ledger = fixture.sink.snapshot_for_test();
     assert_eq!(ledger.records().len(), 1);
