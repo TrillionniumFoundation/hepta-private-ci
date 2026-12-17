@@ -58,7 +58,7 @@ the operating system argument limit. Both occurred before materialization or
 control execution. They were not publication, model, or task attempts.
 
 Every gzip container is a lossless standard container around the retained raw
-text. `IDENTITY.json` records lengths, SHA256s, Git blobs, observed scope, and
+text. [the unchanged preparation identity](../../main-consolidation/history/official-generation-custody-native-20261201-fadf/IDENTITY.json) records lengths, SHA256s, Git blobs, observed scope, and
 the five reviewed successor-source identities. This stage changes no original
 scientific source, original evidence commit, admission threshold, or holdout.
 Scientific, official-generator, task, model, Docker, training, adoption, and
