@@ -1,0 +1,563 @@
+{
+  "phase": "install",
+  "status": "passed",
+  "manifest": {
+    "bytes": 8637,
+    "sha256": "156b6174142860edb861e69895e3c63c310b1de9d917447865ca008d338017ad",
+    "git_blob": "c97102489b9679062093e798e7c7e249b664dba8"
+  },
+  "commands": [
+    {
+      "name": "install_venv",
+      "argv": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-I",
+        "-m",
+        "venv",
+        "/home/runner/work/_temp/ndu-finish-hazard-venv"
+      ],
+      "state": "finished",
+      "wall_timeout": false,
+      "requested_limits": {
+        "cpu_affinity_count": 1
+      },
+      "requested_cpu": 0,
+      "thread_environment": {
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1"
+      },
+      "cuda_visible_devices": "",
+      "launcher_argv": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-I",
+        "-u",
+        "-B",
+        "/home/runner/work/hepta-private-ci/hepta-private-ci/experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/finish_ci_supervisor.py",
+        "_child",
+        "/home/runner/work/_temp/ndu-finish-hazard-engineering/install_venv.launch.json",
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-I",
+        "-m",
+        "venv",
+        "/home/runner/work/_temp/ndu-finish-hazard-venv"
+      ],
+      "pid": 2549,
+      "unexpected_live_group_after_leader": false,
+      "owned_group_absent": true,
+      "returncode": 0,
+      "wall_seconds": 2.8985667399999784,
+      "rusage": {
+        "user_seconds": 2.425057,
+        "system_seconds": 0.204169,
+        "max_rss_kib_linux": 73444,
+        "max_rss_bytes_linux": 75206656,
+        "minor_faults": 38003,
+        "major_faults": 20,
+        "voluntary_context_switches": 256,
+        "involuntary_context_switches": 55
+      },
+      "child_limits_observed": {
+        "pid": 2549,
+        "python_optimization": 0,
+        "affinity": [
+          0
+        ],
+        "address_space": [
+          -1,
+          -1
+        ],
+        "cpu_seconds": [
+          -1,
+          -1
+        ],
+        "core": [
+          0,
+          -1
+        ],
+        "bounded_gate": false
+      },
+      "log_files": {
+        ".stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+        },
+        ".stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+        }
+      },
+      "passed": true
+    },
+    {
+      "name": "install_wheels",
+      "argv": [
+        "/home/runner/work/_temp/ndu-finish-hazard-venv/bin/python",
+        "-I",
+        "-m",
+        "pip",
+        "--isolated",
+        "install",
+        "--no-input",
+        "--disable-pip-version-check",
+        "--no-cache-dir",
+        "--only-binary=:all:",
+        "--no-deps",
+        "--require-hashes",
+        "--retries",
+        "0",
+        "--timeout",
+        "30",
+        "--report",
+        "/home/runner/work/_temp/ndu-finish-hazard-engineering/install_report.json",
+        "-r",
+        "experiments/multimodal_output_portfolio/control/renewal/torch_adapter_20261216/requirements_cpu.lock"
+      ],
+      "state": "finished",
+      "wall_timeout": false,
+      "requested_limits": {
+        "cpu_affinity_count": 1
+      },
+      "requested_cpu": 0,
+      "thread_environment": {
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1"
+      },
+      "cuda_visible_devices": "",
+      "launcher_argv": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-I",
+        "-u",
+        "-B",
+        "/home/runner/work/hepta-private-ci/hepta-private-ci/experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/finish_ci_supervisor.py",
+        "_child",
+        "/home/runner/work/_temp/ndu-finish-hazard-engineering/install_wheels.launch.json",
+        "/home/runner/work/_temp/ndu-finish-hazard-venv/bin/python",
+        "-I",
+        "-m",
+        "pip",
+        "--isolated",
+        "install",
+        "--no-input",
+        "--disable-pip-version-check",
+        "--no-cache-dir",
+        "--only-binary=:all:",
+        "--no-deps",
+        "--require-hashes",
+        "--retries",
+        "0",
+        "--timeout",
+        "30",
+        "--report",
+        "/home/runner/work/_temp/ndu-finish-hazard-engineering/install_report.json",
+        "-r",
+        "experiments/multimodal_output_portfolio/control/renewal/torch_adapter_20261216/requirements_cpu.lock"
+      ],
+      "pid": 2571,
+      "unexpected_live_group_after_leader": false,
+      "owned_group_absent": true,
+      "returncode": 0,
+      "wall_seconds": 24.715630334999958,
+      "rusage": {
+        "user_seconds": 22.259215,
+        "system_seconds": 1.98606,
+        "max_rss_kib_linux": 151076,
+        "max_rss_bytes_linux": 154701824,
+        "minor_faults": 85965,
+        "major_faults": 8,
+        "voluntary_context_switches": 2374,
+        "involuntary_context_switches": 285
+      },
+      "child_limits_observed": {
+        "pid": 2571,
+        "python_optimization": 0,
+        "affinity": [
+          0
+        ],
+        "address_space": [
+          -1,
+          -1
+        ],
+        "cpu_seconds": [
+          -1,
+          -1
+        ],
+        "core": [
+          0,
+          -1
+        ],
+        "bounded_gate": false
+      },
+      "log_files": {
+        ".stdout": {
+          "bytes": 5219,
+          "sha256": "7d84b11dee4573147f342f46a79e35a52ac3d8915a36eaf705bac0e59bd4fe36",
+          "git_blob": "0d866476285a8b19ce2076837a33a79ed5ec4caa"
+        },
+        ".stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+        }
+      },
+      "passed": true
+    },
+    {
+      "name": "install_check",
+      "argv": [
+        "/home/runner/work/_temp/ndu-finish-hazard-venv/bin/python",
+        "-I",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "state": "finished",
+      "wall_timeout": false,
+      "requested_limits": {
+        "cpu_affinity_count": 1
+      },
+      "requested_cpu": 0,
+      "thread_environment": {
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1"
+      },
+      "cuda_visible_devices": "",
+      "launcher_argv": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-I",
+        "-u",
+        "-B",
+        "/home/runner/work/hepta-private-ci/hepta-private-ci/experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/finish_ci_supervisor.py",
+        "_child",
+        "/home/runner/work/_temp/ndu-finish-hazard-engineering/install_check.launch.json",
+        "/home/runner/work/_temp/ndu-finish-hazard-venv/bin/python",
+        "-I",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "pid": 2605,
+      "unexpected_live_group_after_leader": false,
+      "owned_group_absent": true,
+      "returncode": 0,
+      "wall_seconds": 0.3430040700000063,
+      "rusage": {
+        "user_seconds": 0.271646,
+        "system_seconds": 0.050119,
+        "max_rss_kib_linux": 37136,
+        "max_rss_bytes_linux": 38027264,
+        "minor_faults": 9617,
+        "major_faults": 0,
+        "voluntary_context_switches": 5,
+        "involuntary_context_switches": 6
+      },
+      "child_limits_observed": {
+        "pid": 2605,
+        "python_optimization": 0,
+        "affinity": [
+          0
+        ],
+        "address_space": [
+          -1,
+          -1
+        ],
+        "cpu_seconds": [
+          -1,
+          -1
+        ],
+        "core": [
+          0,
+          -1
+        ],
+        "bounded_gate": false
+      },
+      "log_files": {
+        ".stdout": {
+          "bytes": 30,
+          "sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09",
+          "git_blob": "c688d8ccdad82420475fc31cb40020cccfeeef2b"
+        },
+        ".stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+        }
+      },
+      "passed": true
+    },
+    {
+      "name": "install_freeze",
+      "argv": [
+        "/home/runner/work/_temp/ndu-finish-hazard-venv/bin/python",
+        "-I",
+        "-m",
+        "pip",
+        "freeze",
+        "--all"
+      ],
+      "state": "finished",
+      "wall_timeout": false,
+      "requested_limits": {
+        "cpu_affinity_count": 1
+      },
+      "requested_cpu": 0,
+      "thread_environment": {
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1"
+      },
+      "cuda_visible_devices": "",
+      "launcher_argv": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-I",
+        "-u",
+        "-B",
+        "/home/runner/work/hepta-private-ci/hepta-private-ci/experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/finish_ci_supervisor.py",
+        "_child",
+        "/home/runner/work/_temp/ndu-finish-hazard-engineering/install_freeze.launch.json",
+        "/home/runner/work/_temp/ndu-finish-hazard-venv/bin/python",
+        "-I",
+        "-m",
+        "pip",
+        "freeze",
+        "--all"
+      ],
+      "pid": 2606,
+      "unexpected_live_group_after_leader": false,
+      "owned_group_absent": true,
+      "returncode": 0,
+      "wall_seconds": 0.3026066219999848,
+      "rusage": {
+        "user_seconds": 0.247943,
+        "system_seconds": 0.036990999999999996,
+        "max_rss_kib_linux": 36472,
+        "max_rss_bytes_linux": 37347328,
+        "minor_faults": 9469,
+        "major_faults": 0,
+        "voluntary_context_switches": 1,
+        "involuntary_context_switches": 3
+      },
+      "child_limits_observed": {
+        "pid": 2606,
+        "python_optimization": 0,
+        "affinity": [
+          0
+        ],
+        "address_space": [
+          -1,
+          -1
+        ],
+        "cpu_seconds": [
+          -1,
+          -1
+        ],
+        "core": [
+          0,
+          -1
+        ],
+        "bounded_gate": false
+      },
+      "log_files": {
+        ".stdout": {
+          "bytes": 2523,
+          "sha256": "3be254bfcc590cc44259b3ff39eaabf735641b84e958fa10dc9209f77a91c393",
+          "git_blob": "739c6a6508aa8ad25525df5b55320f4dac2b7d47"
+        },
+        ".stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+        }
+      },
+      "passed": true
+    }
+  ],
+  "python": "3.12.16",
+  "training_updates": 0,
+  "rng_draw_calls": 0,
+  "scientific_trial": false,
+  "source_before": {
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/finish_budget.py": {
+      "bytes": 3977,
+      "sha256": "8822cce0c99507795834d2114ac0e7cf5dcc8067136a142ffbff543c489c1c1e",
+      "git_blob": "a98a8f811ffd4295b7ae9dc4b674e40a09a74356"
+    },
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/finish_hazard.py": {
+      "bytes": 5416,
+      "sha256": "5a132df90243c38fe03b7d64e4790de1fc7f21aa683ab62617de906bd8431740",
+      "git_blob": "f16ad9020b8febcf22c332ce8489efe265b051cd"
+    },
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/fixtures.json": {
+      "bytes": 8604,
+      "sha256": "4e0da8566985a5cf69d5eedcc87ed458690215413cbe0813428ffe22bf0ba14a",
+      "git_blob": "54b1aecc8d094ee930c3ab6cdaf4a8bf3c4f51ec"
+    },
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/PROTOCOL.md": {
+      "bytes": 7420,
+      "sha256": "f1c3bd85b0f6b240c7d3d27ab7cce7264b0149c9bfa77605fbbf690344689ed8",
+      "git_blob": "e493353c56b1aa991ed44d7fbabdbdf7d68f668c"
+    },
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/independent_static_review.json": {
+      "bytes": 3649,
+      "sha256": "0f51de904ec1a1c1fcab4041f391de8144e00406e1682f06e1a899aa25e140ea",
+      "git_blob": "4f8480550bebd234a3daf5c427e87a272b3b1505"
+    },
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/root_static_review.json": {
+      "bytes": 2005,
+      "sha256": "2fa2da8b9eff1cc29a4015a5adc99fd30b82e3fe3752033cebae57121bcbfbaf",
+      "git_blob": "dae99fbac20718eea91a9ccb78e3c8d9c0bd04b3"
+    },
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/static_preflight.json": {
+      "bytes": 2969,
+      "sha256": "a0245ef06ff1ed12f7b3a42f356b9a11e7e27ea8b0f33f1415f167458a8db111",
+      "git_blob": "8b0ba18e2d5cceabcb3e81b548efb119eebdb138"
+    },
+    "experiments/multimodal_output_portfolio/control/renewal/torch_adapter_20261216/requirements_cpu.lock": {
+      "bytes": 2726,
+      "sha256": "3de3095b88055a3f36418d27e007c579f18bb4f04548ec84f0232b8cfb69184c",
+      "git_blob": "289f1d16a94510d97255b08926dca12d01303c1f"
+    },
+    "justfile": {
+      "bytes": 7838,
+      "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+      "git_blob": "a215a76cf407ace9715bca39c20497014e7dd4dc"
+    },
+    "scripts/format.py": {
+      "bytes": 18117,
+      "sha256": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5",
+      "git_blob": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb"
+    },
+    "scripts/just-shell.py": {
+      "bytes": 2030,
+      "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9",
+      "git_blob": "bb2db6ebc4312a301ee39d2793fde16289d046d8"
+    },
+    "codex-rs/rust-toolchain.toml": {
+      "bytes": 78,
+      "sha256": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380",
+      "git_blob": "917d2492264a35bc9c0feaef41878d8825870866"
+    },
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/verify_finish_hazard.py": {
+      "bytes": 17269,
+      "sha256": "e75a4363c29692e462a2ec16b04bf42139cabd677c815c54c5c9abc69e5dd2de",
+      "git_blob": "0949bb4ca4289f819e30b5fa089ac16b0606618c"
+    },
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/finish_ci_supervisor.py": {
+      "bytes": 18318,
+      "sha256": "62f9aeb3eff4849f723ba7ba2dccbba99f2e625cb1a43e04a20674eb467d9141",
+      "git_blob": "322cd60766e820508699e0a4e9ee03815182389f"
+    },
+    ".github/workflows/ndu-finish-hazard-engineering.yml": {
+      "bytes": 11053,
+      "sha256": "82ab92c6b05575e0a58e351abda2bec2fb02fa307fbeafbfa2f78be23efe6224",
+      "git_blob": "998d02d67fedb607a2ffdf46cf3c28c4683f0833"
+    },
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/GATE_PROTOCOL.md": {
+      "bytes": 4326,
+      "sha256": "54b755b4c74119f718f3a486d6dbf50e659187cae89e0bc454c9b9a663445106",
+      "git_blob": "e657d02e503a5c56c8127443d9ab8e63e4ca9052"
+    },
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/gate_independent_review.json": {
+      "bytes": 3607,
+      "sha256": "778c1fc95300a06ebbfdb9adf61b67d31e70ca00228bd0f56ccb7e87a5dddb51",
+      "git_blob": "77ceb4ac175fd54b3fc9a72684ba85c7ca863a2e"
+    }
+  },
+  "source_after": {
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/finish_budget.py": {
+      "bytes": 3977,
+      "sha256": "8822cce0c99507795834d2114ac0e7cf5dcc8067136a142ffbff543c489c1c1e",
+      "git_blob": "a98a8f811ffd4295b7ae9dc4b674e40a09a74356"
+    },
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/finish_hazard.py": {
+      "bytes": 5416,
+      "sha256": "5a132df90243c38fe03b7d64e4790de1fc7f21aa683ab62617de906bd8431740",
+      "git_blob": "f16ad9020b8febcf22c332ce8489efe265b051cd"
+    },
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/fixtures.json": {
+      "bytes": 8604,
+      "sha256": "4e0da8566985a5cf69d5eedcc87ed458690215413cbe0813428ffe22bf0ba14a",
+      "git_blob": "54b1aecc8d094ee930c3ab6cdaf4a8bf3c4f51ec"
+    },
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/PROTOCOL.md": {
+      "bytes": 7420,
+      "sha256": "f1c3bd85b0f6b240c7d3d27ab7cce7264b0149c9bfa77605fbbf690344689ed8",
+      "git_blob": "e493353c56b1aa991ed44d7fbabdbdf7d68f668c"
+    },
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/independent_static_review.json": {
+      "bytes": 3649,
+      "sha256": "0f51de904ec1a1c1fcab4041f391de8144e00406e1682f06e1a899aa25e140ea",
+      "git_blob": "4f8480550bebd234a3daf5c427e87a272b3b1505"
+    },
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/root_static_review.json": {
+      "bytes": 2005,
+      "sha256": "2fa2da8b9eff1cc29a4015a5adc99fd30b82e3fe3752033cebae57121bcbfbaf",
+      "git_blob": "dae99fbac20718eea91a9ccb78e3c8d9c0bd04b3"
+    },
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/static_preflight.json": {
+      "bytes": 2969,
+      "sha256": "a0245ef06ff1ed12f7b3a42f356b9a11e7e27ea8b0f33f1415f167458a8db111",
+      "git_blob": "8b0ba18e2d5cceabcb3e81b548efb119eebdb138"
+    },
+    "experiments/multimodal_output_portfolio/control/renewal/torch_adapter_20261216/requirements_cpu.lock": {
+      "bytes": 2726,
+      "sha256": "3de3095b88055a3f36418d27e007c579f18bb4f04548ec84f0232b8cfb69184c",
+      "git_blob": "289f1d16a94510d97255b08926dca12d01303c1f"
+    },
+    "justfile": {
+      "bytes": 7838,
+      "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+      "git_blob": "a215a76cf407ace9715bca39c20497014e7dd4dc"
+    },
+    "scripts/format.py": {
+      "bytes": 18117,
+      "sha256": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5",
+      "git_blob": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb"
+    },
+    "scripts/just-shell.py": {
+      "bytes": 2030,
+      "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9",
+      "git_blob": "bb2db6ebc4312a301ee39d2793fde16289d046d8"
+    },
+    "codex-rs/rust-toolchain.toml": {
+      "bytes": 78,
+      "sha256": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380",
+      "git_blob": "917d2492264a35bc9c0feaef41878d8825870866"
+    },
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/verify_finish_hazard.py": {
+      "bytes": 17269,
+      "sha256": "e75a4363c29692e462a2ec16b04bf42139cabd677c815c54c5c9abc69e5dd2de",
+      "git_blob": "0949bb4ca4289f819e30b5fa089ac16b0606618c"
+    },
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/finish_ci_supervisor.py": {
+      "bytes": 18318,
+      "sha256": "62f9aeb3eff4849f723ba7ba2dccbba99f2e625cb1a43e04a20674eb467d9141",
+      "git_blob": "322cd60766e820508699e0a4e9ee03815182389f"
+    },
+    ".github/workflows/ndu-finish-hazard-engineering.yml": {
+      "bytes": 11053,
+      "sha256": "82ab92c6b05575e0a58e351abda2bec2fb02fa307fbeafbfa2f78be23efe6224",
+      "git_blob": "998d02d67fedb607a2ffdf46cf3c28c4683f0833"
+    },
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/GATE_PROTOCOL.md": {
+      "bytes": 4326,
+      "sha256": "54b755b4c74119f718f3a486d6dbf50e659187cae89e0bc454c9b9a663445106",
+      "git_blob": "e657d02e503a5c56c8127443d9ab8e63e4ca9052"
+    },
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/gate_independent_review.json": {
+      "bytes": 3607,
+      "sha256": "778c1fc95300a06ebbfdb9adf61b67d31e70ca00228bd0f56ccb7e87a5dddb51",
+      "git_blob": "77ceb4ac175fd54b3fc9a72684ba85c7ca863a2e"
+    }
+  },
+  "source_unchanged": true,
+  "wall_seconds": 28.267726948000018
+}

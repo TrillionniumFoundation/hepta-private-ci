@@ -1,0 +1,44 @@
+{
+  "schema": "finish-artifact-reader-execution-v1",
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-I",
+    "-B",
+    "/tmp/hepta-finish-actual-50085041044-runtime-v1/inspect_finish_actual.py",
+    "--zip",
+    "/tmp/hepta-finish-actual-50085041044-runtime-v1/ndu-finish-hazard-50085041044-1.zip",
+    "--artifact-id",
+    "17134316080",
+    "--output",
+    "/tmp/hepta-finish-actual-50085041044-runtime-v1/verified"
+  ],
+  "returncode": 0,
+  "wall_timeout": false,
+  "wall_seconds": 0.1058462109976972,
+  "cpu_seconds": 0.103878,
+  "peak_rss_bytes": 15728640,
+  "requested_limits": {
+    "cpu_affinity": [
+      0
+    ],
+    "address_space_bytes": 268435456,
+    "cpu_seconds": [
+      10,
+      12
+    ],
+    "wall_seconds": 20
+  },
+  "reader_sha256": "94e56e3fd2c80708560d65fffb5390fdb5df2e4b28881c7f00e5aad6403e82a5",
+  "executions": 1,
+  "science_or_torch_run": false,
+  "logs": {
+    "reader.stdout": {
+      "bytes": 110,
+      "sha256": "e54d8dc44e1ea71eb5c9ead47dd2d65b2ea69cf77ee825577b9c8ef9a3616ead"
+    },
+    "reader.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

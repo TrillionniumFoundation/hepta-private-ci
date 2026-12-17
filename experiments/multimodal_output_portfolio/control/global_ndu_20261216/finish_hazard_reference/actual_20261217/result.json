@@ -1,0 +1,2997 @@
+{
+  "schema": "hepta.finish-hazard.engineering-result.v1",
+  "status": "passed",
+  "scientific_artifacts_examined": false,
+  "training": false,
+  "groups": [
+    {
+      "name": "integer_budget_and_fees",
+      "passed": true,
+      "results": [
+        {
+          "profile": "horizon_only",
+          "decisions": 3,
+          "terminals": [
+            {
+              "prefix_steps": 0,
+              "voluntary": true,
+              "forced_causes": [],
+              "planned_policy_calls": 1,
+              "planned_field_queries": 1,
+              "planned_backbone_nfe": 2,
+              "planned_spent": 6,
+              "planned_remaining": 14
+            },
+            {
+              "prefix_steps": 1,
+              "voluntary": true,
+              "forced_causes": [],
+              "planned_policy_calls": 2,
+              "planned_field_queries": 2,
+              "planned_backbone_nfe": 4,
+              "planned_spent": 9,
+              "planned_remaining": 11
+            },
+            {
+              "prefix_steps": 2,
+              "voluntary": true,
+              "forced_causes": [],
+              "planned_policy_calls": 3,
+              "planned_field_queries": 3,
+              "planned_backbone_nfe": 6,
+              "planned_spent": 12,
+              "planned_remaining": 8
+            },
+            {
+              "prefix_steps": 3,
+              "voluntary": false,
+              "forced_causes": [
+                "last_segment"
+              ],
+              "planned_policy_calls": 3,
+              "planned_field_queries": 4,
+              "planned_backbone_nfe": 8,
+              "planned_spent": 14,
+              "planned_remaining": 6
+            }
+          ],
+          "independent_fraction_fees": [
+            "9/200",
+            "13/200",
+            "17/200",
+            "19/200"
+          ]
+        },
+        {
+          "profile": "budget_only",
+          "decisions": 1,
+          "terminals": [
+            {
+              "prefix_steps": 0,
+              "voluntary": true,
+              "forced_causes": [],
+              "planned_policy_calls": 1,
+              "planned_field_queries": 1,
+              "planned_backbone_nfe": 2,
+              "planned_spent": 6,
+              "planned_remaining": 3
+            },
+            {
+              "prefix_steps": 1,
+              "voluntary": false,
+              "forced_causes": [
+                "budget"
+              ],
+              "planned_policy_calls": 1,
+              "planned_field_queries": 2,
+              "planned_backbone_nfe": 4,
+              "planned_spent": 8,
+              "planned_remaining": 1
+            }
+          ],
+          "independent_fraction_fees": [
+            "9/200",
+            "11/200"
+          ]
+        },
+        {
+          "profile": "minimum_budget",
+          "decisions": 0,
+          "terminals": [
+            {
+              "prefix_steps": 0,
+              "voluntary": false,
+              "forced_causes": [
+                "budget"
+              ],
+              "planned_policy_calls": 0,
+              "planned_field_queries": 1,
+              "planned_backbone_nfe": 2,
+              "planned_spent": 5,
+              "planned_remaining": 0
+            }
+          ],
+          "independent_fraction_fees": [
+            "7/200"
+          ]
+        },
+        {
+          "profile": "one_segment",
+          "decisions": 0,
+          "terminals": [
+            {
+              "prefix_steps": 0,
+              "voluntary": false,
+              "forced_causes": [
+                "last_segment"
+              ],
+              "planned_policy_calls": 0,
+              "planned_field_queries": 1,
+              "planned_backbone_nfe": 2,
+              "planned_spent": 5,
+              "planned_remaining": 15
+            }
+          ],
+          "independent_fraction_fees": [
+            "7/200"
+          ]
+        },
+        {
+          "profile": "joint_boundary",
+          "decisions": 3,
+          "terminals": [
+            {
+              "prefix_steps": 0,
+              "voluntary": true,
+              "forced_causes": [],
+              "planned_policy_calls": 1,
+              "planned_field_queries": 1,
+              "planned_backbone_nfe": 2,
+              "planned_spent": 6,
+              "planned_remaining": 8
+            },
+            {
+              "prefix_steps": 1,
+              "voluntary": true,
+              "forced_causes": [],
+              "planned_policy_calls": 2,
+              "planned_field_queries": 2,
+              "planned_backbone_nfe": 4,
+              "planned_spent": 9,
+              "planned_remaining": 5
+            },
+            {
+              "prefix_steps": 2,
+              "voluntary": true,
+              "forced_causes": [],
+              "planned_policy_calls": 3,
+              "planned_field_queries": 3,
+              "planned_backbone_nfe": 6,
+              "planned_spent": 12,
+              "planned_remaining": 2
+            },
+            {
+              "prefix_steps": 3,
+              "voluntary": false,
+              "forced_causes": [
+                "last_segment",
+                "budget"
+              ],
+              "planned_policy_calls": 3,
+              "planned_field_queries": 4,
+              "planned_backbone_nfe": 8,
+              "planned_spent": 14,
+              "planned_remaining": 0
+            }
+          ],
+          "independent_fraction_fees": [
+            "9/200",
+            "13/200",
+            "17/200",
+            "19/200"
+          ]
+        },
+        {
+          "profile": "zero_fixed_cost",
+          "decisions": 2,
+          "terminals": [
+            {
+              "prefix_steps": 0,
+              "voluntary": true,
+              "forced_causes": [],
+              "planned_policy_calls": 1,
+              "planned_field_queries": 1,
+              "planned_backbone_nfe": 2,
+              "planned_spent": 3,
+              "planned_remaining": 5
+            },
+            {
+              "prefix_steps": 1,
+              "voluntary": true,
+              "forced_causes": [],
+              "planned_policy_calls": 2,
+              "planned_field_queries": 2,
+              "planned_backbone_nfe": 4,
+              "planned_spent": 6,
+              "planned_remaining": 2
+            },
+            {
+              "prefix_steps": 2,
+              "voluntary": false,
+              "forced_causes": [
+                "last_segment",
+                "budget"
+              ],
+              "planned_policy_calls": 2,
+              "planned_field_queries": 3,
+              "planned_backbone_nfe": 6,
+              "planned_spent": 8,
+              "planned_remaining": 0
+            }
+          ],
+          "independent_fraction_fees": [
+            "9/200",
+            "13/200",
+            "3/40"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "fraction_decimal_values",
+      "passed": true,
+      "results": [
+        {
+          "risk": "neutral",
+          "expected_decimal": "0.464416666666666662450903125937252803446931971444023980034722222222222222222222222222222222222222222222222222222222222223",
+          "actual": 0.46441666666666664
+        },
+        {
+          "risk": "eta3",
+          "expected_decimal": "0.225319624723905472172666672377170510696158435269878696970945678538026406679851797599182420449641531812954571748863662472",
+          "actual": 0.22531962472390546
+        },
+        {
+          "risk": "neutral",
+          "expected_decimal": "-0.0623472222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222223",
+          "actual": -0.06234722222222224
+        },
+        {
+          "risk": "eta3",
+          "expected_decimal": "-0.069233771871280188464159106113087687582427794556213298855653523644211723818169371589426428410096969883589156846649723246",
+          "actual": -0.0692337718712802
+        },
+        {
+          "risk": "neutral",
+          "expected_decimal": "0.937652777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777",
+          "actual": 0.9376527777777778
+        },
+        {
+          "risk": "eta3",
+          "expected_decimal": "0.313290697343858163375533207033861229916811405090383140286470726506126250665902321994043324780863786610653230459552543504",
+          "actual": 0.3132906973438582
+        }
+      ]
+    },
+    {
+      "name": "full_gradient_and_complete_path_scores",
+      "passed": true,
+      "results": [
+        {
+          "profile": "horizon_only",
+          "risk": "neutral",
+          "grad": [
+            -0.012435274199866456,
+            0.034999485864167755,
+            -0.011745533390807916,
+            0.012082992200615202,
+            -0.034222355423290385,
+            0.013247795866621628,
+            0.07486088464679522,
+            -0.07917483034663429
+          ],
+          "analytic": [
+            -0.01243527419986648,
+            0.03499948586416776,
+            -0.011745533390807908,
+            0.01208299220061519,
+            -0.034222355423290364,
+            0.013247795866621628,
+            0.0748608846467952,
+            -0.0791748303466343
+          ],
+          "lr": [
+            -0.012435274199866474,
+            0.03499948586416776,
+            -0.011745533390807897,
+            0.01208299220061518,
+            -0.034222355423290364,
+            0.013247795866621621,
+            0.0748608846467952,
+            -0.07917483034663429
+          ],
+          "mean_path_score": [
+            2.544261098099317e-17,
+            -7.228014483236697e-18,
+            -4.625929269271485e-18,
+            -9.830099697201907e-18,
+            3.9211978571559074e-18,
+            -1.734723475976807e-17,
+            3.700743415417188e-17,
+            2.7755575615628914e-17
+          ],
+          "expected_value": 0.46578275154703147,
+          "actual_value": 0.46578275154703147
+        },
+        {
+          "profile": "horizon_only",
+          "risk": "eta3",
+          "grad": [
+            -0.002140804450105432,
+            0.011501301454859027,
+            -0.005167855165252507,
+            0.001977364698448134,
+            -0.011328059227040999,
+            0.005646990337273483,
+            0.021301729278110408,
+            -0.022524983793335052
+          ],
+          "analytic": [
+            -0.002140804450105432,
+            0.011501301454859026,
+            -0.005167855165252515,
+            0.001977364698448129,
+            -0.011328059227040993,
+            0.005646990337273484,
+            0.02130172927811041,
+            -0.02252498379333504
+          ],
+          "lr": [
+            -0.002140804450105434,
+            0.011501301454859031,
+            -0.005167855165252511,
+            0.0019773646984481328,
+            -0.011328059227040997,
+            0.005646990337273478,
+            0.021301729278110415,
+            -0.022524983793335035
+          ],
+          "mean_path_score": [
+            2.544261098099317e-17,
+            -7.228014483236697e-18,
+            -4.625929269271485e-18,
+            -9.830099697201907e-18,
+            3.9211978571559074e-18,
+            -1.734723475976807e-17,
+            3.700743415417188e-17,
+            2.7755575615628914e-17
+          ],
+          "expected_value": 0.23028216583794622,
+          "actual_value": 0.23028216583794617
+        },
+        {
+          "profile": "budget_only",
+          "risk": "neutral",
+          "grad": [
+            -0.022232076998374886,
+            0.06157231775362378,
+            -0.004156059181749584,
+            0.0195808749202787,
+            -0.059927787631999435,
+            0.00610246263629249,
+            0.05863527258633944,
+            -0.06573304064435438
+          ],
+          "analytic": [
+            -0.022232076998374904,
+            0.06157231775362381,
+            -0.004156059181749582,
+            0.019580874920278688,
+            -0.05992778763199943,
+            0.006102462636292487,
+            0.05863527258633938,
+            -0.06573304064435438
+          ],
+          "lr": [
+            -0.0222320769983749,
+            0.0615723177536238,
+            -0.00415605918174958,
+            0.019580874920278688,
+            -0.05992778763199943,
+            0.0061024626362924895,
+            0.05863527258633938,
+            -0.06573304064435438
+          ],
+          "mean_path_score": [
+            9.25185853854297e-18,
+            9.25185853854297e-18,
+            -9.25185853854297e-18,
+            -4.625929269271485e-18,
+            0.0,
+            4.625929269271485e-18,
+            1.850371707708594e-17,
+            1.850371707708594e-17
+          ],
+          "expected_value": 0.4688361105575288,
+          "actual_value": 0.4688361105575288
+        },
+        {
+          "profile": "budget_only",
+          "risk": "eta3",
+          "grad": [
+            -0.00423253916229734,
+            0.018950263635581888,
+            -0.0038890023958091805,
+            0.0033770904679365985,
+            -0.018499421069604744,
+            0.004551232847608291,
+            0.012893490823126427,
+            -0.014786549434049666
+          ],
+          "analytic": [
+            -0.0042325391622973435,
+            0.018950263635581898,
+            -0.0038890023958091818,
+            0.0033770904679365945,
+            -0.018499421069604744,
+            0.004551232847608292,
+            0.012893490823126413,
+            -0.014786549434049672
+          ],
+          "lr": [
+            -0.0042325391622973435,
+            0.018950263635581895,
+            -0.0038890023958091783,
+            0.0033770904679365963,
+            -0.018499421069604744,
+            0.004551232847608291,
+            0.012893490823126415,
+            -0.014786549434049669
+          ],
+          "mean_path_score": [
+            9.25185853854297e-18,
+            9.25185853854297e-18,
+            -9.25185853854297e-18,
+            -4.625929269271485e-18,
+            0.0,
+            4.625929269271485e-18,
+            1.850371707708594e-17,
+            1.850371707708594e-17
+          ],
+          "expected_value": 0.23323650052000086,
+          "actual_value": 0.23323650052000086
+        },
+        {
+          "profile": "minimum_budget",
+          "risk": "neutral",
+          "grad": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "analytic": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lr": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean_path_score": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "expected_value": 0.565,
+          "actual_value": 0.5650000000000001
+        },
+        {
+          "profile": "minimum_budget",
+          "risk": "eta3",
+          "grad": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "analytic": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lr": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean_path_score": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "expected_value": 0.2559630343651143,
+          "actual_value": 0.2559630343651143
+        },
+        {
+          "profile": "one_segment",
+          "risk": "neutral",
+          "grad": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "analytic": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lr": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean_path_score": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "expected_value": 0.565,
+          "actual_value": 0.5650000000000001
+        },
+        {
+          "profile": "one_segment",
+          "risk": "eta3",
+          "grad": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "analytic": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lr": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean_path_score": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "expected_value": 0.2559630343651143,
+          "actual_value": 0.2559630343651143
+        },
+        {
+          "profile": "joint_boundary",
+          "risk": "neutral",
+          "grad": [
+            -0.012435274199866456,
+            0.034999485864167755,
+            -0.011745533390807916,
+            0.012082992200615202,
+            -0.034222355423290385,
+            0.013247795866621628,
+            0.07486088464679522,
+            -0.07917483034663429
+          ],
+          "analytic": [
+            -0.01243527419986648,
+            0.03499948586416776,
+            -0.011745533390807908,
+            0.01208299220061519,
+            -0.034222355423290364,
+            0.013247795866621628,
+            0.0748608846467952,
+            -0.0791748303466343
+          ],
+          "lr": [
+            -0.012435274199866474,
+            0.03499948586416776,
+            -0.011745533390807897,
+            0.01208299220061518,
+            -0.034222355423290364,
+            0.013247795866621621,
+            0.0748608846467952,
+            -0.07917483034663429
+          ],
+          "mean_path_score": [
+            2.544261098099317e-17,
+            -7.228014483236697e-18,
+            -4.625929269271485e-18,
+            -9.830099697201907e-18,
+            3.9211978571559074e-18,
+            -1.734723475976807e-17,
+            3.700743415417188e-17,
+            2.7755575615628914e-17
+          ],
+          "expected_value": 0.46578275154703147,
+          "actual_value": 0.46578275154703147
+        },
+        {
+          "profile": "joint_boundary",
+          "risk": "eta3",
+          "grad": [
+            -0.002140804450105432,
+            0.011501301454859027,
+            -0.005167855165252507,
+            0.001977364698448134,
+            -0.011328059227040999,
+            0.005646990337273483,
+            0.021301729278110408,
+            -0.022524983793335052
+          ],
+          "analytic": [
+            -0.002140804450105432,
+            0.011501301454859026,
+            -0.005167855165252515,
+            0.001977364698448129,
+            -0.011328059227040993,
+            0.005646990337273484,
+            0.02130172927811041,
+            -0.02252498379333504
+          ],
+          "lr": [
+            -0.002140804450105434,
+            0.011501301454859031,
+            -0.005167855165252511,
+            0.0019773646984481328,
+            -0.011328059227040997,
+            0.005646990337273478,
+            0.021301729278110415,
+            -0.022524983793335035
+          ],
+          "mean_path_score": [
+            2.544261098099317e-17,
+            -7.228014483236697e-18,
+            -4.625929269271485e-18,
+            -9.830099697201907e-18,
+            3.9211978571559074e-18,
+            -1.734723475976807e-17,
+            3.700743415417188e-17,
+            2.7755575615628914e-17
+          ],
+          "expected_value": 0.23028216583794622,
+          "actual_value": 0.23028216583794617
+        },
+        {
+          "profile": "zero_fixed_cost",
+          "risk": "neutral",
+          "grad": [
+            -0.005490328171278282,
+            0.03017855728103193,
+            -0.008786166520425047,
+            0.005435790879579433,
+            -0.028721808342336636,
+            0.010636739922108463,
+            0.031869040553949915,
+            -0.03527611536847891
+          ],
+          "analytic": [
+            -0.005490328171278276,
+            0.030178557281031925,
+            -0.008786166520425026,
+            0.005435790879579419,
+            -0.02872180834233663,
+            0.01063673992210847,
+            0.03186904055394991,
+            -0.035276115368478925
+          ],
+          "lr": [
+            -0.005490328171278276,
+            0.030178557281031925,
+            -0.008786166520425026,
+            0.0054357908795794165,
+            -0.028721808342336633,
+            0.01063673992210847,
+            0.0318690405539499,
+            -0.03527611536847894
+          ],
+          "mean_path_score": [
+            2.1394922870380622e-17,
+            -1.0408340855860843e-17,
+            -4.625929269271485e-18,
+            -8.673617379884035e-18,
+            2.3129646346357427e-18,
+            -1.3877787807814457e-17,
+            1.850371707708594e-17,
+            1.850371707708594e-17
+          ],
+          "expected_value": 0.48626522621455454,
+          "actual_value": 0.48626522621455454
+        },
+        {
+          "profile": "zero_fixed_cost",
+          "risk": "eta3",
+          "grad": [
+            0.0014839898077320815,
+            0.009645348192083911,
+            -0.002792872846322194,
+            -0.0014700289096939564,
+            -0.009325464298814957,
+            0.0032630650044840693,
+            0.007220047452912706,
+            -0.008139499792385338
+          ],
+          "analytic": [
+            0.0014839898077320722,
+            0.009645348192083916,
+            -0.0027928728463221877,
+            -0.0014700289096939633,
+            -0.009325464298814954,
+            0.003263065004484074,
+            0.007220047452912701,
+            -0.008139499792385345
+          ],
+          "lr": [
+            0.0014839898077320713,
+            0.009645348192083918,
+            -0.0027928728463221864,
+            -0.0014700289096939627,
+            -0.009325464298814954,
+            0.003263065004484073,
+            0.007220047452912708,
+            -0.008139499792385346
+          ],
+          "mean_path_score": [
+            2.1394922870380622e-17,
+            -1.0408340855860843e-17,
+            -4.625929269271485e-18,
+            -8.673617379884035e-18,
+            2.3129646346357427e-18,
+            -1.3877787807814457e-17,
+            1.850371707708594e-17,
+            1.850371707708594e-17
+          ],
+          "expected_value": 0.23717931444407525,
+          "actual_value": 0.23717931444407525
+        }
+      ]
+    },
+    {
+      "name": "central_finite_differences",
+      "passed": true,
+      "results": [
+        {
+          "profile": "horizon_only",
+          "risk": "neutral",
+          "direction": 0,
+          "h": "1/100000",
+          "actual": -0.012435274193700606,
+          "expected": -0.01243527419986648
+        },
+        {
+          "profile": "horizon_only",
+          "risk": "neutral",
+          "direction": 0,
+          "h": "3/1000000",
+          "actual": -0.012435274199251722,
+          "expected": -0.01243527419986648
+        },
+        {
+          "profile": "horizon_only",
+          "risk": "neutral",
+          "direction": 1,
+          "h": "1/100000",
+          "actual": 0.03499948586505042,
+          "expected": 0.03499948586416776
+        },
+        {
+          "profile": "horizon_only",
+          "risk": "neutral",
+          "direction": 1,
+          "h": "3/1000000",
+          "actual": 0.03499948587430227,
+          "expected": 0.03499948586416776
+        },
+        {
+          "profile": "horizon_only",
+          "risk": "neutral",
+          "direction": 2,
+          "h": "1/100000",
+          "actual": -0.011745533390339345,
+          "expected": -0.011745533390807908
+        },
+        {
+          "profile": "horizon_only",
+          "risk": "neutral",
+          "direction": 2,
+          "h": "3/1000000",
+          "actual": -0.011745533379237116,
+          "expected": -0.011745533390807908
+        },
+        {
+          "profile": "horizon_only",
+          "risk": "neutral",
+          "direction": 3,
+          "h": "1/100000",
+          "actual": 0.012082992198458873,
+          "expected": 0.01208299220061519
+        },
+        {
+          "profile": "horizon_only",
+          "risk": "neutral",
+          "direction": 3,
+          "h": "3/1000000",
+          "actual": 0.01208299219938406,
+          "expected": 0.01208299220061519
+        },
+        {
+          "profile": "horizon_only",
+          "risk": "neutral",
+          "direction": 4,
+          "h": "1/100000",
+          "actual": -0.03422235542449581,
+          "expected": -0.034222355423290364
+        },
+        {
+          "profile": "horizon_only",
+          "risk": "neutral",
+          "direction": 4,
+          "h": "3/1000000",
+          "actual": -0.03422235542172025,
+          "expected": -0.034222355423290364
+        },
+        {
+          "profile": "horizon_only",
+          "risk": "neutral",
+          "direction": 5,
+          "h": "1/100000",
+          "actual": 0.013247795871418331,
+          "expected": 0.013247795866621628
+        },
+        {
+          "profile": "horizon_only",
+          "risk": "neutral",
+          "direction": 5,
+          "h": "3/1000000",
+          "actual": 0.013247795860316103,
+          "expected": 0.013247795866621628
+        },
+        {
+          "profile": "horizon_only",
+          "risk": "neutral",
+          "direction": 6,
+          "h": "1/100000",
+          "actual": 0.07486088464403462,
+          "expected": 0.0748608846467952
+        },
+        {
+          "profile": "horizon_only",
+          "risk": "neutral",
+          "direction": 6,
+          "h": "3/1000000",
+          "actual": 0.07486088464866054,
+          "expected": 0.0748608846467952
+        },
+        {
+          "profile": "horizon_only",
+          "risk": "neutral",
+          "direction": 7,
+          "h": "1/100000",
+          "actual": -0.07917483034469708,
+          "expected": -0.0791748303466343
+        },
+        {
+          "profile": "horizon_only",
+          "risk": "neutral",
+          "direction": 7,
+          "h": "3/1000000",
+          "actual": -0.07917483032156743,
+          "expected": -0.0791748303466343
+        },
+        {
+          "profile": "horizon_only",
+          "risk": "neutral",
+          "direction": 8,
+          "h": "1/100000",
+          "actual": 0.05186801741163815,
+          "expected": 0.05186801740674531
+        },
+        {
+          "profile": "horizon_only",
+          "risk": "neutral",
+          "direction": 8,
+          "h": "3/1000000",
+          "actual": 0.0518680174088626,
+          "expected": 0.05186801740674531
+        },
+        {
+          "profile": "horizon_only",
+          "risk": "neutral",
+          "direction": 9,
+          "h": "1/100000",
+          "actual": 0.007621505559995966,
+          "expected": 0.007621505560921924
+        },
+        {
+          "profile": "horizon_only",
+          "risk": "neutral",
+          "direction": 9,
+          "h": "3/1000000",
+          "actual": 0.00762150557479894,
+          "expected": 0.007621505560921924
+        },
+        {
+          "profile": "horizon_only",
+          "risk": "eta3",
+          "direction": 0,
+          "h": "1/100000",
+          "actual": -0.0021408044476034505,
+          "expected": -0.002140804450105432
+        },
+        {
+          "profile": "horizon_only",
+          "risk": "eta3",
+          "direction": 0,
+          "h": "3/1000000",
+          "actual": -0.002140804450379008,
+          "expected": -0.002140804450105432
+        },
+        {
+          "profile": "horizon_only",
+          "risk": "eta3",
+          "direction": 1,
+          "h": "1/100000",
+          "actual": 0.01150130145566308,
+          "expected": 0.011501301454859026
+        },
+        {
+          "profile": "horizon_only",
+          "risk": "eta3",
+          "direction": 1,
+          "h": "3/1000000",
+          "actual": 0.011501301457513453,
+          "expected": 0.011501301454859026
+        },
+        {
+          "profile": "horizon_only",
+          "risk": "eta3",
+          "direction": 2,
+          "h": "1/100000",
+          "actual": -0.005167855166021695,
+          "expected": -0.005167855165252515
+        },
+        {
+          "profile": "horizon_only",
+          "risk": "eta3",
+          "direction": 2,
+          "h": "3/1000000",
+          "actual": -0.0051678551669468815,
+          "expected": -0.005167855165252515
+        },
+        {
+          "profile": "horizon_only",
+          "risk": "eta3",
+          "direction": 3,
+          "h": "1/100000",
+          "actual": 0.0019773646983689552,
+          "expected": 0.001977364698448129
+        },
+        {
+          "profile": "horizon_only",
+          "risk": "eta3",
+          "direction": 3,
+          "h": "3/1000000",
+          "actual": 0.0019773647025322916,
+          "expected": 0.001977364698448129
+        },
+        {
+          "profile": "horizon_only",
+          "risk": "eta3",
+          "direction": 4,
+          "h": "1/100000",
+          "actual": -0.011328059226767271,
+          "expected": -0.011328059227040993
+        },
+        {
+          "profile": "horizon_only",
+          "risk": "eta3",
+          "direction": 4,
+          "h": "3/1000000",
+          "actual": -0.011328059226767273,
+          "expected": -0.011328059227040993
+        },
+        {
+          "profile": "horizon_only",
+          "risk": "eta3",
+          "direction": 5,
+          "h": "1/100000",
+          "actual": 0.005646990337837553,
+          "expected": 0.005646990337273484
+        },
+        {
+          "profile": "horizon_only",
+          "risk": "eta3",
+          "direction": 5,
+          "h": "3/1000000",
+          "actual": 0.005646990338300147,
+          "expected": 0.005646990337273484
+        },
+        {
+          "profile": "horizon_only",
+          "risk": "eta3",
+          "direction": 6,
+          "h": "1/100000",
+          "actual": 0.02130172927633511,
+          "expected": 0.02130172927811041
+        },
+        {
+          "profile": "horizon_only",
+          "risk": "eta3",
+          "direction": 6,
+          "h": "3/1000000",
+          "actual": 0.021301729274022147,
+          "expected": 0.02130172927811041
+        },
+        {
+          "profile": "horizon_only",
+          "risk": "eta3",
+          "direction": 7,
+          "h": "1/100000",
+          "actual": -0.02252498379345935,
+          "expected": -0.02252498379333504
+        },
+        {
+          "profile": "horizon_only",
+          "risk": "eta3",
+          "direction": 7,
+          "h": "3/1000000",
+          "actual": -0.02252498379484713,
+          "expected": -0.02252498379333504
+        },
+        {
+          "profile": "horizon_only",
+          "risk": "eta3",
+          "direction": 8,
+          "h": "1/100000",
+          "actual": 0.013318995448208247,
+          "expected": 0.01331899544948946
+        },
+        {
+          "profile": "horizon_only",
+          "risk": "eta3",
+          "direction": 8,
+          "h": "3/1000000",
+          "actual": 0.013318995448208248,
+          "expected": 0.01331899544948946
+        },
+        {
+          "profile": "horizon_only",
+          "risk": "eta3",
+          "direction": 9,
+          "h": "1/100000",
+          "actual": 0.0023783460326165518,
+          "expected": 0.0023783460333137276
+        },
+        {
+          "profile": "horizon_only",
+          "risk": "eta3",
+          "direction": 9,
+          "h": "3/1000000",
+          "actual": 0.00237834603863026,
+          "expected": 0.0023783460333137276
+        },
+        {
+          "profile": "budget_only",
+          "risk": "neutral",
+          "direction": 0,
+          "h": "1/100000",
+          "actual": -0.02223207699325602,
+          "expected": -0.022232076998374904
+        },
+        {
+          "profile": "budget_only",
+          "risk": "neutral",
+          "direction": 0,
+          "h": "3/1000000",
+          "actual": -0.02223207699418121,
+          "expected": -0.022232076998374904
+        },
+        {
+          "profile": "budget_only",
+          "risk": "neutral",
+          "direction": 1,
+          "h": "1/100000",
+          "actual": 0.06157231774717164,
+          "expected": 0.06157231775362381
+        },
+        {
+          "profile": "budget_only",
+          "risk": "neutral",
+          "direction": 1,
+          "h": "3/1000000",
+          "actual": 0.0615723177628998,
+          "expected": 0.06157231775362381
+        },
+        {
+          "profile": "budget_only",
+          "risk": "neutral",
+          "direction": 2,
+          "h": "1/100000",
+          "actual": -0.004156059177362614,
+          "expected": -0.004156059181749582
+        },
+        {
+          "profile": "budget_only",
+          "risk": "neutral",
+          "direction": 2,
+          "h": "3/1000000",
+          "actual": -0.004156059181988543,
+          "expected": -0.004156059181749582
+        },
+        {
+          "profile": "budget_only",
+          "risk": "neutral",
+          "direction": 3,
+          "h": "1/100000",
+          "actual": 0.019580874921487634,
+          "expected": 0.019580874920278688
+        },
+        {
+          "profile": "budget_only",
+          "risk": "neutral",
+          "direction": 3,
+          "h": "3/1000000",
+          "actual": 0.019580874912235775,
+          "expected": 0.019580874920278688
+        },
+        {
+          "profile": "budget_only",
+          "risk": "neutral",
+          "direction": 4,
+          "h": "1/100000",
+          "actual": -0.059927787632307876,
+          "expected": -0.05992778763199943
+        },
+        {
+          "profile": "budget_only",
+          "risk": "neutral",
+          "direction": 4,
+          "h": "3/1000000",
+          "actual": -0.059927787639709365,
+          "expected": -0.05992778763199943
+        },
+        {
+          "profile": "budget_only",
+          "risk": "neutral",
+          "direction": 5,
+          "h": "1/100000",
+          "actual": 0.006102462635215743,
+          "expected": 0.006102462636292487
+        },
+        {
+          "profile": "budget_only",
+          "risk": "neutral",
+          "direction": 5,
+          "h": "3/1000000",
+          "actual": 0.006102462646317974,
+          "expected": 0.006102462636292487
+        },
+        {
+          "profile": "budget_only",
+          "risk": "neutral",
+          "direction": 6,
+          "h": "1/100000",
+          "actual": 0.05863527257621292,
+          "expected": 0.05863527258633938
+        },
+        {
+          "profile": "budget_only",
+          "risk": "neutral",
+          "direction": 6,
+          "h": "3/1000000",
+          "actual": 0.058635272600267754,
+          "expected": 0.05863527258633938
+        },
+        {
+          "profile": "budget_only",
+          "risk": "neutral",
+          "direction": 7,
+          "h": "1/100000",
+          "actual": -0.06573304064116936,
+          "expected": -0.06573304064435438
+        },
+        {
+          "profile": "budget_only",
+          "risk": "neutral",
+          "direction": 7,
+          "h": "3/1000000",
+          "actual": -0.06573304063099232,
+          "expected": -0.06573304064435438
+        },
+        {
+          "profile": "budget_only",
+          "risk": "neutral",
+          "direction": 8,
+          "h": "1/100000",
+          "actual": 0.02547733504443261,
+          "expected": 0.02547733504512074
+        },
+        {
+          "profile": "budget_only",
+          "risk": "neutral",
+          "direction": 8,
+          "h": "3/1000000",
+          "actual": 0.02547733504720817,
+          "expected": 0.02547733504512074
+        },
+        {
+          "profile": "budget_only",
+          "risk": "neutral",
+          "direction": 9,
+          "h": "1/100000",
+          "actual": 0.010939784056418487,
+          "expected": 0.010939784055243228
+        },
+        {
+          "profile": "budget_only",
+          "risk": "neutral",
+          "direction": 9,
+          "h": "3/1000000",
+          "actual": 0.010939784050867374,
+          "expected": 0.010939784055243228
+        },
+        {
+          "profile": "budget_only",
+          "risk": "eta3",
+          "direction": 0,
+          "h": "1/100000",
+          "actual": -0.004232539159432225,
+          "expected": -0.0042325391622973435
+        },
+        {
+          "profile": "budget_only",
+          "risk": "eta3",
+          "direction": 0,
+          "h": "3/1000000",
+          "actual": -0.004232539166371119,
+          "expected": -0.0042325391622973435
+        },
+        {
+          "profile": "budget_only",
+          "risk": "eta3",
+          "direction": 1,
+          "h": "1/100000",
+          "actual": 0.018950263636074993,
+          "expected": 0.018950263635581898
+        },
+        {
+          "profile": "budget_only",
+          "risk": "eta3",
+          "direction": 1,
+          "h": "3/1000000",
+          "actual": 0.018950263636074993,
+          "expected": 0.018950263635581898
+        },
+        {
+          "profile": "budget_only",
+          "risk": "eta3",
+          "direction": 2,
+          "h": "1/100000",
+          "actual": -0.0038890023965065797,
+          "expected": -0.0038890023958091818
+        },
+        {
+          "profile": "budget_only",
+          "risk": "eta3",
+          "direction": 2,
+          "h": "3/1000000",
+          "actual": -0.0038890023886425,
+          "expected": -0.0038890023958091818
+        },
+        {
+          "profile": "budget_only",
+          "risk": "eta3",
+          "direction": 3,
+          "h": "1/100000",
+          "actual": 0.0033770904656060803,
+          "expected": 0.0033770904679365945
+        },
+        {
+          "profile": "budget_only",
+          "risk": "eta3",
+          "direction": 3,
+          "h": "3/1000000",
+          "actual": 0.0033770904730075673,
+          "expected": 0.0033770904679365945
+        },
+        {
+          "profile": "budget_only",
+          "risk": "eta3",
+          "direction": 4,
+          "h": "1/100000",
+          "actual": -0.018499421068629562,
+          "expected": -0.018499421069604744
+        },
+        {
+          "profile": "budget_only",
+          "risk": "eta3",
+          "direction": 4,
+          "h": "3/1000000",
+          "actual": -0.018499421069092154,
+          "expected": -0.018499421069604744
+        },
+        {
+          "profile": "budget_only",
+          "risk": "eta3",
+          "direction": 5,
+          "h": "1/100000",
+          "actual": 0.004551232850313891,
+          "expected": 0.004551232847608292
+        },
+        {
+          "profile": "budget_only",
+          "risk": "eta3",
+          "direction": 5,
+          "h": "3/1000000",
+          "actual": 0.004551232844300183,
+          "expected": 0.004551232847608292
+        },
+        {
+          "profile": "budget_only",
+          "risk": "eta3",
+          "direction": 6,
+          "h": "1/100000",
+          "actual": 0.012893490822230012,
+          "expected": 0.012893490823126413
+        },
+        {
+          "profile": "budget_only",
+          "risk": "eta3",
+          "direction": 6,
+          "h": "3/1000000",
+          "actual": 0.012893490821304827,
+          "expected": 0.012893490823126413
+        },
+        {
+          "profile": "budget_only",
+          "risk": "eta3",
+          "direction": 7,
+          "h": "1/100000",
+          "actual": -0.01478654943348756,
+          "expected": -0.014786549434049672
+        },
+        {
+          "profile": "budget_only",
+          "risk": "eta3",
+          "direction": 7,
+          "h": "3/1000000",
+          "actual": -0.014786549433950153,
+          "expected": -0.014786549434049672
+        },
+        {
+          "profile": "budget_only",
+          "risk": "eta3",
+          "direction": 8,
+          "h": "1/100000",
+          "actual": 0.0015006726972188742,
+          "expected": 0.0015006726961168438
+        },
+        {
+          "profile": "budget_only",
+          "risk": "eta3",
+          "direction": 8,
+          "h": "3/1000000",
+          "actual": 0.0015006726972188744,
+          "expected": 0.0015006726961168438
+        },
+        {
+          "profile": "budget_only",
+          "risk": "eta3",
+          "direction": 9,
+          "h": "1/100000",
+          "actual": 0.0030105613335607013,
+          "expected": 0.0030105613339392627
+        },
+        {
+          "profile": "budget_only",
+          "risk": "eta3",
+          "direction": 9,
+          "h": "3/1000000",
+          "actual": 0.0030105613418873745,
+          "expected": 0.0030105613339392627
+        },
+        {
+          "profile": "minimum_budget",
+          "risk": "neutral",
+          "direction": 0,
+          "h": "1/100000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "minimum_budget",
+          "risk": "neutral",
+          "direction": 0,
+          "h": "3/1000000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "minimum_budget",
+          "risk": "neutral",
+          "direction": 1,
+          "h": "1/100000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "minimum_budget",
+          "risk": "neutral",
+          "direction": 1,
+          "h": "3/1000000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "minimum_budget",
+          "risk": "neutral",
+          "direction": 2,
+          "h": "1/100000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "minimum_budget",
+          "risk": "neutral",
+          "direction": 2,
+          "h": "3/1000000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "minimum_budget",
+          "risk": "neutral",
+          "direction": 3,
+          "h": "1/100000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "minimum_budget",
+          "risk": "neutral",
+          "direction": 3,
+          "h": "3/1000000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "minimum_budget",
+          "risk": "neutral",
+          "direction": 4,
+          "h": "1/100000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "minimum_budget",
+          "risk": "neutral",
+          "direction": 4,
+          "h": "3/1000000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "minimum_budget",
+          "risk": "neutral",
+          "direction": 5,
+          "h": "1/100000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "minimum_budget",
+          "risk": "neutral",
+          "direction": 5,
+          "h": "3/1000000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "minimum_budget",
+          "risk": "neutral",
+          "direction": 6,
+          "h": "1/100000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "minimum_budget",
+          "risk": "neutral",
+          "direction": 6,
+          "h": "3/1000000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "minimum_budget",
+          "risk": "neutral",
+          "direction": 7,
+          "h": "1/100000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "minimum_budget",
+          "risk": "neutral",
+          "direction": 7,
+          "h": "3/1000000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "minimum_budget",
+          "risk": "neutral",
+          "direction": 8,
+          "h": "1/100000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "minimum_budget",
+          "risk": "neutral",
+          "direction": 8,
+          "h": "3/1000000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "minimum_budget",
+          "risk": "neutral",
+          "direction": 9,
+          "h": "1/100000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "minimum_budget",
+          "risk": "neutral",
+          "direction": 9,
+          "h": "3/1000000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "minimum_budget",
+          "risk": "eta3",
+          "direction": 0,
+          "h": "1/100000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "minimum_budget",
+          "risk": "eta3",
+          "direction": 0,
+          "h": "3/1000000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "minimum_budget",
+          "risk": "eta3",
+          "direction": 1,
+          "h": "1/100000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "minimum_budget",
+          "risk": "eta3",
+          "direction": 1,
+          "h": "3/1000000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "minimum_budget",
+          "risk": "eta3",
+          "direction": 2,
+          "h": "1/100000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "minimum_budget",
+          "risk": "eta3",
+          "direction": 2,
+          "h": "3/1000000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "minimum_budget",
+          "risk": "eta3",
+          "direction": 3,
+          "h": "1/100000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "minimum_budget",
+          "risk": "eta3",
+          "direction": 3,
+          "h": "3/1000000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "minimum_budget",
+          "risk": "eta3",
+          "direction": 4,
+          "h": "1/100000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "minimum_budget",
+          "risk": "eta3",
+          "direction": 4,
+          "h": "3/1000000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "minimum_budget",
+          "risk": "eta3",
+          "direction": 5,
+          "h": "1/100000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "minimum_budget",
+          "risk": "eta3",
+          "direction": 5,
+          "h": "3/1000000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "minimum_budget",
+          "risk": "eta3",
+          "direction": 6,
+          "h": "1/100000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "minimum_budget",
+          "risk": "eta3",
+          "direction": 6,
+          "h": "3/1000000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "minimum_budget",
+          "risk": "eta3",
+          "direction": 7,
+          "h": "1/100000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "minimum_budget",
+          "risk": "eta3",
+          "direction": 7,
+          "h": "3/1000000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "minimum_budget",
+          "risk": "eta3",
+          "direction": 8,
+          "h": "1/100000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "minimum_budget",
+          "risk": "eta3",
+          "direction": 8,
+          "h": "3/1000000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "minimum_budget",
+          "risk": "eta3",
+          "direction": 9,
+          "h": "1/100000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "minimum_budget",
+          "risk": "eta3",
+          "direction": 9,
+          "h": "3/1000000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "one_segment",
+          "risk": "neutral",
+          "direction": 0,
+          "h": "1/100000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "one_segment",
+          "risk": "neutral",
+          "direction": 0,
+          "h": "3/1000000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "one_segment",
+          "risk": "neutral",
+          "direction": 1,
+          "h": "1/100000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "one_segment",
+          "risk": "neutral",
+          "direction": 1,
+          "h": "3/1000000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "one_segment",
+          "risk": "neutral",
+          "direction": 2,
+          "h": "1/100000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "one_segment",
+          "risk": "neutral",
+          "direction": 2,
+          "h": "3/1000000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "one_segment",
+          "risk": "neutral",
+          "direction": 3,
+          "h": "1/100000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "one_segment",
+          "risk": "neutral",
+          "direction": 3,
+          "h": "3/1000000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "one_segment",
+          "risk": "neutral",
+          "direction": 4,
+          "h": "1/100000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "one_segment",
+          "risk": "neutral",
+          "direction": 4,
+          "h": "3/1000000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "one_segment",
+          "risk": "neutral",
+          "direction": 5,
+          "h": "1/100000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "one_segment",
+          "risk": "neutral",
+          "direction": 5,
+          "h": "3/1000000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "one_segment",
+          "risk": "neutral",
+          "direction": 6,
+          "h": "1/100000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "one_segment",
+          "risk": "neutral",
+          "direction": 6,
+          "h": "3/1000000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "one_segment",
+          "risk": "neutral",
+          "direction": 7,
+          "h": "1/100000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "one_segment",
+          "risk": "neutral",
+          "direction": 7,
+          "h": "3/1000000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "one_segment",
+          "risk": "neutral",
+          "direction": 8,
+          "h": "1/100000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "one_segment",
+          "risk": "neutral",
+          "direction": 8,
+          "h": "3/1000000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "one_segment",
+          "risk": "neutral",
+          "direction": 9,
+          "h": "1/100000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "one_segment",
+          "risk": "neutral",
+          "direction": 9,
+          "h": "3/1000000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "one_segment",
+          "risk": "eta3",
+          "direction": 0,
+          "h": "1/100000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "one_segment",
+          "risk": "eta3",
+          "direction": 0,
+          "h": "3/1000000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "one_segment",
+          "risk": "eta3",
+          "direction": 1,
+          "h": "1/100000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "one_segment",
+          "risk": "eta3",
+          "direction": 1,
+          "h": "3/1000000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "one_segment",
+          "risk": "eta3",
+          "direction": 2,
+          "h": "1/100000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "one_segment",
+          "risk": "eta3",
+          "direction": 2,
+          "h": "3/1000000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "one_segment",
+          "risk": "eta3",
+          "direction": 3,
+          "h": "1/100000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "one_segment",
+          "risk": "eta3",
+          "direction": 3,
+          "h": "3/1000000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "one_segment",
+          "risk": "eta3",
+          "direction": 4,
+          "h": "1/100000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "one_segment",
+          "risk": "eta3",
+          "direction": 4,
+          "h": "3/1000000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "one_segment",
+          "risk": "eta3",
+          "direction": 5,
+          "h": "1/100000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "one_segment",
+          "risk": "eta3",
+          "direction": 5,
+          "h": "3/1000000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "one_segment",
+          "risk": "eta3",
+          "direction": 6,
+          "h": "1/100000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "one_segment",
+          "risk": "eta3",
+          "direction": 6,
+          "h": "3/1000000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "one_segment",
+          "risk": "eta3",
+          "direction": 7,
+          "h": "1/100000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "one_segment",
+          "risk": "eta3",
+          "direction": 7,
+          "h": "3/1000000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "one_segment",
+          "risk": "eta3",
+          "direction": 8,
+          "h": "1/100000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "one_segment",
+          "risk": "eta3",
+          "direction": 8,
+          "h": "3/1000000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "one_segment",
+          "risk": "eta3",
+          "direction": 9,
+          "h": "1/100000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "one_segment",
+          "risk": "eta3",
+          "direction": 9,
+          "h": "3/1000000",
+          "actual": 0.0,
+          "expected": 0.0
+        },
+        {
+          "profile": "joint_boundary",
+          "risk": "neutral",
+          "direction": 0,
+          "h": "1/100000",
+          "actual": -0.012435274193700606,
+          "expected": -0.01243527419986648
+        },
+        {
+          "profile": "joint_boundary",
+          "risk": "neutral",
+          "direction": 0,
+          "h": "3/1000000",
+          "actual": -0.012435274199251722,
+          "expected": -0.01243527419986648
+        },
+        {
+          "profile": "joint_boundary",
+          "risk": "neutral",
+          "direction": 1,
+          "h": "1/100000",
+          "actual": 0.03499948586505042,
+          "expected": 0.03499948586416776
+        },
+        {
+          "profile": "joint_boundary",
+          "risk": "neutral",
+          "direction": 1,
+          "h": "3/1000000",
+          "actual": 0.03499948587430227,
+          "expected": 0.03499948586416776
+        },
+        {
+          "profile": "joint_boundary",
+          "risk": "neutral",
+          "direction": 2,
+          "h": "1/100000",
+          "actual": -0.011745533390339345,
+          "expected": -0.011745533390807908
+        },
+        {
+          "profile": "joint_boundary",
+          "risk": "neutral",
+          "direction": 2,
+          "h": "3/1000000",
+          "actual": -0.011745533379237116,
+          "expected": -0.011745533390807908
+        },
+        {
+          "profile": "joint_boundary",
+          "risk": "neutral",
+          "direction": 3,
+          "h": "1/100000",
+          "actual": 0.012082992198458873,
+          "expected": 0.01208299220061519
+        },
+        {
+          "profile": "joint_boundary",
+          "risk": "neutral",
+          "direction": 3,
+          "h": "3/1000000",
+          "actual": 0.01208299219938406,
+          "expected": 0.01208299220061519
+        },
+        {
+          "profile": "joint_boundary",
+          "risk": "neutral",
+          "direction": 4,
+          "h": "1/100000",
+          "actual": -0.03422235542449581,
+          "expected": -0.034222355423290364
+        },
+        {
+          "profile": "joint_boundary",
+          "risk": "neutral",
+          "direction": 4,
+          "h": "3/1000000",
+          "actual": -0.03422235542172025,
+          "expected": -0.034222355423290364
+        },
+        {
+          "profile": "joint_boundary",
+          "risk": "neutral",
+          "direction": 5,
+          "h": "1/100000",
+          "actual": 0.013247795871418331,
+          "expected": 0.013247795866621628
+        },
+        {
+          "profile": "joint_boundary",
+          "risk": "neutral",
+          "direction": 5,
+          "h": "3/1000000",
+          "actual": 0.013247795860316103,
+          "expected": 0.013247795866621628
+        },
+        {
+          "profile": "joint_boundary",
+          "risk": "neutral",
+          "direction": 6,
+          "h": "1/100000",
+          "actual": 0.07486088464403462,
+          "expected": 0.0748608846467952
+        },
+        {
+          "profile": "joint_boundary",
+          "risk": "neutral",
+          "direction": 6,
+          "h": "3/1000000",
+          "actual": 0.07486088464866054,
+          "expected": 0.0748608846467952
+        },
+        {
+          "profile": "joint_boundary",
+          "risk": "neutral",
+          "direction": 7,
+          "h": "1/100000",
+          "actual": -0.07917483034469708,
+          "expected": -0.0791748303466343
+        },
+        {
+          "profile": "joint_boundary",
+          "risk": "neutral",
+          "direction": 7,
+          "h": "3/1000000",
+          "actual": -0.07917483032156743,
+          "expected": -0.0791748303466343
+        },
+        {
+          "profile": "joint_boundary",
+          "risk": "neutral",
+          "direction": 8,
+          "h": "1/100000",
+          "actual": 0.05186801741163815,
+          "expected": 0.05186801740674531
+        },
+        {
+          "profile": "joint_boundary",
+          "risk": "neutral",
+          "direction": 8,
+          "h": "3/1000000",
+          "actual": 0.0518680174088626,
+          "expected": 0.05186801740674531
+        },
+        {
+          "profile": "joint_boundary",
+          "risk": "neutral",
+          "direction": 9,
+          "h": "1/100000",
+          "actual": 0.007621505559995966,
+          "expected": 0.007621505560921924
+        },
+        {
+          "profile": "joint_boundary",
+          "risk": "neutral",
+          "direction": 9,
+          "h": "3/1000000",
+          "actual": 0.00762150557479894,
+          "expected": 0.007621505560921924
+        },
+        {
+          "profile": "joint_boundary",
+          "risk": "eta3",
+          "direction": 0,
+          "h": "1/100000",
+          "actual": -0.0021408044476034505,
+          "expected": -0.002140804450105432
+        },
+        {
+          "profile": "joint_boundary",
+          "risk": "eta3",
+          "direction": 0,
+          "h": "3/1000000",
+          "actual": -0.002140804450379008,
+          "expected": -0.002140804450105432
+        },
+        {
+          "profile": "joint_boundary",
+          "risk": "eta3",
+          "direction": 1,
+          "h": "1/100000",
+          "actual": 0.01150130145566308,
+          "expected": 0.011501301454859026
+        },
+        {
+          "profile": "joint_boundary",
+          "risk": "eta3",
+          "direction": 1,
+          "h": "3/1000000",
+          "actual": 0.011501301457513453,
+          "expected": 0.011501301454859026
+        },
+        {
+          "profile": "joint_boundary",
+          "risk": "eta3",
+          "direction": 2,
+          "h": "1/100000",
+          "actual": -0.005167855166021695,
+          "expected": -0.005167855165252515
+        },
+        {
+          "profile": "joint_boundary",
+          "risk": "eta3",
+          "direction": 2,
+          "h": "3/1000000",
+          "actual": -0.0051678551669468815,
+          "expected": -0.005167855165252515
+        },
+        {
+          "profile": "joint_boundary",
+          "risk": "eta3",
+          "direction": 3,
+          "h": "1/100000",
+          "actual": 0.0019773646983689552,
+          "expected": 0.001977364698448129
+        },
+        {
+          "profile": "joint_boundary",
+          "risk": "eta3",
+          "direction": 3,
+          "h": "3/1000000",
+          "actual": 0.0019773647025322916,
+          "expected": 0.001977364698448129
+        },
+        {
+          "profile": "joint_boundary",
+          "risk": "eta3",
+          "direction": 4,
+          "h": "1/100000",
+          "actual": -0.011328059226767271,
+          "expected": -0.011328059227040993
+        },
+        {
+          "profile": "joint_boundary",
+          "risk": "eta3",
+          "direction": 4,
+          "h": "3/1000000",
+          "actual": -0.011328059226767273,
+          "expected": -0.011328059227040993
+        },
+        {
+          "profile": "joint_boundary",
+          "risk": "eta3",
+          "direction": 5,
+          "h": "1/100000",
+          "actual": 0.005646990337837553,
+          "expected": 0.005646990337273484
+        },
+        {
+          "profile": "joint_boundary",
+          "risk": "eta3",
+          "direction": 5,
+          "h": "3/1000000",
+          "actual": 0.005646990338300147,
+          "expected": 0.005646990337273484
+        },
+        {
+          "profile": "joint_boundary",
+          "risk": "eta3",
+          "direction": 6,
+          "h": "1/100000",
+          "actual": 0.02130172927633511,
+          "expected": 0.02130172927811041
+        },
+        {
+          "profile": "joint_boundary",
+          "risk": "eta3",
+          "direction": 6,
+          "h": "3/1000000",
+          "actual": 0.021301729274022147,
+          "expected": 0.02130172927811041
+        },
+        {
+          "profile": "joint_boundary",
+          "risk": "eta3",
+          "direction": 7,
+          "h": "1/100000",
+          "actual": -0.02252498379345935,
+          "expected": -0.02252498379333504
+        },
+        {
+          "profile": "joint_boundary",
+          "risk": "eta3",
+          "direction": 7,
+          "h": "3/1000000",
+          "actual": -0.02252498379484713,
+          "expected": -0.02252498379333504
+        },
+        {
+          "profile": "joint_boundary",
+          "risk": "eta3",
+          "direction": 8,
+          "h": "1/100000",
+          "actual": 0.013318995448208247,
+          "expected": 0.01331899544948946
+        },
+        {
+          "profile": "joint_boundary",
+          "risk": "eta3",
+          "direction": 8,
+          "h": "3/1000000",
+          "actual": 0.013318995448208248,
+          "expected": 0.01331899544948946
+        },
+        {
+          "profile": "joint_boundary",
+          "risk": "eta3",
+          "direction": 9,
+          "h": "1/100000",
+          "actual": 0.0023783460326165518,
+          "expected": 0.0023783460333137276
+        },
+        {
+          "profile": "joint_boundary",
+          "risk": "eta3",
+          "direction": 9,
+          "h": "3/1000000",
+          "actual": 0.00237834603863026,
+          "expected": 0.0023783460333137276
+        },
+        {
+          "profile": "zero_fixed_cost",
+          "risk": "neutral",
+          "direction": 0,
+          "h": "1/100000",
+          "actual": -0.005490328169877045,
+          "expected": -0.005490328171278276
+        },
+        {
+          "profile": "zero_fixed_cost",
+          "risk": "neutral",
+          "direction": 0,
+          "h": "3/1000000",
+          "actual": -0.0054903281643259305,
+          "expected": -0.005490328171278276
+        },
+        {
+          "profile": "zero_fixed_cost",
+          "risk": "neutral",
+          "direction": 1,
+          "h": "1/100000",
+          "actual": 0.030178557278159875,
+          "expected": 0.030178557281031925
+        },
+        {
+          "profile": "zero_fixed_cost",
+          "risk": "neutral",
+          "direction": 1,
+          "h": "3/1000000",
+          "actual": 0.030178557282785807,
+          "expected": 0.030178557281031925
+        },
+        {
+          "profile": "zero_fixed_cost",
+          "risk": "neutral",
+          "direction": 2,
+          "h": "1/100000",
+          "actual": -0.008786166519336724,
+          "expected": -0.008786166520425026
+        },
+        {
+          "profile": "zero_fixed_cost",
+          "risk": "neutral",
+          "direction": 2,
+          "h": "3/1000000",
+          "actual": -0.008786166507309309,
+          "expected": -0.008786166520425026
+        },
+        {
+          "profile": "zero_fixed_cost",
+          "risk": "neutral",
+          "direction": 3,
+          "h": "1/100000",
+          "actual": 0.005435790875751855,
+          "expected": 0.005435790879579419
+        },
+        {
+          "profile": "zero_fixed_cost",
+          "risk": "neutral",
+          "direction": 3,
+          "h": "3/1000000",
+          "actual": 0.005435790872976298,
+          "expected": 0.005435790879579419
+        },
+        {
+          "profile": "zero_fixed_cost",
+          "risk": "neutral",
+          "direction": 4,
+          "h": "1/100000",
+          "actual": -0.02872180834279092,
+          "expected": -0.02872180834233663
+        },
+        {
+          "profile": "zero_fixed_cost",
+          "risk": "neutral",
+          "direction": 4,
+          "h": "3/1000000",
+          "actual": -0.028721808339090178,
+          "expected": -0.02872180834233663
+        },
+        {
+          "profile": "zero_fixed_cost",
+          "risk": "neutral",
+          "direction": 5,
+          "h": "1/100000",
+          "actual": 0.010636739922187386,
+          "expected": 0.01063673992210847
+        },
+        {
+          "profile": "zero_fixed_cost",
+          "risk": "neutral",
+          "direction": 5,
+          "h": "3/1000000",
+          "actual": 0.010636739933289618,
+          "expected": 0.01063673992210847
+        },
+        {
+          "profile": "zero_fixed_cost",
+          "risk": "neutral",
+          "direction": 6,
+          "h": "1/100000",
+          "actual": 0.03186904055374473,
+          "expected": 0.03186904055394991
+        },
+        {
+          "profile": "zero_fixed_cost",
+          "risk": "neutral",
+          "direction": 6,
+          "h": "3/1000000",
+          "actual": 0.031869040554669915,
+          "expected": 0.03186904055394991
+        },
+        {
+          "profile": "zero_fixed_cost",
+          "risk": "neutral",
+          "direction": 7,
+          "h": "1/100000",
+          "actual": -0.035276115367688377,
+          "expected": -0.035276115368478925
+        },
+        {
+          "profile": "zero_fixed_cost",
+          "risk": "neutral",
+          "direction": 7,
+          "h": "3/1000000",
+          "actual": -0.03527611536213726,
+          "expected": -0.035276115368478925
+        },
+        {
+          "profile": "zero_fixed_cost",
+          "risk": "neutral",
+          "direction": 8,
+          "h": "1/100000",
+          "actual": 0.012876528951433206,
+          "expected": 0.012876528947146358
+        },
+        {
+          "profile": "zero_fixed_cost",
+          "risk": "neutral",
+          "direction": 8,
+          "h": "3/1000000",
+          "actual": 0.01287652892645319,
+          "expected": 0.012876528947146358
+        },
+        {
+          "profile": "zero_fixed_cost",
+          "risk": "neutral",
+          "direction": 9,
+          "h": "1/100000",
+          "actual": 0.00611041501841214,
+          "expected": 0.006110415015847996
+        },
+        {
+          "profile": "zero_fixed_cost",
+          "risk": "neutral",
+          "direction": 9,
+          "h": "3/1000000",
+          "actual": 0.006110415016561769,
+          "expected": 0.006110415015847996
+        },
+        {
+          "profile": "zero_fixed_cost",
+          "risk": "eta3",
+          "direction": 0,
+          "h": "1/100000",
+          "actual": 0.0014839898074270328,
+          "expected": 0.0014839898077320722
+        },
+        {
+          "profile": "zero_fixed_cost",
+          "risk": "eta3",
+          "direction": 0,
+          "h": "3/1000000",
+          "actual": 0.0014839898106651834,
+          "expected": 0.0014839898077320722
+        },
+        {
+          "profile": "zero_fixed_cost",
+          "risk": "eta3",
+          "direction": 1,
+          "h": "1/100000",
+          "actual": 0.009645348192366399,
+          "expected": 0.009645348192083916
+        },
+        {
+          "profile": "zero_fixed_cost",
+          "risk": "eta3",
+          "direction": 1,
+          "h": "3/1000000",
+          "actual": 0.009645348196067141,
+          "expected": 0.009645348192083916
+        },
+        {
+          "profile": "zero_fixed_cost",
+          "risk": "eta3",
+          "direction": 2,
+          "h": "1/100000",
+          "actual": -0.002792872845491789,
+          "expected": -0.0027928728463221877
+        },
+        {
+          "profile": "zero_fixed_cost",
+          "risk": "eta3",
+          "direction": 2,
+          "h": "3/1000000",
+          "actual": -0.0027928728404032674,
+          "expected": -0.0027928728463221877
+        },
+        {
+          "profile": "zero_fixed_cost",
+          "risk": "eta3",
+          "direction": 3,
+          "h": "1/100000",
+          "actual": -0.0014700289110991525,
+          "expected": -0.0014700289096939633
+        },
+        {
+          "profile": "zero_fixed_cost",
+          "risk": "eta3",
+          "direction": 3,
+          "h": "3/1000000",
+          "actual": -0.0014700289134121172,
+          "expected": -0.0014700289096939633
+        },
+        {
+          "profile": "zero_fixed_cost",
+          "risk": "eta3",
+          "direction": 4,
+          "h": "1/100000",
+          "actual": -0.009325464296605634,
+          "expected": -0.009325464298814954
+        },
+        {
+          "profile": "zero_fixed_cost",
+          "risk": "eta3",
+          "direction": 4,
+          "h": "3/1000000",
+          "actual": -0.009325464298918599,
+          "expected": -0.009325464298814954
+        },
+        {
+          "profile": "zero_fixed_cost",
+          "risk": "eta3",
+          "direction": 5,
+          "h": "1/100000",
+          "actual": 0.0032630650056986172,
+          "expected": 0.003263065004484074
+        },
+        {
+          "profile": "zero_fixed_cost",
+          "risk": "eta3",
+          "direction": 5,
+          "h": "3/1000000",
+          "actual": 0.003263065008011582,
+          "expected": 0.003263065004484074
+        },
+        {
+          "profile": "zero_fixed_cost",
+          "risk": "eta3",
+          "direction": 6,
+          "h": "1/100000",
+          "actual": 0.007220047454348232,
+          "expected": 0.007220047452912701
+        },
+        {
+          "profile": "zero_fixed_cost",
+          "risk": "eta3",
+          "direction": 6,
+          "h": "3/1000000",
+          "actual": 0.007220047453423047,
+          "expected": 0.007220047452912701
+        },
+        {
+          "profile": "zero_fixed_cost",
+          "risk": "eta3",
+          "direction": 7,
+          "h": "1/100000",
+          "actual": -0.008139499790837945,
+          "expected": -0.008139499792385345
+        },
+        {
+          "profile": "zero_fixed_cost",
+          "risk": "eta3",
+          "direction": 7,
+          "h": "3/1000000",
+          "actual": -0.00813949979176313,
+          "expected": -0.008139499792385345
+        },
+        {
+          "profile": "zero_fixed_cost",
+          "risk": "eta3",
+          "direction": 8,
+          "h": "1/100000",
+          "actual": 0.0020405868245143566,
+          "expected": 0.002040586824015322
+        },
+        {
+          "profile": "zero_fixed_cost",
+          "risk": "eta3",
+          "direction": 8,
+          "h": "3/1000000",
+          "actual": 0.002040586815262498,
+          "expected": 0.002040586824015322
+        },
+        {
+          "profile": "zero_fixed_cost",
+          "risk": "eta3",
+          "direction": 9,
+          "h": "1/100000",
+          "actual": 0.0023853706190846147,
+          "expected": 0.0023853706196580336
+        },
+        {
+          "profile": "zero_fixed_cost",
+          "risk": "eta3",
+          "direction": 9,
+          "h": "3/1000000",
+          "actual": 0.002385370623247951,
+          "expected": 0.0023853706196580336
+        }
+      ]
+    },
+    {
+      "name": "observation_separation_and_layout",
+      "passed": true,
+      "results": [
+        {
+          "profile": "horizon_only",
+          "risk": "neutral",
+          "future_quality_not_in_law": true,
+          "noncontiguous_checked": true
+        },
+        {
+          "profile": "horizon_only",
+          "risk": "eta3",
+          "future_quality_not_in_law": true,
+          "noncontiguous_checked": true
+        },
+        {
+          "profile": "budget_only",
+          "risk": "neutral",
+          "future_quality_not_in_law": true,
+          "noncontiguous_checked": false
+        },
+        {
+          "profile": "budget_only",
+          "risk": "eta3",
+          "future_quality_not_in_law": true,
+          "noncontiguous_checked": false
+        },
+        {
+          "profile": "minimum_budget",
+          "risk": "neutral",
+          "future_quality_not_in_law": true,
+          "noncontiguous_checked": false
+        },
+        {
+          "profile": "minimum_budget",
+          "risk": "eta3",
+          "future_quality_not_in_law": true,
+          "noncontiguous_checked": false
+        },
+        {
+          "profile": "one_segment",
+          "risk": "neutral",
+          "future_quality_not_in_law": true,
+          "noncontiguous_checked": false
+        },
+        {
+          "profile": "one_segment",
+          "risk": "eta3",
+          "future_quality_not_in_law": true,
+          "noncontiguous_checked": false
+        },
+        {
+          "profile": "joint_boundary",
+          "risk": "neutral",
+          "future_quality_not_in_law": true,
+          "noncontiguous_checked": true
+        },
+        {
+          "profile": "joint_boundary",
+          "risk": "eta3",
+          "future_quality_not_in_law": true,
+          "noncontiguous_checked": true
+        },
+        {
+          "profile": "zero_fixed_cost",
+          "risk": "neutral",
+          "future_quality_not_in_law": true,
+          "noncontiguous_checked": true
+        },
+        {
+          "profile": "zero_fixed_cost",
+          "risk": "eta3",
+          "future_quality_not_in_law": true,
+          "noncontiguous_checked": true
+        }
+      ]
+    },
+    {
+      "name": "invalid_input_rejections",
+      "passed": true,
+      "results": [
+        {
+          "case": "budget_bool",
+          "exception": "ValueError",
+          "message": "total must be an int in [0, 2**53]"
+        },
+        {
+          "case": "budget_float",
+          "exception": "ValueError",
+          "message": "total must be an int in [0, 2**53]"
+        },
+        {
+          "case": "budget_exceeds_2pow53",
+          "exception": "ValueError",
+          "message": "total must be an int in [0, 2**53]"
+        },
+        {
+          "case": "budget_below_reserve",
+          "exception": "ValueError",
+          "message": "cannot reserve one FINISH field and output"
+        },
+        {
+          "case": "grid_zero",
+          "exception": "ValueError",
+          "message": "grid_steps must be an int in [1, 2**53]"
+        },
+        {
+          "case": "grid_above_64",
+          "exception": "ValueError",
+          "message": "reference supports at most 64 grid steps"
+        },
+        {
+          "case": "policy_cost_zero",
+          "exception": "ValueError",
+          "message": "policy must be an int in [1, 2**53]"
+        },
+        {
+          "case": "field_cost_zero",
+          "exception": "ValueError",
+          "message": "field must be an int in [1, 2**53]"
+        },
+        {
+          "case": "negative_output_cost",
+          "exception": "ValueError",
+          "message": "output must be an int in [0, 2**53]"
+        },
+        {
+          "case": "fee_float",
+          "exception": "TypeError",
+          "message": "init must be an exact string or int"
+        },
+        {
+          "case": "fee_negative",
+          "exception": "ValueError",
+          "message": "init must be nonnegative"
+        },
+        {
+          "case": "fee_nonfinite_string",
+          "exception": "ValueError",
+          "message": "init must be a finite rational"
+        },
+        {
+          "case": "fee_total_above_one",
+          "exception": "ValueError",
+          "message": "this reference requires total fee <= 1"
+        },
+        {
+          "case": "fee_positive_underflow",
+          "exception": "ValueError",
+          "message": "positive fee underflowed in F64"
+        },
+        {
+          "case": "features_requires_grad",
+          "exception": "ValueError",
+          "message": "observed_prefix_features must be detached in this policy-only reference"
+        },
+        {
+          "case": "quality_requires_grad",
+          "exception": "ValueError",
+          "message": "terminal_quality must be detached in this policy-only reference"
+        },
+        {
+          "case": "theta_wrong_size",
+          "exception": "ValueError",
+          "message": "theta must contain 2*width weights then 2 biases"
+        },
+        {
+          "case": "theta_nonfinite",
+          "exception": "ValueError",
+          "message": "theta must be finite"
+        },
+        {
+          "case": "logits_wrong_shape",
+          "exception": "ValueError",
+          "message": "logits must be [positive worlds, decisions, 2]"
+        },
+        {
+          "case": "logits_above_bound",
+          "exception": "ValueError",
+          "message": "logits exceed the declared bound"
+        },
+        {
+          "case": "logits_float32",
+          "exception": "ValueError",
+          "message": "logits must be CPU F64 with rank 3"
+        },
+        {
+          "case": "logits_meta_device",
+          "exception": "ValueError",
+          "message": "logits must be CPU F64 with rank 3"
+        },
+        {
+          "case": "quality_wrong_shape",
+          "exception": "ValueError",
+          "message": "quality must have one entry for every terminal position"
+        },
+        {
+          "case": "quality_negative",
+          "exception": "ValueError",
+          "message": "external quality must lie in [0,1]"
+        },
+        {
+          "case": "quality_above_one",
+          "exception": "ValueError",
+          "message": "external quality must lie in [0,1]"
+        },
+        {
+          "case": "unknown_risk_token",
+          "exception": "ValueError",
+          "message": "risk_profile must be exactly neutral or eta3"
+        },
+        {
+          "case": "float_risk_token",
+          "exception": "ValueError",
+          "message": "risk_profile must be exactly neutral or eta3"
+        }
+      ]
+    }
+  ],
+  "python_optimization": 0,
+  "python": "3.12.16",
+  "numpy": "2.4.6",
+  "torch": "2.14.1+cpu",
+  "threads": 1,
+  "source_sha256": {
+    "finish_budget.py": "8822cce0c99507795834d2114ac0e7cf5dcc8067136a142ffbff543c489c1c1e",
+    "finish_hazard.py": "5a132df90243c38fe03b7d64e4790de1fc7f21aa683ab62617de906bd8431740",
+    "fixtures.json": "4e0da8566985a5cf69d5eedcc87ed458690215413cbe0813428ffe22bf0ba14a"
+  },
+  "source_identity_after_verified": true,
+  "rng_state_unchanged": true,
+  "full_gradient_cohorts": 12,
+  "finite_difference_pairs": 240,
+  "rejections": 27,
+  "actual_backbone_calls": 0,
+  "elapsed_seconds": 1.9241743779999751
+}
