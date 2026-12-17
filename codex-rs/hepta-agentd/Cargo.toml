@@ -11,6 +11,12 @@ path = "src/lib.rs"
 doctest = false
 
 [features]
+hia-native = [
+    "codex-hepta-context-compiler/hia-native",
+    "codex-hepta-memory/hia-native",
+    "codex-hepta-objective/hia-native",
+    "codex-hepta-types/hia-native",
+]
 # Agentd is the named Hepta product host for scoped cognitive mutations. This
 # default is local to the Agentd crate; ordinary Codex/App Server binaries do
 # not enable HeptaCognitiveWrite by default.
