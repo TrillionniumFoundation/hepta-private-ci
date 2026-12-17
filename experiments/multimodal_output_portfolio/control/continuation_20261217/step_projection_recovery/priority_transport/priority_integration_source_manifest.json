@@ -1,0 +1,84 @@
+{
+  "schema": "hepta-priority-integration-gate-candidate-v1",
+  "status": "SOURCE_CREATED_NOT_AST_NOT_EXECUTED_PRIMARY_OFFLINE",
+  "verifier": {
+    "path": "verify_priority_integration.py",
+    "bytes": 17600,
+    "sha256": "c38373649a844dc661504fa692b81c63db67aa06cbaf6b96b91bcd2c41c62dc6",
+    "lines": 367,
+    "AST_executed": false,
+    "executed": false,
+    "git_blob": "d1b54c948194587cd59eef28bb5d0c1cbba7d157"
+  },
+  "runner": {
+    "path": "run_priority_integration_bounded.py",
+    "bytes": 13049,
+    "sha256": "83f2df0b42c3f644ce6a3c0cb4c627245e630947784a49a6c287d4f56c2f5ede",
+    "lines": 232,
+    "AST_executed": false,
+    "executed": false,
+    "git_blob": "492c7ec0bd0cd9aa399ee9c264c8aa47b7b52951"
+  },
+  "protocol_blob": "3784756e2c57fb34536bfa50d1b8e6d501f74149",
+  "pins": {
+    "priority_common.py": [
+      10494,
+      "5d4a74a429bb453e4d863d6569c9cf762e70c3962c2e574e60fc08375ce01b4e"
+    ],
+    "priority_writer.py": [
+      13175,
+      "d0486a1e847da35e97f0100418b4df15e06ccd8d45a2d6b7c873432c1d08d46a"
+    ],
+    "provider_export_mirror.py": [
+      9889,
+      "222a86b7b484dc2e65304ba04f15893f759e19392c9cf10889e849b421c7f185"
+    ],
+    "priority_phase.py": [
+      5614,
+      "20baba3f3f348a419fc113b807783d2afa8e0548584d8139b6d3b52800144d71"
+    ],
+    "cloud_priority_wrapper_template.py": [
+      11672,
+      "dfeb21502554de2239d016250cd079e6c14a54e42e003588877e3d16bcdcbf03"
+    ],
+    "verify_priority_integration.py": [
+      17600,
+      "c38373649a844dc661504fa692b81c63db67aa06cbaf6b96b91bcd2c41c62dc6"
+    ]
+  },
+  "groups": [
+    "I1",
+    "I2",
+    "I3",
+    "I4",
+    "I5"
+  ],
+  "wrapper_stub_modes": [
+    "success",
+    "input_changed",
+    "prepare_throw",
+    "prepare_alive",
+    "science_alive",
+    "mirror_latched",
+    "after_emit_deadline"
+  ],
+  "actual_short_stdlib_children_prospective": 3,
+  "simulated_phase_cases": [
+    "leader_left_group",
+    "cleanup_overrun",
+    "late_hash"
+  ],
+  "science_runs": 0,
+  "provider_requests": 0,
+  "reference_to_prior_gate": "T1–T8 are unchanged and are not rerun by this candidate.",
+  "local_materialization": "not performed while primary offline",
+  "AST_executed": false,
+  "static_review_correction": {
+    "source": "control_theory full static review of 8bc7d3f1f4bb9b28d843f17748d3dd1e3e56ea4f",
+    "finding": "I3 reread the template path after earlier hash+compile; fixed by compiling immutable admitted bytes retained in the source module",
+    "cohort_changed": false,
+    "resource_limits_changed": false,
+    "prior_verifier_blob": "8bc7d3f1f4bb9b28d843f17748d3dd1e3e56ea4f",
+    "prior_runner_blob": "0648b2c1a6ec99f75b800a2f83ce66e4fcfeca9c"
+  }
+}
