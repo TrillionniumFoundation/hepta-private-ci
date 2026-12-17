@@ -1,5 +1,19 @@
 # 递归 NDU、多输出生成与实际执行：当前状态
 
+## 2026-12-17 17:34 纽约：完整 coarse 通过，区间仍跨1；接口 I1–I5 已通过
+
+[coarse v2实际原件](global_ndu_20261216/policy_only_training/bounded_class_partition/coarse_run_02/results/mac_20261217/)已经完整回取。唯一job1a286132b8e-774e-32d0 exit0，原16点/160rows/2064terms/12208CDF完成，whole4.34235825秒、childCPU4.060987秒、RSS27951104B。16个prompt原JSON共5194264B，按80个版本绑定块回取并核全文件/Git身份。时钟修复闭合，数学、候选、cohort和资源限额保持。
+
+数学结果 **inconclusive**：finite-lambda normalized partition界约[.851555214,1.148536367]，CE增益界约[-.197840582,.229558483]。尾项约1.08e-8不能解释主宽度；prompt00主要宽在1D/2D组合。正在用原CDF和共同count质量约束收紧包络，未增加采样或重训。F64 sampler bridge、自然媒体收益与全局最优仍开放。
+
+priority窄修run50167243240/job154705604908已实际success，I1–I5五组全过：7个wrapper stub、3个真实短stdlib子进程、3个模拟phase边缘。原gate .719785839秒、CPU .432488+.132182秒、RSS29600KiB，原5/6CPU与10秒门保持；科学调用0。真实just fmt成功覆盖该c8595781源，尚不覆盖其后新源。原失败保留。
+
+原teacher ZIP只读审查已在0bab8f0a触发run50170476194/job154716864200，最近观测仍queued，原950629B artifact及三个reader保持。首轮teacher相对static负差和accepted=false继续保留。
+
+[bounded-odds Bellman推导](global_ndu_20261216/policy_only_training/BOUNDED_ODDS_BELLMAN_RELAXATION_ZH.md)与[分层配对界](global_ndu_20261216/policy_only_training/STRATIFIED_PAIRED_BERNSTEIN_ZH.md)已推16bcd0d1；[HIA局部整数选择器和独立Fraction基准](global_ndu_20261216/bounded_odds_selector/)已推8b80aea4。R21给包含e³-odds类的局部松弛，R20给相反方向的局部界；170op超出既有64op独立machine proof。当前仅静审通过，普通native/VM门正在冻结，未称已执行。
+
+更早各节保留原时点，状态以本节及更新实际原件为准。未宣称连续主动20小时或所有blocker闭合。
+
 ## 2026-12-17 17:08 纽约：数值原语已通过，完整计算先修复跨进程计时
 
 [primitive实际原件](global_ndu_20261216/policy_only_training/bounded_class_partition/primitive_verification/results/mac_20261217/)已推368e2218：五组全过，childCPU1.22555秒/RSS24395776B，全部14manifest成员和17原text文件回取核hash。它不替代候选完整价值计算。
