@@ -1,0 +1,3778 @@
+{
+  "status": "passed",
+  "scope": "finite-L2 polynomial gradient variance engineering",
+  "scientific_trial": false,
+  "training_updates": 0,
+  "random_draws": 0,
+  "torch_executed": false,
+  "cohort": {
+    "eta": "7/10",
+    "radius": "1/3",
+    "sample_amplitude": "1/6",
+    "theta_exact": [
+      "1/4",
+      "2/5"
+    ],
+    "samples": [
+      1,
+      2,
+      4,
+      6
+    ],
+    "degree_rule": "unique{1,min(2,M),min(4,M)}",
+    "sigma": [
+      "0",
+      "2"
+    ],
+    "total_worlds": 1000
+  },
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "thread_environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "source_sha256": {
+    "/workspace/scratch/722d298732ac/controlled_ce_variance_20261216/verify_variance_bound.py": "2b52e6ed5382ec5b279753f843f91535492aaaacafb0cfb28e19a69e6d7cafa2",
+    "../polynomial_cotangent_20261216/polynomial_cotangent.py": "eea2320de43bd5ec3307e4e55f47b58c99e847d28005bf70d8d1da299e53d4af"
+  },
+  "wall_seconds": 1.1463127089955378,
+  "failure": null,
+  "cases": [
+    {
+      "status": "passed",
+      "result": {
+        "theta_exact": "1/4",
+        "samples": 1,
+        "degree": 1,
+        "sigma_exact": "0",
+        "G_is_unbounded": false,
+        "worlds": 2,
+        "mean_gradient": [
+          {
+            "fraction": "10/21",
+            "decimal": 0.47619047619047616
+          },
+          {
+            "fraction": "-10/7",
+            "decimal": -1.4285714285714286
+          }
+        ],
+        "true_log_mean_gradient": [
+          {
+            "fraction": "40/91",
+            "decimal": 0.43956043956043955
+          },
+          {
+            "fraction": "-120/91",
+            "decimal": -1.3186813186813187
+          }
+        ],
+        "K2_squared": {
+          "fraction": "31/27",
+          "decimal": 1.1481481481481481
+        },
+        "A": {
+          "fraction": "1",
+          "decimal": 1.0
+        },
+        "B": {
+          "fraction": "0",
+          "decimal": 0.0
+        },
+        "C": {
+          "fraction": "1",
+          "decimal": 1.0
+        },
+        "variance": {
+          "fraction": "100/1323",
+          "decimal": 0.07558578987150416
+        },
+        "replacement_l2_squared": [
+          {
+            "fraction": "200/1323",
+            "decimal": 0.15117157974300832
+          }
+        ],
+        "replacement_bound": {
+          "fraction": "12400/1323",
+          "decimal": 9.372637944066515
+        },
+        "actual_efron_stein_bound": {
+          "fraction": "100/1323",
+          "decimal": 0.07558578987150416
+        },
+        "analytic_variance_bound": {
+          "fraction": "6200/1323",
+          "decimal": 4.686318972033257
+        },
+        "gradient_bias_squared": {
+          "fraction": "1000/74529",
+          "decimal": 0.013417595835178252
+        },
+        "gradient_bias_bound": {
+          "fraction": "250/441",
+          "decimal": 0.5668934240362812
+        },
+        "total_gradient_mse": {
+          "fraction": "19900/223587",
+          "decimal": 0.08900338570668241
+        },
+        "total_gradient_mse_bound": {
+          "fraction": "6950/1323",
+          "decimal": 5.2532123960695385
+        },
+        "max_core_vs_fraction_error": 0.0,
+        "gaussian_moments": {
+          "E_W": "0",
+          "E_W_squared": "1",
+          "integrated_analytically": true,
+          "draws": 0
+        }
+      }
+    },
+    {
+      "status": "passed",
+      "result": {
+        "theta_exact": "1/4",
+        "samples": 1,
+        "degree": 1,
+        "sigma_exact": "2",
+        "G_is_unbounded": true,
+        "worlds": 2,
+        "mean_gradient": [
+          {
+            "fraction": "10/21",
+            "decimal": 0.47619047619047616
+          },
+          {
+            "fraction": "-10/7",
+            "decimal": -1.4285714285714286
+          }
+        ],
+        "true_log_mean_gradient": [
+          {
+            "fraction": "40/91",
+            "decimal": 0.43956043956043955
+          },
+          {
+            "fraction": "-120/91",
+            "decimal": -1.3186813186813187
+          }
+        ],
+        "K2_squared": {
+          "fraction": "139/27",
+          "decimal": 5.148148148148148
+        },
+        "A": {
+          "fraction": "1",
+          "decimal": 1.0
+        },
+        "B": {
+          "fraction": "0",
+          "decimal": 0.0
+        },
+        "C": {
+          "fraction": "1",
+          "decimal": 1.0
+        },
+        "variance": {
+          "fraction": "10900/1323",
+          "decimal": 8.238851095993953
+        },
+        "replacement_l2_squared": [
+          {
+            "fraction": "21800/1323",
+            "decimal": 16.477702191987905
+          }
+        ],
+        "replacement_bound": {
+          "fraction": "55600/1323",
+          "decimal": 42.02569916855631
+        },
+        "actual_efron_stein_bound": {
+          "fraction": "10900/1323",
+          "decimal": 8.238851095993953
+        },
+        "analytic_variance_bound": {
+          "fraction": "27800/1323",
+          "decimal": 21.012849584278154
+        },
+        "gradient_bias_squared": {
+          "fraction": "1000/74529",
+          "decimal": 0.013417595835178252
+        },
+        "gradient_bias_bound": {
+          "fraction": "250/441",
+          "decimal": 0.5668934240362812
+        },
+        "total_gradient_mse": {
+          "fraction": "1845100/223587",
+          "decimal": 8.252268691829132
+        },
+        "total_gradient_mse_bound": {
+          "fraction": "28550/1323",
+          "decimal": 21.579743008314438
+        },
+        "max_core_vs_fraction_error": 0.0,
+        "gaussian_moments": {
+          "E_W": "0",
+          "E_W_squared": "1",
+          "integrated_analytically": true,
+          "draws": 0
+        }
+      }
+    },
+    {
+      "status": "passed",
+      "result": {
+        "theta_exact": "1/4",
+        "samples": 2,
+        "degree": 1,
+        "sigma_exact": "0",
+        "G_is_unbounded": false,
+        "worlds": 4,
+        "mean_gradient": [
+          {
+            "fraction": "10/21",
+            "decimal": 0.47619047619047616
+          },
+          {
+            "fraction": "-10/7",
+            "decimal": -1.4285714285714286
+          }
+        ],
+        "true_log_mean_gradient": [
+          {
+            "fraction": "40/91",
+            "decimal": 0.43956043956043955
+          },
+          {
+            "fraction": "-120/91",
+            "decimal": -1.3186813186813187
+          }
+        ],
+        "K2_squared": {
+          "fraction": "31/27",
+          "decimal": 1.1481481481481481
+        },
+        "A": {
+          "fraction": "1",
+          "decimal": 1.0
+        },
+        "B": {
+          "fraction": "0",
+          "decimal": 0.0
+        },
+        "C": {
+          "fraction": "1",
+          "decimal": 1.0
+        },
+        "variance": {
+          "fraction": "50/1323",
+          "decimal": 0.03779289493575208
+        },
+        "replacement_l2_squared": [
+          {
+            "fraction": "50/1323",
+            "decimal": 0.03779289493575208
+          },
+          {
+            "fraction": "50/1323",
+            "decimal": 0.03779289493575208
+          }
+        ],
+        "replacement_bound": {
+          "fraction": "3100/1323",
+          "decimal": 2.3431594860166287
+        },
+        "actual_efron_stein_bound": {
+          "fraction": "50/1323",
+          "decimal": 0.03779289493575208
+        },
+        "analytic_variance_bound": {
+          "fraction": "3100/1323",
+          "decimal": 2.3431594860166287
+        },
+        "gradient_bias_squared": {
+          "fraction": "1000/74529",
+          "decimal": 0.013417595835178252
+        },
+        "gradient_bias_bound": {
+          "fraction": "250/441",
+          "decimal": 0.5668934240362812
+        },
+        "total_gradient_mse": {
+          "fraction": "11450/223587",
+          "decimal": 0.05121049077093033
+        },
+        "total_gradient_mse_bound": {
+          "fraction": "550/189",
+          "decimal": 2.9100529100529102
+        },
+        "max_core_vs_fraction_error": 0.0,
+        "gaussian_moments": {
+          "E_W": "0",
+          "E_W_squared": "1",
+          "integrated_analytically": true,
+          "draws": 0
+        }
+      }
+    },
+    {
+      "status": "passed",
+      "result": {
+        "theta_exact": "1/4",
+        "samples": 2,
+        "degree": 1,
+        "sigma_exact": "2",
+        "G_is_unbounded": true,
+        "worlds": 4,
+        "mean_gradient": [
+          {
+            "fraction": "10/21",
+            "decimal": 0.47619047619047616
+          },
+          {
+            "fraction": "-10/7",
+            "decimal": -1.4285714285714286
+          }
+        ],
+        "true_log_mean_gradient": [
+          {
+            "fraction": "40/91",
+            "decimal": 0.43956043956043955
+          },
+          {
+            "fraction": "-120/91",
+            "decimal": -1.3186813186813187
+          }
+        ],
+        "K2_squared": {
+          "fraction": "139/27",
+          "decimal": 5.148148148148148
+        },
+        "A": {
+          "fraction": "1",
+          "decimal": 1.0
+        },
+        "B": {
+          "fraction": "0",
+          "decimal": 0.0
+        },
+        "C": {
+          "fraction": "1",
+          "decimal": 1.0
+        },
+        "variance": {
+          "fraction": "5450/1323",
+          "decimal": 4.119425547996976
+        },
+        "replacement_l2_squared": [
+          {
+            "fraction": "5450/1323",
+            "decimal": 4.119425547996976
+          },
+          {
+            "fraction": "5450/1323",
+            "decimal": 4.119425547996976
+          }
+        ],
+        "replacement_bound": {
+          "fraction": "13900/1323",
+          "decimal": 10.506424792139077
+        },
+        "actual_efron_stein_bound": {
+          "fraction": "5450/1323",
+          "decimal": 4.119425547996976
+        },
+        "analytic_variance_bound": {
+          "fraction": "13900/1323",
+          "decimal": 10.506424792139077
+        },
+        "gradient_bias_squared": {
+          "fraction": "1000/74529",
+          "decimal": 0.013417595835178252
+        },
+        "gradient_bias_bound": {
+          "fraction": "250/441",
+          "decimal": 0.5668934240362812
+        },
+        "total_gradient_mse": {
+          "fraction": "924050/223587",
+          "decimal": 4.1328431438321545
+        },
+        "total_gradient_mse_bound": {
+          "fraction": "14650/1323",
+          "decimal": 11.073318216175359
+        },
+        "max_core_vs_fraction_error": 0.0,
+        "gaussian_moments": {
+          "E_W": "0",
+          "E_W_squared": "1",
+          "integrated_analytically": true,
+          "draws": 0
+        }
+      }
+    },
+    {
+      "status": "passed",
+      "result": {
+        "theta_exact": "1/4",
+        "samples": 2,
+        "degree": 2,
+        "sigma_exact": "0",
+        "G_is_unbounded": false,
+        "worlds": 4,
+        "mean_gradient": [
+          {
+            "fraction": "55/126",
+            "decimal": 0.4365079365079365
+          },
+          {
+            "fraction": "-55/42",
+            "decimal": -1.3095238095238095
+          }
+        ],
+        "true_log_mean_gradient": [
+          {
+            "fraction": "40/91",
+            "decimal": 0.43956043956043955
+          },
+          {
+            "fraction": "-120/91",
+            "decimal": -1.3186813186813187
+          }
+        ],
+        "K2_squared": {
+          "fraction": "31/27",
+          "decimal": 1.1481481481481481
+        },
+        "A": {
+          "fraction": "4/3",
+          "decimal": 1.3333333333333333
+        },
+        "B": {
+          "fraction": "1",
+          "decimal": 1.0
+        },
+        "C": {
+          "fraction": "5/3",
+          "decimal": 1.6666666666666667
+        },
+        "variance": {
+          "fraction": "7075/95256",
+          "decimal": 0.07427353657512388
+        },
+        "replacement_l2_squared": [
+          {
+            "fraction": "7225/95256",
+            "decimal": 0.07584824053078021
+          },
+          {
+            "fraction": "7225/95256",
+            "decimal": 0.07584824053078021
+          }
+        ],
+        "replacement_bound": {
+          "fraction": "77500/11907",
+          "decimal": 6.508776350046191
+        },
+        "actual_efron_stein_bound": {
+          "fraction": "7225/95256",
+          "decimal": 0.07584824053078021
+        },
+        "analytic_variance_bound": {
+          "fraction": "77500/11907",
+          "decimal": 6.508776350046191
+        },
+        "gradient_bias_squared": {
+          "fraction": "125/1341522",
+          "decimal": 9.317774885540453e-05
+        },
+        "gradient_bias_bound": {
+          "fraction": "250/3969",
+          "decimal": 0.06298815822625346
+        },
+        "total_gradient_mse": {
+          "fraction": "171025/2299752",
+          "decimal": 0.07436671432397927
+        },
+        "total_gradient_mse_bound": {
+          "fraction": "78250/11907",
+          "decimal": 6.5717645082724445
+        },
+        "max_core_vs_fraction_error": 5.551115123125783e-17,
+        "gaussian_moments": {
+          "E_W": "0",
+          "E_W_squared": "1",
+          "integrated_analytically": true,
+          "draws": 0
+        }
+      }
+    },
+    {
+      "status": "passed",
+      "result": {
+        "theta_exact": "1/4",
+        "samples": 2,
+        "degree": 2,
+        "sigma_exact": "2",
+        "G_is_unbounded": true,
+        "worlds": 4,
+        "mean_gradient": [
+          {
+            "fraction": "55/126",
+            "decimal": 0.4365079365079365
+          },
+          {
+            "fraction": "-55/42",
+            "decimal": -1.3095238095238095
+          }
+        ],
+        "true_log_mean_gradient": [
+          {
+            "fraction": "40/91",
+            "decimal": 0.43956043956043955
+          },
+          {
+            "fraction": "-120/91",
+            "decimal": -1.3186813186813187
+          }
+        ],
+        "K2_squared": {
+          "fraction": "139/27",
+          "decimal": 5.148148148148148
+        },
+        "A": {
+          "fraction": "4/3",
+          "decimal": 1.3333333333333333
+        },
+        "B": {
+          "fraction": "1",
+          "decimal": 1.0
+        },
+        "C": {
+          "fraction": "5/3",
+          "decimal": 1.6666666666666667
+        },
+        "variance": {
+          "fraction": "341875/95256",
+          "decimal": 3.589012765600067
+        },
+        "replacement_l2_squared": [
+          {
+            "fraction": "350125/95256",
+            "decimal": 3.6756214831611658
+          },
+          {
+            "fraction": "350125/95256",
+            "decimal": 3.6756214831611658
+          }
+        ],
+        "replacement_bound": {
+          "fraction": "347500/11907",
+          "decimal": 29.18451331149744
+        },
+        "actual_efron_stein_bound": {
+          "fraction": "350125/95256",
+          "decimal": 3.6756214831611658
+        },
+        "analytic_variance_bound": {
+          "fraction": "347500/11907",
+          "decimal": 29.18451331149744
+        },
+        "gradient_bias_squared": {
+          "fraction": "125/1341522",
+          "decimal": 9.317774885540453e-05
+        },
+        "gradient_bias_bound": {
+          "fraction": "250/3969",
+          "decimal": 0.06298815822625346
+        },
+        "total_gradient_mse": {
+          "fraction": "57778375/16098264",
+          "decimal": 3.5891059433489225
+        },
+        "total_gradient_mse_bound": {
+          "fraction": "49750/1701",
+          "decimal": 29.24750146972369
+        },
+        "max_core_vs_fraction_error": 5.551115123125783e-17,
+        "gaussian_moments": {
+          "E_W": "0",
+          "E_W_squared": "1",
+          "integrated_analytically": true,
+          "draws": 0
+        }
+      }
+    },
+    {
+      "status": "passed",
+      "result": {
+        "theta_exact": "1/4",
+        "samples": 4,
+        "degree": 1,
+        "sigma_exact": "0",
+        "G_is_unbounded": false,
+        "worlds": 16,
+        "mean_gradient": [
+          {
+            "fraction": "10/21",
+            "decimal": 0.47619047619047616
+          },
+          {
+            "fraction": "-10/7",
+            "decimal": -1.4285714285714286
+          }
+        ],
+        "true_log_mean_gradient": [
+          {
+            "fraction": "40/91",
+            "decimal": 0.43956043956043955
+          },
+          {
+            "fraction": "-120/91",
+            "decimal": -1.3186813186813187
+          }
+        ],
+        "K2_squared": {
+          "fraction": "31/27",
+          "decimal": 1.1481481481481481
+        },
+        "A": {
+          "fraction": "1",
+          "decimal": 1.0
+        },
+        "B": {
+          "fraction": "0",
+          "decimal": 0.0
+        },
+        "C": {
+          "fraction": "1",
+          "decimal": 1.0
+        },
+        "variance": {
+          "fraction": "25/1323",
+          "decimal": 0.01889644746787604
+        },
+        "replacement_l2_squared": [
+          {
+            "fraction": "25/2646",
+            "decimal": 0.00944822373393802
+          },
+          {
+            "fraction": "25/2646",
+            "decimal": 0.00944822373393802
+          },
+          {
+            "fraction": "25/2646",
+            "decimal": 0.00944822373393802
+          },
+          {
+            "fraction": "25/2646",
+            "decimal": 0.00944822373393802
+          }
+        ],
+        "replacement_bound": {
+          "fraction": "775/1323",
+          "decimal": 0.5857898715041572
+        },
+        "actual_efron_stein_bound": {
+          "fraction": "25/1323",
+          "decimal": 0.01889644746787604
+        },
+        "analytic_variance_bound": {
+          "fraction": "1550/1323",
+          "decimal": 1.1715797430083144
+        },
+        "gradient_bias_squared": {
+          "fraction": "1000/74529",
+          "decimal": 0.013417595835178252
+        },
+        "gradient_bias_bound": {
+          "fraction": "250/441",
+          "decimal": 0.5668934240362812
+        },
+        "total_gradient_mse": {
+          "fraction": "7225/223587",
+          "decimal": 0.03231404330305429
+        },
+        "total_gradient_mse_bound": {
+          "fraction": "2300/1323",
+          "decimal": 1.7384731670445956
+        },
+        "max_core_vs_fraction_error": 5.551115123125783e-17,
+        "gaussian_moments": {
+          "E_W": "0",
+          "E_W_squared": "1",
+          "integrated_analytically": true,
+          "draws": 0
+        }
+      }
+    },
+    {
+      "status": "passed",
+      "result": {
+        "theta_exact": "1/4",
+        "samples": 4,
+        "degree": 1,
+        "sigma_exact": "2",
+        "G_is_unbounded": true,
+        "worlds": 16,
+        "mean_gradient": [
+          {
+            "fraction": "10/21",
+            "decimal": 0.47619047619047616
+          },
+          {
+            "fraction": "-10/7",
+            "decimal": -1.4285714285714286
+          }
+        ],
+        "true_log_mean_gradient": [
+          {
+            "fraction": "40/91",
+            "decimal": 0.43956043956043955
+          },
+          {
+            "fraction": "-120/91",
+            "decimal": -1.3186813186813187
+          }
+        ],
+        "K2_squared": {
+          "fraction": "139/27",
+          "decimal": 5.148148148148148
+        },
+        "A": {
+          "fraction": "1",
+          "decimal": 1.0
+        },
+        "B": {
+          "fraction": "0",
+          "decimal": 0.0
+        },
+        "C": {
+          "fraction": "1",
+          "decimal": 1.0
+        },
+        "variance": {
+          "fraction": "2725/1323",
+          "decimal": 2.059712773998488
+        },
+        "replacement_l2_squared": [
+          {
+            "fraction": "2725/2646",
+            "decimal": 1.029856386999244
+          },
+          {
+            "fraction": "2725/2646",
+            "decimal": 1.029856386999244
+          },
+          {
+            "fraction": "2725/2646",
+            "decimal": 1.029856386999244
+          },
+          {
+            "fraction": "2725/2646",
+            "decimal": 1.029856386999244
+          }
+        ],
+        "replacement_bound": {
+          "fraction": "3475/1323",
+          "decimal": 2.6266061980347692
+        },
+        "actual_efron_stein_bound": {
+          "fraction": "2725/1323",
+          "decimal": 2.059712773998488
+        },
+        "analytic_variance_bound": {
+          "fraction": "6950/1323",
+          "decimal": 5.2532123960695385
+        },
+        "gradient_bias_squared": {
+          "fraction": "1000/74529",
+          "decimal": 0.013417595835178252
+        },
+        "gradient_bias_bound": {
+          "fraction": "250/441",
+          "decimal": 0.5668934240362812
+        },
+        "total_gradient_mse": {
+          "fraction": "463525/223587",
+          "decimal": 2.0731303698336667
+        },
+        "total_gradient_mse_bound": {
+          "fraction": "1100/189",
+          "decimal": 5.8201058201058204
+        },
+        "max_core_vs_fraction_error": 5.551115123125783e-17,
+        "gaussian_moments": {
+          "E_W": "0",
+          "E_W_squared": "1",
+          "integrated_analytically": true,
+          "draws": 0
+        }
+      }
+    },
+    {
+      "status": "passed",
+      "result": {
+        "theta_exact": "1/4",
+        "samples": 4,
+        "degree": 2,
+        "sigma_exact": "0",
+        "G_is_unbounded": false,
+        "worlds": 16,
+        "mean_gradient": [
+          {
+            "fraction": "55/126",
+            "decimal": 0.4365079365079365
+          },
+          {
+            "fraction": "-55/42",
+            "decimal": -1.3095238095238095
+          }
+        ],
+        "true_log_mean_gradient": [
+          {
+            "fraction": "40/91",
+            "decimal": 0.43956043956043955
+          },
+          {
+            "fraction": "-120/91",
+            "decimal": -1.3186813186813187
+          }
+        ],
+        "K2_squared": {
+          "fraction": "31/27",
+          "decimal": 1.1481481481481481
+        },
+        "A": {
+          "fraction": "4/3",
+          "decimal": 1.3333333333333333
+        },
+        "B": {
+          "fraction": "1",
+          "decimal": 1.0
+        },
+        "C": {
+          "fraction": "5/3",
+          "decimal": 1.6666666666666667
+        },
+        "variance": {
+          "fraction": "775/21168",
+          "decimal": 0.036611866969009824
+        },
+        "replacement_l2_squared": [
+          {
+            "fraction": "7025/381024",
+            "decimal": 0.018437158814142943
+          },
+          {
+            "fraction": "7025/381024",
+            "decimal": 0.018437158814142943
+          },
+          {
+            "fraction": "7025/381024",
+            "decimal": 0.018437158814142943
+          },
+          {
+            "fraction": "7025/381024",
+            "decimal": 0.018437158814142943
+          }
+        ],
+        "replacement_bound": {
+          "fraction": "19375/11907",
+          "decimal": 1.6271940875115478
+        },
+        "actual_efron_stein_bound": {
+          "fraction": "7025/190512",
+          "decimal": 0.036874317628285885
+        },
+        "analytic_variance_bound": {
+          "fraction": "38750/11907",
+          "decimal": 3.2543881750230956
+        },
+        "gradient_bias_squared": {
+          "fraction": "125/1341522",
+          "decimal": 9.317774885540453e-05
+        },
+        "gradient_bias_bound": {
+          "fraction": "250/3969",
+          "decimal": 0.06298815822625346
+        },
+        "total_gradient_mse": {
+          "fraction": "56275/1533168",
+          "decimal": 0.03670504471786523
+        },
+        "total_gradient_mse_bound": {
+          "fraction": "39500/11907",
+          "decimal": 3.3173763332493493
+        },
+        "max_core_vs_fraction_error": 5.551115123125783e-17,
+        "gaussian_moments": {
+          "E_W": "0",
+          "E_W_squared": "1",
+          "integrated_analytically": true,
+          "draws": 0
+        }
+      }
+    },
+    {
+      "status": "passed",
+      "result": {
+        "theta_exact": "1/4",
+        "samples": 4,
+        "degree": 2,
+        "sigma_exact": "2",
+        "G_is_unbounded": true,
+        "worlds": 16,
+        "mean_gradient": [
+          {
+            "fraction": "55/126",
+            "decimal": 0.4365079365079365
+          },
+          {
+            "fraction": "-55/42",
+            "decimal": -1.3095238095238095
+          }
+        ],
+        "true_log_mean_gradient": [
+          {
+            "fraction": "40/91",
+            "decimal": 0.43956043956043955
+          },
+          {
+            "fraction": "-120/91",
+            "decimal": -1.3186813186813187
+          }
+        ],
+        "K2_squared": {
+          "fraction": "139/27",
+          "decimal": 5.148148148148148
+        },
+        "A": {
+          "fraction": "4/3",
+          "decimal": 1.3333333333333333
+        },
+        "B": {
+          "fraction": "1",
+          "decimal": 1.0
+        },
+        "C": {
+          "fraction": "5/3",
+          "decimal": 1.6666666666666667
+        },
+        "variance": {
+          "fraction": "37375/21168",
+          "decimal": 1.7656368102796673
+        },
+        "replacement_l2_squared": [
+          {
+            "fraction": "339125/381024",
+            "decimal": 0.8900357982699253
+          },
+          {
+            "fraction": "339125/381024",
+            "decimal": 0.8900357982699253
+          },
+          {
+            "fraction": "339125/381024",
+            "decimal": 0.8900357982699253
+          },
+          {
+            "fraction": "339125/381024",
+            "decimal": 0.8900357982699253
+          }
+        ],
+        "replacement_bound": {
+          "fraction": "86875/11907",
+          "decimal": 7.29612832787436
+        },
+        "actual_efron_stein_bound": {
+          "fraction": "339125/190512",
+          "decimal": 1.7800715965398506
+        },
+        "analytic_variance_bound": {
+          "fraction": "173750/11907",
+          "decimal": 14.59225665574872
+        },
+        "gradient_bias_squared": {
+          "fraction": "125/1341522",
+          "decimal": 9.317774885540453e-05
+        },
+        "gradient_bias_bound": {
+          "fraction": "250/3969",
+          "decimal": 0.06298815822625346
+        },
+        "total_gradient_mse": {
+          "fraction": "18950125/10732176",
+          "decimal": 1.7657299880285229
+        },
+        "total_gradient_mse_bound": {
+          "fraction": "174500/11907",
+          "decimal": 14.655244813974972
+        },
+        "max_core_vs_fraction_error": 5.551115123125783e-17,
+        "gaussian_moments": {
+          "E_W": "0",
+          "E_W_squared": "1",
+          "integrated_analytically": true,
+          "draws": 0
+        }
+      }
+    },
+    {
+      "status": "passed",
+      "result": {
+        "theta_exact": "1/4",
+        "samples": 4,
+        "degree": 4,
+        "sigma_exact": "0",
+        "G_is_unbounded": false,
+        "worlds": 16,
+        "mean_gradient": [
+          {
+            "fraction": "7975/18144",
+            "decimal": 0.43953924162257496
+          },
+          {
+            "fraction": "-7975/6048",
+            "decimal": -1.3186177248677249
+          }
+        ],
+        "true_log_mean_gradient": [
+          {
+            "fraction": "40/91",
+            "decimal": 0.43956043956043955
+          },
+          {
+            "fraction": "-120/91",
+            "decimal": -1.3186813186813187
+          }
+        ],
+        "K2_squared": {
+          "fraction": "31/27",
+          "decimal": 1.1481481481481481
+        },
+        "A": {
+          "fraction": "40/27",
+          "decimal": 1.4814814814814814
+        },
+        "B": {
+          "fraction": "2",
+          "decimal": 2.0
+        },
+        "C": {
+          "fraction": "58/27",
+          "decimal": 2.1481481481481484
+        },
+        "variance": {
+          "fraction": "16071875/493807104",
+          "decimal": 0.03254686874654602
+        },
+        "replacement_l2_squared": [
+          {
+            "fraction": "16267175/987614208",
+            "decimal": 0.016471183654741428
+          },
+          {
+            "fraction": "16267175/987614208",
+            "decimal": 0.016471183654741428
+          },
+          {
+            "fraction": "16267175/987614208",
+            "decimal": 0.016471183654741428
+          },
+          {
+            "fraction": "16267175/987614208",
+            "decimal": 0.016471183654741428
+          }
+        ],
+        "replacement_bound": {
+          "fraction": "2607100/964467",
+          "decimal": 2.7031510668586898
+        },
+        "actual_efron_stein_bound": {
+          "fraction": "16267175/493807104",
+          "decimal": 0.032942367309482856
+        },
+        "analytic_variance_bound": {
+          "fraction": "5214200/964467",
+          "decimal": 5.4063021337173796
+        },
+        "gradient_bias_squared": {
+          "fraction": "125/27817800192",
+          "decimal": 4.493525697116345e-09
+        },
+        "gradient_bias_bound": {
+          "fraction": "250/321489",
+          "decimal": 0.0007776315830401663
+        },
+        "total_gradient_mse": {
+          "fraction": "1358073625/41726700288",
+          "decimal": 0.032546873240071716
+        },
+        "total_gradient_mse_bound": {
+          "fraction": "5214950/964467",
+          "decimal": 5.40707976530042
+        },
+        "max_core_vs_fraction_error": 5.551115123125783e-17,
+        "gaussian_moments": {
+          "E_W": "0",
+          "E_W_squared": "1",
+          "integrated_analytically": true,
+          "draws": 0
+        }
+      }
+    },
+    {
+      "status": "passed",
+      "result": {
+        "theta_exact": "1/4",
+        "samples": 4,
+        "degree": 4,
+        "sigma_exact": "2",
+        "G_is_unbounded": true,
+        "worlds": 16,
+        "mean_gradient": [
+          {
+            "fraction": "7975/18144",
+            "decimal": 0.43953924162257496
+          },
+          {
+            "fraction": "-7975/6048",
+            "decimal": -1.3186177248677249
+          }
+        ],
+        "true_log_mean_gradient": [
+          {
+            "fraction": "40/91",
+            "decimal": 0.43956043956043955
+          },
+          {
+            "fraction": "-120/91",
+            "decimal": -1.3186813186813187
+          }
+        ],
+        "K2_squared": {
+          "fraction": "139/27",
+          "decimal": 5.148148148148148
+        },
+        "A": {
+          "fraction": "40/27",
+          "decimal": 1.4814814814814814
+        },
+        "B": {
+          "fraction": "2",
+          "decimal": 2.0
+        },
+        "C": {
+          "fraction": "58/27",
+          "decimal": 2.1481481481481484
+        },
+        "variance": {
+          "fraction": "879877475/493807104",
+          "decimal": 1.7818242545980059
+        },
+        "replacement_l2_squared": [
+          {
+            "fraction": "885370175/987614208",
+            "decimal": 0.8964737119294258
+          },
+          {
+            "fraction": "885370175/987614208",
+            "decimal": 0.8964737119294258
+          },
+          {
+            "fraction": "885370175/987614208",
+            "decimal": 0.8964737119294258
+          },
+          {
+            "fraction": "885370175/987614208",
+            "decimal": 0.8964737119294258
+          }
+        ],
+        "replacement_bound": {
+          "fraction": "11689900/964467",
+          "decimal": 12.120580590108318
+        },
+        "actual_efron_stein_bound": {
+          "fraction": "885370175/493807104",
+          "decimal": 1.7929474238588516
+        },
+        "analytic_variance_bound": {
+          "fraction": "23379800/964467",
+          "decimal": 24.241161180216636
+        },
+        "gradient_bias_squared": {
+          "fraction": "125/27817800192",
+          "decimal": 4.493525697116345e-09
+        },
+        "gradient_bias_bound": {
+          "fraction": "250/321489",
+          "decimal": 0.0007776315830401663
+        },
+        "total_gradient_mse": {
+          "fraction": "74349646825/41726700288",
+          "decimal": 1.7818242590915316
+        },
+        "total_gradient_mse_bound": {
+          "fraction": "23380550/964467",
+          "decimal": 24.241938811799677
+        },
+        "max_core_vs_fraction_error": 5.551115123125783e-17,
+        "gaussian_moments": {
+          "E_W": "0",
+          "E_W_squared": "1",
+          "integrated_analytically": true,
+          "draws": 0
+        }
+      }
+    },
+    {
+      "status": "passed",
+      "result": {
+        "theta_exact": "1/4",
+        "samples": 6,
+        "degree": 1,
+        "sigma_exact": "0",
+        "G_is_unbounded": false,
+        "worlds": 64,
+        "mean_gradient": [
+          {
+            "fraction": "10/21",
+            "decimal": 0.47619047619047616
+          },
+          {
+            "fraction": "-10/7",
+            "decimal": -1.4285714285714286
+          }
+        ],
+        "true_log_mean_gradient": [
+          {
+            "fraction": "40/91",
+            "decimal": 0.43956043956043955
+          },
+          {
+            "fraction": "-120/91",
+            "decimal": -1.3186813186813187
+          }
+        ],
+        "K2_squared": {
+          "fraction": "31/27",
+          "decimal": 1.1481481481481481
+        },
+        "A": {
+          "fraction": "1",
+          "decimal": 1.0
+        },
+        "B": {
+          "fraction": "0",
+          "decimal": 0.0
+        },
+        "C": {
+          "fraction": "1",
+          "decimal": 1.0
+        },
+        "variance": {
+          "fraction": "50/3969",
+          "decimal": 0.012597631645250693
+        },
+        "replacement_l2_squared": [
+          {
+            "fraction": "50/11907",
+            "decimal": 0.004199210548416898
+          },
+          {
+            "fraction": "50/11907",
+            "decimal": 0.004199210548416898
+          },
+          {
+            "fraction": "50/11907",
+            "decimal": 0.004199210548416898
+          },
+          {
+            "fraction": "50/11907",
+            "decimal": 0.004199210548416898
+          },
+          {
+            "fraction": "50/11907",
+            "decimal": 0.004199210548416898
+          },
+          {
+            "fraction": "50/11907",
+            "decimal": 0.004199210548416898
+          }
+        ],
+        "replacement_bound": {
+          "fraction": "3100/11907",
+          "decimal": 0.26035105400184766
+        },
+        "actual_efron_stein_bound": {
+          "fraction": "50/3969",
+          "decimal": 0.012597631645250693
+        },
+        "analytic_variance_bound": {
+          "fraction": "3100/3969",
+          "decimal": 0.781053162005543
+        },
+        "gradient_bias_squared": {
+          "fraction": "1000/74529",
+          "decimal": 0.013417595835178252
+        },
+        "gradient_bias_bound": {
+          "fraction": "250/441",
+          "decimal": 0.5668934240362812
+        },
+        "total_gradient_mse": {
+          "fraction": "17450/670761",
+          "decimal": 0.026015227480428945
+        },
+        "total_gradient_mse_bound": {
+          "fraction": "5350/3969",
+          "decimal": 1.347946586041824
+        },
+        "max_core_vs_fraction_error": 5.551115123125783e-17,
+        "gaussian_moments": {
+          "E_W": "0",
+          "E_W_squared": "1",
+          "integrated_analytically": true,
+          "draws": 0
+        }
+      }
+    },
+    {
+      "status": "passed",
+      "result": {
+        "theta_exact": "1/4",
+        "samples": 6,
+        "degree": 1,
+        "sigma_exact": "2",
+        "G_is_unbounded": true,
+        "worlds": 64,
+        "mean_gradient": [
+          {
+            "fraction": "10/21",
+            "decimal": 0.47619047619047616
+          },
+          {
+            "fraction": "-10/7",
+            "decimal": -1.4285714285714286
+          }
+        ],
+        "true_log_mean_gradient": [
+          {
+            "fraction": "40/91",
+            "decimal": 0.43956043956043955
+          },
+          {
+            "fraction": "-120/91",
+            "decimal": -1.3186813186813187
+          }
+        ],
+        "K2_squared": {
+          "fraction": "139/27",
+          "decimal": 5.148148148148148
+        },
+        "A": {
+          "fraction": "1",
+          "decimal": 1.0
+        },
+        "B": {
+          "fraction": "0",
+          "decimal": 0.0
+        },
+        "C": {
+          "fraction": "1",
+          "decimal": 1.0
+        },
+        "variance": {
+          "fraction": "5450/3969",
+          "decimal": 1.3731418493323255
+        },
+        "replacement_l2_squared": [
+          {
+            "fraction": "5450/11907",
+            "decimal": 0.45771394977744184
+          },
+          {
+            "fraction": "5450/11907",
+            "decimal": 0.45771394977744184
+          },
+          {
+            "fraction": "5450/11907",
+            "decimal": 0.45771394977744184
+          },
+          {
+            "fraction": "5450/11907",
+            "decimal": 0.45771394977744184
+          },
+          {
+            "fraction": "5450/11907",
+            "decimal": 0.45771394977744184
+          },
+          {
+            "fraction": "5450/11907",
+            "decimal": 0.45771394977744184
+          }
+        ],
+        "replacement_bound": {
+          "fraction": "13900/11907",
+          "decimal": 1.1673805324598976
+        },
+        "actual_efron_stein_bound": {
+          "fraction": "5450/3969",
+          "decimal": 1.3731418493323255
+        },
+        "analytic_variance_bound": {
+          "fraction": "13900/3969",
+          "decimal": 3.5021415973796928
+        },
+        "gradient_bias_squared": {
+          "fraction": "1000/74529",
+          "decimal": 0.013417595835178252
+        },
+        "gradient_bias_bound": {
+          "fraction": "250/441",
+          "decimal": 0.5668934240362812
+        },
+        "total_gradient_mse": {
+          "fraction": "930050/670761",
+          "decimal": 1.3865594451675038
+        },
+        "total_gradient_mse_bound": {
+          "fraction": "16150/3969",
+          "decimal": 4.069035021415973
+        },
+        "max_core_vs_fraction_error": 5.551115123125783e-17,
+        "gaussian_moments": {
+          "E_W": "0",
+          "E_W_squared": "1",
+          "integrated_analytically": true,
+          "draws": 0
+        }
+      }
+    },
+    {
+      "status": "passed",
+      "result": {
+        "theta_exact": "1/4",
+        "samples": 6,
+        "degree": 2,
+        "sigma_exact": "0",
+        "G_is_unbounded": false,
+        "worlds": 64,
+        "mean_gradient": [
+          {
+            "fraction": "55/126",
+            "decimal": 0.4365079365079365
+          },
+          {
+            "fraction": "-55/42",
+            "decimal": -1.3095238095238095
+          }
+        ],
+        "true_log_mean_gradient": [
+          {
+            "fraction": "40/91",
+            "decimal": 0.43956043956043955
+          },
+          {
+            "fraction": "-120/91",
+            "decimal": -1.3186813186813187
+          }
+        ],
+        "K2_squared": {
+          "fraction": "31/27",
+          "decimal": 1.1481481481481481
+        },
+        "A": {
+          "fraction": "4/3",
+          "decimal": 1.3333333333333333
+        },
+        "B": {
+          "fraction": "1",
+          "decimal": 1.0
+        },
+        "C": {
+          "fraction": "5/3",
+          "decimal": 1.6666666666666667
+        },
+        "variance": {
+          "fraction": "6955/285768",
+          "decimal": 0.024337924470199602
+        },
+        "replacement_l2_squared": [
+          {
+            "fraction": "6985/857304",
+            "decimal": 0.008147634911303341
+          },
+          {
+            "fraction": "6985/857304",
+            "decimal": 0.008147634911303341
+          },
+          {
+            "fraction": "6985/857304",
+            "decimal": 0.008147634911303341
+          },
+          {
+            "fraction": "6985/857304",
+            "decimal": 0.008147634911303341
+          },
+          {
+            "fraction": "6985/857304",
+            "decimal": 0.008147634911303341
+          },
+          {
+            "fraction": "6985/857304",
+            "decimal": 0.008147634911303341
+          }
+        ],
+        "replacement_bound": {
+          "fraction": "77500/107163",
+          "decimal": 0.7231973722273546
+        },
+        "actual_efron_stein_bound": {
+          "fraction": "6985/285768",
+          "decimal": 0.024442904733910024
+        },
+        "analytic_variance_bound": {
+          "fraction": "77500/35721",
+          "decimal": 2.1695921166820638
+        },
+        "gradient_bias_squared": {
+          "fraction": "125/1341522",
+          "decimal": 9.317774885540453e-05
+        },
+        "gradient_bias_bound": {
+          "fraction": "250/3969",
+          "decimal": 0.06298815822625346
+        },
+        "total_gradient_mse": {
+          "fraction": "1179895/48294792",
+          "decimal": 0.024431102219055006
+        },
+        "total_gradient_mse_bound": {
+          "fraction": "79750/35721",
+          "decimal": 2.2325802749083175
+        },
+        "max_core_vs_fraction_error": 1.6653345369377348e-16,
+        "gaussian_moments": {
+          "E_W": "0",
+          "E_W_squared": "1",
+          "integrated_analytically": true,
+          "draws": 0
+        }
+      }
+    },
+    {
+      "status": "passed",
+      "result": {
+        "theta_exact": "1/4",
+        "samples": 6,
+        "degree": 2,
+        "sigma_exact": "2",
+        "G_is_unbounded": true,
+        "worlds": 64,
+        "mean_gradient": [
+          {
+            "fraction": "55/126",
+            "decimal": 0.4365079365079365
+          },
+          {
+            "fraction": "-55/42",
+            "decimal": -1.3095238095238095
+          }
+        ],
+        "true_log_mean_gradient": [
+          {
+            "fraction": "40/91",
+            "decimal": 0.43956043956043955
+          },
+          {
+            "fraction": "-120/91",
+            "decimal": -1.3186813186813187
+          }
+        ],
+        "K2_squared": {
+          "fraction": "139/27",
+          "decimal": 5.148148148148148
+        },
+        "A": {
+          "fraction": "4/3",
+          "decimal": 1.3333333333333333
+        },
+        "B": {
+          "fraction": "1",
+          "decimal": 1.0
+        },
+        "C": {
+          "fraction": "5/3",
+          "decimal": 1.6666666666666667
+        },
+        "variance": {
+          "fraction": "335275/285768",
+          "decimal": 1.1732419305170627
+        },
+        "replacement_l2_squared": [
+          {
+            "fraction": "336925/857304",
+            "decimal": 0.393005281673712
+          },
+          {
+            "fraction": "336925/857304",
+            "decimal": 0.393005281673712
+          },
+          {
+            "fraction": "336925/857304",
+            "decimal": 0.393005281673712
+          },
+          {
+            "fraction": "336925/857304",
+            "decimal": 0.393005281673712
+          },
+          {
+            "fraction": "336925/857304",
+            "decimal": 0.393005281673712
+          },
+          {
+            "fraction": "336925/857304",
+            "decimal": 0.393005281673712
+          }
+        ],
+        "replacement_bound": {
+          "fraction": "347500/107163",
+          "decimal": 3.242723701277493
+        },
+        "actual_efron_stein_bound": {
+          "fraction": "336925/285768",
+          "decimal": 1.179015845021136
+        },
+        "analytic_variance_bound": {
+          "fraction": "347500/35721",
+          "decimal": 9.72817110383248
+        },
+        "gradient_bias_squared": {
+          "fraction": "125/1341522",
+          "decimal": 9.317774885540453e-05
+        },
+        "gradient_bias_bound": {
+          "fraction": "250/3969",
+          "decimal": 0.06298815822625346
+        },
+        "total_gradient_mse": {
+          "fraction": "56665975/48294792",
+          "decimal": 1.1733351082659182
+        },
+        "total_gradient_mse_bound": {
+          "fraction": "349750/35721",
+          "decimal": 9.791159262058732
+        },
+        "max_core_vs_fraction_error": 1.6653345369377348e-16,
+        "gaussian_moments": {
+          "E_W": "0",
+          "E_W_squared": "1",
+          "integrated_analytically": true,
+          "draws": 0
+        }
+      }
+    },
+    {
+      "status": "passed",
+      "result": {
+        "theta_exact": "1/4",
+        "samples": 6,
+        "degree": 4,
+        "sigma_exact": "0",
+        "G_is_unbounded": false,
+        "worlds": 64,
+        "mean_gradient": [
+          {
+            "fraction": "7975/18144",
+            "decimal": 0.43953924162257496
+          },
+          {
+            "fraction": "-7975/6048",
+            "decimal": -1.3186177248677249
+          }
+        ],
+        "true_log_mean_gradient": [
+          {
+            "fraction": "40/91",
+            "decimal": 0.43956043956043955
+          },
+          {
+            "fraction": "-120/91",
+            "decimal": -1.3186813186813187
+          }
+        ],
+        "K2_squared": {
+          "fraction": "31/27",
+          "decimal": 1.1481481481481481
+        },
+        "A": {
+          "fraction": "40/27",
+          "decimal": 1.4814814814814814
+        },
+        "B": {
+          "fraction": "2",
+          "decimal": 2.0
+        },
+        "C": {
+          "fraction": "58/27",
+          "decimal": 2.1481481481481484
+        },
+        "variance": {
+          "fraction": "255911825/11851370496",
+          "decimal": 0.021593437238872394
+        },
+        "replacement_l2_squared": [
+          {
+            "fraction": "257717855/35554111488",
+            "decimal": 0.007248609069783204
+          },
+          {
+            "fraction": "257717855/35554111488",
+            "decimal": 0.007248609069783204
+          },
+          {
+            "fraction": "257717855/35554111488",
+            "decimal": 0.007248609069783204
+          },
+          {
+            "fraction": "257717855/35554111488",
+            "decimal": 0.007248609069783204
+          },
+          {
+            "fraction": "257717855/35554111488",
+            "decimal": 0.007248609069783204
+          },
+          {
+            "fraction": "257717855/35554111488",
+            "decimal": 0.007248609069783204
+          }
+        ],
+        "replacement_bound": {
+          "fraction": "10428400/8680203",
+          "decimal": 1.2014004741594178
+        },
+        "actual_efron_stein_bound": {
+          "fraction": "257717855/11851370496",
+          "decimal": 0.021745827209349613
+        },
+        "analytic_variance_bound": {
+          "fraction": "10428400/2893401",
+          "decimal": 3.604201422478253
+        },
+        "gradient_bias_squared": {
+          "fraction": "125/27817800192",
+          "decimal": 4.493525697116345e-09
+        },
+        "gradient_bias_bound": {
+          "fraction": "250/321489",
+          "decimal": 0.0007776315830401663
+        },
+        "total_gradient_mse": {
+          "fraction": "43249107425/2002881613824",
+          "decimal": 0.02159344173239809
+        },
+        "total_gradient_mse_bound": {
+          "fraction": "10430650/2893401",
+          "decimal": 3.6049790540612934
+        },
+        "max_core_vs_fraction_error": 1.1102230246251565e-16,
+        "gaussian_moments": {
+          "E_W": "0",
+          "E_W_squared": "1",
+          "integrated_analytically": true,
+          "draws": 0
+        }
+      }
+    },
+    {
+      "status": "passed",
+      "result": {
+        "theta_exact": "1/4",
+        "samples": 6,
+        "degree": 4,
+        "sigma_exact": "2",
+        "G_is_unbounded": true,
+        "worlds": 64,
+        "mean_gradient": [
+          {
+            "fraction": "7975/18144",
+            "decimal": 0.43953924162257496
+          },
+          {
+            "fraction": "-7975/6048",
+            "decimal": -1.3186177248677249
+          }
+        ],
+        "true_log_mean_gradient": [
+          {
+            "fraction": "40/91",
+            "decimal": 0.43956043956043955
+          },
+          {
+            "fraction": "-120/91",
+            "decimal": -1.3186813186813187
+          }
+        ],
+        "K2_squared": {
+          "fraction": "139/27",
+          "decimal": 5.148148148148148
+        },
+        "A": {
+          "fraction": "40/27",
+          "decimal": 1.4814814814814814
+        },
+        "B": {
+          "fraction": "2",
+          "decimal": 2.0
+        },
+        "C": {
+          "fraction": "58/27",
+          "decimal": 2.1481481481481484
+        },
+        "variance": {
+          "fraction": "14043073025/11851370496",
+          "decimal": 1.1849324118033209
+        },
+        "replacement_l2_squared": [
+          {
+            "fraction": "14094728075/35554111488",
+            "decimal": 0.396430327889284
+          },
+          {
+            "fraction": "14094728075/35554111488",
+            "decimal": 0.396430327889284
+          },
+          {
+            "fraction": "14094728075/35554111488",
+            "decimal": 0.396430327889284
+          },
+          {
+            "fraction": "14094728075/35554111488",
+            "decimal": 0.396430327889284
+          },
+          {
+            "fraction": "14094728075/35554111488",
+            "decimal": 0.396430327889284
+          },
+          {
+            "fraction": "14094728075/35554111488",
+            "decimal": 0.396430327889284
+          }
+        ],
+        "replacement_bound": {
+          "fraction": "46759600/8680203",
+          "decimal": 5.386924706714808
+        },
+        "actual_efron_stein_bound": {
+          "fraction": "14094728075/11851370496",
+          "decimal": 1.189290983667852
+        },
+        "analytic_variance_bound": {
+          "fraction": "46759600/2893401",
+          "decimal": 16.160774120144424
+        },
+        "gradient_bias_squared": {
+          "fraction": "125/27817800192",
+          "decimal": 4.493525697116345e-09
+        },
+        "gradient_bias_bound": {
+          "fraction": "250/321489",
+          "decimal": 0.0007776315830401663
+        },
+        "total_gradient_mse": {
+          "fraction": "339039907175/286125944832",
+          "decimal": 1.1849324162968466
+        },
+        "total_gradient_mse_bound": {
+          "fraction": "46761850/2893401",
+          "decimal": 16.161551751727465
+        },
+        "max_core_vs_fraction_error": 1.1102230246251565e-16,
+        "gaussian_moments": {
+          "E_W": "0",
+          "E_W_squared": "1",
+          "integrated_analytically": true,
+          "draws": 0
+        }
+      }
+    },
+    {
+      "status": "passed",
+      "result": {
+        "theta_exact": "2/5",
+        "samples": 1,
+        "degree": 1,
+        "sigma_exact": "0",
+        "G_is_unbounded": false,
+        "worlds": 2,
+        "mean_gradient": [
+          {
+            "fraction": "10/21",
+            "decimal": 0.47619047619047616
+          },
+          {
+            "fraction": "-10/7",
+            "decimal": -1.4285714285714286
+          }
+        ],
+        "true_log_mean_gradient": [
+          {
+            "fraction": "100/217",
+            "decimal": 0.4608294930875576
+          },
+          {
+            "fraction": "-300/217",
+            "decimal": -1.3824884792626728
+          }
+        ],
+        "K2_squared": {
+          "fraction": "241/216",
+          "decimal": 1.1157407407407407
+        },
+        "A": {
+          "fraction": "1",
+          "decimal": 1.0
+        },
+        "B": {
+          "fraction": "0",
+          "decimal": 0.0
+        },
+        "C": {
+          "fraction": "1",
+          "decimal": 1.0
+        },
+        "variance": {
+          "fraction": "25/2646",
+          "decimal": 0.00944822373393802
+        },
+        "replacement_l2_squared": [
+          {
+            "fraction": "25/1323",
+            "decimal": 0.01889644746787604
+          }
+        ],
+        "replacement_bound": {
+          "fraction": "12050/1323",
+          "decimal": 9.10808767951625
+        },
+        "actual_efron_stein_bound": {
+          "fraction": "25/2646",
+          "decimal": 0.00944822373393802
+        },
+        "analytic_variance_bound": {
+          "fraction": "6025/1323",
+          "decimal": 4.554043839758125
+        },
+        "gradient_bias_squared": {
+          "fraction": "1000/423801",
+          "decimal": 0.002359598018881503
+        },
+        "gradient_bias_bound": {
+          "fraction": "250/441",
+          "decimal": 0.5668934240362812
+        },
+        "total_gradient_mse": {
+          "fraction": "30025/2542806",
+          "decimal": 0.011807821752819523
+        },
+        "total_gradient_mse_bound": {
+          "fraction": "6775/1323",
+          "decimal": 5.120937263794406
+        },
+        "max_core_vs_fraction_error": 0.0,
+        "gaussian_moments": {
+          "E_W": "0",
+          "E_W_squared": "1",
+          "integrated_analytically": true,
+          "draws": 0
+        }
+      }
+    },
+    {
+      "status": "passed",
+      "result": {
+        "theta_exact": "2/5",
+        "samples": 1,
+        "degree": 1,
+        "sigma_exact": "2",
+        "G_is_unbounded": true,
+        "worlds": 2,
+        "mean_gradient": [
+          {
+            "fraction": "10/21",
+            "decimal": 0.47619047619047616
+          },
+          {
+            "fraction": "-10/7",
+            "decimal": -1.4285714285714286
+          }
+        ],
+        "true_log_mean_gradient": [
+          {
+            "fraction": "100/217",
+            "decimal": 0.4608294930875576
+          },
+          {
+            "fraction": "-300/217",
+            "decimal": -1.3824884792626728
+          }
+        ],
+        "K2_squared": {
+          "fraction": "1105/216",
+          "decimal": 5.1157407407407405
+        },
+        "A": {
+          "fraction": "1",
+          "decimal": 1.0
+        },
+        "B": {
+          "fraction": "0",
+          "decimal": 0.0
+        },
+        "C": {
+          "fraction": "1",
+          "decimal": 1.0
+        },
+        "variance": {
+          "fraction": "21625/2646",
+          "decimal": 8.172713529856386
+        },
+        "replacement_l2_squared": [
+          {
+            "fraction": "21625/1323",
+            "decimal": 16.345427059712772
+          }
+        ],
+        "replacement_bound": {
+          "fraction": "55250/1323",
+          "decimal": 41.76114890400605
+        },
+        "actual_efron_stein_bound": {
+          "fraction": "21625/2646",
+          "decimal": 8.172713529856386
+        },
+        "analytic_variance_bound": {
+          "fraction": "27625/1323",
+          "decimal": 20.880574452003025
+        },
+        "gradient_bias_squared": {
+          "fraction": "1000/423801",
+          "decimal": 0.002359598018881503
+        },
+        "gradient_bias_bound": {
+          "fraction": "250/441",
+          "decimal": 0.5668934240362812
+        },
+        "total_gradient_mse": {
+          "fraction": "20787625/2542806",
+          "decimal": 8.175073127875269
+        },
+        "total_gradient_mse_bound": {
+          "fraction": "28375/1323",
+          "decimal": 21.447467876039305
+        },
+        "max_core_vs_fraction_error": 0.0,
+        "gaussian_moments": {
+          "E_W": "0",
+          "E_W_squared": "1",
+          "integrated_analytically": true,
+          "draws": 0
+        }
+      }
+    },
+    {
+      "status": "passed",
+      "result": {
+        "theta_exact": "2/5",
+        "samples": 2,
+        "degree": 1,
+        "sigma_exact": "0",
+        "G_is_unbounded": false,
+        "worlds": 4,
+        "mean_gradient": [
+          {
+            "fraction": "10/21",
+            "decimal": 0.47619047619047616
+          },
+          {
+            "fraction": "-10/7",
+            "decimal": -1.4285714285714286
+          }
+        ],
+        "true_log_mean_gradient": [
+          {
+            "fraction": "100/217",
+            "decimal": 0.4608294930875576
+          },
+          {
+            "fraction": "-300/217",
+            "decimal": -1.3824884792626728
+          }
+        ],
+        "K2_squared": {
+          "fraction": "241/216",
+          "decimal": 1.1157407407407407
+        },
+        "A": {
+          "fraction": "1",
+          "decimal": 1.0
+        },
+        "B": {
+          "fraction": "0",
+          "decimal": 0.0
+        },
+        "C": {
+          "fraction": "1",
+          "decimal": 1.0
+        },
+        "variance": {
+          "fraction": "25/5292",
+          "decimal": 0.00472411186696901
+        },
+        "replacement_l2_squared": [
+          {
+            "fraction": "25/5292",
+            "decimal": 0.00472411186696901
+          },
+          {
+            "fraction": "25/5292",
+            "decimal": 0.00472411186696901
+          }
+        ],
+        "replacement_bound": {
+          "fraction": "6025/2646",
+          "decimal": 2.2770219198790627
+        },
+        "actual_efron_stein_bound": {
+          "fraction": "25/5292",
+          "decimal": 0.00472411186696901
+        },
+        "analytic_variance_bound": {
+          "fraction": "6025/2646",
+          "decimal": 2.2770219198790627
+        },
+        "gradient_bias_squared": {
+          "fraction": "1000/423801",
+          "decimal": 0.002359598018881503
+        },
+        "gradient_bias_bound": {
+          "fraction": "250/441",
+          "decimal": 0.5668934240362812
+        },
+        "total_gradient_mse": {
+          "fraction": "36025/5085612",
+          "decimal": 0.007083709885850513
+        },
+        "total_gradient_mse_bound": {
+          "fraction": "1075/378",
+          "decimal": 2.8439153439153437
+        },
+        "max_core_vs_fraction_error": 0.0,
+        "gaussian_moments": {
+          "E_W": "0",
+          "E_W_squared": "1",
+          "integrated_analytically": true,
+          "draws": 0
+        }
+      }
+    },
+    {
+      "status": "passed",
+      "result": {
+        "theta_exact": "2/5",
+        "samples": 2,
+        "degree": 1,
+        "sigma_exact": "2",
+        "G_is_unbounded": true,
+        "worlds": 4,
+        "mean_gradient": [
+          {
+            "fraction": "10/21",
+            "decimal": 0.47619047619047616
+          },
+          {
+            "fraction": "-10/7",
+            "decimal": -1.4285714285714286
+          }
+        ],
+        "true_log_mean_gradient": [
+          {
+            "fraction": "100/217",
+            "decimal": 0.4608294930875576
+          },
+          {
+            "fraction": "-300/217",
+            "decimal": -1.3824884792626728
+          }
+        ],
+        "K2_squared": {
+          "fraction": "1105/216",
+          "decimal": 5.1157407407407405
+        },
+        "A": {
+          "fraction": "1",
+          "decimal": 1.0
+        },
+        "B": {
+          "fraction": "0",
+          "decimal": 0.0
+        },
+        "C": {
+          "fraction": "1",
+          "decimal": 1.0
+        },
+        "variance": {
+          "fraction": "21625/5292",
+          "decimal": 4.086356764928193
+        },
+        "replacement_l2_squared": [
+          {
+            "fraction": "21625/5292",
+            "decimal": 4.086356764928193
+          },
+          {
+            "fraction": "21625/5292",
+            "decimal": 4.086356764928193
+          }
+        ],
+        "replacement_bound": {
+          "fraction": "27625/2646",
+          "decimal": 10.440287226001512
+        },
+        "actual_efron_stein_bound": {
+          "fraction": "21625/5292",
+          "decimal": 4.086356764928193
+        },
+        "analytic_variance_bound": {
+          "fraction": "27625/2646",
+          "decimal": 10.440287226001512
+        },
+        "gradient_bias_squared": {
+          "fraction": "1000/423801",
+          "decimal": 0.002359598018881503
+        },
+        "gradient_bias_bound": {
+          "fraction": "250/441",
+          "decimal": 0.5668934240362812
+        },
+        "total_gradient_mse": {
+          "fraction": "20793625/5085612",
+          "decimal": 4.088716362947075
+        },
+        "total_gradient_mse_bound": {
+          "fraction": "29125/2646",
+          "decimal": 11.007180650037792
+        },
+        "max_core_vs_fraction_error": 0.0,
+        "gaussian_moments": {
+          "E_W": "0",
+          "E_W_squared": "1",
+          "integrated_analytically": true,
+          "draws": 0
+        }
+      }
+    },
+    {
+      "status": "passed",
+      "result": {
+        "theta_exact": "2/5",
+        "samples": 2,
+        "degree": 2,
+        "sigma_exact": "0",
+        "G_is_unbounded": false,
+        "worlds": 4,
+        "mean_gradient": [
+          {
+            "fraction": "29/63",
+            "decimal": 0.4603174603174603
+          },
+          {
+            "fraction": "-29/21",
+            "decimal": -1.380952380952381
+          }
+        ],
+        "true_log_mean_gradient": [
+          {
+            "fraction": "100/217",
+            "decimal": 0.4608294930875576
+          },
+          {
+            "fraction": "-300/217",
+            "decimal": -1.3824884792626728
+          }
+        ],
+        "K2_squared": {
+          "fraction": "241/216",
+          "decimal": 1.1157407407407407
+        },
+        "A": {
+          "fraction": "4/3",
+          "decimal": 1.3333333333333333
+        },
+        "B": {
+          "fraction": "1",
+          "decimal": 1.0
+        },
+        "C": {
+          "fraction": "5/3",
+          "decimal": 1.6666666666666667
+        },
+        "variance": {
+          "fraction": "8041/190512",
+          "decimal": 0.042207315024775344
+        },
+        "replacement_l2_squared": [
+          {
+            "fraction": "8089/190512",
+            "decimal": 0.04245926765768036
+          },
+          {
+            "fraction": "8089/190512",
+            "decimal": 0.04245926765768036
+          }
+        ],
+        "replacement_bound": {
+          "fraction": "150625/23814",
+          "decimal": 6.325060888552952
+        },
+        "actual_efron_stein_bound": {
+          "fraction": "8089/190512",
+          "decimal": 0.04245926765768036
+        },
+        "analytic_variance_bound": {
+          "fraction": "150625/23814",
+          "decimal": 6.325060888552952
+        },
+        "gradient_bias_squared": {
+          "fraction": "10/3814209",
+          "decimal": 2.6217755765350038e-06
+        },
+        "gradient_bias_bound": {
+          "fraction": "250/3969",
+          "decimal": 0.06298815822625346
+        },
+        "total_gradient_mse": {
+          "fraction": "1103983/26154576",
+          "decimal": 0.04220993680035188
+        },
+        "total_gradient_mse_bound": {
+          "fraction": "152125/23814",
+          "decimal": 6.388049046779206
+        },
+        "max_core_vs_fraction_error": 5.551115123125783e-17,
+        "gaussian_moments": {
+          "E_W": "0",
+          "E_W_squared": "1",
+          "integrated_analytically": true,
+          "draws": 0
+        }
+      }
+    },
+    {
+      "status": "passed",
+      "result": {
+        "theta_exact": "2/5",
+        "samples": 2,
+        "degree": 2,
+        "sigma_exact": "2",
+        "G_is_unbounded": true,
+        "worlds": 4,
+        "mean_gradient": [
+          {
+            "fraction": "29/63",
+            "decimal": 0.4603174603174603
+          },
+          {
+            "fraction": "-29/21",
+            "decimal": -1.380952380952381
+          }
+        ],
+        "true_log_mean_gradient": [
+          {
+            "fraction": "100/217",
+            "decimal": 0.4608294930875576
+          },
+          {
+            "fraction": "-300/217",
+            "decimal": -1.3824884792626728
+          }
+        ],
+        "K2_squared": {
+          "fraction": "1105/216",
+          "decimal": 5.1157407407407405
+        },
+        "A": {
+          "fraction": "4/3",
+          "decimal": 1.3333333333333333
+        },
+        "B": {
+          "fraction": "1",
+          "decimal": 1.0
+        },
+        "C": {
+          "fraction": "5/3",
+          "decimal": 1.6666666666666667
+        },
+        "variance": {
+          "fraction": "755401/190512",
+          "decimal": 3.965109809355841
+        },
+        "replacement_l2_squared": [
+          {
+            "fraction": "776185/190512",
+            "decimal": 4.074205299403712
+          },
+          {
+            "fraction": "776185/190512",
+            "decimal": 4.074205299403712
+          }
+        ],
+        "replacement_bound": {
+          "fraction": "690625/23814",
+          "decimal": 29.0007978500042
+        },
+        "actual_efron_stein_bound": {
+          "fraction": "776185/190512",
+          "decimal": 4.074205299403712
+        },
+        "analytic_variance_bound": {
+          "fraction": "690625/23814",
+          "decimal": 29.0007978500042
+        },
+        "gradient_bias_squared": {
+          "fraction": "10/3814209",
+          "decimal": 2.6217755765350038e-06
+        },
+        "gradient_bias_bound": {
+          "fraction": "250/3969",
+          "decimal": 0.06298815822625346
+        },
+        "total_gradient_mse": {
+          "fraction": "725940841/183082032",
+          "decimal": 3.9651124311314176
+        },
+        "total_gradient_mse_bound": {
+          "fraction": "14125/486",
+          "decimal": 29.06378600823045
+        },
+        "max_core_vs_fraction_error": 5.551115123125783e-17,
+        "gaussian_moments": {
+          "E_W": "0",
+          "E_W_squared": "1",
+          "integrated_analytically": true,
+          "draws": 0
+        }
+      }
+    },
+    {
+      "status": "passed",
+      "result": {
+        "theta_exact": "2/5",
+        "samples": 4,
+        "degree": 1,
+        "sigma_exact": "0",
+        "G_is_unbounded": false,
+        "worlds": 16,
+        "mean_gradient": [
+          {
+            "fraction": "10/21",
+            "decimal": 0.47619047619047616
+          },
+          {
+            "fraction": "-10/7",
+            "decimal": -1.4285714285714286
+          }
+        ],
+        "true_log_mean_gradient": [
+          {
+            "fraction": "100/217",
+            "decimal": 0.4608294930875576
+          },
+          {
+            "fraction": "-300/217",
+            "decimal": -1.3824884792626728
+          }
+        ],
+        "K2_squared": {
+          "fraction": "241/216",
+          "decimal": 1.1157407407407407
+        },
+        "A": {
+          "fraction": "1",
+          "decimal": 1.0
+        },
+        "B": {
+          "fraction": "0",
+          "decimal": 0.0
+        },
+        "C": {
+          "fraction": "1",
+          "decimal": 1.0
+        },
+        "variance": {
+          "fraction": "25/10584",
+          "decimal": 0.002362055933484505
+        },
+        "replacement_l2_squared": [
+          {
+            "fraction": "25/21168",
+            "decimal": 0.0011810279667422525
+          },
+          {
+            "fraction": "25/21168",
+            "decimal": 0.0011810279667422525
+          },
+          {
+            "fraction": "25/21168",
+            "decimal": 0.0011810279667422525
+          },
+          {
+            "fraction": "25/21168",
+            "decimal": 0.0011810279667422525
+          }
+        ],
+        "replacement_bound": {
+          "fraction": "6025/10584",
+          "decimal": 0.5692554799697657
+        },
+        "actual_efron_stein_bound": {
+          "fraction": "25/10584",
+          "decimal": 0.002362055933484505
+        },
+        "analytic_variance_bound": {
+          "fraction": "6025/5292",
+          "decimal": 1.1385109599395313
+        },
+        "gradient_bias_squared": {
+          "fraction": "1000/423801",
+          "decimal": 0.002359598018881503
+        },
+        "gradient_bias_bound": {
+          "fraction": "250/441",
+          "decimal": 0.5668934240362812
+        },
+        "total_gradient_mse": {
+          "fraction": "48025/10171224",
+          "decimal": 0.004721653952366008
+        },
+        "total_gradient_mse_bound": {
+          "fraction": "9025/5292",
+          "decimal": 1.7054043839758126
+        },
+        "max_core_vs_fraction_error": 5.551115123125783e-17,
+        "gaussian_moments": {
+          "E_W": "0",
+          "E_W_squared": "1",
+          "integrated_analytically": true,
+          "draws": 0
+        }
+      }
+    },
+    {
+      "status": "passed",
+      "result": {
+        "theta_exact": "2/5",
+        "samples": 4,
+        "degree": 1,
+        "sigma_exact": "2",
+        "G_is_unbounded": true,
+        "worlds": 16,
+        "mean_gradient": [
+          {
+            "fraction": "10/21",
+            "decimal": 0.47619047619047616
+          },
+          {
+            "fraction": "-10/7",
+            "decimal": -1.4285714285714286
+          }
+        ],
+        "true_log_mean_gradient": [
+          {
+            "fraction": "100/217",
+            "decimal": 0.4608294930875576
+          },
+          {
+            "fraction": "-300/217",
+            "decimal": -1.3824884792626728
+          }
+        ],
+        "K2_squared": {
+          "fraction": "1105/216",
+          "decimal": 5.1157407407407405
+        },
+        "A": {
+          "fraction": "1",
+          "decimal": 1.0
+        },
+        "B": {
+          "fraction": "0",
+          "decimal": 0.0
+        },
+        "C": {
+          "fraction": "1",
+          "decimal": 1.0
+        },
+        "variance": {
+          "fraction": "21625/10584",
+          "decimal": 2.0431783824640966
+        },
+        "replacement_l2_squared": [
+          {
+            "fraction": "21625/21168",
+            "decimal": 1.0215891912320483
+          },
+          {
+            "fraction": "21625/21168",
+            "decimal": 1.0215891912320483
+          },
+          {
+            "fraction": "21625/21168",
+            "decimal": 1.0215891912320483
+          },
+          {
+            "fraction": "21625/21168",
+            "decimal": 1.0215891912320483
+          }
+        ],
+        "replacement_bound": {
+          "fraction": "27625/10584",
+          "decimal": 2.610071806500378
+        },
+        "actual_efron_stein_bound": {
+          "fraction": "21625/10584",
+          "decimal": 2.0431783824640966
+        },
+        "analytic_variance_bound": {
+          "fraction": "27625/5292",
+          "decimal": 5.220143613000756
+        },
+        "gradient_bias_squared": {
+          "fraction": "1000/423801",
+          "decimal": 0.002359598018881503
+        },
+        "gradient_bias_bound": {
+          "fraction": "250/441",
+          "decimal": 0.5668934240362812
+        },
+        "total_gradient_mse": {
+          "fraction": "20805625/10171224",
+          "decimal": 2.0455379804829783
+        },
+        "total_gradient_mse_bound": {
+          "fraction": "625/108",
+          "decimal": 5.787037037037037
+        },
+        "max_core_vs_fraction_error": 5.551115123125783e-17,
+        "gaussian_moments": {
+          "E_W": "0",
+          "E_W_squared": "1",
+          "integrated_analytically": true,
+          "draws": 0
+        }
+      }
+    },
+    {
+      "status": "passed",
+      "result": {
+        "theta_exact": "2/5",
+        "samples": 4,
+        "degree": 2,
+        "sigma_exact": "0",
+        "G_is_unbounded": false,
+        "worlds": 16,
+        "mean_gradient": [
+          {
+            "fraction": "29/63",
+            "decimal": 0.4603174603174603
+          },
+          {
+            "fraction": "-29/21",
+            "decimal": -1.380952380952381
+          }
+        ],
+        "true_log_mean_gradient": [
+          {
+            "fraction": "100/217",
+            "decimal": 0.4608294930875576
+          },
+          {
+            "fraction": "-300/217",
+            "decimal": -1.3824884792626728
+          }
+        ],
+        "K2_squared": {
+          "fraction": "241/216",
+          "decimal": 1.1157407407407407
+        },
+        "A": {
+          "fraction": "4/3",
+          "decimal": 1.3333333333333333
+        },
+        "B": {
+          "fraction": "1",
+          "decimal": 1.0
+        },
+        "C": {
+          "fraction": "5/3",
+          "decimal": 1.6666666666666667
+        },
+        "variance": {
+          "fraction": "8009/381024",
+          "decimal": 0.021019673301419333
+        },
+        "replacement_l2_squared": [
+          {
+            "fraction": "2675/254016",
+            "decimal": 0.01053083270345175
+          },
+          {
+            "fraction": "2675/254016",
+            "decimal": 0.01053083270345175
+          },
+          {
+            "fraction": "2675/254016",
+            "decimal": 0.01053083270345175
+          },
+          {
+            "fraction": "2675/254016",
+            "decimal": 0.01053083270345175
+          }
+        ],
+        "replacement_bound": {
+          "fraction": "150625/95256",
+          "decimal": 1.581265222138238
+        },
+        "actual_efron_stein_bound": {
+          "fraction": "2675/127008",
+          "decimal": 0.0210616654069035
+        },
+        "analytic_variance_bound": {
+          "fraction": "150625/47628",
+          "decimal": 3.162530444276476
+        },
+        "gradient_bias_squared": {
+          "fraction": "10/3814209",
+          "decimal": 2.6217755765350038e-06
+        },
+        "gradient_bias_bound": {
+          "fraction": "250/3969",
+          "decimal": 0.06298815822625346
+        },
+        "total_gradient_mse": {
+          "fraction": "7697609/366164064",
+          "decimal": 0.021022295076995868
+        },
+        "total_gradient_mse_bound": {
+          "fraction": "153625/47628",
+          "decimal": 3.2255186025027296
+        },
+        "max_core_vs_fraction_error": 5.551115123125783e-17,
+        "gaussian_moments": {
+          "E_W": "0",
+          "E_W_squared": "1",
+          "integrated_analytically": true,
+          "draws": 0
+        }
+      }
+    },
+    {
+      "status": "passed",
+      "result": {
+        "theta_exact": "2/5",
+        "samples": 4,
+        "degree": 2,
+        "sigma_exact": "2",
+        "G_is_unbounded": true,
+        "worlds": 16,
+        "mean_gradient": [
+          {
+            "fraction": "29/63",
+            "decimal": 0.4603174603174603
+          },
+          {
+            "fraction": "-29/21",
+            "decimal": -1.380952380952381
+          }
+        ],
+        "true_log_mean_gradient": [
+          {
+            "fraction": "100/217",
+            "decimal": 0.4608294930875576
+          },
+          {
+            "fraction": "-300/217",
+            "decimal": -1.3824884792626728
+          }
+        ],
+        "K2_squared": {
+          "fraction": "1105/216",
+          "decimal": 5.1157407407407405
+        },
+        "A": {
+          "fraction": "4/3",
+          "decimal": 1.3333333333333333
+        },
+        "B": {
+          "fraction": "1",
+          "decimal": 1.0
+        },
+        "C": {
+          "fraction": "5/3",
+          "decimal": 1.6666666666666667
+        },
+        "variance": {
+          "fraction": "105935/54432",
+          "decimal": 1.9461897413286302
+        },
+        "replacement_l2_squared": [
+          {
+            "fraction": "249491/254016",
+            "decimal": 0.9821861615016377
+          },
+          {
+            "fraction": "249491/254016",
+            "decimal": 0.9821861615016377
+          },
+          {
+            "fraction": "249491/254016",
+            "decimal": 0.9821861615016377
+          },
+          {
+            "fraction": "249491/254016",
+            "decimal": 0.9821861615016377
+          }
+        ],
+        "replacement_bound": {
+          "fraction": "690625/95256",
+          "decimal": 7.25019946250105
+        },
+        "actual_efron_stein_bound": {
+          "fraction": "249491/127008",
+          "decimal": 1.9643723230032755
+        },
+        "analytic_variance_bound": {
+          "fraction": "690625/47628",
+          "decimal": 14.5003989250021
+        },
+        "gradient_bias_squared": {
+          "fraction": "10/3814209",
+          "decimal": 2.6217755765350038e-06
+        },
+        "gradient_bias_bound": {
+          "fraction": "250/3969",
+          "decimal": 0.06298815822625346
+        },
+        "total_gradient_mse": {
+          "fraction": "712625705/366164064",
+          "decimal": 1.9461923631042068
+        },
+        "total_gradient_mse_bound": {
+          "fraction": "693625/47628",
+          "decimal": 14.563387083228353
+        },
+        "max_core_vs_fraction_error": 5.551115123125783e-17,
+        "gaussian_moments": {
+          "E_W": "0",
+          "E_W_squared": "1",
+          "integrated_analytically": true,
+          "draws": 0
+        }
+      }
+    },
+    {
+      "status": "passed",
+      "result": {
+        "theta_exact": "2/5",
+        "samples": 4,
+        "degree": 4,
+        "sigma_exact": "0",
+        "G_is_unbounded": false,
+        "worlds": 16,
+        "mean_gradient": [
+          {
+            "fraction": "26129/56700",
+            "decimal": 0.4608289241622575
+          },
+          {
+            "fraction": "-26129/18900",
+            "decimal": -1.3824867724867724
+          }
+        ],
+        "true_log_mean_gradient": [
+          {
+            "fraction": "100/217",
+            "decimal": 0.4608294930875576
+          },
+          {
+            "fraction": "-300/217",
+            "decimal": -1.3824884792626728
+          }
+        ],
+        "K2_squared": {
+          "fraction": "241/216",
+          "decimal": 1.1157407407407407
+        },
+        "A": {
+          "fraction": "40/27",
+          "decimal": 1.4814814814814814
+        },
+        "B": {
+          "fraction": "2",
+          "decimal": 2.0
+        },
+        "C": {
+          "fraction": "58/27",
+          "decimal": 2.1481481481481484
+        },
+        "variance": {
+          "fraction": "169540619/8817984000",
+          "decimal": 0.019226687074959538
+        },
+        "replacement_l2_squared": [
+          {
+            "fraction": "172545467/17635968000",
+            "decimal": 0.00978372533903441
+          },
+          {
+            "fraction": "172545467/17635968000",
+            "decimal": 0.00978372533903441
+          },
+          {
+            "fraction": "172545467/17635968000",
+            "decimal": 0.00978372533903441
+          },
+          {
+            "fraction": "172545467/17635968000",
+            "decimal": 0.00978372533903441
+          }
+        ],
+        "replacement_bound": {
+          "fraction": "5067025/1928934",
+          "decimal": 2.6268524480360655
+        },
+        "actual_efron_stein_bound": {
+          "fraction": "172545467/8817984000",
+          "decimal": 0.01956745067806882
+        },
+        "analytic_variance_bound": {
+          "fraction": "5067025/964467",
+          "decimal": 5.253704896072131
+        },
+        "gradient_bias_squared": {
+          "fraction": "1/308950929000",
+          "decimal": 3.2367599710308688e-12
+        },
+        "gradient_bias_bound": {
+          "fraction": "250/321489",
+          "decimal": 0.0007776315830401663
+        },
+        "total_gradient_mse": {
+          "fraction": "228099948841/11863715673600",
+          "decimal": 0.019226687078196296
+        },
+        "total_gradient_mse_bound": {
+          "fraction": "5067775/964467",
+          "decimal": 5.254482527655171
+        },
+        "max_core_vs_fraction_error": 5.551115123125783e-17,
+        "gaussian_moments": {
+          "E_W": "0",
+          "E_W_squared": "1",
+          "integrated_analytically": true,
+          "draws": 0
+        }
+      }
+    },
+    {
+      "status": "passed",
+      "result": {
+        "theta_exact": "2/5",
+        "samples": 4,
+        "degree": 4,
+        "sigma_exact": "2",
+        "G_is_unbounded": true,
+        "worlds": 16,
+        "mean_gradient": [
+          {
+            "fraction": "26129/56700",
+            "decimal": 0.4608289241622575
+          },
+          {
+            "fraction": "-26129/18900",
+            "decimal": -1.3824867724867724
+          }
+        ],
+        "true_log_mean_gradient": [
+          {
+            "fraction": "100/217",
+            "decimal": 0.4608294930875576
+          },
+          {
+            "fraction": "-300/217",
+            "decimal": -1.3824884792626728
+          }
+        ],
+        "K2_squared": {
+          "fraction": "1105/216",
+          "decimal": 5.1157407407407405
+        },
+        "A": {
+          "fraction": "40/27",
+          "decimal": 1.4814814814814814
+        },
+        "B": {
+          "fraction": "2",
+          "decimal": 2.0
+        },
+        "C": {
+          "fraction": "58/27",
+          "decimal": 2.1481481481481484
+        },
+        "variance": {
+          "fraction": "120170578733/61725888000",
+          "decimal": 1.946842445312411
+        },
+        "replacement_l2_squared": [
+          {
+            "fraction": "121229553149/123451776000",
+            "decimal": 0.9819992638178004
+          },
+          {
+            "fraction": "121229553149/123451776000",
+            "decimal": 0.9819992638178004
+          },
+          {
+            "fraction": "121229553149/123451776000",
+            "decimal": 0.9819992638178004
+          },
+          {
+            "fraction": "121229553149/123451776000",
+            "decimal": 0.9819992638178004
+          }
+        ],
+        "replacement_bound": {
+          "fraction": "23232625/1928934",
+          "decimal": 12.044281971285695
+        },
+        "actual_efron_stein_bound": {
+          "fraction": "121229553149/61725888000",
+          "decimal": 1.963998527635601
+        },
+        "analytic_variance_bound": {
+          "fraction": "23232625/964467",
+          "decimal": 24.08856394257139
+        },
+        "gradient_bias_squared": {
+          "fraction": "1/308950929000",
+          "decimal": 3.2367599710308688e-12
+        },
+        "gradient_bias_bound": {
+          "fraction": "250/321489",
+          "decimal": 0.0007776315830401663
+        },
+        "total_gradient_mse": {
+          "fraction": "471362963929/242116646400",
+          "decimal": 1.9468424453156477
+        },
+        "total_gradient_mse_bound": {
+          "fraction": "23233375/964467",
+          "decimal": 24.089341574154428
+        },
+        "max_core_vs_fraction_error": 5.551115123125783e-17,
+        "gaussian_moments": {
+          "E_W": "0",
+          "E_W_squared": "1",
+          "integrated_analytically": true,
+          "draws": 0
+        }
+      }
+    },
+    {
+      "status": "passed",
+      "result": {
+        "theta_exact": "2/5",
+        "samples": 6,
+        "degree": 1,
+        "sigma_exact": "0",
+        "G_is_unbounded": false,
+        "worlds": 64,
+        "mean_gradient": [
+          {
+            "fraction": "10/21",
+            "decimal": 0.47619047619047616
+          },
+          {
+            "fraction": "-10/7",
+            "decimal": -1.4285714285714286
+          }
+        ],
+        "true_log_mean_gradient": [
+          {
+            "fraction": "100/217",
+            "decimal": 0.4608294930875576
+          },
+          {
+            "fraction": "-300/217",
+            "decimal": -1.3824884792626728
+          }
+        ],
+        "K2_squared": {
+          "fraction": "241/216",
+          "decimal": 1.1157407407407407
+        },
+        "A": {
+          "fraction": "1",
+          "decimal": 1.0
+        },
+        "B": {
+          "fraction": "0",
+          "decimal": 0.0
+        },
+        "C": {
+          "fraction": "1",
+          "decimal": 1.0
+        },
+        "variance": {
+          "fraction": "25/15876",
+          "decimal": 0.0015747039556563366
+        },
+        "replacement_l2_squared": [
+          {
+            "fraction": "25/47628",
+            "decimal": 0.0005249013185521122
+          },
+          {
+            "fraction": "25/47628",
+            "decimal": 0.0005249013185521122
+          },
+          {
+            "fraction": "25/47628",
+            "decimal": 0.0005249013185521122
+          },
+          {
+            "fraction": "25/47628",
+            "decimal": 0.0005249013185521122
+          },
+          {
+            "fraction": "25/47628",
+            "decimal": 0.0005249013185521122
+          },
+          {
+            "fraction": "25/47628",
+            "decimal": 0.0005249013185521122
+          }
+        ],
+        "replacement_bound": {
+          "fraction": "6025/23814",
+          "decimal": 0.2530024355421181
+        },
+        "actual_efron_stein_bound": {
+          "fraction": "25/15876",
+          "decimal": 0.0015747039556563366
+        },
+        "analytic_variance_bound": {
+          "fraction": "6025/7938",
+          "decimal": 0.7590073066263543
+        },
+        "gradient_bias_squared": {
+          "fraction": "1000/423801",
+          "decimal": 0.002359598018881503
+        },
+        "gradient_bias_bound": {
+          "fraction": "250/441",
+          "decimal": 0.5668934240362812
+        },
+        "total_gradient_mse": {
+          "fraction": "1225/311364",
+          "decimal": 0.00393430197453784
+        },
+        "total_gradient_mse_bound": {
+          "fraction": "10525/7938",
+          "decimal": 1.3259007306626354
+        },
+        "max_core_vs_fraction_error": 5.551115123125783e-17,
+        "gaussian_moments": {
+          "E_W": "0",
+          "E_W_squared": "1",
+          "integrated_analytically": true,
+          "draws": 0
+        }
+      }
+    },
+    {
+      "status": "passed",
+      "result": {
+        "theta_exact": "2/5",
+        "samples": 6,
+        "degree": 1,
+        "sigma_exact": "2",
+        "G_is_unbounded": true,
+        "worlds": 64,
+        "mean_gradient": [
+          {
+            "fraction": "10/21",
+            "decimal": 0.47619047619047616
+          },
+          {
+            "fraction": "-10/7",
+            "decimal": -1.4285714285714286
+          }
+        ],
+        "true_log_mean_gradient": [
+          {
+            "fraction": "100/217",
+            "decimal": 0.4608294930875576
+          },
+          {
+            "fraction": "-300/217",
+            "decimal": -1.3824884792626728
+          }
+        ],
+        "K2_squared": {
+          "fraction": "1105/216",
+          "decimal": 5.1157407407407405
+        },
+        "A": {
+          "fraction": "1",
+          "decimal": 1.0
+        },
+        "B": {
+          "fraction": "0",
+          "decimal": 0.0
+        },
+        "C": {
+          "fraction": "1",
+          "decimal": 1.0
+        },
+        "variance": {
+          "fraction": "21625/15876",
+          "decimal": 1.3621189216427312
+        },
+        "replacement_l2_squared": [
+          {
+            "fraction": "21625/47628",
+            "decimal": 0.45403964054757706
+          },
+          {
+            "fraction": "21625/47628",
+            "decimal": 0.45403964054757706
+          },
+          {
+            "fraction": "21625/47628",
+            "decimal": 0.45403964054757706
+          },
+          {
+            "fraction": "21625/47628",
+            "decimal": 0.45403964054757706
+          },
+          {
+            "fraction": "21625/47628",
+            "decimal": 0.45403964054757706
+          },
+          {
+            "fraction": "21625/47628",
+            "decimal": 0.45403964054757706
+          }
+        ],
+        "replacement_bound": {
+          "fraction": "27625/23814",
+          "decimal": 1.160031914000168
+        },
+        "actual_efron_stein_bound": {
+          "fraction": "21625/15876",
+          "decimal": 1.3621189216427312
+        },
+        "analytic_variance_bound": {
+          "fraction": "27625/7938",
+          "decimal": 3.480095742000504
+        },
+        "gradient_bias_squared": {
+          "fraction": "1000/423801",
+          "decimal": 0.002359598018881503
+        },
+        "gradient_bias_bound": {
+          "fraction": "250/441",
+          "decimal": 0.5668934240362812
+        },
+        "total_gradient_mse": {
+          "fraction": "20817625/15256836",
+          "decimal": 1.3644785196616127
+        },
+        "total_gradient_mse_bound": {
+          "fraction": "32125/7938",
+          "decimal": 4.046989166036785
+        },
+        "max_core_vs_fraction_error": 5.551115123125783e-17,
+        "gaussian_moments": {
+          "E_W": "0",
+          "E_W_squared": "1",
+          "integrated_analytically": true,
+          "draws": 0
+        }
+      }
+    },
+    {
+      "status": "passed",
+      "result": {
+        "theta_exact": "2/5",
+        "samples": 6,
+        "degree": 2,
+        "sigma_exact": "0",
+        "G_is_unbounded": false,
+        "worlds": 64,
+        "mean_gradient": [
+          {
+            "fraction": "29/63",
+            "decimal": 0.4603174603174603
+          },
+          {
+            "fraction": "-29/21",
+            "decimal": -1.380952380952381
+          }
+        ],
+        "true_log_mean_gradient": [
+          {
+            "fraction": "100/217",
+            "decimal": 0.4608294930875576
+          },
+          {
+            "fraction": "-300/217",
+            "decimal": -1.3824884792626728
+          }
+        ],
+        "K2_squared": {
+          "fraction": "241/216",
+          "decimal": 1.1157407407407407
+        },
+        "A": {
+          "fraction": "4/3",
+          "decimal": 1.3333333333333333
+        },
+        "B": {
+          "fraction": "1",
+          "decimal": 1.0
+        },
+        "C": {
+          "fraction": "5/3",
+          "decimal": 1.6666666666666667
+        },
+        "variance": {
+          "fraction": "40013/2857680",
+          "decimal": 0.014001917639483778
+        },
+        "replacement_l2_squared": [
+          {
+            "fraction": "5723/1224720",
+            "decimal": 0.004672904827225815
+          },
+          {
+            "fraction": "5723/1224720",
+            "decimal": 0.004672904827225815
+          },
+          {
+            "fraction": "5723/1224720",
+            "decimal": 0.004672904827225815
+          },
+          {
+            "fraction": "5723/1224720",
+            "decimal": 0.004672904827225815
+          },
+          {
+            "fraction": "5723/1224720",
+            "decimal": 0.004672904827225815
+          },
+          {
+            "fraction": "5723/1224720",
+            "decimal": 0.004672904827225815
+          }
+        ],
+        "replacement_bound": {
+          "fraction": "150625/214326",
+          "decimal": 0.7027845431725502
+        },
+        "actual_efron_stein_bound": {
+          "fraction": "5723/408240",
+          "decimal": 0.014018714481677444
+        },
+        "analytic_variance_bound": {
+          "fraction": "150625/71442",
+          "decimal": 2.1083536295176506
+        },
+        "gradient_bias_squared": {
+          "fraction": "10/3814209",
+          "decimal": 2.6217755765350038e-06
+        },
+        "gradient_bias_bound": {
+          "fraction": "250/3969",
+          "decimal": 0.06298815822625346
+        },
+        "total_gradient_mse": {
+          "fraction": "38459693/2746230480",
+          "decimal": 0.014004539415060312
+        },
+        "total_gradient_mse_bound": {
+          "fraction": "155125/71442",
+          "decimal": 2.1713417877439043
+        },
+        "max_core_vs_fraction_error": 1.6653345369377348e-16,
+        "gaussian_moments": {
+          "E_W": "0",
+          "E_W_squared": "1",
+          "integrated_analytically": true,
+          "draws": 0
+        }
+      }
+    },
+    {
+      "status": "passed",
+      "result": {
+        "theta_exact": "2/5",
+        "samples": 6,
+        "degree": 2,
+        "sigma_exact": "2",
+        "G_is_unbounded": true,
+        "worlds": 64,
+        "mean_gradient": [
+          {
+            "fraction": "29/63",
+            "decimal": 0.4603174603174603
+          },
+          {
+            "fraction": "-29/21",
+            "decimal": -1.380952380952381
+          }
+        ],
+        "true_log_mean_gradient": [
+          {
+            "fraction": "100/217",
+            "decimal": 0.4608294930875576
+          },
+          {
+            "fraction": "-300/217",
+            "decimal": -1.3824884792626728
+          }
+        ],
+        "K2_squared": {
+          "fraction": "1105/216",
+          "decimal": 5.1157407407407405
+        },
+        "A": {
+          "fraction": "4/3",
+          "decimal": 1.3333333333333333
+        },
+        "B": {
+          "fraction": "1",
+          "decimal": 1.0
+        },
+        "C": {
+          "fraction": "5/3",
+          "decimal": 1.6666666666666667
+        },
+        "variance": {
+          "fraction": "3693869/2857680",
+          "decimal": 1.2926111391058481
+        },
+        "replacement_l2_squared": [
+          {
+            "fraction": "3714653/8573040",
+            "decimal": 0.4332947239252354
+          },
+          {
+            "fraction": "3714653/8573040",
+            "decimal": 0.4332947239252354
+          },
+          {
+            "fraction": "3714653/8573040",
+            "decimal": 0.4332947239252354
+          },
+          {
+            "fraction": "3714653/8573040",
+            "decimal": 0.4332947239252354
+          },
+          {
+            "fraction": "3714653/8573040",
+            "decimal": 0.4332947239252354
+          },
+          {
+            "fraction": "3714653/8573040",
+            "decimal": 0.4332947239252354
+          }
+        ],
+        "replacement_bound": {
+          "fraction": "690625/214326",
+          "decimal": 3.222310872222689
+        },
+        "actual_efron_stein_bound": {
+          "fraction": "3714653/2857680",
+          "decimal": 1.2998841717757061
+        },
+        "analytic_variance_bound": {
+          "fraction": "690625/71442",
+          "decimal": 9.666932616668067
+        },
+        "gradient_bias_squared": {
+          "fraction": "10/3814209",
+          "decimal": 2.6217755765350038e-06
+        },
+        "gradient_bias_bound": {
+          "fraction": "250/3969",
+          "decimal": 0.06298815822625346
+        },
+        "total_gradient_mse": {
+          "fraction": "3549815309/2746230480",
+          "decimal": 1.2926137608814245
+        },
+        "total_gradient_mse_bound": {
+          "fraction": "695125/71442",
+          "decimal": 9.72992077489432
+        },
+        "max_core_vs_fraction_error": 1.6653345369377348e-16,
+        "gaussian_moments": {
+          "E_W": "0",
+          "E_W_squared": "1",
+          "integrated_analytically": true,
+          "draws": 0
+        }
+      }
+    },
+    {
+      "status": "passed",
+      "result": {
+        "theta_exact": "2/5",
+        "samples": 6,
+        "degree": 4,
+        "sigma_exact": "0",
+        "G_is_unbounded": false,
+        "worlds": 64,
+        "mean_gradient": [
+          {
+            "fraction": "26129/56700",
+            "decimal": 0.4608289241622575
+          },
+          {
+            "fraction": "-26129/18900",
+            "decimal": -1.3824867724867724
+          }
+        ],
+        "true_log_mean_gradient": [
+          {
+            "fraction": "100/217",
+            "decimal": 0.4608294930875576
+          },
+          {
+            "fraction": "-300/217",
+            "decimal": -1.3824884792626728
+          }
+        ],
+        "K2_squared": {
+          "fraction": "241/216",
+          "decimal": 1.1157407407407407
+        },
+        "A": {
+          "fraction": "40/27",
+          "decimal": 1.4814814814814814
+        },
+        "B": {
+          "fraction": "2",
+          "decimal": 2.0
+        },
+        "C": {
+          "fraction": "58/27",
+          "decimal": 2.1481481481481484
+        },
+        "variance": {
+          "fraction": "29461593989/2314720800000",
+          "decimal": 0.012727925540307064
+        },
+        "replacement_l2_squared": [
+          {
+            "fraction": "29763235829/6944162400000",
+            "decimal": 0.004286080035945012
+          },
+          {
+            "fraction": "29763235829/6944162400000",
+            "decimal": 0.004286080035945012
+          },
+          {
+            "fraction": "29763235829/6944162400000",
+            "decimal": 0.004286080035945012
+          },
+          {
+            "fraction": "29763235829/6944162400000",
+            "decimal": 0.004286080035945012
+          },
+          {
+            "fraction": "29763235829/6944162400000",
+            "decimal": 0.004286080035945012
+          },
+          {
+            "fraction": "29763235829/6944162400000",
+            "decimal": 0.004286080035945012
+          }
+        ],
+        "replacement_bound": {
+          "fraction": "10134050/8680203",
+          "decimal": 1.167489976904918
+        },
+        "actual_efron_stein_bound": {
+          "fraction": "29763235829/2314720800000",
+          "decimal": 0.012858240107835036
+        },
+        "analytic_variance_bound": {
+          "fraction": "10134050/2893401",
+          "decimal": 3.502469930714754
+        },
+        "gradient_bias_squared": {
+          "fraction": "1/308950929000",
+          "decimal": 3.2367599710308688e-12
+        },
+        "gradient_bias_bound": {
+          "fraction": "250/321489",
+          "decimal": 0.0007776315830401663
+        },
+        "total_gradient_mse": {
+          "fraction": "28312591830629/2224446688800000",
+          "decimal": 0.012727925543543824
+        },
+        "total_gradient_mse_bound": {
+          "fraction": "10136300/2893401",
+          "decimal": 3.503247562297794
+        },
+        "max_core_vs_fraction_error": 1.1102230246251565e-16,
+        "gaussian_moments": {
+          "E_W": "0",
+          "E_W_squared": "1",
+          "integrated_analytically": true,
+          "draws": 0
+        }
+      }
+    },
+    {
+      "status": "passed",
+      "result": {
+        "theta_exact": "2/5",
+        "samples": 6,
+        "degree": 4,
+        "sigma_exact": "2",
+        "G_is_unbounded": true,
+        "worlds": 64,
+        "mean_gradient": [
+          {
+            "fraction": "26129/56700",
+            "decimal": 0.4608289241622575
+          },
+          {
+            "fraction": "-26129/18900",
+            "decimal": -1.3824867724867724
+          }
+        ],
+        "true_log_mean_gradient": [
+          {
+            "fraction": "100/217",
+            "decimal": 0.4608294930875576
+          },
+          {
+            "fraction": "-300/217",
+            "decimal": -1.3824884792626728
+          }
+        ],
+        "K2_squared": {
+          "fraction": "1105/216",
+          "decimal": 5.1157407407407405
+        },
+        "A": {
+          "fraction": "40/27",
+          "decimal": 1.4814814814814814
+        },
+        "B": {
+          "fraction": "2",
+          "decimal": 2.0
+        },
+        "C": {
+          "fraction": "58/27",
+          "decimal": 2.1481481481481484
+        },
+        "variance": {
+          "fraction": "2993755431269/2314720800000",
+          "decimal": 1.293354875140449
+        },
+        "replacement_l2_squared": [
+          {
+            "fraction": "3009173803733/6944162400000",
+            "decimal": 0.4333386275259058
+          },
+          {
+            "fraction": "3009173803733/6944162400000",
+            "decimal": 0.4333386275259058
+          },
+          {
+            "fraction": "3009173803733/6944162400000",
+            "decimal": 0.4333386275259058
+          },
+          {
+            "fraction": "3009173803733/6944162400000",
+            "decimal": 0.4333386275259058
+          },
+          {
+            "fraction": "3009173803733/6944162400000",
+            "decimal": 0.4333386275259058
+          },
+          {
+            "fraction": "3009173803733/6944162400000",
+            "decimal": 0.4333386275259058
+          }
+        ],
+        "replacement_bound": {
+          "fraction": "46465250/8680203",
+          "decimal": 5.353014209460309
+        },
+        "actual_efron_stein_bound": {
+          "fraction": "3009173803733/2314720800000",
+          "decimal": 1.3000158825777173
+        },
+        "analytic_variance_bound": {
+          "fraction": "46465250/2893401",
+          "decimal": 16.059042628380926
+        },
+        "gradient_bias_squared": {
+          "fraction": "1/308950929000",
+          "decimal": 3.2367599710308688e-12
+        },
+        "gradient_bias_bound": {
+          "fraction": "250/321489",
+          "decimal": 0.0007776315830401663
+        },
+        "total_gradient_mse": {
+          "fraction": "2876998969456709/2224446688800000",
+          "decimal": 1.2933548751436856
+        },
+        "total_gradient_mse_bound": {
+          "fraction": "46467500/2893401",
+          "decimal": 16.059820259963967
+        },
+        "max_core_vs_fraction_error": 1.1102230246251565e-16,
+        "gaussian_moments": {
+          "E_W": "0",
+          "E_W_squared": "1",
+          "integrated_analytically": true,
+          "draws": 0
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Gaussian first two moments are integrated analytically; no Gaussian or Monte Carlo sample was drawn.",
+    "This does not establish finite Fisher information for every physical reset-law parameter.",
+    "Conditional IID, a correct first moment of G, and a fixed uniform radius remain requirements.",
+    "It does not prove unbiased arbitrary outer composition or global neural optimization."
+  ]
+}
