@@ -108,7 +108,7 @@
 
 ### 3.1 WeightLoop 官方最小工作流的实际复现
 
-固定作者仓库 `limengran98/WeightLoop@cbd76b57e6ecfc0be0fda3c797146cb06e82f7be` 的 17 个文件，执行前后全部 Git blob、大小和 SHA 保持一致。官方测试 **18/18 通过、0 skip**；官方示例使用 75 个反馈样本、3-fold 选择与 150 个 query，选出 `output_lambda0.1_radius1.0`。对 128 个输出权重实际写入、重载，`np.array_equal=true`、最大差 0；示例 query MSE **0.00464080645→0.00195880605**。全部测试加示例的墙钟约 1.32 秒。
+固定作者仓库 `limengran98/WeightLoop@cbd76b57e6ecfc0be0fda3c797146cb06e82f7be` 的 17 个文件，执行前后全部 Git blob、大小和 SHA 保持一致。官方测试 **18/18 通过、0 skip**；官方示例使用 75 个反馈样本、3-fold 选择与 150 个 query，选出 `output_lambda0.1_radius1.0`。对 128 个输出权重实际写入、重载；重载后的 150 个 query 预测 `np.array_equal=true`、最大预测差 0，这不是对权重字逐位相等的直接断言。示例 query MSE **0.00464080645→0.00195880605**。全部测试加示例的墙钟约 1.32 秒。
 
 这复现了作者发布的 CPU 工作流。没有调用新的 LLM 编辑器 API、没有重跑四个真实科学数据任务，也没有进行现实实验采集闭环。上游测试中还包含解析/Adam 合成拟合；不能把全部 18 项都描述为无优化运行。MSE 可解析求解，smooth-MAE 路径使用 L-BFGS，多层扩展还涉及有限差分。完整原源码、协议、日志、示例报告及方法边界已推 [方法审查与官方复现](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/203de0064e353637621dcfb77a945c13bc05f118/qualification/wsp_checkpoint_graph_audit_20261217_77ebb/latest_method_integrity/)。
 
