@@ -1,0 +1,57 @@
+{
+  "schema": "hepta.independent-static-review.v1",
+  "reviewer": "control_theory",
+  "status": "no_blocking_findings_in_declared_scope",
+  "review_kind": "full source/proof reading and independent mathematical derivation; no import or execution",
+  "reviewed_sources": [
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "role": "quantizer",
+      "git_blob": "99e9b2fb1b982166f6da0fb5fafd22f512ee1a73",
+      "lines": 112
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "role": "proof_and_protocol",
+      "git_blob": "0ab001e24c4c95a25e75082fe44025143a0804c0",
+      "lines": 92
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "role": "existing_six_u64_Core",
+      "git_blob": "69956ca8e2aaa30c5acadc5a95624edf33f84bed"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "role": "existing_ABI_contract",
+      "git_blob": "d3bb069cfe7d883146000ded26a662d0662a823a"
+    }
+  ],
+  "checked": [
+    "Exact ceil(U/Delta) and floor(L/Delta) via Fraction preserve Z_STOP <= U <= u Delta <= l Delta <= L <= every covered continuation partition.",
+    "Fraction.from_float represents the supplied binary64 exactly and does not assert that a prior floating-point estimate is a sound external bound.",
+    "If no u64 overflow and L-U >= Delta, then ceil(U/Delta) <= floor(L/Delta); U=1/n, L=1-1/n, Delta=1 for integer n>2 establishes the sharp universal constant.",
+    "The exact representable domain is 0<U<=M Delta and 0<=L<(M+1)Delta, M=2^64-1; lower bound strictly above M Delta can remain representable.",
+    "Dataclass revalidates exact rounding inequalities; bools, nonfinite floats, unsupported types, nonpositive U/Delta, negative L, >4096-bit source ratios, and out-of-u64 results are rejected.",
+    "Input numerator/denominator bit lengths <=4096 bound ratio products by <=8192 bits before reduction; arithmetic never uses binary64 division or saturation.",
+    "arguments returns remaining,reserve,min_refine_cost,stop_upper,continuation_lower,valid in the exact original Core order, with explicit bool converted to 0/1 only.",
+    "budget_only_arguments returns quality placeholders (0,0,0); original Core budget branches remain available while its quality branch rejects unavailable bounds.",
+    "Original Core guards remaining>=reserve before checked subtraction; no reserve+mincost sum is introduced. mincost=0 is an externally justified empty-action sentinel, not a zero-cost real action.",
+    "record encodes the two u64 values as decimal strings; exact integer transport across the eventual native ABI remains a caller obligation."
+  ],
+  "findings": [],
+  "retained_conditions": [
+    "External U/L soundness, confidence event, numerical/model/critic error, complete continuation-class coverage, and same objective/model/state/eta/center/cost identity are not established by this converter.",
+    "The single-Delta resolution result concerns recognition of already-separated bounds and is not a deployment value-regret theorem for code 4.",
+    "STOP dominance is weak. eta=0 and general recursive NDU require their own value interfaces.",
+    "Gate/quantization work must be paid before remaining is supplied. Budget values and strict positivity of true refinement costs remain externally validated facts.",
+    "The historical original ABI contract is read only for parameter/branch semantics; this review does not claim to execute or reverify previously retained native artifacts."
+  ],
+  "execution": {
+    "source_imported": false,
+    "quantizer_executed": false,
+    "finite_grid_oracle_executed": false,
+    "HIA_executed": false,
+    "model_or_training_executed": false
+  }
+}
