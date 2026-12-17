@@ -1,0 +1,44 @@
+{
+  "schema": "hepta.priority-science-interface-schema-static-review.v1",
+  "status": "no_remaining_static_blocker_in_reviewed_scope",
+  "reviewer": "control_theory",
+  "inputs": {
+    "fixture_original_full_read": "1739e45aa76753020488c846ad3055544ef9c038",
+    "fixture_final": "6bf854bb4f4f7da62b809bc9b5747561b051099b",
+    "supervisor_original_read": "7eec29ad333fc5a341fb2326a047f1fa21d50bc1",
+    "supervisor_final": "0ab2855213bb6aab69ac68291968d9773a071420",
+    "protocol_final_full_read": "53255c16b4e7f3ee49ef57b01bcf88cbc76f8a20",
+    "scoped_auditor_final": "9dfee57483d4b97207d4634ebeb39d74004baf80",
+    "prior_scoped_auditor_static_review": "f93584230de1fde25f0c042b8e449975800876f9"
+  },
+  "actual_review": {
+    "fixture_original_lines": 366,
+    "fixture_final_lines": 370,
+    "supervisor_lines": 294,
+    "exact_load_block_only_replacement": true,
+    "exact_supervisor_verifier_pin_only_replacement": true,
+    "source_read": true,
+    "ast_performed": false,
+    "modules_imported": false,
+    "cases_executed": 0,
+    "child_processes_started": 0,
+    "real_provider_receipts_read_for_this_review": 0,
+    "science_arrays_opened": 0
+  },
+  "conclusions": [
+    "All20 names and ordering agree between fixture and supervisor; the first5 are interface success cases and the remaining15 are deliberate rejection cases.",
+    "The first5 exercise bytes/metadata evidence, not numerical science. Synthetic NPZ/PT payloads are explicit text, and positive primary/finite/full paths never call safe_npz or unpickle.",
+    "Negative cases either match the declared specific error message or, for incomplete science, verify the structured failure and absence of any array read attempt.",
+    "Supervisor validate() compares complete cohort, all passed booleans, declared success/reject outcomes and negative-observation presence.",
+    "Supervisor expected source records exactly match fixture schema: references retain bytes/SHA256/Git blob, four imported audit modules retain bytes/SHA256, verifier itself is excluded from child source_before/after.",
+    "Zero scientific/model/provider counts, false real-receipt/array/Torch flags and actual interpreter/NumPy metadata align with fixture output.",
+    "Final repair reads main once, verifies those bytes against both the recorded source_before identity and fixed SOURCE_PINS, then compiles the same bytes. It removes exec_module path/pyc ambiguity.",
+    "The final supervisor changes only its verifier Git pin; load repair leaves all20 cases, thresholds, resources and numerical audit code unchanged."
+  ],
+  "boundaries": [
+    "This is a static interface/result-schema review, not an execution receipt or second numerical validation.",
+    "Resource supervision receives a separate independent review; reading it here does not claim an actual affinity, memory, timeout or process-group observation.",
+    "Synthetic provider anchors cannot satisfy the real caller trust contract. A self-selected report SHA does not attest that the pinned reconstruction reader actually ran.",
+    "Real primary95/finite131/full167 data must still be recovered and audited at the requested scope; full byte retention does not replay optimizer vectors or prove output quality."
+  ]
+}

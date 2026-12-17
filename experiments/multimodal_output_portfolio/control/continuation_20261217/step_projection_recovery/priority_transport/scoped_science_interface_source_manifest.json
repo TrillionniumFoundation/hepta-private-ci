@@ -1,0 +1,146 @@
+{
+  "schema": "hepta-scoped-interface-prospective-source-manifest-v1",
+  "status": "FROZEN_CANDIDATE_NOT_EXECUTED",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "destination_root": "experiments/multimodal_output_portfolio/control/continuation_20261217/step_projection_recovery/priority_transport/",
+  "inputs": [
+    {
+      "path": "audit_priority_step_projection.py",
+      "git_blob": "9dfee57483d4b97207d4634ebeb39d74004baf80",
+      "used_as": "audit or fixture source"
+    },
+    {
+      "path": "priority_science_evidence.py",
+      "git_blob": "09091b537cf3d7fedcfc9c52787d1404d86789f1",
+      "used_as": "audit or fixture source"
+    },
+    {
+      "path": "priority_common.py",
+      "git_blob": "231891c56ecda616bd7601baa145a8c5b1f9e869",
+      "used_as": "audit or fixture source"
+    },
+    {
+      "path": "science_metrics.py",
+      "git_blob": "0f2b664d79a049f735883f9dcf130db9068b8dd4",
+      "used_as": "audit or fixture source"
+    },
+    {
+      "path": "verify_priority_science_interface.py",
+      "git_blob": "6bf854bb4f4f7da62b809bc9b5747561b051099b",
+      "used_as": "audit or fixture source"
+    },
+    {
+      "path": "references/frozen_inventory.json",
+      "git_blob": "daaae20f9e1340eec60b664b7e5addedf7de6a50",
+      "used_as": "frozen metadata reference"
+    },
+    {
+      "path": "references/original_base_manifest.json",
+      "git_blob": "fdeee5dca08ed32289772b54c0746501ae096de3",
+      "used_as": "frozen metadata reference"
+    },
+    {
+      "path": "references/contract_derivation.json",
+      "git_blob": "cc428dd7532f44b7751cdf5ea1e3644eb1a791d8",
+      "used_as": "frozen metadata reference"
+    },
+    {
+      "path": "references/sources/source_manifest.json",
+      "git_blob": "748f3f661c36263132bfc49b665820759b04ae54",
+      "used_as": "nonexecuted frozen reference bytes"
+    },
+    {
+      "path": "references/sources/PROTOCOL.md",
+      "git_blob": "a5a71fe604d19680fdabeb1573f50e167a059ec0",
+      "used_as": "nonexecuted frozen reference bytes"
+    },
+    {
+      "path": "references/sources/run_generator_step_projection.py",
+      "git_blob": "9002f5e822f51b359392649a680084c98b699365",
+      "used_as": "nonexecuted frozen reference bytes"
+    },
+    {
+      "path": "references/sources/run_neural_portfolio.py",
+      "git_blob": "c40eaff83cd2b9a83f28fa1ddec386145819872c",
+      "used_as": "nonexecuted frozen reference bytes"
+    },
+    {
+      "path": "references/sources/projection_contract.py",
+      "git_blob": "8345fc1ca53f24d7ab82bef4c4d2b79130e7dfc1",
+      "used_as": "nonexecuted frozen reference bytes"
+    },
+    {
+      "path": "references/sources/legacy_generator_repair.py",
+      "git_blob": "aed1e8c4103917bb2fa70508e1c74ba8096cd305",
+      "used_as": "nonexecuted frozen reference bytes"
+    },
+    {
+      "path": "references/sources/step_projection.py",
+      "git_blob": "70023b431c4d5c8ccddbb625d43ee47c0a805041",
+      "used_as": "nonexecuted frozen reference bytes"
+    },
+    {
+      "path": "references/sources/train_projection.py",
+      "git_blob": "9ace4ae38b3af878c8a728b0f091cae82ac38d41",
+      "used_as": "nonexecuted frozen reference bytes"
+    },
+    {
+      "path": "references/sources/preflight_projection.py",
+      "git_blob": "6a6c86da37b3489988a3a447ce2fca14527254ea",
+      "used_as": "nonexecuted frozen reference bytes"
+    }
+  ],
+  "supervisor": {
+    "path": "run_priority_science_interface_bounded.py",
+    "git_blob": "0ab2855213bb6aab69ac68291968d9773a071420",
+    "bytes": 16544,
+    "lines": 294
+  },
+  "protocol": {
+    "path": "SCOPED_SCIENCE_INTERFACE_GATE_ZH.md",
+    "git_blob": "53255c16b4e7f3ee49ef57b01bcf88cbc76f8a20"
+  },
+  "interface_protocol": {
+    "path": "SCOPED_SCIENCE_AUDIT_ZH.md",
+    "git_blob": "dfef4e7328f037b5f32c33ef00fa54db03329373"
+  },
+  "prior_actual_static_ast": {
+    "git_blob": "e7a37b92cda81cb3b3a11c4f86e95446b529e499",
+    "scope": "main/support/metrics/common only; excludes new fixture and supervisor"
+  },
+  "reviews": {
+    "numeric_scope_repo": "28072346afd4e43f309e4986172c29a925f3ac00",
+    "fixture_repo": "06e4ff85662d52858d9e5f13d29b5118291f5afc",
+    "numeric_scope_theory": "f93584230de1fde25f0c042b8e449975800876f9"
+  },
+  "expected": {
+    "input_files": 17,
+    "reference_files": 12,
+    "ordinary_audit_module_files": 4,
+    "fixture_files": 1,
+    "cases": 20,
+    "success_cases": 5,
+    "rejection_cases": 15
+  },
+  "candidate_observation": {
+    "fixture_and_supervisor_ast_parsed": false,
+    "fixture_and_supervisor_imported": false,
+    "child_executions": 0,
+    "scientific_executions": 0,
+    "model_calls": 0,
+    "provider_calls": 0,
+    "references_compared_by": "JS text extraction compared all twelve exact reference Git pins against the frozen fixture; not Python AST or execution"
+  },
+  "run_owner": "root",
+  "first_execution_authorized_by_this_manifest": false,
+  "pre_execution_same_bytes_fix": {
+    "prior_fixture": "1739e45aa76753020488c846ad3055544ef9c038",
+    "prior_supervisor": "7eec29ad333fc5a341fb2326a047f1fa21d50bc1",
+    "fixture_bytes": 21381,
+    "fixture_lines": 370,
+    "delta": "Compile the same raw main source bytes whose identity equals both SOURCE_PINS and source_before; no exec_module or pyc load. Supervisor changes only that Git pin.",
+    "cohort_changed": false,
+    "resource_limits_changed": false,
+    "actual_python_ast_or_execution": false
+  }
+}

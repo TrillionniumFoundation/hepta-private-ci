@@ -1,0 +1,51 @@
+{
+  "schema": "hepta-priority-scoped-interface-supervisor-static-review-v1",
+  "reviewer": "repo_audit",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "disposition": "No remaining static blocker found in the reviewed supervisor/resource/publication contract.",
+  "source": {
+    "path": "run_priority_science_interface_bounded.py",
+    "git_blob": "7eec29ad333fc5a341fb2326a047f1fa21d50bc1",
+    "lines": 294,
+    "bytes": 16544,
+    "sha256": "d7879df706ec3c61183364f2c0d6fd0ccdb4347fff0bb5b74f460e879fc06e10",
+    "review": "full source read"
+  },
+  "protocol": {
+    "git_blob": "fab30ad98ee6b891e8601a1eb89ba31251000a14",
+    "review": "full 73-line text read"
+  },
+  "fixture": {
+    "git_blob": "1739e45aa76753020488c846ad3055544ef9c038",
+    "prior_full_static_review": "06e4ff85662d52858d9e5f13d29b5118291f5afc"
+  },
+  "checked": [
+    "All 17 fixed source/reference Git identities are checked from the exact bytes to be staged; per-source 256KiB and aggregate 1MiB input bounds are explicit.",
+    "The new ordinary-file snapshot is checked before launch. Original and staged input sets plus the executing runner snapshot are checked again after the child.",
+    "The child sets and records one CPU, nice15, AS1GiB, CPU8/9, CORE0, optimize0/isolated1 and all seven thread environment values before exec of the NumPy-dependent fixture.",
+    "The supervisor compares actual observed limits to the full fixed profile and does not install dependencies or pretend a version string establishes numeric validation.",
+    "Exactly the declared ordered 20 cases, five positive/fifteen refusal outcomes, fixture source identities and zero scientific/provider/Torch claims are required; exit0 alone is insufficient.",
+    "The process group is checked even after leader exit. A single cleanup deadline begins before the kill call; exception handling reuses that deadline and all waits clamp to its remainder.",
+    "15-second wall timing starts before input reads and includes staging, child, result validation, source rehashes, complete artifact inventory and initial receipt write. A post-write overrun forces failure and nonzero exit.",
+    "Artifacts are inventoried only after the scientific-free child is stopped. Each retained artifact must be a regular single-link file and its bytes are hashed.",
+    "The 16MiB final payload allowance reserves 2MiB for the inventory and 128KiB for the receipt. The large file graph is kept in a separately hashed inventory, not duplicated into the receipt.",
+    "Failures retain existing owned output; partial output is not promoted and does not silently trigger another run. The protocol calls the payload check final admission, not an instantaneous filesystem quota.",
+    "The 17-input map matches the previously read fixture's four audit source hashes plus twelve reference blobs and adds the exact fixture itself."
+  ],
+  "limitations": [
+    "No AST, candidate import, child launch, fixture execution, scientific computation, H request or provider call occurred in this review.",
+    "Resource enforcement and all twenty test results remain prospective until the parent's one frozen gate actually runs.",
+    "The address-space limit applies to the child; it does not impose an equivalent bound on parent hashing/output overhead.",
+    "Final output payload checks do not reserve filesystem quota or promise hard realtime cleanup. Failed receipt rewriting can occur after the success deadline.",
+    "Synthetic receipt/NPZ/PT bytes are not genuine scientific evidence; this gate never authenticates or reconstructs the lost original cloud outputs.",
+    "The outer caller must authenticate this runner's own Git identity and retain the actual invocation/exit/console evidence."
+  ],
+  "execution": {
+    "AST_runs": 0,
+    "candidate_imports": 0,
+    "child_runs": 0,
+    "science_runs": 0,
+    "provider_calls": 0,
+    "h_calls": 0
+  }
+}
