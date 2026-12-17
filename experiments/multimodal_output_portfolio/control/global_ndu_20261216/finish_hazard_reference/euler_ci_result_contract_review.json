@@ -1,0 +1,67 @@
+{
+  "schema": "hepta.independent-static-review.v1",
+  "reviewer": "/root/control_theory",
+  "subject": "MUNI Euler affine gate supervisor result-schema alignment",
+  "reviewed_sources": {
+    "supervisor": "b895e33be09501c8f502c0f758ec0f81ab2412a4",
+    "verifier": "c4ce51cd9055e1d44a549a50a71e8af62f8d344b",
+    "field": "88bef75c7ab8212c34de31d0f51cf3405f484c68",
+    "execution": "2e380e522a828b3a3d104eae350a8a2fe69c3ff2",
+    "budget": "a98a8f811ffd4295b7ae9dc4b674e40a09a74356",
+    "gate_protocol": "f9fe6e6485c9c11b3eb889249f8cce73105955f2"
+  },
+  "scope": {
+    "complete_verifier_text_read": true,
+    "supervisor_validation_and_report_helpers_read": true,
+    "algorithm_or_cohort_mutation": false,
+    "candidate_imported": false,
+    "candidate_executed": false,
+    "torch_executed": false,
+    "natural_model_executed": false,
+    "process_resource_supervision_review": "separately assigned to /root/repo_audit; not claimed here"
+  },
+  "status": "no_remaining_static_schema_blocker",
+  "checks": [
+    {
+      "check": "top_level",
+      "finding": "Schema, engineering-only flags, source names and before/after identity records, exact Python/Torch runtime and all five ordered groups align with the verifier."
+    },
+    {
+      "check": "paid_field",
+      "finding": "Four profiles cover ten declared queries. FieldSession.seal retains status=open in this raw API group. Queries, last-segment cached update counts, B64 sample counts and zero output/policy calls match."
+    },
+    {
+      "check": "budget_profiles",
+      "finding": "Independent integer topology kmax=min(S-1,(B-init-field-output)//(policy+field)) yields kmax=(3,1,0,0,1,1,2). Fifteen terminal rows and five nondegenerate forced paths match."
+    },
+    {
+      "check": "fees",
+      "finding": "Offline fees 1/50+(K+1)*3/200 and online fees 1/40+(k+1+policy_calls)/100 agree with fixed PRICES. Offline actual work remains separate from online inference cap."
+    },
+    {
+      "check": "forced_paths",
+      "finding": "Scripted paths have zero selected log probability. Nondegenerate forced paths have K*log(3/4), with no invented forced terminal policy factor."
+    },
+    {
+      "check": "fixed_plans",
+      "finding": "Complete grids 1,7,25 use exactly steps field calls, steps Euler updates, one output transform and zero policy callbacks; actual work=3+2*steps."
+    },
+    {
+      "check": "failures",
+      "finding": "Six execution failures retain exactly specified CFG started/returned/completed counters and one prefix; fee rejection precedes report mutation; changed precision fails before paid field and policy."
+    },
+    {
+      "check": "domains",
+      "finding": "All fifteen exact names and order match eight constructor, two batch, three CPU precision, and two CUDA guard-only cases."
+    },
+    {
+      "check": "aggregate_dispatches",
+      "finding": "Report counts are 20 paid +30 banks +54 online +26 nondegenerate +66 fixed +6 failed =202. This is only the collected adapter-probe dispatch count, excluding separate upstream reference model calls."
+    }
+  ],
+  "limitations": [
+    "Static comparison does not establish an actual Torch pass or natural MUNI correctness.",
+    "Expected stdout/result identities and actual runtime resource enforcement remain subject to the unique authorized CI execution.",
+    "The natural asset/quality/scorer admission and future training are outside this engineering fixture."
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "schema": "hepta-muni-affine-ci-independent-static-review-v1",
+  "source_bindings": [
+    {
+      "role": "supervisor",
+      "git_blob": "b895e33be09501c8f502c0f758ec0f81ab2412a4",
+      "bytes": 24816,
+      "sha256": "0e3ba958dfb7a8942d52a5b186437763cd05a506868e5861bd89f4a14bc2c179"
+    },
+    {
+      "role": "workflow",
+      "git_blob": "f7c1d58572b46bdd5a0ee174ab865874a88565e2",
+      "bytes": 11481,
+      "sha256": "583bcf7fdf5e04b54a5cd30b9cad584927d3dafc0450066d7228f4c2ea173566"
+    },
+    {
+      "role": "RUN",
+      "git_blob": "06b6f7aeb216f5989eb31549e53b16c299b44349",
+      "bytes": 11302,
+      "sha256": "281aea9b57906008992d69b988b778f5326ff72020519f032eabc38bebf8b010"
+    }
+  ],
+  "producer_static_receipt": "1ab5ef3e03128b1a43d78c7dcd7cd585ddf91705",
+  "reviewed_scope": {
+    "supervisor": "Complete 417-line prior candidate plus complete final nice=15 delta; final 419 lines.",
+    "workflow": "Complete 219-line candidate, unchanged in final revision.",
+    "manifest": "Complete prospective 18-source manifest and final nice/identity delta.",
+    "verifier": "Result schema and cohort expectations checked against supplied reviewed verifier contract; this review does not claim a second full independent review or execution of the entire verifier."
+  },
+  "verdict": "no blocking static issue found",
+  "findings": [
+    "New trigger path and workflow are distinct from the prior FINISH gate. Checkout binds GITHUB_SHA, source trigger Git blob and exact content pins; no previous gate is substituted as evidence for this adapter.",
+    "All Python entrypoints use isolated -I without -O. Workflow inline programs, supervisor module/main and child verification guard optimization; launcher and result expose optimize=0.",
+    "Installation creates a fresh venv and uses the unchanged hash-locked CPU wheels, --isolated --require-hashes --no-deps --only-binary with retries 0 and one shared 240-second deadline for four commands. Installed wheel version/hash set is checked.",
+    "The bounded child applies one CPU affinity, nice 15, 4 GiB address space, CPU soft/hard 90/100 seconds and no core dumps before same-PID exec; parent validates observed PID, affinity, nice and limits. Imports are inside the child budget.",
+    "On timeout or surviving descendants the original process group receives SIGKILL even if the leader has exited. Reaping and absence have a separate <=5-second cleanup allowance; unverified cleanup or unexpected live descendants fails.",
+    "Parent validates actual result schema, five ordered groups, source-before/after identities, engineering-only scope, complete counts, fees, budgets, all legal online terminals, retained failures and exact domain-rejection names.",
+    "Independent arithmetic gives 20 paid-field probe dispatches + 110 bank/online dispatches + 66 complete fixed-baseline dispatches + 6 retained-failure starts = 202. Seven budget profiles yield 15 scripted terminals and five nondegenerate forced paths.",
+    "The workflow invokes actual repository just 1.51.0 fmt --base b99de85284d9418af4c71a46c7bc0e14bdbfc6f1 from codex-rs and git diff --exit-code. This is not represented as experimental files having a Ruff owner.",
+    "Always-run inventory preserves failures and verifies 18 source snapshots, including hidden workflow. Upload includes hidden files. The inventory correctly leaves actual_uploaded_zip_verified false until an independent downloaded ZIP member/byte/hash audit."
+  ],
+  "limits": [
+    "This is static review of prospective execution. No Torch import, affine gate, model call, install, CI dispatch or scientific trial occurred in this review.",
+    "Supervisory wall deadlines and process-group cleanup are operating-system observations, not a hard real-time or arbitrary-descendant isolation proof.",
+    "Engineering probe coverage does not establish natural MUNI quality, training benefit, actual model checkpoint admission or a general NDU controller.",
+    "Runtime source/environment/fixture evidence and a complete downloaded artifact remain required after the parent triggers the unique gate."
+  ],
+  "execution": {
+    "torch_imports": 0,
+    "model_calls": 0,
+    "gate_runs": 0,
+    "CI_runs_triggered": 0,
+    "refs_updated": 0
+  }
+}

@@ -1,0 +1,52 @@
+--- supervisor_b895e33.py
++++ muni_euler_ci_supervisor.py
+@@ -100,7 +100,8 @@
+                PYTHONDONTWRITEBYTECODE="1", PYTHONNOUSERSITE="1")
+     record = dict(name=name, argv=list(map(str, argv)), state="starting", wall_timeout=False,
+                   requested_limits=LIMITS if bounded else {"cpu_affinity_count": 1},
+-                  requested_cpu=chosen_cpu, thread_environment=THREADS, cuda_visible_devices="")
++                  requested_cpu=chosen_cpu, thread_environment=THREADS, cuda_visible_devices="",
++                  deadline_budget_seconds=deadline-started)
+     write_json(record_path, record)
+     launch_path = out/(name+".launch.json")
+     write_json(launch_path, dict(cpu=chosen_cpu, bounded=bounded, limits_path=str(limits_path.resolve())))
+@@ -159,7 +160,6 @@
+             if status is not None:
+                 process.returncode = record["returncode"]
+     finally:
+-        record["wall_seconds"] = time.monotonic()-started
+         if usage is not None:
+             record["rusage"] = dict(user_seconds=usage.ru_utime, system_seconds=usage.ru_stime,
+                 max_rss_kib_linux=usage.ru_maxrss, max_rss_bytes_linux=usage.ru_maxrss*1024,
+@@ -169,6 +169,10 @@
+             record["child_limits_observed"] = read_json(limits_path)
+         record["log_files"] = {suffix: identity((out/(name+suffix)).read_bytes())
+             for suffix in (".stdout", ".stderr") if (out/(name+suffix)).exists()}
++        finished = time.monotonic()
++        record["wall_seconds"] = finished-started
++        record["deadline_exceeded_at_final_observation"] = finished > deadline
++        record["wall_timeout"] = record["wall_timeout"] or record["deadline_exceeded_at_final_observation"]
+         record["passed"] = (record["state"] == "finished" and record.get("returncode") == 0 and not record["wall_timeout"]
+             and record.get("owned_group_absent") is True and not record.get("unexpected_live_group_after_leader", False))
+         write_json(record_path, record)
+@@ -365,7 +369,7 @@
+         if args.phase == "install":
+             if args.venv.exists():
+                 raise FileExistsError("installation requires a fresh venv")
+-            deadline = time.monotonic()+240
++            deadline = started+240
+             commands = [
+                 ("install_venv", [sys.executable, "-I", "-m", "venv", str(args.venv)]),
+                 ("install_wheels", [str(python), "-I", "-m", "pip", "--isolated", "install", "--no-input",
+@@ -407,6 +411,11 @@
+     except Exception as error:
+         receipt.update(status="failed", final_identity_error=str(error))
+     receipt["wall_seconds"] = time.monotonic()-started
++    if args.phase == "install":
++        receipt["wall_limit_seconds"] = 240
++        receipt["wall_limit_exceeded"] = receipt["wall_seconds"] > 240
++        if receipt["wall_limit_exceeded"]:
++            receipt.update(status="failed", final_wall_error="complete installation phase exceeded 240 seconds")
+     write_json(receipt_path, receipt)
+     print(json.dumps(dict(phase=args.phase, status=receipt["status"], receipt=str(receipt_path))))
+     return 0 if receipt["status"] == "passed" else 1

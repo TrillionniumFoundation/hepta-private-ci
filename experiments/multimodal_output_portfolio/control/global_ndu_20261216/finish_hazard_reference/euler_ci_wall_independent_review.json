@@ -1,0 +1,33 @@
+{
+  "schema": "hepta-static-delta-review-v1",
+  "reviewer": "repo_audit",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "prior_complete_review_git_blob": "9672b66305266fb5f01d54eb0b5e406950694ca9",
+  "scope": "Read the complete supplied strict-wall diff and its command/finalization/install surrounding source; compare the final RUN manifest with the previously reviewed manifest. No child, installation, Torch, oracle, HIA or scientific execution.",
+  "objects": {
+    "diff": "d29bdc8e4f0f2ad6182d8f26f9f452d097016f78",
+    "prior_supervisor": "b895e33be09501c8f502c0f758ec0f81ab2412a4",
+    "final_supervisor": "5bf14cd9ad825f1d6eae4b46482d6cd8563b6047",
+    "final_RUN": "09ad84fc57792233e66e4b6d347ecc1d27608973",
+    "unchanged_workflow": "f7c1d58572b46bdd5a0ee174ab865874a88565e2"
+  },
+  "source_identity": {
+    "bytes": 25385,
+    "sha256": "0e1f2a5c9da354c2653d2f4962e0c72225275448c3d81486247b085874b221f2",
+    "line_count": 428
+  },
+  "findings": [
+    "The final monotonic observation occurs after child-limit and stdout/stderr identity reads; a final observation beyond the absolute command deadline makes wall_timeout true and passed false even when wait4 reported exit zero before the loop's deadline branch.",
+    "The existing process-group cleanup and absence requirement remain. Cleanup cannot convert an observed late completion to a pass.",
+    "The single installation deadline now starts at the installation phase start before manifest/source verification. The same deadline is passed to all four install commands.",
+    "The installation phase performs its final elapsed-time check after wheel and final input identity checks. Elapsed time above 240 seconds makes the phase failed.",
+    "Only the supervisor file pin changes among the 18 source pins. The workflow, limits, cohorts, result schema, tolerances and wheel lock are unchanged."
+  ],
+  "changed_source_pins": [
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/muni_euler_ci_supervisor.py"
+  ],
+  "qualification": "These checks make the observed acceptance decision fail closed at the declared deadline. They are not a claim of hard real-time OS scheduling; final receipt serialization and emergency cleanup are reporting/termination work and cannot establish a successful late child.",
+  "disposition": "no_static_blocker_found",
+  "new_execution_count": 0,
+  "gate_execution_result": "pending; not inferred from static review"
+}
