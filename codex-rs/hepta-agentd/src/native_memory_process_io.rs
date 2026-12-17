@@ -4,21 +4,24 @@
 mod custody;
 
 use std::process::ExitStatus;
-use std::process::Stdio;
 use std::time::Duration;
 use std::time::Instant;
 
 use custody::ProcessCustody;
 use std::io::Read;
 use std::io::Write;
-use std::os::fd::AsFd;
 use std::process::Child;
 use std::process::Command;
 use std::thread;
 
-use rustix::fs::OFlags;
-use rustix::fs::fcntl_getfl;
-use rustix::fs::fcntl_setfl;
+#[cfg(unix)]
+#[path = "native_memory_process_unix_pipes.rs"]
+mod pipes;
+#[cfg(windows)]
+#[path = "native_memory_process_windows_pipes.rs"]
+mod pipes;
+
+use pipes::Pipes;
 
 use codex_hepta_types::Digest32;
 
@@ -72,10 +75,11 @@ pub(crate) fn execute(
         .env("HF_HUB_OFFLINE", "1")
         .env("TRANSFORMERS_OFFLINE", "1")
         .env("TOKENIZERS_PARALLELISM", "false")
-        .env("OMP_NUM_THREADS", "2")
-        .stdin(Stdio::piped())
-        .stdout(Stdio::piped())
-        .stderr(Stdio::piped());
+        .env("OMP_NUM_THREADS", "2");
+    #[cfg(unix)]
+    let pipes = Pipes::configure(&mut command);
+    #[cfg(windows)]
+    let pipes = Pipes::configure(&mut command)?;
     if cancellation.is_cancelled() {
         return Err("native owner is closed".to_string());
     }
@@ -91,6 +95,9 @@ pub(crate) fn execute(
         return Err("worker deadline expired before spawn".to_string());
     }
     let pid = custody.spawn(&mut command)?;
+    // Command owns its original Stdio handles. Close those parent copies now;
+    // only the real child and its descendants may retain the child endpoints.
+    drop(command);
     let child = custody.child.as_mut().ok_or("worker handle absent")?;
     let mut io = communicate(
         child,
@@ -98,6 +105,7 @@ pub(crate) fn execute(
         cancellation,
         deadline,
         &mut custody.wait_failed,
+        pipes,
     );
     let cleanup = custody.finish();
     if cleanup.status.is_some() {
@@ -197,22 +205,16 @@ fn communicate(
     cancellation: &tokio_util::sync::CancellationToken,
     deadline: Instant,
     wait_failed: &mut bool,
+    pipes: Pipes,
 ) -> ProcessIo {
     let mut result = ProcessIo::default();
-    let (Some(stdin), Some(mut stdout), Some(mut stderr)) =
-        (child.stdin.take(), child.stdout.take(), child.stderr.take())
-    else {
-        result.failure = Some("worker pipe absent".to_string());
-        return result;
-    };
-    for fd in [stdin.as_fd(), stdout.as_fd(), stderr.as_fd()] {
-        let configured =
-            fcntl_getfl(fd).and_then(|flags| fcntl_setfl(fd, flags | OFlags::NONBLOCK));
-        if let Err(error) = configured {
-            result.failure = Some(format!("worker pipe nonblocking setup failed: {error}"));
+    let (stdin, mut stdout, mut stderr) = match pipes.into_io(child) {
+        Ok(handles) => handles,
+        Err(error) => {
+            result.failure = Some(error);
             return result;
         }
-    }
+    };
     let mut stdin = Some(stdin);
     let mut written = 0;
     loop {
@@ -371,3 +373,7 @@ fn read_pipe(reader: &mut impl Read, output: &mut Vec<u8>) -> std::io::Result<Re
         Err(error) => Err(error),
     }
 }
+
+#[cfg(all(test, windows))]
+#[path = "native_memory_process_windows_tests.rs"]
+mod tests;

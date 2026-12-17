@@ -113,6 +113,13 @@ rustix = { workspace = true, features = ["fs"] }
 [target.'cfg(windows)'.dependencies]
 codex-utils-path = { workspace = true }
 winapi-util = { workspace = true }
+windows-sys = { version = "0.52", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Storage_FileSystem",
+    "Win32_System_IO",
+    "Win32_System_Pipes",
+] }
 
 [target.'cfg(target_os = "linux")'.dependencies]
 hepta-control-core = { path = "../../apps/hepta-control-ui/rust/core", optional = true }

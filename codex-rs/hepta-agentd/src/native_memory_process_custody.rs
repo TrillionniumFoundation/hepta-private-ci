@@ -221,7 +221,7 @@ impl<'a> ProcessCustody<'a> {
         let mut slots = self
             .table
             .lock()
-            .unwrap_or_else(|poisoned| poisoned.into_inner());
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
         slots[index] = replacement;
         cleanup
     }
@@ -240,6 +240,10 @@ impl Drop for ProcessCustody<'_> {
     }
 }
 
-#[cfg(test)]
+#[cfg(all(test, unix))]
 #[path = "native_memory_process_custody_tests.rs"]
+mod tests;
+
+#[cfg(all(test, windows))]
+#[path = "native_memory_process_windows_custody_tests.rs"]
 mod tests;

@@ -147,5 +147,6 @@ fn native_memory_cancellation_during_final_guard_refuses_child_spawn() {
     assert!(!directory.join("process.json").exists());
 }
 
+#[cfg(unix)]
 #[path = "native_memory_process_pipe_tests.rs"]
 mod pipe_tests;

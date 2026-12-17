@@ -1,38 +1,45 @@
 //! Fresh local process invocation; no retries or model persistence.
 //!
-//! Unix uses bounded nonblocking pipe I/O and retained Child custody.
-//! The non-Unix implementation below preserves the pre-existing behavior;
-//! its blocking pipe joins remain an explicit platform qualification gap.
+//! Unix and Windows share bounded nonblocking pipe I/O and retained Child
+//! custody. Other platforms retain the pre-existing implementation below;
+//! their blocking joins remain an explicit platform qualification gap.
 
 #[cfg(unix)]
-#[path = "native_memory_process_unix.rs"]
+#[path = "native_memory_process_io.rs"]
 mod unix;
 
 #[cfg(unix)]
 pub(super) use unix::execute;
 
-#[cfg(not(unix))]
+#[cfg(windows)]
+#[path = "native_memory_process_io.rs"]
+mod windows;
+
+#[cfg(windows)]
+pub(super) use windows::execute;
+
+#[cfg(not(any(unix, windows)))]
 use std::io::Read;
-#[cfg(not(unix))]
+#[cfg(not(any(unix, windows)))]
 use std::io::Write;
-#[cfg(not(unix))]
+#[cfg(not(any(unix, windows)))]
 use std::process::Command;
-#[cfg(not(unix))]
+#[cfg(not(any(unix, windows)))]
 use std::process::Stdio;
-#[cfg(not(unix))]
+#[cfg(not(any(unix, windows)))]
 use std::thread;
-#[cfg(not(unix))]
+#[cfg(not(any(unix, windows)))]
 use std::time::Duration;
-#[cfg(not(unix))]
+#[cfg(not(any(unix, windows)))]
 use std::time::Instant;
 
-#[cfg(not(unix))]
+#[cfg(not(any(unix, windows)))]
 use codex_hepta_types::Digest32;
 
-#[cfg(not(unix))]
+#[cfg(not(any(unix, windows)))]
 use crate::native_memory_types::NativeMemoryModelConfigV1;
 
-#[cfg(not(unix))]
+#[cfg(not(any(unix, windows)))]
 pub(super) fn execute(
     config: &NativeMemoryModelConfigV1,
     input: Vec<u8>,
@@ -173,6 +180,6 @@ pub(super) fn execute(
     Ok(output)
 }
 
-#[cfg(all(test, unix))]
+#[cfg(all(test, any(unix, windows)))]
 #[path = "native_memory_process_tests.rs"]
 mod tests;
