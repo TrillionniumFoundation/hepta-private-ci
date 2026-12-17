@@ -1,0 +1,147 @@
+name: NDU polynomial cotangent engineering
+
+on:
+  push:
+    branches:
+      - research/ndu-controlled-generation-20261213
+    paths:
+      - experiments/multimodal_output_portfolio/control/global_ndu_20261216/polynomial_cotangent/RUN_20261216.json
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ndu-polynomial-cotangent-engineering
+  cancel-in-progress: false
+
+jobs:
+  first-order-cpu:
+    if: github.repository == 'TrillionniumFoundation/hepta-private-ci'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      NUMEXPR_NUM_THREADS: '1'
+      CUDA_VISIBLE_DEVICES: ''
+      PYTHONUNBUFFERED: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      NDU_COTANGENT: experiments/multimodal_output_portfolio/control/global_ndu_20261216/polynomial_cotangent
+      NDU_CE: experiments/multimodal_output_portfolio/control/global_ndu_20261216/controlled_ce_approximation
+      NDU_RESET: experiments/multimodal_output_portfolio/control/renewal/torch_adapter_20261216
+    steps:
+      - name: Read the exact source commit
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+          fetch-tags: false
+          lfs: false
+          submodules: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /experiments/multimodal_output_portfolio/control/global_ndu_20261216/polynomial_cotangent/
+            /experiments/multimodal_output_portfolio/control/global_ndu_20261216/controlled_ce_approximation/
+            /experiments/multimodal_output_portfolio/control/global_ndu_20261216/polynomial_moments/polynomial_moments.py
+            /experiments/multimodal_output_portfolio/control/renewal/torch_adapter_20261216/adapter.py
+            /experiments/multimodal_output_portfolio/control/renewal/torch_adapter_20261216/requirements_cpu.lock
+            /experiments/multimodal_output_portfolio/control/renewal/reset_gap_law.py
+      - name: Set the pinned CPython version
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: '3.12.16'
+          architecture: x64
+          check-latest: false
+      - name: Check source identities and preserve inputs
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, shutil
+          from pathlib import Path
+          root = Path(os.environ["NDU_COTANGENT"])
+          manifest_path = root / "RUN_20261216.json"
+          manifest = json.loads(manifest_path.read_text())
+          out = Path(os.environ["RUNNER_TEMP"]) / "ndu-polynomial-engineering"
+          out.mkdir()
+          for name, expected in manifest["files"].items():
+              path = Path(name)
+              raw = path.read_bytes()
+              observed = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+              assert observed == expected, name
+              target = out / "source" / path
+              target.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copy2(path, target)
+          shutil.copy2(manifest_path, out / "RUN_20261216.json")
+          (out / "execution_identity.json").write_text(json.dumps({
+              "commit": os.environ["GITHUB_SHA"], "run_id": os.environ["GITHUB_RUN_ID"],
+              "attempt": os.environ["GITHUB_RUN_ATTEMPT"], "scope": manifest["scope"]
+          }, indent=2) + "\n")
+          print("Pinned source identities verified; no scientific data opened.")
+          PY
+      - name: Install exact official CPU wheels
+        timeout-minutes: 5
+        shell: bash
+        run: |
+          python -m venv "$RUNNER_TEMP/ndu-polynomial-venv"
+          timeout --signal=TERM --kill-after=10s 240s \
+            "$RUNNER_TEMP/ndu-polynomial-venv/bin/python" -m pip --isolated \
+            install --no-input --disable-pip-version-check --no-cache-dir \
+            --only-binary=:all: --no-deps --require-hashes --retries 0 --timeout 30 \
+            --report "$RUNNER_TEMP/ndu-polynomial-engineering/install_report.json" \
+            -r "$NDU_RESET/requirements_cpu.lock"
+          "$RUNNER_TEMP/ndu-polynomial-venv/bin/python" -m pip check
+          "$RUNNER_TEMP/ndu-polynomial-venv/bin/python" -m pip freeze --all >"$RUNNER_TEMP/ndu-polynomial-engineering/pip_freeze.txt"
+      - name: Execute bounded polynomial and joint-law checks
+        shell: bash
+        run: |
+          set +e
+          timeout --signal=TERM --kill-after=10s 120s \
+            "$RUNNER_TEMP/ndu-polynomial-venv/bin/python" "$NDU_COTANGENT/verify_cotangents.py" \
+            --output "$RUNNER_TEMP/ndu-polynomial-engineering/result.json" \
+            >"$RUNNER_TEMP/ndu-polynomial-engineering/test.stdout" \
+            2>"$RUNNER_TEMP/ndu-polynomial-engineering/test.stderr"
+          ndu_exit=$?
+          cat "$RUNNER_TEMP/ndu-polynomial-engineering/test.stdout"
+          cat "$RUNNER_TEMP/ndu-polynomial-engineering/test.stderr"
+          exit "$ndu_exit"
+      - name: Execute bounded controlled CE checks
+        shell: bash
+        run: |
+          set +e
+          timeout --signal=TERM --kill-after=10s 60s \
+            "$RUNNER_TEMP/ndu-polynomial-venv/bin/python" "$NDU_CE/verify_controlled_ce.py" \
+            --output "$RUNNER_TEMP/ndu-polynomial-engineering/controlled_ce_result.json" \
+            >"$RUNNER_TEMP/ndu-polynomial-engineering/ce.stdout" \
+            2>"$RUNNER_TEMP/ndu-polynomial-engineering/ce.stderr"
+          ndu_ce_exit=$?
+          cat "$RUNNER_TEMP/ndu-polynomial-engineering/ce.stdout"
+          cat "$RUNNER_TEMP/ndu-polynomial-engineering/ce.stderr"
+          if [ -f "$RUNNER_TEMP/ndu-polynomial-engineering/controlled_ce_result.json" ]; then
+            "$RUNNER_TEMP/ndu-polynomial-venv/bin/python" - <<'PY'
+          import json, os
+          from pathlib import Path
+          path = Path(os.environ["RUNNER_TEMP"]) / "ndu-polynomial-engineering/controlled_ce_result.json"
+          d = json.loads(path.read_text())
+          keys = ("status", "scope", "cohort", "python", "numpy", "source_sha256",
+                  "thread_environment", "wall_seconds", "failure", "scientific_trial",
+                  "training_updates", "random_draws", "torch_executed", "sample_stability_counterexample")
+          out = {k: d[k] for k in keys}
+          out["case_statuses"] = [row["status"] for row in d["cases"]]
+          out["failed_cases"] = [row for row in d["cases"] if row["status"] != "passed"]
+          out["full_result_preserved_in_artifact"] = True
+          print(json.dumps(out, indent=2, allow_nan=False))
+          PY
+          fi
+          exit "$ndu_ce_exit"
+      - name: Preserve source, results and failure logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ndu-polynomial-cotangent-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ndu-polynomial-engineering/
+          if-no-files-found: warn
+          retention-days: 30
+          compression-level: 6
+          overwrite: false
