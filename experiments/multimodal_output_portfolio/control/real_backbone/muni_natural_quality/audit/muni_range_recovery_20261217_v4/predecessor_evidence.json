@@ -1,0 +1,92 @@
+{
+  "schema": "hepta-muni-range-v3-failure-v1",
+  "job_id": "1a2833ba86f-774e-12c2",
+  "status": {
+    "at_unix_ms": 1797498991031,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 4,
+    "job_id": "1a2833ba86f-774e-12c2",
+    "launch_nonce": "c287a986f804f839321b12a2721985c9",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 13690,
+        "stored": 13690
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "receipt_file": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-cloud-v2-20261214-v1/muni-checkpoint-root-20261214-v1/restoration_20261217_v3/restoration.json",
+    "sha256": "1d51603637b2ec4935629252ae1dc78dd67b68f1a3fad1cb77479d3fdff150a0",
+    "bytes": 9355,
+    "version": "66306:47011133:9355:1797498990971966882:1797498990971966882"
+  },
+  "independent_full_prefix": {
+    "metadata": {
+      "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gid": 1000,
+      "link_count": 1,
+      "metadata_platform": "linux",
+      "mode": 384,
+      "uid": 1000,
+      "xattr_names": [],
+      "xattr_sha256": {}
+    },
+    "mode": 384,
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-cloud-v2-20261214-v1/muni-checkpoint-root-20261214-v1/cache/muni_poe.pth.restore_20261217_v1.partial",
+    "sha256": "6fe03b501d6fc1ab1b8981b67971ca96d898040f78a10262cddba5768f98eaa3",
+    "size": 797966336,
+    "version": "66306:47928127:797966336:1797498938184497014:1797498938184497014"
+  },
+  "log_bytes": {
+    "stdout": 13690,
+    "stderr": 0
+  },
+  "read_offsets": [
+    0,
+    8192,
+    13690
+  ],
+  "transport_observation_error_original_payload": "{\"resultType\":\"complete\",\"content\":[{\"type\":\"text\",\"text\":\"remote helper on rog-ts failed with 255\\nstdout:\\n\\nstderr:\\nConnection closed by 10.77.0.1 port 22\"}],\"isError\":true}",
+  "earlier_original_status": {
+    "audit_recorded": true,
+    "backend": "systemd",
+    "job_id": "1a2833ba86f-774e-12c2",
+    "state": "running",
+    "systemd": {
+      "ActiveState": "active",
+      "Description": "Hepta Runtime job 1a2833ba86f-774e-12c2 c287a986f804f839321b12a2721985c9",
+      "ExecMainCode": "0",
+      "ExecMainPID": "73150",
+      "ExecMainStatus": "0",
+      "InvocationID": "19dde53a6bde43f5844735a1b2395c0b",
+      "LoadState": "loaded",
+      "Result": "success",
+      "SubState": "running"
+    }
+  },
+  "new_scientific_execution": false
+}
