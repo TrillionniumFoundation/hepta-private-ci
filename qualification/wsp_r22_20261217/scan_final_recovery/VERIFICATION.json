@@ -1,0 +1,384 @@
+{
+  "C_rule": {
+    "fixed_lr": 0.001,
+    "fixed_steps": 300,
+    "old_EM_drop_allowance": 0.005,
+    "old_EM_floor": 0.992,
+    "original_fallback_included": true,
+    "priority": [
+      "max C new EM",
+      "max C old EM",
+      "min steps",
+      "min learning rate"
+    ]
+  },
+  "F_rematerialization": "retained exact 257 final F32 words; missing delta archive not recovered",
+  "F_result": {
+    "bytes": 7414,
+    "sha256": "3f504e166aa5c749e1505c9e1b11b33479caa66a59e78c4af0e21760351d8aec"
+  },
+  "checks": [
+    "fixed SHA: recovered/shared/F_started.json",
+    "fixed SHA: recovered/execution_v1/EXECUTION_BINDING.json",
+    "fixed SHA: recovered/source_v2/SOURCE_SEAL.json",
+    "fixed SHA: recovered/source_v2/selection_64.json",
+    "fixed SHA: recovered/source_v2/read_final_original.py",
+    "fixed SHA: recovered/source_v2/read_final_words.py",
+    "fixed SHA: recovered/attempt_v1/evidence/F_RESULT.json",
+    "fixed SHA: recovered/attempt_v1/evidence/COMPLETE.json",
+    "fixed SHA: recovered/attempt_v1/OWNER_RECEIPT.json",
+    "fixed SHA: recovered/original_H_job/request.json",
+    "fixed SHA: recovered/original_H_job/stdout.log",
+    "all recovered file bytes match recorded native/Git identities",
+    "retrieval manifest declares zero scientific executions",
+    "original eight archive descriptors retained exactly",
+    "selection is the original C-only 64-cell freeze",
+    "selection commit retained",
+    "upstream/base/direct/program identities retained",
+    "all eight archives and nineteen public input identities bound",
+    "all retrieved source files match the sealed source table",
+    "source seal and binding agree",
+    "plan byte chain",
+    "admission byte chain",
+    "root_review byte chain",
+    "management proof byte chain",
+    "actual runtime profile recorded separately from historical replay",
+    "retained reader patch is the exact unified diff",
+    "sha and manifest AST unchanged",
+    "entire scoring suffix AST unchanged",
+    "module-level code except documented docstring unchanged",
+    "retained public child canonical and exactly 257 words",
+    "raw reader stdout equals retained F result",
+    "all ten frozen labels and eight unique identities",
+    "F result uses the original freeze and batch",
+    "all predetermined paired counts, EM, repairs and old-task regressions reconcile",
+    "shared marker binds this execution and the original formal key",
+    "scientific COMPLETE binds raw result and shared gate",
+    "owner accepted timely exit with no forced cleanup",
+    "owner/worker exact byte linkage",
+    "original H request matches retained execution request",
+    "authoritative original H terminal success",
+    "original H 199-byte stdout binds successful owner receipt",
+    "H owner and scientific worker PID linkage",
+    "C populations remain distinct from F"
+  ],
+  "costs": {
+    "author_LLM_discovery_cost_included": false,
+    "configured_threads": 2,
+    "gradient_training_total_cost_recomputed_here": false,
+    "maxrss_KiB": 174124,
+    "owner_elapsed_seconds": 61.513094919966534,
+    "reader_wall_seconds": 60.28793690004386,
+    "runtime_threadpool_count_independently_queried": false,
+    "worker_CPU_seconds": 120.375252426
+  },
+  "fresh_independent_holdout": false,
+  "model_forward_calls_in_this_verifier": 0,
+  "new_F_evaluations": 0,
+  "original_F_job_id": "1a27e9673ac-10ced-20f68",
+  "original_idempotency_key": "wsp-r21-scan-final64-finalwords-20261216-5177-v2",
+  "original_request_digest": "75a17bfdb12a5a09b64f8e4ef492a3089d458f0e426b90a532bbeb0330b43b14",
+  "restored_sealed_source_files": [
+    "AMENDMENT.zh-CN.md",
+    "binding.py",
+    "child_words.py",
+    "common.py",
+    "CONTRACT.json",
+    "pidfd_libc.py",
+    "PREVIOUS_REPLAY_RECEIPT.json",
+    "read_final_original.py",
+    "read_final_words.py",
+    "reader_materialization.patch",
+    "run_owner.py",
+    "runtime_metadata.py",
+    "selection_64.json",
+    "STATIC_SOURCE_REVIEW.json",
+    "worker.py"
+  ],
+  "schema": "hepta.scan.final64.retained_verification.v1",
+  "scope": "Retained byte/identity/arithmetic audit; no model import, prediction or evaluator execution",
+  "sealed_source_files_not_materialized_in_this_bundle": [
+    "admit.py",
+    "MANAGEMENT_PROOF_TEMPLATE.json",
+    "materialize.py",
+    "ORIGINAL_PREFLIGHT_REQUEST.json",
+    "PLAN_TEMPLATE.json",
+    "PUBLIC_CHILD_ORIGINAL.json",
+    "ROOT_REVIEW_TEMPLATE.json",
+    "stage_source.py",
+    "UPSTREAM_TREE.json"
+  ],
+  "table": [
+    {
+      "C_new_correct": 0,
+      "C_new_n": 2569,
+      "C_old_correct": 997,
+      "C_old_n": 1000,
+      "F_new_correct": 0,
+      "F_new_n": 2568,
+      "F_old_broken": 0,
+      "F_old_correct": 996,
+      "F_old_n": 1000,
+      "changed_parameters": 0,
+      "frozen_choice": "original",
+      "label": "original",
+      "paired_new_vs_direct": {
+        "both": 0,
+        "direct_only": 2563,
+        "neither": 5,
+        "other_only": 0
+      },
+      "paired_old_vs_direct": {
+        "both": 996,
+        "direct_only": 0,
+        "neither": 4,
+        "other_only": 0
+      },
+      "params_sha256": "9cee872c639d5d419cf759c9cff80ec86462b5533fdb64252220efd0a93126bc"
+    },
+    {
+      "C_new_correct": 2565,
+      "C_new_n": 2569,
+      "C_old_correct": 997,
+      "C_old_n": 1000,
+      "F_new_correct": 2563,
+      "F_new_n": 2568,
+      "F_old_broken": 0,
+      "F_old_correct": 996,
+      "F_old_n": 1000,
+      "changed_parameters": 257,
+      "frozen_choice": "direct",
+      "label": "direct",
+      "paired_new_vs_direct": {
+        "both": 2563,
+        "direct_only": 0,
+        "neither": 5,
+        "other_only": 0
+      },
+      "paired_old_vs_direct": {
+        "both": 996,
+        "direct_only": 0,
+        "neither": 4,
+        "other_only": 0
+      },
+      "params_sha256": "6c9bc3bdaf347dfb6c868a71f17506bea58ab51f82707f236692604dc34198a0"
+    },
+    {
+      "C_new_correct": 0,
+      "C_new_n": 2569,
+      "C_old_correct": 997,
+      "C_old_n": 1000,
+      "F_new_correct": 0,
+      "F_new_n": 2568,
+      "F_old_broken": 0,
+      "F_old_correct": 996,
+      "F_old_n": 1000,
+      "changed_parameters": 0,
+      "frozen_choice": "original",
+      "label": "experience65/full/C",
+      "paired_new_vs_direct": {
+        "both": 0,
+        "direct_only": 2563,
+        "neither": 5,
+        "other_only": 0
+      },
+      "paired_old_vs_direct": {
+        "both": 996,
+        "direct_only": 0,
+        "neither": 4,
+        "other_only": 0
+      },
+      "params_sha256": "9cee872c639d5d419cf759c9cff80ec86462b5533fdb64252220efd0a93126bc"
+    },
+    {
+      "C_new_correct": 0,
+      "C_new_n": 2569,
+      "C_old_correct": 799,
+      "C_old_n": 1000,
+      "F_new_correct": 0,
+      "F_new_n": 2568,
+      "F_old_broken": 214,
+      "F_old_correct": 782,
+      "F_old_n": 1000,
+      "changed_parameters": 745866,
+      "frozen_choice": "experience65:full:0.001:300",
+      "label": "experience65/full/fixed",
+      "paired_new_vs_direct": {
+        "both": 0,
+        "direct_only": 2563,
+        "neither": 5,
+        "other_only": 0
+      },
+      "paired_old_vs_direct": {
+        "both": 782,
+        "direct_only": 214,
+        "neither": 4,
+        "other_only": 0
+      },
+      "params_sha256": "a28dac83b5c2fa1907e7a79bd98729cef698b7238003f86d593c682cec6e3ed4"
+    },
+    {
+      "C_new_correct": 35,
+      "C_new_n": 2569,
+      "C_old_correct": 997,
+      "C_old_n": 1000,
+      "F_new_correct": 44,
+      "F_new_n": 2568,
+      "F_old_broken": 1,
+      "F_old_correct": 995,
+      "F_old_n": 1000,
+      "changed_parameters": 257,
+      "frozen_choice": "experience65:program_mask_257:0.1:30",
+      "label": "experience65/program_mask_257/C",
+      "paired_new_vs_direct": {
+        "both": 44,
+        "direct_only": 2519,
+        "neither": 5,
+        "other_only": 0
+      },
+      "paired_old_vs_direct": {
+        "both": 995,
+        "direct_only": 1,
+        "neither": 4,
+        "other_only": 0
+      },
+      "params_sha256": "4c94b980402cf5327a92a076c36445562d970b0c21b6311ae7f428d9b8967366"
+    },
+    {
+      "C_new_correct": 0,
+      "C_new_n": 2569,
+      "C_old_correct": 997,
+      "C_old_n": 1000,
+      "F_new_correct": 0,
+      "F_new_n": 2568,
+      "F_old_broken": 0,
+      "F_old_correct": 996,
+      "F_old_n": 1000,
+      "changed_parameters": 257,
+      "frozen_choice": "experience65:program_mask_257:0.001:300",
+      "label": "experience65/program_mask_257/fixed",
+      "paired_new_vs_direct": {
+        "both": 0,
+        "direct_only": 2563,
+        "neither": 5,
+        "other_only": 0
+      },
+      "paired_old_vs_direct": {
+        "both": 996,
+        "direct_only": 0,
+        "neither": 4,
+        "other_only": 0
+      },
+      "params_sha256": "ddf19f8b5f6ed0c996b2a65543487fcf6ade45efab02edd2354a2e42973e37b7"
+    },
+    {
+      "C_new_correct": 0,
+      "C_new_n": 2569,
+      "C_old_correct": 997,
+      "C_old_n": 1000,
+      "F_new_correct": 0,
+      "F_new_n": 2568,
+      "F_old_broken": 0,
+      "F_old_correct": 996,
+      "F_old_n": 1000,
+      "changed_parameters": 0,
+      "frozen_choice": "original",
+      "label": "rules1024_plus_experience65/full/C",
+      "paired_new_vs_direct": {
+        "both": 0,
+        "direct_only": 2563,
+        "neither": 5,
+        "other_only": 0
+      },
+      "paired_old_vs_direct": {
+        "both": 996,
+        "direct_only": 0,
+        "neither": 4,
+        "other_only": 0
+      },
+      "params_sha256": "9cee872c639d5d419cf759c9cff80ec86462b5533fdb64252220efd0a93126bc"
+    },
+    {
+      "C_new_correct": 2535,
+      "C_new_n": 2569,
+      "C_old_correct": 987,
+      "C_old_n": 1000,
+      "F_new_correct": 2527,
+      "F_new_n": 2568,
+      "F_old_broken": 10,
+      "F_old_correct": 986,
+      "F_old_n": 1000,
+      "changed_parameters": 758612,
+      "frozen_choice": "rules1024_plus_experience65:full:0.001:300",
+      "label": "rules1024_plus_experience65/full/fixed",
+      "paired_new_vs_direct": {
+        "both": 2527,
+        "direct_only": 36,
+        "neither": 5,
+        "other_only": 0
+      },
+      "paired_old_vs_direct": {
+        "both": 986,
+        "direct_only": 10,
+        "neither": 4,
+        "other_only": 0
+      },
+      "params_sha256": "24be2d7d8d828174dbac7b0ee8369c9ea1212ce4e30599bf58fb553db46fbe0a"
+    },
+    {
+      "C_new_correct": 2482,
+      "C_new_n": 2569,
+      "C_old_correct": 997,
+      "C_old_n": 1000,
+      "F_new_correct": 2502,
+      "F_new_n": 2568,
+      "F_old_broken": 0,
+      "F_old_correct": 996,
+      "F_old_n": 1000,
+      "changed_parameters": 257,
+      "frozen_choice": "rules1024_plus_experience65:program_mask_257:0.01:300",
+      "label": "rules1024_plus_experience65/program_mask_257/C",
+      "paired_new_vs_direct": {
+        "both": 2502,
+        "direct_only": 61,
+        "neither": 5,
+        "other_only": 0
+      },
+      "paired_old_vs_direct": {
+        "both": 996,
+        "direct_only": 0,
+        "neither": 4,
+        "other_only": 0
+      },
+      "params_sha256": "edf0fbe39c9d8e4711884952b129a8e75b195d1592b205520369afc1477b0377"
+    },
+    {
+      "C_new_correct": 2391,
+      "C_new_n": 2569,
+      "C_old_correct": 997,
+      "C_old_n": 1000,
+      "F_new_correct": 2426,
+      "F_new_n": 2568,
+      "F_old_broken": 0,
+      "F_old_correct": 996,
+      "F_old_n": 1000,
+      "changed_parameters": 257,
+      "frozen_choice": "rules1024_plus_experience65:program_mask_257:0.001:300",
+      "label": "rules1024_plus_experience65/program_mask_257/fixed",
+      "paired_new_vs_direct": {
+        "both": 2426,
+        "direct_only": 137,
+        "neither": 5,
+        "other_only": 0
+      },
+      "paired_old_vs_direct": {
+        "both": 996,
+        "direct_only": 0,
+        "neither": 4,
+        "other_only": 0
+      },
+      "params_sha256": "add46aabea945d6aff4b44b37549c6d8ff349cc4a2296e51bbaa24c752b6c911"
+    }
+  ],
+  "verified": true
+}
