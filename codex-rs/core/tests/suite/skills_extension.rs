@@ -1,3 +1,4 @@
+use std::num::NonZeroUsize;
 use std::sync::Arc;
 
 use anyhow::Result;
@@ -1815,6 +1816,10 @@ async fn production_turn_preserves_host_alias_root_order_across_turns() -> Resul
     }
     let first_root = AbsolutePathBuf::try_from(std::fs::canonicalize(&first_root_path)?)?;
     let second_root = AbsolutePathBuf::try_from(std::fs::canonicalize(&second_root_path)?)?;
+    // Root aliases contain the full temporary paths. Preserve the catalog's
+    // existing 240-token allowance in addition to those path-dependent tokens.
+    let alias_root_tokens = approx_token_count(&first_root.to_string_lossy())
+        + approx_token_count(&second_root.to_string_lossy());
     let (extensions, _) =
         catalog_extensions(SkillCatalog::default(), /*include_host_provider*/ true);
     let mut builder = test_codex()
@@ -1824,7 +1829,10 @@ async fn production_turn_preserves_host_alias_root_order_across_turns() -> Resul
             model_info.context_window = Some(SHORTENING_CONTEXT_WINDOW);
             model_info.max_context_window = None;
         })
-        .with_config(configure_catalog_test);
+        .with_config(move |config| {
+            configure_catalog_test(config);
+            config.skill_max_context_tokens = NonZeroUsize::new(240 + alias_root_tokens);
+        });
     let test = builder.build_with_auto_env(&server).await?;
     test.thread_manager
         .skills_service()

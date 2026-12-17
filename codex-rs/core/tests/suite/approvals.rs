@@ -344,6 +344,7 @@ fn shell_event_with_prefix_rule(
 ) -> Result<Value> {
     let mut args = json!({
         "cmd": command,
+        "login": false,
         "yield_time_ms": timeout_ms,
     });
     if sandbox_permissions.requests_sandbox_override() {

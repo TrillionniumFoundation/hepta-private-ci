@@ -1952,34 +1952,37 @@ async fn multi_agent_v2_spawn_sends_agent_message_to_child(
         .into_iter()
         .find(|thread_id| *thread_id != root_thread_id)
         .expect("child thread ID");
-    let logs = tokio::time::timeout(Duration::from_secs(5), async {
+    let sender_field = format!("sender_thread_id={root_thread_id}");
+    let receiver_field = format!("receiver_thread_id={child_thread_id}");
+    let logged_message = if plaintext { "[plaintext]" } else { message };
+    let message_field = format!("content=\"{logged_message}\"");
+    timeout(Duration::from_secs(5), async {
         loop {
             let logs = String::from_utf8(output.lock().expect("buffer lock").clone())
                 .expect("logs should be UTF-8");
-            if logs.contains("kind=\"spawn\"") && logs.contains("state=\"receive\"") {
-                break logs;
+            let communication_id = logs.lines().find_map(|line| {
+                (line.contains("kind=\"spawn\"")
+                    && line.contains("state=\"send\"")
+                    && line.contains(&sender_field)
+                    && line.contains(&receiver_field)
+                    && line.contains(&message_field))
+                .then(|| log_field(line, "communication_id"))
+                .flatten()
+            });
+            if communication_id.is_some_and(|id| {
+                logs.lines().any(|line| {
+                    line.contains("event.name=\"codex.agent_communication\"")
+                        && line.contains("state=\"receive\"")
+                        && log_field(line, "communication_id") == Some(id)
+                })
+            }) {
+                break;
             }
-            tokio::time::sleep(Duration::from_millis(10)).await;
+            sleep(Duration::from_millis(10)).await;
         }
     })
     .await
-    .expect("spawn communication logs should be emitted");
-    let send = logs
-        .lines()
-        .find(|line| line.contains("kind=\"spawn\"") && line.contains("state=\"send\""))
-        .expect("spawn send event");
-    assert!(send.contains(&format!("sender_thread_id={root_thread_id}")));
-    assert!(send.contains(&format!("receiver_thread_id={child_thread_id}")));
-    let logged_message = if plaintext { "[plaintext]" } else { message };
-    assert!(send.contains(&format!("content=\"{logged_message}\"")));
-
-    let communication_id = log_field(send, "communication_id").expect("communication ID");
-    logs.lines()
-        .find(|line| {
-            line.contains("state=\"receive\"")
-                && log_field(line, "communication_id") == Some(communication_id)
-        })
-        .expect("correlated receive event");
+    .expect("bound spawn send and its correlated receive should both be logged");
 
     Ok(())
 }

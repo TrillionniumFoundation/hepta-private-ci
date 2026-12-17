@@ -43,11 +43,13 @@ use crate::loader::load_and_merge_host_skill_roots;
 struct BlockingMetadataFileSystem {
     inner: Arc<dyn ExecutorFileSystem>,
     calls: Arc<BlockingMetadataCalls>,
+    first_probe: PathUri,
 }
 
 struct BlockingMetadataCalls {
     paths: Mutex<Vec<PathUri>>,
     started: Notify,
+    release_first: Semaphore,
     release: Semaphore,
 }
 
@@ -56,6 +58,7 @@ impl Default for BlockingMetadataCalls {
         Self {
             paths: Mutex::new(Vec::new()),
             started: Notify::new(),
+            release_first: Semaphore::new(/*permits*/ 0),
             release: Semaphore::new(0),
         }
     }
@@ -127,9 +130,12 @@ impl ExecutorFileSystem for BlockingMetadataFileSystem {
             .push(path.clone());
         self.calls.started.notify_one();
         Box::pin(async move {
-            self.calls
-                .release
-                .acquire()
+            let gate = if path == &self.first_probe {
+                &self.calls.release_first
+            } else {
+                &self.calls.release
+            };
+            gate.acquire()
                 .await
                 .expect("metadata release semaphore")
                 .forget();
@@ -619,6 +625,7 @@ async fn repo_ancestry_limits_concurrent_probes_and_preserves_order() {
     let file_system: Arc<dyn ExecutorFileSystem> = Arc::new(BlockingMetadataFileSystem {
         inner: Arc::clone(&LOCAL_FS),
         calls: Arc::clone(&calls),
+        first_probe: expected_probes[0].clone(),
     });
 
     let assertions = async {
@@ -638,7 +645,9 @@ async fn repo_ancestry_limits_concurrent_probes_and_preserves_order() {
             &expected_probes[..CONCURRENCY_LIMIT]
         );
 
-        calls.release.add_permits(/*n*/ 1);
+        // The ordered buffer can advance only when its first probe completes.
+        // Release that probe by identity, not by the order of semaphore waiters.
+        calls.release_first.add_permits(/*n*/ 1);
         tokio::time::timeout(std::time::Duration::from_secs(/*secs*/ 5), async {
             loop {
                 let started = calls.started.notified();
@@ -655,7 +664,7 @@ async fn repo_ancestry_limits_concurrent_probes_and_preserves_order() {
             expected_probes.as_slice()
         );
 
-        calls.release.add_permits(expected_probes.len());
+        calls.release.add_permits(expected_probes.len() - 1);
     };
     let config_stack = stack(Vec::new());
     let (roots, ()) = tokio::join!(
