@@ -1,0 +1,64 @@
+{
+  "schema": "hepta.priority-ci-original-artifact-reader-independent-static-review.v1",
+  "reviewer": "repo_audit",
+  "status": "NO_STATIC_BLOCKER_IN_REVIEWED_SCOPE",
+  "subjects": {
+    "initial_source": "9a3addf2cb9b412bca68d8605dc22e6e63e70fc5",
+    "source": "311e9e9d6a0c68e875b2ddb1a8740d3b8296189b",
+    "protocol": "b23c0d90244f63e462e6b29facb755fdadf4f2cf",
+    "external_RUN": "83012e9931be1957551425aa2f5e04e299a115ad",
+    "producer_helper": "871800b9d05ccd4e28269892aaf248a06370d091"
+  },
+  "method": {
+    "initial_330_line_source_full_read": true,
+    "initial_and_final_protocol_full_read": true,
+    "final_source_delta_read": true,
+    "exact_reverse_delta_recovers_initial_source": true,
+    "Python_AST": false,
+    "YAML_parse": false,
+    "imports": 0,
+    "executions": 0,
+    "H_calls": 0,
+    "downloads": 0,
+    "refs_changed": 0
+  },
+  "checks": {
+    "external_archive_size_SHA_and_exact_RUN_Git_blob_required": true,
+    "caller_must_bind_actual_run_artifact_URL_and_commit": true,
+    "stdin_128KiB_exact_fields_and_attempt_one": true,
+    "unique_new_task_directory_old_directory_not_written_on_mkdir_failure": true,
+    "signed_URL_query_excluded_from_metadata_and_exception_messages": true,
+    "HTTPS_only_bounded_redirects_no_retry": true,
+    "original_partial_retained_and_renamed_only_after_external_identity": true,
+    "duplicate_and_casefold_prefix_collisions_rejected": true,
+    "canonical_relative_ASCII_paths_and_file_parent_collisions_checked": true,
+    "symlink_special_encrypted_and_unknown_compression_rejected": true,
+    "no_extractall_no_archived_code_import_or_execution": true,
+    "CRC_checked_by_complete_zipfile_member_reads": true,
+    "compressed_32MiB_and_expanded_32MiB_caps_independent": true,
+    "maximum_members_8192": true,
+    "exact_non_directory_member_set_and_all_member_identity_match": true,
+    "hidden_workflow_and_36_source_RUN_pins_required": true,
+    "execution_commit_run_attempt_manifest_identity_checked": true,
+    "final_all_members_archive_and_reader_snapshot_rehash": true,
+    "original_gate_passed_field_only_reported_not_recomputed": true,
+    "no_missing_or_failed_gate_promoted_to_passed": true,
+    "deadline_checked_after_initial_receipt_write_failure_only_rewrite": true,
+    "memory_limit_not_fabricated_and_RSS_units_explicit": true
+  },
+  "resolved_finding": {
+    "id": "JSON_FLOAT_OVERFLOW",
+    "issue": "parse_constant alone rejects NaN/Infinity tokens but does not reject finite-form JSON exponents such as 1e999 converting to infinity.",
+    "correction": "Controlled parse_float checks math.isfinite and rejects NONFINITE_JSON.",
+    "final_delta": "Only import math, finite_float and parse_float binding changed in source.",
+    "affects_scientific_cohort": false
+  },
+  "limitations": [
+    "Read-only static review; no Mac process or actual archive has been observed by this reviewer.",
+    "The input archive digest/size, URL and ownership are trusted external anchors supplied by normal GitHub tools; the reader does not independently authenticate artifact ownership.",
+    "Success is a 120-second acceptance deadline, not hard real-time preemption of every blocking I/O. The separately authorized outer supervisor must enforce its own total limit.",
+    "Disk free-space observation is not quota reservation; 32 MiB limits cover archive/expanded payloads, not all filesystem metadata or receipt overhead.",
+    "Canonical path checks assume an exclusively owned stable task parent/tree; they are not a dirfd-based proof against hostile concurrent filesystem replacement.",
+    "integrity_complete=true would attest this artifact contract, not new science or independently reexecuted original gate success."
+  ]
+}
