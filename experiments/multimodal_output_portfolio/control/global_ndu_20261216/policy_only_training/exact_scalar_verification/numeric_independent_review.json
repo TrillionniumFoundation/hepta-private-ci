@@ -1,0 +1,39 @@
+{
+  "schema": "hepta.independent_static_review.v1",
+  "reviewer": "control_theory",
+  "subject": "exact saved-return scalar engineering verifier, final numeric delta",
+  "source_pins": {
+    "module": "d797abc1679362e844f1251bda79dde2a30891e3",
+    "auxiliary": "d48744c03790f44fc60de40bf40ae367abf7b8a9",
+    "proof": "c2b79935dafff4d4651ad912f0425dada1b56973",
+    "initial_verifier_read_in_full": "a490aa69448bf48fcf1063f87f9a99181d9cb7d9",
+    "final_verifier": "3b572395ad26f39e2d7c993fff28844a117052cf"
+  },
+  "final_verifier_identity": {
+    "bytes": 24253,
+    "sha256": "26135e185f6adc27a3e6024bbf91fdc70afabd017503656ef89affb255735a07",
+    "git_blob": "3b572395ad26f39e2d7c993fff28844a117052cf"
+  },
+  "scope": "Complete 401-line initial verifier read; all final changes compared by ordered line diff and read. Resource supervisor d24b was not part of this numeric review.",
+  "findings": [
+    "Directed Fraction-to-Decimal input conversion followed by monotone correctly rounded exp/ln/sqrt and outward neighbor expansion is an independent finite-precision reference method.",
+    "Exact zero functions and exact dyadic square roots are handled separately; sqrt also has independent rational square inequalities and grid-width checks.",
+    "50 checks equal two precisions times ten exponential, five atanh-log, one log40 and nine sqrt inputs.",
+    "The public full-cohort scalar function is called once; supplied 2064 words and the original 2048 baseline access indices are checked without a second cohort or RNG.",
+    "Independent IEEE754 bit decomposition checks saved F64 words; the subnormal scope is admission/encoding, not a claim of executed tiny-argument exponential validation.",
+    "Three direct comparison signs and 36 input/domain rejection cases retain their original definitions.",
+    "The final auxiliary is compiled from its same admitted hash-checked bytes and applied only to the existing cohort_result.",
+    "Auxiliary checks verify radius/2 only for static, unchanged incumbent radius, the exact eta-word transfer and preservation of the original report and accepted=False.",
+    "The final proof and auxiliary pins match their supplied complete byte identities; the final output-cap increment does not change numeric inputs or tolerances."
+  ],
+  "blocking_numeric_findings": [],
+  "execution": {
+    "ast_parsed": false,
+    "imported": false,
+    "verifier_run": false,
+    "decimal_cases_run": false,
+    "model_or_rng_run": false,
+    "scientific_trials": 0
+  },
+  "conclusion": "No remaining static numerical blocker. This review does not establish actual engineering success, input-law independence, ideal-model equivalence or acceptance of the real teacher round."
+}
