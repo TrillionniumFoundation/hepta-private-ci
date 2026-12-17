@@ -108,7 +108,7 @@ fn counters_saturate_independently_and_projection_prioritizes_load() {
         permission_released.runtime,
         Some(RuntimeFacts {
             pending_permission_requests: u32::MAX - 1,
-            ..full.clone()
+            ..full
         })
     );
     let idle = RuntimeFacts {
