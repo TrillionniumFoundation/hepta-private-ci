@@ -1,0 +1,571 @@
+{
+  "schema": 1,
+  "status": "reviewed content proposal; source commits still require ordinary ancestry merges and current-head CI",
+  "review_target": "96f69294a99c0a5b438b58c487b08bdf41336678",
+  "retention": "Every source-changed file is preserved at the same Git blob and mode in its source-SHA directory. The SDK cquery/cache repair is already active at review target 96f69294; this proposal adds only qualification files.",
+  "workflow_location": "All historical YAML files are nested under qualification, outside the active repository .github/workflows directory.",
+  "sources": [
+    {
+      "source_commit": "15a6fe0d454d0dde1fdd995eb08908983ba9d7b9",
+      "source_tree": "f31492fe9fba47642fd18b72f29db3ab5268417e",
+      "source_branch": "audit/rust-consolidation-20261216-6d346",
+      "all_merge_bases_against_review_target": [
+        "fb4c444e51f962c2893246e4d083af659ca74a89"
+      ],
+      "introduced_commits_against_review_target": [
+        "15a6fe0d454d0dde1fdd995eb08908983ba9d7b9"
+      ],
+      "capability_review": {
+        "name": "Pinned live branch inventory execution profile",
+        "preserved_behavior": [
+          "Checks the exact inventory script and frozen input Git blobs before execution.",
+          "Uses pinned main ce719c539b3b2e59be459aae7286c18f57cb0709 and stage fb4c444e51f962c2893246e4d083af659ca74a89, bounded input decompression, time/Git/output/RSS limits and always-upload evidence."
+        ],
+        "current_relationship": "The inventory algorithm and compressed input remain exact at f7061f12f435d2556a8c59eb4a83ef96573b5a89 and ed878f8ebb9d195568f5680cfbe65f8cbe7fac63. The current candidate workflow is not claimed to replace the live-inventory execution profile."
+      },
+      "files": [
+        {
+          "source_path": ".github/workflows/rust-consolidation-inventory.yml",
+          "source_delta": "A",
+          "source_state": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "14d915e9d6a283561cc5ef4778dcd023d38a0425"
+          },
+          "archive_path": "qualification/rust-consolidation/historical-diagnostics/15a6fe0d454d0dde1fdd995eb08908983ba9d7b9/.github/workflows/rust-consolidation-inventory.yml",
+          "archive_state": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "14d915e9d6a283561cc5ef4778dcd023d38a0425",
+            "bytes": 3548,
+            "sha256": "df7f96178dd9804902236dd15c568202bc0b0f0364132e6acf921b5062bfb277"
+          },
+          "disposition": "Exact source bytes retained as a source-bound historical diagnostic."
+        }
+      ]
+    },
+    {
+      "source_commit": "2b2c7f0b9b010e3d0dceb04bf245efdcec520ee3",
+      "source_tree": "d06136433a7472f8989c50deec3ab968c3739a01",
+      "source_branch": "diagnostic/a32-sdk-capability-native-v2-20261022",
+      "all_merge_bases_against_review_target": [
+        "a32d73f00cfc292ff1ed4ac5cef958ca9f238020"
+      ],
+      "introduced_commits_against_review_target": [
+        "2b2c7f0b9b010e3d0dceb04bf245efdcec520ee3"
+      ],
+      "capability_review": {
+        "name": "SDK policy observation and staged-output identity",
+        "preserved_behavior": [
+          "Exact repaired-a32 source/index/raw-byte guard and declared-only input files.",
+          "Checksummed pinned job-local DotSlash/just/Bazel, sealed keyless local RC and exact allowed original SDK build/cquery arguments.",
+          "Records namespace policy presence/missing/unreadable states without asserting capability; reads staged executable identity and hashes without executing them or claiming test success."
+        ],
+        "current_relationship": "The shared SDK cquery failure propagation and restore/save cache repair is applied to the current reusable SDK workflow. This policy/identity diagnostic remains a historical experiment tied to its source commit and branch."
+      },
+      "files": [
+        {
+          "source_path": ".github/scripts/sdk_diagnostic.py",
+          "source_delta": "A",
+          "source_state": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "aadae33860d5af36bbc22581f4b5f945e72724b1"
+          },
+          "archive_path": "qualification/rust-consolidation/historical-diagnostics/2b2c7f0b9b010e3d0dceb04bf245efdcec520ee3/.github/scripts/sdk_diagnostic.py",
+          "archive_state": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "aadae33860d5af36bbc22581f4b5f945e72724b1",
+            "bytes": 19986,
+            "sha256": "7a27fdd0267791d8ba87c62bdb4f70aba509a6b9c3f08d02d270bd1acd91e08a"
+          },
+          "disposition": "Exact source bytes retained as a source-bound historical diagnostic."
+        },
+        {
+          "source_path": ".github/sdk-diagnostic/source.json",
+          "source_delta": "A",
+          "source_state": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "82d8b7420d74d83b21392a6e906c0826f216f0a9"
+          },
+          "archive_path": "qualification/rust-consolidation/historical-diagnostics/2b2c7f0b9b010e3d0dceb04bf245efdcec520ee3/.github/sdk-diagnostic/source.json",
+          "archive_state": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "82d8b7420d74d83b21392a6e906c0826f216f0a9",
+            "bytes": 828,
+            "sha256": "055ec2aaa3498af8952fa7ead62067119764d11c85e9d3cab01f8d0e5cf1d9fa"
+          },
+          "disposition": "Exact source bytes retained as a source-bound historical diagnostic."
+        },
+        {
+          "source_path": ".github/sdk-diagnostic/tools.json",
+          "source_delta": "A",
+          "source_state": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "15316a81336a0646a16dce60f04cf13ad55ec561"
+          },
+          "archive_path": "qualification/rust-consolidation/historical-diagnostics/2b2c7f0b9b010e3d0dceb04bf245efdcec520ee3/.github/sdk-diagnostic/tools.json",
+          "archive_state": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "15316a81336a0646a16dce60f04cf13ad55ec561",
+            "bytes": 1247,
+            "sha256": "394c568da25bffe4a98e20bf07910a3add13aa9ff3a4ca28acd5f496280881e0"
+          },
+          "disposition": "Exact source bytes retained as a source-bound historical diagnostic."
+        },
+        {
+          "source_path": ".github/workflows/a32-sdk-capability-native-v2.yml",
+          "source_delta": "A",
+          "source_state": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "aa181429224e7c4594ab35c36c4ba142b6835ab2"
+          },
+          "archive_path": "qualification/rust-consolidation/historical-diagnostics/2b2c7f0b9b010e3d0dceb04bf245efdcec520ee3/.github/workflows/a32-sdk-capability-native-v2.yml",
+          "archive_state": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "aa181429224e7c4594ab35c36c4ba142b6835ab2",
+            "bytes": 7004,
+            "sha256": "07d4fde5be7c8634434ea4018b7078ed63a823bc59b4da73a860170de19f47f6"
+          },
+          "disposition": "Exact source bytes retained as a source-bound historical diagnostic."
+        },
+        {
+          "source_path": ".github/workflows/sdk.yml",
+          "source_delta": "M",
+          "source_state": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "86646d2848b29c76630cb12f132373410f4fa40c"
+          },
+          "archive_path": "qualification/rust-consolidation/historical-diagnostics/2b2c7f0b9b010e3d0dceb04bf245efdcec520ee3/.github/workflows/sdk.yml",
+          "archive_state": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "86646d2848b29c76630cb12f132373410f4fa40c",
+            "bytes": 8059,
+            "sha256": "99636bf85929b0ff21aa621e0588ed43d8241f928e97ab1a5e036dd93d820244"
+          },
+          "disposition": "Exact historical workflow retained here; all source repair behavior is also retained in the live SDK workflow with its current timeout.",
+          "live_witness": {
+            "path": ".github/workflows/sdk.yml",
+            "mode": "100644",
+            "type": "blob",
+            "oid": "fa5b198b622b0c4b2c2f838132fa4426a7077898",
+            "bytes": 8319,
+            "sha256": "ebd59bb5068b901dc24b60a9baecf409413723728dfdd19cb10d2b310a723522",
+            "retained_current_timeout": "360 minutes for this private repository; 180 otherwise"
+          }
+        }
+      ]
+    },
+    {
+      "source_commit": "5675d4bad5bcb3d47f11415ee518bfab9766f2cc",
+      "source_tree": "396e6e8713a932a26650c5b93d084f563eb504fa",
+      "source_branch": "diagnostic/a32-wine-job-isolation-20261022",
+      "all_merge_bases_against_review_target": [
+        "a32d73f00cfc292ff1ed4ac5cef958ca9f238020"
+      ],
+      "introduced_commits_against_review_target": [
+        "5675d4bad5bcb3d47f11415ee518bfab9766f2cc"
+      ],
+      "capability_review": {
+        "name": "Wine fresh-job isolation and sealed provenance",
+        "preserved_behavior": [
+          "Original native job followed by four independent fresh hosted isolated jobs, bounded matrix concurrency and explicit final outcome gate.",
+          "Valid failed native evidence can permit further diagnostic jobs while original failure remains a failure; compile-only, zero-test, cached, interrupted or contradictory evidence cannot release the matrix.",
+          "One native invocation per job, source/command/context guards, bounded stable BEP/raw-log copies and a second provenance check on sealed artifact bytes."
+        ],
+        "current_relationship": "Distinct fresh-VM experiment; e1a4 deliberately rejects its isolated-case execution mode, so this version is retained independently."
+      },
+      "files": [
+        {
+          "source_path": ".github/scripts/a32_wine_diagnostic.py",
+          "source_delta": "A",
+          "source_state": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "e437a47981f6307ccb64edb9587628bcfd0250c8"
+          },
+          "archive_path": "qualification/rust-consolidation/historical-diagnostics/5675d4bad5bcb3d47f11415ee518bfab9766f2cc/.github/scripts/a32_wine_diagnostic.py",
+          "archive_state": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "e437a47981f6307ccb64edb9587628bcfd0250c8",
+            "bytes": 41318,
+            "sha256": "c204d0c59850382a977412ddfbbccae0d38b1ce192b051bf0fdfbe15d5b23af7"
+          },
+          "disposition": "Exact source bytes retained as a source-bound historical diagnostic."
+        },
+        {
+          "source_path": ".github/scripts/test_a32_wine_diagnostic.py",
+          "source_delta": "A",
+          "source_state": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "e5197556b887cf544d15b24f1dcd97189c299805"
+          },
+          "archive_path": "qualification/rust-consolidation/historical-diagnostics/5675d4bad5bcb3d47f11415ee518bfab9766f2cc/.github/scripts/test_a32_wine_diagnostic.py",
+          "archive_state": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "e5197556b887cf544d15b24f1dcd97189c299805",
+            "bytes": 56446,
+            "sha256": "e2f8007d4b868ab443f14baf002ae0648cce883930238b9e692eafe195c165d6"
+          },
+          "disposition": "Exact source bytes retained as a source-bound historical diagnostic."
+        },
+        {
+          "source_path": ".github/workflows/a32-wine-diagnostic.yml",
+          "source_delta": "A",
+          "source_state": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "b90a5afe3c562c4d74dc9208debc54357228c7e9"
+          },
+          "archive_path": "qualification/rust-consolidation/historical-diagnostics/5675d4bad5bcb3d47f11415ee518bfab9766f2cc/.github/workflows/a32-wine-diagnostic.yml",
+          "archive_state": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "b90a5afe3c562c4d74dc9208debc54357228c7e9",
+            "bytes": 6486,
+            "sha256": "62e0fac9060d9030859d5cf76471e06bcfb945e61d1c36b099634cf4e7ed4abf"
+          },
+          "disposition": "Exact source bytes retained as a source-bound historical diagnostic."
+        }
+      ],
+      "existing_contract_tests": {
+        "command_from_repository_root": "python3 -B qualification/rust-consolidation/historical-diagnostics/5675d4bad5bcb3d47f11415ee518bfab9766f2cc/.github/scripts/test_a32_wine_diagnostic.py -v",
+        "count": 97,
+        "exit_status": 0,
+        "stderr_sha256": "9985c6c4c83365712531f931e74141d9645b788c6c6cdfe69347ed3ef3c4894e",
+        "scope": "Existing synthetic source guard, orchestration, provenance, archive and parser contract tests. Does not execute native Wine tests or downloaded tools."
+      }
+    },
+    {
+      "source_commit": "90a3f642d7b66e2621da1a16c146a52c3c92b751",
+      "source_tree": "230c23b93dc6d2029d38e3d47f350bd4b5b94896",
+      "source_branch": "diagnostic/a32-wine-repro-20261022",
+      "all_merge_bases_against_review_target": [
+        "a32d73f00cfc292ff1ed4ac5cef958ca9f238020"
+      ],
+      "introduced_commits_against_review_target": [
+        "90a3f642d7b66e2621da1a16c146a52c3c92b751"
+      ],
+      "capability_review": {
+        "name": "Wine same-host original suite and four isolated observations",
+        "preserved_behavior": [
+          "Original 13-test parallel suite followed by four exact single-thread case invocations on the same host; ordinary native failure does not erase subsequent independent diagnostic results.",
+          "Complete a32 source/index/raw-byte guards, process-identity/ancestry/marker/writer observation, sticky source/log/quiescence failure and immutable partial evidence snapshots.",
+          "Checks uncached BEP and raw libtest names/counts; isolated or warm passes do not replace original parallel-suite failure."
+        ],
+        "current_relationship": "The underlying Wine BUILD.bazel and 13-test Rust source are unchanged in current target. The same-host observation model is preserved separately from fresh-VM and read-only-host variants."
+      },
+      "files": [
+        {
+          "source_path": ".github/scripts/a32_wine_diagnostic.py",
+          "source_delta": "A",
+          "source_state": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "4e687b74246ad2bfd98169c7b96801f9f5cd138c"
+          },
+          "archive_path": "qualification/rust-consolidation/historical-diagnostics/90a3f642d7b66e2621da1a16c146a52c3c92b751/.github/scripts/a32_wine_diagnostic.py",
+          "archive_state": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "4e687b74246ad2bfd98169c7b96801f9f5cd138c",
+            "bytes": 27941,
+            "sha256": "4bded267bf20a5d50c20586249a793e15c99e6fd20a7d33871839183905bfa54"
+          },
+          "disposition": "Exact source bytes retained as a source-bound historical diagnostic."
+        },
+        {
+          "source_path": ".github/scripts/test_a32_wine_diagnostic.py",
+          "source_delta": "A",
+          "source_state": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "ab47b623c654ba1041a58b01a5ad4bdb8dbcd18e"
+          },
+          "archive_path": "qualification/rust-consolidation/historical-diagnostics/90a3f642d7b66e2621da1a16c146a52c3c92b751/.github/scripts/test_a32_wine_diagnostic.py",
+          "archive_state": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "ab47b623c654ba1041a58b01a5ad4bdb8dbcd18e",
+            "bytes": 23058,
+            "sha256": "e1f9fc5745486e07775c371dcf5676dfd128a204f67c9d59378a47954840752a"
+          },
+          "disposition": "Exact source bytes retained as a source-bound historical diagnostic."
+        },
+        {
+          "source_path": ".github/workflows/a32-wine-diagnostic.yml",
+          "source_delta": "A",
+          "source_state": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "8fef403e669baf09f638f2ff25d7ecf527ad6cad"
+          },
+          "archive_path": "qualification/rust-consolidation/historical-diagnostics/90a3f642d7b66e2621da1a16c146a52c3c92b751/.github/workflows/a32-wine-diagnostic.yml",
+          "archive_state": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "8fef403e669baf09f638f2ff25d7ecf527ad6cad",
+            "bytes": 2638,
+            "sha256": "a3cf5e2a5ad9575901aa7e30572e0607cb7d1757ffdd05fa3b5a2b1df2ce134b"
+          },
+          "disposition": "Exact source bytes retained as a source-bound historical diagnostic."
+        }
+      ],
+      "existing_contract_tests": {
+        "command_from_repository_root": "python3 -B qualification/rust-consolidation/historical-diagnostics/90a3f642d7b66e2621da1a16c146a52c3c92b751/.github/scripts/test_a32_wine_diagnostic.py -v",
+        "count": 44,
+        "exit_status": 0,
+        "stderr_sha256": "7a5a6ad2b4d6919c2e7f5a3625a6baa2a9a64ac189406a3b18c2b5e1e1904fb8",
+        "scope": "Existing synthetic source guard, orchestration, provenance, archive and parser contract tests. Does not execute native Wine tests or downloaded tools."
+      }
+    },
+    {
+      "source_commit": "9f1b330e90197d25e7524864d01129b28a0a3d44",
+      "source_tree": "016b03310e060bda2b991e91da434fd513c58a47",
+      "source_branch": "diagnostic/a32-sdk-repaired-keyless-20261022",
+      "all_merge_bases_against_review_target": [
+        "a32d73f00cfc292ff1ed4ac5cef958ca9f238020"
+      ],
+      "introduced_commits_against_review_target": [
+        "9f1b330e90197d25e7524864d01129b28a0a3d44"
+      ],
+      "capability_review": {
+        "name": "SDK ordinary-user namespace capability experiment",
+        "preserved_behavior": [
+          "Exact repaired-a32 source/index/raw-byte guard, keyless sealed local RC, checksummed pinned job-local tools and exact original SDK build/cquery argument allowlist.",
+          "Requires an ordinary UID, existing namespace policy, and a successful unshare --user --map-root-user probe without changing host policy.",
+          "Runs both Python SDK and heavy TypeScript SDK jobs under the historical guarded workflow."
+        ],
+        "current_relationship": "The shared SDK repair is retained in the current reusable SDK workflow. Its actual capability probe is distinct from 2b2c policy-only observation and is retained independently."
+      },
+      "files": [
+        {
+          "source_path": ".github/scripts/sdk_diagnostic.py",
+          "source_delta": "A",
+          "source_state": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "b5a0823b16fbfc0565946df63ddc8e40ac2bed40"
+          },
+          "archive_path": "qualification/rust-consolidation/historical-diagnostics/9f1b330e90197d25e7524864d01129b28a0a3d44/.github/scripts/sdk_diagnostic.py",
+          "archive_state": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "b5a0823b16fbfc0565946df63ddc8e40ac2bed40",
+            "bytes": 18309,
+            "sha256": "a900deb39dba6db1f39ba3d911016436131174245b79acbdf38b446ce7b5b802"
+          },
+          "disposition": "Exact source bytes retained as a source-bound historical diagnostic."
+        },
+        {
+          "source_path": ".github/sdk-diagnostic/source.json",
+          "source_delta": "A",
+          "source_state": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "d5311e9890d4afa74cbf17c321a97b6465077c42"
+          },
+          "archive_path": "qualification/rust-consolidation/historical-diagnostics/9f1b330e90197d25e7524864d01129b28a0a3d44/.github/sdk-diagnostic/source.json",
+          "archive_state": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "d5311e9890d4afa74cbf17c321a97b6465077c42",
+            "bytes": 822,
+            "sha256": "9eb67cd7fc16942b6cf3b4da5ffa77e301dba5bba34ea4c72d129aa7f70ab2c1"
+          },
+          "disposition": "Exact source bytes retained as a source-bound historical diagnostic."
+        },
+        {
+          "source_path": ".github/sdk-diagnostic/tools.json",
+          "source_delta": "A",
+          "source_state": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "15316a81336a0646a16dce60f04cf13ad55ec561"
+          },
+          "archive_path": "qualification/rust-consolidation/historical-diagnostics/9f1b330e90197d25e7524864d01129b28a0a3d44/.github/sdk-diagnostic/tools.json",
+          "archive_state": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "15316a81336a0646a16dce60f04cf13ad55ec561",
+            "bytes": 1247,
+            "sha256": "394c568da25bffe4a98e20bf07910a3add13aa9ff3a4ca28acd5f496280881e0"
+          },
+          "disposition": "Exact source bytes retained as a source-bound historical diagnostic."
+        },
+        {
+          "source_path": ".github/workflows/a32-sdk-keyless-diagnostic.yml",
+          "source_delta": "A",
+          "source_state": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "f3fdd63ee8c97a91ad93c23b7571b68260242d77"
+          },
+          "archive_path": "qualification/rust-consolidation/historical-diagnostics/9f1b330e90197d25e7524864d01129b28a0a3d44/.github/workflows/a32-sdk-keyless-diagnostic.yml",
+          "archive_state": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "f3fdd63ee8c97a91ad93c23b7571b68260242d77",
+            "bytes": 8730,
+            "sha256": "63cd34fb6dedeb571f4055853e35a1f4b3a9d6a7ed8ade030028ab600f8877bc"
+          },
+          "disposition": "Exact source bytes retained as a source-bound historical diagnostic."
+        },
+        {
+          "source_path": ".github/workflows/sdk.yml",
+          "source_delta": "M",
+          "source_state": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "86646d2848b29c76630cb12f132373410f4fa40c"
+          },
+          "archive_path": "qualification/rust-consolidation/historical-diagnostics/9f1b330e90197d25e7524864d01129b28a0a3d44/.github/workflows/sdk.yml",
+          "archive_state": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "86646d2848b29c76630cb12f132373410f4fa40c",
+            "bytes": 8059,
+            "sha256": "99636bf85929b0ff21aa621e0588ed43d8241f928e97ab1a5e036dd93d820244"
+          },
+          "disposition": "Exact historical workflow retained here; all source repair behavior is also retained in the live SDK workflow with its current timeout.",
+          "live_witness": {
+            "path": ".github/workflows/sdk.yml",
+            "mode": "100644",
+            "type": "blob",
+            "oid": "fa5b198b622b0c4b2c2f838132fa4426a7077898",
+            "bytes": 8319,
+            "sha256": "ebd59bb5068b901dc24b60a9baecf409413723728dfdd19cb10d2b310a723522",
+            "retained_current_timeout": "360 minutes for this private repository; 180 otherwise"
+          }
+        }
+      ]
+    },
+    {
+      "source_commit": "e1a4f619a5677d5cdc4f5307d1dc7cf1af61821e",
+      "source_tree": "95c1de908a501fb85699d2b400b5b8917c9f4729",
+      "source_branch": "diagnostic/a32-wine-readonly-native-20261022",
+      "all_merge_bases_against_review_target": [
+        "a32d73f00cfc292ff1ed4ac5cef958ca9f238020"
+      ],
+      "introduced_commits_against_review_target": [
+        "e1a4f619a5677d5cdc4f5307d1dc7cf1af61821e"
+      ],
+      "capability_review": {
+        "name": "Wine original-parallel experiment on an unchanged admitted host",
+        "preserved_behavior": [
+          "Exactly one original parallel 13-test suite; focused cases and reruns are rejected.",
+          "Read-only policy admission and exact isolated host-Python identity, without installer fallback or host-policy changes.",
+          "Checksummed job-local DotSlash/Bazel, exact tool inventory and PATH identity, runtime-before/after/final guards, stable raw logs and complete-or-partial sealing."
+        ],
+        "current_relationship": "Distinct conservative host-admission experiment. It retains the original suite and explicitly does not stand in for 5675 four-case isolation or 90a3 same-host observations."
+      },
+      "files": [
+        {
+          "source_path": ".github/scripts/a32_wine_diagnostic.py",
+          "source_delta": "A",
+          "source_state": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "4b15710dc2706071de299cf784fb6645be8720c3"
+          },
+          "archive_path": "qualification/rust-consolidation/historical-diagnostics/e1a4f619a5677d5cdc4f5307d1dc7cf1af61821e/.github/scripts/a32_wine_diagnostic.py",
+          "archive_state": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "4b15710dc2706071de299cf784fb6645be8720c3",
+            "bytes": 49045,
+            "sha256": "ffbcc3ee97eaafd868ef30500ea8bf24d00c4b96260172d72f8c485aef9c3f88"
+          },
+          "disposition": "Exact source bytes retained as a source-bound historical diagnostic."
+        },
+        {
+          "source_path": ".github/scripts/test_a32_wine_diagnostic.py",
+          "source_delta": "A",
+          "source_state": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "181df37c728d264175865fbe68ea3a796a63e1a8"
+          },
+          "archive_path": "qualification/rust-consolidation/historical-diagnostics/e1a4f619a5677d5cdc4f5307d1dc7cf1af61821e/.github/scripts/test_a32_wine_diagnostic.py",
+          "archive_state": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "181df37c728d264175865fbe68ea3a796a63e1a8",
+            "bytes": 70060,
+            "sha256": "c115cc6627eb6e29ed45dbfc26b1ad7c1ae0a8c4db86dd4d905c36dbc9c4b421"
+          },
+          "disposition": "Exact source bytes retained as a source-bound historical diagnostic."
+        },
+        {
+          "source_path": ".github/workflows/a32-wine-diagnostic.yml",
+          "source_delta": "A",
+          "source_state": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "ac344fa01830dc46d0124f175725d2c868dcb448"
+          },
+          "archive_path": "qualification/rust-consolidation/historical-diagnostics/e1a4f619a5677d5cdc4f5307d1dc7cf1af61821e/.github/workflows/a32-wine-diagnostic.yml",
+          "archive_state": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "ac344fa01830dc46d0124f175725d2c868dcb448",
+            "bytes": 3262,
+            "sha256": "f9bcc8328dfa76e72f7f09c6814cb5bd3569273f481275914910167f03550731"
+          },
+          "disposition": "Exact source bytes retained as a source-bound historical diagnostic."
+        }
+      ],
+      "existing_contract_tests": {
+        "command_from_repository_root": "python3 -B qualification/rust-consolidation/historical-diagnostics/e1a4f619a5677d5cdc4f5307d1dc7cf1af61821e/.github/scripts/test_a32_wine_diagnostic.py -v",
+        "count": 119,
+        "exit_status": 0,
+        "stderr_sha256": "e536ee0b40a1a821954eee68ba7684acdb71e1948f585cfec91d3d5257a063f4",
+        "scope": "Existing synthetic source guard, orchestration, provenance, archive and parser contract tests. Does not execute native Wine tests or downloaded tools."
+      }
+    }
+  ],
+  "current_witnesses": [
+    {
+      "path": ".github/scripts/rust_consolidation_inventory.py",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "f7061f12f435d2556a8c59eb4a83ef96573b5a89"
+    },
+    {
+      "path": ".github/scripts/rust_consolidation_inventory_inputs.json.gz",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "ed878f8ebb9d195568f5680cfbe65f8cbe7fac63"
+    },
+    {
+      "path": "bazel/rules/testing/wine/BUILD.bazel",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "4bd9acf6d7a61910a1276642bc5b81ae7a345519"
+    },
+    {
+      "path": "bazel/rules/testing/wine/src/lib_tests.rs",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "92e309829de24fa54472f8678c0011a6b7fffdcd"
+    }
+  ],
+  "validation_limits": [
+    "The 44, 97 and 119 Wine tests are synthetic harness contracts, not native Wine executions.",
+    "No native Wine, SDK compilation or hosted historical workflow was run in this review.",
+    "SDK behavioral regression executes the complete current workflow Bash with the real shared wrapper and a mocked lower-level Bazel transport.",
+    "Archival and source-retention evidence do not establish successful required CI or completed branch retirement."
+  ]
+}
