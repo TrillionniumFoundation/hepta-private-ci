@@ -1,0 +1,419 @@
+{
+  "schema": "hepta.caption-image-feature.asset-admission-draft.v1",
+  "status": "prospective_metadata_only_not_runnable",
+  "models_or_media_downloaded_in_this_task": false,
+  "model_files_read": false,
+  "training_executed": false,
+  "source_evidence": {
+    "muni": {
+      "repository": "KAIST-Visual-AI-Group/MUNI",
+      "commit": "581bcab7921f2046342c294dc4559c806d5e301c",
+      "files": [
+        {
+          "path": "scripts/data_prep/image_text_audio/features.py",
+          "git_blob": "0671928b5a13723f982926d2ea6bbde3e8ce2ca3"
+        },
+        {
+          "path": "configs/data/image_text_audio.yaml",
+          "git_blob": "377b6b78870ac1043c01b237bc406924af45d24c"
+        },
+        {
+          "path": "muni/modules/aggregation.py",
+          "git_blob": "849930f6a35975dc139bae721f6aa53d1a9dafd2"
+        },
+        {
+          "path": "muni/modules/core.py",
+          "git_blob": "b673cb78e8c74f16de1de37cadb8ce0de7a5b045"
+        },
+        {
+          "path": "docs/data.md",
+          "git_blob": "6519319e2906e205abfc9933ceac1571f3cc6c12"
+        },
+        {
+          "path": "requirements.txt",
+          "git_blob": "d5dd44292e780ca8b0622a54efc2abf40e96a106"
+        },
+        {
+          "path": "README.md",
+          "git_blob": "f7b4f1b3d8d9981392d1f674ef7cca37a33e6c08"
+        },
+        {
+          "path": "configs/image_text_audio/base.yaml",
+          "git_blob": "0d0ae3da8a6999e3c1df3248ce68e2b05904fba9"
+        },
+        {
+          "path": "configs/image_text_audio/muni_poe.yaml",
+          "git_blob": "a0ac2ace5c0adb242b65eaf276fdffbeb64aaccc"
+        },
+        {
+          "path": "muni/checkpoint_utils.py",
+          "git_blob": "8ec763b84d6be6e8a4e9cef63cc78ce71092eaaf"
+        }
+      ],
+      "tree_observation": {
+        "commit": "581bcab7921f2046342c294dc4559c806d5e301c",
+        "nodes": 171,
+        "truncated": false
+      }
+    },
+    "hepta": {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "files": [
+        {
+          "path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_natural_features/quality_contract.py",
+          "git_blob": "3483f8f79bc9b66949f51962c85ebb1925ed2df7"
+        },
+        {
+          "path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_natural_features/quality_components.py",
+          "git_blob": "1b61738753f7738f0b7c263694757be2267faa2f"
+        },
+        {
+          "path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_natural_features/run_quality.py",
+          "git_blob": "d2a7a385eaf417c589adf3a409b2e927ae3f52fa"
+        }
+      ]
+    },
+    "coco": {
+      "repository": "cocodataset/cocodataset.github.io",
+      "files": [
+        {
+          "path": "dataset/download.htm",
+          "git_blob": "b75be340244caff18f8f50fdb885d7c5e9e49ddf"
+        },
+        {
+          "path": "dataset/termsofuse.htm",
+          "git_blob": "70b68cd7e22da5fcc90b0c32455ddf789050e53d"
+        }
+      ]
+    }
+  },
+  "task_scope": {
+    "input": "caption only; target image cannot enter encoder, posterior, controller, or online state",
+    "output": "generated 768-dimensional image feature after frozen image de-standardization",
+    "quality_claim": "fixed OpenAI CLIP ViT-L/14 feature alignment only; no image realism or all-modal generation claim",
+    "target_scoring_basis_is_official_muni_evaluation_clip_metric": false,
+    "policy_only": true,
+    "full_model_training_admitted": false
+  },
+  "text_encoder": {
+    "repo": "google/embeddinggemma-300m",
+    "candidate_revision": "57c266a740f537b4dc058e1b0cda161fd15afa75",
+    "revision_is_historical_muni_training_asset_identity": false,
+    "public_listing_url": "https://huggingface.co/google/embeddinggemma-300m/tree/57c266a740f537b4dc058e1b0cda161fd15afa75",
+    "public_listing_requires_license_acceptance_for_file_access": true,
+    "current_account_license_readiness": "not_checked",
+    "private_credentials_inspected": false,
+    "observed_interface": {
+      "loader": "SentenceTransformer",
+      "local_files_only": true,
+      "model_dtype": "torch.bfloat16",
+      "eval": true,
+      "encode_kwargs": {
+        "convert_to_tensor": true,
+        "normalize_embeddings": false
+      },
+      "explicit_prompt_argument": false,
+      "default_prompt_tokenizer_pooling_and_dense_configuration": "must be pinned from the chosen asset; not yet read",
+      "postprocess": "cast output to float32, subtract released text mean, divide positive released text std, require finite N x 768"
+    },
+    "files": [
+      {
+        "path": "model.safetensors",
+        "display_size": "1.21 GB",
+        "exact_bytes": null,
+        "sha256": null,
+        "listed_publicly": true,
+        "content_read": false,
+        "admitted": false
+      },
+      {
+        "path": "2_Dense/model.safetensors",
+        "display_size": "9.44 MB",
+        "exact_bytes": null,
+        "sha256": null,
+        "listed_publicly": true,
+        "content_read": false,
+        "admitted": false
+      },
+      {
+        "path": "3_Dense/model.safetensors",
+        "display_size": "9.44 MB",
+        "exact_bytes": null,
+        "sha256": null,
+        "listed_publicly": true,
+        "content_read": false,
+        "admitted": false
+      },
+      {
+        "path": "tokenizer.json",
+        "display_size": "33.4 MB",
+        "exact_bytes": null,
+        "sha256": null,
+        "listed_publicly": true,
+        "content_read": false,
+        "admitted": false
+      },
+      {
+        "path": "tokenizer.model",
+        "display_size": "4.69 MB",
+        "exact_bytes": null,
+        "sha256": null,
+        "listed_publicly": true,
+        "content_read": false,
+        "admitted": false
+      },
+      {
+        "path": "tokenizer_config.json",
+        "display_size": "1.16 MB",
+        "exact_bytes": null,
+        "sha256": null,
+        "listed_publicly": true,
+        "content_read": false,
+        "admitted": false
+      },
+      {
+        "path": "config.json",
+        "display_size": "1.49 kB",
+        "exact_bytes": null,
+        "sha256": null,
+        "listed_publicly": true,
+        "content_read": false,
+        "admitted": false
+      },
+      {
+        "path": "config_sentence_transformers.json",
+        "display_size": "997 Bytes",
+        "exact_bytes": null,
+        "sha256": null,
+        "listed_publicly": true,
+        "content_read": false,
+        "admitted": false
+      },
+      {
+        "path": "generation_config.json",
+        "display_size": "133 Bytes",
+        "exact_bytes": null,
+        "sha256": null,
+        "listed_publicly": true,
+        "content_read": false,
+        "admitted": false
+      },
+      {
+        "path": "modules.json",
+        "display_size": "573 Bytes",
+        "exact_bytes": null,
+        "sha256": null,
+        "listed_publicly": true,
+        "content_read": false,
+        "admitted": false
+      },
+      {
+        "path": "sentence_bert_config.json",
+        "display_size": "58 Bytes",
+        "exact_bytes": null,
+        "sha256": null,
+        "listed_publicly": true,
+        "content_read": false,
+        "admitted": false
+      },
+      {
+        "path": "special_tokens_map.json",
+        "display_size": "662 Bytes",
+        "exact_bytes": null,
+        "sha256": null,
+        "listed_publicly": true,
+        "content_read": false,
+        "admitted": false
+      },
+      {
+        "path": "added_tokens.json",
+        "display_size": "35 Bytes",
+        "exact_bytes": null,
+        "sha256": null,
+        "listed_publicly": true,
+        "content_read": false,
+        "admitted": false
+      },
+      {
+        "path": "1_Pooling/config.json",
+        "display_size": "312 Bytes",
+        "exact_bytes": null,
+        "sha256": null,
+        "listed_publicly": true,
+        "content_read": false,
+        "admitted": false
+      },
+      {
+        "path": "2_Dense/config.json",
+        "display_size": "134 Bytes",
+        "exact_bytes": null,
+        "sha256": null,
+        "listed_publicly": true,
+        "content_read": false,
+        "admitted": false
+      },
+      {
+        "path": "3_Dense/config.json",
+        "display_size": "134 Bytes",
+        "exact_bytes": null,
+        "sha256": null,
+        "listed_publicly": true,
+        "content_read": false,
+        "admitted": false
+      }
+    ],
+    "approx_download_from_rounded_listings": "about 1.27 GB; not an exact byte admission",
+    "device_dtype_conformance_run": false,
+    "compatible_dependency_candidates": {
+      "sentence-transformers": "5.4.1",
+      "transformers": "5.4.0"
+    },
+    "complete_dependency_lock": null,
+    "normalization_assets": [
+      {
+        "path": "assets/image_text_audio/stats/gemmae_text_mean.pt",
+        "git_blob": "0e9a15c03aace637b1da65da61d4287e893d6dae",
+        "listed_bytes": 4297,
+        "sha256": null,
+        "tensor_sha256": null,
+        "tensor_loaded": false
+      },
+      {
+        "path": "assets/image_text_audio/stats/gemmae_text_std.pt",
+        "git_blob": "6c569d444a2fd413c8ee2f395e17609f27970683",
+        "listed_bytes": 4292,
+        "sha256": null,
+        "tensor_sha256": null,
+        "tensor_loaded": false
+      }
+    ]
+  },
+  "existing_backbone_contracts": {
+    "muni_weight": {
+      "hf_repo": "32V/MUNI",
+      "hf_revision": "052aabbb6f07673a671edae187280a4196fb5917",
+      "filename": "muni_poe.pth",
+      "bytes": 1315848919,
+      "sha256": "067063aa20bfd2c78f00557e21458228aa7e6db5c1542661b9fd3d13912ad523",
+      "current_runtime_availability": "owned and reconciled by root; not probed here"
+    },
+    "clip": {
+      "code_commit": "d05afc436d78f1c48dc0dbf8e5980a9d471f35f6",
+      "model": "OpenAI ViT-L/14",
+      "bytes": 932768134,
+      "sha256": "b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836"
+    },
+    "text_mlp_loaded_and_mapped_for_this_task": false,
+    "flow_and_text_full_route_executed": false
+  },
+  "dataset": {
+    "candidate": "COCO 2017 validation images and original caption/instance annotations",
+    "official_collection_size_display": "5K images",
+    "image_archive_display_size": "1 GB",
+    "annotation_archive_display_size": "241 MB",
+    "official_image_url": "http://images.cocodataset.org/zips/val2017.zip",
+    "official_annotation_url": "http://images.cocodataset.org/annotations/annotations_trainval2017.zip",
+    "official_per_file_bucket": "gs://images.cocodataset.org/val2017",
+    "exact_archive_bytes": null,
+    "archive_sha256": null,
+    "annotation_member_sha256": null,
+    "annotation_license": "CC BY 4.0",
+    "image_rights": "COCO does not own image copyrights; image usage must follow the linked provider terms and recorded image license/attribution",
+    "all_images_cc_by_4_0": false,
+    "historical_overlap": "2017 reorganizes the 2014 image pool; MUNI official evaluation uses COCO 2014 validation",
+    "foundation_unseen_claim": false,
+    "actual_image_ids": [],
+    "split_manifest_sha256": null,
+    "duplicate_group_manifest_sha256": null,
+    "proposed_group_counts": {
+      "train": 1024,
+      "validation": 256,
+      "fresh_candidate_evaluation": 512,
+      "untouched_iid_report": 512,
+      "ood_target": 512
+    },
+    "counts_are_planning_targets_not_observed_or_power_guarantees": true,
+    "ood_rule": "metadata-only composition/source-shift rule must be frozen before quality computation; random partition alone is not OOD",
+    "ood_rule_frozen": false,
+    "split_unit": "image/near-duplicate group, containing all captions and variants",
+    "caption_primary_rule_candidate": "one caption per image, minimum caption annotation id, frozen before quality; alternatives remain in the same split",
+    "empty_ids_mean": "no media or annotation corpus admitted yet; this is not a runnable split",
+    "estimand_and_sampling_design": "finite corpus controller generalization must be distinguished from new population inference; record selection/randomization design before confidence claims"
+  },
+  "quality": {
+    "primary_candidate": "(1 + cosine(decoded_raw_image_feature, fixed_target_raw_image_feature)) / 2",
+    "primary_frozen": false,
+    "nonfinite_or_zero_norm": "reject invalid data/model output or give explicitly predeclared bounded failure payoff; never silently turn invalid cosine into success",
+    "norm_guard_candidate": "report raw norms and bounded exp(-abs(log(pred_norm/target_norm))) for positive norms; threshold and its selection must be predeclared or validation-only",
+    "norm_guard_replaces_primary": false,
+    "target_norm_visible_to_policy": false,
+    "scores_cannot_be_learned_to_increase_reported_quality": true,
+    "independent_rendered_image_evaluation": "not admitted; official MUNI docs use a separate ViT-B/32 CLIP metric, while this feature task uses ViT-L/14 target alignment"
+  },
+  "cost": {
+    "arithmetic_only_not_measured_throughput": {
+      "clip_counted_dense_mac_per_image": "81012768768",
+      "conditional_counted_dense_mac_per_world": "69206016",
+      "unconditional_counted_dense_mac_per_world": "68026368",
+      "cfg4_field_counted_dense_mac_per_world": "137232384",
+      "full_25_fields_counted_dense_mac_per_world": "3430809600"
+    },
+    "cfg4_network_evaluations_per_field": 2,
+    "full_grid_fields_candidate": 25,
+    "full_grid_nfe": 50,
+    "exact_action_marginalization_does_not_remove_world_or_data_variance": true,
+    "offline_bank_cost_vs_online_expected_cost_separate": true,
+    "same_paid_velocity_may_construct_continue_and_finish_without_another_backbone_call_only_if_adapter_proves_reuse": true,
+    "embeddinggemma_cost": "unknown until exact config/token lengths and runtime admitted; must not be omitted",
+    "text_mlp_cost": "requires exact loaded text block shape/topology binding before inheriting a formula",
+    "cache_tensor_sizes": "N * width * dtype_bytes plus index/metadata; actual sizes to be observed",
+    "controller_and_output_work": "count and measure separately even when full backbone NFE is unchanged"
+  },
+  "compute": {
+    "preferred": [
+      "heptaruntime Colab",
+      "heptaruntime Kaggle"
+    ],
+    "provider_readiness": "not refreshed; one bounded ROG native model/data-cache metadata observation completed, not a provider or credential readiness check",
+    "existing_colab_attempt2": "owned original science remains separately reconciled; no replay or replacement request here",
+    "kaggle_credentials": "not observed ready",
+    "new_allocation_or_training_started": false
+  },
+  "unclosed_admission_items": [
+    "authorized ordinary access to fixed EmbeddingGemma files plus exact per-file bytes/SHA and complete pooling/Dense/tokenizer config",
+    "frozen model dependency lock and dtype/device conformance",
+    "released text statistics raw/tensor identity and exact MUNI text module weight mapping",
+    "official dataset metadata/license/attribution and per-image/annotation identities",
+    "actual duplicate groups, all split image/caption ids, predeclared OOD rule and achievable counts",
+    "frozen external score/norm failure rule, price or validation-only Pareto rule and strongest static baselines",
+    "actual FINISH Euler adapter and upstream feature causality/paid-cache tests",
+    "resource/credential/storage readiness with normal root-owned job lifecycle",
+    "real natural law data/world bank and training/evaluation receipts"
+  ],
+  "existing_cache_observation": {
+    "job_id": "1a2849b2352-774e-2634",
+    "idempotency_key": "caption-cache-metadata-20261217-v1",
+    "actual_evidence_git_blob": "edb07aaaaaaa5851ad7578863051662804cae68f",
+    "source_git_blob": "382b66bbc29564e92857f096c28a640c6e4ccc7c",
+    "stdout_git_blob": "5df5a67c1d8856aaba82c1eb6322da0373fc64db",
+    "status_git_blob": "82588beb5120633dd9a316b68915330b1367400a",
+    "read_git_blob": "978f1cf0615fbb351fa7d5547c4efce2594c7ec5",
+    "launch_git_blob": "677a5c4945b686aa6140a466606611dbe5db361b",
+    "status": "succeeded",
+    "exit_code": 0,
+    "stdout_bytes": 1830,
+    "stderr_bytes": 0,
+    "script_elapsed_seconds": 0.006831045961007476,
+    "native_process_configured_path_keys": [],
+    "default_hf_target_model_directory_exists": false,
+    "model_directories_found": 0,
+    "target_data_files_found": 0,
+    "task_directories_examined": 12,
+    "fixed_candidate_paths_checked": 672,
+    "is_global_asset_absence_proof": false,
+    "account_license_state_inspected": false,
+    "provider_readiness_inspected": false,
+    "model_weights_or_credentials_read": false,
+    "no_h_calls_remain_in_flight": true
+  }
+}
