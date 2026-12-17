@@ -1,0 +1,24 @@
+{
+  "review_kind": "independent_static_final_probability_proof_addendum",
+  "reviewer": "control_theory",
+  "prior_review": "6771121a1071761e9fb8aac4db3a6a00b5f0f987",
+  "final_proof_blob": "9e766962e5aec4ab1d83e78901eec4f6f184e477",
+  "read_scope": "Final proof read in full, including the timing correction, T-form estimator, explicit Chernoff substitution and minimum-radius consequence.",
+  "checked": [
+    "The final description is result-blind post hoc auxiliary analysis, explicitly after data generation and before the parent's first numerical result inspection; it does not claim preregistration.",
+    "The original log(40) rule, negative candidate-static observation and accepted=false are retained. The new log(120) six-event family remains separate.",
+    "The equivalent T-form variance upper estimate is algebraically identical and monotone in nonnegative T, B and t; B=0 is handled as a separate deterministic case.",
+    "The explicit lambda substitution gives exponent -t at sqrt(2*V_sum*t)+c*t, validating the one-third linear Bernstein term.",
+    "For the original N=1024 and generic incumbent width W>2/3, 4<log(120)<5 implies the minimum Bernstein radius exceeds 7/1152. The Hoeffding radius in the same family is larger because t<9N/98.",
+    "Therefore the combined lower bound is negative if the strict saved-return paired mean is below 0.001. The proof correctly treats the approximate log mean as suggestive rather than a completed exact recomputation."
+  ],
+  "conditions_retained": [
+    "The width and total-world payoff assumptions must apply to the actual declared expectation target.",
+    "Within-prompt replicas must satisfy the stated conditional independence and identical-distribution assumptions; the same-data union bound does not certify PRNG independence.",
+    "No comparison with old log(40) by OR preserves the new family's probability guarantee.",
+    "No new numerical data processing or execution was performed."
+  ],
+  "remaining_static_blockers": [],
+  "status": "final_probability_proof_passes_static_review",
+  "execution_performed": false
+}

@@ -1,0 +1,39 @@
+{
+  "review_kind": "independent_static_probability_review",
+  "reviewer": "control_theory",
+  "examined": {
+    "name": "stratified paired variance-adaptive lower-bound draft",
+    "git_blob": "7182b9417e022dc4e17123c6326211e1f2521f29",
+    "lines": 167,
+    "scope": "entire historical draft read"
+  },
+  "conclusions": [
+    "Conditional on the frozen trained candidate, independent identically distributed replicas within each prompt give E[(D_2j-D_(2j+1))^2/2]=Var(D_prompt). The equal 32-pair allocation preserves the original uniform prompt variance average; different prompts need not share a distribution.",
+    "Each pair statistic lies in [0,W^2/2]. Independence across disjoint replica pairs suffices for the non-identical nonnegative Chernoff lower-tail bound.",
+    "Inversion of S >= m-sqrt(2mt) gives m <= S+t+sqrt(t^2+2tS). The deterministic variance cap W^2/4 may safely be intersected with the statistical upper estimate.",
+    "With T=sum(Y), B=W^2/2, the equivalent upper estimate is min(W^2/4,(T+B*t+sqrt(B^2*t^2+2*B*t*T))/M). Its second argument is nondecreasing in nonnegative T,B,t and avoids division by B.",
+    "The centered bounded-variable mgf bound has scale c=W/3. Direct sub-gamma optimization gives sqrt(2*v*t/N)+W*t/(3*N), so the one-third linear coefficient is correct.",
+    "For total variance V=N*v>0, setting s=sqrt(2*t/V) and lambda=s/(1+c*s) makes the Chernoff exponent at sqrt(2*V*t)+c*t exactly -t. Zero variance is the separate deterministic limit.",
+    "The upper-variance event and the mean event may use the same observations. Their union bound does not require independence between estimators.",
+    "Two baselines times three events (Hoeffding, variance coverage, Bernstein mean) at t=log(120) give simultaneous failure probability at most 6/120=1/20. Taking max of the two new lower bounds is legitimate on this joint event.",
+    "The old log(40) report is outside this new family and must not be combined by OR while retaining the same overall probability claim.",
+    "Interval means, squared pair differences, logarithms and square roots must follow the conservative directions. The eta-word transfer subtracts the prior deterministic beta once and does not establish Torch utility arithmetic correctness."
+  ],
+  "timing_scope": {
+    "draft_identity_preserved": true,
+    "parent_reported_run_interval": "21:34:43-21:34:54 (time reference as reported by parent)",
+    "parent_reported_first_result_numbers_read": "21:41",
+    "correct_description": "result-blind post hoc auxiliary analysis",
+    "not_established": "The draft is not established to predate original data generation and must not be called preregistered.",
+    "publication_change_required": "Retain the historical draft and amend prospective/queued wording in the final version to reflect the actual timing. Do not alter the log(120) family or original acceptance rule based on results."
+  },
+  "limits": [
+    "Valid bounded total-world payoffs, a frozen candidate before fresh evaluation and the declared independence assumptions remain external conditions.",
+    "No data values, variance estimate, confidence radius, code, AST, numerical cohort, RNG or model were evaluated in this review.",
+    "The original candidate-static negative empirical difference and accepted=false remain unchanged.",
+    "This is a utility-difference guarantee for the declared fixed-root entropic target, not general nonlinear NDU or global policy optimality."
+  ],
+  "mathematical_blocking_findings": [],
+  "status": "mathematics_passes_static_review; historical_timing_wording_requires_explicit_final_amendment",
+  "execution_performed": false
+}
