@@ -18,18 +18,15 @@ enum Stop {
     Cancellation,
 }
 
-fn inherited_pipe_receipt(stop: Stop) -> serde_json::Value {
-    let temp = tempfile::tempdir().unwrap();
-    let mut config = prepared_worker(&temp).expect("prepare real process fixture");
+fn inherited_pipe_receipt(stop: Stop) -> Result<serde_json::Value, Box<dyn std::error::Error>> {
+    let temp = tempfile::tempdir()?;
+    let mut config = prepared_worker(&temp)?;
     let runtime = tokio::runtime::Builder::new_current_thread()
         .enable_io()
         .enable_time()
-        .build()
-        .unwrap();
-    let listener = runtime
-        .block_on(tokio::net::TcpListener::bind(("127.0.0.1", 0)))
-        .unwrap();
-    let port = listener.local_addr().unwrap().port();
+        .build()?;
+    let listener = runtime.block_on(tokio::net::TcpListener::bind(("127.0.0.1", 0)))?;
+    let port = listener.local_addr()?.port();
     // The parent owns done_write until exit. The descendant then waits for
     // signal-0 to report ESRCH, proving the host actually reaped that direct
     // worker before announcing readiness with fd 0, 1 and 2 still held.
@@ -69,25 +66,21 @@ except TimeoutError:
 os._exit(0)
 "#
     );
-    let launcher = std::fs::read(
-        codex_utils_cargo_bin::find_resource!("../../scripts/memory_cell_network/model_child.py")
-            .expect("real pinned parent-death launcher resource"),
-    )
-    .unwrap();
+    let launcher = std::fs::read(codex_utils_cargo_bin::find_resource!(
+        "../../scripts/memory_cell_network/model_child.py"
+    )?)?;
     std::fs::write(
         config
             .repo
             .join("scripts/memory_cell_native/native_worker.py"),
         worker.as_bytes(),
-    )
-    .unwrap();
+    )?;
     std::fs::write(
         config
             .repo
             .join("scripts/memory_cell_network/model_child.py"),
         &launcher,
-    )
-    .unwrap();
+    )?;
     config.pins.worker_sha256 = Digest32::of_bytes(worker.as_bytes()).to_string();
     config.pins.launcher_sha256 = Digest32::of_bytes(&launcher).to_string();
     config.timeout_millis = match stop {
@@ -129,13 +122,15 @@ os._exit(0)
         }
         Ok(Err(_)) | Err(_) => None,
     };
-    execution.join().expect("owned process invocation thread");
+    execution
+        .join()
+        .map_err(|_| std::io::Error::other("owned process invocation thread panicked"))?;
     assert_eq!(
         ready,
         Some([b'R']),
         "real descendant reached its held-pipe stage"
     );
-    let (result, elapsed) = observed.expect("invocation returned while descendant held the pipes");
+    let (result, elapsed) = observed?;
     assert!(
         result.is_err(),
         "held pipes cannot produce a successful result"
@@ -145,7 +140,7 @@ os._exit(0)
         "elapsed: {elapsed:?}"
     );
     let report: serde_json::Value =
-        serde_json::from_slice(&std::fs::read(directory.join("process.json")).unwrap()).unwrap();
+        serde_json::from_slice(&std::fs::read(directory.join("process.json"))?)?;
     assert_eq!(
         serde_json::json!({
             "exit_code": report["exit_code"],
@@ -164,27 +159,34 @@ os._exit(0)
             "cleanup_pending": false,
         }),
     );
-    let errors = std::fs::read(directory.join("stderr.log")).unwrap();
-    let bootstrap: serde_json::Value =
-        serde_json::from_slice(errors.split(|byte| *byte == b'\n').next().unwrap()).unwrap();
+    let errors = std::fs::read(directory.join("stderr.log"))?;
+    let bootstrap_line = errors
+        .split(|byte| *byte == b'\n')
+        .next()
+        .ok_or_else(|| std::io::Error::other("launcher bootstrap receipt is missing"))?;
+    let bootstrap: serde_json::Value = serde_json::from_slice(bootstrap_line)?;
     assert_eq!(bootstrap["pid"], report["pid"]);
     assert_eq!(bootstrap["parent_pid"], std::process::id());
     if cfg!(target_os = "linux") {
         assert_eq!(bootstrap["parent_death"]["status"], "bound");
     }
-    report
+    Ok(report)
 }
 
 #[test]
-fn native_memory_deadline_includes_descendant_pipes_after_direct_exit() {
-    let report = inherited_pipe_receipt(Stop::Deadline);
+fn native_memory_deadline_includes_descendant_pipes_after_direct_exit()
+-> Result<(), Box<dyn std::error::Error>> {
+    let report = inherited_pipe_receipt(Stop::Deadline)?;
     assert_eq!(report["timed_out"], true);
     assert_eq!(report["owner_cancelled"], false);
+    Ok(())
 }
 
 #[test]
-fn native_memory_cancellation_after_direct_exit_rejects_retained_pipes() {
-    let report = inherited_pipe_receipt(Stop::Cancellation);
+fn native_memory_cancellation_after_direct_exit_rejects_retained_pipes()
+-> Result<(), Box<dyn std::error::Error>> {
+    let report = inherited_pipe_receipt(Stop::Cancellation)?;
     assert_eq!(report["timed_out"], false);
     assert_eq!(report["owner_cancelled"], true);
+    Ok(())
 }
