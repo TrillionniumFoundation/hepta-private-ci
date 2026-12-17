@@ -3025,12 +3025,17 @@ impl LocalLeaseOutbox {
             &self.owner_agent_id,
         )
         .await?;
-        if outbox.topic == crate::CALCULATOR_EVALUATE_TOPIC_V1
-            && kind == "rolled_back"
+        if matches!(
+            outbox.topic.as_str(),
+            crate::NOTES_REPLACE_TOPIC_V1
+                | crate::NOTES_FENCE_TOPIC_V1
+                | crate::CALCULATOR_EVALUATE_TOPIC_V1
+                | crate::HOS2_INSTALL_TOPIC_V1
+        ) && kind == "rolled_back"
             && current == LocalOutcomeState::Indeterminate
         {
             return Err(LocalLeaseOutboxError::AccessDenied(
-                "unknown Calculator effects require observation before cancellation".to_string(),
+                "unknown external effects require observation before cancellation".to_string(),
             ));
         }
         if !allowed.contains(&current) {

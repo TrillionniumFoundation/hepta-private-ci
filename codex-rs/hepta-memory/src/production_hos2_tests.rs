@@ -929,3 +929,6 @@ mod ordering_tests;
 
 #[path = "production_hos2_conflict_tests.rs"]
 mod conflict_tests;
+
+#[path = "production_hos2_rollback_tests.rs"]
+mod rollback_tests;
