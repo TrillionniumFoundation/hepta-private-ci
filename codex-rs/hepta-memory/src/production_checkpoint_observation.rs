@@ -3,28 +3,53 @@
 use super::*;
 use crate::cognitive_store::capture_recovery_anchor;
 
+#[cfg(test)]
+tokio::task_local! {
+    pub(super) static PROTECTED_READ_SETTLEMENT_PAUSE:
+        (Arc<tokio::sync::Notify>, Arc<tokio::sync::Notify>);
+}
+
+#[cfg(test)]
+pub(super) async fn pause_observation_settlement() {
+    if let Ok((arrived, release)) = PROTECTED_READ_SETTLEMENT_PAUSE.try_with(Clone::clone) {
+        arrived.notify_one();
+        release.notified().await;
+    }
+}
+
 impl ProductionDurableWriter {
     pub async fn observed_current_owner_receipt(
         &self,
     ) -> Result<crate::CognitiveCheckpointReceipt, ProductionWriterError> {
         self.require_protected_checkpoint_reader().await?;
+        let attempt = self.store.commit_gate.transition_attempt();
         let mut transaction = self
             .store
             .begin_checkpoint_barrier()
             .await
             .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
+        let settlement = attempt;
         let observed = self
             .observe_bound_current_transaction(&mut transaction)
-            .await?;
+            .await;
+        #[cfg(test)]
+        if observed.is_ok() {
+            pause_observation_settlement().await;
+        }
         transaction
             .rollback()
             .await
             .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
+        settlement.acknowledge();
+        let observed = observed?;
         self.verify_authority().await?;
+        self.retirement_live_check()?;
         Ok(observed)
     }
 
-    async fn require_protected_checkpoint_reader(&self) -> Result<(), ProductionWriterError> {
+    pub(super) async fn require_protected_checkpoint_reader(
+        &self,
+    ) -> Result<(), ProductionWriterError> {
         if self.live_verifier.is_none() {
             return Err(ProductionWriterError::LiveVerifierRequired);
         }
@@ -40,7 +65,7 @@ impl ProductionDurableWriter {
         Ok(())
     }
 
-    async fn observe_bound_current_transaction(
+    pub(super) async fn observe_bound_current_transaction(
         &self,
         transaction: &mut sqlx::Transaction<'_, sqlx::Sqlite>,
     ) -> Result<crate::CognitiveCheckpointReceipt, ProductionWriterError> {
