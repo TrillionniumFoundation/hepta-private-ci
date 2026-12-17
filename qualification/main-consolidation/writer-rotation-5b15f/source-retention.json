@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "kind": "retained-historical-diagnostic-source",
+  "original_ref": "refs/heads/agents/20261022/writer-rotation-diagnostic",
+  "original_tip": "5b15f45bd81885ea546650cc6e4452ebcc991c66",
+  "original_nodes": [
+    "215c4fe611f80766f65f86c387998ea661bf2265",
+    "5b15f45bd81885ea546650cc6e4452ebcc991c66"
+  ],
+  "original_frozen_base": "9d84d3adf24d78cb590986a82250fa0d9b09b9f4",
+  "original_frozen_tree": "4d0fca61293a7b2af0c64651d2629e59571745b3",
+  "current_source_reference": {
+    "commit": "b29cd2d50f904b9381d732b10d0e561ac3eb8b78",
+    "tree": "791c3ed261de8a3c66f67c8401c09927577e0140"
+  },
+  "files": [
+    {
+      "source_path": ".github/workflows/hepta-writer-rotation-diagnostic.yml",
+      "source_mode": "100644",
+      "source_blob": "3a233d7abbeea217f8e72586c1228c0f8fa850f2",
+      "source_bytes": 5418,
+      "source_sha256": "26527fabaa9943c98420cf93f4537c25ca5f5445d21e7b5c3d1ba6c5f6f45a14",
+      "archive_path": "qualification/main-consolidation/writer-rotation-5b15f/original/.github/workflows/hepta-writer-rotation-diagnostic.yml.txt.gz",
+      "archive_blob": "649090fee6ade57b282842a28a848af5e82c6560",
+      "archive_bytes": 1937,
+      "archive_sha256": "02fd8692af3287f4f1ed9e36a54bc38dea89069024269423c2fbbec6e773d355",
+      "decoded_exact": true
+    },
+    {
+      "source_path": "scripts/hepta_writer_rotation_diagnostic/analyze_trace.py",
+      "source_mode": "100644",
+      "source_blob": "e2e6f159914b8d8a526e91b2e727495d0c64e68c",
+      "source_bytes": 3867,
+      "source_sha256": "f29d361fb5e190d1d8ea8d3a45d475d4272d63096c8e639cbcb0344347eb3530",
+      "archive_path": "qualification/main-consolidation/writer-rotation-5b15f/original/scripts/hepta_writer_rotation_diagnostic/analyze_trace.py.txt.gz",
+      "archive_blob": "3d42722c4bd5e4efe082dff97fd29a859b6ef835",
+      "archive_bytes": 1639,
+      "archive_sha256": "e599156ae8197fd8cd594804b5b5069f65674b3667d64b2b55810066d17e6d9d",
+      "decoded_exact": true
+    },
+    {
+      "source_path": "scripts/hepta_writer_rotation_diagnostic/diagnostic-manifest.json",
+      "source_mode": "100644",
+      "source_blob": "6e8f0a7891925fb7d4776cb45ab4fc836f0bee82",
+      "source_bytes": 2410,
+      "source_sha256": "6eb6822d47b3eb2610a5dcfbbd7862acabecd6bf82e8a793ee8eda50e994ed01",
+      "archive_path": "qualification/main-consolidation/writer-rotation-5b15f/original/scripts/hepta_writer_rotation_diagnostic/diagnostic-manifest.json.txt.gz",
+      "archive_blob": "896bca3266c4538dd5e5a6d400a4383c6a1e4a98",
+      "archive_bytes": 1204,
+      "archive_sha256": "0d1bf165ed82962c228fd1a4aa4e3cb7d0f9ca5f110fe9f4a73436454f934f17",
+      "decoded_exact": true
+    },
+    {
+      "source_path": "scripts/hepta_writer_rotation_diagnostic/diagnostic.patch",
+      "source_mode": "100644",
+      "source_blob": "f72cbcced90c22353c67cc27468a0eb12682828b",
+      "source_bytes": 9671,
+      "source_sha256": "7f6d696c2711bb8eded5ee933bda1bf4fb0267f7afe41b6923176b158146db68",
+      "archive_path": "qualification/main-consolidation/writer-rotation-5b15f/original/scripts/hepta_writer_rotation_diagnostic/diagnostic.patch.txt.gz",
+      "archive_blob": "5179b7b7d3b62f0ed081a29f83d7fb67ebf03eac",
+      "archive_bytes": 2637,
+      "archive_sha256": "0d6566fbe07c208985f659012771a8b1cc0b7b10edcc07df9c52bfab7cf388a4",
+      "decoded_exact": true
+    },
+    {
+      "source_path": "scripts/hepta_writer_rotation_diagnostic/run_ci.py",
+      "source_mode": "100644",
+      "source_blob": "3cb07e260107214dabcbc1ffc0eeec51d52f1932",
+      "source_bytes": 18472,
+      "source_sha256": "fa3f6fd854eae415176964f7bef38d728c770be00a8b449b8fe4b0e2927214c3",
+      "archive_path": "qualification/main-consolidation/writer-rotation-5b15f/original/scripts/hepta_writer_rotation_diagnostic/run_ci.py.txt.gz",
+      "archive_blob": "13b67d922c53a3d0692dcc12872ef8b701ce0f71",
+      "archive_bytes": 6327,
+      "archive_sha256": "c3bb0eac5a03cf0d5f9d0e32eeb55d61a5aabcf5ee32f15c906066fb3d11661c",
+      "decoded_exact": true
+    }
+  ],
+  "target_source_comparison": [
+    {
+      "path": "codex-rs/hepta-agentd/src/runtime_service_writer_rotation_tests.rs",
+      "original_blob": "113eb616222f7fd5ff9171f8124dc239bf632579",
+      "current_blob": "719c949745701340bf61c582759ede94f0d75033",
+      "exact_old_preimage": false
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/timer_lifecycle.rs",
+      "original_blob": "9ff5154eb6c245d14907cfbfb393f9cb5f85e17e",
+      "current_blob": "5d590bd3ef738082d60a5a23234efcf16fddb34f",
+      "exact_old_preimage": false
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/store.rs",
+      "original_blob": "176b5c7200bea7d07d6642440d1f03c37209cef3",
+      "current_blob": "f936ca27d38d0140775f3332aacc78fca8247b37",
+      "exact_old_preimage": false
+    }
+  ],
+  "disposition": "Preserve both original commits and all five exact final source blobs. The isolated historical workflow and pinned runner remain inactive archived data. Their exact-base checks are not loosened or retargeted.",
+  "claims": {
+    "diagnostic_executed": false,
+    "test_executed": false,
+    "compiled": false,
+    "runtime_qualified": false,
+    "performance_qualified": false,
+    "production_fix": false
+  },
+  "review": {
+    "original_two_patches_fully_read": true,
+    "original_patches_whole_forward_inverse_verified": true,
+    "current_carrier_is_not_original_five-addition_base": true,
+    "original_deadline_retry_and_assertion_pins_not_changed": true,
+    "source_records_are_integrity_not_runtime_evidence": true
+  }
+}
