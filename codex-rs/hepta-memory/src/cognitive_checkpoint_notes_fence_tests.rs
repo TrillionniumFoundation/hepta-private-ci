@@ -121,8 +121,11 @@ async fn managed_notes_fence_requires_exact_committed_cancellation_before_source
         .await
         .unwrap();
     let mut wrong: serde_json::Value = serde_json::from_str(&prepared.receipt).unwrap();
-    wrong["result"]["original_payload_sha256"] =
-        serde_json::Value::String(Sha256Digest::for_bytes(b"wrong original").as_str().to_string());
+    wrong["result"]["original_payload_sha256"] = serde_json::Value::String(
+        Sha256Digest::for_bytes(b"wrong original")
+            .as_str()
+            .to_string(),
+    );
     assert!(matches!(
         fixture
             .writer
