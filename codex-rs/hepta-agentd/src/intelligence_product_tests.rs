@@ -342,12 +342,30 @@ fn authority_verifier() -> IntelligenceAuthorityVerifierV1 {
 
 fn write_authority_file(path: &std::path::Path, owners: &[OwnerBindingV1], frontier: Digest32) {
     let not_before_ms = wall_clock_ms().expect("authority fixture clock");
+    write_authority_file_with_window(
+        path,
+        owners,
+        frontier,
+        not_before_ms,
+        not_before_ms.checked_add(60_000).expect("fixture expiry"),
+        /*signer_key_epoch*/ 1,
+    );
+}
+
+fn write_authority_file_with_window(
+    path: &std::path::Path,
+    owners: &[OwnerBindingV1],
+    frontier: Digest32,
+    not_before_ms: u64,
+    expires_at_ms: u64,
+    signer_key_epoch: u64,
+) {
     let file = IntelligenceAuthorityFileV1 {
         schema_version: 2,
         authority_epoch: 11,
         not_before_ms,
-        expires_at_ms: not_before_ms.checked_add(60_000).expect("fixture expiry"),
-        signer_key_epoch: 1,
+        expires_at_ms,
+        signer_key_epoch,
         revocation_frontier_digest: frontier.to_string(),
         owners: owners
             .iter()
@@ -862,6 +880,12 @@ async fn final_use_revocation_race_fails_before_decision_publication() {
     let AgentdIntelligenceProductOutcomeV1::Ready(prepared) = outcome else {
         panic!("ready");
     };
+    let checkpoint = runner
+        .authority_rollback
+        .current()
+        .expect("accepted checkpoint");
+    let floor_path = runner.authority_rollback.path().to_owned();
+    let floor_bytes = std::fs::read(&floor_path).expect("durable checkpoint bytes");
 
     write_authority_file(
         &authority,
@@ -886,9 +910,19 @@ async fn final_use_revocation_race_fails_before_decision_publication() {
             id("intuition.policy"),
         ),
         Err(AgentdIntelligenceLedgerError::Currentness(
-            CanonicalIntelligenceError::RevocationFrontierDrift(_)
+            CanonicalIntelligenceError::FreshnessUnavailable(_)
         ))
     ));
+    // The same epoch now names a different signed manifest. The independent
+    // floor rejects it before the canonical frontier comparison can run.
+    assert_eq!(
+        runner.authority_rollback.current().expect("checkpoint"),
+        checkpoint
+    );
+    assert_eq!(
+        std::fs::read(&floor_path).expect("durable checkpoint"),
+        floor_bytes
+    );
     assert!(ledger.records().expect("records").is_empty());
 }
 
@@ -913,6 +947,70 @@ async fn missing_current_owner_fails_before_product_use() {
             CanonicalIntelligenceError::FreshnessUnavailable(_)
         ))
     ));
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn authority_manifest_validity_and_signer_epoch_fail_closed() {
+    // Keep the original three manifest failures at the real product runner,
+    // in addition to the lower-level whole-manifest and durable-floor cases.
+    for case in 0..3 {
+        let fixture = fixture();
+        let temp = authority_test_directory().expect("private authority directory");
+        let authority = temp.path().join("intelligence-authority.json");
+        let now_ms = wall_clock_ms().expect("authority wall clock");
+        let (not_before_ms, expires_at_ms, signer_key_epoch) = match case {
+            0 => (
+                now_ms.checked_sub(2_000).expect("past issue"),
+                now_ms.checked_sub(1_000).expect("past expiry"),
+                3,
+            ),
+            1 => (
+                now_ms.checked_add(60_000).expect("future issue"),
+                now_ms.checked_add(61_000).expect("future expiry"),
+                3,
+            ),
+            2 => (
+                now_ms.checked_sub(1_000).expect("current issue"),
+                now_ms.checked_add(60_000).expect("current expiry"),
+                4,
+            ),
+            _ => unreachable!("three original authority cases"),
+        };
+        write_authority_file_with_window(
+            &authority,
+            &fixture.owners,
+            fixture.request.snapshot.revocation_frontier_digest(),
+            not_before_ms,
+            expires_at_ms,
+            signer_key_epoch,
+        );
+        let mut verifier = authority_verifier();
+        verifier.signer_key_epoch = 3;
+        let runner = fixture_runner(authority, verifier).expect("runner");
+        let before = runner
+            .authority_rollback
+            .current()
+            .expect("trusted checkpoint");
+        assert!(
+            matches!(
+                runner
+                    .prepare(&product_test_coordinator(), fixture.request, fixture.inputs)
+                    .await,
+                Err(AgentdIntelligenceProductError::Canonical(
+                    CanonicalIntelligenceError::FreshnessUnavailable(_)
+                ))
+            ),
+            "original authority case {case}"
+        );
+        assert_eq!(
+            runner
+                .authority_rollback
+                .current()
+                .expect("unchanged floor"),
+            before,
+            "original authority case {case}"
+        );
+    }
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
