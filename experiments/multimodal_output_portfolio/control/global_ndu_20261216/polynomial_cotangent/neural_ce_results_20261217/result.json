@@ -1,0 +1,323 @@
+{
+  "status": "passed",
+  "scope": "CPU F64 controlled CE and complete neural graph first-order engineering",
+  "python": "3.12.16",
+  "numpy": "2.4.6",
+  "torch": "2.14.1+cpu",
+  "threads": 1,
+  "wall_seconds": 0.38982738400000017,
+  "training_updates": 0,
+  "random_draws": 0,
+  "gpu_requested": false,
+  "scientific_trial": false,
+  "source_sha256": {
+    "/home/runner/work/hepta-private-ci/hepta-private-ci/experiments/multimodal_output_portfolio/control/global_ndu_20261216/polynomial_cotangent/verify_controlled_ce_torch.py": "a67dad57d823cd6a5a9710bee730863a00475cb5e6b29161e6f41726b40589c3",
+    "/home/runner/work/hepta-private-ci/hepta-private-ci/experiments/multimodal_output_portfolio/control/global_ndu_20261216/polynomial_cotangent/controlled_ce.py": "6febece0153c5550deaec6e35a1fece7831ed2eb11b25df409d0a5cb09878dc6",
+    "/home/runner/work/hepta-private-ci/hepta-private-ci/experiments/multimodal_output_portfolio/control/global_ndu_20261216/polynomial_cotangent/torch_polynomial.py": "0705f5351c91995fd0a19cd7c87aabddeeb138d6d0215f6877131abfe3c8526b",
+    "/home/runner/work/hepta-private-ci/hepta-private-ci/experiments/multimodal_output_portfolio/control/global_ndu_20261216/polynomial_cotangent/polynomial_cotangent.py": "eea2320de43bd5ec3307e4e55f47b58c99e847d28005bf70d8d1da299e53d4af",
+    "/home/runner/work/hepta-private-ci/hepta-private-ci/experiments/multimodal_output_portfolio/control/renewal/torch_adapter_20261216/adapter.py": "180ba7bad0ffaabb318858e8c9c30ffe7c66c0ffd29bfb03592ee46f9f9358c9",
+    "/home/runner/work/hepta-private-ci/hepta-private-ci/experiments/multimodal_output_portfolio/control/renewal/reset_gap_law.py": "4168683aa587af905a91bc19eca2aa3668c476a3e827ce4aa1eebd270bc11866"
+  },
+  "checks": [
+    {
+      "name": "finite_law",
+      "status": "passed",
+      "metrics": {
+        "cases": [
+          {
+            "probability": ".25",
+            "beta": ".3",
+            "degree": 1,
+            "worlds": 16,
+            "expected_value": 0.20537767883726163,
+            "expected_gradient": [
+              0.32557095692665583,
+              0.24381800102547746
+            ],
+            "oracle_value": 0.20537767883726157,
+            "oracle_gradient": [
+              0.32557095692665605,
+              0.24381800102547746
+            ],
+            "true_ce": 0.21930262619783666,
+            "truncation_error": -0.013924947360575035,
+            "max_error": 2.220446049250313e-16
+          },
+          {
+            "probability": ".25",
+            "beta": ".3",
+            "degree": 2,
+            "worlds": 16,
+            "expected_value": 0.22064445855706843,
+            "expected_gradient": [
+              0.2779735390171529,
+              0.20817260010206617
+            ],
+            "oracle_value": 0.22064445855706855,
+            "oracle_gradient": [
+              0.27797353901715294,
+              0.20817260010206623
+            ],
+            "true_ce": 0.21930262619783666,
+            "truncation_error": 0.0013418323592317705,
+            "max_error": 1.1102230246251565e-16
+          },
+          {
+            "probability": ".25",
+            "beta": ".3",
+            "degree": 4,
+            "worlds": 16,
+            "expected_value": 0.21931964163313855,
+            "expected_gradient": [
+              0.28391480412050696,
+              0.21262197542330702
+            ],
+            "oracle_value": 0.21931964163313858,
+            "oracle_gradient": [
+              0.283914804120507,
+              0.21262197542330702
+            ],
+            "true_ce": 0.21930262619783666,
+            "truncation_error": 1.7015435301886983e-05,
+            "max_error": 5.551115123125783e-17
+          },
+          {
+            "probability": ".25",
+            "beta": ".4",
+            "degree": 1,
+            "worlds": 16,
+            "expected_value": 0.2289256841051189,
+            "expected_gradient": [
+              0.4197629779980852,
+              0.22733439733797733
+            ],
+            "oracle_value": 0.2289256841051189,
+            "oracle_gradient": [
+              0.4197629779980854,
+              0.22733439733797733
+            ],
+            "true_ce": 0.2399962546481533,
+            "truncation_error": -0.011070570543034397,
+            "max_error": 1.6653345369377348e-16
+          },
+          {
+            "probability": ".25",
+            "beta": ".4",
+            "degree": 2,
+            "worlds": 16,
+            "expected_value": 0.24094389982622658,
+            "expected_gradient": [
+              0.365314198692857,
+              0.19784613591917477
+            ],
+            "oracle_value": 0.24094389982622655,
+            "oracle_gradient": [
+              0.36531419869285714,
+              0.19784613591917483
+            ],
+            "true_ce": 0.2399962546481533,
+            "truncation_error": 0.0009476451780732753,
+            "max_error": 1.6653345369377348e-16
+          },
+          {
+            "probability": ".25",
+            "beta": ".4",
+            "degree": 4,
+            "worlds": 16,
+            "expected_value": 0.24000572564779246,
+            "expected_gradient": [
+              0.3714607934770813,
+              0.20117499647666473
+            ],
+            "oracle_value": 0.24000572564779238,
+            "oracle_gradient": [
+              0.3714607934770812,
+              0.20117499647666473
+            ],
+            "true_ce": 0.2399962546481533,
+            "truncation_error": 9.470999639160649e-06,
+            "max_error": 8.326672684688674e-17
+          },
+          {
+            "probability": ".4",
+            "beta": ".3",
+            "degree": 1,
+            "worlds": 16,
+            "expected_value": 0.25421332237626,
+            "expected_gradient": [
+              0.32557095692665594,
+              0.39010880164076395
+            ],
+            "oracle_value": 0.25421332237626,
+            "oracle_gradient": [
+              0.32557095692665605,
+              0.39010880164076395
+            ],
+            "true_ce": 0.2625575985514202,
+            "truncation_error": -0.008344276175160203,
+            "max_error": 1.1102230246251565e-16
+          },
+          {
+            "probability": ".4",
+            "beta": ".3",
+            "degree": 2,
+            "worlds": 16,
+            "expected_value": 0.26317521143759526,
+            "expected_gradient": [
+              0.28910316605653746,
+              0.34641201022815393
+            ],
+            "oracle_value": 0.26317521143759537,
+            "oracle_gradient": [
+              0.2891031660565375,
+              0.3464120102281539
+            ],
+            "true_ce": 0.2625575985514202,
+            "truncation_error": 0.0006176128861750674,
+            "max_error": 1.1102230246251565e-16
+          },
+          {
+            "probability": ".4",
+            "beta": ".3",
+            "degree": 4,
+            "worlds": 16,
+            "expected_value": 0.26256220733712454,
+            "expected_gradient": [
+              0.2927304407586087,
+              0.35075831863540435
+            ],
+            "oracle_value": 0.2625622073371245,
+            "oracle_gradient": [
+              0.2927304407586088,
+              0.35075831863540435
+            ],
+            "true_ce": 0.2625575985514202,
+            "truncation_error": 4.60878570435197e-06,
+            "max_error": 1.1102230246251565e-16
+          },
+          {
+            "probability": ".4",
+            "beta": ".4",
+            "degree": 1,
+            "worlds": 16,
+            "expected_value": 0.2918901308048317,
+            "expected_gradient": [
+              0.4197629779980855,
+              0.36373503574076377
+            ],
+            "oracle_value": 0.29189013080483167,
+            "oracle_gradient": [
+              0.4197629779980854,
+              0.36373503574076377
+            ],
+            "true_ce": 0.2968475173099243,
+            "truncation_error": -0.004957386505092587,
+            "max_error": 1.1102230246251565e-16
+          },
+          {
+            "probability": ".4",
+            "beta": ".4",
+            "degree": 2,
+            "worlds": 16,
+            "expected_value": 0.2971286121720255,
+            "expected_gradient": [
+              0.3838152992511284,
+              0.33258548016018197
+            ],
+            "oracle_value": 0.29712861217202546,
+            "oracle_gradient": [
+              0.38381529925112834,
+              0.3325854801601819
+            ],
+            "true_ce": 0.2968475173099243,
+            "truncation_error": 0.0002810948621012055,
+            "max_error": 5.551115123125783e-17
+          },
+          {
+            "probability": ".4",
+            "beta": ".4",
+            "degree": 4,
+            "worlds": 16,
+            "expected_value": 0.29684874583465287,
+            "expected_gradient": [
+              0.38663015226212777,
+              0.33502462013732764
+            ],
+            "oracle_value": 0.29684874583465287,
+            "oracle_gradient": [
+              0.38663015226212766,
+              0.33502462013732753
+            ],
+            "true_ce": 0.2968475173099243,
+            "truncation_error": 1.2285247285581669e-06,
+            "max_error": 1.1102230246251565e-16
+          }
+        ],
+        "max_error": 2.220446049250313e-16
+      }
+    },
+    {
+      "name": "zero_eta_and_payoff",
+      "status": "passed",
+      "metrics": {
+        "eta_zero_exact": true,
+        "requested_degree_ignored_only_at_eta_zero": true,
+        "payoff_gradchecks": [
+          {
+            "eta": 1e-12,
+            "gradcheck": true
+          },
+          {
+            "eta": 0.7,
+            "gradcheck": true
+          },
+          {
+            "eta": 3.0,
+            "gradcheck": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "neural_graph",
+      "status": "passed",
+      "metrics": {
+        "parameters": 18,
+        "replicas": 4,
+        "heads": 4,
+        "nonzero_gradients": 18,
+        "minimum_absolute_gradient": 0.0041944646929464565,
+        "sampled_counts": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "max_gradient_error": 0.0,
+        "value_error": 0.0,
+        "joint_law_gradient_norm": 0.04457612193184087,
+        "shared_score_owners": 1,
+        "duplicate_four_score_gradient_change_norm": 0.1337283657955226,
+        "complete_encoder_reset_decoder_chain": true,
+        "scope": "Fixed supplied-base wiring oracle; not an empirical expectation or quality experiment"
+      }
+    },
+    {
+      "name": "batch_axis",
+      "status": "passed",
+      "metrics": {
+        "noncontiguous_input": true,
+        "conditional_branches": 2,
+        "max_error": 0.0
+      }
+    },
+    {
+      "name": "rejections",
+      "status": "passed",
+      "metrics": {
+        "invalid_inputs_rejected": 17,
+        "higher_order_rejected": true
+      }
+    }
+  ]
+}
