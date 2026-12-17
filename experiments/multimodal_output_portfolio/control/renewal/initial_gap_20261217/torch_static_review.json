@@ -1,0 +1,72 @@
+{
+  "schema": "hepta-initial-gap-torch-static-review-v1",
+  "source": {
+    "path": "torch_initial_gap.py",
+    "git_blob": "9934243e291e1d5f78091b75c786f09694052bb7",
+    "sha256": "383aaffa7eeb9e33d473f085b13a51a2a78d7d1935b08e05889c28b15363665c",
+    "bytes": 4411,
+    "lines": 103
+  },
+  "kernel": {
+    "git_blob": "607ec103d97a4abb6fa4805a658b5abbfb5fc996",
+    "sha256": "09195505f4d9d40155e1a52a5fff8b3ab5002c0b17ba14411269dbd9df4228ac",
+    "bytes": 7663
+  },
+  "checks": [
+    {
+      "name": "AST_parse",
+      "status": "executed_pass"
+    },
+    {
+      "name": "pinned_bytes_execute_binding",
+      "status": "static_pass",
+      "detail": "Git blob identity checked; compile/exec uses the same already read bytes."
+    },
+    {
+      "name": "five_coordinate_order",
+      "status": "static_pass",
+      "detail": "initial_gap, drift, sigma, barrier, time; no reconstruction through voltage."
+    },
+    {
+      "name": "sample_coordinates",
+      "status": "static_pass",
+      "detail": "Integer count and detached observed gap; their VJPs are None. Sampler copies only count/gap to new tensors."
+    },
+    {
+      "name": "base_noise",
+      "status": "static_pass",
+      "detail": "Both supplied bases must be finite CPU/F64 and must not require gradients."
+    },
+    {
+      "name": "broadcast_VJP",
+      "status": "static_pass",
+      "detail": "Incoming cotangent multiplies each score row, followed by sum_to_size of that physical input."
+    },
+    {
+      "name": "first_order",
+      "status": "static_pass",
+      "detail": "Backward rejects grad-enabled create_graph and is once_differentiable."
+    },
+    {
+      "name": "payoff_transport",
+      "status": "documented",
+      "detail": "Caller forms barrier-gap in Torch; sampler does not expose a detached payoff voltage."
+    },
+    {
+      "name": "numerical_domain",
+      "status": "static_pass",
+      "detail": "CPU/F64/strided validation; pinned kernel handles physical/image domains; nonfinite VJP raises."
+    }
+  ],
+  "executed": {
+    "ast_parse": true,
+    "torch_import": false,
+    "kernel_import": false,
+    "bridge_forward": false,
+    "bridge_backward": false,
+    "scientific_cohort": false,
+    "cloud_job": false
+  },
+  "runtime_validation_status": "pending_root_fixed_environment_full_graph_gate",
+  "git_refs_updated": false
+}
