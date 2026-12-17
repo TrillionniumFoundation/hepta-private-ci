@@ -1,0 +1,37 @@
+{
+  "schema": "hepta.priority-transport.writer-static-review.v1",
+  "reviewer": "runtime_compute",
+  "source_pins": {
+    "common": "231891c56ecda616bd7601baa145a8c5b1f9e869",
+    "writer": "af03fe79f5f5ace1a77d8a596ddf8840ebfd148d"
+  },
+  "scope": {
+    "initial_common_and_writer_read_in_full": true,
+    "final_delta_ordered_line_comparison": true,
+    "reviewed_initial_common": "3c63497c4f677cf171c69727504e13616f171db4",
+    "reviewed_initial_writer": "f9c7c06f997dbf54720d74c3af2348d70bd4d14c",
+    "reader_reviewed_here": false,
+    "python_import": false,
+    "tests_executed": false,
+    "provider_calls": false,
+    "scientific_execution": false
+  },
+  "status": "no_static_blocker_identified_for_reviewed_scope",
+  "checks": [
+    "All 30 declared paths are predeclared as typed transport-missing JSON or valid empty ZIP. Final source validates every initial member cap, combined alias cap and aggregate reservation before mkdir/write; initialization failure must prevent science from starting.",
+    "Budget ceilings remain fixed or reduced. Reservation charges actual aliases, all 24 EOCD records, index, delivery, outer stdout/stderr and optional provider manifest before payload.",
+    "Per chunk charge is payload + 76 + twice the ASCII member-name length for seekable ZIP_STORED without Zip64, matching local and central headers. The final actual part size is checked. Part and aggregate payload limits are distinct.",
+    "Final writer rejects nonfinite, expired or invalid deadlines and requires source/export/staging trees to be disjoint. Its threat model explicitly assumes stable exclusive parents and does not claim adversarial concurrent dirfd security.",
+    "All copied source files are hashed while reading and checked unchanged; complete sources are hashed again after packing. Core aliases must match the archived original raw bytes.",
+    "Unpublished part chunks are excluded before completeness decisions. Missing files, original incomplete science, deadline failure, metadata failure and output failures cannot return required_exit_code=0.",
+    "The inner original manifest must bind result.json. Returned original_manifest_bound_science_files includes only matching available entries, plus the manifest itself bound by the outer chain; raw transport availability alone is not original science integrity.",
+    "The last publication observation can demote an otherwise successful delivery after an overrun. Cleanup/failure publication is not a scientific rerun. Caller must honor required_exit_code and cap outer logs independently."
+  ],
+  "limitations": [
+    "The new cloud wrapper/provider integration is not implemented or executed by this review.",
+    "No readiness, materialization, 95/131/167 science recovery, independent metric verification, router collection or runtime release is established.",
+    "Unexpected failure of the final failure-receipt write may propagate an exception; the initialized typed placeholder/partial bytes and nonzero outer process outcome must be preserved.",
+    "Final reader core-first and tier logic are independently assigned to root; this review does not replace that review.",
+    "Actual synthetic engineering gate execution remains pending root's source-frozen authorization."
+  ]
+}

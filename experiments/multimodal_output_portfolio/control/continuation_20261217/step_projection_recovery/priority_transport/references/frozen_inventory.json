@@ -1,0 +1,642 @@
+{
+  "schema": "hepta-step-projection-prospective-materialization-inventory-v1",
+  "status": "PROSPECTIVE_NOT_EXECUTED",
+  "generated_at_utc": "2026-12-17T16:43:15Z",
+  "scientific_code_executed_for_this_inventory": false,
+  "original_scientific_arrays_examined": false,
+  "original_transport_request_id": "ndu-generator-step-projection-20261216-attempt2",
+  "new_transport_request_id": null,
+  "selected_provider": null,
+  "original_source_only_inventory_blob": "39eae41709e6e283a2ff4f976325ba3707d7cd16",
+  "frozen_scientific_commit": "0258ddd19087b9b55c33b6df80abd253eb3ccf2c",
+  "scientific_request_id": "ndu-generator-step-projection-20261215-v1",
+  "source_manifest": {
+    "git_blob": "748f3f661c36263132bfc49b665820759b04ae54",
+    "bytes": 3561,
+    "sha256": "12710d79c2158bbd1a8c2fb129adcb83fd87a4f9410e8cfcc0153e48d3d66ea7"
+  },
+  "execution_sources": {
+    "base": {
+      "file": "run_neural_portfolio.py",
+      "bytes": 19981,
+      "sha256": "9ba7ff07db3a3666290b8911b6668cfae8aa93f387ed11ffc2ae860af7ec7804",
+      "git_blob": "c40eaff83cd2b9a83f28fa1ddec386145819872c"
+    },
+    "helper": {
+      "file": "legacy_generator_repair.py",
+      "bytes": 47643,
+      "sha256": "1b9fc429d1c57f712790f743b56057157ff509f80a3160d914ff30f8b6ab2563",
+      "git_blob": "aed1e8c4103917bb2fa70508e1c74ba8096cd305"
+    },
+    "runner": {
+      "file": "run_generator_step_projection.py",
+      "bytes": 27393,
+      "sha256": "527c5e06ec502814a62fb5e3fce1537733879acb1e8cde706ff86da6da498f3e",
+      "git_blob": "9002f5e822f51b359392649a680084c98b699365"
+    },
+    "contract": {
+      "file": "projection_contract.py",
+      "bytes": 4718,
+      "sha256": "cd730e1ccc81f5d620b4ebbbc271b3960fc654baffa161419a38f3fa3c7150a2",
+      "git_blob": "8345fc1ca53f24d7ab82bef4c4d2b79130e7dfc1"
+    },
+    "projection": {
+      "file": "step_projection.py",
+      "bytes": 9698,
+      "sha256": "65ca4743a3ec350d7e81b32fee4287a89d0a4a7d8471d7afbf40124c3bc360c1",
+      "git_blob": "70023b431c4d5c8ccddbb625d43ee47c0a805041"
+    },
+    "train": {
+      "file": "train_projection.py",
+      "bytes": 10949,
+      "sha256": "0978083012220e1b8ce49a604f721153befa6e1e9d27a9e5f287082c68a2626b",
+      "git_blob": "9ace4ae38b3af878c8a728b0f091cae82ac38d41"
+    },
+    "preflight": {
+      "file": "preflight_projection.py",
+      "bytes": 7796,
+      "sha256": "a35571c22bb05be0fc46b079dff6bc5905e8415216ba569b54a1f1bc8a6e42b9",
+      "git_blob": "6a6c86da37b3489988a3a447ce2fca14527254ea"
+    },
+    "protocol": {
+      "file": "PROTOCOL.md",
+      "bytes": 15037,
+      "sha256": "32c5b7e28e8e4bbf8db328af90fddc97a1634cd8596b2f3568003abd4473c04d",
+      "git_blob": "a5a71fe604d19680fdabeb1573f50e167a059ec0"
+    }
+  },
+  "base_inputs": {
+    "immutable_commit": "0258ddd19087b9b55c33b6df80abd253eb3ccf2c",
+    "directory": "experiments/multimodal_output_portfolio/control/neural/results/original/",
+    "manifest": {
+      "file": "artifact-manifest.json",
+      "bytes": 2155,
+      "sha256": "520ddcf4982d881eb9daa7b4fe6543830904ceb999d02b050e004acf12536c1d"
+    },
+    "result_sha256": "4b2f011a81c2ce97ea4d1166ef5abd73a5bca0abe3f6ecde8d2358051c5f2138",
+    "names": [
+      "artifact-manifest.json",
+      "result.json",
+      "checkpoint_11_hepta.pt",
+      "checkpoint_11_ordinary.pt",
+      "checkpoint_23_hepta.pt",
+      "checkpoint_23_ordinary.pt",
+      "checkpoint_37_hepta.pt",
+      "checkpoint_37_ordinary.pt"
+    ],
+    "per_checkpoint_size_and_sha256_authority": "the exact pinned original artifact-manifest.json; no replacement or repaired checkpoints"
+  },
+  "original_transport_source": {
+    "git_blob": "ed4c9449d72a32ff900ccb6124f01306461329f0",
+    "bytes": 16229,
+    "sha256": "6b09ad437608897f05be1b18be7b21bfbcdaf951285deea862603ee66cab7866"
+  },
+  "original_outer_evidence": {
+    "outer_manifest": {
+      "git_blob": "d4b1802818d984bf5ee2b46fbc8a1affebb7fef8",
+      "bytes": 4872,
+      "sha256": "556af5468101d280f94654e212f760d6242cc1c71cc71e6e4bf83307589b7013"
+    },
+    "total_provider_bytes": 529038644,
+    "declared_data_bytes": 529038200,
+    "zip_files": 17,
+    "zip_bytes": 528430302,
+    "index_bytes": 603206,
+    "delivery_bytes": 4692,
+    "stdout_bytes": 444,
+    "stderr_bytes": 0,
+    "internal_file_sizes_observed": false,
+    "current_cache_data_files_missing": 19,
+    "current_cache_scientific_files_available": 0,
+    "current_cache_observation_job": "1a284c9b509-774e-2882",
+    "current_cache_basis": "parent observed raw helper result; original independent three-anchor negative report is retained separately",
+    "normal_manager_observation_job": "1a284cf8ba4-774e-28be",
+    "normal_manager_error_code": "FIXED_RUNTIME_NOT_FOUND",
+    "error_means": "current code rejects endpoint match count not equal to one; this does not by itself distinguish zero from duplicate matches",
+    "runtime_release_verified": false,
+    "router_collection_verified": false
+  },
+  "cohort": {
+    "cells": [
+      "11_hepta_native",
+      "11_hepta_factor",
+      "11_hepta_factor_projected",
+      "11_ordinary_native",
+      "11_ordinary_factor",
+      "11_ordinary_factor_projected",
+      "23_hepta_native",
+      "23_hepta_factor",
+      "23_hepta_factor_projected",
+      "23_ordinary_native",
+      "23_ordinary_factor",
+      "23_ordinary_factor_projected",
+      "37_hepta_native",
+      "37_hepta_factor",
+      "37_hepta_factor_projected",
+      "37_ordinary_native",
+      "37_ordinary_factor",
+      "37_ordinary_factor_projected"
+    ],
+    "epochs": 20,
+    "batches_per_epoch": 16,
+    "selection_candidate_epochs": [
+      0,
+      5,
+      10,
+      15,
+      20
+    ],
+    "selection": "maximum mean select native U; earliest exact-tie epoch; freeze all 18 choices before heldout data generation",
+    "heldout_splits": [
+      "test",
+      "ood"
+    ],
+    "fixed_epoch_20_sensitivity": "available in original output only for cells whose selected_epoch equals 20; missing additional final-epoch evaluation does not invalidate the original protocol",
+    "finite_step_diagnostics": [
+      1,
+      80,
+      160,
+      240,
+      320
+    ],
+    "planned_applied_updates_per_cell": 320,
+    "planned_shadow_adamw_steps_per_cell": 640,
+    "planned_applied_updates_total": 5760,
+    "planned_shadow_adamw_steps_total": 11520,
+    "counts_are_planned_not_observed": true,
+    "cell_count": 18,
+    "replication_seeds": [
+      11,
+      23,
+      37
+    ],
+    "new_materialization_adds_independent_replicates": false,
+    "primary_selection_protocol_unchanged": true,
+    "planned_scientific_source_cap_seconds": 480,
+    "planned_provider_execution_cap_seconds": 600,
+    "all_counts_in_this_cohort_are_planned_not_observed": true,
+    "environment_bitwise_identity_with_original_execution_verified": false,
+    "environment_versions_must_be_recorded": true
+  },
+  "original_expected_file_tiers": {
+    "root": "outputs/step_projection/",
+    "core": {
+      "count": 4,
+      "files": [
+        "result.json",
+        "artifact-manifest.json",
+        "selection_freeze.json",
+        "engineering_preflight.json"
+      ]
+    },
+    "primary_without_finite_vectors": {
+      "count": 95,
+      "core_json": [
+        "result.json",
+        "artifact-manifest.json",
+        "selection_freeze.json",
+        "engineering_preflight.json"
+      ],
+      "shared_npz": [
+        "data_train.npz",
+        "data_select.npz",
+        "data_test.npz",
+        "data_ood.npz",
+        "semantic_templates.npz",
+        "shuffle_permutations.npz"
+      ],
+      "selection_npz": [
+        "selection_11_hepta_native.npz",
+        "selection_11_hepta_factor.npz",
+        "selection_11_hepta_factor_projected.npz",
+        "selection_11_ordinary_native.npz",
+        "selection_11_ordinary_factor.npz",
+        "selection_11_ordinary_factor_projected.npz",
+        "selection_23_hepta_native.npz",
+        "selection_23_hepta_factor.npz",
+        "selection_23_hepta_factor_projected.npz",
+        "selection_23_ordinary_native.npz",
+        "selection_23_ordinary_factor.npz",
+        "selection_23_ordinary_factor_projected.npz",
+        "selection_37_hepta_native.npz",
+        "selection_37_hepta_factor.npz",
+        "selection_37_hepta_factor_projected.npz",
+        "selection_37_ordinary_native.npz",
+        "selection_37_ordinary_factor.npz",
+        "selection_37_ordinary_factor_projected.npz"
+      ],
+      "heldout_npz": [
+        "heldout_11_hepta_native_test.npz",
+        "heldout_11_hepta_native_ood.npz",
+        "heldout_11_hepta_factor_test.npz",
+        "heldout_11_hepta_factor_ood.npz",
+        "heldout_11_hepta_factor_projected_test.npz",
+        "heldout_11_hepta_factor_projected_ood.npz",
+        "heldout_11_ordinary_native_test.npz",
+        "heldout_11_ordinary_native_ood.npz",
+        "heldout_11_ordinary_factor_test.npz",
+        "heldout_11_ordinary_factor_ood.npz",
+        "heldout_11_ordinary_factor_projected_test.npz",
+        "heldout_11_ordinary_factor_projected_ood.npz",
+        "heldout_23_hepta_native_test.npz",
+        "heldout_23_hepta_native_ood.npz",
+        "heldout_23_hepta_factor_test.npz",
+        "heldout_23_hepta_factor_ood.npz",
+        "heldout_23_hepta_factor_projected_test.npz",
+        "heldout_23_hepta_factor_projected_ood.npz",
+        "heldout_23_ordinary_native_test.npz",
+        "heldout_23_ordinary_native_ood.npz",
+        "heldout_23_ordinary_factor_test.npz",
+        "heldout_23_ordinary_factor_ood.npz",
+        "heldout_23_ordinary_factor_projected_test.npz",
+        "heldout_23_ordinary_factor_projected_ood.npz",
+        "heldout_37_hepta_native_test.npz",
+        "heldout_37_hepta_native_ood.npz",
+        "heldout_37_hepta_factor_test.npz",
+        "heldout_37_hepta_factor_ood.npz",
+        "heldout_37_hepta_factor_projected_test.npz",
+        "heldout_37_hepta_factor_projected_ood.npz",
+        "heldout_37_ordinary_native_test.npz",
+        "heldout_37_ordinary_native_ood.npz",
+        "heldout_37_ordinary_factor_test.npz",
+        "heldout_37_ordinary_factor_ood.npz",
+        "heldout_37_ordinary_factor_projected_test.npz",
+        "heldout_37_ordinary_factor_projected_ood.npz"
+      ],
+      "baseline_npz": [
+        "baseline_11_hepta_test.npz",
+        "baseline_11_hepta_ood.npz",
+        "baseline_11_ordinary_test.npz",
+        "baseline_11_ordinary_ood.npz",
+        "baseline_23_hepta_test.npz",
+        "baseline_23_hepta_ood.npz",
+        "baseline_23_ordinary_test.npz",
+        "baseline_23_ordinary_ood.npz",
+        "baseline_37_hepta_test.npz",
+        "baseline_37_hepta_ood.npz",
+        "baseline_37_ordinary_test.npz",
+        "baseline_37_ordinary_ood.npz"
+      ],
+      "paired_npz": [
+        "paired_deltas.npz"
+      ],
+      "training_json": [
+        "training_11_hepta_native.json",
+        "training_11_hepta_factor.json",
+        "training_11_hepta_factor_projected.json",
+        "training_11_ordinary_native.json",
+        "training_11_ordinary_factor.json",
+        "training_11_ordinary_factor_projected.json",
+        "training_23_hepta_native.json",
+        "training_23_hepta_factor.json",
+        "training_23_hepta_factor_projected.json",
+        "training_23_ordinary_native.json",
+        "training_23_ordinary_factor.json",
+        "training_23_ordinary_factor_projected.json",
+        "training_37_hepta_native.json",
+        "training_37_hepta_factor.json",
+        "training_37_hepta_factor_projected.json",
+        "training_37_ordinary_native.json",
+        "training_37_ordinary_factor.json",
+        "training_37_ordinary_factor_projected.json"
+      ]
+    },
+    "finite_diagnostics_addition": {
+      "count": 36,
+      "files": [
+        "finite_step_raw_11_hepta_native.npz",
+        "finite_step_decoded_11_hepta_native.npz",
+        "finite_step_raw_11_hepta_factor.npz",
+        "finite_step_decoded_11_hepta_factor.npz",
+        "finite_step_raw_11_hepta_factor_projected.npz",
+        "finite_step_decoded_11_hepta_factor_projected.npz",
+        "finite_step_raw_11_ordinary_native.npz",
+        "finite_step_decoded_11_ordinary_native.npz",
+        "finite_step_raw_11_ordinary_factor.npz",
+        "finite_step_decoded_11_ordinary_factor.npz",
+        "finite_step_raw_11_ordinary_factor_projected.npz",
+        "finite_step_decoded_11_ordinary_factor_projected.npz",
+        "finite_step_raw_23_hepta_native.npz",
+        "finite_step_decoded_23_hepta_native.npz",
+        "finite_step_raw_23_hepta_factor.npz",
+        "finite_step_decoded_23_hepta_factor.npz",
+        "finite_step_raw_23_hepta_factor_projected.npz",
+        "finite_step_decoded_23_hepta_factor_projected.npz",
+        "finite_step_raw_23_ordinary_native.npz",
+        "finite_step_decoded_23_ordinary_native.npz",
+        "finite_step_raw_23_ordinary_factor.npz",
+        "finite_step_decoded_23_ordinary_factor.npz",
+        "finite_step_raw_23_ordinary_factor_projected.npz",
+        "finite_step_decoded_23_ordinary_factor_projected.npz",
+        "finite_step_raw_37_hepta_native.npz",
+        "finite_step_decoded_37_hepta_native.npz",
+        "finite_step_raw_37_hepta_factor.npz",
+        "finite_step_decoded_37_hepta_factor.npz",
+        "finite_step_raw_37_hepta_factor_projected.npz",
+        "finite_step_decoded_37_hepta_factor_projected.npz",
+        "finite_step_raw_37_ordinary_native.npz",
+        "finite_step_decoded_37_ordinary_native.npz",
+        "finite_step_raw_37_ordinary_factor.npz",
+        "finite_step_decoded_37_ordinary_factor.npz",
+        "finite_step_raw_37_ordinary_factor_projected.npz",
+        "finite_step_decoded_37_ordinary_factor_projected.npz"
+      ],
+      "cumulative_count": 131
+    },
+    "weight_and_step_witness_addition": {
+      "count": 36,
+      "files": [
+        "weights_11_hepta_native.pt",
+        "step_witnesses_11_hepta_native.pt",
+        "weights_11_hepta_factor.pt",
+        "step_witnesses_11_hepta_factor.pt",
+        "weights_11_hepta_factor_projected.pt",
+        "step_witnesses_11_hepta_factor_projected.pt",
+        "weights_11_ordinary_native.pt",
+        "step_witnesses_11_ordinary_native.pt",
+        "weights_11_ordinary_factor.pt",
+        "step_witnesses_11_ordinary_factor.pt",
+        "weights_11_ordinary_factor_projected.pt",
+        "step_witnesses_11_ordinary_factor_projected.pt",
+        "weights_23_hepta_native.pt",
+        "step_witnesses_23_hepta_native.pt",
+        "weights_23_hepta_factor.pt",
+        "step_witnesses_23_hepta_factor.pt",
+        "weights_23_hepta_factor_projected.pt",
+        "step_witnesses_23_hepta_factor_projected.pt",
+        "weights_23_ordinary_native.pt",
+        "step_witnesses_23_ordinary_native.pt",
+        "weights_23_ordinary_factor.pt",
+        "step_witnesses_23_ordinary_factor.pt",
+        "weights_23_ordinary_factor_projected.pt",
+        "step_witnesses_23_ordinary_factor_projected.pt",
+        "weights_37_hepta_native.pt",
+        "step_witnesses_37_hepta_native.pt",
+        "weights_37_hepta_factor.pt",
+        "step_witnesses_37_hepta_factor.pt",
+        "weights_37_hepta_factor_projected.pt",
+        "step_witnesses_37_hepta_factor_projected.pt",
+        "weights_37_ordinary_native.pt",
+        "step_witnesses_37_ordinary_native.pt",
+        "weights_37_ordinary_factor.pt",
+        "step_witnesses_37_ordinary_factor.pt",
+        "weights_37_ordinary_factor_projected.pt",
+        "step_witnesses_37_ordinary_factor_projected.pt"
+      ],
+      "cumulative_count": 167
+    },
+    "original_inner_manifest_entries": 166,
+    "original_science_files": 167,
+    "wrapper_source_and_logs_addition": 14,
+    "original_expected_reconstructed_files": 181,
+    "counts_are_source_derived_not_received": true,
+    "non_scientific_files": [
+      "sources/run_neural_portfolio.py",
+      "sources/legacy_generator_repair.py",
+      "sources/run_generator_step_projection.py",
+      "sources/projection_contract.py",
+      "sources/step_projection.py",
+      "sources/train_projection.py",
+      "sources/preflight_projection.py",
+      "sources/PROTOCOL.md",
+      "sources/source_manifest.json",
+      "logs/step_projection.stdout.txt",
+      "logs/step_projection.stderr.txt",
+      "input_provenance.json",
+      "execution.json",
+      "cloud_step_projection_bundle.py"
+    ]
+  },
+  "independent_coverage": {
+    "core4": "reported outcome, selection receipt and source/engineering metadata only; not independently recomputed science",
+    "primary95": "all selection candidates and selected IID/OOD outputs, true targets/templates, paired deltas and training trace accounting can be independently checked",
+    "finite131": "add finite raw/decoded predictions and retained finite-step fallback statistics; no independent optimizer-vector replay without .pt",
+    "full167": "all original scientific bytes received; safe weight/witness replay remains a distinct required gate before claiming independent optimizer-vector identities",
+    "prohibited_inference": "neither the 95-file tier nor the 131-file tier closes original full-evidence delivery or proves projection-vector identities"
+  },
+  "source_derived_uncompressed_numeric_npz_payload": {
+    "unit": "bytes",
+    "basis": "array shapes and dtypes emitted by fixed source, excluding NPY/ZIP headers, compression, JSON and PT",
+    "observed": false,
+    "categories": [
+      {
+        "name": "selection",
+        "files": 18,
+        "rows": 92160,
+        "row_bytes": 2182,
+        "payload": 201093120
+      },
+      {
+        "name": "heldout",
+        "files": 36,
+        "rows": 36864,
+        "row_bytes": 2182,
+        "payload": 80437248
+      },
+      {
+        "name": "baseline",
+        "files": 12,
+        "rows": 12288,
+        "row_bytes": 2102,
+        "payload": 25829376
+      },
+      {
+        "name": "data",
+        "files": 4,
+        "rows": 7168,
+        "row_bytes": 1688,
+        "payload": 12099584
+      },
+      {
+        "name": "shuffle",
+        "files": 1,
+        "payload": 1966080
+      },
+      {
+        "name": "templates",
+        "files": 1,
+        "payload": 56832
+      },
+      {
+        "name": "paired_deltas",
+        "files": 1,
+        "rows": 36864,
+        "row_bytes": 176,
+        "payload": 6488064
+      },
+      {
+        "name": "finite_raw",
+        "files": 18,
+        "rows": 92160,
+        "row_bytes": 980,
+        "payload": 90316800
+      },
+      {
+        "name": "finite_decoded",
+        "files": 18,
+        "rows": 92160,
+        "row_bytes": 1246,
+        "payload": 114831360
+      }
+    ],
+    "primary73_npz_bytes": 327970304,
+    "all109_npz_bytes": 533118464,
+    "actual_zip_internal_extension_composition": null
+  },
+  "proposed_transport_only_changes": {
+    "status": "design candidate, wrapper and validators not implemented or frozen",
+    "direct_core_aliases": [
+      {
+        "artifact": "00_result.json",
+        "original": "outputs/step_projection/result.json"
+      },
+      {
+        "artifact": "01_science_manifest.json",
+        "original": "outputs/step_projection/artifact-manifest.json"
+      },
+      {
+        "artifact": "02_selection_freeze.json",
+        "original": "outputs/step_projection/selection_freeze.json"
+      },
+      {
+        "artifact": "03_engineering_preflight.json",
+        "original": "outputs/step_projection/engineering_preflight.json"
+      }
+    ],
+    "aliases_are_exact_original_bytes_when_present": true,
+    "combined_core_alias_cap_bytes": 4194304,
+    "retain_all_original_files_in_lossless_chunk_archive": true,
+    "priority_index": "04_transport_index.json",
+    "delivery": "05_delivery.json",
+    "parts": [
+      "10_part_00.zip",
+      "10_part_01.zip",
+      "10_part_02.zip",
+      "10_part_03.zip",
+      "10_part_04.zip",
+      "10_part_05.zip",
+      "10_part_06.zip",
+      "10_part_07.zip",
+      "10_part_08.zip",
+      "10_part_09.zip",
+      "10_part_10.zip",
+      "10_part_11.zip",
+      "10_part_12.zip",
+      "10_part_13.zip",
+      "10_part_14.zip",
+      "10_part_15.zip",
+      "10_part_16.zip",
+      "10_part_17.zip",
+      "10_part_18.zip",
+      "10_part_19.zip",
+      "10_part_20.zip",
+      "10_part_21.zip",
+      "10_part_22.zip",
+      "10_part_23.zip"
+    ],
+    "part_count": 24,
+    "chunk_bytes": 262144,
+    "zip_method": "ZIP_STORED",
+    "part_bytes_strictly_below": 23068672,
+    "payload_per_part_bound": 23003136,
+    "maximum_declared_colab_data_artifacts": 30,
+    "kaggle_optional_complete_output_manifest": "artifact-manifest.json",
+    "maximum_declared_kaggle_data_artifacts": 31,
+    "aggregate_all_provider_outputs_cap_bytes": 536870912,
+    "transport_index_cap_bytes": 1048576,
+    "delivery_cap_bytes": 65536,
+    "optional_stdout_summary_cap_bytes": 262144,
+    "stdout_summary_is_not_independent_metrics_validation": true,
+    "archive_priority": "metadata/provenance and primary95, then finite36, then weights/witness36; deterministic names and no outcome-dependent filtering",
+    "old_transport_wrapper_sha_must_not_be_reused": true,
+    "old_transport_verifiers_remain_unchanged": true,
+    "initialize_all_declared_paths_before_scientific_preparation": true,
+    "missing_json_placeholder_schema_must_be_explicit_transport_only": true,
+    "any_scientific_missing_or_transport_partial_requires_nonzero_exit": true,
+    "provider_success_with_missing_declared_artifact_is_not_a_supported_partial_collection_path": true,
+    "optional_kaggle_provider_manifest_cap_bytes": 65536,
+    "wrapper_stderr_cap_bytes": 262144,
+    "aggregate_budget_reservation": {
+      "before_packing": true,
+      "known_immutable_alias_and_closed_log_bytes": "reserve actual verified bytes",
+      "not_yet_published_metadata_and_outer_logs": "reserve fixed caps for index,delivery,Kaggle manifest if selected,and outer stdout/stderr",
+      "zip_structures": "reserve before chunk payload and verify actual local/central-directory total",
+      "part_capacity_is_not_aggregate_authorization": true,
+      "actual_all_provider_outputs_total_rechecked_after_packing": true
+    }
+  },
+  "public_transport_sources_reviewed": {
+    "repository": "TrillionniumFoundation/hepta-runtime",
+    "commit": "8d2cb6168d03ab03a3a0fc525342efef29c478e8",
+    "colab_adapter": {
+      "blob": "cecd2673c5976f816f334afce68f6f603a80bd19",
+      "sha256": "df65c50a3e34100c4b24225c2687c656a953ff2752da5a1cf4de3508e93d2a2e",
+      "matches_original_installed_adapter_identity": true
+    },
+    "current_manager": {
+      "blob": "2e489ecbdd56f766428ce19568033b1697b5406a",
+      "bytes": 64212,
+      "sha256": "02d1441298864825d8cba9250393e8be90242a70667fbe334b66cddbc72640a6",
+      "matches_installed_identity": true
+    },
+    "kaggle_jobs": {
+      "blob": "f72ccdd21fc6d64acfbb59b1f81fab775f38dfcf",
+      "bytes": 57631,
+      "sha256": "44405daa976f741639ca9596ced1e131263e17e90b71b81010b4947c60a4a337",
+      "installed_identity_verified": false
+    },
+    "kaggle_transport": {
+      "blob": "4679a262937dd59dc66e5da646101a9c0a65f868",
+      "installed_identity_verified": false
+    },
+    "public_router": {
+      "blob": "1a24cf0895ec7a6efec9d68618af33ca0f9d88b2",
+      "installed_identity_verified": false
+    }
+  },
+  "readiness_gates_before_any_new_execution": [
+    "original lifecycle has authoritative supported closure or explicit reviewed resolution; no identifier substitution around unresolved ownership",
+    "exact new wrapper, verifier, source/input manifest, provider identity and output contract frozen and reviewed",
+    "current installed CLI ABI and readiness observed without credential disclosure",
+    "all cloud input bytes available via supported fixed private input mapping or explicit supported network mode",
+    "same scientific T4 preflight, seeds, training/selection/heldout protocol and source caps retained",
+    "local collection storage, quota and write limits admitted; temporary-directory choice uses normal environment support",
+    "one durable supervised collector owns the original new job/key immediately after its one execute; no competing cache writers",
+    "stub-only transport faults tested before science: core-first publication, partial absence, timeout, hash mismatch, size cap and safe final release ordering"
+  ],
+  "claims_not_made": [
+    "new science has run",
+    "old scientific training failed",
+    "old provider bytes were destroyed",
+    "Kaggle credentials or GPU capacity are ready",
+    "Kaggle current downloader retains per-file partials",
+    "smaller ZIPs guarantee faster downloads",
+    "reported metrics equal independently recomputed metrics",
+    "raw weight receipt equals actual AdamW vector replay",
+    "this synthetic mechanism study proves natural all-modality model quality"
+  ],
+  "frozen_contract": {
+    "sha256": "8ba3afe92ffc63742d0d143ebf374af19f4a49a49aab13cffe08eccdc7937c9f",
+    "bytes": 1565,
+    "serialization": "frozen Python json.dumps(sort_keys=True,separators=(',', ':'),allow_nan=False); floats preserved",
+    "derived_without_importing_scientific_source": true
+  },
+  "privacy": {
+    "repository_visibility": "private per root",
+    "provider_source_visibility": "private",
+    "network_credentials_in_payload": false,
+    "input_delivery_requires": "supported private input mapping or other approved same-account private payload; do not assume anonymous raw GitHub source URLs work"
+  },
+  "revision": 2,
+  "collection_sequence": [
+    "same-job normal status fills CAS while preserving raw execute/terminal/provider-manifest",
+    "new pinned provider-cache full reconstruction verifies actual bytes; missing tiers remain false",
+    "independent science review or exact partial/failure record after data preservation",
+    "only then invoke normal router collect, whose reviewed implementation may automatically release",
+    "retain actual collection and runtime release receipts separately"
+  ],
+  "science_acceptance_is_not_required_to_show_quality_improvement": true,
+  "old_protocol_full_evidence_cannot_be_closed_by_partial95_or131": true,
+  "independent_science_scope_review_blob": "532deefa17fb4e2e2f8f23c1fa7aeca5bb97c837",
+  "independent_inventory_and_contract_derivation_blob": "b44d18ee4af924f2711e3442199249f087b797ba"
+}
