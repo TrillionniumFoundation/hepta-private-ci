@@ -1,5 +1,9 @@
 # 递归 NDU、多输出生成与实际执行：当前状态
 
+## 2026-12-17 16:55 纽约：原 priority 内层错误已恢复
+
+[原恢复日志及13件完整原成员](continuation_20261217/step_projection_recovery/priority_transport/results/recovery_50151721572/)已经推送。恢复run50151721572实际success，核验原2794076B ZIP；新完整恢复artifact17166946516为5169321B。原I1–I5 failure原因定位为两个fixture组重复创建root/success，触发FileExistsError；不是模型或资源超时。原scope组20项（5正向/15拒绝）全部通过，仍仅是合成接口范围。接下来仅修复夹具命名冲突，在原5/6 CPU、256MiB AS、whole10秒与cleanup2秒内验证受影响的五组；不重跑已通过的scope/T1–T8，不改原失败结论。
+
 ## 2026-12-17 16:44 纽约：首次训练成功退出，但未取得目标收益
 
 [首轮原日志与结果](global_ndu_20261216/policy_only_training/results/actions_50148127313/)已取得。run50148127313/job154638181071在固定75efa615源上执行了512条训练、一次更新、candidate与incumbent各1024条fresh评价、16次真实static STOP；实际执行发生在21:34 UTC，root于21:41首次读取数值。原job全部steps成功，原artifact17166970556为950629B、108-file上传，SHA4364a898bd901874fcf77c94ce4043328ed8a84369b6cd4bfcc8ea497faf7059。

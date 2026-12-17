@@ -1,0 +1,53 @@
+{
+  "phase": "integration",
+  "passed": false,
+  "commands": [
+    {
+      "argv": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-I",
+        "-B",
+        "/home/runner/work/_temp/ndu-priority-interfaces/source/experiments/multimodal_output_portfolio/control/continuation_20261217/step_projection_recovery/priority_transport/run_priority_integration_bounded.py",
+        "--source-root",
+        "/home/runner/work/_temp/ndu-priority-interfaces/source/experiments/multimodal_output_portfolio/control/continuation_20261217/step_projection_recovery/priority_transport",
+        "--out",
+        "/home/runner/work/_temp/ndu-priority-interfaces/integration_gate"
+      ],
+      "started_monotonic": 324.812797612,
+      "log_cap_per_stream": 262144,
+      "timeout": false,
+      "log_overflow": [],
+      "unexpected_group_after_leader": false,
+      "complete": false,
+      "automatic_retries": 0,
+      "cleanup_budget_seconds": 2,
+      "pid": 2421,
+      "exit_code": 1,
+      "group_absent": true,
+      "cleanup_elapsed_seconds": 0.0,
+      "cleanup_deadline_exceeded": false,
+      "logs": {
+        "stdout": {
+          "bytes": 117,
+          "sha256": "823b132a8311684975187143cfea47b5eb0c62778e5cf2ec0d188af24e234203"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "elapsed_seconds": 0.3752201749999813,
+      "finished_monotonic": 325.188018635
+    }
+  ],
+  "wall_budget_seconds": 30.0,
+  "python": "3.12.16 (main, Oct 26 2026, 02:50:49) [GCC 13.3.0]",
+  "scientific_executions": 0,
+  "automatic_retries": 0,
+  "affinity": [
+    0
+  ],
+  "error": "RuntimeError('integration_launcher failed; original logs retained')",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/hepta-private-ci/hepta-private-ci/experiments/multimodal_output_portfolio/control/continuation_20261217/step_projection_recovery/priority_transport/priority_interfaces_ci.py\", line 150, in command_phase\n    run(phase+\"_launcher\", [executable, \"-I\", \"-B\", str(snapshot/PREFIX/runner),\n  File \"/home/runner/work/hepta-private-ci/hepta-private-ci/experiments/multimodal_output_portfolio/control/continuation_20261217/step_projection_recovery/priority_transport/priority_interfaces_ci.py\", line 114, in run\n    need(result[\"complete\"], label+\" failed; original logs retained\")\n  File \"/home/runner/work/hepta-private-ci/hepta-private-ci/experiments/multimodal_output_portfolio/control/continuation_20261217/step_projection_recovery/priority_transport/priority_interfaces_ci.py\", line 21, in need\n    raise RuntimeError(message)\nRuntimeError: integration_launcher failed; original logs retained\n",
+  "elapsed_wall_seconds": 0.38511735000003
+}
