@@ -1,0 +1,60 @@
+{
+  "schema": "hepta.scalar-one-hit-clock.independent-static-review.v1",
+  "reviewer": "runtime_compute",
+  "source_pins": {
+    "kernel": "954557c8b6a0fa3f946d887f8a89c605543f194f",
+    "verifier": "25c6939ba32df7146e13e116b0b616df56279b0f",
+    "contract": "26760c9f19b64635d18b77f912541d25bd74b579",
+    "referenced_initial_gap_kernel": "607ec103d97a4abb6fa4805a658b5abbfb5fc996"
+  },
+  "scope": {
+    "all_three_sources_read_in_full": true,
+    "python_import": false,
+    "torch_import": false,
+    "numpy_import": false,
+    "gate_execution": false,
+    "random_draws": 0,
+    "model_calls": 0,
+    "H_calls_for_this_review": 0
+  },
+  "status": "no_static_blocker_identified",
+  "findings": [
+    {
+      "topic": "joint event/time/state law",
+      "result": "The bridge auxiliary count is used only for I=1{first hit by the effective clock}. On survival its killed endpoint is retained. On hit all auxiliary future coordinates are discarded and an independent time uniform samples H(t)/H(clock), giving the intended joint first-hit time/mark with deterministic reset state in ideal real arithmetic."
+    },
+    {
+      "topic": "scope of independence",
+      "result": "The caller must supply independent normal, exponential and time-uniform bases. The code cannot test independence. This construction does not return another correlated channel at the random hit time."
+    },
+    {
+      "topic": "reflection formula and compact domain",
+      "result": "Both nonnegative reflection-CDF terms have correct signs and drift factor. Domain checks bound the exponent; underflow, target collapse and computed nonmonotonicity reject without clipping/resampling."
+    },
+    {
+      "topic": "quantile arithmetic",
+      "result": "At most 64 bisections, a computed lower endpoint, ulp(clock) width and normalized computed residual are checked. The code correctly retains true_quantile_enclosure_verified=false and libm_error_bound=null. Finite Decimal comparisons are not a global error enclosure."
+    },
+    {
+      "topic": "terminal precedence",
+      "result": "A hit strictly before remaining_time resets once. A uniform-one hit at the terminal horizon is terminal-first with gap0/voltage barrier and no event charge; the same boundary at an earlier ordinary clock is hit-first. The contract identifies these ideal zero-probability boundaries and does not erase finite-RNG atoms."
+    },
+    {
+      "topic": "resources and utility",
+      "result": "Admission reserves emission plus worst-case nonnegative running resource at clock and one event charge. Actual represented elapsed time and reset flag determine costs. Entry and emission are not charged again. Fraction arithmetic is exact for the returned binary64 time only, not a true hitting-time cost interval."
+    },
+    {
+      "topic": "independent verifier",
+      "result": "Machin pi and Decimal erf series are independent of implementation math.erfc. Clock CDFs are compared at 240/320 digits; returned-time conditional residuals use the 320-digit reference. The fixed cohort has 18 quantile cases, 3 survival cases, 2 future-discard cases, 4 precedence cases, 1 changed-mode sequence and 27 explicit rejection cases. Full-source hashes are checked before/after; no gate result is asserted here."
+    },
+    {
+      "topic": "gradient boundary",
+      "result": "The newly stated fixed-clock count/gap score is not a score for this duration/mark/state law. First-passage density, killed density, moving clock support and payoff paths require a separate gradient contract; this source exposes no autograd."
+    }
+  ],
+  "remaining_limits": [
+    "Actual bounded gate execution and all numeric outcomes remain pending root authorization.",
+    "No claim about multi-neuron correlated law, active40 native dynamics, controller optimality, natural generation quality or global F64 CDF bounds.",
+    "The compiled bytes used by the prospective verifier are pinned directly; the reusable kernel itself labels bridge-source identity as metadata rather than self-verified identity."
+  ]
+}
