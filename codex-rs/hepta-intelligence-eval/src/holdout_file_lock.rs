@@ -27,6 +27,17 @@ impl HoldoutFileLock {
         })
     }
 
+    pub(crate) fn belongs_to_current_process(&self) -> bool {
+        #[cfg(unix)]
+        {
+            self.lease.belongs_to_current_process()
+        }
+        #[cfg(not(unix))]
+        {
+            true
+        }
+    }
+
     pub(crate) fn check_process(&self) -> io::Result<()> {
         #[cfg(unix)]
         self.lease.check_process()?;

@@ -47,8 +47,12 @@ impl Lease {
         })
     }
 
+    pub(super) fn belongs_to_current_process(&self) -> bool {
+        self.process_id == std::process::id()
+    }
+
     pub(super) fn check_process(&self) -> io::Result<()> {
-        if self.process_id != std::process::id() {
+        if !self.belongs_to_current_process() {
             return Err(inherited_owner());
         }
         Ok(())
