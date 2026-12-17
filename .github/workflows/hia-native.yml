@@ -35,6 +35,10 @@ jobs:
     env:
       PYTHONDONTWRITEBYTECODE: "1"
       CARGO_BUILD_JOBS: "2"
+      # Keep debug assertions and overflow checks; omit debug info and incremental caches.
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+      CARGO_INCREMENTAL: "0"
     steps:
       - name: Create task temporary directory
         run: |
@@ -153,6 +157,7 @@ jobs:
           python3 hia/tests/test_consumer_runtime.py
           python3 hia/tests/test_exec_server_version_support.py
           python3 hia/tests/test_agentd_fixture_policy.py
+          python3 hia/tests/test_app_server_test_support.py
           python3 hia/tests/test_platform_manifest.py
           python3 hia/tests/test_crash_fixture_policy.py
           python3 hia/tests/test_memory_fixture_policy.py

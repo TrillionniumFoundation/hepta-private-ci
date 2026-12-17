@@ -1,6 +1,7 @@
 """Exercise support admission with recorded f46 target metadata and synthetic files."""
 
 import copy
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -181,6 +182,57 @@ class AppSupport(unittest.TestCase):
         self.assertEqual(command.count("--bin"), 9)
         self.assertEqual(command[command.index("--features") + 1],
                          "codex-app-server/hia-native,codex-hepta-memory/hia-native")
+
+    def test_source_admission_resolves_cargo_discovery_and_explicit_overrides(self):
+        # Exercise the real source-record path, not only compiler-artifact JSON.
+        paths = set(support.SOURCE_HASHES)
+        paths.update("codex-rs/" + directory + "/" + source
+                     for _, directory, source in support.SUPPORT.values())
+        paths.update("codex-rs/" + directory + "/src/lib.rs"
+                     for directory in support.DEPENDENCIES.values())
+        paths.add("codex-rs/Cargo.lock")
+        for name in paths:
+            path = self.repo / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("synthetic source-record control\n")
+        workspace = self.repo / "codex-rs/Cargo.toml"
+        workspace.write_text('[workspace.package]\nedition = "2024"\n')
+        original = self.repo / "codex-rs/.config/nextest.toml"
+        original.write_text('[profile.local]\nretries = 0\n')
+        config = self.root / "nextest.toml"
+        config.write_text('[store]\ndir = ' + json.dumps(str(self.root / "store"))
+                          + '\n' + original.read_text())
+        for package, directory in support.PACKAGE_PATHS.items():
+            manifest = self.repo / "codex-rs" / directory / "Cargo.toml"
+            text = '[package]\nname = ' + json.dumps(package) + '\nedition.workspace = true\n'
+            for name, (owner, _, source) in support.SUPPORT.items():
+                if owner == package and name != "test_stdio_server":
+                    text += '\n[[bin]]\nname = ' + json.dumps(name) + '\npath = ' + json.dumps(source) + '\n'
+            manifest.write_text(text + '\n[lib]\ndoctest = false\n')
+        expected = {name: hashlib.sha256((self.repo / name).read_bytes()).hexdigest()
+                    for name in support.SOURCE_HASHES}
+        manifest = self.repo / "codex-rs/rmcp-client/Cargo.toml"
+        original_manifest = manifest.read_text()
+        explicit = '\n[[bin]]\nname = "test_stdio_server"\npath = "src/bin/test_stdio_server.rs"\n'
+        with mock.patch.object(support, "SOURCE_HASHES", expected):
+            result = support.source_record(self.repo, config)
+            self.assertIn("codex-rs/Cargo.toml", result["sources"])
+            for text in (original_manifest.replace('[package]\n', '[package]\nautobins = false\n'),
+                         original_manifest + explicit.replace('src/bin/test_stdio_server.rs', 'src/wrong.rs'),
+                         original_manifest + explicit + explicit):
+                with self.subTest(manifest=text):
+                    manifest.write_text(text)
+                    with self.assertRaisesRegex(ValueError, "target differs: test_stdio_server"):
+                        support.source_record(self.repo, config)
+            manifest.write_text(original_manifest.replace('[package]\n', '[package]\nautobins = false\n')
+                                + explicit)
+            support.source_record(self.repo, config)
+            manifest.write_text(original_manifest)
+            workspace.write_text('[workspace.package]\nedition = "2015"\n')
+            with self.assertRaisesRegex(ValueError, "target differs: test_stdio_server"):
+                support.source_record(self.repo, config)
+            manifest.write_text(original_manifest.replace('[package]\n', '[package]\nautobins = true\n'))
+            support.source_record(self.repo, config)
 
 
 if __name__ == "__main__":

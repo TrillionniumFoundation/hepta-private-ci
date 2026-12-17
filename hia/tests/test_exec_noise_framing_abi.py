@@ -107,7 +107,7 @@ def verify(args, report):
     contract = json.loads(contract_path.read_bytes())
     require(contract["schema"] == "codex.hia.exec-noise-framing-buffer-contract.v1"
             and contract["source_sha256"] == digest(source) == EXPECTED_SOURCE
-            and contract["source_bytes"] == source.stat().st_size == 9586
+            and contract["source_bytes"] == source.stat().st_size == 9608
             and contract["entry_profile"] == "borrowed-buffers-u32-v1"
             and contract["symbol"] == "codex_hia_exec_noise_framing", "exact source/contract identity")
     directory = args.library_dir.resolve(strict=True)

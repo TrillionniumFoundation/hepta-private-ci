@@ -79,15 +79,27 @@ def source_record(repo, config):
     paths.update("codex-rs/" + directory + "/Cargo.toml" for directory in PACKAGE_PATHS.values())
     paths.update("codex-rs/" + directory + "/" + source for _, directory, source in SUPPORT.values())
     paths.update("codex-rs/" + directory + "/src/lib.rs" for directory in DEPENDENCIES.values())
-    paths.add("codex-rs/Cargo.lock")
+    paths.update(("codex-rs/Cargo.toml", "codex-rs/Cargo.lock"))
     sources = {name: file_record(repo / name) for name in sorted(paths)}
     for name, expected in SOURCE_HASHES.items():
         require(sources[name]["sha256"] == expected, "App fixture source needs renewed review: " + name)
+    workspace = tomllib.loads((repo / "codex-rs/Cargo.toml").read_text())
     for name, (package, directory, source) in SUPPORT.items():
         cargo = tomllib.loads((repo / "codex-rs" / directory / "Cargo.toml").read_text())
-        require(cargo.get("package", {}).get("name") == package
-                and sum(row.get("name") == name and row.get("path") == source
-                        for row in cargo.get("bin", [])) == 1,
+        package_config = cargo.get("package", {})
+        declared = [row for row in cargo.get("bin", []) if row.get("name") == name]
+        edition = package_config.get("edition", "2015")
+        if edition == {"workspace": True}:
+            edition = workspace.get("workspace", {}).get("package", {}).get("edition")
+        # Cargo also discovers src/bin/<name>.rs. Bind that exact source and
+        # respect autobins, including the different 2015-edition default.
+        automatic = package_config.get("autobins", edition in ("2018", "2021", "2024")
+                                       or edition == "2015" and not any(
+                                           key in cargo for key in ("lib", "bin", "example", "test", "bench")))
+        implicit = (not declared and automatic is True
+                    and source == "src/bin/" + name + ".rs")
+        require(package_config.get("name") == package
+                and (len(declared) == 1 and declared[0].get("path") == source or implicit),
                 "App helper manifest target differs: " + name)
     original = tomllib.loads((repo / "codex-rs/.config/nextest.toml").read_text())
     configured = tomllib.loads(config.read_text())
