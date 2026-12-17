@@ -2,7 +2,7 @@
 
 ## 1. 作用范围与已有理论
 
-本稿把经典风险敏感动态规划的 policy improvement，接到本仓的有限期、固定预算、可学习 STOP 和 root partition 接口。风险敏感 value/policy iteration 并非本项目的新发明，见 Howard–Matheson [1] 及 Bäuerle–Rieder [2]。下面给出本接口的证明、误差合同与尚未运行的有限枚举验收设计。
+本稿把经典风险敏感动态规划的 policy improvement，接到本仓的有限期、固定预算、可学习 STOP 和 root partition 接口。风险敏感 value/policy iteration 并非本项目的新发明，见 Howard–Matheson [1] 及 Bäuerle–Rieder [2]。下面给出本接口的证明、误差合同与预声明的有限枚举验收设计。冻结 cohort 已完成唯一一次有界标准库运行，7 组通过；完整身份、结果和资源回执见 [RUN_01_ZH.md](RUN_01_ZH.md)。
 
 本轮固定 encoder、每个动作的联合 reward/transition law、decoder、风险与折扣日程、可行集合、预算和费用。只更新策略的动作分布。对当前四通道参考模型，这对应固定非 policy 参数，只允许 policy 参数块 42:127 改变；同时训练全部 147 个参数不满足这个固定环境前提。
 
@@ -305,7 +305,7 @@ Z^\pi_{\max,k+1}\operatorname{expm1}(\eta_{k+1}\delta_V)
 
 ## 7. 预声明的有限枚举 oracle
 
-以下仅冻结设计；尚无源码执行、运行 JSON 或成功回执。建议未来实现只用标准库 Fraction/Decimal，单 CPU、256 MiB、墙钟不超过 10 秒；不使用 RNG、Torch、训练或真实模态数据。所有数学输入在运行前固定。
+本节保留首次执行前已经冻结的设计。实际实现仅使用标准库 Fraction/Decimal，并按单 CPU、256 MiB、10 秒墙钟合同执行一次；没有使用 RNG、Torch、训练或真实模态数据。全部数学输入、源码与容差在运行前固定，没有根据结果变更，完整原件见 RUN_01_ZH.md。
 
 ### 7.1 两阶段树与真实正权重 occupancy
 
