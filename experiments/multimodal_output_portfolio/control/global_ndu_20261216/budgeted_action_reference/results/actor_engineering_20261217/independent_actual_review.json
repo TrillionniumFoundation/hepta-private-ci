@@ -1,0 +1,252 @@
+{
+  "schema": "hepta.actor-independent-actual-review.v1",
+  "run_id": 50015443036,
+  "job_id": 154175302096,
+  "artifact_id": 17100351376,
+  "attempt": 1,
+  "commit": "61c6aace119cd6445f52b48c1e4e962ef515f0af",
+  "observed_result_sha256": "dbcf64f2d6e1396534e4d14bf9874cafd2b5c2ee345dd88664400e9f246355e2",
+  "whole_original_zip_verified": true,
+  "source_pins": 21,
+  "hidden_workflow_verified": true,
+  "zip_members": 58,
+  "engineering_pass": true,
+  "scientific_quality_claimed": false,
+  "review_reexecuted_actor": false,
+  "review_method": "stdlib-only arithmetic over verified raw result, complete saved ledger, source identities and supervisor/format receipts",
+  "stages": 8,
+  "trajectory_ledger_checks": [
+    {
+      "name": "voluntary_stop",
+      "budget": 14,
+      "horizon": 4,
+      "terminal_reason": "stop",
+      "refinements": 0,
+      "policy_calls": 1,
+      "spent": 5,
+      "remaining": 9,
+      "reward": 0.25135153875478267,
+      "quality": 0.3013515387547827,
+      "joint_log_density": -1.594005796859722
+    },
+    {
+      "name": "text_then_stop",
+      "budget": 14,
+      "horizon": 4,
+      "terminal_reason": "stop",
+      "refinements": 1,
+      "policy_calls": 2,
+      "spent": 8,
+      "remaining": 6,
+      "reward": 0.1949455870551508,
+      "quality": 0.302161763394612,
+      "joint_log_density": -5.013378511626029
+    },
+    {
+      "name": "three_text_budget_forced",
+      "budget": 14,
+      "horizon": 4,
+      "terminal_reason": "budget",
+      "refinements": 3,
+      "policy_calls": 3,
+      "spent": 13,
+      "remaining": 1,
+      "reward": 0.10426557427108561,
+      "quality": 0.30198295510436984,
+      "joint_log_density": -8.777602366659329
+    },
+    {
+      "name": "audio_image_budget_forced",
+      "budget": 14,
+      "horizon": 4,
+      "terminal_reason": "budget",
+      "refinements": 2,
+      "policy_calls": 2,
+      "spent": 12,
+      "remaining": 2,
+      "reward": 0.13154065694680447,
+      "quality": 0.3009143912923512,
+      "joint_log_density": -5.565399465711812
+    },
+    {
+      "name": "video_then_stop",
+      "budget": 14,
+      "horizon": 4,
+      "terminal_reason": "stop",
+      "refinements": 1,
+      "policy_calls": 2,
+      "spent": 10,
+      "remaining": 4,
+      "reward": 0.17469005400819326,
+      "quality": 0.30187783778688143,
+      "joint_log_density": -4.711811470371451
+    },
+    {
+      "name": "four_text_horizon_only",
+      "budget": 20,
+      "horizon": 4,
+      "terminal_reason": "horizon",
+      "refinements": 4,
+      "policy_calls": 4,
+      "spent": 16,
+      "remaining": 4,
+      "reward": 0.06144124202081497,
+      "quality": 0.30137668346412894,
+      "joint_log_density": -12.43545206697127
+    },
+    {
+      "name": "zero_horizon",
+      "budget": 14,
+      "horizon": 0,
+      "terminal_reason": "horizon",
+      "refinements": 0,
+      "policy_calls": 0,
+      "spent": 4,
+      "remaining": 10,
+      "reward": 0.2613515387547827,
+      "quality": 0.3013515387547827,
+      "joint_log_density": 0.0
+    },
+    {
+      "name": "initialization_and_decoder_only_budget",
+      "budget": 4,
+      "horizon": 4,
+      "terminal_reason": "budget",
+      "refinements": 0,
+      "policy_calls": 0,
+      "spent": 4,
+      "remaining": 0,
+      "reward": 0.2613515387547827,
+      "quality": 0.3013515387547827,
+      "joint_log_density": 0.0
+    }
+  ],
+  "full_147_gradient_checks": [
+    {
+      "profile": "replay {}",
+      "eta": 0.0,
+      "utility": 0.1713586822072034,
+      "parameter_count": 147,
+      "max_abs_vjp_error": 2.7755575615628914e-17,
+      "max_abs_lr_fd_error": 4.991871499493428e-12
+    },
+    {
+      "profile": "replay {}",
+      "eta": 0.7,
+      "utility": 0.16067195624958752,
+      "parameter_count": 147,
+      "max_abs_vjp_error": 2.0816681711721685e-17,
+      "max_abs_lr_fd_error": 1.0215335521923663e-11
+    },
+    {
+      "profile": "replay {}",
+      "eta": 3.0,
+      "utility": 0.1316606014145732,
+      "parameter_count": 147,
+      "max_abs_vjp_error": 2.0816681711721685e-17,
+      "max_abs_lr_fd_error": 7.365989762586622e-12
+    },
+    {
+      "profile": "replay {\"budget\": 20}",
+      "eta": 0.0,
+      "utility": 0.06144124202081497,
+      "parameter_count": 147,
+      "max_abs_vjp_error": 1.1102230246251565e-16,
+      "max_abs_lr_fd_error": 1.7130574736512472e-11
+    },
+    {
+      "profile": "replay {\"budget\": 20}",
+      "eta": 0.7,
+      "utility": 0.060138722869331356,
+      "parameter_count": 147,
+      "max_abs_vjp_error": 5.551115123125783e-17,
+      "max_abs_lr_fd_error": 1.698333140787156e-11
+    },
+    {
+      "profile": "replay {\"budget\": 20}",
+      "eta": 3.0,
+      "utility": 0.05611115729572436,
+      "parameter_count": 147,
+      "max_abs_vjp_error": 5.551115123125783e-17,
+      "max_abs_lr_fd_error": 1.5098533534541048e-11
+    },
+    {
+      "profile": "replay {\"horizon\": 0}",
+      "eta": 0.0,
+      "utility": 0.2613515387547827,
+      "parameter_count": 147,
+      "max_abs_vjp_error": 0.0,
+      "max_abs_lr_fd_error": 7.829355219701739e-12
+    },
+    {
+      "profile": "replay {\"horizon\": 0}",
+      "eta": 0.7,
+      "utility": 0.23883848257399926,
+      "parameter_count": 147,
+      "max_abs_vjp_error": 6.938893903907228e-18,
+      "max_abs_lr_fd_error": 1.1538883563921853e-11
+    },
+    {
+      "profile": "replay {\"horizon\": 0}",
+      "eta": 3.0,
+      "utility": 0.1811496287246501,
+      "parameter_count": 147,
+      "max_abs_vjp_error": 3.469446951953614e-18,
+      "max_abs_lr_fd_error": 2.56781098120773e-12
+    },
+    {
+      "profile": "replay {\"budget\": 4}",
+      "eta": 0.0,
+      "utility": 0.2613515387547827,
+      "parameter_count": 147,
+      "max_abs_vjp_error": 0.0,
+      "max_abs_lr_fd_error": 7.829355219701739e-12
+    },
+    {
+      "profile": "replay {\"budget\": 4}",
+      "eta": 0.7,
+      "utility": 0.23883848257399926,
+      "parameter_count": 147,
+      "max_abs_vjp_error": 6.938893903907228e-18,
+      "max_abs_lr_fd_error": 1.1538883563921853e-11
+    },
+    {
+      "profile": "replay {\"budget\": 4}",
+      "eta": 3.0,
+      "utility": 0.1811496287246501,
+      "parameter_count": 147,
+      "max_abs_vjp_error": 3.469446951953614e-18,
+      "max_abs_lr_fd_error": 2.56781098120773e-12
+    }
+  ],
+  "lr_fd_pairs": 72,
+  "max_abs_vjp_error": 1.1102230246251565e-16,
+  "max_abs_lr_fd_error": 1.7130574736512472e-11,
+  "n0_barrier_chain": {
+    "direct_barrier_partial": 0.0,
+    "full_barrier_partial": -0.007721081936584198,
+    "independent_chain": -0.007721081936584198
+  },
+  "domain_rejections": 44,
+  "higher_order_rejections": 2,
+  "child_wall_seconds": 2.0526150990000076,
+  "verifier_wall_seconds": 1.7420306879999998,
+  "resource_usage": {
+    "user_seconds": 1.590875,
+    "system_seconds": 0.09399199999999999,
+    "max_rss_kib_linux": 344472,
+    "max_rss_bytes_linux": 352739328,
+    "minor_faults": 46312,
+    "major_faults": 6,
+    "voluntary_context_switches": 143,
+    "involuntary_context_switches": 10
+  },
+  "install_wall_seconds": 19.849522353999994,
+  "actual_format_pass": true,
+  "format_stdout": "just 1.51.0\nNo changed files need formatting. Use --all for a full repository check.\n",
+  "format_scope": "actual repository entry ran; it reported no changed files in owning format roots",
+  "no_training": true,
+  "no_rng_draws": true,
+  "no_gpu": true,
+  "no_population_expectation_claim": true
+}
