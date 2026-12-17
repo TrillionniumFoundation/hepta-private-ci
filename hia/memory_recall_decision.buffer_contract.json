@@ -1,0 +1,88 @@
+{
+  "schema": "codex.hia.memory-recall-decision-buffer-contract.v1",
+  "entry_profile": "borrowed-buffers-u32-v1",
+  "symbol": "codex_hia_memory_recall_decision",
+  "source_sha256": "34a9ca9aeca317e2f3abe33d2b5f0c5de504a0ee1256d8350ac988a80768c2fc",
+  "source_bytes": 19168,
+  "source_authority": {
+    "schema": "codex.hia.memory-recall-original.v1",
+    "revision": "8e6586e90a630327085d4e61d2401959bfe8b863",
+    "tree": "70054399dce269c2b9b87f0b8f25ca39960db61c",
+    "files": [
+      {
+        "path": "codex-rs/hepta-memory/src/recall.rs",
+        "fixture": "hia/tests/fixtures/memory_recall_decision/recall.rs.txt",
+        "git_blob": "542fbfcd48870922471c52cf0081f3d958cb9ba8",
+        "sha256": "325d2c32764b20f85b4c939df07028f4ae4479c0f399511b0447751ff5eef2ed",
+        "bytes": 47494
+      },
+      {
+        "path": "codex-rs/hepta-contracts/src/memory.rs",
+        "fixture": "hia/tests/fixtures/memory_recall_decision/memory_contracts.rs.txt",
+        "git_blob": "66dc7d0200e6708b080e67cb21c3d29988b595c1",
+        "sha256": "45162ae4d2dae44981cc2f4d36ab5477d02914247d048aa8d29030fda4067ec3",
+        "bytes": 30083
+      }
+    ],
+    "scope": "Exact original shadow_recall and its RecallLimits, RecallScorePpm and RankedMemoryRef semantics. Raw decision oracle must retain the original integer scoring and complete sorted selection loop; typed consumer oracle must retain all original preflight, filtering, Unicode tokenization and observation hashing."
+  },
+  "request": {
+    "header_bytes": 48,
+    "row_bytes": 32,
+    "words": [
+      "version=1",
+      "candidate count 0..512",
+      "unique normalized query tokens 1..16384",
+      "maximum selected items 1..16",
+      "maximum items per source 1..maximum selected items",
+      "total token budget 1..999"
+    ],
+    "row": [
+      "overlapping normalized query tokens 0..query tokens",
+      "source ordinal: stage1=0, reviewed=1, KG=2",
+      "item token count 1..999",
+      "source_updated_at_unix_seconds: exact i64 two's-complement bits"
+    ],
+    "identity_order": "Host retains original semantic sorting and duplicate MemoryId refusal before this decision. Eligible rows occur in ascending unique MemoryId order; row index is the stable identity tiebreak. No hash substitutes for String order.",
+    "extent": "Exactly 48+32*n bytes; no trailing data."
+  },
+  "reply": {
+    "header_bytes": 112,
+    "capacity": "112+16*n required before execution",
+    "written": "112+16*selected; remainder unchanged",
+    "words": [
+      "all six request words echoed exactly",
+      "matched count",
+      "selected count",
+      "source budget excluded",
+      "total token budget excluded",
+      "selected tokens",
+      "selected source0 count",
+      "selected source1 count",
+      "selected source2 count"
+    ],
+    "rows": "Selected row index and exact score_ppm as two little-endian u64 words, in original stable order."
+  },
+  "workspace": {
+    "capacity": "64+16*n bytes",
+    "layout": "Eight counters followed by n (score,pending) pairs; suffix unchanged.",
+    "initialization": "All required workspace bytes initialized by HIA; uninitialized caller contents never affect a decision."
+  },
+  "decision": [
+    "For overlap>0, score=floor(overlap*1_000_000/query_tokens). Zero overlap never participates in ranked selection.",
+    "Order is score descending, signed i64 source recency descending, then ascending unique MemoryId ordinal.",
+    "Stop before any further exclusions once maximum selected items is reached.",
+    "For each remaining ordered candidate, source cap precedes checked token accumulation and total-token cap. Excluded large items do not stop later smaller candidates.",
+    "All bounded sums/products are representable in u64; original checked u32 token sum cannot overflow because at most 16 items each at most 999 tokens."
+  ],
+  "refusal": {
+    "invalid_request": 4294967295,
+    "short_buffers": 4294967294,
+    "precedence": "All exact source extent/scalar ranges before capacity; all refusals preserve source, output and workspace."
+  },
+  "host_boundary": [
+    "Request validation, query identity/secrets, candidate-set identity, authorization/lifecycle/content validation and Unicode tokenization keep their original order and implementation.",
+    "Native transport/refusal/malformed reply must produce explicit RecallObservationReason::NativeBoundary; extension observation and attachment call sites must consume it explicitly. No Rust decision fallback or normal empty-result substitution.",
+    "Existing successful observation reasons, counts, ranked references and digest bytes must exactly match the full original Rust consumer. This stage alone has not yet qualified that consumer."
+  ]
+}
