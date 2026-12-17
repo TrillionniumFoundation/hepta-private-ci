@@ -58,6 +58,15 @@ use crate::local_lease_outbox::legacy_dispatch_operation_digest;
 use crate::operation_claims;
 use crate::operation_claims::DurableDispatchClaim;
 
+#[path = "production_retained_operation.rs"]
+mod retained_operation;
+pub use retained_operation::ProductionRetainedOperation;
+
+#[path = "production_checkpoint_observation.rs"]
+mod checkpoint_observation;
+#[path = "production_owner_publication.rs"]
+mod owner_publication;
+
 #[path = "objective_sender.rs"]
 mod objective_sender;
 pub use objective_sender::ObjectiveSenderCheckpoint;
@@ -172,6 +181,8 @@ pub const PRODUCTION_DISPATCH_CLAIM_LEASE_MS: u64 = 30_000;
 /// Errors returned by the production writer and dispatcher boundary.
 #[derive(Debug, thiserror::Error)]
 pub enum ProductionWriterError {
+    #[error("the owner generation is fenced after uncertain settlement or checkpoint publication")]
+    CheckpointFenced,
     #[error(transparent)]
     Local(#[from] LocalLeaseOutboxError),
     #[error("production authority rejected: {0}")]
@@ -790,10 +801,26 @@ impl ProductionDurableWriter {
     /// Revalidate the external authority immediately before a semantic owner
     /// mutation. Legacy qualification writers fail closed at this boundary.
     pub async fn verify_current_authority(&self) -> Result<(), ProductionWriterError> {
+        self.store
+            .commit_gate
+            .require_open()
+            .map_err(|_| ProductionWriterError::CheckpointFenced)?;
         if self.live_verifier.is_none() {
             return Err(ProductionWriterError::LiveVerifierRequired);
         }
-        self.verify_authority().await
+        self.verify_authority().await?;
+        // An asynchronous owner observation cannot return a write capability
+        // after an uncertain concurrent transition permanently fenced this pool.
+        self.store
+            .commit_gate
+            .require_open()
+            .map_err(|_| ProductionWriterError::CheckpointFenced)
+    }
+
+    /// All clones share this permanent settlement/publication fence. A fresh
+    /// facade cannot reset it; read-only inspection supplies no new permission.
+    pub fn checkpoint_fenced(&self) -> bool {
+        self.store.commit_gate.is_fenced()
     }
 
     /// Mint the only production cognitive mutation capability. A legacy writer
@@ -1849,13 +1876,7 @@ impl ProductionCognitiveMutation for ProductionCognitiveMutationCapability {
                 /*expected_predecessor_revision*/ None,
                 &(draft, facts),
             )?;
-            let mut transaction = self
-                .writer
-                .store()
-                .pool
-                .begin_with("BEGIN IMMEDIATE")
-                .await
-                .map_err(crate::cognitive_store::unavailable)?;
+            let mut transaction = self.writer.store().begin_write_transaction().await?;
             let queued = self
                 .admit_prepared_mutation(&mut transaction, &prepared)
                 .await?;
@@ -1893,13 +1914,7 @@ impl ProductionCognitiveMutation for ProductionCognitiveMutationCapability {
                 Some(expected_revision),
                 &(memory_id.as_str(), draft, facts),
             )?;
-            let mut transaction = self
-                .writer
-                .store()
-                .pool
-                .begin_with("BEGIN IMMEDIATE")
-                .await
-                .map_err(crate::cognitive_store::unavailable)?;
+            let mut transaction = self.writer.store().begin_write_transaction().await?;
             let queued = self
                 .admit_prepared_mutation(&mut transaction, &prepared)
                 .await?;
@@ -1946,13 +1961,7 @@ impl ProductionCognitiveMutation for ProductionCognitiveMutationCapability {
                 Some(expected_revision),
                 &(memory_id.as_str(), draft),
             )?;
-            let mut transaction = self
-                .writer
-                .store()
-                .pool
-                .begin_with("BEGIN IMMEDIATE")
-                .await
-                .map_err(crate::cognitive_store::unavailable)?;
+            let mut transaction = self.writer.store().begin_write_transaction().await?;
             let queued = self
                 .admit_prepared_mutation(&mut transaction, &prepared)
                 .await?;
@@ -2769,11 +2778,11 @@ fn operation_digest(
 
 async fn verify_durable_store(store: &CognitiveStore) -> Result<(), ProductionWriterError> {
     let journal_mode: String = sqlx::query_scalar("PRAGMA journal_mode")
-        .fetch_one(&store.pool)
+        .fetch_one(store.observation_pool())
         .await
         .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
     let synchronous: i64 = sqlx::query_scalar("PRAGMA synchronous")
-        .fetch_one(&store.pool)
+        .fetch_one(store.observation_pool())
         .await
         .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
     if !journal_mode.eq_ignore_ascii_case(PRODUCTION_DURABLE_WRITER_JOURNAL_MODE)

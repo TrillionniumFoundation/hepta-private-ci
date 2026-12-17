@@ -138,13 +138,9 @@ impl ProductionDurableWriter {
         if deadline.is_zero() || deadline > MAX_CHECKPOINT_DEADLINE {
             return Err(ObjectiveSenderInputError::Bound.into());
         }
-        self.verify_current_authority().await?;
-        let mut transaction = self
-            .store
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(unavailable)?;
+        self.sender_live_check()?;
+        self.verify_authority().await?;
+        let mut transaction = self.store.begin_checkpoint_barrier().await?;
         let current = self
             .checkpoint_current_transaction(&mut transaction, checkpoint, deadline)
             .await?;
@@ -213,6 +209,7 @@ impl ProductionDurableWriter {
         checkpoint: &C,
         deadline: Duration,
     ) -> Result<CognitiveRecoveryAnchor, ObjectiveSenderError> {
+        let attempt = self.store.commit_gate.checkpoint_attempt();
         let writer = self.current_fence(transaction).await?;
         let current = capture_recovery_anchor(transaction, self.owner_agent_id()).await?;
         self.sender_live_check()?;
@@ -225,6 +222,7 @@ impl ProductionDurableWriter {
             return Err(ObjectiveSenderError::AcknowledgementUnknown);
         }
         self.sender_live_check()?;
+        attempt.acknowledge();
         Ok(current)
     }
 }
@@ -244,13 +242,7 @@ impl<C: ObjectiveSenderCheckpoint> ProductionObjectiveSender<C> {
             return Err(ObjectiveSenderError::IdentityMismatch);
         }
         self.writer.verify_current_authority().await?;
-        let mut transaction = self
-            .writer
-            .store
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(unavailable)?;
+        let mut transaction = self.writer.store.begin_write_transaction().await?;
         let fence = self.writer.current_fence(&mut transaction).await?;
         store::retain(&mut transaction, &request, &fence).await?;
         self.writer.sender_live_check()?;
@@ -362,14 +354,9 @@ impl<C: ObjectiveSenderCheckpoint> ProductionObjectiveSender<C> {
         ticket: &ObjectiveSenderTicket,
     ) -> Result<ObjectiveSenderSnapshot, ObjectiveSenderError> {
         self.require_ticket_owner(ticket)?;
-        self.writer.verify_current_authority().await?;
-        let mut transaction = self
-            .writer
-            .store
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(unavailable)?;
+        self.writer.sender_live_check()?;
+        self.writer.verify_authority().await?;
+        let mut transaction = self.writer.store.begin_checkpoint_barrier().await?;
         store::require_request(&mut transaction, &ticket.request).await?;
         let snapshot = store::snapshot(&mut transaction, &ticket.request).await?;
         self.writer
@@ -442,13 +429,7 @@ impl<C: ObjectiveSenderCheckpoint> ProductionObjectiveSender<C> {
         if ticket.request.origin.agent_id != *self.writer.owner_agent_id() {
             return Err(ObjectiveSenderError::IdentityMismatch);
         }
-        let mut transaction = self
-            .writer
-            .store
-            .pool
-            .begin_with("BEGIN IMMEDIATE")
-            .await
-            .map_err(unavailable)?;
+        let mut transaction = self.writer.store.begin_write_transaction().await?;
         let fence = self.writer.current_fence(&mut transaction).await?;
         store::require_request(&mut transaction, &ticket.request).await?;
         if let Some(check) = check {
@@ -464,6 +445,12 @@ impl<C: ObjectiveSenderCheckpoint> ProductionObjectiveSender<C> {
         self.acknowledge_committed()
             .await
             .map_err(|_| ObjectiveSenderError::AcknowledgementUnknown)
+    }
+
+    /// Acknowledge this original active owner's cut without creating an
+    /// Objective, event, ticket, or replacement sending permission.
+    pub async fn acknowledge_owner_cut(&self) -> Result<(), ObjectiveSenderError> {
+        self.acknowledge_committed().await
     }
 
     async fn acknowledge_committed(&self) -> Result<(), ObjectiveSenderError> {
@@ -487,3 +474,7 @@ mod tests;
 #[cfg(all(test, unix))]
 #[path = "objective_sender_crash_tests.rs"]
 mod crash_tests;
+
+#[cfg(test)]
+#[path = "cognitive_checkpoint_tests.rs"]
+mod protected_checkpoint_tests;

@@ -97,12 +97,13 @@ impl CognitiveStore {
     /// independently; this method does not publish an acknowledgement witness.
     pub async fn recovery_anchor(&self) -> Result<CognitiveRecoveryAnchor, CognitiveStoreError> {
         let mut transaction = self
-            .pool
+            .observation_pool()
             .begin_with("BEGIN IMMEDIATE")
             .await
             .map_err(unavailable)?;
         let anchor = capture(&mut transaction, &self.owner_agent_id).await?;
-        transaction.commit().await.map_err(unavailable)?;
+        // Observation cannot publish Current or reopen the commit gate.
+        transaction.rollback().await.map_err(unavailable)?;
         Ok(anchor)
     }
 
@@ -270,6 +271,9 @@ impl CognitiveStore {
             // immediately after a security-sensitive recovery.
             Ok(CognitiveStore {
                 pool,
+                observation_pool: None,
+                checkpoint_barrier: None,
+                bound_publication: None,
                 owner_agent_id: layout.agent_id().clone(),
                 commit_gate,
                 path: candidate.clone(),

@@ -380,6 +380,50 @@ impl SqliteConfig {
         result
     }
 
+    /// Coordinate every new and reused connection before owner code receives
+    /// it. The synchronous commit predicate remains the final commit boundary.
+    /// Each poll must be bounded, nonblocking, and must not re-enter this pool.
+    /// A failed protected transition must permanently close the supplied gate.
+    pub async fn open_coordinated_durable_evidence_pool<F, C, Fut>(
+        &self,
+        path: &Path,
+        commit_allowed: F,
+        before_checkout: C,
+    ) -> Result<SqlitePool, Error>
+    where
+        F: Fn() -> bool + Send + Sync + 'static,
+        C: Fn() -> Fut + Send + Sync + 'static,
+        Fut: std::future::Future<Output = ()> + Send + 'static,
+    {
+        let options = durable_evidence_path_options(path);
+        observe_sqlite_startup_phase("evidence-pool-enter", Duration::ZERO);
+        let startup_started = Instant::now();
+        let result = commit_guard::coordinated_pool_options(commit_allowed, before_checkout)
+            .connect_with(options)
+            .await;
+        observe_sqlite_startup_phase("evidence-pool-return", startup_started.elapsed());
+        result
+    }
+
+    /// Open an existing owner for observation without checkout-driven Dirty.
+    /// Every connection is physically read-only and rejects all commits,
+    /// including replacement connections. Reads must roll back; publication
+    /// uses the separate lock-only barrier rather than READONLY BEGIN IMMEDIATE.
+    pub async fn open_durable_observation_pool(&self, path: &Path) -> Result<SqlitePool, Error> {
+        let options = SqliteConnectOptions::new()
+            .filename(path)
+            .create_if_missing(false)
+            .read_only(true)
+            .synchronous(SqliteSynchronous::Full)
+            .foreign_keys(true)
+            .pragma("recursive_triggers", "ON")
+            .busy_timeout(Duration::from_secs(5))
+            .log_statements(LevelFilter::Off);
+        commit_guard::pool_options(|| false)
+            .connect_with(options)
+            .await
+    }
+
     /// Open an owner-scoped durable evidence database specified by a SQLite URL.
     /// This preserves URI connection modes while enforcing WAL, full sync, and foreign keys.
     pub async fn open_durable_evidence_url(database_url: &str) -> Result<SqlitePool, Error> {
