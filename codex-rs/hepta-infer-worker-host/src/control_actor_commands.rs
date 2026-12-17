@@ -23,18 +23,6 @@ impl WriterClock {
             .try_into()
             .map_err(|_| codex_hepta_infer_core::durable_control::Error::ArithmeticOverflow)
     }
-
-    fn check_receipt_window(
-        &self,
-        issued_at_unix_ms: u64,
-        expires_at_unix_ms: u64,
-    ) -> Result<(), codex_hepta_infer_core::durable_control::Error> {
-        let now = self.now_unix_ms()?;
-        if now < issued_at_unix_ms || now >= expires_at_unix_ms {
-            return Err(codex_hepta_infer_core::durable_control::Error::InvalidTime);
-        }
-        Ok(())
-    }
 }
 
 pub(super) enum Command {
@@ -313,14 +301,9 @@ impl Command {
                 reply,
             } => send_record_result(
                 reply,
-                clock
-                    .check_receipt_window(
-                        verified.receipt().issued_at_unix_ms,
-                        verified.receipt().expires_at_unix_ms,
-                    )
-                    .and_then(|()| {
-                        control.reconcile_native_recovery(&request_id, &plan, &verified)
-                    }),
+                clock.now_unix_ms().and_then(|now| {
+                    control.reconcile_native_recovery(&request_id, &plan, now, &verified)
+                }),
                 record_observations,
             ),
             Self::RetireRecovery {
@@ -330,14 +313,9 @@ impl Command {
                 reply,
             } => send_record_result(
                 reply,
-                clock
-                    .check_receipt_window(
-                        verified.retirement().issued_at_unix_ms,
-                        verified.retirement().expires_at_unix_ms,
-                    )
-                    .and_then(|()| {
-                        control.retire_native_indeterminate_recovery(&request_id, &plan, &verified)
-                    }),
+                clock.now_unix_ms().and_then(|now| {
+                    control.retire_native_indeterminate_recovery(&request_id, &plan, now, &verified)
+                }),
                 record_observations,
             ),
             Self::Record { request_id, reply } => {
