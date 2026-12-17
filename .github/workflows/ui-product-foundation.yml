@@ -156,6 +156,7 @@ jobs:
           just test --locked --manifest-path ../apps/hepta-control-ui/rust/Cargo.toml --config-file ../apps/hepta-control-ui/rust/.config/nextest.toml -p hepta-control-core -p hepta-robrix-ui --no-default-features
           cargo clippy --locked --manifest-path apps/hepta-control-ui/rust/Cargo.toml -p hepta-robrix-ui --target wasm32-unknown-unknown -- -D warnings
           node --test apps/hepta-control-ui/test/artifact-lifetime.test.mjs
+          node --test apps/hepta-control-ui/test/workspace-patch-relocation.test.mjs
           python3 -m unittest discover -s apps/hepta-control-ui/test -p test_font_diagnostic_browser.py -v
           node --test apps/hepta-control-ui/test/http-boundary-fixture.test.mjs
           node --test apps/hepta-control-ui/test/font-delivery-diagnostic.test.mjs

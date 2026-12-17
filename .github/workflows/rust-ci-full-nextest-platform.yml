@@ -235,10 +235,13 @@ jobs:
               --profile "${CODEX_CI_PROFILE}" \
               -p codex-linux-sandbox \
               -p codex-arg0 \
+              -p codex-shell-escalation \
               --bin codex-linux-sandbox \
-              --bin test_arg0_preflight
+              --bin test_arg0_preflight \
+              --bin codex-execve-wrapper
             cp "${CARGO_TARGET_DIR}/${CODEX_CI_TARGET}/${CODEX_CI_PROFILE}/codex-linux-sandbox" "${helper_dir}/"
             cp "${CARGO_TARGET_DIR}/${CODEX_CI_TARGET}/${CODEX_CI_PROFILE}/test_arg0_preflight" "${helper_dir}/"
+            cp "${CARGO_TARGET_DIR}/${CODEX_CI_TARGET}/${CODEX_CI_PROFILE}/codex-execve-wrapper" "${helper_dir}/"
           else
             cargo build --locked \
               --target "${CODEX_CI_TARGET}" \
@@ -417,7 +420,8 @@ jobs:
             mkdir -p "${helper_target_dir}"
             cp "${helper_dir}/codex-linux-sandbox" "${helper_target_dir}/"
             cp "${helper_dir}/test_arg0_preflight" "${helper_target_dir}/"
-            chmod +x "${helper_target_dir}/codex-linux-sandbox" "${helper_target_dir}/test_arg0_preflight"
+            cp "${helper_dir}/codex-execve-wrapper" "${helper_target_dir}/"
+            chmod +x "${helper_target_dir}/codex-linux-sandbox" "${helper_target_dir}/test_arg0_preflight" "${helper_target_dir}/codex-execve-wrapper"
           elif [[ "${RUNNER_OS}" == "Windows" ]]; then
             helper_dir="${RUNNER_TEMP}/${TEST_HELPERS_ARTIFACT}"
             helper_target_dir="${extract_dir}/target/${CODEX_CI_TARGET}/${CODEX_CI_PROFILE}"
@@ -451,6 +455,8 @@ jobs:
               "CARGO_BIN_EXE_codex-linux-sandbox=${sandbox_helper}"
               "CARGO_BIN_EXE_codex_linux_sandbox=${sandbox_helper}"
               "CARGO_BIN_EXE_test_arg0_preflight=${helper_target_dir}/test_arg0_preflight"
+              "CARGO_BIN_EXE_codex-execve-wrapper=${helper_target_dir}/codex-execve-wrapper"
+              "CARGO_BIN_EXE_codex_execve_wrapper=${helper_target_dir}/codex-execve-wrapper"
               cargo nextest "${nextest_args[@]}"
             )
           elif [[ "${RUNNER_OS}" == "Windows" ]]; then
