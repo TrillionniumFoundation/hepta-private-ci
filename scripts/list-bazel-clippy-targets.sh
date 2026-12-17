@@ -19,6 +19,27 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
+runner_os="${RUNNER_OS:-}"
+if [[ -z "${runner_os}" ]]; then
+  case "$(uname -s)" in
+    Linux) runner_os=Linux ;;
+    Darwin) runner_os=macOS ;;
+    MINGW*|MSYS*|CYGWIN*) runner_os=Windows ;;
+    *) echo "Unsupported host platform for Bazel clippy target selection" >&2; exit 1 ;;
+  esac
+fi
+case "${runner_os}" in
+  Linux|macOS|Windows) ;;
+  *) echo "Unsupported RUNNER_OS: ${runner_os}" >&2; exit 1 ;;
+esac
+if [[ $windows_cross_compile -eq 1 && "${runner_os}" != "Windows" ]]; then
+  echo "--windows-cross-compile requires a Windows runner" >&2
+  exit 1
+fi
+
+# The query wrapper needs the resolved platform for native MSYS argument handling.
+export RUNNER_OS="${runner_os}"
+
 # Resolve the complete manual target list before printing any build patterns.
 # Query failures must not turn into a partial successful lint selection.
 manual_rust_test_query='kind("rust_test rule", attr(tags, "manual", //codex-rs/... except //codex-rs/v8-poc/...))'
@@ -26,7 +47,9 @@ manual_rust_test_targets="$(
   ./.github/scripts/run-bazel-query-ci.sh \
     --output=label -- "${manual_rust_test_query}"
 )"
-if [[ "${RUNNER_OS:-}" == "Windows" && $windows_cross_compile -eq 0 ]]; then
+# Normalize native Windows line endings before any anchored suffix selection.
+manual_rust_test_targets="$(printf '%s\n' "${manual_rust_test_targets}" | sed $'s/\r$//')"
+if [[ "${runner_os}" == "Windows" && $windows_cross_compile -eq 0 ]]; then
   # Native MSVC must honor declared compatibility, including GNU-cross helpers
   # and Unix-only owner fixtures. Keep every compatible manual Rust test;
   # suffix filtering cannot express the latter platform constraints.
@@ -78,7 +101,7 @@ if [[ "${RUNNER_OS:-}" == "Windows" && $windows_cross_compile -eq 0 ]]; then
     echo "Configured Clippy query returned no manual Rust test helpers" >&2
     exit 1
   fi
-elif [[ "${RUNNER_OS:-}" != "Windows" ]]; then
+elif [[ "${runner_os}" != "Windows" ]]; then
   # Non-Windows clippy jobs lint the native test binaries; the
   # Windows-cross binaries exist only for the fast Windows test leg.
   manual_rust_test_targets="$(printf '%s\n' "${manual_rust_test_targets}" | grep -v -- '-windows-cross-bin$' || true)"

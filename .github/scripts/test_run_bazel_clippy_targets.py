@@ -75,6 +75,7 @@ class ClippyTargetSelectionTests(unittest.TestCase):
         fail_stage="",
         empty_stage="",
         inputs=None,
+        detected_host=None,
     ):
         (self.root / "arguments.json").unlink(missing_ok=True)
         (self.root / "query-inputs.json").write_text(json.dumps(inputs or {}))
@@ -91,6 +92,19 @@ class ClippyTargetSelectionTests(unittest.TestCase):
             BAZEL_REPOSITORY_CACHE="fixture-repository-cache",
             BAZEL_REPO_CONTENTS_CACHE="fixture-contents-cache",
         )
+        if runner is None:
+            env.pop("RUNNER_OS", None)
+        if detected_host is not None:
+            bindir = self.root / "host-bin"
+            bindir.mkdir(exist_ok=True)
+            uname = bindir / "uname"
+            uname.write_text(
+                "#!/bin/sh\nprintf '%s\\n' \"$CLIPPY_DETECTED_HOST\"\n",
+                encoding="utf-8",
+            )
+            uname.chmod(0o755)
+            env["CLIPPY_DETECTED_HOST"] = detected_host
+            env["PATH"] = str(bindir) + os.pathsep + env["PATH"]
         return subprocess.run(
             [self.bash, str(script), *args],
             cwd=self.root,
@@ -260,6 +274,66 @@ class ClippyTargetSelectionTests(unittest.TestCase):
                 self.assertFalse(
                     any(arg.startswith("--platforms=") for arg in invocation["args"])
                 )
+
+    def test_invalid_runner_platform_is_rejected_before_any_query(self):
+        for runner in ("linux", "FreeBSD", "Solaris", "Windows_NT"):
+            with self.subTest(runner=runner):
+                result = self.run_script(self.selector, runner)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(result.stdout, "")
+                self.assertIn("Unsupported RUNNER_OS", result.stderr)
+                self.assertFalse((self.root / "arguments.json").exists())
+
+    def test_cross_mode_requires_explicit_or_detected_windows_before_query(self):
+        for runner, host in (("Linux", None), ("macOS", None), (None, "Linux"), (None, "Darwin")):
+            with self.subTest(runner=runner, host=host):
+                result = self.run_script(
+                    self.selector, runner, "--windows-cross-compile", detected_host=host
+                )
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(result.stdout, "")
+                self.assertIn("requires a Windows runner", result.stderr)
+                self.assertFalse((self.root / "arguments.json").exists())
+
+    def test_unset_or_empty_runner_detects_host_and_preserves_query_transport(self):
+        hosts = (
+            ("Linux", False),
+            ("Darwin", False),
+            ("MINGW64_NT-10.0", True),
+            ("MSYS_NT-10.0", True),
+            ("CYGWIN_NT-10.0", True),
+        )
+        for runner in (None, ""):
+            for host, windows in hosts:
+                with self.subTest(runner=runner, host=host):
+                    result = self.run_script(self.selector, runner, detected_host=host)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    expected = [UNIT, NATIVE, OTHER_NATIVE] if windows else [UNIT, NATIVE, UNIX, OTHER_NATIVE]
+                    self.assertEqual(result.stdout.splitlines(), PREFIX + expected)
+                    calls = json.loads((self.root / "arguments.json").read_text())
+                    self.assertEqual([call["args"][0] for call in calls], ["query", "cquery"] if windows else ["query"])
+                    if windows:
+                        self.assertTrue(all(call["msys"] == "*" for call in calls))
+                        self.assertEqual(list(self.root.glob(".bazel-clippy-query.*")), [])
+
+    def test_unsupported_detected_host_is_rejected_before_any_query(self):
+        result = self.run_script(self.selector, None, detected_host="FreeBSD")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(result.stdout, "")
+        self.assertIn("Unsupported host platform", result.stderr)
+        self.assertFalse((self.root / "arguments.json").exists())
+
+    def test_crlf_records_preserve_suffix_selection_in_each_unconfigured_leg(self):
+        for runner, args, expected in (
+            ("Linux", (), [UNIT, NATIVE, UNIX, OTHER_NATIVE]),
+            ("macOS", (), [UNIT, NATIVE, UNIX, OTHER_NATIVE]),
+            ("Windows", ("--windows-cross-compile",), [UNIT, CROSS]),
+        ):
+            with self.subTest(runner=runner, args=args):
+                result = self.run_script(self.selector, runner, *args, crlf=True)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(result.stdout.splitlines(), PREFIX + expected)
+                self.assertEqual(self.invocation()["args"][0], "query")
 
 
 if __name__ == "__main__":
