@@ -1,0 +1,584 @@
+# 全局多模态 NDU 控制：充分状态、嵌套梯度与局部投资组合近似
+
+日期：2026-12-16。范围：研究与工程接口补遗，附有限模型的精确有理数验证。
+
+## 0. 主要结果与验证范围
+
+“多模态 encoder 形成初值，受控 forward process 生成联合输出，再动态优化全局 NDU”在数学上可以定义成一个有限预算的随机控制问题。关键对象是完整联合状态、已经声明的递归效用和可行控制；四种输出只是受控过程的不同读出，不会自动成为满足 Merton 假设的四项金融资产。
+
+仓库已经有条件矩完整导数、单调 CE 递归、fixed-gap reset law、预算/停止控制和多轮神经实验。一般嵌套 Monte Carlo 的偏差、收敛和分层采样问题属于已有研究，参见 [Rainforth et al., ICML 2018](https://proceedings.mlr.press/v80/rainforth18a.html)；distinct-index 无偏构造属于经典 U-statistics，参见 [Hoeffding, 1948](https://doi.org/10.1214/aoms/1177730196)。本轮工作把这些工具接到本仓 Hepta/NDU 的联合 law 与训练接口，并增加可复现验证：
+
+1. encoder 的控制充分性与信息丢失的明确反例；
+2. fixed-gap law score 如何进入整个递归目标的梯度；
+3. 内层估值、外层非线性和样本复用造成的梯度偏差，交叉拟合的确切能力边界；
+4. 有限阶多项式的精确去偏例，以及一般嵌套目标可实现的一致估计与误差递推；
+5. 共享多头重复计入同一个 law score、单纯形错误归一化和局部 QP 大步失败的可复现反例。
+
+附带脚本 **verify_finite_witnesses.py** 已真实执行：Python 3.12.16，8 组全部通过，首次耗时 0.009616130992071703 秒。计算使用 Python Fraction 精确有理数，没有随机抽样、训练更新或模态数据。**finite_witnesses.json** 是这次实际执行的结果，不是预测结果。
+
+源码 SHA256：29446a9dd793668f246876e2498794a67c54bfcccc16f026dfc927b7c9713713。首次结果 SHA256：ce368f505813b8679bda27e4c5a5f06207d46b2826e52c4733a69495da5f89d8。
+
+## 1. 模型训练与请求控制
+
+用 \(\theta\) 表示训练期参数：encoder、Hepta core、输出 decoder 和可能的策略参数。用 \(a_k\) 表示推理时动作：选择输出模态、分配计算、继续多少步、选择一个可行 neuron control、精化已有输出或停止。优化模型参数和优化单次请求的动作序列是不同问题：
+
+\[
+J(\theta,\pi)=
+\mathbb E_{x\sim\mathcal D}
+[V_0^{\theta,\pi}(S_0^\theta(x))],
+\qquad
+V_k^{\theta,*}(s)=
+\sup_{\pi\in\mathcal A_k(s)}V_k^{\theta,\pi}(s).
+\]
+
+外层学习使 conditional dynamics、表示、decoder 和策略更好；内层在固定权重与当前请求下选择可行动作。把未来模型权重更新视为本次推理的免费动作，会改变成本和控制问题。
+
+初始输入 \(x\) 可以包含文字、声音、图片、视频。一个可用状态应至少能表达
+
+\[
+S_k=(k,z_k,u_k,Y_k,\mathcal C_k,m_k,b_k,\rho_k).
+\]
+
+这里 \(z_k,u_k\) 是共享 latent / neuron 状态，\(Y_k\) 是当前四模态输出或其生成状态，\(\mathcal C_k\) 包含 prefix、decoder cache 和未完成任务，\(m_k\) 是请求及完成模态 mask，\(b_k\) 是剩余资源，\(\rho_k\) 表示当前确有必要的条件信念或不确定性。实现不必把每个量都放进一个稠密张量，但状态必须保留其控制意义。
+
+输出质量、跨模态一致性、时间与计算费用应在一个固定的 cardinal utility 标度上比较。例如
+
+\[
+G(Y;x,m)
+=\sum_j w_j q_j(Y_j;x,m)
+-\sum_{i<j}\lambda_{ij}c_{ij}(Y_i,Y_j;x,m)
+-\lambda_{\mathrm{miss}}\,\operatorname{missing}(Y,m).
+\]
+
+这只是可注册的目标模板，\(q,c,w,\lambda\) 需要任务定义与标定。不能允许优化器仅通过改写效用尺度、风险厌恶或成本价格“提高自己的 NDU”。学习偏好需要独立的外部偏好识别目标。
+
+对路径预算，应更新 \(b_{k+1}=b_k-\kappa(S_k,a_k,\xi_k)\)。动作必须按路径可行，或由 runtime 配额/抢占保证上界；只有期望成本可行不能保证一次请求不超支。完整输出可停止；若预算不足以完成合同，还需明示失败终止的效用，不能用免费、虚构的完整输出保持可行性。预算、STOP/abort 和随机化的已有结果继续适用。
+
+## 2. Encoder 的控制充分性
+
+### 控制充分性的条件
+
+令 \(E(h)\) 把可观测历史 \(h\) 映射到控制状态。若两段历史映射为同一状态，以下对象必须相同：
+
+- 可行动作和资源约束；
+- 条件即时效用、费用以及终端评价；
+- 每个可行动作之后的下一编码状态条件分布。
+
+在这些条件下，可以在编码状态上闭合 Bellman 递归。缺少这些条件时，encoder 只是一个近似信息压缩；它产生的最优策略未必等于原问题最优策略。部分可观测任务一般需要可更新的充分统计量或 belief state，不能仅用一份不再更新的初始向量宣称充分。
+
+### 精确别名反例
+
+输入 \(x\in\{0,1\}\) 等概率，动作 \(a\in\{0,1\}\)，终端效用 \(1_{\{a=x\}}\)。完整输入的最优动作分别是 0、1，最优值为 1。若 encoder 把两种输入都映成 0，则任意仅看该状态的随机策略、令 \(p=P(a=1)\)，都有
+
+\[
+V=\tfrac12[(1-p)+p]=\tfrac12.
+\]
+
+因此最优值丢失 \(1/2\)，且后续只依赖这个 latent 和独立新噪声的生成过程无法恢复被抹掉的输入位。脚本枚举了 11 个策略概率作为具体 witness；对所有 \(p\in[0,1]\) 的结论来自上面的解析恒等式。
+
+若只能验证近似充分性，可以显式保留误差项。假设同一可行动作集合下，编码后的即时 backup 差至多 \(\epsilon_\Psi\)，下一状态核的 Wasserstein 距离至多 \(\epsilon_P\)，后续值为 \(L\)-Lipschitz，backup 对 continuation 的 Lipschitz 常数为 \(q\)，则相应一步误差至多
+
+\[
+\epsilon_\Psi+qL\epsilon_P.
+\]
+
+这是给定耦合和正则条件下的误差项，不是一般 encoder 自动拥有的保证。预算状态或动作可行性被混淆时，这个值误差公式不能修复非法动作。
+
+## 3. 离散 NDU 目标与一致性
+
+连续 NDU 的对象是条件递归效用与受控状态，例如
+
+\[
+V_t=\mathbb E_t\!\left[
+G(S_T)+\int_t^T g_\theta(s,S_s,a_s,V_s)\,ds
+\right].
+\]
+
+原始 RU、显式/隐式 BSDE 离散和条件 CE profile 可以有不同的有限步算子。NDU 当前 ECTA 源码的 eq:bellman_discrete 给出下面一种显式离散：
+
+\[
+(\mathcal T_k^a v)(s)
+=\mathbb E_{K_\theta(\cdot|s,a)}
+[\Psi_{k,\theta}(s,a,v(S'))],
+\quad
+\Psi_{k,\theta}(s,a,y)=y+\Delta_k g_\theta(s,a,y).
+\tag{1}
+\]
+
+本文以下主要选定 (1)，并不宣称它是唯一 canonical NDU。另一种显式形式可以是
+
+\[
+\widetilde{\mathcal T}_k^a v(s)
+=\Psi_{k,\theta}(s,a,\mathbb E[v(S')]).
+\tag{2}
+\]
+
+以及仓内已经注册的
+
+\[
+\mathcal C_k^a v(s)
+=c_k^a+d_k^a\,\mathrm{CE}_{\eta_k^a}[v(S')].
+\tag{3}
+\]
+
+它们应分别绑定目标与协议；不能在同一个已冻结有限步目标中随意互换。若 \(g_{yy}\) 有界，
+
+\[
+|\mathcal T_k^a v-\widetilde{\mathcal T}_k^a v|
+\le \tfrac{\Delta_k}{2}\|g_{yy}\|_\infty
+\operatorname{Var}(v(S')|s,a).
+\]
+
+当条件方差为 \(O(\Delta_k)\) 时，这是 \(O(\Delta_k^2)\) 的局部差；在另有稳定性、一致性和边界条件时，两种离散可能收敛到同一个连续模型。reset 边界、离散跳跃或退化预算坐标不自动满足原 smooth uniformly elliptic theorem 的假设。
+
+对于 (1)，标量 continuation 的充分单调条件是
+
+\[
+0\le\partial_y\Psi=1+\Delta_k g_y\le q_k.
+\]
+
+对 (3)，固定条件核与偏好时的单调性和 sup 范数稳定性已经在 MONOTONE_NDU_RECURSION_ZH.md 证明；这里不重证。一般依赖 \(Z,\Sigma\) 的 driver 还要使用 GENERAL_NDU_SENSITIVITY_ZH.md 中完整条件矩导数，不能仅靠上述标量条件宣布整个 FBSDE 离散单调。
+
+脚本提供一个有限步排序反例。取 \(\Psi(y)=y/2+y^2/5\)，其导数在 \([0,1]\) 上为 \([0.5,0.9]\)。动作 A 的下一值是均值 \(1/4\) 的 Bernoulli，B 是常数 \(7/25\)：
+
+| 算法所算的对象 | A | B | 最优动作 |
+| --- | ---: | ---: | --- |
+| \(E[\Psi(Y)]\) | 0.175 | 0.15568 | A |
+| \(\Psi(E[Y])\) | 0.1375 | 0.15568 | B |
+
+这证明有限步目标不相同，不是否定其中一种作为合法递归效用的可能性。
+
+## 4. 联合 reset law 的递归梯度
+
+### 固定历史坐标，避免重复或遗漏 pathwise 项
+
+令 \(h_k=(x,a_0,\xi_0,\ldots,a_{k-1},\xi_{k-1})\) 是固定支持的可观测前缀。实际状态 \(s_\theta(h_k)\) 可以依赖 encoder 和 neuron 参数。对 frozen reset transition，用 \(\xi_k=(N_k,U_k)\)，\(U_k=b_k^{\rm neuron}-V_k>0\)，保持样本坐标 \(N,U\) 固定；重构 \(V=b^{\rm neuron}-U\)，因此 \(dV/db^{\rm neuron}=1\)。
+
+此处 neuron barrier 与资源 budget 是不同变量，代码命名应避免都叫 b。每一冻结时间段要求初始 voltage 低于该段 barrier。改变 barrier 后如果旧 voltage 已越过新阈值，需另行定义即时 reset；不能把不满足域条件的输入悄悄截断后继续使用该 law。
+
+令联合条件抽样密度为
+
+\[
+p_\theta(a,\xi|h)=\pi_\theta(a|h)\,q_\theta(\xi|h,a),
+\quad
+S_k=\partial_\theta\log p_\theta(A_k,\Xi_k|h_k).
+\]
+
+这里所有 \(\theta\) 导数均固定历史坐标，而实际状态计算图中的显式依赖保留。定义
+
+\[
+Y_k^\theta(h)=E_\theta[
+\Psi_{k,\theta}(h,A_k,Y_{k+1}^\theta(h,A_k,\Xi_k))|h].
+\]
+
+若支持在局部参数区域固定、允许交换微分和积分、各项可积，且策略/约束没有跨越未处理的离散切换边界，则
+
+\[
+\boxed{
+D_k=E_\theta[
+\partial_\theta\Psi_k+\Psi_{k,y}D_{k+1}
++\Psi_k S_k\mid h_k],
+\qquad D_K=\partial_\theta G_\theta.
+}
+\tag{4}
+\]
+
+\(\partial_\theta\Psi_k\) 保持 continuation 数值固定，但包含状态、即时费用、时间步和 driver 的明确参数依赖。若改用“固定 Markov 状态”的偏导约定，下一值导数须写为
+
+\[
+D_{k+1}(F_\theta(s,a,\xi))
++\nabla_sY_{k+1}(F_\theta(s,a,\xi))\,\partial_\theta F_\theta.
+\]
+
+两种坐标记账方式等价；不能把第二项在两种写法各加一次，也不能都丢掉。随机动作可用固定支持的 score，也可在适用时用明确的 reparameterization，但不能无依据地两条路径重复计数。argmax token decoding 等非光滑步骤需要自己的离散概率模型或另行声明的 estimator。
+
+对于 (2)，固定当前动作，\(m=E[Y_{k+1}]\) 时的对应导数为
+
+\[
+D_k=\Psi_\theta(m)+\Psi_y(m)
+E[D_{k+1}+Y_{k+1}S_k].
+\]
+
+这与 (4) 有不同的非线性位置，必须按实际选定目标实现。
+
+### 整条轨迹的 score/pathwise 表达
+
+令 \(W_0=1\)，\(W_{k+1}=W_k\Psi_{k,y}\)。递推展开 (4) 得
+
+\[
+D_0=
+E\left[
+W_K\partial_\theta G_\theta+
+\sum_{k=0}^{K-1}W_k
+(\Psi_{k,\theta}+\Psi_k S_k)
+\right].
+\tag{5}
+\]
+
+在满足条件均值零的 score 下，可从 \(\Psi_k\) 的 score 系数中减去当前信息可测的 baseline。式 (5) 使用真实条件 continuation 值；它没有假设把一条采样路径的终点当成该条件值就仍然无偏。
+
+实现有两条清楚的路线：
+
+- 显式展开有限递归图，用 law VJP 传播每个 child 的完整 \(D_{k+1}\)。
+- 冻结条件 value critic，在完整轨迹上使用 (5) 的 score/pathwise surrogate；权重和 score 乘子 stop-gradient，显式 payoff/state 路径仍求导，未来梯度由轨迹后续项负责。
+
+第二条路线无需把 critic 的普通参数梯度当作真实 continuation sensitivity；但 critic 值误差仍会污染 \(\Psi_y\) 和 score 权重。只保留当前一步、冻结后续 critic、又遗漏轨迹后续项的 semi-gradient，没有自动获得 (4) 或 (5) 的保证。
+
+STOP 可以写成保存终端 payoff 的 absorbing state，后续无费用、无随机 score、identity backup；这样 (4)–(5) 仍适用。对最优值取 max 的导数，唯一且局部不变的最优动作可用 envelope；动作并列时一般只有方向导数/次梯度。本文梯度定理不跨越策略 argmax、rank 或可行 mask 的切换点。
+
+## 5. 共享 latent 的多头联合 score
+
+正确计算图可以是
+
+\[
+x\to E_\theta(x)\to (N,U,V=b^{\rm neuron}-U)
+\to (Y_{\rm text},Y_{\rm audio},Y_{\rm image},Y_{\rm video})
+\to R_{\rm joint}.
+\]
+
+四个 head 共享同一个 stochastic core 时，\(R_{\rm joint}\) 的 law-gradient 使用这个 core 的联合 log density 一次。条件独立的不同 core 因子可以把 log density 相加；相关噪声需要真实联合核。按输出 head 数量重复一个共同 latent 的 score 是错误的。
+
+精确反例：\(X\sim{\rm Bernoulli}(\theta)\)，四个输出全等于 X，取同一全局目标
+
+\[
+R=(Y_1+Y_2+Y_3+Y_4)/4=X.
+\]
+
+真实 \(E[R]=\theta\)，梯度为 1。正确 \(E[RS]=1\)；若对这个同一 R 把共同 score 重复四次，则 \(E[R(4S)]=4\)。这不是四项独立奖励本来应相加的情形。脚本还枚举了四个真正独立 Bernoulli 的 16 个联合结果：同一平均奖励配正确 \(\sum_jS_j\)，梯度仍为 1。
+
+## 6. 嵌套 NDU 梯度的偏差与去偏
+
+### 偏差分解
+
+设真实 child value 为 y、真实导数为 g，\(\widehat y,\widehat g\) 是估计，且 \(E\widehat g=g\)。直接反传一个外层 \(\Psi\) 产生 \(\Psi'(\widehat y)\widehat g\)。其偏差可分成
+
+\[
+E[\Psi'(\widehat y)\widehat g]-\Psi'(y)g
+=
+\operatorname{Cov}(\Psi'(\widehat y),\widehat g)
++\{E[\Psi'(\widehat y)]-\Psi'(y)\}g.
+\tag{6}
+\]
+
+独立交叉拟合消除第一项；一般不消除第二项。这里独立是指在给定当前状态、冻结参数和 critic 数据后，value 与 gradient 使用独立抽样。复用同一批内层噪声，或共享一个有随机误差的训练目标，不自动满足这个条件。
+
+同时，即使 \(E\widehat y=y\)，若 \(|\Psi''|\le L_2\)，仍可能有
+
+\[
+|E[\Psi(\widehat y)]-\Psi(y)|
+\le \tfrac12L_2\,\operatorname{Var}(\widehat y).
+\]
+
+增加最外层样本数只能更准确地估计一个有内层偏差的量；不能把固定内层样本数的偏差平均掉。
+
+### 可精确枚举的两层例子
+
+终端 \(X_i\overset{\rm iid}{\sim}{\rm Bernoulli}(\theta)\)，\(0<\theta<1\)。内层条件值 \(y=EX=\theta\)，用 \(m\) 个样本的 \(\bar X\) 估计。固定样本坐标下，\(S(X)=(X-\theta)/[\theta(1-\theta)]\)。零 baseline 的正确内层 law-gradient estimator 为
+
+\[
+\widehat g=m^{-1}\sum_i X_iS(X_i)=\bar X/\theta,
+\qquad E\widehat g=1.
+\]
+
+外层确定性递归令 \(V_0=\Psi(y)\)。这可嵌入 (1)：内层为 identity expectation，外层为确定转移后的 \(\Psi\)。
+
+取 \(\theta=1/4\)、\(m=4\)：
+
+| 外层函数 | 真实值 | plug-in 值的期望 | 真实梯度 | 同批嵌套梯度期望 | 独立 cross-fit 梯度期望 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| \(y/2+y^2/5\) | 0.1375 | 0.146875 | 0.6 | 0.675 | 0.6 |
+| \(2y/5+y^3/10\) | 0.1015625 | 0.1056640625 | 0.41875 | 0.46796875 | 0.4328125 |
+
+两种外层都在 \([0,1]\) 单调且 contractive。偏差不需要非单调算子或不稳定控制才能发生。
+
+更一般地，对 \(\Psi(y)=ay+by^2\)，
+
+\[
+E[\Psi'(\bar X)\widehat g]-\Psi'(\theta)
+=2b(1-\theta)/m.
+\]
+
+独立 cross-fit 在这个特例正好无偏，因为 \(\Psi'\) 是仿射函数。对 \(\Psi(y)=ay+by^3\)，独立 cross-fit 仍有
+
+\[
+3b\theta(1-\theta)/m
+\]
+
+的偏差；同批偏差为
+
+\[
+3b\left[3\theta(1-\theta)/m
++(1-\theta)(1-2\theta)/m^2\right].
+\]
+
+这些 law-gradient surrogate 也不应被描述为“有限样本 plug-in 数值的普通导数”。例如二次例中，\(\partial_\theta E[\Psi(\bar X)]\) 的偏差为 \(b(1-2\theta)/m\)，又与上面的同批 surrogate 偏差不同。必须写明在估计哪个 population target。
+
+### 可以精确去偏的有限阶特例
+
+令 \(K=\sum_iX_i\)，\((K)_d\) 为下降阶乘，\(m\ge d\)。独立不同样本下
+
+\[
+U_d=(K)_d/(m)_d,\qquad EU_d=\theta^d.
+\]
+
+因此对 \(\Psi(y)=ay+by^d\)，下面两项分别是无偏 value 与 law-gradient estimator：
+
+\[
+\widehat V_U=a\bar X+bU_d,\qquad
+\widehat D_U=a\bar X/\theta+dbU_d/\theta.
+\tag{7}
+\]
+
+梯度式来自不同索引 kernel 的 score（可对无关样本积分作 Rao–Blackwell 化），不是固定 K 时对 \(\widehat V_U\) 进行普通导数。脚本对二次、三次以及多个 \(m\) 精确验证 (7)。这不自动扩展到任意 learned \(\tanh\) driver、log partition 或复杂 stopping；一般非多项式必须继续控制近似/截断偏差及方差。
+
+
+### 一般 IID pair 的实现与 conditional branch 接法
+
+令 \((Y_i,G_i)\) 在当前 child 状态和固定参数下是 IID pairs，且
+
+\[
+E[Y_i]=\mu,\qquad E[G_i]=g=\partial_\theta\mu.
+\]
+
+\(G_i\) 可以是向量；同一个 pair 内 \(Y_i,G_i\) 可相关，跨不同索引必须条件独立。定义 elementary symmetric sums
+
+\[
+E_k=\sum_{|I|=k}\prod_{i\in I}Y_i,\qquad
+D_k=\sum_{|I|=k}\sum_{j\in I}
+G_j\prod_{i\in I\setminus\{j\}}Y_i.
+\]
+
+每个乘积中，被 \(G_j\) 替换的索引不再出现 \(Y_j\)，故
+
+\[
+U_k=E_k/{M\choose k},\quad
+\Gamma_k=D_k/{M\choose k},\qquad
+EU_k=\mu^k,\quad E\Gamma_k=k\mu^{k-1}g.
+\tag{7a}
+\]
+
+处理第 \(n\) 对时按 \(k\) 降序更新
+\(E_k\leftarrow E_k+Y_nE_{k-1}\)，
+\(D_k\leftarrow D_k+G_nE_{k-1}+Y_nD_{k-1}\)，
+可以在 \(O(MdP)\) 时间、\(O(dP)\) 内存中获得到 degree d、参数维度 P 的 moments / gradients。应使用旧的低阶项，降序不可改为升序。为了避免巨大二项式系数的中间溢出，可等价地在线归一：
+
+\[
+U_k^{(n)}=(1-k/n)U_k^{(n-1)}
++(k/n)Y_nU_{k-1}^{(n-1)},
+\]
+
+\[
+\Gamma_k^{(n)}=(1-k/n)\Gamma_k^{(n-1)}
++(k/n)\{G_nU_{k-1}^{(n-1)}+Y_n\Gamma_{k-1}^{(n-1)}\}.
+\tag{7b}
+\]
+
+初值 \(U_0=1,\Gamma_0=0\)，其余为零。对应新工程 kernel 的位置为 [polynomial_moments](polynomial_moments/README.md)；执行证据单独记录，不并入本目录已有的八组有限 witness。
+
+对固定系数多项式 \(\psi(y)=\sum_{k=0}^d c_k y^k\)，
+\(\widehat v=\sum c_kU_k\)，
+\(\widehat d=\sum c_k\Gamma_k\) 分别无偏估计
+\(\psi(\mu)\)、\(\psi'(\mu)g\)。
+如果系数也依赖参数，必须另加
+\(\sum_k(\partial_\theta c_k)U_k\)；
+固定系数 API 不会替调用者补出这项。
+
+这可以用于已选目标 \(E[\Psi(V_{\rm child}(S'))]\) 的 **每个 outer branch 内部**：
+
+1. 先按原始条件核抽样当前分支 \(S'\)，保持该分支历史坐标固定。
+2. 在这个同一 child 条件下产生 IID \((Y_i,G_i)\)，使其条件均值分别是 \(V_{\rm child}(S')\) 和完整 \(D_{\rm child}(S')\)。
+3. 对局部多项式 \(\Psi\) 用 (7a) 构造条件无偏的分支值 \(\widehat A\) 与直接导数 \(\widehat B\)。
+4. 回到外层平均 \(\widehat A\) 和 \(\widehat B+\widehat A S_{\rm outer}\)，保留该分支的 outer law score。
+
+由条件期望的塔性质，这恢复 (1) 与 (4) 对应的多项式目标。**不可先把不同 \(S'\) 的 child 样本混成一池再做多项式**；后者会变成 \(\Psi(E[V_{\rm child}(S')])\)，正是第 3 节已验证的另一个目标。
+
+上述机制要求 child pair 自身条件无偏。若 \(G_i\) 已是有偏 CE ratio 或欠拟合 critic sensitivity，elementary-symmetric DP 不会自动修复它。一般非多项式 driver 的 polynomial approximation 也有单独的函数与导数误差。高 degree 会放大高阶产品的数值范围和方差；递归生成独立 child branches 有实际采样成本，不能仅按 DP 的 \(O(MdP)\) 算术量记总训练成本。任意事后 clipping / projection 都可能破坏无偏性。固定 degree 下，各自有限的一阶矩保证 (7a) 可积；有限二阶矩给有限方差，但不保证方差足够小。
+
+## 7. 一致估计与误差预算
+
+### 固定策略、固定支持下的误差命题
+
+固定有限 horizon、一个可微策略和局部不变的可行集合。使用 (1) 与 (4)，假设在所讨论状态域上：
+
+\[
+|\Psi_y|\le q_k,\quad
+\|\Psi_{\theta y}\|\le L_{\theta y,k},\quad
+|\Psi_{yy}|\le L_{yy,k},
+\]
+
+真实 child derivative 的范数至多 \(M_{D,k}\)，且 \(E[\|S_k\|\mid h]\le M_{S,k}\)。取独立训练后冻结的 child value/derivative 近似，设一致误差为 \(e_{k+1},d_{k+1}\)。记对当前这些冻结近似作外层条件平均的误差为 \(r_k^V,r_k^D\)。则在这些一致误差界成立的事件上，
+
+\[
+e_k\le q_k e_{k+1}+r_k^V,
+\]
+
+\[
+\boxed{
+d_k\le q_kd_{k+1}
++C_ke_{k+1}+r_k^D,\quad
+C_k=L_{\theta y,k}+L_{yy,k}M_{D,k}+q_kM_{S,k}.
+}
+\tag{8}
+\]
+
+证明只需比较
+\(A(y,D)=\Psi_\theta(y)+\Psi_y(y)D+\Psi(y)S\)：
+第二项差写成
+\(\Psi_y(\widehat y)(\widehat D-D)+[\Psi_y(\widehat y)-\Psi_y(y)]D\)，再对其余两项取 Lipschitz 界并条件平均。它说明 value 误差通过额外的一项污染 gradient，而不仅是使 forward score 偏一点。
+
+若 \(q_k\le q<1\)，\(C_k\le C\)，终端没有误差，且所有当前平均误差分别至多 \(\epsilon_V,\epsilon_D\)，则
+
+\[
+e_0\le\epsilon_V\sum_{j=0}^{K-1}q^j,
+\]
+
+\[
+d_0\le
+\epsilon_D\sum_{j=0}^{K-1}q^j+
+C\epsilon_V\sum_{j=0}^{K-2}(j+1)q^j
+\le \frac{\epsilon_D}{1-q}
++\frac{C\epsilon_V}{(1-q)^2}.
+\tag{9}
+\]
+
+若 \(q=1\)，对应有限 horizon 上界为
+\(K\epsilon_D+C\epsilon_V K(K-1)/2\)。
+脚本只精确核验一个已指定上界递推与几何级数的代数相等，不据此证明某个 learned network 满足这些常数。
+
+这些条件不是仅凭训练 MSE 就能验证的。特别地，函数值误差趋于零不保证普通函数导数误差趋零：\(\epsilon\sin(x/\epsilon^2)\) 的 sup 值误差至多 \(\epsilon\)，导数幅度却为 \(1/\epsilon\)。需要控制所用梯度、使用结构性 trajectory estimator，或独立验证敏感度。
+
+### 两条可执行的一致估计路线
+
+第一条是有限深度完整 nested Monte Carlo：每一层的条件样本数都随精度目标增加，满足条件大数律、可微交换及统一可积性，逐层 value 和 law-gradient 可一致。但朴素整树成本是各层分支数的乘积，不能把“持续很久计算”当成可扩展方法。
+
+第二条是更实际的 backward conditional learning：
+
+1. 固定当前 \(\theta,\pi\)、预算合同和递归 profile，分开 critic 训练、选择和验证数据。
+2. 后向拟合条件 value，下一层 critic 在构造本层 targets 时冻结；验证其 conditional backup 误差。
+3. 选择传播完整 derivative 目标 (4)，或使用冻结 critic 的完整轨迹公式 (5)。不能把拟合值误差和其自动微分误差当成同一件事。
+4. 用新的条件噪声评估梯度，逐层增加 inner accuracy；cross-fit 只减少已经识别的相关性项。
+5. 更新外层参数后，重新校准或重拟合已变化 transition / policy 下的 conditional values。若复用旧 law 数据，须有正确 off-policy 权重与方差控制。
+6. 推理时冻结权重，使用同一状态、成本和 profile 做有限预算控制。
+
+在有限 horizon 下，若每层上述近似与抽样误差确实趋于零，(8) 递推给出 consistency。固定数据量、固定 critic 容量、未知优化误差或未覆盖状态不能仅凭这个命题获得一致性。
+
+### 单个 CE ratio 的有限样本界
+
+对 (3) 中一段固定条件 law，固定 \(\eta>0\) 与 baseline，令
+\(h=e^{-\eta(R-c_0)}\)，
+\(A=hD-(h-1)S/\eta\)，
+\(H=Eh\)，
+\(g=EA/H\)。
+若 \(R\in[L,U]\)，则 \(h\ge h_{\min}>0\)。对真正 IID 样本，
+
+\[
+\widehat g-g=\overline{(A-gh)}/\bar h,\qquad
+E\|\widehat g-g\|^2
+\le \frac{E\|A-gh\|^2}{n h_{\min}^2}.
+\tag{10}
+\]
+
+这里用独立样本的零均值和 \(\bar h\ge h_{\min}\) 即可证明；它不宣称 ratio 无偏。进一步可用 Markov/Chebyshev 得到概率界，但其中的 population 二阶矩不能用一个样本方差代入后冒充严格有限样本保证。Hepta fixed-gap score 的可积性结论只在其已声明参数域和 payoff 条件下适用。
+
+有界 payoff 也给出
+
+\[
+|\widehat{\mathrm{CE}}-\mathrm{CE}|
+\le \frac{|\bar h-H|}{\eta h_{\min}}.
+\]
+
+风险强度和 payoff range 增大时，权重比 \(h_{\max}/h_{\min}=e^{\eta(U-L)}\) 可以使成本和方差非常大。value 算子单调、甚至 contractive，不等于 stochastic gradient 样本效率良好。当前 Torch adapter 的 \(\eta\) 是固定常数；学习 \(\eta\) 需要已有 CE 敏感度公式对应的额外实现，不能当作现接口已经支持。
+
+## 8. Merton 类比的准确位置：局部 Hamiltonian QP
+
+在受控连续状态模型中，某个光滑区间的 Hamiltonian 可以包含
+
+\[
+\mathcal H(s,a)
+=r(s,a)+b(s,a)\cdot\nabla V
++\tfrac12\operatorname{tr}[\Sigma(s,a)\Sigma(s,a)^T D^2V]
+-\kappa(s,a)\partial_{\mathrm{budget}}V
++\mathcal J^aV,
+\]
+
+以及所选 NDU/BSDE driver 的对应项。\(\mathcal J^a\) 表示已经正确建模的 jump/reset 贡献；hitting-boundary reset 不能未经证明就改写为独立 Poisson 强度。
+
+Merton 的经典闭式权重需要财富动力学、齐次效用和特定二次风险结构等条件。多模态生成一般不满足这些条件。可采用的近似是当前状态附近的二阶模型：
+
+\[
+\max_{\delta a:\,a_0+\delta a\in\mathcal A(s)}
+g^T\delta a-\tfrac12\delta a^TQ\delta a,
+\quad Q=-D_a^2\mathcal H(s,a_0).
+\tag{11}
+\]
+
+只有 \(Q\succeq0\) 且约束合适时，(11) 才是凹目标的 QP；不定曲率不是靠称它为 portfolio 就消失。用 \(LL^T+\epsilon I\) 替代曲率可以得到一个稳定 surrogate，但改变了局部模型，需重新验证实际目标变化。
+
+对 \(\max_{\alpha\ge0,1^T\alpha=1} g^T\alpha-\alpha^TQ\alpha/2\)，在正权重 active set \(F\) 上，
+
+\[
+\alpha_F=Q_{FF}^{-1}(g_F-\lambda 1),\quad
+\lambda=
+\frac{1^TQ_{FF}^{-1}g_F-1}{1^TQ_{FF}^{-1}1},
+\]
+
+并检查 inactive KKT 不等式。代码应 solve 而非形成逆矩阵。若有不等式预算、idle 选项、模态最低配额或整数 batch 大小，需要相应约束，不是简单 clip 后 normalize。
+
+上述 simplex 是已声明的等式预算 profile，并非要求实际生成必须花完预算。实际动作应允许 STOP / idle 和成本不等式；若用完整 simplex 表示，可增加 idle 维度。脚本令 \(Q=\operatorname{diag}(1,4)\)、\(g=(0.2,2)\)。在该等式 profile 下，正确解为 \((0.44,0.56)\)，目标 0.484；把无约束解 clip/normalize 得 \((2/7,5/7)\)，目标只有 0.42448979591836733。严格凹性和 KKT 给连续问题证明；分母 175 的枚举提供独立有限 witness。若改成 \(1^T\alpha\le1\)，本例无约束解 \((0.2,0.5)\) 已经可行，应保留 \(0.3\) 余量，其目标为 \(0.52\)；不能沿用等式解 \((0.44,0.56)\)。
+
+### 即使局部 QP 正确，也不保证大步真实改进
+
+取真实凹目标
+
+\[
+H(a)=a-a^2/2-2a^3,\qquad a\in[0,1].
+\]
+
+在 \(a=0\) 的梯度为 1、负 Hessian 为 1，正确局部 QP 选择 \(a=1\)，预测增益 \(1/2\)；真实增益却为 \(-3/2\)。真实最优点是 \(a=1/3\)。这不是因为真实目标非凹：\(H''(a)=-1-12a<0\)。
+
+若只走 \(a=1/4\)，真实增益为 \(3/16>0\)，三阶 Taylor 误差界为
+\(\|H'''\|a^3/6=1/32\)，且在本例取到等号。一般需要 trust region、充分下降/上升判定或已验证的余项界；局部 first-order safety、当前 Hessian 和 AdamW 候选方向的半空间投影都不能单独保证有限训练步效果。
+
+## 9. 训练与推理的工程架构
+
+训练阶段可以先用各模态合适的监督、重建、语言建模或 flow/diffusion 目标获得有用的 encoder / decoder，再在已经定义的联合任务效用下做 NDU 控制学习。这不要求四模态 decoder 使用相同输出空间；要求它们共享可追踪状态、联合随机性、预算和评价接口。
+
+| 层 | 必须提供的对象 | 本补遗处理的接口 |
+| --- | --- | --- |
+| 输入/状态 | encoder 初值及可更新充分状态 | 别名反例、近似充分性的误差项 |
+| Hepta transition | 联合 \(N,U,V\)、合法参数域、条件 law | frozen reset law 的一阶 score/pathwise 接线 |
+| 四模态 decoder | 原始生成输出、prefix/latent、各自 stochastic law | 共享 latent score 只计一次 |
+| 全局 utility | 已标定联合质量、一致性、资源和失败终止 | 明确 (1)、(2) 或 (3) 的递归目标 |
+| 学习器 | critic、控制策略及外层 optimizer | nested 偏差、cross-fit、U-statistic 特例、一致性条件 |
+| 推理控制 | 实际成本、可行动作、STOP 与 continuation | 固定权重有限预算选择；局部 QP 是候选器 |
+| HIA/runtime | 类型、shape、预算、原生 kernel 和追踪 | 执行语义与数值契约；不替代统计证据 |
+
+HIA 有用的位置是把状态和控制变成可执行、可审计的程序：区分 neuron barrier 与资源 budget、声明 joint law 的条件独立结构、检查 dtype/shape、维护 STOP/成本 ledger、实现已验证的 native kernel / VJP。HIA 不能使不充分 encoder 变充分，不能通过编译消除嵌套估计偏差，也不能把 synthetic mechanism witness 变成真实全模态泛化结果。
+
+本次实际发现的 HIA runtime 配置以 [HIA_RUNTIME_ZH.md](HIA_RUNTIME_ZH.md) 和 [hia_runtime_profile.json](hia_runtime_profile.json) 为准：当前 backend 为 hepta.hia.program.direct-linux-x86_64.v1，暴露 integer / bool scalar ABI，当前 opcode 集不含 float、exp、log、erfc，self_hosted=false；独立 native refinement 路径限单个 unsigned acyclic、最多 64 op 的程序。这些是当前配置的能力边界，不是 HIA 语言整体的不可能性结论。完整 reset / CE 训练核目前需要其他已验证执行后端，不能直接把公式映射到这个 integer-only profile。
+
+当前一阶 Torch bridge 在独立目录 torch_adapter_20261216 中实现；它把已有 NumPy law 绑定到 Git blob 1025ab7e0a86d3debfec16744fbcaca5a9070d0f，不改 frozen law。工程通过与否须看对应实际 CI 结果。本补遗不提前替该 CI 下结论，也没有声称已经接入真实训练循环。
+
+## 10. 已验证的结构性质与下一阶段验收
+
+本轮精确证据可以关闭“这些错误是否可能发生”的结构争议：encoder aliasing 确实可改变最优动作；相同 joint objective 的重复共享 score 确实给错梯度；无偏内层导数经非线性嵌套后确实可能有偏；cross-fit 的去相关能力不等于通用去偏；simplex normalize 不等于 QP；局部 QP 的最优步不保证真实有限步改进。
+
+目前证据等级为数学接口与工程验证。下一阶段验收包括：将这些接口接到真实 encoder / neuron / decoder 的训练图；在固定目标和预算下比较完整更新与匹配基线；以独立数据检查四模态联合质量及 OOD；验证 native GPU/HIA gradient、真实资源账和停止行为。general learned NDU 的全局最优性以及 reset hybrid PDE 的一般正则/收敛仍需要各自适用条件下的证明。
+
+## 11. 原始来源与已有结果
+
+以下链接用于锁定对象与前提；本文的精确反例、嵌套偏差分解和误差接口推导见上述公式与附带脚本。
+
+- [Rainforth et al., On Nesting Monte Carlo Estimators, ICML 2018](https://proceedings.mlr.press/v80/rainforth18a.html)：嵌套估计的偏差、收敛条件和分层成本问题的经典来源。
+- [Hoeffding, A Class of Statistics with Asymptotically Normal Distribution, 1948](https://doi.org/10.1214/aoms/1177730196)：U-statistics 的经典来源；本次使用的是其 distinct-index 机制的具体接口实现。
+- [NDU ECTA 源码，固定提交 8f3b8b1f…](https://github.com/TrillionniumFoundation/NDU/blob/8f3b8b1fd9ae49f5b083f59d0fbb53519d8f4d81/papers/Neural_foundations__ECTA_/source/ECTA.tex)：连续 NDU、原始 RU 与 eq:bellman_discrete，各自有明确的时序和条件假设。
+- [GENERAL_NDU_SENSITIVITY_ZH.md，固定提交 6f5b452f…](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/6f5b452f70d6f20cecd12348161e61e59272f42d/experiments/multimodal_output_portfolio/control_20261214/GENERAL_NDU_SENSITIVITY_ZH.md)：中心化矩、\(Z\Sigma=B\) 的完整导数与有限 profile 核验。
+- [MONOTONE_NDU_RECURSION_ZH.md，同一固定提交](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/6f5b452f70d6f20cecd12348161e61e59272f42d/experiments/multimodal_output_portfolio/control_20261214/MONOTONE_NDU_RECURSION_ZH.md)：条件 CE 单调性、联合分布、时间一致性和小步极限的限定。
+- [RESET_GAP_TRAINING_ZH.md](../renewal/RESET_GAP_TRAINING_ZH.md) 与 [CORE_LAW_BRIDGE_ZH.md](../renewal/CORE_LAW_BRIDGE_ZH.md)：固定支持的 reset 联合 law、可积性、原始 Core 与随机 kernel 的语义差异。
+- [新一阶 Torch 工程桥](../renewal/torch_adapter_20261216/README_ZH.md)：CPU/F64、固定 eta、first-order VJP、极小 eta 下溢拒绝与工程验收，不是新科学训练结果。
+
+复现本目录有限验证：
+
+~~~bash
+python experiments/multimodal_output_portfolio/control/global_ndu_20261216/verify_finite_witnesses.py --output artifacts/global_ndu_finite_witnesses.json
+~~~
