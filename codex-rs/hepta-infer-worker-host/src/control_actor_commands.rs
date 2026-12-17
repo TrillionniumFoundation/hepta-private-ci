@@ -188,9 +188,9 @@ impl Command {
                 reply,
             } => send_record_result(
                 reply,
-                clock.now_unix_ms().and_then(|now| {
-                    control.bind_native_execution(&request_id, &plan, now)
-                }),
+                clock
+                    .now_unix_ms()
+                    .and_then(|now| control.bind_native_execution(&request_id, &plan, now)),
                 record_observations,
             ),
             Self::PrepareDispatch {
@@ -359,9 +359,7 @@ impl Command {
                 let _ = reply.send(metrics);
                 false
             }
-            Self::Compact { reply } => {
-                send_plain_result(reply, control.compact_native_journal())
-            }
+            Self::Compact { reply } => send_plain_result(reply, control.compact_native_journal()),
             Self::Shutdown { reply } => {
                 let _ = reply.send(());
                 return AppliedCommand {

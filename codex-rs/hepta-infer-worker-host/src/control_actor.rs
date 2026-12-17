@@ -136,7 +136,11 @@ impl NativeJournalWriterActor {
         .ok_or_else(|| NativeControlActorError::Startup("invalid mailbox capacity".to_string()))?;
         let record_observations = Arc::new(
             NativeRecordObservationCache::new(limits.record_observation_capacity).ok_or_else(
-                || NativeControlActorError::Startup("invalid record observation capacity".to_string()),
+                || {
+                    NativeControlActorError::Startup(
+                        "invalid record observation capacity".to_string(),
+                    )
+                },
             )?,
         );
         let (publisher, published) = watch::channel(None);
@@ -477,9 +481,7 @@ impl NativeJournalWriterHandle {
         self.record_observations.get(request_id)
     }
 
-    pub fn published_record_cache_metrics(
-        &self,
-    ) -> Option<NativePublishedRecordCacheMetrics> {
+    pub fn published_record_cache_metrics(&self) -> Option<NativePublishedRecordCacheMetrics> {
         self.record_observations.metrics()
     }
 

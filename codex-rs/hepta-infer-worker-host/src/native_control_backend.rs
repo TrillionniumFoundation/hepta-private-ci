@@ -1,6 +1,12 @@
 //! Private composition of the current direct owner and the signed actor port.
 //! Existing direct callers retain capture; signed execution uses authorized operations.
 
+use super::NativeBoundaryStatus;
+use super::NativeRunOutput;
+use super::Result;
+use super::unix_time_ms;
+use crate::control_port::NativeControlPort;
+use crate::output_protection::NativeOutputProtector;
 use codex_hepta_infer_core::control_contracts::OutputStorageMode;
 use codex_hepta_infer_core::control_contracts::VerifiedExecutionPlan;
 use codex_hepta_infer_core::durable_control::DurableInferenceControl;
@@ -9,12 +15,6 @@ use codex_hepta_infer_core::durable_control::native::NativeDispatchRejection;
 use codex_hepta_infer_core::durable_control::native::NativePreEffectAbortToken;
 use codex_hepta_infer_core::durable_control::native::NativeRequest;
 use codex_hepta_infer_core::durable_control::native::NativeRunRecord;
-use crate::control_port::NativeControlPort;
-use crate::output_protection::NativeOutputProtector;
-use super::NativeBoundaryStatus;
-use super::NativeRunOutput;
-use super::Result;
-use super::unix_time_ms;
 
 #[derive(Clone, Copy)]
 pub(super) struct NativeExecutionAuthority<'a> {
@@ -74,18 +74,25 @@ impl NativeRunControl<'_> {
                     || request.model != plan.manifest().model_id
                     || request.payload_digest != plan.manifest().payload_digest
                 {
-                    return Err("signed execution plan does not match the exact native request".into());
+                    return Err(
+                        "signed execution plan does not match the exact native request".into(),
+                    );
                 }
                 if plan.output_policy().storage_mode == OutputStorageMode::ExternalEncrypted
                     && authority.output_protector.is_none()
                 {
-                    return Err("external-encrypted output policy requires a host output protector".into());
+                    return Err(
+                        "external-encrypted output policy requires a host output protector".into(),
+                    );
                 }
                 Ok(control.reserve_native(request, maximum_in_flight).await?)
             }
         }
     }
-    pub(super) async fn bind_execution(&mut self, record: NativeRunRecord) -> Result<NativeRunRecord> {
+    pub(super) async fn bind_execution(
+        &mut self,
+        record: NativeRunRecord,
+    ) -> Result<NativeRunRecord> {
         match self {
             Self::Direct(_) => Ok(record),
             Self::Authorized { control, authority } => Ok(control
@@ -100,50 +107,86 @@ impl NativeRunControl<'_> {
         }
     }
     pub(super) async fn dispatch_native_with_pre_effect_abort(
-        &mut self, request_id: &str, dispatch: NativeDispatch,
+        &mut self,
+        request_id: &str,
+        dispatch: NativeDispatch,
     ) -> Result<(NativeRunRecord, NativePreEffectAbortToken)> {
         match self {
-            Self::Direct(control) => Ok(control.dispatch_native_with_pre_effect_abort(request_id, dispatch)?),
+            Self::Direct(control) => {
+                Ok(control.dispatch_native_with_pre_effect_abort(request_id, dispatch)?)
+            }
             Self::Authorized { control, authority } => Ok(control
-                .dispatch_native_authorized_with_pre_effect_abort(request_id, dispatch, authority.plan, unix_time_ms()?)
+                .dispatch_native_authorized_with_pre_effect_abort(
+                    request_id,
+                    dispatch,
+                    authority.plan,
+                    unix_time_ms()?,
+                )
                 .await?),
         }
     }
-    pub(super) async fn verify_dispatch(&self, request_id: &str, expected: &NativeDispatch) -> Result<()> {
+    pub(super) async fn verify_dispatch(
+        &self,
+        request_id: &str,
+        expected: &NativeDispatch,
+    ) -> Result<()> {
         match self {
-            Self::Direct(control) => super::verify_persisted_dispatch_binding(control, request_id, expected),
+            Self::Direct(control) => {
+                super::verify_persisted_dispatch_binding(control, request_id, expected)
+            }
             Self::Authorized { control, .. } => {
-                let record = control.native_record(request_id).await?
+                let record = control
+                    .native_record(request_id)
+                    .await?
                     .ok_or("runtime.codex dispatch binding was not durably published")?;
-                let dispatch = record.dispatch.as_ref()
+                let dispatch = record
+                    .dispatch
+                    .as_ref()
                     .ok_or("runtime.codex dispatch binding was not durably published")?;
                 if dispatch != expected {
-                    return Err("durable runtime.codex dispatch binding changed before physical send".into());
+                    return Err(
+                        "durable runtime.codex dispatch binding changed before physical send"
+                            .into(),
+                    );
                 }
                 Ok(())
             }
         }
     }
     pub(super) async fn abort_native_before_effect(
-        &mut self, token: NativePreEffectAbortToken, reason: String,
+        &mut self,
+        token: NativePreEffectAbortToken,
+        reason: String,
     ) -> Result<NativeRunRecord> {
         match self {
             Self::Direct(control) => Ok(control.abort_native_before_effect(token, reason)?),
-            Self::Authorized { control, .. } => Ok(control.abort_native_before_effect(token, reason).await?),
+            Self::Authorized { control, .. } => {
+                Ok(control.abort_native_before_effect(token, reason).await?)
+            }
         }
     }
-    pub(super) async fn native_started(&mut self, request_id: &str, turn_id: String) -> Result<NativeRunRecord> {
+    pub(super) async fn native_started(
+        &mut self,
+        request_id: &str,
+        turn_id: String,
+    ) -> Result<NativeRunRecord> {
         match self {
             Self::Direct(control) => Ok(control.native_started(request_id, turn_id)?),
-            Self::Authorized { control, .. } => Ok(control.native_started(request_id, turn_id).await?),
+            Self::Authorized { control, .. } => {
+                Ok(control.native_started(request_id, turn_id).await?)
+            }
         }
     }
     pub(super) async fn reject_native_before_start(
-        &mut self, request_id: &str, rejection: NativeDispatchRejection,
+        &mut self,
+        request_id: &str,
+        rejection: NativeDispatchRejection,
     ) -> Result<NativeRunRecord> {
         match self {
             Self::Direct(control) => Ok(control.reject_native_before_start(request_id, rejection)?),
-            Self::Authorized { control, .. } => Ok(control.reject_native_before_start(request_id, rejection).await?),
+            Self::Authorized { control, .. } => Ok(control
+                .reject_native_before_start(request_id, rejection)
+                .await?),
         }
     }
     pub(super) async fn cancel_native(&mut self, request_id: &str) -> Result<NativeRunRecord> {
@@ -153,29 +196,43 @@ impl NativeRunControl<'_> {
         }
     }
     pub(super) async fn stop_native_before_dispatch(
-        &mut self, request_id: &str, reason: String,
+        &mut self,
+        request_id: &str,
+        reason: String,
     ) -> Result<NativeRunRecord> {
         match self {
             Self::Direct(control) => Ok(control.stop_native_before_dispatch(request_id, reason)?),
-            Self::Authorized { control, .. } => Ok(control.stop_native_before_dispatch(request_id, reason).await?),
+            Self::Authorized { control, .. } => Ok(control
+                .stop_native_before_dispatch(request_id, reason)
+                .await?),
         }
     }
     /// Retain sticky owner loss before interruption without persisting plaintext.
     pub(super) async fn settle_owner_loss(
-        &mut self, request_id: &str, mut output: NativeRunOutput,
+        &mut self,
+        request_id: &str,
+        mut output: NativeRunOutput,
     ) -> Result<NativeRunRecord> {
         match self {
             Self::Direct(control) => Ok(control.settle_native(request_id, output)?),
             Self::Authorized { control, authority } => {
                 output.output.clear();
-                Ok(control.settle_native_authorized(
-                    request_id, authority.plan, unix_time_ms()?, output, None,
-                ).await?)
+                Ok(control
+                    .settle_native_authorized(
+                        request_id,
+                        authority.plan,
+                        unix_time_ms()?,
+                        output,
+                        None,
+                    )
+                    .await?)
             }
         }
     }
     pub(super) async fn settle_native(
-        &mut self, request_id: &str, mut output: NativeRunOutput,
+        &mut self,
+        request_id: &str,
+        mut output: NativeRunOutput,
     ) -> Result<NativeRunRecord> {
         match self {
             Self::Direct(control) => Ok(control.settle_native(request_id, output)?),
@@ -183,33 +240,59 @@ impl NativeRunControl<'_> {
                 let observed_at = unix_time_ms()?;
                 if authority.plan.output_policy().delete_after_unix_ms <= observed_at {
                     output.output.clear();
-                    return Ok(control.settle_native_authorized(
-                        request_id, authority.plan, observed_at, output, None,
-                    ).await?);
+                    return Ok(control
+                        .settle_native_authorized(
+                            request_id,
+                            authority.plan,
+                            observed_at,
+                            output,
+                            None,
+                        )
+                        .await?);
                 }
                 let mut protected_output = if !output.output.is_empty()
-                    && authority.plan.output_policy().storage_mode == OutputStorageMode::ExternalEncrypted
+                    && authority.plan.output_policy().storage_mode
+                        == OutputStorageMode::ExternalEncrypted
                 {
-                    let protector = authority.output_protector.ok_or("missing native output protector")?;
-                    match protector.protect(authority.plan, output.output.as_bytes(), unix_time_ms()?).await {
+                    let protector = authority
+                        .output_protector
+                        .ok_or("missing native output protector")?;
+                    match protector
+                        .protect(authority.plan, output.output.as_bytes(), unix_time_ms()?)
+                        .await
+                    {
                         Ok(protected) => Some(protected),
                         Err(_) => {
                             let quarantine = quarantine_output_protection_failure(output);
-                            control.settle_native_authorized(
-                                request_id, authority.plan, unix_time_ms()?, quarantine, None,
-                            ).await?;
+                            control
+                                .settle_native_authorized(
+                                    request_id,
+                                    authority.plan,
+                                    unix_time_ms()?,
+                                    quarantine,
+                                    None,
+                                )
+                                .await?;
                             return Err(OUTPUT_PROTECTION_FAILURE.into());
                         }
                     }
-                } else { None };
+                } else {
+                    None
+                };
                 let settled_at = unix_time_ms()?;
                 if authority.plan.output_policy().delete_after_unix_ms <= settled_at {
                     output.output.clear();
                     protected_output = None;
                 }
-                Ok(control.settle_native_authorized(
-                    request_id, authority.plan, settled_at, output, protected_output,
-                ).await?)
+                Ok(control
+                    .settle_native_authorized(
+                        request_id,
+                        authority.plan,
+                        settled_at,
+                        output,
+                        protected_output,
+                    )
+                    .await?)
             }
         }
     }
@@ -227,9 +310,8 @@ fn quarantine_output_protection_failure(mut output: NativeRunOutput) -> NativeRu
         Some(previous) => format!("{previous}; {OUTPUT_PROTECTION_FAILURE}"),
         None => OUTPUT_PROTECTION_FAILURE.to_string(),
     };
-    output.stop_reason = Some(
-        super::truncate_utf8(&reason, super::MAX_STOP_REASON_BYTES).to_string(),
-    );
+    output.stop_reason =
+        Some(super::truncate_utf8(&reason, super::MAX_STOP_REASON_BYTES).to_string());
     output
 }
 

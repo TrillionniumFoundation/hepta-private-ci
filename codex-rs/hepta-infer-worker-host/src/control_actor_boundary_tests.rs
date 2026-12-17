@@ -297,10 +297,26 @@ async fn signed_post_effect_terminal_reply_loss_keeps_exact_durable_result() {
     // Digest-only policy remains intact; losing delivery cannot persist plaintext.
     assert_eq!(
         settled.observation.as_ref().unwrap().output,
-        settled.protected_output.as_ref().unwrap().journal_marker().unwrap()
+        settled
+            .protected_output
+            .as_ref()
+            .unwrap()
+            .journal_marker()
+            .unwrap()
     );
-    assert!(!settled.observation.as_ref().unwrap().output.contains("private output"));
-    assert!(!std::fs::read_to_string(&journal).unwrap().contains("private output"));
+    assert!(
+        !settled
+            .observation
+            .as_ref()
+            .unwrap()
+            .output
+            .contains("private output")
+    );
+    assert!(
+        !std::fs::read_to_string(&journal)
+            .unwrap()
+            .contains("private output")
+    );
     assert_eq!(
         writer
             .reserve(signed::request("signed-loss"), 1)

@@ -81,7 +81,12 @@ pub(super) fn digest(domain: &[u8], payload: &[u8]) -> String {
     format!("{:x}", hash.finalize())
 }
 
-pub(super) fn trust_key(key_id: &str, signer_id: &str, role: TrustRole, key: &SigningKey) -> TrustKey {
+pub(super) fn trust_key(
+    key_id: &str,
+    signer_id: &str,
+    role: TrustRole,
+    key: &SigningKey,
+) -> TrustKey {
     TrustKey {
         key_id: key_id.to_string(),
         signer_id: signer_id.to_string(),
@@ -93,7 +98,12 @@ pub(super) fn trust_key(key_id: &str, signer_id: &str, role: TrustRole, key: &Si
     }
 }
 
-pub(super) fn signature(key_id: &str, signer_id: &str, key: &SigningKey, message: &[u8]) -> ControlSignature {
+pub(super) fn signature(
+    key_id: &str,
+    signer_id: &str,
+    key: &SigningKey,
+    message: &[u8],
+) -> ControlSignature {
     ControlSignature {
         key_id: key_id.to_string(),
         signer_id: signer_id.to_string(),
