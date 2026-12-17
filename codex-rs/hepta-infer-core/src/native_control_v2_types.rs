@@ -1,6 +1,7 @@
 use std::collections::BTreeMap;
 use std::ffi::OsString;
 use std::fs;
+#[cfg(any(unix, test))]
 use std::fs::File;
 use std::fs::OpenOptions;
 use std::io::Write;
