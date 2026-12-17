@@ -173,3 +173,133 @@ fn reopen_rejects_signed_history_gap_or_duplicate_head() {
     reordered.entries.reverse();
     assert!(StateCheckpointOwnerV1::from_snapshot(reordered, owner_id, key).is_err());
 }
+
+#[test]
+fn byte_identical_state_cannot_downgrade_the_signed_generation() {
+    let key = SigningKey::from_bytes(&[56; 32]);
+    let owner_id = id("state.owner.generation-fence");
+    let cell = id("cell.generation-fence");
+    let schema = Digest32::of_bytes(b"schema");
+    let mut owner = StateCheckpointOwnerV1::new(owner_id.clone(), key.clone()).expect("owner");
+    let gen1 = Generation::new(1).expect("generation");
+    let gen2 = Generation::new(2).expect("generation");
+    let first = owner
+        .commit(
+            id("operation.generation.1"),
+            cell.clone(),
+            gen1,
+            schema,
+            Digest32::ZERO,
+            b"unchanged".to_vec(),
+            None,
+            None,
+        )
+        .expect("first");
+    let second = owner
+        .commit(
+            id("operation.generation.2"),
+            cell.clone(),
+            gen2,
+            schema,
+            first.state_digest,
+            b"unchanged".to_vec(),
+            None,
+            None,
+        )
+        .expect("second");
+    assert_eq!(second.state_digest, first.state_digest);
+    owner
+        .rollback(&cell, &first)
+        .expect("rollback to old state");
+    assert_eq!(
+        owner.commit(
+            id("operation.generation.downgrade"),
+            cell.clone(),
+            gen1,
+            schema,
+            first.state_digest,
+            b"changed".to_vec(),
+            None,
+            None,
+        ),
+        Err(ProductionOwnerError::StateConflict(cell.clone()))
+    );
+    owner
+        .commit(
+            id("operation.generation.3"),
+            cell.clone(),
+            gen2,
+            schema,
+            first.state_digest,
+            b"changed".to_vec(),
+            None,
+            None,
+        )
+        .expect("current generation");
+    StateCheckpointOwnerV1::from_snapshot(owner.snapshot(), owner_id, key)
+        .expect("signed generation monotonicity survives reopen");
+}
+
+#[test]
+fn reopen_rejects_a_validly_signed_generation_downgrade() {
+    let key = SigningKey::from_bytes(&[57; 32]);
+    let owner_id = id("state.owner.signed-generation-downgrade");
+    let cell = id("cell.signed-generation-downgrade");
+    let schema = Digest32::of_bytes(b"schema");
+    let gen1 = Generation::new(1).expect("generation");
+    let gen2 = Generation::new(2).expect("generation");
+    let mut owner = StateCheckpointOwnerV1::new(owner_id.clone(), key.clone()).expect("owner");
+    let first = owner
+        .commit(
+            id("operation.signed-generation.1"),
+            cell.clone(),
+            gen1,
+            schema,
+            Digest32::ZERO,
+            b"unchanged".to_vec(),
+            None,
+            None,
+        )
+        .expect("first");
+    let second = owner
+        .commit(
+            id("operation.signed-generation.2"),
+            cell.clone(),
+            gen2,
+            schema,
+            first.state_digest,
+            b"unchanged".to_vec(),
+            None,
+            None,
+        )
+        .expect("second");
+    assert_eq!(first.state_digest, second.state_digest);
+    owner
+        .commit(
+            id("operation.signed-generation.3"),
+            cell,
+            gen2,
+            schema,
+            second.state_digest,
+            b"changed".to_vec(),
+            None,
+            None,
+        )
+        .expect("third");
+
+    let mut snapshot = owner.snapshot();
+    StateCheckpointOwnerV1::from_snapshot(snapshot.clone(), owner_id.clone(), key.clone())
+        .expect("unmodified signed history reopens");
+    let receipt = &mut snapshot.entries[2].0;
+    assert_eq!(receipt.generation, gen2);
+    assert_eq!(receipt.predecessor_state_digest, first.state_digest);
+    receipt.generation = gen1;
+    receipt.receipt_digest = receipt.content_digest();
+    receipt.signature = key.sign(&receipt.signing_bytes()).to_bytes();
+    assert_eq!(receipt.verify(&key.verifying_key()), Ok(()));
+
+    assert!(matches!(
+        StateCheckpointOwnerV1::from_snapshot(snapshot, owner_id, key),
+        Err(ProductionOwnerError::InvalidReceipt)
+    ));
+}

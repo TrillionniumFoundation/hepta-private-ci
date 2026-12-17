@@ -177,6 +177,7 @@ pub(super) async fn exercise_ephemeral_unavailable(
 async fn persistent_history_reconciles_real_authorized_turn_without_redrive() -> Result<()> {
     use codex_hepta_agentd::test_support::CognitiveTestHost;
     use core_test_support::responses;
+    use std::os::unix::fs::PermissionsExt;
 
     const REQUEST: &str = "persistent-history-physical-turn";
     const MODEL: &str = "mock-model";
@@ -192,7 +193,11 @@ async fn persistent_history_reconciles_real_authorized_turn_without_redrive() ->
         usage,
     ]);
     let response_mock = responses::mount_sse_once(&server, response).await;
-    let temporary = tempfile::tempdir()?;
+    // Keep the canonical Agentd socket below Darwin's sockaddr_un pathname limit.
+    let temporary = tempfile::Builder::new()
+        .prefix("hw")
+        .permissions(std::fs::Permissions::from_mode(0o700))
+        .tempdir_in("/tmp")?;
     let executable = if let Some(path) = std::env::var_os("HEPTA_COGNITIVE_TEST_CODEX_EXE") {
         PathBuf::from(path)
     } else if codex_utils_cargo_bin::runfiles_available() {

@@ -46,7 +46,12 @@ fn observe_for_test(
     notification: ServerNotification,
 ) -> std::result::Result<bool, String> {
     let binding = binding();
-    observe_event(output, &observed(notification), &binding)
+    observe_event(
+        output,
+        &mut agent_output::AgentOutput::default(),
+        &observed(notification),
+        &binding,
+    )
 }
 
 fn output() -> NativeRunOutput {
@@ -528,6 +533,7 @@ fn cognitive_final_use_revalidation_follows_durable_dispatch_and_precedes_turn_s
 #[cfg(unix)]
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone() -> Result<()> {
+    use std::os::unix::fs::PermissionsExt;
     use std::sync::Arc;
 
     use codex_hepta_agentd::test_support::CognitiveTestHost;
@@ -558,9 +564,12 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
     ]);
     let response_mock = responses::mount_sse_once(&server, response).await;
 
-    // Keep the real Unix socket within Darwin's address limit while retaining
-    // independent sibling paths for the agent state and the worker journal.
-    let temporary = tempfile::tempdir()?;
+    // Use a short private root for Darwin's canonical Unix socket pathname,
+    // retaining independent sibling paths for agent state and the worker journal.
+    let temporary = tempfile::Builder::new()
+        .prefix("hw")
+        .permissions(std::fs::Permissions::from_mode(0o700))
+        .tempdir_in("/tmp")?;
     let root = temporary.path().join("h");
     let agent_id = codex_hepta_contracts::AgentId::parse(AGENT_ID)?;
     // This is a physical Agentd/App Server integration test: a real

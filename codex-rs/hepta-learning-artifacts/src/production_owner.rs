@@ -499,7 +499,19 @@ impl StateCheckpointOwnerV1 {
                 .find(|entry| entry.receipt.state_digest == active_head)
                 .map(|entry| entry.receipt.generation)
                 .ok_or(ProductionOwnerError::StateConflict(cell_id.clone()))?;
-            if predecessor_state_digest != active_head || generation < active_generation {
+            // A byte-identical state can be committed in a newer generation.
+            // Never resolve its generation from the first matching digest: an
+            // older signed receipt with the same bytes must not reopen an old
+            // generation after cutover or rollback.
+            let highest_signed_generation = history
+                .iter()
+                .map(|entry| entry.receipt.generation)
+                .max()
+                .ok_or(ProductionOwnerError::StateConflict(cell_id.clone()))?;
+            if predecessor_state_digest != active_head
+                || generation < active_generation
+                || generation < highest_signed_generation
+            {
                 return Err(ProductionOwnerError::StateConflict(cell_id));
             }
         } else if !predecessor_state_digest.is_zero() {
@@ -691,6 +703,14 @@ impl StateCheckpointOwnerV1 {
                         entry.receipt.state_digest == receipt.predecessor_state_digest
                             && entry.receipt.generation <= receipt.generation
                     }))
+            {
+                return Err(ProductionOwnerError::InvalidReceipt);
+            }
+            // Generation fencing is monotonic across the entire signed
+            // append-only history, not only across the active rollback head.
+            if history
+                .last()
+                .is_some_and(|entry| entry.receipt.generation > receipt.generation)
             {
                 return Err(ProductionOwnerError::InvalidReceipt);
             }
