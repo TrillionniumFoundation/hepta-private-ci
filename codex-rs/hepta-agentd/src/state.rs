@@ -33,10 +33,10 @@ use crate::RuntimeComposition;
 mod control;
 #[path = "state_generation_read.rs"]
 mod generation_read;
-#[path = "state_current_objective.rs"]
-mod objective_current;
 #[path = "state_intelligence_observability.rs"]
 mod intelligence_observability;
+#[path = "state_current_objective.rs"]
+mod objective_current;
 
 pub(crate) use objective_current::CurrentObjectiveReadV1;
 
@@ -774,7 +774,9 @@ impl AgentdState {
             return Ok(None);
         };
 
-        runner.telemetry().set_provider_configured(/*configured*/ true);
+        runner
+            .telemetry()
+            .set_provider_configured(/*configured*/ true);
         // The caller authenticates ObjectiveStart; repeat the current trust and Fleet
         // checks at the host-owned provider boundary before any owner work.
         self.require_current_run_start(record)
@@ -908,7 +910,9 @@ impl AgentdState {
         let final_now_ms = self.require_current_run_start(record)?;
         let now_ms = now_ms.max(final_now_ms);
         let mut runs = self.runs.lock().map_err(poisoned_state)?;
-        let receipt = runs.start_revalidated_run_start(now_ms, record).map_err(run_error)?;
+        let receipt = runs
+            .start_revalidated_run_start(now_ms, record)
+            .map_err(run_error)?;
         self.track_intelligence_receipt(&receipt);
         Ok(receipt)
     }
@@ -1012,7 +1016,9 @@ impl AgentdState {
         reason: &str,
     ) -> Result<usize, AgentdError> {
         let mut runs = self.runs.lock().map_err(poisoned_state)?;
-        let changed = runs.mark_unresolved_indeterminate(reason).map_err(run_error)?;
+        let changed = runs
+            .mark_unresolved_indeterminate(reason)
+            .map_err(run_error)?;
         self.observe_intelligence_runs(&runs);
         Ok(changed)
     }

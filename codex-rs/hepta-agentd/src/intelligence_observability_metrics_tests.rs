@@ -4,7 +4,10 @@ use pretty_assertions::assert_eq;
 #[test]
 fn stage_failure_classes_remain_separate() {
     let telemetry = AgentdIntelligenceTelemetryV1::new(/*worker_slots*/ 4);
-    telemetry.record_stage_latency(CanonicalStageV1::UtilityEvaluated, /*elapsed_micros*/ 17);
+    telemetry.record_stage_latency(
+        CanonicalStageV1::UtilityEvaluated,
+        /*elapsed_micros*/ 17,
+    );
     for class in [
         CanonicalPortFailureClassV1::Rejected,
         CanonicalPortFailureClassV1::Unavailable,
@@ -29,13 +32,18 @@ fn stage_failure_classes_remain_separate() {
 #[test]
 fn ratios_candidate_counts_and_manifest_age_are_bounded() {
     let telemetry = AgentdIntelligenceTelemetryV1::new(/*worker_slots*/ 4);
-    assert_eq!(telemetry.snapshot_at(/*observed_at_ms*/ 1).ready_ratio_ppm, 0);
+    assert_eq!(
+        telemetry.snapshot_at(/*observed_at_ms*/ 1).ready_ratio_ppm,
+        0
+    );
     telemetry.record_ready();
     telemetry.record_abstained();
     telemetry.record_slow_path();
     telemetry.record_candidate_count(/*count*/ 3);
     telemetry.record_candidate_count(/*count*/ 7);
-    telemetry.record_authority_manifest(/*authority_epoch*/ 9, /*observed_at_ms*/ 100, /*verification_micros*/ 17);
+    telemetry.record_authority_manifest(
+        /*authority_epoch*/ 9, /*observed_at_ms*/ 100, /*verification_micros*/ 17,
+    );
     let snapshot = telemetry.snapshot_at(/*observed_at_ms*/ 125);
     assert_eq!(snapshot.ready_ratio_ppm, 333_333);
     assert_eq!(snapshot.abstained_ratio_ppm, 333_333);
@@ -71,13 +79,18 @@ fn aggregate_and_worker_snapshots_share_lifecycle_hard_timeout_and_queue_counter
 fn canonical_rejection_does_not_double_count_a_port_failure() {
     use codex_hepta_intelligence::CanonicalIntelligenceError;
     let telemetry = AgentdIntelligenceTelemetryV1::new(/*worker_slots*/ 1);
-    telemetry.record_stage_failure(CanonicalStageV1::UtilityEvaluated, CanonicalPortFailureClassV1::Rejected);
+    telemetry.record_stage_failure(
+        CanonicalStageV1::UtilityEvaluated,
+        CanonicalPortFailureClassV1::Rejected,
+    );
     telemetry.record_canonical_error(&CanonicalIntelligenceError::PortFailure {
         stage: CanonicalStageV1::UtilityEvaluated,
         class: CanonicalPortFailureClassV1::Rejected,
         evidence_digest: codex_hepta_types::Digest32::of_bytes(b"failure"),
     });
-    telemetry.record_canonical_error(&CanonicalIntelligenceError::ContinuationDeadline(CanonicalStageV1::ContextCompiled));
+    telemetry.record_canonical_error(&CanonicalIntelligenceError::ContinuationDeadline(
+        CanonicalStageV1::ContextCompiled,
+    ));
     let snapshot = telemetry.snapshot();
     assert_eq!(snapshot.canonical_rejections, 2);
     assert_eq!(snapshot.stages[1].rejected, 1);

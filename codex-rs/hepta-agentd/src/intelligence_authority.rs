@@ -91,7 +91,10 @@ impl FileBackedFreshnessOracleV1 {
         }
     }
 
-    pub(crate) fn with_telemetry(mut self, telemetry: Arc<crate::AgentdIntelligenceTelemetryV1>) -> Self {
+    pub(crate) fn with_telemetry(
+        mut self,
+        telemetry: Arc<crate::AgentdIntelligenceTelemetryV1>,
+    ) -> Self {
         self.telemetry = Some(telemetry);
         self
     }

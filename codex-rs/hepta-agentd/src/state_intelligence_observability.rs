@@ -7,22 +7,32 @@ use super::*;
 
 impl AgentdState {
     pub(super) fn track_intelligence_receipt(&self, receipt: &RunReceipt) {
-        let Some(runner) = self.intelligence_product.get() else { return; };
+        let Some(runner) = self.intelligence_product.get() else {
+            return;
+        };
         if let Ok(observed_at_ms) = unix_now_ms() {
-            runner.telemetry().observe_run_receipt(receipt, observed_at_ms);
+            runner
+                .telemetry()
+                .observe_run_receipt(receipt, observed_at_ms);
         }
     }
 
     pub(super) fn observe_intelligence_receipt(&self, receipt: &RunReceipt) {
-        let Some(runner) = self.intelligence_product.get() else { return; };
+        let Some(runner) = self.intelligence_product.get() else {
+            return;
+        };
         if runner.telemetry().tracks_run(&receipt.run_id) {
             self.track_intelligence_receipt(receipt);
         }
     }
 
     pub(super) fn observe_intelligence_runs(&self, runs: &AgentRunCoordinator) {
-        let Some(runner) = self.intelligence_product.get() else { return; };
-        let Ok(observed_at_ms) = unix_now_ms() else { return; };
+        let Some(runner) = self.intelligence_product.get() else {
+            return;
+        };
+        let Ok(observed_at_ms) = unix_now_ms() else {
+            return;
+        };
         let telemetry = runner.telemetry();
         // At most the bounded advisory set is scanned. No synthesized phase or
         // cached receipt is used after a bulk lifecycle mutation.

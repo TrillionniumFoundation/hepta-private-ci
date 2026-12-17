@@ -14,7 +14,10 @@ fn receipt(phase: RunPhase, revision: u64) -> RunReceipt {
         cancel_reason: None,
         cancel_ack_deadline_ms: None,
         compilation_receipt_digest: None,
-        terminal_observed: matches!(phase, RunPhase::Cancelled | RunPhase::Succeeded | RunPhase::Failed),
+        terminal_observed: matches!(
+            phase,
+            RunPhase::Cancelled | RunPhase::Succeeded | RunPhase::Failed
+        ),
         idempotent: false,
     }
 }
@@ -22,10 +25,21 @@ fn receipt(phase: RunPhase, revision: u64) -> RunReceipt {
 #[test]
 fn run_phase_dwell_accumulates_exact_transitions() {
     let tracker = RunDwellTracker::default();
-    tracker.observe(&receipt(RunPhase::Admitted, /*revision*/ 1), /*observed_at_ms*/ 100);
-    tracker.observe(&receipt(RunPhase::ContextAttached, /*revision*/ 2), /*observed_at_ms*/ 130);
-    tracker.observe(&receipt(RunPhase::Dispatched, /*revision*/ 3), /*observed_at_ms*/ 180);
-    let snapshot = tracker.snapshot("run.telemetry", /*observed_at_ms*/ 225).expect("run dwell");
+    tracker.observe(
+        &receipt(RunPhase::Admitted, /*revision*/ 1),
+        /*observed_at_ms*/ 100,
+    );
+    tracker.observe(
+        &receipt(RunPhase::ContextAttached, /*revision*/ 2),
+        /*observed_at_ms*/ 130,
+    );
+    tracker.observe(
+        &receipt(RunPhase::Dispatched, /*revision*/ 3),
+        /*observed_at_ms*/ 180,
+    );
+    let snapshot = tracker
+        .snapshot("run.telemetry", /*observed_at_ms*/ 225)
+        .expect("run dwell");
     assert_eq!(snapshot.durations[0].elapsed_ms, 30);
     assert_eq!(snapshot.durations[1].elapsed_ms, 50);
     assert_eq!(snapshot.durations[2].elapsed_ms, 45);
@@ -39,7 +53,9 @@ fn same_phase_idempotent_replay_does_not_reset_dwell() {
     tracker.observe(&admitted, /*observed_at_ms*/ 100);
     admitted.idempotent = true;
     tracker.observe(&admitted, /*observed_at_ms*/ 120);
-    let snapshot = tracker.snapshot("run.telemetry", /*observed_at_ms*/ 150).expect("run dwell");
+    let snapshot = tracker
+        .snapshot("run.telemetry", /*observed_at_ms*/ 150)
+        .expect("run dwell");
     assert_eq!(snapshot.current_phase_entered_at_ms, 100);
     assert_eq!(snapshot.durations[0].elapsed_ms, 50);
 }
@@ -47,28 +63,57 @@ fn same_phase_idempotent_replay_does_not_reset_dwell() {
 #[test]
 fn older_revision_conflicting_equal_revision_and_backwards_clock_do_not_rewrite_dwell() {
     let tracker = RunDwellTracker::default();
-    tracker.observe(&receipt(RunPhase::Dispatched, /*revision*/ 3), /*observed_at_ms*/ 180);
-    tracker.observe(&receipt(RunPhase::ContextAttached, /*revision*/ 2), /*observed_at_ms*/ 190);
-    tracker.observe(&receipt(RunPhase::Succeeded, /*revision*/ 3), /*observed_at_ms*/ 195);
-    tracker.observe(&receipt(RunPhase::Succeeded, /*revision*/ 4), /*observed_at_ms*/ 179);
-    let snapshot = tracker.snapshot("run.telemetry", /*observed_at_ms*/ 225).expect("run dwell");
+    tracker.observe(
+        &receipt(RunPhase::Dispatched, /*revision*/ 3),
+        /*observed_at_ms*/ 180,
+    );
+    tracker.observe(
+        &receipt(RunPhase::ContextAttached, /*revision*/ 2),
+        /*observed_at_ms*/ 190,
+    );
+    tracker.observe(
+        &receipt(RunPhase::Succeeded, /*revision*/ 3),
+        /*observed_at_ms*/ 195,
+    );
+    tracker.observe(
+        &receipt(RunPhase::Succeeded, /*revision*/ 4),
+        /*observed_at_ms*/ 179,
+    );
+    let snapshot = tracker
+        .snapshot("run.telemetry", /*observed_at_ms*/ 225)
+        .expect("run dwell");
     assert_eq!(snapshot.current_phase_entered_at_ms, 180);
     assert_eq!(snapshot.durations[2].elapsed_ms, 45);
     assert!(snapshot.durations[2].current);
-    assert!(tracker.snapshot("run.telemetry", /*observed_at_ms*/ 179).is_none());
+    assert!(
+        tracker
+            .snapshot("run.telemetry", /*observed_at_ms*/ 179)
+            .is_none()
+    );
 }
 
 #[test]
 fn only_a_fresh_admission_after_closed_state_resets_the_retained_history() {
     let tracker = RunDwellTracker::default();
-    tracker.observe(&receipt(RunPhase::Succeeded, /*revision*/ 4), /*observed_at_ms*/ 100);
+    tracker.observe(
+        &receipt(RunPhase::Succeeded, /*revision*/ 4),
+        /*observed_at_ms*/ 100,
+    );
     let mut replay = receipt(RunPhase::Admitted, /*revision*/ 1);
     replay.idempotent = true;
     tracker.observe(&replay, /*observed_at_ms*/ 120);
-    assert!(tracker.snapshot("run.telemetry", /*observed_at_ms*/ 125).expect("old run").durations[5].current);
+    assert!(
+        tracker
+            .snapshot("run.telemetry", /*observed_at_ms*/ 125)
+            .expect("old run")
+            .durations[5]
+            .current
+    );
     replay.idempotent = false;
     tracker.observe(&replay, /*observed_at_ms*/ 130);
-    let fresh = tracker.snapshot("run.telemetry", /*observed_at_ms*/ 150).expect("fresh run");
+    let fresh = tracker
+        .snapshot("run.telemetry", /*observed_at_ms*/ 150)
+        .expect("fresh run");
     assert_eq!(fresh.current_phase_entered_at_ms, 130);
     assert_eq!(fresh.durations[0].elapsed_ms, 20);
     assert_eq!(fresh.durations[5].elapsed_ms, 0);

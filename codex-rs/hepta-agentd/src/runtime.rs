@@ -158,7 +158,9 @@ pub async fn run_with_shutdown(
         })?;
     }
     if let Some(runner) = state.intelligence_product.get() {
-        runner.telemetry().set_provider_configured(state.intelligence_invocation.get().is_some());
+        runner
+            .telemetry()
+            .set_provider_configured(state.intelligence_invocation.get().is_some());
     }
     if let Some(owner) = objective_input_owner {
         owner.require_identity(&identity)?;

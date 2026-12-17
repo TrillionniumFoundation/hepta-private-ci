@@ -67,7 +67,8 @@ impl AgentdIntelligenceProductRunnerV1 {
                     authority_file.clone(),
                     authority_verifier.clone(),
                     std::sync::Arc::clone(&authority_rollback),
-                ).with_telemetry(std::sync::Arc::clone(&self.telemetry));
+                )
+                .with_telemetry(std::sync::Arc::clone(&self.telemetry));
                 let owner_id = StableId::new("learning.eval")
                     .map_err(|_| AgentdIntelligenceProductError::InvalidAuthorityVerifier)?;
                 let current_owner = oracle
@@ -113,7 +114,8 @@ impl AgentdIntelligenceProductRunnerV1 {
                 authority_file,
                 authority_verifier,
                 authority_rollback,
-            ).with_telemetry(std::sync::Arc::clone(&worker_telemetry));
+            )
+            .with_telemetry(std::sync::Arc::clone(&worker_telemetry));
             // Reuse the existing absolute-window continuation without pausing or
             // rerunning any owner stage. Each stage retains its original budget.
             match durable_window {
@@ -166,7 +168,8 @@ impl AgentdIntelligenceProductRunnerV1 {
                     self.authority_file.clone(),
                     self.authority_verifier.clone(),
                     std::sync::Arc::clone(&self.authority_rollback),
-                ).with_telemetry(std::sync::Arc::clone(&self.telemetry));
+                )
+                .with_telemetry(std::sync::Arc::clone(&self.telemetry));
                 validate_current_snapshot(&snapshot, &mut oracle)
                     .inspect_err(|error| self.telemetry.record_canonical_error(error))
                     .map_err(AgentdIntelligenceProductError::Canonical)?;

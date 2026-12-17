@@ -9,7 +9,10 @@ pub(super) struct ObservedAgentdOwnerPortsV1 {
 }
 
 impl ObservedAgentdOwnerPortsV1 {
-    pub(super) fn new(inner: AgentdOwnerPortsV1, telemetry: Arc<crate::AgentdIntelligenceTelemetryV1>) -> Self {
+    pub(super) fn new(
+        inner: AgentdOwnerPortsV1,
+        telemetry: Arc<crate::AgentdIntelligenceTelemetryV1>,
+    ) -> Self {
         Self { inner, telemetry }
     }
 
@@ -20,7 +23,9 @@ impl ObservedAgentdOwnerPortsV1 {
         result: Result<CanonicalPortReceiptV1, CanonicalPortFailureV1>,
     ) -> Result<CanonicalPortReceiptV1, CanonicalPortFailureV1> {
         self.telemetry.record_stage_latency(
-            stage, u64::try_from(started.elapsed().as_micros()).unwrap_or(u64::MAX));
+            stage,
+            u64::try_from(started.elapsed().as_micros()).unwrap_or(u64::MAX),
+        );
         if let Err(error) = &result {
             self.telemetry.record_stage_failure(stage, error.class);
         }

@@ -295,12 +295,12 @@ fn decrement_nonzero(value: &AtomicU64) {
 #[path = "intelligence_observability_tests.rs"]
 mod tests;
 
+#[path = "intelligence_observability_dwell.rs"]
+mod dwell;
 #[path = "intelligence_observability_metrics.rs"]
 mod metrics;
 #[path = "intelligence_observability_types.rs"]
 mod types;
-#[path = "intelligence_observability_dwell.rs"]
-mod dwell;
 
 pub use dwell::AgentdIntelligenceRunDwellSnapshotV1;
 pub use dwell::AgentdIntelligenceRunPhaseDurationV1;

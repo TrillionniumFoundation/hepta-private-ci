@@ -582,7 +582,9 @@ impl AgentdState {
                 if let Some(receipt) = &run {
                     self.observe_intelligence_receipt(receipt);
                 }
-                AgentdPayload::RunStatus { run: run.map(wire_run_receipt) }
+                AgentdPayload::RunStatus {
+                    run: run.map(wire_run_receipt),
+                }
             }
             crate::AgentdMethod::RunReleaseClosed {
                 run_id,

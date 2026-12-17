@@ -6,13 +6,21 @@ fn observed_manifest_is_still_fresh_and_rejections_do_not_count_as_verified_read
     let directory = authority_test_directory().expect("private directory");
     let path = directory.path().join("authority.json");
     let floor = fixture_floor(directory.path()).expect("floor");
-    let telemetry = Arc::new(crate::AgentdIntelligenceTelemetryV1::new(/*worker_slots*/ 1));
+    let telemetry = Arc::new(crate::AgentdIntelligenceTelemetryV1::new(
+        /*worker_slots*/ 1,
+    ));
     let (mut file, verifier, key) = manifest();
     write_signed(&path, &mut file, &key);
     let mut oracle = FileBackedFreshnessOracleV1::new(path.clone(), verifier, Arc::clone(&floor))
         .with_telemetry(Arc::clone(&telemetry));
     let owner = StableId::new(OWNER_IDS[0]).expect("owner");
-    assert_eq!(oracle.current(&owner).expect("first current").authority_epoch, 11);
+    assert_eq!(
+        oracle
+            .current(&owner)
+            .expect("first current")
+            .authority_epoch,
+        11
+    );
     assert_eq!(telemetry.snapshot().authority_manifest_reads, 1);
     let checkpoint = floor.current().expect("floor");
     let valid = file.clone();

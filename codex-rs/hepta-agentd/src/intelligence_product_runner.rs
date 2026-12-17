@@ -166,7 +166,8 @@ impl AgentdIntelligenceProductRunnerV1 {
                         },
                     )
                     .map_err(AgentdIntelligenceProductError::Run)?;
-                self.telemetry.observe_run_receipt(&run_receipt, attached_at);
+                self.telemetry
+                    .observe_run_receipt(&run_receipt, attached_at);
                 Ok(AgentdIntelligenceAdmittedOutcomeV1::Ready {
                     prepared,
                     run_receipt,
@@ -263,7 +264,8 @@ impl AgentdIntelligenceProductRunnerV1 {
             self.authority_file.clone(),
             self.authority_verifier.clone(),
             std::sync::Arc::clone(&self.authority_rollback),
-        ).with_telemetry(std::sync::Arc::clone(&self.telemetry));
+        )
+        .with_telemetry(std::sync::Arc::clone(&self.telemetry));
         validate_current_snapshot(&snapshot, &mut oracle)
             .inspect_err(|error| self.telemetry.record_canonical_error(error))
             .map_err(AgentdIntelligenceLedgerError::Currentness)?;
@@ -292,7 +294,8 @@ impl AgentdIntelligenceProductRunnerV1 {
             self.authority_file.clone(),
             self.authority_verifier.clone(),
             std::sync::Arc::clone(&self.authority_rollback),
-        ).with_telemetry(std::sync::Arc::clone(&self.telemetry));
+        )
+        .with_telemetry(std::sync::Arc::clone(&self.telemetry));
         validate_current_snapshot(&pending.snapshot, &mut oracle)
             .inspect_err(|error| self.telemetry.record_canonical_error(error))
             .map_err(AgentdIntelligenceLedgerError::Currentness)?;

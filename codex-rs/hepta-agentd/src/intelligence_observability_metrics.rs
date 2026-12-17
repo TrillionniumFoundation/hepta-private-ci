@@ -2,12 +2,20 @@
 
 use std::array;
 use std::sync::Arc;
-use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
-use std::time::{SystemTime, UNIX_EPOCH};
+use std::sync::atomic::AtomicBool;
+use std::sync::atomic::AtomicU64;
+use std::sync::atomic::Ordering;
+use std::time::SystemTime;
+use std::time::UNIX_EPOCH;
 
-use codex_hepta_intelligence::{CanonicalPortFailureClassV1, CanonicalStageV1};
-use super::{AgentdIntelligenceWorkerTelemetryV1, record_duration, saturating_add, saturating_increment};
-use super::types::{AgentdIntelligenceStageTelemetrySnapshotV1, AgentdIntelligenceTelemetrySnapshotV1};
+use super::AgentdIntelligenceWorkerTelemetryV1;
+use super::record_duration;
+use super::saturating_add;
+use super::saturating_increment;
+use super::types::AgentdIntelligenceStageTelemetrySnapshotV1;
+use super::types::AgentdIntelligenceTelemetrySnapshotV1;
+use codex_hepta_intelligence::CanonicalPortFailureClassV1;
+use codex_hepta_intelligence::CanonicalStageV1;
 
 const STAGE_COUNT: usize = 7;
 
@@ -84,7 +92,10 @@ impl AgentdIntelligenceTelemetryV1 {
         saturating_increment(&self.currentness_rejections);
     }
 
-    pub(crate) fn record_canonical_error(&self, error: &codex_hepta_intelligence::CanonicalIntelligenceError) {
+    pub(crate) fn record_canonical_error(
+        &self,
+        error: &codex_hepta_intelligence::CanonicalIntelligenceError,
+    ) {
         use codex_hepta_intelligence::CanonicalIntelligenceError;
         self.record_canonical_rejection();
         match error {
@@ -92,7 +103,9 @@ impl AgentdIntelligenceTelemetryV1 {
             | CanonicalIntelligenceError::StaleOwner(_)
             | CanonicalIntelligenceError::KeyDrift(_)
             | CanonicalIntelligenceError::AuthorityEpochDrift(_)
-            | CanonicalIntelligenceError::RevocationFrontierDrift(_) => self.record_currentness_rejection(),
+            | CanonicalIntelligenceError::RevocationFrontierDrift(_) => {
+                self.record_currentness_rejection()
+            }
             CanonicalIntelligenceError::ContinuationDeadline(stage) => {
                 self.record_stage_failure(*stage, CanonicalPortFailureClassV1::TimedOut);
             }
@@ -169,7 +182,6 @@ impl AgentdIntelligenceTelemetryV1 {
             }
         };
     }
-
 
     /// Record only a receipt returned by the lifecycle owner. Telemetry never authorizes it.
     pub fn observe_run_receipt(&self, receipt: &crate::RunReceipt, observed_at_ms: u64) {
@@ -279,7 +291,6 @@ impl AgentdIntelligenceTelemetryV1 {
     }
 }
 
-
 fn stage_order() -> [CanonicalStageV1; STAGE_COUNT] {
     [
         CanonicalStageV1::ObjectiveValidated,
@@ -320,7 +331,6 @@ fn ratio_ppm(value: u64, total: u64) -> u32 {
     let scaled = u128::from(value).saturating_mul(u128::from(1_000_000_u64)) / u128::from(total);
     u32::try_from(scaled).unwrap_or(u32::MAX)
 }
-
 
 #[cfg(test)]
 #[path = "intelligence_observability_metrics_tests.rs"]
