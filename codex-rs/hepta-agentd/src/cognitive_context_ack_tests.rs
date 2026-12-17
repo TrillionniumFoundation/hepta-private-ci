@@ -35,6 +35,9 @@ use crate::cognitive_retrieval_learning::tests::sink_with_capacity;
 #[path = "cognitive_context_ack_state_tests.rs"]
 mod serving_state;
 
+#[path = "cognitive_context_ack_identity_tests.rs"]
+mod publication_identity;
+
 struct AcknowledgmentFixture {
     store: CognitiveStore,
     owner: AgentId,
@@ -98,6 +101,16 @@ impl AcknowledgmentFixture {
     fn assert_no_append(&self) {
         assert_eq!(self.sink.append_attempt_count(), 0);
         assert_eq!(self.facts(), Vec::new());
+    }
+
+    fn expected_episode(&self, request_id: u64, response: &CognitiveContextSnapshot) -> String {
+        let plans = self.plans.leases.lock().unwrap();
+        let issued = plans.values().filter(|entry| entry.lease.wire_receipt_digest
+            == response.plan.as_ref().unwrap().plan_receipt_digest).collect::<Vec<_>>();
+        assert_eq!(issued.len(), 1);
+        assert_eq!(issued[0].lease.authenticated_receipt_digest.to_string(),
+            response.plan.as_ref().unwrap().plan_receipt_digest);
+        format!("retrieval-episode-v2:{request_id}:{}", issued[0].lease.publication_id)
     }
 }
 
@@ -176,6 +189,7 @@ async fn exact_consumer_ack_records_original_read_once_and_survives_disk_replay(
     let response = fixture.read("lemon", 41).await;
     fixture.assert_no_append();
     let expected_digest = Digest32::of_bytes(&serde_json::to_vec(&response).unwrap());
+    let expected_episode = fixture.expected_episode(41, &response);
     let (first, concurrent_repeat) = tokio::join!(fixture.acknowledge(&response), fixture.acknowledge(&response));
     let first = first.unwrap();
     assert_eq!(first, concurrent_repeat.unwrap());
@@ -183,7 +197,7 @@ async fn exact_consumer_ack_records_original_read_once_and_survives_disk_replay(
     assert_eq!(fixture.sink.append_attempt_count(), 1);
     let facts = fixture.facts();
     assert_eq!(facts.len(), 1);
-    assert_eq!(facts[0].episode_id.as_str(), format!("retrieval-episode:{}:1:41", fixture.owner.as_str()));
+    assert_eq!(facts[0].episode_id.as_str(), expected_episode);
     assert!(facts[0].context_exposed);
     assert_eq!(facts[0].published_context_digest, Some(expected_digest));
     assert_eq!(facts[0].delivered_candidate_indices, facts[0].selected_candidate_indices);
@@ -208,28 +222,37 @@ async fn distinct_reads_of_same_context_keep_distinct_receipts_and_ack_in_revers
     assert_eq!(first.items, second.items);
     assert_ne!(first.plan.as_ref().unwrap().plan_receipt_digest, second.plan.as_ref().unwrap().plan_receipt_digest);
     assert_eq!(fixture.plans.leases.lock().unwrap().len(), 2);
+    let expected_first = fixture.expected_episode(41, &first);
+    let expected_second = fixture.expected_episode(42, &second);
     fixture.assert_no_append();
     fixture.acknowledge(&second).await.unwrap();
     fixture.acknowledge(&first).await.unwrap();
     fixture.acknowledge(&second).await.unwrap();
     let facts = fixture.facts();
     assert_eq!(facts.iter().map(|fact| fact.episode_id.as_str()).collect::<Vec<_>>(), vec![
-        format!("retrieval-episode:{}:1:42", fixture.owner.as_str()).as_str(),
-        format!("retrieval-episode:{}:1:41", fixture.owner.as_str()).as_str(),
+        expected_second.as_str(),
+        expected_first.as_str(),
     ]);
     assert_ne!(facts[0].record_id, facts[1].record_id);
     assert_eq!(fixture.sink.append_attempt_count(), 2);
 }
 
 #[tokio::test]
-async fn original_request_cannot_be_rebound_to_a_different_published_response() {
+async fn issued_publication_cannot_be_rebound_to_another_read_with_same_wire_id() {
     let fixture = AcknowledgmentFixture::new(157, 128).await;
     let original = fixture.read("lemon", 41).await;
-    assert!(fixture.prepare("quartz", 41).await.is_err());
+    let separate = fixture.read("quartz", 41).await;
+    assert_ne!(original.plan, separate.plan);
+    let mut forged = separate.clone();
+    forged.plan = original.plan.clone();
+    assert!(fixture.acknowledge(&forged).await.is_err());
     fixture.assert_no_append();
-    assert_eq!(fixture.plans.leases.lock().unwrap().len(), 1);
+    assert_eq!(fixture.plans.leases.lock().unwrap().len(), 2);
     fixture.acknowledge(&original).await.unwrap();
     assert_eq!(fixture.sink.append_attempt_count(), 1);
+    fixture.acknowledge(&separate).await.unwrap();
+    assert_eq!(fixture.sink.append_attempt_count(), 2);
+    assert_ne!(fixture.facts()[0].record_id, fixture.facts()[1].record_id);
 }
 
 #[tokio::test]
@@ -386,7 +409,9 @@ async fn expired_or_evicted_unacknowledged_reads_do_not_create_negative_samples(
         let receipt = Digest32::of_bytes(&index.to_be_bytes()).to_string();
         other.plan.as_mut().unwrap().plan_receipt_digest = receipt.clone();
         let mut lease = base_lease.clone();
-        lease.wire_receipt_digest = receipt;
+        lease.wire_receipt_digest = receipt.clone();
+        lease.authenticated_receipt_digest = receipt.parse().unwrap();
+        lease.publication_id = Digest32::of_bytes(&index.to_be_bytes());
         lease.expires_at = Instant::now() + crate::cognitive_context::CONTEXT_PLAN_LEASE_DURATION;
         crate::cognitive_context::register_plan_lease(
             &fixture.plans, &fixture.owner, /*body_generation*/ 1, &other,

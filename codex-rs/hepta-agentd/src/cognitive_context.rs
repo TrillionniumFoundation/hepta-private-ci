@@ -25,6 +25,7 @@ use codex_hepta_types::StableId;
 
 use crate::CognitiveContextItem;
 use crate::CognitiveContextPlan;
+#[cfg(test)]
 use crate::CognitiveContextRevalidation;
 use crate::CognitiveContextSnapshot;
 use crate::CognitiveRetrievalLearningSink;
@@ -38,6 +39,9 @@ pub(crate) use core::CognitiveContextError;
 
 #[path = "cognitive_context_publication.rs"]
 mod publication;
+
+#[path = "cognitive_context_identity.rs"]
+mod identity;
 
 use publication::CONTEXT_PLAN_LEASE_DURATION;
 #[cfg(test)]
@@ -56,7 +60,7 @@ pub(crate) use publication::PreparedCognitiveContextPublication;
 #[cfg(test)]
 pub(crate) use publication::test_context_plans;
 
-const REQUEST_BINDING_DOMAIN: &[u8] = b"hepta.agentd.context-request-binding.v2\0";
+const REQUEST_BINDING_DOMAIN: &[u8] = b"hepta.agentd.context-request-binding.v3\0";
 
 #[cfg(test)]
 pub(crate) async fn read(
@@ -144,7 +148,7 @@ pub(crate) async fn prepare_with_retrieval_context_and_learning<'host>(
         return Err(CognitiveContextError::RetrievalLearningUnavailable);
     }
     let core::PreparedContextRead {
-        response, cut, retrieval_context_digest: prepared_retrieval_digest, learning,
+        mut response, cut, retrieval_context_digest: prepared_retrieval_digest, learning,
     } = core::prepare_read(
         store,
         owner,
@@ -162,12 +166,16 @@ pub(crate) async fn prepare_with_retrieval_context_and_learning<'host>(
         return Err(CognitiveContextError::RetrievalContextUnavailable);
     }
     let ranker_policy_digest = current_ranker_policy_digest(ranker, owner, body_generation).await?;
+    // Request numbers restart in every AgentdClient. Only the serving owner
+    // allocates the distinct observation identity shared by this read and ACK.
+    let publication_id = context_plans.publication_ids.issue(owner, body_generation, request_id)?;
     let request_binding_digest = request_binding_digest(
         owner,
         body_generation,
         query,
         limit,
         request_id,
+        publication_id,
         &response.snapshot_digest,
         &response.read_digest,
         retrieval_context_digest,
@@ -218,6 +226,18 @@ pub(crate) async fn prepare_with_retrieval_context_and_learning<'host>(
     // The wrapper awaits live authorities after the core read. Retain and
     // recheck the original owner cut before registering a publication lease.
     core::revalidate_owner_cut(store, owner, &cut).await?;
+    let authenticated_receipt_digest = authenticated.evaluation.plan.receipt_digest();
+    // Publish the actual authenticated plan receipt. Its request binding now
+    // includes the owner-issued publication identity and original wire ID.
+    // The core compatibility plan above still proves the same read decision.
+    response.plan.as_mut().ok_or_else(|| conflict("context plan disappeared"))?
+        .plan_receipt_digest = authenticated_receipt_digest.to_string();
+    let published_context_digest = if learning.is_none() || response.items.is_empty() {
+        None
+    } else {
+        Some(Digest32::of_bytes(&serde_json::to_vec(&response)
+            .map_err(|error| CognitiveStoreError::Invalid(error.to_string()))?))
+    };
     // Retain only the canonical compact Ledger fact, never a second writer or
     // raw candidate text, while awaiting a consumer's exact-response ACK.
     let learning = match (learning_sink, learning) {
@@ -227,10 +247,11 @@ pub(crate) async fn prepare_with_retrieval_context_and_learning<'host>(
                 owner,
                 body_generation,
                 request_id.ok_or(CognitiveContextError::RetrievalLearningUnavailable)?,
+                publication_id,
                 &prepared.observation,
                 &prepared.delivered_candidates,
                 prepared.context_exposed,
-                prepared.published_context_digest,
+                published_context_digest,
                 prepared.downstream_policy_digest,
                 prepared.delivery_propensity,
             ).map_err(|_| CognitiveContextError::RetrievalLearningUnavailable)?,
@@ -245,8 +266,9 @@ pub(crate) async fn prepare_with_retrieval_context_and_learning<'host>(
         body_generation,
         &response,
         ContextPlanLeaseV1 {
-            wire_receipt_digest: plan.plan_receipt_digest.clone(),
-            authenticated_receipt_digest: authenticated.evaluation.plan.receipt_digest(),
+            publication_id,
+            wire_receipt_digest: authenticated_receipt_digest.to_string(),
+            authenticated_receipt_digest,
             request_binding_digest,
             retrieval_context_digest,
             ranker_policy_digest,
@@ -390,6 +412,7 @@ fn request_binding_digest(
     query: &str,
     limit: u16,
     request_id: Option<u64>,
+    publication_id: Digest32,
     snapshot_digest: &str,
     read_digest: &str,
     retrieval_context_digest: Option<Digest32>,
@@ -398,6 +421,7 @@ fn request_binding_digest(
     let mut bytes = REQUEST_BINDING_DOMAIN.to_vec();
     push_bytes(&mut bytes, owner.as_str().as_bytes());
     bytes.extend_from_slice(&body_generation.to_be_bytes());
+    bytes.extend_from_slice(publication_id.as_array());
     push_bytes(&mut bytes, query.as_bytes());
     bytes.extend_from_slice(&limit.to_be_bytes());
     match request_id {
@@ -512,8 +536,9 @@ mod integrity_tests {
             1,
             &response,
             ContextPlanLeaseV1 {
+                publication_id: Digest32::of_bytes(b"publication"),
                 wire_receipt_digest: original.plan_receipt_digest.clone(),
-                authenticated_receipt_digest: Digest32::of_bytes(b"authenticated"),
+                authenticated_receipt_digest: original.plan_receipt_digest.parse().unwrap(),
                 request_binding_digest: Digest32::of_bytes(b"request"),
                 retrieval_context_digest: None,
                 ranker_policy_digest: None,

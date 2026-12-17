@@ -71,7 +71,6 @@ pub(super) struct PreparedRetrievalAssignment {
     pub(super) observation: RetrievalAssignmentObservationV1,
     pub(super) delivered_candidates: Vec<RetrievalCandidateIdentityV1>,
     pub(super) context_exposed: bool,
-    pub(super) published_context_digest: Option<Digest32>,
     pub(super) downstream_policy_digest: Option<Digest32>,
     pub(super) delivery_propensity: ProbabilityQ32,
 }
@@ -488,18 +487,10 @@ pub(super) async fn prepare_read(
             })
             .collect::<Result<Vec<RetrievalCandidateIdentityV1>, _>>()?;
         let context_exposed = !delivered_candidates.is_empty();
-        let published_context_digest = if context_exposed {
-            Some(Digest32::of_bytes(&serde_json::to_vec(&response).map_err(
-                |error| CognitiveStoreError::Invalid(error.to_string()),
-            )?))
-        } else {
-            None
-        };
         Some(PreparedRetrievalAssignment {
             observation: assignment,
             delivered_candidates,
             context_exposed,
-            published_context_digest,
             downstream_policy_digest,
             delivery_propensity,
         })

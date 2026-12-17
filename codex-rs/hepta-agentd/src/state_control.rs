@@ -306,7 +306,8 @@ impl AgentdState {
                 // Read preparation has performed no Ledger append. Only this
                 // dispatcher, after its original generation/readiness fences,
                 // admits the response lease that a later consumer may ACK.
-                let result = result.map(crate::cognitive_context::PreparedCognitiveContextPublication::publish);
+                let result = result
+                    .map(crate::cognitive_context::PreparedCognitiveContextPublication::publish);
                 match result {
                     Ok(snapshot) => AgentdPayload::CognitiveContext(snapshot),
                     Err(CognitiveContextError::Store(error)) => {

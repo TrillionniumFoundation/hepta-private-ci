@@ -156,6 +156,9 @@ async fn dispatcher_rechecks_real_generation_after_durable_ack_wait() {
     let fixture = ServingFixture::new().await;
     let snapshot = fixture.read().await;
     let RetrievalAppendPauseControl { entered, release, completed } = fixture.sink.pause_next_append();
+    let publication_id = fixture.state.context_plans.leases.lock().unwrap().values()
+        .find(|entry| entry.lease.wire_receipt_digest == snapshot.plan.as_ref().unwrap().plan_receipt_digest)
+        .unwrap().lease.publication_id;
     let owned = Arc::clone(&fixture.state);
     let method = ack_method(&snapshot);
     let ack = tokio::spawn(async move { owned.response(/*request_id*/ 900, /*spawn_generation*/ 1, method).await });
@@ -173,5 +176,5 @@ async fn dispatcher_rechecks_real_generation_after_durable_ack_wait() {
         panic!("real ACK did not retain its original retrieval fact");
     };
     assert!(fact.context_exposed);
-    assert_eq!(fact.episode_id.as_str(), format!("retrieval-episode:{}:1:41", fixture.state.identity().agent_id.as_str()));
+    assert_eq!(fact.episode_id.as_str(), format!("retrieval-episode-v2:41:{publication_id}"));
 }

@@ -89,6 +89,7 @@ impl CognitiveRetrievalLearningSink {
         owner: &AgentId,
         body_generation: u64,
         request_id: u64,
+        publication_id: Digest32,
         observation: &RetrievalAssignmentObservationV1,
         delivered_candidates: &[RetrievalCandidateIdentityV1],
         context_exposed: bool,
@@ -96,13 +97,18 @@ impl CognitiveRetrievalLearningSink {
         downstream_policy_digest: Option<Digest32>,
         delivery_propensity: ProbabilityQ32,
     ) -> Result<RetrievalAssignmentFact, String> {
+        if publication_id.is_zero() {
+            return Err("retrieval publication identity is empty".to_string());
+        }
+        // Keep the client-local wire ID as correlation data. The owner-issued
+        // publication digest binds owner, process incarnation, generation and
+        // checked sequence, so fresh clients cannot collide at request 1.
         let episode_id = StableId::new(format!(
-            "retrieval-episode:{}:{body_generation}:{request_id}",
-            owner.as_str()
+            "retrieval-episode-v2:{request_id}:{publication_id}"
         ))
         .map_err(|error| error.to_string())?;
 
-        let mut identity_bytes = b"hepta.agentd.retrieval-assignment.v1".to_vec();
+        let mut identity_bytes = b"hepta.agentd.retrieval-assignment.v2".to_vec();
         let owner_bytes = owner.as_str().as_bytes();
         identity_bytes.extend_from_slice(
             &u64::try_from(owner_bytes.len())
@@ -112,8 +118,9 @@ impl CognitiveRetrievalLearningSink {
         identity_bytes.extend_from_slice(owner_bytes);
         identity_bytes.extend_from_slice(&body_generation.to_be_bytes());
         identity_bytes.extend_from_slice(&request_id.to_be_bytes());
+        identity_bytes.extend_from_slice(publication_id.as_array());
         let record_id = StableId::new(format!(
-            "retrieval-assignment:{}",
+            "retrieval-assignment-v2:{}",
             Digest32::of_bytes(&identity_bytes)
         ))
         .map_err(|error| error.to_string())?;
@@ -174,8 +181,13 @@ impl CognitiveRetrievalLearningSink {
         downstream_policy_digest: Option<Digest32>,
         delivery_propensity: ProbabilityQ32,
     ) -> Result<AppendReceipt, String> {
+        // Deterministic fixture identity for sink-only compatibility tests.
+        // Production obtains this identity from ContextPlanningHostV1.
+        let publication_id = Digest32::of_bytes(
+            format!("retrieval-sink-fixture:{}:{body_generation}:{request_id}", owner.as_str()).as_bytes(),
+        );
         let assignment = Self::prepare_assignment(
-            owner, body_generation, request_id, observation, delivered_candidates,
+            owner, body_generation, request_id, publication_id, observation, delivered_candidates,
             context_exposed, published_context_digest, downstream_policy_digest, delivery_propensity,
         )?;
         self.append_prepared_assignment(assignment)

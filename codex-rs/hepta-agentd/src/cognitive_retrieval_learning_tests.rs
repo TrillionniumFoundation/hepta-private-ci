@@ -177,7 +177,9 @@ fn sink() -> (tempfile::TempDir, CognitiveRetrievalLearningSink) {
     sink_with_capacity(128)
 }
 
-pub(crate) fn sink_with_capacity(max_records: usize) -> (tempfile::TempDir, CognitiveRetrievalLearningSink) {
+pub(crate) fn sink_with_capacity(
+    max_records: usize,
+) -> (tempfile::TempDir, CognitiveRetrievalLearningSink) {
     let temp = tempfile::tempdir().expect("temp");
     let binding = digest("agentd-retrieval-learning");
     let ledger_path = temp.path().join("learning.ledger");
@@ -215,11 +217,19 @@ impl CognitiveRetrievalLearningSink {
     }
 
     pub(crate) fn snapshot_for_test(&self) -> codex_hepta_learning_ledger::LedgerSnapshot {
-        self.writer.lock().expect("test writer").snapshot().expect("test ledger snapshot")
+        self.writer
+            .lock()
+            .expect("test writer")
+            .snapshot()
+            .expect("test ledger snapshot")
     }
 
     pub(crate) fn witness_for_test(&self) -> codex_hepta_learning_ledger::LedgerWitnessFrontier {
-        self.writer.lock().expect("test writer").witness_frontier().expect("test witness")
+        self.writer
+            .lock()
+            .expect("test writer")
+            .witness_frontier()
+            .expect("test witness")
     }
 
     pub(crate) fn pause_next_append(&self) -> RetrievalAppendPauseControl {
@@ -228,8 +238,16 @@ impl CognitiveRetrievalLearningSink {
         let (completed, complete_receiver) = std::sync::mpsc::sync_channel(1);
         let mut slot = self.append_pause.lock().expect("test append pause");
         assert!(slot.is_none(), "one append pause at a time");
-        *slot = Some(RetrievalAppendPause { entered, release, completed });
-        RetrievalAppendPauseControl { entered: enter_receiver, release: release_sender, completed: complete_receiver }
+        *slot = Some(RetrievalAppendPause {
+            entered,
+            release,
+            completed,
+        });
+        RetrievalAppendPauseControl {
+            entered: enter_receiver,
+            release: release_sender,
+            completed: complete_receiver,
+        }
     }
 }
 

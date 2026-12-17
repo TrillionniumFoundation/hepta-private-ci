@@ -28,6 +28,7 @@ use crate::PinnedCognitiveRanker;
 
 use super::CognitiveContextError;
 use super::conflict;
+use super::identity::ContextPublicationIds;
 use super::prepare_revalidation_with_retrieval_context;
 use super::push_bytes;
 
@@ -37,6 +38,7 @@ const PLAN_LEASE_KEY_DOMAIN: &[u8] = b"hepta.agentd.context-plan-lease-key.v2\0"
 
 #[derive(Clone, Debug)]
 pub(super) struct ContextPlanLeaseV1 {
+    pub(super) publication_id: Digest32,
     pub(super) wire_receipt_digest: String,
     pub(super) authenticated_receipt_digest: Digest32,
     pub(super) request_binding_digest: Digest32,
@@ -204,6 +206,7 @@ impl PreparedCognitiveContextAcknowledgment<'_> {
 pub(crate) struct ContextPlanningHostV1 {
     pub(super) leases: Mutex<BTreeMap<String, RegisteredContextPlanLease>>,
     pub(super) started: Instant,
+    pub(super) publication_ids: ContextPublicationIds,
 }
 
 impl Default for ContextPlanningHostV1 {
@@ -211,6 +214,7 @@ impl Default for ContextPlanningHostV1 {
         Self {
             leases: Mutex::default(),
             started: Instant::now(),
+            publication_ids: ContextPublicationIds::default(),
         }
     }
 }
@@ -256,7 +260,8 @@ pub(super) fn register_plan_lease<'host>(
     lease: ContextPlanLeaseV1,
     learning: Option<ContextLearningPublication>,
 ) -> Result<ContextPlanLeaseRegistration<'host>, CognitiveContextError> {
-    if lease.authenticated_receipt_digest.is_zero() || lease.request_binding_digest.is_zero() {
+    if lease.publication_id.is_zero()
+        || lease.authenticated_receipt_digest.is_zero() || lease.request_binding_digest.is_zero() {
         return Err(conflict(
             "authenticated context plan lease contains an empty digest",
         ));
@@ -264,6 +269,11 @@ pub(super) fn register_plan_lease<'host>(
     let plan = response.plan.as_ref().ok_or_else(|| {
         conflict("canonical cognitive context response is missing its control plan")
     })?;
+    if lease.wire_receipt_digest != plan.plan_receipt_digest
+        || lease.authenticated_receipt_digest.to_string() != plan.plan_receipt_digest
+    {
+        return Err(conflict("published context receipt is not the authenticated plan"));
+    }
     let key = plan_lease_key(
         owner,
         body_generation,
@@ -294,7 +304,8 @@ pub(super) fn register_plan_lease<'host>(
                 && previous.assignment == next.assignment,
             _ => false,
         };
-        if existing.lease.request_binding_digest != lease.request_binding_digest
+        if existing.lease.publication_id != lease.publication_id
+            || existing.lease.request_binding_digest != lease.request_binding_digest
             || !same_learning
             || !existing.publication.published.load(Ordering::Acquire)
         {
@@ -405,7 +416,8 @@ pub(super) fn validate_plan_lease(
     if lease.ranker_policy_digest != ranker_policy_digest {
         return Err(conflict("context ranker policy changed before final use"));
     }
-    if lease.authenticated_receipt_digest.is_zero() || lease.request_binding_digest.is_zero() {
+    if lease.publication_id.is_zero()
+        || lease.authenticated_receipt_digest.is_zero() || lease.request_binding_digest.is_zero() {
         return Err(conflict(
             "context plan lease lost its authenticated binding",
         ));
