@@ -1,5 +1,33 @@
 # 递归 NDU、多输出生成与实际执行：当前状态
 
+## 2026-12-17 16:32 纽约：真实标量验证与受限策略价值计算
+
+本次更新基于21:32 UTC附近的实际观测。更早各节按原时点保留；本节区分已执行数值检查、已审源码、尚排队的训练与未得到的科学收益。
+
+### 原始精确标量验证已实际通过并完整推送
+
+[Mac 原件与说明](global_ndu_20261216/policy_only_training/exact_scalar_verification/results/mac_20261217/)来自唯一 job 1a285d81cfe-774e-2fce，源提交4c874fea，结果归档提交d10f4eab。五组全过：50个Decimal参照、唯一2064-word cohort、2048配对索引、3个符号case、6个F64词及36个拒绝case。子进程CPU0.622804秒、峰值RSS24264704B，外层exit0且原进程组已消失。14个manifest payload重新构建的Git哈希逐一匹配；72994B文件按同一版本分两段取回后再次核whole-file身份。全阶段保留495695B。
+
+该结果是固定合成数值工程验证，实际训练/actor/RNG次数均0，所有统计接受字段false。没有以合成正差值替代teacher收益。
+
+### 受限85维类已得到可执行的严格价值计算
+
+[有界候选构造](global_ndu_20261216/policy_only_training/BOUNDED_TEACHER_CONSTRUCTION_ZH.md)给出lambda=500的33个非零系数，仍在原85维策略类内；62个非策略参数冻结。[正分箱推导与源码](global_ndu_20261216/policy_only_training/bounded_class_partition/)进一步把预算树归约为28个动作骨架、129个正因子项，连续维数分类17/10/1。
+
+新代码已完整静审：固定80位有向Decimal四则、带余项的Gaussian CDF、整输入gap区间的转移质量、共同row-mass线性约束及全局聚合。首次数值计划只用原heldout16和一个固定coarse网格，12208个CDF区间调用上限；不读取teacher训练制品、不改候选、不自动加密网格。静态baseline的16个回报相同，才允许这里的无权normalized mixture。
+
+截至本节，**该候选价值积分尚未执行，尚无正收益判号**。下一步先完成新数值原语的有限工程检查和完整资源包装，再执行已冻结的一次区间计算。若区间跨1，保留inconclusive。原理想实数law与实际F64 sampler仍分别处理。
+
+[下一profile范围推导](global_ndu_20261216/policy_only_training/NEXT_PROFILE_VALUE_BOUNDS_ZH.md)利用预算证明至多访问两个channel，并得理想完整回报2141/8100 < R < 1838/2025；候选dyadic范围[1/4,15/16]有明确余量。这个范围没有替换原试验lower word或d797统计模块。统一F64误差与失败totalization仍是使用新范围的条件。
+
+### 两条原始任务继续按原身份对账
+
+- 首次训练run50148127313/job154638181071/attempt1：最新读取仍queued、无steps，未观察安装或训练执行。
+- 原priority制品只读取回run50151721572/job154650868988/attempt1：最新读取仍queued。它锚定原run50141019854的2794076B ZIP，只恢复原件，不重跑I1–I5或科学试验。
+- 原priority I1–I5 integration step的具体内层错误仍等待上述制品；外层failure已经保留。
+- ROG原容量未知身份的最新正常retire仍返回retirement_unknown、无future fence；没有重放原检查。随后已知task根目录的普通只读listing也返回SSH255、connection closed，没有获得文件清点或可安全删除列表。
+- 主工作区exec-server502仍未恢复。Mac工程验证成功不等同Colab/Kaggle新分配；自然资产准入、缺失Colab数据、真实自然多模态质量及HIA完整张量执行的原缺口继续保留。
+
 ## 2026-12-17 15:27 纽约：新增源码、理论与首次训练
 
 当前更新基于20:27 UTC附近的实际观测。以下是新增状态；后面的13:49及更早记录按原时点保留。本轮继续主动推导、修复、实验与Git发布，没有创建周期续研任务；外部中断不计主动研究时长，没有宣称已持续20小时或全部缺口闭合。
