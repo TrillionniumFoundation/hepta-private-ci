@@ -1,12 +1,20 @@
 use std::sync::Arc;
+use std::sync::Mutex;
 use std::sync::atomic::AtomicU64;
 use std::sync::atomic::Ordering;
 
 use codex_hepta_contracts::AuthorityClock;
+use codex_hepta_contracts::AuthorityFrontierStore;
 use codex_hepta_contracts::AuthorityTrustError;
+use codex_hepta_contracts::FinalUseAuthority;
+use codex_hepta_contracts::FinalUseControlError;
+use codex_hepta_contracts::FinalUseControlProfileV1;
 use codex_hepta_contracts::FinalUseError;
+use codex_hepta_contracts::FinalUseFrontier;
+use codex_hepta_contracts::FinalUseIssuerTrustKey;
 use codex_hepta_contracts::FinalUseRevocationFeedVerifier;
 use codex_hepta_contracts::FinalUseRevocationUpdate;
+use codex_hepta_contracts::FinalUseTrustKey;
 use codex_hepta_contracts::SignedFinalUseRevocationUpdate;
 use pretty_assertions::assert_eq;
 
@@ -286,4 +294,181 @@ fn authenticated_current_read_revalidates_without_claiming_another_nonce() {
             binding
         );
     }
+}
+
+struct MemoryFrontier(Mutex<FinalUseFrontier>);
+
+impl AuthorityFrontierStore<FinalUseFrontier> for MemoryFrontier {
+    fn load(&self, _owner_id: &str) -> Result<FinalUseFrontier, AuthorityTrustError> {
+        self.0
+            .lock()
+            .map(|frontier| *frontier)
+            .map_err(|_| AuthorityTrustError::Unavailable)
+    }
+
+    fn compare_and_set(
+        &self,
+        _owner_id: &str,
+        expected: &FinalUseFrontier,
+        next: &FinalUseFrontier,
+    ) -> Result<(), AuthorityTrustError> {
+        let mut current = self
+            .0
+            .lock()
+            .map_err(|_| AuthorityTrustError::Unavailable)?;
+        if *current != *expected {
+            return Err(AuthorityTrustError::Conflict);
+        }
+        *current = *next;
+        Ok(())
+    }
+}
+
+#[test]
+fn current_reads_never_downgrade_a_controlled_authority() {
+    let store_dir = must(tempfile::tempdir());
+    let authority_dir = must(tempfile::tempdir());
+    for directory in [&store_dir, &authority_dir] {
+        must(std::fs::set_permissions(
+            directory.path(),
+            std::fs::Permissions::from_mode(0o700),
+        ));
+    }
+    let signing = SigningKey::from_bytes(&[91; 32]);
+    let distributor = SigningKey::from_bytes(&[92; 32]);
+    let approver = SigningKey::from_bytes(&[93; 32]);
+    let head = FinalUseRevocations {
+        authority_epoch: 1,
+        revision: 1,
+        revoked_grant_ids: BTreeSet::new(),
+    };
+    let profile = must(FinalUseControlProfileV1::new(
+        "ndu-issuer".to_string(),
+        vec![FinalUseIssuerTrustKey {
+            key_id: "issuer-key".to_string(),
+            verifying_key: signing.verifying_key().to_bytes(),
+            not_before_authority_epoch: 1,
+            not_after_authority_epoch: 1,
+        }],
+        "ndu-approver".to_string(),
+        vec![FinalUseTrustKey {
+            key_id: "approver-key".to_string(),
+            verifying_key: approver.verifying_key().to_bytes(),
+            not_before_authority_epoch: 1,
+            not_after_authority_epoch: 1,
+        }],
+        "ndu-feed".to_string(),
+        vec![FinalUseTrustKey {
+            key_id: "distributor-key".to_string(),
+            verifying_key: distributor.verifying_key().to_bytes(),
+            not_before_authority_epoch: 1,
+            not_after_authority_epoch: 1,
+        }],
+    ));
+    let initial = must(profile.initial_frontier(&head));
+    let frontier = Arc::new(MemoryFrontier(Mutex::new(initial)));
+    let now = must(SystemTime::now().duration_since(UNIX_EPOCH)).as_millis() as u64;
+    let clock = Arc::new(Clock(AtomicU64::new(now)));
+    let authority = must(FinalUseAuthority::open_state_dir_with_control_profile(
+        authority_dir.path(),
+        profile,
+        head.clone(),
+        clock.clone(),
+        frontier.clone(),
+    ));
+    let owner = must(NduAuthenticatedOwnerV1::open(
+        store_dir.path(),
+        authority.clone(),
+        NduOwnerContextV1 {
+            principal_id: id("agentd-principal"),
+            owner_id: id("utility.ndu"),
+            host_generation: 7,
+            principal_scope_digest: digest("principal-scope"),
+            fence_digest: digest("host-fence"),
+            revocation_frontier_digest: digest("revocation-frontier"),
+        },
+        policy(),
+    ));
+    let mut fixture = Fixture {
+        owner,
+        authority,
+        signing,
+        next_nonce: 1,
+        _store_dir: store_dir,
+        _authority_dir: authority_dir,
+    };
+    let verifier = must(FinalUseRevocationFeedVerifier::new(
+        "ndu-feed".to_string(),
+        distributor.verifying_key().to_bytes(),
+    ));
+    fixture.owner = fixture.owner.with_current_reads(verifier, clock);
+    let context = fixture.owner.context().clone();
+    let mutation = append_mutation("controlled");
+    let signed = fixture.sign(&mutation, "controlled-read");
+    assert_eq!(
+        fixture
+            .authority
+            .claim(&signed, &signed.grant.binding)
+            .unwrap_err(),
+        FinalUseError::ControlRequired
+    );
+    assert!(matches!(
+        fixture.owner.apply_mutation(&signed, mutation),
+        Err(NduOwnerError::Authority(FinalUseError::ControlRequired))
+    ));
+    assert!(matches!(
+        fixture.owner.apply_read_revocation_update(&feed(
+            now,
+            /*epoch*/ 1,
+            /*revision*/ 2,
+            &[]
+        )),
+        Err(NduOwnerError::ReadTrust(FinalUseControlError::Authority(
+            FinalUseError::ControlRequired
+        )))
+    ));
+    // No authenticated feed was installed. The wrapper refuses before claim;
+    // it does not manufacture a legacy authority or silently change profiles.
+    assert!(matches!(
+        fixture
+            .owner
+            .read_current_projection(&request("controlled-read"), &signed),
+        Err(NduOwnerError::InvalidContext(
+            "authenticated revocation feed unavailable"
+        ))
+    ));
+    assert_eq!(fixture.owner.context(), &context);
+    assert_eq!(must(fixture.authority.revocation_head()), head);
+    assert_eq!(must(fixture.authority.frontier()), initial);
+    assert_eq!(must(frontier.load("ndu-issuer")), initial);
+}
+
+#[test]
+fn authenticated_feed_updates_the_owner_context_and_scope_without_mutating_other_context() {
+    let (mut fixture, clock) = current_fixture();
+    let mutation = append_mutation("frontier-context");
+    let before_context = fixture.owner.context().clone();
+    let before_binding = must(fixture.owner.final_use_binding(&mutation));
+    let now = clock.0.load(Ordering::SeqCst);
+    let signed_feed = feed(now, /*epoch*/ 1, /*revision*/ 2, &[]);
+
+    must(fixture.owner.apply_read_revocation_update(&signed_feed));
+    let head_digest = Digest32::from_array(must(fixture.authority.revocation_head_sha256()));
+    let mut expected_context = before_context;
+    expected_context.revocation_frontier_digest = head_digest;
+    assert_eq!(fixture.owner.context(), &expected_context);
+    let after_binding = must(fixture.owner.final_use_binding(&mutation));
+    assert_ne!(after_binding.scope_sha256, before_binding.scope_sha256);
+    assert_eq!(after_binding.request_sha256, before_binding.request_sha256);
+    assert_eq!(after_binding.payload_sha256, before_binding.payload_sha256);
+
+    let retained_context = fixture.owner.context().clone();
+    let retained_head = must(fixture.authority.revocation_head());
+    let retained_frontier = must(fixture.authority.frontier());
+    let mut forged = feed(now, /*epoch*/ 1, /*revision*/ 3, &[]);
+    forged.signature[0] ^= 1;
+    assert!(fixture.owner.apply_read_revocation_update(&forged).is_err());
+    assert_eq!(fixture.owner.context(), &retained_context);
+    assert_eq!(must(fixture.authority.revocation_head()), retained_head);
+    assert_eq!(must(fixture.authority.frontier()), retained_frontier);
 }

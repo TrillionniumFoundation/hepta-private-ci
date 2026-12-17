@@ -1210,3 +1210,57 @@ fn external_frontier_change_fences_existing_claim_and_shared_owner() {
         FinalUseError::Unavailable
     );
 }
+
+#[test]
+fn readonly_head_digest_tracks_complete_head_without_claiming_a_nonce() {
+    let (authority, signed, _directory) = fixture().unwrap();
+    let before = authority.frontier().unwrap();
+    let initial = authority.revocation_head_sha256().unwrap();
+    assert_eq!(authority.revocation_head_sha256().unwrap(), initial);
+    assert_eq!(authority.frontier().unwrap(), before);
+
+    let token = authority.claim(&signed, &signed.grant.binding).unwrap();
+    assert_eq!(initial, token.claimed_revocation_head_sha256());
+    assert_eq!(authority.revocation_head_sha256().unwrap(), initial);
+    assert_ne!(authority.frontier().unwrap(), before);
+    drop(token);
+
+    let updated = FinalUseRevocations {
+        authority_epoch: 9,
+        revision: 2,
+        revoked_grant_ids: BTreeSet::from(["different-grant".to_string()]),
+    };
+    authority.update_revocations(updated.clone()).unwrap();
+    let after = authority.frontier().unwrap();
+    let updated_digest = authority.revocation_head_sha256().unwrap();
+    let mut expected = b"hepta.kernel.authority.revocation-head.v1\0".to_vec();
+    expected.extend(serde_json::to_vec(&updated).unwrap());
+    let expected_digest: [u8; 32] = Sha256::digest(expected).into();
+    assert_eq!(updated_digest, expected_digest);
+    assert_ne!(updated_digest, initial);
+    assert_eq!(authority.frontier().unwrap(), after);
+    assert_eq!(
+        authority.claim(&signed, &signed.grant.binding).unwrap_err(),
+        FinalUseError::AlreadyClaimed
+    );
+}
+
+#[test]
+fn readonly_head_digest_refuses_after_durable_owner_failure() {
+    let (authority, signed, directory) = fixture().unwrap();
+    authority.revocation_head_sha256().unwrap();
+    std::fs::rename(
+        directory.path().join("authority.claims"),
+        directory.path().join("saved.claims"),
+    )
+    .unwrap();
+    std::fs::create_dir(directory.path().join("authority.claims")).unwrap();
+    assert_eq!(
+        authority.claim(&signed, &signed.grant.binding).unwrap_err(),
+        FinalUseError::Unavailable
+    );
+    assert_eq!(
+        authority.revocation_head_sha256(),
+        Err(FinalUseError::Unavailable)
+    );
+}
