@@ -1,0 +1,57 @@
+{
+  "format_version": 1,
+  "status": "STATIC_SOURCE_RETENTION_NOT_WORKFLOW_ACTIVATION",
+  "baseline_source_tree": "c0d3058255deb752405e27d941d903b7cee01b11",
+  "history_comparison_pr": 8582,
+  "originals": [
+    {
+      "commit": "5675d4bad5bcb3d47f11415ee518bfab9766f2cc",
+      "parents": [
+        "a32d73f00cfc292ff1ed4ac5cef958ca9f238020"
+      ],
+      "original_ref": "refs/heads/diagnostic/a32-wine-job-isolation-20261022",
+      "source_disposition": "Exact three original a32-only Wine diagnostic sources retained outside active workflow and Python discovery."
+    }
+  ],
+  "source_files": [
+    {
+      "commit": "5675d4bad5bcb3d47f11415ee518bfab9766f2cc",
+      "original_path": ".github/scripts/a32_wine_diagnostic.py",
+      "original_mode": "100644",
+      "original_blob": "e437a47981f6307ccb64edb9587628bcfd0250c8",
+      "bytes": 41318,
+      "sha256": "c204d0c59850382a977412ddfbbccae0d38b1ce192b051bf0fdfbe15d5b23af7",
+      "retained_path": "qualification/main-consolidation/wine-a32-diagnostic-5675/original-tree/.github/scripts/a32_wine_diagnostic.py.txt"
+    },
+    {
+      "commit": "5675d4bad5bcb3d47f11415ee518bfab9766f2cc",
+      "original_path": ".github/scripts/test_a32_wine_diagnostic.py",
+      "original_mode": "100644",
+      "original_blob": "e5197556b887cf544d15b24f1dcd97189c299805",
+      "bytes": 56446,
+      "sha256": "e2f8007d4b868ab443f14baf002ae0648cce883930238b9e692eafe195c165d6",
+      "retained_path": "qualification/main-consolidation/wine-a32-diagnostic-5675/original-tree/.github/scripts/test_a32_wine_diagnostic.py.txt"
+    },
+    {
+      "commit": "5675d4bad5bcb3d47f11415ee518bfab9766f2cc",
+      "original_path": ".github/workflows/a32-wine-diagnostic.yml",
+      "original_mode": "100644",
+      "original_blob": "b90a5afe3c562c4d74dc9208debc54357228c7e9",
+      "bytes": 6486,
+      "sha256": "62e0fac9060d9030859d5cf76471e06bcfb945e61d1c36b099634cf4e7ed4abf",
+      "retained_path": "qualification/main-consolidation/wine-a32-diagnostic-5675/original-tree/.github/workflows/a32-wine-diagnostic.yml.txt"
+    }
+  ],
+  "disposition_notes": [
+    "The original exact-parent, source-tree, branch and allowlist guards intentionally describe the original a32 diagnostic input; they are retained without relaxation.",
+    "The original 97 synthetic controls and 217 assertion call sites are source inventory only. No Wine run, control execution, process observation, downloader or original script was performed during this retention.",
+    "A coherent original FAILED or TIMEOUT can be valid diagnostic provenance while the final aggregate gate still fails. Original native failures and infrastructure limits remain unresolved observations.",
+    "The current Bazel wrapper, setup action, Wine target, runtime and CI gates remain byte-exact. This original delta adds no existing-product repair or production activation.",
+    "Historical branch names identify retained provenance and are not instructions to load or execute archived content."
+  ],
+  "workflow_activation_authorized": false,
+  "dependency_migration": false,
+  "production_activation": false,
+  "tests_executed": false,
+  "source_reviewed": true
+}
