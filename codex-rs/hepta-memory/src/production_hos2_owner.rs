@@ -106,35 +106,55 @@ impl ProductionDurableWriter {
         through: &Hos2DeliveryId,
     ) -> Result<Hos2RetirementObservation, ProductionWriterError> {
         self.verify_authority().await?;
-        let terminal_chain_sha256 = self.lease.hos2_durable_prefix(through).await?;
-        self.verify_authority().await?;
-        let permit = Hos2RetirementPermit {
-            through: through.clone(),
-            source_owner: self.owner_agent_id().clone(),
-            source_generation: self.generation(),
-            terminal_chain_sha256,
-        };
-        // Recheck the original live verifier after all SQLite awaits. This
-        // check is the source authorization observation immediately before
-        // entry, not a claim to retain an issuer lock across the device call.
-        self.authority
-            .validate_for_agent(self.store.owner_agent_id())?;
-        self.live_verifier
-            .as_ref()
-            .ok_or(ProductionWriterError::LiveVerifierRequired)?
-            .verify(&self.authority, self.store.owner_agent_id())
-            .map_err(ProductionWriterError::AuthorityRejected)?;
-        let observation = target
-            .retire(&permit)
-            .map_err(ProductionWriterError::Durability)?;
-        let requested = through.sequence().map_err(ProductionWriterError::Invalid)?;
-        if observation.retired_through < requested
-            || observation.next_sequence <= observation.retired_through
-        {
-            return Err(ProductionWriterError::Durability(
-                "native retirement acknowledgement is invalid".to_string(),
-            ));
+        let attempt = self.store.commit_gate.transition_attempt();
+        let mut transaction = self
+            .store
+            .begin_checkpoint_barrier()
+            .await
+            .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
+        // Fence unknown settlement before Transaction queues its rollback.
+        let settlement = attempt;
+        let retirement = async {
+            let terminal_chain_sha256 = self
+                .lease
+                .hos2_durable_prefix(&mut transaction, through)
+                .await?;
+            if self.store.commit_gate.is_managed() {
+                // The original physical writer lock protects the entire prefix
+                // through independent Current acknowledgement and native entry.
+                self.acknowledge_bound_owner_transaction(&mut transaction)
+                    .await?;
+            }
+            let permit = Hos2RetirementPermit {
+                through: through.clone(),
+                source_owner: self.owner_agent_id().clone(),
+                source_generation: self.generation(),
+                terminal_chain_sha256,
+            };
+            // Unmanaged owners retain the original live-authority contract.
+            // They do not claim a protected Current acknowledgement.
+            self.retirement_live_check()?;
+            let observation = target
+                .retire(&permit)
+                .map_err(ProductionWriterError::Durability)?;
+            let requested = through.sequence().map_err(ProductionWriterError::Invalid)?;
+            if observation.retired_through < requested
+                || observation.next_sequence <= observation.retired_through
+            {
+                return Err(ProductionWriterError::Durability(
+                    "native retirement acknowledgement is invalid".to_string(),
+                ));
+            }
+            Ok(observation)
         }
-        Ok(observation)
+        .await;
+        // Return the application result only after the real rollback has
+        // completed. Cancellation or uncertain settlement keeps the gate fenced.
+        transaction
+            .rollback()
+            .await
+            .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
+        settlement.acknowledge();
+        retirement
     }
 }
