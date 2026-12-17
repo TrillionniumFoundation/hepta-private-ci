@@ -46,6 +46,22 @@ pub use production_root_composition::attach_root_production_operation_host;
 #[cfg(target_os = "linux")]
 pub use production_root_composition::attach_root_production_operation_host_with_startup;
 #[cfg(target_os = "linux")]
+mod authority_host_consumer_frontier;
+#[cfg(target_os = "linux")]
+pub use authority_host_consumer_frontier::HostConsumerFrontier;
+#[cfg(target_os = "linux")]
+mod authority_host_checkpoint;
+#[cfg(target_os = "linux")]
+pub use authority_host_checkpoint::HostCognitiveCheckpoint;
+#[cfg(target_os = "linux")]
+pub use authority_host_checkpoint::HostCognitiveCheckpointRegistration;
+#[cfg(target_os = "linux")]
+pub use authority_host_checkpoint::HostPhysicalCurrentObservation;
+#[cfg(target_os = "linux")]
+pub use authority_host_checkpoint::RetainedCheckpointPublisher;
+#[cfg(target_os = "linux")]
+pub use authority_host_checkpoint::RetiredCheckpointPublisher;
+#[cfg(target_os = "linux")]
 mod authority_host_bootstrap;
 #[cfg(target_os = "linux")]
 mod authority_host_bootstrap_seal;
