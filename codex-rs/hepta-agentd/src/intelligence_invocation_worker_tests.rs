@@ -55,7 +55,7 @@ where
 fn invocation_fixture(
     budget_micros: u64,
 ) -> (
-    tempfile::TempDir,
+    crate::intelligence_authority_test_support::AuthorityDirectory,
     AgentdIntelligenceProductRunnerV1,
     AgentdIdentity,
     RunStartRecordV1,

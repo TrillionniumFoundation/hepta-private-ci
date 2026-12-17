@@ -241,16 +241,14 @@ impl DurableInferenceControl {
         fs::rename(&temp_path, &self.path)?;
         failpoint
             .hit(NativeMaintenanceStage::AfterGenerationRename)
-            .map_err(|error| {
+            .inspect_err(|_| {
                 self.poisoned = true;
-                error
             })?;
         sync_directory(&parent)?;
         failpoint
             .hit(NativeMaintenanceStage::AfterParentSync)
-            .map_err(|error| {
+            .inspect_err(|_| {
                 self.poisoned = true;
-                error
             })?;
 
         let mut next = NativeJournal::default();

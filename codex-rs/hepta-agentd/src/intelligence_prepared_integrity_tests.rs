@@ -7,7 +7,7 @@ use codex_hepta_learning_ledger::RunStartRecordV1;
 use pretty_assertions::assert_eq;
 
 async fn signed_prepared() -> (
-    tempfile::TempDir,
+    crate::intelligence_authority_test_support::AuthorityDirectory,
     AgentdIntelligenceProductRunnerV1,
     Box<PreparedAgentdIntelligenceRunV1>,
     RunStartRecordV1,
@@ -224,7 +224,7 @@ async fn prepared_mutation_is_rejected_before_durable_admission_and_compatibilit
         .admit_revalidated_run_start(&mut coordinator, &record, /*minimum_now_ms*/ 0)
         .expect("unchanged original admits");
     assert_eq!(run_receipt.phase, crate::RunPhase::ContextAttached);
-    let rejected = crate::intuition_policy_admission::finish_canonical_admission(
+    let rejected = crate::intuition_policy_service::finish_canonical_admission(
         Ok(AgentdIntelligenceAdmittedOutcomeV1::Ready {
             prepared: changed,
             run_receipt: run_receipt.clone(),
@@ -233,7 +233,7 @@ async fn prepared_mutation_is_rejected_before_durable_admission_and_compatibilit
     );
     assert!(matches!(rejected, Err(crate::AgentdError::Protocol(code))
         if code == "agentd.intuition.service.admitted_binding_mismatch"));
-    let accepted = crate::intuition_policy_admission::finish_canonical_admission(
+    let accepted = crate::intuition_policy_service::finish_canonical_admission(
         Ok(AgentdIntelligenceAdmittedOutcomeV1::Ready {
             prepared,
             run_receipt,
