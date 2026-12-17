@@ -92,6 +92,8 @@ mod plasticity_learning_producer;
 mod plasticity_owner_evidence;
 mod plasticity_process_bootstrap;
 mod plasticity_runtime;
+#[cfg(unix)]
+mod private_directory_fd;
 mod production_writer_host;
 mod prompt_runtime;
 pub mod provider_bound_prompt_runtime;

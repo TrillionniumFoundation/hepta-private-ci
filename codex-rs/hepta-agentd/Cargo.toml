@@ -107,6 +107,7 @@ tokio-util = { workspace = true }
 tracing = { workspace = true }
 
 [target.'cfg(unix)'.dependencies]
+libc = { workspace = true }
 rustix = { workspace = true, features = ["fs"] }
 
 [target.'cfg(windows)'.dependencies]
@@ -114,7 +115,6 @@ codex-utils-path = { workspace = true }
 winapi-util = { workspace = true }
 
 [target.'cfg(target_os = "linux")'.dependencies]
-libc = { workspace = true }
 hepta-control-core = { path = "../../apps/hepta-control-ui/rust/core", optional = true }
 
 [dev-dependencies]
