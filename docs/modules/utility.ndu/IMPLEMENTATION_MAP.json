@@ -794,8 +794,8 @@
     "implementedOperationMappingComplete": true
   },
   "sourceBase": {
-    "commit": "b353eea38e70698cfbe4db276d5f3c1d6121b347",
-    "tree": "e33903b15a38f802ce647a297a115fffbb330f1a"
+    "commit": "fcb9926add1636bd0ab08ce23d35c61fd21afd4e",
+    "tree": "a3cecd26a0c54a13fb21b5aabb7f5b0d035cdfa5"
   },
   "repositoryControlledGaps": [
     "Run the exact-current-head and deterministic synthetic-merge NDU workflow after the final documentation/source commit; workflow definitions and earlier heads are not receipts.",
@@ -866,8 +866,16 @@
       "object": "989c4058e88a7966772a638f96b78b66c1ad1670"
     },
     {
+      "path": "codex-rs/hepta-control-plane/src/planner_ndu_tests.rs",
+      "object": "b136175cc0b09041d54e0e0674f4c4db4ea604db"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_weight_tests.rs",
+      "object": "b0d142e3d95dff6c122810f9a84895151ccdef3d"
+    },
+    {
       "path": "codex-rs/hepta-ndu",
-      "object": "027cd619d85568cb9eb6d5ea690b0f19529ce6dc"
+      "object": "2617e5ef216e2b0ea9f62e7a168a0aaed5965caa"
     },
     {
       "path": "codex-rs/hepta-ndu/BUILD.bazel",
@@ -875,7 +883,7 @@
     },
     {
       "path": "codex-rs/hepta-ndu/Cargo.toml",
-      "object": "468596d7f470a2e748f81ad86e9d6e66b79cdba9"
+      "object": "9b33dacaf9eba6703b04471af272ca34e29cc17b"
     },
     {
       "path": "codex-rs/hepta-ndu/src/coefficient_profile.rs",
@@ -895,7 +903,7 @@
     },
     {
       "path": "codex-rs/hepta-ndu/src/evaluator.rs",
-      "object": "46a48c6af42436276b746faee3dc231fa8c1841a"
+      "object": "f87e6d7c139f33e62b3bd57836d3043df64bae36"
     },
     {
       "path": "codex-rs/hepta-ndu/src/evaluator_tests.rs",
@@ -962,6 +970,14 @@
       "object": "86bdb3d959a1600b020943bd9d3350fc85492582"
     },
     {
+      "path": "codex-rs/hepta-ndu/src/scalarization_native.rs",
+      "object": "5f243f2d75ddb9f5495d861e1bf79606edae766e"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/scalarization_native_tests.rs",
+      "object": "6ca9059bc90de4afed45e322b3b66914037a01f4"
+    },
+    {
       "path": "codex-rs/hepta-ndu/src/scoring.rs",
       "object": "09084a2d80005a7e8004d0a5c4dfc5c4e943bbbb"
     },
@@ -975,11 +991,11 @@
     },
     {
       "path": "codex-rs/utils/hia-native/Cargo.toml",
-      "object": "08b33d2b972295e278d02fb8070110bce59e8ff5"
+      "object": "5b9cabc02fa91c7512259c96262da00d8804266e"
     },
     {
       "path": "codex-rs/utils/hia-native/build.rs",
-      "object": "53b879adcbdca12a910f975ab00c673c8b7d810a"
+      "object": "a6fe29a106c5687f0db8be3fb5f44e8ba715a7b5"
     },
     {
       "path": "codex-rs/utils/hia-native/src/fixed.rs",
@@ -987,15 +1003,19 @@
     },
     {
       "path": "codex-rs/utils/hia-native/src/lib.rs",
-      "object": "89d3c472411386889dd37839af85ee6dfba123b9"
+      "object": "b31fea2110eaa46864559853f471c3666a734101"
     },
     {
       "path": "codex-rs/utils/hia-native/src/ndu_pareto.rs",
       "object": "63a5eac3497aceeaeede39610207ab3957b3b5a7"
     },
     {
+      "path": "codex-rs/utils/hia-native/src/ndu_scalarization.rs",
+      "object": "e97fad19e52c1bf9badbf58ce1db3903b2aafac3"
+    },
+    {
       "path": "docs/modules/utility.ndu/TECHNICAL.md",
-      "object": "ad0623f414e9ef4e53a5f431b9fe4a0625c09001"
+      "object": "303fdf01ba4f6480b0c9e1e06516266bd7fc2199"
     },
     {
       "path": "hia/BUILD.bazel",
@@ -1003,15 +1023,19 @@
     },
     {
       "path": "hia/joint_module_roles.json",
-      "object": "50ad3c5a907484bce291fc2a11d02dd62c77483b"
+      "object": "229ff50816741cdd8fff527f4948a757982f2fde"
     },
     {
       "path": "hia/ndu_pareto.hepta",
       "object": "be18698aa7e4f5ea33b902c51df56d43c418acb5"
     },
     {
+      "path": "hia/ndu_scalarization.hepta",
+      "object": "c5889445c13e2e1501b0eac811dd21d4c4315825"
+    },
+    {
       "path": "hia/tests/fixtures/ndu_pareto",
-      "object": "eec455533d9d71d1da13bc9ef57749812514a106"
+      "object": "52cf886cc52f47388ac538a15c9f4c3cd6798b99"
     },
     {
       "path": "hia/tests/ndu_fixed_consumer_oracle.py",
@@ -1019,7 +1043,7 @@
     },
     {
       "path": "hia/tests/ndu_pareto_consumer_oracle.py",
-      "object": "22a5826abc07fe8430a47b4517d7f6238e25b821"
+      "object": "99b01a16d9bf9311f01ab75bb904c95340faa58d"
     },
     {
       "path": "hia/tests/ndu_pareto_original.py",
@@ -1034,8 +1058,12 @@
       "object": "af66e16d618bd68776db2f4357cdfd9c7d359bee"
     },
     {
+      "path": "hia/tests/test_ndu_scalarization_abi.py",
+      "object": "e9f369e47f4c0be07d0f1b651fb87d00ae6ccf1f"
+    },
+    {
       "path": "hia/toolchain.json",
-      "object": "777e8d8d33d594445c3ce11b6e44238a07171d29"
+      "object": "3a9e57e49e69026d9d57f637fef8be8a1d0d0853"
     },
     {
       "path": "hia/types_fixed.buffer_contract.json",
