@@ -29,6 +29,7 @@ jobs:
         run: |
           python3 -B scripts/check_hepta_rustsec_advisories.py --repo-root .
           python3 -B -m unittest scripts.tests.test_hepta_rustsec_guard
+          python3 -B -m unittest scripts.tests.test_cargo_deny_diagnostics
 
       - name: Run cargo-deny
         id: cargo_deny
@@ -36,6 +37,8 @@ jobs:
         with:
           rust-version: 1.96.0
           manifest-path: ./codex-rs/Cargo.toml
+          arguments: --locked --all-features
+          command-arguments: --config ./codex-rs/deny.toml
 
       - name: Preserve a same-version host diagnostic after failure
         if: failure() && steps.cargo_deny.outcome == 'failure'
@@ -45,15 +48,24 @@ jobs:
           --repository "$GITHUB_WORKSPACE"
           --output "$RUNNER_TEMP/cargo-deny-diagnostic"
 
-      - name: Retain cargo-deny diagnostic evidence
+      - name: Validate private host diagnostic evidence
+        id: collect_diagnostic
         if: always() && !cancelled() && steps.cargo_deny.outcome == 'failure'
+        env:
+          EVIDENCE_GITHUB_TOKEN: ${{ github.token }}
+        run: >-
+          python3 "$GITHUB_WORKSPACE/scripts/cargo_deny_diagnostics.py"
+          --repository "$GITHUB_WORKSPACE"
+          --output "$RUNNER_TEMP/cargo-deny-diagnostic"
+          --collect-only
+
+      - name: Retain validated host diagnostic evidence
+        if: always() && !cancelled() && steps.collect_diagnostic.outcome == 'success' && steps.collect_diagnostic.outputs.safe_for_upload == 'true'
         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
         with:
           name: cargo-deny-host-diagnostic
-          path: |
-            ${{ runner.temp }}/cargo-deny-diagnostic/*.json
-            ${{ runner.temp }}/cargo-deny-diagnostic/*.log
-          if-no-files-found: warn
+          path: ${{ steps.collect_diagnostic.outputs.public_dir }}
+          if-no-files-found: error
 
       - name: Check for a clean worktree
         if: always() && !cancelled()
