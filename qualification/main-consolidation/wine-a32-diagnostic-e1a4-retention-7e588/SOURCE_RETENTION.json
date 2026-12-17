@@ -1,0 +1,56 @@
+{
+  "schema": "wine-a32-e1a4-inactive-source-retention/v1",
+  "scope": "Exact historical source retention. These files are not an active workflow, runner configuration, current qualification result, or runtime entry point.",
+  "original": {
+    "commit": "e1a4f619a5677d5cdc4f5307d1dc7cf1af61821e",
+    "parent": "a32d73f00cfc292ff1ed4ac5cef958ca9f238020",
+    "tree": "95c1de908a501fb85699d2b400b5b8917c9f4729"
+  },
+  "reviewed_current": {
+    "commit": "1b6f885553472ec2afb74695876e49f5808cc409",
+    "tree": "87b2bdadbca35feea95880d26d44e3994483016e"
+  },
+  "files": [
+    {
+      "path": ".github/scripts/a32_wine_diagnostic.py",
+      "blob": "4b15710dc2706071de299cf784fb6645be8720c3",
+      "bytes": 49045,
+      "sha256": "ffbcc3ee97eaafd868ef30500ea8bf24d00c4b96260172d72f8c485aef9c3f88",
+      "retained_at": "qualification/main-consolidation/wine-a32-diagnostic-e1a4-retention-7e588/original-tree/.github/scripts/a32_wine_diagnostic.py.txt"
+    },
+    {
+      "path": ".github/scripts/test_a32_wine_diagnostic.py",
+      "blob": "181df37c728d264175865fbe68ea3a796a63e1a8",
+      "bytes": 70060,
+      "sha256": "c115cc6627eb6e29ed45dbfc26b1ad7c1ae0a8c4db86dd4d905c36dbc9c4b421",
+      "retained_at": "qualification/main-consolidation/wine-a32-diagnostic-e1a4-retention-7e588/original-tree/.github/scripts/test_a32_wine_diagnostic.py.txt"
+    },
+    {
+      "path": ".github/workflows/a32-wine-diagnostic.yml",
+      "blob": "ac344fa01830dc46d0124f175725d2c868dcb448",
+      "bytes": 3262,
+      "sha256": "f9bcc8328dfa76e72f7f09c6814cb5bd3569273f481275914910167f03550731",
+      "retained_at": "qualification/main-consolidation/wine-a32-diagnostic-e1a4-retention-7e588/original-tree/.github/workflows/a32-wine-diagnostic.yml.txt"
+    }
+  ],
+  "current_disposition": [
+    "Preserve all three original files byte-for-byte under inactive text paths and preserve the original commit as a history parent.",
+    "Keep the three original active .github paths absent. The diagnostic contract is pinned to the original a32 source and cannot be applied directly to the consolidated source tree.",
+    "Retain the current Wine wrapper, platform configuration, runtime, rules and original thirteen Rust controls.",
+    "Keep the first-attempt, complete-suite, source-identity, raw-result and provenance distinctions in the archived source. Valid provenance for a failed or timed-out attempt is not a passed result.",
+    "The original keyless route removes ci-linux configuration; it does not prove that every local disk cache is disabled. Its no-cache test-result option is the result-reuse boundary."
+  ],
+  "review_evidence": {
+    "original_python_controls": 119,
+    "original_python_assert_attribute_calls": 281,
+    "independent_rust_control_functions": 13,
+    "independent_findings": 24,
+    "limited_peer_sha256": "80edff154ca711bdfae0e893c816e9c20debcc809577b393e406bdd490eaf3c9"
+  },
+  "execution": {
+    "diagnostic_executed": false,
+    "fixtures_executed": false,
+    "workflows_dispatched": false,
+    "compile_or_runtime_pass_claimed": false
+  }
+}
