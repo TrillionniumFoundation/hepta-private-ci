@@ -1,0 +1,312 @@
+{
+  "schema": "hepta.teacher_bounded_policy_candidate.v1",
+  "status": "analytic_candidate_not_executed",
+  "original_training_trial_modified": false,
+  "actor_git_blob": "39a098712a83959c9484a92588299a60b7d1aa37",
+  "kernel_git_blob": "607ec103d97a4abb6fa4805a658b5abbfb5fc996",
+  "frozen_plan_git_blob": "d8ea2c973d72c2362a78d46c56ec4dc8f3cc894c",
+  "objective": "uniform fixed prompt mixture joint-root entropic CE",
+  "eta_rational": "7/10",
+  "gamma_rational": "1",
+  "lambda_integer": 500,
+  "threshold_rational": "11/25",
+  "count_gate_integer": 4,
+  "theta_slice_start": 42,
+  "theta_slice_stop": 127,
+  "policy_nonzero_coefficients": 33,
+  "policy_feature_dimension": 16,
+  "action_order": [
+    "TEXT",
+    "AUDIO",
+    "IMAGE",
+    "VIDEO",
+    "STOP"
+  ],
+  "weight_rows": [
+    [
+      -500,
+      -500,
+      500,
+      500,
+      0
+    ],
+    [
+      -500,
+      500,
+      -500,
+      500,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      -2000,
+      -2000,
+      -2000,
+      -2000,
+      500
+    ],
+    [
+      -2000,
+      -2000,
+      -2000,
+      -2000,
+      500
+    ],
+    [
+      -2000,
+      -2000,
+      -2000,
+      -2000,
+      500
+    ],
+    [
+      -2000,
+      -2000,
+      -2000,
+      -2000,
+      500
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "bias": [
+    -220,
+    -220,
+    -220,
+    -220,
+    -250
+  ],
+  "policy_flat_row_major": [
+    -500,
+    -500,
+    500,
+    500,
+    0,
+    -500,
+    500,
+    -500,
+    500,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    -2000,
+    -2000,
+    -2000,
+    -2000,
+    500,
+    -2000,
+    -2000,
+    -2000,
+    -2000,
+    500,
+    -2000,
+    -2000,
+    -2000,
+    -2000,
+    500,
+    -2000,
+    -2000,
+    -2000,
+    -2000,
+    500,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    -220,
+    -220,
+    -220,
+    -220,
+    -250
+  ],
+  "frozen62_contract": "Unchanged from the ONE_ROUND_PLAN teacher initialization.",
+  "prompt_grids": {
+    "train_coordinates": [
+      "-3/4",
+      "-1/4",
+      "1/4",
+      "3/4"
+    ],
+    "heldout_coordinates": [
+      "-7/8",
+      "-3/8",
+      "3/8",
+      "7/8"
+    ],
+    "product_each": 16
+  },
+  "budget": {
+    "total": 14,
+    "horizon": 4,
+    "init": 2,
+    "policy": 1,
+    "refine": [
+      2,
+      3,
+      3,
+      4
+    ],
+    "decoder": 2,
+    "unit_price_rational": "1/100"
+  },
+  "latest_count_is_overwritten": true,
+  "saturated_limit_is_stochastic": true,
+  "uniform_raw_margin_rational": "1/25",
+  "ideal_log_likelihood_error_upper_rational": "9/36028797018963968",
+  "terminal_skeleton_counts": {
+    "first_stop": 1,
+    "second_stop": 4,
+    "second_forced": 11,
+    "third_stop": 5,
+    "third_forced": 7,
+    "total": 28
+  },
+  "third_refinement_sequences": [
+    "TTT",
+    "TTA",
+    "TTI",
+    "TAT",
+    "TIT",
+    "ATT",
+    "ITT"
+  ],
+  "maximum_continuous_gap_integration_dimension": 2,
+  "prospective_retained_region": {
+    "counts": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "revisited_gap_lower": "1/1000000",
+    "gap_upper_by_segment": [
+      15,
+      29,
+      43
+    ]
+  },
+  "omitted_probability_upper_rational": "39582436178061/10995116277760000000000",
+  "omitted_partition_upper_rational": "118747308534183/10995116277760000000000",
+  "partition_terminal_weight_upper_integer": 3,
+  "integration_executed": false,
+  "positive_gain_proved": false,
+  "finite_candidate_positive_sufficient_test": "U_tr + omitted_partition_upper < 1 - ideal_log_likelihood_error_upper",
+  "numerical_requirements": "A rigorous outward integral enclosure, including primitive and accumulation errors; no Monte Carlo or panel-agreement substitution.",
+  "actual_F64_sampler_error_proved": false,
+  "future_execution_requires_root_authorization": true
+}

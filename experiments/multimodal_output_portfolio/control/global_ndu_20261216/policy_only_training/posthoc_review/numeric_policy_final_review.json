@@ -1,0 +1,36 @@
+{
+  "schema": "hepta.independent_static_review.v1",
+  "subject": "teacher posthoc scalar numeric diagnostics",
+  "reviewer": "control_theory",
+  "reviewed_git_blob": "6d777e159841b9b33575dcd06ec3bb1a7b3db480",
+  "source_identity": {
+    "bytes": 9554,
+    "sha256": "ef17abb39de7edc75e5c9a488382f453a0f944e01f93840651ce74ad7dd838fa",
+    "git_blob": "6d777e159841b9b33575dcd06ec3bb1a7b3db480"
+  },
+  "read_scope": "Original 154-line module read in full; exact original prefix verified; appended 23-line policy diagnostic read in full.",
+  "findings": [
+    "At the frozen phi0=0, each actual selected action contributes 1.5*(one_hot-p) times the saved feature and bias; selected STOP included exactly once.",
+    "Loss sign, 16 prompt weights, 32 replica ideal weights, and the scalar degree-one reverse-DP weights match the frozen proposal interface.",
+    "The exact Fraction sums are exact only for the selected represented factors, not the original Torch operation order or missing intermediate utility words.",
+    "New Python math.expm1/exp and math.fsum diagnostics are explicitly distinguished from bitwise reconstruction, sampler-law proof and numeric error bounds.",
+    "Static comparison index//64, fixed-stratum Hoeffding radius and accepted=False semantics match the frozen experiment plan.",
+    "Added saved-feature raw/logit/log-softmax diagnostic uses the correct theta[42+5*i+j] and theta[122+j] layout and the corresponding arm parameters.",
+    "The appended check does not reconstruct encoder/state/transition or assert bitwise equality; a candidate/incumbent mismatch is reported numerically for inspection."
+  ],
+  "caller_preconditions": [
+    "The enclosing reader must already validate phi0=0, 16 saved policy features, matching legal index/probability lengths, 85 gradient coordinates and four-dimensional emissions/targets.",
+    "Source identity and complete archive/schema validation belong to the enclosing reader, not this numeric helper."
+  ],
+  "blocking_findings": [],
+  "execution": {
+    "imported": false,
+    "ast_parsed": false,
+    "numeric_diagnostics_run": false,
+    "oracle_or_model_run": false,
+    "rng_used": false,
+    "scientific_trials": 0
+  },
+  "conclusion": "No remaining static mathematical blocker for the final diagnostic-only module on the fully validated frozen teacher archive.",
+  "previous_review_blob": "3e10498b1779e38cb1080a6bbf092fde6f54d57a"
+}
