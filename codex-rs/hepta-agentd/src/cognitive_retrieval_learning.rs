@@ -152,14 +152,24 @@ impl CognitiveRetrievalLearningSink {
         let pause = self.append_pause.lock().expect("test append pause").take();
         #[cfg(test)]
         if let Some(pause) = &pause {
-            pause.entered.send(()).map_err(|_| "append test observer disconnected".to_string())?;
-            pause.release.recv_timeout(std::time::Duration::from_secs(10))
+            pause
+                .entered
+                .send(())
+                .map_err(|_| "append test observer disconnected".to_string())?;
+            pause
+                .release
+                .recv_timeout(std::time::Duration::from_secs(10))
                 .map_err(|_| "append test release deadline exceeded".to_string())?;
         }
-        let result = self.writer.lock()
+        let result = self
+            .writer
+            .lock()
             .map_err(|_| "retrieval learning ledger writer lock poisoned".to_string())
-            .and_then(|mut writer| writer.append_retrieval_assignment_current(assignment)
-                .map_err(|error| error.to_string()));
+            .and_then(|mut writer| {
+                writer
+                    .append_retrieval_assignment_current(assignment)
+                    .map_err(|error| error.to_string())
+            });
         #[cfg(test)]
         if let Some(pause) = pause {
             let _ = pause.completed.send(());
@@ -184,16 +194,26 @@ impl CognitiveRetrievalLearningSink {
         // Deterministic fixture identity for sink-only compatibility tests.
         // Production obtains this identity from ContextPlanningHostV1.
         let publication_id = Digest32::of_bytes(
-            format!("retrieval-sink-fixture:{}:{body_generation}:{request_id}", owner.as_str()).as_bytes(),
+            format!(
+                "retrieval-sink-fixture:{}:{body_generation}:{request_id}",
+                owner.as_str()
+            )
+            .as_bytes(),
         );
         let assignment = Self::prepare_assignment(
-            owner, body_generation, request_id, publication_id, observation, delivered_candidates,
-            context_exposed, published_context_digest, downstream_policy_digest, delivery_propensity,
+            owner,
+            body_generation,
+            request_id,
+            publication_id,
+            observation,
+            delivered_candidates,
+            context_exposed,
+            published_context_digest,
+            downstream_policy_digest,
+            delivery_propensity,
         )?;
         self.append_prepared_assignment(assignment)
     }
-
-
 }
 
 #[cfg(test)]

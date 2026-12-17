@@ -43,22 +43,22 @@ mod publication;
 #[path = "cognitive_context_identity.rs"]
 mod identity;
 
-use publication::CONTEXT_PLAN_LEASE_DURATION;
 #[cfg(test)]
 use publication::CONTEXT_PLAN_LEASE_CAPACITY;
+use publication::CONTEXT_PLAN_LEASE_DURATION;
 use publication::ContextLearningPublication;
 use publication::ContextPlanLeaseV1;
+pub(crate) use publication::ContextPlanningHostV1;
 #[cfg(test)]
 use publication::ContextPublication;
 use publication::LearningAcknowledgmentState;
-use publication::register_plan_lease;
-use publication::require_current_registration;
-use publication::validate_plan_lease;
-pub(crate) use publication::ContextPlanningHostV1;
 pub(crate) use publication::PreparedCognitiveContextAcknowledgment;
 pub(crate) use publication::PreparedCognitiveContextPublication;
+use publication::register_plan_lease;
+use publication::require_current_registration;
 #[cfg(test)]
 pub(crate) use publication::test_context_plans;
+use publication::validate_plan_lease;
 
 const REQUEST_BINDING_DOMAIN: &[u8] = b"hepta.agentd.context-request-binding.v3\0";
 
@@ -126,9 +126,19 @@ pub(crate) async fn read_with_retrieval_context_and_learning(
     request_id: Option<u64>,
 ) -> Result<CognitiveContextSnapshot, CognitiveContextError> {
     prepare_with_retrieval_context_and_learning(
-        context_plans, store, owner, body_generation, query, limit,
-        ranker, current_retrieval, learning_sink, request_id,
-    ).await.map(PreparedCognitiveContextPublication::publish)
+        context_plans,
+        store,
+        owner,
+        body_generation,
+        query,
+        limit,
+        ranker,
+        current_retrieval,
+        learning_sink,
+        request_id,
+    )
+    .await
+    .map(PreparedCognitiveContextPublication::publish)
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -148,7 +158,10 @@ pub(crate) async fn prepare_with_retrieval_context_and_learning<'host>(
         return Err(CognitiveContextError::RetrievalLearningUnavailable);
     }
     let core::PreparedContextRead {
-        mut response, cut, retrieval_context_digest: prepared_retrieval_digest, learning,
+        mut response,
+        cut,
+        retrieval_context_digest: prepared_retrieval_digest,
+        learning,
     } = core::prepare_read(
         store,
         owner,
@@ -158,7 +171,8 @@ pub(crate) async fn prepare_with_retrieval_context_and_learning<'host>(
         ranker,
         current_retrieval,
         learning_sink.is_some(),
-    ).await?;
+    )
+    .await?;
 
     let retrieval_context_digest =
         current_retrieval_digest(current_retrieval, owner, body_generation).await?;
@@ -168,7 +182,9 @@ pub(crate) async fn prepare_with_retrieval_context_and_learning<'host>(
     let ranker_policy_digest = current_ranker_policy_digest(ranker, owner, body_generation).await?;
     // Request numbers restart in every AgentdClient. Only the serving owner
     // allocates the distinct observation identity shared by this read and ACK.
-    let publication_id = context_plans.publication_ids.issue(owner, body_generation, request_id)?;
+    let publication_id = context_plans
+        .publication_ids
+        .issue(owner, body_generation, request_id)?;
     let request_binding_digest = request_binding_digest(
         owner,
         body_generation,
@@ -230,13 +246,17 @@ pub(crate) async fn prepare_with_retrieval_context_and_learning<'host>(
     // Publish the actual authenticated plan receipt. Its request binding now
     // includes the owner-issued publication identity and original wire ID.
     // The core compatibility plan above still proves the same read decision.
-    response.plan.as_mut().ok_or_else(|| conflict("context plan disappeared"))?
+    response
+        .plan
+        .as_mut()
+        .ok_or_else(|| conflict("context plan disappeared"))?
         .plan_receipt_digest = authenticated_receipt_digest.to_string();
     let published_context_digest = if learning.is_none() || response.items.is_empty() {
         None
     } else {
-        Some(Digest32::of_bytes(&serde_json::to_vec(&response)
-            .map_err(|error| CognitiveStoreError::Invalid(error.to_string()))?))
+        Some(Digest32::of_bytes(&serde_json::to_vec(&response).map_err(
+            |error| CognitiveStoreError::Invalid(error.to_string()),
+        )?))
     };
     // Retain only the canonical compact Ledger fact, never a second writer or
     // raw candidate text, while awaiting a consumer's exact-response ACK.
@@ -254,7 +274,8 @@ pub(crate) async fn prepare_with_retrieval_context_and_learning<'host>(
                 published_context_digest,
                 prepared.downstream_policy_digest,
                 prepared.delivery_propensity,
-            ).map_err(|_| CognitiveContextError::RetrievalLearningUnavailable)?,
+            )
+            .map_err(|_| CognitiveContextError::RetrievalLearningUnavailable)?,
             acknowledgment: Mutex::new(LearningAcknowledgmentState::Pending),
         }),
         (None, None) => None,
@@ -278,7 +299,10 @@ pub(crate) async fn prepare_with_retrieval_context_and_learning<'host>(
         },
         learning,
     )?;
-    Ok(PreparedCognitiveContextPublication { response, registration })
+    Ok(PreparedCognitiveContextPublication {
+        response,
+        registration,
+    })
 }
 
 #[cfg(test)]
@@ -324,9 +348,21 @@ pub(crate) async fn revalidate_with_retrieval_context(
     current_retrieval: Option<&Arc<dyn CurrentMemoryRetrievalContext>>,
 ) -> Result<CognitiveContextRevalidation, CognitiveContextError> {
     prepare_revalidation_with_retrieval_context(
-        context_plans, store, owner, snapshot_digest, read_digest,
-        omitted_records, items, plan, ranker, body_generation, current_retrieval,
-    ).await?.acknowledge().await
+        context_plans,
+        store,
+        owner,
+        snapshot_digest,
+        read_digest,
+        omitted_records,
+        items,
+        plan,
+        ranker,
+        body_generation,
+        current_retrieval,
+    )
+    .await?
+    .acknowledge()
+    .await
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -374,14 +410,21 @@ pub(crate) async fn prepare_revalidation_with_retrieval_context<'host>(
     .await?;
     require_current_registration(context_plans, &registration)?;
     Ok(PreparedCognitiveContextAcknowledgment {
-        response, registration, context_plans,
-        store: store.clone(), owner: owner.clone(), body_generation,
+        response,
+        registration,
+        context_plans,
+        store: store.clone(),
+        owner: owner.clone(),
+        body_generation,
         echoed: CognitiveContextSnapshot {
             snapshot_digest: snapshot_digest.to_string(),
-            read_digest: read_digest.to_string(), omitted_records,
-            items: items.to_vec(), plan: Some(plan.clone()),
+            read_digest: read_digest.to_string(),
+            omitted_records,
+            items: items.to_vec(),
+            plan: Some(plan.clone()),
         },
-        ranker: ranker.cloned(), current_retrieval: current_retrieval.cloned(),
+        ranker: ranker.cloned(),
+        current_retrieval: current_retrieval.cloned(),
     })
 }
 

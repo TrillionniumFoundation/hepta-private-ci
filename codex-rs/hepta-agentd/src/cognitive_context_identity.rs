@@ -40,7 +40,9 @@ pub(super) struct ContextPublicationIds {
 impl fmt::Debug for ContextPublicationIds {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
         // The incarnation is identity material, not a diagnostic field.
-        formatter.debug_struct("ContextPublicationIds").finish_non_exhaustive()
+        formatter
+            .debug_struct("ContextPublicationIds")
+            .finish_non_exhaustive()
     }
 }
 
@@ -51,9 +53,13 @@ impl ContextPublicationIds {
         body_generation: u64,
         wire_request_id: Option<u64>,
     ) -> Result<Digest32, CognitiveContextError> {
-        let mut state = self.state.lock()
+        let mut state = self
+            .state
+            .lock()
             .map_err(|_| conflict("context publication identity lock poisoned"))?;
-        let next = state.sequence.checked_add(1)
+        let next = state
+            .sequence
+            .checked_add(1)
             .ok_or_else(|| conflict("context publication identity sequence exhausted"))?;
         let incarnation = match state.incarnation {
             Some(incarnation) => incarnation,
@@ -62,7 +68,8 @@ impl ContextPublicationIds {
                 if self.fail_next_entropy.swap(false, Ordering::SeqCst) {
                     return Err(CognitiveStoreError::Unavailable(
                         "context publication entropy unavailable".to_string(),
-                    ).into());
+                    )
+                    .into());
                 }
                 let mut bytes = [0_u8; 32];
                 OsRng.try_fill_bytes(&mut bytes).map_err(|_| {
@@ -73,7 +80,8 @@ impl ContextPublicationIds {
                 if bytes == [0; 32] {
                     return Err(CognitiveStoreError::Unavailable(
                         "context publication entropy was empty".to_string(),
-                    ).into());
+                    )
+                    .into());
                 }
                 state.incarnation = Some(bytes);
                 bytes

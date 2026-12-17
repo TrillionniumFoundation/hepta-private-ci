@@ -20,7 +20,8 @@ async fn concurrent_reads_with_same_wire_request_id_have_distinct_owner_facts() 
     let second_episode = fixture.expected_episode(1, &second);
     assert_ne!(first_episode, second_episode);
     fixture.assert_no_append();
-    let (second_ack, first_ack) = tokio::join!(fixture.acknowledge(&second), fixture.acknowledge(&first));
+    let (second_ack, first_ack) =
+        tokio::join!(fixture.acknowledge(&second), fixture.acknowledge(&first));
     second_ack.unwrap();
     first_ack.unwrap();
     fixture.acknowledge(&second).await.unwrap();
@@ -28,12 +29,18 @@ async fn concurrent_reads_with_same_wire_request_id_have_distinct_owner_facts() 
     let facts = fixture.facts();
     assert_eq!(facts.len(), 2);
     assert_ne!(facts[0].record_id, facts[1].record_id);
-    let mut observed = facts.iter().map(|fact| fact.episode_id.as_str()).collect::<Vec<_>>();
+    let mut observed = facts
+        .iter()
+        .map(|fact| fact.episode_id.as_str())
+        .collect::<Vec<_>>();
     observed.sort_unstable();
     let mut expected = vec![first_episode.as_str(), second_episode.as_str()];
     expected.sort_unstable();
     assert_eq!(observed, expected);
-    let mut digests = facts.iter().map(|fact| fact.published_context_digest.unwrap()).collect::<Vec<_>>();
+    let mut digests = facts
+        .iter()
+        .map(|fact| fact.published_context_digest.unwrap())
+        .collect::<Vec<_>>();
     digests.sort();
     let mut expected_digests = vec![
         Digest32::of_bytes(&serde_json::to_vec(&first).unwrap()),
@@ -51,28 +58,75 @@ async fn new_owner_host_same_generation_has_distinct_incarnation_and_no_old_leas
     let first_episode = fixture.expected_episode(1, &first);
     fixture.acknowledge(&first).await.unwrap();
     let second_host = ContextPlanningHostV1::default();
-    assert!(prepare_revalidation_with_retrieval_context(
-        &second_host, &fixture.store, &fixture.owner, &first.snapshot_digest,
-        &first.read_digest, first.omitted_records, &first.items, first.plan.as_ref(),
-        None, /*body_generation*/ 1, Some(&fixture.current),
-    ).await.is_err());
+    assert!(
+        prepare_revalidation_with_retrieval_context(
+            &second_host,
+            &fixture.store,
+            &fixture.owner,
+            &first.snapshot_digest,
+            &first.read_digest,
+            first.omitted_records,
+            &first.items,
+            first.plan.as_ref(),
+            None,
+            /*body_generation*/ 1,
+            Some(&fixture.current),
+        )
+        .await
+        .is_err()
+    );
     let second = prepare_with_retrieval_context_and_learning(
-        &second_host, &fixture.store, &fixture.owner, /*body_generation*/ 1,
-        "lemon", /*limit*/ 4, None, Some(&fixture.current), Some(&fixture.sink), Some(1),
-    ).await.unwrap().publish();
+        &second_host,
+        &fixture.store,
+        &fixture.owner,
+        /*body_generation*/ 1,
+        "lemon",
+        /*limit*/ 4,
+        None,
+        Some(&fixture.current),
+        Some(&fixture.sink),
+        Some(1),
+    )
+    .await
+    .unwrap()
+    .publish();
     assert_eq!(first.items, second.items);
     assert_ne!(first.plan, second.plan);
-    let second_id = second_host.leases.lock().unwrap().values().next().unwrap().lease.publication_id;
+    let second_id = second_host
+        .leases
+        .lock()
+        .unwrap()
+        .values()
+        .next()
+        .unwrap()
+        .lease
+        .publication_id;
     assert_ne!(first_episode, format!("retrieval-episode-v2:1:{second_id}"));
     prepare_revalidation_with_retrieval_context(
-        &second_host, &fixture.store, &fixture.owner, &second.snapshot_digest,
-        &second.read_digest, second.omitted_records, &second.items, second.plan.as_ref(),
-        None, /*body_generation*/ 1, Some(&fixture.current),
-    ).await.unwrap().acknowledge().await.unwrap();
+        &second_host,
+        &fixture.store,
+        &fixture.owner,
+        &second.snapshot_digest,
+        &second.read_digest,
+        second.omitted_records,
+        &second.items,
+        second.plan.as_ref(),
+        None,
+        /*body_generation*/ 1,
+        Some(&fixture.current),
+    )
+    .await
+    .unwrap()
+    .acknowledge()
+    .await
+    .unwrap();
     let facts = fixture.facts();
     assert_eq!(facts.len(), 2);
     assert_eq!(facts[0].episode_id.as_str(), first_episode);
-    assert_eq!(facts[1].episode_id.as_str(), format!("retrieval-episode-v2:1:{second_id}"));
+    assert_eq!(
+        facts[1].episode_id.as_str(),
+        format!("retrieval-episode-v2:1:{second_id}")
+    );
     assert_ne!(facts[0].record_id, facts[1].record_id);
     assert_eq!(fixture.sink.append_attempt_count(), 2);
 }

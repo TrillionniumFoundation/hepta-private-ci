@@ -61,41 +61,84 @@ impl AcknowledgmentFixture {
             calls: Arc::new(AtomicUsize::new(0)),
         });
         let (ledger, sink) = sink_with_capacity(capacity);
-        Self { store, owner, context, current, plans: Arc::default(), sink: Arc::new(sink), _memory: memory, ledger }
+        Self {
+            store,
+            owner,
+            context,
+            current,
+            plans: Arc::default(),
+            sink: Arc::new(sink),
+            _memory: memory,
+            ledger,
+        }
     }
 
-    async fn prepare(&self, query: &str, request_id: u64) -> Result<PreparedCognitiveContextPublication<'_>, CognitiveContextError> {
+    async fn prepare(
+        &self,
+        query: &str,
+        request_id: u64,
+    ) -> Result<PreparedCognitiveContextPublication<'_>, CognitiveContextError> {
         prepare_with_retrieval_context_and_learning(
-            &self.plans, &self.store, &self.owner, /*body_generation*/ 1,
-            query, /*limit*/ 4, /*ranker*/ None, Some(&self.current),
-            Some(&self.sink), Some(request_id),
-        ).await
+            &self.plans,
+            &self.store,
+            &self.owner,
+            /*body_generation*/ 1,
+            query,
+            /*limit*/ 4,
+            /*ranker*/ None,
+            Some(&self.current),
+            Some(&self.sink),
+            Some(request_id),
+        )
+        .await
     }
 
     async fn read(&self, query: &str, request_id: u64) -> CognitiveContextSnapshot {
-        self.prepare(query, request_id).await.expect("prepare real owner read").publish()
+        self.prepare(query, request_id)
+            .await
+            .expect("prepare real owner read")
+            .publish()
     }
 
-    async fn prepare_ack(&self, response: &CognitiveContextSnapshot) -> Result<PreparedCognitiveContextAcknowledgment<'_>, CognitiveContextError> {
+    async fn prepare_ack(
+        &self,
+        response: &CognitiveContextSnapshot,
+    ) -> Result<PreparedCognitiveContextAcknowledgment<'_>, CognitiveContextError> {
         prepare_revalidation_with_retrieval_context(
-            &self.plans, &self.store, &self.owner, &response.snapshot_digest,
-            &response.read_digest, response.omitted_records, &response.items,
-            response.plan.as_ref(), /*ranker*/ None, /*body_generation*/ 1,
+            &self.plans,
+            &self.store,
+            &self.owner,
+            &response.snapshot_digest,
+            &response.read_digest,
+            response.omitted_records,
+            &response.items,
+            response.plan.as_ref(),
+            /*ranker*/ None,
+            /*body_generation*/ 1,
             Some(&self.current),
-        ).await
+        )
+        .await
     }
 
-    async fn acknowledge(&self, response: &CognitiveContextSnapshot) -> Result<CognitiveContextRevalidation, CognitiveContextError> {
+    async fn acknowledge(
+        &self,
+        response: &CognitiveContextSnapshot,
+    ) -> Result<CognitiveContextRevalidation, CognitiveContextError> {
         self.prepare_ack(response).await?.acknowledge().await
     }
 
     fn facts(&self) -> Vec<RetrievalAssignmentFact> {
-        self.sink.snapshot_for_test().records().iter().map(|record| {
-            let LedgerEvent::RetrievalAssignment(fact) = &record.event else {
-                panic!("unexpected event in retrieval-only durable fixture");
-            };
-            fact.clone()
-        }).collect()
+        self.sink
+            .snapshot_for_test()
+            .records()
+            .iter()
+            .map(|record| {
+                let LedgerEvent::RetrievalAssignment(fact) = &record.event else {
+                    panic!("unexpected event in retrieval-only durable fixture");
+                };
+                fact.clone()
+            })
+            .collect()
     }
 
     fn assert_no_append(&self) {
@@ -105,12 +148,22 @@ impl AcknowledgmentFixture {
 
     fn expected_episode(&self, request_id: u64, response: &CognitiveContextSnapshot) -> String {
         let plans = self.plans.leases.lock().unwrap();
-        let issued = plans.values().filter(|entry| entry.lease.wire_receipt_digest
-            == response.plan.as_ref().unwrap().plan_receipt_digest).collect::<Vec<_>>();
+        let issued = plans
+            .values()
+            .filter(|entry| {
+                entry.lease.wire_receipt_digest
+                    == response.plan.as_ref().unwrap().plan_receipt_digest
+            })
+            .collect::<Vec<_>>();
         assert_eq!(issued.len(), 1);
-        assert_eq!(issued[0].lease.authenticated_receipt_digest.to_string(),
-            response.plan.as_ref().unwrap().plan_receipt_digest);
-        format!("retrieval-episode-v2:{request_id}:{}", issued[0].lease.publication_id)
+        assert_eq!(
+            issued[0].lease.authenticated_receipt_digest.to_string(),
+            response.plan.as_ref().unwrap().plan_receipt_digest
+        );
+        format!(
+            "retrieval-episode-v2:{request_id}:{}",
+            issued[0].lease.publication_id
+        )
     }
 }
 
@@ -121,8 +174,10 @@ async fn owner_rejection_after_core_preparation_never_appends_exposure() {
     for (suffix, mutate_on_call) in [(151, 1), (152, 2)] {
         let mut fixture = AcknowledgmentFixture::new(suffix, 128).await;
         fixture.current = Arc::new(super::MutatingOwnerContext {
-            owner: fixture.owner.clone(), store: fixture.store.clone(),
-            context: fixture.context.clone(), mutate_on_call,
+            owner: fixture.owner.clone(),
+            store: fixture.store.clone(),
+            context: fixture.context.clone(),
+            mutate_on_call,
             calls: AtomicUsize::new(0),
         });
         assert!(fixture.prepare("lemon", 41).await.is_err());
@@ -139,7 +194,11 @@ struct WrapperDrift {
 }
 
 impl CurrentMemoryRetrievalContext for WrapperDrift {
-    fn current(&self, owner: &AgentId, body_generation: u64) -> Result<RetrievalExecutionContextV1, String> {
+    fn current(
+        &self,
+        owner: &AgentId,
+        body_generation: u64,
+    ) -> Result<RetrievalExecutionContextV1, String> {
         if owner != &self.owner || body_generation != 1 {
             return Err("wrong owner generation".to_string());
         }
@@ -157,10 +216,15 @@ async fn wrapper_retrieval_drift_is_rejected_without_learning_effect() {
     let mut changed = fixture.context.clone();
     changed.objective_digest = Digest32::of_bytes(b"wrapper-only objective drift");
     fixture.current = Arc::new(WrapperDrift {
-        owner: fixture.owner.clone(), before: fixture.context.clone(), after: changed,
+        owner: fixture.owner.clone(),
+        before: fixture.context.clone(),
+        after: changed,
         calls: AtomicUsize::new(0),
     });
-    assert!(matches!(fixture.prepare("lemon", 41).await, Err(CognitiveContextError::RetrievalContextUnavailable)));
+    assert!(matches!(
+        fixture.prepare("lemon", 41).await,
+        Err(CognitiveContextError::RetrievalContextUnavailable)
+    ));
     fixture.assert_no_append();
     assert!(fixture.plans.leases.lock().unwrap().is_empty());
 }
@@ -190,7 +254,10 @@ async fn exact_consumer_ack_records_original_read_once_and_survives_disk_replay(
     fixture.assert_no_append();
     let expected_digest = Digest32::of_bytes(&serde_json::to_vec(&response).unwrap());
     let expected_episode = fixture.expected_episode(41, &response);
-    let (first, concurrent_repeat) = tokio::join!(fixture.acknowledge(&response), fixture.acknowledge(&response));
+    let (first, concurrent_repeat) = tokio::join!(
+        fixture.acknowledge(&response),
+        fixture.acknowledge(&response)
+    );
     let first = first.unwrap();
     assert_eq!(first, concurrent_repeat.unwrap());
     assert_eq!(first, fixture.acknowledge(&response).await.unwrap());
@@ -200,17 +267,31 @@ async fn exact_consumer_ack_records_original_read_once_and_survives_disk_replay(
     assert_eq!(facts[0].episode_id.as_str(), expected_episode);
     assert!(facts[0].context_exposed);
     assert_eq!(facts[0].published_context_digest, Some(expected_digest));
-    assert_eq!(facts[0].delivered_candidate_indices, facts[0].selected_candidate_indices);
-    assert_eq!(facts[0].delivered_candidate_indices.len(), response.items.len());
+    assert_eq!(
+        facts[0].delivered_candidate_indices,
+        facts[0].selected_candidate_indices
+    );
+    assert_eq!(
+        facts[0].delivered_candidate_indices.len(),
+        response.items.len()
+    );
     let before = fixture.sink.snapshot_for_test();
     let anchor = fixture.sink.witness_for_test().anchor;
-    let AcknowledgmentFixture { plans, sink, ledger, .. } = fixture;
+    let AcknowledgmentFixture {
+        plans,
+        sink,
+        ledger,
+        ..
+    } = fixture;
     drop(plans);
     drop(sink);
     let restored = inspect_ledger(
         File::open(ledger.path().join("learning.ledger")).unwrap(),
-        Digest32::of_bytes(b"agentd-retrieval-learning"), /*max_records*/ 128, anchor,
-    ).unwrap();
+        Digest32::of_bytes(b"agentd-retrieval-learning"),
+        /*max_records*/ 128,
+        anchor,
+    )
+    .unwrap();
     assert_eq!(restored, before);
 }
 
@@ -220,7 +301,10 @@ async fn distinct_reads_of_same_context_keep_distinct_receipts_and_ack_in_revers
     let first = fixture.read("lemon", 41).await;
     let second = fixture.read("lemon", 42).await;
     assert_eq!(first.items, second.items);
-    assert_ne!(first.plan.as_ref().unwrap().plan_receipt_digest, second.plan.as_ref().unwrap().plan_receipt_digest);
+    assert_ne!(
+        first.plan.as_ref().unwrap().plan_receipt_digest,
+        second.plan.as_ref().unwrap().plan_receipt_digest
+    );
     assert_eq!(fixture.plans.leases.lock().unwrap().len(), 2);
     let expected_first = fixture.expected_episode(41, &first);
     let expected_second = fixture.expected_episode(42, &second);
@@ -229,10 +313,13 @@ async fn distinct_reads_of_same_context_keep_distinct_receipts_and_ack_in_revers
     fixture.acknowledge(&first).await.unwrap();
     fixture.acknowledge(&second).await.unwrap();
     let facts = fixture.facts();
-    assert_eq!(facts.iter().map(|fact| fact.episode_id.as_str()).collect::<Vec<_>>(), vec![
-        expected_second.as_str(),
-        expected_first.as_str(),
-    ]);
+    assert_eq!(
+        facts
+            .iter()
+            .map(|fact| fact.episode_id.as_str())
+            .collect::<Vec<_>>(),
+        vec![expected_second.as_str(), expected_first.as_str(),]
+    );
     assert_ne!(facts[0].record_id, facts[1].record_id);
     assert_eq!(fixture.sink.append_attempt_count(), 2);
 }
@@ -262,30 +349,53 @@ async fn altered_payload_or_plan_and_restart_without_lease_reject_before_append(
     let mut variants = vec![response.clone(); 4];
     variants[0].items[0].content.push_str(" changed");
     variants[1].omitted_records += 1;
-    variants[2].plan.as_mut().unwrap().plan_receipt_digest = Digest32::of_bytes(b"forged receipt").to_string();
+    variants[2].plan.as_mut().unwrap().plan_receipt_digest =
+        Digest32::of_bytes(b"forged receipt").to_string();
     variants[3].plan.as_mut().unwrap().read_allowed = false;
     for changed in variants {
         assert!(fixture.acknowledge(&changed).await.is_err());
     }
     let fresh_process = ContextPlanningHostV1::default();
-    assert!(prepare_revalidation_with_retrieval_context(
-        &fresh_process, &fixture.store, &fixture.owner, &response.snapshot_digest,
-        &response.read_digest, response.omitted_records, &response.items,
-        response.plan.as_ref(), /*ranker*/ None, /*body_generation*/ 1,
-        Some(&fixture.current),
-    ).await.is_err());
+    assert!(
+        prepare_revalidation_with_retrieval_context(
+            &fresh_process,
+            &fixture.store,
+            &fixture.owner,
+            &response.snapshot_digest,
+            &response.read_digest,
+            response.omitted_records,
+            &response.items,
+            response.plan.as_ref(),
+            /*ranker*/ None,
+            /*body_generation*/ 1,
+            Some(&fixture.current),
+        )
+        .await
+        .is_err()
+    );
     fixture.assert_no_append();
 }
 
 #[tokio::test]
 async fn durable_append_failure_releases_only_the_failed_response_lease() {
     let fixture = AcknowledgmentFixture::new(159, 1).await;
-    fixture.sink.append(&fixture.owner, /*body_generation*/ 1, /*request_id*/ 1, &observation("full ledger")).unwrap();
+    fixture
+        .sink
+        .append(
+            &fixture.owner,
+            /*body_generation*/ 1,
+            /*request_id*/ 1,
+            &observation("full ledger"),
+        )
+        .unwrap();
     let previous = fixture.sink.snapshot_for_test();
     let failed = fixture.read("lemon", 41).await;
     let retained = fixture.read("lemon", 42).await;
     assert_eq!(fixture.plans.leases.lock().unwrap().len(), 2);
-    assert!(matches!(fixture.acknowledge(&failed).await, Err(CognitiveContextError::RetrievalLearningUnavailable)));
+    assert!(matches!(
+        fixture.acknowledge(&failed).await,
+        Err(CognitiveContextError::RetrievalLearningUnavailable)
+    ));
     assert_eq!(fixture.sink.snapshot_for_test(), previous);
     assert_eq!(fixture.plans.leases.lock().unwrap().len(), 1);
     assert!(fixture.prepare_ack(&failed).await.is_err());
@@ -297,24 +407,37 @@ async fn durable_append_failure_releases_only_the_failed_response_lease() {
 async fn cancellation_after_exact_ack_does_not_retract_truthful_durable_exposure() {
     let fixture = Arc::new(AcknowledgmentFixture::new(160, 128).await);
     let response = fixture.read("lemon", 41).await;
-    let RetrievalAppendPauseControl { entered, release, completed } = fixture.sink.pause_next_append();
+    let RetrievalAppendPauseControl {
+        entered,
+        release,
+        completed,
+    } = fixture.sink.pause_next_append();
     let owned_fixture = Arc::clone(&fixture);
     let owned_response = response.clone();
     let ack = tokio::spawn(async move { owned_fixture.acknowledge(&owned_response).await });
-    tokio::task::spawn_blocking(move || entered.recv_timeout(Duration::from_secs(5))).await.unwrap().unwrap();
+    tokio::task::spawn_blocking(move || entered.recv_timeout(Duration::from_secs(5)))
+        .await
+        .unwrap()
+        .unwrap();
     assert!(fixture.facts().is_empty());
     ack.abort();
     assert!(ack.await.unwrap_err().is_cancelled());
     // The named consumer already echoed the exact owner-issued response.
     // Cancelling its transport future is not a revocation of that fact.
     release.send(()).unwrap();
-    tokio::task::spawn_blocking(move || completed.recv_timeout(Duration::from_secs(5))).await.unwrap().unwrap();
+    tokio::task::spawn_blocking(move || completed.recv_timeout(Duration::from_secs(5)))
+        .await
+        .unwrap()
+        .unwrap();
     fixture.acknowledge(&response).await.unwrap();
     assert_eq!(fixture.sink.append_attempt_count(), 1);
     let facts = fixture.facts();
     assert_eq!(facts.len(), 1);
     assert!(facts[0].context_exposed);
-    assert_eq!(facts[0].published_context_digest, Some(Digest32::of_bytes(&serde_json::to_vec(&response).unwrap())));
+    assert_eq!(
+        facts[0].published_context_digest,
+        Some(Digest32::of_bytes(&serde_json::to_vec(&response).unwrap()))
+    );
     assert_eq!(fixture.plans.leases.lock().unwrap().len(), 1);
 }
 
@@ -322,15 +445,25 @@ async fn cancellation_after_exact_ack_does_not_retract_truthful_durable_exposure
 async fn expiry_during_durable_append_retains_exposure_but_refuses_final_use() {
     let fixture = Arc::new(AcknowledgmentFixture::new(163, 128).await);
     let response = fixture.read("lemon", 41).await;
-    let RetrievalAppendPauseControl { entered, release, completed } = fixture.sink.pause_next_append();
+    let RetrievalAppendPauseControl {
+        entered,
+        release,
+        completed,
+    } = fixture.sink.pause_next_append();
     let owned = Arc::clone(&fixture);
     let ack = tokio::spawn(async move { owned.acknowledge(&response).await });
-    tokio::task::spawn_blocking(move || entered.recv_timeout(Duration::from_secs(5))).await.unwrap().unwrap();
+    tokio::task::spawn_blocking(move || entered.recv_timeout(Duration::from_secs(5)))
+        .await
+        .unwrap()
+        .unwrap();
     for registered in fixture.plans.leases.lock().unwrap().values_mut() {
         registered.lease.expires_at = Instant::now();
     }
     release.send(()).unwrap();
-    tokio::task::spawn_blocking(move || completed.recv_timeout(Duration::from_secs(5))).await.unwrap().unwrap();
+    tokio::task::spawn_blocking(move || completed.recv_timeout(Duration::from_secs(5)))
+        .await
+        .unwrap()
+        .unwrap();
     assert!(ack.await.unwrap().is_err());
     assert_eq!(fixture.sink.append_attempt_count(), 1);
     assert_eq!(fixture.facts().len(), 1);
@@ -341,22 +474,36 @@ async fn expiry_during_durable_append_retains_exposure_but_refuses_final_use() {
 async fn owner_drift_during_durable_append_retains_exposure_but_refuses_final_use() {
     let fixture = Arc::new(AcknowledgmentFixture::new(164, 128).await);
     let response = fixture.read("lemon", 41).await;
-    let RetrievalAppendPauseControl { entered, release, completed } = fixture.sink.pause_next_append();
+    let RetrievalAppendPauseControl {
+        entered,
+        release,
+        completed,
+    } = fixture.sink.pause_next_append();
     let owned = Arc::clone(&fixture);
     let ack = tokio::spawn(async move { owned.acknowledge(&response).await });
-    tokio::task::spawn_blocking(move || entered.recv_timeout(Duration::from_secs(5))).await.unwrap().unwrap();
-    fixture.store.append_source(
-        &codex_hepta_memory::CognitiveAccess::agent_private(fixture.owner.clone()),
-        &codex_hepta_memory::SourceDraft {
-            scope: codex_hepta_memory::CognitiveScope::AgentPrivate,
-            kind: codex_hepta_memory::LedgerSourceKind::ExplicitMemoryDirective,
-            event_key: "source-after-consumer-ack".to_string(),
-            content: b"owner advanced while durable exposure was pending".to_vec(),
-            observed_at_unix_seconds: 100,
-        },
-    ).await.unwrap();
+    tokio::task::spawn_blocking(move || entered.recv_timeout(Duration::from_secs(5)))
+        .await
+        .unwrap()
+        .unwrap();
+    fixture
+        .store
+        .append_source(
+            &codex_hepta_memory::CognitiveAccess::agent_private(fixture.owner.clone()),
+            &codex_hepta_memory::SourceDraft {
+                scope: codex_hepta_memory::CognitiveScope::AgentPrivate,
+                kind: codex_hepta_memory::LedgerSourceKind::ExplicitMemoryDirective,
+                event_key: "source-after-consumer-ack".to_string(),
+                content: b"owner advanced while durable exposure was pending".to_vec(),
+                observed_at_unix_seconds: 100,
+            },
+        )
+        .await
+        .unwrap();
     release.send(()).unwrap();
-    tokio::task::spawn_blocking(move || completed.recv_timeout(Duration::from_secs(5))).await.unwrap().unwrap();
+    tokio::task::spawn_blocking(move || completed.recv_timeout(Duration::from_secs(5)))
+        .await
+        .unwrap()
+        .unwrap();
     assert!(ack.await.unwrap().is_err());
     assert_eq!(fixture.sink.append_attempt_count(), 1);
     assert_eq!(fixture.facts().len(), 1);
@@ -366,17 +513,33 @@ async fn owner_drift_during_durable_append_retains_exposure_but_refuses_final_us
 #[tokio::test]
 async fn failed_append_cannot_remove_a_replacement_registration_with_same_key() {
     let fixture = Arc::new(AcknowledgmentFixture::new(165, 1).await);
-    fixture.sink.append(&fixture.owner, /*body_generation*/ 1, /*request_id*/ 1, &observation("full ledger")).unwrap();
+    fixture
+        .sink
+        .append(
+            &fixture.owner,
+            /*body_generation*/ 1,
+            /*request_id*/ 1,
+            &observation("full ledger"),
+        )
+        .unwrap();
     let before = fixture.sink.snapshot_for_test();
     let response = fixture.read("lemon", 41).await;
-    let RetrievalAppendPauseControl { entered, release, completed } = fixture.sink.pause_next_append();
+    let RetrievalAppendPauseControl {
+        entered,
+        release,
+        completed,
+    } = fixture.sink.pause_next_append();
     let owned = Arc::clone(&fixture);
     let ack = tokio::spawn(async move { owned.acknowledge(&response).await });
-    tokio::task::spawn_blocking(move || entered.recv_timeout(Duration::from_secs(5))).await.unwrap().unwrap();
+    tokio::task::spawn_blocking(move || entered.recv_timeout(Duration::from_secs(5)))
+        .await
+        .unwrap()
+        .unwrap();
     // Fault-inject reuse of the exact map key while the earlier writer waits.
     // Cleanup must compare the registration token, not just the wire key.
     let replacement = Arc::new(crate::cognitive_context::ContextPublication {
-        published: std::sync::atomic::AtomicBool::new(true), learning: None,
+        published: std::sync::atomic::AtomicBool::new(true),
+        learning: None,
     });
     let key = {
         let mut leases = fixture.plans.leases.lock().unwrap();
@@ -385,11 +548,27 @@ async fn failed_append_cannot_remove_a_replacement_registration_with_same_key() 
         key.clone()
     };
     release.send(()).unwrap();
-    tokio::task::spawn_blocking(move || completed.recv_timeout(Duration::from_secs(5))).await.unwrap().unwrap();
-    assert!(matches!(ack.await.unwrap(), Err(CognitiveContextError::RetrievalLearningUnavailable)));
+    tokio::task::spawn_blocking(move || completed.recv_timeout(Duration::from_secs(5)))
+        .await
+        .unwrap()
+        .unwrap();
+    assert!(matches!(
+        ack.await.unwrap(),
+        Err(CognitiveContextError::RetrievalLearningUnavailable)
+    ));
     assert_eq!(fixture.sink.snapshot_for_test(), before);
     assert_eq!(fixture.sink.append_attempt_count(), 2);
-    assert!(Arc::ptr_eq(&fixture.plans.leases.lock().unwrap().get(&key).unwrap().publication, &replacement));
+    assert!(Arc::ptr_eq(
+        &fixture
+            .plans
+            .leases
+            .lock()
+            .unwrap()
+            .get(&key)
+            .unwrap()
+            .publication,
+        &replacement
+    ));
 }
 
 #[tokio::test]
@@ -403,7 +582,16 @@ async fn expired_or_evicted_unacknowledged_reads_do_not_create_negative_samples(
     let evicted = fixture.read("lemon", 42).await;
     // Exercise the bounded registry with unrelated, non-learning publications;
     // no synthetic lease is ever submitted to the owner as a valid ACK.
-    let base_lease = fixture.plans.leases.lock().unwrap().values().next().unwrap().lease.clone();
+    let base_lease = fixture
+        .plans
+        .leases
+        .lock()
+        .unwrap()
+        .values()
+        .next()
+        .unwrap()
+        .lease
+        .clone();
     for index in 0..crate::cognitive_context::CONTEXT_PLAN_LEASE_CAPACITY {
         let mut other = evicted.clone();
         let receipt = Digest32::of_bytes(&index.to_be_bytes()).to_string();
@@ -414,11 +602,20 @@ async fn expired_or_evicted_unacknowledged_reads_do_not_create_negative_samples(
         lease.publication_id = Digest32::of_bytes(&index.to_be_bytes());
         lease.expires_at = Instant::now() + crate::cognitive_context::CONTEXT_PLAN_LEASE_DURATION;
         crate::cognitive_context::register_plan_lease(
-            &fixture.plans, &fixture.owner, /*body_generation*/ 1, &other,
-            lease, /*learning*/ None,
-        ).unwrap().publish();
+            &fixture.plans,
+            &fixture.owner,
+            /*body_generation*/ 1,
+            &other,
+            lease,
+            /*learning*/ None,
+        )
+        .unwrap()
+        .publish();
     }
-    assert_eq!(fixture.plans.leases.lock().unwrap().len(), crate::cognitive_context::CONTEXT_PLAN_LEASE_CAPACITY);
+    assert_eq!(
+        fixture.plans.leases.lock().unwrap().len(),
+        crate::cognitive_context::CONTEXT_PLAN_LEASE_CAPACITY
+    );
     assert!(fixture.acknowledge(&evicted).await.is_err());
     fixture.assert_no_append();
 }

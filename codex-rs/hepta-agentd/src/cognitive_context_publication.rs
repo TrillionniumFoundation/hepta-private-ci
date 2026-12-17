@@ -71,7 +71,9 @@ impl ContextLearningPublication {
         if Instant::now() >= expires_at {
             return Err(());
         }
-        let result = self.sink.append_prepared_assignment(self.assignment.clone());
+        let result = self
+            .sink
+            .append_prepared_assignment(self.assignment.clone());
         *state = if result.is_ok() {
             LearningAcknowledgmentState::Committed
         } else {
@@ -88,7 +90,8 @@ pub(super) struct ContextPublication {
 
 impl fmt::Debug for ContextPublication {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-        formatter.debug_struct("ContextPublication")
+        formatter
+            .debug_struct("ContextPublication")
             .field("published", &self.published.load(Ordering::Acquire))
             .field("learning_configured", &self.learning.is_some())
             .finish()
@@ -160,7 +163,9 @@ pub(crate) struct PreparedCognitiveContextAcknowledgment<'host> {
 }
 
 impl PreparedCognitiveContextAcknowledgment<'_> {
-    pub(crate) async fn acknowledge(self) -> Result<CognitiveContextRevalidation, CognitiveContextError> {
+    pub(crate) async fn acknowledge(
+        self,
+    ) -> Result<CognitiveContextRevalidation, CognitiveContextError> {
         require_current_registration(self.context_plans, &self.registration)?;
         if self.registration.publication.learning.is_some() {
             let publication = Arc::clone(&self.registration.publication);
@@ -172,10 +177,19 @@ impl PreparedCognitiveContextAcknowledgment<'_> {
                 if Instant::now() >= expires_at {
                     return Err(());
                 }
-                publication.learning.as_ref().ok_or(())?.acknowledge(expires_at)
-            }).await;
+                publication
+                    .learning
+                    .as_ref()
+                    .ok_or(())?
+                    .acknowledge(expires_at)
+            })
+            .await;
             if !matches!(result, Ok(Ok(()))) {
-                remove_own_lease(self.context_plans, &self.registration.key, &self.registration.publication);
+                remove_own_lease(
+                    self.context_plans,
+                    &self.registration.key,
+                    &self.registration.publication,
+                );
                 return Err(CognitiveContextError::RetrievalLearningUnavailable);
             }
             // The consumer already possessed and echoed the original response.
@@ -187,12 +201,19 @@ impl PreparedCognitiveContextAcknowledgment<'_> {
             // owner cut. A truthful historical exposure is retained even when
             // fresh final use must now be refused; never append a second fact.
             let current = prepare_revalidation_with_retrieval_context(
-                self.context_plans, &self.store, &self.owner,
-                &self.echoed.snapshot_digest, &self.echoed.read_digest,
-                self.echoed.omitted_records, &self.echoed.items,
-                self.echoed.plan.as_ref(), self.ranker.as_ref(),
-                self.body_generation, self.current_retrieval.as_ref(),
-            ).await?;
+                self.context_plans,
+                &self.store,
+                &self.owner,
+                &self.echoed.snapshot_digest,
+                &self.echoed.read_digest,
+                self.echoed.omitted_records,
+                &self.echoed.items,
+                self.echoed.plan.as_ref(),
+                self.ranker.as_ref(),
+                self.body_generation,
+                self.current_retrieval.as_ref(),
+            )
+            .await?;
             require_current_registration(self.context_plans, &self.registration)?;
             return Ok(current.response);
         }
@@ -261,7 +282,9 @@ pub(super) fn register_plan_lease<'host>(
     learning: Option<ContextLearningPublication>,
 ) -> Result<ContextPlanLeaseRegistration<'host>, CognitiveContextError> {
     if lease.publication_id.is_zero()
-        || lease.authenticated_receipt_digest.is_zero() || lease.request_binding_digest.is_zero() {
+        || lease.authenticated_receipt_digest.is_zero()
+        || lease.request_binding_digest.is_zero()
+    {
         return Err(conflict(
             "authenticated context plan lease contains an empty digest",
         ));
@@ -272,7 +295,9 @@ pub(super) fn register_plan_lease<'host>(
     if lease.wire_receipt_digest != plan.plan_receipt_digest
         || lease.authenticated_receipt_digest.to_string() != plan.plan_receipt_digest
     {
-        return Err(conflict("published context receipt is not the authenticated plan"));
+        return Err(conflict(
+            "published context receipt is not the authenticated plan",
+        ));
     }
     let key = plan_lease_key(
         owner,
@@ -289,19 +314,28 @@ pub(super) fn register_plan_lease<'host>(
         .lock()
         .map_err(|_| conflict("context plan lease registry lock poisoned"))?;
     leases.retain(|_, value| value.lease.expires_at > now);
-    if let Some(next) = &learning {
-        if leases.values().any(|registered| registered.publication.learning.as_ref()
-            .is_some_and(|previous| previous.assignment.record_id == next.assignment.record_id
-                && previous.assignment != next.assignment))
-        {
-            return Err(conflict("original context request is already bound to another response"));
-        }
+    if let Some(next) = &learning
+        && leases.values().any(|registered| {
+            registered
+                .publication
+                .learning
+                .as_ref()
+                .is_some_and(|previous| {
+                    previous.assignment.record_id == next.assignment.record_id
+                        && previous.assignment != next.assignment
+                })
+        })
+    {
+        return Err(conflict(
+            "original context request is already bound to another response",
+        ));
     }
     if let Some(existing) = leases.get(&key) {
         let same_learning = match (&existing.publication.learning, &learning) {
             (None, None) => true,
-            (Some(previous), Some(next)) => Arc::ptr_eq(&previous.sink, &next.sink)
-                && previous.assignment == next.assignment,
+            (Some(previous), Some(next)) => {
+                Arc::ptr_eq(&previous.sink, &next.sink) && previous.assignment == next.assignment
+            }
             _ => false,
         };
         if existing.lease.publication_id != lease.publication_id
@@ -309,12 +343,17 @@ pub(super) fn register_plan_lease<'host>(
             || !same_learning
             || !existing.publication.published.load(Ordering::Acquire)
         {
-            return Err(conflict("context receipt is already bound to another or unpublished read"));
+            return Err(conflict(
+                "context receipt is already bound to another or unpublished read",
+            ));
         }
         // An exact already-published replay shares its acknowledgment result.
         // A failed repeat must not revoke the earlier admitted publication.
         return Ok(ContextPlanLeaseRegistration {
-            context_plans, key, publication: Arc::clone(&existing.publication), committed: true,
+            context_plans,
+            key,
+            publication: Arc::clone(&existing.publication),
+            committed: true,
         });
     }
     if leases.len() >= CONTEXT_PLAN_LEASE_CAPACITY
@@ -329,12 +368,18 @@ pub(super) fn register_plan_lease<'host>(
         published: AtomicBool::new(false),
         learning,
     });
-    leases.insert(key.clone(), RegisteredContextPlanLease {
-        lease,
-        publication: Arc::clone(&publication),
-    });
+    leases.insert(
+        key.clone(),
+        RegisteredContextPlanLease {
+            lease,
+            publication: Arc::clone(&publication),
+        },
+    );
     Ok(ContextPlanLeaseRegistration {
-        context_plans, key, publication, committed: false,
+        context_plans,
+        key,
+        publication,
+        committed: false,
     })
 }
 
@@ -345,8 +390,14 @@ fn remove_own_lease(
 ) {
     // Recovery only removes our entry; the Mutex remains poisoned, so normal
     // authority validation still fails closed after an unrelated panic.
-    let mut leases = context_plans.leases.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
-    if leases.get(key).is_some_and(|registered| Arc::ptr_eq(&registered.publication, publication)) {
+    let mut leases = context_plans
+        .leases
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    if leases
+        .get(key)
+        .is_some_and(|registered| Arc::ptr_eq(&registered.publication, publication))
+    {
         leases.remove(key);
     }
 }
@@ -355,15 +406,20 @@ pub(super) fn require_current_registration(
     context_plans: &ContextPlanningHostV1,
     registration: &ValidatedContextPlanLease,
 ) -> Result<(), CognitiveContextError> {
-    let leases = context_plans.leases.lock()
+    let leases = context_plans
+        .leases
+        .lock()
         .map_err(|_| conflict("context plan lease registry lock poisoned"))?;
-    let current = leases.get(&registration.key)
+    let current = leases
+        .get(&registration.key)
         .ok_or_else(|| conflict("context plan is unknown to this Agent generation"))?;
     if !Arc::ptr_eq(&current.publication, &registration.publication)
         || !current.publication.published.load(Ordering::Acquire)
         || current.lease.expires_at <= Instant::now()
     {
-        return Err(conflict("context plan publication changed or expired before acknowledgment"));
+        return Err(conflict(
+            "context plan publication changed or expired before acknowledgment",
+        ));
     }
     Ok(())
 }
@@ -399,7 +455,9 @@ pub(super) fn validate_plan_lease(
         .get(&key)
         .ok_or_else(|| conflict("context plan is unknown to this Agent generation"))?;
     if !registered.publication.published.load(Ordering::Acquire) {
-        return Err(conflict("context plan has not been published by this Agent generation"));
+        return Err(conflict(
+            "context plan has not been published by this Agent generation",
+        ));
     }
     let lease = &registered.lease;
     if lease.expires_at <= now {
@@ -417,7 +475,9 @@ pub(super) fn validate_plan_lease(
         return Err(conflict("context ranker policy changed before final use"));
     }
     if lease.publication_id.is_zero()
-        || lease.authenticated_receipt_digest.is_zero() || lease.request_binding_digest.is_zero() {
+        || lease.authenticated_receipt_digest.is_zero()
+        || lease.request_binding_digest.is_zero()
+    {
         return Err(conflict(
             "context plan lease lost its authenticated binding",
         ));
@@ -428,4 +488,3 @@ pub(super) fn validate_plan_lease(
         expires_at: lease.expires_at,
     })
 }
-
