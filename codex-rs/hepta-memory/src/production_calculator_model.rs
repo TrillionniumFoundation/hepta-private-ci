@@ -1,5 +1,6 @@
-//! Finite Calculator wire validation. Arithmetic and exact byte bindings are
-//! checked before original operation preparation and again at consumer entry.
+//! Finite Calculator wire validation. Canonical operands and exact byte bindings
+//! are checked before preparation and at consumer entry. Arithmetic is checked
+//! when validating an Applied receipt; failed arithmetic may return NotApplied.
 
 use codex_hepta_contracts::Sha256Digest;
 use codex_hepta_types::Digest32;
