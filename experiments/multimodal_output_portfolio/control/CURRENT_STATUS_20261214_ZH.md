@@ -1,8 +1,8 @@
 # 递归 NDU、多输出生成与实际执行：当前状态
 
-## 2026-12-17 16:55 纽约：原 priority 内层错误已恢复
+## 2026-12-17 16:53 纽约：原 priority 内层错误已恢复
 
-[原恢复日志及13件完整原成员](continuation_20261217/step_projection_recovery/priority_transport/results/recovery_50151721572/)已经推送。恢复run50151721572实际success，核验原2794076B ZIP；新完整恢复artifact17166946516为5169321B。原I1–I5 failure原因定位为两个fixture组重复创建root/success，触发FileExistsError；不是模型或资源超时。原scope组20项（5正向/15拒绝）全部通过，仍仅是合成接口范围。接下来仅修复夹具命名冲突，在原5/6 CPU、256MiB AS、whole10秒与cleanup2秒内验证受影响的五组；不重跑已通过的scope/T1–T8，不改原失败结论。
+[原恢复日志及13件完整原成员](continuation_20261217/step_projection_recovery/priority_transport/results/recovery_50151721572/)已经推送。恢复run50151721572实际success，核验原2794076B ZIP；新完整恢复artifact17166946516为5169321B。原I1–I5 failure原因定位为两个fixture组重复创建root/success，触发FileExistsError；不是模型或资源超时。原scope组20项（5正向/15拒绝）全部通过，仍仅是合成接口范围。修复代码91bd4fef仅改一行夹具命名与对应pin，并经独立静审；本次新trigger冻结15源/149053B，在原5/6 CPU、256MiB AS、whole10秒与cleanup2秒内只验证受影响的五组。源与协议逐件匹配；不重跑已通过的scope/T1–T8，不改原失败结论。
 
 ## 2026-12-17 16:44 纽约：首次训练成功退出，但未取得目标收益
 

@@ -1,0 +1,40 @@
+{
+  "review_kind": "independent_static_repair_and_workflow_scope_review",
+  "reviewer": "control_theory",
+  "source_pins": {
+    "original_failure_stderr": "c7fe9bfd6b3429f791846fcb7c6e2d85d28e234f",
+    "verifier_before": "d1b54c948194587cd59eef28bb5d0c1cbba7d157",
+    "verifier_after": "409c6d5f02523ae9243fe18a8da7112448f73019",
+    "runner_before": "492c7ec0bd0cd9aa399ee9c264c8aa47b7b52951",
+    "runner_after": "232111d54e1380a82820b30f8190942200490dd3",
+    "thin_ci": "7c25ffef4bab799370adcb7e579b8461206bc9b8",
+    "workflow": "b18baadce6f8d2e6ba8481be8ee9cdf12eb1b69a",
+    "protocol": "4c2bac7cd8f777f4883cc3626b9f974a35fa47e5"
+  },
+  "read_scope": [
+    "Original failure stderr read in full.",
+    "Original and repaired verifier compared line-by-line; the sole change is real_phase_checks folder=root/(\"phase_\"+mode) at line 252.",
+    "Original and repaired bounded runner compared line-by-line; the sole change is the verifier byte-count/SHA-256 entry.",
+    "Repaired runner, complete thin CI helper, workflow and protocol read.",
+    "Old CI helper and workflow were retrieved for scope comparison; no assertion of a line-for-line identity for the intentionally reduced outer CI."
+  ],
+  "findings": [
+    "The original FileExistsError is consistent with wrapper success and real-phase success using the same temporary child path. The new real-phase namespace separates them without changing cases or assertions.",
+    "I1-I5, seven wrapper modes, three real short standard-library child cases and three simulated phase edge cases remain unchanged.",
+    "The bounded gate still uses CPython 3.12.16, one CPU affinity, RLIMIT_AS 268435456 bytes, CPU soft/hard 5/6 seconds, whole gate ten seconds and the original shared cleanup allowance.",
+    "The new outer helper exposes only preflight, format, integration and inventory. There is no scope20, T1-T8, NumPy installation, model or scientific preparation rerun.",
+    "Format is the actual pinned just entry with a ninety-second helper budget; the thirty-second integration launcher does not enlarge the inner ten-second gate.",
+    "The workflow has a new exact RUN path trigger, attempt-one admission, event-commit checkout, read-only permissions, pinned actions, unconditional available-artifact inventory and hidden source upload.",
+    "The thin helper verifies source snapshots before and after commands and accepts only the original bounded receipt with passed=true.",
+    "The final eight-MiB artifact envelope reserves two MiB for its inventory and preserves original failure/success files. It is not represented as a hard filesystem quota.",
+    "No new result is retroactively assigned to the old failed run."
+  ],
+  "limitations": [
+    "The final fifteen-source RUN manifest was not supplied for this review; its exact file identities must be paired with these source pins before triggering.",
+    "No AST, import, workflow trigger, process, synthetic fixture or scientific computation was executed.",
+    "This review does not establish that the repaired gate has actually passed."
+  ],
+  "remaining_static_blockers": [],
+  "status": "source_repair_and_reduced_workflow_pass_static_review; final_manifest_identity_check_pending",
+  "execution_performed": false
+}
