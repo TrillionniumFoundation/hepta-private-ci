@@ -146,3 +146,6 @@ fn native_memory_cancellation_during_final_guard_refuses_child_spawn() {
     assert_eq!(result, Err("native owner is closed".to_string()));
     assert!(!directory.join("process.json").exists());
 }
+
+#[path = "native_memory_process_pipe_tests.rs"]
+mod pipe_tests;

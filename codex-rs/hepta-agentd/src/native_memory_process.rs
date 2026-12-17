@@ -1,17 +1,38 @@
-//! Bounded, fresh local process invocation; no retries or model persistence.
+//! Fresh local process invocation; no retries or model persistence.
+//!
+//! Unix uses bounded nonblocking pipe I/O and retained Child custody.
+//! The non-Unix implementation below preserves the pre-existing behavior;
+//! its blocking pipe joins remain an explicit platform qualification gap.
 
+#[cfg(unix)]
+#[path = "native_memory_process_unix.rs"]
+mod unix;
+
+#[cfg(unix)]
+pub(super) use unix::execute;
+
+#[cfg(not(unix))]
 use std::io::Read;
+#[cfg(not(unix))]
 use std::io::Write;
+#[cfg(not(unix))]
 use std::process::Command;
+#[cfg(not(unix))]
 use std::process::Stdio;
+#[cfg(not(unix))]
 use std::thread;
+#[cfg(not(unix))]
 use std::time::Duration;
+#[cfg(not(unix))]
 use std::time::Instant;
 
+#[cfg(not(unix))]
 use codex_hepta_types::Digest32;
 
+#[cfg(not(unix))]
 use crate::native_memory_types::NativeMemoryModelConfigV1;
 
+#[cfg(not(unix))]
 pub(super) fn execute(
     config: &NativeMemoryModelConfigV1,
     input: Vec<u8>,
