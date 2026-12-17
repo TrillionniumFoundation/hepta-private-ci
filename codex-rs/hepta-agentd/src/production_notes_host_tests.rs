@@ -410,3 +410,6 @@ mod gui_tests;
 
 #[path = "notes_objective_tests.rs"]
 mod objective_tests;
+
+#[path = "notes_objective_composition_tests.rs"]
+mod composition_tests;
