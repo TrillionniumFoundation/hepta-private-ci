@@ -821,6 +821,122 @@ class RuntimeBinaryTests(unittest.TestCase):
                 self.assertNotIn("runtime_binary_artifacts", result)
                 self.assertFalse(any(cmd[:2] == ["just", "test"] for cmd in self.calls))
 
+    def test_dirty_preparation_stops_suite_without_hiding_build_exit(self):
+        self.select("codex-rmcp-client")
+        source = "codex-rs/rmcp-client/src/lib.rs"
+        original_native = self.native
+
+        def dirty_after_build(command, **kwargs):
+            result = original_native(command, **kwargs)
+            if command[:2] == ["cargo", "build"]:
+                self.fixture.write(source, "// modified during preparation\n")
+            return result
+
+        for code, expected in ((0, 1), (7, 7), (-15, 143)):
+            with self.subTest(code=code):
+                self.build_code = code
+                diagnostics = io.StringIO()
+                try:
+                    with (
+                        patch.object(self, "native", side_effect=dirty_after_build),
+                        contextlib.redirect_stderr(diagnostics),
+                    ):
+                        status, result = self.dispatch()
+                    self.assertEqual(status, expected)
+                    self.assertNotIn("runtime_binary_artifacts", result)
+                    self.assertEqual(
+                        json.loads(diagnostics.getvalue()),
+                        {
+                            "kind": "runtime_binary_source_check",
+                            "tested_sha": self.head,
+                            "status": "failed",
+                            "source_unchanged": False,
+                            "error_type": "CalledProcessError",
+                            "preparation_failed": code != 0,
+                        },
+                    )
+                    self.assertFalse(
+                        any(cmd[:2] == ["just", "test"] for cmd in self.calls)
+                    )
+                    self.assertEqual(
+                        sum(cmd[:2] == ["cargo", "build"] for cmd in self.calls), 1
+                    )
+                    self.assertTrue(self.fixture.git("diff", "HEAD", "--", source))
+                finally:
+                    self.fixture.git("checkout", "--", source)
+
+    def test_source_check_error_stops_suite_without_hiding_build_exit(self):
+        self.select("codex-rmcp-client")
+        original_native = self.native
+        for code, expected in ((0, 2), (7, 7), (-15, 143)):
+            with self.subTest(code=code):
+                self.build_code = code
+                built = False
+
+                def unavailable_after_build(command, **kwargs):
+                    nonlocal built
+                    if built and command[0] == "git" and "diff" in command:
+                        raise OSError("source check unavailable after preparation")
+                    result = original_native(command, **kwargs)
+                    if command[:2] == ["cargo", "build"]:
+                        built = True
+                    return result
+
+                diagnostics = io.StringIO()
+                with (
+                    patch.object(self, "native", side_effect=unavailable_after_build),
+                    contextlib.redirect_stderr(diagnostics),
+                ):
+                    status, result = self.dispatch()
+                self.assertEqual(status, expected)
+                self.assertNotIn("runtime_binary_artifacts", result)
+                self.assertEqual(
+                    json.loads(diagnostics.getvalue()),
+                    {
+                        "kind": "runtime_binary_source_check",
+                        "tested_sha": self.head,
+                        "status": "failed",
+                        "source_unchanged": None,
+                        "error_type": "OSError",
+                        "preparation_failed": code != 0,
+                    },
+                )
+                self.assertFalse(any(cmd[:2] == ["just", "test"] for cmd in self.calls))
+                self.assertEqual(self.fixture.git("diff", "HEAD", "--"), "")
+
+    def test_dirty_source_does_not_mask_artifact_validation_failure(self):
+        self.select("codex-rmcp-client")
+        self.corrupt = "source"
+        source = "codex-rs/rmcp-client/src/lib.rs"
+        original_native = self.native
+
+        def dirty_after_build(command, **kwargs):
+            result = original_native(command, **kwargs)
+            if command[:2] == ["cargo", "build"]:
+                self.fixture.write(source, "// modified during preparation\n")
+            return result
+
+        diagnostics = io.StringIO()
+        with (
+            patch.object(self, "native", side_effect=dirty_after_build),
+            contextlib.redirect_stderr(diagnostics),
+            self.assertRaisesRegex(ValueError, "wrong target"),
+        ):
+            self.dispatch()
+        self.assertEqual(
+            json.loads(diagnostics.getvalue()),
+            {
+                "kind": "runtime_binary_source_check",
+                "tested_sha": self.head,
+                "status": "failed",
+                "source_unchanged": False,
+                "error_type": "CalledProcessError",
+                "preparation_failed": True,
+            },
+        )
+        self.assertFalse(any(cmd[:2] == ["just", "test"] for cmd in self.calls))
+        self.assertTrue(self.fixture.git("diff", "HEAD", "--", source))
+
     def test_recorded_builds_keep_separate_records_and_the_original_test_command(self):
         self.select("codex-core")
         output = self.root.parent / "runtime-test-record.json"
