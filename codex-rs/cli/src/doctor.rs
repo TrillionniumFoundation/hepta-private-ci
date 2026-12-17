@@ -3982,7 +3982,9 @@ mod tests {
             let (head_stream, _) = listener.accept().await.expect("accept HEAD probe request");
             let mut head = BufReader::new(head_stream);
             let mut request = String::new();
-            head.read_line(&mut request).await.expect("read HEAD request");
+            head.read_line(&mut request)
+                .await
+                .expect("read HEAD request");
             assert!(request.starts_with("HEAD /mcp "), "{request:?}");
 
             // Keep HEAD unanswered until the fallback has actually reached the server.
@@ -4024,7 +4026,9 @@ mod tests {
             let (head_stream, _) = listener.accept().await.expect("accept HEAD probe request");
             let mut head = BufReader::new(head_stream);
             let mut request = String::new();
-            head.read_line(&mut request).await.expect("read HEAD request");
+            head.read_line(&mut request)
+                .await
+                .expect("read HEAD request");
             assert!(request.starts_with("HEAD /mcp "), "{request:?}");
 
             let (get_stream, _) = listener.accept().await.expect("accept GET probe request");

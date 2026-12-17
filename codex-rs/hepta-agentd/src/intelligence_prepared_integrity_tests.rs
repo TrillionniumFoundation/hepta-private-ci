@@ -136,7 +136,7 @@ async fn prepared_public_envelope_mutations_cannot_replace_the_canonical_result(
             .validate_integrity()
             .expect("independent clone remains valid");
     }
-    let mut changed = prepared.clone();
+    let mut changed = prepared;
     changed.dispatch_proposal_digest = digest("changed-dispatch");
     assert!(matches!(
         changed.validate_integrity(),

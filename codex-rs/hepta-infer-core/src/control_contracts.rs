@@ -1382,7 +1382,7 @@ mod tests {
         assert_eq!(plan.manifest().model_digest, "1".repeat(64));
         assert_eq!(plan.authenticated_keys().len(), 4);
 
-        let mut drifted = signed.clone();
+        let mut drifted = signed;
         drifted.bundle.manifest.tokenizer_digest = "9".repeat(64);
         assert_eq!(
             verify_execution_plan(NOW, &trust, &drifted),

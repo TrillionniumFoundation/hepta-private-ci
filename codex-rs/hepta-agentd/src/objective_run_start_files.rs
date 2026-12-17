@@ -27,7 +27,9 @@ pub(super) fn open(home_root: &Path) -> io::Result<RunStartFiles> {
     })?;
     let name = CString::new(RUN_START_DIRECTORY)?;
     // SAFETY: home owns a live directory FD and name is NUL-terminated.
-    let result = unsafe { libc::mkdirat(home.as_raw_fd(), name.as_ptr(), /*mode*/ 0o700) };
+    let result = unsafe {
+        libc::mkdirat(home.as_raw_fd(), name.as_ptr(), /*mode*/ 0o700)
+    };
     let created = if result == 0 {
         true
     } else {
