@@ -89,6 +89,7 @@ pub use capture::NativeTurnCaptureCapacityV1;
 pub use capture::NativeTurnObservationOwnerV1;
 use capture::PendingNativeTurn;
 pub use control::NativeAdmission;
+pub use control::NativeAuthorizedRunInput;
 pub use control::NativeIntelligenceRunBinding;
 
 #[path = "native_terminal_learning.rs"]

@@ -13,6 +13,7 @@ use codex_hepta_infer_worker_host::UnixOutputProtector;
 use codex_hepta_infer_worker_host::final_use_authorizer::UnixFinalUseAuthorizer;
 use codex_hepta_infer_worker_host::native_app_server::AppServerModelDriver;
 use codex_hepta_infer_worker_host::native_app_server::NativeAdmission;
+use codex_hepta_infer_worker_host::native_app_server::NativeAuthorizedRunInput;
 use codex_hepta_infer_worker_host::native_app_server::NativeIntelligenceRunBinding;
 use codex_hepta_infer_worker_host::native_app_server::NativeWorkerConfig;
 use codex_hepta_infer_worker_host::private_documents::read_owner_only_json;
@@ -176,9 +177,11 @@ async fn main() -> Result<()> {
             driver
                 .run_intelligence_authorized(
                     &mut control,
-                    admission,
-                    prompt,
-                    context_query,
+                    NativeAuthorizedRunInput {
+                        admission,
+                        prompt,
+                        context_query,
+                    },
                     binding,
                     &plan,
                     protector,
@@ -191,9 +194,11 @@ async fn main() -> Result<()> {
                 driver
                     .run_authorized_with_output_protector(
                         &mut control,
-                        admission,
-                        prompt,
-                        context_query,
+                        NativeAuthorizedRunInput {
+                            admission,
+                            prompt,
+                            context_query,
+                        },
                         &plan,
                         protector,
                         &cancellation,

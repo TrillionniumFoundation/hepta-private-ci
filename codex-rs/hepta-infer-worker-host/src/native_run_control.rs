@@ -26,6 +26,14 @@ pub struct NativeAdmission {
     pub maximum_in_flight: usize,
 }
 
+/// Admission identity and input payload for one signed model execution.
+/// The verified plan and output protector remain separate authority inputs.
+pub struct NativeAuthorizedRunInput {
+    pub admission: NativeAdmission,
+    pub prompt: String,
+    pub context_query: Option<String>,
+}
+
 /// Exact Agentd intelligence handoff that must already be attached before a
 /// physical App Server turn can start.
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -116,13 +124,16 @@ impl AppServerModelDriver {
     pub async fn run_authorized_with_output_protector(
         &self,
         control: &mut dyn NativeControlPort,
-        admission: NativeAdmission,
-        prompt: String,
-        context_query: Option<String>,
+        input: NativeAuthorizedRunInput,
         plan: &VerifiedExecutionPlan,
         output_protector: &dyn NativeOutputProtector,
         cancellation: &CancellationToken,
     ) -> Result<NativeRunOutput> {
+        let NativeAuthorizedRunInput {
+            admission,
+            prompt,
+            context_query,
+        } = input;
         let mut backend = NativeRunControl::Authorized {
             control,
             authority: NativeExecutionAuthority {
@@ -145,14 +156,17 @@ impl AppServerModelDriver {
     pub async fn run_intelligence_authorized(
         &self,
         control: &mut dyn NativeControlPort,
-        admission: NativeAdmission,
-        prompt: String,
-        context_query: Option<String>,
+        input: NativeAuthorizedRunInput,
         intelligence: NativeIntelligenceRunBinding,
         plan: &VerifiedExecutionPlan,
         output_protector: Option<&dyn NativeOutputProtector>,
         cancellation: &CancellationToken,
     ) -> Result<NativeRunOutput> {
+        let NativeAuthorizedRunInput {
+            admission,
+            prompt,
+            context_query,
+        } = input;
         let mut backend = NativeRunControl::Authorized {
             control,
             authority: NativeExecutionAuthority {
