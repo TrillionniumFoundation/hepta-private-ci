@@ -36,4 +36,3 @@ pub fn mul_q32_ties_even(left: FixedQ32, right: FixedQ32) -> Result<FixedQ32, Nd
 #[cfg(test)]
 #[path = "fixed_tests.rs"]
 mod tests;
-

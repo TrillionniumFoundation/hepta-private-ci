@@ -149,4 +149,3 @@ fn invalid_native_replies_and_invocation_failures_never_fall_back() {
         ));
     }
 }
-

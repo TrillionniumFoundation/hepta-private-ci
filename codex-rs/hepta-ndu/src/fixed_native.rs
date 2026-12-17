@@ -13,9 +13,10 @@ fn multiply_with(
     invoke: impl FnOnce(&[u8], &mut [u8], &mut [u8]) -> Result<u32, NativeAbiError>,
 ) -> Result<FixedQ32, NduError> {
     let mut source = [0_u8; 48];
-    for (chunk, value) in source
-        .chunks_exact_mut(8)
-        .zip([1_u64, 6, left.raw() as u64, right.raw() as u64, 0, 0])
+    for (chunk, value) in
+        source
+            .chunks_exact_mut(8)
+            .zip([1_u64, 6, left.raw() as u64, right.raw() as u64, 0, 0])
     {
         chunk.copy_from_slice(&value.to_le_bytes());
     }
@@ -45,4 +46,3 @@ fn word(output: &[u8; 24], index: usize) -> u64 {
 #[cfg(test)]
 #[path = "fixed_native_tests.rs"]
 mod tests;
-
