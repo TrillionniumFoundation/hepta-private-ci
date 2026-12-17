@@ -1,0 +1,84 @@
+{
+  "schema": "hepta-budget-potential-independent-static-review-v2",
+  "status": "no_static_mathematical_blocker_in_reviewed_scope",
+  "reviewer": "control_theory",
+  "document": {
+    "git_blob": "ead2bbb846ee73b8976587ecca0aa9222c024ee0",
+    "bytes": 13244,
+    "sha256": "9b0984cb47359a73cd8626257348405977c8cf95b9f2f6057afb1f9de9223545"
+  },
+  "read_scope": {
+    "document": "Read the complete final 227-line note, including the common-prompt-factor clarification.",
+    "source_sections": [
+      {
+        "git_blob": "39a098712a83959c9484a92588299a60b7d1aa37",
+        "scope": "BudgetProfile, fees, reward bounds, complete _run and static_stop paths."
+      },
+      {
+        "git_blob": "f4bb6270d3d64887a20a66021149886129a082c5",
+        "scope": "Single BudgetProfile(gamma=1.0), training collector, candidate freeze and all three heldout arms."
+      },
+      {
+        "git_blob": "a98a8f811ffd4295b7ae9dc4b674e40a09a74356",
+        "scope": "Complete FINISH integer topology and exact Fees source."
+      },
+      {
+        "git_blob": "2e380e522a828b3a3d104eae350a8a2fe69c3ff2",
+        "scope": "Terminal/policy/field/reserve ledger and canonical online/fixed-plan endpoint definitions."
+      }
+    ],
+    "limitation": "This review does not repeat all upstream mathematical proofs, scientific executions or collector imports."
+  },
+  "findings": [
+    {
+      "topic": "Exact potential identity",
+      "conclusion": "For the same joint transition, beta'=beta-f gives e^(-eta beta)e^(eta f)e^(eta beta')=1 pointwise, including correlated random fee and next state. Probability averaging, fixed policy mixing and positive homogeneous T_R preserve the transformation. Shared85 does not inherit statewise pasting."
+    },
+    {
+      "topic": "Reserve and root factor",
+      "conclusion": "With b=r+d, terminal exp[-eta Q-h(b-d)], paid STOP exp[-eta Q-h(b-p-d)], continuation child b-p-c and root factor exp(h B) all preserve initialization, policy and one decoder fee. The free-balance alternative and exp[h(B-d)] factor are mutually consistent."
+    },
+    {
+      "topic": "FINISH endpoint scope",
+      "conclusion": "Equation (7) applies to canonical topology terminal prefixes k<grid_steps, each of which consumes one reserved field and output. The separate existing-u=1 no-query statement must retain its actual terminal cost if that broader interface is used; it is not permission to charge an unperformed field."
+    },
+    {
+      "topic": "Positive value range and rank",
+      "conclusion": "For ideal teacher Q in [0,1], b_terminal in [d,B-e], the exact lower exp(-77/100)>1/3 and upper1 hold. Delta1/65535 gives valid lower word21845. Rank min(H-step,floor((b-d)/(p+min c))) decreases along every continuation and is at most3 initially."
+    },
+    {
+      "topic": "Error propagation",
+      "conclusion": "Normalized complete probability kernels are nonexpansive; stage residuals add once by rank with terminal error. Extra continuation contraction84/85 requires fixed exact terminal, STOP support and R21, and is not a property of the potential transform alone."
+    },
+    {
+      "topic": "Prompt factor and optimality direction",
+      "conclusion": "The source uses the same gamma1/defaultB14 profile for all16 heldout prompts and arms, so the ideal exp(.098) factor is common. Heterogeneous B/price requires weighted restoration. R21 relaxes shared85; R20 statewise upper is not an attainable shared85 upper."
+    },
+    {
+      "topic": "Quantization and real-vs-float scope",
+      "conclusion": "The width and odds terms, mixed R distinction and same-target bounds intersection are correct. The exact common-price identity is explicitly separated from original binary64 fee multiplication and accumulation; fee-ledger residual exp(eta*d_error) must remain if exact cancellation is absent."
+    }
+  ],
+  "execution": {
+    "python_ast": false,
+    "python_import": false,
+    "oracle": false,
+    "rng": false,
+    "trajectory": false,
+    "cdf": false,
+    "lp": false,
+    "hia": false,
+    "native": false,
+    "vm": false,
+    "training": false,
+    "tools_used": "Read exact Git bytes and source text; computed file identities only."
+  },
+  "original_experiments_changed": false,
+  "accepted_status_changed": false,
+  "prior_full_review": "95e91618f82c2566090843377fb91fdf5a8d4aae",
+  "final_delta": {
+    "description": "One explicit sentence limits FINISH equation (7) to canonical k<grid_steps and charges existing-u=1 only its actual terminal work.",
+    "sentence_occurrences": 1,
+    "removing_sentence_recovers_prior_document_exactly": true
+  }
+}
