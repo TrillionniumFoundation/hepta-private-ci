@@ -1,0 +1,42 @@
+{
+  "schema": "hepta.bounded-partition.process-local-clock-delta-review.v1",
+  "reviewer": "runtime_compute",
+  "runner": {
+    "bytes": 27435,
+    "sha256": "01c77272d886fc5361cdc8a4f9cabe20411bc6df66127775294a9ac3f79fcd9c",
+    "git_blob": "f349756538235aab095f4d94347e7782fedaf3c3"
+  },
+  "stager": {
+    "bytes": 7443,
+    "sha256": "f477d704cceb74271dea451063f4aff9c0bd90e5c3c8b0fd63ea9da2d7da7c81",
+    "git_blob": "3be868ea74f9a661b0ba018e9593b63b1114b87d"
+  },
+  "prior_runner": {
+    "bytes": 26193,
+    "sha256": "bf6680cfec4f16f006f0c46e545b5031ee9853c87a9ac0867c8025eb15ce4fd3",
+    "git_blob": "42b504c2fa3527f7e59e541dc40b315fb4fb9d2b"
+  },
+  "prior_full_resource_review": "575efa1ed2dae4ec3c1253dbdb41a1db9635024c",
+  "outcome": "no_static_blocker_in_clock_only_delta",
+  "checks": {
+    "exact_nine_block_reverse_recovers_old_runner": true,
+    "stager_only_task_v1_to_v2": true,
+    "mathematical_source_pins_unchanged": true,
+    "parent_START_plus_240_authority_retained": true,
+    "CPU_180_181_RSS512_cleanup2_and_output16MiB_unchanged": true
+  },
+  "interpretation": [
+    "Only a remaining duration crosses the process boundary. The child rebases it on its own START; no absolute monotonic readings from different Mac3.9 processes are compared.",
+    "Child local expiry need not equal the parent's expiry after startup latency; this is deliberate. The unchanged parent deadline controls waiting, termination, archive finalization, receipt and final stdout, and remains the successful whole-phase authority.",
+    "Actual observed inherited duration/local deadline/clock_scope are recorded and checked. Namespacev2 is explicit; originalv1 failed evidence must remain separate."
+  ],
+  "activity": {
+    "static_text_diff": true,
+    "full_prior_runner_read": true,
+    "python_AST": false,
+    "python_import": false,
+    "numerical_execution": false,
+    "H": false,
+    "ref_change": false
+  }
+}
