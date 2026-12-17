@@ -1,7 +1,10 @@
 //! Main-child launch recovery. Generic failures never prove process absence.
 
+use std::cell::OnceCell;
+
 use codex_hepta_contracts::AgentId;
 use codex_hepta_fleet::AgentRecord;
+use codex_hepta_fleet::FleetSnapshot;
 
 use crate::ProcessDriver;
 use crate::Supervisor;
@@ -13,6 +16,8 @@ use crate::lease::read_lease;
 use crate::process_launch_witness::AcknowledgedLaunch;
 use crate::runtime::AgentRuntime;
 use crate::runtime::AgentSlot;
+
+pub(crate) type TickLaunchFleet = OnceCell<FleetSnapshot>;
 
 impl<D: ProcessDriver> Supervisor<D> {
     pub(crate) fn settle_launch_refusal(
@@ -100,10 +105,26 @@ impl<D: ProcessDriver> Supervisor<D> {
         &mut self,
         agent_id: &AgentId,
         slot: &mut AgentSlot<D::Process>,
+        launch_fleet: &TickLaunchFleet,
     ) -> Result<(), SupervisorError> {
         if slot.runtime.is_some() {
             return Ok(());
         }
+        // Use one validated fleet view for the common no-witness case. Reading
+        // the deterministic run root still uses the guarded witness reader.
+        // Cache only a successful fleet read. Errors remain per-agent faults,
+        // and a record absent from the snapshot falls back to a fresh read.
+        if launch_fleet.get().is_none() {
+            let snapshot = self.registry.load()?;
+            let _ = launch_fleet.set(snapshot);
+        }
+        if let Some(record) = launch_fleet.get().and_then(|fleet| fleet.agent(agent_id))
+            && crate::process_launch_witness::read(record.layout.run_root())?.is_none()
+        {
+            return Ok(());
+        }
+        // Never act on the cached observation. Revalidate current fleet state
+        // and read the witness again before acknowledging or settling it.
         let record = self.record(agent_id)?;
         let Some(witness) = crate::process_launch_witness::read(record.layout.run_root())? else {
             return Ok(());

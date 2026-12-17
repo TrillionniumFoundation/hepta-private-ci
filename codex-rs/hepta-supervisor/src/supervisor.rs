@@ -1220,17 +1220,38 @@ impl<D: ProcessDriver> Supervisor<D> {
 
     pub fn tick(&mut self, now: Instant) -> TickReport {
         let mut report = TickReport::default();
+        #[cfg(unix)]
+        let launch_fleet = crate::process_launch_settlement::TickLaunchFleet::new();
         for agent_id in self.agent_ids() {
-            report.faults.extend(self.tick_agent(&agent_id, now).faults);
+            report.faults.extend(
+                self.tick_agent(
+                    &agent_id,
+                    now,
+                    #[cfg(unix)]
+                    &launch_fleet,
+                )
+                .faults,
+            );
         }
         report
     }
 
     // Keep one complete owner transition and its fault recording under the caller's lock.
-    pub(crate) fn tick_agent(&mut self, agent_id: &AgentId, now: Instant) -> TickReport {
+    pub(crate) fn tick_agent(
+        &mut self,
+        agent_id: &AgentId,
+        now: Instant,
+        #[cfg(unix)] launch_fleet: &crate::process_launch_settlement::TickLaunchFleet,
+    ) -> TickReport {
         let mut report = TickReport::default();
         let result = self.with_slot(agent_id, |supervisor, slot| {
-            supervisor.tick_slot(agent_id, slot, now)
+            supervisor.tick_slot(
+                agent_id,
+                slot,
+                now,
+                #[cfg(unix)]
+                launch_fleet,
+            )
         });
         if let Err(error) = result {
             self.record_fault(agent_id, &error, &mut report);

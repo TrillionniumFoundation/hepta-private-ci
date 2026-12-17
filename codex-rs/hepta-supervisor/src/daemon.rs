@@ -296,6 +296,7 @@ async fn run_supervisord_inner_with_metrics(
                         .lock(SupervisorLockClass::Tick)
                         .await
                         .agent_ids();
+                    let launch_fleet = crate::process_launch_settlement::TickLaunchFleet::new();
                     for agent_id in agent_ids {
                         if tick_cancellation.is_cancelled() {
                             return;
@@ -303,7 +304,9 @@ async fn run_supervisord_inner_with_metrics(
                         let faults = {
                             let mut supervisor =
                                 tick_state.supervisor.lock(SupervisorLockClass::Tick).await;
-                            supervisor.tick_agent(&agent_id, Instant::now()).faults
+                            supervisor
+                                .tick_agent(&agent_id, Instant::now(), &launch_fleet)
+                                .faults
                         };
                         tick_state.observed_faults.fetch_add(faults.len() as u64, Ordering::Relaxed);
                         // Let control requests enter between complete owner transitions.

@@ -84,6 +84,33 @@ impl ProcessDriver for ToggleDriver {
 }
 
 #[test]
+fn idle_tick_checks_the_launch_witness_without_starting_or_rewriting() -> Result<(), SupervisorError>
+{
+    let fleet = TestFleet::new()?;
+    let control = FakeControl::default();
+    let now = Instant::now();
+    let (mut supervisor, _) =
+        Supervisor::recover(fleet.registry.clone(), control.driver(), config(), now)?;
+    let before = first_record(&fleet)?;
+    let witness = before
+        .layout
+        .run_root()
+        .join("supervisor-launch-attempt.json");
+    assert_eq!(supervisor.tick(now), TickReport::default());
+    assert!(!witness.exists());
+
+    let malformed = b"not a launch witness\n";
+    std::fs::write(&witness, malformed)?;
+    let report = supervisor.tick(now);
+    assert_eq!(report.faults.len(), 1);
+    assert_eq!(report.faults[0].agent_id, fleet.first);
+    assert_eq!(std::fs::read(&witness)?, malformed);
+    assert_eq!(first_record(&fleet)?.lifecycle, before.lifecycle);
+    assert_eq!(control.spawn_count(&fleet.first), 0);
+    Ok(())
+}
+
+#[test]
 fn actual_child_after_generic_error_stays_fenced_across_recovery() -> Result<(), SupervisorError> {
     let fleet = TestFleet::new()?;
     let owned = Arc::new(Mutex::new(OwnedTestChild::default()));
@@ -607,5 +634,151 @@ fn completed_handoff_does_not_adopt_or_remove_a_different_full_lease() -> Result
         assert_eq!(control.spawn_count(&fleet.first), 1);
         assert_eq!(control.counts(&fleet.first), (0, 0, 0));
     }
+    Ok(())
+}
+
+#[test]
+fn tick_sweep_rechecks_a_witness_created_between_owners() -> Result<(), SupervisorError> {
+    use std::os::unix::fs::PermissionsExt;
+
+    let fleet = TestFleet::new()?;
+    let control = FakeControl::default();
+    let now = Instant::now();
+    let (mut supervisor, recovery) =
+        Supervisor::recover(fleet.registry.clone(), control.driver(), config(), now)?;
+    assert_eq!(recovery, TickReport::default());
+    let launch_fleet = crate::process_launch_settlement::TickLaunchFleet::new();
+    assert_eq!(
+        supervisor.tick_agent(&fleet.first, now, &launch_fleet),
+        TickReport::default()
+    );
+    let cached = launch_fleet.get().expect("validated sweep snapshot").clone();
+    let before = fleet.registry.load_agent(&fleet.second)?;
+    let witness_path = before
+        .layout
+        .run_root()
+        .join("supervisor-launch-attempt.json");
+    assert!(!witness_path.exists());
+
+    let malformed = b"not a launch witness\n";
+    std::fs::write(&witness_path, malformed)?;
+    std::fs::set_permissions(
+        &witness_path,
+        std::fs::Permissions::from_mode(/*mode*/ 0o600),
+    )?;
+    let expected_error = crate::process_launch_witness::read(before.layout.run_root())
+        .expect_err("the new witness is malformed")
+        .to_string();
+    assert_eq!(
+        supervisor.tick_agent(&fleet.second, now, &launch_fleet),
+        TickReport {
+            faults: vec![crate::AgentFault {
+                agent_id: fleet.second.clone(),
+                message: expected_error,
+            }],
+        }
+    );
+    assert_eq!(std::fs::read(&witness_path)?, malformed);
+    assert_eq!(
+        fleet.registry.load_agent(&fleet.second)?.lifecycle,
+        before.lifecycle
+    );
+    assert_eq!(control.spawn_count(&fleet.first), 0);
+    assert_eq!(control.spawn_count(&fleet.second), 0);
+    assert_eq!(launch_fleet.get(), Some(&cached));
+    Ok(())
+}
+
+#[test]
+fn tick_sweep_revalidates_peers_before_resuming_refusal() -> Result<(), SupervisorError> {
+    let fleet = TestFleet::new()?;
+    let control = FakeControl::default();
+    control.reject_spawn_program(fake_program("hepta-agentd"));
+    let now = Instant::now();
+    let (mut supervisor, recovery) =
+        Supervisor::recover(fleet.registry.clone(), control.driver(), config(), now)?;
+    assert_eq!(recovery, TickReport::default());
+    let launch_fleet = crate::process_launch_settlement::TickLaunchFleet::new();
+    assert_eq!(
+        supervisor.tick_agent(&fleet.first, now, &launch_fleet),
+        TickReport::default()
+    );
+    let cached = launch_fleet.get().expect("validated sweep snapshot").clone();
+    let refused_command = command()?;
+    let refused = crate::durability::with_qualification_fault(
+        "launch_lifecycle.directory_sync",
+        ErrorKind::Other,
+        || supervisor.start(&fleet.second, refused_command, now),
+    );
+    assert!(refused.is_err());
+    let failed = fleet.registry.load_agent(&fleet.second)?;
+    assert_eq!(failed.lifecycle.lifecycle, AgentLifecycle::Failed);
+    let pending = crate::process_launch_witness::read(failed.layout.run_root())?
+        .expect("unacknowledged pre-creation refusal");
+    assert!(pending.before_creation());
+    assert!(!pending.completed());
+    assert_ne!(
+        cached.agent(&fleet.second).expect("cached peer").lifecycle,
+        failed.lifecycle
+    );
+    let witness_path = failed
+        .layout
+        .run_root()
+        .join("supervisor-launch-attempt.json");
+    let witness_before = std::fs::read(&witness_path)?;
+    let first = first_record(&fleet)?;
+    let original_manifest = std::fs::read(first.layout.agent_config())?;
+    std::fs::write(first.layout.agent_config(), b"invalid peer manifest\n")?;
+    let expected_error = fleet
+        .registry
+        .load()
+        .expect_err("fresh fleet admission must reject the peer")
+        .to_string();
+
+    // If cached admission lets acknowledgement start, this fault makes the
+    // error differ from the required peer-admission rejection.
+    let report = crate::durability::with_qualification_fault(
+        "launch_attempt.file_sync",
+        ErrorKind::PermissionDenied,
+        || supervisor.tick_agent(&fleet.second, now, &launch_fleet),
+    );
+    assert_eq!(
+        report,
+        TickReport {
+            faults: vec![crate::AgentFault {
+                agent_id: fleet.second.clone(),
+                message: expected_error,
+            }],
+        }
+    );
+    assert_eq!(std::fs::read(&witness_path)?, witness_before);
+    assert_eq!(
+        crate::process_launch_witness::read(failed.layout.run_root())?,
+        Some(pending)
+    );
+    assert_eq!(
+        fleet.registry.load_agent(&fleet.second)?.lifecycle,
+        failed.lifecycle
+    );
+    assert_eq!(control.spawn_count(&fleet.second), 0);
+
+    std::fs::write(first.layout.agent_config(), &original_manifest)?;
+    assert_eq!(
+        supervisor.tick_agent(&fleet.second, now, &launch_fleet),
+        TickReport::default()
+    );
+    assert!(
+        crate::process_launch_witness::read(failed.layout.run_root())?
+            .expect("acknowledged pre-creation refusal")
+            .settled_before_creation()
+    );
+    assert_eq!(
+        fleet.registry.load_agent(&fleet.second)?.lifecycle,
+        failed.lifecycle
+    );
+    assert_eq!(first_record(&fleet)?.lifecycle, first.lifecycle);
+    assert_eq!(control.spawn_count(&fleet.first), 0);
+    assert_eq!(control.spawn_count(&fleet.second), 0);
+    assert_eq!(launch_fleet.get(), Some(&cached));
     Ok(())
 }
