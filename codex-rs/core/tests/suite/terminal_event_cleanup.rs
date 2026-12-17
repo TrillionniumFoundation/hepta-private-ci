@@ -3,6 +3,7 @@ use std::sync::atomic::AtomicUsize;
 use std::sync::atomic::Ordering;
 use std::time::Duration;
 
+use codex_config::types::Personality;
 use codex_core::NotSubmittedReason;
 use codex_core::StartIfIdleSubmission;
 use codex_core::TurnInputRequest;
@@ -11,8 +12,11 @@ use codex_extension_api::ExtensionFuture;
 use codex_extension_api::ExtensionRegistryBuilder;
 use codex_extension_api::ThreadIdleInput;
 use codex_extension_api::ThreadLifecycleContributor;
+use codex_features::Feature;
 use codex_protocol::error::CodexErrorDetails;
 use codex_protocol::protocol::EventMsg;
+use codex_protocol::protocol::Op;
+use codex_protocol::protocol::ThreadSettingsOverrides;
 use codex_protocol::turn_input::TurnInput;
 use codex_protocol::user_input::UserInput;
 use core_test_support::responses;
@@ -147,4 +151,117 @@ async fn public_completion_survives_cancel_and_waits_for_real_idle_cleanup() -> 
     assert_eq!(gate.calls.load(Ordering::Acquire), 2);
     assert_eq!(responses.requests().len(), 2);
     Ok(())
+}
+
+enum SettingsSubmissionPath {
+    Plain,
+    WithTrace,
+}
+
+async fn settings_apply_after_public_completion(
+    path: SettingsSubmissionPath,
+) -> anyhow::Result<()> {
+    let server = responses::start_mock_server().await;
+    let response =
+        responses::mount_sse_once(&server, responses::sse_completed("settings-turn")).await;
+    let gate = Arc::new(FirstIdleGate::default());
+    let mut extensions = ExtensionRegistryBuilder::new();
+    extensions.thread_lifecycle_contributor(gate.clone());
+    let test = test_codex()
+        .with_config(|config| {
+            config.personality = None;
+            config
+                .features
+                .enable(Feature::Personality)
+                .expect("enable personality updates");
+        })
+        .with_extensions(Arc::new(extensions.build()))
+        .build_with_auto_env(&server)
+        .await?;
+    let started = test
+        .codex
+        .start_turn_if_idle(request("finish before updating settings"))
+        .await?;
+    let StartIfIdleSubmission::Started { turn_id } = started else {
+        panic!("settings fixture turn must be admitted: {started:?}");
+    };
+    tokio::time::timeout(Duration::from_secs(5), gate.entered.notified())
+        .await
+        .expect("the real idle callback must enter within five seconds");
+    assert!(test.codex.pending_turn_cleanup().is_some());
+
+    // Current public completion owns the cleanup wait. A caller cannot observe completion
+    // first and then submit settings into a still-running idle callback.
+    assert!(
+        tokio::time::timeout(
+            Duration::from_millis(30),
+            wait_for_event_match(test.codex.as_ref(), |event| {
+                matches!(event, EventMsg::TurnComplete(_)).then_some(())
+            }),
+        )
+        .await
+        .is_err()
+    );
+    gate.release.notify_one();
+    let completed = tokio::time::timeout(
+        Duration::from_secs(10),
+        wait_for_event_match(test.codex.as_ref(), |event| match event {
+            EventMsg::TurnComplete(event) => Some(event.turn_id.clone()),
+            _ => None,
+        }),
+    )
+    .await
+    .expect("public completion follows real idle cleanup");
+    assert_eq!(completed, turn_id);
+    assert!(test.codex.pending_turn_cleanup().is_none());
+
+    let op = Op::ThreadSettings {
+        thread_settings: ThreadSettingsOverrides {
+            personality: Some(Personality::Friendly),
+            ..Default::default()
+        },
+    };
+    let submission_id = tokio::time::timeout(Duration::from_secs(10), async {
+        match path {
+            SettingsSubmissionPath::Plain => test.codex.submit(op).await,
+            SettingsSubmissionPath::WithTrace => {
+                test.codex.submit_with_trace(op, /*trace*/ None).await
+            }
+        }
+    })
+    .await
+    .expect("settings submission remains within the original ten-second bound")?;
+    let applied = tokio::time::timeout(Duration::from_secs(10), async {
+        loop {
+            let event = test.codex.next_event().await.expect("settings event");
+            if event.id == submission_id {
+                let EventMsg::ThreadSettingsApplied(applied) = event.msg else {
+                    panic!("settings were not applied after cleanup: {:?}", event.msg);
+                };
+                break applied;
+            }
+        }
+    })
+    .await
+    .expect("settings update finishes within the original ten-second bound");
+    assert_eq!(
+        applied.thread_settings.personality,
+        Some(Personality::Friendly)
+    );
+    assert_eq!(
+        test.codex.config_snapshot().await.personality,
+        Some(Personality::Friendly)
+    );
+    assert_eq!(response.requests().len(), 1);
+    Ok(())
+}
+
+#[tokio::test]
+async fn plain_settings_apply_after_cleanup_and_public_completion() -> anyhow::Result<()> {
+    settings_apply_after_public_completion(SettingsSubmissionPath::Plain).await
+}
+
+#[tokio::test]
+async fn traced_settings_apply_after_cleanup_and_public_completion() -> anyhow::Result<()> {
+    settings_apply_after_public_completion(SettingsSubmissionPath::WithTrace).await
 }

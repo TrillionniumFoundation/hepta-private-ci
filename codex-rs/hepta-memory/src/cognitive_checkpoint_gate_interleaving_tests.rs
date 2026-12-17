@@ -112,7 +112,7 @@ async fn managed_read_only_adapter_cannot_reopen_or_fence_its_owner() {
     let view = crate::CognitiveStore::from_read_only_pool(
         fixture.store.observation_pool().clone(),
         fixture.store.owner_agent_id().clone(),
-        fixture.store.path.clone(),
+        fixture.store.path().to_path_buf(),
     );
     assert!(matches!(
         view.begin_write_transaction().await,

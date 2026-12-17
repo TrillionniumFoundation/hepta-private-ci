@@ -2,6 +2,7 @@
 
 use super::*;
 use crate::production_writer::owner_publication::CURRENT_ACK_SETTLEMENT_PAUSE;
+use pretty_assertions::assert_eq;
 
 #[tokio::test]
 async fn current_ack_cancelled_after_protocol_ack_fences_unknown_sql_settlement() {
