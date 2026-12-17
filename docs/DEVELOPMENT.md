@@ -590,21 +590,40 @@ The HIA migration follows the existing forty domain owners and execution
 boundaries. It preserves the product's public behavior while replacing complete
 called implementations. Component count is independent of domain completion.
 
-| Phase | Work | Exit condition |
-| --- | --- | --- |
-| HIA P0-A | Freeze source refs and PRs; select per-domain sources; build an independent recoverable object store | Every frozen ref is independently restorable; every retained or retired source has an exact identity and reason |
-| HIA P0-B | Establish runnable original behavior; remove proven unused inputs; keep active fixtures under explicit ownership | Baseline failures are attributed; current evidence and historical material have separate custody |
-| HIA P0-C | Lock the compiler, module ABI, numerical and I/O substrate | Clean builds and actual consumers pass current source-bound tests on the supported target |
-| HIA P1 | Port types, wire, objective and other pure computations | Production callers invoke HIA and preserve complete observable behavior |
-| HIA P2 | Port stores, operations, ledger, supervisor, agentd and servers | Transactions, upgrade, replay, duplicate delivery, cancellation, backpressure and crash recovery pass |
-| HIA P3 | Port learning, inference and external adapters | Numerical behavior, task quality, performance, device behavior and protocols are independently accepted |
-| HIA P4 | Switch CLI, UI, SDK, build, installation and release defaults; retire old business implementations | A fresh environment runs the intended HIA product, with the applicable platform matrix, rollback and performance requirements met |
+| Phase  | Work                                                                                                                                                            | Exit condition                                                                                                                      |
+| ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| HIA P0 | Freeze refs and PRs; select sources by domain; restore full backups; establish original behavior; repair ownership and CI failures; remove proven unused inputs | Each domain has one original behavior baseline, exact source identities, retained tests and independently restorable source objects |
+| HIA P1 | Continue the existing native HIA integration and qualify its components, actual consumers, both feature modes and merge candidate                               | Current sources pass their original gates and real product consumers execute the native implementations                             |
+| HIA P2 | Complete numerical and mathematical operations, module linking, ABI, memory, tasks and platform services                                                        | Declared compiler and runtime capabilities match native execution; compiler pin upgrades and clean builds are reproducible          |
+| HIA P3 | Port types, wire, codecs, validation, fixed-point arithmetic, parsing and pure Objective and Context logic                                                      | Protocol bytes, errors, boundaries, overflow, ordering and resource budgets preserve the original behavior                          |
+| HIA P4 | Move authority, operations, Memory/KG, ledger, artifacts and Prompt registry state ownership                                                                    | One active writer per domain; transactions, CAS, outbox, old data, cancellation, recovery and rollback pass                         |
+| HIA P5 | Port Neuron and NDU operators, Cells and Circuits, Bellman updates, weight editing, evaluation and plasticity                                                   | Independent numerical references, actual consumers, end-to-end tasks, retention and failed-update rollback pass                     |
+| HIA P6 | Port app-server, agentd, supervisor and fleet, sessions and tools, network and MCP, UI, SDK and browser interfaces                                              | Complete product flows, supported platforms, installation, upgrades, recovery and performance are qualified                         |
+| HIA P7 | Activate HIA defaults, migrate data, verify version rollback and retire replaced production implementations and branches                                        | All retained first-party production algorithms and state owners run in HIA; temporary Rust and Python owners are retired            |
 
 Source convergence, compiler/runtime work, domain implementation and product
 compatibility may proceed concurrently. Each durable domain keeps one active
 writer. Shared ABI, feature and registry edits are coordinated through one
 integration owner. Selected contributions are integrated with their actual
 consumers; unrelated branch trees are not mechanically overlaid.
+
+The first complete integration slice uses the existing read-only Memory retrieval
+and ranking path: Objective, authorized Memory/KG candidates, NDU/Neuron scoring,
+Context construction and output. Existing learning events feed the next artifact
+candidate through their authoritative owners. Comparative reads must not create
+duplicate writes or repeat external effects.
+
+Numerical kernels and end-to-end probes may use the existing Rust product hosts
+while the HIA substrate is developed. P6 qualifies their replacements and P7
+retires the temporary hosts. Numerical equivalence and migration compatibility
+are evaluated separately from improvements in learned task quality.
+
+Keep main as the formal product line and rewrite/hia-native as the temporary
+integration line. Retire a branch only after its source pins and selected behavior
+are accounted for and the complete source objects have been restored from an
+independent backup. Partial clones, ref lists and test evidence archives do not
+provide that recovery guarantee. Keep active source oracles and failed experiment
+evidence until their consumers and durable external custody have been verified.
 
 Current measurements belong in immutable external evidence bound to the exact
 source and executable. A behavior pass does not imply a performance pass.
