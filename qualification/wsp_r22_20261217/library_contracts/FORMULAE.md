@@ -63,6 +63,12 @@ For the declared finite neighborhood `N`, the algorithm enumerates every element
 * If the independent rank test reports inconsistent real equalities, there is no real solution and hence no F32 solution.
 * The chosen vector is optimal in `N` for the stated ordering. No global closest-lattice claim follows.
 
+The rank test treats every coordinate as free; it is a necessary precheck for the
+later masked search, not a proof that the fixed-coordinate problem is feasible.
+The API interprets `rows` and `rhs` after conversion to F64 and checks those stored
+values exactly. It does not preserve arbitrary input rational numbers through
+that conversion.
+
 For the three-coordinate example, the chosen row has squared norm
 
 \[

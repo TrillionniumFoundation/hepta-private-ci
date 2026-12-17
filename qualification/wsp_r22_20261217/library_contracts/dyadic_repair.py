@@ -27,10 +27,12 @@ def synthesize(initial, rows, rhs, mutable, radius=2, budget_squared=None, max_c
         raise ValueError("invalid linear constraints")
     if not all(np.all(np.isfinite(x)) for x in (initial, a, b)):
         raise ValueError("nonfinite input")
-    if not isinstance(radius, int) or not 0 <= radius <= 4:
+    if type(radius) is not int or not 0 <= radius <= 4:
         raise ValueError("radius must be an integer in 0..4")
+    if type(max_candidates) is not int or not 1 <= max_candidates <= 100000:
+        raise ValueError("max_candidates must be an integer in 1..100000")
     indices = tuple(mutable)
-    if not 0 <= len(indices) <= 8 or len(set(indices)) != len(indices) or any(not isinstance(i, int) or not 0 <= i < len(initial) for i in indices):
+    if not 0 <= len(indices) <= 8 or len(set(indices)) != len(indices) or any(type(i) is not int or not 0 <= i < len(initial) for i in indices):
         raise ValueError("mutable indices must be unique and in bounds; at most eight")
     if budget_squared is not None and (not isinstance(budget_squared, Fraction) or budget_squared < 0):
         raise ValueError("budget_squared must be a nonnegative Fraction")
