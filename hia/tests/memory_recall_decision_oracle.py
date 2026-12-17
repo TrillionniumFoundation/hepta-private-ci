@@ -62,7 +62,7 @@ def frozen_source():
     recall = sources[FILES[0]["path"]]
     marker = "#[cfg(test)]\nmod tests {"
     require(recall.count(marker) == 1, "ambiguous original recall test boundary")
-    typed_path = FIXTURES / "recall_original.rs"
+    typed_path = FIXTURES / "recall_original.rs.txt"
     require(typed_path.read_text() == recall.split(marker)[0],
             "typed recall oracle differs from the entire original implementation")
     bindings[str(typed_path)] = file_digest(typed_path)

@@ -12,6 +12,10 @@ doctest = false
 [lints]
 workspace = true
 
+[features]
+default = []
+hia-native = ["codex-hepta-memory/hia-native"]
+
 [dependencies]
 codex-utils-path-uri = { path = "../../utils/path-uri" }
 codex-utils-absolute-path = { path = "../../utils/absolute-path" }
