@@ -454,7 +454,17 @@ Rust 两项 subject 测试、no-default 示例构建和三个被改 Rust 文件�
 
 typed Campaign 接线保留旧严格 2-argv schema，增加固定 5-argv/profile/ELF pin 的显式 opt-in；10 项 metadata 资格通过，包括任意外层/内层 argv、错误 pin、cross-kernel 与资源 profile 改写的拒绝。这些是解析和绑定检查，**不是**新 owner/native/Campaign slot 执行。接线文件哈希变化会改变完整 Campaign 闭包，旧 v4 slot 必须使用原冻结闭包，不能凭 schema 兼容宣称可透明重放。
 
-当前续编请求处于 launch_unknown，不能认定编译已开始或未开始；同一 job 按只读方式对账。最新读取 ROG MemAvailable 约 10.01 GiB，低于已冻结续编要求的 14 GiB，swap 也几乎用尽。未强行降低 guard、清理他人任务或在另一主机重复该未决 build。前文 v4 合成链的成功仍成立，但它不等于新 F32 owner 的合成链已经成功。
+原 v3 续编请求处于 launch_unknown，不能认定编译已开始或未开始。同一 job 与 request digest 的一次正式 retirement 返回 **retirement_unknown，尚无确认的 future-launch fence**；旧请求仍不能重放，也没有用另一个 key 在别处重复 build。完整但非原子的一次 611 条进程清单没有观察到 compiler 进程，这不能证明历史无执行。最新 ROG MemAvailable 约 10.006 GiB，低于冻结的 14 GiB，swap 也几乎用尽。前文 v4 合成链成功仍成立，新 F32 owner/native/Campaign 链的资格调用仍是 0。详见 [原身份对账附录](https://github.com/TrillionniumFoundation/hepta-runtime/blob/937aeeb40f9cea652bf7577a0eddc6d8e3ec2e8a/experiments/weight/hia_f32_cohort_patch_20261217/HIA_OWNER_V3_RECONCILIATION_ADDENDUM.md)。
+
+### 10.5 当前 Agent 工具入口与完整子系统的距离
+
+本轮在 13:54:24 EST 捕获当前会话的 9 个模型/权重工具和 11 个 HIA 工具的完整公开合同；这次是目录审计，没有调用这些入口打开模型、修改权重或运行 HIA。
+
+已暴露的模型工具可以有界读取 tensor 目录、身份绑定的参数字节和 immutable snapshot；权重工具可以产生单 tensor 的 F32/F16/BF16 精确字节编辑 artifact、反向恢复 artifact，以及有界单层 F32 CPU forward。单 tensor patch 最多 1,024 项、文件最多 2 GiB，但没有共同多 tensor norm、完整 episode、NDU 目标或 alpha slot 参数。restore 生成父字节的独立 artifact，不切换在线模型。
+
+HIA 工具覆盖程序发现、上下文、Core/程序修改、验证、生成、评估和版本采用/回退。HIA program-generation rollback 与 checkpoint reverse-patch 是不同操作；程序 slice 不是神经电路因果证明。当前 h_hia_verify 的公开 refinement 范围为受限 unsigned-scalar、acyclic profile，本次 buffer/loop 字节内核没有取得该工具的机器码 refinement 回执。
+
+因此可以基于现有入口构建 REA 式 agent 工作流，但还需把全模型图、真实 episode、目标单位、一次性统计消费和异常恢复接在一起。当前工具目录没有专门命名的 cohort/NDU/Campaign 入口；这只描述本会话的暴露范围，不代表仓库无实现。完整合同与实现对应见 [MCP 能力映射](https://github.com/TrillionniumFoundation/hepta-runtime/blob/937aeeb40f9cea652bf7577a0eddc6d8e3ec2e8a/experiments/weight/hia_f32_cohort_patch_20261217/MCP_WEIGHT_CAPABILITY_MAP_ZH.md)。
 
 ## 十一、联合 Q/Belief 修复：如何把不可行诊断变成更小的编辑
 
@@ -612,13 +622,41 @@ Belief×Q 的根效用交互 `full−B−Q+charge_zero` 在 IID independent 为 
 
 新方法在同一 33 设计世界、196 个 head 参数、半径 4、逐组 Belief logit 信赖域 |d|≤1 中，同时求解 Belief 与 Q。使用 `tanh(z/2)` 的严格整数区间、误差项及全局 Taylor 上界 d²/10；两个相反 terminal 使用系数 2。固定 safe witness 后得到凸 QCQP，目标仍是最小化离 parent 的 head 距离。
 
-源、协议、输入与 numeric profile 在求解前远端冻结于 `03a24f9aa2851af72c3e0fca88e0771598ca7e7d`。唯一 SLSQP 调用用 5 次迭代、约 7.05 秒；总监督约 49.84 秒，峰值 RSS 438,940 KiB。head 范数从参考的 **0.10591779846 降至 0.07585931486**，下降约 28.38%。独立 192-bit 区间审计与 Fraction 核验覆盖全部 8,202 个中心、19,801 条比较、16,404 条 trust 与一条半径约束；38 个非负乘子给出该固定 QCQP 精确计算的原始—对偶 gap 上界 **1.68976640927×10⁻¹¹**，并非直接知道真实最优值后的误差。
+源、协议、输入与 numeric profile 在求解前远端冻结于 `03a24f9aa2851af72c3e0fca88e0771598ca7e7d`。唯一 SLSQP 调用用 5 次迭代、约 7.05 秒；总监督约 49.84 秒，峰值 RSS 438,940 KiB。head 范数从参考的 **0.10591779846 降至 0.07585931486**，下降约 28.38%。两方案还共同包含范数 0.49292910014 的 W1 编辑；合计范数实际是 **0.50418020369→0.49873212591，仅下降约 1.08%**。head 改善不能冒充全参数编辑范数下降 28.38%，也不表示修改坐标数减少。独立 192-bit 区间审计与 Fraction 核验覆盖全部 8,202 个中心、19,801 条比较、16,404 条 trust 与一条半径约束；38 个非负乘子给出该固定 QCQP 精确计算的原始—对偶 gap 上界 **1.68976640927×10⁻¹¹**，并非直接知道真实最优值后的误差。
 
 冻结候选后实际调用原 Actor 13,452 次，完成双 law 132 次全图价值遍历（66 次父基线、66 次候选）、53,808 次状态更新。全部动作位于共同 safe 集，各状态相对 parent 均不退步；122 个动作变化，470 个 state-law 改善。后者不是 470 个独立样本，也不是新分布检验。
 
 **新候选相对既有修复 reference，在每套 law 下有 2/33 个设计世界根收益下降、31 个相等、0 个上升。** 每套 law 改善状态由 reference 的 304 个降为 235 个。这是最小修改量目标允许的收益回退，不能把更小范数包装成质量更优。因此下一步的明确新问题是以 reference 完整价值为下限，再最小化参数距离，而不是继续只保 parent。原 v1 的源码、结果、负比较与一次执行身份全部保留。
 
 逐状态相对 reference，每套 law 均有 94 个退步、16 个改善、13,342 个相同；全 33 根均差分别为 −0.0078964655、−0.0082959769。只读缓存分析中的总体 Brier 略有改善，旧 368-state 世界则略退；参考 p 未单独保存，因此由原 q5 分数反推带 binary64 RN 假设的误差包络，没有追加 Actor，也不把重建概率说成原始 p 字。完整结果、负比较与独立证明检查见 [联合曲率 v1 证据](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/8a74670883350c097a27c40892ebb6b12c7772d8/qualification/wsp_checkpoint_graph_audit_20261217_77ebb/joint196_curvature_v1/)。
+
+### 13.3 参考价值下限的精确预检已完成
+
+针对 v1 允许损失既有修复收益的问题，v2 改用 reference 完整价值定义共同安全动作，并固定 reference 实际动作作为 witness。原 source、131 个实际输入文件、numeric profile 和协议先冻结于 `49c8ebba27428446bdb634e5a50a18d387d93b9f`。原始预检在 60 秒硬上限下完成，墙钟约 **23.76 秒**，**0 solver、0 Actor、0 新 world/seed、0 test 读取**。
+
+预检覆盖同一 33 设计世界、13,452 状态、66 套 law 图，26,904 条 reference Bellman 等式全部通过；8,202 组共同安全集合没有空集，组内 reference 动作均一致。新矩阵有 19,943 条比较约束，计入 trust 和半径后共 36,348 条。reference 在原始精确约束下可行，最小余量约 **2.32829393×10⁻¹⁰**。15 个组出现旧 parent 安全集合外的新安全动作：reference 后继改善使 continuation 动作更有利，安全集合不必单调缩小。
+
+原 18,970,360 B 预检完整 ZIP 已构造并记录 SHA，但随后执行环境断线，Library 上传失败。原 source/input 包已保存，原终局回执和汇总已在 Mac 与 Git 保留；没有将尚未恢复的完整矩阵说成已交付原件。新 fit 源码已修复并独立审过“先验全部输入字节，再 import vendor”的顺序，仍待实际环境资格和最终冻结。**目前 v2 尚未调用求解器、尚未产生候选。** 后续若原临时矩阵丢失，应把从已保存输入重建矩阵明确记为新的派生产物，不能冒充原原件。
+
+上述预检只证明 reference 满足这一个固定问题，不证明新最小范数候选一定改善 NDU，更不产生独立泛化结论。预检原件保留范围见 [终局回执与恢复说明](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/273f433afc6237e0bfaa2f7d9e2b34502c9ca0bd/qualification/wsp_checkpoint_graph_audit_20261217_77ebb/joint196_curvature_v2/offline_retained/)。
+
+### 13.4 先区分最优值、信息障碍与共享参数障碍
+
+对有限 DAG、有限合法动作和逐坐标单调的固定递归算子，可以逆拓扑求每条 law 的完整状态最优值 V*。它是已知图中无参数限制的基准，不是模型已经达到的值，更不是未知市场最优值。
+
+若同一实际输入组必须输出同一个动作，把组内所有状态及 law 的 oracle 最优动作集合求交。交集为空可严格排除“同时实现全部状态、各 law 的无约束最优值”。这不排除改善 parent，也不排除该参数族的折中最优。若同一个状态在不同 law 下已经冲突，应归因于目标/信息条件，不能全归因于表示容量。所有组交集非空后，还需判断同一套共享权重能否同时实现各组动作；局部分组兼容不保证共享线性 head 可实现。
+
+进一步定义一步 oracle 缺口 d(s,a)=V*(s)−Φ_a(V*)。单调性给出任意策略的实际 regret 至少为其所选动作的 d。同组不可避免的最坏 regret 下界为 min_a max_(s,law) d。只有加性递推才有根 regret 等于候选占用权重下的非负 d 之和；不可达状态冲突不阻断根最优，不能把全状态排除直接移作根值排除。
+
+对合法 reference 策略，其实际动作在所有规律的弱安全集合中；若分组完整且组内实际动作一致，共同弱安全交集必非空。这不能保证正 margin、曲率内近似或 norm cap 的 QCQP 可行，故仍需要上一节的精确预检。
+
+这些是本轮新推导，尚未执行 oracle 数值诊断。完整条件、反例和 regret 推导见 [最优值与表示障碍](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/5113c1787e73fbe3d53225a798326e56105405d6/qualification/wsp_checkpoint_graph_audit_20261217_77ebb/policy_geometry_ndu/Optimal_Value_And_Representation_Obstructions_ZH.md)。逐轮全状态/全部 law 不下降、至少一个值严格改善，在固定有限纯策略集合上只能接受有限次严格值改善；这并不限制失败提案次数或保证当前共享参数族的全局最优。只缩小权重范数而值不变的平台可以无限延续，应显式停止或检查已见策略。
+
+### 13.5 F64 科学结果不能直接迁到 HIA F32 编辑
+
+若隐藏表示和 head 同时改变，点积误差必须包含 |h|·ε_q、|q|·ε_h 和 ε_h·ε_q，再加实际乘加误差。Belief 的理想 tanh(z/2) 是 1/2-Lipschitz，但还须计入原、目标激活实现的误差；两个相反 terminal 的差需要两倍共同激活误差。
+
+因此目标动作 margin 要预留双方分数误差，且须重新固定 mask、tie、dtype、累加、FMA/TF32/FTZ 和激活语义。当前 F64 原约束约 10⁻¹¹ 的小余量不能由“F32 内核测试通过”自动保护。本轮没有实施目标 dtype 转换，没有用 F64 半字伪装 F32 元素，也没有让尚未资格的新 owner 消费该科学候选。目标部署前仍需目标真实 Actor 和完整递归值复核；PRICE Brier 的连续预测质量不能由 argmax 保持推出。
 
 ## 十四、下一步研究与阻塞
 
@@ -633,7 +671,7 @@ Belief×Q 的根效用交互 `full−B−Q+charge_zero` 在 IID independent 为 
 | HIA运行库 | 两个机器码统计内核、v4原生链、480次新F32内核调用与10项typed metadata资格 | 新F32 owner构建/实际链、dev全量发布测试、真实episode provider、大checkpoint与全HIA owner |
 | 云资源 | 尝试、失败链与fallback如实保存 | Kaggle认证、Colab原ledger reconciliation |
 
-研究重点已从“多训练几次”转为明确的目标与约束：对设计集要求至少保留已有 reference 的完整价值，联合编译 Belief/Q，独立核对数学界与原 Actor，再冻结新的外部检验。原 3,440 签名排除集和新增 Fresh128 曝光身份都必须保留；不能把已曝光 32 或 128 测试世界再次当成独立证据。
+研究重点已从“多训练几次”转为明确的目标与约束：对设计集要求至少保留已有 reference 的完整价值，联合编译 Belief/Q，独立核对数学界与原 Actor，再冻结新的外部检验。原 3,440 个已知签名与新增 128 个无重复签名合计 3,568 个已曝光身份，必须完整保留；不能把已曝光 32 或 128 测试世界再次当成独立证据。
 
 新 196 维编译器只编辑固定 hidden 上的 head；输入层更广的修改需要重新声明可写族、信赖域和 head×hidden 交叉误差界。公开方法中“可解释稀疏表”的架构启发也不能代替当前网络的因果验证。更大规模训练应在目标、可达性与实际数据就绪之后再做。
 
