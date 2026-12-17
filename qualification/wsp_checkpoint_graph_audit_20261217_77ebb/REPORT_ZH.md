@@ -17,6 +17,9 @@
 - 从保存的状态图和前向结果定位 READ−WAIT、终端 Belief 和后续传播的不同损失机制。
 - 在 HeptaRuntime 新增实际编译、实际执行的 HIA 配对效用统计门；证明当前真实 Q32 NDU 聚合器的单调性。
 - 为 HeptaTrader 新增显式 PRICE Brier 单位合同，完成 Python、真实 Rust native 和 Python→release binary 验证。原入口没有被静默重解释，也没有迁移生产默认调用。
+- 完成联合 Q147/Belief49 的两版凸约束与精确不可行性分析；进一步证明旧固定提交方向选择存在 Gordan 矛盾，定位到约束选择而不是笼统归因于整个网络容量。
+- 将必须提交方向的 Belief 修复改成最近父权重的凸 QP，取得全部 5,290 条固定 margin 约束的精确可行解；配套 Q 在 33 个设计世界的 13,452 个状态上通过完整双 law 验证，零状态退步、304 个状态改善。
+- 将原生 cohort 编辑与原 Campaign/HIA 验证实际接通，在隔离合成任务上完成原生修改、完整 episode、拒绝、恢复与损坏响应重试；源码和原始失败均已推研究分支。
 
 当前最有价值的路线，是把 GPT 用作结构诊断与程序规划器，再由真实张量、精确线性代数、完整策略验证和原生 artifact 管理执行。模型声称“理解了电路”不能替代因果干预或行为证据。
 
@@ -30,7 +33,7 @@
 
 当前 lineage 说明每个 episode 从 configured parent 开始，并在 job 间重置 optimizer。因此 114 个完成计数不能直接解释为同一模型连续累计训练 114 轮。本次没有逐一审计全部历史 job 原件。
 
-最新候选的 NO_FORWARD_TRIAL / NO_CONTINUOUS_OPEN_WINDOW_FITS 表示没有合适的前向窗口，不等于其模型质量已经失败。具体范围见 [现场证据](live_checkpoint/)和 [lineage 追加说明](live_checkpoint/TRAINING_LINEAGE_SCOPE_ADDENDUM.md)。
+最新候选的 NO_FORWARD_TRIAL / NO_CONTINUOUS_OPEN_WINDOW_FITS 表示没有合适的前向窗口，不等于其模型质量已经失败。具体范围见 [现场证据](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/254173071bc5d342c3e4db177205869274a27321/qualification/wsp_checkpoint_graph_audit_20261217_77ebb/live_checkpoint/)和 [lineage 追加说明](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/254173071bc5d342c3e4db177205869274a27321/qualification/wsp_checkpoint_graph_audit_20261217_77ebb/live_checkpoint/TRAINING_LINEAGE_SCOPE_ADDENDUM.md)。
 
 ### 2.2 权重身份
 
@@ -69,7 +72,7 @@
 
 **缺少完成证据不等于订单仍有效、从未成交或可以重发。** 本次没有 broker 查询、交易命令、journal 改写、服务重启或在线模型替换。也没有逐日重放过去 43 天，不能将当前根因说成整个期间的唯一原因。
 
-实际 readiness 消费当前 feed segments，旧 export 目录不是当前故障原因。历史 trainer 的资源 guard 本身不要求 live quote；未来 evaluator 则需要报价新鲜度、source proof 和完整窗口。因此数据故障、训练日历和主机资源须分别判断。来源与原函数 replay 见 [source_readiness_cause](source_readiness_cause/)。
+实际 readiness 消费当前 feed segments，旧 export 目录不是当前故障原因。历史 trainer 的资源 guard 本身不要求 live quote；未来 evaluator 则需要报价新鲜度、source proof 和完整窗口。因此数据故障、训练日历和主机资源须分别判断。来源与原函数 replay 见 [source_readiness_cause](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/254173071bc5d342c3e4db177205869274a27321/qualification/wsp_checkpoint_graph_audit_20261217_77ebb/source_readiness_cause/)。
 
 ## 三、最新 Weight-Space Programming 成果及采用方式
 
@@ -77,11 +80,11 @@
 
 | 工作 | 本项目可采用的部分 | 证据边界 |
 |---|---|---|
-| [Sparks of Weight-Space Programming](https://rikiyat.github.io/blog/weight-space-programming/) | GPT 读取源码/激活、定位低维编辑、生成可重放程序 | 作者报告 Qwen3.5-0.8B 编辑约 0.016% 权重，MATH 7.9→48.1；本次没有重跑其大模型成绩 |
-| [A Standard Library for Weight-Space Programming](https://arxiv.org/abs/2612.22773) 与 [wsp-toolkit](https://github.com/Exorust/wsp-toolkit) | 编辑原语、守卫、CLI/MCP/SDK | 固定源码并复现原语/测试，没有重跑论文全部 222 个 agent runs |
+| [Sparks of Weight-Space Programming](https://rikiyat.github.io/blog/weight-space-programming/) | GPT 读取源码/激活、定位低维编辑、生成可重放程序 | 作者报告 Qwen3.5-0.8B 编辑约 0.016% 权重，MATH-500 7.9%→48.1%；本次没有重跑其大模型成绩 |
+| [Weight-Space Programming Needs a Standard Library](https://arxiv.org/abs/2612.22773) 与 [wsp-toolkit](https://github.com/Exorust/wsp-toolkit) | 编辑原语、守卫、CLI/MCP/SDK | 固定源码并复现原语/测试，没有重跑论文全部 222 个 agent runs |
 | [WeightLoop](https://arxiv.org/abs/2611.07319) | 诊断、修改、验证循环 | 使用 ridge 与 L-BFGS，不能将整条方法称为完全无梯度 |
 | [WeightCode](https://arxiv.org/abs/2611.25476) | 保存可复用权重程序与诊断逻辑 | 采用来源绑定和程序重放思想 |
-| [REA 官方项目](https://github.com/morluto/rea) | 模型电路检查、追踪、干预与编辑工作台 | 它不是任意模型“最优权重”的单一求解公式 |
+| [REA 官方项目](https://github.com/morluto/rea) | 借鉴其通过 MCP/CLI 向 agent 提供逆向分析与可核验证据的工具架构 | 该项目实际面向软件、二进制、应用等对象；神经网络电路和权重编辑是本项目提出的类比扩展，不能冒充 REA 已提供的专用能力 |
 | [DriveSurgeon](https://arxiv.org/abs/2612.16385) | 同时评价失败修补和保留行为 | 未重跑其自动驾驶任务 |
 | [Edits Without Abilities](https://arxiv.org/abs/2611.39858) | 区分已有表示的可提取能力与缺失能力 | 用于检查代理指标和能力边界，没有借用作者成绩 |
 | [Exploring Weight-Space Programming](https://arxiv.org/abs/2611.09382) | 保留完整 agent 轨迹、失败和 no-edit | 不能只保存成功 delta |
@@ -124,7 +127,7 @@ $$
 
 所以单态增加 1 的请求在这个更大的可行集合里仍不可达。该结论将存储 F32 数值看作精确实数，并使用有向区间计算；没有覆盖整个未合并 FP32 图的任意重参数化。
 
-温度 T=2753449/1024，5/6 概率门要求 raw margin 约 4,327.64。raw logit 增加 1 不能解释成接近该概率门，也不能证明 ESCALATE 决策错误。详见 [neuron_act_audit](neuron_act_audit/)。
+温度 T=2753449/1024，5/6 概率门要求 raw margin 约 4,327.64。raw logit 增加 1 不能解释成接近该概率门，也不能证明 ESCALATE 决策错误。详见 [neuron_act_audit](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/254173071bc5d342c3e4db177205869274a27321/qualification/wsp_checkpoint_graph_audit_20261217_77ebb/neuron_act_audit/)。
 
 ### 4.3 解析结构中的冗余尺度
 
@@ -239,7 +242,7 @@ $$
 
 优先尝试过Colab，provider assignment在科学提交前消失；Kaggle此前三账户401。没有云端科学提交或抽取世界，实际为同冻结包的本地fallback。provider inventory无runtime，原native ledger仍RECONCILIATION_REQUIRED，未声称release完成。
 
-64个新世界现已全部曝光。后续排除目录应使用3376+64=3440项。结果见[fresh_results](fit53/fresh_results/)，实际环境见[cloud_attempt](fit53/cloud_attempt/)。
+64个新世界现已全部曝光。后续排除目录应使用3376+64=3440项。结果见[fresh_results](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/254173071bc5d342c3e4db177205869274a27321/qualification/wsp_checkpoint_graph_audit_20261217_77ebb/fit53/fresh_results/)，实际环境见[cloud_attempt](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/254173071bc5d342c3e4db177205869274a27321/qualification/wsp_checkpoint_graph_audit_20261217_77ebb/fit53/cloud_attempt/)。
 
 ### 7.3 第九个事前冻结的结构修复泛化失败
 
@@ -254,7 +257,7 @@ $$
 
 289个状态改动作，29770次Actor调用，约8.645 CPU秒。父模型前向/动作/价值与原八臂逐位匹配。
 
-该候选不通过新世界安全检验。旧世界证明仍成立，但不能推广到未覆盖世界。保留parent不是已经执行生产native rollback。详情见[extension_results](fit53/extension_results/)。
+该候选不通过新世界安全检验。旧世界证明仍成立，但不能推广到未覆盖世界。保留parent不是已经执行生产native rollback。详情见[extension_results](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/254173071bc5d342c3e4db177205869274a27321/qualification/wsp_checkpoint_graph_audit_20261217_77ebb/fit53/extension_results/)。
 
 ## 八、进一步把损失定位到权重与决策关系
 
@@ -305,7 +308,7 @@ $$
 
 分数严格满足 q_QB−q_Q−q_B+q_parent=0，但策略价值交互不为0。independent根交互均值+.005840602±.006018000 SE，32世界5正3负24精确0。110个状态在Q-only和Belief-only下均不改动作，合并才改动作。
 
-非线性发生在argmax及之后的状态占用。独立编辑的局部残差改善不能直接加成全局NDU收益。完整代码和分层见[posthoc_mechanism](fit53/posthoc_mechanism/)。
+非线性发生在argmax及之后的状态占用。独立编辑的局部残差改善不能直接加成全局NDU收益。完整代码和分层见[posthoc_mechanism](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/254173071bc5d342c3e4db177205869274a27321/qualification/wsp_checkpoint_graph_audit_20261217_77ebb/fit53/posthoc_mechanism/)。
 
 ## 九、NDU目标：单调性、单位修复和适用边界
 
@@ -313,7 +316,7 @@ $$
 
 当前native.py把−Brier_i/n与exp(−max(0,Δanchor_ms)/3600000)送进evaluate_recursive_utility，最后一行Δt=0。旧记录的utility约−.2492727675，不是本轮新评估。
 
-旧episode记录32条PRICE、64次PRICE更新，40条closed ACT、80次ACT更新、wall100.904秒；候选/parent Brier .9829791/.9836790，都是训练内统计。固定PRICE输出、行和时间，只改ACT不会改变这个utility request。
+旧episode记录32条PRICE、64次PRICE更新，40条closed ACT、80次ACT更新、wall100.904秒；候选/parent Brier .9829791/.9836790，都是训练内统计。固定PRICE输出、行和时间等数值输入，只改ACT不会改变该PRICE路径的数值效用。完整请求与receipt的身份还取决于数据、目标、结果摘要及其他上下文。
 
 ### 9.2 包括Q32舍入的单调性证明
 
@@ -339,7 +342,7 @@ $$
 | Q32首值 | −1580030169 | −1610612736 |
 | 效用 | −.3678794412408024 | −.375 |
 
-候选更早犯错，折扣后效用更差。该反例已通过实际新release binary的Python调用复核，但它是合成实现验证，不是checkpoint新质量成绩。证明见[ndu_monotonicity](ndu_monotonicity/)。
+候选更早犯错，折扣后效用更差。该反例已通过实际新release binary的Python调用复核，但它是合成实现验证，不是checkpoint新质量成绩。证明见[ndu_monotonicity](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/254173071bc5d342c3e4db177205869274a27321/qualification/wsp_checkpoint_graph_audit_20261217_77ebb/ndu_monotonicity/)。
 
 ### 9.3 修复PRICE的单位身份，保留历史receipt语义
 
@@ -359,7 +362,23 @@ release ELF为972192 B，SHA d6753ed6419004d378de89f0caf0ed526e1cd2df3f34e4bc97d
 
 源码已推[HeptaTrader 6a447c7b](https://github.com/TrillionniumFoundation/heptatrader/commit/6a447c7b41c984fb6b3dc6c43a4622e793b2ec67)。完整构建与调用证据已进入[HeptaTrader PR #543](https://github.com/TrillionniumFoundation/heptatrader/pull/543)。该版本修复的是目标身份入口，仍需把ACT、信息成本、Continuation Q与终局后果接入共同NDU目标。
 
+### 9.4 纯 ACT 编辑不能改变当前 PRICE-only NDU
+
+实际 Laya 图先产生 PRICE logits，再把四个 PRICE 置信特征与冻结 pooled hidden 拼接送入 ACT。源码使用 `softmax(logits.detach())`：scorer 改动可以前向影响 ACT，但 ACT loss 不会通过该置信特征路径反传到 scorer。
+
+只编辑 `act_head.2.A[1,64]` 和 `act_head.2.B[2,1]`，固定 PRICE 参数、编码输入、样本顺序、标签、anchors 与合法确定的求值语义，PRICE 子图的全部输入和计算保持相同，因此逐行 logits、Brier 和当前数值 NDU 严格不变。这是有限编辑的功能依赖结论，不局限于某点梯度为零；它也不意味着改变 ACT 后的未来采样、执行或交易收益不变。
+
+相反，联合修改 scorer 时必须重算 PRICE 和 ACT 的置信特征，不能沿用旧 ACT hidden 作为新候选的证据。ACT 接口本身是 ACT/ESCALATE，不是 Call/Put 或 BUY/SELL；Laya 图和 fit53 的 projected-belief 图不能混为同一模型。八份固定源码、六个现场张量和 legacy caller 逐字保持的实际核验，见 [PRICE/ACT 目标边界附录](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/254173071bc5d342c3e4db177205869274a27321/qualification/wsp_checkpoint_graph_audit_20261217_77ebb/price_act_objective_boundary/PRICE_ACT_OBJECTIVE_BOUNDARY_ZH.md)。
+
+### 9.5 测试发现修复与实际 CI 启动阻塞
+
+实际仓库测试脚本只自动发现 `laya_cell/tests` 中的相应模块。新增测试最初放在外层 `research/neuron_learning/tests`，已移到正确目录，并调整一处导入根路径；14 个测试方法的 AST 保持不变，移动后实际再运行全部通过。原 CI runner 未修改。
+
+GitHub 首次 job 154428845768 与同一提交的一次重试 154442463696 均未启动。实际 annotation 指向账户付款失败或 spending limit 需要提高，不能据此区分二者。没有测试步骤或日志并非本次源码失败的证据；本次未读取或修改 billing，也未修改 workflow 掩盖失败。原始 annotation、克隆传输失败和精确发布回读已保全，见 [CI 启动诊断](https://github.com/TrillionniumFoundation/heptatrader/blob/72b99a805d59e93dfb0ea01bfe56ae702896af3a/research/neuron_learning/qualification/price_brier_contract_v1_20261217_77ebb/ci_startup/CI_STARTUP_DIAGNOSIS_ZH.md)。
+
 ## 十、HeptaRuntime已实现什么
+
+### 10.1 固定样本的原生 HIA 配对效用门
 
 运行库原来已具备artifact patch/restore、cohort编辑、ridge/trust-region规划、固定行guard、native journal恢复与HIA Bellman组件。本次新增的是完整episode配对效用门，实际HIA整数内核与研究编排位于[0231e929](https://github.com/TrillionniumFoundation/hepta-runtime/commit/0231e929547583929f8a9d1bf488068773b73d97)。
 
@@ -377,26 +396,132 @@ fit53实数任务支持界是IID[−1.525,1]、OOD[−2.05,1]；binary64实现�
 
 当前部署工具目录只暴露部分weight能力。源码存在、隔离运行、MCP可调用、生产采用是不同状态。整个“自主理解—规划—编辑—验证—回滚”全HIA系统尚未闭合。
 
-## 十一、下一步研究与阻塞
+### 10.2 可选停止的 HIA e-process 内核
+
+另一个独立、面向未来协议的 HIA 内核已经实际编译并执行。设整数观测 q∈[−B,B]，阈值 G∈[0,B]，初始资本 C=2^k、接受阈值 T=2^(k+m)，递推
+
+$$
+S_0=C,\qquad
+S_i=\min\!\left(T+1,\left\lfloor\frac{S_{i-1}(B+q_i)}{B+G}\right\rfloor\right).
+$$
+
+在条件均值原假设 E[q_i|历史]≤G 下，这是非负超鞅；第一次 S_i≥T 的概率不超过 2^−m。完整整数域为 1≤B≤4096、0≤G≤B、k≥0、m≥1、k+m≤49，已证明全部允许域内整数乘法不溢出。精确枚举核验 224 个自适应原假设配置、45,308 次转换和 74,228 条条件期望不等式；实际 ELF 又完成 68,264 次 native/reference 对照，全部匹配。
+
+该内核没有普遍功效优势：q=−B 会永久归零，整数取整也可能阻滞小资本。其结果没有用于重新接受旧 checkpoint，更没有修改原 Hoeffding 协议。它只是统计算术组件，还需要认证完整 episode 流、既有 alpha 账本和真实评价器。证明、实现、边界反例及原生记录已推 [Runtime 4c68a0c9](https://github.com/TrillionniumFoundation/hepta-runtime/tree/4c68a0c961904d57d6d3366e8f9126486b28594e/qualification/ndu_paired_mean_eprocess_20261217_77ebb)。
+
+### 10.3 原生 cohort → Campaign → HIA → 恢复已实际接通
+
+新研究入口直接调用原 Rust cohort patch/restore、原事务与 artifact store；只新增只读 evaluation subject 和薄 CLI。Python adapter 绑定 operator 安装、全量基线/候选、目标和原 Campaign 计划，在原账本内保留 handoff，不创建第二份 alpha 预算。示例还正确转交原私有 `rea-model-worker` 入口，保留原 parser 限制和 framing。
+
+最终 v4 实测八组检查：46 次真实 owner 调用、3 次真实 HIA 调用（结果 [1,0,0]）、384 个固定配对比较、768 个完整策略 episode、1,024 次 F32 forward。五种在真实恢复已执行后损坏的响应，均按同一 restore 请求恢复确认，没有重新抽 seed 或评估。初始缺 fixture、受限内存编译失败、Cargo hard-link 安装拒绝、缺少私有 parser 入口等失败原件均保留。
+
+这些运行使用明确的六参数合成 provider，检验的是软件链路。当前 subject/transport 上限是 64 MiB，provider 自身还限定六参数映射及 8,192 B 输入；不能据此声称已支持现场 643 MB 的基础模型。它也没有公共 MCP 注册或生产激活，外层 `statistical_admission_passed` 恒为 false。源码已进入 [Runtime 研究 PR #477](https://github.com/TrillionniumFoundation/hepta-runtime/pull/477)，112 项远端 Git blob 和字节数已逐项核对。
+
+恢复语义必须精确：只有取得未通过或 `unknown_consumed` 的 gate 结果、且原 subject 回读稳定后，才执行确定的原生 restore。若 Campaign、持久化或 subject 回读直接抛异常，当前调用没有 finally 保证已经恢复；它不返回准入或恢复成功，必须按原请求和账本恢复确认。候选与恢复对象均为独立不可变 artifact，没有覆盖在线 incumbent。完整例外边界见 [RECOVERY_BOUNDARIES.md](https://github.com/TrillionniumFoundation/hepta-runtime/blob/ea660eb7ab4fa0d5da88c728e6cb8288c4ef876b/experiments/weight/cohort_ndu_integration_20261217/RECOVERY_BOUNDARIES.md)。
+
+Rust 两项 subject 测试、no-default 示例构建和三个被改 Rust 文件格式化已完成。仓库要求的全部 fmt/check/clippy/nextest 双 feature、release bins/examples 和其他 CI 测试仍单独跟进，不能用局部测试替代。该实现仍由 Rust owner、Python 编排与 HIA 算术共同构成，全 HIA owner 与真实任务 provider 仍是明确的实现距离。
+
+完整 dev 验证的访问阻塞已实际核查：当前 Runtime 配置的七个主机别名没有 dev；Mac 和 ROG 各自的既有 SSH 配置均保留字面 hostname=dev，使用严格 host-key 检查的只读连接均在 DNS 阶段退出 255。没有接触 dev 工具链或开始全量 gate，也没有修改 SSH/主机配置。原始回执已推 [dev-gates-ea660eb7](https://github.com/TrillionniumFoundation/hepta-runtime/tree/ffc70f39139c82578228cac5d5272d9a4d6a4bc8/experiments/weight/cohort_ndu_integration_20261217/dev-gates-ea660eb7)。
+
+## 十一、联合 Q/Belief 修复：如何把不可行诊断变成更小的编辑
+
+### 11.1 两版凸约束都没有产生设计集候选
+
+共同变换是将 W1 的 charges 输入列置零；随后仅编辑 Q147 与 Belief49，共 196 个 head 参数，head 增量半径为 4。该半径不包含共同的 W1 列删除。全部设计数据为 old 368 状态加先前 16 train、16 validation，共 33 世界、13,452 状态、8,202 hidden+mask 组，没有再次使用原 32 test。
+
+第一版对 continuation 与 terminal 比较使用全局 Lipschitz 上包络，第二版改为有向保守计算的 tanh 切线上包络；固定提交方向、tie 规则和其余约束保持。两版 Phase I 松弛分别为约 0.03019056、0.01969065，均取得半径内精确不可行证明。若线性约束为 Cδ≥d，存在 λ≥0 使
+
+$$
+L=\lambda^\top d>0,\qquad L^2>16\|C^\top\lambda\|^2,
+$$
+
+则半径 4 的任何 δ 都不可能满足该组约束。这里所有二进制系数按精确有理数校验，求解器状态本身不作为证明。该结论首先否定的是各自固定的凸内近似，不是全部非线性模型。
+
+数据诊断没有发现额外 hidden 碰撞：raw84+mask 与 hidden49+mask 分组数相同，且各组的两 law 共同安全动作交集均非空。因此，现有证据不支持把失败直接归咎于一定缺少某个新输入字段。来源见 [joint196_v1](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/254173071bc5d342c3e4db177205869274a27321/qualification/wsp_checkpoint_graph_audit_20261217_77ebb/fit53/joint196_v1/) 与 [joint196_v2](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/254173071bc5d342c3e4db177205869274a27321/qualification/wsp_checkpoint_graph_audit_20261217_77ebb/fit53/joint196_v2/)。
+
+### 11.2 固定动作选择本身存在无半径限制的矛盾
+
+在旧 chosen-action 规则下，5,887 条被选择的提交方向形成 signed-hidden 矩阵 A。精确重建找到 50 个严格正的 λ，满足 Σλ=1、Aᵀλ 的 49 个坐标全部为零。因此，将缓存 binary64 系数视为精确实数时，不存在使所有 Ab>0 的实数仿射 Belief 头：若存在，λᵀAb 必须为正，又必须等于零。
+
+这个 Gordan 矛盾与半径大小、正 margin 大小和 tanh 近似无关，直接否定原固定方向标签。50 个支持中有 24 个状态组允许其他安全动作，说明“固定选一个看似合理的安全动作”可能给共享 head 引入无谓矛盾。它没有证明所有安全动作选择都不可能，也没有证明模型整体缺乏所需能力。独立检查重新核验了 hash 绑定的矩阵和全部精确等式，见 [joint196_gordan](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/254173071bc5d342c3e4db177205869274a27321/qualification/wsp_checkpoint_graph_audit_20261217_77ebb/fit53/joint196_gordan/)。
+
+### 11.3 符号可行性与概率校准是两件事
+
+仅保留全部状态中只能安全提交一个方向的 5,290 个组，严格线性可分。第一份代数缩放的存在性向量距离父 Belief 为 1.206896，满足必要方向，却把概率范围压到约 [0.499786,0.500181]。设计集 independent law 的 Brier：train 从 0.215666 退到 0.249972，validation 从 0.221229 退到 0.249975。
+
+固定这份 Belief 后，Q147 的一次真实尝试完成 26,904 次 parent/carrier Actor 前向，但 19,801 条约束不可行。更强的精确 Farkas 重建得到 λ≥0、Cᵀλ=0，连去掉全部正 margin 后的加权右端项仍为正。这否定原 frozen-B、原 witness、固定系数按精确实数解释的线性系的任何 Q 解；没有产生 Q 候选或候选全图收益。Gordan/Farkas 结论没有未经舍入误差分析就扩张为任意浮点 dot 实现的执行证明。
+
+这一轮还修正了一个重要动作次序问题。若安全集合为 {STOP₀,SUBMIT₀,SUBMIT₁}、最高提交分数为 c、严格 margin 为 m，则对 unsafe continuation 的预声明 margin-witness 并集是 q≤max(0,c−m)。当 0<c<m 时，STOP 比最高分提交提供更弱且仍安全的约束。包含 6,083 个 singleton 组及 359 个固定安全动作组的必要子集，仍然只针对这份正 margin-witness 族；它不包含所有真实安全策略，例如 c>0 时，原 argmax 还可能在 c−m<q<c 处安全。该子集数值 Phase I 为零，但 61 行精确检查失败、范数也未通过；结果保持未判定，不能写成已证明可行。完整负结果和校准诊断见 [safeset_diagnostics](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/254173071bc5d342c3e4db177205869274a27321/qualification/wsp_checkpoint_graph_audit_20261217_77ebb/fit53/safeset_diagnostics/)。
+
+### 11.4 最近父权重的 Belief49 QP 已取得可验证的解
+
+对同一 5,290 条 signed-hidden 行，求解
+
+$$
+\min_b\frac12\|b-b_0\|^2,
+\qquad Ab\ge4m,\quad m=2^{-20}.
+$$
+
+约束保证提交分数超过指定 margin，因为 tanh(2m)≥2m−8m³/3>m。真正必要的方向条件仅为 Ab>0；这里的 4m 是一个更强的充分余量条件。一次凸 QP 两步迭代得到 ΔB 范数 **0.01619648035**，全部约束和半径按精确有理数通过。对任意 λ≥0，对偶下界为
+
+$$
+D(\lambda)=\lambda^\top(4m\mathbf1-Ab_0)
+-\frac12\|A^\top\lambda\|^2.
+$$
+
+原始固定 QP 的精确 primal-dual gap 上界约 **2.9681×10⁻¹²**，目标约 0.000131163。它证明该固定正 margin 问题的近最优可行性，不是整个安全策略族或全局 NDU 的最优性。源码、输入、向量 SHA 及冻结时刻在首次实际 Actor 求值前保存。
+
+该阶段总 CPU 约 3.39 秒，没有 Actor 调用、新世界或神经反向传播。更小参数距离不能代替校准改善；实际浮点 dot/tanh/argmax、配套 Q 和完整双 law 控制价值都由下一阶段单独检查。
+
+独立检查重新绑定全部 5,290 行及其 9,180 个成员状态、四个非零对偶乘子，并逐 Fraction 复算原始/对偶目标和 gap 分解，全部通过。强凸性还将候选到该固定 QP 唯一最小点的距离限制在 2.437×10⁻⁶ 内。数值求解使用的额外 2⁻³² tightening 并非严格全部满足，其最小 slack 约 −4.08×10⁻¹⁷；这不影响已精确通过的原始 4m 约束，但不能把辅助紧化也写成精确满足。方法、冻结和独立检查见 [closest_belief](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/254173071bc5d342c3e4db177205869274a27321/qualification/wsp_checkpoint_graph_audit_20261217_77ebb/fit53/closest_belief/)。
+
+### 11.5 四格设计消融首次通过完整双 law 验证
+
+随后冻结 2×2 消融，分别改变 Belief 选择和 safe-witness 规则。旧失败格直接引用原件，新三格各最多一次 LP 和一次 QP；只有原始约束与半径的精确检查通过，才冻结完整候选并运行完整 Actor 和双 law 全状态价值。
+
+| Belief | witness 规则 | 结果 |
+|---|---|---|
+| 原存在性向量 | 最高当前分数 | 复用原精确不可行结果，没有重跑 |
+| 原存在性向量 | 按动作次序与最坏余量选择 | 仍取得剩余半径内精确不可行证明 |
+| 新近父向量 | 最高当前分数 | 精确约束、真实 Actor、全部状态与两 law 均通过 |
+| 新近父向量 | 按动作次序与最坏余量选择 | 同样通过，最终完整候选字节与上一格完全相同 |
+
+因此，本轮可行性的变化来自固定 Belief 的改变，动作选择规则没有改变最终候选。按预声明同值排序选 `closest_highest`，其候选 SHA 为 `b7a831c5cf7f0e76c0e4cbe87735ca7af134d35451d1aa9ebf9245cf94656870`。它与父模型的 head 增量范数为 **0.10591779846**；共同 W1 charges 列删除另计。
+
+两格成功候选各自实际改变 156 个动作。在全部 13,452 个设计状态中，两 law 都是 **0 个价值退步、304 个价值改善**；33 个起始状态中都是 **0 个退步、9 个改善**。设计世界等权的平均 root 增量为 independent +0.04697042645、learned +0.04594129714。两次验证运行不等于两份独立模型或统计样本。
+
+校准并非全指标改善：independent train Brier 从 0.21566606559 轻微退到 0.21567993132；validation 则从 0.22122933784 改善到 0.22119823995。完整结果保留该微退，且这些描述性校准指标未参与本轮候选选优。
+
+本轮新增 13,452 次 carrier 前向、26,904 次候选前向、198 次全图价值计算（80,712 次状态值更新），CPU 51.48 秒、墙钟 52.49 秒。旧 parent 和旧 carrier 使用原 hash 绑定缓存，未计作新增前向。输出约 15.20 MB，资源监督正常退出；没有新 seed/world，也没有原 32 test 读取。**这是设计集上的完整通过，独立泛化结论仍待新协议。** 冻结协议、源码、全部三格 solver 结果和汇总见 [四格消融完整公开证据](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/254173071bc5d342c3e4db177205869274a27321/qualification/wsp_checkpoint_graph_audit_20261217_77ebb/fit53/factorial_safeset/)。
+
+### 11.6 配套 Q147 也取得独立原始—对偶误差界
+
+对已经冻结的 `closest_highest`，独立核验固定 Belief、固定 witness、原始 19,801 条线性约束的最小距离 QP。全部原约束用 Fraction 重算通过；冻结候选的 Q147 与 Belief49 参数字逐项匹配。一次 NNLS 在预声明的 38 个近活跃行上构造非负对偶乘子，不改变候选。
+
+原始目标为 0.005478127027423062，对偶下界为 0.005478126203503294，精确 gap 约 **8.2392×10⁻¹⁰**，约为原始目标的 1.5040×10⁻⁷。gap 恒等分解和全部输入绑定经过独立检查；强凸性给出到该固定多面体唯一最优点的距离向外上界 **0.000040593589858116376681**。
+
+这证明求解器已经接近这一个固定 QP 的最优解；改变安全 witness、Belief 或输入层会改变可行域，因此不能将其当作联合 196 参数、所有安全策略或 NDU 的全局最优证明。本核验耗时约 8.34 秒，没有新 Actor、world、熵或训练。原源码、冻结、结果与独立审阅见 [Q147 对偶界](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/e78c168250bf740ac515b98352dcf2bf80972036/qualification/wsp_checkpoint_graph_audit_20261217_77ebb/fit53/q147_dual_bound/)。
+
+## 十二、下一步研究与阻塞
 
 | 事项 | 已完成 | 剩余条件 |
 |---|---|---|
-| 真实checkpoint与训练身份 | 字节、图、历史lineage范围核验 | 新未来数据与完整评估窗口 |
+| 真实checkpoint与训练身份 | 字节、图、历史lineage范围核验 | catch-up缺完成证据、gateway/feed/readiness仍需恢复确认；新未来数据与完整评估窗口 |
 | 解析算子 | CTMC/Reset数值核对、尺度自由度证明 | 更广域实现与浮点边界 |
-| 权重可达性 | ACT范数/保留界、旧动作冲突 | 表示层与联合Q/Belief可行域 |
-| 结构修复 | 旧世界完整状态保值 | 已冻结新世界检验失败，需新方法 |
+| 权重可达性 | ACT范数/保留界、固定动作或witness族的Gordan/Farkas精确排除、近父Belief QP与配套Q | 新分布、其他可编辑参数族及更广域执行语义 |
+| 结构修复 | 旧世界保值；完整保留此前泛化失败；新候选通过33设计世界的实际全图验证 | 新独立世界检验，不能重复使用已曝光test选模 |
 | 质量比较 | 同子空间exact/gradient、随机与模块消融 | 完整训练基线及充分资源/未来任务对照 |
 | NDU | scalar Q32单调性、PRICE单位显式入口 | ACT/成本/终局统一目标与分支适配 |
-| HIA运行库 | 真正机器码统计门 | 既有owner/campaign路径与部署目录完整连接 |
+| HIA运行库 | 两个真实机器码统计内核；原生owner/Campaign/handoff合成验证 | dev全量发布测试、真实episode provider、大checkpoint与全HIA owner |
 | 云资源 | 尝试、失败链与fallback如实保存 | Kaggle认证、Colab原ledger reconciliation |
 
-联合196维的下一步研究，首先在已暴露设计数据上检查可行性。对固定安全动作，Continuation Q之间比较为线性；与±tanh(z/2)的比较可用全局1/2-Lipschitz上界，终端动作可用指定logit区间上的凹函数下弦。这些给出凸内近似，必须保留实际tie规则；保守约束不可行不等于整个非线性编辑族不可行。求解器状态也不能替代精确分离不等式或真实Actor验证。
+已完成的四格设计消融把 Belief 改进与动作选择规则分开，取得一份完整通过的固定候选。下一步将在全部 arm、样本数、比较目标和统计解释冻结后产生新的测试世界；旧 holdout 的失败原件继续保留，不再拿其作为修补后候选的独立泛化证据。
 
 新的候选必须先冻结，再使用排除全部3440已知签名的新世界。已曝光32测试世界可用于诊断，但不能继续作为修补后的独立泛化证据。更大规模训练应等目标和可达性问题明确后进行。
 
-## 十二、发布与证据
+## 十三、发布与证据
 
-研究目录位于qualification/wsp_checkpoint_graph_audit_20261217_77ebb；[CI PR #8604](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8604)保持完整增量与负结果。80个新增公开文件已核远端Git blob与字节数，README和后续源文件另逐字回读。原始checkpoint、states/graphs、激活和候选delta保留在私有证据，不在公开文件中。
+研究目录位于qualification/wsp_checkpoint_graph_audit_20261217_77ebb；[CI PR #8604](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8604)保持完整增量与负结果。各次公开发布均按 manifest 核对远端 Git blob、字节数或逐字内容。原始 checkpoint、states/graphs、激活和候选 delta 保留在私有证据，不在公开文件中。[Trader PR #543](https://github.com/TrillionniumFoundation/heptatrader/pull/543)保存单位合同及真实 native 验证，[Runtime PR #477](https://github.com/TrillionniumFoundation/hepta-runtime/pull/477)保存原生编辑与完整 episode 验证的接线实现。
 
 执行环境两次中断期间，使用此前Library原件、Git固定提交和Mac/ROG持久副本保全。恢复文件按原SHA核对；没有把重新生成的代码说成原字节，也没有把已有实验重复计作新结果。
 

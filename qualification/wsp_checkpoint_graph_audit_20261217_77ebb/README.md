@@ -15,6 +15,11 @@ Research date: 2026-12-17 (America/New_York). This directory preserves the compl
 7. Posthoc occupancy decomposition locates 73.4% of the joint exact candidate's negative root contributions in WAIT-to-READ switches. Terminal Belief sign errors cannot be fixed by changing only the 147 Continuation-Q coordinates.
 8. The actual signed-Q32 scalar NDU recursion is monotone in continuation on its declared domain, including ties-to-even rounding and clipping. Applying this property to a complete control DAG still requires a common target and monotone branch aggregation. The legacy PRICE caller's Brier values also expose a mismatched historical Huber/return unit label; a separately versioned contract has passed Python/native/wire qualification in [HeptaTrader PR #543](https://github.com/TrillionniumFoundation/heptatrader/pull/543).
 
+9. Joint Q147/Belief49 sufficient constraints failed in two successive frozen designs. Exact separation, Gordan and Farkas arguments identified contradictions in fixed witness choices; they do not prove every safe policy impossible.
+10. The nearest-parent Belief QP satisfies all 5,290 original margin constraints and has an independently checked primal-dual gap of about 2.9681e-12. A subsequent frozen 2×2 Belief/witness ablation produced one unique candidate passing all 13,452 design states under both laws: zero declines, 304 improvements and 9 of 33 improved roots. Both successful cells have identical candidate bytes. These are design-set outcomes, pending new independent evaluation.
+11. The selected fixed-B/fixed-witness Q147 QP now has an independent exact feasibility check and gap bound of 8.2392e-10. This is not a joint-head or global-NDU optimum.
+12. Finite ACT-only edits provably leave the current fixed-data PRICE-only numerical objective unchanged. A separate native cohort/Campaign/HIA research path completed synthetic edit, evaluation and restoration checks; its production and full-release boundaries remain explicit.
+
 ## Evidence map
 
 | Directory | What it establishes |
@@ -28,6 +33,14 @@ Research date: 2026-12-17 (America/New_York). This directory preserves the compl
 | [fit53/posthoc_mechanism](fit53/posthoc_mechanism/) | Saved-array-only loss decomposition, terminal obstruction and full strata |
 | [ndu_monotonicity](ndu_monotonicity/) | Source-bound Q32 monotonicity proof, finite-DAG conditions and counterexamples |
 | [fit53/future_cost_ledger](fit53/future_cost_ledger/) | Future-only cost serialization fix, unchanged scientific AST checks and old-fixture qualification |
+| [price_act_objective_boundary](price_act_objective_boundary/) | Exact dependency and objective boundary for actual PRICE/ACT adapters |
+| [fit53/joint196_v1](fit53/joint196_v1/) and [joint196_v2](fit53/joint196_v2/) | Frozen sufficient-constraint failures and exact norm separation |
+| [fit53/joint196_gordan](fit53/joint196_gordan/) | Fixed sign-choice infeasibility without a radius bound |
+| [fit53/safeset_diagnostics](fit53/safeset_diagnostics/) | Safe action intersections, calibration and fixed-B constraint failures |
+| [fit53/closest_belief](fit53/closest_belief/) | Nearest-parent Belief QP, freeze and independent dual verification |
+| [fit53/factorial_safeset](fit53/factorial_safeset/) | Frozen 2×2 design ablation, full original Actor and both-law results |
+| [fit53/q147_dual_bound](fit53/q147_dual_bound/) | Independent selected-Q147 feasibility and primal-dual gap |
+| [fit53/fresh_holdout_support_review](fit53/fresh_holdout_support_review/) | Source-bound binary64 fee envelope and proposed fixed-blacklist sampling proof; no new quality run |
 | [fit53/cloud_attempt](fit53/cloud_attempt/) | Actual Colab lifecycle, failed-before-science scope and unresolved native ledger reconciliation |
 
 ## Exact scope of the fresh experiment
@@ -56,6 +69,9 @@ The separately published runtime work includes an actual HIA integer statistical
 - [HIA paired complete-episode utility gate, 0231e929](https://github.com/TrillionniumFoundation/hepta-runtime/commit/0231e929547583929f8a9d1bf488068773b73d97)
 - [WSP toolkit and 24-seed numerical reproduction, 8d2cb616](https://github.com/TrillionniumFoundation/hepta-runtime/commit/8d2cb6168d03ab03a3a0fc525342efef29c478e8)
 
+- [Native HIA optional-stopping e-process arithmetic, 4c68a0c9](https://github.com/TrillionniumFoundation/hepta-runtime/commit/4c68a0c961904d57d6d3366e8f9126486b28594e)
+- [Original native cohort owner → Campaign → HIA research integration, PR #477](https://github.com/TrillionniumFoundation/hepta-runtime/pull/477)
+
 The HIA machine-code kernel passed 11,007 native/reference comparisons and behavioral/campaign checks. Its Python assembler and research orchestration are explicit. This is not a claim that the whole agent planner, tensor editor, model evaluator, MCP route and deployment path have become self-hosted HIA.
 
 ## Reproduction and remaining gates
@@ -64,4 +80,5 @@ Use the actual fixed source package and matching private inputs for exact replay
 
 Colab was attempted first. Assignment disappeared before any scientific submission. The same frozen scientific package ran locally on CPU, with 68.043 seconds total outer wall time. Provider inventory later showed no runtime, while the native ledger remained RECONCILIATION_REQUIRED. No cloud scientific success or completed release is claimed.
 
-Remaining work includes recovering actual fresh evaluation data, coupling ACT/information costs/terminal outcomes to a common NDU objective, testing a sufficient joint Q-and-Belief edit family, new independently frozen evaluation, and complete native ownership/deployment routing. Existing negative results and exposed worlds must remain part of that work.
+Remaining work includes recovering actual fresh evaluation data, coupling ACT/information costs/terminal outcomes to a common NDU objective, new independently frozen evaluation of the design-qualified joint Q-and-Belief candidate, a real episode provider, full dev-host release gates and complete HIA ownership/deployment routing. The integrated cohort qualification uses a synthetic six-parameter F32 model; it is not a market or Hepta Neuron quality result. Existing negative results and exposed worlds must remain part of that work.
+

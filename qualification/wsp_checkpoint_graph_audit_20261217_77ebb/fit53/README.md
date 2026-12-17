@@ -13,6 +13,17 @@ The historical report and README_PUBLICATION.md preserve the state at their orig
 7. Read-only posthoc mechanism analysis of saved arrays. No new Actor calls, seeds or edited models.
 8. Future-only cost-ledger patch, qualified on the previously exposed old fixture. Original scientific outputs and original source hashes were not retroactively modified.
 
+9. Two frozen joint196 sufficient-constraint designs and exact infeasibility diagnostics, followed by fixed-choice Gordan/Farkas analysis.
+10. Safe-set and calibration diagnostics retaining the failed broad sign-only Belief and fixed-B Q attempts.
+11. Nearest-parent Belief49 QP with an independent exact primal-dual verification.
+12. Frozen 2×2 Belief/witness design ablation. One unique candidate passes all 33 design worlds, 13,452 states and both laws; two successful cells share identical bytes.
+13. Independent fixed-B/fixed-witness Q147 dual bound. All 19,801 original rows pass; gap about 8.2392e-10, without model edits or new scientific samples.
+14. Source-bound support and conditional rejection-sampling review for a proposed independent 128-world experiment. This entry records proof preparation, not a completed fresh experiment.
+
+## Current design result
+
+See [factorial_safeset](factorial_safeset/), [closest_belief](closest_belief/) and [q147_dual_bound](q147_dual_bound/). Independent-law design mean root gain is +0.04697042645 and learned-law gain is +0.04594129714. Both laws have zero state/root declines, 304 improved states and 9 improved roots. Training-state Brier slightly worsens; the complete calibration table is retained. Do not treat these exposed design worlds as a new holdout.
+
 ## Source layout
 
 methods/ contains exact source copies; protocol/ contains original freezes and source identities. The actual v3 wrapper is methods/cloud_run.py (SHA256 e549da9c76bbb1570c5c85b8995c6874c8e98107e0e61890c2a42331c810016c). The unchanged original experiment is methods/run_experiment.py (SHA256 216eb7c6b3db086ac328823103dc96f594900d2919d7ddebf17168e80cb29964).
@@ -26,3 +37,4 @@ The frozen extension protocol is preserved both at EXTENSION_FROZEN.json and pro
 All 64 new physical signatures are now development-exposed. Add the saved append-only appendix to the old 3,376-entry catalogue for 3,440 known signatures. Do not use a repaired candidate's results on these worlds as an independent future test.
 
 The public allowlists exclude checkpoints, raw states/graphs, activations, candidate deltas and optimization matrices. posthoc_mechanism/PUBLIC_MANIFEST.json governs that analysis; the larger private MECHANISM_RESULTS.json is deliberately omitted.
+
