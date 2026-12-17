@@ -1,0 +1,52 @@
+{
+  "review_kind": "independent_static_mathematical_and_source_review",
+  "reviewer": "control_theory",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "examined": [
+    {
+      "name": "strict_intervals.py",
+      "bytes": 12547,
+      "sha256": "c946e41089631e26c7ed7943d651fcfd336ac129ace8822ca930b4b6da709f0d",
+      "git_blob": "44ce191bc6aa9abd3ad7816218f32cae67a0b1bc",
+      "lines": 324,
+      "scope": "entire source read"
+    },
+    {
+      "name": "positive transition row module (candidate repository filename assigned by parent)",
+      "bytes": 10980,
+      "sha256": "165c1509b25bb4fe740cb3920f6c5fa82e609f5e2f2cafe55cb6e28a32a67897",
+      "git_blob": "c3e5c74bf0b0dd675aad08f984d28cd745a5e6c8",
+      "lines": 260,
+      "scope": "entire source read"
+    }
+  ],
+  "primary_reference": {
+    "url": "https://docs.python.org/3.12/library/decimal.html",
+    "read_scope": "Python 3.12.16 Decimal documentation: exact construction, local contexts, directed rounding, exp/ln, full-precision sqrt, next_minus/next_plus and exact copy_negate.",
+    "role": "Documents the arithmetic implementation contract; this review does not independently prove CPython/libmpdec or hardware correctness."
+  },
+  "checked": [
+    "Interval normalization and all basic operations use explicit local contexts with outward directions; negation uses exact copy_negate rather than ambient-context unary minus.",
+    "Exact scalar conversion and from_bounds preserve endpoint ordering before rounding; floats and booleans are not admitted as exact scalar inputs.",
+    "Monotone exp/ln/sqrt endpoints expand the correctly rounded nearest result to adjacent representable values, with mathematically justified nonnegative clipping for exp/sqrt.",
+    "The exact Machin alternating sums enclose pi; reciprocal normalization reverses positive interval endpoints through the generic directed division.",
+    "The normal-CDF series recurrence equals x^(2k+1)/(2^k*k!*(2k+1)); its omitted term bounds the signed integral Taylor remainder without assuming early terms decrease.",
+    "Fixed degree bands, Mills at 10, negative symmetry and whole-argument endpoint evaluation all produce mathematical outer enclosures subject to the Decimal implementation contract.",
+    "CDF metadata distinguishes analytic remainder from total returned interval width. The 12,208-call and 4,712,288-summed-term caps are explicit upper work budgets, not measured cost.",
+    "KernelRow encloses the entire input-gap interval before evaluating m, q, normal arguments and image exponentials; it does not assume composite m(g) or normal arguments are monotone.",
+    "Low-bin and high-bin Gaussian differences use the correct image indices n and n-1 and offsets; bins crossing the barrier are split.",
+    "The plus-count probability is F(g)-F(g+7b), representing counts 1 through 7. Weighted final marginals optimize against these unweighted probabilities and do not impose probability normalization on payoff-weighted M.",
+    "The exact Fraction boxed-row linear program uses the smallest feasible retained mass for nonnegative lower children and the largest feasible retained mass for upper children, followed by correctly ordered capacity allocation.",
+    "Independent whole-interval retained group masses constrain individual gap bins; impossible box/mass intersections fail instead of being silently normalized."
+  ],
+  "remaining_scope": [
+    "The supplied arithmetic module and its internal context must remain unchanged by callers. Frozen Interval endpoints alone do not prevent external mutation of module globals.",
+    "No AST parse, import, Decimal arithmetic, CDF evaluation, quadrature, RNG, model call or scientific trial was executed in this review.",
+    "A directed interval can be too wide to decide a candidate's value. No positive-gain or global-policy optimality claim follows from static correctness.",
+    "This review covers the primitive and row layer only. Full factor-graph aggregation, one-time global tail addition, source loading and execution resource enforcement require their own review.",
+    "The exact-real candidate is distinct from the previously frozen floating-point teacher training trial."
+  ],
+  "static_blocking_findings": [],
+  "status": "no_remaining_static_mathematical_blocker_in_examined_candidates",
+  "execution_performed": false
+}
