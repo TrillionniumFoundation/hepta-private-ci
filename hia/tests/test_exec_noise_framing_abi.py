@@ -10,7 +10,7 @@ import struct
 import traceback
 
 ROOT = Path(__file__).resolve().parents[2]
-EXPECTED_SOURCE = "72eecfe45d4ebdb33f8091a44b110bc2b31e058379c125f5fdfb5f1984b8e280"
+EXPECTED_SOURCE = "5b6fd44e956b82bcf311f80222abf434b7a25114a9edbcc3b463c75fe7b25583"
 
 def require(value, message):
     if not value:

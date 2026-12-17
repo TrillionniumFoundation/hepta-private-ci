@@ -52,7 +52,11 @@ async fn prepare_indeterminate(store: &DurableOperationStore, intent: &Operation
         "UPDATE operation_ledger SET state = 'indeterminate', indeterminate_digest = ?,
          revision = revision + 1, updated_at_ms = ? WHERE scope_id = ? AND operation_id = ?",
     )
-    .bind(Digest32::of_bytes(b"unresolved terminal fixture").as_array().as_slice())
+    .bind(
+        Digest32::of_bytes(b"unresolved terminal fixture")
+            .as_array()
+            .as_slice(),
+    )
     .bind(now)
     .bind(intent.scope_id.as_str())
     .bind(intent.operation_id.as_str())

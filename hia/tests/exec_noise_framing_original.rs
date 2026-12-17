@@ -15,9 +15,15 @@ mod original {
         initial: &[u8],
         record: &[u8],
     ) -> (Result<Vec<Vec<u8>>, crate::ExecServerError>, Vec<u8>) {
-        let mut decoder = MessageDecoder { buffered: bytes::BytesMut::from(initial) };
-        let result = decoder.push(record)
-            .map(|messages| messages.into_iter().map(|message| message.to_vec()).collect());
+        let mut decoder = MessageDecoder {
+            buffered: bytes::BytesMut::from(initial),
+        };
+        let result = decoder.push(record).map(|messages| {
+            messages
+                .into_iter()
+                .map(|message| message.to_vec())
+                .collect()
+        });
         (result, decoder.buffered.to_vec())
     }
 
@@ -36,7 +42,9 @@ fn read_bytes(input: &mut impl Read) -> std::io::Result<Vec<u8>> {
     let size = read_word(input)?;
     let size = usize::try_from(size).map_err(std::io::Error::other)?;
     if size > 67_170_308 {
-        return Err(std::io::Error::other("oracle fixture exceeds frozen maximum"));
+        return Err(std::io::Error::other(
+            "oracle fixture exceeds frozen maximum",
+        ));
     }
     let mut bytes = vec![0_u8; size];
     input.read_exact(&mut bytes)?;
@@ -59,7 +67,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     for index in 0..count {
         let operation = read_word(&mut input)?;
         let (result, remaining) = match operation {
-            0 => (original::prefix(usize::try_from(read_word(&mut input)?)?), Vec::new()),
+            0 => (
+                original::prefix(usize::try_from(read_word(&mut input)?)?),
+                Vec::new(),
+            ),
             1 => {
                 let initial = read_bytes(&mut input)?;
                 let record = read_bytes(&mut input)?;
@@ -77,11 +88,15 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         write_word(&mut output, status)?;
         write_bytes(&mut output, error.as_bytes())?;
         write_word(&mut output, messages.len() as u64)?;
-        for message in messages { write_bytes(&mut output, &message)?; }
+        for message in messages {
+            write_bytes(&mut output, &message)?;
+        }
         write_bytes(&mut output, &remaining)?;
     }
     let mut tail = [0_u8; 1];
-    if input.read(&mut tail)? != 0 { return Err("oracle input contains a suffix".into()); }
+    if input.read(&mut tail)? != 0 {
+        return Err("oracle input contains a suffix".into());
+    }
     output.flush()?;
     Ok(())
 }

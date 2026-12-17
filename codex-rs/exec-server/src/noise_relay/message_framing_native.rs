@@ -64,8 +64,8 @@ pub(super) fn push(
         if !matches!(reply.status, 0 | 3 | 4 | 5) || reply.bytes[40..48] != [0_u8; 8] {
             return Err(abi_error(NativeAbiError::InvalidResult(reply.status)));
         }
-        for descriptor in reply.bytes[HEADER..HEADER + DESCRIPTOR * reply.count]
-            .chunks_exact(DESCRIPTOR)
+        for descriptor in
+            reply.bytes[HEADER..HEADER + DESCRIPTOR * reply.count].chunks_exact(DESCRIPTOR)
         {
             let start = decode_usize(&descriptor[..8])?;
             let length = decode_usize(&descriptor[8..])?;
@@ -75,17 +75,21 @@ pub(super) fn push(
             cursor = start
                 .checked_add(length)
                 .ok_or_else(|| abi_error(NativeAbiError::InvalidResult(start as u64)))?;
-            if start != expected || length == 0
-                || length > super::MAX_NOISE_JSONRPC_MESSAGE_LEN || cursor > buffered.len()
+            if start != expected
+                || length == 0
+                || length > super::MAX_NOISE_JSONRPC_MESSAGE_LEN
+                || cursor > buffered.len()
             {
                 return Err(abi_error(NativeAbiError::InvalidResult(cursor as u64)));
             }
         }
         if cursor != reply.consumed || (reply.status == 5 && reply.count == 0) {
-            return Err(abi_error(NativeAbiError::InvalidResult(reply.consumed as u64)));
+            return Err(abi_error(NativeAbiError::InvalidResult(
+                reply.consumed as u64,
+            )));
         }
-        for descriptor in reply.bytes[HEADER..HEADER + DESCRIPTOR * reply.count]
-            .chunks_exact(DESCRIPTOR)
+        for descriptor in
+            reply.bytes[HEADER..HEADER + DESCRIPTOR * reply.count].chunks_exact(DESCRIPTOR)
         {
             let length = decode_usize(&descriptor[8..])?;
             buffered.advance(/*cnt*/ 4);
@@ -111,14 +115,19 @@ pub(super) fn push(
 
 fn invoke(operation: u64, length: usize, source: &[u8]) -> Result<Reply, ExecServerError> {
     let mut control = [0_u8; 32];
-    for (bytes, word) in control.chunks_exact_mut(8).zip([1, operation, length as u64, 0]) {
+    for (bytes, word) in control
+        .chunks_exact_mut(8)
+        .zip([1, operation, length as u64, 0])
+    {
         bytes.copy_from_slice(&word.to_le_bytes());
     }
     let original_control = control;
     let mut bytes = [0_u8; HEADER + DESCRIPTOR * BATCH];
     let written = codex_utils_hia_native::exec_noise_framing(source, &mut bytes, &mut control)
         .map_err(abi_error)? as usize;
-    if control != original_control || written < HEADER || word(&bytes[..8]) != 1
+    if control != original_control
+        || written < HEADER
+        || word(&bytes[..8]) != 1
         || word(&bytes[8..16]) != operation
     {
         return Err(abi_error(NativeAbiError::InvalidResult(written as u64)));
@@ -129,7 +138,12 @@ fn invoke(operation: u64, length: usize, source: &[u8]) -> Result<Reply, ExecSer
     if count > BATCH || written != HEADER + DESCRIPTOR * count || consumed > length {
         return Err(abi_error(NativeAbiError::InvalidResult(written as u64)));
     }
-    Ok(Reply { bytes, status, consumed, count })
+    Ok(Reply {
+        bytes,
+        status,
+        consumed,
+        count,
+    })
 }
 
 fn word(bytes: &[u8]) -> u64 {
