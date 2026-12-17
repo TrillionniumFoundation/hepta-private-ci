@@ -1,0 +1,149 @@
+{
+  "schema": "hepta-colab-fresh-inventory-qualified-observation-v1",
+  "original_read_only_job": "1a284dbb05c-774e-2951",
+  "original_read_only_job_retirement": {
+    "state": "retired_unobserved",
+    "historical_execution_outcome": "unknown",
+    "future_original_launch_fenced": true,
+    "current_process_quiescence_verified": false,
+    "scope": "Native read-only inventory job; not the old scientific Colab runtime or provider job."
+  },
+  "fresh_read_only_job": "1a284ff6a60-774e-29a3",
+  "fresh_terminal": {
+    "state": "succeeded",
+    "exit_code": 0,
+    "stdout_bytes": 1737,
+    "stderr_bytes": 0,
+    "timed_out": false
+  },
+  "original_stdout": {
+    "bytes": 1737,
+    "sha256": "186f93cb010e36acdc2c031e044b21e70a245cb9a79ebcc513b50d9b2a2dbfe6",
+    "raw_account_email_omitted_from_published_projection": true
+  },
+  "observation": {
+    "account": {
+      "authenticated_at": "2026-12-17T17:14:25.716929+00:00",
+      "credential_storage": "os_keyring",
+      "expires_in_seconds": 3598,
+      "refresh_token_persistence_verified": true,
+      "scopes": [
+        "email",
+        "https://www.googleapis.com/auth/cloud-platform",
+        "https://www.googleapis.com/auth/colaboratory",
+        "https://www.googleapis.com/auth/drive.file",
+        "https://www.googleapis.com/auth/userinfo.email",
+        "https://www.googleapis.com/auth/userinfo.profile",
+        "openid",
+        "profile"
+      ],
+      "sdk_version": "0.1.dev1+gd2d977949",
+      "status": "authorized",
+      "email_omitted": true
+    },
+    "assignments": {
+      "runtimes": [],
+      "status": "available"
+    },
+    "consumption": {
+      "assignments_count": 0,
+      "consumption_rate_hourly": 0,
+      "paid_compute_units_balance": 0,
+      "status": "available"
+    },
+    "eligibility": {
+      "runtime_specs": [
+        {
+          "accelerator": "NONE",
+          "eligible": false,
+          "shape": "HIGH_RAM",
+          "variant": "DEFAULT"
+        },
+        {
+          "accelerator": "NONE",
+          "eligible": true,
+          "shape": "STANDARD",
+          "variant": "DEFAULT"
+        },
+        {
+          "accelerator": "A100",
+          "eligible": false,
+          "shape": "HIGH_RAM",
+          "variant": "GPU"
+        },
+        {
+          "accelerator": "T4",
+          "eligible": false,
+          "shape": "HIGH_RAM",
+          "variant": "GPU"
+        },
+        {
+          "accelerator": "A100",
+          "eligible": false,
+          "shape": "STANDARD",
+          "variant": "GPU"
+        },
+        {
+          "accelerator": "G4",
+          "eligible": false,
+          "shape": "STANDARD",
+          "variant": "GPU"
+        },
+        {
+          "accelerator": "H100",
+          "eligible": false,
+          "shape": "STANDARD",
+          "variant": "GPU"
+        },
+        {
+          "accelerator": "L4",
+          "eligible": false,
+          "shape": "STANDARD",
+          "variant": "GPU"
+        },
+        {
+          "accelerator": "T4",
+          "eligible": true,
+          "shape": "STANDARD",
+          "variant": "GPU"
+        },
+        {
+          "accelerator": "V5E1",
+          "eligible": true,
+          "shape": "STANDARD",
+          "variant": "TPU"
+        },
+        {
+          "accelerator": "V6E1",
+          "eligible": false,
+          "shape": "STANDARD",
+          "variant": "TPU"
+        }
+      ],
+      "status": "available"
+    },
+    "observed_at": "2026-12-17T17:14:29.539497+00:00",
+    "status": "observed",
+    "subscription": {
+      "status": "available",
+      "tier": "SUBSCRIPTION_TIER_FREE"
+    }
+  },
+  "conclusions": {
+    "same_account_current_assignments_empty": true,
+    "observation_time": "2026-12-17T17:14:29.539497+00:00",
+    "prior_zero_or_multiple_endpoint_ambiguity_resolved_by_empty_account_inventory": true,
+    "standard_t4_currently_eligible": true,
+    "actual_new_allocation_performed": false,
+    "original_provider_bytes_recovered": false,
+    "original_scientific_training_outcome_reclassified": false,
+    "original_scientific_runtime_manager_release_issued": false,
+    "legacy_manager_record_remains_unchanged": true,
+    "elapsed20hour_active_research_claimed": false
+  },
+  "limitations": [
+    "Current assignment absence does not prove when or why the old runtime ended or that the provider permanently destroyed its bytes.",
+    "Normal manager still has no admitted terminal-absent path for this already executed old job; the unused-job exception is not applicable.",
+    "Eligibility is an observed provider response, not a guarantee that a later allocation or large-model input will succeed."
+  ]
+}
