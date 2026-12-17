@@ -77,6 +77,8 @@ f_w-f_u\ge m_{wu}+E_{wu}.
 | continuation–STOP | \(E_Q\) |
 | terminal–STOP | \(E_T\) |
 
+对冻结的充分安全方案，只需让所选 safe witness 胜过相应 unsafe 竞争者；其他 safe 动作可以胜过 witness，不能额外误加“witness 必须胜过所有 safe 动作”的限制。
+
 不同合法 mask、tie 规则或动作分数实现会改变需要保持的比较。对低序号竞争者要求严格胜出时，应保留协议原有正 margin；不能靠未声明 epsilon 把 ties 改成成功。
 
 这些是策略比较的充分约束。它们可以在编辑编译阶段预留，避免先求一个极小余量的 F64 解、最后才检查目标执行是否承受得住误差。增加误差余量可能让当前 witness 或信赖域内的问题不可行；那是应当保留的结果。
