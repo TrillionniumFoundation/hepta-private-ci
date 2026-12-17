@@ -6,10 +6,31 @@ Canonical module/source registries remain authoritative for ownership.
 
 ## Current ownership
 
-The call chain is NativeControlPort -> NativeJournalWriterHandle -> one
-DurableInferenceControl owner. No provider await enters that writer, no second
-journal is introduced, and no recovered effect is automatically dispatched.
-The existing output-protection and signed-recovery paths remain in force.
+The actor-based call chain is NativeControlPort -> NativeJournalWriterHandle ->
+one DurableInferenceControl owner. No provider await enters that writer, no
+second journal is introduced, and no recovered effect is automatically
+dispatched. The existing output-protection and signed-recovery paths remain in
+force.
+
+The worker executable requires an explicit `--profile native-app-server` and
+uses the Direct compatibility APIs `run` or `run_intelligence`. It does not
+construct a sealed four-authority execution plan or use the journal actor's
+queue limits. Its parser rejects the historical `--execution-trust-store`,
+`--execution-authority-bundle`, `--output-protector-config` and `--writer-*`
+arguments before opening owner state or reading stdin. An old signed invocation
+therefore fails; it is not silently interpreted as Direct.
+
+Direct still requires the independently configured FinalUse authorizer, fresh
+Agentd health and ingress checks, exact context/run binding where applicable,
+and a durable dispatch record before the physical turn/start. These controls do
+not supply the separate four-authority model/resource/quota/data policy.
+Callers requiring that policy use `run_authorized`,
+`run_authorized_with_output_protector` or `run_intelligence_authorized` with a
+verified plan and the serialized `NativeControlPort`. That route retains fresh
+plan checks, owner/cancellation correlation, protected-output expiry and signed
+recovery. Direct and Authorized are explicit APIs; an authorization error does
+not select the compatibility route. Neither interface description is a
+selected-host or provider execution receipt.
 
 ## Admission and response are different outcomes
 
@@ -79,7 +100,8 @@ provider latency, or commit-to-external-publication latency.
 
 ## Host selection, not arbitrary capacity inflation
 
-NativeWriterLimits and each worker/recovery/maintenance CLI accept:
+`NativeWriterLimits` configures the actor API. The recovery and maintenance
+CLIs expose the corresponding settings below; the Direct worker CLI does not:
 
 - `--writer-ordinary-capacity` (default 256) and `--writer-terminal-capacity` (64);
 - `--writer-record-observation-capacity` (default 1024);
@@ -128,14 +150,22 @@ verifier and authorized actor settlement, drops the actual reply receiver,
 checks digest-only output protection, and reopens the journal. It does not
 simulate a provider call and is not a real-provider acceptance receipt.
 
-The maintained CI entry is `.github/workflows/hepta-inference-maintenance.yml`,
-called by the existing aggregate checks. It runs the complete core/worker-host/
-types packages and strict default-feature lints against the source and merge
-candidates. The historical boundary proposal's separate automatic read-only
-workflow, generated mini-Cargo project and duplicate CURRENT_STATE_SOURCE
-projection are superseded by this package gate, the canonical maps and these
-guides. Their source history is preserved during consolidation; they are not
-additional production implementations or execution receipts.
+The maintained `.github/workflows/hepta-inference-maintenance.yml` entry is
+reusable and manually dispatchable. When invoked and selected for native
+execution, it runs the complete core/worker-host/types packages, strict
+default-feature lints and formatting checks. Pull-request context supplies
+source-head and deterministic base-merge lanes; a manual invocation supplies a
+source-head lane. Scale measurements remain an explicit manual option.
+
+The current blocking aggregate uses the affected-owner/reverse-consumer planner
+in `scripts/hepta_ci_dependencies.py` through four native shards. Neither that
+aggregate nor the postmerge aggregate calls the maintenance workflow. Thus the
+maintenance file's presence does not establish that its package gate or two
+lanes ran. The historical proposal's separate automatic read-only workflow,
+generated mini-Cargo project and duplicate CURRENT_STATE_SOURCE projection are
+retired in favor of the current CI records, canonical maps and this available
+package gate. This preserves their source history without claiming equivalent
+automatic fan-out or successful execution.
 
 `real_writer_mixed_query_terminal_contention_curve` adds 128 real-journal
 terminal operations per capacity setting under saturated ordinary queries.

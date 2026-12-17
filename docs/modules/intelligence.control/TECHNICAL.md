@@ -177,6 +177,21 @@ Projection domains rebuild from declared sources and publish complete generation
 
 The canonical facade is in-process and ephemeral. Agentd owns the product-call lifetime. Every owner stage is fenced by a before/after reread of owner generation, implementation digest, current key digest/epoch, authority epoch and revocation frontier; selected runs receive another all-owner fence before the host envelope and another Agentd fence before dispatch/ledger use. The currentness manifest is Ed25519-authenticated against a verifier configured outside the manifest; the signed domain includes authority epoch, revocation frontier, all seven owner generation/implementation/key bindings and signer identity. The file is bounded and, on Unix, must be a non-symlink regular file without group/world write permission.
 
+The current wire format is schema 2 even though the Rust compatibility type
+retains its V1 name. The signed v2 domain binds `not_before_ms`,
+`expires_at_ms` and `signer_key_epoch` as well as the owner set. Validation
+requires a positive validity interval of at most 24 hours, current time inside
+that interval, and the signer epoch configured by the independent verifier.
+Schema 1 does not receive an implicit unbounded lifetime. Key rotation must
+preserve the existing rollback witness and satisfy its authority/currentness
+checks; resetting or copying an older witness is not a rotation procedure.
+
+Every authority read still obtains and verifies the current signed file.
+Observed manifest age and verification timings are diagnostics, not a cached
+currentness oracle. Preparation retains the private original envelope and
+RunStart binding; a later dispatch validates the full prepared input and fresh
+owner state rather than trusting a mutable public projection.
+
 Agentd runs cognition inside a blocking worker that receives no effect or ledger capability. Each real owner call is measured against its stage budget and the full worker is bounded by the total cognition budget. A late computation result is discarded rather than published; this isolates effect publication but does not claim that `spawn_blocking` can terminate a running synchronous Rust stage. The daemon separately owns `AgentRunCoordinator`; its control protocol exposes typed start/attach/status/dispatch/cancel/terminal transitions, with admission time taken by Agentd rather than supplied by the client. Configured policy Decision writes occur after the cognition worker and final-use checks through the same host-owned `LedgerWriter` as the inference sink. `intelligence_policy_recording.rs` serializes the durable outbox with that sole writer; it does not create another production writer. The sealed `DurableLearningJournal` remains a legacy compatibility surface.
 
 For physical model execution, `AppServerModelDriver::run_intelligence` accepts a non-authorizing exact run binding. Before a `turn/start`, runtime.codex requires the same Agentd run to be `ContextAttached` at the expected revision with matching context and intelligence-envelope digests, persists its native dispatch record, atomically advances Agentd to `Dispatched`, and only then crosses the App Server effect boundary.
@@ -205,11 +220,30 @@ Negative tests cover denied capabilities, cross-owner writes, stale or revoked g
 
 The canonical source enforces at most 128 legal candidates, exactly seven owner bindings, non-zero per-stage budgets, a bounded total cognition budget and monotonic elapsed-time rejection for every real owner call. Agentd additionally applies a total worker timeout and a four-worker admission bound. A permit remains owned by the actual blocking computation until it finishes, including after request timeout or cancellation. Saturation returns `Busy` without enqueueing another computation; it is not a successful advisory outcome. The configured daemon route separately carries the original durable RunStart identity and one non-resettable monotonic deadline through authentication, writer waiting and final run admission. Its raw microsecond expiry is also checked; unit projection cannot extend the original deadline. These bounds do not install the default invocation provider. These are source enforcement facts, not target-host latency/RSS measurements; target-host qualification remains separate.
 
+Provider construction and both preparation file-I/O stages use the same
+remaining RunStart deadline as the worker; they do not start a new total budget.
+The watchdog and request observer share one lifecycle state, so a timed-out live
+worker is counted once and late completion cannot publish Ready. Optional host
+hard-timeout process exit is disabled by default. When explicitly configured,
+its grace is positive and at most 300 seconds; completion and the final exit-70
+decision are serialized by the same completion mutex. This is an opt-in process
+failure policy, not cancellation of an individual filesystem syscall.
+
 [Shared performance and capacity requirements](../README.md#shared-performance-and-capacity) define the measurement/overload obligations for a selected host.
 
 ## 11. Observability and operations
 
 The canonical product topology is Agentd -> intelligence.control -> seven authoritative owner ports -> Agentd run lifecycle -> runtime.codex/App Server. The facade produces an authority-free host envelope; Agentd freezes that exact envelope into a `ContextAttached` run record and derives only a dispatch proposal digest after final currentness. The native inference worker can consume the binding programmatically or through the all-or-none `--intelligence-*` CLI arguments; it cannot manufacture a run or bypass the Agentd revision fence. Decision and independently observed Outcome use the existing learning ledger owner. Legacy read-only/evaluated-shadow entrypoints remain observable compatibility surfaces but are not product routing choices.
+
+Current telemetry records actual owner-stage and provider timing, bounded
+manifest verification observations, worker active/timed-out-live/finished
+states, hard-timeout trips and run-phase dwell. Queue-wait measurement covers
+the real nonblocking permit-acquisition attempt; it does not claim that Busy
+requests waited in a queue. Permit-hold duration ends when the actual worker
+releases its permit. Dwell tracking observes real coordinator records and is
+bounded to 1024 run identities; it grants no lifecycle or admission authority.
+These measurements are source instrumentation, not target-host latency or RSS
+qualification.
 
 Current operating and state-format references:
 
