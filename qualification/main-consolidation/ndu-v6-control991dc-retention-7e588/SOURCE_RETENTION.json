@@ -1,0 +1,105 @@
+{
+  "schema": "ordinary-ndu-v6-control-source-retention/v1",
+  "original": {
+    "commit": "991dc3ff0478784ea3caf9638163c7cfd0680759",
+    "orderedParents": [
+      "3c9a622f3eedb3bbf0944de4a15a38bcb236c8a3"
+    ],
+    "firstParentPatchSha256": "d5bc9f0e009dd7be1c75654ba3b074d14370ae840e33b3196102e1b32d95e962"
+  },
+  "reviewedCurrent": {
+    "commit": "0ba203ac5be046079a9606cd532deba4e6b4bde4",
+    "tree": "4a5695671fb79382d16be8e5bb86c765e05f17a2"
+  },
+  "decision": "EXACT_INACTIVE_TWO_SOURCE_ARCHIVE_AND_GENUINE_ORIGINAL_HISTORY_PRESERVE_CURRENT_RUNTIME",
+  "sourceVersions": [
+    {
+      "path": "experiments/multimodal_output_portfolio/v6/control.py",
+      "mode": "100644",
+      "blob": "e825549a44459080dbb821f450bb5a01b8c98872",
+      "bytes": 13625,
+      "sha256": "420db7303cf0b3bbfbbbe36f2a831063310bec5c6f811b050c378432b5f56017",
+      "archive_member": "snapshots/991dc3ff0478784ea3caf9638163c7cfd0680759/experiments/multimodal_output_portfolio/v6/control.py"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/v6/test_control.py",
+      "mode": "100644",
+      "blob": "273ba58b789eae2c68a001f2607eecbdaac9d932",
+      "bytes": 9582,
+      "sha256": "850eb09ceb4c9adb35d5eb60f214eeef23ad986f40cd5d2300de1e36b42f0386",
+      "archive_member": "snapshots/991dc3ff0478784ea3caf9638163c7cfd0680759/experiments/multimodal_output_portfolio/v6/test_control.py"
+    }
+  ],
+  "sourceArchive": {
+    "path": "qualification/main-consolidation/ndu-v6-control991dc-retention-7e588/SOURCE_ARCHIVE.tar.xz",
+    "blob": "182cb3896855c613028ee61cbc7fa674bdb0fd93",
+    "bytes": 6116,
+    "sha256": "684bdde5abdf2bcb2a5049da27f8e431ec6db0524f11fbc5d4381633b6292290",
+    "decodedBytes": 30720,
+    "decodedSha256": "863758605c0ce77ab95252326f4128d60b1ddfe916b966b770c5b806eaee5e23",
+    "members": 2,
+    "sourceBytes": 23207,
+    "allMembersExact": true
+  },
+  "parentDependencyRetention": "qualification/main-consolidation/ndu-v6-plan3c9a-retention-7e588/SOURCE_RETENTION.json",
+  "originalParentRetainedInHistory": true,
+  "controls": [
+    {
+      "name": "test_tiny_gamma_wide_payoffs_and_zero_mass",
+      "completeFunctionSha256": "ec5d7c5d69612656918824d8adca78450af738ae546d0e54a1b9cd92ad604762",
+      "assertionSourceCalls": 4
+    },
+    {
+      "name": "test_invalid_probability_or_nonfinite_inputs_fail",
+      "completeFunctionSha256": "bb5715d8e147eeae872b7de86f7d4661100210bd057a70826c9539fad59a997f",
+      "assertionSourceCalls": 1
+    },
+    {
+      "name": "test_recursive_policy_and_values_match_independent_oracle",
+      "completeFunctionSha256": "40f82f930fa7fc3bb3ed291c3fadfae477d19cf12574f28470f30f8aaba307da",
+      "assertionSourceCalls": 6
+    },
+    {
+      "name": "test_risk_and_state_conditional_law_change_choice",
+      "completeFunctionSha256": "70459fc57d8d47493bec8b0340c96a6648b32c0f79e052aac38f0e414d0bff46",
+      "assertionSourceCalls": 2
+    },
+    {
+      "name": "test_oracle_respects_reserved_search_and_future_generation_cost",
+      "completeFunctionSha256": "7412ce6fb722d31a2359381ff0fbafc93742b17bbce09cbadca605594ce55970",
+      "assertionSourceCalls": 1
+    },
+    {
+      "name": "test_search_spend_execution_and_stop_conserve_budget",
+      "completeFunctionSha256": "09662b815c2af096f06c059b7e0a6eab500e728fe29ea64a7cea456b4e44e63a",
+      "assertionSourceCalls": 5
+    },
+    {
+      "name": "test_search_truncation_charges_attempted_neural_work",
+      "completeFunctionSha256": "0fcdcd0915d3d9d7383bafd1d6f098882d945dc90d9237fc0a05955a7bf23bd0",
+      "assertionSourceCalls": 2
+    },
+    {
+      "name": "test_fixed_router_and_allocation_ablation",
+      "completeFunctionSha256": "95544fc9a5d0921ada67eb39eef09794a5972d0a523d732079be88ed9f3ccb48",
+      "assertionSourceCalls": 3
+    },
+    {
+      "name": "test_identity_drift_and_in_place_prediction_rejected",
+      "completeFunctionSha256": "30ea0e73d22bfcd81ab1f32643b0cc440c863ac53e1513422efaf7b7870112af",
+      "assertionSourceCalls": 3
+    }
+  ],
+  "controlFunctions": 9,
+  "assertionSourceCalls": 27,
+  "limitations": [
+    "Finite deterministic forecast tree and declared work accounting only.",
+    "No current product activation, authority, scientific efficacy or execution qualification.",
+    "Original history and exact source bytes remain available; unchanged current Rust/continuation source is preserved.",
+    "Public Python metadata callbacks and declared work costs are cooperative research contracts, not production authentication or physical measurement.",
+    "The current continuation numerical adapter and all current Rust product code are unchanged.",
+    "The original nine controls are preserved as source only; no pass or performance claim is made."
+  ],
+  "sourceProgramsExecuted": false,
+  "runtimeSourceDelta": 0
+}
