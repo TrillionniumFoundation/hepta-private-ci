@@ -5,7 +5,6 @@ use super::*;
 use crate::CognitiveAccess;
 use crate::CognitiveSourceOperationV1;
 use crate::CognitiveSourceOutboxTarget;
-use crate::FinalUseProductionOutboxTarget;
 use crate::ProductionDispatchFuture;
 use crate::ProductionDispatchRequest;
 use crate::ProductionFinalUseOutboxDispatcher;
@@ -154,10 +153,10 @@ async fn counts(store: &crate::CognitiveStore) -> (i64, i64) {
     (sources, proofs)
 }
 
-async fn install_sql(store: &crate::CognitiveStore, statements: &[&str]) {
+async fn install_sql(store: &crate::CognitiveStore, statements: &[&'static str]) {
     let mut write = CognitiveSourceWriteTransaction::begin(store).await.unwrap();
     for statement in statements {
-        sqlx::query(statement)
+        sqlx::query(*statement)
             .execute(&mut *write.transaction)
             .await
             .unwrap();

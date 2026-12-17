@@ -425,7 +425,6 @@ async fn typed_notes_ack_survives_exact_current_reopen_without_a_new_event() {
     } = fixture;
     drop(writer);
     store.close().await;
-    drop(store);
     drop(checkpoint);
 
     let layout = crate::cognitive_test_support::layout(&_temp, &owner);

@@ -27,9 +27,15 @@ async fn retained_rows(pool: &SqlitePool) -> Vec<(String, Vec<String>)> {
             .map(|column| format!("quote(\"{}\")", column.replace('"', "\"\"")))
             .collect::<Vec<_>>()
             .join(", ");
-        let query =
-            format!("SELECT json_array({expressions}) AS original FROM {table} ORDER BY original");
-        let rows: Vec<String> = sqlx::query_scalar(&query).fetch_all(pool).await.unwrap();
+        // Table names are the closed TABLES list above. Column identifiers
+        // come from this fixture schema and retain the same double-quote escaping.
+        let mut query = sqlx::QueryBuilder::<sqlx::Sqlite>::new("SELECT json_array(");
+        query
+            .push(expressions)
+            .push(") AS original FROM ")
+            .push(*table)
+            .push(" ORDER BY original");
+        let rows: Vec<String> = query.build_query_scalar().fetch_all(pool).await.unwrap();
         assert!(!rows.is_empty(), "the legacy fixture must exercise {table}");
         snapshot.push(((*table).to_owned(), rows));
     }
@@ -52,61 +58,92 @@ async fn legacy_pool_with_restrict_children(
     ));
     // Every original child relationship is enforced while inserting this
     // fixture. No FK/trigger flag is disabled and no existing row is rewritten.
-    let sql = r#"
-INSERT INTO cognitive_local_leases (
+    let statements: &[(&'static str, bool)] = &[
+        (
+            r#"INSERT INTO cognitive_local_leases (
  lease_id, lease_sequence, owner_agent_id, generation, fencing_token, state,
  previous_sha256, lease_sha256, recorded_at_unix_seconds,
  authority_epoch, owner_epoch, lease_expires_at_unix_seconds
-) VALUES ('migration-lease', 1, '@OWNER@', 1, 'fixture-token', 'active',
- lower(hex(zeroblob(32))), printf('%064d', 1), 1, 1, 1, 4000000000);
-INSERT INTO cognitive_local_events (
+) VALUES ('migration-lease', 1, ?1, 1, 'fixture-token', 'active',
+ lower(hex(zeroblob(32))), printf('%064d', 1), 1, 1, 1, 4000000000)"#,
+            true,
+        ),
+        (
+            r#"INSERT INTO cognitive_local_events (
  lease_id, event_sequence, event_id, occurrence_key, owner_agent_id, generation,
  fencing_token, event_kind, payload_json, payload_sha256, previous_sha256,
  event_sha256, recorded_at_unix_seconds
-) VALUES ('migration-lease', 1, 'admission', 'operation', '@OWNER@', 1,
+) VALUES ('migration-lease', 1, 'admission', 'operation', ?1, 1,
  'fixture-token', 'admitted', '{"value":"retained original bytes"}',
- printf('%064d', 2), lower(hex(zeroblob(32))), printf('%064d', 3), 1);
-INSERT INTO cognitive_local_events (
+ printf('%064d', 2), lower(hex(zeroblob(32))), printf('%064d', 3), 1)"#,
+            true,
+        ),
+        (
+            r#"INSERT INTO cognitive_local_events (
  lease_id, event_sequence, event_id, occurrence_key, owner_agent_id, generation,
  fencing_token, event_kind, payload_json, payload_sha256, previous_sha256,
  event_sha256, recorded_at_unix_seconds
-) VALUES ('migration-lease', 2, 'dispatch', 'operation', '@OWNER@', 1,
+) VALUES ('migration-lease', 2, 'dispatch', 'operation', ?1, 1,
  'fixture-token', 'indeterminate', '{"reason":"retained dispatch"}',
- printf('%064d', 4), printf('%064d', 3), printf('%064d', 5), 2);
-INSERT INTO cognitive_local_outbox (
+ printf('%064d', 4), printf('%064d', 3), printf('%064d', 5), 2)"#,
+            true,
+        ),
+        (
+            r#"INSERT INTO cognitive_local_outbox (
  lease_id, outbox_sequence, outbox_id, event_id, occurrence_key, owner_agent_id,
  generation, fencing_token, topic, payload_json, payload_sha256, previous_sha256,
  outbox_sha256, dispatch_state, recorded_at_unix_seconds
-) VALUES ('migration-lease', 1, 'outbox', 'admission', 'operation', '@OWNER@',
+) VALUES ('migration-lease', 1, 'outbox', 'admission', 'operation', ?1,
  1, 'fixture-token', 'fixture', '{"value":"retained original bytes"}',
- printf('%064d', 2), lower(hex(zeroblob(32))), printf('%064d', 6), 'queued', 1);
-INSERT INTO cognitive_operation_ledger (
+ printf('%064d', 2), lower(hex(zeroblob(32))), printf('%064d', 6), 'queued', 1)"#,
+            true,
+        ),
+        (
+            r#"INSERT INTO cognitive_operation_ledger (
  operation_id, semantic_sha256, subject_id, destination_id, payload_sha256,
  scope_sha256, policy_generation, lease_id, event_id, outbox_id, owner_agent_id,
  generation, fencing_token, authority_epoch, owner_epoch, prepared_at_unix_seconds
-) VALUES ('operation', printf('%064d', 7), '@OWNER@', 'migration:fixture',
+) VALUES ('operation', printf('%064d', 7), ?1, 'migration:fixture',
  printf('%064d', 2), printf('%064d', 8), 1, 'migration-lease', 'admission', 'outbox',
- '@OWNER@', 1, 'fixture-token', 1, 1, 1);
-INSERT INTO cognitive_operation_dispatch_claims (
+ ?1, 1, 'fixture-token', 1, 1, 1)"#,
+            true,
+        ),
+        (
+            r#"INSERT INTO cognitive_operation_dispatch_claims (
  operation_id, claim_sequence, attempt, owner_generation, fencing_token, claim_state,
  lease_expires_at_unix_ms, next_eligible_at_unix_ms, previous_sha256, claim_sha256,
  recorded_at_unix_ms
 ) VALUES ('operation', 1, 1, 1, 'fixture-token', 'entered', 30000, 30000,
- lower(hex(zeroblob(32))), printf('%064d', 9), 1);
-INSERT INTO cognitive_operation_dispatch_claims (
+ lower(hex(zeroblob(32))), printf('%064d', 9), 1)"#,
+            false,
+        ),
+        (
+            r#"INSERT INTO cognitive_operation_dispatch_claims (
  operation_id, claim_sequence, attempt, owner_generation, fencing_token, claim_state,
  lease_expires_at_unix_ms, next_eligible_at_unix_ms, previous_sha256, claim_sha256,
  recorded_at_unix_ms
 ) VALUES ('operation', 2, 1, 1, 'fixture-token', 'settled', 30000, 30000,
- printf('%064d', 9), printf('%064d', 10), 2);
-INSERT INTO cognitive_operation_pre_boundary_rejections (
+ printf('%064d', 9), printf('%064d', 10), 2)"#,
+            false,
+        ),
+        (
+            r#"INSERT INTO cognitive_operation_pre_boundary_rejections (
  operation_id, entered_claim_sha256, settled_claim_sha256, dispatch_event_id,
  lease_id, proof_json, proof_sha256, recorded_at_unix_ms
 ) VALUES ('operation', printf('%064d', 9), printf('%064d', 10), 'dispatch',
- 'migration-lease', '{"fixture":"retained prior rejection"}', printf('%064d', 11), 2);
-"#
-    .replace("@OWNER@", owner.as_str());
-    sqlx::raw_sql(&sql).execute(&pool).await.unwrap();
+ 'migration-lease', '{"fixture":"retained prior rejection"}', printf('%064d', 11), 2)"#,
+            false,
+        ),
+    ];
+    for &(statement, has_owner) in statements {
+        let query = sqlx::query(statement);
+        let query = if has_owner {
+            query.bind(owner.as_str())
+        } else {
+            query
+        };
+        query.execute(&pool).await.unwrap();
+    }
     assert_evidence_pragmas(&pool).await;
     pool
 }

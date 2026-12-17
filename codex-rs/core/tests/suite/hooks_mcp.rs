@@ -1109,6 +1109,25 @@ async fn pre_tool_use_blocks_mcp_tool_before_execution(
         }]),
         "a blocked MCP request must still retain the original model-attempted call",
     );
+    let local_outputs = requests[1].durable_tool_outputs(&test.codex).await?;
+    let local_output = local_outputs
+        .iter()
+        .find(|item| item["type"] == "function_call_output" && item["call_id"] == call_id)
+        .context("blocked MCP call output must be persisted locally")?;
+    let local_output = serde_json::from_value(local_output.clone())?;
+    let retained_calls = codex_core::test_support::retained_executed_tool_calls_for_output(
+        &test.codex,
+        &local_output,
+    )
+    .context("actual prompt output must retain its attempted calls")?;
+    assert_eq!(
+        serde_json::to_value(retained_calls)?,
+        json!([{
+            "name": format!("{mcp_namespace}__echo"),
+            "arguments": { "message": RMCP_ECHO_MESSAGE },
+        }]),
+        "a blocked MCP call must also retain the original model-attempted call locally",
+    );
     let output = output_item
         .get("output")
         .and_then(Value::as_str)
