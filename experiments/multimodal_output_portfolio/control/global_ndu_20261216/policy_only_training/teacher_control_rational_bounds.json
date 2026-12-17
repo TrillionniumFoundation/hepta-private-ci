@@ -1,0 +1,118 @@
+{
+  "schema": "hepta.teacher-control-rational-bound-check.v1",
+  "execution_surface": "functions.exec JavaScript BigInt arithmetic",
+  "rows": [
+    {
+      "name": "exp_minus_point7_upper",
+      "value": {
+        "numerator": "357552229",
+        "denominator": "720000000",
+        "approximation": 0.49660031805555555
+      },
+      "strictly_below": {
+        "numerator": "497",
+        "denominator": "1000",
+        "approximation": 0.497
+      },
+      "passed": true
+    },
+    {
+      "name": "exp_gap_upper_lower",
+      "value": {
+        "numerator": "46803370467",
+        "denominator": "31250000000",
+        "approximation": 1.497707854944
+      },
+      "strictly_above": {
+        "numerator": "1497",
+        "denominator": "1000",
+        "approximation": 1.497
+      },
+      "passed": true
+    },
+    {
+      "name": "exp2_lower",
+      "value": {
+        "numerator": "331",
+        "denominator": "45",
+        "approximation": 7.355555555555555
+      },
+      "strictly_above": {
+        "numerator": "22",
+        "denominator": "3",
+        "approximation": 7.333333333333333
+      },
+      "passed": true
+    },
+    {
+      "name": "exp1_lower",
+      "value": {
+        "numerator": "163",
+        "denominator": "60",
+        "approximation": 2.716666666666667
+      },
+      "strictly_above": {
+        "numerator": "73",
+        "denominator": "27",
+        "approximation": 2.7037037037037037
+      },
+      "passed": true
+    },
+    {
+      "name": "initial_drift_argument_lower",
+      "value": {
+        "numerator": "23",
+        "denominator": "10000",
+        "approximation": 0.0023
+      },
+      "passed": true
+    },
+    {
+      "name": "gap_ratio_squared_upper",
+      "lhs": {
+        "numerator": "10201",
+        "denominator": "62500",
+        "approximation": 0.163216
+      },
+      "rhs": {
+        "numerator": "8281",
+        "denominator": "50000",
+        "approximation": 0.16562
+      },
+      "passed": true
+    },
+    {
+      "name": "hit_quality_gain_lower",
+      "value": {
+        "numerator": "1403",
+        "denominator": "8000",
+        "approximation": 0.175375
+      },
+      "passed": true
+    },
+    {
+      "name": "root_ce_improvement_lower",
+      "value": {
+        "numerator": "397712507",
+        "denominator": "32000000000",
+        "approximation": 0.01242851584375
+      },
+      "passed": true
+    },
+    {
+      "name": "after_target_hit_refinement_loss_lower",
+      "value": {
+        "numerator": "71",
+        "denominator": "40000",
+        "approximation": 0.001775
+      },
+      "passed": true
+    }
+  ],
+  "all_passed": true,
+  "rng_calls": 0,
+  "torch_imports": 0,
+  "rollouts": 0,
+  "training_updates": 0,
+  "scope": "Exact rational inequalities in the source-derived ideal-law proof; not a sampler or finite-precision-model validation."
+}
