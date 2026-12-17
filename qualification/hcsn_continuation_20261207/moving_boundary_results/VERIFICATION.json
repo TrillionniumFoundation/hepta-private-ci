@@ -1,0 +1,89 @@
+{
+  "passed": true,
+  "candidate_seal_sha256": "4a899013ea963a8084b4f664e2c67f45fc71e908ef32b939d2a678ef189dfceb",
+  "evaluation_sha256": "44067e6611c9a96191161a53c50553edd3cd26dedae712bdab2173828606c039",
+  "verifier_sha256": "9efc0e433af4d717e61e19dad11a432cbbf93e24dd65e8ae18ac655341e7b383",
+  "successful_candidates": 6,
+  "failed_attempts": 0,
+  "inference_rows_verified": 144,
+  "candidate_checks": [
+    {
+      "seed": 870211,
+      "arm": "moving_boundary",
+      "selected_epoch": 80,
+      "frozen_ridge": 0.0,
+      "all_eight_hidden_blocks_updated_by_epoch_80": true,
+      "selected_hidden_training_used": true,
+      "final_hidden_delta_l2": 0.6329980037951835,
+      "mass_error": 1.3322676295501878e-15
+    },
+    {
+      "seed": 870211,
+      "arm": "current_control",
+      "selected_epoch": 80,
+      "frozen_ridge": 0.0,
+      "all_eight_hidden_blocks_updated_by_epoch_80": true,
+      "selected_hidden_training_used": true,
+      "final_hidden_delta_l2": 0.6340459869669506,
+      "mass_error": 1.5543122344752192e-15
+    },
+    {
+      "seed": 870217,
+      "arm": "current_control",
+      "selected_epoch": 80,
+      "frozen_ridge": 0.0,
+      "all_eight_hidden_blocks_updated_by_epoch_80": true,
+      "selected_hidden_training_used": true,
+      "final_hidden_delta_l2": 0.6906815827791385,
+      "mass_error": 1.3322676295501878e-15
+    },
+    {
+      "seed": 870217,
+      "arm": "moving_boundary",
+      "selected_epoch": 80,
+      "frozen_ridge": 0.0,
+      "all_eight_hidden_blocks_updated_by_epoch_80": true,
+      "selected_hidden_training_used": true,
+      "final_hidden_delta_l2": 0.6202584036770211,
+      "mass_error": 1.3322676295501878e-15
+    },
+    {
+      "seed": 870223,
+      "arm": "moving_boundary",
+      "selected_epoch": 10,
+      "frozen_ridge": 1e-08,
+      "all_eight_hidden_blocks_updated_by_epoch_80": true,
+      "selected_hidden_training_used": true,
+      "final_hidden_delta_l2": 0.47510491252464526,
+      "mass_error": 1.3322676295501878e-15
+    },
+    {
+      "seed": 870223,
+      "arm": "current_control",
+      "selected_epoch": 10,
+      "frozen_ridge": 1e-08,
+      "all_eight_hidden_blocks_updated_by_epoch_80": true,
+      "selected_hidden_training_used": true,
+      "final_hidden_delta_l2": 0.4810416649759112,
+      "mass_error": 1.3322676295501878e-15
+    }
+  ],
+  "population_checks": [
+    {
+      "seed": 870509,
+      "episodes": 256,
+      "targets_and_clock_views_consistent": true
+    },
+    {
+      "seed": 870521,
+      "episodes": 256,
+      "targets_and_clock_views_consistent": true
+    }
+  ],
+  "maximum_head_replay_error": 0.0,
+  "maximum_mse_error": 0.0,
+  "source_and_artifact_seals_verified": true,
+  "new_training_or_population_generation": false,
+  "scope": "Artifact consistency and head replay; all-coordinate numerical adjoints are separately qualified. This verifier does not independently solve the hidden dynamics.",
+  "seconds": 0.17115026600004057
+}
