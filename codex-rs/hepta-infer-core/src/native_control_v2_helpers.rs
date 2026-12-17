@@ -364,9 +364,48 @@ fn temporary_generation_path(path: &Path, generation: u64, now_unix_ms: u64) -> 
     PathBuf::from(value)
 }
 
+// Read and validate the same descriptor, with a bound that also covers growth
+// after metadata inspection. Unix opens reject final links and never wait for
+// a FIFO writer. A trusted owner's concurrent writes still fail digest checks.
+fn read_native_private_file(path: &Path, maximum_bytes: u64) -> Result<Vec<u8>, Error> {
+    use std::io::Read;
+
+    let mut options = OpenOptions::new();
+    options.read(true);
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::OpenOptionsExt;
+        options.custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK);
+    }
+    let file = options.open(path)?;
+    let metadata = file.metadata()?;
+    if !metadata.is_file() {
+        return Err(Error::CorruptJournal("native private file type"));
+    }
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::MetadataExt;
+        if metadata.nlink() != 1 || metadata.mode() & 0o077 != 0 {
+            return Err(Error::CorruptJournal("native private file permissions"));
+        }
+    }
+    if metadata.len() > maximum_bytes {
+        return Err(Error::CapacityExceeded);
+    }
+    let read_limit = maximum_bytes
+        .checked_add(1)
+        .ok_or(Error::ArithmeticOverflow)?;
+    let mut bytes = Vec::new();
+    file.take(read_limit).read_to_end(&mut bytes)?;
+    if bytes.len() as u64 > maximum_bytes {
+        return Err(Error::CapacityExceeded);
+    }
+    Ok(bytes)
+}
+
 fn write_content_addressed(path: &Path, bytes: &[u8]) -> Result<(), Error> {
     if path.exists() {
-        if fs::read(path)? == bytes {
+        if read_native_private_file(path, super::MAX_JOURNAL_BYTES)? == bytes {
             return Ok(());
         }
         return Err(Error::CorruptJournal("content-address collision"));
@@ -401,7 +440,3 @@ fn sync_directory(path: &Path) -> Result<(), Error> {
     }
     Ok(())
 }
-
-#[cfg(test)]
-#[path = "native_control_tests.rs"]
-mod tests;

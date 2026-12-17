@@ -579,6 +579,17 @@ pub struct VerifiedReconciliationReceipt {
 }
 
 impl VerifiedReconciliationReceipt {
+    /// Recheck this receipt's own window at the durable mutation boundary.
+    /// An expired dispatch lease does not invalidate later terminal evidence.
+    pub fn assert_valid_at(&self, now_unix_ms: u64) -> Result<(), ContractError> {
+        validate_time_window(
+            now_unix_ms,
+            self.receipt.issued_at_unix_ms,
+            self.receipt.expires_at_unix_ms,
+            MAX_RECEIPT_LIFETIME_MS,
+        )
+    }
+
     pub fn receipt(&self) -> &ReconciliationReceipt {
         &self.receipt
     }
@@ -673,6 +684,16 @@ pub struct VerifiedRetirement {
 }
 
 impl VerifiedRetirement {
+    /// Recheck the dual approval window immediately before retiring a record.
+    pub fn assert_valid_at(&self, now_unix_ms: u64) -> Result<(), ContractError> {
+        validate_time_window(
+            now_unix_ms,
+            self.retirement.issued_at_unix_ms,
+            self.retirement.expires_at_unix_ms,
+            MAX_RETIREMENT_LIFETIME_MS,
+        )
+    }
+
     pub fn retirement(&self) -> &IndeterminateRetirement {
         &self.retirement
     }

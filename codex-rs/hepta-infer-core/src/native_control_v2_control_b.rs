@@ -125,9 +125,12 @@ impl DurableInferenceControl {
         &mut self,
         request_id: &str,
         plan: &VerifiedExecutionPlan,
-        _now_unix_ms: u64,
+        now_unix_ms: u64,
         verified: &VerifiedReconciliationReceipt,
     ) -> Result<NativeRunRecord, Error> {
+        verified
+            .assert_valid_at(now_unix_ms)
+            .map_err(|_| Error::InvalidTime)?;
         self.assert_native_plan_identity(request_id, plan)?;
         let record = self
             .native
@@ -219,9 +222,12 @@ impl DurableInferenceControl {
         &mut self,
         request_id: &str,
         plan: &VerifiedExecutionPlan,
-        _now_unix_ms: u64,
+        now_unix_ms: u64,
         verified: &VerifiedRetirement,
     ) -> Result<NativeRunRecord, Error> {
+        verified
+            .assert_valid_at(now_unix_ms)
+            .map_err(|_| Error::InvalidTime)?;
         self.assert_native_plan_identity(request_id, plan)?;
         let record = self
             .native

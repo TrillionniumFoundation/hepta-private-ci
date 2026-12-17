@@ -281,18 +281,7 @@ impl NativeJournal {
         {
             return Err(Error::CorruptJournal("native checkpoint path"));
         }
-        let metadata = fs::metadata(path)?;
-        if metadata.len() > MAX_CHECKPOINT_BYTES {
-            return Err(Error::CapacityExceeded);
-        }
-        #[cfg(unix)]
-        {
-            use std::os::unix::fs::PermissionsExt;
-            if metadata.permissions().mode() & 0o077 != 0 {
-                return Err(Error::CorruptJournal("native checkpoint permissions"));
-            }
-        }
-        let bytes = fs::read(path)?;
+        let bytes = read_native_private_file(path, MAX_CHECKPOINT_BYTES)?;
         if sha256_hex(b"hepta.inference-control.checkpoint.v1\0", &bytes) != checkpoint_digest {
             return Err(Error::CorruptJournal("native checkpoint digest"));
         }

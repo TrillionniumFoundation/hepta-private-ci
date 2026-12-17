@@ -657,3 +657,6 @@ fn post_compaction_multi_generation_curve() {
 
 #[path = "native_control_v2_compatibility_tests.rs"]
 mod compatibility_tests;
+
+#[path = "native_control_v2_boundary_tests.rs"]
+mod boundary_tests;

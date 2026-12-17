@@ -113,7 +113,7 @@ impl DurableInferenceControl {
         now_unix_ms: u64,
         failpoint: &mut dyn NativeMaintenanceFailpoint,
     ) -> Result<NativeMaintenanceReceipt, Error> {
-        let current_bytes = fs::read(&self.path)?;
+        let current_bytes = read_native_private_file(&self.path, super::MAX_JOURNAL_BYTES)?;
         if current_bytes.len() as u64 != self.journal_bytes {
             return Err(Error::CorruptJournal("journal metadata drift"));
         }
