@@ -24,8 +24,7 @@ impl<D: ProcessDriver> Supervisor<D> {
         slot: &mut AgentSlot<D::Process>,
         now: Instant,
     ) -> Result<(), SupervisorError> {
-        #[cfg(unix)]
-        crate::process_exit_settlement::require_no_pending_exit(agent_id, slot)?;
+        crate::control_admission::ensure_main_exit_unobserved(agent_id, slot)?;
         #[cfg(unix)]
         crate::process_launch_witness::check_startable(
             self.record(agent_id)?.layout.run_root(),
@@ -79,8 +78,7 @@ impl<D: ProcessDriver> Supervisor<D> {
         slot: &mut AgentSlot<D::Process>,
         now: Instant,
     ) -> Result<(), SupervisorError> {
-        #[cfg(unix)]
-        crate::process_exit_settlement::require_no_pending_exit(agent_id, slot)?;
+        crate::control_admission::ensure_main_exit_unobserved(agent_id, slot)?;
         #[cfg(unix)]
         crate::process_launch_witness::check_startable(
             self.record(agent_id)?.layout.run_root(),
@@ -112,8 +110,7 @@ impl<D: ProcessDriver> Supervisor<D> {
         agent_id: &AgentId,
         slot: &mut AgentSlot<D::Process>,
     ) -> Result<(), SupervisorError> {
-        #[cfg(unix)]
-        crate::process_exit_settlement::require_no_pending_exit(agent_id, slot)?;
+        crate::control_admission::ensure_main_exit_unobserved(agent_id, slot)?;
         #[cfg(unix)]
         crate::process_launch_witness::check_startable(
             self.record(agent_id)?.layout.run_root(),
@@ -142,8 +139,7 @@ impl<D: ProcessDriver> Supervisor<D> {
         slot: &mut AgentSlot<D::Process>,
         now: Instant,
     ) -> Result<(), SupervisorError> {
-        #[cfg(unix)]
-        crate::process_exit_settlement::require_no_pending_exit(agent_id, slot)?;
+        crate::control_admission::ensure_main_exit_unobserved(agent_id, slot)?;
         #[cfg(unix)]
         crate::process_launch_witness::check_startable(
             self.record(agent_id)?.layout.run_root(),

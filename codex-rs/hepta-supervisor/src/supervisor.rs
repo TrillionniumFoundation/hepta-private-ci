@@ -465,8 +465,7 @@ impl<D: ProcessDriver> Supervisor<D> {
         slot: &AgentSlot<D::Process>,
         target: &AgentRelease,
     ) -> Result<(), SupervisorError> {
-        #[cfg(unix)]
-        crate::process_exit_settlement::require_no_pending_exit(agent_id, slot)?;
+        crate::control_admission::ensure_main_exit_unobserved(agent_id, slot)?;
         // Resolve again before consuming the caller's control revision so a
         // revoked/withdrawn predecessor remains a clean pre-dispatch rejection.
         // with_slot temporarily removes this same slot from the map, so signed
@@ -620,6 +619,7 @@ impl<D: ProcessDriver> Supervisor<D> {
         now: Instant,
     ) -> Result<ProductionMutationReceipt, SupervisorError> {
         self.with_slot(agent_id, |supervisor, slot| {
+            crate::control_admission::ensure_main_exit_unobserved(agent_id, slot)?;
             let record = supervisor.record(agent_id)?;
             let current = slot.active_release.as_ref().ok_or_else(|| {
                 SupervisorError::Invalid(format!(

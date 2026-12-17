@@ -15,7 +15,7 @@ use crate::lease::PROCESS_LEASE_SCHEMA_VERSION;
 #[cfg(not(unix))]
 use crate::lease::ProcessLease;
 #[cfg(not(unix))]
-use crate::lease::remove_lease;
+use crate::lease::ProcessLeaseRemoval;
 use crate::restart_budget::RestartBudgetError;
 use crate::runtime::AgentRuntime;
 use crate::runtime::AgentSlot;
@@ -168,9 +168,20 @@ impl<D: ProcessDriver> Supervisor<D> {
         runtime: &mut AgentRuntime<D::Process>,
         now: Instant,
     ) -> Result<RuntimeTickOutcome, SupervisorError> {
+        // A failed registry/driver/cleanup attempt cannot leave stale readiness.
+        runtime.healthy = false;
         #[cfg(unix)]
         if runtime.pending_exit.is_some() {
             return self.finish_pending_exit(agent_id, slot, runtime);
+        }
+        #[cfg(not(unix))]
+        if let Some(exit) = slot.observed_exit {
+            // The retained owner already proved this exact terminal outcome.
+            // Retry only durable cleanup, never a signal or another driver poll.
+            self.finalize_exit(agent_id, slot, runtime, exit)?;
+            return Ok(RuntimeTickOutcome::Exited {
+                restart_fault: slot.observed_exit_restart_fault.take(),
+            });
         }
         let observed_record = self.record(agent_id)?;
         let registry_generation = observed_record.lifecycle.generation;
@@ -226,8 +237,12 @@ impl<D: ProcessDriver> Supervisor<D> {
             }
             #[cfg(not(unix))]
             {
+                slot.observed_exit = Some(exit);
+                slot.observed_exit_restart_fault = restart_fault;
                 self.finalize_exit(agent_id, slot, runtime, exit)?;
-                return Ok(RuntimeTickOutcome::Exited { restart_fault });
+                return Ok(RuntimeTickOutcome::Exited {
+                    restart_fault: slot.observed_exit_restart_fault.take(),
+                });
             }
         }
         if runtime.fenced {
@@ -359,7 +374,9 @@ impl<D: ProcessDriver> Supervisor<D> {
             release_id: runtime.release_id.clone(),
             identity: runtime.identity.clone(),
         };
-        remove_lease(record.layout.run_root(), &lease)?;
+        slot.exit_lease_removal
+            .get_or_insert_with(|| ProcessLeaseRemoval::new(record.layout.run_root(), &lease))
+            .finish(record.layout.run_root(), &lease)?;
         let mut generation = runtime.generation;
         if !fenced {
             let target = match record.lifecycle.lifecycle {
@@ -391,6 +408,8 @@ impl<D: ProcessDriver> Supervisor<D> {
             );
         }
         slot.event(generation, SupervisorEventKind::Exited(exit));
+        slot.observed_exit = None;
+        slot.exit_lease_removal = None;
         Ok(())
     }
 
@@ -401,3 +420,7 @@ impl<D: ProcessDriver> Supervisor<D> {
         }
     }
 }
+
+#[cfg(all(test, not(unix)))]
+#[path = "exit_finalization_tests.rs"]
+mod exit_finalization_tests;
