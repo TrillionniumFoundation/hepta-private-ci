@@ -18,20 +18,46 @@ SOURCE_BLOB = "d03eba4c798aca46e143877ec2888d616b86f0d7"
 FRAGMENTS = {
     "state_enum": {
         "sha256": "dfd422337398cf52bb7db7afaab9fbf5ae9cd69989620ddf531b9187eafe2ef5",
-        "bytes": 106, "start_line": 230, "end_line": 236,
+        "bytes": 106,
+        "start_line": 230,
+        "end_line": 236
     },
     "state_impl": {
         "sha256": "ab19c285734915efb4e43fbb4bb2c2068dfe8164855baf70873eeea5890f5a9a",
-        "bytes": 324, "start_line": 238, "end_line": 248,
+        "bytes": 324,
+        "start_line": 238,
+        "end_line": 248
     },
     "transition": {
         "sha256": "aeefb05da6814a642790293113ae0d57ec2fed1bf054b6d642afdd7343ce5d55",
-        "bytes": 2854, "start_line": 4219, "end_line": 4286,
+        "bytes": 2854,
+        "start_line": 4219,
+        "end_line": 4286
     },
     "corrupt": {
         "sha256": "71b0ce04c1356dcb1e5b1c9685d3afc86094082588ba3f713e4ca612f79a4f3c",
-        "bytes": 118, "start_line": 5420, "end_line": 5422,
+        "bytes": 118,
+        "start_line": 5420,
+        "end_line": 5422
     },
+    "verify_event_chain": {
+        "sha256": "5571264e81225a363afffd376f5b43162bb75f207aaf36167510806e412114ce",
+        "bytes": 4422,
+        "start_line": 4093,
+        "end_line": 4203
+    },
+    "unresolved": {
+        "sha256": "1948d79355295befb71db0eb22b2f30d5d530a09a20b4fc159cb2d555cb59b9e",
+        "bytes": 1666,
+        "start_line": 4310,
+        "end_line": 4355
+    },
+    "current_outcome": {
+        "sha256": "af5a0d885d20e473038e6cefd7c3e1fe5b811f5ff544f09c2eb1438ce2941aa0",
+        "bytes": 1200,
+        "start_line": 4779,
+        "end_line": 4811
+    }
 }
 
 
@@ -64,8 +90,12 @@ def frozen_source():
     require(len(raw) == 207567 and digest(raw) == SOURCE_SHA
             and hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == SOURCE_BLOB,
             "original Memory outcome bytes changed")
+    step_path = ROOT / "hia/tests/fixtures/memory_outcome_transition/original_step.rs"
+    require(step_path.read_text() == generated_step(raw.decode()),
+            "typed frozen outcome fixture differs from the exact original fragments")
     return raw.decode(), manifest, {
         str(path): SOURCE_SHA, str(manifest_path): file_digest(manifest_path),
+        str(step_path): file_digest(step_path),
     }
 
 
@@ -78,6 +108,11 @@ def selected_blocks(source):
         "transition": ("fn advance_outcome_state(", "\n\n/// Reject a normal release/rollback"),
         "corrupt": ("fn corrupt(message: impl Into<String>)",
                     "\n\n/// Reopen-time integrity verification"),
+        "verify_event_chain": ("async fn verify_event_chain(",
+                               "\n\npub(crate) async fn verify_event_chain_integrity("),
+        "unresolved": ("fn ensure_no_unresolved_outcomes_except(",
+                       "\n\nasync fn verify_outbox_chain("),
+        "current_outcome": ("async fn current_outcome(", "\n\nasync fn next_event_sequence("),
     }
     blocks = {}
     for name, (start, end) in markers.items():
@@ -93,6 +128,17 @@ def selected_blocks(source):
         require(actual == FRAGMENTS[name], "frozen fragment changed: " + name)
         blocks[name] = block
     return blocks
+
+
+STEP_PRELUDE = "use std::collections::BTreeMap;\nuse std::collections::BTreeSet;\n\nuse codex_hepta_contracts::AgentId;\nuse codex_hepta_contracts::Sha256Digest;\nuse sqlx::Row;\nuse sqlx::Sqlite;\nuse sqlx::Transaction;\n\nuse crate::LocalLeaseOutboxError;\nuse crate::local_lease_outbox::EventRow;\nuse crate::local_lease_outbox::GENESIS_EVENT_SHA256;\nuse crate::local_lease_outbox::MAX_EVENT_ROWS;\nuse crate::local_lease_outbox::active_lease_fences;\nuse crate::local_lease_outbox::checked_event_row;\nuse crate::local_lease_outbox::digest_from_row;\nuse crate::local_lease_outbox::event_digest;\nuse crate::local_lease_outbox::parse_agent;\nuse crate::local_lease_outbox::read_u64;\nuse crate::local_lease_outbox::validate_text;\n\n#[derive(Clone, Copy, Debug, Eq, PartialEq)]\n"
+
+
+def generated_step(source):
+    blocks = selected_blocks(source)
+    return STEP_PRELUDE + "\n\n".join(blocks[name] for name in (
+        "state_enum", "state_impl", "transition", "corrupt",
+        "verify_event_chain", "unresolved", "current_outcome",
+    )) + "\n"
 
 
 PRELUDE = r"""
@@ -192,8 +238,9 @@ def generated_source(source):
     text = PRELUDE + "\n\n".join(blocks[name] for name in (
         "state_enum", "state_impl", "transition", "corrupt",
     )) + EPILOGUE
-    require(all(text.count(block) == 1 for block in blocks.values()),
-            "original outcome statements changed or duplicated")
+    require(all(text.count(blocks[name]) == 1 for name in (
+        "state_enum", "state_impl", "transition", "corrupt",
+    )), "original outcome statements changed or duplicated")
     return text
 
 
@@ -225,7 +272,9 @@ def build_original(work, report):
     require(all(file_digest(path) == sha for path, sha in bindings.items()),
             "original source, compiler or binary changed during compilation")
     report["original_compilation"] = dict(
-        authority=manifest, selected_blocks=FRAGMENTS, rustc=str(rustc), rustc_version=version,
+        authority=manifest, selected_blocks={name: FRAGMENTS[name] for name in (
+            "state_enum", "state_impl", "transition", "corrupt",
+        )}, rustc=str(rustc), rustc_version=version,
         command=command, generated_source_sha256=digest(text.encode()), binary_sha256=file_digest(binary),
         inputs=bindings,
         scope="Byte-identical full advance_outcome_state, original state enum/as_str and corrupt "

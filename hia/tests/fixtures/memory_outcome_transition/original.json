@@ -35,7 +35,25 @@
       "bytes": 118,
       "start_line": 5420,
       "end_line": 5422
+    },
+    "verify_event_chain": {
+      "sha256": "5571264e81225a363afffd376f5b43162bb75f207aaf36167510806e412114ce",
+      "bytes": 4422,
+      "start_line": 4093,
+      "end_line": 4203
+    },
+    "unresolved": {
+      "sha256": "1948d79355295befb71db0eb22b2f30d5d530a09a20b4fc159cb2d555cb59b9e",
+      "bytes": 1666,
+      "start_line": 4310,
+      "end_line": 4355
+    },
+    "current_outcome": {
+      "sha256": "af5a0d885d20e473038e6cefd7c3e1fe5b811f5ff544f09c2eb1438ce2941aa0",
+      "bytes": 1200,
+      "start_line": 4779,
+      "end_line": 4811
     }
   },
-  "scope": "One-event advance_outcome_state semantics, including exact duplicate-first error order and mutations of seen_kinds before failure. The host retains row decoding, journal hash/owner checks interleaved with transitions, maps, SQL transaction ownership, CAS, effects and commits."
+  "scope": "Exact one-event advance_outcome_state and the three unchanged replay callers. Raw ABI uses the complete original pure function and real maps/sets. Typed tests additionally compile the original current_outcome, verify_event_chain and ensure_no_unresolved_outcomes_except with unchanged existing SQL decoding/hash helpers, preserving per-event error order. SQL transactions, writes, CAS and effects remain with their existing owner."
 }

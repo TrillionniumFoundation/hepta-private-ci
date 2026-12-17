@@ -27,3 +27,12 @@ filegroup(
     srcs = ["tests/fixtures/memory_claim_transition_original.rs"],
     visibility = ["//codex-rs/hepta-memory:__pkg__"],
 )
+
+filegroup(
+    name = "memory_outcome_transition_original_fixture",
+    srcs = [
+        "tests/fixtures/memory_outcome_transition/local_lease_outbox.rs.txt",
+        "tests/fixtures/memory_outcome_transition/original_step.rs",
+    ],
+    visibility = ["//codex-rs/hepta-memory:__pkg__"],
+)

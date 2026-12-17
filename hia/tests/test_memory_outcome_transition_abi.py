@@ -146,6 +146,8 @@ def verify(args, report):
             "codex-rs/hepta-memory/src/local_lease_outbox.rs",
             "codex-rs/hepta-memory/src/local_outcome_transition_native.rs",
             "codex-rs/hepta-memory/src/local_outcome_transition_native_tests.rs",
+            "codex-rs/hepta-memory/src/local_outcome_transition_tests.rs",
+            "codex-rs/hepta-memory/src/local_outcome_transition_store_tests.rs",
             "codex-rs/utils/hia-native/src/memory_outcome_transition.rs",
         ))
     bindings.update({str(path): oracle.file_digest(path) for path in paths})

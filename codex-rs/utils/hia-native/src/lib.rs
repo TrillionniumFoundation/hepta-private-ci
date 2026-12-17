@@ -59,6 +59,7 @@ impl Error for NativeAbiError {}
     feature = "operations-lease-snapshot",
     feature = "operations-claim-transition",
     feature = "memory-claim-transition",
+    feature = "memory-outcome-transition",
     feature = "objective-feasibility",
     feature = "cognitive-revision",
     feature = "cognitive-retrieval-rank",
@@ -109,6 +110,11 @@ pub use claim_transition::operations_claim_transition;
 mod memory_claim_transition;
 #[cfg(feature = "memory-claim-transition")]
 pub use memory_claim_transition::memory_claim_transition;
+
+#[cfg(feature = "memory-outcome-transition")]
+mod memory_outcome_transition;
+#[cfg(feature = "memory-outcome-transition")]
+pub use memory_outcome_transition::memory_outcome_transition;
 
 #[cfg(feature = "objective-feasibility")]
 mod objective;
