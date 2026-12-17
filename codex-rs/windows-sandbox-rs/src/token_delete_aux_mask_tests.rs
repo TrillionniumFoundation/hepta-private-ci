@@ -14,6 +14,7 @@ use super::support::Restriction;
 use anyhow::Context;
 use anyhow::Result;
 use anyhow::ensure;
+use std::fmt::Write as _;
 use std::os::windows::ffi::OsStrExt;
 use std::os::windows::io::AsRawHandle;
 use std::os::windows::io::FromRawHandle;
@@ -329,13 +330,25 @@ fn observe_row(token: &RestrictedToken, scenario: Scenario, auxiliary: u32) -> R
 fn win32_directory_auxiliary_permissions_are_observed() -> Result<()> {
     let run_id = std::env::var("NEXTEST_RUN_ID")
         .context("auxiliary diagnostic requires nextest run identity")?;
-    let binary_id = std::env::var("NEXTEST_BINARY_ID")
-        .context("auxiliary diagnostic requires nextest binary identity")?;
+    // nextest 0.9.103 provides the run UUID, but not NEXTEST_BINARY_ID.
+    // Bind this compiled target and actual process image to the fresh inventory.
+    let binary_id = concat!(env!("CARGO_PKG_NAME"), "::", env!("CARGO_CRATE_NAME"));
     ensure!(
         run_id.len() == 36 && binary_id == "codex-windows-delete-boundary-probe::aux_mask",
         "unexpected nextest identity"
     );
-    eprintln!("HEPTA_AUX_IDENTITY run_id={run_id} binary_id={binary_id}");
+    let executable = std::env::current_exe().context("read auxiliary process image")?;
+    ensure!(
+        executable.is_absolute(),
+        "auxiliary process image is not absolute"
+    );
+    let mut executable_utf16 = String::new();
+    for unit in executable.as_os_str().encode_wide() {
+        write!(&mut executable_utf16, "{unit:04x}")?;
+    }
+    eprintln!(
+        "HEPTA_AUX_IDENTITY run_id={run_id} compiled_binary_id={binary_id} executable_utf16={executable_utf16}"
+    );
     let token = RestrictedToken::new(Restriction::Full)?;
     let mut attempts = 0;
     let mut completed = 0;

@@ -12,8 +12,12 @@ import run_aux_mask as audit
 RUN_ID = "6e97ca08-1715-4810-a42f-b4e679d826ae"
 
 
-def complete_log():
-    lines = [f"HEPTA_AUX_IDENTITY run_id={RUN_ID} binary_id={audit.BINARY}"]
+def complete_log(executable=r"C:\synthetic path\aux.exe"):
+    encoded = executable.encode("utf-16-be").hex()
+    lines = [
+        f"HEPTA_AUX_IDENTITY run_id={RUN_ID} compiled_binary_id={audit.BINARY} "
+        f"executable_utf16={encoded}"
+    ]
     for scenario, mask in audit.ROWS:
         opened = scenario == "NullTarget" or (scenario != "Neither" and mask != 0)
         error, exists, granted = (
@@ -278,6 +282,105 @@ class ReceiptTests(unittest.TestCase):
                     audit.binding(metadata, inventory)["sha256"],
                     audit.base.sha(b"synthetic unit-test fixture, not an executable"),
                 )
+
+    def test_runtime_image_is_bound_to_inventory_file_and_bytes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            binary = Path(directory) / "actual image.exe"
+            binary.write_bytes(b"synthetic image bytes")
+            observations = audit.verify_log(complete_log(str(binary)))
+            bound = {
+                "binary_id": audit.BINARY,
+                "test": audit.CASE,
+                "path": str(binary),
+                "bytes": binary.stat().st_size,
+                "sha256": audit.base.sha(binary.read_bytes()),
+            }
+            self.assertEqual(
+                audit.verify_runtime_binary(observations, bound)["sha256"],
+                bound["sha256"],
+            )
+            other = Path(directory) / "same bytes different image.exe"
+            other.write_bytes(binary.read_bytes())
+            for executable in (
+                str(other),
+                str(binary.with_suffix(".missing")),
+                "aux.exe",
+            ):
+                changed = dict(observations, executable=executable)
+                with (
+                    self.subTest(executable=executable),
+                    self.assertRaises(RuntimeError),
+                ):
+                    audit.verify_runtime_binary(changed, bound)
+            for field, value in (
+                ("binary_id", "another-target"),
+                ("test", "another-test"),
+            ):
+                with self.subTest(field=field), self.assertRaises(RuntimeError):
+                    audit.verify_runtime_binary(
+                        dict(observations, **{field: value}), bound
+                    )
+            binary.write_bytes(b"changed after inventory")
+            with self.assertRaises(RuntimeError):
+                audit.verify_runtime_binary(observations, bound)
+
+    def test_runtime_image_encoding_is_exact_and_fail_closed(self):
+        executable = "C:\\owned space\\image-\u03bb.exe"
+        log = complete_log(executable)
+        self.assertEqual(audit.verify_log(log)["executable"], executable)
+        encoded = executable.encode("utf-16-be").hex()
+        for invalid in ("00", "xyz", "d800", "0000"):
+            with (
+                self.subTest(invalid=invalid),
+                self.assertRaises((RuntimeError, ValueError)),
+            ):
+                audit.verify_log(log.replace(encoded, invalid, 1))
+        for changed in (
+            log.replace(" compiled_binary_id=" + audit.BINARY, "", 1),
+            log + log.splitlines()[0] + "\n",
+        ):
+            with self.assertRaises(RuntimeError):
+                audit.verify_log(changed)
+
+    def test_junit_uses_pinned_workspace_store_not_cargo_target(self):
+        with tempfile.TemporaryDirectory() as directory:
+            here = Path(directory)
+            workspace = here / "probe"
+            workspace.mkdir()
+            metadata = {
+                "workspace_root": str(workspace),
+                "target_directory": str(here / "other"),
+            }
+            profile = {
+                "profile": {
+                    "default": {"junit": {"path": "junit.xml"}},
+                    "local": {"inherits": "default"},
+                }
+            }
+            with patch.object(audit.base, "HERE", here):
+                self.assertEqual(
+                    audit.junit_path(metadata, profile),
+                    workspace / "target/nextest/local/junit.xml",
+                )
+                for changed in (
+                    dict(profile, store={"dir": "elsewhere"}),
+                    {
+                        "profile": {
+                            "default": profile["profile"]["default"],
+                            "local": {},
+                        }
+                    },
+                    {
+                        "profile": {
+                            "default": {"junit": {"path": "other.xml"}},
+                            "local": profile["profile"]["local"],
+                        }
+                    },
+                ):
+                    with self.subTest(profile=changed), self.assertRaises(RuntimeError):
+                        audit.junit_path(metadata, changed)
+                with self.assertRaises(RuntimeError):
+                    audit.junit_path(dict(metadata, workspace_root=str(here)), profile)
 
 
 if __name__ == "__main__":

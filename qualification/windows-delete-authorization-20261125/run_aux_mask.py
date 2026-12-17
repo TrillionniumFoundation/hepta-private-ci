@@ -66,12 +66,19 @@ def verify_log(log):
     identities = marker_rows(clean, "IDENTITY")
     require(
         len(identities) == 1
-        and set(identities[0]) == {"run_id", "binary_id"}
-        and identities[0]["binary_id"] == BINARY,
+        and set(identities[0]) == {"run_id", "compiled_binary_id", "executable_utf16"}
+        and identities[0]["compiled_binary_id"] == BINARY,
         "missing test runtime identity",
     )
     run_id = str(uuid.UUID(identities[0]["run_id"]))
     require(run_id == identities[0]["run_id"], "noncanonical nextest run identity")
+    encoded = identities[0]["executable_utf16"]
+    require(
+        re.fullmatch(r"(?:[0-9a-f]{4}){1,32767}", encoded),
+        "malformed runtime executable encoding",
+    )
+    executable = bytes.fromhex(encoded).decode("utf-16-be")
+    require("\0" not in executable, "runtime executable contains NUL")
     require(
         marker_rows(clean, "COMPLETE")
         == [
@@ -186,10 +193,44 @@ def verify_log(log):
         "run_id": run_id,
         "binary_id": BINARY,
         "test": CASE,
+        "executable": executable,
         "rows": rows,
         "diagnostic_complete": True,
         "qualifies_original_matrix": False,
     }
+
+
+def verify_runtime_binary(observations, binary):
+    require(
+        observations["binary_id"] == binary["binary_id"]
+        and observations["test"] == binary["test"],
+        "runtime target differs from the fresh inventory",
+    )
+    runtime = Path(observations["executable"])
+    expected = Path(binary["path"])
+    require(
+        runtime.is_absolute() and runtime.is_file() and runtime.samefile(expected),
+        "runtime process image differs from the fresh inventory",
+    )
+    raw = runtime.read_bytes()
+    require(
+        len(raw) == binary["bytes"] and base.sha(raw) == binary["sha256"],
+        "runtime process image bytes changed",
+    )
+    return {"path": str(runtime.resolve(strict=True)), "sha256": base.sha(raw)}
+
+
+def junit_path(metadata, profile):
+    workspace = Path(metadata["workspace_root"]).resolve(strict=True)
+    require(
+        workspace == (base.HERE / "probe").resolve(strict=True)
+        and "store" not in profile
+        and profile["profile"]["local"] == {"inherits": "default"}
+        and profile["profile"]["default"]["junit"] == {"path": "junit.xml"},
+        "unsupported auxiliary nextest store configuration",
+    )
+    # Pinned 0.9.103 uses workspace_root/store.dir/profile, not CARGO_TARGET_DIR.
+    return workspace / "target/nextest/local/junit.xml"
 
 
 def verify_junit(raw, observations):
@@ -422,7 +463,8 @@ def main():
         metadata = capture_json(meta_args, evidence, "cargo-before", receipt)
         inventory = capture_json(list_args, evidence, "list-before", receipt)
         receipt["binary_before"] = binding(metadata, inventory)
-        junit = Path(metadata["target_directory"]) / "nextest/local/junit.xml"
+        junit = junit_path(metadata, profile)
+        receipt["junit_path"] = str(junit)
         if junit.exists():
             predecessor = junit.read_bytes()
             (evidence / "previous-junit.xml").write_bytes(predecessor)
@@ -464,6 +506,9 @@ def main():
         require(not failed, "auxiliary native case failed")
         observations = verify_log((evidence / "native.log").read_text(errors="replace"))
         receipt["observations"] = observations
+        receipt["runtime_binary"] = verify_runtime_binary(
+            observations, receipt["binary_before"]
+        )
         require(
             receipt.get("junit_mtime_ns", 0) >= start_ns,
             "auxiliary JUnit was not created by this invocation",

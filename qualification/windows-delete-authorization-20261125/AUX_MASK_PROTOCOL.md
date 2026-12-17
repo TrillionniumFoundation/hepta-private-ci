@@ -64,6 +64,14 @@ bytes, test runtime UUID, and JUnit identity. It repeats the complete inventory
 and executable/source checks after the run. The original 30-second slow period,
 termination after two periods, local profile and zero retries are retained.
 
+Pinned nextest 0.9.103 does not export `NEXTEST_BINARY_ID`. The Rust test instead
+records its compile-time Cargo package/target and actual process image path as
+UTF-16 code-unit hex, alongside nextest's run UUID. The collector requires that
+path to identify the fresh inventory's same file, with the same size and SHA256.
+The UUID must still match the fresh one-case JUnit report. JUnit is read from the
+pinned version's workspace-relative `target/nextest/local` store, independently
+of `CARGO_TARGET_DIR`; the original config and budgets are unchanged.
+
 The auxiliary workflow step runs after a completed original step, including its
 failure, and propagates its own failures. It does not run after cancellation or
 an unattempted original step. The original failing step remains failed. Evidence
