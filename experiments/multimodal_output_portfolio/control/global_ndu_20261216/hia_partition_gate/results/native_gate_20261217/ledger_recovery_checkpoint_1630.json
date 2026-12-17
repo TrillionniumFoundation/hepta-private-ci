@@ -1,0 +1,64 @@
+{
+  "schema": "hepta.hia.recovery-checkpoint.v3",
+  "prior_checkpoint_git_blob": "e24174fd9036a31b8e4e8cf2ad410df14cf2b0bb",
+  "context_id": "ctx-1320c17bbf9c4b51918b7f825b68abb0",
+  "original_hia_effects_reexecuted": false,
+  "ledger_state": {
+    "artifact": {
+      "id": "a-9ee3ac762cb640039c02e1591871aa37",
+      "sha256": "33454d00221b02baab51681d432c27871f2e80a8fd5373a8b9acb36d454b3c21",
+      "uri": "hia://artifacts/01eb4c6ac17e4509a67769b28923c65c"
+    },
+    "page0_complete_worker_git_blob": "866fd1bc5382fe9bca88eec26fe45128d356f26a",
+    "page1_original_job": "1a284b3920a-774e-277c",
+    "page1_original_request_sha256": "6e0221feac4e0f2bc3b5d61eef1f179ab789b77d2b76fe7e427abae46c281a0a",
+    "page1_prefix_git_blob": "21c3ac864dc75fbd75a3036612d4fd6b99d09f0a",
+    "page1_recovered_bytes": 32768,
+    "page1_full_worker_stdout_bytes": 74242,
+    "next_read_offset": 32768
+  },
+  "latest_observations": {
+    "retained_read_operation": "d97186bf49802d7a4da79b580a8ec3354813422003726a13f4c509044669da90",
+    "retained_result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"authenticated_chatgpt_caller_isolation\":false,\"automatic_retry\":false,\"credential_metadata_resume\":true,\"cross_session_resume\":true,\"data_base64\":\"eyJyZXN1bHRUeXBlIjoiY29tcGxldGUiLCJjb250ZW50IjpbeyJ0eXBlIjoidGV4dCIsInRleHQiOiJyZW1vdGUgaGVscGVyIG9uIHgyMzAtdHMgZmFpbGVkIHdpdGggMjU1XG5zdGRvdXQ6XG5cbnN0ZGVycjpcbkNvbm5lY3Rpb24gY2xvc2VkIGJ5IDEwLjc3LjAuMiBwb3J0IDIyMzUifV0sImlzRXJyb3IiOnRydWV9\",\"delivery_proven\":false,\"eof\":true,\"format\":\"serialized_original_native_sdk_payload_before_operation_metadata_and_transport_normalization\",\"immutable_snapshot\":true,\"next_offset\":180,\"offset\":0,\"operation_id\":\"d97186bf49802d7a4da79b580a8ec3354813422003726a13f4c509044669da90\",\"ownership_scope\":\"authenticated_private_operator_credential\",\"payload_kind\":\"native_result\",\"result_sha256\":\"a50e7a40f0f3bc776fd0745ec517f675c8796bc70586424cb407f88ec89e2dc7\",\"session_scope\":\"authenticated_private_operator_credential\",\"total_bytes\":180}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "decoded_retained_payload": {
+      "resultType": "complete",
+      "content": [
+        {
+          "type": "text",
+          "text": "remote helper on x230-ts failed with 255\nstdout:\n\nstderr:\nConnection closed by 10.77.0.2 port 2235"
+        }
+      ],
+      "isError": true
+    },
+    "new_read_only_request": {
+      "host": "x230",
+      "job_id": "1a284b3920a-774e-277c",
+      "stdout_offset": 32768,
+      "stderr_offset": 0,
+      "limit": 16384
+    },
+    "new_read_only_result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "remote helper on x230-ts failed with 255\nstdout:\n\nstderr:\nConnection closed by 10.77.0.2 port 2235"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    }
+  },
+  "assessment": "The retained earlier process_read operation is now conclusively an SSH-255 transport error. One newly authorized read of the same original job/cursor also returned SSH-255. This does not establish failure or disappearance of the earlier successful HIA evaluation or ledger. No retry of verify/emit/evaluate or of the page1 hia_read was issued. Full ledger and small receipts remain unrecovered.",
+  "H_window_released_to_root": true
+}

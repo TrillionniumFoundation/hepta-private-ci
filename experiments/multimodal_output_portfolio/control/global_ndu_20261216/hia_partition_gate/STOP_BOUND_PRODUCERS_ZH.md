@@ -4,7 +4,7 @@
 
 已有 HIA Core 接受 STOP partition 上界与全部合法 continuation 的共同下界；外向量化器只保持这些界的方向。本补遗给出可构造这些输入的 producer，重点是当前 caption→image-feature 的 FINISH/CONTINUE 结构。没有执行模型、抽样、oracle 或 HIA；下列数值是解析例子，不能当成自然任务结果。
 
-本次实际读取了仓内 [Merton 高斯特例](../../merton_gaussian_ce/README.md)、[轨迹 CE 展平](../../trajectory_ce_flattening/README.md)、[partition utility API](../../trajectory_partition/partition_utility.py)、[自然 policy-only 目标](../../finish_hazard_reference/NATURAL_POLICY_TRAINING_ZH.md) 和固定 MUNI field 源。新增内容是全后续类 bound 的构造与成本/信息约束，不重证一般 Bellman 或重新定义 NDU。
+本次实际读取了仓内 [Merton 高斯特例](../merton_gaussian_ce/README.md)、[轨迹 CE 展平](../trajectory_ce_flattening/README.md)、[partition utility API](../trajectory_partition/partition_utility.py)、[自然 policy-only 目标](../finish_hazard_reference/NATURAL_POLICY_TRAINING_ZH.md) 和固定 MUNI field 源。新增内容是全后续类 bound 的构造与成本/信息约束，不重证一般 Bellman 或重新定义 NDU。
 
 这里固定一个当前 root、模型、外部质量、风险参数 \(\eta>0\) 和可行控制合同，比较
 \[

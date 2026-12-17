@@ -1,8 +1,8 @@
 # 递归 NDU、多输出生成与实际执行：当前状态
 
-## 2026-12-17 10:33 纽约：本轮实际进展
+## 2026-12-17 11:39 纽约：本轮实际进展
 
-状态整理时间：2026-12-17 15:33:14 UTC。147 参数 actor 的实际完整梯度与预算验收已通过并归档；自然 FINISH 控制器的独立验证已单次提交 CI；HIA 预算/停止内核的原生与 VM 原件已恢复。外部中断时间不计入主动研究，未声明已完成 20 小时或关闭全部研究缺口。主执行工作区曾短暂返回 HTTP 502，随后恢复；失败调用不计作执行。GitHub 与原 HeptaRuntime 任务保持可追踪。
+状态整理时间：2026-12-17 16:39:19 UTC。147 参数 actor、自然 FINISH 有限控制图、HIA partition 外向量化器已有实际通过原件；MUNI Euler 适配器唯一工程 CI 已排队。新增完整后续类 STOP 界、精确有理几何 producer 与严格 CPU 精度合同已推。外部中断时间不计入主动研究，未声明已完成 20 小时或关闭全部研究缺口。原 Colab 账号授权已恢复，但科学文件仍未取回，正常运行时核对无法唯一定位原实例；主机传输错误与实际科学结果分开保留。
 
 ### 研究结论与仓库基线
 
@@ -11,6 +11,8 @@
 固定主树 `ce719c539b3b2e59be459aae7286c18f57cb0709` 完整清点 14,255 个树节点、12,586 个文件，再审查相关 NDU、Stem、Neuron、反馈、Bellman 与训练源。清点不是逐行审过全部文件或全部分支的声明。基线主树没有 .hia/.hepta 文件；运行时 HIA 能力另有实际查询证据。
 
 [54 源码模态边界审计](continuation_20261216/modality_order_boundary_audit.json) 未发现现有 MP1/feedback 数组无映射地传入 rollout bitmask 的调用。未来连接需按模态名称转换。07:03:40 UTC 观测 main 已到 `215ae819345d0211b512edcbfbe59a03176ee4b8`；相对基线增加六个 eval 文件、752 行，未直接改动上述研究接口。[完整增量](continuation_20261217/upstream_delta_215ae.json) 单独保存，旧 head 的 CI 不覆盖新增测试。随后 main 到 `07c9e395975298ac25d63885cd376c6a5548d489`，相对215ae有20个提交、3个文件的树差异；已完整读其 compare patch，内容为 cell-split journal 的 final-entry no-follow/reparse/ordinary-file检查及测试，见[新增差异](continuation_20261217/upstream_delta_07c9.json)。这次增量检查不冒充三个文件的全部逐行审计，1d09的CI也不覆盖其后main变化。
+
+随后实际 main 到 `76b8786461a4e63ea1aca1c279d16a79f3677e2b`；相对07c9严格前进12个提交，净变更只有 `hepta-learning-artifacts/src/test_support.rs` 的7增2删。完整patch已读：Unix临时测试目录显式0700权限，非Unix编译条件保留。见[原compare](continuation_20261217/upstream_delta_76b.json)。它未改NDU或生成器；没有用旧CI冒充这个主树的新测试结果。
 
 当前仓内有限 Q32 递归、外部价值表驱动的反馈、共享 Stem/Q24 构造和预算/STOP 已存在，尚需组成经过真实自然媒体训练验证的系统。HIA 的实际已观察 profile 是整数/bool 标量后端，没有 float/exp/log/erfc、self_hosted=false；可先承担准入、账本和 STOP，完整数值训练还需要后端工作。见[仓库审计](continuation_20261216/repository_audit.md)、[HIA 接口](global_ndu_20261216/HIA_RUNTIME_ZH.md)。
 
@@ -57,11 +59,22 @@ FINISH仍完成剩余区间，离线全候选成本与在线早停成本分别�
 受限共享策略、entropy或bounded logits下，两者的最优选择不能混同。
 Brownian熵风险BSDE和一般非线性NDU分别需要自己的假设；不能用一个根效用变换替代全部递归算子。
 
-冻结的[FINISH源码和gate](global_ndu_20261216/finish_hazard_reference/GATE_PROTOCOL.md)
-在 `9dfea12208a53375df33c4f9e173c7a408de56f1` 单次触发，
-原run50085041044/job154415671402，最近观察仍queued。
-预声明6个预算profile、12组8坐标梯度、240差分、27拒绝目前仍为待执行数量。
-新MUNI paid-field适配器正在静审，尚未运行真实backbone或训练。
+[FINISH源码和gate](global_ndu_20261216/finish_hazard_reference/GATE_PROTOCOL.md)
+在 `9dfea12208a53375df33c4f9e173c7a408de56f1` 单次触发；
+原run50085041044/job154415671402已成功。实际6组、12组8坐标完整梯度、240差分与27拒绝通过，
+子进程2.292985960秒、RSS331677696字节，所属进程组已消失。
+独立读取同一原ZIP后，以终端概率的直接乘积微分核验全部坐标，最大差3.469446951953614e-17；
+最大保存差分差2.506689300574294e-11。完整54成员、17源码pin与原ZIP已核，
+见[实际原件](global_ndu_20261216/finish_hazard_reference/actual_20261217/README.md)。
+这是固定有限world的工程结果，没有真实MUNI调用或自然训练。
+
+MUNI paid-field、FINISH执行器和独立验证器已完成全文静审，严格区分两次CFG backbone调用、
+实际offline bank成本、在线policy费用、强制终止与真实完成到u=1。
+新唯一工程run50100629981在`ccb16d202710bc5c0472ba4ca3afd6782049a9f6`触发，仍queued；
+5组、202次affine probe dispatch、15域拒绝是预声明数量，不是实际通过数。
+源码与[固定触发合同](global_ndu_20261216/finish_hazard_reference/RUN_MUNI_EULER_TORCH_20261217.json)
+记录1CPU、4GiB、CPU90/100秒、120秒wall、安装完整阶段240秒；晚于deadline的完成观察也失败。
+未改原FINISH触发文件，未重复运行任何旧科学gate。
 
 [FastFlow接口与误差推导](global_ndu_20261216/fastflow_admission/)
 保留官方代码源为空的观察，给出state-dependent场下固定x时间二阶导条件的精确反例、
@@ -82,15 +95,50 @@ Python模型和solver可信假设，不声称整门语言或完整硬件ISA已�
 [完整measurement、ELF和refinement原件](global_ndu_20261216/hia_partition_gate/results/native_gate_20261217/README_ZH.md)已归档。
 完整费用账本和小收据还在回收，原任务身份见[连续状态](continuation_20261217/CONTINUATION_STATE.json)。
 
-### 原 Colab 科学已运行，原数据回收仍待认证
+新[外向量化器](global_ndu_20261216/hia_partition_gate/quantization_bridge/)已单次实际通过：
+3168独立格点、10数值边界、3锐度例、25拒绝和9ABI例；0.541349568秒、RSS13568KiB、
+1CPU/256MiB/10秒，原stdout与资源/源码回执已推。
+它把合法实数partition界转为保守u64，不能替外部producer证明界真实性。
+1401个格点可判定，183个已有分离但量化后未判定的例子都小于一个量化单位；
+code4不等于存在更优可行策略。
 
-原请求 `ndu-generator-step-projection-20261215-v1` 的未提交 transport 已经正常退休。attempt2沿完全相同源码一次运行，SHA256 `6b09ad437608897f05be1b18be7b21bfbcdaf951285deea862603ee66cab7866`；Colab T4 科学阶段303.253993574秒，provider succeeded/exit0，科学进程组已停止。
+[STOP界推导](global_ndu_20261216/hia_partition_gate/STOP_BOUND_PRODUCERS_ZH.md)
+给出全FINISH前缀凸组合、所有未知target上的cosine差界、同root STOP归一化、
+真实未付费用margin、随机未来乐观包络、静态Gaussian特例及数值/模型误差条件。
+[有理几何producer](global_ndu_20261216/hia_partition_gate/geometry_producer/)
+用Fraction与整数平方根实现有限bank界，已经静审与AST核验，首次cohort尚待执行；
+它始终保留external admission未完成，不能自动把bounds_valid设为1。
+MUNI真实权重的有用半径、F32包络与付费部署收益尚未建立。
 
-原清单有17 ZIP+2 JSON，共529,038,200字节数据；加两个已取得日志共21文件/529,038,644字节。实际cache核验仍只有444字节日志，19个数据文件未取回。支持的账号检查在05:38 UTC仍返回 `AUTH_KEYRING_LOCKED`，需ROG本地解锁现有登录钥匙串；已经向用户请求此必要手动步骤。
 
-另查明ROG/tmp当前UID配额仅剩39,936字节。标准TMPDIR切换到本任务home/ext4临时目录后，真实32MiB写入/fsync/读取/hash检查0.212773秒通过；这不追溯证明更早OSError的具体原因。原provision/job/request、CAS和512MiB合同不变。
+### 原 Colab 科学报告完成，原数据尚不可复算
 
-按原selection split在持出IID/OOD前冻结18项checkpoint选择，不能改为只报epoch20。尚未读到实际18行比较，不宣称投影提高质量，不将计划更新数当成已审计计数。正常router collection与owned runtime release也未验证；科学进程停止不等于VM释放。认证恢复后沿[同一任务恢复步骤](neural/step_projection/transport_20261216/attempt2/RECOVERY_AFTER_KEYRING_UNLOCK.md)取回原件、核验、收集并释放；未开第三次科学训练。
+原请求 `ndu-generator-step-projection-20261215-v1` 的未提交transport已正常退休。
+attempt2沿同一源码运行一次，SHA256 `6b09ad437608897f05be1b18be7b21bfbcdaf951285deea862603ee66cab7866`；
+原Colab T4科学阶段303.253993574秒，provider succeeded/exit0，科学进程组已停止。
+这些原记录没有被改写成已取得独立科学比较。
+
+支持的现有账号非交互授权已实际成功，钥匙串旧阻断已改变。
+沿同一原job重新读取时，适配器返回retained及IntegrityError；已核原安装adapter与公开源SHA完全相同，
+故不能把该错误直接归因于ZIP内容损坏。
+一次新的独立cache verifier实际exit1、未超时，源码前后相同：
+21个provider文件声明529,038,644字节，仍只有两个日志444字节，17 ZIP与2 JSON均缺失。
+原三个metadata锚与21项身份一致；没有在缺失数据上执行科学reader。
+
+正常 `manage reconcile` 返回 `FIXED_RUNTIME_NOT_FOUND`。
+已完整读取当前manager64212字节/SHA02d144…：这个错误同时覆盖零个或多个endpoint匹配，
+所以仅能断言未能唯一定位原runtime，尚不能从该单错误宣称远端文件已销毁。
+同原job的外层status读取发生SSH失败，错误原件保留；随后正常inventory的launch结果unknown，
+继续按原job核对，没有另起副本。具体原件见[恢复观测](neural/step_projection/transport_20261216/attempt2/observations_20261217/OBSERVATION.json)。
+
+当前manager的unstarted-absence接口仅适用于其原未执行scope，不能套到已实际运行的attempt2。
+未手改journal、credentials、权限或释放记录。原512MiB回收合同和支持的task TMPDIR保持；
+之前实际32MiB写/fsync/read/hash通过只证明该临时路径可用，不解释全部旧OSError。
+
+18项selection checkpoint仍须在读heldout前按原协议冻结；准备好的22项工程科学reader没有读过缺失原件。
+正常router collection与owned runtime release均未认证。
+下一轮前瞻回收方案正在审查原167科学文件的优先传输及完整持久化；
+它不删原证据、不改变seed/数据/选择规则，尚未启动第三次科学训练。
 
 ### 自然图像 feature pilot 与当前资产恢复
 
@@ -98,9 +146,21 @@ CLIP v4完整932,768,134字节文件当前存在、SHA匹配，[原件记录](re
 
 MUNI原1,315,848,919字节checkpoint缓存缺失。v1/v2/v3在网络中断后分别保留97,517,568、612,368,384、797,966,336字节。v3实际935.207秒、exit4；v4拿到正确8MiB分段响应后在首个大块返回前超时，实际136.9245秒、exit4、supervisor未超时、没有新增字节。全部失败保持原件。
 
-[v5源码与原launch](real_backbone/muni_natural_quality/audit/muni_range_recovery_20261217_v5/) 已固定并实际启动，唯一job `1a28499384d-774e-2614`、key `ndu-muni-checkpoint-range-recovery-20261217-v5`。修复针对已观察故障：64KiB read1流式保留、90秒socket timeout、最多8次已验证网络传输恢复；期限、HTTP/身份/文件写入错误不自动恢复。源3600s/外层3660s、1CPU512MiB保持，固定原revision、ETag、prefix与最终SHA。源码11933字节/SHA `0defa5e579a576766694f6b9b70eca228c1d92211a8812f83dacac281a0f109a` 的远端发布已核。尚未观察本job终态；未重复launch。
+[v5源码与原launch](real_backbone/muni_natural_quality/audit/muni_range_recovery_20261217_v5/)
+的原job `1a28499384d-774e-2614` 已实际exit4、未触发supervisor timeout：
+1733.938141秒中新增223,635,623字节，九次transport interruption耗尽八次有界恢复。
+完整33073字节restoration.json已恢复；原stdout53780字节与该文件不同，未假称全stdout已归档。
+保留prefix1,021,601,959字节/SHA `a6fef2689e9c6e853462d54433c661b5f34d8bc779033558babf5acdd9365076`。
 
-原自然v2的18份完整源码与合同现已按原字节恢复到[muni_natural_features](real_backbone/muni_natural_features/README.md)，每份SHA/Git身份和Python AST已实际核验。八张照片、stats与既有成功inventory继续使用原合同；固定36计划、3seed、mean/sampled、matched/shifted、1/7/25步Euler，300s/360s/4GiB CPU，资产完整后先admission再执行。当前没有本轮自然forward结果。identity-copy目标可直接取得，该试验是自然feature机制pilot，不等于像素生成、持出泛化或NDU控制最优性。
+[v6源码与前瞻合同](real_backbone/muni_checkpoint/recovery_20261217_v6/)
+已先发布并准确stage；新唯一job `1a284d2087c-774e-28e0` 启动回执成功。
+从同一锁定prefix重哈希后继续剩余294,246,960字节；每个逻辑Range由8MiB改成2MiB，
+64KiB read1、90秒socket、八次恢复、3600/3660秒与1CPU512MiB不变。
+149是显式urlopen Range尝试上限，urllib重定向的wire请求不在此计数；
+更小range不保证更快。当前后续读取SSH超时，尚未报完成。
+原revision、ETag、最终1,315,848,919字节SHA合同不变，未进行模型加载或forward。
+
+原自然v2的18份完整源码与合同现已按原字节恢复到[muni_natural_features](real_backbone/muni_natural_features/README.md)，每份SHA/Git身份和Python AST已实际核验。八张照片、stats与既有成功inventory继续使用原合同；固定36计划、3seed、mean/sampled、matched/shifted、1/7/25步Euler，300s/360s/4GiB CPU，资产完整后先admission再执行。当前没有本轮自然forward结果。另已依据实际PyTorch源码修复CPU精度准入：显式highest及MKLDNN matmul/conv IEEE，避免只关CUDA TF32却允许CPU reduced precision；实际依赖/资产admission仍待执行。identity-copy目标可直接取得，该试验是自然feature机制pilot，不等于像素生成、持出泛化或NDU控制最优性。
 
 ### 原生CI和实际格式入口
 
@@ -108,11 +168,13 @@ MUNI原1,315,848,919字节checkpoint缓存缺失。v1/v2/v3在网络中断后分
 
 唯一失败是正常workspace feature合流下V8 linked sandbox=true、本地forwarding feature=false的旧错误等同断言。三文件78行修复保留feature阳性要求及制品true/false期望。旧17216的architecture在event base与live merge不同后真实拒绝，失败原件保留。已把精确main215ae的六文件增量合入原生分支为`1d09b070c5e15400890483171d53275154f5d289`，双parent/树审计见[对齐记录](audit/native_scope_20261217/main_alignment/README.md)。原head1d09的四个native分片现已全部成功：5302+5086+5221+5269=20878通过；其中一个原有retry最终通过，flaky记录保留。33个native fixture也通过。architecture50012982284的base-merge/source-head/required三项成功，cargo-deny与rust-ci required成功。blocking50012982639的总required仍失败：若干Bazel/SDK工作达到既有时限而未完成，Windows shard2在60分钟后取消；部分xcode-27 lane没有分配runner。canary50012982272的10个失败原日志均为BuildBuddy RemoteExecutionCapabilitiesException/UNAVAILABLE、exit37，未到编译/测试断言，另4项取消。ci-v8在现有配置中明确选择RBE，不能错误地当作native白名单漏项修复。未跳过测试、放宽期限或重跑这些原CI。
 
-[纯格式门原件](audit/format_20261217/README.md)证明run50000893140在`bb1b3bcf`实际执行just1.51.0的仓库fmt入口与git diff，均exit0。仓库owner选择没有命中experiments Python，不能称为Ruff全格式化。原99,136B ZIP保留原样，32/33源码pin在ZIP，隐藏workflow漏传项另从精确Git对象补存；后续actor gate明确包含隐藏文件。actor原gate已再次实际调用fmt和git diff，均exit0，仍明确输出owner范围没有待格式文件；它不覆盖后续新源码。FINISH新gate已冻结对应格式步骤，实际结果待其原run回收。
+[当前1d09完整原件](audit/native_scope_20261217/head_1d09/README.md)已归档：20,878个通过标识两两互斥，53/53 optimizer测试含6/6 covariance与7/7 portfolio全部实际通过；旧单独covariance job仍保留unobserved历史。原artifact只读复核另以-I -B明确optimize=0重核一次，0.668115589秒，输出与旧归档逐字节一致。原首次失败、flaky及Bazel/SDK取消完整日志均保留；整体required仍未绿。
+
+[纯格式门原件](audit/format_20261217/README.md)证明run50000893140在`bb1b3bcf`实际执行just1.51.0的仓库fmt入口与git diff，均exit0。仓库owner选择没有命中experiments Python，不能称为Ruff全格式化。原99,136B ZIP保留原样，32/33源码pin在ZIP，隐藏workflow漏传项另从精确Git对象补存；后续actor gate明确包含隐藏文件。actor原gate已再次实际调用fmt和git diff，均exit0，仍明确输出owner范围没有待格式文件；它不覆盖后续新源码。FINISH gate也已实际执行仓库fmt并exit0，明确没有命中的changed files，不能等同全Python格式化。新Euler gate的格式步骤仍待原queued run实际执行。
 
 ### 下一步依赖与质量判断
 
-继续回收唯一FINISH工程gate、完成真实MUNI Euler适配器及其独立工程验收、推进自然资产admission/36计划，并完成原HIA成本账本与剩余收据归档。Colab原科学回收依赖现有钥匙串解锁，其他研究继续进行。后续训练优先建立缺失模态生成的固定外部目标、准确encoder特征空间及真实NFE账本，再按匹配预算和强基线评价联合正确、语义一致与独立OOD；默认内部G的bias抬分和STOP退化不充当成功训练。
+继续回收唯一Euler工程gate、执行已冻结有限几何producer的首次独立检查、推进MUNI资产admission和原36计划，并恢复HIA原账本剩余页。Colab沿原job补当前身份/缓存观测，同时设计下一次完整持久化传输；新实验只在独立前瞻合同下启动。后续训练优先固定缺失模态外部质量、合法信息状态、准确encoder特征空间与真实NFE/费用，再做匹配预算的强基线、联合正确与独立OOD；默认内部G抬分和STOP退化不充当训练收益。
 
 历史负结果继续保留：Hepta/ordinary小生成器IID共同正确8.203125%/8.072917%，factor监督4.947917%/4.850260%，共同OOD为0；raw输入MLP IID86.5885%/OOD11.2305%。这些结果指向表示和联合生成缺口。一般递归NDU的训练全局最优、真实状态充分性、浮点/GPU/HIA误差和自然质量仍需对应证据。
 

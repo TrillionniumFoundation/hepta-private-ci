@@ -1,0 +1,20 @@
+usage: manage_colab.py [-h] --state-dir STATE_DIR
+                       [--expected-email EXPECTED_EMAIL]
+                       [--quota-project QUOTA_PROJECT]
+                       {account,inventory,readiness,select,create,reconcile,bind,release,close-unstarted,reconcile-unstarted-absent,inspect-unstarted-absent} ...
+
+Safe, noninteractive bootstrap for a fixed Hepta Colab runtime and kernel. The
+public REST API is used only for account eligibility reads. Runtime allocation
+uses the pinned official SDK, once per durable request key. A dedicated
+Jupyter session path gives a read-only way to reconcile an uncertain kernel
+creation; no existing user kernel is adopted, restarted, or deleted.
+
+positional arguments:
+  {account,inventory,readiness,select,create,reconcile,bind,release,close-unstarted,reconcile-unstarted-absent,inspect-unstarted-absent}
+
+options:
+  -h, --help            show this help message and exit
+  --state-dir STATE_DIR
+  --expected-email EXPECTED_EMAIL
+  --quota-project QUOTA_PROJECT
+                        Explicit Google Cloud project for public API quota
