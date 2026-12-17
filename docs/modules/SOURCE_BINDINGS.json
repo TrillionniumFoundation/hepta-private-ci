@@ -170,12 +170,14 @@
         "codex-rs/hepta-agentd"
       ],
       "sourceEvidenceRoots": [
-        "codex-rs/hepta-agentd"
+        "codex-rs/hepta-agentd",
+        "hia/cognitive_context_delivery.hepta",
+        "codex-rs/utils/hia-native/src/context_delivery.rs"
       ],
       "missingDeclaredRoots": [],
       "bootstrapWorkPackage": "P0.8B-READINESS",
       "technicalDocument": "docs/modules/runtime.agentd/TECHNICAL.md",
-      "interpretation": "evidence_roots_are_non_authoritative_and_documentation_readiness_is_not_implementation"
+      "interpretation": "evidence_roots_are_non_authoritative_and_documentation_readiness_is_not_implementation;_the_existing_cognitive_context_read_path_has_an_opt_in_HIA_post_serialization_budget_then_limit_decision;_Rust_retains_authority_materialization_exact_JSON_receipts_revalidation_learning_and_all_state_owners;_full_Agentd_and_external_provider_qualification_remain_separate"
     },
     {
       "module": "runtime.codex",

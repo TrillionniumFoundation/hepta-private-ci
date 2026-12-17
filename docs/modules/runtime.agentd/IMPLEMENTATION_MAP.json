@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "7d38360fd3fcb80cb565e42c97fa84e5aa181576",
-    "tree": "e047970da52b7482c71818ad726d30b73178b95a"
+    "commit": "863a51afb3a8ca8ce2d8beae4fbaa50ca1f99659",
+    "tree": "f8d1f0255afbc7ef6fe47a38ae8e39425714291c"
   },
   "laneId": "LANE-B-RUNTIME",
   "module": "runtime.agentd",
@@ -273,6 +273,44 @@
       "sourcePathExists": true,
       "buildTarget": "codex-hepta-agentd",
       "sourceSemantics": "Purpose-scoped same-host candidate table consumer; revalidates exact Memory owner/revision, frozen ledger and artifact eligibility before use; no production selection authority."
+    },
+    {
+      "operation": "read_with_retrieval_context_and_learning",
+      "designOperation": "assemble_read_only_cognitive_context",
+      "nativeSymbol": "pub(super) async fn read_with_retrieval_context_and_learning(",
+      "sourcePath": "codex-rs/hepta-agentd/src/cognitive_context_core.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_composed_partial_hia_opt_in_not_product_qualified",
+      "authority": "existing_read_authority_only_no_writer_or_provider_effect_transfer",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-agentd/src/cognitive_context_core.rs",
+        "symbol": "pub(super) async fn read_with_retrieval_context_and_learning(",
+        "buildTarget": "codex-hepta-agentd"
+      },
+      "delegatedCallees": [
+        {
+          "symbol": "decide",
+          "path": "codex-rs/hepta-agentd/src/cognitive_context_delivery_native.rs"
+        },
+        {
+          "symbol": "cognitive_context_delivery",
+          "path": "codex-rs/utils/hia-native/src/context_delivery.rs"
+        },
+        {
+          "symbol": "f0",
+          "path": "hia/cognitive_context_delivery.hepta"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-agentd/src/cognitive_context_delivery_native_tests.rs",
+        "codex-rs/hepta-agentd/src/cognitive_context_budget_tests.rs",
+        "codex-rs/hepta-agentd/src/cognitive_context_tests.rs",
+        "hia/tests/test_cognitive_context_delivery_abi.py",
+        "hia/tests/cognitive_context_delivery_original.py"
+      ],
+      "sourceSemantics": "After the existing ordered, owner-authorized candidate has been materialized, pushed and serialized by real serde JSON, HIA decides DropOversized, Keep or KeepAndFinish. The original 8192-byte maximum, 1024-byte reserve, oversize-before-limit ordering, pop/continue/break, final complete owner-cut revalidation, receipt digests and idempotent learning remain in the caller. A native refusal is ReadUnavailable for this read and does not invalidate the storage owner."
     }
   ],
   "repositoryControlledGaps": [
@@ -343,8 +381,40 @@
   ],
   "sourceObjects": [
     {
+      "path": "codex-rs/Cargo.lock",
+      "object": "17bcdd834061b629d5d08969b165f588daab58f1"
+    },
+    {
+      "path": "codex-rs/Cargo.toml",
+      "object": "596fef86a32d78399764e9b621ec1a86c96383c2"
+    },
+    {
       "path": "codex-rs/hepta-agentd",
-      "object": "ac5a76cb1da0a17f1a5e09be19ce6b8a20a92e21"
+      "object": "fb73efd266c377421561acfd5ce81072139bca3a"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/Cargo.toml",
+      "object": "54a4227b53a232d51865c6025596a83ce6c32506"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_context_budget_tests.rs",
+      "object": "d6347cc9be5255e2b64dc07558f8efa31a87266d"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_context_core.rs",
+      "object": "16fdb359a28a2aa342594b6ffe6a29a073a446e4"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_context_delivery_native.rs",
+      "object": "c2b0916c55250d4b401103771471405415b1a4bc"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_context_delivery_native_tests.rs",
+      "object": "aaac3a33dee5e15d3bad7191e9401462b54455f0"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_context_tests.rs",
+      "object": "21b5cb0e03f66fc86645a73fd978626ce1e9638a"
     },
     {
       "path": "codex-rs/hepta-agentd/src/lane_b_runtime.rs",
@@ -380,7 +450,7 @@
     },
     {
       "path": "codex-rs/hepta-agentd/src/state_control.rs",
-      "object": "d66cd28af2febb3dffd8ccdfba71bc607fce3ab8"
+      "object": "5da769bb2770e0c13bb0d21c17d31a2db294f406"
     },
     {
       "path": "codex-rs/hepta-agentd/src/state_isolation_tests.rs",
@@ -392,7 +462,7 @@
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/run_start.rs",
-      "object": "850b31715a08f8221c5aab91686a5e44e5e17cd8"
+      "object": "2308ca13fef7fc862554860c2f6bc62c0e887745"
     },
     {
       "path": "codex-rs/hepta-neuron/src/inference_control.rs",
@@ -403,8 +473,56 @@
       "object": "2495a6f7ade8534c8a144e592d83171d78194311"
     },
     {
+      "path": "codex-rs/utils/hia-native/Cargo.toml",
+      "object": "18da84bdf47972424f334a12f0805a7ef3e6f338"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/build.rs",
+      "object": "0ae4e9aa59f219aa7d611ea8fe014e0ed3604db4"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/context_delivery.rs",
+      "object": "31f938669bb020b9269df34d0d3629afcf30df76"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/lib.rs",
+      "object": "64d93bfdfce89f3df44a180e8021aaa632e49542"
+    },
+    {
       "path": "docs/modules/runtime.agentd/TECHNICAL.md",
       "object": "cb5c75c1eb3abe1e402c26b011e51703f501ca67"
+    },
+    {
+      "path": "hia/agentd_fixture_policy.py",
+      "object": "0adc687bb998293b12ce353ae5f6c89c7a9df718"
+    },
+    {
+      "path": "hia/cognitive_context_delivery.hepta",
+      "object": "e93164215207f60dd9386a15e0784e29adf4682e"
+    },
+    {
+      "path": "hia/joint_module_roles.json",
+      "object": "943e5d85aa9af8a78cd2410253e34c60b4c80ebc"
+    },
+    {
+      "path": "hia/tests/cognitive_context_delivery_original.py",
+      "object": "cba92749ec5a19f16c143bf8a5d9ecf85fd0d6f2"
+    },
+    {
+      "path": "hia/tests/fixtures/cognitive_context_delivery",
+      "object": "b8c4134ad0d689ad9d1487381109146fcd4f76b1"
+    },
+    {
+      "path": "hia/tests/test_cognitive_context_delivery_abi.py",
+      "object": "613d36c70f876c90a6db04f9d62023acd2f7e439"
+    },
+    {
+      "path": "hia/toolchain.json",
+      "object": "5b4f68da5dae30b4aafd2b73d0c35a80e0fe2bff"
+    },
+    {
+      "path": "hia/validate.py",
+      "object": "31a442738b66765ff8a82861cba5f948c0d7b9c6"
     }
   ]
 }
