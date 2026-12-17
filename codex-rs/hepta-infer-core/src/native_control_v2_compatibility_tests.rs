@@ -786,3 +786,6 @@ fn expired_encrypted_reference_is_rejected_before_any_journal_append() {
     let reopened = DurableInferenceControl::open(&paths.journal, /*capacity*/ 8).unwrap();
     assert_eq!(reopened.native_record("request-1"), Some(&record));
 }
+
+#[path = "native_control_v2_stop_reason_tests.rs"]
+mod stop_reason;

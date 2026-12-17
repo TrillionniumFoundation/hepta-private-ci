@@ -197,7 +197,7 @@ fn output_protection_failure_keeps_terminal_and_owner_loss_facts() {
     observed.owner_authority = NativeOwnerAuthority::Lost {
         reason: "owner changed".to_string(),
     };
-    observed.stop_reason = Some("original stop".to_string());
+    observed.stop_reason = Some(PROVIDER_REASON_SENTINEL.to_string());
     let quarantined = super::quarantine_output_protection_failure(observed.clone());
     assert!(quarantined.terminal_observed);
     assert_eq!(quarantined.status, observed.status);
@@ -216,13 +216,11 @@ fn output_protection_failure_keeps_terminal_and_owner_loss_facts() {
     );
     assert!(quarantined.output.is_empty());
     assert!(!quarantined.succeeded());
-    assert!(
-        quarantined
-            .stop_reason
-            .as_ref()
-            .is_some_and(|reason| reason.contains("original stop")
-                && reason.contains(super::OUTPUT_PROTECTION_FAILURE))
+    assert_eq!(
+        quarantined.stop_reason.as_deref(),
+        Some(super::OUTPUT_PROTECTION_FAILURE),
     );
+    assert!(!serde_json::to_string(&quarantined).unwrap().contains(PROVIDER_REASON_SENTINEL));
 }
 
 #[test]
@@ -276,6 +274,9 @@ fn plaintext_disclosure_rechecks_expiry_after_the_durable_reply() -> Result<()> 
 }
 
 const VAULT_SENTINEL: &str = "private-vault-error-sentinel-must-not-escape";
+const PROVIDER_REASON_SENTINEL: &str = "private-provider-stop-reason-must-not-escape";
+
+const WITHHELD_REASON: &str = "native execution stop reason withheld by output policy";
 
 struct EchoingProtector;
 
@@ -335,7 +336,7 @@ async fn protector_error_cannot_echo_plaintext_into_return_or_durable_terminal()
     output.owner_authority = NativeOwnerAuthority::Lost {
         reason: "original owner lost".to_string(),
     };
-    output.stop_reason = Some("original stop".to_string());
+    output.stop_reason = Some(PROVIDER_REASON_SENTINEL.to_string());
     let original = output.clone();
     let error = control
         .settle_native("protector-error", output)
@@ -344,6 +345,7 @@ async fn protector_error_cannot_echo_plaintext_into_return_or_durable_terminal()
         .to_string();
     assert_eq!(error, super::OUTPUT_PROTECTION_FAILURE);
     assert!(!error.contains(VAULT_SENTINEL));
+    assert!(!error.contains(PROVIDER_REASON_SENTINEL));
     let record = control.native_record("protector-error").await?.unwrap();
     let observed = record.observation.as_ref().unwrap();
     assert_eq!(record.state, NativeReservationState::Released);
@@ -351,15 +353,15 @@ async fn protector_error_cannot_echo_plaintext_into_return_or_durable_terminal()
     let mut expected = original;
     expected.output.clear();
     expected.boundary_status = NativeBoundaryStatus::Quarantined;
-    expected.stop_reason = Some(
-        "original stop; output protection failed after effect; execution quarantined".to_string(),
-    );
+    expected.stop_reason = Some(WITHHELD_REASON.to_string());
     assert_eq!(observed, &expected);
     assert!(observed.terminal_observed);
     assert!(!observed.succeeded());
     assert!(observed.output.is_empty());
     assert!(!serde_json::to_string(&record)?.contains(VAULT_SENTINEL));
+    assert!(!serde_json::to_string(&record)?.contains(PROVIDER_REASON_SENTINEL));
     assert!(!std::fs::read_to_string(&journal)?.contains(VAULT_SENTINEL));
+    assert!(!std::fs::read_to_string(&journal)?.contains(PROVIDER_REASON_SENTINEL));
     drop(control);
     drop(handle);
     actor.shutdown().await?;
@@ -430,6 +432,84 @@ async fn unix_vault_denial_returns_only_a_stable_local_error() -> Result<()> {
         .await;
     assert_eq!(result.unwrap_err(), "output vault denied encryption");
     server.await??;
+    directory.close()?;
+    Ok(())
+}
+
+#[tokio::test]
+async fn direct_actor_authorized_settlement_protects_provider_reason_and_reopens() -> Result<()> {
+    use codex_hepta_infer_core::durable_control::DurableInferenceControl;
+    use std::sync::Arc;
+
+    let directory = tempfile::tempdir()?;
+    let journal = directory.path().join("actor-provider-reason.journal");
+    let actor = NativeJournalWriterActor::spawn(journal.clone(), /*capacity*/ 8)?;
+    let mut handle = actor.handle();
+    let plan = fixture::plan("actor-reason", unix_time_ms()?);
+    let mut control = NativeRunControl::Authorized {
+        control: &mut handle,
+        authority: NativeExecutionAuthority { plan: &plan, output_protector: None },
+    };
+    let reserved = control.reserve_native(
+        fixture::request("actor-reason"), /*maximum_in_flight*/ 1,
+    ).await?;
+    control.bind_execution(reserved).await?;
+    let (_, abort) = control.dispatch_native_with_pre_effect_abort(
+        "actor-reason", fixture::dispatch("thread-actor-reason"),
+    ).await?;
+    drop(abort);
+    control.native_started("actor-reason", "turn-actor-reason".to_string()).await?;
+    drop(control);
+
+    let mut raw = fixture::terminal_output("thread-actor-reason", "turn-actor-reason", "");
+    raw.boundary_status = NativeBoundaryStatus::TimedOut;
+    raw.stop_reason = Some(PROVIDER_REASON_SENTINEL.to_string());
+    // Call the public actor directly, bypassing NativeRunControl's backend.
+    let record = handle.settle_authorized(
+        "actor-reason".to_string(), Arc::new(plan.clone()), unix_time_ms()?,
+        raw.clone(), /*protected_output*/ None,
+    ).await?;
+    let mut expected = raw.clone();
+    expected.stop_reason = Some(WITHHELD_REASON.to_string());
+    assert_eq!(record.observation, Some(expected));
+    assert_eq!(record.state, NativeReservationState::Released);
+    assert!(!record.observation.as_ref().unwrap().succeeded());
+    assert!(record.protected_output.is_none());
+    let bytes = handle.metrics(unix_time_ms()?).await?.journal_bytes;
+    assert_eq!(
+        handle.settle_authorized(
+            "actor-reason".to_string(), Arc::new(plan.clone()), unix_time_ms()?,
+            raw, /*protected_output*/ None,
+        ).await?,
+        record,
+    );
+    assert_eq!(handle.metrics(unix_time_ms()?).await?.journal_bytes, bytes);
+    for reason in [None, Some(PROVIDER_REASON_SENTINEL.to_string())] {
+        let mut recovered =
+            fixture::terminal_output("thread-actor-reason", "turn-actor-reason", "");
+        recovered.stop_reason = reason;
+        // Exercise the real recovery composition of fresh provider metadata
+        // with the previous durable stop classification.
+        super::super::retain_reconciled_native_facts(
+            &mut recovered, record.observation.as_ref(),
+        );
+        assert!(recovered.stop_reason.as_ref().unwrap().contains(WITHHELD_REASON));
+        assert_eq!(
+            handle.settle_authorized(
+                "actor-reason".to_string(), Arc::new(plan.clone()), unix_time_ms()?,
+                recovered, /*protected_output*/ None,
+            ).await?,
+            record,
+        );
+        assert_eq!(handle.metrics(unix_time_ms()?).await?.journal_bytes, bytes);
+    }
+    assert!(!serde_json::to_string(&record)?.contains(PROVIDER_REASON_SENTINEL));
+    drop(handle);
+    actor.shutdown().await?;
+    assert!(!std::fs::read_to_string(&journal)?.contains(PROVIDER_REASON_SENTINEL));
+    let reopened = DurableInferenceControl::open(&journal, /*capacity*/ 8)?;
+    assert_eq!(reopened.native_record("actor-reason"), Some(&record));
+    drop(reopened);
     directory.close()?;
     Ok(())
 }

@@ -304,14 +304,10 @@ const OUTPUT_PROTECTION_FAILURE: &str =
 fn quarantine_output_protection_failure(mut output: NativeRunOutput) -> NativeRunOutput {
     output.output.clear();
     output.boundary_status = NativeBoundaryStatus::Quarantined;
-    // A protector's error is untrusted free text and may echo the plaintext.
-    // Persist only this bounded local classification, retaining prior facts.
-    let reason = match output.stop_reason.take() {
-        Some(previous) => format!("{previous}; {OUTPUT_PROTECTION_FAILURE}"),
-        None => OUTPUT_PROTECTION_FAILURE.to_string(),
-    };
-    output.stop_reason =
-        Some(super::truncate_utf8(&reason, super::MAX_STOP_REASON_BYTES).to_string());
+    // Both a protector error and the previous provider reason may echo data.
+    // Keep only a stable local classification; Core protects this metadata at
+    // the authorized persistence boundary without changing the typed facts.
+    output.stop_reason = Some(OUTPUT_PROTECTION_FAILURE.to_string());
     output
 }
 

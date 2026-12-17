@@ -42,6 +42,9 @@ impl DurableInferenceControl {
     /// reference also requires a live data policy. An observation with neither
     /// has no data object, including a terminal observation. After policy expiry
     /// only quarantined execution facts can be persisted without such an object.
+    /// While the data policy is live, a present stop reason retains only a fixed
+    /// classification, not provider text or its digest. Its presence and all
+    /// typed execution facts remain unchanged.
     pub fn settle_native_authorized(
         &mut self,
         request_id: &str,
@@ -108,6 +111,18 @@ impl DurableInferenceControl {
                 .map_err(|_| Error::InvalidIdentity("native protected output"))?;
             Some(protected)
         };
+        // Provider stop reasons are untrusted content, including when there is
+        // no output data object. Validate the original bytes before replacing
+        // them; preserve Some so metadata cannot turn failure into success.
+        // Replay remains unchanged. Both raw retries and recovery reasons
+        // combined with the previous classification converge before the
+        // existing normalized no-op check, without repeated hashing.
+        if !policy_expired && let Some(reason) = &mut output.stop_reason {
+            if reason.len() > 4096 {
+                return Err(Error::CapacityExceeded);
+            }
+            *reason = "native execution stop reason withheld by output policy".to_string();
+        }
         self.commit_native(
             request_id,
             Event::Observe {
