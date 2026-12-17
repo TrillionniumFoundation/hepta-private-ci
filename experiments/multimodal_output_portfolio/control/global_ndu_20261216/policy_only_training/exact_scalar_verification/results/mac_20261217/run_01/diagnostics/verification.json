@@ -1,0 +1,392 @@
+{
+  "actual_scientific_trials": 0,
+  "actual_training_artifacts_read": false,
+  "elapsed_seconds_before_publication": 0.630745292,
+  "groups": [
+    {
+      "name": "decimal_enclosures",
+      "passed": true,
+      "rows": 50
+    },
+    {
+      "auxiliary_comparisons": 2,
+      "boundary_pairs": 8,
+      "cohort_calls": 1,
+      "comparisons": 2,
+      "input_words": 2064,
+      "name": "full_fixed_cohort",
+      "passed": true,
+      "recorded_pair_indices": 2048
+    },
+    {
+      "cases": 3,
+      "name": "comparison_signs",
+      "passed": true,
+      "rows": [
+        {
+          "case": "positive",
+          "result": {
+            "accepted": false,
+            "conditional_hoeffding_gain_lower": {
+              "denominator_hex": "0x8",
+              "numerator_hex": "0x3"
+            },
+            "empirical_mean_utility_difference_interval": {
+              "lower": {
+                "denominator_hex": "0x2",
+                "numerator_hex": "0x1"
+              },
+              "upper": {
+                "denominator_hex": "0x2",
+                "numerator_hex": "0x1"
+              }
+            },
+            "pair_count": 1024,
+            "pair_interval_endpoints_saved": false,
+            "pair_intervals_recomputable_from_saved_input_words": true,
+            "pair_order": "prompt_major_replica_minor",
+            "probabilistic_and_totalization_contract_verified": false,
+            "scalar_lower_is_strictly_positive": true
+          }
+        },
+        {
+          "case": "zero_mean",
+          "result": {
+            "accepted": false,
+            "conditional_hoeffding_gain_lower": {
+              "denominator_hex": "0x8",
+              "numerator_hex": "-0x1"
+            },
+            "empirical_mean_utility_difference_interval": {
+              "lower": {
+                "denominator_hex": "0x1",
+                "numerator_hex": "0x0"
+              },
+              "upper": {
+                "denominator_hex": "0x1",
+                "numerator_hex": "0x0"
+              }
+            },
+            "pair_count": 1024,
+            "pair_interval_endpoints_saved": false,
+            "pair_intervals_recomputable_from_saved_input_words": true,
+            "pair_order": "prompt_major_replica_minor",
+            "probabilistic_and_totalization_contract_verified": false,
+            "scalar_lower_is_strictly_positive": false
+          }
+        },
+        {
+          "case": "negative",
+          "result": {
+            "accepted": false,
+            "conditional_hoeffding_gain_lower": {
+              "denominator_hex": "0x8",
+              "numerator_hex": "-0x5"
+            },
+            "empirical_mean_utility_difference_interval": {
+              "lower": {
+                "denominator_hex": "0x2",
+                "numerator_hex": "-0x1"
+              },
+              "upper": {
+                "denominator_hex": "0x2",
+                "numerator_hex": "-0x1"
+              }
+            },
+            "pair_count": 1024,
+            "pair_interval_endpoints_saved": false,
+            "pair_intervals_recomputable_from_saved_input_words": true,
+            "pair_order": "prompt_major_replica_minor",
+            "probabilistic_and_totalization_contract_verified": false,
+            "scalar_lower_is_strictly_positive": false
+          }
+        }
+      ]
+    },
+    {
+      "cases": 6,
+      "name": "f64_words",
+      "passed": true,
+      "rows": [
+        {
+          "exact": {
+            "denominator_hex": "0x1",
+            "numerator_hex": "0x0"
+          },
+          "word": "0x0.0p+0"
+        },
+        {
+          "exact": {
+            "denominator_hex": "0x1",
+            "numerator_hex": "0x0"
+          },
+          "word": "-0x0.0p+0"
+        },
+        {
+          "exact": {
+            "denominator_hex": "0x40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "numerator_hex": "0x1"
+          },
+          "word": "0x0.0000000000001p-1022"
+        },
+        {
+          "exact": {
+            "denominator_hex": "0x4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "numerator_hex": "0x1"
+          },
+          "word": "0x1.0000000000000p-1022"
+        },
+        {
+          "exact": {
+            "denominator_hex": "0x10000000000000",
+            "numerator_hex": "-0x3d70a3d70a3d7"
+          },
+          "word": "-0x1.eb851eb851eb8p-3"
+        },
+        {
+          "exact": {
+            "denominator_hex": "0x1",
+            "numerator_hex": "0x1"
+          },
+          "word": "0x1.0000000000000p+0"
+        }
+      ],
+      "subnormal_scope": "admission and exact encoding only, not tiny-argument exponential execution"
+    },
+    {
+      "cases": 36,
+      "name": "domain_rejections",
+      "passed": true,
+      "rows": [
+        {
+          "case": "bounds_type",
+          "exception_type": "ValueError",
+          "message": "bounds must contain the two original profile words"
+        },
+        {
+          "case": "bounds_length",
+          "exception_type": "ValueError",
+          "message": "bounds must contain the two original profile words"
+        },
+        {
+          "case": "lower_word",
+          "exception_type": "ValueError",
+          "message": "bounds differ from the frozen actor's computed F64 profile"
+        },
+        {
+          "case": "upper_word",
+          "exception_type": "ValueError",
+          "message": "bounds differ from the frozen actor's computed F64 profile"
+        },
+        {
+          "case": "lower_int",
+          "exception_type": "ValueError",
+          "message": "lower must be an actual finite Python F64 word"
+        },
+        {
+          "case": "upper_bool",
+          "exception_type": "ValueError",
+          "message": "upper must be an actual finite Python F64 word"
+        },
+        {
+          "case": "lower_nan",
+          "exception_type": "ValueError",
+          "message": "lower must be an actual finite Python F64 word"
+        },
+        {
+          "case": "upper_inf",
+          "exception_type": "ValueError",
+          "message": "upper must be an actual finite Python F64 word"
+        },
+        {
+          "case": "candidate_short",
+          "exception_type": "ValueError",
+          "message": "candidate has the wrong fixed prompt/replica length"
+        },
+        {
+          "case": "candidate_long",
+          "exception_type": "ValueError",
+          "message": "candidate has the wrong fixed prompt/replica length"
+        },
+        {
+          "case": "incumbent_short",
+          "exception_type": "ValueError",
+          "message": "incumbent has the wrong fixed prompt/replica length"
+        },
+        {
+          "case": "static_short",
+          "exception_type": "ValueError",
+          "message": "static_stop has the wrong fixed prompt/replica length"
+        },
+        {
+          "case": "static_long",
+          "exception_type": "ValueError",
+          "message": "static_stop has the wrong fixed prompt/replica length"
+        },
+        {
+          "case": "candidate_iterator",
+          "exception_type": "ValueError",
+          "message": "candidate has the wrong fixed prompt/replica length"
+        },
+        {
+          "case": "incumbent_dict",
+          "exception_type": "ValueError",
+          "message": "incumbent has the wrong fixed prompt/replica length"
+        },
+        {
+          "case": "candidate_int",
+          "exception_type": "ValueError",
+          "message": "candidate[0] must be an actual finite Python F64 word"
+        },
+        {
+          "case": "candidate_bool",
+          "exception_type": "ValueError",
+          "message": "candidate[0] must be an actual finite Python F64 word"
+        },
+        {
+          "case": "candidate_fraction",
+          "exception_type": "ValueError",
+          "message": "candidate[0] must be an actual finite Python F64 word"
+        },
+        {
+          "case": "candidate_decimal",
+          "exception_type": "ValueError",
+          "message": "candidate[0] must be an actual finite Python F64 word"
+        },
+        {
+          "case": "candidate_nan",
+          "exception_type": "ValueError",
+          "message": "candidate[0] must be an actual finite Python F64 word"
+        },
+        {
+          "case": "candidate_pos_inf",
+          "exception_type": "ValueError",
+          "message": "candidate[0] must be an actual finite Python F64 word"
+        },
+        {
+          "case": "candidate_neg_inf",
+          "exception_type": "ValueError",
+          "message": "candidate[0] must be an actual finite Python F64 word"
+        },
+        {
+          "case": "incumbent_nan",
+          "exception_type": "ValueError",
+          "message": "incumbent[0] must be an actual finite Python F64 word"
+        },
+        {
+          "case": "static_nan",
+          "exception_type": "ValueError",
+          "message": "static_stop[0] must be an actual finite Python F64 word"
+        },
+        {
+          "case": "candidate_below",
+          "exception_type": "ValueError",
+          "message": "candidate escaped the declared return bounds"
+        },
+        {
+          "case": "candidate_above",
+          "exception_type": "ValueError",
+          "message": "candidate escaped the declared return bounds"
+        },
+        {
+          "case": "exp_float",
+          "exception_type": "ValueError",
+          "message": "the frozen exponential proof requires exact |x| <= 1"
+        },
+        {
+          "case": "exp_high",
+          "exception_type": "ValueError",
+          "message": "the frozen exponential proof requires exact |x| <= 1"
+        },
+        {
+          "case": "exp_low",
+          "exception_type": "ValueError",
+          "message": "the frozen exponential proof requires exact |x| <= 1"
+        },
+        {
+          "case": "log_float",
+          "exception_type": "ValueError",
+          "message": "positive atanh-series argument required"
+        },
+        {
+          "case": "log_zero",
+          "exception_type": "ValueError",
+          "message": "positive atanh-series argument required"
+        },
+        {
+          "case": "log_one",
+          "exception_type": "ValueError",
+          "message": "positive atanh-series argument required"
+        },
+        {
+          "case": "log_negative",
+          "exception_type": "ValueError",
+          "message": "positive atanh-series argument required"
+        },
+        {
+          "case": "sqrt_float",
+          "exception_type": "ValueError",
+          "message": "nonnegative exact square-root argument required"
+        },
+        {
+          "case": "sqrt_negative",
+          "exception_type": "ValueError",
+          "message": "nonnegative exact square-root argument required"
+        },
+        {
+          "case": "reversed_interval",
+          "exception_type": "ArithmeticError",
+          "message": "reversed rational interval"
+        }
+      ]
+    }
+  ],
+  "passed": true,
+  "rng_calls": 0,
+  "schema": "hepta.exact-scalar.synthetic-engineering.v1",
+  "source_after": {
+    "auxiliary": {
+      "bytes": 4065,
+      "git_blob": "d48744c03790f44fc60de40bf40ae367abf7b8a9",
+      "sha256": "3786d4621160051ad2d4deceae342002d251aba07e1352ee0410aff178eb4ed4"
+    },
+    "module": {
+      "bytes": 8100,
+      "git_blob": "d797abc1679362e844f1251bda79dde2a30891e3",
+      "sha256": "6259ce48c7b36f171a436a404eb5ad58c3ac950e7636f9774b8771df3b2def0f"
+    },
+    "proof": {
+      "bytes": 12657,
+      "git_blob": "c2b79935dafff4d4651ad912f0425dada1b56973",
+      "sha256": "eaa1d02686db7121365bf61843e3bd78f283ae9d7deef193bb55ebf04d06908f"
+    },
+    "verifier": {
+      "bytes": 24253,
+      "git_blob": "3b572395ad26f39e2d7c993fff28844a117052cf",
+      "sha256": "26135e185f6adc27a3e6024bbf91fdc70afabd017503656ef89affb255735a07"
+    }
+  },
+  "source_before": {
+    "auxiliary": {
+      "bytes": 4065,
+      "git_blob": "d48744c03790f44fc60de40bf40ae367abf7b8a9",
+      "sha256": "3786d4621160051ad2d4deceae342002d251aba07e1352ee0410aff178eb4ed4"
+    },
+    "module": {
+      "bytes": 8100,
+      "git_blob": "d797abc1679362e844f1251bda79dde2a30891e3",
+      "sha256": "6259ce48c7b36f171a436a404eb5ad58c3ac950e7636f9774b8771df3b2def0f"
+    },
+    "proof": {
+      "bytes": 12657,
+      "git_blob": "c2b79935dafff4d4651ad912f0425dada1b56973",
+      "sha256": "eaa1d02686db7121365bf61843e3bd78f283ae9d7deef193bb55ebf04d06908f"
+    },
+    "verifier": {
+      "bytes": 24253,
+      "git_blob": "3b572395ad26f39e2d7c993fff28844a117052cf",
+      "sha256": "26135e185f6adc27a3e6024bbf91fdc70afabd017503656ef89affb255735a07"
+    }
+  },
+  "statistical_acceptance": false
+}
