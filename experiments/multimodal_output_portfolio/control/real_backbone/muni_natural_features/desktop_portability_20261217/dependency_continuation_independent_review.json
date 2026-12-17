@@ -1,0 +1,87 @@
+{
+  "schema": "muni-desktop-dependency-continuation-static-review-v1",
+  "reviewer": "repo_audit",
+  "status": "no_static_blocker_in_reviewed_preparation_scope",
+  "manifest": "4cfa6febe9f5da5ab30605d92ba7f69c15b91b69",
+  "reviewed_files": [
+    {
+      "path": "dependency_resolution.py",
+      "bytes": 13389,
+      "sha256": "53285a96784a8212e33d9b69154720a719ec2dea18b339c908f8ed44ae568a1b",
+      "git_blob": "6798bc653e79ae5edd29b1481b76c83f69fb73a8"
+    },
+    {
+      "path": "dependency_install.py",
+      "bytes": 10069,
+      "sha256": "7234a0fee148a20972f859206a4691c37c15c3a4a73d6097cc8f7a68cb48acb9",
+      "git_blob": "38c55a4f20ec5612bfea11ff08f9f5a297015e5c"
+    },
+    {
+      "path": "verify_installed_dependencies.py",
+      "bytes": 4188,
+      "sha256": "e725591f643a262db65db15fd57b0653f13dbd1be142716cf3dc86e930d39104",
+      "git_blob": "5d7ca4866f073b20fa74d50dfa6b3f47a8ddbe85"
+    },
+    {
+      "path": "preparation_runtime.py",
+      "bytes": 8864,
+      "sha256": "b8584781a91e088e9f882a6a57f2368afb590d3dfcae205d79699b8fcd80bc5c",
+      "git_blob": "67b78e9bdd7324b669fcddb787302b5ef1af2e93"
+    },
+    {
+      "path": "DEPENDENCY_CONTINUATION_PROTOCOL_ZH.md",
+      "bytes": 4960,
+      "sha256": "00608595e3c7e6b523d91fbe7587ef1e6f97d8f51292193902d5b246ce89ee76",
+      "git_blob": "e8019999e4320d0d3c6a1dcea1370dc9da96178c"
+    }
+  ],
+  "scope": "Full read of resolution, installation, import-verifier and protocol; unchanged67b common reread with the prior runtime review retained. Exact UTF-8 bytes/SHA256 checked in JavaScript.",
+  "observed_prior_execution_boundary": {
+    "original_plan_blob": "b43d9bd8025ad0aade2945ec7ceee7948d4cdf9f",
+    "original_runtime_blob": "5425a96daf1d83f4def0b57ba0f9e67cef726b2c",
+    "job": "1a28643a517-774e-35d2",
+    "state": "root-reported actual_failed_exit4, not replaced by later source review",
+    "receipt_sha256": "3079f23761b67bae0fc37cd74d19b62b6a8cab824686e93c3133135a1b6299b8",
+    "reviewer_did_not_refetch_H_original_receipt": true,
+    "recovery_final_success_receipt_still_external_prerequisite": true
+  },
+  "confirmed": [
+    "Resolution requires caller-supplied final recovery receipt SHA, complete/data-only/source identity and original failed receipt before locally rehashing the exact fixed Torch wheel.",
+    "No venv recreation; direct local file URL for Torch preserves public origin URL separately. The real pip report remains original bytes. All11 previous public URL/hash/version identities must match.",
+    "No guessed torchvision/Pillow/einops versions: actual pip report v1 plus the actual vendored PEP440 parser verifies the active torchvision-to-Torch requirement.",
+    "Installation independently pins the completed resolution source/runtime, exact receipt and lock/plan/report identities. It checks prior owned command terminal/group closure.",
+    "Frozen wheel closure is fetched with require-hashes/no-deps/only-binary/no-index; each wheel is hashed and bounded unique METADATA checked before full local file-URL installation with hashes.",
+    "Actual pip check, five isolated imports, all frozen distribution versions, venv-local direct module paths, fixed CPU Torch and one intra/inter-op thread are required. No model is constructed or forwarded.",
+    "Public subprocess environment remains allowlisted; no inherited LD, PYTHONPATH, proxy or credential overrides. pip uses isolated/require-virtualenv/keyring-disabled flags.",
+    "Resolution1200/H1230 with1GiB and installation600/H630 with4GiB are separate prospective preparation profiles; the original failed360s plan and scientific120/300/360s limits are not rewritten.",
+    "Shared runtime67b is unchanged: affinity1/nice15/cgroup observations, command groups, observed shared2s cleanup, log/disk observations and post-publication deadline rejection remain.",
+    "Inputs and create-only phase outputs are distinct; old failed receipts/partials and running recovery/source are not rewritten.",
+    "The installer pre-publication monitored set includes resolution/recovery/old plan/venv/new installation and reserves512KiB for final metadata; these remain observed/admission byte bounds, not filesystem quotas."
+  ],
+  "exact_static_pin_checks": {
+    "recovery_d2d_source_sha": "9812a505abb4352b8e43677b866f54b8e93bf03b0dcefaec4ffbc38286843018",
+    "resolver_declares_same_recovery_sha": true,
+    "installer_declares_exact_resolution_and_import_source": true,
+    "common67b_same_bytes": true,
+    "file_count": 5,
+    "source_bytes": 41470
+  },
+  "limitations": [
+    "No AST/import/pip/resolver/venv/network/H/package or science operation was executed by this reviewer.",
+    "Root must observe original recovery terminal success and final complete receipt, then separately inspect/freeze actual resolver closure before installation. Null future receipt anchors are not acceptance.",
+    "Actual compatibility, download fit and resource success depend on the future observed execution; no success is predicted.",
+    "Stable task-owned paths and no hostile concurrent source/venv replacement are assumed. This is not an adversarial filesystem race proof.",
+    "Science admission only hashes the dependency receipt in the existing source; the required root handoff must separately require actual installer exit0/complete and the five-import evidence.",
+    "The old b43/5425 actual failure remains historical; prior6848 concerns later67b source only."
+  ],
+  "execution": {
+    "ast": false,
+    "imports": false,
+    "H": false,
+    "downloads": false,
+    "pip": false,
+    "venv": false,
+    "science": false,
+    "ref_updates": false
+  }
+}

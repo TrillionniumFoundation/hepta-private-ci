@@ -1,0 +1,121 @@
+{
+  "schema": "muni-natural36-desktop-dependency-continuation-source-candidate-v1",
+  "status": "candidate_pending_independent_review_not_executed",
+  "task_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1",
+  "input_directory": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-followup-20261217-v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "suggested_repository_directory": "experiments/multimodal_output_portfolio/control/real_backbone/muni_natural_features/desktop_portability_20261217/",
+  "files": [
+    {
+      "path": "dependency_resolution.py",
+      "bytes": 13389,
+      "sha256": "53285a96784a8212e33d9b69154720a719ec2dea18b339c908f8ed44ae568a1b",
+      "git_blob": "6798bc653e79ae5edd29b1481b76c83f69fb73a8"
+    },
+    {
+      "path": "dependency_install.py",
+      "bytes": 10069,
+      "sha256": "7234a0fee148a20972f859206a4691c37c15c3a4a73d6097cc8f7a68cb48acb9",
+      "git_blob": "38c55a4f20ec5612bfea11ff08f9f5a297015e5c"
+    },
+    {
+      "path": "verify_installed_dependencies.py",
+      "bytes": 4188,
+      "sha256": "e725591f643a262db65db15fd57b0653f13dbd1be142716cf3dc86e930d39104",
+      "git_blob": "5d7ca4866f073b20fa74d50dfa6b3f47a8ddbe85"
+    },
+    {
+      "path": "preparation_runtime.py",
+      "bytes": 8864,
+      "sha256": "b8584781a91e088e9f882a6a57f2368afb590d3dfcae205d79699b8fcd80bc5c",
+      "git_blob": "67b78e9bdd7324b669fcddb787302b5ef1af2e93"
+    },
+    {
+      "path": "DEPENDENCY_CONTINUATION_PROTOCOL_ZH.md",
+      "bytes": 4960,
+      "sha256": "00608595e3c7e6b523d91fbe7587ef1e6f97d8f51292193902d5b246ce89ee76",
+      "git_blob": "e8019999e4320d0d3c6a1dcea1370dc9da96178c"
+    }
+  ],
+  "source_bytes": 41470,
+  "source_stage_instructions": "Create only missing new source files. The deployed preparation_runtime.py is already frozen67b; verify it, do not replace files used by the running recovery or asset operations.",
+  "immutable_prior": {
+    "failed_dependency_plan": {
+      "job_id": "1a28643a517-774e-35d2",
+      "source_blob": "b43d9bd8025ad0aade2945ec7ceee7948d4cdf9f",
+      "runtime_blob": "5425a96daf1d83f4def0b57ba0f9e67cef726b2c",
+      "final_receipt_bytes": 3479,
+      "final_receipt_sha256": "3079f23761b67bae0fc37cd74d19b62b6a8cab824686e93c3133135a1b6299b8",
+      "state": "actual_failed_exit4"
+    },
+    "original_lock": {
+      "blob": "289f1d16a94510d97255b08926dca12d01303c1f",
+      "bytes": 2726,
+      "sha256": "3de3095b88055a3f36418d27e007c579f18bb4f04548ec84f0232b8cfb69184c"
+    },
+    "expected_wheel_sha256": "5a6363570c753812540a05eb82380e329469cbe668643e88111414c12627711f",
+    "recovery_source_blob": "d2d584bbc08b422a1a8cb294b003e64017c70734",
+    "final_recovery_receipt_sha256": null,
+    "null_recovery_anchor_reason": "Root must observe the running original recovery's real final success receipt and terminal status. Never substitute an early stdout hash."
+  },
+  "execution_order": [
+    {
+      "phase": "resolution_continuation",
+      "creates_venv": false,
+      "redownloads_torch": false,
+      "model_forwards": 0,
+      "scientific_launches": 0,
+      "command": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "-u",
+        "<input_directory>/dependency_resolution.py",
+        "--wheel-receipt-sha256",
+        "<actual-final-successful-recovery-receipt-sha256>"
+      ],
+      "output": "dependencies_resolution_v1",
+      "source_wall_seconds": 1200,
+      "outer_wall_seconds": 1230,
+      "memory_max_bytes": 1073741824,
+      "cpu_percent": 100,
+      "nice": 15,
+      "affinity_count": 1,
+      "receipt_must_be_independently_observed_before_next_phase": true
+    },
+    {
+      "phase": "frozen_installation",
+      "model_forwards": 0,
+      "scientific_launches": 0,
+      "command": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "-u",
+        "<input_directory>/dependency_install.py",
+        "--resolution-receipt-sha256",
+        "<actual-final-successful-resolution-receipt-sha256>"
+      ],
+      "output": "dependencies_install",
+      "source_wall_seconds": 600,
+      "outer_wall_seconds": 630,
+      "memory_max_bytes": 4294967296,
+      "cpu_percent": 100,
+      "nice": 15,
+      "affinity_count": 1,
+      "import_child_max_seconds": 120
+    }
+  ],
+  "future_config_dependency_receipt": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/dependencies_install/receipt.json",
+  "no_scientific_protocol_change": true,
+  "author_activity": {
+    "javascript_text_and_hash_only": true,
+    "ast": false,
+    "package_imports": false,
+    "venv_creation": false,
+    "pip_execution": false,
+    "downloads": false,
+    "h_calls": false,
+    "refs_updated": false
+  }
+}
