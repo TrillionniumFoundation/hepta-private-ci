@@ -105,6 +105,7 @@ class ClippyTargetSelectionTests(unittest.TestCase):
     def test_invalid_argument_does_not_query(self):
         result, queried = self.invoke("Windows", ("--unknown",))
         self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Usage:", result.stderr)
         self.assertEqual(result.stdout, "")
         self.assertIsNone(queried)
 
