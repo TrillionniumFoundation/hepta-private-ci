@@ -1,0 +1,60 @@
+{
+  "schema": "muni-explicit-range-recovery-v4",
+  "complete": false,
+  "started_utc": "2026-12-17T09:31:41.166391+00:00",
+  "source_sha256": "b645282dcefa33ff88a1a54dc0929759eb61c2b9c7fb78ccf3f88dc12b79c5b3",
+  "original_failure_sha256": "1d51603637b2ec4935629252ae1dc78dd67b68f1a3fad1cb77479d3fdff150a0",
+  "expected_bytes": 1315848919,
+  "expected_sha256": "067063aa20bfd2c78f00557e21458228aa7e6db5c1542661b9fd3d13912ad523",
+  "prefix_bytes": 797966336,
+  "prefix_sha256": "6fe03b501d6fc1ab1b8981b67971ca96d898040f78a10262cddba5768f98eaa3",
+  "canonical_url": "https://huggingface.co/32V/MUNI/resolve/052aabbb6f07673a671edae187280a4196fb5917/muni_poe.pth",
+  "range_bytes_cap": 8388608,
+  "source_seconds_cap": 3600,
+  "segment_seconds_cap": 600,
+  "automatic_retries": 8,
+  "automatic_resumptions_used": 0,
+  "retry_scope": "ConnectionResetError only; continue from fsynced accumulated offset",
+  "max_http_requests": 70,
+  "requests": [
+    {
+      "begin": 797966336,
+      "end": 806354943,
+      "received_bytes": 0,
+      "written_bytes": 0,
+      "complete": false,
+      "attempts": 1,
+      "status": 206,
+      "headers": {
+        "Content-Length": "8388608",
+        "Content-Range": "bytes 797966336-806354943/1315848919",
+        "ETag": "\"748aa96b2173625f1bd02a301f089a2877162e3356f41ae7874f56733be86512\""
+      }
+    }
+  ],
+  "new_download_bytes": 0,
+  "model_loaded": false,
+  "inventory_reexecuted": false,
+  "neural_forward_calls": 0,
+  "training_steps": 0,
+  "cloud_input_split": false,
+  "resource_limits_modified": false,
+  "file_size_rlimit": [
+    -1,
+    -1
+  ],
+  "failures": [
+    "Traceback (most recent call last):\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-cloud-v2-20261214-v1/muni-checkpoint-root-20261214-v1/restore_checkpoint_ranges_20261217_v4.py\", line 126, in main\n    while block := response.read(min(1024**2, wanted - received + 1)):\n                   ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/http/client.py\", line 484, in read\n    s = self.fp.read(amt)\n  File \"/usr/lib/python3.14/socket.py\", line 725, in readinto\n    return self._sock.recv_into(b)\n           ~~~~~~~~~~~~~~~~~~~~^^^\n  File \"/usr/lib/python3.14/ssl.py\", line 1304, in recv_into\n    return self.read(nbytes, buffer)\n           ~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/ssl.py\", line 1138, in read\n    return self._sslobj.read(len, buffer)\n           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\nTimeoutError: The read operation timed out\n"
+  ],
+  "available_bytes_before": 43935801344,
+  "prefix_rehash_verified": true,
+  "current_prefix_bytes": 797966336,
+  "current_prefix_sha256": "6fe03b501d6fc1ab1b8981b67971ca96d898040f78a10262cddba5768f98eaa3",
+  "elapsed_seconds": 136.92451382102445,
+  "process_cpu_seconds": 1.304657305,
+  "peak_rss_bytes": 26849280,
+  "file_size_rlimit_after": [
+    -1,
+    -1
+  ]
+}

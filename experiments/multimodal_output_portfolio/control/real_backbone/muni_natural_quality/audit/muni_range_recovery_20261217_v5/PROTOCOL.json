@@ -1,0 +1,52 @@
+{
+  "schema": "hepta.muni.range-recovery.v5",
+  "status": "frozen_before_staging_or_execution",
+  "source_git_blob": "fd6a77907ef7b156e639cf40d31b6bfdc94ff47a",
+  "source_sha256": "0defa5e579a576766694f6b9b70eca228c1d92211a8812f83dacac281a0f109a",
+  "original_job": "1a28357ccbe-774e-14e8",
+  "original_exit_code": 4,
+  "original_timed_out": false,
+  "original_receipt": {
+    "bytes": 2888,
+    "sha256": "27064c3c4af118cec22f2452990d8f4366364223fb4029f03474e6a5d4771182"
+  },
+  "original_failure": "First HTTP206 range returned pinned headers; response.read requested up to 1MiB and raised a socket TimeoutError before any block was returned. This observation does not reveal whether the remote peer had sent smaller buffered fragments.",
+  "original_new_bytes": 0,
+  "verified_prefix": {
+    "bytes": 797966336,
+    "sha256": "6fe03b501d6fc1ab1b8981b67971ca96d898040f78a10262cddba5768f98eaa3"
+  },
+  "expected_final": {
+    "bytes": 1315848919,
+    "sha256": "067063aa20bfd2c78f00557e21458228aa7e6db5c1542661b9fd3d13912ad523"
+  },
+  "changes": [
+    "HTTPResponse.read1 with at most 65536 bytes per successful read, retaining each accepted block.",
+    "Socket timeout 90 seconds; absolute 3600s/600s deadlines use a distinct non-retryable exception.",
+    "At most eight total resumptions for direct ConnectionResetError, transport-phase TimeoutError or verified-range early EOF, from the exact fsynced offset.",
+    "Content-Encoding and Transfer-Encoding are checked in addition to the unchanged exact206/range/ETag/length pins.",
+    "File write failures, HTTP/auth/rate-limit errors, identity errors and source/range deadlines never qualify for reconnection."
+  ],
+  "limits": {
+    "range_bytes": 8388608,
+    "max_resumptions": 8,
+    "max_http_requests": 70,
+    "source_seconds": 3600,
+    "per_range_seconds": 600,
+    "socket_seconds": 90,
+    "supervisor_seconds": 3660,
+    "cpu_quota_percent": 100,
+    "memory_bytes": 536870912,
+    "nice": 10
+  },
+  "integrity": "Exclusive lock; initial full prefix rehash; same file and complete final SHA; create-only final publication. No canonical overwrite. Existing final asset must be reconciled, never replaced.",
+  "scope": {
+    "model_loaded": false,
+    "inventory_reexecuted": false,
+    "neural_forward_calls": 0,
+    "training_steps": 0,
+    "cloud_job_replayed": false
+  },
+  "request_key": "ndu-muni-checkpoint-range-recovery-20261217-v5",
+  "next_after_success": "Read complete final receipt/asset identity, run the existing frozen natural admission, then only its frozen 36-plan pilot."
+}
