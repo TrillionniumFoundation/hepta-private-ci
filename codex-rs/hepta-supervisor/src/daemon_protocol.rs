@@ -45,6 +45,10 @@ impl SupervisordRequest {
             return Err(SupervisordRequestValidationError::InvalidRequest);
         }
         match &self.method {
+            SupervisordMethod::RuntimeModuleSelection { module_id } => {
+                codex_hepta_agent_protocol::validate_runtime_module_id(module_id)
+                    .map_err(|_| SupervisordRequestValidationError::InvalidRequest)
+            }
             SupervisordMethod::Health
             | SupervisordMethod::Snapshot { .. }
             | SupervisordMethod::ReleaseSelection { .. }
@@ -83,6 +87,10 @@ pub enum SupervisordRequestValidationError {
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
 #[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
 pub enum SupervisordMethod {
+    /// Read one module from the existing durable owner without changing its route.
+    RuntimeModuleSelection {
+        module_id: String,
+    },
     Health,
     Roster {
         limit: u16,
@@ -330,6 +338,9 @@ pub struct SupervisordResponse {
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
 #[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
 pub enum SupervisordPayload {
+    RuntimeModuleSelection {
+        selection: codex_hepta_agent_protocol::RuntimeModuleSelectionV1,
+    },
     Health(SupervisordHealth),
     Roster {
         agents: Vec<SupervisordAgentStatus>,

@@ -394,6 +394,14 @@ pub enum NeuronRuntimeError {
         anchor: JournalAnchor,
         error: WitnessStoreError,
     },
+    Terminal(crate::NeuronTerminalStoreErrorV1),
+    TerminalAfterCommit {
+        anchor: JournalAnchor,
+        error: crate::NeuronTerminalStoreErrorV1,
+    },
+    CommittedResultUnavailable {
+        anchor: JournalAnchor,
+    },
     Arithmetic,
 }
 
@@ -404,6 +412,12 @@ impl fmt::Display for NeuronRuntimeError {
 }
 
 impl StdError for NeuronRuntimeError {}
+
+impl From<crate::NeuronTerminalStoreErrorV1> for NeuronRuntimeError {
+    fn from(error: crate::NeuronTerminalStoreErrorV1) -> Self {
+        Self::Terminal(error)
+    }
+}
 
 impl From<crate::NeuronRuntimeBindingErrorV2> for NeuronRuntimeError {
     fn from(error: crate::NeuronRuntimeBindingErrorV2) -> Self {

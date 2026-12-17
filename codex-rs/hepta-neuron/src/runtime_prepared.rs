@@ -169,3 +169,47 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
         Ok((request, expected_anchor))
     }
 }
+
+// The opt-in producer consumes the same private owner-bound token. Default
+// commit_prepared and runtime_transaction retain their complete original bodies.
+impl<W: AnchorWitnessStore> NeuronRuntime<W> {
+    pub(super) fn commit_terminal_prepared(
+        &mut self,
+        prepared: PreparedNeuronTickV1,
+    ) -> Result<NeuronRuntimeOutputV1, NeuronRuntimeError> {
+        let started = Instant::now();
+        if !Weak::ptr_eq(&prepared.owner, &Arc::downgrade(&self.owner_incarnation))
+            || prepared.config != self.config
+        {
+            return Err(NeuronRuntimeError::CheckpointMismatch);
+        }
+        let (request, expected_anchor) = self.preflight(&prepared.input)?;
+        if request.input_digest != prepared.tick.input_digest
+            || expected_anchor != prepared.expected_anchor
+        {
+            return Err(NeuronRuntimeError::CheckpointMismatch);
+        }
+        validate_model_output(&self.config, &prepared.model)?;
+        let terminals = self
+            .terminals
+            .as_mut()
+            .ok_or(crate::NeuronTerminalStoreErrorV1::Disabled)?;
+        terminals.ensure_new(&prepared.input.tick_id)?;
+        super::terminal::publish_terminal(
+            &self.config,
+            &mut self.journal,
+            &mut self.witness,
+            &mut self.pending,
+            terminals,
+            PreparedPublication {
+                input: prepared.input,
+                input_digest: request.input_digest,
+                tick: prepared.tick,
+                expected_anchor,
+                output: prepared.output,
+                started,
+                p99_latency_micros: self.config.resource_envelope.p99_latency_micros,
+            },
+        )
+    }
+}

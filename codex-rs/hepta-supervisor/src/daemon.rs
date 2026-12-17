@@ -142,6 +142,7 @@ pub const PRODUCTION_AUTHORITY_FEATURE_ENABLED: bool =
 struct DaemonState<D: ProcessDriver> {
     registry: FleetRegistry,
     supervisor: Mutex<Supervisor<D>>,
+    runtime_modules: Mutex<crate::DurableRuntimeModuleSupervisorV1>,
     supervisor_epoch: SupervisorEpoch,
     production_grant_verifier: Option<H7H89ProductionGrantVerifier>,
     observed_faults: AtomicU64,
@@ -199,6 +200,11 @@ async fn run_supervisord_inner(
     }
     let layout = registry.layout().clone();
     let _instance = SingleInstanceLock::acquire(layout.supervisor_lock())?;
+    let runtime_modules =
+        crate::DurableRuntimeModuleSupervisorV1::open(layout.runtime_module_supervisor_state())
+            .map_err(|error| {
+                SupervisorError::Invalid(format!("open runtime-module owner: {error}"))
+            })?;
     let driver = UnixProcessDriver::new(/*log_channel_capacity*/ 256)
         .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
     let (supervisor, recovery) = Supervisor::recover(
@@ -210,6 +216,7 @@ async fn run_supervisord_inner(
     let state = Arc::new(DaemonState {
         registry,
         supervisor: Mutex::new(supervisor),
+        runtime_modules: Mutex::new(runtime_modules),
         supervisor_epoch: SupervisorEpoch::new(),
         production_grant_verifier,
         observed_faults: AtomicU64::new(recovery.faults.len() as u64),
@@ -390,6 +397,21 @@ async fn handle_request<D: ProcessDriver>(
     method: SupervisordMethod,
 ) -> SupervisordPayload {
     match method {
+        SupervisordMethod::RuntimeModuleSelection { module_id } => {
+            match state
+                .runtime_modules
+                .lock()
+                .await
+                .module_selection(&module_id)
+            {
+                Ok(selection) => SupervisordPayload::RuntimeModuleSelection { selection },
+                Err(_) => error_payload(
+                    "runtime_module_unavailable",
+                    "runtime module selection is unavailable",
+                    /*actual*/ None,
+                ),
+            }
+        }
         SupervisordMethod::Health => {
             let registered_agents = match state.registry.load() {
                 Ok(snapshot) => snapshot.agents.len(),
