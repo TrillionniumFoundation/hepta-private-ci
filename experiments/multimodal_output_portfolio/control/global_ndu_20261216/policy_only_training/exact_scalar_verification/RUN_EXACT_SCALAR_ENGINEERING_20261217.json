@@ -1,0 +1,140 @@
+{
+  "schema": "hepta.exact-scalar.mac-engineering-inputs.v1",
+  "status": "prospective_not_executed",
+  "source_count": 8,
+  "source_aggregate_bytes": 157385,
+  "files": {
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/posthoc_review/executed_scalar_reference.py": {
+      "bytes": 8100,
+      "sha256": "6259ce48c7b36f171a436a404eb5ad58c3ac950e7636f9774b8771df3b2def0f",
+      "git_blob": "d797abc1679362e844f1251bda79dde2a30891e3"
+    },
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/posthoc_review/EXECUTED_SCALAR_REFERENCE_ZH.md": {
+      "bytes": 12657,
+      "sha256": "eaa1d02686db7121365bf61843e3bd78f283ae9d7deef193bb55ebf04d06908f",
+      "git_blob": "c2b79935dafff4d4651ad912f0425dada1b56973"
+    },
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/posthoc_review/static_baseline_auxiliary.py": {
+      "bytes": 4065,
+      "sha256": "3786d4621160051ad2d4deceae342002d251aba07e1352ee0410aff178eb4ed4",
+      "git_blob": "d48744c03790f44fc60de40bf40ae367abf7b8a9"
+    },
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/exact_scalar_verification/verify_exact_scalar.py": {
+      "bytes": 24253,
+      "sha256": "26135e185f6adc27a3e6024bbf91fdc70afabd017503656ef89affb255735a07",
+      "git_blob": "3b572395ad26f39e2d7c993fff28844a117052cf"
+    },
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/exact_scalar_verification/bounded_runner.py": {
+      "bytes": 16051,
+      "sha256": "a7bda7c5b1396bdd425fb0acd4ea17f9e965730b7470f397502c07a5636560a7",
+      "git_blob": "789fb380b4f4e74d97034d054c45b05a0154e9f0"
+    },
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/exact_scalar_verification/PROTOCOL_ZH.md": {
+      "bytes": 8961,
+      "sha256": "b8c9ee5bbb4a5a3470b79bf88832783ae486b2f30d8593fa4683c9a72c8a9988",
+      "git_blob": "5390188f1f9d27e7a048409292bf740a274b2be7"
+    },
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/exact_scalar_verification/source_bundle.json": {
+      "bytes": 79655,
+      "sha256": "f3e78d978cc91ffaa08fcfb820f6e89697f759bdff139e1a21013a97e9ea78bc",
+      "git_blob": "b669d4fe4ed057ef48c876197fc289954e2ff84e"
+    },
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/exact_scalar_verification/bootstrap.py": {
+      "bytes": 3643,
+      "sha256": "5e21d579da7d11bc5ab8ec44882e6e50470a58ef7181e531694131029fa5533a",
+      "git_blob": "d0a11563b14376b81ec56ebcd793066251a285f1"
+    }
+  },
+  "gate": {
+    "groups": 5,
+    "decimal_reference_checks": 50,
+    "precisions": [
+      110,
+      170
+    ],
+    "main_module_cohort_calls": 1,
+    "candidate_words": 1024,
+    "incumbent_words": 1024,
+    "static_words": 16,
+    "actual_baseline_index_accesses": 2048,
+    "saved_boundary_pairs": 8,
+    "analytic_sign_cases": 3,
+    "f64_word_cases": 6,
+    "domain_rejections": 36,
+    "auxiliary_same_result_comparisons": 2,
+    "actual_training_artifacts": false,
+    "models": false,
+    "explicit_rng": false,
+    "statistical_acceptance": false,
+    "original_trial_modified": false
+  },
+  "runtime": {
+    "host": "mac",
+    "executable": "/usr/bin/python3",
+    "python_version": "3.9.6",
+    "isolated": 1,
+    "optimize": 0,
+    "parent_wall_seconds": 60,
+    "child_cpu_soft_seconds": 45,
+    "child_cpu_hard_seconds": 46,
+    "cleanup_seconds": 2,
+    "nice": 15,
+    "core_limit": 0,
+    "rss_observation_reject_bytes": 268435456,
+    "hard_rss_limit": false,
+    "address_space_override": false,
+    "affinity_enforcement": false,
+    "source_stdin_cap_bytes": 1048576,
+    "total_retained_task_cap_bytes": 16777216,
+    "outer_process_timeout_seconds": 90,
+    "failure_or_unknown_must_not_auto_retry": true
+  },
+  "prospective_request": {
+    "tool": "mcp__codex_apps__h_process_start",
+    "host": "mac",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-I",
+      "-c",
+      "<exact UTF-8 content of bootstrap.py blob d0a11563b14376b81ec56ebcd793066251a285f1>"
+    ],
+    "stdin": "<exact UTF-8 content of source_bundle.json blob b669d4fe4ed057ef48c876197fc289954e2ff84e>",
+    "cwd": "/Users/qianqi/HeptaRuntimeTasks",
+    "nice": 15,
+    "timeout_seconds": 90,
+    "idempotency_key": "ndu-teacher-exact-scalar-verify-20261217-v1",
+    "cpu_quota_percent_and_memory_max_bytes": "omitted; unsupported Linux systemd fields are not passed on Mac"
+  },
+  "task_directory": "/Users/qianqi/HeptaRuntimeTasks/ndu-teacher-exact-scalar-verify-20261217-v1",
+  "required_receipts": [
+    "input_bundle.json",
+    "source_stage_receipt.json",
+    "run_01/receipt.json",
+    "run_01/artifact_manifest.json",
+    "run_01/stdout.txt",
+    "run_01/stderr.txt",
+    "run_01/diagnostics/started.json",
+    "run_01/diagnostics/verification.json",
+    "run_01/diagnostics/synthetic_input_words.json",
+    "run_01/diagnostics/arithmetic.json",
+    "run_01/diagnostics/module_result.json",
+    "run_01/diagnostics/paired_reference.json",
+    "run_01/diagnostics/auxiliary_result.json"
+  ],
+  "independent_numeric_review_blob": "733d6ab0d22a70579e599c98b908a50a8f9377e4",
+  "static_preflight": {
+    "utf8_hashes_recomputed": true,
+    "ast_compile": false,
+    "python_import": false,
+    "child_executed": false,
+    "local_environment_probed": false,
+    "h_called": false,
+    "ref_updated": false,
+    "ci_triggered": false
+  },
+  "limitations": [
+    "The engineering result cannot establish statistical independence, totalized payoff, continuous-law agreement, training efficacy or a real trial acceptance.",
+    "A successful source stage is not a gate result. Accept success only with actual original process exit0, supervisor receipt, child resources and fixed complete verification together.",
+    "A missing final receipt or unverified child/group cleanup remains failed or unknown; outer process termination alone does not prove inner cleanup."
+  ]
+}
