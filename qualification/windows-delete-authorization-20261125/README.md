@@ -216,3 +216,39 @@ The collector still requires the complete original matrix, invokes each scope
 once with zero retries, and retains a failure even if a later diagnostic finishes.
 The current source requires its own native result; no historical result is
 relabelled as qualification of this integration.
+
+## Proposed directory fixture correction after the auxiliary experiment
+
+The historical records above retain the original bare-mask source and failures.
+The full-token directory target-DELETE and NULL-parent cases failed their
+unchanged Win32 deletion assertions. Independent run 49953785771 executed all
+17 auxiliary observations under source 7cf8a042fbaa97a5d570ff4021827d6288afdc60:
+adding FILE_READ_ATTRIBUTES and SYNCHRONIZE to the target capability ACE made
+Target and Parent rows succeed, whereas Neither continued to return access
+denied for every tested auxiliary mask. NullParent succeeded with SYNCHRONIZE
+alone or both bits; NullTarget succeeded with no added ACE. All successful open
+handles were closed before the original RemoveDirectoryW call. That historical
+run had no JUnit report, so its auxiliary qualification remained incomplete.
+The later exact-source run 49962536864 at
+3429bd96268fbf9db9063418d5077e685e5a951d completed the one auxiliary test and all
+17 rows with the same outcomes, matching fresh JUnit run identity, actual image
+binding, unchanged inventories and all 40 source inputs. The original matrix
+still had two passes and two failures; the diagnostic does not override them.
+
+This proposed correction holds FILE_READ_ATTRIBUTES | SYNCHRONIZE constant
+across all non-NULL directory target policies in the twelve-cell matrix and
+the NULL-parent matrix. It grants neither DELETE, FILE_DELETE_CHILD nor
+FILE_LIST_DIRECTORY. The selected target DELETE or parent FILE_DELETE_CHILD
+axes, normal-identity deletion-route exclusion, parent descriptors, token flags,
+file cases, NULL target, low-integrity controls, original four identities,
+eighteen result/namespace assertions and three independent diagnostics remain.
+The helper uses the same exact DACL installation/readback routine on fresh owned
+fixtures. The unchanged Win32 APIs must still perform the deletion.
+
+This is a new fixture domain, not a claim that the historical minimal DELETE-only
+premise was valid or passed. Neither that premise nor RemoveDirectoryW's hidden
+implementation is inferred from the new permission set. The original 17-row
+diagnostic retains its zero-bit rows and its unmodified ACLs, preserving direct
+evidence of the rejected bare-mask cases. No production launcher or production
+ACL repair is changed. The corrected source requires fresh complete native
+execution; the historical bare-mask failures remain recorded as failures.
