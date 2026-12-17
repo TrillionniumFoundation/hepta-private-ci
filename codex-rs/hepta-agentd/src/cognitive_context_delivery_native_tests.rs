@@ -6,6 +6,7 @@ use crate::CognitiveContextSnapshot;
 use crate::MAX_COGNITIVE_CONTEXT_BYTES;
 use codex_utils_hia_native::NativeAbiError;
 use codex_utils_hia_native::NativeBuffer;
+use pretty_assertions::assert_eq;
 
 #[test]
 fn native_budget_precedes_limit_at_the_exact_serialized_boundary() {

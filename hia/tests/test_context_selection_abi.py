@@ -141,7 +141,9 @@ def run(args):
         else:
             library, symbol = args.development_library.resolve(), args.development_symbol
             report["development_scope"] = "Isolated native differential execution; no complete build or product admission."
-        bound = {str(path): sha(path) for path in (source, library, Path(__file__).resolve())}
+        bound = {str(path): sha(path) for path in (
+            source, library, Path(__file__).resolve(),
+            ROOT / "hia/tests/context_selection_original.py")}
         report["source_and_library"] = bound
         original, fixture_inputs = build_original(work / "oracle", report)
         corpus = list(cases())
@@ -192,6 +194,10 @@ def run(args):
         report["native_calls"] += 32
         require(all(sha(path) == digest for path, digest in {**bound, **fixture_inputs}.items()),
                 "source, oracle fixture or machine code changed during qualification")
+        require(sha(original) == report["original"]["binary_sha256"],
+                "original Context oracle binary changed during qualification")
+        require(sha(original.with_suffix(".rs")) == report["original"]["harness_sha256"],
+                "original Context oracle harness changed during qualification")
         if args.library_dir is not None:
             require(recheck_inputs(report), "native build inputs changed during qualification")
         report["passed"] = True
