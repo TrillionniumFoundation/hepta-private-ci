@@ -1,0 +1,44 @@
+{
+  "schema": "hepta.independent-static-review.v1",
+  "reviewer": "control_theory",
+  "status": "no_remaining_blocking_findings_in_declared_scope",
+  "sources": {
+    "bridge": "99e9b2fb1b982166f6da0fb5fafd22f512ee1a73",
+    "proof": "0ab001e24c4c95a25e75082fe44025143a0804c0",
+    "verifier": "36b99eb711a4f4d17809d0a4bbfe91cdc2e19ba4",
+    "runner_final": "b118fdbe86229173ba7031d3e547f20b544749d3",
+    "runner_before_review": "1e03bf9166d5db50a665e74906a7882a1cd68f79",
+    "gate_protocol": "d3e427340a070e108cb8ceba0b4a22b4bb438e0b",
+    "bridge_prior_static_review": "2bab688e2a52dbf1c1f2f4f7db6038fd93587159"
+  },
+  "review_performed": [
+    "Full read of verifier, original runner and gate protocol; full read of final runner and inspection of its two focused changes.",
+    "The independent lattice reference enumerates integer k from 0 through 24 and is sufficient: largest upper/unit is 224/11, with ceil 21. Cohort count 32*33*3=3168 is exact.",
+    "Checked outward comparison, no false STOP, one-unit sufficient separation, and separated-but-unrecognized checks against the previously reviewed theorem.",
+    "Checked all ten boundary expectations including binary64 2^53/2^63 rounding, the predecessor of 2^64 (2^64-2048), subnormal divided by 2^1023, negative-zero lower, and 4096-bit accepted endpoints.",
+    "Checked all 25 rejection exception types and nine ABI tuples; raw integer JSON roundtrip is explicitly Python-only and not a claim about binary64 cross-language transports.",
+    "The source is hashed before import and after checking. The supervisor independently pins source/verifier, checks fixed counts and returned status, and retains original stdout/stderr with byte hashes.",
+    "The child has one-CPU affinity, 256MiB RLIMIT_AS and 5/6-second CPU limits; it runs with -I -B and an explicit environment, in one owned process group.",
+    "Timeout/lingering-group paths terminate only the group created by this supervisor, retain failure state and preserve create-only actual_v1 identity.",
+    "The final supervisor now rejects elapsed_seconds>10 and catches final source-hash read failures before continuing resource/receipt retention."
+  ],
+  "resolved_findings": [
+    {
+      "id": "overall_wall_not_checked",
+      "old_runner": "1e03bf9166d5db50a665e74906a7882a1cd68f79",
+      "resolution": "Final runner tests elapsed_seconds<=10 independently of communicate timeout."
+    },
+    {
+      "id": "post_run_hash_read_error_loses_receipt",
+      "old_runner": "1e03bf9166d5db50a665e74906a7882a1cd68f79",
+      "resolution": "Final runner records source_identity_error, marks failure, and continues final resource receipt handling."
+    }
+  ],
+  "execution": {
+    "source_imported": false,
+    "oracle_or_supervisor_executed": false,
+    "HIA_or_model_calls": 0,
+    "scientific_trial": false,
+    "statement": "This static review authorizes no claim of test execution or external partition-bound soundness."
+  }
+}
