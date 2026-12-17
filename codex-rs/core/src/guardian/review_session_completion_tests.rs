@@ -325,10 +325,11 @@ async fn cancel_after_turn_complete_does_not_reuse_or_retire_finish_owner() {
     let (outcome, _) = review.await;
     assert!(matches!(outcome, GuardianReviewSessionOutcome::Aborted));
     assert!(fixture.manager.state.lock().await.trunk.is_none());
-    let state = fixture.review_session.state.lock().await;
-    assert_eq!(state.prior_review_count, 0);
-    assert!(state.last_committed_fork_snapshot.is_none());
-    drop(state);
+    {
+        let state = fixture.review_session.state.lock().await;
+        assert_eq!(state.prior_review_count, 0);
+        assert!(state.last_committed_fork_snapshot.is_none());
+    }
     fixture.release_finish_owner(&turn_id).await;
 }
 
