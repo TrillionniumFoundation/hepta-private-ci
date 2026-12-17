@@ -63,6 +63,7 @@ impl Error for NativeAbiError {}
     feature = "cognitive-retrieval-rank",
     feature = "context-selection",
     feature = "context-v1-selection",
+    feature = "numeric-rescale",
     feature = "cognitive-context-delivery"
 ))]
 mod borrowed;
@@ -131,6 +132,11 @@ pub use context_v1_selection::context_v1_selection;
 mod context_delivery;
 #[cfg(feature = "cognitive-context-delivery")]
 pub use context_delivery::cognitive_context_delivery;
+
+#[cfg(feature = "numeric-rescale")]
+mod numeric_rescale;
+#[cfg(feature = "numeric-rescale")]
+pub use numeric_rescale::numeric_rescale;
 
 #[cfg(feature = "fd-transfer")]
 pub mod fd_transfer;
