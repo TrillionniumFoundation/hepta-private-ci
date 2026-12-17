@@ -1,0 +1,2053 @@
+{
+  "schema": "hepta.fixed_clock_score_gate.v1",
+  "status": "passed",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "python_optimization": 0,
+  "groups": [
+    {
+      "name": "normalization_and_stopped_drift",
+      "profiles": 3,
+      "orders": [
+        32,
+        64
+      ],
+      "tail_bounds": {
+        "columns": [
+          "mass",
+          "score_g",
+          "score_mu",
+          "score_sigma",
+          "score_b",
+          "fisher_mu_mu",
+          "duration"
+        ],
+        "hit": [
+          "1/9444732965739290427392",
+          "55/2656331146614175432704",
+          "1/4722366482869645213696",
+          "443/21250649172913403461632",
+          "0",
+          "1/2361183241434822606848",
+          "3/37778931862957161709568"
+        ],
+        "survival": [
+          "1/56668397794435742564352",
+          "17/42501298345826806923264",
+          "1/3541774862152233910272",
+          "37/10625324586456701730816",
+          "0",
+          "145/42501298345826806923264",
+          "1/75557863725914323419136"
+        ],
+        "is_quadrature_or_f64_error_bound": false
+      },
+      "rows": [
+        {
+          "mu": -0.5,
+          "order": 32,
+          "hit": [
+            0.11592748887116981,
+            -0.4061787739434022,
+            0.19812061477171913,
+            0.538259183791215,
+            0.0,
+            0.34132453451597927,
+            0.04899445831142912
+          ],
+          "survival": [
+            0.8840725111288302,
+            0.40617877394340257,
+            -0.19812061477171905,
+            -0.5382591837912166,
+            0.0,
+            0.9245400728761128,
+            0.6630543833466226
+          ],
+          "cdf": 0.11592748887116983,
+          "cdf_derivative": [
+            -0.40617877394340257,
+            0.19812061477171897,
+            0.5382591837912152,
+            0.0
+          ],
+          "cdf_mean_duration": 0.7120488416580517
+        },
+        {
+          "mu": -0.5,
+          "order": 64,
+          "hit": [
+            0.11592748887116984,
+            -0.40617877394340257,
+            0.19812061477171886,
+            0.5382591837912151,
+            0.0,
+            0.3413245345159793,
+            0.04899445831142913
+          ],
+          "survival": [
+            0.8840725111288305,
+            0.40617877394340274,
+            -0.19812061477171908,
+            -0.5382591837912151,
+            0.0,
+            0.924540072876113,
+            0.6630543833466228
+          ],
+          "cdf": 0.11592748887116983,
+          "cdf_derivative": [
+            -0.40617877394340257,
+            0.19812061477171897,
+            0.5382591837912152,
+            0.0
+          ],
+          "cdf_mean_duration": 0.7120488416580518
+        },
+        {
+          "mu": 0.0,
+          "order": 32,
+          "hit": [
+            0.2482130789899236,
+            -0.6306937275171164,
+            0.3309507719865649,
+            0.6306937275171165,
+            0.0,
+            0.4412676959820863,
+            0.106552142738454
+          ],
+          "survival": [
+            0.7517869210100764,
+            0.6306937275171155,
+            -0.3309507719865651,
+            -0.6306937275171155,
+            0.0,
+            0.7505408968997115,
+            0.5638401907575574
+          ],
+          "cdf": 0.24821307898992365,
+          "cdf_derivative": [
+            -0.6306937275171157,
+            0.3309507719865648,
+            0.6306937275171158,
+            0.0
+          ],
+          "cdf_mean_duration": 0.6703923334960112
+        },
+        {
+          "mu": 0.0,
+          "order": 64,
+          "hit": [
+            0.24821307898992365,
+            -0.6306937275171154,
+            0.3309507719865646,
+            0.6306937275171154,
+            0.0,
+            0.4412676959820864,
+            0.10655214273845402
+          ],
+          "survival": [
+            0.7517869210100765,
+            0.6306937275171167,
+            -0.33095077198656436,
+            -0.6306937275171172,
+            0.0,
+            0.7505408968997117,
+            0.5638401907575574
+          ],
+          "cdf": 0.24821307898992365,
+          "cdf_derivative": [
+            -0.6306937275171157,
+            0.3309507719865648,
+            0.6306937275171158,
+            0.0
+          ],
+          "cdf_mean_duration": 0.6703923334960114
+        },
+        {
+          "mu": 0.5,
+          "order": 32,
+          "hit": [
+            0.4397903926417983,
+            -0.7590577872921097,
+            0.42117056484376475,
+            0.47827741072959984,
+            0.0,
+            0.4137165930860194,
+            0.18586870351346202
+          ],
+          "survival": [
+            0.5602096073582017,
+            0.7590577872921096,
+            -0.4211705648437647,
+            -0.4782774107295991,
+            0.0,
+            0.6636628007488486,
+            0.42015720551865127
+          ],
+          "cdf": 0.4397903926417984,
+          "cdf_derivative": [
+            -0.7590577872921095,
+            0.42117056484376497,
+            0.4782774107295995,
+            0.0
+          ],
+          "cdf_mean_duration": 0.6060259090321132
+        },
+        {
+          "mu": 0.5,
+          "order": 64,
+          "hit": [
+            0.4397903926417984,
+            -0.7590577872921097,
+            0.42117056484376497,
+            0.4782774107295995,
+            0.0,
+            0.41371659308601944,
+            0.18586870351346213
+          ],
+          "survival": [
+            0.5602096073582019,
+            0.7590577872921089,
+            -0.4211705648437645,
+            -0.4782774107296002,
+            0.0,
+            0.6636628007488489,
+            0.4201572055186514
+          ],
+          "cdf": 0.4397903926417984,
+          "cdf_derivative": [
+            -0.7590577872921095,
+            0.42117056484376497,
+            0.4782774107295995,
+            0.0
+          ],
+          "cdf_mean_duration": 0.6060259090321133
+        }
+      ]
+    },
+    {
+      "name": "fixed_observation_and_broadcast",
+      "finite_differences": [
+        {
+          "mu": -0.5,
+          "hit": true,
+          "coordinate": 0,
+          "step": 1e-05,
+          "finite_difference": -4.888888888809895,
+          "score": -4.888888888888889
+        },
+        {
+          "mu": -0.5,
+          "hit": true,
+          "coordinate": 0,
+          "step": 5e-06,
+          "finite_difference": -4.888888888920917,
+          "score": -4.888888888888889
+        },
+        {
+          "mu": -0.5,
+          "hit": true,
+          "coordinate": 1,
+          "step": 1e-05,
+          "finite_difference": 1.555555555565746,
+          "score": 1.5555555555555556
+        },
+        {
+          "mu": -0.5,
+          "hit": true,
+          "coordinate": 1,
+          "step": 5e-06,
+          "finite_difference": 1.5555555554325193,
+          "score": 1.5555555555555556
+        },
+        {
+          "mu": -0.5,
+          "hit": true,
+          "coordinate": 2,
+          "step": 1e-05,
+          "finite_difference": 5.925925928385033,
+          "score": 5.925925925925927
+        },
+        {
+          "mu": -0.5,
+          "hit": true,
+          "coordinate": 2,
+          "step": 5e-06,
+          "finite_difference": 5.925925926586472,
+          "score": 5.925925925925927
+        },
+        {
+          "mu": -0.5,
+          "hit": true,
+          "coordinate": 3,
+          "step": 1e-05,
+          "finite_difference": 0.0,
+          "score": 0.0
+        },
+        {
+          "mu": -0.5,
+          "hit": true,
+          "coordinate": 3,
+          "step": 5e-06,
+          "finite_difference": 0.0,
+          "score": 0.0
+        },
+        {
+          "mu": -0.5,
+          "hit": false,
+          "coordinate": 0,
+          "step": 1e-05,
+          "finite_difference": -1.1414180367541604,
+          "score": -1.141418036821743
+        },
+        {
+          "mu": -0.5,
+          "hit": false,
+          "coordinate": 0,
+          "step": 5e-06,
+          "finite_difference": -1.1414180367985693,
+          "score": -1.141418036821743
+        },
+        {
+          "mu": -0.5,
+          "hit": false,
+          "coordinate": 1,
+          "step": 1e-05,
+          "finite_difference": 1.3333333333198638,
+          "score": 1.3333333333333333
+        },
+        {
+          "mu": -0.5,
+          "hit": false,
+          "coordinate": 1,
+          "step": 5e-06,
+          "finite_difference": 1.3333333333420683,
+          "score": 1.3333333333333333
+        },
+        {
+          "mu": -0.5,
+          "hit": false,
+          "coordinate": 2,
+          "step": 1e-05,
+          "finite_difference": -0.8282750367682999,
+          "score": -0.8282750374676249
+        },
+        {
+          "mu": -0.5,
+          "hit": false,
+          "coordinate": 2,
+          "step": 5e-06,
+          "finite_difference": -0.8282750372679003,
+          "score": -0.8282750374676249
+        },
+        {
+          "mu": -0.5,
+          "hit": false,
+          "coordinate": 3,
+          "step": 1e-05,
+          "finite_difference": 0.0,
+          "score": 0.0
+        },
+        {
+          "mu": -0.5,
+          "hit": false,
+          "coordinate": 3,
+          "step": 5e-06,
+          "finite_difference": 0.0,
+          "score": 0.0
+        },
+        {
+          "mu": 0.0,
+          "hit": true,
+          "coordinate": 0,
+          "step": 1e-05,
+          "finite_difference": -3.9999999998929776,
+          "score": -4.0
+        },
+        {
+          "mu": 0.0,
+          "hit": true,
+          "coordinate": 0,
+          "step": 5e-06,
+          "finite_difference": -4.000000000026205,
+          "score": -4.0
+        },
+        {
+          "mu": 0.0,
+          "hit": true,
+          "coordinate": 1,
+          "step": 1e-05,
+          "finite_difference": 1.3333333333420683,
+          "score": 1.3333333333333333
+        },
+        {
+          "mu": 0.0,
+          "hit": true,
+          "coordinate": 1,
+          "step": 5e-06,
+          "finite_difference": 1.3333333332976594,
+          "score": 1.3333333333333333
+        },
+        {
+          "mu": 0.0,
+          "hit": true,
+          "coordinate": 2,
+          "step": 1e-05,
+          "finite_difference": 4.000000001791459,
+          "score": 4.0
+        },
+        {
+          "mu": 0.0,
+          "hit": true,
+          "coordinate": 2,
+          "step": 5e-06,
+          "finite_difference": 4.0000000004924985,
+          "score": 4.0
+        },
+        {
+          "mu": 0.0,
+          "hit": true,
+          "coordinate": 3,
+          "step": 1e-05,
+          "finite_difference": 0.0,
+          "score": 0.0
+        },
+        {
+          "mu": 0.0,
+          "hit": true,
+          "coordinate": 3,
+          "step": 5e-06,
+          "finite_difference": 0.0,
+          "score": 0.0
+        },
+        {
+          "mu": 0.0,
+          "hit": false,
+          "coordinate": 0,
+          "step": 1e-05,
+          "finite_difference": -0.25252914786499936,
+          "score": -0.2525291479328542
+        },
+        {
+          "mu": 0.0,
+          "hit": false,
+          "coordinate": 0,
+          "step": 5e-06,
+          "finite_difference": -0.2525291479149594,
+          "score": -0.2525291479328542
+        },
+        {
+          "mu": 0.0,
+          "hit": false,
+          "coordinate": 1,
+          "step": 1e-05,
+          "finite_difference": 0.6666666666599319,
+          "score": 0.6666666666666666
+        },
+        {
+          "mu": 0.0,
+          "hit": false,
+          "coordinate": 1,
+          "step": 5e-06,
+          "finite_difference": 0.6666666666710341,
+          "score": 0.6666666666666666
+        },
+        {
+          "mu": 0.0,
+          "hit": false,
+          "coordinate": 2,
+          "step": 1e-05,
+          "finite_difference": -2.1616083705655598,
+          "score": -2.161608370800958
+        },
+        {
+          "mu": 0.0,
+          "hit": false,
+          "coordinate": 2,
+          "step": 5e-06,
+          "finite_difference": -2.161608370732093,
+          "score": -2.161608370800958
+        },
+        {
+          "mu": 0.0,
+          "hit": false,
+          "coordinate": 3,
+          "step": 1e-05,
+          "finite_difference": 0.0,
+          "score": 0.0
+        },
+        {
+          "mu": 0.0,
+          "hit": false,
+          "coordinate": 3,
+          "step": 5e-06,
+          "finite_difference": 0.0,
+          "score": 0.0
+        },
+        {
+          "mu": 0.5,
+          "hit": true,
+          "coordinate": 0,
+          "step": 1e-05,
+          "finite_difference": -3.1111111110093677,
+          "score": -3.1111111111111116
+        },
+        {
+          "mu": 0.5,
+          "hit": true,
+          "coordinate": 0,
+          "step": 5e-06,
+          "finite_difference": -3.111111111131492,
+          "score": -3.1111111111111116
+        },
+        {
+          "mu": 0.5,
+          "hit": true,
+          "coordinate": 1,
+          "step": 1e-05,
+          "finite_difference": 1.1111111111183902,
+          "score": 1.1111111111111112
+        },
+        {
+          "mu": 0.5,
+          "hit": true,
+          "coordinate": 1,
+          "step": 5e-06,
+          "finite_difference": 1.1111111110739813,
+          "score": 1.1111111111111112
+        },
+        {
+          "mu": 0.5,
+          "hit": true,
+          "coordinate": 2,
+          "step": 1e-05,
+          "finite_difference": 2.37037037158494,
+          "score": 2.3703703703703707
+        },
+        {
+          "mu": 0.5,
+          "hit": true,
+          "coordinate": 2,
+          "step": 5e-06,
+          "finite_difference": 2.3703703707411705,
+          "score": 2.3703703703703707
+        },
+        {
+          "mu": 0.5,
+          "hit": true,
+          "coordinate": 3,
+          "step": 1e-05,
+          "finite_difference": 0.0,
+          "score": 0.0
+        },
+        {
+          "mu": 0.5,
+          "hit": true,
+          "coordinate": 3,
+          "step": 5e-06,
+          "finite_difference": 0.0,
+          "score": 0.0
+        },
+        {
+          "mu": 0.5,
+          "hit": false,
+          "coordinate": 0,
+          "step": 1e-05,
+          "finite_difference": 0.6363597410186106,
+          "score": 0.6363597409560346
+        },
+        {
+          "mu": 0.5,
+          "hit": false,
+          "coordinate": 0,
+          "step": 5e-06,
+          "finite_difference": 0.636359740990855,
+          "score": 0.6363597409560346
+        },
+        {
+          "mu": 0.5,
+          "hit": false,
+          "coordinate": 1,
+          "step": 1e-05,
+          "finite_difference": 0.0,
+          "score": 0.0
+        },
+        {
+          "mu": 0.5,
+          "hit": false,
+          "coordinate": 1,
+          "step": 5e-06,
+          "finite_difference": 0.0,
+          "score": 0.0
+        },
+        {
+          "mu": 0.5,
+          "hit": false,
+          "coordinate": 2,
+          "step": 1e-05,
+          "finite_difference": -2.606052815168347,
+          "score": -2.6060528152454028
+        },
+        {
+          "mu": 0.5,
+          "hit": false,
+          "coordinate": 2,
+          "step": 5e-06,
+          "finite_difference": -2.6060528152238582,
+          "score": -2.6060528152454028
+        },
+        {
+          "mu": 0.5,
+          "hit": false,
+          "coordinate": 3,
+          "step": 1e-05,
+          "finite_difference": 0.0,
+          "score": 0.0
+        },
+        {
+          "mu": 0.5,
+          "hit": false,
+          "coordinate": 3,
+          "step": 5e-06,
+          "finite_difference": 0.0,
+          "score": 0.0
+        }
+      ],
+      "mixed_shape": [
+        3,
+        4
+      ],
+      "mixed_hit_count": 4,
+      "n0_bitwise_equal": true,
+      "mixed_result": {
+        "log_density": [
+          [
+            -1.5617192137470597,
+            -1.4436060121862528,
+            -1.1118759568952195,
+            -1.5617192137470597
+          ],
+          [
+            -0.5544520000948968,
+            -0.5561497722448226,
+            -0.8394969915248369,
+            -0.7057416121441137
+          ],
+          [
+            -1.4973529031545347,
+            -0.22838588041372598,
+            -2.139831181222996,
+            -2.5231426914035713
+          ]
+        ],
+        "score": [
+          [
+            [
+              -4.888888888888889,
+              1.5555555555555556,
+              5.925925925925927,
+              0.0
+            ],
+            [
+              -1.1359766860659752,
+              1.323671497584541,
+              -0.8390643879091235,
+              0.0
+            ],
+            [
+              -0.9854295689723753,
+              1.0917874396135265,
+              -1.08190755439346,
+              0.0
+            ],
+            [
+              -4.888888888888889,
+              1.5555555555555556,
+              5.925925925925927,
+              0.0
+            ]
+          ],
+          [
+            [
+              0.3030076857476133,
+              -0.03864734299516906,
+              -1.8347955063875228,
+              0.0
+            ],
+            [
+              0.5409973999914681,
+              -0.2705314009661836,
+              -1.620723825164387,
+              0.0
+            ],
+            [
+              -4.0,
+              1.3333333333333333,
+              4.0,
+              0.0
+            ],
+            [
+              1.0687104468188298,
+              -0.7342995169082127,
+              -0.9734264013507914,
+              0.0
+            ]
+          ],
+          [
+            [
+              2.2394586341422658,
+              -1.6328502415458936,
+              1.208216620487668,
+              0.0
+            ],
+            [
+              -3.1111111111111116,
+              1.1111111111111112,
+              2.3703703703703707,
+              0.0
+            ],
+            [
+              2.824933143635234,
+              -2.0966183574879227,
+              3.003591202986014,
+              0.0
+            ],
+            [
+              3.1247103428155465,
+              -2.328502415458937,
+              4.048509254390843,
+              0.0
+            ]
+          ]
+        ],
+        "state": [
+          [
+            [
+              0.25,
+              1.0,
+              0.0
+            ],
+            [
+              0.75,
+              0.3804347826086957,
+              0.7445652173913043
+            ],
+            [
+              0.75,
+              0.5108695652173914,
+              0.7391304347826086
+            ],
+            [
+              0.25,
+              1.5,
+              0.0
+            ]
+          ],
+          [
+            [
+              0.75,
+              0.7717391304347826,
+              0.2282608695652174
+            ],
+            [
+              0.75,
+              0.9021739130434783,
+              0.22282608695652173
+            ],
+            [
+              0.25,
+              1.25,
+              0.0
+            ],
+            [
+              0.75,
+              1.1630434782608696,
+              0.3369565217391304
+            ]
+          ],
+          [
+            [
+              0.75,
+              1.2934782608695652,
+              -0.2934782608695652
+            ],
+            [
+              0.25,
+              1.125,
+              0.0
+            ],
+            [
+              0.75,
+              1.5543478260869565,
+              -0.30434782608695654
+            ],
+            [
+              0.75,
+              1.684782608695652,
+              -0.1847826086956521
+            ]
+          ]
+        ],
+        "state_jacobian": [
+          [
+            [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "state_paths_and_broadcast_vjp",
+      "rows": [
+        {
+          "kind": "broadcast_vjp",
+          "direction": 0,
+          "step": 1e-05,
+          "analytic": 2.1343397002947557,
+          "finite_difference": 2.134339700265997
+        },
+        {
+          "kind": "broadcast_vjp",
+          "direction": 0,
+          "step": 5e-06,
+          "analytic": 2.1343397002947557,
+          "finite_difference": 2.134339700265997
+        },
+        {
+          "kind": "broadcast_vjp",
+          "direction": 1,
+          "step": 1e-05,
+          "analytic": -1.2556724691605146,
+          "finite_difference": -1.2556724691137333
+        },
+        {
+          "kind": "broadcast_vjp",
+          "direction": 1,
+          "step": 5e-06,
+          "analytic": -1.2556724691605146,
+          "finite_difference": -1.2556724692025512
+        },
+        {
+          "kind": "broadcast_vjp",
+          "direction": 2,
+          "step": 1e-05,
+          "analytic": 0.3236345312317676,
+          "finite_difference": 0.3236345312185307
+        },
+        {
+          "kind": "broadcast_vjp",
+          "direction": 2,
+          "step": 5e-06,
+          "analytic": 0.3236345312317676,
+          "finite_difference": 0.3236345311741218
+        },
+        {
+          "kind": "next_gap_path",
+          "hit": true,
+          "step": 1e-05,
+          "analytic": -0.8580048117291486,
+          "finite_difference": -0.8580048116879623,
+          "incorrect_hit_detach_prediction": 1.0
+        },
+        {
+          "kind": "next_gap_path",
+          "hit": true,
+          "step": 5e-06,
+          "analytic": -0.8580048117291486,
+          "finite_difference": -0.8580048116879623,
+          "incorrect_hit_detach_prediction": 1.0
+        },
+        {
+          "kind": "next_gap_path",
+          "hit": false,
+          "step": 1e-05,
+          "analytic": 1.0,
+          "finite_difference": 1.0000000000065512,
+          "incorrect_hit_detach_prediction": null
+        },
+        {
+          "kind": "next_gap_path",
+          "hit": false,
+          "step": 5e-06,
+          "analytic": 1.0,
+          "finite_difference": 1.0000000000065512,
+          "incorrect_hit_detach_prediction": null
+        }
+      ],
+      "gradients": [
+        [
+          [
+            3.6670776684470243
+          ],
+          [
+            -0.08630342756837764
+          ],
+          [
+            1.8929125944854488
+          ]
+        ],
+        [
+          [
+            -1.7094017094017093
+          ],
+          [
+            -0.018580453363062077
+          ],
+          [
+            -1.7257525083612038
+          ]
+        ],
+        0.8736364237538614,
+        [
+          0.37,
+          0.4,
+          0.43000000000000005,
+          0.4600000000000001
+        ]
+      ]
+    },
+    {
+      "name": "domain_and_boundary_rejections",
+      "count": 21,
+      "rows": [
+        {
+          "name": "integer_mark",
+          "error_type": "TypeError",
+          "error": "hit must be a nonempty bool scalar/array"
+        },
+        {
+          "name": "float32_observation",
+          "error_type": "TypeError",
+          "error": "observation must have float64 dtype"
+        },
+        {
+          "name": "nonfinite_observation",
+          "error_type": "ValueError",
+          "error": "observation must be nonempty and finite"
+        },
+        {
+          "name": "zero_observation",
+          "error_type": "ValueError",
+          "error": "hit requires 0<s<clock; survival requires U>0"
+        },
+        {
+          "name": "hit_clock_boundary",
+          "error_type": "ValueError",
+          "error": "hit requires 0<s<clock; survival requires U>0"
+        },
+        {
+          "name": "hit_after_clock",
+          "error_type": "ValueError",
+          "error": "hit requires 0<s<clock; survival requires U>0"
+        },
+        {
+          "name": "float32_physical",
+          "error_type": "TypeError",
+          "error": "initial_gap must have float64 dtype"
+        },
+        {
+          "name": "gap_domain",
+          "error_type": "ValueError",
+          "error": "initial_gap outside the admitted sampler profile"
+        },
+        {
+          "name": "drift_domain",
+          "error_type": "ValueError",
+          "error": "drift outside the admitted sampler profile"
+        },
+        {
+          "name": "sigma_domain",
+          "error_type": "ValueError",
+          "error": "sigma outside the admitted sampler profile"
+        },
+        {
+          "name": "barrier_domain",
+          "error_type": "ValueError",
+          "error": "barrier outside the admitted sampler profile"
+        },
+        {
+          "name": "zero_clock",
+          "error_type": "ValueError",
+          "error": "clock must be a fixed Python F64 float in (0,2]"
+        },
+        {
+          "name": "nonfinite_clock",
+          "error_type": "ValueError",
+          "error": "clock must be a fixed Python F64 float in (0,2]"
+        },
+        {
+          "name": "tensor_clock_type",
+          "error_type": "ValueError",
+          "error": "clock must be a fixed Python F64 float in (0,2]"
+        },
+        {
+          "name": "clock_domain",
+          "error_type": "ValueError",
+          "error": "clock must be a fixed Python F64 float in (0,2]"
+        },
+        {
+          "name": "empty_mark",
+          "error_type": "TypeError",
+          "error": "hit must be a nonempty bool scalar/array"
+        },
+        {
+          "name": "empty_physical",
+          "error_type": "ValueError",
+          "error": "sigma must be nonempty and finite"
+        },
+        {
+          "name": "broadcast_mismatch",
+          "error_type": "ValueError",
+          "error": "shape mismatch: objects cannot be broadcast to a single shape.  Mismatch is between arg 0 with shape (2,) and arg 2 with shape (3,)."
+        },
+        {
+          "name": "huge_survival",
+          "error_type": "ArithmeticError",
+          "error": "image geometry outside F64 range"
+        },
+        {
+          "name": "tiny_hit_time",
+          "error_type": "ArithmeticError",
+          "error": "fixed-clock density intermediate outside F64 profile"
+        },
+        {
+          "name": "tiny_clock",
+          "error_type": "ArithmeticError",
+          "error": "fixed-clock density intermediate outside F64 profile"
+        }
+      ]
+    }
+  ],
+  "random_draws": 0,
+  "sampler_calls": 0,
+  "model_calls": 0,
+  "training_steps": 0,
+  "limits": {
+    "integral_abs": 5e-11,
+    "refinement_abs": 5e-12,
+    "fd_scaled": 2e-08
+  },
+  "source_before": {
+    "source": {
+      "bytes": 5494,
+      "sha256": "bdb5f25cdc8c89f9b239710b9dfdb59dab3881e7b8e842d759724edc11b30386"
+    },
+    "reference": {
+      "bytes": 7663,
+      "sha256": "09195505f4d9d40155e1a52a5fff8b3ab5002c0b17ba14411269dbd9df4228ac"
+    },
+    "verifier": {
+      "bytes": 17759,
+      "sha256": "db0441cd0f597c85a34abff865d420a3d88526bbf6c0da0109d0849ee7f6e435"
+    }
+  },
+  "source_after": {
+    "source": {
+      "bytes": 5494,
+      "sha256": "bdb5f25cdc8c89f9b239710b9dfdb59dab3881e7b8e842d759724edc11b30386"
+    },
+    "reference": {
+      "bytes": 7663,
+      "sha256": "09195505f4d9d40155e1a52a5fff8b3ab5002c0b17ba14411269dbd9df4228ac"
+    },
+    "verifier": {
+      "bytes": 17759,
+      "sha256": "db0441cd0f597c85a34abff865d420a3d88526bbf6c0da0109d0849ee7f6e435"
+    }
+  },
+  "partial": {
+    "normalization_and_stopped_drift": [
+      {
+        "mu": -0.5,
+        "order": 32,
+        "hit": [
+          0.11592748887116981,
+          -0.4061787739434022,
+          0.19812061477171913,
+          0.538259183791215,
+          0.0,
+          0.34132453451597927,
+          0.04899445831142912
+        ],
+        "survival": [
+          0.8840725111288302,
+          0.40617877394340257,
+          -0.19812061477171905,
+          -0.5382591837912166,
+          0.0,
+          0.9245400728761128,
+          0.6630543833466226
+        ],
+        "cdf": 0.11592748887116983,
+        "cdf_derivative": [
+          -0.40617877394340257,
+          0.19812061477171897,
+          0.5382591837912152,
+          0.0
+        ],
+        "cdf_mean_duration": 0.7120488416580517
+      },
+      {
+        "mu": -0.5,
+        "order": 64,
+        "hit": [
+          0.11592748887116984,
+          -0.40617877394340257,
+          0.19812061477171886,
+          0.5382591837912151,
+          0.0,
+          0.3413245345159793,
+          0.04899445831142913
+        ],
+        "survival": [
+          0.8840725111288305,
+          0.40617877394340274,
+          -0.19812061477171908,
+          -0.5382591837912151,
+          0.0,
+          0.924540072876113,
+          0.6630543833466228
+        ],
+        "cdf": 0.11592748887116983,
+        "cdf_derivative": [
+          -0.40617877394340257,
+          0.19812061477171897,
+          0.5382591837912152,
+          0.0
+        ],
+        "cdf_mean_duration": 0.7120488416580518
+      },
+      {
+        "mu": 0.0,
+        "order": 32,
+        "hit": [
+          0.2482130789899236,
+          -0.6306937275171164,
+          0.3309507719865649,
+          0.6306937275171165,
+          0.0,
+          0.4412676959820863,
+          0.106552142738454
+        ],
+        "survival": [
+          0.7517869210100764,
+          0.6306937275171155,
+          -0.3309507719865651,
+          -0.6306937275171155,
+          0.0,
+          0.7505408968997115,
+          0.5638401907575574
+        ],
+        "cdf": 0.24821307898992365,
+        "cdf_derivative": [
+          -0.6306937275171157,
+          0.3309507719865648,
+          0.6306937275171158,
+          0.0
+        ],
+        "cdf_mean_duration": 0.6703923334960112
+      },
+      {
+        "mu": 0.0,
+        "order": 64,
+        "hit": [
+          0.24821307898992365,
+          -0.6306937275171154,
+          0.3309507719865646,
+          0.6306937275171154,
+          0.0,
+          0.4412676959820864,
+          0.10655214273845402
+        ],
+        "survival": [
+          0.7517869210100765,
+          0.6306937275171167,
+          -0.33095077198656436,
+          -0.6306937275171172,
+          0.0,
+          0.7505408968997117,
+          0.5638401907575574
+        ],
+        "cdf": 0.24821307898992365,
+        "cdf_derivative": [
+          -0.6306937275171157,
+          0.3309507719865648,
+          0.6306937275171158,
+          0.0
+        ],
+        "cdf_mean_duration": 0.6703923334960114
+      },
+      {
+        "mu": 0.5,
+        "order": 32,
+        "hit": [
+          0.4397903926417983,
+          -0.7590577872921097,
+          0.42117056484376475,
+          0.47827741072959984,
+          0.0,
+          0.4137165930860194,
+          0.18586870351346202
+        ],
+        "survival": [
+          0.5602096073582017,
+          0.7590577872921096,
+          -0.4211705648437647,
+          -0.4782774107295991,
+          0.0,
+          0.6636628007488486,
+          0.42015720551865127
+        ],
+        "cdf": 0.4397903926417984,
+        "cdf_derivative": [
+          -0.7590577872921095,
+          0.42117056484376497,
+          0.4782774107295995,
+          0.0
+        ],
+        "cdf_mean_duration": 0.6060259090321132
+      },
+      {
+        "mu": 0.5,
+        "order": 64,
+        "hit": [
+          0.4397903926417984,
+          -0.7590577872921097,
+          0.42117056484376497,
+          0.4782774107295995,
+          0.0,
+          0.41371659308601944,
+          0.18586870351346213
+        ],
+        "survival": [
+          0.5602096073582019,
+          0.7590577872921089,
+          -0.4211705648437645,
+          -0.4782774107296002,
+          0.0,
+          0.6636628007488489,
+          0.4201572055186514
+        ],
+        "cdf": 0.4397903926417984,
+        "cdf_derivative": [
+          -0.7590577872921095,
+          0.42117056484376497,
+          0.4782774107295995,
+          0.0
+        ],
+        "cdf_mean_duration": 0.6060259090321133
+      }
+    ],
+    "fixed_observation_and_broadcast": [
+      {
+        "mu": -0.5,
+        "hit": true,
+        "coordinate": 0,
+        "step": 1e-05,
+        "finite_difference": -4.888888888809895,
+        "score": -4.888888888888889
+      },
+      {
+        "mu": -0.5,
+        "hit": true,
+        "coordinate": 0,
+        "step": 5e-06,
+        "finite_difference": -4.888888888920917,
+        "score": -4.888888888888889
+      },
+      {
+        "mu": -0.5,
+        "hit": true,
+        "coordinate": 1,
+        "step": 1e-05,
+        "finite_difference": 1.555555555565746,
+        "score": 1.5555555555555556
+      },
+      {
+        "mu": -0.5,
+        "hit": true,
+        "coordinate": 1,
+        "step": 5e-06,
+        "finite_difference": 1.5555555554325193,
+        "score": 1.5555555555555556
+      },
+      {
+        "mu": -0.5,
+        "hit": true,
+        "coordinate": 2,
+        "step": 1e-05,
+        "finite_difference": 5.925925928385033,
+        "score": 5.925925925925927
+      },
+      {
+        "mu": -0.5,
+        "hit": true,
+        "coordinate": 2,
+        "step": 5e-06,
+        "finite_difference": 5.925925926586472,
+        "score": 5.925925925925927
+      },
+      {
+        "mu": -0.5,
+        "hit": true,
+        "coordinate": 3,
+        "step": 1e-05,
+        "finite_difference": 0.0,
+        "score": 0.0
+      },
+      {
+        "mu": -0.5,
+        "hit": true,
+        "coordinate": 3,
+        "step": 5e-06,
+        "finite_difference": 0.0,
+        "score": 0.0
+      },
+      {
+        "mu": -0.5,
+        "hit": false,
+        "coordinate": 0,
+        "step": 1e-05,
+        "finite_difference": -1.1414180367541604,
+        "score": -1.141418036821743
+      },
+      {
+        "mu": -0.5,
+        "hit": false,
+        "coordinate": 0,
+        "step": 5e-06,
+        "finite_difference": -1.1414180367985693,
+        "score": -1.141418036821743
+      },
+      {
+        "mu": -0.5,
+        "hit": false,
+        "coordinate": 1,
+        "step": 1e-05,
+        "finite_difference": 1.3333333333198638,
+        "score": 1.3333333333333333
+      },
+      {
+        "mu": -0.5,
+        "hit": false,
+        "coordinate": 1,
+        "step": 5e-06,
+        "finite_difference": 1.3333333333420683,
+        "score": 1.3333333333333333
+      },
+      {
+        "mu": -0.5,
+        "hit": false,
+        "coordinate": 2,
+        "step": 1e-05,
+        "finite_difference": -0.8282750367682999,
+        "score": -0.8282750374676249
+      },
+      {
+        "mu": -0.5,
+        "hit": false,
+        "coordinate": 2,
+        "step": 5e-06,
+        "finite_difference": -0.8282750372679003,
+        "score": -0.8282750374676249
+      },
+      {
+        "mu": -0.5,
+        "hit": false,
+        "coordinate": 3,
+        "step": 1e-05,
+        "finite_difference": 0.0,
+        "score": 0.0
+      },
+      {
+        "mu": -0.5,
+        "hit": false,
+        "coordinate": 3,
+        "step": 5e-06,
+        "finite_difference": 0.0,
+        "score": 0.0
+      },
+      {
+        "mu": 0.0,
+        "hit": true,
+        "coordinate": 0,
+        "step": 1e-05,
+        "finite_difference": -3.9999999998929776,
+        "score": -4.0
+      },
+      {
+        "mu": 0.0,
+        "hit": true,
+        "coordinate": 0,
+        "step": 5e-06,
+        "finite_difference": -4.000000000026205,
+        "score": -4.0
+      },
+      {
+        "mu": 0.0,
+        "hit": true,
+        "coordinate": 1,
+        "step": 1e-05,
+        "finite_difference": 1.3333333333420683,
+        "score": 1.3333333333333333
+      },
+      {
+        "mu": 0.0,
+        "hit": true,
+        "coordinate": 1,
+        "step": 5e-06,
+        "finite_difference": 1.3333333332976594,
+        "score": 1.3333333333333333
+      },
+      {
+        "mu": 0.0,
+        "hit": true,
+        "coordinate": 2,
+        "step": 1e-05,
+        "finite_difference": 4.000000001791459,
+        "score": 4.0
+      },
+      {
+        "mu": 0.0,
+        "hit": true,
+        "coordinate": 2,
+        "step": 5e-06,
+        "finite_difference": 4.0000000004924985,
+        "score": 4.0
+      },
+      {
+        "mu": 0.0,
+        "hit": true,
+        "coordinate": 3,
+        "step": 1e-05,
+        "finite_difference": 0.0,
+        "score": 0.0
+      },
+      {
+        "mu": 0.0,
+        "hit": true,
+        "coordinate": 3,
+        "step": 5e-06,
+        "finite_difference": 0.0,
+        "score": 0.0
+      },
+      {
+        "mu": 0.0,
+        "hit": false,
+        "coordinate": 0,
+        "step": 1e-05,
+        "finite_difference": -0.25252914786499936,
+        "score": -0.2525291479328542
+      },
+      {
+        "mu": 0.0,
+        "hit": false,
+        "coordinate": 0,
+        "step": 5e-06,
+        "finite_difference": -0.2525291479149594,
+        "score": -0.2525291479328542
+      },
+      {
+        "mu": 0.0,
+        "hit": false,
+        "coordinate": 1,
+        "step": 1e-05,
+        "finite_difference": 0.6666666666599319,
+        "score": 0.6666666666666666
+      },
+      {
+        "mu": 0.0,
+        "hit": false,
+        "coordinate": 1,
+        "step": 5e-06,
+        "finite_difference": 0.6666666666710341,
+        "score": 0.6666666666666666
+      },
+      {
+        "mu": 0.0,
+        "hit": false,
+        "coordinate": 2,
+        "step": 1e-05,
+        "finite_difference": -2.1616083705655598,
+        "score": -2.161608370800958
+      },
+      {
+        "mu": 0.0,
+        "hit": false,
+        "coordinate": 2,
+        "step": 5e-06,
+        "finite_difference": -2.161608370732093,
+        "score": -2.161608370800958
+      },
+      {
+        "mu": 0.0,
+        "hit": false,
+        "coordinate": 3,
+        "step": 1e-05,
+        "finite_difference": 0.0,
+        "score": 0.0
+      },
+      {
+        "mu": 0.0,
+        "hit": false,
+        "coordinate": 3,
+        "step": 5e-06,
+        "finite_difference": 0.0,
+        "score": 0.0
+      },
+      {
+        "mu": 0.5,
+        "hit": true,
+        "coordinate": 0,
+        "step": 1e-05,
+        "finite_difference": -3.1111111110093677,
+        "score": -3.1111111111111116
+      },
+      {
+        "mu": 0.5,
+        "hit": true,
+        "coordinate": 0,
+        "step": 5e-06,
+        "finite_difference": -3.111111111131492,
+        "score": -3.1111111111111116
+      },
+      {
+        "mu": 0.5,
+        "hit": true,
+        "coordinate": 1,
+        "step": 1e-05,
+        "finite_difference": 1.1111111111183902,
+        "score": 1.1111111111111112
+      },
+      {
+        "mu": 0.5,
+        "hit": true,
+        "coordinate": 1,
+        "step": 5e-06,
+        "finite_difference": 1.1111111110739813,
+        "score": 1.1111111111111112
+      },
+      {
+        "mu": 0.5,
+        "hit": true,
+        "coordinate": 2,
+        "step": 1e-05,
+        "finite_difference": 2.37037037158494,
+        "score": 2.3703703703703707
+      },
+      {
+        "mu": 0.5,
+        "hit": true,
+        "coordinate": 2,
+        "step": 5e-06,
+        "finite_difference": 2.3703703707411705,
+        "score": 2.3703703703703707
+      },
+      {
+        "mu": 0.5,
+        "hit": true,
+        "coordinate": 3,
+        "step": 1e-05,
+        "finite_difference": 0.0,
+        "score": 0.0
+      },
+      {
+        "mu": 0.5,
+        "hit": true,
+        "coordinate": 3,
+        "step": 5e-06,
+        "finite_difference": 0.0,
+        "score": 0.0
+      },
+      {
+        "mu": 0.5,
+        "hit": false,
+        "coordinate": 0,
+        "step": 1e-05,
+        "finite_difference": 0.6363597410186106,
+        "score": 0.6363597409560346
+      },
+      {
+        "mu": 0.5,
+        "hit": false,
+        "coordinate": 0,
+        "step": 5e-06,
+        "finite_difference": 0.636359740990855,
+        "score": 0.6363597409560346
+      },
+      {
+        "mu": 0.5,
+        "hit": false,
+        "coordinate": 1,
+        "step": 1e-05,
+        "finite_difference": 0.0,
+        "score": 0.0
+      },
+      {
+        "mu": 0.5,
+        "hit": false,
+        "coordinate": 1,
+        "step": 5e-06,
+        "finite_difference": 0.0,
+        "score": 0.0
+      },
+      {
+        "mu": 0.5,
+        "hit": false,
+        "coordinate": 2,
+        "step": 1e-05,
+        "finite_difference": -2.606052815168347,
+        "score": -2.6060528152454028
+      },
+      {
+        "mu": 0.5,
+        "hit": false,
+        "coordinate": 2,
+        "step": 5e-06,
+        "finite_difference": -2.6060528152238582,
+        "score": -2.6060528152454028
+      },
+      {
+        "mu": 0.5,
+        "hit": false,
+        "coordinate": 3,
+        "step": 1e-05,
+        "finite_difference": 0.0,
+        "score": 0.0
+      },
+      {
+        "mu": 0.5,
+        "hit": false,
+        "coordinate": 3,
+        "step": 5e-06,
+        "finite_difference": 0.0,
+        "score": 0.0
+      }
+    ],
+    "state_paths_and_broadcast_vjp": [
+      {
+        "kind": "broadcast_vjp",
+        "direction": 0,
+        "step": 1e-05,
+        "analytic": 2.1343397002947557,
+        "finite_difference": 2.134339700265997
+      },
+      {
+        "kind": "broadcast_vjp",
+        "direction": 0,
+        "step": 5e-06,
+        "analytic": 2.1343397002947557,
+        "finite_difference": 2.134339700265997
+      },
+      {
+        "kind": "broadcast_vjp",
+        "direction": 1,
+        "step": 1e-05,
+        "analytic": -1.2556724691605146,
+        "finite_difference": -1.2556724691137333
+      },
+      {
+        "kind": "broadcast_vjp",
+        "direction": 1,
+        "step": 5e-06,
+        "analytic": -1.2556724691605146,
+        "finite_difference": -1.2556724692025512
+      },
+      {
+        "kind": "broadcast_vjp",
+        "direction": 2,
+        "step": 1e-05,
+        "analytic": 0.3236345312317676,
+        "finite_difference": 0.3236345312185307
+      },
+      {
+        "kind": "broadcast_vjp",
+        "direction": 2,
+        "step": 5e-06,
+        "analytic": 0.3236345312317676,
+        "finite_difference": 0.3236345311741218
+      },
+      {
+        "kind": "next_gap_path",
+        "hit": true,
+        "step": 1e-05,
+        "analytic": -0.8580048117291486,
+        "finite_difference": -0.8580048116879623,
+        "incorrect_hit_detach_prediction": 1.0
+      },
+      {
+        "kind": "next_gap_path",
+        "hit": true,
+        "step": 5e-06,
+        "analytic": -0.8580048117291486,
+        "finite_difference": -0.8580048116879623,
+        "incorrect_hit_detach_prediction": 1.0
+      },
+      {
+        "kind": "next_gap_path",
+        "hit": false,
+        "step": 1e-05,
+        "analytic": 1.0,
+        "finite_difference": 1.0000000000065512,
+        "incorrect_hit_detach_prediction": null
+      },
+      {
+        "kind": "next_gap_path",
+        "hit": false,
+        "step": 5e-06,
+        "analytic": 1.0,
+        "finite_difference": 1.0000000000065512,
+        "incorrect_hit_detach_prediction": null
+      }
+    ],
+    "domain_and_boundary_rejections": [
+      {
+        "name": "integer_mark",
+        "error_type": "TypeError",
+        "error": "hit must be a nonempty bool scalar/array"
+      },
+      {
+        "name": "float32_observation",
+        "error_type": "TypeError",
+        "error": "observation must have float64 dtype"
+      },
+      {
+        "name": "nonfinite_observation",
+        "error_type": "ValueError",
+        "error": "observation must be nonempty and finite"
+      },
+      {
+        "name": "zero_observation",
+        "error_type": "ValueError",
+        "error": "hit requires 0<s<clock; survival requires U>0"
+      },
+      {
+        "name": "hit_clock_boundary",
+        "error_type": "ValueError",
+        "error": "hit requires 0<s<clock; survival requires U>0"
+      },
+      {
+        "name": "hit_after_clock",
+        "error_type": "ValueError",
+        "error": "hit requires 0<s<clock; survival requires U>0"
+      },
+      {
+        "name": "float32_physical",
+        "error_type": "TypeError",
+        "error": "initial_gap must have float64 dtype"
+      },
+      {
+        "name": "gap_domain",
+        "error_type": "ValueError",
+        "error": "initial_gap outside the admitted sampler profile"
+      },
+      {
+        "name": "drift_domain",
+        "error_type": "ValueError",
+        "error": "drift outside the admitted sampler profile"
+      },
+      {
+        "name": "sigma_domain",
+        "error_type": "ValueError",
+        "error": "sigma outside the admitted sampler profile"
+      },
+      {
+        "name": "barrier_domain",
+        "error_type": "ValueError",
+        "error": "barrier outside the admitted sampler profile"
+      },
+      {
+        "name": "zero_clock",
+        "error_type": "ValueError",
+        "error": "clock must be a fixed Python F64 float in (0,2]"
+      },
+      {
+        "name": "nonfinite_clock",
+        "error_type": "ValueError",
+        "error": "clock must be a fixed Python F64 float in (0,2]"
+      },
+      {
+        "name": "tensor_clock_type",
+        "error_type": "ValueError",
+        "error": "clock must be a fixed Python F64 float in (0,2]"
+      },
+      {
+        "name": "clock_domain",
+        "error_type": "ValueError",
+        "error": "clock must be a fixed Python F64 float in (0,2]"
+      },
+      {
+        "name": "empty_mark",
+        "error_type": "TypeError",
+        "error": "hit must be a nonempty bool scalar/array"
+      },
+      {
+        "name": "empty_physical",
+        "error_type": "ValueError",
+        "error": "sigma must be nonempty and finite"
+      },
+      {
+        "name": "broadcast_mismatch",
+        "error_type": "ValueError",
+        "error": "shape mismatch: objects cannot be broadcast to a single shape.  Mismatch is between arg 0 with shape (2,) and arg 2 with shape (3,)."
+      },
+      {
+        "name": "huge_survival",
+        "error_type": "ArithmeticError",
+        "error": "image geometry outside F64 range"
+      },
+      {
+        "name": "tiny_hit_time",
+        "error_type": "ArithmeticError",
+        "error": "fixed-clock density intermediate outside F64 profile"
+      },
+      {
+        "name": "tiny_clock",
+        "error_type": "ArithmeticError",
+        "error": "fixed-clock density intermediate outside F64 profile"
+      }
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "schema": "hepta.fixed_clock_score.bounded_engineering.v1",
+  "status": "running",
+  "started_utc": "2026-12-17T18:31:31.211967+00:00",
+  "launcher_python": "3.12.16",
+  "launcher_optimization": 0,
+  "scientific_trials": 0,
+  "limits": {
+    "cpu_count": 1,
+    "nice": 15,
+    "address_space_bytes": 268435456,
+    "cpu_soft_seconds": 8,
+    "cpu_hard_seconds": 9,
+    "wall_seconds": 10,
+    "numeric_threads": 1,
+    "core_bytes": 0,
+    "cleanup_seconds": 2
+  },
+  "timed_out": false,
+  "exit_code": null,
+  "source_before": {
+    "fixed_clock_score.py": {
+      "bytes": 5494,
+      "sha256": "bdb5f25cdc8c89f9b239710b9dfdb59dab3881e7b8e842d759724edc11b30386",
+      "git_blob": "d14a18e3022dd984923c50008966d7bef4dcf47b"
+    },
+    "initial_gap_kernel.py": {
+      "bytes": 7663,
+      "sha256": "09195505f4d9d40155e1a52a5fff8b3ab5002c0b17ba14411269dbd9df4228ac",
+      "git_blob": "607ec103d97a4abb6fa4805a658b5abbfb5fc996"
+    },
+    "verify_fixed_clock_score.py": {
+      "bytes": 17759,
+      "sha256": "db0441cd0f597c85a34abff865d420a3d88526bbf6c0da0109d0849ee7f6e435",
+      "git_blob": "ec1b6801af532029d213313d4e8da1f15e2df54c"
+    },
+    "run_fixed_clock_score_gate.py": {
+      "bytes": 13953,
+      "sha256": "8053b775d99f9b3b2b021f192373aef27f9806dbb9535c76555d82b8e2c03cad",
+      "git_blob": "2c20efbb19f4c7735409ed3b457e6e560b459b9f"
+    }
+  },
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-I",
+    "-B",
+    "/tmp/hepta-fixed-clock-score-20261217-run_01/source_snapshot/run_fixed_clock_score_gate.py",
+    "--child",
+    "/tmp/hepta-fixed-clock-score-20261217-run_01",
+    "0"
+  ],
+  "chosen_cpu": 0
+}
