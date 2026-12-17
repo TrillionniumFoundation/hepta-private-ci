@@ -1,0 +1,70 @@
+{
+  "format_version": 1,
+  "status": "STATIC_SOURCE_RETENTION_WITH_PRODUCTION_SDK_WORKFLOW_REPAIR",
+  "baseline_source_tree": "73a8783df1f74a2dd92ff5791949dc1caac3ec9f",
+  "history_comparison_pr": 8582,
+  "originals": [
+    {
+      "commit": "2b2c7f0b9b010e3d0dceb04bf245efdcec520ee3",
+      "parents": [
+        "a32d73f00cfc292ff1ed4ac5cef958ca9f238020"
+      ],
+      "original_ref": "refs/heads/diagnostic/a32-sdk-capability-native-v2-20261022",
+      "source_disposition": "Four fixed historical SDK diagnostic inputs retained byte-for-byte outside active workflows; the independently applicable SDK cache/error-propagation correction is restored in the current production workflow."
+    }
+  ],
+  "source_files": [
+    {
+      "commit": "2b2c7f0b9b010e3d0dceb04bf245efdcec520ee3",
+      "original_path": ".github/scripts/sdk_diagnostic.py",
+      "original_blob": "aadae33860d5af36bbc22581f4b5f945e72724b1",
+      "bytes": 19986,
+      "sha256": "7a27fdd0267791d8ba87c62bdb4f70aba509a6b9c3f08d02d270bd1acd91e08a",
+      "retained_path": "qualification/main-consolidation/sdk-capability-2b2c7f0b9b01/original/2b2c7f0b9b01/.github/scripts/sdk_diagnostic.py.txt"
+    },
+    {
+      "commit": "2b2c7f0b9b010e3d0dceb04bf245efdcec520ee3",
+      "original_path": ".github/sdk-diagnostic/source.json",
+      "original_blob": "82d8b7420d74d83b21392a6e906c0826f216f0a9",
+      "bytes": 828,
+      "sha256": "055ec2aaa3498af8952fa7ead62067119764d11c85e9d3cab01f8d0e5cf1d9fa",
+      "retained_path": "qualification/main-consolidation/sdk-capability-2b2c7f0b9b01/original/2b2c7f0b9b01/.github/sdk-diagnostic/source.json.txt"
+    },
+    {
+      "commit": "2b2c7f0b9b010e3d0dceb04bf245efdcec520ee3",
+      "original_path": ".github/sdk-diagnostic/tools.json",
+      "original_blob": "15316a81336a0646a16dce60f04cf13ad55ec561",
+      "bytes": 1247,
+      "sha256": "394c568da25bffe4a98e20bf07910a3add13aa9ff3a4ca28acd5f496280881e0",
+      "retained_path": "qualification/main-consolidation/sdk-capability-2b2c7f0b9b01/original/2b2c7f0b9b01/.github/sdk-diagnostic/tools.json.txt"
+    },
+    {
+      "commit": "2b2c7f0b9b010e3d0dceb04bf245efdcec520ee3",
+      "original_path": ".github/workflows/a32-sdk-capability-native-v2.yml",
+      "original_blob": "aa181429224e7c4594ab35c36c4ba142b6835ab2",
+      "bytes": 7004,
+      "sha256": "07d4fde5be7c8634434ea4018b7078ed63a823bc59b4da73a860170de19f47f6",
+      "retained_path": "qualification/main-consolidation/sdk-capability-2b2c7f0b9b01/original/2b2c7f0b9b01/.github/workflows/a32-sdk-capability-native-v2.yml.txt"
+    }
+  ],
+  "production_changes": [
+    {
+      "path": ".github/workflows/sdk.yml",
+      "original_before": "520d5905b1f3b38c8483490df6d2caf1fdd4e9bb",
+      "original_after": "86646d2848b29c76630cb12f132373410f4fa40c",
+      "current_before": "04c1e7f54c8a22bc54e3311b843d40c2bb9b830d",
+      "current_after": "fa5b198b622b0c4b2c2f838132fa4426a7077898",
+      "disposition": "Restore repository-download cache hit handling and propagate failing Bazel cquery status before consuming its output. Preserve current build, lint, test and timeout gates."
+    }
+  ],
+  "disposition_notes": [
+    "The diagnostic script, source/tool manifests and branch-specific workflow describe their original frozen target; their mere retention provides no runtime qualification of the current merge.",
+    "No diagnostic is activated or dispatched, no pinned tool payload is claimed downloaded or verified in this source review.",
+    "The shared Bazel setup action exposes the repository cache path but no cache-hit output; the restored explicit download-cache step provides the cache-hit value without making an unavailable cache skip the build."
+  ],
+  "workflow_activation_authorized": false,
+  "dependency_migration": false,
+  "diagnostic_production_activation": false,
+  "tests_executed": false,
+  "source_reviewed": true
+}
