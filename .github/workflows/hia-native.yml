@@ -96,6 +96,8 @@ jobs:
                  "GIT_CONFIG_VALUE_0": "AUTHORIZATION: basic " + auth,
                  "GIT_CONFIG_KEY_1": "remote.origin.promisor", "GIT_CONFIG_VALUE_1": "true",
                  "GIT_CONFIG_KEY_2": "remote.origin.partialclonefilter", "GIT_CONFIG_VALUE_2": "blob:none"}
+          workspaces = {"operations-claim": "hia-native-original-operations-claim",
+                        "ndu-fixed": "hia-native-original-ndu-fixed"}
           for row in rows:
               subprocess.run(["git", "-C", "source", "fetch", "--no-tags", "--depth=1",
                               "--filter=blob:none", "origin", row["revision"]], check=True, env=env)
@@ -104,13 +106,13 @@ jobs:
               if hashlib.sha256(raw).hexdigest() != row["sha256"]:
                   raise ValueError("historical oracle hash differs")
               if "workspace" in row:
-                  if row["workspace"] != "operations-claim":
+                  if row["workspace"] not in workspaces:
                       raise ValueError("unknown historical workspace")
                   tree = subprocess.check_output(["git", "-C", "source", "rev-parse",
                                                   row["revision"] + "^{tree}"], env=env, text=True).strip()
                   if tree != row["tree"]:
                       raise ValueError("historical workspace tree differs")
-                  directory = Path(os.environ["RUNNER_TEMP"]) / "hia-native-original-operations-claim"
+                  directory = Path(os.environ["RUNNER_TEMP"]) / workspaces[row["workspace"]]
                   subprocess.run(["git", "-C", "source", "worktree", "add", "--detach",
                                   str(directory), row["revision"]], check=True, env=env)
           PY
@@ -165,6 +167,7 @@ jobs:
         run: |
           python3 source/hia/validate.py \
             --operations-original-workspace "${{ runner.temp }}/hia-native-original-operations-claim" \
+            --ndu-original-workspace "${{ runner.temp }}/hia-native-original-ndu-fixed" \
             --output "${{ runner.temp }}/hia-native-${{ github.run_id }}-${{ github.run_attempt }}"
 
       - name: Retain compact qualification evidence

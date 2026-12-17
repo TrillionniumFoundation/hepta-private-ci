@@ -504,13 +504,16 @@ class NduValidationTests(unittest.TestCase):
                           "p.add_argument('--library-dir', required=True)\n"
                           "p.add_argument('--build-profile', required=True)\n"
                           "p.add_argument('--rustc', required=True)\n"
+                          "p.add_argument('--original-workspace', required=True)\n"
                           "p.add_argument('--report', type=Path, required=True)\n"
                           "a = p.parse_args()\n"
                           "a.report.with_suffix('.argv.json').write_text(json.dumps(dict(\n"
                           "    rustc=a.rustc, profile=a.build_profile, library=a.library_dir,\n"
-                          "    report=str(a.report), routing_fixture=True)))\n"
+                          "    report=str(a.report), original=a.original_workspace, routing_fixture=True)))\n"
                           "a.report.write_text(json.dumps(dict(passed=True, skipped=0, native_calls=1)))\n")
         rustc = self.root / "selected-real-compiler-path-fixture"
+        original = self.root / "prepared-ndu-original"
+        original.mkdir()
         data = {"lock": {"revision": "a" * 40}, "owners": [], "link_owners": [],
                 "domain_abi_modules": ["ndu_fixed"], "platform_count": 0, "platform_components": []}
         real_stage = validate.Run.stage
@@ -534,18 +537,51 @@ class NduValidationTests(unittest.TestCase):
                 with patch.object(validate.Run, "stage", stage), \
                      patch.object(validate, "prepare_runtime_support", return_value={}), \
                      patch.object(validate, "owner_tests"):
-                    returned = validate.validate(self.repo, output, self.root / "compiler", None)
+                    returned = validate.validate(self.repo, output, self.root / "compiler", None,
+                                                 ndu_original_workspace=original)
                 capture = output / "reports/ndu_fixed-abi.argv.json"
                 self.assertEqual(returned, 0 if admitted else 1)
                 if admitted:
                     self.assertEqual(json.loads(capture.read_text()), {
                         "rustc": str(rustc), "profile": "current-locked", "library": str(output / "native"),
-                        "report": str(output / "reports/ndu_fixed-abi.json"), "routing_fixture": True})
+                        "report": str(output / "reports/ndu_fixed-abi.json"),
+                        "original": str(original), "routing_fixture": True})
                 else:
                     self.assertFalse(capture.exists())
                     summary = json.loads((output / "summary.json").read_text())
                     gate = next(row for row in summary["stages"] if row["name"] == "ndu_fixed-abi")
                     self.assertEqual((gate["status"], gate["dependencies"]), ("blocked", ["dispatch-original"]))
+
+
+    def test_ndu_original_workspace_cli_routes_and_protects_source(self):
+        original = self.root / "prepared-original"
+        original.mkdir()
+        output = self.root / "cli-output"
+        arguments = ["validate.py", "--repo", str(self.repo), "--output", str(output),
+                     "--ndu-original-workspace", str(original)]
+        with patch.object(sys, "argv", arguments), patch.object(validate, "validate", return_value=0) as gate:
+            self.assertEqual(validate.main(), 0)
+        self.assertEqual(gate.call_args.args[-2:], (None, original.resolve()))
+        self.assertEqual(gate.call_args.args[:2], (self.repo.resolve(), output.resolve()))
+        for index, (option, value) in enumerate((
+            ("--ndu-original-workspace", self.repo),
+            ("--ndu-original-workspace", self.repo / "codex-rs"),
+            ("--output", original / "output"),
+            ("--default-target-dir", original / "default-cache"),
+            ("--native-target-dir", original / "native-cache"),
+        )):
+            with self.subTest(option=option, value=value):
+                attempt = arguments.copy()
+                attempt[attempt.index("--output") + 1] = str(self.root / f"refused-{index}")
+                if option in attempt:
+                    attempt[attempt.index(option) + 1] = str(value)
+                else:
+                    attempt.extend([option, str(value)])
+                with patch.object(sys, "argv", attempt), patch.object(validate, "validate") as gate:
+                    with self.assertRaises(SystemExit) as raised:
+                        validate.main()
+                    self.assertEqual(raised.exception.code, 2)
+                    gate.assert_not_called()
 
 
 if __name__ == "__main__":

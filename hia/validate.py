@@ -464,7 +464,8 @@ def write_nextest_configuration(repo, config, store):
             "store": str(store)}
 
 
-def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=None):
+def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=None,
+             ndu_original_workspace=None):
     run = Run(output)
     if targets:
         run.summary["cargo_targets"] = {key: str(value) for key, value in targets.items()}
@@ -553,6 +554,8 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
             arguments = ["--library-dir", native, "--build-profile", "current-locked"]
             if module == "operations_claim_transition" and original_workspace is not None:
                 arguments.extend(["--original-workspace", original_workspace])
+            if module == "ndu_fixed" and ndu_original_workspace is not None:
+                arguments.extend(["--original-workspace", ndu_original_workspace])
             checks.append((f"{module}-abi", f"test_{module}_abi.py",
                            arguments,
                            "native_calls"))
@@ -659,6 +662,8 @@ def main():
     parser.add_argument("--native-target-dir", type=Path, help="separate external native Cargo cache")
     parser.add_argument("--operations-original-workspace", type=Path,
                         help="prepared historical operations oracle checkout; no current lock substitution")
+    parser.add_argument("--ndu-original-workspace", type=Path,
+                        help="prepared historical NDU oracle checkout; no current lock substitution")
     args = parser.parse_args()
     repo = args.repo.resolve(strict=True)
     if args.list_oracles:
@@ -671,9 +676,11 @@ def main():
         parser.error("--output must be outside the source checkout")
     hepta = args.hepta_root.resolve(strict=True) if args.hepta_root else None
     original = args.operations_original_workspace.resolve(strict=True) if args.operations_original_workspace else None
-    if original and (original.is_relative_to(repo) or repo.is_relative_to(original)
-                     or output.is_relative_to(original)):
-        parser.error("the original oracle workspace must be separate from the current checkout and output")
+    ndu_original = args.ndu_original_workspace.resolve(strict=True) if args.ndu_original_workspace else None
+    originals = [path for path in (original, ndu_original) if path is not None]
+    for path in originals:
+        if path.is_relative_to(repo) or repo.is_relative_to(path) or output.is_relative_to(path):
+            parser.error("the original oracle workspace must be separate from the current checkout and output")
     if hepta and output.is_relative_to(hepta):
         parser.error("--output must be outside the Hepta checkout")
     targets = {mode: (getattr(args, mode + "_target_dir") or output / "cargo" / mode).resolve()
@@ -681,7 +688,7 @@ def main():
     for target in targets.values():
         if target.is_relative_to(repo) or (hepta and target.is_relative_to(hepta)):
             parser.error("Cargo target directories must be outside both source checkouts")
-        if original and target.is_relative_to(original):
+        if any(target.is_relative_to(path) for path in originals):
             parser.error("Cargo target directories must be outside the original oracle workspace")
     if any(targets[a].is_relative_to(targets[b])
            for a, b in (("default", "native"), ("native", "default"))):
@@ -690,7 +697,7 @@ def main():
         output.mkdir(parents=True, exist_ok=False)
     except FileExistsError:
         parser.error("--output already exists; preserve prior attempts and choose a new directory")
-    return validate(repo, output, hepta, args.rustc, targets, original)
+    return validate(repo, output, hepta, args.rustc, targets, original, ndu_original)
 
 
 if __name__ == "__main__":
