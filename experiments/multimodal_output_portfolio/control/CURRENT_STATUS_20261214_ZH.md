@@ -1,6 +1,62 @@
 # 递归 NDU、多输出生成与实际执行：当前状态
 
-## 2026-12-17 13:49 纽约：本轮实际进展
+## 2026-12-17 15:27 纽约：新增源码、理论与首次训练
+
+当前更新基于20:27 UTC附近的实际观测。以下是新增状态；后面的13:49及更早记录按原时点保留。本轮继续主动推导、修复、实验与Git发布，没有创建周期续研任务；外部中断不计主动研究时长，没有宣称已持续20小时或全部缺口闭合。
+
+### 当前结论与主线进度
+
+encoder把输入映射到受控生成初值、再以递归NDU选择生成动作、停止和预算分配，在明确状态、联合转移、外部质量与费用后可以实现。现有代码已打通有限随机算子、策略score、完整收费及若干原生控制接口；自然全模态质量、通用训练优势和全模型最优性仍需实际证据。
+
+最新完成源码审计的main固定为 `67a1b2ad50ae25c87a956fc859de7487fde573db`。相对ce719基线增加47个提交、21文件净变化，相对215ae增加44个提交、15文件净变化；这些变化集中于eval制品、trusted-host holdout、测试、cell-split和监督回收，不构成新的自然多模态生成训练结果。相关13个关键pin已逐件读取，见[主线模态审计](continuation_20261217/current_main_modality_source_audit.json)。原14,255节点/12,586文件全树清点与54源重点审计继续有效于各自固定head；清点不等于对所有文件与分支逐行审完。
+
+### 第一轮真实policy-only训练已触发
+
+新[一次训练入口](global_ndu_20261216/policy_only_training/)已在提交 `75efa615069a17bffe373022acec822e7348e7e3` 触发一次；[run50148127313](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/50148127313)、job154638181071、attempt1，目前queued。queued不是已运行或已取得结果。
+
+冻结范围：
+
+- 147参数中的85策略坐标训练一次，其余62坐标冻结；固定外部one-hot teacher、gamma=1、eta=.7、LR1。
+- 16×32=512训练轨迹；候选持久化后才建立新的评价随机输入。
+- incumbent与candidate各16×64=1024条完整轨迹；另有16次真实static STOP调用，总计划2576次。static不虚构policy调用。
+- 固定源26件/242663B，原inner15件逐项一致；11个CPU wheel全部按原URL/SHA固定，Python3.12.16、NumPy2.4.6、Torch2.14.1+cpu。
+- 原科学300秒、1CPU、1GiB观测RSS拒绝阈值保持；该RSS阈值不称作硬地址空间上限。外层330秒不扩大科学预算。
+- 保存随机输入、完整返回轨迹、梯度、参数、费用、负结果及失败前缀。没有自动重试或通过改seed/样本/阈值选择有利结果。
+
+[执行合同](global_ndu_20261216/policy_only_training/EXECUTION_PROTOCOL_ZH.md)、[资源终审](global_ndu_20261216/policy_only_training/actions_runtime_independent_review.json)、[科学范围终审](global_ndu_20261216/policy_only_training/actions_scientific_scope_independent_review.json)已推送。目标是首次实际训练与fresh评价，不把完成运行等同净收益；原数值误差条件未知时accepted仍为false。
+
+### 新的数学与真实媒体接口结论
+
+| 已发表推进 | 具体结论 | 仍待解决 |
+| --- | --- | --- |
+| [teacher控制非平凡性](global_ndu_20261216/policy_only_training/TEACHER_CONTROL_NONTRIVIALITY_ZH.md) | 冻结外部目标后，存在先target refine、再收费STOP的可测控制；相对真实static STOP的理想CE余量大于397712507/32000000000 | 这个确定witness不直接属于当前bounded softmax类；不是一次SGD的收益证明 |
+| [策略类动作泄漏](global_ndu_20261216/policy_only_training/POLICY_CLASS_LEAKAGE_ZH.md) | logits=1.5*tanh时，五动作状态对任何指定动作的偏离概率至少4/(exp(3)+4)，约16.6075%；不能靠放大raw权重消除 | 新teacher受限85维类的真实最优值与首次更新收益 |
+| [全局policy-only光滑性](global_ndu_20261216/policy_only_training/POLICY_ONLY_GLOBAL_SMOOTHNESS_ZH.md) | 固定物理law和完整费用下，score鞅给无参数维数因子的梯度/Hessian界；当前teacher可用更紧payoff幅宽 | LR1不在给出的统一充分步长界内；这不是对LR1失败的证明，统计/数值梯度误差也未由此关闭 |
+| [原轨迹梯度重建](global_ndu_20261216/policy_only_training/TRACE_SCORE_RECONSTRUCTION_ZH.md) | 固定history只累计一次selected policy score，显式STOP计一次；不重复加物理law score | 实际训练制品未取得，尚无该轮后验数值结果 |
+| [真实媒体动作合同](continuation_20261217/REAL_MEDIA_ACTION_CONTRACT_ZH.md) | 已读官方MUNI固定9文件：raw encoders、feature生成器、renderer必须分别计费；audio feature是一次MMSE backbone，不是audio flow；所查配置无video route | 真实下游质量/费用误差、自然生成与视频实现 |
+| [最新方法源与取舍](continuation_20261217/METHODS_UPDATE_ZH.md) | 按正式MUNI、MPCFlow等作者来源区分共享latent、测试时控制和额外solver成本 | 引入新论文不替代本项目真实持出收益 |
+
+MUNI官方固定head581bcab的171节点清点不是全仓逐行审阅；本次完整读取9个关键文件。对随机最终decoder，正确终端值应保留质量、decoder费用与各模态的共同随机性。若同一可达终端集合上真实/代理终端值统一差不超过epsilon，且代理控制delta次优，则真实regret不超过2epsilon+delta；尚未测得这个统一epsilon，8张图的cosine不能充当它。
+
+### HIA当前能力已经重新核实
+
+[最新HIA源码与CI审计](continuation_20261217/hia_current_main_capabilities/)绑定Hepta main8e31166与runtime main4c68a0c。当前语言清点为**16种类型、54个操作**；v9缓冲区接口、5种Core目标后端和相关真实CI均有具体来源。已经验证的原生整数预算、STOP、准入和账本核可以继续使用。
+
+当前所查语言/ABI未提供已准入的F64 exp/log/erfc、tensor/GPU和autodiff接口；binary64转换不能代称这些数学算子。Hepta工具表12项、runtime工具表11项存在hia_slot_status缺项，已记录。成功的历史exact-pair CI对应另一个runtime head，不能代称当前两仓配对部署已通过。
+
+### 工程原件、执行资源和剩余阻断
+
+[原priority接口run50141019854](continuation_20261217/step_projection_recovery/priority_transport/results/actions_50141019854/)实际完成：仓库fmt、依赖安装、scoped接口step、inventory和upload成功；I1–I5 integration step失败。原job完整日志已推，内层具体失败还须原ZIP中的receipt/verification/stderr定位。不能把失败概括成所有I1–I5 case均失败，也不能只凭step成功代替scope原件复核。
+
+原ZIP为2794076B、SHA256 0b1c9674d422d015094729220d4905c05aab849d9c6224e15e07d0e4b520ceed。Mac正常reader实际exit1，原回执显示网络timeout；未重跑gate。AI MAX正常metadata读取已成功，但随后一次替代artifact读取launch_unknown，原目录缺失；正常retire-unobserved已设置future fence，历史执行仍unknown。该替代请求还误用了已过期的转存URL，root已记录遗漏；URL过期不解释launch_unknown，也不证明ZIP损坏。正在准备GitHub内部只读取原artifact的通道。
+
+ROG原ENOSPC和两条未知source-stage/容量身份仍分别保留，未改权限、journal或旧任务历史。Mac正常Python3.9.6和HeptaRuntime程序已发现，两个常见安装位置没有hepta-compute；AI MAX正常Python3.14.4与约7.97GB可用空间已实读，两个常见位置也没有该CLI。这些位置观察不证明全机未安装。desktop/pocket4本次正常health失败，未尝试账号或网络绕行。原Kaggle三个HTTP_ERROR和Colab assignments=[]仍是各自原时点观测，没有被编造成新的云分配。
+
+正在并行推进：取回priority失败原件并只修复具体原因；完成首次teacher训练及原件后验；在明确的自然资产/依赖准入下完成36计划；进一步证明受限控制类与实际浮点程序的目标关系。原Colab缺失529MB科学数据、真实自然质量、联合OOD、Hepta相对强基线优势、一般NDU及HIA完整张量执行仍开放。每项按自己的证据关闭，不以累计通过的工程检查数替代原目标。
+
+## 2026-12-17 13:49 纽约：较早状态快照
+
+以下保留当时内容。与上述新增观察冲突时，以各自更晚且对应同一对象的原始证据为准。
 
 状态整理时间：2026-12-17 18:49:29 UTC。one-hit/clock修复后的六组、优先传输八组、自然发布十二例、fixed-clock联合score四组均已实际通过并完整推送；各自原失败与适用范围保留。首命中联合score、reset路径、moving-clock边界及Fisher界已推导。MUNI完整权重已恢复并核SHA，但自然36计划尚未执行。原19源staging与一次后续只读容量检查均启动未知；正常文件写入已明确返回ENOSPC，尚无statvfs/inode结果或历史因果定位。主工作区又报告offline，文字推导、源码静审与Git发布继续；外部中断不计主动研究，未声明20小时或全部缺口完成。
 
