@@ -326,6 +326,6 @@ fn compaction_reports_expiry_without_manufacturing_vault_deletion() {
         retained.encrypted_reference.as_deref(),
         Some("vault://tenant/request-1")
     );
-    assert_eq!(retained.ciphertext_digest.as_deref(), Some(&"c".repeat(64)));
+    assert_eq!(retained.ciphertext_digest, Some("c".repeat(64)));
     assert_eq!(retained.encryption_key_id.as_deref(), Some("kms-key-1"));
 }
