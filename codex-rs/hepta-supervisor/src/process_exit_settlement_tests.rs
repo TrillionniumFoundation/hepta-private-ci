@@ -580,3 +580,61 @@ fn pending_exit_rejects_control_effects_without_consuming_restart_budget()
     assert_eq!(fixture.supervisor.tick(fixture.now), TickReport::default());
     Ok(())
 }
+
+#[test]
+fn exhausted_restart_fault_is_retained_until_unix_exit_cleanup_finishes()
+-> Result<(), SupervisorError> {
+    let fleet = TestFleet::new()?;
+    let control = FakeControl::default();
+    let now = Instant::now();
+    let mut config = config();
+    config.restart_max_attempts = 1;
+    let (mut supervisor, report) = Supervisor::recover(
+        fleet.registry.clone(),
+        control.driver(),
+        config.clone(),
+        now,
+    )?;
+    assert_eq!(report, TickReport::default());
+    supervisor.start_release(
+        &fleet.first,
+        admitted_release(&fleet, &fleet.first, "exhausted-exit-restart")?,
+        now,
+    )?;
+    control.set_healthy(&fleet.first);
+    assert_eq!(supervisor.tick(now), TickReport::default());
+    let record = fleet.registry.load_agent(&fleet.first)?;
+    let root = record.layout.run_root();
+    crate::restart_budget::claim_restart(
+        root,
+        config.restart_max_attempts,
+        config.restart_window,
+        config.restart_backoff_base,
+    )
+    .expect("seed consumed restart");
+    crate::restart_budget::complete_restart(root).expect("consume first claim");
+    let expected = SupervisorError::RestartBudgetExhausted(fleet.first.clone()).to_string();
+    let counts = control.counts(&fleet.first);
+    control.set_exit(&fleet.first);
+    let blocked = crate::durability::with_qualification_fault(
+        "process_lease.directory_sync",
+        std::io::ErrorKind::Other,
+        || supervisor.tick(now),
+    );
+    assert_eq!(blocked.faults.len(), 1);
+    assert_ne!(blocked.faults[0].message, expected);
+    let retained = supervisor.snapshot(&fleet.first).expect("retained owner");
+    assert!(retained.active);
+    assert!(!retained.healthy);
+    let settled = supervisor.tick(now);
+    assert_eq!(settled.faults.len(), 1);
+    assert_eq!(settled.faults[0].agent_id, fleet.first);
+    assert_eq!(settled.faults[0].message, expected);
+    assert_eq!(supervisor.tick(now), TickReport::default());
+    let retired = supervisor.snapshot(&fleet.first).expect("settled owner");
+    assert!(!retired.active);
+    assert!(!retired.restart_pending);
+    assert_eq!(control.counts(&fleet.first), counts);
+    assert_eq!(control.spawn_count(&fleet.first), 1);
+    Ok(())
+}
