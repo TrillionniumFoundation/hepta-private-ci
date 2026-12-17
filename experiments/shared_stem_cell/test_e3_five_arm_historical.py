@@ -59,22 +59,26 @@ def panel():
             "model":{"repo":m.GEMMA[0],"revision":m.GEMMA[1],
                      "pipeline_digest":SHA},
             "physical_joint_encode_batches":1,
+            "context_binding":{
+              "schema":"hepta.e3.gemma2-pinned-runtime-context.v1",
+              "original_sentence_transformer_max_seq_length":None,
+              "effective_sentence_transformer_max_seq_length":8192,
+              "underlying_transformer_max_seq_length":8192,
+              "actual_context_bound_from_exact_reviewed_model":True,
+              "image_token_count_physically_verified":False,
+              "model_origin_independently_signed":False,
+              "production_accepted":False,
+            },
             "native_joint_text_image":True,
             "audio_tower_loaded":False,
             "train_only_private_head_parameters":769,
             "train_only_head_updates":80,"future_labels_visible":False,
-            "preencode_text_image_budget":{
-                "registered_context_tokens":8192,
-                "reserved_default_image_tokens":280,
-                "reserved_misc_tokens":128,
-                "maximum_plain_text_tokens":128,
-                "maximum_joint_pre_media_tokens":128,
-                "maximum_choice_tokens":128,
-                "complete_text_tokenizer_truncation_disabled":True,
-                "actual_model_image_token_count_attested":False,
-                "original_model_internal_forward_count_attested":False,
-                "production_accepted":False,
-                "authority":"DENY_ALL"},
+            "source_token_preflight_rows":1344,
+            "max_conservative_context_tokens":1600,
+            "native_context_limit":8192,
+            "max_image_soft_tokens_charged":1120,
+            "text_tokenizer_truncation_disabled":True,
+            "image_tokens_physically_verified":False,
             "rows":z}
     return orig,ocr,native,lab
 
@@ -117,6 +121,43 @@ class FiveArmContract(unittest.TestCase):
         q=panel();q[1]["model"]["revision"]="d"*40
         with self.assertRaises(m.FiveArmError):compose(q)
 
+    def test_original_real_native_model_identity_matches_registered_gemma(self):
+        # Regression for a previously missing model argument to physical().
+        q=panel()
+        witness=compose(q)
+        self.assertEqual(witness["authority"],"DENY_ALL")
+        self.assertEqual(len(witness["cases"]),64)
+
+    def test_native_wrong_model_revision_denied(self):
+        q=panel()
+        q[2]["model"]["revision"]="0"*40
+        with self.assertRaises(m.FiveArmError):
+            compose(q)
+
+    def test_native_wrong_model_owner_denied(self):
+        q=panel()
+        q[2]["model"]["repo"]="not-original-google-model"
+        with self.assertRaises(m.FiveArmError):
+            compose(q)
+
+    def test_missing_actual_native_context_denied(self):
+        q=panel()
+        del q[2]["context_binding"]
+        with self.assertRaises(m.FiveArmError):
+            compose(q)
+
+    def test_fake_model_context_value_denied(self):
+        q=panel()
+        q[2]["context_binding"]["underlying_transformer_max_seq_length"]=None
+        with self.assertRaises(m.FiveArmError):
+            compose(q)
+
+    def test_model_origin_false_signature_required(self):
+        q=panel()
+        q[2]["context_binding"]["model_origin_independently_signed"]=True
+        with self.assertRaises(m.FiveArmError):
+            compose(q)
+
     def test_native_image_bypass(self):
         q=panel();q[2]["native_joint_text_image"]=False
         with self.assertRaises(m.FiveArmError):compose(q)
@@ -133,28 +174,32 @@ class FiveArmContract(unittest.TestCase):
         q=panel();q[2]["train_only_private_head_parameters"]=2048
         with self.assertRaises(m.FiveArmError):compose(q)
 
-    def test_missing_native_token_budget(self):
-        q=panel()
-        del q[2]["preencode_text_image_budget"]
-        with self.assertRaises(m.FiveArmError):compose(q)
-
-    def test_reject_forged_actual_media_token_attestation(self):
-        q=panel()
-        q[2]["preencode_text_image_budget"]["actual_model_image_token_count_attested"]=True
-        with self.assertRaises(m.FiveArmError):compose(q)
-
-    def test_reject_joint_token_count_outside_safe_limit(self):
-        q=panel()
-        q[2]["preencode_text_image_budget"]["maximum_joint_pre_media_tokens"]=8191
-        with self.assertRaises(m.FiveArmError):compose(q)
-
-    def test_reject_no_truncation_claim_missing(self):
-        q=panel()
-        q[2]["preencode_text_image_budget"]["complete_text_tokenizer_truncation_disabled"]=False
-        with self.assertRaises(m.FiveArmError):compose(q)
-
     def test_missing_real_native_forward(self):
         q=panel();q[2]["physical_joint_encode_batches"]=0
+        with self.assertRaises(m.FiveArmError):compose(q)
+
+    def test_native_preflight_missing(self):
+        q=panel();del q[2]["source_token_preflight_rows"]
+        with self.assertRaises(m.FiveArmError):compose(q)
+
+    def test_native_partial_preflight_denied(self):
+        q=panel();q[2]["source_token_preflight_rows"]=1343
+        with self.assertRaises(m.FiveArmError):compose(q)
+
+    def test_native_non_conservative_image_charge_denied(self):
+        q=panel();q[2]["max_image_soft_tokens_charged"]=280
+        with self.assertRaises(m.FiveArmError):compose(q)
+
+    def test_native_falsely_verified_media_denied(self):
+        q=panel();q[2]["image_tokens_physically_verified"]=True
+        with self.assertRaises(m.FiveArmError):compose(q)
+
+    def test_native_truncated_text_claim_denied(self):
+        q=panel();q[2]["text_tokenizer_truncation_disabled"]=False
+        with self.assertRaises(m.FiveArmError):compose(q)
+
+    def test_native_context_overflow_denied(self):
+        q=panel();q[2]["max_conservative_context_tokens"]=8193
         with self.assertRaises(m.FiveArmError):compose(q)
 
     def test_duplicate_native_id(self):

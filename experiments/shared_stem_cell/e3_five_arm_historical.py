@@ -138,36 +138,35 @@ def compose(original, ocr, native, *, original_sha, ocr_sha, native_sha):
            native.get("source_sha256") == source_sha,
            "not the exact shared ScienceQA source set")
     ocr_rows = physical(ocr, OCR, GRANITE, "physical_granite_forward_batches")
-    native_rows = physical(native, NATIVE, "physical_joint_encode_batches")
+    native_rows = physical(native, NATIVE, GEMMA, "physical_joint_encode_batches")
     demand(ocr.get("ocr_engine") == "tesseract" and
            type(ocr.get("physical_ocr_calls")) is int and
            ocr["physical_ocr_calls"] == 192,
            "no real OCR of complete shared source")
+    context=native.get("context_binding")
+    demand(type(context) is dict and
+           context.get("schema") == "hepta.e3.gemma2-pinned-runtime-context.v1" and
+           context.get("effective_sentence_transformer_max_seq_length") == 8192 and
+           context.get("underlying_transformer_max_seq_length") == 8192 and
+           context.get("actual_context_bound_from_exact_reviewed_model") is True and
+           context.get("image_token_count_physically_verified") is False and
+           context.get("model_origin_independently_signed") is False and
+           context.get("production_accepted") is False,
+           "original Gemma2 runtime 8192 context not actually bound")
     demand(native.get("native_joint_text_image") is True and
            native.get("audio_tower_loaded") is False and
            native.get("train_only_private_head_parameters") == 769 and
            native.get("train_only_head_updates") == 80 and
-           native.get("future_labels_visible") is False,
+           native.get("future_labels_visible") is False and
+           type(native.get("source_token_preflight_rows")) is int and
+           native["source_token_preflight_rows"] == 1344 and
+           type(native.get("max_conservative_context_tokens")) is int and
+           1 <= native["max_conservative_context_tokens"] <= 8192 and
+           native.get("native_context_limit") == 8192 and
+           native.get("max_image_soft_tokens_charged") == 1120 and
+           native.get("text_tokenizer_truncation_disabled") is True and
+           native.get("image_tokens_physically_verified") is False,
            "native multimodal evaluation/Head training not qualified")
-    # Text-only tokenizer counts are bounded before model.encode, but actual
-    # image-patch/token use remains non-attested. Reject invented media attestations.
-    budget = native.get("preencode_text_image_budget")
-    demand(type(budget) is dict and
-           budget.get("registered_context_tokens") == 8192 and
-           budget.get("reserved_default_image_tokens") == 280 and
-           budget.get("reserved_misc_tokens") == 128 and
-           budget.get("complete_text_tokenizer_truncation_disabled") is True and
-           budget.get("actual_model_image_token_count_attested") is False and
-           budget.get("original_model_internal_forward_count_attested") is False and
-           budget.get("production_accepted") is False and
-           budget.get("authority") == "DENY_ALL",
-           "no authenticated native text preforward truncation preflight")
-    for key, reserved in (("maximum_plain_text_tokens", 128),
-                          ("maximum_joint_pre_media_tokens", 408),
-                          ("maximum_choice_tokens", 128)):
-        count = budget.get(key)
-        demand(type(count) is int and 0 < count <= 8192-reserved,
-               "native token count outside original no-truncation budget: " + key)
     refs = original.get("predictions")
     demand(type(refs) is list and len(refs) == 64, "original paired heldout missing")
     result, ids = [], set()
