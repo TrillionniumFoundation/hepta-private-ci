@@ -43,8 +43,14 @@ codex-hepta-infer-core = { path = "../hepta-infer-core" }
 sha2 = { workspace = true }
 
 [dev-dependencies]
+codex-hepta-cognitive-types = { path = "../hepta-cognitive-types" }
+codex-hepta-learning-ledger = { path = "../hepta-learning-ledger" }
+codex-hepta-memory = { workspace = true }
+codex-hepta-memory-retrieval = { path = "../hepta-memory-retrieval" }
 codex-utils-cargo-bin = { workspace = true }
 core_test_support = { workspace = true }
+pretty_assertions = { workspace = true }
 tokio = { workspace = true, features = ["process"] }
+wiremock = { workspace = true }
 
 codex-app-server-client = { workspace = true, features = ["test-support"] }

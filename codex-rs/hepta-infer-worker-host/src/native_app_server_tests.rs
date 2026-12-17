@@ -558,7 +558,7 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
     } else {
         codex_utils_cargo_bin::cargo_bin("codex")?
     };
-    let host = CognitiveTestHost::start(
+    let mut host = CognitiveTestHost::start(
         root,
         agent_id,
         MODEL,
@@ -875,7 +875,11 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
     drop(reopened);
     let _ = std::fs::remove_file(&journal);
     issuer.await??;
+    // Reuse this real host: the process-wide Codex home cannot be rebound to a
+    // second temporary host. Original legacy-context checks above stay intact.
+    let retrieval = super::retrieval_learning_tests::exercise(&mut host, &server).await?;
     host.shutdown().await;
+    retrieval.verify_closed()?;
     Ok(())
 }
 
