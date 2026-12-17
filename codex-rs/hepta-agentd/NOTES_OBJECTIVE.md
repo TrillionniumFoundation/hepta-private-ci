@@ -20,7 +20,8 @@ independent Current cut, binds the protected checkpoint, and only then creates
 one original writer and read side. The receipt and fixed-peer transport are
 deployment inputs; this factory does not create a Current witness or issuer.
 
-Attach the real Session Notes handoff with `host.attach_notes_from_session`,
+Attach the real Session Notes handoff with
+`host.attach_notes_from_session_with_observer`,
 register that returned target and the frozen profile with `with_notes_objective`,
 and install the same `Arc<AgentdProductionWriterHost>` using
 `with_production_writer_host`. Construct `original_objective_sender` with the
@@ -30,6 +31,28 @@ and grant provider, and starts the original operation reconciler. No additional
 HOS2 destination or parallel SQLite owner is required. The trusted typed desktop
 listener must run in this host process and retain this same writer and sender;
 opening another writable database owner in the listener is not this composition.
+
+The handoff also returns `AgentdNotesDocumentObserver`. On its bounded blocking
+worker, the trusted compiler calls `observe_document()` immediately before a new
+operation. This reads the same fixed target's actual revision and text digest
+through the existing private recovery channel, using a fresh random response
+nonce. A pending receipt or failed read must stop compilation until the original
+owner reconciles it; neither UI-supplied revisions nor a local counter replace
+the observation. Local edits after the read remain protected by the application's
+atomic predecessor comparison. The observer cannot dispatch effects, retire
+receipts or issue authority, and the old two-endpoint handoff remains unchanged.
+
+If the reopened application retains an older incarnation's pending receipt,
+call `host.attach_previous_notes_recovery(&observer)` on the trusted worker
+before installing the host. Nonce-bound discovery uses the same recovery
+endpoint. The original writer validates the exact prior operation, owner,
+payload, destination and applied receipt before attaching one restricted
+recovery target. Its descriptor has no effect endpoint, and it is excluded
+from dispatch and grant-provider registration. The original reconciler records
+terminal source evidence before issuing the existing exact retirement permit.
+Until retirement succeeds the current application continues to refuse new
+external edits. Missing or inconsistent source evidence never authorizes a
+reset, re-execution, or migration of the previous application identity.
 
 Before signing Objective ingress, the trusted compiler must prepare the exact
 original `OperationIntentV1` and payload with the installed writer. Its
