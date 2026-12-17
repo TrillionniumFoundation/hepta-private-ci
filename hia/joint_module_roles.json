@@ -1203,6 +1203,26 @@
               "path": "codex-rs/hepta-ndu"
             }
           ]
+        },
+        {
+          "package": "codex-hepta-control-plane",
+          "path": "codex-rs/hepta-control-plane",
+          "via": [
+            {
+              "package": "codex-hepta-ndu",
+              "path": "codex-rs/hepta-ndu"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-intelligence",
+          "path": "codex-rs/hepta-intelligence",
+          "via": [
+            {
+              "package": "codex-hepta-ndu",
+              "path": "codex-rs/hepta-ndu"
+            }
+          ]
         }
       ],
       "raw_abi_gate": "test_ndu_pareto_abi.py",
@@ -1263,6 +1283,58 @@
       "source_revision": "4ee3466e9dcb08932f01bda511903a9e939ccd79",
       "source_git_blob": "ba9607bbfd602a985e4afa94c40c58e1536664c9",
       "source_sha256": "db6d4370ff078e5c0879dcfa477cb307dff0c338489f926162bd860da52805ae"
+    },
+    {
+      "module": "ndu_scalarization",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/ndu_scalarization.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing evaluate_candidates_with_policy scalarization after the original identifier normalization and weight-count check. Native weight validation, full-width signed Q32 ties-to-even weighted accumulation, completed-candidate prefix and winner/tie decision. The typed owner preserves original errors, uncompleted score payloads, receipt digests, state ownership and every external effect.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-ndu",
+          "path": "codex-rs/hepta-ndu"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-ndu",
+              "path": "codex-rs/hepta-ndu"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-control-plane",
+          "path": "codex-rs/hepta-control-plane",
+          "via": [
+            {
+              "package": "codex-hepta-ndu",
+              "path": "codex-rs/hepta-ndu"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-intelligence",
+          "path": "codex-rs/hepta-intelligence",
+          "via": [
+            {
+              "package": "codex-hepta-ndu",
+              "path": "codex-rs/hepta-ndu"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_ndu_scalarization_abi.py",
+      "source_revision": "62a0aeab45c1d9ec8219f28a147928db8f118b93",
+      "source_git_blob": "c5889445c13e2e1501b0eac811dd21d4c4315825",
+      "source_sha256": "a018b5e68e8329c47955d7b9ad6d971cb8a18d0365b72dd68db9abc281586df9"
     }
   ],
   "platform_components": [

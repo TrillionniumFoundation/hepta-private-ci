@@ -28,8 +28,11 @@ use crate::evaluation_digest::EvaluationDigestInput;
 use crate::evaluation_digest::digest_evaluation;
 use crate::evaluation_digest::digest_profile;
 use crate::evaluation_digest::push_axis_values;
+#[cfg(feature = "hia-native")]
+use crate::scalarization_native::score_frontier;
 #[cfg(not(feature = "hia-native"))]
 use crate::scoring::pareto_frontier;
+#[cfg(not(feature = "hia-native"))]
 use crate::scoring::score_frontier;
 
 const MAX_CONTRIBUTIONS: usize = 4096;
