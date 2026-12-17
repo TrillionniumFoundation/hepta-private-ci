@@ -24,6 +24,7 @@ encoder 将多模态输入转为受控生成过程的初值，再用递归 NDU �
 | 有限二阶矩方差定理 | [证明和 36 组实际结果](global_ndu_20261216/controlled_ce_variance/README.md) | `1/M` 方差加几何阶数截断误差；包含梯度无界但二阶矩有限的解析 oracle |
 | Fisher 到神经梯度矩条件 | [新接合推导](global_ndu_20261216/controlled_ce_variance/FISHER_TO_K2_ZH.md) | 复用旧 compact 证明，显式保留神经 Jacobian、trajectory score 与 STOP 条件 |
 | frozen reset law 的一阶 Torch bridge | [实际 CPU 验收](continuation_20261216/torch_engineering_observed.json) | 8 组全通过，包含参数/广播梯度、极小 eta、拒绝非法域；不是完整神经训练已接通 |
+| Merton 条件高斯特例与同矩反例 | [推导和完整高精度结果](global_ndu_20261216/merton_gaussian_ce/README.md)，05:19 UTC 实际 ROG oracle 两例通过 | 明确精确 QP 的条件，以及均值方差相同仍有不同最优组合的非高斯情形 |
 | 原科学任务的结果回收验证 | [v3](neural/step_projection/transport_20261216/README_ZH.md)、[provider-cache](neural/step_projection/transport_20261216/provider_cache/README.md) | 15 与 19 组工程测试通过；明确区分数据完整性、router collection 与云资源释放 |
 
 有限优化例子的目标为 `J(theta)=.4 theta+.1 theta^3-theta^2`，其唯一真最优为 `0.20638949345104696`。same-batch 固定点约 `0.2319748181`，cross-fit 约 `0.2131000614`，两者真实目标损失分别约 `6.1240268e-4` 和 `4.2213281e-5`。每个更新实际调用新的有限矩核，所有轨迹都保留；这是有限机制验证，不能换算为自然媒体训练收益。

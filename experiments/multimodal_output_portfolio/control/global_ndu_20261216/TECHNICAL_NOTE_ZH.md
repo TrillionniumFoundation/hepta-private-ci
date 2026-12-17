@@ -539,6 +539,14 @@ H(a)=a-a^2/2-2a^3,\qquad a\in[0,1].
 若只走 \(a=1/4\)，真实增益为 \(3/16>0\)，三阶 Taylor 误差界为
 \(\|H'''\|a^3/6=1/32\)，且在本例取到等号。一般需要 trust region、充分下降/上升判定或已验证的余项界；局部 first-order safety、当前 Hessian 和 AdamW 候选方向的半空间投影都不能单独保证有限训练步效果。
 
+### 一个能精确求解的条件高斯终端子问题
+
+若固定条件状态下的质量增量为 `R_alpha=mu^T alpha+alpha^T epsilon-c(alpha)`，且动作选择先于噪声、`epsilon~N(0,Sigma)` 的 law 不随动作改变，则 entropic CE 精确等于 `mu^T alpha-c(alpha)-eta*alpha^T Sigma alpha/2`。凸成本与凸可行域给凹优化；二次成本才进一步给精确 QP。适当紧性/强制性保证最优存在，严格曲率条件可保证唯一性。奇异 PSD 协方差不妨碍公式成立。
+
+在相同仿射模型中，非高斯固定 law 的 Hessian 为 `-Hessian(c)-eta*Cov_tilt(epsilon)`，仍可凹；一般风险项由整个 log-Laplace 函数决定。固定 `mu=.6, eta=1, alpha∈[0,1]` 的两种均值 0、方差 1 噪声给出不同真最优：`±1` 等概率的最优为 `log 2≈.69314718`，`{-sqrt3,0,+sqrt3}` 概率 `{1/6,2/3,1/6}` 的最优约 `.60351564`。仅按均值方差选择 `.6`，真实 CE 损失分别约 `.00288004` 与 `.00000601037`。
+
+[完整推导、闭式解与实际高精度验证](merton_gaussian_ce/README.md) 已保留。2026-12-17 05:19 UTC 的 ROG Python 3.14.4 标准库工程执行只耗 oracle 0.0617 秒、单 CPU、无训练；完整 JSON 与源码哈希绑定。这个精确特例没有把一般 NDU 改为 CE，也不把无界高斯 profile 套入上文的有界奖励截断定理。
+
 ## 9. 训练与推理的工程架构
 
 训练阶段可以先用各模态合适的监督、重建、语言建模或 flow/diffusion 目标获得有用的 encoder / decoder，再在已经定义的联合任务效用下做 NDU 控制学习。这不要求四模态 decoder 使用相同输出空间；要求它们共享可追踪状态、联合随机性、预算和评价接口。
