@@ -41,6 +41,14 @@ impl ProductionDurableWriter {
     ) -> Result<ProductionDispatchReceipt, ProductionWriterError> {
         self.verify_authority().await?;
         self.validate_queued_receipt(&receipt)?;
+        let target_entry = target.protected_entry();
+        if self.store.commit_gate.is_managed() {
+            target_entry.require_compatible(
+                &self.store,
+                target.destination_id(),
+                &receipt.topic,
+            )?;
+        }
         let durable_operation = self
             .lease
             .verify_operation_dispatch_binding(&receipt.occurrence_key, target.destination_id())
@@ -192,6 +200,10 @@ impl ProductionDurableWriter {
                 .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
         }
 
+        let bound_entry = self
+            .begin_bound_effect_entry(&entered_claim, &request, &dispatch_claim_event_id)
+            .await?;
+
         // Then consume the single-use grant and revalidate it immediately at
         // target entry. If either check fails before the adapter is entered we
         // know no external effect happened. HOS2 retains an internal proof
@@ -200,6 +212,9 @@ impl ProductionDurableWriter {
         let token = match final_use.claim(signed, expected) {
             Ok(token) => token,
             Err(error) => {
+                if let Some(entry) = bound_entry {
+                    entry.release().await?;
+                }
                 if request.topic == crate::HOS2_INSTALL_TOPIC_V1
                     && inherited_from_generation.is_none()
                 {
@@ -240,11 +255,24 @@ impl ProductionDurableWriter {
                 return Err(ProductionWriterError::FinalUse(error));
             }
         };
-        let future = match final_use
-            .with_verified_use(token, expected, || target.dispatch(request.clone()))
-        {
-            Ok(future) => future,
+        let future = match final_use.with_verified_use(token, expected, || {
+            if bound_entry.is_some() {
+                self.effect_entry_live_check(&entered_claim)?;
+            }
+            if bound_entry.is_some() {
+                target_entry.dispatch_sync(request.clone())
+            } else {
+                Ok(target.dispatch(request.clone()))
+            }
+        }) {
+            Ok(Ok(future)) => future,
+            // A failed original-owner/claim check is not a FinalUse rejection
+            // proof. Keep the durable entry Indeterminate and fence on drop.
+            Ok(Err(error)) => return Err(error),
             Err(error) => {
+                if let Some(entry) = bound_entry {
+                    entry.release().await?;
+                }
                 if request.topic == crate::HOS2_INSTALL_TOPIC_V1
                     && inherited_from_generation.is_none()
                 {
@@ -285,6 +313,9 @@ impl ProductionDurableWriter {
                 return Err(ProductionWriterError::FinalUse(error));
             }
         };
+        if let Some(entry) = bound_entry {
+            entry.release().await?;
+        }
         let outcome = future.await;
         let observed_contradiction = matches!(
             &outcome,
