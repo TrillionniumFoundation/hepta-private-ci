@@ -1,0 +1,134 @@
+{
+  "schema": "hepta-original-projection-inventory-independent-arithmetic-v1",
+  "science_imported": false,
+  "science_executed": false,
+  "original_arrays_examined": false,
+  "independent_cell_count": 18,
+  "inventory_filename_comparison": {
+    "primary95_exact_order": true,
+    "primary_missing": [],
+    "primary_unexpected": [],
+    "finite36_exact_order": true,
+    "weight36_exact_order": true,
+    "unique_full_count": 167,
+    "total_full_count": 167,
+    "tier_counts": [
+      95,
+      131,
+      167
+    ],
+    "npz_primary_count": 73,
+    "npz_full_count": 109
+  },
+  "contract_canonical": {
+    "bytes": 1565,
+    "sha256": "8ba3afe92ffc63742d0d143ebf374af19f4a49a49aab13cffe08eccdc7937c9f",
+    "matches_declared_bytes": true,
+    "matches_declared_sha256": true
+  },
+  "payload_arithmetic": [
+    {
+      "name": "selection",
+      "computed": 201093120,
+      "declared": 201093120,
+      "equal": true
+    },
+    {
+      "name": "heldout",
+      "computed": 80437248,
+      "declared": 80437248,
+      "equal": true
+    },
+    {
+      "name": "baseline",
+      "computed": 25829376,
+      "declared": 25829376,
+      "equal": true
+    },
+    {
+      "name": "data",
+      "computed": 12099584,
+      "declared": 12099584,
+      "equal": true
+    },
+    {
+      "name": "shuffle",
+      "computed": 1966080,
+      "declared": 1966080,
+      "equal": true
+    },
+    {
+      "name": "templates",
+      "computed": 56832,
+      "declared": 56832,
+      "equal": true
+    },
+    {
+      "name": "paired_deltas",
+      "computed": 6488064,
+      "declared": 6488064,
+      "equal": true
+    },
+    {
+      "name": "finite_raw",
+      "computed": 90316800,
+      "declared": 90316800,
+      "equal": true
+    },
+    {
+      "name": "finite_decoded",
+      "computed": 114831360,
+      "declared": 114831360,
+      "equal": true
+    }
+  ],
+  "caps": {
+    "all_outputs": 536870912,
+    "per_part_strict_limit": 23068672,
+    "total24_individual_limits": 553648128,
+    "known_core_index_delivery_stdout_reservation": 5570560,
+    "remaining_before_stderr_optional_provider_manifest_and_part_headers": 531300352,
+    "old_all_provider_outputs": 529038644,
+    "old_aggregate_slack": 7832268
+  },
+  "planned_cost_recomputed_from_read_constants": {
+    "value": {
+      "training_forward_dense_macs": 15500574720,
+      "training_backward_dense_macs": 34823208960,
+      "training_forward_backward_dense_macs": 50323783680,
+      "finite_step_diagnostic_forward_macs": 726589440,
+      "candidate_and_selected_evaluation_forward_macs": 1356300288,
+      "original_heldout_baseline_forward_macs": 127401984,
+      "all_forward_dense_macs": 17710866432,
+      "all_forward_backward_dense_macs": 52534075392,
+      "all_linear_calls": 125010,
+      "actual_model_updates": 5760,
+      "shadow_adamw_steps": 11520,
+      "shadow_parameter_update_entries": 119761920,
+      "actual_parameter_assignment_entries": 59880960,
+      "projection_vectors": 5760,
+      "projection_dimension": 10396,
+      "runs": 18,
+      "steps_per_run": 320
+    },
+    "matches_all_fields": true
+  },
+  "source_provenance_logs14": [
+    "sources/run_neural_portfolio.py",
+    "sources/legacy_generator_repair.py",
+    "sources/run_generator_step_projection.py",
+    "sources/projection_contract.py",
+    "sources/step_projection.py",
+    "sources/train_projection.py",
+    "sources/preflight_projection.py",
+    "sources/PROTOCOL.md",
+    "sources/source_manifest.json",
+    "logs/step_projection.stdout.txt",
+    "logs/step_projection.stderr.txt",
+    "input_provenance.json",
+    "execution.json",
+    "cloud_step_projection_bundle.py"
+  ],
+  "full_reconstructed_expected_count": 181,
+  "arithmetic_engine": "JavaScript functions.exec; no scientific imports or data, no model execution"
+}
