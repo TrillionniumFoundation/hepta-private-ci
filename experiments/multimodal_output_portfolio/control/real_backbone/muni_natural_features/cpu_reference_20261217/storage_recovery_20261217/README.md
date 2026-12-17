@@ -11,3 +11,7 @@ One independent read-only capacity/inventory request was submitted with stable k
 The earlier source-stage job `1a285340b86-774e-2b4a` remains historically unknown, and its future-launch retirement fence has not been confirmed. Its same-identity source-stage request must not be replayed. None of these observations is a natural-model admission, forward pass, training result, or proof that any unknown historical process did not run. The canonical MUNI/CLIP checkpoints and source files were not modified. There was no manual rewrite of existing runtime history or permissions; normal job admission added its own durable records.
 
 The primary workspace separately reported reconnecting and then offline during this interval. Existing Git evidence remains available. New local execution validation awaits a working execution surface; static review and Git publication continued.
+
+## Later normal native search observation
+
+A bounded native file-name search under the already-known `muni-natural-assets-v1` root used the configured `rog` host, 15-second worker budget, 2,000-entry/128-result limits and artifact-name filters. Its retained search identity is `564178649bb01c33702bddecc0466b1d4dc386d993439b994ce59d891043dfc2`. Admission reported start_unknown/launch_uncertain. Same-identity search_results returned `native search helper unavailable or refused; receipt retained, do not relaunch uncertain starts`. No file inventory or deletion was obtained. This search must be reconciled through its existing identity, not relaunched automatically.
