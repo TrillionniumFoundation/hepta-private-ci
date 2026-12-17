@@ -41,10 +41,22 @@ fn exited_child_with_delayed_capture(
         .spawn(&spec)
         .expect("spawn real child")
         .process;
-    let UnixProcessHandle::Child(child) = &mut process.handle else {
-        panic!("the fixture must own a real child");
+    let deadline = Instant::now() + Duration::from_secs(/*secs*/ 5);
+    let status = loop {
+        let status = match &mut process.handle {
+            UnixProcessHandle::Child(child) => child.try_wait(),
+            #[cfg(target_os = "macos")]
+            UnixProcessHandle::OwnedChild(child) => child.try_wait(),
+            UnixProcessHandle::Adopted(_) => panic!("the fixture must own a real child"),
+        }
+        .expect("reap fixture child");
+        if let Some(status) = status {
+            break status;
+        }
+        assert!(Instant::now() < deadline, "fixture child must exit");
+        std::thread::yield_now();
     };
-    assert_eq!(child.wait().expect("reap fixture child").code(), Some(17));
+    assert_eq!(status.code(), Some(17));
 
     // Keep the exact production queue open while the already-exited child's
     // capture worker is unscheduled. No timing assumption or sleep is needed.

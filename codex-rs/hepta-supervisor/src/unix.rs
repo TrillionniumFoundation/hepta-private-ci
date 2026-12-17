@@ -1,5 +1,6 @@
 use std::io::Read;
 use std::path::PathBuf;
+#[cfg(any(not(target_os = "macos"), test))]
 use std::process::Child;
 use std::process::Command;
 use std::process::Stdio;
@@ -38,6 +39,10 @@ use crate::ProcessLog;
 use crate::ProcessStream;
 use crate::SpawnSpec;
 use crate::driver::SpawnedProcess;
+
+#[cfg(target_os = "macos")]
+#[path = "unix_child_handoff_macos.rs"]
+mod child_handoff;
 
 #[path = "unix_process.rs"]
 mod process;
@@ -87,7 +92,10 @@ pub struct UnixManagedProcess {
 }
 
 enum UnixProcessHandle {
+    #[cfg(any(not(target_os = "macos"), test))]
     Child(Child),
+    #[cfg(target_os = "macos")]
+    OwnedChild(child_handoff::OwnedChild),
     Adopted(ProcessRef),
 }
 
@@ -112,6 +120,12 @@ impl ProcessDriver for UnixProcessDriver {
             .stdin(Stdio::null())
             .stdout(Stdio::piped())
             .stderr(Stdio::piped());
+        #[cfg(target_os = "macos")]
+        let mut child = child_handoff::reserve(HealthProbeIdentity::Agentd(
+            AgentHealthProbeIdentity::from_spawn(spec, /*process_id*/ 0),
+        ))?
+        .spawn(&mut command)?;
+        #[cfg(not(target_os = "macos"))]
         let mut child = command.spawn()?;
         let agent_control = AgentHealthProbeIdentity::from_spawn(spec, child.id());
         let health_probe =
@@ -122,11 +136,19 @@ impl ProcessDriver for UnixProcessDriver {
                     return Err(error);
                 }
             };
-        let Some(stdout) = child.stdout.take() else {
+        #[cfg(target_os = "macos")]
+        let stdout = child.take_stdout()?;
+        #[cfg(not(target_os = "macos"))]
+        let stdout = child.stdout.take();
+        let Some(stdout) = stdout else {
             let _ = child.kill();
             return Err(ProcessDriverError::new("child stdout pipe is missing"));
         };
-        let Some(stderr) = child.stderr.take() else {
+        #[cfg(target_os = "macos")]
+        let stderr = child.take_stderr()?;
+        #[cfg(not(target_os = "macos"))]
+        let stderr = child.stderr.take();
+        let Some(stderr) = stderr else {
             let _ = child.kill();
             return Err(ProcessDriverError::new("child stderr pipe is missing"));
         };
@@ -141,6 +163,9 @@ impl ProcessDriver for UnixProcessDriver {
         Ok(SpawnedProcess {
             identity,
             process: UnixManagedProcess {
+                #[cfg(target_os = "macos")]
+                handle: UnixProcessHandle::OwnedChild(child),
+                #[cfg(not(target_os = "macos"))]
                 handle: UnixProcessHandle::Child(child),
                 reaped_exit: None,
                 logs,
@@ -163,14 +188,23 @@ impl ProcessDriver for UnixProcessDriver {
         };
         let agent_control = AgentHealthProbeIdentity::from_adopt(spec, process_id);
         let health_identity = HealthProbeIdentity::Agentd(agent_control.clone());
+        #[cfg(target_os = "macos")]
+        let retained = child_handoff::prepare(&health_identity)?;
         if prove_adoption_identity(&health_identity) {
             if reference.exited()? {
                 return Ok(Adoption::Missing);
             }
             let health_probe = HealthProbe::spawn(health_identity)?;
             let (_sender, logs) = std::sync::mpsc::sync_channel(1);
+            #[cfg(target_os = "macos")]
+            let handle = match retained {
+                Some(retained) => UnixProcessHandle::OwnedChild(retained.claim()?),
+                None => UnixProcessHandle::Adopted(reference),
+            };
+            #[cfg(not(target_os = "macos"))]
+            let handle = UnixProcessHandle::Adopted(reference);
             return Ok(Adoption::Adopted(UnixManagedProcess {
-                handle: UnixProcessHandle::Adopted(reference),
+                handle,
                 reaped_exit: None,
                 logs,
                 health_probe,
@@ -214,6 +248,12 @@ impl ProcessDriver for UnixProcessDriver {
             .stdin(Stdio::null())
             .stdout(Stdio::piped())
             .stderr(Stdio::piped());
+        #[cfg(target_os = "macos")]
+        let mut child = child_handoff::reserve(HealthProbeIdentity::Matrixd(
+            MatrixHealthProbeIdentity::from_spawn(spec, /*process_id*/ 0),
+        ))?
+        .spawn(&mut command)?;
+        #[cfg(not(target_os = "macos"))]
         let mut child = command.spawn()?;
         let health_probe = match HealthProbe::spawn(HealthProbeIdentity::Matrixd(
             MatrixHealthProbeIdentity::from_spawn(spec, child.id()),
@@ -224,13 +264,21 @@ impl ProcessDriver for UnixProcessDriver {
                 return Err(error);
             }
         };
-        let Some(stdout) = child.stdout.take() else {
+        #[cfg(target_os = "macos")]
+        let stdout = child.take_stdout()?;
+        #[cfg(not(target_os = "macos"))]
+        let stdout = child.stdout.take();
+        let Some(stdout) = stdout else {
             let _ = child.kill();
             return Err(ProcessDriverError::new(
                 "matrixd child stdout pipe is missing",
             ));
         };
-        let Some(stderr) = child.stderr.take() else {
+        #[cfg(target_os = "macos")]
+        let stderr = child.take_stderr()?;
+        #[cfg(not(target_os = "macos"))]
+        let stderr = child.stderr.take();
+        let Some(stderr) = stderr else {
             let _ = child.kill();
             return Err(ProcessDriverError::new(
                 "matrixd child stderr pipe is missing",
@@ -251,6 +299,9 @@ impl ProcessDriver for UnixProcessDriver {
         Ok(SpawnedProcess {
             identity,
             process: UnixManagedProcess {
+                #[cfg(target_os = "macos")]
+                handle: UnixProcessHandle::OwnedChild(child),
+                #[cfg(not(target_os = "macos"))]
                 handle: UnixProcessHandle::Child(child),
                 reaped_exit: None,
                 logs,
@@ -276,14 +327,23 @@ impl ProcessDriver for UnixProcessDriver {
         };
         let health_identity =
             HealthProbeIdentity::Matrixd(MatrixHealthProbeIdentity::from_adopt(spec, process_id));
+        #[cfg(target_os = "macos")]
+        let retained = child_handoff::prepare(&health_identity)?;
         if prove_adoption_identity(&health_identity) {
             if reference.exited()? {
                 return Ok(Adoption::Missing);
             }
             let health_probe = HealthProbe::spawn(health_identity)?;
             let (_sender, logs) = std::sync::mpsc::sync_channel(1);
+            #[cfg(target_os = "macos")]
+            let handle = match retained {
+                Some(retained) => UnixProcessHandle::OwnedChild(retained.claim()?),
+                None => UnixProcessHandle::Adopted(reference),
+            };
+            #[cfg(not(target_os = "macos"))]
+            let handle = UnixProcessHandle::Adopted(reference);
             return Ok(Adoption::Adopted(UnixManagedProcess {
-                handle: UnixProcessHandle::Adopted(reference),
+                handle,
                 reaped_exit: None,
                 logs,
                 health_probe,
@@ -333,6 +393,7 @@ impl Drop for HealthProbe {
     }
 }
 
+#[derive(Clone, Eq, PartialEq)]
 enum HealthProbeIdentity {
     Agentd(AgentHealthProbeIdentity),
     Matrixd(MatrixHealthProbeIdentity),
@@ -347,7 +408,7 @@ impl HealthProbeIdentity {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, Eq, PartialEq)]
 struct AgentHealthProbeIdentity {
     agent_id: AgentId,
     spawn_generation: u64,
@@ -384,6 +445,7 @@ impl AgentHealthProbeIdentity {
     }
 }
 
+#[derive(Clone, Eq, PartialEq)]
 struct MatrixHealthProbeIdentity {
     agent_id: AgentId,
     agent_generation: u64,
