@@ -70,7 +70,8 @@ impl Error for NativeAbiError {}
     feature = "ndu-pareto",
     feature = "ndu-scalarization",
     feature = "numeric-rescale",
-    feature = "neuron-sparse"
+    feature = "neuron-sparse",
+    feature = "memory-cell-q12"
 ))]
 mod borrowed;
 #[cfg(feature = "wire-negotiation")]
@@ -176,3 +177,8 @@ pub mod fd_transfer;
 mod neuron_sparse;
 #[cfg(feature = "neuron-sparse")]
 pub use neuron_sparse::neuron_sparse;
+
+#[cfg(feature = "memory-cell-q12")]
+mod memory_cell_q12;
+#[cfg(feature = "memory-cell-q12")]
+pub use memory_cell_q12::memory_cell_q12;
