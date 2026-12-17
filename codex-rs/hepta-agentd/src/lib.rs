@@ -22,6 +22,20 @@ mod root_production_handoff;
 mod root_production_inputs;
 
 mod app_runtime;
+#[cfg(target_os = "linux")]
+mod authority_host_config;
+#[cfg(target_os = "linux")]
+mod authority_host_runtime;
+#[cfg(target_os = "linux")]
+mod authority_host_service;
+#[cfg(target_os = "linux")]
+pub use authority_host_runtime::initialize_host_authority;
+#[cfg(target_os = "linux")]
+pub use authority_host_runtime::serve_host_authority_session;
+#[cfg(target_os = "linux")]
+pub use authority_host_service::HostAuthorityLane;
+#[cfg(target_os = "linux")]
+pub use authority_host_service::HostAuthorityService;
 mod authbus_checkpoint;
 mod authbus_dispatch;
 mod authbus_ingress;
