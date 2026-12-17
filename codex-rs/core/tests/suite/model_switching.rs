@@ -1002,6 +1002,7 @@ async fn model_change_from_multimodal_to_text_strips_prior_media_content() -> Re
     );
 
     let second_request = requests.last().expect("expected second request");
+    assert_eq!(second_request.body_json()["model"], text_model_slug);
     assert!(second_request.has_content_kinds(&[
         "images.unsupported",
         "audio.unsupported",
