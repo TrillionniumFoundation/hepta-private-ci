@@ -1,0 +1,36 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "\"\"\"Create-only source staging, then exec the one frozen engineering supervisor.\"\"\"\nimport hashlib\nimport json\nimport os\nfrom pathlib import Path\nimport stat\nimport sys\nimport time\n\nSTART = time.monotonic()\nEXPECTED = \"57ac9af4e40ddb838c0b16294a101fe67800e88d4cdccd1f4eca0f1eee724966\"\nEXPECTED_BYTES = 74251\nTASK = Path(\"/Users/qianqi/HeptaRuntimeTasks/ndu-bounded-partition-primitives-20261217-v1\")\nNAMES = {\"strict_intervals.py\", \"partition_rows.py\", \"STRICT_INTERVALS_PROOF_ZH.md\",\n         \"verify_strict_intervals.py\", \"bounded_runner.py\", \"PROTOCOL_ZH.md\"}\n\n\ndef need(value, message):\n    if not value:\n        raise ValueError(message)\n\n\ndef identity(raw):\n    return {\"bytes\": len(raw), \"sha256\": hashlib.sha256(raw).hexdigest(),\n            \"git_blob\": hashlib.sha1(b\"blob \" + str(len(raw)).encode() + b\"\\0\" + raw).hexdigest()}\n\n\ndef write(path, raw):\n    fd = os.open(str(path), os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)\n    with os.fdopen(fd, \"wb\") as stream:\n        stream.write(raw)\n        stream.flush()\n        os.fsync(stream.fileno())\n    need(path.read_bytes() == raw, \"staged bytes differ\")\n\n\nneed(sys.platform == \"darwin\" and sys.version_info[:3] == (3, 9, 6)\n     and sys.flags.isolated == 1 and sys.flags.optimize == 0\n     and sys.dont_write_bytecode is True, \"frozen Mac interpreter\")\nraw = sys.stdin.buffer.read(1024**2 + 1)\nneed(len(raw) == EXPECTED_BYTES <= 1024**2 and hashlib.sha256(raw).hexdigest() == EXPECTED,\n     \"exact frozen stdin bundle\")\nbundle = json.loads(raw)\nneed(bundle[\"schema\"] == \"hepta.strict-intervals.mac-source-bundle.v1\"\n     and bundle[\"task_directory\"] == str(TASK)\n     and bundle[\"idempotency_key\"] == \"ndu-bounded-partition-primitives-20261217-v1\"\n     and set(bundle[\"source_files\"]) == NAMES, \"frozen source contract\")\nsources = {}\nfor name, entry in bundle[\"source_files\"].items():\n    content = entry[\"content\"].encode(\"utf-8\")\n    need(identity(content) == entry[\"identity\"], \"source pin: \" + name)\n    sources[name] = content\nneed(sum(len(value) for value in sources.values()) == bundle[\"source_aggregate_bytes\"], \"source bytes\")\nneed(len(raw) + sum(len(value) for value in sources.values()) + 65536 <= 1024**2,\n     \"retained staging/input/receipt budget\")\nargv = [\"/usr/bin/python3\", \"-I\", \"-B\", str(TASK / \"staged\" / \"bounded_runner.py\"),\n        \"--source-dir\", str(TASK / \"staged\"), \"--output\", str(TASK / \"run_01\"),\n        \"--runner-sha256\", bundle[\"source_files\"][\"bounded_runner.py\"][\"identity\"][\"sha256\"]]\nneed(bundle[\"argv\"] == argv and TASK.parent == TASK.parent.resolve(strict=True)\n     and stat.S_ISDIR(TASK.parent.stat().st_mode), \"fixed parent/argv\")\nTASK.mkdir(mode=0o700)\nstaged = TASK / \"staged\"\nstaged.mkdir(mode=0o700)\nwrite(TASK / \"input_bundle.json\", raw)\nfor name, content in sources.items():\n    write(staged / name, content)\nreceipt = {\"schema\": \"hepta.strict-intervals.create-only-source-stage.v1\",\n           \"stage_bytes_verified\": True, \"gate_execution_result\": \"not_yet_observed\",\n           \"bundle\": identity(raw), \"sources\": {name: identity(value) for name, value in sources.items()},\n           \"elapsed_seconds_before_receipt\": time.monotonic() - START,\n           \"python\": sys.version, \"nice\": os.getpriority(os.PRIO_PROCESS, 0),\n           \"scientific_executions\": 0, \"automatic_retry\": False}\nreceipt_raw = (json.dumps(receipt, sort_keys=True, indent=2, allow_nan=False) + \"\\n\").encode()\nneed(len(receipt_raw) <= 65536, \"stage receipt cap\")\nwrite(TASK / \"source_stage_receipt.json\", receipt_raw)\nfor directory in (staged, TASK):\n    fd = os.open(str(directory), os.O_RDONLY)\n    try:\n        os.fsync(fd)\n    finally:\n        os.close(fd)\nos.execv(\"/usr/bin/python3\", argv)\n"
+    ],
+    "created_unix_ms": 1797544690720,
+    "cwd": "/Users/qianqi/HeptaRuntimeTasks",
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "mac",
+    "id": "1a286034420-774e-3194",
+    "idempotency_key": "ndu-bounded-partition-primitives-20261217-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a286034420-774e-3194",
+    "request_digest": "ed7632ff5d30c19bb9bfd044c0bcaef1a951894dc4d16e8643477e6638436f0c",
+    "request_fingerprint": 17110919906602303899,
+    "ssh_target": "hepta-mac-local",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a286034420-774e-3194"
+  },
+  "launch": {
+    "backend": "detached",
+    "launcher_pid": 1661,
+    "ok": true,
+    "systemd_error": "systemd user units unavailable on this platform",
+    "unit": "hepta-runtime-job-1a286034420-774e-3194"
+  },
+  "local_record_pending": false,
+  "reused": false
+}
