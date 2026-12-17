@@ -564,6 +564,23 @@ jobs:
           target: ${{ matrix.target }}
           cache-scope: bazel-${{ github.job }}
 
+      - name: Measure macOS Clippy disk and avoid a cold duplicate action cache
+        id: mac_clippy_disk
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          set -euo pipefail
+          df -k "${CI_BUILD_ROOT}" "${RUNNER_TEMP}" || true
+          if [[ -n "${BAZEL_NATIVE_DISK_CACHE:-}" && -d "${BAZEL_NATIVE_DISK_CACHE}" ]]; then
+            du -sk "${BAZEL_NATIVE_DISK_CACHE}" || true
+            # A prefix restore can succeed without an exact cache key hit.
+            # Retain a real restore; skip the second copy only on an empty cache.
+            if cache_entries="$(ls -A "${BAZEL_NATIVE_DISK_CACHE}")" && [[ -z "${cache_entries}" ]]; then
+              echo "BAZEL_NATIVE_DISK_CACHE=" >> "${GITHUB_ENV}"
+              echo "skip-save=true" >> "${GITHUB_OUTPUT}"
+            fi
+          fi
+
       - name: bazel build --config=clippy lint targets
         id: bazel_execution
         env:
@@ -599,6 +616,11 @@ jobs:
             -- \
             "${bazel_targets[@]}"
 
+      - name: Measure remaining macOS Clippy disk
+        if: always() && !cancelled() && runner.os == 'macOS'
+        shell: bash
+        run: df -k "${CI_BUILD_ROOT}" "${RUNNER_TEMP}" || true
+
       - name: Capture unverified MODULE.bazel.lock evidence
         if: always() && !cancelled()
         shell: bash
@@ -621,7 +643,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: Save private native action cache
-        if: always() && !cancelled() && steps.prepare_bazel.outputs.native-disk-cache-path != '' && steps.prepare_bazel.outputs.native-disk-cache-hit != 'true'
+        if: always() && !cancelled() && steps.prepare_bazel.outputs.native-disk-cache-path != '' && steps.prepare_bazel.outputs.native-disk-cache-hit != 'true' && steps.mac_clippy_disk.outputs.skip-save != 'true'
         continue-on-error: true
         uses: actions/cache/save@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
         with:
