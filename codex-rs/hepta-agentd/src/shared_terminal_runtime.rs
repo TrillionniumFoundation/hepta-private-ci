@@ -80,6 +80,8 @@ impl SharedTerminalRuntimeBootstrapV1 {
                     receiver,
                     identity: Arc::new(()),
                     models: Vec::new(),
+                    #[cfg(test)]
+                    retrieval_post_append_pause: std::sync::Mutex::new(None),
                 },
             },
             SharedTerminalRuntimeHandleV1 { sender },
@@ -112,6 +114,14 @@ pub(crate) struct SharedTerminalRuntimeOwnerV1 {
     receiver: mpsc::Receiver<Command>,
     identity: Arc<()>,
     models: Vec<ResidentModel>,
+    #[cfg(test)]
+    retrieval_post_append_pause: std::sync::Mutex<Option<RetrievalPostAppendPause>>,
+}
+
+#[cfg(test)]
+struct RetrievalPostAppendPause {
+    entered: Arc<tokio::sync::Notify>,
+    release: Arc<tokio::sync::Notify>,
 }
 
 // Only this owner stores model bytes. A caller's cloneable slot contains no
@@ -127,6 +137,21 @@ enum ResidentValue {
 }
 
 impl SharedTerminalRuntimeOwnerV1 {
+    #[cfg(test)]
+    pub(crate) fn pause_next_retrieval_append_for_test(
+        &self,
+    ) -> (Arc<tokio::sync::Notify>, Arc<tokio::sync::Notify>) {
+        let entered = Arc::new(tokio::sync::Notify::new());
+        let release = Arc::new(tokio::sync::Notify::new());
+        let mut slot = self.retrieval_post_append_pause.lock().expect("test pause lock");
+        assert!(slot.is_none(), "one original owner pause at a time");
+        *slot = Some(RetrievalPostAppendPause {
+            entered: Arc::clone(&entered),
+            release: Arc::clone(&release),
+        });
+        (entered, release)
+    }
+
     fn require_identity(&self, identity: &AgentdIdentity) -> Result<(), AgentdError> {
         if self.agent_id != identity.agent_id || self.spawn_generation != identity.spawn_generation
         {
@@ -199,6 +224,7 @@ impl SharedTerminalRuntimeOwnerV1 {
                                 })
                             }
                             SharedTerminalRuntimeReplyV1::NativeTerminalPrepared(_)
+                            | SharedTerminalRuntimeReplyV1::NativeRetrievalTerminalPrepared(_)
                             | SharedTerminalRuntimeReplyV1::Snapshot(_)
                             | SharedTerminalRuntimeReplyV1::Dataset(_)
                             | SharedTerminalRuntimeReplyV1::Candidate(_)
@@ -257,6 +283,19 @@ impl SharedTerminalRuntimeOwnerV1 {
                 .map_err(|_| SharedTerminalCellError::Binding("learning owner unavailable"))?
         };
         Ok(match request {
+            Request::PrepareNativeRetrievalTerminal {
+                policy_id,
+                observation,
+                decision,
+                retrieval,
+            } => Reply::NativeRetrievalTerminalPrepared(Box::new(
+                self.prepare_native_retrieval_terminal(
+                    policy_id, *observation, *decision, *retrieval, state, cancellation,
+                ).await?,
+            )),
+            Request::CommitNativeRetrievalTerminal { prepared, signed } => Reply::Append(Box::new(
+                self.commit_native_retrieval_terminal(*prepared, *signed, state, cancellation).await?,
+            )),
             Request::PrepareNativeTerminal {
                 policy_id,
                 observation,

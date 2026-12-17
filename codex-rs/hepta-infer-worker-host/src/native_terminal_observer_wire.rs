@@ -18,6 +18,12 @@ use codex_hepta_agentd::decode_native_terminal_capture_payload_v1;
 
 use super::Result;
 
+#[path = "native_retrieval_observer_wire.rs"]
+mod retrieval;
+pub use retrieval::NATIVE_RETRIEVAL_OBSERVER_SCHEMA_V2;
+pub use retrieval::NativeRetrievalObserverPayloadV2;
+pub(super) use retrieval::VersionedNativeObserverPayload;
+
 pub const NATIVE_OBSERVER_SCHEMA_V1: u16 = 1;
 
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]

@@ -30,6 +30,9 @@ use crate::owners::Signing;
 use crate::owners::digest;
 use crate::owners::{self};
 
+#[path = "native_capture_retrieval_profile.rs"]
+mod retrieval_profile;
+
 pub(super) struct DriverHost {
     pub root: tempfile::TempDir,
     pub identity: AgentdIdentity,
@@ -40,12 +43,21 @@ pub(super) struct DriverHost {
     pub intelligence: NativeIntelligenceRunBinding,
     pub driver: AppServerModelDriver,
     registry: FleetRegistry,
+    retrieval_enabled: bool,
     runtime: tokio::task::JoinHandle<Result<(), AgentdError>>,
     issuer: tokio::task::JoinHandle<TestResult<()>>,
 }
 
 impl DriverHost {
     pub async fn start(base_url: &str) -> TestResult<Self> {
+        Self::start_profile(base_url, false).await
+    }
+
+    pub async fn start_with_retrieval(base_url: &str) -> TestResult<Self> {
+        Self::start_profile(base_url, true).await
+    }
+
+    async fn start_profile(base_url: &str, retrieval_enabled: bool) -> TestResult<Self> {
         // The Observer requires protected socket ancestry even under a
         // group-writable umask.
         let mut fixture = tempfile::Builder::new();
@@ -183,6 +195,17 @@ impl DriverHost {
         let config = config
             .with_intuition_policy_host(policy_host)?
             .with_shared_terminal_runtime(bootstrap)?;
+        let config = if retrieval_enabled {
+            let seed = CognitiveStore::open(&record.layout).await?;
+            let (current, retrieval) = retrieval_profile::enroll(&seed, &canonical, now).await?;
+            // The real daemon owns this CognitiveStore after startup.
+            drop(seed);
+            config
+                .with_cognitive_retrieval_context(current)?
+                .with_cognitive_retrieval_learning(retrieval)?
+        } else {
+            config
+        };
         let policy = seed_replay(&source, &consumer).await?;
         let executable = if let Some(path) = std::env::var_os("HEPTA_COGNITIVE_TEST_CODEX_EXE") {
             std::path::PathBuf::from(path)
@@ -250,7 +273,11 @@ impl DriverHost {
             )
         })??;
         let (authorizer, issuer) =
-            effect::start(&canonical.join("effect"), agent.clone().to_string(), 2).await?;
+            effect::start(
+                &canonical.join("effect"),
+                agent.clone().to_string(),
+                if retrieval_enabled { 3 } else { 2 },
+            ).await?;
         let driver = AppServerModelDriver::new(NativeWorkerConfig {
             agentd_socket: identity.control_socket.clone(),
             agent_id: agent,
@@ -271,18 +298,23 @@ impl DriverHost {
             intelligence,
             driver,
             registry,
+            retrieval_enabled,
             runtime,
             issuer,
         })
     }
 
     pub async fn admit_next(&mut self) -> TestResult<()> {
+        self.admit_named("capture-recovery").await
+    }
+
+    pub async fn admit_named(&mut self, name: &str) -> TestResult<()> {
         let (original, intelligence) = admit(
             &self.handle,
             &self.signing,
             &self.identity,
             &self.registry,
-            "capture-recovery",
+            name,
         )
         .await?;
         self.original = original;
@@ -297,7 +329,7 @@ impl DriverHost {
                 maximum_in_flight: 1,
             },
             prompt: "Return the qualification response.".into(),
-            context_query: None,
+            context_query: self.retrieval_enabled.then(|| "kumquat".to_string()),
             intelligence: self.intelligence.clone(),
         }
     }
