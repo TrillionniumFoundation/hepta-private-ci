@@ -119,7 +119,7 @@ impl UnixOutputProtector {
         let response = self
             .request_protection(&header_bytes, plaintext)
             .await
-            .map_err(|error| error.to_string())?;
+            .map_err(|_| "output vault exchange failed".to_string())?;
         if response.schema_version != VAULT_SCHEMA_VERSION
             || response.request_id != plan.request_id()
             || response.execution_binding_digest != plan.execution_binding_digest()
@@ -144,7 +144,7 @@ impl UnixOutputProtector {
                 if reason.is_empty() || reason.len() > MAX_DENIAL_REASON_BYTES {
                     Err("invalid output vault denial reason".to_string())
                 } else {
-                    Err(format!("output vault denied encryption: {reason}"))
+                    Err("output vault denied encryption".to_string())
                 }
             }
             _ => Err("output vault response must contain exactly one outcome".to_string()),

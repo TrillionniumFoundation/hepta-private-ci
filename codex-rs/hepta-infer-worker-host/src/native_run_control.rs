@@ -1,11 +1,11 @@
 //! Local durable admission around the actual App Server driver.
 
-use codex_hepta_infer_core::control_contracts::VerifiedExecutionPlan;
-use codex_hepta_infer_core::durable_control::DurableInferenceControl;
-use crate::control_port::NativeControlPort;
-use crate::output_protection::NativeOutputProtector;
 use super::control_backend::NativeExecutionAuthority;
 use super::control_backend::NativeRunControl;
+use crate::control_port::NativeControlPort;
+use crate::output_protection::NativeOutputProtector;
+use codex_hepta_infer_core::control_contracts::VerifiedExecutionPlan;
+use codex_hepta_infer_core::durable_control::DurableInferenceControl;
 use codex_hepta_infer_core::durable_control::native::NativeRequest;
 use codex_hepta_infer_core::durable_control::native::NativeReservationState;
 use sha2::Digest;
@@ -86,41 +86,89 @@ impl AppServerModelDriver {
     /// Execute an independently signed model/quota/resource/data plan through
     /// the single-writer actor. Existing direct callers retain their own API.
     pub async fn run_authorized(
-        &self, control: &mut dyn NativeControlPort, admission: NativeAdmission,
-        prompt: String, context_query: Option<String>, plan: &VerifiedExecutionPlan,
+        &self,
+        control: &mut dyn NativeControlPort,
+        admission: NativeAdmission,
+        prompt: String,
+        context_query: Option<String>,
+        plan: &VerifiedExecutionPlan,
         cancellation: &CancellationToken,
     ) -> Result<NativeRunOutput> {
         let mut backend = NativeRunControl::Authorized {
             control,
-            authority: NativeExecutionAuthority { plan, output_protector: None },
+            authority: NativeExecutionAuthority {
+                plan,
+                output_protector: None,
+            },
         };
-        self.run_bound(&mut backend, admission, prompt, context_query, None, cancellation).await
+        self.run_bound(
+            &mut backend,
+            admission,
+            prompt,
+            context_query,
+            None,
+            cancellation,
+        )
+        .await
     }
 
     /// Execute an exact signed plan with the host's independently operated vault.
     pub async fn run_authorized_with_output_protector(
-        &self, control: &mut dyn NativeControlPort, admission: NativeAdmission,
-        prompt: String, context_query: Option<String>, plan: &VerifiedExecutionPlan,
-        output_protector: &dyn NativeOutputProtector, cancellation: &CancellationToken,
+        &self,
+        control: &mut dyn NativeControlPort,
+        admission: NativeAdmission,
+        prompt: String,
+        context_query: Option<String>,
+        plan: &VerifiedExecutionPlan,
+        output_protector: &dyn NativeOutputProtector,
+        cancellation: &CancellationToken,
     ) -> Result<NativeRunOutput> {
         let mut backend = NativeRunControl::Authorized {
             control,
-            authority: NativeExecutionAuthority { plan, output_protector: Some(output_protector) },
+            authority: NativeExecutionAuthority {
+                plan,
+                output_protector: Some(output_protector),
+            },
         };
-        self.run_bound(&mut backend, admission, prompt, context_query, None, cancellation).await
+        self.run_bound(
+            &mut backend,
+            admission,
+            prompt,
+            context_query,
+            None,
+            cancellation,
+        )
+        .await
     }
 
     /// Bind both the current Agentd intelligence handoff and the signed plan.
     pub async fn run_intelligence_authorized(
-        &self, control: &mut dyn NativeControlPort, admission: NativeAdmission,
-        prompt: String, context_query: Option<String>, intelligence: NativeIntelligenceRunBinding,
-        plan: &VerifiedExecutionPlan, output_protector: Option<&dyn NativeOutputProtector>,
+        &self,
+        control: &mut dyn NativeControlPort,
+        admission: NativeAdmission,
+        prompt: String,
+        context_query: Option<String>,
+        intelligence: NativeIntelligenceRunBinding,
+        plan: &VerifiedExecutionPlan,
+        output_protector: Option<&dyn NativeOutputProtector>,
         cancellation: &CancellationToken,
     ) -> Result<NativeRunOutput> {
         let mut backend = NativeRunControl::Authorized {
-            control, authority: NativeExecutionAuthority { plan, output_protector },
+            control,
+            authority: NativeExecutionAuthority {
+                plan,
+                output_protector,
+            },
         };
-        self.run_bound(&mut backend, admission, prompt, context_query, Some(&intelligence), cancellation).await
+        self.run_bound(
+            &mut backend,
+            admission,
+            prompt,
+            context_query,
+            Some(&intelligence),
+            cancellation,
+        )
+        .await
     }
 
     async fn run_bound(
@@ -159,7 +207,9 @@ impl AppServerModelDriver {
                 intelligence,
             )?,
         };
-        let record = control.reserve_native(request, admission.maximum_in_flight).await?;
+        let record = control
+            .reserve_native(request, admission.maximum_in_flight)
+            .await?;
         let record = control.bind_execution(record).await?;
         if let Some(reason) = &record.pre_dispatch_stop {
             return Err(format!("request stopped before dispatch: {reason}").into());
@@ -184,7 +234,9 @@ impl AppServerModelDriver {
             if !control.is_authorized()
                 && let Some(reconciled) = self.reconcile_existing(&record, &prompt).await?
             {
-                let settled = control.settle_native(&record.request.request_id, reconciled).await?;
+                let settled = control
+                    .settle_native(&record.request.request_id, reconciled)
+                    .await?;
                 return settled.observation.ok_or_else(|| {
                     "durable reconciliation omitted its normalized observation".into()
                 });
@@ -213,7 +265,9 @@ impl AppServerModelDriver {
                 ),
                 codex_terminal_correlation_digest: None,
             };
-            let settled = control.settle_native(&record.request.request_id, output).await?;
+            let settled = control
+                .settle_native(&record.request.request_id, output)
+                .await?;
             return normalized_live_output(settled, None);
         }
         let request_id = record.request.request_id;
@@ -236,7 +290,7 @@ impl AppServerModelDriver {
                 if !output.terminal_observed && cancellation.is_cancelled() {
                     control.cancel_native(&request_id).await?;
                 }
-                let transient_plaintext = control.is_authorized().then(|| output.output.clone());
+                let transient_plaintext = control.transient_output(&output.output);
                 let settled = control.settle_native(&request_id, output).await?;
                 let output = normalized_live_output(settled, transient_plaintext)?;
                 if let (Some(owner), Some(pending)) = (&self.observation_owner, pending_capture) {
@@ -246,12 +300,15 @@ impl AppServerModelDriver {
             }
             Err(error) => {
                 if control
-                    .native_record(&request_id).await?
+                    .native_record(&request_id)
+                    .await?
                     .is_some_and(|record| record.state == NativeReservationState::Reserved)
                 {
                     // Only Reserved proves turn/start could not have happened.
                     let reason: String = error.to_string().chars().take(1024).collect();
-                    control.stop_native_before_dispatch(&request_id, reason).await?;
+                    control
+                        .stop_native_before_dispatch(&request_id, reason)
+                        .await?;
                 }
                 Err(error)
             }
@@ -263,17 +320,22 @@ impl AppServerModelDriver {
 /// successful signed result can attach its transient plaintext for this caller.
 pub(super) fn normalized_live_output(
     record: codex_hepta_infer_core::durable_control::native::NativeRunRecord,
-    transient_plaintext: Option<String>,
+    transient_plaintext: Option<(String, u64)>,
 ) -> Result<NativeRunOutput> {
     let mut output = record
         .observation
         .ok_or("durable execution settlement omitted its normalized observation")?;
-    if let Some(plaintext) = transient_plaintext {
-        output.output = if output.succeeded() { plaintext } else { String::new() };
+    if let Some((plaintext, delete_after_unix_ms)) = transient_plaintext {
+        // The owner may have committed before expiry while its reply was
+        // delayed. Recheck disclosure authority after that await.
+        output.output = if output.succeeded() && super::unix_time_ms()? < delete_after_unix_ms {
+            plaintext
+        } else {
+            String::new()
+        };
     }
     Ok(output)
 }
-
 
 fn native_source_payload_digest(
     prompt: &str,

@@ -2,6 +2,29 @@
 
 use super::*;
 
+// Timestamps supplied to command-port methods describe submission. They never
+// substitute for the owner clock at the serialized application boundary.
+#[derive(Default)]
+pub(super) struct WriterClock {
+    #[cfg(test)]
+    pub(super) test_now: Option<Arc<std::sync::atomic::AtomicU64>>,
+}
+
+impl WriterClock {
+    fn now_unix_ms(&self) -> Result<u64, codex_hepta_infer_core::durable_control::Error> {
+        #[cfg(test)]
+        if let Some(now) = &self.test_now {
+            return Ok(now.load(std::sync::atomic::Ordering::SeqCst));
+        }
+        std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map_err(|_| codex_hepta_infer_core::durable_control::Error::InvalidTime)?
+            .as_millis()
+            .try_into()
+            .map_err(|_| codex_hepta_infer_core::durable_control::Error::ArithmeticOverflow)
+    }
+}
+
 pub(super) enum Command {
     // Fault injection pauses the real writer, never substitutes a second executor.
     #[cfg(test)]
@@ -17,7 +40,6 @@ pub(super) enum Command {
     BindExecution {
         request_id: String,
         plan: Arc<VerifiedExecutionPlan>,
-        now_unix_ms: u64,
         reply: oneshot::Sender<ActorResult<NativeRunRecord>>,
     },
     PrepareDispatch {
@@ -29,7 +51,6 @@ pub(super) enum Command {
         request_id: String,
         dispatch: NativeDispatch,
         plan: Arc<VerifiedExecutionPlan>,
-        now_unix_ms: u64,
         reply: oneshot::Sender<ActorResult<(NativeRunRecord, NativePreEffectAbortToken)>>,
     },
     AbortBeforeEffect {
@@ -64,7 +85,6 @@ pub(super) enum Command {
     SettleAuthorized {
         request_id: String,
         plan: Arc<VerifiedExecutionPlan>,
-        now_unix_ms: u64,
         output: NativeRunOutput,
         protected_output: Option<ProtectedOutput>,
         reply: oneshot::Sender<ActorResult<NativeRunRecord>>,
@@ -132,6 +152,7 @@ impl Command {
         control: &mut DurableInferenceControl,
         publisher: &watch::Sender<Option<Arc<NativePublishedMetrics>>>,
         record_observations: &NativeRecordObservationCache,
+        clock: &WriterClock,
     ) -> AppliedCommand {
         let successful_reply_lost = match self {
             #[cfg(test)]
@@ -152,11 +173,12 @@ impl Command {
             Self::BindExecution {
                 request_id,
                 plan,
-                now_unix_ms,
                 reply,
             } => send_record_result(
                 reply,
-                control.bind_native_execution(&request_id, &plan, now_unix_ms),
+                clock
+                    .now_unix_ms()
+                    .and_then(|now| control.bind_native_execution(&request_id, &plan, now)),
                 record_observations,
             ),
             Self::PrepareDispatch {
@@ -184,16 +206,17 @@ impl Command {
                 request_id,
                 dispatch,
                 plan,
-                now_unix_ms,
                 reply,
             } => send_prepared_result(
                 reply,
-                control.dispatch_native_authorized_with_pre_effect_abort(
-                    &request_id,
-                    dispatch,
-                    &plan,
-                    now_unix_ms,
-                ),
+                clock.now_unix_ms().and_then(|now| {
+                    control.dispatch_native_authorized_with_pre_effect_abort(
+                        &request_id,
+                        dispatch,
+                        &plan,
+                        now,
+                    )
+                }),
                 record_observations,
             ),
             Self::AbortBeforeEffect {
@@ -249,19 +272,26 @@ impl Command {
             Self::SettleAuthorized {
                 request_id,
                 plan,
-                now_unix_ms,
-                output,
-                protected_output,
+                mut output,
+                mut protected_output,
                 reply,
             } => send_record_result(
                 reply,
-                control.settle_native_authorized(
-                    &request_id,
-                    &plan,
-                    now_unix_ms,
-                    output,
-                    protected_output,
-                ),
+                clock.now_unix_ms().and_then(|now| {
+                    if plan.output_policy().delete_after_unix_ms <= now {
+                        // The queued effect already happened. Expiry removes
+                        // data authority, not terminal/owner/cancel evidence.
+                        output.output.clear();
+                        protected_output = None;
+                    }
+                    control.settle_native_authorized(
+                        &request_id,
+                        &plan,
+                        now,
+                        output,
+                        protected_output,
+                    )
+                }),
                 record_observations,
             ),
             Self::ReconcileRecovery {
@@ -271,7 +301,9 @@ impl Command {
                 reply,
             } => send_record_result(
                 reply,
-                control.reconcile_native_recovery(&request_id, &plan, &verified),
+                clock.now_unix_ms().and_then(|now| {
+                    control.reconcile_native_recovery(&request_id, &plan, now, &verified)
+                }),
                 record_observations,
             ),
             Self::RetireRecovery {
@@ -281,7 +313,9 @@ impl Command {
                 reply,
             } => send_record_result(
                 reply,
-                control.retire_native_indeterminate_recovery(&request_id, &plan, &verified),
+                clock.now_unix_ms().and_then(|now| {
+                    control.retire_native_indeterminate_recovery(&request_id, &plan, now, &verified)
+                }),
                 record_observations,
             ),
             Self::Record { request_id, reply } => {
@@ -303,9 +337,7 @@ impl Command {
                 let _ = reply.send(metrics);
                 false
             }
-            Self::Compact { reply } => {
-                send_plain_result(reply, control.compact_native_journal())
-            }
+            Self::Compact { reply } => send_plain_result(reply, control.compact_native_journal()),
             Self::Shutdown { reply } => {
                 let _ = reply.send(());
                 return AppliedCommand {

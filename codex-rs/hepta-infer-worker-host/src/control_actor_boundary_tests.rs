@@ -282,7 +282,6 @@ async fn signed_post_effect_terminal_reply_loss_keeps_exact_durable_result() {
         .send(Command::SettleAuthorized {
             request_id: "signed-loss".to_string(),
             plan: Arc::clone(&plan),
-            now_unix_ms: now,
             output,
             protected_output: None,
             reply,
@@ -296,7 +295,28 @@ async fn signed_post_effect_terminal_reply_loss_keeps_exact_durable_result() {
     assert_eq!(settled.state, NativeReservationState::Released);
     assert!(settled.observation.as_ref().unwrap().terminal_observed);
     // Digest-only policy remains intact; losing delivery cannot persist plaintext.
-    assert!(settled.observation.as_ref().unwrap().output.is_empty());
+    assert_eq!(
+        settled.observation.as_ref().unwrap().output,
+        settled
+            .protected_output
+            .as_ref()
+            .unwrap()
+            .journal_marker()
+            .unwrap()
+    );
+    assert!(
+        !settled
+            .observation
+            .as_ref()
+            .unwrap()
+            .output
+            .contains("private output")
+    );
+    assert!(
+        !std::fs::read_to_string(&journal)
+            .unwrap()
+            .contains("private output")
+    );
     assert_eq!(
         writer
             .reserve(signed::request("signed-loss"), 1)
@@ -450,3 +470,6 @@ async fn real_writer_mixed_query_terminal_contention_curve() {
         actor.shutdown().await.unwrap();
     }
 }
+
+#[path = "control_actor_expiry_tests.rs"]
+mod expiry;
