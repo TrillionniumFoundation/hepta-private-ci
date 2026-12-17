@@ -656,6 +656,15 @@ def migrate_map(row: dict, module: dict, lanes: dict, source_base: dict) -> dict
         verify_source_identity(
             row, resolve_source_roots(ROOT, module), current_source_base()
         )
+        manifest = row.get("exactSourceEvidence")
+        if (
+            isinstance(manifest, dict)
+            and manifest.get("kind") == "path_blob_manifest_v1"
+        ):
+            manifest_failures = []
+            validate_path_blob_manifest(row, module["id"], manifest_failures)
+            if manifest_failures:
+                raise SourceDrift("; ".join(manifest_failures))
     roots = [x["path"] for x in module["rootBindings"]]
     declared = row.get("declaredRoots", row.get("sourceRoot", roots))
     if isinstance(declared, str):
@@ -800,10 +809,14 @@ def migrate_map(row: dict, module: dict, lanes: dict, source_base: dict) -> dict
         migrated["sourceObjects"] = current_source_objects(migrated)
     evidence = migrated.get("exactSourceEvidence")
     if isinstance(evidence, dict) and evidence.get("kind") == "path_blob_manifest_v1":
-        evidence["entries"] = [
-            {**entry, "blobSha": git("rev-parse", f"HEAD:{entry['path']}")}
-            for entry in evidence.get("entries", [])
-        ]
+        # Keep the loaded row unchanged so a manifest-only update is written.
+        migrated["exactSourceEvidence"] = {
+            **evidence,
+            "entries": [
+                {**entry, "blobSha": git("rev-parse", f"HEAD:{entry['path']}")}
+                for entry in evidence.get("entries", [])
+            ],
+        }
     return migrated
 
 
