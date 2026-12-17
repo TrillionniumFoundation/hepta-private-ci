@@ -281,6 +281,17 @@ impl<T: CognitiveCheckpointTransport> ObjectiveSenderCheckpoint
             .acknowledge_current(committed, writer)
             .await
     }
+
+    async fn confirm_retained_current(
+        &self,
+        committed: &CognitiveRecoveryAnchor,
+        writer: &ObjectiveSenderWriterFence,
+    ) -> Result<CognitiveRecoveryAnchor, ObjectiveSenderCheckpointError> {
+        self.receipt_transaction()
+            .await
+            .confirm_retained_current(committed, writer)
+            .await
+    }
 }
 
 /// An explicit transaction over the unique protected receipt coordinator.
@@ -352,17 +363,7 @@ impl<T: CognitiveCheckpointTransport> ProtectedReceiptTransaction<'_, T> {
             return Err(ObjectiveSenderCheckpointError::Refused);
         }
         if self.owner.gate.is_fenced() {
-            // Independent readback may settle an unchanged cut. It cannot
-            // reopen this publisher or mint another Objective send ticket.
-            let observed = self.owner.read_head(&self.receipt).await?;
-            if observed.head.phase != CognitiveCheckpointPhase::Current
-                || observed.head.proposal.is_some()
-                || observed.head.last_current != *committed
-            {
-                return Err(ObjectiveSenderCheckpointError::Unavailable);
-            }
-            *self.receipt = observed;
-            return Ok(committed.clone());
+            return self.confirm_retained_current(committed, writer).await;
         }
         if self.receipt.head.phase == CognitiveCheckpointPhase::Current {
             // The original sender holds a real BEGIN IMMEDIATE writer lock
@@ -399,6 +400,30 @@ impl<T: CognitiveCheckpointTransport> ProtectedReceiptTransaction<'_, T> {
         // Stay closed. The next checkout must independently invalidate Current
         // with a durable Dirty ACK before any original-owner commit is possible.
         attempt.acknowledge();
+        Ok(committed.clone())
+    }
+
+    async fn confirm_retained_current(
+        &mut self,
+        committed: &CognitiveRecoveryAnchor,
+        writer: &ObjectiveSenderWriterFence,
+    ) -> Result<CognitiveRecoveryAnchor, ObjectiveSenderCheckpointError> {
+        if committed.owner_agent_id != self.receipt.head.owner_agent_id
+            || writer.owner_agent_id != self.receipt.head.owner_agent_id
+            || !self.receipt.head.writer_binding.matches(writer)
+        {
+            return Err(ObjectiveSenderCheckpointError::Refused);
+        }
+        // Always read, including when called before the local gate is fenced.
+        // No local sample authorizes a protected-host publication here.
+        let observed = self.owner.read_head(&self.receipt).await?;
+        if observed.head.phase != CognitiveCheckpointPhase::Current
+            || observed.head.proposal.is_some()
+            || observed.head.last_current != *committed
+        {
+            return Err(ObjectiveSenderCheckpointError::Unavailable);
+        }
+        *self.receipt = observed;
         Ok(committed.clone())
     }
 }

@@ -128,4 +128,79 @@ impl<C: ObjectiveSenderCheckpoint> ProductionObjectiveSender<C> {
         self.writer.sender_live_check()?;
         Ok(snapshot)
     }
+
+    /// Classify the original anti-replay keys through the read-only pool.
+    /// This cannot create a ticket or authorize a later write. The caller still
+    /// returns CheckpointFenced if no request occupies those keys.
+    pub(super) async fn require_unretained_snapshot(
+        &self,
+        request: &ObjectiveSenderRequest,
+    ) -> Result<(), ObjectiveSenderError> {
+        self.writer.sender_live_check()?;
+        self.writer.verify_authority().await?;
+        let mut transaction = self
+            .writer
+            .store
+            .observation_pool()
+            .begin()
+            .await
+            .map_err(unavailable)?;
+        self.writer.current_fence(&mut transaction).await?;
+        let result = store::require_unretained(&mut transaction, request).await;
+        transaction.rollback().await.map_err(unavailable)?;
+        self.writer.sender_live_check()?;
+        result
+    }
+
+    /// A permanently fenced generation may only re-acknowledge an exact event
+    /// already retained by this owner. Hold the original serialization barrier
+    /// through the independent ACK, then roll back without changing any row.
+    /// No checkpoint acknowledgement resets the gate or the ticket's state.
+    pub(super) async fn acknowledge_retained_event<F>(
+        &self,
+        ticket: &ObjectiveSenderTicket,
+        kind: store::EventKind,
+        observation: &str,
+        check: Option<F>,
+    ) -> Result<(), ObjectiveSenderError>
+    where
+        F: FnOnce(&ObjectiveSenderSnapshot) -> Result<(), ObjectiveSenderError> + Send,
+    {
+        self.require_ticket_owner(ticket)?;
+        self.writer.sender_live_check()?;
+        self.writer.verify_authority().await?;
+        if ticket.request.origin.agent_id != *self.writer.owner_agent_id() {
+            return Err(ObjectiveSenderError::IdentityMismatch);
+        }
+        let mut transaction = self.writer.store.begin_checkpoint_barrier().await?;
+        self.writer.current_fence(&mut transaction).await?;
+        store::require_request(&mut transaction, &ticket.request).await?;
+        if let Some(check) = check {
+            let snapshot = store::snapshot(&mut transaction, &ticket.request).await?;
+            check(&snapshot)?;
+        }
+        store::require_retained_event(&mut transaction, &ticket.request, kind, observation).await?;
+        // A fenced retry may only confirm an already retained independent cut.
+        // The ordinary publication callback is never an implicit fallback.
+        let attempt = self.writer.store.commit_gate.checkpoint_attempt();
+        let writer = self.writer.current_fence(&mut transaction).await?;
+        let current =
+            capture_recovery_anchor(&mut transaction, self.writer.owner_agent_id()).await?;
+        self.writer.sender_live_check()?;
+        let acknowledged = tokio::time::timeout(
+            self.deadline,
+            self.checkpoint.confirm_retained_current(&current, &writer),
+        )
+        .await
+        .map_err(|_| ObjectiveSenderError::AcknowledgementUnknown)?
+        .map_err(|_| ObjectiveSenderError::AcknowledgementUnknown)?;
+        if acknowledged != current {
+            return Err(ObjectiveSenderError::AcknowledgementUnknown);
+        }
+        self.writer.sender_live_check()?;
+        attempt.acknowledge();
+        transaction.rollback().await.map_err(unavailable)?;
+        self.writer.sender_live_check()?;
+        Ok(())
+    }
 }

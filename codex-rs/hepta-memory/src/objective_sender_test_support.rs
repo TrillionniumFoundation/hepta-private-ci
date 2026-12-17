@@ -87,10 +87,9 @@ impl TestCheckpoint {
             verifier,
         }
     }
-}
 
-impl ObjectiveSenderCheckpoint for TestCheckpoint {
-    async fn acknowledge_current(
+    // Synthetic fixture ACK only; this fixture has no protected publication backend.
+    async fn respond_to_fixture_request(
         &self,
         current: &CognitiveRecoveryAnchor,
         writer: &ObjectiveSenderWriterFence,
@@ -118,6 +117,24 @@ impl ObjectiveSenderCheckpoint for TestCheckpoint {
                 Ok(current.clone())
             }
         }
+    }
+}
+
+impl ObjectiveSenderCheckpoint for TestCheckpoint {
+    async fn acknowledge_current(
+        &self,
+        current: &CognitiveRecoveryAnchor,
+        writer: &ObjectiveSenderWriterFence,
+    ) -> Result<CognitiveRecoveryAnchor, ObjectiveSenderCheckpointError> {
+        self.respond_to_fixture_request(current, writer).await
+    }
+
+    async fn confirm_retained_current(
+        &self,
+        current: &CognitiveRecoveryAnchor,
+        writer: &ObjectiveSenderWriterFence,
+    ) -> Result<CognitiveRecoveryAnchor, ObjectiveSenderCheckpointError> {
+        self.respond_to_fixture_request(current, writer).await
     }
 }
 

@@ -2,6 +2,7 @@
 
 use super::ObjectiveSenderError;
 use super::ObjectiveSenderSnapshot;
+use super::ProductionWriterError;
 use super::model::*;
 use crate::CognitiveStoreError;
 use crate::cognitive_store::unavailable;
@@ -88,10 +89,9 @@ fn binding_json(
     Ok(json)
 }
 
-pub(super) async fn retain(
+pub(super) async fn require_unretained(
     tx: &mut Transaction<'_, Sqlite>,
     request: &ObjectiveSenderRequest,
-    fence: &OwnerFence,
 ) -> Result<(), ObjectiveSenderError> {
     let identity = &request.identity;
     let present: i64 = sqlx::query_scalar(
@@ -112,6 +112,16 @@ pub(super) async fn retain(
     if present != 0 {
         return Err(ObjectiveSenderError::AlreadyRetained);
     }
+    Ok(())
+}
+
+pub(super) async fn retain(
+    tx: &mut Transaction<'_, Sqlite>,
+    request: &ObjectiveSenderRequest,
+    fence: &OwnerFence,
+) -> Result<(), ObjectiveSenderError> {
+    require_unretained(tx, request).await?;
+    let identity = &request.identity;
     let binding = binding_json(request, fence)?;
     reserve(
         tx,
@@ -188,6 +198,24 @@ pub(super) async fn retained_page(
         requests.push(request);
     }
     Ok(requests)
+}
+
+/// Prove exact retained bytes without appending or creating a permit.
+pub(super) async fn require_retained_event(
+    tx: &mut Transaction<'_, Sqlite>,
+    request: &ObjectiveSenderRequest,
+    kind: EventKind,
+    observation: &str,
+) -> Result<(), ObjectiveSenderError> {
+    let events = read_events(tx, request, ExistingPermit::Required).await?;
+    if kind == EventKind::PermitIssued
+        || !events
+            .iter()
+            .any(|event| event.kind == kind && event.observation == observation)
+    {
+        return Err(ProductionWriterError::CheckpointFenced.into());
+    }
+    Ok(())
 }
 
 pub(super) async fn append(
