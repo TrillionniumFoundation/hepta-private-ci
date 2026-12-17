@@ -10,6 +10,8 @@ encoder 将多模态输入转为受控生成过程的初值，再用递归 NDU �
 
 本轮固定主树 `ce719c539b3b2e59be459aae7286c18f57cb0709`，完整清点 14,255 个树节点、12,586 个文件，随后审查相关 NDU、Stem、Neuron、反馈、Bellman 与训练实现。这个数字表示全树清点，不能解释为逐行审过所有文件或重现所有分支。主线快照中未找到 `.hia`/`.hepta` 文件；该结论不覆盖其他分支。最新实际 HIA runtime 配置和主线代码库存是两个不同证据对象。
 
+另沿固定 main 和两条研究分支核查模态表示边界，并读取 54 个相关执行/桥接源文件：未发现 MP1/feedback 数组无映射地作为 rollout bitmask 传入的当前调用点。它们属于不同合同，未来连接须按名称映射；[完整范围与源码身份](continuation_20261216/modality_order_boundary_audit.json) 保留。
+
 原主线的有限 Q32 递归、外部价值表驱动的反馈、共享 Stem/Q24 构造和预算/STOP 组件均存在；它们尚未组成经过真实自然媒体验证的全模态训练器。具体清点、源码边界和当前 HIA profile 见 [本轮仓库审计](continuation_20261216/repository_audit.md) 与 [HIA 接口](global_ndu_20261216/HIA_RUNTIME_ZH.md)。
 
 ### 本轮已经推送的推导与实现
@@ -22,6 +24,8 @@ encoder 将多模态输入转为受控生成过程的初值，再用递归 NDU �
 | 一阶 cotangent 与 Torch 接线 | [源码与预检](global_ndu_20261216/polynomial_cotangent/README.md) | `O(Md)` 中间工作量，避免显式 `M×P` 样本梯度表；4 组 NumPy 与独立 28 案例通过；9 组实际 Torch 验收也已通过，见独立结果页 |
 | bounded CE 多项式近似 | [证明、程序和 30 组实际结果](global_ndu_20261216/controlled_ce_approximation/README.md) | 将非线性 ratio 目标转为有显式截断界的多项式总体目标，再用 distinct-index 估计；单个随机实现不保证单调/非扩张 |
 | 有限二阶矩方差定理 | [证明和 36 组实际结果](global_ndu_20261216/controlled_ce_variance/README.md) | `1/M` 方差加几何阶数截断误差；包含梯度无界但二阶矩有限的解析 oracle |
+| 有限时域策略价值误差 | [完整推导和 7 组实际代数验收](global_ndu_20261216/recursive_policy_regret/README.md) | 将截断、抽样、critic、模型与动作求解误差接到同一执行策略的 regret；明确条件抽样与网格覆盖 |
+| Controlled CE 完整神经接线 | [新 API 与预声明验证](global_ndu_20261216/polynomial_cotangent/CONTROLLED_CE_TORCH.md) | encoder→五物理参数 reset→四头→联合 CE，18 参数；源码已冻结，5 组真实 Torch run 49987788237 排队中 |
 | Fisher 到神经梯度矩条件 | [新接合推导](global_ndu_20261216/controlled_ce_variance/FISHER_TO_K2_ZH.md) | 复用旧 compact 证明，显式保留神经 Jacobian、trajectory score 与 STOP 条件 |
 | 未截断负电压的 reset Fisher 与有限轨迹矩 | [新证明和 6 组精确代数结果](global_ndu_20261216/reset_fisher_moments/README.md) | 去掉电压负方向紧界；以四次状态包络及轨迹矩接合 K2，仍明确 active gap、完整 Jacobian 和 STOP 条件 |
 | frozen reset law 的一阶 Torch bridge | [实际 CPU 验收](continuation_20261216/torch_engineering_observed.json) | 8 组全通过，包含参数/广播梯度、极小 eta、拒绝非法域；不是完整神经训练已接通 |

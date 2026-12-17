@@ -644,3 +644,28 @@ E\|\widehat g_d-\nabla\mathrm{CE}\|^2
 对原过程 `v_next=X_t-b*N`，逐路径有 `v_next >= -v^- -2*M_*T-2*A*B`、`v_next < b_max`。反射原理给 `E B^4 <=6`，Minkowski 因而给有限轨迹状态 L4 范数的线性增长界，无需让所有电压一直留在旧紧区间。随后可以控制 `sum E[active*||J_k||op^2*B(|v_k|)]`；完整 Jacobian 统一于时域有界时，该 reset 信息界为 `O(H^5)`。允许多项式 Jacobian 增长的条件推论需相应更高状态矩；不能隐藏 recurrent Jacobian 或 payoff 偏导本身的增长。
 
 完整证明、明确的下一步 gap 不自动合法反例、六组 Fraction 原始结果和资源回执均已保存。oracle 回代 `|v|=.3` 精确重现旧 trace 常数，核对 1,200 个确定性路径代表与八个时域；没有生成 Brownian 样本、调用随机 law 或执行训练。新结果补齐一项域覆盖条件，未把 hard STOP 边界、完整 joint law、浮点执行误差或多模态质量归入已解决。
+
+## 14. 从阶段误差到执行策略的有限时域价值界
+
+新的 [递归策略误差推导](recursive_policy_regret/README.md) 区分 action-value Q 和
+Bellman backup T=sup Q。对已声明且单调的递归目标，精确 Q 的 continuation
+稳定性常数为 L_k；W 是同一条件 critic，b_k 是对 Q(W) 的统一 value 估计误差，
+zeta_k 是 chosen-action target 的 critic 残差，epsilon_k 是原可行 action 集上的
+求解 gap。令 w_k 为此前 L 的乘积，则在共同误差事件上：
+
+`0 <= V*_0 - V^pi_0 <= 2 w_H delta_H + sum_k w_k (2 b_k + 2 zeta_k + epsilon_k)`。
+
+证明分别将 W 与最优 value、实际执行策略 value 比较，避免重复传播同一个
+critic 误差。它不要求单次随机多项式算子自身收缩，也不把参数梯度 MSE 当作
+全局 action 求解 gap。有限 action 网格版本另计一次已证明的网格遗漏误差。
+
+固定 bounded CE 的样本 value 半径为
+`(r A_d(r)/eta) sqrt(2 log(2N/delta)/M)`，其中
+`A_d=sum_{j=0}^{d-1}r^j`；它加上原截断界后再乘 aggregator Lipschitz 常数。
+采样前须固定相应 critic、模型、degree、reward 域和查询集合，或提供适用的
+全候选类统一界。eta=0 单独使用 Hoeffding；连续状态训练点不等于全状态覆盖。
+
+7 组标准库工程验收已实际通过，包含 17 个有限控制配置、256 次 U-statistic
+坐标替换和反例：无偏 action estimates 的 empirical greedy 仍有期望 regret 1/4；
+零真梯度、零梯度估计误差仍可有全局 regret 1；degree 1 的 CE 近似甚至可能离开
+原 payoff 区间。完整证明、数据和执行收据各自保存，这些例子没有神经训练更新。

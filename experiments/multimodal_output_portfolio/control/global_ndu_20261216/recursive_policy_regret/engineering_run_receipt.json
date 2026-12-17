@@ -1,0 +1,45 @@
+{
+  "schema": "hepta-recursive-policy-regret-bounded-engineering-run-v1",
+  "complete": true,
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-I",
+    "-B",
+    "/tmp/hepta-ndu-policy-regret-20261216-v1/verify_policy_regret.py",
+    "--output",
+    "/tmp/hepta-ndu-policy-regret-20261216-v1/verification.json"
+  ],
+  "python_version": "3.12.16",
+  "source_git_blob": "b6a0867ad69c5c0eb12b38e1b33e89740f11d55f",
+  "source_sha256": "d5af82d1ea8336b9f922e91a716c9fae404451f498ee676b6f62e23a55d6a947",
+  "source_bytes": 11290,
+  "returncode": 0,
+  "elapsed_seconds": 0.07808483100961894,
+  "limits": {
+    "wall_timeout_seconds": 10,
+    "cpu_limit_seconds": 9,
+    "address_space_limit_bytes": 268435456,
+    "affinity": [
+      0
+    ]
+  },
+  "child_peak_rss_kib": 13568,
+  "artifacts": {
+    "verification.json": {
+      "bytes": 127942,
+      "sha256": "71722cf951d5ec3f30f2e697ca5f6c5330a9a95a078ebe83aa57ebdfcb2babb8"
+    },
+    "oracle.stdout.txt": {
+      "bytes": 219,
+      "sha256": "0d0eddbd16d1086edb8760b024fda7298b37e6f13f515d828f637a43000befcd"
+    },
+    "oracle.stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "random_draws": 0,
+  "model_forward_calls": 0,
+  "training_updates": 0,
+  "scientific_trials": 0
+}
