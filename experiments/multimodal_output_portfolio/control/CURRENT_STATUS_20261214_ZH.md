@@ -1,8 +1,8 @@
 # 递归 NDU、多输出生成与实际执行：当前状态
 
-## 2026-12-17 13:27 纽约：本轮实际进展
+## 2026-12-17 13:49 纽约：本轮实际进展
 
-状态整理时间：2026-12-17 18:27 UTC。one-hit/clock保留首轮数值拒绝，五行修复后原六组全部实际通过；优先传输八组与自然发布十二个故障案例也已实际通过并完整推送。首次命中/存活joint score、reset路径、moving-clock边界和Fisher界已完成推导，最小fixed-clock源码已推，数值验收待执行。MUNI完整权重已取回并独立核SHA，自然36计划仍未执行。19源准备的原远端请求目前launch_unknown、正常退役fence也未获确认；当前job目录与新stage receipt缺失，历史配置仍可读。外部中断不计主动研究，未声明完成20小时或全部缺口闭合。原Colab科学文件仍缺失，当前可用云入口观察继续保留。
+状态整理时间：2026-12-17 18:49:29 UTC。one-hit/clock修复后的六组、优先传输八组、自然发布十二例、fixed-clock联合score四组均已实际通过并完整推送；各自原失败与适用范围保留。首命中联合score、reset路径、moving-clock边界及Fisher界已推导。MUNI完整权重已恢复并核SHA，但自然36计划尚未执行。原19源staging与一次后续只读容量检查均启动未知；正常文件写入已明确返回ENOSPC，尚无statvfs/inode结果或历史因果定位。主工作区又报告offline，文字推导、源码静审与Git发布继续；外部中断不计主动研究，未声明20小时或全部缺口完成。
 
 ### 研究结论与仓库基线
 
@@ -120,7 +120,7 @@ MUNI真实权重的有用半径、F32包络与付费部署收益尚未建立。
 
 [one-hit/clock联合接口](renewal/one_hit_clock_20261217/README.md)实现单标量固定mode的首次命中、独立条件命中时间、survival端点、终端优先级和Fraction段账本。首次运行在16个分位数后触发computed CDF lost bracket monotonicity，原exit1/未timeout及[完整失败原件](renewal/one_hit_clock_20261217/results/run_01_rejected/README.md)保留。五行修复只在原残差与括区宽度条件已全部满足时提前停止，不改CDF、容差或cohort。修复后唯一运行六组全部通过：18分位数、3存活、2辅助未来丢弃、4优先级、1变mode序列及27拒绝；wall0.937767225秒，CPU0.885797秒，RSS30130176字节，组已消失。最大独立条件CDF残差3.610942728e-13，见[修复原件](renewal/one_hit_clock_20261217/results/run_02_repair/README.md)。仍无全域libm界、真实时间成本enclosure或相关多neuron停止分布完成声明。
 
-[联合score证明](renewal/one_hit_clock_20261217/FIXED_CLOCK_SCORE_ZH.md)给出hit与survival共同观察空间、分支score的CDF导数相消、I_mu,mu=E[D]/sigma²、局部Fisher界、g²I_gg趋于2和softplus的条件性尺度控制。hit后的gap=b保留J_b，survival固定U后同barrier的gap路径为0；可变clock采用r=s/h时同时保留密度Jacobian与payoff时间路径，不能遗漏移动支撑边界。最小[fixed-clock接口](renewal/one_hit_clock_20261217/FIXED_CLOCK_SCORE_API_ZH.md)已全文静审和实际AST核验，复用冻结n=0核；数值验收尚未执行，解析law不等同F64反演程序law。
+[联合score证明](renewal/one_hit_clock_20261217/FIXED_CLOCK_SCORE_ZH.md)给出hit与survival共同观察空间、分支score的CDF导数相消、I_mu,mu=E[D]/sigma²、局部Fisher界、g²I_gg趋于2和softplus的条件性尺度控制。hit后的gap=b保留J_b，survival固定U后同barrier的gap路径为0；可变clock采用r=s/h时同时保留密度Jacobian与payoff时间路径，不能遗漏移动支撑边界。最小[fixed-clock接口](renewal/one_hit_clock_20261217/FIXED_CLOCK_SCORE_API_ZH.md)复用冻结n=0核。唯一四组验收已实际通过：独立积分/恒等式误差最大1.443289932e-15，48个score差分最大2.459105808e-9，广播VJP及两段路径差分最大5.764583255e-11；hit后gap导数为-0.858004811729，错误detach会给+1。CPU0.277574秒、RSS26890240字节，组已消失，所有源不变；回执内wall0.322046587秒在最终回执写入前采样，末端deadline检查通过，未虚构写后的精确wall。见[完整原件](renewal/one_hit_clock_20261217/fixed_clock_score_results/first_20261217/README.md)。没有RNG、采样器或模型训练；解析law仍不等同F64反演程序law。
 
 
 ### 原 Colab 科学报告完成，原数据尚不可复算
@@ -155,7 +155,7 @@ attempt2沿同一源码运行一次，SHA256 `6b09ad437608897f05be1b18be7b21bfbc
 下一轮[前瞻回收方案](neural/step_projection/recovery_plan_20261217/PROSPECTIVE_MATERIALIZATION_ZH.md)
 已绑定原167科学文件与14 provenance文件、17原始输入、18格selection协议；
 4个原字节core aliases先交付，固定24 ZIP、256KiB chunks及512MiB总合同不变。
-95/131/167文件层的能力分别标明，完整tier需原inner-manifest关联。writer/reader首次固定八组验收已通过：181个合成文件逐字节往返，core/primary/finite/full为4/95/131/167；已验证core先于index恢复、尾部未完成时保留已完成文件、5项传输拒绝与9项域拒绝。原wall1.725531310秒、CPU1.679952秒、RSS28684KiB，组已消失，16源/参考身份不变。见[实际原件](continuation_20261217/step_projection_recovery/priority_transport/results/first_20261217/README.md)。这是传输工程结果，真实provider包装器与按scope独立数值审计仍在接入，未读过缺失科学数组。
+95/131/167文件层的能力分别标明，完整tier需原inner-manifest关联。writer/reader首次固定八组验收已通过：181个合成文件逐字节往返，core/primary/finite/full为4/95/131/167；已验证core先于index恢复、尾部未完成时保留已完成文件、5项传输拒绝与9项域拒绝。原wall1.725531310秒、CPU1.679952秒、RSS28684KiB，组已消失，16源/参考身份不变。见[实际原件](continuation_20261217/step_projection_recovery/priority_transport/results/first_20261217/README.md)。这是传输工程结果。新的[provider包装器](continuation_20261217/step_projection_recovery/priority_transport/WRAPPER_INTEGRATION_ZH.md)和[按scope数值审计](continuation_20261217/step_projection_recovery/priority_transport/SCOPED_SCIENCE_AUDIT_ZH.md)已完成全文/差异独立静审并推送，新增小接口门尚未执行。wrapper使用普通copy原子镜像，30个真实work占位先于prepare，保留65/480/555/590/600秒合同和单次2秒cleanup观察；未知source组不打包。primary/finite/full分别要求95/131/167件和原完整166项manifest；core只报告4个原JSON，不冒充科学数值。原10函数及finite8statement AST不变；未读过缺失科学数组，没有第三次科学运行。
 同job status先填CAS、独立核全字节/科学结果，再正常collect与release；不以质量必须提高作为释放条件。
 尚未启动第三次科学训练，也未用新传输清单替换旧缺失原件。
 
@@ -188,7 +188,7 @@ Colab注册private stage32MiB、runner文件写cap≤128MiB；本次未观察到
 保留原入口/源与实际结果。继续原CPUreference路径，原36plans和300/360/120秒合同不变。
 首跑前最终result/manifest与admission写盘计时已修复，冻结的8+4个故障案例首次实际全部通过；post-receipt wall0.172282721秒，CPU0.15461秒，RSS15872KiB，组已消失。34个原文件共107034字节完整保留，验证记录SHA98c2dae184ef91a19bd50721e51d3c0f24be861fee65bfe3579515910c2b37f3，见[发布故障验收](real_backbone/muni_natural_features/publication_20261217/results/first_20261217/README.md)。该验收没有Torch或模型调用。
 
-19份最终源共142649字节已封存在Git，保持15项原字节并更新run/admit/protocol和precision helper。新的[CPU运行合同](real_backbone/muni_natural_features/cpu_reference_20261217/RUNBOOK.md)保留120/300/360秒、4GiB和单线程，并在任何科学import前落实单CPU affinity/nice15。原远端source stage请求1a285340b86-774e-2b4a返回launch_unknown；当前原job目录及新stage receipt缺失，历史config SHA保持，host health正常。相同请求仅reused原identity；两次正常retire-unobserved仍retirement_unknown/future fence=null。全部[原观察](real_backbone/muni_natural_features/cpu_reference_20261217/source_stage_attempt1/README.md)已推，没有改runtime历史或权限；150KiB stdin直接置入单argv的猜测已被已读Rust stdin-pipe路径排除，实际失败落点仍待核。依赖/资产admission及真正forward尚未执行。
+19份最终源共142649字节已封存在Git，保持15项原字节并更新run/admit/protocol和precision helper。新的[CPU运行合同](real_backbone/muni_natural_features/cpu_reference_20261217/RUNBOOK.md)保留120/300/360秒、4GiB和单线程，并在任何科学import前落实单CPU affinity/nice15。原远端source stage请求1a285340b86-774e-2b4a返回launch_unknown；当前原job目录及新stage receipt缺失，历史config SHA保持，host health正常。相同请求仅reused原identity；两次正常retire-unobserved仍retirement_unknown/future fence=null。全部[原观察](real_backbone/muni_natural_features/cpu_reference_20261217/source_stage_attempt1/README.md)已推，没有改runtime历史或权限；150KiB stdin直接置入单argv的猜测已被已读Rust stdin-pipe路径排除。随后正常create-only小文件写入明确返回ENOSPC，旧Ruff缓存目录已不存在；目录读取两次SSH255、账号override路径被接口拒绝。唯一新的只读容量job1a2854ffefd-774e-2c0e也launch_unknown且远端job目录不存在，故尚无可用容量、inode或可删文件清单；没有清理文件或更改既有runtime历史/权限。详见[原存储观察](real_backbone/muni_natural_features/cpu_reference_20261217/storage_recovery_20261217/README.md)。ENOSPC可能解释新目录创建失败，但不证明原未知作业的历史。依赖/资产admission及真正forward尚未执行。
 
 ### 原生CI和实际格式入口
 
@@ -202,7 +202,7 @@ Colab注册private stage32MiB、runner文件写cap≤128MiB；本次未观察到
 
 ### 下一步依赖与质量判断
 
-继续接通fixed-clock联合score的唯一窄数值验收、真实优先传输包装器与分层数值审计；恢复原source-stage请求的正常管理状态，完成MUNI自然CPU准入及首跑，并恢复HIA原账本剩余页。
+下一步直接接合现147参数actor的policy-only更新：85策略参数、62冻结参数；固定共同history和动作后，转移law对策略参数的条件score为零，避免重复计分。恒定eta的终端entropic子类、平均prompt CE与pooled transformed utility必须分开，外部固定质量与真实STOP费用仍是学习前提。工作区恢复后只执行新增wrapper/scope的窄接口门；ROG正常存储恢复后先对账原stage和只读容量job，确认原stage future fence，再落实19源、CPU准入与首次36计划forward。HIA仍待恢复原账本剩余页。
 one-hit修复六组、优先传输八组、自然发布十二项原件已完整推送，不重复这些已通过的验收。
 Euler与geometry原件已闭合，不重复运行。原Colab数据缺失和legacy release缺口仍按原身份记录；新科学只在明确前瞻合同下启动。后续训练优先固定缺失模态外部质量、合法信息状态、准确encoder特征空间与真实NFE/费用，再做匹配预算的强基线、联合正确与独立OOD；默认内部G抬分和STOP退化不充当训练收益。
 
