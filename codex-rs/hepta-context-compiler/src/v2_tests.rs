@@ -1,5 +1,9 @@
 use super::*;
 
+#[cfg(feature = "hia-native")]
+#[path = "v2/context_selection_native_tests.rs"]
+mod native_selection_tests;
+
 use codex_hepta_contracts::PROVIDER_EVIDENCE_SCHEMA_VERSION;
 use codex_hepta_contracts::ProviderInvocationIntent;
 use codex_hepta_contracts::ProviderRequestBinding;

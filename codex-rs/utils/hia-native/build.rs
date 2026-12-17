@@ -32,6 +32,9 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_COGNITIVE_RETRIEVAL_RANK").is_some() {
         link_native("cognitive_retrieval_rank");
     }
+    if std::env::var_os("CARGO_FEATURE_CONTEXT_SELECTION").is_some() {
+        link_native("context_selection");
+    }
     if std::env::var_os("CARGO_FEATURE_FD_TRANSFER").is_some() {
         link_native_fd("fd_transfer");
     }

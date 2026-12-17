@@ -1016,9 +1016,31 @@
         }
       ],
       "raw_abi_gate": "test_cognitive_retrieval_rank_abi.py",
-      "source_revision": "7086828139602b15a2e32d78b54bfceb9b87cb29",
+      "source_revision": "d550d942b0f822fec71cb4b6c351abf1844a74c8",
       "source_git_blob": "ca9d9270b59994687d444ee386e934bd7303ae42",
       "source_sha256": "6798ad68b14a26a5bb368c3a8378c96d02de058434abfa83131d1a26975741b8"
+    },
+    {
+      "module": "context_selection",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/context_selection.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing compile_v2 after admission, generation, tokenizer and mandatory-group validation: mandatory token floor, value-per-token selection and role/StableId placement. Native boundary errors never select a Rust fallback; receipt digests and provider effects retain their original owners.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-context-compiler",
+          "path": "codex-rs/hepta-context-compiler"
+        }
+      ],
+      "raw_abi_gate": "test_context_selection_abi.py",
+      "source_revision": "72aeeb7e3b67c7246da07d2c1a0c5e85dfd15b6c",
+      "source_git_blob": "411b3d0a99b4533449b533dd6c59d291d7525e3f",
+      "source_sha256": "f4e5228682eaa416c9e02e31a174b8b83cb8b48fc46dd34acfc55819f5c2203b"
     }
   ],
   "platform_components": [

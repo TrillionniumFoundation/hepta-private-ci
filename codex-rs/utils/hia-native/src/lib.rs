@@ -60,7 +60,8 @@ impl Error for NativeAbiError {}
     feature = "operations-claim-transition",
     feature = "objective-feasibility",
     feature = "cognitive-revision",
-    feature = "cognitive-retrieval-rank"
+    feature = "cognitive-retrieval-rank",
+    feature = "context-selection"
 ))]
 mod borrowed;
 #[cfg(feature = "wire-negotiation")]
@@ -113,6 +114,11 @@ pub use cognitive::cognitive_revision;
 mod retrieval_rank;
 #[cfg(feature = "cognitive-retrieval-rank")]
 pub use retrieval_rank::cognitive_retrieval_rank;
+
+#[cfg(feature = "context-selection")]
+mod context_selection;
+#[cfg(feature = "context-selection")]
+pub use context_selection::context_selection;
 
 #[cfg(feature = "fd-transfer")]
 pub mod fd_transfer;

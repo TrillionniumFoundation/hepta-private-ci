@@ -14,9 +14,12 @@
 //! Admission verifiers, serializers, tokenizers and evidence verifiers remain
 //! explicit trusted adapter seams that require product-host qualification.
 
+#[cfg(feature = "hia-native")]
+mod context_selection_native;
 mod delivery_evidence;
 mod preparation_archive;
 
+#[cfg(not(feature = "hia-native"))]
 use std::cmp::Ordering;
 use std::collections::BTreeMap;
 use std::collections::BTreeSet;
@@ -1185,51 +1188,58 @@ pub fn compile_v2(
         mandatory_ids.extend(group.item_ids.iter().cloned());
     }
 
-    let mandatory_tokens = mandatory_ids.iter().try_fold(0_u64, |total, item_id| {
-        let Some(candidate) = by_id.get(item_id) else {
-            return Err(ContextCompilerV2Error::UnknownMandatoryItem(
-                item_id.to_string(),
-            ));
-        };
-        total
-            .checked_add(candidate.tokenization.token_count())
-            .ok_or(ContextCompilerV2Error::Arithmetic)
-    })?;
-    if mandatory_tokens > request.token_budget {
-        return Err(ContextCompilerV2Error::InsufficientMandatoryBudget {
-            required_tokens: mandatory_tokens,
-            token_budget: request.token_budget,
-        });
-    }
-
-    let mut selected = by_id
-        .values()
-        .filter(|candidate| mandatory_ids.contains(&candidate.item_id))
-        .cloned()
-        .collect::<Vec<_>>();
-    selected.sort_by(context_placement_order);
-    let mut optional = by_id
-        .values()
-        .filter(|candidate| !mandatory_ids.contains(&candidate.item_id))
-        .cloned()
-        .collect::<Vec<_>>();
-    optional.sort_by(value_per_token_order);
-
-    let mut used_tokens = mandatory_tokens;
-    let mut omitted = Vec::new();
-    for candidate in optional {
-        let next = used_tokens
-            .checked_add(candidate.tokenization.token_count())
-            .ok_or(ContextCompilerV2Error::Arithmetic)?;
-        if next > request.token_budget {
-            omitted.push(candidate.item_id);
-        } else {
-            used_tokens = next;
-            selected.push(candidate);
+    #[cfg(feature = "hia-native")]
+    let (used_tokens, selected, omitted) =
+        context_selection_native::select(&by_id, &mandatory_ids, request.token_budget)?;
+    #[cfg(not(feature = "hia-native"))]
+    let (used_tokens, selected, omitted) = {
+        let mandatory_tokens = mandatory_ids.iter().try_fold(0_u64, |total, item_id| {
+            let Some(candidate) = by_id.get(item_id) else {
+                return Err(ContextCompilerV2Error::UnknownMandatoryItem(
+                    item_id.to_string(),
+                ));
+            };
+            total
+                .checked_add(candidate.tokenization.token_count())
+                .ok_or(ContextCompilerV2Error::Arithmetic)
+        })?;
+        if mandatory_tokens > request.token_budget {
+            return Err(ContextCompilerV2Error::InsufficientMandatoryBudget {
+                required_tokens: mandatory_tokens,
+                token_budget: request.token_budget,
+            });
         }
-    }
-    selected.sort_by(context_placement_order);
-    omitted.sort();
+
+        let mut selected = by_id
+            .values()
+            .filter(|candidate| mandatory_ids.contains(&candidate.item_id))
+            .cloned()
+            .collect::<Vec<_>>();
+        selected.sort_by(context_placement_order);
+        let mut optional = by_id
+            .values()
+            .filter(|candidate| !mandatory_ids.contains(&candidate.item_id))
+            .cloned()
+            .collect::<Vec<_>>();
+        optional.sort_by(value_per_token_order);
+
+        let mut used_tokens = mandatory_tokens;
+        let mut omitted = Vec::new();
+        for candidate in optional {
+            let next = used_tokens
+                .checked_add(candidate.tokenization.token_count())
+                .ok_or(ContextCompilerV2Error::Arithmetic)?;
+            if next > request.token_budget {
+                omitted.push(candidate.item_id);
+            } else {
+                used_tokens = next;
+                selected.push(candidate);
+            }
+        }
+        selected.sort_by(context_placement_order);
+        omitted.sort();
+        (used_tokens, selected, omitted)
+    };
 
     let selected_ids = selected
         .iter()
@@ -2334,12 +2344,14 @@ fn compute_realization_manifest_digest(items: &[ContextRealizedItemV2]) -> Diges
     Digest32::of_bytes(&bytes)
 }
 
+#[cfg(not(feature = "hia-native"))]
 fn context_placement_order(left: &ContextCandidateV2, right: &ContextCandidateV2) -> Ordering {
     left.role
         .cmp(&right.role)
         .then_with(|| left.item_id.cmp(&right.item_id))
 }
 
+#[cfg(not(feature = "hia-native"))]
 fn value_per_token_order(left: &ContextCandidateV2, right: &ContextCandidateV2) -> Ordering {
     let left_cross =
         i128::from(left.expected_value.raw()) * i128::from(right.tokenization.token_count());
@@ -2428,6 +2440,7 @@ pub enum ContextCompilerV2Error {
     InvalidDeliveryDisposition,
     InvalidObservationTime,
     AuthorityGranted,
+    NativeBoundary(String),
     Arithmetic,
 }
 
