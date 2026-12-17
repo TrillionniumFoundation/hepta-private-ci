@@ -1,0 +1,75 @@
+{
+  "schema": "hepta.ndu.bounded-odds-independent-corner-oracle-review.v1",
+  "status": "no_remaining_static_blocker",
+  "source": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "final_blob": "3ee910a72d6622c60ef9ac1d63c7a81d22c3a7c7",
+    "bytes": 8170,
+    "sha256": "52a4e8cf624ee2e9c3fff1597a89b551e129f757d0a2b27bcf688ae0df11f9b5",
+    "lines": 172,
+    "initial_fully_read_blob": "3a7adf20435672d428d62df0f8287bc288d0fdf7",
+    "intermediate_snapshot_blob": "73be501d7e6e9c71a5c07a0c1236f4d4b70480f0"
+  },
+  "review_scope": "Full initial169line source read, then exact JavaScript two-change comparison to170line snapshot repair, then exact two-line captured-length guard to final172line source. Mathematical and host-boundary static review only.",
+  "findings_closed": [
+    {
+      "finding": "host_words validated one tuple but returned a fresh tuple(q)",
+      "resolution": "Return words[:5],words[5] from the same validated immutable snapshot."
+    },
+    {
+      "finding": "verify_result later reread caller mutable q",
+      "resolution": "Capture q/legal_mask through host_words at entry and reconstruct all semantics from that tuple."
+    },
+    {
+      "finding": "Initial len(q) precedes tuple capture",
+      "resolution": "Final source verifies len(words)==6 after capture; it cannot silently substitute an extra q for the mask."
+    }
+  ],
+  "mathematics": [
+    "Every binary weight corner of [1,R]^K is enumerated by combinations across all cardinalities; the count is checked against2^K.",
+    "The objective uses exact Fraction and all corners rather than the HIA sorting network or prefix algorithm. Equality tie keys use smallest high-count followed by sorted(q,original_action_id). For fixed cardinality, an optimum consists of the smallest q, so this canonical tie matches the stable prefix source.",
+    "k=0 and k=K uniform duplication resolves to k=0. For the frozen nonuniform three-value cases (0,1,R+1), k=1 and k=2 both have value1 while k=0 and k=3 have (R+2)/3>1, so the specified smallest high-count is1.",
+    "verify_result checks whole packed u64 before independently decoding numerator/denominator/mask, legality, exact mass, pairwise odds and exact objective; valid encodings lie in(0,2^35).",
+    "Invalid semantic u64 q or mask yields only0, while malformed host values are rejected before FFI cast. All q, including inactive values, are validated.",
+    "The fixed-source API remains restricted to the R20/R21 variants; there is no float, PRNG, physical sampler, actor or training call."
+  ],
+  "prospective_cohort_counts_derived_from_source": {
+    "per_variant": {
+      "all_mask_patterns": 248,
+      "distinct_permutations": 120,
+      "nonuniform_ties": 12,
+      "valid_total": 380,
+      "invalid_mask_u64": 5,
+      "invalid_q_u64": 30,
+      "total": 415
+    },
+    "two_variants": {
+      "native_calls_planned": 830,
+      "vm_calls_planned": 830
+    },
+    "host_pre_ffi_rejections_planned": 15,
+    "counts_are_not_execution_results": true
+  },
+  "candidate_binding": {
+    "r20_assembly": "b9afa4e5c40402df7c14dade12d1727e0067224b",
+    "r20_core": "e7ca732cfe732314346e547ac75cb9011a9b8d5e",
+    "r21_assembly": "2ec8962b8140c7bd4b596119af31db8eb9828a03",
+    "r21_core": "653cd7216fc2fe45bb227ee6226ac2ef88cbbbee",
+    "independent_r21_source_review": "d4601b1d3faf3a46a6cf45faa13cf773ccd3bc27"
+  },
+  "static_variant_check": "R20 assembly becomes R21 exactly under module/export r20->r21 and fixedconstant19->20 substitutions; topology/opcodes unchanged. This is a string comparison, not source admission.",
+  "limitations": {
+    "python_ast": false,
+    "python_import": false,
+    "oracle_execution": false,
+    "vm_execution": false,
+    "compile": false,
+    "native_execution": false,
+    "all_input_machine_proof": false,
+    "safe_core_64op_profile_not_applicable_to_170ops": true,
+    "full_bellman_or_shared85_optimality_claim": false,
+    "h_calls": 0,
+    "ref_updates": 0
+  },
+  "result": "Suitable for the separately reviewed one-shot ordinary native/VM engineering gate; retain original actual results and source/runtime identities. A successful finite cohort does not establish all-input machine refinement."
+}
