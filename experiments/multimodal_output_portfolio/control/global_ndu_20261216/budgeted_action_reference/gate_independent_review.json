@@ -1,0 +1,65 @@
+{
+  "review_type": "independent_static_review_of_frozen_actor_engineering_gate",
+  "status": "passed_no_torch_execution",
+  "reviewed_inputs": {
+    "model": "39a098712a83959c9484a92588299a60b7d1aa37",
+    "fixtures": "52fbc425165c81c91a213c2ae9b6fb0bf3778cad",
+    "helper": "5a332d4596fff3d702c4f49743a30a72b00cbf33",
+    "driver": "f8317f91415daedb304cf758210f00db0bc82428",
+    "protocol": "11921b20e2dd5192bad3a65982ddaec8558f3380",
+    "owner_ast_receipt": "865930acc9bdce28ac5fb39679720e10c26a46a0"
+  },
+  "review_method": {
+    "original_482_source_lines_read_completely": true,
+    "final_v2_delta_read_and_compared": true,
+    "final_python_source_lines": 498,
+    "fixtures_and_full_protocol_read": true,
+    "owner_ast_receipt_read": true,
+    "reviewer_imported_torch": false,
+    "reviewer_executed_gate": false,
+    "scientific_trials": 0
+  },
+  "mathematical_findings": [
+    "Full score assembly uses an independent normalized NumPy softmax and ordinary logit Jacobians for categorical factors, including selected STOP.",
+    "Reset law terms use the frozen NumPy five-coordinate score contracted with ordinary physical Jacobian rows; the custom density backward is not used to construct this expected pullback.",
+    "The expected utility gradient is mean(exp(-eta*R)*partial_R + u_eta(R)*(policy_score+reset_score)), with fixed center zero and separate profile bounds.",
+    "All 147 coordinates are compared at each of three eta values in each of four cohorts, including legitimate structural zeros.",
+    "LR finite differences keep action/N/U and original log density fixed, re-evaluate the complete graph at theta +/- h*direction, and use the correct exp(ell(theta)-ell0)*u_eta(R(theta)) reference.",
+    "Three dense directions at two fixed steps for three eta values and four profiles yield 72 central differences; this is not a 147-direction basis or a coordinatewise FD claim.",
+    "Initial gap is live on first visit; observed U is detached on revisit. Barrier identity and inactive-channel tensor identity are checked.",
+    "The N=0 direct barrier partial is zero, but the complete barrier derivative includes S_mu*.015*(1-(mu/.3)^2) plus S_t*.0025*s_t*(1-s_t). The formula matches the candidate's drift and duration paths.",
+    "Static STOP pays initialization and decoder only, has zero policy/reset law and preserves the same raw payoff derivative as learned immediate STOP. The eta>0 transformed path weights differ by exp(eta*policy_fee), and the gate tests that distinction.",
+    "Sample-from-supplied-bases and fixed-history replay are compared at the same observed coordinates; the protocol does not describe the deterministic bases as IID sampling."
+  ],
+  "cohort_and_domain_checks": {
+    "replay_histories": 8,
+    "replay_profiles": 4,
+    "full_vector_vjp_comparisons": 12,
+    "lr_central_differences": 72,
+    "supplied_base_profiles": 2,
+    "static_stop_comparison": 1,
+    "domain_rejections": 44,
+    "higher_order_rejections": 2,
+    "execution_stages": 8,
+    "horizon_isolation": "B20/H4 all-T leaves four resource units, sufficient for another policy plus T action.",
+    "default_batch": "Five default histories reconstruct ten policy calls and seven resets.",
+    "interface_branches": "Fixed replay gaps remain on declared law branches under small parameter perturbations; no history is resampled for FD."
+  },
+  "engineering_findings": [
+    "The final driver uses an explicit package import after adding CONTROL, resolving the original sibling-import dependence on script-directory sys.path under Python -I.",
+    "Eight existing inputs are pinned by Git blob before import. The external workflow must also bind helper, driver and protocol hashes; source-before/source-after equality alone is not that external anchor.",
+    "Python -O is rejected so the verifier's assertions cannot be silently disabled.",
+    "CPU Python/NumPy/Torch versions are checked against the frozen environment; actual resource limits remain the workflow supervisor's separate responsibility.",
+    "Output files must be fresh. Completed stages and available current-stage trace/latest VJP/FD are retained on failure.",
+    "V2 nonfinite serialization tags preserve diagnostics; they do not relax finite-domain comparison or convert failed stages into passes.",
+    "The new partial-capture and import changes do not alter cohorts, numerical formulas, tolerances or case counts."
+  ],
+  "limitations": [
+    "No new Torch receipt exists from this review; actual execution must bind these final sources.",
+    "The independent reset assembly reuses the frozen NumPy law and does not independently rederive that law's density.",
+    "Scripted replay validates the bounded first-order graph contract, not population unbiasedness, learned improvement or all-state control optimality.",
+    "The 147-parameter graph is a joint scalar surrogate with four named mechanism channels, not natural text/audio/image/video generation.",
+    "This review does not assert actual just fmt, native HIA, measured FLOPs or a uniform floating-point error bound."
+  ],
+  "blocking_findings": []
+}
