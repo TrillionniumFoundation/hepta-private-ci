@@ -25,6 +25,15 @@ fn checked_terminal_destination(
                 .map_err(|_| corrupt("retirement Notes target is invalid"))?;
             (checked.outcome(), target.destination_id())
         }
+        crate::CALCULATOR_EVALUATE_TOPIC_V1 => {
+            let checked = crate::production_calculator::CalculatorTerminalReceipt::from_json(
+                payload, terminal,
+            )
+            .map_err(LocalLeaseOutboxError::Invalid)?;
+            let target: crate::CalculatorTargetIdentity = serde_json::from_value(target.clone())
+                .map_err(|_| corrupt("retirement Calculator target is invalid"))?;
+            (checked.outcome(), target.destination_id())
+        }
         _ => return Err(corrupt("retirement ACK targets another topic")),
     };
     if outcome != LocalReconcileOutcome::Committed {
@@ -210,8 +219,11 @@ impl LocalLeaseOutbox {
         let attempt = self.store.commit_gate.transition_attempt();
         // Managed checkout first durably invalidates Current. The preceding
         // lock-only barrier was rolled back and cannot be upgraded here.
-        let mut transaction = self.store.begin_write_transaction().await?;
-        let settlement = attempt;
+        let mut acquisition = Box::pin(self.store.begin_write_transaction());
+        let acquisition_attempt = attempt;
+        let mut transaction = acquisition.as_mut().await?;
+        drop(acquisition);
+        let settlement = acquisition_attempt;
         let append = async {
             let existing = self
                 .retained_application_retirement_ack_transaction(
@@ -302,19 +314,23 @@ impl LocalLeaseOutbox {
         .await;
         match append {
             Ok(true) => {
-                transaction
-                    .commit()
+                let mut pending = Box::pin(transaction.commit());
+                let commit_attempt = settlement;
+                pending
+                    .as_mut()
                     .await
                     .map_err(crate::cognitive_store::unavailable)?;
-                settlement.acknowledge();
+                commit_attempt.acknowledge();
                 Ok(())
             }
             result => {
-                transaction
-                    .rollback()
+                let mut pending = Box::pin(transaction.rollback());
+                let rollback_attempt = settlement;
+                pending
+                    .as_mut()
                     .await
                     .map_err(crate::cognitive_store::unavailable)?;
-                settlement.acknowledge();
+                rollback_attempt.acknowledge();
                 result.map(|_| ())
             }
         }

@@ -3,6 +3,7 @@
 
 use super::*;
 use crate::CognitiveSourceOutboxTarget;
+use crate::ProductionCalculatorTarget;
 use crate::ProductionHos2Target;
 use crate::ProductionNotesTarget;
 
@@ -16,6 +17,7 @@ pub struct ProductionTargetEntry<'a>(EntryKind<'a>);
 enum EntryKind<'a> {
     Unsupported,
     Notes(&'a ProductionNotesTarget),
+    Calculator(&'a ProductionCalculatorTarget),
     Hos2(&'a ProductionHos2Target),
     Cognitive(&'a CognitiveSourceOutboxTarget),
 }
@@ -27,6 +29,10 @@ impl<'a> ProductionTargetEntry<'a> {
 
     pub(crate) fn notes(target: &'a ProductionNotesTarget) -> Self {
         Self(EntryKind::Notes(target))
+    }
+
+    pub(crate) fn calculator(target: &'a ProductionCalculatorTarget) -> Self {
+        Self(EntryKind::Calculator(target))
     }
 
     pub(crate) fn hos2(target: &'a ProductionHos2Target) -> Self {
@@ -49,6 +55,10 @@ impl<'a> ProductionTargetEntry<'a> {
             EntryKind::Notes(target) => {
                 destination == target.destination_id()
                     && crate::production_notes::is_notes_topic(topic)
+            }
+            EntryKind::Calculator(target) => {
+                destination == target.destination_id()
+                    && topic == crate::CALCULATOR_EVALUATE_TOPIC_V1
             }
             EntryKind::Hos2(target) => {
                 destination == target.destination_id() && topic == crate::HOS2_INSTALL_TOPIC_V1
@@ -74,7 +84,7 @@ impl<'a> ProductionTargetEntry<'a> {
         }
     }
 
-    /// Both concrete adapters perform their external call before returning
+    /// The concrete external adapters perform their external call before returning
     /// this future. No user-supplied target method is called through this path.
     pub(super) fn dispatch_sync(
         &self,
@@ -82,6 +92,7 @@ impl<'a> ProductionTargetEntry<'a> {
     ) -> Result<ProductionDispatchFuture<'a>, ProductionWriterError> {
         match self.0 {
             EntryKind::Notes(target) => Ok(target.dispatch(request)),
+            EntryKind::Calculator(target) => Ok(target.dispatch(request)),
             EntryKind::Hos2(target) => Ok(target.dispatch(request)),
             EntryKind::Cognitive(_) | EntryKind::Unsupported => {
                 Err(ProductionWriterError::Invalid(

@@ -27,17 +27,28 @@ impl ProductionRetirementAck {
         request: &ProductionDispatchRequest,
         terminal: &str,
     ) -> Result<Self, String> {
-        if request.topic != crate::NOTES_REPLACE_TOPIC_V1
-            || request.payload_sha256 != Sha256Digest::for_bytes(request.payload_json.as_bytes())
-        {
+        if request.payload_sha256 != Sha256Digest::for_bytes(request.payload_json.as_bytes()) {
             return Err("retirement ACK has invalid original application binding".into());
         }
-        let checked = crate::production_notes::NotesTerminalReceipt::from_json(
-            &request.payload_json,
-            terminal,
-        )?;
-        if checked.outcome() != LocalReconcileOutcome::Committed {
-            return Err("retirement ACK has no applied original Notes terminal".into());
+        let outcome = match request.topic.as_str() {
+            crate::NOTES_REPLACE_TOPIC_V1 => {
+                crate::production_notes::NotesTerminalReceipt::from_json(
+                    &request.payload_json,
+                    terminal,
+                )?
+                .outcome()
+            }
+            crate::CALCULATOR_EVALUATE_TOPIC_V1 => {
+                crate::production_calculator::CalculatorTerminalReceipt::from_json(
+                    &request.payload_json,
+                    terminal,
+                )?
+                .outcome()
+            }
+            _ => return Err("retirement ACK has invalid original application binding".into()),
+        };
+        if outcome != LocalReconcileOutcome::Committed {
+            return Err("retirement ACK has no applied original application terminal".into());
         }
         Ok(Self {
             record: RecordedRetirementAck {
@@ -90,21 +101,42 @@ impl ProductionDurableWriter {
         &self,
         operation_id: &str,
     ) -> Result<bool, ProductionWriterError> {
+        self.retained_application_retirement_ack(operation_id, crate::NOTES_REPLACE_TOPIC_V1)
+            .await
+    }
+
+    /// The Calculator counterpart uses the same actual protected Current,
+    /// physical lock-only barrier and transaction-settlement guard.
+    pub async fn retained_calculator_retirement_ack(
+        &self,
+        operation_id: &str,
+    ) -> Result<bool, ProductionWriterError> {
+        self.retained_application_retirement_ack(operation_id, crate::CALCULATOR_EVALUATE_TOPIC_V1)
+            .await
+    }
+
+    async fn retained_application_retirement_ack(
+        &self,
+        operation_id: &str,
+        topic: &str,
+    ) -> Result<bool, ProductionWriterError> {
         self.require_protected_checkpoint_reader().await?;
         let attempt = self.store.commit_gate.transition_attempt();
-        let mut transaction = self
-            .store
-            .begin_checkpoint_barrier()
+        let mut acquisition = Box::pin(self.store.begin_checkpoint_barrier());
+        let acquisition_attempt = attempt;
+        let mut transaction = acquisition
+            .as_mut()
             .await
             .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
-        let settlement = attempt;
+        drop(acquisition);
+        let settlement = acquisition_attempt;
         let observed = async {
             let retained = self
                 .lease
                 .retained_application_retirement_ack_transaction(
                     &mut transaction,
                     operation_id,
-                    crate::NOTES_REPLACE_TOPIC_V1,
+                    topic,
                 )
                 .await?;
             self.observe_bound_current_transaction(&mut transaction)
@@ -116,11 +148,13 @@ impl ProductionDurableWriter {
         if observed.is_ok() {
             checkpoint_observation::pause_observation_settlement().await;
         }
-        transaction
-            .rollback()
+        let mut pending = Box::pin(transaction.rollback());
+        let rollback_attempt = settlement;
+        pending
+            .as_mut()
             .await
             .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
-        settlement.acknowledge();
+        rollback_attempt.acknowledge();
         let observed = observed?;
         self.verify_authority().await?;
         self.retirement_live_check()?;
