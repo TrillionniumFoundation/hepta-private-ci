@@ -347,11 +347,14 @@ fn require_outcome_parity(
     propensities: &[codex_hepta_intuition::CalibratedCandidatePropensityV1],
 ) -> Result<(), AgentdError> {
     let matches = match canonical {
-        AgentdIntelligenceProductOutcomeV1::Ready(prepared) => require_decision_parity(
-            &prepared.envelope.decision.decision,
-            authenticated,
-            propensities,
-        ),
+        AgentdIntelligenceProductOutcomeV1::Ready(prepared) => {
+            prepared.validate_integrity().is_ok()
+                && require_decision_parity(
+                    &prepared.envelope.decision.decision,
+                    authenticated,
+                    propensities,
+                )
+        }
         AgentdIntelligenceProductOutcomeV1::Abstained => {
             matches!(authenticated, ProductionDispositionV1::Abstained(_))
         }

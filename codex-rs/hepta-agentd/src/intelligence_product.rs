@@ -448,6 +448,9 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
 pub struct PreparedAgentdIntelligenceRunV1 {
     pub envelope: IntelligenceHostEnvelopeV1,
     pub dispatch_proposal_digest: Digest32,
+    // Only the canonical producer installs this immutable original. Public DTO
+    // fields may be inspected or cloned, but cannot replace the accepted value.
+    original_envelope: std::sync::Arc<IntelligenceHostEnvelopeV1>,
     canonical_request_digest: Digest32,
     snapshot: CanonicalIntelligenceSnapshotV1,
     candidate_ids: Vec<StableId>,
@@ -494,7 +497,9 @@ impl PreparedAgentdIntelligenceRunV1 {
                 crate::AgentRunError::MixedSnapshot,
             ));
         }
-        self.require_run_start_budget()
+        self.require_run_start_budget()?;
+        self.validate_integrity()
+            .map_err(AgentdIntelligenceProductError::Canonical)
     }
 
     pub(crate) fn require_run_start_budget(&self) -> Result<(), AgentdIntelligenceProductError> {
@@ -572,6 +577,8 @@ pub struct AgentdIntelligenceProductRunnerV1 {
     evaluation_trust: Option<std::sync::Arc<codex_hepta_learning_ledger::ActivatedLearningTrustV1>>,
 }
 
+#[path = "intelligence_prepared_integrity.rs"]
+mod prepared_integrity;
 #[path = "intelligence_product_runner.rs"]
 mod runner;
 #[path = "intelligence_product_worker.rs"]
