@@ -174,3 +174,40 @@ integral_r^0 (-t)e^(-eta t)dt，故至多 e^(1/4)/32<1/24；
 不需要再乘2。若第3节给出的条件下界为 B，则 B-beta_eta 是精确实数 J_eta_f 的下界，使用相同概率事件，不增加新的 delta 消耗。
 
 该式不转移到旧 Torch expm1 的舍入输出期望，也不把 J gain 的数值直接当成 CE gain。其严格正性在同一 root、正 eta 下可用于对应 CE 的排序。配套源码仍只计算精确7/10参考，不为这一附录改变算法、工程 cohort 或当前 accepted。
+
+
+## 8. 预声明的确定 static 辅助界
+
+本辅助分析在尚未读取原 teacher 训练/heldout 数值时冻结。原 trial 接受规则和 d797 源码仍使用共同 2V 半径；附加 static_baseline_auxiliary.py 只读取该严格 scalar 结果，所有 accepted 仍为 false，不改变原报告。
+
+条件于训练/冻结信息，对固定 prompt p，真正 static STOP 的回报 R_0(p) 是确定常数。设 b_p=u(R_0(p))。对 i=(p,m)，
+
+\[
+D_i^{\rm static}=u(R_{1,p,m})-b_p
+\in[u(L)-b_p,\ u(U)-b_p].
+\]
+
+每个变量的区间宽度都是 V，而不是2V；不同 p 的区间位置可以不同。N=16×64 个独立 world 的分层均值满足
+
+\[
+P\!\left\{\overline D-E\overline D\ge r\mid T\right\}
+\le\exp\{-2N^2r^2/\textstyle\sum_i V^2\}
+=\exp\{-2Nr^2/V^2\}.
+\]
+
+因此同一 delta=1/40 可取
+
+\[
+r_{\rm static}=V\sqrt{\log40/(2N)}
+=\tfrac12 r_{\rm original}.                           \tag{10}
+\]
+
+candidate/incumbent 两臂都随机时，保留原 pair 幅宽2V和原半径；同一 world 的 coupling 不改变这一一般范围合同。
+
+配套辅助模块从原 d797 结果中取得精确 mean 下端和原 radius 上端：incumbent 不变，static 将 radius 上端精确除2。原 mean 下端已经同时扣入 candidate 与 baseline 的 exponential 包络误差，不再重复加一遍两臂数值误差。原 radius 上端也已经包含 utility 幅宽、log 和 sqrt 的向外包络，除2保持向外性。
+
+两项 eta=7/10 的辅助下界，再分别减第7节同一个 beta_eta，即为相同实数 eta_f 目标的条件下界。该转移复用原概率事件，不另分 delta。两个预先指定的 arm 比较仍各用1/40，联合预算1/20；原 static 较宽半径给出的正事件包含于新的较窄半径正事件，保留旧描述结果不会产生第三个更强检验。源码中 schema/数值一致性检查不证明原 scalar 程序已真实执行，实际文件与来源身份须由读取器独立绑定。
+
+这个减半只因当前 static 在每个 prompt 下确定。若自然 MUNI FINISH 依赖尚未固定的 initial noise、posterior draw 或随机 decoder，即使每个 world 内可确定重算，它仍可能在 prompt 条件下随机；不能直接使用 (10)。条件化已见世界再得到较窄区间也不能自动升级为其原 world population 的保证。
+
+这里没有把解析基线称为必然降低实际方差。训练时可另预声明独立于当前动作的 baseline b(H) 并利用条件 score 均值0，但其方差需按 E[(u-b)^2||S||^2] 另核，部署计算费用也必须记账。当前训练 gradient、模型、种子和样本均保持冻结。
