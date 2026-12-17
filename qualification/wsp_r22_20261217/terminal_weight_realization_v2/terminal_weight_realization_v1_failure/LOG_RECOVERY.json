@@ -1,0 +1,63 @@
+{
+  "schema": "hepta.wsp.r22.terminal-weight-realization.v1-log-recovery",
+  "status": "AUTHORITATIVE_FAILED_LOGS_RECOVERED_COMPLETE",
+  "job": {
+    "job_id": "1a283699b5d-774e-1560",
+    "host": "rog",
+    "idempotency_key": "wsp-r22-terminal-weight-realization-ef7f2d66edc9-v1",
+    "request_digest": "714df7602924d16d0fb8fbe5d74d982e68304683cb9e923882fb2bc34c8b75c9",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a283699b5d-774e-1560",
+    "launch_state": "launched",
+    "reused": false,
+    "launch_ok": true
+  },
+  "stdout": {
+    "bytes": 1815,
+    "sha256": "59188391da66f960ce9e5d0fb924973d186ea30935700bc46c138151a726b473"
+  },
+  "stderr": {
+    "bytes": 361,
+    "sha256": "831181f7ccb041467221889d206c0c6db733329f7160785e42e095caf3ed3f38"
+  },
+  "prior_SCOPE_json_is_historical": true,
+  "failed_json_matches_stdout": true,
+  "phase": "original numerical profile and cached full4x48 control",
+  "error": "No module named 'numpy'",
+  "exit_code": 1,
+  "counts": {
+    "JSON_role_decodes_completed": 237,
+    "JSON_role_decodes_started": 237,
+    "additional_existing_FORWARD_bytes_read": 8864855,
+    "additional_existing_FORWARD_roles_read": 32,
+    "additional_existing_parent_gzip_bytes": 162370,
+    "additional_existing_parent_gzip_reads": 1,
+    "baseline_root_reconstructions_completed": 64,
+    "baseline_root_reconstructions_started": 64,
+    "cached_original_route_word_rows": 15066,
+    "cached_projected_bytes_read": 7124230,
+    "cached_projected_files_read": 131,
+    "existing_projected_head_reads": 1,
+    "input_bytes_hashed": 202684069,
+    "input_reads_completed": 302,
+    "input_reads_started": 302,
+    "original_raw_graph_objects_JSON_decoded": 64,
+    "parent_gzip_decodes_completed": 2,
+    "parent_gzip_decodes_started": 2,
+    "prior_v1_bytes_read": 465695,
+    "prior_v1_files_read": 71,
+    "retained_state_rows_validated": 15066,
+    "runtime_metadata_file_reads": 2,
+    "runtime_support_file_reads": 4,
+    "target_v2_bytes_read": 3960459,
+    "target_v2_files_read": 4,
+    "worlds_loaded": 32
+  },
+  "new_cached_head_rows_evaluated": 0,
+  "new_qp_updates": 0,
+  "new_candidate_branches": 0,
+  "gradient_steps": 0,
+  "private_candidate_applies": 0,
+  "production_writes": 0,
+  "zero_count_basis": "Import numpy raises before first numerical profile, baseline_head_gate, core.prepare, scalar/QP and execute invocation; counts in FAILED are preserved exactly.",
+  "job_duration_note": "5172 ms authoritative job timestamp interval is not a separately measured scientific wall/CPU duration."
+}
