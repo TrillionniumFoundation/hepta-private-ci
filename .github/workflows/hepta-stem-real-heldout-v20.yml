@@ -38,6 +38,10 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
+      - name: Select Python 3.12 for the pinned research dependencies
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
       - name: Install pinned CPU head test environment
         run: |
           set -euo pipefail
@@ -106,6 +110,10 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
+      - name: Select Python 3.12 for the pinned research dependencies
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
       - name: Install pinned physical model and bounded Parquet reader
         run: |
           set -euo pipefail

@@ -1,6 +1,6 @@
 """E3 historical ScienceQA five-arm source-bound composer and independent scorer.
 
-The original Granite/DINO experiment is re-used by SHA, never overwritten.
+The original Granite/DINO experiment is reused by SHA, never overwritten.
 OCR and native multimodal arms must have their own genuine physical receipts.
 Historical public test labels are read only in score mode, never compose mode.
 This DOES NOT attest weights, visual necessity, chronological futures or NDU.
