@@ -4,6 +4,7 @@ These checks only validate contract-source mechanics. A passing fixture does
 not mean a pretrained model, five-arm result, or runtime permission passed.
 """
 from pathlib import Path
+import json
 import re
 import unittest
 
@@ -12,7 +13,10 @@ PHYSICAL = ROOT / ".github/workflows/hepta-e3-five-arm-original-physical.yml"
 CONTRACT = ROOT / ".github/workflows/hepta-e3-five-arm-historical-contract.yml"
 CHILD = "research/e3-five-arm-merged-admission-decongestion-20261015"
 BYTE_CHILD = "research/e3-byte-bound-model-ledger-20261015"
-RACE_CHILD = "research/e3-race-resnapshot-20261015"
+ARITY_CHILD = "fix/e3-advanced-byte-ledger-native-gemma-physical-arity-20261015"
+TOKEN_CHILD = "research/e3-byte-ledger-gemma2-no-truncation-convergence-20261015"
+SYNTAX_CHILD = "fix/e3-advanced-converged-ci-python-syntax-20261015"
+APPROVED = (CHILD, BYTE_CHILD, ARITY_CHILD, TOKEN_CHILD, SYNTAX_CHILD)
 
 def sections(text):
     starts=list(re.finditer(r"(?m)^  ([a-z][a-z0-9-]*):\n",text))
@@ -24,7 +28,12 @@ class Converged(unittest.TestCase):
         for file in (PHYSICAL,CONTRACT):
             with self.subTest(file=file):
                 raw=file.read_text()
-                self.assertIn(f'branches: ["{CHILD}", "{BYTE_CHILD}", "{RACE_CHILD}"]',raw)
+                # An exact, explicit allowlist; do not accept a glob/main.
+                branches = [line.partition(":")[2].strip() for line in raw.splitlines()
+                            if line.startswith("    branches: ")]
+                self.assertEqual(len(branches), 1, "one push branch list required")
+                self.assertEqual(json.loads(branches[0]), list(APPROVED),
+                                 "unexpected branch or incomplete research ancestry")
                 self.assertIn('cancel-in-progress: true',raw)
                 self.assertIn('test_e3_runner_budget.py',raw)
                 self.assertIn('test_e3_model_entry_ledger.py',raw)
