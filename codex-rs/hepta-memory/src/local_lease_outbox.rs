@@ -36,6 +36,9 @@ use crate::framing::frame_part;
 use crate::production_hos2::Hos2ProtocolConflict;
 use crate::production_hos2::Hos2TerminalReceipt;
 
+#[path = "local_effect_entry.rs"]
+mod effect_entry;
+
 #[path = "local_hos2_ordering.rs"]
 mod hos2_ordering;
 pub(crate) use hos2_ordering::validate_hos2_predecessor;

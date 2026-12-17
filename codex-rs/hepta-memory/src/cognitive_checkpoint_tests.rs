@@ -408,3 +408,7 @@ mod hos2_retirement_tests;
 
 #[path = "cognitive_checkpoint_owner_settlement_tests.rs"]
 mod owner_settlement_tests;
+
+#[cfg(unix)]
+#[path = "cognitive_checkpoint_effect_entry_tests.rs"]
+mod effect_entry_tests;

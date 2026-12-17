@@ -64,6 +64,8 @@ pub use retained_operation::ProductionRetainedOperation;
 
 #[path = "production_checkpoint_observation.rs"]
 mod checkpoint_observation;
+#[path = "production_effect_entry.rs"]
+mod effect_entry;
 #[path = "production_owner_publication.rs"]
 mod owner_publication;
 
@@ -1531,12 +1533,19 @@ impl ProductionDurableWriter {
         let entered_claim =
             operation_claims::mark_entered(&self.store, &owner_claim, now_unix_ms()?).await?;
 
+        let bound_entry = self
+            .begin_bound_effect_entry(&entered_claim, &request, &dispatch_claim_event_id)
+            .await?;
+
         // Then consume the single-use grant and revalidate it immediately at
         // target entry. If either check fails before the adapter is entered we
         // know no external effect happened, so settle local state as Rejected.
         let token = match final_use.claim(signed, expected) {
             Ok(token) => token,
             Err(error) => {
+                if let Some(entry) = bound_entry {
+                    entry.release().await?;
+                }
                 if self
                     .settle_pre_dispatch_rejection(
                         &receipt.occurrence_key,
@@ -1556,11 +1565,20 @@ impl ProductionDurableWriter {
                 return Err(ProductionWriterError::FinalUse(error));
             }
         };
-        let future = match final_use
-            .with_verified_use(token, expected, || target.dispatch(request.clone()))
-        {
-            Ok(future) => future,
+        let future = match final_use.with_verified_use(token, expected, || {
+            if bound_entry.is_some() {
+                self.effect_entry_live_check(&entered_claim)?;
+            }
+            Ok::<_, ProductionWriterError>(target.dispatch(request.clone()))
+        }) {
+            Ok(Ok(future)) => future,
+            // A failed original-owner/claim check is not a FinalUse rejection
+            // proof. Keep the durable entry Indeterminate and fence on drop.
+            Ok(Err(error)) => return Err(error),
             Err(error) => {
+                if let Some(entry) = bound_entry {
+                    entry.release().await?;
+                }
                 if self
                     .settle_pre_dispatch_rejection(
                         &receipt.occurrence_key,
@@ -1580,6 +1598,9 @@ impl ProductionDurableWriter {
                 return Err(ProductionWriterError::FinalUse(error));
             }
         };
+        if let Some(entry) = bound_entry {
+            entry.release().await?;
+        }
         let outcome = future.await;
         let settled = if inherited_from_generation.is_some() {
             self.settle_inherited_dispatch_outcome(request, dispatch_claim_event_id, outcome)

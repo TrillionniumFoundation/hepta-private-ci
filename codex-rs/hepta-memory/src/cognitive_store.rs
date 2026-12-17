@@ -52,6 +52,7 @@ use crate::framing::frame_part;
 #[path = "cognitive_store_gate.rs"]
 mod gate;
 pub(crate) use gate::CognitiveCommitGate;
+pub(crate) use gate::TransactionAttempt;
 
 #[path = "cognitive_checkpoint_bind.rs"]
 mod checkpoint_bind;
