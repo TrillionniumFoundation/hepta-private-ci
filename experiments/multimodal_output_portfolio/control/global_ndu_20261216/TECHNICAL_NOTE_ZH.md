@@ -694,3 +694,33 @@ critic 误差。它不要求单次随机多项式算子自身收缩，也不把�
 统计量工作；先预留独立初始化费用。可变嵌套采样树的乘积成本不属于此加法
 预算合同。这里优化既定误差上界中的采样部分，critic、模型、截断和动作求解
 误差仍独立保留，不能把分配最优直接写成生成质量或整个 NDU 的全局最优。
+
+## 16. 先利用固定 gap 结构，再处理物理 Fisher 奇异性
+
+[gap_structure](gap_structure/README.md) 在相同冻结 reset law 下证明：
+初始 gap g=b-v 趋近零时，物理 Fisher 的真实极点为 rank-one 的
+`(C0/g)*a*a^T`，`a=(-1,0,0,1,0)`。零 count 分支 score 虽为 1/g，
+该分支概率本身只有 O(g)，不能把逐点平方直接当成积分 Fisher 阶数。
+
+分解 `S=R+1_{N=0}(f/g)*a` 后，对完整 Jacobian J 和 `Jg=J^T*a`，
+有 `E||J^T S||^2 <= 2*B_R(|v|)||J||op^2
++ (4/q_min)*(1+K/g)*||Jg||^2`。
+当 `Jg=0` 时先精确消项，可直接用 `B_R(|v|)||J||op^2`，无需倍数 2。
+
+瞬时 reset 且同一 barrier 函数跨步共享时，固定共同历史的后续
+`g_k=U_k`，所以 `Jg_k=0`。首步取
+`g_0=s_g*softplus(h_theta)` 则
+`||Jg_0||^2/g_0 <= s_g*||Jh||^2`。
+这给出保留原 continuation 策略的一条路径；它要求实际状态更新与共享身份一致，
+不能套到任意电压写入或其他 Core reset 规则。
+
+可选的三次继续概率 `g^3/(delta0^3+g^3)` 则改变 STOP 策略。它有有限
+内部 Fisher，并在 g=0 的一定 STOP 扩展下满足零 score DQM；
+p=2 对自由一阶 g 参数失败，但更平坦 theta 拉回仍可能成立。
+payoff 的 `V=b-U` 路径导数、完整 Jacobian 矩、固定预算 mask 及条件 score
+记账仍分别保留。
+
+7 组 Fraction/浮点代数验收已实际通过，完整结果与运行收据保存；
+[独立数学复核](gap_structure/independent_math_review.md) 逐项核对坐标、常数、
+边界和策略影响。该 oracle 未调用 reset law 或训练。直接 gap 的采样器还需
+另外解决 F64 阈值和终 gap 消减，不能从解析证明省略这一步。
