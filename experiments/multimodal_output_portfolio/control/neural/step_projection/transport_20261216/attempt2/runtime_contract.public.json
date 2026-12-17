@@ -1,0 +1,128 @@
+{
+  "schema": "hepta-step-projection-transport-contract-v1",
+  "scientific_request_id": "ndu-generator-step-projection-20261215-v1",
+  "transport_request_id": "ndu-generator-step-projection-20261216-attempt2",
+  "parent_transport_request_id": "ndu-generator-step-projection-20261215-v1",
+  "parent_terminal": "REJECTED / ALLOCATION_ABSENCE_RECONCILED",
+  "parent_original_request_must_not_be_replayed": true,
+  "scientific_commit": "0258ddd19087b9b55c33b6df80abd253eb3ccf2c",
+  "frozen_wrapper": {
+    "git_blob": "ed4c9449d72a32ff900ccb6124f01306461329f0",
+    "bytes": 16229,
+    "sha256": "6b09ad437608897f05be1b18be7b21bfbcdaf951285deea862603ee66cab7866"
+  },
+  "frozen_pins": [
+    {
+      "remote": "results/original/artifact-manifest.json",
+      "path": "inputs/original/artifact-manifest.json",
+      "bytes": 2155,
+      "sha256": "520ddcf4982d881eb9daa7b4fe6543830904ceb999d02b050e004acf12536c1d"
+    },
+    {
+      "remote": "run_neural_portfolio.py",
+      "path": "sources/run_neural_portfolio.py",
+      "bytes": 19981,
+      "sha256": "9ba7ff07db3a3666290b8911b6668cfae8aa93f387ed11ffc2ae860af7ec7804"
+    },
+    {
+      "remote": "generator_repair/run_generator_repair.py",
+      "path": "sources/legacy_generator_repair.py",
+      "bytes": 47643,
+      "sha256": "1b9fc429d1c57f712790f743b56057157ff509f80a3160d914ff30f8b6ab2563"
+    },
+    {
+      "remote": "step_projection/run_generator_step_projection.py",
+      "path": "sources/run_generator_step_projection.py",
+      "bytes": 27393,
+      "sha256": "527c5e06ec502814a62fb5e3fce1537733879acb1e8cde706ff86da6da498f3e"
+    },
+    {
+      "remote": "step_projection/projection_contract.py",
+      "path": "sources/projection_contract.py",
+      "bytes": 4718,
+      "sha256": "cd730e1ccc81f5d620b4ebbbc271b3960fc654baffa161419a38f3fa3c7150a2"
+    },
+    {
+      "remote": "step_projection/step_projection.py",
+      "path": "sources/step_projection.py",
+      "bytes": 9698,
+      "sha256": "65ca4743a3ec350d7e81b32fee4287a89d0a4a7d8471d7afbf40124c3bc360c1"
+    },
+    {
+      "remote": "step_projection/train_projection.py",
+      "path": "sources/train_projection.py",
+      "bytes": 10949,
+      "sha256": "0978083012220e1b8ce49a604f721153befa6e1e9d27a9e5f287082c68a2626b"
+    },
+    {
+      "remote": "step_projection/preflight_projection.py",
+      "path": "sources/preflight_projection.py",
+      "bytes": 7796,
+      "sha256": "a35571c22bb05be0fc46b079dff6bc5905e8415216ba569b54a1f1bc8a6e42b9"
+    },
+    {
+      "remote": "step_projection/PROTOCOL.md",
+      "path": "sources/PROTOCOL.md",
+      "bytes": 15037,
+      "sha256": "32c5b7e28e8e4bbf8db328af90fddc97a1634cd8596b2f3568003abd4473c04d"
+    },
+    {
+      "remote": "step_projection/source_manifest.json",
+      "path": "sources/source_manifest.json",
+      "bytes": 3561,
+      "sha256": "12710d79c2158bbd1a8c2fb129adcb83fd87a4f9410e8cfcc0153e48d3d66ea7"
+    }
+  ],
+  "base_result_sha256": "4b2f011a81c2ce97ea4d1166ef5abd73a5bca0abe3f6ecde8d2358051c5f2138",
+  "science_budget_seconds": 480,
+  "provider_execution_budget_seconds": 600,
+  "provider": "colab",
+  "actual_spec": {
+    "variant": "GPU",
+    "accelerator": "T4",
+    "shape": "STANDARD"
+  },
+  "original_account_preserved": true,
+  "declared_artifacts": [
+    "step_projection_00.zip",
+    "step_projection_01.zip",
+    "step_projection_02.zip",
+    "step_projection_03.zip",
+    "step_projection_04.zip",
+    "step_projection_05.zip",
+    "step_projection_06.zip",
+    "step_projection_07.zip",
+    "step_projection_08.zip",
+    "step_projection_09.zip",
+    "step_projection_10.zip",
+    "step_projection_11.zip",
+    "step_projection_12.zip",
+    "step_projection_13.zip",
+    "step_projection_14.zip",
+    "step_projection_15.zip",
+    "step_projection_16.zip",
+    "step_projection_delivery.json",
+    "step_projection_transport.json"
+  ],
+  "aggregate_artifact_limit_bytes": 536870912,
+  "zip_part_limit_exclusive_bytes": 31457280,
+  "retained_terminal_artifact_bytes": 529038200,
+  "observed_cloud_process_seconds": 315.6379427909851,
+  "reported_stage_seconds": 303.253993574,
+  "reported_wrapper_seconds": 312.97370915199997,
+  "interpretation": {
+    "scientific_wrapper_reported_complete": true,
+    "training_comparison_read": false,
+    "all_artifact_bytes_independently_verified": false,
+    "runtime_release_verified": false
+  },
+  "adapter_versions": {
+    "router": "0.1.6-live-capacity+private-inputs-review-v2+exact-mount-layout-v1+adoption-v1",
+    "job_release": "research-30ec7cd-20261130",
+    "adapter_sha256": "df65c50a3e34100c4b24225c2687c656a953ff2752da5a1cf4de3508e93d2a2e",
+    "remote_runner_sha256": "e5c1ab1259a466772f91254f4ca2d87323083fab54ade944a795fe4eba73d9a7",
+    "manage_control": "wsp-owned-bound-absence-v5-typed-20261216-5177-v2",
+    "manage_control_source_sha256": "02d1441298864825d8cba9250393e8be90242a70667fbe334b66cddbc72640a6"
+  },
+  "scientific_source_reexecuted_by_collection": false
+}
