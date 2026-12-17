@@ -17,6 +17,7 @@ pub(crate) struct ProcessLeaseRemoval {
     run_root: PathBuf,
     expected: ProcessLease,
     unlinked: bool,
+    failed_publication: bool,
 }
 
 impl ProcessLeaseRemoval {
@@ -25,7 +26,21 @@ impl ProcessLeaseRemoval {
             run_root: run_root.to_path_buf(),
             expected: expected.clone(),
             unlinked: false,
+            failed_publication: false,
         }
+    }
+
+    /// Only the owner of a failed lease publication may accept initial absence.
+    /// This witness remains in the same slot until that exact child exits.
+    pub(crate) fn for_failed_publication(run_root: &Path, expected: &ProcessLease) -> Self {
+        Self {
+            failed_publication: true,
+            ..Self::new(run_root, expected)
+        }
+    }
+
+    pub(crate) fn is_unpublished_launch(&self) -> bool {
+        self.failed_publication
     }
 
     pub(crate) fn finish(
@@ -59,16 +74,24 @@ impl ProcessLeaseRemoval {
                 ));
             }
         } else {
-            let actual = actual.ok_or_else(|| {
-                SupervisorError::CorruptLease("active process lease is missing".to_string())
-            })?;
-            if actual != self.expected {
-                return Err(SupervisorError::CorruptLease(
-                    "active process lease identity changed".to_string(),
-                ));
+            match actual {
+                Some(actual) => {
+                    if actual != self.expected {
+                        return Err(SupervisorError::CorruptLease(
+                            "active process lease identity changed".to_string(),
+                        ));
+                    }
+                    std::fs::remove_file(lease_path(run_root))?;
+                }
+                None if self.failed_publication => {}
+                None => {
+                    return Err(SupervisorError::CorruptLease(
+                        "active process lease is missing".to_string(),
+                    ));
+                }
             }
-            std::fs::remove_file(lease_path(run_root))?;
-            // Set before sync: a sync error cannot erase our successful unlink.
+            // Retain both a successful unlink and an owned failed-publication
+            // absence across sync failure. Neither permits a reappearing lease.
             self.unlinked = true;
         }
         // Re-sync on every retry, including after a later lifecycle CAS error.

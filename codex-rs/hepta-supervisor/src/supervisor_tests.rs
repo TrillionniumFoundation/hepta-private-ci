@@ -2374,3 +2374,6 @@ fn finish_release_drain(
 
 #[path = "signed_upgrade_admission_tests.rs"]
 mod signed_upgrade_admission_tests;
+
+#[path = "launch_publication_tests.rs"]
+mod launch_publication_tests;

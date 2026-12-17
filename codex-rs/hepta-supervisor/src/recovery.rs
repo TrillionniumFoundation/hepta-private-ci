@@ -17,6 +17,7 @@ use crate::SupervisorError;
 use crate::SupervisorEventKind;
 use crate::lease::PROCESS_LEASE_SCHEMA_VERSION;
 use crate::lease::ProcessLease;
+use crate::lease::ProcessLeaseRemoval;
 use crate::lease::read_lease;
 use crate::lease::remove_lease;
 use crate::lease::validate_lease;
@@ -145,7 +146,7 @@ impl<D: ProcessDriver> Supervisor<D> {
             logs_root: record.layout.logs_root().to_path_buf(),
             command: release.command().clone(),
         };
-        let mut spawned = match self.driver.spawn(&spec) {
+        let spawned = match self.driver.spawn(&spec) {
             Ok(spawned) => spawned,
             Err(error) => {
                 self.transition_without_runtime(
@@ -164,23 +165,13 @@ impl<D: ProcessDriver> Supervisor<D> {
             release_id: release.release_id().clone(),
             identity: spawned.identity.clone(),
         };
-        if let Err(error) = write_lease(record.layout.run_root(), &lease) {
-            let _ = spawned.process.kill();
-            self.transition_without_runtime(
-                agent_id,
-                slot,
-                starting.generation,
-                AgentLifecycle::Failed,
-            )?;
-            return Err(error);
-        }
         slot.last_command = Some(release.command().clone());
         slot.active_release = Some(release);
-        slot.runtime = Some(AgentRuntime {
+        let runtime = slot.runtime.insert(AgentRuntime {
             process: spawned.process,
             identity: spawned.identity,
             spawn_generation: starting.generation,
-            release_id: lease.release_id,
+            release_id: lease.release_id.clone(),
             generation: starting.generation,
             phase: RuntimePhase::AwaitingHealth {
                 deadline: health_deadline,
@@ -188,6 +179,26 @@ impl<D: ProcessDriver> Supervisor<D> {
             healthy: false,
             fenced: false,
         });
+        if let Err(error) = write_lease(record.layout.run_root(), &lease) {
+            // Acquiring a handle is an ownership boundary. Publication and
+            // termination failures must not drop that owner or authorize a
+            // replacement before its exact exit is observed.
+            runtime.fenced = true;
+            runtime.phase = RuntimePhase::Stopping { deadline: now };
+            let kill_requested = runtime.process.kill().is_ok();
+            if kill_requested {
+                runtime.phase = RuntimePhase::Killing;
+            }
+            slot.exit_lease_removal = Some(ProcessLeaseRemoval::for_failed_publication(
+                record.layout.run_root(),
+                &lease,
+            ));
+            slot.event(starting.generation, SupervisorEventKind::Spawned);
+            if kill_requested {
+                slot.event(starting.generation, SupervisorEventKind::KillRequested);
+            }
+            return Err(error);
+        }
         slot.event(starting.generation, SupervisorEventKind::Spawned);
         Ok(())
     }

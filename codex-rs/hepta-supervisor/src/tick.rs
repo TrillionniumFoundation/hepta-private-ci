@@ -203,6 +203,17 @@ impl<D: ProcessDriver> Supervisor<D> {
             });
         }
         if runtime.fenced {
+            // A failed signal is still an owned stopping process. Retry only
+            // after polling proves it has not exited; observed exits above
+            // never receive another signal.
+            if matches!(runtime.phase, RuntimePhase::Stopping { deadline } if now >= deadline) {
+                runtime
+                    .process
+                    .kill()
+                    .map_err(|error| driver_error(agent_id, error))?;
+                runtime.phase = RuntimePhase::Killing;
+                slot.event(runtime.generation, SupervisorEventKind::KillRequested);
+            }
             return Ok(RuntimeTickOutcome::Keep);
         }
         let ProcessState::Running { healthy, drained } = observation.state else {
@@ -314,11 +325,29 @@ impl<D: ProcessDriver> Supervisor<D> {
             release_id: runtime.release_id.clone(),
             identity: runtime.identity.clone(),
         };
+        let unpublished_launch = slot
+            .exit_lease_removal
+            .as_ref()
+            .is_some_and(ProcessLeaseRemoval::is_unpublished_launch);
         slot.exit_lease_removal
             .get_or_insert_with(|| ProcessLeaseRemoval::new(record.layout.run_root(), &lease))
             .finish(record.layout.run_root(), &lease)?;
         let mut generation = runtime.generation;
-        if !fenced {
+        if unpublished_launch
+            && record.lifecycle.generation == runtime.generation
+            && record.lifecycle.lifecycle == AgentLifecycle::Starting
+        {
+            let failed = self.registry.compare_and_transition(
+                agent_id,
+                runtime.generation,
+                AgentLifecycle::Failed,
+            )?;
+            generation = failed.generation;
+            slot.event(
+                generation,
+                SupervisorEventKind::Lifecycle(AgentLifecycle::Failed),
+            );
+        } else if !fenced {
             let target = match record.lifecycle.lifecycle {
                 AgentLifecycle::Starting
                     if matches!(runtime.phase, RuntimePhase::AwaitingHealth { .. }) =>
