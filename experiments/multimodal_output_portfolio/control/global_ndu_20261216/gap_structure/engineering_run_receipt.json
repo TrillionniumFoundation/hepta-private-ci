@@ -1,0 +1,58 @@
+{
+  "schema": "hepta-gap-structure-bounded-engineering-run-v1",
+  "complete": true,
+  "started_utc": "2026-12-17T06:28:53.943790+00:00",
+  "python_version": "3.12.16",
+  "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-I",
+    "-B",
+    "/tmp/hepta-gap-structure-20261216-v1/verify_gap_structure.py",
+    "--envelope-source",
+    "/tmp/hepta-reset-fisher-moments-20261216-c6ca360c/derive_reset_fisher_moments.py",
+    "--output",
+    "/tmp/hepta-gap-structure-20261216-v1/verification.json"
+  ],
+  "source": {
+    "path": "/tmp/hepta-gap-structure-20261216-v1/verify_gap_structure.py",
+    "bytes": 10140,
+    "sha256": "4767bea474aafb947fb79a8d1f8d49cdc71aa1777ca2c062782d0f3956196951"
+  },
+  "dependency": {
+    "path": "/tmp/hepta-reset-fisher-moments-20261216-c6ca360c/derive_reset_fisher_moments.py",
+    "bytes": 11313,
+    "sha256": "745331146aa40be333d78ece212ffe2dd71e9f79930bc3979984a842d9827286"
+  },
+  "limits": {
+    "cpu_affinity": [
+      0
+    ],
+    "single_cpu": true,
+    "address_space_bytes": 268435456,
+    "cpu_seconds": 9,
+    "wall_seconds": 10,
+    "nice_increment": 15
+  },
+  "exit_code": 0,
+  "elapsed_wall_seconds": 0.11087042999861296,
+  "child_max_rss_KiB": 14208,
+  "artifacts": [
+    {
+      "path": "/tmp/hepta-gap-structure-20261216-v1/verification.json",
+      "bytes": 89624,
+      "sha256": "79522f066d2b4936f03f696880173d2ee76309d62fa4d70e179df64cd69d667b"
+    },
+    {
+      "path": "/tmp/hepta-gap-structure-20261216-v1/oracle.stdout.txt",
+      "bytes": 188,
+      "sha256": "47ac7218d626e8d34bf2a2fca957b731210bc4bb5ab9cc4b5f1169069043895a"
+    },
+    {
+      "path": "/tmp/hepta-gap-structure-20261216-v1/oracle.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "scope": "standard-library deterministic engineering oracle; no law sampling, model or scientific trial"
+}

@@ -1,0 +1,3065 @@
+{
+  "schema": "hepta-gap-structure-and-stochastic-stop-rational-oracle-v1",
+  "complete": true,
+  "groups_passed": 7,
+  "source_sha256": "4767bea474aafb947fb79a8d1f8d49cdc71aa1777ca2c062782d0f3956196951",
+  "envelope_source_sha256": "745331146aa40be333d78ece212ffe2dd71e9f79930bc3979984a842d9827286",
+  "python_version": "3.12.16",
+  "regular_envelope": {
+    "q_min": {
+      "numerator": "63",
+      "denominator": "250",
+      "decimal_display_only": 0.252
+    },
+    "K": {
+      "numerator": "77",
+      "denominator": "50",
+      "decimal_display_only": 1.54
+    },
+    "C_singular": {
+      "numerator": "440",
+      "denominator": "9",
+      "decimal_display_only": 48.888888888888886
+    },
+    "B_regular_vector_coefficients": [
+      {
+        "numerator": "275852032465",
+        "denominator": "3111696",
+        "decimal_display_only": 88650.058509893
+      },
+      {
+        "numerator": "14040933500",
+        "denominator": "64827",
+        "decimal_display_only": 216590.826353217
+      },
+      {
+        "numerator": "40724837500",
+        "denominator": "194481",
+        "decimal_display_only": 209402.65372967024
+      },
+      {
+        "numerator": "53093375000",
+        "denominator": "583443",
+        "decimal_display_only": 91000.10626573632
+      },
+      {
+        "numerator": "23889062500",
+        "denominator": "1750329",
+        "decimal_display_only": 13648.326971672182
+      }
+    ],
+    "B_physical_trace_regular_coefficients": [
+      {
+        "numerator": "275975512465",
+        "denominator": "3111696",
+        "decimal_display_only": 88689.74104957553
+      },
+      {
+        "numerator": "14040933500",
+        "denominator": "64827",
+        "decimal_display_only": 216590.826353217
+      },
+      {
+        "numerator": "40724837500",
+        "denominator": "194481",
+        "decimal_display_only": 209402.65372967024
+      },
+      {
+        "numerator": "53093375000",
+        "denominator": "583443",
+        "decimal_display_only": 91000.10626573632
+      },
+      {
+        "numerator": "23889062500",
+        "denominator": "1750329",
+        "decimal_display_only": 13648.326971672182
+      }
+    ],
+    "p2_extra_trace_constant": {
+      "numerator": "728",
+      "denominator": "9",
+      "decimal_display_only": 80.88888888888889
+    },
+    "p3_extra_trace_constant": {
+      "numerator": "2218",
+      "denominator": "27",
+      "decimal_display_only": 82.14814814814815
+    },
+    "p2_joint_trace_polynomial": [
+      {
+        "numerator": "276227214097",
+        "denominator": "3111696",
+        "decimal_display_only": 88770.62993846442
+      },
+      {
+        "numerator": "14040933500",
+        "denominator": "64827",
+        "decimal_display_only": 216590.826353217
+      },
+      {
+        "numerator": "40724837500",
+        "denominator": "194481",
+        "decimal_display_only": 209402.65372967024
+      },
+      {
+        "numerator": "53093375000",
+        "denominator": "583443",
+        "decimal_display_only": 91000.10626573632
+      },
+      {
+        "numerator": "23889062500",
+        "denominator": "1750329",
+        "decimal_display_only": 13648.326971672182
+      }
+    ],
+    "p3_joint_trace_polynomial": [
+      {
+        "numerator": "276231132529",
+        "denominator": "3111696",
+        "decimal_display_only": 88771.88919772368
+      },
+      {
+        "numerator": "14040933500",
+        "denominator": "64827",
+        "decimal_display_only": 216590.826353217
+      },
+      {
+        "numerator": "40724837500",
+        "denominator": "194481",
+        "decimal_display_only": 209402.65372967024
+      },
+      {
+        "numerator": "53093375000",
+        "denominator": "583443",
+        "decimal_display_only": 91000.10626573632
+      },
+      {
+        "numerator": "23889062500",
+        "denominator": "1750329",
+        "decimal_display_only": 13648.326971672182
+      }
+    ],
+    "initial_softplus_scale_one_gap_term_coefficient": {
+      "numerator": "2540",
+      "denominator": "63",
+      "decimal_display_only": 40.317460317460316
+    }
+  },
+  "gate_bounds": {
+    "cases": [
+      {
+        "p": 1,
+        "gap": {
+          "numerator": "1",
+          "denominator": "10",
+          "decimal_display_only": 0.1
+        },
+        "continue_probability": {
+          "numerator": "1",
+          "denominator": "6",
+          "decimal_display_only": 0.16666666666666666
+        },
+        "gap_derivative": {
+          "numerator": "25",
+          "denominator": "18",
+          "decimal_display_only": 1.3888888888888888
+        },
+        "gate_fisher": {
+          "numerator": "125",
+          "denominator": "9",
+          "decimal_display_only": 13.88888888888889
+        },
+        "weighted_inverse_gap": {
+          "numerator": "5",
+          "denominator": "3",
+          "decimal_display_only": 1.6666666666666667
+        }
+      },
+      {
+        "p": 1,
+        "gap": {
+          "numerator": "1",
+          "denominator": "100",
+          "decimal_display_only": 0.01
+        },
+        "continue_probability": {
+          "numerator": "1",
+          "denominator": "51",
+          "decimal_display_only": 0.0196078431372549
+        },
+        "gap_derivative": {
+          "numerator": "5000",
+          "denominator": "2601",
+          "decimal_display_only": 1.9223375624759709
+        },
+        "gate_fisher": {
+          "numerator": "500000",
+          "denominator": "2601",
+          "decimal_display_only": 192.23375624759709
+        },
+        "weighted_inverse_gap": {
+          "numerator": "100",
+          "denominator": "51",
+          "decimal_display_only": 1.9607843137254901
+        }
+      },
+      {
+        "p": 1,
+        "gap": {
+          "numerator": "1",
+          "denominator": "10000",
+          "decimal_display_only": 0.0001
+        },
+        "continue_probability": {
+          "numerator": "1",
+          "denominator": "5001",
+          "decimal_display_only": 0.0001999600079984003
+        },
+        "gap_derivative": {
+          "numerator": "50000000",
+          "denominator": "25010001",
+          "decimal_display_only": 1.999200239936016
+        },
+        "gate_fisher": {
+          "numerator": "500000000000",
+          "denominator": "25010001",
+          "decimal_display_only": 19992.00239936016
+        },
+        "weighted_inverse_gap": {
+          "numerator": "10000",
+          "denominator": "5001",
+          "decimal_display_only": 1.9996000799840032
+        }
+      },
+      {
+        "p": 1,
+        "gap": {
+          "numerator": "1",
+          "denominator": "100000000",
+          "decimal_display_only": 1e-08
+        },
+        "continue_probability": {
+          "numerator": "1",
+          "denominator": "50000001",
+          "decimal_display_only": 1.9999999600000007e-08
+        },
+        "gap_derivative": {
+          "numerator": "5000000000000000",
+          "denominator": "2500000100000001",
+          "decimal_display_only": 1.9999999200000025
+        },
+        "gate_fisher": {
+          "numerator": "500000000000000000000000",
+          "denominator": "2500000100000001",
+          "decimal_display_only": 199999992.00000024
+        },
+        "weighted_inverse_gap": {
+          "numerator": "100000000",
+          "denominator": "50000001",
+          "decimal_display_only": 1.999999960000001
+        }
+      },
+      {
+        "p": 1,
+        "gap": {
+          "numerator": "1",
+          "denominator": "100000000000000000000",
+          "decimal_display_only": 1e-20
+        },
+        "continue_probability": {
+          "numerator": "1",
+          "denominator": "50000000000000000001",
+          "decimal_display_only": 2e-20
+        },
+        "gap_derivative": {
+          "numerator": "5000000000000000000000000000000000000000",
+          "denominator": "2500000000000000000100000000000000000001",
+          "decimal_display_only": 2.0
+        },
+        "gate_fisher": {
+          "numerator": "500000000000000000000000000000000000000000000000000000000000",
+          "denominator": "2500000000000000000100000000000000000001",
+          "decimal_display_only": 2e+20
+        },
+        "weighted_inverse_gap": {
+          "numerator": "100000000000000000000",
+          "denominator": "50000000000000000001",
+          "decimal_display_only": 2.0
+        }
+      },
+      {
+        "p": 1,
+        "gap": {
+          "numerator": "1",
+          "denominator": "2",
+          "decimal_display_only": 0.5
+        },
+        "continue_probability": {
+          "numerator": "1",
+          "denominator": "2",
+          "decimal_display_only": 0.5
+        },
+        "gap_derivative": {
+          "numerator": "1",
+          "denominator": "2",
+          "decimal_display_only": 0.5
+        },
+        "gate_fisher": {
+          "numerator": "1",
+          "denominator": "1",
+          "decimal_display_only": 1.0
+        },
+        "weighted_inverse_gap": {
+          "numerator": "1",
+          "denominator": "1",
+          "decimal_display_only": 1.0
+        }
+      },
+      {
+        "p": 1,
+        "gap": {
+          "numerator": "1",
+          "denominator": "1",
+          "decimal_display_only": 1.0
+        },
+        "continue_probability": {
+          "numerator": "2",
+          "denominator": "3",
+          "decimal_display_only": 0.6666666666666666
+        },
+        "gap_derivative": {
+          "numerator": "2",
+          "denominator": "9",
+          "decimal_display_only": 0.2222222222222222
+        },
+        "gate_fisher": {
+          "numerator": "2",
+          "denominator": "9",
+          "decimal_display_only": 0.2222222222222222
+        },
+        "weighted_inverse_gap": {
+          "numerator": "2",
+          "denominator": "3",
+          "decimal_display_only": 0.6666666666666666
+        }
+      },
+      {
+        "p": 1,
+        "gap": {
+          "numerator": "2",
+          "denominator": "1",
+          "decimal_display_only": 2.0
+        },
+        "continue_probability": {
+          "numerator": "4",
+          "denominator": "5",
+          "decimal_display_only": 0.8
+        },
+        "gap_derivative": {
+          "numerator": "2",
+          "denominator": "25",
+          "decimal_display_only": 0.08
+        },
+        "gate_fisher": {
+          "numerator": "1",
+          "denominator": "25",
+          "decimal_display_only": 0.04
+        },
+        "weighted_inverse_gap": {
+          "numerator": "2",
+          "denominator": "5",
+          "decimal_display_only": 0.4
+        }
+      },
+      {
+        "p": 1,
+        "gap": {
+          "numerator": "10",
+          "denominator": "1",
+          "decimal_display_only": 10.0
+        },
+        "continue_probability": {
+          "numerator": "20",
+          "denominator": "21",
+          "decimal_display_only": 0.9523809523809523
+        },
+        "gap_derivative": {
+          "numerator": "2",
+          "denominator": "441",
+          "decimal_display_only": 0.0045351473922902496
+        },
+        "gate_fisher": {
+          "numerator": "1",
+          "denominator": "2205",
+          "decimal_display_only": 0.00045351473922902497
+        },
+        "weighted_inverse_gap": {
+          "numerator": "2",
+          "denominator": "21",
+          "decimal_display_only": 0.09523809523809523
+        }
+      },
+      {
+        "p": 1,
+        "gap": {
+          "numerator": "1000",
+          "denominator": "1",
+          "decimal_display_only": 1000.0
+        },
+        "continue_probability": {
+          "numerator": "2000",
+          "denominator": "2001",
+          "decimal_display_only": 0.9995002498750625
+        },
+        "gap_derivative": {
+          "numerator": "2",
+          "denominator": "4004001",
+          "decimal_display_only": 4.995003747501561e-07
+        },
+        "gate_fisher": {
+          "numerator": "1",
+          "denominator": "2002000500",
+          "decimal_display_only": 4.995003747501562e-10
+        },
+        "weighted_inverse_gap": {
+          "numerator": "2",
+          "denominator": "2001",
+          "decimal_display_only": 0.0009995002498750624
+        }
+      },
+      {
+        "p": 2,
+        "gap": {
+          "numerator": "1",
+          "denominator": "10",
+          "decimal_display_only": 0.1
+        },
+        "continue_probability": {
+          "numerator": "1",
+          "denominator": "26",
+          "decimal_display_only": 0.038461538461538464
+        },
+        "gap_derivative": {
+          "numerator": "125",
+          "denominator": "169",
+          "decimal_display_only": 0.7396449704142012
+        },
+        "gate_fisher": {
+          "numerator": "2500",
+          "denominator": "169",
+          "decimal_display_only": 14.792899408284024
+        },
+        "weighted_inverse_gap": {
+          "numerator": "5",
+          "denominator": "13",
+          "decimal_display_only": 0.38461538461538464
+        }
+      },
+      {
+        "p": 2,
+        "gap": {
+          "numerator": "1",
+          "denominator": "100",
+          "decimal_display_only": 0.01
+        },
+        "continue_probability": {
+          "numerator": "1",
+          "denominator": "2501",
+          "decimal_display_only": 0.00039984006397441024
+        },
+        "gap_derivative": {
+          "numerator": "500000",
+          "denominator": "6255001",
+          "decimal_display_only": 0.07993603837953024
+        },
+        "gate_fisher": {
+          "numerator": "100000000",
+          "denominator": "6255001",
+          "decimal_display_only": 15.987207675906047
+        },
+        "weighted_inverse_gap": {
+          "numerator": "100",
+          "denominator": "2501",
+          "decimal_display_only": 0.03998400639744103
+        }
+      },
+      {
+        "p": 2,
+        "gap": {
+          "numerator": "1",
+          "denominator": "10000",
+          "decimal_display_only": 0.0001
+        },
+        "continue_probability": {
+          "numerator": "1",
+          "denominator": "25000001",
+          "decimal_display_only": 3.9999998400000067e-08
+        },
+        "gap_derivative": {
+          "numerator": "500000000000",
+          "denominator": "625000050000001",
+          "decimal_display_only": 0.0007999999360000039
+        },
+        "gate_fisher": {
+          "numerator": "10000000000000000",
+          "denominator": "625000050000001",
+          "decimal_display_only": 15.999998720000077
+        },
+        "weighted_inverse_gap": {
+          "numerator": "10000",
+          "denominator": "25000001",
+          "decimal_display_only": 0.0003999999840000006
+        }
+      },
+      {
+        "p": 2,
+        "gap": {
+          "numerator": "1",
+          "denominator": "100000000",
+          "decimal_display_only": 1e-08
+        },
+        "continue_probability": {
+          "numerator": "1",
+          "denominator": "2500000000000001",
+          "decimal_display_only": 3.9999999999999984e-16
+        },
+        "gap_derivative": {
+          "numerator": "500000000000000000000000",
+          "denominator": "6250000000000005000000000000001",
+          "decimal_display_only": 7.999999999999994e-08
+        },
+        "gate_fisher": {
+          "numerator": "100000000000000000000000000000000",
+          "denominator": "6250000000000005000000000000001",
+          "decimal_display_only": 15.999999999999988
+        },
+        "weighted_inverse_gap": {
+          "numerator": "100000000",
+          "denominator": "2500000000000001",
+          "decimal_display_only": 3.999999999999998e-08
+        }
+      },
+      {
+        "p": 2,
+        "gap": {
+          "numerator": "1",
+          "denominator": "100000000000000000000",
+          "decimal_display_only": 1e-20
+        },
+        "continue_probability": {
+          "numerator": "1",
+          "denominator": "2500000000000000000000000000000000000001",
+          "decimal_display_only": 4e-40
+        },
+        "gap_derivative": {
+          "numerator": "500000000000000000000000000000000000000000000000000000000000",
+          "denominator": "6250000000000000000000000000000000000005000000000000000000000000000000000000001",
+          "decimal_display_only": 8e-20
+        },
+        "gate_fisher": {
+          "numerator": "100000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "denominator": "6250000000000000000000000000000000000005000000000000000000000000000000000000001",
+          "decimal_display_only": 16.0
+        },
+        "weighted_inverse_gap": {
+          "numerator": "100000000000000000000",
+          "denominator": "2500000000000000000000000000000000000001",
+          "decimal_display_only": 4e-20
+        }
+      },
+      {
+        "p": 2,
+        "gap": {
+          "numerator": "1",
+          "denominator": "2",
+          "decimal_display_only": 0.5
+        },
+        "continue_probability": {
+          "numerator": "1",
+          "denominator": "2",
+          "decimal_display_only": 0.5
+        },
+        "gap_derivative": {
+          "numerator": "1",
+          "denominator": "1",
+          "decimal_display_only": 1.0
+        },
+        "gate_fisher": {
+          "numerator": "4",
+          "denominator": "1",
+          "decimal_display_only": 4.0
+        },
+        "weighted_inverse_gap": {
+          "numerator": "1",
+          "denominator": "1",
+          "decimal_display_only": 1.0
+        }
+      },
+      {
+        "p": 2,
+        "gap": {
+          "numerator": "1",
+          "denominator": "1",
+          "decimal_display_only": 1.0
+        },
+        "continue_probability": {
+          "numerator": "4",
+          "denominator": "5",
+          "decimal_display_only": 0.8
+        },
+        "gap_derivative": {
+          "numerator": "8",
+          "denominator": "25",
+          "decimal_display_only": 0.32
+        },
+        "gate_fisher": {
+          "numerator": "16",
+          "denominator": "25",
+          "decimal_display_only": 0.64
+        },
+        "weighted_inverse_gap": {
+          "numerator": "4",
+          "denominator": "5",
+          "decimal_display_only": 0.8
+        }
+      },
+      {
+        "p": 2,
+        "gap": {
+          "numerator": "2",
+          "denominator": "1",
+          "decimal_display_only": 2.0
+        },
+        "continue_probability": {
+          "numerator": "16",
+          "denominator": "17",
+          "decimal_display_only": 0.9411764705882353
+        },
+        "gap_derivative": {
+          "numerator": "16",
+          "denominator": "289",
+          "decimal_display_only": 0.05536332179930796
+        },
+        "gate_fisher": {
+          "numerator": "16",
+          "denominator": "289",
+          "decimal_display_only": 0.05536332179930796
+        },
+        "weighted_inverse_gap": {
+          "numerator": "8",
+          "denominator": "17",
+          "decimal_display_only": 0.47058823529411764
+        }
+      },
+      {
+        "p": 2,
+        "gap": {
+          "numerator": "10",
+          "denominator": "1",
+          "decimal_display_only": 10.0
+        },
+        "continue_probability": {
+          "numerator": "400",
+          "denominator": "401",
+          "decimal_display_only": 0.9975062344139651
+        },
+        "gap_derivative": {
+          "numerator": "80",
+          "denominator": "160801",
+          "decimal_display_only": 0.0004975093438473641
+        },
+        "gate_fisher": {
+          "numerator": "16",
+          "denominator": "160801",
+          "decimal_display_only": 9.950186876947283e-05
+        },
+        "weighted_inverse_gap": {
+          "numerator": "40",
+          "denominator": "401",
+          "decimal_display_only": 0.09975062344139651
+        }
+      },
+      {
+        "p": 2,
+        "gap": {
+          "numerator": "1000",
+          "denominator": "1",
+          "decimal_display_only": 1000.0
+        },
+        "continue_probability": {
+          "numerator": "4000000",
+          "denominator": "4000001",
+          "decimal_display_only": 0.9999997500000625
+        },
+        "gap_derivative": {
+          "numerator": "8000",
+          "denominator": "16000008000001",
+          "decimal_display_only": 4.999997500000937e-10
+        },
+        "gate_fisher": {
+          "numerator": "16",
+          "denominator": "16000008000001",
+          "decimal_display_only": 9.999995000001875e-13
+        },
+        "weighted_inverse_gap": {
+          "numerator": "4000",
+          "denominator": "4000001",
+          "decimal_display_only": 0.0009999997500000626
+        }
+      },
+      {
+        "p": 3,
+        "gap": {
+          "numerator": "1",
+          "denominator": "10",
+          "decimal_display_only": 0.1
+        },
+        "continue_probability": {
+          "numerator": "1",
+          "denominator": "126",
+          "decimal_display_only": 0.007936507936507936
+        },
+        "gap_derivative": {
+          "numerator": "625",
+          "denominator": "2646",
+          "decimal_display_only": 0.23620559334845048
+        },
+        "gate_fisher": {
+          "numerator": "3125",
+          "denominator": "441",
+          "decimal_display_only": 7.086167800453515
+        },
+        "weighted_inverse_gap": {
+          "numerator": "5",
+          "denominator": "63",
+          "decimal_display_only": 0.07936507936507936
+        }
+      },
+      {
+        "p": 3,
+        "gap": {
+          "numerator": "1",
+          "denominator": "100",
+          "decimal_display_only": 0.01
+        },
+        "continue_probability": {
+          "numerator": "1",
+          "denominator": "125001",
+          "decimal_display_only": 7.999936000511995e-06
+        },
+        "gap_derivative": {
+          "numerator": "12500000",
+          "denominator": "5208416667",
+          "decimal_display_only": 0.002399961600460795
+        },
+        "gate_fisher": {
+          "numerator": "1250000000",
+          "denominator": "1736138889",
+          "decimal_display_only": 0.7199884801382386
+        },
+        "weighted_inverse_gap": {
+          "numerator": "100",
+          "denominator": "125001",
+          "decimal_display_only": 0.0007999936000511996
+        }
+      },
+      {
+        "p": 3,
+        "gap": {
+          "numerator": "1",
+          "denominator": "10000",
+          "decimal_display_only": 0.0001
+        },
+        "continue_probability": {
+          "numerator": "1",
+          "denominator": "125000000001",
+          "decimal_display_only": 7.999999999936e-12
+        },
+        "gap_derivative": {
+          "numerator": "1250000000000000",
+          "denominator": "5208333333416666666667",
+          "decimal_display_only": 2.3999999999616e-07
+        },
+        "gate_fisher": {
+          "numerator": "12500000000000000000",
+          "denominator": "1736111111138888888889",
+          "decimal_display_only": 0.0071999999998848
+        },
+        "weighted_inverse_gap": {
+          "numerator": "10000",
+          "denominator": "125000000001",
+          "decimal_display_only": 7.999999999936e-08
+        }
+      },
+      {
+        "p": 3,
+        "gap": {
+          "numerator": "1",
+          "denominator": "100000000",
+          "decimal_display_only": 1e-08
+        },
+        "continue_probability": {
+          "numerator": "1",
+          "denominator": "125000000000000000000001",
+          "decimal_display_only": 8e-24
+        },
+        "gap_derivative": {
+          "numerator": "12500000000000000000000000000000",
+          "denominator": "5208333333333333333333416666666666666666666667",
+          "decimal_display_only": 2.4e-15
+        },
+        "gate_fisher": {
+          "numerator": "1250000000000000000000000000000000000000",
+          "denominator": "1736111111111111111111138888888888888888888889",
+          "decimal_display_only": 7.2e-07
+        },
+        "weighted_inverse_gap": {
+          "numerator": "100000000",
+          "denominator": "125000000000000000000001",
+          "decimal_display_only": 8e-16
+        }
+      },
+      {
+        "p": 3,
+        "gap": {
+          "numerator": "1",
+          "denominator": "100000000000000000000",
+          "decimal_display_only": 1e-20
+        },
+        "continue_probability": {
+          "numerator": "1",
+          "denominator": "125000000000000000000000000000000000000000000000000000000001",
+          "decimal_display_only": 8e-60
+        },
+        "gap_derivative": {
+          "numerator": "12500000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "denominator": "5208333333333333333333333333333333333333333333333333333333416666666666666666666666666666666666666666666666666666666667",
+          "decimal_display_only": 2.4e-39
+        },
+        "gate_fisher": {
+          "numerator": "1250000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "denominator": "1736111111111111111111111111111111111111111111111111111111138888888888888888888888888888888888888888888888888888888889",
+          "decimal_display_only": 7.2e-19
+        },
+        "weighted_inverse_gap": {
+          "numerator": "100000000000000000000",
+          "denominator": "125000000000000000000000000000000000000000000000000000000001",
+          "decimal_display_only": 8e-40
+        }
+      },
+      {
+        "p": 3,
+        "gap": {
+          "numerator": "1",
+          "denominator": "2",
+          "decimal_display_only": 0.5
+        },
+        "continue_probability": {
+          "numerator": "1",
+          "denominator": "2",
+          "decimal_display_only": 0.5
+        },
+        "gap_derivative": {
+          "numerator": "3",
+          "denominator": "2",
+          "decimal_display_only": 1.5
+        },
+        "gate_fisher": {
+          "numerator": "9",
+          "denominator": "1",
+          "decimal_display_only": 9.0
+        },
+        "weighted_inverse_gap": {
+          "numerator": "1",
+          "denominator": "1",
+          "decimal_display_only": 1.0
+        }
+      },
+      {
+        "p": 3,
+        "gap": {
+          "numerator": "1",
+          "denominator": "1",
+          "decimal_display_only": 1.0
+        },
+        "continue_probability": {
+          "numerator": "8",
+          "denominator": "9",
+          "decimal_display_only": 0.8888888888888888
+        },
+        "gap_derivative": {
+          "numerator": "8",
+          "denominator": "27",
+          "decimal_display_only": 0.2962962962962963
+        },
+        "gate_fisher": {
+          "numerator": "8",
+          "denominator": "9",
+          "decimal_display_only": 0.8888888888888888
+        },
+        "weighted_inverse_gap": {
+          "numerator": "8",
+          "denominator": "9",
+          "decimal_display_only": 0.8888888888888888
+        }
+      },
+      {
+        "p": 3,
+        "gap": {
+          "numerator": "2",
+          "denominator": "1",
+          "decimal_display_only": 2.0
+        },
+        "continue_probability": {
+          "numerator": "64",
+          "denominator": "65",
+          "decimal_display_only": 0.9846153846153847
+        },
+        "gap_derivative": {
+          "numerator": "96",
+          "denominator": "4225",
+          "decimal_display_only": 0.02272189349112426
+        },
+        "gate_fisher": {
+          "numerator": "144",
+          "denominator": "4225",
+          "decimal_display_only": 0.03408284023668639
+        },
+        "weighted_inverse_gap": {
+          "numerator": "32",
+          "denominator": "65",
+          "decimal_display_only": 0.49230769230769234
+        }
+      },
+      {
+        "p": 3,
+        "gap": {
+          "numerator": "10",
+          "denominator": "1",
+          "decimal_display_only": 10.0
+        },
+        "continue_probability": {
+          "numerator": "8000",
+          "denominator": "8001",
+          "decimal_display_only": 0.9998750156230471
+        },
+        "gap_derivative": {
+          "numerator": "800",
+          "denominator": "21338667",
+          "decimal_display_only": 3.749062675751958e-05
+        },
+        "gate_fisher": {
+          "numerator": "80",
+          "denominator": "7112889",
+          "decimal_display_only": 1.1247188027255874e-05
+        },
+        "weighted_inverse_gap": {
+          "numerator": "800",
+          "denominator": "8001",
+          "decimal_display_only": 0.09998750156230471
+        }
+      },
+      {
+        "p": 3,
+        "gap": {
+          "numerator": "1000",
+          "denominator": "1",
+          "decimal_display_only": 1000.0
+        },
+        "continue_probability": {
+          "numerator": "8000000000",
+          "denominator": "8000000001",
+          "decimal_display_only": 0.999999999875
+        },
+        "gap_derivative": {
+          "numerator": "8000000",
+          "denominator": "21333333338666666667",
+          "decimal_display_only": 3.7499999990625e-13
+        },
+        "gate_fisher": {
+          "numerator": "8000",
+          "denominator": "7111111112888888889",
+          "decimal_display_only": 1.12499999971875e-15
+        },
+        "weighted_inverse_gap": {
+          "numerator": "8000000",
+          "denominator": "8000000001",
+          "decimal_display_only": 0.000999999999875
+        }
+      },
+      {
+        "p": 4,
+        "gap": {
+          "numerator": "1",
+          "denominator": "10",
+          "decimal_display_only": 0.1
+        },
+        "continue_probability": {
+          "numerator": "1",
+          "denominator": "626",
+          "decimal_display_only": 0.001597444089456869
+        },
+        "gap_derivative": {
+          "numerator": "6250",
+          "denominator": "97969",
+          "decimal_display_only": 0.06379569047351713
+        },
+        "gate_fisher": {
+          "numerator": "250000",
+          "denominator": "97969",
+          "decimal_display_only": 2.551827618940685
+        },
+        "weighted_inverse_gap": {
+          "numerator": "5",
+          "denominator": "313",
+          "decimal_display_only": 0.01597444089456869
+        }
+      },
+      {
+        "p": 4,
+        "gap": {
+          "numerator": "1",
+          "denominator": "100",
+          "decimal_display_only": 0.01
+        },
+        "continue_probability": {
+          "numerator": "1",
+          "denominator": "6250001",
+          "decimal_display_only": 1.599999744000041e-07
+        },
+        "gap_derivative": {
+          "numerator": "2500000000",
+          "denominator": "39062512500001",
+          "decimal_display_only": 6.399997952000491e-05
+        },
+        "gate_fisher": {
+          "numerator": "1000000000000",
+          "denominator": "39062512500001",
+          "decimal_display_only": 0.025599991808001966
+        },
+        "weighted_inverse_gap": {
+          "numerator": "100",
+          "denominator": "6250001",
+          "decimal_display_only": 1.599999744000041e-05
+        }
+      },
+      {
+        "p": 4,
+        "gap": {
+          "numerator": "1",
+          "denominator": "10000",
+          "decimal_display_only": 0.0001
+        },
+        "continue_probability": {
+          "numerator": "1",
+          "denominator": "625000000000001",
+          "decimal_display_only": 1.5999999999999974e-15
+        },
+        "gap_derivative": {
+          "numerator": "25000000000000000000",
+          "denominator": "390625000000001250000000000001",
+          "decimal_display_only": 6.399999999999979e-11
+        },
+        "gate_fisher": {
+          "numerator": "1000000000000000000000000",
+          "denominator": "390625000000001250000000000001",
+          "decimal_display_only": 2.559999999999992e-06
+        },
+        "weighted_inverse_gap": {
+          "numerator": "10000",
+          "denominator": "625000000000001",
+          "decimal_display_only": 1.5999999999999974e-11
+        }
+      },
+      {
+        "p": 4,
+        "gap": {
+          "numerator": "1",
+          "denominator": "100000000",
+          "decimal_display_only": 1e-08
+        },
+        "continue_probability": {
+          "numerator": "1",
+          "denominator": "6250000000000000000000000000001",
+          "decimal_display_only": 1.6e-31
+        },
+        "gap_derivative": {
+          "numerator": "2500000000000000000000000000000000000000",
+          "denominator": "39062500000000000000000000000012500000000000000000000000000001",
+          "decimal_display_only": 6.4e-23
+        },
+        "gate_fisher": {
+          "numerator": "1000000000000000000000000000000000000000000000000",
+          "denominator": "39062500000000000000000000000012500000000000000000000000000001",
+          "decimal_display_only": 2.56e-14
+        },
+        "weighted_inverse_gap": {
+          "numerator": "100000000",
+          "denominator": "6250000000000000000000000000001",
+          "decimal_display_only": 1.6e-23
+        }
+      },
+      {
+        "p": 4,
+        "gap": {
+          "numerator": "1",
+          "denominator": "100000000000000000000",
+          "decimal_display_only": 1e-20
+        },
+        "continue_probability": {
+          "numerator": "1",
+          "denominator": "6250000000000000000000000000000000000000000000000000000000000000000000000000001",
+          "decimal_display_only": 1.6e-79
+        },
+        "gap_derivative": {
+          "numerator": "2500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "denominator": "39062500000000000000000000000000000000000000000000000000000000000000000000000012500000000000000000000000000000000000000000000000000000000000000000000000000001",
+          "decimal_display_only": 6.4e-59
+        },
+        "gate_fisher": {
+          "numerator": "1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "denominator": "39062500000000000000000000000000000000000000000000000000000000000000000000000012500000000000000000000000000000000000000000000000000000000000000000000000000001",
+          "decimal_display_only": 2.56e-38
+        },
+        "weighted_inverse_gap": {
+          "numerator": "100000000000000000000",
+          "denominator": "6250000000000000000000000000000000000000000000000000000000000000000000000000001",
+          "decimal_display_only": 1.6e-59
+        }
+      },
+      {
+        "p": 4,
+        "gap": {
+          "numerator": "1",
+          "denominator": "2",
+          "decimal_display_only": 0.5
+        },
+        "continue_probability": {
+          "numerator": "1",
+          "denominator": "2",
+          "decimal_display_only": 0.5
+        },
+        "gap_derivative": {
+          "numerator": "2",
+          "denominator": "1",
+          "decimal_display_only": 2.0
+        },
+        "gate_fisher": {
+          "numerator": "16",
+          "denominator": "1",
+          "decimal_display_only": 16.0
+        },
+        "weighted_inverse_gap": {
+          "numerator": "1",
+          "denominator": "1",
+          "decimal_display_only": 1.0
+        }
+      },
+      {
+        "p": 4,
+        "gap": {
+          "numerator": "1",
+          "denominator": "1",
+          "decimal_display_only": 1.0
+        },
+        "continue_probability": {
+          "numerator": "16",
+          "denominator": "17",
+          "decimal_display_only": 0.9411764705882353
+        },
+        "gap_derivative": {
+          "numerator": "64",
+          "denominator": "289",
+          "decimal_display_only": 0.22145328719723184
+        },
+        "gate_fisher": {
+          "numerator": "256",
+          "denominator": "289",
+          "decimal_display_only": 0.8858131487889274
+        },
+        "weighted_inverse_gap": {
+          "numerator": "16",
+          "denominator": "17",
+          "decimal_display_only": 0.9411764705882353
+        }
+      },
+      {
+        "p": 4,
+        "gap": {
+          "numerator": "2",
+          "denominator": "1",
+          "decimal_display_only": 2.0
+        },
+        "continue_probability": {
+          "numerator": "256",
+          "denominator": "257",
+          "decimal_display_only": 0.9961089494163424
+        },
+        "gap_derivative": {
+          "numerator": "512",
+          "denominator": "66049",
+          "decimal_display_only": 0.007751820618026011
+        },
+        "gate_fisher": {
+          "numerator": "1024",
+          "denominator": "66049",
+          "decimal_display_only": 0.015503641236052022
+        },
+        "weighted_inverse_gap": {
+          "numerator": "128",
+          "denominator": "257",
+          "decimal_display_only": 0.4980544747081712
+        }
+      },
+      {
+        "p": 4,
+        "gap": {
+          "numerator": "10",
+          "denominator": "1",
+          "decimal_display_only": 10.0
+        },
+        "continue_probability": {
+          "numerator": "160000",
+          "denominator": "160001",
+          "decimal_display_only": 0.9999937500390622
+        },
+        "gap_derivative": {
+          "numerator": "64000",
+          "denominator": "25600320001",
+          "decimal_display_only": 2.4999687502929664e-06
+        },
+        "gate_fisher": {
+          "numerator": "25600",
+          "denominator": "25600320001",
+          "decimal_display_only": 9.999875001171865e-07
+        },
+        "weighted_inverse_gap": {
+          "numerator": "16000",
+          "denominator": "160001",
+          "decimal_display_only": 0.09999937500390622
+        }
+      },
+      {
+        "p": 4,
+        "gap": {
+          "numerator": "1000",
+          "denominator": "1",
+          "decimal_display_only": 1000.0
+        },
+        "continue_probability": {
+          "numerator": "16000000000000",
+          "denominator": "16000000000001",
+          "decimal_display_only": 0.9999999999999375
+        },
+        "gap_derivative": {
+          "numerator": "64000000000",
+          "denominator": "256000000000032000000000001",
+          "decimal_display_only": 2.4999999999996876e-16
+        },
+        "gate_fisher": {
+          "numerator": "256000000",
+          "denominator": "256000000000032000000000001",
+          "decimal_display_only": 9.99999999999875e-19
+        },
+        "weighted_inverse_gap": {
+          "numerator": "16000000000",
+          "denominator": "16000000000001",
+          "decimal_display_only": 0.0009999999999999376
+        }
+      }
+    ],
+    "p3_cube_root_upper_identity": {
+      "numerator": "2",
+      "denominator": "125",
+      "decimal_display_only": 0.016
+    },
+    "p1_gate_fisher_not_uniformly_bounded": true
+  },
+  "joint_gate_score_identity": {
+    "scope": "three-atom algebraic proxy for a mean-zero conditional score",
+    "cases": [
+      {
+        "p": 2,
+        "gap": {
+          "numerator": "1",
+          "denominator": "10",
+          "decimal_display_only": 0.1
+        },
+        "gate_score_mean": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        "gate_reset_cross_term": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        "joint_second_moment": {
+          "numerator": "2513",
+          "denominator": "169",
+          "decimal_display_only": 14.8698224852071
+        },
+        "sum_of_component_second_moments": {
+          "numerator": "2513",
+          "denominator": "169",
+          "decimal_display_only": 14.8698224852071
+        }
+      },
+      {
+        "p": 2,
+        "gap": {
+          "numerator": "1",
+          "denominator": "100",
+          "decimal_display_only": 0.01
+        },
+        "gate_score_mean": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        "gate_reset_cross_term": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        "joint_second_moment": {
+          "numerator": "100005002",
+          "denominator": "6255001",
+          "decimal_display_only": 15.988007356033997
+        },
+        "sum_of_component_second_moments": {
+          "numerator": "100005002",
+          "denominator": "6255001",
+          "decimal_display_only": 15.988007356033997
+        }
+      },
+      {
+        "p": 2,
+        "gap": {
+          "numerator": "1",
+          "denominator": "10000",
+          "decimal_display_only": 0.0001
+        },
+        "gate_score_mean": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        "gate_reset_cross_term": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        "joint_second_moment": {
+          "numerator": "10000000050000002",
+          "denominator": "625000050000001",
+          "decimal_display_only": 15.999998800000073
+        },
+        "sum_of_component_second_moments": {
+          "numerator": "10000000050000002",
+          "denominator": "625000050000001",
+          "decimal_display_only": 15.999998800000073
+        }
+      },
+      {
+        "p": 2,
+        "gap": {
+          "numerator": "1",
+          "denominator": "100000000",
+          "decimal_display_only": 1e-08
+        },
+        "gate_score_mean": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        "gate_reset_cross_term": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        "joint_second_moment": {
+          "numerator": "100000000000000005000000000000002",
+          "denominator": "6250000000000005000000000000001",
+          "decimal_display_only": 15.999999999999988
+        },
+        "sum_of_component_second_moments": {
+          "numerator": "100000000000000005000000000000002",
+          "denominator": "6250000000000005000000000000001",
+          "decimal_display_only": 15.999999999999988
+        }
+      },
+      {
+        "p": 2,
+        "gap": {
+          "numerator": "1",
+          "denominator": "100000000000000000000",
+          "decimal_display_only": 1e-20
+        },
+        "gate_score_mean": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        "gate_reset_cross_term": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        "joint_second_moment": {
+          "numerator": "100000000000000000000000000000000000000005000000000000000000000000000000000000002",
+          "denominator": "6250000000000000000000000000000000000005000000000000000000000000000000000000001",
+          "decimal_display_only": 16.0
+        },
+        "sum_of_component_second_moments": {
+          "numerator": "100000000000000000000000000000000000000005000000000000000000000000000000000000002",
+          "denominator": "6250000000000000000000000000000000000005000000000000000000000000000000000000001",
+          "decimal_display_only": 16.0
+        }
+      },
+      {
+        "p": 2,
+        "gap": {
+          "numerator": "1",
+          "denominator": "2",
+          "decimal_display_only": 0.5
+        },
+        "gate_score_mean": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        "gate_reset_cross_term": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        "joint_second_moment": {
+          "numerator": "5",
+          "denominator": "1",
+          "decimal_display_only": 5.0
+        },
+        "sum_of_component_second_moments": {
+          "numerator": "5",
+          "denominator": "1",
+          "decimal_display_only": 5.0
+        }
+      },
+      {
+        "p": 2,
+        "gap": {
+          "numerator": "1",
+          "denominator": "1",
+          "decimal_display_only": 1.0
+        },
+        "gate_score_mean": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        "gate_reset_cross_term": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        "joint_second_moment": {
+          "numerator": "56",
+          "denominator": "25",
+          "decimal_display_only": 2.24
+        },
+        "sum_of_component_second_moments": {
+          "numerator": "56",
+          "denominator": "25",
+          "decimal_display_only": 2.24
+        }
+      },
+      {
+        "p": 2,
+        "gap": {
+          "numerator": "2",
+          "denominator": "1",
+          "decimal_display_only": 2.0
+        },
+        "gate_score_mean": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        "gate_reset_cross_term": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        "joint_second_moment": {
+          "numerator": "560",
+          "denominator": "289",
+          "decimal_display_only": 1.9377162629757785
+        },
+        "sum_of_component_second_moments": {
+          "numerator": "560",
+          "denominator": "289",
+          "decimal_display_only": 1.9377162629757785
+        }
+      },
+      {
+        "p": 2,
+        "gap": {
+          "numerator": "10",
+          "denominator": "1",
+          "decimal_display_only": 10.0
+        },
+        "gate_score_mean": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        "gate_reset_cross_term": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        "joint_second_moment": {
+          "numerator": "320816",
+          "denominator": "160801",
+          "decimal_display_only": 1.9951119706966995
+        },
+        "sum_of_component_second_moments": {
+          "numerator": "320816",
+          "denominator": "160801",
+          "decimal_display_only": 1.9951119706966995
+        }
+      },
+      {
+        "p": 2,
+        "gap": {
+          "numerator": "1000",
+          "denominator": "1",
+          "decimal_display_only": 1000.0
+        },
+        "gate_score_mean": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        "gate_reset_cross_term": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        "joint_second_moment": {
+          "numerator": "32000008000016",
+          "denominator": "16000008000001",
+          "decimal_display_only": 1.999999500001125
+        },
+        "sum_of_component_second_moments": {
+          "numerator": "32000008000016",
+          "denominator": "16000008000001",
+          "decimal_display_only": 1.999999500001125
+        }
+      },
+      {
+        "p": 3,
+        "gap": {
+          "numerator": "1",
+          "denominator": "10",
+          "decimal_display_only": 0.1
+        },
+        "gate_score_mean": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        "gate_reset_cross_term": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        "joint_second_moment": {
+          "numerator": "348",
+          "denominator": "49",
+          "decimal_display_only": 7.1020408163265305
+        },
+        "sum_of_component_second_moments": {
+          "numerator": "348",
+          "denominator": "49",
+          "decimal_display_only": 7.1020408163265305
+        }
+      },
+      {
+        "p": 3,
+        "gap": {
+          "numerator": "1",
+          "denominator": "100",
+          "decimal_display_only": 0.01
+        },
+        "gate_score_mean": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        "gate_reset_cross_term": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        "joint_second_moment": {
+          "numerator": "416675926",
+          "denominator": "578712963",
+          "decimal_display_only": 0.7200044800102395
+        },
+        "sum_of_component_second_moments": {
+          "numerator": "416675926",
+          "denominator": "578712963",
+          "decimal_display_only": 0.7200044800102395
+        }
+      },
+      {
+        "p": 3,
+        "gap": {
+          "numerator": "1",
+          "denominator": "10000",
+          "decimal_display_only": 0.0001
+        },
+        "gate_score_mean": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        "gate_reset_cross_term": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        "joint_second_moment": {
+          "numerator": "1388888891975308642",
+          "denominator": "192901234570987654321",
+          "decimal_display_only": 0.0072000000158848
+        },
+        "sum_of_component_second_moments": {
+          "numerator": "1388888891975308642",
+          "denominator": "192901234570987654321",
+          "decimal_display_only": 0.0072000000158848
+        }
+      },
+      {
+        "p": 3,
+        "gap": {
+          "numerator": "1",
+          "denominator": "100000000",
+          "decimal_display_only": 1e-08
+        },
+        "gate_score_mean": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        "gate_reset_cross_term": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        "joint_second_moment": {
+          "numerator": "416666666666666675925925925925925925926",
+          "denominator": "578703703703703703703712962962962962962962963",
+          "decimal_display_only": 7.2e-07
+        },
+        "sum_of_component_second_moments": {
+          "numerator": "416666666666666675925925925925925925926",
+          "denominator": "578703703703703703703712962962962962962962963",
+          "decimal_display_only": 7.2e-07
+        }
+      },
+      {
+        "p": 3,
+        "gap": {
+          "numerator": "1",
+          "denominator": "100000000000000000000",
+          "decimal_display_only": 1e-20
+        },
+        "gate_score_mean": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        "gate_reset_cross_term": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        "joint_second_moment": {
+          "numerator": "416666666666666666666666666666666666666675925925925925925925925925925925925925925925925925925925926",
+          "denominator": "578703703703703703703703703703703703703703703703703703703712962962962962962962962962962962962962962962962962962962963",
+          "decimal_display_only": 7.2e-19
+        },
+        "sum_of_component_second_moments": {
+          "numerator": "416666666666666666666666666666666666666675925925925925925925925925925925925925925925925925925925926",
+          "denominator": "578703703703703703703703703703703703703703703703703703703712962962962962962962962962962962962962962962962962962962963",
+          "decimal_display_only": 7.2e-19
+        }
+      },
+      {
+        "p": 3,
+        "gap": {
+          "numerator": "1",
+          "denominator": "2",
+          "decimal_display_only": 0.5
+        },
+        "gate_score_mean": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        "gate_reset_cross_term": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        "joint_second_moment": {
+          "numerator": "10",
+          "denominator": "1",
+          "decimal_display_only": 10.0
+        },
+        "sum_of_component_second_moments": {
+          "numerator": "10",
+          "denominator": "1",
+          "decimal_display_only": 10.0
+        }
+      },
+      {
+        "p": 3,
+        "gap": {
+          "numerator": "1",
+          "denominator": "1",
+          "decimal_display_only": 1.0
+        },
+        "gate_score_mean": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        "gate_reset_cross_term": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        "joint_second_moment": {
+          "numerator": "8",
+          "denominator": "3",
+          "decimal_display_only": 2.6666666666666665
+        },
+        "sum_of_component_second_moments": {
+          "numerator": "8",
+          "denominator": "3",
+          "decimal_display_only": 2.6666666666666665
+        }
+      },
+      {
+        "p": 3,
+        "gap": {
+          "numerator": "2",
+          "denominator": "1",
+          "decimal_display_only": 2.0
+        },
+        "gate_score_mean": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        "gate_reset_cross_term": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        "joint_second_moment": {
+          "numerator": "8464",
+          "denominator": "4225",
+          "decimal_display_only": 2.0033136094674555
+        },
+        "sum_of_component_second_moments": {
+          "numerator": "8464",
+          "denominator": "4225",
+          "decimal_display_only": 2.0033136094674555
+        }
+      },
+      {
+        "p": 3,
+        "gap": {
+          "numerator": "10",
+          "denominator": "1",
+          "decimal_display_only": 10.0
+        },
+        "gate_score_mean": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        "gate_reset_cross_term": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        "joint_second_moment": {
+          "numerator": "4741360",
+          "denominator": "2370963",
+          "decimal_display_only": 1.9997612784341214
+        },
+        "sum_of_component_second_moments": {
+          "numerator": "4741360",
+          "denominator": "2370963",
+          "decimal_display_only": 1.9997612784341214
+        }
+      },
+      {
+        "p": 3,
+        "gap": {
+          "numerator": "1000",
+          "denominator": "1",
+          "decimal_display_only": 1000.0
+        },
+        "gate_score_mean": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        "gate_reset_cross_term": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        "joint_second_moment": {
+          "numerator": "4740740741333336000",
+          "denominator": "2370370370962962963",
+          "decimal_display_only": 1.999999999750001
+        },
+        "sum_of_component_second_moments": {
+          "numerator": "4740740741333336000",
+          "denominator": "2370370370962962963",
+          "decimal_display_only": 1.999999999750001
+        }
+      }
+    ]
+  },
+  "fixed_barrier_pullback": {
+    "scope": "symbolic N=0 score cancellation, not empirical Fisher",
+    "cases": [
+      {
+        "gap": {
+          "numerator": "1",
+          "denominator": "10",
+          "decimal_display_only": 0.1
+        },
+        "gap_jacobian": [
+          {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          }
+        ],
+        "pulled_back_score": [
+          {
+            "numerator": "1",
+            "denominator": "5",
+            "decimal_display_only": 0.2
+          },
+          {
+            "numerator": "-7",
+            "denominator": "10",
+            "decimal_display_only": -0.7
+          },
+          {
+            "numerator": "2",
+            "denominator": "5",
+            "decimal_display_only": 0.4
+          }
+        ],
+        "physical_score_squared_norm": {
+          "numerator": "10437",
+          "denominator": "100",
+          "decimal_display_only": 104.37
+        }
+      },
+      {
+        "gap": {
+          "numerator": "1",
+          "denominator": "100",
+          "decimal_display_only": 0.01
+        },
+        "gap_jacobian": [
+          {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          }
+        ],
+        "pulled_back_score": [
+          {
+            "numerator": "1",
+            "denominator": "5",
+            "decimal_display_only": 0.2
+          },
+          {
+            "numerator": "-7",
+            "denominator": "10",
+            "decimal_display_only": -0.7
+          },
+          {
+            "numerator": "2",
+            "denominator": "5",
+            "decimal_display_only": 0.4
+          }
+        ],
+        "physical_score_squared_norm": {
+          "numerator": "1116087",
+          "denominator": "100",
+          "decimal_display_only": 11160.87
+        }
+      },
+      {
+        "gap": {
+          "numerator": "1",
+          "denominator": "10000",
+          "decimal_display_only": 0.0001
+        },
+        "gap_jacobian": [
+          {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          }
+        ],
+        "pulled_back_score": [
+          {
+            "numerator": "1",
+            "denominator": "5",
+            "decimal_display_only": 0.2
+          },
+          {
+            "numerator": "-7",
+            "denominator": "10",
+            "decimal_display_only": -0.7
+          },
+          {
+            "numerator": "2",
+            "denominator": "5",
+            "decimal_display_only": 0.4
+          }
+        ],
+        "physical_score_squared_norm": {
+          "numerator": "11249100087",
+          "denominator": "100",
+          "decimal_display_only": 112491000.87
+        }
+      },
+      {
+        "gap": {
+          "numerator": "1",
+          "denominator": "100000000",
+          "decimal_display_only": 1e-08
+        },
+        "gap_jacobian": [
+          {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          }
+        ],
+        "pulled_back_score": [
+          {
+            "numerator": "1",
+            "denominator": "5",
+            "decimal_display_only": 0.2
+          },
+          {
+            "numerator": "-7",
+            "denominator": "10",
+            "decimal_display_only": -0.7
+          },
+          {
+            "numerator": "2",
+            "denominator": "5",
+            "decimal_display_only": 0.4
+          }
+        ],
+        "physical_score_squared_norm": {
+          "numerator": "1124999991000000087",
+          "denominator": "100",
+          "decimal_display_only": 1.124999991e+16
+        }
+      },
+      {
+        "gap": {
+          "numerator": "1",
+          "denominator": "100000000000000000000",
+          "decimal_display_only": 1e-20
+        },
+        "gap_jacobian": [
+          {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          }
+        ],
+        "pulled_back_score": [
+          {
+            "numerator": "1",
+            "denominator": "5",
+            "decimal_display_only": 0.2
+          },
+          {
+            "numerator": "-7",
+            "denominator": "10",
+            "decimal_display_only": -0.7
+          },
+          {
+            "numerator": "2",
+            "denominator": "5",
+            "decimal_display_only": 0.4
+          }
+        ],
+        "physical_score_squared_norm": {
+          "numerator": "1124999999999999999991000000000000000000087",
+          "denominator": "100",
+          "decimal_display_only": 1.125e+40
+        }
+      },
+      {
+        "gap": {
+          "numerator": "1",
+          "denominator": "2",
+          "decimal_display_only": 0.5
+        },
+        "gap_jacobian": [
+          {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          }
+        ],
+        "pulled_back_score": [
+          {
+            "numerator": "1",
+            "denominator": "5",
+            "decimal_display_only": 0.2
+          },
+          {
+            "numerator": "-7",
+            "denominator": "10",
+            "decimal_display_only": -0.7
+          },
+          {
+            "numerator": "2",
+            "denominator": "5",
+            "decimal_display_only": 0.4
+          }
+        ],
+        "physical_score_squared_norm": {
+          "numerator": "357",
+          "denominator": "100",
+          "decimal_display_only": 3.57
+        }
+      },
+      {
+        "gap": {
+          "numerator": "1",
+          "denominator": "1",
+          "decimal_display_only": 1.0
+        },
+        "gap_jacobian": [
+          {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          }
+        ],
+        "pulled_back_score": [
+          {
+            "numerator": "1",
+            "denominator": "5",
+            "decimal_display_only": 0.2
+          },
+          {
+            "numerator": "-7",
+            "denominator": "10",
+            "decimal_display_only": -0.7
+          },
+          {
+            "numerator": "2",
+            "denominator": "5",
+            "decimal_display_only": 0.4
+          }
+        ],
+        "physical_score_squared_norm": {
+          "numerator": "219",
+          "denominator": "200",
+          "decimal_display_only": 1.095
+        }
+      },
+      {
+        "gap": {
+          "numerator": "2",
+          "denominator": "1",
+          "decimal_display_only": 2.0
+        },
+        "gap_jacobian": [
+          {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          }
+        ],
+        "pulled_back_score": [
+          {
+            "numerator": "1",
+            "denominator": "5",
+            "decimal_display_only": 0.2
+          },
+          {
+            "numerator": "-7",
+            "denominator": "10",
+            "decimal_display_only": -0.7
+          },
+          {
+            "numerator": "2",
+            "denominator": "5",
+            "decimal_display_only": 0.4
+          }
+        ],
+        "physical_score_squared_norm": {
+          "numerator": "561",
+          "denominator": "800",
+          "decimal_display_only": 0.70125
+        }
+      },
+      {
+        "gap": {
+          "numerator": "10",
+          "denominator": "1",
+          "decimal_display_only": 10.0
+        },
+        "gap_jacobian": [
+          {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          }
+        ],
+        "pulled_back_score": [
+          {
+            "numerator": "1",
+            "denominator": "5",
+            "decimal_display_only": 0.2
+          },
+          {
+            "numerator": "-7",
+            "denominator": "10",
+            "decimal_display_only": -0.7
+          },
+          {
+            "numerator": "2",
+            "denominator": "5",
+            "decimal_display_only": 0.4
+          }
+        ],
+        "physical_score_squared_norm": {
+          "numerator": "633",
+          "denominator": "800",
+          "decimal_display_only": 0.79125
+        }
+      },
+      {
+        "gap": {
+          "numerator": "1000",
+          "denominator": "1",
+          "decimal_display_only": 1000.0
+        },
+        "gap_jacobian": [
+          {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          }
+        ],
+        "pulled_back_score": [
+          {
+            "numerator": "1",
+            "denominator": "5",
+            "decimal_display_only": 0.2
+          },
+          {
+            "numerator": "-7",
+            "denominator": "10",
+            "decimal_display_only": -0.7
+          },
+          {
+            "numerator": "2",
+            "denominator": "5",
+            "decimal_display_only": 0.4
+          }
+        ],
+        "physical_score_squared_norm": {
+          "numerator": "6952809",
+          "denominator": "8000000",
+          "decimal_display_only": 0.869101125
+        }
+      }
+    ]
+  },
+  "softplus_initial_gap": [
+    {
+      "sigmoid": {
+        "numerator": "1",
+        "denominator": "1000000000000",
+        "decimal_display_only": 1e-12
+      },
+      "scale": {
+        "numerator": "1",
+        "denominator": "10",
+        "decimal_display_only": 0.1
+      },
+      "softplus_lower_bound": {
+        "numerator": "56000000000028000000000018666666666680666666666677866666666676000000000008000000000007",
+        "denominator": "56000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "decimal_display_only": 1.0000000000005e-12
+      },
+      "Jg_squared_over_gap_per_Jh_squared_upper": {
+        "numerator": "5600000000000000000000000000000000000000000000000000000000000000000000000",
+        "denominator": "56000000000028000000000018666666666680666666666677866666666676000000000008000000000007",
+        "decimal_display_only": 9.999999999995e-14
+      },
+      "global_upper": {
+        "numerator": "1",
+        "denominator": "10",
+        "decimal_display_only": 0.1
+      }
+    },
+    {
+      "sigmoid": {
+        "numerator": "1",
+        "denominator": "1000000000000",
+        "decimal_display_only": 1e-12
+      },
+      "scale": {
+        "numerator": "1",
+        "denominator": "1",
+        "decimal_display_only": 1.0
+      },
+      "softplus_lower_bound": {
+        "numerator": "56000000000028000000000018666666666680666666666677866666666676000000000008000000000007",
+        "denominator": "56000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "decimal_display_only": 1.0000000000005e-12
+      },
+      "Jg_squared_over_gap_per_Jh_squared_upper": {
+        "numerator": "56000000000000000000000000000000000000000000000000000000000000000000000000",
+        "denominator": "56000000000028000000000018666666666680666666666677866666666676000000000008000000000007",
+        "decimal_display_only": 9.999999999995e-13
+      },
+      "global_upper": {
+        "numerator": "1",
+        "denominator": "1",
+        "decimal_display_only": 1.0
+      }
+    },
+    {
+      "sigmoid": {
+        "numerator": "1",
+        "denominator": "1000000000000",
+        "decimal_display_only": 1e-12
+      },
+      "scale": {
+        "numerator": "10",
+        "denominator": "1",
+        "decimal_display_only": 10.0
+      },
+      "softplus_lower_bound": {
+        "numerator": "56000000000028000000000018666666666680666666666677866666666676000000000008000000000007",
+        "denominator": "56000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "decimal_display_only": 1.0000000000005e-12
+      },
+      "Jg_squared_over_gap_per_Jh_squared_upper": {
+        "numerator": "560000000000000000000000000000000000000000000000000000000000000000000000000",
+        "denominator": "56000000000028000000000018666666666680666666666677866666666676000000000008000000000007",
+        "decimal_display_only": 9.999999999995e-12
+      },
+      "global_upper": {
+        "numerator": "10",
+        "denominator": "1",
+        "decimal_display_only": 10.0
+      }
+    },
+    {
+      "sigmoid": {
+        "numerator": "1",
+        "denominator": "100",
+        "decimal_display_only": 0.01
+      },
+      "scale": {
+        "numerator": "1",
+        "denominator": "10",
+        "decimal_display_only": 0.1
+      },
+      "softplus_lower_bound": {
+        "numerator": "5628188077960807",
+        "denominator": "560000000000000000",
+        "decimal_display_only": 0.010050335853501442
+      },
+      "Jg_squared_over_gap_per_Jh_squared_upper": {
+        "numerator": "5600000000000",
+        "denominator": "5628188077960807",
+        "decimal_display_only": 0.0009949916247342218
+      },
+      "global_upper": {
+        "numerator": "1",
+        "denominator": "10",
+        "decimal_display_only": 0.1
+      }
+    },
+    {
+      "sigmoid": {
+        "numerator": "1",
+        "denominator": "100",
+        "decimal_display_only": 0.01
+      },
+      "scale": {
+        "numerator": "1",
+        "denominator": "1",
+        "decimal_display_only": 1.0
+      },
+      "softplus_lower_bound": {
+        "numerator": "5628188077960807",
+        "denominator": "560000000000000000",
+        "decimal_display_only": 0.010050335853501442
+      },
+      "Jg_squared_over_gap_per_Jh_squared_upper": {
+        "numerator": "56000000000000",
+        "denominator": "5628188077960807",
+        "decimal_display_only": 0.009949916247342218
+      },
+      "global_upper": {
+        "numerator": "1",
+        "denominator": "1",
+        "decimal_display_only": 1.0
+      }
+    },
+    {
+      "sigmoid": {
+        "numerator": "1",
+        "denominator": "100",
+        "decimal_display_only": 0.01
+      },
+      "scale": {
+        "numerator": "10",
+        "denominator": "1",
+        "decimal_display_only": 10.0
+      },
+      "softplus_lower_bound": {
+        "numerator": "5628188077960807",
+        "denominator": "560000000000000000",
+        "decimal_display_only": 0.010050335853501442
+      },
+      "Jg_squared_over_gap_per_Jh_squared_upper": {
+        "numerator": "560000000000000",
+        "denominator": "5628188077960807",
+        "decimal_display_only": 0.09949916247342218
+      },
+      "global_upper": {
+        "numerator": "10",
+        "denominator": "1",
+        "decimal_display_only": 10.0
+      }
+    },
+    {
+      "sigmoid": {
+        "numerator": "1",
+        "denominator": "10",
+        "decimal_display_only": 0.1
+      },
+      "scale": {
+        "numerator": "1",
+        "denominator": "10",
+        "decimal_display_only": 0.1
+      },
+      "softplus_lower_bound": {
+        "numerator": "590018887",
+        "denominator": "5600000000",
+        "decimal_display_only": 0.10536051553571428
+      },
+      "Jg_squared_over_gap_per_Jh_squared_upper": {
+        "numerator": "5600000",
+        "denominator": "590018887",
+        "decimal_display_only": 0.009491221592030155
+      },
+      "global_upper": {
+        "numerator": "1",
+        "denominator": "10",
+        "decimal_display_only": 0.1
+      }
+    },
+    {
+      "sigmoid": {
+        "numerator": "1",
+        "denominator": "10",
+        "decimal_display_only": 0.1
+      },
+      "scale": {
+        "numerator": "1",
+        "denominator": "1",
+        "decimal_display_only": 1.0
+      },
+      "softplus_lower_bound": {
+        "numerator": "590018887",
+        "denominator": "5600000000",
+        "decimal_display_only": 0.10536051553571428
+      },
+      "Jg_squared_over_gap_per_Jh_squared_upper": {
+        "numerator": "56000000",
+        "denominator": "590018887",
+        "decimal_display_only": 0.09491221592030155
+      },
+      "global_upper": {
+        "numerator": "1",
+        "denominator": "1",
+        "decimal_display_only": 1.0
+      }
+    },
+    {
+      "sigmoid": {
+        "numerator": "1",
+        "denominator": "10",
+        "decimal_display_only": 0.1
+      },
+      "scale": {
+        "numerator": "10",
+        "denominator": "1",
+        "decimal_display_only": 10.0
+      },
+      "softplus_lower_bound": {
+        "numerator": "590018887",
+        "denominator": "5600000000",
+        "decimal_display_only": 0.10536051553571428
+      },
+      "Jg_squared_over_gap_per_Jh_squared_upper": {
+        "numerator": "560000000",
+        "denominator": "590018887",
+        "decimal_display_only": 0.9491221592030155
+      },
+      "global_upper": {
+        "numerator": "10",
+        "denominator": "1",
+        "decimal_display_only": 10.0
+      }
+    },
+    {
+      "sigmoid": {
+        "numerator": "1",
+        "denominator": "2",
+        "decimal_display_only": 0.5
+      },
+      "scale": {
+        "numerator": "1",
+        "denominator": "10",
+        "decimal_display_only": 0.1
+      },
+      "softplus_lower_bound": {
+        "numerator": "148969",
+        "denominator": "215040",
+        "decimal_display_only": 0.6927501860119047
+      },
+      "Jg_squared_over_gap_per_Jh_squared_upper": {
+        "numerator": "5376",
+        "denominator": "148969",
+        "decimal_display_only": 0.0360880451637589
+      },
+      "global_upper": {
+        "numerator": "1",
+        "denominator": "10",
+        "decimal_display_only": 0.1
+      }
+    },
+    {
+      "sigmoid": {
+        "numerator": "1",
+        "denominator": "2",
+        "decimal_display_only": 0.5
+      },
+      "scale": {
+        "numerator": "1",
+        "denominator": "1",
+        "decimal_display_only": 1.0
+      },
+      "softplus_lower_bound": {
+        "numerator": "148969",
+        "denominator": "215040",
+        "decimal_display_only": 0.6927501860119047
+      },
+      "Jg_squared_over_gap_per_Jh_squared_upper": {
+        "numerator": "53760",
+        "denominator": "148969",
+        "decimal_display_only": 0.36088045163758903
+      },
+      "global_upper": {
+        "numerator": "1",
+        "denominator": "1",
+        "decimal_display_only": 1.0
+      }
+    },
+    {
+      "sigmoid": {
+        "numerator": "1",
+        "denominator": "2",
+        "decimal_display_only": 0.5
+      },
+      "scale": {
+        "numerator": "10",
+        "denominator": "1",
+        "decimal_display_only": 10.0
+      },
+      "softplus_lower_bound": {
+        "numerator": "148969",
+        "denominator": "215040",
+        "decimal_display_only": 0.6927501860119047
+      },
+      "Jg_squared_over_gap_per_Jh_squared_upper": {
+        "numerator": "537600",
+        "denominator": "148969",
+        "decimal_display_only": 3.60880451637589
+      },
+      "global_upper": {
+        "numerator": "10",
+        "denominator": "1",
+        "decimal_display_only": 10.0
+      }
+    },
+    {
+      "sigmoid": {
+        "numerator": "9",
+        "denominator": "10",
+        "decimal_display_only": 0.9
+      },
+      "scale": {
+        "numerator": "1",
+        "denominator": "10",
+        "decimal_display_only": 0.1
+      },
+      "softplus_lower_bound": {
+        "numerator": "11428664967",
+        "denominator": "5600000000",
+        "decimal_display_only": 2.0408330298214286
+      },
+      "Jg_squared_over_gap_per_Jh_squared_upper": {
+        "numerator": "50400000",
+        "denominator": "1269851663",
+        "decimal_display_only": 0.039689675155388605
+      },
+      "global_upper": {
+        "numerator": "1",
+        "denominator": "10",
+        "decimal_display_only": 0.1
+      }
+    },
+    {
+      "sigmoid": {
+        "numerator": "9",
+        "denominator": "10",
+        "decimal_display_only": 0.9
+      },
+      "scale": {
+        "numerator": "1",
+        "denominator": "1",
+        "decimal_display_only": 1.0
+      },
+      "softplus_lower_bound": {
+        "numerator": "11428664967",
+        "denominator": "5600000000",
+        "decimal_display_only": 2.0408330298214286
+      },
+      "Jg_squared_over_gap_per_Jh_squared_upper": {
+        "numerator": "504000000",
+        "denominator": "1269851663",
+        "decimal_display_only": 0.39689675155388604
+      },
+      "global_upper": {
+        "numerator": "1",
+        "denominator": "1",
+        "decimal_display_only": 1.0
+      }
+    },
+    {
+      "sigmoid": {
+        "numerator": "9",
+        "denominator": "10",
+        "decimal_display_only": 0.9
+      },
+      "scale": {
+        "numerator": "10",
+        "denominator": "1",
+        "decimal_display_only": 10.0
+      },
+      "softplus_lower_bound": {
+        "numerator": "11428664967",
+        "denominator": "5600000000",
+        "decimal_display_only": 2.0408330298214286
+      },
+      "Jg_squared_over_gap_per_Jh_squared_upper": {
+        "numerator": "5040000000",
+        "denominator": "1269851663",
+        "decimal_display_only": 3.96896751553886
+      },
+      "global_upper": {
+        "numerator": "10",
+        "denominator": "1",
+        "decimal_display_only": 10.0
+      }
+    },
+    {
+      "sigmoid": {
+        "numerator": "999999999999",
+        "denominator": "1000000000000",
+        "decimal_display_only": 0.999999999999
+      },
+      "scale": {
+        "numerator": "1",
+        "denominator": "10",
+        "decimal_display_only": 0.1
+      },
+      "softplus_lower_bound": {
+        "numerator": "21742857142793142857142969142857142707809523809663809523809434209523809561142857142848000000000001",
+        "denominator": "8000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "decimal_display_only": 2.7178571428491427
+      },
+      "Jg_squared_over_gap_per_Jh_squared_upper": {
+        "numerator": "799999999999200000000000000000000000000000000000000000000000000000000000000000000000",
+        "denominator": "21742857142814885714285784028571428491838095238155647619047589857142857150999999999999",
+        "decimal_display_only": 0.03679369250989017
+      },
+      "global_upper": {
+        "numerator": "1",
+        "denominator": "10",
+        "decimal_display_only": 0.1
+      }
+    },
+    {
+      "sigmoid": {
+        "numerator": "999999999999",
+        "denominator": "1000000000000",
+        "decimal_display_only": 0.999999999999
+      },
+      "scale": {
+        "numerator": "1",
+        "denominator": "1",
+        "decimal_display_only": 1.0
+      },
+      "softplus_lower_bound": {
+        "numerator": "21742857142793142857142969142857142707809523809663809523809434209523809561142857142848000000000001",
+        "denominator": "8000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "decimal_display_only": 2.7178571428491427
+      },
+      "Jg_squared_over_gap_per_Jh_squared_upper": {
+        "numerator": "7999999999992000000000000000000000000000000000000000000000000000000000000000000000000",
+        "denominator": "21742857142814885714285784028571428491838095238155647619047589857142857150999999999999",
+        "decimal_display_only": 0.3679369250989017
+      },
+      "global_upper": {
+        "numerator": "1",
+        "denominator": "1",
+        "decimal_display_only": 1.0
+      }
+    },
+    {
+      "sigmoid": {
+        "numerator": "999999999999",
+        "denominator": "1000000000000",
+        "decimal_display_only": 0.999999999999
+      },
+      "scale": {
+        "numerator": "10",
+        "denominator": "1",
+        "decimal_display_only": 10.0
+      },
+      "softplus_lower_bound": {
+        "numerator": "21742857142793142857142969142857142707809523809663809523809434209523809561142857142848000000000001",
+        "denominator": "8000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "decimal_display_only": 2.7178571428491427
+      },
+      "Jg_squared_over_gap_per_Jh_squared_upper": {
+        "numerator": "79999999999920000000000000000000000000000000000000000000000000000000000000000000000000",
+        "denominator": "21742857142814885714285784028571428491838095238155647619047589857142857150999999999999",
+        "decimal_display_only": 3.679369250989017
+      },
+      "global_upper": {
+        "numerator": "10",
+        "denominator": "1",
+        "decimal_display_only": 10.0
+      }
+    }
+  ],
+  "boundary_DQM": {
+    "identity": "H^2=2*(1-sqrt(1-q))=2*q/(1+sqrt(1-q)); q<=H^2<=2q",
+    "p2_nonzero_limit": {
+      "numerator": "4",
+      "denominator": "1",
+      "decimal_display_only": 4.0
+    },
+    "p3_upper_slope": {
+      "numerator": "16",
+      "denominator": "1",
+      "decimal_display_only": 16.0
+    },
+    "cases": [
+      {
+        "p": 2,
+        "gap": {
+          "numerator": "1",
+          "denominator": "10",
+          "decimal_display_only": 0.1
+        },
+        "Hellinger_squared_over_gap_squared_lower": {
+          "numerator": "50",
+          "denominator": "13",
+          "decimal_display_only": 3.8461538461538463
+        },
+        "Hellinger_squared_over_gap_squared_upper": {
+          "numerator": "100",
+          "denominator": "13",
+          "decimal_display_only": 7.6923076923076925
+        }
+      },
+      {
+        "p": 3,
+        "gap": {
+          "numerator": "1",
+          "denominator": "10",
+          "decimal_display_only": 0.1
+        },
+        "Hellinger_squared_over_gap_squared_lower": {
+          "numerator": "50",
+          "denominator": "63",
+          "decimal_display_only": 0.7936507936507936
+        },
+        "Hellinger_squared_over_gap_squared_upper": {
+          "numerator": "100",
+          "denominator": "63",
+          "decimal_display_only": 1.5873015873015872
+        }
+      },
+      {
+        "p": 2,
+        "gap": {
+          "numerator": "1",
+          "denominator": "100",
+          "decimal_display_only": 0.01
+        },
+        "Hellinger_squared_over_gap_squared_lower": {
+          "numerator": "10000",
+          "denominator": "2501",
+          "decimal_display_only": 3.9984006397441023
+        },
+        "Hellinger_squared_over_gap_squared_upper": {
+          "numerator": "20000",
+          "denominator": "2501",
+          "decimal_display_only": 7.996801279488205
+        }
+      },
+      {
+        "p": 3,
+        "gap": {
+          "numerator": "1",
+          "denominator": "100",
+          "decimal_display_only": 0.01
+        },
+        "Hellinger_squared_over_gap_squared_lower": {
+          "numerator": "10000",
+          "denominator": "125001",
+          "decimal_display_only": 0.07999936000511997
+        },
+        "Hellinger_squared_over_gap_squared_upper": {
+          "numerator": "20000",
+          "denominator": "125001",
+          "decimal_display_only": 0.15999872001023993
+        }
+      },
+      {
+        "p": 2,
+        "gap": {
+          "numerator": "1",
+          "denominator": "10000",
+          "decimal_display_only": 0.0001
+        },
+        "Hellinger_squared_over_gap_squared_lower": {
+          "numerator": "100000000",
+          "denominator": "25000001",
+          "decimal_display_only": 3.9999998400000063
+        },
+        "Hellinger_squared_over_gap_squared_upper": {
+          "numerator": "200000000",
+          "denominator": "25000001",
+          "decimal_display_only": 7.999999680000013
+        }
+      },
+      {
+        "p": 3,
+        "gap": {
+          "numerator": "1",
+          "denominator": "10000",
+          "decimal_display_only": 0.0001
+        },
+        "Hellinger_squared_over_gap_squared_lower": {
+          "numerator": "100000000",
+          "denominator": "125000000001",
+          "decimal_display_only": 0.0007999999999936
+        },
+        "Hellinger_squared_over_gap_squared_upper": {
+          "numerator": "200000000",
+          "denominator": "125000000001",
+          "decimal_display_only": 0.0015999999999872
+        }
+      },
+      {
+        "p": 2,
+        "gap": {
+          "numerator": "1",
+          "denominator": "100000000",
+          "decimal_display_only": 1e-08
+        },
+        "Hellinger_squared_over_gap_squared_lower": {
+          "numerator": "10000000000000000",
+          "denominator": "2500000000000001",
+          "decimal_display_only": 3.9999999999999982
+        },
+        "Hellinger_squared_over_gap_squared_upper": {
+          "numerator": "20000000000000000",
+          "denominator": "2500000000000001",
+          "decimal_display_only": 7.9999999999999964
+        }
+      },
+      {
+        "p": 3,
+        "gap": {
+          "numerator": "1",
+          "denominator": "100000000",
+          "decimal_display_only": 1e-08
+        },
+        "Hellinger_squared_over_gap_squared_lower": {
+          "numerator": "10000000000000000",
+          "denominator": "125000000000000000000001",
+          "decimal_display_only": 8e-08
+        },
+        "Hellinger_squared_over_gap_squared_upper": {
+          "numerator": "20000000000000000",
+          "denominator": "125000000000000000000001",
+          "decimal_display_only": 1.6e-07
+        }
+      },
+      {
+        "p": 2,
+        "gap": {
+          "numerator": "1",
+          "denominator": "100000000000000000000",
+          "decimal_display_only": 1e-20
+        },
+        "Hellinger_squared_over_gap_squared_lower": {
+          "numerator": "10000000000000000000000000000000000000000",
+          "denominator": "2500000000000000000000000000000000000001",
+          "decimal_display_only": 4.0
+        },
+        "Hellinger_squared_over_gap_squared_upper": {
+          "numerator": "20000000000000000000000000000000000000000",
+          "denominator": "2500000000000000000000000000000000000001",
+          "decimal_display_only": 8.0
+        }
+      },
+      {
+        "p": 3,
+        "gap": {
+          "numerator": "1",
+          "denominator": "100000000000000000000",
+          "decimal_display_only": 1e-20
+        },
+        "Hellinger_squared_over_gap_squared_lower": {
+          "numerator": "10000000000000000000000000000000000000000",
+          "denominator": "125000000000000000000000000000000000000000000000000000000001",
+          "decimal_display_only": 8e-20
+        },
+        "Hellinger_squared_over_gap_squared_upper": {
+          "numerator": "20000000000000000000000000000000000000000",
+          "denominator": "125000000000000000000000000000000000000000000000000000000001",
+          "decimal_display_only": 1.6e-19
+        }
+      },
+      {
+        "p": 2,
+        "gap": {
+          "numerator": "1",
+          "denominator": "2",
+          "decimal_display_only": 0.5
+        },
+        "Hellinger_squared_over_gap_squared_lower": {
+          "numerator": "2",
+          "denominator": "1",
+          "decimal_display_only": 2.0
+        },
+        "Hellinger_squared_over_gap_squared_upper": {
+          "numerator": "4",
+          "denominator": "1",
+          "decimal_display_only": 4.0
+        }
+      },
+      {
+        "p": 3,
+        "gap": {
+          "numerator": "1",
+          "denominator": "2",
+          "decimal_display_only": 0.5
+        },
+        "Hellinger_squared_over_gap_squared_lower": {
+          "numerator": "2",
+          "denominator": "1",
+          "decimal_display_only": 2.0
+        },
+        "Hellinger_squared_over_gap_squared_upper": {
+          "numerator": "4",
+          "denominator": "1",
+          "decimal_display_only": 4.0
+        }
+      }
+    ]
+  },
+  "small_gap_F64_failure": {
+    "gap": {
+      "numerator": "1",
+      "denominator": "100000000000000000000",
+      "decimal_display_only": 1e-20
+    },
+    "barrier": {
+      "numerator": "1",
+      "denominator": "1",
+      "decimal_display_only": 1.0
+    },
+    "sup_increment": {
+      "numerator": "1",
+      "denominator": "1",
+      "decimal_display_only": 1.0
+    },
+    "terminal_increment": {
+      "numerator": "1",
+      "denominator": "1",
+      "decimal_display_only": 1.0
+    },
+    "exact_count": 1,
+    "naive_F64_count": 2,
+    "F64_initial_voltage_equals_barrier": true,
+    "naive_F64_gap": 0.0,
+    "reordered_F64_gap": 1e-20,
+    "scope": "deterministic arithmetic failure witness; no production sampler executed"
+  },
+  "scope": "exact rational identities, bounds and arithmetic witnesses; no stochastic or model execution",
+  "ledger": {
+    "random_draws": 0,
+    "reset_density_calls": 0,
+    "reset_score_calls": 0,
+    "model_forward_calls": 0,
+    "training_updates": 0,
+    "scientific_trials": 0
+  },
+  "elapsed_seconds_before_output_write": 0.017655440999078564
+}
