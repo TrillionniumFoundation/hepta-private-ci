@@ -36,7 +36,10 @@ Existing declared roots at this exact source snapshot:
 
 Non-authoritative implementation evidence roots:
 
-None.
+- `hia/neuron_sparse.hepta`
+- `codex-rs/utils/hia-native/src/neuron_sparse.rs`
+- `hia/memory_cell_q12.hepta`
+- `codex-rs/utils/hia-native/src/memory_cell_q12.rs`
 
 Declared roots not yet present:
 
@@ -105,6 +108,41 @@ Declare backend/domain/encoding, local parameter freedom and representation/acti
 Detailed conditions are in [Cell expressivity](../../learning/NEURAL_BIOMIMICRY_SPEC.md)
 and [learning experiments](../../learning/CAUSAL_LONGITUDINAL_SPEC.md). This is a
 planned integration requirement, not a change to source or product status.
+
+### HIA sparse and Memory Cell implementations
+
+The existing `sparse_tick` caller may select the HIA sparse successor kernel after
+the original configuration, shape, frontier, sequence and clock checks. The host
+checks every returned successor vector before publishing its canonical
+checkpoint and receipt. The sparse journal and independent witness keep their
+original ownership.
+
+The existing `MemoryCellArtifactV1::predict_q12` caller may select the HIA
+`memory_cell_q12` kernel through the `hia-native` feature. The native computation
+covers both dense int16/Q12 layers, the original signed negative-half rounding,
+hard-tanh clipping, exact signed logits and little-bit-order output. Original
+dimension limits remain 512 inputs, 1,024 hidden units and 32 output bits. The
+first layer is borrowed from the immutable artifact bytes; a separate bounded
+workspace holds widened input words, hidden values and logits.
+
+The typed adapter validates the complete returned header, hidden vector, logits,
+bit mask and unchanged input prefix before publishing a readout. Malformed input
+retains its original error precedence. Native invocation or reply failure is
+`NativeBoundary`; the native feature never invokes the Rust forward algorithm
+as a fallback. Artifact, header, digest and manifest checks, Q24 feature
+adaptation, resource accounting, journal recovery and independent witness checks
+remain in their existing typed owners. Workspace and reply allocations are
+included in the measured transient allocation.
+
+The raw Memory Cell gate compiles the frozen original Rust method and compares
+its full calculation with current locked native objects. It covers maximum
+dimensions, negative half ties, signed extrema, output bit 31, malformed
+buffers, unchanged prefixes and tails, atomic rejection and concurrent calls.
+The default and native Neuron consumer gates both retain the complete original
+test inventory. The native gate additionally rejects altered replies and
+invocation failures without publishing a readout. Actual Agentd retrieval and
+ranking, final combined source, product-host behavior and writer migration are
+qualified at their own boundaries.
 
 ## 5. Contracts, ports and compatibility
 

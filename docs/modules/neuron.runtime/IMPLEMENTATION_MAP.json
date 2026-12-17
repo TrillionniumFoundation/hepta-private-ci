@@ -199,6 +199,36 @@
         "hia/tests/test_neuron_sparse_abi.py"
       ],
       "sourceSemantics": "After original configuration, shape, frontier, sequence and clock validation, HIA computes temporal state, bounded inhibition, stable-score top-k, activity, threshold adaptation and L1-projected eligibility with exact Q24 arithmetic. The host validates all successor vectors and aggregates before publishing any state, retains canonical checkpoint/receipt digests, and reports NativeBoundary without Rust fallback. Journal, witness, model selection and authoritative state ownership remain with the original owners."
+    },
+    {
+      "operation": "memory_cell_forward_q12",
+      "designOperation": "bounded_memory_cell_prediction",
+      "nativeSymbol": "MemoryCellArtifactV1::predict_q12",
+      "sourcePath": "codex-rs/hepta-neuron/src/memory_model.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_implemented_partial_hia_opt_in_existing_typed_callers",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-neuron/src/memory_model_native.rs",
+          "symbol": "predict"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/memory_cell_q12.rs",
+          "symbol": "memory_cell_q12"
+        },
+        {
+          "path": "hia/memory_cell_q12.hepta",
+          "symbol": "f0"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-neuron/src/memory_model_tests.rs",
+        "codex-rs/hepta-neuron/src/memory_model_native_tests.rs",
+        "hia/tests/test_memory_cell_q12_abi.py"
+      ],
+      "sourceSemantics": "The hia-native implementation of the existing MemoryCellArtifactV1::predict_q12 performs the complete two-layer int16/Q12 forward calculation. It preserves signed negative-half rounding, hard-tanh, exact i64 logits and little-bit-order readout across the original 512-input, 1024-hidden and 32-output-bit bounds. The typed host borrows the first-layer weight bytes, validates all input and returned fields, preserves read-only input prefixes and accounts for the native workspace and reply. A native failure returns NativeBoundary with no Rust algorithm fallback. Artifact/header/digest/manifest validation, Q24 input adaptation, the Neuron journal, independent witness and authoritative writer remain with their existing owners."
     }
   ],
   "repositoryControlledGaps": [
@@ -206,7 +236,8 @@
     "If PopulationSparseConfigV2 is promoted beyond qualification, implement a separately versioned durable journal/owner migration and recovery path; never reinterpret V1 journal bytes as V2 state.",
     "Run current exact-head, deterministic synthetic-merge and product-host qualification before changing productionImplementation or productExecutionProved.",
     "Execute unified-candidate rollover/anchor, learned feature host and lost-witness-ack reconciliation tests.",
-    "Qualify the final combined Agentd feature build and actual collect_neural_signal consumers at the exact candidate and ordered-parent merge; isolated sparse-kernel and complete neuron-crate receipts do not imply daemon activation."
+    "Qualify the final combined Agentd feature build and actual collect_neural_signal consumers at the exact candidate and ordered-parent merge; isolated sparse-kernel and complete neuron-crate receipts do not imply daemon activation.",
+    "Qualify the complete Memory Cell typed inference port through the actual Agentd Memory retrieval/ranking consumer at the final combined source and merge candidate; raw ABI and both complete Neuron feature profiles do not establish this product-host result."
   ],
   "externalEvidenceGates": [
     "target-host product execution with authenticated selected model/runtime/device evidence",
