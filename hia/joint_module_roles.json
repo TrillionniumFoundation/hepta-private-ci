@@ -1173,6 +1173,38 @@
       "source_revision": "81f93dcbdb2ea55395cfcc5233f7e106693ccf70",
       "source_git_blob": "e20fa4fd1aea453828574056aa837d3121f0e463",
       "source_sha256": "fabe245415307e9df414a75a414e1625bd0ed5303a1725d91aec8441e843cd9d"
+    },
+    {
+      "module": "ndu_pareto",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/ndu_pareto.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing evaluate_candidates_with_policy after all profile, contribution, organ and feasibility checks: stable non-deteriorating tolerant Pareto frontier over complete full-width signed Q32 utility vectors. Aggregation, scalarization, receipt digests, state ownership and effect authority remain with their existing owners.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-ndu",
+          "path": "codex-rs/hepta-ndu"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-ndu",
+              "path": "codex-rs/hepta-ndu"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_ndu_pareto_abi.py",
+      "source_revision": "e86ff1f89b8aa6d704f1679dc34bf19b5aab0592",
+      "source_git_blob": "be18698aa7e4f5ea33b902c51df56d43c418acb5",
+      "source_sha256": "bc4bbc9e7b93ff35d1bf5ec692af60de80ee29db3904810f125d731ac13ff239"
     }
   ],
   "platform_components": [
