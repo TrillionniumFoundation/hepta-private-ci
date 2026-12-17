@@ -492,7 +492,9 @@
         "AuthorityLeaseRegistry\\s*::\\s*open_state_dir_with_clock\\s*\\(",
         "AuthorityLeaseRegistry\\s*::\\s*open_state_dir_with_trust\\s*\\("
       ],
-      "allowedCallers": []
+      "allowedCallers": [
+        "codex-rs/hepta-agentd/src/authority_host_runtime.rs"
+      ]
     },
     {
       "id": "authority_lease_put",
@@ -502,7 +504,9 @@
         "\\.\\s*put_lease\\s*\\(",
         "AuthorityLeaseRegistry\\s*::\\s*put_lease\\s*\\("
       ],
-      "allowedCallers": []
+      "allowedCallers": [
+        "codex-rs/hepta-agentd/src/authority_host_runtime.rs"
+      ]
     },
     {
       "id": "authority_lease_revoke",
@@ -544,7 +548,9 @@
       ],
       "allowedCallers": [
         "codex-rs/hepta-fleet/src/authority_port.rs",
-        "codex-rs/hepta-contracts/src/authority_host_issuer.rs"
+        "codex-rs/hepta-contracts/src/authority_host_issuer.rs",
+        "codex-rs/hepta-agentd/src/deployment_issuer_root.rs",
+        "codex-rs/hepta-agentd/src/deployment_writer.rs"
       ]
     },
     {
@@ -575,7 +581,8 @@
         "AuthorityLeaseVerifier\\s*::\\s*with_dispatch_boundary\\s*\\("
       ],
       "allowedCallers": [
-        "codex-rs/hepta-contracts/src/authority_host_issuer.rs"
+        "codex-rs/hepta-contracts/src/authority_host_issuer.rs",
+        "codex-rs/hepta-agentd/src/deployment_issuer_root.rs"
       ]
     },
     {
@@ -586,7 +593,8 @@
         "\\bdispatch_authority_lease_with_witness\\s*\\("
       ],
       "allowedCallers": [
-        "codex-rs/hepta-fleet/src/authority_port.rs"
+        "codex-rs/hepta-fleet/src/authority_port.rs",
+        "codex-rs/hepta-agentd/src/deployment_writer.rs"
       ]
     },
     {
