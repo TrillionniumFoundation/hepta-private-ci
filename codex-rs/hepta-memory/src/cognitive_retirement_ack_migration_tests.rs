@@ -43,6 +43,13 @@ async fn legacy_pool_with_restrict_children(
     let pool = open_v2_test_pool(layout).await.unwrap();
     MIGRATOR.run_to(19, &pool).await.unwrap();
     assert_eq!(migration_ledger(&pool).await.len(), 19);
+    // A legacy ledger remains incomplete under the new compiled migration set.
+    // Recovery verification must reject it instead of silently migrating it.
+    assert!(matches!(
+        verify_migration_ledger(&pool).await,
+        Err(CognitiveStoreError::Corrupt(reason))
+            if reason == "cognitive migration ledger is incomplete or has unknown entries"
+    ));
     // Every original child relationship is enforced while inserting this
     // fixture. No FK/trigger flag is disabled and no existing row is rewritten.
     let sql = r#"

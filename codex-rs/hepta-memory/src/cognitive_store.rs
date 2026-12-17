@@ -249,8 +249,10 @@ const REQUIRED_SCHEMA_OBJECTS: &[(&str, &str)] = &[
     ),
     ("cognitive_local_outbox_hos2_delivery", "index"),
 ];
+// Exact persisted definitions after migration 0020, with the same 146 required
+// object identities and the rebuilt append-only event journal.
 const REQUIRED_SCHEMA_ORACLE_SHA256: &str =
-    "671f11ffb2885d55c549a33a7aeead91f5ba0daf0301026d9ee7790825e314cb";
+    "67e37483d8290390cd8e47d2e0f8aff300cdf0621cb7e71183b354e9dec5747d";
 
 #[derive(Debug, thiserror::Error)]
 pub enum CognitiveStoreError {
