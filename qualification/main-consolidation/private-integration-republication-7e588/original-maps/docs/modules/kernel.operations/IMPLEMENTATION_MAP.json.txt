@@ -1,0 +1,428 @@
+{
+  "schema": "hepta.module-implementation-map.v3",
+  "schemaVersion": 3,
+  "sourceBase": {
+    "commit": "7a40b8111299015bf726592cf19d35f1bcb480a6",
+    "tree": "445691b7488143a759a84fba48f75fae9f87c69a"
+  },
+  "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
+  "laneId": "LANE-A-FOUNDATION",
+  "module": "kernel.operations",
+  "owner": "durability-kernel",
+  "deputy": "architecture",
+  "technicalGuide": "docs/modules/kernel.operations/TECHNICAL.md",
+  "declaredRoots": [
+    "codex-rs/hepta-operations"
+  ],
+  "resolvedRoots": [
+    "codex-rs/hepta-operations"
+  ],
+  "sourceRootPresent": true,
+  "productionImplementation": false,
+  "productCallerState": "agentd_runtime_lifecycle_source_composed_external_authority_activation_pending",
+  "productionWriterState": "durable_cognitive_store_owner_implemented_not_activated",
+  "operations": [
+    {
+      "operation": "operation_intent_v1",
+      "nativeSymbol": "OperationIntentV1",
+      "sourcePath": "codex-rs/hepta-operations/src/model.rs",
+      "state": "canonical_contract_implemented",
+      "authority": "none",
+      "tests": [
+        "codex-rs/hepta-operations/src/model.rs",
+        "codex-rs/hepta-operations/src/ledger_tests.rs",
+        "codex-rs/hepta-operations/src/outbox_tests.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "prepare_intent",
+      "mappingClass": "owner_native",
+      "delegatedCallees": []
+    },
+    {
+      "operation": "prepare_operation",
+      "nativeSymbol": "ProductionDurableWriter::prepare_operation",
+      "sourcePath": "codex-rs/hepta-memory/src/production_writer.rs",
+      "state": "durable_source_implemented_execution_pending",
+      "authority": "durability-kernel",
+      "tests": [
+        "codex-rs/hepta-memory/src/local_lease_outbox_tests.rs",
+        "codex-rs/hepta-memory/src/production_writer.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "prepare_intent",
+      "mappingClass": "delegated_owner_native",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-cognitive-store",
+          "module": "cognitive.store",
+          "role": "declared_module_dependency_not_callsite_proof"
+        }
+      ]
+    },
+    {
+      "operation": "claim_outbox",
+      "nativeSymbol": "operation_claims::claim",
+      "sourcePath": "codex-rs/hepta-memory/src/operation_claims.rs",
+      "state": "durable_claim_lease_implemented_execution_pending",
+      "authority": "generation_fence_attempt_lease_bound",
+      "tests": [
+        "codex-rs/hepta-memory/src/production_writer.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "claim_outbox",
+      "mappingClass": "delegated_owner_native",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-cognitive-store",
+          "module": "cognitive.store",
+          "role": "declared_module_dependency_not_callsite_proof"
+        }
+      ]
+    },
+    {
+      "operation": "authorized_dispatch",
+      "nativeSymbol": "ProductionFinalUseOutboxDispatcher::dispatch",
+      "sourcePath": "codex-rs/hepta-memory/src/production_writer.rs",
+      "state": "final_use_boundary_source_implemented_execution_pending",
+      "authority": "kernel.authority_final_use_consumed",
+      "tests": [
+        "codex-rs/hepta-memory/src/production_writer.rs",
+        "codex-rs/hepta-memory/src/production_cognitive_source_target_tests.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "authorized_dispatch",
+      "mappingClass": "delegated_owner_native",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-contracts",
+          "module": "kernel.authority",
+          "role": "declared_module_dependency_not_callsite_proof"
+        },
+        {
+          "path": "codex-rs/hepta-cognitive-store",
+          "module": "cognitive.store",
+          "role": "declared_module_dependency_not_callsite_proof"
+        }
+      ]
+    },
+    {
+      "operation": "observe_cognitive_terminal",
+      "nativeSymbol": "CognitiveSourceOutboxTarget::observe_terminal",
+      "sourcePath": "codex-rs/hepta-memory/src/production_cognitive_source_target.rs",
+      "state": "destination_cas_and_observer_source_implemented_execution_pending",
+      "authority": "destination_owned_terminal_evidence",
+      "tests": [
+        "codex-rs/hepta-memory/src/production_cognitive_source_target_tests.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "observe_terminal",
+      "mappingClass": "delegated_owner_native",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-cognitive-store",
+          "module": "cognitive.store",
+          "role": "declared_module_dependency_not_callsite_proof"
+        }
+      ]
+    },
+    {
+      "operation": "agentd_final_use_host",
+      "nativeSymbol": "AgentdProductionWriterHost",
+      "sourcePath": "codex-rs/hepta-agentd/src/production_writer_host.rs",
+      "state": "named_final_use_host_source_implemented_activation_pending",
+      "authority": "externally_supplied_authority_and_grant_provider",
+      "tests": [
+        "codex-rs/hepta-agentd/examples/h4_persistent_writer.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "product_composition",
+      "mappingClass": "delegated_owner_native",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-agentd",
+          "module": "runtime.agentd",
+          "role": "declared_module_dependency_not_callsite_proof"
+        }
+      ]
+    },
+    {
+      "operation": "agentd_runtime_composition",
+      "nativeSymbol": "runtime::run",
+      "sourcePath": "codex-rs/hepta-agentd/src/runtime.rs",
+      "state": "explicit_daemon_lifecycle_source_implemented_activation_pending",
+      "authority": "externally_supplied_authority_and_grant_provider",
+      "tests": [
+        "codex-rs/hepta-agentd/src/runtime_tests.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "product_composition",
+      "mappingClass": "delegated_owner_native",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-agentd",
+          "module": "runtime.agentd",
+          "role": "declared_module_dependency_not_callsite_proof"
+        }
+      ]
+    },
+    {
+      "operation": "automation_operation_consumer",
+      "nativeSymbol": "AutomationStore::dispatch_authorized_effect",
+      "sourcePath": "codex-rs/hepta-automation/src/authorized_effect.rs",
+      "state": "second_operation_intent_consumer_source_implemented",
+      "authority": "kernel.authority_final_use_consumed",
+      "tests": [
+        "codex-rs/hepta-automation/tests/authorized_effect.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "destination_apply",
+      "mappingClass": "delegated_owner_native",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-automation",
+          "module": "automation.taskflow",
+          "role": "declared_module_dependency_not_callsite_proof"
+        }
+      ]
+    },
+    {
+      "operation": "reference_operationledger",
+      "nativeSymbol": "OperationLedger",
+      "sourcePath": "codex-rs/hepta-operations/src/ledger.rs",
+      "state": "reference_oracle_implemented",
+      "authority": "none",
+      "tests": [
+        "codex-rs/hepta-operations/src/ledger_tests.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "reference_operationledger",
+      "mappingClass": "owner_native",
+      "delegatedCallees": []
+    },
+    {
+      "operation": "reference_outbox",
+      "nativeSymbol": "Outbox",
+      "sourcePath": "codex-rs/hepta-operations/src/outbox.rs",
+      "state": "reference_oracle_implemented",
+      "authority": "none",
+      "tests": [
+        "codex-rs/hepta-operations/src/outbox_tests.rs"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "reference_outbox",
+      "mappingClass": "owner_native",
+      "delegatedCallees": []
+    }
+  ],
+  "repositoryControlledGaps": [
+    "Run current exact-head and deterministic synthetic-merge qualification for this current-main convergence candidate and close every resulting finding.",
+    "Add destination-owned dedupe/apply/terminal observation before activating each remaining registered effect destination.",
+    "Design and qualify bounded segment/checkpoint compaction for append-only lease/event/outbox history before long-lived capacity qualification.",
+    "Named source and product adapters remain present; current candidate requalification is required because mapped source/build inputs changed after the retained historical observation. Historical production proof is not rebound by navigation migration."
+  ],
+  "externalEvidenceGates": [
+    "independent semantic review",
+    "enrolled production authority/grant source and target-host crash/power-loss/storage qualification",
+    "operator acceptance, canary, promotion and release"
+  ],
+  "claimBoundary": {
+    "nativeSourceMappingComplete": true,
+    "sourceRootPresent": true,
+    "productionImplementation": false,
+    "productExecutionProved": false,
+    "independentAcceptance": false,
+    "activation": false,
+    "release": false,
+    "implementedOperationMappingComplete": true
+  },
+  "sourceRoot": [
+    "codex-rs/hepta-operations"
+  ],
+  "exactSourceEvidence": {
+    "kind": "path_blob_manifest_v1",
+    "entries": [
+      {
+        "path": "codex-rs/hepta-operations/src/model.rs",
+        "blobSha": "a63ff27ed33d9dbcc5e427ca671892dc109b52a8"
+      },
+      {
+        "path": "codex-rs/hepta-operations/src/ledger.rs",
+        "blobSha": "e6ed053a86608f30e63c703a6ed6e3cdb049abfd"
+      },
+      {
+        "path": "codex-rs/hepta-operations/src/outbox.rs",
+        "blobSha": "be18ff6f7389da6b2dc3bf251e0e5c7bd5d34306"
+      },
+      {
+        "path": "codex-rs/hepta-memory/migrations/0011_kernel_operations.sql",
+        "blobSha": "918195da1b30ce7ebb432df54a7bc247f5154a63"
+      },
+      {
+        "path": "codex-rs/hepta-memory/migrations/0012_kernel_operation_dispatch_claims.sql",
+        "blobSha": "b8d06d5ca867f6d5b32d78f5276f9a1b4f11f5cc"
+      },
+      {
+        "path": "codex-rs/hepta-memory/src/local_lease_outbox.rs",
+        "blobSha": "b110429fa0f0ff9d36ed35b9d596103b065c3545"
+      },
+      {
+        "path": "codex-rs/hepta-memory/src/local_lease_outbox_tests.rs",
+        "blobSha": "508ba553cd700bf397540c3fffd08b9d4e892160"
+      },
+      {
+        "path": "codex-rs/hepta-memory/src/operation_claims.rs",
+        "blobSha": "d1daffe08f2e88edda48844d46f1541e20a41885"
+      },
+      {
+        "path": "codex-rs/hepta-memory/src/production_writer.rs",
+        "blobSha": "de332a0acfe4a3d0be0f9dfe9dd795f726b64f13"
+      },
+      {
+        "path": "codex-rs/hepta-memory/src/production_cognitive_source_target.rs",
+        "blobSha": "aff6e123d403d9a7cb153e5d1e0a467f6da68580"
+      },
+      {
+        "path": "codex-rs/hepta-memory/src/production_cognitive_source_target_tests.rs",
+        "blobSha": "3b32b51dfe2a73383d3548412e61cb5a7e4e6acc"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/production_writer_host.rs",
+        "blobSha": "a63e2d2e28b7ef83964e1db27b8c446716d0650a"
+      },
+      {
+        "path": "codex-rs/hepta-automation/src/authorized_effect.rs",
+        "blobSha": "1751b2a99d954a1e97ffc406f2abd44e7106c305"
+      },
+      {
+        "path": "codex-rs/hepta-automation/src/effect_dispatch_ledger.rs",
+        "blobSha": "7db5a392e9b13d42752b14c744aec6916936a751"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/config.rs",
+        "blobSha": "ab2a5892c730e5b91f335b3d7687bf2206753334"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/runtime.rs",
+        "blobSha": "ba85a3995a8567b925b5229c92a0a30ae1b0e115"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/state.rs",
+        "blobSha": "50ee539b9ea9730170f1f083db194f2d27b680c1"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/runtime_tests.rs",
+        "blobSha": "1233e01e8651e177542283ab6f384de8963c73fc"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/config_tests.rs",
+        "blobSha": "f7543d948d2958fe518100e208beedcd0d5fadba"
+      }
+    ]
+  },
+  "observedAtHead": {
+    "commit": "7a40b8111299015bf726592cf19d35f1bcb480a6",
+    "tree": "445691b7488143a759a84fba48f75fae9f87c69a"
+  },
+  "observedSourcePaths": [
+    "codex-rs/Cargo.lock",
+    "codex-rs/Cargo.toml",
+    "codex-rs/hepta-operations"
+  ],
+  "productCallers": [
+    {
+      "sourcePath": "codex-rs/hepta-agentd/src/runtime.rs",
+      "nativeSymbol": "run_production_operation_reconciler",
+      "state": "configured_product_reconciler_not_external_authority_activation"
+    }
+  ],
+  "sourceObjects": [
+    {
+      "path": "codex-rs/hepta-agentd",
+      "object": "c925501056ee2e016c5c28af183c665fa63b3b2d"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/examples/h4_persistent_writer.rs",
+      "object": "72d7262b40fe7970ae0cead431aae5d32f68295f"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/production_writer_host.rs",
+      "object": "a63e2d2e28b7ef83964e1db27b8c446716d0650a"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/runtime.rs",
+      "object": "ba85a3995a8567b925b5229c92a0a30ae1b0e115"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/runtime_tests.rs",
+      "object": "1233e01e8651e177542283ab6f384de8963c73fc"
+    },
+    {
+      "path": "codex-rs/hepta-automation",
+      "object": "1214803c1dcb47ed95a8527eadbaed66aaee4533"
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/authorized_effect.rs",
+      "object": "1751b2a99d954a1e97ffc406f2abd44e7106c305"
+    },
+    {
+      "path": "codex-rs/hepta-automation/tests/authorized_effect.rs",
+      "object": "3381e34d96046a7af6e197bc34a9b80dba2beac9"
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-store",
+      "object": "b20242e90128ff431a588d9f3514b4b50a8370a9"
+    },
+    {
+      "path": "codex-rs/hepta-contracts",
+      "object": "ef347131d464bf26c054d64380ceb80314bfa0d8"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/local_lease_outbox_tests.rs",
+      "object": "508ba553cd700bf397540c3fffd08b9d4e892160"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/operation_claims.rs",
+      "object": "d1daffe08f2e88edda48844d46f1541e20a41885"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/production_cognitive_source_target.rs",
+      "object": "aff6e123d403d9a7cb153e5d1e0a467f6da68580"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/production_cognitive_source_target_tests.rs",
+      "object": "3b32b51dfe2a73383d3548412e61cb5a7e4e6acc"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/production_writer.rs",
+      "object": "de332a0acfe4a3d0be0f9dfe9dd795f726b64f13"
+    },
+    {
+      "path": "codex-rs/hepta-operations",
+      "object": "465270e41b028213f2cfe694df2e721aca5fe153"
+    },
+    {
+      "path": "codex-rs/hepta-operations/src/ledger.rs",
+      "object": "e6ed053a86608f30e63c703a6ed6e3cdb049abfd"
+    },
+    {
+      "path": "codex-rs/hepta-operations/src/ledger_tests.rs",
+      "object": "b661794259631a06d26be4e5c4baf6a27f0a4053"
+    },
+    {
+      "path": "codex-rs/hepta-operations/src/model.rs",
+      "object": "a63ff27ed33d9dbcc5e427ca671892dc109b52a8"
+    },
+    {
+      "path": "codex-rs/hepta-operations/src/outbox.rs",
+      "object": "be18ff6f7389da6b2dc3bf251e0e5c7bd5d34306"
+    },
+    {
+      "path": "codex-rs/hepta-operations/src/outbox_tests.rs",
+      "object": "2026c5be01338731f6c73d7797ef8cafad8321f1"
+    },
+    {
+      "path": "docs/modules/kernel.operations/TECHNICAL.md",
+      "object": "6f11f5d8108f57309370ae887c1764d3e0f735c1"
+    }
+  ]
+}
