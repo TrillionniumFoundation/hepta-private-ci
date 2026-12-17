@@ -1,6 +1,7 @@
 use std::sync::Arc;
 
 use codex_hepta_contracts::AuthorityClock;
+use codex_hepta_contracts::FinalUseAuthority;
 use codex_hepta_contracts::FinalUseBinding;
 use codex_hepta_contracts::FinalUseError;
 use codex_hepta_contracts::FinalUseRevocationFeedVerifier;
@@ -141,8 +142,8 @@ impl NduAuthenticatedOwnerV1 {
     ) -> Result<NduCurrentProjectionV1, NduOwnerError> {
         let (snapshot, _, observed_unix_ms) = self.current_projection_snapshot(request)?;
         let binding = self.current_projection_binding(request)?;
-        let token = self.authority.claim(signed, &binding)?;
-        self.authority.with_verified_use(token, &binding, || ())?;
+        let token = FinalUseAuthority::claim(&self.authority, signed, &binding)?;
+        FinalUseAuthority::with_verified_use(&self.authority, token, &binding, || ())?;
         let trust = self
             .current_reads
             .as_ref()
