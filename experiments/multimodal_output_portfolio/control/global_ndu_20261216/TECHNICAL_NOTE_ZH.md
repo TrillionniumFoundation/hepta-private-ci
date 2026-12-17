@@ -557,7 +557,7 @@ HIA 有用的位置是把状态和控制变成可执行、可审计的程序：�
 
 本次实际发现的 HIA runtime 配置以 [HIA_RUNTIME_ZH.md](HIA_RUNTIME_ZH.md) 和 [hia_runtime_profile.json](hia_runtime_profile.json) 为准：当前 backend 为 hepta.hia.program.direct-linux-x86_64.v1，暴露 integer / bool scalar ABI，当前 opcode 集不含 float、exp、log、erfc，self_hosted=false；独立 native refinement 路径限单个 unsigned acyclic、最多 64 op 的程序。这些是当前配置的能力边界，不是 HIA 语言整体的不可能性结论。完整 reset / CE 训练核目前需要其他已验证执行后端，不能直接把公式映射到这个 integer-only profile。
 
-当前一阶 Torch bridge 在独立目录 torch_adapter_20261216 中实现；它把已有 NumPy law 绑定到 Git blob 1025ab7e0a86d3debfec16744fbcaca5a9070d0f，不改 frozen law。工程通过与否须看对应实际 CI 结果。本补遗不提前替该 CI 下结论，也没有声称已经接入真实训练循环。
+当前一阶 Torch bridge 在独立目录 torch_adapter_20261216 中实现；它把已有 NumPy law 绑定到 Git blob 1025ab7e0a86d3debfec16744fbcaca5a9070d0f，不改 frozen law。提交 1ed812742e61363f03dc168cf9d58ddfad7f167e 的首次 [GitHub CPU run 49971568312](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49971568312) 已实际 success：Python 3.12.16、NumPy 2.4.6、Torch 2.14.1+cpu，8 组全部通过，0.32109255000000303 秒；广播有限差分最大误差 7.183111883080073e-10，CE gradient 对照误差 8.881784197001252e-16，2 项二阶拒绝与 18 项 domain 拒绝通过。这关闭本 CPU/F64 一阶桥的已声明工程验收，完整神经训练接入仍是下一阶段。
 
 ## 10. 已验证的结构性质与下一阶段验收
 

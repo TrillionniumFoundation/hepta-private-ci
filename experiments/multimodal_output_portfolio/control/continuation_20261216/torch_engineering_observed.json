@@ -1,0 +1,131 @@
+{
+  "schema": "hepta.reset-gap-torch-observed.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "commit": "1ed812742e61363f03dc168cf9d58ddfad7f167e",
+  "run_id": 49971568312,
+  "job_id": 154030828640,
+  "job_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49971568312/job/154030828640",
+  "receipt_source": "Complete JSON printed in decoded original GitHub Actions job stdout; not a new execution.",
+  "run_conclusion": "success",
+  "artifact": {
+    "id": 17078973439,
+    "node_id": "MDg6QXJ0aWZhY3QxNzA3ODk3MzQzOQ==",
+    "name": "ndu-reset-gap-torch-49971568312-1",
+    "size_in_bytes": 52626,
+    "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/artifacts/17078973439",
+    "archive_download_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/artifacts/17078973439/zip",
+    "expired": false,
+    "digest": "sha256:dbe3c8625d83a3704cbb21a0743206cf6d921aec210599037b961217beeab7aa",
+    "created_at": "2026-12-17T04:14:13Z",
+    "updated_at": "2026-12-17T04:14:13Z",
+    "expires_at": "2027-01-16T04:14:12Z",
+    "workflow_run": {
+      "id": 49971568312,
+      "repository_id": 1320694176,
+      "head_repository_id": 1320694176,
+      "head_branch": "research/ndu-controlled-generation-20261213",
+      "head_sha": "1ed812742e61363f03dc168cf9d58ddfad7f167e"
+    }
+  },
+  "artifact_zip_contents_reviewed": false,
+  "verifier_result": {
+    "status": "passed",
+    "scope": "deterministic CPU/F64 engineering fixtures",
+    "scientific_trial": false,
+    "training_updates": 0,
+    "gpu_used": false,
+    "reference_git_blob": "1025ab7e0a86d3debfec16744fbcaca5a9070d0f",
+    "python": "3.12.16",
+    "numpy": "2.4.6",
+    "torch": "2.14.1+cpu",
+    "wall_seconds": 0.32109255000000303,
+    "sha256": {
+      "verify_adapter.py": "ba3596e17bad712f9b283860a3d7dd00986c742404ca040de834815d02fe5ffd",
+      "adapter.py": "180ba7bad0ffaabb318858e8c9c30ffe7c66c0ffd29bfb03592ee46f9f9358c9",
+      "reset_gap_law.py": "4168683aa587af905a91bc19eca2aa3668c476a3e827ce4aa1eebd270bc11866"
+    },
+    "checks": [
+      {
+        "name": "fixed_density",
+        "status": "passed",
+        "metrics": {
+          "physical_coordinates": 5,
+          "branches": 2
+        }
+      },
+      {
+        "name": "broadcast_density",
+        "status": "passed",
+        "metrics": {
+          "max_abs_finite_difference_error": 7.183111883080073e-10,
+          "broadcast_shapes": [
+            [
+              1,
+              2
+            ],
+            [],
+            [
+              2
+            ],
+            [],
+            [
+              1,
+              2
+            ]
+          ]
+        }
+      },
+      {
+        "name": "supplied_base_sampling",
+        "status": "passed",
+        "metrics": {
+          "fixture_points": 3,
+          "reconstructed_barrier_derivative": 3
+        }
+      },
+      {
+        "name": "entropic_reference",
+        "status": "passed",
+        "metrics": {
+          "max_abs_gradient_error": 8.881784197001252e-16,
+          "max_abs_value_error": 2.220446049250313e-16,
+          "eta_cases": 4
+        }
+      },
+      {
+        "name": "missing_barrier_payoff_control",
+        "status": "passed",
+        "metrics": {
+          "missing_dV_db_gradient_error": [
+            0.40000000000000036,
+            0.3999999999999999
+          ]
+        }
+      },
+      {
+        "name": "batched_ce_axis",
+        "status": "passed",
+        "metrics": {
+          "sample_dim": -1,
+          "batch_rows": 2,
+          "max_abs_gradient_error": 5.551115123125783e-17
+        }
+      },
+      {
+        "name": "higher_order_rejection",
+        "status": "passed",
+        "metrics": {
+          "explicit_create_graph_rejections": 2
+        }
+      },
+      {
+        "name": "domain_rejections",
+        "status": "passed",
+        "metrics": {
+          "invalid_inputs_rejected": 18
+        }
+      }
+    ]
+  },
+  "printed_result_json": "{\n  \"status\": \"passed\",\n  \"scope\": \"deterministic CPU/F64 engineering fixtures\",\n  \"scientific_trial\": false,\n  \"training_updates\": 0,\n  \"gpu_used\": false,\n  \"reference_git_blob\": \"1025ab7e0a86d3debfec16744fbcaca5a9070d0f\",\n  \"python\": \"3.12.16\",\n  \"numpy\": \"2.4.6\",\n  \"torch\": \"2.14.1+cpu\",\n  \"wall_seconds\": 0.32109255000000303,\n  \"sha256\": {\n    \"verify_adapter.py\": \"ba3596e17bad712f9b283860a3d7dd00986c742404ca040de834815d02fe5ffd\",\n    \"adapter.py\": \"180ba7bad0ffaabb318858e8c9c30ffe7c66c0ffd29bfb03592ee46f9f9358c9\",\n    \"reset_gap_law.py\": \"4168683aa587af905a91bc19eca2aa3668c476a3e827ce4aa1eebd270bc11866\"\n  },\n  \"checks\": [\n    {\n      \"name\": \"fixed_density\",\n      \"status\": \"passed\",\n      \"metrics\": {\n        \"physical_coordinates\": 5,\n        \"branches\": 2\n      }\n    },\n    {\n      \"name\": \"broadcast_density\",\n      \"status\": \"passed\",\n      \"metrics\": {\n        \"max_abs_finite_difference_error\": 7.183111883080073e-10,\n        \"broadcast_shapes\": [\n          [\n            1,\n            2\n          ],\n          [],\n          [\n            2\n          ],\n          [],\n          [\n            1,\n            2\n          ]\n        ]\n      }\n    },\n    {\n      \"name\": \"supplied_base_sampling\",\n      \"status\": \"passed\",\n      \"metrics\": {\n        \"fixture_points\": 3,\n        \"reconstructed_barrier_derivative\": 3.0\n      }\n    },\n    {\n      \"name\": \"entropic_reference\",\n      \"status\": \"passed\",\n      \"metrics\": {\n        \"max_abs_gradient_error\": 8.881784197001252e-16,\n        \"max_abs_value_error\": 2.220446049250313e-16,\n        \"eta_cases\": 4\n      }\n    },\n    {\n      \"name\": \"missing_barrier_payoff_control\",\n      \"status\": \"passed\",\n      \"metrics\": {\n        \"missing_dV_db_gradient_error\": [\n          0.40000000000000036,\n          0.3999999999999999\n        ]\n      }\n    },\n    {\n      \"name\": \"batched_ce_axis\",\n      \"status\": \"passed\",\n      \"metrics\": {\n        \"sample_dim\": -1,\n        \"batch_rows\": 2,\n        \"max_abs_gradient_error\": 5.551115123125783e-17\n      }\n    },\n    {\n      \"name\": \"higher_order_rejection\",\n      \"status\": \"passed\",\n      \"metrics\": {\n        \"explicit_create_graph_rejections\": 2\n      }\n    },\n    {\n      \"name\": \"domain_rejections\",\n      \"status\": \"passed\",\n      \"metrics\": {\n        \"invalid_inputs_rejected\": 18\n      }\n    }\n  ]\n}\n"
+}
