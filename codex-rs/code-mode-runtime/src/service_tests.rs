@@ -285,8 +285,7 @@ async fn wait_until_finished<T: Send + 'static>(
 ) -> Result<T, tokio::task::JoinError> {
     let paused_at = tokio::time::Instant::now();
     let runtime = tokio::runtime::Handle::current();
-    let outcome = tokio::task::spawn_blocking(move || runtime.block_on(task))
-        .await?;
+    let outcome = tokio::task::spawn_blocking(move || runtime.block_on(task)).await?;
     assert_eq!(
         tokio::time::Instant::now(),
         paused_at,

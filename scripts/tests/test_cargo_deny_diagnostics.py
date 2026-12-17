@@ -37,13 +37,16 @@ class DiagnosticEvidenceTests(unittest.TestCase):
         }
         self.put("source-before.json", source)
         self.put("source-after.json", source)
-        self.put("ENVIRONMENT.json", {
-            "binary_version": "cargo-deny 0.19.0",
-            "binary_sha256": "4" * 64,
-            "release_archive_sha256": diagnostic.ARCHIVE_SHA256,
-            "cargo": "cargo 1.96.0 (test-build)",
-            "rustc": "rustc 1.96.0 (test-build)",
-        })
+        self.put(
+            "ENVIRONMENT.json",
+            {
+                "binary_version": "cargo-deny 0.19.0",
+                "binary_sha256": "4" * 64,
+                "release_archive_sha256": diagnostic.ARCHIVE_SHA256,
+                "cargo": "cargo 1.96.0 (test-build)",
+                "rustc": "rustc 1.96.0 (test-build)",
+            },
+        )
         self.log(b"\x1b[31merror\x1b[0m: a dependency was rejected\n", code=7)
 
     def put(self, name, value):
@@ -51,15 +54,18 @@ class DiagnosticEvidenceTests(unittest.TestCase):
 
     def log(self, content, code=7):
         (self.root / "cargo-deny.log").write_bytes(content)
-        self.put("RESULT.json", {
-            "command": [str(self.root / "cargo-deny"), *diagnostic.ARGUMENTS],
-            "returncode": code,
-            "exit_code": code,
-            "capture_error": None,
-            "scope": diagnostic.SCOPE,
-            "original_blocking_gate_unchanged": True,
-            "log_sha256": hashlib.sha256(content).hexdigest(),
-        })
+        self.put(
+            "RESULT.json",
+            {
+                "command": [str(self.root / "cargo-deny"), *diagnostic.ARGUMENTS],
+                "returncode": code,
+                "exit_code": code,
+                "capture_error": None,
+                "scope": diagnostic.SCOPE,
+                "original_blocking_gate_unchanged": True,
+                "log_sha256": hashlib.sha256(content).hexdigest(),
+            },
+        )
 
     def rejected(self, code):
         with self.assertRaisesRegex(diagnostic.EvidenceError, code):
@@ -68,7 +74,9 @@ class DiagnosticEvidenceTests(unittest.TestCase):
         self.assertEqual(self.output.read_bytes(), b"")
 
     def test_complete_nonzero_diagnostic_copies_original_bytes(self):
-        originals = {name: (self.root / name).read_bytes() for name in diagnostic.LIMITS}
+        originals = {
+            name: (self.root / name).read_bytes() for name in diagnostic.LIMITS
+        }
         receipt = diagnostic.collect(self.root, self.environment)
         self.assertEqual(receipt["diagnostic_exit_code"], 7)
         self.assertEqual(receipt["scope"], diagnostic.SCOPE)
@@ -86,7 +94,11 @@ class DiagnosticEvidenceTests(unittest.TestCase):
         encoded = "".join(f"%{ord(character):02x}" for character in secret)
         for _ in range(3):
             encoded = urllib.parse.quote(encoded, safe="")
-        for content in (secret.encode(), base64.b64encode(secret.encode()), encoded.encode()):
+        for content in (
+            secret.encode(),
+            base64.b64encode(secret.encode()),
+            encoded.encode(),
+        ):
             with self.subTest(content=content):
                 self.log(content)
                 self.rejected("KNOWN_CREDENTIAL_FOUND")
@@ -112,13 +124,28 @@ class DiagnosticEvidenceTests(unittest.TestCase):
 
     def test_each_source_version_and_log_binding_is_required(self):
         changes = (
-            ("source-after.json", "tree", "5" * 40, "SOURCE_IDENTITY_OR_INPUTS_CHANGED"),
+            (
+                "source-after.json",
+                "tree",
+                "5" * 40,
+                "SOURCE_IDENTITY_OR_INPUTS_CHANGED",
+            ),
             ("source-before.json", "clean", False, "SOURCE_NOT_CLEAN"),
             ("ENVIRONMENT.json", "rustc", "rustc 1.95.0", "RUST_VERSION_MISMATCH"),
-            ("ENVIRONMENT.json", "release_archive_sha256", "0" * 64, "DIAGNOSTIC_IDENTITY"),
+            (
+                "ENVIRONMENT.json",
+                "release_archive_sha256",
+                "0" * 64,
+                "DIAGNOSTIC_IDENTITY",
+            ),
             ("RESULT.json", "log_sha256", "0" * 64, "LOG_IDENTITY_MISMATCH"),
             ("RESULT.json", "returncode", True, "INVALID_EXIT_METADATA"),
-            ("RESULT.json", "capture_error", "POST_COMMAND_CAPTURE_FAILED", "INCOMPLETE"),
+            (
+                "RESULT.json",
+                "capture_error",
+                "POST_COMMAND_CAPTURE_FAILED",
+                "INCOMPLETE",
+            ),
             ("RESULT.json", "command", ["cargo-deny", "check"], "DIAGNOSTIC_COMMAND"),
         )
         for name, key, value, error in changes:
@@ -181,12 +208,23 @@ class DiagnosticCommandTests(unittest.TestCase):
         for arguments in (
             ["init", "-q"],
             ["add", "."],
-            ["-c", "user.name=Evidence test", "-c", "user.email=evidence@example.test",
-             "commit", "-q", "-m", "source"],
+            [
+                "-c",
+                "user.name=Evidence test",
+                "-c",
+                "user.email=evidence@example.test",
+                "commit",
+                "-q",
+                "-m",
+                "source",
+            ],
         ):
             subprocess.run(
-                ["git", *arguments], cwd=self.repository, check=True,
-                stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                ["git", *arguments],
+                cwd=self.repository,
+                check=True,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
             )
         self.output = self.root / "private"
         self.output.mkdir(mode=0o700)
@@ -198,17 +236,23 @@ class DiagnosticCommandTests(unittest.TestCase):
 
     def test_real_command_nonzero_and_both_output_streams_are_retained(self):
         self.assertEqual(
-            self.run_script("import os; os.write(1,b'stdout\\n'); os.write(2,b'stderr\\n'); raise SystemExit(7)"),
+            self.run_script(
+                "import os; os.write(1,b'stdout\\n'); os.write(2,b'stderr\\n'); raise SystemExit(7)"
+            ),
             7,
         )
-        self.assertEqual((self.output / "cargo-deny.log").read_bytes(), b"stdout\nstderr\n")
+        self.assertEqual(
+            (self.output / "cargo-deny.log").read_bytes(), b"stdout\nstderr\n"
+        )
         record = json.loads((self.output / "RESULT.json").read_bytes())
         self.assertEqual(record["returncode"], 7)
         self.assertIsNone(record["capture_error"])
 
     def test_original_failure_wins_over_missing_lock_after_command(self):
         self.assertEqual(
-            self.run_script("from pathlib import Path; Path('codex-rs/Cargo.lock').unlink(); raise SystemExit(7)"),
+            self.run_script(
+                "from pathlib import Path; Path('codex-rs/Cargo.lock').unlink(); raise SystemExit(7)"
+            ),
             7,
         )
         record = json.loads((self.output / "RESULT.json").read_bytes())
@@ -217,7 +261,9 @@ class DiagnosticCommandTests(unittest.TestCase):
 
     def test_success_cannot_hide_a_changed_source_lock(self):
         self.assertEqual(
-            self.run_script("from pathlib import Path; Path('codex-rs/Cargo.lock').write_text('changed')"),
+            self.run_script(
+                "from pathlib import Path; Path('codex-rs/Cargo.lock').write_text('changed')"
+            ),
             1,
         )
         record = json.loads((self.output / "RESULT.json").read_bytes())

@@ -69,15 +69,22 @@ def write_json(path, value):
 
 def source_identity(repository):
     def git(*args):
-        return subprocess.check_output(
-            ["git", *args], cwd=repository, stdin=subprocess.DEVNULL, timeout=5
-        ).decode("ascii", "strict").strip()
+        return (
+            subprocess.check_output(
+                ["git", *args], cwd=repository, stdin=subprocess.DEVNULL, timeout=5
+            )
+            .decode("ascii", "strict")
+            .strip()
+        )
 
     return {
         "head": git("rev-parse", "HEAD"),
         "tree": git("rev-parse", "HEAD^{tree}"),
         "clean": not git(
-            "status", "--porcelain=v1", "--untracked-files=normal", "--ignore-submodules=none"
+            "status",
+            "--porcelain=v1",
+            "--untracked-files=normal",
+            "--ignore-submodules=none",
         ),
         "inputs_sha256": {name: checksum(repository / name) for name in INPUTS},
     }
@@ -86,7 +93,10 @@ def source_identity(repository):
 def check_source(source):
     require(source.get("clean") is True, "SOURCE_NOT_CLEAN")
     require(
-        all(re.fullmatch(r"[0-9a-f]{40}", source.get(key, "")) for key in ("head", "tree")),
+        all(
+            re.fullmatch(r"[0-9a-f]{40}", source.get(key, ""))
+            for key in ("head", "tree")
+        ),
         "INVALID_SOURCE_IDENTITY",
     )
     inputs = source.get("inputs_sha256", {})
@@ -177,8 +187,12 @@ def private_directory(path, environment, create):
 
 
 def make_scanner(environment):
-    secret_name = re.compile(r"token|password|passwd|secret|credential|api.?key|access.?key|auth", re.I)
-    secrets = {value for key, value in environment.items() if value and secret_name.search(key)}
+    secret_name = re.compile(
+        r"token|password|passwd|secret|credential|api.?key|access.?key|auth", re.I
+    )
+    secrets = {
+        value for key, value in environment.items() if value and secret_name.search(key)
+    }
     require(all(len(value) >= 8 for value in secrets), "AMBIGUOUS_SHORT_CREDENTIAL")
     needles = set(secrets)
     for value in secrets:
@@ -190,7 +204,8 @@ def make_scanner(environment):
         r"api[-_ ]?key|client[-_ ]?secret|secret)\b[\"']?\s*[:=]\s*\S|"
         r"\b(?:Bearer|Basic)\s+[A-Za-z0-9._~+/=-]{8,}|"
         r"-----BEGIN (?:[A-Z]+ )*PRIVATE KEY-----|"
-        r"\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|(?:AKIA|ASIA)[A-Z0-9]{16})\b")
+        r"\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|(?:AKIA|ASIA)[A-Z0-9]{16})\b"
+    )
     uri = re.compile(r"[A-Za-z][A-Za-z0-9+.-]*://[^\s<>\"']+")
     ansi = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
 
@@ -202,9 +217,16 @@ def make_scanner(environment):
         view = text
         for _ in range(5):
             view = ansi.sub("", view)
-            require(all((ord(c) >= 32 and not 127 <= ord(c) <= 159) or c in "\n\r\t" for c in view),
-                    "UNSUPPORTED_CONTROL_BYTES")
-            require(not any(value in view for value in needles), "KNOWN_CREDENTIAL_FOUND")
+            require(
+                all(
+                    (ord(c) >= 32 and not 127 <= ord(c) <= 159) or c in "\n\r\t"
+                    for c in view
+                ),
+                "UNSUPPORTED_CONTROL_BYTES",
+            )
+            require(
+                not any(value in view for value in needles), "KNOWN_CREDENTIAL_FOUND"
+            )
             require(not syntax.search(view), "CREDENTIAL_SYNTAX_FOUND")
             for match in uri.finditer(view):
                 try:
@@ -214,22 +236,32 @@ def make_scanner(environment):
                 require(not parsed.username and not parsed.password, "URI_CREDENTIALS")
                 if parsed.query:
                     try:
-                        query = urllib.parse.parse_qsl(parsed.query, strict_parsing=True)
+                        query = urllib.parse.parse_qsl(
+                            parsed.query, strict_parsing=True
+                        )
                     except ValueError:
                         raise EvidenceError("URI_UNRECOGNIZED_QUERY") from None
-                    require(len(query) == 1 and query[0][0] in ("branch", "tag", "rev")
-                            and re.fullmatch(r"[A-Za-z0-9._/+~^-]{1,256}", query[0][1]),
-                            "URI_UNRECOGNIZED_QUERY")
+                    require(
+                        len(query) == 1
+                        and query[0][0] in ("branch", "tag", "rev")
+                        and re.fullmatch(r"[A-Za-z0-9._/+~^-]{1,256}", query[0][1]),
+                        "URI_UNRECOGNIZED_QUERY",
+                    )
                 if parsed.fragment:
                     cargo_fragment = re.fullmatch(
                         r"(?:[0-9a-fA-F]{40}|(?:[A-Za-z0-9_-]+[@:])?"
                         r"[0-9]+(?:\.[0-9]+){0,2}(?:[-+][A-Za-z0-9.+-]+)?)",
-                        parsed.fragment)
+                        parsed.fragment,
+                    )
                     docs_anchor = (
-                        (parsed.hostname == "embarkstudios.github.io"
-                         and parsed.path.startswith("/cargo-deny/"))
-                        or (parsed.hostname == "doc.rust-lang.org"
-                            and parsed.path.startswith("/cargo/"))
+                        (
+                            parsed.hostname == "embarkstudios.github.io"
+                            and parsed.path.startswith("/cargo-deny/")
+                        )
+                        or (
+                            parsed.hostname == "doc.rust-lang.org"
+                            and parsed.path.startswith("/cargo/")
+                        )
                     ) and re.fullmatch(r"[A-Za-z0-9_.-]{1,128}", parsed.fragment)
                     require(cargo_fragment or docs_anchor, "URI_UNRECOGNIZED_FRAGMENT")
             if _ == 4:
@@ -241,6 +273,7 @@ def make_scanner(environment):
             if decoded == view:
                 break
             view = decoded
+
     return scan
 
 
@@ -250,7 +283,9 @@ def read_evidence(root, scan):
     try:
         for name, limit in LIMITS.items():
             try:
-                descriptor = os.open(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=directory)
+                descriptor = os.open(
+                    name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=directory
+                )
                 with os.fdopen(descriptor, "rb") as stream:
                     before = os.fstat(stream.fileno())
                     require(
@@ -264,8 +299,18 @@ def read_evidence(root, scan):
                     after = os.fstat(stream.fileno())
                     require(
                         len(raw) == before.st_size == after.st_size
-                        and (before.st_dev, before.st_ino, before.st_mtime_ns, before.st_ctime_ns)
-                        == (after.st_dev, after.st_ino, after.st_mtime_ns, after.st_ctime_ns),
+                        and (
+                            before.st_dev,
+                            before.st_ino,
+                            before.st_mtime_ns,
+                            before.st_ctime_ns,
+                        )
+                        == (
+                            after.st_dev,
+                            after.st_ino,
+                            after.st_mtime_ns,
+                            after.st_ctime_ns,
+                        ),
                         "EVIDENCE_CHANGED_DURING_READ",
                     )
             except OSError:
@@ -334,7 +379,10 @@ def collect(output, environment):
         with (public / name).open("xb") as stream:
             stream.write(raw)
         require((public / name).read_bytes() == raw, "PUBLIC_COPY_MISMATCH")
-    require({path.name for path in public.iterdir()} == set(files), "PUBLIC_INVENTORY_MISMATCH")
+    require(
+        {path.name for path in public.iterdir()} == set(files),
+        "PUBLIC_INVENTORY_MISMATCH",
+    )
     # The workflow additionally requires this step's success before uploading.
     with open(environment["GITHUB_OUTPUT"], "a", encoding="utf-8") as stream:
         stream.write(f"safe_for_upload=true\npublic_dir={public}\n")
@@ -346,7 +394,10 @@ def diagnose(repository, output, environment):
     require(not root.is_relative_to(repository), "EVIDENCE_INSIDE_SOURCE")
     with urllib.request.urlopen(ARCHIVE_URL, timeout=30) as response:
         payload = response.read(32 * 1024 * 1024)
-    require(hashlib.sha256(payload).hexdigest() == ARCHIVE_SHA256, "ARCHIVE_CHECKSUM_MISMATCH")
+    require(
+        hashlib.sha256(payload).hexdigest() == ARCHIVE_SHA256,
+        "ARCHIVE_CHECKSUM_MISMATCH",
+    )
     with tarfile.open(fileobj=io.BytesIO(payload), mode="r:gz") as archive:
         members = [
             member
@@ -359,7 +410,9 @@ def diagnose(repository, output, environment):
             stream.write(archive.extractfile(members[0]).read())
     binary.chmod(0o755)
     observed = {
-        "binary_version": subprocess.check_output([str(binary), "--version"], text=True).strip(),
+        "binary_version": subprocess.check_output(
+            [str(binary), "--version"], text=True
+        ).strip(),
         "binary_sha256": checksum(binary),
         "release_archive_sha256": ARCHIVE_SHA256,
         "rustc": subprocess.check_output(["rustc", "--version"], text=True).strip(),
@@ -379,11 +432,15 @@ def main():
     try:
         if args.collect_only:
             receipt = collect(args.output, os.environ)
-            print(json.dumps({
-                "safe_for_upload": True,
-                "diagnostic_exit_code": receipt["diagnostic_exit_code"],
-                "scope": SCOPE,
-            }))
+            print(
+                json.dumps(
+                    {
+                        "safe_for_upload": True,
+                        "diagnostic_exit_code": receipt["diagnostic_exit_code"],
+                        "scope": SCOPE,
+                    }
+                )
+            )
             return 0
         return diagnose(args.repository.resolve(strict=True), args.output, os.environ)
     except EvidenceError as error:
@@ -391,7 +448,11 @@ def main():
         return 1
     except Exception:
         # Do not leak an exception containing a URL, path or response into CI logs.
-        print(json.dumps({"safe_for_upload": False, "error_code": "DIAGNOSTIC_EVIDENCE_FAILED"}))
+        print(
+            json.dumps(
+                {"safe_for_upload": False, "error_code": "DIAGNOSTIC_EVIDENCE_FAILED"}
+            )
+        )
         return 1
 
 
