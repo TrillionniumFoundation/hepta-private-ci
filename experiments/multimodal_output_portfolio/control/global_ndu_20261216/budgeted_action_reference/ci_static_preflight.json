@@ -1,0 +1,69 @@
+{
+  "schema": "hepta.actor-ci-static-preflight.v2",
+  "status": "static_passed_runtime_not_executed",
+  "utc": "2026-12-17T08:48:23.939938+00:00",
+  "python": "3.12.16",
+  "yaml_parser": "PyYAML 6.0.3 BaseLoader",
+  "candidate_files": {
+    "actor_ci_supervisor.py": {
+      "bytes": 18920,
+      "sha256": "2f16c0ad1e3ef7a5dc4be8b7fcd54a4e903aaf7013179bbe0848279249c811eb",
+      "git_blob": "0d9074122cece1630948f89f14bcd77744d1df6e"
+    },
+    "ndu-budgeted-actor-engineering.yml": {
+      "bytes": 11629,
+      "sha256": "42d1c4e19ea1092bbae61602aa59a4676dcd3c390bffc05afc2614fe4fb6c531",
+      "git_blob": "dc2f215d0959d64b61b6b7b2842d30f817ffacd2"
+    },
+    "RUN_ACTOR_TORCH_20261217.json": {
+      "bytes": 9353,
+      "sha256": "abfb84dd105338d1ff5ec94e050d56cf77db10bcd8745b428744a9019b9d304c",
+      "git_blob": "57fb81ea5e214aedb13cb95b49e6ade92714d2a5"
+    }
+  },
+  "supervisor_ast_parsed": true,
+  "inline_python_ast_blocks": [
+    "preflight",
+    "format",
+    "inventory"
+  ],
+  "source_manifest_pins": 21,
+  "source_byte_identities_match": true,
+  "all_manifest_paths_in_sparse_checkout": true,
+  "actions_exact_sha_match_predecessor": true,
+  "predecessor_workflow_blob": "fe75c3ca76c8c5902cd547917df376c251715c36",
+  "single_branch_single_trigger_path_verified": true,
+  "fetch_depth": 128,
+  "limits_match_manifest": true,
+  "always_inventory_and_upload": true,
+  "include_hidden_files": true,
+  "runner_archive_source_sha_recheck": true,
+  "incomplete_archive_fails_after_preserving_inventory": true,
+  "format_base_depth_observation": {
+    "head": "75ee512ee62550a08ac92a9ef43706bd1b257220",
+    "status": "ahead",
+    "ahead_by": 35,
+    "behind_by": 0,
+    "total_commits": 35,
+    "base_commit": "b99de85284d9418af4c71a46c7bc0e14bdbfc6f1",
+    "merge_base_commit": "b99de85284d9418af4c71a46c7bc0e14bdbfc6f1",
+    "first_page_count": 1,
+    "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/compare/b99de85284d9418af4c71a46c7bc0e14bdbfc6f1...75ee512ee62550a08ac92a9ef43706bd1b257220",
+    "api_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/compare/b99de85284d9418af4c71a46c7bc0e14bdbfc6f1...75ee512ee62550a08ac92a9ef43706bd1b257220?per_page=1&page=1",
+    "evidence_scope": "Selected fields from the actually fetched GitHub compare response; no repository mutation",
+    "planned_additional_commits_upper_bound": 10,
+    "prospective_base_depth_including_base": 46,
+    "configured_fetch_depth": 128
+  },
+  "supervisor_imported": false,
+  "supervisor_child_started": false,
+  "venv_created": false,
+  "pip_installs": 0,
+  "torch_imported": false,
+  "actor_gate_executed": false,
+  "ci_run_started": false,
+  "git_refs_updated": false,
+  "future_zip_verification_required": true,
+  "predecessor_static_receipt": "60d0effddc6ed7ae1e13ac7f894f31e5970276cb",
+  "scope": "Syntax, declarative contract and byte identities only; resource enforcement and actor success require the separate approved run."
+}
