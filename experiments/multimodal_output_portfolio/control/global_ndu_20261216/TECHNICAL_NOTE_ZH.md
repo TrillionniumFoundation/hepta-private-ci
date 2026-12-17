@@ -636,3 +636,11 @@ E\|\widehat g_d-\nabla\mathrm{CE}\|^2
 [Fisher 到 K2 的接合](controlled_ce_variance/FISHER_TO_K2_ZH.md) 进一步利用仓内已有 compact 物理 Fisher 上界，但保留完整神经参数 Jacobian 与 payoff 偏导矩。固定有限 trajectory 下，正确条件 score 是鞅差，其二阶矩交叉项消失；active 状态的原参数域、policy/STOP score 和支持边界仍须分别验证。这些条件不能由 bounded 控制或有界 payoff 自动推出。
 
 以上新增结果为后续真实训练提供明确定义的估计器与误差接口。新的 step-projection Colab 科学阶段已经运行完，数据回收和认证状态以 [当前状态页](../CURRENT_STATUS_20261214_ZH.md) 为准；在读回并独立审计原数据前，不给出新的语义质量或 OOD 改善结论。
+
+## 13. 从紧电压域推广到原 reset law 的负尾
+
+[reset_fisher_moments](reset_fisher_moments/README.md) 保留真实未截断 reset law。在每个 active 区间冻结控制、sigma/time/barrier 有统一正下界、drift 与其他物理量有界且初始 gap 有正 margin 的条件下，将旧包络中的 `V_*` 逐状态取为 `|v|`，得到 `tr I <= B(|v|)`，其中 B 为非负系数四次多项式。
+
+对原过程 `v_next=X_t-b*N`，逐路径有 `v_next >= -v^- -2*M_*T-2*A*B`、`v_next < b_max`。反射原理给 `E B^4 <=6`，Minkowski 因而给有限轨迹状态 L4 范数的线性增长界，无需让所有电压一直留在旧紧区间。随后可以控制 `sum E[active*||J_k||op^2*B(|v_k|)]`；完整 Jacobian 统一于时域有界时，该 reset 信息界为 `O(H^5)`。允许多项式 Jacobian 增长的条件推论需相应更高状态矩；不能隐藏 recurrent Jacobian 或 payoff 偏导本身的增长。
+
+完整证明、明确的下一步 gap 不自动合法反例、六组 Fraction 原始结果和资源回执均已保存。oracle 回代 `|v|=.3` 精确重现旧 trace 常数，核对 1,200 个确定性路径代表与八个时域；没有生成 Brownian 样本、调用随机 law 或执行训练。新结果补齐一项域覆盖条件，未把 hard STOP 边界、完整 joint law、浮点执行误差或多模态质量归入已解决。

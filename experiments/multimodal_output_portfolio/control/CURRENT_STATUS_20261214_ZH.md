@@ -23,6 +23,7 @@ encoder 将多模态输入转为受控生成过程的初值，再用递归 NDU �
 | bounded CE 多项式近似 | [证明、程序和 30 组实际结果](global_ndu_20261216/controlled_ce_approximation/README.md) | 将非线性 ratio 目标转为有显式截断界的多项式总体目标，再用 distinct-index 估计；单个随机实现不保证单调/非扩张 |
 | 有限二阶矩方差定理 | [证明和 36 组实际结果](global_ndu_20261216/controlled_ce_variance/README.md) | `1/M` 方差加几何阶数截断误差；包含梯度无界但二阶矩有限的解析 oracle |
 | Fisher 到神经梯度矩条件 | [新接合推导](global_ndu_20261216/controlled_ce_variance/FISHER_TO_K2_ZH.md) | 复用旧 compact 证明，显式保留神经 Jacobian、trajectory score 与 STOP 条件 |
+| 未截断负电压的 reset Fisher 与有限轨迹矩 | [新证明和 6 组精确代数结果](global_ndu_20261216/reset_fisher_moments/README.md) | 去掉电压负方向紧界；以四次状态包络及轨迹矩接合 K2，仍明确 active gap、完整 Jacobian 和 STOP 条件 |
 | frozen reset law 的一阶 Torch bridge | [实际 CPU 验收](continuation_20261216/torch_engineering_observed.json) | 8 组全通过，包含参数/广播梯度、极小 eta、拒绝非法域；不是完整神经训练已接通 |
 | Merton 条件高斯特例与同矩反例 | [推导和完整高精度结果](global_ndu_20261216/merton_gaussian_ce/README.md)，05:19 UTC 实际 ROG oracle 两例通过 | 明确精确 QP 的条件，以及均值方差相同仍有不同最优组合的非高斯情形 |
 | 原科学任务的结果回收验证 | [v3](neural/step_projection/transport_20261216/README_ZH.md)、[provider-cache](neural/step_projection/transport_20261216/provider_cache/README.md) | 15 与 19 组工程测试通过；明确区分数据完整性、router collection 与云资源释放 |
@@ -32,6 +33,9 @@ encoder 将多模态输入转为受控生成过程的初值，再用递归 NDU �
 CE 误差定理要求固定奖励域、固定 eta、正确可微 law 及给定条件下的独立副本。令 `r=tanh(eta*(U-L)/2)<1`，则值截断误差不超过 `r^(d+1)/(eta*(d+1)*(1-r))`；完整梯度 MSE 不超过 `(K2^2/eta^2)*(2/(M*(1-r)^4)+r^(2d)/(1-r)^2)`。这些常数会随风险强度、奖励范围、网络 Jacobian 及二阶矩变差；有限性不是实用样本效率的证明。
 
 原 compact Fisher 常数为 `136216256131/777924 ≈ 175102.2672`。原证明实际给 trace 上界，不再乘物理坐标数 5。新的神经/轨迹接合仍需要所有 active 条件状态处于声明域、完整 Jacobian 和 payoff 偏导二阶矩；Brownian 末端电压并不会自动留在该域。
+
+
+新的 [半无界 reset Fisher 推导](global_ndu_20261216/reset_fisher_moments/README.md) 已将原紧状态域推广到电压负方向无界的情形。原 law 不做 clipping 或删尾；固定非退化物理参数和 active gap 下，`tr I(v) <= B(|v|)`，B 为非负系数四次多项式。reset 状态的 L4 范数至多按步数线性增长，完整 Jacobian 统一有界时 reset trajectory Fisher 得到 `O(H^5)` 上界；若只有随时域变化的 Jacobian 界，必须显式保留。6 组标准库 Fraction 验证实际通过，包括 1,200 条确定性路径代表；这些路径不是 Brownian 抽样。它解决负电压支持的一项理论缺口，active gap、完整 joint score、payoff 偏导矩和神经质量仍需各自验证。
 
 ### 科学运行已完成，19 个数据制品取回仍被认证阻塞
 

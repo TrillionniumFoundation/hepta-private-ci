@@ -1,0 +1,46 @@
+{
+  "schema": "hepta-reset-fisher-moments-bounded-engineering-run-v1",
+  "kind": "deterministic standard-library engineering oracle",
+  "complete": true,
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-I",
+    "-B",
+    "/tmp/hepta-reset-fisher-moments-20261216-c6ca360c/derive_reset_fisher_moments.py",
+    "--output",
+    "/tmp/hepta-reset-fisher-moments-20261216-c6ca360c/verification.json"
+  ],
+  "python_version": "3.12.16",
+  "source_git_blob": "c6ca360c03093bcc4bb1a61ff7ed2e99b740537f",
+  "source_sha256": "745331146aa40be333d78ece212ffe2dd71e9f79930bc3979984a842d9827286",
+  "source_bytes": 11313,
+  "returncode": 0,
+  "elapsed_seconds": 0.08641403399815317,
+  "limits": {
+    "wall_timeout_seconds": 10,
+    "cpu_limit_seconds": 9,
+    "address_space_limit_bytes": 268435456,
+    "affinity": [
+      0
+    ]
+  },
+  "child_peak_rss_kib": 12544,
+  "artifacts": {
+    "verification.json": {
+      "bytes": 30947,
+      "sha256": "1db66aeb52731f8ad3c464ed4ea99bcf2b1763cb38439a2af3dd57bd45b8ae90"
+    },
+    "oracle.stdout.txt": {
+      "bytes": 271,
+      "sha256": "c868e747c08cd76750f2ded7dec7f913a7a2bda03683e69ec41480f1b85908e0"
+    },
+    "oracle.stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "random_draws": 0,
+  "model_forward_calls": 0,
+  "training_updates": 0,
+  "scientific_source_or_sampler_executed": false
+}
