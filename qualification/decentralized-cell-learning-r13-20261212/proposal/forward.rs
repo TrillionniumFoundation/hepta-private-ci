@@ -1,7 +1,9 @@
 //! Offline qualification using the pinned production libraries. No executor authority.
 use codex_hepta_learning_artifacts::*;
 use codex_hepta_neuron::*;
-use codex_hepta_types::{Digest32, Generation, StableId};
+use codex_hepta_types::Digest32;
+use codex_hepta_types::Generation;
+use codex_hepta_types::StableId;
 use std::error::Error;
 
 const BASE: &[u8] = b"r12.local.synchronized-bits-22.v1";

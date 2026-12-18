@@ -2,7 +2,8 @@
 
 use std::env;
 use std::fs;
-use std::io::{self, Write};
+use std::io::Write;
+use std::io::{self};
 
 const H: usize = 16;
 const K: usize = 10;
@@ -117,16 +118,24 @@ impl Model {
         for frame in frames.chunks_exact(self.width) {
             let mut next = [0.0; H];
             for q in 0..H {
-                let input = frame.iter().enumerate()
-                    .map(|(i, v)| v * self.win[i * H + q]).sum::<f64>();
-                let rec = m.iter().enumerate().map(|(i, v)| v * self.w[i][q]).sum::<f64>();
+                let input = frame
+                    .iter()
+                    .enumerate()
+                    .map(|(i, v)| v * self.win[i * H + q])
+                    .sum::<f64>();
+                let rec = m
+                    .iter()
+                    .enumerate()
+                    .map(|(i, v)| v * self.w[i][q])
+                    .sum::<f64>();
                 let drive = input + self.b[q] + rec;
                 if !drive.is_finite() {
                     return Err("nonfinite drive".into());
                 }
                 let (call, panic) = table.forces(x[q])?;
                 let regen = 0.65 * panic;
-                x[q] = x[q] + 0.38 * (-(x[q] - REST) - 0.8 * call - regen + a[q] + 0.45 * drive.tanh());
+                x[q] = x[q]
+                    + 0.38 * (-(x[q] - REST) - 0.8 * call - regen + a[q] + 0.45 * drive.tanh());
                 a[q] = a[q] + 0.38 * 0.4 * (regen - a[q]);
                 next[q] = (1.0 - 0.65) * m[q] + 0.65 * (x[q] - REST) / 0.25;
                 if !next[q].is_finite() {

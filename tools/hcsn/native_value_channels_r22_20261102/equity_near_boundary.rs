@@ -5,9 +5,9 @@
 //! the ten Taylor coefficients; all arithmetic retains physical-parameter AD.
 //! A quintic blend matches the existing A7 evaluator through second order.
 //! Accuracy is checked on the registered profile, not claimed globally.
-use super::Hx;
 use super::cdf;
 use super::density;
+use super::Hx;
 use crate::dual::Dual;
 
 fn hit_derivatives(model: &Hx, k: Dual, argument: Dual) -> [Dual; 9] {

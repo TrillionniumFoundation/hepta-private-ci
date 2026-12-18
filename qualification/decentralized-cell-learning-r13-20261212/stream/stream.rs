@@ -1,8 +1,12 @@
 //! Validate the complete public-trace model stream through production CellHeadV1.
 use codex_hepta_neuron::*;
-use codex_hepta_types::{Digest32, Generation, StableId};
+use codex_hepta_types::Digest32;
+use codex_hepta_types::Generation;
+use codex_hepta_types::StableId;
 use std::error::Error;
-use std::io::{self, Read, Write};
+use std::io::Read;
+use std::io::Write;
+use std::io::{self};
 const DIM: usize = 318;
 type R<T> = Result<T, Box<dyn Error>>;
 
