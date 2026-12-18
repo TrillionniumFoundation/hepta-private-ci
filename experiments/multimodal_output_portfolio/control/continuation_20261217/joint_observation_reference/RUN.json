@@ -1,0 +1,158 @@
+{
+  "schema": "hepta.joint-observation-interface-gate-plan.v1",
+  "state": "prospective_source_only_not_executed",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "repository_directory": "experiments/multimodal_output_portfolio/control/continuation_20261217/joint_observation_reference/",
+  "source_files": {
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/joint_observation_reference/joint_observation_reference.py": {
+      "git_blob": "9995843bae0263dca2ed302b2681c467df689867",
+      "bytes": 10721,
+      "sha256": "4fb042eb615dfa69fd4e5babb390ea69b2b79b57c54144e120aeb875450eb18d",
+      "lines": 268
+    },
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/joint_observation_reference/verify_joint_observation.py": {
+      "git_blob": "7a65852076344a496ae8316e6037603d7d4a93bd",
+      "bytes": 14067,
+      "sha256": "b52d8c858568a94d584b9f7362df76e8e159bbed96ed81390a6631f2fb1c0331",
+      "lines": 280
+    },
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/joint_observation_reference/PROTOCOL_ZH.md": {
+      "git_blob": "5c4a0f12173beb74824a47f71fcac0da33d10149",
+      "bytes": 6794,
+      "sha256": "2ff1b433a113ca8795a30096eecfa667dc1cc53415a4470aaa70cf2952372c37",
+      "lines": 41
+    },
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/joint_observation_reference/bounded_runner.py": {
+      "git_blob": "65535669c67f6951e54d06dac968318400c0cbdd",
+      "bytes": 16535,
+      "sha256": "a46072b5e595c6edb153efb59b9ae10e708736e4008252fa008e27597b26f4e7",
+      "lines": 326
+    }
+  },
+  "source_file_count": 4,
+  "source_bytes": 48117,
+  "plan_git_blob": "b95574e04aed3ea98095bb11374fd20098115911",
+  "original_source_provenance": {
+    "implementation_commit": "8e49e8b6d8ce994d898e19e336b2aa9c6884374c",
+    "world_model_rs": "556313af114ccfcc3e1215f4da8cd20529f9ae24",
+    "world_model_tests_rs": "290d18a6a5fa4b9c9c16f0bdb8126dcb52ac5a58",
+    "dataset_bound_rs": "7ae41bc0310d08ebb7bfb2913c4da60f805b3615",
+    "stable_id_rs": "5dd1c69efc956909c17662932ce08daf973c178c",
+    "digest_rs": "c85e530f710878c4e0bcaaf58b3e0908a19e5b06",
+    "scope": "Read-only source provenance, not runtime dependencies. These Rust sources are not imported/executed or changed. This exact empirical reference is not a new production authority."
+  },
+  "fixed_cohort": {
+    "groups": [
+      "G1_existing_fixture_and_joint_mass",
+      "G2_joint_pairing_and_frozen_operators",
+      "G3_necessary_contract_rejections"
+    ],
+    "successful_model_builds": 5,
+    "positive_backups": 9,
+    "necessary_rejections": 11,
+    "existing_rows": 3,
+    "empirical_coupling_arms": 2,
+    "operators_per_arm": 3,
+    "entropic_eta": "log(2)",
+    "entropic_factors": [
+      "1/2",
+      "2"
+    ],
+    "arithmetic": "exact stdlib Fraction and integer hashing only",
+    "new_samples": 0,
+    "randomness": false,
+    "training": false,
+    "model_forwards": 0,
+    "rust_execution": false,
+    "authority_mask": 0,
+    "case_expansion_or_adaptive_retry": false
+  },
+  "prospective_execution": {
+    "owner": "root only after source review; this manifest does not launch anything",
+    "host_profile": "ordinary macOS CPython 3.9.6",
+    "idempotency_key": "ndu-joint-observation-reference-20261217-v1",
+    "task_root": "/Users/qianqi/HeptaRuntimeTasks/ndu-joint-observation-reference-20261217-v1",
+    "source_root": "/Users/qianqi/HeptaRuntimeTasks/ndu-joint-observation-reference-20261217-v1/sources",
+    "output": "/Users/qianqi/HeptaRuntimeTasks/ndu-joint-observation-reference-20261217-v1/run_01",
+    "source_directory_exact_names": [
+      "joint_observation_reference.py",
+      "verify_joint_observation.py",
+      "PROTOCOL_ZH.md",
+      "bounded_runner.py"
+    ],
+    "manifest_staging": "Keep this plan outside sources; that directory must contain exactly the four pinned inputs.",
+    "executable": "/usr/bin/python3",
+    "argv": [
+      "/usr/bin/python3",
+      "-I",
+      "-B",
+      "/Users/qianqi/HeptaRuntimeTasks/ndu-joint-observation-reference-20261217-v1/sources/bounded_runner.py",
+      "--source-root",
+      "/Users/qianqi/HeptaRuntimeTasks/ndu-joint-observation-reference-20261217-v1/sources",
+      "--output",
+      "/Users/qianqi/HeptaRuntimeTasks/ndu-joint-observation-reference-20261217-v1/run_01"
+    ],
+    "outer_timeout_seconds": 15,
+    "parent_wall_seconds": 10,
+    "child_cpu_soft_hard_seconds": [
+      5,
+      6
+    ],
+    "child_duration_max_seconds": 8,
+    "child_core_soft_hard_bytes": [
+      0,
+      0
+    ],
+    "nice": 15,
+    "failure_cleanup_seconds": 2,
+    "cleanup_restarts": false,
+    "observed_parent_plus_child_peak_rss_bytes": 268435456,
+    "hard_RSS_guarantee": false,
+    "RLIMIT_AS_changed": false,
+    "affinity_guarantee": false,
+    "total_original_four_input_plus_owned_output_bytes": 2097152,
+    "original_inputs_max_bytes": 262144,
+    "child_verification_max_bytes": 262144,
+    "stdout_stderr_each_max_bytes": 65536,
+    "inventory_and_receipt_each_max_bytes": 65536,
+    "final_publication_reserved_bytes": 131072,
+    "deadline_scope": "Parent local clock before input reads through receipt, final stdout and last success observation. Child checks its inherited remaining duration after setup; the parent enforces the child phase deadline. The exact verifier has no independent per-case clock. Failure cleanup cannot authorize late success.",
+    "repeats_or_automatic_retries": 0
+  },
+  "artifacts": {
+    "required": [
+      "source_snapshot/joint_observation_reference.py",
+      "source_snapshot/verify_joint_observation.py",
+      "source_snapshot/PROTOCOL_ZH.md",
+      "source_snapshot/bounded_runner.py",
+      "actual_child_started.json",
+      "child.stdout.txt",
+      "child.stderr.txt",
+      "results/verification.json",
+      "artifact_inventory.json",
+      "runner_receipt.json"
+    ],
+    "original_input_source_before_after": true,
+    "same_hashed_bytes_compiled": true,
+    "acceptance": "Require authoritative exit0, final receipt passed=true, all three groups/9 positive backups/11 specified rejections, actual profile, unchanged sources and group_absent=true. Preserve failures and partial records. This is interface evidence, not model/driver/real-task acceptance.",
+    "inventory_does_not_self_contain": "artifact_inventory.json and final runner_receipt.json are excluded from the prepublication member inventory, but included in the final byte-cap check."
+  },
+  "runner_derivation": {
+    "base_git_blob": "f9a76896396bbf8ca19819de5bc45f5e94af2e75",
+    "static_scope_blocks": 8,
+    "inverse_text_exact": true,
+    "resource_framework_unchanged": true,
+    "verifier_report_cap_reduced_to_bytes": 262144
+  },
+  "static_status": {
+    "constructed_and_git_blob_saved": true,
+    "JS_text_hashes_only": true,
+    "Python_AST": false,
+    "Python_import": false,
+    "verifier_executed": false,
+    "supervisor_executed": false,
+    "H_requests": false,
+    "ref_updates": false,
+    "CI_triggers": false
+  }
+}

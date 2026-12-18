@@ -1,0 +1,102 @@
+{
+  "schema": "hepta.research.joint-observation-reference.independent-final-review.v1",
+  "verdict": "PASS_WITHIN_DECLARED_SCOPE",
+  "sources": {
+    "core": "9995843bae0263dca2ed302b2681c467df689867",
+    "verifier": "7a65852076344a496ae8316e6037603d7d4a93bd",
+    "runner": "65535669c67f6951e54d06dac968318400c0cbdd",
+    "protocol": "5c4a0f12173beb74824a47f71fcac0da33d10149",
+    "manifest": "875a7b4dea528459181b46077ed23ecdbf7c9f76",
+    "static_delta": "7f72e523d0442c7cf140f942ab7a37c369c42ad7",
+    "prior_core_full_review": "0035f0ec66a0afde0454148da4ae8cb20eac2b9a"
+  },
+  "actual_read_scope": {
+    "original_core_dada0": "all 259 lines",
+    "final_core_999584": "exact line delta plus changed complete functions; unchanged body covered by prior full review",
+    "verifier": "all 280 lines",
+    "runner": "all 326 lines",
+    "protocol": "all 41 lines",
+    "manifest_and_eight_delta_blocks": "full",
+    "upstream_fixture": "world_model_tests.rs 290d18a6a5fa4b9c9c16f0bdb8126dcb52ac5a58, all 223 lines",
+    "upstream_identity": "identity.rs 5dd1c69efc956909c17662932ce08daf973c178c and digest.rs c85e530f710878c4e0bcaaf58b3e0908a19e5b06, full",
+    "upstream_world_model": "556313af114ccfcc3e1215f4da8cd20529f9ae24: previous full audit plus current recheck of sample/fit, Q32 probabilities, signed rounding and row framing"
+  },
+  "core_and_case_findings": [
+    "Final admission captures outer row/target tuples and copies each row or captures each target record before validating the captured data. Protocol correctly retains a stable-caller assumption rather than claiming a multirow concurrent transaction.",
+    "Original Rust API and mean/marginal V1 are unchanged. New exact empirical joint atoms retain (next_state,outcome.raw,count), sorted canonical ordering and row identities; all weights are exact count/N.",
+    "Legacy projection matches Rust signed nearest/ties-even mean and largest-remainder Q32 branch assignment. Separate research model/target domains do not impersonate old Rust artifact identity or authority types.",
+    "G1 copies the actual Rust raw10/raw20/raw30 fixture and literal old mean/probability words. Its independently checkable affine difference is 1/(12*2^32). The added 2:1 merged-atom case checks counts, not just unique-atom averages; interval and reversed-input cases check enclosure and canonical invariance.",
+    "G2 compares literal expected constants with direct-row and grouped-atom results: affine 1/2 in both arms, monotone Phi 0 versus 1, exact eta=log(2) partitions 3/4 versus 9/8. No exp approximation or sampling is used.",
+    "All 11 rejection fixtures reach the named boundary and require the exact ValueError reason, including mass-preserving atom corruption, count-mass corruption, external identity change and positive partition lower-bound rejection.",
+    "The frozen workload is exactly 3 groups, 5 successful model fits, 9 positive backups and 11 rejections. No adaptive case selection, parameter learning, RNG, natural model or Rust execution is present."
+  ],
+  "identity_and_resource_findings": [
+    "The verifier hashes and compiles the same captured core bytes, requires optimize=0, rechecks source afterward and preserves current-group failure diagnostics.",
+    "The parent admits exactly four canonical ordinary source files, creates a disjoint new output directory, writes same-byte snapshots and executes the pinned snapshot runner with -I -B.",
+    "The child compiler uses captured verifier bytes. Parent source/snapshot verification includes the runner itself; final source equality and the trusted external runner manifest close the self-pin boundary.",
+    "Parent's fixed local 10-second deadline starts before source reads; child phase is at most 8 seconds, RLIMIT_CPU 5/6, CORE 0 and nice15. Cleanup uses one shared 2-second interval, kills residual group members even after leader exit and requires reap/group absence.",
+    "Mac 3.9.6 is enforced. The 256 MiB parent-plus-child peak RSS value is an observation threshold, not hard AS/RSS/affinity isolation; parent CPU is not claimed to share the child's RLIMIT_CPU.",
+    "Child report is reduced to 256 KiB. Original four inputs plus owned output remain within 2 MiB, with 64 KiB per log and two reserved 64 KiB final JSON files.",
+    "Post-receipt byte and time checks and post-stdout deadline checks can only turn success into failure. A printed intermediate true is insufficient; authoritative exit0 plus final receipt and group absence remain required.",
+    "The exact manifest keeps itself outside the four-file source namespace and uses canonical /Users/qianqi/HeptaRuntimeTasks paths. Its 3/9/11 acceptance schema matches the actual producer fields."
+  ],
+  "explicit_limits": [
+    "Trusted expected model/target pins, producer provenance, observation/state sufficiency and complete terminal/decoder/fee semantics are external contracts. A content hash alone does not establish them.",
+    "phi_expectation is a frozen per-atom empirical expectation; a general nonlinear driver outside that expectation requires its own declared operation.",
+    "A 1024 joint-atom cap is the new reference domain, not a claim to accept every old marginal-only V1 dataset.",
+    "These fixed cases are interface evidence, not population confidence, Rust binary conformance, deployed general NDU control or training improvement.",
+    "Resource deadlines and RSS are observation/admission conditions with failure retention, not a universal hard real-time or hostile-filesystem proof."
+  ],
+  "actual_static_verification": {
+    "metadata_check": {
+      "candidate_imported": false,
+      "cases_executed": false,
+      "eight_block_inverse_exact": true,
+      "metadata_only": true,
+      "sources": [
+        {
+          "bytes": 10721,
+          "git_blob": "9995843bae0263dca2ed302b2681c467df689867",
+          "name": "core",
+          "sha256": "4fb042eb615dfa69fd4e5babb390ea69b2b79b57c54144e120aeb875450eb18d"
+        },
+        {
+          "bytes": 14067,
+          "git_blob": "7a65852076344a496ae8316e6037603d7d4a93bd",
+          "name": "verifier",
+          "sha256": "b52d8c858568a94d584b9f7362df76e8e159bbed96ed81390a6631f2fb1c0331"
+        },
+        {
+          "bytes": 6794,
+          "git_blob": "5c4a0f12173beb74824a47f71fcac0da33d10149",
+          "name": "protocol",
+          "sha256": "2ff1b433a113ca8795a30096eecfa667dc1cc53415a4470aaa70cf2952372c37"
+        },
+        {
+          "bytes": 16535,
+          "git_blob": "65535669c67f6951e54d06dac968318400c0cbdd",
+          "name": "runner",
+          "sha256": "a46072b5e595c6edb153efb59b9ae10e708736e4008252fa008e27597b26f4e7"
+        }
+      ],
+      "total_bytes": 48117
+    },
+    "local_metadata_python_exit_code": 0,
+    "operation": "stdlib hashes and exact text reversal over retrieved source strings only; candidate code was never compiled or imported",
+    "source_count": 4,
+    "source_bytes": 48117
+  },
+  "execution": {
+    "candidate_ast": false,
+    "candidate_import": false,
+    "fixture_generation": false,
+    "backup_or_model_execution": false,
+    "runner_execution": false,
+    "rust_build": false,
+    "rng": false,
+    "h": false,
+    "refs": false,
+    "ci_trigger": false
+  },
+  "remaining": "Root alone may authorize one frozen run and must inspect the actual terminal state and complete original artifacts. This review does not assert any gate passed."
+}
