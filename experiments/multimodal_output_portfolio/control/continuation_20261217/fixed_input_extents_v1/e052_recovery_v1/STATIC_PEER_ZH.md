@@ -1,0 +1,37 @@
+# e052 独立恢复：静态审阅
+
+结论：PASS_STATIC_WITH_ROOT_DISPATCH_AND_ACTUAL_RESULT_REQUIRED；未见本范围静态阻断。
+只有原字阅读、JSON与SHA核对，没有候选执行、AST/import、H、候选HTTP传输、测试或ref操作；不是恢复成功结果。
+
+## 精确对象和真实失败
+
+完整源1bf7fc3aad9ee72195bfeea95262d04b06e2fed4（172行/10491 B）及协议e593fa3e4109c3a8919e77ffe104f43508e648ef（50行）已全文读。
+完整请求5f813d6ff436f2f7656120595e0ed7c29dd6b1ce、binding feeca325ab06953aa9c24249198b74aa77cb2987及create6bc73da7a68feb195d8ce00696aa007b7a6efae9原字段逐字核。
+source SHA d609a9a90348012d403f1e64dc832f6085949845c7f98ccb2bb29102a4c5be70、stdin SHA98324a8e9ba8c80ce2ded3c01454ab9e17c94c77b38c7b2e55c4f37ee759990a均与argv一致。
+create.content等完整source；request.stdin等binding；内嵌status逐字等4cc2d15961151aea4ff1517a108fbb1873466d6b。
+实际取原receipt422616efeeeaadcdf25929e670e2baa51a190b0d，40425 B/SHA3669d01d4da5388c1c2bd4defbbaa6ea336a3652e8d151f60e88df9deab8b00c；完整JSON读取并核16条transfer与原来源/终态。
+原phase4记录15个complete；唯一e052为TimeoutError、written/file_bytes_on_close均7340032、partial_identity_verified=false。
+原正常H为failed/exit2、timed_out=false且output完整durable；不把网络TimeoutError改称外层超时。
+新源硬绑定原status、receipt三重身份及独立failed record，只选e052的901666127..910054734完整8388608 B。
+旧7MiB partial不读取、复用、删除、覆盖或计入覆盖；原另外15块与306 canonical extent计划保持不变。
+这是独立追加8MiB计划传输量并记录实际成本的恢复，不把原20phase记录改成一次全部成功；控制面认证仍由ROOT完成。
+
+## 隔离、HTTP和原件
+
+复用此前已完整审的c34 producer；本轮重读其全局/frozen_helper/HEAD及disk_identity接口，不运行原函数。
+先核phase01/source.original.py完整19194 B及SHA/fd/path stat，再非main定义；显式重绑START/DEADLINE/TASK/OUT/R/CREATED及metadata状态/lock。
+其frozen_helper仍核fab5原字、当前deadline及五只读函数；旧main不调用，save只写全新recovery_e052_01。
+mkdir独占成功后才联网，已有目录拒绝；不写原phase4源/receipt/record/payload。
+直接调用原probe一次、原transfer一次，并发1；正常同源匿名HEAD/GET、最多原4跳和强ETag/If-Match/206/精确长度规则不变。
+没有200回退、不同资源替代、失败后第二次GET或自动后续阶段；合法redirect按原记录保留，不混作重试。
+原transfer只按os.write实际成功字节累计hash，fsync→rename立即记真实路径→独立完整盘hash/stat；失败保partial且不填磁盘验证true。
+wrapper末尾重读自身、producer/helper、plan/prefix、原failed receipt/record，完整原件与新非零exit保留。
+
+## 资源和未闭合范围
+
+正常请求900秒/1GiB/CPU100/nice5；840检查点与原socket上限不宣称硬打断全部阻塞IO。
+实际cgroup、完整1488915288 B单文件FSIZE和原磁盘观察保留，额外加入8MiB磁盘观察，不当预留。
+每件metadata≤256KiB、累计含最终receipt≤1MiB；强取消/发布失败可能缺最终JSON，须接真实终态。
+即使新段成功，完整模型LFS仍须独立assembler全文件核验；full_model_verified/encoder_accepted/science_executed保持false。
+旧assembler eed59及其peer538617不能直接覆盖此恢复；必须另审原失败row到恢复row的明确映射。
+不改原phase4 complete=false，不将本静审或未来单块成功表述为模型加载、encoder或训练通过。
