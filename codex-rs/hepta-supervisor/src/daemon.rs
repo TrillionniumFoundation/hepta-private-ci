@@ -1780,3 +1780,7 @@ mod tests {
 #[cfg(all(test, not(unix)))]
 #[path = "daemon_platform_tests.rs"]
 mod platform_tests;
+
+#[cfg(all(test, unix))]
+#[path = "daemon_signed_outcome_tests.rs"]
+mod signed_outcome_tests;

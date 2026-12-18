@@ -646,31 +646,38 @@ impl<D: ProcessDriver> Supervisor<D> {
                 SignedIntentStatus::Prepared,
             )
             .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
-            write_intent(record.layout.run_root(), &intent)
-                .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
-            Self::set_control_revision_for_slot(slot, next_control_revision)?;
+            // The journal can replace its file before reporting a sync error,
+            // and a failed read cannot rule out an earlier attempt. This owner
+            // has no proof of absence from either failure, so retain unknown
+            // outcome without inventing a durable Prepared receipt.
+            let indeterminate = || SupervisorError::SignedMutationIndeterminate(agent_id.clone());
+            write_intent(record.layout.run_root(), &intent).map_err(|_| indeterminate())?;
+            Self::set_control_revision_for_slot(slot, next_control_revision)
+                .map_err(|_| indeterminate())?;
             slot.signed_intent = Some(intent.clone());
             let explicit_rollback = grant.transition == H7H89ProductionTransition::Rollback;
-            if let Err(error) = supervisor.upgrade_slot(
-                agent_id,
-                slot,
-                target,
-                now,
-                explicit_rollback,
-                Some((grant.digest().clone(), expected_authority_epoch)),
-            ) {
+            if supervisor
+                .upgrade_slot(
+                    agent_id,
+                    slot,
+                    target,
+                    now,
+                    explicit_rollback,
+                    Some((grant.digest().clone(), expected_authority_epoch)),
+                )
+                .is_err()
+            {
                 let recovery = intent
                     .with_status(SignedIntentStatus::RecoveryRequired)
-                    .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
+                    .map_err(|_| indeterminate())?;
                 let _ = write_intent(record.layout.run_root(), &recovery);
                 slot.signed_intent = Some(recovery);
-                return Err(error);
+                return Err(indeterminate());
             }
             let queued = intent
                 .with_status(SignedIntentStatus::Queued)
-                .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
-            write_intent(record.layout.run_root(), &queued)
-                .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
+                .map_err(|_| indeterminate())?;
+            write_intent(record.layout.run_root(), &queued).map_err(|_| indeterminate())?;
             slot.signed_intent = Some(queued);
             Ok(ProductionMutationReceipt::queued(
                 grant,
