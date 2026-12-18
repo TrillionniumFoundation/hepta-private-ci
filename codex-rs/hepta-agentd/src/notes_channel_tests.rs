@@ -219,8 +219,10 @@ fn detached_recovery_handles_correlate_reads_without_retaining_effect_authority(
     let (recovery, application) = UnixDatagram::pair()?;
     let channel = AgentdNotesChannel::from_private_channels(effect, recovery)?;
     let recovery_only = channel.recovery_handle()?;
-    drop(channel);
+    // Darwin may reject SO_RCVTIMEO after the peer closes. Set the same bound
+    // while both peers are live, then require EOF after dropping the effect owner.
     application_effect.set_read_timeout(Some(Duration::from_secs(/*secs*/ 1)))?;
+    drop(channel);
     assert_eq!(
         application_effect.read(&mut [0_u8; 1])?,
         0,

@@ -13,9 +13,11 @@ decision remains `AuthorityPosture::DENY_ALL`.
 Product qualification enters through `ProductEvaluationRunnerV1`, which derives
 intervals from actual estimator receipts, invokes signature-verified V2/V3
 admission and emits a sealed qualification receipt only after durable evidence
-publication. The current Agentd consumer separately calls the public signed V2
-verifier on a supplied bundle; that attested decision does not establish
-ProductRunner provenance. Asserted
+publication. Agentd's explicit Action compatibility input retains the public
+signed V2 verifier on a supplied bundle; that attested decision does not
+establish ProductRunner provenance. Its explicit Product V2 input instead
+consumes sealed temporal and qualification receipts together. These inputs
+retain different evidence guarantees. Asserted
 `AuthenticatedPrincipalV1` values alone are not external authentication.
 
 ## API status
@@ -23,6 +25,7 @@ ProductRunner provenance. Asserted
 | Surface | Status | Permitted use |
 |---|---|---|
 | `ProductEvaluationRunnerV1::qualify_and_persist` | **Production ingress** | Builds the exact bound bundle internally, runs signed V2/V3 verification and requires durable evidence publication |
+| `consume_product_qualification_v1` | **In-process product consumer** | Reconstructs the exact estimator-bound bundle and rechecks the complete qualification decision under host-supplied trust at use time; Qualification scope only |
 | `evaluation_signing_payload_v2` / `longitudinal_evaluation_signing_payload_v3` | **Public signer contracts** | External signers attest the exact runner-derived bundle/timing bytes |
 | `decide_with_signed_evidence_v2` | **Public signed-admission primitive** | Used by ProductRunner and current Agentd; verifies the submitted bundle and metric gates but neither recomputes estimator inputs nor produces a sealed qualification receipt |
 | `decide_with_signed_longitudinal_evidence_v3` | **Crate-internal verification primitive** | Used by ProductRunner and self-evolution selection preparation for signed observer/time admission; only ProductRunner emits product qualification |
@@ -161,35 +164,58 @@ also requires sealed qualification, current independent selection and the
 actual terminal artifact's identity, generation and digest, together with the
 existing source and publication owners.
 
-Ordinary Agentd `intelligence_evaluation.rs` instead verifies the public signed
-V2 bundle and a current-owner attestation for the actual run, context and
-selected action. `hepta-intelligence/src/plasticity_product.rs` also consumes
-signed V2 evidence. These paths authenticate their evidence but do not require
-a `ProductQualificationReceiptV1`; a nonzero receipt digest is not proof of
+Agentd's explicit Action input through `intelligence_evaluation.rs` verifies the
+public signed V2 bundle and a current-owner attestation for the actual run,
+context and selected action. Its Product V2 input instead consumes sealed
+temporal and qualification receipts and binds actual artifact bytes and
+generation, as detailed below. `hepta-intelligence/src/plasticity_product.rs`
+continues to consume signed V2 evidence. The Action and plasticity paths
+authenticate their evidence but do not require a `ProductQualificationReceiptV1`;
+a nonzero receipt digest is not proof of
 sealed estimator execution, authoritative durable holdout consumption or
 qualification publication. The public self-evolution preparation wrapper
 similarly accepts a signed longitudinal bundle; a stronger consumer must bind
 its selection evidence to the sealed qualification and actual artifact.
 
 An action/proposal ID does not itself identify a qualified policy artifact.
-Migrating ordinary consumers requires an explicit evaluated subject and actual
+Model-qualified consumers require an explicit evaluated subject and actual
 owner-provided artifact/execution bindings. These distinct guarantees must not
 be collapsed into one repository-wide qualification claim. None of these
 evaluation paths alone grants activation, promotion or release, or establishes
 future-calendar efficacy.
 
-### Current Agentd consumer boundary
+### Agentd consumer boundary
 
-`hepta-agentd/src/intelligence_evaluation.rs::AgentdEvaluationSessionV1::evaluate`
-binds the current evaluation owner and an evaluator use-attestation to the run,
-objective, snapshot, context receipt, candidate set and selected candidate. It
-then calls public `decide_with_signed_evidence_v2` on `AgentdSignedEvaluationV1`'s
-supplied bundle. This authenticates an evaluator's assertion; it does not require
-`ProductQualificationReceiptV1`, join released rows to a frozen product cohort,
-or independently recompute the supplied statistical intervals. Migration of
-this consumer to a sealed qualification receipt remains an integration task.
-Its current signature checks must not be described as ProductRunner provenance
-or as proof of independence, simultaneous coverage, or cross-generation gains.
+The ordinary `AgentdIntelligenceProductRunnerV1` accepts explicit
+`AgentdSignedEvaluationInputV2::Action` and `::Product` variants. The Action
+variant retains `AgentdEvaluationSessionV1` and its V1 signing domain. Its
+supplied bundle authenticates an evaluator assertion; it is not ProductRunner
+provenance or model qualification. Existing host callers migrate the source
+input with `Some(signed.into())`; no existing signature changes meaning. The
+`authoritative_provider` builder retains its V1 provider signature and wraps
+that legacy output in the Action variant.
+
+The Product variant consumes an `AgentdSignedProductEvaluationV2` through the
+same bounded worker, canonical owner stages, freshness fences and admission
+path. `consume_product_qualification_v1` validates both private receipt seals,
+reconstructs the exact product bundle and metric roles from the temporal
+comparison, and requires the current signature-verified decision to equal the
+persisted qualification decision. Its V2 evaluator use-attestation binds this
+qualification to the actual run, snapshot, context, legal action set and chosen
+action, and separately to the model artifact bytes and generation used in the
+host-supplied intuition policy input. Model candidate and selected action IDs
+are separate identities. SystemLongitudinal is outside this consumer's V1
+qualification contract and still requires its independent V3 timing evidence.
+
+Only a Ready Product preparation exposes the consumed terminal receipt through
+`PreparedAgentdIntelligenceRunV1::consumed_product_qualification`; Action
+preparations return None. The receipt is an observation and never an adoption,
+selection or FinalUse grant. Private in-process seals are not a wire signature.
+The host still owns authenticated current trust, publication durability, raw
+record provenance, model loading and independent operational evidence. Standard
+daemon startup still needs to activate that trust and attach the real owner
+providers. These interfaces do not establish model improvement, actual
+Adopt/NoUpdate, later-task use or production longitudinal efficacy.
 
 ## CI closure evidence
 

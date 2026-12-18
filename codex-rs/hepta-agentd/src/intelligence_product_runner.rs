@@ -136,6 +136,12 @@ impl AgentdIntelligenceProductRunnerV1 {
             .ok_or(AgentdIntelligenceProductError::Clock)?;
         let authority_file = self.authority_file.clone();
         let authority_verifier = self.authority_verifier.clone();
+        let product_qualification = match &inputs.signed_evaluation {
+            Some(AgentdSignedEvaluationInputV2::Product(product)) => {
+                Some(product.qualification.clone())
+            }
+            Some(AgentdSignedEvaluationInputV2::Action(_)) | None => None,
+        };
         let evaluation_session = match inputs.signed_evaluation.take() {
             None => None,
             Some(signed) => {
@@ -152,11 +158,13 @@ impl AgentdIntelligenceProductRunnerV1 {
                 let current_owner = oracle
                     .current(&owner_id)
                     .map_err(AgentdIntelligenceProductError::Canonical)?;
-                Some(AgentdEvaluationSessionV1 {
+                Some(AgentdEvaluationSessionV2 {
                     run_id: request.run_id.clone(),
                     current_owner,
                     trust: std::sync::Arc::clone(trust),
                     signed,
+                    policy_digest: inputs.intuition_request.policy_digest,
+                    policy_generation: inputs.intuition_request.policy_generation,
                 })
             }
         };
@@ -222,6 +230,7 @@ impl AgentdIntelligenceProductRunnerV1 {
                         candidate_ids,
                         run_snapshot,
                         context_attachment,
+                        product_qualification,
                     },
                 ))
             }

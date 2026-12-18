@@ -81,6 +81,9 @@ struct RuntimeFixture {
 }
 
 fn runtime_fixture() -> RuntimeFixture {
+    #[cfg(target_os = "macos")]
+    let temp = tempfile::tempdir_in("/tmp").expect("temporary root");
+    #[cfg(not(target_os = "macos"))]
     let temp = tempfile::tempdir().expect("temporary root");
     let root = temp
         .path()

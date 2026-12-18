@@ -226,7 +226,7 @@ async fn objective_input_replay_keeps_real_provenance_and_current_explicit_permi
         store.close().await;
         let store = CognitiveStore::open(&identity.layout).await.unwrap();
         let clean_root = tempfile::tempdir().unwrap();
-        let clean_layout = HeptaFleetRoot::parse(clean_root.path().to_path_buf())
+        let clean_layout = HeptaFleetRoot::parse(clean_root.path().canonicalize().unwrap())
             .unwrap()
             .layout();
         let receiver_store = CognitiveStore::open(&clean_layout.agent(receiver.agent_id()))

@@ -1003,6 +1003,9 @@ async fn aborted_owner_work_retains_its_budget_until_computation_finishes() {
 #[path = "intelligence_product_signed_tests.rs"]
 mod signed;
 
+#[path = "intelligence_product_qualified_tests.rs"]
+mod qualified;
+
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
     use codex_hepta_contracts::AgentId;
@@ -1034,7 +1037,7 @@ async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
     };
     let (evaluation_trust, signed_evaluation) =
         super::evaluation_tests::evidence_fixture(&eval_binding, wall_clock_ms().expect("clock"));
-    fixture.inputs.signed_evaluation = Some(signed_evaluation);
+    fixture.inputs.signed_evaluation = Some(signed_evaluation.into());
     let tmp = tempfile::tempdir().expect("temporary authority root");
     let root = tmp.path().canonicalize().expect("absolute path");
     let fleet = HeptaFleetRoot::parse(root.join("fleet")).expect("fleet");

@@ -263,7 +263,7 @@ impl AgentdIntelligenceInvocationProviderV1 for AuthoritativeInvocationProviderV
                 intuition_request,
                 context_request,
                 evaluation_request,
-                signed_evaluation,
+                signed_evaluation: signed_evaluation.map(Into::into),
             },
         };
         let inputs = &invocation.inputs;
