@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="nextest-run" tests="201" skipped="0" failures="1" errors="0" uuid="c0f717c4-2b2a-44a3-87ba-6b9c23b01655" timestamp="2026-12-18T18:29:54.890+00:00" time="12.519">
+    <testsuite name="codex-hepta-infer-core" tests="89" skipped="0" errors="0" failures="0">
+        <testcase name="cell_batch::tests::feature_and_activation_batches_preserve_generation" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:54.893+00:00" time="0.004"/>
+        <testcase name="cell_batch::tests::queue_is_bounded_and_round_robin_fair" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:54.898+00:00" time="0.004"/>
+        <testcase name="cell_batch::tests::queue_releases_idle_scope_metadata_and_reuses_retired_scopes" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:54.902+00:00" time="0.004"/>
+        <testcase name="cell_batch::tests::shared_snapshot_is_reused_by_multiple_heads" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:54.906+00:00" time="0.004"/>
+        <testcase name="cell_batch::tests::state_migration_is_exact_successor_only" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:54.910+00:00" time="0.004"/>
+        <testcase name="cell_batch::tests::zero_delta_preserves_the_no_update_baseline" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:54.913+00:00" time="0.003"/>
+        <testcase name="cell_worker::tests::batch_digest_binds_every_request_field_and_ordered_membership" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:54.917+00:00" time="0.003"/>
+        <testcase name="cell_worker::tests::batch_digest_separates_identity_field_boundaries" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:54.920+00:00" time="0.003"/>
+        <testcase name="cell_worker::tests::cache_cutover_keeps_monotone_floor_across_scopes_and_eviction" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:54.924+00:00" time="0.003"/>
+        <testcase name="cell_worker::tests::cache_rejects_same_generation_equivocation_and_older_rewrites" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:54.927+00:00" time="0.003"/>
+        <testcase name="cell_worker::tests::cache_watermark_spans_different_encoder_and_input_keys_within_scope" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:54.931+00:00" time="0.003"/>
+        <testcase name="cell_worker::tests::compatible_model_index_is_stable" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:54.934+00:00" time="0.003"/>
+        <testcase name="cell_worker::tests::new_scope_generation_fences_reads_of_stale_encoder_keys" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:54.937+00:00" time="0.003"/>
+        <testcase name="cell_worker::tests::router_bounds_raw_input_before_sort_and_deduplication" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:54.941+00:00" time="0.013"/>
+        <testcase name="cell_worker::tests::router_is_deterministic_and_sorted" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:54.954+00:00" time="0.003"/>
+        <testcase name="cell_worker::tests::scoped_cutover_of_empty_scope_fences_old_reinsertion" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:54.957+00:00" time="0.003"/>
+        <testcase name="cell_worker::tests::scoped_feature_cache_cutover_preserves_unrelated_scopes" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:54.961+00:00" time="0.004"/>
+        <testcase name="cell_worker::tests::shared_pool_reports_group_and_drop_metrics" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:54.964+00:00" time="0.003"/>
+        <testcase name="cell_worker::tests::shared_worker_does_not_mix_generations_or_skip_deferred_scope_heads" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:54.968+00:00" time="0.003"/>
+        <testcase name="cell_worker::tests::shared_worker_prioritizes_deferred_generation_after_a_full_batch" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:54.971+00:00" time="0.003"/>
+        <testcase name="cell_worker::tests::stale_feature_generation_is_not_readable" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:54.975+00:00" time="0.003"/>
+        <testcase name="cell_worker::tests::worker_microbatch_limit_matches_immutable_feature_batch" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:54.978+00:00" time="0.007"/>
+        <testcase name="durable_control::capture::tests::exact_retries_are_read_only_and_conflicting_attempts_are_rejected" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:54.986+00:00" time="0.013"/>
+        <testcase name="durable_control::capture::tests::identity_drift_and_nonterminal_records_cannot_start_capture" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:54.998+00:00" time="0.007"/>
+        <testcase name="durable_control::capture::tests::oversized_invalid_and_wrong_attempt_responses_never_append" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:55.005+00:00" time="0.011"/>
+        <testcase name="durable_control::capture::tests::pending_and_response_survive_reopen_without_mutating_physical_work" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:55.016+00:00" time="0.008"/>
+        <testcase name="durable_control::capture::tests::pending_captures_keep_space_for_their_own_responses" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:55.024+00:00" time="0.009"/>
+        <testcase name="durable_control::capture::tests::replay_rejects_changed_response_bytes_and_unknown_fields" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:55.033+00:00" time="0.009"/>
+        <testcase name="durable_control::capture::tests::uncertain_append_poison_fences_both_query_and_further_capture" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:55.042+00:00" time="0.007"/>
+        <testcase name="durable_control::native::tests::cancellation_intent_and_terminal_failure_do_not_invent_zero_usage" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:55.049+00:00" time="0.007"/>
+        <testcase name="durable_control::native::tests::codex_bound_terminal_requires_adapter_correlation_witness" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:55.055+00:00" time="0.005"/>
+        <testcase name="durable_control::native::tests::completed_after_durable_cancel_keeps_terminal_facts_without_authorizing_success" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:55.061+00:00" time="0.010"/>
+        <testcase name="durable_control::native::tests::completed_owner_ready_without_codex_witness_is_not_success" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:55.071+00:00" time="0.004"/>
+        <testcase name="durable_control::native::tests::duplicate_reopen_preserves_exact_binding_and_reserves_only_once" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:55.075+00:00" time="0.005"/>
+        <testcase name="durable_control::native::tests::explicit_dispatch_rejection_releases_without_claiming_provider_terminal" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:55.080+00:00" time="0.006"/>
+        <testcase name="durable_control::native::tests::generic_dispatch_rejection_holds_slot_when_pre_admission_is_not_proven" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:55.086+00:00" time="0.005"/>
+        <testcase name="durable_control::native::tests::historical_codex_dispatch_without_frontier_reopens_but_cannot_upgrade_to_success" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:55.091+00:00" time="0.006"/>
+        <testcase name="durable_control::native::tests::journal_byte_budget_rejects_before_append_and_replay_checks_actual_bytes" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:55.096+00:00" time="2.432"/>
+        <testcase name="durable_control::native::tests::late_completed_releases_slot_without_erasing_authority_loss" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:57.528+00:00" time="0.008"/>
+        <testcase name="durable_control::native::tests::legacy_journal_completion_without_authority_cannot_be_replayed_as_success" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:57.536+00:00" time="0.006"/>
+        <testcase name="durable_control::native::tests::lost_pre_effect_abort_token_becomes_reconcile_only_on_reopen" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:57.543+00:00" time="0.005"/>
+        <testcase name="durable_control::native::tests::missing_terminal_usage_can_be_completed_without_changing_the_outcome" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:57.548+00:00" time="0.006"/>
+        <testcase name="durable_control::native::tests::native_incremental_slot_counter_replays_across_many_released_records" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:57.554+00:00" time="0.095"/>
+        <testcase name="durable_control::native::tests::one_shot_pre_effect_abort_releases_only_the_live_write_ahead" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:57.650+00:00" time="0.006"/>
+        <testcase name="durable_control::native::tests::oversized_and_incomplete_lines_are_rejected_without_truncation" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:57.656+00:00" time="0.018"/>
+        <testcase name="durable_control::native::tests::post_dispatch_pre_turn_stop_is_durable_and_releases_without_provider_terminal" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:57.674+00:00" time="0.007"/>
+        <testcase name="durable_control::native::tests::pre_dispatch_stop_releases_without_claiming_provider_terminal" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:57.681+00:00" time="0.006"/>
+        <testcase name="durable_control::native::tests::unknown_execution_holds_slot_and_late_terminal_settles_real_usage" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:57.687+00:00" time="0.006"/>
+        <testcase name="durable_control::tests::cancellation_after_assignment_waits_for_observation_and_accounts_usage" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:57.693+00:00" time="0.006"/>
+        <testcase name="durable_control::tests::invalid_event_is_rejected_before_append" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:57.699+00:00" time="0.004"/>
+        <testcase name="durable_control::tests::missing_terminal_observation_becomes_indeterminate" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:57.702+00:00" time="0.005"/>
+        <testcase name="durable_control::tests::one_writer_is_held_until_owner_drop" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:57.708+00:00" time="0.004"/>
+        <testcase name="durable_control::tests::reopens_exact_committed_state" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:57.711+00:00" time="0.005"/>
+        <testcase name="neuron_feature::tests::borrowed_and_owned_receipts_are_bitwise_equivalent_for_terminal_states" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:57.716+00:00" time="0.005"/>
+        <testcase name="neuron_feature::tests::borrowed_q24_request_enforces_same_512_dimension_and_numeric_limits" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:57.721+00:00" time="0.004"/>
+        <testcase name="neuron_feature::tests::non_success_status_cannot_smuggle_numerical_output" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:57.725+00:00" time="0.004"/>
+        <testcase name="neuron_feature::tests::runtime_tuple_or_output_identity_drift_is_rejected" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:57.729+00:00" time="0.004"/>
+        <testcase name="neuron_feature::tests::successful_receipt_binds_request_runtime_output_and_denies_authority" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:57.732+00:00" time="0.004"/>
+        <testcase name="sequence_feature_v3::cache_v4::tests::a_separately_borrowed_mask_keeps_the_retired_entry_charged" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:57.736+00:00" time="0.004"/>
+        <testcase name="sequence_feature_v3::cache_v4::tests::empty_cache_fences_persist_and_never_roll_back_or_admit_future_generation" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:57.740+00:00" time="0.004"/>
+        <testcase name="sequence_feature_v3::cache_v4::tests::expiry_replacement_charges_old_borrow_and_preserves_expected_hash" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:57.744+00:00" time="0.004"/>
+        <testcase name="sequence_feature_v3::cache_v4::tests::fence_capacity_seals_reuse_and_keeps_outstanding_loan_charge" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:57.748+00:00" time="0.004"/>
+        <testcase name="sequence_feature_v3::cache_v4::tests::revoked_borrow_and_owned_clone_keep_capacity_until_payloads_drop" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:57.751+00:00" time="0.003"/>
+        <testcase name="sequence_feature_v3::tests::epoch_fence_and_capacity_cannot_evict_live_foreign_scope" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:57.755+00:00" time="0.004"/>
+        <testcase name="sequence_feature_v3::tests::immutable_shared_rows_are_reused_in_scope_only" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:57.758+00:00" time="0.004"/>
+        <testcase name="sequence_feature_v3::tests::malformed_padding_and_temporal_regression_reject_before_caching" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:57.762+00:00" time="0.003"/>
+        <testcase name="sequence_feature_v3::tests::reordered_values_or_coordinates_change_content_digest" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:57.765+00:00" time="0.003"/>
+        <testcase name="sequence_feature_v3::tests::stale_expected_hash_cannot_resolve_replaced_expired_evidence" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:57.769+00:00" time="0.004"/>
+        <testcase name="sequence_feature_v3::tests::tokenizer_adapter_modality_and_source_bind_identity" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:57.772+00:00" time="0.003"/>
+        <testcase name="shared_feature_snapshot::tests::borrowed_view_matches_legacy_v1_digest_without_new_vector" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:57.776+00:00" time="0.003"/>
+        <testcase name="shared_feature_snapshot::tests::cannot_borrow_for_wrong_encoder_generation_or_bad_output_size" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:57.779+00:00" time="0.003"/>
+        <testcase name="shared_feature_snapshot::tests::multiple_cells_share_exact_same_immutable_allocation" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:57.783+00:00" time="0.003"/>
+        <testcase name="shared_feature_snapshot::tests::payload_and_provenance_change_snapshot_identity" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:57.786+00:00" time="0.003"/>
+        <testcase name="shared_feature_snapshot::tests::rejects_missing_provenance_zero_fence_and_bad_q24" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:57.789+00:00" time="0.003"/>
+        <testcase name="shared_feature_snapshot::tests::scope_generation_fence_or_encoder_replacement_blocks_reuse" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:57.793+00:00" time="0.004"/>
+        <testcase name="shared_feature_v2::tests::capacity_bounds_and_q24_validation_fail_closed" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:57.797+00:00" time="0.003"/>
+        <testcase name="shared_feature_v2::tests::expired_capacity_is_reclaimed_without_evicting_live_entries" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:57.800+00:00" time="0.004"/>
+        <testcase name="shared_feature_v2::tests::expired_identity_can_be_readmitted_without_mutating_old_readers" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:57.804+00:00" time="0.004"/>
+        <testcase name="shared_feature_v2::tests::feature_digest_binds_shape_order_and_q24_values" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:57.808+00:00" time="0.003"/>
+        <testcase name="shared_feature_v2::tests::four_thousand_ninety_six_logical_readers_share_one_feature_allocation" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:57.811+00:00" time="0.056"/>
+        <testcase name="shared_feature_v2::tests::generation_and_epoch_fences_invalidate_only_target_scope" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:57.868+00:00" time="0.004"/>
+        <testcase name="shared_feature_v2::tests::isolation_preprocessing_and_source_frontier_each_change_cache_identity" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:57.872+00:00" time="0.004"/>
+        <testcase name="shared_feature_v2::tests::never_replace_cached_identity_with_different_bytes_or_expiry" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:57.876+00:00" time="0.004"/>
+        <testcase name="shared_feature_v2::tests::revoked_feature_buffer_remains_charged_until_the_last_reader_drops" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:57.879+00:00" time="0.004"/>
+        <testcase name="shared_feature_v2::tests::shared_immutable_buffer_is_reused_without_scope_alias" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:57.883+00:00" time="0.004"/>
+        <testcase name="tests::completion_requires_reservation" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:57.887+00:00" time="0.003"/>
+        <testcase name="tests::conflicting_identity_is_rejected" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:57.890+00:00" time="0.003"/>
+        <testcase name="tests::request_lifecycle_is_fenced_and_authority_free" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:57.894+00:00" time="0.004"/>
+        <testcase name="tests::stale_digest_cannot_reserve" classname="codex-hepta-infer-core" timestamp="2026-12-18T18:29:57.897+00:00" time="0.004"/>
+    </testsuite>
+    <testsuite name="codex-hepta-infer-worker-host" tests="112" skipped="0" errors="0" failures="1">
+        <testcase name="composition::tests::attachment_rejects_memory_overflow_without_mutation" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:57.901+00:00" time="0.016"/>
+        <testcase name="composition::tests::capacity_is_fail_closed" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:57.917+00:00" time="0.016"/>
+        <testcase name="composition::tests::detached_last_cell_releases_encoder" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:57.933+00:00" time="0.015"/>
+        <testcase name="composition::tests::encoder_identity_includes_runtime_and_device" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:57.948+00:00" time="0.015"/>
+        <testcase name="composition::tests::fanout_rejects_cross_device_cell" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:57.963+00:00" time="0.014"/>
+        <testcase name="composition::tests::legacy_model_manifest_bridge_preserves_runtime_identity" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:57.977+00:00" time="0.015"/>
+        <testcase name="composition::tests::logical_cell_scale_accounts_for_one_encoder_and_each_head" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:57.992+00:00" time="0.042"/>
+        <testcase name="composition::tests::manifest_bridge_binds_base_weights_and_private_head" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:58.034+00:00" time="0.015"/>
+        <testcase name="composition::tests::mismatched_shared_bytes_are_rejected" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:58.049+00:00" time="0.015"/>
+        <testcase name="composition::tests::shared_encoder_loads_once_and_heads_fan_out" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:58.064+00:00" time="0.015"/>
+        <testcase name="final_use_authorizer::tests::connected_issuer_peer_uid_must_match_configured_owner" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:58.079+00:00" time="0.015"/>
+        <testcase name="final_use_authorizer::tests::endpoint_denial_updates_head_and_old_head_cannot_roll_back" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:58.094+00:00" time="0.020"/>
+        <testcase name="final_use_authorizer::tests::exact_signed_grant_becomes_one_entry_verified_token" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:58.114+00:00" time="0.028"/>
+        <testcase name="final_use_authorizer::tests::forged_grant_never_reaches_effect_entry" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:58.142+00:00" time="0.028"/>
+        <testcase name="final_use_authorizer::tests::linux_issuer_process_pin_checks_each_field" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:58.169+00:00" time="0.015"/>
+        <testcase name="final_use_authorizer::tests::linux_production_open_keeps_legacy_config_and_rejects_an_invalid_pin" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:58.185+00:00" time="0.017"/>
+        <testcase name="model_worker::batch::tests::batch_v1_receipts_are_individually_verified_without_single_backend_calls" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:58.202+00:00" time="0.014"/>
+        <testcase name="model_worker::batch::tests::dispatches_exactly_one_backend_batch_and_returns_ordered_outputs" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:58.216+00:00" time="0.013"/>
+        <testcase name="model_worker::batch::tests::driver_error_after_batch_dispatch_fences_worker_and_releases_slots" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:58.229+00:00" time="0.015"/>
+        <testcase name="model_worker::batch::tests::duplicate_and_payload_drift_fail_before_dispatch" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:58.244+00:00" time="0.014"/>
+        <testcase name="model_worker::batch::tests::incompatible_encoder_and_cancelled_request_fail_before_dispatch" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:58.258+00:00" time="0.014"/>
+        <testcase name="model_worker::batch::tests::malformed_driver_results_are_not_published_and_slots_are_released" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:58.272+00:00" time="0.015"/>
+        <testcase name="model_worker::batch::tests::rejects_token_budget_above_loaded_model_and_reservation" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:58.287+00:00" time="0.014"/>
+        <testcase name="model_worker::batch::tests::reordered_identical_head_outputs_are_rejected_as_payload_mismatch" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:58.301+00:00" time="0.014"/>
+        <testcase name="model_worker::batch::tests::reported_batch_transient_overgrant_fences_every_cell_after_dispatch" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:58.315+00:00" time="0.014"/>
+        <testcase name="model_worker::batch::tests::reported_multi_cell_cohort_memory_fences_before_publishing_any_row" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:58.330+00:00" time="0.014"/>
+        <testcase name="model_worker::batch::tests::whole_batch_output_floor_rejects_before_mutating_slots_or_dispatch" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:58.344+00:00" time="0.014"/>
+        <testcase name="model_worker::frozen_stem_v4::tests::actual_single_projection_forward_feeds_two_independently_weighted_cells" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:58.357+00:00" time="0.014"/>
+        <testcase name="model_worker::frozen_stem_v4::tests::altered_original_source_bytes_or_numeric_rows_cannot_reuse_digest" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:58.371+00:00" time="0.013"/>
+        <testcase name="model_worker::frozen_stem_v4::tests::expired_and_overbudget_inputs_cannot_run_the_encoder" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:58.385+00:00" time="0.013"/>
+        <testcase name="model_worker::frozen_stem_v4::tests::frozen_projection_weights_digest_binds_every_numeric_coefficient" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:58.397+00:00" time="0.013"/>
+        <testcase name="model_worker::frozen_stem_v4::tests::invalid_head_duplicate_and_work_budget_preflight_spend_zero_encoder_forwards" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:58.411+00:00" time="0.013"/>
+        <testcase name="model_worker::frozen_stem_v4::tests::masked_source_and_invalid_time_order_fail_before_first_forward" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:58.424+00:00" time="0.014"/>
+        <testcase name="model_worker::frozen_stem_v4::tests::new_preprocessor_or_model_parameters_are_not_interchangeable" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:58.438+00:00" time="0.013"/>
+        <testcase name="model_worker::frozen_stem_v4::tests::q24_ties_to_even_and_saturation_run_on_real_cpu_arithmetic" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:58.452+00:00" time="0.014"/>
+        <testcase name="model_worker::frozen_stem_v4::tests::reversed_source_changes_full_digest_and_causal_reader_prediction" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:58.465+00:00" time="0.014"/>
+        <testcase name="model_worker::frozen_stem_v4::tests::temporal_coordinates_are_used_by_reader_and_bound_to_original_source" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:58.479+00:00" time="0.014"/>
+        <testcase name="model_worker::gated_cpu::tests::a_manifest_without_the_actual_head_catalog_is_not_loadable" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:58.493+00:00" time="0.014"/>
+        <testcase name="model_worker::gated_cpu::tests::actual_gated_cpu_batch_runs_independent_heads_and_does_not_fabricate_logits" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:58.508+00:00" time="0.014"/>
+        <testcase name="model_worker::gated_cpu::tests::failed_or_empty_legacy_batch_never_counts_as_completed_physical_work" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:58.521+00:00" time="0.013"/>
+        <testcase name="model_worker::gated_cpu::tests::failed_shared_arc_batch_does_not_increment_successful_physical_count" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:58.535+00:00" time="0.014"/>
+        <testcase name="model_worker::gated_cpu::tests::forbids_two_selected_head_revisions_for_one_cell" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:58.548+00:00" time="0.014"/>
+        <testcase name="model_worker::gated_cpu::tests::gated_driver_rejects_insufficient_resident_budget_before_sealing" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:58.562+00:00" time="0.013"/>
+        <testcase name="model_worker::gated_cpu::tests::immutable_digest_changes_with_cell_identity_or_learning_proposal" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:58.575+00:00" time="0.012"/>
+        <testcase name="model_worker::gated_cpu::tests::native_64_256_1024_4096_cell_gated_cpu_batches_preserve_isolation" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:58.587+00:00" time="0.840"/>
+        <testcase name="model_worker::gated_cpu::tests::q24_rounding_is_ties_to_even_in_both_directions" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:59.427+00:00" time="0.016"/>
+        <testcase name="model_worker::gated_cpu::tests::rejects_excess_capacity_and_stale_head_before_returning_output" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:59.444+00:00" time="0.016"/>
+        <testcase name="model_worker::gated_cpu::tests::shared_feature_arc_executes_two_distinct_cells_without_vec_materialization" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:59.460+00:00" time="0.017"/>
+        <testcase name="model_worker::gated_cpu::tests::wrong_cell_head_pair_never_falls_through_to_another_cells_tensor" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:59.477+00:00" time="0.014"/>
+        <testcase name="model_worker::public_q24_tests::archived_physical_q24_one_buffer_executes_distinct_scoped_cell_heads" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:59.491+00:00" time="0.015"/>
+        <testcase name="model_worker::public_q24_tests::trained_linear_four_cell_parity_on_pinned_public_q24" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:59.506+00:00" time="0.016"/>
+        <testcase name="model_worker::sequence_cpu_v3::tests::cached_sequence_read_revalidates_epoch_and_preserves_the_whole_observation" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:59.521+00:00" time="0.013"/>
+        <testcase name="model_worker::sequence_cpu_v3::tests::extreme_q24_inputs_saturate_and_receipt_remains_deterministic" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:59.535+00:00" time="0.013"/>
+        <testcase name="model_worker::sequence_cpu_v3::tests::invalid_tensor_model_binding_duplicate_cell_and_work_budget_fail_closed" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:59.548+00:00" time="0.013"/>
+        <testcase name="model_worker::sequence_cpu_v3::tests::masked_padding_never_adds_context_or_changes_the_numeric_readout" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:59.561+00:00" time="0.012"/>
+        <testcase name="model_worker::sequence_cpu_v3::tests::one_immutable_sequence_feeds_independent_cells_without_reencoding_or_authority" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:59.573+00:00" time="0.013"/>
+        <testcase name="model_worker::sequence_cpu_v3::tests::patch_and_time_coordinates_change_relational_scores" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:59.586+00:00" time="0.013"/>
+        <testcase name="model_worker::sequence_cpu_v3::tests::reversing_two_facts_changes_a_causal_readout_not_just_its_digest" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:59.599+00:00" time="0.012"/>
+        <testcase name="model_worker::sequence_cpu_v3::tests::same_feature_bytes_with_extended_expiry_cannot_reuse_prior_result_receipt" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:59.611+00:00" time="0.012"/>
+        <testcase name="model_worker::sequence_cpu_v3::tests::stale_source_cross_principal_and_changed_full_input_are_rejected" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:59.623+00:00" time="0.013"/>
+        <testcase name="model_worker::shared_v2::tests::all_provenance_and_policy_controls_fail_closed" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:59.636+00:00" time="0.013"/>
+        <testcase name="model_worker::shared_v2::tests::batch_output_memory_floor_counts_each_cell_without_cloning_shared_input" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:59.649+00:00" time="0.012"/>
+        <testcase name="model_worker::shared_v2::tests::content_sha256_is_deduplicated_only_for_the_same_physical_arc" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:59.662+00:00" time="0.012"/>
+        <testcase name="model_worker::shared_v2::tests::post_dispatch_shared_transient_overgrant_or_overflow_poison_worker" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:59.674+00:00" time="0.013"/>
+        <testcase name="model_worker::shared_v2::tests::shared_arc_cohort_memory_fences_without_double_charging_input" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:59.688+00:00" time="0.013"/>
+        <testcase name="model_worker::shared_v2::tests::v3_observation_digest_retains_caller_and_cell_identity" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:59.700+00:00" time="0.012"/>
+        <testcase name="model_worker::shared_v2::tests::v3_payload_binds_each_caller_and_cell_identity" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:59.712+00:00" time="0.012"/>
+        <testcase name="model_worker::shared_v2::tests::zero_copy_shared_arc_and_cell_binding_are_in_digest" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:59.724+00:00" time="0.012"/>
+        <testcase name="model_worker::tests::bounded_512d_neuron_request_retains_exact_receipt_semantics_after_move" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:59.736+00:00" time="0.014"/>
+        <testcase name="model_worker::tests::executes_authenticated_neuron_feature_tuple_from_loaded_manifest" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:59.750+00:00" time="0.013"/>
+        <testcase name="model_worker::tests::failed_post_load_cleanup_poison_worker_instead_of_leaking_authority" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:59.762+00:00" time="0.012"/>
+        <testcase name="model_worker::tests::failed_unload_poison_worker_until_owner_reconciliation" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:59.774+00:00" time="0.013"/>
+        <testcase name="model_worker::tests::invalid_loaded_handle_is_cleaned_up_without_leaking_model_owner" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:59.787+00:00" time="0.012"/>
+        <testcase name="model_worker::tests::invalid_provider_observations_fence_without_reusing_the_backend" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:59.799+00:00" time="0.014"/>
+        <testcase name="model_worker::tests::load_passes_aggregate_remaining_budget_and_cleans_up_overreport" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:59.813+00:00" time="0.013"/>
+        <testcase name="model_worker::tests::loads_runs_and_unloads_exact_model_tuple" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:59.827+00:00" time="0.014"/>
+        <testcase name="model_worker::tests::lost_driver_terminality_is_indeterminate" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:59.841+00:00" time="0.013"/>
+        <testcase name="model_worker::tests::multi_model_resident_memory_cannot_exceed_total_worker_grant" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:59.854+00:00" time="0.013"/>
+        <testcase name="model_worker::tests::neuron_feature_never_exposes_failed_driver_logits" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:59.867+00:00" time="0.012"/>
+        <testcase name="model_worker::tests::neuron_feature_path_rejects_payload_drift_and_driver_identity_drift" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:59.880+00:00" time="0.013"/>
+        <testcase name="model_worker::tests::neuron_feature_rejects_token_budget_without_backend_dispatch" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:59.893+00:00" time="0.013"/>
+        <testcase name="model_worker::tests::neuron_feature_worker_projects_exact_inference_control_receipt" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:59.906+00:00" time="0.014"/>
+        <testcase name="model_worker::tests::rejects_changed_tokenizer_model_or_payload_tuple" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:59.919+00:00" time="0.014"/>
+        <testcase name="model_worker::tests::reported_single_feature_memory_fences_after_exceeding_the_grant" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:59.933+00:00" time="0.014"/>
+        <testcase name="model_worker::tests::single_feature_budget_accounts_for_other_loaded_models_before_and_after_dispatch" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:59.947+00:00" time="0.014"/>
+        <testcase name="model_worker::tests::unknown_load_fences_but_known_capacity_rejection_allows_retry" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:59.961+00:00" time="0.013"/>
+        <testcase name="model_worker::tests::unknown_single_request_fence_preserves_known_safe_rejections_and_terminals" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:59.974+00:00" time="0.015"/>
+        <testcase name="model_worker::tests::unknown_single_request_fences_later_physical_calls" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:29:59.990+00:00" time="0.014"/>
+        <testcase name="native_app_server::control::tests::intelligence_handoff_is_committed_to_native_admission_identity" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:30:00.003+00:00" time="0.014"/>
+        <testcase name="native_app_server::control::tests::pre_dispatch_cancellation_and_connection_failure_release_without_usage_claims" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:30:00.018+00:00" time="0.191"/>
+        <testcase name="native_app_server::control::tests::reopened_dispatch_and_completed_duplicate_never_connect_to_provider" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:30:00.209+00:00" time="0.019"/>
+        <testcase name="native_app_server::control::tests::reopened_explicit_dispatch_rejection_never_connects_or_becomes_unknown" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:30:00.228+00:00" time="0.018"/>
+        <testcase name="native_app_server::tests::actual_usage_is_bound_monotonic_and_survives_terminal_failure" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:30:00.247+00:00" time="0.015"/>
+        <testcase name="native_app_server::tests::appended_reconciliation_reason_stays_within_durable_utf8_byte_limit" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:30:00.262+00:00" time="0.014"/>
+        <testcase name="native_app_server::tests::capture_tests::capture_rejects_changed_payload_identity_transport_and_terminal" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:30:00.276+00:00" time="0.016"/>
+        <testcase name="native_app_server::tests::capture_tests::unsuccessful_settlement_and_capacity_never_publish_a_success_sample" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:30:00.292+00:00" time="0.015"/>
+        <testcase name="native_app_server::tests::cognitive_final_use_revalidation_follows_durable_dispatch_and_precedes_turn_start" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:30:00.307+00:00" time="0.014"/>
+        <testcase name="native_app_server::tests::disconnect_event_lag_cancel_and_deadline_have_explicit_boundary_statuses" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:30:00.322+00:00" time="0.014"/>
+        <testcase name="native_app_server::tests::final_use_fence_rejects_owner_ingress_cancel_and_deadline_drift" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:30:00.335+00:00" time="0.013"/>
+        <testcase name="native_app_server::tests::in_progress_is_not_a_terminal_observation" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:30:00.348+00:00" time="0.013"/>
+        <testcase name="native_app_server::tests::late_completed_cannot_upgrade_cancelled_or_timed_out_boundary" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:30:00.361+00:00" time="0.013"/>
+        <testcase name="native_app_server::tests::late_reconciliation_preserves_usage_and_durable_restrictions" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:30:00.373+00:00" time="0.013"/>
+        <testcase name="native_app_server::tests::lost_turn_start_ack_reconciles_only_the_exact_in_progress_thread" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:30:00.386+00:00" time="0.013"/>
+        <testcase name="native_app_server::tests::native_turn_budget_cannot_be_extended_by_wall_clock_rollback" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:30:00.400+00:00" time="0.012"/>
+        <testcase name="native_app_server::tests::only_the_bound_turn_can_complete_the_native_request" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:30:00.412+00:00" time="0.012"/>
+        <testcase name="native_app_server::tests::output_is_observed_bounded_and_never_predeclares_success" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:30:00.424+00:00" time="0.012"/>
+        <testcase name="native_app_server::tests::owner_loss_stays_denied_after_interrupt_grace_observes_completed" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:30:00.437+00:00" time="0.013"/>
+        <testcase name="native_app_server::tests::owner_timeout_and_terminal_first_selection_cannot_authorize_success" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:30:00.449+00:00" time="0.013"/>
+        <testcase name="native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:30:00.463+00:00" time="0.019">
+            <failure message="Error: NotFound { name: &quot;codex&quot;, env_keys: [&quot;CARGO_BIN_EXE_codex&quot;], fallback: &quot;Cargo binary was not found at /home/runner/work/_temp/ndu-sequence-cache-engineering-v2/gate/work/target/debug/codex&quot; }" type="test failure with exit code 101">Error: NotFound { name: &quot;codex&quot;, env_keys: [&quot;CARGO_BIN_EXE_codex&quot;], fallback: &quot;Cargo binary was not found at /home/runner/work/_temp/ndu-sequence-cache-engineering-v2/gate/work/target/debug/codex&quot; }</failure>
+            <rerunFailure timestamp="2026-12-18T18:30:00.485+00:00" time="0.023" message="Error: NotFound { name: &quot;codex&quot;, env_keys: [&quot;CARGO_BIN_EXE_codex&quot;], fallback: &quot;Cargo binary was not found at /home/runner/work/_temp/ndu-sequence-cache-engineering-v2/gate/work/target/debug/codex&quot; }" type="test failure with exit code 101">Error: NotFound { name: &quot;codex&quot;, env_keys: [&quot;CARGO_BIN_EXE_codex&quot;], fallback: &quot;Cargo binary was not found at /home/runner/work/_temp/ndu-sequence-cache-engineering-v2/gate/work/target/debug/codex&quot; }
+                <system-out>
+running 1 test
+test native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone ... FAILED
+
+failures:
+
+failures:
+    native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 137 filtered out; finished in 0.01s
+
+</system-out>
+                <system-err>Error: NotFound { name: &quot;codex&quot;, env_keys: [&quot;CARGO_BIN_EXE_codex&quot;], fallback: &quot;Cargo binary was not found at /home/runner/work/_temp/ndu-sequence-cache-engineering-v2/gate/work/target/debug/codex&quot; }
+</system-err>
+            </rerunFailure>
+            <system-out>
+running 1 test
+test native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone ... FAILED
+
+failures:
+
+failures:
+    native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 137 filtered out; finished in 0.01s
+
+</system-out>
+            <system-err>Error: NotFound { name: &quot;codex&quot;, env_keys: [&quot;CARGO_BIN_EXE_codex&quot;], fallback: &quot;Cargo binary was not found at /home/runner/work/_temp/ndu-sequence-cache-engineering-v2/gate/work/target/debug/codex&quot; }
+</system-err>
+        </testcase>
+        <testcase name="native_app_server::tests::success_requires_both_matching_completion_and_final_ready_owner" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:30:00.509+00:00" time="0.014"/>
+        <testcase name="neuron_microbatch::tests::adversarial_backend_reordering_fails_closed_and_never_commits_metric" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:30:00.523+00:00" time="0.015"/>
+        <testcase name="neuron_microbatch::tests::backend_output_extremes_fail_closed_without_metrics_ack" classname="codex-hepta-infer-worker-host" timestamp="2026-12-18T18:30:00.538+00:00" time="0.122"/>
+    </testsuite>
+</testsuites>
