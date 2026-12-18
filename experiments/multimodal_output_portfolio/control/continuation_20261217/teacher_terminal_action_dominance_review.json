@@ -1,0 +1,107 @@
+{
+  "schema": "hepta.teacher_terminal_action_dominance.independent_static_review.v1",
+  "reviewer": "repo_audit",
+  "decision": "PASS",
+  "scope": "Ideal-real gamma=1 teacher at the TT terminal decision; mathematics plus frozen actor/collector mapping. No experiment executed.",
+  "proof": {
+    "git_blob": "e1d775993da9851ae86f065926f50d1d6abf1856",
+    "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/TEACHER_TERMINAL_ACTION_DOMINANCE_ZH.md",
+    "bytes": 8181,
+    "lines": 120,
+    "sha256": "c35cb80eb4161dbf1194adc95b7d96a8a70009f88edc577057b24f49a2619183",
+    "read": "full"
+  },
+  "sources": [
+    {
+      "git_blob": "39a098712a83959c9484a92588299a60b7d1aa37",
+      "file": "budgeted_four_neuron.py",
+      "bytes": 19931,
+      "lines": 391,
+      "sha256": "40afaba6fc920efe85ea7682b0252a7c4f8d949425994f7f11cd4cc0c9ee2fcb",
+      "read": "full"
+    },
+    {
+      "git_blob": "ab1ab98344b197e59ffae591afb2c5a2ec3bfba3",
+      "file": "held_clock_features.py",
+      "bytes": 5689,
+      "lines": 104,
+      "sha256": "858217998cd163b2bb6ad880c48b4df2d741c3bca077cfa09e76bd9d3d9afe7c",
+      "read": "full"
+    },
+    {
+      "git_blob": "d8ea2c973d72c2362a78d46c56ec4dc8f3cc894c",
+      "file": "ONE_ROUND_PLAN_ZH.md",
+      "bytes": 7138,
+      "lines": 101,
+      "sha256": "6135d9c99e10b389cddf7b6417ca8f1a4d0154e8f82437a06263eaa43dc86dea",
+      "read": "full"
+    },
+    {
+      "git_blob": "f4bb6270d3d64887a20a66021149886129a082c5",
+      "file": "run_policy_only_round.py",
+      "read": "targeted initializer/profile/frozen-mask/callback definitions around lines205-241; not a renewed full-entry review"
+    }
+  ],
+  "identity_verification": "Local git hash-object matched the four cited frozen source blobs and proof; sha256sum/wc supplied the four full-read file identities. Read-only shell tools.",
+  "checks": [
+    {
+      "topic": "Quality/latest-count",
+      "finding": "actor._decode reads tanh(counts[j]); the actual entry sets row(0,0,0,4) and bias-2. _run replaces the selected count. External squared_feature_alignment discards actor internal quality. Q=3/4+o_target/2-sum(o_i^2)/4; its quoted derivatives are with respect to output coordinates o_i, with counts compared by monotonicity."
+    },
+    {
+      "topic": "Frozen fees",
+      "finding": "Default actor gamma0.9 is explicitly overridden by BudgetProfile(gamma=1.0) in actual entry. Collector recomputes init, decoder and actual policy/refinement fees. Static STOP pays0.04 with no policy call; sampled explicit STOP includes its current policy fee."
+    },
+    {
+      "topic": "TT budget",
+      "finding": "Initial free10; each T consumes policy1+refine2, so after TT free4,spent8,reserve2,b6. Third policy leaves free3, admitting T2,A3,I3,STOP but not V4. T leaves free1,A/I leave0,STOP leaves3. Refinement outcomes fail the next minimum policy+refine cost3 and force termination without another policy charge."
+    },
+    {
+      "topic": "Terminal partition",
+      "finding": "After decoder the unused balances are3,1,0,0 for STOP,T,A,I. Therefore common-state normalized partitions have factors exp(-3h),exp(-h),1,1. Past/init costs are common; no fee is counted twice. Removing the factors changes the objective."
+    },
+    {
+      "topic": "Count0 non-target dominance",
+      "finding": "For N>=0, o(N)>=a and deltaQ=-[o(N)^2-a^2]/4<=0. Policy/decoder are common; refinement adds rho*c_i. Hence q_i>=exp(h*c_i)q_STOP>q_STOP for eta,rho,c_i>0. Only the specified last-decision family and currently-zero non-target channel are covered."
+    },
+    {
+      "topic": "Counterexample boundary",
+      "finding": "A non-target T at count1 reset to0 gains[o(1)^2-a^2]/4>247/2304>0.02, using e^2>7,tanh1>3/4,a<1/8,e>2,o(1)>2/3. Positive ideal Brownian no-hit probability refutes pathwise dominance; this is not an expected-NDU improvement claim. No sampler was executed or re-reviewed."
+    },
+    {
+      "topic": "Bounded odds",
+      "finding": "All legal finite-softmax probabilities are positive, so pruning changes the class. F(k+1)<F(k) iff q_next<F(k). R20 example F1=1351/3450,F2=116/315 checks exactly. A high-set describes weights, not simultaneous modalities/action ID. Closed local P_R need not be attained by finite shared85 parameters."
+    },
+    {
+      "topic": "Gradient",
+      "finding": "With state/environment/decoder fixed, q is independent of current logits. dJ/dell_i=-p_i(q_i-Z)/(eta Z); raw1.5*sech^2 and fixed16-feature chain match _policy. This does not omit previous-state-distribution derivatives from the full root objective."
+    },
+    {
+      "topic": "Rao-Blackwell",
+      "finding": "If E[W|s,A]=q_A and S_A is measurable in(s,A), then E[W*S_A|s,A]=q_A*S_A. At fixed state each scalar projection has no larger variance. Exact conditional q and the same law are required; estimated/interval q or normalizers need separate bias/error analysis."
+    }
+  ],
+  "static_exact_arithmetic": {
+    "gain_lower_exceeds_fee": true,
+    "prefix2_less_than_prefix1": true,
+    "scope": "Direct integer cross-products only, not a cohort or source execution."
+  },
+  "corrections_required": [],
+  "limits": [
+    "All exact exp/sigmoid/softmax/budget/derivative formulas are ideal-real under gamma1; no F64 error bound is inferred.",
+    "_choose uses Fraction-normalized represented F64 weights. Its rounded execution law is not identified with ideal softmax/score by this review.",
+    "Ideal count expectations include all N>=0. Count caps, numerical failure and0..7 truncations need their own tail/error contract.",
+    "The local conditional CE and partition-score identities do not establish global shared85 improvement, unbiased finite-sample ratio estimates, HIA success or natural multimodal quality."
+  ],
+  "execution": {
+    "python_AST": false,
+    "source_import": false,
+    "actor_or_sampler": false,
+    "RNG": false,
+    "training": false,
+    "LP_or_CDF": false,
+    "native_or_VM": false,
+    "H_or_cloud_provider": false,
+    "Git_ref_update": false
+  }
+}
