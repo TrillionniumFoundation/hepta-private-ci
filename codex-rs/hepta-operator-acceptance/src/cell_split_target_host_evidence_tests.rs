@@ -324,16 +324,7 @@ fn signed_production_evidence_store_reopens_only_after_verified_atomic_write() {
             [("observer-signer".to_string(), observer)],
         )
         .expect("sign");
-    let directory_guard = tempfile::tempdir().expect("tempdir");
-    #[cfg(unix)]
-    {
-        use std::os::unix::fs::PermissionsExt;
-        std::fs::set_permissions(
-            directory_guard.path(),
-            std::fs::Permissions::from_mode(/* mode */ 0o700),
-        )
-        .expect("private tempdir");
-    }
+    let directory_guard = crate::test_support::private_tempdir("private evidence directory");
     let directory = directory_guard
         .path()
         .canonicalize()

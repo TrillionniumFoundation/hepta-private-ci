@@ -3,10 +3,10 @@ use crate::CellSplitTargetHardwareV1;
 use crate::CellSplitTargetHostEventKindV1;
 use crate::CellSplitTargetHostEvidenceRecorderV1;
 use crate::CellSplitTargetHostLifecycleRunnerV1;
+use crate::test_support::private_tempdir;
 use pretty_assertions::assert_eq;
 use std::fs;
 use std::path::Path;
-use tempfile::tempdir;
 const ATTESTATION: &str = "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc";
 #[cfg(unix)]
 fn make_private(paths: &[&Path]) {
@@ -17,9 +17,21 @@ fn make_private(paths: &[&Path]) {
     }
 }
 
+fn write_input_fixture(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
+    #[cfg(windows)]
+    {
+        crate::test_support::windows_custody::write_private_fixture(path, bytes);
+        Ok(())
+    }
+    #[cfg(not(windows))]
+    {
+        fs::write(path, bytes)
+    }
+}
+
 #[test]
 fn local_file_runtime_runs_lifecycle_but_requires_external_power_witness() {
-    let directory = tempfile::tempdir().expect("directory");
+    let directory = private_tempdir("directory");
     let canonical_root = directory
         .path()
         .canonicalize()
@@ -37,11 +49,11 @@ fn local_file_runtime_runs_lifecycle_but_requires_external_power_witness() {
     let route = root.join("route.current");
     let tombstone = root.join("tombstone");
     let power_loss = root.join("power-loss.witness");
-    std::fs::write(&parent_artifact, b"parent-artifact").expect("parent artifact");
-    std::fs::write(&child_artifact, b"child-artifact").expect("child artifact");
-    std::fs::write(&state, b"parent-state").expect("parent state");
-    std::fs::write(&route, b"parent-route").expect("parent route");
-    std::fs::write(&power_loss, b"external-fault-injection-witness").expect("power loss");
+    write_input_fixture(&parent_artifact, b"parent-artifact").expect("parent artifact");
+    write_input_fixture(&child_artifact, b"child-artifact").expect("child artifact");
+    write_input_fixture(&state, b"parent-state").expect("parent state");
+    write_input_fixture(&route, b"parent-route").expect("parent route");
+    write_input_fixture(&power_loss, b"external-fault-injection-witness").expect("power loss");
     #[cfg(unix)]
     {
         use std::os::unix::fs::PermissionsExt;
@@ -120,7 +132,7 @@ fn local_file_runtime_runs_lifecycle_but_requires_external_power_witness() {
 
 #[test]
 fn local_runtime_performs_real_file_lifecycle_and_requires_external_power_witness() {
-    let directory = tempdir().expect("tempdir");
+    let directory = private_tempdir("tempdir");
     let canonical_root = directory
         .path()
         .canonicalize()
@@ -138,11 +150,12 @@ fn local_runtime_performs_real_file_lifecycle_and_requires_external_power_witnes
     let route = root.join("route.snapshot");
     let tombstone = root.join("tombstone.snapshot");
     let power_loss = root.join("power-loss.witness");
-    fs::write(&parent_artifact, b"parent-artifact-v1").expect("parent");
-    fs::write(&child_artifact, b"child-artifact-v2").expect("child");
-    fs::write(&state, b"parent-state-v1").expect("state");
-    fs::write(&route, b"generation=7\nartifact=parent\n").expect("route");
-    fs::write(&power_loss, b"externally-injected-power-loss-witness").expect("power witness");
+    write_input_fixture(&parent_artifact, b"parent-artifact-v1").expect("parent");
+    write_input_fixture(&child_artifact, b"child-artifact-v2").expect("child");
+    write_input_fixture(&state, b"parent-state-v1").expect("state");
+    write_input_fixture(&route, b"generation=7\nartifact=parent\n").expect("route");
+    write_input_fixture(&power_loss, b"externally-injected-power-loss-witness")
+        .expect("power witness");
     #[cfg(unix)]
     make_private(&[
         &parent_artifact,
@@ -200,7 +213,7 @@ fn local_runtime_performs_real_file_lifecycle_and_requires_external_power_witnes
 
 #[test]
 fn local_runtime_refuses_to_label_restart_as_power_loss() {
-    let directory = tempdir().expect("tempdir");
+    let directory = private_tempdir("tempdir");
     let canonical_root = directory
         .path()
         .canonicalize()
@@ -218,10 +231,10 @@ fn local_runtime_refuses_to_label_restart_as_power_loss() {
     let route = root.join("route.snapshot");
     let tombstone = root.join("tombstone.snapshot");
     let power_loss = root.join("missing-power-loss.witness");
-    fs::write(&parent_artifact, b"parent").expect("parent");
-    fs::write(&child_artifact, b"child").expect("child");
-    fs::write(&state, b"state").expect("state");
-    fs::write(&route, b"parent-route").expect("route");
+    write_input_fixture(&parent_artifact, b"parent").expect("parent");
+    write_input_fixture(&child_artifact, b"child").expect("child");
+    write_input_fixture(&state, b"state").expect("state");
+    write_input_fixture(&route, b"parent-route").expect("route");
     #[cfg(unix)]
     make_private(&[&parent_artifact, &child_artifact, &state, &route]);
     let mut runtime = LocalCellSplitTargetHostRuntimeV1::new(
@@ -258,7 +271,7 @@ fn local_runtime_refuses_to_label_restart_as_power_loss() {
 
 #[test]
 fn local_runtime_reopens_after_process_restart_and_rolls_back_from_persisted_parent() {
-    let directory = tempdir().expect("tempdir");
+    let directory = private_tempdir("tempdir");
     let canonical_root = directory
         .path()
         .canonicalize()
@@ -276,11 +289,11 @@ fn local_runtime_reopens_after_process_restart_and_rolls_back_from_persisted_par
     let route = root.join("route.snapshot");
     let tombstone = root.join("tombstone.snapshot");
     let power_loss = root.join("power-loss.witness");
-    fs::write(&parent_artifact, b"parent").expect("parent");
-    fs::write(&child_artifact, b"child").expect("child");
-    fs::write(&state, b"state").expect("state");
-    fs::write(&route, b"parent-route").expect("route");
-    fs::write(&power_loss, b"external-power-loss").expect("power loss");
+    write_input_fixture(&parent_artifact, b"parent").expect("parent");
+    write_input_fixture(&child_artifact, b"child").expect("child");
+    write_input_fixture(&state, b"state").expect("state");
+    write_input_fixture(&route, b"parent-route").expect("route");
+    write_input_fixture(&power_loss, b"external-power-loss").expect("power loss");
     #[cfg(unix)]
     make_private(&[
         &parent_artifact,
@@ -360,7 +373,7 @@ fn local_runtime_reopens_after_process_restart_and_rolls_back_from_persisted_par
 
 #[test]
 fn local_runtime_rejects_route_state_pair_tampering_on_reopen() {
-    let directory = tempdir().expect("tempdir");
+    let directory = private_tempdir("tempdir");
     let canonical_root = directory
         .path()
         .canonicalize()
@@ -378,11 +391,11 @@ fn local_runtime_rejects_route_state_pair_tampering_on_reopen() {
     let route = root.join("route.snapshot");
     let tombstone = root.join("tombstone.snapshot");
     let power_loss = root.join("power-loss.witness");
-    fs::write(&parent_artifact, b"parent").expect("parent");
-    fs::write(&child_artifact, b"child").expect("child");
-    fs::write(&state, b"state").expect("state");
-    fs::write(&route, b"parent-route").expect("route");
-    fs::write(&power_loss, b"external-power-loss").expect("power loss");
+    write_input_fixture(&parent_artifact, b"parent").expect("parent");
+    write_input_fixture(&child_artifact, b"child").expect("child");
+    write_input_fixture(&state, b"state").expect("state");
+    write_input_fixture(&route, b"parent-route").expect("route");
+    write_input_fixture(&power_loss, b"external-power-loss").expect("power loss");
     #[cfg(unix)]
     make_private(&[
         &parent_artifact,
@@ -436,7 +449,7 @@ fn local_runtime_rejects_route_state_pair_tampering_on_reopen() {
 
 #[test]
 fn local_runtime_rejects_tampered_parent_snapshot_on_reopen() {
-    let directory = tempdir().expect("tempdir");
+    let directory = private_tempdir("tempdir");
     let canonical_root = directory
         .path()
         .canonicalize()
@@ -454,11 +467,11 @@ fn local_runtime_rejects_tampered_parent_snapshot_on_reopen() {
     let route = root.join("route.snapshot");
     let tombstone = root.join("tombstone.snapshot");
     let power_loss = root.join("power-loss.witness");
-    fs::write(&parent_artifact, b"parent").expect("parent");
-    fs::write(&child_artifact, b"child").expect("child");
-    fs::write(&state, b"state").expect("state");
-    fs::write(&route, b"parent-route").expect("route");
-    fs::write(&power_loss, b"external-power-loss").expect("power loss");
+    write_input_fixture(&parent_artifact, b"parent").expect("parent");
+    write_input_fixture(&child_artifact, b"child").expect("child");
+    write_input_fixture(&state, b"state").expect("state");
+    write_input_fixture(&route, b"parent-route").expect("route");
+    write_input_fixture(&power_loss, b"external-power-loss").expect("power loss");
     #[cfg(unix)]
     make_private(&[
         &parent_artifact,

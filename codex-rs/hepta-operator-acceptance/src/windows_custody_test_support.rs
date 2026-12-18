@@ -217,9 +217,16 @@ pub(crate) fn write_inheriting_fixture(path: &Path) {
 }
 
 fn assert_inherited_world_ace(path: &Path) {
+    use windows_sys::Win32::Security::ACE_HEADER;
+    use windows_sys::Win32::Security::ACL_SIZE_INFORMATION;
+    use windows_sys::Win32::Security::AclSizeInformation;
     use windows_sys::Win32::Security::EqualSid;
     use windows_sys::Win32::Security::GetAce;
+    use windows_sys::Win32::Security::GetAclInformation;
     use windows_sys::Win32::Security::INHERITED_ACE;
+    use windows_sys::Win32::Security::IsValidAcl;
+    use windows_sys::Win32::Security::IsValidSid;
+    use windows_sys::Win32::Security::SID;
     let file = control(path);
     let mut dacl: *mut ACL = ptr::null_mut();
     let mut descriptor = ptr::null_mut();
@@ -236,20 +243,79 @@ fn assert_inherited_world_ace(path: &Path) {
         )
     };
     assert_eq!(status, ERROR_SUCCESS);
+    assert!(!descriptor.is_null());
     assert!(!dacl.is_null());
+    assert_ne!(unsafe { IsValidAcl(dacl) }, 0);
+    let mut information = ACL_SIZE_INFORMATION {
+        AceCount: 0,
+        AclBytesInUse: 0,
+        AclBytesFree: 0,
+    };
+    assert_ne!(
+        unsafe {
+            GetAclInformation(
+                dacl,
+                ptr::addr_of_mut!(information).cast(),
+                size_of::<ACL_SIZE_INFORMATION>() as u32,
+                AclSizeInformation,
+            )
+        },
+        0
+    );
+    let acl_bytes = information.AclBytesInUse as usize;
+    assert!(acl_bytes >= size_of::<ACL>());
     let mut sid = world_sid();
+    let world = sid.as_mut_ptr().cast();
+    assert_ne!(unsafe { IsValidSid(world) }, 0);
+    assert!(unsafe { GetLengthSid(world) } as usize <= sid.len() * size_of::<u32>());
     let mut inherited = false;
-    for index in 0..u32::from(unsafe { (*dacl).AceCount }) {
+    for index in 0..information.AceCount {
         let mut ace = ptr::null_mut();
         assert_ne!(unsafe { GetAce(dacl, index, &mut ace) }, 0);
-        let allowed = unsafe { &*ace.cast::<ACCESS_ALLOWED_ACE>() };
-        if allowed.Header.AceType == 0
-            && u32::from(allowed.Header.AceFlags) & INHERITED_ACE != 0
-            && allowed.Header.AceFlags & 0x08 == 0 // not INHERIT_ONLY
-            && allowed.Mask != 0
+        assert!(!ace.is_null());
+        let offset = (ace as usize)
+            .checked_sub(dacl as usize)
+            .expect("ACE must belong to the retained ACL");
+        assert!(offset >= size_of::<ACL>());
+        let available = acl_bytes
+            .checked_sub(offset)
+            .expect("ACE must be within the allocated ACL");
+        assert!(available >= size_of::<ACE_HEADER>());
+        // GetSecurityInfo owns this ACL until LocalFree below. Check its
+        // returned ACE range before copying even the fixed-size header.
+        let header = unsafe { ptr::read_unaligned(ace.cast::<ACE_HEADER>()) };
+        let ace_bytes = usize::from(header.AceSize);
+        assert!(ace_bytes >= size_of::<ACE_HEADER>() && ace_bytes <= available);
+        if header.AceType != 0
+            || u32::from(header.AceFlags) & INHERITED_ACE == 0
+            || header.AceFlags & 0x08 != 0
+        // INHERIT_ONLY
         {
-            let ace_sid = ptr::addr_of!(allowed.SidStart).cast_mut().cast();
-            inherited |= unsafe { EqualSid(ace_sid, sid.as_mut_ptr().cast()) } != 0;
+            continue;
+        }
+        let sid_offset = std::mem::offset_of!(ACCESS_ALLOWED_ACE, SidStart);
+        let sid_header_bytes = std::mem::offset_of!(SID, SubAuthority);
+        assert!(ace_bytes >= sid_offset + sid_header_bytes);
+        let allowed = unsafe { ptr::read_unaligned(ace.cast::<ACCESS_ALLOWED_ACE>()) };
+        if allowed.Mask != 0 {
+            // A SID extends beyond the copied fixed ACE. Keep its pointer in
+            // the retained allocation and bound its full length before EqualSid.
+            let subauthority_count = unsafe {
+                ptr::read(
+                    ace.cast::<u8>()
+                        .add(sid_offset + std::mem::offset_of!(SID, SubAuthorityCount)),
+                )
+            };
+            let required_sid_bytes =
+                sid_header_bytes + usize::from(subauthority_count) * size_of::<u32>();
+            assert!(required_sid_bytes <= ace_bytes - sid_offset);
+            let ace_sid = unsafe { ace.cast::<u8>().add(sid_offset) }.cast();
+            assert_ne!(unsafe { IsValidSid(ace_sid) }, 0);
+            assert_eq!(
+                unsafe { GetLengthSid(ace_sid) } as usize,
+                required_sid_bytes
+            );
+            inherited |= unsafe { EqualSid(ace_sid, world) } != 0;
         }
     }
     unsafe { LocalFree(descriptor as HLOCAL) };

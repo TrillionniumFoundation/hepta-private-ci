@@ -104,6 +104,8 @@ pub(crate) fn secure_read(path: &Path, max_bytes: usize) -> Result<Vec<u8>, Acce
     if before.len() > max_bytes as u64 {
         return Err(invalid("input artifact exceeds its read bound"));
     }
+    #[cfg(all(test, windows))]
+    windows::custody_tests::before_read(path);
     let mut bytes = Vec::new();
     (&mut file)
         .take(max_bytes.saturating_add(1) as u64)
