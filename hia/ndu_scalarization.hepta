@@ -334,9 +334,9 @@ block entry(source:readbuf,output:mutbuf,count:usize,axes:usize)
 block weights_error(wo:mutbuf,wcode:u64,wstart:usize,wn:usize)
   _ = call(wo,wcode,wstart,wn) {"function":"error"}
   ret()
-block nonempty(ns:readbuf,no_:mutbuf,nn:usize,nd:usize,ni:usize)
+block nonempty(ns:readbuf,no_:mutbuf,nn:usize,nonempty_axes:usize,ni:usize)
   exists:bool = compare.gt(nn,ni)
-  branch exists rows(ns,no_,nn,nd,ni) empty(no_,nn,nd,ni)
+  branch exists rows(ns,no_,nn,nonempty_axes,ni) empty(no_,nn,nonempty_axes,ni)
 block empty(eo:mutbuf,en:usize,ed:usize,ei:usize)
   empty_tag:u64 = const() {"value":25769803776}
   empty_axis:u64 = int.cast(ed) {"mode":"checked"}
@@ -353,8 +353,8 @@ block row(bs:readbuf,bo:mutbuf,bn:usize,bd:usize,bi:usize)
   step:usize = const() {"value":1}
   next:usize = int.add.checked(bi,step)
   branch row_ok rows(bs,bo,bn,bd,next) row_error(bo,row_code,bi)
-block row_error(fo:mutbuf,fcode:u64,fi:usize)
-  _ = call(fo,fcode,fi,fi) {"function":"error"}
+block row_error(failure_output:mutbuf,fcode:u64,fi:usize)
+  _ = call(failure_output,fcode,fi,fi) {"function":"error"}
   ret()
 block done(do_:mutbuf,dn:usize)
   p32:usize = const() {"value":32}
