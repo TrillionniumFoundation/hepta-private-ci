@@ -1,0 +1,57 @@
+{
+  "scope": "Arithmetic on published stored summary only; not independent per-state audit; design worlds only",
+  "rows": [
+    {
+      "law": "independent",
+      "BP4_design128_gain_vs_P": 0.02038272142201713,
+      "A3_design128_gain_vs_P": 0.02304104940117901,
+      "BP4_old33_gain_vs_P": 0.059310037058936484,
+      "A3_old33_gain_vs_P": 0.04697042644978871,
+      "BP4_uniform161_gain_vs_P": 0.028361612204739733,
+      "A3_uniform161_gain_vs_P": 0.027945828547788452,
+      "BP4_minus_A3_uniform161": 0.00041578365695127753,
+      "BP4_all_states_below_P": 572,
+      "A3_all_states_below_P": 449
+    },
+    {
+      "law": "learned",
+      "BP4_design128_gain_vs_P": 0.021369365003790455,
+      "A3_design128_gain_vs_P": 0.02416487468969325,
+      "BP4_old33_gain_vs_P": 0.05746838036549726,
+      "A3_old33_gain_vs_P": 0.04594129714378623,
+      "BP4_uniform161_gain_vs_P": 0.028768542065506757,
+      "A3_uniform161_gain_vs_P": 0.028628365006370695,
+      "BP4_minus_A3_uniform161": 0.00014017705913606297,
+      "BP4_all_states_below_P": 542,
+      "A3_all_states_below_P": 432
+    }
+  ],
+  "head_norm_ratio_BP4_over_A3": 5.243422921354227,
+  "BP4_minimum_actual_selected_margin_approx": 0.00006120197231440638,
+  "trainer_internal_wall_seconds": 37.63214212702587,
+  "trainer_process_elapsed_seconds": 146.66735203238204,
+  "supervisor_wall_seconds": 479.32025600783527,
+  "cost": {
+    "total_original_Actor_calls": 500031,
+    "baseline_Actor": 142866,
+    "BP_candidate_Actor": 285732,
+    "A3_Actor": 71433,
+    "total_fresh_value_passes": 1610,
+    "total_fresh_value_updates": 714330,
+    "completed_optimizer_steps": 8192,
+    "training_backward_calls": 8192,
+    "probe_backward_calls": 4,
+    "solver_calls": 0,
+    "new_worlds": 0,
+    "new_entropy": 0,
+    "new_alpha": 0
+  },
+  "root_failures_per_law": [
+    88,
+    18,
+    4,
+    0
+  ],
+  "source_commit": "52461a4b75ce87be986125d994ddaeea03df5fca",
+  "source_directory": "qualification/wsp_fit53_matched161_autograd_20261217_2a7_v2/observed_result"
+}
