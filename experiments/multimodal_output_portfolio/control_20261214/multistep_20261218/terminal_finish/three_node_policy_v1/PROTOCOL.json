@@ -1,0 +1,242 @@
+{
+  "schema": "hepta.three-node-known-counterfactual-policy.v1",
+  "status": "Static review candidate. No quality scalar calculation, ridge fit, new-eight read or model execution has occurred.",
+  "source_files": [
+    {
+      "name": "DESIGN_ZH.md",
+      "bytes": 9786,
+      "lines": 125,
+      "sha256": "1272b1cc80fe1e704dbc41e8eab7be1f033eea359bbe52ddd72044220b6b5237",
+      "git_blob": "823589c1fc03a4440a3ed8cc4ef1ba371e6c1e5d"
+    },
+    {
+      "name": "OLD_DATA.json",
+      "bytes": 4707,
+      "lines": 81,
+      "sha256": "9bcf48f77e80ed12b7bae26125d1b80264b56d848ce501f36625d0cd230a88f0",
+      "git_blob": "92ef7f91b28397bbfda389133cb4bac5993473de"
+    },
+    {
+      "name": "STATIC_DATA_SCHEMA.json",
+      "bytes": 1135,
+      "lines": 31,
+      "sha256": "119d6d033866338c594c63ebc53be93f2facdbc685780ee222555bccc7d2606b",
+      "git_blob": "a031d9d2b535c8709bab3ac2eebfcfabab3fb92c"
+    },
+    {
+      "name": "development_data.py",
+      "bytes": 4114,
+      "lines": 73,
+      "sha256": "99734c6e4c07868ececf8432da65f58cd04ce13fdbe45666fc0678bccb3192d1",
+      "git_blob": "e495b37c85c7b1becb5881682b05cd3a3faa3e9c"
+    },
+    {
+      "name": "development_quality.py",
+      "bytes": 1088,
+      "lines": 22,
+      "sha256": "5d225d34be5a7c87f332fd58a3f666a44c5cfa11ab19bb59184271869c01386a",
+      "git_blob": "dd4e163c60a9e71d513143130b8a18ab2d0e11a6"
+    },
+    {
+      "name": "fit_heads.py",
+      "bytes": 3770,
+      "lines": 71,
+      "sha256": "0a8a4574d1e40d406a43c68c9b8a21a19f6e20904be42c852946d01b0a2d0367",
+      "git_blob": "45b1298433a2213cf59f4a8620c2fcf48d30bc40"
+    },
+    {
+      "name": "observables.py",
+      "bytes": 1357,
+      "lines": 37,
+      "sha256": "da6c6e8c06082d3c691f72e9042aa830dfa1cf0e3e5ec19cad287030cf8ac8c6",
+      "git_blob": "7ef2deb93ad4e93a32ddc935e2d8c477a2d4ead6"
+    },
+    {
+      "name": "policy.py",
+      "bytes": 2406,
+      "lines": 53,
+      "sha256": "12b5049e3884e3e3944a06932b3cacfa95a0a9432d8b7553f20ddf7710be4c85",
+      "git_blob": "facf239fc59e6571bdc9bc1ed20e81870ec4cb17"
+    },
+    {
+      "name": "policy_math.py",
+      "bytes": 1902,
+      "lines": 58,
+      "sha256": "e5c733b1cf114f95d9cecc9f6f810c8b9c9c30320d299513598fb974715127b5",
+      "git_blob": "1aa4894f362f4e540bc4c3910220f5666e516f56"
+    }
+  ],
+  "objective": {
+    "quality": "mean_8[0.5/(1+standardized_mse_i)+0.25*(1+clip(raw_target_cosine_i,-1,1))]",
+    "alpha": 0.5,
+    "undefined_quality": "reject the complete record",
+    "cosine_roundoff_admission": 2e-12,
+    "quality_range": [
+      0,
+      1
+    ],
+    "risk_unit": "one whole batch/cohort return",
+    "initial_eta": [
+      0,
+      0.125,
+      1,
+      2
+    ],
+    "root_budget_batch_nfe": [
+      2,
+      4,
+      16
+    ],
+    "kappa": "log(2)/32",
+    "running_utility_rate": "1/256",
+    "clock_discount": "D(c)=exp(-kappa*c)",
+    "running_reward": "r(c)=-(1/256)*(1-D(c))/kappa",
+    "payment": "running utility cost throughout compute interval; terminal q paid after actual FINISH completion",
+    "risk_transition": "eta_next=eta*D(actual_increment)",
+    "budget_transition": "B_next=B-actual_increment; no discount"
+  },
+  "actions": [
+    {
+      "node": 0,
+      "finish_cost": 2,
+      "continue_to": 1,
+      "continue_cost": 2,
+      "minimum_continue_budget": 4,
+      "horizon": 3
+    },
+    {
+      "node": 1,
+      "finish_cost": 2,
+      "continue_to": 7,
+      "continue_cost": 12,
+      "minimum_continue_budget": 14,
+      "horizon": 2
+    },
+    {
+      "node": 7,
+      "finish_cost": 2,
+      "continue_to": null,
+      "horizon": 1
+    }
+  ],
+  "observation": {
+    "geometry": [
+      8,
+      1,
+      768
+    ],
+    "dtype": "float32",
+    "inputs": [
+      "current accepted state_x",
+      "context_c",
+      "initial_noise_z"
+    ],
+    "statistics": [
+      "mean(state_x^2)",
+      "mean((state_x-initial_noise_z)^2)",
+      "mean(context_c^2)"
+    ],
+    "squash": "e/(1+e)",
+    "sum": "binary64 scalar math.fsum",
+    "features": "tensor([1,z_x,z_move,z_c],[1,eta-1,2*(eta-1)^2-1])",
+    "feature_count": 12,
+    "excluded": [
+      "target features or images",
+      "terminal outputs or scores",
+      "future prefix",
+      "seed or context/posterior labels",
+      "unpaid velocity"
+    ],
+    "k0_alias": "Matched and cyclically shifted contexts have identical current feature statistics; this is a declared information restriction."
+  },
+  "fit": {
+    "development_contents": 8,
+    "development_batches": 1,
+    "cohorts": 12,
+    "risk_nodes": 64,
+    "risk_grid": "1+cos(pi*(2*j+1)/128), j=0..63",
+    "weighting": "equal cohort-risk rows",
+    "ridge": 0.001,
+    "unpenalized_coefficient": 0,
+    "solve": "np.linalg.lstsq augmented ridge design; no matrix inverse",
+    "solve_calls": 2,
+    "head1_columns": [
+      "FINISH1",
+      "continue12_FINISH7"
+    ],
+    "head0_columns": [
+      "FINISH0",
+      "continue_short_budget",
+      "continue_full_budget"
+    ],
+    "root_full_target": "Freeze pi1; use each paired cohort's actually selected terminal counterfactual, at child eta=root_eta*D(2). Never substitute a critic prediction as realized return.",
+    "head_routing": "short for root B in [4,15]; full for B=16; they are never competing extra actions",
+    "ties": "exact projected-score ties choose FINISH",
+    "projection": "[-1/8,min(1,15/(16*eta))], eta0 upper1; Fraction downward cap",
+    "backbone_calls": 0,
+    "autodiff_steps": 0,
+    "hyperparameter_searches": 0,
+    "in_sample_warning": "Same development records choose child policy and train root. No unbiasedness or cross-fitting claim.",
+    "accept_all_stop": true
+  },
+  "separation": {
+    "training_binding": "OLD_DATA.json; no substitutions",
+    "source_parameters_coefficients_freeze": "before any scoring of new-eight decoder outputs",
+    "policy_input_pack": "context/noise and separate per-node observations only",
+    "future_observation": "read only after this policy selects preceding continue",
+    "decision_freeze": "all 144 cohort-budget-eta decisions with input/source/coefficient hashes, before quality scorer",
+    "quality_stage": "separate process with new targets and terminal outputs, after decision manifest",
+    "new_content_admission": "no shared raw/decoded/preprocessed identities or source-content group with old eight",
+    "collector_revision": "snapshot sequence is not authoritative owner revision; never reconstruct budget"
+  },
+  "evaluation": {
+    "cohorts": 12,
+    "policy_rollouts": 144,
+    "seed_groups": 4,
+    "seeds_per_group": 3,
+    "summary_cells": 48,
+    "full_reporting": true,
+    "grouping": "posterior/context separate; CE across three complete batch returns",
+    "constant_baselines": [
+      "FINISH0 cost2",
+      "continue1_FINISH1 cost4",
+      "continue1_continue7_FINISH7 cost16"
+    ],
+    "oracle": "optional prespecified hindsight best feasible path, explicitly undeployable",
+    "actual_experiment_batch_nfe": 624,
+    "actual_experiment_sample_nfe": 4992,
+    "selected_path_nfe": [
+      2,
+      4,
+      16
+    ],
+    "cost_distinction": "Selected paths are offline counterfactual accounting, not refunds or actual total model work saved."
+  },
+  "verification": {
+    "direct_return_oracle": "Independent 70-digit Decimal full selected-path R and g_eta; compare all saved training targets and later policy returns",
+    "prospective_scalar_tolerance": 2e-12,
+    "ridge_normal_residual_tolerance": 1e-10,
+    "source_and_data_identity": "before and after",
+    "no_posthoc_tolerance_changes": true,
+    "full_failure_preservation": true
+  },
+  "runtime_proposal": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "blas_threads": 1,
+    "wall_seconds": 90,
+    "cpu_seconds": 60,
+    "address_space_bytes": 1073741824,
+    "execution": "A separate once wrapper and independent-reader source must be reviewed/frozen before authorization."
+  },
+  "claims": {
+    "closed": "Concrete whole-batch conditional U targets, compute discount/risk clock, physical feasible actions, old-only fixed linear-head interface.",
+    "open": [
+      "unknown quality conditional law",
+      "feature sufficiency and aliasing",
+      "new-content statistical error",
+      "general simultaneous portfolio allocation",
+      "backbone parameter training"
+    ]
+  }
+}

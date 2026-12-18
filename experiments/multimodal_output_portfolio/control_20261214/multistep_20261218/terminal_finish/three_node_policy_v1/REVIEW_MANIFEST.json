@@ -1,0 +1,105 @@
+{
+  "schema": "hepta.three-node-static-review-manifest.v1",
+  "repository_directory": "experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/terminal_finish/three_node_policy_v1",
+  "source_files": [
+    {
+      "name": "DESIGN_ZH.md",
+      "bytes": 9786,
+      "lines": 125,
+      "sha256": "1272b1cc80fe1e704dbc41e8eab7be1f033eea359bbe52ddd72044220b6b5237",
+      "git_blob": "823589c1fc03a4440a3ed8cc4ef1ba371e6c1e5d"
+    },
+    {
+      "name": "OLD_DATA.json",
+      "bytes": 4707,
+      "lines": 81,
+      "sha256": "9bcf48f77e80ed12b7bae26125d1b80264b56d848ce501f36625d0cd230a88f0",
+      "git_blob": "92ef7f91b28397bbfda389133cb4bac5993473de"
+    },
+    {
+      "name": "PROTOCOL.json",
+      "bytes": 8285,
+      "lines": 242,
+      "sha256": "213a6f8003f87093aaef969558db5b489b97619df9418fca1469406de0aa11dd",
+      "git_blob": "e0e88547f20ac0bf30e39c7e049c43ff5b38e245"
+    },
+    {
+      "name": "STATIC_DATA_SCHEMA.json",
+      "bytes": 1135,
+      "lines": 31,
+      "sha256": "119d6d033866338c594c63ebc53be93f2facdbc685780ee222555bccc7d2606b",
+      "git_blob": "a031d9d2b535c8709bab3ac2eebfcfabab3fb92c"
+    },
+    {
+      "name": "development_data.py",
+      "bytes": 4114,
+      "lines": 73,
+      "sha256": "99734c6e4c07868ececf8432da65f58cd04ce13fdbe45666fc0678bccb3192d1",
+      "git_blob": "e495b37c85c7b1becb5881682b05cd3a3faa3e9c"
+    },
+    {
+      "name": "development_quality.py",
+      "bytes": 1088,
+      "lines": 22,
+      "sha256": "5d225d34be5a7c87f332fd58a3f666a44c5cfa11ab19bb59184271869c01386a",
+      "git_blob": "dd4e163c60a9e71d513143130b8a18ab2d0e11a6"
+    },
+    {
+      "name": "fit_heads.py",
+      "bytes": 3770,
+      "lines": 71,
+      "sha256": "0a8a4574d1e40d406a43c68c9b8a21a19f6e20904be42c852946d01b0a2d0367",
+      "git_blob": "45b1298433a2213cf59f4a8620c2fcf48d30bc40"
+    },
+    {
+      "name": "observables.py",
+      "bytes": 1357,
+      "lines": 37,
+      "sha256": "da6c6e8c06082d3c691f72e9042aa830dfa1cf0e3e5ec19cad287030cf8ac8c6",
+      "git_blob": "7ef2deb93ad4e93a32ddc935e2d8c477a2d4ead6"
+    },
+    {
+      "name": "policy.py",
+      "bytes": 2406,
+      "lines": 53,
+      "sha256": "12b5049e3884e3e3944a06932b3cacfa95a0a9432d8b7553f20ddf7710be4c85",
+      "git_blob": "facf239fc59e6571bdc9bc1ed20e81870ec4cb17"
+    },
+    {
+      "name": "policy_math.py",
+      "bytes": 1902,
+      "lines": 58,
+      "sha256": "e5c733b1cf114f95d9cecc9f6f810c8b9c9c30320d299513598fb974715127b5",
+      "git_blob": "1aa4894f362f4e540bc4c3910220f5666e516f56"
+    }
+  ],
+  "static_only": true,
+  "quality_scalars_computed": 0,
+  "ridge_solves_executed": 0,
+  "model_calls": 0,
+  "new_eight_reads": 0,
+  "read_only_data_schema_admission": "STATIC_DATA_SCHEMA.json: twelve old cohorts, twenty-four old prefix NPZs, 108 quality members, no q or fit.",
+  "suggested_source_stages": [
+    [
+      "policy_math.py",
+      "observables.py",
+      "policy.py",
+      "fit_heads.py",
+      "development_data.py",
+      "development_quality.py",
+      "OLD_DATA.json",
+      "STATIC_DATA_SCHEMA.json"
+    ],
+    [
+      "DESIGN_ZH.md",
+      "PROTOCOL.json"
+    ]
+  ],
+  "remaining_before_execution": [
+    "Root review and publication",
+    "A create-only once wrapper and independent Decimal/full-path audit source",
+    "Explicit once authorization",
+    "Final frozen coefficient identity before any new-eight scoring"
+  ],
+  "code_interface": "development_data.load(source_directory); fit_heads.fit(episodes) -> (head0,head1,full_training_record); policy.decide(...) consumes present observations only."
+}
