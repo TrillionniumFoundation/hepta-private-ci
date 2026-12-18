@@ -1,0 +1,81 @@
+{
+  "schema": "epic16-original-target-contract-correction-v1",
+  "candidate_executed": false,
+  "ast_import_performed": false,
+  "source_comparison_only": true,
+  "normative_document": {
+    "git_blob": "2e045f18b4221908e2aed324526cf4a88316e720",
+    "sections": [
+      "3",
+      "4"
+    ]
+  },
+  "old_source_manifest": "e671aab942781af0747eb3606d264dcf3c266df3",
+  "new_source_manifest": "f2458b87f26bd76ca66314166364bca6a91dbf3a",
+  "old_status": "unexecuted target-conflicting draft; not a passing candidate",
+  "source_exact_reconstruction": {
+    "media": true,
+    "prepare": true
+  },
+  "unchanged": [
+    {
+      "path": "epic_bank_support.py",
+      "git_blob": "596b95927f701b6469535990a843d64197625f70"
+    },
+    {
+      "path": "encode_epic64.py",
+      "git_blob": "22249997742a955bb436b7a5866dda7aed898759"
+    },
+    {
+      "path": "neural_media_codecs.py",
+      "git_blob": "7f2c83f45169bc53bdc63029402d00bc070f9ceb"
+    }
+  ],
+  "media_edits": [
+    {
+      "label": "video selection and center-nearest source pixel indices",
+      "before_bytes": 3231,
+      "before_sha256": "b7331e07de92eb2ac27b8c34c63e5720810e2bc0e980775a0261627eaeb51547",
+      "after_bytes": 4511,
+      "after_sha256": "d137307e41d0f12107f1e0c9ec0aef0faa7bc7a5c80bbbf360d7304caa1b399a"
+    },
+    {
+      "label": "audio adjacent interpolation and original PCM32767",
+      "before_bytes": 3279,
+      "before_sha256": "0c80086f7bc15e8bf24a2689ea9056e1a2fa77faf0ff0f534a8e81ee0d9e2d54",
+      "after_bytes": 5046,
+      "after_sha256": "3cb45b00333fb75e37408f4b0f8703fce4e547b696e1d034945c1b6e9c1558a5"
+    },
+    {
+      "label": "finite mono result",
+      "before_bytes": 31,
+      "before_sha256": "4f60b668e4b70e64e6652bb820cfaef4fc93f37e26edab9be750226e91ea9b66",
+      "after_bytes": 187,
+      "after_sha256": "9e5b0c834ad591a7783368bab63fde8bd8bd257e491fb7436c24e0f4efef725f"
+    },
+    {
+      "label": "remove unused Image argument from extract",
+      "before_bytes": 52,
+      "before_sha256": "d7872dd2fb009c982e3399b56e10176332cf926d9f3d832bf431bc8321f6b540",
+      "after_bytes": 45,
+      "after_sha256": "f159c8a8f08ff1de3e17668cd6b9d9e505f732859451d63047c41b4675709045"
+    },
+    {
+      "label": "call video function without Image",
+      "before_bytes": 45,
+      "before_sha256": "3f58e53802579ebc6c6702a26c24225a0c656bab959a043680c9f77d571a5a60",
+      "after_bytes": 38,
+      "after_sha256": "d8671bd68e3dd515af3bccd6acbb897c43d8abd4ec172e621514d86151b100c4"
+    }
+  ],
+  "resource_domain_changed": false,
+  "output_caps_changed": false,
+  "packet_selection_window_damage_changed": false,
+  "latest_media_status": "ROOT reports original GET deadline failure with three complete files; no P/E admission",
+  "limits": [
+    "timestamps and weights reconstructible, source PCM numerical arrays retained only as hashes plus original videos",
+    "FFmpeg actual frame duration required; no duration/fps or nearest fallback",
+    "F64 conversion/interpolation not a rigorous rounding enclosure",
+    "future complete transport closure must be separately reviewed; current failed GET rejected"
+  ]
+}
