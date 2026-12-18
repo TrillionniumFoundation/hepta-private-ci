@@ -1,0 +1,41 @@
+{
+  "schema": "terminal-action-independent-static-review-v1",
+  "reviewed_utc": "2026-12-18 09:49:46 UTC",
+  "reviewer": "law_derivatives",
+  "review_kind": "read-only source and contract review; no numerical or model execution",
+  "source_commit": "5a5f5233ede3fd57b75df5cc5a190e46d9804f19",
+  "outcome": "no_blocking_finding_for_registered_48_case_counterfactual_experiment",
+  "requested_sources": {
+    "terminal_action.py": "1e57def735bc50a9c945b831bd14a779eef18032",
+    "run_finish.py": "cdd1549163baf8c65370bc76886cea6c2bdeec16",
+    "finish_runtime.py": "c1cee750c6cc2f37e4a6866fd62003f630a4390a",
+    "PROTOCOL.json": "f15103855a1171db7c88e26f4fb5c3c55195184b",
+    "DESIGN_ZH.md": "e1cf8c4fd084b68694952f88e5d14dae6126b82d"
+  },
+  "additional_primary_sources": {
+    "prefix_cursor.py": "764dce2d039e41249d0b403cb08f64d840a6a2de:experiments/multimodal_output_portfolio/control/real_backbone/muni_natural_features/shared_prefix_20261218/prefix_cursor.py",
+    "quality_components.py": "1b61738753f7738f0b7c263694757be2267faa2f",
+    "upstream/flow.py": "1a159225ca2c8322f024a24d00e5d55afc52e662",
+    "finish_metrics.py": "36fc044ea3ea6d67d102711dc7765f2ae5571c6c"
+  },
+  "checks": [
+    "Upstream Euler step evaluates velocity at the current prefix; u_next enters the final d_tau update. Its two model input events therefore should match the next pair in the saved 25-step trace.",
+    "At k=0 the same initial state, u=0 and endpoint u=1 produce the old one-step endpoint regardless of sampler.steps=25; step() itself does not use sampler.steps. At k=25 terminal_output() is the old completed endpoint and performs no model calls.",
+    "k=1 and k=7 register explicit new endpoint actions. Intermediate latent is not labeled terminal; endpoint approximation quality remains an empirical output without a pass/fail improvement threshold.",
+    "The action reserves two new calls for k<25 and zero at k=25. Four path budgets 2,4,16,50 include inherited prefix work; insufficient budgets are rejected before a model forward.",
+    "The attempted finish object closes before model work; actual entered/completed/MAC counts update in finally. The runner records its attempted row before finish and retains the exception receipt.",
+    "The updated 1e57def core clones the delivered output before setting complete=true, so a failed output copy cannot leave a falsely completed receipt.",
+    "A cloned prefix state goes into the sampler; the entire cursor and prefix hash are rechecked. Output dtype/device/shape/finite gates precede completion.",
+    "Twelve fixed contexts/noises times four terminal choices produce 48 prospective cases. Twelve times three times two gives 72 new decoder calls, 576 sample NFE and 39522926592 Linear MAC under the inherited meter convention.",
+    "Targets enter only after the fixed action is complete in frozen descriptive metrics. All quality outcomes are retained.",
+    "Admission binds original source/assets and exact dependency environment, 75 decoder tensors and model/sampler AST identities. Q.load_muni constructs and loads encoder weights but does not perform encoder forward calls.",
+    "The post-run ledger and model/RNG checks retain actual new work separately from the 600-call prefix acquisition. Flow clock and inherited calls are not labeled new wall/CPU work."
+  ],
+  "scope_limits": [
+    "The single-use latch belongs to one TerminalAction object; the design explicitly excludes a global cross-object or cross-process budget-consumption registry. Rewrapping or restoring is another counterfactual candidate.",
+    "The protocol covers image-feature endpoint estimates, not pixels or other output modalities, learned adaptive stopping, policy generalization, or an equal-compute quality advantage.",
+    "Static review does not establish the prospective 48/72/24 numerical acceptance results."
+  ],
+  "source_mutations": false,
+  "numerical_runs": false
+}
