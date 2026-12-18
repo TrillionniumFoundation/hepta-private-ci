@@ -619,7 +619,7 @@ impl RetainedPortFixture {
                 reservation_valid_until_ms: 3_500,
             },
         )?;
-        let mut owner = DurableInferenceControl::open(&root.path().join("control.wal"), 8)?;
+        let mut owner = DurableInferenceControl::open(root.path().join("control.wal"), 8)?;
         owner.reserve_neuron_feature(NOW, binding)?;
         Ok(Self {
             owner,
