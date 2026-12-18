@@ -39,7 +39,10 @@ fn manifest_only_runfiles_resolve_the_exact_helper_with_spaces_in_physical_path(
         );
         assert!(
             runfiles
-                .rlocation_from("codex-windows-sandbox-setup.exe", /*source_repo*/ "_main")
+                .rlocation_from(
+                    "codex-windows-sandbox-setup.exe",
+                    /*source_repo*/ "_main"
+                )
                 .is_none()
         );
         assert!(
