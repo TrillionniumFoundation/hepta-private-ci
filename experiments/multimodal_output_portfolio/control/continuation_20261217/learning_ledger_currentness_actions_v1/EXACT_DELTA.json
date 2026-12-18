@@ -1,0 +1,240 @@
+{
+  "schema": "hepta.learning-ledger-currentness.gate.static-delta.v1",
+  "status": "UNEXECUTED_CANDIDATE",
+  "base_helper": "e75848173a82f1e192028e927f0c948e00ac5d1c",
+  "new_helper": "2bd934613bca5041042fc0657305b508b458606c",
+  "helper_substitutions": [
+    {
+      "old": "\"\"\"One fixed NDU package test -> scoped fix -> format with original evidence.\"\"\"",
+      "new": "\"\"\"One fixed learning-ledger package test -> scoped fix -> format with original evidence.\"\"\"",
+      "occurrences": 1
+    },
+    {
+      "old": "SOURCE = \"f3b3d4af1a654c05d3f1f90d94bd9f602e016aed\"",
+      "new": "SOURCE = \"4989800740e6e2935a5f4c2c3973fa960e23717c\"",
+      "occurrences": 1
+    },
+    {
+      "old": "TREE = \"930924be291180f99b3cc2df3ae3ad77affcb952\"",
+      "new": "TREE = \"fb4dc3e4633a357f8d963f990d8edb15192cc1ab\"",
+      "occurrences": 1
+    },
+    {
+      "old": "BASE = \"497f712bc1a73819bac4778a173991b1163459ce\"",
+      "new": "BASE = \"f60f82132080aec361d4d1c40734c493c015d8c0\"",
+      "occurrences": 1
+    },
+    {
+      "old": "ndu_scalarization_actions_v1",
+      "new": "learning_ledger_currentness_actions_v1",
+      "occurrences": 1
+    },
+    {
+      "old": "ndu-scalarization-engineering-v1.yml",
+      "new": "ndu-learning-ledger-currentness-engineering-v1.yml",
+      "occurrences": 1
+    },
+    {
+      "old": "run_ndu_scalarization_ci.py",
+      "new": "run_learning_ledger_currentness_ci.py",
+      "occurrences": 2
+    },
+    {
+      "old": "hepta.ndu-scalarization.actions",
+      "new": "hepta.learning-ledger-currentness.actions",
+      "occurrences": 2
+    },
+    {
+      "old": "RUST_PINS = {\n    \"codex-rs/hepta-ndu/src/evaluator.rs\": \"12cb16fb406350fc9a91024855d170af7dcd690e\",\n    \"codex-rs/hepta-ndu/src/evaluator_tests.rs\": \"192a5947d33ec4d3eb618aa3471a2a72120df3c9\",\n    \"codex-rs/hepta-ndu/src/owner.rs\": \"1796ecb3ab677f69d9e1cfaa2917b290fd24a7aa\",\n    \"codex-rs/hepta-ndu/src/owner_tests.rs\": \"8d676c8f96d9b90c271b0aa3a5fdf5742f32ce72\",\n    \"codex-rs/hepta-ndu/src/scoring.rs\": \"0d7be0b8a5731013cbe8bc0265889e652e35f2fd\",\n}\nPACKAGES = (\"codex-hepta-ndu\",)\nREQUIRED_TESTS = (\n    \"evaluator::tests::invalid_scalarization_is_rejected_for_every_frontier_shape\",\n    \"owner::tests::owner_rejects_invalid_scalarization_before_opening_projection_store\",\n)",
+      "new": "RUST_PINS = {\n    \"codex-rs/hepta-learning-ledger/src/production.rs\": \"d3e1c333a252a995b65872be90696882e92a6dd0\",\n    \"codex-rs/hepta-learning-ledger/src/production_dataset_currentness.rs\": \"e1bbff7d2fa60751dfe32ae3f13d928dd5168778\",\n    \"codex-rs/hepta-learning-ledger/src/production_tests.rs\": \"db28d50203f71b04f0a4c7e9e6fcbdad8c59a175\",\n    \"codex-rs/hepta-learning-ledger/src/dataset_currentness_tests.rs\": \"50278ad12ddfa5b403e54b344ea6e36acbdb8cc4\",\n}\nPACKAGES = (\"codex-hepta-learning-ledger\",)\nREQUIRED_TESTS = (\n    \"production::tests::dataset_currentness_tests::dataset_use_waits_for_exact_acknowledgement_and_recovers_without_reappend\",\n    \"production::tests::dataset_currentness_tests::acknowledged_correction_still_invalidates_the_old_dataset_after_recovery\",\n)",
+      "occurrences": 1
+    },
+    {
+      "old": "len(cfg[\"pins\"]) == 70 and len({p[\"path\"] for p in cfg[\"pins\"]}) == 70 and len(cfg[\"changed_rust\"]) == 5",
+      "new": "len(cfg[\"pins\"]) == 64 and len({p[\"path\"] for p in cfg[\"pins\"]}) == 64 and len(cfg[\"changed_rust\"]) == 4",
+      "occurrences": 1
+    },
+    {
+      "old": "70 unique pins and five scalarization Rust paths",
+      "new": "64 unique pins and four currentness Rust paths",
+      "occurrences": 1
+    },
+    {
+      "old": "frozen five scalarization source identities",
+      "new": "frozen four currentness source identities",
+      "occurrences": 1
+    },
+    {
+      "old": "exact five changed scalarization Rust sources",
+      "new": "exact four changed currentness Rust sources",
+      "occurrences": 1
+    },
+    {
+      "old": "the five scalarization Rust source scope",
+      "new": "the four currentness Rust source scope",
+      "occurrences": 2
+    }
+  ],
+  "base_workflow": "fe6b89843da5accab201db73a9360adbb91c31d9",
+  "new_workflow": "08e969db352186826c9b285ee23fe56c7ab6e791",
+  "workflow_substitutions": [
+    {
+      "old": "name: NDU scalarization configuration test fix and format",
+      "new": "name: Learning ledger dataset currentness test fix and format",
+      "occurrences": 1
+    },
+    {
+      "old": "ndu_scalarization_actions_v1",
+      "new": "learning_ledger_currentness_actions_v1",
+      "occurrences": 3
+    },
+    {
+      "old": "ndu-scalarization-engineering",
+      "new": "ndu-learning-ledger-currentness-engineering",
+      "occurrences": 5
+    },
+    {
+      "old": "  ndu-crate:",
+      "new": "  ledger-crate:",
+      "occurrences": 1
+    },
+    {
+      "old": "f3b3d4af1a654c05d3f1f90d94bd9f602e016aed",
+      "new": "4989800740e6e2935a5f4c2c3973fa960e23717c",
+      "occurrences": 2
+    },
+    {
+      "old": "497f712bc1a73819bac4778a173991b1163459ce",
+      "new": "f60f82132080aec361d4d1c40734c493c015d8c0",
+      "occurrences": 1
+    },
+    {
+      "old": "Run the full NDU package then scoped fix and format",
+      "new": "Run the whole learning ledger package then scoped fix and format",
+      "occurrences": 1
+    },
+    {
+      "old": "run_ndu_scalarization_ci.py",
+      "new": "run_learning_ledger_currentness_ci.py",
+      "occurrences": 1
+    }
+  ],
+  "forward_and_inverse_text_replay_exact": true,
+  "unchanged_functions": [
+    {
+      "name": "need",
+      "identical": true,
+      "sha256": "f84eba4fbe9c9f241b68c2185d67c80d4701cc83d491a1de62b87f2d3cb009df",
+      "bytes": 73
+    },
+    {
+      "name": "identity",
+      "identical": true,
+      "sha256": "33dca42dd4b7e7aa2d33b670ed9b329510dfd11dd78c11f807e4555a74f33203",
+      "bytes": 192
+    },
+    {
+      "name": "identity_file",
+      "identical": true,
+      "sha256": "aafc8bc8daa4dc98bb28c6226f8afbffe5c870fd8e9c5a28c145a93631e08753",
+      "bytes": 494
+    },
+    {
+      "name": "protected_lines",
+      "identical": true,
+      "sha256": "540e2190d373c79706e2f24335daeab123f2d23827498f7b18be8e0047388ca2",
+      "bytes": 223
+    },
+    {
+      "name": "owned",
+      "identical": true,
+      "sha256": "aa116afc699587e7d596dafd11dbeb3d7f91fd6204fbd9af4974fbd8b184d561",
+      "bytes": 517
+    },
+    {
+      "name": "save",
+      "identical": true,
+      "sha256": "b2073d5c1ae8b1b3023f14d50ff7563a9854d8b48cb2c99e51c87156cd18c95e",
+      "bytes": 321
+    },
+    {
+      "name": "save_json",
+      "identical": true,
+      "sha256": "9198c8934fa6ceb7c5b8cf8d8d467c7d59ceb775ed8dfed504ab45895cdd0961",
+      "bytes": 131
+    },
+    {
+      "name": "absent",
+      "identical": true,
+      "sha256": "3a7a3aa274503846a09c649dc4993f6569a87cc14b747ea053620ac6aae49e10",
+      "bytes": 150
+    },
+    {
+      "name": "cleanup",
+      "identical": true,
+      "sha256": "666759acbbba389442f3e2f27bbd28ea7b6b30b95606c2724509ff59d80a0a83",
+      "bytes": 875
+    },
+    {
+      "name": "run",
+      "identical": true,
+      "sha256": "68bb81ff6b1dce3fa49257f8d9f7abe89631f939936601ceb43c90fd467490dc",
+      "bytes": 2359
+    },
+    {
+      "name": "git",
+      "identical": true,
+      "sha256": "e681f6bdae4adab16ab865bf208cf38faa9d184028cf3f81d40062b49e5eddd6",
+      "bytes": 207
+    },
+    {
+      "name": "text",
+      "identical": true,
+      "sha256": "8db20f0dafb2d93f662616f20dcef9d023a21bf5110ac00443a45517ed902938",
+      "bytes": 60
+    },
+    {
+      "name": "snapshot",
+      "identical": true,
+      "sha256": "66124f51f027dde6a446ffc0580c8fe3c8aba82af79687a1fcc9d3023b089fd5",
+      "bytes": 2882
+    },
+    {
+      "name": "retain_junit_original",
+      "identical": true,
+      "sha256": "00f5089dc20d5754afa5e7ec65b297f1a9d7430ca38a17ff9207de94fad0f26e",
+      "bytes": 772
+    },
+    {
+      "name": "retain_junit",
+      "identical": true,
+      "sha256": "778209465497ab14fcd04995030a141416fce2aa66d28240ca1ebdebde3961f7",
+      "bytes": 1022
+    },
+    {
+      "name": "interrupted",
+      "identical": true,
+      "sha256": "5dc3893937d57574a089113d52d7abf0280503465a485fe6853aea38c806eb90",
+      "bytes": 94
+    }
+  ],
+  "source_binding": {
+    "source_commit": "4989800740e6e2935a5f4c2c3973fa960e23717c",
+    "source_tree": "fb4dc3e4633a357f8d963f990d8edb15192cc1ab",
+    "base_commit": "f60f82132080aec361d4d1c40734c493c015d8c0"
+  },
+  "source_input_count": 64,
+  "source_input_bytes": 1220547,
+  "run_blob": "8cbc4044a5265835864748559c3a1cbdf9ff191e",
+  "source_semantic_audit_not_claimed_for_all_input_files": true,
+  "execution": {
+    "candidate_ast": false,
+    "candidate_import": false,
+    "rust_build": false,
+    "test": false,
+    "fix": false,
+    "fmt": false,
+    "h_call": false,
+    "refs": false
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "schema": "hepta.learning-ledger-currentness.actions.delivery.v1",
+  "status": "STATICALLY_REVIEWED_UNEXECUTED",
+  "source_binding": {
+    "source_commit": "4989800740e6e2935a5f4c2c3973fa960e23717c",
+    "source_tree": "fb4dc3e4633a357f8d963f990d8edb15192cc1ab",
+    "base_commit": "f60f82132080aec361d4d1c40734c493c015d8c0"
+  },
+  "workflow": ".github/workflows/ndu-learning-ledger-currentness-engineering-v1.yml",
+  "run_path": "experiments/multimodal_output_portfolio/control/continuation_20261217/learning_ledger_currentness_actions_v1/RUN_ACTIONS.json",
+  "only_root_may_publish_or_trigger": true,
+  "expected_normal_new_push_attempt": 1,
+  "expected_input_pins": 64,
+  "expected_input_bytes": 1220547,
+  "changed_rust": [
+    "codex-rs/hepta-learning-ledger/src/dataset_currentness_tests.rs",
+    "codex-rs/hepta-learning-ledger/src/production.rs",
+    "codex-rs/hepta-learning-ledger/src/production_dataset_currentness.rs",
+    "codex-rs/hepta-learning-ledger/src/production_tests.rs"
+  ],
+  "packages": [
+    "codex-hepta-learning-ledger"
+  ],
+  "required_tests": [
+    "production::tests::dataset_currentness_tests::dataset_use_waits_for_exact_acknowledgement_and_recovers_without_reappend",
+    "production::tests::dataset_currentness_tests::acknowledged_correction_still_invalidates_the_old_dataset_after_recovery"
+  ],
+  "existing_ignored_growth_test_unchanged": true,
+  "qualification_features_not_enabled": true,
+  "actual_test_count": null,
+  "build_codex_cli": false,
+  "build_codex_cli_reason": "Actual own source/test entry scan found current_exe subprocesses, not a separate codex binary requirement. Example git invocation is not a gate command.",
+  "limits": {
+    "job_minutes": 45,
+    "gate_minutes": 36,
+    "command_deadline_seconds": 2040,
+    "test_seconds": 1200,
+    "fix_seconds": 600,
+    "fmt_seconds": 120,
+    "cleanup_seconds": 2,
+    "final_capture_seconds": 90
+  },
+  "source_after_fix_fmt_tested": false,
+  "resource_scope": "single build/test threads; no physical memory or aggregate CPU limit claimed",
+  "static_verification": {
+    "helper_substitutions": 14,
+    "workflow_substitutions": 8,
+    "unchanged_functions": 16,
+    "bidirectional_text_replay_exact": true,
+    "all64_complete_source_bytes_sha_checked": true,
+    "source_semantic_review_not_claimed_for_all45_files": true,
+    "independent_peer": "6c0eecda381e72975f51a5eaee25a790547eab49"
+  },
+  "payload": [
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/learning_ledger_currentness_actions_v1/run_learning_ledger_currentness_ci.py",
+      "local_name": "run_learning_ledger_currentness_ci.py",
+      "git_blob": "2bd934613bca5041042fc0657305b508b458606c",
+      "bytes": 25395,
+      "sha256": "080ffa51ea9800176e357449db48dc8f45c4b488dacc9cc6a6ac87c53e9ed034",
+      "lines": 356
+    },
+    {
+      "path": ".github/workflows/ndu-learning-ledger-currentness-engineering-v1.yml",
+      "local_name": "ndu-learning-ledger-currentness-engineering-v1.yml",
+      "git_blob": "08e969db352186826c9b285ee23fe56c7ab6e791",
+      "bytes": 4786,
+      "sha256": "ba86542e9add929dee68b00f31e060ae2878f295daa5110b71df1832537c5322",
+      "lines": 114
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/learning_ledger_currentness_actions_v1/RUN_ACTIONS.json",
+      "local_name": "RUN_ACTIONS.json",
+      "git_blob": "8cbc4044a5265835864748559c3a1cbdf9ff191e",
+      "bytes": 17037,
+      "sha256": "d2d3c616d77c1309677e4b32039a8b8fff25e4994509891fbdde518c058caae8",
+      "lines": 419
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/learning_ledger_currentness_actions_v1/PROTOCOL_ZH.md",
+      "local_name": "PROTOCOL_ZH.md",
+      "git_blob": "0b8dafed7c69aa531a670251bd9051c25a87ae1c",
+      "bytes": 6431,
+      "sha256": "17b980ec2b7099357d01602944fdd49d37348502df895dd39547ff4cc6ddc6b6",
+      "lines": 73
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/learning_ledger_currentness_actions_v1/EXACT_DELTA.json",
+      "local_name": "EXACT_DELTA.json",
+      "git_blob": "71d80c7aaaa28b291f2c3ba260adb124fe617748",
+      "bytes": 8812,
+      "sha256": "071d7fc60cd8d332569d7888ee7aac4afe83c5273845867555c45d0d144baa18",
+      "lines": 240
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/learning_ledger_currentness_actions_v1/SOURCE_READING_SCOPE.json",
+      "local_name": "SOURCE_READING_SCOPE.json",
+      "git_blob": "5fa57648a9adce7092e6384c028ab30314fc5b6b",
+      "bytes": 25046,
+      "sha256": "c8871673ed13e068f539a4416aae96e55aa84e366c62e9cbc31fbb31990e45b3",
+      "lines": 586
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/learning_ledger_currentness_actions_v1/INDEPENDENT_PEER_ZH.md",
+      "local_name": "INDEPENDENT_PEER_ZH.md",
+      "git_blob": "6c0eecda381e72975f51a5eaee25a790547eab49",
+      "bytes": 3520,
+      "sha256": "1641b38881350ba61dc6c2431b01de51f707e5fd55b42d6edb847c0e3e923ea0",
+      "lines": 38
+    }
+  ],
+  "payload_bytes": 91027,
+  "payload_count": 7,
+  "local_root": "/dev/shm/hepta-ndu-repo-audit-publication/learning_ledger_currentness_actions_v1",
+  "execution": {
+    "AST": false,
+    "import": false,
+    "compile": false,
+    "test": false,
+    "fix": false,
+    "fmt": false,
+    "H": false,
+    "refs": false,
+    "dispatch": false
+  },
+  "root_next": "Fresh-check new paths and publish reviewed helper/workflow/protocol/metadata with one RUN push; collect original full logs/JUnit/stages/patch before any result claim."
+}
