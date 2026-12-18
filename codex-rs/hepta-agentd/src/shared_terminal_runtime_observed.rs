@@ -77,6 +77,9 @@ impl SharedTerminalRuntimeOwnerV1 {
                 attempt.reject_after_admission_change();
                 return Error::TerminalTableSettledAdmissionChangedV1 { attempt, receipt };
             }
+            Reply::TerminalAttemptHistoryV3(history) => {
+                return Error::TerminalAttemptHistoryAdmissionChangedV3(history);
+            }
             Reply::TerminalAttemptReadbackV1(receipt) => {
                 return Error::TerminalAttemptReadbackAdmissionChangedV1(receipt);
             }

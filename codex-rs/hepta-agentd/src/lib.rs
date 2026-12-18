@@ -108,6 +108,8 @@ pub use shared_terminal_runtime::SharedTerminalRuntimeRecoveryV1;
 pub use shared_terminal_runtime::SharedTerminalRuntimeReplyV1;
 pub use shared_terminal_runtime::SharedTerminalRuntimeRequestV1;
 pub use shared_terminal_runtime::SignedNativeTerminalOutcomeV1;
+pub use shared_terminal_runtime::TerminalAttemptCheckpointV3;
+pub use shared_terminal_runtime::TerminalAttemptHistoryV3;
 pub use shared_terminal_runtime::TerminalAttemptOpenV1;
 pub use shared_terminal_runtime::TerminalAttemptReadbackV1;
 pub use shared_terminal_runtime::TerminalAttemptStoreErrorV1;

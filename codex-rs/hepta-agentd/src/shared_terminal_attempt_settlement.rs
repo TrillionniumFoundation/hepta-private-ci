@@ -14,13 +14,15 @@ use crate::shared_terminal_clock::SharedTerminalClockV1;
 
 #[path = "shared_terminal_attempt_store.rs"]
 mod store;
-pub use store::{TerminalAttemptOpenV1, TerminalAttemptReadbackV1, TerminalAttemptStoreErrorV1};
+pub use store::{TerminalAttemptOpenV1, TerminalAttemptReadbackV1, TerminalAttemptStoreErrorV1, TerminalAttemptCheckpointV3, TerminalAttemptHistoryV3};
+#[path = "shared_terminal_attempt_management.rs"]
+mod management;
 use store::TerminalAttemptStoreV1;
 #[path = "shared_terminal_legacy_settlement.rs"]
 mod legacy;
 pub use legacy::TerminalLegacyTrainingOutcomeV2;
 pub(crate) use legacy::TrainingDispatchV2;
-pub(super) struct TerminalAttemptOwnerV1 { store: TerminalAttemptStoreV1, active: Option<String>, legacy_active: bool }
+pub(super) struct TerminalAttemptOwnerV1 { store: TerminalAttemptStoreV1, active: Option<String>, legacy_active: bool, management_active: bool }
 
 impl SharedTerminalRuntimeBootstrapV1 {
     /// Host composition only: original independent files, never a wire path or caller cost.
@@ -33,7 +35,7 @@ impl SharedTerminalRuntimeBootstrapV1 {
         let scope = Digest32::of_bytes(format!("hepta.terminal-attempt-owner.v1:{}:{}",
             identity.agent_id, codex_hepta_memory::workspace_binding_digest(&identity.workspace)).as_bytes());
         self.owner.terminal_attempts = Some(TerminalAttemptOwnerV1 {
-            store: TerminalAttemptStoreV1::open(journal, witness, scope, mode)?, active: None, legacy_active: false,
+            store: TerminalAttemptStoreV1::open(journal, witness, scope, mode)?, active: None, legacy_active: false, management_active: false,
         });
         Ok(self)
     }

@@ -103,6 +103,9 @@ pub enum SharedTerminalRuntimeRequestV1 {
     TrainWithAttemptV2 { attempt_id: StableId, request: Box<SharedTerminalRuntimeRequestV1> },
     TrainTerminalTableSettledV1 { attempt_id: StableId, request: Box<TerminalTableUpdateRequestV2> },
     ReadTerminalAttemptV1 { attempt_id: StableId },
+    ReadTerminalAttemptStoreV3,
+    ResumeTerminalAttemptsV3 { expected: Box<super::TerminalAttemptCheckpointV3> },
+    RollTerminalAttemptSegmentV3 { expected: Box<super::TerminalAttemptCheckpointV3> },
     PublishTerminalTableV2 {
         candidate: Box<TerminalTableUpdateCandidateV2>,
         request: Box<LearningArtifactPublishRequestV1>,
@@ -157,6 +160,7 @@ pub enum SharedTerminalRuntimeReplyV1 {
     TerminalTableUpdateV2(Box<TerminalTableUpdateAttemptV2>),
     TerminalTableSettledV1 { attempt: Box<TerminalTableUpdateAttemptV2>, receipt: Box<super::TerminalAttemptReadbackV1> },
     TerminalAttemptReadbackV1(Box<super::TerminalAttemptReadbackV1>),
+    TerminalAttemptHistoryV3(Box<super::TerminalAttemptHistoryV3>),
     LegacyTrainingSettledV2 { outcome: Box<super::TerminalLegacyTrainingOutcomeV2>, receipt: Box<super::TerminalAttemptReadbackV1> },
     Publication(Box<PublishedSharedTerminalCandidateV1>),
     Loaded(SharedTerminalRuntimeModelV1),
@@ -202,6 +206,10 @@ pub enum SharedTerminalRuntimeErrorV1 {
     LegacyTrainingSettledAdmissionChangedV2 {
         original: Box<SharedTerminalRuntimeErrorV1>, receipt: Box<super::TerminalAttemptReadbackV1>,
     },
+    #[error("admission changed; only historical attempt-store facts remain")]
+    TerminalAttemptHistoryAdmissionChangedV3(Box<super::TerminalAttemptHistoryV3>),
+    #[error("terminal attempt management failed; retained facts: {original}")]
+    TerminalAttemptManagementV3 { original: Box<SharedTerminalRuntimeErrorV1>, history: Box<super::TerminalAttemptHistoryV3> },
     #[error("terminal model cache is full; drop unused handles before loading")]
     ModelCapacity,
     #[error("terminal response unavailable; durable work may need reconciliation")]
@@ -256,7 +264,8 @@ impl SharedTerminalRuntimeErrorV1 {
             }) => Some(
                 SharedTerminalRuntimeRecoveryV1::LedgerCommittedUnacknowledged(receipt.clone()),
             ),
-            Self::TerminalAttemptUnexpectedV1(original)
+            Self::TerminalAttemptManagementV3 { original, .. }
+            | Self::TerminalAttemptUnexpectedV1(original)
             | Self::LegacyTrainingSettledAdmissionChangedV2 { original, .. } => original.recovery(),
             Self::LegacyTrainingSettlementUncertainV2 { outcome, .. } => match outcome.as_ref() {
                 super::TerminalLegacyTrainingOutcomeV2::Error(original) => original.recovery(), _ => None,
@@ -265,6 +274,7 @@ impl SharedTerminalRuntimeErrorV1 {
             | Self::TerminalAttemptSettlementUncertainV1 { .. }
             | Self::TerminalTableSettledAdmissionChangedV1 { .. }
             | Self::TerminalAttemptReadbackAdmissionChangedV1(_)
+            | Self::TerminalAttemptHistoryAdmissionChangedV3(_)
             | Self::ObservedTrainingAdmissionChanged(_)
             | Self::ProcessTrainingAdmissionChangedV2(_)
             | Self::TerminalTableAdmissionChangedV2(_)

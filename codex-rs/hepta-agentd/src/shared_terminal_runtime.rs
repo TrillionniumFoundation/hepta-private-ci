@@ -32,7 +32,7 @@ mod observed;
 mod process_memory;
 #[path = "shared_terminal_attempt_settlement.rs"]
 mod attempt_settlement;
-pub use attempt_settlement::{TerminalAttemptOpenV1, TerminalAttemptReadbackV1, TerminalAttemptStoreErrorV1, TerminalLegacyTrainingOutcomeV2};
+pub use attempt_settlement::{TerminalAttemptOpenV1, TerminalAttemptReadbackV1, TerminalAttemptStoreErrorV1, TerminalLegacyTrainingOutcomeV2, TerminalAttemptCheckpointV3, TerminalAttemptHistoryV3};
 #[path = "shared_terminal_table_update_runtime.rs"]
 mod table_update;
 pub use table_update::TerminalTableUpdateAttemptV2;
@@ -214,6 +214,7 @@ impl SharedTerminalRuntimeOwnerV1 {
                 }
                 Err(error) => Err(error),
             };
+            let result = self.finish_terminal_management_v3(result);
             let result = self.settle_terminal_result_v1(result);
             // Cancelling a producer future does not cancel an admitted operation.
             // A lost reply is reconciled through the existing durable owners.
@@ -421,6 +422,9 @@ impl SharedTerminalRuntimeOwnerV1 {
             }
             Request::TrainWithAttemptV2 { .. } => return Err(SharedTerminalRuntimeErrorV1::Binding("nested training envelope")),
             Request::ReadTerminalAttemptV1 { attempt_id } => self.read_terminal_attempt_v1(&attempt_id)?,
+            Request::ReadTerminalAttemptStoreV3 => self.read_terminal_attempt_store_v3()?,
+            Request::ResumeTerminalAttemptsV3 { expected } => self.manage_terminal_attempt_v3(&expected, false)?,
+            Request::RollTerminalAttemptSegmentV3 { expected } => self.manage_terminal_attempt_v3(&expected, true)?,
             Request::TrainTerminalTableSettledV1 { attempt_id, request } => {
                 self.train_terminal_table_settled_v1(attempt_id, *request, state, cancellation).await?
             }

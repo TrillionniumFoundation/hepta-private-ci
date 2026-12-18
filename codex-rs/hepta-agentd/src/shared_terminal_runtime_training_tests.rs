@@ -58,6 +58,9 @@ mod settlement;
 #[cfg(unix)]
 #[path = "shared_terminal_legacy_attempt_tests.rs"]
 mod legacy_guards;
+#[cfg(unix)]
+#[path = "shared_terminal_attempt_rollover_native_tests.rs"]
+mod rollover;
 
 #[tokio::test]
 async fn native_original_sink_to_bound_training_publication_load_and_current_use() {
@@ -73,7 +76,17 @@ async fn native_terminal_attempt_success_cancel_partial_and_read_only_recovery()
 async fn native_config_attaches_durable_training_storage_without_an_extra_opt_in() {
     native_chain(true, true).await;
 }
+#[cfg(unix)]
+#[tokio::test]
+async fn native_attempt_v3_rollover_and_explicit_resume_preserve_actual_results() {
+    native_chain_mode(true,true,true).await;
+}
 async fn native_chain(settle: bool, automatic: bool) {
+    native_chain_mode(settle,automatic,false).await;
+}
+async fn native_chain_mode(settle: bool, automatic: bool, rollover_enabled: bool) {
+    #[cfg(not(unix))]
+    let _ = rollover_enabled;
     let scope = crate::terminal_table_full_mean_scope_v2(&id("native-qualified-state"), &[id("read"), id("abstain")]).unwrap();
     let mut fixture = if settle && !automatic {
         Fixture::new_with_settlement(WitnessMode::Writable, scope.clone()).await
@@ -356,8 +369,16 @@ async fn native_chain(settle: bool, automatic: bool) {
     legacy_guards::exercise(&fixture, &model, source.policy_id(), &dataset, &profile, &bindings).await;
     if settle {
         let records = settlement::exercise(&fixture, &model, &profile, &bindings).await;
+        #[cfg(unix)]
+        let boundary = if rollover_enabled {
+            Some(rollover::exercise(&fixture,source.policy_id(),&dataset,&profile,&bindings).await)
+        } else { None };
         fixture.cancellation.cancel(); task.await.expect("join").expect("shutdown");
         settlement::recover_after_owner_stops(&fixture, &profile, &dataset, source.policy_id(), records, automatic).await;
+        #[cfg(unix)]
+        if let Some(boundary) = boundary {
+            rollover::recover_and_continue(&fixture,source.policy_id(),&dataset,&profile,&bindings,boundary).await;
+        }
         return;
     }
     let update_retry = table_update::exercise(&fixture, &model, &profile, &bindings, &request).await;

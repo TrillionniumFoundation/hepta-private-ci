@@ -54,7 +54,7 @@ impl AgentdConfig {
             };
             let attached = bootstrap.with_terminal_attempt_settlement_v1(
                 &self.identity, open("journal")?, open("witness")?,
-                if fresh { TerminalAttemptOpenV1::CreateEmptyV2 } else { TerminalAttemptOpenV1::RecoverReadOnly },
+                if fresh { TerminalAttemptOpenV1::CreateEmptyV3 } else { TerminalAttemptOpenV1::RecoverVersionedV3 },
             ).map_err(|error| AgentdError::Invalid(error.to_string()))?;
             directory.sync_all()?;
             if fresh { File::open(agent)?.sync_all()?; }
