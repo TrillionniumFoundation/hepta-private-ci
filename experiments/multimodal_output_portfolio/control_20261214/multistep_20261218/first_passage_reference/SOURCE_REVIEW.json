@@ -1,0 +1,52 @@
+{
+  "schema": "first-passage-independent-static-review-v1",
+  "reviewer": "runtime_audit",
+  "completed_utc": "2026-12-18T08:38:07.669671+00:00",
+  "method": "Read-only source and mathematical audit; no import or execution of kernel/verify; no numerical scientific run; no remote mutation.",
+  "status": "ready_for_source_publication_and_frozen_execution",
+  "source_directory": "/workspace/scratch/81f07e346b54/actor_recovery/experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/first_passage_reference",
+  "source_sha256": {
+    "kernel.py": "5578dc3dfbadda481fb9ae27a3f0a85d3c9a28207035b0eaf6f99fa2a569b152",
+    "verify.py": "e622faa773e883842c4336fd752b4d869a6d0739595946b9e660ad1aef7c4092",
+    "PROTOCOL.json": "f36c4d5df59264fc033e977fec96f92ec866da0c7b058b2cf6126f227888b5b1",
+    "README_ZH.md": "aec3b277aa1d501980b5b02ebc5666b4455f3e82f6fc27266a87a3a960536f62"
+  },
+  "derivation_sha256": "6bc019aabfd62e527c1885ff21e70f6023841e115139d354ed6f6207c18c649d",
+  "source_hash_binding_matches": true,
+  "expected_checks": 122,
+  "manual_check_count_breakdown": {
+    "constant_case_checks": 78,
+    "other_numerical_or_relation_checks": 18,
+    "explicit_rejections": 26
+  },
+  "closed_prepublication_findings": [
+    {
+      "issue": "Positive subnormal risk could underflow expm1 correction and return the centering value with zero reported error.",
+      "resolution": "Params rejects 0<rho<1e-12; zero risk remains an independent expectation; protocol and two explicit rejection cases agree."
+    },
+    {
+      "issue": "Floating budget quotient/product round trip could place an endpoint below the promised reserve.",
+      "resolution": "evaluate rejects hit_at_cap<e_B or timeout<e_B+k_B before quadrature; no cap adjustment or budget clipping; budget finite difference uses c_B=1,B=2.25."
+    },
+    {
+      "issue": "An early affine oracle shared the tested value/cap helper.",
+      "resolution": "Final verifier computes cap independently with mp80 and expands affine continuation coefficients directly."
+    }
+  ],
+  "verified_source_properties": [
+    "Hit and timeout retain raw physical probability mass; separate branch integrals are checked against analytic F/S and total mass without clipping or normalization.",
+    "Timeout charges neither reset physical cost k_B nor reset utility cost k_U. Hit retains random time, reset state and remaining budget.",
+    "Random duration discount stays inside each branch payoff and the joint entropic moment.",
+    "Registered continuation family is bounded on the finite action support, with bounded tanh on the full killed-state tail. Nonfinite/outside-envelope inputs and unresolved quadrature/moment estimates reject.",
+    "The expm1 branch uses the known analytic integral of the constant one after raw physical mass checks; this is not reweighting or conditioning of the physical law.",
+    "Finite-T supercritical cases use an independent positive gamma-moment series; the real-root oracle separately rejects its invalid domain.",
+    "The fixed-law bias gradients are compared with analytic transforms and full re-evaluated finite differences; special T/B/mu derivatives retain timeout and moving-cap contributions.",
+    "Deadline and budget finite differences stay within fixed active cap branches. The verifier does not claim general law, encoder, threshold or reset autodifferentiation.",
+    "Create-only output, per-case flush/fsync, fixed package/source checks, exact-commit Git byte equality, source-after-run equality, 60-second wall/45-second CPU/1-GiB address-space limits are present."
+  ],
+  "limits": [
+    "This is a source-review acceptance, not a passing numerical result. Execution is gated on durable source publication and independent remote-byte verification.",
+    "QUADPACK error estimates, mp80 computations and analytic series truncation bounds are not a general outward-rounded floating-point certificate.",
+    "The implementation is a bounded single-cell atomic reference. It is not four-modality training, general dynamic NDU recursion, learned control or a global-optimality proof."
+  ]
+}
