@@ -363,14 +363,26 @@ pub async fn run_with_shutdown(
         let app_drain = state.app_server_drain_handle();
         let app_lifetime = cancellation.clone();
         tasks.spawn_required("codex-app-server", async move {
-            run_app_server(
-                app_identity,
-                arg0_paths,
-                cognitive_runtime,
-                app_state,
-                production_writer_host,
-            )
-            .await
+            {
+                let app_server = run_app_server(
+                    app_identity,
+                    arg0_paths,
+                    cognitive_runtime,
+                    app_state,
+                    production_writer_host,
+                );
+                tokio::pin!(app_server);
+                tokio::select! {
+                    result = &mut app_server => result,
+                    () = app_lifetime.cancelled() => {
+                        // Required-owner failure uses the same graceful drain as
+                        // an explicit stop. Keep polling the original server so
+                        // its processor and outbound tasks join before it exits.
+                        app_drain.request_drain();
+                        app_server.await
+                    }
+                }
+            }
             .map_err(AgentdError::from)?;
             if app_drain.drained() && app_drain.running_turns() == 0 {
                 // A completed drain is not an unexpected required-service exit.

@@ -118,8 +118,27 @@ async fn original_checkpoint_refusal_prevents_transport_and_recovery_keeps_unkno
     drop(client);
     *fixture.probes.checkpoint.mode.lock().unwrap() = CheckpointMode::Accept;
     let mut recovered = fixture.client(ObjectiveClientMode::Recovered)?;
+    // Accepting a later checkpoint may acknowledge the retained request, but a
+    // new facade cannot un-fence its original writer or append new history.
     assert!(matches!(
-        recovered.refresh().await?.latest,
+        recovered.refresh().await,
+        Err(AgentdObjectiveClientError::Owner(
+            ObjectiveSenderError::Writer(
+                codex_hepta_memory::ProductionWriterError::CheckpointFenced
+            )
+        ))
+    ));
+    // Query the actual control service without pretending that this fenced
+    // writer has durably retained the new observation.
+    let observed = fixture
+        .transport()?
+        .objective_admission(crate::ObjectiveAdmissionQuery {
+            request: serde_json::from_slice(fixture.original.exact_original())?,
+            anchor: None,
+        })
+        .await?;
+    assert!(matches!(
+        observed,
         ObjectiveAdmissionOutcome::Unknown { .. }
     ));
     assert_eq!(fixture.starts.load(Ordering::SeqCst), 0);
