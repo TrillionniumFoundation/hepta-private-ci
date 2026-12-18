@@ -359,9 +359,11 @@ impl<D: ProcessDriver> Supervisor<D> {
                     &lease,
                     ProcessExitObservationKind::PolledExit,
                     exit,
-                    witness
-                        .cleanup
-                        .expect("validated fixed cleanup observation"),
+                    witness.cleanup.ok_or_else(|| {
+                        SupervisorError::Invalid(
+                            "exit witness has no cleanup observation".to_string(),
+                        )
+                    })?,
                 )
                 .map_err(exit_witness_fault)?
             }

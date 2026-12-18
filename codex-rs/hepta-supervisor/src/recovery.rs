@@ -315,7 +315,11 @@ impl<D: ProcessDriver> Supervisor<D> {
                         slot.last_command = Some(leased.command().clone());
                         slot.active_release = Some(leased);
                     }
-                    let runtime = slot.runtime.as_mut().expect("retained adopted owner");
+                    let runtime = slot.runtime.as_mut().ok_or_else(|| {
+                        SupervisorError::Invalid(
+                            "adopted process owner was not retained".to_string(),
+                        )
+                    })?;
                     Ok(match record.lifecycle.lifecycle {
                         AgentLifecycle::Starting => RuntimePhase::AwaitingHealth {
                             deadline: deadline(now, self.config.health_timeout)?,
@@ -345,7 +349,11 @@ impl<D: ProcessDriver> Supervisor<D> {
                 let phase = match admission {
                     Ok(phase) => phase,
                     Err(error) => {
-                        let runtime = slot.runtime.as_mut().expect("retained rejected owner");
+                        let runtime = slot.runtime.as_mut().ok_or_else(|| {
+                            SupervisorError::Invalid(
+                                "rejected process owner was not retained".to_string(),
+                            )
+                        })?;
                         if runtime.process.kill().is_ok() {
                             runtime.phase = RuntimePhase::Killing;
                         }
@@ -358,13 +366,19 @@ impl<D: ProcessDriver> Supervisor<D> {
                             )?;
                             slot.runtime
                                 .as_mut()
-                                .expect("retained rejected owner")
+                                .ok_or_else(|| {
+                                    SupervisorError::Invalid(
+                                        "rejected process owner was not retained".to_string(),
+                                    )
+                                })?
                                 .generation = generation;
                         }
                         return Err(error);
                     }
                 };
-                let runtime = slot.runtime.as_mut().expect("retained admitted owner");
+                let runtime = slot.runtime.as_mut().ok_or_else(|| {
+                    SupervisorError::Invalid("admitted process owner was not retained".to_string())
+                })?;
                 runtime.phase = phase;
                 runtime.fenced = false;
                 slot.event(

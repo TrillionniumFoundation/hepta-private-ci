@@ -137,7 +137,11 @@ impl<D: ProcessDriver> Supervisor<D> {
                     SupervisorEventKind::OrphanAdopted,
                 );
                 // Even a failed signal leaves the exact adopted handle owned.
-                let runtime = slot.runtime.as_mut().expect("retained exact owner");
+                let runtime = slot.runtime.as_mut().ok_or_else(|| {
+                    SupervisorError::Invalid(
+                        "unpublished process owner was not retained".to_string(),
+                    )
+                })?;
                 runtime
                     .process
                     .kill()
@@ -215,13 +219,15 @@ impl<D: ProcessDriver> Supervisor<D> {
         process_exit_witness::observe(
             record.layout.run_root(),
             &lease,
-            witness
-                .observation_kind
-                .expect("validated observation kind"),
-            witness.exit().expect("validated exact exit"),
-            witness
-                .cleanup
-                .expect("validated fixed cleanup observation"),
+            witness.observation_kind.ok_or_else(|| {
+                SupervisorError::Invalid("exit witness has no observation kind".to_string())
+            })?,
+            witness.exit().ok_or_else(|| {
+                SupervisorError::Invalid("exit witness has no exact exit observation".to_string())
+            })?,
+            witness.cleanup.ok_or_else(|| {
+                SupervisorError::Invalid("exit witness has no cleanup observation".to_string())
+            })?,
         )
         .map_err(fault)?;
         ProcessLeaseRemoval::for_observed_exit(record.layout.run_root(), &lease)
@@ -260,7 +266,9 @@ impl<D: ProcessDriver> Supervisor<D> {
         witness: &DurableProcessExitWitness,
     ) -> Result<u64, SupervisorError> {
         let (generation, lifecycle) = self.validate_exit_cleanup(agent_id, witness)?;
-        let cleanup = witness.cleanup.expect("validated cleanup observation");
+        let cleanup = witness.cleanup.ok_or_else(|| {
+            SupervisorError::Invalid("exit witness has no cleanup observation".to_string())
+        })?;
         if let Some(target) = cleanup.lifecycle
             && generation == cleanup.generation
             && lifecycle != target
