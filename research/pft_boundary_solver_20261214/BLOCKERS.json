@@ -327,16 +327,72 @@
     {
       "id": "PFT-26",
       "question": "Can the native numerical ingress accept additional non-SDD Gram matrices while preserving the original exact objective and error bound?",
-      "status": "bounded_congruence_profile_proved_and_native_verified",
+      "status": "finite_psd_profile_proved_core_verified_integration_pending",
       "achieved": "A separate checked type validates original moment constraints and bounded invertible lower-triangular C, then exactly verifies weak SDD of C G C^T. The unchanged ridge core receives original G/RHS. Actual a06881f source passed 338 crate tests including four new tests; all 23 archive members and 105 independent evidence comparisons verified. Production core bytes unchanged after reviewed fix/fmt.",
       "evidence": [
         "congruence_import/README.zh-CN.md",
         "congruence_import/theory/THEORY.zh-CN.md",
         "validation/native_congruence/README.zh-CN.md",
         "validation/native_congruence/ROOT_ARTIFACT_READBACK.json",
-        "congruence_import/independent_actual_review/ACTUAL_NATIVE_REVIEW.zh-CN.md"
+        "congruence_import/independent_actual_review/ACTUAL_NATIVE_REVIEW.zh-CN.md",
+        "continuation_20261217/independent_review/PSD_COMPLETENESS_REVIEW.zh-CN.md",
+        "continuation_20261217/native_qualification/NATIVE_CORE_EVIDENCE.json",
+        "continuation_20261217/native_qualification/fixtures/INPUT_MANIFEST.json"
       ],
-      "remaining": "The bounded transform family is incomplete; rejection is not a proof of indefiniteness. Automatic C construction, arbitrary PSD, joint finite-row realizability, external provenance, actual task quality and owner adoption remain separate."
+      "remaining": "Full-package/example qualification of the new exact-PSD integration remains to be recorded. Joint bounded-integer row realizability, external provenance, task quality and actual owner adoption remain independent obligations. The old 2^20 transform restriction no longer limits the new finite-profile witness route, but its legacy rejection semantics remain unchanged.",
+      "continuation_20261217": {
+        "mathematical_closure": "Every PSD Gram in the original finite dimension/word profile has a bounded exact integer congruence witness; the legacy transform family has a strict real-row counterexample.",
+        "implementation": "Automatic exact LDL and deterministic CRT verification, typed moment admission, original-coordinate sum and unchanged ridge integration.",
+        "execution": "Standalone frozen native arithmetic passed 8/8 on ROG; full-package/example qualification is recorded separately and is not inferred from that result.",
+        "independent_evidence": "continuation_20261217/independent_review/PSD_COMPLETENESS_REVIEW.zh-CN.md",
+        "native_evidence": "continuation_20261217/native_qualification/NATIVE_CORE_EVIDENCE.json"
+      },
+      "previous_status_before_continuation": "bounded_congruence_profile_proved_and_native_verified"
+    },
+    {
+      "id": "PFT-27",
+      "question": "When can a fixed-bias Gram and RHS be jointly realized by exactly n arbitrary real rows?",
+      "status": "proved_and_reference_verified_real_unbounded_rows",
+      "achieved": "With G_bb=n Q^2, the exact necessary-and-sufficient conditions are G PSD, rank(G)<=n, and ker(G) contained in ker(B). A Householder construction establishes the fixed bias; existing congruence witnesses expose all nullspace checks. A standard-library exact diagnostic passed 14 tests including 250 explicit-row cases and d=65 checks.",
+      "evidence": [
+        "continuation_20261217/real_moment_realizability/REAL_MOMENT_REALIZABILITY.zh-CN.md",
+        "continuation_20261217/real_moment_realizability/PYTHON_TEST_RECEIPT.json"
+      ],
+      "remaining": "This is an unbounded real-row result. Integer lattice feasibility, row bounds, source truth, model utility and native deployment are not implied."
+    },
+    {
+      "id": "PFT-28",
+      "question": "Can fixed-bias Gram/RHS declarations be completely reconstructed as bounded integer rows when n is one or two?",
+      "status": "proved_constructive_and_exact_exhaustive_reference_verified_n1_n2",
+      "achieved": "Complete joint construction for coordinate-specific feature and target bounds. Actual 16 tests passed, including all 3645 n=1 and 44217 n=2 one-dimensional candidate moment matrices against independently enumerated rows, plus all 729 bounded two-dimensional row pairs. A bounded-real n=4 counterexample is retained.",
+      "evidence": [
+        "continuation_20261217/bounded_integer_rows_n12/BOUNDED_INTEGER_ROWS_N12.zh-CN.md",
+        "continuation_20261217/bounded_integer_rows_n12/BOUNDED_INTEGER_ROWS_TEST_RECEIPT.json"
+      ],
+      "remaining": "General n>2 bounded integer realizability, original source identity, model utility, and native deployment remain separate. Unsupported sample counts explicitly return unsupported."
+    },
+    {
+      "id": "PFT-29",
+      "question": "How much unobserved-output ambiguity remains under exact linear endpoint constraints and a declared norm prior?",
+      "status": "exact_attainable_set_proved_and_archive_diagnostic_verified",
+      "achieved": "The attainable output set is exactly a Euclidean ball of squared radius (rho^2-||Delta0||_F^2)||P_null h||^2; the center is the minimax prediction. Exact incremental observation and norm identities proved. Actual 8 tests with 120 generated cases and 9 archive-backed rational counterpairs passed. In a 513-parameter scalar readout, 1/4/16 independent endpoints leave 512/509/497 unobserved directions.",
+      "evidence": [
+        "continuation_20261217/endpoint_information/ENDPOINT_INFORMATION_BOUND.zh-CN.md",
+        "continuation_20261217/endpoint_information/ARCHIVE_AMBIGUITY_RECEIPT.json"
+      ],
+      "remaining": "The result assumes fixed linear features, exact numeric targets and a valid declared norm prior. It does not identify arbitrary backbone parameters or establish held-out model quality. Additional observations in the n=4 and n=16 archive scenarios exceed the original illustrative norm budget; these negative results remain."
+    },
+    {
+      "id": "PFT-30",
+      "question": "Does the new complete PSD witness route save communication on the pinned 244-row activation archive?",
+      "status": "measured_not_a_uniform_communication_gain",
+      "achieved": "Canonical moment-plus-witness sizes and actual JSON bytes were counted for feature widths 1/4/16/32/64. At width64 the numeric moments plus witness are 4.732393 times row numeric bytes; actual shard JSON is 9.976755 times central row JSON. The 531806-byte witness is explicitly included.",
+      "evidence": [
+        "continuation_20261217/native_qualification/fixtures/COST_REVIEW.zh-CN.md",
+        "continuation_20261217/native_qualification/fixtures/COST_COMPARISON.json"
+      ],
+      "remaining": "Receiver reconstruction or a smaller proof protocol needs implementation and end-to-end measurement. Fixed-current-witness break-even estimates must be recomputed when sample count changes. No network or complete training speedup follows from these byte counts."
     }
-  ]
+  ],
+  "last_updated": "2026-12-17"
 }

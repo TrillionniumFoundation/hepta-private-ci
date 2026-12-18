@@ -68,6 +68,16 @@ NDU当前状态来源：[CURRENT_PROGRESS_ZH.md](https://github.com/Trillionnium
 见[REAL_MOMENT_REALIZABILITY.zh-CN.md](real_moment_realizability/REAL_MOMENT_REALIZABILITY.zh-CN.md)及同目录实际回执。后继诊断不修改冻结Rust，不把实数可实现性称为完整Q24样本真实性或已部署原生门。
 
 
+## 新增有界整数构造与端点信息界
+
+对于样本数 n=1 或 n=2，固定正整数 bias、逐坐标对称整数幅度界下，已给出联合 Gram/RHS 可实现性的充要条件和直接构造。n=2 令 s=Gfb/Q、u=Bb/Q、A=2Gff−ssᵀ、R=2Bf−usᵀ。非零 A 必须为整数差分向量的外积 ddᵀ，R 必须为 vdᵀ；整数平方根、整除、全外积、奇偶与幅度检查给出完整判定。A=0 时两行 feature 相同，目标取满足和约束的最平衡整数对。
+
+实际16/16测试通过。一维 M=T=2、Q=2 下，n=1 的3,645个候选矩和n=2的44,217个候选矩与独立真实行枚举均无不一致；另核对二维729组显式行对。更大n明确返回unsupported。一个n=4、三个幅度饱和feature的PSD/弱SDD反例连有界实数行也不存在，保留此范围区别。见[整数构造证明](bounded_integer_rows_n12/BOUNDED_INTEGER_ROWS_N12.zh-CN.md)。
+
+针对原始端点问题，补出固定线性读出下的精确信息界：若Δ0是满足观测的最小先验改动，N为观测feature的正交补投影，剩余平方范数预算为s，那么新输入h的全部可能输出恰好是以(W0+Δ0)h为中心、半径√s||Nh||的欧氏球。中心给出同一信息下的minimax预测，任何其他求解方式都不能消除尚未提供的信息。新增观测的投影变化和所需最小改动也有精确递推公式。
+
+有理数实现实际通过8项测试，含120个精确生成例。使用归档Pythia全部512个hidden坐标加bias，1/4/16个数值端点的精确秩分别为1/4/16，所研究的513参数标量读出仍有512/509/497个未观测方向；实际构造9对保持端点和同一声明预算但在新查询上输出不同的权重。n=4、16再加入下一观测时超出原声明预算，负结果原样保留。此为明确先验情景下的线性信息诊断，没有新forward或模型质量声称。见[端点信息界](endpoint_information/ENDPOINT_INFORMATION_BOUND.zh-CN.md)。
+
 ## 归档真实激活：结构诊断与成本
 
 输入是已归档Pythia激活，SHA-256为7d4ea6b231b9a4e231609d6de5c98d31232913ea186f2c5d6d2860f729968b82：[原NPZ](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/6b6cb63eeefb81cce3a7f1e1be4f62664fca62d3/qualification/pft-single-input-20261213/evidence/r1/fresh_training.npz)。本轮读取数组不计作新模型forward。
@@ -90,6 +100,8 @@ NDU当前状态来源：[CURRENT_PROGRESS_ZH.md](https://github.com/Trillionnium
 
 新witness增加通信，重建器列出i64 rows、i128 G/RHS、规范C/D limbs、共同ID和JSON字节。不能漏掉witness后声称省通信。接收方将来从G自行构造C/D可以交换通信与CPU成本，但当前协议未实施，不预先计入收益。共享环境离线后新增可重建诊断明确标记为新回执，不冒用先前输入manifest摘要。
 
+固定244行下，width32的矩加证明数值体积为原行的1.472398倍，width64为4.732393倍。width64仅C/D规范表示便占531,806字节，完整shard JSON为1,612,064字节，相对rows JSON的161,582字节约9.98倍。当前大证明协议没有在这些宽度上实现通信节省。报告中的样本临界数仅固定本次证明大小估算，换数据量必须重算。完整[通信计量](native_qualification/fixtures/COST_REVIEW.zh-CN.md)与11个原生输入一起归档。
+
 ## 计算资源与执行
 
 ROG rustc1.100.0实际编译，数学核8/8通过。首次额外-D warnings在独立harness因append_canonical未使用而退出；集成digest会调用它。正常rustc --test使用同一源通过，两个记录均保留。
@@ -98,7 +110,7 @@ ROG rustc1.100.0实际编译，数学核8/8通过。首次额外-D warnings在�
 
 共享环境从reconnecting变为offline；源在此前逐段推送，新的重建/验收脚本通过GitHub接口继续保存。ROG借用旧Git对象遇missing blob后，改为隔离空仓抓固定源；未知启动回执保持原job身份。另探查健康的Mac/pocket4执行条件。
 
-完整crate的just test、实际example、五正六负输入和fix/fmt结果单列；上述核心测试不代替这些门。GitHub研究分支仅push不自动触发CI，是既有workflow配置；现有手动converged-learning工作流可作限定验证，无需修改门。
+完整crate的just test、实际example、五正六负输入和fix/fmt结果单列；上述核心测试不代替这些门。GitHub研究分支仅push不自动触发CI，是既有workflow配置；现有手动converged-learning工作流保留既有门，并准备显式opt-in的五正六负原生输入验证，以复用同一次包编译；当前是否完成以真实运行回执为准。Mac指定文件just fmt已实际通过，完整checkout下载超时亦保留。
 
 
 ## 原任务的剩余义务
