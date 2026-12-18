@@ -1,0 +1,170 @@
+{
+  "schema": "direct-ce-logmoment-prospective-v1",
+  "status": "prospective-no-scientific-execution",
+  "prior_mathematical_draft_blob": "92e1b035e5f86a607130b7eddc4289882d1d2899",
+  "dependency_commit": "a9629157a68ac36a921380ed2c1b3925b4795c02",
+  "source_sha256": {
+    "direct_ce.py": "e20a4e461c05ecd35b68e1df7342d577d1f23f32f1c763675f62cc5dd2a90fcc",
+    "known_profiles.py": "25102820a492e90ee58d975cb64ab4fc0ddb50251f808956dd5fc96bbdad314f",
+    "verify_profiles.py": "eee4fa48f8e748c7ad354da424e31ab6882d1b9e0a89f7d78309d872b3728e45",
+    "scalar_reference.py": "7fe4b2af26328a450b09825ecf332d530e02da6f0b42fc12da60d7780091947a",
+    "edge_comparisons.py": "14a228a5761b3913dd7cf9a95ab10db32ad53b4cf54904c47c39af019b5a0683",
+    "physical_edges.py": "7c0a6ab37ae4c324762f6e8897761fdfe89fc0206fed323c5c39b9fba69c1f62",
+    "verify.py": "5f5bf011f25fbb80eae5e200e7599440aae01e67d37712046669c7dd73cbca66",
+    "DERIVATION_ZH.md": "6c818f8f6d5740de9161ce854492b0e5792c03046ceb29585b5f29faef722402",
+    "METHOD_ZH.md": "04ff6f42a63089b3efae1522a747e1e18bea16cf6834f78441ad89c087905bcb",
+    "../case_laws.py": "9eb19d2c136e1b98e306b8e8908d31801dc721f2a8d61c09bc7eeda296992f14",
+    "../path_reference.py": "5c346d3e9202cb536724bbb75d2c5a89bc09586124e848e5f21a2f321f8e7b4d"
+  },
+  "python": "3.12.16",
+  "mpmath": "1.3.0",
+  "decimal_precision": 70,
+  "absolute_tolerance": "2e-12",
+  "profile_axes": {
+    "eta": [
+      "0",
+      "binary64(1e-20)",
+      "binary64(1e-14)",
+      "binary64(1e-10)",
+      "1/8",
+      "1",
+      "2",
+      "16"
+    ],
+    "lambda": [
+      "0",
+      "1/4"
+    ],
+    "kappa": [
+      "0",
+      "binary64(log(2)/32)"
+    ],
+    "discount_mode": [
+      "ordinary",
+      "coupled"
+    ]
+  },
+  "fixed_profile_parameters": {
+    "budget": 8,
+    "lower": "1/4",
+    "terminal_upper": 1,
+    "paid_depth": 2,
+    "complete_policies": 9,
+    "paths_per_profile": 34
+  },
+  "core_admission": {
+    "risk": "0 or binary64 range [1e-30,32]; check every nonzero eta D and reject underflow",
+    "scalar_payoff": "[-512,512]",
+    "reward": "[-128,128]",
+    "child_ce": "[-256,256]",
+    "budget": "exact [0,64]",
+    "probability": "exact int/Fraction; numerator and denominator <=128 bits; complete mass exactly one",
+    "atom_count": "1..64",
+    "physical_validation": "all atoms before any child callback, including p=0; zero D and zero p skip numerical child only"
+  },
+  "numeric_branch": {
+    "zero": "exact rational mean of represented values then one round",
+    "constant": "exact represented support point",
+    "small": "exact eta*span<=1/2; centered expm1 weighted by exact p, rational accumulation then one round, complete log1p correction",
+    "large": "minimum support pivot; exp terms weighted by exact p and rational accumulation then one round, logsumexp equivalent",
+    "log_moment": "direct fsum of pivot exponent and centered/scaled log, never invert U"
+  },
+  "profiles": 64,
+  "expected_kinds": {
+    "joint_law": 64,
+    "policy_global": 576,
+    "optimal_policy": 64,
+    "lipschitz": 64,
+    "finite_horizon_error": 64,
+    "saturation": 4,
+    "normalization": 8,
+    "total_variation": 8,
+    "terminal_error": 8,
+    "physical": 2,
+    "refusal": 10
+  },
+  "expected_records": 872,
+  "expected_full_paths": 2176,
+  "expected_numerical_comparisons": 3226,
+  "expected_predicates": 1788,
+  "head_error_probe": {
+    "child": "action0 +1/32; action1 -1/32",
+    "root": "A +1/16; FINISH and B -1/16",
+    "terminal_error": 0,
+    "analytic_bound": "S2=1/16+beta/32; optimal and greedy value error<=S2; regret<=2S2",
+    "uniform_generalization_claim": false
+  },
+  "extra_terminal_error": {
+    "discounts": [
+      "3/4",
+      "1/2"
+    ],
+    "terminal_error": "1/8",
+    "propagated": "3/64",
+    "beta_squared_upper": "9/128",
+    "paid_cost": 2
+  },
+  "saturation": {
+    "potential": 65,
+    "initial_budget": 64,
+    "lambda": 1,
+    "lower": 1,
+    "discount": 1,
+    "cost": 1,
+    "reward": -1,
+    "qualities": [
+      "1/4",
+      "1/4+2^-20"
+    ],
+    "eta": [
+      "1/8",
+      "1",
+      "2",
+      "16"
+    ],
+    "scalar_representation_only": true,
+    "expected_u_saturation_eta_at_least_one": true,
+    "expected_inverse_domain_errors_preserved": true
+  },
+  "tv_probe": {
+    "values": [
+      "-1",
+      "1/2",
+      "5/2"
+    ],
+    "p": [
+      "1/4",
+      "1/2",
+      "1/4"
+    ],
+    "q": [
+      "3/8",
+      "3/8",
+      "1/4"
+    ],
+    "sup_event_tv": "1/8"
+  },
+  "policy_choice": "Strict actual float argmax, first-index ties, original selected complete policy; tolerance does not route or change actions",
+  "oracle": "Frozen independent 70-digit whole-path direct moments plus independent scalar moment module; no CE backend imports",
+  "resource_limits": {
+    "wall_seconds": 90,
+    "cpu_seconds": 60,
+    "address_space_bytes": 536870912,
+    "blas_threads": 1
+  },
+  "once_only": true,
+  "automatic_retry": false,
+  "models_or_backbones": 0,
+  "training": 0,
+  "content_files": 0,
+  "output_contract": {
+    "create_only_directory": true,
+    "case_log": "CASES.jsonl",
+    "per_record": "append/flush/fsync",
+    "attempt": "ATTEMPT.json",
+    "result": "RESULT.json",
+    "unexpected_failure": "FAILURE.json",
+    "preserve_all_partials": true
+  },
+  "numerical_scope": "Registered finite law values; no uniform floating enclosure or learned-law/generalization claim; no source/parameter/tolerance changes after science"
+}
