@@ -86,15 +86,33 @@ def numerical_checks():
         raise ArithmeticError("Extreme supported-minimum check failed")
     rejected = []
     for p, x, eta in (([.3, .3], [0, 1], 1), ([-.1, 1.1], [0, 1], 1),
-                      ([.5, .5], [0, float("nan")], 1), ([.5, .5], [0, 1], -1)):
+                      ([.5, .5], [0, float("nan")], 1), ([.5, .5], [0, 1], -1),
+                      ([.5, .5], [-1e308, 1e308], 1e-308)):
         try:
             jc.certainty_equivalent(p, x, eta)
         except ValueError:
             rejected.append(True)
         else:
             raise ArithmeticError("Invalid CE domain accepted")
+    protocol = json.loads((ROOT / "PROTOCOL.json").read_text())
+    p = json.loads((ROOT.parent / "LEARNING_PROTOCOL.json").read_text())
+    env = jc.attach_preferences(jc.base.environment(p, 2, 202612185), protocol, p["horizon"])
+    policies = jc.baselines(env, p)
+    oracle = jc.evaluate(policies["exact_recursive_bellman"], env)[0][:, -1, 0]
+    uniform = policies["uniform_including_emit"]
+    checked = jc.measure(uniform, env, p, oracle)
+    if abs(checked["means"]["physical_work"] - 3.3616) > 1e-13:
+        raise ArithmeticError("Uniform-policy work identity failed")
+    try:
+        jc.measure(uniform, env, {**p, "modeled_budget": 4}, oracle)
+    except ArithmeticError as error:
+        if "pathwise budget" not in str(error):
+            raise
+    else:
+        raise ArithmeticError("Mean-feasible but pathwise-infeasible policy was accepted")
     return {"passed": True, "decimal_cases": rows, "extreme_case_passed": True,
-            "invalid_domain_rejections": len(rejected)}
+            "invalid_domain_rejections": len(rejected), "pathwise_budget_rejection": True,
+            "budget_negative_control": {"mean_work": 3.3616, "cap": 4, "violation_probability": .4096}}
 
 
 if __name__ == "__main__":
