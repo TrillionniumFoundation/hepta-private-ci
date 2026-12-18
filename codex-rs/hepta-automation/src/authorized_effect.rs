@@ -446,7 +446,7 @@ where
     }
 }
 
-fn provider_recovery_key(
+pub(crate) fn provider_recovery_key(
     pending: &AuthorizedEffectPending,
 ) -> Result<ProviderEffectKey, AuthorizedEffectError> {
     let current = ProviderEffectKey::for_taskflow_step(
