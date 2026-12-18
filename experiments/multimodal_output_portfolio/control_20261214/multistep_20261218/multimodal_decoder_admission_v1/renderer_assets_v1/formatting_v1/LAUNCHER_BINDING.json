@@ -1,0 +1,46 @@
+{
+  "stage": "binding update then actual repo fmt plus explicit frozen Ruff",
+  "binding_changes_only": [
+    "downloader c51bf to d3ac; AST formatting equivalent",
+    "protocol fdba to 90cd; only source blob replacement"
+  ],
+  "commands": [
+    {
+      "args": [
+        "/workspace/scratch/81f07e346b54/tools_81f0/just",
+        "fmt"
+      ],
+      "cwd": "/workspace/scratch/81f07e346b54/event_assets_fmt_81f0/codex-rs",
+      "start_unix": 1797610561.5937746,
+      "elapsed_seconds": 0.21680641174316406,
+      "exit_code": 0,
+      "stdout": "No changed files need formatting. Use --all for a full repository check.\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "/workspace/scratch/81f07e346b54/ci_v8_81f0/scripts/.venv/bin/ruff",
+        "format",
+        "experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/multimodal_decoder_admission_v1/renderer_assets_v1/execution_preparation_v1/launch_once.py"
+      ],
+      "cwd": "/workspace/scratch/81f07e346b54/event_assets_fmt_81f0",
+      "start_unix": 1797610561.810585,
+      "elapsed_seconds": 0.029108047485351562,
+      "exit_code": 0,
+      "stdout": "1 file left unchanged\n",
+      "stderr": ""
+    }
+  ],
+  "before": {
+    "bytes": 6696,
+    "sha256": "52e332250201d5f6fa42c1edfd42f40dee8c655b64d29c81835dd61221da518c",
+    "git_blob": "0067afd3d816aebf08a0024e60e466d2d943e9d9"
+  },
+  "after": {
+    "bytes": 6696,
+    "sha256": "52e332250201d5f6fa42c1edfd42f40dee8c655b64d29c81835dd61221da518c",
+    "git_blob": "0067afd3d816aebf08a0024e60e466d2d943e9d9"
+  },
+  "ast_equal": true,
+  "asset_download_dispatched": false
+}
