@@ -1,0 +1,146 @@
+{
+  "schema": "ordinary-colab-execute-immediate-collect-protocol-v3",
+  "status": "prepared_only_for_next_distinct_work_not_a_third_step_projection_run",
+  "previous_request_must_not_be_replayed": "ndu-generator-step-projection-20261218-reproduction-v1",
+  "normal_cli": "/home/qian-qi/.local/bin/hepta-compute",
+  "fresh_task_identity_to_be_bound_by_root": {
+    "request_id": null,
+    "source_bytes": null,
+    "source_sha256": null,
+    "plan_digest": null,
+    "account_identity_sha256": null,
+    "adapter_job_id": null,
+    "payload_sha256": null,
+    "endpoint": null,
+    "kernel_id": null,
+    "session_id": null
+  },
+  "preconditions": [
+    "Next workload is scientifically distinct; no replay of the missing eighteen-cell computation.",
+    "Frozen source, complete required artifacts and actual resource/transport bounds are reviewed before plan.",
+    "Observed normal interpreter/CLI and fresh task-owned receipt directory are bound; no global env/path/credential override.",
+    "Normal plan returns original fixed PLANNED intent and unexpired lease; no other controller owns this request.",
+    "Final outer wall/CPU/memory/output limits are bound by ROOT before dispatch; this data file does not admit or increase them."
+  ],
+  "owner": "One already authorized host controller; no second periodic task or human/H handoff between terminal and collect.",
+  "sequence": [
+    {
+      "step": "execute_once",
+      "argv": [
+        "/home/qian-qi/.local/bin/hepta-compute",
+        "execute",
+        "--request-id",
+        "<fresh-bound-id>"
+      ],
+      "dispatches_max": 1,
+      "preserve": [
+        "raw stdout",
+        "raw stderr",
+        "argv",
+        "exit or timeout",
+        "normal job identity",
+        "monotonic timestamps"
+      ],
+      "next": "Parse full ok/result and verify original binding. Outer exit 0 alone is insufficient."
+    },
+    {
+      "step": "observe_only_if_needed",
+      "argv": [
+        "/home/qian-qi/.local/bin/hepta-compute",
+        "inspect",
+        "--request-id",
+        "<same-bound-id>"
+      ],
+      "scope": "Only if the first execute does not already give verified REMOTE_TERMINAL/stopped. Bounded observation count and total deadline must be frozen. Never execute/allocate again or use a new business key.",
+      "next": "On bound same-ID terminal proceed immediately to cache-first normal collect, while retaining that terminal may be retained metadata rather than proof the runtime is still present. On unknown/failure or exhausted bound stop effects and preserve uncertainty."
+    },
+    {
+      "step": "collect_once",
+      "argv": [
+        "/home/qian-qi/.local/bin/hepta-compute",
+        "collect",
+        "--request-id",
+        "<same-bound-id>",
+        "--max-bytes",
+        "<frozen-task-cap>"
+      ],
+      "dispatches_max": 1,
+      "precondition": "Same-ID terminal/stopped and original manifest identities verified; run before Git/reporting/unrelated work.",
+      "limits": "Keep ordinary 1 GiB router maximum and lower task limit; do not promote adapter/profile capabilities or change them.",
+      "next": "Capture complete raw response and local bytes. Nonzero/unknown is not automatic permission to repeat."
+    },
+    {
+      "step": "acceptance",
+      "checks": [
+        "complete declared artifact name set",
+        "each fresh source/size/SHA against original manifest",
+        "raw logs and receipts retained",
+        "separate normal release.phase=released or factual release limitation",
+        "source-specific science reader only on complete exact input"
+      ],
+      "not_sufficient": [
+        "CLI ok",
+        "REMOTE_TERMINAL alone",
+        "record.outputs truthy",
+        "manifest names without bytes",
+        "absence retirement alone"
+      ]
+    }
+  ],
+  "existing_router_timing_facts": {
+    "run_subcall_seconds": "intent.timeout + 120",
+    "each_colab_fetch_seconds": 150,
+    "ordinary_other_call_default_seconds": 90,
+    "release_subcall_seconds": 150,
+    "current_nineteen_fetch_timeout_sum_seconds": 2850,
+    "individual_timeouts_are_not_a_whole_completion_guarantee": true,
+    "run_subcall_includes_post_terminal_automatic_cache": true,
+    "adapter_cache_batch_has_independent_total_deadline": false,
+    "one_contents_request_connect_read_timeout_seconds": [
+      10,
+      30
+    ]
+  },
+  "resource_bindings_pending": {
+    "whole_wall_seconds": null,
+    "execute_window_seconds": null,
+    "observation_total_seconds": null,
+    "observation_count": null,
+    "collection_window_seconds": null,
+    "physical_memory_bytes": null,
+    "declared_artifact_total_bytes": null,
+    "required_free_bytes": null
+  },
+  "admission_math": "Whole deadline must include account/allocation/bind/submit/run, automatic payload cache after remote terminal, observation, retained logs, every fetch/hash, release and receipt publication. Per-request contents timeouts and per-file fetch timeouts are not a whole completion guarantee. No implicit retry or relaxed budget. A cache-miss fetch/read invokes _refresh and can first attempt the whole manifest; budget this nested work rather than assuming each fetch only handles its named file.",
+  "failure_custody": "Retain same request/provider IDs, original evidence and any exact partial files. Do not delete records/locks, overwrite outputs, change state-dir, adopt a different runtime or modify installed modules.",
+  "persistence_limit": "This orchestration removes avoidable inter-call handoff latency. The installed adapter already attempts automatic cache after committing terminal, but failed cache is not a failed compute terminal. This protocol cannot guarantee runtime retention or recover payloads never transferred before disappearance.",
+  "installed_source_review_pending": [
+    "Exact causal actor/time of runtime disappearance; actual runner and cached stdout body are now verified, but nineteen original science artifacts are still absent from the observed CAS listing."
+  ],
+  "operations": {
+    "h_calls": 0,
+    "new_runtime": 0,
+    "new_science": 0,
+    "collector_launches": 0,
+    "installed_source_changes": 0,
+    "refs": 0
+  },
+  "installed_source_findings": {
+    "adapter_git_blob": "cecd2673c5976f816f334afce68f6f603a80bd19",
+    "adapter_sha256": "df65c50a3e34100c4b24225c2687c656a953ff2752da5a1cf4de3508e93d2a2e",
+    "automatic_payload_cache_after_terminal_commit": true,
+    "per_entry_cache_failure_preserves_terminal": true,
+    "fetch_and_read_try_validated_cache_before_cloud": true,
+    "safe_receipt_omits_freshness_fields": [
+      "cloud_observation",
+      "refresh_error"
+    ],
+    "terminal_receipt_is_not_a_current_runtime_heartbeat": true,
+    "normal_collect_writes_outputs_only_after_complete_expected_file_copy": true,
+    "normal_collect_releases_after_verified_local_retention": true,
+    "original_runner_identity_confirmed_by_normal_inspect_key": true,
+    "original_runner_sha256": "e5c1ab1259a466772f91254f4ca2d87323083fab54ade944a795fe4eba73d9a7",
+    "original_runner_matched_registry_release": "research-30ec7cd-20261130",
+    "fetch_or_read_cache_miss_refreshes_entire_manifest": true
+  }
+}
