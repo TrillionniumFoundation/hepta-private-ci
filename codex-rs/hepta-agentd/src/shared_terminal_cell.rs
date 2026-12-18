@@ -42,6 +42,8 @@ use crate::shared_terminal_clock::SharedTerminalClockV1;
 mod bound_training;
 #[path = "shared_terminal_retrieval_dataset.rs"]
 mod retrieval_dataset;
+#[path = "shared_terminal_retrieval_publication_history.rs"]
+mod retrieval_publication_history;
 use crate::shared_terminal_publication::LoadedPublishedTerminalV1;
 use crate::shared_terminal_publication::PreparedTerminalPublicationV1;
 use crate::shared_terminal_publication::PublishedTerminalArtifactV1;
@@ -51,6 +53,7 @@ pub use retrieval_dataset::SharedRetrievalDatasetEvidenceV1;
 pub use retrieval_dataset::SharedRetrievalDatasetHistoryV1;
 pub use retrieval_dataset::SharedRetrievalDatasetV1;
 pub use retrieval_dataset::SharedRetrievalOutcomeRelationV1;
+pub use retrieval_publication_history::SharedRetrievalPublicationHistoryV1;
 
 #[derive(Debug, thiserror::Error)]
 pub enum SharedTerminalCellError {
@@ -97,6 +100,7 @@ pub struct SharedTerminalCandidateV1 {
     source: SharedExperienceUseV1,
     source_relation: SharedTerminalSourceRelationV1,
     retrieval_dataset: Option<Box<SharedRetrievalDatasetV1>>,
+    retrieval_training_profile: Option<TerminalCellProfileV1>,
     payload_digest: Digest32,
     payload_bytes: u64,
 }
@@ -326,7 +330,11 @@ impl AgentdSharedReplayHostV1 {
                 None => Err(source),
             };
         }
-        let published = prepared.publish(owner, clock.now()?)?;
+        let published = if candidate.requires_retrieval_owner() {
+            prepared.publish_retaining_history(owner, clock.now()?)?
+        } else {
+            prepared.publish(owner, clock.now()?)?
+        };
         // If source permission changes during publication, keep the durable
         // owner's truthful result but do not return a usable consumer handle.
         self.revalidate_with_ledger_check(&candidate, clock, &mut check_ledger)
@@ -380,14 +388,18 @@ impl AgentdSharedReplayHostV1 {
         self.revalidate_with_ledger_check(&publication.candidate, clock, &mut check_ledger)
             .await?;
         let now = clock.now()?;
-        let current = owner
-            .current_registry_view(now)
-            .map_err(SharedTerminalPublicationErrorV1::from)?;
-        let loaded = publication
+        let current = if publication.published.requires_anchored_owner() {
+            owner.anchored_current_registry_view(now)
+        } else {
+            owner.current_registry_view(now)
+        }
+        .map_err(SharedTerminalPublicationErrorV1::from)?;
+        let mut loaded = publication
             .published
             .load(snapshot, payload, current, now)?;
         self.revalidate_with_ledger_check(&publication.candidate, clock, &mut check_ledger)
             .await?;
+        loaded.revalidate_anchored_owner(owner, clock.now()?)?;
         Ok(PublishedSharedTerminalModelV1 {
             candidate: publication.candidate,
             loaded,
@@ -440,7 +452,12 @@ impl AgentdSharedReplayHostV1 {
                 return Err(error);
             }
         };
-        let current = match owner.current_registry_view(now) {
+        let current_result = if model.loaded.requires_anchored_owner() {
+            owner.anchored_current_registry_view(now)
+        } else {
+            owner.current_registry_view(now)
+        };
+        let current = match current_result {
             Ok(current) => current,
             Err(error) => {
                 model.loaded.close();

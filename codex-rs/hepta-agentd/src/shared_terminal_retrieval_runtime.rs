@@ -11,9 +11,11 @@ use super::SharedTerminalRuntimeOwnerV1;
 use crate::AgentdSharedReplayHostV1;
 use crate::AgentdState;
 use crate::IntuitionPolicyLearningSink;
+use crate::PublishedSharedTerminalCandidateV1;
 use crate::SharedRetrievalDatasetEvidenceV1;
 use crate::SharedRetrievalDatasetHistoryV1;
 use crate::SharedRetrievalDatasetV1;
+use crate::SharedRetrievalPublicationHistoryV1;
 use crate::SharedTerminalCandidateV1;
 use crate::SharedTerminalCellError;
 use crate::SharedTerminalRuntimeErrorV1;
@@ -119,6 +121,67 @@ impl SharedTerminalRuntimeOwnerV1 {
                 Ok(dataset)
             },
         )?)
+    }
+
+    /// Read an original ACK and reconstruct its pure training inputs. A decoded
+    /// package never grants permission to publish, repair files, or load a model.
+    pub(super) async fn restore_retrieval_publication(
+        &self,
+        policy_id: Sha256Digest,
+        history: SharedRetrievalPublicationHistoryV1,
+        state: &AgentdState,
+        cancellation: &CancellationToken,
+    ) -> Result<PublishedSharedTerminalCandidateV1, SharedTerminalRuntimeErrorV1> {
+        history.validate_bounds()?;
+        let receipt = history.original_acknowledgment(&self.artifacts)?;
+        let clock = SharedTerminalClockV1::NativeMilliseconds;
+        let result: Result<PublishedSharedTerminalCandidateV1, SharedTerminalCellError> = async {
+            let source = self.replay.read_source(&policy_id).await?;
+            let (candidate, prepared) = Self::with_retrieval_owners(
+                &self.learning,
+                state,
+                cancellation,
+                clock,
+                |learning, retrieval, now| {
+                    AgentdSharedReplayHostV1::reconstruct_retrieval_publication(
+                        source, learning, retrieval, history, now,
+                    )
+                },
+            )?;
+            let mut check = |candidate: &SharedTerminalCandidateV1, _| {
+                Self::revalidate_candidate_from_owners(
+                    &self.learning,
+                    state,
+                    cancellation,
+                    candidate,
+                    clock,
+                )
+            };
+            self.replay
+                .revalidate_with_ledger_check(&candidate, clock, &mut check)
+                .await?;
+            let published = prepared.recover_acknowledged(&self.artifacts, clock.now()?)?;
+            if published.receipt() != &receipt {
+                return Err(SharedTerminalCellError::Binding(
+                    "original publication ACK changed",
+                ));
+            }
+            self.replay
+                .revalidate_with_ledger_check(&candidate, clock, &mut check)
+                .await?;
+            let publication =
+                PublishedSharedTerminalCandidateV1::from_recovered_retrieval(candidate, published)?;
+            publication.revalidate_recovered_artifacts(&self.artifacts, clock.now()?)?;
+            Ok(publication)
+        }
+        .await;
+        result.map_err(|source| {
+            SharedTerminalCellError::PublicationAcknowledgedSourceUnavailable {
+                receipt: Box::new(receipt),
+                source: Box::new(source),
+            }
+            .into()
+        })
     }
 
     pub(super) async fn train_retrieval_bound(

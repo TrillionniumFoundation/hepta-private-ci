@@ -77,6 +77,7 @@ pub use shared_terminal_cell::SharedRetrievalDatasetEvidenceV1;
 pub use shared_terminal_cell::SharedRetrievalDatasetHistoryV1;
 pub use shared_terminal_cell::SharedRetrievalDatasetV1;
 pub use shared_terminal_cell::SharedRetrievalOutcomeRelationV1;
+pub use shared_terminal_cell::SharedRetrievalPublicationHistoryV1;
 pub use shared_terminal_cell::SharedTerminalCandidateV1;
 pub use shared_terminal_cell::SharedTerminalCellError;
 pub use shared_terminal_cell::SharedTerminalModelV1;

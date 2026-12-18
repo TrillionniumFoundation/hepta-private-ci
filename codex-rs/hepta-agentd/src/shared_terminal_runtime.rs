@@ -405,6 +405,12 @@ impl SharedTerminalRuntimeOwnerV1 {
                 self.restore_retrieval_dataset(policy_id, *history, state, cancellation)
                     .await?,
             )),
+            Request::RestoreRetrievalPublication { policy_id, history } => {
+                Reply::Publication(Box::new(
+                    self.restore_retrieval_publication(policy_id, *history, state, cancellation)
+                        .await?,
+                ))
+            }
             Request::TrainRetrievalBound {
                 policy_id,
                 dataset,

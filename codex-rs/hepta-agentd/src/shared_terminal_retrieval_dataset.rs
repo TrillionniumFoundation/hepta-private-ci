@@ -403,6 +403,7 @@ impl AgentdSharedReplayHostV1 {
     ) -> Result<SharedTerminalCandidateV1, SharedTerminalCellError> {
         dataset.require_source(&source)?;
         dataset.revalidate(learning, retrieval, now)?;
+        let original_profile = profile.clone();
         let mut candidate = Self::fit_bound_from_source(
             source,
             learning,
@@ -412,6 +413,7 @@ impl AgentdSharedReplayHostV1 {
             now,
         )?;
         candidate.retrieval_dataset = Some(Box::new(dataset));
+        candidate.retrieval_training_profile = Some(original_profile);
         Ok(candidate)
     }
 }
