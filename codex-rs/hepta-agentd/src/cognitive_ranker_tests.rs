@@ -658,7 +658,7 @@ fn loaded_model_preserves_negative_values_and_original_order_for_ties() {
     let mut ranked = original.clone();
     let observation = fixture
         .ranker
-        .rank(&owner(), /*generation*/1, "lemon", &mut ranked)
+        .rank(&owner(), /*generation*/ 1, "lemon", &mut ranked)
         .unwrap();
     assert_eq!(
         observation,

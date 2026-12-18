@@ -46,12 +46,8 @@ fn invoke(
     let source = encode(group, operation, target)?;
     let mut output = [0xa5_u8; OUTPUT_BYTES];
     let mut workspace = [0_u8; WORKSPACE_BYTES];
-    let written = codex_utils_hia_native::tabular_statistics(
-        &source,
-        &mut output,
-        &mut workspace,
-    )
-    .map_err(|_| LearnedOperatorError::Arithmetic)?;
+    let written = codex_utils_hia_native::tabular_statistics(&source, &mut output, &mut workspace)
+        .map_err(|_| LearnedOperatorError::Arithmetic)?;
     if written as usize != OUTPUT_BYTES {
         return Err(LearnedOperatorError::Arithmetic);
     }
