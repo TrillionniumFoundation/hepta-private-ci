@@ -1,0 +1,274 @@
+{
+  "schema": "hepta.joint-subtree-tightening.independent-runner-review.v1",
+  "reviewer": "/root/repo_audit",
+  "status": "full_static_review_no_AST_import_or_execution",
+  "conclusion": "No blocking resource, source-closure, process-lifecycle or output-schema defect found within the declared fixed-task scope.",
+  "identities": {
+    "runner": {
+      "git_blob": "03dc2bef89c8fe4bdf2066a3cbfd216f0fa5a261",
+      "bytes": 34191,
+      "sha256": "29cf0c5d6b2508ee61b3e67893e0d56425aba5e5900139a9b222b0ee4bb94b6b"
+    },
+    "stager": {
+      "git_blob": "bfc715545522eb8d94cb609057c3df9ccfc5be97",
+      "bytes": 7669,
+      "sha256": "3953438a8968bc2e5fb5aecd747e74717f46ca69b347c6886b1d57d2bf0595fe"
+    },
+    "manifest": {
+      "git_blob": "7a560fc4115c03ddc47e76fa74b114b3c82940a3",
+      "bytes": 3477,
+      "sha256": "673a9dc78733ab24e4c8b7ce3d7588b9611219afd2ca49f51b55dbf516d169e6"
+    },
+    "execution_contract": {
+      "git_blob": "ae653d8f63969fe3a5593eb3d7af1fb7104ddf42",
+      "bytes": 5927,
+      "sha256": "1c073c4ee092a47e345714c0468bd3fbc2bcc3bb04533ff8f1b3b81846e879c4"
+    },
+    "author_reverse_diff": {
+      "git_blob": "497bc333f32abf97283bae810a309430fa7c1b9c",
+      "bytes": 4190,
+      "sha256": "78b60dd5e74e45c78694d39c6e32148f814f1883f872cec30b7393c4ec114993"
+    }
+  },
+  "mathematical_source_review": "031781cf1306b64e176081b7340c3b1645fa62a0",
+  "comparison": {
+    "runner_baseline": "1446be6198c2d8b8e3e7cf8c7ba0f4b550da5603",
+    "stager_baseline": "9a7870884a593adc71aec4cb1757978137d0370e",
+    "independently_compared_functions": {
+      "need": {
+        "equal_after_index_name_only": true,
+        "before_chars": 74,
+        "after_chars": 74
+      },
+      "identity": {
+        "equal_after_index_name_only": true,
+        "before_chars": 194,
+        "after_chars": 194
+      },
+      "read": {
+        "equal_after_index_name_only": true,
+        "before_chars": 369,
+        "after_chars": 369
+      },
+      "write": {
+        "equal_after_index_name_only": true,
+        "before_chars": 307,
+        "after_chars": 307
+      },
+      "publish": {
+        "equal_after_index_name_only": true,
+        "before_chars": 501,
+        "after_chars": 501
+      },
+      "source_bytes": {
+        "equal_after_index_name_only": true,
+        "before_chars": 836,
+        "after_chars": 836
+      },
+      "outputs": {
+        "equal_after_index_name_only": true,
+        "before_chars": 669,
+        "after_chars": 669
+      },
+      "alive": {
+        "equal_after_index_name_only": true,
+        "before_chars": 129,
+        "after_chars": 129
+      },
+      "observe": {
+        "equal_after_index_name_only": true,
+        "before_chars": 189,
+        "after_chars": 189
+      },
+      "limits": {
+        "equal_after_index_name_only": true,
+        "before_chars": 239,
+        "after_chars": 239
+      },
+      "main": {
+        "equal_after_index_name_only": true,
+        "before_chars": 11384,
+        "after_chars": 11384
+      },
+      "child_unchanged_prefix": true,
+      "child_unchanged_suffix": true,
+      "old_child_invocation": "        result = modules[\"tighten_one_dimensional\"].tighten_original(\n            originals[\"result.json\"], tuple(originals[\"prompt_%02d.json\" % i] for i in range(16)),\n            originals[\"ttt_result.json\"], index_raw, PINS[\"INPUTS_JOINT_SUBTREE.json\"][\"sha256\"], emit, deadline)\n",
+      "new_child_invocation": "        result = modules[\"tighten_joint_subtree\"].tighten_original(\n            originals[\"result.json\"], tuple(originals[\"prompt_%02d.json\" % i] for i in range(16)),\n            originals[\"ttt_result.json\"], originals[\"one_dimensional_result.json\"],\n            index_raw, PINS[\"INPUTS_JOINT_SUBTREE.json\"][\"sha256\"], emit, deadline)\n"
+    },
+    "stager_changed_lines": [
+      1,
+      14,
+      15,
+      16,
+      86,
+      104,
+      128
+    ],
+    "scope": "Complete new runner and stager read. JavaScript independently compared shared resource/process/publication functions and child prefix/suffix against the old runner, normalizing only the input-index filename. The new validator and joint API call were read as new code."
+  },
+  "source_closure": {
+    "decoded_bundle_files": [
+      {
+        "name": "bundle_01.json",
+        "bytes": 64752,
+        "sha256": "1a3b438812aa531587b628840e79c16d49a27280162a8225edf1fa807f599368",
+        "git_blob": "2b79e75a5f897408f33e2f007a77d4a71c2d9732",
+        "member_count": 2
+      },
+      {
+        "name": "bundle_02.json",
+        "bytes": 63003,
+        "sha256": "813d1f89e08cf78da2a571576f26a003afb7bc5c16e6eb6d78c981e60cfe154b",
+        "git_blob": "0fc98b8a3bf9c6a9b0b1c70e38a5d8962a2c832e",
+        "member_count": 3
+      },
+      {
+        "name": "bundle_03.json",
+        "bytes": 63176,
+        "sha256": "bd37fc83f5bf820e57f4cb855527fd7e8d6e8611693650afc9002cd9005ba6b3",
+        "git_blob": "ef436f0b5975791f1ee0c36bf94f744f82999164",
+        "member_count": 4
+      },
+      {
+        "name": "bundle_04.json",
+        "bytes": 31092,
+        "sha256": "82256f90450170b3c4fd47169fba585acdf1c7c832051332494c1fbec1c0ecb5",
+        "git_blob": "cd6ac7c2530da06166b418d3d143dce05ea34e56",
+        "member_count": 2
+      }
+    ],
+    "actual_base64_decode_to_source_bytes_SHA256_checks": [
+      {
+        "name": "strict_intervals.py",
+        "bytes": 12547,
+        "sha256": "c946e41089631e26c7ed7943d651fcfd336ac129ace8822ca930b4b6da709f0d",
+        "expected_git_blob": "44ce191bc6aa9abd3ad7816218f32cae67a0b1bc",
+        "pin_match": true
+      },
+      {
+        "name": "partition_rows.py",
+        "bytes": 10980,
+        "sha256": "165c1509b25bb4fe740cb3920f6c5fa82e609f5e2f2cafe55cb6e28a32a67897",
+        "expected_git_blob": "c3e5c74bf0b0dd675aad08f984d28cd745a5e6c8",
+        "pin_match": true
+      },
+      {
+        "name": "bounded_policy_partition_plan.py",
+        "bytes": 8661,
+        "sha256": "dad3f7f8e47b6fc068f70cf7c557aa8bc9177f02cfe4ee4c556c7b6b5adfacc1",
+        "expected_git_blob": "97cc35cb31aebf7f5c068f4cbd712c2a7218cd9d",
+        "pin_match": true
+      },
+      {
+        "name": "evaluate_bounded_partition.py",
+        "bytes": 14172,
+        "sha256": "591b0fd0fe931ac3bbd424297ce1fee4dea8d814a8f67bf90f76a52ccc392e16",
+        "expected_git_blob": "6d45baf28faa556c60bdc0cc00a6ddf8f29735ad",
+        "pin_match": true
+      },
+      {
+        "name": "tighten_ttt_pairs.py",
+        "bytes": 17912,
+        "sha256": "86840a5c253d7f4c633e4f86d8545e440cc503ef94e53a0e571c1e46de274e0b",
+        "expected_git_blob": "778abd4867393c4bffbf3934952fd71d4acfe523",
+        "pin_match": true
+      },
+      {
+        "name": "tighten_one_dimensional.py",
+        "bytes": 19951,
+        "sha256": "0c63c9171e72e43fedc37099ece7c2a710b45c642b2b489071caa142a9f415fc",
+        "expected_git_blob": "bc7f19c30515e258c3d303e44c212796d2f3d3d5",
+        "pin_match": true
+      },
+      {
+        "name": "joint_subtree_rows.py",
+        "bytes": 12142,
+        "sha256": "89d4f0a75deaeb7e01e8ac18b833d1772b448057421b733ec5e826994b8e5915",
+        "expected_git_blob": "4eb7b4df4187450ee33bcc2cba5e43205ceb1975",
+        "pin_match": true
+      },
+      {
+        "name": "tighten_joint_subtree.py",
+        "bytes": 18351,
+        "sha256": "fd93c802a62e47bca6de95a03b32519be7e54e53efadac94b53285e42ff1c0ef",
+        "expected_git_blob": "da858e44d490253aac21a280be34e4001faeae6f",
+        "pin_match": true
+      },
+      {
+        "name": "INPUTS_JOINT_SUBTREE.json",
+        "bytes": 4357,
+        "sha256": "231d5cde98c9807eb1385f839534bf48ffc299a1db7ed2d7fe91241bd1a2e4ef",
+        "expected_git_blob": "e4bc4bff71080471953ccda467009932ab7c0b1d",
+        "pin_match": true
+      },
+      {
+        "name": "JOINT_COUNT_GAP_SUBTREE_TIGHTENING_ZH.md",
+        "bytes": 12198,
+        "sha256": "2fc6c6cb8f217e1fd77b791bc69a7dc68aef8db28b20f0cc1a850a50dcccbc94",
+        "expected_git_blob": "61bcefed077c3d487dd91ee072ae5c8d76c3bb7d",
+        "pin_match": true
+      },
+      {
+        "name": "bounded_runner.py",
+        "bytes": 34191,
+        "sha256": "29cf0c5d6b2508ee61b3e67893e0d56425aba5e5900139a9b222b0ee4bb94b6b",
+        "expected_git_blob": "03dc2bef89c8fe4bdf2066a3cbfd216f0fa5a261",
+        "pin_match": true
+      }
+    ],
+    "core_ten_pins_equal_to_already_reviewed_API": true,
+    "admitted_runner_raw_equals_bundle_member": true,
+    "exact_staged_source_count": 11,
+    "source_bytes": 165462,
+    "incoming_bytes": 225500,
+    "no_unlisted_or_duplicate_source_members": true,
+    "source_raws_are_compiled_from_same_admitted_bytes": true,
+    "original_evaluator_saved_but_not_loaded": true,
+    "CDF_guard": "strict_intervals normal_cdf_details and normal_cdf are replaced by the counted rejecting callback before partition_rows is loaded; the new core's cache-only call chain is separately reviewed."
+  },
+  "resource_findings": [
+    "Parent START is captured before source/input reads and imports; the original parent START+60 remains the success authority. Child receives remaining duration and rebases it to its own monotonic epoch, without extending the parent deadline.",
+    "Exactly one owned process group is created. RLIMIT_CPU30/31, CORE0 and nice15 are installed before the child runs. Five numerical-library thread variables are set to one. No AS/cgroup/affinity enforcement is claimed.",
+    "wait4 reaps the original child; success requires zero exit and whole owned-group disappearance. Failure kills only that owned group and uses one shared two-second cleanup deadline, also after the leader has exited.",
+    "Both log caps are checked during and after execution. Source/raw snapshot/input identities, result identity and every prompt identity are checked before success.",
+    "Observed parent and child RSS peaks are summed against256MiB. This is a post-observation acceptance condition rather than a physical memory reservation or hard address-space limit.",
+    "Final inventory, receipt and stdout publication remain inside the parent success deadline; any late publication can only replace a success receipt with failure and return nonzero."
+  ],
+  "output_findings": [
+    "Every prompt preserves both extrema's complete leaf/internal L/U/I encodings, exact dictionary references and objective/root words. The validator checks structure, order, complete interior-index coverage, count/shape and original result bindings; it does not independently re-optimize or reconstruct every LP constraint.",
+    "Fixed work validation requires16 prompts,448 tree interfaces,896 extrema,22176 leaves,27216 nodes and zero attempted new CDF calls. Historical same-quantity nesting, one original tail and unchanged finite-lambda transfer are checked.",
+    "The new-task2MiB acceptance envelope includes incoming bundles, stager, staged sources, source snapshot, logs and new numerical outputs. The19 original mathematical-input snapshots,5237853B, are separately retained and explicitly excluded.",
+    "The unchanged child1MiB payload limit reserves two64KiB records; parent prelaunch reserves that child payload plus seven64KiB metadata slots. Each prompt and final JSON remains64KiB; dictionary32KiB. Exceeding a bound fails the cohort without dropping allocation records.",
+    "Publication is create-only except failure-only replacement of an owned receipt. The original coarse/TTT/1D input paths are only read, not modified."
+  ],
+  "static_staging_envelope": {
+    "source_bytes": 165462,
+    "incoming_bytes": 225500,
+    "stager_bytes": 7669,
+    "success_receipt_using_32_character_numeric_token_bytes": 3898,
+    "declared_success_receipt_upper": 3931,
+    "prelaunch_using_declared_upper": 568024,
+    "limit": 589824,
+    "receipt_bound_method": "The frozen successful stager record shape was serialized in JavaScript with a32-character numeric-token upper allowance for elapsed time. Its3898B bound is below the declared3931B; no stager execution was performed.",
+    "scope": "568024B is a logical retained-byte bound for the exact fixed successful staging layout plus runner source snapshot. It assumes provider logs remain outside TASK; actual runner scans the whole task before launching and can reject unexpected files. It is not a filesystem quota or an observed run."
+  },
+  "limits": [
+    "This review did not execute AST/import/staging/child/LP/CDF or read new runtime artifacts. No numerical completion, runtime fit or output-size success is claimed.",
+    "The stage must actually return successful exit/receipt before root admits the numerical run. Merely possessing correctly hashed staged files is not a replacement for that phase's actual result.",
+    "Path checks assume the ordinary exclusively owned task/parent directories remain stable. They are not a proof against adversarial concurrent directory substitution.",
+    "On a failed snapshot phase, planned INPUT_BYTES and inventory retention metadata must not be interpreted as verified complete originals; only successful input-before/input-after checks establish the full19-input snapshot.",
+    "A process or I/O stall may prevent a failure receipt from being written; the gate's success condition remains fail-closed and the external owner retains the actual termination/partial evidence.",
+    "accepted/statistical_acceptance remain false; ideal-real enclosure signs do not certify F64 sampler bias, shared85 optimum or natural-model quality."
+  ],
+  "operations": {
+    "JavaScript_metadata_hash_base64_diff_checks": true,
+    "Python_AST": 0,
+    "Python_imports": 0,
+    "child_launches": 0,
+    "H_calls": 0,
+    "CDF_calls": 0,
+    "LP_calls": 0,
+    "ref_updates": 0
+  },
+  "blocking_findings": []
+}
