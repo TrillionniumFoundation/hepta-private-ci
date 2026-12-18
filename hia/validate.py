@@ -586,6 +586,7 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                           "test_agent_run_deadline_abi.py",
                           "test_ndu_fixed_abi.py", "test_automation_interval_math_abi.py",
                           "test_learning_ledger_event_abi.py",
+                          "test_prompt_lifecycle_revision_abi.py",
                           "test_learning_ledger_append_abi.py") and "RUSTC" in base:
                 command.extend(["--rustc", base["RUSTC"]])
             deps = ((build, rust, oracle) if script in

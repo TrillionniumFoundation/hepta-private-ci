@@ -51,6 +51,7 @@ impl fmt::Display for NativeAbiError {
 impl Error for NativeAbiError {}
 
 #[cfg(any(
+    feature = "prompt-lifecycle-revision",
     feature = "agent-run-deadline",
     feature = "wire-negotiation",
     feature = "wire-frame",
@@ -234,3 +235,8 @@ pub use learning_ledger_append::learning_ledger_append;
 mod agent_run_deadline;
 #[cfg(feature = "agent-run-deadline")]
 pub use agent_run_deadline::agent_run_deadline;
+
+#[cfg(feature = "prompt-lifecycle-revision")]
+mod prompt_lifecycle_revision;
+#[cfg(feature = "prompt-lifecycle-revision")]
+pub use prompt_lifecycle_revision::prompt_lifecycle_revision;

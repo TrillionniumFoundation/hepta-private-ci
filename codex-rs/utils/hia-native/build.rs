@@ -94,4 +94,7 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_LEARNING_LEDGER_APPEND").is_some() {
         link_native("learning_ledger_append");
     }
+    if std::env::var_os("CARGO_FEATURE_PROMPT_LIFECYCLE_REVISION").is_some() {
+        link_native("prompt_lifecycle_revision");
+    }
 }

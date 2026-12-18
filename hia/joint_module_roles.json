@@ -1772,6 +1772,51 @@
       "source_origin": "new HIA implementation; original semantic source is frozen in fixtures/agent_run_deadline",
       "source_git_blob": "38a6976f09a87fcf960e9857016111bd2e73666b",
       "source_sha256": "dc9df89d6ed06c4361391f1af2740444fba5a4ba6a84362c58e40c9c091ac050"
+    },
+    {
+      "module": "prompt_lifecycle_revision",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/prompt_lifecycle_revision.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing non-test DurablePromptRegistry register_factor, admit_factor_final_use and register_realization_final_use APIs reach the original core next_revision before mutation. Existing retire_factor_final_use and revoke_factor_final_use APIs reach governed pure preflight after original authority checks. DurablePromptRegistry retains authority, locks, cloning and persistence. At a985 AgentdPromptPipelineOwner opens and reads the registry; neither ordinary nor governed daemon write routes are established. Feature forwarding is linkage, not daemon execution evidence.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-prompt-registry",
+          "path": "codex-rs/hepta-prompt-registry",
+          "link_feature": "prompt-lifecycle-revision"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-prompt-registry",
+              "path": "codex-rs/hepta-prompt-registry"
+            }
+          ],
+          "link_feature": "prompt-lifecycle-revision"
+        },
+        {
+          "package": "codex-hepta-intelligence",
+          "path": "codex-rs/hepta-intelligence",
+          "via": [
+            {
+              "package": "codex-hepta-prompt-registry",
+              "path": "codex-rs/hepta-prompt-registry"
+            }
+          ],
+          "link_feature": "prompt-lifecycle-revision"
+        }
+      ],
+      "raw_abi_gate": "test_prompt_lifecycle_revision_abi.py",
+      "source_git_blob": "38d8caba0d4c1cb0b6b0204bf768ae416097d1ab",
+      "source_sha256": "50a29a73a668742a52fcafcce345253c34c77a7be514bf812a04b7eeeb2eba14",
+      "authored_from_revision": "a9858fa6b02fef35553b98f3fa9eda5cd0aa4dd9"
     }
   ],
   "platform_components": [
