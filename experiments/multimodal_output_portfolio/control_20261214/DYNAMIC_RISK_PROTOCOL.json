@@ -1,0 +1,65 @@
+{
+  "schema": "hepta.research.dynamic-failure-budget.protocol.v1",
+  "protocol_date": "2026-12-14",
+  "freeze_state": "written_and_hashed_before_first_budget_export_execution",
+  "scope": "Exact finite-model continuation semantics and executable budget certificates for all saved chance-constrained policies; no retraining, new optimization, new context sample, or generic NDU claim.",
+  "dependencies": {
+    "constrained_generation.py": "3b25d38fdd6b3cd99a9bd04ddb5477ee93c8a6f4d1cc8e33e2185a9619dac041",
+    "CONSTRAINED_PROTOCOL.json": "21ef3354eb110aaf297635c61eb06e551742c4e6b85d9cfee153941fbafe5cca",
+    "CONSTRAINED_RESULTS.json": "f14260050044e147c5b4212b80a29c4e7b5782e0d39f6f06fbb3e2209bb520ef",
+    "learned_control.py": "0ba27b6dcb1fe5bb9567c36ce8f5c62bd3567084d331b0ae58490391ad45a940",
+    "LEARNING_PROTOCOL.json": "b075fdb1665eee13a83247c47be94454fbe7a19a74bed67cbaff62cdd340bd2e"
+  },
+  "controllers": "Every expected and entropic optimal policy from the complete constrained-results attempt zero: 11 contexts times 2 profiles. Retain the list of 117 infeasible contexts; no controller is synthesized for them.",
+  "contexts": {
+    "count": 128,
+    "seed": 202612142,
+    "expected_sha256": "dc7ecb46903907fe65d2f0223292faba818a352b4e5b4c033cedae189bd4d2de"
+  },
+  "initial_failure_budget": 0.1,
+  "quality_integer_percent_threshold": 40,
+  "cap": 5,
+  "horizon": 4,
+  "risk_aversion": 2.0,
+  "failure_event": "Integer terminal quality below 40. Quality coefficients remain 8/16/36 percent; utility action costs do not redefine the failure event.",
+  "backward": "For the fixed saved policy, r_i=pi_emit*f_i+sum_refine pi_a sum_j K_ija*r_j, terminal f_i in {0,1}. Action budgets are f_i for emit and sum_j K_ija*r_j for refine.",
+  "allocation": "Initial decision budget is exactly 0.1; every subsequent decision node receives r_i. Refinement outcomes receive the child r_j; emitted terminal outcomes receive f_i. Thus the budget process is a supermartingale with possible initial slack and a martingale thereafter.",
+  "serialization": "Store shared augmented-state catalogue, original sparse policy, conditional failure for every node, reach probability for every node, and four refinement action budgets at each nonterminal node. Successor allocations are independently recoverable by the child-node lookup; emit budget is the integer failure indicator.",
+  "independent_traversal": "Enumerate every positive-probability raw hit/erase path and policy action draw from the initial node without the LP matrix or backward values. Aggregate reach and joint terminal-failure masses for each visited node; their ratio verifies conditional failure. Also check a separate forward kernel propagation.",
+  "verification": {
+    "numeric_tolerance": 1e-10,
+    "comparison_tolerance": 1e-12,
+    "checks": [
+      "node action-lottery budget supermartingale",
+      "chosen-action successor budget identity",
+      "terminal failure domination",
+      "path-enumeration versus backward conditional failure",
+      "path-enumeration versus forward reach mass",
+      "initial failure versus saved policy success",
+      "expected net utility and exponential moment versus saved controller",
+      "expected budget by stopped/absorbed step",
+      "modeled work cap and terminal path mass"
+    ],
+    "boundary_rule": "Record signed floating residuals; do not inflate the initial budget or silently clamp probabilities to hide excess."
+  },
+  "branch_fixture": {
+    "choices": [
+      "safe: terminal quality success, return 0",
+      "risky: probability 0.9 of quality success and return 1, probability 0.1 of quality failure and return 0"
+    ],
+    "root_budget": 0.1,
+    "correct_successor_budgets": [
+      0.0,
+      1.0
+    ],
+    "uniform_reset_budget": 0.1,
+    "claim": "Risky is initial-budget feasible and optimal for both expected return and eta=2 CE. Requiring failure <=0.1 again at every successor excludes its failure branch and thus this original optimum. This fixture checks semantics only."
+  },
+  "retention": "Append attempts and retain all controller records and failures; do not modify the LP, original protocol, parameters, or original results.",
+  "limits": {
+    "source_lines": 350,
+    "results_bytes": 512000,
+    "training_updates": 0,
+    "new_optimization_solves": 0
+  }
+}

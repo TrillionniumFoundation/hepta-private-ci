@@ -1,0 +1,118 @@
+{
+  "schema": "hepta.ndu.moment-gradient.protocol.v1",
+  "frozen_before_numerical_execution": true,
+  "source": "ndu_moment_gradient.py",
+  "source_sha256": "c65a0060307f2b4a07f266cfa6d0c0984b9dd2c0f282833676ddb9294c60e042",
+  "specification": {
+    "path": "docs/learning/NDU_FBSDE_SPEC.md",
+    "sha256": "199c18d5cbee45434128b0511e4f5a1de103a85e39d1ada44849f920621d9c17"
+  },
+  "seed": 202612149,
+  "cases": 32,
+  "outcomes": 3,
+  "noise_dimensions": 2,
+  "utility_rows": 3,
+  "parameter_dimensions": 12,
+  "dtype": "float64",
+  "eta": 0.8,
+  "beta": 0.35,
+  "dt": 0.2,
+  "theta_groups": {
+    "0:6": "jointly affect softmax outcome probabilities, all three tanh utility rows and tanh running utility",
+    "6:10": "rotation angle, log first scale, log second scale, upper-triangular shear",
+    "10:12": "raw noise-coordinate shift; canceled by conditional centering"
+  },
+  "noise_points": [
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      -1,
+      -1
+    ]
+  ],
+  "coordinate_map": "m_i=A x_i+shift; A=rotation(angle) diag(exp(first),exp(second)) [[1,shear],[0,1]]; centered increments xi_i=m_i-sum p_j m_j",
+  "context_generation": "NumPy default_rng(seed), 32 sequential cases; per case logits N(0,.2)[3], probability weights N(0,.25)[3,6], terminal bases N(0,.3)[3,3], terminal weights N(0,.25)[3,3,6], running bases N(0,.2)[3], running weights N(0,.25)[3,6], fixed upstream G N(0,.7)[3,2], then theta N(0,.2)[12]. No rejection sampling or case replacement.",
+  "profile": "One explicit backward Euler step with f_i=r_i-beta*u_i-eta/2 * Z Q Z^T, Q=Sigma/dt, scalar objective uses utility row 0. J=(1-beta*dt)E[u]+dt E[r]-eta/2 Z Sigma Z^T.",
+  "independent_oracle": "For three strictly positive outcomes and affine-independent two-dimensional noise, all centered scalar terminal values are representable. J=(1-beta*dt)E[u]+dt E[r]-eta/2 Var(u); this evaluator constructs no moments or linear solve.",
+  "analytic_checks": [
+    "centered moment derivatives dSigma and dB",
+    "implicit dZ=(dB-Z dSigma) Sigma^-1 via stable right solve",
+    "full parameter gradient including softmax likelihood and terminal/running-value derivatives",
+    "three-utility-row VJP H=G Sigma^-T with symmetric covariance adjoint",
+    "A and shift invariance of objective total derivative"
+  ],
+  "finite_difference_step": 1e-05,
+  "difference_scheme": "centered differences of each of 12 theta coordinates at the fixed unmodified parameter point; 384 pairs total. Reuse perturbed values for independent scalar oracle, solve objective, moment derivatives and multi-row VJP.",
+  "tolerances": {
+    "objective_oracle_error": 2e-12,
+    "linear_solve_residual": 2e-12,
+    "representation_residual": 2e-12,
+    "conditional_centering_error": 2e-12,
+    "probability_derivative_mass_error": 2e-12,
+    "multiutility_vjp_duality_error": 2e-12,
+    "coordinate_total_derivative_error": 2e-12,
+    "gradient_oracle_fd_error": 2e-07,
+    "gradient_solve_fd_error": 2e-07,
+    "moment_fd_error": 2e-07,
+    "multiutility_vjp_fd_error": 2e-07,
+    "coordinate_solve_fd_error": 2e-07
+  },
+  "minimum_eigenvalue": 1e-08,
+  "maximum_condition_number": 1000000.0,
+  "negative_control": "Keep all other derivatives but replace dZ by dB Sigma^-1, omitting -Z dSigma. Preserve every case and its errors. No training or post-result tuning.",
+  "negative_control_threshold": 1e-05,
+  "minimum_detected_negative_controls": 1,
+  "orthogonal_residual_fixture": {
+    "outcomes": 4,
+    "probabilities": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "increments": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        -1
+      ]
+    ],
+    "u": "x1*x2",
+    "expected_covariance": "I2",
+    "expected_cross_moment": [
+      0,
+      0
+    ],
+    "expected_z": [
+      0,
+      0
+    ],
+    "expected_residual_variance": 1,
+    "interpretation": "Exact solve and positive-definite covariance do not establish complete martingale representation; an orthogonal increment is required."
+  },
+  "recording": "Preserve all 32 case records including failures, incomplete-gradient negative control, covariance conditions and one orthogonal-residual fixture. Append attempts; do not overwrite previous attempts. Source/protocol changes require a separately declared revision.",
+  "maximum_result_bytes": 524288,
+  "nonclaims": [
+    "No training, optimizer selection, new generalization confidence interval or media inference.",
+    "No gradients through Q32 ties-to-even rounding or clipping; training precision is a distinct continuous profile.",
+    "No proof of arbitrary recursive-NDU optimality, monotone Euler scheme, endogenous filtration differentiation or continuous-time convergence.",
+    "The quadratic moment Euler profile is not the exact exponential-certainty-equivalent aggregator."
+  ]
+}

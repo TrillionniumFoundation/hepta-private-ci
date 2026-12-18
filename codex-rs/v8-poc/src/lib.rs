@@ -66,9 +66,81 @@ mod tests {
         assert!(!super::embedded_v8_version().is_empty());
     }
 
+    #[derive(Debug, Eq, PartialEq)]
+    enum SandboxContractError {
+        FeatureRequiresSandbox,
+        ExpectedSandbox,
+        ExpectedNoSandbox,
+        InvalidExpectation,
+    }
+
+    fn sandbox_contract(
+        linked: bool,
+        required_by_feature: bool,
+        expected: Option<&str>,
+    ) -> Result<(), SandboxContractError> {
+        if required_by_feature && !linked {
+            return Err(SandboxContractError::FeatureRequiresSandbox);
+        }
+        match expected {
+            None => Ok(()),
+            Some("true") if linked => Ok(()),
+            Some("false") if !linked => Ok(()),
+            Some("true") => Err(SandboxContractError::ExpectedSandbox),
+            Some("false") => Err(SandboxContractError::ExpectedNoSandbox),
+            Some(_) => Err(SandboxContractError::InvalidExpectation),
+        }
+    }
+
     #[test]
     fn sandbox_feature_matches_linked_v8() {
-        assert_eq!(super::linked_v8_has_sandbox(), cfg!(feature = "sandbox"));
+        // Cargo can enable v8's sandbox through another workspace dependency
+        // without enabling this crate's forwarding feature. That local feature
+        // requires a sandbox when present; its absence does not forbid one.
+        // Artifact lanes pin either polarity independently of feature unification.
+        let expected = std::env::var_os("CODEX_V8_EXPECT_SANDBOX");
+        let expected = expected.as_deref().map(|value| {
+            value
+                .to_str()
+                .expect("CODEX_V8_EXPECT_SANDBOX must be valid UTF-8")
+        });
+        assert_eq!(
+            sandbox_contract(
+                super::linked_v8_has_sandbox(),
+                cfg!(feature = "sandbox"),
+                expected,
+            ),
+            Ok(()),
+        );
+    }
+
+    #[test]
+    fn sandbox_contract_preserves_both_artifact_polarities() {
+        use SandboxContractError::ExpectedNoSandbox;
+        use SandboxContractError::ExpectedSandbox;
+        use SandboxContractError::FeatureRequiresSandbox;
+        use SandboxContractError::InvalidExpectation;
+
+        let cases = [
+            (false, false, None, Ok(())),
+            (true, false, None, Ok(())),
+            (true, true, None, Ok(())),
+            (false, true, None, Err(FeatureRequiresSandbox)),
+            (true, false, Some("true"), Ok(())),
+            (false, false, Some("false"), Ok(())),
+            (false, false, Some("true"), Err(ExpectedSandbox)),
+            (true, false, Some("false"), Err(ExpectedNoSandbox)),
+            (true, true, Some("false"), Err(ExpectedNoSandbox)),
+            (true, false, Some("TRUE"), Err(InvalidExpectation)),
+            (false, false, Some(""), Err(InvalidExpectation)),
+        ];
+        for (linked, required_by_feature, expected, wanted) in cases {
+            assert_eq!(
+                sandbox_contract(linked, required_by_feature, expected),
+                wanted,
+                "linked={linked}, required_by_feature={required_by_feature}, expected={expected:?}",
+            );
+        }
     }
 
     #[test]

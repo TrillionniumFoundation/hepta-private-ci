@@ -1,0 +1,78 @@
+{
+  "status": "PASS_NATIVE_DIFFERENTIAL_AND_SEPARATE_CARGO_GATE",
+  "scope": "standalone native control plus oracle differential; Cargo crate gate separate",
+  "records": [
+    {
+      "step": "rustc_version",
+      "exit_code": 0,
+      "elapsed_seconds": 0.0239255391061306,
+      "stdout_tail": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.96.0\nLLVM version: 22.1.2\n",
+      "stderr_tail": ""
+    },
+    {
+      "step": "rustfmt",
+      "exit_code": 0,
+      "elapsed_seconds": 0.043134619016200304,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "step": "compile",
+      "exit_code": 0,
+      "elapsed_seconds": 0.5944338627159595,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    {
+      "step": "differential",
+      "exit_code": 0,
+      "elapsed_seconds": 0.17425850313156843,
+      "stdout_tail": "{\"status\": \"PASS\", \"case_count\": 35, \"executed_queries\": 1224, \"failure_count\": 0, \"max_absolute_error\": 1.5265566588595902e-16, \"elapsed_seconds\": 0.09737343015149236}\n",
+      "stderr_tail": ""
+    },
+    {
+      "step": "compile_unit_tests",
+      "exit_code": 1,
+      "elapsed_seconds": 0.2143484940752387,
+      "stdout_tail": "",
+      "stderr_tail": "error[E0432]: unresolved import `pretty_assertions`\n --> codex-rs/hepta-ndu/src/generation_control_tests.rs:1:5\n  |\n1 | use pretty_assertions::assert_eq;\n  |     ^^^^^^^^^^^^^^^^^ use of unresolved module or unlinked crate `pretty_assertions`\n  |\n  = help: you might be missing a crate named `pretty_assertions`\n\nwarning: unused import: `super::GenerationActionV1`\n --> codex-rs/hepta-ndu/src/generation_control_tests.rs:3:5\n  |\n3 | use super::GenerationActionV1;\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^\n  |\n  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default\n\nwarning: unused import: `super::GenerationActionValueV1`\n --> codex-rs/hepta-ndu/src/generation_control_tests.rs:4:5\n  |\n4 | use super::GenerationActionValueV1;\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: unused import: `super::GenerationControlError`\n --> codex-rs/hepta-ndu/src/generation_control_tests.rs:5:5\n  |\n5 | use super::GenerationControlError;\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nerror: aborting due to 1 previous error; 3 warnings emitted\n\nFor more information about this error, try `rustc --explain E0432`.\n"
+    }
+  ],
+  "formatted_files": {
+    "codex-rs/hepta-ndu/src/generation_control.rs": {
+      "bytes": 10954,
+      "sha256": "dc4aa49722d0e759ceb362167825c777d5c9e180bfbef557771fa074e79fe7d8",
+      "lines": 289,
+      "original_sha256": "75ebe07dffb3cfec782953d7ed4a38eb87949f6cc554806638c062f12946499f"
+    },
+    "codex-rs/hepta-ndu/src/generation_control_tests.rs": {
+      "bytes": 7057,
+      "sha256": "de8d8edb2fec364280d9f730a2e42a5a673308adfe996a0e629b13d3d2453f9f",
+      "lines": 230,
+      "original_sha256": "3545ebe61e2794b60b87a84b606476538d6e95c6d7d2aa98c975e3c79da3376f"
+    },
+    "codex-rs/hepta-ndu/src/lib.rs": {
+      "bytes": 9593,
+      "sha256": "9f4accb04bab3368971a0de0ffa83b5c4845442670c36da4e1222c734973d905",
+      "lines": 221,
+      "original_sha256": "9f4accb04bab3368971a0de0ffa83b5c4845442670c36da4e1222c734973d905"
+    },
+    "codex-rs/hepta-ndu/tests/generation_control_feedback.rs": {
+      "bytes": 5785,
+      "sha256": "e612630bded80107f6e18a954a370c082531a91f7ea8610418b6a606c337c539",
+      "lines": 151,
+      "original_sha256": "06734e2caf1d3441630bdf1e98fd235db0362ab8ad1c2171338e79be07929daa"
+    },
+    "experiments/multimodal_output_portfolio/control_20261214/native_control.rs": {
+      "bytes": 5078,
+      "sha256": "ca0a18033eceee20e8e6f0342ad3485bf9220e40e5e9f8cb0c9a3cfda733e895",
+      "lines": 130,
+      "original_sha256": "d22234ad3f0dff4c0c27d384462fddbaef4dcccaf2720e405ce6f8ad1dae83ad"
+    }
+  },
+  "standalone_unit_test_compile": "FAILED: external pretty_assertions dev dependency requires Cargo; no unit tests executed by standalone attempt",
+  "runtime_job_id": "1a27806046d-10ced-1c68b",
+  "execution_host_alias": "desktop",
+  "cargo_gate_result_file": "RUST_GATE_RESULTS.json",
+  "cargo_gate_note": "Later full workspace gate passed 166/166; the earlier bare-rustc test compile failure remains in records."
+}

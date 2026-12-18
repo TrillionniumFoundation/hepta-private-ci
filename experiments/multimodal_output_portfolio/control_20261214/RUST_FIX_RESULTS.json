@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.generation-control.rust-fix-gate.v1",
+  "status": "PASS",
+  "command": [
+    "just",
+    "fix",
+    "--locked",
+    "--offline",
+    "-p",
+    "codex-hepta-ndu"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 25.12826580228284,
+  "source_hashes_before": {
+    "codex-rs/hepta-ndu/src/generation_control.rs": "dc4aa49722d0e759ceb362167825c777d5c9e180bfbef557771fa074e79fe7d8",
+    "codex-rs/hepta-ndu/src/generation_control_tests.rs": "de8d8edb2fec364280d9f730a2e42a5a673308adfe996a0e629b13d3d2453f9f",
+    "codex-rs/hepta-ndu/src/lib.rs": "9f4accb04bab3368971a0de0ffa83b5c4845442670c36da4e1222c734973d905",
+    "codex-rs/hepta-ndu/tests/generation_control_feedback.rs": "e612630bded80107f6e18a954a370c082531a91f7ea8610418b6a606c337c539"
+  },
+  "source_hashes_after": {
+    "codex-rs/hepta-ndu/src/generation_control.rs": "dc4aa49722d0e759ceb362167825c777d5c9e180bfbef557771fa074e79fe7d8",
+    "codex-rs/hepta-ndu/src/generation_control_tests.rs": "de8d8edb2fec364280d9f730a2e42a5a673308adfe996a0e629b13d3d2453f9f",
+    "codex-rs/hepta-ndu/src/lib.rs": "9f4accb04bab3368971a0de0ffa83b5c4845442670c36da4e1222c734973d905",
+    "codex-rs/hepta-ndu/tests/generation_control_feedback.rs": "e612630bded80107f6e18a954a370c082531a91f7ea8610418b6a606c337c539"
+  },
+  "source_changed": false,
+  "stdout_tail": "",
+  "stderr_tail": "cargo clippy --fix --tests --allow-dirty {args}\nwarning: patch `imbl v6.1.0 (<runtime-task>/crate-workspace-v1/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph\nhelp: Check that the patched package version and available features are compatible\n      with the dependency requirements. If the patch has a different version from\n      what is locked in the Cargo.lock file, run `cargo update` to use the new\n      version. This may also occur with an optional dependency that is not enabled.\n    Checking typenum v1.20.0\n    Checking cfg-if v1.0.4\n    Checking zeroize v1.9.1\n    Checking const-oid v0.10.2\n    Checking cpufeatures v0.3.0\n    Checking sha2-asm v0.6.4\n    Checking serde_core v1.0.229\n    Checking linux-raw-sys v0.12.1\n    Checking der v0.8.2\n    Checking hybrid-array v0.4.15\n    Checking generic-array v0.14.7\n    Checking spki v0.8.1\n    Checking pkcs8 v0.11.0\n    Checking crypto-common v0.2.2\n    Checking block-buffer v0.12.0\n    Checking crypto-common v0.1.7\n    Checking block-buffer v0.10.4\n    Checking signature v3.0.0\n    Checking digest v0.10.7\n    Checking subtle v2.6.1\n    Checking cpufeatures v0.2.17\n    Checking bitflags v2.13.2\n    Checking sha2 v0.10.9\n    Checking rustix v1.1.6\n    Checking ed25519 v3.0.0\n    Checking digest v0.11.3\n    Checking zmij v1.0.19\n    Checking itoa v1.0.17\n    Checking sha2 v0.11.0\n    Checking curve25519-dalek v5.1.0\n    Checking memchr v2.8.1\n    Checking serde_json v1.0.157\n    Checking serde v1.0.229\n    Checking ed25519-dalek v3.0.0\n    Checking libc v0.2.186\n    Checking codex-hepta-types v0.0.0 (<runtime-task>/crate-workspace-v1/codex-rs/hepta-types)\n    Checking yansi v1.0.1\n    Checking fastrand v2.5.0\n    Checking diff v0.1.13\n    Checking once_cell v1.21.4\n    Checking pretty_assertions v1.4.1\n    Checking getrandom v0.4.3\n    Checking codex-hepta-contracts v0.0.0 (<runtime-task>/crate-workspace-v1/codex-rs/hepta-contracts)\n    Checking tempfile v3.27.0\n    Checking codex-hepta-ndu v0.0.0 (<runtime-task>/crate-workspace-v1/codex-rs/hepta-ndu)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 24.77s\n",
+  "scope": "Isolated task workspace only; no edits copied to shared repository by this job",
+  "runtime_status": {
+    "state": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "job_id": "1a27818b1a5-10ced-1c7c6"
+  },
+  "execution_host_alias": "desktop",
+  "diff_audit_file": "RUST_FIX_DIFF_AUDIT.json",
+  "tests_rerun_after_fix": false
+}

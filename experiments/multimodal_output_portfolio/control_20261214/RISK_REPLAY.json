@@ -1,0 +1,843 @@
+{
+  "schema": "hepta.research.recursive-entropic.independent-review.v1",
+  "status": "PASS_WITH_PROVENANCE_AND_REPORTING_NOTES",
+  "review_date": "2026-12-14",
+  "input_sha256": {
+    "risk_recursive_control.py": "ef838d2905bc5ee386a62a192759ac1e31b587e7b55065dae8a8b9f1ea36a32d",
+    "RISK_PROTOCOL.json": "cefaba5d58dbb2ad60003e847c90d843dbeec904585e5c73dcf76956e717da74",
+    "RISK_RESULTS.json": "36fa7d1920bc41a9bcf88c337df799d302ba87ce3ab9ef4d4849e86b8f6b5560"
+  },
+  "dependencies_verified": {
+    "learned_control.py": "0ba27b6dcb1fe5bb9567c36ce8f5c62bd3567084d331b0ae58490391ad45a940",
+    "LEARNING_PROTOCOL.json": "b075fdb1665eee13a83247c47be94454fbe7a19a74bed67cbaff62cdd340bd2e",
+    "LEARNING_RESULTS.json": "b237c7bc914b1fb3c067a78bfe4e32e00cc5ea862340d57d29a52c030b68c1f0"
+  },
+  "reviewed_rust_source_hashes": {
+    "codex-rs/hepta-ndu/src/recursive.rs": {
+      "registered": "8f5b71cbbc217d4b07a0d4797944eedf5d3c3bd3884cd6fbcb304a48318102fb",
+      "actual": "8f5b71cbbc217d4b07a0d4797944eedf5d3c3bd3884cd6fbcb304a48318102fb",
+      "matches": true
+    },
+    "codex-rs/hepta-ndu/src/generation_control.rs": {
+      "registered": "75ebe07dffb3cfec782953d7ed4a38eb87949f6cc554806638c062f12946499f",
+      "actual": "dc4aa49722d0e759ceb362167825c777d5c9e180bfbef557771fa074e79fe7d8",
+      "matches": false,
+      "documented_rustfmt_mapping": "FORMATTED_MANIFEST.json"
+    }
+  },
+  "theory_prefix_sha256_verified": "45157a19184991862bee46b195b14bd0b90cb80d61ec55f616cd5f6c27e74ba2",
+  "execution": {
+    "training_updates": 0,
+    "policy_context_replays": 3456,
+    "initial_checkpoint_context_replays": 288,
+    "finite_difference_directions": 28,
+    "finite_difference_objective_evaluations": 56,
+    "contexts_per_gradient_check": 4,
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "wall_seconds": 0.5819236380011716,
+    "process_cpu_seconds": 0.5647612329999999
+  },
+  "method": "Independent MLP forward, physical probability and exponential path-weight forward propagation; independent recursive deterministic baselines; direct-exp environment-only evaluation. No risk.values or risk.full_path_moments for replay metrics.",
+  "maximum_metric_error_vs_saved": 2.6645352591003757e-15,
+  "maximum_physical_mass_error": 9.992007221626409e-16,
+  "initial_and_final_train_metric_max_error": 8.326672684688674e-17,
+  "six_run_parameter_checks": [
+    {
+      "label": "cold_seed11",
+      "initial_sha256": "b44dee71c0968417a8fabe6841b3137285492a29635f558b7d438ca41014dec3",
+      "final_sha256": "16b1efc2d1844e17f4bb15f022e799eae018a6a8f59faaf611e87607a2c825a1",
+      "same_seed_warm_start_verified": false,
+      "trace_last_step": 800
+    },
+    {
+      "label": "cold_seed29",
+      "initial_sha256": "945becdf9a28c9d4a579b33a9953f8094056d75da784c6f7bb98d4ce1d88407a",
+      "final_sha256": "38ce4c5330ab3bdb69117bf47a6a2187b20f0d848c8e20c18142795e51d66b64",
+      "same_seed_warm_start_verified": false,
+      "trace_last_step": 800
+    },
+    {
+      "label": "cold_seed47",
+      "initial_sha256": "c470e83daef32844a12d21c7670eb1e2996a2c998f6134029b7d93b9242f5ac3",
+      "final_sha256": "32d1f3cad3e1e8d98ff5329ffd3795f18536918d05c682726db871d0cc4c4ead",
+      "same_seed_warm_start_verified": false,
+      "trace_last_step": 800
+    },
+    {
+      "label": "expected_pretrained_seed11",
+      "initial_sha256": "c3f5fe8918a3f7d7e5f32701421677517a2dc78f0ac19a86587c6699028e5ca1",
+      "final_sha256": "b550a52d7adc915dd6d3bcf5840cc06461f6ab0675557d1a7be644c9883ad28f",
+      "same_seed_warm_start_verified": true,
+      "trace_last_step": 800
+    },
+    {
+      "label": "expected_pretrained_seed29",
+      "initial_sha256": "b9169494d2627d684673ff275e9ce45cb9f7a361bddcb69f5c1568a28a72173e",
+      "final_sha256": "01e5ab505245c35f01911f94573e4f1011d4be0e938e75bd3c5532de10910263",
+      "same_seed_warm_start_verified": true,
+      "trace_last_step": 800
+    },
+    {
+      "label": "expected_pretrained_seed47",
+      "initial_sha256": "064e6a8ee95d16740b455b6710b293a994a07b6b9b1df27512b15c1c2a07cfd7",
+      "final_sha256": "64140c05663603b4622b8e824d191ffab45379f6014445637194d9c556fcce17",
+      "same_seed_warm_start_verified": true,
+      "trace_last_step": 800
+    }
+  ],
+  "cross_split_exact_duplicates": {
+    "risk_train": 0,
+    "prior_train": 0,
+    "prior_heldout": 0
+  },
+  "metrics": {
+    "train": {
+      "entropic_oracle": {
+        "conditional_entropic_utility": 0.19601488142824972,
+        "expected_net_utility": 0.25754041912523884,
+        "expected_terminal_joint_utility": 0.4650717118235605,
+        "expected_registered_utility_cost": 0.20753129269832163,
+        "expected_modeled_work": 4.7367451156054114,
+        "risk_premium": 0.06152553769698913,
+        "environment_only_utility": 0.19601488142824966,
+        "entropic_oracle_gap": 0.0,
+        "pooled_context_ce": 0.1892264559490154,
+        "risk_tilted_work_for_diagnostic_only": 4.7209685960262675,
+        "maximum_error_vs_saved": 1.7763568394002505e-15
+      },
+      "entropic_myopic": {
+        "conditional_entropic_utility": 0.15053735513613656,
+        "expected_net_utility": 0.17847271148971702,
+        "expected_terminal_joint_utility": 0.3346237353191677,
+        "expected_registered_utility_cost": 0.15615102382945073,
+        "expected_modeled_work": 3.998365356619282,
+        "risk_premium": 0.027935356353580482,
+        "environment_only_utility": 0.15053735513613656,
+        "entropic_oracle_gap": 0.045477526292113137,
+        "pooled_context_ce": 0.14311101148549227,
+        "risk_tilted_work_for_diagnostic_only": 4.075215908166144,
+        "maximum_error_vs_saved": 8.881784197001252e-16
+      },
+      "expected_oracle": {
+        "conditional_entropic_utility": 0.19525828106116225,
+        "expected_net_utility": 0.2579722429901719,
+        "expected_terminal_joint_utility": 0.4670560540403899,
+        "expected_registered_utility_cost": 0.209083811050218,
+        "expected_modeled_work": 4.7535372703985095,
+        "risk_premium": 0.06271396192900967,
+        "environment_only_utility": 0.1952582810611622,
+        "entropic_oracle_gap": 0.0007566003670874689,
+        "pooled_context_ce": 0.18849209448965157,
+        "risk_tilted_work_for_diagnostic_only": 4.738911022597605,
+        "maximum_error_vs_saved": 1.7763568394002505e-15
+      },
+      "expected_myopic": {
+        "conditional_entropic_utility": 0.14861897164093452,
+        "expected_net_utility": 0.17712911521410937,
+        "expected_terminal_joint_utility": 0.33403005480911857,
+        "expected_registered_utility_cost": 0.15690093959500914,
+        "expected_modeled_work": 3.998365356619282,
+        "risk_premium": 0.02851014357317488,
+        "environment_only_utility": 0.1486189716409345,
+        "entropic_oracle_gap": 0.04739590978731519,
+        "pooled_context_ce": 0.14148087452754507,
+        "risk_tilted_work_for_diagnostic_only": 4.075215908166144,
+        "maximum_error_vs_saved": 8.881784197001252e-16
+      },
+      "fixed_round_robin": {
+        "conditional_entropic_utility": 0.130463730274313,
+        "expected_net_utility": 0.2046270510223237,
+        "expected_terminal_joint_utility": 0.4432649682202923,
+        "expected_registered_utility_cost": 0.23863791719796867,
+        "expected_modeled_work": 5.0,
+        "risk_premium": 0.07416332074801073,
+        "environment_only_utility": 0.13046373027431293,
+        "entropic_oracle_gap": 0.06555115115393671,
+        "pooled_context_ce": 0.12201803382618019,
+        "risk_tilted_work_for_diagnostic_only": 5.0,
+        "maximum_error_vs_saved": 8.881784197001252e-16
+      },
+      "uniform_including_emit": {
+        "conditional_entropic_utility": -0.02137160072536283,
+        "expected_net_utility": -0.008937608058005218,
+        "expected_terminal_joint_utility": 0.1401462182556755,
+        "expected_registered_utility_cost": 0.14908382631368072,
+        "expected_modeled_work": 3.361600000000001,
+        "risk_premium": 0.012433992667357611,
+        "environment_only_utility": -0.0163289911372605,
+        "entropic_oracle_gap": 0.21738648215361253,
+        "pooled_context_ce": -0.0221655217927833,
+        "risk_tilted_work_for_diagnostic_only": 3.3652520601697975,
+        "maximum_error_vs_saved": 8.881784197001252e-16
+      },
+      "prior_seed11_stochastic": {
+        "conditional_entropic_utility": 0.17747266373486595,
+        "expected_net_utility": 0.23990777936513333,
+        "expected_terminal_joint_utility": 0.4696271597589233,
+        "expected_registered_utility_cost": 0.22971938039378995,
+        "expected_modeled_work": 4.99997113821897,
+        "risk_premium": 0.06243511563026743,
+        "environment_only_utility": 0.17749318572536574,
+        "entropic_oracle_gap": 0.018542217693383763,
+        "pooled_context_ce": 0.1709685825486631,
+        "risk_tilted_work_for_diagnostic_only": 4.999959310141235,
+        "maximum_error_vs_saved": 1.7763568394002505e-15
+      },
+      "prior_seed11_greedy": {
+        "conditional_entropic_utility": 0.17741491719529892,
+        "expected_net_utility": 0.23981203263967799,
+        "expected_terminal_joint_utility": 0.46944350231792836,
+        "expected_registered_utility_cost": 0.2296314696782504,
+        "expected_modeled_work": 5.0,
+        "risk_premium": 0.062397115444379064,
+        "environment_only_utility": 0.17741491719529892,
+        "entropic_oracle_gap": 0.01859996423295077,
+        "pooled_context_ce": 0.17091108155998283,
+        "risk_tilted_work_for_diagnostic_only": 5.0,
+        "maximum_error_vs_saved": 8.881784197001252e-16
+      },
+      "prior_seed29_stochastic": {
+        "conditional_entropic_utility": 0.18244434437788157,
+        "expected_net_utility": 0.2466476657068901,
+        "expected_terminal_joint_utility": 0.46996361816968424,
+        "expected_registered_utility_cost": 0.22331595246279412,
+        "expected_modeled_work": 4.920674400911426,
+        "risk_premium": 0.06420332132900852,
+        "environment_only_utility": 0.1824872117020123,
+        "entropic_oracle_gap": 0.013570537050368148,
+        "pooled_context_ce": 0.1749818275202657,
+        "risk_tilted_work_for_diagnostic_only": 4.90347282658242,
+        "maximum_error_vs_saved": 2.6645352591003757e-15
+      },
+      "prior_seed29_greedy": {
+        "conditional_entropic_utility": 0.18236210584681692,
+        "expected_net_utility": 0.24693732732966192,
+        "expected_terminal_joint_utility": 0.4708557200543673,
+        "expected_registered_utility_cost": 0.22391839272470546,
+        "expected_modeled_work": 4.913468108523062,
+        "risk_premium": 0.06457522148284497,
+        "environment_only_utility": 0.18236210584681692,
+        "entropic_oracle_gap": 0.013652775581432778,
+        "pooled_context_ce": 0.17484116378410217,
+        "risk_tilted_work_for_diagnostic_only": 4.894852969461469,
+        "maximum_error_vs_saved": 1.7763568394002505e-15
+      },
+      "prior_seed47_stochastic": {
+        "conditional_entropic_utility": 0.18063814251728258,
+        "expected_net_utility": 0.24293884863549187,
+        "expected_terminal_joint_utility": 0.4637838430122934,
+        "expected_registered_utility_cost": 0.22084499437680152,
+        "expected_modeled_work": 4.885706705912468,
+        "risk_premium": 0.06230070611820928,
+        "environment_only_utility": 0.18082286391602698,
+        "entropic_oracle_gap": 0.015376738910967117,
+        "pooled_context_ce": 0.17330929690685054,
+        "risk_tilted_work_for_diagnostic_only": 4.869987743360409,
+        "maximum_error_vs_saved": 1.7763568394002505e-15
+      },
+      "prior_seed47_greedy": {
+        "conditional_entropic_utility": 0.18088909583024085,
+        "expected_net_utility": 0.24261888835214154,
+        "expected_terminal_joint_utility": 0.4632901885312341,
+        "expected_registered_utility_cost": 0.2206713001790925,
+        "expected_modeled_work": 4.8856945208087135,
+        "risk_premium": 0.061729792521900695,
+        "environment_only_utility": 0.18088909583024085,
+        "entropic_oracle_gap": 0.015125785598008838,
+        "pooled_context_ce": 0.17361725458368027,
+        "risk_tilted_work_for_diagnostic_only": 4.870735727003923,
+        "maximum_error_vs_saved": 1.7763568394002505e-15
+      },
+      "cold_seed11_stochastic": {
+        "conditional_entropic_utility": 0.18765152585257275,
+        "expected_net_utility": 0.2494621844936804,
+        "expected_terminal_joint_utility": 0.4711070386659575,
+        "expected_registered_utility_cost": 0.22164485417227708,
+        "expected_modeled_work": 4.999947082676683,
+        "risk_premium": 0.06181065864110761,
+        "environment_only_utility": 0.18765470526140607,
+        "entropic_oracle_gap": 0.008363355575676926,
+        "pooled_context_ce": 0.18085358976981702,
+        "risk_tilted_work_for_diagnostic_only": 4.999934541061119,
+        "maximum_error_vs_saved": 2.6645352591003757e-15
+      },
+      "cold_seed11_greedy": {
+        "conditional_entropic_utility": 0.18774155544712953,
+        "expected_net_utility": 0.24955090835739824,
+        "expected_terminal_joint_utility": 0.47110655208208624,
+        "expected_registered_utility_cost": 0.22155564372468803,
+        "expected_modeled_work": 5.0,
+        "risk_premium": 0.0618093529102687,
+        "environment_only_utility": 0.18774155544712953,
+        "entropic_oracle_gap": 0.008273325981120174,
+        "pooled_context_ce": 0.18094507231447457,
+        "risk_tilted_work_for_diagnostic_only": 5.0,
+        "maximum_error_vs_saved": 8.881784197001252e-16
+      },
+      "cold_seed29_stochastic": {
+        "conditional_entropic_utility": 0.1917275302647381,
+        "expected_net_utility": 0.25323341662700244,
+        "expected_terminal_joint_utility": 0.46536985738702114,
+        "expected_registered_utility_cost": 0.21213644076001867,
+        "expected_modeled_work": 4.816142507623831,
+        "risk_premium": 0.06150588636226436,
+        "environment_only_utility": 0.19173208846844023,
+        "entropic_oracle_gap": 0.004287351163511602,
+        "pooled_context_ce": 0.18513316046139425,
+        "risk_tilted_work_for_diagnostic_only": 4.8140545716848395,
+        "maximum_error_vs_saved": 1.7763568394002505e-15
+      },
+      "cold_seed29_greedy": {
+        "conditional_entropic_utility": 0.19188323552659625,
+        "expected_net_utility": 0.2534010283549139,
+        "expected_terminal_joint_utility": 0.46545900655787104,
+        "expected_registered_utility_cost": 0.21205797820295716,
+        "expected_modeled_work": 4.81568722669765,
+        "risk_premium": 0.06151779282831765,
+        "environment_only_utility": 0.19188323552659625,
+        "entropic_oracle_gap": 0.004131645901653445,
+        "pooled_context_ce": 0.18528797365322705,
+        "risk_tilted_work_for_diagnostic_only": 4.813433007176996,
+        "maximum_error_vs_saved": 1.7763568394002505e-15
+      },
+      "cold_seed47_stochastic": {
+        "conditional_entropic_utility": 0.19229966836203305,
+        "expected_net_utility": 0.253145215459915,
+        "expected_terminal_joint_utility": 0.4647399024189385,
+        "expected_registered_utility_cost": 0.2115946869590235,
+        "expected_modeled_work": 4.803519463723178,
+        "risk_premium": 0.060845547097881945,
+        "environment_only_utility": 0.1923082920445094,
+        "entropic_oracle_gap": 0.0037152130662166695,
+        "pooled_context_ce": 0.1857224288835689,
+        "risk_tilted_work_for_diagnostic_only": 4.799994742410136,
+        "maximum_error_vs_saved": 2.6645352591003757e-15
+      },
+      "cold_seed47_greedy": {
+        "conditional_entropic_utility": 0.19253530240273986,
+        "expected_net_utility": 0.25341057230315317,
+        "expected_terminal_joint_utility": 0.464837626814581,
+        "expected_registered_utility_cost": 0.21142705451142793,
+        "expected_modeled_work": 4.803002281517972,
+        "risk_premium": 0.06087526990041326,
+        "environment_only_utility": 0.19253530240273986,
+        "entropic_oracle_gap": 0.003479579025509834,
+        "pooled_context_ce": 0.18595371593149132,
+        "risk_tilted_work_for_diagnostic_only": 4.799279607511398,
+        "maximum_error_vs_saved": 1.7763568394002505e-15
+      },
+      "expected_pretrained_seed11_stochastic": {
+        "conditional_entropic_utility": 0.1863330727650702,
+        "expected_net_utility": 0.24796441141354297,
+        "expected_terminal_joint_utility": 0.4713460862429723,
+        "expected_registered_utility_cost": 0.2233816748294293,
+        "expected_modeled_work": 4.999999898818,
+        "risk_premium": 0.061631338648472804,
+        "environment_only_utility": 0.18633318374209515,
+        "entropic_oracle_gap": 0.009681808663179511,
+        "pooled_context_ce": 0.17965529748853823,
+        "risk_tilted_work_for_diagnostic_only": 4.999999831526772,
+        "maximum_error_vs_saved": 2.6645352591003757e-15
+      },
+      "expected_pretrained_seed11_greedy": {
+        "conditional_entropic_utility": 0.18633769971888348,
+        "expected_net_utility": 0.24796848293330295,
+        "expected_terminal_joint_utility": 0.47135113314027216,
+        "expected_registered_utility_cost": 0.2233826502069692,
+        "expected_modeled_work": 5.0,
+        "risk_premium": 0.06163078321441947,
+        "environment_only_utility": 0.18633769971888345,
+        "entropic_oracle_gap": 0.009677181709366251,
+        "pooled_context_ce": 0.1796600185042824,
+        "risk_tilted_work_for_diagnostic_only": 5.0,
+        "maximum_error_vs_saved": 8.881784197001252e-16
+      },
+      "expected_pretrained_seed29_stochastic": {
+        "conditional_entropic_utility": 0.18890257828312473,
+        "expected_net_utility": 0.2508703330407715,
+        "expected_terminal_joint_utility": 0.47039028593207055,
+        "expected_registered_utility_cost": 0.2195199528912991,
+        "expected_modeled_work": 4.908438345659753,
+        "risk_premium": 0.06196775475764671,
+        "environment_only_utility": 0.18890263953122674,
+        "entropic_oracle_gap": 0.007112303145124961,
+        "pooled_context_ce": 0.1819761052698399,
+        "risk_tilted_work_for_diagnostic_only": 4.891628264709119,
+        "maximum_error_vs_saved": 2.6645352591003757e-15
+      },
+      "expected_pretrained_seed29_greedy": {
+        "conditional_entropic_utility": 0.1889052559448059,
+        "expected_net_utility": 0.2508725367590772,
+        "expected_terminal_joint_utility": 0.4703942401015371,
+        "expected_registered_utility_cost": 0.21952170334245988,
+        "expected_modeled_work": 4.908456757633947,
+        "risk_premium": 0.061967280814271365,
+        "environment_only_utility": 0.1889052559448059,
+        "entropic_oracle_gap": 0.007109625483443824,
+        "pooled_context_ce": 0.18197869630741112,
+        "risk_tilted_work_for_diagnostic_only": 4.891646272797661,
+        "maximum_error_vs_saved": 1.7763568394002505e-15
+      },
+      "expected_pretrained_seed47_stochastic": {
+        "conditional_entropic_utility": 0.19308875976327564,
+        "expected_net_utility": 0.25446101067240684,
+        "expected_terminal_joint_utility": 0.46084707324736945,
+        "expected_registered_utility_cost": 0.20638606257496253,
+        "expected_modeled_work": 4.6985437658999585,
+        "risk_premium": 0.06137225090913121,
+        "environment_only_utility": 0.19308887011271111,
+        "entropic_oracle_gap": 0.00292612166497404,
+        "pooled_context_ce": 0.18653617058714078,
+        "risk_tilted_work_for_diagnostic_only": 4.677295820554016,
+        "maximum_error_vs_saved": 1.7763568394002505e-15
+      },
+      "expected_pretrained_seed47_greedy": {
+        "conditional_entropic_utility": 0.1930938040972219,
+        "expected_net_utility": 0.2544679845068459,
+        "expected_terminal_joint_utility": 0.460848196410685,
+        "expected_registered_utility_cost": 0.20638021190383915,
+        "expected_modeled_work": 4.698468118788412,
+        "risk_premium": 0.061374180409623974,
+        "environment_only_utility": 0.1930938040972219,
+        "entropic_oracle_gap": 0.002921077331027802,
+        "pooled_context_ce": 0.18654107359561717,
+        "risk_tilted_work_for_diagnostic_only": 4.677191209007976,
+        "maximum_error_vs_saved": 1.7763568394002505e-15
+      }
+    },
+    "heldout": {
+      "entropic_oracle": {
+        "conditional_entropic_utility": 0.20414224511360965,
+        "expected_net_utility": 0.2661771028760754,
+        "expected_terminal_joint_utility": 0.48047664719726496,
+        "expected_registered_utility_cost": 0.21429954432118958,
+        "expected_modeled_work": 4.752242509735737,
+        "risk_premium": 0.062034857762465756,
+        "environment_only_utility": 0.20414224511360965,
+        "entropic_oracle_gap": 0.0,
+        "pooled_context_ce": 0.19868715768862819,
+        "risk_tilted_work_for_diagnostic_only": 4.731088322819116,
+        "maximum_error_vs_saved": 8.881784197001252e-16
+      },
+      "entropic_myopic": {
+        "conditional_entropic_utility": 0.15891949837178318,
+        "expected_net_utility": 0.19259232188113895,
+        "expected_terminal_joint_utility": 0.3606418763043391,
+        "expected_registered_utility_cost": 0.16804955442320013,
+        "expected_modeled_work": 4.06580666631793,
+        "risk_premium": 0.03367282350935578,
+        "environment_only_utility": 0.1589194983717832,
+        "entropic_oracle_gap": 0.04522274674182644,
+        "pooled_context_ce": 0.15218737179262487,
+        "risk_tilted_work_for_diagnostic_only": 4.129149441947512,
+        "maximum_error_vs_saved": 1.7763568394002505e-15
+      },
+      "expected_oracle": {
+        "conditional_entropic_utility": 0.2034651566884834,
+        "expected_net_utility": 0.2667841226030596,
+        "expected_terminal_joint_utility": 0.4833074226950609,
+        "expected_registered_utility_cost": 0.21652330009200127,
+        "expected_modeled_work": 4.793653151342128,
+        "risk_premium": 0.06331896591457624,
+        "environment_only_utility": 0.2034651566884834,
+        "entropic_oracle_gap": 0.0006770884251262525,
+        "pooled_context_ce": 0.19799128815701428,
+        "risk_tilted_work_for_diagnostic_only": 4.774372849832957,
+        "maximum_error_vs_saved": 8.881784197001252e-16
+      },
+      "expected_myopic": {
+        "conditional_entropic_utility": 0.16148207126592035,
+        "expected_net_utility": 0.19657121394697094,
+        "expected_terminal_joint_utility": 0.370750662757328,
+        "expected_registered_utility_cost": 0.17417944881035707,
+        "expected_modeled_work": 4.171301708207345,
+        "risk_premium": 0.03508914268105059,
+        "environment_only_utility": 0.16148207126592035,
+        "entropic_oracle_gap": 0.0426601738476893,
+        "pooled_context_ce": 0.1552782140651848,
+        "risk_tilted_work_for_diagnostic_only": 4.236813925474543,
+        "maximum_error_vs_saved": 1.7763568394002505e-15
+      },
+      "fixed_round_robin": {
+        "conditional_entropic_utility": 0.13307156553056937,
+        "expected_net_utility": 0.20843693770997415,
+        "expected_terminal_joint_utility": 0.4508352874703796,
+        "expected_registered_utility_cost": 0.24239834976040542,
+        "expected_modeled_work": 5.0,
+        "risk_premium": 0.07536537217940475,
+        "environment_only_utility": 0.13307156553056937,
+        "entropic_oracle_gap": 0.07107067958304027,
+        "pooled_context_ce": 0.12618864578453381,
+        "risk_tilted_work_for_diagnostic_only": 5.0,
+        "maximum_error_vs_saved": 1.7763568394002505e-15
+      },
+      "uniform_including_emit": {
+        "conditional_entropic_utility": -0.02140935319113135,
+        "expected_net_utility": -0.008953701833511303,
+        "expected_terminal_joint_utility": 0.1423502838650321,
+        "expected_registered_utility_cost": 0.1513039856985434,
+        "expected_modeled_work": 3.3616000000000015,
+        "risk_premium": 0.012455651357620048,
+        "environment_only_utility": -0.016309734118823905,
+        "entropic_oracle_gap": 0.22555159830474095,
+        "pooled_context_ce": -0.02215078639372282,
+        "risk_tilted_work_for_diagnostic_only": 3.3652614033279646,
+        "maximum_error_vs_saved": 1.3322676295501878e-15
+      },
+      "prior_seed11_stochastic": {
+        "conditional_entropic_utility": 0.18925880393702277,
+        "expected_net_utility": 0.2524342570058207,
+        "expected_terminal_joint_utility": 0.48568033123840665,
+        "expected_registered_utility_cost": 0.23324607423258592,
+        "expected_modeled_work": 4.999969429513931,
+        "risk_premium": 0.0631754530687979,
+        "environment_only_utility": 0.18927224302934034,
+        "entropic_oracle_gap": 0.01488344117658684,
+        "pooled_context_ce": 0.18392772754586487,
+        "risk_tilted_work_for_diagnostic_only": 4.999952971080438,
+        "maximum_error_vs_saved": 2.6645352591003757e-15
+      },
+      "prior_seed11_greedy": {
+        "conditional_entropic_utility": 0.18924770118167422,
+        "expected_net_utility": 0.25245554857961655,
+        "expected_terminal_joint_utility": 0.48574167202171975,
+        "expected_registered_utility_cost": 0.2332861234421032,
+        "expected_modeled_work": 5.0,
+        "risk_premium": 0.06320784739794234,
+        "environment_only_utility": 0.18924770118167422,
+        "entropic_oracle_gap": 0.014894543931935423,
+        "pooled_context_ce": 0.18389924652874848,
+        "risk_tilted_work_for_diagnostic_only": 5.0,
+        "maximum_error_vs_saved": 1.7763568394002505e-15
+      },
+      "prior_seed29_stochastic": {
+        "conditional_entropic_utility": 0.19420030312326386,
+        "expected_net_utility": 0.2573635666200907,
+        "expected_terminal_joint_utility": 0.4823307122095091,
+        "expected_registered_utility_cost": 0.22496714558941844,
+        "expected_modeled_work": 4.898485691574723,
+        "risk_premium": 0.06316326349682681,
+        "environment_only_utility": 0.19423990534961677,
+        "entropic_oracle_gap": 0.009941941990345761,
+        "pooled_context_ce": 0.18898092809586936,
+        "risk_tilted_work_for_diagnostic_only": 4.886501982851734,
+        "maximum_error_vs_saved": 2.6645352591003757e-15
+      },
+      "prior_seed29_greedy": {
+        "conditional_entropic_utility": 0.1950514532163988,
+        "expected_net_utility": 0.25790156274964915,
+        "expected_terminal_joint_utility": 0.4822048899013402,
+        "expected_registered_utility_cost": 0.22430332715169102,
+        "expected_modeled_work": 4.891126271788522,
+        "risk_premium": 0.06285010953325036,
+        "environment_only_utility": 0.1950514532163988,
+        "entropic_oracle_gap": 0.009090791897210826,
+        "pooled_context_ce": 0.18983547952911325,
+        "risk_tilted_work_for_diagnostic_only": 4.878965433842634,
+        "maximum_error_vs_saved": 1.7763568394002505e-15
+      },
+      "prior_seed47_stochastic": {
+        "conditional_entropic_utility": 0.19307080574873417,
+        "expected_net_utility": 0.25582702310786937,
+        "expected_terminal_joint_utility": 0.47902375272193964,
+        "expected_registered_utility_cost": 0.2231967296140703,
+        "expected_modeled_work": 4.859224382259656,
+        "risk_premium": 0.06275621735913521,
+        "environment_only_utility": 0.19312464902667245,
+        "entropic_oracle_gap": 0.011071439364875452,
+        "pooled_context_ce": 0.18774757840835782,
+        "risk_tilted_work_for_diagnostic_only": 4.847121210568226,
+        "maximum_error_vs_saved": 2.6645352591003757e-15
+      },
+      "prior_seed47_greedy": {
+        "conditional_entropic_utility": 0.1937165345591302,
+        "expected_net_utility": 0.2562531977156695,
+        "expected_terminal_joint_utility": 0.479754858779781,
+        "expected_registered_utility_cost": 0.22350166106411154,
+        "expected_modeled_work": 4.861960663841916,
+        "risk_premium": 0.06253666315653929,
+        "environment_only_utility": 0.1937165345591302,
+        "entropic_oracle_gap": 0.010425710554479418,
+        "pooled_context_ce": 0.1883858409008289,
+        "risk_tilted_work_for_diagnostic_only": 4.852066140794393,
+        "maximum_error_vs_saved": 1.7763568394002505e-15
+      },
+      "cold_seed11_stochastic": {
+        "conditional_entropic_utility": 0.1834615857489311,
+        "expected_net_utility": 0.24621606038180724,
+        "expected_terminal_joint_utility": 0.4753275423387742,
+        "expected_registered_utility_cost": 0.22911148195696696,
+        "expected_modeled_work": 4.999619791542167,
+        "risk_premium": 0.06275447463287617,
+        "environment_only_utility": 0.18365248290935765,
+        "entropic_oracle_gap": 0.02068065936467853,
+        "pooled_context_ce": 0.17752991936915885,
+        "risk_tilted_work_for_diagnostic_only": 4.999594311492197,
+        "maximum_error_vs_saved": 2.6645352591003757e-15
+      },
+      "cold_seed11_greedy": {
+        "conditional_entropic_utility": 0.18457250373309955,
+        "expected_net_utility": 0.24743638329539594,
+        "expected_terminal_joint_utility": 0.47611351565829835,
+        "expected_registered_utility_cost": 0.22867713236290246,
+        "expected_modeled_work": 5.0,
+        "risk_premium": 0.06286387956229637,
+        "environment_only_utility": 0.18457250373309952,
+        "entropic_oracle_gap": 0.019569741380510094,
+        "pooled_context_ce": 0.17871035097898302,
+        "risk_tilted_work_for_diagnostic_only": 5.0,
+        "maximum_error_vs_saved": 1.7763568394002505e-15
+      },
+      "cold_seed29_stochastic": {
+        "conditional_entropic_utility": 0.1859847224749476,
+        "expected_net_utility": 0.24624949465409315,
+        "expected_terminal_joint_utility": 0.46527909065980383,
+        "expected_registered_utility_cost": 0.2190295960057106,
+        "expected_modeled_work": 4.821735367718422,
+        "risk_premium": 0.060264772179145575,
+        "environment_only_utility": 0.18616831681157361,
+        "entropic_oracle_gap": 0.01815752263866202,
+        "pooled_context_ce": 0.18023013110404162,
+        "risk_tilted_work_for_diagnostic_only": 4.817247063303524,
+        "maximum_error_vs_saved": 2.6645352591003757e-15
+      },
+      "cold_seed29_greedy": {
+        "conditional_entropic_utility": 0.186739190986941,
+        "expected_net_utility": 0.2465952824525548,
+        "expected_terminal_joint_utility": 0.4646979151272019,
+        "expected_registered_utility_cost": 0.2181026326746471,
+        "expected_modeled_work": 4.808569653002315,
+        "risk_premium": 0.05985609146561382,
+        "environment_only_utility": 0.186739190986941,
+        "entropic_oracle_gap": 0.01740305412666863,
+        "pooled_context_ce": 0.1807973588417658,
+        "risk_tilted_work_for_diagnostic_only": 4.806077776065813,
+        "maximum_error_vs_saved": 1.7763568394002505e-15
+      },
+      "cold_seed47_stochastic": {
+        "conditional_entropic_utility": 0.1880828750920646,
+        "expected_net_utility": 0.24827245432558911,
+        "expected_terminal_joint_utility": 0.4717568192516157,
+        "expected_registered_utility_cost": 0.22348436492602655,
+        "expected_modeled_work": 4.909241113412741,
+        "risk_premium": 0.06018957923352455,
+        "environment_only_utility": 0.1882735029641117,
+        "entropic_oracle_gap": 0.016059370021545036,
+        "pooled_context_ce": 0.18244251875501624,
+        "risk_tilted_work_for_diagnostic_only": 4.905809093996875,
+        "maximum_error_vs_saved": 2.6645352591003757e-15
+      },
+      "cold_seed47_greedy": {
+        "conditional_entropic_utility": 0.1881292096739848,
+        "expected_net_utility": 0.24809942288693612,
+        "expected_terminal_joint_utility": 0.47190588700313113,
+        "expected_registered_utility_cost": 0.22380646411619506,
+        "expected_modeled_work": 4.917362057476754,
+        "risk_premium": 0.0599702132129513,
+        "environment_only_utility": 0.1881292096739848,
+        "entropic_oracle_gap": 0.016013035439624835,
+        "pooled_context_ce": 0.18223593427598,
+        "risk_tilted_work_for_diagnostic_only": 4.913551462973346,
+        "maximum_error_vs_saved": 1.7763568394002505e-15
+      },
+      "expected_pretrained_seed11_stochastic": {
+        "conditional_entropic_utility": 0.18999478232810216,
+        "expected_net_utility": 0.25213287666220313,
+        "expected_terminal_joint_utility": 0.48282291383432446,
+        "expected_registered_utility_cost": 0.23069003717212136,
+        "expected_modeled_work": 4.999997976140579,
+        "risk_premium": 0.06213809433410097,
+        "environment_only_utility": 0.19003656151747808,
+        "entropic_oracle_gap": 0.014147462785507485,
+        "pooled_context_ce": 0.18427906032219343,
+        "risk_tilted_work_for_diagnostic_only": 4.99999675792132,
+        "maximum_error_vs_saved": 1.7763568394002505e-15
+      },
+      "expected_pretrained_seed11_greedy": {
+        "conditional_entropic_utility": 0.18980312181109704,
+        "expected_net_utility": 0.2517094573891996,
+        "expected_terminal_joint_utility": 0.4823121570031465,
+        "expected_registered_utility_cost": 0.23060269961394694,
+        "expected_modeled_work": 5.0,
+        "risk_premium": 0.06190633557810252,
+        "environment_only_utility": 0.18980312181109707,
+        "entropic_oracle_gap": 0.01433912330251258,
+        "pooled_context_ce": 0.18407802909875204,
+        "risk_tilted_work_for_diagnostic_only": 5.0,
+        "maximum_error_vs_saved": 1.7763568394002505e-15
+      },
+      "expected_pretrained_seed29_stochastic": {
+        "conditional_entropic_utility": 0.19155441893555158,
+        "expected_net_utility": 0.25332085585955255,
+        "expected_terminal_joint_utility": 0.4794797276386153,
+        "expected_registered_utility_cost": 0.22615887177906271,
+        "expected_modeled_work": 4.920944144688586,
+        "risk_premium": 0.06176643692400097,
+        "environment_only_utility": 0.19165124449216894,
+        "entropic_oracle_gap": 0.012587826178058044,
+        "pooled_context_ce": 0.1861935739579498,
+        "risk_tilted_work_for_diagnostic_only": 4.914427890101236,
+        "maximum_error_vs_saved": 2.6645352591003757e-15
+      },
+      "expected_pretrained_seed29_greedy": {
+        "conditional_entropic_utility": 0.1924533396662291,
+        "expected_net_utility": 0.2542515682898328,
+        "expected_terminal_joint_utility": 0.47990899387863545,
+        "expected_registered_utility_cost": 0.22565742558880264,
+        "expected_modeled_work": 4.9110868216194214,
+        "risk_premium": 0.06179822862360371,
+        "environment_only_utility": 0.19245333966622913,
+        "entropic_oracle_gap": 0.011688905447380516,
+        "pooled_context_ce": 0.18701377588314536,
+        "risk_tilted_work_for_diagnostic_only": 4.90292116120123,
+        "maximum_error_vs_saved": 8.881784197001252e-16
+      },
+      "expected_pretrained_seed47_stochastic": {
+        "conditional_entropic_utility": 0.19651270014722402,
+        "expected_net_utility": 0.2577293800196263,
+        "expected_terminal_joint_utility": 0.4712660683130469,
+        "expected_registered_utility_cost": 0.21353668829342057,
+        "expected_modeled_work": 4.711223814435653,
+        "risk_premium": 0.06121667987240229,
+        "environment_only_utility": 0.1965633799786853,
+        "entropic_oracle_gap": 0.0076295449663856055,
+        "pooled_context_ce": 0.1915016094953339,
+        "risk_tilted_work_for_diagnostic_only": 4.682491047558188,
+        "maximum_error_vs_saved": 2.6645352591003757e-15
+      },
+      "expected_pretrained_seed47_greedy": {
+        "conditional_entropic_utility": 0.19700659474820928,
+        "expected_net_utility": 0.25827838501271794,
+        "expected_terminal_joint_utility": 0.47145079710054655,
+        "expected_registered_utility_cost": 0.21317241208782867,
+        "expected_modeled_work": 4.706302944632902,
+        "risk_premium": 0.06127179026450861,
+        "environment_only_utility": 0.19700659474820928,
+        "entropic_oracle_gap": 0.007135650365400326,
+        "pooled_context_ce": 0.1919783607796487,
+        "risk_tilted_work_for_diagnostic_only": 4.676271458638935,
+        "maximum_error_vs_saved": 1.7763568394002505e-15
+      }
+    }
+  },
+  "comparisons": {
+    "cold": {
+      "mean_improvement": 0.02756080309289192,
+      "bootstrap_95": [
+        0.01961062867996942,
+        0.036211392795954596
+      ],
+      "saved_raw_negative_count": 27,
+      "replayed_raw_negative_count": 26,
+      "saved_below_negative_1e_minus_12": 25,
+      "replayed_below_negative_1e_minus_12": 25,
+      "saved_roundoff_negative_contexts": [
+        {
+          "index_zero_based": 46,
+          "difference": -2.7755575615628914e-17
+        },
+        {
+          "index_zero_based": 84,
+          "difference": -5.551115123125783e-17
+        }
+      ],
+      "mean_across_seed_conditional_ce": 0.1864803014646751,
+      "conditional_ce_of_episode_seed_lottery": 0.1862807473653508,
+      "pooled_seed_and_context_ce": 0.18057911927294334
+    },
+    "expected_pretrained": {
+      "mean_improvement": 0.03416818703672863,
+      "bootstrap_95": [
+        0.026867358378172314,
+        0.04217192232478654
+      ],
+      "saved_raw_negative_count": 21,
+      "replayed_raw_negative_count": 19,
+      "saved_below_negative_1e_minus_12": 17,
+      "replayed_below_negative_1e_minus_12": 17,
+      "saved_roundoff_negative_contexts": [
+        {
+          "index_zero_based": 43,
+          "difference": -2.7755575615628914e-17
+        },
+        {
+          "index_zero_based": 74,
+          "difference": -1.3877787807814457e-17
+        },
+        {
+          "index_zero_based": 84,
+          "difference": -5.551115123125783e-17
+        },
+        {
+          "index_zero_based": 94,
+          "difference": -2.7755575615628914e-17
+        }
+      ],
+      "mean_across_seed_conditional_ce": 0.19308768540851182,
+      "conditional_ce_of_episode_seed_lottery": 0.19302325911512655,
+      "pooled_seed_and_context_ce": 0.18767943107671667
+    }
+  },
+  "directional_gradient_checks": [
+    {
+      "phase": "cold_initial",
+      "mode": "full",
+      "directions": 8,
+      "maximum_absolute_error": 4.354813384899181e-12,
+      "maximum_tolerance_ratio": 8.502691156755449e-06
+    },
+    {
+      "phase": "cold_final",
+      "mode": "full",
+      "directions": 8,
+      "maximum_absolute_error": 6.589512599854477e-12,
+      "maximum_tolerance_ratio": 6.552246252936392e-05
+    },
+    {
+      "phase": "warm_final",
+      "mode": "full",
+      "directions": 8,
+      "maximum_absolute_error": 3.786055541190307e-12,
+      "maximum_tolerance_ratio": 3.777095736127803e-05
+    },
+    {
+      "phase": "cold_initial_environment_only",
+      "mode": "environment_only",
+      "directions": 4,
+      "maximum_absolute_error": 3.1389821297800324e-13,
+      "maximum_tolerance_ratio": 9.315111364084018e-07
+    }
+  ],
+  "policy_lottery_fixture": {
+    "full_ce": 0.28310958475848635,
+    "environment_only": 0.5,
+    "full_logit_gradient": [
+      -0.19039853898894116,
+      0.1903985389889412
+    ],
+    "environment_only_logit_gradient": [
+      -0.25,
+      0.25
+    ]
+  },
+  "negative_findings": {
+    "warm_vs_prior_greedy": {
+      "11": 0.0005554206294228203,
+      "29": -0.0025981135501697006,
+      "47": 0.0032900601890790693
+    },
+    "cold_vs_prior_greedy": {
+      "11": -0.0046751974485746695,
+      "29": -0.0083122622294578,
+      "47": -0.005587324885145406
+    },
+    "warm_greedy_minus_stochastic": {
+      "11": -0.00019166051700511555,
+      "29": 0.000898920730677516,
+      "47": 0.0004938946009852563
+    }
+  },
+  "replay_program_sha256": "2e3698ee13ae52d80e56d144f58818e89cabaee15f3fdeca1801054614bd19cd",
+  "replay_program": "\nimport hashlib, json, math, platform, sys, time\nfrom pathlib import Path\nfrom functools import lru_cache\nimport numpy as np\nsys.dont_write_bytecode=True\nroot=Path(\"/workspace/scratch/3179aefbacba/hepta-private-ci/experiments/multimodal_output_portfolio/control_20261214\")\nsys.path.insert(0,str(root))\nimport learned_control as base\nimport risk_recursive_control as risk\nsha=lambda b:hashlib.sha256(b).hexdigest()\nwall,cpu=time.perf_counter(),time.process_time()\nnames=[\"risk_recursive_control.py\",\"RISK_PROTOCOL.json\",\"RISK_RESULTS.json\"]\nbefore={n:sha((root/n).read_bytes()) for n in names}\nrp=json.loads((root/names[1]).read_text());bp=json.loads((root/\"LEARNING_PROTOCOL.json\").read_text())\narchive=json.loads((root/names[2]).read_text());assert len(archive[\"attempts\"])==1\na=archive[\"attempts\"][0];assert a[\"status\"]==\"complete\"\nassert before[names[0]]==a[\"source_sha256\"] and before[names[1]]==a[\"protocol_sha256\"]\nfor n,h in rp[\"dependencies\"].items():assert sha((root/n).read_bytes())==h\nprior=json.loads((root/\"LEARNING_RESULTS.json\").read_text())[\"attempts\"][0]\nprior_theta={r[\"seed\"]:np.array(r[\"final_parameters\"],dtype=np.float64) for r in prior[\"seeds\"]}\neta=rp[\"profile\"][\"risk_aversion\"];assert eta==2\nmanifest=json.loads((root/\"FORMATTED_MANIFEST.json\").read_text())\nrepo_sources={}\nfor name,want in rp[\"reviewed_repository_sources\"].items():\n    actual=sha((root.parents[2]/name).read_bytes())\n    record={\"registered\":want,\"actual\":actual,\"matches\":actual==want}\n    if actual!=want:\n        assert manifest[name][\"original_sha256\"]==want and manifest[name][\"sha256\"]==actual\n        record[\"documented_rustfmt_mapping\"]=\"FORMATTED_MANIFEST.json\"\n    repo_sources[name]=record\nprefix=(root/\"RISK_REPORT.md\").read_text().split(\"<!-- MEASURED_RESULTS -->\")[0]\nassert sha(prefix.encode())==a[\"theory_prefix_sha256\"]\ndef probabilities(theta,env):\n    w1,b1,w2,b2=theta[:432].reshape(18,24),theta[432:456],theta[456:576].reshape(24,5),theta[576:]\n    z=np.tanh(env[\"features\"]@w1+b1)@w2+b2;z-=z.max(axis=-1,keepdims=True)\n    q=np.exp(z);return q/q.sum(axis=-1,keepdims=True)\ndef forward_moments(pi,env):\n    n,H=pi.shape[:2]\n    mass=np.zeros((n,16));mass[:,bp[\"initial_state\"]]=1\n    weighted=mass.copy();raw=np.zeros(n);paid=np.zeros(n);moment=np.zeros(n);moment_work=np.zeros(n)\n    dist=np.zeros((n,H+2));terminal=np.exp(-eta*(env[\"utility\"]-env[\"emit\"]))\n    for t in range(H):\n        selected=mass[:,:,None]*pi[:,H-t-1];risk_selected=weighted[:,:,None]*pi[:,H-t-1]\n        raw+=selected[:,:,0]@env[\"utility\"];paid+=selected[:,:,0].sum(1)*env[\"emit\"]\n        dist[:,t+1]+=selected[:,:,0].sum(1)\n        stopped=(risk_selected[:,:,0]*terminal).sum(1)\n        moment+=stopped;moment_work+=(t+1)*stopped\n        paid+=np.einsum(\"csa,ca->c\",selected[:,:,1:],env[\"context\"][:,8:])\n        mass=np.einsum(\"csa,cask->ck\",selected[:,:,1:],env[\"kernel\"])\n        weighted=np.einsum(\"csa,cask->ck\",risk_selected[:,:,1:]*np.exp(eta*env[\"context\"][:,None,8:]),env[\"kernel\"])\n    raw+=mass@env[\"utility\"];paid+=mass.sum(1)*env[\"emit\"];dist[:,H+1]+=mass.sum(1)\n    last=weighted@terminal;moment+=last;moment_work+=(H+1)*last\n    assert np.max(abs(dist.sum(1)-1))<1e-12\n    return {\"ce\":-np.log(moment)/eta,\"net\":raw-paid,\"raw\":raw,\"cost\":paid,\n        \"work\":dist@np.arange(H+2),\"moment\":moment,\"tilted_work\":moment_work/moment,\n        \"mass_error\":float(np.max(abs(dist.sum(1)-1)))}\ndef environment_only(pi,env):\n    value=np.broadcast_to(env[\"utility\"]-env[\"emit\"],(len(pi),16)).copy()\n    for h in range(pi.shape[1]):\n        q=np.empty((len(pi),16,5));q[:,:,0]=env[\"utility\"]-env[\"emit\"]\n        q[:,:,1:]=-np.log(np.einsum(\"cask,ck->csa\",env[\"kernel\"],np.exp(-eta*value)))/eta-env[\"context\"][:,None,8:]\n        value=(pi[:,h]*q).sum(-1)\n    return value[:,bp[\"initial_state\"]]\ndef baselines(env):\n    n,H=len(env[\"context\"]),bp[\"horizon\"]\n    out={k:np.zeros((n,H,16,5)) for k in (\"entropic_oracle\",\"entropic_myopic\",\"expected_oracle\",\"expected_myopic\",\"fixed_round_robin\")}\n    out[\"uniform_including_emit\"]=np.full((n,H,16,5),.2);eye=np.eye(5)\n    for i in range(n):\n        laws={(s,j):[(int(t),float(env[\"kernel\"][i,j,s,t])) for t in np.flatnonzero(env[\"kernel\"][i,j,s])] for s in range(16) for j in range(4)}\n        for mode in (\"entropic\",\"expected\"):\n            @lru_cache(None)\n            def solve(h,s):\n                if h==0:return env[\"utility\"][s]-env[\"emit\"],0\n                qs=[env[\"utility\"][s]-env[\"emit\"]]\n                for j in range(4):\n                    if mode==\"entropic\":v=-math.log(sum(p*math.exp(-eta*solve(h-1,t)[0]) for t,p in laws[s,j]))/eta\n                    else:v=sum(p*solve(h-1,t)[0] for t,p in laws[s,j])\n                    qs.append(v-env[\"context\"][i,8+j])\n                winner=max(range(5),key=qs.__getitem__)\n                return qs[winner],winner\n            for h in range(1,H+1):\n                for s in range(16):\n                    out[mode+\"_oracle\"][i,h-1,s]=eye[solve(h,s)[1]]\n                    out[mode+\"_myopic\"][i,h-1,s]=eye[solve(1,s)[1]]\n        for h in range(1,H+1):out[\"fixed_round_robin\"][i,h-1,:,1+H-h]=1\n    return out\nparameters={f\"prior_seed{s}\":v for s,v in prior_theta.items()};records=[]\nfor row in a[\"runs\"]:\n    group,seed=row[\"initialization\"],row[\"seed\"]\n    theta=np.array(row[\"final_parameters\"],dtype=np.float64);assert len(theta)==581\n    assert sha(theta.tobytes())==row[\"final_parameter_sha256\"]\n    initial=base.initialize(seed,bp) if group==\"cold\" else prior_theta[seed]\n    assert sha(initial.tobytes())==row[\"initial_parameter_sha256\"]\n    assert row[\"status\"]==\"complete\" and [t[\"step\"] for t in row[\"trace\"]]==list(range(100,801,100))\n    label=f\"{group}_seed{seed}\";parameters[label]=theta\n    records.append({\"label\":label,\"initial_sha256\":row[\"initial_parameter_sha256\"],\"final_sha256\":row[\"final_parameter_sha256\"],\"same_seed_warm_start_verified\":group!=\"cold\",\"trace_last_step\":800})\nassert len(records)==6 and a[\"heldout_started_after_completed_runs\"]==6\nall_values={};metrics={};envs={};maximum=0.0;mass_max=0.0\nfor split in (\"train\",\"heldout\"):\n    cfg=rp[\"contexts\"];env=base.environment(bp,cfg[f\"{split}_count\"],cfg[f\"{split}_seed\"]);envs[split]=env\n    assert sha(env[\"context\"].tobytes())==a[f\"{split}_context_sha256\"]\n    policies=baselines(env)\n    for label,theta in parameters.items():\n        pi=probabilities(theta,env);policies[label+\"_stochastic\"]=pi;policies[label+\"_greedy\"]=np.eye(5)[pi.argmax(-1)]\n    values={label:forward_moments(pi,env) for label,pi in policies.items()};all_values[split]=values\n    rows={}\n    for label,v in values.items():\n        old=a[\"evaluation\"][split][label];exempt=environment_only(policies[label],env)\n        row={\"conditional_entropic_utility\":float(v[\"ce\"].mean()),\n            \"expected_net_utility\":float(v[\"net\"].mean()),\"expected_terminal_joint_utility\":float(v[\"raw\"].mean()),\n            \"expected_registered_utility_cost\":float(v[\"cost\"].mean()),\"expected_modeled_work\":float(v[\"work\"].mean()),\n            \"risk_premium\":float((v[\"net\"]-v[\"ce\"]).mean()),\"environment_only_utility\":float(exempt.mean()),\n            \"entropic_oracle_gap\":float((values[\"entropic_oracle\"][\"ce\"]-v[\"ce\"]).mean())}\n        errors=[abs(row[k]-old[k]) for k in row]\n        for key,saved in ((\"ce\",\"per_context_entropic_utility\"),(\"net\",\"per_context_net_utility\"),(\"work\",\"per_context_expected_work\")):\n            errors.extend(abs(v[key]-old[saved]))\n        error=float(max(errors));assert error<2e-12,(split,label,error)\n        assert np.min(v[\"net\"]-v[\"ce\"])>-2e-12 and np.max(v[\"ce\"]-exempt)<2e-12\n        row.update(pooled_context_ce=float(-np.log(v[\"moment\"].mean())/eta),\n            risk_tilted_work_for_diagnostic_only=float(v[\"tilted_work\"].mean()),maximum_error_vs_saved=error)\n        maximum=max(maximum,error);mass_max=max(mass_max,v[\"mass_error\"]);rows[label]=row\n    metrics[split]=rows\ninitial_errors=[]\nfor row in a[\"runs\"]:\n    initial=base.initialize(row[\"seed\"],bp) if row[\"initialization\"]==\"cold\" else prior_theta[row[\"seed\"]]\n    observed=forward_moments(probabilities(initial,envs[\"train\"]),envs[\"train\"])[\"ce\"].mean()\n    final=all_values[\"train\"][f'{row[\"initialization\"]}_seed{row[\"seed\"]}_stochastic'][\"ce\"].mean()\n    error=max(abs(observed-row[\"initial_train_utility\"]),abs(final-row[\"final_train_utility\"]))\n    assert error<2e-12;initial_errors.append(float(error))\nheld=all_values[\"heldout\"];rng=np.random.default_rng(rp[\"evaluation\"][\"bootstrap_seed\"]);comparisons={}\nfor group in rp[\"training\"][\"initializations\"]:\n    g=np.array([held[f\"{group}_seed{s}_greedy\"][\"ce\"] for s in rp[\"training\"][\"seeds\"]])\n    moments=np.array([held[f\"{group}_seed{s}_greedy\"][\"moment\"] for s in rp[\"training\"][\"seeds\"]])\n    d=g.mean(0)-held[\"entropic_myopic\"][\"ce\"]\n    saved=np.mean([a[\"evaluation\"][\"heldout\"][f\"{group}_seed{s}_greedy\"][\"per_context_entropic_utility\"] for s in rp[\"training\"][\"seeds\"]],axis=0)-a[\"evaluation\"][\"heldout\"][\"entropic_myopic\"][\"per_context_entropic_utility\"]\n    boot=d[rng.integers(len(d),size=(rp[\"evaluation\"][\"bootstrap_replicates\"],len(d)))].mean(1)\n    ci=np.quantile(boot,[.025,.975]);assert np.max(abs(ci-a[\"comparisons\"][group][\"context_bootstrap_95_interval\"]))<2e-12\n    comparisons[group]={\"mean_improvement\":float(d.mean()),\"bootstrap_95\":ci.tolist(),\n        \"saved_raw_negative_count\":int(np.sum(saved<0)),\"replayed_raw_negative_count\":int(np.sum(d<0)),\n        \"saved_below_negative_1e_minus_12\":int(np.sum(saved<-1e-12)),\"replayed_below_negative_1e_minus_12\":int(np.sum(d<-1e-12)),\n        \"saved_roundoff_negative_contexts\":[{\"index_zero_based\":int(i),\"difference\":float(saved[i])} for i in np.flatnonzero((saved<0)&(saved>=-1e-12))],\n        \"mean_across_seed_conditional_ce\":float(g.mean()),\n        \"conditional_ce_of_episode_seed_lottery\":float((-np.log(moments.mean(0))/eta).mean()),\n        \"pooled_seed_and_context_ce\":float(-np.log(moments.mean())/eta)}\ntest_rows={x.tobytes() for x in envs[\"heldout\"][\"context\"]};overlaps={}\nother=[(\"risk_train\",envs[\"train\"])]+[(f\"prior_{s}\",base.environment(bp,bp[\"contexts\"][f\"{s}_count\"],bp[\"contexts\"][f\"{s}_seed\"])) for s in (\"train\",\"heldout\")]\nfor label,env in other:\n    overlaps[label]=sum(x.tobytes() in test_rows for x in env[\"context\"]);assert overlaps[label]==0\ncheck={k:v[:4] if isinstance(v,np.ndarray) and k!=\"utility\" else v for k,v in envs[\"train\"].items()}\nrng=np.random.default_rng(202612155);grad_checks=[]\nphases=[(\"cold_initial\",base.initialize(11,bp),\"full\",8),(\"cold_final\",parameters[\"cold_seed11\"],\"full\",8),\n    (\"warm_final\",parameters[\"expected_pretrained_seed11\"],\"full\",8),(\"cold_initial_environment_only\",base.initialize(11,bp),\"environment_only\",4)]\nfor name,theta,mode,count in phases:\n    actual,grad=risk.objective(theta,check,bp,eta,mode)\n    def independently(th):\n        pi=probabilities(th,check)\n        return float((forward_moments(pi,check)[\"ce\"] if mode==\"full\" else environment_only(pi,check)).mean())\n    assert abs(actual-independently(theta))<2e-12\n    errors=[];ratios=[]\n    for _ in range(count):\n        direction=rng.normal(size=len(theta));direction/=np.linalg.norm(direction)\n        h=1e-5;numeric=(independently(theta+h*direction)-independently(theta-h*direction))/(2*h)\n        analytic=float(grad@direction);error=abs(numeric-analytic)\n        errors.append(error);ratios.append(error/(1e-7+1e-4*max(abs(numeric),abs(analytic))))\n    assert max(ratios)<=1\n    grad_checks.append({\"phase\":name,\"mode\":mode,\"directions\":count,\"maximum_absolute_error\":max(errors),\"maximum_tolerance_ratio\":max(ratios)})\nprobs=np.array([.5,.5]);returns=np.array([0.,1.]);moment=float(probs@np.exp(-eta*returns))\nlottery_ce=-math.log(moment)/eta;tilted=probs*np.exp(-eta*returns)/moment;local=(probs-tilted)/eta\nassert abs(lottery_ce-a[\"structural_checks\"][\"lottery_fixture\"][\"full_risk_value\"])<1e-12\nassert np.max(abs(local-a[\"structural_checks\"][\"lottery_fixture\"][\"full_risk_logit_gradient\"]))<1e-12\nafter={n:sha((root/n).read_bytes()) for n in names};assert before==after\nfor n,h in rp[\"dependencies\"].items():assert sha((root/n).read_bytes())==h\nresult={\"schema\":\"hepta.research.recursive-entropic.independent-review.v1\",\"status\":\"PASS_WITH_PROVENANCE_AND_REPORTING_NOTES\",\n    \"review_date\":\"2026-12-14\",\"input_sha256\":before,\"dependencies_verified\":rp[\"dependencies\"],\n    \"reviewed_rust_source_hashes\":repo_sources,\"theory_prefix_sha256_verified\":a[\"theory_prefix_sha256\"],\n    \"execution\":{\"training_updates\":0,\"policy_context_replays\":3456,\"initial_checkpoint_context_replays\":288,\n        \"finite_difference_directions\":28,\"finite_difference_objective_evaluations\":56,\"contexts_per_gradient_check\":4,\n        \"python\":platform.python_version(),\"numpy\":np.__version__,\"wall_seconds\":time.perf_counter()-wall,\"process_cpu_seconds\":time.process_time()-cpu},\n    \"method\":\"Independent MLP forward, physical probability and exponential path-weight forward propagation; independent recursive deterministic baselines; direct-exp environment-only evaluation. No risk.values or risk.full_path_moments for replay metrics.\",\n    \"maximum_metric_error_vs_saved\":maximum,\"maximum_physical_mass_error\":mass_max,\"initial_and_final_train_metric_max_error\":max(initial_errors),\n    \"six_run_parameter_checks\":records,\"cross_split_exact_duplicates\":overlaps,\"metrics\":metrics,\"comparisons\":comparisons,\"directional_gradient_checks\":grad_checks,\n    \"policy_lottery_fixture\":{\"full_ce\":lottery_ce,\"environment_only\":.5,\"full_logit_gradient\":local.tolist(),\"environment_only_logit_gradient\":[-.25,.25]},\n    \"negative_findings\":{\"warm_vs_prior_greedy\":{str(s):float(held[f\"expected_pretrained_seed{s}_greedy\"][\"ce\"].mean()-held[f\"prior_seed{s}_greedy\"][\"ce\"].mean()) for s in rp[\"training\"][\"seeds\"]},\n        \"cold_vs_prior_greedy\":{str(s):float(held[f\"cold_seed{s}_greedy\"][\"ce\"].mean()-held[f\"prior_seed{s}_greedy\"][\"ce\"].mean()) for s in rp[\"training\"][\"seeds\"]},\n        \"warm_greedy_minus_stochastic\":{str(s):float(held[f\"expected_pretrained_seed{s}_greedy\"][\"ce\"].mean()-held[f\"expected_pretrained_seed{s}_stochastic\"][\"ce\"].mean()) for s in rp[\"training\"][\"seeds\"]}},\n    \"replay_program_sha256\":sha(__review_code__),\"replay_program\":__review_code__.decode()}\n(root/\"RISK_REPLAY.json\").write_text(json.dumps(result,indent=2,allow_nan=False)+\"\\n\")\nprint(json.dumps({k:result[k] for k in (\"status\",\"execution\",\"maximum_metric_error_vs_saved\",\"maximum_physical_mass_error\",\"comparisons\",\"directional_gradient_checks\",\"negative_findings\")},indent=2))\n"
+}

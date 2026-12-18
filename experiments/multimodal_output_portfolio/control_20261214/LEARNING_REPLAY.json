@@ -1,0 +1,324 @@
+{
+  "schema": "hepta.research.finite-policy-learning.independent-review.v1",
+  "status": "PASS_WITH_REPORTING_QUALIFICATIONS",
+  "review_date": "2026-12-14",
+  "execution": {
+    "method": "Independent transitions, MLP forward, full forward path-mass and charge propagation, recursive optimal baseline. No policy_values or measure calls for replay metrics.",
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "training_updates": 0,
+    "policy_context_replays": 1920,
+    "inputs_unchanged": true,
+    "wall_seconds": 1.0822855490005168,
+    "process_cpu_seconds": 0.9258205150000001
+  },
+  "input_sha256": {
+    "learned_control.py": "0ba27b6dcb1fe5bb9567c36ce8f5c62bd3567084d331b0ae58490391ad45a940",
+    "LEARNING_PROTOCOL.json": "b075fdb1665eee13a83247c47be94454fbe7a19a74bed67cbaff62cdd340bd2e",
+    "LEARNING_RESULTS.json": "b237c7bc914b1fb3c067a78bfe4e32e00cc5ea862340d57d29a52c030b68c1f0"
+  },
+  "parameter_checks": [
+    {
+      "seed": 11,
+      "parameter_count": 581,
+      "final_sha256": "c3f5fe8918a3f7d7e5f32701421677517a2dc78f0ac19a86587c6699028e5ca1",
+      "hashes_match": true
+    },
+    {
+      "seed": 29,
+      "parameter_count": 581,
+      "final_sha256": "b9169494d2627d684673ff275e9ce45cb9f7a361bddcb69f5c1568a28a72173e",
+      "hashes_match": true
+    },
+    {
+      "seed": 47,
+      "parameter_count": 581,
+      "final_sha256": "064e6a8ee95d16740b455b6710b293a994a07b6b9b1df27512b15c1c2a07cfd7",
+      "hashes_match": true
+    }
+  ],
+  "context_integrity": {
+    "train_sha256": "f4af732dee0bfdd8216ca662589a56981bcc5f9717c6107651430f724ef25001",
+    "heldout_sha256": "dc7ecb46903907fe65d2f0223292faba818a352b4e5b4c033cedae189bd4d2de",
+    "cross_split_exact_duplicates": 0,
+    "utility_sha256": "b29b336337c283d1647010718ae4c33c42ede9847813c8df004866fda2cf48ab"
+  },
+  "maximum_metric_error_vs_saved": 2.6645352591003757e-15,
+  "maximum_terminal_mass_error": 6.661338147750939e-16,
+  "split_metrics": {
+    "train": {
+      "context_count": 64,
+      "policies": {
+        "exact_bellman": {
+          "expected_net_utility": 0.25230653025231564,
+          "expected_terminal_joint_utility": 0.47129121956244513,
+          "expected_registered_utility_cost": 0.21898468931012954,
+          "expected_modeled_work": 4.789351332372306,
+          "modeled_budget_violation_probability": 0.0,
+          "gap_to_oracle": 0.0,
+          "maximum_error_vs_saved": 1.7763568394002505e-15
+        },
+        "myopic_then_emit": {
+          "expected_net_utility": 0.17667805267726058,
+          "expected_terminal_joint_utility": 0.3337190544407464,
+          "expected_registered_utility_cost": 0.1570410017634858,
+          "expected_modeled_work": 3.958422482013143,
+          "modeled_budget_violation_probability": 0.0,
+          "gap_to_oracle": 0.07562847757505503,
+          "maximum_error_vs_saved": 1.3322676295501878e-15
+        },
+        "uniform_including_emit": {
+          "expected_net_utility": -0.013396045525987924,
+          "expected_terminal_joint_utility": 0.13994699596769672,
+          "expected_registered_utility_cost": 0.15334304149368466,
+          "expected_modeled_work": 3.3616,
+          "modeled_budget_violation_probability": 0.0,
+          "gap_to_oracle": 0.26570257577830353,
+          "maximum_error_vs_saved": 8.881784197001252e-16
+        },
+        "fixed_round_robin": {
+          "expected_net_utility": 0.19180209366724343,
+          "expected_terminal_joint_utility": 0.4376541287175223,
+          "expected_registered_utility_cost": 0.2458520350502789,
+          "expected_modeled_work": 5.0,
+          "modeled_budget_violation_probability": 0.0,
+          "gap_to_oracle": 0.06050443658507217,
+          "maximum_error_vs_saved": 8.881784197001252e-16
+        },
+        "seed11_stochastic": {
+          "expected_net_utility": 0.24034655345551942,
+          "expected_terminal_joint_utility": 0.4766999041966019,
+          "expected_registered_utility_cost": 0.2363533507410825,
+          "expected_modeled_work": 4.999980039532101,
+          "modeled_budget_violation_probability": 0.0,
+          "gap_to_oracle": 0.011959976796796175,
+          "maximum_error_vs_saved": 2.6645352591003757e-15
+        },
+        "seed11_greedy": {
+          "expected_net_utility": 0.24038240920722595,
+          "expected_terminal_joint_utility": 0.47675212381910476,
+          "expected_registered_utility_cost": 0.2363697146118789,
+          "expected_modeled_work": 5.0,
+          "modeled_budget_violation_probability": 0.0,
+          "gap_to_oracle": 0.011924121045089664,
+          "maximum_error_vs_saved": 8.881784197001252e-16
+        },
+        "seed29_stochastic": {
+          "expected_net_utility": 0.24558656860087674,
+          "expected_terminal_joint_utility": 0.472520440031029,
+          "expected_registered_utility_cost": 0.2269338714301522,
+          "expected_modeled_work": 4.904486934327934,
+          "modeled_budget_violation_probability": 0.0,
+          "gap_to_oracle": 0.0067199616514388265,
+          "maximum_error_vs_saved": 2.6645352591003757e-15
+        },
+        "seed29_greedy": {
+          "expected_net_utility": 0.24568579825715534,
+          "expected_terminal_joint_utility": 0.472536400618653,
+          "expected_registered_utility_cost": 0.22685060236149768,
+          "expected_modeled_work": 4.9041125054780945,
+          "modeled_budget_violation_probability": 0.0,
+          "gap_to_oracle": 0.00662073199516027,
+          "maximum_error_vs_saved": 1.7763568394002505e-15
+        },
+        "seed47_stochastic": {
+          "expected_net_utility": 0.24574422604449644,
+          "expected_terminal_joint_utility": 0.4725619605464007,
+          "expected_registered_utility_cost": 0.22681773450190423,
+          "expected_modeled_work": 4.896764621346085,
+          "modeled_budget_violation_probability": 0.0,
+          "gap_to_oracle": 0.006562304207819189,
+          "maximum_error_vs_saved": 2.6645352591003757e-15
+        },
+        "seed47_greedy": {
+          "expected_net_utility": 0.245839393029058,
+          "expected_terminal_joint_utility": 0.47254382837367037,
+          "expected_registered_utility_cost": 0.22670443534461238,
+          "expected_modeled_work": 4.896515889649318,
+          "modeled_budget_violation_probability": 0.0,
+          "gap_to_oracle": 0.006467137223257601,
+          "maximum_error_vs_saved": 1.7763568394002505e-15
+        }
+      }
+    },
+    "heldout": {
+      "context_count": 128,
+      "policies": {
+        "exact_bellman": {
+          "expected_net_utility": 0.2740501219975098,
+          "expected_terminal_joint_utility": 0.4918081047459467,
+          "expected_registered_utility_cost": 0.2177579827484369,
+          "expected_modeled_work": 4.803623349573725,
+          "modeled_budget_violation_probability": 0.0,
+          "gap_to_oracle": 0.0,
+          "maximum_error_vs_saved": 1.7763568394002505e-15
+        },
+        "myopic_then_emit": {
+          "expected_net_utility": 0.19299848162565264,
+          "expected_terminal_joint_utility": 0.3628924956061248,
+          "expected_registered_utility_cost": 0.16989401398047216,
+          "expected_modeled_work": 4.139252423710374,
+          "modeled_budget_violation_probability": 0.0,
+          "gap_to_oracle": 0.08105164037185716,
+          "maximum_error_vs_saved": 8.881784197001252e-16
+        },
+        "uniform_including_emit": {
+          "expected_net_utility": -0.007279736954129946,
+          "expected_terminal_joint_utility": 0.14431548002109154,
+          "expected_registered_utility_cost": 0.1515952169752215,
+          "expected_modeled_work": 3.361600000000001,
+          "modeled_budget_violation_probability": 0.0,
+          "gap_to_oracle": 0.28132985895163976,
+          "maximum_error_vs_saved": 1.3322676295501878e-15
+        },
+        "fixed_round_robin": {
+          "expected_net_utility": 0.22088044139731627,
+          "expected_terminal_joint_utility": 0.4637720690653744,
+          "expected_registered_utility_cost": 0.24289162766805805,
+          "expected_modeled_work": 5.0,
+          "modeled_budget_violation_probability": 0.0,
+          "gap_to_oracle": 0.053169680600193545,
+          "maximum_error_vs_saved": 1.7763568394002505e-15
+        },
+        "seed11_stochastic": {
+          "expected_net_utility": 0.2572205932697613,
+          "expected_terminal_joint_utility": 0.4934574846656355,
+          "expected_registered_utility_cost": 0.2362368913958742,
+          "expected_modeled_work": 4.999966811757901,
+          "modeled_budget_violation_probability": 0.0,
+          "gap_to_oracle": 0.016829528727748472,
+          "maximum_error_vs_saved": 2.6645352591003757e-15
+        },
+        "seed11_greedy": {
+          "expected_net_utility": 0.2572450820134278,
+          "expected_terminal_joint_utility": 0.4934232906637688,
+          "expected_registered_utility_cost": 0.23617820865034103,
+          "expected_modeled_work": 5.0,
+          "modeled_budget_violation_probability": 0.0,
+          "gap_to_oracle": 0.01680503998408208,
+          "maximum_error_vs_saved": 1.7763568394002505e-15
+        },
+        "seed29_stochastic": {
+          "expected_net_utility": 0.26136814186077373,
+          "expected_terminal_joint_utility": 0.4889087666818661,
+          "expected_registered_utility_cost": 0.22754062482109227,
+          "expected_modeled_work": 4.888593804737215,
+          "modeled_budget_violation_probability": 0.0,
+          "gap_to_oracle": 0.012681980136736055,
+          "maximum_error_vs_saved": 2.6645352591003757e-15
+        },
+        "seed29_greedy": {
+          "expected_net_utility": 0.26123620061849784,
+          "expected_terminal_joint_utility": 0.4888418032292651,
+          "expected_registered_utility_cost": 0.22760560261076723,
+          "expected_modeled_work": 4.89242895069571,
+          "modeled_budget_violation_probability": 0.0,
+          "gap_to_oracle": 0.012813921379011967,
+          "maximum_error_vs_saved": 1.7763568394002505e-15
+        },
+        "seed47_stochastic": {
+          "expected_net_utility": 0.2615231404345589,
+          "expected_terminal_joint_utility": 0.4859745899313318,
+          "expected_registered_utility_cost": 0.22445144949677287,
+          "expected_modeled_work": 4.851303541011052,
+          "modeled_budget_violation_probability": 0.0,
+          "gap_to_oracle": 0.012526981562950915,
+          "maximum_error_vs_saved": 2.6645352591003757e-15
+        },
+        "seed47_greedy": {
+          "expected_net_utility": 0.2613726424144961,
+          "expected_terminal_joint_utility": 0.4853371583911871,
+          "expected_registered_utility_cost": 0.22396451597669104,
+          "expected_modeled_work": 4.845200128064652,
+          "modeled_budget_violation_probability": 0.0,
+          "gap_to_oracle": 0.012677479583013726,
+          "maximum_error_vs_saved": 1.7763568394002505e-15
+        }
+      }
+    }
+  },
+  "comparison": {
+    "mean_greedy_minus_myopic": 0.06695282672315457,
+    "bootstrap_95_interval": [
+      0.05674482444382262,
+      0.07651216712502806
+    ],
+    "replicates": 1000,
+    "bootstrap_seed": 202612144,
+    "saved_strict_negative_count": 6,
+    "replay_strict_negative_count": 6,
+    "saved_below_negative_1e_minus_12": 5,
+    "replay_below_negative_1e_minus_12": 5,
+    "saved_negative_contexts": [
+      {
+        "index_zero_based": 4,
+        "saved_difference": -0.010047570500770237,
+        "replay_difference": -0.010047570500770292,
+        "below_negative_1e_minus_12": true
+      },
+      {
+        "index_zero_based": 27,
+        "saved_difference": -5.551115123125783e-17,
+        "replay_difference": -5.551115123125783e-17,
+        "below_negative_1e_minus_12": false
+      },
+      {
+        "index_zero_based": 44,
+        "saved_difference": -0.00025124272980592277,
+        "replay_difference": -0.0002512427298058395,
+        "below_negative_1e_minus_12": true
+      },
+      {
+        "index_zero_based": 64,
+        "saved_difference": -0.0007122650310886769,
+        "replay_difference": -0.0007122650310887324,
+        "below_negative_1e_minus_12": true
+      },
+      {
+        "index_zero_based": 104,
+        "saved_difference": -0.008403464523443871,
+        "replay_difference": -0.008403464523443982,
+        "below_negative_1e_minus_12": true
+      },
+      {
+        "index_zero_based": 106,
+        "saved_difference": -0.0037149550831846456,
+        "replay_difference": -0.00371495508318459,
+        "below_negative_1e_minus_12": true
+      }
+    ],
+    "per_seed_below_negative_1e_minus_12": {
+      "11": 10,
+      "29": 8,
+      "47": 8
+    },
+    "mean_greedy_registered_cost": 0.22924944241259979,
+    "myopic_registered_cost": 0.16989401398047216,
+    "mean_greedy_modeled_work": 4.912543026253454,
+    "myopic_modeled_work": 4.139252423710374
+  },
+  "independent_gradient_checks": [
+    {
+      "phase": "first_seed_initial",
+      "checks": 32,
+      "maximum_absolute_error": 6.562889446302955e-12,
+      "maximum_tolerance_ratio": 4.763506610171853e-05,
+      "passed": true
+    },
+    {
+      "phase": "first_seed_final",
+      "checks": 32,
+      "maximum_absolute_error": 8.33915180277783e-12,
+      "maximum_tolerance_ratio": 8.326865545022864e-05,
+      "passed": true
+    }
+  ],
+  "qualifications": [
+    "Baseline myopic_then_emit repeats receding one-step lookahead; it does not force stopping after one refinement.",
+    "Saved 6/128 strict negatives contain a roundoff-level tie; 5/128 are below -1e-12.",
+    "The bootstrap conditions on three fixed fitted policies and same-distribution contexts; realized costs and work are not matched.",
+    "General recursive NDU and encoder/generator parameter gradients are not established."
+  ],
+  "replay_program_sha256": "d0ed70957a550467ac75409612f395124ae582072e96a87f9c64a33bf8169853",
+  "replay_program": "\nimport hashlib, importlib.util, json, math, platform, sys, time\nfrom pathlib import Path\nfrom functools import lru_cache\nimport numpy as np\nsys.dont_write_bytecode = True\nstart_wall,start_cpu=time.perf_counter(),time.process_time()\nroot=Path(\"/workspace/scratch/3179aefbacba/hepta-private-ci/experiments/multimodal_output_portfolio/control_20261214\")\ninputs=[\"learned_control.py\",\"LEARNING_PROTOCOL.json\",\"LEARNING_RESULTS.json\"]\nsha=lambda b:hashlib.sha256(b).hexdigest()\nbefore={n:sha((root/n).read_bytes()) for n in inputs}\np=json.loads((root/inputs[1]).read_text())\narchive=json.loads((root/inputs[2]).read_text())\nassert len(archive[\"attempts\"])==1\na=archive[\"attempts\"][0]\nassert a[\"status\"]==\"complete\"\nassert before[inputs[0]]==a[\"source_sha256\"]\nassert before[inputs[1]]==a[\"protocol_sha256\"]\nH,B=p[\"horizon\"],p[\"modeled_budget\"]\nassert (H,B,p[\"modeled_refine_cost\"],p[\"modeled_emit_cost\"])==(4,5,1,1)\nseeds=p[\"policy\"][\"seeds\"]\nspec=importlib.util.spec_from_file_location(\"reviewed_learning\",root/inputs[0])\noriginal=importlib.util.module_from_spec(spec);spec.loader.exec_module(original)\nquality=[]\nfor s in range(16):\n    bits=[(s>>j)&1 for j in range(4)]\n    u=p[\"terminal_utility\"]\n    val=u[\"single_bit_weight\"]*sum(bits)+u[\"all_four_weight\"]*math.prod(bits)\n    quality.append(val+u[\"pair_weight\"]*sum(bits[i]*bits[j] for i,j in u[\"pairs\"]))\nquality=np.array(quality)\nassert sha(quality.tobytes())==a[\"fixed_utility_sha256\"]\nemit=p[\"emit_utility_price\"]\ndef make_contexts(split):\n    c=p[\"contexts\"];rng=np.random.default_rng(c[f\"{split}_seed\"])\n    return np.concatenate([rng.uniform(*c[k],size=(c[f\"{split}_count\"],4)) for k in\n        (\"success_range\",\"interference_range\",\"refine_utility_price_range\")],axis=1)\ndef make_laws(c):\n    result={}\n    for s in range(16):\n        for j in range(4):\n            law={}\n            for hit in (False,True):\n                for erase in (False,True):\n                    t=s|(1<<j) if hit else s\n                    if erase:t&=~(1<<((j+1)%4))\n                    q=(c[j] if hit else 1-c[j])*(c[4+j] if erase else 1-c[4+j])\n                    law[t]=law.get(t,0)+q\n            assert abs(sum(law.values())-1)<1e-14\n            result[s,j]=tuple(law.items())\n    return result\ndef probabilities(theta,contexts):\n    w1,b1,w2,b2=theta[:432].reshape(18,24),theta[432:456],theta[456:576].reshape(24,5),theta[576:]\n    normalized=contexts.copy()\n    for j,k in enumerate((\"success_range\",\"interference_range\",\"refine_utility_price_range\")):\n        lo,hi=p[\"contexts\"][k]\n        normalized[:,4*j:4*j+4]=(normalized[:,4*j:4*j+4]-(hi+lo)/2)/((hi-lo)/2)\n    x=np.zeros((len(contexts),H,16,18));x[:,:,:,:12]=normalized[:,None,None,:]\n    for s in range(16):x[:,:,s,12:16]=[2*((s>>j)&1)-1 for j in range(4)]\n    for h in range(1,H+1):x[:,h-1,:,16],x[:,h-1,:,17]=h/H,(h+1)/B\n    z=np.tanh(x@w1+b1)@w2+b2;z-=z.max(axis=-1,keepdims=True)\n    weights=np.exp(z)\n    return weights/weights.sum(axis=-1,keepdims=True)\ndef rollout(c,laws,pi):\n    # Forward path masses and charges, independent of backward policy DP.\n    alive={p[\"initial_state\"]:1.0};terminal=np.zeros((16,B+1));paid=0.0\n    for used in range(H):\n        nxt={}\n        for s,mass in alive.items():\n            weights=pi(H-used,s)\n            stopped=mass*weights[0];terminal[s,used+1]+=stopped;paid+=stopped*emit\n            for j in range(4):\n                selected=mass*weights[j+1];paid+=selected*c[8+j]\n                for t,q in laws[s,j]:nxt[t]=nxt.get(t,0)+selected*q\n        alive=nxt\n    for s,mass in alive.items():terminal[s,H+1]+=mass;paid+=mass*emit\n    mass_error=abs(terminal.sum()-1);assert mass_error<1e-12\n    raw=float(terminal.sum(axis=1)@quality)\n    work=float(terminal.sum(axis=0)@np.arange(B+1))\n    return raw-paid,raw,paid,work,0.0,float(mass_error)\ndef baseline_policies(c,laws):\n    @lru_cache(None)\n    def optimal(h,s):\n        if h==0:return quality[s]-emit,0\n        qs=[quality[s]-emit]+[sum(q*optimal(h-1,t)[0] for t,q in laws[s,j])-c[8+j] for j in range(4)]\n        winner=max(range(5),key=qs.__getitem__)\n        return qs[winner],winner\n    eye=np.eye(5)\n    return {\"exact_bellman\":lambda h,s:eye[optimal(h,s)[1]],\n        \"myopic_then_emit\":lambda h,s:eye[optimal(1,s)[1]],\n        \"uniform_including_emit\":lambda h,s:np.full(5,.2),\n        \"fixed_round_robin\":lambda h,s:eye[1+H-h]}\nthetas={};parameter_checks=[]\nfor rec in a[\"seeds\"]:\n    theta=np.array(rec[\"final_parameters\"],dtype=np.float64);assert len(theta)==581\n    assert sha(theta.tobytes())==rec[\"final_parameter_sha256\"]\n    assert sha(original.initialize(rec[\"seed\"],p).tobytes())==rec[\"initial_parameter_sha256\"]\n    thetas[rec[\"seed\"]]=theta\n    parameter_checks.append({\"seed\":rec[\"seed\"],\"parameter_count\":581,\"final_sha256\":sha(theta.tobytes()),\"hashes_match\":True})\nall_values={};contexts_by_split={};metrics={};max_error=0.0;max_mass_error=0.0\nkeys=[\"expected_net_utility\",\"expected_terminal_joint_utility\",\"expected_registered_utility_cost\",\"expected_modeled_work\",\"modeled_budget_violation_probability\"]\nfor split in (\"train\",\"heldout\"):\n    cs=make_contexts(split);contexts_by_split[split]=cs\n    assert sha(cs.tobytes())==a[f\"{split}_context_sha256\"]\n    pis={seed:probabilities(theta,cs) for seed,theta in thetas.items()};collected={}\n    for i,c in enumerate(cs):\n        laws=make_laws(c);policies=baseline_policies(c,laws)\n        for seed in seeds:\n            one=pis[seed][i];greedy=np.eye(5)[one.argmax(axis=-1)]\n            policies[f\"seed{seed}_stochastic\"]=lambda h,s,pi=one:pi[h-1,s]\n            policies[f\"seed{seed}_greedy\"]=lambda h,s,pi=greedy:pi[h-1,s]\n        for label,pi in policies.items():collected.setdefault(label,[]).append(rollout(c,laws,pi))\n    values={label:np.array(rows) for label,rows in collected.items()};all_values[split]=values\n    rows={}\n    for label,data in values.items():\n        saved=a[\"evaluation\"][split][label]\n        row={key:float(data[:,j].mean()) for j,key in enumerate(keys)}\n        row[\"gap_to_oracle\"]=float((values[\"exact_bellman\"][:,0]-data[:,0]).mean())\n        errors=[abs(row[key]-saved[key]) for key in row]\n        errors.extend(abs(data[:,0]-saved[\"per_context_net_utility\"]))\n        errors.extend(abs(data[:,3]-saved[\"per_context_expected_work\"]))\n        discrepancy=float(max(errors));assert discrepancy<1e-12,(split,label,discrepancy)\n        max_error=max(max_error,discrepancy);max_mass_error=max(max_mass_error,float(data[:,5].max()))\n        row[\"maximum_error_vs_saved\"]=discrepancy;rows[label]=row\n    metrics[split]={\"context_count\":len(cs),\"policies\":rows}\ntrain_set={c.tobytes() for c in contexts_by_split[\"train\"]}\noverlap=sum(c.tobytes() in train_set for c in contexts_by_split[\"heldout\"]);assert overlap==0\nheld=all_values[\"heldout\"]\ng=np.array([held[f\"seed{s}_greedy\"][:,0] for s in seeds]);myopic=held[\"myopic_then_emit\"][:,0]\nd=g.mean(axis=0)-myopic\nold=a[\"evaluation\"][\"heldout\"]\nsaved_d=np.mean([old[f\"seed{s}_greedy\"][\"per_context_net_utility\"] for s in seeds],axis=0)-old[\"myopic_then_emit\"][\"per_context_net_utility\"]\nec=p[\"evaluation\"];rng=np.random.default_rng(ec[\"bootstrap_seed\"])\nboot=d[rng.integers(len(d),size=(ec[\"bootstrap_context_replicates\"],len(d)))].mean(axis=1)\nci=np.quantile(boot,[.025,.975])\nassert np.max(abs(ci-a[\"comparison\"][\"context_bootstrap_95_interval\"]))<1e-12\nassert abs(d.mean()-a[\"comparison\"][\"mean_greedy_minus_myopic\"])<1e-12\n# Only derivative verification, never an optimizer update.\ncheck_contexts=contexts_by_split[\"train\"][:p[\"gradient_check\"][\"training_contexts\"]]\ncheck_laws=[make_laws(c) for c in check_contexts]\nenv=original.environment(p,len(contexts_by_split[\"train\"]),p[\"contexts\"][\"train_seed\"])\nenv={k:v[:len(check_contexts)] if isinstance(v,np.ndarray) and k!=\"utility\" else v for k,v in env.items()}\ndef forward_objective(theta):\n    pi=probabilities(theta,check_contexts)\n    return sum(rollout(c,check_laws[i],lambda h,s,one=pi[i]:one[h-1,s])[0] for i,c in enumerate(check_contexts))/len(check_contexts)\nchecks=[];cfg=p[\"gradient_check\"]\nfor phase,theta in ((\"first_seed_initial\",original.initialize(seeds[0],p)),(\"first_seed_final\",thetas[seeds[0]])):\n    value,grad=original.objective(theta,env,p);assert abs(value-forward_objective(theta))<1e-12\n    rng=np.random.default_rng(cfg[\"seed\"]);directions=[];offset=0\n    for size,count in zip((432,24,120,5),cfg[\"coordinate_count_by_block\"],strict=True):\n        for j in rng.choice(size,count,replace=False)+offset:\n            direction=np.zeros(len(theta));direction[j]=1;directions.append(direction)\n        offset+=size\n    for _ in range(cfg[\"direction_count\"]):\n        direction=rng.normal(size=len(theta));direction/=np.linalg.norm(direction);directions.append(direction)\n    errors=[];ratios=[]\n    for direction in directions:\n        step=cfg[\"central_step\"]\n        numeric=(forward_objective(theta+step*direction)-forward_objective(theta-step*direction))/(2*step)\n        analytic=float(grad@direction);error=abs(numeric-analytic)\n        errors.append(error);ratios.append(error/(cfg[\"absolute_tolerance\"]+cfg[\"relative_tolerance\"]*max(abs(numeric),abs(analytic))))\n    assert max(ratios)<=1\n    checks.append({\"phase\":phase,\"checks\":len(directions),\"maximum_absolute_error\":max(errors),\"maximum_tolerance_ratio\":max(ratios),\"passed\":True})\nafter={n:sha((root/n).read_bytes()) for n in inputs};assert before==after\nneg=np.flatnonzero(saved_d<0)\nresult={\"schema\":\"hepta.research.finite-policy-learning.independent-review.v1\",\"status\":\"PASS_WITH_REPORTING_QUALIFICATIONS\",\"review_date\":\"2026-12-14\",\n    \"execution\":{\"method\":\"Independent transitions, MLP forward, full forward path-mass and charge propagation, recursive optimal baseline. No policy_values or measure calls for replay metrics.\",\n        \"python\":platform.python_version(),\"numpy\":np.__version__,\"training_updates\":0,\"policy_context_replays\":1920,\"inputs_unchanged\":True,\n        \"wall_seconds\":time.perf_counter()-start_wall,\"process_cpu_seconds\":time.process_time()-start_cpu},\n    \"input_sha256\":before,\"parameter_checks\":parameter_checks,\n    \"context_integrity\":{\"train_sha256\":a[\"train_context_sha256\"],\"heldout_sha256\":a[\"heldout_context_sha256\"],\"cross_split_exact_duplicates\":overlap,\"utility_sha256\":a[\"fixed_utility_sha256\"]},\n    \"maximum_metric_error_vs_saved\":max_error,\"maximum_terminal_mass_error\":max_mass_error,\"split_metrics\":metrics,\n    \"comparison\":{\"mean_greedy_minus_myopic\":float(d.mean()),\"bootstrap_95_interval\":ci.tolist(),\"replicates\":ec[\"bootstrap_context_replicates\"],\"bootstrap_seed\":ec[\"bootstrap_seed\"],\n        \"saved_strict_negative_count\":int(np.sum(saved_d<0)),\"replay_strict_negative_count\":int(np.sum(d<0)),\n        \"saved_below_negative_1e_minus_12\":int(np.sum(saved_d<-1e-12)),\"replay_below_negative_1e_minus_12\":int(np.sum(d<-1e-12)),\n        \"saved_negative_contexts\":[{\"index_zero_based\":int(i),\"saved_difference\":float(saved_d[i]),\"replay_difference\":float(d[i]),\"below_negative_1e_minus_12\":bool(saved_d[i]<-1e-12)} for i in neg],\n        \"per_seed_below_negative_1e_minus_12\":{str(s):int(np.sum(g[i]-myopic<-1e-12)) for i,s in enumerate(seeds)},\n        \"mean_greedy_registered_cost\":float(np.mean([held[f\"seed{s}_greedy\"][:,2].mean() for s in seeds])),\n        \"myopic_registered_cost\":float(held[\"myopic_then_emit\"][:,2].mean()),\n        \"mean_greedy_modeled_work\":float(np.mean([held[f\"seed{s}_greedy\"][:,3].mean() for s in seeds])),\n        \"myopic_modeled_work\":float(held[\"myopic_then_emit\"][:,3].mean())},\n    \"independent_gradient_checks\":checks,\n    \"qualifications\":[\"Baseline myopic_then_emit repeats receding one-step lookahead; it does not force stopping after one refinement.\",\n        \"Saved 6/128 strict negatives contain a roundoff-level tie; 5/128 are below -1e-12.\",\n        \"The bootstrap conditions on three fixed fitted policies and same-distribution contexts; realized costs and work are not matched.\",\n        \"General recursive NDU and encoder/generator parameter gradients are not established.\"],\n    \"replay_program_sha256\":sha(__review_code__),\"replay_program\":__review_code__.decode()}\n(root/\"LEARNING_REPLAY.json\").write_text(json.dumps(result,indent=2,allow_nan=False)+\"\\n\")\nprint(json.dumps({k:result[k] for k in (\"status\",\"execution\",\"maximum_metric_error_vs_saved\",\"maximum_terminal_mass_error\",\"comparison\",\"independent_gradient_checks\")},indent=2))\n"
+}
