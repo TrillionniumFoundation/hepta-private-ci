@@ -85,24 +85,39 @@ def torch_observables(case, times, profile, cfg):
         minimum_gap=cfg["minimum_gap"],
         **profile,
     )
-    variables = tuple(
-        torch.tensor(v, dtype=torch.float64, requires_grad=True)
-        for v in [case["boundary"], case["initial"], case["drift"], case["sigma"]]
-    )
-    result = model.evaluate(*variables)
-    outputs = [
-        result.value,
-        result.normalization.k,
-        result.normalization.survival_slope,
-        result.normalization.c_integral,
-    ]
     gradients = []
-    for value in outputs:
-        parts = torch.autograd.grad(value, variables, retain_graph=True)
+    values, diagnostics = None, None
+    for index in range(4):
+        variables = tuple(
+            torch.tensor(v, dtype=torch.float64, requires_grad=True)
+            for v in [case["boundary"], case["initial"], case["drift"], case["sigma"]]
+        )
+        result = model.evaluate(*variables)
+        outputs = [
+            result.value,
+            result.normalization.k,
+            result.normalization.survival_slope,
+            result.normalization.c_integral,
+        ]
+        if index == 0:
+            values = np.array([v.item() for v in outputs])
+            diagnostics = json_ready(
+                {
+                    "normalization": {
+                        field.name: getattr(result.normalization, field.name)
+                        for field in fields(result.normalization)
+                    },
+                    "unallocated_mass": result.unallocated_mass,
+                }
+            )
+        # Recompute each scalar VJP; no retained graph or diagnostic tensor is
+        # carried into the next output, profile, or case.
+        parts = torch.autograd.grad(outputs[index], variables, retain_graph=False)
         gradients.append(
             torch.cat([part.reshape(-1) for part in parts]).detach().numpy()
         )
-    return np.array([v.item() for v in outputs]), np.array(gradients), result
+        del result, outputs, variables, parts
+    return values, np.array(gradients), diagnostics
 
 
 def numpy_observables(case, times, profile, cfg, vector=None):
@@ -142,12 +157,9 @@ def case_record(case, cfg):
                 observables=value,
                 gradients=gradient,
                 numpy_reference=reference,
-                normalization={
-                    field.name: getattr(result.normalization, field.name)
-                    for field in fields(result.normalization)
-                },
+                normalization=result["normalization"],
                 translation_residual=translation,
-                unallocated_mass=result.unallocated_mass,
+                unallocated_mass=result["unallocated_mass"],
                 numpy_check=comparison(
                     value,
                     reference,
@@ -230,7 +242,7 @@ def case_record(case, cfg):
                 }
             record["finite_difference_stencil"] = stencil
     record.update(checks=checks, passed=bool(all(checks.values())))
-    return record
+    return json_ready(record)
 
 
 def batch_and_stopped(cfg, records):
@@ -260,7 +272,10 @@ def batch_and_stopped(cfg, records):
         np.array([r["attempts"][0]["gradients"][0] for r in records[:5]])
         * weights.numpy()[:, None]
     )
-    shifted = model(variables[0] + 3.5, variables[1] + 3.5, variables[2], variables[3])
+    with torch.no_grad():
+        shifted = model(
+            variables[0] + 3.5, variables[1] + 3.5, variables[2], variables[3]
+        )
     record = {
         "values": values,
         "gradients": gradients,
@@ -317,7 +332,7 @@ def batch_and_stopped(cfg, records):
             for k in ["value_check", "gradient_check", "shift_check"]
         )
     )
-    return record
+    return json_ready(record)
 
 
 def contact_record(case, cfg):
@@ -363,9 +378,9 @@ def contact_record(case, cfg):
             attempt.update(
                 passed=False, error_type=type(error).__name__, error=str(error)
             )
-        record["attempts"].append(attempt)
+        record["attempts"].append(json_ready(attempt))
     record["passed"] = all(a["passed"] for a in record["attempts"])
-    return record
+    return json_ready(record)
 
 
 def affine_reference(vector, horizon, discount):
@@ -534,6 +549,7 @@ def main():
         "started.json",
         {
             "started_utc": datetime.now(timezone.utc).isoformat(),
+            "runner_execution_revision": 2,
             "source_commit_declared": args.source_commit,
             "source_sha256": sources,
             "protocol": cfg,
@@ -587,7 +603,9 @@ def main():
         and all(r["passed"] for r in records + contact + affine + entrance + rejections)
     )
     summary = {
-        "schema": "hepta.hcsn.torch-smooth-risk.results.v1",
+        "schema": "hepta.hcsn.torch-smooth-risk.results.v2",
+        "runner_execution_revision": 2,
+        "graph_lifetime": "Recompute each scalar VJP with retain_graph=False; immediately materialize diagnostic values. All cases, grids and tolerances unchanged.",
         "passed": bool(passed),
         "source_commit_declared": args.source_commit,
         "source_sha256": sources,

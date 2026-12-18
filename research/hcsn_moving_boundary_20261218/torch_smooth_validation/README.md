@@ -68,7 +68,7 @@ Publish source plus protocol first, then run with that full immutable identity:
 ```sh
 python research/hcsn_moving_boundary_20261218/qualify_torch_smooth_risk.py \
   --source-commit PUBLISHED_FULL_COMMIT \
-  --output research/hcsn_moving_boundary_20261218/torch_smooth_validation/run_v1
+  --output research/hcsn_moving_boundary_20261218/torch_smooth_validation/run_v2
 ```
 
 The runner refuses an existing directory, saves cases before its final
@@ -76,3 +76,18 @@ summary, records source hashes before and after, and preserves all failed
 attempts. The supplied commit is an explicit provenance argument; an independent
 review must bind the file hashes to the published Git objects. Development
 unit-test receipts are separate from this formal qualification.
+
+## Retained interrupted first attempt
+
+`run_v1/process_failure.json` records exit 137 after ten complete case records;
+all ten passed their recorded checks, but the remaining cases and references
+were incomplete. The full attempt is not counted as passed. Exit 137 alone
+does not establish an OOM event or a numerical error.
+
+Inspection identified graph-connected normalization tensors retained across
+cases by the first runner. Execution revision 2 recomputes each scalar VJP
+with `retain_graph=False` and immediately materializes diagnostics as ordinary
+numbers. It preserves every original case, grid, threshold and mathematical
+module. `runner_memory_fix_check.json` compares one retained case with the new
+execution strategy. Formal qualification and independent probes run in order;
+their diagnostic wall times are not performance comparisons.
