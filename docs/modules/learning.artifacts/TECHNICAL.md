@@ -221,6 +221,17 @@ Withdrawal recovery requires the same scope digest. Lifecycle recovery replays h
 
 Rollback is a new authorized transition to an exact compatible predecessor. It is never implicit reuse of an expired grant, stale backup, old witness or previously selected state.
 
+
+### Independently anchored retrieval publication recovery
+
+`LearningArtifactOwnerService::anchored_current_registry_view` is the strict read-only entry used by restored retrieval publications. The original service configuration must already contain `required_current_head`. A historical package, the most recently observed disk head, or a caller-supplied decoded field cannot provide this independent floor. The entry preserves recovery-required refusal, monotonic current time, the existing authenticated CURRENT chain and exact anchor checks, and current storage binding, registry, head and trust revalidation. Existing `current_registry_view` callers retain their original contract.
+
+An acknowledged publication receipt is a historical fact. Recovery checks the complete original admission, validated manifest, exact payload length and digest, original signed head, and the original ordered publication checkpoints through the configured owner. The historical receipt is read from the original durable owner; it is not reconstructed from a serialized live capability. A legitimate newer CURRENT may retain that publication as an eligible prefix. Recovery must not require the latest head to equal the old acknowledgment.
+
+Historical ACK lookup for an ordinary payload does not itself reopen its payload file. Consequently, deleting or corrupting a payload does not rewrite history into a missing ACK: a historical Publication may still be recovered, but the original Load path must reject the unavailable or invalid stored payload. It may not substitute bytes from the historical input or revive an old `Arc`. Current withdrawal, trust expiry/revocation, quarantine and eligibility remain relevant to loading and every later use.
+
+The Agentd bridge is in `shared_terminal_retrieval_publication_history.rs`, `shared_terminal_retrieval_runtime.rs` and `shared_terminal_publication.rs`; the strict service adds no append, repair, alternate writer or publication replay. Tests in `shared_terminal_retrieval_publication_restore_tests.rs` cover the missing independent floor, missing/substituted ACK, altered signed material, unavailable payload, current owner revocation, and a later legitimate CURRENT while preserving the original history and durable files. These obligations do not transfer activation, routing, release or production deployment authority.
+
 ## 9. Security, privacy and threat controls
 
 Owned threat entries:

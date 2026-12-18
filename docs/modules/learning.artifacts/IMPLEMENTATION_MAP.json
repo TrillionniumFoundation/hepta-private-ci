@@ -352,6 +352,35 @@
       "mappingClass": "owner_native",
       "delegatedCallees": [],
       "sourceBlob": "83bfc190f930409df01d099668370ad2d7578f7f"
+    },
+    {
+      "operation": "anchored_current_registry_view_for_recovery",
+      "designOperation": "anchored_current_registry_view_for_recovery",
+      "nativeSymbol": "pub fn anchored_current_registry_view(",
+      "sourcePath": "codex-rs/hepta-learning-artifacts/src/owner_service.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_implemented_read_only_recovery_not_deployment_qualified",
+      "authority": "none",
+      "buildTarget": "codex-hepta-learning-artifacts",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/owner_host.rs",
+          "symbol": "require_independent_current_head"
+        },
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/owner_service.rs",
+          "symbol": "current_registry_view"
+        },
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/owner_service.rs",
+          "symbol": "revalidate_current_registry_view"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-agentd/src/shared_terminal_retrieval_publication_restore_tests.rs"
+      ],
+      "sourceSemantics": "Read-only recovery requires the independently configured original required_current_head to be Some. It never derives a floor from historical claims or the disk's latest head. It retains RecoveryRequired refusal, monotonic current now, the original authenticated CURRENT reader, and original storage-binding/head/record/trust revalidation. Historical ACK lookup remains a separate operation and does not prove current payload availability or eligibility."
     }
   ],
   "currentNativeState": "immutable registry/storage, scoped withdrawal, V3 admission, durable lifecycle/withdrawal snapshots, ordered host-visible publication, one physical sensor-core writer, bounded iteration, explicit Agentd read consumption, and one CALLERS.toml-closed LearningArtifactOwnerService over the fenced Ed25519-authenticated owner host are source implemented; activation, target-host durability and independently governed selection/release remain separate",
@@ -404,6 +433,13 @@
       "callerPath": "codex-rs/hepta-agentd/src/cognitive_ranker.rs",
       "mustContain": "VerifiedCurrentRegistryViewV1",
       "productPath": "CurrentCognitiveRegistry -> VerifiedCurrentRegistryViewV1 -> RevalidatingCandidate::with_current"
+    },
+    {
+      "operation": "restore_retrieval_publication_without_republish",
+      "mode": "read_only_independently_anchored_historical_publication_recovery",
+      "callerPath": "codex-rs/hepta-agentd/src/shared_terminal_publication.rs",
+      "mustContain": "anchored_current_registry_view",
+      "productPath": "SharedTerminalRuntimeRequestV1::RestoreRetrievalPublication -> SharedTerminalRuntimeOwnerV1::restore_retrieval_publication -> PreparedTerminalPublicationV1::recover_acknowledged"
     }
   ],
   "productionWriterBindings": [
@@ -435,6 +471,10 @@
     {
       "sourcePath": "codex-rs/hepta-agentd/src/cognitive_ranker.rs",
       "nativeSymbol": "PinnedCognitiveRanker"
+    },
+    {
+      "sourcePath": "codex-rs/hepta-agentd/src/shared_terminal_publication.rs",
+      "nativeSymbol": "PreparedTerminalPublicationV1::recover_acknowledged"
     }
   ],
   "sourceObjects": [

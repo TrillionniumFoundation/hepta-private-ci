@@ -246,13 +246,14 @@
           "path": "codex-rs/hepta-agentd/tests/terminal_cell_owner.rs",
           "kind": "native_integration",
           "command": "just test --locked -p codex-hepta-agentd --test terminal_cell_owner -E test(clean_agent_recall_replay_training_load_and_source_withdrawal)"
-        }
+        },
+        "codex-rs/hepta-agentd/src/shared_terminal_retrieval_publication_restore_tests.rs"
       ],
       "state": "source_implemented_bounded_candidate_profile_not_deployment_qualified",
       "authority": "none",
       "sourcePathExists": true,
       "buildTarget": "codex-hepta-agentd",
-      "sourceSemantics": "Purpose-scoped same-host candidate table consumer; revalidates exact Memory owner/revision, frozen ledger and artifact eligibility before use; no production selection authority."
+      "sourceSemantics": "Purpose-scoped same-host candidate table consumer; revalidates exact Memory owner/revision, frozen ledger and artifact eligibility before use; no production selection authority. Restored retrieval publications require an independently configured Artifacts CURRENT floor; the original Load reads actual stored payload, creates a fresh model, and retains current Memory/two-Ledger/Artifacts checks. Historical ACK recovery never republishes or revives an old runtime model."
     },
     {
       "operation": "shared_terminal_cell_predict",
@@ -266,13 +267,14 @@
           "path": "codex-rs/hepta-agentd/tests/terminal_cell_owner.rs",
           "kind": "native_integration",
           "command": "just test --locked -p codex-hepta-agentd --test terminal_cell_owner -E test(clean_agent_recall_replay_training_load_and_source_withdrawal)"
-        }
+        },
+        "codex-rs/hepta-agentd/src/shared_terminal_retrieval_publication_restore_tests.rs"
       ],
       "state": "source_implemented_bounded_candidate_profile_not_deployment_qualified",
       "authority": "none",
       "sourcePathExists": true,
       "buildTarget": "codex-hepta-agentd",
-      "sourceSemantics": "Purpose-scoped same-host candidate table consumer; revalidates exact Memory owner/revision, frozen ledger and artifact eligibility before use; no production selection authority."
+      "sourceSemantics": "Purpose-scoped same-host candidate table consumer; revalidates exact Memory owner/revision, frozen ledger and artifact eligibility before use; no production selection authority. Restored retrieval publications require an independently configured Artifacts CURRENT floor; the original Load reads actual stored payload, creates a fresh model, and retains current Memory/two-Ledger/Artifacts checks. Historical ACK recovery never republishes or revives an old runtime model."
     },
     {
       "operation": "read_with_retrieval_context_and_learning",
@@ -655,6 +657,89 @@
         "codex-rs/hepta-agentd/src/shared_terminal_retrieval_restore_tests.rs"
       ],
       "sourceSemantics": "The real bounded request reads current Memory Replay support before acquiring either Ledger lock, then borrows the configured original retrieval and learning owners in the existing order. Every retained relation must match the original source revision, consumer, workspace, policy and scope before fresh Ledger history admission. Time is sampled inside the owner pair. Missing original retrieval ownership, revoked Memory or current trust refuses use; no provider replay, witness repair, replacement writer, candidate/model cold restore or production activation is granted."
+    },
+    {
+      "operation": "decode_retrieval_publication_history",
+      "designOperation": "decode_retrieval_publication_history",
+      "nativeSymbol": "pub fn decode(",
+      "sourcePath": "codex-rs/hepta-agentd/src/shared_terminal_retrieval_publication_history.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_implemented_read_only_recovery_not_deployment_qualified",
+      "authority": "none",
+      "buildTarget": "codex-hepta-agentd",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-agentd/src/shared_terminal_retrieval_publication_wire.rs",
+          "symbol": "decode"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs",
+          "symbol": "SharedTerminalRuntimeRequestV1::RestoreRetrievalPublication"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-agentd/src/shared_terminal_retrieval_publication_restore_tests.rs"
+      ],
+      "sourceSemantics": "Decode HRTART01 into a private bounded historical input, never a current registry view, readiness lease, runtime identity, selected artifact, or model capability. Validate exact checked framing and checksum before slices; reject trailing/unknown data. Bound the full history to 16 MiB, metadata to 512 KiB, payload to 1 MiB, Generator bindings to 128, unique actions to 128, and minimum samples per action to 1..4096. The existing dataset history keeps its own 128-relation and 1 MiB aggregate capture bound. Revalidate these bounds before the existing runtime queue."
+    },
+    {
+      "operation": "export_retrieval_publication_history",
+      "designOperation": "export_retrieval_publication_history",
+      "nativeSymbol": "pub fn export_retrieval_history(",
+      "sourcePath": "codex-rs/hepta-agentd/src/shared_terminal_retrieval_publication_history.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_implemented_read_only_recovery_not_deployment_qualified",
+      "authority": "none",
+      "buildTarget": "codex-hepta-agentd",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-agentd/src/shared_terminal_retrieval_publication_wire.rs",
+          "symbol": "encode"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/shared_terminal_publication.rs",
+          "symbol": "historical_request"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-agentd/src/shared_terminal_retrieval_publication_restore_tests.rs"
+      ],
+      "sourceSemantics": "Export only retained original dataset lineage, training profile, complete Generator attestations, original admitted and signed publication request, source-use digest, and exact payload bytes. Export uses a versioned bounded frame and checks the same decoder. It serializes neither an independently trusted CURRENT floor nor current authority, writer lease, runtime generation, readiness, activation, selection, or model cache."
+    },
+    {
+      "operation": "restore_retrieval_publication_without_republish",
+      "designOperation": "restore_retrieval_publication_without_republish",
+      "nativeSymbol": "pub(super) async fn restore_retrieval_publication(",
+      "sourcePath": "codex-rs/hepta-agentd/src/shared_terminal_retrieval_runtime.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_implemented_read_only_recovery_not_deployment_qualified",
+      "authority": "none",
+      "buildTarget": "codex-hepta-agentd",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+          "symbol": "Request::RestoreRetrievalPublication"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs",
+          "symbol": "SharedTerminalRuntimeRequestV1::RestoreRetrievalPublication"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/shared_terminal_retrieval_publication_history.rs",
+          "symbol": "reconstruct_retrieval_publication"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/shared_terminal_publication.rs",
+          "symbol": "recover_acknowledged"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-agentd/src/shared_terminal_retrieval_publication_restore_tests.rs"
+      ],
+      "sourceSemantics": "Consume RestoreRetrievalPublication through the existing configured runtime owner. Read the original acknowledged publication first; await current Memory without holding either Ledger mutex; then acquire original retrieval followed by learning owner and sample current now inside the owner scope. Re-admit the complete original dataset and signatures, rerun only original pure training, and compare exact source-use digest, complete payload and prepared manifest/admission. Reconstruct a historical Publication through read-only original ACK lookup and independently anchored current Artifacts validation. Never call publish, replay a side effect, repair a witness, or create another writer. Failure after a known ACK retains that real receipt. Original Load must read the actual stored payload to create a fresh model; every use still revalidates current Memory, both Ledgers and Artifacts."
     }
   ],
   "repositoryControlledGaps": [
@@ -721,6 +806,11 @@
       "sourcePath": "codex-rs/hepta-agentd/src/state.rs",
       "nativeSymbol": "start_canonical_intelligence",
       "state": "configured_canonical_profile_freezes_prepared_run_and_context"
+    },
+    {
+      "sourcePath": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+      "nativeSymbol": "Request::RestoreRetrievalPublication",
+      "state": "configured_existing_runtime_read_only_recovery_no_publication_replay"
     }
   ],
   "sourceObjects": [

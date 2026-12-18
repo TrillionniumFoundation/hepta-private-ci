@@ -280,6 +280,19 @@ Recovery after process loss is explicit and non-authoritative: a durable externa
 
 [Shared failure, recovery and rollback requirements](../README.md#shared-failure-and-recovery) remain mandatory.
 
+
+### Retrieval publication and model cold recovery
+
+The existing typed runtime request `RestoreRetrievalPublication` accepts a `SharedRetrievalPublicationHistoryV1` produced by the versioned `HRTART01` decoder. Its private fields are historical claims, not an admitted dataset or usable publication/model handle. Checked framing rejects corruption, trailing bytes and unsupported fields before admitting work to the queue. Limits are 16 MiB for the complete history, 512 KiB for metadata, 1 MiB for payload, 128 original Generator bindings, 128 unique actions and 1..4096 minimum samples per action. The nested dataset history keeps its existing 128-relation and 1 MiB aggregate capture limits. The package contains no trusted CURRENT floor, current runtime generation, readiness, selection, activation or serialized model capability.
+
+Recovery first queries the configured Artifacts owner for the original acknowledged request. It then awaits current Memory without a synchronous Ledger lock, acquires the configured retrieval owner before the learning owner, and samples the current time inside that owner scope. The original historical dataset codec and two-owner admission recheck complete membership, signatures, active rows and acknowledged witness frontiers. Original pure training rebuilds the candidate; the original prepare function must match its source-use digest, entire payload and manifest/admission to the retained signed request. No publication or other external effect is repeated.
+
+The recovered Publication remains distinct from a usable model. Its Artifacts CURRENT must be read with the service's independent configured floor and current trust. A later legitimate registry head may contain the original publication as an eligible prefix. The original Load path reads and verifies the actual payload file before constructing a new runtime model; deleted or corrupt payloads cannot be replaced by package bytes or a former `Arc`. Loading and each prediction recheck current Memory, both Ledger owners and current Artifacts, including after an await. If recovery loses current source availability after finding the original ACK, the error retains that actual receipt.
+
+The exercised cold path drops the old retrieval and learning owners, Artifacts service and runtime/model, reopens those original durable directories and uses a fresh Fleet-issued runtime identity. It reuses the configured Memory owner. This scope does not establish an independently cold Memory owner, arbitrary candidate/model formats, full Agentd product recovery, default HIA activation, production deployment or release. Existing ordinary training and publication contracts remain available and are not silently converted into retrieval recovery.
+
+The ten focused cases in `shared_terminal_retrieval_publication_restore_tests.rs` complement the existing dataset cold recovery and source revocation tests. They require unchanged artifact-directory and Ledger bytes during restore/load/use, rejection of old runtime handles, independent-floor enforcement, preserved historical ACK on current-source failure, current trust and witness checks, exact signed-material binding and a later legitimate CURRENT prefix. The versioned historical decoder is not a rollback strategy: any rollback must retain compatible readers and the complete durable history of effects already performed.
+
 ## 9. Security, privacy and threat controls
 
 Owned threat entries:
