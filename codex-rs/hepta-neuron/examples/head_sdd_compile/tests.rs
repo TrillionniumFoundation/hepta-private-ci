@@ -148,3 +148,6 @@ fn version_and_authority_fields_cannot_be_silently_ignored() {
     request["config"]["maximum_delta_squared_q48_decimal"] = json!("0");
     assert!(run(&request).is_err());
 }
+
+#[path = "charpoly_tests.rs"]
+mod charpoly_tests;

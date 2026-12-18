@@ -1,4 +1,4 @@
-"""Opt-in qualification of frozen PFT exact-PSD ingress; no model activation."""
+"""Opt-in qualification of frozen PFT PSD ingress; no model activation."""
 
 import argparse
 from hashlib import sha1, sha256
@@ -22,6 +22,17 @@ NEGATIVE_INPUTS = {
     "reject_different_row_oracle.json",
     "reject_legacy_profile_new_witness.json",
     "reject_noncanonical_integer.json",
+}
+CHARPOLY_INPUT_MANIFEST_SHA256 = "3219153d3d943cf874c36109950007470c72bd3c59cc6f1abfc119d608e51bf9"
+CHARPOLY_NEGATIVE_INPUTS = {
+    "reject_negative_gram.json",
+    "reject_stale_source_head.json",
+    "reject_duplicate_sample.json",
+    "reject_different_row_oracle.json",
+    "reject_unknown_profile.json",
+    "reject_forbidden_exact_witness.json",
+    "reject_forbidden_null_transform.json",
+    "reject_noncanonical_decimal.json",
 }
 
 
@@ -55,22 +66,27 @@ def leaf_name(value):
     return value
 
 
-def prepare(bundles, output):
+def prepare(bundles, output, *, charpoly=False):
+    manifest_sha = CHARPOLY_INPUT_MANIFEST_SHA256 if charpoly else INPUT_MANIFEST_SHA256
+    bundle_schema = ("hepta.pft.charpoly-input-bundles.v1" if charpoly
+                     else "hepta.pft.native-input-bundles.v1")
+    archives_to_read = ("charpoly_inputs.tar.gz",) if charpoly else SELECTED_ARCHIVES
+    negative_inputs = CHARPOLY_NEGATIVE_INPUTS if charpoly else NEGATIVE_INPUTS
     bundle_raw = regular_bytes(bundles / "BUNDLE_MANIFEST.json", 65536)
     bundle = json.loads(bundle_raw)
-    if bundle.get("schema") != "hepta.pft.native-input-bundles.v1":
+    if bundle.get("schema") != bundle_schema:
         raise ValueError("unsupported archive manifest")
-    if bundle.get("input_manifest_sha256") != INPUT_MANIFEST_SHA256:
+    if bundle.get("input_manifest_sha256") != manifest_sha:
         raise ValueError("archive manifest names a different input set")
     committed_manifest = regular_bytes(bundles / "INPUT_MANIFEST.json", 65536)
-    if sha256(committed_manifest).hexdigest() != INPUT_MANIFEST_SHA256:
+    if sha256(committed_manifest).hexdigest() != manifest_sha:
         raise ValueError("committed input manifest changed")
     (output / "BUNDLE_MANIFEST.json").write_bytes(bundle_raw)
     destination = output / "native_inputs"
     destination.mkdir()
     seen, members, archives = set(), [], []
     total = 0
-    for filename in SELECTED_ARCHIVES:
+    for filename in archives_to_read:
         records = [item for item in bundle["archives"] if item["file"] == filename]
         if len(records) != 1:
             raise ValueError("archive identity is missing or repeated")
@@ -122,9 +138,9 @@ def prepare(bundles, output):
     manifest = json.loads(manifest_raw)
     positives = {item["file"] for item in manifest["inputs"] if item["expected_exit"] == 0}
     negatives = {item["file"] for item in manifest["inputs"] if item["expected_exit"] == 1}
-    if (len(manifest["inputs"]) != 11 or positives != POSITIVE_INPUTS
-            or negatives != NEGATIVE_INPUTS):
-        raise ValueError("qualification must contain exactly five positive and six negative inputs")
+    if (len(manifest["inputs"]) != len(POSITIVE_INPUTS) + len(negative_inputs)
+            or positives != POSITIVE_INPUTS or negatives != negative_inputs):
+        raise ValueError("qualification fixture inventory differs from the selected frozen profile")
     for item in manifest["inputs"]:
         raw = regular_bytes(destination / leaf_name(item["file"]), 8 * 1024 * 1024)
         if sha256(raw).hexdigest() != item["sha256"]:
@@ -134,11 +150,12 @@ def prepare(bundles, output):
             if digest(candidate) != item["expected_candidate_sha256"]:
                 raise ValueError("frozen candidate digest changed")
     save(output / "PREPARE_RECEIPT.json", {
-        "schema": "hepta.pft.exact-psd-ci-prepare.v1",
-        "input_manifest_sha256": INPUT_MANIFEST_SHA256,
+        "schema": ("hepta.pft.charpoly-psd-ci-prepare.v1" if charpoly
+                   else "hepta.pft.exact-psd-ci-prepare.v1"),
+        "input_manifest_sha256": manifest_sha,
         "bundle_manifest_sha256": sha256(bundle_raw).hexdigest(),
         "archives": archives, "members": members, "expanded_bytes": total,
-        "positive_inputs": 5, "negative_inputs": 6,
+        "positive_inputs": len(POSITIVE_INPUTS), "negative_inputs": len(negative_inputs),
         "new_model_forward": False, "physical_decentralization_measured": False,
     })
     return destination
@@ -163,13 +180,16 @@ def main():
     parser.add_argument("--repository", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--source-sha", required=True)
+    parser.add_argument("--charpoly", action="store_true",
+                        help="Run the original 11 fixtures, then 13 proofless fixtures, before one fix/fmt")
     args = parser.parse_args()
     repo = args.repository.resolve(strict=True)
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
     receipt = {"schema": "hepta.pft.exact-psd-ci.v1", "source_sha": args.source_sha,
                "new_model_forward": False, "physical_decentralization_measured": False,
-               "complete_tests_repeated": False, "passed": False}
+               "complete_tests_repeated": False, "charpoly_requested": args.charpoly,
+               "passed": False}
     try:
         head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo, text=True).strip()
         if head != args.source_sha:
@@ -180,6 +200,12 @@ def main():
             python=sys.version, platform=platform.platform(), helper_sha256=digest(Path(__file__)))
         continuation = repo / "research/pft_boundary_solver_20261214/continuation_20261217"
         inputs = prepare(continuation / "native_qualification/fixtures", output)
+        charpoly_output = output / "charpoly"
+        if args.charpoly:
+            charpoly_output.mkdir()
+            charpoly_inputs = prepare(
+                continuation / "native_qualification/charpoly_fixtures", charpoly_output,
+                charpoly=True)
         cwd = repo / "codex-rs"
         for name, argv in (("rustc-version", ["rustc", "--version", "--verbose"]),
                            ("cargo-version", ["cargo", "--version"])):
@@ -198,6 +224,19 @@ def main():
         ], repo):
             raise RuntimeError("native fixture qualification failed")
         receipt["fixtures_passed"] = True
+        if args.charpoly:
+            charpoly_runner = continuation / "proofless_psd/run_charpoly_fixtures.py"
+            receipt["charpoly_runner_sha256"] = digest(charpoly_runner)
+            if command(output, "charpoly-fixtures", [
+                sys.executable, str(charpoly_runner), "--binary", str(binary),
+                "--inputs", str(charpoly_inputs), "--output", str(charpoly_output / "receipts"),
+                "--source-commit", head, "--timeout", "120", "--reference-checker", str(runner)
+            ], repo):
+                raise RuntimeError("proofless native fixture qualification failed")
+            receipt["charpoly_fixtures_passed"] = True
+        receipt["binary_sha256_after_fixtures"] = digest(binary)
+        if receipt["binary_sha256_after_fixtures"] != receipt["binary_sha256"]:
+            raise RuntimeError("native binary changed between fixture profiles")
         fix_status = command(output, "just-fix", [
             "just", "fix", "-p", "codex-hepta-neuron", "--locked"
         ], cwd)
@@ -231,7 +270,7 @@ def main():
     except (OSError, ValueError, KeyError, RuntimeError, tarfile.TarError,
             subprocess.CalledProcessError) as error:
         receipt["error"] = str(error)
-        print(f"PFT exact-PSD qualification failed: {error}", file=sys.stderr)
+        print(f"PFT PSD qualification failed: {error}", file=sys.stderr)
     finally:
         save(output / "CI_RECEIPT.json", receipt)
     return 0 if receipt["passed"] else 1

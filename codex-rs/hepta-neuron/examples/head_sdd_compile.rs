@@ -5,6 +5,7 @@ use std::collections::BTreeSet;
 use std::io::Read;
 
 use codex_hepta_neuron::CellHeadV1;
+use codex_hepta_neuron::HeadCharpolyPsdMomentsV1;
 use codex_hepta_neuron::HeadCongruenceMomentsV1;
 use codex_hepta_neuron::HeadExactPsdMomentsV1;
 use codex_hepta_neuron::HeadLearningContractV1;
@@ -149,12 +150,29 @@ fn plan(input: &[u8]) -> Result<Value, Box<dyn std::error::Error>> {
     }
     let request: Request = serde_json::from_slice(input)?;
     let exact_profile = request.profile == "hepta.head-exact-psd.row-oracle.research.v1";
-    let psd_sum = exact_profile || request.profile == "hepta.head-psd-sum.row-oracle.research.v1";
+    let charpoly_profile = request.profile == "hepta.head-charpoly-psd.row-oracle.research.v1";
+    let psd_sum = charpoly_profile
+        || exact_profile
+        || request.profile == "hepta.head-psd-sum.row-oracle.research.v1";
     if (!psd_sum && request.profile != "hepta.head-sdd.import.research.v1")
         || !(1..=256).contains(&request.shards.len())
         || request.provenance.packet_sha256.len() != request.shards.len()
     {
         return Err("unsupported profile or shard count".into());
+    }
+    if charpoly_profile {
+        // Presence is intentional: explicit null must not erase a forbidden
+        // witness field through Option deserialization.
+        let fields: Value = serde_json::from_slice(input)?;
+        if fields["shards"].as_array().is_some_and(|shards| {
+            shards.iter().any(|shard| {
+                ["transform", "exact_psd"]
+                    .iter()
+                    .any(|field| shard.get(*field).is_some())
+            })
+        }) {
+            return Err("charpoly profile does not accept PSD witness fields".into());
+        }
     }
     if !exact_profile {
         let fields: Value = serde_json::from_slice(input)?;
@@ -298,6 +316,7 @@ fn plan_psd_sum(
     config: HeadRidgeConfigV1,
 ) -> Result<Value, Box<dyn std::error::Error>> {
     let contract_digest = contract.digest()?;
+    let charpoly_profile = request.profile == "hepta.head-charpoly-psd.row-oracle.research.v1";
     let mut merged: Option<HeadPsdMomentSumV1> = None;
     let mut shard_results = Vec::new();
     for (index, shard) in request.shards.into_iter().enumerate() {
@@ -323,57 +342,75 @@ fn plan_psd_sum(
             .collect::<Result<Vec<_>, _>>()?;
         let gram = parse_moments(&shard.gram_q48_decimal)?;
         let rhs = parse_moments(&shard.rhs_q48_decimal)?;
-        let (source, admission) = match (shard.transform, shard.exact_psd) {
-            (Some(_), Some(_)) => return Err("multiple shard PSD witnesses".into()),
-            (None, Some(witness)) => {
-                let moments = HeadExactPsdMomentsV1::from_declared_moments(
-                    contract.clone(),
-                    ids,
-                    gram,
-                    rhs,
-                    witness
-                        .transform
-                        .into_iter()
-                        .map(ExactPsdWord::into_integer)
-                        .collect::<Result<_, _>>()?,
-                    witness
-                        .diagonal
-                        .into_iter()
-                        .map(ExactPsdWord::into_integer)
-                        .collect::<Result<_, _>>()?,
-                )?;
-                (
-                    HeadPsdMomentSumV1::from_source(HeadPsdMomentSourceV1::Exact(&moments)),
-                    "exact_integer_congruence",
-                )
-            }
-            (Some(transform), None) => {
-                let moments = HeadCongruenceMomentsV1::from_declared_moments(
-                    contract.clone(),
-                    ids,
-                    gram,
-                    rhs,
-                    transform,
-                )?;
-                (
-                    HeadPsdMomentSumV1::from_source(HeadPsdMomentSourceV1::Congruence(&moments)),
-                    "integer_congruence",
-                )
-            }
-            (None, None) => {
-                let moments =
-                    HeadSddMomentsV1::from_declared_moments(contract.clone(), ids, gram, rhs)?;
-                (
-                    HeadPsdMomentSumV1::from_source(HeadPsdMomentSourceV1::Sdd(&moments)),
-                    "sdd",
-                )
+        let mut charpoly_check = None;
+        let (source, admission) = if charpoly_profile {
+            let moments =
+                HeadCharpolyPsdMomentsV1::from_declared_moments(contract.clone(), ids, gram, rhs)?;
+            charpoly_check = Some((moments.rank(), moments.verification_primes()));
+            (
+                HeadPsdMomentSumV1::from_source(HeadPsdMomentSourceV1::Charpoly(&moments)),
+                "characteristic_polynomial",
+            )
+        } else {
+            match (shard.transform, shard.exact_psd) {
+                (Some(_), Some(_)) => return Err("multiple shard PSD witnesses".into()),
+                (None, Some(witness)) => {
+                    let moments = HeadExactPsdMomentsV1::from_declared_moments(
+                        contract.clone(),
+                        ids,
+                        gram,
+                        rhs,
+                        witness
+                            .transform
+                            .into_iter()
+                            .map(ExactPsdWord::into_integer)
+                            .collect::<Result<_, _>>()?,
+                        witness
+                            .diagonal
+                            .into_iter()
+                            .map(ExactPsdWord::into_integer)
+                            .collect::<Result<_, _>>()?,
+                    )?;
+                    (
+                        HeadPsdMomentSumV1::from_source(HeadPsdMomentSourceV1::Exact(&moments)),
+                        "exact_integer_congruence",
+                    )
+                }
+                (Some(transform), None) => {
+                    let moments = HeadCongruenceMomentsV1::from_declared_moments(
+                        contract.clone(),
+                        ids,
+                        gram,
+                        rhs,
+                        transform,
+                    )?;
+                    (
+                        HeadPsdMomentSumV1::from_source(HeadPsdMomentSourceV1::Congruence(
+                            &moments,
+                        )),
+                        "integer_congruence",
+                    )
+                }
+                (None, None) => {
+                    let moments =
+                        HeadSddMomentsV1::from_declared_moments(contract.clone(), ids, gram, rhs)?;
+                    (
+                        HeadPsdMomentSumV1::from_source(HeadPsdMomentSourceV1::Sdd(&moments)),
+                        "sdd",
+                    )
+                }
             }
         };
-        shard_results.push(json!({
+        let mut shard_result = json!({
             "packet_sha256_claim":request.provenance.packet_sha256[index], "admission":admission,
             "sample_ids":shard.sample_ids, "sample_count":source.sample_count(),
             "source_digests":source.source_digests().iter().map(ToString::to_string).collect::<Vec<_>>()
-        }));
+        });
+        if let Some((rank, primes)) = charpoly_check {
+            shard_result["psd_rank"] = json!(rank);
+            shard_result["verification_primes"] = json!(primes);
+        }
+        shard_results.push(shard_result);
         merged = Some(match merged {
             None => source,
             Some(current) => current.merge_exact(&source)?,
@@ -412,7 +449,9 @@ fn plan_psd_sum(
     }
     let candidate = &solution.candidate;
     Ok(json!({
-        "profile":if request.profile == "hepta.head-exact-psd.row-oracle.research.v1" {
+        "profile":if charpoly_profile {
+            "hepta.head-charpoly-psd.row-oracle-result.research.v1"
+        } else if request.profile == "hepta.head-exact-psd.row-oracle.research.v1" {
             "hepta.head-exact-psd.row-oracle-result.research.v1"
         } else { "hepta.head-psd-sum.row-oracle-result.research.v1" },
         "request_sha256":Digest32::of_bytes(input).to_string(),

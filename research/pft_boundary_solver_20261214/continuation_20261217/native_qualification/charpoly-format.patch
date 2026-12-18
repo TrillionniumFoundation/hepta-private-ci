@@ -1,0 +1,429 @@
+--- a/codex-rs/hepta-neuron/examples/head_sdd_compile.rs
++++ b/codex-rs/hepta-neuron/examples/head_sdd_compile.rs
+@@ -353,50 +353,52 @@
+             )
+         } else {
+             match (shard.transform, shard.exact_psd) {
+-            (Some(_), Some(_)) => return Err("multiple shard PSD witnesses".into()),
+-            (None, Some(witness)) => {
+-                let moments = HeadExactPsdMomentsV1::from_declared_moments(
+-                    contract.clone(),
+-                    ids,
+-                    gram,
+-                    rhs,
+-                    witness
+-                        .transform
+-                        .into_iter()
+-                        .map(ExactPsdWord::into_integer)
+-                        .collect::<Result<_, _>>()?,
+-                    witness
+-                        .diagonal
+-                        .into_iter()
+-                        .map(ExactPsdWord::into_integer)
+-                        .collect::<Result<_, _>>()?,
+-                )?;
+-                (
+-                    HeadPsdMomentSumV1::from_source(HeadPsdMomentSourceV1::Exact(&moments)),
+-                    "exact_integer_congruence",
+-                )
+-            }
+-            (Some(transform), None) => {
+-                let moments = HeadCongruenceMomentsV1::from_declared_moments(
+-                    contract.clone(),
+-                    ids,
+-                    gram,
+-                    rhs,
+-                    transform,
+-                )?;
+-                (
+-                    HeadPsdMomentSumV1::from_source(HeadPsdMomentSourceV1::Congruence(&moments)),
+-                    "integer_congruence",
+-                )
+-            }
+-            (None, None) => {
+-                let moments =
+-                    HeadSddMomentsV1::from_declared_moments(contract.clone(), ids, gram, rhs)?;
+-                (
+-                    HeadPsdMomentSumV1::from_source(HeadPsdMomentSourceV1::Sdd(&moments)),
+-                    "sdd",
+-                )
+-            }
++                (Some(_), Some(_)) => return Err("multiple shard PSD witnesses".into()),
++                (None, Some(witness)) => {
++                    let moments = HeadExactPsdMomentsV1::from_declared_moments(
++                        contract.clone(),
++                        ids,
++                        gram,
++                        rhs,
++                        witness
++                            .transform
++                            .into_iter()
++                            .map(ExactPsdWord::into_integer)
++                            .collect::<Result<_, _>>()?,
++                        witness
++                            .diagonal
++                            .into_iter()
++                            .map(ExactPsdWord::into_integer)
++                            .collect::<Result<_, _>>()?,
++                    )?;
++                    (
++                        HeadPsdMomentSumV1::from_source(HeadPsdMomentSourceV1::Exact(&moments)),
++                        "exact_integer_congruence",
++                    )
++                }
++                (Some(transform), None) => {
++                    let moments = HeadCongruenceMomentsV1::from_declared_moments(
++                        contract.clone(),
++                        ids,
++                        gram,
++                        rhs,
++                        transform,
++                    )?;
++                    (
++                        HeadPsdMomentSumV1::from_source(HeadPsdMomentSourceV1::Congruence(
++                            &moments,
++                        )),
++                        "integer_congruence",
++                    )
++                }
++                (None, None) => {
++                    let moments =
++                        HeadSddMomentsV1::from_declared_moments(contract.clone(), ids, gram, rhs)?;
++                    (
++                        HeadPsdMomentSumV1::from_source(HeadPsdMomentSourceV1::Sdd(&moments)),
++                        "sdd",
++                    )
++                }
+             }
+         };
+         let mut shard_result = json!({
+--- a/codex-rs/hepta-neuron/examples/head_sdd_compile/charpoly_tests.rs
++++ b/codex-rs/hepta-neuron/examples/head_sdd_compile/charpoly_tests.rs
+@@ -15,13 +15,26 @@
+ fn charpoly_profile_preserves_complete_candidate_and_original_objective() {
+     let old = run(&fixture()).unwrap();
+     let proofless = run(&proofless_fixture()).unwrap();
+-    assert_eq!(proofless["profile"], "hepta.head-charpoly-psd.row-oracle-result.research.v1");
++    assert_eq!(
++        proofless["profile"],
++        "hepta.head-charpoly-psd.row-oracle-result.research.v1"
++    );
+     for field in [
+-        "candidate", "contract_digest", "objective_digest", "prior_digest",
+-        "source_head_digest", "sample_count", "sample_ids", "gram_q48_decimal",
+-        "rhs_q48_decimal", "maximum_normal_residual_q72_decimal",
+-        "per_action_error_upper_q24_decimal", "delta_squared_q48_decimal",
+-        "central_row_oracle", "head_installed", "action_execution_allowed",
++        "candidate",
++        "contract_digest",
++        "objective_digest",
++        "prior_digest",
++        "source_head_digest",
++        "sample_count",
++        "sample_ids",
++        "gram_q48_decimal",
++        "rhs_q48_decimal",
++        "maximum_normal_residual_q72_decimal",
++        "per_action_error_upper_q24_decimal",
++        "delta_squared_q48_decimal",
++        "central_row_oracle",
++        "head_installed",
++        "action_execution_allowed",
+     ] {
+         assert_eq!(proofless[field], old[field], "{field}");
+     }
+@@ -43,7 +56,10 @@
+         let mut request = proofless_fixture();
+         request["shards"][0][field] = Value::Null;
+         let error = run(&request).unwrap_err().to_string();
+-        assert!(error.contains("charpoly profile does not accept PSD witness fields"), "{error}");
++        assert!(
++            error.contains("charpoly profile does not accept PSD witness fields"),
++            "{error}"
++        );
+     }
+     let mut request = proofless_fixture();
+     request["shards"][0]["transform"] = json!([1]);
+--- a/codex-rs/hepta-neuron/src/head_charpoly_psd_moments_tests.rs
++++ b/codex-rs/hepta-neuron/src/head_charpoly_psd_moments_tests.rs
+@@ -98,15 +98,25 @@
+     let rows = [row(/*id*/ 1, (1 << 20) + 1)];
+     let moments = declare(contract.clone(), &rows);
+     let statistics = must(HeadStatisticsV1::from_rows(contract, &rows));
+-    let actual = must(compile_head_charpoly_psd_ridge_v1(&moments, &prior, &config));
++    let actual = must(compile_head_charpoly_psd_ridge_v1(
++        &moments, &prior, &config,
++    ));
+     let mut expected = must(compile_head_ridge_v1(&statistics, &prior, &config));
+     assert_ne!(actual.statistics_digest, expected.statistics_digest);
+     expected.statistics_digest = moments.digest();
+     assert_eq!(actual, expected);
+     assert_eq!(moments.rank(), 1);
+     assert_eq!(
+-        (moments.gram_q48(), moments.rhs_q48(), moments.sample_count()),
+-        (statistics.gram_q48(), statistics.rhs_q48(), statistics.sample_count())
++        (
++            moments.gram_q48(),
++            moments.rhs_q48(),
++            moments.sample_count()
++        ),
++        (
++            statistics.gram_q48(),
++            statistics.rhs_q48(),
++            statistics.sample_count()
++        )
+     );
+ }
+ 
+@@ -122,8 +132,14 @@
+     let b = HeadPsdMomentSumV1::from_source(HeadPsdMomentSourceV1::Charpoly(&right));
+     let merged = must(a.merge_exact(&b));
+     assert_eq!(merged, must(b.merge_exact(&a)));
+-    assert_eq!(a.merge_exact(&a), Err(HeadPsdMomentSumErrorV1::DuplicateSample));
+-    let rows = must(HeadStatisticsV1::from_rows(contract, &[left_row, right_row]));
++    assert_eq!(
++        a.merge_exact(&a),
++        Err(HeadPsdMomentSumErrorV1::DuplicateSample)
++    );
++    let rows = must(HeadStatisticsV1::from_rows(
++        contract,
++        &[left_row, right_row],
++    ));
+     let actual = must(compile_head_psd_sum_ridge_v1(&merged, &prior, &config));
+     let mut expected = must(compile_head_ridge_v1(&rows, &prior, &config));
+     expected.statistics_digest = merged.digest();
+@@ -151,7 +167,10 @@
+     );
+     let a = HeadPsdMomentSumV1::from_source(HeadPsdMomentSourceV1::Charpoly(&moments));
+     let b = HeadPsdMomentSumV1::from_source(HeadPsdMomentSourceV1::Charpoly(&stale));
+-    assert_eq!(a.merge_exact(&b), Err(HeadPsdMomentSumErrorV1::ContractMismatch));
++    assert_eq!(
++        a.merge_exact(&b),
++        Err(HeadPsdMomentSumErrorV1::ContractMismatch)
++    );
+     let mut altered = contract;
+     altered.prior_digest = Digest32::of_bytes(b"different-prior");
+     let other = declare(altered, &rows);
+@@ -172,12 +191,24 @@
+     let admit = |ids, gram, rhs| {
+         HeadCharpolyPsdMomentsV1::from_declared_moments(contract.clone(), ids, gram, rhs)
+     };
+-    assert_eq!(admit(vec![id, id], vec![0, 0, 0, q2], vec![0, 0]), Err(E::DuplicateSample));
++    assert_eq!(
++        admit(vec![id, id], vec![0, 0, 0, q2], vec![0, 0]),
++        Err(E::DuplicateSample)
++    );
+     assert_eq!(admit(vec![id], vec![0, 0, q2], vec![0, 0]), Err(E::Shape));
+     assert_eq!(admit(vec![id], vec![0, 0, 0, q2], vec![0]), Err(E::Shape));
+-    assert_eq!(admit(vec![id], vec![0, 0, 0, q2 - 1], vec![0, 0]), Err(E::BiasMoment));
+-    assert_eq!(admit(vec![id], vec![0, 0, 0, q2], vec![0, 1]), Err(E::BiasMoment));
+-    assert_eq!(admit(vec![id], vec![i128::MAX, 0, 0, q2], vec![0, 0]), Err(E::MomentRange));
++    assert_eq!(
++        admit(vec![id], vec![0, 0, 0, q2 - 1], vec![0, 0]),
++        Err(E::BiasMoment)
++    );
++    assert_eq!(
++        admit(vec![id], vec![0, 0, 0, q2], vec![0, 1]),
++        Err(E::BiasMoment)
++    );
++    assert_eq!(
++        admit(vec![id], vec![i128::MAX, 0, 0, q2], vec![0, 0]),
++        Err(E::MomentRange)
++    );
+     assert_eq!(
+         admit(vec![id], vec![1, i128::from(Q), 0, q2], vec![0, 0]),
+         Err(E::Math(M::AsymmetricGram))
+--- a/codex-rs/hepta-neuron/src/head_charpoly_psd_math.rs
++++ b/codex-rs/hepta-neuron/src/head_charpoly_psd_math.rs
+@@ -351,9 +351,17 @@
+         if modulus_residue == 0 {
+             return Err(E::ArithmeticInvariant);
+         }
+-        let inverse = pow_mod(u64::from(modulus_residue), u64::from(prime) - 2, u64::from(prime));
++        let inverse = pow_mod(
++            u64::from(modulus_residue),
++            u64::from(prime) - 2,
++            u64::from(prime),
++        );
+         for (coefficient, value) in coefficients.iter_mut().zip(values) {
+-            let difference = sub_mod(value, u64::from(coefficient.mod_small(prime)), u64::from(prime));
++            let difference = sub_mod(
++                value,
++                u64::from(coefficient.mod_small(prime)),
++                u64::from(prime),
++            );
+             let increment = mul_mod(difference, inverse, u64::from(prime)) as u32;
+             coefficient.add_mul_small(&modulus, increment)?;
+         }
+@@ -372,4 +380,3 @@
+ #[cfg(test)]
+ #[path = "head_charpoly_psd_math_tests.rs"]
+ mod tests;
+-
+--- a/codex-rs/hepta-neuron/src/head_charpoly_psd_math_tests.rs
++++ b/codex-rs/hepta-neuron/src/head_charpoly_psd_math_tests.rs
+@@ -82,18 +82,28 @@
+         let right = u128::from(next_random(&mut state));
+         let factor = next_random(&mut state) as u32;
+         let mut result = uint_from_u128(left);
+-        result.add_mul_small(&uint_from_u128(right), factor).unwrap();
++        result
++            .add_mul_small(&uint_from_u128(right), factor)
++            .unwrap();
+         assert_eq!(uint_as_u128(&result), left + right * u128::from(factor));
+         let mut product = uint_from_u128(left);
+         product.mul_small(factor).unwrap();
+         assert_eq!(uint_as_u128(&product), left * u128::from(factor));
+         for divisor in [2_u32, 3, 5, 65_537, primes::PRIMES[0], u32::MAX] {
+-            assert_eq!(result.mod_small(divisor), (uint_as_u128(&result) % u128::from(divisor)) as u32);
++            assert_eq!(
++                result.mod_small(divisor),
++                (uint_as_u128(&result) % u128::from(divisor)) as u32
++            );
+         }
+         assert_eq!(uint_as_u128(&result.halved()), uint_as_u128(&result) / 2);
+     }
+-    let maximum = Uint { words: [u32::MAX; INTEGER_WORDS] };
+-    assert_eq!(maximum.clone().mul_small(2), Err(HeadCharpolyPsdMathErrorV1::WordCapacity));
++    let maximum = Uint {
++        words: [u32::MAX; INTEGER_WORDS],
++    };
++    assert_eq!(
++        maximum.clone().mul_small(2),
++        Err(HeadCharpolyPsdMathErrorV1::WordCapacity)
++    );
+     assert_eq!(
+         maximum.clone().add_mul_small(&Uint::one(), 1),
+         Err(HeadCharpolyPsdMathErrorV1::WordCapacity)
+@@ -130,10 +140,22 @@
+     use HeadCharpolyPsdMathErrorV1 as E;
+     let modulus = uint_from_u128(101);
+     let polynomial = |constant| vec![uint_from_u128(constant), Uint::one()];
+-    assert_eq!(validate_reconstruction(1, &polynomial(15), &modulus, 4), Ok(1));
+-    assert_eq!(validate_reconstruction(1, &polynomial(0), &modulus, 4), Ok(0));
+-    assert_eq!(validate_reconstruction(1, &polynomial(16), &modulus, 4), Err(E::CoefficientBound));
+-    assert_eq!(validate_reconstruction(1, &polynomial(85), &modulus, 4), Err(E::CoefficientBound));
++    assert_eq!(
++        validate_reconstruction(1, &polynomial(15), &modulus, 4),
++        Ok(1)
++    );
++    assert_eq!(
++        validate_reconstruction(1, &polynomial(0), &modulus, 4),
++        Ok(0)
++    );
++    assert_eq!(
++        validate_reconstruction(1, &polynomial(16), &modulus, 4),
++        Err(E::CoefficientBound)
++    );
++    assert_eq!(
++        validate_reconstruction(1, &polynomial(85), &modulus, 4),
++        Err(E::CoefficientBound)
++    );
+     assert_eq!(
+         validate_reconstruction(1, &polynomial(86), &modulus, 4),
+         Err(E::NegativeCoefficient { degree: 0 })
+@@ -166,7 +188,10 @@
+         let prime = u64::from(primes::PRIMES[0]);
+         assert_eq!(
+             charpoly_plus_mod(3, &gram, prime),
+-            expected.iter().map(|value| value.rem_euclid(i128::from(prime)) as u64).collect::<Vec<_>>(),
++            expected
++                .iter()
++                .map(|value| value.rem_euclid(i128::from(prime)) as u64)
++                .collect::<Vec<_>>(),
+             "{gram:?}"
+         );
+         let psd = principal_minor_psd3(&gram);
+@@ -176,7 +201,9 @@
+                 let nullity = expected.iter().position(|value| *value != 0).unwrap();
+                 assert_eq!(check.rank, 3 - nullity, "{gram:?}");
+             }
+-            Err(HeadCharpolyPsdMathErrorV1::NegativeCoefficient { .. }) => assert!(!psd, "{gram:?}"),
++            Err(HeadCharpolyPsdMathErrorV1::NegativeCoefficient { .. }) => {
++                assert!(!psd, "{gram:?}")
++            }
+             Err(other) => panic!("unexpected result {other:?} for {gram:?}"),
+         }
+     }
+@@ -194,7 +221,10 @@
+             for prime in [2_u64, 3, 5, 7, u64::from(primes::PRIMES[0])] {
+                 assert_eq!(
+                     charpoly_plus_mod(width, &gram, prime),
+-                    expected.iter().map(|value| value.rem_euclid(i128::from(prime)) as u64).collect::<Vec<_>>(),
++                    expected
++                        .iter()
++                        .map(|value| value.rem_euclid(i128::from(prime)) as u64)
++                        .collect::<Vec<_>>(),
+                     "width={width}, prime={prime}, gram={gram:?}"
+                 );
+             }
+@@ -228,9 +258,18 @@
+     let check = verify_charpoly_psd(2, &[prime, prime, prime, prime]).unwrap();
+     assert_eq!(check.rank, 1);
+     let product = prime * i128::from(primes::PRIMES[1]);
+-    assert_eq!(charpoly_plus_mod(1, &[-product], primes::PRIMES[0].into())[0], 0);
+-    assert_eq!(charpoly_plus_mod(1, &[-product], primes::PRIMES[1].into())[0], 0);
+-    assert_eq!(verify_charpoly_psd(1, &[-product]), Err(E::NegativeCoefficient { degree: 0 }));
++    assert_eq!(
++        charpoly_plus_mod(1, &[-product], primes::PRIMES[0].into())[0],
++        0
++    );
++    assert_eq!(
++        charpoly_plus_mod(1, &[-product], primes::PRIMES[1].into())[0],
++        0
++    );
++    assert_eq!(
++        verify_charpoly_psd(1, &[-product]),
++        Err(E::NegativeCoefficient { degree: 0 })
++    );
+     let positive = verify_charpoly_psd(1, &[product]).unwrap();
+     assert_eq!(positive.rank, 1);
+     assert_eq!(positive.verification_primes, 3);
+@@ -279,7 +318,10 @@
+ #[test]
+ fn symmetry_cannot_be_replaced_by_nonnegative_polynomial_coefficients() {
+     let rotation = [0_i128, -1, 1, 0];
+-    assert_eq!(charpoly_plus_mod(2, &rotation, primes::PRIMES[0].into()), vec![1, 0, 1]);
++    assert_eq!(
++        charpoly_plus_mod(2, &rotation, primes::PRIMES[0].into()),
++        vec![1, 0, 1]
++    );
+     assert_eq!(
+         verify_charpoly_psd(2, &rotation),
+         Err(HeadCharpolyPsdMathErrorV1::AsymmetricGram)
+@@ -293,12 +335,26 @@
+     assert_eq!(verify_charpoly_psd(66, &[]), Err(E::Dimensions));
+     assert_eq!(verify_charpoly_psd(usize::MAX, &[]), Err(E::Dimensions));
+     assert_eq!(verify_charpoly_psd(2, &[1, 0, 1]), Err(E::Dimensions));
+-    for word in [i128::MIN, i128::MAX, (1_i128 << 70) + 1, -(1_i128 << 70) - 1] {
++    for word in [
++        i128::MIN,
++        i128::MAX,
++        (1_i128 << 70) + 1,
++        -(1_i128 << 70) - 1,
++    ] {
+         assert_eq!(verify_charpoly_psd(1, &[word]), Err(E::GramRange));
+     }
+-    assert_eq!(verify_charpoly_psd(1, &[1]).unwrap().entry_bound_exponent, 0);
+-    assert_eq!(verify_charpoly_psd(1, &[2]).unwrap().entry_bound_exponent, 1);
+-    assert_eq!(verify_charpoly_psd(1, &[3]).unwrap().entry_bound_exponent, 2);
++    assert_eq!(
++        verify_charpoly_psd(1, &[1]).unwrap().entry_bound_exponent,
++        0
++    );
++    assert_eq!(
++        verify_charpoly_psd(1, &[2]).unwrap().entry_bound_exponent,
++        1
++    );
++    assert_eq!(
++        verify_charpoly_psd(1, &[3]).unwrap().entry_bound_exponent,
++        2
++    );
+ }
+ 
+ #[test]
+@@ -326,4 +382,3 @@
+         }
+     }
+ }
+-
