@@ -366,7 +366,7 @@ fn capture_issuer_process_identity(pid: u32) -> Result<IssuerProcessSnapshot> {
     )?));
     let boot_id_sha256 = sha256_bytes(&canonical_proc_text(read_bounded(
         Path::new("/proc/sys/kernel/random/boot_id"),
-        256,
+        /*maximum*/ 256,
     )?));
     let final_stat =
         String::from_utf8(read_bounded(&proc_root.join("stat"), MAX_PROC_TEXT_BYTES)?)?;
@@ -449,7 +449,15 @@ fn sha256_bytes(value: &[u8]) -> String {
 }
 
 #[cfg(unix)]
-fn read_private_config(path: &Path) -> Result<Vec<u8>> {
+pub(crate) fn read_private_config(path: &Path) -> Result<Vec<u8>> {
+    open_private_config(path).map(|(_, bytes)| bytes)
+}
+
+/// The returned file is the exact descriptor whose protected bytes were read.
+/// A caller that persists an original IPC intent may sync it before sending;
+/// these public configuration claims supply no signing or model-use authority.
+#[cfg(unix)]
+pub(crate) fn open_private_config(path: &Path) -> Result<(std::fs::File, Vec<u8>)> {
     use std::os::unix::fs::MetadataExt;
     use std::os::unix::fs::OpenOptionsExt;
 
@@ -478,11 +486,11 @@ fn read_private_config(path: &Path) -> Result<Vec<u8>> {
     if bytes.len() > MAX_CONFIG_BYTES {
         return Err("final-use authority config exceeds 64 KiB".into());
     }
-    Ok(bytes)
+    Ok((file, bytes))
 }
 
 #[cfg(not(unix))]
-fn read_private_config(_path: &Path) -> Result<Vec<u8>> {
+pub(crate) fn read_private_config(_path: &Path) -> Result<Vec<u8>> {
     Err("runtime.codex final-use authority configuration requires Unix".into())
 }
 

@@ -276,6 +276,7 @@ impl<D: ProcessDriver> Supervisor<D> {
             .slots
             .get(agent_id)
             .ok_or_else(|| SupervisorError::UnknownAgent(agent_id.clone()))?;
+        crate::control_admission::ensure_main_exit_unobserved(agent_id, slot)?;
         let runtime = slot
             .runtime
             .as_ref()
@@ -312,6 +313,8 @@ impl<D: ProcessDriver> Supervisor<D> {
         if crate::lease::read_lease(record.layout.run_root())?.is_some() {
             return Err(SupervisorError::UnresolvedLease(agent_id.clone()));
         }
+        crate::process_exit_witness::ensure_startable(record.layout.run_root(), agent_id)
+            .map_err(crate::process_exit_recovery::fault)?;
         if !matches!(
             record.lifecycle.lifecycle,
             AgentLifecycle::Stopped | AgentLifecycle::Failed
@@ -331,6 +334,7 @@ impl<D: ProcessDriver> Supervisor<D> {
             .slots
             .get(agent_id)
             .ok_or_else(|| SupervisorError::UnknownAgent(agent_id.clone()))?;
+        crate::control_admission::ensure_main_exit_unobserved(agent_id, slot)?;
         let runtime = slot
             .runtime
             .as_ref()
@@ -361,6 +365,7 @@ impl<D: ProcessDriver> Supervisor<D> {
             .slots
             .get(agent_id)
             .ok_or_else(|| SupervisorError::UnknownAgent(agent_id.clone()))?;
+        crate::control_admission::ensure_main_exit_unobserved(agent_id, slot)?;
         if slot.release_change.is_some() || slot.restart_pending {
             return Err(SupervisorError::ReleaseChangePending(agent_id.clone()));
         }
@@ -407,6 +412,16 @@ impl<D: ProcessDriver> Supervisor<D> {
             .slots
             .get(agent_id)
             .ok_or_else(|| SupervisorError::UnknownAgent(agent_id.clone()))?;
+        Self::validate_upgrade_slot(agent_id, slot, &target, &record)
+    }
+
+    fn validate_upgrade_slot(
+        agent_id: &AgentId,
+        slot: &AgentSlot<D::Process>,
+        target: &AgentRelease,
+        record: &AgentRecord,
+    ) -> Result<(), SupervisorError> {
+        crate::control_admission::ensure_main_exit_unobserved(agent_id, slot)?;
         if slot.release_change.is_some()
             || slot.restart_pending
             || slot
@@ -590,7 +605,11 @@ impl<D: ProcessDriver> Supervisor<D> {
                     now_unix_seconds,
                 )
                 .map_err(|error| SupervisorError::ProductionAuthority(error.to_string()))?;
-            supervisor.preflight_upgrade(agent_id, &target)?;
+            // with_slot temporarily removes this Agent from the map.
+            // Refresh admission as before, then validate the borrowed slot.
+            let preflight_target = supervisor.refresh_release_for_transition(agent_id, &target)?;
+            let preflight_record = supervisor.record(agent_id)?;
+            Self::validate_upgrade_slot(agent_id, slot, &preflight_target, &preflight_record)?;
             // The operator's abort is terminal for exactly this signed grant.
             // Never let the same digest re-enter the effect boundary even if
             // a pre-crash control revision was not durably advanced.
@@ -627,31 +646,38 @@ impl<D: ProcessDriver> Supervisor<D> {
                 SignedIntentStatus::Prepared,
             )
             .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
-            write_intent(record.layout.run_root(), &intent)
-                .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
-            Self::set_control_revision_for_slot(slot, next_control_revision)?;
+            // The journal can replace its file before reporting a sync error,
+            // and a failed read cannot rule out an earlier attempt. This owner
+            // has no proof of absence from either failure, so retain unknown
+            // outcome without inventing a durable Prepared receipt.
+            let indeterminate = || SupervisorError::SignedMutationIndeterminate(agent_id.clone());
+            write_intent(record.layout.run_root(), &intent).map_err(|_| indeterminate())?;
+            Self::set_control_revision_for_slot(slot, next_control_revision)
+                .map_err(|_| indeterminate())?;
             slot.signed_intent = Some(intent.clone());
             let explicit_rollback = grant.transition == H7H89ProductionTransition::Rollback;
-            if let Err(error) = supervisor.upgrade_slot(
-                agent_id,
-                slot,
-                target,
-                now,
-                explicit_rollback,
-                Some((grant.digest().clone(), expected_authority_epoch)),
-            ) {
+            if supervisor
+                .upgrade_slot(
+                    agent_id,
+                    slot,
+                    target,
+                    now,
+                    explicit_rollback,
+                    Some((grant.digest().clone(), expected_authority_epoch)),
+                )
+                .is_err()
+            {
                 let recovery = intent
                     .with_status(SignedIntentStatus::RecoveryRequired)
-                    .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
+                    .map_err(|_| indeterminate())?;
                 let _ = write_intent(record.layout.run_root(), &recovery);
                 slot.signed_intent = Some(recovery);
-                return Err(error);
+                return Err(indeterminate());
             }
             let queued = intent
                 .with_status(SignedIntentStatus::Queued)
-                .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
-            write_intent(record.layout.run_root(), &queued)
-                .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
+                .map_err(|_| indeterminate())?;
+            write_intent(record.layout.run_root(), &queued).map_err(|_| indeterminate())?;
             slot.signed_intent = Some(queued);
             Ok(ProductionMutationReceipt::queued(
                 grant,
@@ -1212,6 +1238,18 @@ impl<D: ProcessDriver> Supervisor<D> {
                 supervisor.tick_slot(&agent_id, slot, now)
             });
             if let Err(error) = result {
+                self.record_fault(&agent_id, &error, &mut report);
+            }
+            // Main cleanup may finish before a later operation returns an error.
+            // Report both faults without consuming the main fault during cleanup.
+            let post_exit_fault = self.slots.get_mut(&agent_id).and_then(|slot| {
+                if slot.observed_exit.is_none() {
+                    slot.observed_exit_restart_fault.take()
+                } else {
+                    None
+                }
+            });
+            if let Some(error) = post_exit_fault {
                 self.record_fault(&agent_id, &error, &mut report);
             }
         }

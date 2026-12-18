@@ -1,0 +1,86 @@
+{
+  "scope": "Independent static proof review and reproduction of corrected projection guard witness; not a full floating-point domain proof",
+  "sources": {
+    "gate.py": "698f71dc5d9e0c6d0648a0d10382924ffc55763d0e48466ed3fba79d0677c9c7",
+    "THEORY.md": "86efba9a6eeea1238228ea89c9387d2292a70a8586ce5bd7725c89641278c1b0",
+    "validate.py": "143870d5bdf472d9b91ef88cedf614ea0df0a4d29bcad007abc69e7a25b77471"
+  },
+  "projection_witness": {
+    "target": [
+      0.00010240420916150671,
+      0.0017
+    ],
+    "projected": [
+      0.00010240430744171826,
+      0.0016999999940798135
+    ],
+    "boundary_coefficients": [
+      -0.509772299935441,
+      1.1462217961606864
+    ],
+    "active_constraints": [
+      4
+    ],
+    "metric": [
+      1.0,
+      1.0
+    ],
+    "objective": 4.8470242950021645e-21,
+    "maximum_constraint_violation": -1.817507470765096e-23,
+    "kkt_stationarity_max_abs": 5.75057448187028e-20,
+    "minimum_active_multiplier": 9.84583596773079e-11,
+    "target_jacobian": [
+      [
+        0.0036154768316744024,
+        0.060020039644722877
+      ],
+      [
+        0.060020039644722877,
+        0.9963845231683255
+      ]
+    ],
+    "guard": 1e-06,
+    "floor": 0.0001,
+    "actual_principal_guard": 0.33069146801287796,
+    "actual_coupon_guard": 9.999999996956888e-07,
+    "relative_guard_roundoff_allowance": 1.4210854715202004e-14,
+    "floor_roundoff_allowance": [
+      1.16420218821211e-17,
+      1.9326762345369997e-16,
+      2.2746234276555476e-16
+    ],
+    "assessment": {
+      "parameters": {
+        "rate": 0.08,
+        "dividend": 0.02,
+        "volatility": 0.23,
+        "premium": 0.01,
+        "maturity": 1.0,
+        "tax": 0.27,
+        "recovery": 0.6,
+        "annual_coupon": 0.00010240430744171826,
+        "aggregate_face": 0.0016999999940798135
+      },
+      "boundary": 0.0018963741673594602,
+      "boundary_cashflow": -0.0005990031547494026,
+      "right_second_log_margin_derivative": 0.022646622107727887,
+      "recovery_payoff": 0.001137824500415676,
+      "face_payoff": 0.0016999999940798135,
+      "coupon_perpetuity": 0.001137825638241314,
+      "recovery_face_slack": 0.0005621754936641374,
+      "recovery_perpetuity_slack": 1.1378256379625251e-09,
+      "status": "admitted_monotone_payoff",
+      "reason": "Recovery does not exceed either face payoff or coupon perpetuity; the monotone-reward verification applies."
+    }
+  },
+  "constant_recovery_stop_extension_g_nonpositive": true,
+  "sufficient_domain_argument": "Monotone discounted hit/maturity payoff implies monotone debt; strict dividend monotonicity plus smooth fit makes the cashflow cross zero once. Factored resolvent proves positive equity. The zero stop extension gives nonpositive continuation reward and smooth fit removes local time; growth bounded by a constant plus exp(x) and delta>0 gives discounted transversality.",
+  "scope_limits": [
+    "Original liquidation recovery for an initial state below the boundary needs alpha*V/m, unlike inherited constant alpha*B/m. Both extensions satisfy the QVI inequality; positive-margin values and continuous first hits agree.",
+    "The sufficient inequalities are conservative. Their complement alone is not a proof of inadmissibility.",
+    "Projection active-set enumeration is exact in real arithmetic. The code filters ill-conditioned systems and reports KKT residual without a separate stationarity gate; numerical optimality is qualified by its measured tests, not asserted for every finite input.",
+    "The wrapper is new; legacy call sites are not migrated.",
+    "Adding neural forcing/reset/task losses requires new dynamical and task validation."
+  ],
+  "passed_scoped_review": true
+}

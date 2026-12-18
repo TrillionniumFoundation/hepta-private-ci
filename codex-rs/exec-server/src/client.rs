@@ -2153,42 +2153,27 @@ mod tests {
 
     #[cfg(windows)]
     #[tokio::test]
-    async fn connect_stdio_command_initializes_json_rpc_client_on_windows() -> anyhow::Result<()> {
-        let tempdir = tempfile::tempdir()?;
-        // Keep the one-second handshake independent of PowerShell startup. The
-        // final read keeps this real stdio peer alive until the client closes it.
-        std::fs::write(
-            tempdir.path().join("stdio-server.cmd"),
-            concat!(
-                "@echo off\r\n",
-                "set /p _initialize=\r\n",
-                "echo {\"id\":1,\"result\":{\"sessionId\":\"stdio-test\"}}\r\n",
-                "set /p _initialized=\r\n",
-                "set /p _keepalive=\r\n",
-            ),
-        )?;
+    async fn connect_stdio_command_initializes_json_rpc_client_on_windows() {
+        let program = std::env::current_exe()
+            .expect("current native test binary")
+            .into_os_string()
+            .into_string()
+            .expect("stdio fixture executable path must be UTF-8");
         let client = ExecServerClient::connect_stdio_command(StdioExecServerConnectArgs {
             command: StdioExecServerCommand {
-                program: "cmd.exe".to_string(),
-                args: vec![
-                    "/D".to_string(),
-                    "/Q".to_string(),
-                    "/C".to_string(),
-                    "stdio-server.cmd".to_string(),
-                ],
+                program,
+                args: vec![crate::client_stdio_fixture::ARGUMENT.to_string()],
                 env: HashMap::new(),
-                cwd: Some(tempdir.path().to_path_buf()),
+                cwd: None,
             },
             client_name: "stdio-test-client".to_string(),
-            // A cold PowerShell process can take longer than one second to start.
-            initialize_timeout: super::INITIALIZE_TIMEOUT,
+            initialize_timeout: Duration::from_secs(1),
             resume_session_id: None,
         })
         .await
         .expect("stdio client should connect");
 
         assert_eq!(client.session_id().as_deref(), Some("stdio-test"));
-        Ok(())
     }
 
     #[cfg(unix)]
@@ -3113,6 +3098,289 @@ mod tests {
         drop(replacement);
         drop(client);
         server.await.expect("server task should finish");
+    }
+
+    #[tokio::test]
+    async fn discovery_waits_for_retryable_initial_get_recovery() {
+        let listener = TcpListener::bind("127.0.0.1:0")
+            .await
+            .expect("listener should bind");
+        let websocket_url = format!(
+            "ws://{}",
+            listener.local_addr().expect("listener should have address")
+        );
+        let server = tokio_util::task::AbortOnDropHandle::new(tokio::spawn(async move {
+            let (mut failed_startup, _) = listener.accept().await.expect("startup should arrive");
+            failed_startup
+                .write_all(b"HTTP/1.1 500 Internal Server Error\r\nContent-Length: 0\r\n\r\n")
+                .await
+                .expect("failed handshake response should write");
+            drop(failed_startup);
+
+            let mut replacement = accept_websocket(&listener).await;
+            complete_websocket_initialize(
+                &mut replacement,
+                "initial-get-replacement",
+                /*expected_resume_session_id*/ None,
+            )
+            .await;
+            let JSONRPCMessage::Request(request) = read_jsonrpc_websocket(&mut replacement).await
+            else {
+                panic!("expected discovery on the replacement connection");
+            };
+            assert_eq!(
+                request.method,
+                crate::protocol::CAPABILITY_ROOTS_DISCOVER_METHOD
+            );
+            assert_eq!(request.params, Some(serde_json::json!({"roots": []})));
+            write_jsonrpc_websocket(
+                &mut replacement,
+                JSONRPCMessage::Response(JSONRPCResponse {
+                    id: request.id,
+                    result: serde_json::json!({"roots": []}),
+                }),
+            )
+            .await;
+            timeout(Duration::from_secs(/*secs*/ 3), replacement.next())
+                .await
+                .expect("client should close after the test");
+        }));
+        let lazy = LazyRemoteExecServerClient::new(
+            ExecServerTransportParams::WebSocketUrl {
+                websocket_url,
+                connect_timeout: Duration::from_secs(/*secs*/ 3),
+                initialize_timeout: Duration::from_secs(/*secs*/ 3),
+            },
+            HttpClientFactory::new(OutboundProxyPolicy::ReqwestDefault),
+        );
+        let environment =
+            crate::Environment::remote_with_client(lazy.clone(), /*local_runtime_paths*/ None);
+
+        {
+            let discovery = environment.discover_capability_roots(
+                crate::protocol::CapabilityRootsDiscoverParams { roots: Vec::new() },
+            );
+            tokio::pin!(discovery);
+            // Drive this same request through the failed first get. Do not
+            // permit a second caller to recover until discovery is waiting.
+            timeout(
+                Duration::from_secs(/*secs*/ 3),
+                std::future::poll_fn(|context| {
+                    let result = std::future::Future::poll(discovery.as_mut(), context);
+                    assert!(
+                        result.is_pending(),
+                        "discovery returned before another caller could recover"
+                    );
+                    if lazy.startup_finished() {
+                        std::task::Poll::Ready(())
+                    } else {
+                        std::task::Poll::Pending
+                    }
+                }),
+            )
+            .await
+            .expect("discovery should observe its failed first get");
+            let Some(Err(error)) = lazy.startup.get() else {
+                panic!("the initial connection must really have failed");
+            };
+            assert!(super::is_retryable_recovery_error(error.as_ref()));
+            assert!(lazy.cached_client().is_none());
+            assert!(
+                lazy.reconnect
+                    .lock()
+                    .expect("fixture reconnect lock")
+                    .is_none()
+            );
+
+            // This separate ordinary caller drives the real reconnect. The
+            // discovery watch alone is not an active reconnect loop.
+            let replacement = timeout(Duration::from_secs(/*secs*/ 3), lazy.get())
+                .await
+                .expect("separate recovery caller should finish")
+                .expect("separate recovery caller should connect");
+            assert_eq!(
+                replacement.session_id().as_deref(),
+                Some("initial-get-replacement")
+            );
+            let result = timeout(Duration::from_secs(/*secs*/ 3), discovery.as_mut())
+                .await
+                .expect("the original discovery request should finish")
+                .expect("the original discovery request should succeed");
+            assert!(result.roots.is_empty());
+            drop(replacement);
+        }
+
+        drop(environment);
+        drop(lazy);
+        timeout(Duration::from_secs(/*secs*/ 3), server)
+            .await
+            .expect("server should finish")
+            .expect("server task should not panic");
+    }
+
+    #[tokio::test]
+    async fn discovery_returns_nonretryable_initial_get_error_without_waiting() {
+        let lazy = LazyRemoteExecServerClient::new(
+            ExecServerTransportParams::StdioCommand {
+                command: StdioExecServerCommand {
+                    program: "codex-missing-exec-server-for-test".to_string(),
+                    args: Vec::new(),
+                    env: HashMap::new(),
+                    cwd: None,
+                },
+                initialize_timeout: Duration::from_secs(/*secs*/ 3),
+            },
+            HttpClientFactory::new(OutboundProxyPolicy::ReqwestDefault),
+        );
+        let environment =
+            crate::Environment::remote_with_client(lazy.clone(), /*local_runtime_paths*/ None);
+        let error = {
+            let discovery = environment.discover_capability_roots(
+                crate::protocol::CapabilityRootsDiscoverParams { roots: Vec::new() },
+            );
+            tokio::pin!(discovery);
+            timeout(
+                Duration::from_secs(/*secs*/ 3),
+                std::future::poll_fn(|context| {
+                    let result = std::future::Future::poll(discovery.as_mut(), context);
+                    if lazy.startup_finished() {
+                        assert!(
+                            result.is_ready(),
+                            "a terminal initial error entered the readiness wait"
+                        );
+                    }
+                    result
+                }),
+            )
+            .await
+            .expect("terminal initial error should finish")
+            .expect_err("missing executable should fail discovery")
+        };
+        let super::ExecServerError::ConnectionAttempt(first) = error else {
+            panic!("expected the saved initial connection failure");
+        };
+        assert!(matches!(first.as_ref(), super::ExecServerError::Spawn(_)));
+        assert!(!super::is_retryable_recovery_error(first.as_ref()));
+        assert!(lazy.cached_client().is_none());
+        assert!(
+            lazy.reconnect
+                .lock()
+                .expect("fixture reconnect lock")
+                .is_none()
+        );
+        let second = match lazy.get().await {
+            Ok(_) => panic!("the terminal startup failure should remain failed"),
+            Err(super::ExecServerError::ConnectionAttempt(error)) => error,
+            Err(error) => panic!("unexpected later startup error: {error}"),
+        };
+        assert!(Arc::ptr_eq(&first, &second));
+    }
+
+    #[tokio::test]
+    async fn discovery_replay_uses_the_replacement_connection() {
+        async fn endpoint(
+            session_id: &str,
+        ) -> (
+            ExecServerClient,
+            tokio::io::Lines<BufReader<tokio::io::DuplexStream>>,
+            tokio::io::DuplexStream,
+        ) {
+            let (client_writer, server_reader) = duplex(1 << 16);
+            let (mut server_writer, client_reader) = duplex(1 << 16);
+            let mut lines = BufReader::new(server_reader).lines();
+            let (client, ()) = tokio::join!(
+                ExecServerClient::connect(
+                    JsonRpcConnection::from_stdio(client_reader, client_writer, session_id.into()),
+                    ExecServerClientConnectOptions::default(),
+                ),
+                async {
+                    let JSONRPCMessage::Request(initialize) = read_jsonrpc_line(&mut lines).await
+                    else {
+                        panic!("expected initialize request");
+                    };
+                    assert_eq!(initialize.method, INITIALIZE_METHOD);
+                    write_jsonrpc_line(
+                        &mut server_writer,
+                        JSONRPCMessage::Response(JSONRPCResponse {
+                            id: initialize.id,
+                            result: serde_json::to_value(InitializeResponse {
+                                session_id: session_id.to_owned(),
+                                environment_info: None,
+                            })
+                            .expect("initialize response should serialize"),
+                        }),
+                    )
+                    .await;
+                    let JSONRPCMessage::Notification(initialized) =
+                        read_jsonrpc_line(&mut lines).await
+                    else {
+                        panic!("expected initialized notification");
+                    };
+                    assert_eq!(initialized.method, INITIALIZED_METHOD);
+                },
+            );
+            (
+                client.expect("fixture should connect"),
+                lines,
+                server_writer,
+            )
+        }
+
+        let lazy = LazyRemoteExecServerClient::new(
+            ExecServerTransportParams::websocket_url(
+                "ws://127.0.0.1:0".to_owned(),
+                Duration::from_secs(/*secs*/ 1),
+            ),
+            HttpClientFactory::new(OutboundProxyPolicy::ReqwestDefault),
+        );
+        let environment =
+            crate::Environment::remote_with_client(lazy.clone(), /*local_runtime_paths*/ None);
+        let (stale, mut stale_reader, stale_writer) = endpoint("stale").await;
+        let (replacement, mut current_reader, mut current_writer) = endpoint("replacement").await;
+        *lazy.current_client.lock().expect("fixture client lock") = Some(stale);
+        let discovery = tokio::spawn(async move {
+            environment
+                .discover_capability_roots(crate::protocol::CapabilityRootsDiscoverParams {
+                    roots: Vec::new(),
+                })
+                .await
+        });
+
+        let JSONRPCMessage::Request(first) = read_jsonrpc_line(&mut stale_reader).await else {
+            panic!("expected first discovery request");
+        };
+        assert_eq!(
+            first.method,
+            crate::protocol::CAPABILITY_ROOTS_DISCOVER_METHOD
+        );
+        *lazy.current_client.lock().expect("fixture client lock") = Some(replacement);
+        drop(stale_writer);
+        drop(stale_reader);
+
+        let current = tokio::spawn(async move {
+            let JSONRPCMessage::Request(replay) = read_jsonrpc_line(&mut current_reader).await
+            else {
+                panic!("expected replay discovery request");
+            };
+            assert_eq!(replay.method, first.method);
+            assert_eq!(replay.params, first.params);
+            write_jsonrpc_line(
+                &mut current_writer,
+                JSONRPCMessage::Response(JSONRPCResponse {
+                    id: replay.id,
+                    result: serde_json::json!({"roots": []}),
+                }),
+            )
+            .await;
+        });
+
+        let result = timeout(Duration::from_secs(/*secs*/ 3), discovery)
+            .await
+            .expect("discovery should finish")
+            .expect("discovery task should not panic")
+            .expect("discovery should replay on the replacement");
+        assert!(result.roots.is_empty());
+        current.await.expect("replacement fixture should respond");
     }
 
     #[tokio::test]

@@ -8,18 +8,21 @@ use windows_sys::Win32::Storage::FileSystem::MOVEFILE_REPLACE_EXISTING;
 use windows_sys::Win32::Storage::FileSystem::MOVEFILE_WRITE_THROUGH;
 use windows_sys::Win32::Storage::FileSystem::MoveFileExW;
 
+use codex_utils_path::PrivateStateSnapshot;
+use codex_utils_path::private_state_snapshot;
+pub(super) use codex_utils_path::require_non_impersonating_thread;
+
+#[path = "durable_windows_output.rs"]
+mod output;
+pub(super) use output::verify_directory;
+pub(super) use output::write_private_atomic_replace;
+
 use super::invalid;
-use super::secure_read;
-use super::sidecar_parent;
-use super::verify_secure_directory;
-use super::write_new_file;
 use crate::AcceptanceError;
-use crate::ceremony::random_hex;
 
 // Windows SDK file flags. Keep the final path component as a reparse point so
 // its own handle attributes can reject it instead of inspecting its target.
 const FILE_FLAG_OPEN_REPARSE_POINT: u32 = 0x0020_0000;
-const FILE_FLAG_BACKUP_SEMANTICS: u32 = 0x0200_0000;
 const FILE_ATTRIBUTE_DIRECTORY: u64 = 0x0010;
 const FILE_ATTRIBUTE_REPARSE_POINT: u64 = 0x0400;
 
@@ -28,24 +31,7 @@ pub(super) fn configure_open(options: &mut OpenOptions) {
 }
 
 pub(super) fn write_new(path: &Path, bytes: &[u8]) -> Result<(), AcceptanceError> {
-    let parent = sidecar_parent(path)?;
-    verify_secure_directory(parent, "sidecar directory")?;
-    let parent_before = directory_identity(parent)?;
-    let staging = parent.join(format!(".operator-write-{}.tmp", random_hex::<16>()?));
-    write_new_file(&staging, bytes)?;
-    verify_directory(parent, parent_before)?;
-    let result = publish(&staging, path, /*replace*/ false);
-    if result.is_err() {
-        let _ = std::fs::remove_file(&staging);
-    }
-    result?;
-    verify_directory(parent, parent_before)?;
-    if secure_read(path, bytes.len())? != bytes {
-        return Err(invalid(
-            "sidecar artifact differs after durable publication",
-        ));
-    }
-    Ok(())
+    output::write_private_new(path, bytes)
 }
 
 // Windows does not flush directory entries through a normal directory open.
@@ -90,32 +76,9 @@ fn wide_leaf(canonical_parent: &Path, path: &Path) -> io::Result<Vec<u16>> {
     Ok(wide)
 }
 
-pub(super) fn directory_identity(path: &Path) -> Result<(u64, u64), AcceptanceError> {
-    let mut options = OpenOptions::new();
-    options
-        .read(true)
-        .custom_flags(FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OPEN_REPARSE_POINT);
-    let directory = options.open(path)?;
-    let info = winapi_util::file::information(&directory)?;
-    let attributes = info.file_attributes();
-    if attributes & FILE_ATTRIBUTE_DIRECTORY == 0 || attributes & FILE_ATTRIBUTE_REPARSE_POINT != 0
-    {
-        return Err(invalid(
-            "sidecar parent must be a directory without reparse points",
-        ));
-    }
-    Ok((info.volume_serial_number(), info.file_index()))
-}
-
-pub(super) fn verify_directory(path: &Path, expected: (u64, u64)) -> Result<(), AcceptanceError> {
-    if directory_identity(path)? != expected {
-        return Err(invalid("sidecar parent changed during durable publication"));
-    }
-    Ok(())
-}
-
 #[derive(Debug, Eq, PartialEq)]
 pub(super) struct FileSnapshot {
+    custody: PrivateStateSnapshot,
     attributes: u64,
     creation_time: Option<u64>,
     file_index: u64,
@@ -127,6 +90,8 @@ pub(super) struct FileSnapshot {
 
 impl FileSnapshot {
     pub(super) fn capture(file: &File, label: &str) -> Result<Self, AcceptanceError> {
+        require_non_impersonating_thread()?;
+        let custody = private_state_snapshot(file)?;
         // The safe wrapper queries GetFileInformationByHandle on this exact
         // borrowed handle; a separate pathname lookup cannot validate its links.
         let information = winapi_util::file::information(file)?;
@@ -140,6 +105,7 @@ impl FileSnapshot {
             return Err(invalid(format!("{label} must have exactly one hard link")));
         }
         Ok(Self {
+            custody,
             attributes,
             creation_time: information.creation_time(),
             file_index: information.file_index(),
@@ -165,6 +131,7 @@ pub(super) fn verify_unchanged(
             "{label} handle or path changed during verification"
         )));
     }
+    require_non_impersonating_thread()?;
     Ok(())
 }
 
@@ -175,6 +142,7 @@ pub(super) fn verify_path(path: &Path, label: &str) -> Result<(), AcceptanceErro
 }
 
 fn open_without_following(path: &Path) -> Result<File, AcceptanceError> {
+    require_non_impersonating_thread()?;
     let mut options = OpenOptions::new();
     options.read(true);
     configure_open(&mut options);
@@ -184,3 +152,7 @@ fn open_without_following(path: &Path) -> Result<File, AcceptanceError> {
 #[cfg(test)]
 #[path = "durable_windows_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "durable_windows_custody_tests.rs"]
+pub(super) mod custody_tests;

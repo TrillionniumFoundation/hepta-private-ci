@@ -1,0 +1,36 @@
+{
+  "started_utc": "2026-12-08T02:50:50.400110+00:00",
+  "prior_commit": "bd31fb9d98cefd22d77af819d6af3b0e22f7334a",
+  "candidate_seal_sha256": "c94c888de1a9ea202e26c33ed3474a8e41c77fddff15fa090160b2107ea5198b",
+  "refit": false,
+  "executor": "current Linux research executor, NumPy CPU",
+  "reason": "The sealed experiment requires Python 3.12.16 and NumPy 2.3.5; this executor matches. No GPU acceleration is used by this evaluator.",
+  "commands": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/99105bb6ddd1/hcsn-research/qualification/hcsn_continuation_20261207/context_gate/experiment.py",
+        "evaluate",
+        "--output",
+        "/workspace/scratch/99105bb6ddd1/hcsn-research/qualification/hcsn_validation_20261207_99105/context_evaluation"
+      ],
+      "returncode": 0,
+      "seconds": 279.38413961900005
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/99105bb6ddd1/hcsn-research/qualification/hcsn_continuation_20261207/context_gate/verify.py",
+        "--output",
+        "/workspace/scratch/99105bb6ddd1/hcsn-research/qualification/hcsn_validation_20261207_99105/context_evaluation",
+        "--report",
+        "/workspace/scratch/99105bb6ddd1/hcsn-research/qualification/hcsn_validation_20261207_99105/context_evaluation_verification.json"
+      ],
+      "returncode": 0,
+      "seconds": 27.60976624399973
+    }
+  ],
+  "completed": true,
+  "ended_utc": "2026-12-08T02:55:57.394361+00:00",
+  "elapsed_seconds": 306.99430031500015
+}

@@ -62,3 +62,45 @@ reconciled as committed once synchronization succeeds.
 
 This is a deterministic state-transfer reference. It does not execute a model,
 publish topology, select candidates, or provide target-host durability evidence.
+
+## Parameter-bundle seam
+
+`CellSplitParameterBundleSetMigrationOwnerV1` binds the migration owner to one
+`learning.artifacts` CAS owner per child. The selector supplies the child
+bundles. The bridge validates their shape, lineage and owner scope, stages
+every CAS append on cloned owners, and swaps the complete in-memory owner map
+only after all child transforms pass. It does not persist that map or create a
+durable transaction across child owners. A receipt or lineage mismatch leaves
+the map unchanged; the runtime seam then owns the rollback/quarantine decision.
+The underlying migration journal may already contain its committed state at
+that boundary, so the map alone is not restart or external-activation evidence.
+
+The separate optional single-lineage API supports one child. It persists that
+one bundle owner in the same journal envelope as the migration state. The
+existing V2 plan/handoff binding, lock, compare-and-swap, synchronization and
+indeterminate-publication handling remain in force. When the optional owner is
+absent, serialization omits the new field and preserves existing journal and
+snapshot bytes. Sibling bundles at one candidate generation require the
+per-child bridge, not repeated appends to a single linear CAS lineage.
+
+`CellParameterBundleOwnerV1::snapshot_wire` and `reopen_wire` rebuild the
+complete canonical record and receipt chain and compare its resulting head.
+These checks establish internal consistency, not authenticated origin,
+selection authority or a signed CURRENT. The bridge does not compare a bundle's
+generation or artifact digests with the runtime plan's generations or weight
+digests. The historical fixture uses bundle generations 1 to 2 and runtime
+generations 7 to 8, but that example is not a normative mapping or a verifier.
+The independent selector must establish the intended correspondence before
+using this candidate-data adapter in a production route; this implementation
+does not establish that correspondence or provide production admission.
+
+Prepared snapshots also have an HPTA V2 transport DTO
+(`hepta.runtime.cell-split-snapshot.v1`) with strict outer-field rejection,
+representable successor generations and envelope-generation binding. The
+migration owner still compares the exact prepared snapshot bytes. The frame's
+digest and public producer identifier are not a signature or a verifier result.
+
+This remains a host-local integration seam. A real target host still must
+provide independently verified candidate selection, physical CAS durability,
+writer lease/stop acknowledgements, restart evidence, and external lifecycle
+qualification before any production activation is admissible.

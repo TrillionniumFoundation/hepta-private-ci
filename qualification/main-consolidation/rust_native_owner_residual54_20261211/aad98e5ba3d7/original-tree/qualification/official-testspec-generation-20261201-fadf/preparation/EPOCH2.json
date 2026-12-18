@@ -1,0 +1,663 @@
+{
+  "schema": "hepta.official-testspec-preparation-epoch2.v1",
+  "epoch": "HOSTED_PREPARATION_2",
+  "target": {
+    "python": "3.12.8",
+    "node": "22.16.0",
+    "runner": "ubuntu-24.04",
+    "machine": "x86_64"
+  },
+  "source_preparation_commit": "b5cc8c5830720dbd511af9ea9ee5d339cfcd9472",
+  "source_preparation_tree": "53b4ac69e2454c4414f9345c81fbd46d5c093753",
+  "original_preparation": {
+    "status": "LOCAL_ORIGINAL_BYTES_UNAVAILABLE",
+    "source_commit": "b5cc8c5830720dbd511af9ea9ee5d339cfcd9472",
+    "report": {
+      "bytes": 2092914,
+      "sha256": "17cc84662a5e6f75f4515554e60323ac6d27a9f2f662612412acf218609d2e49"
+    },
+    "archive": {
+      "bytes": 485818,
+      "sha256": "c63f2f9f49271a0ae797d3cb551256664967ced2e3b865db142edcae6decdbb0",
+      "members": 15,
+      "manifest_entries": 14
+    },
+    "fixed_panel": {
+      "bytes": 889370,
+      "sha256": "8f6aab528e5af888b02b80c6571ce5a7bf0dc9c50803409f8463abc7da89b933"
+    },
+    "observed": {
+      "schema_controls_passed": 10,
+      "schema_controls_failed": 0,
+      "rows": 2438,
+      "schema_valid": 2228,
+      "schema_refused": 210,
+      "repositories": 11,
+      "environment_column_present": false
+    },
+    "not_claimed": "These identities and counts are preserved tool observations, not availability of original report/archive bytes or a second execution."
+  },
+  "official": {
+    "repository": "SWE-Gym/SWE-Bench-Fork",
+    "commit": "242429c188fcfd06aad13fce9a54d450470bf0ac",
+    "archive_url": "https://codeload.github.com/SWE-Gym/SWE-Bench-Fork/zip/242429c188fcfd06aad13fce9a54d450470bf0ac",
+    "archive_bytes": 706994,
+    "archive_sha256": "0e29c5ab5a9f7d6e274a9fb66ee34d9b40eafef7bf3ae3c25d4cee8aa372ace3",
+    "files": {
+      "CHANGELOG.md": {
+        "git_blob": "a4888dd18a15e00485c4e2587d0dd94f21d3daed",
+        "bytes": 6983,
+        "mode": "100644"
+      },
+      "LICENSE": {
+        "git_blob": "969657c73e7be4c9a796dfac715fb0d57b2acf8a",
+        "bytes": 1159,
+        "mode": "100644"
+      },
+      "Original_README.md": {
+        "git_blob": "f28d4cf6a3dcd7933f93aa85447b336f45e77436",
+        "bytes": 8473,
+        "mode": "100644"
+      },
+      "README.md": {
+        "git_blob": "6437d1deb549dd12498cf0c1e259cd971617f315",
+        "bytes": 427,
+        "mode": "100644"
+      },
+      "assets/build_deploy.sh": {
+        "git_blob": "5fe7943bd823f8de35be7e8e23535a731f4f140f",
+        "bytes": 166,
+        "mode": "100755"
+      },
+      "assets/collection.md": {
+        "git_blob": "236f718be66fcd5597a339f6d41dbbf052afbc3b",
+        "bytes": 5435,
+        "mode": "100644"
+      },
+      "assets/evaluation.md": {
+        "git_blob": "6b9ce15719d1957a2f4aa0242ef6b6f6b4b33d4b",
+        "bytes": 1468,
+        "mode": "100644"
+      },
+      "assets/figures/collection.png": {
+        "git_blob": "40c6f5b894416661c8d218c53e4e7bd442ed49fe",
+        "bytes": 62174,
+        "mode": "100644"
+      },
+      "assets/figures/evaluation.png": {
+        "git_blob": "a89ffc28768cdabd720f852bb73b2f8813fa7828",
+        "bytes": 109181,
+        "mode": "100644"
+      },
+      "assets/figures/swellama_banner.png": {
+        "git_blob": "8acef7bfa620b47c7239c37c0feb947688445298",
+        "bytes": 96078,
+        "mode": "100644"
+      },
+      "assets/figures/teaser.png": {
+        "git_blob": "ab5273fff13052989be789b4b944914958b7718d",
+        "bytes": 187185,
+        "mode": "100644"
+      },
+      "assets/figures/validation.png": {
+        "git_blob": "f5e51b2be63a1a8fedac66aebec0ac4c2f78cbb3",
+        "bytes": 80797,
+        "mode": "100644"
+      },
+      "codecov.yml": {
+        "git_blob": "f63deeea9b5f87425328ff28468f1217b746f19f",
+        "bytes": 399,
+        "mode": "100644"
+      },
+      "docs/20240406_devin_validate/get_devin_preds.ipynb": {
+        "git_blob": "9ed7ac16f6aa73844deed664fef36b5bdc47085d",
+        "bytes": 4262,
+        "mode": "100644"
+      },
+      "docs/20240406_devin_validate/report.md": {
+        "git_blob": "631181d59d4a2421582a7c654624750cdb92cab1",
+        "bytes": 1162,
+        "mode": "100644"
+      },
+      "docs/20240415_eval_bug/README.md": {
+        "git_blob": "d5ec52d9bef6b075f4fd9e9cc3eafcc4d7666c73",
+        "bytes": 13700,
+        "mode": "100644"
+      },
+      "docs/20240415_eval_bug/check_harness.ipynb": {
+        "git_blob": "c427bcae21cfd270bd4715b749af8af5ce77c9d8",
+        "bytes": 2824,
+        "mode": "100644"
+      },
+      "docs/20240415_eval_bug/sweep_conda_links.py": {
+        "git_blob": "6145372c8cfd2ab85ad9e49e1aa0dcc55d0b538f",
+        "bytes": 2616,
+        "mode": "100644"
+      },
+      "docs/20240415_eval_bug/update_swe_bench.ipynb": {
+        "git_blob": "a35d9e9c42e4d6946eedbc812961f4063d4732c8",
+        "bytes": 21785,
+        "mode": "100644"
+      },
+      "docs/20240627_docker/README.md": {
+        "git_blob": "3d0c1e4b844840022033865b09a50867b61de793",
+        "bytes": 5704,
+        "mode": "100644"
+      },
+      "docs/README_CN.md": {
+        "git_blob": "fc6f83dc7f1f241814807735bd0ce5c9279cf471",
+        "bytes": 5926,
+        "mode": "100644"
+      },
+      "docs/README_JP.md": {
+        "git_blob": "61492c165ae60f58305b1cfd0e92411e31179faa",
+        "bytes": 6194,
+        "mode": "100644"
+      },
+      "docs/README_TW.md": {
+        "git_blob": "9d9cd6b4720e2271734f0ae0f6d2fc28e12563a3",
+        "bytes": 5942,
+        "mode": "100644"
+      },
+      "pyproject.toml": {
+        "git_blob": "fcff5099abb9c402c275cc92f109682463ed35bc",
+        "bytes": 84,
+        "mode": "100644"
+      },
+      "scripts/build_images.sh": {
+        "git_blob": "e16d6c0858ca631afc85adabffcae0f7e46ece48",
+        "bytes": 826,
+        "mode": "100755"
+      },
+      "scripts/docker/push_all_images.sh": {
+        "git_blob": "72105d0aa9e9f1ae6cc3726034a0d9956692d219",
+        "bytes": 986,
+        "mode": "100755"
+      },
+      "scripts/eval/convert_od_output_to_swe_json.py": {
+        "git_blob": "81dbfc9a59787d49cda2ee171f98eaf367d42462",
+        "bytes": 2297,
+        "mode": "100644"
+      },
+      "scripts/eval/eval_infer.sh": {
+        "git_blob": "2736627fc83f4f553a95187e618f1456bd2196b7",
+        "bytes": 5314,
+        "mode": "100755"
+      },
+      "scripts/eval/update_output_with_eval.py": {
+        "git_blob": "4a2e4d865a185f1b41b0d2844ecd8cb346bc4b82",
+        "bytes": 3446,
+        "mode": "100644"
+      },
+      "scripts/filter_empty_version.py": {
+        "git_blob": "7bf5136432680acb9b3875ee3206bf905b2c05d9",
+        "bytes": 676,
+        "mode": "100644"
+      },
+      "scripts/run_get_versions.sh": {
+        "git_blob": "b695bc9b45a70466ac87c9a9c35cb5495f60cb96",
+        "bytes": 579,
+        "mode": "100755"
+      },
+      "scripts/run_validation.sh": {
+        "git_blob": "ffe3945a004b6be3e7bf397b0f23f1b0d0d4626f",
+        "bytes": 281,
+        "mode": "100755"
+      },
+      "setup.cfg": {
+        "git_blob": "1198e3fe2aaa27aad00f7533a9f0caccdd66efa0",
+        "bytes": 71,
+        "mode": "100644"
+      },
+      "setup.py": {
+        "git_blob": "5fa82e5e11b8fa9a067a233efac6b925f438a77f",
+        "bytes": 1751,
+        "mode": "100644"
+      },
+      "swebench/__init__.py": {
+        "git_blob": "730676b5e5c21828eb5b86ffaa32b714734ded6b",
+        "bytes": 1473,
+        "mode": "100644"
+      },
+      "swebench/collect/README.md": {
+        "git_blob": "cfd03479c72b40699faf9f46d371f18a10e29900",
+        "bytes": 4447,
+        "mode": "100644"
+      },
+      "swebench/collect/__init__.py": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "mode": "100644"
+      },
+      "swebench/collect/build_dataset.py": {
+        "git_blob": "01b5fa62571cca799dc649b397314d78ee092bc9",
+        "bytes": 6775,
+        "mode": "100755"
+      },
+      "swebench/collect/build_dataset_ft.py": {
+        "git_blob": "c76c7eb40d294a87b50fad54598983cb0707628d",
+        "bytes": 2677,
+        "mode": "100755"
+      },
+      "swebench/collect/check_validation.ipynb": {
+        "git_blob": "3ae3d87449231ab73cda2d65397b7d4d0c9320d7",
+        "bytes": 5426,
+        "mode": "100644"
+      },
+      "swebench/collect/cleanup/delete_gh_workflows.py": {
+        "git_blob": "9e6d7075ba0e026a1792a91d88be484594114a52",
+        "bytes": 1745,
+        "mode": "100755"
+      },
+      "swebench/collect/cleanup/remove_envs.py": {
+        "git_blob": "7a7b93887c87e8cce951df33922caeb4225540a8",
+        "bytes": 3145,
+        "mode": "100755"
+      },
+      "swebench/collect/get_tasks_pipeline.py": {
+        "git_blob": "a8dddca247f789fb6e1ac8c71fdf1e486fc1ff5f",
+        "bytes": 5496,
+        "mode": "100755"
+      },
+      "swebench/collect/get_top_pypi.py": {
+        "git_blob": "7534ef4ae03378473d4ea2421b4d9cb089bc36d0",
+        "bytes": 3671,
+        "mode": "100755"
+      },
+      "swebench/collect/make_lite/README.md": {
+        "git_blob": "67f548dbdae2caba73e86c41b6211b83edb98810",
+        "bytes": 1324,
+        "mode": "100644"
+      },
+      "swebench/collect/make_lite/criteria.py": {
+        "git_blob": "7c46df11bca20bae7d925ec4882422ab0836fa15",
+        "bytes": 4921,
+        "mode": "100644"
+      },
+      "swebench/collect/make_lite/make_lite.py": {
+        "git_blob": "24a9598e45c1bf6d847137cced1cc31f90b98b77",
+        "bytes": 2405,
+        "mode": "100644"
+      },
+      "swebench/collect/make_repo/call_make_repo.py": {
+        "git_blob": "fc3548957b3a87c40514ce38e5fb34ef4a8dc56d",
+        "bytes": 444,
+        "mode": "100755"
+      },
+      "swebench/collect/make_repo/make_repo.sh": {
+        "git_blob": "a223316e94d24a2a68048ad8b7a6890e0a0ab1cd",
+        "bytes": 2051,
+        "mode": "100755"
+      },
+      "swebench/collect/print_pulls.py": {
+        "git_blob": "fb6382ed21aedab99e4c8e6a5de3170db16f172b",
+        "bytes": 2626,
+        "mode": "100755"
+      },
+      "swebench/collect/run_build_dataset_ft.sh": {
+        "git_blob": "d7c479dcafed9f94da21dd2f3a60d4703df3a08f",
+        "bytes": 265,
+        "mode": "100755"
+      },
+      "swebench/collect/run_get_tasks_pipeline.sh": {
+        "git_blob": "31fc319573cb32dfe6749c5a8d25ba46b5ebab2c",
+        "bytes": 353,
+        "mode": "100755"
+      },
+      "swebench/collect/utils.py": {
+        "git_blob": "8e2148299579fd57e01c88e864ac87977c742079",
+        "bytes": 14263,
+        "mode": "100644"
+      },
+      "swebench/harness/__init__.py": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "mode": "100644"
+      },
+      "swebench/harness/constants.py": {
+        "git_blob": "8045e64fec297853d9723a0361c31a67872b4dd5",
+        "bytes": 69496,
+        "mode": "100644"
+      },
+      "swebench/harness/docker_build.py": {
+        "git_blob": "fd5386325a469976718b7661137800a933ad1739",
+        "bytes": 20769,
+        "mode": "100644"
+      },
+      "swebench/harness/docker_utils.py": {
+        "git_blob": "2a1dddf218a92b3e91c6f295d00853ba85222d90",
+        "bytes": 10241,
+        "mode": "100644"
+      },
+      "swebench/harness/dockerfiles.py": {
+        "git_blob": "3a6421885573044ecc1da83807be4cacf3fee190",
+        "bytes": 1841,
+        "mode": "100644"
+      },
+      "swebench/harness/grading.py": {
+        "git_blob": "028b691d04f3faf9d7e01774d83d9c6d8a19f819",
+        "bytes": 8382,
+        "mode": "100644"
+      },
+      "swebench/harness/log_parsers.py": {
+        "git_blob": "afce51ffd1900a65e6594915c5ffea6c7fa0187c",
+        "bytes": 13298,
+        "mode": "100644"
+      },
+      "swebench/harness/prepare_images.py": {
+        "git_blob": "d6ad710d2a6a5f0bcfe0ad401d49909eed815dfb",
+        "bytes": 3562,
+        "mode": "100644"
+      },
+      "swebench/harness/remove_containers.py": {
+        "git_blob": "fc53876778d65f38ec5bfb8b6045993970c63bc9",
+        "bytes": 1574,
+        "mode": "100644"
+      },
+      "swebench/harness/run_evaluation.py": {
+        "git_blob": "054637146142047ad5380fd683df784b8d6a5794",
+        "bytes": 21573,
+        "mode": "100644"
+      },
+      "swebench/harness/run_validation.py": {
+        "git_blob": "bb7e936a82db26dd4ff9c41bb5ec6c260462e132",
+        "bytes": 19766,
+        "mode": "100644"
+      },
+      "swebench/harness/test_spec.py": {
+        "git_blob": "0861afb9faf4252db067fc5f9e625de632c3a151",
+        "bytes": 13160,
+        "mode": "100644"
+      },
+      "swebench/harness/utils.py": {
+        "git_blob": "4d849190a84d3e6b27b837b8ed4f60c065bda8b1",
+        "bytes": 11554,
+        "mode": "100644"
+      },
+      "swebench/inference/README.md": {
+        "git_blob": "efd15d21aed1c63c65a509abfde87471132d4a8d",
+        "bytes": 3722,
+        "mode": "100644"
+      },
+      "swebench/inference/__init__.py": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "mode": "100644"
+      },
+      "swebench/inference/llamao/__init__.py": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "mode": "100644"
+      },
+      "swebench/inference/llamao/distributed_attention.py": {
+        "git_blob": "812700d0cfd039f8b6248ffb598f01455339ed12",
+        "bytes": 2491,
+        "mode": "100644"
+      },
+      "swebench/inference/llamao/modeling_flash_llama.py": {
+        "git_blob": "0e6078d61d555ed8a467d7286e4560e25ac87e92",
+        "bytes": 37903,
+        "mode": "100644"
+      },
+      "swebench/inference/make_datasets/README.md": {
+        "git_blob": "80823c8dadac9deb51b204415872565ca2715c50",
+        "bytes": 5211,
+        "mode": "100644"
+      },
+      "swebench/inference/make_datasets/__init__.py": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "mode": "100644"
+      },
+      "swebench/inference/make_datasets/bm25_retrieval.py": {
+        "git_blob": "090a6a3eb07f4709947583e7d12fd8611ead9c1d",
+        "bytes": 18840,
+        "mode": "100644"
+      },
+      "swebench/inference/make_datasets/create_instance.py": {
+        "git_blob": "b5109481f25fdf556ee46708f4eaa8a07dbf7b59",
+        "bytes": 14883,
+        "mode": "100644"
+      },
+      "swebench/inference/make_datasets/create_text_dataset.py": {
+        "git_blob": "48ee5e7d0ff8beea044246767094cb32119646ee",
+        "bytes": 8453,
+        "mode": "100755"
+      },
+      "swebench/inference/make_datasets/eval_retrieval.py": {
+        "git_blob": "2bbada4fabd02d53976cc884b5304232200a33eb",
+        "bytes": 2618,
+        "mode": "100755"
+      },
+      "swebench/inference/make_datasets/tokenize_dataset.py": {
+        "git_blob": "c6244f851fa80ffecf91b33ab63f95b1a6d6e454",
+        "bytes": 7717,
+        "mode": "100755"
+      },
+      "swebench/inference/make_datasets/utils.py": {
+        "git_blob": "fda8cbfda661c70ad11d7577cd85685e1c1b7587",
+        "bytes": 10607,
+        "mode": "100644"
+      },
+      "swebench/inference/run_api.py": {
+        "git_blob": "4d13e124c6f7a9c0769965d76663d75d55f8521a",
+        "bytes": 19678,
+        "mode": "100755"
+      },
+      "swebench/inference/run_live.py": {
+        "git_blob": "69df0417f7448a1328ca62bbef089ca194dc0bf8",
+        "bytes": 10268,
+        "mode": "100755"
+      },
+      "swebench/inference/run_llama.py": {
+        "git_blob": "b1850f245984912894c24f608ad8c2485e95b774",
+        "bytes": 16054,
+        "mode": "100644"
+      },
+      "swebench/versioning/README.md": {
+        "git_blob": "eb8c5e8d70ac66c4ad834488b715a3c5ef9e9f66",
+        "bytes": 1872,
+        "mode": "100644"
+      },
+      "swebench/versioning/__init__.py": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "mode": "100644"
+      },
+      "swebench/versioning/constants.py": {
+        "git_blob": "ecbffd6376bc6d9d7960d7ebb42b43c15c86cf4c",
+        "bytes": 2972,
+        "mode": "100644"
+      },
+      "swebench/versioning/extract_web/get_versions_astropy.py": {
+        "git_blob": "f2e6b9c7a1dc24d5254052c709f830694778c953",
+        "bytes": 2213,
+        "mode": "100644"
+      },
+      "swebench/versioning/extract_web/get_versions_matplotlib.py": {
+        "git_blob": "1401acdbce4f2d820de76a3a058a23b8b08d7eb6",
+        "bytes": 1689,
+        "mode": "100644"
+      },
+      "swebench/versioning/extract_web/get_versions_pvlib-python.py": {
+        "git_blob": "a19b73f179d0457aa3b0352af2fa5b439a1619ed",
+        "bytes": 2271,
+        "mode": "100644"
+      },
+      "swebench/versioning/extract_web/get_versions_pydicom.py": {
+        "git_blob": "9852f44127d82502936c9a4fea8822d2d750d231",
+        "bytes": 1363,
+        "mode": "100644"
+      },
+      "swebench/versioning/extract_web/get_versions_sqlfluff.py": {
+        "git_blob": "b290e3c4aae2453cafbaf852c34c26ec96f3705f",
+        "bytes": 2687,
+        "mode": "100644"
+      },
+      "swebench/versioning/extract_web/get_versions_xarray.py": {
+        "git_blob": "3f35122c211ff9a854fac742ba0d449d6da01961",
+        "bytes": 1619,
+        "mode": "100644"
+      },
+      "swebench/versioning/get_versions.py": {
+        "git_blob": "cde9e54388fc0ef534ff1597af837ea3cce25245",
+        "bytes": 19298,
+        "mode": "100644"
+      },
+      "swebench/versioning/run_get_versions.sh": {
+        "git_blob": "9bb600cf4a89c3979a0344c52aa03f9fb8cdec0d",
+        "bytes": 647,
+        "mode": "100755"
+      },
+      "swebench/versioning/utils.py": {
+        "git_blob": "d0fa66e1ebac46ee8e1d1fc290b5b1c5f86d09f4",
+        "bytes": 1221,
+        "mode": "100644"
+      },
+      "tests/test_cli.py": {
+        "git_blob": "b295fb1b51e6490c7fc481de9e6461c5e611a111",
+        "bytes": 601,
+        "mode": "100644"
+      },
+      "tests/test_collect_cli.py": {
+        "git_blob": "b91d91c2bcbf173069d3dbf32fce7a411ff1d8d9",
+        "bytes": 897,
+        "mode": "100644"
+      },
+      "tests/test_evaluation.py": {
+        "git_blob": "7dff357eefa3ad82cb716da6e9f3e9666f4d165c",
+        "bytes": 933,
+        "mode": "100644"
+      }
+    }
+  },
+  "versions": {
+    "beautifulsoup4": "4.12.3",
+    "chardet": "5.2.0",
+    "datasets": "2.21.0",
+    "docker": "7.1.0",
+    "ghapi": "1.0.6",
+    "GitPython": "3.1.43",
+    "pre-commit": "3.8.0",
+    "python-dotenv": "1.0.1",
+    "requests": "2.32.3",
+    "rich": "13.8.1",
+    "unidiff": "0.7.5",
+    "tqdm": "4.66.5",
+    "fastcore": "1.7.8",
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "pyarrow": "17.0.0",
+    "dill": "0.3.8",
+    "fsspec": "2024.6.1",
+    "huggingface-hub": "0.24.6",
+    "multiprocess": "0.70.16",
+    "packaging": "24.1",
+    "PyYAML": "6.0.2",
+    "xxhash": "3.5.0",
+    "aiohttp": "3.10.5",
+    "aiohappyeyeballs": "2.4.0",
+    "aiosignal": "1.3.1",
+    "attrs": "24.2.0",
+    "frozenlist": "1.4.1",
+    "multidict": "6.0.5",
+    "yarl": "1.9.4",
+    "charset-normalizer": "3.3.2",
+    "idna": "3.8",
+    "urllib3": "2.2.2",
+    "certifi": "2024.8.30",
+    "filelock": "3.15.4",
+    "typing-extensions": "4.12.2",
+    "python-dateutil": "2.9.0.post0",
+    "pytz": "2024.1",
+    "tzdata": "2024.1",
+    "six": "1.16.0",
+    "soupsieve": "2.6",
+    "gitdb": "4.0.11",
+    "smmap": "5.0.1",
+    "cfgv": "3.4.0",
+    "identify": "2.6.0",
+    "nodeenv": "1.9.1",
+    "virtualenv": "20.26.3",
+    "distlib": "0.3.8",
+    "platformdirs": "4.3.2",
+    "markdown-it-py": "3.0.0",
+    "mdurl": "0.1.2",
+    "Pygments": "2.18.0",
+    "pip": "24.3.1"
+  },
+  "resources": [
+    {
+      "url": "https://raw.githubusercontent.com/bokeh/bokeh/443e3b4c7da50a8cd9e7640f8fa140c84294b655/conda/environment-test-3.10.yml",
+      "status": 200,
+      "bytes": 1562,
+      "sha256": "e53c3708001b63c81ea26968f0d7b4a7534e3bac12c60a7f57c1b817fedb5d10",
+      "content_type": "text/plain; charset=utf-8"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/bokeh/bokeh/443e3b4c7da50a8cd9e7640f8fa140c84294b655/environment.yml",
+      "status": 404,
+      "bytes": 14,
+      "sha256": "d5558cd419c8d46bdc958064cb97f963d1ea793866414c025906ec15033512ed",
+      "content_type": "text/plain; charset=utf-8"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/dask/dask/a950fda989e6c405b86764393b3e4a41f18d331b/continuous_integration/environment-3.10.yaml",
+      "status": 404,
+      "bytes": 14,
+      "sha256": "d5558cd419c8d46bdc958064cb97f963d1ea793866414c025906ec15033512ed",
+      "content_type": "text/plain; charset=utf-8"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/dask/dask/a950fda989e6c405b86764393b3e4a41f18d331b/continuous_integration/environment-3.9.yaml",
+      "status": 200,
+      "bytes": 1221,
+      "sha256": "462a1b038493767a662cb520bce0a2a3563018e8bae805254618e86403e2173e",
+      "content_type": "text/plain; charset=utf-8"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/dask/dask/a950fda989e6c405b86764393b3e4a41f18d331b/continuous_integration/environment-3.8.yaml",
+      "status": 200,
+      "bytes": 1186,
+      "sha256": "5d526a1f11438b773482fdb13e69d3d744ed4ed3cc0f3d20677add05d778c365",
+      "content_type": "text/plain; charset=utf-8"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/dask/dask/a950fda989e6c405b86764393b3e4a41f18d331b/continuous_integration/travis/travis-37.yaml",
+      "status": 404,
+      "bytes": 14,
+      "sha256": "d5558cd419c8d46bdc958064cb97f963d1ea793866414c025906ec15033512ed",
+      "content_type": "text/plain; charset=utf-8"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/modin-project/modin/7ef544f4467ddea18cfbb51ad2a6fcbbb12c0db3/environment-dev.yml",
+      "status": 200,
+      "bytes": 2027,
+      "sha256": "87b9879551b50dadbd2adbd2c9663087408d34d44b6fe64364529052565b1806",
+      "content_type": "text/plain; charset=utf-8"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pandas-dev/pandas/cadfd1c5c9a52e7d97f986228391f8491499e796/environment.yml",
+      "status": 200,
+      "bytes": 2482,
+      "sha256": "6f6f5b7e5736517e5e838ec9c94f12cfc8142fa86d09cd67cc0a0bece1dc1115",
+      "content_type": "text/plain; charset=utf-8"
+    }
+  ],
+  "prettier": {
+    "url": "https://registry.npmjs.org/prettier/-/prettier-3.5.3.tgz",
+    "sri": "sha512-QQtaxnoDJeAkDvDKWCLiwIXkTgRhwYDEQCghU9Z6q03iyek/rxRh/2lC3HB7P8sWT2xC/y5JDctPLBIGzHKbhw=="
+  },
+  "budget": {
+    "wall_minutes": 20,
+    "downloads_bytes": 60000000,
+    "metadata_response_bytes": 1000000,
+    "resource_response_bytes": 65536,
+    "wheel_downloads": 0,
+    "official_generator_calls": 0,
+    "task_executions": 0,
+    "model_executions": 0,
+    "docker_executions": 0,
+    "retries": 0
+  }
+}

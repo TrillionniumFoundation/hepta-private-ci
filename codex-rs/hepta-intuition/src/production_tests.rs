@@ -24,7 +24,7 @@ fn fixture(
         candidate_id: id("candidate:a"),
         legal: true,
         hard_veto: false,
-        utility: FixedQ32::from_raw(7),
+        utility: FixedQ32::from_raw(/*raw*/ 7),
         calibrated_confidence: ProbabilityQ32::ONE,
         ood_score: ProbabilityQ32::ZERO,
         assignment_probability: ProbabilityQ32::ZERO,
@@ -130,7 +130,7 @@ fn commitments(
 
 #[test]
 fn bounded_scalar_types_reject_invalid_wire_values() {
-    assert_eq!(Ppm::new(0).expect("zero ppm").get(), 0);
+    assert_eq!(Ppm::new(/*value*/ 0).expect("zero ppm").get(), 0);
     assert_eq!(
         Ppm::new(PPM_SCALE).expect("one million ppm").get(),
         PPM_SCALE
@@ -140,10 +140,15 @@ fn bounded_scalar_types_reject_invalid_wire_values() {
         Err(BoundedValueError::PpmOutOfRange)
     );
     assert_eq!(
-        PolicyGeneration::new(0),
+        PolicyGeneration::new(/*value*/ 0),
         Err(BoundedValueError::ZeroPolicyGeneration)
     );
-    assert_eq!(PolicyGeneration::new(9).expect("generation").get(), 9);
+    assert_eq!(
+        PolicyGeneration::new(/*value*/ 9)
+            .expect("generation")
+            .get(),
+        9
+    );
 }
 
 #[test]
@@ -177,7 +182,7 @@ fn scorer_drift_does_not_change_assignment_distribution_digest() {
     let scores = canonical_scored_outputs_digest_v2(&request).expect("scores");
 
     let mut changed = request;
-    changed.candidates[0].utility = FixedQ32::from_raw(99);
+    changed.candidates[0].utility = FixedQ32::from_raw(/*raw*/ 99);
 
     assert_eq!(
         distribution,

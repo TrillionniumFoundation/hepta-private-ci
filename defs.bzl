@@ -88,6 +88,12 @@ def _workspace_root_test_impl(ctx):
     }
     if ctx.attr.test_threads:
         env["RUST_TEST_THREADS"] = str(ctx.attr.test_threads)
+    if is_windows and ctx.attr.windows_required_test_namespaces:
+        for namespace in ctx.attr.windows_required_test_namespaces:
+            if not namespace.endswith("::") or "," in namespace or "\n" in namespace or "\r" in namespace:
+                fail("Required Windows test namespaces must be comma-free prefixes ending in ::")
+        env["CODEX_BAZEL_REQUIRED_TEST_NAMESPACES"] = ",".join(ctx.attr.windows_required_test_namespaces)
+        env["RUST_TEST_THREADS"] = "1"
 
     return [
         DefaultInfo(
@@ -161,6 +167,7 @@ workspace_root_test = rule(
             mandatory = True,
         ),
         "test_threads": attr.int(),
+        "windows_required_test_namespaces": attr.string_list(),
         "workspace_root_marker": attr.label(
             allow_single_file = True,
             mandatory = True,
@@ -184,6 +191,7 @@ def codex_rust_crate(
         name,
         crate_name,
         crate_features = [],
+        binary_feature_groups = {},
         crate_srcs = None,
         crate_edition = None,
         proc_macro = False,
@@ -198,12 +206,14 @@ def codex_rust_crate(
         rustc_env_files = [],
         deps_extra = [],
         integration_compile_data_extra = [],
+        integration_binary_overrides = {},
         integration_test_dependency_replacements = {},
         integration_test_args = [],
         unit_test_args = [],
         unit_test_dependency_replacements = {},
         unit_test_deps_extra = [],
         unit_test_features = [],
+        windows_unit_test_namespaces = [],
         binary_test_target_compatible_with = [],
         integration_test_timeout = None,
         integration_test_timeout_overrides = {},
@@ -215,6 +225,7 @@ def codex_rust_crate(
         test_tags = [],
         test_threads = 0,
         unit_test_timeout = None,
+        unit_test_extra_binaries = [],
         extra_binaries = [],
         extra_binaries_non_windows = [],
         run_tests_with_wine_exec = False):
@@ -231,9 +242,13 @@ def codex_rust_crate(
         crate_name: Cargo crate name from Cargo.toml
             Example: `codex_app_server`.
         crate_features: Cargo features to enable for this crate.
-            Crates are only compiled in a single configuration across the workspace, i.e.
+            Ordinary dependency libraries use a single configuration across the workspace, i.e.
             with all features in this list enabled. So use sparingly, and prefer to refactor
             optional functionality to a separate crate.
+        binary_feature_groups: Named groups with binaries and features lists.
+            Each group shares a private library variant used by its binaries and
+            their unit tests. Supply the complete local Cargo feature closure;
+            dependency features and build-script configuration are unchanged.
         unit_test_dependency_replacements: Test-only workspace dependency variants.
             Replace the complete transitive closure when public types cross crates.
         unit_test_deps_extra: Dependencies required only by the test-only library and harness.
@@ -254,6 +269,8 @@ def codex_rust_crate(
         deps_extra: Extra normal deps beyond @crates resolution.
             Typically only needed when features add additional deps.
         integration_compile_data_extra: Extra compile_data for integration tests.
+        integration_binary_overrides: Product labels used for generated binaries
+            in integration-test data and CARGO_BIN_EXE variables only.
         integration_test_dependency_replacements: Test-only workspace library
             replacements keyed by generated integration test target name.
         integration_test_args: Optional args for integration test binaries.
@@ -278,9 +295,14 @@ def codex_rust_crate(
             them Bazel's default three attempts.
         test_tags: Tags applied to unit + integration test targets.
             Typically used to disable the sandbox, but see https://bazel.build/reference/be/common-definitions#common.tags
+        windows_unit_test_namespaces: Nonempty namespace prefixes required in the full
+            Windows unit-test roster. Opted-in wrappers default to one test thread;
+            explicit libtest arguments retain their normal precedence.
         test_threads: Optional Rust test thread limit for sharded integration tests.
         unit_test_timeout: Optional Bazel timeout for the unit-test target
             generated from `src/**/*.rs`.
+        unit_test_extra_binaries: Additional binary labels to surface as
+            unit-test runfiles and `CARGO_BIN_EXE_*` environment variables.
         extra_binaries: Additional binary labels to surface as test data and
             `CARGO_BIN_EXE_*` environment variables. These are only needed for binaries from a different crate.
         extra_binaries_non_windows: Like `extra_binaries`, but omitted from
@@ -344,6 +366,12 @@ def codex_rust_crate(
         )
 
         maybe_deps += [name + "-build-script"]
+
+    binary_build_deps = list(maybe_deps)
+    unit_test_cargo_env_runfiles = {}
+    for binary_label in unit_test_extra_binaries:
+        binary = Label(binary_label).name
+        unit_test_cargo_env_runfiles[binary_label] = "CARGO_BIN_EXE_" + binary
 
     if lib_srcs:
         lib_rule = rust_proc_macro if proc_macro else rust_library
@@ -414,7 +442,7 @@ def codex_rust_crate(
                 "--remap-path-prefix=codex-rs=",
             ],
             rustc_env = rustc_env,
-            data = test_data_extra + windows_test_data,
+            data = test_data_extra + windows_test_data + unit_test_extra_binaries,
             tags = test_tags + ["manual"],
         )
 
@@ -430,7 +458,9 @@ def codex_rust_crate(
         workspace_root_test(
             name = unit_test_name,
             env = test_env,
+            runfile_env = unit_test_cargo_env_runfiles,
             test_bin = ":" + unit_test_binary,
+            windows_required_test_namespaces = windows_unit_test_namespaces,
             workspace_root_marker = "//codex-rs/utils/cargo-bin:repo_root.marker",
             tags = test_tags,
             **unit_test_kwargs
@@ -438,20 +468,55 @@ def codex_rust_crate(
 
         maybe_deps += [name]
 
+    binary_features = {}
+    binary_library_deps = {}
+    for group_name, group in binary_feature_groups.items():
+        if not lib_srcs or proc_macro:
+            fail("binary_feature_groups requires an ordinary library")
+        if not group["binaries"] or not group["features"]:
+            fail("binary feature groups require binaries and features")
+        features = crate_features + group["features"]
+        library = name + "-" + group_name + "-lib"
+        for binary in group["binaries"]:
+            if binary not in binaries:
+                fail("unknown binary in feature group: " + binary)
+            if binary in binary_features:
+                fail("binary appears in multiple feature groups: " + binary)
+            binary_features[binary] = features
+            binary_library_deps[binary] = binary_build_deps + [library]
+        rust_library(
+            name = library,
+            crate_name = crate_name,
+            crate_features = features,
+            aliases = crate_aliases(crate_data, RESOLVED_PLATFORMS),
+            deps = all_crate_deps() + binary_build_deps + deps_extra,
+            compile_data = compile_data,
+            data = lib_data_extra,
+            srcs = lib_srcs,
+            edition = crate_edition,
+            rustc_flags = rustc_flags_extra,
+            rustc_env = rustc_env,
+            rustc_env_files = rustc_env_files,
+            visibility = ["//visibility:private"],
+        )
+
     sanitized_binaries = []
     cargo_env = {}
     cargo_env_runfiles = {}
     for binary, main in binaries.items():
-        #binary = binary.replace("-", "_")
-        sanitized_binaries.append(binary)
-        cargo_env_runfiles[":" + binary] = "CARGO_BIN_EXE_" + binary
-        cargo_env["CARGO_BIN_EXE_" + binary] = "$(rlocationpath :%s)" % binary
+        # Cargo library and binary names can share one spelling; Bazel labels cannot.
+        binary_target = binary + "-bin" if lib_srcs and binary == name else binary
+        integration_binary = integration_binary_overrides.get(binary, ":" + binary_target)
+        sanitized_binaries.append(integration_binary_overrides.get(binary, binary_target))
+        cargo_env_runfiles[integration_binary] = "CARGO_BIN_EXE_" + binary
+        cargo_env["CARGO_BIN_EXE_" + binary] = "$(rlocationpath %s)" % integration_binary
         rust_binary(
-            name = binary,
+            name = binary_target,
             crate_name = binary.replace("-", "_"),
             crate_root = main,
+            crate_features = binary_features.get(binary, crate_features),
             aliases = crate_aliases(crate_data, RESOLVED_PLATFORMS),
-            deps = all_crate_deps() + maybe_deps + deps_extra,
+            deps = all_crate_deps() + binary_library_deps.get(binary, maybe_deps) + deps_extra,
             edition = crate_edition,
             # Keep per-binary Cargo link behavior scoped to the matching
             # generated rust_binary instead of leaking it to sibling binaries.
@@ -476,8 +541,8 @@ def codex_rust_crate(
         # sharding while Clippy can still discover the underlying test crate.
         rust_test(
             name = binary_unit_test_binary,
-            crate = ":" + binary,
-            crate_features = crate_features,
+            crate = ":" + binary_target,
+            crate_features = binary_features.get(binary, crate_features),
             aliases = crate_aliases(crate_data, RESOLVED_PLATFORMS, normal_dev = True),
             deps = all_crate_deps(normal_dev = True),
             rustc_flags = rustc_flags_extra + WINDOWS_RUSTC_LINK_FLAGS + [
@@ -485,7 +550,7 @@ def codex_rust_crate(
                 "--remap-path-prefix=codex-rs=",
             ],
             rustc_env = rustc_env,
-            data = test_data_extra + windows_test_data,
+            data = test_data_extra + windows_test_data + unit_test_extra_binaries,
             tags = test_tags + ["manual"],
         )
 
@@ -501,6 +566,7 @@ def codex_rust_crate(
         workspace_root_test(
             name = binary_unit_test_name,
             env = test_env,
+            runfile_env = unit_test_cargo_env_runfiles,
             test_bin = ":" + binary_unit_test_binary,
             workspace_root_marker = "//codex-rs/utils/cargo-bin:repo_root.marker",
             target_compatible_with = binary_test_target_compatible_with,
@@ -607,6 +673,7 @@ def codex_rust_crate(
             rust_test(
                 name = integration_test_binary,
                 crate_name = test_crate_name,
+                crate_features = crate_features,
                 crate_root = test,
                 srcs = [test],
                 data = native.glob(["tests/**"], allow_empty = True) + integration_test_binaries + integration_test_data_extra,
@@ -648,6 +715,7 @@ def codex_rust_crate(
             rust_test(
                 name = test_name,
                 crate_name = test_crate_name,
+                crate_features = crate_features,
                 crate_root = test,
                 srcs = [test],
                 data = native.glob(["tests/**"], allow_empty = True) + integration_test_binaries + integration_test_data_extra,
@@ -723,6 +791,7 @@ def codex_rust_crate(
         rust_test(
             name = windows_cross_test_binary,
             crate_name = test_crate_name,
+            crate_features = crate_features,
             crate_root = test,
             srcs = [test],
             data = native.glob(["tests/**"], allow_empty = True) + integration_test_binaries + integration_test_data_extra,

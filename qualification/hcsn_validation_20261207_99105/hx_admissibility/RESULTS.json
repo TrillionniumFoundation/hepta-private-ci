@@ -1,0 +1,4031 @@
+{
+  "source_sha256": "590f64bd6d40109f9a33721cd57759ae6b3ef9722d2784f092a27bc8c8662ab7",
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "seed": 2026120799105,
+  "baseline": {
+    "parameters": {
+      "rate": 0.08,
+      "dividend": 0.02,
+      "volatility": 0.23,
+      "premium": 0.01,
+      "maturity": 1.0,
+      "tax": 0.27,
+      "recovery": 0.6,
+      "annual_coupon": 6.39,
+      "aggregate_face": 61.68
+    },
+    "boundary": 67.44151539060368,
+    "boundary_cashflow": -24.53096045782572,
+    "right_second_log_margin_derivative": 927.4465201446396,
+    "recovery_payoff": 40.46490923436221,
+    "face_payoff": 61.68,
+    "coupon_perpetuity": 71.0,
+    "recovery_face_slack": 21.21509076563779,
+    "recovery_perpetuity_slack": 30.53509076563779,
+    "status": "admitted_monotone_payoff",
+    "reason": "Recovery does not exceed either face payoff or coupon perpetuity; the monotone-reward verification applies."
+  },
+  "baseline_regression": [
+    {
+      "log_margin": 0.0001,
+      "equity": 4.636394342897764e-06,
+      "green_quadrature": 4.636394748680495e-06,
+      "equity_absolute_discrepancy": 4.057827309572864e-13,
+      "analytic_margin_derivative": 0.09271951718801284,
+      "finite_difference_derivative": 0.09271944863601239,
+      "derivative_scaled_discrepancy": 6.273522104519993e-08
+    },
+    {
+      "log_margin": 0.001,
+      "equity": 0.00046288607775994944,
+      "green_quadrature": 0.00046288607801311943,
+      "equity_absolute_discrepancy": 2.531699893129624e-13,
+      "analytic_margin_derivative": 0.9249357186356345,
+      "finite_difference_derivative": 0.9249356371274956,
+      "derivative_scaled_discrepancy": 4.23433043066616e-08
+    },
+    {
+      "log_margin": 0.01,
+      "equity": 0.04554183323463984,
+      "green_quadrature": 0.04554183323444416,
+      "equity_absolute_discrepancy": 1.9567680809018384e-13,
+      "analytic_margin_derivative": 9.026059209642911,
+      "finite_difference_derivative": 9.026059138570254,
+      "derivative_scaled_discrepancy": 7.088792875328761e-09
+    },
+    {
+      "log_margin": 0.1,
+      "equity": 3.872219899613279,
+      "green_quadrature": 3.8722198996130732,
+      "equity_absolute_discrepancy": 2.05613304160579e-13,
+      "analytic_margin_derivative": 70.50707904118968,
+      "finite_difference_derivative": 70.5070789708495,
+      "derivative_scaled_discrepancy": 9.836813231603769e-10
+    },
+    {
+      "log_margin": 0.5,
+      "equity": 51.27080051233747,
+      "green_quadrature": 51.27080051233746,
+      "equity_absolute_discrepancy": 1.4210854715202004e-14,
+      "analytic_margin_derivative": 138.9674888669986,
+      "finite_difference_derivative": 138.96748886743637,
+      "derivative_scaled_discrepancy": 3.1277234013428973e-12
+    },
+    {
+      "log_margin": 1.0,
+      "equity": 131.65534981571864,
+      "green_quadrature": 131.65534981571867,
+      "equity_absolute_discrepancy": 2.842170943040401e-14,
+      "analytic_margin_derivative": 191.74517720742293,
+      "finite_difference_derivative": 191.74517721296522,
+      "derivative_scaled_discrepancy": 2.875449473053897e-11
+    },
+    {
+      "log_margin": 2.0,
+      "equity": 449.76520943383144,
+      "green_quadrature": 449.7652094338315,
+      "equity_absolute_discrepancy": 5.684341886080802e-14,
+      "analytic_margin_derivative": 499.0305096724313,
+      "finite_difference_derivative": 499.0305096896463,
+      "derivative_scaled_discrepancy": 3.442784435264626e-11
+    }
+  ],
+  "counterexample": {
+    "assessment": {
+      "parameters": {
+        "rate": 0.05,
+        "dividend": 0.05,
+        "volatility": 0.1,
+        "premium": 0.2,
+        "maturity": 0.1,
+        "tax": 0.25,
+        "recovery": 0.4,
+        "annual_coupon": 1.0,
+        "aggregate_face": 40.0
+      },
+      "boundary": 105.42438287257728,
+      "boundary_cashflow": 26.218750633937987,
+      "right_second_log_margin_derivative": -5243.750126787596,
+      "recovery_payoff": 421.69753149030913,
+      "face_payoff": 400.0,
+      "coupon_perpetuity": 40.0,
+      "recovery_face_slack": -21.69753149030913,
+      "recovery_perpetuity_slack": -381.69753149030913,
+      "status": "rejected_local_qvi",
+      "reason": "Positive boundary cash flow makes smooth-fit equity negative immediately above the boundary."
+    },
+    "observations": [
+      {
+        "log_margin": 0.0001,
+        "legacy_equity": -2.61866066264574e-05,
+        "green_quadrature": -2.6186605188043e-05
+      },
+      {
+        "log_margin": 0.001,
+        "legacy_equity": -0.0025898601808628787,
+        "green_quadrature": -0.002589860180402692
+      },
+      {
+        "log_margin": 0.01,
+        "legacy_equity": -0.23148936328259706,
+        "green_quadrature": -0.23148936328275216
+      },
+      {
+        "log_margin": 0.1,
+        "legacy_equity": -7.612793867694781,
+        "green_quadrature": -7.612793867695082
+      }
+    ],
+    "versioned_wrapper_rejected": true
+  },
+  "random_domain_scan": {
+    "attempted": 1000,
+    "legacy_constructor_failures": 76,
+    "statuses": {
+      "admitted_monotone_payoff": 498,
+      "outside_proved_domain": 381,
+      "rejected_local_qvi": 45
+    },
+    "admitted_parameter_count": 498,
+    "admitted_minimum_grid_equity": 4.3349967234014205e-07,
+    "admitted_minimum_grid_bond_increment": -3.410605131648481e-13,
+    "minimum_legacy_equity_at_margin_001": -0.002155212257542024,
+    "examples": [
+      {
+        "parameters": {
+          "rate": 0.0636164348736602,
+          "dividend": 0.29190660271511437,
+          "volatility": 0.4497524123093877,
+          "premium": 0.00927768954166844,
+          "maturity": 0.5994143920269555,
+          "tax": 0.40794900472172707,
+          "recovery": 0.8042049068138858,
+          "annual_coupon": 16.351170947905246,
+          "aggregate_face": 1.1168108723707308
+        },
+        "boundary": 1.9744754506517241,
+        "boundary_cashflow": -8.318477620869526,
+        "right_second_log_margin_derivative": 82.24828393261714,
+        "recovery_payoff": 2.6490569244227764,
+        "face_payoff": 1.863169932563962,
+        "coupon_perpetuity": 374.2218738634985,
+        "recovery_face_slack": -0.7858869918588145,
+        "recovery_perpetuity_slack": 371.5728169390757,
+        "status": "outside_proved_domain",
+        "reason": "The sufficient payoff ordering is not satisfied; this alone does not prove that the model is invalid."
+      },
+      {
+        "parameters": {
+          "rate": 0.1304789124307657,
+          "dividend": 0.03260787093419616,
+          "volatility": 0.494183431951798,
+          "premium": 0.01804381090648723,
+          "maturity": 3.3813714402963235,
+          "tax": 0.1598672681214617,
+          "recovery": 0.348352176045715,
+          "annual_coupon": 0.33224327447138796,
+          "aggregate_face": 31.969131118898165
+        },
+        "boundary": 21.331160992431403,
+        "boundary_cashflow": -6.8404943869128285,
+        "right_second_log_margin_derivative": 56.01974457686431,
+        "recovery_payoff": 2.197556961870999,
+        "face_payoff": 9.454486643471673,
+        "coupon_perpetuity": 0.6615617909762563,
+        "recovery_face_slack": 7.256929681600674,
+        "recovery_perpetuity_slack": -1.5359951708947426,
+        "status": "outside_proved_domain",
+        "reason": "The sufficient payoff ordering is not satisfied; this alone does not prove that the model is invalid."
+      },
+      {
+        "parameters": {
+          "rate": 0.23011493477854236,
+          "dividend": 0.052949915761998,
+          "volatility": 0.6267621845629854,
+          "premium": 0.15739615227458664,
+          "maturity": 0.45465570720710774,
+          "tax": 0.41947431650178435,
+          "recovery": 0.17852972187405347,
+          "annual_coupon": 0.2035960052882219,
+          "aggregate_face": 3.0795797906348987
+        },
+        "boundary": 4.86220393774568,
+        "boundary_cashflow": -4.724929706024964,
+        "right_second_log_margin_derivative": 24.055798440665317,
+        "recovery_payoff": 1.9092423188371968,
+        "face_payoff": 6.773432603655998,
+        "coupon_perpetuity": 1.1555865353375796,
+        "recovery_face_slack": 4.864190284818801,
+        "recovery_perpetuity_slack": -0.7536557834996171,
+        "status": "outside_proved_domain",
+        "reason": "The sufficient payoff ordering is not satisfied; this alone does not prove that the model is invalid."
+      },
+      {
+        "parameters": {
+          "rate": 0.3679846282051229,
+          "dividend": 0.03255929422092504,
+          "volatility": 0.7498623292168943,
+          "premium": 0.5487436504220644,
+          "maturity": 5.916967023934901,
+          "tax": 0.5075287705817803,
+          "recovery": 0.4433378476858101,
+          "annual_coupon": 3.6168643973243726,
+          "aggregate_face": 55.191077564207184
+        },
+        "boundary": 15.449469993274821,
+        "boundary_cashflow": -9.448198470461907,
+        "right_second_log_margin_derivative": 33.60593090883593,
+        "recovery_payoff": 1.1575752825727297,
+        "face_payoff": 9.327595935713703,
+        "coupon_perpetuity": 0.6667951761379205,
+        "recovery_face_slack": 8.170020653140973,
+        "recovery_perpetuity_slack": -0.4907801064348092,
+        "status": "outside_proved_domain",
+        "reason": "The sufficient payoff ordering is not satisfied; this alone does not prove that the model is invalid."
+      },
+      {
+        "parameters": {
+          "rate": 0.265185145298931,
+          "dividend": 0.032511600994655505,
+          "volatility": 0.14373785615087073,
+          "premium": 0.7705623558241693,
+          "maturity": 8.456131656786274,
+          "tax": 0.594509800769531,
+          "recovery": 0.7699662476623357,
+          "annual_coupon": 0.7007200649160935,
+          "aggregate_face": 38.98285378841128
+        },
+        "boundary": 17.15599388302684,
+        "boundary_cashflow": -2.774251375919799,
+        "right_second_log_margin_derivative": 268.5551465993249,
+        "recovery_payoff": 1.5621251857439034,
+        "face_payoff": 4.610010270727808,
+        "coupon_perpetuity": 0.0800053304495672,
+        "recovery_face_slack": 3.0478850849839048,
+        "recovery_perpetuity_slack": -1.4821198552943362,
+        "status": "outside_proved_domain",
+        "reason": "The sufficient payoff ordering is not satisfied; this alone does not prove that the model is invalid."
+      },
+      {
+        "parameters": {
+          "rate": 0.05217648765106822,
+          "dividend": 0.19702698352752923,
+          "volatility": 0.19480849989979399,
+          "premium": 0.00014403621070551724,
+          "maturity": 0.10911361104301819,
+          "tax": 0.08718541296184214,
+          "recovery": 0.7783869311299485,
+          "annual_coupon": 13.989693140257144,
+          "aggregate_face": 5.477396010300109
+        },
+        "boundary": 7.439246351185479,
+        "boundary_cashflow": -8.433713233308758,
+        "right_second_log_margin_derivative": 444.46034728853107,
+        "recovery_payoff": 53.06956741570926,
+        "face_payoff": 50.1990169506959,
+        "coupon_perpetuity": 2450.513932426983,
+        "recovery_face_slack": -2.870550465013359,
+        "recovery_perpetuity_slack": 2397.444365011274,
+        "status": "outside_proved_domain",
+        "reason": "The sufficient payoff ordering is not satisfied; this alone does not prove that the model is invalid."
+      },
+      {
+        "parameters": {
+          "rate": 0.06043658672718817,
+          "dividend": 0.03734264768387161,
+          "volatility": 0.33680533290749165,
+          "premium": 0.0002429783538627956,
+          "maturity": 0.11565347833651553,
+          "tax": 0.1393061821780707,
+          "recovery": 0.9262666085063498,
+          "annual_coupon": 0.13151146743252007,
+          "aggregate_face": 3.5438701520739118
+        },
+        "boundary": 3.508320545137547,
+        "boundary_cashflow": -2.526246239692078,
+        "right_second_log_margin_derivative": 44.53974814274491,
+        "recovery_payoff": 28.098075558456316,
+        "face_payoff": 30.642140669235694,
+        "coupon_perpetuity": 18.739692725152963,
+        "recovery_face_slack": 2.5440651107793784,
+        "recovery_perpetuity_slack": -9.358382833303352,
+        "status": "outside_proved_domain",
+        "reason": "The sufficient payoff ordering is not satisfied; this alone does not prove that the model is invalid."
+      },
+      {
+        "parameters": {
+          "rate": 0.011885862020706855,
+          "dividend": 0.3644264657913728,
+          "volatility": 0.2125036266191777,
+          "premium": 0.030095540421243783,
+          "maturity": 0.8390196040973479,
+          "tax": 0.10470539761568873,
+          "recovery": 0.5775653507295666,
+          "annual_coupon": 14.008472022804336,
+          "aggregate_face": 1.868529455720066
+        },
+        "boundary": 11.704931827922872,
+        "boundary_cashflow": -2.4457061215033367,
+        "right_second_log_margin_derivative": 108.3182347795117,
+        "recovery_payoff": 8.057455419927905,
+        "face_payoff": 2.2270390901417705,
+        "coupon_perpetuity": 397.7056089561659,
+        "recovery_face_slack": -5.830416329786134,
+        "recovery_perpetuity_slack": 389.648153536238,
+        "status": "outside_proved_domain",
+        "reason": "The sufficient payoff ordering is not satisfied; this alone does not prove that the model is invalid."
+      }
+    ]
+  },
+  "projection": {
+    "cases": 50,
+    "maximum_scaled_slsqp_objective_discrepancy": 1.2942517897895317e-15,
+    "maximum_target_jacobian_discrepancy": 1.099236257573466e-10,
+    "rows": [
+      {
+        "target": [
+          -4.532473968120371,
+          -28.977389184889233
+        ],
+        "projected": [
+          0.0001,
+          0.0001
+        ],
+        "boundary_coefficients": [
+          -0.4296302245328778,
+          2.646350327427753
+        ],
+        "active_constraints": [
+          0,
+          1
+        ],
+        "metric": [
+          1.0,
+          0.02
+        ],
+        "objective": 18.669062182844947,
+        "maximum_constraint_violation": 0.0,
+        "kkt_stationarity_max_abs": 0.0,
+        "minimum_active_multiplier": 0.5795497836977846,
+        "target_jacobian": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "guard": 1e-06,
+        "floor": 0.0001,
+        "actual_principal_guard": 0.11331195884205136,
+        "actual_coupon_guard": 0.7783279897105129,
+        "relative_guard_roundoff_allowance": 1.4210854715202004e-14,
+        "floor_roundoff_allowance": [
+          1.1368683772161604e-17,
+          1.1368683772161604e-17,
+          3.496985018455951e-17
+        ],
+        "assessment": {
+          "parameters": {
+            "rate": 0.05,
+            "dividend": 0.05,
+            "volatility": 0.1,
+            "premium": 0.2,
+            "maturity": 0.1,
+            "tax": 0.25,
+            "recovery": 0.4,
+            "annual_coupon": 0.0001,
+            "aggregate_face": 0.0001
+          },
+          "boundary": 0.00022167201028948713,
+          "boundary_cashflow": -0.000177228358327577,
+          "right_second_log_margin_derivative": 0.0354456716655154,
+          "recovery_payoff": 0.0008866880411579486,
+          "face_payoff": 0.001,
+          "coupon_perpetuity": 0.004,
+          "recovery_face_slack": 0.00011331195884205138,
+          "recovery_perpetuity_slack": 0.0031133119588420514,
+          "status": "admitted_monotone_payoff",
+          "reason": "Recovery does not exceed either face payoff or coupon perpetuity; the monotone-reward verification applies."
+        },
+        "slsqp_success": true,
+        "slsqp_scaled_objective_discrepancy": 0.0,
+        "jacobian_active_set_stable": true,
+        "jacobian_max_abs_discrepancy": 0.0
+      },
+      {
+        "target": [
+          -18.733559151651505,
+          33.36672908906864
+        ],
+        "projected": [
+          0.0001,
+          0.0016600864129151412
+        ],
+        "boundary_coefficients": [
+          -0.509772299935441,
+          1.1462217961606864
+        ],
+        "active_constraints": [
+          0,
+          4
+        ],
+        "metric": [
+          1.0,
+          0.02
+        ],
+        "objective": 186.60727090064785,
+        "maximum_constraint_violation": 2.0036028380923894e-21,
+        "kkt_stationarity_max_abs": 0.0,
+        "minimum_active_multiplier": 7.655879608194523,
+        "target_jacobian": [
+          [
+            0.0,
+            -2.5705872931302668e-17
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "guard": 1e-06,
+        "floor": 0.0001,
+        "actual_principal_guard": 0.3306914680128781,
+        "actual_coupon_guard": 9.99999999806711e-07,
+        "relative_guard_roundoff_allowance": 1.4210854715202004e-14,
+        "floor_roundoff_allowance": [
+          1.1368683772161604e-17,
+          1.8872997462894332e-16,
+          2.2212185058232175e-16
+        ],
+        "assessment": {
+          "parameters": {
+            "rate": 0.08,
+            "dividend": 0.02,
+            "volatility": 0.23,
+            "premium": 0.01,
+            "maturity": 1.0,
+            "tax": 0.27,
+            "recovery": 0.6,
+            "annual_coupon": 0.0001,
+            "aggregate_face": 0.0016600864129151412
+          },
+          "boundary": 0.0018518500000000004,
+          "boundary_cashflow": -0.0005849394129151409,
+          "right_second_log_margin_derivative": 0.02211491164140419,
+          "recovery_payoff": 0.0011111100000000002,
+          "face_payoff": 0.0016600864129151412,
+          "coupon_perpetuity": 0.0011111111111111111,
+          "recovery_face_slack": 0.000548976412915141,
+          "recovery_perpetuity_slack": 1.111111110887672e-09,
+          "status": "admitted_monotone_payoff",
+          "reason": "Recovery does not exceed either face payoff or coupon perpetuity; the monotone-reward verification applies."
+        },
+        "slsqp_success": true,
+        "slsqp_scaled_objective_discrepancy": 0.0,
+        "jacobian_active_set_stable": true,
+        "jacobian_max_abs_discrepancy": 2.5705872931302668e-17
+      },
+      {
+        "target": [
+          3.015052749740914,
+          95.64718159878107
+        ],
+        "projected": [
+          7.361821291446382,
+          21.611204853397027
+        ],
+        "boundary_coefficients": [
+          -0.4296302245328778,
+          2.646350327427753
+        ],
+        "active_constraints": [
+          3
+        ],
+        "metric": [
+          1.0,
+          0.02
+        ],
+        "objective": 64.26045690401061,
+        "maximum_constraint_violation": -4.9505053957699477e-17,
+        "kkt_stationarity_max_abs": 2.6645352591003757e-15,
+        "minimum_active_multiplier": 4.5920504239628634,
+        "target_jacobian": [
+          [
+            0.8529858200091551,
+            0.050080137953576825
+          ],
+          [
+            2.5040068976788414,
+            0.14701417999084487
+          ]
+        ],
+        "guard": 1e-06,
+        "floor": 0.0001,
+        "actual_principal_guard": 1.0000000000287557e-06,
+        "actual_coupon_guard": 0.26610609023809206,
+        "relative_guard_roundoff_allowance": 1.4210854715202004e-14,
+        "floor_roundoff_allowance": [
+          8.369421824962025e-13,
+          2.4569095391367485e-12,
+          6.861419021141784e-12
+        ],
+        "assessment": {
+          "parameters": {
+            "rate": 0.05,
+            "dividend": 0.05,
+            "volatility": 0.1,
+            "premium": 0.2,
+            "maturity": 0.1,
+            "tax": 0.25,
+            "recovery": 0.4,
+            "annual_coupon": 7.361821291446382,
+            "aggregate_face": 21.611204853397027
+          },
+          "boundary": 54.02795810548043,
+          "boundary_cashflow": -2.8201841753592873,
+          "right_second_log_margin_derivative": 564.0368350718574,
+          "recovery_payoff": 216.11183242192172,
+          "face_payoff": 216.11204853397027,
+          "coupon_perpetuity": 294.47285165785524,
+          "recovery_face_slack": 0.00021611204854821153,
+          "recovery_perpetuity_slack": 78.36101923593353,
+          "status": "admitted_monotone_payoff",
+          "reason": "Recovery does not exceed either face payoff or coupon perpetuity; the monotone-reward verification applies."
+        },
+        "slsqp_success": true,
+        "slsqp_scaled_objective_discrepancy": 0.0,
+        "jacobian_active_set_stable": true,
+        "jacobian_max_abs_discrepancy": 3.886935218133658e-11
+      },
+      {
+        "target": [
+          6.138561023006435,
+          19.66086472770556
+        ],
+        "projected": [
+          6.138561023006435,
+          19.66086472770556
+        ],
+        "boundary_coefficients": [
+          -0.509772299935441,
+          1.1462217961606864
+        ],
+        "active_constraints": [],
+        "metric": [
+          1.0,
+          0.02
+        ],
+        "objective": 0.0,
+        "maximum_constraint_violation": -4.945269165496425,
+        "kkt_stationarity_max_abs": 0.0,
+        "minimum_active_multiplier": null,
+        "target_jacobian": [
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "guard": 1e-06,
+        "floor": 0.0001,
+        "actual_principal_guard": 0.4077642998909232,
+        "actual_coupon_guard": 0.8292844308493352,
+        "relative_guard_roundoff_allowance": 1.4210854715202004e-14,
+        "floor_roundoff_allowance": [
+          6.978735908667699e-13,
+          2.2351815377653067e-12,
+          2.917770422442913e-12
+        ],
+        "assessment": {
+          "parameters": {
+            "rate": 0.08,
+            "dividend": 0.02,
+            "volatility": 0.23,
+            "premium": 0.01,
+            "maturity": 1.0,
+            "tax": 0.27,
+            "recovery": 0.6,
+            "annual_coupon": 6.138561023006435,
+            "aggregate_face": 19.66086472770556
+          },
+          "boundary": 19.406443311270927,
+          "boundary_cashflow": -12.110019421512284,
+          "right_second_log_margin_derivative": 457.84572482088026,
+          "recovery_payoff": 11.643865986762556,
+          "face_payoff": 19.66086472770556,
+          "coupon_perpetuity": 68.20623358896039,
+          "recovery_face_slack": 8.016998740943006,
+          "recovery_perpetuity_slack": 56.56236760219783,
+          "status": "admitted_monotone_payoff",
+          "reason": "Recovery does not exceed either face payoff or coupon perpetuity; the monotone-reward verification applies."
+        },
+        "slsqp_success": true,
+        "slsqp_scaled_objective_discrepancy": 0.0,
+        "jacobian_active_set_stable": true,
+        "jacobian_max_abs_discrepancy": 2.3305801732931286e-12
+      },
+      {
+        "target": [
+          -23.52659298163974,
+          82.97319422736598
+        ],
+        "projected": [
+          0.0001,
+          0.00029355785746262066
+        ],
+        "boundary_coefficients": [
+          -0.4296302245328778,
+          2.646350327427753
+        ],
+        "active_constraints": [
+          0,
+          3
+        ],
+        "metric": [
+          1.0,
+          0.02
+        ],
+        "objective": 345.5976637812896,
+        "maximum_constraint_violation": 5.286669433600904e-21,
+        "kkt_stationarity_max_abs": 2.220446049250313e-16,
+        "minimum_active_multiplier": 5.14635938426517,
+        "target_jacobian": [
+          [
+            0.0,
+            3.145191672509153e-18
+          ],
+          [
+            0.0,
+            1.1102230246251565e-16
+          ]
+        ],
+        "guard": 1e-06,
+        "floor": 0.0001,
+        "actual_principal_guard": 9.999999995846665e-07,
+        "actual_coupon_guard": 0.26610609023809173,
+        "relative_guard_roundoff_allowance": 1.4210854715202004e-14,
+        "floor_roundoff_allowance": [
+          1.1368683772161604e-17,
+          3.3373664503258245e-17,
+          9.32027381473385e-17
+        ],
+        "assessment": {
+          "parameters": {
+            "rate": 0.05,
+            "dividend": 0.05,
+            "volatility": 0.1,
+            "premium": 0.2,
+            "maturity": 0.1,
+            "tax": 0.25,
+            "recovery": 0.4,
+            "annual_coupon": 0.0001,
+            "aggregate_face": 0.00029355785746262066
+          },
+          "boundary": 0.0007338939097619083,
+          "boundary_cashflow": -3.83082400904778e-05,
+          "right_second_log_margin_derivative": 0.007661648018095558,
+          "recovery_payoff": 0.002935575639047633,
+          "face_payoff": 0.0029355785746262063,
+          "coupon_perpetuity": 0.004,
+          "recovery_face_slack": 2.9355785731953465e-09,
+          "recovery_perpetuity_slack": 0.001064424360952367,
+          "status": "admitted_monotone_payoff",
+          "reason": "Recovery does not exceed either face payoff or coupon perpetuity; the monotone-reward verification applies."
+        },
+        "slsqp_success": true,
+        "slsqp_scaled_objective_discrepancy": 0.0,
+        "jacobian_active_set_stable": true,
+        "jacobian_max_abs_discrepancy": 1.1102230246251565e-16
+      },
+      {
+        "target": [
+          3.5984860161467376,
+          -5.532494142028824
+        ],
+        "projected": [
+          3.53528940905743,
+          1.5723768462870449
+        ],
+        "boundary_coefficients": [
+          -0.509772299935441,
+          1.1462217961606864
+        ],
+        "active_constraints": [
+          2
+        ],
+        "metric": [
+          1.0,
+          0.02
+        ],
+        "objective": 0.5067888231799254,
+        "maximum_constraint_violation": -1.285592726024687e-16,
+        "kkt_stationarity_max_abs": 6.938893903907228e-17,
+        "minimum_active_multiplier": 0.15551684105538327,
+        "target_jacobian": [
+          [
+            0.9960596890016826,
+            0.008859779847777131
+          ],
+          [
+            0.4429889923888566,
+            0.003940310998317487
+          ]
+        ],
+        "guard": 1e-06,
+        "floor": 0.0001,
+        "actual_principal_guard": 0.9999618412086511,
+        "actual_coupon_guard": 0.9999984725437226,
+        "relative_guard_roundoff_allowance": 1.4210854715202004e-14,
+        "floor_roundoff_allowance": [
+          4.0191587334645986e-13,
+          1.7875855136106166e-13,
+          4.0978252695654467e-13
+        ],
+        "assessment": {
+          "parameters": {
+            "rate": 0.08,
+            "dividend": 0.02,
+            "volatility": 0.23,
+            "premium": 0.01,
+            "maturity": 1.0,
+            "tax": 0.27,
+            "recovery": 0.6,
+            "annual_coupon": 3.53528940905743,
+            "aggregate_face": 1.5723768462870449
+          },
+          "boundary": 9.999999999909098e-05,
+          "boundary_cashflow": -4.153076114898969,
+          "right_second_log_margin_derivative": 157.0161102041198,
+          "recovery_payoff": 5.999999999945459e-05,
+          "face_payoff": 1.5723768462870449,
+          "coupon_perpetuity": 39.280993433971446,
+          "recovery_face_slack": 1.5723168462870454,
+          "recovery_perpetuity_slack": 39.28093343397145,
+          "status": "admitted_monotone_payoff",
+          "reason": "Recovery does not exceed either face payoff or coupon perpetuity; the monotone-reward verification applies."
+        },
+        "slsqp_success": true,
+        "slsqp_scaled_objective_discrepancy": 0.0,
+        "jacobian_active_set_stable": true,
+        "jacobian_max_abs_discrepancy": 2.942091015256665e-12
+      },
+      {
+        "target": [
+          -1.5465801623061077,
+          62.70813856464768
+        ],
+        "projected": [
+          1.8212212821750027,
+          5.346338175606206
+        ],
+        "boundary_coefficients": [
+          -0.4296302245328778,
+          2.646350327427753
+        ],
+        "active_constraints": [
+          3
+        ],
+        "metric": [
+          1.0,
+          0.02
+        ],
+        "objective": 38.57480472344692,
+        "maximum_constraint_violation": 2.2714083059852546e-18,
+        "kkt_stationarity_max_abs": 3.552713678800501e-15,
+        "minimum_active_multiplier": 3.557841624777293,
+        "target_jacobian": [
+          [
+            0.8529858200091551,
+            0.050080137953576825
+          ],
+          [
+            2.5040068976788414,
+            0.14701417999084487
+          ]
+        ],
+        "guard": 1e-06,
+        "floor": 0.0001,
+        "actual_principal_guard": 1.0000000004728449e-06,
+        "actual_coupon_guard": 0.2661060902380925,
+        "relative_guard_roundoff_allowance": 1.4210854715202004e-14,
+        "floor_roundoff_allowance": [
+          2.07048888361783e-13,
+          6.078082805750235e-13,
+          1.6974281027091685e-12
+        ],
+        "assessment": {
+          "parameters": {
+            "rate": 0.05,
+            "dividend": 0.05,
+            "volatility": 0.1,
+            "premium": 0.2,
+            "maturity": 0.1,
+            "tax": 0.25,
+            "recovery": 0.4,
+            "annual_coupon": 1.8212212821750027,
+            "aggregate_face": 5.346338175606206
+          },
+          "boundary": 13.365832073170068,
+          "boundary_cashflow": -0.6976778213545387,
+          "right_second_log_margin_derivative": 139.5355642709077,
+          "recovery_payoff": 53.46332829268027,
+          "face_payoff": 53.46338175606206,
+          "coupon_perpetuity": 72.8488512870001,
+          "recovery_face_slack": 5.34633817892427e-05,
+          "recovery_perpetuity_slack": 19.385522994319828,
+          "status": "admitted_monotone_payoff",
+          "reason": "Recovery does not exceed either face payoff or coupon perpetuity; the monotone-reward verification applies."
+        },
+        "slsqp_success": true,
+        "slsqp_scaled_objective_discrepancy": 0.0,
+        "jacobian_active_set_stable": true,
+        "jacobian_max_abs_discrepancy": 8.974598841859915e-12
+      },
+      {
+        "target": [
+          -26.81362731539426,
+          62.86005440526007
+        ],
+        "projected": [
+          0.0001,
+          0.0016600864129151412
+        ],
+        "boundary_coefficients": [
+          -0.509772299935441,
+          1.1462217961606864
+        ],
+        "active_constraints": [
+          0,
+          4
+        ],
+        "metric": [
+          1.0,
+          0.02
+        ],
+        "objective": 398.9997636355969,
+        "maximum_constraint_violation": 2.0036028380923894e-21,
+        "kkt_stationarity_max_abs": 0.0,
+        "minimum_active_multiplier": 5.943654046118167,
+        "target_jacobian": [
+          [
+            0.0,
+            -2.5705872931302668e-17
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "guard": 1e-06,
+        "floor": 0.0001,
+        "actual_principal_guard": 0.3306914680128781,
+        "actual_coupon_guard": 9.99999999806711e-07,
+        "relative_guard_roundoff_allowance": 1.4210854715202004e-14,
+        "floor_roundoff_allowance": [
+          1.1368683772161604e-17,
+          1.8872997462894332e-16,
+          2.2212185058232175e-16
+        ],
+        "assessment": {
+          "parameters": {
+            "rate": 0.08,
+            "dividend": 0.02,
+            "volatility": 0.23,
+            "premium": 0.01,
+            "maturity": 1.0,
+            "tax": 0.27,
+            "recovery": 0.6,
+            "annual_coupon": 0.0001,
+            "aggregate_face": 0.0016600864129151412
+          },
+          "boundary": 0.0018518500000000004,
+          "boundary_cashflow": -0.0005849394129151409,
+          "right_second_log_margin_derivative": 0.02211491164140419,
+          "recovery_payoff": 0.0011111100000000002,
+          "face_payoff": 0.0016600864129151412,
+          "coupon_perpetuity": 0.0011111111111111111,
+          "recovery_face_slack": 0.000548976412915141,
+          "recovery_perpetuity_slack": 1.111111110887672e-09,
+          "status": "admitted_monotone_payoff",
+          "reason": "Recovery does not exceed either face payoff or coupon perpetuity; the monotone-reward verification applies."
+        },
+        "slsqp_success": true,
+        "slsqp_scaled_objective_discrepancy": 9.947604178790214e-16,
+        "jacobian_active_set_stable": true,
+        "jacobian_max_abs_discrepancy": 2.5705872931302668e-17
+      },
+      {
+        "target": [
+          65.38095763196142,
+          29.68809581082126
+        ],
+        "projected": [
+          65.38095763196142,
+          29.68809581082126
+        ],
+        "boundary_coefficients": [
+          -0.4296302245328778,
+          2.646350327427753
+        ],
+        "active_constraints": [],
+        "metric": [
+          1.0,
+          0.02
+        ],
+        "objective": 0.0,
+        "maximum_constraint_violation": -18.827078520056265,
+        "kkt_stationarity_max_abs": 0.0,
+        "minimum_active_multiplier": null,
+        "target_jacobian": [
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "guard": 1e-06,
+        "floor": 0.0001,
+        "actual_principal_guard": 0.3199231519095207,
+        "actual_coupon_guard": 0.9227979087638756,
+        "relative_guard_roundoff_allowance": 1.4210854715202004e-14,
+        "floor_roundoff_allowance": [
+          7.432954320388651e-12,
+          3.3751457307086252e-12,
+          1.2125239843188353e-11
+        ],
+        "assessment": {
+          "parameters": {
+            "rate": 0.05,
+            "dividend": 0.05,
+            "volatility": 0.1,
+            "premium": 0.2,
+            "maturity": 0.1,
+            "tax": 0.25,
+            "recovery": 0.4,
+            "annual_coupon": 65.38095763196142,
+            "aggregate_face": 29.68809581082126
+          },
+          "boundary": 50.4754665620787,
+          "boundary_cashflow": -141.49103675576484,
+          "right_second_log_margin_derivative": 28298.207351152963,
+          "recovery_payoff": 201.90186624831483,
+          "face_payoff": 296.88095810821255,
+          "coupon_perpetuity": 2615.2383052784567,
+          "recovery_face_slack": 94.97909185989772,
+          "recovery_perpetuity_slack": 2413.3364390301417,
+          "status": "admitted_monotone_payoff",
+          "reason": "Recovery does not exceed either face payoff or coupon perpetuity; the monotone-reward verification applies."
+        },
+        "slsqp_success": true,
+        "slsqp_scaled_objective_discrepancy": 0.0,
+        "jacobian_active_set_stable": true,
+        "jacobian_max_abs_discrepancy": 3.319655661471188e-11
+      },
+      {
+        "target": [
+          -7.855498977404844,
+          48.70557120383934
+        ],
+        "projected": [
+          1.27700879667746,
+          21.199449525373648
+        ],
+        "boundary_coefficients": [
+          -0.509772299935441,
+          1.1462217961606864
+        ],
+        "active_constraints": [
+          4
+        ],
+        "metric": [
+          1.0,
+          0.02
+        ],
+        "objective": 49.26721641974247,
+        "maximum_constraint_violation": -1.0866996964788124e-16,
+        "kkt_stationarity_max_abs": 1.7763568394002505e-15,
+        "minimum_active_multiplier": 9.149061860955467,
+        "target_jacobian": [
+          [
+            0.15356798795869853,
+            0.05098722605379029
+          ],
+          [
+            2.5493613026895146,
+            0.8464320120413015
+          ]
+        ],
+        "guard": 1e-06,
+        "floor": 0.0001,
+        "actual_principal_guard": 0.3306914680128782,
+        "actual_coupon_guard": 1.0000000002508003e-06,
+        "relative_guard_roundoff_allowance": 1.4210854715202004e-14,
+        "floor_roundoff_allowance": [
+          1.4517909183694655e-13,
+          2.410098377978744e-12,
+          2.8365155712790116e-12
+        ],
+        "assessment": {
+          "parameters": {
+            "rate": 0.08,
+            "dividend": 0.02,
+            "volatility": 0.23,
+            "premium": 0.01,
+            "maturity": 1.0,
+            "tax": 0.27,
+            "recovery": 0.6,
+            "annual_coupon": 1.27700879667746,
+            "aggregate_face": 21.199449525373648
+          },
+          "boundary": 23.64828740127154,
+          "boundary_cashflow": -7.46972775815984,
+          "right_second_log_margin_derivative": 282.4093670381792,
+          "recovery_payoff": 14.188972440762923,
+          "face_payoff": 21.199449525373648,
+          "coupon_perpetuity": 14.188986629749555,
+          "recovery_face_slack": 7.010477084610725,
+          "recovery_perpetuity_slack": 1.4188986632746037e-05,
+          "status": "admitted_monotone_payoff",
+          "reason": "Recovery does not exceed either face payoff or coupon perpetuity; the monotone-reward verification applies."
+        },
+        "slsqp_success": true,
+        "slsqp_scaled_objective_discrepancy": 0.0,
+        "jacobian_active_set_stable": true,
+        "jacobian_max_abs_discrepancy": 3.0272562234756606e-11
+      },
+      {
+        "target": [
+          12.174250240278603,
+          50.43019228064083
+        ],
+        "projected": [
+          12.910013810640597,
+          37.898359940644966
+        ],
+        "boundary_coefficients": [
+          -0.4296302245328778,
+          2.646350327427753
+        ],
+        "active_constraints": [
+          3
+        ],
+        "metric": [
+          1.0,
+          0.02
+        ],
+        "objective": 1.8411422337135774,
+        "maximum_constraint_violation": 1.0546370265277028e-16,
+        "kkt_stationarity_max_abs": 1.2212453270876722e-15,
+        "minimum_active_multiplier": 0.7772816479185227,
+        "target_jacobian": [
+          [
+            0.8529858200091551,
+            0.050080137953576825
+          ],
+          [
+            2.5040068976788414,
+            0.14701417999084487
+          ]
+        ],
+        "guard": 1e-06,
+        "floor": 0.0001,
+        "actual_principal_guard": 9.999999992515995e-07,
+        "actual_coupon_guard": 0.2661060902380915,
+        "relative_guard_roundoff_allowance": 1.4210854715202004e-14,
+        "floor_roundoff_allowance": [
+          1.4676986450741194e-12,
+          4.308544696487498e-12,
+          1.2032486366716593e-11
+        ],
+        "assessment": {
+          "parameters": {
+            "rate": 0.05,
+            "dividend": 0.05,
+            "volatility": 0.1,
+            "premium": 0.2,
+            "maturity": 0.1,
+            "tax": 0.25,
+            "recovery": 0.4,
+            "annual_coupon": 12.910013810640597,
+            "aggregate_face": 37.898359940644966
+          },
+          "boundary": 94.74580510571263,
+          "boundary_cashflow": -4.945599086293953,
+          "right_second_log_margin_derivative": 989.1198172587904,
+          "recovery_payoff": 378.9832204228505,
+          "face_payoff": 378.9835994064496,
+          "coupon_perpetuity": 516.4005524256239,
+          "recovery_face_slack": 0.00037898359914834145,
+          "recovery_perpetuity_slack": 137.41733200277343,
+          "status": "admitted_monotone_payoff",
+          "reason": "Recovery does not exceed either face payoff or coupon perpetuity; the monotone-reward verification applies."
+        },
+        "slsqp_success": true,
+        "slsqp_scaled_objective_discrepancy": 0.0,
+        "jacobian_active_set_stable": true,
+        "jacobian_max_abs_discrepancy": 3.218492139467344e-11
+      },
+      {
+        "target": [
+          6.258214011975856,
+          66.96927909173374
+        ],
+        "projected": [
+          6.258214011975856,
+          66.96927909173374
+        ],
+        "boundary_coefficients": [
+          -0.509772299935441,
+          1.1462217961606864
+        ],
+        "active_constraints": [],
+        "metric": [
+          1.0,
+          0.02
+        ],
+        "objective": 0.0,
+        "maximum_constraint_violation": -2.2201058028251133,
+        "kkt_stationarity_max_abs": 0.0,
+        "minimum_active_multiplier": null,
+        "target_jacobian": [
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "guard": 1e-06,
+        "floor": 0.0001,
+        "actual_principal_guard": 0.3408495577475489,
+        "actual_coupon_guard": 0.3651775592596499,
+        "relative_guard_roundoff_allowance": 1.4210854715202004e-14,
+        "floor_roundoff_allowance": [
+          7.114765608066427e-13,
+          7.613525564435547e-12,
+          9.089479990335176e-12
+        ],
+        "assessment": {
+          "parameters": {
+            "rate": 0.08,
+            "dividend": 0.02,
+            "volatility": 0.23,
+            "premium": 0.01,
+            "maturity": 1.0,
+            "tax": 0.27,
+            "recovery": 0.6,
+            "annual_coupon": 6.258214011975856,
+            "aggregate_face": 66.96927909173374
+          },
+          "boundary": 73.5713832177402,
+          "boundary_cashflow": -25.92351772547719,
+          "right_second_log_margin_derivative": 980.0951881087784,
+          "recovery_payoff": 44.14282993064412,
+          "face_payoff": 66.96927909173374,
+          "coupon_perpetuity": 69.53571124417617,
+          "recovery_face_slack": 22.82644916108962,
+          "recovery_perpetuity_slack": 25.39288131353205,
+          "status": "admitted_monotone_payoff",
+          "reason": "Recovery does not exceed either face payoff or coupon perpetuity; the monotone-reward verification applies."
+        },
+        "slsqp_success": true,
+        "slsqp_scaled_objective_discrepancy": 0.0,
+        "jacobian_active_set_stable": true,
+        "jacobian_max_abs_discrepancy": 3.319655661471188e-11
+      },
+      {
+        "target": [
+          -27.06235568599968,
+          19.855511162053684
+        ],
+        "projected": [
+          0.0001,
+          0.00029355785746262066
+        ],
+        "boundary_coefficients": [
+          -0.4296302245328778,
+          2.646350327427753
+        ],
+        "active_constraints": [
+          0,
+          3
+        ],
+        "metric": [
+          1.0,
+          0.02
+        ],
+        "objective": 370.13055053944805,
+        "maximum_constraint_violation": 5.286669433600904e-21,
+        "kkt_stationarity_max_abs": 1.1102230246251565e-16,
+        "minimum_active_multiplier": 1.2315115491862378,
+        "target_jacobian": [
+          [
+            0.0,
+            3.145191672509153e-18
+          ],
+          [
+            0.0,
+            1.1102230246251565e-16
+          ]
+        ],
+        "guard": 1e-06,
+        "floor": 0.0001,
+        "actual_principal_guard": 9.999999995846665e-07,
+        "actual_coupon_guard": 0.26610609023809173,
+        "relative_guard_roundoff_allowance": 1.4210854715202004e-14,
+        "floor_roundoff_allowance": [
+          1.1368683772161604e-17,
+          3.3373664503258245e-17,
+          9.32027381473385e-17
+        ],
+        "assessment": {
+          "parameters": {
+            "rate": 0.05,
+            "dividend": 0.05,
+            "volatility": 0.1,
+            "premium": 0.2,
+            "maturity": 0.1,
+            "tax": 0.25,
+            "recovery": 0.4,
+            "annual_coupon": 0.0001,
+            "aggregate_face": 0.00029355785746262066
+          },
+          "boundary": 0.0007338939097619083,
+          "boundary_cashflow": -3.83082400904778e-05,
+          "right_second_log_margin_derivative": 0.007661648018095558,
+          "recovery_payoff": 0.002935575639047633,
+          "face_payoff": 0.0029355785746262063,
+          "coupon_perpetuity": 0.004,
+          "recovery_face_slack": 2.9355785731953465e-09,
+          "recovery_perpetuity_slack": 0.001064424360952367,
+          "status": "admitted_monotone_payoff",
+          "reason": "Recovery does not exceed either face payoff or coupon perpetuity; the monotone-reward verification applies."
+        },
+        "slsqp_success": true,
+        "slsqp_scaled_objective_discrepancy": 0.0,
+        "jacobian_active_set_stable": true,
+        "jacobian_max_abs_discrepancy": 1.1102230246251565e-16
+      },
+      {
+        "target": [
+          -17.39670054251899,
+          -0.6306163284198263
+        ],
+        "projected": [
+          0.0001,
+          0.0001317172911030379
+        ],
+        "boundary_coefficients": [
+          -0.509772299935441,
+          1.1462217961606864
+        ],
+        "active_constraints": [
+          0,
+          2
+        ],
+        "metric": [
+          1.0,
+          0.02
+        ],
+        "objective": 151.32831298906615,
+        "maximum_constraint_violation": 1.3552527156068805e-20,
+        "kkt_stationarity_max_abs": 0.0,
+        "minimum_active_multiplier": 0.013806294826765295,
+        "target_jacobian": [
+          [
+            0.0,
+            3.4579190729699626e-20
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "guard": 1e-06,
+        "floor": 0.0001,
+        "actual_principal_guard": 0.544478940482735,
+        "actual_coupon_guard": 0.9460000000000002,
+        "relative_guard_roundoff_allowance": 1.4210854715202004e-14,
+        "floor_roundoff_allowance": [
+          1.1368683772161604e-17,
+          1.4974522298761927e-17,
+          2.2959563919708694e-17
+        ],
+        "assessment": {
+          "parameters": {
+            "rate": 0.08,
+            "dividend": 0.02,
+            "volatility": 0.23,
+            "premium": 0.01,
+            "maturity": 1.0,
+            "tax": 0.27,
+            "recovery": 0.6,
+            "annual_coupon": 0.0001,
+            "aggregate_face": 0.0001317172911030379
+          },
+          "boundary": 9.999999999999973e-05,
+          "boundary_cashflow": -0.00014271729110303805,
+          "right_second_log_margin_derivative": 0.0053957387940657105,
+          "recovery_payoff": 5.999999999999984e-05,
+          "face_payoff": 0.0001317172911030379,
+          "coupon_perpetuity": 0.0011111111111111111,
+          "recovery_face_slack": 7.171729110303806e-05,
+          "recovery_perpetuity_slack": 0.0010511111111111112,
+          "status": "admitted_monotone_payoff",
+          "reason": "Recovery does not exceed either face payoff or coupon perpetuity; the monotone-reward verification applies."
+        },
+        "slsqp_success": true,
+        "slsqp_scaled_objective_discrepancy": 0.0,
+        "jacobian_active_set_stable": true,
+        "jacobian_max_abs_discrepancy": 3.4579190729699626e-20
+      },
+      {
+        "target": [
+          -6.427881598477374,
+          -9.503711129584119
+        ],
+        "projected": [
+          0.0001,
+          0.0001
+        ],
+        "boundary_coefficients": [
+          -0.4296302245328778,
+          2.646350327427753
+        ],
+        "active_constraints": [
+          0,
+          1
+        ],
+        "metric": [
+          1.0,
+          0.02
+        ],
+        "objective": 21.562697975049932,
+        "maximum_constraint_violation": 0.0,
+        "kkt_stationarity_max_abs": 0.0,
+        "minimum_active_multiplier": 0.19007622259168236,
+        "target_jacobian": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "guard": 1e-06,
+        "floor": 0.0001,
+        "actual_principal_guard": 0.11331195884205136,
+        "actual_coupon_guard": 0.7783279897105129,
+        "relative_guard_roundoff_allowance": 1.4210854715202004e-14,
+        "floor_roundoff_allowance": [
+          1.1368683772161604e-17,
+          1.1368683772161604e-17,
+          3.496985018455951e-17
+        ],
+        "assessment": {
+          "parameters": {
+            "rate": 0.05,
+            "dividend": 0.05,
+            "volatility": 0.1,
+            "premium": 0.2,
+            "maturity": 0.1,
+            "tax": 0.25,
+            "recovery": 0.4,
+            "annual_coupon": 0.0001,
+            "aggregate_face": 0.0001
+          },
+          "boundary": 0.00022167201028948713,
+          "boundary_cashflow": -0.000177228358327577,
+          "right_second_log_margin_derivative": 0.0354456716655154,
+          "recovery_payoff": 0.0008866880411579486,
+          "face_payoff": 0.001,
+          "coupon_perpetuity": 0.004,
+          "recovery_face_slack": 0.00011331195884205138,
+          "recovery_perpetuity_slack": 0.0031133119588420514,
+          "status": "admitted_monotone_payoff",
+          "reason": "Recovery does not exceed either face payoff or coupon perpetuity; the monotone-reward verification applies."
+        },
+        "slsqp_success": true,
+        "slsqp_scaled_objective_discrepancy": 0.0,
+        "jacobian_active_set_stable": true,
+        "jacobian_max_abs_discrepancy": 0.0
+      },
+      {
+        "target": [
+          24.417108519642333,
+          50.96166446435346
+        ],
+        "projected": [
+          24.417108519642333,
+          50.96166446435346
+        ],
+        "boundary_coefficients": [
+          -0.509772299935441,
+          1.1462217961606864
+        ],
+        "active_constraints": [],
+        "metric": [
+          1.0,
+          0.02
+        ],
+        "objective": 0.0,
+        "maximum_constraint_violation": -21.308663277746398,
+        "kkt_stationarity_max_abs": 0.0,
+        "minimum_active_multiplier": null,
+        "target_jacobian": [
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "guard": 1e-06,
+        "floor": 0.0001,
+        "actual_principal_guard": 0.45881432061163807,
+        "actual_coupon_guard": 0.898342792368946,
+        "relative_guard_roundoff_allowance": 1.4210854715202004e-14,
+        "floor_roundoff_allowance": [
+          2.775903853903666e-12,
+          5.793670477982398e-12,
+          8.055910273640254e-12
+        ],
+        "assessment": {
+          "parameters": {
+            "rate": 0.08,
+            "dividend": 0.02,
+            "volatility": 0.23,
+            "premium": 0.01,
+            "maturity": 1.0,
+            "tax": 0.27,
+            "recovery": 0.6,
+            "annual_coupon": 24.417108519642333,
+            "aggregate_face": 50.96166446435346
+          },
+          "boundary": 45.96620500983811,
+          "boundary_cashflow": -40.28710657759274,
+          "right_second_log_margin_derivative": 1523.1420256178728,
+          "recovery_payoff": 27.579723005902867,
+          "face_payoff": 50.96166446435346,
+          "coupon_perpetuity": 271.3012057738037,
+          "recovery_face_slack": 23.381941458450594,
+          "recovery_perpetuity_slack": 243.72148276790082,
+          "status": "admitted_monotone_payoff",
+          "reason": "Recovery does not exceed either face payoff or coupon perpetuity; the monotone-reward verification applies."
+        },
+        "slsqp_success": true,
+        "slsqp_scaled_objective_discrepancy": 0.0,
+        "jacobian_active_set_stable": true,
+        "jacobian_max_abs_discrepancy": 3.319655661471188e-11
+      },
+      {
+        "target": [
+          -14.13873838988955,
+          89.6638641452059
+        ],
+        "projected": [
+          0.0001,
+          0.00029355785746262066
+        ],
+        "boundary_coefficients": [
+          -0.4296302245328778,
+          2.646350327427753
+        ],
+        "active_constraints": [
+          0,
+          3
+        ],
+        "metric": [
+          1.0,
+          0.02
+        ],
+        "objective": 180.34893441243145,
+        "maximum_constraint_violation": 5.286669433600904e-21,
+        "kkt_stationarity_max_abs": 4.440892098500626e-16,
+        "minimum_active_multiplier": 5.561345381390249,
+        "target_jacobian": [
+          [
+            0.0,
+            3.145191672509153e-18
+          ],
+          [
+            0.0,
+            1.1102230246251565e-16
+          ]
+        ],
+        "guard": 1e-06,
+        "floor": 0.0001,
+        "actual_principal_guard": 9.999999995846665e-07,
+        "actual_coupon_guard": 0.26610609023809173,
+        "relative_guard_roundoff_allowance": 1.4210854715202004e-14,
+        "floor_roundoff_allowance": [
+          1.1368683772161604e-17,
+          3.3373664503258245e-17,
+          9.32027381473385e-17
+        ],
+        "assessment": {
+          "parameters": {
+            "rate": 0.05,
+            "dividend": 0.05,
+            "volatility": 0.1,
+            "premium": 0.2,
+            "maturity": 0.1,
+            "tax": 0.25,
+            "recovery": 0.4,
+            "annual_coupon": 0.0001,
+            "aggregate_face": 0.00029355785746262066
+          },
+          "boundary": 0.0007338939097619083,
+          "boundary_cashflow": -3.83082400904778e-05,
+          "right_second_log_margin_derivative": 0.007661648018095558,
+          "recovery_payoff": 0.002935575639047633,
+          "face_payoff": 0.0029355785746262063,
+          "coupon_perpetuity": 0.004,
+          "recovery_face_slack": 2.9355785731953465e-09,
+          "recovery_perpetuity_slack": 0.001064424360952367,
+          "status": "admitted_monotone_payoff",
+          "reason": "Recovery does not exceed either face payoff or coupon perpetuity; the monotone-reward verification applies."
+        },
+        "slsqp_success": true,
+        "slsqp_scaled_objective_discrepancy": 0.0,
+        "jacobian_active_set_stable": true,
+        "jacobian_max_abs_discrepancy": 1.1102230246251565e-16
+      },
+      {
+        "target": [
+          21.06130943399648,
+          25.551098181288705
+        ],
+        "projected": [
+          21.06130943399648,
+          25.551098181288705
+        ],
+        "boundary_coefficients": [
+          -0.509772299935441,
+          1.1462217961606864
+        ],
+        "active_constraints": [],
+        "metric": [
+          1.0,
+          0.02
+        ],
+        "objective": 0.0,
+        "maximum_constraint_violation": -14.787655240662207,
+        "kkt_stationarity_max_abs": 0.0,
+        "minimum_active_multiplier": null,
+        "target_jacobian": [
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "guard": 1e-06,
+        "floor": 0.0001,
+        "actual_principal_guard": 0.5643845903656867,
+        "actual_coupon_guard": 0.9524369226796792,
+        "relative_guard_roundoff_allowance": 1.4210854715202004e-14,
+        "floor_roundoff_allowance": [
+          2.3943936678274987e-12,
+          2.9048235525452474e-12,
+          4.55016763692756e-12
+        ],
+        "assessment": {
+          "parameters": {
+            "rate": 0.08,
+            "dividend": 0.02,
+            "volatility": 0.23,
+            "premium": 0.01,
+            "maturity": 1.0,
+            "tax": 0.27,
+            "recovery": 0.6,
+            "annual_coupon": 21.06130943399648,
+            "aggregate_face": 25.551098181288705
+          },
+          "boundary": 18.5507535014144,
+          "boundary_cashflow": -29.424386897229205,
+          "right_second_log_margin_derivative": 1112.45319082152,
+          "recovery_payoff": 11.130452100848638,
+          "face_payoff": 25.551098181288705,
+          "coupon_perpetuity": 234.01454926662757,
+          "recovery_face_slack": 14.420646080440067,
+          "recovery_perpetuity_slack": 222.88409716577894,
+          "status": "admitted_monotone_payoff",
+          "reason": "Recovery does not exceed either face payoff or coupon perpetuity; the monotone-reward verification applies."
+        },
+        "slsqp_success": true,
+        "slsqp_scaled_objective_discrepancy": 0.0,
+        "jacobian_active_set_stable": true,
+        "jacobian_max_abs_discrepancy": 2.3305801732931286e-12
+      },
+      {
+        "target": [
+          30.319410966111878,
+          164.339904994118
+        ],
+        "projected": [
+          34.092192738506654,
+          100.08031056518726
+        ],
+        "boundary_coefficients": [
+          -0.4296302245328778,
+          2.646350327427753
+        ],
+        "active_constraints": [
+          3
+        ],
+        "metric": [
+          1.0,
+          0.02
+        ],
+        "objective": 48.4098959127638,
+        "maximum_constraint_violation": 1.3375648417096717e-15,
+        "kkt_stationarity_max_abs": 3.552713678800501e-15,
+        "minimum_active_multiplier": 3.9856744087522387,
+        "target_jacobian": [
+          [
+            0.8529858200091551,
+            0.050080137953576825
+          ],
+          [
+            2.5040068976788414,
+            0.14701417999084487
+          ]
+        ],
+        "guard": 1e-06,
+        "floor": 0.0001,
+        "actual_principal_guard": 9.999999993626218e-07,
+        "actual_coupon_guard": 0.2661060902380916,
+        "relative_guard_roundoff_allowance": 1.4210854715202004e-14,
+        "floor_roundoff_allowance": [
+          3.875833583436662e-12,
+          1.1377814026353378e-11,
+          3.177485712675631e-11
+        ],
+        "assessment": {
+          "parameters": {
+            "rate": 0.05,
+            "dividend": 0.05,
+            "volatility": 0.1,
+            "premium": 0.2,
+            "maturity": 0.1,
+            "tax": 0.25,
+            "recovery": 0.4,
+            "annual_coupon": 34.092192738506654,
+            "aggregate_face": 100.08031056518726
+          },
+          "boundary": 250.20052621219187,
+          "boundary_cashflow": -13.060119046375462,
+          "right_second_log_margin_derivative": 2612.023809275092,
+          "recovery_payoff": 1000.8021048487675,
+          "face_payoff": 1000.8031056518726,
+          "coupon_perpetuity": 1363.687709540266,
+          "recovery_face_slack": 0.0010008031050574573,
+          "recovery_perpetuity_slack": 362.88560469149854,
+          "status": "admitted_monotone_payoff",
+          "reason": "Recovery does not exceed either face payoff or coupon perpetuity; the monotone-reward verification applies."
+        },
+        "slsqp_success": true,
+        "slsqp_scaled_objective_discrepancy": 1.2942517897895317e-15,
+        "jacobian_active_set_stable": true,
+        "jacobian_max_abs_discrepancy": 3.886935218133658e-11
+      },
+      {
+        "target": [
+          7.489215954113908,
+          8.225481134284486
+        ],
+        "projected": [
+          7.489215954113908,
+          8.225481134284486
+        ],
+        "boundary_coefficients": [
+          -0.509772299935441,
+          1.1462217961606864
+        ],
+        "active_constraints": [],
+        "metric": [
+          1.0,
+          0.02
+        ],
+        "objective": 0.0,
+        "maximum_constraint_violation": -4.4722758365767685,
+        "kkt_stationarity_max_abs": 0.0,
+        "minimum_active_multiplier": null,
+        "target_jacobian": [
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "guard": 1e-06,
+        "floor": 0.0001,
+        "actual_principal_guard": 0.590752383225428,
+        "actual_coupon_guard": 0.9595467307327024,
+        "relative_guard_roundoff_allowance": 1.4210854715202004e-14,
+        "floor_roundoff_allowance": [
+          8.514252788374856e-13,
+          9.351289388956145e-13,
+          1.5058981945989273e-12
+        ],
+        "assessment": {
+          "parameters": {
+            "rate": 0.08,
+            "dividend": 0.02,
+            "volatility": 0.23,
+            "premium": 0.01,
+            "maturity": 1.0,
+            "tax": 0.27,
+            "recovery": 0.6,
+            "annual_coupon": 7.489215954113908,
+            "aggregate_face": 8.225481134284486
+          },
+          "boundary": 5.610430918383549,
+          "boundary_cashflow": -10.214141611389838,
+          "right_second_log_margin_derivative": 386.16792481625095,
+          "recovery_payoff": 3.3662585510301293,
+          "face_payoff": 8.225481134284486,
+          "coupon_perpetuity": 83.21351060126564,
+          "recovery_face_slack": 4.859222583254357,
+          "recovery_perpetuity_slack": 79.84725205023551,
+          "status": "admitted_monotone_payoff",
+          "reason": "Recovery does not exceed either face payoff or coupon perpetuity; the monotone-reward verification applies."
+        },
+        "slsqp_success": true,
+        "slsqp_scaled_objective_discrepancy": 0.0,
+        "jacobian_active_set_stable": true,
+        "jacobian_max_abs_discrepancy": 2.3305801732931286e-12
+      },
+      {
+        "target": [
+          24.432702498568844,
+          91.9684446862736
+        ],
+        "projected": [
+          25.446541173045965,
+          74.70032106593735
+        ],
+        "boundary_coefficients": [
+          -0.4296302245328778,
+          2.646350327427753
+        ],
+        "active_constraints": [
+          3
+        ],
+        "metric": [
+          1.0,
+          0.02
+        ],
+        "objective": 3.4958153626049118,
+        "maximum_constraint_violation": 1.4726014583271282e-16,
+        "kkt_stationarity_max_abs": 3.9968028886505635e-15,
+        "minimum_active_multiplier": 1.0710481292698306,
+        "target_jacobian": [
+          [
+            0.8529858200091551,
+            0.050080137953576825
+          ],
+          [
+            2.5040068976788414,
+            0.14701417999084487
+          ]
+        ],
+        "guard": 1e-06,
+        "floor": 0.0001,
+        "actual_principal_guard": 1.0000000005838672e-06,
+        "actual_coupon_guard": 0.2661060902380925,
+        "relative_guard_roundoff_allowance": 1.4210854715202004e-14,
+        "floor_roundoff_allowance": [
+          2.8929367969164974e-12,
+          8.492443278775834e-12,
+          2.3716873137068708e-11
+        ],
+        "assessment": {
+          "parameters": {
+            "rate": 0.05,
+            "dividend": 0.05,
+            "volatility": 0.1,
+            "premium": 0.2,
+            "maturity": 0.1,
+            "tax": 0.25,
+            "recovery": 0.4,
+            "annual_coupon": 25.446541173045965,
+            "aggregate_face": 74.70032106593735
+          },
+          "boundary": 186.7506159140406,
+          "boundary_cashflow": -9.748122087293495,
+          "right_second_log_margin_derivative": 1949.6244174586986,
+          "recovery_payoff": 747.0024636561624,
+          "face_payoff": 747.0032106593734,
+          "coupon_perpetuity": 1017.8616469218385,
+          "recovery_face_slack": 0.0007470032110177272,
+          "recovery_perpetuity_slack": 270.85918326567617,
+          "status": "admitted_monotone_payoff",
+          "reason": "Recovery does not exceed either face payoff or coupon perpetuity; the monotone-reward verification applies."
+        },
+        "slsqp_success": true,
+        "slsqp_scaled_objective_discrepancy": 0.0,
+        "jacobian_active_set_stable": true,
+        "jacobian_max_abs_discrepancy": 4.4501735629864925e-11
+      },
+      {
+        "target": [
+          8.108432308794477,
+          -2.9188255084886237
+        ],
+        "projected": [
+          8.050621639414635,
+          3.5805320774576215
+        ],
+        "boundary_coefficients": [
+          -0.509772299935441,
+          1.1462217961606864
+        ],
+        "active_constraints": [
+          2
+        ],
+        "metric": [
+          1.0,
+          0.02
+        ],
+        "objective": 0.4240875270470428,
+        "maximum_constraint_violation": 7.508100044462118e-18,
+        "kkt_stationarity_max_abs": 6.869504964868156e-16,
+        "minimum_active_multiplier": 0.14226290136976733,
+        "target_jacobian": [
+          [
+            0.9960596890016826,
+            0.008859779847777131
+          ],
+          [
+            0.4429889923888566,
+            0.003940310998317487
+          ]
+        ],
+        "guard": 1e-06,
+        "floor": 0.0001,
+        "actual_principal_guard": 0.9999832427140111,
+        "actual_coupon_guard": 0.9999993292443438,
+        "relative_guard_roundoff_allowance": 1.4210854715202004e-14,
+        "floor_roundoff_allowance": [
+          9.15249715878262e-13,
+          4.0705936924696533e-13,
+          9.331492740408133e-13
+        ],
+        "assessment": {
+          "parameters": {
+            "rate": 0.08,
+            "dividend": 0.02,
+            "volatility": 0.23,
+            "premium": 0.01,
+            "maturity": 1.0,
+            "tax": 0.27,
+            "recovery": 0.6,
+            "annual_coupon": 8.050621639414635,
+            "aggregate_face": 3.5805320774576215
+          },
+          "boundary": 0.00010000000002432675,
+          "boundary_cashflow": -9.457423874230289,
+          "right_second_log_margin_derivative": 357.5585585720336,
+          "recovery_payoff": 6.0000000014596046e-05,
+          "face_payoff": 3.5805320774576215,
+          "coupon_perpetuity": 89.4513515490515,
+          "recovery_face_slack": 3.580472077457607,
+          "recovery_perpetuity_slack": 89.45129154905148,
+          "status": "admitted_monotone_payoff",
+          "reason": "Recovery does not exceed either face payoff or coupon perpetuity; the monotone-reward verification applies."
+        },
+        "slsqp_success": true,
+        "slsqp_scaled_objective_discrepancy": 0.0,
+        "jacobian_active_set_stable": true,
+        "jacobian_max_abs_discrepancy": 5.9396931817445875e-12
+      },
+      {
+        "target": [
+          -5.915846718822758,
+          64.13435080656159
+        ],
+        "projected": [
+          0.0001,
+          0.00029355785746262066
+        ],
+        "boundary_coefficients": [
+          -0.4296302245328778,
+          2.646350327427753
+        ],
+        "active_constraints": [
+          0,
+          3
+        ],
+        "metric": [
+          1.0,
+          0.02
+        ],
+        "objective": 58.63098578177546,
+        "maximum_constraint_violation": 5.286669433600904e-21,
+        "kkt_stationarity_max_abs": 0.0,
+        "minimum_active_multiplier": 2.15053543155983,
+        "target_jacobian": [
+          [
+            0.0,
+            3.145191672509153e-18
+          ],
+          [
+            0.0,
+            1.1102230246251565e-16
+          ]
+        ],
+        "guard": 1e-06,
+        "floor": 0.0001,
+        "actual_principal_guard": 9.999999995846665e-07,
+        "actual_coupon_guard": 0.26610609023809173,
+        "relative_guard_roundoff_allowance": 1.4210854715202004e-14,
+        "floor_roundoff_allowance": [
+          1.1368683772161604e-17,
+          3.3373664503258245e-17,
+          9.32027381473385e-17
+        ],
+        "assessment": {
+          "parameters": {
+            "rate": 0.05,
+            "dividend": 0.05,
+            "volatility": 0.1,
+            "premium": 0.2,
+            "maturity": 0.1,
+            "tax": 0.25,
+            "recovery": 0.4,
+            "annual_coupon": 0.0001,
+            "aggregate_face": 0.00029355785746262066
+          },
+          "boundary": 0.0007338939097619083,
+          "boundary_cashflow": -3.83082400904778e-05,
+          "right_second_log_margin_derivative": 0.007661648018095558,
+          "recovery_payoff": 0.002935575639047633,
+          "face_payoff": 0.0029355785746262063,
+          "coupon_perpetuity": 0.004,
+          "recovery_face_slack": 2.9355785731953465e-09,
+          "recovery_perpetuity_slack": 0.001064424360952367,
+          "status": "admitted_monotone_payoff",
+          "reason": "Recovery does not exceed either face payoff or coupon perpetuity; the monotone-reward verification applies."
+        },
+        "slsqp_success": true,
+        "slsqp_scaled_objective_discrepancy": 0.0,
+        "jacobian_active_set_stable": true,
+        "jacobian_max_abs_discrepancy": 1.1102230246251565e-16
+      },
+      {
+        "target": [
+          -2.2092256785883606,
+          79.03754227250613
+        ],
+        "projected": [
+          3.6906386921767713,
+          61.267791478615635
+        ],
+        "boundary_coefficients": [
+          -0.509772299935441,
+          1.1462217961606864
+        ],
+        "active_constraints": [
+          4
+        ],
+        "metric": [
+          1.0,
+          0.02
+        ],
+        "objective": 20.56184022948164,
+        "maximum_constraint_violation": -2.0269622637943069e-16,
+        "kkt_stationarity_max_abs": 5.551115123125783e-17,
+        "minimum_active_multiplier": 5.910558790058232,
+        "target_jacobian": [
+          [
+            0.15356798795869853,
+            0.05098722605379029
+          ],
+          [
+            2.5493613026895146,
+            0.8464320120413015
+          ]
+        ],
+        "guard": 1e-06,
+        "floor": 0.0001,
+        "actual_principal_guard": 0.3306914680128783,
+        "actual_coupon_guard": 1.0000000003618226e-06,
+        "relative_guard_roundoff_allowance": 1.4210854715202004e-14,
+        "floor_roundoff_allowance": [
+          4.195770420866178e-13,
+          6.965341467391185e-12,
+          8.19771496137024e-12
+        ],
+        "assessment": {
+          "parameters": {
+            "rate": 0.08,
+            "dividend": 0.02,
+            "volatility": 0.23,
+            "premium": 0.01,
+            "maturity": 1.0,
+            "tax": 0.27,
+            "recovery": 0.6,
+            "annual_coupon": 3.6906386921767713,
+            "aggregate_face": 61.267791478615635
+          },
+          "boundary": 68.34509262107552,
+          "boundary_cashflow": -21.588000298837848,
+          "right_second_log_margin_derivative": 816.1814857783685,
+          "recovery_payoff": 41.007055572645314,
+          "face_payoff": 61.267791478615635,
+          "coupon_perpetuity": 41.007096579741905,
+          "recovery_face_slack": 20.26073590597032,
+          "recovery_perpetuity_slack": 4.100709659127233e-05,
+          "status": "admitted_monotone_payoff",
+          "reason": "Recovery does not exceed either face payoff or coupon perpetuity; the monotone-reward verification applies."
+        },
+        "slsqp_success": true,
+        "slsqp_scaled_objective_discrepancy": 0.0,
+        "jacobian_active_set_stable": true,
+        "jacobian_max_abs_discrepancy": 2.991829006759872e-11
+      },
+      {
+        "target": [
+          6.584643277450947,
+          64.70527747897857
+        ],
+        "projected": [
+          8.857056567955983,
+          26.000585495143902
+        ],
+        "boundary_coefficients": [
+          -0.4296302245328778,
+          2.646350327427753
+        ],
+        "active_constraints": [
+          3
+        ],
+        "metric": [
+          1.0,
+          0.02
+        ],
+        "objective": 17.56246289706712,
+        "maximum_constraint_violation": -1.924159012699592e-16,
+        "kkt_stationarity_max_abs": 4.440892098500626e-16,
+        "minimum_active_multiplier": 2.400642296446792,
+        "target_jacobian": [
+          [
+            0.8529858200091551,
+            0.050080137953576825
+          ],
+          [
+            2.5040068976788414,
+            0.14701417999084487
+          ]
+        ],
+        "guard": 1e-06,
+        "floor": 0.0001,
+        "actual_principal_guard": 9.999999993626218e-07,
+        "actual_coupon_guard": 0.2661060902380916,
+        "relative_guard_roundoff_allowance": 1.4210854715202004e-14,
+        "floor_roundoff_allowance": [
+          1.0069307527323852e-12,
+          2.9559243438534283e-12,
+          8.25501924059366e-12
+        ],
+        "assessment": {
+          "parameters": {
+            "rate": 0.05,
+            "dividend": 0.05,
+            "volatility": 0.1,
+            "premium": 0.2,
+            "maturity": 0.1,
+            "tax": 0.25,
+            "recovery": 0.4,
+            "annual_coupon": 8.857056567955983,
+            "aggregate_face": 26.000585495143902
+          },
+          "boundary": 65.00139873639606,
+          "boundary_cashflow": -3.392982495002002,
+          "right_second_log_margin_derivative": 678.5964990004003,
+          "recovery_payoff": 260.0055949455842,
+          "face_payoff": 260.005854951439,
+          "coupon_perpetuity": 354.2822627182393,
+          "recovery_face_slack": 0.00026000585478413996,
+          "recovery_perpetuity_slack": 94.27666777265506,
+          "status": "admitted_monotone_payoff",
+          "reason": "Recovery does not exceed either face payoff or coupon perpetuity; the monotone-reward verification applies."
+        },
+        "slsqp_success": true,
+        "slsqp_scaled_objective_discrepancy": 0.0,
+        "jacobian_active_set_stable": true,
+        "jacobian_max_abs_discrepancy": 2.6552537946145094e-11
+      },
+      {
+        "target": [
+          -27.278394052563247,
+          56.31961508671208
+        ],
+        "projected": [
+          0.0001,
+          0.0016600864129151412
+        ],
+        "boundary_coefficients": [
+          -0.509772299935441,
+          1.1462217961606864
+        ],
+        "active_constraints": [
+          0,
+          4
+        ],
+        "metric": [
+          1.0,
+          0.02
+        ],
+        "objective": 403.7752394420215,
+        "maximum_constraint_violation": 2.0036028380923894e-21,
+        "kkt_stationarity_max_abs": 2.220446049250313e-16,
+        "minimum_active_multiplier": 8.579959672730652,
+        "target_jacobian": [
+          [
+            0.0,
+            -2.5705872931302668e-17
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "guard": 1e-06,
+        "floor": 0.0001,
+        "actual_principal_guard": 0.3306914680128781,
+        "actual_coupon_guard": 9.99999999806711e-07,
+        "relative_guard_roundoff_allowance": 1.4210854715202004e-14,
+        "floor_roundoff_allowance": [
+          1.1368683772161604e-17,
+          1.8872997462894332e-16,
+          2.2212185058232175e-16
+        ],
+        "assessment": {
+          "parameters": {
+            "rate": 0.08,
+            "dividend": 0.02,
+            "volatility": 0.23,
+            "premium": 0.01,
+            "maturity": 1.0,
+            "tax": 0.27,
+            "recovery": 0.6,
+            "annual_coupon": 0.0001,
+            "aggregate_face": 0.0016600864129151412
+          },
+          "boundary": 0.0018518500000000004,
+          "boundary_cashflow": -0.0005849394129151409,
+          "right_second_log_margin_derivative": 0.02211491164140419,
+          "recovery_payoff": 0.0011111100000000002,
+          "face_payoff": 0.0016600864129151412,
+          "coupon_perpetuity": 0.0011111111111111111,
+          "recovery_face_slack": 0.000548976412915141,
+          "recovery_perpetuity_slack": 1.111111110887672e-09,
+          "status": "admitted_monotone_payoff",
+          "reason": "Recovery does not exceed either face payoff or coupon perpetuity; the monotone-reward verification applies."
+        },
+        "slsqp_success": true,
+        "slsqp_scaled_objective_discrepancy": 0.0,
+        "jacobian_active_set_stable": true,
+        "jacobian_max_abs_discrepancy": 2.5705872931302668e-17
+      },
+      {
+        "target": [
+          -25.286641175869864,
+          133.62103910173713
+        ],
+        "projected": [
+          0.0001,
+          0.00029355785746262066
+        ],
+        "boundary_coefficients": [
+          -0.4296302245328778,
+          2.646350327427753
+        ],
+        "active_constraints": [
+          0,
+          3
+        ],
+        "metric": [
+          1.0,
+          0.02
+        ],
+        "objective": 498.2546760447385,
+        "maximum_constraint_violation": 5.286669433600904e-21,
+        "kkt_stationarity_max_abs": 0.0,
+        "minimum_active_multiplier": 8.287770732534604,
+        "target_jacobian": [
+          [
+            0.0,
+            3.145191672509153e-18
+          ],
+          [
+            0.0,
+            1.1102230246251565e-16
+          ]
+        ],
+        "guard": 1e-06,
+        "floor": 0.0001,
+        "actual_principal_guard": 9.999999995846665e-07,
+        "actual_coupon_guard": 0.26610609023809173,
+        "relative_guard_roundoff_allowance": 1.4210854715202004e-14,
+        "floor_roundoff_allowance": [
+          1.1368683772161604e-17,
+          3.3373664503258245e-17,
+          9.32027381473385e-17
+        ],
+        "assessment": {
+          "parameters": {
+            "rate": 0.05,
+            "dividend": 0.05,
+            "volatility": 0.1,
+            "premium": 0.2,
+            "maturity": 0.1,
+            "tax": 0.25,
+            "recovery": 0.4,
+            "annual_coupon": 0.0001,
+            "aggregate_face": 0.00029355785746262066
+          },
+          "boundary": 0.0007338939097619083,
+          "boundary_cashflow": -3.83082400904778e-05,
+          "right_second_log_margin_derivative": 0.007661648018095558,
+          "recovery_payoff": 0.002935575639047633,
+          "face_payoff": 0.0029355785746262063,
+          "coupon_perpetuity": 0.004,
+          "recovery_face_slack": 2.9355785731953465e-09,
+          "recovery_perpetuity_slack": 0.001064424360952367,
+          "status": "admitted_monotone_payoff",
+          "reason": "Recovery does not exceed either face payoff or coupon perpetuity; the monotone-reward verification applies."
+        },
+        "slsqp_success": true,
+        "slsqp_scaled_objective_discrepancy": 0.0,
+        "jacobian_active_set_stable": true,
+        "jacobian_max_abs_discrepancy": 1.1102230246251565e-16
+      },
+      {
+        "target": [
+          -28.156173863434915,
+          -11.15545474220707
+        ],
+        "projected": [
+          0.0001,
+          0.0001317172911030379
+        ],
+        "boundary_coefficients": [
+          -0.509772299935441,
+          1.1462217961606864
+        ],
+        "active_constraints": [
+          0,
+          2
+        ],
+        "metric": [
+          1.0,
+          0.02
+        ],
+        "objective": 397.6323500289275,
+        "maximum_constraint_violation": 1.3552527156068805e-20,
+        "kkt_stationarity_max_abs": 0.0,
+        "minimum_active_multiplier": 0.2441819941775744,
+        "target_jacobian": [
+          [
+            0.0,
+            3.4579190729699626e-20
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "guard": 1e-06,
+        "floor": 0.0001,
+        "actual_principal_guard": 0.544478940482735,
+        "actual_coupon_guard": 0.9460000000000002,
+        "relative_guard_roundoff_allowance": 1.4210854715202004e-14,
+        "floor_roundoff_allowance": [
+          1.1368683772161604e-17,
+          1.4974522298761927e-17,
+          2.2959563919708694e-17
+        ],
+        "assessment": {
+          "parameters": {
+            "rate": 0.08,
+            "dividend": 0.02,
+            "volatility": 0.23,
+            "premium": 0.01,
+            "maturity": 1.0,
+            "tax": 0.27,
+            "recovery": 0.6,
+            "annual_coupon": 0.0001,
+            "aggregate_face": 0.0001317172911030379
+          },
+          "boundary": 9.999999999999973e-05,
+          "boundary_cashflow": -0.00014271729110303805,
+          "right_second_log_margin_derivative": 0.0053957387940657105,
+          "recovery_payoff": 5.999999999999984e-05,
+          "face_payoff": 0.0001317172911030379,
+          "coupon_perpetuity": 0.0011111111111111111,
+          "recovery_face_slack": 7.171729110303806e-05,
+          "recovery_perpetuity_slack": 0.0010511111111111112,
+          "status": "admitted_monotone_payoff",
+          "reason": "Recovery does not exceed either face payoff or coupon perpetuity; the monotone-reward verification applies."
+        },
+        "slsqp_success": true,
+        "slsqp_scaled_objective_discrepancy": 0.0,
+        "jacobian_active_set_stable": true,
+        "jacobian_max_abs_discrepancy": 3.4579190729699626e-20
+      },
+      {
+        "target": [
+          -16.383725060585878,
+          27.637028887828478
+        ],
+        "projected": [
+          0.0001,
+          0.00029355785746262066
+        ],
+        "boundary_coefficients": [
+          -0.4296302245328778,
+          2.646350327427753
+        ],
+        "active_constraints": [
+          0,
+          3
+        ],
+        "metric": [
+          1.0,
+          0.02
+        ],
+        "objective": 141.8527532049296,
+        "maximum_constraint_violation": 5.286669433600904e-21,
+        "kkt_stationarity_max_abs": 0.0,
+        "minimum_active_multiplier": 1.7141569243476658,
+        "target_jacobian": [
+          [
+            0.0,
+            3.145191672509153e-18
+          ],
+          [
+            0.0,
+            1.1102230246251565e-16
+          ]
+        ],
+        "guard": 1e-06,
+        "floor": 0.0001,
+        "actual_principal_guard": 9.999999995846665e-07,
+        "actual_coupon_guard": 0.26610609023809173,
+        "relative_guard_roundoff_allowance": 1.4210854715202004e-14,
+        "floor_roundoff_allowance": [
+          1.1368683772161604e-17,
+          3.3373664503258245e-17,
+          9.32027381473385e-17
+        ],
+        "assessment": {
+          "parameters": {
+            "rate": 0.05,
+            "dividend": 0.05,
+            "volatility": 0.1,
+            "premium": 0.2,
+            "maturity": 0.1,
+            "tax": 0.25,
+            "recovery": 0.4,
+            "annual_coupon": 0.0001,
+            "aggregate_face": 0.00029355785746262066
+          },
+          "boundary": 0.0007338939097619083,
+          "boundary_cashflow": -3.83082400904778e-05,
+          "right_second_log_margin_derivative": 0.007661648018095558,
+          "recovery_payoff": 0.002935575639047633,
+          "face_payoff": 0.0029355785746262063,
+          "coupon_perpetuity": 0.004,
+          "recovery_face_slack": 2.9355785731953465e-09,
+          "recovery_perpetuity_slack": 0.001064424360952367,
+          "status": "admitted_monotone_payoff",
+          "reason": "Recovery does not exceed either face payoff or coupon perpetuity; the monotone-reward verification applies."
+        },
+        "slsqp_success": true,
+        "slsqp_scaled_objective_discrepancy": 0.0,
+        "jacobian_active_set_stable": true,
+        "jacobian_max_abs_discrepancy": 1.1102230246251565e-16
+      },
+      {
+        "target": [
+          33.67238018049832,
+          -57.310967300849626
+        ],
+        "projected": [
+          33.0319372044298,
+          14.690757632098487
+        ],
+        "boundary_coefficients": [
+          -0.509772299935441,
+          1.1462217961606864
+        ],
+        "active_constraints": [
+          2
+        ],
+        "metric": [
+          1.0,
+          0.02
+        ],
+        "objective": 52.04756753599696,
+        "maximum_constraint_violation": 1.1886514992773267e-15,
+        "kkt_stationarity_max_abs": 3.4416913763379853e-15,
+        "minimum_active_multiplier": 1.5760287316300667,
+        "target_jacobian": [
+          [
+            0.9960596890016826,
+            0.008859779847777131
+          ],
+          [
+            0.4429889923888566,
+            0.003940310998317487
+          ]
+        ],
+        "guard": 1e-06,
+        "floor": 0.0001,
+        "actual_principal_guard": 0.9999959157994804,
+        "actual_coupon_guard": 0.9999998365218496,
+        "relative_guard_roundoff_allowance": 1.4210854715202004e-14,
+        "floor_roundoff_allowance": [
+          3.755296484590622e-12,
+          1.6701457789279729e-12,
+          3.828703620462247e-12
+        ],
+        "assessment": {
+          "parameters": {
+            "rate": 0.08,
+            "dividend": 0.02,
+            "volatility": 0.23,
+            "premium": 0.01,
+            "maturity": 1.0,
+            "tax": 0.27,
+            "recovery": 0.6,
+            "annual_coupon": 33.0319372044298,
+            "aggregate_face": 14.690757632098487
+          },
+          "boundary": 9.999999992338367e-05,
+          "boundary_cashflow": -38.80400979133229,
+          "right_second_log_margin_derivative": 1467.0703134719201,
+          "recovery_payoff": 5.9999999954030195e-05,
+          "face_payoff": 14.690757632098487,
+          "coupon_perpetuity": 367.02152449366446,
+          "recovery_face_slack": 14.690697632098534,
+          "recovery_perpetuity_slack": 367.0214644936645,
+          "status": "admitted_monotone_payoff",
+          "reason": "Recovery does not exceed either face payoff or coupon perpetuity; the monotone-reward verification applies."
+        },
+        "slsqp_success": true,
+        "slsqp_scaled_objective_discrepancy": 0.0,
+        "jacobian_active_set_stable": true,
+        "jacobian_max_abs_discrepancy": 2.070565940925917e-11
+      },
+      {
+        "target": [
+          -7.2068700906083745,
+          118.2539755732629
+        ],
+        "projected": [
+          0.0001,
+          0.00029355785746262066
+        ],
+        "boundary_coefficients": [
+          -0.4296302245328778,
+          2.646350327427753
+        ],
+        "active_constraints": [
+          0,
+          3
+        ],
+        "metric": [
+          1.0,
+          0.02
+        ],
+        "objective": 165.8095420454681,
+        "maximum_constraint_violation": 5.286669433600904e-21,
+        "kkt_stationarity_max_abs": 4.440892098500626e-16,
+        "minimum_active_multiplier": 0.2641105847066834,
+        "target_jacobian": [
+          [
+            0.0,
+            3.145191672509153e-18
+          ],
+          [
+            0.0,
+            1.1102230246251565e-16
+          ]
+        ],
+        "guard": 1e-06,
+        "floor": 0.0001,
+        "actual_principal_guard": 9.999999995846665e-07,
+        "actual_coupon_guard": 0.26610609023809173,
+        "relative_guard_roundoff_allowance": 1.4210854715202004e-14,
+        "floor_roundoff_allowance": [
+          1.1368683772161604e-17,
+          3.3373664503258245e-17,
+          9.32027381473385e-17
+        ],
+        "assessment": {
+          "parameters": {
+            "rate": 0.05,
+            "dividend": 0.05,
+            "volatility": 0.1,
+            "premium": 0.2,
+            "maturity": 0.1,
+            "tax": 0.25,
+            "recovery": 0.4,
+            "annual_coupon": 0.0001,
+            "aggregate_face": 0.00029355785746262066
+          },
+          "boundary": 0.0007338939097619083,
+          "boundary_cashflow": -3.83082400904778e-05,
+          "right_second_log_margin_derivative": 0.007661648018095558,
+          "recovery_payoff": 0.002935575639047633,
+          "face_payoff": 0.0029355785746262063,
+          "coupon_perpetuity": 0.004,
+          "recovery_face_slack": 2.9355785731953465e-09,
+          "recovery_perpetuity_slack": 0.001064424360952367,
+          "status": "admitted_monotone_payoff",
+          "reason": "Recovery does not exceed either face payoff or coupon perpetuity; the monotone-reward verification applies."
+        },
+        "slsqp_success": true,
+        "slsqp_scaled_objective_discrepancy": 0.0,
+        "jacobian_active_set_stable": true,
+        "jacobian_max_abs_discrepancy": 1.1102230246251565e-16
+      },
+      {
+        "target": [
+          -13.450159424788172,
+          141.6982047272778
+        ],
+        "projected": [
+          5.1592844752575235,
+          85.64858057739039
+        ],
+        "boundary_coefficients": [
+          -0.509772299935441,
+          1.1462217961606864
+        ],
+        "active_constraints": [
+          4
+        ],
+        "metric": [
+          1.0,
+          0.02
+        ],
+        "objective": 204.57130480791045,
+        "maximum_constraint_violation": 1.1340527289642279e-16,
+        "kkt_stationarity_max_abs": 0.0,
+        "minimum_active_multiplier": 18.64317640360369,
+        "target_jacobian": [
+          [
+            0.15356798795869853,
+            0.05098722605379029
+          ],
+          [
+            2.5493613026895146,
+            0.8464320120413015
+          ]
+        ],
+        "guard": 1e-06,
+        "floor": 0.0001,
+        "actual_principal_guard": 0.3306914680128783,
+        "actual_coupon_guard": 1.0000000000287557e-06,
+        "relative_guard_roundoff_allowance": 1.4210854715202004e-14,
+        "floor_roundoff_allowance": [
+          5.86542736898255e-13,
+          9.737116281188536e-12,
+          1.145989815324844e-11
+        ],
+        "assessment": {
+          "parameters": {
+            "rate": 0.08,
+            "dividend": 0.02,
+            "volatility": 0.23,
+            "premium": 0.01,
+            "maturity": 1.0,
+            "tax": 0.27,
+            "recovery": 0.6,
+            "annual_coupon": 5.1592844752575235,
+            "aggregate_face": 85.64858057739039
+          },
+          "boundary": 95.54220955505646,
+          "boundary_cashflow": -30.178688320193388,
+          "right_second_log_margin_derivative": 1140.971203031886,
+          "recovery_payoff": 57.32532573303387,
+          "face_payoff": 85.64858057739039,
+          "coupon_perpetuity": 57.32538305841693,
+          "recovery_face_slack": 28.32325484435652,
+          "recovery_perpetuity_slack": 5.732538306091328e-05,
+          "status": "admitted_monotone_payoff",
+          "reason": "Recovery does not exceed either face payoff or coupon perpetuity; the monotone-reward verification applies."
+        },
+        "slsqp_success": true,
+        "slsqp_scaled_objective_discrepancy": 0.0,
+        "jacobian_active_set_stable": true,
+        "jacobian_max_abs_discrepancy": 1.2508993840754101e-11
+      },
+      {
+        "target": [
+          -20.087209377461104,
+          24.738470350426464
+        ],
+        "projected": [
+          0.0001,
+          0.00029355785746262066
+        ],
+        "boundary_coefficients": [
+          -0.4296302245328778,
+          2.646350327427753
+        ],
+        "active_constraints": [
+          0,
+          3
+        ],
+        "metric": [
+          1.0,
+          0.02
+        ],
+        "objective": 207.86977292312238,
+        "maximum_constraint_violation": 5.286669433600904e-21,
+        "kkt_stationarity_max_abs": 5.551115123125783e-17,
+        "minimum_active_multiplier": 1.5343750460544485,
+        "target_jacobian": [
+          [
+            0.0,
+            3.145191672509153e-18
+          ],
+          [
+            0.0,
+            1.1102230246251565e-16
+          ]
+        ],
+        "guard": 1e-06,
+        "floor": 0.0001,
+        "actual_principal_guard": 9.999999995846665e-07,
+        "actual_coupon_guard": 0.26610609023809173,
+        "relative_guard_roundoff_allowance": 1.4210854715202004e-14,
+        "floor_roundoff_allowance": [
+          1.1368683772161604e-17,
+          3.3373664503258245e-17,
+          9.32027381473385e-17
+        ],
+        "assessment": {
+          "parameters": {
+            "rate": 0.05,
+            "dividend": 0.05,
+            "volatility": 0.1,
+            "premium": 0.2,
+            "maturity": 0.1,
+            "tax": 0.25,
+            "recovery": 0.4,
+            "annual_coupon": 0.0001,
+            "aggregate_face": 0.00029355785746262066
+          },
+          "boundary": 0.0007338939097619083,
+          "boundary_cashflow": -3.83082400904778e-05,
+          "right_second_log_margin_derivative": 0.007661648018095558,
+          "recovery_payoff": 0.002935575639047633,
+          "face_payoff": 0.0029355785746262063,
+          "coupon_perpetuity": 0.004,
+          "recovery_face_slack": 2.9355785731953465e-09,
+          "recovery_perpetuity_slack": 0.001064424360952367,
+          "status": "admitted_monotone_payoff",
+          "reason": "Recovery does not exceed either face payoff or coupon perpetuity; the monotone-reward verification applies."
+        },
+        "slsqp_success": true,
+        "slsqp_scaled_objective_discrepancy": 0.0,
+        "jacobian_active_set_stable": true,
+        "jacobian_max_abs_discrepancy": 1.1102230246251565e-16
+      },
+      {
+        "target": [
+          19.353407370033615,
+          -56.411630738317044
+        ],
+        "projected": [
+          18.777353523967868,
+          8.351153960495827
+        ],
+        "boundary_coefficients": [
+          -0.509772299935441,
+          1.1462217961606864
+        ],
+        "active_constraints": [
+          2
+        ],
+        "metric": [
+          1.0,
+          0.02
+        ],
+        "objective": 42.10810183623147,
+        "maximum_constraint_violation": 3.9450051298600686e-16,
+        "kkt_stationarity_max_abs": 2.220446049250313e-16,
+        "minimum_active_multiplier": 1.4175772805547695,
+        "target_jacobian": [
+          [
+            0.9960596890016826,
+            0.008859779847777131
+          ],
+          [
+            0.4429889923888566,
+            0.003940310998317487
+          ]
+        ],
+        "guard": 1e-06,
+        "floor": 0.0001,
+        "actual_principal_guard": 0.9999928153641715,
+        "actual_coupon_guard": 0.9999997124195383,
+        "relative_guard_roundoff_allowance": 1.4210854715202004e-14,
+        "floor_roundoff_allowance": [
+          2.13473794292075e-12,
+          9.4941628509512e-13,
+          2.1764719105280978e-12
+        ],
+        "assessment": {
+          "parameters": {
+            "rate": 0.08,
+            "dividend": 0.02,
+            "volatility": 0.23,
+            "premium": 0.01,
+            "maturity": 1.0,
+            "tax": 0.27,
+            "recovery": 0.6,
+            "annual_coupon": 18.777353523967868,
+            "aggregate_face": 8.351153960495827
+          },
+          "boundary": 9.999999992338367e-05,
+          "boundary_cashflow": -22.058560032992414,
+          "right_second_log_margin_derivative": 833.9720239316603,
+          "recovery_payoff": 5.9999999954030195e-05,
+          "face_payoff": 8.351153960495827,
+          "coupon_perpetuity": 208.63726137742077,
+          "recovery_face_slack": 8.351093960495874,
+          "recovery_perpetuity_slack": 208.6372013774208,
+          "status": "admitted_monotone_payoff",
+          "reason": "Recovery does not exceed either face payoff or coupon perpetuity; the monotone-reward verification applies."
+        },
+        "slsqp_success": true,
+        "slsqp_scaled_objective_discrepancy": 0.0,
+        "jacobian_active_set_stable": true,
+        "jacobian_max_abs_discrepancy": 1.482147737874584e-11
+      },
+      {
+        "target": [
+          0.4617022381141136,
+          113.14107473667342
+        ],
+        "projected": [
+          6.059946093206383,
+          17.78944791460644
+        ],
+        "boundary_coefficients": [
+          -0.4296302245328778,
+          2.646350327427753
+        ],
+        "active_constraints": [
+          3
+        ],
+        "metric": [
+          1.0,
+          0.02
+        ],
+        "objective": 106.5894945066864,
+        "maximum_constraint_violation": 1.692373669645538e-16,
+        "kkt_stationarity_max_abs": 2.6645352591003757e-15,
+        "minimum_active_multiplier": 5.914144685085428,
+        "target_jacobian": [
+          [
+            0.8529858200091551,
+            0.050080137953576825
+          ],
+          [
+            2.5040068976788414,
+            0.14701417999084487
+          ]
+        ],
+        "guard": 1e-06,
+        "floor": 0.0001,
+        "actual_principal_guard": 9.999999993626218e-07,
+        "actual_coupon_guard": 0.2661060902380916,
+        "relative_guard_roundoff_allowance": 1.4210854715202004e-14,
+        "floor_roundoff_allowance": [
+          6.889361081000951e-13,
+          2.022426078225003e-12,
+          5.648035689121014e-12
+        ],
+        "assessment": {
+          "parameters": {
+            "rate": 0.05,
+            "dividend": 0.05,
+            "volatility": 0.1,
+            "premium": 0.2,
+            "maturity": 0.1,
+            "tax": 0.25,
+            "recovery": 0.4,
+            "annual_coupon": 6.059946093206383,
+            "aggregate_face": 17.78944791460644
+          },
+          "boundary": 44.473575312896344,
+          "boundary_cashflow": -2.321458698739008,
+          "right_second_log_margin_derivative": 464.29173974780144,
+          "recovery_payoff": 177.89430125158538,
+          "face_payoff": 177.8944791460644,
+          "coupon_perpetuity": 242.3978437282553,
+          "recovery_face_slack": 0.0001778944790373771,
+          "recovery_perpetuity_slack": 64.50354247666994,
+          "status": "admitted_monotone_payoff",
+          "reason": "Recovery does not exceed either face payoff or coupon perpetuity; the monotone-reward verification applies."
+        },
+        "slsqp_success": true,
+        "slsqp_scaled_objective_discrepancy": 0.0,
+        "jacobian_active_set_stable": true,
+        "jacobian_max_abs_discrepancy": 1.099236257573466e-10
+      },
+      {
+        "target": [
+          13.232700129776749,
+          11.351450959713745
+        ],
+        "projected": [
+          13.232700129776749,
+          11.351450959713745
+        ],
+        "boundary_coefficients": [
+          -0.509772299935441,
+          1.1462217961606864
+        ],
+        "active_constraints": [],
+        "metric": [
+          1.0,
+          0.02
+        ],
+        "objective": 0.0,
+        "maximum_constraint_violation": -4.994557109374207,
+        "kkt_stationarity_max_abs": 0.0,
+        "minimum_active_multiplier": null,
+        "target_jacobian": [
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "guard": 1e-06,
+        "floor": 0.0001,
+        "actual_principal_guard": 0.6688203181709164,
+        "actual_coupon_guard": 0.974431273343758,
+        "relative_guard_roundoff_allowance": 1.4210854715202004e-14,
+        "floor_roundoff_allowance": [
+          1.5043838322727366e-12,
+          1.290510563161859e-12,
+          2.246104541835091e-12
+        ],
+        "assessment": {
+          "parameters": {
+            "rate": 0.08,
+            "dividend": 0.02,
+            "volatility": 0.23,
+            "premium": 0.01,
+            "maturity": 1.0,
+            "tax": 0.27,
+            "recovery": 0.6,
+            "annual_coupon": 13.232700129776749,
+            "aggregate_face": 11.351450959713745
+          },
+          "boundary": 6.265616528560741,
+          "boundary_cashflow": -17.126639806743114,
+          "right_second_log_margin_derivative": 647.5100115970931,
+          "recovery_payoff": 3.759369917136444,
+          "face_payoff": 11.351450959713745,
+          "coupon_perpetuity": 147.0300014419639,
+          "recovery_face_slack": 7.5920810425773,
+          "recovery_perpetuity_slack": 143.27063152482745,
+          "status": "admitted_monotone_payoff",
+          "reason": "Recovery does not exceed either face payoff or coupon perpetuity; the monotone-reward verification applies."
+        },
+        "slsqp_success": true,
+        "slsqp_scaled_objective_discrepancy": 0.0,
+        "jacobian_active_set_stable": true,
+        "jacobian_max_abs_discrepancy": 2.3305801732931286e-12
+      },
+      {
+        "target": [
+          11.459734813258414,
+          75.80442705784878
+        ],
+        "projected": [
+          13.57128746132361,
+          39.83958070155487
+        ],
+        "boundary_coefficients": [
+          -0.4296302245328778,
+          2.646350327427753
+        ],
+        "active_constraints": [
+          3
+        ],
+        "metric": [
+          1.0,
+          0.02
+        ],
+        "objective": 15.164029027093845,
+        "maximum_constraint_violation": 3.0764158069832306e-16,
+        "kkt_stationarity_max_abs": 0.0,
+        "minimum_active_multiplier": 2.2307045198600086,
+        "target_jacobian": [
+          [
+            0.8529858200091551,
+            0.050080137953576825
+          ],
+          [
+            2.5040068976788414,
+            0.14701417999084487
+          ]
+        ],
+        "guard": 1e-06,
+        "floor": 0.0001,
+        "actual_principal_guard": 1.0000000000287557e-06,
+        "actual_coupon_guard": 0.26610609023809206,
+        "relative_guard_roundoff_allowance": 1.4210854715202004e-14,
+        "floor_roundoff_allowance": [
+          1.5428767552888997e-12,
+          4.5292359461148945e-12,
+          1.2648811515800027e-11
+        ],
+        "assessment": {
+          "parameters": {
+            "rate": 0.05,
+            "dividend": 0.05,
+            "volatility": 0.1,
+            "premium": 0.2,
+            "maturity": 0.1,
+            "tax": 0.25,
+            "recovery": 0.4,
+            "annual_coupon": 13.57128746132361,
+            "aggregate_face": 39.83958070155487
+          },
+          "boundary": 99.59885215493543,
+          "boundary_cashflow": -5.198921384052937,
+          "right_second_log_margin_derivative": 1039.7842768105872,
+          "recovery_payoff": 398.3954086197417,
+          "face_payoff": 398.3958070155487,
+          "coupon_perpetuity": 542.8514984529444,
+          "recovery_face_slack": 0.000398395806996632,
+          "recovery_perpetuity_slack": 144.45608983320267,
+          "status": "admitted_monotone_payoff",
+          "reason": "Recovery does not exceed either face payoff or coupon perpetuity; the monotone-reward verification applies."
+        },
+        "slsqp_success": true,
+        "slsqp_scaled_objective_discrepancy": 0.0,
+        "jacobian_active_set_stable": true,
+        "jacobian_max_abs_discrepancy": 3.886935218133658e-11
+      },
+      {
+        "target": [
+          -11.087416396671912,
+          -42.74802861338571
+        ],
+        "projected": [
+          0.0001,
+          0.0001317172911030379
+        ],
+        "boundary_coefficients": [
+          -0.509772299935441,
+          1.1462217961606864
+        ],
+        "active_constraints": [
+          0,
+          2
+        ],
+        "metric": [
+          1.0,
+          0.02
+        ],
+        "objective": 79.74056203980676,
+        "maximum_constraint_violation": 1.3552527156068805e-20,
+        "kkt_stationarity_max_abs": 1.1102230246251565e-16,
+        "minimum_active_multiplier": 0.9357043733079459,
+        "target_jacobian": [
+          [
+            0.0,
+            3.4579190729699626e-20
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "guard": 1e-06,
+        "floor": 0.0001,
+        "actual_principal_guard": 0.544478940482735,
+        "actual_coupon_guard": 0.9460000000000002,
+        "relative_guard_roundoff_allowance": 1.4210854715202004e-14,
+        "floor_roundoff_allowance": [
+          1.1368683772161604e-17,
+          1.4974522298761927e-17,
+          2.2959563919708694e-17
+        ],
+        "assessment": {
+          "parameters": {
+            "rate": 0.08,
+            "dividend": 0.02,
+            "volatility": 0.23,
+            "premium": 0.01,
+            "maturity": 1.0,
+            "tax": 0.27,
+            "recovery": 0.6,
+            "annual_coupon": 0.0001,
+            "aggregate_face": 0.0001317172911030379
+          },
+          "boundary": 9.999999999999973e-05,
+          "boundary_cashflow": -0.00014271729110303805,
+          "right_second_log_margin_derivative": 0.0053957387940657105,
+          "recovery_payoff": 5.999999999999984e-05,
+          "face_payoff": 0.0001317172911030379,
+          "coupon_perpetuity": 0.0011111111111111111,
+          "recovery_face_slack": 7.171729110303806e-05,
+          "recovery_perpetuity_slack": 0.0010511111111111112,
+          "status": "admitted_monotone_payoff",
+          "reason": "Recovery does not exceed either face payoff or coupon perpetuity; the monotone-reward verification applies."
+        },
+        "slsqp_success": true,
+        "slsqp_scaled_objective_discrepancy": 0.0,
+        "jacobian_active_set_stable": true,
+        "jacobian_max_abs_discrepancy": 3.4579190729699626e-20
+      },
+      {
+        "target": [
+          -29.957224407174913,
+          77.82481151156333
+        ],
+        "projected": [
+          0.0001,
+          0.00029355785746262066
+        ],
+        "boundary_coefficients": [
+          -0.4296302245328778,
+          2.646350327427753
+        ],
+        "active_constraints": [
+          0,
+          3
+        ],
+        "metric": [
+          1.0,
+          0.02
+        ],
+        "objective": 509.2871987656257,
+        "maximum_constraint_violation": 5.286669433600904e-21,
+        "kkt_stationarity_max_abs": 2.220446049250313e-16,
+        "minimum_active_multiplier": 4.827033104365735,
+        "target_jacobian": [
+          [
+            0.0,
+            3.145191672509153e-18
+          ],
+          [
+            0.0,
+            1.1102230246251565e-16
+          ]
+        ],
+        "guard": 1e-06,
+        "floor": 0.0001,
+        "actual_principal_guard": 9.999999995846665e-07,
+        "actual_coupon_guard": 0.26610609023809173,
+        "relative_guard_roundoff_allowance": 1.4210854715202004e-14,
+        "floor_roundoff_allowance": [
+          1.1368683772161604e-17,
+          3.3373664503258245e-17,
+          9.32027381473385e-17
+        ],
+        "assessment": {
+          "parameters": {
+            "rate": 0.05,
+            "dividend": 0.05,
+            "volatility": 0.1,
+            "premium": 0.2,
+            "maturity": 0.1,
+            "tax": 0.25,
+            "recovery": 0.4,
+            "annual_coupon": 0.0001,
+            "aggregate_face": 0.00029355785746262066
+          },
+          "boundary": 0.0007338939097619083,
+          "boundary_cashflow": -3.83082400904778e-05,
+          "right_second_log_margin_derivative": 0.007661648018095558,
+          "recovery_payoff": 0.002935575639047633,
+          "face_payoff": 0.0029355785746262063,
+          "coupon_perpetuity": 0.004,
+          "recovery_face_slack": 2.9355785731953465e-09,
+          "recovery_perpetuity_slack": 0.001064424360952367,
+          "status": "admitted_monotone_payoff",
+          "reason": "Recovery does not exceed either face payoff or coupon perpetuity; the monotone-reward verification applies."
+        },
+        "slsqp_success": true,
+        "slsqp_scaled_objective_discrepancy": 2.2278990732399747e-16,
+        "jacobian_active_set_stable": true,
+        "jacobian_max_abs_discrepancy": 1.1102230246251565e-16
+      },
+      {
+        "target": [
+          23.819877327816613,
+          137.9871700628567
+        ],
+        "projected": [
+          23.819877327816613,
+          137.9871700628567
+        ],
+        "boundary_coefficients": [
+          -0.509772299935441,
+          1.1462217961606864
+        ],
+        "active_constraints": [],
+        "metric": [
+          1.0,
+          0.02
+        ],
+        "objective": 0.0,
+        "maximum_constraint_violation": -15.47977041034676,
+        "kkt_stationarity_max_abs": 0.0,
+        "minimum_active_multiplier": null,
+        "target_jacobian": [
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "guard": 1e-06,
+        "floor": 0.0001,
+        "actual_principal_guard": 0.3650662382575993,
+        "actual_coupon_guard": 0.668967893583162,
+        "relative_guard_roundoff_allowance": 1.4210854715202004e-14,
+        "floor_roundoff_allowance": [
+          2.708006528316288e-12,
+          1.5687325010601024e-11,
+          1.9361620566787548e-11
+        ],
+        "assessment": {
+          "parameters": {
+            "rate": 0.08,
+            "dividend": 0.02,
+            "volatility": 0.23,
+            "premium": 0.01,
+            "maturity": 1.0,
+            "tax": 0.27,
+            "recovery": 0.6,
+            "annual_coupon": 23.819877327816613,
+            "aggregate_face": 137.9871700628567
+          },
+          "boundary": 146.02118826699663,
+          "boundary_cashflow": -64.84254378662492,
+          "right_second_log_margin_derivative": 2451.5139427835506,
+          "recovery_payoff": 87.61271296019798,
+          "face_payoff": 137.9871700628567,
+          "coupon_perpetuity": 264.6653036424068,
+          "recovery_face_slack": 50.374457102658724,
+          "recovery_perpetuity_slack": 177.0525906822088,
+          "status": "admitted_monotone_payoff",
+          "reason": "Recovery does not exceed either face payoff or coupon perpetuity; the monotone-reward verification applies."
+        },
+        "slsqp_success": true,
+        "slsqp_scaled_objective_discrepancy": 0.0,
+        "jacobian_active_set_stable": true,
+        "jacobian_max_abs_discrepancy": 3.319655661471188e-11
+      },
+      {
+        "target": [
+          -15.413481310279703,
+          81.39182511338495
+        ],
+        "projected": [
+          0.0001,
+          0.00029355785746262066
+        ],
+        "boundary_coefficients": [
+          -0.4296302245328778,
+          2.646350327427753
+        ],
+        "active_constraints": [
+          0,
+          3
+        ],
+        "metric": [
+          1.0,
+          0.02
+        ],
+        "objective": 185.03505849384615,
+        "maximum_constraint_violation": 5.286669433600904e-21,
+        "kkt_stationarity_max_abs": 0.0,
+        "minimum_active_multiplier": 5.048275627833186,
+        "target_jacobian": [
+          [
+            0.0,
+            3.145191672509153e-18
+          ],
+          [
+            0.0,
+            1.1102230246251565e-16
+          ]
+        ],
+        "guard": 1e-06,
+        "floor": 0.0001,
+        "actual_principal_guard": 9.999999995846665e-07,
+        "actual_coupon_guard": 0.26610609023809173,
+        "relative_guard_roundoff_allowance": 1.4210854715202004e-14,
+        "floor_roundoff_allowance": [
+          1.1368683772161604e-17,
+          3.3373664503258245e-17,
+          9.32027381473385e-17
+        ],
+        "assessment": {
+          "parameters": {
+            "rate": 0.05,
+            "dividend": 0.05,
+            "volatility": 0.1,
+            "premium": 0.2,
+            "maturity": 0.1,
+            "tax": 0.25,
+            "recovery": 0.4,
+            "annual_coupon": 0.0001,
+            "aggregate_face": 0.00029355785746262066
+          },
+          "boundary": 0.0007338939097619083,
+          "boundary_cashflow": -3.83082400904778e-05,
+          "right_second_log_margin_derivative": 0.007661648018095558,
+          "recovery_payoff": 0.002935575639047633,
+          "face_payoff": 0.0029355785746262063,
+          "coupon_perpetuity": 0.004,
+          "recovery_face_slack": 2.9355785731953465e-09,
+          "recovery_perpetuity_slack": 0.001064424360952367,
+          "status": "admitted_monotone_payoff",
+          "reason": "Recovery does not exceed either face payoff or coupon perpetuity; the monotone-reward verification applies."
+        },
+        "slsqp_success": true,
+        "slsqp_scaled_objective_discrepancy": 0.0,
+        "jacobian_active_set_stable": true,
+        "jacobian_max_abs_discrepancy": 1.1102230246251565e-16
+      },
+      {
+        "target": [
+          9.275591899992023,
+          34.65287934359897
+        ],
+        "projected": [
+          9.275591899992023,
+          34.65287934359897
+        ],
+        "boundary_coefficients": [
+          -0.509772299935441,
+          1.1462217961606864
+        ],
+        "active_constraints": [],
+        "metric": [
+          1.0,
+          0.02
+        ],
+        "objective": 0.0,
+        "maximum_constraint_violation": -7.1751715988891425,
+        "kkt_stationarity_max_abs": 0.0,
+        "minimum_active_multiplier": null,
+        "target_jacobian": [
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "guard": 1e-06,
+        "floor": 0.0001,
+        "actual_principal_guard": 0.394137864730684,
+        "actual_coupon_guard": 0.796289218749212,
+        "relative_guard_roundoff_allowance": 1.4210854715202004e-14,
+        "floor_roundoff_allowance": [
+          1.0545127111063292e-12,
+          3.939576270522476e-12,
+          5.0531895589621214e-12
+        ],
+        "assessment": {
+          "parameters": {
+            "rate": 0.08,
+            "dividend": 0.02,
+            "volatility": 0.23,
+            "premium": 0.01,
+            "maturity": 1.0,
+            "tax": 0.27,
+            "recovery": 0.6,
+            "annual_coupon": 9.275591899992023,
+            "aggregate_face": 34.65287934359897
+          },
+          "boundary": 34.99144578723807,
+          "boundary_cashflow": -19.72936504250554,
+          "right_second_log_margin_derivative": 745.9117218338578,
+          "recovery_payoff": 20.994867472342843,
+          "face_payoff": 34.65287934359897,
+          "coupon_perpetuity": 103.06213222213358,
+          "recovery_face_slack": 13.658011871256125,
+          "recovery_perpetuity_slack": 82.06726474979074,
+          "status": "admitted_monotone_payoff",
+          "reason": "Recovery does not exceed either face payoff or coupon perpetuity; the monotone-reward verification applies."
+        },
+        "slsqp_success": true,
+        "slsqp_scaled_objective_discrepancy": 0.0,
+        "jacobian_active_set_stable": true,
+        "jacobian_max_abs_discrepancy": 3.319655661471188e-11
+      },
+      {
+        "target": [
+          -39.885142828657834,
+          -14.04509889995834
+        ],
+        "projected": [
+          0.0001,
+          0.0001
+        ],
+        "boundary_coefficients": [
+          -0.4296302245328778,
+          2.646350327427753
+        ],
+        "active_constraints": [
+          0,
+          1
+        ],
+        "metric": [
+          1.0,
+          0.02
+        ],
+        "objective": 797.3889738718946,
+        "maximum_constraint_violation": 0.0,
+        "kkt_stationarity_max_abs": 5.551115123125783e-17,
+        "minimum_active_multiplier": 0.2809039779991668,
+        "target_jacobian": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "guard": 1e-06,
+        "floor": 0.0001,
+        "actual_principal_guard": 0.11331195884205136,
+        "actual_coupon_guard": 0.7783279897105129,
+        "relative_guard_roundoff_allowance": 1.4210854715202004e-14,
+        "floor_roundoff_allowance": [
+          1.1368683772161604e-17,
+          1.1368683772161604e-17,
+          3.496985018455951e-17
+        ],
+        "assessment": {
+          "parameters": {
+            "rate": 0.05,
+            "dividend": 0.05,
+            "volatility": 0.1,
+            "premium": 0.2,
+            "maturity": 0.1,
+            "tax": 0.25,
+            "recovery": 0.4,
+            "annual_coupon": 0.0001,
+            "aggregate_face": 0.0001
+          },
+          "boundary": 0.00022167201028948713,
+          "boundary_cashflow": -0.000177228358327577,
+          "right_second_log_margin_derivative": 0.0354456716655154,
+          "recovery_payoff": 0.0008866880411579486,
+          "face_payoff": 0.001,
+          "coupon_perpetuity": 0.004,
+          "recovery_face_slack": 0.00011331195884205138,
+          "recovery_perpetuity_slack": 0.0031133119588420514,
+          "status": "admitted_monotone_payoff",
+          "reason": "Recovery does not exceed either face payoff or coupon perpetuity; the monotone-reward verification applies."
+        },
+        "slsqp_success": true,
+        "slsqp_scaled_objective_discrepancy": 9.967671023710849e-16,
+        "jacobian_active_set_stable": true,
+        "jacobian_max_abs_discrepancy": 0.0
+      },
+      {
+        "target": [
+          -7.126206861655028,
+          65.01796095245004
+        ],
+        "projected": [
+          2.2207282231172463,
+          36.866007499741244
+        ],
+        "boundary_coefficients": [
+          -0.509772299935441,
+          1.1462217961606864
+        ],
+        "active_constraints": [
+          4
+        ],
+        "metric": [
+          1.0,
+          0.02
+        ],
+        "objective": 51.60792257150827,
+        "maximum_constraint_violation": 1.7262241869095474e-18,
+        "kkt_stationarity_max_abs": 1.1102230246251565e-16,
+        "minimum_active_multiplier": 9.363877854405635,
+        "target_jacobian": [
+          [
+            0.15356798795869853,
+            0.05098722605379029
+          ],
+          [
+            2.5493613026895146,
+            0.8464320120413015
+          ]
+        ],
+        "guard": 1e-06,
+        "floor": 0.0001,
+        "actual_principal_guard": 0.33069146801287774,
+        "actual_coupon_guard": 9.999999993626218e-07,
+        "relative_guard_roundoff_allowance": 1.4210854715202004e-14,
+        "floor_roundoff_allowance": [
+          2.524675691253431e-13,
+          4.191179812066962e-12,
+          4.932722625591938e-12
+        ],
+        "assessment": {
+          "parameters": {
+            "rate": 0.08,
+            "dividend": 0.02,
+            "volatility": 0.23,
+            "premium": 0.01,
+            "maturity": 1.0,
+            "tax": 0.27,
+            "recovery": 0.6,
+            "annual_coupon": 2.2207282231172463,
+            "aggregate_face": 36.866007499741244
+          },
+          "boundary": 41.12455559979675,
+          "boundary_cashflow": -12.989914630742852,
+          "right_second_log_margin_derivative": 491.112084338104,
+          "recovery_payoff": 24.67473335987805,
+          "face_payoff": 36.866007499741244,
+          "coupon_perpetuity": 24.67475803463607,
+          "recovery_face_slack": 12.191274139863193,
+          "recovery_perpetuity_slack": 2.4674758019926912e-05,
+          "status": "admitted_monotone_payoff",
+          "reason": "Recovery does not exceed either face payoff or coupon perpetuity; the monotone-reward verification applies."
+        },
+        "slsqp_success": true,
+        "slsqp_scaled_objective_discrepancy": 0.0,
+        "jacobian_active_set_stable": true,
+        "jacobian_max_abs_discrepancy": 1.2508993840754101e-11
+      },
+      {
+        "target": [
+          3.6429475915761564,
+          -14.598385819594888
+        ],
+        "projected": [
+          3.593652680578703,
+          0.5834608487195312
+        ],
+        "boundary_coefficients": [
+          -0.4296302245328778,
+          2.646350327427753
+        ],
+        "active_constraints": [
+          2
+        ],
+        "metric": [
+          1.0,
+          0.02
+        ],
+        "objective": 2.30609967672722,
+        "maximum_constraint_violation": 7.824551553556325e-17,
+        "kkt_stationarity_max_abs": 1.8041124150158794e-16,
+        "minimum_active_multiplier": 0.30761237874040553,
+        "target_jacobian": [
+          [
+            0.9994731389378417,
+            0.0032452533940494923
+          ],
+          [
+            0.16226266970247463,
+            0.0005268610621583791
+          ]
+        ],
+        "guard": 1e-06,
+        "floor": 0.0001,
+        "actual_principal_guard": 0.9999314435577252,
+        "actual_coupon_guard": 0.9999972173159491,
+        "relative_guard_roundoff_allowance": 1.4210854715202004e-14,
+        "floor_roundoff_allowance": [
+          4.0855100912480143e-13,
+          6.63318188252937e-14,
+          3.5106309225061664e-13
+        ],
+        "assessment": {
+          "parameters": {
+            "rate": 0.05,
+            "dividend": 0.05,
+            "volatility": 0.1,
+            "premium": 0.2,
+            "maturity": 0.1,
+            "tax": 0.25,
+            "recovery": 0.4,
+            "annual_coupon": 3.593652680578703,
+            "aggregate_face": 0.5834608487195312
+          },
+          "boundary": 9.99999999870697e-05,
+          "boundary_cashflow": -8.529442997629392,
+          "right_second_log_margin_derivative": 1705.8885995258781,
+          "recovery_payoff": 0.0003999999999482788,
+          "face_payoff": 5.834608487195312,
+          "coupon_perpetuity": 143.7461072231481,
+          "recovery_face_slack": 5.8342084871953634,
+          "recovery_perpetuity_slack": 143.74570722314814,
+          "status": "admitted_monotone_payoff",
+          "reason": "Recovery does not exceed either face payoff or coupon perpetuity; the monotone-reward verification applies."
+        },
+        "slsqp_success": true,
+        "slsqp_scaled_objective_discrepancy": 0.0,
+        "jacobian_active_set_stable": true,
+        "jacobian_max_abs_discrepancy": 1.3687120013761156e-12
+      },
+      {
+        "target": [
+          8.398217356506535,
+          78.8558738677425
+        ],
+        "projected": [
+          8.398217356506535,
+          78.8558738677425
+        ],
+        "boundary_coefficients": [
+          -0.509772299935441,
+          1.1462217961606864
+        ],
+        "active_constraints": [],
+        "metric": [
+          1.0,
+          0.02
+        ],
+        "objective": 0.0,
+        "maximum_constraint_violation": -3.641509978804772,
+        "kkt_stationarity_max_abs": 0.0,
+        "minimum_active_multiplier": null,
+        "target_jacobian": [
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "guard": 1e-06,
+        "floor": 0.0001,
+        "actual_principal_guard": 0.3448416313305743,
+        "actual_coupon_guard": 0.44634944368462337,
+        "relative_guard_roundoff_allowance": 1.4210854715202004e-14,
+        "floor_roundoff_allowance": [
+          9.547667737600176e-13,
+          8.964874935798264e-12,
+          1.076244870542819e-11
+        ],
+        "assessment": {
+          "parameters": {
+            "rate": 0.08,
+            "dividend": 0.02,
+            "volatility": 0.23,
+            "premium": 0.01,
+            "maturity": 1.0,
+            "tax": 0.27,
+            "recovery": 0.6,
+            "annual_coupon": 8.398217356506535,
+            "aggregate_face": 78.8558738677425
+          },
+          "boundary": 86.10514280532028,
+          "boundary_cashflow": -31.6013839986937,
+          "right_second_log_margin_derivative": 1194.7593194213118,
+          "recovery_payoff": 51.66308568319217,
+          "face_payoff": 78.8558738677425,
+          "coupon_perpetuity": 93.31352618340595,
+          "recovery_face_slack": 27.19278818455033,
+          "recovery_perpetuity_slack": 41.65044050021378,
+          "status": "admitted_monotone_payoff",
+          "reason": "Recovery does not exceed either face payoff or coupon perpetuity; the monotone-reward verification applies."
+        },
+        "slsqp_success": true,
+        "slsqp_scaled_objective_discrepancy": 0.0,
+        "jacobian_active_set_stable": true,
+        "jacobian_max_abs_discrepancy": 3.319655661471188e-11
+      },
+      {
+        "target": [
+          -1.8990733623146427,
+          22.549040114370595
+        ],
+        "projected": [
+          0.0001,
+          0.00029355785746262066
+        ],
+        "boundary_coefficients": [
+          -0.4296302245328778,
+          2.646350327427753
+        ],
+        "active_constraints": [
+          0,
+          3
+        ],
+        "metric": [
+          1.0,
+          0.02
+        ],
+        "objective": 6.887889442761381,
+        "maximum_constraint_violation": 5.286669433600904e-21,
+        "kkt_stationarity_max_abs": 0.0,
+        "minimum_active_multiplier": 0.5753010167951149,
+        "target_jacobian": [
+          [
+            0.0,
+            3.145191672509153e-18
+          ],
+          [
+            0.0,
+            1.1102230246251565e-16
+          ]
+        ],
+        "guard": 1e-06,
+        "floor": 0.0001,
+        "actual_principal_guard": 9.999999995846665e-07,
+        "actual_coupon_guard": 0.26610609023809173,
+        "relative_guard_roundoff_allowance": 1.4210854715202004e-14,
+        "floor_roundoff_allowance": [
+          1.1368683772161604e-17,
+          3.3373664503258245e-17,
+          9.32027381473385e-17
+        ],
+        "assessment": {
+          "parameters": {
+            "rate": 0.05,
+            "dividend": 0.05,
+            "volatility": 0.1,
+            "premium": 0.2,
+            "maturity": 0.1,
+            "tax": 0.25,
+            "recovery": 0.4,
+            "annual_coupon": 0.0001,
+            "aggregate_face": 0.00029355785746262066
+          },
+          "boundary": 0.0007338939097619083,
+          "boundary_cashflow": -3.83082400904778e-05,
+          "right_second_log_margin_derivative": 0.007661648018095558,
+          "recovery_payoff": 0.002935575639047633,
+          "face_payoff": 0.0029355785746262063,
+          "coupon_perpetuity": 0.004,
+          "recovery_face_slack": 2.9355785731953465e-09,
+          "recovery_perpetuity_slack": 0.001064424360952367,
+          "status": "admitted_monotone_payoff",
+          "reason": "Recovery does not exceed either face payoff or coupon perpetuity; the monotone-reward verification applies."
+        },
+        "slsqp_success": true,
+        "slsqp_scaled_objective_discrepancy": 0.0,
+        "jacobian_active_set_stable": true,
+        "jacobian_max_abs_discrepancy": 1.1102230246251565e-16
+      },
+      {
+        "target": [
+          31.826470169039837,
+          -12.916328014267528
+        ],
+        "projected": [
+          31.586627382991963,
+          14.047968501529239
+        ],
+        "boundary_coefficients": [
+          -0.509772299935441,
+          1.1462217961606864
+        ],
+        "active_constraints": [
+          2
+        ],
+        "metric": [
+          1.0,
+          0.02
+        ],
+        "objective": 7.2994951469277005,
+        "maximum_constraint_violation": 1.3272667470295985e-15,
+        "kkt_stationarity_max_abs": 1.4988010832439613e-15,
+        "minimum_active_multiplier": 0.5902151104944117,
+        "target_jacobian": [
+          [
+            0.9960596890016826,
+            0.008859779847777131
+          ],
+          [
+            0.4429889923888566,
+            0.003940310998317487
+          ]
+        ],
+        "guard": 1e-06,
+        "floor": 0.0001,
+        "actual_principal_guard": 0.9999957289198081,
+        "actual_coupon_guard": 0.9999998290415771,
+        "relative_guard_roundoff_allowance": 1.4210854715202004e-14,
+        "floor_roundoff_allowance": [
+          3.5909837814633606e-12,
+          1.597069115351728e-12,
+          3.661179491298661e-12
+        ],
+        "assessment": {
+          "parameters": {
+            "rate": 0.08,
+            "dividend": 0.02,
+            "volatility": 0.23,
+            "premium": 0.01,
+            "maturity": 1.0,
+            "tax": 0.27,
+            "recovery": 0.6,
+            "annual_coupon": 31.586627382991963,
+            "aggregate_face": 14.047968501529239
+          },
+          "boundary": 0.00010000000000413813,
+          "boundary_cashflow": -37.10614449111337,
+          "right_second_log_margin_derivative": 1402.8788087377454,
+          "recovery_payoff": 6.000000000248288e-05,
+          "face_payoff": 14.047968501529239,
+          "coupon_perpetuity": 350.96252647768847,
+          "recovery_face_slack": 14.047908501529236,
+          "recovery_perpetuity_slack": 350.96246647768845,
+          "status": "admitted_monotone_payoff",
+          "reason": "Recovery does not exceed either face payoff or coupon perpetuity; the monotone-reward verification applies."
+        },
+        "slsqp_success": true,
+        "slsqp_scaled_objective_discrepancy": 0.0,
+        "jacobian_active_set_stable": true,
+        "jacobian_max_abs_discrepancy": 5.272782210852256e-12
+      },
+      {
+        "target": [
+          21.539411580283325,
+          -20.42647482263196
+        ],
+        "projected": [
+          21.461774093641974,
+          3.484318280598861
+        ],
+        "boundary_coefficients": [
+          -0.4296302245328778,
+          2.646350327427753
+        ],
+        "active_constraints": [
+          2
+        ],
+        "metric": [
+          1.0,
+          0.02
+        ],
+        "objective": 5.720274057921099,
+        "maximum_constraint_violation": 7.326496180570796e-17,
+        "kkt_stationarity_max_abs": 3.191891195797325e-16,
+        "minimum_active_multiplier": 0.48447702738333226,
+        "target_jacobian": [
+          [
+            0.9994731389378417,
+            0.0032452533940494923
+          ],
+          [
+            0.16226266970247463,
+            0.0005268610621583791
+          ]
+        ],
+        "guard": 1e-06,
+        "floor": 0.0001,
+        "actual_principal_guard": 0.9999885199925141,
+        "actual_coupon_guard": 0.9999995340552956,
+        "relative_guard_roundoff_allowance": 1.4210854715202004e-14,
+        "floor_roundoff_allowance": [
+          2.439921228601858e-12,
+          3.961211269369029e-13,
+          2.0965391792572747e-12
+        ],
+        "assessment": {
+          "parameters": {
+            "rate": 0.05,
+            "dividend": 0.05,
+            "volatility": 0.1,
+            "premium": 0.2,
+            "maturity": 0.1,
+            "tax": 0.25,
+            "recovery": 0.4,
+            "annual_coupon": 21.461774093641974,
+            "aggregate_face": 3.484318280598861
+          },
+          "boundary": 9.999999986085762e-05,
+          "boundary_cashflow": -50.93910837622065,
+          "right_second_log_margin_derivative": 10187.821675244128,
+          "recovery_payoff": 0.00039999999944343047,
+          "face_payoff": 34.84318280598861,
+          "coupon_perpetuity": 858.4709637456789,
+          "recovery_face_slack": 34.84278280598917,
+          "recovery_perpetuity_slack": 858.4705637456794,
+          "status": "admitted_monotone_payoff",
+          "reason": "Recovery does not exceed either face payoff or coupon perpetuity; the monotone-reward verification applies."
+        },
+        "slsqp_success": true,
+        "slsqp_scaled_objective_discrepancy": 0.0,
+        "jacobian_active_set_stable": true,
+        "jacobian_max_abs_discrepancy": 1.2470942247627681e-11
+      },
+      {
+        "target": [
+          27.67142580626557,
+          60.32995963250166
+        ],
+        "projected": [
+          27.67142580626557,
+          60.32995963250166
+        ],
+        "boundary_coefficients": [
+          -0.509772299935441,
+          1.1462217961606864
+        ],
+        "active_constraints": [],
+        "metric": [
+          1.0,
+          0.02
+        ],
+        "objective": 0.0,
+        "maximum_constraint_violation": -23.993787605953123,
+        "kkt_stationarity_max_abs": 0.0,
+        "minimum_active_multiplier": null,
+        "target_jacobian": [
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "guard": 1e-06,
+        "floor": 0.0001,
+        "actual_principal_guard": 0.4525566867424847,
+        "actual_coupon_guard": 0.8925804911570999,
+        "relative_guard_roundoff_allowance": 1.4210854715202004e-14,
+        "floor_roundoff_allowance": [
+          3.145876895162652e-12,
+          6.858722330491862e-12,
+          9.46529792918462e-12
+        ],
+        "assessment": {
+          "parameters": {
+            "rate": 0.08,
+            "dividend": 0.02,
+            "volatility": 0.23,
+            "premium": 0.01,
+            "maturity": 1.0,
+            "tax": 0.27,
+            "recovery": 0.6,
+            "annual_coupon": 27.67142580626557,
+            "aggregate_face": 60.32995963250166
+          },
+          "boundary": 55.04538831651477,
+          "boundary_cashflow": -46.40195971483637,
+          "right_second_log_margin_derivative": 1754.3273994267058,
+          "recovery_payoff": 33.02723298990886,
+          "face_payoff": 60.32995963250166,
+          "coupon_perpetuity": 307.46028673628416,
+          "recovery_face_slack": 27.302726642592802,
+          "recovery_perpetuity_slack": 274.4330537463753,
+          "status": "admitted_monotone_payoff",
+          "reason": "Recovery does not exceed either face payoff or coupon perpetuity; the monotone-reward verification applies."
+        },
+        "slsqp_success": true,
+        "slsqp_scaled_objective_discrepancy": 0.0,
+        "jacobian_active_set_stable": true,
+        "jacobian_max_abs_discrepancy": 3.319655661471188e-11
+      }
+    ]
+  },
+  "cross_review_guard_regression": {
+    "target": [
+      0.00010240420916150671,
+      0.0017
+    ],
+    "projected": [
+      0.00010240430744171826,
+      0.0016999999940798135
+    ],
+    "boundary_coefficients": [
+      -0.509772299935441,
+      1.1462217961606864
+    ],
+    "active_constraints": [
+      4
+    ],
+    "metric": [
+      1.0,
+      1.0
+    ],
+    "objective": 4.8470242950021645e-21,
+    "maximum_constraint_violation": -1.817507470765096e-23,
+    "kkt_stationarity_max_abs": 5.75057448187028e-20,
+    "minimum_active_multiplier": 9.84583596773079e-11,
+    "target_jacobian": [
+      [
+        0.0036154768316744024,
+        0.060020039644722877
+      ],
+      [
+        0.060020039644722877,
+        0.9963845231683255
+      ]
+    ],
+    "guard": 1e-06,
+    "floor": 0.0001,
+    "actual_principal_guard": 0.33069146801287796,
+    "actual_coupon_guard": 9.999999996956888e-07,
+    "relative_guard_roundoff_allowance": 1.4210854715202004e-14,
+    "floor_roundoff_allowance": [
+      1.16420218821211e-17,
+      1.9326762345369997e-16,
+      2.2746234276555476e-16
+    ],
+    "assessment": {
+      "parameters": {
+        "rate": 0.08,
+        "dividend": 0.02,
+        "volatility": 0.23,
+        "premium": 0.01,
+        "maturity": 1.0,
+        "tax": 0.27,
+        "recovery": 0.6,
+        "annual_coupon": 0.00010240430744171826,
+        "aggregate_face": 0.0016999999940798135
+      },
+      "boundary": 0.0018963741673594602,
+      "boundary_cashflow": -0.0005990031547494026,
+      "right_second_log_margin_derivative": 0.022646622107727887,
+      "recovery_payoff": 0.001137824500415676,
+      "face_payoff": 0.0016999999940798135,
+      "coupon_perpetuity": 0.001137825638241314,
+      "recovery_face_slack": 0.0005621754936641374,
+      "recovery_perpetuity_slack": 1.1378256379625251e-09,
+      "status": "admitted_monotone_payoff",
+      "reason": "Recovery does not exceed either face payoff or coupon perpetuity; the monotone-reward verification applies."
+    }
+  },
+  "checks": {
+    "baseline_admitted": true,
+    "baseline_green_agreement": true,
+    "baseline_gradient_regression": true,
+    "counterexample_rejected": true,
+    "counterexample_independently_negative": true,
+    "admitted_scan_nonnegative": true,
+    "admitted_scan_monotone_debt": true,
+    "convex_projection_regression": true,
+    "projection_gradient_regression": true,
+    "relative_guard_regression": true,
+    "all_returned_projection_guards": true
+  },
+  "passed": true
+}

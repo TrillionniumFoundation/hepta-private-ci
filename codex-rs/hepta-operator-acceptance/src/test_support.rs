@@ -1,82 +1,115 @@
 #[cfg(unix)]
 use std::os::unix::fs::PermissionsExt;
 
+use base64::Engine as _;
+use base64::engine::general_purpose::STANDARD;
+use base64::engine::general_purpose::STANDARD_NO_PAD;
+use ed25519_dalek::Signer as _;
+use ed25519_dalek::SigningKey;
+use sha2::Digest as _;
+use sha2::Sha256;
+use sha2::Sha512;
 use tempfile::TempDir;
 
-pub(crate) fn private_tempdir(label: &str) -> TempDir {
+pub(crate) struct PrivateTempDir {
+    _temporary: TempDir,
+    path: std::path::PathBuf,
+}
+
+impl PrivateTempDir {
+    pub(crate) fn path(&self) -> &std::path::Path {
+        &self.path
+    }
+}
+
+pub(crate) fn private_tempdir(label: &str) -> PrivateTempDir {
     let temporary = tempfile::tempdir().unwrap_or_else(|error| panic!("{label}: {error}"));
     #[cfg(unix)]
     std::fs::set_permissions(temporary.path(), std::fs::Permissions::from_mode(0o700))
         .unwrap_or_else(|error| panic!("secure {label}: {error}"));
-    temporary
-}
-
-pub(crate) struct TestSshIdentity {
-    #[cfg(unix)]
-    pub(crate) private_key: std::path::PathBuf,
-    pub(crate) public_blob: String,
-    pub(crate) fingerprint: String,
-}
-
-#[cfg(unix)]
-pub(crate) fn test_ssh_identity(root: &std::path::Path) -> TestSshIdentity {
-    use std::process::Command;
-
-    let private_key = root.join("operator-key");
-    let generated = Command::new("/usr/bin/ssh-keygen")
-        .args(["-q", "-t", "ed25519", "-N", "", "-f"])
-        .arg(&private_key)
-        .status()
-        .expect("start test-only ssh-keygen");
-    assert!(generated.success(), "generate test-only Ed25519 key");
-    let public_key = private_key.with_extension("pub");
-    let public = std::fs::read_to_string(&public_key).expect("read generated public key");
-    let mut fields = public.split_ascii_whitespace();
-    assert_eq!(fields.next(), Some("ssh-ed25519"));
-    let public_blob = fields.next().expect("OpenSSH public key blob").to_string();
-
-    let output = Command::new("/usr/bin/ssh-keygen")
-        .args(["-E", "sha256", "-lf"])
-        .arg(public_key)
-        .output()
-        .expect("fingerprint test-only public key");
-    assert!(output.status.success(), "fingerprint test-only Ed25519 key");
-    let fingerprint = std::str::from_utf8(&output.stdout)
-        .expect("UTF-8 fingerprint output")
-        .split_ascii_whitespace()
-        .nth(1)
-        .expect("OpenSSH fingerprint field")
-        .to_string();
-    TestSshIdentity {
-        private_key,
-        public_blob,
-        fingerprint,
+    #[cfg(not(windows))]
+    let path = temporary.path().to_path_buf();
+    #[cfg(windows)]
+    let path = {
+        // Only create a new fixture leaf. Never harden tempfile's existing ACL.
+        let path = temporary.path().join("private");
+        assert!(!path.exists());
+        let directory = codex_utils_path::create_private_state_directory(&path)
+            .unwrap_or_else(|error| panic!("create private {label}: {error}"));
+        codex_utils_path::private_state_snapshot(&directory).expect("private fixture parent");
+        path
+    };
+    PrivateTempDir {
+        _temporary: temporary,
+        path,
     }
 }
 
-#[cfg(not(unix))]
-pub(crate) fn test_ssh_identity(_root: &std::path::Path) -> TestSshIdentity {
-    use base64::Engine as _;
-    use base64::engine::general_purpose::STANDARD;
-    use base64::engine::general_purpose::STANDARD_NO_PAD;
-    use sha2::Digest as _;
+#[cfg(windows)]
+#[path = "windows_custody_test_support.rs"]
+pub(crate) mod windows_custody;
 
-    // Provide public material for the portable policy and challenge tests.
-    // Verification still fails closed without the Unix descriptor backend.
-    let public = ed25519_dalek::SigningKey::from_bytes(&[42; 32]).verifying_key();
-    let mut blob = 11_u32.to_be_bytes().to_vec();
-    blob.extend_from_slice(b"ssh-ed25519");
-    blob.extend_from_slice(&32_u32.to_be_bytes());
-    blob.extend_from_slice(public.as_bytes());
-    TestSshIdentity {
-        public_blob: STANDARD.encode(&blob),
-        fingerprint: format!(
+// This module is compiled only for tests. These ephemeral fixture keys are never
+// operator keys and never mint deployment authority. Frozen OpenSSH-produced
+// signatures in sshsig_tests retain independent format interoperability coverage.
+pub(crate) struct TestSshKey(SigningKey);
+
+impl TestSshKey {
+    pub(crate) fn new() -> Self {
+        Self(SigningKey::from_bytes(&rand::random()))
+    }
+
+    fn public_blob(&self) -> Vec<u8> {
+        let mut blob = Vec::new();
+        append_ssh_string(&mut blob, b"ssh-ed25519");
+        append_ssh_string(&mut blob, self.0.verifying_key().as_bytes());
+        blob
+    }
+
+    pub(crate) fn public_key(&self) -> String {
+        format!("ssh-ed25519 {}", STANDARD.encode(self.public_blob()))
+    }
+
+    pub(crate) fn fingerprint(&self) -> String {
+        format!(
             "SHA256:{}",
-            STANDARD_NO_PAD.encode(sha2::Sha256::digest(&blob))
-        ),
+            STANDARD_NO_PAD.encode(Sha256::digest(self.public_blob()))
+        )
+    }
+
+    pub(crate) fn sign(&self, statement: &[u8], namespace: &str) -> Vec<u8> {
+        let mut signed = b"SSHSIG".to_vec();
+        append_ssh_string(&mut signed, namespace.as_bytes());
+        append_ssh_string(&mut signed, b"");
+        append_ssh_string(&mut signed, b"sha512");
+        append_ssh_string(&mut signed, &Sha512::digest(statement));
+        let signature = self.0.sign(&signed);
+        let mut signature_blob = Vec::new();
+        append_ssh_string(&mut signature_blob, b"ssh-ed25519");
+        append_ssh_string(&mut signature_blob, &signature.to_bytes());
+
+        let mut packet = b"SSHSIG".to_vec();
+        packet.extend_from_slice(&1_u32.to_be_bytes());
+        append_ssh_string(&mut packet, &self.public_blob());
+        append_ssh_string(&mut packet, namespace.as_bytes());
+        append_ssh_string(&mut packet, b"");
+        append_ssh_string(&mut packet, b"sha512");
+        append_ssh_string(&mut packet, &signature_blob);
+        let mut armor = b"-----BEGIN SSH SIGNATURE-----\n".to_vec();
+        for line in STANDARD.encode(packet).as_bytes().chunks(70) {
+            armor.extend_from_slice(line);
+            armor.push(b'\n');
+        }
+        armor.extend_from_slice(b"-----END SSH SIGNATURE-----\n");
+        armor
     }
 }
 
-#[cfg(not(unix))]
-pub(crate) const UNSUPPORTED_SSHSIG_TEST_ENVELOPE: &[u8] =
-    b"-----BEGIN SSH SIGNATURE-----\nbackend-unavailable-test\n-----END SSH SIGNATURE-----\n";
+fn append_ssh_string(output: &mut Vec<u8>, value: &[u8]) {
+    output.extend_from_slice(
+        &u32::try_from(value.len())
+            .expect("bounded fixture SSH string")
+            .to_be_bytes(),
+    );
+    output.extend_from_slice(value);
+}

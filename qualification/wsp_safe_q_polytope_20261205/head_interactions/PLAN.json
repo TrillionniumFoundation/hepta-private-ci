@@ -1,0 +1,71 @@
+{
+  "baseline_sha256": "608e4f54ebf89d85f9778a26034144c6c7cc3f5f8e0b988cbcd9a5ac57dcb937",
+  "blind256_accessed": false,
+  "budget": {
+    "cpu_seconds": 10,
+    "output_bytes": 2097152,
+    "wall_seconds": 30
+  },
+  "coalitions": 8,
+  "environment_sha256": "776d8403bf00e8ed36c9b9d64a4826818e8f37c455b6f364b40ecdc87edcb6b7",
+  "frozen_utc": "2026-12-05T01:34:33.934003+00:00",
+  "full_candidate_sha256": "325a1392ac45edc45319a6640c38d3257ecba695388550850fb529d6a618d747",
+  "heads": [
+    "WAIT",
+    "READ",
+    "REPAIR"
+  ],
+  "inputs": [
+    {
+      "bytes": 2149162,
+      "path": "/tmp/neuron_audit_safe_action_20261204_archive/head_readback/COMPLETE_RESULT.json",
+      "role": "heads",
+      "sha256": "0852babf898640066947e3edbbbf2af3be46a54ffec2371044bad288fd25b24d"
+    },
+    {
+      "bytes": 286764,
+      "path": "/tmp/neuron_audit_safe_action_20261204_archive/native_qualification/RESULT.json",
+      "role": "full",
+      "sha256": "0e9d4518b737c27c7b7c38fcc6f1760d52b85aa0e8039bd1cb4e47e2ce732290"
+    },
+    {
+      "bytes": 8584,
+      "path": "/tmp/neuron_audit_safe_action_20261204_archive/head_readback/SUMMARY.json",
+      "role": "summary",
+      "sha256": "fd792b47739bdaba2925244a188b5c339e3f46376b97cc204204e55c9250d016"
+    },
+    {
+      "bytes": 28784,
+      "path": "/tmp/neuron_audit_safe_action_20261204_archive/head_readback/EXACT_PATCHES.json",
+      "role": "patches",
+      "sha256": "1f87ad71ef77130b3dd3c09f254f8c19a19acc0a918d05b3faedee40a5ed6d29"
+    }
+  ],
+  "limitations": [
+    "existing exposed TRAIN64 diagnostic",
+    "not an all-state or clipped NDU guard",
+    "not population confidence intervals",
+    "not unique neuronal causality",
+    "released interval inputs are conditional on prior qualification"
+  ],
+  "method": "exact Fraction Harsanyi/Mobius and six-permutation Shapley; collect identical coalition variables before interval arithmetic",
+  "new_draws": 0,
+  "new_fits": 0,
+  "new_forward_calls": 0,
+  "schema": "hepta.existing-eight-coalition-diagnostic-plan.v1",
+  "selection": "none; every coalition/world and attribution reported",
+  "sources": [
+    {
+      "bytes": 2008,
+      "path": "/tmp/wsp_head_coalition_20261205/THEOREM.md",
+      "sha256": "f361c0d8e68a15e5bdbd6f7566798d140d664870f4fa904818b6466d044c45ea"
+    },
+    {
+      "bytes": 7151,
+      "path": "/tmp/wsp_head_coalition_20261205/analyze.py",
+      "sha256": "1975f132bb7487892646165497e066fd1d8fcc82f0cf5b007fd6b5da936b7e18"
+    }
+  ],
+  "status": "SEALED_BEFORE_ATTRIBUTION_COMPUTATION",
+  "worlds": 64
+}

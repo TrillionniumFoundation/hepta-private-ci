@@ -110,7 +110,7 @@ impl Drop for FixtureCleanup {
 }
 impl Fixture {
     fn new() -> Self {
-        Self::new_event(false)
+        Self::new_event(/*legacy*/ false)
     }
     fn new_event(legacy: bool) -> Self {
         let serial = NEXT.fetch_add(1, Ordering::Relaxed);
@@ -131,7 +131,8 @@ impl Fixture {
         let nonce_journal =
             crate::AckOnlyGrantNonceJournalV1::open_preexisting(&nonce_dir).unwrap();
         let binding = dg("test-only-ackonly-ledger-binding");
-        let mut ledger = DurableLedger::create(new_file(&dir, "ledger"), binding, 16).unwrap();
+        let mut ledger =
+            DurableLedger::create(new_file(&dir, "ledger"), binding, /*max_records*/ 16).unwrap();
         let witness = LedgerWitnessStore::create(new_file(&dir, "witness"), binding).unwrap();
         let event = if legacy {
             LedgerEvent::Decision(crate::EpisodeDecision {
@@ -491,7 +492,7 @@ fn wrong_binding_or_wrong_expected_previous_frontier_denied() {
 }
 #[test]
 fn a_legacy_unauthenticated_original_event_is_not_recoverable_through_this_qualification() {
-    let mut f = Fixture::new_event(true);
+    let mut f = Fixture::new_event(/*legacy*/ true);
     assert_eq!(
         f.try_repair(NOW),
         Err(AckOnlyRecoveryError::UnsupportedOriginalEventKind)
@@ -584,7 +585,7 @@ fn previously_acknowledged_terminal_outcome_cold_reopens_new_native_file_handles
             .open(recovered_dir.join("ledger"))
             .unwrap(),
         binding,
-        16,
+        /*max_records*/ 16,
         crate::LedgerRecovery::Acknowledged(anchor),
     )
     .unwrap();
@@ -767,7 +768,7 @@ fn child_only_readonly_original_native_ledger_recovery() {
             .open(path.join("ledger"))
             .unwrap(),
         binding,
-        16,
+        /*max_records*/ 16,
         crate::LedgerRecovery::Acknowledged(anchor),
     )
     .unwrap();

@@ -15,7 +15,12 @@ pub mod model_worker;
 
 pub mod final_use_authorizer;
 pub mod native_app_server;
+mod native_capture_decision_command;
+pub use native_capture_decision_command::NativeCaptureDecisionOperationV1;
+pub use native_capture_decision_command::run_native_capture_decision_command_v1;
+pub mod neuron_feature_intent;
 pub mod neuron_microbatch;
+pub mod neuron_worker_control;
 pub mod runtime_codex_attempt;
 pub mod runtime_codex_quarantine;
 pub mod runtime_codex_thread_lifecycle;

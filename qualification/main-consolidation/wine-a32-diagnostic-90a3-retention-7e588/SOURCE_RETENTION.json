@@ -1,0 +1,61 @@
+{
+  "schema": "historical-diagnostic-source-retention/v1",
+  "original": {
+    "commit": "90a3f642d7b66e2621da1a16c146a52c3c92b751",
+    "ordered_parents": [
+      "a32d73f00cfc292ff1ed4ac5cef958ca9f238020"
+    ],
+    "historical_ref": "refs/heads/diagnostic/a32-wine-repro-20261022"
+  },
+  "reviewed_current": "e76103ba0fb920391d441c66ec6c3617f06fe8c5",
+  "source_files": [
+    {
+      "path": ".github/scripts/a32_wine_diagnostic.py",
+      "mode": "100644",
+      "original_blob": "4e687b74246ad2bfd98169c7b96801f9f5cd138c",
+      "retained_at": "qualification/main-consolidation/wine-a32-diagnostic-90a3-retention-7e588/original-tree/.github/scripts/a32_wine_diagnostic.py.txt",
+      "reuse_existing_exact_blob": false,
+      "bytes": 27941,
+      "sha256": "4bded267bf20a5d50c20586249a793e15c99e6fd20a7d33871839183905bfa54"
+    },
+    {
+      "path": ".github/scripts/test_a32_wine_diagnostic.py",
+      "mode": "100644",
+      "original_blob": "ab47b623c654ba1041a58b01a5ad4bdb8dbcd18e",
+      "retained_at": "qualification/main-consolidation/wine-a32-diagnostic-90a3-retention-7e588/original-tree/.github/scripts/test_a32_wine_diagnostic.py.txt",
+      "reuse_existing_exact_blob": false,
+      "bytes": 23058,
+      "sha256": "e1f9fc5745486e07775c371dcf5676dfd128a204f67c9d59378a47954840752a"
+    },
+    {
+      "path": ".github/workflows/a32-wine-diagnostic.yml",
+      "mode": "100644",
+      "original_blob": "8fef403e669baf09f638f2ff25d7ecf527ad6cad",
+      "retained_at": "qualification/main-consolidation/wine-a32-diagnostic-90a3-retention-7e588/original-tree/.github/workflows/a32-wine-diagnostic.yml.txt",
+      "reuse_existing_exact_blob": false,
+      "bytes": 2638,
+      "sha256": "a3cf5e2a5ad9575901aa7e30572e0607cb7d1757ffdd05fa3b5a2b1df2ce134b"
+    }
+  ],
+  "disposition": [
+    "Preserve all three original source files byte-for-byte as inactive text, outside active workflows and Python test discovery.",
+    "Retain the exact a32 direct-parent/source-tree/branch/index/raw-byte guards; this fixed diagnostic is not applicable to the consolidated checkout.",
+    "Retain the original parallel suite followed by four isolated cases, explicit result/BEP checks, source-integrity and process-settlement limits. A later isolated success cannot replace a failed original parallel suite.",
+    "Preserve current Wine target, all thirteen current Rust control functions, wrappers and CI policies. This original node changes no existing production path."
+  ],
+  "complete_semantic_review_performed": true,
+  "diagnostic_controls": {
+    "python_tests": 44,
+    "assert_attribute_calls": 79,
+    "inventory_only": true
+  },
+  "source_history_scope": "This single original node and its explicit path dispositions; no recursive ancestor source acceptance.",
+  "execution": {
+    "original_scripts_run": false,
+    "fixtures_run": false,
+    "workflows_dispatched": false,
+    "tools_downloaded": false,
+    "runtime_pass_claimed": false
+  },
+  "workflow_activation_authorized": false
+}

@@ -52,7 +52,9 @@ impl EvidenceRecoveryFrontierV2 {
             return Err(invalid("frontier generation must be positive"));
         }
         // Both versions remain structurally readable for historical audit.
-        // Production admission separately requires version 2 and recomputes it.
+        // This V2 module provides a DTO, signing bytes, and hashes only.
+        // Production recovery still uses V1; V2 signature verification,
+        // trust binding, and snapshot recomputation are not wired there.
         if !matches!(self.snapshot.schema_version, 1 | 2)
             || self.snapshot.database_lineage != EVIDENCE_DATABASE_LINEAGE
         {

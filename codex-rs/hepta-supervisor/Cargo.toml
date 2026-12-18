@@ -1,4 +1,5 @@
 [package]
+build = "build.rs"
 edition.workspace = true
 license.workspace = true
 name = "codex-hepta-supervisor"
@@ -22,6 +23,13 @@ production-authority = []
 [[bin]]
 name = "hepta-supervisord"
 path = "src/main.rs"
+test = false
+
+# A small private child program for the native paired-process tests. It is
+# compiled in the ordinary profile; no authority feature is enabled.
+[[bin]]
+name = "hepta-supervisor-paired-fixture"
+path = "src/bin/hepta-supervisor-paired-fixture.rs"
 test = false
 
 [[bin]]
@@ -108,3 +116,6 @@ tempfile = { workspace = true }
 
 [target.'cfg(windows)'.dependencies]
 windows-sys = { version = "0.52", features = ["Win32_Foundation", "Win32_Storage_FileSystem"] }
+
+[target.'cfg(windows)'.dev-dependencies]
+codex-utils-path = { workspace = true }

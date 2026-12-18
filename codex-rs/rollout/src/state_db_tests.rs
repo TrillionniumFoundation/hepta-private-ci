@@ -21,7 +21,7 @@ fn cursor_to_anchor_normalizes_timestamp_format() {
 
     let expected_ts = codex_utils_time::Timestamp::parse_filename_timestamp(ts_str)
         .expect("ts should parse")
-        .with_nanosecond(0)
+        .with_nanosecond(/*nanoseconds*/ 0)
         .expect("nanosecond");
 
     assert_eq!(anchor.ts, expected_ts);
@@ -41,6 +41,96 @@ fn cursor_to_anchor_preserves_recency_tie_breaker() {
         serde_json::to_string(&cursor).expect("cursor should serialize"),
         format!("\"{token}\"")
     );
+}
+
+#[cfg(unix)]
+#[tokio::test]
+async fn list_threads_db_accepts_runtime_home_alias_but_rejects_retargeting() -> anyhow::Result<()>
+{
+    use std::os::unix::fs::DirBuilderExt;
+    use std::os::unix::fs::symlink;
+
+    let root = TempDir::new()?;
+    let runtime_home = root.path().join("runtime-sqlite");
+    std::fs::DirBuilder::new()
+        .mode(0o700)
+        .create(&runtime_home)?;
+    let alias = root.path().join("sqlite-alias");
+    symlink(&runtime_home, &alias)?;
+    let requested_sqlite = codex_state::SqliteConfig::new_for_testing(alias.as_path().abs());
+    let runtime =
+        codex_state::StateRuntime::init(requested_sqlite.clone(), "test-provider".to_string())
+            .await?;
+    assert_ne!(runtime.sqlite(), &requested_sqlite);
+    let thread_id = ThreadId::new();
+    let rollout_path = write_rollout_with_user_message(
+        runtime.sqlite().home(),
+        thread_id,
+        "retained message",
+        ThreadHistoryMode::Legacy,
+    )?;
+    let metadata = metadata::extract_metadata_from_rollout(rollout_path.as_path(), "test-provider")
+        .await?
+        .metadata;
+    runtime.upsert_thread(&metadata).await?;
+    let persisted_metadata = runtime.get_thread(thread_id).await?;
+    assert!(persisted_metadata.is_some());
+
+    for phase in 0..3 {
+        if phase == 1 {
+            let other_home = root.path().join("other-sqlite");
+            std::fs::DirBuilder::new().mode(0o700).create(&other_home)?;
+            std::fs::remove_file(&alias)?;
+            symlink(other_home, &alias)?;
+        } else if phase == 2 {
+            std::fs::remove_file(&alias)?;
+        }
+        let ids = list_thread_ids_db(
+            Some(runtime.as_ref()),
+            &requested_sqlite,
+            /*page_size*/ 10,
+            /*cursor*/ None,
+            ThreadSortKey::CreatedAt,
+            &[],
+            /*model_providers*/ None,
+            /*archived_only*/ false,
+            "configured_alias",
+        )
+        .await;
+        let page = list_threads_db(
+            Some(runtime.as_ref()),
+            &requested_sqlite,
+            /*page_size*/ 10,
+            /*cursor*/ None,
+            ThreadSortKey::CreatedAt,
+            SortDirection::Desc,
+            &[],
+            /*model_providers*/ None,
+            /*cwd_filters*/ None,
+            /*relation_filter*/ None,
+            /*archived*/ false,
+            /*section*/ None,
+            /*project_id*/ None,
+            /*search_term*/ None,
+        )
+        .await;
+        let expected = (phase == 0).then_some(vec![thread_id]);
+        assert_eq!(ids, expected);
+        assert_eq!(
+            page.map(|page| page
+                .items
+                .into_iter()
+                .map(|item| item.id)
+                .collect::<Vec<_>>()),
+            expected,
+        );
+        assert_eq!(
+            runtime.get_thread(thread_id).await?,
+            persisted_metadata.clone()
+        );
+    }
+    runtime.close().await;
+    Ok(())
 }
 
 /// A runtime for another SQLite home must not be queried or clean up rows when

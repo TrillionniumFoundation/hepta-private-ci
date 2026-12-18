@@ -1,0 +1,61 @@
+{
+  "all_sources_unchanged_before_and_after": true,
+  "build_steps": [
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "+1.95.0",
+        "generate-lockfile",
+        "--offline"
+      ],
+      "exit_code": 0,
+      "stage": "lock",
+      "stderr_sha256": "cd8718b1eb69703df844ff0577edac110f115fefb9cc3682925e562aeee43651",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds": 0.10746568103786558
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "+1.95.0",
+        "build",
+        "--offline",
+        "--locked",
+        "--jobs",
+        "1",
+        "-p",
+        "wsp-ndu-path-driver"
+      ],
+      "exit_code": 0,
+      "stage": "build",
+      "stderr_sha256": "3f32eafb472dc2601b8e4d928a1bb9d0fec058e257e39f95014a743e91f20ff4",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "wall_seconds": 14.133434734016191
+    }
+  ],
+  "cargo_version": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)\n",
+  "compile_wall_seconds": 14.240959635993931,
+  "dependency_receipt_sha256": "a69d30c80a47dcef5273539fe3d5cdd49931e29a4c7c2aae13f6e7c9e5239c91",
+  "generated_manifests_omit_dev_only_dependencies": true,
+  "isolated_build": true,
+  "native_binary_bytes": 1473264,
+  "native_binary_sha256": "340a6e978a35a0c4167326e41331bbb9fdb84c5f8635f2aa2a67f859bc45b7af",
+  "native_exit_code": 0,
+  "native_path_calls": 10,
+  "native_process_invocations": 1,
+  "native_result_sha256": "df990ebe08dfee1e4d90ffaa001f4f0cabb63561c2e14a80bd42a4c83b24b1f4",
+  "native_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "native_wall_seconds": 0.006040393956936896,
+  "online_runtime_or_guard_changed": false,
+  "original_rust_sources_modified": false,
+  "passed": true,
+  "plan_sha256": "e8aebe216fe2734c497ed741438a0b2ca440e881a1e389af6aa5797bdabae52b",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "resolved_lock_bytes": 12363,
+  "resolved_lock_sha256": "dc0f082cda58e9ee919740398483b86b303dd65c2f06396d3f11f7a12a3a5605",
+  "rustc_verbose": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2\n",
+  "schema": "hepta.ndu-native-path-execution.v1",
+  "source_manifest_sha256": "a9439cc5c211a731094ab08481065fc39bf70a2c401548583d582aa2d46f33ca",
+  "total_wall_seconds": 14.398113442002796
+}

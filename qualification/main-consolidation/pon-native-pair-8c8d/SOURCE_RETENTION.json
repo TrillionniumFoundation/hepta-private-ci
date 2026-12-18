@@ -1,0 +1,44 @@
+{
+  "schema": "hepta-original-workflow-source-retention-v1",
+  "originalCommit": "8c8d1ce2cab0ad2c4b54dcc2fb6abd555e0f1d24",
+  "orderedParents": [
+    "5cd074f2df9f294a1e78767573eef7530ffa8967"
+  ],
+  "originalPath": ".github/workflows/hepta-pon-native-pair.yml",
+  "originalMode": "100644",
+  "originalBlob": "b53b0fdda51cd1575ef0ef9ac459434993e09c78",
+  "retainedSource": "qualification/main-consolidation/pon-native-pair-8c8d/hepta-pon-native-pair.yml.source",
+  "retainedBytes": 9218,
+  "retainedSha256": "e12b53ccd410e58d3e6f7188771891bda88e1383fe597afa90c54396b71591c0",
+  "predecessorRetention": "qualification/main-consolidation/pon-native-pair-a79-5cd/SOURCE_RETENTION.json",
+  "originalDelta": {
+    "CHAIN_SOURCE_SHA": {
+      "before": "3de46a75222a0e304c096b4d510207b95e0b6cae",
+      "after": "628e6f8eebc2132dfdceee8e81c62458f80142cf"
+    },
+    "CHAIN_BASE_SHA": {
+      "before": "9fedf7ecbbe07177069c030592b4e03dcffebb81",
+      "after": "9fedf7ecbbe07177069c030592b4e03dcffebb81"
+    },
+    "HEPTA_PON_CHAIN_SOURCE": {
+      "before": "${{ matrix.lane == 'source-head' && '3de46a75222a0e304c096b4d510207b95e0b6cae' || 'd8b37c5996f27480d716e939551e486886a25872' }}",
+      "after": "${{ matrix.lane == 'source-head' && '628e6f8eebc2132dfdceee8e81c62458f80142cf' || 'aaebad7c2f96b3424c6b0f0edcd5419380683937' }}",
+      "before_object_literals": [
+        "3de46a75222a0e304c096b4d510207b95e0b6cae",
+        "d8b37c5996f27480d716e939551e486886a25872"
+      ],
+      "after_object_literals": [
+        "628e6f8eebc2132dfdceee8e81c62458f80142cf",
+        "aaebad7c2f96b3424c6b0f0edcd5419380683937"
+      ]
+    }
+  },
+  "disposition": {
+    "activeWorkflow": "Keep absent. Preserve this exact original only as inactive source data.",
+    "incrementalMeaning": "The original changes three external Chain SHA literals only; it does not implement a new local PoN runtime.",
+    "inheritedLimit": "The prior retention decision leaves the missing paired PoN runtime and original native controls OPEN. This archive does not satisfy or replace them.",
+    "externalPinLimit": "Exact literal retention is not qualification of the external Chain revisions, model execution, exit status, or performance.",
+    "execution": "No workflow, repository script, model, fixture, security, fault, race, timing or device test was executed for this decision.",
+    "history": "Original Git commit and ordered parent are preserved separately; this metadata creates no runtime or retirement authorization."
+  }
+}

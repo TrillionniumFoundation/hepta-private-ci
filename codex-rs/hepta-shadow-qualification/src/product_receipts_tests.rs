@@ -30,7 +30,7 @@ fn validates_exact_row_and_rejects_index_drift() -> Result<(), QualificationErro
     validate_row(
         &row,
         &oracle,
-        1,
+        /*ordinal*/ 1,
         "thread-live-1",
         Some("turn-live-1"),
         "call-live-1",
@@ -40,7 +40,7 @@ fn validates_exact_row_and_rejects_index_drift() -> Result<(), QualificationErro
         validate_row(
             &row,
             &oracle,
-            1,
+            /*ordinal*/ 1,
             "thread-live-1",
             Some("turn-live-1"),
             "call-live-1",

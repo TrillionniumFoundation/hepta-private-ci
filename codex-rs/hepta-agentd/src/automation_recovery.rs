@@ -68,7 +68,12 @@ pub(crate) async fn reconcile_one(
     if reconcile_one_unknown_dispatch(store, state, identity, now_ms).await? {
         return Ok(true);
     }
-    let Some(work) = store.pending_occurrence_work(1).await?.into_iter().next() else {
+    let Some(work) = store
+        .pending_occurrence_work(/*limit*/ 1)
+        .await?
+        .into_iter()
+        .next()
+    else {
         return Ok(false);
     };
     let observed = work.occurrence.clone();
@@ -83,9 +88,14 @@ async fn reconcile_one_unknown_dispatch(
     store: &AutomationStore,
     state: &AgentdState,
     identity: &AgentdIdentity,
-    now_ms: u64,
+    _now_ms: u64,
 ) -> Result<bool, AgentdError> {
-    let Some(uncertain) = store.uncertain_dispatches(1).await?.into_iter().next() else {
+    let Some(uncertain) = store
+        .uncertain_dispatches(/*limit*/ 1)
+        .await?
+        .into_iter()
+        .next()
+    else {
         return Ok(false);
     };
     let task = store
@@ -104,7 +114,8 @@ async fn reconcile_one_unknown_dispatch(
     )
     .await;
     let _ = client.shutdown().await;
-    state.refresh_generation()?;
+    validate_observation_generation(state)?;
+    let now_ms = crate::automation::unix_time_ms()?;
     let response = response?;
     validate_reconcile_identity(&response, &uncertain.client_user_message_id, &expected)?;
     match &response.outcome {
@@ -234,7 +245,8 @@ async fn reconcile_work(
         )
         .await;
         let _ = client.shutdown().await;
-        state.refresh_generation()?;
+        validate_observation_generation(state)?;
+        let now_ms = crate::automation::unix_time_ms()?;
         let turn = match observed? {
             TurnLookup::Found(turn) => turn,
             TurnLookup::Continue(next_cursor) => {
@@ -313,7 +325,7 @@ async fn reconcile_admitted_without_turn(
     state: &AgentdState,
     identity: &AgentdIdentity,
     work: &AutomationOccurrenceWork,
-    now_ms: u64,
+    _now_ms: u64,
 ) -> Result<(), AgentdError> {
     let input = prompt_input(&work.admission.prompt);
     let expected = input_digest(&input)?;
@@ -327,7 +339,8 @@ async fn reconcile_admitted_without_turn(
     )
     .await;
     let _ = client.shutdown().await;
-    state.refresh_generation()?;
+    validate_observation_generation(state)?;
+    let now_ms = crate::automation::unix_time_ms()?;
     let response = response?;
     validate_reconcile_identity(&response, &work.admission.client_user_message_id, &expected)?;
     match &response.outcome {
@@ -337,6 +350,9 @@ async fn reconcile_admitted_without_turn(
         } => {
             if *created
                 || queued_submission.client_user_message_id != work.admission.client_user_message_id
+                || queued_submission.id.is_empty()
+                || work.occurrence.queued_submission_id.as_deref()
+                    != Some(queued_submission.id.as_str())
                 || input_digest(&queued_submission.input)? != expected
             {
                 return Err(AgentdError::Protocol(
@@ -435,19 +451,23 @@ async fn connect(
         AbsolutePathBuf::from_absolute_path(&identity.app_server_socket).map_err(|error| {
             AgentdError::Protocol(format!("automation socket path invalid: {error}"))
         })?;
-    let client = RemoteAppServerClient::connect_with_bounded_events(
-        RemoteAppServerConnectArgs {
-            endpoint: RemoteAppServerEndpoint::UnixSocket { socket_path },
-            client_name: "hepta-agentd-automation-recovery".to_string(),
-            client_version: env!("CARGO_PKG_VERSION").to_string(),
-            experimental_api: true,
-            mcp_server_openai_form_elicitation: false,
-            opt_out_notification_methods: Vec::new(),
-            channel_capacity: 8,
-        },
-        16,
+    let client = tokio::time::timeout(
+        RECOVERY_OBSERVATION_TIMEOUT,
+        RemoteAppServerClient::connect_with_bounded_events(
+            RemoteAppServerConnectArgs {
+                endpoint: RemoteAppServerEndpoint::UnixSocket { socket_path },
+                client_name: "hepta-agentd-automation-recovery".to_string(),
+                client_version: env!("CARGO_PKG_VERSION").to_string(),
+                experimental_api: true,
+                mcp_server_openai_form_elicitation: false,
+                opt_out_notification_methods: Vec::new(),
+                channel_capacity: 8,
+            },
+            /*event_channel_capacity*/ 16,
+        ),
     )
     .await
+    .map_err(|_| AgentdError::Protocol("automation recovery connect timed out".to_string()))?
     .map_err(|error| {
         AgentdError::Protocol(format!("automation recovery connect failed: {error}"))
     })?;
@@ -457,6 +477,10 @@ async fn connect(
         return Err(AgentdError::GenerationFenced(
             "automation recovery App Server home differs from owning Agent home".to_string(),
         ));
+    }
+    if let Err(error) = validate_observation_generation(state) {
+        let _ = client.shutdown().await;
+        return Err(error);
     }
     Ok(client)
 }
@@ -586,6 +610,17 @@ fn observation_digest(value: &impl serde::Serialize) -> Result<Sha256Digest, Age
 
 fn taskflow_error(error: codex_hepta_automation::TaskFlowError) -> AgentdError {
     AgentdError::Protocol(format!("automation TaskFlow recovery failed: {error}"))
+}
+
+/// An observation may settle during ordinary drain, but never after its original generation is replaced.
+fn validate_observation_generation(state: &AgentdState) -> Result<(), AgentdError> {
+    state.refresh_generation()?;
+    if state.is_fenced()? {
+        return Err(AgentdError::GenerationFenced(
+            "automation observation belongs to a fenced Agent generation".into(),
+        ));
+    }
+    Ok(())
 }
 
 #[cfg(test)]

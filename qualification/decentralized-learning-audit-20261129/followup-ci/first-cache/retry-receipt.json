@@ -1,0 +1,55 @@
+{
+  "schema": "snips-cache-single-infrastructure-retry-v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "pull_request": 7425,
+  "head_sha": "4d90fbe67664717a3463fd45ed96ff1ebeb9b4fa",
+  "merge_checkout_sha": "6e37d07c8eef27e6db9b7f95a62c8cae5651d07e",
+  "unchanged_tree_sha": "6c891776122bcebae4f9653f7498fc7e15f7ad0a",
+  "run_id": 46287061704,
+  "original": {
+    "attempt": 1,
+    "job_id": 141422114730,
+    "conclusion": "failure",
+    "classification": "Cargo dependency-index DNS resolution failure before native tests",
+    "raw_log_bytes": 83204,
+    "raw_log_sha256": "576bfb65f49fe615883abbc263510411393a67847de7deef976a6b31a8d815dd",
+    "raw_log_git_blob": "e2b1705c7cb321b259a265153f09eb8a3d8733bf"
+  },
+  "retry": {
+    "attempt": 2,
+    "job_id": 141444152664,
+    "conclusion": "success",
+    "api": "rerun_workflow_job",
+    "actual_retries": 1,
+    "first_log_timestamp": "2026-11-29T18:15:04.4279520Z",
+    "last_log_timestamp": "2026-11-29T18:16:05.2985150Z",
+    "wrapper_tests": 50,
+    "native_tests": 10,
+    "native_passed": 10,
+    "native_skipped": 0,
+    "clean_worktree": "success",
+    "raw_log_bytes": 94131,
+    "raw_log_sha256": "482878a817378bdd3499dfad8dd76ef1f4671d2ee4de4fef8341b6544b9b49fb",
+    "raw_log_git_blob": "003c7b2bad34dcb10f04baf28cc8f29fc7510a80"
+  },
+  "prior_api_rejection": {
+    "status": 403,
+    "message": "workflow run containing this job is already running",
+    "created_attempt": false,
+    "classification": "GitHub state rejection, not automatic approval rejection"
+  },
+  "full_workflow": {
+    "status": "completed",
+    "conclusion": "failure",
+    "cargo_deny_job_latest": 141444154631,
+    "cargo_deny_conclusion": "failure"
+  },
+  "boundaries": [
+    "No new commit, gate, parameter, timeout or retry-policy changes for this retry.",
+    "The original DNS failure is retained.",
+    "The original 84-worker scientific campaign was not rerun.",
+    "Latest-attempt job listing also copies inherited jobs; it does not prove all jobs were re-executed.",
+    "This native-path job success does not establish full repository CI qualification.",
+    "The one authorized actual infrastructure retry is consumed; no further retry is requested."
+  ]
+}

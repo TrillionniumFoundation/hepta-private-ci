@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "kind": "reviewed-original-history-with-qualified-current-source",
+  "source_parent": "3540b2ab994c39df922aa2c9a33b4bc1752e22fe",
+  "original_tip": "5ebc09f2e60b582b471cb734881c238712000039",
+  "ordered_original_parents": [
+    "daedc8b50de5e6ea4c32f1eae757339862909937"
+  ],
+  "new_original_commits": [
+    "5ebc09f2e60b582b471cb734881c238712000039"
+  ],
+  "original_changed_paths": [
+    "codex-rs/hepta-learning-artifacts/src/production_owner.rs"
+  ],
+  "four_frozen_oid_hits": {
+    "actual": [],
+    "pending": [],
+    "preserved": [],
+    "conservative": []
+  },
+  "original_to_current_path_mapping": {
+    "original_production_and_inline_test": "codex-rs/hepta-learning-artifacts/src/production_owner.rs",
+    "current_production": "codex-rs/hepta-learning-artifacts/src/production_owner.rs",
+    "current_extracted_test_module": "codex-rs/hepta-learning-artifacts/src/production_owner_state_history_tests.rs",
+    "reason": "Current source already extracted the historical inline tests; retain that layout and place the original regression in its existing test module."
+  },
+  "selected_source": {
+    "production_blob": "4d8097ac43ff1dc189ab89437946bd818608ed43",
+    "test_blob": "0610dee5d756d1fae2206bf6a71f4a9d9f2ae8a3",
+    "original_test_name": "byte_identical_state_cannot_downgrade_the_signed_generation",
+    "additional_independent_negative": "reopen_rejects_a_validly_signed_generation_downgrade",
+    "negative_test_fails_on_original_implementation": true
+  },
+  "qualification": {
+    "macos_rust": "1.99.0",
+    "artifact_full_suite_first_pass": 322,
+    "artifact_original_ignored": 3,
+    "artifact_source_commit": "e6aa357a0b37be3f8c44a22dd4efe48c16adddf3",
+    "artifact_source_tree": "a32b4f25ddeb6dd32a88687ea8667bc725764001",
+    "artifact_full_handoff": {
+      "path": "/Users/qianqi/hepta-private-ci-audit-7e588/ci-cb0a25-qualified55-currentF-macos199-v1/artifacts-default-three-deny-full-suite-v1/final-handoff.json",
+      "bytes": 313069,
+      "sha256": "5cfabe4f71f7b04c44c8b516006f650b2e3b62e233420a30e7d7bb960ffc4962"
+    },
+    "worker_final_0700_first_pass": 27,
+    "worker_source_commit": "69df952f509505d4c3c1aa1b000905c965514757",
+    "worker_source_tree": "f8aafe620d030809e11fde3772e06921c3acf0bc",
+    "worker_full_handoff": {
+      "path": "/Users/qianqi/hepta-private-ci-audit-7e588/ci-cb0a25-qualified55-currentF-macos199-v1/worker-twenty-seven-explicit-private-permissions-v3/final-handoff.json",
+      "bytes": 169160,
+      "sha256": "5bafccd18332592e4f196cdea850afd96247a6f55e76aa24465e609adc782701"
+    },
+    "linux_execution_claimed": false
+  },
+  "worker_source_projection": {
+    "paths": [
+      "codex-rs/hepta-infer-worker-host/src/native_agent_output.rs",
+      "codex-rs/hepta-infer-worker-host/src/native_agent_output_tests.rs",
+      "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+      "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
+      "codex-rs/hepta-infer-worker-host/src/native_observation_validation.rs",
+      "codex-rs/hepta-infer-worker-host/src/native_observation_validation_tests.rs",
+      "codex-rs/hepta-infer-worker-host/src/native_turn_capture_tests.rs",
+      "codex-rs/hepta-infer-worker-host/src/native_persistent_history_tests.rs"
+    ],
+    "full_donor_ancestry_admitted": false
+  },
+  "original_files_retained_in_git_history": true
+}

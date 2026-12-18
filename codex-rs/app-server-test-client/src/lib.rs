@@ -88,6 +88,7 @@ use tungstenite::stream::MaybeTlsStream;
 use url::Url;
 use uuid::Uuid;
 
+mod account_output;
 mod loopback_responses_server;
 mod plugin_analytics_capture;
 mod plugin_analytics_mutation_smoke;
@@ -245,11 +246,18 @@ enum CliCommand {
         /// AWS Region for the Amazon Bedrock Mantle endpoint.
         #[arg(long, value_name = "REGION")]
         region: Option<String>,
+        /// Allow authorization URLs or device codes on stdout, including pipes and files.
+        #[arg(long)]
+        allow_sensitive_output: bool,
     },
     /// Log out of the current account and wait for the account update.
     TestLogout,
     /// Fetch the current account rate limits from the Codex app-server.
-    GetAccountRateLimits,
+    GetAccountRateLimits {
+        /// Print the complete account snapshot, which can contain account metadata.
+        #[arg(long)]
+        details: bool,
+    },
     /// List the available models from the Codex app-server.
     #[command(name = "model-list")]
     ModelList,
@@ -438,6 +446,7 @@ pub async fn run() -> Result<()> {
             amazon_bedrock,
             api_key,
             region,
+            allow_sensitive_output,
         } => {
             ensure_dynamic_tools_unused(&dynamic_tools, "test-login")?;
             let endpoint = resolve_endpoint(codex_bin, url)?;
@@ -450,17 +459,27 @@ pub async fn run() -> Result<()> {
             } else {
                 TestLoginMode::ChatgptBrowser
             };
-            test_login(&endpoint, &config_overrides, mode).await
+            let login_output = if allow_sensitive_output {
+                account_output::LoginOutput::AllowSensitiveStdout
+            } else {
+                account_output::LoginOutput::TerminalOnly
+            };
+            test_login(&endpoint, &config_overrides, mode, login_output).await
         }
         CliCommand::TestLogout => {
             ensure_dynamic_tools_unused(&dynamic_tools, "test-logout")?;
             let endpoint = resolve_endpoint(codex_bin, url)?;
             test_logout(&endpoint, &config_overrides).await
         }
-        CliCommand::GetAccountRateLimits => {
+        CliCommand::GetAccountRateLimits { details } => {
             ensure_dynamic_tools_unused(&dynamic_tools, "get-account-rate-limits")?;
             let endpoint = resolve_endpoint(codex_bin, url)?;
-            get_account_rate_limits(&endpoint, &config_overrides).await
+            let output = if details {
+                account_output::RateLimitOutput::Details
+            } else {
+                account_output::RateLimitOutput::Summary
+            };
+            get_account_rate_limits(&endpoint, &config_overrides, output).await
         }
         CliCommand::ModelList => {
             ensure_dynamic_tools_unused(&dynamic_tools, "model-list")?;
@@ -1166,7 +1185,12 @@ async fn test_login(
     endpoint: &Endpoint,
     config_overrides: &[String],
     mode: TestLoginMode,
+    login_output: account_output::LoginOutput,
 ) -> Result<()> {
+    if !matches!(&mode, TestLoginMode::AmazonBedrock { .. }) {
+        // Refuse before connecting or starting a login whose instructions cannot be shown safely.
+        login_output.ensure_available()?;
+    }
     with_client("test-login", endpoint, config_overrides, |client| {
         let initialize = client.initialize()?;
         println!("< initialize response: {initialize:?}");
@@ -1176,7 +1200,7 @@ async fn test_login(
             TestLoginMode::ChatgptDeviceCode => client.login_account_chatgpt_device_code()?,
             TestLoginMode::AmazonBedrock { api_key, region } => {
                 let request_id = client.request_id();
-                let login_response: LoginAccountResponse = client.send_request(
+                let _login_response: LoginAccountResponse = client.send_request(
                     ClientRequest::LoginAccount {
                         request_id: request_id.clone(),
                         params: codex_app_server_protocol::LoginAccountParams::AmazonBedrock {
@@ -1187,63 +1211,51 @@ async fn test_login(
                     request_id,
                     "account/login/start",
                 )?;
-                println!("< account/login/start response: {login_response:?}");
+                println!("< account/login/start response received");
 
                 let completion =
                     client.wait_for_account_login_completion(/*expected_login_id*/ None)?;
-                println!("< account/login/completed notification: {completion:?}");
+                println!(
+                    "< account/login/completed notification: success={}",
+                    completion.success
+                );
 
                 loop {
                     let notification = client.next_notification()?;
-                    if let Ok(ServerNotification::AccountUpdated(account_updated)) =
+                    if let Ok(ServerNotification::AccountUpdated(_)) =
                         ServerNotification::try_from(notification)
                     {
-                        println!("< account/updated notification: {account_updated:?}");
+                        println!("< account/updated notification received");
                         break;
                     }
                 }
                 return Ok(());
             }
         };
-        println!("< account/login/start response: {login_response:?}");
-        let login_id = match login_response {
-            LoginAccountResponse::Chatgpt { login_id, auth_url } => {
-                println!("Open the following URL in your browser to continue:\n{auth_url}");
-                login_id
-            }
-            LoginAccountResponse::ChatgptDeviceCode {
-                login_id,
-                verification_url,
-                user_code,
-            } => {
-                println!(
-                    "Open the following URL and enter the code to continue:\n{verification_url}\n\nCode: {user_code}"
-                );
-                login_id
-            }
-            _ => bail!("expected chatgpt login response"),
-        };
+        println!("< account/login/start response received");
+        let login_id = login_output.write_instructions(&login_response)?;
 
-        let completion = client.wait_for_account_login_completion(Some(&login_id))?;
-        println!("< account/login/completed notification: {completion:?}");
+        let completion = client.wait_for_account_login_completion(Some(login_id))?;
+        println!(
+            "< account/login/completed notification: success={}",
+            completion.success
+        );
 
         if completion.success {
             println!("Login succeeded.");
             Ok(())
         } else {
-            bail!(
-                "login failed: {}",
-                completion
-                    .error
-                    .as_deref()
-                    .unwrap_or("unknown error from account/login/completed")
-            );
+            bail!("account/login/completed reported login failure");
         }
     })
     .await
 }
 
-async fn get_account_rate_limits(endpoint: &Endpoint, config_overrides: &[String]) -> Result<()> {
+async fn get_account_rate_limits(
+    endpoint: &Endpoint,
+    config_overrides: &[String],
+    output: account_output::RateLimitOutput,
+) -> Result<()> {
     with_client(
         "get-account-rate-limits",
         endpoint,
@@ -1253,9 +1265,7 @@ async fn get_account_rate_limits(endpoint: &Endpoint, config_overrides: &[String
             println!("< initialize response: {initialize:?}");
 
             let response = client.get_account_rate_limits()?;
-            println!("< account/rateLimits/read response: {response:?}");
-
-            Ok(())
+            account_output::write_rate_limits(&mut std::io::stdout().lock(), &response, output)
         },
     )
     .await
@@ -1266,15 +1276,15 @@ async fn test_logout(endpoint: &Endpoint, config_overrides: &[String]) -> Result
         let initialize = client.initialize()?;
         println!("< initialize response: {initialize:?}");
 
-        let response = client.logout_account()?;
-        println!("< account/logout response: {response:?}");
+        client.logout_account()?;
+        println!("< account/logout response received");
 
         loop {
             let notification = client.next_notification()?;
-            if let Ok(ServerNotification::AccountUpdated(account_updated)) =
+            if let Ok(ServerNotification::AccountUpdated(_)) =
                 ServerNotification::try_from(notification)
             {
-                println!("< account/updated notification: {account_updated:?}");
+                println!("< account/updated notification received");
                 return Ok(());
             }
         }
@@ -1575,6 +1585,12 @@ enum ClientTransport {
         url: String,
         socket: Box<WebSocket<MaybeTlsStream<TcpStream>>>,
     },
+}
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum ResponseLogging {
+    Full,
+    Redacted,
 }
 
 struct CodexClient {
@@ -1911,13 +1927,10 @@ impl CodexClient {
                             return Ok(completion);
                         }
 
-                        println!(
-                            "[ignoring account/login/completed for unexpected login_id: {:?}]",
-                            completion.login_id
-                        );
+                        println!("[ignoring account/login/completed for an unexpected login id]");
                     }
-                    ServerNotification::AccountRateLimitsUpdated(snapshot) => {
-                        println!("< accountRateLimitsUpdated notification: {snapshot:?}");
+                    ServerNotification::AccountRateLimitsUpdated(_) => {
+                        println!("< account/rateLimits/updated notification received");
                     }
                     _ => {}
                 }
@@ -1928,6 +1941,10 @@ impl CodexClient {
     fn stream_turn(&mut self, thread_id: &str, turn_id: &str) -> Result<()> {
         loop {
             let notification = self.next_notification()?;
+            if notification.method.starts_with("account/") {
+                println!("< account notification received (contents omitted)");
+                continue;
+            }
 
             let Ok(server_notification) = ServerNotification::try_from(notification) else {
                 continue;
@@ -2056,14 +2073,13 @@ impl CodexClient {
             .context("client request was not a valid JSON-RPC request")?;
         request.trace = current_span_w3c_trace_context();
         let request_json = serde_json::to_string(&request)?;
-        let mut request_for_logging = serde_json::to_value(&request)?;
-        if request.method == "account/login/start"
-            && let Some(api_key) = request_for_logging.pointer_mut("/params/apiKey")
-        {
-            *api_key = Value::String("<redacted>".to_string());
+        if request.method.starts_with("account/") {
+            println!("> account request sent (contents omitted)");
+        } else {
+            let request_for_logging = serde_json::to_value(&request)?;
+            let request_pretty = serde_json::to_string_pretty(&request_for_logging)?;
+            print_multiline_with_prefix("> ", &request_pretty);
         }
-        let request_pretty = serde_json::to_string_pretty(&request_for_logging)?;
-        print_multiline_with_prefix("> ", &request_pretty);
         self.write_payload(&request_json)
     }
 
@@ -2072,17 +2088,33 @@ impl CodexClient {
         T: DeserializeOwned,
     {
         loop {
-            let message = self.read_jsonrpc_message()?;
+            let logging = if method.starts_with("account/") {
+                ResponseLogging::Redacted
+            } else {
+                ResponseLogging::Full
+            };
+            let message = self.read_jsonrpc_message(logging)?;
 
             match message {
                 JSONRPCMessage::Response(JSONRPCResponse { id, result }) => {
                     if id == request_id {
+                        if method.starts_with("account/") {
+                            return serde_json::from_value(result).map_err(|_| {
+                                anyhow::anyhow!("{method} response has an invalid payload")
+                            });
+                        }
                         return serde_json::from_value(result)
                             .with_context(|| format!("{method} response missing payload"));
                     }
                 }
                 JSONRPCMessage::Error(err) => {
                     if err.id == request_id {
+                        if method.starts_with("account/") {
+                            bail!(
+                                "{method} failed with code {} (response details omitted)",
+                                err.error.code
+                            );
+                        }
                         bail!("{method} failed: {err:?}");
                     }
                 }
@@ -2102,7 +2134,7 @@ impl CodexClient {
         }
 
         loop {
-            let message = self.read_jsonrpc_message()?;
+            let message = self.read_jsonrpc_message(ResponseLogging::Redacted)?;
 
             match message {
                 JSONRPCMessage::Notification(notification) => return Ok(notification),
@@ -2117,7 +2149,10 @@ impl CodexClient {
         }
     }
 
-    fn read_jsonrpc_message(&mut self) -> Result<JSONRPCMessage> {
+    fn read_jsonrpc_message(
+        &mut self,
+        response_logging: ResponseLogging,
+    ) -> Result<JSONRPCMessage> {
         loop {
             let raw = self.read_payload()?;
             let trimmed = raw.trim();
@@ -2127,10 +2162,25 @@ impl CodexClient {
 
             let parsed: Value =
                 serde_json::from_str(trimmed).context("response was not valid JSON-RPC")?;
-            let pretty = serde_json::to_string_pretty(&parsed)?;
-            print_multiline_with_prefix("< ", &pretty);
-            let message: JSONRPCMessage = serde_json::from_value(parsed)
-                .context("response was not a valid JSON-RPC message")?;
+            let redact_payload = parsed
+                .get("method")
+                .and_then(Value::as_str)
+                .is_some_and(|method| method.starts_with("account/"))
+                || (response_logging == ResponseLogging::Redacted
+                    && (parsed.get("method").and_then(Value::as_str).is_none()
+                        || parsed.get("result").is_some()
+                        || parsed.get("error").is_some()));
+            let message: JSONRPCMessage = if redact_payload {
+                println!("< account JSON-RPC message received (contents omitted)");
+                serde_json::from_value(parsed).map_err(|_| {
+                    anyhow::anyhow!("account response was not a valid JSON-RPC message")
+                })?
+            } else {
+                let pretty = serde_json::to_string_pretty(&parsed)?;
+                print_multiline_with_prefix("< ", &pretty);
+                serde_json::from_value(parsed)
+                    .context("response was not a valid JSON-RPC message")?
+            };
             return Ok(message);
         }
     }
@@ -2140,6 +2190,9 @@ impl CodexClient {
     }
 
     fn handle_server_request(&mut self, request: JSONRPCRequest) -> Result<()> {
+        if request.method.starts_with("account/") {
+            bail!("received unsupported account request (contents omitted)");
+        }
         let server_request = ServerRequest::try_from(request)
             .context("failed to deserialize ServerRequest from JSONRPCRequest")?;
 

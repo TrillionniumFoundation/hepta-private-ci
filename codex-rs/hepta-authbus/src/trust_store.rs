@@ -191,12 +191,7 @@ impl AuthBusAuthorityStore {
         let record = self
             .issuer_record(IssuerPurpose::Settlement, issuer_id, key_epoch)
             .await?;
-        Ok(SettlementIssuerRegistration {
-            issuer_id: record.issuer_id,
-            key_epoch: record.key_epoch,
-            verifying_key: record.verifying_key,
-            revoked: record.state != IssuerLifecycleState::Active,
-        })
+        SettlementIssuerRegistration::from_record(&record)
     }
 
     pub async fn observe_trusted_time_attestation(
@@ -232,7 +227,7 @@ async fn insert_issuer(
     .bind(purpose_text(purpose))
     .bind(spec.key_epoch.get().to_be_bytes().as_slice())
     .bind(spec.verifying_key.to_bytes().as_slice())
-    .bind(u64_bytes(1).as_slice())
+    .bind(u64_bytes(/*value*/ 1).as_slice())
     .execute(&mut **tx)
     .await
     .map_err(|error| {
@@ -266,7 +261,7 @@ async fn load_active_issuer(
     issuer_from_row(&row)
 }
 
-async fn load_issuer(
+pub(crate) async fn load_issuer(
     tx: &mut Transaction<'_, Sqlite>,
     purpose: IssuerPurpose,
     issuer_id: &StableId,

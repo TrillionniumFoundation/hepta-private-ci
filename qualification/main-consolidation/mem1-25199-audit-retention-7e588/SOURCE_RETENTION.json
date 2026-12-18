@@ -1,0 +1,54 @@
+{
+  "schema": "ordinary-mem1-25199-audit-history-retention/v1",
+  "original": {
+    "commit": "25199d10f9b7751f034da63027822a7edac13068",
+    "orderedParents": [
+      "228f46c896aec3d912d91e9309b8815ed62d0ce3"
+    ],
+    "tree": "3df4f97304b02d7df651e45ce2b76cf2d66def95",
+    "entries": [
+      {
+        "path": "qualification/memory-cell-mem1-verifier-20261108/audit/attack-receipts.json",
+        "mode": "100644",
+        "blob": "2f0d05b14dfc4af0a909cb4958f056182c28ed7b",
+        "bytes": 6265,
+        "sha256": "e1e634654b411ad51ed31cdfd53562b154b4017ab8ed36c48f3381ffeffd93e9"
+      },
+      {
+        "path": "qualification/memory-cell-mem1-verifier-20261108/audit/tests-normal.log",
+        "mode": "100644",
+        "blob": "d936095002dd069e9668f1c1b16474847743ba0e",
+        "bytes": 4230,
+        "sha256": "fdddd1857d30a1c15feafa3207fe030f596a6202ff4c4118b19a8e250d4921e9"
+      },
+      {
+        "path": "qualification/memory-cell-mem1-verifier-20261108/audit/tests-optimized.log",
+        "mode": "100644",
+        "blob": "e81483eb3a909df734684174ee47270e1745e798",
+        "bytes": 4230,
+        "sha256": "c9aadfd97f9acc1cf8c02f8d71b364e0d87a6e945c2a76495a87328ba45f05ca"
+      },
+      {
+        "path": "qualification/memory-cell-mem1-verifier-20261108/audit/verification-summary.json",
+        "mode": "100644",
+        "blob": "c2debcf1c04edd6c15151ec1d0786802f90978f0",
+        "bytes": 6434,
+        "sha256": "1409a64cd7117088ea11c8454fd45b718d1d8b0857cfaa30b5cbcdd1f8824960"
+      }
+    ]
+  },
+  "priorRetention": "qualification/main-consolidation/mem1-228f-controls-retention-7e588/SOURCE_RETENTION.json",
+  "headDisposition": "Genuine original ancestry and exact Git blobs only; four historical audit files remain absent at current HEAD, consistently with the already-reviewed CB2/1e166/228f verifier history-only policy.",
+  "originalMeaning": {
+    "scope": "Existing synthetic reference evidence and Python fixture receipts; no native model execution for this repair.",
+    "logs": "Original normal and optimized logs each report 27 passing historical tests. They are not current validation results.",
+    "followup": "Independent corrected checks were not rerun after the final lineage followup; this limitation is retained.",
+    "historicalFirstFix": "The first repair still accepted undercount/roster attacks and missing candidate manifests. Later recorded checks report rejection; none of these histories are erased.",
+    "qualification": "Cost audit PARTIAL, complete_cost_verified=false, scientific HOLD, production NoUpdate.",
+    "sourceBinding": "The three final source SHA256 entries in the summary match actual original parent Git blobs; receipt/log internal SHA256 links match.",
+    "limits": "Supplied binary bytes are not execution attestation. Hashing/IPC/physical cost, full owner crash recovery and live owner/current-use/adoption remain unestablished."
+  },
+  "reconstruction": "git show 25199d10f9b7751f034da63027822a7edac13068:<exact original path listed above>",
+  "execution": "Static file/commit/receipt review and native Git only. No fixture, repository script, native binary, model, SQL or CI was executed.",
+  "authorization": "This immutable source index grants no runtime/scientific qualification or branch retirement authority."
+}

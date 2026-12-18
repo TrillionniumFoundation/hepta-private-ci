@@ -1,0 +1,63 @@
+--- preseal_v1
++++ metadata_hardened_source
+@@ -17,6 +17,7 @@
+ import os
+ from pathlib import Path
+ import resource
++import shutil
+ import signal
+ import struct
+ import time
+@@ -243,6 +244,8 @@
+ 
+ def check_world(world, audit, native):
+     rows, endpoints, edges, old = parse_graph(audit, native)
++    for field in ('environment_graph_sha256', 'fee_conversion_sha256', 'policy_score_action_words_sha256'):
++        check(world[field] == native[field], 'world_redundant_native_digest')
+     domain = finite_closure(rows, edges)
+     check(len(domain) == world['augmented_states'] == native['augmented_states'], 'finite_closure_count')
+     check(max(c for _, c in domain) == world['maximum_cumulative_cost_raw'] == native['maximum_cumulative_cost_raw'],
+@@ -379,11 +382,20 @@
+               'claim_scope': 'finite enriched observable world/state/cost policy class; no network realizability or market claim'}
+     pins = list(plan['inputs'])
+     try:
++        available = next(int(line.split()[1]) * 1024 for line in Path('/proc/meminfo').read_text().splitlines()
++                         if line.startswith('MemAvailable:'))
++        free = shutil.disk_usage(root).free
++        check(available >= limits['minimum_mem_available_bytes'] and free >= limits['minimum_disk_free_bytes'],
++              'fresh_host_resource_admission')
++        result['admission'] = {'mem_available_bytes': available, 'disk_free_bytes': free}
+         docs = {p['role']: json.loads(read(p)) for p in pins}
+         producer, protocol, prior = docs['producer_result'], docs['science_protocol'], docs['prior_result']
+         check(producer['complete_envelope'] and producer['inputs_unchanged'] and producer['status'] == 'COMPLETE_FINITE_ENVELOPE',
+               'producer_complete_identity')
+         check(producer['plan_sha256'] == plan['producer_plan_sha256'], 'producer_plan_binding')
++        check(next(p['sha256'] for p in pins if p['role'] == 'producer_plan') == plan['producer_plan_sha256'],
++              'actual_producer_plan_file_binding')
++        check(prior['joint_finite_TRAIN_reference_qualified'] and prior['inputs_unchanged'], 'prior_qualification_status')
+         check(len(producer['worlds']) == 64 and len(protocol['old_graph_calls']) == 32, 'complete_cohort_menu')
+         check(all(producer[k] == 0 for k in ('model_forwards', 'gradient_steps', 'LP_calls', 'new_draws')), 'producer_zero_forward_counters')
+         check(producer['policy_dynamic_programs_started'] == producer['policy_dynamic_programs_completed'] == 64, 'producer_actual_dp_count')
+@@ -399,6 +411,8 @@
+             req_raw, resp_raw = read(call['request']), read(call['response'])
+             request, response = json.loads(req_raw), json.loads(resp_raw)
+             check(response['request_sha256'] == sha(req_raw), 'native_request_response_binding')
++            check(request['profile'] == response['profile'] == 'hepta.joint-renewal.fit53-fixed-reference-policy-delta-guard.v1',
++                  'graph_source_linear_profile')
+             check(request['expected_implementation_sha256'] == response['source_identity']['implementation_sha256'], 'native_source_binding')
+             for field, model_field in [('original_sha256', 'original_json'), ('candidate_sha256', 'candidate_json'),
+                                        ('environment_reference_sha256', 'environment_reference_json')]:
+@@ -407,6 +421,13 @@
+                   'complete_native_graph_pair')
+             for offset, ordinal in enumerate(call['ordinals']):
+                 world, native = producer['worlds'][ordinal], prior['worlds'][ordinal]['ndu_native_quality']
++                check(native['profile'] == 'hepta.joint-renewal.fit53-fixed-reference-cost-only-ndu-guard.v1'
++                      and native['complete_native_state_cost_closure'] and native['all_legal_states_seeded_at_cost_zero']
++                      and native['different_costs_merged'] is False, 'prior_finite_cost_contract')
++                objective = native['objective']
++                check(objective['discount_raw'] == objective['utility_scale_raw'] == S
++                      and objective['terminal_realized_raw'] == [-S, 0, S]
++                      and objective['lower_raw'] == -S and objective['upper_raw'] == S, 'prior_objective_contract')
+                 audit, public = response['worlds'][offset], request['worlds'][offset]
+                 check(sha(public['public_json'].encode()) == public['expected_public_sha256'] == world['public_sha256'] == audit['public_sha256']
+                       == native['public_sha256'] == protocol['worlds'][ordinal]['public_sha256'], 'world_public_identity')

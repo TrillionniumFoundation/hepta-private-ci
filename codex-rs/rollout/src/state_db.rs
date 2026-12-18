@@ -289,6 +289,24 @@ pub fn normalize_cwd_for_state_db(cwd: &Path) -> PathBuf {
     normalize_for_path_comparison(cwd).unwrap_or_else(|_| cwd.to_path_buf())
 }
 
+// StateRuntime retains a canonical SQLite home. Accept a caller's path alias
+// only while it still resolves to that retained runtime configuration.
+async fn sqlite_config_matches_runtime(
+    runtime: &codex_state::StateRuntime,
+    sqlite: &SqliteConfig,
+) -> bool {
+    if runtime.sqlite() == sqlite {
+        return true;
+    }
+    let Ok(home) = tokio::fs::canonicalize(sqlite.home()).await else {
+        return false;
+    };
+    let Ok(home) = codex_utils_absolute_path::AbsolutePathBuf::try_from(home) else {
+        return false;
+    };
+    runtime.sqlite() == &SqliteConfig::from_sqlite_home(home)
+}
+
 /// List thread ids from SQLite for parity checks without rollout scanning.
 #[allow(clippy::too_many_arguments)]
 pub async fn list_thread_ids_db(
@@ -303,7 +321,7 @@ pub async fn list_thread_ids_db(
     stage: &str,
 ) -> Option<Vec<ThreadId>> {
     let ctx = context?;
-    if ctx.sqlite() != sqlite {
+    if !sqlite_config_matches_runtime(ctx, sqlite).await {
         warn!(
             "state db SQLite home mismatch: expected {}, got {}",
             sqlite.home().display(),
@@ -364,7 +382,7 @@ pub async fn list_threads_db(
     search_term: Option<&str>,
 ) -> Option<codex_state::ThreadsPage> {
     let ctx = context?;
-    if ctx.sqlite() != sqlite {
+    if !sqlite_config_matches_runtime(ctx, sqlite).await {
         warn!(
             "state db SQLite home mismatch: expected {}, got {}",
             sqlite.home().display(),

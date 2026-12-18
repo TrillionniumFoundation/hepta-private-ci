@@ -1,0 +1,517 @@
+{
+  "schema_version": 1,
+  "status": "inactive_historical_qualification_records",
+  "original_commit": "d01883413fbdae31b5e4bc3c19a01057a5df5b06",
+  "ordered_original_parents": [
+    "db91f9ec316ba1472e7adf97f8415949de012469"
+  ],
+  "purpose": "Preserve the original Objective sender qualification records and four one-off local utilities without activating the old workspace or promoting its results to current qualification.",
+  "integration_disposition": "Normal original-history merge with explicit retention of all 46 added source records as inert archive members; all existing current source remains unchanged.",
+  "archive": {
+    "path": "qualification/main-consolidation/objective-sender-d018-records-retention-7e588/SOURCE_ARCHIVE.tar.xz",
+    "format": "USTAR compressed with XZ/CRC64",
+    "bytes": 54032,
+    "sha256": "144f404cfc3412134876cf597ccb445c4f64eb2f0ec53ca4b1fa9cf1558ea794",
+    "members": 46,
+    "uncompressed_source_bytes": 666300,
+    "git_modes_preserved": true,
+    "member_bytes_and_blobs_exact": true,
+    "execution_enabled": false
+  },
+  "recorded_source_identity": {
+    "base_commit": "16418ddc3416a38a122b883cee46e2d3583cbd41",
+    "candidate_tree": "7f5f940a549afeb7803f952c656264eb5fba7680",
+    "candidate_paths": 19,
+    "exact_reconstruction": true,
+    "candidate_blobs_equal_final_original_parent": 16,
+    "postqualification_differences": [
+      {
+        "path": "codex-rs/hepta-memory/OBJECTIVE_SENDER.md",
+        "recorded_blob": "1406fb1396178faaf2924cdd1354c632dc37d812",
+        "final_original_parent_blob": "336e9c29e6192c058f8e2ebe8dfcd1866025a632"
+      },
+      {
+        "path": "codex-rs/hepta-memory/src/objective_sender.rs",
+        "recorded_blob": "97236bb0e7b0955a0f5bd86c2fe5eea4a601345a",
+        "final_original_parent_blob": "4df7761fa8ac7b838b81b7ac376ccf0d8d2123ba"
+      },
+      {
+        "path": "codex-rs/hepta-memory/src/objective_sender_tests.rs",
+        "recorded_blob": "5b09405bfd039842ad3e6893afb46ed491954b29",
+        "final_original_parent_blob": "fbaeeb9f39b4d168c5e8fd3de6f1e9750901bbbe"
+      }
+    ],
+    "qualification_does_not_cover_later_apis": [
+      "retain_observation_checked",
+      "snapshot_acknowledged"
+    ]
+  },
+  "historical_results": {
+    "memory_focused_01": "controlled resource stop130",
+    "memory_focused_02": "SqlSafeStr compile failure101",
+    "memory_focused_03": {
+      "executed": 42,
+      "passed": 39,
+      "failed": 3,
+      "recipe_reported_exit": 100,
+      "wrapper_exit": 1,
+      "original_child_exit_observed": null
+    },
+    "memory_focused_04": {
+      "executed": 42,
+      "passed": 42,
+      "nextest_skipped": 283,
+      "overlay_paths": 18
+    },
+    "memory_all_01": {
+      "executed": 317,
+      "passed": 316,
+      "failed": 1,
+      "exit": 100
+    },
+    "memory_all_final": {
+      "executed": 317,
+      "passed": 317,
+      "failed": 0,
+      "errors": 0,
+      "nextest_skipped": 8,
+      "exit": 0,
+      "candidate_tree": "7f5f940a549afeb7803f952c656264eb5fba7680"
+    },
+    "clippy": [
+      "failed101 without VCS metadata",
+      "controlled resource stop130; not a pass"
+    ],
+    "historical_format": {
+      "format_exit": 0,
+      "rewritten_paths": 11,
+      "check_exit": 0
+    },
+    "authored_agentd_bridge_controls_executed": 0
+  },
+  "limits": [
+    "No current compile, test, CI, runtime, deployment or security qualification is granted.",
+    "The recorded old candidate is not the complete final db91 source and is not the current source.",
+    "All failed attempts, wrapper uncertainty, warnings and raw logs are preserved unmodified.",
+    "The original scripts target one historical private workspace and are retained as data; no active workflow or caller is installed.",
+    "Tool receipts report RUSTUP_AUTO_INSTALL=0 while raw stderr also reports auto-installation; neither observation is suppressed.",
+    "No checkpoint publisher, sender authority, model dispatch, hardware or cross-platform success is inferred.",
+    "No HIA, frozen guard, HOLD or ref retirement decision is changed."
+  ],
+  "sources": [
+    {
+      "path": "results/integration/2026-10-23-objective-sender/README.md",
+      "git_mode": "100644",
+      "git_blob": "0e4262812bd9cccc9a7a7392c70519336c2de6b6",
+      "bytes": 6473,
+      "sha256": "b758c4ca9e53a920b7dfb244923a5ba5a3f90f3046aedf3da9499575e49fb403",
+      "disposition": "exact inactive archive",
+      "content_class": "historical claims and explicit qualification limits"
+    },
+    {
+      "path": "results/integration/2026-10-23-objective-sender/candidate-test-binary-space.json",
+      "git_mode": "100644",
+      "git_blob": "3520cc678632016d8d311cf28152526ed30637a2",
+      "bytes": 541,
+      "sha256": "92e4d82b3e6e800529a1861e26b9de1f371be88c683bba1a0cbbcda1faec8b29",
+      "disposition": "exact inactive archive",
+      "content_class": "historical structured identity, resource, result or custody record"
+    },
+    {
+      "path": "results/integration/2026-10-23-objective-sender/clippy-metadata-cleanup.json",
+      "git_mode": "100644",
+      "git_blob": "48da6fd219a559238a6daec0a1369b8eb01d3ed0",
+      "bytes": 67372,
+      "sha256": "6dce321c083a88d461fd658eb3c4ec463a36be05a2ef9f5de161d888678efcd7",
+      "disposition": "exact inactive archive",
+      "content_class": "historical structured identity, resource, result or custody record"
+    },
+    {
+      "path": "results/integration/2026-10-23-objective-sender/crash-diagnostic-01.json",
+      "git_mode": "100644",
+      "git_blob": "00a6a85df77f8d05406329ce7b5ffa792a3ab37c",
+      "bytes": 2580,
+      "sha256": "1e74597974115bab6dea74f43c0f356b8051a07c43342927ee16da933c79dac8",
+      "disposition": "exact inactive archive",
+      "content_class": "historical structured identity, resource, result or custody record"
+    },
+    {
+      "path": "results/integration/2026-10-23-objective-sender/execution-summary.json",
+      "git_mode": "100644",
+      "git_blob": "517f33a0883d838ac16cd8e3820d313f9f71e180",
+      "bytes": 36493,
+      "sha256": "18919a6f014941787a82e443fdf872606110efa49b443069ef0a27003d388a50",
+      "disposition": "exact inactive archive",
+      "content_class": "historical structured identity, resource, result or custody record"
+    },
+    {
+      "path": "results/integration/2026-10-23-objective-sender/format-baseline-identity.json",
+      "git_mode": "100644",
+      "git_blob": "a30c1326ddde1622dfe7284a69621f3ef9586793",
+      "bytes": 2034,
+      "sha256": "a6597ab09b24306a790f41f62e37d6dcf6660294d65af5671e76ee0725ad64f4",
+      "disposition": "exact inactive archive",
+      "content_class": "historical structured identity, resource, result or custody record"
+    },
+    {
+      "path": "results/integration/2026-10-23-objective-sender/memory-all-01.json",
+      "git_mode": "100644",
+      "git_blob": "c6cf79d2682c63a200dad16c5d68c386f93e0fef",
+      "bytes": 13376,
+      "sha256": "583f6157b5c064a75259b0c7134dc00650cb7f980b08ad9b8863a2445a4ce5a7",
+      "disposition": "exact inactive archive",
+      "content_class": "historical structured identity, resource, result or custody record"
+    },
+    {
+      "path": "results/integration/2026-10-23-objective-sender/memory-all-01.junit.xml",
+      "git_mode": "100644",
+      "git_blob": "b324f39b9f221e40aa44a2f0b184d0be1317a560",
+      "bytes": 67702,
+      "sha256": "501fea2df0d7df348adb87f833e25bd156c8b1b4544c1c5d46659ae200c42157",
+      "disposition": "exact inactive archive",
+      "content_class": "complete original executed-case results, failures and outputs"
+    },
+    {
+      "path": "results/integration/2026-10-23-objective-sender/memory-all-01.stderr",
+      "git_mode": "100644",
+      "git_blob": "d3611ec5b85d660a295be322040ab4bb3d479fe3",
+      "bytes": 59485,
+      "sha256": "9a1ab3bfbd710d1f6aaf66033c60458e5a4be0c362d29e9eba54f6b65b8be692",
+      "disposition": "exact inactive archive",
+      "content_class": "complete original compiler/runner stderr including failures and warnings"
+    },
+    {
+      "path": "results/integration/2026-10-23-objective-sender/memory-all-01.stdout",
+      "git_mode": "100644",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "disposition": "exact inactive archive",
+      "content_class": "complete original stdout, including exact empty output"
+    },
+    {
+      "path": "results/integration/2026-10-23-objective-sender/memory-all-final.json",
+      "git_mode": "100644",
+      "git_blob": "bc85e6152956cf5e6305f59c2ac0ffd9b3b07373",
+      "bytes": 14346,
+      "sha256": "e4619f0a655cfced03209e65c973b881850d469740e144cc12b2d042b4413935",
+      "disposition": "exact inactive archive",
+      "content_class": "historical structured identity, resource, result or custody record"
+    },
+    {
+      "path": "results/integration/2026-10-23-objective-sender/memory-all-final.junit.xml",
+      "git_mode": "100644",
+      "git_blob": "441603ed6dff5ece24551daf1697d5504a164053",
+      "bytes": 64481,
+      "sha256": "6cbaec8b09b6768f9230f8f00e4e52e0706a956a94c9b534b685a07f2ffbddff",
+      "disposition": "exact inactive archive",
+      "content_class": "complete original executed-case results, failures and outputs"
+    },
+    {
+      "path": "results/integration/2026-10-23-objective-sender/memory-all-final.stderr",
+      "git_mode": "100644",
+      "git_blob": "4f6a54b04f2771922128f6538d70810373958473",
+      "bytes": 57368,
+      "sha256": "4594dbaa4aafdcc78127b0654eb5ff726e46b48fc0fbc6dc67f10d116fa36e68",
+      "disposition": "exact inactive archive",
+      "content_class": "complete original compiler/runner stderr including failures and warnings"
+    },
+    {
+      "path": "results/integration/2026-10-23-objective-sender/memory-all-final.stdout",
+      "git_mode": "100644",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "disposition": "exact inactive archive",
+      "content_class": "complete original stdout, including exact empty output"
+    },
+    {
+      "path": "results/integration/2026-10-23-objective-sender/memory-clippy-fix-01.json",
+      "git_mode": "100644",
+      "git_blob": "e64c98e5a49891a600d4d8fc88c1c4a90249a035",
+      "bytes": 18383,
+      "sha256": "499bc71088d448dbdd26bce8cf9b5461c28d7629f11a2b1e7f380794f6baddff",
+      "disposition": "exact inactive archive",
+      "content_class": "historical structured identity, resource, result or custody record"
+    },
+    {
+      "path": "results/integration/2026-10-23-objective-sender/memory-clippy-fix-01.stderr",
+      "git_mode": "100644",
+      "git_blob": "1ba793b7ce46ab353194b855666e52da6ae68af9",
+      "bytes": 262,
+      "sha256": "a220855dbad3c1ad031d4dc8b7140dc1e8cb64b6e5267f4e2f261772abca10cd",
+      "disposition": "exact inactive archive",
+      "content_class": "complete original compiler/runner stderr including failures and warnings"
+    },
+    {
+      "path": "results/integration/2026-10-23-objective-sender/memory-clippy-fix-01.stdout",
+      "git_mode": "100644",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "disposition": "exact inactive archive",
+      "content_class": "complete original stdout, including exact empty output"
+    },
+    {
+      "path": "results/integration/2026-10-23-objective-sender/memory-clippy-fix-02.json",
+      "git_mode": "100644",
+      "git_blob": "ce6e75ded783c39b7ff179c9c142e47d0f292d3b",
+      "bytes": 19327,
+      "sha256": "694067c8d60baca1d77869e19cd81a2178ce8cd513cc53c0798c580ecd604dc3",
+      "disposition": "exact inactive archive",
+      "content_class": "historical structured identity, resource, result or custody record"
+    },
+    {
+      "path": "results/integration/2026-10-23-objective-sender/memory-clippy-fix-02.stderr",
+      "git_mode": "100644",
+      "git_blob": "3e454702908e8029ad41025a67f86a878c99d37a",
+      "bytes": 1852,
+      "sha256": "446b69e6e2fa60cf9e633e3c7923a36d8e5adb6ae135ab630b6553af571ec9a3",
+      "disposition": "exact inactive archive",
+      "content_class": "complete original compiler/runner stderr including failures and warnings"
+    },
+    {
+      "path": "results/integration/2026-10-23-objective-sender/memory-clippy-fix-02.stdout",
+      "git_mode": "100644",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "disposition": "exact inactive archive",
+      "content_class": "complete original stdout, including exact empty output"
+    },
+    {
+      "path": "results/integration/2026-10-23-objective-sender/memory-final-fmt-check.json",
+      "git_mode": "100644",
+      "git_blob": "1fac00d5d5f2a52a082bb6122a5982a496ba8a71",
+      "bytes": 18811,
+      "sha256": "f84c71749390715afcd7d3e9a3c486a32de64ad6e01e0dca8754c0eb2b511bb2",
+      "disposition": "exact inactive archive",
+      "content_class": "historical structured identity, resource, result or custody record"
+    },
+    {
+      "path": "results/integration/2026-10-23-objective-sender/memory-final-fmt-check.stderr",
+      "git_mode": "100644",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "disposition": "exact inactive archive",
+      "content_class": "complete original compiler/runner stderr including failures and warnings"
+    },
+    {
+      "path": "results/integration/2026-10-23-objective-sender/memory-final-fmt-check.stdout",
+      "git_mode": "100644",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "disposition": "exact inactive archive",
+      "content_class": "complete original stdout, including exact empty output"
+    },
+    {
+      "path": "results/integration/2026-10-23-objective-sender/memory-final-fmt.json",
+      "git_mode": "100644",
+      "git_blob": "a65d34d3320885b90776d8fcb5a792aa57b7ccae",
+      "bytes": 21688,
+      "sha256": "0c326d4068c9013bdf965f6ddb54093cc14cc060d05951393623af16994dfc62",
+      "disposition": "exact inactive archive",
+      "content_class": "historical structured identity, resource, result or custody record"
+    },
+    {
+      "path": "results/integration/2026-10-23-objective-sender/memory-final-fmt.stderr",
+      "git_mode": "100644",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "disposition": "exact inactive archive",
+      "content_class": "complete original compiler/runner stderr including failures and warnings"
+    },
+    {
+      "path": "results/integration/2026-10-23-objective-sender/memory-final-fmt.stdout",
+      "git_mode": "100644",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "disposition": "exact inactive archive",
+      "content_class": "complete original stdout, including exact empty output"
+    },
+    {
+      "path": "results/integration/2026-10-23-objective-sender/memory-sender-schema-recovery-01.json",
+      "git_mode": "100644",
+      "git_blob": "1ada3096137dc0d01fb2b34ac5c7f23345df3f2f",
+      "bytes": 12727,
+      "sha256": "2e3c01510c77976cab5edf463a9a210735c034c445e30db76a5ba5c1bfe699de",
+      "disposition": "exact inactive archive",
+      "content_class": "historical structured identity, resource, result or custody record"
+    },
+    {
+      "path": "results/integration/2026-10-23-objective-sender/memory-sender-schema-recovery-01.stderr",
+      "git_mode": "100644",
+      "git_blob": "f1a4f50f5d0716d38df1e9ae90b26554c4be00c4",
+      "bytes": 14544,
+      "sha256": "bb06f714ab5f2fe054662d147107b93db42eeb014ff2848c27d0f24fb653d0a5",
+      "disposition": "exact inactive archive",
+      "content_class": "complete original compiler/runner stderr including failures and warnings"
+    },
+    {
+      "path": "results/integration/2026-10-23-objective-sender/memory-sender-schema-recovery-01.stdout",
+      "git_mode": "100644",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "disposition": "exact inactive archive",
+      "content_class": "complete original stdout, including exact empty output"
+    },
+    {
+      "path": "results/integration/2026-10-23-objective-sender/memory-sender-schema-recovery-02.json",
+      "git_mode": "100644",
+      "git_blob": "07881928c7903b6dae87dc50f8708d0c9e8cf248",
+      "bytes": 13039,
+      "sha256": "85b847d2f8840253a372809aa5c2fc3fe2c8bfcebd957260df7b75705e73d24d",
+      "disposition": "exact inactive archive",
+      "content_class": "historical structured identity, resource, result or custody record"
+    },
+    {
+      "path": "results/integration/2026-10-23-objective-sender/memory-sender-schema-recovery-02.stderr",
+      "git_mode": "100644",
+      "git_blob": "ab89ebea320a0f3972cfea5acc77fe3238edcaf4",
+      "bytes": 17693,
+      "sha256": "199c8435cd0a482975b10d78ddc7c4c20427ecf6e0479498b93e3f9a6223fb75",
+      "disposition": "exact inactive archive",
+      "content_class": "complete original compiler/runner stderr including failures and warnings"
+    },
+    {
+      "path": "results/integration/2026-10-23-objective-sender/memory-sender-schema-recovery-02.stdout",
+      "git_mode": "100644",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "disposition": "exact inactive archive",
+      "content_class": "complete original stdout, including exact empty output"
+    },
+    {
+      "path": "results/integration/2026-10-23-objective-sender/memory-sender-schema-recovery-03-recovered-receipt.json",
+      "git_mode": "100644",
+      "git_blob": "30a98df0c02be414003836f09ca5535e8bd3187e",
+      "bytes": 8766,
+      "sha256": "0073d78e21e795bc7149419d3a130666a9a0bb7a795c5ebfe276b22017640270",
+      "disposition": "exact inactive archive",
+      "content_class": "historical structured identity, resource, result or custody record"
+    },
+    {
+      "path": "results/integration/2026-10-23-objective-sender/memory-sender-schema-recovery-03.junit.xml",
+      "git_mode": "100644",
+      "git_blob": "2f9fbd9a930b60d048672ea9cf4d34bd15f9ab21",
+      "bytes": 19799,
+      "sha256": "3afde90e3877ec00f4cbda216e6d0e803aa8e82b9e3b7da086d7ac6be29a78ab",
+      "disposition": "exact inactive archive",
+      "content_class": "complete original executed-case results, failures and outputs"
+    },
+    {
+      "path": "results/integration/2026-10-23-objective-sender/memory-sender-schema-recovery-03.stderr",
+      "git_mode": "100644",
+      "git_blob": "bb120bb079d74f9886caabe257469e39e2e2f49f",
+      "bytes": 24926,
+      "sha256": "994045b37dd8df773657b00188ef8fa5f2e199454dfb4a6ceb98d9bcb0d692e9",
+      "disposition": "exact inactive archive",
+      "content_class": "complete original compiler/runner stderr including failures and warnings"
+    },
+    {
+      "path": "results/integration/2026-10-23-objective-sender/memory-sender-schema-recovery-03.stdout",
+      "git_mode": "100644",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "disposition": "exact inactive archive",
+      "content_class": "complete original stdout, including exact empty output"
+    },
+    {
+      "path": "results/integration/2026-10-23-objective-sender/memory-sender-schema-recovery-04.json",
+      "git_mode": "100644",
+      "git_blob": "ff16eb6be0a7fda183c37ca0309c692ef1286ec2",
+      "bytes": 11616,
+      "sha256": "86cd2a13e1b787ae56d649e7a2a1d7def9a1aee67aef17ab6afdb7416052c797",
+      "disposition": "exact inactive archive",
+      "content_class": "historical structured identity, resource, result or custody record"
+    },
+    {
+      "path": "results/integration/2026-10-23-objective-sender/memory-sender-schema-recovery-04.junit.xml",
+      "git_mode": "100644",
+      "git_blob": "9b4c8d47cabb32180e0876daf01f873912bcd2cd",
+      "bytes": 9480,
+      "sha256": "41ef2d556959495e4c7c46ca4ae504d59a091b65f215a78da815fd0bc5148199",
+      "disposition": "exact inactive archive",
+      "content_class": "complete original executed-case results, failures and outputs"
+    },
+    {
+      "path": "results/integration/2026-10-23-objective-sender/memory-sender-schema-recovery-04.stderr",
+      "git_mode": "100644",
+      "git_blob": "314ea8b0f396b436a1f1884beeab2536f71072e9",
+      "bytes": 18323,
+      "sha256": "18addfe8c75fe7fe54323e08ece8891568db5c528cd22dfcdbf73d9481bb0f1f",
+      "disposition": "exact inactive archive",
+      "content_class": "complete original compiler/runner stderr including failures and warnings"
+    },
+    {
+      "path": "results/integration/2026-10-23-objective-sender/memory-sender-schema-recovery-04.stdout",
+      "git_mode": "100644",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "disposition": "exact inactive archive",
+      "content_class": "complete original stdout, including exact empty output"
+    },
+    {
+      "path": "results/integration/2026-10-23-objective-sender/overlay-identity.json",
+      "git_mode": "100644",
+      "git_blob": "3d7afd40345f0388fc613d5fd88ae53f432284ab",
+      "bytes": 8243,
+      "sha256": "8507ea3fb720f7754a57806594959f47129d1fabeee8dc95bf27cc4ac2b4d5cf",
+      "disposition": "exact inactive archive",
+      "content_class": "historical structured identity, resource, result or custody record"
+    },
+    {
+      "path": "results/integration/2026-10-23-objective-sender/owner_overlay.py",
+      "git_mode": "100644",
+      "git_blob": "4e94c4d8b77157f2eb42a3445ea5bc188c7ef779",
+      "bytes": 5433,
+      "sha256": "2f2760da2525d3eb67d44ead395f26f9ef43e45f0adb5150d9bce412d0082563",
+      "disposition": "exact inactive archive",
+      "content_class": "inactive one-off local qualification/publication utility"
+    },
+    {
+      "path": "results/integration/2026-10-23-objective-sender/prepare_publication.py",
+      "git_mode": "100644",
+      "git_blob": "2e6a54ca6bc476269575137c4fc41bac9603335e",
+      "bytes": 15864,
+      "sha256": "04716509eba7836ea6cb9ef36394203c486812910eca975638ae371db3d8ef30",
+      "disposition": "exact inactive archive",
+      "content_class": "inactive one-off local qualification/publication utility"
+    },
+    {
+      "path": "results/integration/2026-10-23-objective-sender/run_owner_candidate.py",
+      "git_mode": "100644",
+      "git_blob": "594732f7722da6e470ce5aee372322fa44e7fd72",
+      "bytes": 6278,
+      "sha256": "8be5b710028f3b98607d4f627b3d31d417b4d71882323e05df0c8770a29dcab8",
+      "disposition": "exact inactive archive",
+      "content_class": "inactive one-off local qualification/publication utility"
+    },
+    {
+      "path": "results/integration/2026-10-23-objective-sender/run_owner_quality.py",
+      "git_mode": "100644",
+      "git_blob": "362c8be9ea8e1a07c6c81e11ab2d0731269dec4d",
+      "bytes": 6576,
+      "sha256": "8f684291c67ad8621a58217ea65706ee8129e6e13840909b568f345ae098019f",
+      "disposition": "exact inactive archive",
+      "content_class": "inactive one-off local qualification/publication utility"
+    },
+    {
+      "path": "results/integration/2026-10-23-objective-sender/schema-oracle.json",
+      "git_mode": "100644",
+      "git_blob": "f3d1e1c296c954770d4d6bd60b5aa81555c4d589",
+      "bytes": 419,
+      "sha256": "f468e14b354a4397deeaedc8cfb3e74309a0b0fcc041a431754cb79ee4c902f4",
+      "disposition": "exact inactive archive",
+      "content_class": "historical structured identity, resource, result or custody record"
+    }
+  ]
+}

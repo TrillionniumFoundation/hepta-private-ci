@@ -124,6 +124,7 @@ fn request_permissions_tool_event(
 fn exec_command_event(call_id: &str, command: &str) -> Result<Value> {
     let args = json!({
         "cmd": command,
+        "login": false,
         "yield_time_ms": 10_000_u64,
     });
     let args_str = serde_json::to_string(&args)?;
@@ -137,6 +138,7 @@ fn exec_command_event_with_request_permissions<S: serde::Serialize>(
 ) -> Result<Value> {
     let args = json!({
         "cmd": command,
+        "login": false,
         "yield_time_ms": 10_000_u64,
         "sandbox_permissions": SandboxPermissions::WithAdditionalPermissions,
         "additional_permissions": additional_permissions,

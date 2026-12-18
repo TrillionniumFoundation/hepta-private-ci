@@ -1,0 +1,71 @@
+{
+  "format_version": 1,
+  "status": "STATIC_SOURCE_RETENTION_NOT_WORKFLOW_ACTIVATION",
+  "baseline_source_tree": "e80e34c1f0d159e836126e5b13cd886ee0180944",
+  "history_comparison_pr": "f9fab16ef92762039ab0948b78c66613411f9423",
+  "originals": [
+    {
+      "commit": "2d5628984f0afc09ce64b8155174ebd864767aaf",
+      "parents": [
+        "d50f043a5017ff1315e8d40669c535fe89eb65bd"
+      ],
+      "original_ref": "refs/heads/dot/convergence-trust-root-resolver-20261022",
+      "source_disposition": "exact_original_bytes_archived_outside_active_workflows"
+    },
+    {
+      "commit": "fde66bb6a61b0ddf217d42baa842193cbc76f3ab",
+      "parents": [
+        "ae12ba67a8a82c3d60b954aebea5662003df6cd8"
+      ],
+      "original_ref": "refs/heads/codex/matrix-rustsec-2026-probe-20261012",
+      "source_disposition": "exact_original_bytes_archived_outside_active_workflows"
+    }
+  ],
+  "source_files": [
+    {
+      "commit": "2d5628984f0afc09ce64b8155174ebd864767aaf",
+      "original_path": ".github/workflows/convergence-trust-root-proposal.yml",
+      "original_blob": "566dccdf941031db3a070a3dbcd7438050eccbf2",
+      "bytes": 14428,
+      "sha256": "05483115c6d4f1c96da21ba5d7c6502f12d1c54a87e893c6d976e5b571e2a9af",
+      "retained_path": "qualification/main-consolidation/dependency-diagnostics-2d562-fde66/original/2d5628984f0a/.github/workflows/convergence-trust-root-proposal.yml.txt"
+    },
+    {
+      "commit": "fde66bb6a61b0ddf217d42baa842193cbc76f3ab",
+      "original_path": ".github/workflows/hepta-matrix-security-upgrade-probe.yml",
+      "original_blob": "6e211fcf7691cde9b3f17cda64fe65c19bf33c4d",
+      "bytes": 4743,
+      "sha256": "ecdad121f3f05f1cbdc8a015dd828f8d1bc96894c9b225efa0dccb58bfb26bf8",
+      "retained_path": "qualification/main-consolidation/dependency-diagnostics-2d562-fde66/original/fde66bb6a61b/.github/workflows/hepta-matrix-security-upgrade-probe.yml.txt"
+    },
+    {
+      "commit": "fde66bb6a61b0ddf217d42baa842193cbc76f3ab",
+      "original_path": "qualification/neuron-model-trials/MATRIX_ADVISORY_UPGRADE_PROBE.md",
+      "original_blob": "78d7adca92823f05a86281eb1bcfb5ef349146c9",
+      "bytes": 1300,
+      "sha256": "2e333f79244146d8e8081bbb6bf55be6b0a7b3a4f75336845733391aac7c861b",
+      "retained_path": "qualification/main-consolidation/dependency-diagnostics-2d562-fde66/original/fde66bb6a61b/qualification/neuron-model-trials/MATRIX_ADVISORY_UPGRADE_PROBE.md.txt"
+    }
+  ],
+  "current_comparison": {
+    "rust": "1.96.0",
+    "rustls_webpki": "0.103.16",
+    "webpki_roots": "1.0.10",
+    "webpki_root_certs": "1.0.10",
+    "matrix_sdk": "0.19.1",
+    "anymap2": "local 0.13.0 compatibility facade over anymap3 1.1.0",
+    "current_active_source_and_locks": "retained unchanged"
+  },
+  "disposition_notes": [
+    "The trust-root workflow is bound to its old branch, exact d50 source change and Rust 1.95.0. Current source does not satisfy that historical frozen input contract.",
+    "The Matrix workflow targets an exact Matrix SDK 0.18.0 manifest string; current source already contains a different 0.19.1 declaration. Diagnostic success was never migration/merge approval.",
+    "These archived originals preserve all historical commands, guards and output semantics as text. They are not installed in .github/workflows or executed by this entry.",
+    "Current dependency, policy, authority and production controls are retained. Historical advisory claims are not re-certified by this record.",
+    "Raw original commits and parents belong to the separate genuine-history merge plan. This source index does not itself admit a parent or retire a branch."
+  ],
+  "workflow_activation_authorized": false,
+  "dependency_migration_authorized": false,
+  "production_activation_authorized": false,
+  "tests_or_workflows_executed": false,
+  "source_review_only": true
+}

@@ -1,0 +1,83 @@
+{
+  "schema": "hcsn.actual-qvi-scheme-source-audit.v1",
+  "source_path": "/workspace/scratch/b8510cbbf9fb/math_work/qvi_temporal_network/neuron.py",
+  "source_sha256": "fb9560c4d7d194a40c99e6728cd5a2f4c9161174c3db0b24dc0d76c30d8ac13c",
+  "arm": "qvi",
+  "arithmetic_scope": "Exact real arithmetic of the declared recurrence; actual Torch finite precision is separately qualified",
+  "checks": [
+    {
+      "component": "active grid",
+      "actual": "Cell centers y_k=(k+1/2)h on fixed relative corridor (0,L)",
+      "convergence_role": "Physical coordinates X=b+y and fixed limiting lower/upper boundary"
+    },
+    {
+      "component": "interior rates",
+      "actual": "D/h^2 +/- (mu-b_dot)/(2h)",
+      "convergence_role": "Physical conditional mean exactly mu*dt and conditional variance sigma^2*dt+O(dt^2)"
+    },
+    {
+      "component": "endpoint absorption",
+      "actual": "2D/h^2 on first/last cell; no additional advective boundary flux",
+      "convergence_role": "Endpoint generator has O(1) pointwise defect; expected cohort occupation <=h^2/(2D) removes its integrated effect"
+    },
+    {
+      "component": "event time",
+      "actual": "Absorbed mass enters last age bin at step end",
+      "convergence_role": "Defines a grid event time equal to auxiliary interpolated first hit"
+    },
+    {
+      "component": "refractory",
+      "actual": "m bins shifted once per dt with m*dt=tau",
+      "convergence_role": "Release occurs exactly tau after the discrete event"
+    },
+    {
+      "component": "age observation",
+      "actual": "Remaining time sampled at (j+1/2)dt",
+      "convergence_role": "Scheduled remaining time uses bin upper endpoint; within-step field error <= bounded derivative * dt/2"
+    },
+    {
+      "component": "reset",
+      "actual": "Cubic B3 at reset-b_new, with b_new=b+dt*b_dot",
+      "convergence_role": "Physical mean a, support within 2h, reset kernel tends to delta_a"
+    },
+    {
+      "component": "boundary",
+      "actual": "Explicit b_new=b+dt*alpha*(target-b)",
+      "convergence_role": "Uniform box and Lipschitz bounds, exact piecewise-linear integral identity"
+    },
+    {
+      "component": "initial law",
+      "actual": "All active in the same B3 reset deposition, no age/escape mass",
+      "convergence_role": "Weak limit delta_a; no fixed positive-time initial-age release atoms"
+    },
+    {
+      "component": "readout",
+      "actual": "Upper boundary normalized time mean and final value only",
+      "convergence_role": "Uniform boundary convergence gives feature/logit convergence"
+    },
+    {
+      "component": "input refinement",
+      "actual": "Refinement requires repeated input frames to preserve physical time",
+      "convergence_role": "Assumed bounded L1 convergence of time input, not fixed step count"
+    },
+    {
+      "component": "model parameters",
+      "actual": "166 learned parameters retained; grid and age buffers rebuilt",
+      "convergence_role": "Fixed-parameter theorem; compact parameter-set extension separately stated"
+    }
+  ],
+  "actual_nested_family": {
+    "spatial_spacing": ".05 / 2**n",
+    "time_step": ".0125 / 4**n",
+    "age_cells": "8 * 4**n",
+    "length": 2,
+    "delay": 0.1,
+    "dt_over_h_squared": 5
+  },
+  "primary_martingale_theorem": {
+    "author": "Rolando Rebolledo",
+    "year": 1980,
+    "location": "Section II, Proposition 1",
+    "url": "https://link.springer.com/content/pdf/10.1007/BF00587353.pdf"
+  }
+}

@@ -8,6 +8,12 @@ use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
+use pretty_assertions::assert_eq;
+use std::fs::File;
+use std::io::Read;
+use std::io::Seek;
+use std::io::SeekFrom;
+use std::io::Write;
 use tempfile::tempfile;
 
 fn id(value: &str) -> StableId {
@@ -151,8 +157,8 @@ impl Fixture {
             owner_evidence_set_digest,
             generator_coverage_digest: coverage.coverage_digest,
             window,
-            baseline_generation: generation(10),
-            candidate_generation: generation(11),
+            baseline_generation: generation(/*value*/ 10),
+            candidate_generation: generation(/*value*/ 11),
             dataset_digest,
             update_rule_digest: digest("update-rule"),
             modulator_digest: digest("modulator"),
@@ -280,27 +286,27 @@ impl Fixture {
 
     fn request(&self) -> ParameterPlasticityProductRequestV1 {
         let generator_attestation = self.sign(
-            0,
+            /*signer*/ 0,
             LearningEvidenceRoleV1::Generator,
             &parameter_generator_signing_payload_v3(&self.generated),
         );
         let admission_attestation = self.sign(
-            1,
+            /*signer*/ 1,
             LearningEvidenceRoleV1::Observer,
             &plasticity_admission_signing_payload_v1(&self.admission),
         );
         let coverage_attestation = self.sign(
-            1,
+            /*signer*/ 1,
             LearningEvidenceRoleV1::Observer,
             &generator_coverage_signing_payload_v1(&self.coverage),
         );
         let generator_plan = self.sign(
-            0,
+            /*signer*/ 0,
             LearningEvidenceRoleV1::Generator,
             self.bundle.frozen_plan.plan_digest.as_array(),
         );
         let evaluator_bundle = self.sign(
-            2,
+            /*signer*/ 2,
             LearningEvidenceRoleV1::Evaluator,
             &evaluation_signing_payload_v2(&self.bundle, &self.roles).expect("evaluation payload"),
         );
@@ -350,17 +356,17 @@ impl Fixture {
         admission.generator_digest = generated.generator_digest;
         admission.generator_coverage_digest = coverage.coverage_digest;
         let generator_attestation = self.sign(
-            0,
+            /*signer*/ 0,
             LearningEvidenceRoleV1::Generator,
             &parameter_generator_signing_payload_v3(&generated),
         );
         let admission_attestation = self.sign(
-            1,
+            /*signer*/ 1,
             LearningEvidenceRoleV1::Observer,
             &plasticity_admission_signing_payload_v1(&admission),
         );
         let coverage_attestation = self.sign(
-            1,
+            /*signer*/ 1,
             LearningEvidenceRoleV1::Observer,
             &generator_coverage_signing_payload_v1(&coverage),
         );
@@ -370,8 +376,11 @@ impl Fixture {
             ParameterPlasticityDispositionV1::NoAdmissibleUpdate,
         )
         .expect("terminal payload");
-        let no_change_attestation =
-            self.sign(2, LearningEvidenceRoleV1::Evaluator, &terminal_payload);
+        let no_change_attestation = self.sign(
+            /*signer*/ 2,
+            LearningEvidenceRoleV1::Evaluator,
+            &terminal_payload,
+        );
 
         ParameterPlasticityProductRequestV1 {
             proposal_id: id("plasticity-proposal:no-change"),
@@ -389,9 +398,10 @@ impl Fixture {
     }
 }
 
-#[derive(Default)]
+#[derive(Clone, Debug, Default, Eq, PartialEq)]
 struct AnchorCommitter {
     accept: bool,
+    persist_calls: usize,
     scope: Option<Digest32>,
     fence: Option<u64>,
     anchor: Option<DurableRegistryAnchorV1>,
@@ -403,6 +413,7 @@ impl PlasticityAnchorCommitterV1 for AnchorCommitter {
         writer_fence: u64,
         anchor: DurableRegistryAnchorV1,
     ) -> bool {
+        self.persist_calls += 1;
         if !self.accept {
             return false;
         }
@@ -417,15 +428,24 @@ fn writer() -> AnchoredPlasticityWriterV1 {
     AnchoredPlasticityWriterV1::bootstrap_new(
         tempfile().expect("tempfile"),
         digest("plasticity-registry-scope"),
-        17,
-        32,
+        /*writer_fence*/ 17,
+        /*maximum_records*/ 32,
     )
     .expect("writer")
 }
 
+fn retained_file_bytes(file: &mut File) -> Vec<u8> {
+    file.seek(SeekFrom::Start(0))
+        .expect("seek retained descriptor");
+    let mut bytes = Vec::new();
+    file.read_to_end(&mut bytes)
+        .expect("read retained descriptor");
+    bytes
+}
+
 #[test]
 fn authenticated_product_path_generates_evaluates_appends_and_commits_anchor() {
-    let fixture = Fixture::new(false);
+    let fixture = Fixture::new(/*evaluator_controller_collision*/ false);
     let mut writer = writer();
     let mut anchor_committer = AnchorCommitter {
         accept: true,
@@ -436,7 +456,7 @@ fn authenticated_product_path_generates_evaluates_appends_and_commits_anchor() {
         &fixture.verifier,
         &mut writer,
         &mut anchor_committer,
-        50,
+        /*now*/ 50,
     )
     .expect("authenticated proposal");
 
@@ -467,7 +487,7 @@ fn authenticated_product_path_generates_evaluates_appends_and_commits_anchor() {
 
 #[test]
 fn no_admissible_update_is_independently_attested_and_durably_recorded() {
-    let fixture = Fixture::new(false);
+    let fixture = Fixture::new(/*evaluator_controller_collision*/ false);
     let mut writer = writer();
     let mut anchor_committer = AnchorCommitter {
         accept: true,
@@ -478,7 +498,7 @@ fn no_admissible_update_is_independently_attested_and_durably_recorded() {
         &fixture.verifier,
         &mut writer,
         &mut anchor_committer,
-        50,
+        /*now*/ 50,
     )
     .expect("durable no-change disposition");
 
@@ -504,7 +524,7 @@ fn no_admissible_update_is_independently_attested_and_durably_recorded() {
 
 #[test]
 fn durable_v2_evaluation_digest_binds_governed_admission_context() {
-    let fixture = Fixture::new(false);
+    let fixture = Fixture::new(/*evaluator_controller_collision*/ false);
 
     let mut first_writer = writer();
     let mut first_anchor = AnchorCommitter {
@@ -516,7 +536,7 @@ fn durable_v2_evaluation_digest_binds_governed_admission_context() {
         &fixture.verifier,
         &mut first_writer,
         &mut first_anchor,
-        50,
+        /*now*/ 50,
     )
     .expect("first governed proposal");
 
@@ -532,12 +552,12 @@ fn durable_v2_evaluation_digest_binds_governed_admission_context() {
     .expect("changed coverage");
     changed_request.admission.generator_coverage_digest = changed_request.coverage.coverage_digest;
     changed_request.coverage_attestation = fixture.sign(
-        1,
+        /*signer*/ 1,
         LearningEvidenceRoleV1::Observer,
         &generator_coverage_signing_payload_v1(&changed_request.coverage),
     );
     changed_request.admission_attestation = fixture.sign(
-        1,
+        /*signer*/ 1,
         LearningEvidenceRoleV1::Observer,
         &plasticity_admission_signing_payload_v1(&changed_request.admission),
     );
@@ -551,7 +571,7 @@ fn durable_v2_evaluation_digest_binds_governed_admission_context() {
         &fixture.verifier,
         &mut second_writer,
         &mut second_anchor,
-        50,
+        /*now*/ 50,
     )
     .expect("second governed proposal");
 
@@ -562,7 +582,7 @@ fn durable_v2_evaluation_digest_binds_governed_admission_context() {
 
 #[test]
 fn product_path_rejects_tampered_frontier_witness() {
-    let fixture = Fixture::new(false);
+    let fixture = Fixture::new(/*evaluator_controller_collision*/ false);
     let mut request = fixture.request();
     request.admission.artifact_registry_head_digest = digest("tampered-head");
     let mut writer = writer();
@@ -575,7 +595,7 @@ fn product_path_rejects_tampered_frontier_witness() {
         &fixture.verifier,
         &mut writer,
         &mut anchor_committer,
-        50,
+        /*now*/ 50,
     );
     assert!(matches!(
         result,
@@ -588,7 +608,7 @@ fn product_path_rejects_tampered_frontier_witness() {
 
 #[test]
 fn product_path_rejects_generator_evaluator_controller_collision() {
-    let fixture = Fixture::new(true);
+    let fixture = Fixture::new(/*evaluator_controller_collision*/ true);
     let mut writer = writer();
     let mut anchor_committer = AnchorCommitter {
         accept: true,
@@ -599,7 +619,7 @@ fn product_path_rejects_generator_evaluator_controller_collision() {
         &fixture.verifier,
         &mut writer,
         &mut anchor_committer,
-        50,
+        /*now*/ 50,
     );
     assert!(matches!(
         result,
@@ -623,7 +643,7 @@ fn product_path_rejects_observer_evaluator_controller_collision() {
         &fixture.verifier,
         &mut writer,
         &mut anchor_committer,
-        50,
+        /*now*/ 50,
     );
     assert!(matches!(
         result,
@@ -636,7 +656,7 @@ fn product_path_rejects_observer_evaluator_controller_collision() {
 
 #[test]
 fn anchor_commit_failure_poison_writer_after_durable_append() {
-    let fixture = Fixture::new(false);
+    let fixture = Fixture::new(/*evaluator_controller_collision*/ false);
     let mut writer = writer();
     let mut anchor_committer = AnchorCommitter::default();
     let result = propose_authenticated_parameter_plasticity_v1(
@@ -644,7 +664,7 @@ fn anchor_commit_failure_poison_writer_after_durable_append() {
         &fixture.verifier,
         &mut writer,
         &mut anchor_committer,
-        50,
+        /*now*/ 50,
     );
     assert!(matches!(
         result,
@@ -654,4 +674,218 @@ fn anchor_commit_failure_poison_writer_after_durable_append() {
         writer.record_count(),
         Err(DurableProposalRegistryError::Poisoned)
     );
+}
+
+#[test]
+fn live_registry_corruption_poison_writer_on_append_and_read_boundaries() {
+    enum Discovery {
+        Append,
+        CurrentAnchor,
+        RecordCount,
+    }
+    for discovery in [
+        Discovery::Append,
+        Discovery::CurrentAnchor,
+        Discovery::RecordCount,
+    ] {
+        let fixture = Fixture::new(/*evaluator_controller_collision*/ false);
+        let mut file = tempfile().expect("registry file");
+        let mut writer = AnchoredPlasticityWriterV1::bootstrap_new(
+            file.try_clone().expect("writer descriptor"),
+            digest("plasticity-registry-scope"),
+            /*writer_fence*/ 17,
+            /*maximum_records*/ 32,
+        )
+        .expect("writer");
+        let mut anchor_committer = AnchorCommitter {
+            accept: true,
+            ..AnchorCommitter::default()
+        };
+        let first = propose_authenticated_parameter_plasticity_v1(
+            fixture.request(),
+            &fixture.verifier,
+            &mut writer,
+            &mut anchor_committer,
+            /*now*/ 50,
+        )
+        .expect("first acknowledged proposal");
+        let retained_anchor = anchor_committer.clone();
+
+        // Retain a cloned handle before the writer locks its file. The sequential
+        // external mutation also works with Windows mandatory file locking.
+        let mut damaged_bytes = retained_file_bytes(&mut file);
+        damaged_bytes[0] ^= 1;
+        file.seek(SeekFrom::Start(0)).expect("seek damaged header");
+        file.write_all(&damaged_bytes)
+            .expect("externally corrupt registry header");
+        file.sync_all().expect("sync damaged header");
+        match discovery {
+            Discovery::Append => {
+                assert!(matches!(
+                    propose_authenticated_parameter_plasticity_v1(
+                        fixture.request(),
+                        &fixture.verifier,
+                        &mut writer,
+                        &mut anchor_committer,
+                        /*now*/ 50,
+                    ),
+                    Err(ParameterPlasticityProductErrorV1::Registry(
+                        DurableProposalRegistryError::Corrupt
+                    ))
+                ));
+            }
+            Discovery::CurrentAnchor => assert_eq!(
+                writer.current_anchor(),
+                Err(DurableProposalRegistryError::Corrupt)
+            ),
+            Discovery::RecordCount => assert_eq!(
+                writer.record_count(),
+                Err(DurableProposalRegistryError::Corrupt)
+            ),
+        }
+        assert_eq!(writer.state(), PlasticityWriterStateV1::Poisoned);
+        assert_eq!(retained_file_bytes(&mut file), damaged_bytes);
+        assert_eq!(anchor_committer, retained_anchor);
+
+        let mut next = fixture.request();
+        next.proposal_id = id("plasticity-proposal:after-corruption");
+        next.expected_registry_predecessor = first.registry.frame_digest;
+        assert!(matches!(
+            propose_authenticated_parameter_plasticity_v1(
+                next,
+                &fixture.verifier,
+                &mut writer,
+                &mut anchor_committer,
+                /*now*/ 50,
+            ),
+            Err(ParameterPlasticityProductErrorV1::Registry(
+                DurableProposalRegistryError::Poisoned
+            ))
+        ));
+        assert_eq!(writer.state(), PlasticityWriterStateV1::Poisoned);
+        assert_eq!(retained_file_bytes(&mut file), damaged_bytes);
+        assert_eq!(anchor_committer, retained_anchor);
+    }
+}
+
+#[test]
+fn final_admission_rejection_leaves_parameter_writer_healthy_and_file_unchanged() {
+    let fixture = Fixture::new(/*evaluator_controller_collision*/ false);
+    let mut file = tempfile().expect("registry file");
+    let mut writer = AnchoredPlasticityWriterV1::bootstrap_new(
+        file.try_clone().expect("writer descriptor"),
+        digest("plasticity-registry-scope"),
+        /*writer_fence*/ 17,
+        /*maximum_records*/ 32,
+    )
+    .expect("writer");
+    let before = retained_file_bytes(&mut file);
+    let mut anchor_committer = AnchorCommitter {
+        accept: true,
+        ..AnchorCommitter::default()
+    };
+    let retained_anchor = anchor_committer.clone();
+    let mut admission_called = false;
+    assert!(matches!(
+        propose_authenticated_parameter_plasticity_with_final_time_v1(
+            fixture.request(),
+            &fixture.verifier,
+            &mut writer,
+            &mut anchor_committer,
+            /*now*/ 50,
+            || {
+                admission_called = true;
+                Err(ParameterPlasticityProductErrorV1::Binding(
+                    "final admission rejected",
+                ))
+            },
+        ),
+        Err(ParameterPlasticityProductErrorV1::Binding(
+            "final admission rejected"
+        ))
+    ));
+    assert!(admission_called);
+    assert_eq!(writer.state(), PlasticityWriterStateV1::Healthy);
+    assert_eq!(writer.record_count(), Ok(0));
+    assert_eq!(writer.current_anchor(), Ok(None));
+    assert_eq!(retained_file_bytes(&mut file), before);
+    assert_eq!(anchor_committer, retained_anchor);
+    propose_authenticated_parameter_plasticity_v1(
+        fixture.request(),
+        &fixture.verifier,
+        &mut writer,
+        &mut anchor_committer,
+        /*now*/ 50,
+    )
+    .expect("retry after rejected admission");
+    assert_eq!(writer.record_count(), Ok(1));
+    assert_eq!(anchor_committer.persist_calls, 1);
+}
+
+#[test]
+fn coverage_expiring_at_final_admission_preserves_writer_and_allows_valid_retry() {
+    let fixture = Fixture::new(/*evaluator_controller_collision*/ false);
+    let mut request = fixture.request();
+    request.coverage_attestation.expires_at = 60;
+    request.coverage_attestation.signature = fixture.keys[1]
+        .sign(&request.coverage_attestation.signing_bytes())
+        .to_bytes();
+    fixture
+        .verifier
+        .verify(
+            LearningEvidenceRoleV1::Observer,
+            &request.coverage_attestation,
+            &generator_coverage_signing_payload_v1(&request.coverage),
+            /*now*/ 50,
+        )
+        .expect("coverage is initially authenticated and current");
+
+    let mut file = tempfile().expect("registry file");
+    let mut writer = AnchoredPlasticityWriterV1::bootstrap_new(
+        file.try_clone().expect("writer descriptor"),
+        digest("plasticity-registry-scope"),
+        /*writer_fence*/ 17,
+        /*maximum_records*/ 32,
+    )
+    .expect("writer");
+    let before = retained_file_bytes(&mut file);
+    let mut anchor_committer = AnchorCommitter {
+        accept: true,
+        ..AnchorCommitter::default()
+    };
+    let retained_anchor = anchor_committer.clone();
+    let mut admission_called = false;
+    assert!(matches!(
+        propose_authenticated_parameter_plasticity_with_final_time_v1(
+            request,
+            &fixture.verifier,
+            &mut writer,
+            &mut anchor_committer,
+            /*now*/ 50,
+            || {
+                admission_called = true;
+                Ok(61)
+            },
+        ),
+        Err(ParameterPlasticityProductErrorV1::Evaluation(
+            SignedEvaluationError::Evidence(SignedEvidenceError::ValidityWindow)
+        ))
+    ));
+    assert!(admission_called);
+    assert_eq!(writer.state(), PlasticityWriterStateV1::Healthy);
+    assert_eq!(writer.record_count(), Ok(0));
+    assert_eq!(writer.current_anchor(), Ok(None));
+    assert_eq!(retained_file_bytes(&mut file), before);
+    assert_eq!(anchor_committer, retained_anchor);
+
+    propose_authenticated_parameter_plasticity_v1(
+        fixture.request(),
+        &fixture.verifier,
+        &mut writer,
+        &mut anchor_committer,
+        /*now*/ 61,
+    )
+    .expect("a current coverage proof permits a later valid request");
+    assert_eq!(writer.record_count(), Ok(1));
+    assert_eq!(anchor_committer.persist_calls, 1);
 }

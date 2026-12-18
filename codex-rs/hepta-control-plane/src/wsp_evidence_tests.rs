@@ -182,7 +182,7 @@ fn measurement_wire_binds_exact_contract_and_refuses_legacy_v1_inference() {
             Digest32::of_bytes(&source.bytes),
             &record.binding,
             &source.scope,
-            101
+            /*now_micros*/ 101
         )
         .unwrap_err(),
         WeightEvidenceError::InvalidEncoding
@@ -200,13 +200,19 @@ fn measurement_wire_binds_exact_contract_and_refuses_legacy_v1_inference() {
 fn contradictory_absolute_values_refuse_but_correlated_tight_delta_is_valid() {
     use crate::wsp_test_support::band;
     let (_, mut record) = fixture();
-    record.gross_delta = band(1.0, 1.0);
-    record.absolute_quality = Some([band(10.0, 10.0), band(9.0, 9.0)]);
+    record.gross_delta = band(/*lower*/ 1.0, /*upper*/ 1.0);
+    record.absolute_quality = Some([
+        band(/*lower*/ 10.0, /*upper*/ 10.0),
+        band(/*lower*/ 9.0, /*upper*/ 9.0),
+    ]);
     assert_eq!(
         encode_weight_evidence(&record).unwrap_err(),
         WeightEvidenceError::InconsistentAbsoluteQuality
     );
-    record.gross_delta = band(0.20, 0.21);
-    record.absolute_quality = Some([band(0.10, 0.20), band(0.30, 0.50)]);
+    record.gross_delta = band(/*lower*/ 0.20, /*upper*/ 0.21);
+    record.absolute_quality = Some([
+        band(/*lower*/ 0.10, /*upper*/ 0.20),
+        band(/*lower*/ 0.30, /*upper*/ 0.50),
+    ]);
     assert!(encode_weight_evidence(&record).is_ok());
 }

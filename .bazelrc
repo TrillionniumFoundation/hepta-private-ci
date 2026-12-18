@@ -40,6 +40,9 @@ common:macos --test_env=PATH=/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr
 common:windows --test_env=SYSTEMROOT
 common:windows --test_env=COMSPEC
 common:windows --test_env=WINDIR
+# PowerShell appends .CPL during startup. Without the inherited PATHEXT,
+# native .exe hooks are treated as documents and lose their standard streams.
+common:windows --test_env=PATHEXT
 # Rust's libtest harness runs test bodies on std-spawned threads. The default
 # 2 MiB stack can be too small for large async test futures on Windows CI; see
 # https://github.com/openai/codex/pull/19067 for the motivating failure.
@@ -72,6 +75,8 @@ common:buildbuddy-generic-native --experimental_remote_downloader_local_fallback
 common:buildbuddy-generic-native --remote_local_fallback
 common:buildbuddy-generic-native --incompatible_remote_local_fallback_for_remote_cache
 common:buildbuddy-generic-native --bes_upload_mode=fully_async
+# Stop repeated cache failures from delaying native actions throughout a build.
+common:buildbuddy-generic-native --experimental_circuit_breaker_strategy=failure
 
 # Add remote execution on the generic host.
 common:buildbuddy-generic-rbe --config=buildbuddy-generic
@@ -231,6 +236,15 @@ common:ci-windows-cross --extra_toolchains=//:windows_gnullvm_tests_on_msvc_host
 common:ci-v8 --config=ci
 common:ci-v8 --build_metadata=TAG_workflow=v8
 common:ci-v8 --build_metadata=TAG_os=linux
+# Allow 60-second HTTP reads for pinned source archives; keep the existing retry limits.
+common:ci-v8 --http_timeout_scaling=3
+# If the remote artifact proxy is unavailable, retain the pinned checksum locally.
+# This does not change remote execution or cache failure policy.
+common:ci-v8 --experimental_remote_downloader_local_fallback
+
+# Keep the V8 artifact flags and caller-selected target platform when the
+# private canary runs build actions on its matching native GitHub runner.
+common:ci-v8-native --config=ci-v8
 
 # Source-built Bazel V8 artifacts use the in-process sandbox by default. This
 # does not affect Cargo's default prebuilt rusty_v8 path.

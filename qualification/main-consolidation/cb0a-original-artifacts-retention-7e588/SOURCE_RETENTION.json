@@ -1,0 +1,121 @@
+{
+  "schema": "ordinary-rust-original-artifact-retention-v1",
+  "original_tip": "cb0a4ebdba4e31c3854a101e99f91999e3d365a7",
+  "original_commits": [
+    "2a6bbca9876835fe395aef4f51b480aebf2a023e",
+    "cb0a4ebdba4e31c3854a101e99f91999e3d365a7"
+  ],
+  "decision": "Retain the complete original artifacts through genuine Git ancestry; retain the adapted production and test source in the current working tree. Do not restore these historical experiment outputs as current qualification.",
+  "artifacts": [
+    {
+      "path": "qualification/memory_recovery_publication_48de/EXACT_SOURCE_RECOVERY.json",
+      "mode": "100644",
+      "git_blob": "98148cd5dbf5edd294f5f92bc9dba29ccbeb6426",
+      "bytes": 5821,
+      "sha256": "cc256cbcafc14b71f9e45d17d32e0219647b0aaed58784cdc20acef209489423",
+      "retention": "original_git_parent"
+    },
+    {
+      "path": "qualification/memory_recovery_publication_48de/GUARDED_RECOVERY_AUDIT.md",
+      "mode": "100644",
+      "git_blob": "e3cebb649ec4f7238e268837df41e811184a1b8a",
+      "bytes": 7885,
+      "sha256": "e0d78bf1d73a22510d8160ff2df53d72a5b783b7ebebd4f0e2e5421250faba2a",
+      "retention": "original_git_parent"
+    },
+    {
+      "path": "qualification/memory_recovery_publication_48de/GUARD_BOUNDARY_SOURCE_EVIDENCE.json",
+      "mode": "100644",
+      "git_blob": "ca888faa5870d80ad151fc7f35f2964f1ff1eda9",
+      "bytes": 5870,
+      "sha256": "48a0f6bc565d9e2ed6501ea416f720d67046fd80b2e7533dad5034f81ff05b37",
+      "retention": "original_git_parent"
+    },
+    {
+      "path": "qualification/memory_recovery_publication_48de/NATIVE_RECEIPT.json",
+      "mode": "100644",
+      "git_blob": "9327c1501734bbf1a8a855e3ee9eae2b54516895",
+      "bytes": 3560,
+      "sha256": "910d1530f641c1e2bd2e52bdfa22c1dac86e4a8f10448a6f7a7a06d86daab11a",
+      "retention": "original_git_parent"
+    },
+    {
+      "path": "qualification/memory_recovery_publication_48de/PREVIOUS_FINAL_SOURCE.json.gz",
+      "mode": "100644",
+      "git_blob": "aceeb1a5e562355bbef99040fe3f8dcf602064f6",
+      "bytes": 564015,
+      "sha256": "aef408616ef91c22ba08ec31a540a374969bf2fbcbdc1faed36d6b2851baf454",
+      "retention": "original_git_parent"
+    },
+    {
+      "path": "qualification/memory_recovery_publication_48de/README.md",
+      "mode": "100644",
+      "git_blob": "0b8e38ab22466710974bee2f9b541a88f5775698",
+      "bytes": 5631,
+      "sha256": "66638105c6ada4415cbaecf11518dbddd662125dd2e4ce4fb61928621f2eb7cd",
+      "retention": "original_git_parent"
+    },
+    {
+      "path": "qualification/memory_recovery_publication_48de/SOURCE_EQUALITY.json",
+      "mode": "100644",
+      "git_blob": "bc4ccded266e9fb75c7555f133e257b0662a0293",
+      "bytes": 836,
+      "sha256": "8f72dc2ea011741496dbbb28694cfdf87409d20543ff028e254ca71a6f83e35e",
+      "retention": "original_git_parent"
+    },
+    {
+      "path": "qualification/memory_recovery_publication_48de/SOURCE_MAP.json",
+      "mode": "100644",
+      "git_blob": "cf22492a060de12d175520fa9afc0c52e9814b86",
+      "bytes": 639,
+      "sha256": "65a882dcf134ba00308bd7b1a261bdc1c02b128a54e88253b195452f1edccec6",
+      "retention": "original_git_parent"
+    },
+    {
+      "path": "qualification/memory_recovery_publication_48de/native_evidence_v5.tar.gz",
+      "mode": "100644",
+      "git_blob": "315db6118ab4f68c55727746e6c9597d7e7bf627",
+      "bytes": 751392,
+      "sha256": "46187fcf7642988630389a7379fb0f0e2c5b556db5737ed698055c0ac80d8420",
+      "retention": "original_git_parent"
+    },
+    {
+      "path": "qualification/memory_recovery_publication_48de/native_v5_exact_source.tar.gz",
+      "mode": "100644",
+      "git_blob": "c4709544f9038ccaaf6cabfce65ab69b2206c4d4",
+      "bytes": 47511,
+      "sha256": "7d60819caef162df1a5657e1c2934027d9ef76d5ff49ea99f30ff0c425f3df08",
+      "retention": "original_git_parent"
+    }
+  ],
+  "historical_qualification": {
+    "source_commit": "976a066054d7ced46319d8a3d60373b250a46859",
+    "toolchain": "rustc 1.96.0",
+    "memory_package_passed": 303,
+    "skipped": 7,
+    "agentd_qualified": false,
+    "scope": "Original Memory package run only; these are historical results, not qualification of the current adapted source."
+  },
+  "literal_reader_audit": {
+    "source_commit": "eff4b10555853db28768eb26fcb0aae9efa23987",
+    "source_tree": "4a5695671fb79382d16be8e5bb86c765e05f17a2",
+    "patterns": [
+      "memory_recovery_publication_48de",
+      "native_v5_exact_source.tar.gz",
+      "native_evidence_v5.tar.gz",
+      "PREVIOUS_FINAL_SOURCE.json.gz"
+    ],
+    "exact_original_directory_matches": 0,
+    "shared_basename_matches": 42,
+    "matching_current_metadata_path": "qualification/rust_history_retention_7e588/DECENTRALIZED_TRAINING_RETENTION.json",
+    "matching_current_metadata_blob": "eaf190476346e413fb97c253e9812abe770eb48a",
+    "scope": "Complete current-tree literal scan excluding Git metadata and build target directories. Shared basename matches refer to a separate historical artifact index; no executable consumer matched. This does not characterize arbitrary dynamically constructed names."
+  },
+  "archive_interpretation": [
+    "The compressed previous-source inventory is preserved byte-for-byte.",
+    "The original evidence container includes source snapshots and the historical Memory receipt; its contents are not executed by this retention step.",
+    "The exact-source container records formatter-corrected historical byte identities. Both the earlier snapshots and the corrected container remain retrievable through the original Git objects.",
+    "Current schema version 23 and guarded recovery compatibility are qualified separately on the exact adapted source."
+  ],
+  "branch_retirement": "Requires actual main containment and fresh branch/PR checks; this index alone does not authorize deletion."
+}

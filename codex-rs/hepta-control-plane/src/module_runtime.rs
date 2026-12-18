@@ -16,6 +16,10 @@ use codex_hepta_types::StableId;
 
 /// Concurrent selected modules, including draining/quarantined writer reservations.
 pub const MAX_RUNTIME_MODULES: usize = 128;
+/// Total distinct module identities retained by anti-resurrection generation fences.
+/// Payload history is compacted independently, but a retired identity keeps one
+/// bounded fence so an old generation can never be admitted after restart.
+pub const MAX_RUNTIME_MODULE_IDENTITIES: usize = 4096;
 /// Concurrent unselected candidates. Historical generations consume neither quota.
 const MAX_PENDING_RUNTIME_MODULES: usize = 128;
 pub const MAX_MODULE_PORTS: usize = 64;
@@ -181,6 +185,9 @@ pub enum RuntimeModuleRegistryError {
     AuthoritativeWriterConflict(StableId),
     ActiveGenerationConflict,
     RollbackGenerationNotAdvanced,
+    CheckpointDigestMismatch,
+    CheckpointDuplicate,
+    CheckpointInvalid,
 }
 
 impl fmt::Display for RuntimeModuleRegistryError {
@@ -191,7 +198,7 @@ impl fmt::Display for RuntimeModuleRegistryError {
 
 impl StdError for RuntimeModuleRegistryError {}
 
-#[derive(Clone, Debug, Default)]
+#[derive(Clone, Debug, Default, Eq, PartialEq)]
 pub struct RuntimeModuleRegistryV1 {
     records: BTreeMap<(StableId, Generation), RuntimeModuleRecordV1>,
     active: BTreeMap<StableId, Generation>,
@@ -201,6 +208,12 @@ pub struct RuntimeModuleRegistryV1 {
     // dispatch-only RuntimeTopologySnapshotV1 is NOT a recovery checkpoint.
     generation_fences: BTreeMap<StableId, (Generation, Generation)>,
 }
+
+#[path = "module_runtime_checkpoint.rs"]
+mod checkpoint;
+pub use checkpoint::RuntimeModuleActiveReservationV1;
+pub use checkpoint::RuntimeModuleGenerationFenceV1;
+pub use checkpoint::RuntimeModuleRegistryCheckpointV1;
 
 impl RuntimeModuleRegistryV1 {
     pub fn new() -> Self {
@@ -242,7 +255,10 @@ impl RuntimeModuleRegistryV1 {
                 return Err(RuntimeModuleRegistryError::PredecessorDigestMismatch);
             }
         }
-        if self.pending_candidate_count() >= pending_limit {
+        if self.pending_candidate_count() >= pending_limit
+            || (!self.generation_fences.contains_key(&abi.module_id)
+                && self.generation_fences.len() >= MAX_RUNTIME_MODULE_IDENTITIES)
+        {
             return Err(RuntimeModuleRegistryError::Bounds);
         }
         self.generation_fences
@@ -769,18 +785,23 @@ mod tests {
     #[test]
     fn replacement_is_shadow_canary_promote_with_single_writer() {
         let mut registry = RuntimeModuleRegistryV1::new();
-        registry.register_candidate(abi(1, "v1", None)).expect("v1");
-        promote(&mut registry, 1);
+        registry
+            .register_candidate(abi(/*generation*/ 1, "v1", /*predecessor*/ None))
+            .expect("v1");
+        promote(&mut registry, /*generation*/ 1);
 
         registry
-            .register_candidate(abi(2, "v2", Some((1, "v1"))))
+            .register_candidate(abi(/*generation*/ 2, "v2", Some((1, "v1"))))
             .expect("v2");
-        let snapshot = promote(&mut registry, 2);
+        let snapshot = promote(&mut registry, /*generation*/ 2);
         assert_eq!(snapshot.active.len(), 1);
         assert_eq!(snapshot.active[0].generation.get(), 2);
         assert_eq!(
             registry
-                .record(&id("memory.retrieval"), Generation::new(1).unwrap())
+                .record(
+                    &id("memory.retrieval"),
+                    Generation::new(/*value*/ 1).unwrap()
+                )
                 .unwrap()
                 .lifecycle,
             RuntimeModuleLifecycleV1::Retired
@@ -790,16 +811,16 @@ mod tests {
     #[test]
     fn rollback_uses_fresh_generation_instead_of_resurrection() {
         let mut registry = RuntimeModuleRegistryV1::new();
-        let mut first = abi(1, "v1", None);
+        let mut first = abi(/*generation*/ 1, "v1", /*predecessor*/ None);
         first.state_class = RuntimeModuleStateClassV1::Stateless;
         first.authoritative_domains.clear();
-        let mut second = abi(2, "v2", Some((1, "v1")));
+        let mut second = abi(/*generation*/ 2, "v2", Some((1, "v1")));
         second.state_class = RuntimeModuleStateClassV1::Stateless;
         second.authoritative_domains.clear();
         registry.register_candidate(first).expect("v1");
-        promote(&mut registry, 1);
+        promote(&mut registry, /*generation*/ 1);
         registry.register_candidate(second).expect("v2");
-        promote(&mut registry, 2);
+        promote(&mut registry, /*generation*/ 2);
 
         let snapshot = registry
             .rollback_active_to_predecessor_content(
@@ -823,10 +844,12 @@ mod tests {
     #[test]
     fn second_active_writer_for_same_domain_is_rejected() {
         let mut registry = RuntimeModuleRegistryV1::new();
-        registry.register_candidate(abi(1, "v1", None)).expect("v1");
-        promote(&mut registry, 1);
+        registry
+            .register_candidate(abi(/*generation*/ 1, "v1", /*predecessor*/ None))
+            .expect("v1");
+        promote(&mut registry, /*generation*/ 1);
 
-        let mut other = abi(1, "other", None);
+        let mut other = abi(/*generation*/ 1, "other", /*predecessor*/ None);
         other.module_id = id("other.module");
         registry.register_candidate(other).expect("other");
         let other_id = id("other.module");
@@ -839,7 +862,7 @@ mod tests {
         assert!(matches!(
             registry.promote_after_handoff(
                 &other_id,
-                Generation::new(1).unwrap(),
+                Generation::new(/*value*/ 1).unwrap(),
                 RuntimeModulePromotionWitnessV1 {
                     selection_digest: digest("selection"),
                     canary_digest: digest("canary"),

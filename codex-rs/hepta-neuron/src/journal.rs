@@ -23,6 +23,8 @@ use crate::sparse_tick;
 
 #[path = "journal_bootstrap.rs"]
 pub(crate) mod bootstrap;
+#[path = "journal_terminal.rs"]
+pub(crate) mod terminal;
 
 const MAGIC: &[u8; 8] = b"HPTNSJ01";
 const HEADER: usize = 136;
@@ -51,12 +53,15 @@ enum RecoveryPolicy {
     Require(JournalAnchor),
     SealedPrefix,
     RequireExact(JournalAnchor),
+    InspectAnchored(JournalAnchor),
 }
 
 impl RecoveryPolicy {
     fn anchor(self) -> Option<JournalAnchor> {
         match self {
-            Self::Require(anchor) | Self::RequireExact(anchor) => Some(anchor),
+            Self::Require(anchor) | Self::RequireExact(anchor) | Self::InspectAnchored(anchor) => {
+                Some(anchor)
+            }
             Self::Unanchored | Self::SealedPrefix => None,
         }
     }
@@ -470,7 +475,10 @@ impl SparseJournal {
         {
             return Err(JournalError::AnchorMismatch);
         }
-        if matches!(policy, RecoveryPolicy::SealedPrefix) {
+        if matches!(
+            policy,
+            RecoveryPolicy::SealedPrefix | RecoveryPolicy::InspectAnchored(_)
+        ) {
             return Ok(journal);
         }
 
@@ -632,6 +640,11 @@ impl SparseJournal {
             return Err(JournalError::ContextMismatch);
         }
         Ok(())
+    }
+
+    /// Return this locked journal's established scope, without accepting a caller override.
+    pub(crate) const fn registered_scope(&self) -> JournalScope {
+        self.scope
     }
 
     /// Return the current durable checkpoint frontier. This is an observation,

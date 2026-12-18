@@ -10,11 +10,14 @@ An evaluation can establish eligibility for a later independent selector. It
 never selects, activates, promotes or releases a candidate. Every evaluation
 decision remains `AuthorityPosture::DENY_ALL`.
 
-`ProductEvaluationRunnerV1` is the composition that derives intervals from actual
-estimator receipts and invokes signature-verified V2/V3 admission. The current
-Agentd consumer also calls the public signed V2 function directly with a supplied
-bundle; it does not require a sealed product qualification receipt. These are
-different evidence paths, as detailed below. Asserted
+Product qualification enters through `ProductEvaluationRunnerV1`, which derives
+intervals from actual estimator receipts, invokes signature-verified V2/V3
+admission and emits a sealed qualification receipt only after durable evidence
+publication. Agentd's explicit Action compatibility input retains the public
+signed V2 verifier on a supplied bundle; that attested decision does not
+establish ProductRunner provenance. Its explicit Product V2 input instead
+consumes sealed temporal and qualification receipts together. These inputs
+retain different evidence guarantees. Asserted
 `AuthenticatedPrincipalV1` values alone are not external authentication.
 
 ## API status
@@ -22,11 +25,13 @@ different evidence paths, as detailed below. Asserted
 | Surface | Status | Permitted use |
 |---|---|---|
 | `ProductEvaluationRunnerV1::qualify_and_persist` | **Production ingress** | Builds the exact bound bundle internally, runs signed V2/V3 verification and requires durable evidence publication |
-| `evaluation_signing_payload_v2` / `longitudinal_evaluation_signing_payload_v3` | **Public signer contracts** | External signers attest exactly the runner-derived bundle/timing bytes |
-| `decide_with_signed_evidence_v2` | **Public signed-admission primitive** | Used by ProductRunner and current Agentd; verifies the supplied bundle and signatures but does not recompute its estimator inputs |
-| `decide_with_signed_longitudinal_evidence_v3` | **Crate-internal verification primitive** | Used by the product runner for signed observer/time admission |
+| `consume_product_qualification_v1` | **In-process product consumer** | Reconstructs the exact estimator-bound bundle and rechecks the complete qualification decision under host-supplied trust at use time; Qualification scope only |
+| `evaluation_signing_payload_v2` / `longitudinal_evaluation_signing_payload_v3` | **Public signer contracts** | External signers attest the exact runner-derived bundle/timing bytes |
+| `decide_with_signed_evidence_v2` | **Public signed-admission primitive** | Used by ProductRunner and current Agentd; verifies the submitted bundle and metric gates but neither recomputes estimator inputs nor produces a sealed qualification receipt |
+| `decide_with_signed_longitudinal_evidence_v3` | **Crate-internal verification primitive** | Used by ProductRunner and self-evolution selection preparation for signed observer/time admission; only ProductRunner emits product qualification |
 | `freeze_product_evaluation_plan_v1` | **Production plan freeze** | Freezes V2 metric roles, metric-to-estimator mapping and candidate/baseline temporal plan identities before holdout release |
 | `FencedFinalHoldoutOwnerV1` + `FinalHoldoutCasStoreV1` | **Production-required when multiple writers/hosts can contend** | Linearizable CAS, monotonic writer fencing and accepted-or-unknown reconciliation |
+| `BudgetedFinalHoldoutCasStoreV1` + `FinalHoldoutRiskPolicyV1` | **Optional cumulative family-risk profile** | Enforces one immutable campaign budget through the existing CAS journal; all protected consumers must use this wrapper |
 | `DurableFinalHoldoutJournalV1` | Single-host/cooperative-owner only | Local file durability when the host can guarantee exclusive namespace ownership |
 | `trusted_inprocess::decide_independently{,_v2}` | **Trusted-only** | Explicit compatibility/test feature; never external qualification ingress |
 | `trusted_inprocess::evaluate_legacy_inprocess_v1` | **Deprecated / trusted-only** | Legacy deterministic comparator; cannot be used as production qualification |
@@ -92,6 +97,38 @@ the minimum anchor independently of the journal backup, containing-directory
 durability, retention and physical storage policy. A backup must not be able to
 manufacture a newer fence or current authoritative state.
 
+## Cumulative family-risk profile
+
+`BudgetedFinalHoldoutCasStoreV1` wraps the existing authoritative CAS backend.
+`FinalHoldoutRiskPolicyV1` binds a campaign identity, a cumulative limit in
+integer parts per million, and an evaluation-protocol digest. Construct the
+underlying store and fenced owner with `policy.binding()`; changing the policy
+creates a different binding and cannot reopen the old history under new terms.
+
+The wrapper validates the original journal and sums each committed plan's
+`family_alpha_ppm` once. This is the already family-adjusted allocation, so it is
+not divided by `simultaneous_comparisons` again. Consumption must append exactly
+one plan at the current fence. Takeover may advance the fence with identical
+history. Reset, batch append, excess allocation, and same-fence no-op CAS are
+rejected before delegation to the original linearizable store.
+
+Consequently an exact-plan retry through this profile cannot call the product
+runner's `release_after_consumption` again. The earlier `manifest_digest` call
+remains subject to the provider's nonrevealing contract. A provider failure after
+committed consumption does not refund the allocation. An uncertain commit stays
+`Indeterminate`; the original owner is poisoned until authoritative recovery.
+`risk_anchor()` reports current accounting with `AuthorityPosture::DENY_ALL`.
+
+A cumulative error guarantee additionally requires each allocation to be fixed
+before its reveal and its error bound to hold conditional on all previous
+information, including partial information from failed providers. The wrapper
+accounts allocations; it cannot establish those statistical premises, prevent
+separate campaign issuance or store forks, or constrain direct access to an
+unwrapped store/provider. Deployments need one authoritative campaign binding
+and must route every protected comparison through this profile. Integer-ppm
+accounting is finite risk spending, not an implemented unbounded e-process.
+Validation replays the original history; no high-throughput bound is claimed.
+
 ## Canonical product evaluation chain
 
 `ProductEvaluationRunnerV1` is the canonical evaluation composition. It freezes
@@ -116,23 +153,69 @@ cluster independence and family error across repeated or cross-generation
 evaluations remain separate evidence obligations. This check protects the
 ProductRunner path only.
 
-## Canonical product consumer
+## Existing consumer guarantees
 
-The repository's current signed consumer is
-`codex-rs/hepta-intelligence/src/evaluated_shadow.rs::run_evaluated_shadow_v1`. It now accepts only a sealed `ProductQualificationReceiptV1`, checks its trust digest against the current host verifier, binds its dataset/objective/snapshot set and requires the same evaluator to sign the candidate bytes against that terminal receipt. It no longer re-runs low-level V2 admission. This closes the repository-controlled product qualification spine without claiming runtime activation, target-host qualification or production longitudinal efficacy.
+`codex-rs/hepta-intelligence/src/evaluated_shadow.rs::run_evaluated_shadow_v1`
+accepts a sealed `ProductQualificationReceiptV1`, checks current host trust and
+the dataset/objective/snapshot set, and requires the same evaluator to bind
+actual candidate bytes and generation to that terminal receipt. It does not
+re-run low-level V2 admission. Agentd's `cross_owner_terminal_validation.rs`
+also requires sealed qualification, current independent selection and the
+actual terminal artifact's identity, generation and digest, together with the
+existing source and publication owners.
 
-### Current Agentd consumer boundary
+Agentd's explicit Action input through `intelligence_evaluation.rs` verifies the
+public signed V2 bundle and a current-owner attestation for the actual run,
+context and selected action. Its Product V2 input instead consumes sealed
+temporal and qualification receipts and binds actual artifact bytes and
+generation, as detailed below. `hepta-intelligence/src/plasticity_product.rs`
+continues to consume signed V2 evidence. The Action and plasticity paths
+authenticate their evidence but do not require a `ProductQualificationReceiptV1`;
+a nonzero receipt digest is not proof of
+sealed estimator execution, authoritative durable holdout consumption or
+qualification publication. The public self-evolution preparation wrapper
+similarly accepts a signed longitudinal bundle; a stronger consumer must bind
+its selection evidence to the sealed qualification and actual artifact.
 
-`hepta-agentd/src/intelligence_evaluation.rs::AgentdEvaluationSessionV1::evaluate`
-binds the current evaluation owner and an evaluator use-attestation to the run,
-objective, snapshot, context receipt, candidate set and selected candidate. It
-then calls public `decide_with_signed_evidence_v2` on `AgentdSignedEvaluationV1`'s
-supplied bundle. This authenticates an evaluator's assertion; it does not require
-`ProductQualificationReceiptV1`, join released rows to a frozen product cohort,
-or independently recompute the supplied statistical intervals. Migration of
-this consumer to a sealed qualification receipt remains an integration task.
-Its current signature checks must not be described as ProductRunner provenance
-or as proof of independence, simultaneous coverage, or cross-generation gains.
+An action/proposal ID does not itself identify a qualified policy artifact.
+Model-qualified consumers require an explicit evaluated subject and actual
+owner-provided artifact/execution bindings. These distinct guarantees must not
+be collapsed into one repository-wide qualification claim. None of these
+evaluation paths alone grants activation, promotion or release, or establishes
+future-calendar efficacy.
+
+### Agentd consumer boundary
+
+The ordinary `AgentdIntelligenceProductRunnerV1` accepts explicit
+`AgentdSignedEvaluationInputV2::Action` and `::Product` variants. The Action
+variant retains `AgentdEvaluationSessionV1` and its V1 signing domain. Its
+supplied bundle authenticates an evaluator assertion; it is not ProductRunner
+provenance or model qualification. Existing host callers migrate the source
+input with `Some(signed.into())`; no existing signature changes meaning. The
+`authoritative_provider` builder retains its V1 provider signature and wraps
+that legacy output in the Action variant.
+
+The Product variant consumes an `AgentdSignedProductEvaluationV2` through the
+same bounded worker, canonical owner stages, freshness fences and admission
+path. `consume_product_qualification_v1` validates both private receipt seals,
+reconstructs the exact product bundle and metric roles from the temporal
+comparison, and requires the current signature-verified decision to equal the
+persisted qualification decision. Its V2 evaluator use-attestation binds this
+qualification to the actual run, snapshot, context, legal action set and chosen
+action, and separately to the model artifact bytes and generation used in the
+host-supplied intuition policy input. Model candidate and selected action IDs
+are separate identities. SystemLongitudinal is outside this consumer's V1
+qualification contract and still requires its independent V3 timing evidence.
+
+Only a Ready Product preparation exposes the consumed terminal receipt through
+`PreparedAgentdIntelligenceRunV1::consumed_product_qualification`; Action
+preparations return None. The receipt is an observation and never an adoption,
+selection or FinalUse grant. Private in-process seals are not a wire signature.
+The host still owns authenticated current trust, publication durability, raw
+record provenance, model loading and independent operational evidence. Standard
+daemon startup still needs to activate that trust and attach the real owner
+providers. These interfaces do not establish model improvement, actual
+Adopt/NoUpdate, later-task use or production longitudinal efficacy.
 
 ## CI closure evidence
 
@@ -162,3 +245,67 @@ promotion or release evidence.
 head and ordered-parent synthetic merge pass the Lane E workflow including the
 mandatory learning-eval qualification artifact. External evidence gates remain
 open independently and must not be collapsed into source qualification.
+
+## DecisionCell split evaluation
+
+`CellSplitEvaluationRequestV1` is the adapter for the typed
+`hepta-types::CellSplitV1` contract. It requires the existing product runner's
+sealed candidate/baseline temporal receipts, a `SystemLongitudinal` bundle,
+V3 observed-time windows, pairwise independent Generator/Evaluator/Observer
+verification, a timing Observer distinct from a resource Observer, and a
+host-observer-signed joint V2 observation over the exact resource receipt,
+sealed temporal execution, full evaluation metrics, role separation and timing.
+`CellSplitResourceReceiptV1` retains its own data contract; a standalone legacy
+resource signature does not satisfy the joint V2 domain. Existing OPE support
+digests and sealed product-runner provenance are preserved. The adapter binds utility, old-task retention, task coverage, negative transfer,
+latency, memory, communication, training cost, failure rate and rollback rate.
+It returns evidence only; it cannot select, activate, route or retire a child.
+
+`CellSplitLifecycleJournalV1` is a replayable state boundary for
+`proposal -> evaluation pending/accepted -> canary -> retained/quarantined ->
+retired/rolled back`. Retired and rolled-back states are terminal, so replay
+rejects stale append attempts to that lifecycle history. This data-level
+terminal state is not proof that an external process, route or writer has
+stopped. The journal is not itself a durable writer; the owning learning
+ledger must persist its events and head digest. `canonical_bytes()` is the
+replay payload for that owner; it does not claim fsync, CAS commit or witness
+publication.
+
+`CellSplitProposalSourceV1` and `run_cell_split_automation_v1` provide the
+machine-driven source boundary: an observed parent trigger deterministically
+emits a proposal receipt. The coordinator binds the split and workflow,
+validates the complete bounded journal before continuing, and consumes typed
+phase observations. It does not dispatch external effects or infer completion
+from a digest. Missing, pending or indeterminate observations remain
+unconfirmed; recovery reads the already recorded phase evidence.
+`CellSplitAutomationJournalOwnerV1` is an explicit adapter seam. The in-memory
+implementation is source qualification only. The durable TaskFlow/ledger
+adapter retains bounded references to complete witnessed payloads; its two
+stores do not constitute an atomic cross-owner commit.
+
+`CellSplitLearningLedgerJournalOwnerV1` is the durable learning-ledger side of
+that seam. It wraps `CellSplitLearningLedgerV1`, which fsyncs each lifecycle
+frame, advances an independently retained witness frontier, and replays the
+exact `proposal -> evaluate -> canary -> retain/quarantine -> retire/rollback`
+prefix after restart. It rejects a foreign split, sequence rewrite, state-tag
+rewrite, support-digest rewrite, stale predecessor, or unwitnessed tail. This
+adapter deliberately does not claim that a learning-ledger event is a
+TaskFlow event: its owner-event digest is a deterministic binding for the
+ledger frame. A production host must bind this ledger chain to the fenced
+TaskFlow run (and retain both commit witnesses) before claiming the combined
+TaskFlow/learning-ledger gate. The adapter therefore supplies durable
+replayability, not the missing host-level atomicity by itself.
+
+The cell-split adapter uses `CellSplitV1::evaluation_subject_digest()` before
+evaluation. The subject digest excludes final evaluation, retention,
+negative-transfer and cost receipts so the frozen plan can be bound before
+holdout collection. `CellSplitLongHorizonEvaluationReceiptV1::bind_contract`
+is the subsequent step that validates a cloned candidate before installing
+those receipts into the fully validated split record. A failed bind leaves the
+original contract unchanged. A passing canary additionally requires at least
+one observed request, a valid receipt shape and the exact split candidate
+generation; zero observations do not establish a passing canary.
+
+These source contracts do not confer signed authority, independent host
+acceptance or proof of completed external effects. Qualification results must
+identify the exact tested source and selected controls.

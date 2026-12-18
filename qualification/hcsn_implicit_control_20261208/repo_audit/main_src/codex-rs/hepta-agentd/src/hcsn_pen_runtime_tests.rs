@@ -1,0 +1,271 @@
+//! Real owner tasks, durable signed registry files and raw numeric inference.
+
+use codex_hepta_memory::CognitiveAccess;
+use codex_hepta_types::AuthorityPosture;
+use codex_hepta_types::Digest32;
+
+use crate::SharedTerminalRuntimeErrorV1 as Error;
+use crate::SharedTerminalRuntimeReplyV1 as Reply;
+use crate::SharedTerminalRuntimeRequestV1 as Request;
+
+use crate::intuition_policy::shared_terminal_runtime_tests::support::Fixture;
+use crate::intuition_policy::shared_terminal_runtime_tests::support::WitnessMode;
+use crate::intuition_policy::shared_terminal_runtime_tests::support::digest;
+use crate::intuition_policy::shared_terminal_runtime_tests::support::id;
+
+#[path = "hcsn_pen_runtime_test_support.rs"]
+mod support;
+use support::MODEL;
+use support::ROWS;
+use support::load;
+use support::publish;
+
+#[path = "hcsn_pen_runtime_rejection_tests.rs"]
+mod rejection;
+
+#[tokio::test]
+async fn pen_signed_cold_load_executes_raw_cells_and_source_revocation_destroys_handle() {
+    let mut fixture = Fixture::new(WitnessMode::Writable).await;
+    let publication = publish(&mut fixture, MODEL, |_| {}).await;
+    fixture.state.mark_app_server_ready().expect("ready");
+    let task = fixture.start();
+    let model = load(&fixture, &publication).await;
+    assert_eq!(
+        Digest32::of_bytes(MODEL),
+        "2efca33c1270f0f38ca8489db93dbc4ca3326111a48700a3014efe792dcc4f74"
+            .parse()
+            .expect("model SHA")
+    );
+    assert_eq!(
+        Digest32::of_bytes(ROWS),
+        "284a5cc89d5de03322252d533c2d444b7a44ebc210d200e7afe23561a3507e10"
+            .parse()
+            .expect("raw rows SHA")
+    );
+    let mut maximum = 0.0_f32;
+    for row in ROWS[12..].chunks_exact(61) {
+        let points: [u8; 16] = row[2..18].try_into().expect("raw coordinates");
+        let Reply::PenPhasePrediction(output) = fixture
+            .handle
+            .call(Request::PredictPenPhase {
+                model: model.clone(),
+                points,
+            })
+            .await
+            .expect("actual native phase evaluation")
+        else {
+            panic!("expected logits")
+        };
+        assert_eq!(output.authority, AuthorityPosture::DENY_ALL);
+        assert_eq!(output.artifact_id, publication.manifest.artifact_id);
+        assert_eq!(output.input_digest, Digest32::of_bytes(&points));
+        assert_eq!(
+            output.prediction.spike_count,
+            u16::from_le_bytes([row[19], row[20]])
+        );
+        let reference_logits: [f32; 10] = std::array::from_fn(|index| {
+            let offset = 21 + index * 4;
+            f32::from_le_bytes([
+                row[offset],
+                row[offset + 1],
+                row[offset + 2],
+                row[offset + 3],
+            ])
+        });
+        // The frozen scalar reference has an exact tie on row 1313.
+        // Different native libm implementations may select either tied class.
+        assert_eq!(
+            reference_logits[usize::from(output.prediction.class())],
+            reference_logits[usize::from(row[18])]
+        );
+        for (actual, reference) in output.prediction.logits.iter().zip(reference_logits) {
+            maximum = maximum.max((actual - reference).abs());
+        }
+    }
+    println!("native owner raw rows=8 max_scalar_logit_abs={maximum}");
+    assert!(maximum <= 0.003);
+    let mut other = Fixture::new(WitnessMode::Writable).await;
+    other.state.mark_app_server_ready().expect("other ready");
+    let other_task = other.start();
+    assert!(matches!(
+        other
+            .handle
+            .call(Request::PredictPenPhase {
+                model: model.clone(),
+                points: [0; 16]
+            })
+            .await,
+        Err(Error::Binding("model runtime owner"))
+    ));
+    assert!(matches!(
+        fixture
+            .handle
+            .call(Request::PredictPenPhase {
+                model: model.clone(),
+                points: [0; 16]
+            })
+            .await,
+        Ok(Reply::PenPhasePrediction(_))
+    ));
+    other.cancellation.cancel();
+    other_task
+        .await
+        .expect("other join")
+        .expect("other shutdown");
+    let access = CognitiveAccess::agent_private(fixture.source.owner_agent_id().clone());
+    fixture
+        .source
+        .revoke_shared_experience(&access, &publication.source)
+        .await
+        .expect("real source revoke");
+    assert!(
+        fixture
+            .handle
+            .call(Request::PredictPenPhase {
+                model: model.clone(),
+                points: [0; 16]
+            })
+            .await
+            .is_err()
+    );
+    assert!(matches!(
+        fixture
+            .handle
+            .call(Request::PredictPenPhase {
+                model,
+                points: [0; 16]
+            })
+            .await,
+        Err(Error::Binding("model is not resident"))
+    ));
+    assert!(fixture.handle.call(publication.request()).await.is_err());
+    fixture.cancellation.cancel();
+    task.await.expect("join").expect("shutdown");
+}
+
+#[tokio::test]
+async fn pen_manifest_queue_and_shared_resident_capacity_are_bounded() {
+    let mut fixture = Fixture::new(WitnessMode::Writable).await;
+    let mut publication = publish(&mut fixture, MODEL, |_| {}).await;
+    let original = publication.manifest.clone();
+    for field in 0..3 {
+        publication.manifest = original.clone();
+        match field {
+            0 => publication.manifest.source_dataset_digests = vec![digest("dataset"); 65],
+            1 => publication.manifest.lineage_digests = vec![digest("lineage"); 1025],
+            _ => publication.manifest.predecessor_ids = vec![id("parent"); 65],
+        }
+        // The owner is not running: a queued request would never answer.
+        assert!(matches!(
+            tokio::time::timeout(
+                std::time::Duration::from_millis(200),
+                fixture.handle.call(publication.request())
+            )
+            .await
+            .expect("rejected before enqueue"),
+            Err(Error::Binding("Pen manifest bounds"))
+        ));
+    }
+    publication.manifest = original;
+    fixture.state.mark_app_server_ready().expect("ready");
+    let task = fixture.start();
+    let mut models = Vec::new();
+    for _ in 0..64 {
+        models.push(load(&fixture, &publication).await);
+    }
+    assert!(matches!(
+        fixture.handle.call(publication.request()).await,
+        Err(Error::ModelCapacity)
+    ));
+    models.pop();
+    let model = load(&fixture, &publication).await;
+    assert!(matches!(
+        fixture
+            .handle
+            .call(Request::Predict {
+                model: model.clone(),
+                sensor: id("state"),
+                action: id("action"),
+            })
+            .await,
+        Err(Error::Binding("model family"))
+    ));
+    assert!(matches!(
+        fixture
+            .handle
+            .call(Request::PredictPenPhase {
+                model,
+                points: [0; 16]
+            })
+            .await,
+        Err(Error::Binding("model is not resident"))
+    ));
+    let model = load(&fixture, &publication).await;
+    assert!(
+        fixture
+            .handle
+            .call(Request::PredictPenPhase {
+                model: model.clone(),
+                points: [101; 16]
+            })
+            .await
+            .is_err()
+    );
+    assert!(matches!(
+        fixture
+            .handle
+            .call(Request::PredictPenPhase {
+                model,
+                points: [0; 16]
+            })
+            .await,
+        Err(Error::Binding("model is not resident"))
+    ));
+    fixture.cancellation.cancel();
+    task.await.expect("join").expect("shutdown");
+}
+
+#[tokio::test]
+async fn pen_current_registry_corruption_never_falls_back_to_cached_bytes() {
+    let mut fixture = Fixture::new(WitnessMode::Writable).await;
+    let publication = publish(&mut fixture, MODEL, |_| {}).await;
+    fixture.state.mark_app_server_ready().expect("ready");
+    let task = fixture.start();
+    let model = load(&fixture, &publication).await;
+    let saved = std::fs::read(&publication.snapshot).expect("snapshot bytes");
+    std::fs::write(&publication.snapshot, b"corrupted fixture registry").expect("damage fixture");
+    assert!(
+        fixture
+            .handle
+            .call(Request::PredictPenPhase {
+                model: model.clone(),
+                points: [0; 16]
+            })
+            .await
+            .is_err()
+    );
+    std::fs::write(&publication.snapshot, saved).expect("restore fixture bytes");
+    assert!(matches!(
+        fixture
+            .handle
+            .call(Request::PredictPenPhase {
+                model,
+                points: [0; 16]
+            })
+            .await,
+        Err(Error::Binding("model is not resident"))
+    ));
+    let model = load(&fixture, &publication).await;
+    assert!(matches!(
+        fixture
+            .handle
+            .call(Request::PredictPenPhase {
+                model,
+                points: [0; 16]
+            })
+            .await,
+        Ok(Reply::PenPhasePrediction(_))
+    ));
+    fixture.cancellation.cancel();
+    task.await.expect("join").expect("shutdown");
+}

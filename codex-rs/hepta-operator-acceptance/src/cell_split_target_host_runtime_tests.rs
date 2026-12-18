@@ -111,8 +111,8 @@ fn recorder() -> CellSplitTargetHostEvidenceRecorderV1 {
         "host.external.1",
         "nonce.runner.1",
         ATTESTATION,
-        7,
-        8,
+        /*parent_generation*/ 7,
+        /*child_generation*/ 8,
         PARENT,
         CHILD,
     )

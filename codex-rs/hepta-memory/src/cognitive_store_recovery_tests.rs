@@ -15,7 +15,7 @@ use std::os::unix::fs::symlink;
 use super::*;
 use crate::CognitiveAccess;
 use crate::CognitiveScope;
-#[cfg(unix)]
+#[cfg(any(unix, windows))]
 use crate::ForgetMemoryDraft;
 use crate::KgFactSetDraft;
 use crate::MemoryDraft;
@@ -27,13 +27,17 @@ use crate::cognitive_test_support::agent_id;
 use crate::cognitive_test_support::layout;
 use crate::cognitive_test_support::source;
 
-#[cfg(unix)]
+#[cfg(any(unix, windows))]
 #[path = "cognitive_store_recovery_read_only_tests.rs"]
 mod cold_read_only;
 
 #[cfg(unix)]
 #[path = "cognitive_store_bootstrap_crash_tests.rs"]
 mod bootstrap_crash;
+
+#[cfg(windows)]
+#[path = "cognitive_store_recovery_windows_fixture.rs"]
+mod windows_fixture;
 
 struct RecoveryVerifier;
 
@@ -51,12 +55,67 @@ impl crate::ProductionAuthorityVerifier for RecoveryVerifier {
     }
 }
 
+#[cfg(unix)]
+struct RevokedAtPublicationVerifier {
+    checks: std::sync::atomic::AtomicUsize,
+    root: PathBuf,
+    predecessor: PathBuf,
+}
+
+#[cfg(unix)]
+impl crate::ProductionAuthorityVerifier for RevokedAtPublicationVerifier {
+    fn verify(
+        &self,
+        authority: &crate::ProductionAuthorityLease,
+        expected_agent: &AgentId,
+    ) -> Result<(), String> {
+        RecoveryVerifier.verify(authority, expected_agent)?;
+        if self
+            .checks
+            .fetch_add(1, std::sync::atomic::Ordering::SeqCst)
+            == 0
+        {
+            Ok(())
+        } else {
+            // Generation names include a fresh time nonce. Observe the actual
+            // candidate instead of calling the name generator a second time.
+            let candidates: Vec<_> = std::fs::read_dir(&self.root)
+                .expect("recovery root")
+                .map(|entry| entry.expect("recovery entry"))
+                .filter(|entry| {
+                    entry
+                        .file_name()
+                        .to_str()
+                        .is_some_and(super::super::valid_recovered_database_filename)
+                })
+                .collect();
+            assert_eq!(
+                candidates.len(),
+                1,
+                "final authority check must observe exactly one materialized candidate"
+            );
+            assert!(
+                candidates[0]
+                    .file_type()
+                    .expect("candidate file type")
+                    .is_file()
+            );
+            assert_eq!(
+                resolve_active_database_path(&self.root).expect("predecessor pointer"),
+                self.predecessor,
+                "authority must be revalidated before activating the candidate"
+            );
+            Err("recovery authority revoked before publication".to_string())
+        }
+    }
+}
+
 fn recovery_authority(owner: &AgentId) -> crate::ProductionAuthorityLease {
     crate::ProductionAuthorityLease::from_verified_parts(
         owner.clone(),
         Sha256Digest::for_bytes(b"recovery-grant"),
-        7,
-        11,
+        /*authority_epoch*/ 7,
+        /*owner_epoch*/ 11,
         u64::MAX,
         crate::ProductionAuthorityToken::from_verified_bytes(b"recovery-fence".to_vec())
             .expect("valid recovery token"),
@@ -68,9 +127,13 @@ async fn seeded(
     temp: &TempDir,
     owner: &AgentId,
 ) -> (CognitiveStore, CognitiveAccess, MemoryRevisionRecord) {
+    #[cfg(windows)]
+    windows_fixture::prepare_host_fleet(temp, owner).expect("private fixture fleet");
     let store = CognitiveStore::open(&layout(temp, owner))
         .await
         .expect("store");
+    #[cfg(windows)]
+    windows_fixture::verify_private_store(&store).expect("private root and main from fresh open");
     let access = CognitiveAccess::agent_private(owner.clone());
     let receipt = store
         .remember_with_kg(
@@ -140,11 +203,11 @@ enum EntryPayload {
     Symlink(PathBuf),
 }
 
-#[cfg(unix)]
+#[cfg(any(unix, windows))]
 #[tokio::test]
 async fn exact_current_cut_recovers_writable_generation_and_persists_activation() {
     let temp = TempDir::new().expect("temp dir");
-    let owner = agent_id(91);
+    let owner = agent_id(/*suffix*/ 91);
     let (store, access, _) = seeded(&temp, &owner).await;
     let anchor = store
         .recovery_anchor()
@@ -205,9 +268,62 @@ async fn exact_current_cut_recovers_writable_generation_and_persists_activation(
 
 #[cfg(unix)]
 #[tokio::test]
+async fn graceful_close_retains_store_fence_until_sqlite_connections_finish() {
+    let temp = TempDir::new().expect("temp dir");
+    let owner = agent_id(/*suffix*/ 197);
+    let (store, _, _) = seeded(&temp, &owner).await;
+    let anchor = store.recovery_anchor().await.expect("current witness");
+    let authority = recovery_authority(&owner);
+    let pool = store.pool.clone();
+    let connection = pool.acquire().await.expect("retain original connection");
+    let closing = tokio::spawn(store.close());
+
+    tokio::time::timeout(std::time::Duration::from_secs(/*secs*/ 5), async {
+        while !pool.is_closed() {
+            tokio::task::yield_now().await;
+        }
+    })
+    .await
+    .expect("graceful shutdown starts");
+    assert!(!closing.is_finished());
+    assert!(matches!(
+        CognitiveStore::open_with_recovery(
+            &layout(&temp, &owner),
+            CognitiveRecoveryRequirement::ExactCurrentCut(&anchor),
+            &authority,
+            &RecoveryVerifier,
+        )
+        .await,
+        Err(CognitiveRecoveryError::Unavailable(reason))
+            if reason.contains("cannot fence active store handles")
+    ));
+
+    drop(connection);
+    tokio::time::timeout(std::time::Duration::from_secs(/*secs*/ 5), closing)
+        .await
+        .expect("graceful shutdown finishes")
+        .expect("close task succeeds");
+    drop(pool);
+    let recovered = CognitiveStore::open_with_recovery(
+        &layout(&temp, &owner),
+        CognitiveRecoveryRequirement::ExactCurrentCut(&anchor),
+        &authority,
+        &RecoveryVerifier,
+    )
+    .await
+    .expect("recovery follows the completed close");
+    assert_eq!(
+        recovered.recovery_anchor().await.expect("recovered anchor"),
+        anchor
+    );
+    recovered.close().await;
+}
+
+#[cfg(any(unix, windows))]
+#[tokio::test]
 async fn post_rename_publication_failure_is_indeterminate_and_retains_candidate() {
     let temp = TempDir::new().expect("temp");
-    let owner = agent_id(78);
+    let owner = agent_id(/*suffix*/ 78);
     let (store, _, _) = seeded(&temp, &owner).await;
     let anchor = store.recovery_anchor().await.expect("current cut");
     let authority = recovery_authority(&owner);
@@ -216,7 +332,10 @@ async fn post_rename_publication_failure_is_indeterminate_and_retains_candidate(
         .expect("recovery fence digest");
     let root = store.path().parent().expect("cognitive root").to_path_buf();
     let candidate = root.join(recovered_database_filename(&anchor, &fence));
+    #[cfg(unix)]
     std::fs::copy(store.path(), &candidate).expect("candidate file");
+    #[cfg(windows)]
+    windows_fixture::copy_private_database(store.path(), &candidate).expect("candidate file");
     protect_database_file(&candidate).expect("private candidate");
     publish_active_database(&root, &candidate).expect("pointer rename");
 
@@ -248,7 +367,7 @@ async fn post_rename_publication_failure_is_indeterminate_and_retains_candidate(
 #[tokio::test]
 async fn writable_recovery_requires_exclusive_store_fence() {
     let temp = TempDir::new().expect("temp dir");
-    let owner = agent_id(90);
+    let owner = agent_id(/*suffix*/ 90);
     let (store, _, _) = seeded(&temp, &owner).await;
     let anchor = store.recovery_anchor().await.expect("current witness");
     let authority = recovery_authority(&owner);
@@ -265,11 +384,11 @@ async fn writable_recovery_requires_exclusive_store_fence() {
     ));
 }
 
-#[cfg(unix)]
+#[cfg(any(unix, windows))]
 #[tokio::test]
 async fn predecessor_witness_is_rejected_and_current_witness_recovers() {
     let temp = TempDir::new().expect("temp dir");
-    let owner = agent_id(92);
+    let owner = agent_id(/*suffix*/ 92);
     let (store, access, memory) = seeded(&temp, &owner).await;
     let predecessor = store.recovery_anchor().await.expect("predecessor witness");
     store
@@ -325,7 +444,7 @@ async fn predecessor_witness_is_rejected_and_current_witness_recovers() {
 #[tokio::test]
 async fn revoked_owner_profile_and_witness_checks_precede_recovery_admission() {
     let temp = TempDir::new().expect("temp dir");
-    let owner = agent_id(93);
+    let owner = agent_id(/*suffix*/ 93);
     let (store, _, _) = seeded(&temp, &owner).await;
     let anchor = store.recovery_anchor().await.expect("current witness");
     let authority = recovery_authority(&owner);
@@ -341,7 +460,7 @@ async fn revoked_owner_profile_and_witness_checks_precede_recovery_admission() {
         Err(CognitiveRecoveryError::AccessDenied(_))
     ));
 
-    let wrong_layout = layout(&temp, &agent_id(94));
+    let wrong_layout = layout(&temp, &agent_id(/*suffix*/ 94));
     assert!(matches!(
         CognitiveStore::open_with_recovery(
             &wrong_layout,
@@ -367,7 +486,7 @@ async fn revoked_owner_profile_and_witness_checks_precede_recovery_admission() {
         Err(CognitiveRecoveryError::Invalid(_))
     ));
 
-    #[cfg(unix)]
+    #[cfg(any(unix, windows))]
     {
         store.pool.close().await;
         drop(store);
@@ -386,7 +505,7 @@ async fn revoked_owner_profile_and_witness_checks_precede_recovery_admission() {
     }
 }
 
-#[cfg(not(unix))]
+#[cfg(not(any(unix, windows)))]
 #[tokio::test]
 async fn recovery_without_retained_descriptors_never_activates_a_writer() {
     let temp = TempDir::new().expect("temp dir");
@@ -432,7 +551,7 @@ async fn hostile_file_identities_fail_closed_without_additional_mutation() {
     ];
     for attack in attacks {
         let temp = TempDir::new().expect("temp dir");
-        let owner = agent_id(95);
+        let owner = agent_id(/*suffix*/ 95);
         let (store, _, _) = seeded(&temp, &owner).await;
         let anchor = store.recovery_anchor().await.expect("current witness");
         let database = store.path().to_path_buf();
@@ -457,11 +576,11 @@ async fn hostile_file_identities_fail_closed_without_additional_mutation() {
     }
 }
 
-#[cfg(unix)]
+#[cfg(any(unix, windows))]
 #[tokio::test]
 async fn byte_identical_rename_replacement_can_recover_only_with_current_witness() {
     let temp = TempDir::new().expect("temp dir");
-    let owner = agent_id(195);
+    let owner = agent_id(/*suffix*/ 195);
     let (store, _, _) = seeded(&temp, &owner).await;
     let anchor = store.recovery_anchor().await.expect("current witness");
     let database = store.path().to_path_buf();
@@ -470,7 +589,12 @@ async fn byte_identical_rename_replacement_can_recover_only_with_current_witness
 
     let retained = database.with_extension("retained");
     std::fs::rename(&database, &retained).expect("retain original database");
+    #[cfg(unix)]
     std::fs::copy(&retained, &database).expect("install byte-identical replacement");
+    #[cfg(windows)]
+    windows_fixture::copy_private_database(&retained, &database)
+        .expect("install byte-identical replacement");
+    #[cfg(unix)]
     std::fs::set_permissions(&database, std::fs::Permissions::from_mode(0o600))
         .expect("protect replacement");
 
@@ -492,7 +616,7 @@ async fn byte_identical_rename_replacement_can_recover_only_with_current_witness
 #[tokio::test]
 async fn recovery_bounds_large_rows_before_loading_payloads_and_rejects_unknown_tables() {
     let temp = TempDir::new().expect("temp dir");
-    let owner = agent_id(96);
+    let owner = agent_id(/*suffix*/ 96);
     let (store, _, _) = seeded(&temp, &owner).await;
     let oversized_text = "x".repeat((MAX_ROW_BYTES + 1) as usize);
     sqlx::query("UPDATE _sqlx_migrations SET description = ? WHERE version = 1")
@@ -510,7 +634,7 @@ async fn recovery_bounds_large_rows_before_loading_payloads_and_rejects_unknown_
     );
 
     let clean_temp = TempDir::new().expect("clean temp dir");
-    let (clean, _, _) = seeded(&clean_temp, &agent_id(97)).await;
+    let (clean, _, _) = seeded(&clean_temp, &agent_id(/*suffix*/ 97)).await;
     sqlx::query("CREATE TABLE unregistered_owner_state (value TEXT)")
         .execute(&clean.pool)
         .await
@@ -524,7 +648,7 @@ async fn recovery_bounds_large_rows_before_loading_payloads_and_rejects_unknown_
 #[tokio::test]
 async fn corrupt_physical_fts_cannot_obtain_a_witness_or_trigger_recovery_io() {
     let temp = TempDir::new().expect("temp dir");
-    let owner = agent_id(98);
+    let owner = agent_id(/*suffix*/ 98);
     let (store, _, _) = seeded(&temp, &owner).await;
     let anchor = store
         .recovery_anchor()
@@ -637,4 +761,132 @@ impl MetadataImage {
             changed_nanoseconds: metadata.ctime_nsec(),
         }
     }
+}
+
+#[cfg(unix)]
+#[test]
+fn recovery_cleanup_retains_bundle_when_active_pointer_readback_fails() {
+    let temp = TempDir::new().expect("temp");
+    let canonical_root = temp
+        .path()
+        .canonicalize()
+        .expect("canonical temporary root");
+    let root = canonical_root.as_path();
+    let (candidate, _) = cleanup_candidate_bundle(root, "candidate");
+    std::fs::write(root.join("cognitive_1.sqlite3"), b"untouched original")
+        .expect("original bytes");
+    publish_active_database(root, &candidate).expect("real pointer publication");
+    assert_eq!(resolve_active_database_path(root).unwrap(), candidate);
+    // A malformed UTF-8 pointer is a real, stable read error even as root.
+    // Model failure to read back after a possibly successful rename/fsync.
+    let pointer = root.join(super::super::COGNITIVE_ACTIVE_DB_POINTER);
+    std::fs::write(&pointer, [0xff]).expect("pointer readback fault");
+    assert!(resolve_active_database_path(root).is_err());
+    let before = capture_recovery_tree(root);
+    let error = reconcile_failed_recovery_candidate(
+        root,
+        &candidate,
+        CognitiveRecoveryError::Unavailable("injected publication failure".to_string()),
+    );
+    assert!(
+        matches!(error, CognitiveRecoveryError::Indeterminate(_)),
+        "unreadable active pointer must not authorize candidate deletion: {error:?}"
+    );
+    assert_eq!(capture_recovery_tree(root), before);
+}
+
+#[cfg(unix)]
+#[tokio::test]
+async fn recovery_revalidates_authority_before_active_pointer_publication() {
+    let temp = TempDir::new().expect("temp dir");
+    let owner = agent_id(97);
+    let agent_layout = layout(&temp, &owner);
+    let (store, _, _) = seeded(&temp, &owner).await;
+    let anchor = store.recovery_anchor().await.expect("current witness");
+    let predecessor = store.path().to_path_buf();
+    let authority = recovery_authority(&owner);
+    store.close().await;
+    let before = capture_recovery_tree(agent_layout.cognitive_root()).entries;
+    let verifier = RevokedAtPublicationVerifier {
+        checks: std::sync::atomic::AtomicUsize::new(0),
+        root: agent_layout.cognitive_root().to_path_buf(),
+        predecessor,
+    };
+    let result = CognitiveStore::open_with_recovery(
+        &agent_layout,
+        CognitiveRecoveryRequirement::ExactCurrentCut(&anchor),
+        &authority,
+        &verifier,
+    )
+    .await;
+    let error = match result {
+        Ok(store) => {
+            store.close().await;
+            None
+        }
+        Err(error) => Some(error),
+    };
+    assert!(
+        matches!(error, Some(CognitiveRecoveryError::AccessDenied(ref detail))
+            if detail == "recovery authority revoked before publication"),
+        "authority revoked at publication must not activate a recovered generation: {error:?}"
+    );
+    assert_eq!(verifier.checks.load(std::sync::atomic::Ordering::SeqCst), 2);
+    assert_eq!(
+        capture_recovery_tree(agent_layout.cognitive_root()).entries,
+        before,
+        "refused publication must preserve the original files and remove only its inactive candidate"
+    );
+}
+
+#[cfg(unix)]
+#[test]
+fn recovery_cleanup_removes_only_confirmed_inactive_candidate_bundle() {
+    let temp = TempDir::new().expect("temp");
+    let canonical_root = temp
+        .path()
+        .canonicalize()
+        .expect("canonical temporary root");
+    let root = canonical_root.as_path();
+    let (active, _) = cleanup_candidate_bundle(root, "active");
+    let (candidate, files) = cleanup_candidate_bundle(root, "inactive");
+    publish_active_database(root, &active).expect("other active generation");
+    let mut expected = capture_recovery_tree(root).entries;
+    for file in &files {
+        expected.remove(file.file_name().expect("candidate name"));
+    }
+    let error = reconcile_failed_recovery_candidate(
+        root,
+        &candidate,
+        CognitiveRecoveryError::Unavailable("known inactive failure".to_string()),
+    );
+    assert!(
+        matches!(error, CognitiveRecoveryError::Unavailable(ref detail)
+        if detail == "known inactive failure")
+    );
+    assert!(files.iter().all(|path| !path.exists()));
+    assert_eq!(resolve_active_database_path(root).unwrap(), active);
+    assert_eq!(capture_recovery_tree(root).entries, expected);
+}
+
+#[cfg(unix)]
+fn cleanup_candidate_bundle(root: &Path, marker: &str) -> (PathBuf, Vec<PathBuf>) {
+    let digest = Sha256Digest::for_bytes(marker.as_bytes());
+    let candidate = root.join(format!(
+        "cognitive_recovered_v1_{}.sqlite3",
+        digest.as_str()
+    ));
+    let files = ["", "-wal", "-shm", "-journal"]
+        .into_iter()
+        .map(|suffix| {
+            let mut name = candidate.as_os_str().to_os_string();
+            name.push(suffix);
+            let path = PathBuf::from(name);
+            std::fs::write(&path, format!("{marker}:{suffix}"))
+                .expect("distinct candidate/sidecar bytes");
+            protect_database_file(&path).expect("private candidate file");
+            path
+        })
+        .collect();
+    (candidate, files)
 }

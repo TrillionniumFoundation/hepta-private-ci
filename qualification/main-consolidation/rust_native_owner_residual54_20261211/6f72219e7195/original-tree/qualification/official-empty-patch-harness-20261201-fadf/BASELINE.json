@@ -1,0 +1,217 @@
+{
+  "protocol": "hepta-fixed-empty-patch-harness-v1",
+  "purpose": "controlled evaluator integration; no model or Cell quality claim",
+  "preparation_epoch": "new source preparation after the local executor became unavailable",
+  "original_first_panel_row": {
+    "physical_row": 1957,
+    "instance_id": "Project-MONAI__MONAI-3837",
+    "official_instance_id": "project-monai__monai-3837",
+    "repo": "project-monai/monai",
+    "version": "0.8",
+    "base_commit": "56205f51cb76d6b8586d0bc2df297348320e2b93",
+    "FAIL_TO_PASS_count": 10,
+    "PASS_TO_PASS_count": 36
+  },
+  "source": {
+    "evaluator_repository": "SWE-Gym/SWE-Bench-Fork",
+    "evaluator_commit": "242429c188fcfd06aad13fce9a54d450470bf0ac",
+    "original_generation_source": "5c090077e2226d3da92eae2d91ee97da7c7cf725",
+    "original_generation_run": 46668302645,
+    "source_file_count": 97,
+    "dependency_package_count": 53,
+    "fixed_inputs_path": "qualification/official-testspec-generation-20261201-fadf/evidence-epoch2/GENERATION_CANDIDATE_INPUTS.json.gz",
+    "fixed_inputs_decompressed_bytes": 73010,
+    "fixed_inputs_decompressed_sha256": "6552af5df1a58bebd80578ae52316176c0db8d9dc08de89447e99bc173d1da2d"
+  },
+  "artifacts": {
+    "evidence": {
+      "id": 15498167482,
+      "bytes": 24015852,
+      "sha256": "ade9a81b6ddf1dc124dc07ef0ca86bbf54b9b08fe9ac4a1cb1354e769a75573b"
+    },
+    "wheels": {
+      "id": 15499990239,
+      "bytes": 86671097,
+      "sha256": "d9116b06ca51baf01e1cd426a5fa76e384d16e92159788779ac705239d4a9e47"
+    }
+  },
+  "generated_members": {
+    "TEST_SPEC.json": {
+      "bytes": 10157,
+      "sha256": "c3863d4525bd6eb68d445ef01642e1ed7b970b0e822fd1e426f5b809cdd2bf2f"
+    },
+    "eval.sh": {
+      "bytes": 5266,
+      "sha256": "9498231315fd73be875fe96aeb55b47902f44f37b95cbf136e3fcc6cf7ac253b"
+    }
+  },
+  "image": {
+    "immutable_reference": "docker.io/xingyaoww/sweb.eval.x86_64.project-monai_s_monai-3837@sha256:341499664b410357e225997bd8815ce26c3557d7bbeeaf1e0cc7544764923e0a",
+    "manifest": {
+      "bytes": 3040,
+      "sha256": "341499664b410357e225997bd8815ce26c3557d7bbeeaf1e0cc7544764923e0a"
+    },
+    "config": {
+      "mediaType": "application/vnd.docker.container.image.v1+json",
+      "size": 5612,
+      "digest": "sha256:02503442e0e6181eabf655dd6123d56037df09dcaf9ee2b5a4c1a96e466a570a"
+    },
+    "rootfs": {
+      "type": "layers",
+      "diff_ids": [
+        "sha256:931b7ff0cb6f494b27d31a4cbec3efe62ac54676add9c7469560302f1541ecaf",
+        "sha256:ff3ad6b405a809cd65c31ac35d464c91e627958e25605bb95c412942deba4462",
+        "sha256:950e6cb870d5d272234dabaf525dc1868f23d8ab6d151529c26deb4b8d03f5ac",
+        "sha256:e8552dac33b7423483f76acc3c4e6679cde36095371537382a84e2fb382eb108",
+        "sha256:c356bece88213fe4e1c03866b70350984419f4aa58b78701eb8e591f208c5d0b",
+        "sha256:a6777d1c67acb5cfb5369232204b76e33f4d04b3092a67c75f48526a2effeb57",
+        "sha256:2118f8c8bd50b9440e8e359eeb7a6828e81ec02b89b00f9f2dfc835061733cb7",
+        "sha256:f232399a504c810979163372de270362af45eaeb96586f7082ff9745d7b6ab96",
+        "sha256:382c9d47b2b910a1dddf3b9257c367fd31da10e933b856ee9454e9a663b57e96",
+        "sha256:ba5650a4bcb5aad8fbe39de5d151eb74b1ef38096b0a16dc0b8e6de43d8fee4a",
+        "sha256:46c7171bc3ecea0f9dfd916374dddde1a5c2c46a2042ad42b9914f72441a7c88",
+        "sha256:1f694e17f945b0ea6f17c4d4d9c05d654c7d858d20dd8c4775df466acf02b782",
+        "sha256:409c2835ee3e382602a117795f30ce83fc7b9ddea5bbcb7cd5f7fe7d867d9ece"
+      ]
+    },
+    "compressed_layers": [
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 30439866,
+        "digest": "sha256:9b857f539cb142c9aa2201a17bb8e1cd5cf12edd4a65adf5732fe9f4343964cf"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 210076338,
+        "digest": "sha256:0d6a69ac355afd6282452081135def481b1b76660a49c89b6d8d71a889ccb60a"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 465048035,
+        "digest": "sha256:da2b40302a410803d5fccec5eeaf922850d8da6c61d0abf0675117d5890fb3a3"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 21647,
+        "digest": "sha256:9409b37037bf6c3822915ea36bc9eb84ddedd8dfcff5208fb7fcbdf213e68cb3"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 162,
+        "digest": "sha256:5a67601551a9aa59b0187377407a04847b43281314ac31b67fd6115b22424879"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 4345,
+        "digest": "sha256:7fa2c9205721538b2f682878a7a2160897762431dc2ed84f16da52738536299d"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 223,
+        "digest": "sha256:64b7162a0240cfeccf320f7cd46e8093dc53ddfaa9ce24b730fbd5c7a7816b81"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 220,
+        "digest": "sha256:c2ba7654fa140b359852277535bc595a426bcb95c3e54dc19cfcb8c9a4117769"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 261778599,
+        "digest": "sha256:9f6ac95ffc3da61e59c950c194152ecd44a085b4843adf62649bc182b7b2fbda"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 96,
+        "digest": "sha256:fe1e895c1d0ab78f6733ab945bc4f4569a9bbad8f6fe20fce5ef4d4fdadfaaf7"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 191,
+        "digest": "sha256:85039f1b0318c69ff0849604ec82e6db28ade444b45bc2a04e411db3de79bff5"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 472,
+        "digest": "sha256:4e95451480542dcef42d9365ee6a1e340e263c37f647f863f04fd9fdc5130e12"
+      },
+      {
+        "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+        "size": 4979606200,
+        "digest": "sha256:6f48044d6bfa0c1490497d3af337da2fff771614ff58d42b022d7d90bd5dc488"
+      }
+    ],
+    "compressed_layer_bytes": 5946976394,
+    "manifest_media_type": "application/vnd.docker.distribution.manifest.v2+json",
+    "platform": "linux/amd64",
+    "new_observation_artifact": {
+      "git_blob": "20ef93989fc55bfd33231f8f3168e30985f6f16a",
+      "bytes": 15709,
+      "sha256": "906e8201e7a5fe4b5be25efe4c341af04271acc6b3333b735bd7e54ef38680c9"
+    }
+  },
+  "patch": {
+    "producer": "explicit controlled zero-byte fixture",
+    "operation": "EMPTY_PATCH_NOOP",
+    "git_apply_invocations": 0,
+    "git_apply_scope": "the controlled zero-byte candidate only; official eval.sh may apply its benchmark test patch",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "teacher_or_model_patch": false
+  },
+  "resource_proposal": {
+    "worker": "ubuntu-24.04 x86_64",
+    "minimum_initial_docker_filesystem_free_bytes": 34359738368,
+    "pull_timeout_seconds": 1200,
+    "official_test_timeout_seconds": 600,
+    "adapter_timeout_seconds": 750,
+    "whole_stage_timeout_seconds": 2100,
+    "cleanup_reserve_seconds": 120,
+    "deadline_scope": "supervised work and final admission after bulk custody hashing; excludes final small receipt/manifest writes and hosted upload",
+    "workflow_timeout_minutes": 45,
+    "container_nano_cpus": 2000000000,
+    "container_memory_bytes": 4294967296,
+    "container_memory_swap_bytes": 4294967296,
+    "pids_limit": 512,
+    "network_mode": "none",
+    "host_mounts": 0,
+    "gpu_devices": 0,
+    "privileged": false,
+    "cap_drop": ["ALL"],
+    "security_opt": ["no-new-privileges:true"],
+    "retained_exec_output_bytes": 16777216,
+    "retained_exec_cap_is_not_wire_byte_cap": true
+  },
+  "official_calls": [
+    "copy_to_container",
+    "exec_run_with_timeout",
+    "get_eval_report",
+    "get_logs_eval",
+    "cleanup_container"
+  ],
+  "run_instance_calls": 0,
+  "frozen_denominators": {
+    "selected_tasks": 1,
+    "task_replacements": 0,
+    "model_calls": 0,
+    "gold_patch_reads": 0,
+    "consumed_final_reads": 0,
+    "training_or_adoption": 0,
+    "payment_operations": 0
+  },
+  "cost": {
+    "container_scope": "hierarchical cpu.stat before creation through after original cleanup in a persistent empty parent",
+    "client_scope": "wait4 direct child and descendants actually reaped by that child; separate from daemon CPU",
+    "docker_daemon_cpu": "UNKNOWN",
+    "pull_wire_bytes_and_internal_retries": "UNKNOWN",
+    "overall_physical_costs_verified": false
+  },
+  "outcomes": {
+    "full_F2P_and_P2P_names_always_retained": true,
+    "missing_tests_distinguished_from_failed_tests": true,
+    "installation_errors_retained": true,
+    "task_resolved_is_not_expected": true,
+    "scientific_admission": "BLOCKED",
+    "authorized_by_metadata_alone": false
+  }
+}

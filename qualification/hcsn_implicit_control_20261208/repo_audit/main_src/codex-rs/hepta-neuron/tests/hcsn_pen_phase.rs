@@ -1,0 +1,153 @@
+use std::error::Error;
+
+use codex_hepta_neuron::HcsnPenPhaseErrorV1;
+use codex_hepta_neuron::HcsnPenPhaseV1;
+use codex_hepta_types::Digest32;
+use pretty_assertions::assert_eq;
+
+const MODEL: &[u8] = include_bytes!("../fixtures/hcsn-pen-phase-v1.bin");
+const ROWS: &[u8] = include_bytes!("../fixtures/hcsn-pen-phase-v1-rows.bin");
+const MODEL_PIN: &str = "2efca33c1270f0f38ca8489db93dbc4ca3326111a48700a3014efe792dcc4f74";
+
+fn model() -> Result<HcsnPenPhaseV1, Box<dyn Error>> {
+    Ok(HcsnPenPhaseV1::load(MODEL, MODEL_PIN.parse()?)?)
+}
+
+#[test]
+fn evaluates_real_raw_traces_against_frozen_scalar_outputs() -> Result<(), Box<dyn Error>> {
+    let expected: Digest32 =
+        "284a5cc89d5de03322252d533c2d444b7a44ebc210d200e7afe23561a3507e10".parse()?;
+    assert_eq!(Digest32::of_bytes(ROWS), expected);
+    let model = model()?;
+    let mut maximum = 0.0_f32;
+    for row in ROWS[12..].chunks_exact(61) {
+        let index = u16::from_le_bytes([row[0], row[1]]);
+        let prediction = model.predict(&row[2..18])?;
+        assert_eq!(
+            prediction.spike_count,
+            u16::from_le_bytes([row[19], row[20]]),
+            "raw row {index}"
+        );
+        let reference_logits: [f32; 10] = std::array::from_fn(|index| {
+            let offset = 21 + index * 4;
+            f32::from_le_bytes([
+                row[offset],
+                row[offset + 1],
+                row[offset + 2],
+                row[offset + 3],
+            ])
+        });
+        // The frozen scalar reference has an exact tie on row 1313.
+        // Different native libm implementations may select either tied class.
+        assert_eq!(
+            reference_logits[usize::from(prediction.class())],
+            reference_logits[usize::from(row[18])],
+            "raw row {index}"
+        );
+        for (actual, reference) in prediction.logits.iter().zip(reference_logits) {
+            maximum = maximum.max((actual - reference).abs());
+        }
+        assert_eq!(prediction, model.predict(&row[2..18])?);
+    }
+    println!("frozen raw rows=8 scalar max_logit_abs={maximum}");
+    assert!(maximum <= 0.003, "frozen scalar logit drift: {maximum}");
+    Ok(())
+}
+
+#[test]
+fn constant_drive_matches_independent_analytic_hit_and_reset_solution() -> Result<(), Box<dyn Error>>
+{
+    let mut values = vec![0.0_f32; 2664];
+    values[2..4].copy_from_slice(&[1.0, 1.0]);
+    for i in 0..1025 {
+        let t = i as f32 / 1024.0;
+        values[4 + 2 * i..6 + 2 * i].copy_from_slice(&[t, 1.0 - t]);
+    }
+    let head = 4 + 2050 + 48 + 24 + 48;
+    values[head] = 1.0;
+    values[head + 48 + 24] = 1.0;
+    let mut bytes = b"HCSNPD01".to_vec();
+    bytes.extend(values.iter().flat_map(|v| v.to_le_bytes()));
+    let model = HcsnPenPhaseV1::load(&bytes, Digest32::of_bytes(&bytes))?;
+    let prediction = model.predict(&[0; 16])?;
+    let period = 2.0_f64.ln();
+    let mut total = 0.0;
+    let mut last = 0.0;
+    for step in 1..=8 {
+        let t = step as f64 * 0.2;
+        let completed = (t / period).floor() as usize;
+        let voltage = 1.0 - (-(t - completed as f64 * period)).exp();
+        let filtered: f64 = (1..=completed).map(|k| (k as f64 * period - t).exp()).sum();
+        let phase = 2.0 * voltage;
+        last = filtered + phase + 0.2 * (4.0 - 1.0 / (phase * (1.0 - phase))).exp();
+        total += last;
+    }
+    assert_eq!(prediction.spike_count, 48);
+    assert!((f64::from(prediction.logits[0]) - total / 8.0).abs() < 2e-6);
+    assert!((f64::from(prediction.logits[1]) - last).abs() < 2e-6);
+    Ok(())
+}
+
+#[test]
+fn rejects_mismatched_identity_layout_and_invalid_model_fields() -> Result<(), Box<dyn Error>> {
+    for pin in [Digest32::ZERO, Digest32::of_bytes(b"other artifact")] {
+        assert_eq!(
+            HcsnPenPhaseV1::load(MODEL, pin).err(),
+            Some(HcsnPenPhaseErrorV1::Identity)
+        );
+    }
+    for bytes in [&MODEL[..MODEL.len() - 1], &[MODEL, b"!"].concat()] {
+        assert_eq!(
+            HcsnPenPhaseV1::load(bytes, Digest32::of_bytes(bytes)).err(),
+            Some(HcsnPenPhaseErrorV1::ModelSize)
+        );
+    }
+    let mut unknown = MODEL.to_vec();
+    unknown[0] ^= 1;
+    assert_eq!(
+        HcsnPenPhaseV1::load(&unknown, Digest32::of_bytes(&unknown)).err(),
+        Some(HcsnPenPhaseErrorV1::Format)
+    );
+    for (field, value, error) in [
+        (100, f32::NAN, HcsnPenPhaseErrorV1::NonFinite),
+        (2650, f32::INFINITY, HcsnPenPhaseErrorV1::NonFinite),
+        (0, 101.0, HcsnPenPhaseErrorV1::Normalization),
+        (2, 0.0, HcsnPenPhaseErrorV1::Normalization),
+        (4, 0.5, HcsnPenPhaseErrorV1::PriceTable),
+        (208, 0.0, HcsnPenPhaseErrorV1::PriceTable),
+    ] {
+        let mut bytes = MODEL.to_vec();
+        bytes[8 + 4 * field..12 + 4 * field].copy_from_slice(&value.to_le_bytes());
+        assert_eq!(
+            HcsnPenPhaseV1::load(&bytes, Digest32::of_bytes(&bytes)).err(),
+            Some(error)
+        );
+    }
+    Ok(())
+}
+
+#[test]
+fn rejects_bad_raw_coordinates_and_finite_arithmetic_overflow() -> Result<(), Box<dyn Error>> {
+    let model = model()?;
+    for points in [&[0_u8; 15][..], &[0_u8; 17][..], &[]] {
+        assert_eq!(
+            model.predict(points).err(),
+            Some(HcsnPenPhaseErrorV1::InputLength)
+        );
+    }
+    assert_eq!(
+        model.predict(&[101; 16]).err(),
+        Some(HcsnPenPhaseErrorV1::Coordinate)
+    );
+    let mut bytes = MODEL.to_vec();
+    let head = 4 + 2050 + 48 + 24 + 48;
+    for field in head..head + 48 {
+        bytes[8 + 4 * field..12 + 4 * field].copy_from_slice(&f32::MAX.to_le_bytes());
+    }
+    let overflowing = HcsnPenPhaseV1::load(&bytes, Digest32::of_bytes(&bytes))?;
+    assert_eq!(
+        overflowing.predict(&[0; 16]).err(),
+        Some(HcsnPenPhaseErrorV1::Arithmetic)
+    );
+    Ok(())
+}

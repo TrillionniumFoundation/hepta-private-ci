@@ -1,0 +1,7 @@
+# R24 direct dictionary training and conditional head crossover
+
+This protocol was reconstructed after a workspace replacement. Keep all archived weights and predictions from the original run as references. Do not infer pre-registration from this recovered text.
+
+Use 5,995 training, 1,499 calibration and 3,498 historical public PenDigits rows. Training rows alone determine the dictionary, the 16 selected columns, and their 10-way affine head. Two ordered physical links as in the 442-parameter ten-class study. Signed ridge targets ±3 at the input to the output link. Unpenalized intercept and .001 ridge. Use the 45 class-pair contrasts, ten one-versus-rest contrasts, plus 20 class-subcluster versus nearest competing mean contrasts, whitened by within-class covariance plus .01 I. Map each defining pair to preactivations ±3. Also test the expanded bank with ±1 and ±9. Compare 75 random axes, a scaled tanh bank, a linear fit, conditional-mean BP and standard tanh BP. Report accuracy, cross entropy, mismatch to exact evaluation and fit time. Table on [-20,20], 16,385 points, exact final conditional fit.
+
+The follow-up crosses physical BP features, fixed dictionary prefixes of length 16,32,64,128,225 and the 16-column one-exchange solution with signed ridge and an upper-bound minimization head for 20 steps on the logits entering the physical map. Verify all strict two-exchanges at the final one-exchange optima on training rows. The top-level logistic optimizer uses gradients. Neither held predictions nor labels participate in the fitting steps.

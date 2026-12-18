@@ -22,6 +22,8 @@ use codex_hepta_types::StableId;
 pub use durable::CognitiveAccess;
 pub use durable::CognitiveRecoveryAnchor;
 pub use durable::CognitiveRecoveryError;
+pub use durable::CognitiveRecoveryGrantProvider;
+pub use durable::CognitiveRecoveryPublication;
 pub use durable::CognitiveRecoveryRequirement;
 pub use durable::CognitiveScope;
 pub use durable::CognitiveWriteReceipt;

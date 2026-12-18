@@ -13,15 +13,17 @@ use codex_hepta_matrix_protocol::MatrixSyncResultV2;
 use codex_hepta_matrix_protocol::room_project_idempotency_key;
 use codex_hepta_matrix_protocol::transaction_id;
 use codex_hepta_matrix_store::ChangeKind;
+use codex_hepta_matrix_store::InboxAdmissionDraft;
+use codex_hepta_matrix_store::InboxDispatchState;
 use codex_hepta_matrix_store::InboxDraft;
 use codex_hepta_matrix_store::InboxQueuedDraft;
-use codex_hepta_matrix_store::InboxState;
 use codex_hepta_matrix_store::MatrixDispatchAuthorityClaim;
 use codex_hepta_matrix_store::MatrixDispatchState;
 use codex_hepta_matrix_store::MatrixDurableConfig;
 use codex_hepta_matrix_store::MatrixDurableError;
 use codex_hepta_matrix_store::MatrixDurableStore;
 use codex_hepta_matrix_store::MatrixEventId;
+use codex_hepta_matrix_store::MatrixRedactionQuarantine;
 use codex_hepta_matrix_store::MatrixRoomId;
 use codex_hepta_matrix_store::MatrixUserId;
 use codex_hepta_matrix_store::OutboxDisposition;
@@ -1048,7 +1050,7 @@ async fn dispatch_observation_survives_reopen_and_redaction_preserves_send_evide
         .await?;
 
     let logical_outbox_id = "dispatch-ledger-final";
-    let txn_id = transaction_id(logical_outbox_id, 1)?;
+    let txn_id = transaction_id(logical_outbox_id, /*revision*/ 1)?;
     store
         .enqueue_outbox(&OutboxDraft {
             logical_outbox_id: logical_outbox_id.to_string(),
@@ -1062,16 +1064,30 @@ async fn dispatch_observation_survives_reopen_and_redaction_preserves_send_evide
             created_at_ms: 10,
         })
         .await?;
-    let claimed = store.claim_outbox(11, 100, 1).await?;
+    let claimed = store
+        .claim_outbox(/*now_ms*/ 11, /*lease_ms*/ 100, /*limit*/ 1)
+        .await?;
     let claimed = claimed.first().ok_or("missing claimed dispatch")?;
-    store.prepare_outbox_dispatch(claimed, 11).await?;
+    store
+        .prepare_outbox_dispatch(claimed, /*now_ms*/ 11)
+        .await?;
 
     let sent_event_id = event("$durable-outbound")?;
     store
-        .record_outbox_transport_accepted(&txn_id, claimed.attempts, &sent_event_id, 12)
+        .record_outbox_transport_accepted(
+            &txn_id,
+            claimed.attempts,
+            &sent_event_id,
+            /*now_ms*/ 12,
+        )
         .await?;
     store
-        .mark_outbox_retry(&txn_id, claimed.attempts, 12, 20)
+        .mark_outbox_retry(
+            &txn_id,
+            claimed.attempts,
+            /*now_ms*/ 12,
+            /*next_attempt_at_ms*/ 20,
+        )
         .await?;
     assert_eq!(
         store
@@ -1108,7 +1124,12 @@ async fn dispatch_observation_survives_reopen_and_redaction_preserves_send_evide
         },
     };
     store
-        .apply_sync_decision_v2(&commit(None, "dispatch-s1", 14, vec![outbound_observation]))
+        .apply_sync_decision_v2(&commit(
+            /*expected*/ None,
+            "dispatch-s1",
+            /*observed_at_ms*/ 14,
+            vec![outbound_observation],
+        ))
         .await?;
     let succeeded = store
         .dispatch_for_txn(&txn_id)
@@ -1150,7 +1171,7 @@ async fn dispatch_observation_survives_reopen_and_redaction_preserves_send_evide
         .apply_sync_decision_v2(&commit(
             Some("dispatch-s1"),
             "dispatch-s2",
-            21,
+            /*observed_at_ms*/ 21,
             vec![redaction],
         ))
         .await?;
@@ -1210,7 +1231,7 @@ async fn homeserver_observation_without_dispatch_row_is_legacy_unqualified() -> 
         .await?;
 
     let logical_outbox_id = "legacy-unqualified";
-    let txn_id = transaction_id(logical_outbox_id, 1)?;
+    let txn_id = transaction_id(logical_outbox_id, /*revision*/ 1)?;
     store
         .enqueue_outbox(&OutboxDraft {
             logical_outbox_id: logical_outbox_id.to_string(),
@@ -1240,7 +1261,12 @@ async fn homeserver_observation_without_dispatch_row_is_legacy_unqualified() -> 
         },
     };
     store
-        .apply_sync_decision_v2(&commit(None, "legacy-s1", 12, vec![observed]))
+        .apply_sync_decision_v2(&commit(
+            /*expected*/ None,
+            "legacy-s1",
+            /*observed_at_ms*/ 12,
+            vec![observed],
+        ))
         .await?;
 
     let dispatch = store
@@ -1280,7 +1306,7 @@ async fn caller_filled_claim_without_entered_kernel_proof_stays_unqualified() ->
     let logical_outbox_id = "qualified-final";
     let payload = b"qualified outbound".to_vec();
     let payload_digest = Sha256Digest::for_bytes(&payload).as_str().to_string();
-    let txn_id = transaction_id(logical_outbox_id, 1)?;
+    let txn_id = transaction_id(logical_outbox_id, /*revision*/ 1)?;
     store
         .enqueue_outbox(&OutboxDraft {
             logical_outbox_id: logical_outbox_id.to_string(),
@@ -1294,11 +1320,15 @@ async fn caller_filled_claim_without_entered_kernel_proof_stays_unqualified() ->
             created_at_ms: 10,
         })
         .await?;
-    let claimed = store.claim_outbox(11, 100, 1).await?;
+    let claimed = store
+        .claim_outbox(/*now_ms*/ 11, /*lease_ms*/ 100, /*limit*/ 1)
+        .await?;
     let claimed = claimed
         .first()
         .ok_or("missing claimed qualified dispatch")?;
-    let prepared = store.prepare_outbox_dispatch(claimed, 11).await?;
+    let prepared = store
+        .prepare_outbox_dispatch(claimed, /*now_ms*/ 11)
+        .await?;
     store
         .record_dispatch_authority_claim(
             &txn_id,
@@ -1339,7 +1369,12 @@ async fn caller_filled_claim_without_entered_kernel_proof_stays_unqualified() ->
         },
     };
     store
-        .apply_sync_decision_v2(&commit(None, "qualified-s1", 14, vec![observed]))
+        .apply_sync_decision_v2(&commit(
+            /*expected*/ None,
+            "qualified-s1",
+            /*observed_at_ms*/ 14,
+            vec![observed],
+        ))
         .await?;
     assert_eq!(
         store
@@ -1368,7 +1403,7 @@ async fn caller_filled_claim_without_entered_kernel_proof_stays_unqualified() ->
         .apply_sync_decision_v2(&commit(
             Some("qualified-s1"),
             "qualified-s2",
-            16,
+            /*observed_at_ms*/ 16,
             vec![redaction],
         ))
         .await?;
@@ -1404,7 +1439,7 @@ async fn prior_attempt_authority_claim_cannot_qualify_unclaimed_retry() -> TestR
     let logical_outbox_id = "stale-attempt-claim";
     let payload = b"stale attempt must not qualify retry".to_vec();
     let payload_digest = Sha256Digest::for_bytes(&payload).as_str().to_string();
-    let txn_id = transaction_id(logical_outbox_id, 1)?;
+    let txn_id = transaction_id(logical_outbox_id, /*revision*/ 1)?;
     store
         .enqueue_outbox(&OutboxDraft {
             logical_outbox_id: logical_outbox_id.to_string(),
@@ -1419,9 +1454,11 @@ async fn prior_attempt_authority_claim_cannot_qualify_unclaimed_retry() -> TestR
         })
         .await?;
 
-    let first = store.claim_outbox(11, 100, 1).await?;
+    let first = store
+        .claim_outbox(/*now_ms*/ 11, /*lease_ms*/ 100, /*limit*/ 1)
+        .await?;
     let first = first.first().ok_or("missing first dispatch attempt")?;
-    let prepared = store.prepare_outbox_dispatch(first, 11).await?;
+    let prepared = store.prepare_outbox_dispatch(first, /*now_ms*/ 11).await?;
     store
         .record_dispatch_authority_claim(
             &txn_id,
@@ -1446,13 +1483,20 @@ async fn prior_attempt_authority_claim_cannot_qualify_unclaimed_retry() -> TestR
         )
         .await?;
     store
-        .mark_outbox_retry(&txn_id, first.attempts, 13, 20)
+        .mark_outbox_retry(
+            &txn_id,
+            first.attempts,
+            /*now_ms*/ 13,
+            /*next_attempt_at_ms*/ 20,
+        )
         .await?;
 
-    let second = store.claim_outbox(20, 100, 1).await?;
+    let second = store
+        .claim_outbox(/*now_ms*/ 20, /*lease_ms*/ 100, /*limit*/ 1)
+        .await?;
     let second = second.first().ok_or("missing second dispatch attempt")?;
     assert_eq!(second.attempts, first.attempts + 1);
-    store.prepare_outbox_dispatch(second, 20).await?;
+    store.prepare_outbox_dispatch(second, /*now_ms*/ 20).await?;
     assert!(
         store
             .dispatch_authority_claim(&txn_id, second.attempts)
@@ -1476,7 +1520,12 @@ async fn prior_attempt_authority_claim_cannot_qualify_unclaimed_retry() -> TestR
         },
     };
     store
-        .apply_sync_decision_v2(&commit(None, "stale-attempt-s1", 22, vec![observed]))
+        .apply_sync_decision_v2(&commit(
+            /*expected*/ None,
+            "stale-attempt-s1",
+            /*observed_at_ms*/ 22,
+            vec![observed],
+        ))
         .await?;
     assert_eq!(
         store
@@ -1507,7 +1556,7 @@ async fn outbound_terminal_observation_rolls_back_with_failed_sync_batch() -> Te
         })
         .await?;
 
-    let txn_id = transaction_id("terminal-rollback", 1)?;
+    let txn_id = transaction_id("terminal-rollback", /*revision*/ 1)?;
     store
         .enqueue_outbox(&OutboxDraft {
             logical_outbox_id: "terminal-rollback".to_string(),
@@ -1521,19 +1570,28 @@ async fn outbound_terminal_observation_rolls_back_with_failed_sync_batch() -> Te
             created_at_ms: 10,
         })
         .await?;
-    let claimed = store.claim_outbox(11, 100, 1).await?;
+    let claimed = store
+        .claim_outbox(/*now_ms*/ 11, /*lease_ms*/ 100, /*limit*/ 1)
+        .await?;
     let claimed = claimed.first().ok_or("missing rollback dispatch")?;
-    store.prepare_outbox_dispatch(claimed, 11).await?;
+    store
+        .prepare_outbox_dispatch(claimed, /*now_ms*/ 11)
+        .await?;
     store
         .record_outbox_transport_accepted(
             &txn_id,
             claimed.attempts,
             &event("$rollback-outbound")?,
-            12,
+            /*now_ms*/ 12,
         )
         .await?;
     store
-        .mark_outbox_retry(&txn_id, claimed.attempts, 12, 20)
+        .mark_outbox_retry(
+            &txn_id,
+            claimed.attempts,
+            /*now_ms*/ 12,
+            /*next_attempt_at_ms*/ 20,
+        )
         .await?;
 
     let outbound = MatrixSyncMutationV2 {
@@ -1567,9 +1625,9 @@ async fn outbound_terminal_observation_rolls_back_with_failed_sync_batch() -> Te
     assert_eq!(
         store
             .apply_sync_decision_v2(&commit(
-                None,
+                /*expected*/ None,
                 "rollback-s1",
-                16,
+                /*observed_at_ms*/ 16,
                 vec![outbound, invalid_leave],
             ))
             .await,
@@ -1585,7 +1643,10 @@ async fn outbound_terminal_observation_rolls_back_with_failed_sync_batch() -> Te
         "terminal observation must roll back with the cursor transaction",
     );
     assert!(
-        store.sync_checkpoint(1, 1).await?.is_none(),
+        store
+            .sync_checkpoint(/*binding_revision*/ 1, /*generation*/ 1)
+            .await?
+            .is_none(),
         "failed sync batch advanced the cursor",
     );
     store.close().await;
@@ -1601,7 +1662,10 @@ async fn outbound_terminal_observation_rolls_back_with_failed_sync_batch() -> Te
         "a rolled-back homeserver terminal observation must not resurrect after reopen",
     );
     assert!(
-        reopened.sync_checkpoint(1, 1).await?.is_none(),
+        reopened
+            .sync_checkpoint(/*binding_revision*/ 1, /*generation*/ 1)
+            .await?
+            .is_none(),
         "a rolled-back sync cursor must not resurrect after reopen",
     );
     reopened.close().await;
@@ -1988,7 +2052,7 @@ async fn tombstone_refuses_to_orphan_an_active_dispatch() -> TestResult {
             vec![timeline],
         ))
         .await?;
-    store
+    let begun = store
         .begin_inbox_dispatch(&target, /*begun_at_ms*/ 12)
         .await?;
     let redaction_source = event("$active-redaction")?;
@@ -2000,37 +2064,42 @@ async fn tombstone_refuses_to_orphan_an_active_dispatch() -> TestResult {
         },
         /*at_ms*/ 13,
     )?;
+    // Quarantine preserves the dispatched identity while committing the deletion
+    // and sync cursor; it neither settles the external turn nor orphans its record.
     assert_eq!(
-        store
-            .apply_sync_decision_v2(&commit(
-                Some("s1"),
-                "s2",
-                /*observed_at_ms*/ 14,
-                vec![redaction],
-            ))
-            .await,
-        Err(MatrixDurableError::Conflict)
+        dispositions(
+            store
+                .apply_sync_decision_v2(&commit(
+                    Some("s1"),
+                    "s2",
+                    /*observed_at_ms*/ 14,
+                    vec![redaction],
+                ))
+                .await?
+        )?,
+        vec![MatrixSyncMutationDispositionV2::Applied]
     );
-    assert_eq!(
-        store.inbox(&target).await?.ok_or("inbox")?.state,
-        InboxState::Pending
-    );
+    assert!(store.inbox(&target).await?.is_none());
+    assert_eq!(store.inbox_dispatch(&target).await?, Some(begun));
     assert_eq!(
         store
             .sync_checkpoint(/*binding_revision*/ 1, /*generation*/ 1)
             .await?
             .ok_or("checkpoint")?
             .next_batch,
-        "s1"
+        "s2"
     );
-    store
-        .ingest_inbox(&inbox_draft(
-            redaction_source,
-            room_id,
-            b"failed decision left no ledger",
-            /*at_ms*/ 15,
-        )?)
-        .await?;
+    assert_eq!(
+        store
+            .ingest_inbox(&inbox_draft(
+                redaction_source,
+                room_id,
+                b"failed decision left no ledger",
+                /*at_ms*/ 15,
+            )?)
+            .await,
+        Err(MatrixDurableError::AccessDenied)
+    );
     Ok(())
 }
 
@@ -2631,5 +2700,373 @@ fn v2_validation_rejects_wrong_schema() -> TestResult {
         .validate()
         .is_err()
     );
+    Ok(())
+}
+
+#[tokio::test]
+async fn active_redaction_commits_and_quarantines_without_settling_the_dispatch() -> TestResult {
+    let temp = TempDir::new()?;
+    let agent_id = agent()?;
+    let room_id = room("!active-dispatch:example.test")?;
+    let store = store_and_room(&temp, &room_id).await?;
+    store
+        .bind_room_thread(&RoomThreadBindingDraft {
+            room_id: room_id.clone(),
+            binding_revision: 1,
+            generation: 1,
+            project_id: room_project_idempotency_key(&agent_id, &room_id),
+            thread_id: Some("thread-active".to_string()),
+            changed_at_ms: 2,
+        })
+        .await?;
+    let target = event("$active-target")?;
+    let timeline = mutation(
+        target.clone(),
+        room_id.clone(),
+        MatrixSyncMutationBodyV2::Timeline {
+            event_type: "m.room.message".to_string(),
+            payload: b"active".to_vec(),
+        },
+        /*at_ms*/ 10,
+    )?;
+    store
+        .apply_sync_decision_v2(&commit(
+            /*expected*/ None,
+            "s1",
+            /*observed_at_ms*/ 11,
+            vec![timeline],
+        ))
+        .await?;
+    let begun = store
+        .begin_inbox_dispatch(&target, /*begun_at_ms*/ 12)
+        .await?;
+    let redaction_source = event("$active-redaction")?;
+    let redaction = mutation(
+        redaction_source.clone(),
+        room_id.clone(),
+        MatrixSyncMutationBodyV2::Redaction {
+            target_event_id: target.clone(),
+        },
+        /*at_ms*/ 13,
+    )?;
+    let decision = commit(
+        Some("s1"),
+        "s2",
+        /*observed_at_ms*/ 14,
+        vec![redaction],
+    );
+    let result = store.apply_sync_decision_v2(&decision).await?;
+    assert_eq!(
+        dispositions(result.clone())?,
+        vec![MatrixSyncMutationDispositionV2::Applied]
+    );
+    assert_eq!(store.apply_sync_decision_v2(&decision).await?, result);
+    assert!(store.inbox(&target).await?.is_none());
+    assert!(store.pending_dispatches(/*limit*/ 10).await?.is_empty());
+    assert_eq!(store.inbox_dispatch(&target).await?, Some(begun.clone()));
+    assert_eq!(
+        store
+            .begin_inbox_dispatch(&target, /*begun_at_ms*/ 15)
+            .await,
+        Err(MatrixDurableError::AccessDenied)
+    );
+    assert_eq!(
+        store
+            .sync_checkpoint(/*binding_revision*/ 1, /*generation*/ 1)
+            .await?
+            .ok_or("checkpoint")?
+            .next_batch,
+        "s2"
+    );
+    let expected_quarantine = MatrixRedactionQuarantine {
+        room_id: room_id.clone(),
+        binding_revision: 1,
+        generation: 1,
+        source_redaction_event_id: redaction_source,
+        target_event_id: target.clone(),
+        quarantined_at_ms: 14,
+    };
+    assert_eq!(
+        store.redaction_quarantines(/*limit*/ 10).await?,
+        vec![expected_quarantine.clone()]
+    );
+    assert!(
+        store
+            .is_scope_quarantined(&room_id, /*binding_revision*/ 1, /*generation*/ 1)
+            .await?
+    );
+    assert!(
+        !store
+            .is_scope_quarantined(&room_id, /*binding_revision*/ 2, /*generation*/ 2)
+            .await?
+    );
+    store.close().await;
+    let reopened =
+        MatrixDurableStore::open(&layout(&temp, &agent_id)?, MatrixDurableConfig::default())
+            .await?;
+    assert_eq!(
+        reopened.redaction_quarantines(/*limit*/ 10).await?,
+        vec![expected_quarantine]
+    );
+    assert_eq!(reopened.inbox_dispatch(&target).await?, Some(begun));
+    assert!(reopened.pending_inbox(/*limit*/ 10).await?.is_empty());
+    assert!(reopened.read_control_events(/*after_cursor*/ 0, /*limit*/ 10).await?.batch.events.iter().any(|event| matches!(&event.kind, codex_hepta_matrix_protocol::MatrixdEventKind::ResyncRequired { reason_code } if reason_code == "dispatched_redaction_quarantine")));
+    Ok(())
+}
+
+#[tokio::test]
+async fn queued_and_completed_redaction_stops_scope_sends_while_other_rooms_progress() -> TestResult
+{
+    for state in [
+        InboxDispatchState::Queued,
+        InboxDispatchState::Admitted,
+        InboxDispatchState::Completed,
+    ] {
+        let temp = TempDir::new()?;
+        let agent_id = agent()?;
+        let quarantined_room = room("!quarantined:example.test")?;
+        let healthy_room = room("!healthy:example.test")?;
+        let store = store_and_room(&temp, &quarantined_room).await?;
+        store
+            .bind_room(&RoomBindingDraft {
+                room_id: healthy_room.clone(),
+                agent_user_id: user(AGENT_USER_ID)?,
+                expected_revision: None,
+                generation: 1,
+                changed_at_ms: 2,
+            })
+            .await?;
+        store
+            .bind_room_thread(&RoomThreadBindingDraft {
+                room_id: quarantined_room.clone(),
+                binding_revision: 1,
+                generation: 1,
+                project_id: room_project_idempotency_key(&agent_id, &quarantined_room),
+                thread_id: Some("thread-quarantined".to_string()),
+                changed_at_ms: 3,
+            })
+            .await?;
+        let target = event("$quarantine-target")?;
+        let known = event("$known-v1-in-quarantine")?;
+        for source in [&target, &known] {
+            store
+                .ingest_inbox(&inbox_draft(
+                    source.clone(),
+                    quarantined_room.clone(),
+                    b"original",
+                    /*at_ms*/ 10,
+                )?)
+                .await?;
+        }
+        let begun = store
+            .begin_inbox_dispatch(&target, /*begun_at_ms*/ 12)
+            .await?;
+        let queued = store
+            .record_inbox_queued(&InboxQueuedDraft {
+                event_id: target.clone(),
+                client_user_message_id: begun.client_user_message_id,
+                project_id: begun.project_id,
+                thread_id: "thread-quarantined".to_string(),
+                queued_submission_id: "queue-retained".to_string(),
+                queued_at_ms: 13,
+            })
+            .await?;
+        let admission = InboxAdmissionDraft {
+            event_id: target.clone(),
+            client_user_message_id: queued.client_user_message_id.clone(),
+            project_id: queued.project_id.clone(),
+            thread_id: "thread-quarantined".to_string(),
+            queued_submission_id: queued.queued_submission_id.clone(),
+            turn_id: "turn-completed-before-redaction".to_string(),
+            admitted_at_ms: 13,
+        };
+        let retained_dispatch = match state {
+            InboxDispatchState::Admitted => store.record_inbox_admitted(&admission).await?,
+            InboxDispatchState::Completed => {
+                store.record_inbox_admitted(&admission).await?;
+                store
+                    .complete_inbox_dispatch(&admission, /*completed_at_ms*/ 14)
+                    .await?
+            }
+            _ => queued,
+        };
+        let mut drafts = Vec::new();
+        for (name, destination) in [
+            ("quarantine-in-flight", &quarantined_room),
+            ("quarantine-pending", &quarantined_room),
+            ("healthy-pending", &healthy_room),
+        ] {
+            let draft = OutboxDraft {
+                logical_outbox_id: name.to_string(),
+                revision: 1,
+                txn_id: transaction_id(name, /*revision*/ 1)?,
+                room_id: destination.clone(),
+                kind: OutboxKind::Final,
+                payload: name.as_bytes().to_vec(),
+                binding_revision: 1,
+                generation: 1,
+                created_at_ms: 14,
+            };
+            store.enqueue_outbox(&draft).await?;
+            drafts.push(draft);
+        }
+        let in_flight = store
+            .claim_outbox(/*now_ms*/ 15, /*lease_ms*/ 100, /*limit*/ 1)
+            .await?
+            .pop()
+            .ok_or("in-flight")?;
+        store
+            .apply_sync_decision_v2(&commit(
+                /*expected*/ None,
+                "quarantined",
+                /*observed_at_ms*/ 21,
+                vec![mutation(
+                    event("$redact-queued")?,
+                    quarantined_room.clone(),
+                    MatrixSyncMutationBodyV2::Redaction {
+                        target_event_id: target.clone(),
+                    },
+                    /*at_ms*/ 20,
+                )?],
+            ))
+            .await?;
+        assert_eq!(
+            store.inbox_dispatch(&target).await?,
+            Some(retained_dispatch.clone())
+        );
+        assert_eq!(
+            store.begin_inbox_dispatch(&known, /*begun_at_ms*/ 22).await,
+            Err(MatrixDurableError::AccessDenied)
+        );
+        match state {
+            InboxDispatchState::Admitted => assert_eq!(
+                store
+                    .complete_inbox_dispatch(&admission, /*completed_at_ms*/ 22)
+                    .await,
+                Err(MatrixDurableError::AccessDenied)
+            ),
+            InboxDispatchState::Completed => assert_eq!(
+                store
+                    .complete_inbox_dispatch(&admission, /*completed_at_ms*/ 22)
+                    .await?,
+                retained_dispatch
+            ),
+            _ => {}
+        }
+        assert_eq!(
+            store
+                .outbox_for_txn(&drafts[1].txn_id)
+                .await?
+                .ok_or("pending")?
+                .state,
+            codex_hepta_matrix_store::OutboxState::Pending
+        );
+        let healthy_claim = store
+            .claim_outbox(/*now_ms*/ 22, /*lease_ms*/ 100, /*limit*/ 10)
+            .await?;
+        assert_eq!(
+            healthy_claim
+                .iter()
+                .map(|record| &record.room_id)
+                .collect::<Vec<_>>(),
+            vec![&healthy_room]
+        );
+        let late = OutboxDraft {
+            logical_outbox_id: "late-quarantine-output".to_string(),
+            txn_id: transaction_id("late-quarantine-output", /*revision*/ 1)?,
+            ..drafts[1].clone()
+        };
+        assert_eq!(
+            store.enqueue_outbox(&late).await,
+            Err(MatrixDurableError::AccessDenied)
+        );
+        let sent = store
+            .mark_outbox_sent(
+                &in_flight.stable_txn_id,
+                in_flight.attempts,
+                &event("$observed-prior-attempt")?,
+                /*now_ms*/ 23,
+            )
+            .await?;
+        assert_eq!(sent.state, codex_hepta_matrix_store::OutboxState::Sent);
+        let known_mutation = mutation(
+            known,
+            quarantined_room.clone(),
+            MatrixSyncMutationBodyV2::Timeline {
+                event_type: "m.room.message".to_string(),
+                payload: b"original".to_vec(),
+            },
+            /*at_ms*/ 10,
+        )?;
+        assert_eq!(
+            dispositions(
+                store
+                    .apply_sync_decision_v2(&commit(
+                        Some("quarantined"),
+                        "suppressed",
+                        /*observed_at_ms*/ 31,
+                        vec![
+                            known_mutation,
+                            mutation(
+                                event("$new-suppressed")?,
+                                quarantined_room.clone(),
+                                MatrixSyncMutationBodyV2::Timeline {
+                                    event_type: "m.room.message".to_string(),
+                                    payload: b"new sensitive payload".to_vec()
+                                },
+                                /*at_ms*/ 30
+                            )?,
+                            mutation(
+                                event("$new-healthy")?,
+                                healthy_room.clone(),
+                                MatrixSyncMutationBodyV2::Timeline {
+                                    event_type: "m.room.message".to_string(),
+                                    payload: b"healthy input".to_vec()
+                                },
+                                /*at_ms*/ 30
+                            )?,
+                        ]
+                    ))
+                    .await?
+            )?,
+            vec![
+                MatrixSyncMutationDispositionV2::Tombstoned,
+                MatrixSyncMutationDispositionV2::Tombstoned,
+                MatrixSyncMutationDispositionV2::Applied
+            ]
+        );
+        assert!(store.inbox(&event("$new-suppressed")?).await?.is_none());
+        assert_eq!(
+            store
+                .pending_inbox(/*limit*/ 10)
+                .await?
+                .iter()
+                .map(|record| &record.room_id)
+                .collect::<Vec<_>>(),
+            vec![&healthy_room]
+        );
+        store.close().await;
+        let pool = open_hostile_fixture_pool(
+            &layout(&temp, &agent_id)?
+                .matrix_root()
+                .join("matrix_1.sqlite3"),
+        )
+        .await?;
+        assert_eq!(
+            sqlx::query_scalar::<_, i64>(
+                "SELECT COUNT(*) FROM inbox_events WHERE event_id = '$new-suppressed'"
+            )
+            .fetch_one(&pool)
+            .await?,
+            0
+        );
+        assert!(
+            sqlx::query("DELETE FROM matrix_redaction_quarantines")
+                .execute(&pool)
+                .await
+                .is_err()
+        );
+        pool.close().await;
+    }
     Ok(())
 }

@@ -17,6 +17,60 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class WorkflowCommandTests(unittest.TestCase):
+    def test_plasticity_integrity_requires_the_full_real_registry_package(self):
+        workflow = (
+            ROOT / ".github/workflows/hepta-architecture-convergence.yml"
+        ).read_text()
+        self.assertIn(
+            [
+                "python3",
+                "scripts/hepta_ci_exec.py",
+                "--output",
+                "$RUNNER_TEMP/hepta-command-records/plasticity-registry-integrity.json",
+                "--minimum-tests",
+                "80",
+                "--",
+                "just",
+                "test",
+                "--locked",
+                "-p",
+                "codex-hepta-plasticity",
+                "--lib",
+            ],
+            workflow_commands(workflow),
+        )
+
+    def test_lineage_ownership_requires_real_agentd_and_six_executed_tests(self):
+        workflow = (
+            ROOT / ".github/workflows/hepta-architecture-convergence.yml"
+        ).read_text()
+        names = [
+            "plasticity_process_bootstrap::lineage_boundary_tests::v1_registry_descriptor_rejects_pinned_but_unimplemented_lineage_fields",
+            "plasticity_process_bootstrap::lineage_boundary_tests::v1_registry_descriptor_rejects_unimplemented_consumption_rollover_modes",
+            "state::plasticity::tests::final_guard_pins_running_epoch_while_owner_starts_in_starting",
+            "state::plasticity::tests::late_readiness_cannot_reopen_local_drain",
+            "state::plasticity::tests::late_readiness_cannot_reopen_local_fence",
+            "plasticity_runtime::lifetime_tests::clock_tests::unavailable_host_clock_rejects_both_proposal_kinds_without_durable_effects",
+        ]
+        expected = [
+            "python3",
+            "scripts/hepta_ci_exec.py",
+            "--output",
+            "$RUNNER_TEMP/hepta-command-records/plasticity-lineage-ownership.json",
+            "--minimum-tests",
+            "6",
+            "--",
+            "just",
+            "test",
+            "--locked",
+            "-p",
+            "codex-hepta-agentd",
+            "--lib",
+            "-E",
+            " | ".join(f"test(={name})" for name in names),
+        ]
+        self.assertIn(expected, workflow_commands(workflow))
+
     def test_only_run_scalars_are_commands(self):
         self.assertEqual(
             workflow_commands("""name: cargo test

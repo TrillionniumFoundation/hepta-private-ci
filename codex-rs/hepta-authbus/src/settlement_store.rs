@@ -6,6 +6,7 @@ use sqlx::Transaction;
 
 use crate::AuthBusAuthorityError;
 use crate::AuthBusAuthorityStore;
+use crate::IssuerPurpose;
 use crate::PolicyEffect;
 use crate::QuotaReservation;
 use crate::QuotaSnapshot;
@@ -23,6 +24,7 @@ use crate::authority_store::storage;
 use crate::authority_store::u64_bytes;
 use crate::quota_store::load_quota;
 use crate::quota_store::load_reservation;
+use crate::trust_store::load_issuer;
 
 impl AuthBusAuthorityStore {
     pub async fn mark_dispatch_attempted(
@@ -192,7 +194,31 @@ impl AuthBusAuthorityStore {
         let reservation_id = &evidence.claims.reservation_id;
         let mut reservation = load_reservation(&mut tx, reservation_id).await?;
         let mut quota = load_quota(&mut tx, &reservation.quota_key).await?;
-        let raw_digest = evidence.receipt_digest();
+        if evidence.claims.issuer_id != issuer.issuer_id
+            || evidence.claims.key_epoch != issuer.key_epoch
+        {
+            return Err(AuthBusAuthorityError::SettlementIssuerMismatch);
+        }
+        // A cached handle selects the identity, never the current verification
+        // key or revocation state. BEGIN IMMEDIATE serializes this read with
+        // issuer rotation and revocation until the settlement transaction ends.
+        let record = load_issuer(
+            &mut tx,
+            IssuerPurpose::Settlement,
+            &issuer.issuer_id,
+            issuer.key_epoch,
+        )
+        .await?;
+        let current_issuer = SettlementIssuerRegistration::from_record(&record)?;
+        let authenticated = evidence.authenticate(
+            &current_issuer,
+            &reservation.reservation_id,
+            &reservation.operation_id,
+            time.wall_time_ms,
+        )?;
+        // Exact terminal retries must pass the same current authentication,
+        // route and expiry checks as the first terminal write.
+        let raw_digest = authenticated.evidence_digest();
         if matches!(
             reservation.state,
             ReservationState::Settled | ReservationState::Released
@@ -212,12 +238,6 @@ impl AuthBusAuthorityStore {
         ) {
             return Err(AuthBusAuthorityError::InvalidTransition);
         }
-        let authenticated = evidence.authenticate(
-            issuer,
-            &reservation.reservation_id,
-            &reservation.operation_id,
-            time.wall_time_ms,
-        )?;
         if authenticated.claims().observed_at_ms < reservation.updated_at_ms {
             return Err(AuthBusAuthorityError::InvalidSettlementEvidence);
         }

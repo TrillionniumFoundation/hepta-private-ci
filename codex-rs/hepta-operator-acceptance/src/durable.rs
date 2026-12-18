@@ -1,8 +1,11 @@
 use std::fs::File;
 use std::fs::OpenOptions;
 use std::io::Read;
+#[cfg(not(windows))]
 use std::io::Seek;
+#[cfg(not(windows))]
 use std::io::SeekFrom;
+#[cfg(not(windows))]
 use std::io::Write;
 use std::path::Path;
 use std::path::PathBuf;
@@ -13,6 +16,10 @@ use sha2::Digest;
 use sha2::Sha256;
 
 use crate::AcceptanceError;
+
+#[cfg(any(windows, test))]
+#[path = "durable_publication.rs"]
+mod publication;
 
 #[cfg(windows)]
 #[path = "durable_windows.rs"]
@@ -71,10 +78,15 @@ pub(crate) fn verify_secure_directory(path: &Path, label: &str) -> Result<(), Ac
     if metadata.file_type().is_symlink() || !metadata.is_dir() {
         return Err(invalid(format!("{label} must be a real directory")));
     }
-    verify_private_mode(&metadata, label)
+    verify_private_mode(&metadata, label)?;
+    #[cfg(windows)]
+    windows::verify_directory(path)?;
+    Ok(())
 }
 
 pub(crate) fn secure_read(path: &Path, max_bytes: usize) -> Result<Vec<u8>, AcceptanceError> {
+    #[cfg(windows)]
+    windows::require_non_impersonating_thread()?;
     let mut options = OpenOptions::new();
     options.read(true);
     #[cfg(unix)]
@@ -92,6 +104,8 @@ pub(crate) fn secure_read(path: &Path, max_bytes: usize) -> Result<Vec<u8>, Acce
     if before.len() > max_bytes as u64 {
         return Err(invalid("input artifact exceeds its read bound"));
     }
+    #[cfg(all(test, windows))]
+    windows::custody_tests::before_read(path);
     let mut bytes = Vec::new();
     (&mut file)
         .take(max_bytes.saturating_add(1) as u64)
@@ -114,6 +128,8 @@ pub(crate) fn secure_read(path: &Path, max_bytes: usize) -> Result<Vec<u8>, Acce
 }
 
 pub(crate) fn secure_hash(path: &Path) -> Result<(String, u64), AcceptanceError> {
+    #[cfg(windows)]
+    windows::require_non_impersonating_thread()?;
     let mut options = OpenOptions::new();
     options.read(true);
     #[cfg(unix)]
@@ -172,6 +188,7 @@ fn sidecar_parent(path: &Path) -> Result<&Path, AcceptanceError> {
         .ok_or_else(|| invalid("sidecar artifact has no parent"))
 }
 
+#[cfg(not(windows))]
 fn write_new_file(path: &Path, bytes: &[u8]) -> Result<(), AcceptanceError> {
     let parent = sidecar_parent(path)?;
     verify_secure_directory(parent, "sidecar directory")?;
@@ -230,43 +247,36 @@ pub(crate) fn write_private_atomic_replace(
             "atomic sidecar temporary path must be a distinct sibling",
         ));
     }
-    verify_secure_directory(parent, "sidecar directory")?;
-    #[cfg(windows)]
-    let windows_parent = windows::directory_identity(parent)?;
-    if let Ok(metadata) = std::fs::symlink_metadata(path) {
-        verify_regular_metadata(&metadata, "replaced sidecar artifact")?;
-        #[cfg(windows)]
-        windows::verify_path(path, "replaced sidecar artifact")?;
-    }
     #[cfg(windows)]
     {
-        write_new_file(temporary_path, bytes)?;
-        windows::verify_directory(parent, windows_parent)?;
+        windows::write_private_atomic_replace(path, temporary_path, bytes)
     }
     #[cfg(not(windows))]
-    write_private_new(temporary_path, bytes)?;
-    let parent_before = std::fs::symlink_metadata(parent)?;
-    #[cfg(windows)]
-    let rename_result = windows::publish(temporary_path, path, /*replace*/ true);
-    #[cfg(not(windows))]
-    let rename_result = std::fs::rename(temporary_path, path);
-    if rename_result.is_err() {
-        let _ = std::fs::remove_file(temporary_path);
+    {
+        verify_secure_directory(parent, "sidecar directory")?;
+        if let Ok(metadata) = std::fs::symlink_metadata(path) {
+            verify_regular_metadata(&metadata, "replaced sidecar artifact")?;
+        }
+        write_private_new(temporary_path, bytes)?;
+        let parent_before = std::fs::symlink_metadata(parent)?;
+        let rename_result = std::fs::rename(temporary_path, path);
+        if rename_result.is_err() {
+            let _ = std::fs::remove_file(temporary_path);
+        }
+        rename_result?;
+        let parent_after = std::fs::symlink_metadata(parent)?;
+        if parent_after.file_type().is_symlink()
+            || !same_file_identity(&parent_before, &parent_after)
+        {
+            return Err(invalid("sidecar parent changed during atomic replace"));
+        }
+        let persisted = secure_read(path, bytes.len())?;
+        if persisted != bytes {
+            return Err(invalid("atomic sidecar artifact differs after persistence"));
+        }
+        File::open(parent)?.sync_all()?;
+        Ok(())
     }
-    rename_result?;
-    #[cfg(windows)]
-    windows::verify_directory(parent, windows_parent)?;
-    let parent_after = std::fs::symlink_metadata(parent)?;
-    if parent_after.file_type().is_symlink() || !same_file_identity(&parent_before, &parent_after) {
-        return Err(invalid("sidecar parent changed during atomic replace"));
-    }
-    let persisted = secure_read(path, bytes.len())?;
-    if persisted != bytes {
-        return Err(invalid("atomic sidecar artifact differs after persistence"));
-    }
-    #[cfg(not(windows))]
-    File::open(parent)?.sync_all()?;
-    Ok(())
 }
 
 pub(crate) struct SidecarLock {

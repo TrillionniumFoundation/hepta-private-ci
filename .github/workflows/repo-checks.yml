@@ -104,6 +104,12 @@ jobs:
       matrix:
         os: [ubuntu-24.04, windows-latest, xcode-27]
     steps:
+      - name: Enable Git long paths before checkout (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        working-directory: ${{ runner.temp }}
+        run: git config --global core.longpaths true
+
       - name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
@@ -113,16 +119,50 @@ jobs:
         shell: bash
         run: python -m unittest discover -s .github/scripts -p 'test_run_bazel*.py'
 
+      - name: Test native worker memory measurement on the native host
+        run: python -m unittest -v scripts.test_memory_cell_native_worker
+
       - uses: ./.github/actions/setup-ci
 
-      - uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489 # 1.96.0
+      - uses: dtolnay/rust-toolchain@7e38f4b43b4db5c8dd498af069a4f6196df1d067 # Explicit toolchain input
+        with:
+          toolchain: "1.99.0"
 
       - uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532 # v2.62.49
         with:
           tool: nextest@0.9.103
 
       - name: Test host-native state and fleet roots
+        env:
+          # Preserve TLS and package verification; avoid the observed HTTP/2 framing failure.
+          CARGO_HTTP_MULTIPLEXING: "false"
         run: just test --locked -p codex-hepta-paths
+
+      - name: Test complete native Fleet publication and revocation
+        shell: bash
+        env:
+          CARGO_HTTP_MULTIPLEXING: "false"
+          FLEET_EVIDENCE_DIR: ${{ runner.temp }}/hepta-fleet-native
+        run: |
+          set -euo pipefail
+          mkdir -p "$FLEET_EVIDENCE_DIR"
+          git diff --exit-code
+          git diff --cached --exit-code
+          git rev-parse HEAD HEAD^{tree} > "$FLEET_EVIDENCE_DIR/source.txt"
+          just test --locked -p codex-hepta-fleet --no-capture 2>&1 | tee "$FLEET_EVIDENCE_DIR/tests.log"
+          git diff --exit-code
+          git diff --cached --exit-code
+          git rev-parse HEAD HEAD^{tree} > "$FLEET_EVIDENCE_DIR/source-after.txt"
+          cmp "$FLEET_EVIDENCE_DIR/source.txt" "$FLEET_EVIDENCE_DIR/source-after.txt"
+
+      - name: Retain original native Fleet results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hepta-fleet-native-${{ matrix.os }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hepta-fleet-native
+          if-no-files-found: error
+          retention-days: 14
 
       - name: Check for a clean worktree
         if: always() && !cancelled()

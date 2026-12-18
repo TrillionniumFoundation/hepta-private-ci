@@ -50,7 +50,13 @@ use codex_hepta_compact_engine::durable_v2::CompactionTrustRoleV1;
 use codex_hepta_compact_engine::durable_v2::CompactionTrustedPrincipalV1;
 use codex_hepta_compact_engine::durable_v2::SignedCompactionTrustManifestV1;
 use codex_hepta_compact_engine::durable_v2::TrustEnrollmentV1;
+use codex_hepta_compact_engine::operational_contract::CurrentSourceUseBindingV1;
+use codex_hepta_compact_engine::operational_contract::CurrentSourceUseErrorV1;
+use codex_hepta_compact_engine::operational_contract::CurrentSourceUseFuture;
+use codex_hepta_compact_engine::operational_contract::CurrentSourceUseValidatorV1;
 use codex_hepta_contracts::AgentId;
+use codex_hepta_contracts::AuthorityClock;
+use codex_hepta_contracts::AuthorityTrustError;
 use codex_hepta_contracts::Sha256Digest;
 use codex_hepta_fleet::AgentLifecycle;
 use codex_hepta_fleet::AgentManifest;
@@ -66,6 +72,31 @@ use codex_hepta_types::StableId;
 use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
 use tempfile::TempDir;
+
+#[path = "support/cognitive_recovery_publication.rs"]
+mod recovery_publication;
+
+// This empty-selection fixture supplies its clock explicitly. Any unexpected
+// attempt to release a recovered payload fails at the source-owner boundary.
+struct FixedCompactionRecoveryClock(u64);
+
+impl AuthorityClock for FixedCompactionRecoveryClock {
+    fn now_unix_ms(&self) -> Result<u64, AuthorityTrustError> {
+        Ok(self.0)
+    }
+}
+
+struct UnavailableCompactionSourceValidator;
+
+impl CurrentSourceUseValidatorV1 for UnavailableCompactionSourceValidator {
+    fn validate_current_use<'a>(
+        &'a self,
+        _binding: &'a CurrentSourceUseBindingV1,
+        _now_unix_seconds: u64,
+    ) -> CurrentSourceUseFuture<'a> {
+        Box::pin(async { Err(CurrentSourceUseErrorV1::Unavailable) })
+    }
+}
 
 #[tokio::test]
 #[cfg(feature = "qualification-cognitive-write")]
@@ -153,10 +184,11 @@ async fn agentd_product_host_persists_queued_intent_and_fences_release()
 }
 
 #[tokio::test]
-async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
+async fn agentd_product_host_recovers_exact_cut_with_guarded_publication()
 -> Result<(), Box<dyn Error>> {
     let temp = TempDir::new()?;
     let root = temp.path().canonicalize()?;
+    let publication = recovery_publication::PublicationFixture::new(&root.join("recovery-owner"))?;
     let fleet_path = root.join("fleet");
     let fleet_root = HeptaFleetRoot::parse(fleet_path.clone())?;
     let registry = FleetRegistry::initialize(fleet_root.clone())?;
@@ -166,12 +198,16 @@ async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
     let binding = WorkspaceBinding::new(workspace.clone(), &fleet_root)?;
     let manifest = AgentManifest::new(owner.clone(), binding, ResourceBudget::local_default())?;
     let record = registry.register(manifest)?;
-    registry.compare_and_transition(&owner, 0, AgentLifecycle::Starting)?;
+    registry.compare_and_transition(
+        &owner,
+        /*expected_generation*/ 0,
+        AgentLifecycle::Starting,
+    )?;
 
     let config = AgentdConfig::load(
         fleet_path,
         owner.clone(),
-        1,
+        /*spawn_generation*/ 1,
         record.layout.home_root().to_path_buf(),
         record.layout.run_root().to_path_buf(),
         record.layout.home_root().to_path_buf(),
@@ -184,8 +220,8 @@ async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
     let authority = ProductionAuthorityLease::from_verified_parts(
         owner.clone(),
         Sha256Digest::for_bytes(b"agentd-product-recovery-test-grant"),
-        13,
-        17,
+        /*authority_epoch*/ 13,
+        /*owner_epoch*/ 17,
         now_unix_seconds()?.saturating_add(300),
         ProductionAuthorityToken::from_verified_bytes(
             b"agentd-product-recovery-test-fence".to_vec(),
@@ -214,7 +250,7 @@ async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
         authority.clone(),
         Arc::clone(&verifier),
         "agentd-product-recovery-test",
-        1,
+        /*generation*/ 1,
     )
     .await?;
     let expected = predecessor.recovery_anchor().await?;
@@ -228,13 +264,15 @@ async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
     store.close().await;
     let retained_source = fs::read(&source_path)?;
 
-    let stale = AgentdProductionWriterHost::open_with_recovery(
+    let stale = AgentdProductionWriterHost::open_with_recovery_guarded(
         &config,
         CognitiveRecoveryRequirement::ExactCurrentCut(&before_acquisition),
         authority.clone(),
         Arc::clone(&verifier),
         "agentd-product-recovery-test",
-        1,
+        /*lease_generation*/ 1,
+        &publication.owner,
+        &publication,
     )
     .await;
     let stale_error = stale.err().ok_or("pre-acquisition cut was accepted")?;
@@ -246,13 +284,46 @@ async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
     );
     assert_eq!(fs::read(&source_path)?, retained_source);
 
-    let host = AgentdProductionWriterHost::open_with_recovery(
+    publication.reject();
+    let rejected = AgentdProductionWriterHost::open_with_recovery_guarded(
+        &config,
+        CognitiveRecoveryRequirement::ExactCurrentCut(&expected),
+        authority.clone(),
+        Arc::clone(&verifier),
+        "agentd-product-recovery-test",
+        /*lease_generation*/ 1,
+        &publication.owner,
+        &publication,
+    )
+    .await;
+    let rejection = rejected
+        .err()
+        .ok_or("missing signed publication grant was accepted")?;
+    assert!(
+        rejection
+            .to_string()
+            .contains("qualification publication issuer refused")
+    );
+    assert_eq!(fs::read(&source_path)?, retained_source);
+    assert!(
+        !config
+            .identity()
+            .layout
+            .cognitive_root()
+            .join(".cognitive-active-v1")
+            .exists()
+    );
+    publication.allow();
+
+    let host = AgentdProductionWriterHost::open_with_recovery_guarded(
         &config,
         CognitiveRecoveryRequirement::ExactCurrentCut(&expected),
         authority,
         Arc::clone(&verifier),
         "agentd-product-recovery-test",
-        1,
+        /*lease_generation*/ 1,
+        &publication.owner,
+        &publication,
     )
     .await?;
     let recovered_anchor = host.writer().recovery_anchor().await?;
@@ -303,7 +374,7 @@ async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
         compaction_root.verifying_key().to_bytes(),
         &[compaction_manifest.encode()?],
         "compact:qualification:owner",
-        1,
+        /*lease_epoch*/ 1,
         compaction_now + 120,
         compaction_now,
     )
@@ -311,12 +382,18 @@ async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
     assert_eq!(compaction.owner_agent_id(), owner.as_str());
     assert_eq!(compaction.reconcile_startup(compaction_now).await?, 0);
     assert_eq!(compaction.metrics_snapshot().await.sample_count, 0);
+    let compaction_clock = FixedCompactionRecoveryClock(
+        compaction_now
+            .checked_mul(1_000)
+            .ok_or("test compaction timestamp exceeds the clock range")?,
+    );
     assert!(
         compaction
             .recover_current_checkpoint(
                 "scope:product-recovery",
                 "purpose:product-recovery",
-                compaction_now
+                &compaction_clock,
+                &UnavailableCompactionSourceValidator,
             )
             .await?
             .is_none()
@@ -485,7 +562,7 @@ async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
         .correct_with_kg(
             &access,
             &written.write.memory.id.memory_id,
-            1,
+            /*expected_revision*/ 1,
             &correction_source,
             &correction,
             &KgFactSetDraft::default(),
@@ -512,7 +589,7 @@ async fn agentd_product_host_recovers_exact_cut_into_fenced_writer_generation()
         .forget_with_kg(
             &access,
             &written.write.memory.id.memory_id,
-            2,
+            /*expected_revision*/ 2,
             &forget_source,
             &forget,
         )

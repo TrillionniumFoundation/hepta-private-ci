@@ -142,6 +142,7 @@ pub const PRODUCTION_AUTHORITY_FEATURE_ENABLED: bool =
 struct DaemonState<D: ProcessDriver> {
     registry: FleetRegistry,
     supervisor: Mutex<Supervisor<D>>,
+    runtime_modules: Mutex<crate::DurableRuntimeModuleSupervisorV1>,
     supervisor_epoch: SupervisorEpoch,
     production_grant_verifier: Option<H7H89ProductionGrantVerifier>,
     observed_faults: AtomicU64,
@@ -158,7 +159,12 @@ pub async fn run_supervisord(
     fleet_root: HeptaFleetRoot,
     cancellation: CancellationToken,
 ) -> Result<(), SupervisorError> {
-    run_supervisord_inner(fleet_root, cancellation, None).await
+    run_supervisord_inner(
+        fleet_root,
+        cancellation,
+        /*production_grant_verifier*/ None,
+    )
+    .await
 }
 
 /// Production entry point for a daemon whose trust root was pinned by an
@@ -194,8 +200,13 @@ async fn run_supervisord_inner(
     }
     let layout = registry.layout().clone();
     let _instance = SingleInstanceLock::acquire(layout.supervisor_lock())?;
-    let driver =
-        UnixProcessDriver::new(256).map_err(|error| SupervisorError::Invalid(error.to_string()))?;
+    let runtime_modules =
+        crate::DurableRuntimeModuleSupervisorV1::open(layout.runtime_module_supervisor_state())
+            .map_err(|error| {
+                SupervisorError::Invalid(format!("open runtime-module owner: {error}"))
+            })?;
+    let driver = UnixProcessDriver::new(/*log_channel_capacity*/ 256)
+        .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
     let (supervisor, recovery) = Supervisor::recover(
         registry.clone(),
         driver,
@@ -205,6 +216,7 @@ async fn run_supervisord_inner(
     let state = Arc::new(DaemonState {
         registry,
         supervisor: Mutex::new(supervisor),
+        runtime_modules: Mutex::new(runtime_modules),
         supervisor_epoch: SupervisorEpoch::new(),
         production_grant_verifier,
         observed_faults: AtomicU64::new(recovery.faults.len() as u64),
@@ -329,10 +341,10 @@ async fn serve_connection(
             write_response(
                 &mut writer,
                 error_response(
-                    0,
+                    /*request_id*/ 0,
                     "invalid_frame",
                     "request is not valid supervisord control JSON",
-                    None,
+                    /*actual*/ None,
                 ),
             )
             .await?;
@@ -344,13 +356,13 @@ async fn serve_connection(
             request.request_id,
             "unsupported_schema",
             "unsupported supervisord control schema",
-            None,
+            /*actual*/ None,
         ),
         Err(SupervisordRequestValidationError::InvalidRequest) => error_response(
             request.request_id,
             "invalid_frame",
             "request is not valid supervisord control JSON",
-            None,
+            /*actual*/ None,
         ),
         Ok(()) => SupervisordResponse {
             schema_version: SUPERVISORD_CONTROL_SCHEMA_VERSION,
@@ -385,6 +397,21 @@ async fn handle_request<D: ProcessDriver>(
     method: SupervisordMethod,
 ) -> SupervisordPayload {
     match method {
+        SupervisordMethod::RuntimeModuleSelection { module_id } => {
+            match state
+                .runtime_modules
+                .lock()
+                .await
+                .module_selection(&module_id)
+            {
+                Ok(selection) => SupervisordPayload::RuntimeModuleSelection { selection },
+                Err(_) => error_payload(
+                    "runtime_module_unavailable",
+                    "runtime module selection is unavailable",
+                    /*actual*/ None,
+                ),
+            }
+        }
         SupervisordMethod::Health => {
             let registered_agents = match state.registry.load() {
                 Ok(snapshot) => snapshot.agents.len(),
@@ -638,11 +665,9 @@ async fn handle_recovery_resolution<D: ProcessDriver>(
         unix_seconds_now(),
     ) {
         let post = agent_status_locked(&state, &supervisor, &agent_id).ok();
-        return safe_rejection(
-            error,
-            post.or(Some(actual)),
-            /*mutation_started*/ false,
-        );
+        // Recovery can fail after publishing the terminal transaction or intent.
+        // An error does not prove that no durable write occurred.
+        return safe_rejection(error, post.or(Some(actual)), /*mutation_started*/ true);
     }
     match supervisor.production_mutation_state(&agent_id) {
         Ok(state) => SupervisordPayload::ProductionMutationStatus { state },
@@ -1683,9 +1708,9 @@ mod tests {
             crate::H7H89ProductionTransition::Upgrade,
             "release-v1",
             "release-v2",
-            0,
+            /*expected_control_revision*/ 0,
             record.lifecycle.generation,
-            1,
+            /*authority_epoch*/ 1,
             crate::signed_intent::SignedIntentStatus::Queued,
         )
         .expect("signed intent");
@@ -1696,7 +1721,7 @@ mod tests {
         let daemon = tokio::spawn(run_supervisord_inner(
             fleet_root.clone(),
             cancellation.clone(),
-            None,
+            /*production_grant_verifier*/ None,
         ));
         let client =
             crate::SupervisordClient::new(registry.layout().supervisor_socket().to_path_buf())
@@ -1755,3 +1780,7 @@ mod tests {
 #[cfg(all(test, not(unix)))]
 #[path = "daemon_platform_tests.rs"]
 mod platform_tests;
+
+#[cfg(all(test, unix))]
+#[path = "daemon_signed_outcome_tests.rs"]
+mod signed_outcome_tests;

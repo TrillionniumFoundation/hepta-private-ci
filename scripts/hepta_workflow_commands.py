@@ -127,3 +127,109 @@ def verify_owner_self_tests(registries: list[dict], root: Path) -> None:
             raise ValueError(
                 f"owner workflow {registry['workflow']} must invoke {' '.join(expected)}"
             )
+
+
+def load_workflow(text: str) -> dict:
+    """Parse workflow data without YAML key coercion, duplicate keys or recursion.
+
+    Parsing is not approval of arbitrary commands. Callers separately validate
+    event, credential and runner envelopes; normal source review still applies.
+    """
+    import yaml
+
+    if len(text.encode("utf-8")) > 262144:
+        raise ValueError("workflow input exceeds 256 KiB")
+    try:
+        node = yaml.compose(text, Loader=yaml.BaseLoader)
+    except yaml.YAMLError as error:
+        raise ValueError(f"invalid workflow YAML: {error}") from error
+    budget = 16384
+    active = set()
+
+    def convert(value, depth=0):
+        nonlocal budget
+        budget -= 1
+        if budget < 0 or depth > 64 or id(value) in active:
+            raise ValueError("workflow nesting or alias expansion exceeds bounds")
+        active.add(id(value))
+        try:
+            if isinstance(value, yaml.ScalarNode):
+                if value.tag not in {
+                    "tag:yaml.org,2002:str",
+                    "tag:yaml.org,2002:null",
+                    "tag:yaml.org,2002:bool",
+                    "tag:yaml.org,2002:int",
+                }:
+                    raise ValueError("unsupported workflow scalar tag")
+                return value.value
+            if isinstance(value, yaml.SequenceNode):
+                return [convert(item, depth + 1) for item in value.value]
+            if isinstance(value, yaml.MappingNode):
+                result = {}
+                for key, item in value.value:
+                    key = convert(key, depth + 1)
+                    if not isinstance(key, str) or key in result or key == "<<":
+                        raise ValueError("duplicate or ambiguous workflow key")
+                    result[key] = convert(item, depth + 1)
+                return result
+            raise ValueError("invalid workflow node")
+        finally:
+            active.remove(id(value))
+
+    result = convert(node)
+    if not isinstance(result, dict):
+        raise ValueError("workflow must be an object")
+    return result
+
+
+def workflow_jobs(document: dict) -> dict[str, dict]:
+    """Return validated executable jobs from an already parsed workflow."""
+    jobs = document.get("jobs")
+    if not isinstance(jobs, dict) or not jobs:
+        raise ValueError("workflow jobs must be a nonempty object")
+    if any(
+        not isinstance(name, str) or not isinstance(job, dict)
+        for name, job in jobs.items()
+    ):
+        raise ValueError("workflow job entries must be named objects")
+    return jobs
+
+
+def workflow_job(document: dict, name: str) -> dict:
+    try:
+        return workflow_jobs(document)[name]
+    except KeyError as error:
+        raise ValueError(f"missing workflow job: {name}") from error
+
+
+def workflow_steps(document: dict, job_name: str) -> list[dict]:
+    steps = workflow_job(document, job_name).get("steps")
+    if (
+        not isinstance(steps, list)
+        or not steps
+        or any(not isinstance(step, dict) for step in steps)
+    ):
+        raise ValueError(f"workflow job {job_name} must contain object steps")
+    return steps
+
+
+def _unique_step(document: dict, job_name: str, key: str, value: str) -> dict:
+    matches = [
+        step for step in workflow_steps(document, job_name) if step.get(key) == value
+    ]
+    if len(matches) != 1:
+        raise ValueError(
+            f"workflow job {job_name} requires one step with {key}={value!r}"
+        )
+    return matches[0]
+
+
+def workflow_step_by_id(document: dict, job_name: str, step_id: str) -> dict:
+    return _unique_step(document, job_name, "id", step_id)
+
+
+def workflow_run(step: dict) -> str:
+    value = step.get("run")
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError("workflow step has no executable run scalar")
+    return value if value.endswith("\n") else value + "\n"

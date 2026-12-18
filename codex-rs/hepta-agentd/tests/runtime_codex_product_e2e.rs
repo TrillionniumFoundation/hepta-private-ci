@@ -127,7 +127,7 @@ async fn runtime_codex_product_caller_commits_one_authorized_terminal_turn() -> 
                 maximum_in_flight: 1,
             },
             "Return the exact phrase runtime codex e2e.".to_string(),
-            None,
+            /*context_query*/ None,
             &cancellation,
         )
         .await

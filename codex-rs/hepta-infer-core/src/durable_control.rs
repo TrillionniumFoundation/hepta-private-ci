@@ -1,5 +1,8 @@
 #![forbid(unsafe_code)]
 
+use serde::Deserialize;
+use serde::Serialize;
+
 use std::collections::BTreeMap;
 use std::error::Error as StdError;
 use std::fmt;
@@ -9,21 +12,68 @@ use std::fs::{self};
 use std::io::BufRead;
 use std::io::BufReader;
 use std::io::Read;
+use std::io::Seek;
 use std::io::Write;
+#[cfg(unix)]
+use std::path::Component;
 use std::path::Path;
 use std::path::PathBuf;
+use std::sync::Arc;
+use std::sync::atomic::AtomicU64;
+use std::sync::atomic::Ordering;
+
+use codex_hepta_types::Digest32;
+use codex_hepta_types::PhaseMetricEventV1;
+use codex_hepta_types::PhaseMetricKindV1;
+use codex_hepta_types::PhaseMetricSinkV1;
+
+#[path = "journal_checkpoint_frame.rs"]
+mod checkpoint_frame;
+#[path = "journal_checkpoint_replay.rs"]
+mod checkpoint_replay;
+#[path = "journal_maintenance.rs"]
+mod maintenance;
+
+use maintenance::compaction_path;
+use maintenance::push_image_line;
+
+const LEGACY_CHECKPOINT_PREFIX: &str = "legacy-checkpoint-v1|";
+const LEGACY_TERMINAL_HEADROOM_BYTES: u64 = 16 * 1024;
+const COMPACTION_TEMP_SUFFIX: &str = ".compact.tmp";
+
+#[path = "journal_budget_io.rs"]
+mod budget_io;
+#[path = "generation_control.rs"]
+pub mod generation;
 
 #[path = "native_capture_journal.rs"]
 pub mod capture;
+#[path = "neuron_feature_journal.rs"]
+pub mod feature;
+#[path = "neuron_feature_readback.rs"]
+mod feature_readback;
+#[path = "native_turn_material.rs"]
+pub mod material;
 #[path = "native_control.rs"]
 pub mod native;
+#[path = "neuron_control.rs"]
+pub mod neuron;
+pub use feature_readback::NeuronFeatureRecordQuery;
+
+#[cfg(feature = "qualification-owned-file-read")]
+#[path = "durable_control_observation.rs"]
+mod observation;
+#[cfg(target_os = "linux")]
+#[path = "durable_control_file.rs"]
+mod owned_file;
 
 const MAX_RECORDS: usize = 16_384;
 const MAX_JOURNAL_BYTES: u64 = 64 * 1024 * 1024;
 const MAX_JOURNAL_LINE_BYTES: usize = 8 * 1024 * 1024;
 const MAX_TOKENS: u32 = 1_000_000;
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(rename_all = "snake_case")]
 pub enum RequestState {
     Pending,
     Reserved,
@@ -71,7 +121,8 @@ impl RequestState {
     }
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(deny_unknown_fields)]
 pub struct InferenceRequest {
     pub request_id: String,
     pub principal_id: String,
@@ -82,7 +133,8 @@ pub struct InferenceRequest {
     pub semantic_digest: String,
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(deny_unknown_fields)]
 pub struct Reservation {
     pub reservation_id: String,
     pub quota_units: u64,
@@ -91,14 +143,16 @@ pub struct Reservation {
     pub valid_until_ms: u64,
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(deny_unknown_fields)]
 pub struct Assignment {
     pub worker_id: String,
     pub worker_generation: u64,
     pub assignment_digest: String,
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(deny_unknown_fields)]
 pub struct TerminalObservation {
     pub request_id: String,
     pub reservation_id: String,
@@ -113,7 +167,8 @@ pub struct TerminalObservation {
     pub usage_units: u64,
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(deny_unknown_fields)]
 pub struct RequestRecord {
     pub request: InferenceRequest,
     pub revision: u64,
@@ -135,6 +190,29 @@ pub struct ControlReceipt {
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
+pub struct JournalCompactionReceipt {
+    pub before_bytes: u64,
+    pub after_bytes: u64,
+    pub legacy_records: usize,
+    pub native_records: usize,
+    pub generation_records: usize,
+    /// Includes every retained family: legacy/native and Capture/Material/Neuron/Generation.
+    pub reserved_headroom_bytes: u64,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct JournalCapacityStatus {
+    pub journal_bytes: u64,
+    pub maximum_journal_bytes: u64,
+    /// Includes every retained family; this is not only the native slot count.
+    pub reserved_headroom_bytes: u64,
+    pub admissible_bytes: u64,
+    pub legacy_records: usize,
+    pub native_records: usize,
+    pub generation_records: usize,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
 pub enum Error {
     InvalidIdentity(&'static str),
     InvalidDigest(&'static str),
@@ -153,6 +231,7 @@ pub enum Error {
     Io(String),
     ArithmeticOverflow,
     WriterUnavailable,
+    FeatureContract,
 }
 
 impl fmt::Display for Error {
@@ -173,24 +252,137 @@ impl From<std::io::Error> for Error {
 pub struct DurableInferenceControl {
     path: PathBuf,
     file: File,
+    // Only path constructors own directory-entry replacement capability.
+    _writer_lock: Option<File>,
     records: BTreeMap<String, RequestRecord>,
     native: native::NativeJournal,
     capture: capture::NativeCaptureJournal,
+    material: material::NativeTurnMaterialJournal,
+    neuron: neuron::NeuronJournal,
+    features: feature::NeuronFeatureJournal,
+    generation: generation::GenerationJournal,
     capacity: usize,
     journal_bytes: u64,
+    // Legacy/native liabilities; the other four families retain their own reserves.
+    reserved_headroom_bytes: u64,
     poisoned: bool,
+    metrics: Option<Arc<dyn PhaseMetricSinkV1>>,
+    failed_metrics: AtomicU64,
 }
 
-#[cfg(unix)]
+#[cfg(any(unix, windows))]
 impl Drop for DurableInferenceControl {
     fn drop(&mut self) {
         // A fork can temporarily retain the open file description. Release
         // the journal lease when this owner ends, not when the last copy closes.
         let _ = self.file.unlock();
+        if let Some(writer_lock) = &self._writer_lock {
+            let _ = writer_lock.unlock();
+        }
     }
 }
 
 impl DurableInferenceControl {
+    /// Explicit production constructor: the WAL must reside in a pre-provisioned,
+    /// non-world-writable directory, with an owner-private, unaliased file.
+    ///
+    /// Callers must already control the complete directory namespace. These
+    /// checks inspect only the immediate parent and final file; they do not
+    /// verify ownership IDs or bind ancestors against concurrent replacement.
+    /// Opening may create an empty WAL before the final identity comparison.
+    ///
+    /// This is stricter than `open`, which remains available for migration,
+    /// repair and qualification. The read-only checks cannot authorize a
+    /// dispatch: the existing single-writer lock and effect owner still apply.
+    #[cfg(unix)]
+    pub fn open_production(path: impl AsRef<Path>, capacity: usize) -> Result<Self, Error> {
+        let path = path.as_ref();
+        Self::check_production_path(path)?;
+        let opened = Self::open(path, capacity)?;
+        // Reject an observed final-path mismatch after open; callers retain
+        // responsibility for preventing namespace changes throughout opening.
+        Self::check_production_path(path)?;
+        let actual = opened.file.metadata()?;
+        let on_path = fs::symlink_metadata(path)?;
+        if !actual.is_file() || !on_path.file_type().is_file() {
+            return Err(Error::InvalidIdentity("unsafe production WAL file"));
+        }
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::MetadataExt;
+            use std::os::unix::fs::PermissionsExt;
+            if actual.permissions().mode() & 0o077 != 0
+                || on_path.permissions().mode() & 0o077 != 0
+                || actual.nlink() != 1
+                || actual.dev() != on_path.dev()
+                || actual.ino() != on_path.ino()
+            {
+                return Err(Error::InvalidIdentity("unsafe production WAL inode"));
+            }
+        }
+        Ok(opened)
+    }
+
+    /// The non-Unix implementation has no audited owner-only ACL and
+    /// directory-entry durability guarantee for this constructor. This explicit
+    /// entry therefore refuses that platform; the ordinary constructor is unchanged.
+    #[cfg(not(unix))]
+    pub fn open_production(_path: impl AsRef<Path>, _capacity: usize) -> Result<Self, Error> {
+        Err(Error::InvalidIdentity(
+            "production WAL durability is unverified on this platform",
+        ))
+    }
+
+    #[cfg(unix)]
+    fn check_production_path(path: &Path) -> Result<(), Error> {
+        if !path.is_absolute()
+            || path.file_name().is_none()
+            || path
+                .components()
+                .any(|component| component == Component::ParentDir)
+        {
+            return Err(Error::InvalidIdentity(
+                "production WAL path must be absolute and free of parent traversal",
+            ));
+        }
+        let directory = path
+            .parent()
+            .ok_or(Error::InvalidIdentity("production WAL parent missing"))?;
+        let parent = fs::symlink_metadata(directory)?;
+        if !parent.is_dir() || parent.file_type().is_symlink() {
+            return Err(Error::InvalidIdentity("unsafe production WAL directory"));
+        }
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            if parent.permissions().mode() & 0o022 != 0 {
+                return Err(Error::InvalidIdentity(
+                    "production WAL directory is writable by others",
+                ));
+            }
+        }
+        match fs::symlink_metadata(path) {
+            Ok(metadata) => {
+                if !metadata.file_type().is_file() {
+                    return Err(Error::InvalidIdentity("unsafe production WAL path"));
+                }
+                #[cfg(unix)]
+                {
+                    use std::os::unix::fs::MetadataExt;
+                    use std::os::unix::fs::PermissionsExt;
+                    if metadata.permissions().mode() & 0o077 != 0 || metadata.nlink() != 1 {
+                        return Err(Error::InvalidIdentity(
+                            "production WAL file must be private",
+                        ));
+                    }
+                }
+            }
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+            Err(error) => return Err(Error::from(error)),
+        }
+        Ok(())
+    }
+
     pub fn open(path: impl AsRef<Path>, capacity: usize) -> Result<Self, Error> {
         if capacity == 0 || capacity > MAX_RECORDS {
             return Err(Error::CapacityExceeded);
@@ -206,55 +398,29 @@ impl DurableInferenceControl {
             use std::os::unix::fs::OpenOptionsExt;
             options.mode(0o600);
         }
+        #[cfg(unix)]
+        {
+            let parent = path
+                .parent()
+                .filter(|parent| !parent.as_os_str().is_empty())
+                .unwrap_or_else(|| Path::new("."));
+            File::open(parent)?.sync_all()?;
+        }
+        let mut lock_path = path.as_os_str().to_os_string();
+        lock_path.push(".writer.lock");
+        let writer_lock = options.open(PathBuf::from(lock_path))?;
+        writer_lock
+            .try_lock()
+            .map_err(|_| Error::WriterUnavailable)?;
+        // Open the data inode only after the stable ownership lock is held.
         let file = options.open(&path)?;
-        // Lock before replay: two owners must never admit from the same stale cut.
-        file.try_lock().map_err(|error| match error {
-            std::fs::TryLockError::WouldBlock => Error::WriterUnavailable,
-            std::fs::TryLockError::Error(error) => Error::from(error),
-        })?;
-        let mut records = BTreeMap::new();
-        let mut native = native::NativeJournal::default();
-        let mut capture = capture::NativeCaptureJournal::default();
-        let mut reader = BufReader::new(file.try_clone()?);
-        let mut journal_bytes = 0_u64;
-        let mut line = Vec::new();
-        loop {
-            line.clear();
-            // Bound actual reads and allocation, including files whose metadata
-            // races with open. One extra byte distinguishes EOF from overflow.
-            let remaining = MAX_JOURNAL_BYTES.saturating_sub(journal_bytes) + 1;
-            let limit = remaining.min(MAX_JOURNAL_LINE_BYTES as u64 + 1);
-            let count = (&mut reader).take(limit).read_until(b'\n', &mut line)?;
-            if count == 0 {
-                break;
-            }
-            journal_bytes += count as u64;
-            if count > MAX_JOURNAL_LINE_BYTES || journal_bytes > MAX_JOURNAL_BYTES {
-                return Err(Error::CapacityExceeded);
-            }
-            if line.pop() != Some(b'\n') {
-                return Err(Error::CorruptJournal("incomplete line"));
-            }
-            if line.last() == Some(&b'\r') {
-                line.pop();
-            }
-            let line = std::str::from_utf8(&line).map_err(|_| Error::CorruptJournal("utf8"))?;
-            if line.is_empty() {
-                continue;
-            }
-            if let Some(json) = line.strip_prefix(native::JOURNAL_PREFIX) {
-                native.replay(json)?;
-            } else if let Some(json) = line.strip_prefix(capture::JOURNAL_PREFIX) {
-                capture.replay(json, &native.records)?;
-            } else {
-                apply_event(&mut records, &decode_event(line)?, /*replay*/ true)?;
-            }
-            if records.len() + native.records.len() > capacity
-                || capture.records.len() > capacity
-                || records.keys().any(|id| native.records.contains_key(id))
-            {
-                return Err(Error::CapacityExceeded);
-            }
+        let control = Self::replay_file(file, path.clone(), capacity, Some(writer_lock))?;
+        // Preserve temporary recovery evidence when replay fails. A descriptor-only
+        // owner never enters pathname cleanup or replacement.
+        match fs::remove_file(compaction_path(&control.path)) {
+            Ok(()) => {}
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+            Err(error) => return Err(error.into()),
         }
         #[cfg(unix)]
         {
@@ -264,16 +430,108 @@ impl DurableInferenceControl {
                 .unwrap_or_else(|| Path::new("."));
             File::open(parent)?.sync_all()?;
         }
-        Ok(Self {
-            path,
+        Ok(control)
+    }
+
+    /// Replay an already opened, host-selected Linux read/append file. This method
+    /// never accesses the diagnostic pathname or its parent. The host chooses
+    /// create-new versus reopen, retains responsibility for storage identity,
+    /// and syncs the actual containing directory when creating an entry. Replay,
+    /// locking and append-sync use only the supplied descriptor. Its flags must
+    /// be readable and append-mode; the caller must not retain a writer or change
+    /// the shared descriptor flags afterwards.
+    #[cfg(target_os = "linux")]
+    pub fn open_file(file: File, path: impl AsRef<Path>, capacity: usize) -> Result<Self, Error> {
+        owned_file::validate_read_append(&file)?;
+        Self::replay_file(
             file,
+            path.as_ref().to_path_buf(),
+            capacity,
+            /*writer_lock*/ None,
+        )
+    }
+
+    fn replay_file(
+        mut file: File,
+        path: PathBuf,
+        capacity: usize,
+        writer_lock: Option<File>,
+    ) -> Result<Self, Error> {
+        if capacity == 0 || capacity > MAX_RECORDS {
+            return Err(Error::CapacityExceeded);
+        }
+        if !file.metadata()?.is_file() {
+            return Err(Error::CorruptJournal("journal is not a regular file"));
+        }
+        // Lock before replay: two owners must never admit from the same stale cut.
+        file.try_lock().map_err(|error| match error {
+            std::fs::TryLockError::WouldBlock => Error::WriterUnavailable,
+            std::fs::TryLockError::Error(error) => Error::from(error),
+        })?;
+        file.rewind()?;
+        if file.metadata()?.len() > MAX_JOURNAL_BYTES {
+            return Err(Error::CapacityExceeded);
+        }
+        let replayed = checkpoint_replay::read(
+            file.try_clone()?,
+            capacity,
+            /*capture_dependency_cut*/ false,
+        )?;
+        let reserved_headroom_bytes =
+            maintenance::required_headroom(&replayed.records, &replayed.native)?;
+        let checkpoint_replay::ReplayState {
             records,
             native,
             capture,
+            material,
+            neuron,
+            features,
+            generation,
+            journal_bytes,
+            ..
+        } = replayed;
+        Ok(Self {
+            path,
+            file,
+            _writer_lock: writer_lock,
+            records,
+            native,
+            capture,
+            material,
+            neuron,
+            features,
+            generation,
             capacity,
             journal_bytes,
+            reserved_headroom_bytes,
             poisoned: false,
+            metrics: None,
+            failed_metrics: AtomicU64::new(0),
         })
+    }
+
+    /// Evidence owns WAL telemetry persistence; attaching a sink grants no authority.
+    pub fn with_metrics_sink(mut self, sink: Arc<dyn PhaseMetricSinkV1>) -> Self {
+        self.metrics = Some(sink);
+        self
+    }
+
+    /// Strict qualification requires a healthy, non-lossy sink and a durable flush.
+    pub fn production_metrics_ready(&self) -> bool {
+        !self.poisoned
+            && self.metrics.as_ref().is_some_and(|sink| sink.healthy())
+            && self.failed_metrics.load(Ordering::Acquire) == 0
+    }
+
+    pub fn flush_production_metrics(&self) -> bool {
+        let Some(sink) = &self.metrics else {
+            return false;
+        };
+        if sink.flush().is_err() {
+            self.failed_metrics.fetch_add(1, Ordering::Release);
+            return false;
+        }
+        self.production_metrics_ready()
     }
 
     pub fn submit(
@@ -288,10 +546,18 @@ impl DurableInferenceControl {
             }
             return Err(Error::Conflict);
         }
-        if self.native.records.contains_key(&request.request_id) {
+        if self.native.records.contains_key(&request.request_id)
+            || self.neuron.records.contains_key(&request.request_id)
+            || self.generation.records.contains_key(&request.request_id)
+        {
             return Err(Error::Conflict);
         }
-        if self.records.len() + self.native.records.len() >= self.capacity {
+        if self.records.len()
+            + self.native.records.len()
+            + self.neuron.records.len()
+            + self.generation.records.len()
+            >= self.capacity
+        {
             return Err(Error::CapacityExceeded);
         }
         let event = Event::Submit(request);
@@ -307,6 +573,13 @@ impl DurableInferenceControl {
     ) -> Result<ControlReceipt, Error> {
         validate_identity(request_id, "request")?;
         validate_reservation(now_ms, &reservation)?;
+        if self
+            .neuron
+            .reservation_owners
+            .contains_key(&reservation.reservation_id)
+        {
+            return Err(Error::Conflict);
+        }
         let record = self.records.get(request_id).ok_or(Error::RequestNotFound)?;
         if record.revision != expected_revision {
             return Err(Error::StaleRevision);
@@ -387,6 +660,8 @@ impl DurableInferenceControl {
         validate_identity(request_id, "request")?;
         validate_digest(&observation_digest, "observation")?;
         validate_observation(&observation)?;
+        self.features
+            .validate_settlement(request_id, &observation)?;
         let record = self.records.get(request_id).ok_or(Error::RequestNotFound)?;
         if record.revision != expected_revision {
             return Err(Error::StaleRevision);
@@ -453,56 +728,33 @@ impl DurableInferenceControl {
         if self.poisoned {
             return Err(Error::WriterUnavailable);
         }
-        // Reject invalid transitions before durable append; a rejected command
-        // must not poison the next reopen with an invalid journal event.
-        let mut next = self.records.clone();
-        apply_event(&mut next, &event, /*replay*/ false)?;
-        let encoded = format!("{}\n", encode_event(&event));
-        self.append(&encoded)?;
+        // Validate only the affected immutable predecessor. Events have no
+        // cross-record transitions; global capacity/namespace admission remains
+        // with submit. A rejected event or uncertain append leaves every live
+        // record untouched, without cloning unrelated historical payloads.
         let request_id = event.request_id().to_string();
-        self.records = next;
-        let record = self
+        let mut staged = BTreeMap::new();
+        if let Some(previous) = self.records.get(&request_id) {
+            staged.insert(request_id.clone(), previous.clone());
+        }
+        apply_event(&mut staged, &event, /*replay*/ false)?;
+        let prepared = staged.remove(&request_id).ok_or(Error::RequestNotFound)?;
+        let result = receipt(&prepared, /*idempotent*/ false);
+        let previous_headroom = self
             .records
             .get(&request_id)
-            .ok_or(Error::RequestNotFound)?;
-        Ok(receipt(record, /*idempotent*/ false))
-    }
-
-    fn append(&mut self, encoded: &str) -> Result<(), Error> {
-        self.append_with_capture_budget(encoded, self.capture.pending_response_bytes())
-    }
-
-    fn append_with_capture_budget(
-        &mut self,
-        encoded: &str,
-        pending_response_bytes: u64,
-    ) -> Result<(), Error> {
-        if self.poisoned {
-            return Err(Error::WriterUnavailable);
-        }
-        let next_bytes = self
-            .journal_bytes
-            .checked_add(encoded.len() as u64)
-            .ok_or(Error::ArithmeticOverflow)?;
-        let required_bytes = next_bytes
-            .checked_add(pending_response_bytes)
-            .ok_or(Error::ArithmeticOverflow)?;
-        if encoded.len() > MAX_JOURNAL_LINE_BYTES || required_bytes > MAX_JOURNAL_BYTES {
-            return Err(Error::CapacityExceeded);
-        }
-        let persisted = self
-            .file
-            .write_all(encoded.as_bytes())
-            .and_then(|()| self.file.flush())
-            .and_then(|()| self.file.sync_all());
-        if let Err(error) = persisted {
-            // A partial write or failed sync has an unknown durable outcome.
-            // Keep this owner fenced until explicit inspection and reopen.
-            self.poisoned = true;
-            return Err(error.into());
-        }
-        self.journal_bytes = next_bytes;
-        Ok(())
+            .map_or(/*default*/ 0, maintenance::legacy_record_headroom);
+        let next_headroom = maintenance::legacy_record_headroom(&prepared);
+        let headroom_after = maintenance::replace_headroom(
+            self.reserved_headroom_bytes,
+            previous_headroom,
+            next_headroom,
+        )?;
+        let encoded = format!("{}\n", encode_event(&event));
+        self.append_preserving_headroom(&encoded, headroom_after)?;
+        self.records.insert(request_id, prepared);
+        self.reserved_headroom_bytes = headroom_after;
+        Ok(result)
     }
 }
 
@@ -923,3 +1175,15 @@ mod tests;
 #[cfg(test)]
 #[path = "durable_history_tests.rs"]
 mod history_tests;
+
+#[cfg(all(test, target_os = "linux"))]
+#[path = "durable_control_file_constructor_tests.rs"]
+mod owned_file_constructor_tests;
+
+#[cfg(test)]
+#[path = "durable_scaling_tests.rs"]
+mod scaling_tests;
+
+#[cfg(test)]
+#[path = "durable_metrics_panic_tests.rs"]
+mod metrics_panic_tests;

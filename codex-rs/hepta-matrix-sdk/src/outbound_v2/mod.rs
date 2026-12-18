@@ -283,6 +283,18 @@ async fn dispatch_pass<
             break;
         };
         stats.claimed += 1;
+        if claim.record().attempts > config.max_attempts {
+            // Recovery still mints an exact claim, but an exhausted earlier
+            // attempt must not consume another grant or enter the transport.
+            timed_sqlite(
+                stats,
+                store.park_exhausted_outbox_claim(claim, config.max_attempts, clock.now_ms()?),
+            )
+            .await
+            .map_err(store_error)?;
+            stats.indeterminate += 1;
+            continue;
+        }
         match admit_claim(store, transport, authorizer, claim, &clock, cancel, stats).await {
             Ok(Admission::AlreadyTerminal) => {}
             Ok(Admission::Entered(entered)) => {

@@ -371,6 +371,23 @@ if [[ -n "$default_jobs" ]]; then
   fi
 fi
 
+if [[ "$ci_config" == *-native && -n "${BAZEL_NATIVE_DISK_CACHE:-}" ]]; then
+  has_disk_cache_override=0
+  for arg in "${bazel_args[@]}"; do
+    case "$arg" in
+      --disk_cache|--disk_cache=*)
+        has_disk_cache_override=1
+        break
+        ;;
+    esac
+  done
+  if [[ $has_disk_cache_override -eq 0 ]]; then
+    # The CI config disables disk caching for remote workers. Override that
+    # setting only for the restored private native cache, after --config.
+    post_config_bazel_args+=("--disk_cache=${BAZEL_NATIVE_DISK_CACHE}")
+  fi
+fi
+
 if [[ -n "${BAZEL_REPO_CONTENTS_CACHE:-}" ]]; then
   # Windows self-hosted runners can run multiple Bazel jobs concurrently. Give
   # each job its own repo contents cache so they do not fight over the shared
@@ -492,15 +509,35 @@ run_bazel_with_startup_args \
   -- \
   "${bazel_targets[@]}" \
   2>&1 | tee "$bazel_console_log"
-bazel_status=${PIPESTATUS[0]}
+bazel_pipeline_status=("${PIPESTATUS[@]}")
+bazel_status=${bazel_pipeline_status[0]}
+bazel_console_status=${bazel_pipeline_status[1]}
 set -e
+
+# The Bazel result is primary. A failed capture must not turn a successful
+# command into complete evidence, or replace an already failed Bazel result.
+if [[ $bazel_status -eq 0 && $bazel_console_status -ne 0 ]]; then
+  bazel_status=$bazel_console_status
+fi
 
 if [[ ${bazel_status:-0} -ne 0 ]]; then
   if [[ $print_failed_bazel_action_summary -eq 1 ]]; then
-    print_bazel_action_failure_summary "$bazel_console_log"
+    set +e
+    (set -e; print_bazel_action_failure_summary "$bazel_console_log")
+    bazel_diagnostic_status=$?
+    set -e
+    if [[ $bazel_diagnostic_status -ne 0 ]]; then
+      echo "Bazel action diagnostics failed; preserving exit $bazel_status." >&2
+    fi
   fi
   if [[ $print_failed_bazel_test_logs -eq 1 ]]; then
-    print_bazel_test_log_tails "$bazel_console_log"
+    set +e
+    (set -e; print_bazel_test_log_tails "$bazel_console_log")
+    bazel_diagnostic_status=$?
+    set -e
+    if [[ $bazel_diagnostic_status -ne 0 ]]; then
+      echo "Bazel test diagnostics failed; preserving exit $bazel_status." >&2
+    fi
   fi
   exit "$bazel_status"
 fi

@@ -1,0 +1,140 @@
+{
+  "actions_artifact": {
+    "api_digest_matches_local_bytes": true,
+    "bytes": 602017,
+    "head": "4f353d9d302b610d67b583f51f14a0971937a899",
+    "id": 15433360674,
+    "run": 46531793726,
+    "sha256": "f7e3b4c315494d1b601f3be1421254055df4550f9430198d9f8ffc82d5bc6c39"
+  },
+  "allowlist": {
+    "exact_path_matching": true,
+    "hash_comments_are_enforced": false,
+    "new_git_blob": "0cc171b3f107f85304eaa9c52d491cb049e543b5",
+    "preimage_git_blob": "9375b49c2739ae9adacfefd38ded9e88bb865541"
+  },
+  "archive": {
+    "all_manifest_entries_verified": true,
+    "bytes": 602017,
+    "git_blob": "49129c2ec496f4b800d63b7f61794ce6f36c42ed",
+    "manifest_entries": 317,
+    "manifest_sha256": "f46df34aa5258b097e70b7194d86921fa8210b01a37d388e68b7aa3ef71d9326",
+    "members": 318,
+    "model_selection_or_score_recalculation": false,
+    "new_model_execution": false,
+    "path": "qualification/dense-retention-20261130/EXECUTION_RUN_46531793726.zip",
+    "sha256": "f7e3b4c315494d1b601f3be1421254055df4550f9430198d9f8ffc82d5bc6c39"
+  },
+  "evidence_files": {
+    "after.json": {
+      "bytes": 527,
+      "sha256": "98e8902614553c568f250e1420b706d346045dfa1083963f6f369c0e18fc6c99"
+    },
+    "after.log": {
+      "bytes": 10184,
+      "sha256": "660408fce5ff522258da7c1c2409aa437488ad943233666ac1f9d01d7b289db3"
+    },
+    "before.json": {
+      "bytes": 392,
+      "sha256": "64c73dfbf0537388ae3be2f2f32674fc8a95ef08e85c5f01bae6cae103ed4e01"
+    },
+    "before.log": {
+      "bytes": 10486,
+      "sha256": "878ed1a587da5f021201df42d708cdab55abae81f223728a377e8a297f1aff5b"
+    },
+    "original-job-142354566665.log.gz": {
+      "bytes": 216400,
+      "sha256": "e20fa829a281cc6ad0780ef2e407efb82c691a951d817eed2cb0d983ce62fc5b"
+    }
+  },
+  "original_failure": {
+    "base": "b738c187016371a60165fdf82ca2a57112f5082a",
+    "changed_files": 108,
+    "head": "343cbf11238db2a320bbbe7f34df92bd3614bf98",
+    "job": 142354566665,
+    "merge_checkout": "3cb6065b95e259a9e6c32ba681988b2c75173fa0",
+    "only_violation": "qualification/dense-retention-20261130/EXECUTION_RUN_46531793726.zip",
+    "run": 46558536113
+  },
+  "owner_lookup": {
+    "branch_name_searches_fully_paginated": ["blob", "allowlist"],
+    "comments": 0,
+    "current_head": "343cbf11238db2a320bbbe7f34df92bd3614bf98",
+    "exact_archive_run_allowlist_search_hits": 0,
+    "matching_existing_repair_found": false,
+    "pr": 7751,
+    "review_comments": 0
+  },
+  "parent": "343cbf11238db2a320bbbe7f34df92bd3614bf98",
+  "preparation_branch": "fix/native-cell-retention-archive-allowlist-20261201-fadf",
+  "schema": "hepta.native-cell.original-archive-allowlist-readback.v1",
+  "scientific_scope": {
+    "adoption": false,
+    "final_scoring": false,
+    "final_source_read": false,
+    "new_model_execution": false,
+    "original_archived_failures_retained": true,
+    "reward": false,
+    "training": false
+  },
+  "validation": {
+    "after": {
+      "argv": [
+        "python3",
+        "scripts/check_blob_size.py",
+        "--base",
+        "b738c187016371a60165fdf82ca2a57112f5082a",
+        "--head",
+        "343cbf11238db2a320bbbe7f34df92bd3614bf98",
+        "--max-bytes",
+        "512000",
+        "--allowlist",
+        ".github/blob-size-allowlist.txt"
+      ],
+      "cwd": "/tmp/hepta-343-blob-policy-fadf/checkout",
+      "exit_code": 0,
+      "qualification_scope": "same original 108-file proposed range; only working-tree allowlist changed; not a hosted new commit result",
+      "wall_seconds": 0.5456912539993937
+    },
+    "archive_verify_exit_code": 0,
+    "before": {
+      "argv": [
+        "python3",
+        "scripts/check_blob_size.py",
+        "--base",
+        "b738c187016371a60165fdf82ca2a57112f5082a",
+        "--head",
+        "343cbf11238db2a320bbbe7f34df92bd3614bf98",
+        "--max-bytes",
+        "512000",
+        "--allowlist",
+        ".github/blob-size-allowlist.txt"
+      ],
+      "cwd": "/tmp/hepta-343-blob-policy-fadf/checkout",
+      "exit_code": 1,
+      "wall_seconds": 0.5601715120001245
+    },
+    "changed_policy_paths": [
+      "qualification/dense-retention-20261130/EXECUTION_RUN_46531793726.zip"
+    ],
+    "prior_policy_paths_removed": [],
+    "threshold_bytes": 512000,
+    "unchanged_sources": {
+      ".github/workflows/blob-size-policy.yml": {
+        "bytes": 1682,
+        "git_blob": "60de74f581a2fa4f2b504f375bff39942fc2d499",
+        "sha256": "f0860d9723edf6d6a0a701bac787582c7998fd920eb91b23de4288b30ac5a53a"
+      },
+      "qualification/dense-retention-20261130/EXECUTION_RUN_46531793726.zip": {
+        "bytes": 602017,
+        "git_blob": "49129c2ec496f4b800d63b7f61794ce6f36c42ed",
+        "sha256": "f7e3b4c315494d1b601f3be1421254055df4550f9430198d9f8ffc82d5bc6c39"
+      },
+      "scripts/check_blob_size.py": {
+        "bytes": 5340,
+        "git_blob": "b63e1d19f0cba28e7954bc41d3800d3f967b6c9b",
+        "sha256": "a6a66ffc6c1fe7f52092c96e746725de38a7ea8a2bb4d7fd7f4c825b778c14c9"
+      }
+    }
+  }
+}

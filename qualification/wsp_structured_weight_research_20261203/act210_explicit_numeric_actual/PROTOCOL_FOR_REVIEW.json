@@ -1,0 +1,737 @@
+{
+  "budgets": {
+    "child_CPU_seconds": 30,
+    "child_RLIMIT_CPU_hard": 31,
+    "child_RLIMIT_CPU_soft": 30,
+    "child_emergency_wall_alarm": 65,
+    "child_wall_seconds": 60,
+    "cleanup_wall_seconds": 5,
+    "owner_combined_CPU_seconds": 40,
+    "owner_wall_seconds": 90
+  },
+  "comparison_evidence": {
+    "RAW_qualified_Torch_intermediate_words_diagnostic_only": 21798,
+    "complete_difference_arrays": [
+      "signed exact delta in units2^-149",
+      "XOR per word",
+      "monotone-encoding ULP distance per word"
+    ],
+    "no_claim_Torch_bitwise_equivalence": true,
+    "old_RAW_COMPACT_control_words": 168,
+    "zero_encoding_ULP_convention": "-0 and +0 one representation step; exact arithmetic difference zero."
+  },
+  "complete_original_features_revalidated_on_cloud": false,
+  "constant_controls": {
+    "ALWAYS_ACT": {
+      "actions": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "extra_forward_rows": 0
+    },
+    "ALWAYS_ESCALATE": {
+      "actions": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "extra_forward_rows": 0
+    }
+  },
+  "cost_accounting": {
+    "all_backend_source_input_output_hashes_and_archives_before_snapshot": true,
+    "child_launch_to_reap_wall_acceptance_seconds": 60,
+    "complete_CPU": "RUSAGE_CHILDREN waited direct child + entire owner RUSAGE_SELF; child<=30 and sum<=40.",
+    "complete_wall": "Owner module entry through all substantive archive/hash checks <=90.",
+    "guard_CPU_seconds": 29.5,
+    "guard_wall_seconds": 59.5,
+    "original_cache_backbone_cost_not_erased": true,
+    "post_child_asynchronous_wall_watchdog": false,
+    "preparation_byte_binding_CPU_seconds_before_receipt": 0.394903876,
+    "preparation_byte_binding_wall_seconds_before_receipt": 0.3954459000015049,
+    "preparation_numbers_are_not_complete_external_waited_cost": true,
+    "prior_preparation_and_unknown_provider_costs_separate": true,
+    "snapshot_exclusions": [
+      "final small owner receipt serialize/write/readback",
+      "print",
+      "exit"
+    ]
+  },
+  "data": {
+    "COMPACT_rows": 42,
+    "RAW_rows": 42,
+    "TRAIN_rows": 32,
+    "additional_old_evidence_exposure": "Complete previous study RESULT and JOURNAL are copied for source/identity/target validation. Their other arm outcomes are not used by any formula or selector.",
+    "all_rows_previously_consumed": true,
+    "fresh128_rows_accessed": 0,
+    "fresh_rows": 0,
+    "full_checkpoint_loaded_or_rehashed_here": false,
+    "full_original_feature_containers_rehashed_here": false,
+    "identical_order_required": true,
+    "old_historical_rows": 10,
+    "original_backbone_rows_executed_here": 0,
+    "upstream_caches_used": "RAW FEATURE001..042 and COMPACT FEATURE059..100 no-grad singletons, before old twelve-arm updates"
+  },
+  "existing_cube_reuse": {
+    "K1": 1546,
+    "K2": 644,
+    "actual_points_epsG": 1,
+    "byte_binding": {
+      "bytes": 7019,
+      "sha256": "2dafaac1f4d5c6694706afd4d0479697ed7fe82588cc485d89ee60ed6bfa5817"
+    },
+    "cannot_override_control_rejection": true,
+    "fixed_last_input_word": "e1e0e03c = original F32 representation of 7/255",
+    "new_cube_or_norm_recomputations": 0,
+    "only_variant": "RAW_ORIGINAL",
+    "opaque_backend_implementation_formally_certified": false,
+    "prior_actual_result": {
+      "bytes": 20901,
+      "sha256": "245169cc173d292c29a73b667480aa2f140e84de21af9095ea24933b46ccb0f1"
+    },
+    "requires_finite_declared_RNE32_expression_semantics": true
+  },
+  "expected_common_counts": {
+    "control_comparison_words": 168,
+    "control_rows_completed": 84,
+    "decision_constant_baseline_rows": 84,
+    "qualified_reference_comparison_words": 21798,
+    "scale_formula_calls": 2,
+    "variant_input_rows_sealed": 210
+  },
+  "expected_per_row_counts": {
+    "F32_add_array_calls": 28,
+    "F32_add_elements_including_padding": 262977,
+    "F32_multiply_array_calls": 7,
+    "F32_multiply_elements": 198978,
+    "balanced_reduction_levels": 24,
+    "erf64_calls": 256,
+    "finite_intermediate_array_checks": 36
+  },
+  "expected_zero_counts": [
+    "backbone_rows",
+    "NN_backward",
+    "optimizer_steps",
+    "parameter_edits",
+    "evaluated_scale_grid_points",
+    "new_ACT_outputs_read_before_program_commit",
+    "new_exact_cube_or_norm_recomputations"
+  ],
+  "gain_formula": {
+    "B": "N*2^298",
+    "N": 24576,
+    "S": "sum n_i^2 over 32*768 TRAIN pooled coordinates only",
+    "alpha": "2^-k",
+    "evaluated_scale_sweep": false,
+    "head_calls_by_formula": 0,
+    "k": "0 if S=0, otherwise ceil(bit_length(floor((S-1)/B))/2)",
+    "labels_accessed_by_formula": 0,
+    "maximum_k": 128,
+    "required_minimality": "k=0 or S>B*2^(2(k-1))",
+    "required_upper": "S<=B*2^(2k)",
+    "rounding": "exact integer RN-even-F32, compared coordinatewise with independent F64 ldexp + F32 storage",
+    "stored_F32_value": "signed integer n times 2^-149"
+  },
+  "history": [
+    {
+      "decision": "Independent explicit numerical profile;84 controls before126;0 edits/cloud/install.",
+      "phase": "parent_request"
+    },
+    {
+      "decision": "Actual-point GELU eps1 proof; existing RAW cube reused conditionally without336 re-evaluation.",
+      "phase": "pure_math"
+    },
+    {
+      "decision": "Full target/program/matrix reports and finite costs bound; measured launch-to-reap60wall gate; no scientific values or method changed.",
+      "phase": "pre_execution_static_receipt_fix"
+    }
+  ],
+  "hypothetical_weight_compiler": {
+    "COMPACT_has_proved_fixed_linear_weight_map": false,
+    "current_final_layer_P64_rank1_implements_arbitrary_W1_changes": false,
+    "dense_weight_larger_rank_and_current_rank1_approximation_are_distinct_domains": true,
+    "executed_parameter_assignments": 0,
+    "formats": [
+      "F16",
+      "F32"
+    ],
+    "gains": [
+      "RAW_TRAIN_RMS",
+      "COMPACT_TRAIN_RMS"
+    ],
+    "pooled_coefficients_per_format_gain": 196608,
+    "rounding_report_only_if_controls_pass": true,
+    "theory": "W1(Dx)=(W1D)x; same stored F32 product words only under exact input/weight scaling, compatible signed zeros, finite expressions and unchanged reduction."
+  },
+  "input_pins": {
+    "BASE_STATE_INVENTORY.json": {
+      "bytes": 19191,
+      "sha256": "3cbe6ff1213a16afe8fc29449d363dbfb4fb0dc9d06ea84e09b0f3bd22512a8e"
+    },
+    "CACHE_BINDINGS_PRIVATE.json": {
+      "bytes": 140670,
+      "sha256": "6f549c62d54f372118917a118cb3f36c6933db93ed07a58305f881337366614d"
+    },
+    "COMPACT_INPUT772.f32le": {
+      "bytes": 129696,
+      "sha256": "72a9d2685947e6477242eee76a1e26953254a5a67d04e21c4d53cfeec0eb13fa"
+    },
+    "COMPACT_OLD_ACT2.f32le": {
+      "bytes": 336,
+      "sha256": "b4175a633b716aa3e9e7e5992f9d6f665c166609bad3d47e27335aa4d939895d"
+    },
+    "COMPACT_OLD_PRICE7.f32le": {
+      "bytes": 1176,
+      "sha256": "fe4aa1e8de49e3c9a0243c84d01b825aeefa6141dc7053ca9235b5cf0e8cd6d0"
+    },
+    "JOURNAL.jsonl": {
+      "bytes": 709129,
+      "sha256": "486439fecc0e6fbf1ac6f3e1983e55a83c8ecc850b0f28b6aa0d37435911280f"
+    },
+    "MODEL_HEAD_SLICE_METADATA.private.json": {
+      "bytes": 2891,
+      "sha256": "27d06fd326ad6531f51606009930ec4e9d560956bab97510bee57d7820680e45"
+    },
+    "OLD_ARTIFACT_MEMBERS.json": {
+      "bytes": 24336,
+      "sha256": "30866573948cbe678479f079141285ddcf7e025552680d093e6b17bf88421b0c"
+    },
+    "OLD_PROTOCOL_v2.json": {
+      "bytes": 44041,
+      "sha256": "1d6de3483f87c09052a254f5ea298c17b89c9abfb74795335cbc909900b54a9b"
+    },
+    "OLD_RESULT.private.json": {
+      "bytes": 633155,
+      "sha256": "8af319ba1edfeec7ddc51482b9744e5a8c68af02837d33351e37b6ec71b4564d"
+    },
+    "PREPARATION_RECEIPT.json": {
+      "bytes": 5393,
+      "sha256": "ef48004c655dbf10ab6ce70e9a56db586c159774cc04c3f31b5dc7a0460915e2"
+    },
+    "QUALIFIED_BASE_ACT2.f32le": {
+      "bytes": 336,
+      "sha256": "ef09a6a6e291ac6a04a60a3d554aa29d5dc90bac3ba29fd2ae67bcb1fd1863fa"
+    },
+    "QUALIFIED_CAPTURE_RESULT.private.json": {
+      "bytes": 14805,
+      "sha256": "b597f8bc689bf8c2e7c46b25b19059418f4b354a8ba5da3d8f8bb59e46a925d4"
+    },
+    "QUALIFIED_CURRENT_ACT2.f32le": {
+      "bytes": 336,
+      "sha256": "9e9dae02552935f3d4c36890a7985b49234f3aba1bb5d7d02b27402f2a91ec2f"
+    },
+    "QUALIFIED_H256.f32le": {
+      "bytes": 43008,
+      "sha256": "1afb89003cf698db3a5a875c18f2db77c5108ae177ac3bd507c6d7152cd3b3a9"
+    },
+    "QUALIFIED_INNER1.f32le": {
+      "bytes": 168,
+      "sha256": "612409c018a15c99813e913677d341bb322bd0bca9f6bfd643c735bcb7a036c6"
+    },
+    "QUALIFIED_INPUT772.f32le": {
+      "bytes": 129696,
+      "sha256": "ca4691a57c7a6493abe2f44816aac4ba45abac27e447e4d338394b1fe2cbd4ed"
+    },
+    "QUALIFIED_ORIGINAL_SAVED_ACT2.f32le": {
+      "bytes": 336,
+      "sha256": "52859a70be6ac54fbc58d856542111f9959b787134edf4ae1a5f60b35d19b11d"
+    },
+    "QUALIFIED_OUTER2.f32le": {
+      "bytes": 336,
+      "sha256": "f53d0450dc3430e901247778215dbd61e2067d70ff0d667b184f29d13d7ea886"
+    },
+    "QUALIFIED_Z256.f32le": {
+      "bytes": 43008,
+      "sha256": "7c21a2c1765596b258805f0593fb926c68c76219bf9e9aa818cb14080ad7d906"
+    },
+    "RAW_INPUT772.f32le": {
+      "bytes": 129696,
+      "sha256": "ca4691a57c7a6493abe2f44816aac4ba45abac27e447e4d338394b1fe2cbd4ed"
+    },
+    "RAW_OLD_ACT2.f32le": {
+      "bytes": 336,
+      "sha256": "52859a70be6ac54fbc58d856542111f9959b787134edf4ae1a5f60b35d19b11d"
+    },
+    "RAW_OLD_PRICE7.f32le": {
+      "bytes": 1176,
+      "sha256": "08c523a029ab4950b51080a054b61c3addf7ec23b89c2276132893c741daa88a"
+    },
+    "ROOT_CAPTURE_INPUT_OUTPUT_IDENTITY.json": {
+      "bytes": 506,
+      "sha256": "f6c46ca5fa4517c5e5adc2ef31c2662e07f2c9c6ebd3b31dce5b913fc7d104e4"
+    },
+    "SPLIT.private.json": {
+      "bytes": 3018,
+      "sha256": "5abce79b698f3a20594133d4ff6ca658615553f45c30c2e1017c433448b3cb2b"
+    },
+    "actual_act_head.safetensors": {
+      "bytes": 397208,
+      "sha256": "e8ccde9e74a53e82d4200d6baee49944e25581ce22185f69c9f7e946dc1f4617"
+    },
+    "current_adapter.safetensors": {
+      "bytes": 9988,
+      "sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0"
+    },
+    "old_cached_features.py": {
+      "bytes": 9865,
+      "sha256": "89f20ac9f4bc97e6fb43da468417112868038420d167ed2063fa492112112366"
+    },
+    "old_study.py": {
+      "bytes": 17971,
+      "sha256": "5a358139c2c5b94e4f4d7adc142a5e43d0ef2fa56c14ebcb1bef3a7e0e3d9a03"
+    },
+    "original_model.py": {
+      "bytes": 11087,
+      "sha256": "64bfa801f4d98c795f64d76fedea70c377b5b9225a26d73c426893e5338be29d"
+    },
+    "resident_model.py": {
+      "bytes": 4248,
+      "sha256": "5d4c0dc65fd5b765f4f01e949220854a352ef5cb2e984e5551d2470ec4f34cdb"
+    },
+    "upstream_laya_common.py": {
+      "bytes": 49542,
+      "sha256": "09367ede4c900fba2116e3dfdfe857dce63aa717e773b63f91051a1bc1191e7f"
+    }
+  },
+  "limitations": [
+    "Seen-data representation diagnostic; not future-market generalization or NDU evidence.",
+    "Constant downscaling is unsupervised TRAIN data-dependent preprocessing, not weights-only.",
+    "Equivalent nonzero W1 pooled-block modification leaves existing final-layer P64 rank-one permission domain.",
+    "Real-valued W1 equivalence does not imply identical F16/F32 operation paths.",
+    "Named backend hashes and scalar probes do not prove the entire numerical library.",
+    "Old cached encoder cost is not erased by reuse.",
+    "This new numerical profile is not the original unresolved Kaggle task.",
+    "Control tolerance establishes fixed finite-data admission only, not deployment equivalence.",
+    "No actual weight modification or proven rank1 compiler is executed.",
+    "Constant ESCALATE is a required zero-forward comparator."
+  ],
+  "metrics": [
+    "all210 per-row logits, actions, raw-answer correctness, exact half-unit costs, descriptive correctness NLL, margin, input/hidden scales and preactivation signs",
+    "all30 private intermediate arrays and5 exact input matrices",
+    "TRAIN / OLD_HISTORICAL / ALL_SEEN exact total and mean cost, coverage, wrong acceptance, correct accepts and accepted accuracy; null accuracy at zero coverage",
+    "strictly beat vs tie always-ESCALATE; flag all-ESCALATE is not discriminative improvement",
+    "all controls, failed gates, sources and costs",
+    "all fixed control differences and rejection gates",
+    "all actual pointwise GELU conditions, separately from global backend assumptions"
+  ],
+  "model": {
+    "adapter_support": {
+      "hidden_columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63
+      ],
+      "rank": 1,
+      "rows": [
+        0,
+        1
+      ]
+    },
+    "current_adapter": {
+      "bytes": 9988,
+      "sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0"
+    },
+    "head_slice": {
+      "bytes": 397208,
+      "sha256": "e8ccde9e74a53e82d4200d6baee49944e25581ce22185f69c9f7e946dc1f4617"
+    },
+    "old_base_id": "24a87544b623b73d2a94e8e7110c7e640e1b1d88f15f234540ef252a4ed29af7",
+    "old_base_id_is_whole_file_sha256": false,
+    "original_ACT_shape": [
+      772,
+      256,
+      2
+    ],
+    "original_full_file_size": 643835514,
+    "parameters_assigned_or_trained": false,
+    "source_slice_interval": [
+      17512,
+      414328
+    ],
+    "source_slice_payload_bytes": 396816
+  },
+  "numerical_profile": {
+    "GELU": "t=R32(z*k); e=R32(math.erf(F64(t))); h=R32(R32(z*0.5)*R32(1+e)); k=0x3f3504f3.",
+    "GELU_global_error_or_correct_rounding_proof": false,
+    "base_storage": "Original F16 widened exactly to F32; original F32 A/B unchanged.",
+    "data_independent_scalar_probe_operations": 4,
+    "formal_backend_IEEE_conformance_proved": false,
+    "identity": {
+      "bytes": 2076,
+      "sha256": "5e4a451047499939e9bef1c8ac98ff6a902ea035eea22351ed82bc62c6156102"
+    },
+    "linear": "Each F32 product materialized; right-pad positive zero to least power of two; fixed adjacent pairwise F32 add tree; bias last.",
+    "named_files_complete_dynamic_dependency_closure": false,
+    "network_order": "W1 -> GELU -> base W2; A*h[:64], B*inner, current=base+outer; no re-factorization.",
+    "new_installs_downloads_Torch_imports": 0,
+    "no_dot_matmul_einsum_BLAS_or_sum_reduction": true,
+    "operator_id": "hepta.act.explicit-eager-f32-pair-tree-erf64-cast.v1",
+    "original_Torch_profile_inherited": false,
+    "rounding_mode": "FE_TONEAREST checked before and after science"
+  },
+  "output": "/tmp/wsp-20a6-literature-recovery/act_explicit_numeric_v1/actual_v1",
+  "owner_contract": "PINNED_SOURCE_AUDITED_SINGLE_WAITED_CHILD_NOT_ARBITRARY_DESCENDANT_CONTAINMENT",
+  "owner_output": "/tmp/wsp-20a6-literature-recovery/act_explicit_numeric_v1/owner_actual_v1",
+  "owner_receipt_checks": [
+    "complete branch status/row/operator counts",
+    "whole source/protocol/result/childcost pins and finite nonnegative cost fields",
+    "all54 or76 files named and hashed",
+    "all six arrays per variant complete",
+    "fixed row order and every input/output row SHA",
+    "stored actions and proxy costs",
+    "target correctness bits and program authority",
+    "hypothetical matrix gain/format/count bindings",
+    "source and input bytes still unchanged",
+    "one child cleanly reaped",
+    "all complete budgets"
+  ],
+  "owner_scope": {
+    "bytes": 1401,
+    "sha256": "3cb6c29a9ed812e7b003d8f9e652c2041e983885556205981d3d9f23ddf31386"
+  },
+  "parent_authority": "Preparation requested by root. Execution requires reviewed status freeze; original UNKNOWN cloud request is untouched.",
+  "point_GELU_bridge": {
+    "comparison_arithmetic": "Exact F32 dyadic integer coefficients; no rounded F32 subtraction.",
+    "scope": "Only the actual stored z/h execution points. Not a global math.erf/NumPy/cube proof.",
+    "theorem": "For all finite real z, |realGELU(z)-ReLU(z)|<1/2; actual paired |h-ReLU(z)|<=1/2 gives |h-realGELU(z)|<1."
+  },
+  "preparation_provenance": {
+    "AST_only_review": {
+      "bytes": 2952,
+      "sha256": "20af16c6f0262662aee2b2ffaeb3268b6c0c18e0592ed221d85466f5f020c530"
+    },
+    "existing_environment_scan": "Only explicitly known paths checked; no matching installed Torch found there. No global absence claim.",
+    "helper_extraction": {
+      "bytes": 2923,
+      "sha256": "cc31afd845e67ce16180f35d741c0bec10a5dded73046226c9c89c5c3f0b5919"
+    },
+    "old_protocol": {
+      "bytes": 18910,
+      "sha256": "9ef33dd02f53297cc902b7b3139d716691500db3369c320ee634d531544feeed"
+    },
+    "original_preparation": {
+      "plan": {
+        "bytes": 6719,
+        "sha256": "5a7b63493f077df6c51c6edcd4d571d351244e6e394a000699a09470a5a76c54"
+      },
+      "receipt": {
+        "bytes": 5393,
+        "sha256": "ef48004c655dbf10ab6ce70e9a56db586c159774cc04c3f31b5dc7a0460915e2"
+      },
+      "scientific_operations_in_preparation": 0,
+      "staging_only": "Whole original SHA/layout validation, finite-word checks, original slice receipt validation, and exact byte copying; no gains, target derivation or NN."
+    },
+    "original_unknown_ACT_cloud_request": "Retained UNKNOWN, not resubmitted or resumed by this experiment.",
+    "other_owner_Colab_unresolved_request": "Ownership established as another named NDU study; no ledger write/reconcile/takeover.",
+    "prior_private_git_implicit_fetch_auto_review_rejection": "Retained; no retry/alternate fetch. Local original archive supplied by root instead."
+  },
+  "purpose": "One fixed existing-data representation mechanism diagnostic under a new explicit NumPy numerical profile. No actual parameter edits.",
+  "schema": "hepta.laya.act.independent-explicit-numeric-profile.protocol.v1",
+  "scientific_executions_started": 0,
+  "selection": "NONE. Both gains are fixed TRAIN-only exact RMS formulas. No threshold/scale/variant winner is selected from outputs.",
+  "source_pins": {
+    "BACKEND_PROFILE.json": {
+      "bytes": 2076,
+      "sha256": "5e4a451047499939e9bef1c8ac98ff6a902ea035eea22351ed82bc62c6156102"
+    },
+    "CUBE_REUSE_BYTE_BINDING.json": {
+      "bytes": 7019,
+      "sha256": "2dafaac1f4d5c6694706afd4d0479697ed7fe82588cc485d89ee60ed6bfa5817"
+    },
+    "HELPER_EXTRACTION.json": {
+      "bytes": 2923,
+      "sha256": "cc31afd845e67ce16180f35d741c0bec10a5dded73046226c9c89c5c3f0b5919"
+    },
+    "METHOD_ZH.md": {
+      "bytes": 10945,
+      "sha256": "273834a7931c141ba4282099ec0873eee6ec4ab5634cfa74ed1a1fce2b06f451"
+    },
+    "PRE_EXECUTION_RECEIPT_BINDING.diff": {
+      "bytes": 7929,
+      "sha256": "d7d1fe22bf2de051c71bbef1fd0cb08f9ad7a22c3ff7e0a292142510bd7098bb"
+    },
+    "PRE_EXECUTION_STATIC_CHECK.json": {
+      "bytes": 2952,
+      "sha256": "20af16c6f0262662aee2b2ffaeb3268b6c0c18e0592ed221d85466f5f020c530"
+    },
+    "SINGLE_CHILD_SCOPE.json": {
+      "bytes": 1401,
+      "sha256": "3cb6c29a9ed812e7b003d8f9e652c2041e983885556205981d3d9f23ddf31386"
+    },
+    "bindings.py": {
+      "bytes": 17615,
+      "sha256": "c9d9b4979da66d74e05af9440e7762f3bcf052eb96d0d28041c574bd973bd15f"
+    },
+    "diagnose.py": {
+      "bytes": 24833,
+      "sha256": "d03f967a4730d6738690f7f483db5fc7fa61217917f1baaaa9f17565d1db264e"
+    },
+    "format_words.py": {
+      "bytes": 9139,
+      "sha256": "bcc273b675ecd7a365a89706aabb945a4854a4db91482be0a5aa10e5adc67c06"
+    },
+    "numeric_head.py": {
+      "bytes": 6787,
+      "sha256": "3217e4404500589551c201f7cabb1666acb589320d74f702dfc099b5b18d88ff"
+    },
+    "prepare_cube_binding.py": {
+      "bytes": 3751,
+      "sha256": "bb92152d06f8a8d545a6c5818597535db64798ea73c1eea43085b1809163f357"
+    },
+    "prepare_inputs.py": {
+      "bytes": 9126,
+      "sha256": "b0519f5698b265da81c06503510126d281495560a4a5eb9073fa0ca00688c679"
+    },
+    "prepare_review_package.py": {
+      "bytes": 16667,
+      "sha256": "faf9a54b0f3f05c248a8513f655d355a1a00e514562d430b5aa8c8ec1985209b"
+    },
+    "reference/CUBE_ACTUAL_RESULT.json": {
+      "bytes": 20901,
+      "sha256": "245169cc173d292c29a73b667480aa2f140e84de21af9095ea24933b46ccb0f1"
+    },
+    "reference/CUBE_PUBLIC_RESULT.json": {
+      "bytes": 2754,
+      "sha256": "69dcbebe90d44f924ce076462cd0535738b873d0daeb3079e707b769892347f8"
+    },
+    "reference/ORIGINAL_TORCH_DIAGNOSE.py": {
+      "bytes": 38835,
+      "sha256": "144f82997954b2e13fb013ab57ee20ba8573675f98bc42007ac61419a9d525b5"
+    },
+    "reference/ORIGINAL_TORCH_PROTOCOL_FROZEN.json": {
+      "bytes": 18910,
+      "sha256": "9ef33dd02f53297cc902b7b3139d716691500db3369c320ee634d531544feeed"
+    },
+    "run_once.py": {
+      "bytes": 18889,
+      "sha256": "23358064e81d6ffd67243dffc1412dad50af1fb86937b84f5cf2ac6f3f15f01c"
+    }
+  },
+  "staging": {
+    "all210_positive_point_status": "COMPLETE_210_EXPLICIT_PROFILE_DIAGNOSTIC",
+    "all210_with_point_failure_status": "COMPLETE_210_POINT_BOUND_REJECTED",
+    "all_failures_and_partial_outputs_retained": true,
+    "all_five_complete_input_matrices_committed_before_first_new_head_output": true,
+    "automatic_retries": 0,
+    "control_all42_first_index_argmax_equal_each": true,
+    "control_each_stored_z_h_point": "finite paired F32 words with exact |h-ReLU(z)|<=1/2",
+    "control_logit_absolute_limit": "2^-10 exact, delta in units2^-149 <=2^139",
+    "control_negative_status": "COMPLETE_CONTROL_REJECTED_AFTER84",
+    "control_relative_tolerance": 0,
+    "finish_both_control_variants_before_difference_gate": true,
+    "first_stage_rows": 84,
+    "first_stage_variants": [
+      "RAW_ORIGINAL",
+      "COMPACT_ORIGINAL"
+    ],
+    "immediate_exception_cases": [
+      "identity/profile failure",
+      "nonfinite arithmetic",
+      "budget limit",
+      "artifact binding failure"
+    ],
+    "negative_control_remaining_forward_rows": 0,
+    "second_stage_only_if_all_control_gates_pass": true,
+    "second_stage_rows": 126,
+    "second_stage_variants": [
+      "COMPACT_POOLED_RAW_CONFIDENCE",
+      "RAW_TRAIN_RMS_POWER2",
+      "COMPACT_TRAIN_RMS_POWER2_RAW_CONFIDENCE"
+    ],
+    "threshold_relaxations": 0
+  },
+  "status": "FOR_PARENT_REVIEW_NOT_AUTHORIZED_TO_EXECUTE",
+  "target": {
+    "authority": "ORIGINAL_CURRENT_RAW_R0_KEEP_COST_AND_PRICE_RECEIPT",
+    "correctness": "y=(original R0_KEEP action_cost_by_row == 0), after all original choices are proven ACT",
+    "cost": {
+      "ACT_correct": 0,
+      "ACT_wrong": 3,
+      "ESCALATE": "1/2"
+    },
+    "financial_return_or_NDU": false,
+    "identity_checks": [
+      "R0_KEEP current adapter full file pin matches",
+      "all42 old choices are ACT and costs in {0,3}",
+      "old RAW PRICE/ACT JSON values pack exactly to original F32 cache bytes",
+      "correctness totals match original32/10 metrics",
+      "row identities/order equal original split and cache"
+    ],
+    "not_COMPACT_answer_target": true,
+    "not_frozen_parent_target": true
+  },
+  "variant_inputs": {
+    "COMPACT_ORIGINAL": {
+      "confidence": "COMPACT",
+      "k": 0,
+      "pooled": "COMPACT"
+    },
+    "COMPACT_POOLED_RAW_CONFIDENCE": {
+      "confidence": "RAW",
+      "k": 0,
+      "pooled": "COMPACT"
+    },
+    "COMPACT_TRAIN_RMS_POWER2_RAW_CONFIDENCE": {
+      "confidence": "RAW",
+      "k": "TRAIN-only k_COMPACT",
+      "pooled": "COMPACT"
+    },
+    "RAW_ORIGINAL": {
+      "confidence": "RAW",
+      "k": 0,
+      "pooled": "RAW"
+    },
+    "RAW_TRAIN_RMS_POWER2": {
+      "confidence": "RAW",
+      "k": "TRAIN-only k_RAW",
+      "pooled": "RAW"
+    }
+  },
+  "variants": [
+    "RAW_ORIGINAL",
+    "COMPACT_ORIGINAL",
+    "COMPACT_POOLED_RAW_CONFIDENCE",
+    "RAW_TRAIN_RMS_POWER2",
+    "COMPACT_TRAIN_RMS_POWER2_RAW_CONFIDENCE"
+  ]
+}

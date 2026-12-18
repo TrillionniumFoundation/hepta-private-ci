@@ -48,9 +48,9 @@ fn argmax(values: &[f64]) -> usize {
 fn frozen_actual_training_predictions_are_measured_after_native_export() {
     let data = read("development_inputs.bin");
     assert_eq!(&data[..8], b"HCSNI01\0");
-    let batch = u32be(&data, 8);
-    let unique = u32be(&data, 12);
-    let repeats = u32be(&data, 16);
+    let batch = u32be(&data, /*start*/ 8);
+    let unique = u32be(&data, /*start*/ 12);
+    let repeats = u32be(&data, /*start*/ 16);
     assert_eq!((batch, unique, repeats), (1495, 8, 10));
     assert_eq!(data.len(), 20 + batch * unique * 5 * 4 + batch);
     let labels = &data[20 + batch * unique * 5 * 4..];
@@ -61,7 +61,13 @@ fn frozen_actual_training_predictions_are_measured_after_native_export() {
         let model = Model::decode(&read(&format!("{name}.hcsnq"))).fixture("frozen HCSN fixture");
         let expected = read(&format!("{name}.torch_logits.bin"));
         assert_eq!(&expected[..8], b"HCSNP01\0");
-        assert_eq!((u32be(&expected, 8), u32be(&expected, 12)), (batch, 10));
+        assert_eq!(
+            (
+                u32be(&expected, /*start*/ 8),
+                u32be(&expected, /*start*/ 12)
+            ),
+            (batch, 10)
+        );
         assert_eq!(expected.len(), 16 + batch * 10 * 4);
         let started = Instant::now();
         let mut maximum = 0.0_f64;

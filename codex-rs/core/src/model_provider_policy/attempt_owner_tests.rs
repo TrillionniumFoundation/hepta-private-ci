@@ -45,7 +45,7 @@ fn owner(
 
 #[tokio::test]
 async fn dropped_owner_records_not_dispatched_before_transport() {
-    let (owner, observed, _dispatch_probe) = owner(false);
+    let (owner, observed, _dispatch_probe) = owner(/*transport_invoked*/ false);
 
     drop(owner);
 
@@ -59,7 +59,7 @@ async fn dropped_owner_records_not_dispatched_before_transport() {
 
 #[tokio::test]
 async fn dropped_owner_records_indeterminate_after_transport() {
-    let (owner, observed, dispatch_probe) = owner(false);
+    let (owner, observed, dispatch_probe) = owner(/*transport_invoked*/ false);
     dispatch_probe.store(true, Ordering::Release);
 
     drop(owner);
@@ -75,7 +75,7 @@ async fn dropped_owner_records_indeterminate_after_transport() {
 
 #[tokio::test]
 async fn explicit_terminal_is_acknowledged_exactly_once() {
-    let (owner, observed, _dispatch_probe) = owner(false);
+    let (owner, observed, _dispatch_probe) = owner(/*transport_invoked*/ false);
     let terminal = ModelProviderTerminal::Rejected {
         reason_code: "provider_rejected".to_string(),
     };

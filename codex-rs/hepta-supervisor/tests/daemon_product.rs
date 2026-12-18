@@ -38,11 +38,52 @@ async fn product_binary_is_single_instance_owner_only_and_bad_frames_are_isolate
         ResourceBudget::local_default(),
     )?)?;
 
+    let module_id = codex_hepta_types::StableId::new("optional.fixture")?;
+    let module_generation = codex_hepta_types::Generation::new(7)?;
+    {
+        let mut owner = codex_hepta_supervisor::DurableRuntimeModuleSupervisorV1::open(
+            registry.layout().runtime_module_supervisor_state(),
+        )?;
+        owner.register_bootstrap(codex_hepta_control_plane::RuntimeModuleAbiV1 {
+            module_id: module_id.clone(),
+            owner_id: codex_hepta_types::StableId::new("fixture-owner")?,
+            generation: module_generation,
+            implementation_digest: codex_hepta_types::Digest32::of_bytes(b"fixture image"),
+            candidate_artifact_digest: codex_hepta_types::Digest32::of_bytes(b"fixture candidate"),
+            predecessor_generation: None,
+            rollback_predecessor_digest: codex_hepta_types::Digest32::ZERO,
+            state_class: codex_hepta_control_plane::RuntimeModuleStateClassV1::Stateful,
+            dependencies: vec![],
+            input_ports: vec![],
+            output_ports: vec![],
+            authoritative_domains: Default::default(),
+            effect_scope: Default::default(),
+        })?;
+    }
+    let durable_before = std::fs::read(registry.layout().runtime_module_supervisor_state())?;
     let mut daemon = DaemonChild::spawn(fleet_root.as_path())?;
     let client = wait_for_daemon(&registry).await?;
     let health = client.health().await.context("initial daemon health")?;
     ensure!(health.ready && health.registered_agents == 1);
     let initial_epoch = health.supervisor_epoch;
+    let selected = client
+        .runtime_module_selection(module_id.to_string())
+        .await?;
+    ensure!(selected.selected.as_ref().map(|binding| binding.generation) == Some(7));
+    ensure!(
+        std::fs::read(registry.layout().runtime_module_supervisor_state())? == durable_before,
+        "selection reads mutated the owner"
+    );
+    let missing = client
+        .runtime_module_selection("not.registered".to_string())
+        .await?;
+    ensure!(missing.selected.is_none());
+    ensure!(
+        client
+            .runtime_module_selection("../bad".to_string())
+            .await
+            .is_err()
+    );
     ensure!(
         std::fs::metadata(registry.layout().supervisor_socket())?
             .permissions()
@@ -68,25 +109,25 @@ async fn product_binary_is_single_instance_owner_only_and_bad_frames_are_isolate
     );
 
     let malformed = send_bounded_frame(registry.layout().supervisor_socket(), b"{bad json}\n")?;
-    assert_wire_error(&malformed, 0, "invalid_frame")?;
+    assert_wire_error(&malformed, /*request_id*/ 0, "invalid_frame")?;
     let old_schema = send_bounded_frame(
         registry.layout().supervisor_socket(),
         br#"{"schema_version":1,"request_id":9,"method":{"type":"health"}}
 "#,
     )?;
-    assert_wire_error(&old_schema, 9, "unsupported_schema")?;
+    assert_wire_error(&old_schema, /*request_id*/ 9, "unsupported_schema")?;
     let zero_request = send_bounded_frame(
         registry.layout().supervisor_socket(),
         br#"{"schema_version":2,"request_id":0,"method":{"type":"health"}}
 "#,
     )?;
-    assert_wire_error(&zero_request, 0, "invalid_frame")?;
+    assert_wire_error(&zero_request, /*request_id*/ 0, "invalid_frame")?;
     let unknown_field = send_bounded_frame(
         registry.layout().supervisor_socket(),
         br#"{"schema_version":2,"request_id":10,"method":{"type":"health"},"program":"/secret/agentd"}
 "#,
     )?;
-    assert_wire_error(&unknown_field, 0, "invalid_frame")?;
+    assert_wire_error(&unknown_field, /*request_id*/ 0, "invalid_frame")?;
     ensure!(
         !unknown_field.to_string().contains("/secret/agentd"),
         "invalid frame reflected private request content"
@@ -116,14 +157,46 @@ async fn product_binary_is_single_instance_owner_only_and_bad_frames_are_isolate
         .health()
         .await
         .context("health after daemon restart")?;
+    ensure!(
+        restarted_client
+            .runtime_module_selection(module_id.to_string())
+            .await?
+            == selected
+    );
     ensure!(restarted_health.ready);
     ensure!(
         restarted_health.supervisor_epoch != initial_epoch,
         "supervisord reused its authority epoch after daemon restart"
     );
-    let roster = restarted_client.roster(16).await?;
+    let roster = restarted_client.roster(/*limit*/ 16).await?;
     ensure!(roster.len() == 1 && roster[0].agent_id == agent_id);
     restarted.terminate()?;
+    {
+        let mut owner = codex_hepta_supervisor::DurableRuntimeModuleSupervisorV1::open(
+            registry.layout().runtime_module_supervisor_state(),
+        )?;
+        // Explicit controlled witness: this tests durable observation, not a real
+        // module's independent physical drain or external-effect reconciliation.
+        owner.retire_after_reconciliation(
+            &module_id,
+            module_generation,
+            codex_hepta_supervisor::RuntimeModuleRetirementWitnessV1 {
+                drain_digest: codex_hepta_types::Digest32::of_bytes(b"fixture drain"),
+                reconciliation_digest: codex_hepta_types::Digest32::of_bytes(b"fixture reconciled"),
+                unknown_effect_count: 0,
+            },
+        )?;
+    }
+    let mut retired_daemon = DaemonChild::spawn(fleet_root.as_path())?;
+    let retired_client = wait_for_daemon(&registry).await?;
+    ensure!(
+        retired_client
+            .runtime_module_selection(module_id.to_string())
+            .await?
+            .selected
+            .is_none()
+    );
+    retired_daemon.terminate()?;
     Ok(())
 }
 

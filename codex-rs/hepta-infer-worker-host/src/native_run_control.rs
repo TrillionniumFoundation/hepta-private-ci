@@ -3,6 +3,7 @@
 use codex_hepta_infer_core::durable_control::DurableInferenceControl;
 use codex_hepta_infer_core::durable_control::native::NativeRequest;
 use codex_hepta_infer_core::durable_control::native::NativeReservationState;
+use codex_hepta_infer_core::durable_control::native::NativeRunRecord;
 use sha2::Digest;
 use sha2::Sha256;
 use tokio_util::sync::CancellationToken;
@@ -75,15 +76,15 @@ impl AppServerModelDriver {
         .await
     }
 
-    async fn run_bound(
+    /// Pure request construction shared with process preflight. The journal
+    /// still owns reservation, capacity, writer health and dispatch admission.
+    pub(super) fn bound_native_request(
         &self,
-        control: &mut DurableInferenceControl,
-        admission: NativeAdmission,
-        prompt: String,
-        context_query: Option<String>,
+        admission: &NativeAdmission,
+        prompt: &str,
+        context_query: &Option<String>,
         intelligence: Option<&NativeIntelligenceRunBinding>,
-        cancellation: &CancellationToken,
-    ) -> Result<NativeRunOutput> {
+    ) -> Result<NativeRequest> {
         if prompt.is_empty() || prompt.len() > super::MAX_PROMPT_BYTES {
             return Err("prompt must contain 1..32768 bytes".into());
         }
@@ -93,30 +94,37 @@ impl AppServerModelDriver {
         {
             return Err("context query must contain 1..2048 bytes".into());
         }
-        let request = NativeRequest {
-            request_id: admission.request_id,
+        Ok(NativeRequest {
+            request_id: admission.request_id.clone(),
             principal_id: self.config.agent_id.to_string(),
             worker_generation: self.config.generation,
             model: self.config.model.clone(),
-            payload_digest: native_source_payload_digest(
-                &prompt,
-                &context_query,
-                &self.config.agentd_socket,
-                self.config.timeout.as_millis(),
-                intelligence,
+            payload_digest: bind_thread_history(
+                native_source_payload_digest(
+                    prompt,
+                    context_query,
+                    &self.config.agentd_socket,
+                    self.config.timeout.as_millis(),
+                    intelligence,
+                )?,
+                self.persistent_thread_history,
             )?,
-        };
+        })
+    }
+
+    async fn run_bound(
+        &self,
+        control: &mut DurableInferenceControl,
+        admission: NativeAdmission,
+        prompt: String,
+        context_query: Option<String>,
+        intelligence: Option<&NativeIntelligenceRunBinding>,
+        cancellation: &CancellationToken,
+    ) -> Result<NativeRunOutput> {
+        let request =
+            self.bound_native_request(&admission, &prompt, &context_query, intelligence)?;
         let record = control.reserve_native(request, admission.maximum_in_flight)?;
-        if let Some(reason) = &record.pre_dispatch_stop {
-            return Err(format!("request stopped before dispatch: {reason}").into());
-        }
-        if let Some(rejection) = &record.dispatch_rejection {
-            return Err(format!(
-                "turn/start was explicitly rejected before start ({:?}): {}",
-                rejection.status, rejection.reason
-            )
-            .into());
-        }
+        reject_native_dispatch_refusal(&record)?;
         if record.state != NativeReservationState::Reserved {
             if let Some(output) = record
                 .observation
@@ -200,6 +208,53 @@ impl AppServerModelDriver {
     }
 }
 
+// This read-only eligibility check neither reserves a slot nor replaces
+// reserve_native's writer, capacity, namespace or journal-budget checks.
+pub(super) fn native_preflight_eligible(
+    request: &NativeRequest,
+    record: Option<&NativeRunRecord>,
+) -> Result<bool> {
+    let Some(record) = record else {
+        return Ok(true);
+    };
+    if record.request != *request {
+        return Err("native request differs from durable reservation".into());
+    }
+    reject_native_dispatch_refusal(record)?;
+    Ok(record.state == NativeReservationState::Reserved)
+}
+
+fn reject_native_dispatch_refusal(record: &NativeRunRecord) -> Result<()> {
+    if let Some(reason) = &record.pre_dispatch_stop {
+        return Err(format!("request stopped before dispatch: {reason}").into());
+    }
+    // Only a proven pre-admission refusal is final here. An uncertain
+    // response follows retained read-only reconciliation, never a new turn.
+    if let Some(rejection) = &record.dispatch_rejection
+        && rejection.retry_safe_before_admission
+    {
+        return Err(format!(
+            "turn/start was explicitly rejected before start ({:?}): {}",
+            rejection.status, rejection.reason
+        )
+        .into());
+    }
+    Ok(())
+}
+
+// Keep both existing default request domains byte-for-byte compatible.
+fn bind_thread_history(source_digest: String, persistent: bool) -> Result<String> {
+    if persistent {
+        Ok(digest(&serde_json::to_vec(&(
+            "hepta.native-persistent-thread-history.v1",
+            source_digest,
+            super::PERSISTENT_HISTORY_POLICY,
+        ))?))
+    } else {
+        Ok(source_digest)
+    }
+}
+
 fn native_source_payload_digest(
     prompt: &str,
     context_query: &Option<String>,
@@ -237,3 +292,163 @@ pub(super) fn digest(bytes: &[u8]) -> String {
 #[cfg(test)]
 #[path = "native_run_control_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+mod process_preflight_controls {
+    use super::*;
+    use crate::native_app_server::NativeWorkerConfig;
+    use codex_hepta_contracts::AgentId;
+    use codex_hepta_infer_core::durable_control::native::NativeDispatchRejection;
+    use codex_hepta_infer_core::durable_control::native::NativeDispatchRejectionStatus;
+    use std::time::Duration;
+
+    fn driver(persistent: bool) -> AppServerModelDriver {
+        let value = AppServerModelDriver::new(NativeWorkerConfig {
+            agentd_socket: std::env::temp_dir().join("hepta-pure-preflight.sock"),
+            agent_id: AgentId::parse("00000000-0000-4000-8000-000000000001").unwrap(),
+            generation: 1,
+            model: "model".to_string(),
+            timeout: Duration::from_secs(5),
+        })
+        .unwrap();
+        if persistent {
+            value.with_persistent_thread_history()
+        } else {
+            value
+        }
+    }
+
+    fn admission() -> NativeAdmission {
+        NativeAdmission {
+            request_id: "request-1".to_string(),
+            maximum_in_flight: 1,
+        }
+    }
+
+    #[test]
+    fn shared_request_keeps_default_and_persistent_history_bindings() {
+        let binding = NativeIntelligenceRunBinding {
+            run_id: "run-1".to_string(),
+            expected_revision: 3,
+            context_digest: "a".repeat(64),
+            envelope_digest: "b".repeat(64),
+        };
+        for intelligence in [None, Some(&binding)] {
+            let normal = driver(false);
+            let retained = driver(true);
+            let original = native_source_payload_digest(
+                "prompt",
+                &None,
+                &normal.config.agentd_socket,
+                normal.config.timeout.as_millis(),
+                intelligence,
+            )
+            .unwrap();
+            let plain = normal
+                .bound_native_request(&admission(), "prompt", &None, intelligence)
+                .unwrap();
+            let persistent = retained
+                .bound_native_request(&admission(), "prompt", &None, intelligence)
+                .unwrap();
+            assert_eq!(plain.payload_digest, original);
+            assert_eq!(
+                persistent.payload_digest,
+                bind_thread_history(original, true).unwrap()
+            );
+            assert_ne!(plain.payload_digest, persistent.payload_digest);
+            assert_eq!(plain.request_id, persistent.request_id);
+            assert_eq!(plain.principal_id, persistent.principal_id);
+            assert_eq!(plain.worker_generation, persistent.worker_generation);
+            assert_eq!(plain.model, persistent.model);
+        }
+    }
+
+    #[test]
+    fn shared_request_rejects_local_bounds_without_journal_or_endpoint() {
+        let value = driver(false);
+        for prompt in [
+            String::new(),
+            "x".repeat(super::super::MAX_PROMPT_BYTES + 1),
+        ] {
+            assert_eq!(
+                value
+                    .bound_native_request(&admission(), &prompt, &None, None)
+                    .unwrap_err()
+                    .to_string(),
+                "prompt must contain 1..32768 bytes"
+            );
+        }
+        for query in [String::new(), "x".repeat(2049)] {
+            assert_eq!(
+                value
+                    .bound_native_request(&admission(), "prompt", &Some(query), None)
+                    .unwrap_err()
+                    .to_string(),
+                "context query must contain 1..2048 bytes"
+            );
+        }
+    }
+
+    #[test]
+    fn preflight_eligibility_preserves_refusal_and_recovery_only_states() {
+        let request = driver(false)
+            .bound_native_request(&admission(), "prompt", &None, None)
+            .unwrap();
+        let mut record = NativeRunRecord {
+            request: request.clone(),
+            prepared_input_v2: None,
+            revision: 1,
+            state: NativeReservationState::Reserved,
+            dispatch: None,
+            turn_id: None,
+            cancel_requested: false,
+            pre_dispatch_stop: None,
+            dispatch_rejection: None,
+            observation: None,
+        };
+        assert!(native_preflight_eligible(&request, None).unwrap());
+        assert!(native_preflight_eligible(&request, Some(&record)).unwrap());
+        let unchanged = record.clone();
+        record.request.model = "another-model".to_string();
+        assert_eq!(
+            native_preflight_eligible(&request, Some(&record))
+                .unwrap_err()
+                .to_string(),
+            "native request differs from durable reservation"
+        );
+        record = unchanged.clone();
+        record.pre_dispatch_stop = Some("cancelled locally".to_string());
+        assert_eq!(
+            native_preflight_eligible(&request, Some(&record))
+                .unwrap_err()
+                .to_string(),
+            "request stopped before dispatch: cancelled locally"
+        );
+        record = unchanged.clone();
+        record.dispatch_rejection = Some(NativeDispatchRejection {
+            status: NativeDispatchRejectionStatus::Rejected,
+            reason: "before start".to_string(),
+            response_digest: "c".repeat(64),
+            retry_safe_before_admission: true,
+        });
+        assert!(
+            native_preflight_eligible(&request, Some(&record))
+                .unwrap_err()
+                .to_string()
+                .starts_with("turn/start was explicitly rejected before start")
+        );
+        record = unchanged;
+        for state in [
+            NativeReservationState::Dispatching,
+            NativeReservationState::Running,
+            NativeReservationState::Cancelling,
+            NativeReservationState::Indeterminate,
+            NativeReservationState::Released,
+        ] {
+            record.state = state;
+            let retained = record.clone();
+            assert!(!native_preflight_eligible(&request, Some(&record)).unwrap());
+            assert_eq!(record, retained);
+        }
+    }
+}

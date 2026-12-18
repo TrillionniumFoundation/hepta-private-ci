@@ -77,6 +77,7 @@ use crate::http_client_adapter::StreamableHttpClientAdapter;
 use crate::http_client_adapter::StreamableHttpClientAdapterError;
 use crate::http_client_adapter::StreamableHttpRedirectMode;
 use crate::in_process_transport::InProcessTransportFactory;
+use crate::mrtr::InputRequestOwner;
 use crate::oauth::OAuthPersistor;
 use crate::oauth::ResolvedOAuthCredentialStore;
 use crate::oauth::ResolvedOAuthTokens;
@@ -187,7 +188,7 @@ pub(crate) struct ElicitationPauseState {
 }
 
 impl ElicitationPauseState {
-    fn new() -> Self {
+    pub(crate) fn new() -> Self {
         let (paused, _rx) = watch::channel(false);
         Self {
             active_count: Arc::new(AtomicUsize::new(0)),
@@ -746,17 +747,20 @@ impl RmcpClient {
         timeout: Option<Duration>,
     ) -> Result<ReadResourceResult> {
         self.refresh_oauth_if_needed().await?;
+        let owner = InputRequestOwner::new();
+        let owner_ref = owner.reference();
         let requested_modern = self.protocol_mode == McpProtocolMode::V20260728;
         let result = self
             .run_service_operation("resources/read", timeout, move |service| {
                 let params = params.clone();
+                let owner_ref = owner_ref.clone();
                 async move {
                     let modern_session = requested_modern
                         && service.peer().peer_info().is_some_and(|info| {
                             info.protocol_version == ProtocolVersion::V_2026_07_28
                         });
                     if modern_session {
-                        service.read_resource(params).await
+                        crate::mrtr::read_resource(&service, params, &owner_ref).await
                     } else {
                         service.peer().read_resource(params).await
                     }
@@ -796,11 +800,14 @@ impl RmcpClient {
         };
         let mut rmcp_params = CallToolRequestParams::new(name);
         rmcp_params.arguments = arguments;
+        let owner = InputRequestOwner::new();
+        let owner_ref = owner.reference();
         let requested_modern = self.protocol_mode == McpProtocolMode::V20260728;
         let result = self
             .run_service_operation("tools/call", timeout, move |service| {
                 let mut rmcp_params = rmcp_params.clone();
                 let meta = meta.clone();
+                let owner_ref = owner_ref.clone();
                 async move {
                     let modern_session = requested_modern
                         && service.peer().peer_info().is_some_and(|info| {
@@ -808,7 +815,7 @@ impl RmcpClient {
                         });
                     if modern_session {
                         rmcp_params.meta = meta;
-                        return service.call_tool(rmcp_params).await;
+                        return crate::mrtr::call_tool(&service, rmcp_params, &owner_ref).await;
                     }
                     let mut options = rmcp::service::PeerRequestOptions::no_options();
                     options.meta = meta;
@@ -1589,18 +1596,21 @@ mod tests {
     async fn active_time_timeout_pauses_while_elicitation_is_pending() {
         let pause_state = ElicitationPauseState::new();
         let pause = pause_state.enter();
-        tokio::spawn(async move {
-            time::sleep(Duration::from_millis(75)).await;
-            drop(pause);
-        });
-
-        let result =
+        let (complete, completed) = tokio::sync::oneshot::channel();
+        let operation =
             active_time_timeout(Duration::from_millis(50), pause_state.subscribe(), async {
-                time::sleep(Duration::from_millis(90)).await;
-                "done"
-            })
-            .await;
+                completed.await.expect("operation should be completed")
+            });
+        tokio::pin!(operation);
 
-        assert_eq!(Ok("done"), result);
+        assert!(futures::poll!(&mut operation).is_pending());
+        time::sleep(Duration::from_millis(75)).await;
+        assert!(futures::poll!(&mut operation).is_pending());
+
+        // Only release the operation once the pause has ended. Neither the
+        // operation nor the active timer is polled between these two actions.
+        drop(pause);
+        complete.send("done").expect("operation should be pending");
+        assert_eq!(Ok("done"), operation.await);
     }
 }

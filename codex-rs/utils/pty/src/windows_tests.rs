@@ -311,18 +311,26 @@ async fn conpty_delivers_input_to_foreground_children() -> anyhow::Result<()> {
     );
     let expected = "cafeé 漢字";
     let expected_marker = format!("{VALUE_MARKER}{}", utf8_hex(expected));
+    // Have both shells exit as part of the initial command. The child's output
+    // can reach ConPTY before the shell is ready to read another command.
     let mut shells = vec![WindowsShell {
         name: "cmd",
         program: std::env::var("COMSPEC").unwrap_or_else(|_| "cmd.exe".to_string()),
         args: vec!["/D".to_string(), "/Q".to_string()],
-        child_command: format!("\"{}\" -u -c \"{code}\"", python.replace('"', "\"\"")),
+        child_command: format!(
+            "\"{}\" -u -c \"{code}\" & exit",
+            python.replace('"', "\"\"")
+        ),
     }];
     if let Some(program) = find_powershell() {
         shells.push(WindowsShell {
             name: "PowerShell",
             program,
             args: vec!["-NoLogo".to_string(), "-NoProfile".to_string()],
-            child_command: format!("& '{}' -u -c \"{code}\"", python.replace('\'', "''")),
+            child_command: format!(
+                "& '{}' -u -c \"{code}\"; exit $LASTEXITCODE",
+                python.replace('\'', "''")
+            ),
         });
     }
     let env: HashMap<String, String> = std::env::vars().collect();
@@ -357,7 +365,6 @@ async fn conpty_delivers_input_to_foreground_children() -> anyhow::Result<()> {
                     anyhow::anyhow!("{} child received incorrect input: {err}", shell.name)
                 })?;
 
-        writer.send(b"exit 0\n".to_vec()).await?;
         let (remaining, exit_code) =
             collect_output_until_exit(output_rx, exit_rx, /*timeout_ms*/ 10_000).await;
         output.extend_from_slice(&remaining);

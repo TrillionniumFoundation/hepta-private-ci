@@ -29,7 +29,7 @@ use crate::WriterHandoffCheckpointV1;
 // proposal consumes no module candidate slots but still occupies host memory.
 const MAX_PENDING_TOPOLOGIES: usize = 128;
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct RuntimeModuleSupervisorV1 {
     registry: RuntimeModuleRegistryV1,
     selections: BTreeMap<(StableId, Generation), Digest32>,
@@ -37,6 +37,13 @@ pub struct RuntimeModuleSupervisorV1 {
     pending_promotions: BTreeMap<(Digest32, StableId), RuntimeModulePromotionWitnessV1>,
     retirement_ready: BTreeMap<(StableId, Generation), Digest32>,
 }
+
+#[path = "module_runtime_checkpoint.rs"]
+mod checkpoint;
+pub use checkpoint::RuntimeModulePendingPromotionCheckpointV1;
+pub use checkpoint::RuntimeModuleRetirementCheckpointV1;
+pub use checkpoint::RuntimeModuleSelectionCheckpointV1;
+pub use checkpoint::RuntimeModuleSupervisorCheckpointV1;
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct RuntimeModuleInitializationWitnessV1 {
@@ -84,6 +91,8 @@ pub enum RuntimeModuleSupervisorErrorV1 {
     TopologyDependencyCycle(StableId),
     InvalidInitializationWitness,
     InvalidRetirementWitness,
+    CheckpointInvalid,
+    CheckpointDuplicate,
 }
 
 impl std::fmt::Display for RuntimeModuleSupervisorErrorV1 {
@@ -515,7 +524,7 @@ impl RuntimeModuleSupervisorV1 {
     }
 
     #[cfg(test)]
-    fn register_shadow_for_test(
+    pub(crate) fn register_shadow_for_test(
         &mut self,
         abi: RuntimeModuleAbiV1,
         selection_digest: Digest32,
@@ -528,6 +537,28 @@ impl RuntimeModuleSupervisorV1 {
             .insert((module_id, generation), selection_digest);
         self.prune_lifecycle_metadata();
         Ok(())
+    }
+
+    /// Test-only publication seam for the durable process-loss regression.
+    #[cfg(test)]
+    pub(crate) fn rollback_to_predecessor_for_test(
+        &mut self,
+        module_id: &StableId,
+        active_generation: Generation,
+        rollback_generation: Generation,
+        regression_evidence_digest: Digest32,
+    ) -> Result<RuntimeTopologySnapshotV1, RuntimeModuleSupervisorErrorV1> {
+        let mut staged = self.registry.clone();
+        let snapshot = staged.rollback_active_to_predecessor_content(
+            module_id,
+            active_generation,
+            rollback_generation,
+            regression_evidence_digest,
+        )?;
+        validate_runtime_dependency_graph(&snapshot)?;
+        self.registry = staged;
+        self.prune_lifecycle_metadata();
+        Ok(snapshot)
     }
 
     pub fn enter_canary(
@@ -735,6 +766,8 @@ impl RuntimeModuleSupervisorV1 {
         Ok(snapshot)
     }
 
+    /// Restore only stateless, effect-free content. The verified regression
+    /// token does not replace a current domain-owner migration/handoff witness.
     pub fn rollback_verified(
         &mut self,
         module_id: &StableId,
@@ -852,6 +885,23 @@ impl RuntimeModuleSupervisorV1 {
             .get(&(module_id.clone(), generation))
             .copied()
             .ok_or(RuntimeModuleSupervisorErrorV1::MissingVerifiedSelection)
+    }
+
+    /// A selected reservation can remain after its serving route is removed.
+    /// Read adapters must not relabel quiescing/quarantined owners as absent.
+    pub(crate) fn selected_module_phase(
+        &self,
+        module_id: &StableId,
+    ) -> Result<Option<RuntimeModuleLifecycleV1>, RuntimeModuleSupervisorErrorV1> {
+        self.registry
+            .active_generation(module_id)
+            .map(|generation| {
+                self.registry
+                    .record(module_id, generation)
+                    .map(|record| record.lifecycle)
+                    .ok_or(RuntimeModuleRegistryError::UnknownCandidate.into())
+            })
+            .transpose()
     }
 
     pub fn topology(&self) -> RuntimeTopologySnapshotV1 {
@@ -996,13 +1046,18 @@ mod tests {
         let temp = tempfile::tempdir().expect("temp");
         let mut supervisor = RuntimeModuleSupervisorV1::new();
         supervisor
-            .register_bootstrap(abi(1, "v1", None))
+            .register_bootstrap(abi(
+                /*generation_value*/ 1, "v1", /*predecessor*/ None,
+            ))
             .expect("bootstrap");
         supervisor
-            .register_shadow_for_test(abi(2, "v2", Some((1, "v1"))), digest("selection"))
+            .register_shadow_for_test(
+                abi(/*generation_value*/ 2, "v2", Some((1, "v1"))),
+                digest("selection"),
+            )
             .expect("shadow");
         supervisor
-            .enter_canary(&id("memory.retrieval"), generation(2))
+            .enter_canary(&id("memory.retrieval"), generation(/*value*/ 2))
             .expect("canary");
 
         let file = std::fs::OpenOptions::new()
@@ -1016,8 +1071,8 @@ mod tests {
             domain_id: id("memory-ledger"),
             source_writer: id("memory.retrieval"),
             target_writer: id("memory.retrieval"),
-            old_generation: generation(1),
-            new_generation: generation(2),
+            old_generation: generation(/*value*/ 1),
+            new_generation: generation(/*value*/ 2),
             authority_epoch: 7,
             migration_plan_digest: digest("migration"),
             schema_digest: digest("schema"),
@@ -1046,15 +1101,19 @@ mod tests {
         let snapshot = supervisor
             .promote_after_writer_handoff(
                 &id("memory.retrieval"),
-                generation(2),
+                generation(/*value*/ 2),
                 digest("canary"),
                 journal.checkpoint(),
             )
             .expect("promote");
-        assert_eq!(snapshot.active[0].generation, generation(2));
+        assert_eq!(snapshot.active[0].generation, generation(/*value*/ 2));
     }
 }
 
 #[cfg(test)]
 #[path = "module_runtime_safety_tests.rs"]
 mod safety_tests;
+
+#[cfg(test)]
+#[path = "module_runtime_observation_safety_tests.rs"]
+mod observation_safety_tests;

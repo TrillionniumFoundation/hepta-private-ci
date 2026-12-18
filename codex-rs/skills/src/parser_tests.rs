@@ -2,6 +2,24 @@ use pretty_assertions::assert_eq;
 
 use super::ParsedSkillFrontmatter;
 use super::parse_skill_frontmatter_metadata;
+use super::repair_frontmatter_scalar_fields;
+
+#[test]
+fn repair_preserves_yaml_structure_while_quoting_unrelated_prose() {
+    for scalar in [
+        "!!str text: detail",
+        "&label text: detail",
+        "*label text: detail",
+    ] {
+        let source = format!("description: {scalar}\nargument-hint: input: details");
+        assert_eq!(
+            repair_frontmatter_scalar_fields(&source),
+            Some(format!(
+                "description: {scalar}\nargument-hint: 'input: details'"
+            ))
+        );
+    }
+}
 
 #[test]
 fn parses_repairs_and_sanitizes_frontmatter() {
@@ -114,6 +132,24 @@ fn preserves_overlong_descriptions_and_short_descriptions() {
             name: "long".to_string(),
             description,
             short_description: Some(short_description),
+        }
+    );
+}
+
+#[test]
+fn preserves_anchors_and_aliases_in_nested_frontmatter() {
+    let parsed = parse_skill_frontmatter_metadata(
+        "---\nname: reusable\ndescription: &shared Reusable skill description\nmetadata:\n  short-description: *shared\n---\n",
+        || "fallback".to_string(),
+    )
+    .expect("YAML anchors and aliases must remain supported");
+
+    assert_eq!(
+        parsed,
+        ParsedSkillFrontmatter {
+            name: "reusable".to_string(),
+            description: "Reusable skill description".to_string(),
+            short_description: Some("Reusable skill description".to_string()),
         }
     );
 }
