@@ -26,6 +26,7 @@ pub use owner_terminal::FrozenOwnerTerminalJointV1;
 pub use owner_terminal::FrozenTerminalCellV1;
 pub use owner_terminal::OwnerTerminalJointError;
 pub use owner_terminal::OwnerTerminalJointEstimateV1;
+pub use owner_terminal::OwnerTerminalNumericObservationV1;
 pub use owner_terminal::OwnerTerminalPairV1;
 pub use owner_terminal::TerminalCellError;
 pub use owner_terminal::TerminalCellProfileV1;

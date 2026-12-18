@@ -19,6 +19,12 @@ use std::path::PathBuf;
 use std::sync::atomic::AtomicU64;
 use std::sync::atomic::Ordering;
 
+#[path = "owner_terminal_numeric_tests.rs"]
+mod numeric;
+
+#[path = "owner_terminal_controlled_tests.rs"]
+mod controlled;
+
 static NEXT: AtomicU64 = AtomicU64::new(0);
 
 fn id(value: &str) -> StableId {

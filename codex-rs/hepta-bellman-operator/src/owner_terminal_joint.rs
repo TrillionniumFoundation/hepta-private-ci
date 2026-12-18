@@ -30,6 +30,10 @@ use crate::evaluate_joint_entropic_controlled_v1;
 use crate::fit_joint_transition_model_controlled_v1;
 use crate::push_id;
 
+#[path = "owner_terminal_numeric.rs"]
+mod numeric;
+pub use numeric::OwnerTerminalNumericObservationV1;
+
 const SCHEME: &str = "owner-terminal.observed-unit-value.empirical-count-ce.v1";
 
 /// Original owner events, paired by episode rather than record order.

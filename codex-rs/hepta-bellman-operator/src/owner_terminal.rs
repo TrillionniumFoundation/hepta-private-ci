@@ -25,11 +25,15 @@ use crate::TabularOperatorPlanV1;
 use crate::TabularOperatorSampleV1;
 use crate::fit_tabular_operator_strict_v2;
 
+#[path = "owner_terminal_controlled.rs"]
+mod controlled;
+
 #[path = "owner_terminal_joint.rs"]
 mod joint;
 pub use joint::FrozenOwnerTerminalJointV1;
 pub use joint::OwnerTerminalJointError;
 pub use joint::OwnerTerminalJointEstimateV1;
+pub use joint::OwnerTerminalNumericObservationV1;
 pub use joint::OwnerTerminalPairV1;
 pub use joint::evaluate_terminal_joint_from_owner_v1;
 pub use joint::fit_terminal_joint_from_owner_v1;
