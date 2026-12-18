@@ -3,6 +3,7 @@
 //! prove a Started event, or authorize effects or training.
 
 use codex_hepta_types::Digest32;
+use codex_hepta_types::StableId;
 use serde::Serialize;
 
 const DOMAIN: &[u8] = b"hepta.native.retrieval-selector-binding.v1\0";
@@ -64,3 +65,33 @@ pub fn native_retrieval_selector_binding_digest_v1<S: Serialize>(
     bytes.extend_from_slice(&json);
     Ok(Digest32::of_bytes(&bytes))
 }
+
+/// Preserve Agentd's original publication record identity byte for byte. Shape,
+/// owner admission and generation validity remain the caller's responsibility.
+pub fn retrieval_assignment_record_id_v2(
+    owner: &str,
+    generation: u64,
+    original_request_id: u64,
+    publication_id: Digest32,
+) -> Result<StableId, String> {
+    let mut bytes = b"hepta.agentd.retrieval-assignment.v2".to_vec();
+    let owner_bytes = owner.as_bytes();
+    bytes.extend_from_slice(
+        &u64::try_from(owner_bytes.len())
+            .unwrap_or(u64::MAX)
+            .to_be_bytes(),
+    );
+    bytes.extend_from_slice(owner_bytes);
+    bytes.extend_from_slice(&generation.to_be_bytes());
+    bytes.extend_from_slice(&original_request_id.to_be_bytes());
+    bytes.extend_from_slice(publication_id.as_array());
+    StableId::new(format!(
+        "retrieval-assignment-v2:{}",
+        Digest32::of_bytes(&bytes)
+    ))
+    .map_err(|error| error.to_string())
+}
+
+#[cfg(test)]
+#[path = "native_retrieval_binding_tests.rs"]
+mod tests;

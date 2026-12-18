@@ -65,6 +65,11 @@ pub use historical_append::HistoricalAppendStateV1;
 mod retrieval_projection;
 pub use retrieval_projection::VerifiedRetrievalAssignmentV1;
 
+#[path = "retrieval_outcome_relation.rs"]
+mod retrieval_outcome_relation;
+pub use retrieval_outcome_relation::RetrievalOutcomeRelationRequestV1;
+pub use retrieval_outcome_relation::VerifiedRetrievalOutcomeRelationV1;
+
 const MAX_PRODUCTION_CANDIDATES: usize = 128;
 
 #[derive(Clone, Debug, Eq, PartialEq)]

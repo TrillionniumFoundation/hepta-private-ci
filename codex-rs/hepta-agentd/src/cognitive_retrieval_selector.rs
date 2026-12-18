@@ -101,22 +101,12 @@ pub(super) fn record_id_for_publication(
     original_request_id: u64,
     publication_id: Digest32,
 ) -> Result<StableId, String> {
-    let mut bytes = b"hepta.agentd.retrieval-assignment.v2".to_vec();
-    let owner_bytes = owner.as_str().as_bytes();
-    bytes.extend_from_slice(
-        &u64::try_from(owner_bytes.len())
-            .unwrap_or(u64::MAX)
-            .to_be_bytes(),
-    );
-    bytes.extend_from_slice(owner_bytes);
-    bytes.extend_from_slice(&generation.to_be_bytes());
-    bytes.extend_from_slice(&original_request_id.to_be_bytes());
-    bytes.extend_from_slice(publication_id.as_array());
-    StableId::new(format!(
-        "retrieval-assignment-v2:{}",
-        Digest32::of_bytes(&bytes)
-    ))
-    .map_err(|error| error.to_string())
+    codex_hepta_cognitive_types::retrieval_assignment_record_id_v2(
+        owner.as_str(),
+        generation,
+        original_request_id,
+        publication_id,
+    )
 }
 
 fn validate_owner_selector(
