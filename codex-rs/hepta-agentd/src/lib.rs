@@ -4,6 +4,7 @@
 //! Server execution path, and exposes a small local lifecycle/control socket.
 //! It does not implement a second runtime kernel or a fleet-wide message bus.
 
+mod android_runtime;
 mod app_runtime;
 #[cfg(target_os = "linux")]
 mod calculator_bootstrap;
@@ -45,6 +46,22 @@ pub use production_root_composition::attach_root_notes_operation_host_with_start
 pub use production_root_composition::attach_root_production_operation_host;
 #[cfg(target_os = "linux")]
 pub use production_root_composition::attach_root_production_operation_host_with_startup;
+#[cfg(target_os = "linux")]
+mod authority_host_consumer_frontier;
+#[cfg(target_os = "linux")]
+pub use authority_host_consumer_frontier::HostConsumerFrontier;
+#[cfg(target_os = "linux")]
+mod authority_host_checkpoint;
+#[cfg(target_os = "linux")]
+pub use authority_host_checkpoint::HostCognitiveCheckpoint;
+#[cfg(target_os = "linux")]
+pub use authority_host_checkpoint::HostCognitiveCheckpointRegistration;
+#[cfg(target_os = "linux")]
+pub use authority_host_checkpoint::HostPhysicalCurrentObservation;
+#[cfg(target_os = "linux")]
+pub use authority_host_checkpoint::RetainedCheckpointPublisher;
+#[cfg(target_os = "linux")]
+pub use authority_host_checkpoint::RetiredCheckpointPublisher;
 #[cfg(target_os = "linux")]
 mod authority_host_bootstrap;
 #[cfg(target_os = "linux")]
@@ -298,6 +315,11 @@ pub use shared_terminal_runtime::native_terminal_outcome_relation_payload_v1;
 pub mod test_support;
 mod topology_plasticity_host;
 
+pub use android_runtime::AgentdAndroidRuntimeInputs;
+pub use android_runtime::AgentdAndroidRuntimeSession;
+pub use android_runtime::AgentdAndroidTextDevice;
+pub use android_runtime::AndroidRuntimeAttempt;
+pub use android_runtime::prepare_android_runtime_target;
 pub use authbus_ingress::authbus_text_claims;
 pub use browser_servo::BrowserFinalUseInvocation;
 pub use browser_servo::BrowserServoCall;
@@ -674,3 +696,302 @@ pub use desktop_objective_ui::AgentdObjectiveUiError;
 pub use desktop_objective_ui::AgentdObjectiveUiInputs;
 #[cfg(all(target_os = "linux", feature = "desktop-objective-ui"))]
 pub use desktop_objective_ui::install_original_objective_ui;
+
+#[cfg(target_os = "linux")]
+mod root_bound_socket;
+#[cfg(target_os = "linux")]
+pub use authority_host_config::HostAuthorityBindIdentity;
+#[cfg(target_os = "linux")]
+pub use authority_host_config::HostAuthorityConsumerConfig;
+#[cfg(target_os = "linux")]
+pub use authority_host_config::HostAuthorityConsumersConfig;
+#[cfg(target_os = "linux")]
+pub use authority_host_config::HostAuthorityServiceConfig;
+#[cfg(target_os = "linux")]
+pub use authority_host_config::HostAuthoritySocketPaths;
+#[cfg(target_os = "linux")]
+pub use authority_host_config::HostIssuerRecordProfile;
+#[cfg(target_os = "linux")]
+pub use root_bound_socket::bind_root_agentd_socket;
+#[cfg(target_os = "linux")]
+pub use root_bound_socket::listen_root_bound_socket;
+#[cfg(target_os = "linux")]
+mod authority_host_native_launch;
+#[cfg(target_os = "linux")]
+mod authority_host_runtime;
+#[cfg(target_os = "linux")]
+pub use authority_host_native_launch::HostAuthorityNativeProfile;
+#[cfg(target_os = "linux")]
+pub use authority_host_native_launch::NativeLaunchDiagnostic;
+#[cfg(target_os = "linux")]
+pub use authority_host_native_launch::diagnose_native_launch;
+#[cfg(target_os = "linux")]
+pub use authority_host_native_launch::launch_host_authority_native_session;
+#[cfg(target_os = "linux")]
+mod authority_host_admin;
+#[cfg(target_os = "linux")]
+mod authority_host_service;
+#[cfg(target_os = "linux")]
+pub use authority_host_admin::ROOT_ADMIN_FRAME_BOUND;
+#[cfg(target_os = "linux")]
+pub use authority_host_admin::RootAdminAction;
+#[cfg(target_os = "linux")]
+pub use authority_host_admin::RootAdminCapability;
+#[cfg(target_os = "linux")]
+pub use authority_host_admin::RootAdminConsumerSynchronization;
+#[cfg(target_os = "linux")]
+pub use authority_host_admin::RootAdminInstance;
+#[cfg(target_os = "linux")]
+pub use authority_host_admin::RootAdminObservation;
+#[cfg(target_os = "linux")]
+pub use authority_host_admin::RootAdminRequest;
+#[cfg(target_os = "linux")]
+pub use authority_host_admin::RootAdminResponse;
+#[cfg(target_os = "linux")]
+pub use authority_host_runtime::HostAuthorityBootstrap;
+#[cfg(target_os = "linux")]
+pub use authority_host_runtime::HostAuthorityInitialized;
+#[cfg(target_os = "linux")]
+pub use authority_host_runtime::HostIssuerLeaseRenewalPlan;
+#[cfg(target_os = "linux")]
+pub(crate) use authority_host_runtime::OriginalRootBEvaluationBorrowV1;
+#[cfg(target_os = "linux")]
+pub(crate) use authority_host_runtime::OriginalRootIndependentBEvaluationFilesV1;
+#[cfg(target_os = "linux")]
+pub use authority_host_runtime::PreparedHostAuthoritySession;
+#[cfg(target_os = "linux")]
+pub use authority_host_runtime::RootIndependentBEvaluationOfferV1;
+#[cfg(target_os = "linux")]
+pub use authority_host_runtime::RootIndependentBSourceOfferV1;
+#[cfg(target_os = "linux")]
+pub use authority_host_runtime::RootNotesPolicyPredecessor;
+#[cfg(target_os = "linux")]
+pub use authority_host_runtime::commit_host_issuer_lease_renewal;
+#[cfg(target_os = "linux")]
+pub use authority_host_runtime::initialize_host_authority;
+#[cfg(target_os = "linux")]
+pub use authority_host_runtime::prepare_host_issuer_lease_renewal;
+#[cfg(target_os = "linux")]
+pub use authority_host_runtime::register_host_learning_checkpoint;
+#[cfg(target_os = "linux")]
+pub use authority_host_runtime::register_host_writer_authorization;
+#[cfg(target_os = "linux")]
+pub use authority_host_runtime::rotate_host_writer_authorization;
+#[cfg(target_os = "linux")]
+pub use authority_host_runtime::serve_host_authority_session;
+#[cfg(target_os = "linux")]
+pub use authority_host_runtime::serve_host_authority_session_with_text;
+#[cfg(target_os = "linux")]
+pub use authority_host_service::FreshHostCognitiveState;
+#[cfg(target_os = "linux")]
+pub use authority_host_service::HostAuthorityLane;
+#[cfg(target_os = "linux")]
+pub use authority_host_service::HostAuthorityLearningRegistrationV1;
+#[cfg(target_os = "linux")]
+pub use authority_host_service::HostAuthorityQ24ModelFactoryProfileV1;
+#[cfg(target_os = "linux")]
+pub use authority_host_service::HostAuthorityQ24ModelFactoryReservationV1;
+#[cfg(target_os = "linux")]
+pub use authority_host_service::HostAuthorityService;
+#[cfg(target_os = "linux")]
+pub use authority_host_service::HostAuthorityTextUiRegistration;
+#[cfg(target_os = "linux")]
+pub use authority_host_service::RootQ24ModelFactoryOfferV1;
+#[cfg(target_os = "linux")]
+pub use authority_host_service::register_host_q24_model_factory;
+#[cfg(target_os = "linux")]
+mod deployment_frontier;
+#[cfg(target_os = "linux")]
+pub use deployment_frontier::DeploymentFrontierStore;
+#[cfg(target_os = "linux")]
+mod deployment_issuer;
+#[cfg(target_os = "linux")]
+pub use deployment_issuer::DeploymentFinalUseIssuer;
+#[cfg(target_os = "linux")]
+pub use deployment_issuer::DeploymentGrantPolicy;
+#[cfg(target_os = "linux")]
+pub use deployment_issuer::DeploymentIssuerObserver;
+#[cfg(target_os = "linux")]
+pub use deployment_issuer::RootDesktopPolicy;
+#[cfg(target_os = "linux")]
+pub use deployment_issuer::RootIssuedNotesGrantObservation;
+#[cfg(target_os = "linux")]
+pub use deployment_issuer::RootIssuedNotesGrantSelection;
+#[cfg(target_os = "linux")]
+pub use deployment_issuer::RootNotesGrantAdmission;
+#[cfg(target_os = "linux")]
+mod notes_launch_mode;
+#[cfg(target_os = "linux")]
+mod notes_literal_adapter;
+#[cfg(target_os = "linux")]
+mod notes_ui_endpoint;
+#[cfg(target_os = "linux")]
+mod notes_ui_queue;
+#[cfg(target_os = "linux")]
+mod notes_ui_wire;
+#[cfg(target_os = "linux")]
+mod production_launcher;
+pub mod text_session;
+#[cfg(target_os = "linux")]
+pub use authority_host_runtime::RootGenerationInitialDeploymentFilesV1;
+#[cfg(target_os = "linux")]
+pub use authority_host_runtime::RootGenerationInitialDeploymentSessionV1;
+#[cfg(target_os = "linux")]
+pub use authority_host_runtime::RootGenerationInitialDeploymentV1;
+#[cfg(target_os = "linux")]
+pub use authority_host_runtime::RootGenerationInitialEnrollmentCapabilityV1;
+#[cfg(target_os = "linux")]
+pub use authority_host_runtime::RootGenerationInitialRegistrationV1;
+#[cfg(target_os = "linux")]
+pub use authority_host_runtime::RootGenerationPublicationDeploymentSessionV1;
+#[cfg(target_os = "linux")]
+pub use authority_host_runtime::RootGenerationPublicationDeploymentV1;
+#[cfg(target_os = "linux")]
+pub use authority_host_runtime::RootGenerationPublicationEnrollmentCapabilityV1;
+#[cfg(target_os = "linux")]
+pub use authority_host_runtime::RootGenerationPublicationRegistrationV1;
+#[cfg(target_os = "linux")]
+pub use authority_host_runtime::RootHistoricalSourceCaptureCapabilityV1;
+#[cfg(target_os = "linux")]
+pub use authority_host_runtime::RootHistoricalSourceCaptureReceiptV1;
+#[cfg(target_os = "linux")]
+pub use authority_host_runtime::RootInitialLearningTrustFilesV1;
+#[cfg(target_os = "linux")]
+pub use authority_host_runtime::recover_host_resident_learning_v3;
+#[cfg(target_os = "linux")]
+pub use authority_host_runtime::register_host_resident_learning_v3;
+#[cfg(target_os = "linux")]
+pub use authority_host_service::HostGenerationInitialDeploymentV1;
+#[cfg(target_os = "linux")]
+pub use authority_host_service::RootArtifactPublicationInputsV1;
+#[cfg(target_os = "linux")]
+pub use authority_host_service::RootGenerationInitialEnrollmentV1;
+#[cfg(target_os = "linux")]
+pub use authority_host_service::RootGenerationInitialModeV1;
+#[cfg(target_os = "linux")]
+pub use authority_host_service::RootGenerationInitialOfferV1;
+#[cfg(target_os = "linux")]
+pub use authority_host_service::RootGenerationJournalInputsV1;
+#[cfg(target_os = "linux")]
+pub use authority_host_service::RootGenerationPublicationEnrollmentV1;
+#[cfg(target_os = "linux")]
+pub use authority_host_service::RootGenerationPublicationModeV1;
+#[cfg(target_os = "linux")]
+pub use authority_host_service::RootGenerationPublicationOfferV1;
+#[cfg(target_os = "linux")]
+pub use authority_host_service::RootHistoricalSourceInputsV1;
+#[cfg(target_os = "linux")]
+pub use authority_host_service::RootPublicationFinalUseConsumerV1;
+#[cfg(target_os = "linux")]
+pub use authority_host_service::resident::AgentdRootResidentLearningClientV3;
+#[cfg(target_os = "linux")]
+pub use authority_host_service::resident::ROOT_RESIDENT_LEARNING_EXECUTE_V3;
+#[cfg(target_os = "linux")]
+pub use authority_host_service::resident::ROOT_RESIDENT_LEARNING_READBACK_V3;
+#[cfg(target_os = "linux")]
+pub(crate) use authority_host_service::resident::RootResidentLearningEffectGateV3;
+#[cfg(target_os = "linux")]
+pub use authority_host_service::resident::RootResidentLearningHandleV3;
+#[cfg(target_os = "linux")]
+pub use authority_host_service::resident::RootResidentLearningObservationV3;
+#[cfg(target_os = "linux")]
+pub use authority_host_service::resident::RootResidentLearningProfileV3;
+#[cfg(target_os = "linux")]
+pub use authority_host_service::resident::RootResidentLearningReadbackAuthorizationV3;
+#[cfg(target_os = "linux")]
+pub use authority_host_service::resident::RootResidentLearningRegistrationV3;
+#[cfg(target_os = "linux")]
+pub use authority_host_service::resident::RootResidentLearningRuntimeV3;
+#[cfg(target_os = "linux")]
+pub use deployment_issuer::TextIssuerOperation;
+#[cfg(target_os = "linux")]
+pub use notes_literal_adapter::AgentdNotesLiteralAdapter;
+#[cfg(target_os = "linux")]
+pub use notes_literal_adapter::AgentdNotesLiteralBindings;
+#[cfg(target_os = "linux")]
+pub use notes_literal_adapter::AgentdNotesPreparedObjective;
+#[cfg(target_os = "linux")]
+pub use notes_literal_adapter::AgentdNotesRetainedIntents;
+#[cfg(target_os = "linux")]
+pub use notes_literal_adapter::AgentdNotesUiRuntime;
+#[cfg(target_os = "linux")]
+pub use notes_ui_endpoint::AgentdNotesSessionLifetime;
+#[cfg(target_os = "linux")]
+pub use notes_ui_endpoint::AgentdNotesUiPeer;
+#[cfg(target_os = "linux")]
+pub use production_launcher::AgentdProductionLaunch;
+#[cfg(target_os = "linux")]
+pub use production_launcher::AgentdProductionStartup;
+
+#[cfg(target_os = "linux")]
+pub use config::PreparedRootAgentdConfig;
+#[cfg(target_os = "linux")]
+pub use config::drop_root_native_owner_credentials;
+
+#[cfg(target_os = "linux")]
+mod desktop_thread_catalog;
+#[cfg(target_os = "linux")]
+mod desktop_thread_execution;
+#[cfg(target_os = "linux")]
+mod desktop_thread_seed;
+#[cfg(target_os = "linux")]
+mod desktop_thread_tool;
+#[cfg(target_os = "linux")]
+mod notes_action_observer;
+#[cfg(target_os = "linux")]
+mod notes_held_file;
+#[cfg(target_os = "linux")]
+mod notes_literal_control;
+#[cfg(target_os = "linux")]
+mod notes_literal_observation;
+#[cfg(target_os = "linux")]
+mod notes_literal_prepare;
+#[cfg(target_os = "linux")]
+mod notes_literal_receipts;
+#[cfg(target_os = "linux")]
+mod notes_thread_execution;
+#[cfg(target_os = "linux")]
+mod notes_thread_seed;
+#[cfg(target_os = "linux")]
+mod notes_thread_tool;
+#[cfg(target_os = "linux")]
+pub use desktop_thread_catalog::original_desktop_thread_tools;
+#[cfg(target_os = "linux")]
+pub use desktop_thread_execution::ORIGINAL_DESKTOP_THREAD_ENVIRONMENTS_CONFIG;
+#[cfg(target_os = "linux")]
+pub use desktop_thread_execution::ORIGINAL_DESKTOP_THREAD_EXECUTION_CONFIG;
+#[cfg(target_os = "linux")]
+pub use desktop_thread_seed::DesktopThreadSeedOptions;
+#[cfg(target_os = "linux")]
+pub use desktop_thread_seed::DesktopThreadSeedReceipt;
+#[cfg(target_os = "linux")]
+pub use desktop_thread_seed::seed_original_desktop_thread;
+#[cfg(target_os = "linux")]
+pub use desktop_thread_seed::verify_original_desktop_thread_seed;
+#[cfg(target_os = "linux")]
+pub use desktop_thread_tool::AgentdDesktopThreadToolRuntime;
+#[cfg(target_os = "linux")]
+pub use notes_literal_observation::AgentdNotesObservationRetention;
+#[cfg(target_os = "linux")]
+pub use notes_literal_observation::AgentdNotesSubmissionObservation;
+#[cfg(target_os = "linux")]
+pub use notes_literal_observation::AgentdNotesSubmissionState;
+#[cfg(target_os = "linux")]
+pub use notes_thread_execution::ORIGINAL_NOTES_THREAD_ENVIRONMENTS_CONFIG;
+#[cfg(target_os = "linux")]
+pub use notes_thread_execution::ORIGINAL_NOTES_THREAD_EXECUTION_CONFIG;
+#[cfg(target_os = "linux")]
+pub use notes_thread_seed::NotesThreadSeedOptions;
+#[cfg(target_os = "linux")]
+pub use notes_thread_seed::NotesThreadSeedReceipt;
+#[cfg(target_os = "linux")]
+pub use notes_thread_seed::seed_original_notes_thread;
+#[cfg(target_os = "linux")]
+pub use notes_thread_seed::verify_original_notes_thread_seed;
+#[cfg(target_os = "linux")]
+pub use notes_thread_tool::AgentdNotesThreadToolRuntime;
+#[cfg(target_os = "linux")]
+pub use notes_thread_tool::original_notes_thread_tools;
+pub use objective_runtime::authbus_objective_claims;
+pub use state::AgentdDesktopObjectiveConfig;
+pub use state::AgentdNotesObjectiveConfig;

@@ -24,8 +24,10 @@ use crate::AgentdIdentity;
 use crate::AgentdState;
 use crate::CognitiveRetrievalMode;
 use crate::RuntimeTasks;
+use crate::app_runtime::AppServerSocket;
 use crate::app_runtime::run_app_server;
 use crate::automation::spawn_automation_service;
+use crate::config::AgentdSocketInputs;
 
 const EVENT_CAPACITY: usize = 128;
 const GENERATION_POLL_INTERVAL: Duration = Duration::from_millis(50);
@@ -48,6 +50,28 @@ pub async fn run_with_shutdown(
     arg0_paths: Arg0DispatchPaths,
     shutdown: impl Future<Output = Result<(), AgentdError>> + Send,
 ) -> Result<(), AgentdError> {
+    let notes_objective = config.notes_objective();
+    let desktop_objective = config.desktop_objective();
+    if notes_objective.is_some() || desktop_objective.is_some() {
+        config.require_finite_application_profile()?;
+    }
+    #[cfg(target_os = "linux")]
+    let notes_ui = config.take_original_notes_ui();
+    #[cfg(target_os = "linux")]
+    let notes_thread_tools = config.take_original_notes_thread_tools();
+    #[cfg(target_os = "linux")]
+    let desktop_thread_tools = config.take_original_desktop_thread_tools();
+    #[cfg(target_os = "linux")]
+    let app_server_model_tools = if desktop_thread_tools.is_some() {
+        crate::app_runtime::AppServerModelToolProfile::OriginalDesktop
+    } else if notes_thread_tools.is_some() {
+        crate::app_runtime::AppServerModelToolProfile::OriginalNotes
+    } else {
+        crate::app_runtime::AppServerModelToolProfile::Standard
+    };
+    #[cfg(not(target_os = "linux"))]
+    let app_server_model_tools = crate::app_runtime::AppServerModelToolProfile::Standard;
+    let sockets = config.take_socket_inputs();
     let compaction_recovery = config.take_compaction_recovery_runtime();
     if let Some(recovery) = &compaction_recovery {
         recovery.require_configuration(&config)?;
@@ -128,6 +152,18 @@ pub async fn run_with_shutdown(
         .map_err(|_| {
             AgentdError::Invalid("cognitive retrieval mode already attached".to_string())
         })?;
+    if let Some(notes) = notes_objective {
+        state
+            .notes_objective
+            .set(notes)
+            .map_err(|_| AgentdError::Invalid("Notes Objective already attached".into()))?;
+    }
+    if let Some(desktop) = desktop_objective {
+        state
+            .desktop_objective
+            .set(desktop)
+            .map_err(|_| AgentdError::Invalid("Desktop Objective already attached".into()))?;
+    }
     if let Some(cell) = native_memory_cell {
         state.native_memory_cell.set(cell).map_err(|_| {
             AgentdError::Invalid("native memory owner already attached".to_string())
@@ -264,8 +300,18 @@ pub async fn run_with_shutdown(
             production_writer_host = Some(Arc::clone(&host));
             Some((host, interval))
         }
+        None if state.finite_application_enabled() => {
+            let host = production_writer_host.as_ref().ok_or_else(|| {
+                AgentdError::Protocol("finite application requires its original writer".into())
+            })?;
+            state.attach_production_operations(Arc::clone(host))?;
+            Some((Arc::clone(host), GENERATION_POLL_INTERVAL))
+        }
         None => None,
     };
+    if state.finite_application_enabled() {
+        state.require_finite_application_configuration()?;
+    }
     let compaction_recovery = match compaction_recovery {
         Some(recovery) => {
             let writer = production_writer_host.as_ref().ok_or_else(|| {
@@ -323,12 +369,30 @@ pub async fn run_with_shutdown(
             )
         })
         .transpose()?;
-    let control = AgentdControlServer::bind(
-        identity.control_socket.clone(),
-        Arc::clone(&state),
-        cancellation.clone(),
-    )
-    .await?;
+    let (control, app_socket) = match sockets {
+        AgentdSocketInputs::Bind => (
+            AgentdControlServer::bind(
+                identity.control_socket.clone(),
+                Arc::clone(&state),
+                cancellation.clone(),
+            )
+            .await?,
+            AppServerSocket::Bind,
+        ),
+        #[cfg(target_os = "linux")]
+        AgentdSocketInputs::RootBound {
+            control,
+            app_server,
+        } => (
+            AgentdControlServer::from_root_bound(
+                control,
+                &identity.control_socket,
+                Arc::clone(&state),
+                cancellation.clone(),
+            )?,
+            AppServerSocket::RootBound(app_server),
+        ),
+    };
     // The single task host owns cancellation and joining on every exit path.
     // All fallible owner opens and control binding above precede task startup.
     let mut tasks = RuntimeTasks::new(cancellation.clone(), TASK_SHUTDOWN_GRACE)?;
@@ -354,6 +418,35 @@ pub async fn run_with_shutdown(
             )?;
         }
         tasks.spawn_required("control-server", control.run())?;
+        #[cfg(target_os = "linux")]
+        if let Some(ui) = notes_ui {
+            let lifetime = Arc::clone(&writer_lock);
+            let cancelled = cancellation.clone();
+            tasks.spawn_required("notes-literal-ui", async move {
+                let _writer_lifetime = lifetime;
+                ui.run(cancelled).await
+            })?;
+        }
+        #[cfg(target_os = "linux")]
+        if let Some(tools) = notes_thread_tools {
+            let lifetime = Arc::clone(&writer_lock);
+            let current = Arc::clone(&state);
+            let cancelled = cancellation.clone();
+            tasks.spawn_required("notes-original-thread-tools", async move {
+                let _writer_lifetime = lifetime;
+                tools.run(current, cancelled).await
+            })?;
+        }
+        #[cfg(target_os = "linux")]
+        if let Some(tools) = desktop_thread_tools {
+            let lifetime = Arc::clone(&writer_lock);
+            let current = Arc::clone(&state);
+            let cancelled = cancellation.clone();
+            tasks.spawn_required("desktop-original-thread-tools", async move {
+                let _writer_lifetime = lifetime;
+                tools.run(current, cancelled).await
+            })?;
+        }
         let app_identity = identity.clone();
         let app_state = Arc::clone(&state);
         let app_drain = state.app_server_drain_handle();
@@ -365,6 +458,8 @@ pub async fn run_with_shutdown(
                 cognitive_runtime,
                 app_state,
                 production_writer_host,
+                app_socket,
+                app_server_model_tools,
             )
             .await
             .map_err(AgentdError::from)?;
@@ -596,6 +691,13 @@ async fn monitor_runtime(
                     return Err(error);
                 }
                 Err(_not_ready) => {}
+            }
+        }
+        if app_server_ready && let Some(host) = state.objective_runtime.get() {
+            tokio::select! {
+                biased;
+                () = cancellation.cancelled() => return Ok(()),
+                result = host.reconcile_notes(&state) => result?,
             }
         }
         tokio::select! {

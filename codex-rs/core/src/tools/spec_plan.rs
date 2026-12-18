@@ -134,6 +134,20 @@ pub(crate) fn build_tool_router(
     step_store: &ExtensionData,
     tool_suggest_candidates: Option<&crate::tools::router::ToolSuggestCandidates>,
 ) -> CodexResult<ToolRouter> {
+    if turn_context
+        .config
+        .features
+        .enabled(Feature::HeptaFiniteApplicationTools)
+    {
+        let mut registry = ToolRegistry::default();
+        append_dynamic_tool_runtimes(&turn_context.dynamic_tools, &mut registry);
+        return finalize_tool_router(
+            turn_context,
+            registry,
+            Vec::new(),
+            &session.services.tool_search_handler_cache,
+        );
+    }
     let default_agent_type_description =
         crate::agent::role::spawn_tool_spec::build(&std::collections::BTreeMap::new());
     let wait_for_environment_tool_config = session
@@ -587,7 +601,12 @@ fn hosted_model_tool_specs(
 }
 
 pub(crate) fn search_tool_enabled(turn_context: &TurnContext) -> bool {
-    turn_context.model_info.supports_search_tool && namespace_tools_enabled(turn_context)
+    !turn_context
+        .config
+        .features
+        .enabled(Feature::HeptaFiniteApplicationTools)
+        && turn_context.model_info.supports_search_tool
+        && namespace_tools_enabled(turn_context)
 }
 
 pub(crate) fn tool_suggest_enabled(turn_context: &TurnContext) -> bool {
@@ -1390,3 +1409,7 @@ fn code_mode_namespace_name<'a>(
 #[cfg(test)]
 #[path = "spec_plan_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "spec_plan_finite_tests.rs"]
+mod finite_tests;
