@@ -1,0 +1,34 @@
+{
+  "schema": "hepta.research.ndu-execution-environment.v1",
+  "scientific_source_commit": "8843138264944f2aafb4e335412966690f1a60ae",
+  "execution_device": "Current workspace CPU; NumPy float64; OPENBLAS_NUM_THREADS=1; OMP_NUM_THREADS=1",
+  "cloud_preference": "HeptaRuntime normal Colab route exists on configured ROG. Fresh authenticated routing was intermittent/timeout; this new small finite experiment used the local CPU. No new cloud/GPU execution is claimed.",
+  "prior_job_observation": "The old inspect-v4 identity returned succeeded, exit 0, durable complete output; collector-v2 had unresolved transport observation. Original scientific jobs were not replayed.",
+  "hia_live": "Catalog manifest read successfully; language/backend detail reads remained uncertain after transport timeouts. No new HIA compile/evaluate was completed in this experiment.",
+  "formatting": {
+    "command": "just fmt --base 1d09b070c5e15400890483171d53275154f5d289",
+    "checked_commits": [
+      "8843138264944f2aafb4e335412966690f1a60ae",
+      "3c12c639b8d87fba552301bdfaaea2b457e53b3e"
+    ],
+    "exit_code": 0,
+    "worktree_changes": false,
+    "scope": "Current scripts/format.py has no Python formatter owner for experiments; this is not a claim of Ruff validation."
+  },
+  "publication_observed": [
+    {
+      "branch": "research/ndu-recursive-multistep-20261218-81f0",
+      "sha": "3c12c639b8d87fba552301bdfaaea2b457e53b3e",
+      "non_force_push_exit": 0,
+      "remote_ref_verified": true
+    },
+    {
+      "branch": "fix/r19-frozen-dependencies-20261218-81f0",
+      "sha": "2fe0d15cd02b06e7378b75f0a05da7f37b3c24ef",
+      "non_force_push_exit": 0,
+      "remote_ref_verified": true,
+      "pull_request": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8612"
+    }
+  ],
+  "historical_review": "INITIAL_CORE_REVIEW.json is the original pre-hardening review of core hash f1eb143a; its two boundary failures motivated e36afed and are now covered by BOUNDARY_VERIFICATION.json. It contains the original scratch path as observation provenance."
+}
