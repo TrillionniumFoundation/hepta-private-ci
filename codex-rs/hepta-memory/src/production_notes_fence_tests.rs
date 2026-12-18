@@ -99,13 +99,15 @@ fn notes_fence_proof_binds_original_cancel_and_committed_event() {
     let settlement = proof.settlement_json().unwrap();
     verify_fence_settlement(
         &settlement,
-        "original",
-        &original,
-        "cancel",
-        &cancellation,
-        "event-4",
-        &terminal_sha,
-        &receipt,
+        NotesFenceSettlementInput {
+            original_operation_id: "original",
+            original_payload: &original,
+            cancellation_operation_id: "cancel",
+            cancellation_payload: &cancellation,
+            cancellation_terminal_event_id: "event-4",
+            cancellation_terminal_event_sha256: &terminal_sha,
+            cancellation_receipt: &receipt,
+        },
     )
     .unwrap();
 
@@ -114,13 +116,15 @@ fn notes_fence_proof_binds_original_cancel_and_committed_event() {
     assert!(
         verify_fence_settlement(
             &changed.to_string(),
-            "original",
-            &original,
-            "cancel",
-            &cancellation,
-            "event-4",
-            &terminal_sha,
-            &receipt,
+            NotesFenceSettlementInput {
+                original_operation_id: "original",
+                original_payload: &original,
+                cancellation_operation_id: "cancel",
+                cancellation_payload: &cancellation,
+                cancellation_terminal_event_id: "event-4",
+                cancellation_terminal_event_sha256: &terminal_sha,
+                cancellation_receipt: &receipt,
+            },
         )
         .is_err()
     );

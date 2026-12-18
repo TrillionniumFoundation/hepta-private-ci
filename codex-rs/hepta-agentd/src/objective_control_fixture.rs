@@ -56,7 +56,7 @@ pub(super) struct ControlFixture {
     pub relay_path: PathBuf,
     cancellation: CancellationToken,
     tasks: Vec<tokio::task::JoinHandle<Result<(), AgentdError>>>,
-    _writer_lock: File,
+    _writer_lock: Arc<File>,
     _issuer_peer: UnixStream,
     _fixture: Fixture,
 }
@@ -416,6 +416,8 @@ fn signed_request(
             expected_peer_uid: unsafe { libc::geteuid() },
             expected_peer_pid: std::process::id(),
             endpoint_identity: socket.to_str().ok_or("UTF-8 socket required")?.to_string(),
+            original_notes_thread: None,
+            original_desktop_thread: None,
         },
     )?)
 }

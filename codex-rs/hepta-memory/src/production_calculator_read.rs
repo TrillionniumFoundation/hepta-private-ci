@@ -48,7 +48,8 @@ impl ProductionCalculatorObserver {
     }
 
     pub fn observe_state(&self, observation_id: &str) -> Result<CalculatorState, String> {
-        if !model::lower_hex(observation_id, 32) || observation_id.bytes().all(|byte| byte == b'0')
+        if !model::lower_hex(observation_id, /*length*/ 32)
+            || observation_id.bytes().all(|byte| byte == b'0')
         {
             return Err("invalid Calculator observation identity".into());
         }

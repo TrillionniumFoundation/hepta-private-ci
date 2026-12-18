@@ -56,7 +56,7 @@ impl ProductionNotesObserver {
     /// observation. It correlates late datagrams and has no authority meaning.
     /// Synchronous I/O must run on the trusted host's bounded blocking worker.
     pub fn observe_document(&self, request_id: &str) -> Result<NotesDocumentState, String> {
-        if !lower_hex(request_id, 32) {
+        if !lower_hex(request_id, /*length*/ 32) {
             return Err("invalid Notes document observation nonce".into());
         }
         let request = serde_json::to_vec(&serde_json::json!({
@@ -74,7 +74,7 @@ impl ProductionNotesObserver {
             || !matches!(response.action, StateAction::DocumentState)
             || response.target != self.target
             || response.request_id != request_id
-            || !lower_hex(&response.text_sha256, 64)
+            || !lower_hex(&response.text_sha256, /*length*/ 64)
         {
             return Err("Notes document state does not match the fixed target and request".into());
         }

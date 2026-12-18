@@ -82,8 +82,24 @@ async fn notes_fence_migration_preserves_v20_ack_rows_restrict_children_and_sche
         .cloned()
         .collect::<Vec<_>>();
     assert_eq!(
-        event_objects.iter().filter(|row| row.0 == "index").count(),
+        event_objects
+            .iter()
+            .filter(|row| row.0 == "index" && row.3.is_some())
+            .count(),
         3
+    );
+    // The PRIMARY KEY and UNIQUE constraints own two additional SQLite
+    // autoindexes. Keep their identities in the full before/after comparison.
+    assert_eq!(
+        event_objects
+            .iter()
+            .filter(|row| row.0 == "index" && row.3.is_none())
+            .map(|row| row.1.as_str())
+            .collect::<Vec<_>>(),
+        vec![
+            "sqlite_autoindex_cognitive_local_events_1",
+            "sqlite_autoindex_cognitive_local_events_2",
+        ]
     );
     assert_eq!(
         event_objects

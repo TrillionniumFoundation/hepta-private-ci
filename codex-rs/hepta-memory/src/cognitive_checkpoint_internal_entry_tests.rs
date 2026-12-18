@@ -451,7 +451,7 @@ async fn managed_internal_revocation_before_commit_rolls_back_without_rejection_
     );
     assert_eq!(counts(&fixture.store).await, (0, 0));
     assert_eq!(
-        fixture.writer.status("revoke-staged").await.unwrap(),
+        fixture.writer.lease.status("revoke-staged").await.unwrap(),
         crate::LocalOutcomeState::Indeterminate
     );
 }

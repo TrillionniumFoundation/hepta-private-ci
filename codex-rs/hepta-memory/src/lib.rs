@@ -494,6 +494,8 @@ pub use production_writer::ObjectiveSenderRetainedPosition;
 pub use production_writer::ObjectiveSenderSnapshot;
 pub use production_writer::ObjectiveSenderTicket;
 pub use production_writer::ObjectiveSenderWriterFence;
+pub use production_writer::OriginalDesktopThreadReference;
+pub use production_writer::OriginalNotesThreadReference;
 pub use production_writer::PRODUCTION_COGNITIVE_MUTATION_NAMESPACE;
 pub use production_writer::PRODUCTION_COGNITIVE_MUTATION_SCHEMA_VERSION;
 pub use production_writer::PRODUCTION_DURABLE_WRITER_JOURNAL_MODE;

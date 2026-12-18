@@ -50,7 +50,7 @@ async fn schema_inventory(pool: &SqlitePool) -> Vec<(String, String, String, Opt
 
 async fn assert_complete_compiled_ledger(pool: &SqlitePool) {
     let ledger = migration_ledger(pool).await;
-    assert_eq!(MIGRATOR.migrations.len(), 20, "the reviewed migration set");
+    assert_eq!(MIGRATOR.migrations.len(), 21, "the reviewed migration set");
     assert_eq!(ledger.len(), MIGRATOR.migrations.len());
     for (row, migration) in ledger.iter().zip(MIGRATOR.iter()) {
         assert_eq!(row.version, migration.version);
@@ -125,16 +125,16 @@ async fn failed_late_migration_preserves_committed_prefix_without_partial_schema
         .expect("real committed version-two store");
     assert_eq!(
         MIGRATOR.iter().last().expect("compiled migrations").version,
-        20
+        21
     );
-    // The real twentieth script executes before SQLx inserts its ledger row.
+    // The real twenty-first script executes before SQLx inserts its ledger row.
     // An actual SQLite trigger aborts that final insertion, after all earlier
     // pending scripts have run. No migration SQL or checksum is substituted.
     sqlx::raw_sql(
         "CREATE TABLE migration_atomicity_fixture (value TEXT NOT NULL);
          INSERT INTO migration_atomicity_fixture(value) VALUES ('retained owner data');
          CREATE TRIGGER migration_atomicity_fail_last
-         BEFORE INSERT ON _sqlx_migrations WHEN NEW.version = 20
+         BEFORE INSERT ON _sqlx_migrations WHEN NEW.version = 21
          BEGIN
              SELECT RAISE(ABORT, 'cognitive migration atomicity fixture');
          END;",
@@ -157,7 +157,7 @@ async fn failed_late_migration_preserves_committed_prefix_without_partial_schema
     let error = match CognitiveStore::open(&agent_layout).await {
         Ok(store) => {
             store.close().await;
-            panic!("the genuine twentieth-migration failure must propagate");
+            panic!("the genuine twenty-first-migration failure must propagate");
         }
         Err(error) => error,
     };

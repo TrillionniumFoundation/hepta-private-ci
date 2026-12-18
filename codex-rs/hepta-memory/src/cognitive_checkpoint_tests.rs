@@ -429,3 +429,6 @@ mod calculator_retirement_tests;
 #[cfg(unix)]
 #[path = "cognitive_checkpoint_calculator_entry_tests.rs"]
 mod calculator_entry_tests;
+
+#[path = "cognitive_checkpoint_fenced_sender_tests.rs"]
+mod fenced_sender_tests;

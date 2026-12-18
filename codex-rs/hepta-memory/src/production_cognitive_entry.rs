@@ -60,7 +60,7 @@ impl ProductionDurableWriter {
         .await;
         if let Err(error) = checked {
             write
-                .settle(false)
+                .settle(/*commit*/ false)
                 .await
                 .map_err(ProductionWriterError::Durability)?;
             return Err(error);
@@ -73,7 +73,7 @@ impl ProductionDurableWriter {
             Ok(token) => token,
             Err(error) => {
                 write
-                    .settle(false)
+                    .settle(/*commit*/ false)
                     .await
                     .map_err(ProductionWriterError::Durability)?;
                 return self
@@ -100,7 +100,7 @@ impl ProductionDurableWriter {
         // expired or fenced owner rolls them back instead of publishing a row.
         if let Err(error) = self.effect_entry_live_check(entered) {
             write
-                .settle(false)
+                .settle(/*commit*/ false)
                 .await
                 .map_err(ProductionWriterError::Durability)?;
             return Err(error);
@@ -131,7 +131,7 @@ impl ProductionDurableWriter {
                 // operation/owner check or the irreversible SQLite commit gate.
                 if let Err(error) = self.effect_entry_live_check(entered) {
                     write
-                        .settle(false)
+                        .settle(/*commit*/ false)
                         .await
                         .map_err(ProductionWriterError::Durability)?;
                     return Err(error);
@@ -153,7 +153,7 @@ impl ProductionDurableWriter {
                     )
                 })?;
                 write
-                    .settle(false)
+                    .settle(/*commit*/ false)
                     .await
                     .map_err(ProductionWriterError::Durability)?;
                 self.reject_cognitive_entry(

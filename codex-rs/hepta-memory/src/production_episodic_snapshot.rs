@@ -61,8 +61,8 @@ impl Snapshot {
             serde_json::from_str(input).map_err(|error| invalid(error.to_string()))?;
         let body = &snapshot.body;
         if body.schema != "hepta.mem6.snapshot.v1"
-            || !bounded(&body.authority_id, 128)
-            || !bounded(&body.namespace, 128)
+            || !bounded(&body.authority_id, /*maximum*/ 128)
+            || !bounded(&body.namespace, /*maximum*/ 128)
             || body.generation > i64::MAX as u64
             || body.records.len() > MAX_BINDINGS
             || digest(&serde_json::to_value(body).map_err(|error| invalid(error.to_string()))?)?
@@ -80,15 +80,15 @@ impl Snapshot {
                 .ok_or_else(|| invalid("invalid record"))?
                 .remove("record_id");
             if record.namespace != body.namespace
-                || !bounded(&record.source_id, 128)
-                || !bounded(&record.key, 128)
-                || !bounded(&record.text, 4096)
+                || !bounded(&record.source_id, /*maximum*/ 128)
+                || !bounded(&record.key, /*maximum*/ 128)
+                || !bounded(&record.text, /*maximum*/ 4096)
                 || record.version == 0
                 || record.version > record.write_sequence
                 || record.write_sequence > body.generation
-                || !bounded(&record.provenance.source_uri, 1024)
-                || !bounded(&record.provenance.source_version, 128)
-                || !bounded(&record.provenance.episode_id, 128)
+                || !bounded(&record.provenance.source_uri, /*maximum*/ 1024)
+                || !bounded(&record.provenance.source_version, /*maximum*/ 128)
+                || !bounded(&record.provenance.episode_id, /*maximum*/ 128)
                 || !is_digest(&record.provenance.source_sha256)
                 || record.dependencies.len() > 32
                 || record.dependencies.iter().collect::<BTreeSet<_>>().len()

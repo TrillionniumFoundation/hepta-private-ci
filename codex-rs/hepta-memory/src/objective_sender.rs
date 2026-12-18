@@ -29,6 +29,8 @@ pub use model::ObjectiveSenderObservationKind;
 pub use model::ObjectiveSenderOrigin;
 pub use model::ObjectiveSenderRequest;
 pub use model::ObjectiveSenderWriterFence;
+pub use model::OriginalDesktopThreadReference;
+pub use model::OriginalNotesThreadReference;
 pub use read::ObjectiveSenderRetainedCursor;
 pub use read::ObjectiveSenderRetainedPage;
 pub use read::ObjectiveSenderRetainedPosition;
@@ -56,6 +58,19 @@ pub trait ObjectiveSenderCheckpoint: Send + Sync {
         committed: &'a CognitiveRecoveryAnchor,
         writer: &'a ObjectiveSenderWriterFence,
     ) -> impl Future<Output = Result<CognitiveRecoveryAnchor, ObjectiveSenderCheckpointError>> + Send + 'a;
+
+    /// Confirm that the independent host already retains this exact Current.
+    /// This must be read-only at the host: no publication, state transition,
+    /// or fallback to acknowledge_current is permitted. Validate the complete
+    /// cut and original writer binding. Unsupported implementations refuse.
+    fn confirm_retained_current<'a>(
+        &'a self,
+        _committed: &'a CognitiveRecoveryAnchor,
+        _writer: &'a ObjectiveSenderWriterFence,
+    ) -> impl Future<Output = Result<CognitiveRecoveryAnchor, ObjectiveSenderCheckpointError>> + Send + 'a
+    {
+        std::future::ready(Err(ObjectiveSenderCheckpointError::Refused))
+    }
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, thiserror::Error)]
@@ -241,7 +256,12 @@ impl<C: ObjectiveSenderCheckpoint> ProductionObjectiveSender<C> {
         {
             return Err(ObjectiveSenderError::IdentityMismatch);
         }
-        self.writer.verify_current_authority().await?;
+        if let Err(error) = self.writer.verify_current_authority().await {
+            if matches!(&error, ProductionWriterError::CheckpointFenced) {
+                self.require_unretained_snapshot(&request).await?;
+            }
+            return Err(error.into());
+        }
         let mut transaction = self.writer.store.begin_write_transaction().await?;
         let fence = self.writer.current_fence(&mut transaction).await?;
         store::retain(&mut transaction, &request, &fence).await?;
@@ -425,7 +445,15 @@ impl<C: ObjectiveSenderCheckpoint> ProductionObjectiveSender<C> {
     where
         F: FnOnce(&ObjectiveSenderSnapshot) -> Result<(), ObjectiveSenderError> + Send,
     {
-        self.writer.verify_current_authority().await?;
+        if let Err(error) = self.writer.verify_current_authority().await {
+            return match error {
+                ProductionWriterError::CheckpointFenced => {
+                    self.acknowledge_retained_event(ticket, kind, observation, check)
+                        .await
+                }
+                other => Err(other.into()),
+            };
+        }
         if ticket.request.origin.agent_id != *self.writer.owner_agent_id() {
             return Err(ObjectiveSenderError::IdentityMismatch);
         }
@@ -478,3 +506,11 @@ mod crash_tests;
 #[cfg(test)]
 #[path = "cognitive_checkpoint_tests.rs"]
 mod protected_checkpoint_tests;
+
+#[cfg(test)]
+#[path = "objective_sender_fenced_retry_tests.rs"]
+mod fenced_retry_tests;
+
+#[cfg(test)]
+#[path = "objective_sender_desktop_tests.rs"]
+mod desktop_tests;

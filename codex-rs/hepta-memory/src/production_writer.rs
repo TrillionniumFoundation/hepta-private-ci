@@ -95,6 +95,8 @@ pub use objective_sender::ObjectiveSenderRetainedPosition;
 pub use objective_sender::ObjectiveSenderSnapshot;
 pub use objective_sender::ObjectiveSenderTicket;
 pub use objective_sender::ObjectiveSenderWriterFence;
+pub use objective_sender::OriginalDesktopThreadReference;
+pub use objective_sender::OriginalNotesThreadReference;
 pub use objective_sender::ProductionObjectiveSender;
 pub(crate) use objective_sender::verify_sender_store;
 
@@ -900,7 +902,15 @@ impl ProductionDurableWriter {
         topic: impl Into<String>,
         payload_json: impl Into<String>,
     ) -> Result<ProductionQueuedReceipt, ProductionWriterError> {
+        self.store
+            .commit_gate
+            .require_open()
+            .map_err(|_| ProductionWriterError::CheckpointFenced)?;
         self.verify_authority().await?;
+        self.store
+            .commit_gate
+            .require_open()
+            .map_err(|_| ProductionWriterError::CheckpointFenced)?;
         let occurrence_key = occurrence_key.into();
         let topic = topic.into();
         let payload_json = payload_json.into();
@@ -1240,7 +1250,7 @@ impl ProductionDurableWriter {
         )
         .bind(self.lease_id())
         .bind(occurrence_key)
-        .fetch_optional(&self.store.pool)
+        .fetch_optional(self.store.observation_pool())
         .await
         .map_err(|error| ProductionWriterError::Durability(error.to_string()))?
         .ok_or_else(|| {

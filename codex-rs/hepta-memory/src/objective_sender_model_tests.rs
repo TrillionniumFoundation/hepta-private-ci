@@ -289,3 +289,61 @@ fn frozen_credit_fields_remain_bound_and_nested_profile_violations_are_rejected(
         Err(ObjectiveSenderInputError::Bound)
     ));
 }
+
+#[test]
+fn absent_notes_reference_preserves_original_origin_bytes_and_hash_input() {
+    let origin = request().origin;
+    let legacy = format!(
+        "{{\"agent_id\":\"{}\",\"spawn_generation\":1,\"request_id\":19,\"expected_peer_uid\":1000,\"expected_peer_pid\":4321,\"endpoint_identity\":\"/test/original-agentd.sock\"}}",
+        origin.agent_id
+    );
+    assert_eq!(serde_json::to_string(&origin).unwrap(), legacy);
+    let decoded: ObjectiveSenderOrigin = serde_json::from_str(&legacy).unwrap();
+    assert!(decoded.original_notes_thread.is_none());
+    assert!(decoded.original_desktop_thread.is_none());
+    assert_eq!(serde_json::to_string(&decoded).unwrap(), legacy);
+}
+
+#[test]
+fn callback_navigation_is_exclusive_and_malformed_references_fail_closed() {
+    let original = request();
+    let notes = OriginalNotesThreadReference {
+        app_server_session_id: "original-session".into(),
+        thread_id: "original-thread".into(),
+        turn_id: "original-turn".into(),
+        call_id: "original-call".into(),
+        callback_sha256: "66".repeat(32),
+    };
+    let desktop = OriginalDesktopThreadReference {
+        profile: "organ.desktop.thread-tool.v1".into(),
+        tool: "hepta_notes_replace".into(),
+        app_server_session_id: notes.app_server_session_id.clone(),
+        thread_id: notes.thread_id.clone(),
+        turn_id: notes.turn_id.clone(),
+        call_id: notes.call_id.clone(),
+        callback_sha256: notes.callback_sha256.clone(),
+    };
+    let mut origin = original.origin.clone();
+    origin.original_notes_thread = Some(notes.clone());
+    origin.original_desktop_thread = Some(desktop.clone());
+    assert!(matches!(
+        ObjectiveSenderRequest::from_original(original.original.clone(), origin),
+        Err(ObjectiveSenderInputError::Identity)
+    ));
+    let mut invalid_notes = notes;
+    invalid_notes.callback_sha256 = "00".repeat(32);
+    let mut origin = original.origin.clone();
+    origin.original_notes_thread = Some(invalid_notes);
+    assert!(matches!(
+        ObjectiveSenderRequest::from_original(original.original.clone(), origin),
+        Err(ObjectiveSenderInputError::Identity)
+    ));
+    let mut invalid_desktop = desktop;
+    invalid_desktop.tool = "unregistered-tool".into();
+    let mut origin = original.origin.clone();
+    origin.original_desktop_thread = Some(invalid_desktop);
+    assert!(matches!(
+        ObjectiveSenderRequest::from_original(original.original, origin),
+        Err(ObjectiveSenderInputError::Identity)
+    ));
+}

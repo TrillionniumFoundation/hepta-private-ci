@@ -34,6 +34,7 @@ pub use read::ProductionNotesObserver;
 mod fence;
 pub use fence::NOTES_FENCE_TOPIC_V1;
 pub(crate) use fence::NotesFenceProof;
+pub(crate) use fence::NotesFenceSettlementInput;
 pub(crate) use fence::cancellation_payload;
 pub(crate) use fence::fence_settlement_reference;
 pub(crate) use fence::is_notes_topic;
@@ -55,8 +56,8 @@ pub struct NotesTargetIdentity {
 impl NotesTargetIdentity {
     pub fn validate(&self) -> Result<(), String> {
         if self.task_id == 0
-            || !lower_hex(&self.session_instance, 32)
-            || !lower_hex(&self.incarnation, 32)
+            || !lower_hex(&self.session_instance, /*length*/ 32)
+            || !lower_hex(&self.incarnation, /*length*/ 32)
         {
             return Err("invalid Notes application identity".to_string());
         }
