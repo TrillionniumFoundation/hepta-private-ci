@@ -38,7 +38,9 @@ property; a numerical event scheduler still needs to respect the convention.
 ## 2. Mass-conserving active and refractory populations
 
 Let \(\rho(x,t)\) be the unnormalized active density, \(J(t)\) the event flux,
-and \(R(t)\) the refractory probability. With no initial refractory mass,
+and \(R(t)\) the refractory probability. Assume \(x_0>0,N_0=0\),
+\(\rho(x,0)=\delta(x-x_0)\), \(R(0)=0\), and zero probability flux at
+infinity. With these initial conditions,
 
 \[
 \partial_t\rho=-\partial_x(a(t)\rho)
