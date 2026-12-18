@@ -1,0 +1,54 @@
+{
+  "schema": "natural36-isolated-archive-run-v3",
+  "status": "source_frozen_not_executed",
+  "source": {
+    "path": "archive_originals_isolated_v3.py",
+    "git_blob": "5cd19bb278adbf73d1e001da0c65a05d6e982d34",
+    "sha256": "58fcaa2cf24e0e42489f48fc8df5136bc21ef1e5e0fa1ba9061e8e9a62935d15",
+    "bytes": 15193
+  },
+  "process_start_arguments_without_stdin": {
+    "host": "desktop",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-I",
+      "-B",
+      "-u",
+      "-c",
+      "import hashlib, sys\nsource = sys.stdin.buffer.read(65537)\nif len(source) != 15193 or hashlib.sha256(source).hexdigest() != \"58fcaa2cf24e0e42489f48fc8df5136bc21ef1e5e0fa1ba9061e8e9a62935d15\":\n    raise SystemExit(\"archive source byte identity mismatch\")\nexec(compile(source, \"<natural36_isolated_archive_v3>\", \"exec\"), {\"__name__\": \"__main__\"})\n"
+    ],
+    "idempotency_key": "ndu-natural36-isolated-git-archive-v3-20261218-58fcaa2c",
+    "timeout_seconds": 150,
+    "memory_max_bytes": 1073741824,
+    "cpu_quota_percent": 100,
+    "nice": 15
+  },
+  "stdin_binding": "Supply exact UTF-8 bytes of source.git_blob, including final newline, as process_start.stdin. No other tool fields.",
+  "expected_artifact_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/artifact_archive_isolated_v3",
+  "temporary_ref": "refs/heads/artifacts/ndu-natural36-originals-20261218-v3",
+  "success_required": [
+    "authoritative original durable job exit 0 and not timed_out",
+    "receipt.complete true",
+    "receipt original_bytes 5469231 and exact eleven admitted members",
+    "each completed Git process group observed absent",
+    "remote temporary ref equals original candidate commit",
+    "remote commit parents empty; tree has exactly eleven pinned blobs and file sizes"
+  ],
+  "unknown_outcome": "Reconcile only this original job and this exact temporary ref/candidate. Never relaunch under a fresh key, rerun science, retry the obsolete cc721 research-branch push, or delete an unconfirmed ref.",
+  "claims_not_made": [
+    "actual execution",
+    "research branch contains all originals",
+    "array metric recomputation",
+    "general native or model quality improvement"
+  ],
+  "scientific_input_manifest": {
+    "git_blob": "b47526826e25e68866a5b747c8be127f6a8199e1",
+    "sha256": "abd0bedbe4b74e8459e9e819ae36164f9084e159d000694eb56e76f570eee153"
+  },
+  "source_pin_basis_original_read": {
+    "git_blob": "9f44fe8aa7d0bce5952831e95df72dc0621364c2",
+    "path": "artifact_archive_v2/push_intent.json",
+    "sha256": "92add39e3e2345027f878274e3cb07b2f07a201ee8933d37b54b5264f46dcd47",
+    "bytes": 2600
+  }
+}
