@@ -45,8 +45,24 @@ def simulate_renewal(
             "finite parameters, positive margins / diffusion / delay / path count required"
         )
     rng = np.random.default_rng(seed)
-    horizon, variance = float(times[-1]), sigma**2
-    rates = drift - np.diff(boundary) / np.diff(times)
+    horizon = float(times[-1])
+    with np.errstate(over="ignore", divide="ignore", invalid="ignore"):
+        try:
+            variance = sigma**2
+        except OverflowError as error:
+            raise ArithmeticError("diffusion variance overflow") from error
+        rates = drift - np.diff(boundary) / np.diff(times)
+        event_ratio = horizon / refractory
+    if (
+        not np.isfinite(variance)
+        or variance <= 0
+        or not np.isfinite(rates).all()
+        or not np.isfinite(event_ratio)
+        or event_ratio > 1_000_000
+    ):
+        raise ArithmeticError(
+            "derived variance/rates/event bound outside sampler arithmetic profile"
+        )
     clock = np.zeros(paths)
     margin = np.full(paths, initial_margin, dtype=float)
     counts = np.zeros(paths, dtype=np.int64)
@@ -65,6 +81,10 @@ def simulate_renewal(
         absolute_rate = np.abs(rate)
         c = variance * rng.normal(size=len(active)) ** 2 / (2 * x)
         denominator = absolute_rate + c + np.sqrt(c) * np.sqrt(2 * absolute_rate + c)
+        if not np.isfinite(c).all() or not np.isfinite(denominator).all():
+            raise ArithmeticError(
+                "inverse-Gaussian mixture outside finite arithmetic profile"
+            )
         with np.errstate(divide="ignore", invalid="ignore"):
             first_hit = x / denominator
             probability_small = denominator / (denominator + absolute_rate)
@@ -78,6 +98,10 @@ def simulate_renewal(
                 -2 * rate[positive] * x[positive] / variance
             )
             first_hit[np.flatnonzero(positive)[escapes]] = np.inf
+        if np.isnan(first_hit).any() or np.any(first_hit < 0):
+            raise ArithmeticError(
+                "invalid first-hit draw; positive infinity is allowed for escape"
+            )
         hits = first_hit <= duration
         hit_indices = active[hits]
         counts[hit_indices] += 1
@@ -85,6 +109,20 @@ def simulate_renewal(
         margin[hit_indices] = reset_margin
         survivors = active[~hits]
         old_x, old_rate, old_duration = x[~hits], rate[~hits], duration[~hits]
+        with np.errstate(over="ignore", under="ignore", invalid="ignore"):
+            endpoint_mean = old_x + old_rate * old_duration
+            endpoint_scale = sigma * np.sqrt(old_duration)
+            endpoint_variance = variance * old_duration
+        if (
+            not np.isfinite(endpoint_mean).all()
+            or not np.isfinite(endpoint_scale).all()
+            or not np.isfinite(endpoint_variance).all()
+            or np.any(endpoint_scale <= 0)
+            or np.any(endpoint_variance <= 0)
+        ):
+            raise ArithmeticError(
+                "conditional Gaussian endpoint outside finite arithmetic profile"
+            )
         pending = np.arange(len(survivors))
         rounds = 0
         while len(pending):
@@ -98,6 +136,8 @@ def simulate_renewal(
                 sigma * np.sqrt(old_duration[pending]),
             )
             probability = np.zeros(len(pending))
+            if not np.isfinite(y).all():
+                raise ArithmeticError("nonfinite conditional endpoint proposal")
             eligible = y > 0
             probability[eligible] = -np.expm1(
                 -2
@@ -105,6 +145,8 @@ def simulate_renewal(
                 * y[eligible]
                 / (variance * old_duration[pending[eligible]])
             )
+            if not np.isfinite(probability).all():
+                raise ArithmeticError("nonfinite Brownian-bridge survival probability")
             accepted = rng.random(len(pending)) < probability
             margin[survivors[pending[accepted]]] = y[accepted]
             proposals += len(pending)
