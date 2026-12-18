@@ -1,0 +1,60 @@
+{
+  "automatic_retry": false,
+  "environment": {
+    "BLIS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "inputs": {
+    "BP4": {
+      "bytes": 17592,
+      "path": "/workspace/scratch/601614ff46a5/research_tmp/bp4_pair_fresh128_20261218_v1/actual_originals/inputs/models/matched_bp4_f32.safetensors",
+      "sha256": "1bdaf05d66424bf5659a4f3fe9bad4a185aec1ae4bb38b5bee97bca8fe05b134"
+    },
+    "R": {
+      "bytes": 17592,
+      "path": "/workspace/scratch/601614ff46a5/research_tmp/bp4_pair_fresh128_20261218_v1/actual_originals/inputs/models/robust_f32.safetensors",
+      "sha256": "4fb6dc02dfd1ed5f6c7622efbe61d0d7650dd195fa3d0a356a12c482eb14e429"
+    },
+    "combined2241": {
+      "bytes": 914454,
+      "path": "/workspace/scratch/601614ff46a5/research_tmp/fresh128_closed854_hcapture_20261218_v1/critical_originals/output/COMBINED2241_PROTECTED_INPUTS.private.npz",
+      "sha256": "bd79d65fb68943431a7ce1cb37373b4b11e504e5e22a78eba679436e03ca041b"
+    }
+  },
+  "limits": {
+    "AS_bytes": 536870912,
+    "CPU_seconds_hard": 30,
+    "maximum_comparisons": 11205,
+    "maximum_rows": 2241,
+    "wall_seconds": 60
+  },
+  "method": "Compile all legal desired-action comparisons; exact fixed-terminal first-argmax checks; necessary stored-word upper bounds under the historical BP4 2^-10 coordinate box and the historical whole196 R radius4. No optimizer and no new target choice.",
+  "new_Actor_head_optimizer_backward_DP_policy_candidate_world_entropy": 0,
+  "old_box_is_only_a_diagnostic_not_a_new_joint_constraint": true,
+  "output_root": "/workspace/scratch/601614ff46a5/research_tmp/closed2241_constraint_preflight_20261218_v1/output",
+  "output_scope": "All exposed design289 closure rows; no generalization or production claim. If no row obstruction, shared linear/F32 feasibility remains unknown.",
+  "python": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+  "schema": "hepta.closed2241-readonly-constraint-preflight.v1",
+  "source_pins": {
+    "compile_saved_rows.py": {
+      "bytes": 10863,
+      "path": "/workspace/scratch/601614ff46a5/research_tmp/closed2241_constraint_preflight_20261218_v1/source/compile_saved_rows.py",
+      "sha256": "f470a94a49eb275faeff02e1c8ed404284d543db1cc2d0fbef31ea7fa9006e95"
+    },
+    "f32_codec.py": {
+      "bytes": 682,
+      "path": "/workspace/scratch/601614ff46a5/research_tmp/closed2241_constraint_preflight_20261218_v1/source/f32_codec.py",
+      "sha256": "08d0c0b2ceb65121bca0e993277c4072901f3f2eb922d2cf6e07b1ef72a71722"
+    },
+    "tensor_io_source.py": {
+      "bytes": 5182,
+      "path": "/workspace/scratch/601614ff46a5/research_tmp/closed2241_constraint_preflight_20261218_v1/source/tensor_io_source.py",
+      "sha256": "7c56040ade3c9ecff9e5b6163bb9ed0097373672af58e55284252f7aaee2c9d3"
+    }
+  },
+  "sphere_support_sqrt_rounding": "exact rational ceil at2^-80"
+}

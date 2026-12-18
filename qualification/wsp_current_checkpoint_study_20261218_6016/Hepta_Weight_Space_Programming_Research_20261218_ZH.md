@@ -22,13 +22,15 @@ Pocket4 Laya/ModernBERT、Fit53、HCSNQ001 是不同模型。研究用 Fit53 的
 
 ### 2.1 当前状态与完整身份
 
-最新读取覆盖 06:24:19–06:24:41 EST，状态文件自身时间为 06:24:24.383：114 completed、2 failed、0 running、0 admitted；当前候选仍为 8fe51f…bf5a，对应下表 94a8… 小适配器，原 job 整文件 SHA 也未改变。当前控制状态为 HOLD_NEW_TRAINING_RESOURCE_OR_SOURCE，资源原因 HOST_FULL_MEMORY_PSI_PRESSURE，未取得 worker lease。当前没有运行中的训练，不能把已完成候选称为正在训练。
+最新控制状态时间为纽约 08:34:29.912，评估状态时间为 08:35:05.593：114 completed、2 failed、0 running、0 admitted；当前候选仍为 8fe51f…bf5a，对应下表 94a8… 小适配器，原 job 整文件 SHA 也未改变。当前控制状态已变为 HOLD_NEW_TRAINING_FORWARD_WINDOW，阻塞为 TRAINING_AND_FORWARD_WINDOW_DO_NOT_FIT；资源阻塞列表为空，manual_hold=false，worker_launch_authority=false。当前没有运行中的训练，不能把已完成候选称为正在训练。
 
-02:49:23–02:49:32 EST 的较早快照曾为 WAITING_FOR_NEW_MATURE_LABELS、资源阻塞列表为空；06:24 再次出现内存压力，说明资源状态会变化。当时的窗口快照为可用融合窗口 0、不可用 24，权威行情约 44.12 天未更新；本次没有把这个旧行情年龄伪装成新测量。
+02:49:23–02:49:32 EST 的较早快照曾为 WAITING_FOR_NEW_MATURE_LABELS；06:24:24.383 曾为 HOLD_NEW_TRAINING_RESOURCE_OR_SOURCE，原因 HOST_FULL_MEMORY_PSI_PRESSURE。08:34 的新状态已取代这些历史快照作为当前控制观测。早先可用融合窗口 0、不可用 24及权威行情约 44.12 天未更新，是旧窗口记录，未作为新测量使用。新状态给出下一个日历资格时间为纽约 12 月 20 日 17:15，但未分配 trial，也未证明届时具有新鲜数据或实际启动资格。
 
 06:24 的资源诊断明确 manual_hold.present=false、scope=NEW_HEAVY_GPU_WORK_ONLY、historical_cpu_closeout_blocked=false。独立历史 CPU 探针使用 1 核、8 GiB 实际 cgroup 上限和启动时至少 10 GiB MemAvailable 门，没有修改原训练资源门。当前候选仍注册为 NO_FORWARD_TRIAL，其 checked_at 为原 11 月 5 日，future_observations=0；这项注册状态不是性能结果。完整新快照与执行前冻结记录见 `qualification/wsp_pocket4_actual_six_forward_20261218_6016/frozen`。
 
-早先进程/服务检查发现执行服务反复退出、控制 socket 缺失；本次新状态仍记录 automatic_trading=false、canonical owner 未连接、预测 worker=0。三个文件是分别读取、逐文件 SHA 校验的状态快照，不是跨文件原子事务。参数编辑无法补回缺失行情和未来评估窗口。候选尚未取得 forward trial，不能称已在未来质量试验中失败。
+早先进程/服务检查发现执行服务反复退出、控制 socket 缺失。最新记录 automatic_trading=false、订单数 0、source_check=NOT_PERFORMED_FOR_STATUS；不能用状态读取声称源码已再次核验或服务问题已修复。当前评估汇总中的 71 个 REJECTED plan、1,005 个 observed 和 3,431 个 censored 计数属于整体历史记录，不是当前候选的独立未来试验。三个文件分别读取并逐文件 SHA 校验，不是跨文件原子事务。参数编辑无法补回缺失行情和未来评估窗口。候选尚未取得 forward trial，不能称已在未来质量试验中失败。
+
+最新控制、评估、原 job 完整字节 SHA 分别为 `51f825a76e352e276e07b84af327adb4de5701af638b02dc04f2a817b27713ab`、`64358595f47d24d8e3ff535df8dd8f64ef94a7438c518bd171adb3d8613e26f6`、`6aa613e66402422a3a3e8061d5d4b64543579e4823518dd39cccd2d39131b5a5`。当前 adapter 的版本、9,988 字节及 SHA 仍相同。父目录再次只见 adapter.safetensors 和 candidate.json；较大根目录读取超时、已识别 seed.json 的元数据请求 SSH255 失败均保留，不能据此称文件不存在或父训练数据已经恢复。公开摘要见 `qualification/wsp_pocket4_current_status_20261218T1335Z_6016`。
 
 | 对象 | 完整字节数 | SHA256 |
 |---|---:|---|
@@ -478,6 +480,20 @@ worker CPU 1.463484348 秒、wall 2.959432336 秒，含启动 wall 3.214691102 �
 
 本实现复用原单步 core，验证增量调度与旧值复用，不构成独立单步公式验证或 HIA 原生价值执行。完整定理、循环系统低秩推广、源代码和原始回执见 `qualification/wsp_exposed17_incremental_values_20261218_6016`。
 
+### 8.13 真实闭包 H 已捕获，微小编辑盒存在可证明障碍
+
+原 Python/NumPy/BLAS/libc/libm、舍入模式、线程环境与 CPU affinity 绑定后，完成 854 次原 BP4 Actor 前向。真实 tanh 对象不被替换，预测后仅复制其内容；4,270 组原输出字段逐字相同，854 个动作与保存 BP4 相同。复用旧 1,387 行后，2,241 行联合输入为 914,454 字节，SHA `bd79d65fb68943431a7ce1cb37373b4b11e504e5e22a78eba679436e03ca041b`。所有输入已曝光，不是新泛化样本。
+
+联合标签要求相对 BP4 改变 20 个状态，其中旧设计闭包 1 个、新闭包 19 个。2,241 个 exact H/mask/fixed-terminal key 均不同，未见重复或冲突；这只排除精确别名矛盾，不能据此证明共享 Q147 可实现。H 的最小非零原始二进制网格幂为 −69、绝对值均不超过 1。捕获 worker CPU 5.930617272 秒、wall 15.338740416 秒、RSS 87,172 KiB；新增 DP、优化、训练、权重、世界和 native 均为 0。原结果 SHA `18c201c9e023a4cc2fcb6dd1fc8a8b273dde027ec010053646026e1bee83dcbe`。
+
+随后一次只读精确约束编译形成 5,632 个含可编辑 Q 的比较与 1,794 个固定终端比较，后者全部通过；其中 2,234 个 Q 比较必须严格大于，20 个目标变化状态涉及 67 个 Q 比较。使用 first-legal tie 规则及原 F64 点积误差界，在 BP4 每坐标 ±2⁻¹⁰ 的旧盒中得到 10 个单比较实际动作不可能见证。例如 iid_49 根的目标 SUBMIT1 对 WAIT，原间隔约 −0.39361685，即使取整个盒的最有利上界仍约 −0.37921854。这个盒内继续优化或训练不能实现冻结的全部目标。
+
+历史完整 196 维 head 距 R 的 L2 半径为 4，其平方为 16；固定 BP4 的 B49 已消耗平方距离 0.007758255844938673，留给 Q147 的平方半径为 15.992241744155061。这个较大域中未见单行上界矛盾，联合可行性仍未知。必要的 BP4 Q 修改 L2 范数至少约 0.151858203，精确有理数平方下界的十进制近似为 0.02306091382793758；这不是一个已求出的候选。
+
+只读编译 CPU 6.582434048 秒、wall 6.610903874 秒、RSS 33,552 KiB；0 新 Actor、求解器、候选、训练或价值 DP。原结果 SHA `e69494e3ad4fa3f1bbf5a7c89778d74abd2b8fe6936ead610af12583fcadd369`。完整计算规则和所有 10 个见证已保留。下一步问题是同一 Q147 同时满足全部保护行，并经一次实际 F32 存储及原 Actor 验证；不能只拟合这 20 个目标状态。
+
+[共享 Q147 实现推导](SHARED_Q147_REALIZATION_ZH.md) 进一步区分原严格动作区域、带数值余量的闭凸内域和实际 F32 参数集合。严格区域上的最小范数可能只有下确界；连续内问题的唯一最优、F32 可行修复和全局 NDU 最优是不同结论。若预选标签无法实现，可研究联合选择安全动作与闭包，但这仍是未执行的替代方案。
+
 ## 九、HIA / HeptaRuntime 子系统
 
 目标架构如下；质量准入与事务执行各自有明确证据。
@@ -562,7 +578,7 @@ Pocket4 的 frozen PRICE 表示缓存为进程内缓存；closed-ACT 持久缓�
 
 已完成官方复现/消融、实际 checkpoint 和校准拆分、真实首次分歧/单步反事实、旧挑战恢复、固定 B 权重求解与拒绝、同 BP4 起点的直接/训练完整 161 世界验证、一次五端点新 128 检验、其中四世界的保存值因果归因和全部 17 缺口世界的逐状态包络、精确 KKT 同字节与独立复核、Belief49/ACT64 修复边界、4,080 条曝光账本、Pocket 历史 62 行和 ACT394 谱系检查及六次实际模型前向、固定校准与真实 ACT 保存激活分析、原生支持/argmax/浮点头阶段 1 及全 71,433 状态阶段 2、D/T 精确稳定筛查及未决行 HIA 重放、MCP 回滚验证。
 
-本次还闭合了 17 世界的安全策略存在、854 行最小新隐藏输入范围、170 行增量 backup 与 19,160 项完整参考相等，以及新保存 head 消费者的实际构建和 10 调用 MCP 验收。父原训练行与 62 条历史观测的条件性时间排除也已完成，限定条件见第 2.7 节。
+本次还闭合了 17 世界的安全策略存在、854 行原环境真实隐藏表示捕获、2,241 行共享约束的只读精确编译、旧微小编辑盒的 10 个不可能见证、170 行增量 backup 与 19,160 项完整参考相等，以及新保存 head 消费者的实际构建和 10 调用 MCP 验收。父原训练行与 62 条历史观测的条件性时间排除也已完成，限定条件见第 2.7 节。
 
 尚需闭合：将 17 世界已找到的安全闭包策略实现为共享权重并保留其他世界；Pocket4 父原训练 dataset 的完整恢复、未来独立窗口及修改后的质量增益；ACT 到全局 utility 的目标连接；精确规划见证的原生接受、完整数值规划、真实 Actor 绑定和生产安装/采用闭环。Pocket4 的六次实际前向及保存 head 的真实 MCP 验收已完成，不能继续记为待重建。D 的五个局部退化和 T 的一好一坏根变化已经定位，但尚未由新参数修复。两个固定端点的新 128 比较、BP4 原生保存状态验证及 D/T 候选完整策略对账已经执行；负结果也不能删除或解释为已修复。原 F64 规划失败已由独立有理数构造解决连续内问题，旧失败记录不变。
 
@@ -590,6 +606,10 @@ Pocket4 的 frozen PRICE 表示缓存为进程内缓存；closed-ACT 持久缓�
 - 本目录 FROZEN_HEAD_SCORE_SCREEN_ZH.md：固定 H49、存储 F32 修改和原生舍入界下的动作稳定筛查。
 - qualification/wsp_exposed17_viability_20261218_6016：17 世界的两模式可行性、22 个冻结策略、44 次精确 DP、完整闭包和全部原始结果。
 - qualification/wsp_fresh128_target_selector_20261218_6016：固定 SQ17/BP4_111 目标、854 行新 H 范围与旧 1,387 行复用。
+- qualification/wsp_closed854_hcapture_20261218_6016：854 次原环境实际 Actor 捕获、完整原输出逐字核对及 2,241 行联合输入身份。
+- qualification/wsp_closed2241_constraint_preflight_20261218_6016：5,632 个 Q 比较、1,794 个固定比较、旧盒不可能见证与历史 R 球必要条件。
+- qualification/wsp_pocket4_current_status_20261218T1335Z_6016：08:34–08:35 纽约时间当前状态、未改变的候选及原件归档身份。
+- 本目录 SHARED_Q147_REALIZATION_ZH.md：严格策略区、闭凸内域、F32 存储与联合安全动作选择的理论边界。
 - qualification/wsp_exposed17_incremental_values_20261218_6016：170 行精确增量 backup、19,160 项原参考相等、完整推导与单次执行回执。
 - qualification/wsp_cloud_readiness_20261218T1322Z_6016：08:22 纽约时间的实际云入口资格、原 durable job 终态与私有归档身份。
 - hepta-runtime 的 experiments/weight/hia_saved_head_cohort_bridge_20261218/completed_stdio_v1：新研究二进制、10 调用真实 MCP 验收、完整父权重恢复与实际资源计量。
