@@ -401,7 +401,15 @@ async fn conpty_ctrl_c_interrupts_powershell_foreground_child() -> anyhow::Resul
     let (session, mut output_rx, exit_rx) = combine_spawned_output(spawned);
     let writer = session.writer_sender();
     writer.send(b"ping.exe -4 -t localhost\n".to_vec()).await?;
-    wait_for_output_contains(&mut output_rx, "127.0.0.1", /*timeout_ms*/ 10_000).await?;
+    // The address also appears in ping's startup header. Wait for a reply's
+    // TTL field before injecting the foreground interrupt.
+    let before_ctrl_c =
+        wait_for_output_contains(&mut output_rx, "TTL=", /*timeout_ms*/ 10_000).await?;
+    assert!(
+        String::from_utf8_lossy(&before_ctrl_c).contains("127.0.0.1"),
+        "ping readiness did not include the loopback address: {:?}",
+        String::from_utf8_lossy(&before_ctrl_c)
+    );
 
     writer.send(vec![0x03]).await?;
     tokio::time::sleep(tokio::time::Duration::from_millis(200)).await;
@@ -411,7 +419,13 @@ async fn conpty_ctrl_c_interrupts_powershell_foreground_child() -> anyhow::Resul
         "Microsoft Windows",
         /*timeout_ms*/ 10_000,
     )
-    .await?;
+    .await
+    .map_err(|error| {
+        error.context(format!(
+            "PowerShell {program:?} output before Ctrl-C: {:?}",
+            String::from_utf8_lossy(&before_ctrl_c)
+        ))
+    })?;
 
     writer.send(b"exit 0\n".to_vec()).await?;
     let (remaining, exit_code) =

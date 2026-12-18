@@ -2,6 +2,9 @@ use super::*;
 use pretty_assertions::assert_eq;
 use windows_sys::Win32::Storage::FileSystem::WRITE_DAC;
 
+#[path = "acl_write_access_facts.rs"]
+mod facts;
+
 #[test]
 fn existing_native_deny_does_not_require_write_dac() -> Result<()> {
     let fixture = tempfile::tempdir()?;
@@ -61,26 +64,36 @@ fn existing_native_deny_does_not_require_write_dac() -> Result<()> {
         acl_api_result(&path, "seed owner WRITE_DAC denial", code)?;
     }
     let query = OpenOptions::new().access_mode(READ_CONTROL).open(&path)?;
-    // Use the same rights/flags as a real repair; an unexpected granted handle
-    // is closed before the host-control assertion fails.
-    let write_denied = unsafe {
-        let raw = windows_sys::Win32::Storage::FileSystem::ReOpenFile(
-            query.as_raw_handle() as HANDLE,
-            WRITE_DAC,
-            FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
-            FILE_FLAG_BACKUP_SEMANTICS,
-        );
-        if raw == INVALID_HANDLE_VALUE {
-            std::io::Error::last_os_error().raw_os_error()
-        } else {
-            CloseHandle(raw);
-            None
+    // Prove the current repair opener cannot acquire WRITE_DAC. The existing
+    // deny inspection must still succeed through its read-only no-op path.
+    let (write_denied, repair) = match super::super::deny::open_acl_repair_handle(&query, &path) {
+        Ok(file) => {
+            drop(file);
+            (None, "granted (handle closed without mutation)".to_string())
+        }
+        Err(error) => {
+            let code = error
+                .chain()
+                .find_map(|cause| cause.downcast_ref::<std::io::Error>())
+                .and_then(std::io::Error::raw_os_error);
+            (code, format!("{error:#}"))
         }
     };
+    if write_denied != Some(ERROR_ACCESS_DENIED as i32) {
+        let owner_dacl = facts::owner_dacl(&query, &owner_rights);
+        let privileges = facts::privileges();
+        eprintln!(
+            "ACL_WRITE_DAC_PRECONDITION actual_repair={repair} owner_dacl={owner_dacl:?} privileges={privileges:?}"
+        );
+    }
     assert_eq!(
         write_denied,
         Some(ERROR_ACCESS_DENIED as i32),
         "host control must really lack WRITE_DAC"
+    );
+    assert!(
+        repair.starts_with("open ACL repair handle for "),
+        "host control must fail when opening the repair handle: {repair}"
     );
     let before = actual_dacl_bytes(&path)?;
     let noops = unsafe {
