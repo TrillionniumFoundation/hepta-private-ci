@@ -128,6 +128,9 @@ async fn compaction_runtime_shutdown_retains_the_same_file_owner_without_settlin
     let cancellation = CancellationToken::new();
     // into_parts already returns the exact Arc<File> held by the runtime.
     let weak_lock = Arc::downgrade(&writer_lock);
+    // Both fixture hosts share the recovered verifier's original File.
+    // Exclude only this local reference, which is transferred to the task.
+    let fixture_file_owners = Arc::strong_count(&writer_lock) - 1;
     let mut tasks = RuntimeTasks::new(cancellation.clone(), Duration::from_secs(3))?;
     tasks.spawn_required(
         "compaction-metadata-recovery",
@@ -138,12 +141,10 @@ async fn compaction_runtime_shutdown_retains_the_same_file_owner_without_settlin
         weak_lock.upgrade().is_some(),
         "the scheduled task retains the exact file Arc"
     );
+    assert_eq!(weak_lock.strong_count(), fixture_file_owners + 1);
     tasks.run_until(async { Ok(()) }).await?;
     assert_eq!(tasks.active_count(), 0);
-    assert!(
-        weak_lock.upgrade().is_none(),
-        "joined shutdown releases its file owner"
-    );
+    assert_eq!(weak_lock.strong_count(), fixture_file_owners);
     assert_eq!(
         fixture
             .writer
@@ -153,6 +154,15 @@ async fn compaction_runtime_shutdown_retains_the_same_file_owner_without_settlin
         LocalOutcomeState::Queued
     );
     assert_eq!(fixture.writer.writer().recovery_anchor().await?, before);
+    // The queued-state and exact-cut checks still use the original writer.
+    // Retire both fixture handles before requiring the final File reference
+    // to disappear. A leaked runtime owner still fails this original check.
+    drop(fixture.compaction);
+    drop(fixture.writer);
+    assert!(
+        weak_lock.upgrade().is_none(),
+        "joined shutdown releases its file owner"
+    );
     Ok(())
 }
 
