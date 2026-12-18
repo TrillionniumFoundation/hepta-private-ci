@@ -39,6 +39,8 @@ use crate::error::io_context;
 mod diagnostics;
 
 pub(crate) use diagnostics::ControlPhase;
+pub(crate) use diagnostics::record_generation_failure;
+pub(crate) use diagnostics::record_owner_entry;
 pub(crate) use diagnostics::record_phase;
 
 const CONNECTION_CAPACITY: usize = 32;
@@ -55,6 +57,8 @@ pub(crate) struct AgentdControlServer {
     socket_path: PathBuf,
     #[cfg(unix)]
     socket_identity: (u64, u64),
+    #[cfg(target_os = "linux")]
+    root_bound: bool,
     state: Arc<AgentdState>,
     cancellation: CancellationToken,
     connections: Arc<Semaphore>,
@@ -90,6 +94,8 @@ impl AgentdControlServer {
             socket_path,
             #[cfg(unix)]
             socket_identity,
+            #[cfg(target_os = "linux")]
+            root_bound: false,
             state,
             cancellation,
             connections: Arc::new(Semaphore::new(CONNECTION_CAPACITY)),
@@ -112,17 +118,65 @@ impl AgentdControlServer {
         Ok(server)
     }
 
+    #[cfg(target_os = "linux")]
+    pub(crate) fn from_root_bound(
+        socket: std::os::fd::OwnedFd,
+        socket_path: &Path,
+        state: Arc<AgentdState>,
+        cancellation: CancellationToken,
+    ) -> Result<Self, AgentdError> {
+        let socket = crate::listen_root_bound_socket(socket, socket_path)?;
+        let listener = UnixListener::from_inherited(socket, socket_path)?;
+        let socket_identity = control_socket_identity(socket_path)?.ok_or_else(|| {
+            AgentdError::Protocol("inherited control path is not a socket".into())
+        })?;
+        Ok(Self {
+            listener,
+            socket_path: socket_path.to_path_buf(),
+            socket_identity,
+            root_bound: true,
+            state,
+            cancellation,
+            connections: Arc::new(Semaphore::new(CONNECTION_CAPACITY)),
+        })
+    }
+
+    #[cfg(unix)]
+    fn ensure_control_peer(&self, stream: &UnixStream) -> Result<(), AgentdError> {
+        #[cfg(target_os = "linux")]
+        if self.root_bound {
+            return stream
+                .ensure_current_user_or_root_peer()
+                .map_err(AgentdError::Io);
+        }
+        ensure_control_peer(stream)
+    }
+
     pub(crate) async fn run(mut self) -> Result<(), AgentdError> {
+        let mut connections = tokio::task::JoinSet::new();
+        let mut failure = None;
         loop {
-            let stream = tokio::select! {
-                _ = self.cancellation.cancelled() => return Ok(()),
-                accepted = self.listener.accept() => accepted?,
+            let accepted = tokio::select! {
+                biased;
+                _ = self.cancellation.cancelled() => break,
+                Some(completion) = connections.join_next(), if !connections.is_empty() => {
+                    retain_connection_failure(&mut failure, completion);
+                    continue;
+                }
+                accepted = self.listener.accept() => accepted,
+            };
+            let stream = match accepted {
+                Ok(stream) => stream,
+                Err(error) => {
+                    failure.get_or_insert_with(|| error.into());
+                    break;
+                }
             };
             // Socket path permissions protect rendezvous, but same-UID peers
             // still need a kernel-authenticated identity check before they can
             // consume a connection slot or submit any control frame.
             #[cfg(unix)]
-            if let Err(error) = ensure_control_peer(&stream) {
+            if let Err(error) = self.ensure_control_peer(&stream) {
                 eprintln!("rejecting unauthenticated Agentd control peer: {error}");
                 continue;
             }
@@ -141,7 +195,7 @@ impl AgentdControlServer {
                 continue;
             };
             let state = Arc::clone(&self.state);
-            tokio::spawn(async move {
+            connections.spawn(async move {
                 let _permit = permit;
                 let observation = Arc::new(diagnostics::ConnectionObservation::default());
                 let result = timeout(
@@ -154,21 +208,68 @@ impl AgentdControlServer {
                 )
                 .await;
                 match result {
-                    Ok(Ok(())) => {}
-                    Ok(Err(error)) => eprintln!(
-                        "{}",
-                        observation.failure(diagnostics::handler_error_class(&error))
-                    ),
-                    Err(_elapsed) => eprintln!("{}", observation.failure("timeout")),
+                    Ok(Ok(())) => Ok(()),
+                    Ok(Err(error)) => {
+                        eprintln!(
+                            "{}",
+                            observation.failure(diagnostics::handler_error_class(&error))
+                        );
+                        if observation.retain_join_failure() {
+                            Err(error)
+                        } else {
+                            Ok(())
+                        }
+                    }
+                    Err(_elapsed) => {
+                        eprintln!("{}", observation.failure("timeout"));
+                        if observation.retain_join_failure() {
+                            Err(AgentdError::Protocol(
+                                "agentd control connection timed out".to_string(),
+                            ))
+                        } else {
+                            Ok(())
+                        }
+                    }
                 }
             });
         }
+        // Stop admission before joining every accepted handler. Each handler
+        // retains its original whole-connection timeout and permit. Dropping
+        // this supervisor aborts its owned handlers instead of detaching them.
+        while let Some(completion) = connections.join_next().await {
+            retain_connection_failure(&mut failure, completion);
+        }
+        match failure {
+            Some(error) => Err(error),
+            None => Ok(()),
+        }
+    }
+}
+
+fn retain_connection_failure(
+    failure: &mut Option<AgentdError>,
+    completion: Result<Result<(), AgentdError>, tokio::task::JoinError>,
+) {
+    let error = match completion {
+        Ok(Ok(())) => return,
+        Ok(Err(error)) => error,
+        Err(error) => {
+            AgentdError::Protocol(format!("agentd control connection task failed: {error}"))
+        }
+    };
+    if failure.is_none() {
+        *failure = Some(error);
     }
 }
 
 #[cfg(not(windows))]
 impl Drop for AgentdControlServer {
     fn drop(&mut self) {
+        // The Root launcher owns cleanup of every inherited pathname.
+        #[cfg(target_os = "linux")]
+        if self.root_bound {
+            return;
+        }
         // Cleanup is scoped to the original rendezvous in the private directory.
         #[cfg(unix)]
         match control_socket_identity(&self.socket_path) {
@@ -221,6 +322,8 @@ async fn serve_connection(
     }
     record_phase(ControlPhase::DecodeFrame);
     let request: AgentdRequest = serde_json::from_slice(&frame)?;
+    diagnostics::record_request(&request.method);
+    let mut generation_failure = None;
     let response = if request.schema_version != AGENTD_CONTROL_SCHEMA_VERSION {
         error_response(
             &state,
@@ -235,13 +338,22 @@ async fn serve_connection(
             .await
         {
             Ok(response) => response,
-            Err(error) => error_response(
-                &state,
-                request.request_id,
-                request.spawn_generation,
-                "request_rejected",
-                &error.to_string(),
-            ),
+            Err(error) => {
+                let response = error_response(
+                    &state,
+                    request.request_id,
+                    request.spawn_generation,
+                    "request_rejected",
+                    &error.to_string(),
+                );
+                // Preserve the existing error reply, then report a genuine
+                // generation failure to the owner even if that reply succeeds.
+                // A stale request spawn is rejected before this marker exists.
+                if diagnostics::generation_failed() {
+                    generation_failure = Some(error);
+                }
+                response
+            }
         }
     };
     record_phase(ControlPhase::EncodeResponse);
@@ -256,7 +368,10 @@ async fn serve_connection(
     writer.write_all(&bytes).await?;
     record_phase(ControlPhase::Shutdown);
     writer.shutdown().await?;
-    Ok(())
+    match generation_failure {
+        Some(error) => Err(error),
+        None => Ok(()),
+    }
 }
 
 fn error_response(
@@ -379,10 +494,14 @@ mod native_tests;
 mod peer_auth_tests;
 
 #[cfg(all(test, unix))]
+#[path = "control_join_tests.rs"]
+mod joined_connections;
+
+#[cfg(all(test, unix))]
 mod tests {
     use super::*;
 
-    fn control_owner_test_state(root: &Path) -> anyhow::Result<Arc<AgentdState>> {
+    pub(super) fn control_owner_test_state(root: &Path) -> anyhow::Result<Arc<AgentdState>> {
         let fleet_path = root.join("fleet");
         let fleet_root = codex_hepta_paths::HeptaFleetRoot::parse(fleet_path.clone())?;
         let registry = codex_hepta_fleet::FleetRegistry::initialize(fleet_root.clone())?;
