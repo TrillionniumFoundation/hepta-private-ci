@@ -1,0 +1,301 @@
+{
+  "schema": "hepta.encoder.asset-v6-original-failure-reception.v1",
+  "status": "FAILED_ORIGINALS_RECEIVED_FIRST12_NOT_ADMITTED",
+  "job": {
+    "host": "desktop",
+    "job_id": "1a28a3e2d7b-774e-5fc8",
+    "request_digest": "baffb2228befd0a986d36847c6d28cbabf66af5df0ea568d77e95e6b79663d91",
+    "original_after_fence_request_git": "420404d620959e293e08d30246c7aff984ae214f",
+    "authoritative_state": "failed",
+    "exit_code": 1,
+    "timed_out": false,
+    "cancelled": false,
+    "terminal_publication_confirmed": true,
+    "output_complete": true,
+    "output_durable": true,
+    "stdout_bytes": 7696,
+    "stderr_bytes": 0,
+    "first_two_status_calls": "transport deadline, retained; third original status confirmed failed",
+    "old_job": "1a28a362b03-774e-5f81",
+    "old_job_history": "formally future-launch fenced by ROOT; historical outcome unknown, not reclassified by this new job"
+  },
+  "source": {
+    "git": "9329cc0b835547e959ebffb93e087a5c4824cf1b",
+    "bytes": 10908,
+    "sha256": "8b3c00756ac0d284ac3ff73bef736491d5fd2e4d2be788645e25ffdf967855c7"
+  },
+  "predecessors": {
+    "environment_receipt": {
+      "bytes": 18866,
+      "sha256": "1d3881510a5f3113eaed3280119a72d89d095781d4c1aee8e45d3c9d0e87dc26"
+    },
+    "runtime_lock": {
+      "bytes": 2971,
+      "sha256": "d42873ef856eb4d4d3f338895f590e834944a0db43547caa62407efc1078f623"
+    },
+    "environment_reception_delivery_git": "69bf5e5ee7a59b8c8d3db7e6f2f6d5196ea07570"
+  },
+  "observed_result": {
+    "assets_verified": false,
+    "encoder_accepted": false,
+    "model_loaded": false,
+    "error": "RuntimeError('ASSET_INCOMPLETE')",
+    "complete_small_assets": 7,
+    "complete_small_asset_bytes": 30758,
+    "attempted_assets": 8,
+    "remaining_unattempted_assets": 7,
+    "weight_expected_bytes": 1488915288,
+    "weight_reported_streamed_bytes": 524178767,
+    "weight_reported_streamed_sha256": "5f390388332bcf9b4557b08ddd38b61abced59a5959e653e64c67d3f376e7691",
+    "retained_partial": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/model/model.safetensors.partial",
+    "retained_partial_full_identity_verified": false,
+    "weight_elapsed_seconds": 303.3119854182005,
+    "total_elapsed_seconds": 325.58941872417927,
+    "cpu_seconds": 8.67508,
+    "reported_maxrss_bytes": 25645056,
+    "cause_scope": "HTTP200 declared full length; stream ended shorter and source refused ASSET_INCOMPLETE. No root-cause attribution to server/proxy/time quota.",
+    "first12_executed": false
+  },
+  "receiver_verification": {
+    "normal_readonly_h_calls": 7,
+    "candidate_execution": false,
+    "h_mutations": false,
+    "git_ref_writes": false,
+    "complete_stdout_hex_equals_utf8": true,
+    "cursors_exact": true,
+    "receipt_file_exactly_equals_stdout": true,
+    "eleven_stage_files_complete_size_sha_verified": true,
+    "source_copy_equals_frozen_source": true,
+    "eight_per_asset_json_equal_original_receipt_rows": true,
+    "seven_small_asset_bytes_independently_received": true,
+    "seven_small_asset_sha256_and_git_equal_receipt_and_fixed_api": true,
+    "weight_or_partial_read": false,
+    "atomic_snapshot_claimed": false,
+    "all35_git_roundtrip_exact": true,
+    "raw_h_text_preserved": true,
+    "tool_error_wrappers": "Explicitly marked serialized; original content.text also preserved.",
+    "request_records": "Receiver argument records, not claimed original provider process-start receipts."
+  },
+  "counts": {
+    "files": 35,
+    "raw_artifact_files": 18,
+    "total_bytes": 160687
+  },
+  "files": [
+    {
+      "path": "asset_stage_v1/asset_receipt.json",
+      "git": "7863a1b4d00d39fb1cfee3ef29f1364af3017adf",
+      "bytes": 7696,
+      "sha256": "a196f5f75f76b41c97443fe617361a88816967f87503679d19506c5120568b7c"
+    },
+    {
+      "path": "asset_stage_v1/model_api.original.json",
+      "git": "666e56891299a6b1e8bda3674c1d46bca97e3237",
+      "bytes": 6684,
+      "sha256": "b3b4a48986789f62fd96c7318e324c26409473c512776d7c19dc0624a2c5378b"
+    },
+    {
+      "path": "asset_stage_v1/download_model_assets.py",
+      "git": "9329cc0b835547e959ebffb93e087a5c4824cf1b",
+      "bytes": 10908,
+      "sha256": "8b3c00756ac0d284ac3ff73bef736491d5fd2e4d2be788645e25ffdf967855c7"
+    },
+    {
+      "path": "asset_stage_v1/asset_01.json",
+      "git": "a84c114583469af1617e8adae612056293b5625c",
+      "bytes": 713,
+      "sha256": "a912164151267724fe4ed0c664c94a8c7c6aaee2823014159821f3e250382d86"
+    },
+    {
+      "path": "asset_stage_v1/asset_02.json",
+      "git": "d11fd8b55ab2f68c603331e3c576d46450ca0922",
+      "bytes": 730,
+      "sha256": "ce3bb62fa7ce18b1ca9eec0fc735e8a153a4e3d68a4a579603244878ed9a7796"
+    },
+    {
+      "path": "asset_stage_v1/asset_03.json",
+      "git": "04d9bfc12f70937ab9f213363e2c918b3df1ec24",
+      "bytes": 735,
+      "sha256": "34b8099d32e9d41bcc0bb24de01f68b5d4785bb423c65f26c4f7015d7b31d312"
+    },
+    {
+      "path": "asset_stage_v1/asset_04.json",
+      "git": "4901e6765e3b9b260231c36988acc6fd688aaa93",
+      "bytes": 702,
+      "sha256": "8b9d038e0e782ff557c39f78f964ec9a7fb2a17e81a474e6405c2ba5c8ea682e"
+    },
+    {
+      "path": "asset_stage_v1/asset_05.json",
+      "git": "6cdb33212dae0e66842c37207939879d2583db1d",
+      "bytes": 729,
+      "sha256": "f1cb58840d3800ab81e086aef1f869d169e68eb29c1f0448570b2506bf4c33c5"
+    },
+    {
+      "path": "asset_stage_v1/asset_06.json",
+      "git": "aba7f6699715dd4aa1ab7e95248ec1572cee08f5",
+      "bytes": 705,
+      "sha256": "41326c8b50a457648a06dfae58cc2e3ac888be361f201af1fc8fd84db7b2f549"
+    },
+    {
+      "path": "asset_stage_v1/asset_07.json",
+      "git": "e7921be0a979c85e5a6f8a7368a02483a038beff",
+      "bytes": 770,
+      "sha256": "79a78df86fb656eb4c8e69aa1ea3ba15a1b393c08a4d629153595a83a75d013a"
+    },
+    {
+      "path": "asset_stage_v1/asset_08.json",
+      "git": "5fa8a5cac7751ffa36a6fd16549719c6609d3b48",
+      "bytes": 846,
+      "sha256": "052a4c823ed36e1f1f1f55206be974ebe8fe609c4cfeaa36cef2fe2268bf78ce"
+    },
+    {
+      "path": "model/.gitattributes",
+      "git": "341d702660437460ba92cd99ce60f4d66545521b",
+      "bytes": 1301,
+      "sha256": "bcdccfaa66bc1240c7192dbd374cfb39b695bb1d8ff6b7ce0113aa5e9ac21a44"
+    },
+    {
+      "path": "model/1_Pooling/config.json",
+      "git": "2730fc1de168630e474c4066987f46d091de2189",
+      "bytes": 90,
+      "sha256": "8759bdf7c77efc7df7723f64856a593c8943b71ee38baf2a88771fbaf78438f9"
+    },
+    {
+      "path": "model/2_Normalize/config.json",
+      "git": "8babba92405167e8718211dc51f44fb117e423e4",
+      "bytes": 97,
+      "sha256": "cdb09dfca347a56aa2d691744e38d5ad3c7cbc2834e7181272b9a15328b82524"
+    },
+    {
+      "path": "model/README.md",
+      "git": "e11bc7d84028b9b7b930884328fa7189907c4994",
+      "bytes": 22234,
+      "sha256": "2c058c304c68221f1de80979594036eff3972b2bce686bb7b0f43621a6b0b011"
+    },
+    {
+      "path": "model/chat_template.jinja",
+      "git": "8df4ab8961aa08b66b470c5adbdc51374aabb63b",
+      "bytes": 1016,
+      "sha256": "4b852efc0b9960283e735363331e6f325b33bc74bdbaa076f595bc4e9b94d85e"
+    },
+    {
+      "path": "model/config.json",
+      "git": "dc524b2cbef566d66d8533c67dc68a6a8f5d340a",
+      "bytes": 4455,
+      "sha256": "b8f1e9931b57fbc054acdb445c41765d55b0074c58d145fa82839941ad1b5bb3"
+    },
+    {
+      "path": "model/config_sentence_transformers.json",
+      "git": "ba7dd4d5481cbaf271d5e8d1ad4271c5a45d2fd7",
+      "bytes": 1565,
+      "sha256": "031e56a498d33c349ab489a21885bcfe25b4fcba841149dc99e1e90d4a7c28f5"
+    },
+    {
+      "path": "raw_h/readonly_v6_asset_after_fence_status_001.original.txt",
+      "git": "4e82569ce66203a3929e21953af65f56befb9994",
+      "bytes": 56,
+      "sha256": "530b92eb33c2169bee59c37b3ee3fe3037e81ac2781fab94049342c95c63542e"
+    },
+    {
+      "path": "requests/readonly_v6_asset_after_fence_status_001.json",
+      "git": "27f3b03976f15bf67c7865aae67732c537006cc5",
+      "bytes": 61,
+      "sha256": "e4ee064405d0c9d775d4da753eb5a6d9d05107b943facfce4b6955792c41d9b4"
+    },
+    {
+      "path": "raw_h/readonly_v6_asset_after_fence_status_001.tool_result.serialized.json",
+      "git": "e18a680ed404998eea570a5636b808fcd441df44",
+      "bytes": 216,
+      "sha256": "1a120154529fbdf1f49d9109c4caf6a4e3008811aafb5145a76cbc826c379841"
+    },
+    {
+      "path": "raw_h/readonly_v6_asset_after_fence_read_000.original.txt",
+      "git": "4e82569ce66203a3929e21953af65f56befb9994",
+      "bytes": 56,
+      "sha256": "530b92eb33c2169bee59c37b3ee3fe3037e81ac2781fab94049342c95c63542e"
+    },
+    {
+      "path": "requests/readonly_v6_asset_after_fence_read_000.json",
+      "git": "b7ad35b0f280b8d9ac2b7ffc21e4371190da2dfb",
+      "bytes": 123,
+      "sha256": "31b9cd9139a96f72b06215e3350f9be61eaec55db7cadef935cc6e84fda891b3"
+    },
+    {
+      "path": "raw_h/readonly_v6_asset_after_fence_read_000.tool_result.serialized.json",
+      "git": "e18a680ed404998eea570a5636b808fcd441df44",
+      "bytes": 216,
+      "sha256": "1a120154529fbdf1f49d9109c4caf6a4e3008811aafb5145a76cbc826c379841"
+    },
+    {
+      "path": "raw_h/readonly_v6_asset_after_fence_status_002.original.txt",
+      "git": "4e82569ce66203a3929e21953af65f56befb9994",
+      "bytes": 56,
+      "sha256": "530b92eb33c2169bee59c37b3ee3fe3037e81ac2781fab94049342c95c63542e"
+    },
+    {
+      "path": "requests/readonly_v6_asset_after_fence_status_002.json",
+      "git": "27f3b03976f15bf67c7865aae67732c537006cc5",
+      "bytes": 61,
+      "sha256": "e4ee064405d0c9d775d4da753eb5a6d9d05107b943facfce4b6955792c41d9b4"
+    },
+    {
+      "path": "raw_h/readonly_v6_asset_after_fence_status_002.tool_result.serialized.json",
+      "git": "e18a680ed404998eea570a5636b808fcd441df44",
+      "bytes": 216,
+      "sha256": "1a120154529fbdf1f49d9109c4caf6a4e3008811aafb5145a76cbc826c379841"
+    },
+    {
+      "path": "raw_h/readonly_v6_asset_after_fence_read_001.original.txt",
+      "git": "895423db1205a3c283b976205228738d06421b93",
+      "bytes": 23971,
+      "sha256": "9ba8faca13a9cb2040f22406690180960e5e898f6388e352aa00d398d71e1507"
+    },
+    {
+      "path": "requests/readonly_v6_asset_after_fence_read_001.json",
+      "git": "b7ad35b0f280b8d9ac2b7ffc21e4371190da2dfb",
+      "bytes": 123,
+      "sha256": "31b9cd9139a96f72b06215e3350f9be61eaec55db7cadef935cc6e84fda891b3"
+    },
+    {
+      "path": "raw_h/readonly_v6_asset_after_fence_original_files.original.txt",
+      "git": "47a26e407c8cfe3927eab299a51769b17962ae9e",
+      "bytes": 36653,
+      "sha256": "b3d13f4007cbb00b508f7c807c6bd71c160f75816727c9872d30c4421824c110"
+    },
+    {
+      "path": "requests/readonly_v6_asset_after_fence_original_files.json",
+      "git": "b5c5106f0924becce506588971fd3f7ffa03bf51",
+      "bytes": 1270,
+      "sha256": "b76a9c810b0e1768cb717ab0223dc0d17b35be787645f100588c3b129c8e8fe0"
+    },
+    {
+      "path": "raw_h/readonly_v6_asset_after_fence_status_003.original.txt",
+      "git": "55fac730b79d4110029c6413cb27b128f36dc8ff",
+      "bytes": 728,
+      "sha256": "bf1340af87f6ea58196b930b8ee77b966bad0a4729ce1acda8aed3ed282eba79"
+    },
+    {
+      "path": "requests/readonly_v6_asset_after_fence_status_003.json",
+      "git": "27f3b03976f15bf67c7865aae67732c537006cc5",
+      "bytes": 61,
+      "sha256": "e4ee064405d0c9d775d4da753eb5a6d9d05107b943facfce4b6955792c41d9b4"
+    },
+    {
+      "path": "raw_h/readonly_v6_asset_after_fence_completed_small_files.original.txt",
+      "git": "1f78addd5378c4fd1bf9d02f0a5eaea204dd8a33",
+      "bytes": 34040,
+      "sha256": "373cd4b7c72ba2b5d52e0987372c7b3c2770dfbd030c5ea337dbcbc216fcc58d"
+    },
+    {
+      "path": "requests/readonly_v6_asset_after_fence_completed_small_files.json",
+      "git": "8d264137c23c58cff5f5dc4d3b4ec0229df5c526",
+      "bytes": 804,
+      "sha256": "a6c274d134bafe26b805febaf63bee5f0874e41f47e529e7d017bc64483d8fdd"
+    }
+  ],
+  "publication_notes": [
+    "Preserve old fenced unknown and this new actual failure independently.",
+    "No source/request retry, no incomplete model loading, no old partial reuse.",
+    "Any subsequent transport is a new reviewed phase in a new namespace, with complete fixed LFS verification and unchanged authorized resource bounds."
+  ]
+}

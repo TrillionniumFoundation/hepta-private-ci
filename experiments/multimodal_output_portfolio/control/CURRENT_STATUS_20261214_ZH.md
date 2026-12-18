@@ -1,18 +1,18 @@
 # NDU 多模态输出组合：当前状态
 
-更新于 2026-12-18 17:46 UTC；沿用既有文件名。此前状态保留于 [312fbbe 之后的完整快照](continuation_20261217/status_archive/CURRENT_STATUS_BEFORE_20261218_1000_ZH.md)。[研究报告](continuation_20261217/NDU_MULTIMODAL_RESEARCH_DECISIONS_ZH.md)给出控制形式、训练分工、原件与适用范围。
+更新于 2026-12-18 18:06 UTC；沿用既有文件名。此前状态保留于 [312fbbe 之后的完整快照](continuation_20261217/status_archive/CURRENT_STATUS_BEFORE_20261218_1000_ZH.md)。[研究报告](continuation_20261217/NDU_MULTIMODAL_RESEARCH_DECISIONS_ZH.md)给出控制形式、训练分工、原件与适用范围。
 
-## 2026-12-18 17:46 UTC：当前实际进展
+## 2026-12-18 18:06 UTC：当前实际进展
 
 | 范围 | 已完成 | 尚待完成 |
 | --- | --- | --- |
 | Rust数值 | 52a8584已推完整358成员ZIP，2bc2d45原64/64测试；六组真实owner/model/target/F64与严格区间独立接收6/6 | tilted weights误差、自然总体、完整critic；格式后源码未借旧测试外推 |
-| 私有训练更新 | 8335ae8实际process观察、8c4bc46真实resident/Evaluator freeze/full mask/下一代绑定；ACK重试修正及独审已推 | 新源码真实工程门、通用CellUpdate、NDU credit和耐久累计费用 |
-| 四模态环境 | V6原job1a28a2e1f85-774e-5f37权威succeeded/exit0；六命令及39包通过，wall140.062720s/CPU55.596174s | 完整环境archive；模型15资产、首12实际forward与自然64forward |
-| 模型资产 | 源、固定API及请求已绑定真实环境回执/运行锁 | 旧1a28a362b03-774e-5f81已retire_unobserved、历史unknown保留；新同源同预算job1a28a3e2d7b-774e-5fc8已真正launched，完整资产/forward待收 |
-| 自然数据 | EPIC16元数据/participant划分已核，16条HEAD完整stdout均200，总声明1,956,384,776B | 原exit/started/witness已绑定同job/nonce及exit SHA，确认exit0、日志完整durable；MP4全字节/MD5/SHA、真实audio/PTS、派生bank待验 |
+| 私有训练更新 | 8335ae8实际process观察、8c4bc46真实resident/Evaluator freeze/full mask/下一代绑定；ACK重试修正及独审已推 | 80d660b已推固定8c4bc双crate门，实际run50354880829 queued；本次test/fix/fmt及完整原件、通用CellUpdate、NDU credit和耐久累计费用仍待 |
+| 四模态环境 | V6原job1a28a2e1f85-774e-5f37权威succeeded/exit0；六命令及39包通过，wall140.062720s/CPU55.596174s | 67原件archive已真实生成exit0（ZIP1774620B），全字节接收待完成；模型15完整资产、首12和自然64实际forward待验 |
+| 模型资产 | 源/API已绑定实际环境；新资产job权威failed/exit1，35原件和7小件已收齐，ROOT核验 | 旧retired unknown保留；新job权重1488915288B在524178767B短读，partial未验不复用。独立range方案准备中；未加载模型或派forward |
+| 自然数据 | EPIC16元数据/participant划分已核，16条HEAD完整stdout均200，总声明1,956,384,776B | HEAD同job exit/witness/started已核，exit0/日志完整；be3c85b已推原视频GET，job1a28a4bf1b0-774e-603d正常启动，完整正文/MD5/SHA、GET终态、audio/PTS和bank仍待验 |
 | 神经生成 | 四新模块1101行与原区间242行已全文审读，独立peer5976通过静态门；827187参数、四臂、真实bytes反馈与严格CE接受已冻结 | bank、父资源监督和唯一首次实际训练；源码不等于实验结果 |
-| 主干与缓存 | main430f净1测试文件+4行、608行全文审；旧cache V1编译缺docs的原件已完整回收，V2已补针 | 17:26查询owner旧门50333844087及cache V2门50335953407仍queued |
+| 主干与缓存 | main430f净1测试文件+4行、608行全文审；旧cache V1编译缺docs的原件已完整回收，V2已补针 | 后续正常查询旧owner50333844087及cache50335953407仍queued；新Terminal V2门50354880829亦待实际结果 |
 
 V1–V5环境失败原件与诊断unknown保留；V6成功没有改写它们。正式metadata原stdout112477B及63成员archive已在866ae34完成独立接收。旧Colab完整模型输入能力与Kaggle401仍分别保留，当前桌面任务均经正常hepta-runtime入口。以下历史段落按其时间解释，最新状态以本节与对应实际报告为准。
 
