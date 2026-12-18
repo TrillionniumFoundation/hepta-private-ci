@@ -201,6 +201,7 @@ impl DriverHost {
             // The real daemon owns this CognitiveStore after startup.
             drop(seed);
             config
+                .with_cognitive_retrieval_mode(CognitiveRetrievalMode::HnmfRequired)
                 .with_cognitive_retrieval_context(current)?
                 .with_cognitive_retrieval_learning(retrieval)?
         } else {
