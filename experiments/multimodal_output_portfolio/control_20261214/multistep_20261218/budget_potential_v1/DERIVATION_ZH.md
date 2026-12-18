@@ -70,6 +70,8 @@
 \]
 相同初始状态下全部策略和动作的优劣顺序完全不变；这是价值表示变化，不是事后减轻计算惩罚。它不会把已冻结的常量FINISH策略变成自适应策略。
 
+若比较不同初始预算B，应从各自变换后的CE减回P(B)，再比较原目标。不同P(B)造成的常数差不能报告为策略收益。
+
 ## 4. 风险时钟下的新Bellman公式
 
 定义 \(g_\eta(x)=-\operatorname{expm1}(-\eta x)/\eta\)，并取 \(g_0(x)=x\)。原值 \(U_\eta=\mathbb E g_\eta(R)\)，新值
@@ -125,12 +127,21 @@ eta为0时成为 \(\mathbb E[\widetilde r+DV(s',B',0)]\)。
 \]
 证明：本层选错动作损失不超过2epsilon_H，后续损失乘非负K后期望不超过beta倍上一层上界，再归纳。这里的epsilon是相对真实Q的假设界，不能拿训练残差直接替代。
 
+上述近似值递推默认终端边界准确，即E_0=0。若终端另有误差E_0，应传播为E_H不超过各层delta的折扣和再加beta^H E_0；用于greedy结论的真实Q统一epsilon必须覆盖这项影响，不能遗漏，也不应重复相加。
+
 CE的数值条件数仍存在。所有真实策略的 \(\widetilde R\in[0,M]\)，M=P(B_0)+Q；对真实策略值之间的区间，
 \[
  \left|\frac{d\,[-\log(1-\eta u)/\eta]}{du}\right|
  =\frac1{1-\eta u}\le e^{\eta M}.
 \]
 因此对应CE损失至多 \(e^{\eta M}\) 乘上述U损失；eta0时系数为1。变换消除了Bellman传播系数大于1的问题，但不能免费消除指数风险本身的条件数；数值实现也不应在eta很小时直接计算两近似数之差。
+
+对真实策略间 \(\Delta\widetilde U=\widetilde U^*-\widetilde U^\pi\ge0\)，还有
+\[
+ \Delta\mathrm{CE}\le
+ \frac{\log1p(\eta e^{\eta M}\Delta\widetilde U)}{\eta},
+\]
+eta为0时取连续延拓。该式来自两真实矩之比；同样没有消除风险条件数。
 
 联合law估计还需单独误差项。例如在同一受约束原子空间，若某步的两个kernel总变差（sup事件定义）不超过tau，且候选V遵守 \(0\le V(s',B',\eta')\le P(B')+Q\)，则整个单步被积函数在[0,P(B)+Q]内，kernel误差至多 \([P(B)+Q]\tau\)。连续law的原子经验分布通常不能在总变差上逼近真实连续law；不能把此条件自动归给实际有限样本。应使用任务适配的函数类误差或有依据的模型校准。
 

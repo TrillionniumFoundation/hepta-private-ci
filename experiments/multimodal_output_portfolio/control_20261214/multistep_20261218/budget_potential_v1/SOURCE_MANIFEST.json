@@ -1,0 +1,108 @@
+{
+  "schema": "budget-potential-reference-source-review-v1",
+  "status": "AST and source bytes only; scientific execution not started",
+  "base_path": "experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/budget_potential_v1",
+  "backend_unchanged_from_commit": "807b77b22b0306e2993538f92f465675139042c5",
+  "files": [
+    {
+      "path": "experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/budget_potential_v1/budget_potential.py",
+      "bytes": 4386,
+      "lines": 94,
+      "sha256": "86384942eb35bae6b2f8236847c562289ba984332972d0e150f6de614c9e2a95",
+      "git_blob": "a2c830dfc0dba7ae064755b6cabc73664cf55d3f"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/budget_potential_v1/case_laws.py",
+      "bytes": 4357,
+      "lines": 102,
+      "sha256": "9eb19d2c136e1b98e306b8e8908d31801dc721f2a8d61c09bc7eeda296992f14",
+      "git_blob": "816f7c9901dff542d9129ab5eb3f3e3d17a05784"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/budget_potential_v1/path_reference.py",
+      "bytes": 4180,
+      "lines": 88,
+      "sha256": "5c346d3e9202cb536724bbb75d2c5a89bc09586124e848e5f21a2f321f8e7b4d",
+      "git_blob": "c02dec72f3c9e3ec3b6302e89650ca6b60a73f18"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/budget_potential_v1/verify_profiles.py",
+      "bytes": 8045,
+      "lines": 148,
+      "sha256": "ab76fdd5f872fe7dd557d37750ef8b1ebe5e1ceb058d83b1aa35cd3bf42896de",
+      "git_blob": "7f9a39721280f37a9bebab718904f82fbfdb7256"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/budget_potential_v1/edge_checks.py",
+      "bytes": 6067,
+      "lines": 118,
+      "sha256": "34b1db60908c8c41974d0c7f513cbadafa2f1bc7561e1ce268aa2de581d6b6a8",
+      "git_blob": "341a452da719b65e0d6dc3b6cabac85b5f5b0af8"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/budget_potential_v1/verify.py",
+      "bytes": 6930,
+      "lines": 138,
+      "sha256": "aa7ac104be6eef777eb9c3c212b586098804eb8bdd31b72a75545b278a200d5e",
+      "git_blob": "1a275d673d729cb097c8f22f91509ef501ccce82"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/budget_potential_v1/DERIVATION_ZH.md",
+      "bytes": 10139,
+      "lines": 168,
+      "sha256": "2a1dc2eae2fb90715f05b8aa24f54a9c44b1719d8d9f7db9f7ae24979c3bd7a4",
+      "git_blob": "3224403196e00037faa3d7912cbf55af45108b4f"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/budget_potential_v1/METHOD_ZH.md",
+      "bytes": 6638,
+      "lines": 68,
+      "sha256": "3ef60afa1a97bd4791fc98eae83106c07962128184d9b9dba5df1725625cba5c",
+      "git_blob": "ca2108f22fe2f6a38f6df3b893184a154fe627a6"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/budget_potential_v1/STATIC_REVIEW_LAW_ZH.md",
+      "bytes": 4171,
+      "lines": 51,
+      "sha256": "fe156606feeaf36affff48ae2ddde508f13b222391eb117dc21635b73d7f402d",
+      "git_blob": "b3cf6f1e5ca1e0fb297db78dd4ad85960d3461cb"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/budget_potential_v1/PROTOCOL.json",
+      "bytes": 3542,
+      "sha256": "bf3e6f2177a8dcdf9364e2e8034a39adbd12f0d9db28f45e5a7e9572bf443cb0",
+      "git_blob": "91fb41749ddee3aeb973f491cd05c3589186387d"
+    }
+  ],
+  "prospective_cases": 2892,
+  "prospective_profiles": 240,
+  "prospective_policy_paths": 8160,
+  "numerical_comparisons": 16090,
+  "boolean_conditions": 5535,
+  "absolute_tolerance": "2e-12",
+  "reference_precision": 70,
+  "source_stages": [
+    [
+      "case_laws.py",
+      "path_reference.py",
+      "edge_checks.py"
+    ],
+    [
+      "verify_profiles.py",
+      "verify.py"
+    ],
+    [
+      "DERIVATION_ZH.md",
+      "METHOD_ZH.md",
+      "PROTOCOL.json",
+      "STATIC_REVIEW_LAW_ZH.md"
+    ]
+  ],
+  "theory_delta": "Explicit subtract P(B0) across initial budgets; exact terminal boundary and propagated terminal approximation error; tighter log1p CE bound. Core unchanged.",
+  "numerical_scope": "Exact physical Fraction geometry and represented binary64 atom law, independent high-precision full-path reference, finite profile only.",
+  "no_fitting": true,
+  "no_model_calls": true,
+  "no_content_inputs": true,
+  "no_reference_execution": true,
+  "root_only_ref_writer": true
+}

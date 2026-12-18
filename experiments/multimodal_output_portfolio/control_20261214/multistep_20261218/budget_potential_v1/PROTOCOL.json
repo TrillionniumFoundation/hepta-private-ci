@@ -1,0 +1,106 @@
+{
+  "schema": "budget-potential-full-path-reference-v1",
+  "status": "prospective-no-scientific-execution",
+  "backend_original_commit": "807b77b22b0306e2993538f92f465675139042c5",
+  "backend_git_blob": "a2c830dfc0dba7ae064755b6cabc73664cf55d3f",
+  "prior_derivation_blob": "a7843fc9c46f1e57f8cf16bc6d958321a46d47c2",
+  "final_derivation_blob": "3224403196e00037faa3d7912cbf55af45108b4f",
+  "source_sha256": {
+    "budget_potential.py": "86384942eb35bae6b2f8236847c562289ba984332972d0e150f6de614c9e2a95",
+    "case_laws.py": "9eb19d2c136e1b98e306b8e8908d31801dc721f2a8d61c09bc7eeda296992f14",
+    "path_reference.py": "5c346d3e9202cb536724bbb75d2c5a89bc09586124e848e5f21a2f321f8e7b4d",
+    "verify_profiles.py": "ab76fdd5f872fe7dd557d37750ef8b1ebe5e1ceb058d83b1aa35cd3bf42896de",
+    "edge_checks.py": "34b1db60908c8c41974d0c7f513cbadafa2f1bc7561e1ce268aa2de581d6b6a8",
+    "verify.py": "aa7ac104be6eef777eb9c3c212b586098804eb8bdd31b72a75545b278a200d5e",
+    "DERIVATION_ZH.md": "2a1dc2eae2fb90715f05b8aa24f54a9c44b1719d8d9f7db9f7ae24979c3bd7a4",
+    "METHOD_ZH.md": "3ef60afa1a97bd4791fc98eae83106c07962128184d9b9dba5df1725625cba5c"
+  },
+  "python": "3.12.16",
+  "mpmath": "1.3.0",
+  "decimal_precision": 70,
+  "absolute_tolerance": "2e-12",
+  "profile_axes": {
+    "eta": [
+      "0",
+      "binary64(1e-12)",
+      "1/8",
+      "1",
+      "2"
+    ],
+    "lambda": [
+      "0",
+      "1/256",
+      "1/4"
+    ],
+    "kappa": [
+      "0",
+      "binary64(log(2)/32)"
+    ],
+    "lower": [
+      "0",
+      "1/4"
+    ],
+    "budget": [
+      "6",
+      "8"
+    ],
+    "discount_mode": [
+      "ordinary",
+      "coupled"
+    ]
+  },
+  "terminal_upper": 1,
+  "tree_paid_depth": 2,
+  "profiles": 240,
+  "policies_per_profile": 9,
+  "expected_kinds": {
+    "joint_law": 240,
+    "policy_global": 2160,
+    "optimal_policy": 240,
+    "nonexpansion": 240,
+    "edge": 12
+  },
+  "expected_records": 2892,
+  "expected_full_paths": 8160,
+  "expected_numerical_comparisons": 16090,
+  "expected_predicates": 5535,
+  "path_oracle": "70-digit whole-path exponential moments; no Bellman backend imports; exact represented float atoms",
+  "policy_choice": "Actual strict binary64 argmax, first-index ties; preserve all selected IDs and oracle CE regret; tolerance never changes choices",
+  "mathematical_scope": "Finite known-law tree with exact terminal boundary; no learned-law, generalization, full-media or infinite-horizon claim",
+  "nonexpansion_probe": "Root child values 0 and 1/8, same terminal boundary; strict beta only with kappa>0",
+  "edge_cases": [
+    "terminal_correction",
+    "different_initial_budgets",
+    "negative_reward_gain",
+    "joint_law_not_product",
+    "zero_discount_keeps_cost",
+    "fraction_slack",
+    "d0_cost_above_budget",
+    "budget_refund",
+    "reward_below_bound",
+    "incomplete_joint_mass",
+    "terminal_below_bound",
+    "physical_float"
+  ],
+  "resource_limits": {
+    "wall_seconds": 90,
+    "cpu_seconds": 60,
+    "address_space_bytes": 536870912,
+    "blas_threads": 1
+  },
+  "once_only": true,
+  "automatic_retry": false,
+  "models_or_backbones": 0,
+  "training": 0,
+  "content_files": 0,
+  "output_contract": {
+    "create_only_directory": true,
+    "case_log": "CASES.jsonl",
+    "per_record": "append/flush/fsync",
+    "attempt": "ATTEMPT.json",
+    "result": "RESULT.json",
+    "unexpected_failure": "FAILURE.json",
+    "preserve_all_partials": true
+  },
+  "numerical_qualification": "Absolute 2e-12 checks are not rigorous rounding enclosures; no parameter or tolerance changes after execution"
+}

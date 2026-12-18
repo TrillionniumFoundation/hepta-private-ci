@@ -10,7 +10,7 @@
 \[
 D(c)=e^{-\kappa c},\quad r(c)=-\lambda\int_0^ce^{-\kappa t}dt,\quad R_c(q)=r(c)+D(c)q.
 \]
-零折扣时 \(r(c)=-\lambda c\)。五个已测根方法成本分别2、4、16、16、16；全部采集624次调用与所选单路径费用分别记录。评价是 \(\mathrm{CE}_\eta(R)=-\log E e^{-\eta R}/\eta\)，零风险取期望。
+零折扣率（κ=0、D=1）时 \(r(c)=-\lambda c\)。五个已测根方法成本分别2、4、16、16、16；全部采集624次调用与所选单路径费用分别记录。评价是 \(\mathrm{CE}_\eta(R)=-\log E e^{-\eta R}/\eta\)，零风险取期望。
 
 立即交付成本为\(c_0\)，继续候选成本\(c>c_0\)，令\(\Delta=c-c_0\)。直接展开得到
 \[
@@ -18,7 +18,7 @@ R_c(q_c)-R_{c_0}(q_0)=D(c)\{q_c-T_\kappa(q_0,\Delta)\},
 \quad
 T_\kappa=e^{\kappa\Delta}q_0+\frac{\lambda}{\kappa}(e^{\kappa\Delta}-1).
 \]
-因此继续严格更优当且仅当 \(q_c>T_\kappa\)，零折扣延拓 \(T_0=q_0+\lambda\Delta\)。原2→16候选取\(\Delta=14\)，2→4取2。这是质量必须支付延迟折扣和新增费用的精确门槛。
+因此继续严格更优当且仅当 \(q_c>T_\kappa\)，零折扣率延拓 \(T_0=q_0+\lambda\Delta\)。原2→16候选取\(\Delta=14\)，2→4取2。这是质量必须支付延迟折扣和新增费用的精确门槛。
 
 ## 2. 逐原子支配与自适应策略
 
@@ -39,7 +39,7 @@ T_\kappa=e^{\kappa\Delta}q_0+\frac{\lambda}{\kappa}(e^{\kappa\Delta}-1).
 \[
 \lambda_*=\kappa\frac{q_c-q_0}{\operatorname{expm1}(\kappa\Delta)}-\kappa q_0,
 \]
-零折扣极限为\((q_c-q_0)/\Delta\)。\(\lambda_*<0\)意味着没有非负价格支持继续。这里计算边界用于解释原设定，不用于在留出内容上选择新超参数。风险中性且成本确定时质量可换成均值；风险厌恶时不能。
+零折扣率极限为\((q_c-q_0)/\Delta\)。\(\lambda_*<0\)意味着没有非负价格支持继续。这里计算边界用于解释原设定，不用于在留出内容上选择新超参数。风险中性且成本确定时质量可换成均值；风险厌恶时不能。
 
 ## 4. 随机质量的风险时钟
 
@@ -62,8 +62,15 @@ Q\le T_\kappa(\ell_0(S),c_{\min}-c_0)
 编码若使用同一费用/时间坐标，且其费用与收益已观测，则
 \[
 R_{\rm input}=r_{\rm enc}+D_{\rm enc}R_{\rm decoder},\quad
-\mathrm{CE}_\eta(R_{\rm input})=r_{\rm enc}+D_{\rm enc}\mathrm{CE}_{\eta D_{\rm enc}}(R_{\rm decoder}).
+\mathrm{CE}_\eta(R_{\rm input}\mid H_{\rm enc})=r_{\rm enc}+D_{\rm enc}\mathrm{CE}_{\eta D_{\rm enc}}(R_{\rm decoder}\mid H_{\rm enc}).
 \]
+这里的CE等式以编码后的已观察历史 \(H_{\rm enc}\) 为条件；若编码费用/折扣在输入时刻随机，无条件指数矩应写
+\[
+M_{\rm input}(\eta)=E\!\left[e^{-\eta r_{\rm enc}}
+ M_{\rm decoder}(\eta D_{\rm enc}\mid H_{\rm enc})\right].
+\]
+不能把随机编码项直接提出外层期望。D_enc为0时条件续值项为0，真实费用与交付义务仍需履行。
+
 输入时刻风险与编码完成后的风险不能直接视为同一个参数。编码前置项在同一历史下是共同项，但剩余预算仍须扣除它；随机编码耗费与后继质量保持联合law。MAC与NFE未经校准不能直接相加。
 
 一次编码后只生成一批，16→2 NFE使decoder已计MAC减少87.5%，但加编码后总数从657124098048降至649439084544，仅约1.16949%。这是指定口径的费用算术，不是质量、墙时或能耗改善的实测结果。多输出共享编码须按真实共享次数摊销；624次采集不因事后选择而消失。
