@@ -4,7 +4,7 @@
 
 ## 最新模型执行状态
 
-原ROG fit已恢复18/18完成并成功退出，原selection通过独立18候选审计；D九项收敛、六项校准合格，B九项均未通过收敛门。原选择为D_rho1e-06_beta16和B=parent。完整日志与回执见[原fit恢复更新](fresh_model/ORIGINAL_FIT_RECOVERY_20261218.zh-CN.md)。Newton补充已在原冻结ROG环境通过16项兼容资格；九项自然训练补充另行接续。下文保留前一阶段失联观察的上下文，当前终态以本更新及原件为准；最终测试仍未执行。
+原ROG fit已恢复18/18完成并成功退出，原selection通过独立18候选审计；D九项收敛、六项校准合格，B九项均未通过收敛门。原选择为D_rho1e-06_beta16和B=parent。完整日志与回执见[原fit恢复更新](fresh_model/ORIGINAL_FIT_RECOVERY_20261218.zh-CN.md)。Newton补充已在原冻结ROG环境通过16项兼容资格，九组真实训练缓存求解9/9收敛；独立NumPy原件复算9/9通过，最大原CE相对梯度2.9344476396e-8。完整训练子进程7.655842秒、独立审计0.708315秒单列；尚未计新校准和最终推理，不能据此宣称完整训练加速。见[实际训练与审计](fresh_model/newton_supplement/training_v2/README.zh-CN.md)。下文保留前一阶段失联观察的上下文，当前终态以本更新及原件为准；最终测试仍未执行。
 
 ## 判断与实际进展
 

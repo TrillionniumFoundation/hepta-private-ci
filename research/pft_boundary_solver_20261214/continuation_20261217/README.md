@@ -2,7 +2,7 @@
 
 This continues the existing PFT research line and preserves the original ridge objective and kernel.
 
-Latest executed update: [original fit recovered, all18 candidates and independent selection audit](fresh_model/ORIGINAL_FIT_RECOVERY_20261218.zh-CN.md). Newton has also passed the actual16-test frozen-Torch target qualification. The earlier9/18/unknown snapshot below is historical; the original job is now confirmed succeeded. Final evaluation is still pending.
+Latest executed update: [all18 original candidates and independent selection audit](fresh_model/ORIGINAL_FIT_RECOVERY_20261218.zh-CN.md) are complete. [Newton V2 actual target16 qualification, nine converged natural-training candidates and independent nine-candidate audit](fresh_model/newton_supplement/training_v2/README.zh-CN.md) are now complete. The earlier9/18/unknown snapshot below is historical. Physical calibration and final evaluation of the new supplement remain pending.
 
 - [Audit and current scope](AUDIT.zh-CN.md)
 - [Inverse-field derivation](INVERSE_FIELD_DERIVATION.zh-CN.md)
@@ -20,6 +20,7 @@ Latest executed update: [original fit recovered, all18 candidates and independen
 - [Finite parameter and output boundary inversion](finite_terminal_inverse/README.zh-CN.md)
 - [Actual HIA integer single-step execution](endpoint_control/hia_integer/README.zh-CN.md)
 - [Newton v2 review and preserved execution provenance](fresh_model/newton_supplement/ROOT_STATIC_REVIEW_V2.zh-CN.md)
+- [Recent primary literature and an explicit inverse-BSDE counterexample](audit/RECENT_PRIMARY_LITERATURE_AND_INVERSE_SCOPE.zh-CN.md)
 - [Four-repository cached head refresh](audit/CROSS_REPO_CACHED_HEAD_REFRESH.zh-CN.md)
 - [Fresh model protocol and actual partial fit readback](fresh_model/PARTIAL_FIT_READBACK.json)
 - [Stable numerical V2: 39 actual tests with retained V1 failures](endpoint_control/numeric_v2/NUMERICAL_REPAIR_V2.md)
