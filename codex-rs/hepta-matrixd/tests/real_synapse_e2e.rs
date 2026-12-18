@@ -1,5 +1,8 @@
 #![cfg(all(unix, feature = "real-synapse-e2e"))]
 
+#[path = "fixtures/real_synapse_process_diagnostics.rs"]
+mod process_diagnostics;
+
 use std::collections::BTreeMap;
 use std::collections::BTreeSet;
 use std::fs::OpenOptions;
@@ -5203,11 +5206,7 @@ impl FleetHarness {
                 eprintln!("R4_DIAGNOSTIC agent={agent_id} event={event:?}");
             }
             for log in snapshot.logs.iter().rev().take(32).rev() {
-                let mut text = String::from_utf8_lossy(&log.bytes).into_owned();
-                if text.len() > 8_192 {
-                    text.truncate(8_192);
-                    text.push_str("...[truncated]");
-                }
+                let text = process_diagnostics::bounded_process_log(&log.bytes);
                 eprintln!(
                     "R4_DIAGNOSTIC agent={agent_id} stream={:?} log={text}",
                     log.stream
