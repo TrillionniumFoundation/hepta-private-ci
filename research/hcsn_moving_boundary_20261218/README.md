@@ -115,3 +115,46 @@ boundary driven by the same Brownian noise does not leave an independent
 Brownian asset process. That feedback needs its joint law. This backend does
 not solve the joint optimal-stopping problem, add recurrent reset, or establish
 a multimodal encoder advantage.
+
+## Research deliverables
+
+The [Chinese synthesis](SYNTHESIS_ZH.md) connects the original financial model,
+the repository audit, new mathematics, implementation and measured outcomes.
+The following artifacts retain separate source identities and experimental scopes.
+
+| Component | Description and evidence |
+|---|---|
+| Repository audit | [Pinned main inventory and research frontier review](audit/REPOSITORY_AUDIT_ZH.md) |
+| Original He–Xiong model | [Equations, barrier, numerical reference and interpretation](audit/HX_MATHEMATICAL_REVIEW.md) |
+| Passage and gradients | [69-case qualification](results/numeric_v2.json), including rejected coarse grids |
+| Observed-label learning | [Three datasets and full results](results/learning_v1/summary.json), [independent audit](audit/learning_v1_review/LEARNING_FINAL_REVIEW.md) |
+| Fixed-diffusion cache | [Paired timings and limitations](fixed_diffusion_validation/RESULTS_ZH.md), [full learning replay](results/fixed_learning_v1/summary.json) |
+| Smooth risk channel | [TP2/C1 proof](MOVING_BOUNDARY_C1_CHANNEL_THEORY.md), [numerical qualification](SMOOTH_RISK_QUALIFICATION_ZH.md) |
+| Correlated boundary | [Joint Gaussian reduction and independent simulation](JOINT_GAUSSIAN_ZH.md) |
+| Repeated events | [Calendar-time renewal specification](REFRACTORY_RENEWAL_CLOSURE.md); no recurrent implementation is claimed |
+| Direct calibration | [Scalar inverse problem, fresh 272-attempt run and failure analysis](calibration/RESULTS_ZH.md) |
+| Native adoption | [Explicit research profile](INTEGRATION_PROFILE.json), [HIA numerical contract](HIA_NUMERICAL_CONTRACT_ZH.md) |
+
+### Reproduction
+
+Experiments require NumPy, SciPy, Torch and mpmath; plots additionally require
+Matplotlib. Exact versions and source hashes are recorded in each result.
+Use fresh output paths; runners preserve previous attempts instead of silently
+replacing them. From this directory, for example:
+
+```bash
+python fixed_diffusion_validation/benchmark.py --output fixed_diffusion_validation/new_run
+python replay_fixed_learning.py --output results/new_learning_replay
+python qualify_smooth_risk.py --output results/new_smooth_risk.json
+python calibration/run_risk_calibration.py --source-commit b8edcbf57159150d02e4c635d2f3d9c4b4bf7268 --output calibration/results/new_run
+python plot_qualification.py --output-dir /tmp/new_hcsn_figures
+```
+
+The plotting script reads retained results and performs no new experiment.
+For controlled timing, serialize competing local workloads and retain host
+load information; a shared host is not an exclusive benchmark machine.
+
+During this research an executor reset removed unpublished calibration raw
+records. [The recovery record](calibration/ENVIRONMENT_RESET_20261218.md)
+distinguishes surviving historical aggregate observations from the fully retained
+fresh run. No historical per-attempt measurements were reconstructed from means.
