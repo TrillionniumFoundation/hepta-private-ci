@@ -1,0 +1,36 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "import json,subprocess\nr=[]\ncommands=[['/bin/ps','-p','93100,97896','-o','pid=,ppid=,pgid=,uid=,lstart=,etime=,comm='],['/usr/bin/pgrep','-g','93100'],['/usr/bin/pgrep','-g','97896']]\nfor argv in commands:\n p=subprocess.run(argv,capture_output=True,text=True,timeout=5,check=False)\n r.append({'argv':argv,'exit_code':p.returncode,'stdout':p.stdout,'stderr':p.stderr})\nprint(json.dumps({'read_only':True,'signals_sent':0,'results':r},sort_keys=True))\n"
+    ],
+    "created_unix_ms": 1797587633300,
+    "cwd": "/Users/qianqi/HeptaRuntimeTasks",
+    "env_keys": [],
+    "executable": "/opt/homebrew/bin/python3",
+    "execution_mode": "operator",
+    "host": "mac",
+    "id": "1a288928494-774e-4e45",
+    "idempotency_key": "ndu-mac-failed-checkout-owned-pid-read-only-20261218-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a288928494-774e-4e45",
+    "request_digest": "ff9a7fcb12f28641679de539f05bffd4abf52ee22e4ae63a9397675d3023bb34",
+    "request_fingerprint": 18418174136258037313,
+    "ssh_target": "hepta-mac-local",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a288928494-774e-4e45"
+  },
+  "launch": {
+    "backend": "detached",
+    "launcher_pid": 18211,
+    "ok": true,
+    "systemd_error": "systemd user units unavailable on this platform",
+    "unit": "hepta-runtime-job-1a288928494-774e-4e45"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

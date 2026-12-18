@@ -1,0 +1,368 @@
+{
+  "accepted": false,
+  "aggregate_reaped_cpu_seconds": 0.375804,
+  "base_commit": "b451a9adf7e1eebbb81626a421815dee7c0ad61d",
+  "commands": [
+    {
+      "argv": [
+        "/opt/homebrew/bin/python3",
+        "-c",
+        "import sys; print(sys.version); assert sys.version_info >= (3, 10)"
+      ],
+      "cwd": "/Users/qianqi/HeptaRuntimeTasks/ndu-joint-crate-mac-20261218-v2",
+      "elapsed_seconds": 0.023828983306884766,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "python",
+      "pgid": 92137,
+      "pid": 92137,
+      "start_unix": 1797586842.4755259,
+      "stderr": {
+        "bytes": 0,
+        "path": "logs/00_python.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 71,
+        "path": "logs/00_python.stdout",
+        "sha256": "c1db974a7633760a813a8964462424d2fccd5f8d2bf397227a55322b8b9a7553"
+      },
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/opt/homebrew/opt/rustup/bin/rustc",
+        "--version"
+      ],
+      "cwd": "/Users/qianqi/HeptaRuntimeTasks/ndu-joint-crate-mac-20261218-v2",
+      "elapsed_seconds": 0.1455516815185547,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "rustc",
+      "pgid": 92139,
+      "pid": 92139,
+      "start_unix": 1797586842.4997802,
+      "stderr": {
+        "bytes": 0,
+        "path": "logs/01_rustc.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 36,
+        "path": "logs/01_rustc.stdout",
+        "sha256": "7aaf71af0cccdebda4e70ae5216dcf348bccfeb5cc30d148247005558cec03ad"
+      },
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/opt/homebrew/opt/rustup/bin/rustfmt",
+        "--version"
+      ],
+      "cwd": "/Users/qianqi/HeptaRuntimeTasks/ndu-joint-crate-mac-20261218-v2",
+      "elapsed_seconds": 0.047724008560180664,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "rustfmt",
+      "pgid": 92140,
+      "pid": 92140,
+      "start_unix": 1797586842.6457741,
+      "stderr": {
+        "bytes": 0,
+        "path": "logs/02_rustfmt.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 45,
+        "path": "logs/02_rustfmt.stdout",
+        "sha256": "58e77f09cbe97eb2d0ab9174e5523494d03814f2879c8e187ed66370320abc7c"
+      },
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/just",
+        "--version"
+      ],
+      "cwd": "/Users/qianqi/HeptaRuntimeTasks/ndu-joint-crate-mac-20261218-v2",
+      "elapsed_seconds": 0.005856037139892578,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "just",
+      "pgid": 92141,
+      "pid": 92141,
+      "start_unix": 1797586842.69396,
+      "stderr": {
+        "bytes": 0,
+        "path": "logs/03_just.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 12,
+        "path": "logs/03_just.stdout",
+        "sha256": "5f61500d03d8e5947e434b80f148a9d93c09293ab3186fd5fc5138e6ff8c03ea"
+      },
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/opt/homebrew/opt/rustup/bin/cargo",
+        "nextest",
+        "--version"
+      ],
+      "cwd": "/Users/qianqi/HeptaRuntimeTasks/ndu-joint-crate-mac-20261218-v2",
+      "elapsed_seconds": 0.04751300811767578,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "nextest",
+      "pgid": 92142,
+      "pid": 92142,
+      "start_unix": 1797586842.700144,
+      "stderr": {
+        "bytes": 0,
+        "path": "logs/04_nextest.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 167,
+        "path": "logs/04_nextest.stdout",
+        "sha256": "9ff20793e8db548438aada20b81a323bb0a73d33323ad3610a98bf61d05451e0"
+      },
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "--version"
+      ],
+      "cwd": "/Users/qianqi/HeptaRuntimeTasks/ndu-joint-crate-mac-20261218-v2",
+      "elapsed_seconds": 0.011605024337768555,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "git_version",
+      "pgid": 92143,
+      "pid": 92143,
+      "start_unix": 1797586842.748068,
+      "stderr": {
+        "bytes": 0,
+        "path": "logs/05_git_version.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 35,
+        "path": "logs/05_git_version.stdout",
+        "sha256": "2aa6da9ca331dc6de6fe72460146b9d1ebc22c8df24f3eb2a4c4f7c3c41b93ca"
+      },
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "--find",
+        "clang"
+      ],
+      "cwd": "/Users/qianqi/HeptaRuntimeTasks/ndu-joint-crate-mac-20261218-v2",
+      "elapsed_seconds": 0.00561213493347168,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "linker",
+      "pgid": 92144,
+      "pid": 92144,
+      "start_unix": 1797586842.7601228,
+      "stderr": {
+        "bytes": 0,
+        "path": "logs/06_linker.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 93,
+        "path": "logs/06_linker.stdout",
+        "sha256": "083060ae79a9cc17bc69cb6166b1e16396c638b533de036324d8c6d49b77af24"
+      },
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "--show-sdk-path"
+      ],
+      "cwd": "/Users/qianqi/HeptaRuntimeTasks/ndu-joint-crate-mac-20261218-v2",
+      "elapsed_seconds": 0.005392789840698242,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "sdk",
+      "pgid": 92145,
+      "pid": 92145,
+      "start_unix": 1797586842.7660742,
+      "stderr": {
+        "bytes": 0,
+        "path": "logs/07_sdk.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 95,
+        "path": "logs/07_sdk.stdout",
+        "sha256": "5cb2cff3541ae65432805aa9d9bbfa3454381ef60694cc7b47eed0e2bf973aaf"
+      },
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "clone",
+        "--filter=blob:none",
+        "--depth=4",
+        "--no-tags",
+        "--no-checkout",
+        "--revision=e8732f21ade84a250128a8cf9a8cb3cf168d1da7",
+        "https://github.com/TrillionniumFoundation/hepta-private-ci.git",
+        "/Users/qianqi/HeptaRuntimeTasks/ndu-joint-crate-mac-20261218-v2/checkout"
+      ],
+      "cwd": "/Users/qianqi/HeptaRuntimeTasks/ndu-joint-crate-mac-20261218-v2",
+      "elapsed_seconds": 41.43332886695862,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "clone",
+      "pgid": 92146,
+      "pid": 92146,
+      "start_unix": 1797586842.771799,
+      "stderr": {
+        "bytes": 91,
+        "path": "logs/08_clone.stderr",
+        "sha256": "7663d28aeacaea0753a2efd7c89b47c79dd8a3b7595b05d6675c0d868040fa72"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "logs/08_clone.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "sparse-checkout",
+        "set",
+        "--cone",
+        ".cargo",
+        "codex-rs",
+        "scripts"
+      ],
+      "cwd": "/Users/qianqi/HeptaRuntimeTasks/ndu-joint-crate-mac-20261218-v2/checkout",
+      "elapsed_seconds": 0.04010915756225586,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "sparse",
+      "pgid": 93099,
+      "pid": 93099,
+      "start_unix": 1797586884.206632,
+      "stderr": {
+        "bytes": 0,
+        "path": "logs/09_sparse.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "logs/09_sparse.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "checkout",
+        "--detach",
+        "e8732f21ade84a250128a8cf9a8cb3cf168d1da7"
+      ],
+      "cwd": "/Users/qianqi/HeptaRuntimeTasks/ndu-joint-crate-mac-20261218-v2/checkout",
+      "elapsed_seconds": 180.04401898384094,
+      "error": "PermissionError: [Errno 1] Operation not permitted",
+      "label": "checkout",
+      "pgid": 93100,
+      "pid": 93100,
+      "start_unix": 1797586884.2474291,
+      "stderr": {
+        "bytes": 0,
+        "path": "logs/10_checkout.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "logs/10_checkout.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "diff",
+        "--binary",
+        "HEAD",
+        "--"
+      ],
+      "cwd": "/Users/qianqi/HeptaRuntimeTasks/ndu-joint-crate-mac-20261218-v2/checkout",
+      "elapsed_seconds": 30.03704595565796,
+      "error": "PermissionError: [Errno 1] Operation not permitted",
+      "label": "final_diff",
+      "pgid": 97896,
+      "pid": 97896,
+      "start_unix": 1797587064.292159,
+      "stderr": {
+        "bytes": 0,
+        "path": "logs/11_final_diff.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "logs/11_final_diff.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timeout_seconds": 30
+    }
+  ],
+  "environment": {
+    "CARGO_BUILD_BUILD_DIR": "/Users/qianqi/HeptaRuntimeTasks/ndu-joint-crate-mac-20261218-v2/target",
+    "CARGO_BUILD_JOBS": "1",
+    "CARGO_HOME": "/Users/qianqi/HeptaRuntimeTasks/ndu-joint-crate-mac-20261218-v2/cargo_home",
+    "CARGO_TARGET_DIR": "/Users/qianqi/HeptaRuntimeTasks/ndu-joint-crate-mac-20261218-v2/target",
+    "NEXTEST_TEST_THREADS": "1",
+    "PATH": "/opt/homebrew/opt/rustup/bin:/Users/qianqi/.cargo/bin:/opt/homebrew/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "RUSTC": "/opt/homebrew/opt/rustup/bin/rustc",
+    "RUSTUP_AUTO_INSTALL": "0",
+    "RUSTUP_TOOLCHAIN": "1.96.0",
+    "TMPDIR": "/Users/qianqi/HeptaRuntimeTasks/ndu-joint-crate-mac-20261218-v2/tmp"
+  },
+  "error": "PermissionError: [Errno 1] Operation not permitted",
+  "final_observation_error": "PermissionError: [Errno 1] Operation not permitted",
+  "fmt_exit_zero": false,
+  "free_disk_before": 272085086208,
+  "limits": {
+    "checkout": 180,
+    "cleanup": 2,
+    "clone": 180,
+    "command_deadline": 1740,
+    "fmt": 120,
+    "short": 30,
+    "test": 1200
+  },
+  "outer_H_timeout_seconds_requires_verification": 1800,
+  "pre_publication_elapsed_seconds": 251.85456662499928,
+  "schema": "hepta.mac-crate-gate.v1",
+  "source_commit": "e8732f21ade84a250128a8cf9a8cb3cf168d1da7",
+  "tests_passed": false,
+  "usage": {
+    "reaped_children": {
+      "cpu_system": 0.110605,
+      "cpu_user": 0.11205799999999999,
+      "maxrss_bytes": 27394048
+    },
+    "self": {
+      "cpu_system": 0.05742,
+      "cpu_user": 0.095721,
+      "maxrss_bytes": 23216128
+    }
+  },
+  "worktree_clean": false
+}
