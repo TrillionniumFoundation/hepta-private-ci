@@ -1,24 +1,21 @@
 # NDU 多模态输出组合：当前状态
 
-更新于 2026-12-18 20:40 UTC；沿用既有文件名。此前状态保留于 [312fbbe 之后的完整快照](continuation_20261217/status_archive/CURRENT_STATUS_BEFORE_20261218_1000_ZH.md)。[研究报告](continuation_20261217/NDU_MULTIMODAL_RESEARCH_DECISIONS_ZH.md)给出控制形式、训练分工、原件与适用范围。
+更新于 2026-12-18 21:09 UTC；沿用既有文件名。此前状态保留于 [312fbbe 之后的完整快照](continuation_20261217/status_archive/CURRENT_STATUS_BEFORE_20261218_1000_ZH.md)。[研究报告](continuation_20261217/NDU_MULTIMODAL_RESEARCH_DECISIONS_ZH.md)给出控制形式、训练分工、原件与适用范围。
 
-## 2026-12-18 20:40 UTC：当前实际进展
+## 2026-12-18 21:09 UTC：当前实际进展
 
 | 范围 | 已完成或实际观察 | 尚待完成 |
 | --- | --- | --- |
-| 控制理论与训练接口 | 038aa1a 条件等价证明、typed V2 的827123参数与同一codec/law在线执行器保留；一般g推导另行完整审阅 | 自然bank、真实训练checkpoint、线上生成与端到端质量收益 |
-| NDU生产校验 | f3b3d4a修复无效scalarization配置；run50376429517的完整NDU工程job已实际success，artifact17264118884共2118106 B | 全ZIP/JUnit、两必要case、70源和fix/fmt前后身份独立收验；未提前报告用例数或格式后已测试 |
-| 账本当前性 | 4989800已应用四Rust +234/-0；ROOT74项原字/前像/双向差分核；拒绝未确认当前dataset，保留原认证恢复 | 整个learning-ledger工程门；新增两回归尚无实际通过记录 |
-| 模型15资产 | 正常assembly job1a28ad27e26-774e-64ad succeeded/0；1525810627 B全部完整；权重1488915288 B整SHA与固定LFS一致；43原件664129 B齐，ROOT566项核 | 资产资格不等于encoder质量或生成收益 |
-| 首12 encoder | job1a28ad94601-774e-64df真实failed/2；首text前向6144 B向量与920 B记录保留；11输出原件97896 B齐，ROOT108项核 | TF加载报告set导致JSON出版错误；正在窄修；其余11前向、重复一致性和四模态数值门未通过；原CPU/RSS未出版 |
-| 自然视频 | phase10真实failed/2，11/16完整，5块body读取超时；旧partial保留；phase11启动返回launch_unknown，原job只读核实中 | 5缺块独立小Range恢复、后续phase及全16视频MD5；unknown不重启、不视作未执行 |
-| 自然编码P/E | P assembly.v2静态源已发布；E发现相同loading-info set问题，原E禁止派发；同PID affinity监督封装在独审 | E窄修及源闭包、实际资源准入、P/E和64forward bank |
-| 环境原件 | V5失败/V6成功两完整ZIP按原version只读重收；548项独核、96成员CRC/SHA全部一致；原ROOT578项报告保留 | 没有重装环境或重复旧科学运行；本地恢复不改变旧失败/成功 |
-| private工程V2 | run50367523849 checkout连接github.com:443三次内部fetch失败128；880 B原ZIP三成员齐，ROOT69项核，后续编译测试全部skipped | 原helper只接受attempt1；准备保留同产品源码/68pins/预算的新单push事件，未直接rerun旧event |
-| cache工程V3 | run50373299389正常checkout/toolchain均success，build/test/fix/fmt步骤实际in_progress | 完整终态与原件；未由进行中推断通过 |
-| 审计范围 | 固定main430f的30件、另12件及新18件全文账本分别保留；新18件238155 B/6269行 | 清单覆盖不等于整仓逐行已审；训练失败成本durable journal与通用credit仍待闭合 |
+| 一般递归NDU | 051a882发布309行完整g_z/受控扩散HJB、两类伴随、初始encoder/反馈/decoder总导数及解析物理组合最优例；ROOT24项原字核 | 一般g实际求解器、有效误差与神经共享参数全局优化 |
+| NDU生产校验 | 3c0a989完整保存584成员ZIP/70针/153唯一JUnit全过，两新case真实通过；ROOT2153项独核；唯一fmt元组换行按精确前像应用 | 后处理未重测；该单包门不覆盖其它crate或自然训练收益 |
+| 账本当前性 | 4989800四Rust修复已应用；76fec80触发整包run50387340004/job155455848880，实际queued；ROOT87项静态核 | 实际test/fix/fmt和两必要恢复case |
+| 完整模型与首12 | 15资产1525810627 B全核、权重LFS一致；set报告修复已推；新job1a28af3f5d1-774e-6582实际succeeded/0且12 forwards，CPU111.485997s/wall117.2495044s/RSS5148684288 B；211272 B ZIP已收齐 | ROOT完整ZIP/12记录独核；generation/semantic/portfolio接受仍false；旧V1失败及成本缺失保留 |
+| 自然视频 | 五缺块恢复job1a28af94b4c-774e-65a8成功，20/20子Range与5/5新完整块，CPU3.916293s/wall71.388258s；完整72593 B回执已收；旧phase11未来封存，新后继job1a28afc1ee8-774e-65b7正常launched | 39原件继续收齐、后继终态、phase12–20、typed assembler V3及16视频完整MD5/SHA |
+| P/E与神经训练 | 修复E07ba已推；同PID affinity封装独审通过；ROOT全文读训练admission259/parent308/phase111 | P V3/最终闭包与自然64bank；旧ENCODE_SHA与新E不兼容正做最小级联修正；训练与在线结果缺失 |
+| private与cache工程 | 原checkout失败保留；同source/68pins/资源新push触发private run50386516568/job155452929103 queued；cache50373299389 build/test/fix/fmt仍in_progress | 各自完整终态与原件，不借用NDU153项成功 |
+| 全仓与真实owner | 固定main430f及30+12+18来源阅读账保留；已确认既有inference durable机制 | 真实learner锁内attempt与最终admission后结算继续接线；清单覆盖不等于整仓逐行已审 |
 
-所有新失败、unknown、缺失成本和历史负结果保持原状态。阶段4失败与e052恢复、phase10五缺块及新恢复计划分别记账，不把局部成功写成原任务成功。
+原失败、unknown、负结果与缺失成本保持原状态。五缺块恢复不改写phase10失败；phase11后继不改写旧unknown或把成本记零。
 
 ## 研究判断
 
@@ -44,7 +41,7 @@ encoder 形成共同信息状态，再以递归 NDU 控制多个真实生成过�
 | 早期格式门 | 修复 Git 线程配置后 run 50254848491/attempt1 已成功实际调用 just fmt，完整 89,571 B/57 成员 ZIP 在 88f2a69。其源码是 29d14d2，不能替代新 e873 Rust 测试。 |
 | 根目标与风险状态 | 9cc4/487720完成固定根η、随机折扣与η变换证明及首次7/7精确检查。88e968f保存有限隐藏状态双滤波/DPP首跑：6组、134策略、16,402条完整原路径，128主策略在两种参考观测分布下与独立穷举一致。物理belief与风险mass必须分别保留；完整策略域限于非零风险和相同support、可行预算。 |
 | 训练误差与更新门 | c3955df给自归一化偏差、随机分母联合界、ESS反例和可行误差步。c967b4c首次实际完成4轮partition梯度训练、262,144条路径计数：1步接受、3步hold，Z由0.71875降至0.6250455421，距共享独立策略类最优0.625约4.55e−5。完整历史反馈类最优0.25未达到；固定PRNG不证明条件IID，非自然模型训练。 |
-| 序列缓存实现 | f6c3430的6个Rust文件已由6da03ec接入固定源码、原workspace两crate工程门。run50304023397真实编译因缺两个include_str文档输入失败，完整187成员原件在fed0f26，尚未进入JUnit；V2 run50335953407实际200pass/1fail、35未运行，1200秒超时；6新增测试pass但完整门失败。9843b06保留194成员ZIP；7c6aef7新V3门50373299389实际queued，固定同f6并先构建真实CLI。旧消费者/owner current-use/跨重启边界仍须接通。 |
+| 序列缓存实现 | f6c3430的6个Rust文件已由6da03ec接入固定源码、原workspace两crate工程门。run50304023397真实编译因缺两个include_str文档输入失败，完整187成员原件在fed0f26，尚未进入JUnit；V2 run50335953407实际200pass/1fail、35未运行，1200秒超时；6新增测试pass但完整门失败。9843b06保留194成员ZIP；7c6aef7新V3门50373299389当前build/test/fix/fmt步骤in_progress，固定同f6并先构建真实CLI。旧消费者/owner current-use/跨重启边界仍须接通。 |
 | 四媒体联合训练首跑 | 840c44f完整发布正常Colab首跑：16输入context×4有序输出模态对×4轮，共262,144路径；实际发送并接收text/PNG/WAV/AVI完整bytes，两共享参数3步接受、1步hold，最终ω=p=3/4、Z=55/128，达到预先固定两参数类最优。最优同模型static Z=29/64；扣固定反馈fee后的CE改善严格下界67/1856>0。完整科学ZIP274,385B与独立原件包307,416B，接收reader独立复核通过。是有限codec与随机生成模型的真实训练，不是自然语义foundation model。 |
 
 ## 当前最直接的理论与实现路线
@@ -57,7 +54,7 @@ encoder 形成共同信息状态，再以递归 NDU 控制多个真实生成过�
 
 teacher 候选 CE 0.5213081062，仍低于 static 0.5866760645；count-tail v5 改善区间 [−0.0023542241430545487, 0.0219752058802012493] 跨 0，均未接受。Natural36 的 7→25 步 cosine 平均增益仅约 0.000106585，sampled 约 0.000083978，第三 seed 为负。同输入重构保留 identity-copy 基线。
 
-四模态 encoder 的 EmbeddingGemma 2 元数据已核，但完整权重尚未拼装通过最终SHA、未执行、未适配固定 decoder。原524178767 B前缀已全读核验，固定补全传输进行中。当前普通Colab没有已核完整模型snapshot输入入口；安装runner把32MiB max_artifact_bytes同时施加为child文件增长限制，1,488,915,288B完整权重不能直接在该child新建。没有改限额或分片绕过。固定模型四输入worker与生命周期控制器已有源候选，尚未实际执行；独立的无外部模型tiny四媒体联合训练已完成并完整接收，有限机制通过；这不提供预训练模型输入或自然语义证据。HIA 高维 tensor/梯度/GPU 与真正自然多模态媒体输出仍开放。没有将有理整数控制核重命名为完整 HIA 神经模型。
+EmbeddingGemma 2的15资产已经完整拼装并核LFS/Git/SHA，首12修复批次也已真实12 forwards成功，完整收件进度以上表为准。原524178767 B前缀、V1 set报告失败和原CPU/RSS缺失继续保留。普通Colab原runner的32MiB文件增长上限不能容纳1488915288 B权重，未改限额或分片绕过；Kaggle认证故障也保留。本轮完整模型编码使用正常desktop CPU环境。真实自然64-forward、神经四臂训练、自然质量收益以及HIA高维tensor/梯度/GPU执行仍开放。
 
 ## 云资源与原件
 

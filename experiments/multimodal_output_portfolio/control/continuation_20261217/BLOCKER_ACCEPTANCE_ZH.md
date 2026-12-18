@@ -1,22 +1,19 @@
 # 原目标剩余 blocker 的可验收定义
 
-## 2026-12-18 20:40 UTC：当前实际进展
+## 2026-12-18 21:09 UTC：当前实际进展
 
 | 范围 | 已完成或实际观察 | 尚待完成 |
 | --- | --- | --- |
-| 控制理论与训练接口 | 038aa1a 条件等价证明、typed V2 的827123参数与同一codec/law在线执行器保留；一般g推导另行完整审阅 | 自然bank、真实训练checkpoint、线上生成与端到端质量收益 |
-| NDU生产校验 | f3b3d4a修复无效scalarization配置；run50376429517的完整NDU工程job已实际success，artifact17264118884共2118106 B | 全ZIP/JUnit、两必要case、70源和fix/fmt前后身份独立收验；未提前报告用例数或格式后已测试 |
-| 账本当前性 | 4989800已应用四Rust +234/-0；ROOT74项原字/前像/双向差分核；拒绝未确认当前dataset，保留原认证恢复 | 整个learning-ledger工程门；新增两回归尚无实际通过记录 |
-| 模型15资产 | 正常assembly job1a28ad27e26-774e-64ad succeeded/0；1525810627 B全部完整；权重1488915288 B整SHA与固定LFS一致；43原件664129 B齐，ROOT566项核 | 资产资格不等于encoder质量或生成收益 |
-| 首12 encoder | job1a28ad94601-774e-64df真实failed/2；首text前向6144 B向量与920 B记录保留；11输出原件97896 B齐，ROOT108项核 | TF加载报告set导致JSON出版错误；正在窄修；其余11前向、重复一致性和四模态数值门未通过；原CPU/RSS未出版 |
-| 自然视频 | phase10真实failed/2，11/16完整，5块body读取超时；旧partial保留；phase11启动返回launch_unknown，原job只读核实中 | 5缺块独立小Range恢复、后续phase及全16视频MD5；unknown不重启、不视作未执行 |
-| 自然编码P/E | P assembly.v2静态源已发布；E发现相同loading-info set问题，原E禁止派发；同PID affinity监督封装在独审 | E窄修及源闭包、实际资源准入、P/E和64forward bank |
-| 环境原件 | V5失败/V6成功两完整ZIP按原version只读重收；548项独核、96成员CRC/SHA全部一致；原ROOT578项报告保留 | 没有重装环境或重复旧科学运行；本地恢复不改变旧失败/成功 |
-| private工程V2 | run50367523849 checkout连接github.com:443三次内部fetch失败128；880 B原ZIP三成员齐，ROOT69项核，后续编译测试全部skipped | 原helper只接受attempt1；准备保留同产品源码/68pins/预算的新单push事件，未直接rerun旧event |
-| cache工程V3 | run50373299389正常checkout/toolchain均success，build/test/fix/fmt步骤实际in_progress | 完整终态与原件；未由进行中推断通过 |
-| 审计范围 | 固定main430f的30件、另12件及新18件全文账本分别保留；新18件238155 B/6269行 | 清单覆盖不等于整仓逐行已审；训练失败成本durable journal与通用credit仍待闭合 |
+| 一般递归NDU | 051a882发布309行完整g_z/受控扩散HJB、两类伴随、初始encoder/反馈/decoder总导数及解析物理组合最优例；ROOT24项原字核 | 一般g实际求解器、有效误差与神经共享参数全局优化 |
+| NDU生产校验 | 3c0a989完整保存584成员ZIP/70针/153唯一JUnit全过，两新case真实通过；ROOT2153项独核；唯一fmt元组换行按精确前像应用 | 后处理未重测；该单包门不覆盖其它crate或自然训练收益 |
+| 账本当前性 | 4989800四Rust修复已应用；76fec80触发整包run50387340004/job155455848880，实际queued；ROOT87项静态核 | 实际test/fix/fmt和两必要恢复case |
+| 完整模型与首12 | 15资产1525810627 B全核、权重LFS一致；set报告修复已推；新job1a28af3f5d1-774e-6582实际succeeded/0且12 forwards，CPU111.485997s/wall117.2495044s/RSS5148684288 B；211272 B ZIP已收齐 | ROOT完整ZIP/12记录独核；generation/semantic/portfolio接受仍false；旧V1失败及成本缺失保留 |
+| 自然视频 | 五缺块恢复job1a28af94b4c-774e-65a8成功，20/20子Range与5/5新完整块，CPU3.916293s/wall71.388258s；完整72593 B回执已收；旧phase11未来封存，新后继job1a28afc1ee8-774e-65b7正常launched | 39原件继续收齐、后继终态、phase12–20、typed assembler V3及16视频完整MD5/SHA |
+| P/E与神经训练 | 修复E07ba已推；同PID affinity封装独审通过；ROOT全文读训练admission259/parent308/phase111 | P V3/最终闭包与自然64bank；旧ENCODE_SHA与新E不兼容正做最小级联修正；训练与在线结果缺失 |
+| private与cache工程 | 原checkout失败保留；同source/68pins/资源新push触发private run50386516568/job155452929103 queued；cache50373299389 build/test/fix/fmt仍in_progress | 各自完整终态与原件，不借用NDU153项成功 |
+| 全仓与真实owner | 固定main430f及30+12+18来源阅读账保留；已确认既有inference durable机制 | 真实learner锁内attempt与最终admission后结算继续接线；清单覆盖不等于整仓逐行已审 |
 
-所有新失败、unknown、缺失成本和历史负结果保持原状态。阶段4失败与e052恢复、phase10五缺块及新恢复计划分别记账，不把局部成功写成原任务成功。
+原失败、unknown、负结果与缺失成本保持原状态。五缺块恢复不改写phase10失败；phase11后继不改写旧unknown或把成本记零。
 
 ## 2026-12-18 14:54 UTC 历史状态：实际拟合回执、模型环境与新证明
 

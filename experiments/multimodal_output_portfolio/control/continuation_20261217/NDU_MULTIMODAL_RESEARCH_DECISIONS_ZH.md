@@ -520,3 +520,32 @@ V5/V6原578检查报告仍完整存Git；主执行器更换丢失本地ZIP后，
 所有新失败、unknown、缺失成本和历史负结果保持原状态。阶段4失败与e052恢复、phase10五缺块及新恢复计划分别记账，不把局部成功写成原任务成功。
 
 原43件模型组装原件、首轮11件失败前缀、环境两ZIP及private checkout原件均有独立ROOT接收记录。读取与保全不替代未完成的科学或工程门。
+
+## 18. 2026-12-18 21:09 UTC：递归控制完整推导、153项工程通过与实际12前向
+
+| 范围 | 已完成或实际观察 | 尚待完成 |
+| --- | --- | --- |
+| 一般递归NDU | 051a882发布309行完整g_z/受控扩散HJB、两类伴随、初始encoder/反馈/decoder总导数及解析物理组合最优例；ROOT24项原字核 | 一般g实际求解器、有效误差与神经共享参数全局优化 |
+| NDU生产校验 | 3c0a989完整保存584成员ZIP/70针/153唯一JUnit全过，两新case真实通过；ROOT2153项独核；唯一fmt元组换行按精确前像应用 | 后处理未重测；该单包门不覆盖其它crate或自然训练收益 |
+| 账本当前性 | 4989800四Rust修复已应用；76fec80触发整包run50387340004/job155455848880，实际queued；ROOT87项静态核 | 实际test/fix/fmt和两必要恢复case |
+| 完整模型与首12 | 15资产1525810627 B全核、权重LFS一致；set报告修复已推；新job1a28af3f5d1-774e-6582实际succeeded/0且12 forwards，CPU111.485997s/wall117.2495044s/RSS5148684288 B；211272 B ZIP已收齐 | ROOT完整ZIP/12记录独核；generation/semantic/portfolio接受仍false；旧V1失败及成本缺失保留 |
+| 自然视频 | 五缺块恢复job1a28af94b4c-774e-65a8成功，20/20子Range与5/5新完整块，CPU3.916293s/wall71.388258s；完整72593 B回执已收；旧phase11未来封存，新后继job1a28afc1ee8-774e-65b7正常launched | 39原件继续收齐、后继终态、phase12–20、typed assembler V3及16视频完整MD5/SHA |
+| P/E与神经训练 | 修复E07ba已推；同PID affinity封装独审通过；ROOT全文读训练admission259/parent308/phase111 | P V3/最终闭包与自然64bank；旧ENCODE_SHA与新E不兼容正做最小级联修正；训练与在线结果缺失 |
+| private与cache工程 | 原checkout失败保留；同source/68pins/资源新push触发private run50386516568/job155452929103 queued；cache50373299389 build/test/fix/fmt仍in_progress | 各自完整终态与原件，不借用NDU153项成功 |
+| 全仓与真实owner | 固定main430f及30+12+18来源阅读账保留；已确认既有inference durable机制 | 真实learner锁内attempt与最终admission后结算继续接线；清单覆盖不等于整仓逐行已审 |
+
+原失败、unknown、负结果与缺失成本保持原状态。五缺块恢复不改写phase10失败；phase11后继不改写旧unknown或把成本记零。
+
+### 18.1 理论与生产修复
+
+[051a882](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/051a882d35226ae4ac8fff761a7729cf34faa8e5)保留sigma同时进入扩散生成元和Z的控制依赖；加权/归一化伴随及共享参数总导数包括encoder初值、反馈与终端decoder。精确非entropic物理组合例中，删g_z项使最优−1错成+1，值差2T。Brownian鞅表示与光滑/可积/选择条件明确；神经参数驻点、离散worker和自然总体收益没有被等同。
+
+[3c0a989](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/3c0a9896c9a37306b04641605f101799fe852e08)保全NDU2118106 B原ZIP、584成员、8303353 B原字、70针及46命令；ROOT2153项核验通过。实际JUnit147主crate+6binary全过、零failure/error/skipped，test/fix/fmt均exit0。唯一fmt元组换行已按当前精确前像应用，postprocessed_content_tested=false保留。
+
+### 18.2 实际编码、恢复与新接线缺口
+
+首12旧作业的set序列化错误已限定修复，新作业真实12 forwards成功。完整ZIP正常同version收齐，ROOT独立核完才关闭收件门；数值/调用通过不替代自然bank或生成质量。
+
+五个失败8MiB块以每块四个固定2MiB条件请求实际恢复，资源/socket上限不变，旧27262976 B partial未读/未复用。旧phase11 unknown已按正常入口future-fence；有限unit/目录观察绑定到新业务目录和schema，历史成本仍unknown。显式后继、后续12–20与完整视频验收分别记账。
+
+训练父门全文审阅发现旧admission仍钉修复前E的SHA，必然拒绝新版bank；正在只更新身份常量与闭包，保留科学源、576秒子窗口/1GiB/485件输出及全部负结果。模型、训练和在线效果仍须真实完成。
