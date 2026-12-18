@@ -128,6 +128,37 @@ exercises evidence, freeze, fit, persistence, reload, a later generation and
 withdrawal. This is a deterministic table baseline, not a Laya backend, general
 Bellman solver, causal policy-improvement proof or deployment selection.
 
+### Opt-in HIA tabular statistics
+
+The existing tabular fit owner in `codex-rs/hepta-bellman-operator/src/learned.rs`
+keeps grid and sample admission, duplicate evidence rejection, work-control
+checkpoints, evidence ordering and artifact digest construction. With `hia-native`,
+its private `CellAccumulator` delegates the count, signed `i128` sum, minimum,
+maximum and final ties-to-even `FixedQ32` mean through
+`learned_statistics_native.rs` and the borrowed utility wrapper to
+`hia/tabular_statistics.hepta`. The default Rust arithmetic remains available
+through the original compile-time branch; native errors do not fall back to it.
+
+The compatibility fit keeps its 100,000-sample limit. The existing
+`fit_tabular_operator_controlled_v3` keeps the 1,000,000-sample limit and live
+`WorkControlV1` cancellation, deadline and operation-budget checks. The fixed
+frames use 72 input bytes, 64 output bytes and 64 workspace bytes on the stack.
+The input contract checks `count * minimum <= sum <= count * maximum` before
+rounding, including negative fractions and signed extrema. Rejected frames and
+insufficient buffers write neither output nor workspace. The typed decoder
+validates a complete reply before changing accumulator fields; mean calculation
+preserves the admitted count, sum and extrema. Native boundary failures map to
+the existing `LearnedOperatorError::Arithmetic` result.
+
+`hepta-agentd/hia-native` forwards to `hepta-bellman-operator/hia-native`, which
+selects the optional native utility and its `tabular-statistics` feature. The
+existing default feature lists do not change. Final Cargo lock, Bazel, toolchain,
+module-role and native link-receipt bindings must be regenerated and checked on
+the actual integrated source. This source description does not change ownership,
+writer authority, deployment state or the claim boundaries in the implementation
+map. A pure numeric leaf result does not establish the complete Bellman crate or
+a product learning loop.
+
 ## 5. Contracts, ports and compatibility
 
 Produced contracts:
@@ -233,6 +264,8 @@ Current operating and state-format references:
 
 Current focused test sources (source references, not pass receipts):
 
+- `codex-rs/hepta-bellman-operator/src/learned_statistics_native_tests.rs` covers actual native statistics, original sample limits, exact unrounded bounds, atomic refusal and typed reply checks. The complete existing Bellman crate suite must also run in default and native modes.
+- `hia/tests/test_tabular_statistics_abi.py` uses `hia/tests/tabular_statistics_original.py` and the frozen original `learned.rs` fixture for the full original Rust differential and bounded ABI contract. These are source obligations; the candidate requires fresh exact-source execution evidence.
 - [codex-rs/hepta-bellman-operator/src/learned_tests.rs](../../../codex-rs/hepta-bellman-operator/src/learned_tests.rs); named cases include `op_05_tabular_operator_fits_complete_grid_deterministically` and `op_05_default_fit_rejects_relabelled_duplicate_evidence`.
 - [codex-rs/hepta-bellman-operator/src/world_model_tests.rs](../../../codex-rs/hepta-bellman-operator/src/world_model_tests.rs); named case: `op_04_world_model_rejects_relabelled_duplicate_evidence`.
 - [codex-rs/hepta-bellman-operator/src/authenticated_tests.rs](../../../codex-rs/hepta-bellman-operator/src/authenticated_tests.rs); signed evaluator and controller-separation cases.

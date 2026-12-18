@@ -1569,6 +1569,38 @@
       "source_revision": "d65199b84afc029d5ea0b7646e29734e929a82d7",
       "source_git_blob": "62ddb785cae214647aeaa5d850bfe3dcb1ccb619",
       "source_sha256": "ea941d12e63d13a2a0a44c9bd6e082fdfdde30b15a601a07b4ce6fea962cd4d1"
+    },
+    {
+      "module": "tabular_statistics",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/tabular_statistics.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing fit_tabular_operator_inner under hia-native delegates only per-cell count, full signed i128 sum, signed FixedQ32 extrema and ties-to-even mean. The typed boundary checks exact unrounded state bounds and validates a complete reply before updating the caller-owned accumulator. Original sample limits, grid and evidence admission, operation checkpoints, evidence ordering, artifact digests and all authoritative writers remain with their existing owners.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-bellman-operator",
+          "path": "codex-rs/hepta-bellman-operator"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-bellman-operator",
+              "path": "codex-rs/hepta-bellman-operator"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_tabular_statistics_abi.py",
+      "source_revision": "0da3f75585093d10f07d6ecefb2d0ae927c30a9f",
+      "source_git_blob": "2b5ee5dc064fa4b72a19e5e994b6951526795c15",
+      "source_sha256": "52b9d76ac23002d1b066880f12746e6bf59ce401b6e726097eea18d63d5b7484"
     }
   ],
   "platform_components": [
