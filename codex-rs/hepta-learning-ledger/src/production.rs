@@ -56,10 +56,10 @@ use crate::freeze_dataset_receipt_v3;
 use crate::validate_candidate_set_completeness;
 use crate::verify_dataset_snapshot_receipt_v3;
 
-#[path = "historical_append.rs"]
-mod historical_append;
 #[path = "production_dataset_currentness.rs"]
 mod dataset_currentness;
+#[path = "historical_append.rs"]
+mod historical_append;
 pub use historical_append::HistoricalAppendReceiptV1;
 pub use historical_append::HistoricalAppendStateV1;
 

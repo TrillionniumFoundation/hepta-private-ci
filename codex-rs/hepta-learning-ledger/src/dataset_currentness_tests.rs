@@ -23,7 +23,12 @@ fn publish_terminal_episode(writer: &mut LedgerWriter) -> TestResult<PublishedEp
     );
     let decision_receipt =
         writer.append_decision(Digest32::ZERO, request, &evidence, /*now*/ 50)?;
-    let observed = outcome("terminal-record", "terminal", /*predecessor*/ None, /*value*/ 100);
+    let observed = outcome(
+        "terminal-record",
+        "terminal",
+        /*predecessor*/ None,
+        /*value*/ 100,
+    );
     let outcome_evidence = sign(
         writer.verifier(),
         "observer",
@@ -97,7 +102,11 @@ fn dataset_use_waits_for_exact_acknowledgement_and_recovers_without_reappend() -
     let before_witness = recovered.witness_frontier()?;
     assert_eq!(recovered.snapshot()?, snapshot);
     assert!(matches!(
-        recovered.freeze_dataset(episode.plan.clone(), &episode.freeze_evidence, /*now*/ 50),
+        recovered.freeze_dataset(
+            episode.plan.clone(),
+            &episode.freeze_evidence,
+            /*now*/ 50
+        ),
         Err(ProductionLedgerError::WitnessLag)
     ));
     assert!(matches!(
