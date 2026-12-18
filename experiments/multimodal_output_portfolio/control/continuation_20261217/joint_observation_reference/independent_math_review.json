@@ -1,0 +1,305 @@
+{
+  "schema": "joint-observation-independent-mathematical-static-review-v1",
+  "reviewer": "/root/runtime_compute",
+  "result": "PASS_WITHIN_DECLARED_STATIC_SCOPE",
+  "blocking_findings": [],
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "reviewed_sources": [
+    {
+      "role": "joint_observation_reference.py",
+      "git_blob": "9995843bae0263dca2ed302b2681c467df689867",
+      "bytes": 10721,
+      "sha256": "4fb042eb615dfa69fd4e5babb390ea69b2b79b57c54144e120aeb875450eb18d",
+      "lines": 268,
+      "read_scope": "complete source text"
+    },
+    {
+      "role": "verify_joint_observation.py",
+      "git_blob": "7a65852076344a496ae8316e6037603d7d4a93bd",
+      "bytes": 14067,
+      "sha256": "b52d8c858568a94d584b9f7362df76e8e159bbed96ed81390a6631f2fb1c0331",
+      "lines": 280,
+      "read_scope": "complete source text"
+    },
+    {
+      "role": "PROTOCOL_ZH.md",
+      "git_blob": "5c4a0f12173beb74824a47f71fcac0da33d10149",
+      "bytes": 6794,
+      "sha256": "2ff1b433a113ca8795a30096eecfa667dc1cc53415a4470aaa70cf2952372c37",
+      "lines": 41,
+      "read_scope": "complete source text"
+    },
+    {
+      "role": "JOINT_OBSERVATION_API_PLAN_ZH.md",
+      "git_blob": "b95574e04aed3ea98095bb11374fd20098115911",
+      "bytes": 6853,
+      "sha256": "5bbd7a5c7a0778c31091f1fd72cb915c1aec0b045c2b3244363d223e24fee168",
+      "lines": 62,
+      "read_scope": "complete source text"
+    }
+  ],
+  "upstream_correspondence": [
+    {
+      "source": "codex-rs/hepta-bellman-operator/src/world_model.rs",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "git_blob": "556313af114ccfcc3e1215f4da8cd20529f9ae24",
+      "bytes": 17221,
+      "sha256": "187d835b25e81fe9b14137d3320f624e2627074aa18a90606aa36d261976bcac",
+      "read_scope": "1-515 complete"
+    },
+    {
+      "source": "codex-rs/hepta-bellman-operator/src/world_model_tests.rs",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "git_blob": "290d18a6a5fa4b9c9c16f0bdb8126dcb52ac5a58",
+      "bytes": 7872,
+      "sha256": "a73f45cad4779bf96200c3177ac783fee9deec24507ae5697d90fa8c78350a9d",
+      "read_scope": "1-222 complete"
+    },
+    {
+      "source": "codex-rs/hepta-bellman-operator/src/dataset_bound.rs",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "git_blob": "7ae41bc0310d08ebb7bfb2913c4da60f805b3615",
+      "bytes": 5509,
+      "sha256": "65787aebb4dd38b059814b014b290afd42544e4619f34b2124bb658a2bd9df13",
+      "read_scope": "1-160 complete"
+    },
+    {
+      "source": "StableId definition and stable-v1 grammar",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "git_blob": "5dd1c69efc956909c17662932ce08daf973c178c",
+      "bytes": 13353,
+      "sha256": "b3a20bdfa31e21380c29b3061a77c9aa552fa0d4ac8a1f7b5f51f2854d31cc9d",
+      "read_scope": "1-126 only; other profiles/authority not reviewed"
+    },
+    {
+      "source": "Digest32 definition, framing primitive and parser",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "git_blob": "c85e530f710878c4e0bcaaf58b3e0908a19e5b06",
+      "bytes": 4681,
+      "sha256": "76de22474c4c4c9838bd185c23bad28e7889fa25f918deee6468e946a883abc1",
+      "read_scope": "1-163 complete"
+    }
+  ],
+  "method": {
+    "full_text_read": true,
+    "code_diff_required": false,
+    "mathematical_method": "Manual exact algebra and control-flow inspection; source identities recomputed with pure JavaScript hashing.",
+    "ast_parsed": false,
+    "python_imported": false,
+    "verifier_executed": false,
+    "rust_compiled_or_executed": false,
+    "fixture_arithmetic_program_executed": false,
+    "model_forwards": 0,
+    "training": 0,
+    "rng_calls": 0,
+    "h_calls": 0,
+    "ref_changes": 0,
+    "supervisor_resource_review": false,
+    "source_changes": false
+  },
+  "fixed_workload": {
+    "groups": 3,
+    "successful_model_constructions_statically_counted": 5,
+    "positive_backups": 9,
+    "exact_reason_rejections": 11,
+    "population_or_scientific_trial": false,
+    "note": "Five successful fits are three in G1 (original, reversed, merged) plus two in G2. G3's four fit attempts are required to reject. This count is a static call-site check, not an observed execution."
+  },
+  "core_mathematics": {
+    "aggregation": "For each retained joint key j, p_j=n_j/N>0 and sum_j n_j=N. Thus every admitted per-atom f_j in [l_j,u_j] yields sum_j p_j l_j <= (1/N)sum_i f(r_i,s'_i) <= sum_j p_j u_j. The source uses exact Fraction and the occurrence count, not uniform weighting over unique keys.",
+    "positivity": "entropic_partition rejects lower<=0; this suffices for strictly positive empirical lower partition. phi_expectation permits signed targets.",
+    "interval_limit": "The 4096-bit admission limit is enforced on supplied rational endpoints and each retained accumulator; it can reject a large intermediate expression. No clipping, probability renormalization or silent approximation occurs.",
+    "recursive_scope": "The API is an empirical E[f(r,s')] sum with a frozen table. phi_expectation does not implement an additional nonlinear driver outside the expectation; it cannot exchange F(E[V]) and E[F(V)].",
+    "information_timing": "Terminal completion and any risk-weighted information state for hidden past rewards remain external prerequisites under the protocol. A semantic digest does not prove those prerequisites.",
+    "identity_scope": "Model and target payloads are rehashed against caller-provided expected identities; exact atom coverage and contract equality are checked. These checks bind payloads, not authenticity of external provenance or truth of supplied interval endpoints. Per-row snapshots do not claim an adversarial multi-row transaction."
+  },
+  "fixed_cases": [
+    {
+      "group": "G1_existing_fixture_and_joint_mass",
+      "actual_rust_fixture_source": "world_model_tests.rs lines 25-59",
+      "rust_rows": "sample-3/state-c/raw30; sample-1/state-b/raw10; sample-2/state-b/raw20, with identical evidence-label construction",
+      "exact_joint_atoms": [
+        [
+          "state-b",
+          10,
+          1
+        ],
+        [
+          "state-b",
+          20,
+          1
+        ],
+        [
+          "state-c",
+          30,
+          1
+        ]
+      ],
+      "projection": {
+        "sample_count": 3,
+        "mean_outcome_raw": 20,
+        "branches": [
+          [
+            "state-b",
+            2,
+            2863311531
+          ],
+          [
+            "state-c",
+            1,
+            1431655765
+          ]
+        ]
+      },
+      "direct_backup": "20/2^32 + 5/12",
+      "q32_projection_difference": "1/(12*2^32)",
+      "q32_derivation": "2^32=1 mod 3, so largest remainder assigns the extra word to state-b. Probability errors are +1/(3*2^32) and -1/(3*2^32); multiplying by V_b=1/2,V_c=1/4 gives +1/(12*2^32).",
+      "interval_backup": "[direct-1/16,direct+1/16] because normalized count weights sum to one.",
+      "merged_atoms": [
+        [
+          "state-b",
+          10,
+          2
+        ],
+        [
+          "state-c",
+          30,
+          1
+        ]
+      ],
+      "merged_backup": "50/(3*2^32)+5/12",
+      "effect": "Merged case distinguishes count-weighting from unique-atom averaging; reversing original input rows preserves the complete immutable model.",
+      "positive_backups": 3
+    },
+    {
+      "group": "G2_joint_pairing_and_frozen_operators",
+      "original_numeric_surface": "Both environments have mean raw0 and next-state counts1/1, hence Q32 branch probabilities2^31/2^31.",
+      "arms": {
+        "A": {
+          "pairs": [
+            [
+              "state-x",
+              "+1"
+            ],
+            [
+              "state-y",
+              "-1"
+            ]
+          ],
+          "affine": "1/2",
+          "monotone_phi": "0",
+          "partition": "3/4"
+        },
+        "B": {
+          "pairs": [
+            [
+              "state-x",
+              "-1"
+            ],
+            [
+              "state-y",
+              "+1"
+            ]
+          ],
+          "affine": "1/2",
+          "monotone_phi": "1",
+          "partition": "9/8"
+        }
+      },
+      "operators": {
+        "affine": "r+V(s'), V(x)=0,V(y)=1",
+        "monotone_phi": "r+(1+r)V(s'); dPhi/dV=1+r>=0 on r in [-1,1]",
+        "entropic": "eta=ln(2), Z(x)=1,Z(y)=1/2, so exp(-eta*r) is exactly 1/2 or2"
+      },
+      "entropic_derivation": "A=(1/2+2*(1/2))/2=3/4; B=(2+(1/2)*(1/2))/2=9/8.",
+      "ranking": "Against safe total reward0 with partition1, CE_A>0>CE_B because CE=-ln(Z)/eta and eta>0. This is an action-ranking counterexample for one fixed continuation, not a policy-training result.",
+      "independent_comparisons": "Per-row sum, core joint-atom sum, and predeclared rational constants must all agree. Each value is asserted before the final safe-ranking check.",
+      "identity_distinction": "Only the old numeric projection is equal. Original Rust already binds exact rows in its model/estimate digests; this verifier explicitly requires distinct new model identities. Source inspection is not an observed runtime digest-conformance result.",
+      "positive_backups": 6
+    }
+  ],
+  "rejection_reachability": [
+    {
+      "name": "duplicate_sample",
+      "expected": "duplicate sample",
+      "reason": "The changed first row has sample-1 but distinct evidence; duplicate sample is reached on the next row."
+    },
+    {
+      "name": "duplicate_evidence",
+      "expected": "duplicate evidence",
+      "reason": "Sample ids remain unique; the first and second admitted rows share evidence."
+    },
+    {
+      "name": "boolean_outcome",
+      "expected": "outcome raw domain",
+      "reason": "integer checks exact int type, so bool is rejected before grouping."
+    },
+    {
+      "name": "outcome_outside_fixedq32_profile",
+      "expected": "outcome raw domain",
+      "reason": "S+1 exceeds the closed [-S,S] compatibility domain."
+    },
+    {
+      "name": "unsupported_pair",
+      "expected": "unsupported state/action",
+      "reason": "The original model is valid and unknown stable state id is syntactically legal."
+    },
+    {
+      "name": "missing_continuation_atom",
+      "expected": "exact continuation/atom coverage",
+      "reason": "The smaller table is independently frozen and valid; only its exact key coverage fails."
+    },
+    {
+      "name": "semantic_contract_swap",
+      "expected": "semantic contract mismatch",
+      "reason": "New target identity is valid and passed as expected; the mismatch is specifically against the model contract."
+    },
+    {
+      "name": "mutated_joint_atom",
+      "expected": "model identity",
+      "reason": "Outcome10->11 leaves ordering/domain/count mass valid, so payload identity rather than an earlier structural check rejects."
+    },
+    {
+      "name": "mutated_count",
+      "expected": "exact row mass",
+      "reason": "First count1->2 remains within the per-atom range but total becomes4 instead of3."
+    },
+    {
+      "name": "continuation_identity_swap",
+      "expected": "target identity",
+      "reason": "replace changes continuation without recomputing the retained target identity; rebuilding catches it."
+    },
+    {
+      "name": "zero_partition_lower",
+      "expected": "positive partition target",
+      "reason": "The interval is ordered and otherwise valid; strict lower positivity is the reached failure."
+    }
+  ],
+  "rust_mapping": {
+    "row_digest": "The reference uses the exact domain bytes, four u32 big-endian ASCII-id lengths and contents, signed i64 big-endian outcome raw, and32 evidence bytes of Rust digest_sample/push_id. Rust Digest32::of_bytes and Python hashlib are SHA256. This was source-inspected, not a cross-language runtime digest test.",
+    "stable_ids": "The ASCII [A-Za-z0-9._:-] grammar and nonempty128-byte cap agree with StableId::new stable-v1; ASCII makes Python character and UTF8-byte counts equal.",
+    "rounding": "Absolute-value quotient/remainder followed by sign restoration implements Rust round-to-nearest ties-to-even, including negative means. Probability largest-remainder allocation uses descending remainder and ascending StableId as the Rust routine does.",
+    "dataset_wrapper": "Rust verified wrapper verifies the dataset receipt and exact evidence membership before forwarding original samples; it does not recover erased joint moments from the old numeric projection.",
+    "unchanged_old_behavior": "No old Rust API/digest/consumer is modified, and no claim is made that its additive risk-neutral projection was incorrect."
+  },
+  "verifier_evidence_boundary": {
+    "same_raw_compile": "One bounded source read is checked by bytes/SHA256/Git blob and those same bytes are compiled; no pyc or second path-read executes the module.",
+    "optimization": "Explicitly rejects sys.flags.optimize!=0 and uses an explicit check function rather than relying on stripped assert statements.",
+    "failure_recording": "BaseException retains current group, completed groups, traceback and source-after result; complete is false on error. Fresh output and output-size failure remain visible as process failures to the separately reviewed supervisor.",
+    "exact_reasons": "Only ValueError with the exact expected string passes a rejection case; an unrelated exception does not pass.",
+    "output_scope": "Positive result checks require synthetic=true and authority_mask=0. Complete status is conditional on all3 groups,9 backups and11 rejection records.",
+    "resource_boundary": "I did not independently review bounded_runner.py65535669c67f6951e54d06dac968318400c0cbdd. RUN875a7b4dea528459181b46077ed23ecdbf7c9f76 was read to verify paths, identities and fixed cohort, not to certify lifecycle implementation. Peer reports its separate full resource review cd0eb5d006d555b3fe1c29b32beb4918153fe0de; that review was not re-audited here."
+  },
+  "remaining_conditions": [
+    "Only root may authorize the single prospective gate; this review is not an execution receipt.",
+    "The empirical backup enclosure is conditional on the frozen per-atom targets being valid bounds; hashes do not prove their physical or semantic calibration.",
+    "The fixed three groups do not exhaust the full admitted input domain or establish population guarantees.",
+    "A future Rust implementation still needs owning-crate typed API and cross-language conformance checks.",
+    "No new environment law, neural gradient, general recursive outer driver, heldout score or training benefit is established."
+  ],
+  "source_path_check": {
+    "run_manifest_git_blob": "875a7b4dea528459181b46077ed23ecdbf7c9f76",
+    "repository_directory": "experiments/multimodal_output_portfolio/control/continuation_20261217/joint_observation_reference/",
+    "inspected": "Manifest paths and frozen source/cohort identities only; no independent supervisor/resource audit is claimed."
+  }
+}

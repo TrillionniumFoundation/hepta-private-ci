@@ -1,0 +1,37 @@
+{
+  "schema": "natural36_descriptive_note_independent_review_v1",
+  "reviewer": "control_theory",
+  "reviewed_note": "4cd0997cde708183f5a30ded05128542afbdb6a1",
+  "companion_json": "c9a26680c9d0d2f78ee78c49f9af194fab53e00a",
+  "original_result": "962107653e30439a7a1bf80d42f8d40699bc3da1",
+  "original_manifest": "b47526826e25e68866a5b747c8be127f6a8199e1",
+  "conclusion": "No descriptive-scope or numerical-summary blocker in the reviewed material.",
+  "actual_read_scope": {
+    "note": "Full note, including all 36 displayed rows, five baselines, limitations and prospective array-review checklist.",
+    "result": "Original JSON header/scope, all 36 metric rows, all five baseline rows, all 30 paired_image_summaries, actual_cost, runtime, resource_contract and elapsed scope. Not a fresh re-audit of every admission or input hash field.",
+    "manifest": "Full manifest.",
+    "companion": "Aggregate groups and review scope inspected; no claim to have independently repeated all its checks."
+  },
+  "checks": [
+    "All 36 mean/cosine/R1 aggregate fields across six posterior-step groups exactly match direct same-order JavaScript averages of the original JSON rows.",
+    "All 18 matched rows report eight requests and R1=R3=MRR=1; all 18 cyclic rows report shifted-context mean rank 1 and original-target R1=0.",
+    "All 30 paired image summaries retain all eight images. The six MSE and six cosine image-mean vectors are positive; R1 gain 1 and R3 mean gain 0.5 are supported by the original JSON.",
+    "One-step matched MSE near 7.5 is worse than the five-baseline noise values near 2.0; seven-step matched MSE is worse than standardized-zero 1.029228217846598.",
+    "Mean cosine increases only slightly from seven to twenty-five steps; seed 1011103 decreases for both posterior choices. No pointwise or per-seed monotonicity is inferred.",
+    "Retrieval saturation does not replace MSE or establish pixel quality, generalization, missing-modality training, STOP policy improvement or general recursive-NDU improvement.",
+    "Same-image identity-copy remains an explicit known-target reference. No best-seed selection, IID population inference, p-value or new composite score is introduced.",
+    "The note separates pre-publication source elapsed from final publication and names CPU/MAC scope; raw outer status and per-layer ledger were not independently audited here."
+  ],
+  "scope_limits": {
+    "original_npz_opened": false,
+    "metric_arrays_recomputed": false,
+    "original_science_rerun": false,
+    "new_model_forward": false,
+    "numpy_or_torch_imported": false,
+    "new_rng": false,
+    "new_statistical_test": false,
+    "source_ast_or_program_execution": false,
+    "h_or_ref_operation": false,
+    "permitted_computation": "Read-only JavaScript parsing, comparison and averaging of already-produced JSON summaries."
+  }
+}
