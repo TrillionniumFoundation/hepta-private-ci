@@ -1476,6 +1476,10 @@ impl ProductionDurableWriter {
     }
 
     async fn verify_authority(&self) -> Result<(), ProductionWriterError> {
+        self.store
+            .commit_gate
+            .require_open()
+            .map_err(|_| ProductionWriterError::CheckpointFenced)?;
         self.authority
             .validate_for_agent(self.store.owner_agent_id())?;
         if let Some(verifier) = &self.live_verifier {
@@ -1485,7 +1489,12 @@ impl ProductionDurableWriter {
         }
         verify_durable_store(&self.store).await?;
         self.lease.verify_current_hot_path().await?;
-        Ok(())
+        // A coordinated checkout can fence this owner while verification awaits.
+        // Do not return mutation authority after that same generation is fenced.
+        self.store
+            .commit_gate
+            .require_open()
+            .map_err(|_| ProductionWriterError::CheckpointFenced)
     }
 
     fn validate_queued_receipt(

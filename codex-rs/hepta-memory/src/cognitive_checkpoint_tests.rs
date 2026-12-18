@@ -17,6 +17,9 @@ struct ProtocolPeer {
     receipt: Mutex<CognitiveCheckpointReceipt>,
     commands: Mutex<Vec<CognitiveCheckpointCommand>>,
     hold_current_reply: AtomicBool,
+    hold_dirty_reply: AtomicBool,
+    dirty_reply_waiting: Notify,
+    release_dirty_reply: Notify,
     wrong_owner_reply: AtomicBool,
     published: Notify,
     began_writes: Notify,
@@ -99,6 +102,12 @@ impl CognitiveCheckpointTransport for ProtocolPeer {
         };
         if request.command == CognitiveCheckpointCommand::BeginWrites {
             self.began_writes.notify_waiters();
+        }
+        if request.command == CognitiveCheckpointCommand::BeginWrites
+            && self.hold_dirty_reply.load(Ordering::SeqCst)
+        {
+            self.dirty_reply_waiting.notify_one();
+            self.release_dirty_reply.notified().await;
         }
         if request.command == CognitiveCheckpointCommand::CommitPublication
             && self.revoke_after_publication.load(Ordering::SeqCst)
@@ -215,6 +224,9 @@ impl ManagedFixture {
             receipt: Mutex::new(receipt.clone()),
             commands: Mutex::new(Vec::new()),
             hold_current_reply: AtomicBool::new(/*v*/ false),
+            hold_dirty_reply: AtomicBool::new(/*v*/ false),
+            dirty_reply_waiting: Notify::new(),
+            release_dirty_reply: Notify::new(),
             wrong_owner_reply: AtomicBool::new(/*v*/ false),
             published: Notify::new(),
             began_writes: Notify::new(),
@@ -432,3 +444,6 @@ mod notes_retirement_tests;
 
 #[path = "cognitive_checkpoint_notes_fence_tests.rs"]
 mod notes_fence_tests;
+
+#[path = "cognitive_checkpoint_gate_interleaving_tests.rs"]
+mod gate_interleaving_tests;
