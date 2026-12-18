@@ -1,0 +1,78 @@
+hia-asm.v1 hepta.hia.program.v8 cell_joint_information_value_q24
+exports(cell_joint_probe_value)
+fn joint_within(value:i64,lo:i64,hi:i64) -> (bool) effects() entry(start)
+block start(value:i64,lo:i64,hi:i64)
+  ge:bool = compare.ge(value,lo)
+  le:bool = compare.le(value,hi)
+  valid:bool = bool.and(ge,le)
+  ret(valid)
+end
+fn joint_abs(value:i64) -> (i64) effects(trap) entry(start)
+block start(value:i64)
+  zero:i64 = const() {"value":0}
+  negative:bool = compare.lt(value,zero)
+  opposite:i64 = int.neg.checked(value)
+  result:i64 = select(negative,opposite,value)
+  ret(result)
+end
+fn cell_joint_probe_value(w00:i64,w01:i64,w10:i64,w11:i64,noise:i64,cost:i64) -> (i64) effects(trap) entry(start)
+block start(w00:i64,w01:i64,w10:i64,w11:i64,noise:i64,cost:i64)
+  zero:i64 = const() {"value":0}
+  scale:i64 = const() {"value":16777216}
+  half:i64 = const() {"value":8388608}
+  ok00:bool = call(w00,zero,scale) {"function":"joint_within"}
+  ok01:bool = call(w01,zero,scale) {"function":"joint_within"}
+  ok10:bool = call(w10,zero,scale) {"function":"joint_within"}
+  ok11:bool = call(w11,zero,scale) {"function":"joint_within"}
+  oke:bool = call(noise,zero,half) {"function":"joint_within"}
+  okc:bool = call(cost,zero,scale) {"function":"joint_within"}
+  pair0:bool = bool.and(ok00,ok01)
+  pair1:bool = bool.and(ok10,ok11)
+  weights:bool = bool.and(pair0,pair1)
+  sensor:bool = bool.and(oke,okc)
+  valid:bool = bool.and(weights,sensor)
+  branch valid sumcheck(w00,w01,w10,w11,noise,cost) refused()
+block sumcheck(sw00:i64,sw01:i64,sw10:i64,sw11:i64,snoise:i64,scost:i64)
+  qcheck:i64 = const() {"value":16777216}
+  row0:i64 = int.add.checked(sw00,sw01)
+  row1:i64 = int.add.checked(sw10,sw11)
+  total:i64 = int.add.checked(row0,row1)
+  normalized:bool = compare.eq(total,qcheck)
+  branch normalized calculate(sw00,sw10,sw11,snoise,scost) refused()
+block calculate(a:i64,c:i64,d:i64,e:i64,cost_value:i64)
+  z:i64 = const() {"value":0}
+  one:i64 = const() {"value":1}
+  two:i64 = const() {"value":2}
+  Q:i64 = const() {"value":16777216}
+  denominator:i64 = const() {"value":33554432}
+  goal:i64 = int.add.checked(c,d)
+  match_mass:i64 = int.add.checked(a,d)
+  goal_twice:i64 = int.mul.checked(two,goal)
+  match_twice:i64 = int.mul.checked(two,match_mass)
+  goal_signed:i64 = int.sub.checked(goal_twice,Q)
+  match_signed:i64 = int.sub.checked(match_twice,Q)
+  goal_abs:i64 = call(goal_signed) {"function":"joint_abs"}
+  match_abs:i64 = call(match_signed) {"function":"joint_abs"}
+  noise_twice:i64 = int.mul.checked(two,e)
+  reliability:i64 = int.sub.checked(Q,noise_twice)
+  potential:i64 = int.mul.checked(reliability,goal_abs)
+  current:i64 = int.mul.checked(Q,match_abs)
+  difference:i64 = int.sub.checked(potential,current)
+  positive:bool = compare.gt(difference,z)
+  gain:i64 = select(positive,difference,z)
+  quotient:i64 = int.div.checked(gain,denominator)
+  remainder:i64 = int.rem.checked(gain,denominator)
+  above:bool = compare.gt(remainder,Q)
+  tie:bool = compare.eq(remainder,Q)
+  parity:i64 = bit.and(quotient,one)
+  odd:bool = compare.eq(parity,one)
+  tie_up:bool = bool.and(tie,odd)
+  up:bool = bool.or(above,tie_up)
+  increment:i64 = select(up,one,z)
+  rounded:i64 = int.add.checked(quotient,increment)
+  net:i64 = int.sub.checked(rounded,cost_value)
+  ret(net)
+block refused()
+  invalid:i64 = const() {"value":-9223372036854775808}
+  ret(invalid)
+end
