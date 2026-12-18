@@ -1,10 +1,14 @@
 """Synthetic verifier tests. These are never Windows execution evidence."""
 
+import contextlib
 import copy
+import io
+import json
 import os
 import subprocess
 import tempfile
 import tomllib
+import types
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -461,6 +465,90 @@ class ReceiptTests(unittest.TestCase):
             report.write_bytes(b"changed tracked report")
             self.assertIn(report.relative_to(root).as_posix(),
                           git("status", "--porcelain", "--untracked-files=all"))
+
+
+class FailureReceiptTests(unittest.TestCase):
+    def native_preflight_failure(self, after):
+        before = {"head": "synthetic-head", "tree": "synthetic-tree",
+                  "parents": [], "status": "", "sha256": {}}
+        with tempfile.TemporaryDirectory() as directory:
+            evidence = Path(directory) / "hepta-delete-evidence"
+            calls = []
+
+            def version(args, destination, name):
+                calls.append(args)
+                self.assertIn(name, {"rustc", "cargo"})
+                raw = ("release: 1.96.0\nhost: x86_64-pc-windows-msvc\n"
+                       if name == "rustc" else "synthetic Cargo identity\n")
+                (destination / (name + ".log")).write_text(raw)
+                return {"command": args, "exit_code": 0, "log": name + ".log"}
+
+            environment = types.SimpleNamespace(
+                name="nt", environ={"RUNNER_TEMP": directory,
+                                    "EXPECTED_HEAD": before["head"]})
+            with (
+                patch.object(audit.base, "os", environment),
+                patch.object(audit.base, "identity", side_effect=[before, after]),
+                patch.object(audit.base, "command", side_effect=version),
+                patch.object(audit.base, "external_packages",
+                             side_effect=[{("old",)}, {("current",)}]),
+                contextlib.redirect_stdout(io.StringIO()),
+            ):
+                code = audit.base.main()
+            receipt = json.loads((evidence / "receipt.json").read_text())
+        self.assertEqual(code, 1)
+        self.assertFalse(receipt["qualified"])
+        self.assertEqual(receipt["error"],
+                         "RuntimeError: probe package identities do not match the production lock")
+        self.assertEqual(calls, [["rustc", "-Vv"], ["cargo", "-V"]])
+        return before, receipt
+
+    def test_preflight_failure_retains_equal_source_without_native_dispatch(self):
+        after = {"head": "synthetic-head", "tree": "synthetic-tree",
+                 "parents": [], "status": "", "sha256": {}}
+        before, receipt = self.native_preflight_failure(after)
+        self.assertEqual(receipt["before"], before)
+        self.assertEqual(receipt["after"], before)
+        self.assertNotIn("postflight_error", receipt)
+
+    def test_postflight_failure_keeps_primary_error_and_cannot_qualify(self):
+        for after in ({"head": "different"}, RuntimeError("source read failed")):
+            with self.subTest(after=after):
+                _, receipt = self.native_preflight_failure(after)
+                self.assertIn("postflight_error", receipt)
+
+    def test_auxiliary_rejects_incomplete_original_receipt_without_key_error(self):
+        before = {"head": "synthetic-head", "tree": "synthetic-tree",
+                  "parents": [], "status": "", "sha256": {}}
+        with tempfile.TemporaryDirectory() as directory:
+            evidence = Path(directory) / "hepta-delete-evidence"
+            evidence.mkdir()
+            primary = {"before": before, "qualified": False,
+                       "error": "RuntimeError: original lock mismatch", "commands": []}
+            original = (json.dumps(primary) + "\n").encode()
+            (evidence / "receipt.json").write_bytes(original)
+            environment = types.SimpleNamespace(
+                name="nt", environ={"RUNNER_TEMP": directory,
+                                    "EXPECTED_HEAD": before["head"]})
+            with (
+                patch.object(audit, "os", environment),
+                patch.object(audit, "source_identity", return_value=before),
+                patch.object(audit.base, "identity", return_value=before),
+                patch.object(audit, "capture_json") as capture,
+                patch.object(audit.base, "command") as native,
+                contextlib.redirect_stdout(io.StringIO()),
+            ):
+                self.assertEqual(audit.main(), 1)
+            capture.assert_not_called()
+            native.assert_not_called()
+            self.assertEqual((evidence / "receipt.json").read_bytes(), original)
+            receipt = json.loads((evidence / "aux-mask/receipt.json").read_text())
+            self.assertEqual(receipt["error"],
+                             "RuntimeError: original run lacks complete before/after source receipts")
+            self.assertEqual(receipt["original_error"], primary["error"])
+            self.assertEqual(receipt["after"], before)
+            self.assertFalse(receipt["diagnostic_complete"])
+            self.assertFalse(receipt["qualifies_original_matrix"])
 
 
 if __name__ == "__main__":

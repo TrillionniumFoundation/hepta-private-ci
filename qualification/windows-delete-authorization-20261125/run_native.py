@@ -351,6 +351,15 @@ def main():
     except Exception as error:
         failed = True
         receipt["error"] = f"{type(error).__name__}: {error}"
+    finally:
+        try:
+            if "after" not in receipt:
+                receipt["after"] = identity()
+            if receipt.get("before") is None or receipt["after"] != receipt["before"]:
+                raise RuntimeError("source identity changed during qualification")
+        except Exception as error:
+            failed = True
+            receipt["postflight_error"] = f"{type(error).__name__}: {error}"
     receipt["qualified"] = not failed
     (evidence / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
     print(json.dumps(receipt, indent=2))
