@@ -6,6 +6,17 @@ use std::fmt;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
+/// Directional nonce identity supplied to replay admission. This raw value
+/// carries no authority; callers must still authenticate the enclosing frame.
+#[derive(Clone, Copy)]
+pub struct FederationReplayKeyV1<'a> {
+    pub sender_peer_id: &'a StableId,
+    pub receiver_peer_id: &'a StableId,
+    pub key_id: &'a StableId,
+    pub generation: u64,
+    pub nonce: &'a [u8; 32],
+}
+
 pub const MAX_FEDERATION_REPLAY_ENTRIES: usize = 16_384;
 pub const MAX_FEDERATION_REPLAY_ENTRIES_PER_CREDENTIAL: usize = 1_024;
 /// Maximum expired records reclaimed by one admission cleanup batch.
@@ -55,6 +66,25 @@ impl ReplayCacheV1 {
             credential_counts: BTreeMap::new(),
             expiries: BTreeSet::new(),
         })
+    }
+
+    /// Admit a directional identity after authenticating its enclosing frame.
+    /// The existing seven-argument admission API remains available.
+    pub fn admit_key(
+        &mut self,
+        identity: FederationReplayKeyV1<'_>,
+        expires_unix_ms: u64,
+        now_unix_ms: u64,
+    ) -> Result<(), ReplayError> {
+        self.admit(
+            identity.sender_peer_id,
+            identity.receiver_peer_id,
+            identity.key_id,
+            identity.generation,
+            identity.nonce,
+            expires_unix_ms,
+            now_unix_ms,
+        )
     }
 
     /// Admits a nonce exactly once for its authenticated directional key.

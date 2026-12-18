@@ -1,21 +1,70 @@
 # Memory federation wire contracts
 
-This workspace library restores the versioned frame, credential, replay and cancellation contracts from reviewed Rust donor `16d1daa65192b152b232d3536f0a87d1fea7b11f`. Registering the library activates its builds and tests; it does not start a transport or enable memory federation in a running service.
+This crate supplies transport-neutral, authenticated memory federation messages,
+canonical registered encoding, peer credentials, bounded replay protection, and
+durable host and client admission. Its V2 product bridge implements the existing
+memory federation transport contract. A product supplies peer routing, secure
+credential storage, and a mutually authenticated secure channel.
 
-## Verification boundary
+## Authentication and admission
 
-The registered codec provides deterministic V2 schema framing. Decoding only creates an unverified frame. A receiver must call `AuthenticatedFederationFrameV1::verify` with its independently selected peer identity, current credential registry, trusted observation time and retained replay cache before using the message. Verification checks the frame lifetime, direction, active key generation, HMAC-SHA256 and replay admission. The 32-byte content digests use the current `codex-hepta-types` SHA-256 implementation.
+The registered codec uses a fixed schema and format version. Frame verification
+checks shape, receiver, current directional credential, and HMAC before replay
+admission. Verified frames have private fields and immutable accessors; decoded
+frames and raw replay identities do not carry verified authority.
 
-`VerifiedFederationFrameV1` is a public observation record. Its fields are not a sealed authority capability. Consumers must keep their own authorization and peer-to-owner binding at the use boundary; copying or constructing a record does not grant an effect, prove a frontier's source data, or preserve key validity after revocation. A production transport still needs mutually authenticated encryption, independent enrollment and routing, bounded I/O, and deployment qualification.
+Host and client admission authenticate immutable frame bytes before allocating
+staged recovery state. They persist the staged replay, attempt, cancellation, and
+frontier changes before publishing an admitted operation or response. Failed
+persistence cannot expose the staged state as committed.
 
-## Bounds and state ownership
+The host uses separate admission and completion steps. An admitted query binds
+the request, peer, credential generation, and response expiry ceiling. Completion
+checks its current time and cancellation state. A cancellation acknowledgement is
+authenticated and bound to its request and schema.
 
-The codec accepts at most 256 KiB per frame. Current stable identifiers are bounded to 128 bytes by `codex-hepta-types`; decoded IDs are also screened by the codec. Authenticated frame lifetime is at most five minutes. Replay and attempt registries have caller-selected capacities with a maximum of 16,384 entries and reject overflow while entries remain live. They are in-memory registries: their state does not survive a process restart. The host must persist the required state and provide an appropriate trusted time policy if its recovery contract requires those guarantees.
+## Recovery and capacity
 
-Credential enrollment and generation history have no total-capacity bound in this API. Old credentials remain retained for generation and revocation checks until the registry is dropped, and each credential instance zeroizes its own secret on drop. Hosts must bound enrollment and lifecycle externally. The query's requested result count must be positive; enforcing a product-specific maximum remains the consumer's responsibility.
+`DurableFederationStateV1` persists replay and attempt state through the
+`FederationRecoveryStoreV1` contract. The in-memory implementation supports
+process-local use. On Unix, `FileFederationRecoveryStoreV1` provides locked,
+atomic file replacement with integrity and permission checks. A failure with an
+indeterminate commit outcome poisons that store handle; recovery requires closing
+it and opening a fresh handle against the durable file.
 
-## Qualification scope
+The client persists an outer snapshot containing pending requests, cancellations,
+and peer frontiers together with its inner durable state. Reopening validates
+their consistency before accepting a response.
 
-The original ten tests exercise local codec round trips, payload authentication, replay rejection, key rotation and revocation, frontier linkage, cancellation ordering and capacity refusal. The misleading partition-test title and a constant `None` assertion were removed: the retained case tests revocation before receiver verification. These tests do not run a network, two separate hosts or a real network partition.
+Credential history is bounded at 4,096 keys in total and 64 keys per directional
+peer pair. Replay storage admits at most 16,384 live records and 1,024 records per
+credential. Attempt storage is bounded at 16,384 records. Admission performs
+bounded expiration cleanup without evicting live replay or attempt records.
 
-Use the repository's `just test -p codex-hepta-memory-federation-wire --locked --no-tests fail --retries 0` command for this library. Workspace source, dependency locks and the native CI result must be qualified together before integration is marked complete.
+## V2 product transport
+
+The product packet binds the canonical V2 query or response body, authenticated
+frame, and preconfigured transport context. The adapter checks deadlines before
+exchange, after receive, and after persistence. It releases the client mutex
+before transport I/O. An exchange with no known terminal outcome remains
+explicitly indeterminate, so callers can use the durable cancellation and recovery
+interfaces to reconcile it.
+
+`FederationWireTransportV2` is a pluggable adapter; applications provide its
+exchange implementation and clock. The crate does not start a network service.
+
+## Validation and local capacity probe
+
+Run the workspace test recipe from `codex-rs`:
+
+```sh
+just test --locked --offline -p codex-hepta-memory-federation-wire --retries 0
+```
+
+The suite includes ordinary host/client round trips, durable reopen and real
+process restart coverage, cancellation, frontier consistency, persistence
+atomicity, codec bounds, credential limits, and the V2 transport adapter.
+
+`memory_federation_capacity_probe` measures local replay and recovery operations
+for 16 peers and 16,384 records. Its output describes the host on which it ran;
+it is not a network throughput measurement or a production service objective.
