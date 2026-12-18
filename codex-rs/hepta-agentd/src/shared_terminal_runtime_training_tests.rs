@@ -47,6 +47,9 @@ use super::support::decision;
 use super::support::digest;
 use super::support::id;
 
+#[path = "shared_terminal_runtime_observed_tests.rs"]
+mod observed;
+
 #[tokio::test]
 async fn native_original_sink_to_bound_training_publication_load_and_current_use() {
     let mut fixture = Fixture::new(WitnessMode::Writable).await;
@@ -247,15 +250,16 @@ async fn native_original_sink_to_bound_training_publication_load_and_current_use
         .handle
         .call(Request::TrainBound {
             policy_id: source.policy_id().clone(),
-            dataset,
-            profile,
-            source_bindings: bindings,
+            dataset: dataset.clone(),
+            profile: profile.clone(),
+            source_bindings: bindings.clone(),
         })
         .await
         .expect("native bound training")
     else {
         panic!("expected candidate")
     };
+    observed::exercise(&fixture, source.policy_id(), &dataset, &profile, &bindings, &candidate).await;
     let request = publication_request(&candidate, crate::authbus_ingress::now_ms().expect("clock"));
     let Reply::Publication(published) = fixture
         .handle

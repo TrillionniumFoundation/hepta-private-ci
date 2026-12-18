@@ -26,6 +26,8 @@ use crate::shared_terminal_clock::SharedTerminalClockV1;
 
 #[path = "shared_terminal_pen_runtime.rs"]
 mod pen;
+#[path = "shared_terminal_runtime_observed.rs"]
+mod observed;
 #[path = "shared_terminal_runtime_protocol.rs"]
 mod protocol;
 use protocol::Command;
@@ -184,31 +186,7 @@ impl SharedTerminalRuntimeOwnerV1 {
                         Ok(reply)
                     } else {
                         self.models.clear();
-                        let recovery = match reply {
-                            SharedTerminalRuntimeReplyV1::Append(receipt) => Some(
-                                SharedTerminalRuntimeRecoveryV1::LedgerAcknowledged(*receipt),
-                            ),
-                            SharedTerminalRuntimeReplyV1::Publication(publication) => {
-                                Some(SharedTerminalRuntimeRecoveryV1::PublicationAcknowledged(
-                                    publication.receipt().clone(),
-                                ))
-                            }
-                            SharedTerminalRuntimeReplyV1::HistoricalAppend(receipt) => {
-                                receipt.map(|receipt| {
-                                    SharedTerminalRuntimeRecoveryV1::HistoricalAppend(*receipt)
-                                })
-                            }
-                            SharedTerminalRuntimeReplyV1::NativeTerminalPrepared(_)
-                            | SharedTerminalRuntimeReplyV1::Snapshot(_)
-                            | SharedTerminalRuntimeReplyV1::Dataset(_)
-                            | SharedTerminalRuntimeReplyV1::Candidate(_)
-                            | SharedTerminalRuntimeReplyV1::Loaded(_)
-                            | SharedTerminalRuntimeReplyV1::Prediction(_)
-                            | SharedTerminalRuntimeReplyV1::PenPhasePrediction(_) => None,
-                        };
-                        Err(SharedTerminalRuntimeErrorV1::AdmissionChanged {
-                            recovery: recovery.map(Box::new),
-                        })
+                        Err(Self::admission_changed_reply(reply))
                     }
                 }
                 Err(error) => Err(error),
@@ -406,6 +384,9 @@ impl SharedTerminalRuntimeOwnerV1 {
                     .revalidate_with_ledger_check(&candidate, clock, &mut check_ledger)
                     .await?;
                 Reply::Candidate(Box::new(candidate))
+            }
+            request @ Request::TrainBoundObserved { .. } => {
+                self.train_bound_observed(request, state, cancellation).await?
             }
             Request::Publish { candidate, request } => Reply::Publication(Box::new(
                 self.replay

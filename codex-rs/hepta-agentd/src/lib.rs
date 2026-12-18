@@ -76,6 +76,7 @@ pub use shared_terminal_cell::PublishedSharedTerminalModelV1;
 pub use shared_terminal_cell::SharedTerminalCandidateV1;
 pub use shared_terminal_cell::SharedTerminalCellError;
 pub use shared_terminal_cell::SharedTerminalModelV1;
+pub use shared_terminal_cell::SharedTerminalTrainingAttemptV1;
 pub use shared_terminal_publication::SharedTerminalPublicationErrorV1;
 pub use shared_terminal_runtime::NativeTerminalAppendIntentV1;
 pub use shared_terminal_runtime::NativeTerminalBoundaryV1;

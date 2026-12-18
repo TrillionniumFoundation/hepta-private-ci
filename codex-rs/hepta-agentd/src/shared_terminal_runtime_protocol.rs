@@ -5,6 +5,7 @@ use std::sync::Arc;
 
 use codex_hepta_bellman_operator::TabularOperatorPredictionV1;
 use codex_hepta_bellman_operator::TerminalCellProfileV1;
+use codex_hepta_bellman_operator::WorkControlV1;
 use codex_hepta_contracts::Sha256Digest;
 use codex_hepta_learning_artifacts::ArtifactPublicationReceiptV1;
 use codex_hepta_learning_artifacts::LearningArtifactManifestV2;
@@ -30,6 +31,7 @@ use crate::HcsnPenModelPredictionV1;
 use crate::PublishedSharedTerminalCandidateV1;
 use crate::SharedTerminalCandidateV1;
 use crate::SharedTerminalCellError;
+use crate::SharedTerminalTrainingAttemptV1;
 use crate::SignedDecisionReplayBindingV1;
 
 /// Native typed values, not a public wire protocol. Signatures and open files
@@ -80,6 +82,15 @@ pub enum SharedTerminalRuntimeRequestV1 {
         profile: TerminalCellProfileV1,
         source_bindings: Vec<SignedDecisionReplayBindingV1>,
     },
+    /// Real owner fit with a retained work observation. The reply's inner Result
+    /// must be inspected; an attempted fit is not an approved CellUpdate.
+    TrainBoundObserved {
+        policy_id: Sha256Digest,
+        dataset: Box<DatasetSnapshotReceiptV3>,
+        profile: TerminalCellProfileV1,
+        source_bindings: Vec<SignedDecisionReplayBindingV1>,
+        control: WorkControlV1,
+    },
     Publish {
         candidate: Box<SharedTerminalCandidateV1>,
         request: Box<LearningArtifactPublishRequestV1>,
@@ -114,6 +125,7 @@ pub enum SharedTerminalRuntimeReplyV1 {
     HistoricalAppend(Option<Box<HistoricalAppendReceiptV1>>),
     Dataset(Box<DatasetSnapshotReceiptV3>),
     Candidate(Box<SharedTerminalCandidateV1>),
+    TrainingAttempt(Box<SharedTerminalTrainingAttemptV1>),
     Publication(Box<PublishedSharedTerminalCandidateV1>),
     Loaded(SharedTerminalRuntimeModelV1),
     Prediction(TabularOperatorPredictionV1),
@@ -154,6 +166,8 @@ pub enum SharedTerminalRuntimeErrorV1 {
     Cell(#[from] SharedTerminalCellError),
     #[error("terminal HCSN Pen model: {0}")]
     PenPhase(#[from] HcsnPenModelErrorV1),
+    #[error("agentd admission changed after observed training; no candidate is returned")]
+    ObservedTrainingAdmissionChanged(Box<SharedTerminalTrainingAttemptV1>),
     #[error("agentd admission changed after terminal operation")]
     AdmissionChanged {
         recovery: Option<Box<SharedTerminalRuntimeRecoveryV1>>,
@@ -176,7 +190,8 @@ impl SharedTerminalRuntimeErrorV1 {
             }) => Some(
                 SharedTerminalRuntimeRecoveryV1::LedgerCommittedUnacknowledged(receipt.clone()),
             ),
-            Self::CaptureRefused(_)
+            Self::ObservedTrainingAdmissionChanged(_)
+            | Self::CaptureRefused(_)
             | Self::Busy
             | Self::ModelCapacity
             | Self::Closed
@@ -239,14 +254,19 @@ impl SharedTerminalRuntimeHandleV1 {
         {
             return Err(SharedTerminalRuntimeErrorV1::Binding("Pen manifest bounds"));
         }
-        if let SharedTerminalRuntimeRequestV1::TrainBound {
-            source_bindings, ..
-        } = &request
+        if let SharedTerminalRuntimeRequestV1::TrainBound { source_bindings, .. }
+            | SharedTerminalRuntimeRequestV1::TrainBoundObserved { source_bindings, .. } = &request
             && !(1..=4096).contains(&source_bindings.len())
         {
             return Err(SharedTerminalRuntimeErrorV1::Binding(
                 "source relation count",
             ));
+        }
+        if let SharedTerminalRuntimeRequestV1::TrainBoundObserved { dataset, profile, .. } = &request
+            && (!(1..=128).contains(&profile.action_ids.len())
+                || dataset.snapshot.source_record_digests.len() > 4096)
+        {
+            return Err(SharedTerminalRuntimeErrorV1::Binding("observed training bounds"));
         }
         let (response, receive) = oneshot::channel();
         self.sender
