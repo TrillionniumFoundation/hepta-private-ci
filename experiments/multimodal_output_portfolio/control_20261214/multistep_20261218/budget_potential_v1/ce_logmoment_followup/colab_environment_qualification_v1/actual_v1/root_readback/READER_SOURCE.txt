@@ -1,0 +1,30 @@
+import hashlib
+import json
+from pathlib import Path
+
+data = json.loads(Path("/workspace/scratch/81f07e346b54/colab_original_byte_input_81f0.json").read_text())
+terminal = json.loads(data["original_terminal_json"])
+manifest = terminal["result"]["artifact_manifest"]
+rows = []
+for artifact in data["artifacts"]:
+    raw = artifact["content"].encode("utf-8")
+    digest = hashlib.sha256(raw).hexdigest()
+    git_blob = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+    expected = manifest[artifact["name"]]
+    if not (len(raw) == artifact["size"] == expected["size"]
+            and digest == artifact["sha256"] == expected["sha256"]
+            and git_blob == artifact["git_blob"]):
+        raise ValueError("Original byte identity differs: " + artifact["name"])
+    rows.append({"name": artifact["name"], "bytes": len(raw), "sha256": digest,
+                 "git_blob": git_blob,
+                 "direct_cloud_artifact_download": artifact["direct_cloud_artifact_download"]})
+result = {"schema": "root-colab-original-byte-readback-v1", "passed": True,
+          "artifacts": rows, "total_bytes": sum(row["bytes"] for row in rows),
+          "original_cloud_terminal_manifest_matched": True,
+          "source_ast_recovery_distinguished_from_direct_download": True,
+          "scientific_reruns": 0, "model_calls": 0, "release_confirmed": False,
+          "whole_router_collect_success": False}
+with Path("/workspace/scratch/81f07e346b54/colab_original_byte_readback_81f0.json").open("x", encoding="utf-8") as stream:
+    json.dump(result, stream, indent=2, sort_keys=True)
+    stream.write("\n")
+print(json.dumps(result, sort_keys=True))

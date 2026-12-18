@@ -1,0 +1,95 @@
+{
+  "schema": "normal-same-job-artifact-fetch-recovery-v2",
+  "original_prepared_v1_blob": "a4f181a7ee226a59d25a1db1f600f92ab699a42b",
+  "original_prepared_v1_dispatched": false,
+  "correction": "publish_no_clobber requires existing parent; destinations now use the already source-staged task directory",
+  "requests": [
+    {
+      "artifact": "admission_v1/QUALIFICATION.json",
+      "expected": {
+        "sha256": "e3df1ca66a7f1dee4e59e68265df758dbf92b78f5c8da9b5aeff379fce27b8f1",
+        "size": 11527
+      },
+      "request": {
+        "host": "rog",
+        "executable": "/home/qian-qi/.local/bin/hepta-colab-account",
+        "args": [
+          "qiqian",
+          "--provision-key",
+          "hc-6079c884c58e9c894d865d3cdf3b89d01b8c85ff",
+          "run",
+          "fetch",
+          "--job-id",
+          "7cd35dec-1674-4c08-8473-a18c2db2c156",
+          "--artifact",
+          "admission_v1/QUALIFICATION.json",
+          "--destination",
+          "/home/qian-qi/HeptaRuntimeTasks/ndu-ce-qualification-3ec75bf1-81f0-v1/RECOVERED_QUALIFICATION.json"
+        ],
+        "idempotency_key": "ndu81f0-ce-env-fetch-0-3ec75bf1-v1",
+        "timeout_seconds": 120,
+        "memory_max_bytes": 268435456,
+        "cpu_quota_percent": 25,
+        "nice": 15
+      }
+    },
+    {
+      "artifact": "admission_v1/STDERR.raw.txt",
+      "expected": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "request": {
+        "host": "rog",
+        "executable": "/home/qian-qi/.local/bin/hepta-colab-account",
+        "args": [
+          "qiqian",
+          "--provision-key",
+          "hc-6079c884c58e9c894d865d3cdf3b89d01b8c85ff",
+          "run",
+          "fetch",
+          "--job-id",
+          "7cd35dec-1674-4c08-8473-a18c2db2c156",
+          "--artifact",
+          "admission_v1/STDERR.raw.txt",
+          "--destination",
+          "/home/qian-qi/HeptaRuntimeTasks/ndu-ce-qualification-3ec75bf1-81f0-v1/RECOVERED_STDERR.raw.txt"
+        ],
+        "idempotency_key": "ndu81f0-ce-env-fetch-1-3ec75bf1-v1",
+        "timeout_seconds": 120,
+        "memory_max_bytes": 268435456,
+        "cpu_quota_percent": 25,
+        "nice": 15
+      }
+    },
+    {
+      "artifact": "admission_v1/STDOUT.raw.txt",
+      "expected": {
+        "sha256": "efb2722aab5c9598a8e669d85e64d6a56fa527404341625f2837215cc4531bfa",
+        "size": 9295
+      },
+      "request": {
+        "host": "rog",
+        "executable": "/home/qian-qi/.local/bin/hepta-colab-account",
+        "args": [
+          "qiqian",
+          "--provision-key",
+          "hc-6079c884c58e9c894d865d3cdf3b89d01b8c85ff",
+          "run",
+          "fetch",
+          "--job-id",
+          "7cd35dec-1674-4c08-8473-a18c2db2c156",
+          "--artifact",
+          "admission_v1/STDOUT.raw.txt",
+          "--destination",
+          "/home/qian-qi/HeptaRuntimeTasks/ndu-ce-qualification-3ec75bf1-81f0-v1/RECOVERED_STDOUT.raw.txt"
+        ],
+        "idempotency_key": "ndu81f0-ce-env-fetch-2-3ec75bf1-v1",
+        "timeout_seconds": 120,
+        "memory_max_bytes": 268435456,
+        "cpu_quota_percent": 25,
+        "nice": 15
+      }
+    }
+  ]
+}
