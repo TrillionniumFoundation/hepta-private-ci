@@ -1,0 +1,47 @@
+{
+  "schema": "rank-one-primary-cpu-fallback-v1",
+  "scientific_source_commit": "ef4d85340ea60b8ecbc8fc2e05ef7859b2c65487",
+  "reason": "Preferred ordinary hepta-compute Colab plan returned NO_READY_ACCOUNT with ACCOUNT_OR_REQUEST_BUSY. An independent inspect of our exact request returned REQUEST_NOT_FOUND. No execute/allocation/scientific process was dispatched through that route.",
+  "preferred_attempt": {
+    "request_id": "ndu81f0-shared-noise-rank-one-v1",
+    "plan_job": "1a289501169-774e-56c3",
+    "plan_exit": 2,
+    "inspect_job": "1a289575020-774e-571e",
+    "inspect_exit": 2
+  },
+  "backend_change_only": true,
+  "scientific_source_sha256": {
+    "rank_one.py": "761aac23660ee21b1a89935f5887a6c9c3738d42404918c68cb155204f1ab182",
+    "verify_rank_one.py": "a5555e6de0a245551b5f6fbe5b7d8a04c9360990839d78f32c19efab55c6989e",
+    "execute_once.py": "96844284edb586fc627ea3e15e66619c889feb5365a295e7cff422c3da1b12d8",
+    "DERIVATION_ZH.md": "00871dec962c8bc89a2c5e8f84f0196a7a392d16688b58751039974ffa945e18",
+    "PROTOCOL.json": "f33119c5fc40860e45397680dc958232e454438c15833d5156bd289af9cf23ce"
+  },
+  "checks": 315,
+  "reference_precision_decimal_digits": 70,
+  "tolerances_changed": false,
+  "source_changed": false,
+  "scientific_attempts_before_this": 0,
+  "python": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+  "python_version": "3.12.16",
+  "mpmath": "1.3.0",
+  "invocation": [
+    "-I",
+    "-B",
+    "execute_once.py",
+    "primary_cpu_execution_v1"
+  ],
+  "child_limits": {
+    "wall_seconds": 90,
+    "cpu_soft_seconds": 60,
+    "cpu_hard_seconds": 61,
+    "address_space_bytes": 536870912,
+    "file_size_bytes": 33554432,
+    "affinity_cpus": 1,
+    "nice_increment": 10,
+    "threads": 1
+  },
+  "output_directory": "/workspace/scratch/81f07e346b54/ndu_publish_81f0/experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/shared_noise_rank_one_v1/primary_cpu_execution_v1",
+  "retry": false,
+  "claim": "One bounded first scientific execution on the primary CPU; it is not a Colab result. Preserve all failures and partial rows. No account locks, limits, authentication or routes are changed."
+}

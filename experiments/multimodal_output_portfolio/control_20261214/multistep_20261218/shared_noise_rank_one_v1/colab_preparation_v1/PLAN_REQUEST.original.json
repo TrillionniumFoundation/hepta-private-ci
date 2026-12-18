@@ -1,0 +1,29 @@
+{
+  "host": "rog",
+  "executable": "/home/qian-qi/.local/bin/hepta-compute",
+  "args": [
+    "plan",
+    "--request-id",
+    "ndu81f0-shared-noise-rank-one-v1",
+    "--source",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu81f0_shared_noise_rank_one_v1.py",
+    "--provider",
+    "colab",
+    "--account",
+    "qiqian",
+    "--accelerator",
+    "cpu",
+    "--timeout",
+    "180",
+    "--artifact",
+    "RANK_ONE_COLAB_EXECUTION.json",
+    "--artifact",
+    "RANK_ONE_COLAB_ORIGINALS.zip"
+  ],
+  "cwd": "/home/qian-qi/HeptaRuntimeTasks",
+  "idempotency_key": "ndu81f0-rankone-colab-plan-ef4d8534-v1",
+  "timeout_seconds": 120,
+  "memory_max_bytes": 1073741824,
+  "cpu_quota_percent": 100,
+  "nice": 10
+}
