@@ -1,0 +1,39 @@
+# 原 Colab 数据恢复与并发请求观察
+
+本页记录2026-12-18 07:47—08:10 UTC的实际读取，科学源码没有重执行。原资源查询、inspect、缓存与GitHub工程门分别记账。
+
+## 原科学请求
+
+请求ndu-generator-step-projection-20261216-attempt2的inspect在07:51:19完成；H job为1a2882230e6-774e-4a1f，权威status为succeeded/exit0，stdout8,934 B、stderr0。一次早期日志读取超时后，正常process_read取回同一job全部原bytes，offset0→8934、eof=true、hex与UTF-8一致。原文见[inspect_stdout.original.json](original_colab_inspect/inspect_stdout.original.json)。
+
+该record保持原request/digest/account/provider key/job/source/intent。全部21项manifest逐名称、大小、SHA与原外层manifest一致；19件数据合计529,038,200 B，加stdout/stderr后529,038,644 B。当前REMOTE_TERMINAL、provider_terminal_state=succeeded、compute_succeeded=true；无outputs、release effect或release receipt。嵌套evaluation仍是12月17日旧快照，当前资格须引用独立07:47 evaluate。
+
+last_error和effects.run.status保存原编排的观察超时，不能据其否认随后provider的成功终态；该成功也不能证明19件产物已读到、实际GPU算子执行或训练收益。
+
+## 三锚恢复与数据缺口
+
+原独立验收目录的execute_stdout.raw.json已通过file_info的版本绑定及binary_read取回：5,418 B，SHA256为4ff04ad0ffa1548019a556f77a0f8580e0ada3616bab4a352d4e81e8e3aa045e。其原bytes与此前预期完全匹配，未以新的inspect代替旧execute。配合已取回的4,872 B原manifest和648 B原terminal，三项身份来源现已齐全。
+
+对原provider CAS目录作一次有界文件名遍历，原search9edbdf438be0bb4f2693f0c3320f59a1c0c913ab51bb27f5bc5c67826e7b716e已completed，coverage_complete/traversal_complete均true，没有跳过链接、保护文件、二进制或大文件；该授权普通文件范围只见原stdout/stderr的两个SHA文件。见[遍历原件](cas_search_results.original.json)。19数据未存在于此次列出的该CAS普通文件集合，不据此推定原云路径或其他合法副本也不存在。
+
+另一次delivery CAS的file_info返回文件不存在；transport CAS的file_info返回连接关闭，不能把该单次网络错误记成文件不存在。原router receipt读取在outputs目录处返回不存在，与fresh record无outputs一致。各原文位于original_colab_inspect/cache_path_*.original.txt，准确请求路径另存cache_path_requests.json。
+
+旧collector1a28754912e-774e-42ef的原生对账只取得管理目录FileNotFoundError，不是权威exit。没有据此通过新key重放它，也没有清空原账本、改profile、提高512MiB collection上限或把新结果写成旧原件。源文件与全部19件路径/大小/SHA的恢复说明另列inventory及历史只读审阅。
+
+随后正常process_retire_unobserved按旧job及完整digest取得正式retired_unobserved，future_original_launch_fenced和retirement_publication_confirmed均true；历史执行仍unknown，current_process_quiescence_verified=false，未声称撤销历史影响。原818 B fence的SHA为dc1c6f43001622827e9017c59145d94eb4e27646fc89e06a64555523f1cc2bb7。完整回执见collector_v3/retire_v2.original.json。
+
+正式fence后使用原29行、Git ef617b99314cfe758fb5f89ea264d9a0f5c3e5b2预检源，启动正常collection-only v3：rog job1a288385710-774e-4b07，digestf20bd2e081689fd53aaf04a89253e357747f2680fd4f3b419ff04b9559d2a22c，已返回launched。仍使用原request/account/cloud job、512MiB收集上限和正常request/account锁；空间不足则拒绝，TMPDIR仅指向原业务目录。外层900秒、512MiB内存、CPU100%、nice15是收集进程约束，未改变原600/480秒云/科学预算。此次不是重放旧H身份或云科学执行，实际收集结果仍以同一新job的退出和产物验收为准。
+
+v3随后取得权威终态failed/exit2、非timeout、完整持久化stdout88 B/stderr383 B。空间预检可用44,357,861,376 B，超过所需1,073,741,824 B；正常CLI返回COLAB_FIXED_CLOUD_RUNTIME_NO_LONGER_EXISTS。原stderr与stdout已完整保存，缺口不能继续解释为账户未认证或本次空间不足。该正常provider路径不能取回原runtime中的19数据；这不证明任何可能的其他合法副本都不存在，也不将新的复现写成旧原字节。原科学成功终态、旧H collector历史unknown、v3明确失败分别记账。
+
+## 并发共享前缀请求
+
+93e1c9e/66de0b5保留job1a2881ad637-774e-49db的唯一科学请求和对账，其执行结果仍unknown。ROOT额外使用file_info检查原launcher明示的业务目录内SOURCE_BINDING.json和results/artifact-manifest.json；两次均在业务目录本身返回不存在。见[prefix_business_observation](prefix_business_observation/)。管理目录缺失和业务路径缺失均只属于观察时点，不能推导历史未执行、成功或失败。
+
+## 工程格式门
+
+独立Actions run50250701225/attempt1已completed/failure。83,959 B原ZIP的完整SHA为f97fd087699abc06489cd6331c687dab2f5d402a3d57614afc701f1041090820，42成员通过ZIP读取/CRC。回执显示source pin、base distance123、完整1,076路径diff及0个formatter-owned变化已通过；接着Git status因threaded lstat资源错误exit128，actual_just_fmt_invoked=false。失败原件另存policy90_format的结果目录，修复后的新源事件应单独验收。
+
+串行Git索引配置的最小修复及失败原件已推29d14d2e3b87eca6930b56e57aa2a31d5ca806b3；新run50254848491的首次平台观察为queued，未预写通过。
+
+本页关闭的是日志、原execute身份来源和当前资源状态的读取缺口；19数据恢复、共享前缀数值结果、格式实际通过及真实模型训练仍各自需要证据。

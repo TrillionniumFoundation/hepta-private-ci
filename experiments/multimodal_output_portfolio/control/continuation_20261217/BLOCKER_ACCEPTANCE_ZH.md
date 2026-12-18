@@ -9,6 +9,8 @@
 
 ROOT后续已审main 1c9bba2的4路径增量及研究分支764dce2固定网格cursor三件来源，见[LATEST_MAIN_AND_CONCURRENT_REVIEW_ZH.md](LATEST_MAIN_AND_CONCURRENT_REVIEW_ZH.md)。一般NDU误差界与独审已在4800151发布；生产常数待实证，cursor源码冻结不等于已执行通过。
 
+最新资源观察、三锚恢复和共享前缀唯一请求见[07:47后续原件](resource_recheck_20261218_0747/)。Colab已ready=true而Kaggle仍HTTP_ERROR；旧19数据仍缺，shared-prefix实际请求为unknown。独立格式run50250701225已失败，原因是Git status的threaded lstat资源错误，实际just fmt尚未调用；该工程门与已验收科学门分列。
+
 ## 已关闭的有限门
 
 | 项目 | 实际证据 | 仍有的范围限制 |
@@ -73,6 +75,8 @@ policy90结果在本稿中明确归因root的实际回收；本稿作者未重�
 
 现状：Natural36是8图、36预设计划的特征重构；1/7/25各自完成[0,1]，共享初噪声而不共享中间cursor。已有FieldSession/rollout，缺自然请求、因果特征及完整费用接线。[F]
 
+固定25步cursor的后续源码已在764dce2冻结；93e1c9e/66de0b5保存一次科学请求及原identity对账，结果仍unknown。源码与未知提交不替代12端点/600轨迹验收，更不关闭NDU控制收益。
+
 - 复用同一固定网格和已付费FieldSession，接合法FINISH/CONTINUE；遵守B=1与统计量形状约束，适配后重新绑定tensor身份。
 
 - 冻结Observation→features并核callback/closure信息来源；只能使用当时可获得且计费的信息，不能免费使用未来field、target或离线bank。
@@ -118,6 +122,10 @@ policy90结果在本稿中明确归因root的实际回收；本稿作者未重�
 关闭证据：覆盖表、原生产物/实际设备回执、数值与资源报告、checkpoint载入/恢复；无需重跑已闭合2304整数控制核。
 
 ## B6：旧Colab19原件与NPZ历史状态
+
+原execute的5,418 B现已按原SHA完整恢复，execute/manifest/terminal三锚齐全；fresh inspect的8,934 B与21项原manifest一致。原CAS完整限定遍历只见2个日志，19数据尚未恢复，outputs/release也未取得。三锚恢复只关闭身份来源缺口，不能代替ZIP/member/训练/heldout验收。
+
+正式fence旧collector未来启动后，正常collection-only v3明确failed/exit2，返回COLAB_FIXED_CLOUD_RUNTIME_NO_LONGER_EXISTS；日志完整，空间预检通过。当前正常provider路径不再可取旧数据。独立复现可提供新的方法验收证据，但不得替代旧原件身份或改变其历史账本。
 
 - Colab19件按原manifest恢复原bytes、size/SHA/Git身份、job/attempt与日志来源，核总量和完整映射；新同名文件或后续重跑不能补写为旧原件。
 

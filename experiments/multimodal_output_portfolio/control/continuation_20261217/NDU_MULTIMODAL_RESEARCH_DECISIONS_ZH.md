@@ -186,6 +186,8 @@ parent aggregate CPU为7.9549199999999995秒，publication前elapsed为14.618227
 
 并行764dce2d039e41249d0b403cb08f64d840a6a2de已新增[固定网格cursor及事前协议](../real_backbone/muni_natural_features/shared_prefix_20261218/)。ROOT读完两份完整源码和协议：同一25步master grid分1/6/18步推进，1与7处保存后创建新cursor恢复，绑定真实状态、时间、context、模型、精度和NFE预算，并要求最终与已存25步端点及600条调用轨迹逐字一致。此处记录源码及验收设计，尚不据此填入执行成功；它没有接NDU actor、评价中间输出或证明进程崩溃恢复。实际完成后可关闭同进程固定网格分段恢复这一项，仍不能直接关闭自然控制收益。
 
+后续93e1c9e/66de0b5已保存唯一科学请求job1a2881ad637-774e-49db及原identity对账；该请求返回launch_unknown。正常status/read先超时，随后原管理目录不存在；ROOT另核原launcher明确的SOURCE_BINDING和结果manifest业务路径，当次也未找到业务目录。这些观察没有给出权威exit或模型结果，不据此宣称从未执行，也不把源码冻结写成数值通过。并发提交完整保留，未启动替代科学请求。
+
 本轮真实结果在 matched 条件下显示：一步标准化 MSE 约7.5，明显较差；7→25 的 NFE 从14到50，raw cosine 平均收益极小，第三噪声还下降；25步 MSE 两 posterior 均低于标准化零基线，但八图检索不能代替独立语义质量。原负比较和所有 seed 保留。[接线静审](../real_backbone/muni_natural_features/NATURAL36_WIRING_SEMANTICS_AUDIT_ZH.md)未找到足以解释这些现象的具体归一化/后验/CFG 接错。
 
 下一项应复用已存在的 FieldSession/rollout，将它接到准入的自然请求、当前状态特征和完整费用合同。其 FINISH 用当前已付费 field 构造到 u=1 的 Euler 大步并反标准化输出；它不执行剩余所有细网格步，也不在接口内调用外部 scorer，后续媒体解码/评分须按真实终端合同另接并计费。以独立、固定评价比较静态预算、随机合法分配、风险中性及递归 NDU，并分开报告模态质量、一致性、成本和失败率。训练/评价划分、共同初噪声耦合与完整负结果必须在执行前固定。现有8图诊断不足以承担泛化比较。
@@ -226,5 +228,13 @@ HIA 适合实现有清晰离散语义的动作 mask、预算账本、portfolio �
 不能用一个完成百分比把这些不同性质的任务合并。理论可行、接口可执行、有限算法正确、真实学习收益和生产完成是不同结论；每一项应由其对应证据关闭。
 
 ## 10. 当前资源与执行选择
+
+最新复核为2026-12-18 07:47 UTC：[正常资源查询原件](resource_recheck_20261218_0747/)显示Colab qiqian/T4已authenticated=true、ready=true、profile_binding_ready=true，active_runtime_count=0；资格仍不保证分配。Kaggle三个已配置账号仍HTTP_ERROR。两个查询实际exit0且日志完整，没有新云科学任务或账户轮换。下段05:42结果保留为当时选择desktop机制验收的历史依据，不能继续据此称Colab当前未认证。
+
+原科学请求07:51的完整inspect保持原request/account/job/source/intent与21项manifest，报告REMOTE_TERMINAL和provider成功终态；没有outputs或release证据。原5,418 B execute回执也已按原SHA恢复，与manifest及terminal构成完整三锚。对精确原CAS目录的有界文件名遍历完整结束，只见原stdout/stderr两个日志，19件科学数据仍缺；旧collector管理目录不存在不等于从未执行。见[恢复观察](resource_recheck_20261218_0747/RECOVERY_OBSERVATION_ZH.md)。
+
+旧collector随后经正常运行时正式future-launch fence，历史unknown保留。保持原科学身份的正常collection-only v3实际failed/exit2、日志完整，空间预检通过，明确返回COLAB_FIXED_CLOUD_RUNTIME_NO_LONGER_EXISTS。因此当前provider路径已不能恢复旧runtime数据；后续独立复现必须采用新执行身份，不能把其结果补写成原19件。
+
+独立格式run50250701225在08:04 UTC结束为failure。完整42成员ZIP与平台SHA匹配，回执确认Git status因threaded lstat资源错误退出128，尚未调用just fmt；source pin、完整1,076路径diff及其0个formatter-owned变化检查已通过。此处是工程门的实际失败，完整原件保留，修复与后续真实格式执行另记，不改写policy90机制结果。
 
 2026-12-18 00:42纽约时间，正常hepta-compute的Colab qiqian evaluate返回AUTH_KEYRING_LOCKED，Kaggle已配置候选返回HTTP_ERROR，均ready=false；较早Colab ready的回执作为历史保留。小规模policy90机制验收随后已在已有desktop CPU reference完成，见5.2。实际metadata与工具版本检查已确认Python3.12.3、Torch2.14.1+cpu、NumPy2.4.6和just1.51.0；该preflight没有调用Torch模型、训练或科学计算。原始回执及待source闭包复核的选择见[环境记录](../global_ndu_20261216/policy_only_training/policy90_mechanism/environment_20261218/)。本次没有修改正常路由、凭证或资源限制。

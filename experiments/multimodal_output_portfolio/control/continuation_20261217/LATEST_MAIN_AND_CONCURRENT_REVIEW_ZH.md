@@ -87,4 +87,12 @@ ddb85c8之后有0144a872、b557a819、764dce2d三个提交。ROOT从完整新增
 
 本页未执行该增量，也未以源码代替实际回执。恢复仅限同进程、同一冻结model实例；调用方验证模型/权重及独立持有摘要仍是前提。它不是跨进程预算权威或CAS存储，也未接actor、评估前缀质量或证明墙钟加速。全局预算唯一消费、崩溃恢复、真实actor和中间decoder质量仍须生产合同及实际验证。
 
+## 6. 后续唯一科学请求与原身份对账
+
+并发93e1c9e2f34b40cc4a6044fd46f8976c2cf5f2ed新增12件launcher、request和原始观察；66de0b54863cef7ac195d0a4a2ac8ddbf403fa9a追加一次有界对账。ROOT阅读两次完整compare，保留它们为后续父链，未覆盖其文件。
+
+请求job1a2881ad637-774e-49db、digest101510306751efb84cbb43bdb0c1433cdac6eac1432e8cce2fc9a792fb952477只有一次科学提交。原launcher核完整源码归档、原admission、25份依赖源码、11件旧科学产物、版本和checkpoint后才执行runner；ROOT全文静读launcher和request，没有据此假定执行成功。
+
+目前返回launch_unknown；status/read从SSH超时转为原private job directory缺失。后续对launcher明示的独立业务目录内SOURCE_BINDING.json和results/artifact-manifest.json读取，也在该次观察返回目录不存在。两类缺失都不是历史exit code，不能由其证明历史未运行。源码、原模型、预算、seed及阈值均未改，未创建替代科学job；600轨迹/12端点的真实验收仍开放。[后续观察原件](resource_recheck_20261218_0747/prefix_business_observation/)。
+
 
