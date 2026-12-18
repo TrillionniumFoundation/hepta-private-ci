@@ -1,0 +1,67 @@
+{
+  "schema": "hepta.hcsn.cusp-vjp.launcher-io-checks.v1",
+  "checked_utc": "2026-12-18T09:59:38.383205+00:00",
+  "method": "Import only the standard-library launcher; patch subprocess.run to reject every child launch; exercise real existing-directory and existing-file paths; compare fixture bytes and all existing scientific results before/after. No scientific qualification is invoked.",
+  "source_sha256_tested": "324bf97eda558971a6e5f0090f10503c770b847fbe28cc5f2ef4192dfe0da31e",
+  "ast_sha256_tested": "fd4c6c874bb448e6e369a331798bae0bbe0f76ada57835244686fa13f0b87818",
+  "frozen_qualifier_sha256": "a2706b1169949fee7a2a21f15cb9c90b0889635c76399d9b472698a935dcf172",
+  "checks": [
+    {
+      "case": "existing_directory",
+      "exit_code": 2,
+      "subprocess_run_calls": 0,
+      "filesystem_before": {
+        "protected_output": "directory",
+        "protected_output/KEEP.txt": "59c7d9d20e70220cf19caf329329276771df3c8c71088e168b77dc1f36e45be6"
+      },
+      "filesystem_after": {
+        "protected_output": "directory",
+        "protected_output/KEEP.txt": "59c7d9d20e70220cf19caf329329276771df3c8c71088e168b77dc1f36e45be6"
+      },
+      "stderr": {
+        "state": "output_reservation_rejected",
+        "output_dir": "[temporary_root]/protected_output",
+        "error_type": "FileExistsError",
+        "error": "[Errno 17] File exists: '[temporary_root]/protected_output'",
+        "qualifier_started": false
+      },
+      "passed": true
+    },
+    {
+      "case": "existing_file",
+      "exit_code": 2,
+      "subprocess_run_calls": 0,
+      "filesystem_before": {
+        "protected_output": "c6be76706d9b2f520e01e0b072e86537a9ed2e5eb036d12a4f5e2e8b3218bb9e"
+      },
+      "filesystem_after": {
+        "protected_output": "c6be76706d9b2f520e01e0b072e86537a9ed2e5eb036d12a4f5e2e8b3218bb9e"
+      },
+      "stderr": {
+        "state": "output_reservation_rejected",
+        "output_dir": "[temporary_root]/protected_output",
+        "error_type": "FileExistsError",
+        "error": "[Errno 17] File exists: '[temporary_root]/protected_output'",
+        "qualifier_started": false
+      },
+      "passed": true
+    }
+  ],
+  "existing_scientific_results_before": {
+    "results/run_v1/execution.log": "dd28274233788f44af29f18b15386d240f934ed73e9ed84c501748bf48fe48b0",
+    "results/run_v1/execution_receipt.json": "2e7d8fca6e4bb04963df9ae97cc42ca447d8c1fd18033ed87450557dbc3058e0",
+    "results/run_v1/summary.json": "738d2bc49592cb0bfde8b9b39abaaf831715eeb55c11391906f62017d7f53d3f",
+    "results/run_v1/summary.partial.json": "ef01af81eaeb72612fb8b65c4f30c9c3f4dd629efac97f7378db4e01be52f80c"
+  },
+  "existing_scientific_results_after": {
+    "results/run_v1/execution.log": "dd28274233788f44af29f18b15386d240f934ed73e9ed84c501748bf48fe48b0",
+    "results/run_v1/execution_receipt.json": "2e7d8fca6e4bb04963df9ae97cc42ca447d8c1fd18033ed87450557dbc3058e0",
+    "results/run_v1/summary.json": "738d2bc49592cb0bfde8b9b39abaaf831715eeb55c11391906f62017d7f53d3f",
+    "results/run_v1/summary.partial.json": "ef01af81eaeb72612fb8b65c4f30c9c3f4dd629efac97f7378db4e01be52f80c"
+  },
+  "existing_results_unchanged": true,
+  "frozen_sources_match_before": true,
+  "frozen_sources_match_after": true,
+  "scientific_qualification_runs": 0,
+  "passed": true
+}
