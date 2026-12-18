@@ -1,0 +1,442 @@
+{
+  "schema": "hepta.terminal-attempt-rollover-gate.exact-delta.v1",
+  "prior": {
+    "helper": "9cd3193564d5051cbc02353dd595ca83ae5e4579",
+    "workflow": "ebd7784c4830ee9dcd4af64244c0a177ed0f8761",
+    "run": "f1b7d516e71acd248ac9a440e22ee2c77da090bf",
+    "protocol": "1ab9dc467a88f1b4d4affa62ee259578c7c36f36"
+  },
+  "helper": [
+    {
+      "before": "SOURCE = \"fc46c116600bc1e40e1c3308d6c57624887a4213\"",
+      "after": "SOURCE = \"ca42f670e3e2501363d22f952df578a314290b14\"",
+      "occurrences": 1
+    },
+    {
+      "before": "TREE = \"ad55c926951eb0d146e61ed5d800955a0f7c5e27\"",
+      "after": "TREE = \"7ce64db75d0180d7a24c036e37cf5c96f3d30d17\"",
+      "occurrences": 1
+    },
+    {
+      "before": "terminal_attempt_legacy_actions_v2",
+      "after": "terminal_attempt_rollover_actions_v3",
+      "occurrences": 1
+    },
+    {
+      "before": "ndu-terminal-attempt-legacy-engineering-v2.yml",
+      "after": "ndu-terminal-attempt-rollover-engineering-v3.yml",
+      "occurrences": 1
+    },
+    {
+      "before": "AGENTD_REQUIRED = (\n    \"native_original_sink_to_bound_training_publication_load_and_current_use\",\n    \"reported_process_budget_counts_old_peak_and_rejects_missing_or_regressed_observation\",\n    \"status_parser_refuses_ambiguous_units_identity_overflow_and_missing_fields\",\n    \"final_is_read_back_without_a_new_fit_or_write\",\n    \"started_without_final_remains_unknown_and_consumes_no_automatic_retry\",\n    \"partial_suffix_is_preserved_and_does_not_prove_an_absent_attempt_unexecuted\",\n    \"missing_witnessed_history_or_wrong_owner_never_becomes_a_new_store\",\n    \"completed_unwitnessed_final_is_read_only_and_never_claims_ack\",\n    \"eight_attempts_reserve_a_final_record_and_fail_closed_at_capacity\",\n    \"native_terminal_attempt_success_cancel_partial_and_read_only_recovery\",\n    \"native_config_attaches_durable_training_storage_without_an_extra_opt_in\",\n    \"native_config_recovers_attempt_history_and_rejects_missing_history_after_running\",\n    \"v2_sixteen_attempts_preserve_caps_and_read_only_versioned_recovery\",\n    \"v2_header_cannot_be_downgraded_to_a_v1_witness_scope\",\n    \"clear_turn_preserves_pending_nonfinal_and_final_history_across_reopen\",\n)",
+      "after": "AGENTD_REQUIRED = (\n    \"native_original_sink_to_bound_training_publication_load_and_current_use\",\n    \"reported_process_budget_counts_old_peak_and_rejects_missing_or_regressed_observation\",\n    \"status_parser_refuses_ambiguous_units_identity_overflow_and_missing_fields\",\n    \"final_is_read_back_without_a_new_fit_or_write\",\n    \"started_without_final_remains_unknown_and_consumes_no_automatic_retry\",\n    \"partial_suffix_is_preserved_and_does_not_prove_an_absent_attempt_unexecuted\",\n    \"missing_witnessed_history_or_wrong_owner_never_becomes_a_new_store\",\n    \"completed_unwitnessed_final_is_read_only_and_never_claims_ack\",\n    \"eight_attempts_reserve_a_final_record_and_fail_closed_at_capacity\",\n    \"native_terminal_attempt_success_cancel_partial_and_read_only_recovery\",\n    \"native_config_attaches_durable_training_storage_without_an_extra_opt_in\",\n    \"native_config_recovers_attempt_history_and_rejects_missing_history_after_running\",\n    \"v2_sixteen_attempts_preserve_caps_and_read_only_versioned_recovery\",\n    \"v2_header_cannot_be_downgraded_to_a_v1_witness_scope\",\n    \"clear_turn_preserves_pending_nonfinal_and_final_history_across_reopen\",\n    \"v3_roll_is_explicit_retains_old_ids_and_recovers_held\",\n    \"v3_does_not_upgrade_explicit_read_only_or_old_versions\",\n    \"v3_pending_unwitnessed_or_partial_never_resumes_or_acknowledges\",\n    \"v3_retained_bytes_and_stale_checkpoint_are_checked_before_resume\",\n    \"v3_unwitnessed_boundary_is_preserved_and_never_replayed_as_success\",\n    \"v3_sixteen_segments_keep_global_id_and_witness_caps\",\n    \"v3_byte_reservation_can_reject_before_the_segment_count_cap\",\n    \"native_attempt_v3_rollover_and_explicit_resume_preserve_actual_results\",\n)",
+      "occurrences": 1
+    },
+    {
+      "before": "PIN_COUNT = 82",
+      "after": "PIN_COUNT = 86",
+      "occurrences": 1
+    },
+    {
+      "before": "CHANGED_RUST_COUNT = 24",
+      "after": "CHANGED_RUST_COUNT = 28",
+      "occurrences": 1
+    },
+    {
+      "before": "SOURCE_BASE_DISTANCE = 14",
+      "after": "SOURCE_BASE_DISTANCE = 16",
+      "occurrences": 1
+    },
+    {
+      "before": "hepta.terminal-attempt-legacy.actions.v2",
+      "after": "hepta.terminal-attempt-rollover.actions.v3",
+      "occurrences": 1
+    },
+    {
+      "before": "hepta.terminal-attempt-legacy.actions.run.v2",
+      "after": "hepta.terminal-attempt-rollover.actions.run.v3",
+      "occurrences": 1
+    },
+    {
+      "before": "run_terminal_attempt_legacy_ci.py",
+      "after": "run_terminal_attempt_rollover_ci.py",
+      "occurrences": 2
+    }
+  ],
+  "workflow": [
+    {
+      "before": "NDU terminal attempt legacy V2 whole Agentd CLI test fix and format",
+      "after": "NDU terminal attempt rollover V3 whole Agentd CLI test fix and format",
+      "occurrences": 1
+    },
+    {
+      "before": "terminal_attempt_legacy_actions_v2",
+      "after": "terminal_attempt_rollover_actions_v3",
+      "occurrences": 3
+    },
+    {
+      "before": "ndu-terminal-attempt-legacy-engineering-20261218-v2",
+      "after": "ndu-terminal-attempt-rollover-engineering-20261218-v3",
+      "occurrences": 1
+    },
+    {
+      "before": "ndu-terminal-attempt-legacy-engineering-v2",
+      "after": "ndu-terminal-attempt-rollover-engineering-v3",
+      "occurrences": 4
+    },
+    {
+      "before": "fc46c116600bc1e40e1c3308d6c57624887a4213",
+      "after": "ca42f670e3e2501363d22f952df578a314290b14",
+      "occurrences": 2
+    },
+    {
+      "before": "run_terminal_attempt_legacy_ci.py",
+      "after": "run_terminal_attempt_rollover_ci.py",
+      "occurrences": 1
+    }
+  ],
+  "protocol": [
+    {
+      "before": "# Terminal attempt legacy V2：固定源码的完整 Agentd 工程门",
+      "after": "# Terminal attempt rollover V3：固定源码的完整 Agentd 工程门",
+      "occurrences": 1
+    },
+    {
+      "before": "固定 source=fc46c116600bc1e40e1c3308d6c57624887a4213，tree=ad55c926951eb0d146e61ed5d800955a0f7c5e27。",
+      "after": "固定 source=ca42f670e3e2501363d22f952df578a314290b14，tree=7ce64db75d0180d7a24c036e37cf5c96f3d30d17。",
+      "occurrences": 1
+    },
+    {
+      "before": "正常 Git compare 的实际结果为 ahead 14、behind 0、209 个变更路径，其中 24 个为 Agentd Rust；其余路径无新增 formatter owner。",
+      "after": "正常 Git compare 的实际结果为 ahead 16、behind 0、233 个变更路径，其中 28 个为 Agentd Rust；其余路径无新增 formatter owner。",
+      "occurrences": 1
+    },
+    {
+      "before": "prompt cleanup 已真实应用到本次固定 fc46 源。",
+      "after": "prompt cleanup fc46 与 rollover V3 ca42 均已真实应用到本次固定源。",
+      "occurrences": 1
+    },
+    {
+      "before": "未派发 3c00 候选六件 Git 原文保留，最终只派发本 fc46 门，不另叠加 prompt 门。",
+      "after": "未派发 3c00 候选保持历史；fc46 已发事件 be456d9cdef0b96e3eaf74186ad04a779a609183 / run50406283311 原样保留。本次因新增 V3 产品源只准备另一个独立 push 门，不改、取消或 rerun 旧事件。",
+      "occurrences": 1
+    },
+    {
+      "before": "82 项固定输入共 1,303,090 B：80 项已从 3c00 全字读取并独算 SHA256/Git，完整正常 compare 证明至 fc46 期间这些路径未变；两项 prompt 源从 fc46 实际完整读取/独算。相对 aeea 78 项，63 项同、15 项更新、4 项新增。",
+      "after": "86 项固定输入共 1,333,478 B：沿旧 fc46 82 项，完整 fc46→ca42 compare 证明 74 项未变、8 项更新，另加 4 项新源；12 份 V3 源已从固定 ca42 正常完整读取、独算 SHA256/Git 并与产品交付一致。旧 82 项的既有全字读取与前一差分证据原样保留，不冒称本次又逐取全部 86 份。",
+      "occurrences": 1
+    },
+    {
+      "before": "24 个实际变更 Rust 路径全部在表内；82 项只是",
+      "after": "28 个实际变更 Rust 路径全部在表内；86 项只是",
+      "occurrences": 1
+    },
+    {
+      "before": "至 fc46 完整 compare 无 AGENTS 变动。",
+      "after": "至 fc46、再至 ca42 的完整 compare 均无 AGENTS 变动。",
+      "occurrences": 1
+    },
+    {
+      "before": "## 4. 全部 JUnit 与 15 项必要叶",
+      "after": "## 4. 全部 JUnit 与 23 项必要叶",
+      "occurrences": 1
+    },
+    {
+      "before": "追加 clear_turn_preserves_pending_nonfinal_and_final_history_across_reopen；原 14 名不变，合计 15 名与真实固定源函数位置均列入 RUN；每名在 codex-hepta-agentd binary 下按唯一 leaf 匹配，保留原 classname/name/time 属性。",
+      "after": "保留 prompt 的 clear_turn_preserves_pending_nonfinal_and_final_history_across_reopen，旧 15 叶全部不删；再加 V3 七个真实文件/状态测试与一个 native rollover/resume 全链叶，合计 23 名及真实源定义列入 RUN。\n八个新叶逐一来自 ca42 的实际源：七个 lifecycle tests 覆盖分段、旧版本只读、pending/unwitnessed/partial、原字重读、未见证 boundary、527 总界与字节先耗尽；native 叶保留原签名链，并测试真实 fit 后 roll、恢复 held 和显式 resume。\n每名在 codex-hepta-agentd binary 下按唯一 leaf 匹配，保留原 classname/name/time 属性；完整源码和测试语义未由本门改写。",
+      "occurrences": 1
+    },
+    {
+      "before": "实际 Agentd unit binary 非空，15 叶唯一且通过。",
+      "after": "实际 Agentd unit binary 非空，23 叶唯一且通过。",
+      "occurrences": 1
+    },
+    {
+      "before": "不把 15 叶或迁移调用数量冒称总测试数。",
+      "after": "不把 23 叶或迁移调用数量冒称总测试数。",
+      "occurrences": 1
+    },
+    {
+      "before": "V1 8 次、显式 V2 16 次、恢复只读、unknown、原 Err/partial work、原权限及旧 working_bytes 缺测语义都保留；没有新增 grants、零成本假值、自动重训或全局 NDU 性能证明。",
+      "after": "V1 8 次、显式 V2 16 次及其永久只读恢复保留；V3 默认恢复 held，只能显式当前 checkpoint resume，满段另需显式 roll，旧已见证 boundary 查询不开放写许可。\nV3 为 16×16 ID、527 witness、1 MiB JSON frame 加 36 B、16 MiB journal；真实字节上限可早于计数耗尽。unknown、原 Err/partial work、原权限及旧 working_bytes 缺测语义不变；没有新增 grants、零成本假值、自动重训或全局 NDU 性能证明。",
+      "occurrences": 1
+    }
+  ],
+  "after": {
+    "helper": {
+      "git_blob": "ca80ea27fd3693aa8f841cddb34772fc38263a9d",
+      "sha256": "0c040f325af428b876462b755bdad9fa0d9661ef6cb045ab37d82ab80d689d12",
+      "bytes": 28103,
+      "lines": 387
+    },
+    "workflow": {
+      "git_blob": "36f7a7a6936ad0fc2d4a8d66979cc1bd79bdd3c5",
+      "sha256": "7e8c454db1bffa7dc693d0d39c05ec91f77c1baf135b92433532cf5041eef8e3",
+      "bytes": 4795,
+      "lines": 114
+    },
+    "protocol": {
+      "git_blob": "72fb82a3f19debcd82c15f0de62912bbbb834eee",
+      "sha256": "354079b059b2f43c367d833745e62bc870dfb74724cf578fdcb987b8b2f9d854",
+      "bytes": 9389,
+      "lines": 76
+    },
+    "run": {
+      "git_blob": "56f9295f28e2a3d843373bb87f12a5c2919bb545",
+      "sha256": "655185ae63c2b22b807bbad1f111d59e0a919d247d8d85ed5913949764f51a5e",
+      "bytes": 37886,
+      "lines": 938
+    }
+  },
+  "fixed_source": {
+    "commit": "ca42f670e3e2501363d22f952df578a314290b14",
+    "tree": "7ce64db75d0180d7a24c036e37cf5c96f3d30d17",
+    "base": "856d7e28dbc5bc5a542535f05688f4f2808e360e",
+    "ahead": 16,
+    "behind": 0,
+    "all_paths": 233,
+    "rust": 28
+  },
+  "source_tuple_changes": [
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "before": {
+        "path": "codex-rs/hepta-agentd/src/lib.rs",
+        "git_blob": "38da466e8a21160b5b97b46433a6c100b1b98207",
+        "bytes": 17423,
+        "sha256": "ab8fe0036e76bd06a2b32ea82bd941be4cc94841265486c1f28e6f65892ade68"
+      },
+      "after": {
+        "path": "codex-rs/hepta-agentd/src/lib.rs",
+        "bytes": 17544,
+        "sha256": "fca3fe16c37c40a48d19dc956851dff577cdbba35bfb6193b9505ea4160f5401",
+        "git_blob": "935384a659dca170473e4760295af0697b9637a0"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_attempt_bootstrap.rs",
+      "before": {
+        "path": "codex-rs/hepta-agentd/src/shared_terminal_attempt_bootstrap.rs",
+        "git_blob": "dbad1f98b54efdd9eaf5537665c4b78b83cc07d1",
+        "bytes": 3694,
+        "sha256": "3411699f98db7eea4daa5fa9edcf1a3c801111ead1588d3235f3bad7dbbba323"
+      },
+      "after": {
+        "path": "codex-rs/hepta-agentd/src/shared_terminal_attempt_bootstrap.rs",
+        "bytes": 3697,
+        "sha256": "ba747ed34b0e103bda4e0990a114d99f8c2f5793bbd0bd1f164f684fc2ad1270",
+        "git_blob": "9161c698166c3ed3cea1ba30df2b2fbd03b5fb20"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_attempt_lifecycle_tests.rs",
+      "before": null,
+      "after": {
+        "path": "codex-rs/hepta-agentd/src/shared_terminal_attempt_lifecycle_tests.rs",
+        "bytes": 8228,
+        "sha256": "8cbbaf3b7514be7207eabbb2f0f5a993560cd2c17bfd371cc7a379dddf843442",
+        "git_blob": "7e818ee49a6d544b2c7ac75873e650c70d2d186d"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_attempt_lifecycle.rs",
+      "before": null,
+      "after": {
+        "path": "codex-rs/hepta-agentd/src/shared_terminal_attempt_lifecycle.rs",
+        "bytes": 9255,
+        "sha256": "3572c888a02ab36ef4e84348a5e968ead5f84ff254b9adb7c28407878d0f06b1",
+        "git_blob": "35376d4ec3949d84b4ee40bd25191cbff0249974"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_attempt_management.rs",
+      "before": null,
+      "after": {
+        "path": "codex-rs/hepta-agentd/src/shared_terminal_attempt_management.rs",
+        "bytes": 2046,
+        "sha256": "2ed2217332329c979716f3c2e5ff6286ccbdda45ad68f670e8b824242f93851f",
+        "git_blob": "c5beb786b927b4124c30f616b3c61a4b37b51aeb"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_attempt_rollover_native_tests.rs",
+      "before": null,
+      "after": {
+        "path": "codex-rs/hepta-agentd/src/shared_terminal_attempt_rollover_native_tests.rs",
+        "bytes": 7270,
+        "sha256": "29bb95e0e1d950656b8e561c5af42d1a76f5c696bcbf1bf8e76defa035b1171a",
+        "git_blob": "7811abd76142f110c4d9ed9c6a21898958b109d2"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_attempt_settlement.rs",
+      "before": {
+        "path": "codex-rs/hepta-agentd/src/shared_terminal_attempt_settlement.rs",
+        "git_blob": "fa334c581f6eee31029730431c3f8779beaa225b",
+        "bytes": 9751,
+        "sha256": "82b5e241c2896aefa5b30564a503ce7cf24855815509375fc31f0f056c678d5a"
+      },
+      "after": {
+        "path": "codex-rs/hepta-agentd/src/shared_terminal_attempt_settlement.rs",
+        "bytes": 9923,
+        "sha256": "2adf78f3ce050dfc23c842dfba82ab9ddc732426a8bebef570e406874b59886f",
+        "git_blob": "ad753c1dcc4d6a61132198758b0e0b98eb1091f2"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_attempt_store.rs",
+      "before": {
+        "path": "codex-rs/hepta-agentd/src/shared_terminal_attempt_store.rs",
+        "git_blob": "7c76555312dbb385faa2c30f741b1be30088b5ed",
+        "bytes": 11367,
+        "sha256": "0c5d1bf14d434b77b7f0ec33051d7cfc580feeafc8ea01991b1a3c3fb980dcba"
+      },
+      "after": {
+        "path": "codex-rs/hepta-agentd/src/shared_terminal_attempt_store.rs",
+        "bytes": 12472,
+        "sha256": "8c2aacac36c76d4cf62c4de66628a29b0a241e2df9f06f67e7a9dbe165a9ae7c",
+        "git_blob": "aa57e98187d1f61d476cb30c44f69bd1a422657d"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_observed.rs",
+      "before": {
+        "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_observed.rs",
+        "git_blob": "6a2e9d8c9afe6b49b981512e58fa827858342229",
+        "bytes": 5259,
+        "sha256": "5c084b5a93afc3e3e1e1aab96429d2ebac500690fe9f6e8dacef7e6dad34edfa"
+      },
+      "after": {
+        "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_observed.rs",
+        "bytes": 5412,
+        "sha256": "ad0551c31b733d02baacb9f6996c17bddf796a455de3146542d8090190955232",
+        "git_blob": "a878ea1ee2276e2ff63a69414e1c9a54325c9ae8"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs",
+      "before": {
+        "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs",
+        "git_blob": "de0e769bd23663930b5dabdeca680498230a99d4",
+        "bytes": 17082,
+        "sha256": "fd1a552bf4de1dabd1d10afc88c14c1ca4009730cfca20e4f7a0a3e73c94fc69"
+      },
+      "after": {
+        "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs",
+        "bytes": 17852,
+        "sha256": "f3371b8afd941182b49dbeba2a17a10e76875fd0c00758859cc8b24492b0c25e",
+        "git_blob": "1d7ac6787022f18534da64b8158cc821d5752bbd"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs",
+      "before": {
+        "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs",
+        "git_blob": "4daae3ff2ce286a6d050d6d450d2583c05423944",
+        "bytes": 21835,
+        "sha256": "47b5eed2a060acf0057c77e63d449401e13a0cd1f11cb03b34e8d748dedf3859"
+      },
+      "after": {
+        "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs",
+        "bytes": 22654,
+        "sha256": "b32ce102f45f81d22429587d92c44b9e2910ae62f6f9ffe21a11086563323cda",
+        "git_blob": "de74ee9f0a138a6ece3e5c96e67d59b3df4dd0ca"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+      "before": {
+        "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+        "git_blob": "8c1093de17d5250b44a506263ad37daf548d21a8",
+        "bytes": 20356,
+        "sha256": "58613cec99ed1dcefe2bd02f9071414992a3e680c1059dc7f6f381ae8c802d6c"
+      },
+      "after": {
+        "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+        "bytes": 20802,
+        "sha256": "744dc25520c010e32f9673a1588fc8afacfbbeaa9714b8d0e07f587a0500d4b3",
+        "git_blob": "2fbdf81926300544a43a45ba792185b197863c8d"
+      }
+    }
+  ],
+  "unchanged_source_tuples": 74,
+  "required_old_fifteen_preserved": true,
+  "required_eight_additions": [
+    "v3_roll_is_explicit_retains_old_ids_and_recovers_held",
+    "v3_does_not_upgrade_explicit_read_only_or_old_versions",
+    "v3_pending_unwitnessed_or_partial_never_resumes_or_acknowledges",
+    "v3_retained_bytes_and_stale_checkpoint_are_checked_before_resume",
+    "v3_unwitnessed_boundary_is_preserved_and_never_replayed_as_success",
+    "v3_sixteen_segments_keep_global_id_and_witness_caps",
+    "v3_byte_reservation_can_reject_before_the_segment_count_cap",
+    "native_attempt_v3_rollover_and_explicit_resume_preserve_actual_results"
+  ],
+  "function_checks": [
+    {
+      "name": "need",
+      "exact": true
+    },
+    {
+      "name": "identity",
+      "exact": true
+    },
+    {
+      "name": "binary_identity",
+      "exact": true
+    },
+    {
+      "name": "owned",
+      "exact": true
+    },
+    {
+      "name": "save",
+      "exact": true
+    },
+    {
+      "name": "save_json",
+      "exact": true
+    },
+    {
+      "name": "absent",
+      "exact": true
+    },
+    {
+      "name": "cleanup",
+      "exact": true
+    },
+    {
+      "name": "run",
+      "exact": true
+    },
+    {
+      "name": "git",
+      "exact": true
+    },
+    {
+      "name": "text",
+      "exact": true
+    },
+    {
+      "name": "snapshot",
+      "exact": true
+    },
+    {
+      "name": "retain_junit",
+      "exact": true
+    },
+    {
+      "name": "interrupted",
+      "exact": true
+    }
+  ],
+  "limits_exact": true,
+  "closure_rules": {
+    "whole_original_workspace": true,
+    "source_checkout_scopes_unchanged": true,
+    "compile_inputs_unchanged": true,
+    "whole_crate_no_filter": true,
+    "old_events_not_mutated": true,
+    "no_candidate_AST_or_execution": true,
+    "no_H_or_ref_mutation": true
+  }
+}
