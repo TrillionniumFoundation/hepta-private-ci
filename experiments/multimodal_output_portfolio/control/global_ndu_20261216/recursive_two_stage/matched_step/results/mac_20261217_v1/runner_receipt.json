@@ -1,0 +1,187 @@
+{
+  "actual_child_limits": {
+    "as_inherited": [
+      9223372036854775807,
+      9223372036854775807
+    ],
+    "clock_scope": "child-local start plus remaining duration",
+    "core": [
+      0,
+      0
+    ],
+    "cpu": [
+      5,
+      6
+    ],
+    "isolated": 1,
+    "nice": 15,
+    "optimize": 0,
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "python": "3.9.6 (default, Nov 10 2026, 20:15:48) \n[Clang 21.0.0 (clang-2100.5.3.3)]",
+    "remaining_seconds": 8.0,
+    "rss_scope": "observed peak only; no hard RSS or affinity claim",
+    "schema": "hepta.recursive-matched-step-child-start.v1"
+  },
+  "child_elapsed_observed_seconds": 0.11688425,
+  "child_launches_with_pid": 1,
+  "child_pid": 15622,
+  "child_relative_duration_seconds": 8.0,
+  "child_returncode": 0,
+  "child_usage": {
+    "cpu_seconds": 0.107968,
+    "peak_rss_bytes": 22200320
+  },
+  "cleanup_elapsed_seconds": 4.624999999980339e-06,
+  "command_without_source_bytes": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "-I",
+    "-B",
+    "-c",
+    "<pinned same-byte launcher>",
+    "/Users/qianqi/HeptaRuntimeTasks/ndu-recursive-matched-step-20261217-v1/run_01/source_snapshot/bounded_runner.py",
+    "e31ba289701568847a3f21231fb35b081c432bde",
+    "--child",
+    "--source-root",
+    "/Users/qianqi/HeptaRuntimeTasks/ndu-recursive-matched-step-20261217-v1/run_01/source_snapshot",
+    "--output",
+    "/Users/qianqi/HeptaRuntimeTasks/ndu-recursive-matched-step-20261217-v1/run_01",
+    "--remaining-seconds",
+    "8.0"
+  ],
+  "group_absent": true,
+  "groups": [
+    "original_artifact_admission",
+    "matched_original_probability_step",
+    "declared_shared_parameter_step"
+  ],
+  "inventory": {
+    "bytes": 3030,
+    "git_blob": "07800ce0c98a68ec71adaacf134e53d9eb7d1721",
+    "sha256": "ac38e312e1074fdb2e02c30c5720889c9ef2ebfb8209d5dcf61cd21d2f3e3040"
+  },
+  "launch_attempts": 1,
+  "limits": {
+    "child_cpu": [
+      5,
+      6
+    ],
+    "child_duration_max_seconds": 8,
+    "cleanup_seconds": 2.0,
+    "input_plus_output_bytes": 2097152,
+    "parent_plus_child_peak_rss_bytes": 268435456,
+    "parent_wall_seconds": 10.0
+  },
+  "parent_elapsed_before_receipt_seconds": 0.129654792,
+  "parent_plus_child_peak_rss_bytes": 43466752,
+  "parent_usage": {
+    "cpu_seconds": 0.089071,
+    "peak_rss_bytes": 21266432
+  },
+  "passed": true,
+  "reaped": true,
+  "resource_observation_stage": "after source verification/inventory, before final receipt",
+  "resource_scope": "Mac peak-RSS observation, no hard RSS/affinity guarantee",
+  "schema": "hepta.recursive-matched-step-runner.v1",
+  "source_after": {
+    "PROTOCOL_ZH.md": {
+      "bytes": 5791,
+      "git_blob": "b4c96c63d4e194f8337f6c88d9ea40ce904fc331",
+      "sha256": "9561690d033f3055ba08d0292fea9d680db18432d6a0142d3537b5d0e85f5b78"
+    },
+    "bounded_runner.py": {
+      "bytes": 17938,
+      "git_blob": "e31ba289701568847a3f21231fb35b081c432bde",
+      "sha256": "a5170ba5059d9b531ae56f95cbef1706a101e4677b329a2ea9dce34fa6580cab"
+    },
+    "compare_recursive_proposals.py": {
+      "bytes": 14727,
+      "git_blob": "fce680f34915abe8347ab250289c59deff8331e3",
+      "sha256": "d5d49a37c971c524d5ed02db81fe00f8da6c79f22376e9b6c4e19b0516fd663d"
+    },
+    "recursive_control_reference.py": {
+      "bytes": 6196,
+      "git_blob": "abaa899a0e42b568e3c0e8c27669eb43ce17fae5",
+      "sha256": "2ab9392fdddb95daf0e07229f20b48dbc85e0c53dbc5d641a0da229a0e4e254c"
+    },
+    "verification.part01.txt": {
+      "bytes": 49152,
+      "git_blob": "78dcedcdf40f322d0c8cdae302869ed0b8c98ac3",
+      "sha256": "c816549b9ea48131a5112a4b241732ece48f4f628950b6178b2b715cd3e36f4d"
+    },
+    "verification.part02.txt": {
+      "bytes": 49152,
+      "git_blob": "25a115e29e20bb6980798edbd5134875f7e13dc9",
+      "sha256": "42f829498595329ce7b6209e7e92498ddb1ed21048e162c96ca11e94e1f7a8bc"
+    },
+    "verification.part03.txt": {
+      "bytes": 49152,
+      "git_blob": "4c5c819cfddcf974ffb8201b1108c8395681c83d",
+      "sha256": "edd52d6673de3516fa2eaec991240547840eadb070226dd3b4b631a8882d9687"
+    },
+    "verification.part04.txt": {
+      "bytes": 40003,
+      "git_blob": "60d80f90a6434833ac39f694090c7353d7214ffe",
+      "sha256": "57759160199f8ef4f398311f6c30802ef44c6a6658a2dbc994ff6d7cf2a5ebd4"
+    },
+    "verify_recursive_control.py": {
+      "bytes": 16251,
+      "git_blob": "dd0176f4c01bcfa42ea6a0451959406af169eb00",
+      "sha256": "cb84a71c529712005ff2f3dcc8fa52c524b0ffe1facc4b4bfb630b5f0bc25d84"
+    }
+  },
+  "source_before": {
+    "PROTOCOL_ZH.md": {
+      "bytes": 5791,
+      "git_blob": "b4c96c63d4e194f8337f6c88d9ea40ce904fc331",
+      "sha256": "9561690d033f3055ba08d0292fea9d680db18432d6a0142d3537b5d0e85f5b78"
+    },
+    "bounded_runner.py": {
+      "bytes": 17938,
+      "git_blob": "e31ba289701568847a3f21231fb35b081c432bde",
+      "sha256": "a5170ba5059d9b531ae56f95cbef1706a101e4677b329a2ea9dce34fa6580cab"
+    },
+    "compare_recursive_proposals.py": {
+      "bytes": 14727,
+      "git_blob": "fce680f34915abe8347ab250289c59deff8331e3",
+      "sha256": "d5d49a37c971c524d5ed02db81fe00f8da6c79f22376e9b6c4e19b0516fd663d"
+    },
+    "recursive_control_reference.py": {
+      "bytes": 6196,
+      "git_blob": "abaa899a0e42b568e3c0e8c27669eb43ce17fae5",
+      "sha256": "2ab9392fdddb95daf0e07229f20b48dbc85e0c53dbc5d641a0da229a0e4e254c"
+    },
+    "verification.part01.txt": {
+      "bytes": 49152,
+      "git_blob": "78dcedcdf40f322d0c8cdae302869ed0b8c98ac3",
+      "sha256": "c816549b9ea48131a5112a4b241732ece48f4f628950b6178b2b715cd3e36f4d"
+    },
+    "verification.part02.txt": {
+      "bytes": 49152,
+      "git_blob": "25a115e29e20bb6980798edbd5134875f7e13dc9",
+      "sha256": "42f829498595329ce7b6209e7e92498ddb1ed21048e162c96ca11e94e1f7a8bc"
+    },
+    "verification.part03.txt": {
+      "bytes": 49152,
+      "git_blob": "4c5c819cfddcf974ffb8201b1108c8395681c83d",
+      "sha256": "edd52d6673de3516fa2eaec991240547840eadb070226dd3b4b631a8882d9687"
+    },
+    "verification.part04.txt": {
+      "bytes": 40003,
+      "git_blob": "60d80f90a6434833ac39f694090c7353d7214ffe",
+      "sha256": "57759160199f8ef4f398311f6c30802ef44c6a6658a2dbc994ff6d7cf2a5ebd4"
+    },
+    "verify_recursive_control.py": {
+      "bytes": 16251,
+      "git_blob": "dd0176f4c01bcfa42ea6a0451959406af169eb00",
+      "sha256": "cb84a71c529712005ff2f3dcc8fa52c524b0ffe1facc4b4bfb630b5f0bc25d84"
+    }
+  },
+  "stderr_bytes": 0,
+  "stdout_bytes": 32,
+  "timed_out": false,
+  "verification": {
+    "bytes": 19439,
+    "git_blob": "9160828ff386b82bfa24bee0accc368ad2091d8e",
+    "sha256": "5e7b936ec2fd097ef04d1405ad2d413da07bf1d89ca3ad38fad9cd189f8ef11c"
+  }
+}
