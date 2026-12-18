@@ -1,0 +1,41 @@
+# 同进程共享路径预算所有者
+
+## 已定位的边界
+
+`TerminalAction._closed`只消费一个Python实例；`FixedIntegrator._consumed`也只约束该积分器实例。它们各自的已冻结试验按设计正确记录实际调用，但新建包装器或重新恢复同一prefix对象不会自动共享同一条部署路径的剩余预算。下一步控制器若在同一路径上不断创建动作，需要一个独立于包装器生命周期的权威账本。这里新增该原型，不修改终端试验或已冻结的equal-NFE源码，不调用MUNI、encoder、CLIP或任何原生运行gate。
+
+## 最小接口
+
+`register_path(path_id, cap, terminal_reserve, state_sha256, binding_sha256, verified_prefix_calls)`由可信的预算分配/资产准入层调用一次。prefix费用在准入层验真后一次性计入entered和completed；这里不重新计算prefix。相同path_id再注册必拒绝，包括路径已经完成或失败后。不同path_id表示明确的新预算分配；本接口不控制整个项目跨路径的总预算，也不允许把不同路径的历史采集成本混称为新增成本。
+
+`attach_path`返回同一个账本的别名。`checkpoint`只包含path、revision、binding和state hash，没有能够恢复、减小或重置预算的字段。`restore_checkpoint`必须找到当前进程内已有且仍open的账本，再核对当前revision和实际恢复状态hash；旧快照、旧状态、错误binding、未知路径、运行中或已关闭路径都拒绝。提供的hash由可信适配器从真实状态字节计算，本API不接受张量也不替代模型/输入/source准入。
+
+`begin(token, observed_state_sha256, kind="continue"|"terminal", allowance=N)`在任何受管调用前占用路径。continue必须完整留下注册terminal reserve；terminal可以消耗该reserve，但其声明allowance不得小于reserve。所有caller别名共享一个active attempt，调用者不能通过重新包装或恢复旧快照生成第二份allowance。成功reserve不是已执行工作，不提前计入实际调用计数。
+
+在`with attempt`中，`attempt.call(function, ...)`在受管callable的调用入口增加entered，只在该调用成功返回后增加completed；抛异常的调用仍保留entered费用。真实模型的后续适配必须将这个边界放在真实decoder调用入口，并与原meter的entered/completed/MAC独立核对。本轮仅用明确标注的计数stub验证接口，不把stub次数称为已经测量的decoder NFE、MAC或计算性能。外部绕过此边界的调用不会被自动发现；它不是对任意Python代码的资源沙箱。
+
+全部计划调用完成后，适配器先验证并复制输出，再`commit(new_state_sha256)`。commit仅暂存意图，只有with块无异常退出才更新权威状态。即使commit之后又发生复制/验证异常，该路径仍failed，原state hash保留，已进入/已完成费用都不退回。退出时未commit、调用数量不足或模型异常也关闭为failed。未进入的allowance没有被扣除，不能称为退款；closed/failed路径的残余未用预算不可由别名再次消费。
+
+成功continue后拿新checkpoint继续；成功terminal后永久closed。实际数值拒绝步可以在所有场调用成功后commit同一个state hash：费用照付、revision前进、旧token失效，随后只能用新token开始真正的新动作。这与模型调用失败后偷偷重放不同。
+
+## 状态与并发不变量
+
+open经过原子begin成为running，revision增加一次；成功退出再增加一次并成为open或closed；任何执行失败成为failed并增加一次。所有registry/计数/状态变更受同一个短期RLock保护，模型callable执行时不持全局锁，因此不同路径可独立执行。同一attempt限定在创建它的线程串行使用；两个alias用同一checkpoint争抢时最多一个成功。
+
+权威registry锚定在当前解释器的唯一sys命名空间，普通浅/深复制、模块别名导入和reload都不会分配新账本。固定CPython3.12 profile下以dict.setdefault建立共享holder，然后用其RLock初始化共享Checkpoint类型。路径条目和关闭墓碑在进程内保留；没有删除或预算清零接口。owner/active attempt不能pickle；JSON checkpoint可以保存，但恢复仍需活的同进程owner。
+
+PID检查在获取任何继承锁之前执行，拒绝fork后使用旧owner。新进程的registry为空，单凭checkpoint不能创建预算。这里没有跨进程共享、进程崩溃恢复、异步取消下“物理网络已进入”的原子证明、外部进程费用结算或恶意代码隔离保证。Python私有对象和sys命名空间由可信应用持有；任意篡改内存、伪造准入或另行分配新path_id不在此合约内。
+
+后续若需崩溃后恢复，须另实现并验证耐久日志：分配与revision以CAS写入、dispatch意图先持久化、实际entry/complete回执分别记录、unknown dispatch保留为不可自动重放状态，并依赖后端幂等/状态查询。一个JSON快照或内存计数不足以给出exactly-once保证。本原型没有以“设计日志”冒充实现了这些能力。
+
+## 接入现有动作的方法
+
+对prefix7的16-NFE路径，准入时注册verified_prefix_calls=14、terminal_reserve=2。任何继续动作若使剩余预算不足2会在调用前拒绝；终端Euler动作可保留2次真实CFG decoder调用。prefix25已有50次且已到端点时，注册cap=50、prefix=50、reserve=0，允许0-call identity终端闭合。
+
+新16-NFE固定积分路径从prefix=0开始。Euler8的前7个两调用步骤是continue，最后一个两调用步骤是terminal；Heun4的前3个四调用步骤是continue，最后一个四调用步骤是terminal。每个decoder分支必须分别进入共享owner，不能把整个CFG pair冒充一次调用。这里只规定将来的接线，不修改或重跑已冻结的63c8b试验。状态hash、末端几何、原prefix不变及真实meter核对仍由对应适配器负责。
+
+## 冻结的无模型合约检查
+
+12个情景覆盖：调用前reserve拒绝；浅/深复制及新别名共享费用；活owner的序列化checkpoint恢复；相同state hash下的旧revision拒绝；真实stub进入后失败且不退款；所有调用完成后验证失败；未commit退出；付费终端及零新增费用identity闭合；allowance上限前置拒绝；不完整commit；两线程同token竞争；模块别名/reload保持账本及新进程拒绝恢复。
+
+Probe分别记录实际进入stub函数体和成功返回，作为独立计数参照。每个情景保存完整owner receipt；不预先写成功结果。协议冻结source、Python身份、限额和12个情景名，输出create-only，部分失败不删除、不自动重跑。不会调用或导入Torch/真实模型。任何后续真实decoder集成仍需独立冻结和实际回执核对，不能由这些stub情景直接宣布闭合。

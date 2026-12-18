@@ -1,0 +1,46 @@
+{
+  "purpose": "Process-local shared owner stub contract; no real model calls, no native runtime gates, no frozen integrator mutation",
+  "python": "3.12.16",
+  "implementation": "CPython",
+  "stdlib_only": true,
+  "resources": {
+    "wall_seconds": 30,
+    "cpu_seconds": 10,
+    "address_space_bytes": 536870912,
+    "each_thread_or_subprocess_wait_seconds": 5
+  },
+  "scenarios": [
+    "reserve_before_entry",
+    "aliases_share_ledger",
+    "live_restore_preserves_spend",
+    "stale_revision_and_state",
+    "entry_failure_no_refund",
+    "post_validation_failure_no_refund",
+    "uncommitted_context_closed",
+    "terminal_closure_and_identity",
+    "allowance_ceiling_before_entry",
+    "incomplete_commit_fails",
+    "race_same_checkpoint",
+    "registry_identity_and_process_scope"
+  ],
+  "source_git_blobs": {
+    "owner.py": "d996e5914e52bc479d8919493af649fc98f085d6",
+    "contract_checks.py": "c1dc6ace3e88f5d7cac8baefbe119227973303f9",
+    "verify.py": "b3d9d6eed9a1bd89a52fdb6ca537e0a7185c44bd",
+    "DESIGN_ZH.md": "f420ffd604ab9613a0950033b47f429a0c399e25"
+  },
+  "authority": "Trusted allocator/admission owns unique path IDs and verified prefix counts; registry only prevents aliases/reload/restored-checkpoint reuse of the same live path. Different path IDs are separate explicit allocations.",
+  "scope": "Entered/completed counters refer to the controlled callable boundary and are checked against independent stubs. Real decoder entry hooks/MAC still require a separately frozen adapter integration.",
+  "claims_excluded": [
+    "cross-process shared ownership",
+    "crash recovery or durable exactly-once",
+    "untrusted Python sandbox",
+    "atomic physical entry attribution under asynchronous process cancellation",
+    "real decoder quality or speed improvement"
+  ],
+  "execution": "After source review/publication and explicit phase authorization. One fresh create-only output directory and outer receipt/stdout/stderr. Preserve all failed cases. No automatic rerun or unregistered case/source change.",
+  "reviewed_context_git_blobs": {
+    "../terminal_action.py": "1e57def735bc50a9c945b831bd14a779eef18032",
+    "../equal_nfe_integrators_v1/integrators.py": "07203e54daa46834d3760b614f00d8f5a9e10a7b"
+  }
+}
