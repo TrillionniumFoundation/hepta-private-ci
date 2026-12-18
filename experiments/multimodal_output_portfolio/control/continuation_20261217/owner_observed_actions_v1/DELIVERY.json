@@ -1,0 +1,191 @@
+{
+  "schema": "hepta.native-owner-observed.actions.delivery.v1",
+  "status": "SOURCE_FROZEN_STATIC_PEER_COMPLETE_EXECUTION_PENDING_ROOT_SINGLE_TRIGGER",
+  "source_commit": "fc6733d6e51548528c5a2c9a9ea077eecc23f677",
+  "source_tree": "b389d524d766de0c159cf543e6708b3165b24cfc",
+  "base_commit": "2bc2d45fb1d138c76a51160e2e8d8b911242f66b",
+  "gate_event_sha": null,
+  "gate_event_sha_assigned_only_by_real_push": true,
+  "gate_run_id": null,
+  "source_pin_count": 57,
+  "source_pin_bytes": 990292,
+  "source_pin_scope": "Selected frozen source identities; full genuine workspace plus .cargo/docs/modules/scripts is checked out.",
+  "source_compare": {
+    "ahead": 5,
+    "behind": 0,
+    "paths": 83,
+    "changed_rust": 16,
+    "runtime_complete_NUL_recheck_required": true
+  },
+  "expected_bellman_test_count": 68,
+  "required_agentd_fixture": "native_original_sink_to_bound_training_publication_load_and_current_use",
+  "expected_agentd_total": "observe actual full JUnit; do not preclaim",
+  "preserved_prior_source": "2bc2d45fb1d138c76a51160e2e8d8b911242f66b",
+  "prior_numeric_gate_not_changed_or_reused": true,
+  "original_cache_failure_not_rerun": true,
+  "observed_compile_input_fix": {
+    "original_failed_cache_run": "50304023397",
+    "missing_path": "docs/modules/MODULES.json",
+    "source_compilation_not_claimed": true,
+    "added_pins": [
+      {
+        "path": "codex-rs/hepta-fleet/src/module_catalog.rs",
+        "git_blob": "0790a39596629b0d042cd1a343688f9f1cb43400",
+        "bytes": 14778,
+        "sha256": "1372843a06d3aaefaad74b6adcd22a5720189e8f43f35cb59c26c336e6cd56fd"
+      },
+      {
+        "path": "docs/modules/MODULES.json",
+        "git_blob": "e4a5965a06b0af917130bd929158e714684a91bc",
+        "bytes": 60117,
+        "sha256": "be10ee569a0a12c94631e0d5f25e5ee627b337369e8bccf5b75f236c98d444a5"
+      }
+    ],
+    "prior_incomplete_candidate": {
+      "helper": "b60272a2d1ca35b8b9543b74e510fc226869cea0",
+      "workflow": "a40c49787c9634ca7eae839e80f69b678e51aafa",
+      "run": "cca676fcd2adfa3bc0bccc6c6fb9201b6bf53733",
+      "must_not_trigger": true
+    }
+  },
+  "commands": [
+    "just test --locked -p codex-hepta-bellman-operator -p codex-hepta-agentd --success-output immediate",
+    "just fix -p codex-hepta-bellman-operator -p codex-hepta-agentd",
+    "just fmt --base 2bc2d45fb1d138c76a51160e2e8d8b911242f66b"
+  ],
+  "limits": {
+    "job_minutes": 45,
+    "gate_minutes": 36,
+    "rust_install_minutes": 5,
+    "command_window_seconds": 2040,
+    "test_seconds": 1200,
+    "fix_seconds": 600,
+    "fmt_seconds": 120,
+    "short_seconds": 30,
+    "cleanup_seconds": 2,
+    "final_capture_seconds": 90,
+    "physical_memory_limit_claimed": false,
+    "aggregate_cpu_limit_claimed": false
+  },
+  "postprocessed_content_tested": false,
+  "review_required_for_actual_fix_fmt_patch": true,
+  "complete_CellUpdatePort_or_memory_or_credit_or_neuron_authority_claimed": false,
+  "source_generation_operations": {
+    "text_only": true,
+    "hash_and_exact_Git_readback": true,
+    "local_file_IO_only": true,
+    "candidate_AST": false,
+    "candidate_import": false,
+    "compilation": false,
+    "tests": false,
+    "H_calls": 0,
+    "ref_writes": 0
+  },
+  "local_root": "/workspace/hepta-ndu-research/publication_queue/repo_audit_v2/owner_observed_actions_v1",
+  "files": [
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/owner_observed_actions_v1/run_owner_observed_ci.py",
+      "local_name": "run_owner_observed_ci.py",
+      "git_blob": "f82787d0c609ebbf5fd15303cb048733e450fb0a",
+      "bytes": 26466,
+      "sha256": "88eb39ed01952014d320f65ce5092d7c6387988f86e8d1d0a983b279414549c9",
+      "lines": 371
+    },
+    {
+      "path": ".github/workflows/ndu-owner-observed-engineering.yml",
+      "local_name": "ndu-owner-observed-engineering.yml",
+      "git_blob": "de536a9ac21a437b1c61eafa5418226b9067b074",
+      "bytes": 4652,
+      "sha256": "723c39cc02232bfd2f9517f426f18ffb3d61b70827a78de3cb38d8f2a8b13daa",
+      "lines": 114
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/owner_observed_actions_v1/RUN_ACTIONS.json",
+      "local_name": "RUN_ACTIONS.json",
+      "git_blob": "b2cc6a716b310ef792efc777d2eda8095916b453",
+      "bytes": 16161,
+      "sha256": "ebbf8e069bbe155663fbd7a06dafe37f4edf2726c84def70b0dc90a8a99aac94",
+      "lines": 389
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/owner_observed_actions_v1/PROTOCOL_ZH.md",
+      "local_name": "PROTOCOL_ZH.md",
+      "git_blob": "d8ea44336efb4988c7a1918e9a14fc0402464c77",
+      "bytes": 6958,
+      "sha256": "37af9fa834f3179a7bc123fbf80a8dacd6e873f91241760c27c6eec3b36ea727",
+      "lines": 64
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/owner_observed_actions_v1/SOURCE_PIN_OBSERVATIONS.json",
+      "git_blob": "8f18267de95ef968a76d959fac44fe304bb45366",
+      "bytes": 17201,
+      "sha256": "ed6d50c35b31b86159c291201b2b866dd8c41fcc41e968f2b9fa4a071b2c6c0d",
+      "lines": 439,
+      "local_name": "SOURCE_PIN_OBSERVATIONS.json"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/owner_observed_actions_v1/STATIC_TEXT_CHECKS.json",
+      "git_blob": "7bf9b7b0a7d55bdd408244a84bc8e567df7adced",
+      "bytes": 10014,
+      "sha256": "0de756b6a68e7418f33a1b2c895aef4557a564fc199af58768a3b98e0ea444c9",
+      "lines": 195,
+      "local_name": "STATIC_TEXT_CHECKS.json"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/owner_observed_actions_v1/COMPILE_INPUT_REVIEW_ZH.md",
+      "git_blob": "3f1cc304541e0296fa50b749bf9d8c98b08453fe",
+      "bytes": 3788,
+      "sha256": "a520be2cf2d4c4781178bf09b123f16283ff70b1f467c98ff5e50cda240fd63d",
+      "lines": 44,
+      "local_name": "COMPILE_INPUT_REVIEW_ZH.md"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/owner_observed_actions_v1/COMPILE_INPUT_SCOPE.json",
+      "git_blob": "508a3cee222f32c754fc7726d0737c222eede6d5",
+      "bytes": 90124,
+      "sha256": "0aaad3e9ff628437112488e1c5353b544d0998cac126bd645121e473cb935884",
+      "lines": 2051,
+      "local_name": "COMPILE_INPUT_SCOPE.json"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/owner_observed_actions_v1/SOURCE_COMPARISON.tool_result.json",
+      "git_blob": "544852265409fc8c9836a978f2ff902554b1754b",
+      "bytes": 25153,
+      "sha256": "7ac513f24710fd6c283c6ba97d11ad8549033968f46b38743d00917c0fa7ec68",
+      "lines": 695,
+      "local_name": "SOURCE_COMPARISON.tool_result.json"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/owner_observed_actions_v1/PATH_OBSERVATIONS.tool_results.json",
+      "git_blob": "8c8b6d03dd6abd7efb840bf921d11ba1311c6c72",
+      "bytes": 8766,
+      "sha256": "e35f323be3caa009df00446ec7d5539d2569c3192174bfe26fdc5fe87b91550c",
+      "lines": 227,
+      "local_name": "PATH_OBSERVATIONS.tool_results.json"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/owner_observed_actions_v1/INITIAL_CANDIDATE_PEER_ZH.md",
+      "local_name": "INITIAL_CANDIDATE_PEER_ZH.md",
+      "git_blob": "ab955f97def14142ee4bd331d9762ca8a4eeb017",
+      "bytes": 5238,
+      "sha256": "559f05abea0d3bf4aac33a6682569daeaad37154316dee40c79d03abecf25428",
+      "lines": 47
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/owner_observed_actions_v1/COMPILE_INPUT_DELTA_PEER_ZH.md",
+      "local_name": "COMPILE_INPUT_DELTA_PEER_ZH.md",
+      "git_blob": "187d9f0ef1cdc906f0aa514776d744dd3bb1288e",
+      "bytes": 3148,
+      "sha256": "83a2d71295134862d52241e01c277c79eef2abf442f5c6282f2664d47cf6332c",
+      "lines": 29
+    }
+  ],
+  "payload_files": 12,
+  "payload_bytes": 217669,
+  "publication_instructions": [
+    "ROOT verifies current new-path status and fixed source pins before publishing.",
+    "Publish exact helper/workflow/RUN and listed metadata coherently; RUN path is the only new workflow trigger.",
+    "Do not alter or cancel earlier numeric/cache/owner runs or their RUN files.",
+    "Receive original new job logs/JUnit/artifact and review actual postprocessing diff before claiming engineering success."
+  ]
+}
