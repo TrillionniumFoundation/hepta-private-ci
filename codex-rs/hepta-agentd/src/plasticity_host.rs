@@ -940,7 +940,6 @@ pub fn reopen_agentd_plasticity_writer_v1(
     Ok((writer, anchor_store))
 }
 
-
 #[cfg(test)]
 mod tests {
     use super::*;

@@ -242,7 +242,7 @@ fn governed_topology_nonfirst_alternative_for_runtime(
     alternative_change.operation = TopologyOperationV2::Rewire;
     alternative_change.writer_handoff_digest = alternative_handoff.plan_digest;
     let mut handoffs = vec![first_handoff, alternative_handoff];
-    handoffs.sort_by(|left, right| left.plan_digest.cmp(&right.plan_digest));
+    handoffs.sort_by_key(|left| left.plan_digest);
     let selected_handoff_digest = handoffs[1].plan_digest;
     let proposal = &base.proposal;
     let proposal = propose_topology_v2(TopologyProposalRequestV2 {
