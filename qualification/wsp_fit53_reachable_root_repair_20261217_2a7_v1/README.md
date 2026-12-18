@@ -9,3 +9,7 @@ The full source and protocol received an independent static review. That review 
 The former prospective128 is now design data. A repair fitted here cannot be compared to its previously frozen BP baseline as if both had equal data exposure. This phase compares two fixed repair mechanisms; it does not establish a new matched edit-versus-training win.
 
 Only one invocation is allowed in the original working directory after remote freeze SHA/size verification. A copied bundle needs its own explicit external request owner/idempotency record; directory-local claim files alone do not prove global uniqueness. Scientific failure is retained and does not authorize a silent rerun or threshold change. Private results will be preserved in Library, including the independent review.
+
+## Completed result
+
+Both teachers first passed at candidate3 with the same complete F32 file, SHA932b1783c795956621097a09a788be905522062d5b2371586381810e034eeac2. All322 exposed-design root floors passed; full-state preservation did not. The six completed solves yielded three distinct stored checkpoints. See REACHABLE_ROOT_RESULT_ZH.md and PUBLIC_RESULT_SUMMARY.json for all failed candidates, nonroot losses, BP precision/data-exposure differences, costs and independent evidence checks. This phase establishes no prospective generalization result.
