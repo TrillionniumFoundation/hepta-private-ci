@@ -1,0 +1,24 @@
+# Joint v5 冻结交付
+
+未执行候选；0 H/ref/AST/import/LP/CDF/exp。原 v4 inconclusive 与 accepted=false 保留。
+
+完整源/输入/资源/argv 以 RUN_JOINT_COUNT_TAIL_V5_20261217.json blob 1b7a7db5bce6e76fe98de70e71316204c4a544b1 为准。
+独审 cffd1bbc978c5dfe5b175cc37bdc278cd773ee30 已通过静态范围，实际门尚待 root 唯一执行。
+
+仓内目录：experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/count_tail_v5/
+Mac TASK：/Users/qianqi/HeptaRuntimeTasks/ndu-teacher-joint-subtree-tightening-20261217-v5
+
+runner 129f66e23880f2aa9feaa56067093a69b403d9d1
+stage 4d93a0ee811e09a8db5384d7a64db9938ba14464
+manifest 4ef3d59135d2fee01f2097b1a0c9132795e8e898
+UTF8 bundle01 36a4439267936c0432c1bdbcd5e9378a865e055a
+UTF8 bundle02 d6e8c5ec5b5cf937978b31d859187bf5d52f13f8
+UTF8 bundle03 d9ea585a2ec1db45b8242c75e7d6607a0c8366eb
+UTF8 bundle04 f0e2094157a247d5dd3800801841deae60eb83b3
+static_scope_delta.json 0306cad35ffd8c63897db88b98e2e5cff5078e43
+
+Stage只创建TASK/stage_sources.py与incoming中的manifest及4包，原字节不重格式化。全部12源177273B、4包187204B。新proof替代旧说明文档snapshot，全部Python依赖保留；原proof在历史Git不变。源快照前包络含8KiB stage receipt预留为561258<589824。
+
+原19输入不变，只加原v4 result，20输入5254483B分别保留。新448LP/896extrema/22176leaves，28080nodes，1120image exp含显式新增32；0新CDF/网格/RNG/actor。
+
+原parent60s/CPU30,31/cleanup2s/observedRSS256MiB/新output2MiB/单prompt64KiB/独立anchors32KiB/child1MiB均不提高。Stage10s，transport建议15s；计算transport建议75s不延长parent60s成功界。Exact keys/args/SHA均在RUN；launch_unknown沿同身份reconcile，不另换身份重放。失败全量保留、禁止自动重试。
