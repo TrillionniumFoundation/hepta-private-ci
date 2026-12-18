@@ -37,6 +37,7 @@ import exec_server_version_support
 from consumer_manifest import select_consumers
 from crash_fixture_policy import admit_result, has_fixture, native_feature_arguments, prepare_selection
 import memory_fixture_policy
+import native_source_preparation as source_preparation
 import supervisor_fixture_policy
 import supervisor_test_support
 from platform_manifest import native_links, platform_entries
@@ -491,7 +492,9 @@ def write_nextest_configuration(repo, config, store):
 
 def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=None,
              ndu_original_workspace=None, native_source_producer=None, native_archive=None, consumer_mode="all",
-             native_elf_naming=None):
+             native_elf_naming=None, native_source_preparation=None):
+    require(native_source_preparation is None or native_source_producer is not None,
+            "prepared source evidence requires an explicit native source producer")
     modes = validation_matrix.consumer_modes(consumer_mode)
     run = Run(output)
     run.summary["consumer_mode"] = consumer_mode
@@ -520,7 +523,8 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
         lock, owners = data["lock"], data["owners"]
         run.summary["plan"] = validation_matrix.plan(data, consumer_mode, hepta_root is not None,
                                                         native_archive=native_archive is not None,
-                                                        native_elf_naming=native_elf_naming is not None)
+                                                        native_elf_naming=native_elf_naming is not None,
+                                                        native_source_preparation=native_source_preparation is not None)
         bound = run.stage("input-identity", depends=(source, inventory),
                           check=lambda _: validation_matrix.identity(repo, data, source["result"]))
         run.summary["input_identity"] = bound.get("result")
@@ -573,6 +577,20 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                 "path": str(native_elf_naming), "sha256": selection_hash}
             run.summary["external_configuration_hashes"][str(native_elf_naming)] = selection_hash
         build = run.stage("native-build", build_command, cwd=repo, env=base, depends=(source, compiler))
+        preparation_dependency = ()
+        if native_source_preparation is not None:
+            def prepared_source(_):
+                path = output / "reports/native-source-preparation.json"
+                evidence = output / "reports/native-source-preparation"
+                record, captured = source_preparation.capture(
+                    native_source_preparation, native_source_producer, hepta, native, evidence)
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(json.dumps(record, indent=2, sort_keys=True) + "\n")
+                run.summary["external_artifact_hashes"].update({str(p): digest for p, digest in captured.items()})
+                return positive_report(path, "checks")
+            # The selected build remains unusable until its fresh source evidence is admitted.
+            build = run.stage("native-source-preparation", depends=(source, compiler, build), check=prepared_source)
+            preparation_dependency = (build,)
         native_env = {**base, "CODEX_HIA_NATIVE_LIB_DIR": str(native)}
         run.summary["environment"] = {key: native_env.get(key) for key in
             ("HIA_SOURCE", "HEPTA_SOURCE", "CODEX_HIA_NATIVE_LIB_DIR", "RUSTC", "TMPDIR")}
@@ -634,6 +652,7 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                           "test_agent_run_deadline_abi.py",
                           "test_neuron_plasticity_abi.py",
                           "test_neuron_temporal_credit_abi.py",
+                          "test_neuron_interval_plan_abi.py",
                           "test_agent_run_transition_abi.py",
                           "test_ndu_fixed_abi.py", "test_automation_interval_math_abi.py",
                           "test_learning_ledger_event_abi.py",
@@ -675,7 +694,7 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                           cwd=repo, env=native_env, depends=(checked,),
                           check=lambda _, p=convergence_report: positive_report(p, "native_calls"))
         if "default" in modes:
-            owner_tests(run, repo, owners, False, config, base, (source, rust, configured), runtime_support)
+            owner_tests(run, repo, owners, False, config, base, (source, rust, configured, *preparation_dependency), runtime_support)
         if "native" in modes:
             policy_report = output / "reports/policy-prepare.json"
             def policy_configuration(_):
@@ -690,7 +709,7 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                                 "--config", output / "policy/config.json",
                                 "--receipt-root", output / "policy/receipts", "--bind-input",
                                 config, "--report", policy_report], cwd=repo, env=base,
-                                depends=(source, rust, configured), check=policy_configuration)
+                                depends=(source, rust, configured, *preparation_dependency), check=policy_configuration)
             # A real Cargo artifact event is necessary to admit both fresh and cached
             # similar arithmetic policy receipts; configuration alone is not evidence.
             policy_env = {**native_env, "CARGO_TARGET_DIR": run.summary["cargo_targets"]["native"]}
@@ -755,6 +774,8 @@ def main():
     parser.add_argument("--rustc", type=Path, help="actual rustc binary; default: rustup which rustc")
     parser.add_argument("--native-source-producer", type=Path,
                         help="explicit pinned native producer selection; forwarded without fallback")
+    parser.add_argument("--native-source-preparation", type=Path,
+                        help="fresh official cold/bootstrap preparation directory; capture for matrix replay")
     parser.add_argument("--native-archive", type=Path,
                         help="explicit HIA archive selection; independent of source producer")
     parser.add_argument("--native-elf-naming", type=Path,
@@ -786,6 +807,9 @@ def main():
             parser.error("the original oracle workspace must be separate from the current checkout and output")
     if hepta and output.is_relative_to(hepta):
         parser.error("--output must be outside the Hepta checkout")
+    preparation = args.native_source_preparation.resolve(strict=True) if args.native_source_preparation else None
+    if preparation and (not args.native_source_producer or output.is_relative_to(preparation)):
+        parser.error("source preparation requires an explicit producer and a separate output")
     targets = {mode: (getattr(args, mode + "_target_dir") or output / "cargo" / mode).resolve()
                for mode in ("default", "native")}
     for target in targets.values():
@@ -793,6 +817,8 @@ def main():
             parser.error("Cargo target directories must be outside both source checkouts")
         if any(target.is_relative_to(path) for path in originals):
             parser.error("Cargo target directories must be outside the original oracle workspace")
+        if preparation and target.is_relative_to(preparation):
+            parser.error("Cargo targets must be outside prepared source evidence")
     if any(targets[a].is_relative_to(targets[b])
            for a, b in (("default", "native"), ("native", "default"))):
         parser.error("default and native Cargo target directories must be separate")
@@ -806,7 +832,7 @@ def main():
     return validate(repo, output, hepta, args.rustc, targets=targets,
                     original_workspace=original, ndu_original_workspace=ndu_original,
                     native_source_producer=producer, native_archive=archive, consumer_mode=args.consumer_mode,
-                    native_elf_naming=naming)
+                    native_elf_naming=naming, native_source_preparation=preparation)
 
 
 if __name__ == "__main__":

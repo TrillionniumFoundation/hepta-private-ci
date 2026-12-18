@@ -115,7 +115,7 @@ fn hia_link_fd(root: &std::path::Path, dir: &std::path::Path) {
             "FD profile identity"
         );
     }
-    hia_admit_producer(&root, &dir, report, mode, get("compiler_sha256"));
+    hia_admit_producer(root, dir, report, mode, get("compiler_sha256"));
     for stage in ["B1", "B2", "B3"] {
         hia_checked(
             &dir.join("bootstrap").join(format!("{stage}.image.bin")),

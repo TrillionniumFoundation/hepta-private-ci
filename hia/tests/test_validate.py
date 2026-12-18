@@ -594,6 +594,7 @@ class NduValidationTests(unittest.TestCase):
         self.assertIsNone(gate.call_args.kwargs["original_workspace"])
         self.assertEqual(gate.call_args.kwargs["ndu_original_workspace"], original.resolve())
         self.assertIsNone(gate.call_args.kwargs["native_source_producer"])
+        self.assertIsNone(gate.call_args.kwargs["native_source_preparation"])
         self.assertIsNone(gate.call_args.kwargs["native_archive"])
         self.assertIsNone(gate.call_args.kwargs["native_elf_naming"])
         self.assertEqual(gate.call_args.args[:2], (self.repo.resolve(), output.resolve()))

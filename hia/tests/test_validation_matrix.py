@@ -13,6 +13,7 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "hia"))
 import validate
 import validation_matrix as matrix
+import native_source_preparation as preparation
 
 
 class MatrixTests(unittest.TestCase):
@@ -28,7 +29,8 @@ class MatrixTests(unittest.TestCase):
         for relative in ("hia/toolchain.json", "hia/joint_module_roles.json", "hia/validate.py",
                          "hia/validation_matrix.py", "hia/consumer_manifest.py",
                          "codex-rs/Cargo.lock", "codex-rs/rust-toolchain.toml",
-                         "hia/native_elf_naming.selection.json"):
+                         "hia/native_elf_naming.selection.json", "hia/native_archive.selection.json",
+                         "hia/native_source_preparation.py"):
             path = self.repo / relative
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text("fixture\n")
@@ -43,13 +45,16 @@ class MatrixTests(unittest.TestCase):
     def git(self, *args):
         return subprocess.check_output(["git", "-C", str(self.repo), *args], text=True).strip()
 
-    def write_pair(self, native_elf_naming=False):
+    def write_pair(self, native_elf_naming=False, native_archive=False, native_source_producer=False):
         self.summaries = []
+        self.prepared_reports = []
         for mode, path in zip(matrix.MODES, self.paths):
             root = path.parent
             for name in ("logs", "reports"):
                 (root / name).mkdir(parents=True, exist_ok=True)
-            plan = matrix.plan(self.data, mode, True, native_elf_naming=native_elf_naming)
+            plan = matrix.plan(self.data, mode, True, native_archive=native_archive,
+                               native_elf_naming=native_elf_naming,
+                               native_source_preparation=native_source_producer)
             rows = {name: {"name": name, "status": "passed", "result": {}} for name in plan["stages"]}
             for name, key in plan["reports"].items():
                 report = root / "reports" / (name + ".json")
@@ -79,6 +84,29 @@ class MatrixTests(unittest.TestCase):
             summary = {"schema": "codex.hia.validation.v1", "status": "passed",
                        "whole_product_qualified": False, "consumer_mode": mode,
                        "input_identity": bound, "plan": plan, "stages": list(rows.values())}
+            if native_archive:
+                summary["native_archive_selection"] = {
+                    "path": str(self.repo / "hia/native_archive.selection.json"),
+                    "sha256": matrix.digest(self.repo / "hia/native_archive.selection.json")}
+            if native_source_producer:
+                # Orchestration fixture only: replay is mocked below, never claimed as cold execution.
+                prepared = root / "reports/native-source-preparation"
+                prepared.mkdir(exist_ok=True)
+                original = "/independent-runner-" + mode + "/prepared"
+                (prepared / "preparation.json").write_text(json.dumps({"root": original}))
+                (root / "native").mkdir(exist_ok=True)
+                (root / "native/build.json").write_text("unit component build fixture\n")
+                observed = {"status": "passed", "checks": 13,
+                    "selection_sha256": ("d" if mode == "default" else "e") * 64,
+                    "producing_build_sha256": matrix.digest(root / "native/build.json"),
+                    "identity": {"pin": copy.deepcopy(rows["hepta-source"]["result"]),
+                                 "producer_sha256": "f" * 64}}
+                report = root / "reports/native-source-preparation.json"
+                report.write_text(json.dumps(observed))
+                rows["native-source-preparation"]["result"] = validate.positive_report(report, "checks")
+                summary["native_source_selection"] = {
+                    "path": original + "/selection.json", "sha256": observed["selection_sha256"]}
+                self.prepared_reports.append(observed)
             if native_elf_naming:
                 summary["native_elf_naming_selection"] = {
                     "path": str(self.repo / "hia/native_elf_naming.selection.json"),
@@ -91,12 +119,16 @@ class MatrixTests(unittest.TestCase):
         for path, summary in zip(self.paths, self.summaries):
             path.write_text(json.dumps(summary))
 
-    def admit(self, paths=None, job_result="success", revision=None, native_elf_naming=False):
+    def admit(self, paths=None, job_result="success", revision=None, native_elf_naming=False,
+              native_archive=False, native_source_producer=False):
         self.save()
-        with patch.object(validate, "manifest", return_value=self.data):
+        with patch.object(validate, "manifest", return_value=self.data), \
+             patch.object(preparation, "replay", side_effect=self.prepared_reports):
             return matrix.admit_pair(self.repo, paths if paths is not None else self.paths,
                                      revision or self.source["revision"], job_result,
-                                     native_elf_naming=native_elf_naming)
+                                     native_elf_naming=native_elf_naming, native_archive=native_archive,
+                                     native_source_producer=native_source_producer,
+                                     hepta_root=self.root / "compiler" if native_source_producer else None)
 
     def row(self, name, mode=0):
         return next(row for row in self.summaries[mode]["stages"] if row["name"] == name)
@@ -353,6 +385,126 @@ class MatrixTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 matrix.main()
 
+
+    def test_selected_archive_pair_requires_budget_and_exact_selection(self):
+        self.write_pair(native_archive=True)
+        self.assertEqual(self.admit(native_archive=True)["status"], "passed")
+        with self.assertRaises(ValueError):
+            self.admit()
+        for mutation in ("missing-budget", "zero-budget", "missing-selection", "changed-selection"):
+            self.write_pair(native_archive=True)
+            if mutation == "missing-budget":
+                self.summaries[0]["stages"].remove(self.row("native-archive-budget"))
+            elif mutation == "zero-budget":
+                self.row("native-archive-budget")["result"]["checks"] = 0
+            elif mutation == "missing-selection":
+                del self.summaries[0]["native_archive_selection"]
+            else:
+                self.summaries[0]["native_archive_selection"]["sha256"] = "0" * 64
+            with self.subTest(mutation=mutation), self.assertRaises(ValueError):
+                self.admit(native_archive=True)
+
+    def test_all_three_backends_allow_distinct_runner_paths_with_identical_producer_identity(self):
+        self.write_pair(native_archive=True, native_elf_naming=True, native_source_producer=True)
+        observed = self.admit(native_archive=True, native_elf_naming=True, native_source_producer=True)
+        self.assertEqual(observed["native_source_identity"], self.prepared_reports[0]["identity"])
+        self.assertNotEqual(self.summaries[0]["native_source_selection"],
+                            self.summaries[1]["native_source_selection"])
+        for mode in ("all", *matrix.MODES):
+            before = matrix.plan(self.data, mode, True, True, True)
+            after = matrix.plan(self.data, mode, True, True, True, True)
+            self.assertEqual(set(after["stages"]) - set(before["stages"]),
+                             {"native-source-preparation"})
+            self.assertEqual(after["reports"]["native-source-preparation"], "checks")
+
+    def test_prepared_source_pair_refuses_missing_changed_or_different_evidence(self):
+        for mutation in ("missing-stage", "zero-checks", "missing-selection", "selection-hash",
+                         "selection-path", "producing-build", "producer-identity", "compiler-tree"):
+            self.write_pair(native_archive=True, native_elf_naming=True, native_source_producer=True)
+            if mutation == "missing-stage":
+                self.summaries[0]["stages"].remove(self.row("native-source-preparation"))
+            elif mutation == "zero-checks":
+                self.row("native-source-preparation")["result"]["checks"] = 0
+            elif mutation == "missing-selection":
+                del self.summaries[0]["native_source_selection"]
+            elif mutation == "selection-hash":
+                self.summaries[0]["native_source_selection"]["sha256"] = "0" * 64
+            elif mutation == "selection-path":
+                self.summaries[0]["native_source_selection"]["path"] = "/unrelated/selection.json"
+            elif mutation == "producing-build":
+                (self.paths[0].parent / "native/build.json").write_text("different build\n")
+            elif mutation == "producer-identity":
+                self.prepared_reports[1]["identity"]["producer_sha256"] = "0" * 64
+            else:
+                self.row("hepta-source")["result"]["tree"] = "0" * 40
+            with self.subTest(mutation=mutation), self.assertRaises(ValueError):
+                self.admit(native_archive=True, native_elf_naming=True, native_source_producer=True)
+        self.write_pair(native_source_producer=True)
+        with patch.object(validate, "manifest", return_value=self.data), self.assertRaises(ValueError):
+            matrix.admit_pair(self.repo, self.paths, self.source["revision"], "success",
+                              native_source_producer=True)
+
+    def test_unselected_source_claim_is_not_admitted(self):
+        self.summaries[0]["native_source_selection"] = {"path": "/unused.json", "sha256": "a" * 64}
+        with self.assertRaises(ValueError):
+            self.admit()
+
+    def test_workflow_prepares_each_runner_and_supersedes_only_its_existing_group(self):
+        source = (REPO / ".github/workflows/hia-native.yml").read_text()
+        self.assertIn('group: "${{ github.workflow }}::${{ github.event.pull_request.head.ref || github.ref_name }}"', source)
+        self.assertIn("cancel-in-progress: true", source)
+        self.assertNotIn("cancel-in-progress: false", source)
+        self.assertIn('consumer_mode: [default, native]', source)
+        self.assertIn("python3 -B source/hia/native_source_preparation.py", source)
+        self.assertIn("source/hia/validate.py", source)
+        self.assertIn('--native-source-preparation "${{ runner.temp }}/hia-source-producer-', source)
+        self.assertIn("--native-archive source/hia/native_archive.selection.json", source)
+        self.assertIn("--native-elf-naming source/hia/native_elf_naming.selection.json", source)
+        aggregate = source.split("  native:\n", 1)[1]
+        self.assertIn("--native-source-producer", aggregate)
+        self.assertIn("--native-archive", aggregate)
+        self.assertIn("--native-elf-naming", aggregate)
+        self.assertIn('--job-result "$MATRIX_RESULT"', aggregate)
+        self.assertIn('MATRIX_RESULT: "${{ needs.consumers.result }}"', aggregate)
+        self.assertNotIn("/home/alex/", source)
+
+    def test_failed_preparation_blocks_original_abi_and_both_owner_modes(self):
+        prepared = self.root / "prepared-failure"
+        prepared.mkdir()
+        selection = prepared / "selection.json"
+        selection.write_text("{}\n")
+        output = self.root / "preparation-rejected"
+        output.mkdir()
+        real_stage = validate.Run.stage
+        def stage(run, name, command=None, **options):
+            if name == "native-source-preparation" or any(
+                    row["status"] != "passed" for row in options.get("depends", ())):
+                return real_stage(run, name, command, **options)
+            result = {"temporary-directory": {"path": str(self.root)}, "manifest": self.data,
+                      "rustc": {"path": sys.executable},
+                      "nextest-configuration": {"sha256": "fixture"}}.get(name, {})
+            item = {"name": name, "status": "passed", "result": result}
+            run.summary["stages"].append(item)
+            return item
+        def owners(run, repo, selected, native, config, environment, dependencies, support):
+            for owner in selected:
+                real_stage(run, ("native-" if native else "default-") + owner["package"],
+                           [sys.executable, "-c", "raise AssertionError('must remain blocked')"],
+                           depends=dependencies)
+        with patch.object(validate.Run, "stage", stage), \
+             patch.object(validate.source_preparation, "capture", side_effect=ValueError("prepared bytes rejected")), \
+             patch.object(validate, "prepare_runtime_support", return_value=None), \
+             patch.object(validate, "owner_tests", owners):
+            self.assertEqual(validate.validate(self.repo, output, self.root / "compiler", None,
+                             native_source_producer=selection, native_source_preparation=prepared), 1)
+        summary = json.loads((output / "summary.json").read_text())
+        rows = {row["name"]: row for row in summary["stages"]}
+        self.assertEqual(rows["native-source-preparation"]["status"], "failed")
+        for name in ("build-receipt", "responses_dispatch-abi", "default-codex-utils-string",
+                     "native-codex-utils-string", "policy-prepare"):
+            with self.subTest(stage=name):
+                self.assertEqual(rows[name]["status"], "blocked")
+                self.assertIn("native-source-preparation", rows[name]["dependencies"])
 
 if __name__ == "__main__":
     unittest.main()

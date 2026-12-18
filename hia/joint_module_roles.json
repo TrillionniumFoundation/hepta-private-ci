@@ -1977,6 +1977,31 @@
       "source_sha256": "389c41cea43b19fec5c21b5a16d0f1a728a29aaeaa2700fae2eb551bd051d4af",
       "authored_from_revision": "55298f23ad3cb3d4215cc30f66c43553879dd6e9",
       "abi_contract": "hia/neuron_temporal_credit.contract.json"
+    },
+    {
+      "module": "neuron_interval_plan",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/neuron_interval_plan.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing continuous_time public library API: the bounded integer interval decision after unchanged identity/profile validation and binding. Preserves full-u64 sequence/start/end handling, sequence/time/gap/forecast/grid/budget error precedence, PopulationGrid quotient and PopulationAge maximum-step/event budget. The unchanged Rust caller retains identity, profile digest, checkpoint codec, predecessor digest, commit and persistent ownership. No daemon/product caller of these interval APIs exists in the audited baseline; this is existing library consumer qualification only, with no daemon activation, persistence or research algorithm change.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-neuron",
+          "path": "codex-rs/hepta-neuron",
+          "link_feature": "neuron-interval-plan"
+        }
+      ],
+      "raw_abi_gate": "test_neuron_interval_plan_abi.py",
+      "source_revision": null,
+      "source_git_blob": "715d3a8f7e41fdd9232b6a63b283b6a3133408d1",
+      "source_sha256": "e217e4ebc8bb3deb038dad73993647d7adbd01735c74a81c56f398386dcc85c9",
+      "authored_from_revision": "9f8d40f3f3ff8ddbf2cb6b804385a2169a6a315c",
+      "abi_contract": "hia/neuron_interval_plan.buffer_contract.json"
     }
   ],
   "platform_components": [

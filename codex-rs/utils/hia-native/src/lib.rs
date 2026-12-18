@@ -269,3 +269,8 @@ pub use artifact_registry_decision::artifact_registry_decision;
 mod neuron_temporal_credit;
 #[cfg(feature = "neuron-temporal-credit")]
 pub use neuron_temporal_credit::neuron_temporal_credit;
+
+#[cfg(feature = "neuron-interval-plan")]
+mod neuron_interval_plan;
+#[cfg(feature = "neuron-interval-plan")]
+pub use neuron_interval_plan::neuron_interval_plan;
