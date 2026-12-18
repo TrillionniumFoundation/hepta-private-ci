@@ -28,6 +28,8 @@ use crate::AgentdIntuitionPolicyError;
 use crate::HcsnPenModelErrorV1;
 use crate::HcsnPenModelPredictionV1;
 use crate::PublishedSharedTerminalCandidateV1;
+use crate::SharedRetrievalDatasetEvidenceV1;
+use crate::SharedRetrievalDatasetV1;
 use crate::SharedTerminalCandidateV1;
 use crate::SharedTerminalCellError;
 use crate::SignedDecisionReplayBindingV1;
@@ -79,6 +81,16 @@ pub enum SharedTerminalRuntimeRequestV1 {
         plan: DatasetFreezePlanV2,
         evidence: Box<SignedLearningEvidenceV1>,
     },
+    FreezeRetrieval {
+        plan: DatasetFreezePlanV2,
+        evidence: Box<SharedRetrievalDatasetEvidenceV1>,
+    },
+    TrainRetrievalBound {
+        policy_id: Sha256Digest,
+        dataset: Box<SharedRetrievalDatasetV1>,
+        profile: TerminalCellProfileV1,
+        source_bindings: Vec<SignedDecisionReplayBindingV1>,
+    },
     Train {
         policy_id: Sha256Digest,
         dataset: Box<DatasetSnapshotReceiptV3>,
@@ -124,6 +136,7 @@ pub enum SharedTerminalRuntimeReplyV1 {
     Append(Box<AppendReceipt>),
     HistoricalAppend(Option<Box<HistoricalAppendReceiptV1>>),
     Dataset(Box<DatasetSnapshotReceiptV3>),
+    RetrievalDataset(Box<SharedRetrievalDatasetV1>),
     Candidate(Box<SharedTerminalCandidateV1>),
     Publication(Box<PublishedSharedTerminalCandidateV1>),
     Loaded(SharedTerminalRuntimeModelV1),
@@ -263,7 +276,13 @@ impl SharedTerminalRuntimeHandleV1 {
         {
             return Err(SharedTerminalRuntimeErrorV1::Binding("Pen manifest bounds"));
         }
+        if let SharedTerminalRuntimeRequestV1::FreezeRetrieval { evidence, .. } = &request {
+            evidence.validate_bounds()?;
+        }
         if let SharedTerminalRuntimeRequestV1::TrainBound {
+            source_bindings, ..
+        }
+        | SharedTerminalRuntimeRequestV1::TrainRetrievalBound {
             source_bindings, ..
         } = &request
             && !(1..=4096).contains(&source_bindings.len())

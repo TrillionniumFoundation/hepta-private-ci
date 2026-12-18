@@ -40,6 +40,9 @@ pub use protocol::SharedTerminalRuntimeRequestV1;
 mod native_capture;
 pub use native_capture::*;
 
+#[path = "shared_terminal_retrieval_runtime.rs"]
+mod retrieval_runtime;
+
 const MAX_TERMINAL_RUNTIME_QUEUE: usize = 64;
 const MAX_TERMINAL_RESIDENT_MODELS: usize = 64;
 
@@ -230,6 +233,7 @@ impl SharedTerminalRuntimeOwnerV1 {
                             | SharedTerminalRuntimeReplyV1::NativeRetrievalTerminalPrepared(_)
                             | SharedTerminalRuntimeReplyV1::Snapshot(_)
                             | SharedTerminalRuntimeReplyV1::Dataset(_)
+                            | SharedTerminalRuntimeReplyV1::RetrievalDataset(_)
                             | SharedTerminalRuntimeReplyV1::Candidate(_)
                             | SharedTerminalRuntimeReplyV1::Loaded(_)
                             | SharedTerminalRuntimeReplyV1::Prediction(_)
@@ -276,14 +280,7 @@ impl SharedTerminalRuntimeOwnerV1 {
         let clock = SharedTerminalClockV1::NativeMilliseconds;
         let learning = Arc::clone(&self.learning);
         let mut check_ledger = |candidate: &SharedTerminalCandidateV1, _| {
-            learning
-                .with_writer(|writer| {
-                    Self::require_admission(state, cancellation)
-                        .map_err(|_| SharedTerminalCellError::Binding("native owner admission"))?;
-                    // Waiting for the shared synchronous owner cannot extend a lease.
-                    candidate.revalidate_ledger(writer, clock.now()?)
-                })
-                .map_err(|_| SharedTerminalCellError::Binding("learning owner unavailable"))?
+            Self::revalidate_candidate_from_owners(&learning, state, cancellation, candidate, clock)
         };
         Ok(match request {
             Request::PrepareNativeRetrievalTerminal {
@@ -401,6 +398,25 @@ impl SharedTerminalRuntimeOwnerV1 {
                 )??;
                 Reply::HistoricalAppend(receipt.map(Box::new))
             }
+            Request::FreezeRetrieval { plan, evidence } => Reply::RetrievalDataset(Box::new(
+                self.freeze_retrieval_dataset(plan, *evidence, state, cancellation)?,
+            )),
+            Request::TrainRetrievalBound {
+                policy_id,
+                dataset,
+                profile,
+                source_bindings,
+            } => Reply::Candidate(Box::new(
+                self.train_retrieval_bound(
+                    policy_id,
+                    *dataset,
+                    profile,
+                    source_bindings,
+                    state,
+                    cancellation,
+                )
+                .await?,
+            )),
             Request::Freeze { plan, evidence } => {
                 let dataset = learning.with_writer(
                     |writer| -> Result<_, SharedTerminalRuntimeErrorV1> {

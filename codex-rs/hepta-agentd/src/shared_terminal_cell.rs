@@ -40,11 +40,16 @@ use crate::shared_terminal_clock::SharedTerminalClockV1;
 
 #[path = "shared_terminal_bound_training.rs"]
 mod bound_training;
+#[path = "shared_terminal_retrieval_dataset.rs"]
+mod retrieval_dataset;
 use crate::shared_terminal_publication::LoadedPublishedTerminalV1;
 use crate::shared_terminal_publication::PreparedTerminalPublicationV1;
 use crate::shared_terminal_publication::PublishedTerminalArtifactV1;
 use crate::shared_terminal_publication::SharedTerminalPublicationErrorV1;
 use bound_training::SharedTerminalSourceRelationV1;
+pub use retrieval_dataset::SharedRetrievalDatasetEvidenceV1;
+pub use retrieval_dataset::SharedRetrievalDatasetV1;
+pub use retrieval_dataset::SharedRetrievalOutcomeRelationV1;
 
 #[derive(Debug, thiserror::Error)]
 pub enum SharedTerminalCellError {
@@ -90,6 +95,7 @@ pub struct SharedTerminalCandidateV1 {
     dataset: DatasetSnapshotReceiptV3,
     source: SharedExperienceUseV1,
     source_relation: SharedTerminalSourceRelationV1,
+    retrieval_dataset: Option<Box<SharedRetrievalDatasetV1>>,
     payload_digest: Digest32,
     payload_bytes: u64,
 }
@@ -109,6 +115,19 @@ impl SharedTerminalCandidateV1 {
         ledger: &LedgerWriter,
         now: u64,
     ) -> Result<(), SharedTerminalCellError> {
+        if self.requires_retrieval_owner() {
+            return Err(SharedTerminalCellError::Binding(
+                "retrieval candidate requires original retrieval owner",
+            ));
+        }
+        self.revalidate_original_ledger(ledger, now)
+    }
+
+    fn revalidate_original_ledger(
+        &self,
+        ledger: &LedgerWriter,
+        now: u64,
+    ) -> Result<(), SharedTerminalCellError> {
         ledger.revalidate_dataset_snapshot(&self.dataset, now)?;
         self.source_relation
             .revalidate(&self.source, ledger, &self.dataset, now)
@@ -122,8 +141,10 @@ impl SharedTerminalCandidateV1 {
         bytes.extend_from_slice(self.source.policy_id().as_str().as_bytes());
         bytes.extend_from_slice(&self.source.policy_revision().to_be_bytes());
         bytes.extend_from_slice(self.source.source_support_digest().as_str().as_bytes());
-        self.source_relation
-            .bind_replay_use(Digest32::of_bytes(&bytes))
+        let original = self
+            .source_relation
+            .bind_replay_use(Digest32::of_bytes(&bytes));
+        self.bind_retrieval_lineage(original)
     }
 }
 
