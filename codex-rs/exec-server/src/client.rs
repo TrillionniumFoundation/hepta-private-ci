@@ -3101,6 +3101,107 @@ mod tests {
     }
 
     #[tokio::test]
+    async fn discovery_waits_for_recovery_after_retryable_startup_failure() {
+        let listener = TcpListener::bind("127.0.0.1:0")
+            .await
+            .expect("listener should bind");
+        let websocket_url = format!(
+            "ws://{}",
+            listener.local_addr().expect("listener should have address")
+        );
+        let (finish_server_tx, finish_server_rx) = oneshot::channel();
+        let server = tokio::spawn(async move {
+            let (mut failed_startup, _) = listener.accept().await.expect("startup should arrive");
+            failed_startup
+                .write_all(b"HTTP/1.1 500 Internal Server Error\r\nContent-Length: 0\r\n\r\n")
+                .await
+                .expect("failed handshake response should write");
+
+            let mut replacement = accept_websocket(&listener).await;
+            complete_websocket_initialize(
+                &mut replacement,
+                "replacement-session",
+                /*expected_resume_session_id*/ None,
+            )
+            .await;
+            let JSONRPCMessage::Request(discovery) = read_jsonrpc_websocket(&mut replacement).await
+            else {
+                panic!("expected capability discovery on the replacement");
+            };
+            assert_eq!(
+                discovery.method,
+                crate::protocol::CAPABILITY_ROOTS_DISCOVER_METHOD
+            );
+            assert_eq!(discovery.params, Some(serde_json::json!({"roots": []})));
+            write_jsonrpc_websocket(
+                &mut replacement,
+                JSONRPCMessage::Response(JSONRPCResponse {
+                    id: discovery.id,
+                    result: serde_json::json!({"roots": []}),
+                }),
+            )
+            .await;
+            finish_server_rx
+                .await
+                .expect("discovery should finish before the fixture closes");
+        });
+        let lazy = LazyRemoteExecServerClient::new(
+            ExecServerTransportParams::WebSocketUrl {
+                websocket_url,
+                connect_timeout: Duration::from_secs(/*secs*/ 1),
+                initialize_timeout: Duration::from_secs(/*secs*/ 1),
+            },
+            HttpClientFactory::new(OutboundProxyPolicy::ReqwestDefault),
+        );
+        let environment =
+            crate::Environment::remote_with_client(lazy.clone(), /*local_runtime_paths*/ None);
+        let discovery =
+            environment.discover_capability_roots(crate::protocol::CapabilityRootsDiscoverParams {
+                roots: Vec::new(),
+            });
+        tokio::pin!(discovery);
+
+        timeout(Duration::from_secs(/*secs*/ 3), async {
+            loop {
+                tokio::select! {
+                    biased;
+                    result = &mut discovery => {
+                        panic!("initial get failure must wait for executor recovery, got {result:?}");
+                    }
+                    _ = tokio::task::yield_now() => {}
+                }
+                if lazy.startup_finished() {
+                    break;
+                }
+            }
+        })
+        .await
+        .expect("the first real connection attempt should finish");
+        assert!(matches!(
+            lazy.readiness_result(),
+            Some(Err(super::ExecServerError::ConnectionAttempt(_)))
+        ));
+
+        let replacement = timeout(Duration::from_secs(/*secs*/ 3), lazy.get())
+            .await
+            .expect("a later caller should connect within the recovery window")
+            .expect("a later caller should obtain the replacement");
+        assert_eq!(
+            replacement.session_id().as_deref(),
+            Some("replacement-session")
+        );
+        let response = timeout(Duration::from_secs(/*secs*/ 3), discovery)
+            .await
+            .expect("discovery should resume when the replacement is ready")
+            .expect("discovery should replay after the initial get failure");
+        assert!(response.roots.is_empty());
+        finish_server_tx
+            .send(())
+            .expect("server should remain open until discovery completes");
+        server.await.expect("server task should finish");
+    }
+
+    #[tokio::test]
     async fn discovery_replay_uses_the_replacement_connection() {
         async fn endpoint(
             session_id: &str,

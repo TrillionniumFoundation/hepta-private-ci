@@ -56,6 +56,7 @@ required_boundary_ids = [
   "authority_lease_dispatch_witness",
   "final_use_async_dispatch_fence",
   "automation_taskflow_provider_effect_bridge",
+  "automation_provider_recovery_key",
   "final_use_guarded_effect",
   "final_use_effect_witness"
 ]
@@ -624,7 +625,30 @@ symbol = "ProviderEffectTaskFlowDriver::new"
 definition_path = "codex-rs/hepta-automation/src/authorized_effect.rs"
 definition_markers = ["pub struct ProviderEffectTaskFlowDriver", "pub async fn execute_authorized_taskflow_effect_async", "ProviderEffectKey::for_logical_effect"]
 product_callers = ["codex-rs/hepta-automation/src/action_skill_driver.rs"]
-caller_markers = ["ProviderEffectTaskFlowDriver::new", "ProviderEffectIdempotencyCapability::KeyAndStatusLookup", "ProviderEffectKey::for_logical_effect", "self.provider.dispatch(request)", "self.provider.lookup(pending)"]
+caller_markers = ["ProviderEffectTaskFlowDriver::new", "ProviderEffectIdempotencyCapability::KeyAndStatusLookup", "provider_recovery_key(pending).map_err(|_| ActionSkillError::Invocation)?", "self.provider.dispatch(request)", "self.provider.lookup(pending)"]
+
+
+[[boundary]]
+id = "automation_provider_recovery_key"
+symbol = "authorized_effect::provider_recovery_key"
+call_pattern = '\bprovider_recovery_key\s*\('
+definition_path = "codex-rs/hepta-automation/src/authorized_effect.rs"
+definition_markers = [
+  "pub(crate) fn provider_recovery_key(",
+  "let current = ProviderEffectKey::for_taskflow_step(\n        &pending.destination_id,\n        &pending.run_id,\n        &pending.step_id,\n    )",
+  'let legacy_id = format!("taskflow:{}:{}", pending.run_id, pending.step_id);',
+  "let legacy = ProviderEffectKey::for_logical_effect(&pending.destination_id, &legacy_id)",
+  "Some(durable) if durable == &current || durable == &legacy => Ok(durable.clone()),",
+  "Some(_) => Err(AuthorizedEffectError::BindingMismatch),",
+  "None => Ok(legacy),",
+]
+product_callers = ["codex-rs/hepta-automation/src/action_skill_driver.rs"]
+caller_markers = [
+  "if pending.destination_id != self.contract.destination_id",
+  "provider_recovery_key(pending).map_err(|_| ActionSkillError::Invocation)?",
+  "let intent = ProviderEffectIntent::new(key, pending.payload_digest.clone());",
+  "self.bind_invocation(&pending.intent_digest, &intent, wire_payload)",
+]
 
 
 [[boundary]]

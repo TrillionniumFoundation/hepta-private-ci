@@ -955,7 +955,7 @@ impl Environment {
                     }
                     client.discover_capability_roots(params.clone()).await
                 };
-                match discover(client.get().await?).await {
+                match async { discover(client.get().await?).await }.await {
                     Err(error) if crate::client::is_retryable_recovery_error(&error) => {
                         tracing::warn!(%error, "replaying capability discovery after executor recovery");
                         let recovered =

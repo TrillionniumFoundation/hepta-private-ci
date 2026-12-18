@@ -671,6 +671,34 @@ impl MatrixDurableStore {
         if recorded_at_ms < active.claimed_at_ms {
             return Err(MatrixDurableError::Conflict);
         }
+        if kind == MatrixDispatchAttemptEventKind::PermanentlyRejected {
+            // The terminal ledger observation may belong to an older attempt.
+            // Settle only this exact recovered claim's outbox projection.
+            let updated = sqlx::query(
+                "UPDATE outbox_messages
+                 SET state = 'permanent_failure', lease_until_ms = NULL,
+                     updated_at_ms = ?, sent_event_id = NULL
+                 WHERE stable_txn_id = ? AND state = 'in_flight' AND attempts = ?",
+            )
+            .bind(to_i64(recorded_at_ms)?)
+            .bind(identity.stable_txn_id.as_str())
+            .bind(to_i64(identity.attempt)?)
+            .execute(&mut *transaction)
+            .await
+            .map_err(unavailable)?;
+            if updated.rows_affected() != 1 {
+                return Err(MatrixDurableError::Conflict);
+            }
+            self.append_change(
+                &mut transaction,
+                ChangeKind::OutboxFailed,
+                Some(&claim.record.room_id),
+                /*event_id*/ None,
+                Some(identity.stable_txn_id),
+                recorded_at_ms,
+            )
+            .await?;
+        }
         append_attempt_event_tx(
             &mut transaction,
             &identity,

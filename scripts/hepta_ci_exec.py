@@ -121,7 +121,9 @@ def execute_logged(
             with selectors.DefaultSelector() as selector:
                 selector.register(descriptor, selectors.EVENT_READ)
                 eof = False
-                while not (eof and process.poll() is not None):
+                # Reap the direct child even while a descendant retains the pipe.
+                # An unreaped, exited group leader can make Darwin killpg return EPERM.
+                while not (process.poll() is not None and eof):
                     if time.monotonic() - started >= timeout_seconds:
                         timed_out = True
                         break
