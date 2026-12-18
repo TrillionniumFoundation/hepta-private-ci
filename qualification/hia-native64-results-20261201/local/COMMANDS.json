@@ -1,0 +1,286 @@
+[
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "child_cpu_seconds": 0.001366,
+    "cwd": "/tmp/hepta-hia64-local-run-v2-d965/subject",
+    "name": "subject-head",
+    "returncode": 0,
+    "wall_seconds": 0.0018211067654192448
+  },
+  {
+    "argv": [
+      "git",
+      "diff",
+      "--exit-code"
+    ],
+    "child_cpu_seconds": 0.04325799999999999,
+    "cwd": "/tmp/hepta-hia64-local-run-v2-d965/subject",
+    "name": "subject-clean",
+    "returncode": 0,
+    "wall_seconds": 0.031707238871604204
+  },
+  {
+    "argv": [
+      "git",
+      "diff",
+      "--cached",
+      "--exit-code"
+    ],
+    "child_cpu_seconds": 0.0026319999999999955,
+    "cwd": "/tmp/hepta-hia64-local-run-v2-d965/subject",
+    "name": "subject-index-clean",
+    "returncode": 0,
+    "wall_seconds": 0.0035854256711900234
+  },
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "child_cpu_seconds": 0.0009780000000000032,
+    "cwd": "/tmp/hepta-hia64-local-run-v2-d965/reference",
+    "name": "reference-head",
+    "returncode": 0,
+    "wall_seconds": 0.0014451900497078896
+  },
+  {
+    "argv": [
+      "git",
+      "diff",
+      "--exit-code"
+    ],
+    "child_cpu_seconds": 0.006267999999999999,
+    "cwd": "/tmp/hepta-hia64-local-run-v2-d965/reference",
+    "name": "reference-clean",
+    "returncode": 0,
+    "wall_seconds": 0.007506112102419138
+  },
+  {
+    "argv": [
+      "git",
+      "diff",
+      "--cached",
+      "--exit-code"
+    ],
+    "child_cpu_seconds": 0.002200999999999998,
+    "cwd": "/tmp/hepta-hia64-local-run-v2-d965/reference",
+    "name": "reference-index-clean",
+    "returncode": 0,
+    "wall_seconds": 0.003416153136640787
+  },
+  {
+    "argv": [
+      "cargo",
+      "build",
+      "--locked",
+      "--release",
+      "-p",
+      "codex-hepta-neuron",
+      "--example",
+      "hia_q24_boundary"
+    ],
+    "child_cpu_seconds": 24.659437999999998,
+    "cwd": "/tmp/hepta-hia64-local-run-v2-d965/subject/codex-rs",
+    "name": "cargo-build",
+    "returncode": 0,
+    "wall_seconds": 14.238225948996842
+  },
+  {
+    "argv": [
+      "git",
+      "init",
+      "-q"
+    ],
+    "child_cpu_seconds": 0.0036959999999992554,
+    "cwd": "/tmp/hepta-hia64-local-run-v2-d965/execution/upstream",
+    "name": "hia-init",
+    "returncode": 0,
+    "wall_seconds": 0.032132544089108706
+  },
+  {
+    "argv": [
+      "git",
+      "remote",
+      "add",
+      "origin",
+      "https://github.com/TrillionniumFoundation/Hepta.git"
+    ],
+    "child_cpu_seconds": 0.0023669999999986757,
+    "cwd": "/tmp/hepta-hia64-local-run-v2-d965/execution/upstream",
+    "name": "hia-origin",
+    "returncode": 0,
+    "wall_seconds": 0.004259433131664991
+  },
+  {
+    "argv": [
+      "git",
+      "fetch",
+      "--depth=1",
+      "--filter=blob:none",
+      "origin",
+      "f33d8da316de8fdf27b504371f1a5310997ff548"
+    ],
+    "child_cpu_seconds": 0.06160099999999824,
+    "cwd": "/tmp/hepta-hia64-local-run-v2-d965/execution/upstream",
+    "name": "hia-fetch",
+    "returncode": 0,
+    "wall_seconds": 4.772445324808359
+  },
+  {
+    "argv": [
+      "git",
+      "sparse-checkout",
+      "init",
+      "--cone"
+    ],
+    "child_cpu_seconds": 0.0022649999999995174,
+    "cwd": "/tmp/hepta-hia64-local-run-v2-d965/execution/upstream",
+    "name": "hia-sparse-init",
+    "returncode": 0,
+    "wall_seconds": 0.01587818330153823
+  },
+  {
+    "argv": [
+      "git",
+      "sparse-checkout",
+      "set",
+      "hepta",
+      "docs"
+    ],
+    "child_cpu_seconds": 0.0013940000000007835,
+    "cwd": "/tmp/hepta-hia64-local-run-v2-d965/execution/upstream",
+    "name": "hia-sparse-set",
+    "returncode": 0,
+    "wall_seconds": 0.0015476169064640999
+  },
+  {
+    "argv": [
+      "git",
+      "checkout",
+      "--detach",
+      "FETCH_HEAD"
+    ],
+    "child_cpu_seconds": 0.16642699999999744,
+    "cwd": "/tmp/hepta-hia64-local-run-v2-d965/execution/upstream",
+    "name": "hia-checkout",
+    "returncode": 0,
+    "wall_seconds": 4.771560824941844
+  },
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "child_cpu_seconds": 0.0013759999999995998,
+    "cwd": "/tmp/hepta-hia64-local-run-v2-d965/execution/upstream",
+    "name": "hia-head",
+    "returncode": 0,
+    "wall_seconds": 0.0016547730192542076
+  },
+  {
+    "argv": [
+      "git",
+      "diff",
+      "--exit-code"
+    ],
+    "child_cpu_seconds": 0.018952000000001412,
+    "cwd": "/tmp/hepta-hia64-local-run-v2-d965/execution/upstream",
+    "name": "hia-clean",
+    "returncode": 0,
+    "wall_seconds": 0.03202634770423174
+  },
+  {
+    "argv": [
+      "git",
+      "diff",
+      "--cached",
+      "--exit-code"
+    ],
+    "child_cpu_seconds": 0.0019959999999983324,
+    "cwd": "/tmp/hepta-hia64-local-run-v2-d965/execution/upstream",
+    "name": "hia-index-clean",
+    "returncode": 0,
+    "wall_seconds": 0.0036264448426663876
+  },
+  {
+    "argv": [
+      "/tmp/hepta-hia64-local-run-v2-d965/subject/codex-rs/target/release/examples/hia_q24_boundary",
+      "/tmp/hepta-hia64-local-run-v2-d965/execution/parent/artifact.json",
+      "/tmp/hepta-hia64-local-run-v2-d965/execution/parent/REQUESTS.json",
+      "/tmp/hepta-hia64-local-run-v2-d965/execution/parent/RUST.json"
+    ],
+    "child_cpu_seconds": 0.0019399999999984985,
+    "cwd": "/tmp/hepta-hia64-local-run-v2-d965/subject/codex-rs",
+    "name": "parent-rust",
+    "returncode": 0,
+    "wall_seconds": 0.0035361680202186108
+  },
+  {
+    "argv": [
+      "/tmp/hepta-hia64-local-run-v2-d965/subject/codex-rs/target/release/examples/hia_q24_boundary",
+      "/tmp/hepta-hia64-local-run-v2-d965/execution/child/artifact.json",
+      "/tmp/hepta-hia64-local-run-v2-d965/execution/child/REQUESTS.json",
+      "/tmp/hepta-hia64-local-run-v2-d965/execution/child/RUST.json"
+    ],
+    "child_cpu_seconds": 0.0018340000000023338,
+    "cwd": "/tmp/hepta-hia64-local-run-v2-d965/subject/codex-rs",
+    "name": "child-rust",
+    "returncode": 0,
+    "wall_seconds": 0.0034888600930571556
+  },
+  {
+    "argv": [
+      "just",
+      "test",
+      "-p",
+      "codex-hepta-neuron"
+    ],
+    "child_cpu_seconds": 22.132925000000004,
+    "cwd": "/tmp/hepta-hia64-local-run-v2-d965/subject/codex-rs",
+    "name": "crate-tests",
+    "returncode": 0,
+    "wall_seconds": 11.735146600287408
+  },
+  {
+    "argv": [
+      "just",
+      "fmt"
+    ],
+    "child_cpu_seconds": 0.16602700000000237,
+    "cwd": "/tmp/hepta-hia64-local-run-v2-d965/subject/codex-rs",
+    "name": "just-fmt",
+    "returncode": 0,
+    "wall_seconds": 0.21409132005646825
+  },
+  {
+    "argv": [
+      "git",
+      "diff",
+      "--exit-code"
+    ],
+    "child_cpu_seconds": 0.04992099999999322,
+    "cwd": "/tmp/hepta-hia64-local-run-v2-d965/subject",
+    "name": "format-diff",
+    "returncode": 0,
+    "wall_seconds": 0.03263036720454693
+  },
+  {
+    "argv": [
+      "git",
+      "diff",
+      "--cached",
+      "--exit-code"
+    ],
+    "child_cpu_seconds": 0.003265000000003404,
+    "cwd": "/tmp/hepta-hia64-local-run-v2-d965/subject",
+    "name": "format-index-diff",
+    "returncode": 0,
+    "wall_seconds": 0.003858256619423628
+  }
+]
