@@ -1,4 +1,5 @@
 use super::*;
+use pretty_assertions::assert_eq;
 
 #[derive(Debug, Default)]
 struct Driver {
@@ -536,6 +537,42 @@ fn load_passes_aggregate_remaining_budget_and_cleans_up_overreport() {
     assert_eq!(worker.driver.unload_calls, 1);
     assert_eq!(worker.models.len(), 1);
     assert_eq!(worker.driver.loaded, 1);
+}
+
+#[test]
+fn single_observations_keep_the_loaded_model_residency() {
+    for (reported, expected) in [(512, 1024), (1536, 1536)] {
+        let driver = Driver {
+            run_observation: Some(DriverRunObservation {
+                terminal_observed: true,
+                succeeded: true,
+                output_digest: Some("9".repeat(64)),
+                consumed_tokens: 16,
+                observed_memory_bytes: reported,
+            }),
+            reported_feature_memory_bytes: Some(reported),
+            ..Driver::default()
+        };
+        let mut worker = InferenceWorker::new(
+            /*now_ms*/ 100,
+            "worker.memory".into(),
+            /*generation*/ 3,
+            grant(),
+            driver,
+        )
+        .expect("worker");
+        worker.load_model(/*now_ms*/ 100, manifest()).expect("load");
+        let text = worker
+            .run(/*now_ms*/ 100, "model.1", request())
+            .expect("run");
+        let feature = worker
+            .run_neuron_features(/*now_ms*/ 100, "model.1", neuron_feature_request())
+            .expect("features");
+        assert_eq!(
+            [text.observed_memory_bytes, feature.observed_memory_bytes],
+            [expected; 2]
+        );
+    }
 }
 
 #[test]

@@ -305,6 +305,7 @@ mod tests {
     use super::super::ResourceGrant;
     use super::super::WorkerRequest;
     use super::*;
+    use pretty_assertions::assert_eq;
 
     #[derive(Default)]
     struct BatchMock {
@@ -490,6 +491,28 @@ mod tests {
         assert_eq!(worker.driver.single_calls, 0);
         assert!(worker.active_requests.is_empty());
         assert_eq!(worker.models["model.v2"].active_requests, 0);
+    }
+
+    #[test]
+    fn batch_observations_keep_the_loaded_model_residency() {
+        let mut worker = worker(BatchMock {
+            reported_memory_bytes: Some(512),
+            ..BatchMock::default()
+        });
+        let results = worker
+            .run_neuron_features_batch(
+                /*now_ms*/ 100,
+                "model.v2",
+                vec![feature("request.1", 'b'), feature("request.2", 'c')],
+            )
+            .expect("batch");
+        assert_eq!(
+            results
+                .iter()
+                .map(|result| result.observed_memory_bytes)
+                .collect::<Vec<_>>(),
+            [1024, 1024]
+        );
     }
 
     #[test]
