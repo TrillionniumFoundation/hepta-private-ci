@@ -77,6 +77,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--source-commit", required=True)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--protocol", default="renewal_validation/protocol_v1.json")
     args = parser.parse_args()
     if len(args.source_commit) != 40 or any(
         c not in "0123456789abcdef" for c in args.source_commit
@@ -84,13 +85,13 @@ def main():
         raise ValueError("full source commit SHA required")
     if args.output.exists():
         raise FileExistsError("preserve earlier attempts: choose a new output filename")
-    protocol_path = ROOT / "renewal_validation/protocol_v1.json"
+    protocol_path = ROOT / args.protocol
     protocol = json.loads(protocol_path.read_text())
     sources = [
         "renewal_transport.py",
         "renewal_event_sampler.py",
         "qualify_renewal_transport.py",
-        "renewal_validation/protocol_v1.json",
+        args.protocol,
         "moving_boundary.py",
     ]
     report = {
@@ -107,6 +108,42 @@ def main():
         "all_checks_passed": False,
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
+    prior = None
+    if "prior_evidence" in protocol:
+        specification = protocol["prior_evidence"]
+        prior_path = ROOT / specification["path"]
+        if (
+            hashlib.sha256(prior_path.read_bytes()).hexdigest()
+            != specification["sha256"]
+        ):
+            raise ValueError("prior evidence identity changed")
+        prior = json.loads(prior_path.read_text())
+        same_fields = [
+            "times",
+            "initial_margin",
+            "reset_margin",
+            "drift",
+            "sigma",
+            "refractory",
+            "cutoff",
+            "cases",
+            "monte_carlo_paths_per_case",
+            "acceptance",
+            "family_alpha_mean",
+            "family_alpha_affine_histogram",
+        ]
+        if any(prior["protocol"][key] != protocol[key] for key in same_fields):
+            raise ValueError(
+                "reused evidence must keep the physical panel and acceptance criteria"
+            )
+        if (
+            prior["source_sha256"]["renewal_event_sampler.py"]
+            != report["source_sha256"]["renewal_event_sampler.py"]
+        ):
+            raise ValueError(
+                "event sampler changed; old samples cannot be silently reused"
+            )
+        report["prior_evidence"] = specification
 
     def save():
         args.output.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
@@ -125,10 +162,31 @@ def main():
         row = {"case": case, "grids": [], "checks": {}}
         report["cases"].append(row)
         accepted = {}
+        prior_case = None
+        if prior is not None:
+            prior_case = next(item for item in prior["cases"] if item["case"] == case)
+            previous = next(
+                item
+                for item in prior_case["grids"]
+                if item["intervals"] == 256
+                and item["nodes"] == 384
+                and item["status"] == "computed"
+            )
+            accepted[(256, 384)] = {
+                key: np.asarray(value) if isinstance(value, list) else value
+                for key, value in previous["result"].items()
+            }
+            row["reused_grid"] = {
+                "intervals": 256,
+                "nodes": 384,
+                "source": protocol["prior_evidence"],
+            }
         grid_specs = [
             (n, protocol["space_nodes"][0]) for n in protocol["time_intervals"]
         ]
         grid_specs.append((protocol["time_intervals"][-1], protocol["space_nodes"][1]))
+        if "additional_grids" in protocol:
+            grid_specs = [tuple(item) for item in protocol["additional_grids"]]
         for intervals, nodes in grid_specs:
             attempt = {"intervals": intervals, "nodes": nodes}
             row["grids"].append(attempt)
@@ -209,17 +267,21 @@ def main():
                     row["errors"]["affine_flux_absolute"]
                     <= limits["affine_first_hit_flux_absolute"]
                 )
-            sample = simulate_renewal(
-                times,
-                case["boundary"],
-                protocol["initial_margin"],
-                protocol["reset_margin"],
-                protocol["drift"],
-                protocol["sigma"],
-                delay,
-                paths=protocol["monte_carlo_paths_per_case"],
-                seed=case["seed"],
-            )
+            if prior_case is None:
+                sample = simulate_renewal(
+                    times,
+                    case["boundary"],
+                    protocol["initial_margin"],
+                    protocol["reset_margin"],
+                    protocol["drift"],
+                    protocol["sigma"],
+                    delay,
+                    paths=protocol["monte_carlo_paths_per_case"],
+                    seed=case["seed"],
+                )
+            else:
+                sample = prior_case["event_monte_carlo"]
+                row["sample_reused_from_prior"] = protocol["prior_evidence"]
             row["event_monte_carlo"] = sample
             radius = sample["pathwise_event_bound"] * math.sqrt(
                 math.log(2 * total_cases / protocol["family_alpha_mean"])
