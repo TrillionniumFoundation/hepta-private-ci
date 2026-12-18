@@ -1,0 +1,55 @@
+{
+  "schema": "muni-public8-bounded-acquisition-freeze-v1",
+  "status": "Prepared and syntax/binding verified only; H request not dispatched.",
+  "parent_commit": "1f3bb0c39d38372d5db10408da483a5927888515",
+  "syntax_ok": true,
+  "source_sha256": "ab7e2a1858387188b95ae145c82537d10d5591bf3a7005997b6575f4874ffa52",
+  "manifest_sha256": "110bd3c1c5b38be4c0d5b442cf505e42d942025d22adc4600f9dddece0f52387",
+  "request_sha256": "897badd35da05ff23711e715b29d391f31fecc91db1022145ae58a0b45c0af0c",
+  "source_git_blob": "f30a7d67d6ee2a5428fa099e21c073d5aba7a950",
+  "manifest_git_blob": "cba1d351c7dc6433596f774ea05888108f94700f",
+  "request_git_blob": "95bbe136a1eb87987797920445bc141a65b1fe48",
+  "source_bytes": 9995,
+  "manifest_bytes": 9206,
+  "request_bytes": 20966,
+  "exact_request_source_manifest_equal": true,
+  "network_or_source_execution": false,
+  "source_lines": 189,
+  "request_key": "ndu81f0-public8-cba1d351-20261218-v1",
+  "request_host": "desktop",
+  "destination": "/home/qian-qi/HeptaRuntimeTasks/ndu-public8-cba1d351-20261218-v1",
+  "limits": {
+    "outer_seconds": 150,
+    "network_alarm_seconds": 120,
+    "validation_and_internal_work_deadline_seconds": 140,
+    "memory_max_bytes": 1073741824,
+    "cpu_quota_percent": 100,
+    "nice": 15
+  },
+  "request_at_most": 8,
+  "redirects": 0,
+  "retries": 0,
+  "declared_per_image_bytes_max": 8388608,
+  "declared_total_image_bytes_max": 33554432,
+  "neural_forward_calls": 0,
+  "checks_before_namespace_creation": [
+    "Exact source and manifest Git blob binding",
+    "Original isolated venv and package versions",
+    "Frozen old source/metadata SHA256",
+    "Actual cgroup memory/CPU, nice, isolated and bytecode flags"
+  ],
+  "checks_after_download": [
+    "Exact raw image SHA256 before Pillow decode",
+    "One PNG/JPEG frame and frozen image geometry",
+    "8 megapixel maximum",
+    "Original official CLIP preprocessing and its source hashes",
+    "No old/new exact decoded RGB duplicates",
+    "No old/new exact official 224x224 preprocessed duplicates"
+  ],
+  "failure_policy": "Stop at first failure; preserve partial named files and receipt; no new namespace or silent retry. Pre-namespace failures remain in H native stdout/stderr.",
+  "scope": "Asset acquisition and deterministic image preprocessing only. No CLIP/model forward, no scientific method run, no credential files or new license acceptance.",
+  "prior_transport_evidence": {
+    "git_blob": "51c9300cd19eb092f1cfc7501b0452948d0272de",
+    "fact": "The original eight fixed GitLab image requests completed with 200 and zero redirects on this already used desktop transport; not a guarantee of future availability."
+  }
+}

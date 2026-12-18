@@ -1,0 +1,206 @@
+{
+  "schema": "muni-new-public-content8-candidate-v1",
+  "status": "metadata-only freeze; raw media acquisition not yet executed",
+  "selection_rule": "Fixed eight new-to-this-study photographic/microscopy content items with explicit upstream provenance; no selection using new model outputs.",
+  "content_scope": "Deliberately heterogeneous images: photographic textures, objects, wildlife and scientific microscopy. Not an iid natural-photo population, training-data-disjoint benchmark or generalization proof.",
+  "new_outputs_observed_before_freeze": false,
+  "registry": {
+    "repository": "scikit-image/scikit-image",
+    "commit": "9d3d93d2c739288b0fa16c6505c79c5d954ec676",
+    "path": "src/_skimage2/data/_registry.py",
+    "git_blob": "017d268bc4b9f07cc9bb82318e9f0bee961871cd"
+  },
+  "provenance": {
+    "repository": "scikit-image/scikit-image",
+    "commit": "9d3d93d2c739288b0fa16c6505c79c5d954ec676",
+    "path": "src/_skimage2/data/_fetchers.py",
+    "git_blob": "727cb25ce4d3169f17a72bd8e24464a161f6b88a",
+    "license_git_blob": "710ea3c93015813ea401bebbfd85073a2c6ecdfc"
+  },
+  "images": [
+    {
+      "name": "brick.png",
+      "sha256": "7966caf324f6ba843118d98f7a07746d22f6a343430add0233eca5f6eaaa8fcf",
+      "url": "https://gitlab.com/scikit-image/data/-/raw/5c090b56df3988d988ff97928e2ef2d2cbe38e1b/brick.png",
+      "description": "Brick-wall texture",
+      "expected_height_width": [
+        512,
+        512
+      ],
+      "origin": "CC0Textures Bricks25",
+      "terms_statement": "CC0",
+      "metadata_content_exclusion": "Physical texture photograph; distinct source from the old grass image.",
+      "source_function": "brick"
+    },
+    {
+      "name": "cell.png",
+      "sha256": "8d23a7fb81f7cc877cd09f330357fc7f595651306e84e17252f6e0a1b3f61515",
+      "url": "https://gitlab.com/scikit-image/data/-/raw/5c090b56df3988d988ff97928e2ef2d2cbe38e1b/cell.png",
+      "description": "A cell floating in saline",
+      "expected_height_width": [
+        660,
+        550
+      ],
+      "origin": "Muller et al., Optics Express 2018, DOI 10.1364/OE.26.010729",
+      "terms_statement": "CC0 public-domain dedication",
+      "metadata_content_exclusion": "Quantitative phase microscopy from a digital hologram; no counterpart in the old eight.",
+      "source_function": "cell"
+    },
+    {
+      "name": "coins.png",
+      "sha256": "f8d773fc9cfa6f4d8e5942dc34d0a0788fcaed2a4fefbbed0aef5398d7ef4cba",
+      "url": "https://gitlab.com/scikit-image/data/-/raw/5c090b56df3988d988ff97928e2ef2d2cbe38e1b/coins.png",
+      "description": "Greek coins from Pompeii",
+      "expected_height_width": [
+        303,
+        384
+      ],
+      "origin": "Brooklyn Museum Collection image 51611",
+      "terms_statement": "No known copyright restrictions (wording of the pinned source)",
+      "metadata_content_exclusion": "Coin photograph; old clock/coffee pictures have different objects and sources.",
+      "source_function": "coins"
+    },
+    {
+      "name": "eagle.png",
+      "sha256": "928f1bbe7403b533265f56db3a6b07c835dfa8e2513f5c5075ca2f1960f6179e",
+      "url": "https://gitlab.com/scikit-image/data/-/raw/1e4f62ac31ba4553d176d4473a5967ad1b076d62/eagle.png",
+      "description": "Golden eagle",
+      "expected_height_width": [
+        2019,
+        1826
+      ],
+      "origin": "Dayane Machado",
+      "terms_statement": "CC0 by the photographer",
+      "metadata_content_exclusion": "Eagle photograph; distinct photographer and scene from old Chelsea the cat.",
+      "source_function": "eagle"
+    },
+    {
+      "name": "gravel.png",
+      "sha256": "c48615b451bf1e606fbd72c0aa9f8cc0f068ab7111ef7d93bb9b0f2586440c12",
+      "url": "https://gitlab.com/scikit-image/data/-/raw/5c090b56df3988d988ff97928e2ef2d2cbe38e1b/gravel.png",
+      "description": "Gravel texture",
+      "expected_height_width": [
+        512,
+        512
+      ],
+      "origin": "CC0Textures Gravel04",
+      "terms_statement": "CC0",
+      "metadata_content_exclusion": "Distinct physical material and original asset from Bricks25 and the old DeviantArt Grass-01.",
+      "source_function": "gravel"
+    },
+    {
+      "name": "ihc.png",
+      "sha256": "f8dd1aa387ddd1f49d8ad13b50921b237df8e9b262606d258770687b0ef93cef",
+      "url": "https://gitlab.com/scikit-image/data/-/raw/5c090b56df3988d988ff97928e2ef2d2cbe38e1b/ihc.png",
+      "description": "FHL2-stained colonic glands",
+      "expected_height_width": [
+        512,
+        512
+      ],
+      "origin": "Center for Microscopy And Molecular Imaging",
+      "terms_statement": "No known copyright restrictions (wording of the pinned source)",
+      "metadata_content_exclusion": "Colon microscopy; distinct tissue and acquisition source from cell, retina and skin.",
+      "source_function": "immunohistochemistry"
+    },
+    {
+      "name": "retina.jpg",
+      "sha256": "38a07f36f27f095e818aea7b96d34202c05176d30253c66733f2e00379e9e0e6",
+      "url": "https://gitlab.com/scikit-image/data/-/raw/5c090b56df3988d988ff97928e2ef2d2cbe38e1b/retina.jpg",
+      "description": "Human retina photograph",
+      "expected_height_width": [
+        1411,
+        1411
+      ],
+      "origin": "Mikael Haggstrom; Wikimedia Fundus photograph of normal left eye",
+      "terms_statement": "CC0 1.0 public-domain dedication",
+      "metadata_content_exclusion": "Retinal photograph; not the scikit-image microaneurysms crop, which is not selected.",
+      "source_function": "retina"
+    },
+    {
+      "name": "skin.jpg",
+      "sha256": "8759fe080509712163453f4b17106582b8513e73b0788d80160abf840e272075",
+      "url": "https://gitlab.com/scikit-image/data/-/raw/2cdc5ce89b334d28f06a58c9f0ca21aa6992a5ba/Normal_Epidermis_and_Dermis_with_Intradermal_Nevus_10x.JPG",
+      "description": "Dermis and epidermis microscopy",
+      "expected_height_width": [
+        960,
+        1280
+      ],
+      "origin": "Kilbad; Wikimedia Normal Epidermis and Dermis with Intradermal Nevus 10x",
+      "terms_statement": "Public domain by author",
+      "metadata_content_exclusion": "Skin histology; distinct tissue and photographer from colonic IHC.",
+      "source_function": "skin"
+    }
+  ],
+  "excluded_original_images": [
+    {
+      "name": "astronaut.png",
+      "sha256": "88431cd9653ccd539741b555fb0a46b61558b301d4110412b5bc28b5e3ea6cb5",
+      "origin": "NASA Eileen Collins portrait"
+    },
+    {
+      "name": "camera.png",
+      "sha256": "b0793d2adda0fa6ae899c03989482bff9a42d3d5690fc7e3648f2795d730c23a",
+      "origin": "Lav Varshney camera photograph"
+    },
+    {
+      "name": "chelsea.png",
+      "sha256": "596aa1e7cb875eb79f437e310381d26b338a81c2da23439704a73c4651e8c4bb",
+      "origin": "Stefan van der Walt Chelsea cat photograph"
+    },
+    {
+      "name": "clock_motion.png",
+      "sha256": "f029226b28b642e80113d86622e9b215ee067a0966feaf5e60604a1e05733955",
+      "origin": "Stefan van der Walt motion-blurred wall-clock photograph"
+    },
+    {
+      "name": "coffee.png",
+      "sha256": "cc02f8ca188b167c775a7101b5d767d1e71792cf762c33d6fa15a4599b5a8de7",
+      "origin": "Rachel Michetti, Pikolo Espresso Bar coffee cup"
+    },
+    {
+      "name": "grass.png",
+      "sha256": "b6b6022426b38936c43a4ac09635cd78af074e90f42ffa8227ac8b7452d39f89",
+      "origin": "DeviantArt linolafett Grass-01-434853879"
+    },
+    {
+      "name": "hubble_deep_field.jpg",
+      "sha256": "3a19c5dd8a927a9334bb1229a6d63711b1c0c767fb27e2286e7c84a3e2c2f5f4",
+      "origin": "NASA Hubble eXtreme Deep Field, HubbleSite release2012/37"
+    },
+    {
+      "name": "rocket.jpg",
+      "sha256": "c2dd0de7c538df8d111e479619b129464d0269d0ae5fd18ca91d33a7fdfea95c",
+      "origin": "SpaceX DSCOVR Falcon9 launch, Flickr16511594820"
+    }
+  ],
+  "original_metadata_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/science/image_metadata.json",
+  "original_metadata_sha256": "68e0be102cea21aa5879f5bf5e658f3b282d0d03fed19cc0a55b09ef5082f2cc",
+  "caps": {
+    "network_seconds": 120,
+    "outer_seconds": 150,
+    "per_image_bytes": 8388608,
+    "total_image_bytes": 33554432,
+    "max_pixels": 8000000
+  },
+  "actual_total_bytes": null,
+  "byte_count_scope": "32 MiB is a hard prospective cap, not a measured total; media have not yet been requested.",
+  "acquisition_policy": {
+    "request_count": 8,
+    "automatic_retry": false,
+    "credentials": false,
+    "license_acceptance": false,
+    "allow_redirects": false,
+    "allowed_host": "gitlab.com",
+    "successful_hash_required_before_decode": true,
+    "output_directory_create_only": true,
+    "old_asset_roots_read_only": true
+  },
+  "post_acquisition_gates": [
+    "All eight exact raw SHA256 values match frozen upstream registry",
+    "Declared geometry and one PNG/JPEG frame each",
+    "No decoded-RGB SHA duplicate within new8 or against old8 original metadata",
+    "No official224x224 preprocessing SHA duplicate within new8 or against old8 before any generator output",
+    "Manual/source provenance review continues to reject changed-name, crop, recolor or same-scene substitutes"
+  ],
+  "remaining_science_freeze": "Original three-method same16NFE plan must be bound to newly measured image/CLIP/context/noise evidence and a new exact scientific request."
+}

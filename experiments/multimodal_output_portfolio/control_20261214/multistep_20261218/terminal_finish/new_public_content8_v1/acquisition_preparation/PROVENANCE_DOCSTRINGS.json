@@ -1,0 +1,42 @@
+{
+  "schema": "selected-image-upstream-provenance-v1",
+  "source_repository": "scikit-image/scikit-image",
+  "source_commit": "9d3d93d2c739288b0fa16c6505c79c5d954ec676",
+  "source_path": "src/_skimage2/data/_fetchers.py",
+  "source_git_blob": "727cb25ce4d3169f17a72bd8e24464a161f6b88a",
+  "scope": "Only each selected image function's first documentation string; no source code execution or image download.",
+  "images": {
+    "brick.png": {
+      "function": "brick",
+      "docstring": "Brick wall.\n\n    Returns\n    -------\n    brick : ndarray of shape (512, 512) and dtype uint8\n        A small section of a brick wall.\n\n    Notes\n    -----\n    The original image was downloaded from\n    `CC0Textures <https://cc0textures.com/view.php?tex=Bricks25>`_ and licensed\n    under the Creative Commons CC0 License.\n\n    A perspective transform was then applied to the image, prior to\n    rotating it by 90 degrees, cropping and scaling it to obtain the final\n    image.\n    "
+    },
+    "cell.png": {
+      "function": "cell",
+      "docstring": "Cell floating in saline.\n\n    This is a quantitative phase image retrieved from a digital hologram using\n    the Python library ``qpformat``. The image shows a cell with high phase\n    value, above the background phase.\n\n    Because of a banding pattern artifact in the background, this image is a\n    good test of thresholding algorithms. The pixel spacing is 0.107 µm.\n\n    These data were part of a comparison between several refractive index\n    retrieval techniques for spherical objects as part of [1]_.\n\n    This image is CC0, dedicated to the public domain. You may copy, modify, or\n    distribute it without asking permission.\n\n    Returns\n    -------\n    cell : ndarray of shape (660, 550) and dtype uint8\n        Image of a cell.\n\n    References\n    ----------\n    .. [1] Paul Müller, Mirjam Schürmann, Salvatore Girardo, Gheorghe Cojoc,\n           and Jochen Guck. \"Accurate evaluation of size and refractive index\n           for spherical objects in quantitative phase imaging.\" Optics Express\n           26(8): 10729-10743 (2018). :DOI:`10.1364/OE.26.010729`\n    "
+    },
+    "coins.png": {
+      "function": "coins",
+      "docstring": "Greek coins from Pompeii.\n\n    This image shows several coins outlined against a gray background.\n    It is especially useful in, e.g. segmentation tests, where\n    individual objects need to be identified against a background.\n    The background shares enough grey levels with the coins that a\n    simple segmentation is not sufficient.\n\n    Notes\n    -----\n    This image was downloaded from the\n    `Brooklyn Museum Collection\n    <https://www.brooklynmuseum.org/opencollection/archives/image/51611>`__.\n\n    No known copyright restrictions.\n\n    Returns\n    -------\n    coins : ndarray of shape (303, 384) and dtype uint8\n        Coins image.\n    "
+    },
+    "eagle.png": {
+      "function": "eagle",
+      "docstring": "A golden eagle.\n\n    Suitable for examples on segmentation, Hough transforms, and corner\n    detection.\n\n    Notes\n    -----\n    No copyright restrictions. CC0 by the photographer (Dayane Machado).\n\n    Returns\n    -------\n    eagle : ndarray of shape (2019, 1826) and dtype uint8\n        Eagle image.\n    "
+    },
+    "gravel.png": {
+      "function": "gravel",
+      "docstring": "Gravel\n\n    Returns\n    -------\n    gravel : ndarray of shape (512, 512) and dtype uint8\n        Grayscale gravel sample.\n\n    Notes\n    -----\n    The original image was downloaded from\n    `CC0Textures <https://cc0textures.com/view.php?tex=Gravel04>`__ and\n    licensed under the Creative Commons CC0 License.\n\n    The downloaded image was then rescaled to ``(1024, 1024)``, then the\n    top left ``(512, 512)`` pixel region  was cropped prior to converting the\n    image to grayscale and uint8 data type. The result was saved using the\n    PNG format.\n    "
+    },
+    "ihc.png": {
+      "function": "immunohistochemistry",
+      "docstring": "Immunohistochemical (IHC) staining with hematoxylin counterstaining.\n\n    This picture shows colonic glands where the IHC expression of FHL2 protein\n    is revealed with DAB. Hematoxylin counterstaining is applied to enhance the\n    negative parts of the tissue.\n\n    This image was acquired at the Center for Microscopy And Molecular Imaging\n    (CMMI).\n\n    No known copyright restrictions.\n\n    Returns\n    -------\n    immunohistochemistry : (512, 512, 3) uint8 ndarray\n        Immunohistochemistry image.\n    "
+    },
+    "retina.jpg": {
+      "function": "retina",
+      "docstring": "Human retina.\n\n    This image of a retina is useful for demonstrations requiring circular\n    images.\n\n    Notes\n    -----\n    This image was downloaded from\n    `wikimedia <https://commons.wikimedia.org/wiki/File:Fundus_photograph_of_normal_left_eye.jpg>`.\n    This file is made available under the Creative Commons CC0 1.0 Universal\n    Public Domain Dedication.\n\n    References\n    ----------\n    .. [1] Häggström, Mikael (2014). \"Medical gallery of Mikael Häggström 2014\".\n           WikiJournal of Medicine 1 (2). :DOI:`10.15347/wjm/2014.008`.\n           ISSN 2002-4436. Public Domain\n\n    Returns\n    -------\n    retina : ndarray of shape (1411, 1411, 3) and dtype uint8\n        Retina image in RGB.\n    "
+    },
+    "skin.jpg": {
+      "function": "skin",
+      "docstring": "Microscopy image of dermis and epidermis (skin layers).\n\n    Hematoxylin and eosin stained slide at 10x of normal epidermis and dermis\n    with a benign intradermal nevus.\n\n    Notes\n    -----\n    This image requires an Internet connection the first time it is called,\n    and to have the ``pooch`` package installed, in order to fetch the image\n    file from the scikit-image datasets repository.\n\n    The source of this image is\n    https://en.wikipedia.org/wiki/File:Normal_Epidermis_and_Dermis_with_Intradermal_Nevus_10x.JPG\n\n    The image was released in the public domain by its author Kilbad.\n\n    Returns\n    -------\n    skin : ndarray of shape (960, 1280, 3) and dtype uint8\n        RGB image.\n    "
+    }
+  }
+}
