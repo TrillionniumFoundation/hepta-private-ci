@@ -35,6 +35,10 @@ mod owner_pool;
 #[path = "sqlite_pool_tests.rs"]
 mod pool_tests;
 
+#[cfg(test)]
+#[path = "sqlite_lifetime_tests.rs"]
+mod lifetime_tests;
+
 fn durable_evidence_url_options(database_url: &str) -> Result<SqliteConnectOptions, Error> {
     Ok(SqliteConnectOptions::from_str(database_url)?
         .foreign_keys(true)
