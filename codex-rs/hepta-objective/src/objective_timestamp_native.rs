@@ -35,7 +35,9 @@ fn decode_reply(
     let mut words = [0_u64; 4];
     for (word, bytes) in words.iter_mut().zip(output.chunks_exact(8)) {
         *word = u64::from_le_bytes(
-            bytes.try_into().map_err(|_| ObjectiveError::NativeBoundary)?,
+            bytes
+                .try_into()
+                .map_err(|_| ObjectiveError::NativeBoundary)?,
         );
     }
     if words[0] != PROTOCOL || words[2] != original_length {

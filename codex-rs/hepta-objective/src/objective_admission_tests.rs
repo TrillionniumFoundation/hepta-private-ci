@@ -560,7 +560,10 @@ fn timestamp_admission_keeps_observation_clock_and_deadline_error_order() {
     envelope.observed_at = "2100-02-29T10:00:00Z".to_string();
     let error = admit_objective_v1(&envelope, &profile, &context)
         .expect_err("observation precedes clock and deadline errors");
-    assert_eq!(error, ObjectiveAdmissionError::InvalidTimestamp("observedAt"));
+    assert_eq!(
+        error,
+        ObjectiveAdmissionError::InvalidTimestamp("observedAt")
+    );
     assert_eq!(error.code(), "OBJ-E001");
 
     envelope.observed_at = "2026-09-08T10:00:00Z".to_string();

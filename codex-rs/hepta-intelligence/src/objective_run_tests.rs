@@ -620,7 +620,11 @@ fn invalid_utc_timestamps_leave_the_destination_journal_unchanged() {
         ("2100-02-29T10:00:00Z", "2026-09-08T10:05:00Z", "observedAt"),
         ("2026-09-08T10:00:60Z", "2026-09-08T10:05:00Z", "observedAt"),
         ("2026-09-08T10:00:00Z", "2100-02-29T10:05:00Z", "deadline"),
-        ("2026-09-08T10:00:00Z", "2026-09-08T10:05:00.1234567Z", "deadline"),
+        (
+            "2026-09-08T10:00:00Z",
+            "2026-09-08T10:05:00.1234567Z",
+            "deadline",
+        ),
     ]
     .into_iter()
     .enumerate()
@@ -646,7 +650,12 @@ fn invalid_utc_timestamps_leave_the_destination_journal_unchanged() {
         );
         pretty_assertions::assert_eq!(error.code(), "OBJ-E001");
         assert!(journal.records().expect("records").is_empty());
-        assert!(journal.get_conflict(&id(&run)).expect("conflict query").is_none());
+        assert!(
+            journal
+                .get_conflict(&id(&run))
+                .expect("conflict query")
+                .is_none()
+        );
         pretty_assertions::assert_eq!(
             fs::read(fixture.root.join("run-start")).expect("rejected journal bytes"),
             before
@@ -680,6 +689,11 @@ fn invalid_utc_timestamps_leave_the_destination_journal_unchanged() {
     for index in 0..4 {
         let run = id(&format!("invalid-timestamp-{index}"));
         assert!(reopened.get(&run).expect("rejected run query").is_none());
-        assert!(reopened.get_conflict(&run).expect("rejected conflict query").is_none());
+        assert!(
+            reopened
+                .get_conflict(&run)
+                .expect("rejected conflict query")
+                .is_none()
+        );
     }
 }
