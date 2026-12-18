@@ -1,0 +1,209 @@
+{
+  "schema": "hepta.terminal-attempt-settlement.actions.exact-text-delta.v1",
+  "old_helper": {
+    "git_blob": "4465495754912bb02e97d955691465f0600c58b6",
+    "bytes": 30625,
+    "sha256": "5d8b8d4f040f6438005b1cc7d27d00989e6897a392b3e992e4b1dede3ca5fa33"
+  },
+  "old_workflow": {
+    "git_blob": "effe7f0f4e00f0afb3732b0f427280df1867e559",
+    "bytes": 4741,
+    "sha256": "55008e1f2e96c7497fcbdaea06e1fb52d7b8fcc9624b4660000c799c91a60be9"
+  },
+  "new_helper": {
+    "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/terminal_attempt_settlement_actions_v1/run_terminal_attempt_settlement_ci.py",
+    "git_blob": "c68890ff41ecc7ae0737cdaff7394809f94fdf04",
+    "bytes": 27359,
+    "sha256": "55379c23d0d164f337336c4152ff455f088d12ed86b101fd2bd0bc19539e20a4",
+    "lines": 376
+  },
+  "new_workflow": {
+    "path": ".github/workflows/ndu-terminal-attempt-settlement-engineering-v1.yml",
+    "git_blob": "8c4306a9825c8dcbbb1a700f7d70698ec814c080",
+    "bytes": 4804,
+    "sha256": "51921a3cb512361ea8bef3200633b342ffedeadddd3eaa09a769fcdefbb39de4",
+    "lines": 114
+  },
+  "helper_replacements": [
+    {
+      "before": "\"\"\"Fixed-source codex build -> owner tests -> scoped fix -> format.\"\"\"",
+      "after": "\"\"\"Fixed-source codex build -> whole Agentd tests -> scoped fix -> format.\"\"\""
+    },
+    {
+      "before": "SOURCE = \"8c4bc467385f24206fce64d2c05f9e4b4758f16b\"\nTREE = \"14ce29df470d5c07352d0cdb875ffe1744d0fd5b\"\nBASE = \"2bc2d45fb1d138c76a51160e2e8d8b911242f66b\"\nGATE = \"experiments/multimodal_output_portfolio/control/continuation_20261217/terminal_table_update_actions_v2\"\nWORKFLOW = \".github/workflows/ndu-terminal-table-update-engineering-v2.yml\"",
+      "after": "SOURCE = \"aeea160d0d9070dc733fea2496d15cb8d928bbb7\"\nTREE = \"8f54a4775a308bfee311f58c44e4ef1d1e839ec8\"\nBASE = \"856d7e28dbc5bc5a542535f05688f4f2808e360e\"\nGATE = \"experiments/multimodal_output_portfolio/control/continuation_20261217/terminal_attempt_settlement_actions_v1\"\nWORKFLOW = \".github/workflows/ndu-terminal-attempt-settlement-engineering-v1.yml\""
+    },
+    {
+      "before": "CRATES = (\"codex-rs/hepta-bellman-operator/\", \"codex-rs/hepta-agentd/\")\nREQUIRED_TESTS = (\n    \"actual_owner_pairs_survive_reverse_outcome_order_and_change_risk_ranking\",\n    \"new_rows_do_not_enter_old_cut_but_real_correction_invalidates_fit_and_use\",\n    \"action_coverage_and_original_unit_raw_bounds_are_not_weakened\",\n    \"actual_freeze_units_and_new_fit_use_clocks_cancellation_and_support_are_enforced\",\n    \"distinct_process_load_changes_prediction_and_rolls_back_without_retraining\",\n    \"actual_owner_numeric_reference_binding_has_exact_counts_and_input_words\",\n    \"numeric_observation_preserves_owner_correction_and_work_admission\",\n    \"controlled_owner_fit_preserves_actual_artifact_and_ledger\",\n    \"controlled_owner_fit_rejects_short_budget_and_cancelled_control\",\n    \"controlled_owner_fit_rejects_changed_owner_evidence_and_old_time\",\n    \"observed_owner_fit_records_success_without_inventing_memory\",\n    \"observed_owner_fit_retains_partial_units_and_original_missing_cell_error\",\n    \"observed_owner_fit_does_not_count_an_unfinished_cell\",\n    \"observed_owner_fit_reports_zero_completed_units_for_preflight_failures\",\n)\nAGENTD_REQUIRED = (\n    \"native_original_sink_to_bound_training_publication_load_and_current_use\",\n    \"reported_process_budget_counts_old_peak_and_rejects_missing_or_regressed_observation\",\n    \"status_parser_refuses_ambiguous_units_identity_overflow_and_missing_fields\",\n)\nPIN_COUNT = 68\nCHANGED_RUST_COUNT = 26\nSOURCE_BASE_DISTANCE = 14\n",
+      "after": "CRATES = (\"codex-rs/hepta-agentd/\",)\nAGENTD_REQUIRED = (\n    \"native_original_sink_to_bound_training_publication_load_and_current_use\",\n    \"reported_process_budget_counts_old_peak_and_rejects_missing_or_regressed_observation\",\n    \"status_parser_refuses_ambiguous_units_identity_overflow_and_missing_fields\",\n    \"final_is_read_back_without_a_new_fit_or_write\",\n    \"started_without_final_remains_unknown_and_consumes_no_automatic_retry\",\n    \"partial_suffix_is_preserved_and_does_not_prove_an_absent_attempt_unexecuted\",\n    \"missing_witnessed_history_or_wrong_owner_never_becomes_a_new_store\",\n    \"completed_unwitnessed_final_is_read_only_and_never_claims_ack\",\n    \"eight_attempts_reserve_a_final_record_and_fail_closed_at_capacity\",\n    \"native_terminal_attempt_success_cancel_partial_and_read_only_recovery\",\n    \"native_config_attaches_durable_training_storage_without_an_extra_opt_in\",\n    \"native_config_recovers_attempt_history_and_rejects_missing_history_after_running\",\n)\nPIN_COUNT = 78\nCHANGED_RUST_COUNT = 16\nSOURCE_BASE_DISTANCE = 2\n"
+    },
+    {
+      "before": "\"schema\": \"hepta.terminal-table-update.actions.v2\"",
+      "after": "\"schema\": \"hepta.terminal-attempt-settlement.actions.v1\""
+    },
+    {
+      "before": "\"gate_passed\": False, \"numeric_observations_retained\": False, \"production_authority\": False",
+      "after": "\"gate_passed\": False, \"production_authority\": False"
+    },
+    {
+      "before": "        bellman = [c for c in cases if c.get(\"classname\") == \"codex-hepta-bellman-operator\"]\n        agentd = [c for c in cases if c.get(\"classname\") == \"codex-hepta-agentd\"]\n        need(len(bellman) == 68 and agentd, \"68 complete Bellman tests and actual Agentd unit results\")\n        selected = {}\n        for binary, names in ((\"codex-hepta-bellman-operator\", REQUIRED_TESTS),\n                              (\"codex-hepta-agentd\", AGENTD_REQUIRED)):\n            for name in names:\n                matches = [c for c in cases if c.get(\"classname\") == binary and c.get(\"name\", \"\").split(\"::\")[-1] == name]\n                need(len(matches) == 1, \"unique required test \" + binary + \"::\" + name)\n                selected[binary + \"::\" + name] = dict(matches[0].attrib)",
+      "after": "        agentd = [c for c in cases if c.get(\"classname\") == \"codex-hepta-agentd\"]\n        need(agentd, \"actual whole Agentd unit results; count is observed, not assumed\")\n        selected = {}\n        binary = \"codex-hepta-agentd\"\n        for name in AGENTD_REQUIRED:\n            matches = [c for c in cases if c.get(\"classname\") == binary and c.get(\"name\", \"\").split(\"::\")[-1] == name]\n            need(len(matches) == 1, \"unique required test \" + binary + \"::\" + name)\n            selected[binary + \"::\" + name] = dict(matches[0].attrib)"
+    },
+    {
+      "before": "    def retain_numeric():\n        marker = b\"HEPTA_OWNER_NUMERIC_V1 \"\n        payloads, locations, observed = [], [], set()\n        expected = {(eta, action) for eta in (\"3f50000000000000\", \"3fe6666666666666\", \"4030000000000000\")\n                    for action in (\"72656164\", \"6162737461696e\")}\n        for stream in (\"stdout\", \"stderr\"):\n            relative = report[\"phases\"][\"just_test\"][stream][\"path\"]\n            raw = (out / relative).read_bytes()\n            offset = 0\n            for number, line in enumerate(raw.splitlines(keepends=True), 1):\n                index = line.find(marker)\n                if index >= 0:\n                    payload = line[index + len(marker):].rstrip(b\"\\r\\n\")\n                    need(len(payloads) < 6 and len(payload) <= 64 * 1024, \"six bounded original numeric observations\")\n                    value = json.loads(payload)\n                    need(value.get(\"schema\") == \"owner-terminal-rust-numeric-observation-v1\" and value.get(\"fixture_only\") is True,\n                         \"original owner numeric schema\")\n                    key = (value[\"estimate\"][\"eta_f64_bits\"], value[\"source\"][\"action_id_hex\"])\n                    need(key in expected and key not in observed, \"unique fixed eta/action observation\")\n                    original_input = bytes.fromhex(value[\"input_json_hex\"])\n                    need(hashlib.sha256(original_input).hexdigest() == value[\"input_sha256\"], \"original numeric input bytes\")\n                    observed.add(key)\n                    payloads.append(payload + b\"\\n\")\n                    locations.append({\"origin\": relative, \"line\": number, \"marker_byte_offset\": offset + index,\n                                      \"raw_line\": identity(line), \"extracted_json\": identity(payload)})\n                offset += len(line)\n        need(observed == expected and len(payloads) == 6, \"complete six observation set\")\n        complete = b\"\".join(payloads)\n        save(\"numeric_observations.jsonl\", complete)\n        save_json(\"numeric_observation_locations.json\", locations)\n        report[\"numeric_observations\"] = {**identity(complete), \"rows\": 6,\n                                           \"source\": \"one actual just_test stdout/stderr\", \"strict_interval_checked\": False,\n                                           \"production_numeric_bound_modified\": False}\n        report[\"numeric_observations_retained\"] = True\n\n",
+      "after": ""
+    },
+    {
+      "before": "cfg[\"schema\"] == \"hepta.terminal-table-update.actions.run.v2\"",
+      "after": "cfg[\"schema\"] == \"hepta.terminal-attempt-settlement.actions.run.v1\""
+    },
+    {
+      "before": "{GATE + \"/run_terminal_table_update_ci.py\", WORKFLOW}",
+      "after": "{GATE + \"/run_terminal_attempt_settlement_ci.py\", WORKFLOW}"
+    },
+    {
+      "before": "engineering / GATE / \"run_terminal_table_update_ci.py\"",
+      "after": "engineering / GATE / \"run_terminal_attempt_settlement_ci.py\""
+    },
+    {
+      "before": "[tools[\"just\"], \"test\", \"--locked\", \"-p\", \"codex-hepta-bellman-operator\", \"-p\", \"codex-hepta-agentd\", \"--success-output\", \"immediate\"]",
+      "after": "[tools[\"just\"], \"test\", \"--locked\", \"-p\", \"codex-hepta-agentd\", \"--success-output\", \"immediate\"]"
+    },
+    {
+      "before": "\"tests preserved the fixed two-crate source\"",
+      "after": "\"tests preserved the fixed whole Agentd source\""
+    },
+    {
+      "before": "        retain_junit()\n        retain_numeric()\n",
+      "after": "        retain_junit()\n"
+    },
+    {
+      "before": "[tools[\"just\"], \"fix\", \"-p\", \"codex-hepta-bellman-operator\", \"-p\", \"codex-hepta-agentd\"]",
+      "after": "[tools[\"just\"], \"fix\", \"-p\", \"codex-hepta-agentd\"]"
+    },
+    {
+      "before": "\"fix changes limited to the two declared crate Rust sources\"",
+      "after": "\"fix changes limited to the declared Agentd crate Rust sources\""
+    },
+    {
+      "before": "\"format changes limited to the two declared crate Rust sources\"",
+      "after": "\"format changes limited to the declared Agentd crate Rust sources\""
+    },
+    {
+      "before": "\"final_capture_complete\", \"allowed_fix_scope\", \"numeric_observations_retained\"",
+      "after": "\"final_capture_complete\", \"allowed_fix_scope\""
+    },
+    {
+      "before": "(\"execution_receipt.json\", \"junit.xml\", \"numeric_observations.jsonl\", \"numeric_observation_locations.json\")",
+      "after": "(\"execution_receipt.json\", \"junit.xml\")"
+    },
+    {
+      "before": "\"original source, stages, logs, JUnit and numeric observations; excludes this manifest, work directory and outer workflow metadata\"",
+      "after": "\"original source, stages, logs and JUnit; excludes this manifest, work directory and outer workflow metadata\""
+    }
+  ],
+  "workflow_replacements": [
+    {
+      "before": "NDU private terminal table fixed CLI test fix and format v2",
+      "after": "NDU terminal attempt whole Agentd CLI test fix and format v1",
+      "occurrences": 1
+    },
+    {
+      "before": "terminal_table_update_actions_v2",
+      "after": "terminal_attempt_settlement_actions_v1",
+      "occurrences": 3
+    },
+    {
+      "before": "ndu-terminal-table-update-engineering-20261218-v2",
+      "after": "ndu-terminal-attempt-settlement-engineering-20261218-v1",
+      "occurrences": 1
+    },
+    {
+      "before": "ndu-terminal-table-update-engineering-v2",
+      "after": "ndu-terminal-attempt-settlement-engineering-v1",
+      "occurrences": 4
+    },
+    {
+      "before": "  observed-crates:",
+      "after": "  whole-agentd:",
+      "occurrences": 1
+    },
+    {
+      "before": "8c4bc467385f24206fce64d2c05f9e4b4758f16b",
+      "after": "aeea160d0d9070dc733fea2496d15cb8d928bbb7",
+      "occurrences": 2
+    },
+    {
+      "before": "2bc2d45fb1d138c76a51160e2e8d8b911242f66b",
+      "after": "856d7e28dbc5bc5a542535f05688f4f2808e360e",
+      "occurrences": 1
+    },
+    {
+      "before": "Build the fixed CLI and run owner tests then scoped fix and format",
+      "after": "Build the fixed CLI and run the whole Agentd crate then scoped fix and format",
+      "occurrences": 1
+    },
+    {
+      "before": "run_terminal_table_update_ci.py",
+      "after": "run_terminal_attempt_settlement_ci.py",
+      "occurrences": 1
+    }
+  ],
+  "helper_deleted_block_inverse_anchor": "    def interrupted(",
+  "forward_reverse_equal": true,
+  "unchanged_functions": [
+    {
+      "function": "need",
+      "identical": true
+    },
+    {
+      "function": "identity",
+      "identical": true
+    },
+    {
+      "function": "binary_identity",
+      "identical": true
+    },
+    {
+      "function": "owned",
+      "identical": true
+    },
+    {
+      "function": "save",
+      "identical": true
+    },
+    {
+      "function": "save_json",
+      "identical": true
+    },
+    {
+      "function": "absent",
+      "identical": true
+    },
+    {
+      "function": "cleanup",
+      "identical": true
+    },
+    {
+      "function": "run",
+      "identical": true
+    },
+    {
+      "function": "git",
+      "identical": true
+    },
+    {
+      "function": "text",
+      "identical": true
+    },
+    {
+      "function": "snapshot",
+      "identical": true
+    },
+    {
+      "function": "interrupted",
+      "identical": true
+    }
+  ],
+  "ast_import_compile_test_execution": false
+}
