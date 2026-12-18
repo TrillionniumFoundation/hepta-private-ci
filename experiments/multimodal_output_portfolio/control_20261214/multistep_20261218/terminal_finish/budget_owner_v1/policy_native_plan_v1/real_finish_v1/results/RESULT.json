@@ -1,0 +1,320 @@
+{
+  "schema": "muni-learned-policy-native-finish-v1",
+  "complete": true,
+  "failures": [],
+  "boundary_checks": [
+    {
+      "case": "alias_cannot_rebind_risk",
+      "native_calls": 0,
+      "model_calls": 0,
+      "owner_unchanged": true,
+      "counts_before": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_after": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "exception": "RuntimeError",
+      "reason": "The existing path's risk/policy plan cannot be allocated again"
+    },
+    {
+      "case": "stale_revision_before_native",
+      "native_calls": 0,
+      "model_calls": 0,
+      "owner_unchanged": true,
+      "counts_before": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_after": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "exception": "ValueError",
+      "reason": "Stale revision, binding, or observed state identity"
+    },
+    {
+      "case": "direct_to7_id_is_not_the_full_head",
+      "native_calls": 0,
+      "model_calls": 0,
+      "owner_unchanged": true,
+      "counts_before": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_after": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "exception": "ValueError",
+      "reason": "Native selection changed the frozen policy's permitted immediate action"
+    },
+    {
+      "case": "closed_before_native_prepare",
+      "native_calls": 0,
+      "model_calls": 0,
+      "owner_unchanged": true,
+      "counts_before": [
+        2,
+        2,
+        1097859072,
+        1,
+        1
+      ],
+      "counts_after": [
+        2,
+        2,
+        1097859072,
+        1,
+        1
+      ],
+      "exception": "RuntimeError",
+      "reason": "The shared path is busy, terminal, or failed"
+    },
+    {
+      "case": "closed_selected_plan_reuse",
+      "native_calls": 0,
+      "model_calls": 0,
+      "owner_unchanged": true,
+      "counts_before": [
+        2,
+        2,
+        1097859072,
+        1,
+        1
+      ],
+      "counts_after": [
+        2,
+        2,
+        1097859072,
+        1,
+        1
+      ],
+      "exception": "RuntimeError",
+      "reason": "The shared path is busy, terminal, or failed"
+    },
+    {
+      "case": "terminal_alias_after_close",
+      "native_calls": 0,
+      "model_calls": 0,
+      "owner_unchanged": true,
+      "counts_before": [
+        2,
+        2,
+        1097859072,
+        1,
+        1
+      ],
+      "counts_after": [
+        2,
+        2,
+        1097859072,
+        1,
+        1
+      ],
+      "exception": "RuntimeError",
+      "reason": "The shared path is busy, terminal, or failed"
+    }
+  ],
+  "source_git_blobs": {
+    "run_policy_finish.py": "1b5aa9ebe7b91c9918dd0850c62801d49fbf607b",
+    "audit_policy_finish.py": "1e1fe78432238fe49b4afb0fe093e21a5c1ad024",
+    "DEVELOPMENT_EXPECTATION.json": "58a58eaf378fb6e4d9c25746a28ad05c7ec1da64",
+    "DESIGN_ZH.md": "78f7483fcf9613a319cc4994a1bfdcb462bf6f4f",
+    "legacy_hia_runner.py": "bad086d5c19253728537a1e96b3ebf53c7f4caab",
+    "schema_admission.py": "64e8f1f0ab07e98bc2d5aa73eee2a6e2082357c8",
+    "hia_choice.py": "dfa882ba8f593add92121edb9a032009bd38bc97",
+    "plan_semantics.py": "8baa100ec1b3b1f75814a1ee18738c1da924b659",
+    "owned_planner.py": "cef78184b14dddb2b5de2e79a4aaa42963a151ca",
+    "owner.py": "d996e5914e52bc479d8919493af649fc98f085d6",
+    "adapter.py": "ff0e8f60935725ca91ce0b90fe6e1684cdcfc599",
+    "direct_oracle.py": "9d8ec612662a0475f25693309a1f6e9e1438a394",
+    "policy_core/POLICY.json": "bec854909138f448796fbd55be4fbdf04bebfdf7",
+    "policy_core/policy.py": "facf239fc59e6571bdc9bc1ed20e81870ec4cb17",
+    "policy_core/policy_math.py": "1aa4894f362f4e540bc4c3910220f5666e516f56",
+    "policy_core/observables.py": "7ef2deb93ad4e93a32ddc935e2d8c477a2d4ead6",
+    "muni_gate.so": "44e30028f9dd1ddcf5b9aa829cd92d31379f74a6"
+  },
+  "training_steps": 0,
+  "encoder_calls": 0,
+  "clip_calls": 0,
+  "new_noise_draws": 0,
+  "quality_evaluated": false,
+  "successful_policy_prepares": 2,
+  "stages": [
+    {
+      "checkpoint": {
+        "path_id": "hepta-learned-policy-native-finish-v1",
+        "revision": 0,
+        "binding_sha256": "cec40133cd5e0ddac3653911b60904ea0244acfa7c7b20ce1e899cff0f7ba9d7",
+        "state_sha256": "41c1dc57456e057868c10cf95a0d214c419a343b623ddd0b37b2f695e321c32f"
+      },
+      "required_new_calls": 2,
+      "complete": true,
+      "legacy_terminal": {
+        "prefix_step": 0,
+        "prefix_u": 0.0,
+        "terminal_u": 1.0,
+        "inherited_batch_nfe": 0,
+        "nfe_cap": 16,
+        "reserved_new_batch_nfe": 2,
+        "complete": true,
+        "prefix_state_sha256": "58e263c80e4642ef703513a98465cabbac13d809ba4336448d7f78b970926d3d",
+        "terminal_sha256": "93aa2a3f7d60b266af006d12215d7c605a52762a61fb15daabd9259be32ca87f",
+        "action": "euler_to_endpoint",
+        "entered_batch_nfe": 2,
+        "completed_batch_nfe": 2,
+        "new_linear_mac": 1097859072,
+        "accounted_path_batch_nfe": 2,
+        "retry_allowed": false
+      },
+      "entered": 2,
+      "completed": 2,
+      "linear_mac": 1097859072,
+      "owner": {
+        "path_id": "hepta-learned-policy-native-finish-v1",
+        "cap": 16,
+        "terminal_reserve": 2,
+        "binding_sha256": "cec40133cd5e0ddac3653911b60904ea0244acfa7c7b20ce1e899cff0f7ba9d7",
+        "state_sha256": "93aa2a3f7d60b266af006d12215d7c605a52762a61fb15daabd9259be32ca87f",
+        "revision": 2,
+        "status": "closed",
+        "inherited_calls": 0,
+        "entered": 2,
+        "completed": 2,
+        "remaining_unentered_calls": 14,
+        "new_entered_calls": 2,
+        "new_completed_calls": 2,
+        "operations": [
+          {
+            "revision_started": 1,
+            "kind": "terminal",
+            "allowance": 2,
+            "entered": 2,
+            "completed": 2,
+            "complete": true,
+            "failure": null,
+            "revision_closed": 2,
+            "state_sha256": "93aa2a3f7d60b266af006d12215d7c605a52762a61fb15daabd9259be32ca87f"
+          }
+        ]
+      }
+    }
+  ],
+  "runtime": {
+    "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+    "packages": {
+      "Pillow": "13.0.0",
+      "einops": "0.8.2",
+      "numpy": "2.4.6",
+      "torch": "2.14.1+cpu",
+      "torchvision": "0.29.2+cpu"
+    },
+    "precision": {
+      "schema": "muni-natural-precision-v1",
+      "route": "cpu_reference",
+      "cpu_autocast": false,
+      "cuda_autocast": false,
+      "matmul_precision": "highest",
+      "matmul_tf32": false,
+      "cudnn_tf32": false,
+      "mkldnn_precision_checked": true,
+      "mkldnn_matmul_precision": "ieee",
+      "mkldnn_conv_precision": "ieee"
+    },
+    "device": "cpu",
+    "threads": 1,
+    "interop_threads": 1
+  },
+  "initial_owner": {
+    "path_id": "hepta-learned-policy-native-finish-v1",
+    "cap": 16,
+    "terminal_reserve": 2,
+    "binding_sha256": "cec40133cd5e0ddac3653911b60904ea0244acfa7c7b20ce1e899cff0f7ba9d7",
+    "state_sha256": "41c1dc57456e057868c10cf95a0d214c419a343b623ddd0b37b2f695e321c32f",
+    "revision": 0,
+    "status": "open",
+    "inherited_calls": 0,
+    "entered": 0,
+    "completed": 0,
+    "remaining_unentered_calls": 16,
+    "new_entered_calls": 0,
+    "new_completed_calls": 0,
+    "operations": []
+  },
+  "semantic_binding_sha256": "af319ba9622d5821128f42e2b22383b9a7fa6805ec6988a5826ffc4872f5e05e",
+  "terminal_eta": 0.9576032806985737,
+  "final_owner": {
+    "path_id": "hepta-learned-policy-native-finish-v1",
+    "cap": 16,
+    "terminal_reserve": 2,
+    "binding_sha256": "cec40133cd5e0ddac3653911b60904ea0244acfa7c7b20ce1e899cff0f7ba9d7",
+    "state_sha256": "93aa2a3f7d60b266af006d12215d7c605a52762a61fb15daabd9259be32ca87f",
+    "revision": 2,
+    "status": "closed",
+    "inherited_calls": 0,
+    "entered": 2,
+    "completed": 2,
+    "remaining_unentered_calls": 14,
+    "new_entered_calls": 2,
+    "new_completed_calls": 2,
+    "operations": [
+      {
+        "revision_started": 1,
+        "kind": "terminal",
+        "allowance": 2,
+        "entered": 2,
+        "completed": 2,
+        "complete": true,
+        "failure": null,
+        "revision_closed": 2,
+        "state_sha256": "93aa2a3f7d60b266af006d12215d7c605a52762a61fb15daabd9259be32ca87f"
+      }
+    ]
+  },
+  "routes": [
+    {
+      "allowance": 2,
+      "entered": 2,
+      "completed": 2,
+      "linear_mac": 1097859072,
+      "owner_entered": 2,
+      "owner_completed": 2,
+      "trace_start": 0,
+      "trace_end": 2,
+      "ledgers_equal": true
+    }
+  ],
+  "original_forward_restored": true,
+  "weights_unchanged": true,
+  "rng_unchanged": true,
+  "actual_new_work": {
+    "entered_batch_nfe": 2,
+    "completed_batch_nfe": 2,
+    "sample_nfe": 16,
+    "linear_mac": 1097859072
+  },
+  "wall_seconds": 36.146625773981214,
+  "cpu_seconds": 19.682755465,
+  "peak_rss_bytes": 721354752
+}
