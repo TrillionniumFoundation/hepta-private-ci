@@ -1,0 +1,13 @@
+# Natural36 CPU preparation admission: actual completion
+
+The single ordinary desktop job `1a286ee6752-774e-3f3c` completed with exit 0. Its request digest is `caa25b8dfccd247cca48e08475cbc04d5c38b02f640c64c089371dbc6359cd0d`. Final H status confirms durable complete output and no timeout. This evidence describes admission; no model forward or scientific quality output occurred.
+
+The V3 wrapper completed in 35.69849975919351 seconds, within the original 120-second whole-admission limit. The original admission was called once. Its child exited 0, the process group was absent, and cleanup took 0.00006418908014893532 seconds. Observed parent/child cgroups both had memory.max=4294967296 and cpu.max=100000/100000, affinity=[0], nice=15. No new address-space limit was imposed.
+
+The final admission is 37,193 bytes, SHA256 `7065e79927b01ec4b8a769d8d17152fdcdf314fd09d9c4415c2fd1ab92052371`, Git blob `d7198f9f3e7a294dec33cb3241c7297fa2441664`. It binds all 42 staged sources, 14 installed wheel versions, five actual imports, all 12 complete public assets, the final config, and the three original successful preparation terminals. Original admission independently rehashed the complete MUNI and CLIP weights and fixed images/statistics; transport prefixes were not accepted as substitutes. Original resource/science/metric/cohort definitions remain unchanged.
+
+All eleven files created by this admission have been recovered below, including five same-byte source snapshots and both original child logs. Their aggregate is 153,164 bytes (115,971 before the 37,193-byte final admission), below the 8 MiB output envelope. The additional H records and this README are external recovery evidence, not included in that producer total. Canonical JSON/text records are original bytes; uint64 H request fingerprints have not been reserialized through JavaScript Number.
+
+The prior prospective route file remains unchanged because the successful admission binds it. Colab on qiqian last returned T4 ready=true at 2026-12-18 01:57:11 UTC; Kaggle returned HTTP_ERROR. The normal compute CLI and those original evaluations belong to configured host rog, while this CPU preparation belongs to desktop. A later normal read on rog failed because none of its configured USB4/Wi-Fi/Tailscale endpoints were reachable. This is a control-host connectivity failure, not proof that T4 eligibility changed or that a current cloud FSIZE limit was verified. A separate prospective scientific route decision must bind this admission before the one fixed 36-plan execution.
+
+No natural36 scientific result, gain, training completion, output-policy adoption, or complete multimodal generator is claimed by this admission.
