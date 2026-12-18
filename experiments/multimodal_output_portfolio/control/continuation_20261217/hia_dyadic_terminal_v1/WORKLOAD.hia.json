@@ -1,0 +1,297 @@
+{
+  "schema": "hepta.hia.agent.workload.v1",
+  "cases": [
+    {
+      "function": "risk_terminal_numerator",
+      "arguments": [
+        2,
+        1,
+        true
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          4
+        ]
+      }
+    },
+    {
+      "function": "risk_terminal_numerator",
+      "arguments": [
+        2,
+        1,
+        false
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          5
+        ]
+      }
+    },
+    {
+      "function": "risk_terminal_numerator",
+      "arguments": [
+        1,
+        2,
+        true
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          5
+        ]
+      }
+    },
+    {
+      "function": "risk_terminal_numerator",
+      "arguments": [
+        1,
+        2,
+        false
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          4
+        ]
+      }
+    },
+    {
+      "function": "risk_terminal_numerator",
+      "arguments": [
+        0,
+        0,
+        true
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          0
+        ]
+      }
+    },
+    {
+      "function": "risk_terminal_numerator",
+      "arguments": [
+        0,
+        0,
+        false
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          0
+        ]
+      }
+    },
+    {
+      "function": "risk_terminal_numerator",
+      "arguments": [
+        1,
+        0,
+        true
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          1
+        ]
+      }
+    },
+    {
+      "function": "risk_terminal_numerator",
+      "arguments": [
+        1,
+        0,
+        false
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          2
+        ]
+      }
+    },
+    {
+      "function": "risk_terminal_numerator",
+      "arguments": [
+        0,
+        1,
+        true
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          2
+        ]
+      }
+    },
+    {
+      "function": "risk_terminal_numerator",
+      "arguments": [
+        0,
+        1,
+        false
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          1
+        ]
+      }
+    },
+    {
+      "function": "risk_terminal_numerator",
+      "arguments": [
+        18446744073709551615,
+        0,
+        true
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          18446744073709551615
+        ]
+      }
+    },
+    {
+      "function": "risk_terminal_numerator",
+      "arguments": [
+        0,
+        18446744073709551615,
+        false
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          18446744073709551615
+        ]
+      }
+    },
+    {
+      "function": "risk_terminal_numerator",
+      "arguments": [
+        18446744073709551615,
+        0,
+        false
+      ],
+      "expected": {
+        "status": "trapped"
+      }
+    },
+    {
+      "function": "risk_terminal_numerator",
+      "arguments": [
+        0,
+        18446744073709551615,
+        true
+      ],
+      "expected": {
+        "status": "trapped"
+      }
+    },
+    {
+      "function": "risk_terminal_numerator",
+      "arguments": [
+        18446744073709551615,
+        1,
+        true
+      ],
+      "expected": {
+        "status": "trapped"
+      }
+    },
+    {
+      "function": "risk_terminal_numerator",
+      "arguments": [
+        1,
+        18446744073709551615,
+        false
+      ],
+      "expected": {
+        "status": "trapped"
+      }
+    },
+    {
+      "function": "risk_terminal_numerator",
+      "arguments": [
+        1,
+        9223372036854775807,
+        true
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          18446744073709551615
+        ]
+      }
+    },
+    {
+      "function": "risk_terminal_numerator",
+      "arguments": [
+        9223372036854775807,
+        1,
+        false
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          18446744073709551615
+        ]
+      }
+    },
+    {
+      "function": "risk_terminal_numerator",
+      "arguments": [
+        9223372036854775807,
+        0,
+        false
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          18446744073709551614
+        ]
+      }
+    },
+    {
+      "function": "risk_terminal_numerator",
+      "arguments": [
+        0,
+        9223372036854775807,
+        true
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          18446744073709551614
+        ]
+      }
+    },
+    {
+      "function": "risk_terminal_numerator",
+      "arguments": [
+        0,
+        9223372036854775808,
+        true
+      ],
+      "expected": {
+        "status": "trapped"
+      }
+    },
+    {
+      "function": "risk_terminal_numerator",
+      "arguments": [
+        9223372036854775808,
+        0,
+        false
+      ],
+      "expected": {
+        "status": "trapped"
+      }
+    }
+  ],
+  "warmup_iterations": 0,
+  "repetitions": 1
+}

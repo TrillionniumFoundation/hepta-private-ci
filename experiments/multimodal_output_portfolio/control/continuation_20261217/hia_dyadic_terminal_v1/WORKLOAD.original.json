@@ -1,0 +1,61 @@
+{
+  "schema": "hepta.ndu.risk-terminal.workload.v1",
+  "status": "frozen_manual_expectations_not_executed",
+  "program": {
+    "path": "risk_terminal_numerator.core.json",
+    "git_blob": "febda1d67eaf556e09b4ad69b0c9ea88a0dbc81a",
+    "bytes": 1329,
+    "sha256": "3bda058c97028a12fcb96b8a4509593afcef1a5b5c82a9d34ada0530efd13d88",
+    "function": "risk_terminal_numerator",
+    "parameter_order": ["u0", "u1", "reward_state0"]
+  },
+  "arithmetic_domain": {
+    "u64_max": 18446744073709551615,
+    "semantics": "Unsigned checked arithmetic; trap instead of wrap.",
+    "true_result": "u0 + 2*u1",
+    "false_result": "2*u0 + u1",
+    "integer_transport": "Keep exact original decimal integer tokens. Do not round through binary64 JSON parsing.",
+    "boundary_scope": "Zero and full-u64 boundary cases test arithmetic semantics; they need not satisfy a nonzero normalized model mass or the sufficient model-wide exponent bound."
+  },
+  "case_count": 22,
+  "expected_return_cases": 16,
+  "expected_overflow_cases": 6,
+  "cases": [
+    {"id":"mass_2_1_reward_state0","args":[2,1,true],"expected":{"kind":"return","value":4}},
+    {"id":"mass_2_1_reward_state1","args":[2,1,false],"expected":{"kind":"return","value":5}},
+    {"id":"mass_1_2_reward_state0","args":[1,2,true],"expected":{"kind":"return","value":5}},
+    {"id":"mass_1_2_reward_state1","args":[1,2,false],"expected":{"kind":"return","value":4}},
+    {"id":"zero_reward_state0","args":[0,0,true],"expected":{"kind":"return","value":0}},
+    {"id":"zero_reward_state1","args":[0,0,false],"expected":{"kind":"return","value":0}},
+    {"id":"unit0_reward_state0","args":[1,0,true],"expected":{"kind":"return","value":1}},
+    {"id":"unit0_reward_state1","args":[1,0,false],"expected":{"kind":"return","value":2}},
+    {"id":"unit1_reward_state0","args":[0,1,true],"expected":{"kind":"return","value":2}},
+    {"id":"unit1_reward_state1","args":[0,1,false],"expected":{"kind":"return","value":1}},
+    {"id":"max0_undoubled","args":[18446744073709551615,0,true],"expected":{"kind":"return","value":18446744073709551615}},
+    {"id":"max1_undoubled","args":[0,18446744073709551615,false],"expected":{"kind":"return","value":18446744073709551615}},
+    {"id":"max0_doubled","args":[18446744073709551615,0,false],"expected":{"kind":"trap","code":"overflow","first_trapping_value":"result"}},
+    {"id":"max1_doubled","args":[0,18446744073709551615,true],"expected":{"kind":"trap","code":"overflow","first_trapping_value":"result"}},
+    {"id":"sum_overflow_left","args":[18446744073709551615,1,true],"expected":{"kind":"trap","code":"overflow","first_trapping_value":"sum"}},
+    {"id":"sum_overflow_right","args":[1,18446744073709551615,false],"expected":{"kind":"trap","code":"overflow","first_trapping_value":"sum"}},
+    {"id":"exact_max_weighted1","args":[1,9223372036854775807,true],"expected":{"kind":"return","value":18446744073709551615}},
+    {"id":"exact_max_weighted0","args":[9223372036854775807,1,false],"expected":{"kind":"return","value":18446744073709551615}},
+    {"id":"double_half_max0","args":[9223372036854775807,0,false],"expected":{"kind":"return","value":18446744073709551614}},
+    {"id":"double_half_max1","args":[0,9223372036854775807,true],"expected":{"kind":"return","value":18446744073709551614}},
+    {"id":"double_two_pow63_1","args":[0,9223372036854775808,true],"expected":{"kind":"trap","code":"overflow","first_trapping_value":"result"}},
+    {"id":"double_two_pow63_0","args":[9223372036854775808,0,false],"expected":{"kind":"trap","code":"overflow","first_trapping_value":"result"}}
+  ],
+  "expectation_origin": "Hand derivation from the three operations and nonnegative integer inequalities; not outputs produced by executing the kernel.",
+  "trap_observation_boundary": "first_trapping_value is a manual semantic expectation; native process abort alone does not identify an instruction.",
+  "qualification": {
+    "interpreter_run": false,
+    "native_run": false,
+    "independent_refinement_run": false,
+    "ast_or_compiler_invoked": false,
+    "baseline_measured": false,
+    "optimization_measured": false,
+    "gain": null,
+    "full_filter_implemented": false,
+    "encoder_implemented": false,
+    "production_authority": false
+  }
+}
