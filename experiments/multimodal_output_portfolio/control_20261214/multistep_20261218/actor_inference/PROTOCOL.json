@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.synthetic.single-state-actor.protocol.v1",
+  "date_new_york": "2026-12-18",
+  "freeze": "Source, protocol, six artifacts and index are committed before the first equivalence verification.",
+  "scope": "Portable inference for the already trained finite synthetic actor; no media generator, retraining, changed scientific objective or new quality comparison.",
+  "results_sha256": "936c5d4878d04b7fed983f99991c3194936d20dfd57937f8cef3a56f00e0eb1b",
+  "scientific_source_commit": "8843138264944f2aafb4e335412966690f1a60ae",
+  "source_result_commit": "2ff01277",
+  "reference_forward_sha256": "0ba27b6dcb1fe5bb9567c36ce8f5c62bd3567084d331b0ae58490391ad45a940",
+  "base_protocol_sha256": "b075fdb1665eee13a83247c47be94454fbe7a19a74bed67cbaff62cdd340bd2e",
+  "joint_protocol_sha256": "bf7a290974582542db0c84d52bf174d9142235fc4d4e927ea438b56b03183628",
+  "model_selection": "Explicit model id required; export all exact_risk_adjoint/physical_occupancy_ablation seeds 11,29,47 without ranking or default.",
+  "architecture": {"input": 18, "hidden": 24, "output": 5, "parameters": 581, "dtype": "float64", "activation": "tanh", "output_law": "softmax"},
+  "input": {
+    "context": "12 finite real coordinates; success[0:4] in [0.45,0.95], interference[4:8] in [0,0.25], utility prices[8:12] in [0.02,0.09]. Endpoints inclusive. Booleans and numeric strings rejected.",
+    "quality_bits": "Integer 0..15; least significant bit is text, then audio, image, video.",
+    "remaining_steps": "Integer h in 0..4, number of remaining refinement decisions.",
+    "budget": "Integer exactly h+1; includes one compulsory emission. No arbitrary-budget extrapolation.",
+    "keys": "Exactly context,quality_bits,remaining_steps,budget; all validated even at h=0."
+  },
+  "feature_rule": "Original range centers/scales for context; bits to -1/+1; final coordinates h/4 and budget/5.",
+  "action_order": ["emit", "refine_text", "refine_audio", "refine_image", "refine_video"],
+  "zero_steps": "Return probabilities [1,0,0,0,0] without a network call; all state fields still validated.",
+  "greedy": "First argmax in the registered action order. No sampling or external action is performed.",
+  "verification": {
+    "context_count": 128, "context_seed": 202612182,
+    "context_sha256": "1f35bddd6627bfd45e2c3abb9244c6a1c1c3d13b8650e39e628e91364f6da053",
+    "positive_step_points": 49152, "forced_emit_points": 12288,
+    "absolute_probability_tolerance": 2e-12, "greedy_mismatches_allowed": 0,
+    "reference": "Frozen learned_control.environment plus base.forward on all original source parameters; no Bellman evaluation, optimizer or new trained parameters.",
+    "boundaries": "All 12 coordinate endpoints accepted; outward nextafter values, malformed/nonfinite contexts, invalid integers, inconsistent budgets and changed artifacts rejected."
+  },
+  "timing": {"requests_per_model": 512, "warmup_per_model": 32, "measure": "JSON state parse + domain validation + feature construction + MLP + result construction. Loaded weights; excludes startup/loading, JSON output encoding, transport and reference verification.", "claim": "CPU/wall measurements are descriptive; no complete comparable baseline and no speedup claim."},
+  "retention": "Keep source identities and any failed verification receipt; refuse to overwrite a different existing receipt. No original science files are modified."
+}
