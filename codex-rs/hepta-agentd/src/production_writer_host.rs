@@ -9,6 +9,7 @@
 use std::collections::BTreeMap;
 use std::fmt;
 use std::sync::Arc;
+use std::sync::atomic::AtomicUsize;
 use std::time::Duration;
 
 use codex_hepta_cognitive_store::CognitiveAccess;
@@ -44,6 +45,9 @@ use crate::grant_provider_worker::GrantProviderWorker;
 #[path = "production_protected_host.rs"]
 mod protected_host;
 pub use protected_host::AgentdProtectedCheckpointInputs;
+
+#[path = "production_writer_lifecycle.rs"]
+mod lifecycle;
 
 #[path = "production_writer_reconcile.rs"]
 mod reconcile;
@@ -246,6 +250,9 @@ pub struct AgentdProductionWriterHost {
     cognitive_runtime: codex_hepta_memory::CognitiveRuntime,
     mutation: Option<Arc<ProductionCognitiveMutationCapability>>,
     recovered_source_anchor: Option<CognitiveRecoveryAnchor>,
+    // Shared by host clones so one unresolved destination cannot monopolize
+    // every bounded observation pass.
+    reconcile_cursor: Arc<AtomicUsize>,
 }
 
 impl fmt::Debug for AgentdProductionWriterHost {
@@ -349,45 +356,56 @@ impl AgentdProductionWriterHost {
         lease_id: String,
         lease_generation: u64,
     ) -> Result<Self, AgentdError> {
-        let spawn_generation = config.identity().spawn_generation;
-        // Capture the actual recovered state before opening the writer appends
-        // its host-bound lease. This is distinct from the subsequent live cut.
-        let recovered_source_anchor = store.recovery_anchor().await.map_err(|error| {
-            AgentdError::Protocol(format!("observe recovered cognitive store: {error}"))
-        })?;
-        let runtime_store = store.clone();
-        let writer = Arc::new(
-            ProductionDurableWriter::open_with_live_verifier(
-                store,
-                authority,
-                Arc::clone(&verifier),
-                lease_id,
-                lease_generation,
-            )
-            .await?,
-        );
-        verifier
-            .verify_sender_process_binding(
-                writer.authority(),
-                writer.owner_agent_id(),
-                writer.lease_id(),
-                writer.generation(),
+        let close_on_error = store.clone();
+        let result = async {
+            let spawn_generation = config.identity().spawn_generation;
+            // Capture the actual recovered state before opening the writer appends
+            // its host-bound lease. This is distinct from the subsequent live cut.
+            let recovered_source_anchor = store.recovery_anchor().await.map_err(|error| {
+                AgentdError::Protocol(format!("observe recovered cognitive store: {error}"))
+            })?;
+            let runtime_store = store.clone();
+            let writer = Arc::new(
+                ProductionDurableWriter::open_with_live_verifier(
+                    store,
+                    authority,
+                    Arc::clone(&verifier),
+                    lease_id,
+                    lease_generation,
+                )
+                .await?,
+            );
+            verifier
+                .verify_sender_process_binding(
+                    writer.authority(),
+                    writer.owner_agent_id(),
+                    writer.lease_id(),
+                    writer.generation(),
+                    spawn_generation,
+                )
+                .map_err(AgentdError::GenerationFenced)?;
+            let mutation = Arc::new(writer.cognitive_mutation_capability()?);
+            Ok(Self {
                 spawn_generation,
-            )
-            .map_err(AgentdError::GenerationFenced)?;
-        let mutation = Arc::new(writer.cognitive_mutation_capability()?);
-        Ok(Self {
-            spawn_generation,
-            writer,
-            cognitive_runtime: codex_hepta_memory::CognitiveRuntime::Available(Arc::new(
-                runtime_store,
-            )),
-            mutation: Some(mutation),
-            recovered_source_anchor: Some(recovered_source_anchor),
-            dispatchers: BTreeMap::new(),
-            grants: None,
-            previous_notes: None,
-        })
+                writer,
+                cognitive_runtime: codex_hepta_memory::CognitiveRuntime::Available(Arc::new(
+                    runtime_store,
+                )),
+                mutation: Some(mutation),
+                recovered_source_anchor: Some(recovered_source_anchor),
+                dispatchers: BTreeMap::new(),
+                grants: None,
+                previous_notes: None,
+                reconcile_cursor: Arc::new(AtomicUsize::new(/*v*/ 0)),
+            })
+        }
+        .await;
+        if result.is_err() {
+            // Keep the recovered store fence alive until its pool has closed.
+            // Recovery and lease writes already published are not rolled back.
+            close_on_error.close().await;
+        }
+        result
     }
 
     /// Qualification-only compatibility seam around an already-open store.
@@ -420,6 +438,7 @@ impl AgentdProductionWriterHost {
             )),
             mutation: None,
             recovered_source_anchor: None,
+            reconcile_cursor: Arc::new(AtomicUsize::new(/*v*/ 0)),
         })
     }
 

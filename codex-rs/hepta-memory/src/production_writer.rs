@@ -808,6 +808,19 @@ impl ProductionDurableWriter {
         Ok(writer)
     }
 
+    /// Close the original SQLite pool while retaining this writer's owner
+    /// fences. A shared writer refuses before affecting any live clone.
+    /// Completion is a close barrier; cancelling this future is not.
+    pub async fn close(self) -> Result<(), ProductionWriterError> {
+        if Arc::strong_count(&self._writer_lock) != 1 {
+            return Err(ProductionWriterError::Invalid(
+                "cannot close a shared original writer".to_string(),
+            ));
+        }
+        self.store.clone().close().await;
+        Ok(())
+    }
+
     /// Revalidate the external authority immediately before a semantic owner
     /// mutation. Legacy qualification writers fail closed at this boundary.
     pub async fn verify_current_authority(&self) -> Result<(), ProductionWriterError> {

@@ -413,3 +413,6 @@ mod objective_tests;
 
 #[path = "notes_objective_composition_tests.rs"]
 mod composition_tests;
+
+#[path = "production_notes_fairness_tests.rs"]
+mod fairness_tests;

@@ -260,3 +260,43 @@ async fn notes_independent_frontier_refusal_does_not_publish_or_read_handoff()
     assert_empty_stream(application)?;
     assert_empty_stream(issuer_peer)
 }
+
+#[tokio::test]
+async fn notes_only_composition_uses_actual_session_as_primary_without_placeholder()
+-> Result<(), Box<dyn Error>> {
+    let (mut config, fixture) = Fixture::new().await?;
+    let (inputs, probes, issuer_peer) = fixture.inputs()?;
+    let (owner, session) = UnixDatagram::pair()?;
+    let (application, _recovery_peer) = send_offer(
+        &session, /*with_descriptors*/ true, /*wrong_destination*/ false,
+    )?;
+    let notes = AgentdProductionNotesHostInputs {
+        current_cut: inputs.current_cut,
+        authority: inputs.authority,
+        verifier: inputs.verifier,
+        lease_id: inputs.lease_id,
+        lease_generation: inputs.lease_generation,
+        final_use: inputs.final_use,
+        issuer_stream: inputs.issuer_stream,
+        issuer_peer: inputs.issuer_peer,
+        issuer_timeout: inputs.issuer_timeout,
+        reconcile_interval: inputs.reconcile_interval,
+        bootstrap: owner,
+    };
+    assert_eq!(
+        attach_production_notes_host(&mut config, notes).await?,
+        identity()
+    );
+    let host = config
+        .production_writer_host()
+        .ok_or("original writer not published")?;
+    let operations = config
+        .take_production_operations()
+        .ok_or("operation runtime not published")?;
+    let (host, _) = operations.attach(host).await?;
+    assert_eq!(host.destination_count(), 1);
+    assert_eq!(probes.target.metadata_calls.load(Ordering::SeqCst), 0);
+    assert_eq!(probes.target.effects.load(Ordering::SeqCst), 0);
+    assert_empty_stream(application)?;
+    assert_empty_stream(issuer_peer)
+}

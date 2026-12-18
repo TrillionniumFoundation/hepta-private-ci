@@ -107,3 +107,22 @@ independent issuer operation deployment, concrete parent-to-Session descriptor
 custody, original-owner recovery/effect/receipt acceptance gates, and required CI.
 This entry point neither signs AuthBus Objective requests nor supplies their
 sender-side durable retain-before-send lifecycle.
+
+## Notes as the sole primary target
+
+On Linux, `attach_production_notes_host` accepts
+`AgentdProductionNotesHostInputs` and obtains the primary target from the
+original Session offer. It needs no placeholder destination. The same seven
+external authority inputs above remain mandatory, as do the retained verifier,
+independent spawn/process binding and final atomic configuration checks. It
+does not install a new Root service or replace the existing Notes startup path
+and its mandatory `ControlRequired` and protected-checkpoint contracts.
+
+Both composition functions explicitly await close of their uninstalled
+original writer on a late error. The original error is preserved; a close
+failure is reported with it. This does not undo recovery or lease publication.
+An explicit host `close(self)` refuses shared owners or retained mutation
+capabilities, and cancellation of the close future is not a close barrier.
+
+See [Notes durable owner](NOTES_DURABLE_ORGAN.md) for observation, fairness,
+retirement and the finite test scope of this embedding API.

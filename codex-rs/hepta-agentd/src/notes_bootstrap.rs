@@ -69,6 +69,26 @@ enum Attachment {
 }
 
 impl AgentdProductionWriterHost {
+    pub(crate) async fn notes_target_from_session(
+        &self,
+        bootstrap: UnixDatagram,
+    ) -> Result<(ProductionNotesTarget, NotesTargetIdentity), AgentdError> {
+        let deadline = Instant::now() + Duration::from_secs(2);
+        tokio::time::timeout(
+            remaining(deadline)?,
+            self.writer().verify_current_authority(),
+        )
+        .await
+        .map_err(|_| io::Error::new(io::ErrorKind::TimedOut, "Notes owner deadline"))?
+        .map_err(|error| AgentdError::Protocol(error.to_string()))?;
+        let (offer, effect, recovery) = receive_session(&bootstrap, deadline)?;
+        let channel = AgentdNotesChannel::from_private_channels(effect, recovery)?;
+        let target = ProductionNotesTarget::new(offer.target.clone(), Arc::new(channel))
+            .map_err(AgentdError::Invalid)?;
+        acknowledge(&bootstrap, &offer, RegistrationStatus::Attached, deadline)?;
+        Ok((target, offer.target))
+    }
+
     /// Accept exactly one initial Notes application from the explicitly
     /// inherited Session channel. The returned identity is the destination to
     /// bind in the original operation intent. An `attached` ACK confirms only

@@ -23,6 +23,11 @@ use crate::AgentdProductionOperationRuntimeConfig;
 use crate::AgentdProductionWriterHost;
 use crate::AgentdUnixFinalUseGrantProvider;
 
+#[path = "production_notes_composition.rs"]
+mod notes;
+pub use notes::AgentdProductionNotesHostInputs;
+pub use notes::attach_production_notes_host;
+
 /// Complete host-owned input set. The current cut must already be independently
 /// retained and authenticated; this composition never captures or invents one.
 /// The authority lease/verifier, protected FinalUse inputs, private issuer
@@ -214,22 +219,49 @@ pub async fn attach_production_operation_host(
         )
         .await?,
     );
-    operations.validate_recovered_host(&recovered_host).await?;
-    let (operations, notes_identity) = if let Some(notes) = inputs.notes {
-        let notes_final_use = notes.final_use.open().map_err(|error| {
-            AgentdError::Protocol(format!("protected Notes final-use authority: {error}"))
-        })?;
-        let (operations, identity) = operations
-            .with_notes_from_session(config, &recovered_host, notes.bootstrap, notes_final_use)
-            .await?;
-        (operations, Some(identity))
-    } else {
-        (operations, None)
+    let result = async {
+        operations.validate_recovered_host(&recovered_host).await?;
+        let (operations, notes_identity) = if let Some(notes) = inputs.notes {
+            let notes_final_use = notes.final_use.open().map_err(|error| {
+                AgentdError::Protocol(format!("protected Notes final-use authority: {error}"))
+            })?;
+            let (operations, identity) = operations
+                .with_notes_from_session(config, &recovered_host, notes.bootstrap, notes_final_use)
+                .await?;
+            (operations, Some(identity))
+        } else {
+            (operations, None)
+        };
+        config.install_production_hosts(Arc::clone(&recovered_host), operations)?;
+        // A handoff ACK can precede a final live-authority refusal. Only return
+        // this identity after both original handles were installed successfully.
+        Ok(notes_identity)
+    }
+    .await;
+    match result {
+        Ok(identity) => Ok(identity),
+        Err(error) => Err(close_failed_composition(recovered_host, error).await),
+    }
+}
+
+// Keep the original failure observable even if closing the uninstalled owner
+// also fails. Neither failure permits a writable fallback or durable rollback.
+async fn close_failed_composition(
+    recovered: Arc<AgentdProductionWriterHost>,
+    original_error: AgentdError,
+) -> AgentdError {
+    let close_result = match Arc::try_unwrap(recovered) {
+        Ok(recovered) => recovered.close().await,
+        Err(_) => Err(AgentdError::Invalid(
+            "failed production composition retained a shared owner".into(),
+        )),
     };
-    config.install_production_hosts(recovered_host, operations)?;
-    // A handoff ACK can precede a final live-authority refusal. Only return
-    // this identity after both original handles were installed successfully.
-    Ok(notes_identity)
+    match close_result {
+        Ok(()) => original_error,
+        Err(close_error) => AgentdError::Protocol(format!(
+            "production composition failed: {original_error}; original owner close failed: {close_error}"
+        )),
+    }
 }
 
 #[cfg(test)]

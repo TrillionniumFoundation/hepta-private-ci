@@ -607,7 +607,11 @@ pub use production_authority::AgentdFinalUseHostInputs;
 #[cfg(target_os = "linux")]
 pub use production_composition::AgentdProductionHostInputs;
 #[cfg(target_os = "linux")]
+pub use production_composition::AgentdProductionNotesHostInputs;
+#[cfg(target_os = "linux")]
 pub use production_composition::AgentdProductionNotesInputs;
+#[cfg(target_os = "linux")]
+pub use production_composition::attach_production_notes_host;
 #[cfg(target_os = "linux")]
 pub use production_composition::attach_production_operation_host;
 pub use production_writer_host::AgentdFinalUseGrantProvider;
