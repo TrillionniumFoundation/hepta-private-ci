@@ -26,6 +26,17 @@ impl PreparedAgentdIntelligenceRunV1 {
                 "dispatch proposal digest",
             ));
         }
+        if let Some(prompt) = &self.prompt_delivery {
+            let binding =
+                prompt.require_stage(self.snapshot.objective_digest(), self.snapshot.digest())?;
+            if self.envelope.prompt_receipt_digest != binding.prompt_stage_digest
+                || self.envelope.context_receipt_digest != binding.context_attachment_digest
+            {
+                return Err(CanonicalIntelligenceError::InvalidSnapshot(
+                    "physical prompt envelope",
+                ));
+            }
+        }
         Ok(())
     }
 }

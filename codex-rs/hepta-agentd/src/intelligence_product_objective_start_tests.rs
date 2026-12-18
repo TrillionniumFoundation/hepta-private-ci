@@ -220,3 +220,37 @@ async fn objective_start_requires_migrated_product_provider_without_legacy_fallb
     ));
     assert_eq!(host.state.active_run_count().unwrap(), 0);
 }
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn compatibility_objective_admission_cannot_enter_the_physical_path() {
+    let (host, product, record) = configured_fixture().await;
+    assert!(
+        host.state
+            .intelligence_invocation
+            .set(Arc::new(ProductProvider(Mutex::new(Some(product)))))
+            .is_ok()
+    );
+    let admission = host
+        .state
+        .start_canonical_intelligence(&record)
+        .await
+        .unwrap()
+        .unwrap();
+    assert_eq!(admission.disposition(), "canonical_ready");
+    assert!(admission.policy_receipt().is_none());
+    let error = admission.require_physical_admission().unwrap_err();
+    assert!(
+        error
+            .to_string()
+            .contains("physical.authenticated_policy_required")
+    );
+    // The original compatibility route and admitted context are untouched.
+    assert!(
+        host.state
+            .complete_physical_intelligence(&record, &admission)
+            .await
+            .unwrap()
+            .is_none()
+    );
+    assert_eq!(admission.disposition(), "canonical_ready");
+}

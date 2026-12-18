@@ -35,12 +35,15 @@ mod control;
 mod generation_read;
 #[path = "state_intelligence_observability.rs"]
 mod intelligence_observability;
+#[path = "state_intelligence_physical.rs"]
+mod intelligence_physical;
 #[path = "state_current_objective.rs"]
 mod objective_current;
 
 pub(crate) use objective_current::CurrentObjectiveReadV1;
 
 pub(crate) struct AgentdState {
+    physical_runtime: std::sync::OnceLock<intelligence_physical::PhysicalRuntimeBindingV1>,
     pub(crate) context_plans: crate::cognitive_context::ContextPlanningHostV1,
     pub(crate) intelligence_product:
         std::sync::OnceLock<Arc<crate::AgentdIntelligenceProductRunnerV1>>,
@@ -214,6 +217,7 @@ impl AgentdState {
             context_plans: crate::cognitive_context::ContextPlanningHostV1::default(),
             authbus: std::sync::OnceLock::new(),
             intelligence_product: std::sync::OnceLock::new(),
+            physical_runtime: std::sync::OnceLock::new(),
             intelligence_invocation: std::sync::OnceLock::new(),
             evidence: std::sync::OnceLock::new(),
             automation_effect: std::sync::OnceLock::new(),
@@ -820,16 +824,37 @@ impl AgentdState {
         // checks at the host-owned provider boundary before any owner work.
         self.require_current_run_start(record)
             .inspect_err(|_| runner.telemetry().record_run_identity_rejection())?;
+        let physical_custody = self
+            .physical_runtime
+            .get()
+            .map(|_| self.physical_owner_custody())
+            .transpose()?;
+        let (qualified, prompt) = if let Some(custody) = &physical_custody {
+            let physical = runner
+                .build_host_physical_product_qualified_invocation(
+                    Arc::clone(provider),
+                    self.identity.clone(),
+                    record.clone(),
+                    Arc::clone(&custody.writer),
+                )
+                .await?;
+            (physical.qualified, Some(physical.prompt))
+        } else {
+            (
+                runner
+                    .build_host_product_qualified_invocation(
+                        Arc::clone(provider),
+                        self.identity.clone(),
+                        record.clone(),
+                    )
+                    .await?,
+                None,
+            )
+        };
         let crate::AgentdProductQualifiedInvocationV1 {
             invocation,
             evaluation,
-        } = runner
-            .build_host_product_qualified_invocation(
-                std::sync::Arc::clone(provider),
-                self.identity.clone(),
-                record.clone(),
-            )
-            .await?;
+        } = qualified;
         self.require_current_run_start(record)
             .inspect_err(|_| runner.telemetry().record_run_identity_rejection())?;
         invocation.validate(&self.identity, record)?;
@@ -847,17 +872,65 @@ impl AgentdState {
             AgentdError::Protocol(format!("canonical original RunStart binding: {error}"))
         })?;
         let intuition_request = inputs.intuition_request.clone();
+        // Freeze the I/O wait cutoff before canonical preparation. Never mint a
+        // fresh policy or physical time window after an owner wait.
+        let physical_deadline = if physical_custody.is_some() {
+            let now = crate::intelligence_run_start::wall_clock_micros()
+                .map_err(|e| AgentdError::Protocol(format!("original physical clock: {e}")))?;
+            let original = crate::intelligence_run_start::RunStartProvenance::from_record(record)
+                .map_err(|e| {
+                AgentdError::Protocol(format!("original physical RunStart: {e}"))
+            })?;
+            let remaining = original
+                .remaining_budget_at(now, request.budget.total_micros)
+                .map_err(|e| AgentdError::Protocol(format!("original physical budget: {e}")))?;
+            Some(
+                std::time::Instant::now()
+                    .checked_add(std::time::Duration::from_micros(remaining))
+                    .ok_or_else(|| AgentdError::Protocol("physical deadline overflow".into()))?,
+            )
+        } else {
+            None
+        };
 
         // Carry the current, authenticated durable generation and fence into both
         // the prepared run snapshot and its context attachment.
-        let outcome = runner
-            .prepare_product_qualified_for_run_start(record, request, inputs, evaluation)
-            .await
-            .map_err(|error| {
-                AgentdError::Protocol(format!(
-                    "canonical intelligence preparation failed: {error}"
-                ))
-            })?;
+        let outcome = match (prompt, physical_custody.as_ref()) {
+            (Some(prompt), Some(custody)) => {
+                runner
+                    .prepare_physical_product_qualified_for_run_start(
+                        record,
+                        request,
+                        inputs,
+                        evaluation,
+                        crate::intelligence_product::PhysicalPreparationV1 {
+                            prompt,
+                            writer_custody: Arc::clone(&custody.writer),
+                            deadline: physical_deadline.ok_or_else(|| {
+                                AgentdError::Protocol(
+                                    "physical preparation has no original cutoff".into(),
+                                )
+                            })?,
+                        },
+                    )
+                    .await
+            }
+            (None, None) => {
+                runner
+                    .prepare_product_qualified_for_run_start(record, request, inputs, evaluation)
+                    .await
+            }
+            _ => {
+                return Err(AgentdError::Protocol(
+                    "physical prompt custody differs".into(),
+                ));
+            }
+        }
+        .map_err(|error| {
+            AgentdError::Protocol(format!(
+                "canonical intelligence preparation failed: {error}"
+            ))
+        })?;
 
         if let crate::AgentdIntelligenceProductOutcomeV1::Ready(prepared) = &outcome {
             prepared.require_run_start(record).map_err(|error| {
@@ -865,69 +938,37 @@ impl AgentdState {
             })?;
         }
 
-        let authenticated_intuition =
-            crate::intuition_policy_serving::authenticate_canonical_intuition(
-                self,
-                intuition_product,
-                intuition_request,
-                episode_id,
-                run_snapshot_digest,
-                &outcome,
-                || {
-                    let now = self.require_current_policy_run_start(record)?;
-                    if let crate::AgentdIntelligenceProductOutcomeV1::Ready(prepared) = &outcome {
-                        prepared.require_run_start_budget().map_err(|error| {
-                            AgentdError::Protocol(format!("canonical remaining budget: {error}"))
-                        })?;
-                    }
-                    Ok(now)
-                },
-            )?;
-
-        // All fallible operations after policy commit stay inside this result.
-        // The final conversion retains the receipt on every failure, including
-        // either freshness check, run-lock acquisition and context attachment.
-        let admission = (|| match outcome {
-            crate::AgentdIntelligenceProductOutcomeV1::Ready(prepared) => {
-                // Authentication may have consumed the narrower canonical budget.
-                prepared.require_run_start_budget().map_err(|error| {
-                    AgentdError::Protocol(format!("canonical remaining budget: {error}"))
-                })?;
-                let first_now = self.require_current_policy_run_start(record)?;
-                let second_now = self.require_current_policy_run_start(record)?;
-                let now_ms = first_now.max(second_now);
-                let mut runs = self.runs.lock().map_err(poisoned_state)?;
-                // Do not acquire State/Fleet/AuthBus locks while holding runs.
-                // Recheck both retained time boundaries after this final lock wait.
-                let run_receipt = prepared
-                    .admit_revalidated_run_start(&mut runs, record, now_ms)
-                    .map_err(|error| match error {
-                        crate::AgentdIntelligenceProductError::TimedOut => {
-                            run_error(AgentRunError::InvalidDeadline)
-                        }
-                        crate::AgentdIntelligenceProductError::Run(source) => run_error(source),
-                        source => {
-                            AgentdError::Protocol(format!("original RunStart admission: {source}"))
-                        }
-                    })?;
-                self.track_intelligence_receipt(&run_receipt);
-                Ok(crate::AgentdIntelligenceAdmittedOutcomeV1::Ready {
-                    prepared,
-                    run_receipt,
-                })
+        let work = intelligence_physical::CanonicalAdmissionWorkV1 {
+            record: record.clone(),
+            intuition_product,
+            intuition_request,
+            episode_id,
+            run_snapshot_digest,
+            outcome,
+        };
+        match (physical_custody, physical_deadline) {
+            (Some(custody), Some(deadline)) => {
+                runner
+                    .run_retained_owner_work_until(deadline, move || {
+                        let result = custody.state.finish_canonical_owner_work(work);
+                        // Capture the whole custody value, including the original
+                        // File, through the actual synchronous operation's end.
+                        drop(custody);
+                        result
+                    })
+                    .await
+                    .map_err(|error| {
+                        AgentdError::from(crate::AgentdIntuitionServiceErrorV1::OwnerWork(
+                            Box::new(error),
+                        ))
+                    })?
+                    .map(Some)
             }
-            crate::AgentdIntelligenceProductOutcomeV1::Abstained => {
-                Ok(crate::AgentdIntelligenceAdmittedOutcomeV1::Abstained)
-            }
-            crate::AgentdIntelligenceProductOutcomeV1::SlowPath => {
-                Ok(crate::AgentdIntelligenceAdmittedOutcomeV1::SlowPath)
-            }
-        })();
-        crate::intuition_policy_service::finish_canonical_admission(
-            admission,
-            authenticated_intuition,
-        )
-        .map(Some)
+            (None, None) => self.finish_canonical_owner_work(work).map(Some),
+            _ => Err(AgentdError::Protocol(
+                "physical owner cutoff differs".into(),
+            )),
+        }
     }
 
     /// Revalidate a durable run-start record against the current owner trust,

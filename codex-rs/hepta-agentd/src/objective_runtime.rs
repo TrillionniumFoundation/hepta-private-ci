@@ -398,7 +398,13 @@ impl ObjectiveRuntimeHost {
                                 "canonical intuition admission bound"
                             );
                         }
-                        admission.disposition()
+                        match agentd
+                            .complete_physical_intelligence(&record, &admission)
+                            .await?
+                        {
+                            Some(receipt) => receipt.disposition(),
+                            None => admission.disposition(),
+                        }
                     }
                     None => {
                         agentd.start_current_run_start_record(&record)?;

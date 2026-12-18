@@ -2,6 +2,13 @@
 
 use super::*;
 
+pub(super) struct AgentdPreparationModeV1 {
+    pub(super) evaluation: AgentdEvaluationModeV1,
+    pub(super) prompt_delivery: Option<crate::AgentdIntelligencePromptDeliveryV1>,
+    pub(super) writer_custody: Option<std::sync::Arc<std::fs::File>>,
+    pub(super) original_deadline: Option<Instant>,
+}
+
 impl AgentdIntelligenceProductRunnerV1 {
     pub fn new(
         authority_file: PathBuf,
@@ -103,7 +110,12 @@ impl AgentdIntelligenceProductRunnerV1 {
             generation,
             fence,
             /*run_start*/ None,
-            evaluation_mode,
+            AgentdPreparationModeV1 {
+                evaluation: evaluation_mode,
+                prompt_delivery: None,
+                writer_custody: None,
+                original_deadline: None,
+            },
         )
         .await
     }
@@ -121,7 +133,12 @@ impl AgentdIntelligenceProductRunnerV1 {
             record,
             request,
             inputs,
-            AgentdEvaluationModeV1::Signed,
+            AgentdPreparationModeV1 {
+                evaluation: AgentdEvaluationModeV1::Signed,
+                prompt_delivery: None,
+                writer_custody: None,
+                original_deadline: None,
+            },
         )
         .await
     }
@@ -139,7 +156,42 @@ impl AgentdIntelligenceProductRunnerV1 {
             record,
             request,
             inputs,
-            AgentdEvaluationModeV1::Product(Box::new(product)),
+            AgentdPreparationModeV1 {
+                evaluation: AgentdEvaluationModeV1::Product(Box::new(product)),
+                prompt_delivery: None,
+                writer_custody: None,
+                original_deadline: None,
+            },
+        )
+        .await
+    }
+
+    pub(crate) async fn prepare_physical_product_qualified_for_run_start(
+        &self,
+        record: &codex_hepta_learning_ledger::RunStartRecordV1,
+        request: CanonicalIntelligenceRunRequestV1,
+        inputs: AgentdIntelligenceOwnerInputsV1,
+        product: AgentdProductEvaluationV1,
+        physical: PhysicalPreparationV1,
+    ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
+        let PhysicalPreparationV1 {
+            prompt,
+            writer_custody,
+            deadline,
+        } = physical;
+        prompt
+            .require_request(&request)
+            .map_err(AgentdIntelligenceProductError::Canonical)?;
+        self.prepare_for_run_start_with_evaluation(
+            record,
+            request,
+            inputs,
+            AgentdPreparationModeV1 {
+                evaluation: AgentdEvaluationModeV1::Product(Box::new(product)),
+                prompt_delivery: Some(prompt),
+                writer_custody: Some(writer_custody),
+                original_deadline: Some(deadline),
+            },
         )
         .await
     }
@@ -149,7 +201,7 @@ impl AgentdIntelligenceProductRunnerV1 {
         record: &codex_hepta_learning_ledger::RunStartRecordV1,
         request: CanonicalIntelligenceRunRequestV1,
         inputs: AgentdIntelligenceOwnerInputsV1,
-        evaluation_mode: AgentdEvaluationModeV1,
+        mode: AgentdPreparationModeV1,
     ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
         let original = crate::intelligence_run_start::RunStartProvenance::from_record(record)
             .inspect_err(|_| self.telemetry.record_run_identity_rejection())?;
@@ -169,7 +221,7 @@ impl AgentdIntelligenceProductRunnerV1 {
             record.snapshot.generation,
             record.snapshot.fence_digest.to_string(),
             Some(original),
-            evaluation_mode,
+            mode,
         )
         .await
     }

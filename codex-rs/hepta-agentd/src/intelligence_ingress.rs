@@ -70,6 +70,13 @@ pub struct AgentdProductQualifiedInvocationV1 {
     pub evaluation: AgentdProductEvaluationV1,
 }
 
+/// Product evidence and the same owner-prepared bytes for an explicit physical route.
+/// Ordinary configured providers retain their existing qualified interface.
+pub struct AgentdPhysicalProductQualifiedInvocationV1 {
+    pub qualified: AgentdProductQualifiedInvocationV1,
+    pub prompt: crate::AgentdIntelligencePromptDeliveryV1,
+}
+
 impl AgentdIntelligenceInvocationV1 {
     pub(crate) fn validate(
         &self,
@@ -162,6 +169,18 @@ pub trait AgentdIntelligenceInvocationProviderV1: Send + Sync {
     ) -> Result<AgentdProductQualifiedInvocationV1, AgentdError> {
         Err(AgentdError::Invalid(
             "agentd.intelligence.product_qualification_required".to_string(),
+        ))
+    }
+
+    /// Supply the original qualified invocation and authenticated prompt/context
+    /// material for an explicitly installed physical host. No legacy fallback.
+    fn build_physical_product_qualified(
+        &self,
+        _identity: &AgentdIdentity,
+        _record: &RunStartRecordV1,
+    ) -> Result<AgentdPhysicalProductQualifiedInvocationV1, AgentdError> {
+        Err(AgentdError::Invalid(
+            "agentd.intelligence.physical_prompt_required".to_string(),
         ))
     }
 }

@@ -863,6 +863,27 @@ pub struct PromptExerciseDecisionV1 {
     pub authority: AuthorityPosture,
 }
 
+impl PromptExerciseDecisionV1 {
+    /// Check the deterministic receipt against its retained portfolio digest.
+    /// This does not refresh a registry or confer execution authority.
+    pub fn is_bound_to_portfolio_receipt(&self, portfolio_digest: Digest32) -> bool {
+        !portfolio_digest.is_zero()
+            && !self.policy_digest.is_zero()
+            && !self.receipt_digest.is_zero()
+            && !self.authority.grants_any()
+            && self.receipt_digest
+                == digest_exercise_receipt(
+                    &self.factor_or_portfolio_id,
+                    self.decision_boundary,
+                    self.exercise_now_value_q32,
+                    self.wait_value_q32,
+                    self.decision,
+                    self.policy_digest,
+                    portfolio_digest,
+                )
+    }
+}
+
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct PromptExerciseRequestV1 {
     pub decision_boundary: PromptDecisionBoundaryV1,

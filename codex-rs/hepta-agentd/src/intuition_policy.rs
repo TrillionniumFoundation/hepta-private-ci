@@ -69,7 +69,7 @@ pub struct AgentdIntuitionPolicyPinsV2 {
 struct AgentdIntuitionProductRuntimeV1 {
     pins: AgentdIntuitionPolicyPinsV2,
     learning: Arc<IntuitionPolicyLearningSink>,
-    recording: Option<crate::AgentdIntelligenceLearningHostV1>,
+    recording: Option<Arc<crate::AgentdIntelligenceLearningHostV1>>,
 }
 
 pub struct AgentdIntuitionPolicyHostV1 {
@@ -424,11 +424,26 @@ impl AgentdIntuitionPolicyHostV1 {
         self.product
             .as_mut()
             .ok_or(AgentdIntuitionPolicyError::ProductHostRequired)?
-            .recording = Some(recording);
+            .recording = Some(Arc::new(recording));
         Ok(self)
     }
 
-    /// Observe pending policy facts after reopening. Missing full prepared proof
+    /// Return the existing recording owner, with the exact policy writer still shared.
+    /// This cannot open a replacement outbox or create an issuer.
+    pub fn learning_recording_owner(
+        &self,
+    ) -> Result<Arc<crate::AgentdIntelligenceLearningHostV1>, AgentdIntuitionPolicyError> {
+        self.product
+            .as_ref()
+            .and_then(|product| product.recording.as_ref())
+            .map(Arc::clone)
+            .ok_or(AgentdIntuitionPolicyError::InvalidHost(
+                "policy recording is not configured",
+            ))
+    }
+
+    /// Observe pending Decision/Outcome facts on this same outbox after reopening.
+    /// Missing full prepared policy proof
     /// returns a typed admission-required error; this method never appends.
     pub fn observe_learning_recording(
         &self,
@@ -439,7 +454,7 @@ impl AgentdIntuitionPolicyHostV1 {
             .ok_or(AgentdIntuitionPolicyError::InvalidHost(
                 "policy recording is not configured",
             ))?
-            .observe_policy_records()
+            .observe_recorded_history()
             .map_err(|error| AgentdIntuitionPolicyError::LearningRecording(Box::new(error)))
     }
 

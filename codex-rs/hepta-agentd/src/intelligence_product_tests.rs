@@ -1515,3 +1515,6 @@ async fn canonical_runner_uses_the_durable_running_generation_and_fence_with_pro
         ))
     ));
 }
+
+#[path = "intelligence_retained_io_tests.rs"]
+mod retained_io;

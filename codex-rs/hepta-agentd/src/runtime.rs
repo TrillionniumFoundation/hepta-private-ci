@@ -107,6 +107,7 @@ pub async fn run_with_shutdown(
     let intuition_policy_host = config.intuition_policy_host();
     let intelligence_product = config.intelligence_product_runner();
     let intelligence_invocation = config.intelligence_invocation_provider();
+    let intelligence_physical = config.intelligence_physical_host();
     let objective_input_owner = config.objective_input_owner();
     let memory_federation_host_profile = config.memory_federation_host_profile();
     let (identity, registry, writer_lock) = config.into_parts();
@@ -155,6 +156,9 @@ pub async fn run_with_shutdown(
         state.intelligence_invocation.set(provider).map_err(|_| {
             AgentdError::Invalid("intelligence invocation provider already attached".to_string())
         })?;
+    }
+    if let Some(host) = intelligence_physical {
+        state.attach_physical_runtime(&writer_lock, host)?;
     }
     if let Some(runner) = state.intelligence_product.get() {
         runner

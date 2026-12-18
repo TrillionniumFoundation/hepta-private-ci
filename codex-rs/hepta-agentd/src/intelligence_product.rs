@@ -7,9 +7,11 @@
 //! proposal digest or append the exact Decision/Outcome event.
 //!
 //! A timed-out worker may finish pure computation later, but its result is
-//! dropped and it has no effect/ledger capability. Durable ledger uncertainty is
-//! represented explicitly and reconciled only by replaying the exact event with
-//! its original predecessor through a freshly recovered journal.
+//! dropped and it has no effect/ledger capability. Explicit durable owner work
+//! uses that same bounded pool, retains the original registered writer, and
+//! returns an observation of the original operation when waiting expires.
+//! Durable ledger uncertainty remains explicit; observing a late receipt never
+//! authorizes another append or physical dispatch.
 
 #[cfg(feature = "qualification-legacy-learning-write")]
 use codex_hepta_intelligence::AdvisoryDecisionV1;
@@ -113,6 +115,12 @@ pub use crate::intelligence_authority::IntelligenceAuthorityVerifierV1;
 use crate::intelligence_authority::intelligence_authority_signing_payload_v2 as authority_signing_payload;
 use crate::intelligence_authority_rollback::IntelligenceAuthorityRollbackGuardV1;
 
+pub(crate) struct PhysicalPreparationV1 {
+    pub(crate) prompt: crate::AgentdIntelligencePromptDeliveryV1,
+    pub(crate) writer_custody: std::sync::Arc<std::fs::File>,
+    pub(crate) deadline: Instant,
+}
+
 pub struct AgentdIntelligenceOwnerInputsV1 {
     pub objective_envelope: ObjectiveSourceEnvelopeV1,
     pub objective_profile: ObjectiveAdmissionProfileV1,
@@ -148,6 +156,7 @@ pub struct PreparedAgentdIntelligenceRunV1 {
     // The original preparation cutoff survives authentication and lock waits.
     // It is process-local budget state, not a replacement for signed RunStart time.
     run_start_deadline: Option<Instant>,
+    prompt_delivery: Option<std::sync::Arc<crate::AgentdIntelligencePromptDeliveryV1>>,
 }
 
 impl PreparedAgentdIntelligenceRunV1 {
@@ -173,6 +182,21 @@ impl PreparedAgentdIntelligenceRunV1 {
     #[must_use]
     pub fn context_attachment(&self) -> crate::AgentContextAttachment {
         self.context_attachment.clone()
+    }
+
+    /// Original physical payload retained by the canonical producer, when the
+    /// explicit physical route was selected. This grants no execution authority.
+    #[must_use]
+    pub fn prompt_delivery(&self) -> Option<&crate::AgentdIntelligencePromptDeliveryV1> {
+        self.prompt_delivery.as_deref()
+    }
+
+    pub(crate) fn canonical_snapshot_digest(&self) -> Digest32 {
+        self.snapshot.digest()
+    }
+
+    pub(crate) fn original_deadline(&self) -> Option<Instant> {
+        self.run_start_deadline
     }
 
     pub(crate) fn require_run_start(
@@ -292,8 +316,13 @@ mod prepare;
 mod prepared_integrity;
 #[path = "intelligence_product_runner.rs"]
 mod runner;
+use runner::AgentdPreparationModeV1;
+#[path = "intelligence_learning_io.rs"]
+mod learning_io;
 #[path = "intelligence_product_worker.rs"]
 mod worker;
+pub use learning_io::AgentdIntelligenceIoErrorV1;
+pub use learning_io::AgentdIntelligenceIoObservationV1;
 
 fn wall_clock_ms() -> Result<u64, AgentdIntelligenceProductError> {
     let millis = SystemTime::now()

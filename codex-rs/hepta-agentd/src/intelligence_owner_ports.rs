@@ -19,6 +19,9 @@ pub(super) struct AgentdOwnerPortsV1 {
     evaluation_request: Option<EvaluationRequest>,
     evaluation_session: Option<AgentdOwnerEvaluationSessionV1>,
     selected_candidate: Option<StableId>,
+    prompt_delivery: Option<std::sync::Arc<crate::AgentdIntelligencePromptDeliveryV1>>,
+    neural_output: Option<Digest32>,
+    prompt_output: Option<Digest32>,
 }
 
 impl AgentdOwnerPortsV1 {
@@ -43,7 +46,18 @@ impl AgentdOwnerPortsV1 {
             evaluation_request: Some(value.evaluation_request),
             evaluation_session,
             selected_candidate: None,
+            prompt_delivery: None,
+            neural_output: None,
+            prompt_output: None,
         }
+    }
+
+    pub(super) fn with_prompt_delivery(
+        mut self,
+        prompt: Option<std::sync::Arc<crate::AgentdIntelligencePromptDeliveryV1>>,
+    ) -> Self {
+        self.prompt_delivery = prompt;
+        self
     }
 
     pub(super) fn reject(stage: CanonicalStageV1, label: &'static str) -> CanonicalPortFailureV1 {
@@ -201,6 +215,7 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
         if receipt.authority.grants_any() {
             return Err(Self::reject(input.stage, "neural authority"));
         }
+        self.neural_output = Some(receipt.checkpoint_after);
         Self::receipt(
             input,
             "neuron.runtime",
@@ -218,6 +233,25 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
             return Err(Self::reject(input.stage, "prompt objective"));
         }
         let started = Instant::now();
+        if let Some(prompt) = &self.prompt_delivery {
+            if self.neural_output != Some(input.predecessor_digest) {
+                return Err(Self::reject(
+                    input.stage,
+                    "physical prompt neural predecessor",
+                ));
+            }
+            let binding = prompt
+                .require_stage(input.objective_digest, input.snapshot_digest)
+                .map_err(|_| Self::reject(input.stage, "owner-backed prompt delivery"))?;
+            Self::within_budget(input, started)?;
+            self.prompt_output = Some(binding.prompt_stage_digest);
+            return Self::receipt(
+                input,
+                "prompt.optimizer",
+                binding.prompt_stage_digest,
+                CanonicalPortDecisionV1::Continue,
+            );
+        }
         let receipt =
             optimize(request).map_err(|_| Self::reject(input.stage, "prompt optimization"))?;
         Self::within_budget(input, started)?;
@@ -245,6 +279,22 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
             return Err(Self::reject(input.stage, "intuition objective"));
         }
         let started = Instant::now();
+        if self.prompt_delivery.is_some() {
+            let neural = self
+                .neural_output
+                .ok_or_else(|| Self::reject(input.stage, "actual neural output missing"))?;
+            let prompt = self
+                .prompt_output
+                .ok_or_else(|| Self::reject(input.stage, "actual prompt output missing"))?;
+            if input.predecessor_digest != prompt
+                || request.state_digest != crate::prompt_conditioned_state_digest_v1(neural, prompt)
+            {
+                return Err(Self::reject(
+                    input.stage,
+                    "signed prompt-conditioned policy state",
+                ));
+            }
+        }
         let receipt = decide_calibrated_v2(request)
             .map_err(|_| Self::reject(input.stage, "intuition decision"))?;
         Self::within_budget(input, started)?;
@@ -283,6 +333,24 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
             return Err(Self::reject(input.stage, "context binding"));
         }
         let started = Instant::now();
+        if let Some(prompt) = &self.prompt_delivery {
+            let binding = prompt
+                .require_stage(input.objective_digest, input.snapshot_digest)
+                .map_err(|_| Self::reject(input.stage, "owner-backed context delivery"))?;
+            if self.prompt_output != Some(binding.prompt_stage_digest) {
+                return Err(Self::reject(
+                    input.stage,
+                    "physical prompt/context substitution",
+                ));
+            }
+            Self::within_budget(input, started)?;
+            return Self::receipt(
+                input,
+                "context.compiler",
+                binding.context_attachment_digest,
+                CanonicalPortDecisionV1::Continue,
+            );
+        }
         let receipt = compile(request).map_err(|_| Self::reject(input.stage, "context compile"))?;
         Self::within_budget(input, started)?;
         if receipt.authority.grants_any() {

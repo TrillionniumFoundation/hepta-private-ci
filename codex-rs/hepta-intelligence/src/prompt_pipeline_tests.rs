@@ -324,3 +324,87 @@ fn revocation_after_compilation_blocks_attachment_preparation() {
         )
     );
 }
+
+fn retained_delivery_fixture() -> (PreparedPromptContextV1, PreparedPromptDeliveryV1) {
+    let (_temp, registry, portfolio, exercise) = fixture();
+    let prepared = compile_exercised_prompt_context_v1(
+        &registry,
+        &portfolio,
+        compile_request(exercise.clone()),
+        &ByteTokenizer,
+    )
+    .expect("original owner-prepared context");
+    let mut refreshed = exercise;
+    refreshed.decision_boundary =
+        codex_hepta_prompt_optimizer::canonical::PromptDecisionBoundaryV1::BeforeVerification;
+    let delivery = prepare_prompt_delivery_v1(
+        &registry,
+        &portfolio,
+        &prepared,
+        PromptDeliveryPrepareRequestV1 {
+            exercise: refreshed,
+            serialization_id: id("serialization:retained"),
+            serialized_payload: b"prefix|payload:a|suffix".to_vec(),
+            attachment_id: id("attachment:retained"),
+        },
+        &ByteTokenizer,
+    )
+    .expect("original owner-prepared delivery");
+    (prepared, delivery)
+}
+
+#[test]
+fn retained_delivery_checks_full_payload_receipts_and_materialization() {
+    let (prepared, delivery) = retained_delivery_fixture();
+    assert_ne!(
+        prepared.exercise.decision_boundary,
+        delivery.exercise.decision_boundary
+    );
+    delivery
+        .validate_for(&prepared)
+        .expect("valid refreshed advisory receipt");
+    let mut changed = delivery.clone();
+    changed.serialized_payload[0] ^= 1;
+    assert!(changed.validate_for(&prepared).is_err());
+    let mut changed = delivery.clone();
+    changed.materialization.payloads[0].payload[0] ^= 1;
+    assert!(changed.validate_for(&prepared).is_err());
+    let mut changed = delivery.clone();
+    changed.serialization_proof.occurrences[0].end_offset += 1;
+    assert!(changed.validate_for(&prepared).is_err());
+    let mut changed = delivery.clone();
+    changed.exercise.receipt_digest = digest("substituted-exercise-receipt");
+    assert!(changed.validate_for(&prepared).is_err());
+    let mut changed_context = prepared.clone();
+    changed_context.exercise.wait_value_q32 = codex_hepta_types::FixedQ32::from_raw(
+        prepared
+            .exercise
+            .wait_value_q32
+            .raw()
+            .checked_add(/*rhs*/ 1)
+            .expect("fixture wait bound"),
+    );
+    assert!(delivery.validate_for(&changed_context).is_err());
+    let mut changed = delivery;
+    changed.exercise.decision =
+        codex_hepta_prompt_optimizer::canonical::PromptExerciseActionV1::Wait;
+    assert!(changed.validate_for(&prepared).is_err());
+}
+
+#[test]
+fn retained_delivery_rejects_another_compilation_and_model_profile() {
+    let (prepared, delivery) = retained_delivery_fixture();
+    let (_temp, registry, portfolio, exercise) = fixture();
+    let mut request = compile_request(exercise);
+    request.compilation_id = id("compilation:another");
+    let another =
+        compile_exercised_prompt_context_v1(&registry, &portfolio, request, &ByteTokenizer)
+            .expect("second real compilation");
+    assert!(delivery.validate_for(&another).is_err());
+    let mut changed = prepared.clone();
+    changed.model_profile.serializer_digest = digest("another-serializer");
+    assert!(delivery.validate_for(&changed).is_err());
+    let mut changed = prepared;
+    changed.model_profile.maximum_context_tokens = 1;
+    assert!(delivery.validate_for(&changed).is_err());
+}
