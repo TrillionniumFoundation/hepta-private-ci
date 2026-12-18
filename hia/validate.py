@@ -596,6 +596,8 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
         if native_elf_naming is not None:
             checks.append(("native-elf-naming-budget", "test_native_elf_naming_budget.py",
                            ["--artifacts", native, "--hepta-root", hepta], "checks"))
+            checks.append(("native-elf-remainders-budget", "test_native_elf_remainders_budget.py",
+                           ["--artifacts", native, "--hepta-root", hepta], "checks"))
         if "fd_transfer" in data["platform_components"]:
             checks.append(("fd-build-receipt", "test_fd_transfer_build.py",
                            ["--artifacts", native], "checks"))

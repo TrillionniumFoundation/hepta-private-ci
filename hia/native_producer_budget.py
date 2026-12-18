@@ -10,7 +10,7 @@ LIMITS = {"cpu_seconds": 10, "address_bytes": 256 << 20, "stack_bytes": 8 << 20,
           "member_output_capacity": 1 << 20, "compiler_workspace_bytes": 1 << 20}
 
 
-def wrap(image, output):
+def wrap(image, output, *, text_builder=None):
     """Accept only the qualified source builder's closed static ELF layout."""
     header = struct.unpack_from("<16sHHIQQQIHHHHHH", image)
     expected = (b"\x7fELF\x02\x01\x01\0" + b"\0" * 8, 2, 62, 1,
@@ -23,10 +23,14 @@ def wrap(image, output):
     source = Path(__file__).with_suffix(".S")
     captured = source.read_bytes()
     obj, binary = output / "budget.o", output / "budget.bin"
-    commands = [["as", "--64", "-o", str(obj), str(source)],
-                ["objcopy", "-O", "binary", "-j", ".text", str(obj), str(binary)]]
-    for command in commands:
+    commands = [["as", "--64", "-o", str(obj), str(source)]]
+    subprocess.run(commands[0], check=True, capture_output=True, timeout=60)
+    if text_builder is None:
+        command = ["objcopy", "-O", "binary", "-j", ".text", str(obj), str(binary)]
         subprocess.run(command, check=True, capture_output=True, timeout=60)
+        commands.append(command)
+    else:
+        text_builder.emit_launcher_text(obj, binary)
     stub = bytearray(binary.read_bytes())
     if not 0 < len(stub) <= 1024 or stub[-8:] != b"\0" * 8:
         raise ValueError("fixed budget adapter shape differs")

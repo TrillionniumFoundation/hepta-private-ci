@@ -7,11 +7,16 @@ filegroup(
         "cargo_fd_elf.rs",
         "cargo_native_archive.rs",
         "cargo_native_elf_naming.rs",
+        "cargo_native_elf_remainders.rs",
         "cargo_native_producer.rs",
         "experimental/native_archive/archive_emit.hepta",
         "experimental/native_archive/contract.json",
         "experimental/native_elf_naming/contract.json",
         "experimental/native_elf_naming/normalize.hepta",
+        "experimental/native_elf_remainders/fd_rename.contract.json",
+        "experimental/native_elf_remainders/fd_rename.hepta",
+        "experimental/native_elf_remainders/launcher_text.contract.json",
+        "experimental/native_elf_remainders/launcher_text.hepta",
         "fd_archive.py",
         "fd_build.py",
         "fd_transfer.contract.json",
@@ -21,6 +26,8 @@ filegroup(
         "native_archive_backend.py",
         "native_elf_naming.selection.json",
         "native_elf_naming_backend.py",
+        "native_elf_remainders.selection.json",
+        "native_elf_remainders_backend.py",
         "native_producer_budget.S",
         "native_producer_budget.py",
         "native_source_producer.py",
@@ -29,8 +36,22 @@ filegroup(
     visibility = ["//visibility:public"],
 )
 
+filegroup(
+    name = "build_helpers",
+    srcs = [
+        "cargo_build.rs",
+        "cargo_native_archive.rs",
+        "cargo_native_elf_naming.rs",
+        "cargo_native_elf_remainders.rs",
+        "cargo_native_producer.rs",
+    ],
+    visibility = ["//visibility:public"],
+)
+
 exports_files([
     "cargo_native_archive.rs",
+    "cargo_native_elf_naming.rs",
+    "cargo_native_elf_remainders.rs",
     "cargo_build.rs",
     "cargo_native_producer.rs",
     "cargo_fd_build.rs",

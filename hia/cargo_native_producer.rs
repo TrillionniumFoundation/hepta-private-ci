@@ -30,23 +30,23 @@ fn hia_admit_producer(
         &root.join("cargo_native_producer.rs"),
         &hia_json_hash(report, "producer_cargo_helper_sha256"),
     );
-    let schema = if hia_json_field(report, "schema") == "\"codex.hia.native-build.v4\"" {
+    let schema = if hia_json_field(report, "schema") == "\"codex.hia.native-build.v5\"" {
         assert!(
             mode == "native-selfhost" || mode == HIA_PRODUCER_MODE,
             "unknown producer mode"
         );
         assert_eq!(
             hia_json_field(report, "object_naming"),
-            "\"native-hia-elf-name-v1\""
+            "\"native-hia-elf-name-v2\""
         );
         assert!(
             matches!(
                 hia_json_field(report, "archive_backend").as_str(),
                 "\"gnu-ar-crsD\"" | "\"native-hia-ar-v1\""
             ),
-            "unknown v4 archive backend"
+            "unknown v5 archive backend"
         );
-        "\"codex.hia.native-build.v4\""
+        "\"codex.hia.native-build.v5\""
     } else if hia_json_field(report, "schema") == "\"codex.hia.native-build.v3\"" {
         assert!(
             mode == "native-selfhost" || mode == HIA_PRODUCER_MODE,
@@ -78,7 +78,14 @@ fn hia_admit_producer(
     );
     let receipt = std::str::from_utf8(&raw).unwrap_or_else(|_| panic!("producer receipt UTF8"));
     for (key, value) in [
-        ("schema", "\"codex.hia.native-source-producer.v2\""),
+        (
+            "schema",
+            if schema == "\"codex.hia.native-build.v5\"" {
+                "\"codex.hia.native-source-producer.v3\""
+            } else {
+                "\"codex.hia.native-source-producer.v2\""
+            },
+        ),
         ("status", "\"built\""),
         ("build_mode", "\"native-selfhost-source-bundle-v1\""),
         ("budget_profile", "\"linux-x86_64-selfhost-disposable-v1\""),
@@ -103,6 +110,22 @@ fn hia_admit_producer(
             hia_json_field(receipt, key),
             value,
             "producer admission {key}"
+        );
+    }
+    if schema == "\"codex.hia.native-build.v5\"" {
+        hia_archive_expect(
+            receipt,
+            "startup_text_backend",
+            "\"native-hia-elf-remainders-v1\"",
+        );
+        let _ = hia_json_hash(receipt, "launcher_text_recipe_sha256");
+    } else {
+        assert!(
+            !receipt
+                .lines()
+                .any(|line| line.starts_with("  \"startup_text_backend\":")
+                    || line.starts_with("  \"launcher_text_recipe_sha256\":")),
+            "legacy producer claims native launcher evidence"
         );
     }
     assert_eq!(

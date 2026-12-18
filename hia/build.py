@@ -230,7 +230,8 @@ def main():
     archive_inputs = {p: p.read_bytes() for p in (archive_driver, archive_helper)}
     naming_driver = ROOT / "native_elf_naming_backend.py"
     naming_helper = ROOT / "cargo_native_elf_naming.rs"
-    naming_inputs = {p: p.read_bytes() for p in (naming_driver, naming_helper)}
+    remainder_helper = ROOT / "cargo_native_elf_remainders.rs"
+    naming_inputs = {p: p.read_bytes() for p in (naming_driver, naming_helper, remainder_helper)}
     lock = json.loads(lock_bytes)
     platform_inputs = fd_build.capture(ROOT, lock)
     expected_bootstrap = lock.get("bootstrap_sha256")
@@ -267,6 +268,7 @@ def main():
         "object_naming": naming_backend.MODE if args.native_elf_naming else naming_backend.LEGACY,
         "naming_driver_sha256": hashlib.sha256(naming_inputs[naming_driver]).hexdigest(),
         "naming_cargo_helper_sha256": hashlib.sha256(naming_inputs[naming_helper]).hexdigest(),
+        "remainder_cargo_helper_sha256": hashlib.sha256(naming_inputs[remainder_helper]).hexdigest(),
         "build_mode": "seed-only" if args.seed_only else "native-selfhost",
         "bootstrap_generations": [], "modules": {},
         "whole_codex_rewritten": False, "production_dispatch_migrated": False,
@@ -312,6 +314,9 @@ def main():
             ROOT, args.native_elf_naming, hepta, lock, assemble_program,
             selfhost_object_source, entry_profile, invoke) if args.native_elf_naming else None
         if naming_engine is not None:
+            naming_engine.remainders.bootstrap(
+                output, compiler, compile_stage, inspect_selfhost_object,
+                source_cli_selected=bool(args.native_source_producer))
             source_inputs.update(naming_engine.inputs)
         component_compile = compile_stage
         if args.native_source_producer:
@@ -332,7 +337,8 @@ def main():
             if naming_engine is not None:
                 prepared[naming_backend.AUXILIARY] = naming_engine.prepared
             component_compile, receipt_sha, producer_inputs = producer.compile_components(
-                args.native_source_producer, compiler, prepared, output)
+                args.native_source_producer, compiler, prepared, output,
+                text_builder=naming_engine.remainders if naming_engine is not None else None)
             record["native_producer_receipt_sha256"] = receipt_sha
             source_inputs.update(producer_inputs)
         if archive_engine is not None:

@@ -5,9 +5,11 @@ from pathlib import Path
 import struct
 import subprocess
 
-MODE = "native-hia-elf-name-v1"
+import native_elf_remainders_backend as remainder_backend
+
+MODE = "native-hia-elf-name-v2"
 LEGACY = "gnu-objcopy-f0"
-SCHEMA = "codex.hia.native-build.v4"
+SCHEMA = "codex.hia.native-build.v5"
 AUXILIARY = "native_elf_naming_kernel"
 CAPACITY = 1 << 20
 LINK_FIELDS = ("naming_backend", "naming_backend_receipt_sha256", "naming_recipe_sha256")
@@ -34,7 +36,7 @@ def link_fields(record, row):
     if record["schema"] != SCHEMA:
         return {}
     if record.get("object_naming") != MODE:
-        raise ValueError("v4 requires its explicit native ELF naming backend")
+        raise ValueError("v5 requires its explicit native ELF naming backend")
     return {
         "naming_backend": MODE,
         "naming_backend_receipt_sha256": record["native_elf_naming_receipt_sha256"],
@@ -55,9 +57,9 @@ class NativeElfNaming:
         self.config = json.loads(selected)
         fields = {"schema", "backend", "revision", "compiler_sha256", "source_sha256",
                   "contract_sha256", "kernel_object_sha256", "kernel_library_sha256",
-                  "observer_sha256", "observer_driver_sha256"}
+                  "observer_sha256", "observer_driver_sha256", "remainder_selection_sha256"}
         if (set(self.config) != fields or
-                self.config["schema"] != "codex.hia.native-elf-naming-selection.v1" or
+                self.config["schema"] != "codex.hia.native-elf-naming-selection.v2" or
                 self.config["backend"] != MODE or self.config["revision"] != lock["revision"] or
                 self.config["compiler_sha256"] != lock["bootstrap_sha256"] or
                 lock["target"] != "x86_64-unknown-linux-gnu" or AUXILIARY in lock["modules"]):
@@ -77,6 +79,12 @@ class NativeElfNaming:
         self.core_sha256 = checked.sha256
         profile({"modules": [AUXILIARY]}, AUXILIARY, checked.as_dict())
         self.prepared = object_source(self.source, checked.as_dict())
+        self.remainders = remainder_backend.NativeElfRemainders(
+            self.root, self.hepta, lock, assemble, object_source, profile, invoke)
+        remainder_selection = self.remainders.inputs[self.root / "native_elf_remainders.selection.json"]
+        if sha(remainder_selection) != self.config["remainder_selection_sha256"]:
+            raise ValueError("native ELF remainder selection differs from the selected naming bundle")
+        self.inputs.update(self.remainders.inputs)
         self.rows = {}
         self.directory = None
 
@@ -204,8 +212,9 @@ class NativeElfNaming:
         if any(p.read_bytes() != raw for p, raw in self.inputs.items()):
             raise ValueError("native ELF naming captured inputs changed before admission")
         receipt = {
-            "schema": "codex.hia.native-elf-naming-backend.v1", "status": "built", "backend": MODE,
+            "schema": "codex.hia.native-elf-naming-backend.v2", "status": "built", "backend": MODE,
             "revision": self.lock["revision"], "compiler_sha256": self.config["compiler_sha256"],
+            "remainder_backend_receipt_sha256": self.remainders.finish(),
             "kernel_receipt_sha256": self.kernel_sha256, "kernel_object_sha256": self.kernel["object_sha256"],
             "kernel_library_sha256": self.kernel["library_sha256"],
             "observer_sha256": self.config["observer_sha256"],

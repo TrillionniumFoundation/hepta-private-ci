@@ -272,7 +272,7 @@ def verify(artifacts, module, borrowed_module=None):
             read(path)
     for path in admit_archive(artifacts, report):
         read(path)
-    expected_schema = ("codex.hia.native-build.v4" if naming_selected(report) else
+    expected_schema = ("codex.hia.native-build.v5" if naming_selected(report) else
                        "codex.hia.native-build.v3" if archive_selected(report) else
                        "codex.hia.native-build.v2" if source_producer else "codex.hia.native-build.v1")
     equal("native-build-schema", report["schema"], expected_schema)

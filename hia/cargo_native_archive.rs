@@ -44,7 +44,7 @@ fn hia_parse_link<'a>(raw: &'a [u8], prefix: &str, fixed: &[&'static str]) -> Hi
     let legacy = format!("{prefix}.v1");
     let producer = format!("{prefix}.v2");
     let archive = format!("{prefix}.v3");
-    let named = format!("{prefix}.v4");
+    let named = format!("{prefix}.v5");
     assert!(
         matches!(lines.first(), Some(&s) if s == legacy || s == producer || s == archive || s == named),
         "link schema"
@@ -60,13 +60,13 @@ fn hia_parse_link<'a>(raw: &'a [u8], prefix: &str, fixed: &[&'static str]) -> Hi
         match lines.get(fixed.len() + 1).copied() {
             Some("archive_backend=native-hia-ar-v1") => HiaArchiveBackend::Native,
             Some("archive_backend=gnu-ar-crsD") => HiaArchiveBackend::Gnu,
-            _ => panic!("v4 archive backend selection"),
+            _ => panic!("v5 archive backend selection"),
         }
     } else {
         HiaArchiveBackend::Gnu
     };
     let schema = if lines[0] == named {
-        "codex.hia.native-build.v4"
+        "codex.hia.native-build.v5"
     } else if lines[0] == archive {
         "codex.hia.native-build.v3"
     } else if lines[0] == producer {

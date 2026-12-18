@@ -12,6 +12,10 @@ fn hia_admit_elf_naming(
     for (key, path) in [
         ("naming_driver_sha256", "native_elf_naming_backend.py"),
         ("naming_cargo_helper_sha256", "cargo_native_elf_naming.rs"),
+        (
+            "remainder_cargo_helper_sha256",
+            "cargo_native_elf_remainders.rs",
+        ),
     ] {
         hia_checked(&root.join(path), &hia_json_hash(report, key));
     }
@@ -25,9 +29,9 @@ fn hia_admit_elf_naming(
         );
         return;
     }
-    let mode = "native-hia-elf-name-v1";
+    let mode = "native-hia-elf-name-v2";
     assert_eq!(link.value("naming_backend"), mode, "archive link backend");
-    hia_archive_expect(report, "schema", "\"codex.hia.native-build.v4\"");
+    hia_archive_expect(report, "schema", "\"codex.hia.native-build.v5\"");
     hia_archive_expect(report, "object_naming", &format!("\"{mode}\""));
     assert_eq!(
         hia_json_hash(report, "native_elf_naming_receipt_sha256"),
@@ -39,9 +43,9 @@ fn hia_admit_elf_naming(
         link.value("naming_backend_receipt_sha256"),
     );
     for (key, expected) in [
-        ("schema", "\"codex.hia.native-elf-naming-backend.v1\""),
+        ("schema", "\"codex.hia.native-elf-naming-backend.v2\""),
         ("status", "\"built\""),
-        ("backend", "\"native-hia-elf-name-v1\""),
+        ("backend", "\"native-hia-elf-name-v2\""),
         ("inputs_unchanged", "true"),
         ("runtime_python", "true"),
         ("runtime_objcopy", "false"),
@@ -104,9 +108,9 @@ fn hia_admit_elf_naming(
     hia_archive_expect(
         selection,
         "schema",
-        "\"codex.hia.native-elf-naming-selection.v1\"",
+        "\"codex.hia.native-elf-naming-selection.v2\"",
     );
-    hia_archive_expect(selection, "backend", "\"native-hia-elf-name-v1\"");
+    hia_archive_expect(selection, "backend", "\"native-hia-elf-name-v2\"");
     hia_archive_expect(
         selection,
         "revision",
@@ -136,7 +140,7 @@ fn hia_admit_elf_naming(
     for (key, expected) in [
         ("schema", "\"codex.hia.native-elf-naming-kernel.v1\""),
         ("status", "\"built\""),
-        ("backend", "\"native-hia-elf-name-v1\""),
+        ("backend", "\"native-hia-elf-name-v2\""),
         ("entry_profile", "\"borrowed-buffers-u32-v1\""),
         ("auxiliary", "\"native_elf_naming_kernel\""),
         ("source_unchanged", "true"),
@@ -301,7 +305,7 @@ fn hia_admit_elf_naming(
     for (key, expected) in [
         ("schema", "\"codex.hia.native-elf-naming-emission.v1\""),
         ("status", "\"built\""),
-        ("backend", "\"native-hia-elf-name-v1\""),
+        ("backend", "\"native-hia-elf-name-v2\""),
         ("abi_status", "0"),
         ("workspace_bytes", "0"),
         ("objcopy_invoked", "false"),
@@ -405,6 +409,7 @@ fn hia_admit_elf_naming(
         hia_sha256(&buffer)
     );
     hia_archive_limits(&invocation, capacity, 0);
+    hia_admit_elf_remainders(root, dir, report, link, &backend, selection);
 }
 
 fn hia_naming_names(text: &str, key: &str) -> Vec<String> {

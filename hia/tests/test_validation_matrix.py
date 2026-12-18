@@ -201,8 +201,9 @@ class MatrixTests(unittest.TestCase):
                     base = matrix.plan(data, mode, True, archived)
                     naming = matrix.plan(data, mode, True, archived, True)
                     self.assertEqual(set(naming["stages"]) - set(base["stages"]),
-                                     {"native-elf-naming-budget"})
+                                     {"native-elf-naming-budget", "native-elf-remainders-budget"})
                     self.assertEqual(naming["reports"]["native-elf-naming-budget"], "checks")
+                    self.assertEqual(naming["reports"]["native-elf-remainders-budget"], "checks")
         for mode in ("", "DEFAULT", "memory"):
             with self.subTest(mode=mode), self.assertRaises(ValueError):
                 matrix.consumer_modes(mode)
@@ -213,12 +214,17 @@ class MatrixTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.admit()
         original = copy.deepcopy(self.summaries)
-        for mutation in ("missing", "zero", "changed-selection", "missing-selection"):
+        for mutation in ("missing", "zero", "missing-remainders", "zero-remainders",
+                         "changed-selection", "missing-selection"):
             self.summaries = copy.deepcopy(original)
             if mutation == "missing":
                 self.summaries[0]["stages"].remove(self.row("native-elf-naming-budget"))
             elif mutation == "zero":
                 self.row("native-elf-naming-budget")["result"]["checks"] = 0
+            elif mutation == "missing-remainders":
+                self.summaries[0]["stages"].remove(self.row("native-elf-remainders-budget"))
+            elif mutation == "zero-remainders":
+                self.row("native-elf-remainders-budget")["result"]["checks"] = 0
             elif mutation == "changed-selection":
                 self.summaries[0]["native_elf_naming_selection"]["sha256"] = "0" * 64
             else:

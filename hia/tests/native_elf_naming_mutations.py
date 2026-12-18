@@ -106,3 +106,5 @@ def rejected_cases(directory, module, check):
         finally:
             for original, raw in originals.items():
                 original.write_bytes(raw)
+    from native_elf_remainders_mutations import rejected_cases as remainder_cases
+    remainder_cases(directory, check)

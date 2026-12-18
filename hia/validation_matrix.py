@@ -56,6 +56,7 @@ def plan(data, mode, compiler_prepared, native_archive=False, native_elf_naming=
         reports["native-archive-budget"] = "checks"
     if native_elf_naming:
         reports["native-elf-naming-budget"] = "checks"
+        reports["native-elf-remainders-budget"] = "checks"
     if "fd_transfer" in data["platform_components"]:
         reports["fd-build-receipt"] = "checks"
     for module in (*BASE_ABI, *data["domain_abi_modules"]):

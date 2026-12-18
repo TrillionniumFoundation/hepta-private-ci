@@ -23,11 +23,11 @@ def sha(raw):
 
 def selected(build):
     if build.get("schema") == NAMING_SCHEMA:
-        require(build.get("object_naming") == NAMING_MODE, "v4 requires native ELF naming")
+        require(build.get("object_naming") == NAMING_MODE, "v5 requires native ELF naming")
         if build.get("archive_backend") == MODE:
             return True
         require(build.get("archive_backend") == LEGACY and "native_archive_receipt_sha256" not in build,
-                "v4 legacy archive claims native archive evidence")
+                "v5 legacy archive claims native archive evidence")
         return False
     if build.get("schema") == SCHEMA:
         require(build.get("archive_backend") == MODE, "v3 requires the selected HIA archive backend")

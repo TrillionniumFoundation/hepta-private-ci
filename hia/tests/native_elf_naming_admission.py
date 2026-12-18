@@ -21,7 +21,7 @@ def sha(raw):
 
 def selected(build):
     if build.get("schema") == SCHEMA:
-        require(build.get("object_naming") == MODE, "v4 requires the selected HIA ELF naming backend")
+        require(build.get("object_naming") == MODE, "v5 requires the selected HIA ELF naming backend")
         return True
     require(build.get("schema") in ("codex.hia.native-build.v1", "codex.hia.native-build.v2",
                                    "codex.hia.native-build.v3"), "unknown ELF naming build schema")
@@ -63,6 +63,7 @@ def admit(directory, build, source_root=HIA):
     def fixed(actual, expected, label):
         require(all(exact(actual.get(key), value) for key, value in expected.items()), label)
 
+    bind(source_root / "cargo_native_elf_remainders.rs", build["remainder_cargo_helper_sha256"])
     for key in ("naming_driver_sha256", "naming_cargo_helper_sha256"):
         bind(source_root / INPUTS[key], build[key])
     if not selected(build):
@@ -75,7 +76,7 @@ def admit(directory, build, source_root=HIA):
     parent = directory / "native-elf-naming"
     backend_raw = bind(parent / "backend.json", build["native_elf_naming_receipt_sha256"])
     backend = decode(backend_raw)
-    expected = {"schema": "codex.hia.native-elf-naming-backend.v1", "status": "built", "backend": MODE,
+    expected = {"schema": "codex.hia.native-elf-naming-backend.v2", "status": "built", "backend": MODE,
                 "revision": lock["revision"], "compiler_sha256": build["compiler_sha256"],
                 "module_count": len(names), "modules": names, "inputs_unchanged": True,
                 "runtime_python": True, "runtime_objcopy": False, "whole_native_delivery_qualified": False}
@@ -90,8 +91,8 @@ def admit(directory, build, source_root=HIA):
     selection = decode(canonical)
     require(set(selection) == {"schema", "backend", "revision", "compiler_sha256", "source_sha256",
                               "contract_sha256", "kernel_object_sha256", "kernel_library_sha256",
-                              "observer_sha256", "observer_driver_sha256"}, "ELF naming selection inventory differs")
-    fixed(selection, {"schema": "codex.hia.native-elf-naming-selection.v1", "backend": MODE,
+                              "observer_sha256", "observer_driver_sha256", "remainder_selection_sha256"}, "ELF naming selection inventory differs")
+    fixed(selection, {"schema": "codex.hia.native-elf-naming-selection.v2", "backend": MODE,
                       "revision": lock["revision"], "compiler_sha256": build["compiler_sha256"],
                       "source_sha256": backend["naming_source_sha256"],
                       "contract_sha256": backend["naming_contract_sha256"]}, "ELF naming selected identities differ")
@@ -209,7 +210,7 @@ def admit(directory, build, source_root=HIA):
         from native_archive_backend import link_fields
         link = bind(directory / (name + ".link"))
         rows = link.decode("ascii").splitlines()
-        prefix = "codex.hia.fd-static-link.v4" if platform else "codex.hia.static-link.v4"
+        prefix = "codex.hia.fd-static-link.v5" if platform else "codex.hia.static-link.v5"
         extensions = link_fields(build, row)
         require(link.endswith(b"\n") and b"\r" not in link and rows[0] == prefix and
                 len(rows) == len(fields) + len(extensions) + 1 and
@@ -220,6 +221,8 @@ def admit(directory, build, source_root=HIA):
                 values["build_report_sha256"] == sha(bind(directory / "build.json")) and
                 values["policy_object_sha256" if platform else "object_sha256"] == sha(named),
                 "ELF naming link evidence differs")
+    from native_elf_remainders_admission import admit as admit_remainders
+    inputs.update(admit_remainders(directory, build, backend, selection, source_root))
     return inputs
 
 
@@ -228,6 +231,8 @@ def fixture_inputs(artifacts, source, native):
     build = json.loads((artifacts / "build.json").read_bytes())
     paths = {source / INPUTS[key]: (HIA / INPUTS[key]).read_bytes()
              for key in ("naming_driver_sha256", "naming_cargo_helper_sha256")}
+    from native_elf_remainders_admission import fixture_inputs as remainder_inputs
+    paths.update(remainder_inputs(artifacts, source, native, selected(build)))
     if not selected(build):
         return paths
     paths.update({source / name: (HIA / name).read_bytes() for name in INPUTS.values()})

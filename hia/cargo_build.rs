@@ -4,6 +4,7 @@
 include!("cargo_native_producer.rs");
 include!("cargo_native_archive.rs");
 include!("cargo_native_elf_naming.rs");
+include!("cargo_native_elf_remainders.rs");
 
 const HIA_LINK_FIELDS: &[&str] = &[
     "module",
