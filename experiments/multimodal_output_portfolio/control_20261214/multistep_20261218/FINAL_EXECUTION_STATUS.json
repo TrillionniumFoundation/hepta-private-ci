@@ -1,92 +1,241 @@
 {
-  "schema": "hepta.ndu.final_observations.v1",
-  "observed_utc": "2026-12-18 08:50:01 UTC",
-  "client_timezone": "America/New_York",
-  "pull_request": {
-    "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8612",
-    "head": "2fe0d15cd02b06e7378b75f0a05da7f37b3c24ef",
-    "base": "1c9bba2f4add855f5f47bde99d340bad3b7ab731",
-    "state": "open",
-    "merged": false,
-    "mergeable": true,
-    "mergeable_state": "blocked",
-    "auto_merge_enabled": true,
-    "required_contexts": [
-      "CI required",
-      "Architecture required"
-    ],
-    "required_contexts_source": "Previously read branch policy; not changed.",
-    "workflow_runs": [
-      {
-        "id": 50242554074,
-        "name": "Hepta architecture convergence",
-        "status": "completed",
-        "conclusion": "success",
-        "head_sha": "2fe0d15cd02b06e7378b75f0a05da7f37b3c24ef",
-        "updated_at": "2026-12-18T08:47:27Z",
-        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/50242554074"
-      },
-      {
-        "id": 50242554054,
-        "name": "blocking-ci",
-        "status": "in_progress",
-        "conclusion": null,
-        "head_sha": "2fe0d15cd02b06e7378b75f0a05da7f37b3c24ef",
-        "updated_at": "2026-12-18T08:42:14Z",
-        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/50242554054"
-      },
-      {
-        "id": 50242553754,
-        "name": "v8-canary",
-        "status": "completed",
-        "conclusion": "success",
-        "head_sha": "2fe0d15cd02b06e7378b75f0a05da7f37b3c24ef",
-        "updated_at": "2026-12-18T07:44:35Z",
-        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/50242553754"
-      }
-    ]
+  "schema": "hepta.ndu.active-execution-status.v2",
+  "observed_at_utc": "2026-12-18T10:59:58Z",
+  "observed_at_user_time": "2026-12-18T05:59:58-05:00",
+  "status": "active_research_and_implementation",
+  "branch": "research/ndu-recursive-multistep-20261218-81f0",
+  "evidence_head": "63c8b045b4478c9899cd1198a450214af02670c4",
+  "audit": {
+    "main_snapshot": "1c9bba2f4add855f5f47bde99d340bad3b7ab731",
+    "tracked_blobs": 12594,
+    "cargo_manifests": 239,
+    "hepta_crates": 52,
+    "initial_branch_refs": 5792,
+    "scope": "Full main path/dependency inventory with targeted semantic review of relevant source and research frontiers; not every historical branch line by line."
   },
-  "prefix_science": {
+  "first_passage_full_law": {
+    "source": "9c5125a4769754602437ec110ad15de7ce9c35b4",
+    "results": "4b29ae41c07f9b7f10a7de709a73c81e538b7909",
+    "receipts": "29c6f4c788e77e43abf6eaebe5f0da469867ca6a",
+    "passed": 248,
+    "total": 248,
+    "numerical": 238,
+    "structural": 10,
+    "max_independent_gradient_error": 4.440892098500626e-16,
+    "body_wall_seconds": 273.01995843,
+    "body_cpu_seconds": 243.242498832,
+    "outer_wall_seconds": 278.9069193
+  },
+  "event_control": {
+    "v1": {
+      "source": "1f584d827a0629a2da9f0dd0bdae556400211d61",
+      "passed": 40,
+      "planned": 94,
+      "exit_code": 1,
+      "failure": "5000000-node limit at N3",
+      "evidence": "92e63101eb83a0c486d323a24df4dbe3c52de381"
+    },
+    "v2": {
+      "source": "7c1edf4ab93d8529a8eaf0db9c11f8749574c037",
+      "admission_passed": 70,
+      "admission_total": 70,
+      "original_suite_passed": 94,
+      "original_suite_total": 94,
+      "exit_code": 0,
+      "body_wall_seconds": 39.336857,
+      "body_cpu_seconds": 39.088789,
+      "max_oracle_error": 2.4780177909633494e-13,
+      "full_evidence": "0640ac841d7ede3bb1d1d2da513f2c6fc19ad703",
+      "analysis": "6cb99913e0f7cc5cf58b6af210088ad4c28cb5e3"
+    },
+    "duration_grid": {
+      "status": "source_preparation_no_new_scientific_result"
+    }
+  },
+  "prefix": {
+    "original": {
+      "job_id": "1a2881ad637-774e-49db",
+      "historical_state": "unknown",
+      "future_launch_fenced": true,
+      "request_replayed": false
+    },
+    "independent_v2": {
+      "job_id": "1a28849b2e8-774e-4bbb",
+      "state": "succeeded",
+      "exit_code": 0,
+      "batch_nfe": 600,
+      "sample_nfe": 4800,
+      "linear_mac": 329357721600,
+      "matching_endpoints": 12,
+      "checkpoints": 36,
+      "archive_sha256": "59cbbde5704301c34c62e7b6b447912e20e20cf9cdb57c8d8e941e68f4f591d8"
+    },
+    "independent_reader": {
+      "source": "268a92e5c813ddc6373c7cbcd5ebf8653a5e124e",
+      "state": "succeeded",
+      "exit_code": 0,
+      "original_members": 49,
+      "trace_fields_checked": 3600,
+      "result_commit": "cfc8fe55e3d683e63284f56d95c7b0790ca47d54"
+    }
+  },
+  "finish": {
+    "source": "5a5f5233ede3fd57b75df5cc5a190e46d9804f19",
     "host": "desktop",
-    "job_id": "1a2881ad637-774e-49db",
-    "state": "unknown",
-    "model_started": null,
-    "model_completed": null,
-    "exit_code": null,
-    "publication": "66de0b54863cef7ac195d0a4a2ac8ddbf403fa9a",
-    "replacement_job": false,
-    "last_reconciliation_utc": "2026-12-18 08:37:15 UTC to 08:43:25 UTC",
-    "observation": "A host challenge authenticated successfully; later original-identity status/log reads timed out and one typed result read failed. One original-identity future fence returned retirement_unknown; historical execution and future fencing remain unconfirmed.",
-    "latest_recovery_publication": "3c4532d51a7492cefce1bb7c1c88a375259aa020",
-    "management_state": "retirement_unknown",
-    "future_original_launch_fenced": null,
-    "original_request_must_not_be_replayed": true,
-    "future_fence_record": "runtime_recovery_20261218/FENCE_ONCE.raw.json",
-    "recovery_summary": "runtime_recovery_20261218/RECOVERY_SUMMARY.json"
+    "job_id": "1a28892714e-774e-4e42",
+    "state": "succeeded",
+    "exit_code": 0,
+    "cases": 48,
+    "entered_batch_nfe": 72,
+    "completed_batch_nfe": 72,
+    "sample_nfe": 576,
+    "linear_mac": 39522926592,
+    "final_scientific_wall_seconds": 59.64825803600252,
+    "final_scientific_cpu_seconds": 28.834448643,
+    "original_archive_sha256": "8b32290a174f4800b7bc436cb152d8197e9a2214adfe7dac8c6ec959521317a2",
+    "original_archive_commit": "58373d5a75f79ca21e403e32a188dabe5a953695",
+    "independent_reader": {
+      "source": "97f64ce1f620acba5a364fab660ddca21735e671",
+      "result_commit": "e6056bc84fff2e1e43b98355dbc4b9ff9dba6bd9",
+      "exit_code": 0,
+      "comparisons": 1248,
+      "passed": 1248,
+      "max_error": 1.4210854715202004e-14,
+      "outer_wall_seconds": 2.4716290659998776,
+      "model_replayed": false
+    },
+    "quality_analysis_commit": "3232fd732578d31cd7186bb1649534fe28d793de",
+    "adverse_finding": "All12 cohort means: finish1 is dominated by complete1 and finish7 by complete7 in NFE, MSE and cosine.",
+    "scope": "Repeated eight-image feature reconstruction development data; no full media or content generalization."
   },
-  "desktop_health_tool_response": {
-    "content": [
+  "hia_dynamic_cost_gate": {
+    "source": "19b08df6d48487ed2329d9c6eab7b0596932af30",
+    "result_commit": "bb7c260f6aad5b0108c6b1c33a5d9a2885c7f539",
+    "native_calls": 6785,
+    "vm_calls": 6785,
+    "reference_calls": 6785,
+    "mismatches": 0,
+    "exit_code": 0,
+    "upstream_files_bound_before_after": 251,
+    "vm_ticks_per_case": 102,
+    "outer_wall_seconds": 239.341650211,
+    "main_cpu_seconds": 182.562791891,
+    "per_process_RLIMIT_AS_bytes": 1073741824,
+    "aggregate_cgroup_limit_claim": false,
+    "model_calls": 0,
+    "ndu_executed": false,
+    "native_mlp": false,
+    "real_generator_connected": false
+  },
+  "equal_nfe_integrators": {
+    "source": "63c8b045b4478c9899cd1198a450214af02670c4",
+    "status": "source_published_actual_launch_preparation",
+    "scientific_dispatch": false,
+    "planned_new_paths": 24,
+    "planned_batch_nfe": 384,
+    "planned_sample_nfe": 3072,
+    "planned_linear_mac": 210788941824,
+    "methods": [
+      "uniform8_euler",
+      "uniform4_heun"
+    ],
+    "route": "exact_original_cpu_reference",
+    "cuda_admitted": false,
+    "scope": "Known-content exploration; every adverse result retained."
+  },
+  "global_risk_clock": {
+    "status": "local_source_and_derivation_in_independent_static_review",
+    "scientific_dispatch": false
+  },
+  "resources": {
+    "observation_commit": "4ffa7e6504c9b5e891fe7d48b3181dfc879cbcc0",
+    "colab": {
+      "observed_at": "2026-12-18T10:43:24.905465Z",
+      "account": "qiqian",
+      "accelerator": "T4",
+      "authenticated": true,
+      "ready": true,
+      "active_runtime_count": 0,
+      "allocated_for_next_science": false,
+      "eligibility_is_allocation_guarantee": false
+    },
+    "kaggle": {
+      "observed_at": "2026-12-18T10:43:06.735576Z",
+      "accounts": [
+        "qiqian",
+        "sunfo",
+        "tomas"
+      ],
+      "blockers": [
+        "HTTP_ERROR"
+      ]
+    },
+    "rog_dependency_attempt": {
+      "job_id": "1a288a15f4a-774e-4eef",
+      "exit_code": 1,
+      "reason": "OSError Errno122 Disk quota exceeded",
+      "scientific_run_started": false
+    },
+    "no_quota_lock_or_account_changes": true
+  },
+  "ci": {
+    "pr": 8612,
+    "auto_merge_enabled": true,
+    "merged": false,
+    "main_observed": "009f20254945e6a3b7220c9f43a22a0522d35940",
+    "head": "4036f0d5180eaf57884d40eee1400f433275f3e4",
+    "main_update_verified": "Seven reviewed PR blobs unchanged; three incoming main blobs disjoint and exact.",
+    "workflows": [
       {
-        "type": "text",
-        "text": "{\n  \"authenticated\": true,\n  \"diagnostics_redacted\": true,\n  \"host\": \"desktop\",\n  \"measurement\": \"SSH invocation roundtrip including connection setup or reuse, authentication, remote shell startup and fixed response; not ICMP RTT.\",\n  \"platform\": \"linux\",\n  \"reachable\": true,\n  \"schema\": \"hepta-host-health-v1\",\n  \"ssh_roundtrip_ms\": 5377.067542,\n  \"status\": \"healthy\",\n  \"timeout_ms\": 10000,\n  \"transport\": \"ssh\"\n}"
+        "id": 50279809394,
+        "name": "v8-canary",
+        "status": "queued",
+        "conclusion": null,
+        "run_number": 43444,
+        "jobs_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/50279809394/jobs",
+        "logs_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/50279809394/logs",
+        "workflow_id": 336746138
+      },
+      {
+        "id": 50279809382,
+        "name": "Hepta architecture convergence",
+        "status": "pending",
+        "conclusion": null,
+        "run_number": 30444,
+        "jobs_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/50279809382/jobs",
+        "logs_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/50279809382/logs",
+        "workflow_id": 344551465
+      },
+      {
+        "id": 50279809448,
+        "name": "blocking-ci",
+        "status": "queued",
+        "conclusion": null,
+        "run_number": 43753,
+        "jobs_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/50279809448/jobs",
+        "logs_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/50279809448/logs",
+        "workflow_id": 336746106
       }
     ],
-    "structuredContent": null,
-    "isError": false
+    "required_checks_bypassed": false
   },
-  "scope": "Dated observations. CI in progress is not passage. One healthy host challenge does not establish durable-job state. Failed reads do not prove file absence, and retirement_unknown does not establish a successful future fence.",
-  "main_observed_sha": "1c9bba2f4add855f5f47bde99d340bad3b7ab731",
-  "desktop_health_observed_utc": "2026-12-18 08:36:21 UTC",
-  "earlier_desktop_health_observation": "The earlier ssh_failed response remains in immutable commit f936d7b6bf379525483864a0061b3ea6461b1f72.",
-  "first_passage_reference": {
-    "source_commit": "ff828405bf5b3f2350f8a14c1de638bd32b3265f",
-    "result_commit": "16b10b111c751b5be2ed367ca793e50701ff63cc",
-    "one_scientific_execution": true,
-    "case_count": 122,
-    "passed": true,
-    "wall_seconds": 1.0385821680001754,
-    "cpu_seconds": 0.802970858,
-    "result_path": "first_passage_reference/results_v1/RESULT.json",
-    "scope": "Single-cell constant-coefficient finite-budget atomic CE reference; no model training or real-prefix result."
+  "remaining": [
+    "Cross-object persistent physical budget ownership",
+    "Actual equal-NFE method execution and independent result reconstruction",
+    "Duration-grid execution and complete global-risk-clock finite validation",
+    "Unknown joint-law and critic calibration",
+    "Independent content groups and frozen-policy quality validation",
+    "Text/audio/image/video deliverable outputs and joint quality/synchronization",
+    "Joint encoder/neuron/generator/controller training under one specified objective",
+    "HIA numerical/tensor/device path and end-to-end measured costs",
+    "Required CI completion and protected merge"
+  ],
+  "work_mode": {
+    "scheduled_continuation_tasks_created": false,
+    "active_work_20_hours_claim": false,
+    "all_blockers_closed": false,
+    "full_multimodal_foundation_model_complete": false,
+    "bp_replaced": false
   }
 }
+
