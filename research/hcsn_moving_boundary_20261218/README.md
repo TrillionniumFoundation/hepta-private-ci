@@ -72,9 +72,10 @@ Only internal knots are truncated; final-segment survival is analytic.
 Ordinary floating-point quadrature has an additional error. Grid agreement
 and a nearly closed mass balance are diagnostics, not rigorous error bounds.
 The implementation rejects mass loss beyond the tail budget plus `1e-8`,
-mass creation or inconsistent discounted mass. This prevents an optimizer
-from exploiting an unresolved narrow Gaussian. It does not prove all remaining
-quadrature error is small. Low-resolution failures must remain in results.
+mass creation or inconsistent discounted mass. These guards reject the observed
+unresolved narrow-Gaussian failures. They do not establish the accuracy of every
+accepted result or exclude all other numerical errors. Low-resolution failures
+remain in the results.
 
 For a C2 path with independently justified interval bounds `|b''| <= M_i`,
 the polygon plus/minus `max_i M_i*h_i^2/8` encloses the curve. Keep the absolute
@@ -84,10 +85,13 @@ These probability comparisons are not gradient-error bounds.
 ## Differentiation and execution
 
 For positive initial distance, positive segment lengths and nonzero diffusion,
-the finite-grid map is smooth in its knots, `A0`, `mu` and `sigma`. Its reverse
-pass differentiates the actual quadrature. Spatial refinement must qualify
-the continuous-integral approximation. Initial contact is nonsmooth, and
-changing the time-knot count is outside this derivative contract.
+the finite quadrature formula built from exact kernels is smooth in its knots,
+`A0`, `mu` and `sigma`. The implementation uses guarded FP64 evaluation and
+piecewise analytic approximations; autograd applies the tensor chain rule on
+the evaluated branch. There is no global smoothness guarantee across
+approximation switches, initial contact or rejection boundaries. Spatial
+refinement must qualify the continuous-integral approximation, and changing
+the time-knot count is outside this derivative contract.
 
 ```python
 import torch
