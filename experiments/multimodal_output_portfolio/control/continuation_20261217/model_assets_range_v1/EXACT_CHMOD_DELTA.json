@@ -1,0 +1,28 @@
+{
+  "schema": "hepta.model-range-retained-path-delta.v1",
+  "before": {
+    "git": "afb09ba616b3b0c149073c9b2e36d5b5b2adc706",
+    "bytes": 23128,
+    "sha256": "852389861387cca509c1c573f3e439a89a9b85583bcdad9ee26640f73bddf549"
+  },
+  "after": {
+    "git": "aef1476f31c0d0ed40b56bd9d3a57305a4f20de1",
+    "bytes": 23248,
+    "sha256": "0eba637ce0d827815b87d6d06aa44dda1ed5fae47c43e7237cbf53c1c0816160"
+  },
+  "changes": [
+    {
+      "from": "        os.rename(partial, final); final.chmod(0o444)",
+      "to": "        os.rename(partial, final); row[\"retained_path\"] = final.relative_to(OUT).as_posix(); final.chmod(0o444)",
+      "occurrences": 1
+    },
+    {
+      "from": "        os.rename(partial, target); target.chmod(0o444)",
+      "to": "        os.rename(partial, target); record[\"retained_path\"] = target.relative_to(OUT).as_posix(); target.chmod(0o444)",
+      "occurrences": 1
+    }
+  ],
+  "inverse_exact": true,
+  "other_source_text_unchanged": true,
+  "actual_execution": false
+}
