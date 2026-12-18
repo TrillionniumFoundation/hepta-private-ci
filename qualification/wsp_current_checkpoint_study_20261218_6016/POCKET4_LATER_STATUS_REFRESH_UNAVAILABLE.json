@@ -1,0 +1,99 @@
+{
+  "schema": "hepta.pocket4-status-refresh-unavailable.v1",
+  "latest_successful_full_content_NY": {
+    "control": "2026-12-18T11:26:47.935-05:00",
+    "evaluation": "2026-12-18T11:26:57.022-05:00"
+  },
+  "new_full_content_obtained": false,
+  "new_training_or_weight_mutations": 0,
+  "scope": "Later file metadata reads succeeded with newer versions. Full UTF8 and bounded binary reads failed; newer status contents and current job counts are unknown. Prior successful counts remain historical.",
+  "initial_batch": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "multi-file read could not complete; verify configured read roots, regular single-link files, strict UTF-8 and byte budgets"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    }
+  },
+  "files": {
+    "control": {
+      "file_info": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":384,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":384,\"path\":\"/home/alex/.local/state/heptatrader/neuron-learning/laya-resident-reset-1791349390533/control/status.json\",\"sha256\":\"df4cf2a6a985c6086565a89671d0e04f1b4dc4e8d381bf81d9636f5b375b8ce8\",\"size\":7420,\"version\":\"66306:33466676:7420:1797619576549930413:1797619576553244407\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "full_UTF8_attempt": {
+        "content": [
+          {
+            "type": "text",
+            "text": "multi-file read could not complete; verify configured read roots, regular single-link files, strict UTF-8 and byte budgets"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      },
+      "bounded_binary_attempt": {
+        "content": [
+          {
+            "type": "text",
+            "text": "direct SSH original deadline expired; no automatic retry"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    },
+    "evaluation": {
+      "file_info": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":384,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":384,\"path\":\"/home/alex/.local/state/heptatrader/neuron-learning/laya-resident-reset-1791349390533/evaluation/status.json\",\"sha256\":\"f87446a080d9ef792c2bd936ecaaa557c53d56ca9cd41f06cfb2c41f34f09d90\",\"size\":2893,\"version\":\"66306:33466642:2893:1797619580671805422:1797619580671805422\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "full_UTF8_attempt": {
+        "content": [
+          {
+            "type": "text",
+            "text": "multi-file read could not complete; verify configured read roots, regular single-link files, strict UTF-8 and byte budgets"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      },
+      "bounded_binary_attempt": {
+        "content": [
+          {
+            "type": "text",
+            "text": "direct SSH original deadline expired; no automatic retry"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    }
+  }
+}

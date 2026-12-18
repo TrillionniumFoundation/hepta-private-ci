@@ -1,0 +1,186 @@
+{
+  "AS_bytes": 536870912,
+  "BP4_policy_sha256": "2fdea4188c14e79ffc9ed142061c34dc3d75a4005c1b008c03ec64982c9801f0",
+  "BP4_sha256": "1bdaf05d66424bf5659a4f3fe9bad4a185aec1ae4bb38b5bee97bca8fe05b134",
+  "H_source_binding": {
+    "B_differences_reported_only": true,
+    "R_BP4_B_equality_required": false,
+    "require_raw_F32_body_w1_b1_equal": true,
+    "terminal_scores": "exact original BP4 replay Q0/Q4/Q5 words"
+  },
+  "cpu": 0,
+  "execution_root": "/tmp/wsp601614-hia-f64-head-saved71433-20261218-v2",
+  "external_job_wall_seconds": 255,
+  "failure_policy": "Keep all completed outputs/negative counts. Never change source, budget or key automatically. Completed integer-work counters on partial runs are lower bounds.",
+  "head_scores": 214299,
+  "host": "desktop",
+  "host_files": {
+    "fenv_header": {
+      "bytes": 3370,
+      "path": "/usr/include/x86_64-linux-gnu/bits/fenv.h",
+      "sha256": "a5fa0e5cd842e1e85a045dde3bb44a5508205527bc4f0ffe77c2875f18d404c6"
+    },
+    "libc": {
+      "bytes": 2125328,
+      "path": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "sha256": "097407f53c91508039447fce0de01efeb60360abaa6508a47ec9023ff1d63514"
+    },
+    "libm": {
+      "bytes": 952616,
+      "path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+      "sha256": "9f251faba7797b5ff70da47a84169d1d1d3f31516660f55cf301bb5647222416"
+    },
+    "python": {
+      "bytes": 8014048,
+      "path": "/usr/bin/python3.12",
+      "sha256": "665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a"
+    }
+  },
+  "index_sha256": "222ee7b69bc8b85405e2cc83799107bc816a109f7eb00e9cdf65ee0c601b4993",
+  "input_manifest": "/tmp/wsp2a7-matched161-complete-snapshot-v1/SCIENTIFIC_OUTPUT_MANIFEST.json",
+  "input_manifest_sha256": "08dfa55d7572556e87145fb3a93a826c857a2729eb6174f171f9b43a6f88c585",
+  "input_root": "/tmp/wsp2a7-matched161-recovery-v2",
+  "kernel_root": "/tmp/wsp601614-hia-f64-head-saved71433-source-20261218-v2/kernels",
+  "kernels": {
+    "argmax": {
+      "bytes": 26152,
+      "path": "f64_first_legal_argmax.so",
+      "sha256": "d101fb3671fbdf609d25273d485c649a41e88a01b97887c79644e1fb83d4bd24"
+    },
+    "head": {
+      "bytes": 34384,
+      "path": "saved_head_seq48.so",
+      "sha256": "a91b8a073120cb9f650c7bde48736e57bb7149586bd3ad3b68a88c9f4191c76d"
+    }
+  },
+  "native_argmax_calls": 161,
+  "native_call_cap": 322,
+  "native_head_calls": 161,
+  "native_qualifications_reused": {
+    "argmax_prior_native_calls": 233,
+    "argmax_runtime_commit": "9ab8d5e62cc1ac399fb8cd7184d38b02b8609a50",
+    "head_prior_native_calls": 141,
+    "head_runtime_commit": "bdecfcdb171b1d466a85b033375ab4e489eaffcd"
+  },
+  "new_compile_calls": 0,
+  "prior_failed_protocol_sha256": "a6a27d6db36170064f448860253af1645c80c3088c0dc60f12222ba899a23690",
+  "prior_failed_result_sha256": "ff9cf6fee210d29197b495619ea863db7df580667aa4a2fbd7a3ec44a6ed78b7",
+  "process_tree_cpu_upper_bound_seconds": 190,
+  "protocol_revision": 2,
+  "reference_contract": {
+    "all_old_new_bounds": "each gamma100*S, difference2*gamma100*S, exact integers",
+    "all_saved_actions_equal": true,
+    "fixed_Q0_Q4_Q5_and_mask_words": true,
+    "full_sequential_word_equality": true,
+    "gamma_denominator": "9007199254740892",
+    "gamma_numerator": 100,
+    "min_nonzero_H_raw_dyadic_power": -873,
+    "oracle_source_sha256": "d55ae9cac111e30e5a02a126bf9984fb9a1b0351ee2df381e7936a712f6aefb3",
+    "rounding": "RNE64, gradual underflow; no FMA; separate bias"
+  },
+  "request_id": "wsp601614-hia-f64-head-saved71433-20261218-v2",
+  "robust_sha256": "4fb6dc02dfd1ed5f6c7622efbe61d0d7650dd195fa3d0a356a12c482eb14e429",
+  "schema": "hepta.FP64_head_saved71433_protocol.v1",
+  "scope": {
+    "model_quality_admission": false,
+    "native_full_Actor_complete": false,
+    "new_Actor": 0,
+    "new_entropy": 0,
+    "new_hidden_extraction": 0,
+    "new_optimizer": 0,
+    "new_parameter_edits": 0,
+    "new_value_DP": 0,
+    "new_worlds": 0,
+    "old_BLAS_bit_equivalence_claim": false
+  },
+  "single_file_limit_bytes": 16777216,
+  "source_files": [
+    {
+      "bytes": 1062,
+      "path": "BODY_B_GUARD_DIAGNOSIS.json",
+      "sha256": "fba837e85e196e1f9ad68205d76aa7b8cfc7592fb56a324884b5bb78012f94ba"
+    },
+    {
+      "bytes": 6412,
+      "path": "BODY_GUARD_REPAIR.patch",
+      "sha256": "fc66e4a349ab9b17bfa9e1ce3d5614ed7861d43a4dbb70770714080f7d6ce8b3"
+    },
+    {
+      "bytes": 1427,
+      "path": "BODY_GUARD_REPAIR_AMENDMENT.json",
+      "sha256": "9b48f23df9abf3fb020514d94b6470fb49c2002965d077d0b700505cf91d35ff"
+    },
+    {
+      "bytes": 6794,
+      "path": "DESIGN_PHASE2_ZH.md",
+      "sha256": "086b9cb5e0431083613c50f04e6231e2563582317b5b3ad7bac628ad0ed3a3ba"
+    },
+    {
+      "bytes": 2062,
+      "path": "PRIOR_ARGMAX_RESULT.json",
+      "sha256": "1339962b973bc54b6f98c3307ecfc1c577576f455c9d0d55484330176bacb2ef"
+    },
+    {
+      "bytes": 1931,
+      "path": "PRIOR_HEAD_STAGE1_RESULT.json",
+      "sha256": "df80c05c4feebf95a4ee62fdb3aeefbfd37ab5ffdaaf0bfc657980c409d00e3c"
+    },
+    {
+      "bytes": 5393,
+      "path": "PRIOR_PHASE2_PROTOCOL.json",
+      "sha256": "a6a27d6db36170064f448860253af1645c80c3088c0dc60f12222ba899a23690"
+    },
+    {
+      "bytes": 1882,
+      "path": "PRIOR_PHASE2_RESULT.json",
+      "sha256": "ff9cf6fee210d29197b495619ea863db7df580667aa4a2fbd7a3ec44a6ed78b7"
+    },
+    {
+      "bytes": 3334,
+      "path": "PRIOR_PHASE2_SUPERVISOR.json",
+      "sha256": "bb539a830aefe9b4ea9510dc76d5c201bc4334f41e1445bcdd8f9e452e160a77"
+    },
+    {
+      "bytes": 1692,
+      "path": "READONLY_FORMAT_RECEIPT.json",
+      "sha256": "dcfe0a2e87313f7bfdf7999651db19fb6dd94c1a60da2a7c7f3bde77ee40c98e"
+    },
+    {
+      "bytes": 2945,
+      "path": "fp_word_oracle.py",
+      "sha256": "d55ae9cac111e30e5a02a126bf9984fb9a1b0351ee2df381e7936a712f6aefb3"
+    },
+    {
+      "bytes": 2565,
+      "path": "io_support.py",
+      "sha256": "5d0fa5342ee20e04feefdc7343128314e0524554b299a6e5aa91dee9b0881d98"
+    },
+    {
+      "bytes": 6596,
+      "path": "launch_phase2_once.py",
+      "sha256": "039aae46e6e2ef6e3e5968e4e38a6315b23c4ca42338173c7bc6c99121c67b35"
+    },
+    {
+      "bytes": 7026,
+      "path": "phase2_codec.py",
+      "sha256": "ce02f029ef567c1747652d9cb7a046803339f310d59e8ef35b1a1436f7670d20"
+    },
+    {
+      "bytes": 5273,
+      "path": "phase2_integer_verifier.py",
+      "sha256": "39c65a4423f55e2bd80764554ae859410b497a7cbf20b607cc6bf1db4ed6ccb5"
+    },
+    {
+      "bytes": 17863,
+      "path": "phase2_worker.py",
+      "sha256": "d2c317fec2b6b9a7b0730b76ed204a44d0f04d50f6ecf2f1d3eabd0b586835d8"
+    }
+  ],
+  "source_root": "/tmp/wsp601614-hia-f64-head-saved71433-source-20261218-v2/source",
+  "states": 71433,
+  "status": "FROZEN_REPAIR_FOR_REVIEW_NOT_EXECUTED",
+  "supervisor_cpu_seconds": 10,
+  "wall_seconds": 240,
+  "worker_cpu_seconds": 180,
+  "worlds": 161
+}

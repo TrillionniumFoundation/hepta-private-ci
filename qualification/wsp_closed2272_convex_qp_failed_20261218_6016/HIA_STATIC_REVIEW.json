@@ -1,0 +1,83 @@
+{
+  "actual_checks": {
+    "AST_parsed_sources": 9,
+    "QP_LP_Actor_DP_native_calls": 0,
+    "input_sha_and_size_pins": 14,
+    "remote_calls_for_this_review": 0,
+    "solver_functions_or_controls_executed": 0,
+    "source_sha_and_size_pins": 9
+  },
+  "conclusion": "NO_SUBSTANTIVE_STATIC_BLOCKER_FOUND",
+  "implementation_findings": [
+    "All mathematical nonzeros, lower/upper bounds, sense, dimensions and full identity Hessian are read back before the sole Highs.run; coefficient pruning, option failure or model warning stops without automatic LP.",
+    "The sole finite value-valid returned endpoint is serialized once; no intermediate iterate selection. Raw solver termination is recorded separately from exact geometry.",
+    "Conditional LP requires normal completed QP return, stored gate false, no reused exact separation and same frozen pins; technical/resource failure never branches. LP primal is not used as a new model.",
+    "Create-only scientific root and output files, immutable request/entered/termination/result manifests, hard child60CPU/75wall/512MiB and supervisor CPU timer10/hard130/175wall are explicit. No preexec or parent hard10 inheritance bug.",
+    "Children have independent limits, with no claimed PDEATHSIG guarantee. Supervisor start_new_session and killpg handle a live timeout; prior 2241 failure/proofs and BP4 selection remain unchanged."
+  ],
+  "limitations": [
+    "Static interface presence and complete source review do not establish that the bundled private HiGHS QP API actually accepts and solves the frozen matrix; runtime full-model readback is the gate.",
+    "No feasibility, optimality, infeasibility or fresh-generalization result has been produced by this review.",
+    "The exact certificate checks are independent of solver optimal-status reporting, but reuse the frozen Gamma100 arithmetic premises and saved Actor source provenance."
+  ],
+  "mathematical_findings": [
+    "For each comparator, m-action concatenated L1 support is bounded by reference weighted L1 plus sqrt(t^2*m*||H||^2); the combined cast, old-dot and new-dot reserve has the correct positive direction.",
+    "The inward radius t uses lower rho and upper ||R|| and sqrt147. It implies actual one-cast F32 displacement remains inside the original full196 radius after fixed Belief distance is subtracted.",
+    "The numerical QP has I Hessian and -BP4 cost. Omitting the ball is explicit proposal-only relaxation; continuous-inner, actual stored words and original-R4 gates remain separate.",
+    "For A delta >= rhs, any nonnegative clipped lambda gives lambda^T rhs - ||A^T lambda||^2/2 as a valid exact lower bound. Solver dual sign and status are not trusted. Upper bounds are emitted only after exact same-inner feasibility.",
+    "Necessary outer removes cast and positive margins, relaxes strict ties, and subtracts old-plus-new dot error. Nonnegative weighted rhs greater than outward ball support proves only fixed2272 H/B/labels within original R4 infeasible.",
+    "Saved first-legal argmax strict/weak ordering, fixed terminal ties, signed F32 zero preservation and source-specific F32 codec readback are retained.",
+    "H raw dyadic quantum -69 times F32 grid -149 remains above F64 subnormal range. The separate future original-Actor2272 audit is still required before behavior/adoption claims."
+  ],
+  "protocol_sha256": "7761ebb94535b92bb3b37b6e97d5c2f014d2ca5cdc8d13000f707c9c2733e692",
+  "reviewer": "/root/hia_runtime_audit",
+  "schema": "hepta.closed2272-HIA-independent-static-review.v1",
+  "source_pins": {
+    "exact_problem": {
+      "bytes": 15810,
+      "path": "/tmp/wsp601614-closed2272-convex-qp-preparation-20261218-v1/source/exact_problem.py",
+      "sha256": "a8132771168bf38de906382acc0111dbb53b2cc1b4c8cf63668904eb2d08bbcb"
+    },
+    "f32_codec": {
+      "bytes": 682,
+      "path": "/tmp/wsp601614-closed2272-convex-qp-preparation-20261218-v1/source/f32_codec.py",
+      "sha256": "08d0c0b2ceb65121bca0e993277c4072901f3f2eb922d2cf6e07b1ef72a71722"
+    },
+    "launcher": {
+      "bytes": 7927,
+      "path": "/tmp/wsp601614-closed2272-convex-qp-preparation-20261218-v1/launch_once.py",
+      "sha256": "f689ebada657448737af5ca0706362970ea0623887bed65672adaf57a3d1b5c2"
+    },
+    "numeric_profile": {
+      "bytes": 3045,
+      "path": "/tmp/wsp601614-closed2272-convex-qp-preparation-20261218-v1/source/numeric_profile.py",
+      "sha256": "481b4533fdc0f77d3cc530aae0a3bcecaf2a4927a00d0afa03e781ef9e2d2571"
+    },
+    "outer_worker": {
+      "bytes": 15705,
+      "path": "/tmp/wsp601614-closed2272-convex-qp-preparation-20261218-v1/source/outer_worker.py",
+      "sha256": "5c6eeee29257cc24505759dbdf462980c27592ed5a82a5b4ccc88f30dc0c43bc"
+    },
+    "qp_interface": {
+      "bytes": 7053,
+      "path": "/tmp/wsp601614-closed2272-convex-qp-preparation-20261218-v1/source/qp_interface.py",
+      "sha256": "d83971178cad631da53bbb4293971648d12823dd0b4233605e6ce1abd1df6eaf"
+    },
+    "qp_worker": {
+      "bytes": 9916,
+      "path": "/tmp/wsp601614-closed2272-convex-qp-preparation-20261218-v1/source/qp_worker.py",
+      "sha256": "384a90530166ad87e9a5ce7d5d0472fd3e76957a2fa72ff6ba3f0e8c6ec833c3"
+    },
+    "solver_environment": {
+      "bytes": 1529,
+      "path": "/tmp/wsp601614-closed2272-convex-qp-preparation-20261218-v1/source/solver_environment.py",
+      "sha256": "0580e53c439c6ab1277f68e30ee98c483046890c5983d4ce8d5bf1117f3605fe"
+    },
+    "tensor_io_source": {
+      "bytes": 5182,
+      "path": "/tmp/wsp601614-closed2272-convex-qp-preparation-20261218-v1/source/tensor_io_source.py",
+      "sha256": "7c56040ade3c9ecff9e5b6163bb9ed0097373672af58e55284252f7aaee2c9d3"
+    }
+  },
+  "timing": "PRE_EXECUTION_STATIC_REVIEW"
+}

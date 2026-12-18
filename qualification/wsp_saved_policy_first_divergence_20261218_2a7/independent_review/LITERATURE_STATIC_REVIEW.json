@@ -1,0 +1,89 @@
+{
+  "schema": "hepta.first-divergence.static-independent-review.v1",
+  "status": "PASS_STATIC_MATHEMATICS_AND_IMPLEMENTATION",
+  "sources": [
+    {
+      "path": "/workspace/scratch/2a7f881a4abc/root_recovery_20261217/prefix_attribution/FIRST_DIVERGENCE_DECOMPOSITION_ZH.md",
+      "bytes": 4545,
+      "sha256": "6e08ac0f7e6ee2bafc9e93a22a3d36c8a2d74f91525b13fa68ea5970db95bbb0"
+    },
+    {
+      "path": "/workspace/scratch/2a7f881a4abc/root_recovery_20261217/prefix_attribution/saved_policy_defect_decomposition.py",
+      "bytes": 7781,
+      "sha256": "e444de19d09d255fcf36df5329de2ac3a2ab166b70a099318eb9801c5f93da94"
+    }
+  ],
+  "reviewer": "/root/weightspace_literature",
+  "verified": [
+    "Finite strict-topological DAG and exact nonnegative Fraction transition masses with row sum <=1.",
+    "Same-state/same-action rewards and transitions cancel on the common prefix; no assumption about neural scores as values.",
+    "Saved Bellman equalities are checked for both policies before mass propagation.",
+    "Mass is stopped at every first action divergence; reconvergent paths that have already diverged cannot contribute again.",
+    "Shared terminal and missing-probability cemetery masses close the exact mass identity.",
+    "Root reconstruction by frontier hit-mass times full saved-value delta follows finite substitution; no new policy values are generated.",
+    "Nonlinear NDU and HIA support-only kernels are explicitly excluded from the linear/Fraction implementation claim.",
+    "Two controls contain exactly four toy backward-value calls and four path-enumeration roots; no real checkpoint operations."
+  ],
+  "manual_symbolic_controls": [
+    {
+      "name": "reconvergence_and_cancellation",
+      "left_root": "19/20",
+      "right_root": "19/20",
+      "root_delta": "0",
+      "frontier": [
+        {
+          "state": 2,
+          "mass": "1/2",
+          "delta": "2",
+          "contribution": "1"
+        },
+        {
+          "state": 3,
+          "mass": "1/2",
+          "delta": "-2",
+          "contribution": "-1"
+        }
+      ],
+      "prefix_edge_updates": 3
+    },
+    {
+      "name": "subprobability_prefix",
+      "left_root": "41/120",
+      "right_root": "37/40",
+      "root_delta": "7/12",
+      "frontier": [
+        {
+          "state": 1,
+          "mass": "1/3",
+          "delta": "1",
+          "contribution": "1/3"
+        },
+        {
+          "state": 3,
+          "mass": "1/8",
+          "delta": "2",
+          "contribution": "1/4"
+        }
+      ],
+      "cemetery_mass": "13/24",
+      "prefix_edge_updates": 3
+    }
+  ],
+  "manual_expected_counts": {
+    "toy_backward_calls": 4,
+    "toy_backward_state_updates": 18,
+    "path_enumeration_roots": 4,
+    "path_recursive_calls": 18,
+    "saved_Bellman_substitutions": 18,
+    "prefix_updates": 6
+  },
+  "nonblocking_notes": [
+    "Future fit53 adapters must normalize raw masses exactly and fold edge fees into the same expected immediate reward; this interface consumes normalized/subprobability rows, not arbitrary raw masses.",
+    "The CLI computes controls before opening the output with xb. A repeated existing output invocation would still perform the four toy DPs before FileExistsError. Use an external create-only admission/absent-output preflight or move output reservation before controls if exact-once control accounting is required."
+  ],
+  "limits": [
+    "This review reads text only. No source import, toy execution, real model, graph evaluation, or scientific data read occurred.",
+    "Manual symbolic control results are predictions checked by reasoning, not observed execution results.",
+    "This review does not extend the result to general nonlinear NDU or prove unique parameter causation."
+  ]
+}

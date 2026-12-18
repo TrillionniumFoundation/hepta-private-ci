@@ -1,0 +1,61 @@
+{
+  "constraint_identity": {
+    "bytes": 89484,
+    "comparison_constraints": 981,
+    "groups": 272,
+    "selected_states": 272,
+    "sha256": "1e72b37d710f9e73631d7b05473ecfadd8d74e0476a8dd4521a9f857d16cfd2c",
+    "total_constraints": 1526
+  },
+  "fixed_hidden49_sha256": "87b0998485a4c0063231378486fbca93a20da5f4db58a1b1ebb821c8255307be",
+  "input_manifest": "/tmp/wsp2a7-matched161-complete-snapshot-v1/SCIENTIFIC_OUTPUT_MANIFEST.json",
+  "input_manifest_sha256": "08dfa55d7572556e87145fb3a93a826c857a2729eb6174f171f9b43a6f88c585",
+  "input_root": "/tmp/wsp2a7-matched161-recovery-v2",
+  "limits": {
+    "address_space_bytes": 536870912,
+    "cpu_hard_seconds": 64,
+    "cpu_soft_seconds": 60,
+    "max_matching_hidden_rows": 8192,
+    "supervisor_wall_seconds": 65,
+    "threads": 1,
+    "wall_seconds": 60
+  },
+  "output_root": "/tmp/wsp601614-iid45-alias-20261218-v2/output",
+  "prior_attempt": {
+    "protocol_sha256": "060e62a8085f0e06fa92228486dabcdd3c42d9003ce5cfaa0a39656a6033bbbb",
+    "reason": "436/981 hardcoded counts were wrong; fixed original payload specifies981 comparisons/1526 total",
+    "result_sha256": "8a7df4628ebf2e9e7ce5dd8796711cd7d0f40a67a7a4ad49ae7e34573ea46dd6",
+    "state": "FAILED_PRESERVED"
+  },
+  "prior_one_step_result": "/tmp/wsp601614-iid45-one-step-20261218-v1/output/RESULT.json",
+  "prior_one_step_result_sha256": "ffbcb8b551c58bf65595bd2ec10bf4e598025a13f6b5929d8bf3dc47e22d2090",
+  "protocol_status": "schema-only v2 frozen after preserved v1 count-assertion failure; same target/data/cost limits; no candidate or model changes",
+  "schema": "hepta.iid45.saved-exact-alias.v2",
+  "scope": "All71433 fixed source hidden rows; exact source-H49/mask aliases of iid45/state23; saved A3/BP4 values/actions and original981 score comparisons /1526 total constraints; verify migration aliases within this group",
+  "scope_exclusions": [
+    "new Actor or head forward",
+    "new policy value DP",
+    "optimizer or solver",
+    "new or heldout worlds",
+    "Q147 protocol or candidate changes",
+    "checkpoint edits"
+  ],
+  "source_pins": {
+    "alias_core.py": {
+      "bytes": 3788,
+      "sha256": "89fec87cab798a3ac350bcd93364291de24d709f7d467f22b0a4546923b69f94"
+    },
+    "fit53_saved_importer.py": {
+      "bytes": 9943,
+      "sha256": "a39e1244e23a8549f86199ce46eda268341344a4374e6fa5ba0240d214e8a89a"
+    },
+    "run_iid45_alias_audit.py": {
+      "bytes": 10430,
+      "sha256": "0b3cf7479555208eb44b7050e8896987c49c4f24c56616d6f266991a2d6736c0"
+    },
+    "saved_policy_defect_decomposition.py": {
+      "bytes": 7781,
+      "sha256": "e444de19d09d255fcf36df5329de2ac3a2ab166b70a099318eb9801c5f93da94"
+    }
+  }
+}

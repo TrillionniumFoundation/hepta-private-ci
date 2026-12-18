@@ -1,0 +1,105 @@
+{
+  "budgets": {
+    "cpu_threads": 1,
+    "max_candidate_actor_calls": 40356,
+    "max_new_carrier_actor_calls": 13452,
+    "max_total_value_passes": 264,
+    "max_value_state_updates": 200000,
+    "per_lp_wall_seconds": 120,
+    "per_qp_wall_seconds": 120,
+    "qp_max_iterations": 200,
+    "total_wall_seconds": 900
+  },
+  "cells": [
+    {
+      "action": "Reuse complete prior failed result and actual carrier bytes; no rerun.",
+      "id": "existence_highest"
+    },
+    {
+      "action": "One LP, then at most one QP, with old fixedBelief and new order-aware rule.",
+      "id": "existence_orderaware"
+    },
+    {
+      "action": "One LP, then at most one QP, with new near-parent fixedBelief and original highest-score rule.",
+      "id": "closest_highest"
+    },
+    {
+      "action": "One LP, then at most one QP, with new fixedBelief and new order-aware rule.",
+      "id": "closest_orderaware"
+    }
+  ],
+  "compiler_qualification": {
+    "checks": 5,
+    "fixed_safe_union_cases": 135,
+    "model_calls": 0,
+    "new_seed_draws": 0,
+    "records": [
+      {
+        "name": "positive_margin_highest_score_counterexample",
+        "passed": true
+      },
+      {
+        "name": "STOP_order_aware_witness_retains_safe_argmax",
+        "passed": true
+      },
+      {
+        "name": "empty_unsafe_uses_lowest_safe_ID",
+        "passed": true
+      },
+      {
+        "name": "impossible_fixed_witnesses_filtered_before_selection",
+        "passed": true
+      },
+      {
+        "name": "all_fixed_safe_union_grid",
+        "passed": true
+      }
+    ],
+    "schema": "order-aware-safe-witness-compiler-qualification-v1",
+    "scope": "The maximal current minimum-slack witness is a deterministic heuristic among adjustable witnesses, not a globally optimal safe policy."
+  },
+  "created_utc": "2026-12-17T16:36:36.729680+00:00",
+  "head_radius": "4",
+  "input_and_code_pins": {
+    "SAFESET_Q147_PROTOCOL_FROZEN.json": "7cc13d0b73d1cf02a8e7c70cabe303d0c3cbb32e2eab902e9f0f38a1bc06294e",
+    "closest_belief_v1/BELIEF_FREEZE_RECEIPT.json": "77d079003b5af231f732efd9fda3a22853addefd45adf282c2913f83e4db3140",
+    "closest_belief_v1/FROZEN_CLOSEST_BELIEF.npy": "b60dadda8429e54de6ca07de4d63089f8959fbaab89ad9799ce0b1bcc44c28a9",
+    "closest_belief_v1/RESULT.json": "52f348ccfc7d5b936c95ad8d564ce0ebbac552219b956ea9b0858f1c206705a4",
+    "diagnostics_v1/DESIGN_REPRESENTATIONS.npz": "070c323ee8fe7afcd1d3bbfb664ffb5fb46a5d4aa1fdc81875d87ab876b99235",
+    "diagnostics_v1/STATE_METADATA.json": "0917885c74ff40fdb5b456d2212f06b3f35141f94b43d965b87595a6ebf26bb7",
+    "private/source/original_sources/ORIGINAL_SOURCE_PINS.json": "262082108c16f62d099b0f3752e3c339fdd0a9eb18a5e33847a4c5084e7098f2",
+    "private/source/private/fit_53_A.json.gz": "f08c9cf21a819ab3b666447533caa3cfbc022a3da2da4ea11df07d8268513edd",
+    "private/source/vendor/fixed_value_core.py": "b98f3c44bbb181f348d9e25e593ad2d160afbfb6a9ccd1af3d6e3c328e4e1314",
+    "private/source/vendor/original.py": "76932656db062610375356037a9dd131390ea1ec2ee8ab4022bc89e324eecc76",
+    "results/design33/PRE_SOLVER_RECEIPT.json": "a13e63e7a3aad6da8ab0d100a51bbcda9388dcf9dcde6a2395a3c3d3140b81c6",
+    "results/design33/REPRESENTATION_GROUPS.json": "d3a0dce7c6a4e06856c7574bf94e65fc3c48e5988c527212329e73f768c847f5",
+    "safeset_q147_v1/FIXED_BELIEF_HYBRID_BEFORE_FORWARD.json.gz": "db029da10b3b1f1e7fa059b67adb197e2acb2ca7ad0b11453a9cfaad74e56020",
+    "safeset_q147_v1/FROZEN_FULL_CALIBRATION_FORWARD.npz": "78e7e24d454ebe2dd7ddbf6c078942d8a858a456fc151c7f809128d3ce6d20f8",
+    "safeset_q147_v1/RESULT.json": "1cc40255ffb645b5b8e2c019ddbc658140f2eab4407c24fdfcf5430689501367",
+    "singleton_safe_signs_v1/SIGN_WITNESS_ONLY.npy": "7e6e3d053d9a6e8e658267992cc47b0483818ed91be2c8a098e73047933c586d",
+    "src/joint196_exact_compiler.py": "6019a8b85bcf95cf676e3c2eb7815c486a2a3a691e79d35c0478f08a47329da4",
+    "src/joint196_outer_compiler.py": "3b57f8cb5eac55d9727b0620020d03ca6c5053fd7da2cce95c71ed0609071274",
+    "src/joint196_tangent_compiler.py": "9b049139e2c128e119e905e62a3f3346b4f7f1e8d22c2e2d90fb60118186b790",
+    "src/run_safeset_q147.py": "46a45e8f39b9c67f4367602062dc7bd131e6da0357c473000ff097c6bf497477",
+    "src/safeset_orderaware_compiler.py": "85c4229c46a98f1b055762bbdf45bef237de81d6617f3ec105236e553bf292e9",
+    "src/safeset_q147_compiler.py": "9a2b88608d2a82c1f4ce810d3e80bf4fe884936611ff8682905b3c3b6ff70551"
+  },
+  "new_carrier": "Exactly one complete originalActor pass for newB on13452 design states; parent/oldB scores from exact SHA-bound prior cache. New model differs from original validated carrier only inB49; complete group score identity checked.",
+  "order_aware_rule": "All cached scores/differences/ties use exact Fraction(floatword). If no legal unsafe action, choose lowest safeID and emit zero constraints. Otherwise filter fixed safe witnesses whose comparisons against fixed unsafe scores already fail. AdjustableQ witnesses stay eligible. Choose maximum min_unsafe(score_w-score_u-margin*1[unsafeID<witnessID]), ties lowestID. Compile only witness-vs-unsafe. ForS={STOP,SUBMIT0,SUBMIT1} assert every unsafeQ upper bound equalsmax(0,max_terminal_score-margin), an exact union realized by one witness. Other multi-safe-Q cases remain a selected-witness inner approximation.",
+  "parent_sha256": "f08c9cf21a819ab3b666447533caa3cfbc022a3da2da4ea11df07d8268513edd",
+  "prior_boundary": "closestB is near-optimal only forfixed4m positive-logitQP, not allsafe-policyfamily; actualfloat semantics checked here independently.",
+  "runner_sha256": "05e6c40009465b973621505aba9b552a0ef4e8851143b47fe676fb220bcc33af",
+  "schema": "fixed-B-and-witness-2x2-design-ablation-protocol-v1",
+  "scope": "Exactly same already exposed old368+16train+16validation. No original32test, seed/world, extra grid or deployment. W1 charges-column deletion is shared and separately norm-accounted; radius4 applies only to head196.",
+  "selection_rule": "Among cells passing exact and actual all-state/two-law gates, choose minimum exact totalhead increment squared; exactties use selection_tie_order. This selects only a candidate for future research planning, never deployment or newholdout. CalibrationBrier/logloss reported forbothB levels butnot used to tune/select thisrun.",
+  "selection_tie_order": [
+    "closest_highest",
+    "closest_orderaware",
+    "existence_orderaware",
+    "existence_highest"
+  ],
+  "solver_and_proof": "Per cell one HiGHS phaseI with remainingQ squared budget16-exact||deltaB||\u00b2; at most one SLSQP147 minnorm QP (max200,ftol1e-12). Exact Fraction all original inequalities+totalhead norm; numerical2^-32 tightening is proposal-only. Infeasibility claims require exact norm certificate. No neural-gradient training.",
+  "solver_robustness_margin": "1/4294967296",
+  "strict_score_margin": "1/1048576",
+  "validation": "Freeze complete candidatebytes/UTC/SHA before any candidateActor. Full actualActor all13452states; require action in joint-safe-set, not exactwitness. Frozen terminalscore words must staybitwise identical. Recompute allstates oncomplete existing two-law actionDAGs, requirezero negative states. All successes/failures and solver partials retained."
+}

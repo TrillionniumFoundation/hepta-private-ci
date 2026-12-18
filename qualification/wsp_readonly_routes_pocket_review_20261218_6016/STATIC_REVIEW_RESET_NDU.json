@@ -1,0 +1,23 @@
+{
+  "schema": "hepta.wsp.peer_mathematical_review.v1",
+  "reviewer": "/root/wsp_literature",
+  "file": "qualification/wsp_current_checkpoint_study_20261218_6016/RESET_NDU_POLICY_IMPROVEMENT_ZH.md",
+  "sha256": "08a3d4be562bc69c405026e3decb4ff022a8d628d040172f846c8b43347f6fa3",
+  "scope": "Static review of equations/proofs only; no experiment and no independent review of linked scoring.rs implementation.",
+  "blocking_findings": [],
+  "verified": [
+    "For finite nonnegative K_pi and K_mu with both spectral radii below one and finite reward vectors, the Neumann inverse proves Delta=(I-K_mu)^(-1)a and componentwise preservation.",
+    "Strict gain follows from a positive advantage reachable with positive K_mu path weight; this includes zero-length reachability.",
+    "Positive v with K_mu*v <= kappa*v, kappa<1, yields the weighted maximum-norm contraction.",
+    "Bellman residual eta gives epsilon=eta/(1-kappa_pi); robust advantage lower bound a_hat-(1+kappa_mu)*epsilon*v has the correct sign and factor.",
+    "Local negative allowance a >= -delta*v implies Delta >= -delta/(1-kappa_mu)*v; the proposed root tolerance allocation follows.",
+    "Monotone contraction iteration from V_pi proves nonlinear policy improvement when the normed space is complete, the order cone is closed, and T_mu is a self-map.",
+    "Changing model dynamics, reachable support, or objective weights invalidates the corresponding old-kernel/fixed-weight guarantee, as explicitly scoped in the text."
+  ],
+  "optional_precision_clarifications": [
+    "State finite/integrable immediate rewards and well-defined kernel/value operations explicitly.",
+    "Replace ambiguous 'complete ordered function space' with a complete normed/Banach function space with closed positive cone and a self-map; norm completeness alone and order completeness are different notions."
+  ],
+  "science_executions": 0
+}
+

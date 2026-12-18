@@ -1,0 +1,23 @@
+{
+  "schema": "heptatrader.price-act.objective-boundary.execution.v1",
+  "scope": "Local stdlib source/identity checker only; no model or native utility execution",
+  "initial_local_extended_checker_write": {
+    "status": "failed_before_file_created",
+    "reason": "executor disconnected during apply_patch; no Fraction or snapshot finite-edit checker execution claimed"
+  },
+  "first_checker_attempt": {
+    "chunk_id": "2175fc",
+    "wall_time_seconds": 0.08517016,
+    "exit_code": 1,
+    "original_token_count": 186,
+    "output": "Traceback (most recent call last):\n  File \"/workspace/scratch/77ebb15844ef/price_act_objective_boundary/verify_objective_boundary.py\", line 166, in <module>\n    main()\n  File \"/workspace/scratch/77ebb15844ef/price_act_objective_boundary/verify_objective_boundary.py\", line 107, in main\n    prior_bytes = pinned(root/\"evidence\"/\"LIVE_ADAPTER_COMPARISON_v2.json\",\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/77ebb15844ef/price_act_objective_boundary/verify_objective_boundary.py\", line 19, in pinned\n    raise ValueError(\"IDENTITY_CHANGED: \" + str(path))\nValueError: IDENTITY_CHANGED: /workspace/scratch/77ebb15844ef/price_act_objective_boundary/evidence/LIVE_ADAPTER_COMPARISON_v2.json\n"
+  },
+  "successful_checker_attempt": {
+    "chunk_id": "1c3d75",
+    "wall_time_seconds": 0.001741588,
+    "exit_code": 0,
+    "original_token_count": 41,
+    "output": "{\"adapter_factor_scalars\": 2379, \"output_sha256\": \"c44974c0b57a2b94b69cde5a663b8f69935fa4840d445f30eb3fc68cc21cd6bd\", \"source_files_verified\": 8, \"status\": \"PASS\"}\n"
+  },
+  "input_copy_correction": "A single extra trailing newline introduced during evidence copying was detected by the SHA guard; only the copied input was replaced with exact original bytes. See CHECK_INPUT_COPY_CORRECTION.json in private archive."
+}

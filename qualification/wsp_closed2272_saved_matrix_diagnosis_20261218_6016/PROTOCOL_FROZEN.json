@@ -1,0 +1,54 @@
+{
+  "authorization": "Root requested read-only data-based diagnosis after QP technical failure; no changed target or optimization.",
+  "inputs": {
+    "QP_result": {
+      "bytes": 1846,
+      "path": "/tmp/wsp601614-closed2272-convex-qp-execution-20261218-v1/qp_output/RESULT.json",
+      "sha256": "5100e98412af3758a5d84a5134d6eed347f45d2ef738468f39011945541e1e99"
+    },
+    "QP_termination": {
+      "bytes": 1182,
+      "path": "/tmp/wsp601614-closed2272-convex-qp-execution-20261218-v1/qp_output/QP_TERMINATION.json",
+      "sha256": "308e97af5c01cb9568d8553bbb8d4d07c1de9f287ff645ac2f2bf88a145b7352"
+    },
+    "compiled": {
+      "bytes": 1295925,
+      "path": "/tmp/wsp601614-closed2272-convex-qp-execution-20261218-v1/qp_output/COMPILED_INNER_AND_OUTER.json.gz",
+      "sha256": "ab6dcf06172eaa7c14312ed441b0c76b0d87f77f36ef9d64bcc79f39bb49fc00"
+    },
+    "model": {
+      "bytes": 805679,
+      "path": "/tmp/wsp601614-closed2272-convex-qp-execution-20261218-v1/qp_output/QP_NUMERICAL_MODEL.npz",
+      "sha256": "8465831503c1f8399f5e2e4f23302b3860de1dadad320732768e2f9423e6ded5"
+    },
+    "model_readback": {
+      "bytes": 714,
+      "path": "/tmp/wsp601614-closed2272-convex-qp-execution-20261218-v1/qp_output/QP_MODEL_READBACK.json",
+      "sha256": "929e8ed01a18ea255508c66aeb69d24d61a2e32382810bdb27b573b44ef451c3"
+    }
+  },
+  "interpretation": "Numerical spectrum is not exact rank/feasibility nor a proven cause of SolveError. An exact opposite-row necessary-outer contradiction, if found, has only fixed H/B/labels/R4 scope.",
+  "limits": {
+    "AS_bytes": 536870912,
+    "CPU_hard_seconds": 15,
+    "affinity": [
+      0
+    ],
+    "file_size_bytes": 8388608,
+    "wall_seconds": 20
+  },
+  "maximum_new_operations": {
+    "exact_A_row_scan": 5714,
+    "new_QP_LP_Actor_head_DP_native_backward_policy_checkpoint_worlds": 0,
+    "numeric_SVD": 1,
+    "oriented_opposite_group_tests": 2857
+  },
+  "output_root": "/tmp/wsp601614-closed2272-matrix-diagnosis-20261218-v1/output",
+  "schema": "hepta.closed2272-readonly-matrix-diagnosis-protocol.v1",
+  "selection_rules": "Canonical exact coefficient words; strongest original Fraction RHS, smallest original row index on ties. No solver receives a deduplicated system in this analysis.",
+  "worker": {
+    "bytes": 8625,
+    "path": "/tmp/wsp601614-closed2272-matrix-diagnosis-20261218-v1/diagnose_saved_matrix.py",
+    "sha256": "0fdfe0a83e98c58f6807d372aa81eaea592292bae7b298ea0252610197825348"
+  }
+}

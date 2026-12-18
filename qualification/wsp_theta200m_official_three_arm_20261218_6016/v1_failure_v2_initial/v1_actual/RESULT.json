@@ -1,0 +1,57 @@
+{
+  "all_input_full_hashes_unchanged": true,
+  "cgroup_cpu_stat": "usage_usec 9114481\nuser_usec 8117108\nsystem_usec 997372\nnice_usec 7992000\ncore_sched.force_idle_usec 0\nnr_periods 128\nnr_throttled 1\nthrottled_usec 28\nnr_bursts 0\nburst_usec 0\n",
+  "cgroup_gate": {
+    "path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-theta200m-three-arm-20261218-v1.service",
+    "raw_values": {
+      "cpu.max": "200000 100000",
+      "memory.max": "21474836480",
+      "memory.swap.max": "0",
+      "pids.max": "64"
+    },
+    "unit_show": "TimeoutStopUSec=5s\nRuntimeMaxUSec=40min\nKillMode=control-group\n"
+  },
+  "cgroup_memory_peak": "4614164480",
+  "counters": {
+    "target_deepcopies_returned": 1,
+    "target_deepcopies_started": 1,
+    "target_model_constructors_returned": 1,
+    "target_model_constructors_started": 1
+  },
+  "error": "[Errno 122] Disk quota exceeded",
+  "error_type": "OSError",
+  "execution_passed": false,
+  "gpu_peak_allocated_bytes": 85369856,
+  "gpu_peak_reserved_bytes": 92274688,
+  "host_mem_available_after": 32886251520,
+  "main_process_cpu_seconds": 9.073440284999998,
+  "main_process_maxrss_kib": 1353048,
+  "network_contract": "HF offline flags; local-only model path and torchvision download=False; no OS network-isolation claim",
+  "numeric_profile": {
+    "allocator_cap_scope": "PyTorch allocator only; other driver allocations are not covered by this claim",
+    "amp": false,
+    "cuda_version": null,
+    "deterministic_algorithms": false,
+    "device_name": "AMD Radeon 8060S Graphics",
+    "driver_budget_is_not_host_free_ram": true,
+    "driver_reported_address_budget_bytes": 107374182400,
+    "flash_sdp_enabled": true,
+    "float32_matmul_precision": "highest",
+    "hip": "7.15.26333",
+    "host_mem_available_at_load": 33361342464,
+    "math_sdp_enabled": true,
+    "mem_efficient_sdp_enabled": true,
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "pytorch_allocator_cap_bytes": 12884901888,
+    "tf32": false,
+    "torch": "2.13.0+rocm10.0.0",
+    "torch_threads": 1
+  },
+  "protocol_sha256": "d257ba3fab5b0c451f95052d12c128a00a46df99319b9945b706a82fd6a5a5ff",
+  "quality_improvement_assumed": false,
+  "schema": "hepta.theta200m.three-arm-actual-result.v1",
+  "target_memory_after_sha256": "88d8c01435a3f486a391f02a1e34582feb20725f0f7343f4f9a0c98714c82c84",
+  "target_memory_before_sha256": "88d8c01435a3f486a391f02a1e34582feb20725f0f7343f4f9a0c98714c82c84",
+  "traceback": "Traceback (most recent call last):\n  File \"/tmp/wsp601614-theta200m-science-control-20261218-v1/worker.py\", line 296, in main\n    result['execution_passed']=scientific_run(task,protocol,assets,environment,out,journal,result)\n                               ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/wsp601614-theta200m-science-control-20261218-v1/worker.py\", line 217, in scientific_run\n    result['evaluations']=[evaluate('original',original,dataset,out,journal,device)]\n                           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/wsp601614-theta200m-science-control-20261218-v1/worker.py\", line 101, in evaluate\n    for images,y,index in loader:\n                          ^^^^^^\n  File \"/home/qq/.venvs/rocm10/lib/python3.14/site-packages/torch/utils/data/dataloader.py\", line 505, in __iter__\n    return self._get_iterator()\n           ~~~~~~~~~~~~~~~~~~^^\n  File \"/home/qq/.venvs/rocm10/lib/python3.14/site-packages/torch/utils/data/dataloader.py\", line 438, in _get_iterator\n    return _MultiProcessingDataLoaderIter(self)\n  File \"/home/qq/.venvs/rocm10/lib/python3.14/site-packages/torch/utils/data/dataloader.py\", line 1134, in __init__\n    self._worker_result_queue = multiprocessing_context.Queue()  # type: ignore[var-annotated]\n                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/usr/lib/python3.14/multiprocessing/context.py\", line 103, in Queue\n    return Queue(maxsize, ctx=self.get_context())\n  File \"/usr/lib/python3.14/multiprocessing/queues.py\", line 41, in __init__\n    self._rlock = ctx.Lock()\n                  ~~~~~~~~^^\n  File \"/usr/lib/python3.14/multiprocessing/context.py\", line 68, in Lock\n    return Lock(ctx=self.get_context())\n  File \"/usr/lib/python3.14/multiprocessing/synchronize.py\", line 176, in __init__\n    SemLock.__init__(self, SEMAPHORE, 1, 1, ctx=ctx)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/multiprocessing/synchronize.py\", line 56, in __init__\n    sl = self._semlock = _multiprocessing.SemLock(\n                         ~~~~~~~~~~~~~~~~~~~~~~~~^\n        kind, value, maxvalue, self._make_name(),\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        unlink_now)\n        ^^^^^^^^^^^\nOSError: [Errno 122] Disk quota exceeded\n",
+  "wall_seconds": 12.767156215384603
+}

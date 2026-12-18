@@ -1,0 +1,100 @@
+{
+  "schema": "wsp2a7_paper_quote_probe_public_v1",
+  "date_ny": "2026-12-17",
+  "source_repository": "TrillionniumFoundation/HeptaTrader",
+  "source_commit": "ffec655e69c610e0c4af41c00e3565e84edeb940",
+  "source_path": "scripts/hepta_fx_readonly_probe.py",
+  "source_git_blob": "e1cebe643bb024921788df4e366fe3043e770e73",
+  "attempts": 1,
+  "requested_window_seconds": 8,
+  "cycles": 1,
+  "read_only": true,
+  "mutation_authorized": false,
+  "quote_result": {
+    "allowed_send_counts": {
+      "1": 1,
+      "2": 1,
+      "59": 1,
+      "71": 1
+    },
+    "cash_farm_attested_at_end": false,
+    "cash_farm_id": "hfarm",
+    "cycle": 1,
+    "error_codes": [
+      {
+        "code": 2104,
+        "request_id": -1
+      },
+      {
+        "code": 2107,
+        "request_id": -1
+      },
+      {
+        "code": 2158,
+        "request_id": -1
+      },
+      {
+        "code": 2119,
+        "request_id": -1
+      }
+    ],
+    "instrument": "EUR|CASH|IDEALPRO|USD",
+    "invalid_tick_callbacks": 0,
+    "last_valid_pair_at_ms": null,
+    "leg_ages_at_end_ms": {
+      "ask_age_ms": null,
+      "bid_age_ms": null
+    },
+    "live_quote": null,
+    "market_data_type": null,
+    "mutation_authorized": false,
+    "order_send_count": 0,
+    "quote_source": "IB_API_LIVE_BID_ASK",
+    "read_only": true,
+    "same_broker_valuation_time_proven": false,
+    "schema": "heptatrader.fx-read-only-broker-probe.v1",
+    "status": "CASH_FARM_LOST",
+    "tick_callbacks": 0,
+    "tick_field_counts": {},
+    "valid_pair_tick_events": 0
+  },
+  "interpretation": "A listener and a completed read-only broker connection were observed; this single bounded probe did not obtain a live EUR/USD quote. It does not establish market-wide unavailability and does not reconcile any prior order or supply mature labels.",
+  "terminal": {
+    "at_unix_ms": 1797557151383,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 2,
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 807,
+        "stored": 807
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "created_ny": "2026-12-17T20:25:44.544000-05:00",
+  "terminal_ny": "2026-12-17T20:25:51.383000-05:00",
+  "created_to_terminal_seconds": 6.839
+}
