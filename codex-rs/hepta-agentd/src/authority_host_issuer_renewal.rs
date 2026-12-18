@@ -162,11 +162,13 @@ fn commit_existing(
     if current != plan.previous_lease && current != plan.renewed_lease {
         return Err(io::Error::other("original issuer lease changed"));
     }
+    #[cfg(test)]
+    tests::after_existing_read(&current)?;
     // The ORIGINAL registry locks and rechecks epoch/revocation/revision even
     // for an exact existing postimage. A lost acknowledgement never bypasses
     // revocation, restores a pruned lease, or increments the store twice.
     let observed = leases
-        .put_lease(plan.renewed_lease.clone(), plan.previous_lease.revision)
+        .replace_existing_lease(&plan.previous_lease, plan.renewed_lease.clone())
         .map_err(io::Error::other)?;
     if observed.lease != plan.renewed_lease {
         return Err(io::Error::other("original issuer CAS postimage differs"));

@@ -400,3 +400,90 @@ fn ordinary_process_is_rejected_before_opening_config() {
     );
     assert!(!missing.exists());
 }
+
+type AfterExistingRead = Box<dyn FnOnce(&AuthorityLease) -> io::Result<()>>;
+
+thread_local! {
+    static AFTER_EXISTING_READ: std::cell::RefCell<Option<AfterExistingRead>> =
+        const { std::cell::RefCell::new(/*value*/ None) };
+}
+
+pub(super) fn after_existing_read(current: &AuthorityLease) -> io::Result<()> {
+    let hook = AFTER_EXISTING_READ.with(|slot| slot.borrow_mut().take());
+    match hook {
+        Some(hook) => hook(current),
+        None => Ok(()),
+    }
+}
+
+#[test]
+fn prune_after_existing_read_cannot_recreate_the_original_during_renewal() -> FixtureResult<()> {
+    use codex_hepta_contracts::authority_lease::AuthorityLeaseError;
+    use std::sync::mpsc;
+    use std::time::Duration;
+
+    let fixture = Fixture::new()?;
+    let plan = fixture.plan()?;
+    let expected = plan.previous_lease.clone();
+    let (read_tx, read_rx) = mpsc::sync_channel(/*bound*/ 1);
+    let (resume_tx, resume_rx) = mpsc::sync_channel(/*bound*/ 1);
+    std::thread::scope(|scope| -> FixtureResult<()> {
+        let commit = scope.spawn(|| {
+            AFTER_EXISTING_READ.with(|slot| {
+                assert!(
+                    slot.borrow_mut()
+                        .replace(Box::new(move |current| {
+                            assert_eq!(current, &expected);
+                            read_tx.send(()).map_err(io::Error::other)?;
+                            resume_rx
+                                .recv_timeout(Duration::from_secs(/*secs*/ 5))
+                                .map_err(io::Error::other)
+                        }))
+                        .is_none()
+                );
+            });
+            commit_existing(&fixture.config, &fixture.leases, &plan, /*now*/ 21_000)
+        });
+        // Pause the actual commit after its exact predecessor read, then
+        // prune through the same real Registry before releasing its CAS.
+        let mutation = (|| -> FixtureResult<_> {
+            read_rx.recv_timeout(Duration::from_secs(/*secs*/ 5))?;
+            let count = fixture.leases.prune_expired_leases(/*max_to_prune*/ 1)?;
+            Ok((count, fixture.leases.frontier()?))
+        })();
+        let released = resume_tx.send(());
+        let observed = commit
+            .join()
+            .map_err(|_| io::Error::other("original registry renewal thread panicked"))?;
+        // Both success and failure paths above release and join the worker
+        // before propagating fixture errors.
+        let (pruned, after_prune) = mutation?;
+        released?;
+        assert_eq!(pruned, 1);
+        assert!(matches!(
+            observed
+                .as_ref()
+                .err()
+                .and_then(io::Error::get_ref)
+                .and_then(|error| error.downcast_ref::<AuthorityLeaseError>()),
+            Some(AuthorityLeaseError::LeaseNotFound)
+        ));
+        assert!(
+            fixture
+                .leases
+                .read_lease(&plan.previous_lease.lease_id)?
+                .is_none()
+        );
+        assert_eq!(fixture.leases.frontier()?, after_prune);
+        assert_eq!(fixture.leases.capacity()?.retired_lease_ids, 1);
+
+        // The existing generic administrative put remains intentionally
+        // capable of advancing a retained retired revision.
+        let generic = fixture
+            .leases
+            .put_lease(plan.renewed_lease.clone(), plan.previous_lease.revision)?;
+        assert_eq!(generic.lease, plan.renewed_lease);
+        assert_eq!(generic.store_revision, after_prune.store_revision + 1);
+        Ok(())
+    })
+}

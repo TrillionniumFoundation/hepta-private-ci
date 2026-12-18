@@ -33,6 +33,9 @@ mod windows;
 #[path = "authority_lease_revoke.rs"]
 mod revoke;
 
+#[path = "authority_lease_replace.rs"]
+mod replace;
+
 #[path = "authority_lease_pair_boundary.rs"]
 mod pair_boundary;
 pub use pair_boundary::AuthorityLeaseRetirement;
