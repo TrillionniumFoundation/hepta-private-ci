@@ -1,0 +1,55 @@
+{
+  "no_allocation_or_model": true,
+  "results": [
+    {
+      "argv": [
+        "/home/qian-qi/.local/bin/hepta-compute",
+        "--help"
+      ],
+      "elapsed_seconds": 0.3998656920157373,
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "usage: bootstrap_fixed.py [-h] [--version]\n                          {evaluate,plan,execute,inspect,collect,adoption-intent,authorize-adoption,batch-plan,batch-execute,batch-inspect,batch-collect} ...\n\nSix-account router with a separate signed completed-target adoption route.\nEligibility uses current provider observations, not historical job rows.\nExplicit inspection can still reconcile the original request without replay.\n\npositional arguments:\n  {evaluate,plan,execute,inspect,collect,adoption-intent,authorize-adoption,batch-plan,batch-execute,batch-inspect,batch-collect}\n    execute\n    inspect\n    collect\n    adoption-intent     Export the frozen intent for the current Mac to sign\n    authorize-adoption  Verify the transported Mac signature and freeze the\n                        provider plan\n    batch-plan          Freeze independent task sources and spread across\n                        ready account slots; no cloud dispatch\n    batch-execute       Parallel execute of the same frozen independent\n                        children; no account rotation\n    batch-inspect       Parallel inspect of the same frozen independent\n                        children; no account rotation\n    batch-collect       Parallel collect of the same frozen independent\n                        children; no account rotation\n\noptions:\n  -h, --help            show this help message and exit\n  --version             show program's version number and exit\n\nAdoption order: plan (REQUIRED) -> adoption-intent -> Mac hepta-kaggle-\nauthorize -> ROG import-authorization -> authorize-adoption (VERIFIED) ->\nexecute -> inspect/collect. One registered CPU target permits one new frozen\nrequest permanently.\n",
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.local/bin/hepta-compute",
+        "plan",
+        "--help"
+      ],
+      "elapsed_seconds": 0.4055267421063036,
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "usage: bootstrap_fixed.py plan [-h] [--provider {kaggle,colab}]\n                               [--account ACCOUNT] [--accelerator {T4,cpu}]\n                               [--timeout TIMEOUT] [--json]\n                               --request-id REQUEST_ID --source SOURCE\n                               [--artifact ARTIFACT] [--internet]\n                               [--dataset-source DATASET_SOURCE]\n                               [--kernel-source KERNEL_SOURCE]\n                               [--model-source MODEL_SOURCE]\n                               [--competition-source COMPETITION_SOURCE]\n                               [--private-input-manifest PRIVATE_INPUT_MANIFEST]\n\noptions:\n  -h, --help            show this help message and exit\n  --provider {kaggle,colab}\n  --account ACCOUNT\n  --accelerator {T4,cpu}\n  --timeout TIMEOUT\n  --json                JSON is always emitted\n  --request-id REQUEST_ID\n  --source SOURCE\n  --artifact ARTIFACT\n  --internet            Explicitly allow network access for this frozen Kaggle\n                        task\n  --dataset-source DATASET_SOURCE\n  --kernel-source KERNEL_SOURCE\n  --model-source MODEL_SOURCE\n  --competition-source COMPETITION_SOURCE\n  --private-input-manifest PRIVATE_INPUT_MANIFEST\n                        Complete task-owned private dataset declaration\n",
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.local/bin/hepta-colab-account",
+        "qiqian",
+        "manage",
+        "--help"
+      ],
+      "elapsed_seconds": 3.100279091158882,
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "usage: manage_colab.py [-h] --state-dir STATE_DIR\n                       [--expected-email EXPECTED_EMAIL]\n                       [--quota-project QUOTA_PROJECT]\n                       {account,inventory,readiness,select,create,reconcile,bind,release,close-unstarted,reconcile-unstarted-absent,inspect-unstarted-absent} ...\n\nSafe, noninteractive bootstrap for a fixed Hepta Colab runtime and kernel. The\npublic REST API is used only for account eligibility reads. Runtime allocation\nuses the pinned official SDK, once per durable request key. A dedicated\nJupyter session path gives a read-only way to reconcile an uncertain kernel\ncreation; no existing user kernel is adopted, restarted, or deleted.\n\npositional arguments:\n  {account,inventory,readiness,select,create,reconcile,bind,release,close-unstarted,reconcile-unstarted-absent,inspect-unstarted-absent}\n\noptions:\n  -h, --help            show this help message and exit\n  --state-dir STATE_DIR\n  --expected-email EXPECTED_EMAIL\n  --quota-project QUOTA_PROJECT\n                        Explicit Google Cloud project for public API quota\n",
+      "truncated": false
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.local/bin/hepta-colab-account",
+        "qiqian",
+        "run",
+        "--help"
+      ],
+      "elapsed_seconds": 3.103735957061872,
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "usage: hepta_colab.py [-h] --profile PROFILE --state-dir STATE_DIR\n                      {bind,submit,inspect-key,run,status,cancel,read,fetch} ...\n\nFail-closed Colab script adapter for Hepta process tools. Stdlib ledger/CLI\nwith a lazy, optional official google-colab-cli SDK provider. No CLI callback,\nbrowser-cookie access, implicit OAuth, or runtime allocation.\n\npositional arguments:\n  {bind,submit,inspect-key,run,status,cancel,read,fetch}\n\noptions:\n  -h, --help            show this help message and exit\n  --profile PROFILE\n  --state-dir STATE_DIR\n",
+      "truncated": false
+    }
+  ],
+  "schema": "hepta.renderer.current-ordinary-cli-help.v1"
+}

@@ -1,0 +1,174 @@
+{
+  "scope": "two new Python files only; unchanged repo just fmt followed by fixed existing repo Ruff explicit experiments paths",
+  "formatter_commit": "4036f0d5180eaf57884d40eee1400f433275f3e4",
+  "worktree": "/workspace/scratch/81f07e346b54/event_assets_fmt_81f0",
+  "ruff_version": "ruff 0.15.13",
+  "ruff_binary_sha256": "e7fe044c1215edf671c497dc77312d329237f827e50ecfcb7266a662a110dc97",
+  "commands": [
+    {
+      "args": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/workspace/scratch/81f07e346b54/ci_v8_81f0",
+      "start_unix": 1797610403.7153172,
+      "elapsed_seconds": 0.011075496673583984,
+      "exit_code": 0,
+      "stdout": "4036f0d5180eaf57884d40eee1400f433275f3e4\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "git",
+        "worktree",
+        "add",
+        "--detach",
+        "--no-checkout",
+        "/workspace/scratch/81f07e346b54/event_assets_fmt_81f0",
+        "4036f0d5180eaf57884d40eee1400f433275f3e4"
+      ],
+      "cwd": "/workspace/scratch/81f07e346b54/ci_v8_81f0",
+      "start_unix": 1797610403.7265837,
+      "elapsed_seconds": 0.014618158340454102,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Preparing worktree (detached HEAD 4036f0d518)\n"
+    },
+    {
+      "args": [
+        "git",
+        "sparse-checkout",
+        "init",
+        "--no-cone"
+      ],
+      "cwd": "/workspace/scratch/81f07e346b54/event_assets_fmt_81f0",
+      "start_unix": 1797610403.741518,
+      "elapsed_seconds": 0.003683805465698242,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "git",
+        "sparse-checkout",
+        "set",
+        "--no-cone",
+        "--stdin"
+      ],
+      "cwd": "/workspace/scratch/81f07e346b54/event_assets_fmt_81f0",
+      "start_unix": 1797610403.7454069,
+      "elapsed_seconds": 0.005811214447021484,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "just",
+        "fmt"
+      ],
+      "cwd": "/workspace/scratch/81f07e346b54/event_assets_fmt_81f0/codex-rs",
+      "exception": "FileNotFoundError: [Errno 2] No such file or directory: just",
+      "dispatch": false,
+      "observed_tool_exit_code": 1
+    },
+    {
+      "args": [
+        "/workspace/scratch/81f07e346b54/tools_81f0/just",
+        "fmt"
+      ],
+      "cwd": "/workspace/scratch/81f07e346b54/event_assets_fmt_81f0/codex-rs",
+      "start_unix": 1797610463.0099716,
+      "elapsed_seconds": 0.02436065673828125,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "error: no justfile found\n"
+    },
+    {
+      "args": [
+        "git",
+        "read-tree",
+        "-mu",
+        "HEAD"
+      ],
+      "cwd": "/workspace/scratch/81f07e346b54/event_assets_fmt_81f0",
+      "start_unix": 1797610488.377001,
+      "elapsed_seconds": 0.10710954666137695,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "/workspace/scratch/81f07e346b54/tools_81f0/just",
+        "fmt"
+      ],
+      "cwd": "/workspace/scratch/81f07e346b54/event_assets_fmt_81f0/codex-rs",
+      "start_unix": 1797610488.484675,
+      "elapsed_seconds": 0.39837169647216797,
+      "exit_code": 0,
+      "stdout": "No changed files need formatting. Use --all for a full repository check.\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "/workspace/scratch/81f07e346b54/ci_v8_81f0/scripts/.venv/bin/ruff",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/81f07e346b54/event_assets_fmt_81f0",
+      "start_unix": 1797610488.8834617,
+      "elapsed_seconds": 0.0034940242767333984,
+      "exit_code": 0,
+      "stdout": "ruff 0.15.13\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "/workspace/scratch/81f07e346b54/ci_v8_81f0/scripts/.venv/bin/ruff",
+        "format",
+        "experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/multimodal_decoder_admission_v1/renderer_assets_v1/download_assets.py",
+        "experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/multimodal_decoder_admission_v1/renderer_assets_v1/execution_preparation_v1/launch_once.py"
+      ],
+      "cwd": "/workspace/scratch/81f07e346b54/event_assets_fmt_81f0",
+      "start_unix": 1797610488.8873405,
+      "elapsed_seconds": 0.02093362808227539,
+      "exit_code": 0,
+      "stdout": "2 files reformatted\n",
+      "stderr": ""
+    }
+  ],
+  "files": [
+    {
+      "path": "download_assets.py",
+      "before": {
+        "bytes": 7363,
+        "sha256": "9bfd2c8415c05d96684227bf898dd0b11a77bd79346b80cde71ae0f4fbcae257",
+        "git_blob": "c51bf31768a6f136c420c6689d6c85c6cebe5221"
+      },
+      "after": {
+        "bytes": 8078,
+        "sha256": "fd7a7d83a936d5241f68b39826eefd667e059e2964042b1881644c0cc2d67599",
+        "git_blob": "d3ac495399cfa4672df16cd7496d4150ab01eb63"
+      },
+      "ast_equal": true
+    },
+    {
+      "path": "execution_preparation_v1/launch_once.py",
+      "before": {
+        "bytes": 5975,
+        "sha256": "0c645c6149b5b827b173e847df3157d3af88ca6b5dadd46d1eded31f4b968b93",
+        "git_blob": "174dbe917324e03d1f2f8bc351fc2e7469ae481b"
+      },
+      "after": {
+        "bytes": 6696,
+        "sha256": "04903d0f618ac04df7e8c5f6d46e35674e8ab8c994fd2498c52234b38887f964",
+        "git_blob": "884e62f1546001ac47d100802fc5e02df38e9173"
+      },
+      "ast_equal": true
+    }
+  ],
+  "scientific_execution": false,
+  "asset_download_dispatched": false
+}

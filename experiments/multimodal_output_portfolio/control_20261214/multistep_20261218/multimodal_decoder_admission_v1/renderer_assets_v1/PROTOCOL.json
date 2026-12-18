@@ -1,0 +1,50 @@
+{
+  "schema": "hepta.renderer.asset-preparation-protocol.v1",
+  "stage": "asset_download_only",
+  "model_calls": 0,
+  "installations": 0,
+  "recompute_muni": false,
+  "host": "desktop",
+  "namespace": "/home/qian-qi/HeptaRuntimeTasks/ndu-stable-unclip-c4fa2c55-81f0-v1",
+  "python": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/venv/bin/python",
+  "source_git_blobs": {
+    "download_assets.py": "d3ac495399cfa4672df16cd7496d4150ab01eb63",
+    "ASSET_MANIFEST.json": "4bca19f79ae6a2c7bf0c430d1faf84d0e63e83e8",
+    "DESIGN_ZH.md": "d6d779ff641f7353f1ed5e2fb4412dff38d214e3"
+  },
+  "asset_identity": {
+    "repository": "sd2-community/stable-diffusion-2-1-unclip-small",
+    "revision": "c4fa2c555799f276765c4b293c8ff5672d388948",
+    "files": 19,
+    "bytes": 6391916119,
+    "maximum_file_bytes": 3478155168
+  },
+  "resource_limits": {
+    "internal_wall_seconds": 1700,
+    "outer_wall_seconds": 1800,
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "nice": 10,
+    "asset_written_limit_bytes": 8589934592,
+    "observed_free_margin_bytes": 8589934592,
+    "change_fsize_limit": false
+  },
+  "observation_blob": "ac49b537d20c6a2f8006d24bcabbb1ca07032114",
+  "actual_cli_help_blob": "feba76255a1873daa99f6dcbabfddf5e80f88179",
+  "success_requires": {
+    "complete_files": 19,
+    "complete_bytes": 6391916119,
+    "all_provider_hashes_match": true,
+    "actual_sha256_every_file": true,
+    "original_stdout_stderr_receipts_retained": true,
+    "final_elapsed_rechecked_before_complete": true
+  },
+  "failure": {
+    "preserve_partial_files": true,
+    "preserve_journal": true,
+    "no_automatic_retry": true,
+    "no_overwrite": true
+  },
+  "next_science_requires_separate_freeze": true,
+  "network_accounting": "network_received_bytes is payload actually returned by application read(), not wire bytes, TLS/HTTP headers or retransmissions"
+}
