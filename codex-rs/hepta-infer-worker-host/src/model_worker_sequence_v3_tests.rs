@@ -400,3 +400,23 @@ fn same_feature_bytes_with_extended_expiry_cannot_reuse_prior_result_receipt() {
     assert_eq!(a.cells, b.cells);
     assert_ne!(a.observation_digest, b.observation_digest);
 }
+
+#[test]
+fn cached_sequence_read_revalidates_epoch_and_preserves_the_whole_observation() {
+    use codex_hepta_infer_core::sequence_feature_v3::SequenceFeatureCacheV4;
+    use super::super::evaluate_cached_sequence_heads_v4;
+    let id = identity(FeatureModalityV3::Text);
+    let sequence = two_rows(id.clone());
+    let heads = [head(&id, "cell:cached", SequenceAttentionPolicyV3::Causal, vec![Q24, 0])];
+    let mut cache = SequenceFeatureCacheV4::new(2, 2 * sequence.payload_bytes()).expect("cache");
+    let loan = cache.insert(1, sequence.as_ref().clone()).expect("cached sequence");
+    let request = fence(&sequence);
+    let direct = evaluate_sequence_heads_v3(&request, &sequence, &heads).expect("direct reader");
+    let cached = evaluate_cached_sequence_heads_v4(&cache, &request, &heads).expect("cached reader");
+    assert_eq!(cached, direct);
+    cache.revoke_before_epoch(&id.base.principal_id, &id.base.purpose_id, 4).expect("new epoch");
+    assert_eq!(evaluate_cached_sequence_heads_v4(&cache, &request, &heads),
+        Err(SequenceReadErrorV3::StaleFeature));
+    assert_eq!(loan.as_ref(), sequence.as_ref());
+    assert_eq!(cache.resident_payload_bytes(), sequence.payload_bytes());
+}

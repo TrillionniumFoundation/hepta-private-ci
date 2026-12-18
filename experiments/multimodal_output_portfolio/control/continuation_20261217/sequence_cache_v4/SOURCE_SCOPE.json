@@ -1,0 +1,30 @@
+{
+  "schema": "hepta.sequence-cache-v4.source-scope.v1",
+  "fixed_source_commit": "c3955df63675bcfdb759974d914d585e21980731",
+  "declared_scope": "candidate + directly relevant frozen interfaces; not full workspace semantic audit",
+  "reads": [
+    {"path":"AGENTS.md","git_blob":"faa57cc0db48123e1011f1eb47692cd3bbbcfc3a","bytes":22519,"lines":322,"read_scope":"full","ranges":null},
+    {"path":"codex-rs/hepta-infer-core/src/sequence_feature_v3.rs","git_blob":"685d53563195dcee0db482c67fbc1c15c4ffc6b2","bytes":21976,"lines":624,"read_scope":"full","ranges":null},
+    {"path":"codex-rs/hepta-infer-core/src/shared_feature_v2.rs","git_blob":"82617b24b7e136e11ec88c6a68a9efd7f91f475b","bytes":23802,"lines":637,"read_scope":"partial","ranges":[[1,335]]},
+    {"path":"codex-rs/hepta-infer-core/src/lib.rs","git_blob":"6088afa2f93ef10cef2377306f905363227a226a","bytes":8672,"lines":268,"read_scope":"targeted","ranges":"sequence_feature_v3 public module export"},
+    {"path":"codex-rs/hepta-infer-worker-host/src/model_worker.rs","git_blob":"b4112130bad55a3b2c2e1f5b0f411f96bb40c6c7","bytes":37474,"lines":1020,"read_scope":"full","ranges":null},
+    {"path":"codex-rs/hepta-infer-worker-host/src/model_worker_sequence_v3.rs","git_blob":"898bca71741669dd388f1b8bf5bd68297c3509e9","bytes":16517,"lines":450,"read_scope":"full","ranges":null},
+    {"path":"codex-rs/hepta-infer-worker-host/src/model_worker_sequence_v3_tests.rs","git_blob":"b774de47bfc38520b82f67f36c3250936dd87683","bytes":14007,"lines":402,"read_scope":"full","ranges":null},
+    {"path":"codex-rs/hepta-infer-core/Cargo.toml","git_blob":"d89bf7c4764cdaaa4b040a447a295965ea0142c5","bytes":384,"lines":19,"read_scope":"full","ranges":null},
+    {"path":"codex-rs/hepta-infer-worker-host/Cargo.toml","git_blob":"758c2aed704a8a71b5f4514a010d0deb5add0790","bytes":1694,"lines":50,"read_scope":"full","ranges":null},
+    {"path":"codex-rs/hepta-types/src/lib.rs","git_blob":"c0e76d806aa32d554bf288b7feb1528b47c77f0f","bytes":6832,"lines":163,"read_scope":"targeted","ranges":"identity/Generation exports"},
+    {"path":"codex-rs/hepta-types/src/identity.rs","git_blob":"5dd1c69efc956909c17662932ce08daf973c178c","bytes":13353,"lines":432,"read_scope":"targeted","ranges":[[52,75],[228,257]]},
+    {"path":"codex-rs/hepta-infer-worker-host/src/lib.rs","git_blob":"fcc7792a30203bf81758667513f74167345631d9","bytes":8272,"lines":276,"read_scope":"targeted","ranges":[[14,14]]},
+    {"path":"codex-rs/hepta-infer-core/BUILD.bazel","git_blob":"99835135ede5f3842562647baaaa17dd546e51fa","bytes":135,"lines":6,"read_scope":"full","ranges":null},
+    {"path":"codex-rs/hepta-infer-worker-host/BUILD.bazel","git_blob":"b203d2be5461869c0526a602b6f8aee60e33dbfa","bytes":529,"lines":12,"read_scope":"full","ranges":null},
+    {"path":"defs.bzl","git_blob":"2192bc6d945bf42bf02393d4d196ab0817760226","bytes":35262,"lines":762,"read_scope":"targeted","ranges":[[183,193],[328,364],[379,387]]}
+  ],
+  "nested_agents_absent_normal_404": ["codex-rs/AGENTS.md","codex-rs/hepta-infer-core/AGENTS.md","codex-rs/hepta-infer-core/src/AGENTS.md","codex-rs/hepta-infer-worker-host/AGENTS.md","codex-rs/hepta-infer-worker-host/src/AGENTS.md"],
+  "branch_comparison": "S12 same as main009f; research S04 is 82617b24 and already retires external buffers; source core lib6088 differs from main. No main file copied over research baseline.",
+  "original_api_changed": false,
+  "source_executed": false,
+  "ast_import_compilation_tests_fmt": false,
+  "owner_authorization_connected": false,
+  "authority_or_sandbox_code_changed": false,
+  "bazel_new_rs_inclusion": "Both frozen BUILD.bazel files use codex_rust_crate with no crate_srcs override; defs.bzl defaults to src/**/*.rs. No new non-Rust compile data or dependency."
+}

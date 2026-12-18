@@ -17,6 +17,11 @@ use codex_hepta_types::StableId;
 
 use crate::shared_feature_v2::SharedFeatureIdentityV2;
 
+#[path = "sequence_feature_cache_v4.rs"]
+mod cache_v4;
+pub use cache_v4::SequenceCacheErrorV4;
+pub use cache_v4::SequenceFeatureCacheV4;
+
 const MAX_ROWS: usize = 256;
 const MAX_WIDTH: usize = 512;
 const MAX_COORDINATE: u16 = 8192;
