@@ -40,7 +40,47 @@ pub struct StoredProviderAttemptEvidence {
     pub receipt: Option<StoredProviderReceipt>,
 }
 
+/// Records visible for one exact thread/turn in one SQLite read transaction.
+/// This covers only the selected store, not unrecorded provider attempts, usage,
+/// billing, store authenticity, or permission to train or pay. No receipt means
+/// pending evidence; it does not establish that no execution or cost occurred.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct ProviderTurnEvidenceSnapshot {
+    pub thread_id: String,
+    pub turn_id: String,
+    /// Global table sequence maxima in this snapshot; None means an empty table.
+    /// These are diagnostic bounds, not durable pagination or lineage tokens.
+    pub intent_high_water_seq: Option<i64>,
+    pub terminal_high_water_seq: Option<i64>,
+    /// All matching attempts, including pending, in intent sequence order.
+    pub attempts: Vec<StoredProviderAttemptEvidence>,
+}
+
 impl HeptaEvidenceStore {
+    /// Read all stored attempts for an exact thread/turn, or reject overflow.
+    ///
+    /// `max_attempts` must be 1..=1000. This bounds the number of records, not
+    /// their byte sizes; original record decoders and validity rules are reused.
+    /// There is no pagination or dispatch, and an empty result never proves zero
+    /// physical attempts. Shadow/disabled observation gaps remain outside scope.
+    pub async fn read_provider_turn_snapshot(
+        &self,
+        thread_id: &str,
+        turn_id: &str,
+        max_attempts: u32,
+    ) -> Result<ProviderTurnEvidenceSnapshot, EvidenceError> {
+        let mut transaction = self.pool.begin().await.map_err(classify_sqlx_error)?;
+        let snapshot = load_provider_turn_snapshot_in_transaction(
+            &mut transaction,
+            thread_id,
+            turn_id,
+            max_attempts,
+        )
+        .await?;
+        transaction.commit().await.map_err(classify_sqlx_error)?;
+        Ok(snapshot)
+    }
+
     pub async fn append_provider_intent(
         &self,
         intent: &ProviderInvocationIntent,
@@ -227,6 +267,72 @@ impl HeptaEvidenceStore {
         transaction.commit().await.map_err(classify_sqlx_error)?;
         Ok(intent)
     }
+}
+
+pub(crate) async fn load_provider_turn_snapshot_in_transaction(
+    transaction: &mut Transaction<'_, Sqlite>,
+    thread_id: &str,
+    turn_id: &str,
+    max_attempts: u32,
+) -> Result<ProviderTurnEvidenceSnapshot, EvidenceError> {
+    if thread_id.trim().is_empty() || turn_id.trim().is_empty() {
+        return Err(EvidenceError::InvalidRecord(
+            "provider turn snapshot requires thread and turn ids".to_string(),
+        ));
+    }
+    if !(1..=1_000).contains(&max_attempts) {
+        return Err(EvidenceError::InvalidRecord(
+            "provider turn snapshot limit must be between 1 and 1000".to_string(),
+        ));
+    }
+    // This first read establishes the SQLite snapshot for both tables. Every
+    // later query uses this same transaction, including authoritative decoding.
+    let bounds = sqlx::query(
+        "SELECT (SELECT MAX(seq) FROM provider_invocation_intents) AS intent_seq,
+                (SELECT MAX(seq) FROM provider_invocation_terminals) AS terminal_seq",
+    )
+    .fetch_one(&mut **transaction)
+    .await
+    .map_err(classify_sqlx_error)?;
+    let attempt_ids: Vec<String> = sqlx::query_scalar(
+        "SELECT attempt_id FROM provider_invocation_intents
+         WHERE thread_id = ? AND turn_id = ? ORDER BY seq ASC LIMIT ?",
+    )
+    .bind(thread_id)
+    .bind(turn_id)
+    .bind(i64::from(max_attempts) + 1)
+    .fetch_all(&mut **transaction)
+    .await
+    .map_err(classify_sqlx_error)?;
+    if attempt_ids.len() > max_attempts as usize {
+        return Err(EvidenceError::InvalidRecord(
+            "provider turn snapshot exceeds its attempt limit".to_string(),
+        ));
+    }
+    let mut attempts = Vec::with_capacity(attempt_ids.len());
+    for id in attempt_ids {
+        let id = ProviderAttemptId::parse(id).map_err(EvidenceError::Corrupt)?;
+        let attempt = load_provider_attempt_in_transaction(transaction, &id)
+            .await?
+            .ok_or_else(|| {
+                EvidenceError::Corrupt("provider snapshot intent disappeared".to_string())
+            })?;
+        if attempt.intent.intent.binding.thread_id != thread_id
+            || attempt.intent.intent.binding.turn_id != turn_id
+        {
+            return Err(EvidenceError::Corrupt(
+                "provider snapshot intent differs from its query".to_string(),
+            ));
+        }
+        attempts.push(attempt);
+    }
+    Ok(ProviderTurnEvidenceSnapshot {
+        thread_id: thread_id.to_string(),
+        turn_id: turn_id.to_string(),
+        intent_high_water_seq: bounds.get("intent_seq"),
+        terminal_high_water_seq: bounds.get("terminal_seq"),
+        attempts,
+    })
 }
 
 async fn load_provider_intent_in_transaction(
