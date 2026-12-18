@@ -13,10 +13,9 @@ decision remains `AuthorityPosture::DENY_ALL`.
 Product qualification enters through `ProductEvaluationRunnerV1`, which derives
 intervals from actual estimator receipts, invokes signature-verified V2/V3
 admission and emits a sealed qualification receipt only after durable evidence
-publication. The current Agentd consumer separately calls the public signed V2
-verifier on a supplied bundle; that attested decision does not establish
-ProductRunner provenance. Asserted
-`AuthenticatedPrincipalV1` values alone are not external authentication.
+publication. The ordinary Agentd consumer requires that sealed receipt and
+revalidates its exact signed decision under current host trust and time.
+Asserted `AuthenticatedPrincipalV1` values alone are not external authentication.
 
 ## API status
 
@@ -24,7 +23,8 @@ ProductRunner provenance. Asserted
 |---|---|---|
 | `ProductEvaluationRunnerV1::qualify_and_persist` | **Production ingress** | Builds the exact bound bundle internally, runs signed V2/V3 verification and requires durable evidence publication |
 | `evaluation_signing_payload_v2` / `longitudinal_evaluation_signing_payload_v3` | **Public signer contracts** | External signers attest the exact runner-derived bundle/timing bytes |
-| `decide_with_signed_evidence_v2` | **Public signed-admission primitive** | Used by ProductRunner and current Agentd; verifies the submitted bundle and metric gates but neither recomputes estimator inputs nor produces a sealed qualification receipt |
+| `decide_with_signed_evidence_v2` | **Public signed-admission primitive** | Verifies the submitted bundle and metric gates but neither recomputes estimator inputs nor produces a sealed qualification receipt |
+| `revalidate_product_qualification_v1` | **Public current-use verifier** | Checks an existing sealed qualification against the exact signed decision under current host trust and time; consumes no new holdout and publishes no new evidence |
 | `decide_with_signed_longitudinal_evidence_v3` | **Crate-internal verification primitive** | Used by ProductRunner and self-evolution selection preparation for signed observer/time admission; only ProductRunner emits product qualification |
 | `freeze_product_evaluation_plan_v1` | **Production plan freeze** | Freezes V2 metric roles, metric-to-estimator mapping and candidate/baseline temporal plan identities before holdout release |
 | `FencedFinalHoldoutOwnerV1` + `FinalHoldoutCasStoreV1` | **Production-required when multiple writers/hosts can contend** | Linearizable CAS, monotonic writer fencing and accepted-or-unknown reconciliation |
@@ -161,15 +161,16 @@ also requires sealed qualification, current independent selection and the
 actual terminal artifact's identity, generation and digest, together with the
 existing source and publication owners.
 
-Ordinary Agentd `intelligence_evaluation.rs` instead verifies the public signed
-V2 bundle and a current-owner attestation for the actual run, context and
-selected action. `hepta-intelligence/src/plasticity_product.rs` also consumes
-signed V2 evidence. These paths authenticate their evidence but do not require
-a `ProductQualificationReceiptV1`; a nonzero receipt digest is not proof of
-sealed estimator execution, authoritative durable holdout consumption or
-qualification publication. The public self-evolution preparation wrapper
-similarly accepts a signed longitudinal bundle; a stronger consumer must bind
-its selection evidence to the sealed qualification and actual artifact.
+Ordinary Agentd `intelligence_evaluation.rs` requires a sealed
+`ProductQualificationReceiptV1`, revalidates its exact signed decision, and
+binds its evidence and publication digests to the current-owner attestation for
+the actual run, context and selected action.
+`hepta-intelligence/src/plasticity_product.rs` separately consumes signed V2
+evidence without requiring this receipt. A nonzero receipt digest alone is not
+proof of sealed estimator execution, authoritative durable holdout consumption
+or qualification publication. The public self-evolution preparation wrapper
+accepts a signed longitudinal bundle; a stronger consumer must bind its
+selection evidence to the sealed qualification and actual artifact.
 
 An action/proposal ID does not itself identify a qualified policy artifact.
 Migrating ordinary consumers requires an explicit evaluated subject and actual
@@ -183,13 +184,24 @@ future-calendar efficacy.
 `hepta-agentd/src/intelligence_evaluation.rs::AgentdEvaluationSessionV1::evaluate`
 binds the current evaluation owner and an evaluator use-attestation to the run,
 objective, snapshot, context receipt, candidate set and selected candidate. It
-then calls public `decide_with_signed_evidence_v2` on `AgentdSignedEvaluationV1`'s
-supplied bundle. This authenticates an evaluator's assertion; it does not require
-`ProductQualificationReceiptV1`, join released rows to a frozen product cohort,
-or independently recompute the supplied statistical intervals. Migration of
-this consumer to a sealed qualification receipt remains an integration task.
-Its current signature checks must not be described as ProductRunner provenance
-or as proof of independence, simultaneous coverage, or cross-generation gains.
+requires `AgentdSignedEvaluationV1::qualification` to carry the existing sealed
+`ProductQualificationReceiptV1`. The V2 evaluator-use payload and resulting
+consumption receipt both bind its evidence and publication digests.
+`revalidate_product_qualification_v1` checks receipt integrity, the complete
+qualification context, and equality of the reverified signed decision under
+the host's current verifier and clock.
+
+The legacy `intelligence_evaluation_binding_payload_v1` signing-preimage helper
+remains available for existing format readers. Canonical Agentd consumption
+requires the qualification-bound V2 payload; the V1 helper is not a downgrade
+path. Supplying `AgentdSignedEvaluationV1` now requires the real qualification
+receipt as well as its signed bundle and use attestation.
+
+Revalidation consumes no additional holdout, does not republish evidence and
+does not independently rerun the estimators. Host-owned storage, authenticated
+original rows, actual candidate artifact/execution binding and statistical
+independence remain separate obligations. This consumer check establishes no
+activation, release, simultaneous coverage or cross-generation gains.
 
 ## CI closure evidence
 

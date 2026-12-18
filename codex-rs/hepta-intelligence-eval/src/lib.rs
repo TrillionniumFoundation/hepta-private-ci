@@ -52,6 +52,7 @@ mod product_cohort;
 mod product_execution_file;
 mod product_execution_store;
 mod product_publication;
+mod product_qualification_use;
 mod product_runner;
 mod qualification_evidence_file;
 #[cfg(any(test, feature = "qualification-file-observation"))]
@@ -229,6 +230,7 @@ pub use product_publication::ProductPublicationCheckpointV1;
 pub use product_publication::ProductPublicationLookupV1;
 pub use product_publication::ProductPublicationObservationV1;
 pub use product_publication::ProductPublicationStoreErrorV1;
+pub use product_qualification_use::revalidate_product_qualification_v1;
 pub use product_runner::FinalHoldoutProviderV1;
 pub use product_runner::ProductEvaluationError;
 pub use product_runner::ProductEvaluationRunnerV1;
