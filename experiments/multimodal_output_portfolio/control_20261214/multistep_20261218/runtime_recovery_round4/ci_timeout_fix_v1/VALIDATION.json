@@ -1,0 +1,67 @@
+{
+  "schema": "ci-timeout-fix-validation.v1",
+  "patch_commit": "72d5e971372bf6f46df372ced08aad03ac6090c2",
+  "parent_commit": "2fe0d15cd02b06e7378b75f0a05da7f37b3c24ef",
+  "changed_files": [
+    ".github/workflows/blocking-ci.yml"
+  ],
+  "executor_regression": {
+    "chunk_id": "e804d3",
+    "exit_code": 0,
+    "test_count": 45,
+    "framework_elapsed_seconds": 13.765,
+    "observed_footer": "----------------------------------------------------------------------\nRan 45 tests in 13.765s\n\nOK\n",
+    "evidence_kind": "Copied completion fields and footer from the actual exec_command result; this compact record is not a full raw log.",
+    "executed_command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v test_hepta_ci_exec test_hepta_ci_exec_deadline test_hepta_ci_exec_output",
+    "workdir": "/workspace/scratch/81f07e346b54/ci_timeout_81f0/scripts"
+  },
+  "fanin_regression": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v test_hepta_blocking_ci_fanin",
+    "workdir": "/workspace/scratch/81f07e346b54/ci_timeout_81f0/.github/scripts",
+    "exit_code": 0,
+    "test_count": 9,
+    "framework_elapsed_seconds": 0.002
+  },
+  "total_existing_regressions_passed": 54,
+  "new_tests_added": 0,
+  "just_fmt": {
+    "chunk_id": "01308e",
+    "wall_time_seconds": 0.461854704,
+    "exit_code": 0,
+    "original_token_count": 19,
+    "output": "No changed files need formatting. Use --all for a full repository check.\n"
+  },
+  "formatter_interpretation": "Dispatcher succeeded; sole changed YAML path has no formatter owner. No YAML formatter execution claimed.",
+  "semantic_diff": {
+    "kind": "workflow_semantic_diff",
+    "base_commit": "2fe0d15cd02b06e7378b75f0a05da7f37b3c24ef",
+    "base_workflow_git_blob": "a37c11e515baeaf8f10ca149d7244e471c8a23ea",
+    "proposed_workflow_git_blob": "0d7411d3ae2bfc872d2f90c79253a8197b86f6d5",
+    "proposed_workflow_sha256": "7755574049738721fdf5fef8c9e7582de568071678a358638df437f8239036d7",
+    "timeout_expression": "${{ matrix.shard == 0 && 6600 || 3600 }}",
+    "job_timeout_expression_unchanged": "${{ matrix.shard == 0 && 120 || 40 }}",
+    "all_other_workflow_semantics_identical": true,
+    "all_original_command_arguments_identical_after_removing_new_timeout_option": true,
+    "dependency_command": [
+      "python3",
+      "scripts/hepta_ci_dependencies.py",
+      "--base",
+      "$BASE_SHA",
+      "--tested",
+      "$TESTED_SHA",
+      "--shard-count",
+      "4",
+      "--shard-index",
+      "$SHARD_INDEX",
+      "--output",
+      "$RUNNER_TEMP/cargo-impact.json",
+      "--run"
+    ],
+    "git_diff_check_exit": 0,
+    "scope": "Static YAML and argv comparison only; does not claim GitHub CI execution or completion."
+  },
+  "ref_updated": false,
+  "ci_rerun_performed": false,
+  "required_ci_passed": false,
+  "scope": "Existing command-binding tests cover consolidated-source. Changed blocking workflow separately checked by full parsed YAML and argv comparison. No Rust/model run or 110-minute completion guarantee."
+}

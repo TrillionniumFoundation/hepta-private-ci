@@ -1,0 +1,27 @@
+{
+  "schema": "ci-deadline-diagnosis.v1",
+  "source_commit": "2fe0d15cd02b06e7378b75f0a05da7f37b3c24ef",
+  "workflow_run": 50242554054,
+  "job": 154983934930,
+  "job_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/50242554054/job/154983934930",
+  "individual_nextest_pass_lines_in_partial_job_log": 8891,
+  "individual_nextest_failure_timeout_xpass_lines_in_partial_job_log": 0,
+  "completed_nextest_summary_lines": 0,
+  "first_pass_line": "2026-12-18T08:49:34.7559050Z         PASS [   0.010s] app_test_support config::tests::mock_responses_config_composes_model_provider_features_and_extra_tables",
+  "last_pass_line": "2026-12-18T09:07:26.9790581Z         PASS [   0.051s] codex-git-utils apply::tests::apply_add_success",
+  "progress_count_semantics": "Partial progress only, not a completed-suite passed-test receipt. This diagnostic count is not supplied to or used to qualify the CI gate.",
+  "pattern_used": "^\\d{4}-\\d{2}-\\d{2}T\\S+Z\\s+PASS \\[",
+  "timeline_lines": [
+    "2026-12-18T08:18:13.2404055Z     Finished `dev` profile [unoptimized] target(s) in 10m 34s",
+    "2026-12-18T08:20:40.5961463Z     Finished `dev` profile [unoptimized] target(s) in 2m 26s",
+    "2026-12-18T08:23:41.1551236Z     Finished `dev` profile [unoptimized] target(s) in 3m 00s",
+    "2026-12-18T08:49:22.5012939Z     Finished `test` profile [unoptimized] target(s) in 25m 38s",
+    "2026-12-18T08:49:34.6524186Z     Starting 20878 tests across 410 binaries (69 tests skipped)"
+  ],
+  "executor_default_seconds": 3600,
+  "existing_shard0_job_minutes": 120,
+  "proposed_shard0_executor_seconds": 6600,
+  "proposed_unallocated_outer_reserve_seconds": 600,
+  "original_test_selection": "Full-workspace conservative fallback because six experiment paths have no known Cargo owner. No scope pruning proposed.",
+  "new_ci_execution_status": "Not dispatched by this agent; required job has not passed."
+}

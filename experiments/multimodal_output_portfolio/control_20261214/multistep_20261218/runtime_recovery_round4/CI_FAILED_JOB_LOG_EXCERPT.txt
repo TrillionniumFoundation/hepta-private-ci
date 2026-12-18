@@ -1,0 +1,39 @@
+2026-12-18T09:07:26.8144466Z         PASS [   0.004s] codex-file-watcher tests::subscriber_drop_unregisters_paths
+2026-12-18T09:07:26.8186324Z         PASS [   0.004s] codex-file-watcher tests::throttled_receiver_coalesces_within_interval
+2026-12-18T09:07:26.8290931Z         PASS [   0.056s] codex-file-watcher tests::non_recursive_watch_ignores_grandchildren
+2026-12-18T09:07:26.8430016Z         PASS [   0.055s] codex-file-watcher tests::spawn_event_loop_filters_non_mutating_events
+2026-12-18T09:07:26.8473836Z         PASS [   0.018s] codex-file-watcher tests::unregister_holds_state_lock_until_unwatch_finishes
+2026-12-18T09:07:26.8486546Z         PASS [   0.005s] codex-file-watcher tests::watch_registration_drop_unregisters_paths
+2026-12-18T09:07:26.9256557Z         PASS [   0.107s] codex-file-watcher tests::throttled_receiver_flushes_pending_on_shutdown
+2026-12-18T09:07:26.9790581Z         PASS [   0.051s] codex-git-utils apply::tests::apply_add_success
+2026-12-18T09:07:27.3627105Z {"after": {"commit": "2fe0d15cd02b06e7378b75f0a05da7f37b3c24ef", "dirty": false, "parents": ["1c9bba2f4add855f5f47bde99d340bad3b7ab731"], "tree": "7e1cb3c1665dfa7d2990c944f8f02541ff18f1db"}, "base_sha": "1c9bba2f4add855f5f47bde99d340bad3b7ab731", "before": {"commit": "2fe0d15cd02b06e7378b75f0a05da7f37b3c24ef", "dirty": false, "parents": ["1c9bba2f4add855f5f47bde99d340bad3b7ab731"], "tree": "7e1cb3c1665dfa7d2990c944f8f02541ff18f1db"}, "command": ["python3", "scripts/hepta_ci_dependencies.py", "--base", "1c9bba2f4add855f5f47bde99d340bad3b7ab731", "--tested", "2fe0d15cd02b06e7378b75f0a05da7f37b3c24ef", "--shard-count", "4", "--shard-index", "0", "--output", "/home/runner/work/_temp/cargo-impact.json", "--run"], "command_exit_code": -9, "elapsed_seconds": 3600.800774455, "exit_code": 124, "finished_at": "2026-12-18T09:07:27.335907+00:00", "job": "hepta-scoped", "lane": "source-head", "log_bytes": 3795639, "log_file": "impact-test.json.6b5ce641691a488899a9ab3fb260d166.log", "log_sha256": "536c4e1f9c70172d8452eb8f13851f265b9305147d9134ce97963abbbaa0bc7d", "minimum_tests": 0, "observed_failed_tests": 0, "observed_passed_tests": 0, "output_limit_exceeded": false, "returncode": -9, "run_attempt": "1", "run_id": "50242554054", "schema_version": 1, "source_sha": "2fe0d15cd02b06e7378b75f0a05da7f37b3c24ef", "started_at": "2026-12-18T08:07:26.535663+00:00", "status": "failed", "tested_sha": "2fe0d15cd02b06e7378b75f0a05da7f37b3c24ef", "timed_out": true, "working_directory": "/home/runner/work/hepta-private-ci/hepta-private-ci"}
+2026-12-18T09:07:27.5098778Z ##[error]Process completed with exit code 124.
+2026-12-18T09:07:27.5519419Z ##[group]Run python3 .github/scripts/hepta_runner_disk.py --phase after-tests --output "$RUNNER_TEMP/scoped-disk-after-tests.json"
+2026-12-18T09:07:27.5520794Z [36;1mpython3 .github/scripts/hepta_runner_disk.py --phase after-tests --output "$RUNNER_TEMP/scoped-disk-after-tests.json"[0m
+2026-12-18T09:07:27.6298207Z shell: /usr/bin/bash -e {0}
+2026-12-18T09:07:27.6298543Z env:
+2026-12-18T09:07:27.6298836Z   CARGO_BUILD_JOBS: 2
+2026-12-18T09:07:27.6299133Z   CARGO_INCREMENTAL: 0
+2026-12-18T09:07:27.6299647Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-18T09:07:27.6299981Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-18T09:07:27.6300825Z   RUSTY_V8_ARCHIVE: /tmp/codex-package/rusty-v8-150.4.0-x86_64-unknown-linux-gnu/librusty_v8_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.a.gz
+2026-12-18T09:07:27.6302182Z   RUSTY_V8_SRC_BINDING_PATH: /tmp/codex-package/rusty-v8-150.4.0-x86_64-unknown-linux-gnu/src_binding_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.rs
+2026-12-18T09:07:27.6303068Z ##[endgroup]
+2026-12-18T09:07:28.6317088Z {"cleanup": [], "phase": "after-tests", "runner_environment": "github-hosted", "runner_os": "Linux", "schema": "hepta-scoped-runner-disk.v1", "snapshots": {"after-tests": {"filesystems": {"2049": {"locations": ["workspace", "temp"], "minimum_free_bytes": 58220122112}}, "locations": {"temp": {"device": "2049", "free_bytes": 58220122112, "path": "/home/runner/work/_temp", "total_bytes": 154894188544, "used_bytes": 96657289216}, "workspace": {"device": "2049", "free_bytes": 58220122112, "path": "/home/runner/work/hepta-private-ci/hepta-private-ci", "total_bytes": 154894188544, "used_bytes": 96657289216}}, "observed_utc": "2026-12-18T09:07:27.677325+00:00"}}, "status": "passed", "target_size": {"command": ["du", "-sk", "--", "/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/target"], "exit_code": 0, "stderr": "", "stdout": "43717328\t/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/target\n"}}
+2026-12-18T09:07:28.6704167Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-18T09:07:28.6705068Z with:
+2026-12-18T09:07:28.6705491Z   name: hepta-cargo-impact-50242554054-1-shard-0
+2026-12-18T09:07:28.6706615Z   path: /home/runner/work/_temp/cargo-impact.json
+/home/runner/work/_temp/impact-test.json*
+/home/runner/work/_temp/scoped-disk-*.json
+
+2026-12-18T09:07:28.6707690Z   if-no-files-found: error
+2026-12-18T09:07:28.6708113Z   retention-days: 14
+2026-12-18T09:07:28.6708503Z   compression-level: 6
+2026-12-18T09:07:28.6708894Z   overwrite: false
+2026-12-18T09:07:28.6709275Z   include-hidden-files: false
+2026-12-18T09:07:28.6709902Z env:
+2026-12-18T09:07:28.6710230Z   CARGO_BUILD_JOBS: 2
+2026-12-18T09:07:28.6710631Z   CARGO_INCREMENTAL: 0
+2026-12-18T09:07:28.6711030Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-18T09:07:28.6711459Z   CARGO_PROFILE_TEST_DEBUG: 0
