@@ -75,21 +75,7 @@ fn production_ceiling_capacity_profile() {
     let source_snapshot = snapshot_key();
     // Cover the full history-input budget without exceeding the current
     // source snapshot's independent bound on distinct heads.
-    let mut inputs = Vec::with_capacity(SOURCE_RECORDS);
-    for index in 0..SOURCE_HEADS {
-        let mut predecessor = None;
-        for revision_number in 1..=REVISIONS_PER_HEAD {
-            let row = input(
-                index,
-                revision_number,
-                predecessor,
-                &tokenizer,
-                &tokenizer_key,
-            );
-            predecessor = Some(row.record.record_digest());
-            inputs.push(row);
-        }
-    }
+    let inputs = history_inputs(SOURCE_HEADS, REVISIONS_PER_HEAD, &tokenizer, &tokenizer_key);
     let source_memory_snapshot = memory_snapshot(&inputs);
     let policy = CompactionPolicyV2 {
         policy_id: id("policy:capacity"),
@@ -210,6 +196,36 @@ fn production_ceiling_capacity_profile() {
         rss_before,
         rss_after,
     );
+}
+
+// The input ceiling counts revision rows; the source snapshot separately
+// bounds distinct heads. Share the same linked histories with the small test.
+fn history_inputs(
+    heads: usize,
+    revisions: u64,
+    tokenizer: &TrustedTokenizerV1,
+    tokenizer_key: &SigningKey,
+) -> Vec<CompactionInputRecordV2> {
+    let mut inputs = Vec::with_capacity(
+        heads
+            * usize::try_from(revisions)
+                .unwrap_or_else(|error| panic!("bounded revision count: {error:?}")),
+    );
+    for index in 0..heads {
+        let mut predecessor = None;
+        for revision_number in 1..=revisions {
+            let row = input(
+                index,
+                revision_number,
+                predecessor,
+                tokenizer,
+                tokenizer_key,
+            );
+            predecessor = Some(row.record.record_digest());
+            inputs.push(row);
+        }
+    }
+    inputs
 }
 
 fn input(
@@ -355,3 +371,6 @@ fn generation(value: u64) -> Generation {
 fn revision(value: u64) -> Revision {
     Revision::new(value).unwrap_or_else(|error| panic!("valid revision: {error:?}"))
 }
+
+#[path = "capacity_profile/history_tests.rs"]
+mod history_tests;
