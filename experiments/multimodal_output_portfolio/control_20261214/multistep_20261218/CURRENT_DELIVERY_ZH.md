@@ -10,6 +10,8 @@ encoder 初始化共享条件和各模态的私有随机状态，再由全局递
 
 新增 [FIRST_PASSAGE_BUDGET_DERIVATION.md](FIRST_PASSAGE_BUDGET_DERIVATION.md) 和 [FIRST_PASSAGE_REVIEW_ZH.md](FIRST_PASSAGE_REVIEW_ZH.md) 已发布于 `eed2725856be5492811b02a934f5267c97eb2951`。在常系数单阈值cell内预留emit和reset物理费，构造hit／timeout、耗时、后状态与预算的归一联合核，保留reset后价值对真实时刻的依赖；给出截断指数积分、移动cap／阈值导数、固定核非扩张性及条件独立多cell首事件连接。无限时域的正费用指数矩可能发散，临界点函数值虽有限而参数导数发散；有限预算和显式timeout是模型定义的一部分。308行推导经过主代理独立解析复核，没有新数值实验，也未把已有F/G、renewal与reset梯度重称为本轮原创。
 
+[RESET_NONEXPLOSION_BOUND.md](RESET_NONEXPLOSION_BOUND.md) 进一步补上一个明确的多次reset适用域：周期内连续、统一正reset距离、漂移与噪声有界时，条件指数超鞅给出次数尾界，允许历史反馈和共享噪声；正的逐次物理费用另给确定次数上限。已做独立解析复核；截断效用界仅针对额外声明的全局固定风险和有界payoff合约，未推广成一般动态NDU或整个运行时无无限循环的证明。
+
 在已冻结H4模型中，给定当前前状态和确定动作后，price与d均确定，因此细化值为 -price+d*CE_(rho*d)(V_next)，动作层再用 CE_rho。内层误用rho会改变目标。首次越界原子动作的耗时、费用、折扣和后状态共同随机，须保留完整joint-CE；前状态风险固定的一次原子结算也不自动等于动作内部随状态更新风险的动态递归。价值伴随按风险倾斜概率及折扣传播，物理费用按原始概率传播；每条可达路径的预算约束不能被平均费用替代。完整encoder／generator更新还需law、reset、状态与风险图的总导数，显式adjoint或HIA原生实现不等于全面替代BP。
 
 ## 已完成的固定实验与调用接口
@@ -19,6 +21,7 @@ encoder 初始化共享条件和各模态的私有随机状态，再由全局递
 | H4 联合风险训练 | 5afd2fe925a9c8adcd8b3fb5d472fd6b39439caa | 两方法×三 seed、各1200更新、581参数；原执行源码8843138 |
 | 连续控制推导 | 4b9c6a35b3f0a02a764fbdf8dcb70c4dfbe5f251 | 明确正则性、reset、预算、STOP 和完整参数导数 |
 | 首达预算联合核与独立复核 | eed2725856be5492811b02a934f5267c97eb2951 | 单cell与条件独立多cell、hit／timeout、真实剩余预算及原子CE；纯推导 |
+| 反馈reset非爆炸条件 | RESET_NONEXPLOSION_BOUND.md | 无独立性要求的条件Laplace上界、次数尾／矩、费用界和适用域反例；纯推导 |
 | 独立 actor 源码与六组权重 | b6a6de490cbba6cf5597b6111b3aa0c30bb42b82 | 单状态推理不调用转移核／Bellman；显式选择模型 |
 | actor 新验证 | 32a1a380627ab8a2d8b6229f169ad8ebba698b97 | 49152正步状态、245760概率标量；max差3.21965e-15，greedy零差 |
 | HIA 动作门源码 | 20efc84248f57f533dd6378f31d2bb8c865b46c8 | typed Core→直接x86-64对象→ld→真实ELF调用 |
