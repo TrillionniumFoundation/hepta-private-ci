@@ -36,6 +36,10 @@ mod response;
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn cold_history_preserves_outcome_ack_without_claiming_relation_admission() -> TestResult<()>
 {
+    tokio::task::LocalSet::new().run_until(run_fixture()).await
+}
+
+async fn run_fixture() -> TestResult<()> {
     let server = responses::start_mock_server().await;
     let physical = response::mount_response(&server, "durable-history-scope").await;
     let host = host::DriverHost::start(&server.uri()).await?;

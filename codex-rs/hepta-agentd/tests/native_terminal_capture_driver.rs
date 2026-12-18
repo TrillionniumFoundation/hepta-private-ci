@@ -47,6 +47,10 @@ async fn mount_response(server: &wiremock::MockServer, label: &str) -> responses
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn actual_driver_captures_censored_evidence_and_recovers_cancelled_reply() -> TestResult<()> {
+    tokio::task::LocalSet::new().run_until(run_fixture()).await
+}
+
+async fn run_fixture() -> TestResult<()> {
     let server = responses::start_mock_server().await;
     let first_mock = mount_response(&server, "capture-first").await;
     let mut host = DriverHost::start(&server.uri()).await?;
