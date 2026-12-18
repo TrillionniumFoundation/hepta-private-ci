@@ -355,7 +355,8 @@ impl CognitiveTestHost {
     pub async fn shutdown(mut self) {
         self.cancellation.cancel();
         if let Some(task) = self.control_task.take() {
-            task.abort();
+            // Let the real server collect admitted connections under their
+            // existing envelopes before releasing the host's writer owners.
             let _ = task.await;
         }
         if let Some(task) = self.app_server_task.take() {

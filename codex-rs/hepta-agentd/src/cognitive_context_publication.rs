@@ -30,6 +30,7 @@ use crate::PinnedCognitiveRanker;
 use crate::cognitive_retrieval_learning::RetainedRetrievalAssignmentReceiptV1;
 
 use super::CognitiveContextError;
+use super::clock::ContextPlanClock;
 use super::conflict;
 use super::identity::ContextPublicationIds;
 use super::prepare_revalidation_with_retrieval_context;
@@ -67,6 +68,7 @@ impl ContextLearningPublication {
     fn acknowledge(
         &self,
         expires_at: Instant,
+        clock: &ContextPlanClock,
     ) -> Result<Arc<RetainedRetrievalAssignmentReceiptV1>, ()> {
         let mut state = self.acknowledgment.lock().map_err(|_| ())?;
         match &*state {
@@ -74,7 +76,7 @@ impl ContextLearningPublication {
             LearningAcknowledgmentState::Rejected => return Err(()),
             LearningAcknowledgmentState::Pending => {}
         }
-        if Instant::now() >= expires_at {
+        if clock.now() >= expires_at {
             return Err(());
         }
         match self
@@ -189,18 +191,19 @@ impl PreparedCognitiveContextAcknowledgment<'_> {
         if self.registration.publication.learning.is_some() {
             let publication = Arc::clone(&self.registration.publication);
             let expires_at = self.registration.expires_at;
+            let clock = self.context_plans.clock.clone();
             let result = tokio::task::spawn_blocking(move || {
                 // Do not begin an append for a request that expired in the
                 // blocking queue. This remains an observation, not an atomic
                 // lock over the independent SQLite and Ledger owners.
-                if Instant::now() >= expires_at {
+                if clock.now() >= expires_at {
                     return Err(());
                 }
                 publication
                     .learning
                     .as_ref()
                     .ok_or(())?
-                    .acknowledge(expires_at)
+                    .acknowledge(expires_at, &clock)
             })
             .await;
             let retained = match result {
@@ -260,6 +263,7 @@ impl PreparedCognitiveContextAcknowledgment<'_> {
 pub(crate) struct ContextPlanningHostV1 {
     pub(super) leases: Mutex<BTreeMap<String, RegisteredContextPlanLease>>,
     pub(super) started: Instant,
+    pub(super) clock: ContextPlanClock,
     pub(super) publication_ids: ContextPublicationIds,
 }
 
@@ -268,7 +272,20 @@ impl Default for ContextPlanningHostV1 {
         Self {
             leases: Mutex::default(),
             started: Instant::now(),
+            clock: ContextPlanClock::default(),
             publication_ids: ContextPublicationIds::default(),
+        }
+    }
+}
+
+#[cfg(test)]
+impl ContextPlanningHostV1 {
+    pub(crate) fn with_manual_clock_for_test() -> Self {
+        let started = Instant::now();
+        Self {
+            started,
+            clock: ContextPlanClock::frozen(started),
+            ..Self::default()
         }
     }
 }
@@ -341,7 +358,7 @@ pub(super) fn register_plan_lease<'host>(
         &response.items,
         plan,
     );
-    let now = Instant::now();
+    let now = context_plans.clock.now();
     let mut leases = context_plans
         .leases
         .lock()
@@ -448,7 +465,7 @@ pub(super) fn require_current_registration(
         .ok_or_else(|| conflict("context plan is unknown to this Agent generation"))?;
     if !Arc::ptr_eq(&current.publication, &registration.publication)
         || !current.publication.published.load(Ordering::Acquire)
-        || current.lease.expires_at <= Instant::now()
+        || current.lease.expires_at <= context_plans.clock.now()
     {
         return Err(conflict(
             "context plan publication changed or expired before acknowledgment",
@@ -479,7 +496,7 @@ pub(super) fn validate_plan_lease(
         items,
         plan,
     );
-    let now = Instant::now();
+    let now = context_plans.clock.now();
     let leases = context_plans
         .leases
         .lock()

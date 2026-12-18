@@ -11,6 +11,7 @@ use std::sync::Arc;
 use std::sync::Mutex;
 #[cfg(test)]
 use std::time::Duration;
+#[cfg(test)]
 use std::time::Instant;
 
 use codex_hepta_cognitive_store::DurableCognitiveStore as CognitiveStore;
@@ -31,6 +32,9 @@ use crate::CognitiveContextSnapshot;
 use crate::CognitiveRetrievalLearningSink;
 use crate::CurrentMemoryRetrievalContext;
 use crate::PinnedCognitiveRanker;
+
+#[path = "cognitive_context_clock.rs"]
+mod clock;
 
 #[path = "cognitive_context_core.rs"]
 mod core;
@@ -206,7 +210,7 @@ pub(crate) async fn prepare_with_retrieval_context_and_learning<'host>(
     pre_plan.plan = None;
     let encoded_context = serde_json::to_vec(&pre_plan)
         .map_err(|error| CognitiveStoreError::Invalid(error.to_string()))?;
-    let observed_at_micros = u64::try_from(context_plans.started.elapsed().as_micros())
+    let observed_at_micros = u64::try_from(context_plans.clock.now().duration_since(context_plans.started).as_micros())
         .map_err(|error| CognitiveStoreError::Unavailable(error.to_string()))?;
     let expires_at_micros = observed_at_micros
         .checked_add(1_000_000)
@@ -293,7 +297,7 @@ pub(crate) async fn prepare_with_retrieval_context_and_learning<'host>(
             request_binding_digest,
             retrieval_context_digest,
             ranker_policy_digest,
-            expires_at: Instant::now()
+            expires_at: context_plans.clock.now()
                 .checked_add(CONTEXT_PLAN_LEASE_DURATION)
                 .ok_or_else(|| conflict("context plan lease expiry overflow"))?,
         },

@@ -168,9 +168,14 @@
           "path": "codex-rs/hepta-agentd/src/runtime_tests.rs",
           "kind": "bounded_drain_reconciliation",
           "command": "just test -p codex-hepta-agentd --lib"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/control_connection_shutdown_tests.rs",
+          "kind": "bounded_control_connection_retirement",
+          "command": "just test --locked -p codex-hepta-agentd --lib"
         }
       ],
-      "sourceSemantics": "The real Agentd control path owns one Fleet-budget-bounded run coordinator, advertises run.lifecycle/1.1, enforces complete frozen tuple/deadline/reasoned-cancellation semantics, advances a 3-second cancellation-ack deadline to Indeterminate, supports exact-revision closed-record release, and keeps terminal reconciliation available during bounded drain.",
+      "sourceSemantics": "The real Agentd control path owns one Fleet-budget-bounded run coordinator, advertises run.lifecycle/1.1, enforces complete frozen tuple/deadline/reasoned-cancellation semantics, advances a 3-second cancellation-ack deadline to Indeterminate, supports exact-revision closed-record release, and keeps terminal reconciliation available during bounded drain. The control listener retains every admitted connection in its owned task set, stops accepting on cancellation, and joins each original two-second connection envelope before reporting listener completion. The real Unix-socket regression verifies the admitted permit and state reference are released within the unchanged runtime shutdown grace.",
       "operation": "daemon_run_lifecycle_control",
       "nativeSymbol": "crate::AgentdMethod::RunStart",
       "sourcePath": "codex-rs/hepta-agentd/src/state_control.rs",
@@ -310,9 +315,10 @@
         "codex-rs/hepta-agentd/src/cognitive_context_budget_tests.rs",
         "codex-rs/hepta-agentd/src/cognitive_context_tests.rs",
         "hia/tests/test_cognitive_context_delivery_abi.py",
-        "hia/tests/cognitive_context_delivery_original.py"
+        "hia/tests/cognitive_context_delivery_original.py",
+        "codex-rs/hepta-agentd/src/cognitive_context_ack_tests.rs"
       ],
-      "sourceSemantics": "After the existing ordered, owner-authorized candidate has been materialized, pushed and serialized by real serde JSON, HIA decides DropOversized, Keep or KeepAndFinish. The original 8192-byte maximum, 1024-byte reserve, oversize-before-limit ordering, pop/continue/break, final complete owner-cut revalidation, receipt digests and idempotent learning remain in the caller. A native refusal is ReadUnavailable for this read and does not invalidate the storage owner."
+      "sourceSemantics": "After the existing ordered, owner-authorized candidate has been materialized, pushed and serialized by real serde JSON, HIA decides DropOversized, Keep or KeepAndFinish. The original 8192-byte maximum, 1024-byte reserve, oversize-before-limit ordering, pop/continue/break, final complete owner-cut revalidation, receipt digests and idempotent learning remain in the caller. A native refusal is ReadUnavailable for this read and does not invalidate the storage owner. Context publication uses one monotonic clock per serving host. Production observes the real Instant clock; an explicitly constructed test host can advance the same clock for exact ACK-boundary checks at the original one-second lease. The existing read identity, expiry and learning acknowledgement checks remain in place."
     },
     {
       "operation": "compile_canonical_context_v1",

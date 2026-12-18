@@ -362,6 +362,7 @@ async fn distinct_reads_of_same_context_keep_distinct_receipts_and_ack_in_revers
 #[tokio::test]
 async fn issued_publication_cannot_be_rebound_to_another_read_with_same_wire_id() {
     let mut fixture = AcknowledgmentFixture::new(157, 128).await;
+    fixture.plans = Arc::new(ContextPlanningHostV1::with_manual_clock_for_test());
     let mut nodes = fixture.context.engram_snapshot.nodes.clone();
     nodes[0].support.push(EngramSupportV1 {
         record_id: StableId::new(&fixture.first_record_id).unwrap(),
@@ -401,6 +402,30 @@ async fn issued_publication_cannot_be_rebound_to_another_read_with_same_wire_id(
     fixture.acknowledge(&separate).await.unwrap();
     assert_eq!(fixture.sink.append_attempt_count(), 2);
     assert_ne!(fixture.facts()[0].record_id, fixture.facts()[1].record_id);
+}
+
+#[tokio::test]
+async fn manual_monotonic_clock_preserves_the_original_one_second_ack_boundary() {
+    for (suffix, elapsed, expected_appends) in [
+        (170, Duration::from_micros(999_999), 1),
+        (171, Duration::from_secs(1), 0),
+    ] {
+        let mut fixture = AcknowledgmentFixture::new(suffix, /*capacity*/ 128).await;
+        fixture.plans = Arc::new(ContextPlanningHostV1::with_manual_clock_for_test());
+        let response = fixture.read("lemon", 41).await;
+        fixture.assert_no_append();
+        fixture.plans.clock.advance(elapsed);
+        let result = fixture.acknowledge(&response).await;
+        if expected_appends == 0 {
+            let error = result.unwrap_err().to_string();
+            assert!(error.contains("context plan monotonic lease expired"));
+            fixture.assert_no_append();
+        } else {
+            result.unwrap();
+            assert_eq!(fixture.facts().len(), 1);
+        }
+        assert_eq!(fixture.sink.append_attempt_count(), expected_appends);
+    }
 }
 
 #[tokio::test]

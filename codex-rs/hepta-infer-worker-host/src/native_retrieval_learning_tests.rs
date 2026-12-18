@@ -38,7 +38,8 @@ impl ClosedRetrievalEvidence {
                 .write(true)
                 .open(&witness_path)?,
             fixture::binding(),
-        )?;
+        )
+        .map_err(|error| format!("closed retrieval witness recover: {error}"))?;
         let anchor = witness.frontier()?.anchor;
         assert_eq!(anchor.sequence, 2);
         drop(witness);
@@ -47,7 +48,8 @@ impl ClosedRetrievalEvidence {
             fixture::binding(),
             fixture::MAX_RECORDS,
             anchor,
-        )?;
+        )
+        .map_err(|error| format!("closed retrieval ledger inspection: {error}"))?;
         assert_eq!(snapshot.records().len(), 2);
         let mut facts = Vec::new();
         for (record, expected_context) in snapshot.records().iter().zip(self.expected_contexts) {
@@ -103,7 +105,8 @@ pub(super) async fn exercise(
         .await?;
     let current = fixture::current_retrieval(host, &memory).await?;
     let directory = tempfile::tempdir()?;
-    let writer = fixture::ledger_writer(directory.path())?;
+    let writer = fixture::ledger_writer(directory.path())
+        .map_err(|error| format!("retrieval ACK temporary Ledger writer creation: {error}"))?;
     let selector_client = AgentdClient::new(
         host.control_socket().to_path_buf(),
         host.agent_id().clone(),

@@ -817,9 +817,16 @@ impl AgentdClient {
             .map_err(|_| AgentdError::Protocol("agentd control read timed out".to_string()))??;
         if count == 0 || count as u64 > MAX_CONTROL_FRAME_BYTES || !response_bytes.ends_with(b"\n")
         {
-            return Err(AgentdError::Protocol(
-                "agentd returned an invalid bounded response frame".to_string(),
-            ));
+            let reason = if count == 0 {
+                "empty"
+            } else if count as u64 > MAX_CONTROL_FRAME_BYTES {
+                "oversized"
+            } else {
+                "missing_newline"
+            };
+            return Err(AgentdError::Protocol(format!(
+                "agentd returned an invalid bounded response frame: reason={reason}; bytes={count}"
+            )));
         }
         if response_bytes.as_slice() == AGENTD_CONTROL_OVERLOAD_FRAME {
             return Err(AgentdError::Overloaded {
