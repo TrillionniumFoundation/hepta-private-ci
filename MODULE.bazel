@@ -570,6 +570,31 @@ rama_dns_bindgen_env = """{
     "LIBCLANG_PATH": "$(location @llvm-project//clang:libclang_interface_output)"
 }"""
 
+# Keep the pinned rustc_private/Clippy pair while adapting newer workspace
+# dependencies to stable syntax available in its nightly. Versions and semantics
+# remain fixed; the separate lint crate repository keeps its original graph.
+crate.annotation(
+    crate = "faster-hex",
+    patch_args = ["-p1"],
+    patches = ["//patches:faster_hex_nightly_cpuid_compat.patch"],
+    repositories = ["crates"],
+    version = "2.1.0",
+)
+crate.annotation(
+    crate = "lock_api",
+    patch_args = ["-p1"],
+    patches = ["//patches:lock_api_nightly_pointer_compat.patch"],
+    repositories = ["crates"],
+    version = "0.5.0",
+)
+crate.annotation(
+    crate = "parking_lot_core",
+    patch_args = ["-p1"],
+    patches = ["//patches:parking_lot_core_nightly_compat.patch"],
+    repositories = ["crates"],
+    version = "0.10.0",
+)
+
 # The argument-comment lint uses nightly-2025-09-18. Preserve initialized-prefix
 # access without enabling unstable library features on third-party crates.
 crate.annotation(
