@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "4ef23147934d6c9d4116646e0f02caba950ce709",
-    "tree": "b3b3aae760e4dc37d10e3b376a201b5d41c77769"
+    "commit": "f901d80a5741f2ba57502c57da1a0a7e614256e1",
+    "tree": "8a124807f555f5766840af5f46d8f080cf768051"
   },
   "laneId": "LANE-C-MEMORY",
   "module": "cognitive.store",
@@ -446,7 +446,7 @@
   "sourceObjects": [
     {
       "path": "codex-rs/Cargo.lock",
-      "object": "f590396d3c65467a4a024d0a084514b525959abb"
+      "object": "8beb15d4c436652ce8598b3eef78d419cff3408f"
     },
     {
       "path": "codex-rs/Cargo.toml",
@@ -486,7 +486,7 @@
     },
     {
       "path": "codex-rs/hepta-memory/Cargo.toml",
-      "object": "21ebaa4781ce4e0f0698a8293da03b30cc7a0084"
+      "object": "5599a7136cf8448ba4cfbe8c4093ba81197c696a"
     },
     {
       "path": "codex-rs/hepta-memory/src/cognitive_retrieval.rs",
@@ -537,6 +537,42 @@
       "object": "68f023de83eb31c8f32e5e84094d0b7797229920"
     },
     {
+      "path": "codex-rs/hepta-memory/src/local_lease_outbox.rs",
+      "object": "6fb453805af5aec9d1d0d277546476015cd08e4a"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/local_outcome_transition_native.rs",
+      "object": "55f23402635abef03c1c25d4b5ec586c118bcd31"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/local_outcome_transition_native_tests.rs",
+      "object": "371be409289748dd598e6f20517102b835888d1c"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/local_outcome_transition_store_tests.rs",
+      "object": "038c536d5645774d48aa58e836b421052691c26a"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/local_outcome_transition_tests.rs",
+      "object": "4271e93fe9a7fc1a73c84c2ddd9430af77da9b37"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/operation_claim_transition_native.rs",
+      "object": "46967e5ac13fefef468aa6a1224a0a80ce19aa9c"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/operation_claim_transition_native_tests.rs",
+      "object": "87436d3ba0017184edc8f6cd2893f5afd3e71b50"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/operation_claim_transition_tests.rs",
+      "object": "d64b3fea9c6a2ead65f1ad9138cb7e76672c4b41"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/operation_claims.rs",
+      "object": "d60b26a7ae3dae182d4a568f7e4a3acb71fade3b"
+    },
+    {
       "path": "codex-rs/hepta-memory/src/production_writer.rs",
       "object": "74c4d10b8448b8ae94600fb45d401c7148a0b0a6"
     },
@@ -554,15 +590,23 @@
     },
     {
       "path": "codex-rs/utils/hia-native/Cargo.toml",
-      "object": "5b9cabc02fa91c7512259c96262da00d8804266e"
+      "object": "23813b42e313149fbea3e7102afb0bf17cc19176"
     },
     {
       "path": "codex-rs/utils/hia-native/build.rs",
-      "object": "a6fe29a106c5687f0db8be3fb5f44e8ba715a7b5"
+      "object": "8fed2367a323853fb496fe1baa8b8ff79d179681"
     },
     {
       "path": "codex-rs/utils/hia-native/src/lib.rs",
-      "object": "b31fea2110eaa46864559853f471c3666a734101"
+      "object": "f1e1d4f8d9e17b4d584e8d9898d35cec44868600"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/memory_claim_transition.rs",
+      "object": "969a5cad5bb0840398ca3e16533000026889ad91"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/memory_outcome_transition.rs",
+      "object": "a2874054253ca11baf52c093bd7d0b78654139fa"
     },
     {
       "path": "codex-rs/utils/hia-native/src/retrieval_rank.rs",
@@ -578,7 +622,15 @@
     },
     {
       "path": "hia/joint_module_roles.json",
-      "object": "229ff50816741cdd8fff527f4948a757982f2fde"
+      "object": "75a2c60964a67bd19236d5c516edfcb8027dbc28"
+    },
+    {
+      "path": "hia/memory_claim_transition.hepta",
+      "object": "55a44e235621f686c5307e5c0d1406161fee18a3"
+    },
+    {
+      "path": "hia/memory_outcome_transition.hepta",
+      "object": "5392a564d5603e5c079f45986690cd6b7ffc5016"
     },
     {
       "path": "hia/tests/cognitive_retrieval_rank_original.py",
@@ -589,12 +641,40 @@
       "object": "9069fb82c0bca1a9ef899c266a14e9d2e921d5d6"
     },
     {
+      "path": "hia/tests/fixtures/memory_claim_transition_original.manifest.json",
+      "object": "ff5652ea22bd87729c1ffecfd84d79aa3c1c7d08"
+    },
+    {
+      "path": "hia/tests/fixtures/memory_claim_transition_original.rs",
+      "object": "c5c6f0aa8ee3a630857e1232b5b054817dd715f7"
+    },
+    {
+      "path": "hia/tests/fixtures/memory_outcome_transition/local_lease_outbox.rs.txt",
+      "object": "d03eba4c798aca46e143877ec2888d616b86f0d7"
+    },
+    {
+      "path": "hia/tests/fixtures/memory_outcome_transition/original.json",
+      "object": "5823ab6b0c7b24108a0461cab38b1168bd817ded"
+    },
+    {
+      "path": "hia/tests/fixtures/memory_outcome_transition/original_step.rs",
+      "object": "0778b975185804b66f5ecf26e14d884cf71491bc"
+    },
+    {
       "path": "hia/tests/test_cognitive_retrieval_rank_abi.py",
       "object": "b01c0ca7bf2a0060be7b63bd98e94aee76e602d0"
     },
     {
+      "path": "hia/tests/test_memory_claim_transition_abi.py",
+      "object": "174dbbf5d071c06f781e08ce1061b5a95164186b"
+    },
+    {
+      "path": "hia/tests/test_memory_outcome_transition_abi.py",
+      "object": "546868eeb5068264598e04fb284de639be0c41ef"
+    },
+    {
       "path": "hia/toolchain.json",
-      "object": "3a9e57e49e69026d9d57f637fef8be8a1d0d0853"
+      "object": "d826d4f4725a88f9b95b3c9da918415f65123e8f"
     }
   ]
 }

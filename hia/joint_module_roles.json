@@ -1431,6 +1431,38 @@
       "source_revision": "04e8a1878ea148fa7cfaed5ab46f8e9ec9a047b3",
       "source_git_blob": "c4ec4873402ff29e2c8cf4154bbf0942832c818f",
       "source_sha256": "34a9ca9aeca317e2f3abe33d2b5f0c5de504a0ee1256d8350ac988a80768c2fc"
+    },
+    {
+      "module": "memory_cell_q12",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/memory_cell_q12.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing MemoryCellArtifactV1::predict_q12 under hia-native: complete two-layer int16/Q12 forward computation, original negative-half rounding, hard-tanh, signed logits and little-bit readout. Artifact/header/digest/manifest validation, Q24 input adaptation, resource accounting and the authoritative Neuron journal remain with the existing typed host.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-neuron",
+          "path": "codex-rs/hepta-neuron"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-neuron",
+              "path": "codex-rs/hepta-neuron"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_memory_cell_q12_abi.py",
+      "source_revision": "e4ed1b3a3864eed0155797906fd62aae6bdb70d5",
+      "source_git_blob": "044377699e25f80ad21b32d5391f046e58f2ffa9",
+      "source_sha256": "4491fa96fa2cdbf7f3ea5a67d86f9c120a1d77f41ebdc101b5113cb9d95b1504"
     }
   ],
   "platform_components": [
