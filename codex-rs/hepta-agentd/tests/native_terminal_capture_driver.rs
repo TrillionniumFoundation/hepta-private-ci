@@ -174,7 +174,7 @@ async fn run_fixture() -> TestResult<()> {
     assert_eq!(
         control
             .native_record(&request_id)
-            .expect("durable record")
+            .ok_or("missing durable record")?
             .observation
             .as_ref(),
         Some(&result.output)
@@ -310,7 +310,11 @@ async fn run_fixture() -> TestResult<()> {
         _ => return Err("admitted capture lost its known-or-unknown signed intent".into()),
     };
     assert_eq!(
-        observed.intent.lock().expect("fixture intent").as_ref(),
+        observed
+            .intent
+            .lock()
+            .map_err(|error| format!("fixture intent lock: {error}"))?
+            .as_ref(),
         Some(&intent)
     );
     let SharedTerminalRuntimeReplyV1::HistoricalAppend(Some(receipt)) = tokio::time::timeout(
@@ -334,7 +338,7 @@ async fn run_fixture() -> TestResult<()> {
     assert_eq!(
         control
             .native_record(&request_id)
-            .expect("durable physical record")
+            .ok_or("missing durable physical record")?
             .observation
             .as_ref(),
         Some(&result.output)
