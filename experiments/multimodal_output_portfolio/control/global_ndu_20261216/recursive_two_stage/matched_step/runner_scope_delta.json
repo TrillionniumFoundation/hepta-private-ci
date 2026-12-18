@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.recursive-matched-runner-static-delta.v1",
+  "base_git_blob": "f9a76896396bbf8ca19819de5bc45f5e94af2e75",
+  "candidate_git_blob": "e31ba289701568847a3f21231fb35b081c432bde",
+  "ordered_replacements": [
+    {
+      "label": "doc",
+      "old_text": "\"\"\"Bounded owner of one frozen recursive-control reference gate; stdlib only.\"\"\"",
+      "new_text": "\"\"\"One bounded exact matched-step comparison; old gate bytes are never executed.\"\"\""
+    },
+    {
+      "label": "pins_groups",
+      "old_text": "PINS = {\n    \"recursive_control_reference.py\": (\"abaa899a0e42b568e3c0e8c27669eb43ce17fae5\", 6196),\n    \"verify_recursive_control.py\": (\"dd0176f4c01bcfa42ea6a0451959406af169eb00\", 16251),\n    \"PROTOCOL_ZH.md\": (\"48f9ab65bfaf7b5313f1cf905e03428b09765c78\", 6703),\n}\nGROUPS = [\"exact_tree_and_adjoint\", \"independent_differences\",\n          \"wrong_adjoint_and_one_proposal\", \"global_ce_comparator\",\n          \"domain_and_extension\"]\n",
+      "new_text": "PINS = {\n    \"recursive_control_reference.py\": (\"abaa899a0e42b568e3c0e8c27669eb43ce17fae5\", 6196),\n    \"verify_recursive_control.py\": (\"dd0176f4c01bcfa42ea6a0451959406af169eb00\", 16251),\n    \"verification.part01.txt\": (\"78dcedcdf40f322d0c8cdae302869ed0b8c98ac3\", 49152),\n    \"verification.part02.txt\": (\"25a115e29e20bb6980798edbd5134875f7e13dc9\", 49152),\n    \"verification.part03.txt\": (\"4c5c819cfddcf974ffb8201b1108c8395681c83d\", 49152),\n    \"verification.part04.txt\": (\"60d80f90a6434833ac39f694090c7353d7214ffe\", 40003),\n    \"compare_recursive_proposals.py\": (\"fce680f34915abe8347ab250289c59deff8331e3\", 14727),\n    \"PROTOCOL_ZH.md\": (\"b4c96c63d4e194f8337f6c88d9ea40ce904fc331\", 5791),\n}\nGROUPS = [\"original_artifact_admission\", \"matched_original_probability_step\",\n          \"declared_shared_parameter_step\"]\n"
+    },
+    {
+      "label": "child_schema",
+      "old_text": "\"hepta.recursive-control-child-start.v1\"",
+      "new_text": "\"hepta.recursive-matched-step-child-start.v1\""
+    },
+    {
+      "label": "child_entry",
+      "old_text": "    p = snapshot/\"verify_recursive_control.py\"\n    sys.argv = [str(p), \"--core\", str(snapshot/\"recursive_control_reference.py\"),",
+      "new_text": "    p = snapshot/\"compare_recursive_proposals.py\"\n    sys.argv = [str(p), \"--input-root\", str(snapshot),"
+    },
+    {
+      "label": "validate",
+      "old_text": "def validate(report):\n    need(report[\"complete\"] is True and report[\"model_training\"] is False\n         and report[\"stochastic_samples\"] == 0, \"child result scope/complete differs\")\n    need(report[\"source_before\"] == report[\"source_after\"], \"child source changed\")\n    for key, name in ((\"core\", \"recursive_control_reference.py\"), (\"verifier\", \"verify_recursive_control.py\")):\n        got = report[\"source_before\"][key]\n        need((got[\"git_blob\"], got[\"bytes\"]) == PINS[name], \"child source identity mismatch\")\n    groups = report[\"groups\"]\n    need([g[\"name\"] for g in groups] == GROUPS and all(g[\"passed\"] is True for g in groups),\n         \"fixed groups incomplete\")\n    need(groups[0][\"result\"][\"policies\"] == 4 and groups[0][\"result\"][\"histories\"] == 64\n         and groups[0][\"result\"][\"derivative_equalities\"] == 28, \"tree count differs\")\n    need(groups[1][\"result\"][\"exact_coordinates\"] == 7 and groups[1][\"result\"][\"exact_steps\"] == 2\n         and groups[1][\"result\"][\"logit_comparisons\"] == 12, \"derivative cohort differs\")\n    need(groups[2][\"result\"][\"adopted\"] is False\n         and groups[2][\"result\"][\"selected_between_proposals\"] is False, \"adoption scope differs\")\n    need(groups[3][\"result\"][\"eta\"] == 1 and groups[3][\"result\"][\"profiles\"] == 4, \"CE cohort differs\")\n    need(groups[4][\"result\"][\"extension_points\"] == 5\n         and len(groups[4][\"result\"][\"rejections\"]) == 12, \"domain cohort differs\")\n\n",
+      "new_text": "def validate(report):\n    need(report[\"schema\"] == \"hepta.recursive-matched-step.v1\" and report[\"complete\"] is True\n         and report[\"model_training\"] is False and report[\"stochastic_samples\"] == 0\n         and report[\"accepted\"] is False and report[\"adopted\"] is False\n         and report[\"old_core_or_verifier_imported\"] is False, \"child result scope differs\")\n    need(report[\"source_before\"] == report[\"source_after\"]\n         and set(report[\"source_before\"]) == set(PINS), \"child source set/identity differs\")\n    for name, pin in PINS.items():\n        got = report[\"source_before\"][name]\n        need((got[\"git_blob\"], got[\"bytes\"]) == pin, \"child source identity mismatch\")\n    need(report[\"work\"] == dict(matched_quadratic_field=1, shared_rational=2,\n        old_proposals_reevaluated=0, original_groups_replayed=0, rate_searches=0), \"work count differs\")\n    groups = report[\"groups\"]\n    need([g[\"name\"] for g in groups] == GROUPS and all(g[\"passed\"] is True for g in groups),\n         \"fixed groups incomplete\")\n    admission, matched, shared = [g[\"result\"] for g in groups]\n    original = report[\"original\"]\n    expected_original = dict(git_blob=\"956eed9e36111e8cb6d0049d864b7b205dc55405\", bytes=187459,\n        sha256=\"e5874c872d0b3ae224740ab1014c7ed4d8a9667d690fbf084e6c3ed8f4281e46\")\n    need(admission[\"original_identity\"] == original[\"identity\"] == expected_original\n         and admission[\"retained_original_proposals\"] == 2\n         and admission[\"old_core_or_verifier_imported\"] is False\n         and original[\"original_groups_replayed\"] == 0 and original[\"adopted\"] is False,\n         \"original artifact/reference scope differs\")\n    need(set(original[\"proposals\"]) == {\"correct\", \"omitted\"}\n         and all(x[\"adopted\"] is False for x in original[\"proposals\"].values()),\n         \"both original proposals required\")\n    need(matched[\"original_correct_unchanged\"] is True and matched[\"adopted\"] is False\n         and len(matched[\"policy\"]) == 3, \"matched-step scope differs\")\n    need(shared[\"policy_class_changed\"] is True and shared[\"constructed_from_known_exact_gradient\"] is True\n         and shared[\"adopted\"] is False\n         and shared[\"parameter_trust_radius\"] == {\"numerator\": \"1\", \"denominator\": \"64\"}\n         and [p[\"direction\"] for p in shared[\"proposals\"]] == [\"correct\", \"omitted\"]\n         and len(shared[\"Jacobian\"]) == 3, \"declared shared-class comparison differs\")\n\n"
+    },
+    {
+      "label": "parent_schema",
+      "old_text": "\"hepta.recursive-control-runner.v1\"",
+      "new_text": "\"hepta.recursive-matched-step-runner.v1\""
+    },
+    {
+      "label": "namespace_label",
+      "old_text": "\"source directory must contain exactly four frozen inputs\"",
+      "new_text": "\"source directory must contain exactly nine frozen inputs\""
+    },
+    {
+      "label": "inventory_schema",
+      "old_text": "\"hepta.recursive-control-artifact-inventory.v1\"",
+      "new_text": "\"hepta.recursive-matched-step-artifact-inventory.v1\""
+    }
+  ],
+  "reverse_exact_equal": true,
+  "python_ast_executed": false,
+  "python_imported": false,
+  "child_launched": false
+}
