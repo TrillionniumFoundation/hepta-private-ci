@@ -1,0 +1,227 @@
+{
+  "source_commit": "7c1edf4ab93d8529a8eaf0db9c11f8749574c037",
+  "checks": 70,
+  "expected_checks": 70,
+  "passed": 70,
+  "failures": [],
+  "fatal": null,
+  "comparisons": [
+    {
+      "case": "two_event_adaptive",
+      "order": [
+        "integral",
+        "closed_leaf"
+      ],
+      "methods": {
+        "integral": {
+          "result": {
+            "decision": {
+              "value": 0.3712671143430808,
+              "work": 1.0173901247226802,
+              "elapsed": 0.8908922610937098,
+              "hits": 1.1828280196627223,
+              "terminal_reward": 0.5250088284892833,
+              "action": 0,
+              "cap": 1.5,
+              "hit_mass": 0.8781815932355082,
+              "timeout_mass": 0.12181840676449213,
+              "rho": 0.85,
+              "quad_error_estimate": 1.0223360248230313e-10,
+              "alternatives": [
+                {
+                  "action": -1,
+                  "value": 0.009999999999999998,
+                  "work": 0.25
+                },
+                {
+                  "action": 0,
+                  "value": 0.3712671143430808,
+                  "work": 1.0173901247226802,
+                  "cap": 1.5,
+                  "hit_mass": 0.8781815932355082,
+                  "timeout_mass": 0.12181840676449213
+                },
+                {
+                  "action": 1,
+                  "value": 0.24940253785408115,
+                  "work": 1.0678434492030804,
+                  "cap": 0.75,
+                  "hit_mass": 0.663307533907538,
+                  "timeout_mass": 0.3366924660924618
+                }
+              ]
+            },
+            "statistics": {
+              "nodes": 301859,
+              "atoms": 2629,
+              "integrand_evaluations": 312039,
+              "max_raw_mass_error": 7.327471962526033e-15,
+              "max_vector_quad_error_estimate": 1.0223360248230313e-10,
+              "minimum_hit_reserve_margin": 0.0,
+              "minimum_timeout_reserve_margin": 0.0
+            }
+          },
+          "wall_seconds": 5.74130720499852,
+          "cpu_seconds": 5.692636273
+        },
+        "closed_leaf": {
+          "result": {
+            "decision": {
+              "value": 0.3712671143430808,
+              "work": 1.0173901247226804,
+              "elapsed": 0.8908922610937097,
+              "hits": 1.182828019662722,
+              "terminal_reward": 0.5250088284892832,
+              "action": 0,
+              "cap": 1.5,
+              "hit_mass": 0.8781815932355082,
+              "timeout_mass": 0.12181840676449213,
+              "rho": 0.85,
+              "quad_error_estimate": 1.0223361417807951e-10,
+              "alternatives": [
+                {
+                  "action": -1,
+                  "value": 0.009999999999999998,
+                  "work": 0.25
+                },
+                {
+                  "action": 0,
+                  "value": 0.3712671143430808,
+                  "work": 1.0173901247226804,
+                  "cap": 1.5,
+                  "hit_mass": 0.8781815932355082,
+                  "timeout_mass": 0.12181840676449213
+                },
+                {
+                  "action": 1,
+                  "value": 0.24940253785408115,
+                  "work": 1.0678434492030804,
+                  "cap": 0.75,
+                  "hit_mass": 0.663307533907538,
+                  "timeout_mass": 0.3366924660924618
+                }
+              ]
+            },
+            "statistics": {
+              "closed_leaf_atoms": 2627,
+              "fallback_leaf_atoms": 0,
+              "mass_check_scope": "raw-quadrature statistic covers integrated atoms only; closed leaves use analytic F/S",
+              "nodes": 2724,
+              "atoms": 2629,
+              "integrand_evaluations": 2730,
+              "max_raw_mass_error": 3.3306690738754696e-16,
+              "max_vector_quad_error_estimate": 1.0223361417807951e-10,
+              "minimum_hit_reserve_margin": 0.0,
+              "minimum_timeout_reserve_margin": 0.0
+            }
+          },
+          "wall_seconds": 0.11734555499970156,
+          "cpu_seconds": 0.1193485799999996
+        }
+      },
+      "scope": "Same synthetic two-event input and tolerance, one call per method; diagnostic timing, no general speedup claim."
+    },
+    {
+      "case": "two_event_fixed",
+      "order": [
+        "closed_leaf",
+        "integral"
+      ],
+      "methods": {
+        "closed_leaf": {
+          "result": {
+            "decision": {
+              "value": 0.37096642736483876,
+              "work": 1.0212025567329963,
+              "elapsed": 0.8946208926591791,
+              "hits": 1.1831632214421082,
+              "terminal_reward": 0.5250712842322048,
+              "action": 0,
+              "cap": 1.5,
+              "hit_mass": 0.8781815932355082,
+              "timeout_mass": 0.12181840676449213,
+              "rho": 0.85,
+              "quad_error_estimate": 3.755331240141805e-11,
+              "alternatives": [
+                {
+                  "action": -1,
+                  "value": 0.009999999999999998,
+                  "work": 0.25
+                },
+                {
+                  "action": 0,
+                  "value": 0.37096642736483876,
+                  "work": 1.0212025567329963,
+                  "cap": 1.5,
+                  "hit_mass": 0.8781815932355082,
+                  "timeout_mass": 0.12181840676449213
+                }
+              ]
+            },
+            "statistics": {
+              "closed_leaf_atoms": 536,
+              "fallback_leaf_atoms": 0,
+              "mass_check_scope": "raw-quadrature statistic covers integrated atoms only; closed leaves use analytic F/S",
+              "nodes": 816,
+              "atoms": 537,
+              "integrand_evaluations": 819,
+              "max_raw_mass_error": 3.3306690738754696e-16,
+              "max_vector_quad_error_estimate": 3.755331240141805e-11,
+              "minimum_hit_reserve_margin": 0.0,
+              "minimum_timeout_reserve_margin": 0.0
+            }
+          },
+          "wall_seconds": 0.03549714899963874,
+          "cpu_seconds": 0.03354101900000028
+        },
+        "integral": {
+          "result": {
+            "decision": {
+              "value": 0.37096642736483876,
+              "work": 1.0212025567329963,
+              "elapsed": 0.8946208926591791,
+              "hits": 1.1831632214421084,
+              "terminal_reward": 0.525071284232205,
+              "action": 0,
+              "cap": 1.5,
+              "hit_mass": 0.8781815932355082,
+              "timeout_mass": 0.12181840676449213,
+              "rho": 0.85,
+              "quad_error_estimate": 3.755342171004852e-11,
+              "alternatives": [
+                {
+                  "action": -1,
+                  "value": 0.009999999999999998,
+                  "work": 0.25
+                },
+                {
+                  "action": 0,
+                  "value": 0.37096642736483876,
+                  "work": 1.0212025567329963,
+                  "cap": 1.5,
+                  "hit_mass": 0.8781815932355082,
+                  "timeout_mass": 0.12181840676449213
+                }
+              ]
+            },
+            "statistics": {
+              "nodes": 53394,
+              "atoms": 537,
+              "integrand_evaluations": 63861,
+              "max_raw_mass_error": 7.327471962526033e-15,
+              "max_vector_quad_error_estimate": 7.74413659623659e-11,
+              "minimum_hit_reserve_margin": 0.0,
+              "minimum_timeout_reserve_margin": 0.0
+            }
+          },
+          "wall_seconds": 1.2302794110000832,
+          "cpu_seconds": 1.2319238300000004
+        }
+      },
+      "scope": "Same synthetic two-event input and tolerance, one call per method; diagnostic timing, no general speedup claim."
+    }
+  ],
+  "wall_seconds": 8.249865151999984,
+  "cpu_seconds": 7.940364187,
+  "max_rss_platform_units": 63140
+}
