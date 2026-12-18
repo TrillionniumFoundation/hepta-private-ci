@@ -1,0 +1,56 @@
+--- failed-source-v1-execution-v2/launcher.py
++++ schema-v2-execution-v1/launcher.py
+@@ -1,4 +1,4 @@
+-"""Separate version2 execution after a confirmed future fence; original history stays unknown."""
++"""Once execution of frozen schema-v2 science; old paid failure and unknown launch are retained."""
+ from datetime import datetime, timezone
+ import hashlib
+ import importlib.metadata
+@@ -20,10 +20,11 @@
+ EQUAL = Path("/home/qian-qi/HeptaRuntimeTasks/ndu-equal-nfe-63c8b045-81f0-v1/sources")
+ EXPECTED = {
+     "continuation.py": "0d2e5e92bbc23d0973a9a970fce629a969538e90",
+-    "run_continuation.py": "469439992c255a54bdd5b5d4f82a8943cbdab34f",
++    "run_continuation.py": "6d070b3ce89fa79a2545aa11a39082700787ed26",
+     "audit.py": "9d1ebe95d464814156318555f36911e6d42709b3",
+-    "DESIGN_ZH.md": "0f582ae06e2a8c313adab8d639762c65b48f02cb",
+-    "PROTOCOL.json": "18662c6b081090ca33de479139b3068270c8c3fb",
++    "DESIGN_ZH.md": "77f20a16c17753dbc43186e395c9d960a9472d19",
++    "PROTOCOL.json": "1ca93c93477e52157429e486832847f2d67f92c4",
++    "schema_admission.py": "64e8f1f0ab07e98bc2d5aa73eee2a6e2082357c8",
+     "owner.py": "d996e5914e52bc479d8919493af649fc98f085d6",
+     "adapter.py": "ff0e8f60935725ca91ce0b90fe6e1684cdcfc599",
+ }
+@@ -63,7 +64,7 @@
+         raise ValueError("Frozen source content differs: " + name)
+     sources[name] = value.encode()
+ protocol = json.loads(sources["PROTOCOL.json"])
+-destination = ASSET.parent / ("ndu-real-continuation-" + COMMIT[:8] + "-81f0-v2")
++destination = ASSET.parent / ("ndu-real-continuation-schema-" + COMMIT[:8] + "-81f0-v1")
+ destination.mkdir(exist_ok=False)
+ directory, output = destination / "sources", destination / "results"
+ directory.mkdir()
+@@ -78,8 +79,9 @@
+          "source_commit": COMMIT, "launcher_git_blob": LAUNCHER, "source_input_sha256": hashlib.sha256(raw).hexdigest(),
+          "source_files": source_binding, "science_argv": science_argv, "audit_argv": audit_argv,
+          "destination": str(destination), "resources": protocol["runtime"], "science_dispatched": False,
+-         "execution_version": 2, "prior_fence": PRIOR_FENCE,
+-         "relationship_to_original": "Separate new execution; original historical outcome and business effects remain unknown."}
++         "science_version": 2, "execution_version": 1, "prior_fence": PRIOR_FENCE,
++         "prior_failed_execution": protocol["prior_failure"],
++         "relationship_to_original": "New frozen schema repair and separately paid path. Old known 2 calls remain charged; original first-launch history remains unknown."}
+ write_new(destination / "START.json", start)
+ started, current, fatal = time.monotonic(), None, None
+ phases, equal_before, equal_after, reference_before, reference_after, source_after = {}, {}, {}, {}, {}, {}
+@@ -142,6 +144,11 @@
+         result = json.loads((output / "RESULT.json").read_text())
+         if not result["complete"] or result["failures"]:
+             raise RuntimeError("Science exit and result disagree")
++        data_admission = json.loads((output / "DATA_ADMISSION.json").read_text())
++        if (not data_admission["complete"] or data_admission["model_calls"] != 0
++                or data_admission["torch_imported"] or data_admission["model_loaded"]
++                or data_admission["old_cohorts"] != 12 or data_admission["old_k1_k7_checkpoints"] != 24):
++            raise RuntimeError("The registered pre-model legacy data admission did not close")
+         audit_success = run_phase("AUDIT", audit_argv, protocol["runtime"]["audit_seconds"])
+         if audit_success:
+             audit = json.loads((output / "AUDIT.json").read_text())
