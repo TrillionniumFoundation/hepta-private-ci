@@ -36,6 +36,27 @@ ACT的B两项是精确相反的F32数。因此在固定原hidden、原映射和�
 
 后续本轮共享196求解又允许Belief与Q联合修复；再经过F32完整文件失败、稳健margin修复、新128世界和真实BP比较。这些阶段使用独立冻结对象，不能把最初一个旧world的成功推广到未见环境。
 
+## 已保存的严格消融与本轮实验的衔接
+
+此前已经冻结并执行16 train、16 validation、32 test世界的八臂比较；32测试世界含14,885完整状态，使用原Actor和两套law。下表沿用已保存的independent law描述性均值，本轮未重跑、未将其计作新测试。OOD沿用原任务标签，编辑器的train/validation也包含该域，所以它不是对编辑器完全未见的域。
+
+| 既有比较臂 | IID根均增益 | OOD根均增益 | 根退步/32 | 状态退步/14,885 |
+|---|---:|---:|---:|---:|
+| no-edit | 0 | 0 | 0 | 0 |
+| exact | +0.046764 | −0.003471 | 7 | 564 |
+| validation-gated exact | +0.046764 | −0.003471 | 7 | 564 |
+| projected-gradient2048 | +0.046764 | −0.003471 | 7 | 564 |
+| upstream-nullspace | +0.006899 | 0 | 0 | 115 |
+| same-norm-random | +0.015322 | −0.007550 | 2 | 139 |
+| Q-only | +0.047719 | −0.017212 | 9 | 590 |
+| Belief-only | +0.000783 | +0.000322 | 3 | 314 |
+
+验证门在当时通过，raw与gated是同一份权重，因此八个名称只有七种权重。exact与projected-gradient选到相同λ，全部动作和状态价值相同；解析法替代了同一代理目标的迭代求解，没有提高该比较中的模型质量。两者八候选拟合CPU分别约0.0164秒与0.1709秒，全实验外层wall约68.043秒，不能把内核比值称作全流程加速。
+
+Q-only与Belief-only的分数改动可以线性相加，策略价值却不能：110个状态在单独编辑时都不改动作，联合编辑才翻转。末期7552个tick6状态中继续动作非法，固定Belief时147个Q参数不能修复提交方向。这直接支持本轮196维联合修复、完整F32检验和真实autograd对照的必要性。
+
+原证据保存在 [fresh_results](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/254173071bc5d342c3e4db177205869274a27321/qualification/wsp_checkpoint_graph_audit_20261217_77ebb/fit53/fresh_results/) 与 [posthoc_mechanism](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/254173071bc5d342c3e4db177205869274a27321/qualification/wsp_checkpoint_graph_audit_20261217_77ebb/fit53/posthoc_mechanism/)。本轮另做的33设计世界与新128世界使用自己的冻结和计数，不混入上表。
+
 ## 当前 NDU 的前向依赖
 
 当前pocket4 PRICE Brier NDU取决于PRICE子图及绑定数据。固定它们时，单独编辑ACT不改变该NDU。PRICE输出的置信特征又进入ACT，所以编辑scorer后必须重算PRICE、ACT输入和后续价值。detach截断梯度，不消除这条前向依赖。
