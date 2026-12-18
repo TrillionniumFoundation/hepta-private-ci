@@ -1,0 +1,458 @@
+{
+  "schema": "muni-continuation-independent-ledger-v1",
+  "complete": true,
+  "fatal": null,
+  "checks": [
+    {
+      "name": "complete_source_result",
+      "passed": true,
+      "evidence": []
+    },
+    {
+      "name": "one_owner_starts_from_unspent_noise",
+      "passed": true,
+      "evidence": {
+        "path_id": "muni-hia-gate-bridge-v1/path0",
+        "cap": 16,
+        "terminal_reserve": 2,
+        "binding_sha256": "cec40133cd5e0ddac3653911b60904ea0244acfa7c7b20ce1e899cff0f7ba9d7",
+        "state_sha256": "41c1dc57456e057868c10cf95a0d214c419a343b623ddd0b37b2f695e321c32f",
+        "revision": 0,
+        "status": "open",
+        "inherited_calls": 0,
+        "entered": 0,
+        "completed": 0,
+        "remaining_unentered_calls": 16,
+        "new_entered_calls": 0,
+        "new_completed_calls": 0,
+        "operations": []
+      }
+    },
+    {
+      "name": "separate_stage_records",
+      "passed": true,
+      "evidence": [
+        "STAGE_continue_1.json",
+        "STAGE_continue_7.json",
+        "STAGE_finish.json"
+      ]
+    },
+    {
+      "name": "accepted_prefix_and_shared_revision_1",
+      "passed": true,
+      "evidence": {
+        "token": {
+          "path_id": "muni-hia-gate-bridge-v1/path0",
+          "revision": 2,
+          "binding_sha256": "cec40133cd5e0ddac3653911b60904ea0244acfa7c7b20ce1e899cff0f7ba9d7",
+          "state_sha256": "f1c6cac60a3a9b2489761787ba44237dd6fa89ccbdd769d961ec959befa5d564"
+        },
+        "entered": 2,
+        "remaining": 14,
+        "clock": 0.03999999910593033
+      }
+    },
+    {
+      "name": "accepted_prefix_and_shared_revision_7",
+      "passed": true,
+      "evidence": {
+        "token": {
+          "path_id": "muni-hia-gate-bridge-v1/path0",
+          "revision": 4,
+          "binding_sha256": "cec40133cd5e0ddac3653911b60904ea0244acfa7c7b20ce1e899cff0f7ba9d7",
+          "state_sha256": "1fa46760f0cb4105048673926f509e0461b44d36dadecbe0140cae53839cb6fd"
+        },
+        "entered": 14,
+        "remaining": 2,
+        "clock": 0.2800000011920929
+      }
+    },
+    {
+      "name": "exact_nonrefundable_operation_sequence",
+      "passed": true,
+      "evidence": [
+        {
+          "revision_started": 1,
+          "kind": "continue",
+          "allowance": 2,
+          "entered": 2,
+          "completed": 2,
+          "complete": true,
+          "failure": null,
+          "revision_closed": 2,
+          "state_sha256": "f1c6cac60a3a9b2489761787ba44237dd6fa89ccbdd769d961ec959befa5d564"
+        },
+        {
+          "revision_started": 3,
+          "kind": "continue",
+          "allowance": 12,
+          "entered": 12,
+          "completed": 12,
+          "complete": true,
+          "failure": null,
+          "revision_closed": 4,
+          "state_sha256": "1fa46760f0cb4105048673926f509e0461b44d36dadecbe0140cae53839cb6fd"
+        },
+        {
+          "revision_started": 5,
+          "kind": "terminal",
+          "allowance": 2,
+          "entered": 2,
+          "completed": 2,
+          "complete": true,
+          "failure": null,
+          "revision_closed": 6,
+          "state_sha256": "269cded059d3a02946696f5d0e8cee5152fc787407dbe1fad3ac0e3cef51723f"
+        }
+      ]
+    },
+    {
+      "name": "independent_entry_and_completion",
+      "passed": true,
+      "evidence": [
+        {
+          "allowance": 2,
+          "entered": 2,
+          "completed": 2,
+          "linear_mac": 1097859072,
+          "owner_entered": 2,
+          "owner_completed": 2,
+          "trace_start": 0,
+          "trace_end": 2,
+          "ledgers_equal": true
+        },
+        {
+          "allowance": 12,
+          "entered": 12,
+          "completed": 12,
+          "linear_mac": 6587154432,
+          "owner_entered": 12,
+          "owner_completed": 12,
+          "trace_start": 2,
+          "trace_end": 14,
+          "ledgers_equal": true
+        },
+        {
+          "allowance": 2,
+          "entered": 2,
+          "completed": 2,
+          "linear_mac": 1097859072,
+          "owner_entered": 2,
+          "owner_completed": 2,
+          "trace_start": 14,
+          "trace_end": 16,
+          "ledgers_equal": true
+        }
+      ]
+    },
+    {
+      "name": "independent_integer_linear_cost",
+      "passed": true,
+      "evidence": {
+        "input_proj": {
+          "calls": 16,
+          "in_features": 768,
+          "out_features": 768,
+          "mac": 75497472
+        },
+        "t_embedder.mlp.0": {
+          "calls": 16,
+          "in_features": 256,
+          "out_features": 768,
+          "mac": 25165824
+        },
+        "t_embedder.mlp.2": {
+          "calls": 16,
+          "in_features": 768,
+          "out_features": 768,
+          "mac": 75497472
+        },
+        "context_proj.0": {
+          "calls": 8,
+          "in_features": 768,
+          "out_features": 768,
+          "mac": 37748736
+        },
+        "context_proj.2": {
+          "calls": 8,
+          "in_features": 768,
+          "out_features": 768,
+          "mac": 37748736
+        },
+        "final_layer.adaLN_modulation.1": {
+          "calls": 16,
+          "in_features": 768,
+          "out_features": 1536,
+          "mac": 150994944
+        },
+        "final_layer.linear": {
+          "calls": 16,
+          "in_features": 768,
+          "out_features": 768,
+          "mac": 75497472
+        },
+        "blocks.0.adaLN_modulation.1": {
+          "calls": 16,
+          "in_features": 768,
+          "out_features": 2304,
+          "mac": 226492416
+        },
+        "blocks.0.mlp.fc1": {
+          "calls": 16,
+          "in_features": 768,
+          "out_features": 3072,
+          "mac": 301989888
+        },
+        "blocks.0.mlp.fc2": {
+          "calls": 16,
+          "in_features": 3072,
+          "out_features": 768,
+          "mac": 301989888
+        },
+        "blocks.1.adaLN_modulation.1": {
+          "calls": 16,
+          "in_features": 768,
+          "out_features": 2304,
+          "mac": 226492416
+        },
+        "blocks.1.mlp.fc1": {
+          "calls": 16,
+          "in_features": 768,
+          "out_features": 3072,
+          "mac": 301989888
+        },
+        "blocks.1.mlp.fc2": {
+          "calls": 16,
+          "in_features": 3072,
+          "out_features": 768,
+          "mac": 301989888
+        },
+        "blocks.2.adaLN_modulation.1": {
+          "calls": 16,
+          "in_features": 768,
+          "out_features": 2304,
+          "mac": 226492416
+        },
+        "blocks.2.mlp.fc1": {
+          "calls": 16,
+          "in_features": 768,
+          "out_features": 3072,
+          "mac": 301989888
+        },
+        "blocks.2.mlp.fc2": {
+          "calls": 16,
+          "in_features": 3072,
+          "out_features": 768,
+          "mac": 301989888
+        },
+        "blocks.3.adaLN_modulation.1": {
+          "calls": 16,
+          "in_features": 768,
+          "out_features": 2304,
+          "mac": 226492416
+        },
+        "blocks.3.mlp.fc1": {
+          "calls": 16,
+          "in_features": 768,
+          "out_features": 3072,
+          "mac": 301989888
+        },
+        "blocks.3.mlp.fc2": {
+          "calls": 16,
+          "in_features": 3072,
+          "out_features": 768,
+          "mac": 301989888
+        },
+        "blocks.4.adaLN_modulation.1": {
+          "calls": 16,
+          "in_features": 768,
+          "out_features": 2304,
+          "mac": 226492416
+        },
+        "blocks.4.mlp.fc1": {
+          "calls": 16,
+          "in_features": 768,
+          "out_features": 3072,
+          "mac": 301989888
+        },
+        "blocks.4.mlp.fc2": {
+          "calls": 16,
+          "in_features": 3072,
+          "out_features": 768,
+          "mac": 301989888
+        },
+        "blocks.5.adaLN_modulation.1": {
+          "calls": 16,
+          "in_features": 768,
+          "out_features": 2304,
+          "mac": 226492416
+        },
+        "blocks.5.mlp.fc1": {
+          "calls": 16,
+          "in_features": 768,
+          "out_features": 3072,
+          "mac": 301989888
+        },
+        "blocks.5.mlp.fc2": {
+          "calls": 16,
+          "in_features": 3072,
+          "out_features": 768,
+          "mac": 301989888
+        },
+        "blocks.6.adaLN_modulation.1": {
+          "calls": 16,
+          "in_features": 768,
+          "out_features": 2304,
+          "mac": 226492416
+        },
+        "blocks.6.mlp.fc1": {
+          "calls": 16,
+          "in_features": 768,
+          "out_features": 3072,
+          "mac": 301989888
+        },
+        "blocks.6.mlp.fc2": {
+          "calls": 16,
+          "in_features": 3072,
+          "out_features": 768,
+          "mac": 301989888
+        },
+        "blocks.7.adaLN_modulation.1": {
+          "calls": 16,
+          "in_features": 768,
+          "out_features": 2304,
+          "mac": 226492416
+        },
+        "blocks.7.mlp.fc1": {
+          "calls": 16,
+          "in_features": 768,
+          "out_features": 3072,
+          "mac": 301989888
+        },
+        "blocks.7.mlp.fc2": {
+          "calls": 16,
+          "in_features": 3072,
+          "out_features": 768,
+          "mac": 301989888
+        },
+        "blocks.8.adaLN_modulation.1": {
+          "calls": 16,
+          "in_features": 768,
+          "out_features": 2304,
+          "mac": 226492416
+        },
+        "blocks.8.mlp.fc1": {
+          "calls": 16,
+          "in_features": 768,
+          "out_features": 3072,
+          "mac": 301989888
+        },
+        "blocks.8.mlp.fc2": {
+          "calls": 16,
+          "in_features": 3072,
+          "out_features": 768,
+          "mac": 301989888
+        },
+        "blocks.9.adaLN_modulation.1": {
+          "calls": 16,
+          "in_features": 768,
+          "out_features": 2304,
+          "mac": 226492416
+        },
+        "blocks.9.mlp.fc1": {
+          "calls": 16,
+          "in_features": 768,
+          "out_features": 3072,
+          "mac": 301989888
+        },
+        "blocks.9.mlp.fc2": {
+          "calls": 16,
+          "in_features": 3072,
+          "out_features": 768,
+          "mac": 301989888
+        }
+      }
+    },
+    {
+      "name": "full_original_decoder_trace",
+      "passed": true,
+      "evidence": {
+        "events": 16
+      }
+    },
+    {
+      "name": "old_k7_finish_endpoint_bytes",
+      "passed": true,
+      "evidence": {
+        "array_sha256": "269cded059d3a02946696f5d0e8cee5152fc787407dbe1fad3ac0e3cef51723f"
+      }
+    },
+    {
+      "name": "zero_work_rejections",
+      "passed": true,
+      "evidence": [
+        {
+          "case": "stale_initial_alias",
+          "new_calls": 0,
+          "exception": "ValueError",
+          "reason": "Stale revision, binding, or observed state identity"
+        },
+        {
+          "case": "stale_first_continuation",
+          "new_calls": 0,
+          "exception": "ValueError",
+          "reason": "Stale revision, binding, or observed state identity"
+        },
+        {
+          "case": "stale_checkpoint_restore",
+          "new_calls": 0,
+          "exception": "ValueError",
+          "reason": "Stale revision, binding, or observed state identity"
+        },
+        {
+          "case": "terminal_reserve_cannot_be_spent",
+          "new_calls": 0,
+          "exception": "ValueError",
+          "reason": "Action allowance or terminal reserve is unavailable"
+        },
+        {
+          "case": "terminal_alias_after_close",
+          "new_calls": 0,
+          "exception": "RuntimeError",
+          "reason": "The shared path is busy, terminal, or failed"
+        },
+        {
+          "case": "same_path_reallocation",
+          "new_calls": 0,
+          "exception": "RuntimeError",
+          "reason": "Path identity already allocated; attach to its existing owner"
+        }
+      ]
+    },
+    {
+      "name": "original_weights_and_forward",
+      "passed": true,
+      "evidence": {
+        "weights": 75,
+        "generation_rng_unchanged": true
+      }
+    }
+  ],
+  "model_calls": 0,
+  "input_files": {
+    "DATA_ADMISSION.json": "c0f7570f70c4e40afcd15b7c2eab5f6c9392cdfaf53d899478942b9da31aa03c",
+    "RESULT.json": "75a8330ce9c588eb8b6d8a75e1ab30a0f794c477caf943d7dab275c8a6807aff",
+    "EXECUTED_LEDGER.json": "b740a1ad1a37e6f26bfea5d7905f2b39ecf0c622089865d5fbe69802316a16c9",
+    "MODEL_BINDING.json": "b881bedd6883d06bb06d68c69de034c831d8e2f17ebc5b8d9f4adf40ef285550",
+    "OUTPUTS.npz": "2ad8cfe28bffa65f5159973c6e1e4d2660c747812bab4abf754c4f2fba2ec57e",
+    "STAGE_continue_1.json": "5a69777469f517b21aaeaaacbe5181881a092f1ca3409848f23ab215635dfa53",
+    "STAGE_continue_7.json": "5acdc05d988347d1a2c0bc68e88061b8e0ed8e02c69508ce1912a936366a77a7",
+    "STAGE_finish.json": "e3bcc6b24f8d455e73db668d2bdb9dd6edfb67604a6329eb81daf4b0527da460",
+    "CHECKPOINT_STEP1.npz": "ecc58ac8c8aa86167b7ad467bc19e8bdbb39651975dbe281780b5353a5f03576",
+    "CHECKPOINT_STEP7.npz": "c5d63b9e0421c3d630922c4df61433a3b228efe44d27b37c6ef81bc7ba4e1e35",
+    "OWNER_CHECKPOINT_STEP1.json": "c642b43dcc25b5d955248eb65d5a9cf7d20b99fc699fac28982ad70f001153f7",
+    "OWNER_CHECKPOINT_STEP7.json": "e710cb60f519e26c6b151efc1203d4b3b58379300a8a14046cdaa65b153ffe59",
+    "HIA_ADMISSION.json": "5c705121241fb59b842616026fedeb7cdb09a657a5d565e0705e3975e73fcd70",
+    "HIA_CHOICES.json": "1618e282a1eceece3fd3b49bb9f20f92045a33565a3d234fabe6785b9dd21085"
+  }
+}
