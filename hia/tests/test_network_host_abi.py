@@ -17,6 +17,8 @@ import struct
 import threading
 
 from toolchain_identity import compiler_identity
+from native_archive_admission import admit as admit_archive, link_fields as archive_link_fields
+from native_producer_admission import admit as admit_source_producer, compilation as source_compilation, native_mode
 
 
 INVALID, SHORT, MAX = 0xFFFFFFFF, 0xFFFFFFFE, (1 << 64) - 1
@@ -176,7 +178,8 @@ def native_inputs(library, source, profile, report):
             'scope': 'One existing module compiled by a reused B3; no full twenty-nine-module bootstrap claim.'}
     elif profile in FULL_MODULE_PROFILES or profile == 'current-locked':
         modules = FULL_MODULE_PROFILES.get(profile)
-        if schema != 'codex.hia.native-build.v1':
+        source_producer = native_mode(build) if profile == 'current-locked' else False
+        if profile != 'current-locked' and schema != 'codex.hia.native-build.v1':
             raise RuntimeError(f'{profile} profile rejects incremental or unknown schemas')
         lock_path = source.parent / 'toolchain.json'
         lock = json.loads(lock_path.read_bytes())
@@ -186,8 +189,8 @@ def native_inputs(library, source, profile, report):
         if profile == 'current-locked':
             profile_module_count(source, profile)
             modules = lock['modules']
-        if (schema != 'codex.hia.native-build.v1' or build.get('status') != 'built'
-                or build.get('build_mode') != 'native-selfhost'
+        if (build.get('status') != 'built'
+                or (not source_producer and build.get('build_mode') != 'native-selfhost')
                 or build.get('compiler_fixed_point') is not True
                 or build.get('compiler_sha256') != compiler_sha
                 or build.get('toolchain') != lock
@@ -200,6 +203,12 @@ def native_inputs(library, source, profile, report):
         bind(lock_path, build['toolchain_lock_sha256'])
         bind(source.parent / 'build.py', build['build_driver_sha256'])
         bind(source.parent / 'cargo_build.rs', build['cargo_helper_sha256'])
+        if source_producer:
+            for path, expected in admit_source_producer(directory, build, source.parent).items():
+                bind(path, expected)
+        if profile == 'current-locked':
+            for path, expected in admit_archive(directory, build, source.parent).items():
+                bind(path, expected)
         generations = build['bootstrap_generations']
         if [item['case'] for item in generations] != ['B1', 'B2', 'B3']:
             raise RuntimeError(f'{profile} requires exactly three ordered compiler generations')
@@ -220,10 +229,11 @@ def native_inputs(library, source, profile, report):
             symbol = 'codex_hia_' + name
             profile_name = 'u64-pair-to-u64-v1' if name in ('prefix_admission', 'token_budget') else 'borrowed-buffers-u32-v1'
             if (module['entry_profile'] != profile_name
-                    or module['compilation']['status'] != 'returned'
-                    or module['compilation']['abi_status'] != 0
-                    or module['compilation']['image_sha256'] != compiler_sha
-                    or module['compilation']['source_unchanged'] is not True
+                    or (not source_producer and (
+                        module['compilation']['status'] != 'returned'
+                        or module['compilation']['abi_status'] != 0
+                        or module['compilation']['image_sha256'] != compiler_sha
+                        or module['compilation']['source_unchanged'] is not True))
                     or link['symbol'] != symbol or link['defined_symbols'] != [symbol]
                     or link['undefined_symbols'] or link['archive_member'] != 'hia.o'
                     or link['archive'] != f'lib{symbol}.a'
@@ -238,15 +248,18 @@ def native_inputs(library, source, profile, report):
             bind(directory / link['archive'], link['archive_sha256'], link['archive_bytes'])
             bind(directory / link['object'], link['object_sha256'])
             bind(directory / link['library'], link['library_sha256'])
+            if source_producer:
+                source_compilation(build, module, name, directory)
             compilation = module['compilation']
             compiler_input = directory / f'{name}.input.bin'
             input_sha = bind(compiler_input, compilation['source_sha256'], compilation['input_bytes'])
             if (compilation['input_sha256'] != input_sha
-                    or compilation['artifact_sha256'] != compiler_sha
-                    or compilation['forbidden_compiler_modules_loaded']):
+                    or (not source_producer and (
+                        compilation['artifact_sha256'] != compiler_sha
+                        or compilation['forbidden_compiler_modules_loaded']))):
                 raise RuntimeError(f'{profile} actual compiler input mismatch: {name}')
             fields = {
-                'module': name, 'target': lock['target'], 'mode': 'native-selfhost',
+                'module': name, 'target': lock['target'], 'mode': build['build_mode'],
                 'revision': lock['revision'], 'symbol': symbol,
                 'object': link['object'], 'archive': link['archive'], 'archive_member': 'hia.o',
                 'source_sha256': module['source_sha256'],
@@ -258,7 +271,9 @@ def native_inputs(library, source, profile, report):
                 'build_report_sha256': inputs[str(build_path)],
             }
             # Exact field order from the unchanged builder and Cargo helper.
-            expected_link = ('codex.hia.static-link.v1\n'
+            fields.update(archive_link_fields(build, module))
+            version = build['schema'].rsplit('.', 1)[1]
+            expected_link = (f'codex.hia.static-link.{version}\n'
                              + ''.join(f'{key}={value}\n' for key, value in fields.items()))
             receipt = directory / f'{name}.link'
             bind(receipt)

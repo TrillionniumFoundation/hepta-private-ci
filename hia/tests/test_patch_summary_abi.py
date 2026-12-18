@@ -12,6 +12,9 @@ import itertools
 import json
 import struct
 import sys
+
+from native_archive_admission import admit as admit_archive
+from native_producer_admission import admit as admit_source_producer, compilation as source_compilation, native_mode
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -126,9 +129,10 @@ def admit(library_dir):
     helper_path = ROOT / "hia/cargo_build.rs"
     build_path = library_dir / "build.json"
     build = json.loads(build_path.read_text())
-    require(build.get("schema") == "codex.hia.native-build.v1" and
-            build.get("status") == "built" and
-            build.get("build_mode") == "native-selfhost" and
+    source_producer = native_mode(build)
+    producer_inputs = admit_source_producer(library_dir, build, ROOT / "hia") if source_producer else {}
+    producer_inputs.update(admit_archive(library_dir, build, ROOT / "hia"))
+    require(build.get("status") == "built" and
             build.get("compiler_fixed_point") is True,
             "a genuine complete native-selfhost build is required")
     require(MODULE in build.get("modules", {}),
@@ -201,14 +205,17 @@ def admit(library_dir):
             inventory.get("entry_wrapper_bytes") == 78,
             "the raw summary object differs from the admitted buffer object")
     compilation = component["compilation"]
-    require(compilation.get("status") == "returned" and
-            compilation.get("abi_status") == 0 and
-            compilation.get("source_unchanged") is True and
-            compilation.get("forbidden_compiler_modules_loaded") == [] and
-            compilation.get("produced_sha256") == sha(raw_object) and
-            compilation.get("image_sha256") == build["compiler_sha256"] and
-            compilation.get("artifact_sha256") == build["compiler_sha256"],
-            "the summary object lacks the real fixed-point compilation receipt")
+    if source_producer:
+        source_compilation(build, component, MODULE, library_dir)
+    else:
+        require(compilation.get("status") == "returned" and
+                compilation.get("abi_status") == 0 and
+                compilation.get("source_unchanged") is True and
+                compilation.get("forbidden_compiler_modules_loaded") == [] and
+                compilation.get("produced_sha256") == sha(raw_object) and
+                compilation.get("image_sha256") == build["compiler_sha256"] and
+                compilation.get("artifact_sha256") == build["compiler_sha256"],
+                "the summary object lacks the real fixed-point compilation receipt")
     generations = build["bootstrap_generations"]
     require(len(generations) == 3 and
             [entry.get("case") for entry in generations] == ["B1", "B2", "B3"],
@@ -228,7 +235,7 @@ def admit(library_dir):
         str(path): sha(path) for path in (
             Path(__file__).resolve(), source, contract_path, lock_path,
             driver_path, helper_path, build_path, raw_object,
-            *artifacts.values(), *images,
+            *artifacts.values(), *images, *producer_inputs,
         )
     }
     return build, artifacts["library"], inputs

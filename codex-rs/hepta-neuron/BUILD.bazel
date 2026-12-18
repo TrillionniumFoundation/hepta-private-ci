@@ -2,6 +2,11 @@ load("//:defs.bzl", "codex_rust_crate")
 
 codex_rust_crate(
     name = "hepta-neuron",
+    compile_data = [
+        "//hia:neuron_plasticity_original_fixture",
+        "//hia:neuron_temporal_credit_original_fixture",
+        "//hia:neuron_real_time_credit_original_fixture",
+    ],
     crate_name = "codex_hepta_neuron",
     integration_compile_data_extra = [
         "fixtures/hcsn-pen-phase-v1.bin",

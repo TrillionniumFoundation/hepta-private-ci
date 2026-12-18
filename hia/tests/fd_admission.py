@@ -9,6 +9,8 @@ sys.path.insert(0, str(HIA))
 from fd_archive import ENTRY, POLICY, adapter_text, members
 from fd_build import INPUTS, PROFILE
 from build import text_section
+from native_archive_admission import admit as admit_archive
+from native_producer_admission import admit as admit_source_producer, compilation as source_compilation, native_mode
 
 
 def sha(path):
@@ -25,14 +27,17 @@ def admit(directory):
     report = directory / "build.json"
     lock_path = HIA / "toolchain.json"
     lock, build = json.loads(lock_path.read_text()), json.loads(report.read_text())
-    require(build["schema"] == "codex.hia.native-build.v1" and build["status"] == "built"
-            and build["build_mode"] == "native-selfhost" and build["compiler_fixed_point"] is True,
+    source_producer = native_mode(build)
+    require(build["status"] == "built" and build["compiler_fixed_point"] is True,
             "FD requires an actual complete native build")
     require(build["toolchain"] == lock and lock.get("platform_components") == ["fd_transfer"]
             and lock.get("fd_transfer_profile") == PROFILE and
             set(build["platform_components"]) == {"fd_transfer"} and
             set(build["modules"]) == set(lock["modules"]), "FD locked inventory differs")
     paths = {report: sha(report)}
+    paths.update(admit_archive(directory, build))
+    if source_producer:
+        paths.update(admit_source_producer(directory, build))
 
     def bind(path, expected):
         require(sha(path) == expected, "FD input changed: " + str(path))
@@ -57,11 +62,14 @@ def admit(directory):
     require(row["entry_profile"] == PROFILE, "FD entry profile differs")
     bind(HIA / "fd_transfer.hepta", row["source_sha256"])
     compilation = row["compilation"]
-    require(compilation["status"] == "returned" and compilation["abi_status"] == 0
-            and compilation["source_unchanged"] is True and
-            not compilation["forbidden_compiler_modules_loaded"] and
-            compilation["image_sha256"] == compilation["artifact_sha256"] == compiler,
-            "FD native policy compilation differs")
+    if source_producer:
+        source_compilation(build, row, "fd_transfer", directory)
+    else:
+        require(compilation["status"] == "returned" and compilation["abi_status"] == 0
+                and compilation["source_unchanged"] is True and
+                not compilation["forbidden_compiler_modules_loaded"] and
+                compilation["image_sha256"] == compilation["artifact_sha256"] == compiler,
+                "FD native policy compilation differs")
     bind(directory / "fd_transfer.o", compilation["produced_sha256"])
     inventory = row["object_inventory"]
     require(inventory["object_sha256"] == compilation["produced_sha256"] and

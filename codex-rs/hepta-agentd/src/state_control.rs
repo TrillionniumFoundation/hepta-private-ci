@@ -93,6 +93,20 @@ impl AgentdState {
                     )
                     .map_err(AgentdError::Protocol)?,
                 ];
+                if self
+                    .production_writer
+                    .get()
+                    .is_some_and(|host| host.production_mutation().is_some())
+                {
+                    capabilities.push(
+                        crate::AgentdCapability::new(
+                            crate::PRODUCTION_WRITER_RECOVERY_CAPABILITY,
+                            /*major*/ 1,
+                            /*minor*/ 0,
+                        )
+                        .map_err(AgentdError::Protocol)?,
+                    );
+                }
                 if self.automation_effect_host().is_some() {
                     capabilities.push(
                         crate::AgentdCapability::new(
@@ -187,6 +201,39 @@ impl AgentdState {
                 required_ports_ready,
                 admission_open,
             }),
+            crate::AgentdMethod::ProductionWriterRecoverySnapshot => {
+                if fenced || lifecycle != AgentLifecycle::Running {
+                    return Err(AgentdError::GenerationFenced(
+                        "production recovery snapshot requires the current running generation"
+                            .to_string(),
+                    ));
+                }
+                let host = self.production_writer.get().ok_or_else(|| {
+                    AgentdError::Invalid("no verified production writer is configured".to_string())
+                })?;
+                let snapshot =
+                    crate::production_writer_bootstrap::production_writer_recovery_snapshot_v1(
+                        host,
+                        &self.identity,
+                    )
+                    .await?;
+                // The signed writer lease can still be valid after Supervisor
+                // changes the serving generation during the SQLite await.
+                self.refresh_generation()?;
+                {
+                    let runtime = self.runtime.lock().map_err(poisoned_state)?;
+                    if runtime.fenced
+                        || runtime.lifecycle != AgentLifecycle::Running
+                        || runtime.current_generation != current_generation
+                    {
+                        return Err(AgentdError::GenerationFenced(
+                            "production recovery snapshot generation changed during capture"
+                                .to_string(),
+                        ));
+                    }
+                }
+                AgentdPayload::ProductionWriterRecoverySnapshot(snapshot)
+            }
             crate::AgentdMethod::Drain => {
                 AgentdPayload::Drain(self.request_drain(automation.as_ref()).await?)
             }

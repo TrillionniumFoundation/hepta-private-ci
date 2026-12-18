@@ -51,6 +51,10 @@ impl fmt::Display for NativeAbiError {
 impl Error for NativeAbiError {}
 
 #[cfg(any(
+    feature = "artifact-registry-decision",
+    feature = "prompt-lifecycle-revision",
+    feature = "agent-run-deadline",
+    feature = "agent-run-transition",
     feature = "wire-negotiation",
     feature = "wire-frame",
     feature = "types-fixed",
@@ -58,6 +62,8 @@ impl Error for NativeAbiError {}
     feature = "wire-digest",
     feature = "operations-lease-snapshot",
     feature = "operations-claim-transition",
+    feature = "memory-outcome-transition",
+    feature = "memory-claim-transition",
     feature = "operations-terminal-transition",
     feature = "objective-feasibility",
     feature = "cognitive-revision",
@@ -66,8 +72,11 @@ impl Error for NativeAbiError {}
     feature = "context-v1-selection",
     feature = "cognitive-context-delivery",
     feature = "ndu-pareto",
+    feature = "ndu-scalarization",
     feature = "numeric-rescale",
     feature = "neuron-sparse",
+    feature = "neuron-plasticity",
+    feature = "memory-cell-q12",
     feature = "supervisor-restart",
     feature = "app-thread-status",
     feature = "exec-noise-framing",
@@ -114,6 +123,16 @@ mod claim_transition;
 #[cfg(feature = "operations-claim-transition")]
 pub use claim_transition::operations_claim_transition;
 
+#[cfg(feature = "memory-outcome-transition")]
+mod memory_outcome_transition;
+#[cfg(feature = "memory-outcome-transition")]
+pub use memory_outcome_transition::memory_outcome_transition;
+
+#[cfg(feature = "memory-claim-transition")]
+mod memory_claim_transition;
+#[cfg(feature = "memory-claim-transition")]
+pub use memory_claim_transition::memory_claim_transition;
+
 #[cfg(feature = "operations-terminal-transition")]
 mod terminal_transition;
 #[cfg(feature = "operations-terminal-transition")]
@@ -154,6 +173,11 @@ mod ndu_pareto;
 #[cfg(feature = "ndu-pareto")]
 pub use ndu_pareto::ndu_pareto;
 
+#[cfg(feature = "ndu-scalarization")]
+mod ndu_scalarization;
+#[cfg(feature = "ndu-scalarization")]
+pub use ndu_scalarization::ndu_scalarization;
+
 #[cfg(feature = "numeric-rescale")]
 mod numeric_rescale;
 #[cfg(feature = "numeric-rescale")]
@@ -182,6 +206,15 @@ mod neuron_sparse;
 #[cfg(feature = "neuron-sparse")]
 pub use neuron_sparse::neuron_sparse;
 
+#[cfg(feature = "memory-cell-q12")]
+mod memory_cell_q12;
+#[cfg(feature = "memory-cell-q12")]
+pub use memory_cell_q12::memory_cell_q12_clip;
+#[cfg(feature = "memory-cell-q12")]
+pub use memory_cell_q12::memory_cell_q12_dot;
+#[cfg(feature = "memory-cell-q12")]
+pub use memory_cell_q12::memory_cell_q12_logits;
+
 #[cfg(feature = "automation-interval-math")]
 mod automation_interval_math;
 #[cfg(feature = "automation-interval-math")]
@@ -202,7 +235,37 @@ mod learning_ledger_append;
 #[cfg(feature = "learning-ledger-append")]
 pub use learning_ledger_append::learning_ledger_append;
 
+#[cfg(feature = "agent-run-deadline")]
+mod agent_run_deadline;
+#[cfg(feature = "agent-run-deadline")]
+pub use agent_run_deadline::agent_run_deadline;
+
+#[cfg(feature = "prompt-lifecycle-revision")]
+mod prompt_lifecycle_revision;
+#[cfg(feature = "prompt-lifecycle-revision")]
+pub use prompt_lifecycle_revision::prompt_lifecycle_revision;
+
+#[cfg(feature = "agent-run-transition")]
+mod agent_run_transition;
+#[cfg(feature = "agent-run-transition")]
+pub use agent_run_transition::agent_run_transition;
+
 #[cfg(feature = "learning-ledger-retrieval")]
 mod learning_ledger_retrieval;
 #[cfg(feature = "learning-ledger-retrieval")]
 pub use learning_ledger_retrieval::learning_ledger_retrieval;
+
+#[cfg(feature = "neuron-plasticity")]
+mod neuron_plasticity;
+#[cfg(feature = "neuron-plasticity")]
+pub use neuron_plasticity::neuron_plasticity;
+
+#[cfg(feature = "artifact-registry-decision")]
+mod artifact_registry_decision;
+#[cfg(feature = "artifact-registry-decision")]
+pub use artifact_registry_decision::artifact_registry_decision;
+
+#[cfg(feature = "neuron-temporal-credit")]
+mod neuron_temporal_credit;
+#[cfg(feature = "neuron-temporal-credit")]
+pub use neuron_temporal_credit::neuron_temporal_credit;

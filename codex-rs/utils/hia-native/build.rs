@@ -2,6 +2,21 @@ include!("../../../hia/cargo_build.rs");
 include!("../../../hia/cargo_fd_build.rs");
 
 fn main() {
+    if std::env::var_os("CARGO_FEATURE_NEURON_TEMPORAL_CREDIT").is_some() {
+        link_native("neuron_temporal_credit");
+    }
+    if std::env::var_os("CARGO_FEATURE_ARTIFACT_REGISTRY_DECISION").is_some() {
+        link_native("artifact_registry_decision");
+    }
+    if std::env::var_os("CARGO_FEATURE_NEURON_PLASTICITY").is_some() {
+        link_native("neuron_plasticity");
+    }
+    if std::env::var_os("CARGO_FEATURE_AGENT_RUN_TRANSITION").is_some() {
+        link_native("agent_run_transition");
+    }
+    if std::env::var_os("CARGO_FEATURE_AGENT_RUN_DEADLINE").is_some() {
+        link_native("agent_run_deadline");
+    }
     if std::env::var_os("CARGO_FEATURE_WIRE_NEGOTIATION").is_some() {
         link_native("wire_negotiation");
     }
@@ -22,6 +37,12 @@ fn main() {
     }
     if std::env::var_os("CARGO_FEATURE_OPERATIONS_CLAIM_TRANSITION").is_some() {
         link_native("operations_claim_transition");
+    }
+    if std::env::var_os("CARGO_FEATURE_MEMORY_OUTCOME_TRANSITION").is_some() {
+        link_native("memory_outcome_transition");
+    }
+    if std::env::var_os("CARGO_FEATURE_MEMORY_CLAIM_TRANSITION").is_some() {
+        link_native("memory_claim_transition");
     }
     if std::env::var_os("CARGO_FEATURE_OPERATIONS_TERMINAL_TRANSITION").is_some() {
         link_native("operations_terminal_transition");
@@ -47,11 +68,19 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_NDU_PARETO").is_some() {
         link_native("ndu_pareto");
     }
+    if std::env::var_os("CARGO_FEATURE_NDU_SCALARIZATION").is_some() {
+        link_native("ndu_scalarization");
+    }
     if std::env::var_os("CARGO_FEATURE_NUMERIC_RESCALE").is_some() {
         link_native("numeric_rescale");
     }
     if std::env::var_os("CARGO_FEATURE_NEURON_SPARSE").is_some() {
         link_native("neuron_sparse");
+    }
+    if std::env::var_os("CARGO_FEATURE_MEMORY_CELL_Q12").is_some() {
+        link_native("memory_cell_q12_dot");
+        link_native("memory_cell_q12_clip");
+        link_native("memory_cell_q12_logits");
     }
     if std::env::var_os("CARGO_FEATURE_SUPERVISOR_RESTART").is_some() {
         link_native("supervisor_restart");
@@ -76,6 +105,9 @@ fn main() {
     }
     if std::env::var_os("CARGO_FEATURE_LEARNING_LEDGER_APPEND").is_some() {
         link_native("learning_ledger_append");
+    }
+    if std::env::var_os("CARGO_FEATURE_PROMPT_LIFECYCLE_REVISION").is_some() {
+        link_native("prompt_lifecycle_revision");
     }
     if std::env::var_os("CARGO_FEATURE_LEARNING_LEDGER_RETRIEVAL").is_some() {
         link_native("learning_ledger_retrieval");

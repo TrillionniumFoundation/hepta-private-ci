@@ -32,7 +32,9 @@ class AgentdProfileTests(unittest.TestCase):
         self.data, self.paths = {}, {}
         for profile in policy.PROFILES:
             keys = set(common)
-            if profile != "production":
+            if profile == "production":
+                keys.update(policy.PRODUCTION)
+            else:
                 keys.add((policy.PACKAGE, profile.replace("-", "_") + "_cfg_case"))
             ignored = {policy.CHILD, *policy.EXTERNAL, policy.HISTORY,
                        *(policy.READ_ONLY if profile == "qualification" else policy.QUALIFICATION)}
@@ -78,14 +80,14 @@ class AgentdProfileTests(unittest.TestCase):
         selected = plan["profiles"]
         self.assertIn(list(policy.HISTORY), selected["production"]["selected_test_ids"])
         self.assertIn(list(policy.PARENT), selected["production"]["selected_test_ids"])
-        self.assertEqual([selected[p]["selected_test_count"] for p in policy.PROFILES], [6, 3, 3])
+        self.assertEqual([selected[p]["selected_test_count"] for p in policy.PROFILES], [7, 3, 3])
         for key in policy.READ_ONLY:
             self.assertIn(list(key), selected["read-only"]["selected_test_ids"])
         for key in policy.QUALIFICATION:
             self.assertIn(list(key), selected["qualification"]["selected_test_ids"])
         results = {p: self.result(row) for p, row in selected.items()}
         report = policy.admit_coverage(self.root, plan, results)
-        self.assertEqual(report["executed_test_count"], 12)
+        self.assertEqual(report["executed_test_count"], 13)
         self.assertEqual(report["excluded_test_ids"], policy.excluded_ids())
         self.assertIs(report["whole_product_qualified"], False)
         self.assertTrue(all(row["qualified"] is False for row in report["provider_obligations"]))
@@ -143,13 +145,27 @@ class AgentdProfileTests(unittest.TestCase):
         original = copy.deepcopy(self.data)
         for profile in policy.PROFILES:
             for key in (*policy.REQUIRED, *policy.READ_ONLY, *policy.QUALIFICATION,
-                        policy.CHILD, *policy.EXTERNAL):
+                        policy.CHILD, *policy.EXTERNAL,
+                        *(policy.PRODUCTION if profile == "production" else ())):
                 with self.subTest(profile=profile, key=key):
                     self.data = copy.deepcopy(original)
                     del self.data[profile]["rust-suites"][key[0]]["testcases"][key[1]]
                     self.data[profile]["test-count"] -= 1
                     self.save()
                     with self.assertRaisesRegex(ValueError, "required Agentd"):
+                        self.plan()
+
+    def test_production_process_case_cannot_move_to_another_writer_profile(self):
+        original = copy.deepcopy(self.data)
+        for profile in ("read-only", "qualification"):
+            for binary, name in policy.PRODUCTION:
+                with self.subTest(profile=profile, case=name):
+                    self.data = copy.deepcopy(original)
+                    cases = self.data[profile]["rust-suites"][binary]["testcases"]
+                    cases[name] = copy.deepcopy(self.case("production", (binary, name)))
+                    self.data[profile]["test-count"] += 1
+                    self.save()
+                    with self.assertRaisesRegex(ValueError, "different writer profile"):
                         self.plan()
 
     def test_unknown_ignored_filtered_or_foreign_cases_are_rejected(self):
@@ -233,8 +249,12 @@ class AgentdProfileTests(unittest.TestCase):
                 ):
                     with self.subTest(changed=before, replacement=after):
                         self.log.write_text(text.replace(before, after))
-                        with self.assertRaisesRegex(ValueError, reason):
-                            fixture.validate.junit_result(self.junit, self.log, selection)
+                        if reason == "binary skip count differs" and binaries == 0 and after == "unreported":
+                            self.assertEqual(
+                                fixture.validate.junit_result(self.junit, self.log, selection), expected)
+                        else:
+                            with self.assertRaisesRegex(ValueError, reason):
+                                fixture.validate.junit_result(self.junit, self.log, selection)
 
     def test_result_rejects_provider_overclaim_and_selection_drift(self):
         original = self.plan()["profiles"]["production"]
@@ -370,6 +390,15 @@ fn source_built_cli() {
         for _, name in policy.QUALIFICATION:
             product += ('#[test] #[cfg_attr(not(feature="qualification-cognitive-write"),ignore)] '
                         f'fn {name}() {{ source_built_cli(); assert!(cfg!(feature="qualification-cognitive-write")); }}\n')
+        for _, name in policy.PRODUCTION:
+            module, function = name.split("::", 1)
+            product += (
+                '#[cfg(all(feature="production-cognitive-write", '
+                'not(feature="qualification-cognitive-write")))] '
+                f'mod {module} {{ #[test] fn {function}() {{ '
+                'super::source_built_cli(); '
+                'assert!(cfg!(feature="production-cognitive-write")); '
+                'assert!(!cfg!(feature="qualification-cognitive-write")); } }\n')
         for _, name in policy.EXTERNAL:
             product += f'#[test] #[ignore] fn {name}() {{ panic!("provider must remain unqualified"); }}\n'
         (crate / "fixture/cognitive_product_e2e.rs").write_text(product)
@@ -407,7 +436,7 @@ fn source_built_cli() {
                         for item in run.summary["stages"] if item["status"] == "failed"]
             self.assertEqual(run.finish(), 0, failures)
             coverage = run.summary["stages"][-1]["result"]
-            self.assertEqual(coverage["executed_test_count"], 12)
+            self.assertEqual(coverage["executed_test_count"], 13)
             self.assertEqual(coverage["excluded_test_ids"], policy.excluded_ids())
             self.assertIs(coverage["whole_product_qualified"], False)
             built = next(row for row in run.summary["stages"] if row["name"].endswith("-agentd-codex-build"))

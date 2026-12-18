@@ -35,6 +35,9 @@ mod projection_journal;
 mod projection_store;
 mod protocol;
 mod recursive;
+#[cfg(feature = "hia-native")]
+mod scalarization_native;
+#[cfg(any(not(feature = "hia-native"), test))]
 mod scoring;
 mod shadow_system2;
 mod sngr_affine_shadow;

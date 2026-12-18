@@ -1,0 +1,110 @@
+//! Lifetime ownership of one Cognitive database and its legacy lease lock.
+use std::fs::File;
+use std::fs::OpenOptions;
+use std::path::Path;
+use std::path::PathBuf;
+use std::sync::Arc;
+
+use codex_hepta_contracts::Sha256Digest;
+
+use super::ProductionWriterError;
+use crate::CognitiveStore;
+
+pub(super) struct DurableWriterLock {
+    _database_file: File,
+    _lease_file: File,
+    _database_path: PathBuf,
+    _lease_path: PathBuf,
+}
+
+impl DurableWriterLock {
+    // Cursor-only test identities never grant a writer fence.
+    #[cfg(test)]
+    pub(super) fn identity_fixture() -> std::io::Result<Arc<Self>> {
+        Ok(Arc::new(Self {
+            _database_file: tempfile::tempfile()?,
+            _lease_file: tempfile::tempfile()?,
+            _database_path: PathBuf::from("cursor-database-identity-fixture"),
+            _lease_path: PathBuf::from("cursor-lease-identity-fixture"),
+        }))
+    }
+
+    pub(super) fn acquire(
+        store: &CognitiveStore,
+        lease_id: &str,
+    ) -> Result<Arc<Self>, ProductionWriterError> {
+        let database_path = store.path();
+        let parent = database_path.parent().ok_or_else(|| {
+            ProductionWriterError::Durability(
+                "cognitive database path has no parent for writer lock".to_string(),
+            )
+        })?;
+        let canonical_parent = parent.canonicalize().map_err(|error| {
+            ProductionWriterError::Durability(format!(
+                "cannot canonicalize writer-lock parent {}: {error}",
+                parent.display()
+            ))
+        })?;
+        if canonical_parent != parent {
+            return Err(ProductionWriterError::Durability(
+                "writer-lock parent must be canonical".to_string(),
+            ));
+        }
+
+        // Every production capability can mutate the same Cognitive facts.
+        // Reserve the key for an empty lease ID (rejected by writer admission)
+        // for the whole database, before appending the actual lease identity.
+        let mut key = Vec::with_capacity(database_path.as_os_str().len() + lease_id.len() + 1);
+        key.extend_from_slice(database_path.as_os_str().as_encoded_bytes());
+        key.push(0);
+        let database_key = Sha256Digest::for_bytes(&key);
+        let database_lock_path = parent.join(format!(
+            ".hepta-production-writer-{}.lock",
+            database_key.as_str()
+        ));
+        let database_file = Self::open_and_lock(&database_lock_path)?;
+
+        // Retain the original same-lease lock for compatibility with an owner
+        // using the previous lock protocol. Keep both files after close so an
+        // inode replacement cannot split ownership between file descriptions.
+        key.extend_from_slice(lease_id.as_bytes());
+        let lease_key = Sha256Digest::for_bytes(&key);
+        let lease_lock_path = parent.join(format!(
+            ".hepta-production-writer-{}.lock",
+            lease_key.as_str()
+        ));
+        let lease_file = Self::open_and_lock(&lease_lock_path)?;
+        Ok(Arc::new(Self {
+            _database_file: database_file,
+            _lease_file: lease_file,
+            _database_path: database_lock_path,
+            _lease_path: lease_lock_path,
+        }))
+    }
+
+    fn open_and_lock(path: &Path) -> Result<File, ProductionWriterError> {
+        let file = OpenOptions::new()
+            .read(true)
+            .write(true)
+            .create(true)
+            .truncate(false)
+            .open(path)
+            .map_err(|error| {
+                ProductionWriterError::Durability(format!(
+                    "cannot open writer lock {}: {error}",
+                    path.display()
+                ))
+            })?;
+        match file.try_lock() {
+            Ok(()) => Ok(file),
+            Err(std::fs::TryLockError::WouldBlock) => Err(ProductionWriterError::WriterBusy),
+            Err(std::fs::TryLockError::Error(error)) => Err(ProductionWriterError::Durability(
+                format!("cannot acquire writer lock {}: {error}", path.display()),
+            )),
+        }
+    }
+}
+
+#[cfg(test)]
+#[path = "production_writer_lock_tests.rs"]
+mod tests;

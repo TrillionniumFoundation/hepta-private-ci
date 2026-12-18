@@ -286,11 +286,11 @@ def inventory_command(native, config, filtered=False):
     return command
 
 
-def inventory(path, original=None):
-    data = json.loads(path.read_text())
+def inventory_selection(data, original=None):
+    """Validate compiled identities without opening execution-host filesystem paths."""
     suites = data.get("rust-suites")
     require(isinstance(suites, dict) and suites, "missing actual Exec test inventory")
-    selected, excluded, binaries, test_skips = [], [], [], []
+    selected, excluded, test_skips = [], [], []
     listed_binaries, skipped_binaries, empty_binaries = [], [], []
     if original is not None:
         require(data.get("rust-build-meta") == original["data"].get("rust-build-meta")
@@ -317,7 +317,6 @@ def inventory(path, original=None):
         listed_binaries.append(binary)
         if not cases:
             empty_binaries.append(binary)
-        binaries.append(record(Path(suite.get("binary-path", ""))))
         for name, case in cases.items():
             require(case.get("kind") == "test" and type(case.get("ignored")) is bool,
                     "malformed Exec test entry")
@@ -350,12 +349,20 @@ def inventory(path, original=None):
                 "version-skew filter did not select exactly the two original IDs")
     # Nextest 0.9.154 skip_counts() distinguishes listed test mismatches from
     # RustTestSuiteStatus::Skipped. A listed empty suite is not a skipped suite.
-    return {"data": data, "record": record(path), "selected": sorted(selected),
-            "excluded": sorted(excluded), "binaries": binaries,
+    return {"data": data, "selected": sorted(selected),
+            "excluded": sorted(excluded),
             "compiled_binary_ids": sorted(suites), "listed_binary_ids": sorted(listed_binaries),
             "selected_binary_ids": sorted({binary for binary, _ in selected}),
             "skipped_binary_ids": sorted(skipped_binaries), "empty_binary_ids": sorted(empty_binaries),
             "test_skip_ids": sorted(test_skips), "reported_test_skip_count": len(test_skips)}
+
+
+def inventory(path, original=None):
+    data = json.loads(path.read_text())
+    selected = inventory_selection(data, original)
+    binaries = [record(Path(suite.get("binary-path", "")))
+                for suite in data["rust-suites"].values() if suite["status"] == "listed"]
+    return {**selected, "record": record(path), "binaries": binaries}
 
 
 def admit_junit(path, stderr, selection):

@@ -10,6 +10,9 @@ from pathlib import Path
 import sys
 import traceback
 
+from native_archive_admission import admit as admit_archive
+from native_producer_admission import admit as admit_source_producer, native_mode
+
 sys.dont_write_bytecode = True
 
 from learning_ledger_append_differential import answers, execute_original, native_call
@@ -75,8 +78,12 @@ def main():
         report["original_input"] = support.record(input_path)
         native = configuration["native_build"]
         built, build_identity = support.read_json(native["build"]["path"], native["build"]["sha256"])
+        for path in admit_archive(Path(native["build"]["path"]).parent, built):
+            before.append(support.record(path))
+        if native_mode(built):
+            for path in admit_source_producer(Path(native["build"]["path"]).parent, built):
+                before.append(support.record(path))
         support.require(build_identity == native["build"] and built["status"] == "built"
-                        and built["build_mode"] == "native-selfhost"
                         and built["modules"][MODULE] == native["module"]
                         and native["module"]["core_sha256"] == CORE_SHA256
                         and native["current_manifest_verified"] is True, "current complete native producer")

@@ -1203,6 +1203,26 @@
               "path": "codex-rs/hepta-ndu"
             }
           ]
+        },
+        {
+          "package": "codex-hepta-control-plane",
+          "path": "codex-rs/hepta-control-plane",
+          "via": [
+            {
+              "package": "codex-hepta-ndu",
+              "path": "codex-rs/hepta-ndu"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-intelligence",
+          "path": "codex-rs/hepta-intelligence",
+          "via": [
+            {
+              "package": "codex-hepta-ndu",
+              "path": "codex-rs/hepta-ndu"
+            }
+          ]
         }
       ],
       "raw_abi_gate": "test_ndu_pareto_abi.py",
@@ -1493,6 +1513,335 @@
       "source_git_blob": "cab8ccad7c61bdb6a3b1a54c53af6062bcc9f328"
     },
     {
+      "module": "memory_outcome_transition",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/memory_outcome_transition.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing Memory local_lease_outbox advance_outcome_state, one event at a time after the original seen-kind insertion and each caller's ordered row/owner/hash checks. HIA returns the exact successor or original corruption decision; Rust retains full String identity, maps, reply rejection and error text. SQL transaction/CAS, authoritative writes, generation filtering, journal hashes and effects retain their existing owners.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-memory",
+              "path": "codex-rs/hepta-memory"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_memory_outcome_transition_abi.py",
+      "source_revision": "0b2664409502a0edc38c6ff95fba7922d620a771",
+      "source_git_blob": "5392a564d5603e5c079f45986690cd6b7ffc5016",
+      "source_sha256": "ad2e2e0d03a0a00a331e8f8e1484555209198e05288be8f1ae1f5b5464689f75"
+    },
+    {
+      "module": "ndu_scalarization",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/ndu_scalarization.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing evaluate_candidates_with_policy scalarization after the original identifier normalization and weight-count check. Native weight validation, full-width signed Q32 ties-to-even weighted accumulation, completed-candidate prefix and winner/tie decision. The typed owner preserves original errors, uncompleted score payloads, receipt digests, state ownership and every external effect.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-ndu",
+          "path": "codex-rs/hepta-ndu"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-ndu",
+              "path": "codex-rs/hepta-ndu"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-control-plane",
+          "path": "codex-rs/hepta-control-plane",
+          "via": [
+            {
+              "package": "codex-hepta-ndu",
+              "path": "codex-rs/hepta-ndu"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-intelligence",
+          "path": "codex-rs/hepta-intelligence",
+          "via": [
+            {
+              "package": "codex-hepta-ndu",
+              "path": "codex-rs/hepta-ndu"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_ndu_scalarization_abi.py",
+      "source_revision": "765912af0c3cc2586fc4221cb6a50fb01466e9df",
+      "source_git_blob": "bf069b05721d2a59720afa5a20825104beedaed9",
+      "source_sha256": "abca96e054c21faeabcfa5408093549f34e4ca50879df425fd6a50195809b67b"
+    },
+    {
+      "module": "memory_cell_q12",
+      "role": "retained_oracle_only",
+      "production_protocol_superseded": true,
+      "replacement": "memory_cell_q12_dot",
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/memory_cell_q12.hepta",
+      "production_link_sites": [],
+      "production_entry": "Historical one-call Q12 ABI retained for its unchanged original-Rust, boundary and concurrency gate. Actual typed callers use the three staged entries without expanded weight buffers.",
+      "consumer_packages": [],
+      "raw_abi_gate": "test_memory_cell_q12_abi.py",
+      "source_revision": "e4ed1b3a3864eed0155797906fd62aae6bdb70d5",
+      "source_git_blob": "044377699e25f80ad21b32d5391f046e58f2ffa9",
+      "source_sha256": "4491fa96fa2cdbf7f3ea5a67d86f9c120a1d77f41ebdc101b5113cb9d95b1504",
+      "replacement_pipeline": [
+        "memory_cell_q12_dot",
+        "memory_cell_q12_clip",
+        "memory_cell_q12_logits"
+      ]
+    },
+    {
+      "module": "memory_cell_q12_dot",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/memory_cell_q12_dot.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "MemoryCellModelPortV1::execute borrows its unique Q12 feature array across dot, clip and logits. Public predict_q12 preserves its shared-slice API using a separately scoped input copy. No numerical policy or resource ceiling changes.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-neuron",
+          "path": "codex-rs/hepta-neuron",
+          "link_feature": "memory-cell-q12"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-neuron",
+              "path": "codex-rs/hepta-neuron"
+            }
+          ],
+          "link_feature": "memory-cell-q12"
+        }
+      ],
+      "source_git_blob": "d0d61370940d67243e8ff58880ed2f2951384f98",
+      "source_sha256": "1a23bff0c3f29894794950cae4b3f4bd0257ac400059103c90cd079b9e33430d",
+      "authored_from_revision": "b9764462df5158af7793b55674d70d073fe3da9c",
+      "raw_abi_gate": "test_memory_cell_q12_dot_abi.py"
+    },
+    {
+      "module": "memory_cell_q12_clip",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/memory_cell_q12_clip.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "MemoryCellModelPortV1::execute borrows its unique Q12 feature array across dot, clip and logits. Public predict_q12 preserves its shared-slice API using a separately scoped input copy. No numerical policy or resource ceiling changes.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-neuron",
+          "path": "codex-rs/hepta-neuron",
+          "link_feature": "memory-cell-q12"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-neuron",
+              "path": "codex-rs/hepta-neuron"
+            }
+          ],
+          "link_feature": "memory-cell-q12"
+        }
+      ],
+      "source_git_blob": "e4d1aa15747386c5e410060887a664531ed4c1e0",
+      "source_sha256": "4923702d72e85bbe6e4a3f1e17efc37da0700180c94058eb5b23b3863f69693a",
+      "authored_from_revision": "b9764462df5158af7793b55674d70d073fe3da9c",
+      "joint_raw_abi_gate": "test_memory_cell_q12_dot_abi.py"
+    },
+    {
+      "module": "memory_cell_q12_logits",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/memory_cell_q12_logits.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "MemoryCellModelPortV1::execute borrows its unique Q12 feature array across dot, clip and logits. Public predict_q12 preserves its shared-slice API using a separately scoped input copy. No numerical policy or resource ceiling changes.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-neuron",
+          "path": "codex-rs/hepta-neuron",
+          "link_feature": "memory-cell-q12"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-neuron",
+              "path": "codex-rs/hepta-neuron"
+            }
+          ],
+          "link_feature": "memory-cell-q12"
+        }
+      ],
+      "source_git_blob": "377df25ae4e53da6c3e7f7dff11e943cdd84d46f",
+      "source_sha256": "2473fd69206e41c010d6659589e9f98067936a42937cbd5e9917be198a1ff53f",
+      "authored_from_revision": "b9764462df5158af7793b55674d70d073fe3da9c",
+      "joint_raw_abi_gate": "test_memory_cell_q12_dot_abi.py"
+    },
+    {
+      "module": "memory_claim_transition",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/memory_claim_transition.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Memory-private operation_claims claim, renew, enter and settle decisions after the original transaction-local active-owner fence and latest-row decoding. SQL writer, immutable journal hash framing, SQLite integer conversions, commit, final-use and external-effect boundaries remain in their original owner.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-memory",
+              "path": "codex-rs/hepta-memory"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_memory_claim_transition_abi.py",
+      "source_revision": "409539ce5bef44f72fa0cb8d64458389ba352934",
+      "source_git_blob": "55a44e235621f686c5307e5c0d1406161fee18a3",
+      "source_sha256": "e7bb3f5abfe828201e136893af76158b793e07d2f9402285d5d9a3eff4cc9746"
+    },
+    {
+      "module": "agent_run_deadline",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/agent_run_deadline.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Agentd owner-local expire_record called by deadline expiry, cancellation and drain. Host retains run map, lock, clock, resource lifecycle and all persistent writers; valid overflow replies preserve original partial mutations.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd"
+        }
+      ],
+      "raw_abi_gate": "test_agent_run_deadline_abi.py",
+      "source_revision": null,
+      "source_origin": "new HIA implementation; original semantic source is frozen in fixtures/agent_run_deadline",
+      "source_git_blob": "38a6976f09a87fcf960e9857016111bd2e73666b",
+      "source_sha256": "dc9df89d6ed06c4361391f1af2740444fba5a4ba6a84362c58e40c9c091ac050"
+    },
+    {
+      "module": "prompt_lifecycle_revision",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/prompt_lifecycle_revision.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing non-test DurablePromptRegistry register_factor, admit_factor_final_use and register_realization_final_use APIs reach the original core next_revision before mutation. Existing retire_factor_final_use and revoke_factor_final_use APIs reach governed pure preflight after original authority checks. DurablePromptRegistry retains authority, locks, cloning and persistence. At a985 AgentdPromptPipelineOwner opens and reads the registry; neither ordinary nor governed daemon write routes are established. Feature forwarding is linkage, not daemon execution evidence.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-prompt-registry",
+          "path": "codex-rs/hepta-prompt-registry",
+          "link_feature": "prompt-lifecycle-revision"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-prompt-registry",
+              "path": "codex-rs/hepta-prompt-registry"
+            }
+          ],
+          "link_feature": "prompt-lifecycle-revision"
+        },
+        {
+          "package": "codex-hepta-intelligence",
+          "path": "codex-rs/hepta-intelligence",
+          "via": [
+            {
+              "package": "codex-hepta-prompt-registry",
+              "path": "codex-rs/hepta-prompt-registry"
+            }
+          ],
+          "link_feature": "prompt-lifecycle-revision"
+        }
+      ],
+      "raw_abi_gate": "test_prompt_lifecycle_revision_abi.py",
+      "source_git_blob": "38d8caba0d4c1cb0b6b0204bf768ae416097d1ab",
+      "source_sha256": "50a29a73a668742a52fcafcce345253c34c77a7be514bf812a04b7eeeb2eba14",
+      "authored_from_revision": "a9858fa6b02fef35553b98f3fa9eda5cd0aa4dd9"
+    },
+    {
+      "module": "agent_run_transition",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/agent_run_transition.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "AgentRunCoordinator::mark_dispatched and observe_terminal are called by AgentdState state_control request routes run_mark_dispatched and run_observe_terminal. The coordinator retains run-map lookup, identity validation, ownership and receipt construction; HIA decides the state transition and preserves original partial overflow mutations.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd"
+        }
+      ],
+      "raw_abi_gate": "test_agent_run_transition_abi.py",
+      "source_revision": null,
+      "source_origin": "new HIA implementation; exact original owner methods retained in fixtures/agent_run_transition using the existing full b976 deadline source fixture",
+      "source_git_blob": "16bb40414234c4ec2a4d0deadf353b9cf9a8a2d9",
+      "source_sha256": "9e5696c876e3303a241f3afa4795c4e1b6fe2dc6452481d6200d8d851c95ed42"
+    },
+    {
       "module": "learning_ledger_retrieval",
       "role": "current_opt_in_production",
       "production_protocol_superseded": false,
@@ -1522,6 +1871,112 @@
       "raw_abi_gate": "test_learning_ledger_retrieval_abi.py",
       "source_sha256": "f16590c084a56d919ad735c23fb628f23b0b5e01ec3f31fe135f914267cdfdd4",
       "source_git_blob": "d5e54ce60376682604845c5c941535d9258c601a"
+    },
+    {
+      "module": "neuron_plasticity",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/neuron_plasticity.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "accumulate_plasticity: bounded per-sample eligibility accumulation and mean, canonical validated parameter-group dot products, two-stage ties-even Q24 multiplication, group clipping and toward-zero global L1 projection. Existing host owns validation order, identities, all digests and DENY_ALL authority; Temporal-credit uses the independent neuron_temporal_credit module; the public real-time-credit shadow/library path reuses neuron_temporal_credit arithmetic without an active product caller.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-neuron",
+          "path": "codex-rs/hepta-neuron",
+          "link_feature": "neuron-plasticity"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-neuron",
+              "path": "codex-rs/hepta-neuron"
+            }
+          ],
+          "link_feature": "neuron-plasticity"
+        }
+      ],
+      "raw_abi_gate": "test_neuron_plasticity_abi.py",
+      "source_revision": null,
+      "source_git_blob": "d8ab5e0efa65afbc06f3fac2fcd44d7e5e49a3f5",
+      "source_sha256": "d21618a76bb6b30fa500154dd717107b3e133c41c3a1af49deafced0974c5293",
+      "authored_from_revision": "89c28748d90420bdc77b93e702e60c15a88e9930",
+      "abi_contract": "hia/neuron_plasticity.contract.json"
+    },
+    {
+      "module": "artifact_registry_decision",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/artifact_registry_decision.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "ArtifactRegistry append validation and is_eligible are reached by ArtifactOwnerHost stage_compatibility_registration and payload durability, plus pinned/selection/sensor-core registry readers. The public eligible_candidates API is covered but has only test/qualification callers at the authored revision. Original owner retains identity/idempotency admission, record limit, sequence/chain construction, event index, persistence, locks and transactions. HIA decides manifest/state validation and traverses the full predecessor table. Agentd feature forwarding is linkage; it does not claim an additional durable writer migration.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-learning-artifacts",
+          "path": "codex-rs/hepta-learning-artifacts",
+          "link_feature": "artifact-registry-decision"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-learning-artifacts",
+              "path": "codex-rs/hepta-learning-artifacts"
+            }
+          ],
+          "link_feature": "artifact-registry-decision"
+        }
+      ],
+      "raw_abi_gate": "test_artifact_registry_decision_abi.py",
+      "source_git_blob": "68692b48582936c306b972e7a23efc4785eb0e88",
+      "source_sha256": "94bfb734fe4ecfcbf6dd1fa91db2f6f03880913efac0d89ca314e13c6c1b890c",
+      "authored_from_revision": "669d503e4e398e62c90b3e594e25d625134ffbc5"
+    },
+    {
+      "module": "neuron_temporal_credit",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/neuron_temporal_credit.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "accumulate_temporal_credit_q24 and its frozen wrapper: complete lag power, four arm group projections, ties-even Q24 chain, feedback accumulation and final group/global projection. Rust retains original validation/error order, identities, canonical sorting, visibility counts, both digests and DENY_ALL. Actual signed ObjectiveStart -> objective_frozen_credit::propose caller requires the opt-in frozen-credit-preview Agentd feature. Default Agentd rejects supplied preview batches. This migration adds no owner attestation, writer, persistence, authorization or adoption. Additionally this module serves the existing real_time_credit public shadow/library API (Q48 decay, full-i64 reward/state arithmetic, due comparison and shared accumulator). No product caller of those real-time APIs exists in the audited tree; their role is library/shadow only, not the Agentd opt-in preview role above.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-neuron",
+          "path": "codex-rs/hepta-neuron",
+          "link_feature": "neuron-temporal-credit"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-neuron",
+              "path": "codex-rs/hepta-neuron"
+            }
+          ],
+          "link_feature": "neuron-temporal-credit"
+        }
+      ],
+      "raw_abi_gate": "test_neuron_temporal_credit_abi.py",
+      "source_revision": null,
+      "source_git_blob": "d7e45630c0585df2106767c3f0105cc51502880f",
+      "source_sha256": "389c41cea43b19fec5c21b5a16d0f1a728a29aaeaa2700fae2eb551bd051d4af",
+      "authored_from_revision": "55298f23ad3cb3d4215cc30f66c43553879dd6e9",
+      "abi_contract": "hia/neuron_temporal_credit.contract.json"
     }
   ],
   "platform_components": [

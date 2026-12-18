@@ -3624,8 +3624,13 @@ name = "codex-hepta-cognitive-store"
 version = "0.0.0"
 dependencies = [
  "codex-hepta-cognitive-types",
+ "codex-hepta-contracts",
  "codex-hepta-memory",
+ "codex-hepta-paths",
  "codex-hepta-types",
+ "pretty_assertions",
+ "tempfile",
+ "tokio",
 ]
 
 [[package]]
@@ -3855,6 +3860,7 @@ name = "codex-hepta-learning-artifacts"
 version = "0.0.0"
 dependencies = [
  "codex-hepta-types",
+ "codex-utils-hia-native",
  "ed25519-dalek",
  "pretty_assertions",
  "tempfile",
@@ -4159,8 +4165,10 @@ version = "0.0.0"
 dependencies = [
  "codex-hepta-contracts",
  "codex-hepta-types",
+ "codex-utils-hia-native",
  "codex-utils-path",
  "ed25519-dalek",
+ "pretty_assertions",
  "rustix 1.1.6",
  "serde",
  "serde_json",

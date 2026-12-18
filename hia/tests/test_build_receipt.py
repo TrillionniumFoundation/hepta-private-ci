@@ -10,6 +10,12 @@ import struct
 import subprocess
 import tempfile
 
+from native_producer_admission import fixture_inputs, native_mode
+from native_archive_admission import mutation_paths, selected as archive_selected
+from native_archive_mutations import rejected_cases as rejected_archive_cases
+from native_elf_naming_admission import selected as naming_selected
+from native_elf_naming_mutations import rejected_cases as rejected_naming_cases
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -56,7 +62,10 @@ def main():
                      *(f"{m}.link" for m in modules), *(f"{m}.namespaced.o" for m in modules),
                      *(f"libcodex_hia_{m}.a" for m in modules)]:
             inputs[native / name] = (artifacts / name).read_bytes()
+        extra = fixture_inputs(artifacts, fixture_hia, native)
+        inputs.update(extra)
         for path, raw in inputs.items():
+            path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(raw)
         helper = fixture_hia / "cargo_build.rs"
         driver = base / "helper.rs"
@@ -113,10 +122,10 @@ def main():
         for path in [fixture_hia / "build.py", helper, fixture_hia / "toolchain.json",
                      *(fixture_hia / f"{m}.hepta" for m in modules), native / "build.json",
                      native / f"{module}.namespaced.o", native / f"libcodex_hia_{module}.a",
-                     *(native / "bootstrap" / f"B{i}.image.bin" for i in (1, 2, 3))]:
+                     *(native / "bootstrap" / f"B{i}.image.bin" for i in (1, 2, 3)), *mutation_paths(extra, module)]:
             original = path.read_bytes()
             path.write_bytes(original + b"\n")
-            selected = path.stem if path.suffix == ".hepta" else module
+            selected = path.stem if path.suffix == ".hepta" and path.stem in modules else module
             run(f"changed-bytes-{path.name}", selected, False)
             path.write_bytes(original)
         for key, value in [("mode", "seed-only"), ("symbol", "f0"), ("object", "../other.o"),
@@ -133,6 +142,26 @@ def main():
             run(f"invalid-build-state-{key}", module, False)
             report_path.write_bytes(inputs[report_path])
             receipt.write_bytes(inputs[receipt])
+        if native_mode(json.loads(inputs[native / "build.json"])):
+            producer_path = native / "native-producer/producer-receipt.json"
+            report_path = native / "build.json"
+            for key, value in [("schema", "codex.hia.native-source-producer.v1"),
+                               ("status", "failed"), ("returncode", 18), ("seals", 0),
+                               ("budget_cpu_seconds", 11), ("runtime_python", True),
+                               ("compiler_sha256", "0" * 64)]:
+                producer = json.loads(inputs[producer_path]); producer[key] = value
+                producer_path.write_text(json.dumps(producer, indent=2) + "\n")
+                build = json.loads(inputs[report_path])
+                build["native_producer_receipt_sha256"] = digest(producer_path.read_bytes())
+                report_path.write_text(json.dumps(build, indent=2) + "\n")
+                update_field(receipt, "build_report_sha256", digest(report_path.read_bytes()))
+                run("rehashed-producer-" + key, module, False)
+                for path in (producer_path, report_path, receipt):
+                    path.write_bytes(inputs[path])
+        if archive_selected(json.loads(inputs[native / "build.json"])):
+            rejected_archive_cases(native, module, lambda label: run(label, module, False))
+        if naming_selected(json.loads(inputs[native / "build.json"])):
+            rejected_naming_cases(native, module, lambda label: run(label, module, False))
         for raw in [inputs[receipt] + b"extra=value\n", inputs[receipt].replace(b"\n", b"\r\n"),
                     inputs[receipt].replace(b"module=" + module.encode(), b"other=" + module.encode())]:
             receipt.write_bytes(raw)
