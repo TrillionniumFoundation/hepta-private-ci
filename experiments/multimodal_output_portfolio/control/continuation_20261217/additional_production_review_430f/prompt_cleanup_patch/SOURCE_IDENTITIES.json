@@ -1,0 +1,89 @@
+{
+  "schema": "hepta.prompt-clear-turn.minimal-candidate.v1",
+  "fixed_main": "430f7da79585611adc14e192c1c349aa822f37ee",
+  "research_preimage_verified": "aeea160d0d9070dc733fea2496d15cb8d928bbb7",
+  "sources": [
+    {
+      "path": "codex-rs/hepta-agentd/src/prompt_runtime.rs",
+      "preimage": {
+        "bytes": 49001,
+        "sha256": "ec001fa90f42f479732ec82946ccbca28a0a3ff697c0b3dd1b2203f957b9c3e8",
+        "git_blob": "c94b0503ffe74b12c832d635214bc3cc7cf88bb8"
+      },
+      "postimage": {
+        "bytes": 49555,
+        "sha256": "fe469f7ed7903f80f3ac48911d187cc75b6b5c451ec3c1e97d7008a9b88f0c9d",
+        "git_blob": "369042468d8c3dfb96b74e8376504775a7dd2f47"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/prompt_runtime_tests.rs",
+      "preimage": {
+        "bytes": 31251,
+        "sha256": "ecf70f4875a4cf1dbf6c783fdd170bb143985f59b62228c0e92365866e42975c",
+        "git_blob": "e47c02a692de23d56e4c60cf44190dc1d71a53d3"
+      },
+      "postimage": {
+        "bytes": 34974,
+        "sha256": "fc8fc88da3a429d77d316e30269db74591803411d460a9ceb1160196d94341a0",
+        "git_blob": "82611aacf804db6a82cb8cf215550054a75f689f"
+      }
+    }
+  ],
+  "diff_added": 94,
+  "diff_removed": 2,
+  "exact_replacements": [
+    {
+      "label": "cleanup-contract",
+      "old": "    /// Explicit cleanup for aborted turns is permitted only when no provider\n    /// attempt is unresolved. Unknown possible dispatch must be reconciled.\n",
+      "new": "    /// Clear an undispatched staged turn. Unknown provider attempts require\n    /// reconciliation and return `IndeterminatePending`. Resolved non-final\n    /// attempts retain their stage for retry and return `StageConflict`.\n    /// Final terminal observations already release their staged attachment.\n"
+    },
+    {
+      "label": "retain-required-nonfinal-stage",
+      "old": "            if has_unresolved_dispatch(state, &key) {\n                return Err(AgentdPromptRuntimeError::IndeterminatePending);\n            }\n            Ok(state.staged.remove(&key).is_some())\n",
+      "new": "            if has_unresolved_dispatch(state, &key) {\n                return Err(AgentdPromptRuntimeError::IndeterminatePending);\n            }\n            if state\n                .dispatch_records\n                .values()\n                .any(|record| dispatch_key(record) == key)\n                && !state.terminal_records.values().any(|record| {\n                    terminal_key(record) == key && terminal_clears_stage(record)\n                })\n            {\n                return Err(AgentdPromptRuntimeError::StageConflict);\n            }\n            Ok(state.staged.remove(&key).is_some())\n"
+    }
+  ],
+  "original_tests_prefix_unchanged": true,
+  "appended_test_lines": 80,
+  "files": {
+    "core": {
+      "git_blob": "369042468d8c3dfb96b74e8376504775a7dd2f47",
+      "bytes": 49555,
+      "sha256": "fe469f7ed7903f80f3ac48911d187cc75b6b5c451ec3c1e97d7008a9b88f0c9d",
+      "lines": 1333
+    },
+    "tests": {
+      "git_blob": "82611aacf804db6a82cb8cf215550054a75f689f",
+      "bytes": 34974,
+      "sha256": "fc8fc88da3a429d77d316e30269db74591803411d460a9ceb1160196d94341a0",
+      "lines": 894
+    },
+    "patch": {
+      "git_blob": "c0ff2c708e79820bd0617b4e1fda0fefcdcac2a6",
+      "bytes": 5403,
+      "sha256": "63ddd2df2c72b61637bdde25472243a533641365b40eac0e6dbfa9e69718a3e9",
+      "lines": 118
+    },
+    "contract": {
+      "git_blob": "97b36c13f20ecceb95ac152cddce647cebe87469",
+      "bytes": 3008,
+      "sha256": "84537c4fc5b6935a97c9783103df197a7f3b7848e3872125beb2adf78bb2b6ba",
+      "lines": 36
+    }
+  },
+  "execution": {
+    "ast": false,
+    "compile": false,
+    "test": false,
+    "format": false,
+    "H": false,
+    "ref": false
+  },
+  "independent_patch_peer": {
+    "git_blob": "69a56b3f30f45dac007d06262308fecd4159d983",
+    "bytes": 3498,
+    "sha256": "dce00bbd0bf32c1da9e58eec29b5adbf2974d90ff083f4795e4f9212c593a8bc",
+    "lines": 37
+  }
+}

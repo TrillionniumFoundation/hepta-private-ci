@@ -1,0 +1,19 @@
+--- a/.github/workflows/hia-formal.yml
++++ b/.github/workflows/hia-formal.yml
+@@ -18,7 +18,7 @@
+           set -eu
+           sudo apt-get update
+           sudo apt-get install -y binutils zstd
+-          python -m pip install z3-solver==4.15.4.0
++          python -m pip install z3-solver==4.15.4.0 jsonschema==4.26.0
+           python -B tools/install_hia_proof_checker.py --destination "$RUNNER_TEMP/hia-proof-checker"
+       - name: Replay every retained abstract model and its axiom dependencies
+         env:
+@@ -149,7 +149,6 @@
+           HEPTA_HIA_ARM64_AGENT_PROOF_EVIDENCE: ${{ runner.temp }}/hia-arm64-agent-object-proof
+         run: |
+           set -eu
+-          python -m pip install jsonschema==4.26.0
+           mkdir "$HEPTA_HIA_ARM64_AGENT_PROOF_EVIDENCE"
+           python -B tools/run_hia_unittest_gate.py tests.test_hia_agent_arm64_object_proof
+       - name: Explicit Agent scalar-call proof replay, evaluation and adoption

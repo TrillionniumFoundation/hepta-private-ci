@@ -1,0 +1,211 @@
+name: HIA formal and final machine bytes
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  formal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Install pinned verification prerequisites
+        run: |
+          set -eu
+          sudo apt-get update
+          sudo apt-get install -y binutils zstd
+          python -m pip install z3-solver==4.15.4.0 jsonschema==4.26.0
+          python -B tools/install_hia_proof_checker.py --destination "$RUNNER_TEMP/hia-proof-checker"
+      - name: Replay every retained abstract model and its axiom dependencies
+        env:
+          HIA_EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          python -B tools/qualify_hia_formal_inventory.py \
+            --expected-head "$HIA_EXPECTED_HEAD" \
+            --lean "$RUNNER_TEMP/hia-proof-checker/lean-4.19.0-linux/bin/lean" \
+            --output-directory "$RUNNER_TEMP/hia-formal-inventory"
+      - name: Replay original actual-Core and initialization mutation gates
+        run: |
+          set -eu
+          for profile in selected_formal register_safety initialization_prefix; do
+            python -B "tools/qualify_hia_$profile.py" \
+              --lean "$RUNNER_TEMP/hia-proof-checker/lean-4.19.0-linux/bin/lean" \
+              --output-directory "$RUNNER_TEMP/hia-$profile"
+          done
+      - name: Replay actual accepted-Core borrow checker traces
+        env:
+          HIA_EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -eu
+          python -B tools/run_hia_unittest_gate.py tests.test_hia_capability_trace
+          python -B tools/qualify_hia_capability_trace.py \
+            --expected-head "$HIA_EXPECTED_HEAD" \
+            --lean "$RUNNER_TEMP/hia-proof-checker/lean-4.19.0-linux/bin/lean" \
+            --output-directory "$RUNNER_TEMP/hia-actual-borrow-traces"
+      - name: Replay actual CFG joins and loop-back borrow states
+        env:
+          HIA_EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -eu
+          python -B tools/run_hia_unittest_gate.py tests.test_hia_capability_cfg_trace
+          python -B tools/qualify_hia_capability_cfg_trace.py \
+            --expected-head "$HIA_EXPECTED_HEAD" \
+            --lean "$RUNNER_TEMP/hia-proof-checker/lean-4.19.0-linux/bin/lean" \
+            --output-directory "$RUNNER_TEMP/hia-actual-cfg-borrow-traces"
+      - name: Replay actual v8 call contexts and returned loans
+        env:
+          HIA_EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -eu
+          python -B tools/run_hia_unittest_gate.py tests.test_hia_capability_call_trace
+          python -B tools/qualify_hia_capability_call_trace.py \
+            --expected-head "$HIA_EXPECTED_HEAD" \
+            --lean "$RUNNER_TEMP/hia-proof-checker/lean-4.19.0-linux/bin/lean" \
+            --output-directory "$RUNNER_TEMP/hia-actual-call-borrow-traces"
+      - name: Compose actual returned-loan calls with cyclic caller CFG invariants
+        env:
+          HIA_EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -eu
+          python -B tools/run_hia_unittest_gate.py tests.test_hia_capability_call_cfg_trace
+          python -B tools/qualify_hia_capability_call_cfg_trace.py \
+            --expected-head "$HIA_EXPECTED_HEAD" \
+            --lean "$RUNNER_TEMP/hia-proof-checker/lean-4.19.0-linux/bin/lean" \
+            --output-directory "$RUNNER_TEMP/hia-actual-call-cfg-borrow-traces"
+      - name: Explicit v8 leaf projection with original-input counterexample replay
+        run: python -B tools/run_hia_unittest_gate.py tests.test_hia_v8_leaf_translation.V8LeafSmtTests
+      - name: Verify exact final machine bytes and fail-closed proof controls
+        run: >-
+          python -B tools/run_hia_unittest_gate.py
+          tests.test_hia_formal_inventory
+          tests.test_hia_safe_core
+          tests.test_hia_safe_core_artifact
+          tests.test_hia_proof_source_inventory
+          tests.test_hia_safe_core_loader_contract
+          tests.test_hia_safe_core_unsigned_casts
+          tests.test_hia_safe_core_cmovne
+          tests.test_hia_safe_core_loaded
+          tests.test_hia_scalar_leaf
+          tests.test_hia_scalar_leaf_immediates
+          tests.test_hia_selfhost_scalar_shared
+      - name: Explicit v9 borrowed word-memory supplied-ELF semantics
+        env:
+          HIA_SAFE_CORE_WORD_EVIDENCE: ${{ runner.temp }}/hia-safe-core-word-memory
+        run: python -B tools/run_hia_unittest_gate.py tests.test_hia_safe_core_word_memory
+      - name: Explicit acyclic scalar-call supplied-ELF semantics
+        env:
+          HIA_SAFE_CORE_CALL_EVIDENCE: ${{ runner.temp }}/hia-safe-core-scalar-calls
+        run: python -B tools/run_hia_unittest_gate.py tests.test_hia_safe_core_calls
+      - name: Check actual HIA source scalar-call objects with independent model obligations
+        env:
+          HIA_SOURCE_CALL_EVIDENCE: ${{ runner.temp }}/hia-source-scalar-calls/originals
+          HIA_SOURCE_STATIC_CALL_EVIDENCE: ${{ runner.temp }}/hia-source-scalar-calls/static-originals
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/hia-source-scalar-calls"
+          python -B tools/run_hia_unittest_gate.py tests.test_hia_source_scalar_calls \
+            2>&1 | tee "$RUNNER_TEMP/hia-source-scalar-calls/controls.log"
+      - name: Check explicit HIA source u32 calls and narrow arithmetic semantics
+        env:
+          HIA_SOURCE_U32_CALL_EVIDENCE: ${{ runner.temp }}/hia-source-u32-calls/originals
+          HIA_SOURCE_U32_ARITHMETIC_EVIDENCE: ${{ runner.temp }}/hia-source-u32-calls/arithmetic-symbolic
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/hia-source-u32-calls"
+          python -B tools/run_hia_unittest_gate.py tests.test_hia_source_u32_calls tests.test_hia_selfhost_u32_move \
+            2>&1 | tee "$RUNNER_TEMP/hia-source-u32-calls/controls.log"
+          python -B tools/qualify_hia_source_u32_arithmetic.py --native \
+            --output "$RUNNER_TEMP/hia-source-u32-calls/arithmetic-native"
+      - name: Prove changed Core and observe HIA-source shared calls
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/hia-source-loaded-and-equivalence"
+          python -B tools/run_hia_unittest_gate.py tests.test_hia_scalar_call_semantic_acceptance tests.test_hia_scalar_call_equivalence tests.test_hia_source_scalar_calls_loaded \
+            2>&1 | tee "$RUNNER_TEMP/hia-source-loaded-and-equivalence/controls.log"
+      - name: Connect original scalar-call model checks to exact live executable bytes
+        env:
+          HIA_EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/hia-scalar-calls-loaded-controls"
+          python -B tools/run_hia_unittest_gate.py tests.test_hia_scalar_calls_loaded \
+            2>&1 | tee "$RUNNER_TEMP/hia-scalar-calls-loaded-controls/test.log"
+          python -B tools/qualify_hia_scalar_calls_loaded.py \
+            --expected-head "$HIA_EXPECTED_HEAD" \
+            --output "$RUNNER_TEMP/hia-scalar-calls-loaded"
+      - name: Independent supplied ARM64 scalar object semantics without execution
+        env:
+          HEPTA_HIA_ARM64_VALIDATION_EVIDENCE: ${{ runner.temp }}/hia-arm64-object-validation
+        run: |
+          set -eu
+          mkdir "$HEPTA_HIA_ARM64_VALIDATION_EVIDENCE"
+          python -B tools/run_hia_unittest_gate.py tests.test_hia_arm64_object_validation tests.test_hia_arm64_pie_validation.Arm64PieSmtTests
+      - name: Explicit Agent ARM64 proof through the actual bounded public CLI
+        env:
+          HEPTA_HIA_ARM64_AGENT_PROOF_EVIDENCE: ${{ runner.temp }}/hia-arm64-agent-object-proof
+        run: |
+          set -eu
+          mkdir "$HEPTA_HIA_ARM64_AGENT_PROOF_EVIDENCE"
+          python -B tools/run_hia_unittest_gate.py tests.test_hia_agent_arm64_object_proof
+      - name: Explicit Agent scalar-call proof replay, evaluation and adoption
+        env:
+          HIA_AGENT_SCALAR_CALL_EVIDENCE: ${{ runner.temp }}/hia-agent-scalar-calls
+        run: |
+          set -euo pipefail
+          mkdir "$HIA_AGENT_SCALAR_CALL_EVIDENCE"
+          python -B tools/run_hia_unittest_gate.py tests.test_hia_agent_scalar_call_proof \
+            2>&1 | tee "$HIA_AGENT_SCALAR_CALL_EVIDENCE/test.log"
+      - name: Exercise explicit scalar-call proof, RX and actual Worker execution
+        env:
+          HIA_EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+          HIA_SCALAR_CALL_CONTROL_EVIDENCE: ${{ runner.temp }}/hia-agent-scalar-call-execution/controls-originals
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/hia-agent-scalar-call-execution"
+          python -B tools/run_hia_unittest_gate.py tests.test_hia_agent_scalar_call_execution tests.test_hia_agent_execution_request_binding.ExecutionRequestBindingSourceTests \
+            2>&1 | tee "$RUNNER_TEMP/hia-agent-scalar-call-execution/controls.log"
+          for case in repeated depth4; do
+            python -B tools/qualify_hia_agent_scalar_call_execution.py \
+              --expected-head "$HIA_EXPECTED_HEAD" --case "$case" \
+              --output "$RUNNER_TEMP/hia-agent-scalar-call-execution/$case"
+          done
+      - name: Bind fresh model checks to actual loaded executable bytes
+        env:
+          HIA_EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: >-
+          python -B tools/qualify_hia_safe_core_loaded.py
+          --expected-head "$HIA_EXPECTED_HEAD"
+          --output "$RUNNER_TEMP/hia-safe-core-loaded"
+      - name: Retain exact-head positive and negative proof evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hia-formal-${{ github.event.pull_request.head.sha || github.sha }}-${{ github.run_attempt }}
+          if-no-files-found: error
+          retention-days: 7
+          path: |
+            ${{ runner.temp }}/hia-formal-inventory/
+            ${{ runner.temp }}/hia-selected_formal/
+            ${{ runner.temp }}/hia-register_safety/
+            ${{ runner.temp }}/hia-initialization_prefix/
+            ${{ runner.temp }}/hia-actual-borrow-traces/
+            ${{ runner.temp }}/hia-actual-cfg-borrow-traces/
+            ${{ runner.temp }}/hia-actual-call-borrow-traces/
+            ${{ runner.temp }}/hia-actual-call-cfg-borrow-traces/
+            ${{ runner.temp }}/hia-proof-checker/installation.json
+            ${{ runner.temp }}/hia-safe-core-loaded/
+            ${{ runner.temp }}/hia-scalar-calls-loaded/
+            ${{ runner.temp }}/hia-scalar-calls-loaded-controls/
+            ${{ runner.temp }}/hia-safe-core-word-memory/
+            ${{ runner.temp }}/hia-safe-core-scalar-calls/
+            ${{ runner.temp }}/hia-source-scalar-calls/
+            ${{ runner.temp }}/hia-source-loaded-and-equivalence/
+            ${{ runner.temp }}/hia-source-u32-calls/
+            ${{ runner.temp }}/hia-arm64-object-validation/
+            ${{ runner.temp }}/hia-arm64-agent-object-proof/
+            ${{ runner.temp }}/hia-agent-scalar-calls/
+            ${{ runner.temp }}/hia-agent-scalar-call-execution/
