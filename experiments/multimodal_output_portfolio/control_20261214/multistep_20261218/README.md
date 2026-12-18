@@ -9,6 +9,11 @@ Read [AUDIT_AND_DESIGN_ZH.md](AUDIT_AND_DESIGN_ZH.md) for repository findings an
 the multimodal design, [DERIVATION.md](DERIVATION.md) for the exact profile, and
 [RESULT_ANALYSIS.md](RESULT_ANALYSIS.md) for all six runs and adverse outcomes.
 
+The updated [CURRENT_DELIVERY_ZH.md](CURRENT_DELIVERY_ZH.md) joins the frozen
+experiment, continuous and first-passage derivations, standalone actor, native
+HIA integration, real-prefix execution observations, and remaining system gates.
+See [FINAL_EXECUTION_STATUS.json](FINAL_EXECUTION_STATUS.json) for dated status.
+
 ## Reproduce
 
 The recorded POSIX CPU run used Python 3.12 and NumPy 2.3.5. The scientific runner

@@ -1,0 +1,79 @@
+{
+  "schema": "hepta.ndu.exact-format-summary.v1",
+  "scope_statement": "All committed changed paths at each head were physically materialized, and formatter.changed_paths returned exactly those paths. The unchanged pinned repository formatter selected no formatter owner for these experiment paths or the added workflow YAML. just fmt exited zero; this is not a Ruff, Rustfmt, or Prettier verification. Frozen bytes and worktree status remained unchanged.",
+  "toolchain": {
+    "official_release_url": "https://github.com/casey/just/releases/download/1.59.0/just-1.59.0-x86_64-unknown-linux-musl.tar.gz",
+    "archive_sha256": "409044617b6f06517c1035e55ca38c8c856ff8b650e41bc2aa1ef82d5903a23e",
+    "archive_size": 2572537,
+    "binary_sha256": "50cd9b4a47c26a2570a0cca1bf86a106290b1cd35b131630696f63b9fbd1400d",
+    "version": "just 1.59.0",
+    "installation_path": "/workspace/scratch/81f07e346b54/tools_81f0/just",
+    "scope": "task-local executable only; no global PATH or installation configuration changed"
+  },
+  "evidence": {
+    "file": "exact_format_complete_receipts.json.gz",
+    "gzip_bytes": 15490,
+    "gzip_sha256": "357b725a396f9429e0a781e473f21bc29afca9fed02cff132f0e644d4cbebe66",
+    "decoded_json_bytes": 146032,
+    "decoded_json_sha256": "c018189883bbbeaa3917587bf3e2732887e3bc4c76d50bb7eb23c5708b7e997e"
+  },
+  "runs": [
+    {
+      "label": "natural36",
+      "head": "e9c25fed81c562b20283d3cc1295d4d5da8088f3",
+      "base": "1623d7d57460810f42101669b00e70ed435f0f16",
+      "materialized_changed_files": 5,
+      "formatter_groups": [],
+      "command": [
+        "/workspace/scratch/81f07e346b54/tools_81f0/just",
+        "fmt",
+        "--base",
+        "1623d7d57460810f42101669b00e70ed435f0f16"
+      ],
+      "cwd": "/workspace/scratch/81f07e346b54/format_natural36_81f0/codex-rs",
+      "exit_code": 0,
+      "stdout": "No changed files need formatting. Use --all for a full repository check.\n",
+      "stderr": "",
+      "all_materialized_changed_bytes_unchanged": true,
+      "finished_utc": "2026-12-18T08:07:53.062424+00:00"
+    },
+    {
+      "label": "ndu2175",
+      "head": "217540bc85c6a18832aa1d296b5ca410c1d9869f",
+      "base": "5afd2fe925a9c8adcd8b3fb5d472fd6b39439caa",
+      "materialized_changed_files": 43,
+      "formatter_groups": [],
+      "command": [
+        "/workspace/scratch/81f07e346b54/tools_81f0/just",
+        "fmt",
+        "--base",
+        "5afd2fe925a9c8adcd8b3fb5d472fd6b39439caa"
+      ],
+      "cwd": "/workspace/scratch/81f07e346b54/format_ndu2175_81f0/codex-rs",
+      "exit_code": 0,
+      "stdout": "No changed files need formatting. Use --all for a full repository check.\n",
+      "stderr": "",
+      "all_materialized_changed_bytes_unchanged": true,
+      "finished_utc": "2026-12-18T08:08:03.978682+00:00"
+    },
+    {
+      "label": "controlled93",
+      "head": "93e1c9e2f34b40cc4a6044fd46f8976c2cf5f2ed",
+      "base": "1623d7d57460810f42101669b00e70ed435f0f16",
+      "materialized_changed_files": 86,
+      "formatter_groups": [],
+      "command": [
+        "/workspace/scratch/81f07e346b54/tools_81f0/just",
+        "fmt",
+        "--base",
+        "1623d7d57460810f42101669b00e70ed435f0f16"
+      ],
+      "cwd": "/workspace/scratch/81f07e346b54/format_controlled93_81f0/codex-rs",
+      "exit_code": 0,
+      "stdout": "No changed files need formatting. Use --all for a full repository check.\n",
+      "stderr": "",
+      "all_materialized_changed_bytes_unchanged": true,
+      "finished_utc": "2026-12-18T08:07:35.991941+00:00"
+    }
+  ]
+}
