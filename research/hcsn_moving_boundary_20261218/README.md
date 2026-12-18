@@ -127,6 +127,7 @@ The following artifacts retain separate source identities and experimental scope
 | Component | Description and evidence |
 |---|---|
 | Repository audit | [Pinned main inventory and research frontier review](audit/REPOSITORY_AUDIT_ZH.md) |
+| Subsequent main changes | [Complete endpoint tree audit through 009f2025](audit/MAIN_DELTA_20261218_ZH.md) |
 | Original He–Xiong model | [Equations, barrier, numerical reference and interpretation](audit/HX_MATHEMATICAL_REVIEW.md) |
 | Passage and gradients | [69-case qualification](results/numeric_v2.json), including rejected coarse grids |
 | Observed-label learning | [Three datasets and full results](results/learning_v1/summary.json), [independent audit](audit/learning_v1_review/LEARNING_FINAL_REVIEW.md) |
@@ -135,6 +136,7 @@ The following artifacts retain separate source identities and experimental scope
 | Correlated boundary | [Joint Gaussian reduction and independent simulation](JOINT_GAUSSIAN_ZH.md) |
 | Repeated events | [Calendar-time renewal specification](REFRACTORY_RENEWAL_CLOSURE.md), [forward qualification retaining every refinement failure](renewal_validation/RESULTS_ZH.md), [first-order VJP and one Torch update](renewal_vjp/RESULTS_ZH.md) |
 | Smooth feedback oscillations | [Two-state supercritical Hopf existence theorem, with explicit scope](TWO_STATE_HOPF_THEORY_ZH.md) |
+| Encoder expressivity | [Positive-margin approximation and explicit conditioning limits](POSITIVE_MARGIN_APPROXIMATION_ZH.md) |
 | Boundary-slope changes | [Cusp correction theory](renewal_cusp/THEORY_ZH.md), [retained first-run failures](renewal_cusp/RESULTS_ZH.md), [six-grid refinement qualification](renewal_cusp/REFINEMENT_V2_ZH.md) |
 | Corrected renewal gradients | [Full beta-chain VJP, 104 coordinate comparisons and one update](renewal_cusp_vjp/RESULTS_ZH.md), [independent static review](audit/renewal_cusp_vjp_review/REVIEW_ZH.md) |
 | Direct calibration | [Scalar inverse problem, fresh 272-attempt run and failure analysis](calibration/RESULTS_ZH.md) |
