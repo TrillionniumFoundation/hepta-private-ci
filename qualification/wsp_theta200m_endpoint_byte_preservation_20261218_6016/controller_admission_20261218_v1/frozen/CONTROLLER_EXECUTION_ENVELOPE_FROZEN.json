@@ -1,0 +1,113 @@
+{
+  "actual_controller_calls": 0,
+  "admission_required_before_page_RPC": true,
+  "argv_prefix": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=5s",
+    "60s",
+    "/usr/bin/prlimit",
+    "--cpu=30:35",
+    "--as=536870912:536870912",
+    "--nofile=64:64",
+    "--",
+    "/usr/bin/taskset",
+    "--cpu-list",
+    "0",
+    "/usr/bin/python3.13",
+    "-I",
+    "-S"
+  ],
+  "available_affinity_observed": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "controller_source_sha256": "fa4acef45096f350b473356cef6075323c1c270cd9dcb3db1a5ef3db931dc9d3",
+  "independent_original_ASCII_SHA256_source_sha256": "392f5d460a6c6a559699fad08f891f1f668a53f2b67975fd02d4f34cd30a828b",
+  "network_limits": {
+    "max_concurrent_distinct_batches": 2,
+    "receiver_failure_or_unknown_stops_immediately": true,
+    "same_batch_concurrent_attempts": false,
+    "stop_new_reads_after_consecutive_failures": 3
+  },
+  "original_text_hash_rule": "Freeze exact ASCII envelope filename, byte extent and independently computed V8 SHA256 before segment0; compare Python final whole-file readback SHA256 to that frozen original identity.",
+  "receiver_bootstrap_source_sha256": "64590224993e4a041351005e805af1a53769d1ffa39b0ecdeb0b603cf1609dbc",
+  "rpc_persistence_source_sha256": "5452ed33e26939f593d35f483af8d8e0cfc43d09a4626d6c5ef591a12a9936bc",
+  "schema": "hepta.theta-controller.local-invocation-envelope.v1",
+  "science_authorization": "None introduced: original already-completed artifact preservation only.",
+  "scope": [
+    "Outer controller only: CPUsoft30/hard35,AS512MiB,onecore; reviewed receiver child lowers its own caps to10CPU/256MiB.",
+    "timeout sendsTERM after60seconds andKILL5seconds later. No preexec_fn, no process ID target, no global quota or policy change.",
+    "No FSIZE cap: existing158747076-byte partial legitimately receives high-offset pwrite.",
+    "Each request/response is completely persisted before controller checks. Two nonoverlapping network batches maximum; no samebatch parallelattempt; transport failures stop new scheduling after3consecutive; receiverunknown/failure stops immediately.",
+    "This record is preparation only. Exact reviewed controller and bootstrap pins, actual admission/hash and each immutable invocation request must be frozen before dispatch.",
+    "No model,optimizer,source-copy or finalZIPverifier is started by this preparation."
+  ],
+  "selected_affinity_cpu": 0,
+  "source_pins": [
+    {
+      "bytes": 42325,
+      "path": "/tmp/wsp601614-theta-endpoint-batch-transport-preparation-20261218-v1/controller_input_gate.py",
+      "sha256": "fa4acef45096f350b473356cef6075323c1c270cd9dcb3db1a5ef3db931dc9d3"
+    },
+    {
+      "bytes": 10736,
+      "path": "/tmp/wsp601614-theta-endpoint-batch-transport-preparation-20261218-v1/controller_receiver_bootstrap.py",
+      "sha256": "64590224993e4a041351005e805af1a53769d1ffa39b0ecdeb0b603cf1609dbc"
+    },
+    {
+      "bytes": 3012,
+      "path": "/tmp/wsp601614-theta-endpoint-batch-transport-preparation-20261218-v1/persist_rpc_envelope.py",
+      "sha256": "5452ed33e26939f593d35f483af8d8e0cfc43d09a4626d6c5ef591a12a9936bc"
+    },
+    {
+      "bytes": 2640,
+      "path": "/tmp/wsp601614-theta-endpoint-batch-transport-preparation-20261218-v1/sha256_ascii.js",
+      "sha256": "392f5d460a6c6a559699fad08f891f1f668a53f2b67975fd02d4f34cd30a828b"
+    },
+    {
+      "bytes": 5042,
+      "path": "/tmp/wsp601614-theta-endpoint-batch-transport-preparation-20261218-v1/PROTOCOL_FROZEN.json",
+      "sha256": "157db887d7d4f1238d5709d9a2b9f7d23fb38196a6380cee0491bb3dfec8e989"
+    },
+    {
+      "bytes": 6871,
+      "path": "/tmp/wsp601614-theta-endpoint-batch-transport-preparation-20261218-v1/HIA_CONTROLLER_COMPLETE_STATIC_REVIEW_V3.json",
+      "sha256": "8b7f2adf3a700c3279036032d829d6788fab51e0539eee7577ab8340483324cb"
+    }
+  ],
+  "state": "FROZEN_FOR_ORIGINAL_ARCHIVE_BYTE_PRESERVATION",
+  "utilities": [
+    {
+      "bytes": 47984,
+      "requested_path": "/usr/bin/timeout",
+      "resolved_path": "/usr/bin/timeout",
+      "sha256": "6ca1891dfc0b05d7680770c2884c0391b92467c7bb6500a5c84677e6481739f1"
+    },
+    {
+      "bytes": 43928,
+      "requested_path": "/usr/bin/prlimit",
+      "resolved_path": "/usr/bin/prlimit",
+      "sha256": "06275e616ca2b721482aeb564260489be3fdc6d5f86836b4a78e96485845f060"
+    },
+    {
+      "bytes": 67976,
+      "requested_path": "/usr/bin/taskset",
+      "resolved_path": "/usr/bin/taskset",
+      "sha256": "0c34de807bc9c617406360836fca2c7505eb86ede4df5a34854bde6eeddad9f3"
+    },
+    {
+      "bytes": 6832784,
+      "requested_path": "/usr/bin/python3.13",
+      "resolved_path": "/usr/bin/python3.13",
+      "sha256": "889c603f0d17cb54060951bcf4c4f9b8c9ebd9e52b392c70209bbb9755d797d9"
+    }
+  ]
+}

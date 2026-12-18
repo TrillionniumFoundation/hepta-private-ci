@@ -1,0 +1,78 @@
+{
+  "actual_h_request": {
+    "host": "ai395",
+    "max_file_bytes": 42000,
+    "max_response_bytes": 262144,
+    "paths": [
+      "/home/qq/.local/state/hepta-research/wsp601614-theta200m-20261218-v1/archives_reproduction_v1/batched_transport_v1/pages/chunk_000044_half_0.json",
+      "/home/qq/.local/state/hepta-research/wsp601614-theta200m-20261218-v1/archives_reproduction_v1/batched_transport_v1/pages/chunk_000044_half_1.json",
+      "/home/qq/.local/state/hepta-research/wsp601614-theta200m-20261218-v1/archives_reproduction_v1/batched_transport_v1/pages/chunk_000066_half_0.json",
+      "/home/qq/.local/state/hepta-research/wsp601614-theta200m-20261218-v1/archives_reproduction_v1/batched_transport_v1/pages/chunk_000066_half_1.json",
+      "/home/qq/.local/state/hepta-research/wsp601614-theta200m-20261218-v1/archives_reproduction_v1/batched_transport_v1/pages/chunk_000087_half_0.json",
+      "/home/qq/.local/state/hepta-research/wsp601614-theta200m-20261218-v1/archives_reproduction_v1/batched_transport_v1/pages/chunk_000087_half_1.json"
+    ]
+  },
+  "actual_returned_tool_object": {
+    "content": [
+      {
+        "text": "multi-file read could not complete; verify configured read roots, regular single-link files, strict UTF-8 and byte budgets",
+        "type": "text"
+      }
+    ],
+    "isError": true,
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    }
+  },
+  "actual_state": {
+    "actual_tool_exception": null,
+    "attempt": 1,
+    "batch_id": "70484a960d0a4a4534f6fcdb876f5587e01bf256863a8e755281480e752e4b1e",
+    "batch_index": 0,
+    "envelope": {
+      "admission_sha256": "f27bc18a604c108f1d3ec0bd61abdbaa1b385e16e6f2e1ad71ec642ef4431cc5",
+      "attempt": 1,
+      "batch_index": 0,
+      "bytes": 1335,
+      "name": "batch_0000_attempt_0001.json",
+      "path": "/tmp/wsp601614-theta-archive-recovery-20261218-v2/endpoints_transfer/batch_transport_v1/rpc_payloads/batch_0000_attempt_0001.json",
+      "response_observed_utc": "2026-12-18T22:32:58.039Z",
+      "schema": "hepta.theta-original-rpc-envelope.pin.v1",
+      "serialization": "ASCII outer JSON, preserving original response_json string value",
+      "sha256": "f28e2281621df9d49a4df17840557616083fa8ed16754062acda68b4cef5537c",
+      "transport_exception": null
+    },
+    "new_Actor": 0,
+    "new_DP": 0,
+    "new_model": 0,
+    "new_optimizer": 0,
+    "receiver_invocations": 0,
+    "response_observed_utc": "2026-12-18T22:32:58.039Z",
+    "schema": "hepta.theta-sidecar-batch-controller.actual.v1",
+    "stage": "transport_failed_without_receiver",
+    "token": "batch_0000_attempt_0001",
+    "transport_failure": true
+  },
+  "result": {
+    "attempt": 1,
+    "batch_index": 0,
+    "envelope": {
+      "admission_sha256": "f27bc18a604c108f1d3ec0bd61abdbaa1b385e16e6f2e1ad71ec642ef4431cc5",
+      "attempt": 1,
+      "batch_index": 0,
+      "bytes": 1335,
+      "name": "batch_0000_attempt_0001.json",
+      "path": "/tmp/wsp601614-theta-archive-recovery-20261218-v2/endpoints_transfer/batch_transport_v1/rpc_payloads/batch_0000_attempt_0001.json",
+      "response_observed_utc": "2026-12-18T22:32:58.039Z",
+      "schema": "hepta.theta-original-rpc-envelope.pin.v1",
+      "serialization": "ASCII outer JSON, preserving original response_json string value",
+      "sha256": "f28e2281621df9d49a4df17840557616083fa8ed16754062acda68b4cef5537c",
+      "transport_exception": null
+    },
+    "receiver_invocations": 0,
+    "terminal": true,
+    "transport_failure": true
+  },
+  "schema": "hepta.theta-first-sidecar-read.observation.v1",
+  "scope": "Exact returned objects and source-defined serialization retained. New observation record, not a claimed byte copy of an unavailable local scheduler record."
+}

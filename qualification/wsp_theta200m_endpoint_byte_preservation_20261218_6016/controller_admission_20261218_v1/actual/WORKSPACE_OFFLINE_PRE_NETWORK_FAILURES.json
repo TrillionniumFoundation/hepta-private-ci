@@ -1,0 +1,61 @@
+{
+  "actual_receiver_calls_in_this_wave": 0,
+  "actual_sidecar_h_calls_in_this_wave": 0,
+  "corrected_preliminary_comment": "Earlier two in-flight reads meant scheduled orchestration attempts. Terminal evidence places both before any remote data read.",
+  "halt_new_requests": true,
+  "new_Actor": 0,
+  "new_DP": 0,
+  "new_model": 0,
+  "new_optimizer": 0,
+  "observations": [
+    {
+      "attempt": 2,
+      "controller_exec_present": false,
+      "failure_persistence_error": "exec_command failed: CreateProcess { message: \"Io(Custom { kind: Other, error: \\\"failed to query exec-server capabilities: exec-server connection attempt failed: failed to connect to exec-server websocket `wss://10-225-16-25-3ed89dc3a3fe40adb4cf2d58c394f5bd-20376.gateway.applied-caas62.internal.api.openai.org/`: HTTP error: 502 Bad Gateway\\\" })\" }",
+      "index": 0,
+      "persistence_segments_present": false,
+      "request_store_present": false,
+      "response_store_present": false,
+      "state": {
+        "attempt": 2,
+        "batch_id": "70484a960d0a4a4534f6fcdb876f5587e01bf256863a8e755281480e752e4b1e",
+        "batch_index": 0,
+        "error": "exec_command failed: CreateProcess { message: \"Rejected(\\\"Failed to create unified exec process: exec-server transport disconnected; failed to resume exec-server session: recovery timed out after 45s\\\")\" }",
+        "halt_new_requests": true,
+        "new_Actor": 0,
+        "new_DP": 0,
+        "new_model": 0,
+        "new_optimizer": 0,
+        "schema": "hepta.theta-sidecar-batch-controller.actual.v1",
+        "stage": "orchestration_failed_or_unknown",
+        "token": "batch_0000_attempt_0002"
+      }
+    },
+    {
+      "attempt": 1,
+      "controller_exec_present": false,
+      "failure_persistence_error": "exec_command failed: CreateProcess { message: \"Io(Custom { kind: Other, error: \\\"failed to query exec-server capabilities: exec-server connection attempt failed: failed to connect to exec-server websocket `wss://10-225-16-25-3ed89dc3a3fe40adb4cf2d58c394f5bd-20376.gateway.applied-caas62.internal.api.openai.org/`: HTTP error: 502 Bad Gateway\\\" })\" }",
+      "index": 1,
+      "persistence_segments_present": false,
+      "request_store_present": false,
+      "response_store_present": false,
+      "state": {
+        "attempt": 1,
+        "batch_id": "818c27e7b1ff4db3a012acd49089f1788af5099b6cded44807f7857916b4e4f5",
+        "batch_index": 1,
+        "error": "exec_command failed: CreateProcess { message: \"Rejected(\\\"Failed to create unified exec process: exec-server transport disconnected; failed to resume exec-server session: recovery timed out after 45s\\\")\" }",
+        "halt_new_requests": true,
+        "new_Actor": 0,
+        "new_DP": 0,
+        "new_model": 0,
+        "new_optimizer": 0,
+        "schema": "hepta.theta-sidecar-batch-controller.actual.v1",
+        "stage": "orchestration_failed_or_unknown",
+        "token": "batch_0001_attempt_0001"
+      }
+    }
+  ],
+  "reason": "Frozen source awaits first local put(network_requests) before storing request and calling h. Both attempts raised from that first local CreateProcess call; request and response stores are absent while state/failure stores remain. No h promise or receiver call was reached. Local metadata-file side effects require filesystem reconciliation.",
+  "schema": "hepta.theta-workspace-offline-pre-network-failures.v1",
+  "source_sha256": "2edb8f23cbda45de1ed6d96950848a9d509f3431ed003d38d7925bf3ef61ecb3"
+}

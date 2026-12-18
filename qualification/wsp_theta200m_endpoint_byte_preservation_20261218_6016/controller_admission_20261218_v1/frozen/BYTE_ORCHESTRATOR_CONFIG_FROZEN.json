@@ -1,0 +1,90 @@
+{
+  "admission": {
+    "bytes": 2734099,
+    "path": "/tmp/wsp601614-theta-archive-recovery-20261218-v2/endpoints_transfer/controller_input_gate_v1/ADMISSION_FROZEN.json",
+    "sha256": "f27bc18a604c108f1d3ec0bd61abdbaa1b385e16e6f2e1ad71ec642ef4431cc5"
+  },
+  "archive_sha256": "bf478a1d88c331c854cdca78c18d5915dc0b9cdbd4208f589c3277559444586a",
+  "argv_prefix": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=5s",
+    "60s",
+    "/usr/bin/prlimit",
+    "--cpu=30:35",
+    "--as=536870912:536870912",
+    "--nofile=64:64",
+    "--",
+    "/usr/bin/taskset",
+    "--cpu-list",
+    "0",
+    "/usr/bin/python3.13",
+    "-I",
+    "-S"
+  ],
+  "consecutive_read_failure_limit": 3,
+  "controller": "/tmp/wsp601614-theta-endpoint-batch-transport-preparation-20261218-v1/controller_input_gate.py",
+  "controller_sha256": "fa4acef45096f350b473356cef6075323c1c270cd9dcb3db1a5ef3db931dc9d3",
+  "execution_envelope": {
+    "path": "/tmp/wsp601614-theta-endpoint-batch-transport-preparation-20261218-v1/CONTROLLER_EXECUTION_ENVELOPE_FROZEN.json",
+    "sha256": "b6d2a12d916ff5d0f36945f5db0b29314f396bf57f1cccfacabccbbce27110c4"
+  },
+  "gate_root": "/tmp/wsp601614-theta-archive-recovery-20261218-v2/endpoints_transfer/controller_input_gate_v1",
+  "max_remote_concurrent_disjoint_batches": 2,
+  "new_Actor": 0,
+  "new_DP": 0,
+  "new_model": 0,
+  "new_optimizer": 0,
+  "persist_helper": "/tmp/wsp601614-theta-endpoint-batch-transport-preparation-20261218-v1/persist_rpc_envelope.py",
+  "protocol": {
+    "path": "/tmp/wsp601614-theta-endpoint-batch-transport-preparation-20261218-v1/PROTOCOL_FROZEN.json",
+    "sha256": "157db887d7d4f1238d5709d9a2b9f7d23fb38196a6380cee0491bb3dfec8e989"
+  },
+  "python": "/usr/bin/python3.13",
+  "python_sha256": "889c603f0d17cb54060951bcf4c4f9b8c9ebd9e52b392c70209bbb9755d797d9",
+  "receiver_or_unknown_immediate_halt": true,
+  "request_order": "first one observed batch, then finite waves with at most two concurrent calls; no previously complete original chunk re-read",
+  "rpc_payload_root": "/tmp/wsp601614-theta-archive-recovery-20261218-v2/endpoints_transfer/batch_transport_v1/rpc_payloads",
+  "scheduler_root": "/tmp/wsp601614-theta-archive-recovery-20261218-v2/endpoints_transfer/batch_transport_v1/scheduler",
+  "schema": "hepta.theta-batch-byte-orchestrator-config.v1",
+  "source_pins": [
+    {
+      "bytes": 42325,
+      "path": "/tmp/wsp601614-theta-endpoint-batch-transport-preparation-20261218-v1/controller_input_gate.py",
+      "sha256": "fa4acef45096f350b473356cef6075323c1c270cd9dcb3db1a5ef3db931dc9d3"
+    },
+    {
+      "bytes": 10736,
+      "path": "/tmp/wsp601614-theta-endpoint-batch-transport-preparation-20261218-v1/controller_receiver_bootstrap.py",
+      "sha256": "64590224993e4a041351005e805af1a53769d1ffa39b0ecdeb0b603cf1609dbc"
+    },
+    {
+      "bytes": 3012,
+      "path": "/tmp/wsp601614-theta-endpoint-batch-transport-preparation-20261218-v1/persist_rpc_envelope.py",
+      "sha256": "5452ed33e26939f593d35f483af8d8e0cfc43d09a4626d6c5ef591a12a9936bc"
+    },
+    {
+      "bytes": 2640,
+      "path": "/tmp/wsp601614-theta-endpoint-batch-transport-preparation-20261218-v1/sha256_ascii.js",
+      "sha256": "392f5d460a6c6a559699fad08f891f1f668a53f2b67975fd02d4f34cd30a828b"
+    },
+    {
+      "bytes": 5042,
+      "path": "/tmp/wsp601614-theta-endpoint-batch-transport-preparation-20261218-v1/PROTOCOL_FROZEN.json",
+      "sha256": "157db887d7d4f1238d5709d9a2b9f7d23fb38196a6380cee0491bb3dfec8e989"
+    },
+    {
+      "bytes": 6871,
+      "path": "/tmp/wsp601614-theta-endpoint-batch-transport-preparation-20261218-v1/HIA_CONTROLLER_COMPLETE_STATIC_REVIEW_V3.json",
+      "sha256": "8b7f2adf3a700c3279036032d829d6788fab51e0539eee7577ab8340483324cb"
+    },
+    {
+      "bytes": 10859,
+      "path": "/tmp/wsp601614-theta-endpoint-batch-transport-preparation-20261218-v1/byte_batch_orchestrator.js",
+      "sha256": "2edb8f23cbda45de1ed6d96950848a9d509f3431ed003d38d7925bf3ef61ecb3"
+    }
+  ],
+  "source_version": "66306:53255084:158747076:1797621860603143626:1797621860603143626",
+  "transfer_root": "/tmp/wsp601614-theta-archive-recovery-20261218-v2/endpoints_transfer",
+  "unknowns": "No automatic same controller invocation retry. Store/retain original request, ingress, actual session and failure."
+}
