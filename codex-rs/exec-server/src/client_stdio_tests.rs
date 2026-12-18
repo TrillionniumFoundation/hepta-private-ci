@@ -1,16 +1,19 @@
 use crate::client_api::StdioExecServerCommand;
 use std::collections::HashMap;
 use std::io::BufRead;
+use std::io::Read as _;
 use std::io::Write;
 
 const STDIO_FIXTURE_ARG: &str = "--codex-test-stdio-json-rpc-peer";
+const MAX_FRAME_BYTES: usize = 4_096;
 
 pub(crate) fn stdio_command() -> StdioExecServerCommand {
     StdioExecServerCommand {
         program: std::env::current_exe()
             .expect("resolve native test executable")
-            .to_string_lossy()
-            .into_owned(),
+            .into_os_string()
+            .into_string()
+            .expect("native test executable path must be UTF-8"),
         args: vec![STDIO_FIXTURE_ARG.to_string()],
         env: HashMap::new(),
         cwd: None,
@@ -34,9 +37,7 @@ fn dispatch_stdio_fixture() {
 fn run_stdio_fixture() -> std::io::Result<()> {
     let mut input = std::io::stdin().lock();
     let mut output = std::io::stdout().lock();
-    let mut line = String::new();
-    input.read_line(&mut line)?;
-    let request: serde_json::Value = serde_json::from_str(&line)?;
+    let request = read_stdio_message(&mut input)?;
     if request["method"] != "initialize" || request["id"].is_null() {
         return Err(std::io::Error::new(
             std::io::ErrorKind::InvalidData,
@@ -50,9 +51,7 @@ fn run_stdio_fixture() -> std::io::Result<()> {
     )?;
     output.flush()?;
 
-    line.clear();
-    input.read_line(&mut line)?;
-    let notification: serde_json::Value = serde_json::from_str(&line)?;
+    let notification = read_stdio_message(&mut input)?;
     if notification["method"] != "initialized" || !notification["id"].is_null() {
         return Err(std::io::Error::new(
             std::io::ErrorKind::InvalidData,
@@ -62,6 +61,20 @@ fn run_stdio_fixture() -> std::io::Result<()> {
     // Remain connected until the client closes its input pipe.
     std::io::copy(&mut input, &mut std::io::sink())?;
     Ok(())
+}
+
+fn read_stdio_message(input: &mut impl BufRead) -> std::io::Result<serde_json::Value> {
+    let mut line = String::new();
+    let bytes = input
+        .take((MAX_FRAME_BYTES + 1) as u64)
+        .read_line(&mut line)?;
+    if bytes == 0 || bytes > MAX_FRAME_BYTES || !line.ends_with('\n') {
+        return Err(std::io::Error::new(
+            std::io::ErrorKind::InvalidData,
+            "expected one bounded newline-delimited fixture message",
+        ));
+    }
+    Ok(serde_json::from_str(&line)?)
 }
 
 #[tokio::test]

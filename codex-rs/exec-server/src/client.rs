@@ -1842,7 +1842,6 @@ mod tests {
     use super::LazyRemoteExecServerClient;
     use crate::EnvironmentObservedStatus;
     use crate::ProcessId;
-    #[cfg(not(windows))]
     use crate::client_api::DEFAULT_REMOTE_EXEC_SERVER_INITIALIZE_TIMEOUT;
     use crate::client_api::ExecServerTransportParams;
     use crate::client_api::RemoteExecServerConnectArgs;
@@ -2146,15 +2145,7 @@ mod tests {
         let started = std::time::Instant::now();
         record_deadline_phase(started, "stdio", "connect-begin");
         let result = super::stdio_initialization_phases::observe(ExecServerClient::connect_stdio_command(StdioExecServerConnectArgs {
-            command: StdioExecServerCommand {
-                program: "sh".to_string(),
-                args: vec![
-                    "-c".to_string(),
-                    "read _line; printf '%s\\n' '{\"id\":1,\"result\":{\"sessionId\":\"stdio-test\"}}'; read _line; sleep 60".to_string(),
-                ],
-                env: HashMap::new(),
-                cwd: None,
-            },
+            command: crate::client_stdio_tests::stdio_command(),
             client_name: "stdio-test-client".to_string(),
             initialize_timeout: Duration::from_secs(1),
             resume_session_id: None,
@@ -2174,20 +2165,11 @@ mod tests {
         assert_eq!(client.session_id().as_deref(), Some("stdio-test"));
     }
 
-    #[cfg(not(windows))]
     #[tokio::test]
     async fn connect_for_transport_initializes_stdio_command() {
         let client = ExecServerClient::connect_for_transport(
             ExecServerTransportParams::StdioCommand {
-                command: StdioExecServerCommand {
-                    program: "sh".to_string(),
-                    args: vec![
-                        "-c".to_string(),
-                        "read _line; printf '%s\\n' '{\"id\":1,\"result\":{\"sessionId\":\"stdio-test\"}}'; read _line; sleep 60".to_string(),
-                    ],
-                    env: HashMap::new(),
-                    cwd: None,
-                },
+                command: crate::client_stdio_tests::stdio_command(),
                 initialize_timeout: DEFAULT_REMOTE_EXEC_SERVER_INITIALIZE_TIMEOUT,
             },
             codex_http_client::HttpClientFactory::new(
@@ -2203,33 +2185,10 @@ mod tests {
     #[cfg(windows)]
     #[tokio::test]
     async fn connect_stdio_command_initializes_json_rpc_client_on_windows() -> anyhow::Result<()> {
-        let tempdir = tempfile::tempdir()?;
-        // Keep the one-second handshake independent of PowerShell startup. The
-        // final read keeps this real stdio peer alive until the client closes it.
-        std::fs::write(
-            tempdir.path().join("stdio-server.cmd"),
-            concat!(
-                "@echo off\r\n",
-                "set /p _initialize=\r\n",
-                "echo {\"id\":1,\"result\":{\"sessionId\":\"stdio-test\"}}\r\n",
-                "set /p _initialized=\r\n",
-                "set /p _keepalive=\r\n",
-            ),
-        )?;
         let client = ExecServerClient::connect_stdio_command(StdioExecServerConnectArgs {
-            command: StdioExecServerCommand {
-                program: "cmd.exe".to_string(),
-                args: vec![
-                    "/D".to_string(),
-                    "/Q".to_string(),
-                    "/C".to_string(),
-                    "stdio-server.cmd".to_string(),
-                ],
-                env: HashMap::new(),
-                cwd: Some(tempdir.path().to_path_buf()),
-            },
+            command: crate::client_stdio_tests::stdio_command(),
             client_name: "stdio-test-client".to_string(),
-            // A cold PowerShell process can take longer than one second to start.
+            // Preserve the existing Windows initialization budget for the native peer.
             initialize_timeout: super::INITIALIZE_TIMEOUT,
             resume_session_id: None,
         })
