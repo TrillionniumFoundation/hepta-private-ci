@@ -109,3 +109,45 @@ fn eight_attempts_reserve_a_final_record_and_fail_closed_at_capacity() {
     assert!(store.read("attempt-7").final_witnessed());
     assert!(store.begin("overflow", Value::Null).is_err());
 }
+
+#[test]
+fn v2_sixteen_attempts_preserve_caps_and_read_only_versioned_recovery() {
+    let root = tempfile::tempdir().unwrap();
+    let (a, b) = files(&root, true);
+    let scope = Digest32::of_bytes(b"fixture owner");
+    let mut store = TerminalAttemptStoreV1::open(a, b, scope, TerminalAttemptOpenV1::CreateEmptyV2).unwrap();
+    for i in 0..16 {
+        let id = format!("v2-attempt-{i}");
+        store.begin(&id, Value::Null).unwrap();
+        store.finish(&id, Value::Null).unwrap();
+    }
+    assert!(store.read("v2-attempt-15").final_witnessed());
+    assert!(store.begin("v2-overflow", Value::Null).is_err());
+    assert_eq!(FRAME_CAP, 1_048_576);
+    assert_eq!(FILE_CAP, 16_777_216);
+    drop(store);
+    let before = std::fs::read(root.path().join("journal")).unwrap();
+    let witness = std::fs::read(root.path().join("witness")).unwrap();
+    assert_eq!(&before[..8], MAGIC_V2);
+    let mut recovered = open(&root, false);
+    assert!(recovered.read("v2-attempt-15").final_witnessed());
+    assert!(recovered.begin("new-after-recovery", Value::Null).is_err());
+    drop(recovered);
+    assert_eq!(std::fs::read(root.path().join("journal")).unwrap(), before);
+    assert_eq!(std::fs::read(root.path().join("witness")).unwrap(), witness);
+    let (a, b) = files(&root, false);
+    assert!(TerminalAttemptStoreV1::open(a, b, scope, TerminalAttemptOpenV1::CreateEmptyV2).is_err());
+}
+#[test]
+fn v2_header_cannot_be_downgraded_to_a_v1_witness_scope() {
+    let root = tempfile::tempdir().unwrap();
+    let (a, b) = files(&root, true);
+    let store = TerminalAttemptStoreV1::open(a, b, Digest32::of_bytes(b"fixture owner"),
+        TerminalAttemptOpenV1::CreateEmptyV2).unwrap();
+    drop(store);
+    let mut file = OpenOptions::new().write(true).open(root.path().join("journal")).unwrap();
+    file.write_all(MAGIC).unwrap(); file.sync_all().unwrap(); drop(file);
+    let (a, b) = files(&root, false);
+    assert!(TerminalAttemptStoreV1::open(a, b, Digest32::of_bytes(b"fixture owner"),
+        TerminalAttemptOpenV1::RecoverReadOnly).is_err());
+}
