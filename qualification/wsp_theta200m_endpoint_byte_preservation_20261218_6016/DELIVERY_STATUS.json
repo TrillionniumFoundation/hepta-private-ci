@@ -1,24 +1,44 @@
 {
-  "actual_received_verified_bytes": 11534336,
-  "copy_launch": {
-    "actual_copy_execution_count": "unknown; one logical request identity",
-    "effect_confirmed": false,
-    "idempotency_key": "wsp601614-theta-endpoint-byte-sidecars-20261218-v1",
-    "identical_key_reconciliation_count": 1,
-    "latest_read_result": "generic INVALID_ARGUMENT reading only original RESULT path; cannot infer absence",
-    "launch_request_count": 1,
-    "session_id": "dpty-7a1c229a1c02b478b8e4f568f57683e59f11f22e4bbd531bfde725d4308465d6",
-    "terminal_status": "unknown"
+  "actual_copy": {
+    "CPU_seconds": 5.065497936,
+    "copied_original_chunks": 2247,
+    "maxrss_KiB": 27964,
+    "result_sha256": "53cdfeb66108681a75580130ba001bba1161813f048da9188169cc44c7fa97ed",
+    "sidecar_files": 4493,
+    "source_complete_hashes": 2,
+    "worker_wall_seconds": 7.58316776715219
   },
-  "created_utc": "2026-12-18T21:41:49.495874+00:00",
+  "actual_received_verified_bytes": 11534336,
+  "controller_state": "No data batches; independent review identified cross-attempt unknown recovery and preexec issues in newcontroller proposal. Minimal revision under preparation; original12235receiver/157db transport unchanged.",
+  "copy_launch": {
+    "actual_copy_execution_count": "One completed copy worker observed under original identity; earlier unknown process effects retained as unknown.",
+    "capture_error": null,
+    "effect_confirmed": true,
+    "exit_code": 0,
+    "idempotency_key": "wsp601614-theta-endpoint-byte-sidecars-20261218-v1",
+    "identical_key_reconciliation_count": 2,
+    "latest_read_result": "ActualRESULT plus originalPTY complete output and immutable manifest all retrieved.",
+    "launch_request_count": 1,
+    "output_complete": true,
+    "session_id": "dpty-7a1c229a1c02b478b8e4f568f57683e59f11f22e4bbd531bfde725d4308465d6",
+    "terminal_status": "exited"
+  },
+  "created_utc": "2026-12-18T22:07:10.503574+00:00",
   "interpretation": [
-    "The sparse extent is not downloaded byte count.",
-    "Source copier execution/exit/runtime cannot be inferred from SSH errors.",
-    "No data batch receiver or final archive verifier has run.",
-    "Prelaunch documents remain byte-identical historical preparation; current operational state is this delivery receipt.",
-    "Full actual model endpoints remain to be preserved independently of metadata and paired-output results."
+    "Sparse extent is not downloadedbytecount.",
+    "Actualcopy exit0 and complete capture now observed; earlierunknown receipts preserved unchanged.",
+    "Complete compressed513265B/plain1749055B page manifest hashverified via8accepted native ranges/9reads/1retained failure.",
+    "Sidecar data requests and final ZIP verifier remain0; full originalZIP not yet Librarysaved.",
+    "Sources used for scientific three-arm and pairedaudit are unchanged; this adds0newmodel/optimizer."
   ],
   "library": {
+    "actual_copy_and_complete_page_manifest": {
+      "bytes": 1619999,
+      "checkpoint_bytes_included": false,
+      "library_file_id": "libfile_fde3_f-bd0dc56c178881919beb8c04437a18ce_8da960a3c0b48191a74898256d846263",
+      "sha256": "98bc9c60a3f1017eaf052d12b8245a3c2b315306cceed576756a48c72daafa87",
+      "version": 0
+    },
     "partial_verified_chunks_and_control": {
       "bytes": 12056353,
       "complete_original_archive": false,
@@ -38,7 +58,7 @@
   "optimizer_added": 0,
   "remaining_original_chunks": 2247,
   "required_original_chunks": 2423,
-  "schema": "hepta.theta.endpoint-byte-preservation.delivery.v1",
+  "schema": "hepta.theta.endpoint-byte-preservation.delivery.v2",
   "scientific_runs_added": 0,
   "sidecar_data_requests": 0,
   "source_zip": {

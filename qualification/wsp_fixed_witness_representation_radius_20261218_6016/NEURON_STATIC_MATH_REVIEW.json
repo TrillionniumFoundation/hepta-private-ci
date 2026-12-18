@@ -1,0 +1,52 @@
+{
+  "actual_new_counts": {
+    "Actor": 0,
+    "DP": 0,
+    "array_reads": 0,
+    "elimination": 0,
+    "forward": 0,
+    "numeric_bound_evaluations": 0,
+    "optimizer": 0,
+    "remote_calls": 0,
+    "root_solving": 0,
+    "source_functions_executed": 0
+  },
+  "checked": [
+    "For the same ideal fixed-point system, exact nonnegative lambda with lambda^T A=0 gives F(q,0)=-G for all q; selecting a different candidate q within the ball creates no omitted baseline term.",
+    "The uniform Q coefficient bound ||v_i(q)||_2 <= ||v_i(r)||_2+sqrt(mQ_i)rho and 1-Lipschitz hidden tanh give the stated C(rho). Clipped terminal tanh(z/2) remains1/2-Lipschitz globally.",
+    "The first derivative matrix K(q) and its affine dependence on q are correct. The operator bound into Frobenius space follows from ||(S D deltaq)x^T||_F <= ||S||_2 sqrt(mQ_i)||deltaq||_2||x||_2.",
+    "The continuation remainder is half the global hidden-tanh second-derivative bound4/(3sqrt(3)), yielding2/(3sqrt(3))*sum_j|v_j|d_j^2.",
+    "For the terminal composite, |f_prime|<=1/2 and |f_second|<=1/(3sqrt(3)), while |z_prime|<=sum_j|B_j||d_j| and |z_second|<=4/(3sqrt(3))*sum_j|B_j|d_j^2. The half-Taylor remainder equals the stated numerator bound divided by6sqrt(3).",
+    "Cauchy-Schwarz and the infinity-norm coefficient bound correctly give kappa_B and M_rho; dependence of q and U together is covered uniformly by L_rho and nu_i(rho), rather than dropping a rho*eta cross contribution.",
+    "The rationalized positive-root expression2G/(L+sqrt(L^2+4MG)) is algebraically correct, including L=0. The M=0 and C=0 branches are correctly separated.",
+    "The strict interior clip gate |z_s|+||B||_2 eta||x_s||_2 < threshold is sufficient over the entire path. If it fails, the smooth derivation is not automatically applicable; the global Lipschitz route remains valid.",
+    "The two error bridges have the correct direction: F_machine <= -G_saved+epsilon0+ideal-change+epsilon1. Hence their sum belongs on the right side of the necessary-radius inequality.",
+    "Using the difference of actual stored parameter words for U correctly avoids pretending that an unquantized planning variable already satisfies the machine parameter budget."
+  ],
+  "method": "Pure symbolic review of the supplied complete text. No actual X/W/B/q/lambda arrays, old50 support data, or new numerical bounds were read or computed.",
+  "nonblocking_precision_notes": [
+    "The C=0 statement should be read with Belief fixed and q restricted to its declared ball; the whole Q head is not fixed when rho>0.",
+    "Define F_machine using the same exact nonnegative lambda and actual output words, or include any additional weighted-reduction arithmetic in epsilon1.",
+    "Neither epsilon bridge is supplied by this proof. Existing saved F64 words, an image SHA, or finite successful Actor checks alone do not supply a universal tanh/exp/BLAS error bound.",
+    "New closure/input/law/labels or a changed Belief vector require a new contract; no global NDU optimality or actual repair follows from crossing the necessary radius."
+  ],
+  "recorded_utc": "2026-12-18T21:57:49.171575+00:00",
+  "required_scope_clarification": [
+    {
+      "id": "M1",
+      "importance": "Prevents applying a certificate for a sufficient positive-margin inner problem as a necessary exclusion of the original action cell.",
+      "issue": "With g_i=score_difference-m_i, exact first-argmax requires score_difference>0 (or>=0), which is g_i>-m_i (or>=-m_i). It implies g_i>0/ge0 only when m_i=0, or when the intended target explicitly includes the stronger frozen margin requirement.",
+      "location": "Definition of g_i with threshold m_i and the following first-argmax sentence",
+      "minimal_addendum": "State that raw first-argmax claims use m_i=0. For nonzero frozen semantic/numerical margins, the theorem bounds the thresholded comparison contract g_i>=0; it does not by itself prove all implementations of the same action labels impossible. The algebraic theorem needs no change."
+    }
+  ],
+  "result": "DERIVATION_SOUND_UNDER_STATED_MARGIN_CONTRACT; ONE_FIRST_ARGMAX_SCOPE_CLARIFICATION",
+  "reviewer": "/root/neuron_audit",
+  "schema": "hepta.fixed-witness-representation-radius.static-math-review.v1",
+  "source": {
+    "bytes": 7212,
+    "path": "FIXED_WITNESS_TO_REPRESENTATION_RADIUS_ZH.md",
+    "sha256": "8bbf365f700df0b012aa780ceb0886660321942e784fc749c9c7d29588b44adc"
+  },
+  "source_modified": false
+}

@@ -1,0 +1,40 @@
+{
+  "limits": [
+    "Manual writer inventory is a trusted operator assertion; lock and drift checks do not prove no hostile external process.",
+    "Final admission/protocol/request are not yet frozen and cannot execute.",
+    "Runtime profile20-image hashes are observed by author; this review reads metadata and validation logic, does not repeat environment probe.",
+    "Wait90 excludes prelaunch parsing/hash/Popen and cleanup; CPU/AS perprocess."
+  ],
+  "new_archive_payload_reads": 0,
+  "new_models": 0,
+  "new_remote_requests_during_review": 0,
+  "new_verifier_calls": 0,
+  "read_source_pins": {
+    "PROTOCOL_DRAFT.json": "f1a6cb5012bd715c741450085bf4bd8ee0347a9b602e8905e1e25090e147c557",
+    "envelope_io.py": "8b62e0717a20b492c8a8481ec427b5613fd8197c0493f7cfdbb633e8d17e4b41",
+    "launch_once.py": "5c8a5730e2ae921786141e186b4a958101d572d22ee40bfea3190c3971d692d8",
+    "limit_bootstrap.py": "c225305d17883796e72c3088875746c0d21dd96ce3d2b4b16b65350f3991f36f",
+    "verify_complete_archive.py": "6460c81b00201ffd50ba81bffd6d1c33e185df27194640fc5d634817913129f8"
+  },
+  "required_revision": [
+    {
+      "finding": "Draft reduces minimum storage reserve to32MiB in RESOURCES, actual launcher and method. Existing transport floor is64MiB and may not be lowered.",
+      "id": "R1",
+      "minimal_fix": "Preserve current sources; replace33554432 with67108864 and32MiB wording with64MiB, update all affected pins and source closure, keep original7033 verifier and157db transport protocol unchanged.",
+      "scientific_effect": "None; no invocation has occurred."
+    }
+  ],
+  "reviewer": "/root/wsp_literature",
+  "schema": "hepta.theta-final-verifier.static-peer-review.v1",
+  "scope": "Full static reading of three new Python files, exact original verifier, draft protocol/admission/request/method and actual profile metadata. No entrypoint, archive payload or model execution.",
+  "static_checks": [
+    "Unique exclusive execution directory and intent; no unknown replay path.",
+    "Original same receiver.lock fd inherited by child; held through reaping; no creation/rebinding of lock.",
+    "Child CPU60/65 versus parent10/15 only afterPopen; -I -S child and no preexec_fn.",
+    "Child parent-death signal plus parentpid check, own process group,90wait plus single2second cleanup.",
+    "Pre/post complete pinned metadata identities, all2423 accepted names, exact old identity/binding and partial inode/stat; source closure rechecked after originalmain.",
+    "Original result retained; both child envelope and supervisor must pass in addition to originalpassed.",
+    "No rename, Library save, sourcecopy, receiver, model, optimizer orDP in this envelope."
+  ],
+  "status": "PRELAUNCH_REVISION_REQUIRED"
+}

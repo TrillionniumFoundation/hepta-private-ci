@@ -1,0 +1,82 @@
+{
+  "exact_original_payload": {
+    "content": [
+      {
+        "text": "multi-file read could not complete; verify configured read roots, regular single-link files, strict UTF-8 and byte budgets",
+        "type": "text"
+      }
+    ],
+    "isError": true,
+    "resultType": "complete"
+  },
+  "meaning": "Only the read operation is terminal failed. Source-copy effect/terminal state remains unknown.",
+  "original_payload_complete_sha_verified": true,
+  "parsed_page": {
+    "authenticated_chatgpt_caller_isolation": false,
+    "automatic_retry": false,
+    "credential_metadata_resume": true,
+    "cross_session_resume": true,
+    "data_base64": "eyJyZXN1bHRUeXBlIjoiY29tcGxldGUiLCJjb250ZW50IjpbeyJ0eXBlIjoidGV4dCIsInRleHQiOiJtdWx0aS1maWxlIHJlYWQgY291bGQgbm90IGNvbXBsZXRlOyB2ZXJpZnkgY29uZmlndXJlZCByZWFkIHJvb3RzLCByZWd1bGFyIHNpbmdsZS1saW5rIGZpbGVzLCBzdHJpY3QgVVRGLTggYW5kIGJ5dGUgYnVkZ2V0cyJ9XSwiaXNFcnJvciI6dHJ1ZX0=",
+    "delivery_proven": false,
+    "eof": true,
+    "format": "serialized_original_native_sdk_payload_before_operation_metadata_and_transport_normalization",
+    "immutable_snapshot": true,
+    "next_offset": 200,
+    "offset": 0,
+    "operation_id": "3f1b0b5d0c2659de2b6bc1108974b29a948b4577275452c73d882a2cfc347f56",
+    "ownership_scope": "authenticated_private_operator_credential",
+    "payload_kind": "native_result",
+    "result_sha256": "9b3fb309f928f5b15df52debfe7cfd2a6a492759c57b94556fce4aa1f0c1da37",
+    "session_scope": "authenticated_private_operator_credential",
+    "total_bytes": 200
+  },
+  "request": {
+    "idempotency_key": "wsp601614-theta-copy-result-observe-20261218-v1",
+    "operation": {
+      "arguments": {
+        "host": "ai395",
+        "max_file_bytes": 16384,
+        "max_response_bytes": 32768,
+        "paths": [
+          "/home/qq/.local/state/hepta-research/wsp601614-theta200m-20261218-v1/archives_reproduction_v1/batched_transport_v1/RESULT.json"
+        ]
+      },
+      "tool": "read_multiple_files"
+    }
+  },
+  "result_page": {
+    "content": [
+      {
+        "text": "{\"authenticated_chatgpt_caller_isolation\":false,\"automatic_retry\":false,\"credential_metadata_resume\":true,\"cross_session_resume\":true,\"data_base64\":\"eyJyZXN1bHRUeXBlIjoiY29tcGxldGUiLCJjb250ZW50IjpbeyJ0eXBlIjoidGV4dCIsInRleHQiOiJtdWx0aS1maWxlIHJlYWQgY291bGQgbm90IGNvbXBsZXRlOyB2ZXJpZnkgY29uZmlndXJlZCByZWFkIHJvb3RzLCByZWd1bGFyIHNpbmdsZS1saW5rIGZpbGVzLCBzdHJpY3QgVVRGLTggYW5kIGJ5dGUgYnVkZ2V0cyJ9XSwiaXNFcnJvciI6dHJ1ZX0=\",\"delivery_proven\":false,\"eof\":true,\"format\":\"serialized_original_native_sdk_payload_before_operation_metadata_and_transport_normalization\",\"immutable_snapshot\":true,\"next_offset\":200,\"offset\":0,\"operation_id\":\"3f1b0b5d0c2659de2b6bc1108974b29a948b4577275452c73d882a2cfc347f56\",\"ownership_scope\":\"authenticated_private_operator_credential\",\"payload_kind\":\"native_result\",\"result_sha256\":\"9b3fb309f928f5b15df52debfe7cfd2a6a492759c57b94556fce4aa1f0c1da37\",\"session_scope\":\"authenticated_private_operator_credential\",\"total_bytes\":200}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": null
+  },
+  "result_page_request": {
+    "limit": 16384,
+    "offset": 0,
+    "operation_id": "3f1b0b5d0c2659de2b6bc1108974b29a948b4577275452c73d882a2cfc347f56"
+  },
+  "start": {
+    "content": [
+      {
+        "text": "{\"admission_is_not_dispatch_completion\":true,\"async_state\":\"queued\",\"authenticated_chatgpt_caller_isolation\":false,\"automatic_retry\":false,\"credential_metadata_resume\":true,\"cross_session_resume\":true,\"delivery_proven\":false,\"execution_resume_after_restart\":false,\"idempotency_binding_retained\":true,\"operation_id\":\"3f1b0b5d0c2659de2b6bc1108974b29a948b4577275452c73d882a2cfc347f56\",\"ownership_scope\":\"authenticated_private_operator_credential\",\"reused\":false,\"session_scope\":\"authenticated_private_operator_credential\",\"tool_name\":\"read_multiple_files\"}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": null
+  },
+  "status": {
+    "content": [
+      {
+        "text": "{\"async_state\":\"failed\",\"audit_metadata_available\":true,\"authenticated_chatgpt_caller_isolation\":false,\"automatic_retry\":false,\"cancellation_does_not_prove_remote_effect_stopped\":true,\"credential_metadata_resume\":true,\"cross_session_resume\":true,\"delivery_proven\":false,\"early_return_async_start_supported\":true,\"execution_resume_after_restart\":false,\"operation_id\":\"3f1b0b5d0c2659de2b6bc1108974b29a948b4577275452c73d882a2cfc347f56\",\"original_payload_is_not_transport_delivery_proof\":true,\"owned_future_active\":false,\"ownership_scope\":\"authenticated_private_operator_credential\",\"payload_available\":true,\"remote_termination_confirmed\":false,\"result_state\":\"stored_observed\",\"retention_max_original_bytes\":1048576,\"session_scope\":\"authenticated_private_operator_credential\",\"tool_name\":\"read_multiple_files\"}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": null
+  }
+}

@@ -12,9 +12,9 @@
 
 复制器只读原 ZIP，前后核完整 SHA 和 immutable version，把尚缺的 2,247 个原块分为 4,493 个有 SHA 绑定的 UTF-8 Base85 sidecar。官方多文件读取仍遵守每次最多 6 个文件、每文件最多 42,000 B、完整响应最多 262,144 B。没有修改服务上限。接收器先保存原 ingress；整批验证后才写同一个 partial inode，并要求原 64 KiB 完整块 SHA 和写回字节相符。失败原文保留，成功响应仅在可从已保存模板与原字节精确重建后删除冗余 ingress。
 
-下一数据读取前，还必须取回实际复制 RESULT 与完整 manifest，核其 SHA、原 ZIP 身份和全部页覆盖，并冻结 controller 输入准入。当前 sidecar 数据请求数为 0。
+实际复制 RESULT 和完整 manifest 已取回：压缩清单 513,265 B、解压后 1,749,055 B，两份完整 SHA 均匹配原复制器输出。共 8 个固定版本范围、9 次读取，保留 1 次失败。批量接收的独立 controller 审阅发现跨 attempt 的未决重入和 preexec 问题，正在最小修订；实际数据请求数仍为 0。正式批次将在源码修订审阅和输入准入冻结之后开始。
 
-复制器请求已使用唯一 idempotency key 发出；初次返回和一次完全相同 key/请求的对账都为 outcome unknown，原 session 相同。后续读原 PTY/RESULT 遇到 SSH255、deadline 或泛化读取错误。独立 host health 曾报告 authenticated/reachable；这些观察不能证明复制成功，也不能证明未运行。当前不另建 key，不重启复制。
+初次返回和第一次同 key/原请求对账都是 outcome unknown，后续 SSH255/deadline 也完整保留。第二次完全相同 key/原请求对账返回原 session 的实际运行 PID；随后原 PTY 已明确 exit0、output_complete=true、capture_error=null，实际 RESULT passed。复制 worker CPU 5.065497936 秒、wall 7.583167767 秒，前后两次完整原 ZIP SHA 相等。所有未知历史原文保留，不将其改写为已知零次进程；没有更换 key 或原源码。
 
 ## 审阅与验收范围
 
