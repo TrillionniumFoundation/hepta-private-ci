@@ -154,9 +154,22 @@ def is_private_native_invocation(args: Sequence[str], env: Mapping[str, str]) ->
                 value = prefix[idx + 1]
             if value not in NATIVE_CI_CONFIGS:
                 return False
+        if option == "--strategy":
+            strategy = (
+                value
+                if separator
+                else (prefix[idx + 1] if idx + 1 < len(prefix) else "")
+            )
+            # These two checked-in Linux steps keep TestRunner on the host.
+            # They still need the native cache-only availability profile.
+            if env.get("RUNNER_OS") == "Linux" and strategy in {
+                "TestRunner=local",
+                "TestRunner=sandboxed",
+            }:
+                continue
+            return False
         if option in {
             "--bazelrc",
-            "--strategy",
             "--strategy_regexp",
             "--spawn_strategy",
             "--genrule_strategy",

@@ -364,6 +364,146 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
                     else:
                         self.assertIn("shutdown", calls[1])
 
+    def test_native_linux_local_test_runner_preserves_availability_profile(
+        self,
+    ) -> None:
+        env = {
+            "GITHUB_ACTIONS": "true",
+            "GITHUB_REPOSITORY": "TrillionniumFoundation/hepta-private-ci",
+            "RUNNER_OS": "Linux",
+            "BUILDBUDDY_API_KEY": "test-only-token",
+        }
+        for strategy in ("TestRunner=local", "TestRunner=sandboxed"):
+            for option in ([f"--strategy={strategy}"], ["--strategy", strategy]):
+                with self.subTest(option=option):
+                    args = [
+                        "test",
+                        "--config=ci-linux-native",
+                        *option,
+                        "--",
+                        "//:test",
+                    ]
+                    self.assertEqual(
+                        run_bazel_with_buildbuddy.bazel_args_with_remote_config(
+                            args, env
+                        ),
+                        [
+                            args[0],
+                            "--config=buildbuddy-generic-native",
+                            "--remote_header=x-buildbuddy-api-key=test-only-token",
+                            *args[1:],
+                        ],
+                    )
+        for strategy in (
+            "TestRunner=remote",
+            "TestRunner=local,remote",
+            "CppCompile=local",
+            "",
+        ):
+            with self.subTest(strategy=strategy):
+                self.assertEqual(
+                    run_bazel_with_buildbuddy.remote_config(
+                        ["test", "--config=ci-linux-native", f"--strategy={strategy}"],
+                        env,
+                    ),
+                    "buildbuddy-generic",
+                )
+
+    def test_native_linux_test_runner_process_preserves_failures_and_complete_roster(
+        self,
+    ) -> None:
+        # A real child exercises option selection, output and failure propagation.
+        # The adapter substitutes only Bazel's executable with a Python fixture.
+        driver = """
+import pathlib, sys
+sys.path.insert(0, str(pathlib.Path(sys.argv[1]).parent))
+import run_bazel_with_buildbuddy as wrapper
+original = wrapper.bazel_command
+fixture = sys.argv[2]
+def command(*args, **kwargs):
+    return [sys.executable, fixture, *original(*args, **kwargs)[1:]]
+wrapper.bazel_command = command
+sys.argv = ["wrapper", *sys.argv[3:]]
+wrapper.main()
+"""
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            fixture = root / "bazel_fixture.py"
+            fixture.write_text(
+                "import json, os, pathlib, sys\n"
+                "args = sys.argv[1:]\n"
+                "for i, arg in enumerate(args):\n"
+                "    if arg.startswith('--target_pattern_file='):\n"
+                "        args[i:i+1] = ['--', *pathlib.Path(arg.split('=', 1)[1]).read_text().splitlines()]\n"
+                "        break\n"
+                "with pathlib.Path(os.environ['FIXTURE_CALLS']).open('a') as log:\n"
+                "    log.write(json.dumps(args) + '\\n')\n"
+                "print('native fixture stdout', flush=True)\n"
+                "status = int(os.environ['FIXTURE_STATUS'])\n"
+                "if status: print('FAIL: //fixture:required', file=sys.stderr)\n"
+                "raise SystemExit(status)\n",
+                encoding="utf-8",
+            )
+            for strategy in ("TestRunner=local", "TestRunner=sandboxed"):
+                for status in (0, 37):
+                    with self.subTest(strategy=strategy, status=status):
+                        calls = root / "calls.jsonl"
+                        calls.unlink(missing_ok=True)
+                        env = os.environ | {
+                            "GITHUB_ACTIONS": "true",
+                            "GITHUB_REPOSITORY": "TrillionniumFoundation/hepta-private-ci",
+                            "RUNNER_OS": "Linux",
+                            "BUILDBUDDY_API_KEY": "test-only-token",
+                            "BAZEL_OUTPUT_USER_ROOT": "",
+                            "BAZEL_REPO_CONTENTS_CACHE": "",
+                            "BAZEL_REPOSITORY_CACHE": "",
+                            "FIXTURE_CALLS": str(calls),
+                            "FIXTURE_STATUS": str(status),
+                        }
+                        payload = [
+                            "test",
+                            "--config=ci-linux-native",
+                            f"--strategy={strategy}",
+                            "--nocache_test_results",
+                            "--test_env=PATH",
+                            "--",
+                            "//fixture:first",
+                            "//fixture:second",
+                        ]
+                        result = subprocess.run(
+                            [
+                                sys.executable,
+                                "-c",
+                                driver,
+                                run_bazel_with_buildbuddy.__file__,
+                                str(fixture),
+                                *payload,
+                            ],
+                            env=env,
+                            text=True,
+                            capture_output=True,
+                            timeout=20,
+                            check=False,
+                        )
+                        self.assertEqual(result.returncode, status, result.stderr)
+                        observed = [
+                            json.loads(line) for line in calls.read_text().splitlines()
+                        ]
+                        self.assertEqual(len(observed), 1, observed)
+                        self.assertEqual(
+                            observed[0],
+                            [
+                                "--noexperimental_remote_repo_contents_cache",
+                                "test",
+                                "--config=buildbuddy-generic-native",
+                                "--remote_header=x-buildbuddy-api-key=test-only-token",
+                                *payload[1:],
+                            ],
+                        )
+                        self.assertIn("native fixture stdout", result.stdout)
+                        if status:
+                            self.assertIn("FAIL: //fixture:required", result.stderr)
+
     def test_native_availability_profile_is_private_workflow_only(self) -> None:
         env = {
             "GITHUB_ACTIONS": "true",
