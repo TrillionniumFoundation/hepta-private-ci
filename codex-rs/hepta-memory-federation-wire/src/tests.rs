@@ -391,7 +391,6 @@ fn replay_cache_rejects_clock_regression_after_expiry_cleanup() {
     ));
 }
 
-
 #[test]
 fn one_directional_credential_cannot_exhaust_the_shared_replay_cache() {
     let mut cache =
@@ -402,10 +401,10 @@ fn one_directional_credential_cannot_exhaust_the_shared_replay_cache() {
         cache
             .admit(
                 &id("peer-a"),
-            &id("peer-b"),
-            &id("key-a-b"),
-            /*generation*/ 1,
-            &partition_nonce,
+                &id("peer-b"),
+                &id("key-a-b"),
+                /*generation*/ 1,
+                &partition_nonce,
                 NOW + 100,
                 NOW,
             )
@@ -438,4 +437,3 @@ fn one_directional_credential_cannot_exhaust_the_shared_replay_cache() {
         .expect("independent credential keeps capacity");
     assert_eq!(cache.len(), 3);
 }
-

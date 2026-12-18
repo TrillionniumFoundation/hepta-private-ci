@@ -401,8 +401,11 @@ where
         }
         bytes.extend_from_slice(&self.definition.generation.get().to_be_bytes());
         bytes.extend_from_slice(digest.as_array());
-        StableId::new(format!("role-qualification-op.{}", Digest32::of_bytes(&bytes)))
-            .map_err(|_| ProductionRoleQualificationOwnerErrorV1::EmptyId("operation"))
+        StableId::new(format!(
+            "role-qualification-op.{}",
+            Digest32::of_bytes(&bytes)
+        ))
+        .map_err(|_| ProductionRoleQualificationOwnerErrorV1::EmptyId("operation"))
     }
 
     fn not_exercised_digest(&self, domain: &[u8], recovery: Digest32) -> Digest32 {

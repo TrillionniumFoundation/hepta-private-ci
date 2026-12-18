@@ -125,7 +125,9 @@ impl LoadedTaskHeadV1 {
             return Err(TaskHeadError::WeightsDigestMismatch);
         }
         let weights = weights_le
-            .chunks_exact(4)
+            .as_chunks::<4>()
+            .0
+            .iter()
             .map(|bytes| f32::from_le_bytes([bytes[0], bytes[1], bytes[2], bytes[3]]))
             .collect::<Vec<_>>();
         if weights.iter().any(|value| !value.is_finite()) {

@@ -75,7 +75,8 @@ async fn observe_destination(
     interval: Duration,
 ) -> Result<(), AgentdError> {
     loop {
-        host.reconcile_for_destination(destination, /*limit*/ 256).await?;
+        host.reconcile_for_destination(destination, /*limit*/ 256)
+            .await?;
         tokio::time::sleep(interval).await;
     }
 }

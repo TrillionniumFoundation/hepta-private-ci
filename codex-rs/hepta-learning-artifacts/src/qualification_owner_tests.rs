@@ -285,7 +285,6 @@ fn qualification_owner_rollback_uses_checkpoint_owner_and_rejects_unsupported_fa
     root.close().expect("cleanup");
 }
 
-
 #[test]
 fn qualification_owner_accepts_maximum_length_cell_identity() {
     let mut definition = definition();
@@ -293,9 +292,14 @@ fn qualification_owner_accepts_maximum_length_cell_identity() {
     let (mut owner, root) = setup_with_definition(definition);
     let artifact = owner.reload_artifact().expect("long-cell artifact reload");
     assert_eq!(artifact.cell_id, owner.definition.cell_id);
-    let step = owner.step(digest(/*seed*/ 61)).expect("long-cell state commit");
+    let step = owner
+        .step(digest(/*seed*/ 61))
+        .expect("long-cell state commit");
     assert_eq!(step.cell_id, owner.definition.cell_id);
-    assert_eq!(owner.current_state().state_digest, step.state_successor_digest);
+    assert_eq!(
+        owner.current_state().state_digest,
+        step.state_successor_digest
+    );
     let reopened = DurableLearnedRoleOwnerV1::reopen(
         &owner.state_path,
         owner.definition.clone(),
@@ -305,7 +309,9 @@ fn qualification_owner_accepts_maximum_length_cell_identity() {
     .expect("authenticated state reopen");
     assert_eq!(reopened.snapshot(), owner.state_owner.snapshot());
     assert_eq!(
-        reopened.reload(owner.current_state()).expect("reopened state"),
+        reopened
+            .reload(owner.current_state())
+            .expect("reopened state"),
         owner
             .state_owner
             .reload(owner.current_state())
@@ -326,12 +332,16 @@ fn qualification_operation_ids_preserve_legacy_and_bind_fallback_identity() {
         evidence
     );
     assert_eq!(
-        owner.operation_id(domain, evidence).expect("legacy identity"),
+        owner
+            .operation_id(domain, evidence)
+            .expect("legacy identity"),
         id(&legacy)
     );
 
     owner.definition.cell_id = id(&"c".repeat(/*n*/ 128));
-    let fallback = owner.operation_id(domain, evidence).expect("bounded identity");
+    let fallback = owner
+        .operation_id(domain, evidence)
+        .expect("bounded identity");
     assert!(fallback.as_str().len() <= 128);
     assert_eq!(
         owner.operation_id(domain, evidence).expect("exact retry"),
@@ -344,12 +354,16 @@ fn qualification_operation_ids_preserve_legacy_and_bind_fallback_identity() {
         fallback
     );
     assert_ne!(
-        owner.operation_id(domain, digest(/*seed*/ 63)).expect("distinct evidence"),
+        owner
+            .operation_id(domain, digest(/*seed*/ 63))
+            .expect("distinct evidence"),
         fallback
     );
     owner.definition.generation = Generation::new(/*value*/ 3).expect("successor generation");
     assert_ne!(
-        owner.operation_id(domain, evidence).expect("distinct generation"),
+        owner
+            .operation_id(domain, evidence)
+            .expect("distinct generation"),
         fallback
     );
     owner.definition.generation = Generation::new(/*value*/ 2).expect("original generation");

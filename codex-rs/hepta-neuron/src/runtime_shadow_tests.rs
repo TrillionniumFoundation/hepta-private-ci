@@ -103,7 +103,7 @@ fn shadow_identity_failure_does_not_commit() {
     let calibrated = runtime_config(&native);
     let mut runtime = checked(NeuronRuntime::bootstrap_shadow(
         fixture.file(),
-        native.clone(),
+        native,
         scope(),
         /*max_records*/ 4,
         NeuronShadowConfigV1::from(&calibrated),

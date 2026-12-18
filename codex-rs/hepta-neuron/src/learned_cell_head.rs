@@ -126,7 +126,7 @@ impl LearnedCellHead770V1 {
             return Err(LearnedHeadError770V1::PredictorDigestMismatch);
         }
         let mut parameters = Vec::with_capacity(count);
-        for chunk in bytes[HEADER_BYTES..].chunks_exact(8) {
+        for chunk in bytes[HEADER_BYTES..].as_chunks::<8>().0 {
             let mut value = [0_u8; 8];
             value.copy_from_slice(chunk);
             let value = f64::from_le_bytes(value);
@@ -164,7 +164,7 @@ impl LearnedCellHead770V1 {
         let b_start = a_start + if gated { 770 } else { 0 };
         let g_start = b_start + 2;
         let mut raw_logits = Vec::with_capacity(batch.rows());
-        for x in batch.normalized.chunks_exact(770) {
+        for x in batch.normalized.as_chunks::<770>().0 {
             let mut hidden = [0.0_f64; 4];
             if residual {
                 for (j, value) in hidden.iter_mut().enumerate() {

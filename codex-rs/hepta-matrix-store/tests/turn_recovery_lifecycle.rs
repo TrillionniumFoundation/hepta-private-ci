@@ -108,7 +108,9 @@ async fn completion_cleans_observation_state_atomically_and_replays_after_reopen
     let mut wrong = admission.clone();
     wrong.turn_id = "foreign-turn".to_string();
     assert_eq!(
-        store.complete_inbox_dispatch(&wrong, /*completed_at_ms*/ 7).await,
+        store
+            .complete_inbox_dispatch(&wrong, /*completed_at_ms*/ 7)
+            .await,
         Err(MatrixDurableError::Conflict)
     );
     assert_eq!(
@@ -125,7 +127,9 @@ async fn completion_cleans_observation_state_atomically_and_replays_after_reopen
     .execute(&db)
     .await?;
     assert_eq!(
-        store.complete_inbox_dispatch(&admission, /*completed_at_ms*/ 7).await,
+        store
+            .complete_inbox_dispatch(&admission, /*completed_at_ms*/ 7)
+            .await,
         Err(MatrixDurableError::Unavailable)
     );
     assert_eq!(store.inbox_dispatch(&id).await?, Some(admitted.clone()));
@@ -140,7 +144,9 @@ async fn completion_cleans_observation_state_atomically_and_replays_after_reopen
     sqlx::query("DROP TRIGGER fixture_reject_cursor_delete")
         .execute(&db)
         .await?;
-    let completed = store.complete_inbox_dispatch(&admission, /*completed_at_ms*/ 8).await?;
+    let completed = store
+        .complete_inbox_dispatch(&admission, /*completed_at_ms*/ 8)
+        .await?;
     assert_eq!(completed.state, InboxDispatchState::Completed);
     let count: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM matrix_turn_recovery")
         .fetch_one(&db)
@@ -165,7 +171,9 @@ async fn completion_cleans_observation_state_atomically_and_replays_after_reopen
                  VALUES (?, 'thread', 'turn', 'old-live-cursor', ?, 1, 1)")
         .bind(id.as_str()).bind("a".repeat(64)).execute(&db).await?;
     assert_eq!(
-        reopened.complete_inbox_dispatch(&wrong, /*completed_at_ms*/ 9).await,
+        reopened
+            .complete_inbox_dispatch(&wrong, /*completed_at_ms*/ 9)
+            .await,
         Err(MatrixDurableError::Conflict)
     );
     assert_eq!(
@@ -175,7 +183,9 @@ async fn completion_cleans_observation_state_atomically_and_replays_after_reopen
         1
     );
     assert_eq!(
-        reopened.complete_inbox_dispatch(&admission, /*completed_at_ms*/ 9).await?,
+        reopened
+            .complete_inbox_dispatch(&admission, /*completed_at_ms*/ 9)
+            .await?,
         completed
     );
     assert_eq!(
@@ -189,9 +199,8 @@ async fn completion_cleans_observation_state_atomically_and_replays_after_reopen
     Ok(())
 }
 
-
 async fn stored_progress(path: &std::path::Path) -> TestResult<(String, String, i64, i64)> {
-    let db = fixture_pool(&path).await?;
+    let db = fixture_pool(path).await?;
     let progress = sqlx::query_as(
         "SELECT cursor, cycle_anchor_sha256, cycle_power, cycle_distance
          FROM matrix_turn_recovery",
@@ -302,7 +311,9 @@ async fn current_0018_upgrade_preserves_cursor_and_original_migration_checksums(
     .open_durable_evidence_pool(&path)
     .await?;
     let mut connection = pool.acquire().await?;
-    connection.ensure_migrations_table("_sqlx_migrations").await?;
+    connection
+        .ensure_migrations_table("_sqlx_migrations")
+        .await?;
     let migrator = sqlx::migrate!("./migrations");
     for migration in migrator.iter().filter(|migration| migration.version <= 18) {
         connection.apply("_sqlx_migrations", migration).await?;
@@ -352,7 +363,9 @@ async fn current_0018_upgrade_preserves_cursor_and_original_migration_checksums(
          VALUES (?, ?, ?, 1, 1, ?, 'admitted', 'thread', 'turn', 4, 5)",
     )
     .bind(event.as_str())
-    .bind(codex_hepta_matrix_protocol::client_user_message_id(&agent, &room, &event))
+    .bind(codex_hepta_matrix_protocol::client_user_message_id(
+        &agent, &room, &event,
+    ))
     .bind(room.as_str())
     .bind(room_project_idempotency_key(&agent, &room))
     .execute(&pool)
@@ -367,7 +380,10 @@ async fn current_0018_upgrade_preserves_cursor_and_original_migration_checksums(
     pool.close().await;
 
     let upgraded = MatrixDurableStore::open(&layout, MatrixDurableConfig::default()).await?;
-    let admitted = upgraded.inbox_dispatch(&event).await?.ok_or("missing dispatch")?;
+    let admitted = upgraded
+        .inbox_dispatch(&event)
+        .await?
+        .ok_or("missing dispatch")?;
     assert_eq!(
         upgraded.turn_recovery_cursor(&admitted).await?,
         Some("legacy-page".to_string())

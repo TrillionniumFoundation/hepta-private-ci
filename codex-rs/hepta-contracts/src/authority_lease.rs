@@ -1777,7 +1777,6 @@ mod tests {
 #[path = "authority_lease_entry_clock_tests.rs"]
 mod entry_clock_tests;
 
-
 #[cfg(all(test, any(unix, windows)))]
 #[path = "authority_lease_cas_retry_tests.rs"]
 mod cas_retry_tests;

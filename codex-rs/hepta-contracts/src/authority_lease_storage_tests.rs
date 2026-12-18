@@ -7,7 +7,11 @@ use std::time::Duration;
 #[test]
 fn fifo_snapshot_is_rejected_without_waiting_for_a_writer() {
     let directory = tempfile::tempdir().unwrap();
-    std::fs::set_permissions(directory.path(), std::fs::Permissions::from_mode(/*mode*/ 0o700)).unwrap();
+    std::fs::set_permissions(
+        directory.path(),
+        std::fs::Permissions::from_mode(/*mode*/ 0o700),
+    )
+    .unwrap();
     let root = prepare_directory(directory.path()).unwrap();
     #[cfg(target_vendor = "apple")]
     assert!(
@@ -51,7 +55,11 @@ fn fifo_snapshot_is_rejected_without_waiting_for_a_writer() {
 #[test]
 fn revocation_retry_at_revision_limit_requires_the_exact_predecessor() {
     let directory = tempfile::tempdir().unwrap();
-    std::fs::set_permissions(directory.path(), std::fs::Permissions::from_mode(/*mode*/ 0o700)).unwrap();
+    std::fs::set_permissions(
+        directory.path(),
+        std::fs::Permissions::from_mode(/*mode*/ 0o700),
+    )
+    .unwrap();
     let registry = AuthorityLeaseRegistry::open_state_dir(
         directory.path(),
         "revision-owner".into(),
@@ -104,7 +112,10 @@ fn revocation_retry_at_revision_limit_requires_the_exact_predecessor() {
 fn lease_replacement_at_revision_limit_cannot_change_the_retained_record()
 -> Result<(), Box<dyn std::error::Error>> {
     let directory = tempfile::tempdir()?;
-    std::fs::set_permissions(directory.path(), std::fs::Permissions::from_mode(/*mode*/ 0o700))?;
+    std::fs::set_permissions(
+        directory.path(),
+        std::fs::Permissions::from_mode(/*mode*/ 0o700),
+    )?;
     let registry = AuthorityLeaseRegistry::open_state_dir(
         directory.path(),
         "replacement-limit-owner".into(),

@@ -303,12 +303,8 @@ fn revoke_retry_requires_checked_successor_at_revision_limit()
         registry.persist_or_fence(&mut state, next)?;
     }
     let before = Instant::now() + Duration::from_secs(/*secs*/ 10);
-    let receipt = registry.revoke_before(
-        "bounded-original-lease",
-        u64::MAX - 1,
-        [9; 32],
-        before,
-    )?;
+    let receipt =
+        registry.revoke_before("bounded-original-lease", u64::MAX - 1, [9; 32], before)?;
     assert_eq!(receipt.previous_lease_revision, u64::MAX - 1);
     assert_eq!(receipt.lease_revision, u64::MAX);
     let frontier = registry.frontier()?;

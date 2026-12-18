@@ -601,13 +601,8 @@ pub(crate) async fn run_notes_operation_reconciler(
 ) -> Result<(), AgentdError> {
     notes.validate_host(&host)?;
     let destination = notes.target.destination_id();
-    production_operation_reconciler::run_for_destination(
-        host,
-        &destination,
-        interval,
-        cancellation,
-    )
-    .await
+    production_operation_reconciler::run_for_destination(host, &destination, interval, cancellation)
+        .await
 }
 
 async fn monitor_runtime(

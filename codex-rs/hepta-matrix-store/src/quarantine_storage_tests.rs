@@ -3,7 +3,8 @@ use crate::MatrixDurableError;
 use pretty_assertions::assert_eq;
 
 #[tokio::test]
-async fn retained_quarantine_rows_must_match_both_source_and_dispatch() -> Result<(), Box<dyn std::error::Error>> {
+async fn retained_quarantine_rows_must_match_both_source_and_dispatch()
+-> Result<(), Box<dyn std::error::Error>> {
     // A small owned relational fixture exercises the startup consistency check.
     // Production schema protections remain unchanged.
     for change in [
@@ -47,7 +48,10 @@ async fn retained_quarantine_rows_must_match_both_source_and_dispatch() -> Resul
         .await?;
         verify_storage(&pool).await?;
         sqlx::query(change).execute(&pool).await?;
-        assert_eq!(verify_storage(&pool).await, Err(MatrixDurableError::Corrupt));
+        assert_eq!(
+            verify_storage(&pool).await,
+            Err(MatrixDurableError::Corrupt)
+        );
         pool.close().await;
     }
     Ok(())

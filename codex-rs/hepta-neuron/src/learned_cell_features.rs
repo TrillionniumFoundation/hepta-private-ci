@@ -68,7 +68,7 @@ impl SharedLearnedFeatures770V1 {
         }
         let source_end = HEADER_BYTES + rows as usize * 32;
         let mut sources = Vec::with_capacity(rows as usize);
-        for chunk in bytes[HEADER_BYTES..source_end].chunks_exact(32) {
+        for chunk in bytes[HEADER_BYTES..source_end].as_chunks::<32>().0 {
             let mut value = [0_u8; 32];
             value.copy_from_slice(chunk);
             let source = Digest32::from_array(value);
@@ -78,7 +78,7 @@ impl SharedLearnedFeatures770V1 {
             sources.push(source);
         }
         let mut normalized = Vec::with_capacity(rows as usize * LEARNED_FEATURE_WIDTH_770_V1);
-        for chunk in bytes[source_end..].chunks_exact(8) {
+        for chunk in bytes[source_end..].as_chunks::<8>().0 {
             let mut value = [0_u8; 8];
             value.copy_from_slice(chunk);
             let value = f64::from_le_bytes(value);
@@ -87,7 +87,7 @@ impl SharedLearnedFeatures770V1 {
             }
             normalized.push(value);
         }
-        for row in normalized.chunks_exact_mut(LEARNED_FEATURE_WIDTH_770_V1) {
+        for row in normalized.as_chunks_mut::<LEARNED_FEATURE_WIDTH_770_V1>().0 {
             let norm = row.iter().map(|x| x * x).sum::<f64>().sqrt();
             if !norm.is_finite() {
                 return Err(LearnedFeatureError770V1::Nonfinite);
