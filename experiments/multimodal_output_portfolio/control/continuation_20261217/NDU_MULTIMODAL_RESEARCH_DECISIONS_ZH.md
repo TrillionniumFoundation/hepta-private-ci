@@ -12,6 +12,8 @@ encoder 将输入变为受控 forward 的初始条件，再用递归 NDU 配置�
 
 最新main为1c9bba2f4add855f5f47bde99d340bad3b7ab731，完整增量仅4个Rust路径（2新增），当前文件12,594、Hepta Rust路径1,536，其余Cargo/workspace清点不变。新增累计holdout风险预算接到原CAS/file-store/runner；ROOT全文审阅两新文件及两完整修改片段，未重跑Rust测试。[最新增量与并行复核](LATEST_MAIN_AND_CONCURRENT_REVIEW_ZH.md)记录其可用范围。
 
+本轮[生产接线增量审阅](PRODUCTION_WIRING_SOURCE_REVIEW_ZH.md)另实际全文19件源码、5件局部，逐件去重关系在清单中。已有Q32动态owner证据和独立评价的参数proposal生产路径，也有从真实Decision/Outcome派生的窄terminal训练、发布、加载、预测链。通用CellUpdatePort适配、实际候选权重物化与152参数/自然多模态消费者仍有缺口；world model输入虽然成对，输出却只保留均值与next-state边际，尚未提供一般NDU需要的联合随机结构。这一修订不将静态实现存在写成本轮运行成功。
+
 ## 2. 精确定义对象
 
 令输入 x 包含文字、声音、图像、视频及任务要求。编码上下文 c=Eθ(x)，初始生成状态 X0=Iθ(c,ξ)，其中 ξ 是记录分布和身份的生成噪声。把条件上下文保留为后续状态的一部分，避免只有一个初始向量却在后续失去任务条件。

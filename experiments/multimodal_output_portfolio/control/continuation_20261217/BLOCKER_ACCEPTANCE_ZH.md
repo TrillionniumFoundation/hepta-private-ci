@@ -43,7 +43,7 @@ policy90结果在本稿中明确归因root的实际回收；本稿作者未重�
 
 ## B1：生产learner与CellUpdatePort接线
 
-现状：仓库已有真实SGD、Adam、ridge等训练；固定main已核CellUpdatePortV1具体实现仅见测试，IndependentModulatorV1也缺普通安全外部调用方可用的首个构造入口。[A]
+现状：[生产接线增量审阅](PRODUCTION_WIRING_SOURCE_REVIEW_ZH.md)已全文核19个源码（5旧全文复核、2旧局部补全、12新增全文），另5个局部。已有Q32动态owner证据→独立评价→参数proposal，以及从真实Decision/Outcome派生的窄terminal训练、发布、加载、预测生产链。通用CellUpdatePortV1显式实现仍仅见测试，Q24 IndependentModulatorV1缺安全首构造入口；这些缺口不能泛化成全部生产learner/modulator不存在。静态存在不冒称本轮运行成功。
 
 - 为明确profile接通非测试learner adapter，绑定真实数据/目标、trainable mask、预算、候选参数及source frontier/generation/dataset版本。
 
@@ -57,7 +57,7 @@ policy90结果在本稿中明确归因root的实际回收；本稿作者未重�
 
 ## B2：joint NDU critic与递归备份
 
-现状：旧mean outcome加next-state边际符合风险中性基线；JointAtom有限参考已运行，总体联合law、critic与外层driver/learner仍需接通。[A][R]
+现状：实际WorldModelSampleV1已有成对(state,action,next_state,outcome,evidence)，但拟合预测归约成mean outcome与next-state边际；摘要承诺原配对不等于预测接口保留联合law。既有owner-derived terminal路线可复用，通用dataset成员校验本身不重算每个数值字段。JointAtom有限参考已运行；总体联合law、critic与外层driver/learner仍需接通。见[逐件源码与配对反例](PRODUCTION_WIRING_SOURCE_REVIEW_ZH.md)。[A][R]
 
 - 保留旧V1用途，增加同一state/action下的joint predictor/backup，明确outcome、next-state、创新、时钟/持有时长、reset和费用的联合配对、权重、terminal、精度、来源和模型/critic版本；实际scheme不需要某字段时给出条件化简依据。
 

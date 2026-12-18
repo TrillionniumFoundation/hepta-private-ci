@@ -26,7 +26,7 @@ encoder形成共同信息状态，再以递归NDU控制多个真实生成过程�
 
 原teacher候选CE 0.5213081062，仍低于static 0.5866760645；count-tail v5改善区间[−0.0023542241430545487,0.0219752058802012493]跨0，均未接受。Natural36从7到25步的cosine平均增益仅约0.000106585，sampled约0.000083978，第三seed为负；同输入重构仍须保留identity-copy基线。
 
-开放项包括：生产learner/modulator及完整联合outcome接线；152参数实际布局/训练/成本；共享前缀执行与真实控制器；独立自然任务及四模态输出；encoder/decoder兼容；HIA张量与采样；一般连续NDU一致性和生产误差界；旧Colab19件原件。各项关闭条件见[BLOCKER_ACCEPTANCE_ZH.md](continuation_20261217/BLOCKER_ACCEPTANCE_ZH.md)。
+已补19件全文和5件局部[生产源码审阅](continuation_20261217/PRODUCTION_WIRING_SOURCE_REVIEW_ZH.md)：Q32动态调制/独立评价proposal及窄terminal学习链已存在；通用CellUpdate和完整joint critic仍未接通。开放项包括：实际候选权重物化与完整联合outcome接线；152参数实际布局/训练/成本；共享前缀执行与真实控制器；独立自然任务及四模态输出；encoder/decoder兼容；HIA张量与采样；一般连续NDU一致性和生产误差界；旧Colab19件原件。各项关闭条件见[BLOCKER_ACCEPTANCE_ZH.md](continuation_20261217/BLOCKER_ACCEPTANCE_ZH.md)。
 
 最近正常资源查询于07:47 UTC完成：Colab qiqian/T4 authenticated=true、ready=true，Kaggle三个已配置候选仍HTTP_ERROR。05:42 AUTH_KEYRING_LOCKED保留为历史；GitHub403已恢复。[查询及恢复原件](continuation_20261217/resource_recheck_20261218_0747/)分别记录资源、旧科学请求和原缓存。
 
