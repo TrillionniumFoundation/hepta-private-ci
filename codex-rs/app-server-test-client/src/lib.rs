@@ -88,6 +88,7 @@ use tungstenite::stream::MaybeTlsStream;
 use url::Url;
 use uuid::Uuid;
 
+mod account_output;
 mod loopback_responses_server;
 mod plugin_analytics_capture;
 mod plugin_analytics_mutation_smoke;
@@ -245,11 +246,18 @@ enum CliCommand {
         /// AWS Region for the Amazon Bedrock Mantle endpoint.
         #[arg(long, value_name = "REGION")]
         region: Option<String>,
+        /// Allow authorization URLs or device codes on stdout, including pipes and files.
+        #[arg(long)]
+        allow_sensitive_output: bool,
     },
     /// Log out of the current account and wait for the account update.
     TestLogout,
     /// Fetch the current account rate limits from the Codex app-server.
-    GetAccountRateLimits,
+    GetAccountRateLimits {
+        /// Print the complete account snapshot, which can contain account metadata.
+        #[arg(long)]
+        details: bool,
+    },
     /// List the available models from the Codex app-server.
     #[command(name = "model-list")]
     ModelList,
@@ -438,6 +446,7 @@ pub async fn run() -> Result<()> {
             amazon_bedrock,
             api_key,
             region,
+            allow_sensitive_output,
         } => {
             ensure_dynamic_tools_unused(&dynamic_tools, "test-login")?;
             let endpoint = resolve_endpoint(codex_bin, url)?;
@@ -450,17 +459,27 @@ pub async fn run() -> Result<()> {
             } else {
                 TestLoginMode::ChatgptBrowser
             };
-            test_login(&endpoint, &config_overrides, mode).await
+            let login_output = if allow_sensitive_output {
+                account_output::LoginOutput::AllowSensitiveStdout
+            } else {
+                account_output::LoginOutput::TerminalOnly
+            };
+            test_login(&endpoint, &config_overrides, mode, login_output).await
         }
         CliCommand::TestLogout => {
             ensure_dynamic_tools_unused(&dynamic_tools, "test-logout")?;
             let endpoint = resolve_endpoint(codex_bin, url)?;
             test_logout(&endpoint, &config_overrides).await
         }
-        CliCommand::GetAccountRateLimits => {
+        CliCommand::GetAccountRateLimits { details } => {
             ensure_dynamic_tools_unused(&dynamic_tools, "get-account-rate-limits")?;
             let endpoint = resolve_endpoint(codex_bin, url)?;
-            get_account_rate_limits(&endpoint, &config_overrides).await
+            let output = if details {
+                account_output::RateLimitOutput::Details
+            } else {
+                account_output::RateLimitOutput::Summary
+            };
+            get_account_rate_limits(&endpoint, &config_overrides, output).await
         }
         CliCommand::ModelList => {
             ensure_dynamic_tools_unused(&dynamic_tools, "model-list")?;
@@ -1166,7 +1185,12 @@ async fn test_login(
     endpoint: &Endpoint,
     config_overrides: &[String],
     mode: TestLoginMode,
+    login_output: account_output::LoginOutput,
 ) -> Result<()> {
+    if !matches!(&mode, TestLoginMode::AmazonBedrock { .. }) {
+        // Refuse before connecting or starting a login whose instructions cannot be shown safely.
+        login_output.ensure_available()?;
+    }
     with_client("test-login", endpoint, config_overrides, |client| {
         let initialize = client.initialize()?;
         println!("< initialize response: {initialize:?}");
@@ -1191,7 +1215,10 @@ async fn test_login(
 
                 let completion =
                     client.wait_for_account_login_completion(/*expected_login_id*/ None)?;
-                println!("< account/login/completed notification: success={}", completion.success);
+                println!(
+                    "< account/login/completed notification: success={}",
+                    completion.success
+                );
 
                 loop {
                     let notification = client.next_notification()?;
@@ -1206,26 +1233,13 @@ async fn test_login(
             }
         };
         println!("< account/login/start response received");
-        let login_id = match login_response {
-            LoginAccountResponse::Chatgpt { login_id, auth_url } => {
-                println!("Open the following URL in your browser to continue:\n{auth_url}");
-                login_id
-            }
-            LoginAccountResponse::ChatgptDeviceCode {
-                login_id,
-                verification_url,
-                user_code,
-            } => {
-                println!(
-                    "Open the following URL and enter the code to continue:\n{verification_url}\n\nCode: {user_code}"
-                );
-                login_id
-            }
-            _ => bail!("expected chatgpt login response"),
-        };
+        let login_id = login_output.write_instructions(&login_response)?;
 
-        let completion = client.wait_for_account_login_completion(Some(&login_id))?;
-        println!("< account/login/completed notification: success={}", completion.success);
+        let completion = client.wait_for_account_login_completion(Some(login_id))?;
+        println!(
+            "< account/login/completed notification: success={}",
+            completion.success
+        );
 
         if completion.success {
             println!("Login succeeded.");
@@ -1237,7 +1251,11 @@ async fn test_login(
     .await
 }
 
-async fn get_account_rate_limits(endpoint: &Endpoint, config_overrides: &[String]) -> Result<()> {
+async fn get_account_rate_limits(
+    endpoint: &Endpoint,
+    config_overrides: &[String],
+    output: account_output::RateLimitOutput,
+) -> Result<()> {
     with_client(
         "get-account-rate-limits",
         endpoint,
@@ -1247,9 +1265,7 @@ async fn get_account_rate_limits(endpoint: &Endpoint, config_overrides: &[String
             println!("< initialize response: {initialize:?}");
 
             let response = client.get_account_rate_limits()?;
-            println!("< account/rateLimits/read response: {response:?}");
-
-            Ok(())
+            account_output::write_rate_limits(&mut std::io::stdout().lock(), &response, output)
         },
     )
     .await
