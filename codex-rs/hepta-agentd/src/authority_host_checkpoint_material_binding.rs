@@ -5,7 +5,7 @@ use codex_hepta_memory::CognitiveCheckpointReceipt;
 
 pub(super) enum FreshMaterial {
     LogicalOnly,
-    Physical(Box<RootMaterialProfile>),
+    Physical(Box<RootMaterialProfile>, Arc<std::fs::File>),
 }
 
 impl FreshMaterial {
@@ -15,9 +15,9 @@ impl FreshMaterial {
     ) -> Result<Option<RootCheckpointMaterial>, AuthorityTrustError> {
         match self {
             Self::LogicalOnly => Ok(None),
-            Self::Physical(profile) => {
+            Self::Physical(profile, writer_custody) => {
                 let owner = RootCheckpointMaterial::open(*profile, head.peer_lifetime.clone())?;
-                owner.prepare(receipt(head)?, SourceCustody::FreshRoot)?;
+                owner.prepare(receipt(head)?, SourceCustody::FreshRoot(writer_custody))?;
                 Ok(Some(owner))
             }
         }
@@ -53,12 +53,13 @@ impl HostCognitiveCheckpoint {
 
     pub(crate) fn reopen_material_installation(
         &self,
+        writer_custody: Arc<std::fs::File>,
     ) -> Result<codex_hepta_memory::InstalledRootCheckpointImage, AuthorityTrustError> {
-        let head = self.current_for_handoff()?;
+        let head = self.current_for_handoff_with_custody(Some(&writer_custody))?;
         self.material
             .as_ref()
             .ok_or(AuthorityTrustError::Invalid)?
-            .reopen_installation(receipt(&head)?)
+            .reopen_installation(receipt(&head)?, writer_custody)
     }
 
     /// Called only by the original fresh service while its opaque fresh DB
@@ -69,13 +70,14 @@ impl HostCognitiveCheckpoint {
         initial_cut: CognitiveRecoveryAnchor,
         clock: Arc<dyn AuthorityClock>,
         profile: RootMaterialProfile,
+        writer_custody: Arc<std::fs::File>,
     ) -> Result<Self, AuthorityTrustError> {
         Self::initialize_fresh_inner(
             directory,
             registration,
             initial_cut,
             clock,
-            FreshMaterial::Physical(Box::new(profile)),
+            FreshMaterial::Physical(Box::new(profile), Arc::clone(&writer_custody)),
         )
     }
 
@@ -114,10 +116,21 @@ impl HostCognitiveCheckpoint {
         &self,
         head: &CognitiveCheckpointHead,
     ) -> Result<(), AuthorityTrustError> {
+        self.verify_material_with_custody(head, None)
+    }
+
+    pub(super) fn verify_material_with_custody(
+        &self,
+        head: &CognitiveCheckpointHead,
+        writer_custody: Option<&Arc<std::fs::File>>,
+    ) -> Result<(), AuthorityTrustError> {
         if head.phase == CognitiveCheckpointPhase::Current
             && let Some(material) = &self.material
         {
-            material.verify(receipt(head)?)?;
+            match writer_custody {
+                Some(writer) => material.verify_with_writer(receipt(head)?, Arc::clone(writer))?,
+                None => material.verify(receipt(head)?)?,
+            }
         }
         Ok(())
     }

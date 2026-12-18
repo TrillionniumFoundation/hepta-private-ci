@@ -5,7 +5,7 @@ use super::*;
 use std::sync::mpsc;
 
 pub(crate) enum SourceCustody {
-    FreshRoot,
+    FreshRoot(Arc<File>),
     RegisteredPublisher,
 }
 
@@ -20,10 +20,30 @@ enum Command {
     ReopenInstallation,
 }
 
+// The payload (including any actual installation guard) always retires before
+// this share of the original locked File. Both queued work and an unread result
+// use this same envelope; a caller timeout cannot strip its custody.
+struct WriterHeld<T> {
+    value: T,
+    writer_custody: Option<Arc<File>>,
+}
+
+impl<T> WriterHeld<T> {
+    fn map<U>(self, operation: impl FnOnce(T, Option<&Arc<File>>) -> U) -> WriterHeld<U> {
+        let Self { value, writer_custody } = self;
+        let value = operation(value, writer_custody.as_ref());
+        WriterHeld { value, writer_custody }
+    }
+
+    fn into_value(self) -> T {
+        self.value
+    }
+}
+
 struct Job {
     candidate: CognitiveCheckpointReceipt,
     command: Command,
-    response: mpsc::SyncSender<Result<Outcome, AuthorityTrustError>>,
+    response: mpsc::SyncSender<WriterHeld<Result<Outcome, AuthorityTrustError>>>,
 }
 
 enum Outcome {
@@ -32,7 +52,7 @@ enum Outcome {
 }
 
 pub(crate) struct RootCheckpointMaterial {
-    sender: mpsc::SyncSender<Job>,
+    sender: mpsc::SyncSender<WriterHeld<Job>>,
     peer: codex_hepta_memory::CognitiveCheckpointPeerLifetime,
     deadline: Duration,
     occupied: Arc<AtomicBool>,
@@ -47,7 +67,7 @@ impl RootCheckpointMaterial {
             return Err(AuthorityTrustError::Invalid);
         }
         let area = MaterialArea::open(&profile)?;
-        let (sender, receiver) = mpsc::sync_channel::<Job>(1);
+        let (sender, receiver) = mpsc::sync_channel::<WriterHeld<Job>>(1);
         let occupied = Arc::new(AtomicBool::new(false));
         let worker_occupied = Arc::clone(&occupied);
         let peer_uid = peer.uid;
@@ -62,39 +82,47 @@ impl RootCheckpointMaterial {
                     Err(_) => return,
                 };
                 while let Ok(job) = receiver.recv() {
-                    let result = runtime.block_on(async {
-                        match job.command {
-                            Command::Capture { source, publisher } => {
-                                publisher.require_alive()?;
-                                let uid = match source {
-                                    SourceCustody::FreshRoot => 0,
-                                    SourceCustody::RegisteredPublisher => peer_uid,
-                                };
-                                let captured = area.prepare(&job.candidate, uid).await?;
-                                publisher.require_alive()?;
-                                Ok(Outcome::Verified(Box::new(captured)))
+                    let completed = job.map(|job, writer_custody| {
+                        let result = runtime.block_on(async {
+                            match job.command {
+                                Command::Capture { source, publisher } => {
+                                    publisher.require_alive()?;
+                                    let uid = match source {
+                                        SourceCustody::FreshRoot(_writer) => 0,
+                                        SourceCustody::RegisteredPublisher => peer_uid,
+                                    };
+                                    let captured = area.prepare(
+                                        &job.candidate, uid, writer_custody,
+                                    ).await?;
+                                    publisher.require_alive()?;
+                                    Ok(Outcome::Verified(Box::new(captured)))
+                                }
+                                Command::Verify => area
+                                    .verify(&job.candidate, writer_custody)
+                                    .await
+                                    .map(Box::new)
+                                    .map(Outcome::Verified),
+                                Command::Rebind(previous) => area
+                                    .rebind(&previous, &job.candidate,
+                                        writer_custody.ok_or(AuthorityTrustError::Invalid)?)
+                                    .await
+                                    .map(Box::new)
+                                    .map(Outcome::Verified),
+                                Command::Install => area.install(
+                                    &job.candidate,
+                                    writer_custody.ok_or(AuthorityTrustError::Invalid)?,
+                                ).await.map(Outcome::Installed),
+                                Command::ReopenInstallation => area.reopen_installation(
+                                    &job.candidate,
+                                    writer_custody.ok_or(AuthorityTrustError::Invalid)?,
+                                ).await.map(Outcome::Installed),
                             }
-                            Command::Verify => area
-                                .verify(&job.candidate)
-                                .await
-                                .map(Box::new)
-                                .map(Outcome::Verified),
-                            Command::Rebind(previous) => area
-                                .rebind(&previous, &job.candidate)
-                                .await
-                                .map(Box::new)
-                                .map(Outcome::Verified),
-                            Command::Install => {
-                                area.install(&job.candidate).await.map(Outcome::Installed)
-                            }
-                            Command::ReopenInstallation => area
-                                .reopen_installation(&job.candidate)
-                                .await
-                                .map(Outcome::Installed),
-                        }
+                        });
+                        (job.response, result)
                     });
                     worker_occupied.store(false, Ordering::Release);
-                    let _ = job.response.send(result);
+                    let WriterHeld { value: (response, result), writer_custody } = completed;
+                    let _ = response.send(WriterHeld { value: result, writer_custody });
                 }
             })
             .map_err(|_| AuthorityTrustError::Unavailable)?;
@@ -112,7 +140,11 @@ impl RootCheckpointMaterial {
         source: SourceCustody,
     ) -> Result<(), AuthorityTrustError> {
         let publisher = RetainedCheckpointPublisher::capture(self.peer.clone())?;
-        self.call(candidate, Command::Capture { source, publisher })
+        let writer_custody = match &source {
+            SourceCustody::FreshRoot(writer) => Some(Arc::clone(writer)),
+            SourceCustody::RegisteredPublisher => None,
+        };
+        self.call(candidate, Command::Capture { source, publisher }, writer_custody)
             .map(|_| ())
     }
 
@@ -120,14 +152,22 @@ impl RootCheckpointMaterial {
         &self,
         candidate: CognitiveCheckpointReceipt,
     ) -> Result<(), AuthorityTrustError> {
-        self.call(candidate, Command::Verify).map(|_| ())
+        self.call(candidate, Command::Verify, /*writer_custody*/ None).map(|_| ())
+    }
+
+    pub(crate) fn verify_with_writer(
+        &self,
+        candidate: CognitiveCheckpointReceipt,
+        writer_custody: Arc<File>,
+    ) -> Result<(), AuthorityTrustError> {
+        self.call(candidate, Command::Verify, Some(writer_custody)).map(|_| ())
     }
 
     pub(crate) fn observe(
         &self,
         current: CognitiveCheckpointReceipt,
     ) -> Result<HostPhysicalCurrentObservation, AuthorityTrustError> {
-        match self.call(current, Command::Verify)? {
+        match self.call(current, Command::Verify, /*writer_custody*/ None)? {
             Outcome::Verified(record) => Ok(HostPhysicalCurrentObservation {
                 current: record.candidate,
                 material_sha256: record.image_sha256,
@@ -141,16 +181,18 @@ impl RootCheckpointMaterial {
         &self,
         previous: CognitiveCheckpointReceipt,
         candidate: CognitiveCheckpointReceipt,
+        writer_custody: Arc<File>,
     ) -> Result<(), AuthorityTrustError> {
-        self.call(candidate, Command::Rebind(Box::new(previous)))
+        self.call(candidate, Command::Rebind(Box::new(previous)), Some(writer_custody))
             .map(|_| ())
     }
 
     pub(crate) fn install(
         &self,
         previous: CognitiveCheckpointReceipt,
+        writer_custody: Arc<File>,
     ) -> Result<codex_hepta_memory::InstalledRootCheckpointImage, AuthorityTrustError> {
-        match self.call(previous, Command::Install)? {
+        match self.call(previous, Command::Install, Some(writer_custody))? {
             Outcome::Installed(image) => Ok(image),
             Outcome::Verified(_) => Err(AuthorityTrustError::Invalid),
         }
@@ -159,8 +201,9 @@ impl RootCheckpointMaterial {
     pub(crate) fn reopen_installation(
         &self,
         current: CognitiveCheckpointReceipt,
+        writer_custody: Arc<File>,
     ) -> Result<codex_hepta_memory::InstalledRootCheckpointImage, AuthorityTrustError> {
-        match self.call(current, Command::ReopenInstallation)? {
+        match self.call(current, Command::ReopenInstallation, Some(writer_custody))? {
             Outcome::Installed(image) => Ok(image),
             Outcome::Verified(_) => Err(AuthorityTrustError::Invalid),
         }
@@ -170,6 +213,7 @@ impl RootCheckpointMaterial {
         &self,
         candidate: CognitiveCheckpointReceipt,
         command: Command,
+        writer_custody: Option<Arc<File>>,
     ) -> Result<Outcome, AuthorityTrustError> {
         let (response, receiver) = mpsc::sync_channel(1);
         if self
@@ -181,10 +225,9 @@ impl RootCheckpointMaterial {
         }
         if self
             .sender
-            .try_send(Job {
-                candidate,
-                command,
-                response,
+            .try_send(WriterHeld {
+                value: Job { candidate, command, response },
+                writer_custody,
             })
             .is_err()
         {
@@ -194,5 +237,10 @@ impl RootCheckpointMaterial {
         receiver
             .recv_timeout(self.deadline)
             .map_err(|_| AuthorityTrustError::Unavailable)?
+            .into_value()
     }
 }
+
+#[cfg(test)]
+#[path = "authority_host_checkpoint_material_custody_tests.rs"]
+mod custody_tests;

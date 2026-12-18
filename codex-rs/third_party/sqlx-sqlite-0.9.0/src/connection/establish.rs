@@ -3,6 +3,7 @@ use crate::connection::ConnectionState;
 use crate::connection::LogSettings;
 use crate::connection::Statements;
 use crate::error::Error;
+use crate::options::RetainedConnectionResource;
 use crate::SqliteConnectOptions;
 use libsqlite3_sys::sqlite3_busy_timeout;
 use libsqlite3_sys::SQLITE_OPEN_CREATE;
@@ -42,10 +43,17 @@ pub struct EstablishParams {
     pub(crate) command_channel_size: usize,
     #[cfg(feature = "regexp")]
     register_regexp_function: bool,
+    retained_resource: Option<RetainedConnectionResource>,
 }
 
 impl EstablishParams {
     pub fn from_options(options: &SqliteConnectOptions) -> Result<Self, Error> {
+        // Upgrade before a worker can be queued or begin opening SQLite.
+        let retained_resource = options
+            .resource_custody
+            .as_ref()
+            .map(|resource| resource.acquire())
+            .transpose()?;
         let mut filename = options
             .filename
             .to_str()
@@ -158,12 +166,13 @@ impl EstablishParams {
             extensions,
             thread_name: (options.thread_name)(thread_id as u64),
             command_channel_size: options.command_channel_size,
+            retained_resource,
             #[cfg(feature = "regexp")]
             register_regexp_function: options.register_regexp_function,
         })
     }
 
-    pub(crate) fn establish(&self) -> Result<ConnectionState, Error> {
+    pub(crate) fn establish(self) -> Result<ConnectionState, Error> {
         let mut handle = ConnectionHandle::open(&self.filename, self.open_flags)?;
 
         #[cfg(feature = "load-extension")]
@@ -200,6 +209,7 @@ impl EstablishParams {
             preupdate_hook_callback: None,
             commit_hook_callback: None,
             rollback_hook_callback: None,
+            _retained_resource: self.retained_resource,
         })
     }
 

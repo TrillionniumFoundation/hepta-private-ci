@@ -175,6 +175,13 @@ impl HostCognitiveCheckpoint {
     pub(crate) fn current_for_handoff(
         &self,
     ) -> Result<CognitiveCheckpointHead, AuthorityTrustError> {
+        self.current_for_handoff_with_custody(None)
+    }
+
+    fn current_for_handoff_with_custody(
+        &self,
+        writer_custody: Option<&Arc<std::fs::File>>,
+    ) -> Result<CognitiveCheckpointHead, AuthorityTrustError> {
         let _guard = self
             .exchange_lock
             .try_lock()
@@ -186,7 +193,8 @@ impl HostCognitiveCheckpoint {
         if head.phase != CognitiveCheckpointPhase::Current {
             return Err(AuthorityTrustError::Invalid);
         }
-        self.verify_material(&head).map_err(|_| self.close())?;
+        self.verify_material_with_custody(&head, writer_custody)
+            .map_err(|_| self.close())?;
         if !self.within_expiry()? {
             return Err(self.close());
         }

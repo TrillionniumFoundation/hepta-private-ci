@@ -80,6 +80,7 @@ impl HostCognitiveCheckpoint {
         successor: &RetainedCheckpointPublisher,
         clock: Arc<dyn AuthorityClock>,
         profile: RootMaterialProfile,
+        writer_custody: Arc<std::fs::File>,
     ) -> Result<Self, AuthorityTrustError> {
         Self::adopt_current_with_predecessor(
             directory,
@@ -88,7 +89,7 @@ impl HostCognitiveCheckpoint {
             registration,
             successor,
             clock,
-            AdoptMaterial::Physical(Box::new(profile)),
+            AdoptMaterial::Physical(Box::new(profile), Arc::clone(&writer_custody)),
         )
     }
 
@@ -161,7 +162,7 @@ impl HostCognitiveCheckpoint {
 
 enum AdoptMaterial {
     LogicalOnly,
-    Physical(Box<RootMaterialProfile>),
+    Physical(Box<RootMaterialProfile>, Arc<std::fs::File>),
 }
 
 impl AdoptMaterial {
@@ -172,7 +173,7 @@ impl AdoptMaterial {
     ) -> Result<Option<RootCheckpointMaterial>, AuthorityTrustError> {
         match self {
             Self::LogicalOnly => Ok(None),
-            Self::Physical(profile) => {
+            Self::Physical(profile, writer_custody) => {
                 let material = RootCheckpointMaterial::open(*profile, next.peer_lifetime.clone())?;
                 material.rebind(
                     previous.clone(),
@@ -180,6 +181,7 @@ impl AdoptMaterial {
                         token: token_for(next)?,
                         head: next.clone(),
                     },
+                    writer_custody,
                 )?;
                 Ok(Some(material))
             }

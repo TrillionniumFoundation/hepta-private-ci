@@ -15,6 +15,8 @@ pub(crate) struct PreparedMaterialRecovery {
     clock: Arc<dyn AuthorityClock>,
     directory: Arc<RootAuthorityDirectory>,
     material: RootCheckpointMaterial,
+    // Drop original recovery resources before the same registered writer File.
+    writer_custody: Arc<std::fs::File>,
 }
 
 /// One-shot installation holds the physical exclusive lock. Adoption consumes
@@ -38,6 +40,7 @@ impl InstalledMaterialRecovery {
             &recovery.successor,
             recovery.clock,
             recovery.profile,
+            Arc::clone(&recovery.writer_custody),
         )?;
         Ok((backend, self.installed))
     }
@@ -49,6 +52,7 @@ impl PreparedMaterialRecovery {
         profile: RootMaterialProfile,
         registration: HostCognitiveCheckpointRegistration,
         clock: Arc<dyn AuthorityClock>,
+        writer_custody: Arc<std::fs::File>,
     ) -> Result<Self, AuthorityTrustError> {
         let store = HostAuthorityFrontierStore::<CognitiveCheckpointHead>::open(
             Arc::clone(&directory),
@@ -81,17 +85,24 @@ impl PreparedMaterialRecovery {
             clock,
             directory,
             material,
+            writer_custody,
         };
         result.require_retirement_window()?;
         // No filesystem mutation, live DB capture or Current adoption here.
-        result.material.verify(result.previous.clone())?;
+        result.material.verify_with_writer(
+            result.previous.clone(),
+            Arc::clone(&result.writer_custody),
+        )?;
         result.require_retirement_window()?;
         Ok(result)
     }
 
     pub(crate) fn install(self) -> Result<InstalledMaterialRecovery, AuthorityTrustError> {
         self.require_retirement_window()?;
-        let installed = self.material.install(self.previous.clone())?;
+        let installed = self.material.install(
+            self.previous.clone(),
+            Arc::clone(&self.writer_custody),
+        )?;
         self.require_retirement_window()
             .map_err(|_| AuthorityTrustError::Unavailable)?;
         Ok(InstalledMaterialRecovery {

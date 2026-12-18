@@ -5,6 +5,7 @@ use codex_hepta_memory::ObjectiveSenderWriterFence;
 use codex_hepta_paths::HeptaFleetRoot;
 use pretty_assertions::assert_eq;
 use std::os::unix::fs::DirBuilderExt;
+use std::os::unix::fs::OpenOptionsExt;
 use std::os::unix::fs::PermissionsExt;
 use std::process::Child;
 use std::process::Command;
@@ -142,6 +143,7 @@ struct Fixture {
     clock: Arc<Clock>,
     old: Publisher,
     new: Publisher,
+    writer_custody: Option<Arc<std::fs::File>>,
 }
 
 enum FixtureMaterial {
@@ -188,6 +190,17 @@ impl Fixture {
             peer_lifetime: old.retained.lifetime.clone(),
         };
         let clock = Arc::new(Clock::default());
+        let writer_custody = if matches!(material, FixtureMaterial::Physical) {
+            std::fs::DirBuilder::new().recursive(true).mode(0o700).create(layout.run_root())?;
+            let file = std::fs::OpenOptions::new()
+                .read(true).write(true).create_new(true).mode(0o600)
+                .custom_flags(libc::O_NOFOLLOW | libc::O_CLOEXEC)
+                .open(layout.writer_lock())?;
+            file.try_lock()?;
+            Some(Arc::new(file))
+        } else {
+            None
+        };
         let backend = match material {
             FixtureMaterial::LogicalOnly => HostCognitiveCheckpoint::initialize_fresh(
                 directory.clone(),
@@ -210,6 +223,9 @@ impl Fixture {
                         root: material_root,
                         deadline: Duration::from_secs(5),
                     },
+                    Arc::clone(writer_custody.as_ref().ok_or_else(|| anyhow::anyhow!(
+                        "physical fixture requires its original writer File"
+                    ))?),
                 )
             }
         }?;
@@ -236,7 +252,12 @@ impl Fixture {
             clock,
             old,
             new,
+            writer_custody,
         })
+    }
+
+    fn writer_custody(&self) -> Result<Arc<std::fs::File>, AuthorityTrustError> {
+        self.writer_custody.as_ref().map(Arc::clone).ok_or(AuthorityTrustError::Invalid)
     }
 
     fn adopt(&self) -> Result<HostCognitiveCheckpoint, AuthorityTrustError> {
