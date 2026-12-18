@@ -1,0 +1,135 @@
+{
+  "schema": "ce-colab-environment-prepared-requests-v2",
+  "status": "prepared-not-dispatched",
+  "source_git_blob": "6bbd83fd6db96a50ebfafdd043836b49782d670c",
+  "source_sha256": "87202044d809d715812799320e8fc0a7d2fc2e73d30ef239c41d043fb928be26",
+  "scientific_dispatch": false,
+  "source_commit": "3ec75bf1bf7237bfc2be7708b7ca17eeff8a2a2b",
+  "router_request_id": "ndu81f0-ce-colab-environment-3ec75bf1-v1",
+  "stage": {
+    "tool": "h_text_editor",
+    "arguments": {
+      "command": "create",
+      "path": "ssh://rog/home/qian-qi/HeptaRuntimeTasks/ndu-ce-qualification-3ec75bf1-81f0-v1/ENVIRONMENT.py",
+      "content": "\"\"\"Qualify one ordinary Colab kernel; zero CE cases, model calls, fits or installs.\"\"\"\nfrom datetime import datetime, timezone\nimport hashlib\nimport json\nimport os\nfrom pathlib import Path\nimport resource\nimport subprocess\nimport sys\nimport time\nimport traceback\n\nSCIENCE_COMMIT = \"3ec75bf1bf7237bfc2be7708b7ca17eeff8a2a2b\"\nORIGINAL_PROTOCOL_SHA256 = \"482a63e46b53fe3a3660971c809698535d64ebfefc0f357408535c509f47bcac\"\nORIGINAL_PYTHON = \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python\"\nPROBE = r'''import hashlib\nimport importlib.metadata\nimport json\nimport os\nfrom pathlib import Path\nimport platform\nimport resource\nimport sys\n\nobserved = {\n    \"python_version\": platform.python_version(),\n    \"python_full\": sys.version,\n    \"executable\": str(Path(sys.executable).resolve()),\n    \"implementation\": sys.implementation.name,\n    \"platform\": platform.platform(),\n    \"machine\": platform.machine(),\n    \"byteorder\": sys.byteorder,\n    \"float_info\": {\"mant_dig\": sys.float_info.mant_dig,\n                   \"max_exp\": sys.float_info.max_exp, \"radix\": sys.float_info.radix},\n    \"limits\": {\"cpu\": list(resource.getrlimit(resource.RLIMIT_CPU)),\n               \"address_space\": list(resource.getrlimit(resource.RLIMIT_AS)),\n               \"file_size\": list(resource.getrlimit(resource.RLIMIT_FSIZE))},\n    \"scientific_cases\": 0, \"model_calls\": 0, \"fit_calls\": 0,\n    \"mpmath_imported\": False, \"package_installations\": 0,\n}\ntry:\n    dist = importlib.metadata.distribution(\"mpmath\")\n    observed[\"mpmath_version\"] = dist.version\n    selected = sorted(str(name) for name in (dist.files or ())\n                      if str(name).startswith(\"mpmath/\") and str(name).endswith(\".py\"))\n    if not selected or len(selected) > 256:\n        raise ValueError(\"mpmath Python file count outside qualification bound\")\n    total, binding = 0, {}\n    for name in selected:\n        relative = Path(name)\n        if relative.is_absolute() or \"..\" in relative.parts:\n            raise ValueError(\"Non-relative package metadata entry\")\n        path = Path(dist.locate_file(name))\n        if path.is_symlink() or not path.is_file():\n            raise ValueError(\"Package source is not an ordinary non-symlink file\")\n        with path.open(\"rb\") as stream:\n            raw = stream.read(4194305-total)\n        total += len(raw)\n        if total > 4194304:\n            raise ValueError(\"mpmath source exceeds 4 MiB qualification bound\")\n        binding[name] = hashlib.sha256(raw).hexdigest()\n    canonical = json.dumps(binding, sort_keys=True, separators=(\",\", \":\")).encode()\n    observed[\"mpmath_source_binding\"] = binding\n    observed[\"mpmath_source_binding_sha256\"] = hashlib.sha256(canonical).hexdigest()\n    observed[\"mpmath_source_bytes\"] = total\nexcept Exception as exc:\n    observed[\"mpmath_metadata_error\"] = {\"type\": type(exc).__name__, \"message\": str(exc)}\nprint(json.dumps(observed, sort_keys=True, allow_nan=False), flush=True)\n'''\n\n\ndef save(path, value):\n    with path.open(\"x\", encoding=\"utf-8\") as stream:\n        stream.write(json.dumps(value, indent=2, sort_keys=True, allow_nan=False)+\"\\n\")\n        stream.flush()\n        os.fsync(stream.fileno())\n\n\ndef main():\n    folder = Path.cwd()/\"admission_v1\"\n    folder.mkdir(exist_ok=False)\n    started, clock = datetime.now(timezone.utc).isoformat(), time.monotonic()\n    source = Path(__file__).resolve().read_bytes()\n    save(folder/\"CLAIM.json\", {\n        \"schema\": \"ce-colab-environment-claim-v1\", \"started_utc\": started,\n        \"source_sha256\": hashlib.sha256(source).hexdigest(),\n        \"science_commit\": SCIENCE_COMMIT, \"original_protocol_sha256\": ORIGINAL_PROTOCOL_SHA256,\n        \"automatic_retry\": False, \"scientific_execution_authorized\": False,\n    })\n    probe_file = folder/\"PROBE_SOURCE.py\"\n    with probe_file.open(\"x\", encoding=\"utf-8\") as stream:\n        stream.write(PROBE)\n        stream.flush()\n        os.fsync(stream.fileno())\n    result = {\n        \"schema\": \"ce-colab-environment-qualification-v1\", \"started_utc\": started,\n        \"science_commit\": SCIENCE_COMMIT, \"original_protocol_sha256\": ORIGINAL_PROTOCOL_SHA256,\n        \"source_sha256\": hashlib.sha256(source).hexdigest(),\n        \"probe_source_sha256\": hashlib.sha256(PROBE.encode()).hexdigest(),\n        \"qualification_only\": True, \"scientific_cases\": 0, \"model_calls\": 0,\n        \"fit_calls\": 0, \"package_installations\": 0, \"automatic_retry\": False,\n        \"qualified_for_original_versions\": False, \"original_wrapper_path_matches\": False,\n        \"child_exit_code\": None, \"fatal\": None, \"timed_out\": False,\n        \"child_limits_requested\": {\"cpu_seconds\": 60, \"address_space_bytes\": 536870912},\n        \"probe_wall_seconds\": 20, \"science_wall_seconds_if_later_authorized\": 90,\n    }\n    child = None\n    before = resource.getrusage(resource.RUSAGE_CHILDREN)\n    try:\n        environment = dict(os.environ)\n        for name in (\"OPENBLAS_NUM_THREADS\", \"OMP_NUM_THREADS\", \"MKL_NUM_THREADS\",\n                     \"NUMEXPR_NUM_THREADS\", \"BLIS_NUM_THREADS\", \"VECLIB_MAXIMUM_THREADS\"):\n            environment[name] = \"1\"\n        environment[\"PYTHONDONTWRITEBYTECODE\"] = \"1\"\n        limits_requested = {\"cpu\": (resource.RLIMIT_CPU, 60),\n                            \"address_space\": (resource.RLIMIT_AS, 536870912)}\n        inherited = {name: list(resource.getrlimit(kind))\n                     for name, (kind, _) in limits_requested.items()}\n        applied_targets = {}\n        for name, (_, requested) in limits_requested.items():\n            finite = [value for value in inherited[name] if value != resource.RLIM_INFINITY]\n            target = min([requested]+finite)\n            applied_targets[name] = [target, target]\n        result[\"limits_inherited_before_dispatch\"] = inherited\n        result[\"limits_clamped_targets\"] = applied_targets\n        result[\"limits_applied_confirmed\"] = False\n        def limits():\n            for name, (kind, _) in limits_requested.items():\n                if list(resource.getrlimit(kind)) != inherited[name]:\n                    raise RuntimeError(\"Inherited resource limit changed before application\")\n                resource.setrlimit(kind, tuple(applied_targets[name]))\n        with (folder/\"STDOUT.raw.txt\").open(\"x\") as out, (folder/\"STDERR.raw.txt\").open(\"x\") as err:\n            child = subprocess.Popen([sys.executable, \"-B\", str(probe_file)], env=environment,\n                                     stdout=out, stderr=err, preexec_fn=limits)\n            try:\n                result[\"child_exit_code\"] = child.wait(timeout=20)\n            except subprocess.TimeoutExpired:\n                child.kill()\n                result[\"child_exit_code\"] = child.wait(timeout=5)\n                result[\"timed_out\"] = True\n        if result[\"child_exit_code\"] == 0 and not result[\"timed_out\"]:\n            observed = json.loads((folder/\"STDOUT.raw.txt\").read_text())\n            save(folder/\"ENVIRONMENT.json\", observed)\n            result[\"environment\"] = observed\n            result[\"original_wrapper_path_matches\"] = observed[\"executable\"] == ORIGINAL_PYTHON\n            result[\"limits_applied_confirmed\"] = all(\n                observed[\"limits\"][name] == value for name, value in applied_targets.items())\n            result[\"limits_readback_matches\"] = (\n                observed[\"limits\"][\"cpu\"] == [60, 60] and\n                observed[\"limits\"][\"address_space\"] == [536870912, 536870912])\n            result[\"qualified_for_original_versions\"] = (\n                observed[\"python_version\"] == \"3.12.16\" and\n                observed.get(\"mpmath_version\") == \"1.3.0\" and\n                \"mpmath_source_binding_sha256\" in observed and\n                result[\"limits_readback_matches\"])\n    except BaseException:\n        result[\"fatal\"] = traceback.format_exc()\n    finally:\n        if child is not None and child.poll() is None:\n            child.kill()\n            result[\"cleanup_exit_code\"] = child.wait(timeout=5)\n        after = resource.getrusage(resource.RUSAGE_CHILDREN)\n        result.update(\n            ended_utc=datetime.now(timezone.utc).isoformat(),\n            wall_seconds=time.monotonic()-clock,\n            child_user_cpu_seconds=after.ru_utime-before.ru_utime,\n            child_system_cpu_seconds=after.ru_stime-before.ru_stime,\n            child_peak_rss_kib=after.ru_maxrss,\n            source_unchanged=(Path(__file__).resolve().read_bytes() == source),\n        )\n        if not (folder/\"ENVIRONMENT.json\").exists():\n            save(folder/\"ENVIRONMENT.json\", {\"observed\": False, \"fatal\": result[\"fatal\"],\n                                            \"child_exit_code\": result[\"child_exit_code\"]})\n        save(folder/\"QUALIFICATION.json\", result)\n    print(json.dumps(result, sort_keys=True, allow_nan=False), flush=True)\n    return 0 if result[\"child_exit_code\"] == 0 and result[\"fatal\"] is None else 1\n\n\nif __name__ == \"__main__\":\n    raise SystemExit(main())\n"
+    }
+  },
+  "source_readback": {
+    "tool": "h_file_info",
+    "arguments": {
+      "host": "rog",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-ce-qualification-3ec75bf1-81f0-v1/ENVIRONMENT.py"
+    },
+    "required_sha256": "87202044d809d715812799320e8fc0a7d2fc2e73d30ef239c41d043fb928be26"
+  },
+  "plan": {
+    "tool": "h_process_start",
+    "arguments": {
+      "host": "rog",
+      "executable": "/home/qian-qi/.local/bin/hepta-compute",
+      "args": [
+        "plan",
+        "--request-id",
+        "ndu81f0-ce-colab-environment-3ec75bf1-v1",
+        "--source",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-ce-qualification-3ec75bf1-81f0-v1/ENVIRONMENT.py",
+        "--provider",
+        "colab",
+        "--account",
+        "qiqian",
+        "--accelerator",
+        "cpu",
+        "--timeout",
+        "90",
+        "--json",
+        "--artifact",
+        "admission_v1/CLAIM.json",
+        "--artifact",
+        "admission_v1/PROBE_SOURCE.py",
+        "--artifact",
+        "admission_v1/STDOUT.raw.txt",
+        "--artifact",
+        "admission_v1/STDERR.raw.txt",
+        "--artifact",
+        "admission_v1/ENVIRONMENT.json",
+        "--artifact",
+        "admission_v1/QUALIFICATION.json"
+      ],
+      "idempotency_key": "ndu81f0-ce-env-plan-3ec75bf1-v1",
+      "timeout_seconds": 120,
+      "memory_max_bytes": 268435456,
+      "cpu_quota_percent": 25,
+      "nice": 15
+    }
+  },
+  "execute": {
+    "tool": "h_process_start",
+    "arguments": {
+      "host": "rog",
+      "executable": "/home/qian-qi/.local/bin/hepta-compute",
+      "args": [
+        "execute",
+        "--request-id",
+        "ndu81f0-ce-colab-environment-3ec75bf1-v1"
+      ],
+      "idempotency_key": "ndu81f0-ce-env-execute-3ec75bf1-v1",
+      "timeout_seconds": 660,
+      "memory_max_bytes": 1073741824,
+      "cpu_quota_percent": 100,
+      "nice": 15
+    }
+  },
+  "inspect": {
+    "tool": "h_process_start",
+    "arguments": {
+      "host": "rog",
+      "executable": "/home/qian-qi/.local/bin/hepta-compute",
+      "args": [
+        "inspect",
+        "--request-id",
+        "ndu81f0-ce-colab-environment-3ec75bf1-v1"
+      ],
+      "idempotency_key": "ndu81f0-ce-env-inspect-3ec75bf1-v1",
+      "timeout_seconds": 120,
+      "memory_max_bytes": 268435456,
+      "cpu_quota_percent": 25,
+      "nice": 15
+    }
+  },
+  "collect": {
+    "tool": "h_process_start",
+    "arguments": {
+      "host": "rog",
+      "executable": "/home/qian-qi/.local/bin/hepta-compute",
+      "args": [
+        "collect",
+        "--request-id",
+        "ndu81f0-ce-colab-environment-3ec75bf1-v1",
+        "--max-bytes",
+        "1048576"
+      ],
+      "idempotency_key": "ndu81f0-ce-env-collect-3ec75bf1-v1",
+      "timeout_seconds": 180,
+      "memory_max_bytes": 536870912,
+      "cpu_quota_percent": 25,
+      "nice": 15
+    }
+  },
+  "order": [
+    "root freeze and authorization",
+    "create source only",
+    "exact source hash readback",
+    "plan once",
+    "review/admit PLANNED identity and source binding",
+    "execute qualification once",
+    "same-identity inspect as required",
+    "collect complete originals and release receipt"
+  ],
+  "no_retry_or_account_rotation": true,
+  "original_prepared_v1": {
+    "commit": "916b6da45ceafb5af54454e461c4a827e8434344",
+    "source_blob": "091c591a0ba5312f0c901619a55e53af586e36b5",
+    "request_blob": "7792693494a8efb1235be50d5d0cb33ee998a6c3",
+    "dispatched": false
+  }
+}

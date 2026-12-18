@@ -1,0 +1,139 @@
+{
+  "scope": "Independent file/directory reads; not an atomic filesystem snapshot",
+  "responses": {
+    "event_multimodal_admission_asset_listing": {
+      "content": [
+        {
+          "type": "text",
+          "text": "remote helper on desktop-ts failed with 255\nstdout:\n\nstderr:\nConnection closed by 10.77.0.2 port 2230"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    },
+    "event_multimodal_admission_inventory_remote_small": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"atomic_snapshot\":false,\"encoding\":\"utf-8\",\"files\":[{\"eof\":true,\"path\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/inventory/summary.json\",\"sha256\":\"a4077cbeb51224a73163bb983cdb70c8054823f85c0e1bdc367779c82a74cc71\",\"size\":2324,\"text\":\"{\\n  \\\"schema\\\": \\\"muni-checkpoint-inventory-v1\\\",\\n  \\\"complete\\\": true,\\n  \\\"repository\\\": \\\"32V/MUNI\\\",\\n  \\\"revision\\\": \\\"052aabbb6f07673a671edae187280a4196fb5917\\\",\\n  \\\"expected_bytes\\\": 1315848919,\\n  \\\"expected_sha256\\\": \\\"067063aa20bfd2c78f00557e21458228aa7e6db5c1542661b9fd3d13912ad523\\\",\\n  \\\"source_sha256\\\": \\\"ab73e343edb9009173bcef2417d1229259b2de69c2fed487b135deb069b46398\\\",\\n  \\\"protocol_sha256\\\": \\\"36918f30b43cf5fa7e3d0f425576a9ffd0b1f0824806451ba7b0c0b10a95912b\\\",\\n  \\\"python\\\": \\\"3.14.4\\\",\\n  \\\"utc_start\\\": \\\"2026-12-14T18:22:43.973984+00:00\\\",\\n  \\\"device\\\": \\\"cpu\\\",\\n  \\\"storage_mode\\\": \\\"file_mmap\\\",\\n  \\\"cloud_run\\\": false,\\n  \\\"checkpoint_loaded\\\": true,\\n  \\\"neural_forward_calls\\\": 0,\\n  \\\"training_steps\\\": 0,\\n  \\\"phases\\\": {\\n    \\\"download_seconds\\\": 29.599902270012535,\\n    \\\"restricted_load_seconds\\\": 0.3170880909310654,\\n    \\\"tensor_inventory_seconds\\\": 5.101553339045495\\n  },\\n  \\\"failures\\\": [],\\n  \\\"unsupported\\\": [],\\n  \\\"file_size_limit\\\": [\\n    -1,\\n    -1\\n  ],\\n  \\\"resource_limits_modified\\\": false,\\n  \\\"cache_hit\\\": true,\\n  \\\"torch\\\": \\\"2.14.1+cpu\\\",\\n  \\\"numpy\\\": \\\"2.3.5\\\",\\n  \\\"tensors\\\": 692,\\n  \\\"logical_tensor_elements\\\": 328901888,\\n  \\\"logical_tensor_bytes\\\": 1315607552,\\n  \\\"unique_storages\\\": 692,\\n  \\\"unique_storage_bytes\\\": 1315607552,\\n  \\\"groups\\\": {\\n    \\\"model.encoders.text\\\": {\\n      \\\"tensors\\\": 28,\\n      \\\"elements\\\": 29924864,\\n      \\\"logical_bytes\\\": 119699456\\n    },\\n    \\\"model.encoders.image\\\": {\\n      \\\"tensors\\\": 28,\\n      \\\"elements\\\": 29924864,\\n      \\\"logical_bytes\\\": 119699456\\n    },\\n    \\\"model.encoders.audio\\\": {\\n      \\\"tensors\\\": 28,\\n      \\\"elements\\\": 29924864,\\n      \\\"logical_bytes\\\": 119699456\\n    },\\n    \\\"model.decoders.text\\\": {\\n      \\\"tensors\\\": 441,\\n      \\\"elements\\\": 85816064,\\n      \\\"logical_bytes\\\": 343264256\\n    },\\n    \\\"model.decoders.image\\\": {\\n      \\\"tensors\\\": 75,\\n      \\\"elements\\\": 69275136,\\n      \\\"logical_bytes\\\": 277100544\\n    },\\n    \\\"model.decoders.audio\\\": {\\n      \\\"tensors\\\": 45,\\n      \\\"elements\\\": 41918976,\\n      \\\"logical_bytes\\\": 167675904\\n    },\\n    \\\"model.prior.backbone\\\": {\\n      \\\"tensors\\\": 47,\\n      \\\"elements\\\": 42117120,\\n      \\\"logical_bytes\\\": 168468480\\n    }\\n  },\\n  \\\"nonfinite_tensor_keys\\\": [],\\n  \\\"scalar_metadata_entries\\\": 0,\\n  \\\"root_container_type\\\": \\\"dict\\\",\\n  \\\"root_keys\\\": [\\n    \\\"model\\\"\\n  ],\\n  \\\"seconds\\\": 44.041630981024355,\\n  \\\"peak_rss_bytes\\\": 1248354304,\\n  \\\"process_cpu_seconds\\\": 4.6063410000000005,\\n  \\\"final_file_size_limit\\\": [\\n    -1,\\n    -1\\n  ]\\n}\\n\",\"version\":\"2050:16458154:2324:1797550351768216404:1797550351768216404\"},{\"eof\":true,\"path\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/inventory/checkpoint_receipt.json\",\"sha256\":\"353e374c770391b62c6628a5c6123b3403b14c874fa543f2d9dc4cc51aacc03a\",\"size\":411,\"text\":\"{\\n  \\\"repository\\\": \\\"32V/MUNI\\\",\\n  \\\"revision\\\": \\\"052aabbb6f07673a671edae187280a4196fb5917\\\",\\n  \\\"filename\\\": \\\"muni_poe.pth\\\",\\n  \\\"bytes\\\": 1315848919,\\n  \\\"sha256\\\": \\\"067063aa20bfd2c78f00557e21458228aa7e6db5c1542661b9fd3d13912ad523\\\",\\n  \\\"url\\\": \\\"https://huggingface.co/32V/MUNI/resolve/052aabbb6f07673a671edae187280a4196fb5917/muni_poe.pth\\\",\\n  \\\"bundled_in_result\\\": false,\\n  \\\"task_cache_retained\\\": true,\\n  \\\"license\\\": \\\"gemma\\\"\\n}\\n\",\"version\":\"2050:16458149:411:1797550351766681754:1797550351766681754\"},{\"eof\":true,\"path\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/components/WEIGHT_MAP.json\",\"sha256\":\"bb45372fd7f0e7c5cd4dba06ba5cfff4288321a58eac5c1e8426e8c4c99c406c\",\"size\":1191,\"text\":\"{\\n  \\\"schema\\\": \\\"muni-released-component-map-v1\\\",\\n  \\\"inventory_manifest_sha256\\\": \\\"61d829d87ba0e693b268ad60600b6d3ed06326358531d565aef06f2327c90bee\\\",\\n  \\\"models\\\": {\\n    \\\"text_encoder_net\\\": {\\n      \\\"container\\\": [\\n        \\\"model\\\"\\n      ],\\n      \\\"prefix\\\": \\\"encoders.text.backbone.\\\",\\n      \\\"parameters\\\": 29924864,\\n      \\\"tensors\\\": 28\\n    },\\n    \\\"image_encoder_net\\\": {\\n      \\\"container\\\": [\\n        \\\"model\\\"\\n      ],\\n      \\\"prefix\\\": \\\"encoders.image.backbone.\\\",\\n      \\\"parameters\\\": 29924864,\\n      \\\"tensors\\\": 28\\n    },\\n    \\\"audio_encoder_net\\\": {\\n      \\\"container\\\": [\\n        \\\"model\\\"\\n      ],\\n      \\\"prefix\\\": \\\"encoders.audio.backbone.\\\",\\n      \\\"parameters\\\": 29924864,\\n      \\\"tensors\\\": 28\\n    },\\n    \\\"prior_net\\\": {\\n      \\\"container\\\": [\\n        \\\"model\\\"\\n      ],\\n      \\\"prefix\\\": \\\"prior.backbone.\\\",\\n      \\\"parameters\\\": 42117120,\\n      \\\"tensors\\\": 47\\n    },\\n    \\\"image_decoder_net\\\": {\\n      \\\"container\\\": [\\n        \\\"model\\\"\\n      ],\\n      \\\"prefix\\\": \\\"decoders.image.backbone.\\\",\\n      \\\"parameters\\\": 69275136,\\n      \\\"tensors\\\": 75\\n    },\\n    \\\"audio_decoder_net\\\": {\\n      \\\"container\\\": [\\n        \\\"model\\\"\\n      ],\\n      \\\"prefix\\\": \\\"decoders.audio.backbone.\\\",\\n      \\\"parameters\\\": 41918976,\\n      \\\"tensors\\\": 45\\n    }\\n  }\\n}\\n\",\"version\":\"2050:16458129:1191:1797550351760365561:1797550351760365561\"}],\"snapshot_scope\":\"independent_file\",\"truncated\":false}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "event_multimodal_admission_desktop_hf_view": {
+      "content": [
+        {
+          "type": "text",
+          "text": "version.txt\t1B\nversion_diffusers_cache.txt\t1B"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "event_multimodal_admission_desktop_asset_view_success": {
+      "content": [
+        {
+          "type": "text",
+          "text": "ViT-L-14.pt\t(large: 889MB)\nmuni_poe.pth\t(large: 1254MB)\nsmall/astronaut.png\t773KB\nsmall/camera.png\t136KB\nsmall/chelsea.png\t234KB\nsmall/clock_motion.png\t57KB\nsmall/coffee.png\t455KB\nsmall/grass.png\t212KB\nsmall/hubble_deep_field.jpg\t515KB\nsmall/rocket.jpg\t109KB\nsmall/unclip_img_mean.pt\t4KB\nsmall/unclip_img_std.pt\t4KB"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "event_multimodal_admission_desktop_packages_view": {
+      "content": [
+        {
+          "type": "text",
+          "text": "remote helper on desktop-ts failed with 255\nstdout:\n\nstderr:\nConnection closed by 10.77.0.2 port 2230"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    },
+    "event_multimodal_admission_desktop_components_deps": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"atomic_snapshot\":false,\"encoding\":\"utf-8\",\"files\":[{\"eof\":true,\"path\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/components/pretrained_components.py\",\"sha256\":\"d9e499a65a2c84d026efce79b1d562a6b93f446aa16a787434ca85fc93106f94\",\"size\":3166,\"text\":\"\\\"\\\"\\\"Pinned upstream MUNI feature components; unchanged class/function AST bodies.\\nThis loader avoids unrelated Gemma/rendering package imports. It is not a\\nreplacement MUNI implementation or a full official-environment installation.\\n\\\"\\\"\\\"\\nimport ast,collections,hashlib,math\\nfrom functools import partial\\nfrom itertools import repeat\\nfrom pathlib import Path\\nfrom typing import Optional,Type,Union,Tuple\\nimport numpy as np\\nimport torch\\nfrom torch import nn\\nBLOBS={\\n \\\"MUNI_LICENSE\\\":\\\"70b25de0fad24f73b6163614dc64a7183f25495f\\\",\\n \\\"mlp.py\\\":\\\"78250faa1392b28dc4f49c034592a083459ddccb\\\",\\n \\\"transformer.py\\\":\\\"493b1dfc93b63dae8d1232e79aaac3177430a743\\\",\\n \\\"encoder.py\\\":\\\"bb535df23e50cec6a47790c6ff4afa65b5ac531e\\\",\\n \\\"decoder.py\\\":\\\"caa922c30c2974b2cb6eeae9a78b4560d38f8630\\\",\\n \\\"timm_mlp.py\\\":\\\"9523ee1631fef14e27d9395ffaf17970e888f4bd\\\",\\n \\\"timm_helpers.py\\\":\\\"d2202b2aaf62eb25dc75a6dfd9dc9d09582d8a89\\\",\\n \\\"TIMM_LICENSE\\\":\\\"4336819097f8777b9ca64ebe49bc0bc77ae3c5f5\\\",\\n}\\ndef load_components(folder):\\n folder=Path(folder)\\n space=dict(torch=torch,nn=nn,np=np,math=math,partial=partial,repeat=repeat,\\n  collections=collections,Optional=Optional,Type=Type,Union=Union,Tuple=Tuple)\\n for name,expected in BLOBS.items():\\n  data=(folder/name).read_bytes()\\n  actual=hashlib.sha1(b\\\"blob \\\"+str(len(data)).encode()+b\\\"\\\\0\\\"+data).hexdigest()\\n  if actual!=expected: raise AssertionError(\\\"Pinned source identity: \\\"+name)\\n selections=[\\n  (\\\"timm_helpers.py\\\",[\\\"_ntuple\\\"]),\\n  (\\\"timm_mlp.py\\\",[\\\"Mlp\\\"]),\\n  (\\\"transformer.py\\\",[\\\"modulate\\\",\\\"zero_module\\\",\\\"TimestepEmbedder\\\",\\\"LabelEmbedder\\\"]),\\n  (\\\"mlp.py\\\",[\\\"MLPFlowBlock\\\",\\\"MLPFlowFinalLayer\\\",\\\"MLPFlowDenoiser\\\"]),\\n  (\\\"encoder.py\\\",[\\\"_ResBlockNoTime\\\",\\\"ResidualMLPFlatEncoder\\\"]),\\n  (\\\"decoder.py\\\",[\\\"MLPFeatureDecoder\\\"]),\\n ]\\n receipts={}\\n for filename,names in selections:\\n  tree=ast.parse((folder/filename).read_text())\\n  nodes=[n for n in tree.body if isinstance(n,(ast.FunctionDef,ast.ClassDef)) and n.name in names]\\n  if [n.name for n in nodes]!=names: raise AssertionError(\\\"Definition order: \\\"+filename)\\n  selected=ast.Module(body=nodes,type_ignores=[])\\n  receipts[filename]=hashlib.sha256(ast.dump(selected,include_attributes=False).encode()).hexdigest()\\n  exec(compile(ast.fix_missing_locations(selected),str(folder/filename),\\\"exec\\\"),space)\\n  if filename==\\\"timm_helpers.py\\\": space[\\\"to_2tuple\\\"]=space[\\\"_ntuple\\\"](2)\\n return space,receipts\\n\\ndef feature_models(space):\\n \\\"\\\"\\\"Exact relevant module settings from the pinned MUNI image_text_audio base.\\\"\\\"\\\"\\n with torch.device(\\\"meta\\\"):\\n  models={m+\\\"_encoder_net\\\":space[\\\"ResidualMLPFlatEncoder\\\"](feat_dim=768,latent_dim=1536,\\n       hidden_dim=2048,num_blocks=3,dropout=.1) for m in (\\\"text\\\",\\\"image\\\",\\\"audio\\\")}\\n  models[\\\"prior_net\\\"]=space[\\\"MLPFlowDenoiser\\\"](token_dim=768,hidden_size=768,depth=6,\\n        num_classes=1,label_drop_prob=0.,context_dim=None)\\n  models[\\\"image_decoder_net\\\"]=space[\\\"MLPFlowDenoiser\\\"](token_dim=768,hidden_size=768,depth=10,\\n        num_classes=1,label_drop_prob=0.,context_dim=768,context_memory_slots=1,\\n        context_drop_prob=.1,dropout=.1)\\n  models[\\\"audio_decoder_net\\\"]=space[\\\"MLPFeatureDecoder\\\"](feat_dim=768,hidden_size=768,depth=6,\\n        context_dim=768,context_memory_slots=1,dropout=.1)\\n return models\\n\",\"version\":\"2050:16458130:3166:1797550351760636770:1797550351760636770\"},{\"eof\":true,\"path\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/dependencies_install_v3/actual_imports.json\",\"sha256\":\"9eca90b340a165359fd46350777d25d1fbb80fb22990669072d8b4155f6227e0\",\"size\":1983,\"text\":\"{\\n  \\\"complete\\\": true,\\n  \\\"cpu_seconds\\\": 11.507381992,\\n  \\\"elapsed_seconds\\\": 53.079495877958834,\\n  \\\"errors\\\": [],\\n  \\\"installed_distribution_versions\\\": {\\n    \\\"einops\\\": \\\"0.8.2\\\",\\n    \\\"filelock\\\": \\\"3.20.3\\\",\\n    \\\"fsspec\\\": \\\"2025.9.0\\\",\\n    \\\"jinja2\\\": \\\"3.1.6\\\",\\n    \\\"markupsafe\\\": \\\"3.0.3\\\",\\n    \\\"mpmath\\\": \\\"1.3.0\\\",\\n    \\\"networkx\\\": \\\"3.5\\\",\\n    \\\"numpy\\\": \\\"2.4.6\\\",\\n    \\\"pillow\\\": \\\"13.0.0\\\",\\n    \\\"setuptools\\\": \\\"80.9.0\\\",\\n    \\\"sympy\\\": \\\"1.14.0\\\",\\n    \\\"torch\\\": \\\"2.14.1+cpu\\\",\\n    \\\"torchvision\\\": \\\"0.29.2+cpu\\\",\\n    \\\"typing-extensions\\\": \\\"4.15.0\\\"\\n  },\\n  \\\"model_forwards\\\": 0,\\n  \\\"packages\\\": {\\n    \\\"einops\\\": {\\n      \\\"module_path\\\": \\\"/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/venv/lib/python3.12/site-packages/einops/__init__.py\\\",\\n      \\\"version\\\": \\\"0.8.2\\\"\\n    },\\n    \\\"numpy\\\": {\\n      \\\"module_path\\\": \\\"/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/venv/lib/python3.12/site-packages/numpy/__init__.py\\\",\\n      \\\"version\\\": \\\"2.4.6\\\"\\n    },\\n    \\\"pillow\\\": {\\n      \\\"module_path\\\": \\\"/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/venv/lib/python3.12/site-packages/PIL/__init__.py\\\",\\n      \\\"version\\\": \\\"13.0.0\\\"\\n    },\\n    \\\"torch\\\": {\\n      \\\"module_path\\\": \\\"/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/venv/lib/python3.12/site-packages/torch/__init__.py\\\",\\n      \\\"version\\\": \\\"2.14.1+cpu\\\"\\n    },\\n    \\\"torchvision\\\": {\\n      \\\"module_path\\\": \\\"/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/venv/lib/python3.12/site-packages/torchvision/__init__.py\\\",\\n      \\\"version\\\": \\\"0.29.2+cpu\\\"\\n    }\\n  },\\n  \\\"peak_rss_bytes\\\": 322490368,\\n  \\\"prefix\\\": \\\"/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/venv\\\",\\n  \\\"python\\\": \\\"3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]\\\",\\n  \\\"schema\\\": \\\"muni-five-real-imports-v1\\\",\\n  \\\"scientific_outputs\\\": 0,\\n  \\\"torch_interop_threads\\\": 1,\\n  \\\"torch_threads\\\": 1,\\n  \\\"torchvision_requires_torch\\\": [\\n    {\\n      \\\"active\\\": true,\\n      \\\"fixed_torch_satisfies\\\": true,\\n      \\\"requires_dist\\\": \\\"torch (>=2.14.0)\\\"\\n    }\\n  ]\\n}\\n\",\"version\":\"2050:16458878:1983:1797556489381432825:1797556489381432825\"}],\"snapshot_scope\":\"independent_file\",\"truncated\":false}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "event_multimodal_admission_desktop_hf_recursive_view": {
+      "content": [
+        {
+          "type": "text",
+          "text": "No files matched pattern \"models--{32V--MUNI,yeonwoo378--flowbind,google--embeddinggemma-300m,google--gemma-3-1b-pt,sd2-community--stable-diffusion-2-1-unclip-small,cvssp--audioldm-m-full,stabilityai--stable-cascade-prior,stabilityai--stable-cascade}/**\"."
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "event_multimodal_admission_desktop_unclip_directory": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Path not found: ssh://desktop/home/qian-qi/.cache/huggingface/hub/models--sd2-community--stable-diffusion-2-1-unclip-small (resolved to ssh://desktop/home/qian-qi/.cache/huggingface/hub/models--sd2-community--stable-diffusion-2-1-unclip-small)"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    },
+    "event_multimodal_admission_desktop_gemma_directory": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Path not found: ssh://desktop/home/qian-qi/.cache/huggingface/hub/models--google--gemma-3-1b-pt (resolved to ssh://desktop/home/qian-qi/.cache/huggingface/hub/models--google--gemma-3-1b-pt)"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    },
+    "event_multimodal_admission_desktop_audioldm_directory": {
+      "content": [
+        {
+          "type": "text",
+          "text": "remote helper on desktop-ts failed with 255\nstdout:\n\nstderr:\nConnection closed by 10.77.0.2 port 2230"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    },
+    "event_multimodal_admission_desktop_flowbind_directory": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Path not found: ssh://desktop/home/qian-qi/.cache/huggingface/hub/models--yeonwoo378--flowbind (resolved to ssh://desktop/home/qian-qi/.cache/huggingface/hub/models--yeonwoo378--flowbind)"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    },
+    "event_multimodal_admission_second_asset_view_error": {
+      "content": [
+        {
+          "type": "text",
+          "text": "remote helper on desktop-ts failed with 255\nstdout:\n\nstderr:\nConnection closed by 10.77.0.2 port 2230"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    }
+  }
+}

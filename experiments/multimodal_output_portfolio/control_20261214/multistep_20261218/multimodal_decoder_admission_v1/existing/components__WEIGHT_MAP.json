@@ -1,0 +1,54 @@
+{
+  "schema": "muni-released-component-map-v1",
+  "inventory_manifest_sha256": "61d829d87ba0e693b268ad60600b6d3ed06326358531d565aef06f2327c90bee",
+  "models": {
+    "text_encoder_net": {
+      "container": [
+        "model"
+      ],
+      "prefix": "encoders.text.backbone.",
+      "parameters": 29924864,
+      "tensors": 28
+    },
+    "image_encoder_net": {
+      "container": [
+        "model"
+      ],
+      "prefix": "encoders.image.backbone.",
+      "parameters": 29924864,
+      "tensors": 28
+    },
+    "audio_encoder_net": {
+      "container": [
+        "model"
+      ],
+      "prefix": "encoders.audio.backbone.",
+      "parameters": 29924864,
+      "tensors": 28
+    },
+    "prior_net": {
+      "container": [
+        "model"
+      ],
+      "prefix": "prior.backbone.",
+      "parameters": 42117120,
+      "tensors": 47
+    },
+    "image_decoder_net": {
+      "container": [
+        "model"
+      ],
+      "prefix": "decoders.image.backbone.",
+      "parameters": 69275136,
+      "tensors": 75
+    },
+    "audio_decoder_net": {
+      "container": [
+        "model"
+      ],
+      "prefix": "decoders.audio.backbone.",
+      "parameters": 41918976,
+      "tensors": 45
+    }
+  }
+}

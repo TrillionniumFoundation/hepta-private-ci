@@ -1,0 +1,158 @@
+{
+  "schema": "hepta.colab-cpu-interface-observation.v1",
+  "observed_cpu": {
+    "ok": true,
+    "result": {
+      "automatic_account_rotation": false,
+      "candidates": [
+        {
+          "account": "qiqian",
+          "account_identity_sha256": "ad812df8ce0e1564a43d5ce91cb722553bf080b4934e844cecbb7d5a0adfef01",
+          "active_runtime_count": 0,
+          "allocation_blockers": [],
+          "authenticated": true,
+          "blockers": [],
+          "completed_at": "2026-12-18T10:57:24.045781+00:00",
+          "observed_at": "2026-12-18T10:57:04.224198+00:00",
+          "profile_binding_ready": true,
+          "provider": "colab",
+          "ready": true,
+          "resource": {
+            "accelerator": "cpu",
+            "eligibility_evidence": "public_runtime_specs_eligible_true",
+            "eligible": true
+          }
+        }
+      ],
+      "elapsed_seconds": 19.823,
+      "observed_at": "2026-12-18T10:57:24.046299+00:00",
+      "quota_is_allocation_guarantee": false,
+      "schema": "hepta-compute-evaluation-v1"
+    }
+  },
+  "ordinary_route": {
+    "executable": "/home/qian-qi/.local/bin/hepta-compute",
+    "plan_flags": [
+      "plan",
+      "--request-id",
+      "NEW_FIXED_REQUEST_ID",
+      "--source",
+      "ABSOLUTE_FROZEN_UTF8_SOURCE",
+      "--provider",
+      "colab",
+      "--account",
+      "qiqian",
+      "--accelerator",
+      "cpu",
+      "--timeout",
+      "600",
+      "--json",
+      "--artifact",
+      "DECLARED_OUTPUT"
+    ],
+    "execute_flags": [
+      "execute",
+      "--request-id",
+      "SAME_REQUEST_ID"
+    ],
+    "inspect_flags": [
+      "inspect",
+      "--request-id",
+      "SAME_REQUEST_ID"
+    ],
+    "collect_flags": [
+      "collect",
+      "--request-id",
+      "SAME_REQUEST_ID",
+      "--max-bytes",
+      "FROZEN_TOTAL_OUTPUT_LIMIT"
+    ],
+    "source_max_bytes": 262144,
+    "source_must_be_utf8": true,
+    "artifact_count_max": 32,
+    "max_wall_seconds": 600,
+    "normal_router_exposes_resource_profile": false
+  },
+  "current_installed_route": {
+    "compute_release": "v13-colab-collection-decoupled-7201",
+    "base_sha256": "bd9096289d9e1a8612488f96fb0c91c984e504fef07c0a77d5e7c3050c5ee5e9",
+    "base_git_blob": "7b440647992d6a19747b72552a3be602a9542584",
+    "current_read_exact_equal_historical_blob": true,
+    "job_release": "research-30ec7cd-20261130",
+    "profile_sha256": "f037d5b1b2bc9faeead014a19fd00d3c69d1183ebf270b6f9677331e4e7512f1",
+    "remote_runner_sha256": "e5c1ab1259a466772f91254f4ca2d87323083fab54ade944a795fe4eba73d9a7",
+    "readiness": {
+      "allocation_blockers": [],
+      "authorized": true,
+      "can_create": true,
+      "job_profile_supported": true,
+      "resource_profiles": [
+        "legacy-600s-32m-v1",
+        "research-3600s-128m-v1"
+      ],
+      "status": "ready"
+    }
+  },
+  "profiles": {
+    "normal_legacy": {
+      "max_wall_seconds": 600,
+      "max_file_bytes": 33554432,
+      "max_output_bytes": 8388608
+    },
+    "advertised_research": {
+      "max_wall_seconds": 3600,
+      "max_file_bytes": 134217728,
+      "max_output_bytes": 8388608
+    },
+    "file_limit_mechanism": "remote_runner sets RLIMIT_FSIZE hard and soft to payload max_artifact_bytes before runpy executes task code; descendants inherit it",
+    "research_profile_selected_or_changed": false
+  },
+  "artifact_lifecycle": {
+    "plan_freezes_source_and_intent": true,
+    "execute_stages": [
+      "confirm_account_identity",
+      "allocate_task_owned_cpu_runtime",
+      "bind_profile",
+      "submit_local_frozen_source",
+      "run_once"
+    ],
+    "collect_requires_remote_terminal": true,
+    "original_logs_and_declared_artifacts_digest_verified": true,
+    "collect_routes_release_after_output_verification": true,
+    "unknown_effects_not_replayed": true,
+    "no_completed_trial_or_release_observed_in_this_probe": true
+  },
+  "unchanged_trial_prerequisites": {
+    "source_commit": "63c8b045b4478c9899cd1198a450214af02670c4",
+    "python": "3.12.3",
+    "torch": "2.14.1+cpu",
+    "torchvision": "0.29.2+cpu",
+    "numpy": "2.4.6",
+    "Pillow": "13.0.0",
+    "einops": "0.8.2",
+    "dtype": "CPU float32",
+    "thread_count": 1,
+    "muni_checkpoint_bytes": 1315848919,
+    "muni_checkpoint_sha256": "067063aa20bfd2c78f00557e21458228aa7e6db5c1542661b9fd3d13912ad523",
+    "muni_original_public_url": "https://huggingface.co/32V/MUNI/resolve/052aabbb6f07673a671edae187280a4196fb5917/muni_poe.pth",
+    "exact_wheels_manifest_git_blob": "53b105f4246ef1d842ff2ee06d7f2671235384cf",
+    "asset_transport_original_git_blob": "51c9300cd19eb092f1cfc7501b0452948d0272de",
+    "cloud_actual_python_and_dependencies_unobserved": true,
+    "desktop_paths_not_mounted_by_router": true
+  },
+  "conclusion": {
+    "cpu_eligibility_established_at_observation": true,
+    "unchanged_trial_cloud_admission": false,
+    "reason": "The ordinary task code cannot create the required exact regular checkpoint file under either advertised per-file hard limit. The router exposes no separate Colab private input/upload/mount mechanism; its Kaggle input flags are expressly rejected for Colab. This is a concrete current-route staging blocker, not a claim that Colab hardware is unavailable or that no future reviewed staging route can exist.",
+    "proposed_trial_route": "existing desktop exact CPU environment after root reviews frozen request",
+    "allocation_attempted": false,
+    "plan_created": false,
+    "scientific_model_called": false,
+    "quota_locks_accounts_or_profiles_modified": false
+  },
+  "prior_plan_review": {
+    "commit": "6aee2ae5488d5a9a3dedc758c91972127f570bf6",
+    "plan_blob": "a9bca99e1ac2d8f58627acb86a04cac28d0e2e6d",
+    "scope": "Different synthetic step-projection reproduction; its wrapper and 19 artifact contract do not stage this MUNI checkpoint/CPU venv. Its original missing-data status and request identities are not reused."
+  }
+}

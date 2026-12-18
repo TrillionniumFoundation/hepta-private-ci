@@ -1,0 +1,141 @@
+{
+  "schema": "muni-media-output-admission-v1",
+  "audit_source_commit": "581bcab7921f2046342c294dc4559c806d5e301c",
+  "model_calls_in_this_audit": 0,
+  "downloads_of_model_weights": 0,
+  "source_tree": {
+    "entries": 171,
+    "truncated": false,
+    "output_modalities": [
+      "text",
+      "image",
+      "audio"
+    ],
+    "video_decoder_registered": false
+  },
+  "scope": {
+    "desktop_task_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1",
+    "desktop_default_hf": "/home/qian-qi/.cache/huggingface/hub",
+    "rog": "Named ndu-* task asset subdirectories plus eight named default HF repos, CLIP, Torch cache",
+    "all_disks_or_hosts_examined": false,
+    "atomic_snapshot": false
+  },
+  "per_modality": {
+    "image": {
+      "ready_without_new_large_assets": false,
+      "upstream_renderer": "stable-unclip-small",
+      "existing": [
+        "image flow weights",
+        "ViT-L/14 input encoder",
+        "unclip image mean/std",
+        "recorded generated 768 feature"
+      ],
+      "needed": [
+        "Pinned complete StableUnCLIP snapshot/model_index closure",
+        "admitted decoder runtime",
+        "actual renderer-cost reserve"
+      ],
+      "default_snapshot_observation": "desktop exact path not found; ROG exact root absent",
+      "optional_renderer": {
+        "name": "stable-cascade-large",
+        "needed": [
+          "stabilityai/stable-cascade-prior",
+          "stabilityai/stable-cascade",
+          "committed empty-caption bf16 embeddings"
+        ],
+        "admitted": false
+      }
+    },
+    "audio": {
+      "ready_without_new_large_assets": false,
+      "upstream_renderer": "audioldm-m-full",
+      "existing": [
+        "MUNI audio MLP weights and exact component definition"
+      ],
+      "needed": [
+        "clap_audio_mean.pt",
+        "clap_audio_std.pt",
+        "lightweight_audio_ae.pth decoder weights",
+        "AudioLDM complete pipeline snapshot",
+        "admitted audio packages and writeout"
+      ],
+      "default_snapshot_observation": "ROG absent; desktop direct AudioLDM directory query SSH255, not absence proof",
+      "bridge_observation": "desktop exact FlowBind cache path not found; task asset listing has no bridge"
+    },
+    "text": {
+      "ready_without_new_large_assets": false,
+      "main_path": "GemmaARTextDecoderAdapter with MUNI trained feature_head/projector/LoRA",
+      "existing": [
+        "MUNI checkpoint text trainable states"
+      ],
+      "needed": [
+        "google/gemma-3-1b-pt base/config/tokenizer",
+        "FlowBind gemmae_3.pt initialization",
+        "gemmae_text_mean.pt",
+        "gemmae_text_std.pt",
+        "complete trained text module mapping",
+        "admitted transformers/peft runtime"
+      ],
+      "default_snapshot_observation": "desktop exact Gemma and FlowBind paths not found; ROG exact roots absent",
+      "auxiliary_codec_is_same_as_main_path": false
+    },
+    "video": {
+      "ready_without_new_large_assets": false,
+      "reason": "No registered video route/adapter/raw decoder in pinned source; architecture, weights and temporal contract remain unimplemented"
+    }
+  },
+  "cloud_observation": {
+    "colab": {
+      "job": "1a289b04e1c-774e-5a90",
+      "provider": "colab",
+      "account": "qiqian",
+      "accelerator": "T4",
+      "observed_at": "2026-12-18T15:06:36.106375+00:00",
+      "ready": true,
+      "blockers": [],
+      "allocation_guaranteed": false,
+      "allocation_performed": false,
+      "stdout_git_blob": "c0bb754d284cae65ab1c35da6e51ab2de5bd4352"
+    },
+    "kaggle": {
+      "job": "1a289b08ca5-774e-5a94",
+      "accelerator": "T4",
+      "observed_at": "2026-12-18T15:06:25.025667+00:00",
+      "ready": false,
+      "observed_blockers": [
+        "HTTP_ERROR"
+      ],
+      "automatic_account_rotation": false,
+      "stdout_git_blob": "3e8a54bdda42de4bc4312d7f285386f9d5ad8b38"
+    },
+    "large_model_staging_admitted": false,
+    "source_of_historical_route_contract": "af9c6f4cac7cdd53eab583ffe0f77c137e339eea",
+    "current_route_byte_identity_reverified_in_this_audit": false
+  },
+  "minimal_next_path": {
+    "state": "designed_not_executed",
+    "input": "First predeclared generated image feature of completed learned-native FINISH",
+    "input_npz_sha256": "5f18ae4949688139adccb6ea58757e0ef7084f4ac26bfe8a94cb1cc838b78b87",
+    "raw_tensor_payload_bytes": 9216,
+    "output": "One real image PNG",
+    "rerun_muni_required": false,
+    "new_image_encoder_required": false,
+    "required_large_snapshot": "sd2-community/stable-diffusion-2-1-unclip-small",
+    "renderer_num_inference_steps": "Must be explicitly frozen after scheduler admission; not inherited silently",
+    "new_science_requires_source_protocol_and_request_freeze": true,
+    "prior_muni_2nfe_covers_renderer": false,
+    "input_member": "terminal",
+    "input_sample_index": 0
+  },
+  "unknown_attempt": {
+    "host": "desktop",
+    "job": "1a289a7d358-774e-5a4a",
+    "request_digest": "4046485c2976e954d45ef48dba818b5d4741956a1f7036736e00759f42ad9e1b",
+    "launch_state": "launch_unknown",
+    "status_observations": "twice original private job directory not found",
+    "replayed": false,
+    "future_quiescence_proven": false,
+    "payload": "Read-only stdlib metadata; not a model run"
+  },
+  "no_account_quota_policy_changes": true
+}
