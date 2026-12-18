@@ -546,7 +546,7 @@ fn objective_claims(
     })
 }
 
-fn objective_scope(identity: &AgentdIdentity) -> Digest32 {
+pub(super) fn objective_scope(identity: &AgentdIdentity) -> Digest32 {
     let mut bytes = b"hepta:agentd:signed-objective:v1\0".to_vec();
     bytes.extend_from_slice(identity.agent_id.as_str().as_bytes());
     Digest32::of_bytes(&bytes)
