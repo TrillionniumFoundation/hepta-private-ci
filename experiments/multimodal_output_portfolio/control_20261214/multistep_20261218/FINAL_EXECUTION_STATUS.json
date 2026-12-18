@@ -1,10 +1,10 @@
 {
-  "schema": "hepta.ndu.active-execution-status.v5",
-  "observed_at_utc": "2026-12-18 15:12:40 UTC",
-  "observed_at_user_time": "2026-12-18 10:12:40 EST (America/New_York)",
+  "schema": "hepta.ndu.active-execution-status.v6",
+  "observed_at_utc": "2026-12-18 16:28:32 UTC",
+  "observed_at_user_time": "2026-12-18 11:28:32 EST (America/New_York)",
   "status": "active_research_and_implementation",
   "branch": "research/ndu-recursive-multistep-20261218-81f0",
-  "evidence_head": "3ec75bf1bf7237bfc2be7708b7ca17eeff8a2a2b",
+  "evidence_head": "ffe615c3e63a21e82af75edcd25a33e8ba082632",
   "audit": {
     "main_snapshot": "1c9bba2f4add855f5f47bde99d340bad3b7ab731",
     "tracked_blobs": 12594,
@@ -269,7 +269,57 @@
         "plan_started": false,
         "scientific_execution": false,
         "supersedes_previous_busy_observation_for_current_readiness": true,
-        "exact_ce_runtime_qualification": "pending_normal_interface_review"
+        "exact_ce_runtime_qualification": "Actual 3.13.18 qualification complete; original 3.12.16 CE872 executed unchanged on restored primary."
+      },
+      "qualification": {
+        "schema": "colab-environment-actual-status-v1",
+        "source_freeze_commit": "cff9d8e8129f3bec015cb95af9a5d675e71ce50b",
+        "router_request_id": "ndu81f0-ce-colab-environment-3ec75bf1-v1",
+        "plan_job": "1a289ce3734-774e-5ba6",
+        "execute_job": "1a289cfc7d2-774e-5bb7",
+        "cloud_job": "7cd35dec-1674-4c08-8473-a18c2db2c156",
+        "original_cloud_execution_succeeded": true,
+        "all_six_artifact_byte_identities_recovered": true,
+        "literal_source_recovery_explicitly_distinct_from_download": true,
+        "python": "3.13.18",
+        "mpmath": "1.3.0",
+        "original_python_3_12_16_contract_qualified": false,
+        "cpu_seconds": 60,
+        "address_space_bytes": 536870912,
+        "limits_actual_readback_matched": true,
+        "model_calls": 0,
+        "scientific_cases": 0,
+        "installations": 0,
+        "whole_collector": {
+          "success": false,
+          "error": "COLAB_ARTIFACT_CONTENT_MISMATCH",
+          "identified_artifact": "admission_v1/PROBE_SOURCE.py",
+          "guard_unchanged": true,
+          "root_cause_unproven": true
+        },
+        "release": {
+          "job": "1a289e5963a-774e-5ca9",
+          "confirmed": false,
+          "actual_stdout": {
+            "status": "blocked",
+            "error_code": "FIXED_RUNTIME_NOT_FOUND"
+          },
+          "further_release_not_dispatched": true
+        },
+        "remaining_controller_receipts": [
+          "fetch1 terminal status/read",
+          "fetch2 terminal status/read"
+        ],
+        "missing_expected_store_objects": [],
+        "scope": "This immutable snapshot does not label the normal collector or cleanup successful. Full CE872 science is a separate root-owned primary run.",
+        "evidence_commit": "ffe615c3e63a21e82af75edcd25a33e8ba082632",
+        "root_all_six_hashes_verified": true,
+        "root_verified_original_bytes": 33430
+      },
+      "explicit_inputs_current": {
+        "current_help_blob": "feba76255a1873daa99f6dcbabfddf5e80f88179",
+        "base_validation_error": "COLAB_EXPLICIT_NETWORK_OR_INPUT_REFS_UNSUPPORTED",
+        "private_input_support_for_colab": false
       }
     },
     "kaggle": {
@@ -311,15 +361,14 @@
     "merged": false,
     "main_observed": "430f7da79585611adc14e192c1c349aa822f37ee",
     "head": "4b00c2af8f447ab64fce3487423c1ed8b394901a",
-    "observed_at_utc": "2026-12-18 15:06:31 UTC",
     "main_update_verified": "Only four added lifecycle test assertions in one disjoint file incorporated as second parent; previous reviewed dependency and deadline changes preserved.",
     "mergeable": true,
     "mergeable_state": "blocked",
     "check_runs": {
-      "total": 6,
-      "retrieved": 6,
+      "total": 11,
+      "retrieved": 11,
       "counts": {
-        "queued": 6
+        "queued": 11
       }
     },
     "previous_head": "4036f0d5180eaf57884d40eee1400f433275f3e4",
@@ -370,7 +419,11 @@
       "all_crc_and_hashes_verified": true,
       "parts": 3,
       "full_command_log_bytes": 5249670
-    }
+    },
+    "observed_window_utc": [
+      "2026-12-18T16:14:30Z",
+      "2026-12-18T16:17:16Z"
+    ]
   },
   "remaining": [
     "Calibrate unknown conditional joint laws and real terminal quality, including general correlated events and encoder state sufficiency",
@@ -378,7 +431,7 @@
     "Complete cross-process budget durability, dispatch ambiguity, crash recovery and cancellation semantics",
     "Complete text/audio/image/video media delivery and joint quality/synchronization/cost measurement",
     "Jointly train encoder, neuron/generator and controller under the specified global objective with independent content and matched total costs",
-    "Complete the frozen CE/logmoment finite-law execution, then investigate statistical law error and learning rather than claiming finite checks prove it",
+    "Calibrate real conditional laws and complete convex critic fitting; original 872 direct-CE cases are complete",
     "Implement and measure HIA numerical/tensor/device execution beyond the verified integer native decision gate",
     "Finish the required native CI on the corrected head and protected merge"
   ],
@@ -462,10 +515,11 @@
     "cross_process_journal": false,
     "arbitrary_async_cancellation_guarantee": false,
     "durable_followup": {
-      "status": "design_and_implementation_in_progress",
+      "status": "three_core_modules_design_and_19_case_protocol_root_reviewed_driver_in_preparation",
       "scientific_execution": false,
       "cross_process_closed": false,
-      "external_exactly_once_claim": false
+      "external_exactly_once_claim": false,
+      "expected_cases": 19
     }
   },
   "controlled_continuation": {
@@ -824,7 +878,7 @@
     "actual_generator_law_identified": false
   },
   "ce_logmoment": {
-    "status": "source_and_872_case_protocol_frozen_no_execution_yet",
+    "status": "actual_872_complete_independent_full_original_readback",
     "science_freeze": "3ec75bf1bf7237bfc2be7708b7ca17eeff8a2a2b",
     "source_manifest_blob": "bf16cde9e2f872604c6c0f361bc421d592b3cb9c",
     "protocol_blob": "231d84fb8b3fcf9029fe976d81bd6fb5aeccdaaf",
@@ -836,9 +890,98 @@
     "planned_boolean_predicates": 1788,
     "planned_full_paths": 2176,
     "root_all_13_file_hashes_verified": true,
-    "scientific_execution": false,
-    "resource_qualification_in_progress": true,
+    "scientific_execution": true,
+    "resource_qualification_in_progress": false,
     "reason": "Direct CE/logmoment avoids U saturation; exact probability accumulation protects tiny-eta normalization.",
-    "law_estimation_error_or_backbone_training_closed": false
+    "law_estimation_error_or_backbone_training_closed": false,
+    "evidence_commit": "36dbfd685819f94a106917543343a6613422175e",
+    "records": 872,
+    "passed": 872,
+    "numerical_comparisons": 3226,
+    "boolean_predicates": 1788,
+    "full_paths": 2176,
+    "whole_profiles": 64,
+    "actual_float_argmax_matches_independent_full_paths": true,
+    "raw_and_shifted_policy_regret": 0,
+    "execution_environment": {
+      "python": "3.12.16",
+      "mpmath": "1.3.0",
+      "executor": "primary_cpu",
+      "original_frozen_science_unchanged": true
+    },
+    "max_absolute_error": "3.91314770624523306187807650178777733481318733223041918e-15",
+    "exit_code": 0,
+    "wall_seconds": 3.772030624000763,
+    "child_user_cpu_seconds": 1.708376,
+    "child_system_cpu_seconds": 0.251556,
+    "peak_rss_kib": 18512,
+    "root_readback_decimal_precision": 100,
+    "complete_cases_bytes": 2361161,
+    "complete_cases_sha256": "e44b33d7b823d8a85fe0e6c7217c0d462a20a6cfe9b85d42694ee3bc6c5b8d0a",
+    "complete_gzip_bytes": 311320,
+    "complete_gzip_sha256": "78dc4e2607f974987f6e209b844d2d821d4f7d0316184ec5fa5275f47faf4573",
+    "complete_gzip_blob": "24b1d614c9eb9e65ba446ac633040a53e1a3a1a2",
+    "result_blob": "3543c46453a1cfc787bae35afa0b967f5ff7c048",
+    "root_readback_blob": "c1fd554a39e96c202b3991bc3896d0939bbf5b63",
+    "source_before_after_unchanged": true,
+    "model_calls": 0,
+    "fit_calls": 0,
+    "original_preparation_missing_path_retained": "fafc7d1c029b1ce946851d0445f71723957dbb7b"
+  },
+  "ce_convex_critic": {
+    "status": "four_profiles_source_and_once_wrapper_frozen",
+    "source_commit": "f24f5f5be086312d4b77fcf35850957786c86838",
+    "root_full_review_blob": "37eed78b4227a6930b2225a3c1698e023c2583c9",
+    "planned_fits": 4,
+    "actual_fits": 0,
+    "planned_cases": 329,
+    "planned_numerical": 599,
+    "planned_boolean": 675,
+    "python_contract": "3.13.18",
+    "mpmath_contract": "1.3.0",
+    "numpy_contract": "2.x release float64/lstsq/solve; binaries bound before fit",
+    "fixed_known_terminal_laws": true,
+    "scientific_execution": false
+  },
+  "renderer_assets": {
+    "status": "single_download_launched",
+    "source_commit": "34ed61144fe0c2fa98b9808ed4b98b3f233d2ecc",
+    "execution_commit": "f2e9e0841f9a1ccebaaf94d3b4250ce7594e11d3",
+    "job": "1a289f3e517-774e-5d20",
+    "request_digest": "11b4ca00c0c9c11e2d03f2236b95318c92058ee8f971faa154aa6d340e07cffd",
+    "idempotency_key": "ndu81f0-unclip-assets-c4fa2c55-v1",
+    "model_repository": "sd2-community/stable-diffusion-2-1-unclip-small",
+    "revision": "c4fa2c555799f276765c4b293c8ff5672d388948",
+    "required_files": 19,
+    "required_bytes": 6391916119,
+    "maximum_file_bytes": 3478155168,
+    "model_calls": 0,
+    "installations": 0,
+    "download_complete": false,
+    "original_muni_owner_closed_and_not_reusable": true
+  },
+  "ndu_profile_bridge": {
+    "status": "conditional_profiles_derivation_and_independent_peer_complete",
+    "evidence_commit": "1b96b4a1a8b79b800b909d849daba30fccc67d5d",
+    "final_blob": "b45972c6371db65de80924c65de3a6ec89906859",
+    "profile_a": "Fixed root risk eta transported as etaD",
+    "profile_b": "Recursive state preference rho(P')",
+    "generation_state_X_and_preference_state_P_distinct": true,
+    "exact_different_policy_counterexample": true,
+    "selected_action_head_residual_required": true,
+    "general_joint_generator_law_identified": false
+  },
+  "ce_law_calibration": {
+    "status": "conditional_mathematical_proof_and_peer_complete",
+    "evidence_commit": "063d1b0110b9d7246079f614aaf9a83aa14a998d",
+    "derivation_blob": "ae2d92e6f995f1dedcdcbcedae8a6c0fa3ce8f75",
+    "peer_blob": "684f8be0a470bbc3c5d7994b0590adb7bcd07fb2",
+    "law_error_bound": "log1p(epsilon*expm1(gamma*L))/gamma; gamma=0 gives L*epsilon",
+    "translation_invariant": true,
+    "fixed_n_dkw_requires": "iid unweighted conditional returns with frozen child; prospective finite units and failure allocation",
+    "dynamic_risk_changes_return_law": true,
+    "full_policy_bound": "2*(sum_j beta^j delta + beta^H E0)",
+    "real_unknown_law_calibrated": false,
+    "new8_iid_population_claim": false
   }
 }
