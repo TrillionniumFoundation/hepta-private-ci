@@ -1,0 +1,52 @@
+{
+  "schema": "hepta.prefix-v2-original-reader-candidate.v1",
+  "executed": false,
+  "source_freeze": [
+    {
+      "path": "/workspace/hepta-ndu-research/publication_queue/repo_audit_v2/prefix_v2_peer/verify_prefix_originals.py",
+      "bytes": 22272,
+      "lines": 328,
+      "sha256": "ddb158e6e1f8e06120d2687b84d498d747a1626f804a2bee101019ad1101c3d6",
+      "git_content_sha1": "a1d165a2b408d009912c35a6fc024b3e034c5030"
+    },
+    {
+      "path": "/workspace/hepta-ndu-research/publication_queue/repo_audit_v2/prefix_v2_peer/ORIGINAL_MATERIALIZATION.json",
+      "bytes": 2665,
+      "lines": 75,
+      "sha256": "83a2bcacd988ae5099b997acfda267f9a3af89004be060cf885259fffe026b11",
+      "git_content_sha1": "b80c7c5c5dbcbab14d4a9d8b2f2a7ab1be716406"
+    },
+    {
+      "path": "/workspace/hepta-ndu-research/publication_queue/repo_audit_v2/prefix_v2_peer/READER_PROTOCOL_ZH.md",
+      "bytes": 3233,
+      "lines": 32,
+      "sha256": "e939aa626d5ceb51f74c1a8634fd68da9ebdca8c7beea20be72ff32d26f0096a",
+      "git_content_sha1": "50717dd1ffbb16344c07c5b283b2059ac4ab4ea1"
+    }
+  ],
+  "argv": [
+    "python3",
+    "-I",
+    "-B",
+    "/workspace/hepta-ndu-research/publication_queue/repo_audit_v2/prefix_v2_peer/verify_prefix_originals.py",
+    "--bundle",
+    "/workspace/hepta-ndu-research/publication_queue/prefix_v2_20261218/ORIGINAL_RESULTS.zip",
+    "--old",
+    "/workspace/hepta-ndu-research/publication_queue/repo_audit_v2/prefix_v2_peer/old_originals",
+    "--old-pins",
+    "/workspace/hepta-ndu-research/publication_queue/repo_audit_v2/prefix_v2_peer/ORIGINAL_MATERIALIZATION.json",
+    "--out",
+    "/workspace/hepta-ndu-research/publication_queue/repo_audit_v2/prefix_v2_peer/run_01"
+  ],
+  "cwd": "/workspace/hepta-ndu-research",
+  "limits": {
+    "cpu_soft_seconds": 10,
+    "cpu_hard_seconds": 11,
+    "wall_alarm_seconds": 30,
+    "outer_timeout_seconds_proposed": 40,
+    "output_file_bytes": 2097152,
+    "observed_rss_acceptance_bytes": 268435456,
+    "subprocesses": 0
+  },
+  "scope": "frozen original artifact validation only; no model/science imports, RNG, forward or training"
+}
