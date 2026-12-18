@@ -1,6 +1,6 @@
 # 有限预算首达动作的数值参考
 
-本目录目前仅准备源码，未执行科学验证。对应 [首达预算推导](../FIRST_PASSAGE_BUDGET_DERIVATION.md) 的单 cell、常系数、有限时域模型；新增工作是将已有首达／killed law 接到物理预算与一次原子 CE，不将既有 F/G、reset 或 renewal 公式计为新发现。
+本目录已按完整源码提交 `ff828405bf5b3f2350f8a14c1de638bd32b3265f` 完成一次冻结 CPU 验证：122/122 项通过，退出码 0，未重跑。原始数据见 [results_v1](results_v1/)，实际时间和终端原文见 [execution_v1](execution_v1/)，范围与误差分析见 [RESULT_ANALYSIS_ZH.md](RESULT_ANALYSIS_ZH.md)。对应 [首达预算推导](../FIRST_PASSAGE_BUDGET_DERIVATION.md) 的单 cell、常系数、有限时域模型；新增工作是将已有首达／killed law 接到物理预算与一次原子 CE，不将既有 F/G、reset 或 renewal 公式计为新发现。
 
 `kernel.py` 返回 hit 与 timeout 的原始概率积分、求积误差估计、CE、固定物理核下两分支 continuation 常数项的导数，以及预算端点。hit 使用真实随机时刻、reset 后状态和剩余预算；timeout 的状态仍按未归一 killed law 积分，没有 reset 物理费或效用费。
 

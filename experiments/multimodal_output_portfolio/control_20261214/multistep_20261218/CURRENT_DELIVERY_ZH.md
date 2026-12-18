@@ -8,9 +8,11 @@ encoder 初始化共享条件和各模态的私有随机状态，再由全局递
 
 [CONTINUOUS_CONTROL_DERIVATION.md](CONTINUOUS_CONTROL_DERIVATION.md) 给出了本轮 joint-CE profile 的扩散、有限强度未补偿 reset、预算漂移和 STOP 障碍的局部一致性推导。时间分配使独立扩散乘 sqrt(u)，不能直接套金融持仓的二次协方差；first-passage reset 需要边界机制；随机时长必须保留联合 law。此结果尚不包含一般 HJB 存在唯一、数值收敛或全局神经优化证明。
 
-新增 [FIRST_PASSAGE_BUDGET_DERIVATION.md](FIRST_PASSAGE_BUDGET_DERIVATION.md) 和 [FIRST_PASSAGE_REVIEW_ZH.md](FIRST_PASSAGE_REVIEW_ZH.md) 已发布于 `eed2725856be5492811b02a934f5267c97eb2951`。在常系数单阈值cell内预留emit和reset物理费，构造hit／timeout、耗时、后状态与预算的归一联合核，保留reset后价值对真实时刻的依赖；给出截断指数积分、移动cap／阈值导数、固定核非扩张性及条件独立多cell首事件连接。无限时域的正费用指数矩可能发散，临界点函数值虽有限而参数导数发散；有限预算和显式timeout是模型定义的一部分。308行推导经过主代理独立解析复核，没有新数值实验，也未把已有F/G、renewal与reset梯度重称为本轮原创。
+新增 [FIRST_PASSAGE_BUDGET_DERIVATION.md](FIRST_PASSAGE_BUDGET_DERIVATION.md) 和 [FIRST_PASSAGE_REVIEW_ZH.md](FIRST_PASSAGE_REVIEW_ZH.md) 已发布于 `eed2725856be5492811b02a934f5267c97eb2951`。在常系数单阈值cell内预留emit和reset物理费，构造hit／timeout、耗时、后状态与预算的归一联合核，保留reset后价值对真实时刻的依赖；给出截断指数积分、移动cap／阈值导数、固定核非扩张性及条件独立多cell首事件连接。无限时域的正费用指数矩可能发散，临界点函数值虽有限而参数导数发散；有限预算和显式timeout是模型定义的一部分。308行推导经过主代理独立解析复核；该推导发布时没有执行新数值实验，也未把已有F/G、renewal与reset梯度重称为本轮原创。
 
 [RESET_NONEXPLOSION_BOUND.md](RESET_NONEXPLOSION_BOUND.md) 进一步补上一个明确的多次reset适用域：周期内连续、统一正reset距离、漂移与噪声有界时，条件指数超鞅给出次数尾界，允许历史反馈和共享噪声；正的逐次物理费用另给确定次数上限。已做独立解析复核；截断效用界仅针对额外声明的全局固定风险和有界payoff合约，未推广成一般动态NDU或整个运行时无无限循环的证明。
+
+随后完成 [first_passage_reference/RESULT_ANALYSIS_ZH.md](first_passage_reference/RESULT_ANALYSIS_ZH.md) 的实际数值连接：完整源码先冻结于 `ff828405bf5b3f2350f8a14c1de638bd32b3265f` 并取回逐字节核对，再单次执行预注册验收，122/122通过。原始结果发布于 `16b10b111c751b5be2ed367ca793e50701ff63cc`；15个直接CE对照最大差4.440892098500626e-16，有限差分梯度最大差2.641681318138467e-11。科学脚本wall1.038582168秒、CPU0.802970858秒；这是单cell、常系数、有限预算的原子核验证，没有训练模型或接入真实生成器。
 
 在已冻结H4模型中，给定当前前状态和确定动作后，price与d均确定，因此细化值为 -price+d*CE_(rho*d)(V_next)，动作层再用 CE_rho。内层误用rho会改变目标。首次越界原子动作的耗时、费用、折扣和后状态共同随机，须保留完整joint-CE；前状态风险固定的一次原子结算也不自动等于动作内部随状态更新风险的动态递归。价值伴随按风险倾斜概率及折扣传播，物理费用按原始概率传播；每条可达路径的预算约束不能被平均费用替代。完整encoder／generator更新还需law、reset、状态与风险图的总导数，显式adjoint或HIA原生实现不等于全面替代BP。
 
@@ -22,6 +24,7 @@ encoder 初始化共享条件和各模态的私有随机状态，再由全局递
 | 连续控制推导 | 4b9c6a35b3f0a02a764fbdf8dcb70c4dfbe5f251 | 明确正则性、reset、预算、STOP 和完整参数导数 |
 | 首达预算联合核与独立复核 | eed2725856be5492811b02a934f5267c97eb2951 | 单cell与条件独立多cell、hit／timeout、真实剩余预算及原子CE；纯推导 |
 | 反馈reset非爆炸条件 | RESET_NONEXPLOSION_BOUND.md | 无独立性要求的条件Laplace上界、次数尾／矩、费用界和适用域反例；纯推导 |
+| 首达预算原子核数值实物 | 源码ff828405；结果16b10b111 | 122项固定检查通过；独立闭式／mp80级数／有限差分，逐例原始JSONL |
 | 独立 actor 源码与六组权重 | b6a6de490cbba6cf5597b6111b3aa0c30bb42b82 | 单状态推理不调用转移核／Bellman；显式选择模型 |
 | actor 新验证 | 32a1a380627ab8a2d8b6229f169ad8ebba698b97 | 49152正步状态、245760概率标量；max差3.21965e-15，greedy零差 |
 | HIA 动作门源码 | 20efc84248f57f533dd6378f31d2bb8c865b46c8 | typed Core→直接x86-64对象→ld→真实ELF调用 |
@@ -40,6 +43,8 @@ HIA门只处理整数预算、剩余步数和五个排序值，预算不足返�
 
 独立串联实验先发布源码，再逐字节核对18份源／输入，执行六模型×128情境×16质量状态×5剩余步数，共61440次真实native调用；49152个正步和12288个强制输出全部与Actor greedy一致。Python计算 r_i=#{j:p_j<p_i}，此整数映射严格保持实际浮点概率的大小与相等关系。它保留greedy动作，不保留随机策略分布；MLP、tanh/softmax和序秩仍由Python／NumPy计算。逐例11字段轨迹199526B gzip、概率流摘要及完整身份已保存；25.91秒只是复现时长，无速度对比。见 [actor_hia_bridge/results_v1/RESULT_ANALYSIS_ZH.md](actor_hia_bridge/results_v1/RESULT_ANALYSIS_ZH.md)。
 
+新首达参考核覆盖正／负／零漂移、零风险及小风险、有限时域超临界正费用、随机折扣、真实时间／预算续值和限定梯度。96项含数值比较，另26项拒绝检查包括25项核／API域及1项实根oracle域；后者不拒绝有限时域超临界模型本身。审阅前修复了极小正风险下溢和浮点储备不足，明确拒绝rho在(0,1e-12)或机器预算端点不合法的输入；没有改cap或裁剪预算。物理核没有重归一。保存完整operator明细的14组中，最大质量残差2.220446049250313e-16；这不是所有内部调用的完整积分账本，更不是全参数域误差证明。正漂移临界例的物理hit概率0.668102与hit value敏感度0.390563不同，继续验证了资源计账与风险伴随的区别。
+
 ## 真实生成轨迹
 
 Natural36原有11件科学产物已经完整，后验审阅核验十个payload size／SHA256及四个NPZ的CRC和完整读取，重算1264项，最大差约9.99e-16。未重跑旧科学任务或重采noise；更多步在个别noise上降低cosine的不利结果保留。审阅发布于 `e9c25fed81c562b20283d3cc1295d4d5da8088f3` 的 [posthoc_review_20261218](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/e9c25fed81c562b20283d3cc1295d4d5da8088f3/experiments/multimodal_output_portfolio/control/real_backbone/muni_natural_features/posthoc_review_20261218)。
@@ -49,6 +54,8 @@ Natural36原有11件科学产物已经完整，后验审阅核验十个payload s
 已单次提交科学请求 `1a2881ad637-774e-49db`，HeptaRuntime返回 `launch_unknown`；随后权威状态与日志读取超时。完整source archive上传和原admission核验成功，源码与环境先核对再运行的launcher、精确request及原返回文本已在 `93e1c9e2f34b40cc4a6044fd46f8976c2cf5f2ed` 持久化。当前没有取到数值结果或退出码，不声称已经完成、已经失败或从未运行。下一步只对原identity核对；600条trace、12个终点和36个checkpoint仍是验收条件，不能填成实测计数。
 
 第二次有界对账于02:54:07–02:55:12 EST返回原job目录FileNotFoundError；距控制器请求创建已722.121秒，超过请求的660秒窗。这两个观察均不足以证明历史执行结果；仍保持unknown，未发替代job或修改路由。新原始回执和12文件发布核验已发布于 `66de0b54863cef7ac195d0a4a2ac8ddbf403fa9a`。另一次固定10秒host_health挑战未建立SSH往返，status为ssh_failed；这不等同于判定凭据错误。
+
+后续03:36:21 EST的host_health挑战成功认证，但03:37:15–03:37:42对原job的status／read仍超时。依据已发布launcher取得确切路径后，唯一一次typed结果读取未取得数据；03:41:43–03:43:25对同一原身份的正式future fence返回retirement_unknown，future_original_launch_fenced=null、status_authoritative=false，历史执行仍unknown。故不能宣称原任务未运行、结果不存在或隔离已经成功，也没有启动替代科学job。全部原始观察及身份核对已在 `3c4532d51a7492cefce1bb7c1c88a375259aa020` 发布，见 [PREFIX_RECONCILIATION_03.json](PREFIX_RECONCILIATION_03.json) 和 [RECOVERY_SUMMARY.json](runtime_recovery_20261218/RECOVERY_SUMMARY.json)。后续只能依据权威原身份管理结果恢复，不能重放旧请求。
 
 这些实验属于真实CLIP／MUNI图像特征空间。它们不等于四类内容生成；中间latent也不自动成为合法STOP输出。控制器可观察的质量、可交付终值与完整实际成本仍需连接。
 
@@ -64,15 +71,18 @@ main审计快照 `1c9bba2f4add855f5f47bde99d340bad3b7ab731`，12594 tracked blob
 
 r19缺失的四件r18依赖已按原Git blob字节恢复，八项source-freeze和导入检查通过。提交 `2fe0d15cd02b06e7378b75f0a05da7f37b3c24ef`，PR [#8612](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8612) 已启用正常auto-merge；必需检查尚须实际通过，未绕过保护。依赖恢复没有被写成原科学结果重跑。
 
-截至2026-12-18 03:11:09 EST的最后一次联合观察，main仍为上述审计快照，PR仍open／未合并：architecture运行中，blocking-ci排队，v8-canary成功。具体身份、状态和真实prefix执行未知的回执汇总见 [FINAL_EXECUTION_STATUS.json](FINAL_EXECUTION_STATUS.json)。这是一份带时点的观察，不把CI排队或无退出码解释为成功。
+截至2026-12-18 03:50:01 EST的最后一次联合观察，main仍为上述审计快照，PR仍open／未合并：architecture和v8-canary均completed／success，blocking-ci为in_progress。具体身份、状态和真实prefix执行未知的回执汇总见 [FINAL_EXECUTION_STATUS.json](FINAL_EXECUTION_STATUS.json)。这是一份带时点的观察，不把CI运行中或无退出码解释为成功。
 
 仓库要求的 `just fmt --base …` 已在三个隔离工作树完成，先完整物化各自5／43／86个变更路径，再核对formatter实际取得的路径集合。三次退出码均为0、冻结字节未改动；固定版本formatter对这些实验路径及新增workflow YAML没有选择格式器，因此不能将此结果称为Ruff／Rustfmt／Prettier内容校验。摘要和完整压缩原始回执见 [FORMAT_SUMMARY.json](format_verification/FORMAT_SUMMARY.json) 与 [exact_format_complete_receipts.json.gz](format_verification/exact_format_complete_receipts.json.gz)。
+
+首达参考核另对精确源码ff828405相对a4af6634的五个新增路径完成相同完整物化与fmt步骤，exit0、工作树干净、源字节不变，同样没有formatter owner；见 [FORMAT_EXACT_SOURCE.json](first_passage_reference/execution_v1/FORMAT_EXACT_SOURCE.json)。独立复核只读检查了原始122项与绑定哈希，没有重复科学运行。
 
 ## 系统完成条件
 
 | 连接 | 当前实物 | 尚需完成的判据 |
 | --- | --- | --- |
 | 有限递归控制 | 固定objective、六训练、完整树／梯度／预算检查 | 大状态critic误差、未知law校准、独立泛化 |
+| Hepta Neuron预算连接 | 单cell首达joint-CE参考核、122项数值验收、条件非爆炸证明 | 相关多cell kernel、完整law／边界导数、与真实生成器和策略联动 |
 | 独立推理与HIA | 六模型actor、真实native动作门、61440点串联验收 | 真实生成状态接入、完整调用成本、随机策略采样 |
 | 真实continuation | 完整Natural36、同网格cursor协议 | 实际保存恢复、终点一致、中间可交付decoder |
 | 原始四模态 | 预特征接口、局部真实组件和合成实验 | 四类encoder／decoder、共同语义、同步验收 |

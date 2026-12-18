@@ -1,0 +1,169 @@
+{
+  "schema": "first-passage-exact-materialized-formatter-v1",
+  "head": "ff828405bf5b3f2350f8a14c1de638bd32b3265f",
+  "base": "a4af66348d123f2f8dd8bc8e4445791a0d935bac",
+  "scope": {
+    "head": "ff828405bf5b3f2350f8a14c1de638bd32b3265f",
+    "base": "a4af66348d123f2f8dd8bc8e4445791a0d935bac",
+    "paths": [
+      "experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/first_passage_reference/PROTOCOL.json",
+      "experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/first_passage_reference/README_ZH.md",
+      "experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/first_passage_reference/SOURCE_REVIEW.json",
+      "experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/first_passage_reference/kernel.py",
+      "experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/first_passage_reference/verify.py"
+    ],
+    "intermediate_commit": "2d21d87962be9313c6d8918ed945ece874f01711",
+    "intermediate_commit_message": "research(ndu): freeze budgeted first-passage atomic CE reference",
+    "fetch_receipts": [
+      {
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "From https://github.com/TrillionniumFoundation/hepta-private-ci\n * branch            ff828405bf5b3f2350f8a14c1de638bd32b3265f -> FETCH_HEAD\n"
+      },
+      {
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "From https://github.com/TrillionniumFoundation/hepta-private-ci\n * branch            a4af66348d123f2f8dd8bc8e4445791a0d935bac -> FETCH_HEAD\n"
+      }
+    ]
+  },
+  "started_utc": "2026-12-18T08:45:43.759935+00:00",
+  "toolchain": {
+    "official_release_url": "https://github.com/casey/just/releases/download/1.59.0/just-1.59.0-x86_64-unknown-linux-musl.tar.gz",
+    "archive_sha256": "409044617b6f06517c1035e55ca38c8c856ff8b650e41bc2aa1ef82d5903a23e",
+    "archive_size": 2572537,
+    "binary_sha256": "50cd9b4a47c26a2570a0cca1bf86a106290b1cd35b131630696f63b9fbd1400d",
+    "version": "just 1.59.0",
+    "installation_path": "/workspace/scratch/81f07e346b54/tools_81f0/just",
+    "scope": "task-local executable only; no global PATH or installation configuration changed"
+  },
+  "steps": [
+    {
+      "label": "create isolated worktree",
+      "argv": [
+        "git",
+        "worktree",
+        "add",
+        "--detach",
+        "--no-checkout",
+        "/workspace/scratch/81f07e346b54/format_firstpass_ff8284_81f0",
+        "ff828405bf5b3f2350f8a14c1de638bd32b3265f"
+      ],
+      "cwd": "/workspace/scratch/81f07e346b54/hia_publication_binding_git",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Preparing worktree (detached HEAD ff82840)\n"
+    },
+    {
+      "label": "materialize all five changed files and formatter prerequisites",
+      "argv": [
+        "git",
+        "sparse-checkout",
+        "set",
+        "--no-cone",
+        "--stdin"
+      ],
+      "cwd": "/workspace/scratch/81f07e346b54/format_firstpass_ff8284_81f0",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "checkout exact head",
+      "argv": [
+        "git",
+        "checkout",
+        "--detach",
+        "ff828405bf5b3f2350f8a14c1de638bd32b3265f"
+      ],
+      "cwd": "/workspace/scratch/81f07e346b54/format_firstpass_ff8284_81f0",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "HEAD is now at ff82840 research(ndu): freeze independent first-passage oracles and source review\n"
+    },
+    {
+      "label": "verify exact head",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/workspace/scratch/81f07e346b54/format_firstpass_ff8284_81f0",
+      "exit_code": 0,
+      "stdout": "ff828405bf5b3f2350f8a14c1de638bd32b3265f\n",
+      "stderr": ""
+    },
+    {
+      "label": "inspect actual formatter ownership",
+      "argv": [
+        "python3",
+        "-B",
+        "-c",
+        "import runpy,json; m=runpy.run_path('../scripts/format.py',run_name='_fmt_scope_probe'); p=m['changed_paths']('a4af66348d123f2f8dd8bc8e4445791a0d935bac'); g=m['scoped_formatter_groups'](p,check=False,base='a4af66348d123f2f8dd8bc8e4445791a0d935bac'); print(json.dumps({'actual_paths':p,'formatter_groups':[v.name for v in g]}))"
+      ],
+      "cwd": "/workspace/scratch/81f07e346b54/format_firstpass_ff8284_81f0/codex-rs",
+      "exit_code": 0,
+      "stdout": "{\"actual_paths\": [\"experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/first_passage_reference/PROTOCOL.json\", \"experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/first_passage_reference/README_ZH.md\", \"experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/first_passage_reference/SOURCE_REVIEW.json\", \"experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/first_passage_reference/kernel.py\", \"experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/first_passage_reference/verify.py\"], \"formatter_groups\": []}\n",
+      "stderr": ""
+    },
+    {
+      "label": "just fmt",
+      "argv": [
+        "/workspace/scratch/81f07e346b54/tools_81f0/just",
+        "fmt",
+        "--base",
+        "a4af66348d123f2f8dd8bc8e4445791a0d935bac"
+      ],
+      "cwd": "/workspace/scratch/81f07e346b54/format_firstpass_ff8284_81f0/codex-rs",
+      "exit_code": 0,
+      "stdout": "No changed files need formatting. Use --all for a full repository check.\n",
+      "stderr": ""
+    },
+    {
+      "label": "verify no formatting edits",
+      "argv": [
+        "git",
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ],
+      "cwd": "/workspace/scratch/81f07e346b54/format_firstpass_ff8284_81f0",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "source_sha256_before": {
+    "experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/first_passage_reference/PROTOCOL.json": "f36c4d5df59264fc033e977fec96f92ec866da0c7b058b2cf6126f227888b5b1",
+    "experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/first_passage_reference/README_ZH.md": "aec3b277aa1d501980b5b02ebc5666b4455f3e82f6fc27266a87a3a960536f62",
+    "experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/first_passage_reference/SOURCE_REVIEW.json": "fde433341df954885dde99d7293cfb13d2c6ef9d466fc6d463e00fc0ea241e0b",
+    "experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/first_passage_reference/kernel.py": "5578dc3dfbadda481fb9ae27a3f0a85d3c9a28207035b0eaf6f99fa2a569b152",
+    "experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/first_passage_reference/verify.py": "e622faa773e883842c4336fd752b4d869a6d0739595946b9e660ad1aef7c4092"
+  },
+  "formatter_scope": {
+    "actual_paths": [
+      "experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/first_passage_reference/PROTOCOL.json",
+      "experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/first_passage_reference/README_ZH.md",
+      "experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/first_passage_reference/SOURCE_REVIEW.json",
+      "experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/first_passage_reference/kernel.py",
+      "experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/first_passage_reference/verify.py"
+    ],
+    "formatter_groups": []
+  },
+  "readonly_original_result_reconciliation": {
+    "executed_science": false,
+    "read_result_path": "/workspace/scratch/81f07e346b54/actor_recovery/experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/first_passage_reference/results_v1/RESULT.json",
+    "result_sha256": "fd507a29be1938d7ab4f3d331a98bde5467330d53a102112c79680c58af9fdad",
+    "cases_sha256": "8f9fd6ac2579e34169fd0b679747029a7af25a3733251b0f95d6a78dc91677b3",
+    "case_count": 122,
+    "unique_case_ids": 122,
+    "all_recorded_checks_pass": true,
+    "recorded_source_matches_formatted_commit": true,
+    "max_abs_error_at_3e_8_tolerance": 4.440892098500626e-16,
+    "max_abs_error_at_3e_7_tolerance": 2.641681318138467e-11
+  },
+  "all_frozen_bytes_unchanged": true,
+  "status": "passed",
+  "scope_statement": "All five added experiment files were present and selected by changed_paths. No formatter owner is configured for them. This is not a Ruff/Rustfmt/Prettier content check. No scientific code was executed or rerun.",
+  "finished_utc": "2026-12-18T08:45:47.850019+00:00"
+}

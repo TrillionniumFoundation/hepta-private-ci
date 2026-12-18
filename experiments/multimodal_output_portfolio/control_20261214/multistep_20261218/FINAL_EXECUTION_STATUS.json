@@ -1,6 +1,6 @@
 {
   "schema": "hepta.ndu.final_observations.v1",
-  "observed_utc": "2026-12-18 08:11:09 UTC",
+  "observed_utc": "2026-12-18 08:50:01 UTC",
   "client_timezone": "America/New_York",
   "pull_request": {
     "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8612",
@@ -20,32 +20,29 @@
       {
         "id": 50242554074,
         "name": "Hepta architecture convergence",
-        "status": "in_progress",
-        "conclusion": null,
-        "run_number": 30263,
-        "jobs_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/50242554074/jobs",
-        "logs_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/50242554074/logs",
-        "workflow_id": 344551465
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "2fe0d15cd02b06e7378b75f0a05da7f37b3c24ef",
+        "updated_at": "2026-12-18T08:47:27Z",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/50242554074"
       },
       {
         "id": 50242554054,
         "name": "blocking-ci",
-        "status": "queued",
+        "status": "in_progress",
         "conclusion": null,
-        "run_number": 43571,
-        "jobs_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/50242554054/jobs",
-        "logs_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/50242554054/logs",
-        "workflow_id": 336746106
+        "head_sha": "2fe0d15cd02b06e7378b75f0a05da7f37b3c24ef",
+        "updated_at": "2026-12-18T08:42:14Z",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/50242554054"
       },
       {
         "id": 50242553754,
         "name": "v8-canary",
         "status": "completed",
         "conclusion": "success",
-        "run_number": 43263,
-        "jobs_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/50242553754/jobs",
-        "logs_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/50242553754/logs",
-        "workflow_id": 336746138
+        "head_sha": "2fe0d15cd02b06e7378b75f0a05da7f37b3c24ef",
+        "updated_at": "2026-12-18T07:44:35Z",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/50242553754"
       }
     ]
   },
@@ -58,18 +55,38 @@
     "exit_code": null,
     "publication": "66de0b54863cef7ac195d0a4a2ac8ddbf403fa9a",
     "replacement_job": false,
-    "last_reconciliation_utc": "2026-12-18 07:54:07 UTC to 07:55:12 UTC",
-    "observation": "Original job directory not found by remote helper; no execution outcome established."
+    "last_reconciliation_utc": "2026-12-18 08:37:15 UTC to 08:43:25 UTC",
+    "observation": "A host challenge authenticated successfully; later original-identity status/log reads timed out and one typed result read failed. One original-identity future fence returned retirement_unknown; historical execution and future fencing remain unconfirmed.",
+    "latest_recovery_publication": "3c4532d51a7492cefce1bb7c1c88a375259aa020",
+    "management_state": "retirement_unknown",
+    "future_original_launch_fenced": null,
+    "original_request_must_not_be_replayed": true,
+    "future_fence_record": "runtime_recovery_20261218/FENCE_ONCE.raw.json",
+    "recovery_summary": "runtime_recovery_20261218/RECOVERY_SUMMARY.json"
   },
   "desktop_health_tool_response": {
     "content": [
       {
         "type": "text",
-        "text": "{\n  \"authenticated\": false,\n  \"diagnostics_redacted\": true,\n  \"host\": \"desktop\",\n  \"measurement\": \"SSH invocation roundtrip including connection setup or reuse, authentication, remote shell startup and fixed response; not ICMP RTT.\",\n  \"platform\": \"linux\",\n  \"reachable\": false,\n  \"schema\": \"hepta-host-health-v1\",\n  \"ssh_roundtrip_ms\": 9781.970958,\n  \"status\": \"ssh_failed\",\n  \"timeout_ms\": 10000,\n  \"transport\": \"ssh\"\n}"
+        "text": "{\n  \"authenticated\": true,\n  \"diagnostics_redacted\": true,\n  \"host\": \"desktop\",\n  \"measurement\": \"SSH invocation roundtrip including connection setup or reuse, authentication, remote shell startup and fixed response; not ICMP RTT.\",\n  \"platform\": \"linux\",\n  \"reachable\": true,\n  \"schema\": \"hepta-host-health-v1\",\n  \"ssh_roundtrip_ms\": 5377.067542,\n  \"status\": \"healthy\",\n  \"timeout_ms\": 10000,\n  \"transport\": \"ssh\"\n}"
       }
     ],
     "structuredContent": null,
     "isError": false
   },
-  "scope": "Observations only. CI pending is not failure or passage; missing durable directory and SSH failure do not establish prior scientific execution."
+  "scope": "Dated observations. CI in progress is not passage. One healthy host challenge does not establish durable-job state. Failed reads do not prove file absence, and retirement_unknown does not establish a successful future fence.",
+  "main_observed_sha": "1c9bba2f4add855f5f47bde99d340bad3b7ab731",
+  "desktop_health_observed_utc": "2026-12-18 08:36:21 UTC",
+  "earlier_desktop_health_observation": "The earlier ssh_failed response remains in immutable commit f936d7b6bf379525483864a0061b3ea6461b1f72.",
+  "first_passage_reference": {
+    "source_commit": "ff828405bf5b3f2350f8a14c1de638bd32b3265f",
+    "result_commit": "16b10b111c751b5be2ed367ca793e50701ff63cc",
+    "one_scientific_execution": true,
+    "case_count": 122,
+    "passed": true,
+    "wall_seconds": 1.0385821680001754,
+    "cpu_seconds": 0.802970858,
+    "result_path": "first_passage_reference/results_v1/RESULT.json",
+    "scope": "Single-cell constant-coefficient finite-budget atomic CE reference; no model training or real-prefix result."
+  }
 }
