@@ -1,47 +1,48 @@
 {
-  "schema": "frontier-source-v2",
-  "science": {
+  "schema": "frontier-source-v3",
+  "files": {
     "thresholds.py": {
-      "bytes": 2111,
-      "git_blob": "5061cd1e46978d1ae11172d1c73ef477b97a2de9",
-      "sha256": "54c9adb0fcf317c7a85bc0ac67b2e93eb978252a9965bd32535b63f84807f35a",
-      "lines": 52
+      "bytes": 2211,
+      "git_blob": "87f08dc9b301e728a5a3ad2ed0b176b0f74b9ee2",
+      "sha256": "fb4cf74a6d5e16711ff6323e532e29e0e62b4504de20ecd507d4d385cd00b793",
+      "lines": 53
     },
     "diagnose.py": {
-      "git_blob": "32a80eb06dff77d73b5ffe9c01484f3a138ee762"
+      "bytes": 12786,
+      "git_blob": "cf0c7e9fce9e25a025c507d559c5aae16423d394",
+      "sha256": "e0e77a2a420da5a149a4fa67331394d9f3e6381fac398141d8f4d7f8cefbb9c5",
+      "lines": 228
     },
     "METHOD_ZH.md": {
-      "bytes": 1985,
-      "git_blob": "7e1175b7d2c661d4ff267b4d0827fe4d7bba03c6",
-      "sha256": "b5310a2e9a5ba43c48c1013e4a1a5d93edc67b722d81dd2afa5c77a863861896",
-      "lines": 17
-    },
-    "PROTOCOL.json": {
-      "git_blob": "9dde34207c80b76ae63278c5242a2c7909105910"
+      "bytes": 2912,
+      "git_blob": "614ead3ba807d3c50e6cd0157a58d04047cdc7ba",
+      "sha256": "5a9030a7469278d5eac5e2a7d842b87cdac4e85e6379a1b74dac440fb1e59b83",
+      "lines": 25
     },
     "RUN_ONCE.py": {
-      "git_blob": "88266e62c04a0a5b33f20a7b847403cf98384a46"
+      "bytes": 4658,
+      "git_blob": "cf1b75280b63c91ce33fb40ae4634b3700cefc35",
+      "sha256": "13093ce88c562e14ae0677882b55d48c49ec13c503da3717acb3acafeb77dcc4",
+      "lines": 94
+    },
+    "PROTOCOL.json": {
+      "git_blob": "8375420d1dcc80c0a0d5205bfa1190e089c17051"
     }
   },
-  "revision": {
+  "previous_attempt": {
     "source_commit": "d19be905bd44b5da1977ab230a55776cc2305516",
     "evidence_commit": "fe596a0dccab92b0a8ff9394ce47b0ba22ee27b6",
     "cases": 0,
     "new_model_calls": 0,
     "failure": "Method-name schema mismatch: the original IDs are uniform8_euler and uniform4_heun. No scientific threshold or tolerance changed."
   },
-  "schema_admission": {
-    "method_names": [
-      "finish0",
-      "finish1",
-      "finish7",
-      "uniform4_heun",
-      "uniform8_euler"
-    ],
-    "metric_rows": 60,
-    "policy_rows": 144,
-    "cells": 48,
-    "numerical_diagnosis_executed": false
+  "previous_numeric_attempt": {
+    "source_commit": "35e87891f9aa9a0bdfc52f55a620b39ae4a7d126",
+    "evidence_commit": "d22f2032fb0a3d152b503222a57dd6803dcc41e6",
+    "completed_rows": 118,
+    "numerical_failures": 0,
+    "fatal": "The zero-initial-quality positive-price edge has its unique root above the arbitrary old upper bound 1. Replaced that bound with a proved analytic bracket; objective, cases and tolerance unchanged."
   },
-  "scientific_execution_issued": false
+  "scientific_execution_issued": false,
+  "proof": "The new upper bracket has an analytic strict inequality T(h)>qc; no tolerance, preference or case removed."
 }

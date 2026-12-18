@@ -40,9 +40,10 @@ def critical_discount(q0, qc, delta, price):
         return {"kind": "all_finite_rates" if qc > 0 else "none"}
     if qc <= q0 + price * delta:
         return {"kind": "none"}
-    lo, hi = 0.0, 1.0
+    lo = 0.0
+    hi = 2 * (math.log(qc) - math.log(q0)) / delta if q0 > 0 else 4 * math.log(2 * qc / (price * delta)) / delta
     if threshold(q0, delta, hi, price) <= qc:
-        raise ValueError("Registered [0,1] root bracket does not contain crossing")
+        raise ValueError("Analytical root bracket lost strictness in binary64")
     for _ in range(80):
         mid = (lo + hi) / 2
         if threshold(q0, delta, mid, price) < qc:

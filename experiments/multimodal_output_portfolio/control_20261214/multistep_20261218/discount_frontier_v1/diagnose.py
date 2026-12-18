@@ -42,9 +42,10 @@ def exact_crossing(q0, qc, delta, price):
         return {"kind": "all_finite_rates" if qc > 0 else "none"}
     if qc <= q0 + price * delta:
         return {"kind": "none"}
-    lo, hi = Decimal(0), Decimal(1)
+    lo = Decimal(0)
+    hi = 2 * (qc / q0).ln() / delta if q0 > 0 else 4 * (2 * qc / (price * delta)).ln() / delta
     if exact_threshold(q0, delta, hi, price) <= qc:
-        raise ValueError("Reference crossing outside registered bracket")
+        raise ValueError("Analytical reference bracket lost strictness")
     for _ in range(192):
         mid = (lo + hi) / 2
         if exact_threshold(q0, delta, mid, price) < qc:

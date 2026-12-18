@@ -1,27 +1,27 @@
 {
-  "schema": "fixed-discount-frontier-protocol-v2",
+  "schema": "fixed-discount-frontier-protocol-v3",
   "profile": "post-observation finite catalogue diagnosis",
   "source_of_results": "af109cd7b848ccc6f82389e1a2f874cf1a64d428",
   "theory_git_blob": "b1d90022f74c335f5682987ffdf5d708df779280",
   "independent_math_review_git_blob": "b2758068eaee6d40d5d3fc71c2c5307f87ecf292",
   "source_files": {
     "thresholds.py": {
-      "bytes": 2111,
-      "git_blob": "5061cd1e46978d1ae11172d1c73ef477b97a2de9",
-      "sha256": "54c9adb0fcf317c7a85bc0ac67b2e93eb978252a9965bd32535b63f84807f35a",
-      "lines": 52
+      "bytes": 2211,
+      "git_blob": "87f08dc9b301e728a5a3ad2ed0b176b0f74b9ee2",
+      "sha256": "fb4cf74a6d5e16711ff6323e532e29e0e62b4504de20ecd507d4d385cd00b793",
+      "lines": 53
     },
     "diagnose.py": {
-      "bytes": 12708,
-      "git_blob": "32a80eb06dff77d73b5ffe9c01484f3a138ee762",
-      "sha256": "e20f3d6c0d19288a4afc6efa3014ac83d3de82dae350018bba2bb2650e9480ec",
-      "lines": 227
+      "bytes": 12786,
+      "git_blob": "cf0c7e9fce9e25a025c507d559c5aae16423d394",
+      "sha256": "e0e77a2a420da5a149a4fa67331394d9f3e6381fac398141d8f4d7f8cefbb9c5",
+      "lines": 228
     },
     "METHOD_ZH.md": {
-      "bytes": 1985,
-      "git_blob": "7e1175b7d2c661d4ff267b4d0827fe4d7bba03c6",
-      "sha256": "b5310a2e9a5ba43c48c1013e4a1a5d93edc67b722d81dd2afa5c77a863861896",
-      "lines": 17
+      "bytes": 2912,
+      "git_blob": "614ead3ba807d3c50e6cd0157a58d04047cdc7ba",
+      "sha256": "5a9030a7469278d5eac5e2a7d842b87cdac4e85e6379a1b74dac440fb1e59b83",
+      "lines": 25
     }
   },
   "input_files": {
@@ -60,10 +60,6 @@
   "decimal_digits": 70,
   "reference_root_iterations": 192,
   "float_root_iterations": 80,
-  "root_interval": [
-    0,
-    1
-  ],
   "absolute_tolerance": 2e-12,
   "rates": {
     "kappa": "binary64 math.log(2)/32, treated as an exact represented input by Decimal reference",
@@ -119,5 +115,13 @@
     "cells": 48,
     "numerical_diagnosis_executed": false
   },
-  "execution_version": 2
+  "execution_version": 3,
+  "root_bracket": "q0>0: [0,2*log(qc/q0)/delta]; otherwise with price>0: [0,4*log(2*qc/(price*delta))/delta]. Only the unique-positive-crossing branch.",
+  "previous_numeric_attempt": {
+    "source_commit": "35e87891f9aa9a0bdfc52f55a620b39ae4a7d126",
+    "evidence_commit": "d22f2032fb0a3d152b503222a57dd6803dcc41e6",
+    "completed_rows": 118,
+    "numerical_failures": 0,
+    "fatal": "The zero-initial-quality positive-price edge has its unique root above the arbitrary old upper bound 1. Replaced that bound with a proved analytic bracket; objective, cases and tolerance unchanged."
+  }
 }
