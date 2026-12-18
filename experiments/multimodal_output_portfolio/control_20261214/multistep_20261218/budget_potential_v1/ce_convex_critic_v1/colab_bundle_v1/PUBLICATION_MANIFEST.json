@@ -1,0 +1,91 @@
+{
+  "schema": "convex-colab-publication-manifest-v1",
+  "base": "experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/budget_potential_v1/ce_convex_critic_v1/colab_bundle_v1",
+  "scientific_commit": "f24f5f5be086312d4b77fcf35850957786c86838",
+  "status": "Prepared and statically checked only; no stage, plan, execute, resource probe, fit or model call.",
+  "files": {
+    "BUNDLE_PREPARATION.json": {
+      "bytes": 3387,
+      "lines": 73,
+      "sha256": "c409f444fa3ffda2016fcea71b59bb9a90440f15f0e5aef432fea7a271153b83",
+      "git_blob": "39269158e2d06093786b8f29460b5e51c40dc47d"
+    },
+    "COLAB_BUNDLE.py": {
+      "bytes": 69323,
+      "lines": 282,
+      "sha256": "c73ddc978106a68a1b21be6c63ec8f1333f7b8b9248fe2a78c30360a480ec119",
+      "git_blob": "e713096fa1a7b5ef39d0b94b186b1c5e86981a26"
+    },
+    "COLAB_EXECUTION_CONTRACT_ZH.md": {
+      "bytes": 4225,
+      "lines": 66,
+      "sha256": "367b35170eb4d6c8c9a09f6846590573dadb140d04ad3a01cbe0e4945e36c86f",
+      "git_blob": "fe7aa1f0782c86396575e5369233f9a413957f53"
+    },
+    "COLAB_TEMPLATE.py": {
+      "bytes": 10162,
+      "lines": 280,
+      "sha256": "e4bc57d84da99aa2a9b0644ed9fb36c81f95aea90abec0cab21740ae8b85dc86",
+      "git_blob": "d7a772ee9f1453ad9bb619cfeafb0cbec93d5a4c"
+    },
+    "FROZEN_SOURCES.zip": {
+      "bytes": 42070,
+      "lines": null,
+      "sha256": "4cbd29d2c3363f80b777fa2e1171455d75d9112ad72f57d1a83b0f17e4f5c431",
+      "git_blob": "d30af9011f208200a6f7a57fb55ac94c37269f65"
+    },
+    "FROZEN_SOURCE_READBACK.json": {
+      "bytes": 3942,
+      "lines": 103,
+      "sha256": "e1eb07090f64f05652dbf15f947cd495e6f43bfcab19880cdfb7d7ce03ffa593",
+      "git_blob": "bac06aa991c0c6f3d30db1dc0de034967d98729a"
+    },
+    "REQUESTS.json": {
+      "bytes": 76241,
+      "lines": 172,
+      "sha256": "1e57a601c7aa159afb2d03b20178d7767f56165702f8f16c01d4461e051651a1",
+      "git_blob": "7b2ec710c309480bc25c6844808d54cad0e6fdc3"
+    }
+  },
+  "stages": [
+    {
+      "stage": 1,
+      "files": [
+        "COLAB_TEMPLATE.py",
+        "COLAB_EXECUTION_CONTRACT_ZH.md",
+        "BUNDLE_PREPARATION.json"
+      ],
+      "text_lines": 419
+    },
+    {
+      "stage": 2,
+      "files": [
+        "COLAB_BUNDLE.py",
+        "REQUESTS.json"
+      ],
+      "text_lines": 454
+    },
+    {
+      "stage": 3,
+      "files": [
+        "FROZEN_SOURCES.zip",
+        "FROZEN_SOURCE_READBACK.json",
+        "PUBLICATION_MANIFEST.json"
+      ],
+      "note": "ZIP is a 42,070-byte immutable source archive; no executable source is changed."
+    }
+  ],
+  "router_request_id": "ndu81f0-convex-colab-f24f5f5b-v1",
+  "source_sha256": "c73ddc978106a68a1b21be6c63ec8f1333f7b8b9248fe2a78c30360a480ec119",
+  "scientific_limits_unchanged": {
+    "wall_seconds": 90,
+    "cpu_seconds": 60,
+    "address_space_bytes": 536870912,
+    "blas_threads": 1
+  },
+  "outer_supervision_seconds": 105,
+  "provider_wall_seconds_with_archival": 120,
+  "execution_owner": "Root or runtime agent after root freezes this concrete request; no concurrent or replacement scientific requests.",
+  "prior_qualification_cleanup": "Handled separately with ordinary owned-runtime reconciliation; this new plan uses its own identity and normal allocator.",
+  "complete_artifact_policy": "Exact ZIP and JSON transport; preserve every failure, partial, mismatch and all original source/output bytes."
+}

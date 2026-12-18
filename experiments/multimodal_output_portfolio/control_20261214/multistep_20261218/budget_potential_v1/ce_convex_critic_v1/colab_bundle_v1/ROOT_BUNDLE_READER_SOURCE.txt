@@ -1,0 +1,46 @@
+import ast
+import base64
+import hashlib
+import json
+from pathlib import Path
+import io
+import zipfile
+root = Path("/workspace/scratch/81f07e346b54/actor_recovery/experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/budget_potential_v1/ce_convex_critic_v1")
+bundle_dir = root / "colab_bundle_v1"
+template = (bundle_dir / "COLAB_TEMPLATE.py").read_bytes()
+bundle = (bundle_dir / "COLAB_BUNDLE.py").read_bytes()
+assert hashlib.sha256(template).hexdigest() == "e4bc57d84da99aa2a9b0644ed9fb36c81f95aea90abec0cab21740ae8b85dc86"
+assert hashlib.sha256(bundle).hexdigest() == "c73ddc978106a68a1b21be6c63ec8f1333f7b8b9248fe2a78c30360a480ec119"
+a, b = ast.parse(template), ast.parse(bundle)
+values = {}
+for tree in (a, b):
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
+            name = node.targets[0].id
+            if name in ("FROZEN_ZIP_B64", "EXPECTED_FILES"):
+                if tree is b:
+                    values[name] = ast.literal_eval(node.value if name == "FROZEN_ZIP_B64" else node.value.args[0])
+                node.value = ast.Constant(value="PAYLOAD")
+assert ast.dump(a, include_attributes=False) == ast.dump(b, include_attributes=False)
+packed = base64.b64decode(values["FROZEN_ZIP_B64"], validate=True)
+assert len(packed) == 42070
+assert hashlib.sha256(packed).hexdigest() == "4cbd29d2c3363f80b777fa2e1171455d75d9112ad72f57d1a83b0f17e4f5c431"
+expected = json.loads(values["EXPECTED_FILES"])
+manifest_raw = (root / "SOURCE_MANIFEST.json").read_bytes()
+def git(raw):
+    return hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+assert git(manifest_raw) == "b4134d1a1abbc719d02453a2343160f38de5511b"
+known = {name: info["git_blob"] for name, info in json.loads(manifest_raw)["files"].items()}
+known["SOURCE_MANIFEST.json"] = "b4134d1a1abbc719d02453a2343160f38de5511b"
+known["ROOT_STATIC_REVIEW_ZH.md"] = "37eed78b4227a6930b2225a3c1698e023c2583c9"
+with zipfile.ZipFile(io.BytesIO(packed)) as archive:
+    assert archive.testzip() is None
+    assert sorted(archive.namelist()) == sorted(expected) == sorted(known)
+    for name, info in expected.items():
+        raw = archive.read(name)
+        assert len(raw) == info["bytes"]
+        assert hashlib.sha256(raw).hexdigest() == info["sha256"]
+        assert git(raw) == info["git_blob"] == known[name]
+print(json.dumps({"passed": True, "scientific_imports": 0, "template_and_bundle_ast_equal_except_two_payloads": True,
+                  "source_files": len(known), "zip_bytes": len(packed), "bundle_bytes": len(bundle),
+                  "all_crc_git_sha256_and_sizes_match": True, "science_commit": "f24f5f5be086312d4b77fcf35850957786c86838"}))
