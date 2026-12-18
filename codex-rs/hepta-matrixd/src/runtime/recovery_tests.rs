@@ -186,6 +186,20 @@ async fn budget_yields_without_canceling_or_reordering_identity() -> anyhow::Res
     })?;
     let passes = [(2, 100, slow, true), (1, 500, next, false)];
     tokio::time::timeout(Duration::from_secs(20), async {
+        // Ensure a pass that cannot acquire the operation permit yields before admission.
+        let held = runtime
+            .operation
+            .acquire()
+            .await
+            .expect("test operation semaphore is open");
+        let blocked = runtime.recover_pending(/*limit*/ 2, /*now_ms*/ 100).await?;
+        assert!(blocked.budget_exhausted);
+        assert!(blocked.outcomes.is_empty());
+        assert_eq!(blocked.deferred, 0);
+        assert_eq!(blocked.quarantined, 0);
+        assert_eq!(fake.admissions(), 0);
+        drop(held);
+
         for (completed, (limit, now_ms, expected, should_yield)) in passes.into_iter().enumerate() {
             loop {
                 let report = runtime.recover_pending(limit, now_ms).await?;
