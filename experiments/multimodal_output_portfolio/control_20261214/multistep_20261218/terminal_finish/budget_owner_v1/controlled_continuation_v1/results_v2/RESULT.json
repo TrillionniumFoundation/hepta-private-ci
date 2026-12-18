@@ -1,0 +1,183 @@
+{
+  "schema": "muni-controlled-continuation-v1",
+  "complete": false,
+  "failures": [
+    "Traceback (most recent call last):\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-real-continuation-3f3d8dc5-81f0-v2/sources/run_continuation.py\", line 147, in execute\n    token1, saved1 = advance(first, 1)\n                     ^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-real-continuation-3f3d8dc5-81f0-v2/sources/run_continuation.py\", line 137, in advance\n    token = action.advance_to(target, validate_prefix)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-real-continuation-3f3d8dc5-81f0-v2/sources/continuation.py\", line 41, in advance_to\n    state_validator(cursor)\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-real-continuation-3f3d8dc5-81f0-v2/sources/run_continuation.py\", line 132, in validate_prefix\n    reference = expected[value.k][\"metadata\"][\"state_sha256\"]\n                ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nKeyError: 'metadata'\n"
+  ],
+  "stages": [
+    {
+      "kind": "continue",
+      "step_before": 0,
+      "target_step": 1,
+      "clock_before": 0.0,
+      "clock_after": null,
+      "checkpoint_before": {
+        "path_id": "muni-controlled-continuation-v1/path0",
+        "revision": 0,
+        "binding_sha256": "cec40133cd5e0ddac3653911b60904ea0244acfa7c7b20ce1e899cff0f7ba9d7",
+        "state_sha256": "41c1dc57456e057868c10cf95a0d214c419a343b623ddd0b37b2f695e321c32f"
+      },
+      "checkpoint_after": null,
+      "allowance": 2,
+      "terminal_reserve": 2,
+      "owner_before": {
+        "path_id": "muni-controlled-continuation-v1/path0",
+        "cap": 16,
+        "terminal_reserve": 2,
+        "binding_sha256": "cec40133cd5e0ddac3653911b60904ea0244acfa7c7b20ce1e899cff0f7ba9d7",
+        "state_sha256": "41c1dc57456e057868c10cf95a0d214c419a343b623ddd0b37b2f695e321c32f",
+        "revision": 0,
+        "status": "open",
+        "inherited_calls": 0,
+        "entered": 0,
+        "completed": 0,
+        "remaining_unentered_calls": 16,
+        "new_entered_calls": 0,
+        "new_completed_calls": 0,
+        "operations": []
+      },
+      "complete": false,
+      "entered": 2,
+      "completed": 2,
+      "linear_mac": 1097859072,
+      "state_array_sha256": "157901737b50cf33036b89bc5676a0e43ac21b93753a0fdd4809f8c68e6bea4c",
+      "physical_step": 1,
+      "cursor_failed": false,
+      "owner_after": {
+        "path_id": "muni-controlled-continuation-v1/path0",
+        "cap": 16,
+        "terminal_reserve": 2,
+        "binding_sha256": "cec40133cd5e0ddac3653911b60904ea0244acfa7c7b20ce1e899cff0f7ba9d7",
+        "state_sha256": "41c1dc57456e057868c10cf95a0d214c419a343b623ddd0b37b2f695e321c32f",
+        "revision": 2,
+        "status": "failed",
+        "inherited_calls": 0,
+        "entered": 2,
+        "completed": 2,
+        "remaining_unentered_calls": 14,
+        "new_entered_calls": 2,
+        "new_completed_calls": 2,
+        "operations": [
+          {
+            "revision_started": 1,
+            "kind": "continue",
+            "allowance": 2,
+            "entered": 2,
+            "completed": 2,
+            "complete": false,
+            "failure": "KeyError: 'metadata'",
+            "revision_closed": 2
+          }
+        ]
+      }
+    }
+  ],
+  "boundary_checks": [],
+  "checkpoints": [],
+  "inherited_calls": 0,
+  "training_steps": 0,
+  "encoder_calls": 0,
+  "clip_calls": 0,
+  "new_noise_draws": 0,
+  "quality_evaluated": false,
+  "control_choice": "Fixed [continue_to_1, continue_to_7, finish] before any observations.",
+  "source_git_blobs": {
+    "continuation.py": "0d2e5e92bbc23d0973a9a970fce629a969538e90",
+    "run_continuation.py": "469439992c255a54bdd5b5d4f82a8943cbdab34f",
+    "audit.py": "9d1ebe95d464814156318555f36911e6d42709b3",
+    "DESIGN_ZH.md": "0f582ae06e2a8c313adab8d639762c65b48f02cb"
+  },
+  "runtime": {
+    "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+    "packages": {
+      "Pillow": "13.0.0",
+      "einops": "0.8.2",
+      "numpy": "2.4.6",
+      "torch": "2.14.1+cpu",
+      "torchvision": "0.29.2+cpu"
+    },
+    "precision": {
+      "schema": "muni-natural-precision-v1",
+      "route": "cpu_reference",
+      "cpu_autocast": false,
+      "cuda_autocast": false,
+      "matmul_precision": "highest",
+      "matmul_tf32": false,
+      "cudnn_tf32": false,
+      "mkldnn_precision_checked": true,
+      "mkldnn_matmul_precision": "ieee",
+      "mkldnn_conv_precision": "ieee"
+    },
+    "device": "cpu",
+    "threads": 1,
+    "interop_threads": 1
+  },
+  "initial_owner": {
+    "path_id": "muni-controlled-continuation-v1/path0",
+    "cap": 16,
+    "terminal_reserve": 2,
+    "binding_sha256": "cec40133cd5e0ddac3653911b60904ea0244acfa7c7b20ce1e899cff0f7ba9d7",
+    "state_sha256": "41c1dc57456e057868c10cf95a0d214c419a343b623ddd0b37b2f695e321c32f",
+    "revision": 0,
+    "status": "open",
+    "inherited_calls": 0,
+    "entered": 0,
+    "completed": 0,
+    "remaining_unentered_calls": 16,
+    "new_entered_calls": 0,
+    "new_completed_calls": 0,
+    "operations": []
+  },
+  "final_owner": {
+    "path_id": "muni-controlled-continuation-v1/path0",
+    "cap": 16,
+    "terminal_reserve": 2,
+    "binding_sha256": "cec40133cd5e0ddac3653911b60904ea0244acfa7c7b20ce1e899cff0f7ba9d7",
+    "state_sha256": "41c1dc57456e057868c10cf95a0d214c419a343b623ddd0b37b2f695e321c32f",
+    "revision": 2,
+    "status": "failed",
+    "inherited_calls": 0,
+    "entered": 2,
+    "completed": 2,
+    "remaining_unentered_calls": 14,
+    "new_entered_calls": 2,
+    "new_completed_calls": 2,
+    "operations": [
+      {
+        "revision_started": 1,
+        "kind": "continue",
+        "allowance": 2,
+        "entered": 2,
+        "completed": 2,
+        "complete": false,
+        "failure": "KeyError: 'metadata'",
+        "revision_closed": 2
+      }
+    ]
+  },
+  "routes": [
+    {
+      "allowance": 2,
+      "entered": 2,
+      "completed": 2,
+      "linear_mac": 1097859072,
+      "owner_entered": 2,
+      "owner_completed": 2,
+      "trace_start": 0,
+      "trace_end": 2,
+      "ledgers_equal": true
+    }
+  ],
+  "original_forward_restored": true,
+  "weights_unchanged": true,
+  "rng_unchanged": true,
+  "actual_new_work": {
+    "entered_batch_nfe": 2,
+    "completed_batch_nfe": 2,
+    "sample_nfe": 16,
+    "linear_mac": 1097859072
+  },
+  "wall_seconds": 19.04338392196223,
+  "cpu_seconds": 16.652056313,
+  "peak_rss_bytes": 719601664
+}

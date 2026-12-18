@@ -1,0 +1,110 @@
+{
+  "schema": "muni-continuation-outer-v1",
+  "created_utc": "2026-12-18T12:20:15.619548+00:00",
+  "source_commit": "3f3d8dc54d84d20ca6395e4d7c3d6cd887e95db6",
+  "launcher_git_blob": "9883eba168be6c6966e4fd7da2095608f80b6237",
+  "source_input_sha256": "1c627c953c21c61b4bf4a9b9c535042c81cfa90660720c18b566a04ba6e8d234",
+  "source_files": {
+    "DESIGN_ZH.md": {
+      "bytes": 6063,
+      "git_blob": "0f582ae06e2a8c313adab8d639762c65b48f02cb",
+      "sha256": "139a15943a3a6fb849c7aa9c3f6d787f55ab3a80b98e275e7bba3f5cb6754011"
+    },
+    "PROTOCOL.json": {
+      "bytes": 5724,
+      "git_blob": "18662c6b081090ca33de479139b3068270c8c3fb",
+      "sha256": "18d3efed503bb4fc5151f545a1cfe5ad5ce943d14a478ca5733e35cbaed09231"
+    },
+    "audit.py": {
+      "bytes": 11602,
+      "git_blob": "9d1ebe95d464814156318555f36911e6d42709b3",
+      "sha256": "07322aa00fe1169171598467b9f28f038da977876f05c4d628b58c1864cd2c7c"
+    },
+    "continuation.py": {
+      "bytes": 3446,
+      "git_blob": "0d2e5e92bbc23d0973a9a970fce629a969538e90",
+      "sha256": "58998917af11f31c1500f5ba87f9b006aa72ecdae99531f5edc04c247d19a899"
+    },
+    "run_continuation.py": {
+      "bytes": 13836,
+      "git_blob": "469439992c255a54bdd5b5d4f82a8943cbdab34f",
+      "sha256": "46822eafcdb2a485be130e6eb8496224b4d01027732aec5280bd418619b45504"
+    },
+    "owner.py": {
+      "bytes": 9681,
+      "git_blob": "d996e5914e52bc479d8919493af649fc98f085d6",
+      "sha256": "f29bcfb735ff40b9c516315ba1ee94e51b5cf7f5635927fa8a4aad41bdf70930"
+    },
+    "adapter.py": {
+      "bytes": 6687,
+      "git_blob": "ff0e8f60935725ca91ce0b90fe6e1684cdcfc599",
+      "sha256": "2215924b3a120285a758d63b10415756ce70b644ed4fdd650a86add648b8e8c9"
+    }
+  },
+  "science_argv": [
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/venv/bin/python",
+    "-B",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-real-continuation-3f3d8dc5-81f0-v2/sources/run_continuation.py",
+    "--asset-root",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1",
+    "--prefix-root",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-shared-prefix-science-764dce2d-root-20261218-v2",
+    "--finish-root",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-terminal-finish-5a5f5233-81f0-v1",
+    "--equal-sources",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-equal-nfe-63c8b045-81f0-v1/sources",
+    "--owner-source",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-real-continuation-3f3d8dc5-81f0-v2/sources/owner.py",
+    "--adapter-source",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-real-continuation-3f3d8dc5-81f0-v2/sources/adapter.py",
+    "--output",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-real-continuation-3f3d8dc5-81f0-v2/results"
+  ],
+  "audit_argv": [
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/venv/bin/python",
+    "-B",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-real-continuation-3f3d8dc5-81f0-v2/sources/audit.py",
+    "--output",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-real-continuation-3f3d8dc5-81f0-v2/results",
+    "--prefix-root",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-shared-prefix-science-764dce2d-root-20261218-v2",
+    "--protocol",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-real-continuation-3f3d8dc5-81f0-v2/sources/PROTOCOL.json"
+  ],
+  "destination": "/home/qian-qi/HeptaRuntimeTasks/ndu-real-continuation-3f3d8dc5-81f0-v2",
+  "resources": {
+    "route": "cpu_reference",
+    "device": "cpu",
+    "python": "3.12.3",
+    "packages": {
+      "Pillow": "13.0.0",
+      "einops": "0.8.2",
+      "numpy": "2.4.6",
+      "torch": "2.14.1+cpu",
+      "torchvision": "0.29.2+cpu"
+    },
+    "threads": 1,
+    "interop_threads": 1,
+    "science_seconds": 240,
+    "outer_seconds": 300,
+    "memory_max_bytes": 4294967296,
+    "preferred": "Normal HeptaRuntime Colab/Kaggle only after exact CPU asset/environment admission; existing original CPU venv is allowed. CUDA is not admitted.",
+    "audit_seconds": 30
+  },
+  "science_dispatched": false,
+  "execution_version": 2,
+  "prior_fence": {
+    "job_id": "1a2891228ac-774e-53cd",
+    "request_digest": "a258caabd295d9d1f04e74799a738e5960a7de43298be52b05ca486c18b7a734",
+    "fence_sha256": "4ca2c22d5f210b75e46eac1960c5e4f734dfcb78a6adaba2d764618bdb4de9bd",
+    "fence_receipt_git_blob": "bfef80951711c75171ea77e88fef712287f30588",
+    "fence_evidence_commit": "1d98edfb13a03b9225cd5ba71f835ac711f9787f",
+    "state": "retired_unobserved",
+    "historical_execution_outcome": "unknown",
+    "future_original_launch_fenced": true,
+    "current_process_quiescence_verified": false,
+    "business_effects_reverted": false,
+    "original_request_must_not_be_replayed": true
+  },
+  "relationship_to_original": "Separate new execution; original historical outcome and business effects remain unknown."
+}
