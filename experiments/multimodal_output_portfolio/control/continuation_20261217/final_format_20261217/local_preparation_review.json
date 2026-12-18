@@ -1,0 +1,160 @@
+{
+  "schema": "hepta.local-just-fmt.preparation.v1",
+  "status": "read_only_assessment_no_install_no_fmt",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "head": "2a87510a5a0fbe498da69c8d0973f5946f5bacfe",
+  "base": "c48dc9df0021443679094df8d0fbedfa1fdf134e",
+  "local_checkout": "/tmp/hepta-ndu-recovery-20261218",
+  "git_diff": {
+    "formatter_executed": false,
+    "non_experiment_paths": [
+      {
+        "path": ".github/workflows/ndu-tt-actual-q-native.yml",
+        "status": "A"
+      }
+    ],
+    "potential_formatter_owned": [],
+    "returncode": 0,
+    "stderr": "",
+    "total_changed_paths": 537
+  },
+  "api_compare_limit": {
+    "returned_files": 300,
+    "not_used_as_complete_scope_evidence": true
+  },
+  "checkout_observation": {
+    "initial_checkout_only_git": true,
+    "working_tree_materialized": false,
+    "original_clone_session_result": "unknown process id 62009; original clone exit/log not recovered",
+    "base_initially_unavailable_without_ca": true,
+    "complete_diff_with_supplied_ca_succeeded": true
+  },
+  "tools": {
+    "python": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "python_version": "3.12.16",
+    "uv": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/uv",
+    "uv_version": "0.13.15",
+    "git_version": "2.56.1",
+    "not_found": [
+      "just",
+      "cargo",
+      "rustfmt",
+      "rustc"
+    ]
+  },
+  "ca": "/opt/codex/browser-runtime/acs-proxy-ca-bundle.pem",
+  "observed_free_kib": {
+    "tmp": 4629636,
+    "workspace": 7664
+  },
+  "sources": [
+    {
+      "path": "AGENTS.md",
+      "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+      "read_scope": "full content"
+    },
+    {
+      "path": "justfile",
+      "git_blob": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+      "read_scope": "full content"
+    },
+    {
+      "path": "scripts/format.py",
+      "git_blob": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb",
+      "read_scope": "full content"
+    },
+    {
+      "path": "scripts/just-shell.py",
+      "git_blob": "bb2db6ebc4312a301ee39d2793fde16289d046d8",
+      "read_scope": "full content"
+    },
+    {
+      "path": "codex-rs/rust-toolchain.toml",
+      "git_blob": "917d2492264a35bc9c0feaef41878d8825870866",
+      "read_scope": "full content"
+    },
+    {
+      "path": "codex-rs/rustfmt.toml",
+      "git_blob": "f9686f9732d3d48311c41c4fd06b40781928b8ec",
+      "read_scope": "full content"
+    },
+    {
+      "path": "package.json",
+      "git_blob": "094648fa0f7dbd6727bc98b5e5da77b705f2a3bb",
+      "read_scope": "full content"
+    },
+    {
+      "path": "scripts/pyproject.toml",
+      "git_blob": "4340b6b78e83971e0032a7c90852f02791d3acbf",
+      "read_scope": "full content"
+    },
+    {
+      "path": "scripts/uv.lock",
+      "git_blob": "6c0c3bd0810badf5f901317b61d642d1dc84e026",
+      "read_scope": "tool package metadata and lock content"
+    }
+  ],
+  "formatter_scope": {
+    "entry": "just fmt --base <base> -> scripts/just-shell.py -> python3 scripts/format.py --base <base>",
+    "default_includes": [
+      "committed diff since exact base",
+      "staged changes",
+      "unstaged changes",
+      "untracked paths"
+    ],
+    "owned_families": [
+      "justfile",
+      "Rust .rs/config scope",
+      "Bazel/Starlark",
+      "sdk/python .py/.pyi",
+      "scripts and .github .py/.pyi"
+    ],
+    "unowned_current_changes": [
+      "experiments/**",
+      "workflow YAML"
+    ],
+    "owned_changed_paths_at_pinned_head": 0,
+    "no_op_is_not_full_research_python_or_document_format_coverage": true
+  },
+  "just_distribution": {
+    "official_upstream": "https://github.com/casey/just/blob/1.51.0/README.md",
+    "upstream_readme_blob": "57e0d5842f9edbee0be37e746649f34f1f5ae072",
+    "read_scope": "installation sections only",
+    "documented_route": "uv tool install rust-just",
+    "pypi_metadata_url": "https://pypi.org/pypi/rust-just/1.51.0/json",
+    "metadata_fetch_actual": true,
+    "artifact_downloaded": false,
+    "files": [
+      {
+        "digests": {
+          "blake2b_256": "9c96ae3eca10e3ab476a372279df61c09c9968b540ea2adbffe74078d939710d",
+          "md5": "3a04d38682c83ed9208ebb9d201ffb4c",
+          "sha256": "71fdbd29ad68d67d0ee885ed0eb74f0e906f3e89601b860f69d88bdd4454a869"
+        },
+        "filename": "rust_just-1.51.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "requires_python": ">=3.7",
+        "size": 2093583,
+        "url": "https://files.pythonhosted.org/packages/9c/96/ae3eca10e3ab476a372279df61c09c9968b540ea2adbffe74078d939710d/rust_just-1.51.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+      }
+    ],
+    "metadata_only": true,
+    "requires_dist": null,
+    "version": "1.51.0"
+  },
+  "root_execution_preconditions": [
+    "Materialize a correct checkout/index at the intended head; do not run against the initial empty working tree.",
+    "Recompute path scope if root advances head or adds local files.",
+    "Use real just 1.51.0; no shim or replacement recipe.",
+    "Preserve real argv/stdout/stderr/exit and pre/post Git source identities.",
+    "A successful no-op must be reported as scoped ownership/no changed formatter inputs, not full repository formatting."
+  ],
+  "executed": {
+    "metadata_reads": true,
+    "git_metadata_lazy_fetch": true,
+    "tool_install": false,
+    "formatter": false,
+    "tests": false,
+    "H": false,
+    "ref_write": false
+  }
+}
