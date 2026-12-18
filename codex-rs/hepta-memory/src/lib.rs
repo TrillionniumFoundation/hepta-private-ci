@@ -105,8 +105,10 @@ pub use production_writer::Hos2RetirementObservation;
 pub use production_writer::Hos2RetirementPermit;
 pub use production_writer::NotesRetirementPermit;
 
+pub use shared_experience::MAX_SHARED_EXPERIENCE_READBACK_BYTES_V1;
 pub use shared_experience::SharedExperienceGrantV1;
 pub use shared_experience::SharedExperiencePurposeV1;
+pub use shared_experience::SharedExperienceReadbackV1;
 pub use shared_experience::SharedExperienceUseV1;
 
 pub use lane_c_snapshot::CognitiveOwnerFrontiers;
