@@ -1,0 +1,46 @@
+{
+  "schema": "natural36_data_only_git_archive_static_review_v1",
+  "reviewer": "control_theory",
+  "final_source": "75f2b35b92b5c1fec007cd6e6c12db340594bd9b",
+  "historical_sources": [
+    "20bdc05ca910f454de5197c3edc3924eaf1989e8",
+    "bd206d4bedb1151794e67f1077027a47947ed1e6"
+  ],
+  "conclusion": "No remaining static blocker for the stated one-attempt data-only archive, under the fixed manifest and a fresh owned task directory.",
+  "scope": "Full original and final source reading; exact textual delta checks; no Python AST/import, script execution, network Git operation, H call, push or ref update.",
+  "exact_deltas": {
+    "bd206_to_20bd": "Only the corrected destination component control/real_backbone in place of control/global_ndu_20261216; reverse substitution equals original source.",
+    "final_to_bd206": {
+      "reverse_to_bd206_exact": true,
+      "edit_groups": 5
+    }
+  },
+  "checks": [
+    "Argument is one exact lowercase 40-hex parent. Destination and all eleven member names are fixed; no caller-controlled path traversal.",
+    "The manifest is pinned by exact size and SHA256. Ten named payload entries plus the manifest total 5,469,231 bytes; source files must be single-link regular files, remain stable across the read, and match their frozen size/SHA.",
+    "Archive writes use the admitted in-memory bytes and exclusive creation. It does not write the original science files or invoke a model, metric evaluator, training program or RNG.",
+    "A fresh shallow no-checkout clone is checked against the expected parent, and read-tree starts from that full parent index.",
+    "The staged change must contain exactly eleven added paths. The final tree must contain exactly the expected regular-file blobs at the destination, including exact Git hashes of admitted raw bytes. This rejects changed bytes due to Git conversion/filtering and pre-existing destination content.",
+    "Commit-tree records the exact parent. A persisted push intent identifies the candidate before remote checking/push. Exactly one ordinary non-force push is attempted, with no automatic retry/rebase; returned success is followed by an exact remote-head check.",
+    "CREATED_OUT is set only after this process successfully creates OUT. A rejected invocation against an existing OUT cannot append failure.json to that old run directory.",
+    "The final receipt explicitly disclaims a strict 180-second final-publication guarantee. The 180-second value constrains Git call admission/timeouts; 240 seconds is an external transport timeout declaration, not a timer enforced by this script."
+  ],
+  "retained_operational_limits": [
+    "The expected parent, fresh remote task namespace and external 240-second invocation must be fixed by the root at execution time; this static review does not attest them.",
+    "A timeout or uncertain push result must be reconciled from push_intent/remote state, never automatically replayed. push_intent existence is conservatively flagged even when the push itself was not yet reached.",
+    "Git output size is checked after subprocess capture; it is not a hard memory cap or process-group isolation proof. Source collection and final publication are not a strict 180-second whole-program gate.",
+    "This review verifies the transport algorithm and byte-preservation checks, not the Natural36 metric arrays or the scientific conclusions."
+  ],
+  "original_science_unchanged": true,
+  "actions": {
+    "source_read": true,
+    "textual_reverse_delta": true,
+    "static_json_manifest_read": true,
+    "ast": false,
+    "import": false,
+    "program_run": false,
+    "git_network": false,
+    "h": false,
+    "refs": false
+  }
+}
