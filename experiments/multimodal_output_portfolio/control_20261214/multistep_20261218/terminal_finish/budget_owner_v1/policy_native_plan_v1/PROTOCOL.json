@@ -1,0 +1,146 @@
+{
+  "schema": "hepta.frozen-policy-native-plan.v1",
+  "status": "Prospective static source only; no reference, fitted-head, live-owner, native or model execution.",
+  "policy_freeze_commit": "95a5dde9715957e275ef58dea984a33b2132ec99",
+  "policy_git_blob": "bec854909138f448796fbd55be4fbdf04bebfdf7",
+  "policy_sha256": "fabca726ff6ebeec06a38b5260e038e107d0e8d9c3640bf27f1f8bc74c7ac274",
+  "coefficient_sha256": "a0516ad2de34fcabdab133597c8c6a733cdf32db017075b8feeb4c44ceb6bc16",
+  "core_source_commit": "c55224abd408692ab7335276710738d0c22290a4",
+  "native_artifact": {
+    "git_blob": "44e30028f9dd1ddcf5b9aa829cd92d31379f74a6",
+    "sha256": "784f46fa14700d775369fe57cde39b8413f1007bcfc8cfe706ffe5046c0fc2a4",
+    "bytes": 13728,
+    "signature": "u32 select_muni_action(i32,i32,u32,i32,i32,i32,i32)",
+    "new_compilation": false
+  },
+  "verified_dependencies": {
+    "owner": "d996e5914e52bc479d8919493af649fc98f085d6",
+    "adapter": "ff0e8f60935725ca91ce0b90fe6e1684cdcfc599",
+    "continuation": "0d2e5e92bbc23d0973a9a970fce629a969538e90",
+    "policy": "facf239fc59e6571bdc9bc1ed20e81870ec4cb17",
+    "policy_math": "1aa4894f362f4e540bc4c3910220f5666e516f56",
+    "observables": "7ef2deb93ad4e93a32ddc935e2d8c477a2d4ead6",
+    "replay": "99678dffee072a5f80e1131bdf4f0bd18c823ed4"
+  },
+  "source_sha256": {
+    "plan_semantics.py": "c979ab4441f50aa27ae9789233630f5f3cc0b1ce1fc9b27b051ace0624fb6032",
+    "owned_planner.py": "1bac2e985a5886f71e05c07b58650db5727df81e81def42d3457e43afefc781a",
+    "reference_contract.py": "276bc869d6c9d8912382493ee566bbe26be9ad631bd1c7dc079c89561f78a57f",
+    "DESIGN_ZH.md": "f5db188dc16fdabc92b2d09cb579dc56f4527cd642235b63281e8468687c6332"
+  },
+  "source_git_blobs": {
+    "plan_semantics.py": "8baa100ec1b3b1f75814a1ee18738c1da924b659",
+    "owned_planner.py": "cef78184b14dddb2b5de2e79a4aaa42963a151ca",
+    "reference_contract.py": "a2a885209b6a7cec780d17831ab5c6dd90b062d2",
+    "DESIGN_ZH.md": "b962a20667d491c2b453b60183f653c769b49c4f"
+  },
+  "allowed_initial_budgets": [
+    2,
+    4,
+    16
+  ],
+  "allowed_initial_risks": [
+    0,
+    0.125,
+    1,
+    2
+  ],
+  "registered_states": [
+    [
+      2,
+      0,
+      2,
+      3
+    ],
+    [
+      4,
+      0,
+      4,
+      3
+    ],
+    [
+      16,
+      0,
+      16,
+      3
+    ],
+    [
+      4,
+      1,
+      2,
+      2
+    ],
+    [
+      16,
+      1,
+      14,
+      2
+    ],
+    [
+      16,
+      7,
+      2,
+      1
+    ]
+  ],
+  "registered_state_fields": [
+    "cap",
+    "node",
+    "remaining",
+    "H"
+  ],
+  "semantic_rules": [
+    "head0 full column2 -> native ID1 -> recompute frozen pi1 at real state1 and eta0 D2",
+    "head0 short column1 -> native ID1 -> forced actual FINISH1",
+    "head1 continue column1 -> native ID2 -> forced actual FINISH7",
+    "exact projected binary64 ordering; exact ties FINISH",
+    "noncandidate IDs use I32_MIN, strictly below feasible FINISH",
+    "ordinal integers are not utility magnitudes",
+    "no free H, arbitrary cap, restored spendable budget or risk reset",
+    "actual Owned action must call begin with unchanged checkpoint after native acceptance"
+  ],
+  "prospective_reference": {
+    "entrypoint": "reference_contract.py",
+    "approval": "Only after root publishes exact source and independently authorizes one bounded run",
+    "python": "3.12.16",
+    "python_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "dependency_scope": "stdlib plus plan_semantics only",
+    "groups": [
+      "all_six_reachable_profiles_and_score_orders",
+      "full_head_is_a_child_policy_not_direct_to7",
+      "ordinal_exact_ties_and_adjacent_binary64",
+      "invalid_physical_profile_and_revision"
+    ],
+    "group_count": 4,
+    "profile_score_cases": 16,
+    "model_calls": 0,
+    "native_calls": 0,
+    "fitted_policy_evaluations": 0,
+    "live_owner_calls": 0,
+    "wall_seconds": 15,
+    "cpu_seconds": 10,
+    "address_space_bytes": 268435456,
+    "blas_threads": 1,
+    "source_before_after_required": true,
+    "raw_stdout_stderr_required": true,
+    "create_only_outer_receipt_required": true,
+    "failure_policy": "Preserve partial stdout/stderr and complete outer status; no automatic source, tolerance or parameter change or rerun."
+  },
+  "unvalidated_here": [
+    "FrozenPlanner live cursor integration",
+    "semantic registry aliases against actual owner",
+    "actual native execution using learned scores",
+    "cross-runtime floating-point equality of scores",
+    "performance or wallclock savings",
+    "uniform conditional critic errors",
+    "global continuous multi-output portfolio optimality"
+  ],
+  "existing_outcomes_retained": {
+    "old_root_cases": 144,
+    "old_root_finish0": 144,
+    "old_child_cases": 768,
+    "old_child_finish1": 768,
+    "adaptive_scheduling_demonstrated": false
+  },
+  "known_hia_actual_evidence_commit": "459ca27fe37fea1e4d81f36087ec92eab1b001c4"
+}
