@@ -1,0 +1,85 @@
+{
+  "schema": "hepta.theta-continuation-handoff.v1",
+  "state": "SCIENCE_AND_PAIRED_OUTPUTS_PRESERVED_ENDPOINT_ARCHIVE_RECOVERY_BLOCKED_BY_WORKSPACE",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "branch": "research/theta-paired-audit-20261218-6016-4a2a162f",
+  "prior_verified_commit": "b5d9de686ad5487a694bb987c7392760861444d1",
+  "prior_tree": "850885c3d3af30196c68fe06572b5b6673256521",
+  "parent_research_branch_changed": false,
+  "actual_completed_science": {
+    "original_correct": 8512,
+    "decoded_correct": 3964,
+    "refined_step10_correct": 5875,
+    "denominator_per_arm": 10000,
+    "common_test_examples": 10000,
+    "prediction_records": 30000,
+    "decoder_baseline_to_refined_net_correct": 1911,
+    "original_to_refined_net_correct": -2637,
+    "interpretation": "Exactly 50 windows with 10 latent-Adam updates per window (500 updates total) recover part of reconstruction loss; the refined model does not exceed the original model. No best-iteration selection.",
+    "result_sha256": "0adeaa00a955bc197a054014705199dc7f92db30c4b152070124bac1e74b8978",
+    "paired_result_sha256": "4a14e70a6d5644f89c908290ffee7586943658ec3c2bf167fce0b0252e084299",
+    "metadata_library": "libfile_fde3_f-e7e91aa6a2c48191815ad4fb1e34c236_8da960a3c0b48191a74898256d846263",
+    "paired_actual_library": "libfile_fde3_f-26afdbb72d588191b09ac56032676dfd_8da960a3c0b48191a74898256d846263"
+  },
+  "new_continuation_work": {
+    "joint_budget_report": {
+      "path": "reports/WSP_JOINT_BELIEF_REPRESENTATION_NECESSARY_BUDGETS_20261218_ZH.md",
+      "bytes": 9261,
+      "sha256": "917362c58eaa126853bd586c0505a40f450d32e2c8626407df06533f3a7e9f89",
+      "independent_review_passed": true,
+      "numerical_instantiation": 0
+    },
+    "conditional_belief_report": {
+      "path": "reports/WSP_CONDITIONAL_BELIEF_INTERVAL_EDIT_20261218_ZH.md",
+      "bytes": 10948,
+      "sha256": "f4fbe9de7e2f9176061d0d634a24e74b4a0412a353b58ae24b9e9c0aa87d35f6",
+      "status": "PURE_MATHEMATICAL_DRAFT_NOT_INSTANTIATED",
+      "actual_solver_calls": 0,
+      "actual_model_calls": 0,
+      "independent_review_passed": true
+    },
+    "provider_adapter": {
+      "path": "qualification/wsp_theta200m_endpoint_byte_preservation_20261218_6016/offline_census_staging_v3",
+      "source_bytes": 58550,
+      "source_sha256": "df55511648949cf69dd1246639e4abf725b0ba59808765dad3422d73cc3202ea",
+      "complete_tree_files": 11,
+      "readback_verified_files": 11,
+      "independent_static_review_passed": true,
+      "AST": 0,
+      "census": 0
+    },
+    "new_scientific_calls": 0,
+    "new_endpoint_receiver_calls": 0
+  },
+  "endpoint_archive": {
+    "source_bytes": 158747076,
+    "source_sha256": "bf478a1d88c331c854cdca78c18d5915dc0b9cdbd4208f589c3277559444586a",
+    "source_version": "66306:53255084:158747076:1797621860603143626:1797621860603143626",
+    "verified_chunks": 176,
+    "total_chunks": 2423,
+    "verified_bytes": 11534336,
+    "complete_original_library_saves": 0,
+    "partial_backup_library": "libfile_fde3_f-6ae810a7470c81919092fd3f02e98c79_8da960a3c0b48191a74898256d846263",
+    "sidecar_and_manifest_library": "libfile_fde3_f-bd0dc56c178881919beb8c04437a18ce_8da960a3c0b48191a74898256d846263"
+  },
+  "known_transport_history": {
+    "copier_exit_code": 0,
+    "copier_output_complete": true,
+    "original_sidecar_read_calls": 1,
+    "original_sidecar_read_outcome": "INVALID_ARGUMENT; no returned file payload",
+    "subsequent_orchestrations_failed_before_network": 2,
+    "receiver_calls": 0,
+    "workspace_readonly_checks_retained": "Two failed exec-server checks; latest 502 prevented process creation.",
+    "first_sidecar_file_info": "Successful metadata only; not a successful batch or a diagnosis of the generic failure."
+  },
+  "restart_order": [
+    "When the workspace is reachable, inspect actual /tmp paths, filesystem space and original partial inode; do not infer contents from sparse size.",
+    "Reconcile all original 176 accepted chunk records, the source-pinned controller/admission and the two failed pre-network metadata writes. Do not reread accepted chunks or replace unknown originals.",
+    "Preserve frozen <=2 disjoint read batches, 64MiB free floor, stop after three consecutive actual transport failures, and immediate halt for unknown/failed receiver lifecycle. The observed one generic error does not authorize changing caps or routes.",
+    "Complete the remaining 2247 original-provenance chunks, then freeze complete writer inventory and final verifier admission. AST/metadata execution still require their separate bounded invocation; static review alone is not a run.",
+    "Run the already reviewed complete-ZIP verifier only after every original writer is reconciled. Verify all 2423 chunk SHAs, source whole SHA, three members, original manifest and both endpoint SHA/CRC.",
+    "Save the verified complete original ZIP to Library once; preserve independent transfer audit without duplicating the 158MB payload."
+  ],
+  "unchanged_scientific_limits": "No new model forward, latent refinement, LP, QP, Actor, DP, native compiler/kernel or pending scientific job was authorized by this handoff. No quality adoption decision is changed.",
+  "storage": "These source/report artifacts belong to the existing Git project. Private payload remains in its original device and Library evidence routes; no weight or sidecar payload is committed here."
+}

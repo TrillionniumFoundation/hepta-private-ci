@@ -1,0 +1,90 @@
+{
+  "schema": "hepta.wsp-conditional-belief-interval-edit.hia-static-math-review.v1",
+  "reviewer": "/root/hia_runtime_audit",
+  "result": "PASS_STATIC_NO_SUBSTANTIVE_MATHEMATICAL_BLOCKER",
+  "source": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "commit": "961ac584ad1bfe6d1bb22017fe06c4927598a024",
+    "path": "reports/WSP_CONDITIONAL_BELIEF_INTERVAL_EDIT_20261218_ZH.md",
+    "blob": "06584d49a82473430ef1743e2a4b69421643bd7c",
+    "bytes": 10948,
+    "sha256": "f4fbe9de7e2f9176061d0d634a24e74b4a0412a353b58ae24b9e9c0aa87d35f6",
+    "full_text_read": true,
+    "exact_UTF8_hash_verified": true
+  },
+  "scope": "Pure symbolic review of the provided conditional method. No private parameter/state/witness values were substituted. No source scientific function, solver, model, Actor, DP, HIA kernel, local process, device or payload operation ran.",
+  "checks": [
+    {
+      "topic": "Legal actions, constants and first-argmax ties",
+      "conclusion": "Correct",
+      "reason": "For a legal target k, only legal competitors participate. Earlier competitors require a strictly positive target-minus-competitor gap; later competitors require a nonnegative gap. For a+b*t, b=0 is decided by the constant with the original strictness, b>0 gives a lower bound, and b<0 reverses the inequality. Active equal bounds inherit strictness by intersection. Equal lower and upper bounds leave a singleton only when both are closed and the point is in the transform image."
+    },
+    {
+      "topic": "Unclipped inverse and emptiness",
+      "conclusion": "Correct",
+      "reason": "Real tanh(z/2) maps finite real z bijectively to (-1,1), with inverse log((1+t)/(1-t)). Thus t>=1 is infeasible for finite z and t>-1 adds no restriction in the unclipped model. Illegal targets, empty masks, nonfinite input and zero-slope contradictions must be handled before division or inverse evaluation, as stated."
+    },
+    {
+      "topic": "Conditional convexity and clipping plateaus",
+      "conclusion": "Correct under the stated fixed-input structure",
+      "reason": "Each target's scalar feasible set is an interval. The inverse image of an interval under a monotone scalar transform is an interval, even when a clipping plateau makes the transform non-injective. For finite real clipping endpoints ell<u, the lowest plateau alone has preimage z<=ell and excluding it requires z>ell. With ell=u the transform is constant. The proof correctly requires the clipped image/plateau rules instead of applying the unclipped image blindly.",
+      "boundary": "If future APIs allow infinite clip endpoints, they must treat the absent plateau as an unbounded/no-clip case; the finite-endpoint plateau statement cannot be applied to infinity. This is an implementation-domain clarification, not an error in the displayed finite-interval construction."
+    },
+    {
+      "topic": "Single-state minimum Euclidean edit",
+      "conclusion": "Correct for the closed finite logit interval",
+      "reason": "With z_star the projection of z0=B0^T*hbar onto the interval, any feasible change satisfies ||Delta B||>=|z_star-z0|/||hbar||. The displayed collinear Delta B attains this lower bound. The appended bias coordinate ensures ||hbar||>=1. A strict nearest endpoint instead gives an unattained infimum unless the original center is already feasible; it cannot be silently adopted."
+    },
+    {
+      "topic": "Exact protected-logit subspace",
+      "conclusion": "Correct",
+      "reason": "For Delta B in ker(H_P^T), Delta B^T*hbar=Delta B^T*P*hbar. With v=P*hbar and P an orthogonal projector, v^T*hbar=||v||^2; therefore (z_star-z0)*v/||v||^2 is the minimum-norm protected edit. z0 remains the original target logit B0^T*hbar. If v=0, no edit satisfying exact protected-logit equalities can change that target logit. This exclusion is not extended to the weaker requirement of preserving protected actions or root value."
+    },
+    {
+      "topic": "Call/Put obstruction",
+      "conclusion": "Correct with the explicit simultaneous-legality and exact plus/minus-t hypotheses",
+      "reason": "max(t,-t)=|t|>=0, so a frozen continuation score q_k<0 cannot beat both terminals through Belief edits alone. q_k=0 requires t=0 and still must satisfy original tie priority and other competitors. For q_k>0, terminal comparisons yield the interval [-q_k,q_k] with endpoints open or closed according to each original competitor index, intersected with the actual transform image. These are not the complete winner conditions."
+    },
+    {
+      "topic": "Safe-action unions and protected reachability",
+      "conclusion": "Correctly separated",
+      "reason": "A union of target-winner intervals may be disconnected and nonconvex. Filling the gaps by an outer bounding interval can admit an unsafe winner. Fixed-label or genuinely connected-interval branches retain conditional convexity, while changes in reachable states still require the declared closure/guard/value machinery."
+    },
+    {
+      "topic": "Machine-error inner and outer directions",
+      "conclusion": "Correct",
+      "reason": "If each actual score differs from its ideal score by at most epsilon_a uniformly on the entire frozen budget, the actual pairwise gap lies between D_ideal-(epsilon_k+epsilon_j) and D_ideal+(epsilon_k+epsilon_j). Enforcing the original strict/weak relation on the lower bound is sufficient; the upper bound must satisfy that relation for an actual feasible point. Failure of the sufficient inner interval is not actual infeasibility."
+    },
+    {
+      "topic": "Directed inverse-threshold bounds",
+      "conclusion": "Correct",
+      "reason": "For an exact logit threshold bracketed by [L,U], a lower constraint uses U for a sufficient inner replacement and L for a necessary outer replacement; an upper constraint uses L and U respectively. Keeping strictness and handling transform-image and plateau cases before applying these replacements is essential and explicitly stated."
+    }
+  ],
+  "limitations": [
+    "Conditional convexity concerns ideal real parameters with fixed representation, other heads, masks, state identities and the one-scalar affine score structure. It does not establish the actual Hepta Actor contract merely from the loader.",
+    "F32 storage imposes a discrete parameter set and can change feasibility or the closest edit. The real projection or convex solution is only a candidate/lower bound until stored-parameter and original-Actor gates pass.",
+    "Real 2*sigmoid(z)-1=tanh(z/2) does not imply bit-identical implementations. Actual multiply/add order, clip, transcendental errors, bias layout and comparisons require separate binding.",
+    "The closed-form result is Euclidean and one-target conditional. Other metrics or multiple coupled target states need their own correctly stated optimization problem.",
+    "No private numerical radius, feasible candidate, optimizer result, minimal stored edit or NDU improvement was established by this review."
+  ],
+  "actual_counts": {
+    "private_parameter_reads": 0,
+    "numerical_witness_substitutions": 0,
+    "scientific_function_execution": 0,
+    "solver": 0,
+    "model": 0,
+    "Actor": 0,
+    "DP": 0,
+    "HIA": 0,
+    "device_calls": 0,
+    "local_processes": 0,
+    "source_edits": 0,
+    "source_metadata_hash_only": true
+  },
+  "preservation": {
+    "exact_review_text_in_functions_store": true,
+    "git_scope": "Immutable review blob and full readback only; no branch/ref update.",
+    "prior_theory_and_experiments_unchanged": true
+  }
+}
