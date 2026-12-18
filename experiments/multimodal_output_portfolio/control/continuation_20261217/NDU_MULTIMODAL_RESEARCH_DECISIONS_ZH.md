@@ -1,6 +1,6 @@
 # NDU 多模态 output portfolio：研究判断与实现决策
 
-本页连接本轮仓库审计、条件推导和实际实验，给出一个可执行的设计判断。本页已接入本轮 g_z、count-tail v5、Natural36 全原件、原TT完整失败归档、新encoder固定元数据与TT prepared更新；执行身份和时间见对应原始回执。本页不是新增实验报告。
+本页连接本轮仓库审计、条件推导和实际实验，给出一个可执行的设计判断。本页已接入g_z、count-tail v5、Natural36全原件与独立数组复核、完整TT prepared归档、新encoder元数据及policy90实际机制；执行身份和时间见对应原始回执。本页不是新增实验报告。
 
 ## 1. 判断
 
@@ -9,6 +9,8 @@ encoder 将输入变为受控 forward 的初始条件，再用递归 NDU 配置�
 “Merton 型”最有用的部分是预算约束、随机动态、反馈决策和联合风险。全局任务质量通常没有金融资产的线性可加收益，因此只在已明确的局部二次子问题中使用 Merton 解析结构。通用部分应从递归控制问题本身导出。
 
 固定主仓 main 8e49e8b6d8ce994d898e19e336b2aa9c6884374c 的全树/模块覆盖见 [workspace audit](workspace_module_inventory_8e49/)。已清点 12,592 路径、239 Cargo 文件及 190 workspace 成员；55 件完整源码/文档与明确局部范围的语义审阅不等于全树逐行证明。真实学习链、Hepta Cell 和原生执行部件已经存在，剩余工作集中在共同控制语义及端到端接线。该清点固定了来源；未审阅文件仍须按实际覆盖账本处理。
+
+最新main为1c9bba2f4add855f5f47bde99d340bad3b7ab731，完整增量仅4个Rust路径（2新增），当前文件12,594、Hepta Rust路径1,536，其余Cargo/workspace清点不变。新增累计holdout风险预算接到原CAS/file-store/runner；ROOT全文审阅两新文件及两完整修改片段，未重跑Rust测试。[最新增量与并行复核](LATEST_MAIN_AND_CONCURRENT_REVIEW_ZH.md)记录其可用范围。
 
 ## 2. 精确定义对象
 
@@ -63,6 +65,22 @@ U_k(s)=\inf_{a\in A(s)}
 
 一般 driver 依赖 y/z 时，必须使用相应递归算子。不能直接把 exponential 子类的备份当作全部 NDU。项目原理论与该子类的对应、符号和范围见 [跨文档审阅](CROSS_MODEL_THEORY_REVIEW_ZH.md)及其来源索引。
 
+### 3.1 从局部计算到根 NDU 的误差界
+
+[一般离散NDU误差预算](NDU_CLOSED_LOOP_ERROR_BUDGET_ZH.md)补齐一个关键条件链。对明确的implicit节点，令X_i=r_i+C_next(s_i)、z=E[Xw]/Delta、y=E[X]+Delta*g(y,z)，并要求创新条件均值0、协方差Delta*I、根存在及kappa=inf(1−Delta*g_y)>0。只有同时满足1+g_z·w_i>=0，才得到所用离散节点的比较性；连续BSDE比较定理不能自动移植到任意Gaussian Euler离散步。
+
+在有效共同域内L<=1/kappa。对已经冻结的critic，记算子误差epsilon、Bellman拟合残差b及真实部署actor的近似最优gap tau，则
+
+\[
+E_H=e_H,\quad E_k=L_kE_{k+1}+\epsilon_k+b_k,\qquad
+V_0^*-V_0^\pi\le2E_0+
+\sum_{k=0}^{H-1}\left(\prod_{j<k}L_j\right)\tau_k.
+\]
+
+需要的联合law一般是(r,S',创新,时钟,reset,费用)，仅保存(r,S')也未必足够。z的误差可按1/sqrt(Delta)放大，均值误差为0不保证z误差为0。该界使用实际actor的tau，不把不可实现的逐态oracle代替共享网络。它也没有证明非凸训练达到全局最优。
+
+对两份完整候选分别做policy evaluation，真实改善的接受下界为Delta_C_lower−E_eval,1−E_eval,0；只有严格为正才接受。外部目标、共同输入、完成要求及统计事件必须一致。新的账本模板保留未测量常数为null，没有用有限机制门虚构自然任务误差界。
+
 ## 4. Merton 型子问题的正确位置
 
 [Merton (1971)](https://www.sfu.ca/~kkasa/Merton_71.pdf)提供了随机动态下的消费与投资组合控制结构。如果某一步已经得到合法的条件增益 μ、协方差 Σ 及风险参数 γ，可形成局部目标：
@@ -98,7 +116,20 @@ w=\frac1\gamma\Sigma^{-1}(\mu-\lambda\mathbf1),\qquad
 
 因此在有限完全观测动作问题中，没有额外约束时可以选择一个最优动作；单纯随机选择输出，不会自动产生 Merton 式内点分散配置。已有 bounded-odds/softmax 合同限制了 p，所以其内层解属于该受限概率类。该计算不能被解释为已经证明物理多模态组合的分散收益。
 
-一个确切的区别是：令 Z 以相等概率取±1，Y_1=Z、Y_2=−Z。实际线性组合 (Y_1+Y_2)/2 恒为0，CE为0；随机选择其中一个，return仍为±1，CE=−log(cosh η)/η<0。这个抽象例子仅区分共同实现的组合与随机混合，不假设真实语义质量可线性相加。真正的 output portfolio 必须把跨模态质量、共享噪声和成本写入联合动态与终端评分，才能讨论分散配置是否有效。
+一个确切的区别是：令 Z 以相等概率取±1，Y_1=Z、Y_2=−Z。实际线性组合 (Y_1+Y_2)/2 恒为0，CE为0；在未观察Z时，使用独立于Z的固定随机选择，return仍为±1，CE=−log(cosh η)/η<0。先观察Z再选获胜分支改变了可用信息，属于另一控制问题。这个抽象例子仅区分共同实现的组合与随机混合，不假设真实语义质量可线性相加。真正的 output portfolio 必须把跨模态质量、共享噪声和成本写入联合动态与终端评分，才能讨论分散配置是否有效。
+
+### 4.2 物理组合可解的充分条件
+
+[物理output portfolio推导](MERTON_PHYSICAL_PORTFOLIO_NDU_ZH.md)进一步固定共同真实创新xi和实际组合return R(w,xi)。若微分/可积支配条件成立，令Q_w按exp(−eta*R)倾斜原law，则
+
+\[
+\nabla J=E_{Q_w}\nabla R,\qquad
+\nabla^2J=E_{Q_w}\nabla^2R-\eta\,\operatorname{Cov}_{Q_w}(\nabla R).
+\]
+
+所以pathwise return关于真实资源向量w凹时，J也凹；紧凸可行域给最优值存在，严格方向条件可给唯一性。对联合Gaussian、线性质量R=w^T Y−c(w)，Merton型二次目标是精确式。真实质量不满足这些条件时，应使用真实非线性求解。
+
+在简单形上若总体|Y_i|<=M，mean–variance近似的一致误差至多delta=4*eta^2*M^3/3。再加均值、协方差、费用估计误差e_stat，计算目标的全局epsilon_opt解满足真实regret<=2(delta+e_stat)+epsilon_opt。该界可能保守到无法判定，样本最大值不能替代总体支持界。动态时R必须包含真实continuation；只证明即时得分凹不够。真实生成law的w依赖也必须进入导数。
 
 ## 5. 训练分工
 
@@ -121,17 +152,39 @@ w=\frac1\gamma\Sigma^{-1}(\mu-\lambda\mathbf1),\qquad
 
 ### 5.1 共享策略的一个结构阻碍已经定位并给出有限修复
 
-[四态表达证明](SHARED_85_TT_REPRESENTATION_ZH.md)从原actor与原TT action-value原件得到一个具体结论：固定psi后，raw_TEXT−raw_STOP=A(x,g)+β tanh(n)，β对所有prompt共享。同一gap区间内，prompt00的count0→1要求T→STOP，prompt10的count0→2要求STOP→T；分别要求β<0与β>0，无法同时满足。原q外包进一步给任意85参数策略至少一态的normalized partition损失下界γ=19/48300。
+[四态表达证明](SHARED_85_TT_REPRESENTATION_ZH.md)从原actor与原TT action-value原件得到一个具体结论：冻结原62个非策略参数，在理想实数与有效q外包内，raw_TEXT−raw_STOP=A(x,g)+β tanh(n)，β对所有prompt共享。每组count比较使用同一个精确gap点及相同其余状态；同bin而不同gap并不足够。prompt00的count0→1要求T→STOP，prompt10的count0→2要求STOP→T；分别要求β<0与β>0，无法同时满足。原q外包进一步给任意85参数策略至少一态的normalized partition损失下界γ=19/48300。
 
-新增一个可见特征χ=z0 tanh(n_T)，将policy扩为90参数，取解析指定的六个非零系数40、−40、−20、20、−40、−40，四态统一残差严格小于exp(−12)<1/160000<γ/4。该有限实数构造和独立复核已经发布4def777，无需为了这四态再搜索参数。它目前是结构修复证明，尚未完成新模块的机器数值/费用验收；不证明所有1152状态或自然任务改进，也不比较原static STOP。
+新增一个可见特征χ=z0 tanh(n_T)，将policy扩为90参数，取解析指定的六个非零系数40、−40、−20、20、−40、−40，四态统一残差严格小于exp(−12)<1/160000<γ/4。该有限实数构造和独立复核已经发布4def777，无需为了这四态再搜索参数。新模块已完成固定CPU/F64机制验收；真实逐次调用费用、全1152态修复收益、自然任务与static STOP比较仍需各自验证。
 
 在固定理想物理law、同费用和正密度合同下，报告另给包含forced-TT overlap M的root差距下界；M没有数值下界，所以不能把局部γ当实测root收益。该新结构是在读取既有heldout q后设计的，同状态机制检验不构成新的泛化评估。接下来应该检查交互特征的真实接线与代价，而不是继续仅靠收紧旧85候选的同一数值区间来解决表达问题。
+
+### 5.2 Policy90 已完成真实 CPU/F64 机制验收
+
+[完整原件与逐行/独立审阅](../global_ndu_20261216/policy_only_training/policy90_mechanism/results/desktop_20261218_v1/)已在ddb85c8发布，源版本1623d7d，原desktop作业1a287c7a4b0-774e-4702成功退出。16次encoder、1152次旧policy、1156次新policy；16 prompt × 9 gap × 8 count的全部1152态，旧16特征、5 logits、4合法log probabilities和4 probabilities四组各1152次位级一致，最大绝对差均为0。新增chi也逐态按原F64字核对。
+
+前1152次是旧解析lambda500的零交互扩展；它有33个非零系数，并非原单轮SGD checkpoint。仅额外4次使用lambda40修复。对实际F64权重精确归一化，在原q盒与Rhi=10043/500下，partition误差上界依次约2.2436152e-7、1.0964557e-7、1.4343029e-7、2.5054474e-7，均小于19/193200。ROOT另枚举每态14个赔率多面体顶点，核到相同精确上界。
+
+实际权重只证明属于P_Rhi；相对P_exp(3)可使用单侧上界，不声称其regret非负或权重必属该更窄类别。q>=1/3、eta=7/10时CE单侧上界为30/7乘partition上界。有限均匀随机数sampler、真实生成核和root误差仍单列。
+
+parent aggregate CPU为7.9549199999999995秒，publication前elapsed为14.618227097205818秒；后者不是精确最终退出墙钟。parent/reaped-child peak RSS分别23,986,176 B和242,364,416 B，不能相加。原120秒whole deadline、1 GiB cgroup、单CPU/nice15有原回执；CPU30/31秒作用于每进程，不冒称aggregate CPU30秒。进程组消失，11源与20输入前后身份一致。
+
+本轮没有训练、rollout、新Q、CDF、LP、RNG或physical sampler；accepted=false、fresh_quality_evaluation=false。完整1,440,432 B JSONL显示5760个旧bounded logits恰为±1.5，属于饱和观察，未执行backward。新90策略加62非策略会形成152参数生产布局；本模块未改写原147参数checkpoint。
+
+### 5.3 零点附近存在共同小步改善方向
+
+[小参数方向证明](POLICY90_NEAR_ZERO_LOCAL_DESCENT_ZH.md)固定同一四态q盒和62非策略参数，从phi90=0出发，取d[0]=-1、d[4]=1、d[80]=2、d[84]=-2，其余为0。令h=e(-1+2*tanh(n))，合法logits为(l,0,0,-l)、l=1.5*tanh(epsilon*h)，于是U'(0)=3h(q_TEXT−q_STOP)/8。
+
+四态整个q盒均有U'(0)<=−3/8000及|U''|<=8。固定epsilon=1/32000可保证每态partition下降至少3/512000000，eta=7/10下CE改善至少3/358400000。这说明结构修复也有零点附近的小步方向；它是事后固定q的理想实数证明，没有执行SGD或实际F64有限步，不覆盖其他1148态、早期占用、root收益或新增特征费用。
 
 ## 6. 推理循环与实验闭环
 
 可执行推理循环是：编码并记录初值/噪声/预算；根据同一当前状态构造 legal actions；计算带身份的 continuation 或区间；解 portfolio；实际执行选中动作并扣真实费用；更新状态/信念；直到终端完成或预算规定的强制完成。回退策略必须在相同生成模型与费用下有效；生成器已经更新时，仅回退旧 policy 不等于回退旧系统。
 
+[端点不可识别反例](ENDPOINT_NONIDENTIFIABILITY_ZH.md)还证明：相同encoder初值与强制完成终点law，即使decoder、费用、预算和信息类全相同，也可对应不同的最优STOP和初始资源配置。动态law必须另有识别或明确结构假设。
+
 已有 Natural36 不是这个在线闭环。它是固定 8 图的同图像特征重构，36 个预设计划，既没有 NDU learner，也没有像素或四模态输出。1/7/25 步各自完成 [0,1] 网格，共享初噪声而不共享中间状态。若作为整条宏动作，必须收取整条轨迹费用；若要 STOP/CONTINUE，需要同一中间状态、同一后继推进语义及可部署的 continuation。
+
+并行764dce2d039e41249d0b403cb08f64d840a6a2de已新增[固定网格cursor及事前协议](../real_backbone/muni_natural_features/shared_prefix_20261218/)。ROOT读完两份完整源码和协议：同一25步master grid分1/6/18步推进，1与7处保存后创建新cursor恢复，绑定真实状态、时间、context、模型、精度和NFE预算，并要求最终与已存25步端点及600条调用轨迹逐字一致。此处记录源码及验收设计，尚不据此填入执行成功；它没有接NDU actor、评价中间输出或证明进程崩溃恢复。实际完成后可关闭同进程固定网格分段恢复这一项，仍不能直接关闭自然控制收益。
 
 本轮真实结果在 matched 条件下显示：一步标准化 MSE 约7.5，明显较差；7→25 的 NFE 从14到50，raw cosine 平均收益极小，第三噪声还下降；25步 MSE 两 posterior 均低于标准化零基线，但八图检索不能代替独立语义质量。原负比较和所有 seed 保留。[接线静审](../real_backbone/muni_natural_features/NATURAL36_WIRING_SEMANTICS_AUDIT_ZH.md)未找到足以解释这些现象的具体归一化/后验/CFG 接错。
 
@@ -139,7 +192,7 @@ w=\frac1\gamma\Sigma^{-1}(\mu-\lambda\mathbf1),\qquad
 
 同图像重构还保留已可访问的 identity-copy 基线；在非负额外费用和同一单调重构目标下，不能承诺生成控制器优于直接复制。已有 FieldSession 的最小请求适配、因果特征与费用缺口，以及尚未形成可执行闭包的 caption→image-feature 准入，见[当前措辞和接口核查](../real_backbone/muni_natural_features/NATURAL36_WORDING_AND_CONTROLLER_GAP_ZH.md)。
 
-[Natural36 全部原件](../real_backbone/muni_natural_features/desktop_admission_v3/results/desktop_science_20261217_v1/)现已在25849ac完整可达：11件、5,469,231 B，含输入、噪声、输出、配对差值、权重绑定和完整执行账本。独立对象传输24.547秒，原Git身份逐件一致。原件可达性与独立解码重算是两项不同验收；前一次 readonly NPZ job 当前读取返回原任务目录不存在，历史执行与业务结果仍未知，不把下载成功写成指标重算成功。用于传输原件的唯一临时ref已在确认11原件可达后，按预期commit条件删除，记录见304fc7b。
+[Natural36 全部原件](../real_backbone/muni_natural_features/desktop_admission_v3/results/desktop_science_20261217_v1/)现已在25849ac完整可达：11件、5,469,231 B，含输入、噪声、输出、配对差值、权重绑定和完整执行账本。独立对象传输24.547秒，原Git身份逐件一致。原件可达性与独立解码重算分开验收。并行e9c25fe现已完成全部NPZ的CRC/数组读取与派生指标复算：1264项指标比较最大误差9.992007221626409e-16；另14项输入检查的sampled context跨库最大差9.5367431640625e-7，在其2e-6门限内。没有重跑模型、RNG或训练。原未知NPZ job仍保留未知历史状态，但不再阻断新的独立复算结论。用于传输原件的唯一临时ref已在确认11原件可达后，按预期commit条件删除，记录见304fc7b。
 
 [Count-tail v5 实际结果](../global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/count_tail_v5/actual_mac_20261218/)在冻结候选、原网格和同一理想law下新增两个嵌套尾质量约束。实际448 LP、896精确极值、32个新增image-exp、0新增CDF，约4.16秒完成。16个prompt均严格收紧，但总体区间宽度只减少约0.0116432%；partition ratio仍为[0.9847350644247666,1.0016493155273277]，CE gain仍为[-0.00235422414305455,0.02197520588020125]。因此仍inconclusive、accepted=false。已经回收54原件、1,412,995 B，不能把区间变窄当成严格正收益。
 
@@ -151,7 +204,7 @@ w=\frac1\gamma\Sigma^{-1}(\mu-\lambda\mathbf1),\qquad
 
 ## 8. HIA 的作用与真实边界
 
-HIA 适合实现有清晰离散语义的动作 mask、预算账本、portfolio 求解、联合原子备份、资源/状态版本绑定以及可重复的 host ABI。本轮有理选择器的真实 830 native + 830 VM 调用已经通过；原 2304 条 TT consumer 的 run50206482207 因 CPU 上限退出，保留2069条完整前缀，未达到完整验收。其完整1,356,515 B ZIP及167成员身份已恢复并在83fe7ac归档；恢复原件没有改变原失败结果。新 prepared batch 只将两个固定程序的完整静态验证前移，仍逐次执行全新原 VM 和 native；源、等价论证与两轮独审已发布。其独立 [run50228551485](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/50228551485) 绑定0311ac3，已实际completed/success。原始JSONL完整包含2304条：两赔率配置各1152，native=VM=expected；独立审阅另从原Q原件恢复完整host tuple和VM report hash。原runner记录aggregate CPU3.794407秒、运行段墙钟4.142101秒，在原20/21 CPU、60秒wholewall、256MiB上限内完成且group_absent=true。prepared factory admission为2，实际native和VM调用仍各2304。这个有限执行门已通过；accepted=false、物理采样误差与全局NDU最优性未由它验证。完整ZIP恢复按另附原件账本记载，旧失败继续保留。
+HIA 适合实现有清晰离散语义的动作 mask、预算账本、portfolio 求解、联合原子备份、资源/状态版本绑定以及可重复的 host ABI。本轮有理选择器的真实 830 native + 830 VM 调用已经通过；原 2304 条 TT consumer 的 run50206482207 因 CPU 上限退出，保留2069条完整前缀，未达到完整验收。其完整1,356,515 B ZIP及167成员身份已恢复并在83fe7ac归档；恢复原件没有改变原失败结果。新 prepared batch 只将两个固定程序的完整静态验证前移，仍逐次执行全新原 VM 和 native；源、等价论证与两轮独审已发布。其独立 [run50228551485](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/50228551485) 绑定0311ac3，已实际completed/success。原始JSONL完整包含2304条：两赔率配置各1152，native=VM=expected；独立审阅另从原Q原件恢复完整host tuple和VM report hash。原runner记录aggregate CPU3.794407秒、运行段墙钟4.142101秒，在原20/21 CPU、60秒wholewall、256MiB上限内完成且group_absent=true。prepared factory admission为2，实际native和VM调用仍各2304。这个有限执行门已通过；accepted=false、物理采样误差与全局NDU最优性未由它验证。完整1,386,552 B ZIP、170成员CRC及两份inventory已恢复，53项交付在a90f68a发布；ZIP SHA256为5409fc92d03ecb72eb81579f8637843613dcbf8854ad8851ee262b2e1adbaf24。旧失败继续保留。
 
 将高维 encoder/flow/decoder 真正迁入 HIA，还需要张量布局、浮点与混合精度、并行 reduction、attention、自动微分/伴随、GPU/NPU 后端、checkpoint 与算子误差合同。当前小整数控制核的原生正确性不代表这些神经张量能力已完成。
 
@@ -164,14 +217,14 @@ HIA 适合实现有清晰离散语义的动作 mask、预算账本、portfolio �
 | 共同控制状态 | encoder/历史充分性的条件证明 | 真实可达域充分性或可用近似误差界 |
 | 非线性备份 | 经验 JointAtom 与9个backup/11拒绝实际通过 | 总体联合 law、可信目标与外层 driver 接线 |
 | controller 训练 | 有限递归梯度/等位移严格参考 | 同模型实际 critic 与共享权重端到端收益 |
-| 共享策略 | 已证明原85类的四态结构障碍，并给出有限90参数修复 | 新模块机器数值/费用、全状态与独立自然任务收益；旧v5比率仍跨1 |
+| 共享策略 | 原85四态障碍、90解析修复、1152零扩展与四态F64机制、零点有限步证明 | 实际费用、152参数生产接线、全状态训练及独立自然收益；旧v5比率仍跨1 |
 | 实际数值 | 有理HIA控制核与原生执行 | 浮点生成/采样误差到控制目标的总界 |
 | 自然输入 | 固定图像特征链36组已执行；已有 FieldSession/FINISH 源码 | 自然请求与因果特征接线、独立质量评价及四模态输出 |
 | 工程闭环 | 账本、回执、回滚与局部实现 | 生产消费者、完整重启/版本/费用一致性 |
-| 原件完整性 | JointAtom、Joint v5与Natural36全部11件已可达；prepared新run完整2304核心结果已核 | 原Colab19件完整恢复、prepared完整ZIP原件归档与NPZ独立指标重算 |
+| 原件完整性 | JointAtom、v5、Natural36全部11件与独立数组复算、TT完整2304及ZIP、policy90完整结果已核 | 原Colab19件完整恢复；原未知作业保留历史状态账本 |
 
 不能用一个完成百分比把这些不同性质的任务合并。理论可行、接口可执行、有限算法正确、真实学习收益和生产完成是不同结论；每一项应由其对应证据关闭。
 
 ## 10. 当前资源与执行选择
 
-2026-12-18 00:42纽约时间，正常hepta-compute的Colab qiqian evaluate返回AUTH_KEYRING_LOCKED，Kaggle已配置候选返回HTTP_ERROR，均ready=false；较早Colab ready的回执作为历史保留。当前小规模策略机制验收选择已有desktop CPU reference。实际metadata与工具版本检查已确认Python3.12.3、Torch2.14.1+cpu、NumPy2.4.6和just1.51.0；该preflight没有调用Torch模型、训练或科学计算。原始回执及待source闭包复核的选择见[环境记录](../global_ndu_20261216/policy_only_training/policy90_mechanism/environment_20261218/)。本次没有修改正常路由、凭证或资源限制。
+2026-12-18 00:42纽约时间，正常hepta-compute的Colab qiqian evaluate返回AUTH_KEYRING_LOCKED，Kaggle已配置候选返回HTTP_ERROR，均ready=false；较早Colab ready的回执作为历史保留。小规模policy90机制验收随后已在已有desktop CPU reference完成，见5.2。实际metadata与工具版本检查已确认Python3.12.3、Torch2.14.1+cpu、NumPy2.4.6和just1.51.0；该preflight没有调用Torch模型、训练或科学计算。原始回执及待source闭包复核的选择见[环境记录](../global_ndu_20261216/policy_only_training/policy90_mechanism/environment_20261218/)。本次没有修改正常路由、凭证或资源限制。
