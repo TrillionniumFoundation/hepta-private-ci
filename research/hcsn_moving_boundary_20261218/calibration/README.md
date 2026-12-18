@@ -6,6 +6,12 @@ aggregate values available; its raw records were lost before publication.
 Historical observations are explicitly marked `raw_available=false` and are
 not presented as recovered experiment data.
 
+The fresh `reconstructed_v3` run is complete with all 272 actual attempts and
+unchanged source hashes. See `RESULTS_ZH.md` and
+`results/reconstructed_v3/summary.json`. These new records have their own
+timestamps and published source identity; they do not replace lost historical
+records under the old identity.
+
 ## Scope and mathematical contract
 
 For known positive initial margin `x`, diffusion `sigma`, horizon `T`, and known
