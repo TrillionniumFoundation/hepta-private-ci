@@ -1,0 +1,16 @@
+{
+  "status": "dependency_admission_failed_before_claim",
+  "attempt_kind": "environment_admission",
+  "scientific_attempts": 0,
+  "training_steps": 0,
+  "Actor_calls": 0,
+  "reason": "torch is not installed in selected Python",
+  "entry_result": {
+    "chunk_id": "6775ed",
+    "wall_time_seconds": 0.018605397,
+    "exit_code": 1,
+    "original_token_count": 145,
+    "output": "Traceback (most recent call last):\n  File \"/tmp/hepta196-autograd-design33-2a7-v1/source/run_once.py\", line 71, in <module>\n    if __name__=='__main__':sys.exit(main())\n                                     ^^^^^^\n  File \"/tmp/hepta196-autograd-design33-2a7-v1/source/run_once.py\", line 39, in main\n    if missing:raise RuntimeError('dependency admission failed before science claim: '+','.join(missing))\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: dependency admission failed before science claim: torch\n"
+  },
+  "source_unchanged": true
+}
