@@ -6,6 +6,7 @@
 
 use std::fs;
 use std::io;
+use std::io::Write;
 use std::path::Component;
 use std::path::Path;
 use std::path::PathBuf;
@@ -22,7 +23,6 @@ use super::COGNITIVE_DB_FILENAME;
 use super::COGNITIVE_RECOVERED_DB_PREFIX;
 use super::CognitiveStoreError;
 use super::Read;
-use super::Write;
 use super::unavailable;
 use super::valid_recovered_database_filename;
 use crate::cognitive_path::canonical_path_without_redirection;
