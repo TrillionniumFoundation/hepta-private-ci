@@ -1,0 +1,50 @@
+{
+  "schema": "wsp2a7-public-pocket-refresh-20261217-v3",
+  "observed_at_utc": "2026-12-18T03:42:19.123413+00:00",
+  "observed_at_user_zone": "2026-12-17 22:42:19 America/New_York",
+  "job_id": "1a2873e46b9-774e-428d",
+  "state": "WAITING_FOR_NEW_MATURE_LABELS",
+  "job_counts": {
+    "ADMITTED": 0,
+    "COMPLETED": 114,
+    "FAILED": 2,
+    "RUNNING": 0
+  },
+  "new_mature_rows": 0,
+  "source_readiness": {
+    "state": "HOLD_NEW_FUSION_WINDOW",
+    "usable": 0,
+    "unusable": 24,
+    "latest_source_quote_ms": 1793768352990,
+    "reasons": [
+      "INSUFFICIENT_COMPLETE_HISTORY_SPAN",
+      "LATEST_AUTHORITATIVE_QUOTE_NOT_FRESH",
+      "INSUFFICIENT_ENDPOINT_AND_PATH_COVERAGE"
+    ]
+  },
+  "current_resource_blockers": [],
+  "automatic_trading": false,
+  "canonical_agentd_owner_connected": false,
+  "configured_parent_sha256": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73",
+  "latest_adapter_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+  "latest_adapter_words": 2379,
+  "latest_adapter_status": "REQUIRES_INDEPENDENT_FUTURE_EVALUATION",
+  "base_bytes": 643835514,
+  "base_scalar_count": 321908998,
+  "base_header_and_metadata_match_prior": true,
+  "base_full_hash_freshly_recomputed": false,
+  "base_prior_full_sha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+  "sockets_present": [
+    false,
+    false
+  ],
+  "execution_exit_status": 6,
+  "execution_restart_count": 38951,
+  "gpu_busy_percent_instant": 0,
+  "model_forward_calls": 0,
+  "training_calls": 0,
+  "broker_requests": 0,
+  "live_writes": 0,
+  "source_sha256": "d89029f6fb961e07c172de9339fb42eb2cdf087391da1bd62e8c9b0e28128ece",
+  "scope": "bounded observation, not atomic all-files snapshot; no inference, live parameter replacement, broker action or service mutation"
+}
