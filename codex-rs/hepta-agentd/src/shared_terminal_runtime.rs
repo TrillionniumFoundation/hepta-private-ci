@@ -28,6 +28,16 @@ use crate::shared_terminal_clock::SharedTerminalClockV1;
 mod pen;
 #[path = "shared_terminal_runtime_observed.rs"]
 mod observed;
+#[path = "shared_terminal_process_memory.rs"]
+mod process_memory;
+pub use process_memory::ProcessMemoryObservationErrorV2;
+pub use process_memory::ProcessMemoryRefusalV2;
+pub use process_memory::ProcessMemorySampleV2;
+pub use process_memory::SharedTerminalProcessBudgetV2;
+pub use process_memory::SharedTerminalProcessTrainingAttemptV2;
+pub use process_memory::SharedTerminalProcessTrainingErrorV2;
+pub use process_memory::SharedTerminalProcessTrainingRequestV2;
+pub use process_memory::SharedTerminalProcessWorkV2;
 #[path = "shared_terminal_runtime_protocol.rs"]
 mod protocol;
 use protocol::Command;
@@ -387,6 +397,9 @@ impl SharedTerminalRuntimeOwnerV1 {
             }
             request @ Request::TrainBoundObserved { .. } => {
                 self.train_bound_observed(request, state, cancellation).await?
+            }
+            Request::TrainBoundProcessObservedV2(request) => {
+                self.train_bound_process_observed_v2(*request, state, cancellation).await
             }
             Request::Publish { candidate, request } => Reply::Publication(Box::new(
                 self.replay

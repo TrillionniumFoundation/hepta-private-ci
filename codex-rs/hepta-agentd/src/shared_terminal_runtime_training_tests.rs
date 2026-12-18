@@ -49,6 +49,8 @@ use super::support::id;
 
 #[path = "shared_terminal_runtime_observed_tests.rs"]
 mod observed;
+#[path = "shared_terminal_runtime_process_memory_tests.rs"]
+mod process_memory;
 
 #[tokio::test]
 async fn native_original_sink_to_bound_training_publication_load_and_current_use() {
@@ -260,6 +262,7 @@ async fn native_original_sink_to_bound_training_publication_load_and_current_use
         panic!("expected candidate")
     };
     observed::exercise(&fixture, source.policy_id(), &dataset, &profile, &bindings, &candidate).await;
+    process_memory::exercise(&fixture, source.policy_id(), &dataset, &profile, &bindings, &candidate).await;
     let request = publication_request(&candidate, crate::authbus_ingress::now_ms().expect("clock"));
     let Reply::Publication(published) = fixture
         .handle

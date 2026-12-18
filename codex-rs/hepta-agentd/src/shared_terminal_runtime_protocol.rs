@@ -32,6 +32,8 @@ use crate::PublishedSharedTerminalCandidateV1;
 use crate::SharedTerminalCandidateV1;
 use crate::SharedTerminalCellError;
 use crate::SharedTerminalTrainingAttemptV1;
+use crate::SharedTerminalProcessTrainingAttemptV2;
+use crate::SharedTerminalProcessTrainingRequestV2;
 use crate::SignedDecisionReplayBindingV1;
 
 /// Native typed values, not a public wire protocol. Signatures and open files
@@ -91,6 +93,8 @@ pub enum SharedTerminalRuntimeRequestV1 {
         source_bindings: Vec<SignedDecisionReplayBindingV1>,
         control: WorkControlV1,
     },
+    /// Linux reported-process memory basis; V1 working bytes remain unobserved.
+    TrainBoundProcessObservedV2(Box<SharedTerminalProcessTrainingRequestV2>),
     Publish {
         candidate: Box<SharedTerminalCandidateV1>,
         request: Box<LearningArtifactPublishRequestV1>,
@@ -126,6 +130,7 @@ pub enum SharedTerminalRuntimeReplyV1 {
     Dataset(Box<DatasetSnapshotReceiptV3>),
     Candidate(Box<SharedTerminalCandidateV1>),
     TrainingAttempt(Box<SharedTerminalTrainingAttemptV1>),
+    ProcessTrainingAttemptV2(Box<SharedTerminalProcessTrainingAttemptV2>),
     Publication(Box<PublishedSharedTerminalCandidateV1>),
     Loaded(SharedTerminalRuntimeModelV1),
     Prediction(TabularOperatorPredictionV1),
@@ -168,6 +173,8 @@ pub enum SharedTerminalRuntimeErrorV1 {
     PenPhase(#[from] HcsnPenModelErrorV1),
     #[error("agentd admission changed after observed training; no candidate is returned")]
     ObservedTrainingAdmissionChanged(Box<SharedTerminalTrainingAttemptV1>),
+    #[error("agentd admission changed after process-observed training; no candidate is returned")]
+    ProcessTrainingAdmissionChangedV2(Box<SharedTerminalProcessTrainingAttemptV2>),
     #[error("agentd admission changed after terminal operation")]
     AdmissionChanged {
         recovery: Option<Box<SharedTerminalRuntimeRecoveryV1>>,
@@ -191,6 +198,7 @@ impl SharedTerminalRuntimeErrorV1 {
                 SharedTerminalRuntimeRecoveryV1::LedgerCommittedUnacknowledged(receipt.clone()),
             ),
             Self::ObservedTrainingAdmissionChanged(_)
+            | Self::ProcessTrainingAdmissionChangedV2(_)
             | Self::CaptureRefused(_)
             | Self::Busy
             | Self::ModelCapacity
@@ -267,6 +275,13 @@ impl SharedTerminalRuntimeHandleV1 {
                 || dataset.snapshot.source_record_digests.len() > 4096)
         {
             return Err(SharedTerminalRuntimeErrorV1::Binding("observed training bounds"));
+        }
+        if let SharedTerminalRuntimeRequestV1::TrainBoundProcessObservedV2(request) = &request
+            && (!(1..=4096).contains(&request.source_bindings.len())
+                || !(1..=128).contains(&request.profile.action_ids.len())
+                || request.dataset.snapshot.source_record_digests.len() > 4096)
+        {
+            return Err(SharedTerminalRuntimeErrorV1::Binding("process-observed training bounds"));
         }
         let (response, receive) = oneshot::channel();
         self.sender
