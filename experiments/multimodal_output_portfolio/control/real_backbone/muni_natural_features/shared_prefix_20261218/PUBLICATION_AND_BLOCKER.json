@@ -75,8 +75,8 @@
     "crash_recovery_demonstrated": false,
     "no_execution_inferred_from_missing_artifact": false
   },
-  "blocker": "The runtime accepted one durable scientific identity but did not establish a launch outcome; subsequent authoritative status and log reads timed out. Do not label this as success, failure, or not executed.",
-  "next_step": "Reconcile the original job 1a2881ad637-774e-49db with process_status/process_read. Do not issue a replacement science launch or alter frozen source/old artifacts while outcome is unknown. If outputs become available, verify their exact manifest and frozen all-case endpoint/trace contract.",
+  "blocker": "One durable scientific request remains launch_unknown. A later bounded status/read pair reached the remote helper but it could not find the original private job directory. This establishes neither success nor failure nor non-execution.",
+  "next_step": "After normal runtime access is available, reconcile the original job 1a2881ad637-774e-49db with process_status/process_read. This observation does not authorize repeated polling or a replacement launch. Preserve frozen source/old artifacts while outcome is unknown. If outputs become available, verify their exact manifest and frozen all-case endpoint/trace contract.",
   "prior_readonly_unknown": {
     "idempotency_key": "ndu81f0-prefix-readonly-source-v1",
     "job_id": null,
@@ -123,6 +123,63 @@
     "JOB_INVENTORY_OBSERVATION.tool.json": {
       "bytes": 267,
       "sha256": "300892b78bdaea6d910214d6224e56b122a36ea767b4af37fa1a1d85866e4915"
+    },
+    "SCIENCE_RECONCILIATION_02_STATUS.tool.json": {
+      "bytes": 438,
+      "sha256": "d342dcddbb4bccebc06a3ebc2831ce11d67659226cd56dbbbae1829e74d1b094"
+    },
+    "SCIENCE_RECONCILIATION_02_READ.tool.json": {
+      "bytes": 438,
+      "sha256": "d342dcddbb4bccebc06a3ebc2831ce11d67659226cd56dbbbae1829e74d1b094"
+    },
+    "SCIENCE_RECONCILIATION_02_CLOCK.json": {
+      "bytes": 132,
+      "sha256": "90646fed05473ecdf9521288e9e322f30b62bfc672034c27449b8b05cdbe23f4"
+    },
+    "SCIENCE_RECONCILIATION_02.json": {
+      "bytes": 1518,
+      "sha256": "7a8fd97d2ce19fc48e6a85b986e1e5695fd365f8b10f49be269be78b7e99fe2d"
+    },
+    "PUBLICATION_93e1c9e2_VERIFICATION.json": {
+      "bytes": 3991,
+      "sha256": "f4c6e0a27b53c79ff420ca9910d06aaa197405d42feeace48f9bdeb5349b2f66"
+    }
+  },
+  "latest_reconciliation": {
+    "schema": "ndu-shared-prefix-original-job-reconciliation-v1",
+    "job_id": "1a2881ad637-774e-49db",
+    "request_digest": "101510306751efb84cbb43bdb0c1433cdac6eac1432e8cce2fc9a792fb952477",
+    "created_unix_ms": 1797579789879,
+    "created_utc": "2026-12-18T07:43:09.879000+00:00",
+    "observation": {
+      "before": {
+        "current_time": "2026-12-18 07:54:07 UTC"
+      },
+      "after": {
+        "current_time": "2026-12-18 07:55:12 UTC"
+      }
+    },
+    "elapsed_since_request_seconds": 722.121,
+    "requested_outer_timeout_seconds": 660,
+    "requested_interval_elapsed": true,
+    "status_calls_this_observation": 1,
+    "read_calls_this_observation": 1,
+    "remote_helper_observation": "Both returned FileNotFoundError for the original private job directory.",
+    "status_authoritative": false,
+    "execution_outcome": "unknown",
+    "exit_code": null,
+    "model_started": null,
+    "model_completed": null,
+    "result_artifacts_recovered": false,
+    "replacement_jobs_created": 0,
+    "route_changed": false,
+    "deadline_interpretation": "Elapsed time from controller request creation is an arithmetic observation, not a remote execution status or proof that execution did not occur.",
+    "missing_directory_interpretation": "The remote helper did not find the original job directory at this observation. Historical execution remains unknown.",
+    "publication_verification": {
+      "commit": "93e1c9e2f34b40cc4a6044fd46f8976c2cf5f2ed",
+      "tree": "e784e799c19807833716ad769550186dbafc12b9",
+      "files": 12,
+      "all_bytes_equal": true
     }
   }
 }
