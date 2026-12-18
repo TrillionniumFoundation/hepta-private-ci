@@ -1,0 +1,83 @@
+{
+  "schema": "codex.hia.agent-run-deadline.buffer-contract.v1",
+  "semantic_reference": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "revision": "b9764462df5158af7793b55674d70d073fe3da9c",
+    "path": "codex-rs/hepta-agentd/src/lane_b_runtime.rs",
+    "bytes": 26084,
+    "git_blob": "dfba6f9599d2736f977a84ad36482f8a0319935b",
+    "sha256": "3f5fe2640e6ffaa08ac09f7bc4e386b6976d07103b42c9def17409ae3a459b31",
+    "blocks": {
+      "RunPhase": {
+        "bytes": 194,
+        "sha256": "86ef1df42a56617b2658f10d47e9e2ace520c3f255ab181e09a445626d109efb"
+      },
+      "RunSnapshot": {
+        "bytes": 332,
+        "sha256": "5f570a01efdb43ef083df71f46b7e31b333504b212ed60b82d877a13d220bddf"
+      },
+      "AgentRunError": {
+        "bytes": 471,
+        "sha256": "2474060c4b81d089321a1dfc23fcf751c6265b6a3eedd8e464be4df0ab451528"
+      },
+      "RunRecord": {
+        "bytes": 271,
+        "sha256": "f9fbc649b2c0f135a642f8e73fce67d3297a02cab9cc6e1d3730cb4ddc9d3cc8"
+      },
+      "expire_record": {
+        "bytes": 1246,
+        "sha256": "0ecc01bb34ff730339a485916fb1f15c155f23a132d9e8202a542d35db866066"
+      },
+      "cancel_ack_deadline": {
+        "bytes": 174,
+        "sha256": "3fbd335c689cac3f08dc61fed7b4791507c3aa4d9d6edd2327b78e4a61fb742e"
+      },
+      "advance_revision": {
+        "bytes": 210,
+        "sha256": "a4de8e1a6864db63f382927a62a144925977648d7bab9e7e59861bc415154360"
+      }
+    }
+  },
+  "source_bytes": 64,
+  "output_min_bytes": 128,
+  "workspace_bytes": 0,
+  "source_words": [
+    "version=1",
+    "phase 0..7",
+    "revision",
+    "deadline_ms",
+    "now_ms",
+    "has_ack 0..1",
+    "ack_value; zero if absent",
+    "reserved=0"
+  ],
+  "reply_words": [
+    "version=1",
+    "status:0 unchanged;1 changed;2 arithmetic overflow",
+    "next_phase",
+    "next_revision",
+    "reason:0 preserve;1 deadline_elapsed",
+    "ack:0 preserve;1 clear;2 set",
+    "ack_value; zero unless set",
+    "reserved=0",
+    "exact eight-word input echo"
+  ],
+  "phase_order": [
+    "Admitted",
+    "ContextAttached",
+    "Dispatched",
+    "Cancelling",
+    "Cancelled",
+    "Succeeded",
+    "Failed",
+    "Indeterminate"
+  ],
+  "error_precedence": [
+    "invalid input or workspace => 0xffffffff",
+    "short output => 0xfffffffe",
+    "valid domain reply including partial arithmetic failure => 128"
+  ],
+  "mutation": "Only output prefix 128; source, empty workspace and output suffix unchanged. The typed owner applies valid domain partial mutations before returning ArithmeticOverflow. ABI errors leave the owner unchanged.",
+  "owner": "Existing AgentRunCoordinator remains the sole run-map writer; no new database or external writes.",
+  "platform": "Locked Linux x86-64 borrowed buffer profile; other platforms are not qualified."
+}

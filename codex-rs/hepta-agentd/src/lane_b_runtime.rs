@@ -3,6 +3,10 @@ use std::collections::BTreeMap;
 use codex_hepta_learning_ledger::RunStartObjectiveDispositionV1;
 use codex_hepta_learning_ledger::RunStartRecordV1;
 
+#[cfg(feature = "hia-native")]
+#[path = "lane_b_deadline_native.rs"]
+mod deadline_native;
+
 const MAX_SUPPORTED_ACTIVE_RUNS: usize = 256;
 const MAX_RETAINED_RUNS: usize = 1_024;
 const MAX_CANCEL_REASON_BYTES: usize = 512;
@@ -127,6 +131,7 @@ pub enum AgentRunError {
     ContextRequired,
     TerminalObservationRequired,
     ArithmeticOverflow,
+    NativeBoundary,
     InvalidRunStart(&'static str),
 }
 
@@ -672,6 +677,12 @@ fn require_live_deadline(record: &RunRecord, now_ms: u64) -> Result<(), AgentRun
     }
 }
 
+#[cfg(feature = "hia-native")]
+fn expire_record(record: &mut RunRecord, now_ms: u64) -> Result<bool, AgentRunError> {
+    deadline_native::expire(record, now_ms)
+}
+
+#[cfg(not(feature = "hia-native"))]
 fn expire_record(record: &mut RunRecord, now_ms: u64) -> Result<bool, AgentRunError> {
     if record.phase == RunPhase::Cancelling
         && record

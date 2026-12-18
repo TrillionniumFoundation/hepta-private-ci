@@ -1749,6 +1749,29 @@
       "source_revision": "409539ce5bef44f72fa0cb8d64458389ba352934",
       "source_git_blob": "55a44e235621f686c5307e5c0d1406161fee18a3",
       "source_sha256": "e7bb3f5abfe828201e136893af76158b793e07d2f9402285d5d9a3eff4cc9746"
+    },
+    {
+      "module": "agent_run_deadline",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/agent_run_deadline.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Agentd owner-local expire_record called by deadline expiry, cancellation and drain. Host retains run map, lock, clock, resource lifecycle and all persistent writers; valid overflow replies preserve original partial mutations.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd"
+        }
+      ],
+      "raw_abi_gate": "test_agent_run_deadline_abi.py",
+      "source_revision": null,
+      "source_origin": "new HIA implementation; original semantic source is frozen in fixtures/agent_run_deadline",
+      "source_git_blob": "38a6976f09a87fcf960e9857016111bd2e73666b",
+      "source_sha256": "dc9df89d6ed06c4361391f1af2740444fba5a4ba6a84362c58e40c9c091ac050"
     }
   ],
   "platform_components": [

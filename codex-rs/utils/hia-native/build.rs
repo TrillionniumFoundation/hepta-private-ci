@@ -2,6 +2,9 @@ include!("../../../hia/cargo_build.rs");
 include!("../../../hia/cargo_fd_build.rs");
 
 fn main() {
+    if std::env::var_os("CARGO_FEATURE_AGENT_RUN_DEADLINE").is_some() {
+        link_native("agent_run_deadline");
+    }
     if std::env::var_os("CARGO_FEATURE_WIRE_NEGOTIATION").is_some() {
         link_native("wire_negotiation");
     }

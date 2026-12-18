@@ -51,6 +51,7 @@ impl fmt::Display for NativeAbiError {
 impl Error for NativeAbiError {}
 
 #[cfg(any(
+    feature = "agent-run-deadline",
     feature = "wire-negotiation",
     feature = "wire-frame",
     feature = "types-fixed",
@@ -228,3 +229,8 @@ pub use learning_ledger_envelope::learning_ledger_envelope;
 mod learning_ledger_append;
 #[cfg(feature = "learning-ledger-append")]
 pub use learning_ledger_append::learning_ledger_append;
+
+#[cfg(feature = "agent-run-deadline")]
+mod agent_run_deadline;
+#[cfg(feature = "agent-run-deadline")]
+pub use agent_run_deadline::agent_run_deadline;

@@ -583,6 +583,7 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
             command = [sys.executable, repo / "hia/tests" / script, *arguments, "--report", report]
             if script in ("test_build_receipt.py", "test_seek_sequence.py",
                           "test_fd_transfer_build.py", "test_supervisor_restart_abi.py",
+                          "test_agent_run_deadline_abi.py",
                           "test_ndu_fixed_abi.py", "test_automation_interval_math_abi.py",
                           "test_learning_ledger_event_abi.py",
                           "test_learning_ledger_append_abi.py") and "RUSTC" in base:
