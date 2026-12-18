@@ -1,0 +1,205 @@
+{
+  "schema": "hepta.recursive-control-gate-plan.v1",
+  "state": "prospective_source_only_not_executed",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "repository_directory": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/recursive_two_stage/",
+  "source_files": {
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/recursive_two_stage/recursive_control_reference.py": {
+      "git_blob": "abaa899a0e42b568e3c0e8c27669eb43ce17fae5",
+      "bytes": 6196,
+      "sha256": "2ab9392fdddb95daf0e07229f20b48dbc85e0c53dbc5d641a0da229a0e4e254c",
+      "lines": 149
+    },
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/recursive_two_stage/verify_recursive_control.py": {
+      "git_blob": "dd0176f4c01bcfa42ea6a0451959406af169eb00",
+      "bytes": 16251,
+      "sha256": "cb84a71c529712005ff2f3dcc8fa52c524b0ffe1facc4b4bfb630b5f0bc25d84",
+      "lines": 352
+    },
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/recursive_two_stage/PROTOCOL_ZH.md": {
+      "git_blob": "48f9ab65bfaf7b5313f1cf905e03428b09765c78",
+      "bytes": 6703,
+      "sha256": "253bf7f1630fc03911c280f09cb08c75ce11453985e33bd0d387fc2f1680be06",
+      "lines": 86
+    },
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/recursive_two_stage/bounded_runner.py": {
+      "git_blob": "f9a76896396bbf8ca19819de5bc45f5e94af2e75",
+      "bytes": 16580,
+      "sha256": "68f4920e54d8c612c1c136aa3a139528f8d13e82c5637ca5b7912e3424e93974",
+      "lines": 322
+    }
+  },
+  "source_file_count": 4,
+  "source_bytes": 45730,
+  "original_source_provenance": {
+    "implementation_commit": "8e49e8b6d8ce994d898e19e336b2aa9c6884374c",
+    "recursive_rs": {
+      "path": "codex-rs/hepta-ndu/src/recursive.rs",
+      "git_blob": "e471d92e69c160f9f5c82727e1ce6b7a1be0ed2d"
+    },
+    "recursive_spec": {
+      "path": "docs/learning/NDU_FBSDE_SPEC.md",
+      "git_blob": "d7ecc62df03eb1cf9456787b5cc7d916c414b258"
+    },
+    "canonical_NDU": {
+      "repository": "TrillionniumFoundation/NDU",
+      "commit": "f44cdee08c20f5883f1bd8588245f11301326dd5",
+      "path": "papers/Neural_foundations__ECTA_/source/ECTA.tex",
+      "git_blob": "b2a81d10ac2039d082c551361aca3b33cdc4995f"
+    },
+    "scope": "Source definitions justify the stated discrete model. No Rust, BSDE limit, paper theorem or existing trial is executed."
+  },
+  "fixed_cohort": {
+    "groups": [
+      "exact_tree_and_adjoint",
+      "independent_differences",
+      "wrong_adjoint_and_one_proposal",
+      "global_ce_comparator",
+      "domain_and_extension"
+    ],
+    "policy_coordinates": "three direct probabilities in [1/4,3/4], not logits",
+    "policies": [
+      [
+        "1/2",
+        "1/3",
+        "2/3"
+      ],
+      [
+        "1/2",
+        "1/2",
+        "1/2"
+      ],
+      [
+        "3/8",
+        "2/5",
+        "3/5"
+      ],
+      [
+        "5/8",
+        "3/5",
+        "2/5"
+      ]
+    ],
+    "histories_per_policy": 16,
+    "total_enumerated_histories": 64,
+    "exact_derivative_equalities": 28,
+    "exact_FD_coordinates": 7,
+    "exact_FD_steps": [
+      "1/256",
+      "1/512"
+    ],
+    "logit_decimal_precisions": [
+      80,
+      120
+    ],
+    "logit_steps": [
+      "1e-12",
+      "1e-18"
+    ],
+    "logit_tolerances": [
+      "1e-20",
+      "1e-32"
+    ],
+    "logit_comparisons": 12,
+    "proposals": 2,
+    "proposal_policy_index": 0,
+    "probability_step": "1/64",
+    "candidate_selection": false,
+    "candidate_adoption": false,
+    "global_CE_eta": 1,
+    "global_CE_profiles": 4,
+    "global_CE_uniform_lower_separation": "10029/524288",
+    "extension_points": [
+      "-1",
+      "0",
+      "1/2",
+      "1",
+      "2"
+    ],
+    "rejections": 12,
+    "randomness": false,
+    "model_training": false,
+    "model_downloads": false
+  },
+  "prospective_execution": {
+    "owner": "root only after source review; this manifest does not launch anything",
+    "host_profile": "ordinary macOS CPython 3.9.6",
+    "idempotency_key": "ndu-recursive-control-20261217-v1",
+    "task_root": "/Users/qianqi/HeptaRuntimeTasks/ndu-recursive-control-20261217-v1",
+    "source_root": "/Users/qianqi/HeptaRuntimeTasks/ndu-recursive-control-20261217-v1/sources",
+    "output": "/Users/qianqi/HeptaRuntimeTasks/ndu-recursive-control-20261217-v1/run_01",
+    "source_directory_exact_names": [
+      "recursive_control_reference.py",
+      "verify_recursive_control.py",
+      "PROTOCOL_ZH.md",
+      "bounded_runner.py"
+    ],
+    "manifest_staging": "Keep this plan outside sources; that directory must contain exactly the four pinned inputs.",
+    "executable": "/usr/bin/python3",
+    "argv": [
+      "/usr/bin/python3",
+      "-I",
+      "-B",
+      "/Users/qianqi/HeptaRuntimeTasks/ndu-recursive-control-20261217-v1/sources/bounded_runner.py",
+      "--source-root",
+      "/Users/qianqi/HeptaRuntimeTasks/ndu-recursive-control-20261217-v1/sources",
+      "--output",
+      "/Users/qianqi/HeptaRuntimeTasks/ndu-recursive-control-20261217-v1/run_01"
+    ],
+    "outer_timeout_seconds": 15,
+    "parent_wall_seconds": 10,
+    "child_cpu_soft_hard_seconds": [
+      5,
+      6
+    ],
+    "child_duration_max_seconds": 8,
+    "child_core_soft_hard_bytes": [
+      0,
+      0
+    ],
+    "nice": 15,
+    "failure_cleanup_seconds": 2,
+    "cleanup_restarts": false,
+    "observed_parent_plus_child_peak_rss_bytes": 268435456,
+    "hard_RSS_guarantee": false,
+    "RLIMIT_AS_changed": false,
+    "affinity_guarantee": false,
+    "total_original_four_input_plus_owned_output_bytes": 2097152,
+    "original_inputs_max_bytes": 262144,
+    "child_verification_max_bytes": 1048576,
+    "stdout_stderr_each_max_bytes": 65536,
+    "inventory_and_receipt_each_max_bytes": 65536,
+    "final_publication_reserved_bytes": 131072,
+    "deadline_scope": "Parent local clock before input reads through receipt, final stdout and last success observation; child rebases a remaining duration locally. Cleanup is failure-only and cannot authorize late success.",
+    "repeats_or_automatic_retries": 0
+  },
+  "artifacts": {
+    "required": [
+      "source_snapshot/recursive_control_reference.py",
+      "source_snapshot/verify_recursive_control.py",
+      "source_snapshot/PROTOCOL_ZH.md",
+      "source_snapshot/bounded_runner.py",
+      "actual_child_started.json",
+      "child.stdout.txt",
+      "child.stderr.txt",
+      "results/verification.json",
+      "artifact_inventory.json",
+      "runner_receipt.json"
+    ],
+    "original_input_source_before_after": true,
+    "same_hashed_bytes_compiled": true,
+    "acceptance": "Use the authoritative process exit 0 together with the final receipt passed=true, complete five-group verification, observed actual limits, unchanged inputs/snapshots and group_absent=true. Preserve failure/partial originals; do not rerun or widen a budget automatically.",
+    "inventory_does_not_self_contain": "artifact_inventory.json and final runner_receipt.json are excluded from the prepublication member inventory, but included in the final byte-cap check."
+  },
+  "static_status": {
+    "constructed_and_git_blob_saved": true,
+    "JS_text_hashes_only": true,
+    "Python_AST": false,
+    "Python_import": false,
+    "verifier_executed": false,
+    "supervisor_executed": false,
+    "H_requests": false,
+    "ref_updates": false,
+    "CI_triggers": false
+  }
+}
