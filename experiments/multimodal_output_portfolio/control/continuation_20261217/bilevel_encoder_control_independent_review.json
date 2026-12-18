@@ -1,0 +1,45 @@
+{
+  "schema": "hepta.bilevel-encoder-envelope.independent-static-review.v1",
+  "reviewer": "control_theory",
+  "status": "PASS_STATIC_MATHEMATICAL_SCOPE",
+  "blocking_findings": [],
+  "final": {
+    "git_blob": "cd48a8878f3603755e46a5f19b401fa73f62677a",
+    "bytes": 9485,
+    "sha256": "2162e12a2536bd1f3126922a615274dba8c4207d9d10d3e6a915921d52719c5f",
+    "split_lines": 170
+  },
+  "earlier_versions": [
+    "0d436aaeacf2a5e5d4ae56fc6036826a16cf7a92",
+    "d0aa409539d45b917a6fad8ea1ac215b3df23822"
+  ],
+  "fixed_Delta_final_delta_reverses_exactly": true,
+  "read_scope": "原163行全文及最终全部增量实读；固定Delta两处逆差逐字恢复上一169行。纯数学/文本核查，无新执行。",
+  "checked": [
+    "有限固定标签/动作集、C1 joint probabilities/reward/terminal、完整可观测控制状态下，Bellman确定性Markov最优和Z*=rho q U0成立。非空有限节点严格action gap给共同邻域，反向乘积微分保留dq/dp/dr/dG。",
+    "有限固定正支持下，dJ*=E_tilt[dR−eta^-1 dlogP]符号和归一化正确。这里最优动作分支固定；连续deterministic encoder须用状态Jacobian，不可把dq当0。joint-root与逐prompt平均CE已区分。",
+    "并列动作使用active Q的方向最小值，子节点方向递推成立；max(theta,1)反例的max(h,0)正确。任取tie动作梯度不是全方向导数。",
+    "共享参数内层仅驻点时，envelope只描述该可微分支。未达驻点的有限SGD保留J_phi*dphi/dtheta；没有把完整feedback Bellman最优说成85参数可实现或全神经全局最优。",
+    "theta相关可行域反例max_{0<=w<=theta}w及KKT边界乘子项正确；动作mask/预算变化不直接继承固定域命题。",
+    "一般隐式driver现明确g/z局部C1、z不依赖当前y、已满足方程、固定Delta及1−Delta*g_y非零，IFT与总微分正确。若z依赖y需完整有效分母，联合解需全Jacobian；g=z,z=y反例正确。可学Delta的g*dDelta缺项已补。",
+    "局部L光滑步长界系数alpha*(1−L*alpha/2)正确，需整段可行且不离开该分支，近似内解/样本梯度/未知L不自动获保证。",
+    "外部任务/质量/费用/eta固定；STOP/FINISH允许先completion/decoder、实际支付保留预算费用后才进入G，和现有接口相容。general driver不被正partition公式冒称覆盖。"
+  ],
+  "scope": "本审查证明范围和公式一致性；不证明现实encoder充分性、连续BSDE解、HIA张量后端、共享参数可表示性或实际训练改善。未重新审所有引用文献/实验，原负面结果保持。",
+  "operations": {
+    "source_text_and_hash": true,
+    "AST": false,
+    "imports": false,
+    "numerical_cases": false,
+    "LP": false,
+    "training": false,
+    "H_calls": 0,
+    "ref_updates": 0
+  },
+  "previous_review": "8fd97c1ce4e07622b783415df3b72b7d13393965",
+  "link_only_delta": {
+    "reverse_exact": true,
+    "target_blob_from_root": "1d197431fdf8206e484fd130f4d109c3f46ed6a5",
+    "scope": "Only relative Markdown path changed; mathematical body identical. Target reachability observed by root, not re-fetched here."
+  }
+}
