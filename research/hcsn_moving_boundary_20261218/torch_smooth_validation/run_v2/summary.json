@@ -1,0 +1,5015 @@
+{
+  "schema": "hepta.hcsn.torch-smooth-risk.results.v2",
+  "runner_execution_revision": 2,
+  "graph_lifetime": "Recompute each scalar VJP with retain_graph=False; immediately materialize diagnostic values. All cases, grids and tolerances unchanged.",
+  "passed": true,
+  "source_commit_declared": "2c6db32dd0d8c18a60914946903cefc49959ed6d",
+  "source_sha256": {
+    "torch_smooth_risk.py": "8e8aa57541fd77c16945578160f3bba0a1bc034c78f0d03a9730ca020a3a4c31",
+    "test_torch_smooth_risk.py": "5ae4677e5e9cd2cedff02b640afa08fc7d009c5f191bfad23773969a9157bc2b",
+    "qualify_torch_smooth_risk.py": "3dd059cb98772681bf990b56c5693025d1ae52cd7683a385aa833c087b47e743",
+    "torch_smooth_risk_protocol.json": "d82e862f0b9772e9b94616264876e8b4f5e414fe514f70a656c2300747155ff5",
+    "torch_boundary.py": "5334117d7060237751c0ad49aa0e6c05eeff8a174f377b16d2a2c26de1ede044",
+    "moving_boundary.py": "59581a0dde71039ef11cc944bc8cbd36c9051f6e53c6ceccd2aa351906c4f25f",
+    "smooth_risk.py": "9b304f36bad2e6b5f0324778616c0a51899bb81c1891136db65e1dd82e71237a"
+  },
+  "source_unchanged": true,
+  "finished_utc": "2026-12-18T08:14:49.944048+00:00",
+  "wall_seconds": 50.31893035500025,
+  "timer_scope": "Qualification body after imports; diagnostic duration, not a performance comparison.",
+  "environment": {
+    "python": "3.12.16",
+    "torch": "2.16.0+cpu",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "mpmath_dps": 100,
+    "torch_threads": 1
+  },
+  "protocol": {
+    "schema": "hepta.hcsn.torch-smooth-risk.protocol.v1",
+    "model": "Fixed deterministic polygon boundary; constant positive diffusion and positive fixed discount. Derivatives cover all absolute boundary knots, absolute initial state, drift and sigma; no q or time-knot gradients.",
+    "inputs_seed": 184218,
+    "times": [
+      0.0,
+      0.25,
+      0.6,
+      1.1,
+      1.6
+    ],
+    "profiles": [
+      {
+        "nodes": 192,
+        "time_nodes": 32
+      },
+      {
+        "nodes": 384,
+        "time_nodes": 64
+      }
+    ],
+    "cutoff": 4.0,
+    "mass_tolerance": 1e-08,
+    "minimum_gap": 1e-06,
+    "observables": [
+      "P",
+      "k",
+      "A_T",
+      "C_q"
+    ],
+    "parameter_order": "all boundary knots, absolute initial, drift, sigma",
+    "cases": [
+      {
+        "name": "level",
+        "boundary": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "initial": 0.12,
+        "drift": 0.03,
+        "sigma": 0.28,
+        "discount": 0.7,
+        "provenance": "Previously frozen NumPy smooth-risk path, new Torch derivative qualification."
+      },
+      {
+        "name": "ramp_up",
+        "boundary": [
+          0,
+          0.01,
+          0.024,
+          0.044,
+          0.064
+        ],
+        "initial": 0.16499999999999998,
+        "drift": 0.03,
+        "sigma": 0.28,
+        "discount": 0.7,
+        "provenance": "Previously frozen NumPy smooth-risk path, new Torch derivative qualification."
+      },
+      {
+        "name": "ramp_down",
+        "boundary": [
+          0,
+          -0.0125,
+          -0.03,
+          -0.055,
+          -0.08
+        ],
+        "initial": 0.21,
+        "drift": 0.03,
+        "sigma": 0.28,
+        "discount": 0.7,
+        "provenance": "Previously frozen NumPy smooth-risk path, new Torch derivative qualification."
+      },
+      {
+        "name": "hump",
+        "boundary": [
+          0,
+          0.04,
+          0.075,
+          0.025,
+          -0.02
+        ],
+        "initial": 0.255,
+        "drift": 0.03,
+        "sigma": 0.28,
+        "discount": 0.7,
+        "provenance": "Previously frozen NumPy smooth-risk path, new Torch derivative qualification."
+      },
+      {
+        "name": "alternating",
+        "boundary": [
+          0,
+          -0.025,
+          0.045,
+          -0.035,
+          0.03
+        ],
+        "initial": 0.3,
+        "drift": 0.03,
+        "sigma": 0.28,
+        "discount": 0.7,
+        "provenance": "Previously frozen NumPy smooth-risk path, new Torch derivative qualification."
+      },
+      {
+        "name": "fresh_00",
+        "boundary": [
+          -0.04532855856215166,
+          -0.05873739277928064,
+          -0.02460209889225161,
+          0.0002874447786779394,
+          -0.024472180811650618
+        ],
+        "initial": 0.165247351770053,
+        "drift": -0.03613732135468548,
+        "sigma": 0.2307126302800874,
+        "discount": 0.15,
+        "provenance": "New fixed input generated before formal qualification by Python random.Random(184218)."
+      },
+      {
+        "name": "fresh_01",
+        "boundary": [
+          -0.02499154185942879,
+          -0.027163762571526147,
+          -0.009489428966266339,
+          0.020165632163205147,
+          -0.006374876587442513
+        ],
+        "initial": 0.33351991855218827,
+        "drift": 0.04391644667641379,
+        "sigma": 0.30646328773128473,
+        "discount": 0.7,
+        "provenance": "New fixed input generated before formal qualification by Python random.Random(184218)."
+      },
+      {
+        "name": "fresh_02",
+        "boundary": [
+          -0.011867933494113483,
+          -0.0410912342543832,
+          -0.0732783512964558,
+          -0.08120005098528968,
+          -0.09290553242204377
+        ],
+        "initial": 0.42194230756440726,
+        "drift": 0.05977984775301693,
+        "sigma": 0.3425578091884641,
+        "discount": 2.0,
+        "provenance": "New fixed input generated before formal qualification by Python random.Random(184218)."
+      },
+      {
+        "name": "fresh_03",
+        "boundary": [
+          -0.004155293148533967,
+          -0.006053013577598153,
+          0.0072518864306560585,
+          -0.02430640971381246,
+          -0.04503125183022994
+        ],
+        "initial": 0.3939528174395102,
+        "drift": 0.027364873495646237,
+        "sigma": 0.32313650094556384,
+        "discount": 0.15,
+        "provenance": "New fixed input generated before formal qualification by Python random.Random(184218)."
+      },
+      {
+        "name": "fresh_04",
+        "boundary": [
+          0.024212237417668606,
+          0.056975815236501914,
+          0.07322423387056679,
+          0.04933856382506936,
+          0.0642164087724581
+        ],
+        "initial": 0.37538008879685186,
+        "drift": -0.017853446955235913,
+        "sigma": 0.35786860561228084,
+        "discount": 0.7,
+        "provenance": "New fixed input generated before formal qualification by Python random.Random(184218)."
+      },
+      {
+        "name": "fresh_05",
+        "boundary": [
+          0.01803599921472518,
+          0.04405203581547084,
+          0.050835070616755795,
+          0.05420227036102889,
+          0.063968019576881
+        ],
+        "initial": 0.13432789657094674,
+        "drift": 0.007371959398916855,
+        "sigma": 0.32172197104885736,
+        "discount": 2.0,
+        "provenance": "New fixed input generated before formal qualification by Python random.Random(184218)."
+      },
+      {
+        "name": "fresh_06",
+        "boundary": [
+          -0.044717094594652534,
+          -0.034906517974836924,
+          -0.025531300804094964,
+          -0.03595677644450031,
+          -0.06260637125487532
+        ],
+        "initial": 0.1635280942769774,
+        "drift": 0.0697674311781726,
+        "sigma": 0.270661068513197,
+        "discount": 0.15,
+        "provenance": "New fixed input generated before formal qualification by Python random.Random(184218)."
+      },
+      {
+        "name": "fresh_07",
+        "boundary": [
+          0.058828139630224666,
+          0.08809074548048725,
+          0.053797014485454486,
+          0.08379612015533269,
+          0.05710717408414477
+        ],
+        "initial": 0.2559869255967136,
+        "drift": 0.07310270923497994,
+        "sigma": 0.33712796085232555,
+        "discount": 0.7,
+        "provenance": "New fixed input generated before formal qualification by Python random.Random(184218)."
+      }
+    ],
+    "finite_difference_cases": [
+      "level",
+      "hump",
+      "alternating",
+      "fresh_00",
+      "fresh_03",
+      "fresh_07"
+    ],
+    "finite_difference_step": 1e-06,
+    "finite_difference_absolute_tolerance": 2e-07,
+    "finite_difference_relative_tolerance": 2e-06,
+    "numpy_absolute_tolerance": 2e-10,
+    "numpy_relative_tolerance": 2e-10,
+    "grid_absolute_tolerance": 2e-07,
+    "grid_relative_tolerance": 2e-06,
+    "gradient_grid_absolute_tolerance": 2e-07,
+    "gradient_grid_relative_tolerance": 2e-06,
+    "batch_absolute_tolerance": 2e-11,
+    "batch_relative_tolerance": 2e-11,
+    "translation_tolerance": 2e-11,
+    "contact_cases": [
+      "hump",
+      "alternating"
+    ],
+    "contact_margins": [
+      0.02,
+      0.01,
+      0.005,
+      0.0025,
+      0.00125
+    ],
+    "contact_coefficient_relative_tolerance": 0.02,
+    "contact_derivative_relative_tolerance": 0.02,
+    "contact_interpretation": "P=1 and zero value derivatives for stopped/contact branch; from above, (1-P)/x^2 -> A_T/(sigma^2 C_q), P_x/x -> -2 A_T/(sigma^2 C_q). These numerical checks do not turn finite quadrature into an exact C1 theorem.",
+    "reference_decimal_digits": 100,
+    "affine_cases": [
+      {
+        "drift": -0.25,
+        "sigma": 0.3,
+        "horizon": 1.6,
+        "margin": 0.2,
+        "discount": 0.7
+      },
+      {
+        "drift": 0.0,
+        "sigma": 0.3,
+        "horizon": 1.6,
+        "margin": 0.2,
+        "discount": 0.7
+      },
+      {
+        "drift": 0.2,
+        "sigma": 0.3,
+        "horizon": 1.6,
+        "margin": 0.2,
+        "discount": 0.7
+      },
+      {
+        "drift": 0.03,
+        "sigma": 0.28,
+        "horizon": 1.6,
+        "margin": 0.00125,
+        "discount": 0.7
+      }
+    ],
+    "affine_absolute_tolerance": 2e-09,
+    "affine_relative_tolerance": 2e-08,
+    "entrance_drifts": [
+      -20.0,
+      -12.001,
+      -11.999,
+      -3.0,
+      0.0,
+      0.2
+    ],
+    "entrance_relative_tolerance": 2e-10,
+    "entrance_absolute_tolerance": 1e-290,
+    "rejections": [
+      "nonpositive_discount",
+      "normalization_gap",
+      "unresolved_entry_flux",
+      "unsupported_live_diffusion",
+      "differentiable_discount"
+    ],
+    "retention": "Write each case and reference attempt to a new output directory before the final summary. Retain every failure, raw gradient and finite-difference stencil; refuse overwriting. No probability clipping or silent grid replacement.",
+    "interpretation": "Empirical FP64 quadrature and whole-normalization derivative qualification. Not a financial debt/equity contract, endogenous boundary, q=0 implementation, GPU/HIA result, training-speed claim or uniform error theorem."
+  },
+  "records": [
+    {
+      "case": {
+        "name": "level",
+        "boundary": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "initial": 0.12,
+        "drift": 0.03,
+        "sigma": 0.28,
+        "discount": 0.7,
+        "provenance": "Previously frozen NumPy smooth-risk path, new Torch derivative qualification."
+      },
+      "attempts": [
+        {
+          "profile": {
+            "nodes": 192,
+            "time_nodes": 32
+          },
+          "observables": [
+            0.879922565991526,
+            0.5544925281692873,
+            2.656107298265043,
+            3.0486450924467023
+          ],
+          "gradients": [
+            [
+              1.2497579094240234,
+              0.015588563790590038,
+              0.12455008285394076,
+              0.16416152043477672,
+              0.15369142330900964,
+              -1.7077494998123406,
+              -0.5051111404326818,
+              0.7860116935373497
+            ],
+            [
+              1.5882554498769506,
+              -0.44225666506213646,
+              -0.38315775618988135,
+              -0.40624133907098575,
+              -0.356599689553947,
+              0.0,
+              1.3578837962438626,
+              -0.1454875495975697
+            ],
+            [
+              28.594395134520205,
+              -19.095644510318817,
+              -4.354242949305041,
+              -2.9750287178039723,
+              -2.1694789570923754,
+              0.0,
+              14.130154818094901,
+              -11.00004265288541
+            ],
+            [
+              13.219347947748961,
+              -16.45976739438019,
+              -0.26912959931350633,
+              1.5987927097826673,
+              1.9107563361620676,
+              0.0,
+              -0.5394625104370914,
+              -10.83021863261991
+            ]
+          ],
+          "numpy_reference": [
+            0.8799225659915262,
+            0.5544925281692874,
+            2.6561072982650424,
+            3.0486450924467023
+          ],
+          "normalization": {
+            "survival_slope": 2.656107298265043,
+            "discounted_deficit_slope": 4.7901588629777345,
+            "c_integral": 3.0486450924467023,
+            "k": 0.5544925281692873,
+            "one_minus_k": 0.44550747183071265,
+            "positive_integral_relative_residual": 1.8541732019885488e-16,
+            "entry_max_relative_mass_jump": 8.691526154868023e-15,
+            "minimum_sample_slope_difference": 0.0004773113973781662,
+            "evaluated": true
+          },
+          "translation_residual": [
+            -2.220446049250313e-16,
+            0.0,
+            0.0,
+            -4.440892098500626e-16
+          ],
+          "unallocated_mass": 1.1213252548714081e-14,
+          "numpy_check": {
+            "passed": true,
+            "maximum_absolute_error": 4.440892098500626e-16,
+            "maximum_scaled_error": 2.220446049250313e-16
+          },
+          "accepted": true,
+          "passed": true
+        },
+        {
+          "profile": {
+            "nodes": 384,
+            "time_nodes": 64
+          },
+          "observables": [
+            0.8799225659915788,
+            0.5544925281693133,
+            2.656107298265276,
+            3.048645092446649
+          ],
+          "gradients": [
+            [
+              1.249757910794616,
+              0.01558856194200886,
+              0.12455008308013271,
+              0.16416152058713418,
+              0.15369142340822062,
+              -1.7077494998121123,
+              -0.5051111404325825,
+              0.7860116935371224
+            ],
+            [
+              1.5882554517615655,
+              -0.44225666760379334,
+              -0.38315775587876166,
+              -0.4062413388614692,
+              -0.3565996894175413,
+              0.0,
+              1.3578837962438877,
+              -0.14548754959763155
+            ],
+            [
+              28.594395134522436,
+              -19.095644510320255,
+              -4.35424294930537,
+              -2.975028717804206,
+              -2.169478957092607,
+              0.0,
+              14.130154818096084,
+              -11.000042652886979
+            ],
+            [
+              13.219347924489842,
+              -16.45976736301256,
+              -0.2691296031529635,
+              1.5987927071970482,
+              1.9107563344786331,
+              0.0,
+              -0.5394625104376484,
+              -10.830218632619614
+            ]
+          ],
+          "numpy_reference": [
+            0.8799225659915787,
+            0.5544925281693133,
+            2.656107298265276,
+            3.048645092446649
+          ],
+          "normalization": {
+            "survival_slope": 2.656107298265276,
+            "discounted_deficit_slope": 4.790158862977931,
+            "c_integral": 3.048645092446649,
+            "k": 0.5544925281693133,
+            "one_minus_k": 0.4455074718306866,
+            "positive_integral_relative_residual": 3.7083464039769457e-16,
+            "entry_max_relative_mass_jump": 3.6168814931151954e-14,
+            "minimum_sample_slope_difference": 0.00012120428157613716,
+            "evaluated": true
+          },
+          "translation_residual": [
+            0.0,
+            0.0,
+            -1.7763568394002505e-15,
+            0.0
+          ],
+          "unallocated_mass": -3.630429290524262e-14,
+          "numpy_check": {
+            "passed": true,
+            "maximum_absolute_error": 1.1102230246251565e-16,
+            "maximum_scaled_error": 1.1102230246251565e-16
+          },
+          "accepted": true,
+          "passed": true
+        }
+      ],
+      "value_refinement": {
+        "passed": true,
+        "maximum_absolute_error": 2.3314683517128287e-13,
+        "maximum_scaled_error": 8.777764186091159e-14
+      },
+      "gradient_refinement": {
+        "passed": true,
+        "maximum_absolute_error": 3.136763027100642e-08,
+        "maximum_scaled_error": 3.839457196619378e-09
+      },
+      "finite_difference_check": {
+        "passed": true,
+        "maximum_absolute_error": 4.298037481476058e-10,
+        "maximum_scaled_error": 2.626072692635262e-10
+      },
+      "finite_difference_stencil": [
+        {
+          "coordinate": 0,
+          "plus": [
+            0.8799238157501384,
+            0.5544941164217585,
+            2.656135892775853,
+            3.0486583118093113
+          ],
+          "minus": [
+            0.8799213162343195,
+            0.5544909399108587,
+            2.6560787039855835,
+            3.048631873113416
+          ],
+          "derivative": [
+            1.249757909493887,
+            1.5882554498802826,
+            28.59439513480666,
+            13.219347947623916
+          ]
+        },
+        {
+          "coordinate": 1,
+          "plus": [
+            0.8799225815806334,
+            0.5544920859092437,
+            2.6560882026529002,
+            3.0486286327232697
+          ],
+          "minus": [
+            0.8799225504035063,
+            0.5544929704225738,
+            2.6561263939419213,
+            3.0486615522580576
+          ],
+          "derivative": [
+            0.015588563551105494,
+            -0.4422566650674753,
+            -19.095644510525034,
+            -16.459767393950386
+          ]
+        },
+        {
+          "coordinate": 2,
+          "plus": [
+            0.8799226905420501,
+            0.5544921450100685,
+            2.656102944012935,
+            3.048644823320158
+          ],
+          "minus": [
+            0.8799224414418844,
+            0.5544929113255809,
+            2.6561116524988337,
+            3.0486453615793563
+          ],
+          "derivative": [
+            0.12455008285838787,
+            -0.3831577561896893,
+            -4.3542429493115264,
+            -0.26912959905089906
+          ]
+        },
+        {
+          "coordinate": 3,
+          "plus": [
+            0.87992273015331,
+            0.554492121926989,
+            2.656104323230836,
+            3.048646691243008
+          ],
+          "minus": [
+            0.8799224018302692,
+            0.5544929344096672,
+            2.656110273288272,
+            3.048643493657588
+          ],
+          "derivative": [
+            0.16416152043285948,
+            -0.4062413390681918,
+            -2.975028718044115,
+            1.5987927100002963
+          ]
+        },
+        {
+          "coordinate": 4,
+          "plus": [
+            0.879922719683152,
+            0.5544921715688698,
+            2.6561051287820545,
+            3.048647003206632
+          ],
+          "minus": [
+            0.8799224123003053,
+            0.5544928847682488,
+            2.6561094677399684,
+            3.0486431816939605
+          ],
+          "derivative": [
+            0.1536914233657427,
+            -0.356599689499415,
+            -2.1694789569259854,
+            1.910756335821162
+          ]
+        },
+        {
+          "coordinate": 5,
+          "plus": [
+            0.8799208582382725,
+            0.5544925281692874,
+            2.6561072982650424,
+            3.0486450924467023
+          ],
+          "minus": [
+            0.8799242737372721,
+            0.5544925281692874,
+            2.6561072982650424,
+            3.0486450924467023
+          ],
+          "derivative": [
+            -1.707749499813005,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "coordinate": 6,
+          "plus": [
+            0.8799220608797069,
+            0.5544938860520245,
+            2.6561214284426375,
+            3.0486445529752944
+          ],
+          "minus": [
+            0.8799230711019881,
+            0.5544911702844321,
+            2.656093168133002,
+            3.048645631900315
+          ],
+          "derivative": [
+            -0.5051111405807163,
+            1.3578837962380241,
+            14.130154817770801,
+            -0.5394625102184136
+          ]
+        },
+        {
+          "coordinate": 7,
+          "plus": [
+            0.8799233519994416,
+            0.5544923826822452,
+            2.6560962982673435,
+            3.0486342622664404
+          ],
+          "minus": [
+            0.8799217799760548,
+            0.5544926736573442,
+            2.656118298352649,
+            3.048655922703706
+          ],
+          "derivative": [
+            0.7860116933988692,
+            -0.1454875495077168,
+            -11.00004265275345,
+            -10.830218632795763
+          ]
+        }
+      ],
+      "checks": {
+        "both_grids": true,
+        "values_refined": true,
+        "gradients_refined": true,
+        "finite_difference": true
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "name": "ramp_up",
+        "boundary": [
+          0,
+          0.01,
+          0.024,
+          0.044,
+          0.064
+        ],
+        "initial": 0.16499999999999998,
+        "drift": 0.03,
+        "sigma": 0.28,
+        "discount": 0.7,
+        "provenance": "Previously frozen NumPy smooth-risk path, new Torch derivative qualification."
+      },
+      "attempts": [
+        {
+          "profile": {
+            "nodes": 192,
+            "time_nodes": 32
+          },
+          "observables": [
+            0.8261240203824473,
+            0.4986460188174402,
+            2.1275442557262263,
+            3.0558545183158223
+          ],
+          "gradients": [
+            [
+              1.1626267104214891,
+              -0.023579441424204317,
+              0.1453251996375623,
+              0.2260264404090535,
+              0.23233055396365987,
+              -1.7427294630075605,
+              -0.701658230218301,
+              1.001906353907358
+            ],
+            [
+              1.626296853374709,
+              -0.42972518571749774,
+              -0.3809714889034489,
+              -0.42192811073150854,
+              -0.3936720680222539,
+              0.0,
+              1.4300104204117097,
+              0.051071800728977323
+            ],
+            [
+              23.838542471092467,
+              -15.452966870346023,
+              -3.6612449263216265,
+              -2.6468276974599485,
+              -2.077502976964869,
+              0.0,
+              12.295503903729214,
+              -7.159247202460558
+            ],
+            [
+              14.360949005758455,
+              -16.94280263139916,
+              -0.6019460618046732,
+              1.3557248839596867,
+              1.828074803485694,
+              0.0,
+              0.18065123699982855,
+              -10.90731430694933
+            ]
+          ],
+          "numpy_reference": [
+            0.826124020382447,
+            0.4986460188174403,
+            2.1275442557262263,
+            3.055854518315822
+          ],
+          "normalization": {
+            "survival_slope": 2.1275442557262263,
+            "discounted_deficit_slope": 4.266642418547302,
+            "c_integral": 3.0558545183158223,
+            "k": 0.4986460188174402,
+            "one_minus_k": 0.5013539811825598,
+            "positive_integral_relative_residual": 0.0,
+            "entry_max_relative_mass_jump": 8.911500344912584e-15,
+            "minimum_sample_slope_difference": 0.00048122292424768176,
+            "evaluated": true
+          },
+          "translation_residual": [
+            0.0,
+            0.0,
+            0.0,
+            1.3322676295501878e-15
+          ],
+          "unallocated_mass": 1.326716514427062e-14,
+          "numpy_check": {
+            "passed": true,
+            "maximum_absolute_error": 4.440892098500626e-16,
+            "maximum_scaled_error": 2.220446049250313e-16
+          },
+          "accepted": true,
+          "passed": true
+        },
+        {
+          "profile": {
+            "nodes": 384,
+            "time_nodes": 64
+          },
+          "observables": [
+            0.826124020382504,
+            0.498646018817465,
+            2.127544255726415,
+            3.055854518315789
+          ],
+          "gradients": [
+            [
+              1.162626711727648,
+              -0.023579443184901905,
+              0.1453251998520666,
+              0.22602644055401933,
+              0.2323305540586209,
+              -1.742729463007453,
+              -0.7016582302182294,
+              1.0019063539071644
+            ],
+            [
+              1.626296855279898,
+              -0.4297251882856472,
+              -0.3809714885904526,
+              -0.4219281105200348,
+              -0.39367206788376335,
+              0.0,
+              1.4300104204117432,
+              0.051071800728918926
+            ],
+            [
+              23.83854247109436,
+              -15.452966870347206,
+              -3.6612449263219053,
+              -2.6468276974601594,
+              -2.0775029769650897,
+              0.0,
+              12.295503903730264,
+              -7.159247202461691
+            ],
+            [
+              14.360948982469894,
+              -16.942802600006914,
+              -0.6019460656305178,
+              1.355724881374757,
+              1.8280748017927788,
+              0.0,
+              0.1806512369993596,
+              -10.90731430694922
+            ]
+          ],
+          "numpy_reference": [
+            0.8261240203825038,
+            0.498646018817465,
+            2.1275442557264146,
+            3.0558545183157895
+          ],
+          "normalization": {
+            "survival_slope": 2.127544255726415,
+            "discounted_deficit_slope": 4.266642418547468,
+            "c_integral": 3.055854518315789,
+            "k": 0.498646018817465,
+            "one_minus_k": 0.5013539811825349,
+            "positive_integral_relative_residual": 2.0816800016779843e-16,
+            "entry_max_relative_mass_jump": 3.697732991037989e-14,
+            "minimum_sample_slope_difference": 0.0001221976995924301,
+            "evaluated": true
+          },
+          "translation_residual": [
+            0.0,
+            0.0,
+            0.0,
+            -1.3322676295501878e-15
+          ],
+          "unallocated_mass": -4.263256414560601e-14,
+          "numpy_check": {
+            "passed": true,
+            "maximum_absolute_error": 4.440892098500626e-16,
+            "maximum_scaled_error": 2.220446049250313e-16
+          },
+          "accepted": true,
+          "passed": true
+        }
+      ],
+      "value_refinement": {
+        "passed": true,
+        "maximum_absolute_error": 1.887379141862766e-13,
+        "maximum_scaled_error": 8.871162782079715e-14
+      },
+      "gradient_refinement": {
+        "passed": true,
+        "maximum_absolute_error": 3.139224702408683e-08,
+        "maximum_scaled_error": 3.825844530069844e-09
+      },
+      "checks": {
+        "both_grids": true,
+        "values_refined": true,
+        "gradients_refined": true
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "name": "ramp_down",
+        "boundary": [
+          0,
+          -0.0125,
+          -0.03,
+          -0.055,
+          -0.08
+        ],
+        "initial": 0.21,
+        "drift": 0.03,
+        "sigma": 0.28,
+        "discount": 0.7,
+        "provenance": "Previously frozen NumPy smooth-risk path, new Torch derivative qualification."
+      },
+      "attempts": [
+        {
+          "profile": {
+            "nodes": 192,
+            "time_nodes": 32
+          },
+          "observables": [
+            0.6552406187930357,
+            0.6194813442540196,
+            3.4187458398646164,
+            2.999967134693454
+          ],
+          "gradients": [
+            [
+              1.4381792483234237,
+              -0.09801097805444625,
+              0.22351209904269487,
+              0.3603798840656133,
+              0.3341341644799717,
+              -2.2581944178572573,
+              -1.0406370505521345,
+              1.990970684979247
+            ],
+            [
+              1.5072982462928817,
+              -0.4516273593685669,
+              -0.3771477507304065,
+              -0.3752953307345504,
+              -0.30322780545935785,
+              0.0,
+              1.2371848428233638,
+              -0.35348138366383175
+            ],
+            [
+              34.97062172172181,
+              -24.226291080024243,
+              -5.235396897662022,
+              -3.314977277932268,
+              -2.1939564661032795,
+              0.0,
+              16.354616260094016,
+              -16.88255407382918
+            ],
+            [
+              11.50412302792065,
+              -15.511015919539929,
+              0.20571982130497712,
+              1.8673229541318634,
+              1.933850116182437,
+              0.0,
+              -1.3938933483349536,
+              -10.315913095809432
+            ]
+          ],
+          "numpy_reference": [
+            0.6552406187930357,
+            0.6194813442540197,
+            3.4187458398646156,
+            2.9999671346934544
+          ],
+          "normalization": {
+            "survival_slope": 3.4187458398646164,
+            "discounted_deficit_slope": 5.518722834150035,
+            "c_integral": 2.999967134693454,
+            "k": 0.6194813442540196,
+            "one_minus_k": 0.3805186557459803,
+            "positive_integral_relative_residual": 3.2187824842517857e-16,
+            "entry_max_relative_mass_jump": 9.207582062641393e-15,
+            "minimum_sample_slope_difference": 0.0004512667606610954,
+            "evaluated": true
+          },
+          "translation_residual": [
+            0.0,
+            0.0,
+            0.0,
+            -8.881784197001252e-16
+          ],
+          "unallocated_mass": 1.8984813721090177e-14,
+          "numpy_check": {
+            "passed": true,
+            "maximum_absolute_error": 8.881784197001252e-16,
+            "maximum_scaled_error": 2.597965632143329e-16
+          },
+          "accepted": true,
+          "passed": true
+        },
+        {
+          "profile": {
+            "nodes": 384,
+            "time_nodes": 64
+          },
+          "observables": [
+            0.6552406187930984,
+            0.6194813442540466,
+            3.418745839864912,
+            2.999967134693371
+          ],
+          "gradients": [
+            [
+              1.4381792500082882,
+              -0.09801098033403577,
+              0.22351209932991922,
+              0.36037988425480433,
+              0.3341341645983564,
+              -2.2581944178573323,
+              -1.0406370505520977,
+              1.990970684979147
+            ],
+            [
+              1.5072982481044814,
+              -0.45162736181984076,
+              -0.3771477504214552,
+              -0.37529533053110053,
+              -0.30322780533208493,
+              0.0,
+              1.23718484282338,
+              -0.3534813836638946
+            ],
+            [
+              34.97062172172449,
+              -24.22629108002604,
+              -5.235396897662408,
+              -3.314977277932529,
+              -2.1939564661035136,
+              0.0,
+              16.35461626009536,
+              -16.882554073831365
+            ],
+            [
+              11.504123004864013,
+              -15.511015888342714,
+              0.20571981737326128,
+              1.8673229515427416,
+              1.9338501145626976,
+              0.0,
+              -1.3938933483356106,
+              -10.315913095808849
+            ]
+          ],
+          "numpy_reference": [
+            0.6552406187930985,
+            0.6194813442540468,
+            3.418745839864913,
+            2.9999671346933696
+          ],
+          "normalization": {
+            "survival_slope": 3.418745839864912,
+            "discounted_deficit_slope": 5.518722834150272,
+            "c_integral": 2.999967134693371,
+            "k": 0.6194813442540466,
+            "one_minus_k": 0.3805186557459534,
+            "positive_integral_relative_residual": 1.6093912421258238e-16,
+            "entry_max_relative_mass_jump": 3.525120894536001e-14,
+            "minimum_sample_slope_difference": 0.00011458970863342799,
+            "evaluated": true
+          },
+          "translation_residual": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "unallocated_mass": -4.551914400963142e-14,
+          "numpy_check": {
+            "passed": true,
+            "maximum_absolute_error": 1.3322676295501878e-15,
+            "maximum_scaled_error": 4.440940749460445e-16
+          },
+          "accepted": true,
+          "passed": true
+        }
+      ],
+      "value_refinement": {
+        "passed": true,
+        "maximum_absolute_error": 2.957634137601417e-13,
+        "maximum_scaled_error": 8.651225555036535e-14
+      },
+      "gradient_refinement": {
+        "passed": true,
+        "maximum_absolute_error": 3.1197215477618556e-08,
+        "maximum_scaled_error": 3.931715841787309e-09
+      },
+      "checks": {
+        "both_grids": true,
+        "values_refined": true,
+        "gradients_refined": true
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "name": "hump",
+        "boundary": [
+          0,
+          0.04,
+          0.075,
+          0.025,
+          -0.02
+        ],
+        "initial": 0.255,
+        "drift": 0.03,
+        "sigma": 0.28,
+        "discount": 0.7,
+        "provenance": "Previously frozen NumPy smooth-risk path, new Torch derivative qualification."
+      },
+      "attempts": [
+        {
+          "profile": {
+            "nodes": 192,
+            "time_nodes": 32
+          },
+          "observables": [
+            0.6332035607417152,
+            0.49104919163208327,
+            1.6662005520637333,
+            2.4670618758097795
+          ],
+          "gradients": [
+            [
+              1.1061553053832978,
+              -0.05332609897528562,
+              0.3887231976539414,
+              0.38360702352285436,
+              0.2758236776756936,
+              -2.1009831052605015,
+              -1.0831880040047932,
+              1.9183979787927732
+            ],
+            [
+              1.9163396067923943,
+              -0.6894118416250232,
+              -0.6023513896621484,
+              -0.3827934088209014,
+              -0.24178296668432128,
+              0.0,
+              1.3416892906014504,
+              0.13298687520875552
+            ],
+            [
+              20.150832547913065,
+              -13.430906901010239,
+              -3.862458557675593,
+              -1.8466429974422114,
+              -1.0108240917850229,
+              0.0,
+              9.323827703900385,
+              -3.9037325793368733
+            ],
+            [
+              10.919378919997769,
+              -13.081021034865445,
+              0.2271041522598065,
+              1.0444768541550968,
+              0.890061108452774,
+              0.0,
+              0.5609704542654326,
+              -7.092834495169365
+            ]
+          ],
+          "numpy_reference": [
+            0.633203560741715,
+            0.49104919163208316,
+            1.666200552063733,
+            2.4670618758097795
+          ],
+          "normalization": {
+            "survival_slope": 1.6662005520637333,
+            "discounted_deficit_slope": 3.393143865130579,
+            "c_integral": 2.4670618758097795,
+            "k": 0.49104919163208327,
+            "one_minus_k": 0.5089508083679167,
+            "positive_integral_relative_residual": 0.0,
+            "entry_max_relative_mass_jump": 9.289448811496058e-15,
+            "minimum_sample_slope_difference": 0.00019358089001686452,
+            "evaluated": true
+          },
+          "translation_residual": [
+            0.0,
+            2.7755575615628914e-17,
+            -8.881784197001252e-16,
+            5.551115123125783e-16
+          ],
+          "unallocated_mass": 1.7430501486614958e-14,
+          "numpy_check": {
+            "passed": true,
+            "maximum_absolute_error": 2.220446049250313e-16,
+            "maximum_scaled_error": 2.220446049250313e-16
+          },
+          "accepted": true,
+          "passed": true
+        },
+        {
+          "profile": {
+            "nodes": 384,
+            "time_nodes": 64
+          },
+          "observables": [
+            0.6332035606935219,
+            0.4910491915468393,
+            1.6662005520638896,
+            2.4670618766514893
+          ],
+          "gradients": [
+            [
+              1.1061553062145209,
+              -0.05332610038337926,
+              0.3887231978743177,
+              0.3836070237637801,
+              0.27582367773080996,
+              -2.1009831052000494,
+              -1.0831880041382,
+              1.91839797887645
+            ],
+            [
+              1.9163396088817872,
+              -0.689411844439987,
+              -0.6023513894448579,
+              -0.3827934084218526,
+              -0.2417829665750897,
+              0.0,
+              1.341689290561093,
+              0.13298687552911836
+            ],
+            [
+              20.150832547914774,
+              -13.430906901011353,
+              -3.8624585576759083,
+              -1.8466429974423741,
+              -1.010824091785139,
+              0.0,
+              9.323827703901216,
+              -3.903732579337696
+            ],
+            [
+              10.919378902982206,
+              -13.081021011498988,
+              0.22710415022870234,
+              1.0444768505953634,
+              0.8900611076927155,
+              0.0,
+              0.5609704547742806,
+              -7.092834500760413
+            ]
+          ],
+          "numpy_reference": [
+            0.6332035606935219,
+            0.4910491915468393,
+            1.6662005520638896,
+            2.4670618766514893
+          ],
+          "normalization": {
+            "survival_slope": 1.6662005520638896,
+            "discounted_deficit_slope": 3.393143865719932,
+            "c_integral": 2.4670618766514893,
+            "k": 0.4910491915468393,
+            "one_minus_k": 0.5089508084531608,
+            "positive_integral_relative_residual": 1.3087839108049108e-16,
+            "entry_max_relative_mass_jump": 3.854379087026505e-14,
+            "minimum_sample_slope_difference": 4.915389150350613e-05,
+            "evaluated": true
+          },
+          "translation_residual": [
+            0.0,
+            0.0,
+            0.0,
+            -5.551115123125783e-16
+          ],
+          "unallocated_mass": -4.629630012686903e-14,
+          "numpy_check": {
+            "passed": true,
+            "maximum_absolute_error": 0.0,
+            "maximum_scaled_error": 0.0
+          },
+          "accepted": true,
+          "passed": true
+        }
+      ],
+      "value_refinement": {
+        "passed": true,
+        "maximum_absolute_error": 8.417098129598344e-10,
+        "maximum_scaled_error": 3.41179044160123e-10
+      },
+      "gradient_refinement": {
+        "passed": true,
+        "maximum_absolute_error": 2.3366457213569447e-08,
+        "maximum_scaled_error": 3.408149634825811e-09
+      },
+      "finite_difference_check": {
+        "passed": true,
+        "maximum_absolute_error": 3.0306501752619397e-10,
+        "maximum_scaled_error": 3.0306501752619397e-10
+      },
+      "finite_difference_stencil": [
+        {
+          "coordinate": 0,
+          "plus": [
+            0.6332046668993185,
+            0.49105110796868207,
+            1.6662207029923999,
+            2.467072795205755
+          ],
+          "minus": [
+            0.6332024545887082,
+            0.4910472752894685,
+            1.6661804013273038,
+            2.467050956447915
+          ],
+          "derivative": [
+            1.1061553051860962,
+            1.9163396067778393,
+            20.150832548027076,
+            10.919378919949096
+          ]
+        },
+        {
+          "coordinate": 1,
+          "plus": [
+            0.6332035074162286,
+            0.49104850221602214,
+            1.66618712118568,
+            2.4670487948278073
+          ],
+          "minus": [
+            0.6332036140684265,
+            0.4910498810397055,
+            1.6662139829994822,
+            2.467074956869877
+          ],
+          "derivative": [
+            -0.05332609898101026,
+            -0.6894118416700401,
+            -13.430906901090722,
+            -13.081021034810902
+          ]
+        },
+        {
+          "coordinate": 2,
+          "plus": [
+            0.6332039494661559,
+            0.4910485892789376,
+            1.6661966895995493,
+            2.467062102916446
+          ],
+          "minus": [
+            0.6332031720197605,
+            0.49104979398171683,
+            1.6662044145166643,
+            2.4670616487081416
+          ],
+          "derivative": [
+            0.388723197686236,
+            -0.602351389628053,
+            -3.862458557546411,
+            0.22710415215065893
+          ]
+        },
+        {
+          "coordinate": 3,
+          "plus": [
+            0.63320394434943,
+            0.49104880883781904,
+            1.6661987054173597,
+            2.4670629202888366
+          ],
+          "minus": [
+            0.633203177135383,
+            0.49104957442463676,
+            1.666202398703355,
+            2.467060831335128
+          ],
+          "derivative": [
+            0.3836070234797262,
+            -0.3827934088596052,
+            -1.846642997627157,
+            1.0444768543393934
+          ]
+        },
+        {
+          "coordinate": 4,
+          "plus": [
+            0.633203836565938,
+            0.49104894984855607,
+            1.6661995412374258,
+            2.467062765872867
+          ],
+          "minus": [
+            0.6332032849185827,
+            0.4910494334144893,
+            1.666201562885609,
+            2.467060985750651
+          ],
+          "derivative": [
+            0.2758236776756462,
+            -0.24178296662014098,
+            -1.010824091651763,
+            0.890061108149709
+          ]
+        },
+        {
+          "coordinate": 5,
+          "plus": [
+            0.6332014597587683,
+            0.49104919163208316,
+            1.666200552063733,
+            2.4670618758097795
+          ],
+          "minus": [
+            0.6332056617249784,
+            0.49104919163208316,
+            1.666200552063733,
+            2.4670618758097795
+          ],
+          "derivative": [
+            -2.1009831050466943,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "coordinate": 6,
+          "plus": [
+            0.6332024775533962,
+            0.4910505333206519,
+            1.666209875908716,
+            2.4670624367750182
+          ],
+          "minus": [
+            0.6332046439294039,
+            0.4910478499420706,
+            1.6661912282533078,
+            2.46706131483411
+          ],
+          "derivative": [
+            -1.083188003847546,
+            1.34168929064038,
+            9.323827704132981,
+            0.5609704540887606
+          ]
+        },
+        {
+          "coordinate": 7,
+          "plus": [
+            0.6332054791327661,
+            0.49104932461829065,
+            1.6661966483381467,
+            2.4670547829956617
+          ],
+          "minus": [
+            0.6332016423368086,
+            0.49104905864454024,
+            1.6662044558033053,
+            2.467068968664652
+          ],
+          "derivative": [
+            1.9183979787507077,
+            0.13298687520646446,
+            -3.9037325793023214,
+            -7.092834495070477
+          ]
+        }
+      ],
+      "checks": {
+        "both_grids": true,
+        "values_refined": true,
+        "gradients_refined": true,
+        "finite_difference": true
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "name": "alternating",
+        "boundary": [
+          0,
+          -0.025,
+          0.045,
+          -0.035,
+          0.03
+        ],
+        "initial": 0.3,
+        "drift": 0.03,
+        "sigma": 0.28,
+        "discount": 0.7,
+        "provenance": "Previously frozen NumPy smooth-risk path, new Torch derivative qualification."
+      },
+      "attempts": [
+        {
+          "profile": {
+            "nodes": 192,
+            "time_nodes": 32
+          },
+          "observables": [
+            0.5358322673258598,
+            0.5442662762587734,
+            2.9181508468206117,
+            3.4906751919870542
+          ],
+          "gradients": [
+            [
+              1.0459449372661098,
+              -0.08591769727303278,
+              0.21157150725294277,
+              0.30270375605003313,
+              0.4874451697106167,
+              -1.9617476730066696,
+              -1.2183498832255304,
+              2.176347908967803
+            ],
+            [
+              1.5330056182050313,
+              -0.2791729516645387,
+              -0.5345173984634305,
+              -0.32037500129506413,
+              -0.398940266781998,
+              0.0,
+              1.3812206052699603,
+              -0.08431277164546047
+            ],
+            [
+              30.54933299238855,
+              -18.81452473280001,
+              -6.37655830421575,
+              -2.6625816832048033,
+              -2.695668272167987,
+              0.0,
+              15.771475252723516,
+              -12.810833606356324
+            ],
+            [
+              14.968939736725291,
+              -18.57702344990614,
+              -0.10533611334381243,
+              1.3236742131632533,
+              2.389745613361406,
+              0.0,
+              -0.5721770853750068,
+              -14.137711112546786
+            ]
+          ],
+          "numpy_reference": [
+            0.5358322673258598,
+            0.5442662762587734,
+            2.9181508468206117,
+            3.4906751919870542
+          ],
+          "normalization": {
+            "survival_slope": 2.9181508468206117,
+            "discounted_deficit_slope": 5.3616234812115495,
+            "c_integral": 3.4906751919870542,
+            "k": 0.5442662762587734,
+            "one_minus_k": 0.45573372374122656,
+            "positive_integral_relative_residual": 0.0,
+            "entry_max_relative_mass_jump": 9.289083233448158e-15,
+            "minimum_sample_slope_difference": 0.0007493367435555953,
+            "evaluated": true
+          },
+          "translation_residual": [
+            2.220446049250313e-16,
+            0.0,
+            0.0,
+            -1.3322676295501878e-15
+          ],
+          "unallocated_mass": 2.2537527399890678e-14,
+          "numpy_check": {
+            "passed": true,
+            "maximum_absolute_error": 0.0,
+            "maximum_scaled_error": 0.0
+          },
+          "accepted": true,
+          "passed": true
+        },
+        {
+          "profile": {
+            "nodes": 384,
+            "time_nodes": 64
+          },
+          "observables": [
+            0.5358322673212248,
+            0.5442662762519195,
+            2.918150846820864,
+            3.4906751920838106
+          ],
+          "gradients": [
+            [
+              1.0459449375206307,
+              -0.08591769711544395,
+              0.21157150629280602,
+              0.30270375653043297,
+              0.48744516976676644,
+              -1.9617476729951921,
+              -1.2183498833071253,
+              2.1763479091865467
+            ],
+            [
+              1.5330056186244134,
+              -0.2791729514448431,
+              -0.5345173998882229,
+              -0.3203750005928723,
+              -0.3989402666984751,
+              0.0,
+              1.3812206051638642,
+              -0.08431277130672443
+            ],
+            [
+              30.549332992390895,
+              -18.814524732801402,
+              -6.376558304216203,
+              -2.6625816832050284,
+              -2.695668272168261,
+              0.0,
+              15.771475252724823,
+              -12.810833606358052
+            ],
+            [
+              14.968939731290654,
+              -18.577023453522166,
+              -0.10533609331390448,
+              1.3236742033069704,
+              2.3897456122384453,
+              0.0,
+              -0.5721770838502962,
+              -14.137711117709351
+            ]
+          ],
+          "numpy_reference": [
+            0.5358322673212246,
+            0.5442662762519195,
+            2.918150846820863,
+            3.4906751920838115
+          ],
+          "normalization": {
+            "survival_slope": 2.918150846820864,
+            "discounted_deficit_slope": 5.361623481279532,
+            "c_integral": 3.4906751920838106,
+            "k": 0.5442662762519195,
+            "one_minus_k": 0.4557337237480804,
+            "positive_integral_relative_residual": 0.0,
+            "entry_max_relative_mass_jump": 3.441443685360507e-14,
+            "minimum_sample_slope_difference": 0.00019030364811900569,
+            "evaluated": true
+          },
+          "translation_residual": [
+            -2.220446049250313e-16,
+            0.0,
+            0.0,
+            -1.3322676295501878e-15
+          ],
+          "unallocated_mass": -4.263256414560601e-14,
+          "numpy_check": {
+            "passed": true,
+            "maximum_absolute_error": 8.881784197001252e-16,
+            "maximum_scaled_error": 3.0436343640964903e-16
+          },
+          "accepted": true,
+          "passed": true
+        }
+      ],
+      "value_refinement": {
+        "passed": true,
+        "maximum_absolute_error": 9.675638068529224e-11,
+        "maximum_scaled_error": 2.7718528754757065e-11
+      },
+      "gradient_refinement": {
+        "passed": true,
+        "maximum_absolute_error": 2.0029907954466353e-08,
+        "maximum_scaled_error": 2.0029907954466353e-08
+      },
+      "finite_difference_check": {
+        "passed": true,
+        "maximum_absolute_error": 3.8888359199518163e-10,
+        "maximum_scaled_error": 2.655986541810762e-10
+      },
+      "finite_difference_stencil": [
+        {
+          "coordinate": 0,
+          "plus": [
+            0.5358333132725632,
+            0.5442678092618731,
+            2.918181396273415,
+            3.490690160940465
+          ],
+          "minus": [
+            0.5358312213826888,
+            0.5442647432506367,
+            2.91812029760743,
+            3.490660223060991
+          ],
+          "derivative": [
+            1.0459449372168805,
+            1.5330056182261131,
+            30.5493329926243,
+            14.968939736847986
+          ]
+        },
+        {
+          "coordinate": 1,
+          "plus": [
+            0.5358321814072797,
+            0.5442659970831026,
+            2.918132032320524,
+            3.4906566150080356
+          ],
+          "minus": [
+            0.5358323532426743,
+            0.5442665554290061,
+            2.91816966136999,
+            3.4906937690549347
+          ],
+          "derivative": [
+            -0.08591769729004994,
+            -0.27917295175594603,
+            -18.81452473306844,
+            -18.57702344953971
+          ]
+        },
+        {
+          "coordinate": 2,
+          "plus": [
+            0.5358324788985558,
+            0.5442657417395268,
+            2.9181444702519554,
+            3.490675086655517
+          ],
+          "minus": [
+            0.5358320557555413,
+            0.5442668107743237,
+            2.9181572233685635,
+            3.490675297327744
+          ],
+          "derivative": [
+            0.21157150725814589,
+            -0.5345173984538931,
+            -6.376558304044266,
+            -0.10533611360941109
+          ]
+        },
+        {
+          "coordinate": 3,
+          "plus": [
+            0.5358325700303065,
+            0.5442659558829729,
+            2.9181481842335564,
+            3.490676515664629
+          ],
+          "minus": [
+            0.5358319646227943,
+            0.5442665966329754,
+            2.918153509396922,
+            3.490673868316203
+          ],
+          "derivative": [
+            0.302703756116518,
+            -0.32037500125037255,
+            -2.6625816829106697,
+            1.323674212905246
+          ]
+        },
+        {
+          "coordinate": 4,
+          "plus": [
+            0.5358327547716799,
+            0.5442658773177437,
+            2.918148151147713,
+            3.490677581736799
+          ],
+          "minus": [
+            0.5358317798813406,
+            0.5442666751982773,
+            2.9181535424842573,
+            3.4906728022455726
+          ],
+          "derivative": [
+            0.4874451696723625,
+            -0.3989402668214126,
+            -2.695668272156837,
+            2.3897456131738437
+          ]
+        },
+        {
+          "coordinate": 5,
+          "plus": [
+            0.5358303055793834,
+            0.5442662762587734,
+            2.9181508468206117,
+            3.4906751919870542
+          ],
+          "minus": [
+            0.5358342290747292,
+            0.5442662762587734,
+            2.9181508468206117,
+            3.4906751919870542
+          ],
+          "derivative": [
+            -1.9617476729183458,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "coordinate": 6,
+          "plus": [
+            0.5358310489759583,
+            0.5442676574783761,
+            2.91816661832186,
+            3.4906746197994485
+          ],
+          "minus": [
+            0.5358334856757246,
+            0.5442648950371656,
+            2.918135075371354,
+            3.490675764153619
+          ],
+          "derivative": [
+            -1.218349883147507,
+            1.3812206052787879,
+            15.7714752531124,
+            -0.5721770852673558
+          ]
+        },
+        {
+          "coordinate": 7,
+          "plus": [
+            0.535834443667209,
+            0.5442661919462041,
+            2.9181380360411886,
+            3.4906610543328824
+          ],
+          "minus": [
+            0.5358300909713912,
+            0.5442663605717474,
+            2.918163657708401,
+            3.490689329755108
+          ],
+          "derivative": [
+            2.176347908888765,
+            -0.0843127716532166,
+            -12.810833606158312,
+            -14.137711112693907
+          ]
+        }
+      ],
+      "checks": {
+        "both_grids": true,
+        "values_refined": true,
+        "gradients_refined": true,
+        "finite_difference": true
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "name": "fresh_00",
+        "boundary": [
+          -0.04532855856215166,
+          -0.05873739277928064,
+          -0.02460209889225161,
+          0.0002874447786779394,
+          -0.024472180811650618
+        ],
+        "initial": 0.165247351770053,
+        "drift": -0.03613732135468548,
+        "sigma": 0.2307126302800874,
+        "discount": 0.15,
+        "provenance": "New fixed input generated before formal qualification by Python random.Random(184218)."
+      },
+      "attempts": [
+        {
+          "profile": {
+            "nodes": 192,
+            "time_nodes": 32
+          },
+          "observables": [
+            0.7404035504939697,
+            0.7398531299251403,
+            2.0137718691994637,
+            4.72054454798839
+          ],
+          "gradients": [
+            [
+              1.1290443902141731,
+              -0.05385398621859694,
+              0.13358048362192287,
+              0.4033577220118695,
+              0.4048739416883085,
+              -2.017002551317677,
+              -1.1581765945328546,
+              1.5280663543749333
+            ],
+            [
+              1.3782473831327617,
+              -0.16322884515664016,
+              -0.33084750879624436,
+              -0.48360026018086816,
+              -0.40057076899900906,
+              0.0,
+              1.4121892331642762,
+              0.3732595454779304
+            ],
+            [
+              28.043855888710844,
+              -16.31332566015464,
+              -4.862597796491496,
+              -4.120465314513294,
+              -2.747467117551417,
+              0.0,
+              15.924349326980447,
+              -5.682417166274444
+            ],
+            [
+              31.935471662712516,
+              -34.23720596640958,
+              -3.284175517726534,
+              2.2019048639399372,
+              3.384004957483664,
+              0.0,
+              2.6933035199305224,
+              -22.474918861896487
+            ]
+          ],
+          "numpy_reference": [
+            0.7404035504939693,
+            0.7398531299251402,
+            2.013771869199463,
+            4.72054454798839
+          ],
+          "normalization": {
+            "survival_slope": 2.0137718691994637,
+            "discounted_deficit_slope": 2.7218535513977224,
+            "c_integral": 4.72054454798839,
+            "k": 0.7398531299251403,
+            "one_minus_k": 0.2601468700748596,
+            "positive_integral_relative_residual": 1.6315690813784397e-16,
+            "entry_max_relative_mass_jump": 7.845800092430168e-15,
+            "minimum_sample_slope_difference": 0.00048578951193212205,
+            "evaluated": true
+          },
+          "translation_residual": [
+            0.0,
+            0.0,
+            -1.7763568394002505e-15,
+            0.0
+          ],
+          "unallocated_mass": 1.6264767310758543e-14,
+          "numpy_check": {
+            "passed": true,
+            "maximum_absolute_error": 8.881784197001252e-16,
+            "maximum_scaled_error": 4.410521535655396e-16
+          },
+          "accepted": true,
+          "passed": true
+        },
+        {
+          "profile": {
+            "nodes": 384,
+            "time_nodes": 64
+          },
+          "observables": [
+            0.7404035505203317,
+            0.7398531299573523,
+            2.013771869199675,
+            4.720544547198854
+          ],
+          "gradients": [
+            [
+              1.1290443912408699,
+              -0.05385398716265655,
+              0.13358048329311223,
+              0.40335772211274085,
+              0.404873941844954,
+              -2.0170025513290204,
+              -1.1581765944611446,
+              1.5280663543368773
+            ],
+            [
+              1.3782473840543354,
+              -0.16322884623323297,
+              -0.3308475090915528,
+              -0.48360025996965916,
+              -0.4005707687598905,
+              0.0,
+              1.41218923299569,
+              0.3732595453520299
+            ],
+            [
+              28.043855888713473,
+              -16.313325660156128,
+              -4.862597796491908,
+              -4.120465314513664,
+              -2.747467117551773,
+              0.0,
+              15.924349326982043,
+              -5.682417166275915
+            ],
+            [
+              31.935471632053986,
+              -34.2372059339567,
+              -3.284175509282807,
+              2.2019048593439075,
+              3.384004951841613,
+              0.0,
+              2.6933035208339797,
+              -22.4749188557866
+            ]
+          ],
+          "numpy_reference": [
+            0.7404035505203311,
+            0.7398531299573522,
+            2.013771869199674,
+            4.720544547198855
+          ],
+          "normalization": {
+            "survival_slope": 2.013771869199675,
+            "discounted_deficit_slope": 2.7218535512795032,
+            "c_integral": 4.720544547198854,
+            "k": 0.7398531299573523,
+            "one_minus_k": 0.2601468700426477,
+            "positive_integral_relative_residual": 0.0,
+            "entry_max_relative_mass_jump": 4.16501857035159e-14,
+            "minimum_sample_slope_difference": 0.00012334890695298029,
+            "evaluated": true
+          },
+          "translation_residual": [
+            0.0,
+            0.0,
+            0.0,
+            -2.6645352591003757e-15
+          ],
+          "unallocated_mass": -5.573319583618286e-14,
+          "numpy_check": {
+            "passed": true,
+            "maximum_absolute_error": 1.7763568394002505e-15,
+            "maximum_scaled_error": 5.551115123125783e-16
+          },
+          "accepted": true,
+          "passed": true
+        }
+      ],
+      "value_refinement": {
+        "passed": true,
+        "maximum_absolute_error": 7.895364362298096e-10,
+        "maximum_scaled_error": 1.6725537241213335e-10
+      },
+      "gradient_refinement": {
+        "passed": true,
+        "maximum_absolute_error": 3.245288127118329e-08,
+        "maximum_scaled_error": 2.57103404706057e-09
+      },
+      "finite_difference_check": {
+        "passed": true,
+        "maximum_absolute_error": 5.286544535465509e-10,
+        "maximum_scaled_error": 2.1901092051024307e-10
+      },
+      "finite_difference_stencil": [
+        {
+          "coordinate": 0,
+          "plus": [
+            0.7404046795399325,
+            0.7398545081673127,
+            2.0137999132089313,
+            4.720576483540092
+          ],
+          "minus": [
+            0.7404024214511523,
+            0.7398517516725464,
+            2.013743825497153,
+            4.7205126125967665
+          ],
+          "derivative": [
+            1.129044390091316,
+            1.3782473831658315,
+            28.043855889059444,
+            31.93547166269184
+          ]
+        },
+        {
+          "coordinate": 1,
+          "plus": [
+            0.740403496638868,
+            0.7398529666933296,
+            2.0137555559016245,
+            4.720510310888828
+          ],
+          "minus": [
+            0.7404036043468403,
+            0.7398532931510199,
+            2.0137881825529447,
+            4.720578785300761
+          ],
+          "derivative": [
+            -0.053853986159424494,
+            -0.1632288451625108,
+            -16.31332566010002,
+            -34.237205966292095
+          ]
+        },
+        {
+          "coordinate": 2,
+          "plus": [
+            0.7404036840753673,
+            0.7398527990757277,
+            2.013767006590902,
+            4.720541263818367
+          ],
+          "minus": [
+            0.7404034169143996,
+            0.7398534607707453,
+            2.013776731786495,
+            4.7205478321694025
+          ],
+          "derivative": [
+            0.1335804838409338,
+            -0.3308475088337204,
+            -4.862597796417845,
+            -3.28417551775928
+          ]
+        },
+        {
+          "coordinate": 3,
+          "plus": [
+            0.7404039538525095,
+            0.7398526463233223,
+            2.0137677487274717,
+            4.720546749899295
+          ],
+          "minus": [
+            0.7404031471370656,
+            0.7398536135238425,
+            2.0137759896581002,
+            4.720542346089568
+          ],
+          "derivative": [
+            0.40335772194532993,
+            -0.48360026011495805,
+            -4.12046531428345,
+            2.201904863774473
+          ]
+        },
+        {
+          "coordinate": 4,
+          "plus": [
+            0.7404039553684906,
+            0.7398527293532893,
+            2.0137691217272122,
+            4.72054793199977
+          ],
+          "minus": [
+            0.7404031456206069,
+            0.7398535304948272,
+            2.013774616661447,
+            4.720541163989855
+          ],
+          "derivative": [
+            0.4048739418172076,
+            -0.40057076894362,
+            -2.7474671173699505,
+            3.3840049571409736
+          ]
+        },
+        {
+          "coordinate": 5,
+          "plus": [
+            0.7404015334898159,
+            0.7398531299251402,
+            2.013771869199463,
+            4.72054454798839
+          ],
+          "minus": [
+            0.7404055674949189,
+            0.7398531299251402,
+            2.013771869199463,
+            4.72054454798839
+          ],
+          "derivative": [
+            -2.017002551535363,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "coordinate": 6,
+          "plus": [
+            0.7404023923162969,
+            0.7398545421109984,
+            2.013787793593017,
+            4.720547241270581
+          ],
+          "minus": [
+            0.7404047086694863,
+            0.7398517177325321,
+            2.0137559448943625,
+            4.720541854663542
+          ],
+          "derivative": [
+            -1.1581765946844236,
+            1.412189233163108,
+            15.924349327178788,
+            2.693303519762935
+          ]
+        },
+        {
+          "coordinate": 7,
+          "plus": [
+            0.7404050785536629,
+            0.739853503182795,
+            2.013766186794342,
+            4.720522073174589
+          ],
+          "minus": [
+            0.7404020224209542,
+            0.739852756663704,
+            2.0137775516286744,
+            4.720567023012314
+          ],
+          "derivative": [
+            1.5280663543393302,
+            0.3732595454941645,
+            -5.682417166141818,
+            -22.47491886242514
+          ]
+        }
+      ],
+      "checks": {
+        "both_grids": true,
+        "values_refined": true,
+        "gradients_refined": true,
+        "finite_difference": true
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "name": "fresh_01",
+        "boundary": [
+          -0.02499154185942879,
+          -0.027163762571526147,
+          -0.009489428966266339,
+          0.020165632163205147,
+          -0.006374876587442513
+        ],
+        "initial": 0.33351991855218827,
+        "drift": 0.04391644667641379,
+        "sigma": 0.30646328773128473,
+        "discount": 0.7,
+        "provenance": "New fixed input generated before formal qualification by Python random.Random(184218)."
+      },
+      "attempts": [
+        {
+          "profile": {
+            "nodes": 192,
+            "time_nodes": 32
+          },
+          "observables": [
+            0.4852621662336003,
+            0.5398272897175409,
+            2.382503326419555,
+            2.9013592041609195
+          ],
+          "gradients": [
+            [
+              0.9074559328753078,
+              -0.13806731327702626,
+              0.13032009236741293,
+              0.4206966417360782,
+              0.3897749637140295,
+              -1.7101803174158021,
+              -1.1300814749533243,
+              2.069332609916457
+            ],
+            [
+              1.4379971124301605,
+              -0.35088599241011087,
+              -0.35823727764122637,
+              -0.424903287257855,
+              -0.30397055512096827,
+              0.0,
+              1.2564103688644532,
+              -0.08333623415073499
+            ],
+            [
+              23.40231954423477,
+              -15.205724827457363,
+              -3.6933386373803794,
+              -2.8092754258188157,
+              -1.6939806535782131,
+              0.0,
+              11.818006403418407,
+              -8.871824819219551
+            ],
+            [
+              11.703673382912424,
+              -14.41900361401306,
+              -0.31361784315976493,
+              1.541602985463216,
+              1.4873450887971855,
+              0.0,
+              -0.28259381668591077,
+              -9.830580586734428
+            ]
+          ],
+          "numpy_reference": [
+            0.4852621662336002,
+            0.539827289717541,
+            2.382503326419555,
+            2.9013592041609186
+          ],
+          "normalization": {
+            "survival_slope": 2.382503326419555,
+            "discounted_deficit_slope": 4.413454769332199,
+            "c_integral": 2.9013592041609195,
+            "k": 0.5398272897175409,
+            "one_minus_k": 0.46017271028245915,
+            "positive_integral_relative_residual": 0.0,
+            "entry_max_relative_mass_jump": 9.117098157775968e-15,
+            "minimum_sample_slope_difference": 0.00036338078116182615,
+            "evaluated": true
+          },
+          "translation_residual": [
+            0.0,
+            0.0,
+            0.0,
+            -4.440892098500626e-16
+          ],
+          "unallocated_mass": 2.4202861936828413e-14,
+          "numpy_check": {
+            "passed": true,
+            "maximum_absolute_error": 8.881784197001252e-16,
+            "maximum_scaled_error": 3.061249425532572e-16
+          },
+          "accepted": true,
+          "passed": true
+        },
+        {
+          "profile": {
+            "nodes": 384,
+            "time_nodes": 64
+          },
+          "observables": [
+            0.48526216624541096,
+            0.539827289736257,
+            2.3825033264197524,
+            2.9013592039425635
+          ],
+          "gradients": [
+            [
+              0.9074559338968651,
+              -0.13806731456976762,
+              0.13032009249498144,
+              0.4206966418228717,
+              0.3897749638011515,
+              -1.710180317446102,
+              -1.1300814749415482,
+              2.0693326099164358
+            ],
+            [
+              1.437997113936616,
+              -0.35088599442763346,
+              -0.35823727740997513,
+              -0.42490328711191183,
+              -0.30397055498709546,
+              0.0,
+              1.2564103688553492,
+              -0.08333623420510816
+            ],
+            [
+              23.40231954423651,
+              -15.205724827458447,
+              -3.693338637380653,
+              -2.8092754258190276,
+              -1.6939806535783815,
+              0.0,
+              11.818006403419345,
+              -8.87182481922069
+            ],
+            [
+              11.70367336433587,
+              -14.419003589339347,
+              -0.3136178458119243,
+              1.5416029836724532,
+              1.4873450871429472,
+              0.0,
+              -0.28259381664642336,
+              -9.830580585354172
+            ]
+          ],
+          "numpy_reference": [
+            0.48526216624541074,
+            0.539827289736257,
+            2.3825033264197524,
+            2.9013592039425626
+          ],
+          "normalization": {
+            "survival_slope": 2.3825033264197524,
+            "discounted_deficit_slope": 4.4134547691795465,
+            "c_integral": 2.9013592039425635,
+            "k": 0.539827289736257,
+            "one_minus_k": 0.46017271026374307,
+            "positive_integral_relative_residual": 0.0,
+            "entry_max_relative_mass_jump": 3.284817545109814e-14,
+            "minimum_sample_slope_difference": 9.226773894432938e-05,
+            "evaluated": true
+          },
+          "translation_residual": [
+            0.0,
+            0.0,
+            0.0,
+            -8.881784197001252e-16
+          ],
+          "unallocated_mass": -4.007905118896815e-14,
+          "numpy_check": {
+            "passed": true,
+            "maximum_absolute_error": 8.881784197001252e-16,
+            "maximum_scaled_error": 3.0612494257629614e-16
+          },
+          "accepted": true,
+          "passed": true
+        }
+      ],
+      "value_refinement": {
+        "passed": true,
+        "maximum_absolute_error": 2.183559999480167e-10,
+        "maximum_scaled_error": 7.525989875755465e-11
+      },
+      "gradient_refinement": {
+        "passed": true,
+        "maximum_absolute_error": 2.467371373882088e-08,
+        "maximum_scaled_error": 2.652159381000274e-09
+      },
+      "checks": {
+        "both_grids": true,
+        "values_refined": true,
+        "gradients_refined": true
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "name": "fresh_02",
+        "boundary": [
+          -0.011867933494113483,
+          -0.0410912342543832,
+          -0.0732783512964558,
+          -0.08120005098528968,
+          -0.09290553242204377
+        ],
+        "initial": 0.42194230756440726,
+        "drift": 0.05977984775301693,
+        "sigma": 0.3425578091884641,
+        "discount": 2.0,
+        "provenance": "New fixed input generated before formal qualification by Python random.Random(184218)."
+      },
+      "attempts": [
+        {
+          "profile": {
+            "nodes": 192,
+            "time_nodes": 32
+          },
+          "observables": [
+            0.3088475969723868,
+            0.45140948013049353,
+            3.3746871846942175,
+            2.050600927248118
+          ],
+          "gradients": [
+            [
+              0.6752702279204517,
+              -0.16902445307047637,
+              0.11749895053190546,
+              0.33428444196595686,
+              0.34394194830907,
+              -1.3019711156569076,
+              -0.9462632605085888,
+              1.9695973764639199
+            ],
+            [
+              1.388530876500237,
+              -0.5109344979030754,
+              -0.33517865735039,
+              -0.3089332256750939,
+              -0.23348449557167777,
+              0.0,
+              1.0422425600432907,
+              -0.403318124269912
+            ],
+            [
+              26.758547933733603,
+              -18.719049590396747,
+              -3.672965409339069,
+              -2.5675204980462834,
+              -1.7990124359515036,
+              0.0,
+              12.586234088575946,
+              -15.24846387895229
+            ],
+            [
+              4.761733139135265,
+              -7.143628808788581,
+              0.5436355115342686,
+              0.9980219185991512,
+              0.8402382395198966,
+              0.0,
+              -0.9824793984143171,
+              -5.925884831309881
+            ]
+          ],
+          "numpy_reference": [
+            0.3088475969723866,
+            0.4514094801304935,
+            3.374687184694217,
+            2.0506009272481185
+          ],
+          "normalization": {
+            "survival_slope": 3.3746871846942175,
+            "discounted_deficit_slope": 7.475889039190454,
+            "c_integral": 2.050600927248118,
+            "k": 0.45140948013049353,
+            "one_minus_k": 0.5485905198695065,
+            "positive_integral_relative_residual": 0.0,
+            "entry_max_relative_mass_jump": 9.534969954362684e-15,
+            "minimum_sample_slope_difference": 0.0004621788987151376,
+            "evaluated": true
+          },
+          "translation_residual": [
+            0.0,
+            0.0,
+            0.0,
+            4.440892098500626e-16
+          ],
+          "unallocated_mass": 2.8199664825478976e-14,
+          "numpy_check": {
+            "passed": true,
+            "maximum_absolute_error": 4.440892098500626e-16,
+            "maximum_scaled_error": 2.1656539990256658e-16
+          },
+          "accepted": true,
+          "passed": true
+        },
+        {
+          "profile": {
+            "nodes": 384,
+            "time_nodes": 64
+          },
+          "observables": [
+            0.3088475969803093,
+            0.4514094801467949,
+            3.3746871846944737,
+            2.0506009271132886
+          ],
+          "gradients": [
+            [
+              0.6752702285999702,
+              -0.16902445404458338,
+              0.11749895076909794,
+              0.334284442032023,
+              0.34394194833013403,
+              -1.3019711156866418,
+              -0.9462632605137528,
+              1.9695973764802148
+            ],
+            [
+              1.3885308778192287,
+              -0.5109344998804762,
+              -0.33517865685077397,
+              -0.30893322554656716,
+              -0.23348449554141132,
+              0.0,
+              1.0422425600480654,
+              -0.403318124316725
+            ],
+            [
+              26.758547933735436,
+              -18.719049590397972,
+              -3.6729654093393336,
+              -2.567520498046468,
+              -1.7990124359516617,
+              0.0,
+              12.586234088576866,
+              -15.248463878953766
+            ],
+            [
+              4.7617331279735655,
+              -7.143628791971754,
+              0.5436355073436538,
+              0.9980219174528904,
+              0.8402382392016439,
+              0.0,
+              -0.9824793983340637,
+              -5.925884830554166
+            ]
+          ],
+          "numpy_reference": [
+            0.30884759698030917,
+            0.4514094801467948,
+            3.374687184694473,
+            2.050600927113289
+          ],
+          "normalization": {
+            "survival_slope": 3.3746871846944737,
+            "discounted_deficit_slope": 7.475889038921051,
+            "c_integral": 2.0506009271132886,
+            "k": 0.4514094801467949,
+            "one_minus_k": 0.5485905198532051,
+            "positive_integral_relative_residual": 0.0,
+            "entry_max_relative_mass_jump": 2.7834629102343077e-14,
+            "minimum_sample_slope_difference": 0.00011736188979183382,
+            "evaluated": true
+          },
+          "translation_residual": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "unallocated_mass": -3.597122599785507e-14,
+          "numpy_check": {
+            "passed": true,
+            "maximum_absolute_error": 8.881784197001252e-16,
+            "maximum_scaled_error": 2.631883700890447e-16
+          },
+          "accepted": true,
+          "passed": true
+        }
+      ],
+      "value_refinement": {
+        "passed": true,
+        "maximum_absolute_error": 1.3482948091336766e-10,
+        "maximum_scaled_error": 6.575120450334158e-11
+      },
+      "gradient_refinement": {
+        "passed": true,
+        "maximum_absolute_error": 1.6816827042021032e-08,
+        "maximum_scaled_error": 4.190614744103982e-09
+      },
+      "checks": {
+        "both_grids": true,
+        "values_refined": true,
+        "gradients_refined": true
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "name": "fresh_03",
+        "boundary": [
+          -0.004155293148533967,
+          -0.006053013577598153,
+          0.0072518864306560585,
+          -0.02430640971381246,
+          -0.04503125183022994
+        ],
+        "initial": 0.3939528174395102,
+        "drift": 0.027364873495646237,
+        "sigma": 0.32313650094556384,
+        "discount": 0.15,
+        "provenance": "New fixed input generated before formal qualification by Python random.Random(184218)."
+      },
+      "attempts": [
+        {
+          "profile": {
+            "nodes": 192,
+            "time_nodes": 32
+          },
+          "observables": [
+            0.44264995698634274,
+            0.8414655527168475,
+            2.3200416137218642,
+            2.914015225917598
+          ],
+          "gradients": [
+            [
+              0.8725130664032031,
+              -0.13398816090604138,
+              0.11314651835315792,
+              0.343887633197642,
+              0.4022469219874872,
+              -1.5978059790354489,
+              -1.0562623424827702,
+              2.1255135102089344
+            ],
+            [
+              0.7100709232000705,
+              -0.16927523521442678,
+              -0.18760659470801638,
+              -0.18729828928309808,
+              -0.16589080399452924,
+              0.0,
+              0.6263361702310712,
+              -0.0800776150447417
+            ],
+            [
+              21.71748306124123,
+              -14.449380978760626,
+              -3.652082492408842,
+              -2.165879125997253,
+              -1.4501404640745066,
+              0.0,
+              10.506286521251653,
+              -8.343924305869129
+            ],
+            [
+              11.766783606916928,
+              -14.4510446832866,
+              -0.4890079490219801,
+              1.3709563800031137,
+              1.802312645388538,
+              0.0,
+              -0.48558631039024835,
+              -8.730909358397463
+            ]
+          ],
+          "numpy_reference": [
+            0.4426499569863426,
+            0.8414655527168473,
+            2.320041613721864,
+            2.9140152259175984
+          ],
+          "normalization": {
+            "survival_slope": 2.3200416137218642,
+            "discounted_deficit_slope": 2.7571438976095037,
+            "c_integral": 2.914015225917598,
+            "k": 0.8414655527168475,
+            "one_minus_k": 0.15853444728315255,
+            "positive_integral_relative_residual": 0.0,
+            "entry_max_relative_mass_jump": 9.340168769501985e-15,
+            "minimum_sample_slope_difference": 0.000353866409052106,
+            "evaluated": true
+          },
+          "translation_residual": [
+            0.0,
+            0.0,
+            8.881784197001252e-16,
+            -8.881784197001252e-16
+          ],
+          "unallocated_mass": 2.5646151868841116e-14,
+          "numpy_check": {
+            "passed": true,
+            "maximum_absolute_error": 4.440892098500626e-16,
+            "maximum_scaled_error": 2.220446049250313e-16
+          },
+          "accepted": true,
+          "passed": true
+        },
+        {
+          "profile": {
+            "nodes": 384,
+            "time_nodes": 64
+          },
+          "observables": [
+            0.4426499569811193,
+            0.8414655527125681,
+            2.3200416137220508,
+            2.914015226011311
+          ],
+          "gradients": [
+            [
+              0.8725130673860529,
+              -0.13398816206714237,
+              0.11314651823560973,
+              0.343887633370091,
+              0.4022469220971234,
+              -1.5978059790217347,
+              -1.0562623424870778,
+              2.1255135102142884
+            ],
+            [
+              0.7100709240394634,
+              -0.16927523617171258,
+              -0.18760659481413627,
+              -0.1872982891473778,
+              -0.1658908039062367,
+              0.0,
+              0.6263361702435043,
+              -0.08007761502805649
+            ],
+            [
+              21.717483061242806,
+              -14.449380978761635,
+              -3.652082492409106,
+              -2.16587912599742,
+              -1.450140464074644,
+              0.0,
+              10.506286521252465,
+              -8.343924305870141
+            ],
+            [
+              11.766783589299255,
+              -14.451044662921223,
+              -0.4890079468093651,
+              1.3709563769929076,
+              1.8023126434384253,
+              0.0,
+              -0.4855863103777547,
+              -8.730909359081455
+            ]
+          ],
+          "numpy_reference": [
+            0.4426499569811191,
+            0.8414655527125681,
+            2.3200416137220503,
+            2.9140152260113115
+          ],
+          "normalization": {
+            "survival_slope": 2.3200416137220508,
+            "discounted_deficit_slope": 2.7571438976237475,
+            "c_integral": 2.914015226011311,
+            "k": 0.8414655527125681,
+            "one_minus_k": 0.15853444728743193,
+            "positive_integral_relative_residual": 1.6106856455073026e-16,
+            "entry_max_relative_mass_jump": 3.162233826648125e-14,
+            "minimum_sample_slope_difference": 8.98571954937033e-05,
+            "evaluated": true
+          },
+          "translation_residual": [
+            0.0,
+            0.0,
+            1.1102230246251565e-15,
+            -4.440892098500626e-16
+          ],
+          "unallocated_mass": -3.8191672047105385e-14,
+          "numpy_check": {
+            "passed": true,
+            "maximum_absolute_error": 4.440892098500626e-16,
+            "maximum_scaled_error": 2.220446049250313e-16
+          },
+          "accepted": true,
+          "passed": true
+        }
+      ],
+      "value_refinement": {
+        "passed": true,
+        "maximum_absolute_error": 9.371303733018976e-11,
+        "maximum_scaled_error": 3.215941924176686e-11
+      },
+      "gradient_refinement": {
+        "passed": true,
+        "maximum_absolute_error": 2.036537694038998e-08,
+        "maximum_scaled_error": 2.212614980123817e-09
+      },
+      "finite_difference_check": {
+        "passed": true,
+        "maximum_absolute_error": 3.5096414663371434e-10,
+        "maximum_scaled_error": 2.1965379474201934e-10
+      },
+      "finite_difference_stencil": [
+        {
+          "coordinate": 0,
+          "plus": [
+            0.4426508295005397,
+            0.8414662627855212,
+            2.3200633312814194,
+            2.914026992714317
+          ],
+          "minus": [
+            0.442649084474407,
+            0.8414648426436746,
+            2.3200198963152965,
+            2.914003459147104
+          ],
+          "derivative": [
+            0.8725130663522762,
+            0.7100709232821245,
+            21.717483061456377,
+            11.766783606592668
+          ]
+        },
+        {
+          "coordinate": 1,
+          "plus": [
+            0.4426498229973274,
+            0.8414653834402437,
+            2.32002716436208,
+            2.9140007749071444
+          ],
+          "minus": [
+            0.4426500909736492,
+            0.8414657219907141,
+            2.320056063124038,
+            2.914029676996511
+          ],
+          "derivative": [
+            -0.13398816089971177,
+            -0.16927523521781396,
+            -14.449380979053572,
+            -14.45104468333902
+          ]
+        },
+        {
+          "coordinate": 2,
+          "plus": [
+            0.4426500701335213,
+            0.84146536510953,
+            2.320037961633276,
+            2.914014736912241
+          ],
+          "minus": [
+            0.4426498438404848,
+            0.8414657403227195,
+            2.32004526579826,
+            2.914015714928139
+          ],
+          "derivative": [
+            0.11314651826577204,
+            -0.18760659475924868,
+            -3.6520824922003925,
+            -0.48900794902273503
+          ]
+        },
+        {
+          "coordinate": 3,
+          "plus": [
+            0.4426503008746317,
+            0.8414653654180897,
+            2.320039447839223,
+            2.914016596876888
+          ],
+          "minus": [
+            0.44264961309936557,
+            0.8414657400146682,
+            2.3200437795974747,
+            2.9140138549641286
+          ],
+          "derivative": [
+            0.3438876330641438,
+            -0.18729828926700165,
+            -2.165879125826109,
+            1.3709563797537072
+          ]
+        },
+        {
+          "coordinate": 4,
+          "plus": [
+            0.4426503592338329,
+            0.8414653868256826,
+            2.320040163578891,
+            2.914017028233423
+          ],
+          "minus": [
+            0.4426495547399891,
+            0.8414657186072906,
+            2.3200430638598193,
+            2.9140134236081323
+          ],
+          "derivative": [
+            0.4022469218822877,
+            -0.16589080398254907,
+            -1.4501404641542592,
+            1.8023126453492466
+          ]
+        },
+        {
+          "coordinate": 5,
+          "plus": [
+            0.4426483591817819,
+            0.8414655527168473,
+            2.320041613721864,
+            2.9140152259175984
+          ],
+          "minus": [
+            0.4426515547937407,
+            0.8414655527168473,
+            2.320041613721864,
+            2.9140152259175984
+          ],
+          "derivative": [
+            -1.597805979386413,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "coordinate": 6,
+          "plus": [
+            0.44264890072426033,
+            0.8414661790517798,
+            2.320052120022755,
+            2.9140147403246015
+          ],
+          "minus": [
+            0.44265101324894535,
+            0.8414649263794393,
+            2.320031107449712,
+            2.9140157114972225
+          ],
+          "derivative": [
+            -1.0562623425081075,
+            0.6263361702618653,
+            10.506286521438923,
+            -0.4855863104946678
+          ]
+        },
+        {
+          "coordinate": 7,
+          "plus": [
+            0.44265208249538357,
+            0.8414654726394519,
+            2.3200332698270483,
+            2.91400649503436
+          ],
+          "minus": [
+            0.4426478314683633,
+            0.841465632794682,
+            2.3200499576756597,
+            2.914023956853077
+          ],
+          "derivative": [
+            2.1255135101427847,
+            -0.08007761503892041,
+            -8.343924305709294,
+            -8.730909358600769
+          ]
+        }
+      ],
+      "checks": {
+        "both_grids": true,
+        "values_refined": true,
+        "gradients_refined": true,
+        "finite_difference": true
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "name": "fresh_04",
+        "boundary": [
+          0.024212237417668606,
+          0.056975815236501914,
+          0.07322423387056679,
+          0.04933856382506936,
+          0.0642164087724581
+        ],
+        "initial": 0.37538008879685186,
+        "drift": -0.017853446955235913,
+        "sigma": 0.35786860561228084,
+        "discount": 0.7,
+        "provenance": "New fixed input generated before formal qualification by Python random.Random(184218)."
+      },
+      "attempts": [
+        {
+          "profile": {
+            "nodes": 192,
+            "time_nodes": 32
+          },
+          "observables": [
+            0.6485370310370789,
+            0.4443246474729269,
+            1.1804043843824357,
+            2.1088879369968154
+          ],
+          "gradients": [
+            [
+              0.7985681827518356,
+              -0.08764219804052675,
+              0.16944993160322758,
+              0.2755505019113742,
+              0.3169422405876966,
+              -1.4728686588136073,
+              -0.8899725464946311,
+              1.3309322084517312
+            ],
+            [
+              1.386207303146246,
+              -0.43618761442574483,
+              -0.34956524465463,
+              -0.305054769609977,
+              -0.2953996744558942,
+              0.0,
+              1.1269857760996196,
+              0.1984713438043344
+            ],
+            [
+              11.148026324916788,
+              -7.224944722970223,
+              -1.837978597600682,
+              -1.139190900774421,
+              -0.9459121035714628,
+              0.0,
+              5.675592695869168,
+              -1.9163830775513433
+            ],
+            [
+              8.07662078431741,
+              -9.182270508273332,
+              -0.2979009312738852,
+              0.5703555136270554,
+              0.8331951416027524,
+              0.0,
+              0.5138048942784994,
+              -5.119007887599435
+            ]
+          ],
+          "numpy_reference": [
+            0.6485370310370789,
+            0.4443246474729269,
+            1.1804043843824354,
+            2.1088879369968154
+          ],
+          "normalization": {
+            "survival_slope": 1.1804043843824357,
+            "discounted_deficit_slope": 2.6566259402802066,
+            "c_integral": 2.1088879369968154,
+            "k": 0.4443246474729269,
+            "one_minus_k": 0.555675352527073,
+            "positive_integral_relative_residual": 3.3432573484788186e-16,
+            "entry_max_relative_mass_jump": 9.789483774760854e-15,
+            "minimum_sample_slope_difference": 0.0002935741481269183,
+            "evaluated": true
+          },
+          "translation_residual": [
+            0.0,
+            0.0,
+            -4.440892098500626e-16,
+            2.220446049250313e-16
+          ],
+          "unallocated_mass": 2.020605904817785e-14,
+          "numpy_check": {
+            "passed": true,
+            "maximum_absolute_error": 2.220446049250313e-16,
+            "maximum_scaled_error": 1.8810892933204473e-16
+          },
+          "accepted": true,
+          "passed": true
+        },
+        {
+          "profile": {
+            "nodes": 384,
+            "time_nodes": 64
+          },
+          "observables": [
+            0.6485370310095316,
+            0.4443246474245028,
+            1.1804043843825283,
+            2.1088879374105938
+          ],
+          "gradients": [
+            [
+              0.7985681835535817,
+              -0.08764219926495498,
+              0.1694499318011276,
+              0.2755505020550444,
+              0.3169422406462181,
+              -1.472868658791017,
+              -0.8899725465589357,
+              1.3309322084946529
+            ],
+            [
+              1.3862073047894237,
+              -0.4361876166888954,
+              -0.34956524437512915,
+              -0.30505476937598525,
+              -0.2953996743494139,
+              0.0,
+              1.1269857760699473,
+              0.19847134394341492
+            ],
+            [
+              11.148026324917593,
+              -7.224944722970722,
+              -1.837978597600817,
+              -1.1391909007745085,
+              -0.9459121035715459,
+              0.0,
+              5.675592695869604,
+              -1.9163830775516324
+            ],
+            [
+              8.076620771608262,
+              -9.182270490662866,
+              -0.2979009336544576,
+              0.57035551179724,
+              0.8331951409118213,
+              0.0,
+              0.5138048944225129,
+              -5.119007889829033
+            ]
+          ],
+          "numpy_reference": [
+            0.6485370310095316,
+            0.4443246474245028,
+            1.1804043843825283,
+            2.1088879374105938
+          ],
+          "normalization": {
+            "survival_slope": 1.1804043843825283,
+            "discounted_deficit_slope": 2.6566259405699437,
+            "c_integral": 2.1088879374105938,
+            "k": 0.4443246474245028,
+            "one_minus_k": 0.5556753525754973,
+            "positive_integral_relative_residual": 3.3432573481141963e-16,
+            "entry_max_relative_mass_jump": 3.128547761363908e-14,
+            "minimum_sample_slope_difference": 7.454919760130352e-05,
+            "evaluated": true
+          },
+          "translation_residual": [
+            0.0,
+            0.0,
+            -4.440892098500626e-16,
+            -2.220446049250313e-16
+          ],
+          "unallocated_mass": -3.813616089587413e-14,
+          "numpy_check": {
+            "passed": true,
+            "maximum_absolute_error": 0.0,
+            "maximum_scaled_error": 0.0
+          },
+          "accepted": true,
+          "passed": true
+        }
+      ],
+      "value_refinement": {
+        "passed": true,
+        "maximum_absolute_error": 4.1377834492095644e-10,
+        "maximum_scaled_error": 1.9620689064636399e-10
+      },
+      "gradient_refinement": {
+        "passed": true,
+        "maximum_absolute_error": 1.7610465974371436e-08,
+        "maximum_scaled_error": 2.3805724058689748e-09
+      },
+      "checks": {
+        "both_grids": true,
+        "values_refined": true,
+        "gradients_refined": true
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "name": "fresh_05",
+        "boundary": [
+          0.01803599921472518,
+          0.04405203581547084,
+          0.050835070616755795,
+          0.05420227036102889,
+          0.063968019576881
+        ],
+        "initial": 0.13432789657094674,
+        "drift": 0.007371959398916855,
+        "sigma": 0.32172197104885736,
+        "discount": 2.0,
+        "provenance": "New fixed input generated before formal qualification by Python random.Random(184218)."
+      },
+      "attempts": [
+        {
+          "profile": {
+            "nodes": 192,
+            "time_nodes": 32
+          },
+          "observables": [
+            0.9193949581934997,
+            0.2768709275819829,
+            1.5131544710494138,
+            1.9760218211266292
+          ],
+          "gradients": [
+            [
+              0.8717454304481063,
+              0.06561384617403943,
+              0.10629512870926838,
+              0.10129591721170209,
+              0.08696818104637022,
+              -1.2319185035894864,
+              -0.3307551373761356,
+              0.4129308905167227
+            ],
+            [
+              1.3594505184786585,
+              -0.5149058363607638,
+              -0.3344922320154411,
+              -0.27945112545249423,
+              -0.23060132464995936,
+              0.0,
+              1.0057801557371342,
+              0.11702950533821088
+            ],
+            [
+              15.465068735058988,
+              -10.136853383101744,
+              -2.4038068410519258,
+              -1.640511605291383,
+              -1.283896905613935,
+              0.0,
+              7.835295265209409,
+              -3.4503375657231388
+            ],
+            [
+              6.778563631305651,
+              -8.155769582227364,
+              0.16217611734737725,
+              0.6157275722944429,
+              0.5993022612798933,
+              0.0,
+              0.3054527775766984,
+              -5.660812535612588
+            ]
+          ],
+          "numpy_reference": [
+            0.9193949581934995,
+            0.2768709275819829,
+            1.5131544710494134,
+            1.9760218211266292
+          ],
+          "normalization": {
+            "survival_slope": 1.5131544710494138,
+            "discounted_deficit_slope": 5.465198113302672,
+            "c_integral": 1.9760218211266292,
+            "k": 0.2768709275819829,
+            "one_minus_k": 0.723129072418017,
+            "positive_integral_relative_residual": 1.625153198999753e-16,
+            "entry_max_relative_mass_jump": 9.043732232583577e-15,
+            "minimum_sample_slope_difference": 0.00034246952113270446,
+            "evaluated": true
+          },
+          "translation_residual": [
+            0.0,
+            0.0,
+            0.0,
+            4.440892098500626e-16
+          ],
+          "unallocated_mass": 7.827072323607354e-15,
+          "numpy_check": {
+            "passed": true,
+            "maximum_absolute_error": 4.440892098500626e-16,
+            "maximum_scaled_error": 2.934857070752828e-16
+          },
+          "accepted": true,
+          "passed": true
+        },
+        {
+          "profile": {
+            "nodes": 384,
+            "time_nodes": 64
+          },
+          "observables": [
+            0.9193949581781895,
+            0.2768709275539784,
+            1.5131544710495384,
+            1.9760218214031848
+          ],
+          "gradients": [
+            [
+              0.8717454311285828,
+              0.06561384514580992,
+              0.10629512900757171,
+              0.10129591730039009,
+              0.08696818107445445,
+              -1.231918503656809,
+              -0.3307551374405516,
+              0.41293089058122806
+            ],
+            [
+              1.3594505197349256,
+              -0.5149058383424888,
+              -0.3344922314925767,
+              -0.27945112529765015,
+              -0.23060132460220992,
+              0.0,
+              1.0057801556721193,
+              0.11702950542239154
+            ],
+            [
+              15.465068735060148,
+              -10.136853383102473,
+              -2.403806841052108,
+              -1.6405116052915112,
+              -1.2838969056140574,
+              0.0,
+              7.835295265210037,
+              -3.4503375657236677
+            ],
+            [
+              6.778563619017876,
+              -8.155769563492667,
+              0.16217611241570906,
+              0.6157275710245391,
+              0.5993022610345433,
+              0.0,
+              0.30545277764147905,
+              -5.660812537308089
+            ]
+          ],
+          "numpy_reference": [
+            0.9193949581781892,
+            0.27687092755397835,
+            1.5131544710495382,
+            1.9760218214031848
+          ],
+          "normalization": {
+            "survival_slope": 1.5131544710495384,
+            "discounted_deficit_slope": 5.465198113855908,
+            "c_integral": 1.9760218214031848,
+            "k": 0.2768709275539784,
+            "one_minus_k": 0.7231290724460216,
+            "positive_integral_relative_residual": 0.0,
+            "entry_max_relative_mass_jump": 3.3944721925097664e-14,
+            "minimum_sample_slope_difference": 8.696399710150793e-05,
+            "evaluated": true
+          },
+          "translation_residual": [
+            0.0,
+            2.7755575615628914e-17,
+            -8.881784197001252e-16,
+            6.661338147750939e-16
+          ],
+          "unallocated_mass": -2.5923707624997405e-14,
+          "numpy_check": {
+            "passed": true,
+            "maximum_absolute_error": 3.3306690738754696e-16,
+            "maximum_scaled_error": 3.3306690738754696e-16
+          },
+          "accepted": true,
+          "passed": true
+        }
+      ],
+      "value_refinement": {
+        "passed": true,
+        "maximum_absolute_error": 2.765556672557068e-10,
+        "maximum_scaled_error": 1.3995577592322486e-10
+      },
+      "gradient_refinement": {
+        "passed": true,
+        "maximum_absolute_error": 1.8734697349032103e-08,
+        "maximum_scaled_error": 4.931668184937621e-09
+      },
+      "checks": {
+        "both_grids": true,
+        "values_refined": true,
+        "gradients_refined": true
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "name": "fresh_06",
+        "boundary": [
+          -0.044717094594652534,
+          -0.034906517974836924,
+          -0.025531300804094964,
+          -0.03595677644450031,
+          -0.06260637125487532
+        ],
+        "initial": 0.1635280942769774,
+        "drift": 0.0697674311781726,
+        "sigma": 0.270661068513197,
+        "discount": 0.15,
+        "provenance": "New fixed input generated before formal qualification by Python random.Random(184218)."
+      },
+      "attempts": [
+        {
+          "profile": {
+            "nodes": 192,
+            "time_nodes": 32
+          },
+          "observables": [
+            0.6706057097622402,
+            0.8612931097786514,
+            3.0716330791022557,
+            3.297806267236126
+          ],
+          "gradients": [
+            [
+              1.4515261622045825,
+              -0.09259874437679017,
+              0.2306100166953261,
+              0.37192313169031194,
+              0.3189313238330504,
+              -2.280391890046481,
+              -1.0346218869152217,
+              2.0172640664984733
+            ],
+            [
+              0.7768764340970777,
+              -0.21385779375291192,
+              -0.20481893780611993,
+              -0.204608201870014,
+              -0.1535915006680319,
+              0.0,
+              0.6471712342477663,
+              -0.14807818683761675
+            ],
+            [
+              33.79183968376611,
+              -23.266005231399408,
+              -5.466083192124335,
+              -3.2277881405109285,
+              -1.8319631197314417,
+              0.0,
+              15.577859169256781,
+              -14.149919268984801
+            ],
+            [
+              14.834929993062106,
+              -19.075761752068956,
+              -0.21469114174276083,
+              2.1825988096482933,
+              2.2729240911013187,
+              0.0,
+              -1.1397821133123374,
+              -11.104229594032086
+            ]
+          ],
+          "numpy_reference": [
+            0.6706057097622399,
+            0.8612931097786514,
+            3.071633079102255,
+            3.297806267236128
+          ],
+          "normalization": {
+            "survival_slope": 3.0716330791022557,
+            "discounted_deficit_slope": 3.5663040191876747,
+            "c_integral": 3.297806267236126,
+            "k": 0.8612931097786514,
+            "one_minus_k": 0.13870689022134855,
+            "positive_integral_relative_residual": 1.2452365459050692e-16,
+            "entry_max_relative_mass_jump": 9.090535559897807e-15,
+            "minimum_sample_slope_difference": 0.00033453980827191643,
+            "evaluated": true
+          },
+          "translation_residual": [
+            0.0,
+            0.0,
+            0.0,
+            8.881784197001252e-16
+          ],
+          "unallocated_mass": 1.8096635301390052e-14,
+          "numpy_check": {
+            "passed": true,
+            "maximum_absolute_error": 1.7763568394002505e-15,
+            "maximum_scaled_error": 5.386480270379875e-16
+          },
+          "accepted": true,
+          "passed": true
+        },
+        {
+          "profile": {
+            "nodes": 384,
+            "time_nodes": 64
+          },
+          "observables": [
+            0.670605709739949,
+            0.8612931097664523,
+            3.071633079102534,
+            3.297806267573171
+          ],
+          "gradients": [
+            [
+              1.451526163920576,
+              -0.09259874663103473,
+              0.23061001680681137,
+              0.37192313190572396,
+              0.3189313240225638,
+              -2.2803918900246405,
+              -1.0346218869587267,
+              2.0172640665720816
+            ],
+            [
+              0.7768764351659461,
+              -0.21385779503922653,
+              -0.20481893778114374,
+              -0.20460820177200423,
+              -0.15359150057357157,
+              0.0,
+              0.647171234295412,
+              -0.1480781868020069
+            ],
+            [
+              33.791839683768835,
+              -23.266005231401238,
+              -5.4660831921247555,
+              -3.227788140511193,
+              -1.831963119731649,
+              0.0,
+              15.577859169258113,
+              -14.149919268986858
+            ],
+            [
+              14.834929966654936,
+              -19.075761718946087,
+              -0.21469114287124214,
+              2.182598806749158,
+              2.2729240884132333,
+              0.0,
+              -1.1397821134259811,
+              -11.104229596452384
+            ]
+          ],
+          "numpy_reference": [
+            0.6706057097399494,
+            0.8612931097664525,
+            3.071633079102534,
+            3.2978062675731707
+          ],
+          "normalization": {
+            "survival_slope": 3.071633079102534,
+            "discounted_deficit_slope": 3.56630401923851,
+            "c_integral": 3.297806267573171,
+            "k": 0.8612931097664523,
+            "one_minus_k": 0.1387068902335476,
+            "positive_integral_relative_residual": 0.0,
+            "entry_max_relative_mass_jump": 3.6949626588570984e-14,
+            "minimum_sample_slope_difference": 8.494567653283269e-05,
+            "evaluated": true
+          },
+          "translation_residual": [
+            0.0,
+            0.0,
+            0.0,
+            -8.881784197001252e-16
+          ],
+          "unallocated_mass": -4.718447854656915e-14,
+          "numpy_check": {
+            "passed": true,
+            "maximum_absolute_error": 4.440892098500626e-16,
+            "maximum_scaled_error": 3.3306690738754696e-16
+          },
+          "accepted": true,
+          "passed": true
+        }
+      ],
+      "value_refinement": {
+        "passed": true,
+        "maximum_absolute_error": 3.370450585293838e-10,
+        "maximum_scaled_error": 1.0220280731572887e-10
+      },
+      "gradient_refinement": {
+        "passed": true,
+        "maximum_absolute_error": 3.312286978029988e-08,
+        "maximum_scaled_error": 2.2542445687889767e-09
+      },
+      "checks": {
+        "both_grids": true,
+        "values_refined": true,
+        "gradients_refined": true
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "name": "fresh_07",
+        "boundary": [
+          0.058828139630224666,
+          0.08809074548048725,
+          0.053797014485454486,
+          0.08379612015533269,
+          0.05710717408414477
+        ],
+        "initial": 0.2559869255967136,
+        "drift": 0.07310270923497994,
+        "sigma": 0.33712796085232555,
+        "discount": 0.7,
+        "provenance": "New fixed input generated before formal qualification by Python random.Random(184218)."
+      },
+      "attempts": [
+        {
+          "profile": {
+            "nodes": 192,
+            "time_nodes": 32
+          },
+          "observables": [
+            0.7795418529552139,
+            0.5760182182719258,
+            2.1248590278825246,
+            2.234308092509772
+          ],
+          "gradients": [
+            [
+              1.1775019033279317,
+              0.001002955910309633,
+              0.15316999659717812,
+              0.23892016985375578,
+              0.18975480672564868,
+              -1.760349832414824,
+              -0.6585726145360534,
+              1.1577632209841118
+            ],
+            [
+              1.3892666998510523,
+              -0.5069479807382249,
+              -0.2930092319377119,
+              -0.34024697660492165,
+              -0.2490625105701939,
+              0.0,
+              1.0753142255249075,
+              -0.1696129810818946
+            ],
+            [
+              19.40821282587687,
+              -13.730813910912914,
+              -2.572834451250891,
+              -1.924306115292972,
+              -1.1802583484200933,
+              0.0,
+              8.981554232773183,
+              -6.9604578999362285
+            ],
+            [
+              7.697915956739748,
+              -9.80015473853387,
+              -0.02470307364802249,
+              1.0893944272670466,
+              1.037547428175098,
+              0.0,
+              -0.39354922625162736,
+              -5.767243948782553
+            ]
+          ],
+          "numpy_reference": [
+            0.779541852955214,
+            0.5760182182719258,
+            2.1248590278825246,
+            2.2343080925097714
+          ],
+          "normalization": {
+            "survival_slope": 2.1248590278825246,
+            "discounted_deficit_slope": 3.6888746926393647,
+            "c_integral": 2.234308092509772,
+            "k": 0.5760182182719258,
+            "one_minus_k": 0.42398178172807427,
+            "positive_integral_relative_residual": 0.0,
+            "entry_max_relative_mass_jump": 9.555516279496866e-15,
+            "minimum_sample_slope_difference": 0.00027471947842006017,
+            "evaluated": true
+          },
+          "translation_residual": [
+            0.0,
+            0.0,
+            -8.881784197001252e-16,
+            4.440892098500626e-16
+          ],
+          "unallocated_mass": 1.5487611193520934e-14,
+          "numpy_check": {
+            "passed": true,
+            "maximum_absolute_error": 4.440892098500626e-16,
+            "maximum_scaled_error": 1.987591645658959e-16
+          },
+          "accepted": true,
+          "passed": true
+        },
+        {
+          "profile": {
+            "nodes": 384,
+            "time_nodes": 64
+          },
+          "observables": [
+            0.7795418528938667,
+            0.5760182181943783,
+            2.124859027882695,
+            2.2343080932194104
+          ],
+          "gradients": [
+            [
+              1.177501904695693,
+              0.001002953647834981,
+              0.15316999733232267,
+              0.23892016993118562,
+              0.18975480685409554,
+              -1.7603498324611317,
+              -0.6585726147022095,
+              1.1577632212494127
+            ],
+            [
+              1.3892667020124667,
+              -0.5069479839097865,
+              -0.2930092311146216,
+              -0.3402469765597168,
+              -0.2490625104283418,
+              0.0,
+              1.075314225547255,
+              -0.16961298080182174
+            ],
+            [
+              19.408212825878273,
+              -13.730813910913861,
+              -2.5728344512510923,
+              -1.924306115293116,
+              -1.1802583484202036,
+              0.0,
+              8.981554232773874,
+              -6.9604578999370545
+            ],
+            [
+              7.69791594002397,
+              -9.800154712854559,
+              -0.024703081315483377,
+              1.0893944270492204,
+              1.037547427096852,
+              0.0,
+              -0.39354922610617615,
+              -5.7672439532517945
+            ]
+          ],
+          "numpy_reference": [
+            0.7795418528938665,
+            0.5760182181943782,
+            2.1248590278826947,
+            2.2343080932194113
+          ],
+          "normalization": {
+            "survival_slope": 2.124859027882695,
+            "discounted_deficit_slope": 3.6888746931362824,
+            "c_integral": 2.2343080932194104,
+            "k": 0.5760182181943783,
+            "one_minus_k": 0.4239817818056218,
+            "positive_integral_relative_residual": 2.4077218490308643e-16,
+            "entry_max_relative_mass_jump": 3.139449451147444e-14,
+            "minimum_sample_slope_difference": 6.975603166159416e-05,
+            "evaluated": true
+          },
+          "translation_residual": [
+            0.0,
+            2.7755575615628914e-17,
+            0.0,
+            4.440892098500626e-16
+          ],
+          "unallocated_mass": -3.574918139293004e-14,
+          "numpy_check": {
+            "passed": true,
+            "maximum_absolute_error": 8.881784197001252e-16,
+            "maximum_scaled_error": 3.9751832900553577e-16
+          },
+          "accepted": true,
+          "passed": true
+        }
+      ],
+      "value_refinement": {
+        "passed": true,
+        "maximum_absolute_error": 7.096385701288455e-10,
+        "maximum_scaled_error": 3.176099895455011e-10
+      },
+      "gradient_refinement": {
+        "passed": true,
+        "maximum_absolute_error": 2.56793111219622e-08,
+        "maximum_scaled_error": 7.667460888427513e-09
+      },
+      "finite_difference_check": {
+        "passed": true,
+        "maximum_absolute_error": 3.7566660893162407e-10,
+        "maximum_scaled_error": 3.0285540741914474e-10
+      },
+      "finite_difference_stencil": [
+        {
+          "coordinate": 0,
+          "plus": [
+            0.7795430304584684,
+            0.5760196075362185,
+            2.124878436162103,
+            2.234315790432504
+          ],
+          "minus": [
+            0.7795406754546618,
+            0.5760168290028188,
+            2.124839619736451,
+            2.23430039460059
+          ],
+          "derivative": [
+            1.1775019033155587,
+            1.3892666998471803,
+            19.4082128259776,
+            7.697915956894619
+          ]
+        },
+        {
+          "coordinate": 1,
+          "plus": [
+            0.7795418539589053,
+            0.5760177113212108,
+            2.124845297091627,
+            2.234298292378358
+          ],
+          "minus": [
+            0.7795418519529941,
+            0.5760187252171722,
+            2.124872758719449,
+            2.2343178926878355
+          ],
+          "derivative": [
+            0.0010029556074542256,
+            -0.5069479807051636,
+            -13.730813910983741,
+            -9.800154738837108
+          ]
+        },
+        {
+          "coordinate": 2,
+          "plus": [
+            0.7795420061256778,
+            0.5760179252617772,
+            2.1248564550433,
+            2.2343080678081817
+          ],
+          "minus": [
+            0.7795416997856844,
+            0.5760185112802411,
+            2.124861600712202,
+            2.234308117214329
+          ],
+          "derivative": [
+            0.15316999668613107,
+            -0.2930092319330946,
+            -2.572834451042283,
+            -0.02470307358670709
+          ]
+        },
+        {
+          "coordinate": 3,
+          "plus": [
+            0.7795420918757023,
+            0.576017878024283,
+            2.1248571035734214,
+            2.234309181906172
+          ],
+          "minus": [
+            0.7795416140353626,
+            0.5760185585182361,
+            2.124860952185652,
+            2.2343070031173173
+          ],
+          "derivative": [
+            0.23892016987048237,
+            -0.34024697659340575,
+            -1.9243061153417784,
+            1.0893944273338008
+          ]
+        },
+        {
+          "coordinate": 4,
+          "plus": [
+            0.7795420427102738,
+            0.5760179692089565,
+            2.124857847622162,
+            2.234309130058997
+          ],
+          "minus": [
+            0.7795416632006607,
+            0.5760184673339778,
+            2.1248602081388586,
+            2.23430705496414
+          ],
+          "derivative": [
+            0.1897548065898924,
+            -0.24906251061551643,
+            -1.1802583483877527,
+            1.0375474284174402
+          ]
+        },
+        {
+          "coordinate": 5,
+          "plus": [
+            0.7795400926041858,
+            0.5760182182719258,
+            2.1248590278825246,
+            2.2343080925097714
+          ],
+          "minus": [
+            0.7795436133038504,
+            0.5760182182719258,
+            2.1248590278825246,
+            2.2343080925097714
+          ],
+          "derivative": [
+            -1.7603498322915634,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "coordinate": 6,
+          "plus": [
+            0.7795411943821,
+            0.5760192935853463,
+            2.124868009448009,
+            2.2343076989565227
+          ],
+          "minus": [
+            0.7795425115273289,
+            0.5760171429568953,
+            2.124850046339543,
+            2.2343084860549753
+          ],
+          "derivative": [
+            -0.6585726144425763,
+            1.0753142254960046,
+            8.98155423278979,
+            -0.3935492263185125
+          ]
+        },
+        {
+          "coordinate": 7,
+          "plus": [
+            0.7795430107141021,
+            0.5760180486593932,
+            2.1248520674469127,
+            2.234302325280529
+          ],
+          "minus": [
+            0.7795406951876607,
+            0.5760183878853555,
+            2.124865988362713,
+            2.234313859768426
+          ],
+          "derivative": [
+            1.1577632207382393,
+            -0.1696129811601388,
+            -6.960457900051509,
+            -5.767243948406886
+          ]
+        }
+      ],
+      "checks": {
+        "both_grids": true,
+        "values_refined": true,
+        "gradients_refined": true,
+        "finite_difference": true
+      },
+      "passed": true
+    }
+  ],
+  "batch_stopped": {
+    "values": [
+      [
+        0.879922565991526,
+        0.5544925281692873,
+        2.656107298265043,
+        3.0486450924467023
+      ],
+      [
+        0.8261240203824473,
+        0.4986460188174402,
+        2.1275442557262263,
+        3.0558545183158223
+      ],
+      [
+        0.6552406187930357,
+        0.6194813442540196,
+        3.4187458398646164,
+        2.999967134693454
+      ],
+      [
+        0.6332035607417152,
+        0.49104919163208327,
+        1.6662005520637333,
+        2.4670618758097795
+      ],
+      [
+        0.5358322673258598,
+        0.5442662762587734,
+        2.9181508468206117,
+        3.4906751919870542
+      ]
+    ],
+    "gradients": [
+      [
+        0.24995158188480482,
+        0.0031177127581179798,
+        0.024910016570788132,
+        0.03283230408695534,
+        0.030738284661801937,
+        -0.3415498999624682,
+        -0.10102222808653633,
+        0.1572023387074697
+      ],
+      [
+        0.4650506841685953,
+        -0.009431776569681749,
+        0.05813007985502516,
+        0.09041057616362146,
+        0.0929322215854639,
+        -0.6970917852030241,
+        -0.28066329208732044,
+        0.40076254156294344
+      ],
+      [
+        0.8629075489940542,
+        -0.05880658683266771,
+        0.13410725942561674,
+        0.21622793043936786,
+        0.2004804986879831,
+        -1.3549166507143542,
+        -0.624382230331281,
+        1.194582410987548
+      ],
+      [
+        0.8849242443066379,
+        -0.042660879180228206,
+        0.31097855812315284,
+        0.30688561881828336,
+        0.22065894214055498,
+        -1.6807864842084008,
+        -0.8665504032038344,
+        1.534718383034218
+      ],
+      [
+        1.0459449372661098,
+        -0.08591769727303278,
+        0.21157150725294277,
+        0.30270375605003313,
+        0.4874451697106167,
+        -1.9617476730066696,
+        -1.2183498832255304,
+        2.176347908967803
+      ]
+    ],
+    "weights": [
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      1.0
+    ],
+    "value_check": {
+      "passed": true,
+      "maximum_absolute_error": 0.0,
+      "maximum_scaled_error": 0.0
+    },
+    "gradient_check": {
+      "passed": true,
+      "maximum_absolute_error": 6.661338147750939e-16,
+      "maximum_scaled_error": 4.440892098500626e-16
+    },
+    "shift_check": {
+      "passed": true,
+      "maximum_absolute_error": 5.551115123125783e-16,
+      "maximum_scaled_error": 5.551115123125783e-16
+    },
+    "stopped_values": [
+      1.0,
+      1.0,
+      0.6552406187930357
+    ],
+    "stopped_gradients": [
+      [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.4381792483234237,
+          -0.09801097805444625,
+          0.22351209904269487,
+          0.3603798840656133,
+          0.3341341644799717
+        ]
+      ],
+      [
+        0.0,
+        0.0,
+        -2.2581944178572573
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0406370505521345
+      ],
+      [
+        0.0,
+        0.0,
+        1.990970684979247
+      ]
+    ],
+    "normalization_evaluated": [
+      false,
+      false,
+      true
+    ],
+    "stopped_check": true,
+    "passed": true
+  },
+  "contact": [
+    {
+      "name": "hump",
+      "attempts": [
+        {
+          "profile": {
+            "nodes": 192,
+            "time_nodes": 32
+          },
+          "margins": [
+            0.02,
+            0.01,
+            0.005,
+            0.0025,
+            0.00125
+          ],
+          "values": [
+            0.996635648279194,
+            0.9991486181699888,
+            0.9997858886347949,
+            0.9999463152514041,
+            0.9999865592837347
+          ],
+          "derivatives": [
+            -0.3322740583927377,
+            -0.1692580132909942,
+            -0.08539277993995054,
+            -0.04288521523977362,
+            -0.02148954552624005
+          ],
+          "coefficient": [
+            8.614521699039894,
+            8.614521699039894,
+            8.614521699039894,
+            8.614521699039894,
+            8.614521699039894
+          ],
+          "relative_value_error": [
+            0.023639431664290278,
+            0.011689958240979292,
+            0.005811940881322086,
+            0.0028976563722340476,
+            0.001446776696720109
+          ],
+          "relative_derivative_error": [
+            0.035715301437541425,
+            0.01760063295296843,
+            0.008734519184417033,
+            0.00435063633182875,
+            0.0021711580976060407
+          ],
+          "passed": true
+        },
+        {
+          "profile": {
+            "nodes": 384,
+            "time_nodes": 64
+          },
+          "margins": [
+            0.02,
+            0.01,
+            0.005,
+            0.0025,
+            0.00125
+          ],
+          "values": [
+            0.996635648268615,
+            0.9991486181645052,
+            0.9997858886320039,
+            0.9999463152499963,
+            0.9999865592830276
+          ],
+          "derivatives": [
+            -0.33227405888328754,
+            -0.16925801381973926,
+            -0.08539278048822485,
+            -0.04288521579792448,
+            -0.02148954608935494
+          ],
+          "coefficient": [
+            8.614521696101608,
+            8.614521696101608,
+            8.614521696101608,
+            8.614521696101608,
+            8.614521696101608
+          ],
+          "relative_value_error": [
+            0.02363942826113441,
+            0.011689951538335186,
+            0.00581192758275495,
+            0.0028976298853520266,
+            0.0014467238233604185
+          ],
+          "relative_derivative_error": [
+            0.03571529968502507,
+            0.01760062954896957,
+            0.008734512481775258,
+            0.004350623033856027,
+            0.002171131610022692
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "alternating",
+      "attempts": [
+        {
+          "profile": {
+            "nodes": 192,
+            "time_nodes": 32
+          },
+          "margins": [
+            0.02,
+            0.01,
+            0.005,
+            0.0025,
+            0.00125
+          ],
+          "values": [
+            0.9959488030065812,
+            0.998960937531872,
+            0.9997368604285078,
+            0.9999337874671744,
+            0.9999833930367905
+          ],
+          "derivatives": [
+            -0.39480279899956994,
+            -0.20513810526754206,
+            -0.10457478083313632,
+            -0.05279817223854266,
+            -0.026527976402961784
+          ],
+          "coefficient": [
+            10.663069399047517,
+            10.663069399047517,
+            10.663069399047517,
+            10.663069399047517,
+            10.663069399047517
+          ],
+          "relative_value_error": [
+            0.05018038385347545,
+            0.025550308974983893,
+            0.01289371138985651,
+            0.006476948087974277,
+            0.0032460583046659552
+          ],
+          "relative_derivative_error": [
+            0.07436877641714534,
+            0.0380907335843369,
+            0.019280688143345492,
+            0.009700298053787804,
+            0.004865281835963464
+          ],
+          "passed": true
+        },
+        {
+          "profile": {
+            "nodes": 384,
+            "time_nodes": 64
+          },
+          "margins": [
+            0.02,
+            0.01,
+            0.005,
+            0.0025,
+            0.00125
+          ],
+          "values": [
+            0.9959488030051397,
+            0.9989609375311118,
+            0.9997368604281174,
+            0.9999337874669766,
+            0.9999833930366913
+          ],
+          "derivatives": [
+            -0.394802799063954,
+            -0.20513810533952181,
+            -0.1045747809091484,
+            -0.05279817231662598,
+            -0.026527976482102034
+          ],
+          "coefficient": [
+            10.663069398752873,
+            10.663069398752873,
+            10.663069398752873,
+            10.663069398752873,
+            10.663069398752873
+          ],
+          "relative_value_error": [
+            0.05018038348926113,
+            0.025550308235158137,
+            0.01289370989784111,
+            0.006476945091893671,
+            0.0032460523198779567
+          ],
+          "relative_derivative_error": [
+            0.074368776240617,
+            0.03809073322023826,
+            0.019280687403392283,
+            0.009700296561867439,
+            0.004865278839705112
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "affine_reference": [
+    {
+      "case": {
+        "drift": -0.25,
+        "sigma": 0.3,
+        "horizon": 1.6,
+        "margin": 0.2,
+        "discount": 0.7
+      },
+      "observables": [
+        0.9270944994646833,
+        0.18701620951186176,
+        0.39571174861414266,
+        2.4574434954726687
+      ],
+      "gradients": [
+        [
+          0.4706232773405291,
+          0.25229624590832433,
+          -0.7229195232488534,
+          -0.40367399345331895,
+          0.14555135428813643
+        ],
+        [
+          0.6737250942015827,
+          -0.6737250942015827,
+          0.0,
+          1.0779601507225323,
+          0.8983001256021101
+        ],
+        [
+          2.026670452387421,
+          -2.026670452387421,
+          0.0,
+          3.242672723819874,
+          1.3831881078027528
+        ],
+        [
+          1.696570630982345,
+          -1.696570630982345,
+          0.0,
+          2.714513009571752,
+          -5.929384143599103
+        ]
+      ],
+      "reference": [
+        "0.92709449946468321754595761211040389351735478796979035799404428418195372241170543",
+        "0.18701620951186178933750015795523438093719553801166633636396585037931165217447622",
+        "0.3957117486141425530434143261507061689646293785949771327947218948538403662827231",
+        "2.4574434954726678900388742444956869750954343263427044938122847476694426099212113"
+      ],
+      "reference_gradients": [
+        [
+          "0.47062327734052923768146059292584213549971708841679610579199689106524058900332636",
+          "0.25229624590832432804055016208017171289575696343132427296211386732070131398560449",
+          "-0.72291952324885356572201075500601384839547405184812037875411075838594190298893085",
+          "-0.40367399345331894727328835804124358094244867678523264647016154557358813795506181",
+          "0.14555135428813661989347902023567841454662988732915150922553889131176346037183433"
+        ],
+        [
+          "0.67372509420158232575047145740462755622452405119221361385185448978176785525033389",
+          "-0.67372509420158232575047145740462755622452405119221361385185448978176785525033389",
+          "0.0",
+          "1.0779601507225317810395632798753436393422821337500865210931014411849933652532492",
+          "0.89830012560210985077675214880053363588801215167014911293658486989337327977412865"
+        ],
+        [
+          "2.0266704523874200216867210417236536254896840123468961992191391109815678257197127",
+          "-2.0266704523874200216867210417236536254896840123468961992191391109815678257197127",
+          "0.0",
+          "3.2426727238198722147032496321975069710629376426766787693873479740700973766228912",
+          "1.3831881078027517199629030953395053222534499552375897081316540714147557529015497"
+        ],
+        [
+          "1.6965706309823472922633845818181118856162308311575487852014204763668813257150025",
+          "-1.6965706309823472922633845818181118856162308311575487852014204763668813257150025",
+          "0.0",
+          "2.7145130095717558183071575244635332317162665816739345634352088727841699390845398",
+          "-5.9293841435990966709715761469670998162060791159586140336380016429407117145115376"
+        ]
+      ],
+      "value_check": {
+        "passed": true,
+        "maximum_absolute_error": 8.881784197001252e-16,
+        "maximum_scaled_error": 3.614237402961291e-16
+      },
+      "gradient_check": {
+        "passed": true,
+        "maximum_absolute_error": 6.217248937900877e-15,
+        "maximum_scaled_error": 1.4723830295000512e-15
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "drift": 0.0,
+        "sigma": 0.3,
+        "horizon": 1.6,
+        "margin": 0.2,
+        "discount": 0.7
+      },
+      "observables": [
+        0.7791887068323755,
+        0.5128702973191734,
+        2.1026104350168002,
+        2.852974165808079
+      ],
+      "gradients": [
+        [
+          1.2667636459232505,
+          0.4843146556181981,
+          -1.7510783015414486,
+          -0.774903448989117,
+          1.1673855343609658
+        ],
+        [
+          0.8251461006854718,
+          -0.8251461006854718,
+          0.0,
+          1.320233761096755,
+          -2.220446049250313e-16
+        ],
+        [
+          6.944444444444445,
+          -6.944444444444445,
+          0.0,
+          11.111111111111112,
+          -7.008701450056002
+        ],
+        [
+          -2.220446049250313e-15,
+          2.220446049250313e-15,
+          0.0,
+          -3.552713678800501e-15,
+          -9.509913886026927
+        ]
+      ],
+      "reference": [
+        "0.77918870683237543626782532440818918831029554825909169691038200219861695180237778",
+        "0.512870297319173490546798976734521494994094900625040707899344355423099339550307",
+        "2.1026104350168000596590122417444722455450996537872172879286938368770560343344155",
+        "2.8529741658080785960489108898221794537946590744836861732364386585290238874762414"
+      ],
+      "reference_gradients": [
+        [
+          "1.2667636459232500303190447553791634717705419595886665004617661332312803871008042",
+          "0.48431465561819848844936805836614374005561083346814873059866340956547835582092952",
+          "-1.7510783015414485187684128137453072118261527930568152310604295427967587429217337",
+          "-0.77490344898911762453477143984402117298673974641896661266712968694985676293922528",
+          "1.16738553436096578718380011432070262986283001907123057940440793452695574150971"
+        ],
+        [
+          "0.82514610068547124767888179182180162581057007388927648956765417245946090288874984",
+          "-0.82514610068547124767888179182180162581057007388927648956765417245946090288874984",
+          "0.0",
+          "1.3202337610967540695739068397691100502313102282527621371084182218252329431123615",
+          "-3.3265311250063677499297294658182100376926536986802200007226953842550068974574626e-111"
+        ],
+        [
+          "6.9444444444444445729424797019857320964011955168361234382598634700804174688320011",
+          "-6.9444444444444445729424797019857320964011955168361234382598634700804174688320011",
+          "0.0",
+          "11.111111111111111933498536759375260780288806283237519484138173542695497429311354",
+          "-7.008701450056000458237431558344685800778562640836435593661841032902661412481975"
+        ],
+        [
+          "0.0",
+          "0.0",
+          "0.0",
+          "0.0",
+          "-9.5099138860269290054338815817270425313610771990532901978916785630717784480469283"
+        ]
+      ],
+      "value_check": {
+        "passed": true,
+        "maximum_absolute_error": 4.440892098500626e-16,
+        "maximum_scaled_error": 1.556583354915443e-16
+      },
+      "gradient_check": {
+        "passed": true,
+        "maximum_absolute_error": 3.552713678800501e-15,
+        "maximum_scaled_error": 3.552713678800501e-15
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "drift": 0.2,
+        "sigma": 0.3,
+        "horizon": 1.6,
+        "margin": 0.2,
+        "discount": 0.7
+      },
+      "observables": [
+        0.6009798346309607,
+        0.7353780106893107,
+        5.031086447702036,
+        2.586300776768489
+      ],
+      "gradients": [
+        [
+          1.8887619705921614,
+          0.6131840982128032,
+          -2.5019460688049646,
+          -0.9810945571404852,
+          2.3220270839636323
+        ],
+        [
+          0.5436015307949849,
+          -0.5436015307949849,
+          0.0,
+          0.8697624492719758,
+          -0.5798416328479843
+        ],
+        [
+          11.117533357303913,
+          -11.117533357303913,
+          0.0,
+          17.78805337168626,
+          -28.628990406797627
+        ],
+        [
+          -1.5096306796203773,
+          1.5096306796203773,
+          0.0,
+          -2.4154090873926037,
+          -7.01072986429989
+        ]
+      ],
+      "reference": [
+        "0.60097983463096051331908216444282526014787597439389117089955947290096305411002727",
+        "0.73537801068931074335811737308419654938037958514316860679878125078321742002963618",
+        "5.0310864477020343697303152078608159145617811686232879072889176373048600814207319",
+        "2.5863007767684889990432694304277172430319351389895177145664085994179535157244167"
+      ],
+      "reference_gradients": [
+        [
+          "1.8887619705921608736144405564266560258811652940725102518354842422287485272958197",
+          "0.61318409821280345030661804422933922661837515995127583533177461154976567842119097",
+          "-2.5019460688049643239210586006559952524995404540237860871672588537785142057170106",
+          "-0.98109455714048557495227720435635809047322452341526832527641184410414418007188163",
+          "2.3220270839636334807462182383113476033504452187485823257218562289945343888722199"
+        ],
+        [
+          "0.54360153079498482625996900979435083608183969599104049298365129476945168856570981",
+          "-0.54360153079498482625996900979435083608183969599104049298365129476945168856570981",
+          "0.0",
+          "0.86976244927197577029746527247681975415017477796614630136989227952084170838943228",
+          "-0.5798416328479839005111044669910608176075454982736964375440137537381208562068468"
+        ],
+        [
+          "11.117533357303908984786381810268044855543913252736707308858021685707163481946273",
+          "-11.117533357303908984786381810268044855543913252736707308858021685707163481946273",
+          "0.0",
+          "17.788053371686255363093531721790232713409579446646163822210486868509413762316185",
+          "-28.628990406797619858939096437618627840578037697437262125326657203425224962733907"
+        ],
+        [
+          "-1.5096306796203745312116235857839154968190020710070577599098969189943519289758513",
+          "1.5096306796203745312116235857839154968190020710070577599098969189943519289758513",
+          "0.0",
+          "-2.415409087392599384020736872859294958366430497913746946618124390785251061976288",
+          "-7.0107298642998972441914379215476754050503805187608008516670673321618140095432515"
+        ]
+      ],
+      "value_check": {
+        "passed": true,
+        "maximum_absolute_error": 8.881784197001252e-16,
+        "maximum_scaled_error": 2.220446049250313e-16
+      },
+      "gradient_check": {
+        "passed": true,
+        "maximum_absolute_error": 7.105427357601002e-15,
+        "maximum_scaled_error": 1.912109963710656e-15
+      },
+      "passed": true
+    },
+    {
+      "case": {
+        "drift": 0.03,
+        "sigma": 0.28,
+        "horizon": 1.6,
+        "margin": 0.00125,
+        "discount": 0.7
+      },
+      "observables": [
+        0.9999826870623479,
+        0.5544925281692953,
+        2.6561072982651073,
+        3.0486450924466775
+      ],
+      "gradients": [
+        [
+          0.027600801215852414,
+          5.9325830281660094e-05,
+          -0.027660127046134075,
+          -9.492132845065684e-05,
+          0.00013365285236125596
+        ],
+        [
+          0.8486773726524216,
+          -0.8486773726524216,
+          0.0,
+          1.3578837962438746,
+          -0.14548754959755783
+        ],
+        [
+          8.831346761309534,
+          -8.831346761309534,
+          0.0,
+          14.130154818095257,
+          -11.000042652885588
+        ],
+        [
+          -0.33716406902330354,
+          0.33716406902330354,
+          0.0,
+          -0.5394625104372857,
+          -10.830218632619852
+        ]
+      ],
+      "reference": [
+        "0.99998268706234798669342505363468358981852870723060389136862901714908006068438356",
+        "0.55449252816929539351662485282198296172916023931316210194819138391230022949155099",
+        "2.6561072982651071513685282672524248433731929561806104706358480149227081139585451",
+        "3.0486450924466769322954293246173435938416885821982323440326279818027067925311672"
+      ],
+      "reference_gradients": [
+        [
+          "0.027600801215852460909035894543115526560339349909211602411098150187532200091311005",
+          "0.000059325830280833093285645177281570973430557991582487282466740986873057359286883282",
+          "-0.027660127046133294002321539720397097533769907900794089693564891174405257450597888",
+          "-0.000094921328449332954526224502273330908127951176232397129815261909944628124333043044",
+          "0.00013365285236123786854220541221112331867633674508467196553839464977708166706753349"
+        ],
+        [
+          "0.84867737265242197177730348300198206109373073532048037371471522421091649422937605",
+          "-0.84867737265242197177730348300198206109373073532048037371471522421091649422937605",
+          "0.0",
+          "1.3578837962438752302213783405714139100576396571647738911069299003128937830551661",
+          "-0.14548754959755804115185870797748832109796941333308408378680029041315317717098064"
+        ],
+        [
+          "8.8313467613095343802452203134714033353197248243053216525531278993541013203559525",
+          "-8.8313467613095343802452203134714033353197248243053216525531278993541013203559525",
+          "0.0",
+          "14.130154818095255792773513529926377196473711728137892054842808751590567716418557",
+          "-11.000042652885587558443198037021220507942594279054204812907066648873846890695132"
+        ],
+        [
+          "-0.33716406902330209355576910319002503689481104866045494004611678297635613617307475",
+          "0.33716406902330209355576910319002503689481104866045494004611678297635613617307475",
+          "0.0",
+          "-0.53946251043728337963541556558208003653401604202540754884483397730996704660918241",
+          "-10.830218632619850510465344478017651072055878342165646289029766093426915596278899"
+        ]
+      ],
+      "value_check": {
+        "passed": true,
+        "maximum_absolute_error": 4.440892098500626e-16,
+        "maximum_scaled_error": 1.4566772988772554e-16
+      },
+      "gradient_check": {
+        "passed": true,
+        "maximum_absolute_error": 2.3314683517128287e-15,
+        "maximum_scaled_error": 2.3314683517128287e-15
+      },
+      "passed": true
+    }
+  ],
+  "entrance_reference": [
+    {
+      "drift": -20.0,
+      "sigma": 1.0,
+      "duration": 1.0,
+      "order": [
+        "value",
+        "drift",
+        "sigma",
+        "duration"
+      ],
+      "actual": [
+        2.7400249894591605e-90,
+        5.5072482372124696e-89,
+        1.0987096224530348e-87,
+        -5.520948362159766e-88
+      ],
+      "reference": [
+        "2.7400249894591598862980242144140576435859736002462378496155803455496338887909738e-90",
+        "5.5072482372124673901512455617149306656149954695186611353987433091698372417656071e-89",
+        "1.0987096224530343181439510881285720754794131203034859892301330814884178144643304e-87",
+        "-5.5209483621597631895827356827870009538329253375198923246468212108975854112095619e-88"
+      ],
+      "check": {
+        "passed": true,
+        "maximum_absolute_error": 4.464794497196387e-103,
+        "maximum_scaled_error": 4.464794497196387e-103
+      },
+      "passed": true
+    },
+    {
+      "drift": -12.001,
+      "sigma": 1.0,
+      "duration": 1.0,
+      "order": [
+        "value",
+        "drift",
+        "sigma",
+        "duration"
+      ],
+      "actual": [
+        2.8857243740993637e-34,
+        3.510293095400104e-33,
+        4.1838455000486706e-32,
+        -2.120779993765329e-32
+      ],
+      "reference": [
+        "2.8857243740993804556736335286974250659388743463072267614640689902875114518607841e-34",
+        "3.5102930954001241620161674411076809385280367083720778986677241599220601470149922e-33",
+        "4.183845500048695007730231983405576739511986289748801718353712876364108437265817e-32",
+        "-2.1207799937653413084218523269897626204153818883374731267914971280849293331515163e-32"
+      ],
+      "check": {
+        "passed": true,
+        "maximum_absolute_error": 2.4632199568209675e-46,
+        "maximum_scaled_error": 2.4632199568209675e-46
+      },
+      "passed": true
+    },
+    {
+      "drift": -11.999,
+      "sigma": 1.0,
+      "duration": 1.0,
+      "order": [
+        "value",
+        "drift",
+        "sigma",
+        "duration"
+      ],
+      "actual": [
+        2.9567853756887657e-34,
+        3.596150491045171e-33,
+        4.2854531204482135e-32,
+        -2.1722944139809944e-32
+      ],
+      "reference": [
+        "2.9567853757015424042054659634114138922780420280429003417047638272076326847555218e-34",
+        "3.5961504910599801594210494493340667947319068682065737963006406520829367593382906e-33",
+        "4.2854531204658549685543140081991412473635838062997335250843190155141171604919784e-32",
+        "-2.1722944139899429083192116637336847626045723234302957659592071460291349070935444e-32"
+      ],
+      "check": {
+        "passed": true,
+        "maximum_absolute_error": 1.764158133075177e-43,
+        "maximum_scaled_error": 1.764158133075177e-43
+      },
+      "passed": true
+    },
+    {
+      "drift": -3.0,
+      "sigma": 1.0,
+      "duration": 1.0,
+      "order": [
+        "value",
+        "drift",
+        "sigma",
+        "duration"
+      ],
+      "actual": [
+        0.0007643086340954411,
+        0.0026997960632601722,
+        0.007335079555685076,
+        -0.004431848411937979
+      ],
+      "reference": [
+        "0.00076430863409544719129381678667215821936125465839819032916628773805631388765489405",
+        "0.0026997960632601890533036295351899547556587363167612987284439707116114415291442005",
+        "0.0073350795556851199686170718188977060476149542918857058561656243967780106997777076",
+        "-0.0044318484119380071756023526961210112431687318043410432572490999364453192375437478"
+      ],
+      "check": {
+        "passed": true,
+        "maximum_absolute_error": 4.423544863740858e-17,
+        "maximum_scaled_error": 4.423544863740858e-17
+      },
+      "passed": true
+    },
+    {
+      "drift": 0.0,
+      "sigma": 1.0,
+      "duration": 1.0,
+      "order": [
+        "value",
+        "drift",
+        "sigma",
+        "duration"
+      ],
+      "actual": [
+        0.7978845608028654,
+        1.0,
+        -0.7978845608028654,
+        -0.3989422804014327
+      ],
+      "reference": [
+        "0.79788456080286535587989211986876373695171726232986931533185165934131585179860368",
+        "1.0",
+        "-0.79788456080286535587989211986876373695171726232986931533185165934131585179860368",
+        "-0.39894228040143267793994605993438186847585863116493465766592582967065792589930184"
+      ],
+      "check": {
+        "passed": true,
+        "maximum_absolute_error": 0.0,
+        "maximum_scaled_error": 0.0
+      },
+      "passed": true
+    },
+    {
+      "drift": 0.2,
+      "sigma": 1.0,
+      "duration": 1.0,
+      "order": [
+        "value",
+        "drift",
+        "sigma",
+        "duration"
+      ],
+      "actual": [
+        1.0137892717265529,
+        1.158519418878206,
+        -1.245493155502194,
+        -0.3910426939754558
+      ],
+      "reference": [
+        "1.0137892717265529780966720068776078150530390888505531340194651692383929101110396",
+        "1.158519418878206054767767955172602946921498102670560442922879720208343699154931",
+        "-1.2454931555021942019123749310515344618261032040114074181028675139654547611524533",
+        "-0.39104269397545587714048454135184058413998748684484942496803141225566552953481298"
+      ],
+      "check": {
+        "passed": true,
+        "maximum_absolute_error": 2.220446049250313e-16,
+        "maximum_scaled_error": 2.1902441771441715e-16
+      },
+      "passed": true
+    }
+  ],
+  "rejections": [
+    {
+      "name": "nonpositive_discount",
+      "passed": true,
+      "error_type": "ValueError",
+      "message": "positive discount/tolerance and gap in (0,1) required"
+    },
+    {
+      "name": "normalization_gap",
+      "passed": true,
+      "error_type": "ArithmeticError",
+      "message": "1-k is below the declared conditioning threshold; q=0 unsupported"
+    },
+    {
+      "name": "unresolved_entry_flux",
+      "passed": true,
+      "error_type": "ArithmeticError",
+      "message": "entry flux mass is unresolved; refine space or cutoff"
+    },
+    {
+      "name": "unsupported_live_diffusion",
+      "passed": true,
+      "error_type": "ArithmeticError",
+      "message": "diffusion lies outside the supported binary64 arithmetic domain"
+    },
+    {
+      "name": "differentiable_discount",
+      "passed": true,
+      "error_type": "ValueError",
+      "message": "discount must be a fixed scalar, not a differentiable input"
+    }
+  ],
+  "interpretation": "Empirical FP64 quadrature and whole-normalization derivative qualification. Not a financial debt/equity contract, endogenous boundary, q=0 implementation, GPU/HIA result, training-speed claim or uniform error theorem."
+}
