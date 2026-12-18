@@ -157,13 +157,16 @@
     {
       "id": "PFT-13",
       "question": "Does the current method improve fresh large-model prompts from endpoint-only supervision?",
-      "status": "not_established_existing_negative_results",
-      "achieved": "Preserved Pythia-70M held-out failures and the information difference between single-input and cohort arms.",
+      "status": "fresh_model_forward_executed_original_fit_reconciliation_pending",
+      "achieved": "Preserved Pythia-70M held-out failures and the information difference between single-input and cohort arms. Frozen v5 Pythia-14M worker passed 20 actual qualifications; 2944 training/calibration prompts and 376832 scientific token visits executed. Two fully read B candidates fail the original 1e-7 external gradient gate; beta1 additionally changes 2 protection top1 outputs against maximum 1. Separate Newton-PCG reference passed 12 synthetic checks; no final natural-task result.",
       "evidence": [
         "REPORT.zh-CN.md",
-        "audit/RUNTIME_HIA_AUDIT.zh-CN.md"
+        "audit/RUNTIME_HIA_AUDIT.zh-CN.md",
+        "continuation_20261217/fresh_model/PARTIAL_FIT_READBACK.json",
+        "continuation_20261217/fresh_model/PROTOCOL.md",
+        "continuation_20261217/fresh_model/newton_supplement/ROOT_STATIC_REVIEW.zh-CN.md"
       ],
-      "remaining": "A new frozen model/data intervention with same-information strong baselines and retained downstream failures is required."
+      "remaining": "Recover original fit job 1a287af7ccf-774e-464e without resubmission, verify sealed selection independently, then execute frozen final evaluation. Full quality/retention and complete-grid cost gates remain open; supplementary optimizer cannot replace original failed candidates."
     },
     {
       "id": "PFT-14",
@@ -454,7 +457,7 @@
         "continuation_20261217/endpoint_control/shared_homogeneous/ROOT_INDEPENDENT_READBACK.json",
         "continuation_20261217/endpoint_control/shared_homogeneous/INDEPENDENT_STATIC_REVIEW.md"
       ],
-      "remaining": "The premise is authentic aligned paired rows. No complete admission for arbitrary untrusted moment declarations, sample-overlap protocol, general minimum-energy path, HIA deployment or model training gain is claimed."
+      "remaining": "Authentic aligned paired rows remain a premise. Arbitrary untrusted declarations and overlap admission, unrestricted global matrix minimization, HIA deployment and model gain remain open. Local global optimality and exact a-posteriori bounds are separately recorded as PFT-38 through PFT-40."
     },
     {
       "id": "PFT-35",
@@ -480,11 +483,58 @@
         "continuation_20261217/native_qualification/HIA_U64_VERIFIER_DERIVATION.md"
       ],
       "remaining": "A new HIA lowering, actual multi-Cell/state-writeback execution, properly bounded special-function coefficient compilation and end-to-end adoption remain unimplemented here. This entry records proof and source review, not a new device execution."
+    },
+    {
+      "id": "PFT-37",
+      "question": "Which stochastic terminal constraints admit finite path entropy and finite control energy?",
+      "status": "conditional_boundary_theorems_and_scalar_actual_checks_verified",
+      "achieved": "Proved the singular deterministic endpoint obstruction for nondegenerate Brownian reference, distinguished soft/Gaussian/mean-only/discrete-event objectives, and gave explicit Gaussian and degenerating-diffusion examples. 22 actual analytic checks and independent numerical quadrature are retained with two failed initial integrators.",
+      "evidence": [
+        "continuation_20261217/STOCHASTIC_ENDPOINT_BOUNDARIES.zh-CN.md",
+        "continuation_20261217/STOCHASTIC_ENDPOINT_CHECK_RECEIPT.json",
+        "continuation_20261217/STOCHASTIC_ENDPOINT_INDEPENDENT_REVIEW.zh-CN.md"
+      ],
+      "remaining": "Known reference dynamics and realizable control channels are required. These scalar examples do not infer a high-dimensional unknown boundary function or demonstrate LLM training."
+    },
+    {
+      "id": "PFT-38",
+      "question": "Can the shared matrix minimum-energy control be characterized beyond endpoint reachability?",
+      "status": "existence_and_geodesic_characterization_proved",
+      "achieved": "Established global minimizer existence, Euler-Poincare dynamics, product-exponential flow, rank-at-most-r initial control, reduction to minimum-norm endpoint roots and at-most 2r active subspace. SPD and two-dimensional scaled-rotation cases have explicit global values; a broad real-log claim is rejected by diag(-1,-2).",
+      "evidence": [
+        "continuation_20261217/endpoint_control/SHARED_MATRIX_GEODESIC_PROOF.zh-CN.md"
+      ],
+      "remaining": "Arbitrary shooting roots are not necessarily global minima. A generic efficient global minimum-norm-root algorithm is not supplied."
+    },
+    {
+      "id": "PFT-39",
+      "question": "Is there a constructive region where shared matrix controls have a unique computable global minimum?",
+      "status": "explicit_local_region_proved_and_actual_numerical_reference_verified",
+      "achieved": "For exact squared endpoint displacement at most 49/102400, proved contraction on radius 1/32 with q <= 585/1984, uniqueness and global minimum via energy/existence. Actual root 12 and independent 8 numerical tests include coupled ODE, conservation and original-row checks. First 11/12 stopping-accuracy failure retained and resolved by tighter solver stopping tolerance.",
+      "evidence": [
+        "continuation_20261217/endpoint_control/LOCAL_SHARED_CONTROL_CONTRACTION.zh-CN.md",
+        "continuation_20261217/endpoint_control/shared_homogeneous/local_solver/ROOT_RECEIPT.json",
+        "continuation_20261217/endpoint_control/shared_homogeneous/local_solver/INDEPENDENT_RECEIPT.json"
+      ],
+      "remaining": "The condition is sufficient and local. Floating solver alone has no rigorous execution-error enclosure; high rank, genuine source rows and neural nonlinearities retain their own obligations."
+    },
+    {
+      "id": "PFT-40",
+      "question": "Can a stored numerical shared-control matrix receive an exact a-posteriori parameter-field error bound?",
+      "status": "exact_rational_reference_proved_and_independently_verified",
+      "achieved": "Exact S/B/e projection, rational degree8 residual, strict exponential-product tail and upward integer-square-root enclosures bound parameter, field, flow, energy and original rows. Root 8 tests include 1556 sqrt cases; independent 7 use rational log/exp intervals. Both raw and projected controls, input statistics and hashes are bound. Failed initial test assertion retained; algorithm unchanged.",
+      "evidence": [
+        "continuation_20261217/endpoint_control/shared_homogeneous/rational_bound/README.zh-CN.md",
+        "continuation_20261217/endpoint_control/shared_homogeneous/rational_bound/RATIONAL_CONTROL_POSTVERIFIER_PROOF.zh-CN.md",
+        "continuation_20261217/endpoint_control/shared_homogeneous/rational_bound/ROOT_RECEIPT.json",
+        "continuation_20261217/endpoint_control/shared_homogeneous/rational_bound/INDEPENDENT_RECEIPT.json"
+      ],
+      "remaining": "Dimension <= 8 reference profile does not bound arbitrary rational bit complexity. The bound concerns the exact real field generated by stored matrices; actual floating matrix exponentials, Q24/HIA execution, source authenticity and model utility are not included. No machine-checked theorem claim."
     }
   ],
   "last_updated": "2026-12-17 America/New_York",
   "latest_continuation": {
-    "source_head_before_ledger_update": "84d30c18d1e64ac53cdb94a29bfc5c6a469dd5c5",
+    "source_head_before_ledger_update": "127a39c51aace39ebe46748384cbe852860fdbb6",
     "scope": "Separate mathematical and implementation results do not reclassify the original57/16/41 ledger.",
     "native_gate": "372+10 actual tests and24 actual inputs; one reviewed equivalent post-test source fix",
     "numerical_control": "39 actual V2 tests",
@@ -495,6 +545,20 @@
       "head": "4a2595e6eef90d4e2340a044247bf2db0d1fcf81",
       "new_charpoly_dispatch": "HTTP403 rejected; no new run"
     },
-    "twenty_hours_claimed_complete": false
+    "twenty_hours_claimed_complete": false,
+    "shared_geodesic": "Global existence/characterization plus constructive local global minimum.",
+    "shared_control_qualified_tests": {
+      "numerical_root": 12,
+      "numerical_independent": 8,
+      "rational_root": 8,
+      "rational_independent": 7
+    },
+    "fresh_model": {
+      "scientific_prompts_observed": 2944,
+      "scientific_input_token_visits": 376832,
+      "final_test_observed": false,
+      "original_fit_job": "1a287af7ccf-774e-464e",
+      "transport_reconciliation_pending": true
+    }
   }
 }

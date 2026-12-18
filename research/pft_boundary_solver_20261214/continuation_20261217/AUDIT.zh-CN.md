@@ -59,6 +59,40 @@ PFT最新稿位于revision/pft-jmlr-adaptive-20261214-3d9c，默认分支主要�
 
 V1浮点实现已发现强收缩相消、极端时长中间溢出与正有理系数下溢误分类；反例原样保存。V2采用正项log-sinh比、精确二进制浮点对应Fraction的控制偏移、指数分离乘除和显式数值范围错误。Mac Python3.14.3/NumPy2.4.2实际通过39项测试（原23+新16），7份源码前后摘要不变；保留64eps角度近共线约定，尚不承诺所有实数输入的准确求值。[V2完整修复与实际回执](endpoint_control/numeric_v2/NUMERICAL_REPAIR_V2.md)保留原控制的动力学、PMP、能量扰动和独立RK4检查。此处尚无新的LLM训练质量结果。
 
+## 共享矩阵全局最优场与局部直接求解
+
+对上述共享矩阵问题，已补出最优控制的存在性及 Euler–Poincaré 方程 \(A'=AA^\top-A^\top A\)。令 \(N=TA(0)\)，其基本解为
+
+\[
+F(t)=\exp[(t/T)(N-N^\top)]\exp[(t/T)N^\top].
+\]
+
+取 U 为 col(X) 的正交基，最优初始矩阵满足 \(N=\Gamma U^\top\)，秩不超过 rank(X)。全部全局最优控制对应端点方程 \(\Phi(\Gamma U^\top)U=YX^\dagger U\) 的最小 Frobenius 范数根，能量为 \(\|\Gamma\|_F^2/(2T)\)。一般射击方程的任意根不能直接称作全局最优。SPD 和二维缩放旋转给出额外显式解；“所有正行列式实正规矩阵均有实对数”的过强说法由 diag(-1,-2) 反例排除。
+
+更进一步，在 \(\|BS^\dagger-SS^\dagger\|_F^2\le49/102400\) 的明确充分条件下，固定点迭代唯一收敛，并由全局极小存在性和能量界证明其解也是唯一全局极小。所有迭代只需 span(U,V) 中至多2r维的子空间；r本身仍可很大。相应数值实现已实际通过根12项、独立8项测试；独立检查直接积分 A/F/能量耦合ODE并验证守恒量，未只复算相同公式。
+
+新增精确有理数后验核验器处理保存下来的矩阵 N。它从完整S/B/e构造精确投影，八阶矩阵多项式与严格指数余项给出端点残差，再经收缩界推导整个连续参数场、流、能量及原始行的误差界。根8项和独立7项实际通过，独立 log/exp 对照使用有理数级数。示例参数误差上界约7.87e-17至9.46e-17；该值只属于已检查输入。实现当前维数范围≤8，不包含浮点执行、定点量化误差或任意位宽的资源保证。
+
+[测地线证明](endpoint_control/SHARED_MATRIX_GEODESIC_PROOF.zh-CN.md)、[局部收缩与全局最优性](endpoint_control/LOCAL_SHARED_CONTROL_CONTRACTION.zh-CN.md)、[数值资格](endpoint_control/shared_homogeneous/LOCAL_SOLVER_NUMERICAL_QUALIFICATION.zh-CN.md)及[精确后验核验](endpoint_control/shared_homogeneous/rational_bound/README.zh-CN.md)包含完整证据。两次初始失败分别是数值默认停止阈值过宽和平方根测试断言错误，均保留原件、修复与实际重跑。它们没有改写任意 Transformer 的可识别性条件。
+
+## 随机终端边界的可达性与代价
+
+固定非退化 Brownian 参考下，若要求连续终态恰等于一个确定点，则其参考概率为零；该硬终态不能由有限路径相对熵或相应有限归一化控制能量实现。软终端代价、非零方差目标分布、只指定期望和有正概率的离散 token 事件是不同问题。已分别推导 Gaussian KL 控制、终端均值约束、事件条件化和退化扩散反例，避免将“一个最终答案”误当作任意 FBSDE 的完整终端函数。
+
+[边界证明](STOCHASTIC_ENDPOINT_BOUNDARIES.zh-CN.md)、[例子](STOCHASTIC_ENDPOINT_EXAMPLES.zh-CN.md)、[独立审阅](STOCHASTIC_ENDPOINT_INDEPENDENT_REVIEW.zh-CN.md)及[实际回执](STOCHASTIC_ENDPOINT_CHECK_RECEIPT.json)分开保存。22项解析检查通过；独立数值积分的36,550次函数求值只是这些标量例子的核对，不计作训练样本。初始两种积分器失败也保留。有限概率事件的最小熵成本为负对数事件概率；参考编辑动力学与事件概率仍须已知或实际估计。
+
+## 新一轮真实模型：已执行前向，最终收益尚未取得
+
+新的自然文本协议在 Pythia-14M 官方 checkpoint 上冻结完整词表交叉熵、保护指标、九组超参数、候选选择与最终测试顺序。实际加载14,067,712个参数，CPU FP32/eager，readout形状50304×128；canonical完整模型与backbone加最后head的独立探针误差为零。最终v5 worker的20项资格检查通过，源码和依赖均冻结。
+
+正式fit已实际完成2,944个训练与校准输入的前向计算，即376,832个输入token访问；这与前文归档激活的纯算术重用不同。它得到846个可写类别，共同feature阶段14.7357秒。该时间不是完整训练耗时；单独loader探针的32token也另行计量。
+
+已完整读回的 B_rho1e-01_beta256 和 B_rho1e-01_beta1 均正常返回，但原坐标相对梯度分别为4.2786e-4和1.4389e-6，未通过冻结的1e-7门槛；后者保护集top-1变化2项，还超出原1项上限。它们均保留为不合格候选。优化器返回、训练目标降低、校准NLL改善都不能替代预设门槛，更不能称最终测试成功。
+
+原正式job为1a287af7ccf-774e-464e，保持原request/idempotency身份。ROG连接中断，当前终态和封存选择尚未核实，未重投该科学fit。参考Newton-PCG补充求解器在相同完整词表目标上通过12项本地合成资格，并已根审阅；补充实验只允许使用训练缓存，另行冻结，不覆盖原LBFGS结果和选择。最终未见测试结果、完整grid成本比较及同质量收益均仍开放。
+
+见[冻结协议](fresh_model/PROTOCOL.md)、[原源码资格](fresh_model/QUALIFICATION_V5_20_TESTS.json)、[实际前向与失败候选](fresh_model/PARTIAL_FIT_READBACK.json)以及[补充求解器审阅](fresh_model/newton_supplement/ROOT_STATIC_REVIEW.zh-CN.md)。
+
 ## 新增PSD结果
 
 原有限profile为增广维度d≤65、整数Gram元素绝对值≤2^70。
@@ -146,7 +180,7 @@ typed moment、PSD-sum和ridge入口已接通，原G/RHS/prior/λ及ridge核心�
 
 这些离散界必须再加系数误差、初态量化及逐步执行误差。已核读CellHead源码采用整行i128 MAC后向零除以Q24，因此每个成功输出行执行误差严格小于2^-24；最近值系数生成器的半LSB界不能拿来替代这个kernel界。feature、参数和输出±8，uncertainty非负；action上限16与训练feature上限64也不能混称。两个已证明反例说明端点合法不保证齐次最优轨迹中间不越界，增加N也不保证固定Q24精度更准。
 
-[HIA整数核验备忘](native_qualification/HIA_U64_VERIFIER_DERIVATION.md)还给出用bounded u64替代大整数乘加中间值的模运算路线。该备忘及离散桥都是推导与固定源码语义审阅；新的HIA lowering、状态回写循环、多Cell执行图与性能尚未实际完成。
+[HIA整数核验备忘](native_qualification/HIA_U64_VERIFIER_DERIVATION.md)还给出用bounded u64替代大整数乘加中间值的模运算路线。该备忘及离散桥都是推导与固定源码语义审阅；独立单步HIA验收已另行推进，完整原生测量artifact正在回收。状态回写循环、多Cell执行图、原小数系数profile与端到端性能仍需单独验收。
 
 ## 计算资源与执行
 
@@ -154,7 +188,7 @@ ROG rustc1.100.0实际编译，数学核8/8通过。首次额外-D warnings在�
 
 已优先实查hepta-runtime的云资源：三组Kaggle为HTTP_ERROR，三组Colab为AUTH_KEYRING_LOCKED，没有写成成功申请或训练。旧PFT-25与PFT-18已再次按原provider/request身份inspect：PFT-25仍为RECONCILIATION_REQUIRED、submit unknown及HTTP_ERROR；PFT-18为REMOTE_TERMINAL、provider succeeded，但原source artifact仍未找回。详见[原身份重查原件](recovery/ORIGINAL_CLOUD_REINSPECTION_20261217.json)。
 
-共享环境从reconnecting变为offline；源在此前逐段推送，新的重建/验收脚本通过GitHub接口继续保存。ROG借用旧Git对象遇missing blob后，改为隔离空仓抓固定源；未知启动回执保持原job身份。另探查健康的Mac/pocket4执行条件。
+共享环境曾从reconnecting变为offline；源码此前逐段推送，新的重建/验收脚本继续通过GitHub接口保存。后续本地执行恢复，/workspace空间不足，隔离参考实验在/tmp执行并冻结源码。ROG借用旧Git对象遇missing blob后，改为隔离空仓抓固定源；未知启动回执保持原job身份。另探查健康的Mac/pocket4执行条件。
 
 完整Mac原生验证的372+10测试和24个输入已完成，且just fix/just fmt退出0。首次source closure遗漏自动target根、随后include_str fixture缺失，都通过恢复同commit原文件解决；失败原件保留。GitHub研究分支push不会自动触发现有CI；原workflow请求50219079542在本次读回时仍queued，后来charpoly派发HTTP403另行留档，Mac通过不能写成GitHub工作流通过。详见[原始拒绝与恢复记录](native_qualification/CI_REJECTION_AND_SOURCE_CLOSURE_RECOVERY.json)。
 
@@ -164,7 +198,7 @@ ROG rustc1.100.0实际编译，数学核8/8通过。首次额外-D warnings在�
 | 原义务 | 当前状态 | 需要的闭合证据 |
 |---|---|---|
 | PFT-26 自动变换/一般有限PSD | 原witness及新charpoly的有限profile数学、源码、完整原生门均已验证 | 有界整数行真实性、来源、任务收益与采用仍是独立义务 |
-| PFT-13 新任务模型收益 | 开放 | 未见任务、等信息强基线、实际新forward及保护指标 |
+| PFT-13 新任务模型收益 | 已有新forward；收益仍开放 | 恢复原fit、核对封存选择、完成未见任务与等信息强基线的最终质量/保护指标 |
 | PFT-14 同质量去中心化完整成本 | 开放 | 真实物理分片、通信/验算/重试/采用成本，质量匹配后优于基线 |
 | PFT-15 owner采用/版本一致性 | 开放 | 实际写入、活跃版本校验、旧版本拒绝和回滚 |
 | PFT-18 原cloud缺失artifact | 保持恢复义务 | 找回原source或核实原终态，新run不能代替 |
