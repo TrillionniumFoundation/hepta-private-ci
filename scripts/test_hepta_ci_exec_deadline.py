@@ -1,7 +1,5 @@
 """Exercise real process deadlines and strict process-state observation."""
 
-from __future__ import annotations
-
 import contextlib
 import errno
 import hashlib
@@ -85,6 +83,9 @@ class CommandDeadlineTests(unittest.TestCase):
             record["returncode"], 0, "parent itself should have exited normally"
         )
         child_pid = int(self.log.read_text().strip())
+        self.assert_descendant_stopped(child_pid)
+
+    def assert_descendant_stopped(self, child_pid):
         # An orphan may briefly remain a zombie until init reaps it. It must no
         # longer execute or retain a pipe after process-group cancellation.
         for _ in range(100):
