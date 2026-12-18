@@ -1,0 +1,84 @@
+{
+  "schema": "duration-grid-static-mathematical-peer-review-v1",
+  "reviewer": "law_derivatives",
+  "reviewed_commit": "bee26472bbd13fc32bed636113196863c683086a",
+  "result": "no_mathematical_or_oracle_blocking_findings_in_registered_scope",
+  "scientific_execution_performed": false,
+  "bindings": [
+    {
+      "path": "grid_control.py",
+      "git_blob": "b9e5e6f98cceb89b8c8dd4b2cb12e8cc6ee45cd7",
+      "sha256": "2f03e84579d239f1fea90145578da1cbe310821e70cf4bbefc2d0379d94d2237"
+    },
+    {
+      "path": "grid_oracle.py",
+      "git_blob": "bdacc7896b06d5f2a66bf4e21c6862676d158c75",
+      "sha256": "01b31c042d57b18f2e6886d616e242818543b3aa34a2908cdbf9328469de7f60"
+    },
+    {
+      "path": "verify.py",
+      "git_blob": "86f4abf814765c8c38d2398d451228cdb282264e",
+      "sha256": "30ddc48ba5f253b869d594c14416f0a20313141bf832605d92092fc1a550a869"
+    },
+    {
+      "path": "METHOD_ZH.md",
+      "git_blob": "1240ad54d59ef05ea95b49b61c98c7566092515f",
+      "sha256": "4462cdfbc6f0cba7f09cc9558e46d0abfc27d8b1a3056fd4a2bb52a465eaad32"
+    },
+    {
+      "path": "../contract.py",
+      "git_blob": "9368df21766ba1f2d459111ee151f9e931b86f42",
+      "sha256": "d88fd2def5d70f6ee6c5a64c741575405e648acae47624142baa23b5f586c890"
+    },
+    {
+      "path": "../control.py",
+      "git_blob": "f058b03e78292358875dbe9ddc402ae1c151b411",
+      "sha256": "d3262ea1d9bec853cd1d967f2d091c4aa5f97026fe3f67df33c97e673d3f94ae"
+    },
+    {
+      "path": "../oracle.py",
+      "git_blob": "2e6cedd7cca207b73b862d8b60eb113abb1ae836",
+      "sha256": "5f38b22e5285fb683a37b7e2237cca16f572723220edad5527a620f7e37c09e6"
+    },
+    {
+      "path": "../closed_leaf_v2/closed_leaf.py",
+      "git_blob": "e725f4e121cdb90553bc34e0531b4a926ffacc51",
+      "sha256": "587ce403f53c4bdc206cd33974a3a70513a5a8a41345e2aa588b3d8c3a645d20"
+    },
+    {
+      "path": "../closed_leaf_v2/control_fast.py",
+      "git_blob": "39e70f8386f810ca1b42bab29a5543c9865eb324",
+      "sha256": "b9355dd87141f1b4b1f82c1a9a24dd816f8fd6d1638619dcbecd1d0e22550a14"
+    },
+    {
+      "path": "../../CONTROLLED_DURATION_AND_BUDGET_ZH.md",
+      "git_blob": "29f99a0b022b9524589d2f131579f958ef2ec3cf",
+      "sha256": "658f395efc364f06e6ae662c81087a0fd3a807b64ba88e4aaad173ef3a3fda4c"
+    },
+    {
+      "path": "PROTOCOL.json",
+      "git_blob": "22c352d0cfad91a956e9537c778b6bb85b2fd366",
+      "sha256": "f60097a8df07f35a6529f3d3ea2352150f5b7718bdfeed498cbc19506e9f0ca7"
+    }
+  ],
+  "checks": [
+    "Finite grid covers[0,4], includes emit0, is independent of B/t, and only masks feasibility. Original global H is passed unchanged into child states and closed leaves.",
+    "Budget-copy proof is valid under this contract: nonnegative budget credit, B-independent law/cost/risk, same discount path in[0,1]. The mandatory emit/reset reserve remains physical, and actual work is integrated under the original measure.",
+    "Child grid values may jump at feasibility boundaries. For fixed root state/action, h(u) is bounded measurable and independent of selected cap L because global H is preserved. Integral_0^L f(u)exp(-rho*h(u))du is absolutely continuous. Combining it with the smooth timeout term yields the a.e. derivative and uniform Lipschitz bound.",
+    "The payoff box covers all reachable states/layers: nonnegative gains/bonus/credit, bounded progress and time; min(0,g_low)-N*max(k_U+c_U*H) and max(0,g_high) survive discount and CE. Risk<=rho_base+rho_time+rho_missing.",
+    "The Brownian density upper bound follows by dropping exp(-mu^2*u/(2*sigma^2)) and maximizing u^(-3/2)exp[-gap^2/(2*sigma^2*u)]. Registered positive gap/sigma lower bounds and finite action maxima make it uniform.",
+    "|Q'(L)|<=fbar*expm1(rmax*R)/rmax+C follows by bounding the difference of exponential hit/timeout terms over the common payoff range and using tilted timeout mass<=1. The rho0 limit is R. N*K*q follows by downward grid rounding plus CE1-Lipschitz induction; it is not a floating interval/global quadrature error claim.",
+    "For N2 oracle, credit=lateness=rho_time=delta0 makes all child leaf values/physical statistics constant between exact budget/time mask thresholds. Progress-dependent risk remains valid because progress is fixed on the root-hit segment.",
+    "Independent interval moments are correct: mass=F(right)-F(left); first moment=[E min(tau,u)-u*S(u)]_left^right; exponential tilt uses sqrt(mu^2-2*sigma^2*rho*c_U). Root work/elapsed/hits/terminal_reward then use physical mass/first moments, never tilted weights.",
+    "The one-event oracle includes reset budget credit inside its hit gain and running credit/lateness in its duration slope. Discounted leaves use direct mp integrals with the original global H.",
+    "All registered radicals are within the real-root oracle domain; unsupported generic regimes explicitly raise rather than silently continue.",
+    "Verifier's static count34 is consistent. Old-cap negative-drift comparison, new nested budgets, grid refinement, two-event five-field comparisons, full-H early-hit probe and random-duration discount are distinct checks."
+  ],
+  "scope": [
+    "Recursive state-reset-risk NDU profile, not arbitrary static global entropic utility.",
+    "Known-law abstract event controller; no multimodal content quality or learned-policy performance claim.",
+    "Ordinary floating K and quad_vec error diagnostics are not outward-rounded total error guarantees.",
+    "Review checked new implementation/proof/oracle and relevant original helpers; all11 registered dependency/source byte identities were independently matched."
+  ],
+  "requested_edits": []
+}
