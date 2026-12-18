@@ -1,0 +1,118 @@
+{
+  "schema": "ndu-two-point-implicit-z-independent-static-and-original-result-review-v1",
+  "reviewer": "runtime_compute",
+  "verdict": "PASS_WITH_SCOPE_LIMITS",
+  "blockers": [],
+  "frozen_commit_reported_by_root": "5cd587e702acf0a38dd61c8d09a958142ba2d91c",
+  "sources": {
+    "note": {
+      "git_blob": "4b7c119a9fc05d9ce8aca6919fdb8f987a9817b3",
+      "bytes": 4478,
+      "lines": 86,
+      "sha256": "ed09f5c4d3e0770331cc061a27a5cebd6bdaaa2bfccba08e4edf2ad789810d4e"
+    },
+    "executable": {
+      "git_blob": "21f1be13ad284cf9c568195465cc77eb198cc0e0",
+      "bytes": 5160,
+      "lines": 126,
+      "sha256": "64f0c5bdb80bf6ab95d2fba199cecd585da4ed034562f7f6933acd45aee9c5dd"
+    },
+    "original_result": {
+      "git_blob": "293d45c88f7bbae5dd32ef8f640fc6244e54baa3",
+      "bytes": 2318,
+      "sha256": "ca4a295a1a09614bffe2891047392752b4de0ac795d21c76413db5ea348c61c2"
+    }
+  },
+  "actual_read_scope": [
+    "Complete frozen 86-line note and 126-line executable read as text.",
+    "Complete existing 2318-byte original result read; all five rows, both proposals, outside-domain counterexample, scope and resource fields inspected.",
+    "Local source/note/result byte counts, SHA256 and Git blob identities computed by read-only hashing and matched to the pinned objects. The existing result was uploaded unchanged; no numerical evaluation was repeated."
+  ],
+  "mathematical_checks": [
+    {
+      "claim": "Unique finite implicit solution and two-point martingale representation",
+      "assessment": "For fixed alpha>=0, eta>=0, Delta>0, mean=(v_plus+v_minus)/2 and z=(v_plus-v_minus)/(2*sqrt(Delta)). Since 1+alpha*Delta>0, y=(mean-eta*Delta*z^2/2)/(1+alpha*Delta) uniquely solves y=mean+Delta*g(y,z). On this two-atom space V_next=mean+z*DeltaW exactly, hence V_next=y-Delta*g(y,z)+z*DeltaW without an additional orthogonal increment."
+    },
+    {
+      "claim": "Full implicit derivative",
+      "assessment": "With fixed law, alpha, eta and Delta, (1+alpha*Delta)*dy/dtheta=dmean/dtheta-eta*Delta*z*dz/dtheta. The denominator is 1-Delta*g_y; the second term is Delta*g_z*dz/dtheta. The displayed signs and coefficients are correct. The calculation is a path derivative under a fixed two-point law; it does not supply the extra law-score terms needed if the probabilities or conditional innovation law were learned."
+    },
+    {
+      "claim": "Monotonicity and sup-norm contraction domain",
+      "assessment": "The two child partials are (1-eta*sqrt(Delta)*z)/(2*(1+alpha*Delta)) and (1+eta*sqrt(Delta)*z)/(2*(1+alpha*Delta)). They are nonnegative precisely on the displayed full two-child slab |eta*sqrt(Delta)*z|<=1. The slab is convex, so integration of these derivatives along a segment joining two admissible child vectors gives order preservation for comparable vectors and Lipschitz factor 1/(1+alpha*Delta) in sup norm. This is not a claim of monotonicity for arbitrary terminal differences."
+    },
+    {
+      "claim": "Fixed shared-parameter model",
+      "assessment": "For Delta=1, alpha=1/4, eta=1/2, the specified children give mean=1/2+theta/10 and z=1/2+theta, hence y=7/20-3*theta/25-theta^2/5. On |theta|<=1/16 the stated z and weight intervals are correct, and both proposals remain in this interval."
+    },
+    {
+      "claim": "Independent algebraic and finite-difference checks",
+      "assessment": "The explicit quadratic and derivative agree with the implicit rational map. The centered difference is exact for this quadratic; at each endpoint the inward three-point formula is exact and all its points remain in the allowed interval. Innovation-label exchange reverses z and leaves z^2 and y unchanged. These are identities for this specified finite model, not a numerical convergence experiment."
+    },
+    {
+      "claim": "Direction reversal and finite proposal changes",
+      "assessment": "At theta=0, the complete derivative is -3/25 while omission of g_z, retaining the g_y denominator, gives 2/25. With the frozen rate 1/16 the proposals are -3/400 and 1/200. Substitution into the declared quadratic yields respectively 711/800000>0 and -121/200000<0, as recorded in the original result. This comparison uses the stated parameter coordinate and rate and does not rank arbitrary optimizers or neural parameterizations."
+    },
+    {
+      "claim": "Outside-domain comparison failure",
+      "assessment": "For v_minus=0, v_plus=5, eta*z=5/4 and the plus-child partial is -1/10. Increasing v_plus by 1/100 gives the recorded change -201/200000<0. This is an explicit failure of this discrete map outside its admissible monotonicity slab, not a counterexample to a continuous BSDE comparison theorem."
+    }
+  ],
+  "original_result_inspection": {
+    "schema": "ndu-two-point-implicit-z-exact-v1",
+    "groups": 3,
+    "parameter_points": 5,
+    "all_checks_passed": true,
+    "reported_python": "3.12.16",
+    "reported_isolated": true,
+    "reported_bytecode_disabled": true,
+    "source_sha256_matches_frozen_executable": true,
+    "reported_process_cpu_seconds": 0.037710092,
+    "reported_max_rss_kib_linux": 10752,
+    "reported_elapsed_before_serialization_seconds": 0.0008967610046966001,
+    "reported_limits": {
+      "CPU": [
+        2,
+        3
+      ],
+      "AS": [
+        134217728,
+        134217728
+      ],
+      "FSIZE": [
+        131072,
+        131072
+      ],
+      "CORE": [
+        0,
+        0
+      ],
+      "affinity": [
+        0
+      ],
+      "nice": 15
+    },
+    "accepted_real_candidate": false,
+    "result_preserved_without_rewriting": true,
+    "exit_0_and_unique_execution": "Reported by root; this reviewer inspected the existing complete result and source, not a separate process-exit record."
+  },
+  "limits_and_nonclaims": [
+    "The result is a finite Bernoulli implicit scheme at Delta=1. No Brownian limit, continuous BSDE discretization convergence, multidimensional comparison or general NDU training theorem is proved by these checks.",
+    "The driver is fixed. The only variable is the explicit bounded shared terminal-value parameter. The terminal values need not lie in [0,1]; they are values of this artificial finite example, not the natural36 external quality score.",
+    "General continuous use needs appropriate well-posedness, integrability/quadratic-z control and a consistent stable convergent scheme. A theorem requiring global z-Lipschitz drivers cannot be applied directly to this quadratic driver.",
+    "All numerical assertions are Python assert statements. The frozen actual invocation must remain Python3.12.16 -I -B with no -O. The assertion testing optimize==0 is itself disabled by -O; this source is not an admission guard for arbitrary optimized invocations. The original isolated nonoptimized contract is the scope of this review.",
+    "The result records a source-file hash at publication, not an independent proof of the exact bytes compiled by an arbitrary process. The immutable source and original launch binding must remain archived. No retrofit or rerun of the original successful observation is requested.",
+    "Resource values above are the retained process observations; this review did not set limits, test kernel enforcement or measure a new process."
+  ],
+  "reviewer_activity": {
+    "AST_parse": false,
+    "candidate_import": false,
+    "Fraction_evaluation": false,
+    "verifier_execution": false,
+    "new_scientific_computation": false,
+    "model_forward": false,
+    "RNG": false,
+    "H_calls": 0,
+    "ref_updates": 0
+  }
+}
