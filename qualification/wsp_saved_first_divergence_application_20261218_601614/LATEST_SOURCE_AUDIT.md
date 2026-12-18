@@ -10,7 +10,7 @@ Fit53的85→48冻结表征与4行读出对应Q147、Belief49。Call/Put来自�
 
 固定策略上的自由Bellman下势可行性，与共享神经参数argmax决定策略后的联合问题，是不同对象。现有 adjustable Bellman lower-potential 完备性不使后者全局凸。冻结实际BP4 Belief49后优化Q147是一个新的受限凸问题，需要准确保持固定witness、法定margin、F32误差与原Actor全图门槛。
 
-A3违反BP4最终981约束相关的两状态要求，BP4通过A3的112约束。A3/BP4范数约0.01964756/0.10302046的5.24倍差距不能当成同一优化问题的求解器差距。981包括比较约束、alias组两个belief-trust约束和半径约束，不全是动作比较。
+A3违反BP4最终981条分数比较中涉及两状态的要求，BP4通过A3的112条分数比较。A3/BP4范数约0.01964756/0.10302046的5.24倍差距不能当成同一优化问题的求解器差距。原BP4 `STATE_CONSTRAINTS.private.json.gz`（SHA256 `1e72b37d710f9e73631d7b05473ecfadd8d74e0476a8dd4521a9f857d16cfd2c`）逐字核对为272个selected states/alias groups、981条分数比较、544条belief-trust约束及1条半径约束，共1526条。此前本说明将981误写成总约束数；这是文档计数更正，没有改动保存的实验数据。
 
 父任务独立检查的当前Pocket4 Laya/ModernBERT不是Fit53。其ACT低秩A采用随机非零初始化、B为零；这不构成双因子同时为零的dead-LoRA缺陷。父任务已核对training-only温度与实际base温度的区别。本子任务没有访问或修改live checkpoint，不将Fit53结果冒充当前大模型改善。
 
