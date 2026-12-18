@@ -95,6 +95,31 @@ def main():
     contrast_bound = contrast_norm
     while Fraction(contrast_bound) ** 2 < contrast_squared:
         contrast_bound = math.nextafter(contrast_bound, math.inf)
+    effective = {}
+    for name in ("model.scorer.1", "model.scorer.3", "model.act_head.2"):
+        shape_a, factor_a = child[name + ".A"]
+        shape_b, factor_b = child[name + ".B"]
+        rank, columns = shape_a
+        rows, rank_b = shape_b
+        if rank != rank_b:
+            raise ValueError("FACTOR_SHAPES")
+        current = [math.fsum(factor_b[r * rank + k] * factor_a[k * columns + j] for k in range(rank)) for r in range(rows) for j in range(columns)]
+        if name + ".A" in parent:
+            parent_a_shape, parent_a = parent[name + ".A"]
+            parent_b_shape, parent_b = parent[name + ".B"]
+            if parent_a_shape != shape_a or parent_b_shape != shape_b:
+                raise ValueError("PARENT_FACTOR_SHAPES")
+            previous = [math.fsum(parent_b[r * rank + k] * parent_a[k * columns + j] for k in range(rank)) for r in range(rows) for j in range(columns)]
+        elif name == "model.act_head.2":
+            previous = [0.0] * len(current)
+        else:
+            raise ValueError("MISSING_PARENT_PRICE_ADAPTER")
+        effective[name] = {
+            "editable_coordinates": len(current), "rank_cap": rank,
+            "parent_adapter_frobenius": math.sqrt(math.fsum(x * x for x in previous)),
+            "child_adapter_frobenius": math.sqrt(math.fsum(x * x for x in current)),
+            "delta_adapter_frobenius": math.sqrt(math.fsum((x - y) ** 2 for x, y in zip(current, previous))),
+        }
     result = {
         "schema": "hepta.pocket4.saved-calibration-weight-diagnosis.v1",
         "metadata_sha256": hashlib.sha256(metadata_bytes).hexdigest(),
@@ -104,6 +129,8 @@ def main():
         "incremental_gain_exact_from_serialized_statistics": str(incremental_gain),
         "training_rows": n, "independent_rows": 0, "held_out": False,
         "new_actor_calls": 0, "gradient_steps": 0, "live_weight_writes": 0,
+        "effective_adapter_changes": effective,
+        "effective_norm_scope": "Approximate norms of real-arithmetic B*A from stored F32 factors; frozen base excluded. Not a bitwise complete-forward or full-model relative-trust check.",
         "tensor_inventory": {label: {key: {"shape": shape, "scalars": len(values), "nonzero": sum(x != 0 for x in values), "l2": math.sqrt(sum(x*x for x in values))} for key, (shape, values) in tensors.items()} for label, tensors in (("parent", parent), ("child", child))},
         "action": {
             "semantic_labels": ["ACT", "ESCALATE"], "trade_permission": False,

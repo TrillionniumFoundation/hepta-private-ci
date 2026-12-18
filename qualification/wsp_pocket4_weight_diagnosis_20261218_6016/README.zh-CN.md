@@ -18,6 +18,16 @@
 
 底座有 170 个张量、321,908,998 个标量（包括温度 buffer）。父适配器有 4 个 F32 张量、2,313 个标量，最新候选有 6 个 F32 张量、2,379 个标量。完整小适配器和原始主机回执保存在私有证据包，Git 中保留身份、聚合结果和复核程序。
 
+对低秩因子应比较有效矩阵 `B_child A_child − B_parent A_parent`，单独比较 A 或 B 范数会受等价缩放影响。用实际保存的 F32 因子重建，有效修改的 Frobenius 范数如下；这些是实数代数近似值，不是完整底座的相对 trust 检查，也不声称与所有 F32 推理舍入次序逐字等价。
+
+| 适配器 | 可编辑有效坐标 | rank 上限 | 相对父适配器的有效修改范数 |
+|---|---:|---:|---:|
+| scorer.1 | 3,072 | 2 | 0.006038992990 |
+| scorer.3 | 768 | 1 | 0.001952419352 |
+| act_head.2 | 128 | 1 | 0.001376527637 |
+
+父 ACT 的有效矩阵为零。合计 3,968 个允许修改的矩阵坐标与 2,379 个因子标量是不同计数，均不能当成可独立任意设置的完整模型参数。
+
 最近候选记录 SHA256 为 `4e394fc98e2cce78629ca38f024b403f9fbcf236f5c521167a1dd6861e0ca6a9`。候选要求独立未来评估；当前未获得 forward trial 是数据窗口/可用性门的结果，不能写成质量试验已失败。
 
 同时观察到可用融合窗口 0、不可用 24，最新记录行情距快照约 44 天；执行服务反复退出，两个控制 socket 不存在。`automatic_trading=false`、canonical owner 未连接。这些是权重之外的实际阻塞；修改参数不能补回缺失行情或消除源端时效问题。本次没有变更上述服务。
@@ -55,6 +65,14 @@ J(\alpha)=J(0)-\frac{2\alpha C-\alpha^2D}{n}.
 - 底座 safetensors 内三个温度 buffer 实际值均为 1。候选记录的 `2688.9150390625` 明确位于 **action_temperature_training_only**，总体正确率校准标志为 false。训练缩放不能当成已经部署的概率温度。
 
 在错误代价 3、升级代价 0.5 的简化损失下，若 `p` 确为当前自然总体上的正确概率，则 ACT 的 Bayes 阈值是 `5/6`。目前概率校准前提不成立，因此不能只调整这个阈值或直接修改训练专用温度来宣称价值修复。
+
+## PRICE-only NDU 与 ACT 的实际目标边界
+
+本轮又重新读取了安装目录的 `model.py`、`resident_train.py`、`resident_training_v2.py`、`resident_action_v2_research.py`、`native.py`。完整 SHA 与此前仓库证明的绑定逐项一致，见 `OBJECTIVE_SOURCE_BINDING.json`。当前 model loader 在允许 inference 前仍要求 upstream `common.py` 的 Git blob 为 `45b5e2a43d437cb50e4ac41320c4c18181749cda`；本轮没有另外 import 或执行该 upstream 包，也没有把加载前的源检查当成模型推理。
+
+现有 native caller 的 utility 输入是 PRICE Brier、固定行、数据与目标身份。对于这个固定且合法的确定求值合同，单独改变 ACT 末层、固定 PRICE 参数和评估行时，PRICE logits、Brier、NDU 输入及递归输出均不变。这是有限编辑的功能依赖结论，不只是某一点上梯度为零；原证明在 `qualification/wsp_checkpoint_graph_audit_20261217_77ebb/price_act_objective_boundary/PRICE_ACT_OBJECTIVE_BOUNDARY_ZH.md`。
+
+因此，纯 ACT 修复应单独测量正确采纳、错误采纳和升级成本。如果将其纳入全局 NDU，必须形成绑定真实结果来源的新目标/episode 合同并独立评估。更换指标名称或调整 ACT 权重不会自动改变当前 PRICE-only 效用。若 ACT 改变未来采样或状态分布，或同时编辑 scorer，则固定评估对象的前提已经改变，必须重新测量 PRICE 和 ACT，不能复用旧 hidden 或旧 Brier。
 
 ## 复核
 

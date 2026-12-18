@@ -28,6 +28,30 @@
     "reconstructed_mean_brier": 0.7949825827383402
   },
   "child_gain_over_parent_same_calibration_budget": 2.0218030005363913e-07,
+  "effective_adapter_changes": {
+    "model.act_head.2": {
+      "child_adapter_frobenius": 0.0013765276374831565,
+      "delta_adapter_frobenius": 0.0013765276374831565,
+      "editable_coordinates": 128,
+      "parent_adapter_frobenius": 0.0,
+      "rank_cap": 1
+    },
+    "model.scorer.1": {
+      "child_adapter_frobenius": 0.006451160664110439,
+      "delta_adapter_frobenius": 0.006038992989792294,
+      "editable_coordinates": 3072,
+      "parent_adapter_frobenius": 0.0007304054243212536,
+      "rank_cap": 2
+    },
+    "model.scorer.3": {
+      "child_adapter_frobenius": 0.002225649953447326,
+      "delta_adapter_frobenius": 0.0019524193524842236,
+      "editable_coordinates": 768,
+      "parent_adapter_frobenius": 0.00029004993107274615,
+      "rank_cap": 1
+    }
+  },
+  "effective_norm_scope": "Approximate norms of real-arithmetic B*A from stored F32 factors; frozen base excluded. Not a bitwise complete-forward or full-model relative-trust check.",
   "gradient_steps": 0,
   "held_out": false,
   "incremental_gain_exact_from_serialized_statistics": "302578523713993539729290876323688814871393183/1496577676626844588240573268701473812127674924007424",
