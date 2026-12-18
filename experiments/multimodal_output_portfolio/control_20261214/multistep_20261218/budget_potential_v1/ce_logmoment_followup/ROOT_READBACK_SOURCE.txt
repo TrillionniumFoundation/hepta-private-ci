@@ -1,0 +1,35 @@
+from pathlib import Path
+from collections import Counter
+from decimal import Decimal, localcontext
+import hashlib,json
+b=Path('/workspace/scratch/81f07e346b54/ndu_calibration_81f0/experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/budget_potential_v1/ce_logmoment_followup')
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+assert sha(b/'PROTOCOL.json')=='482a63e46b53fe3a3660971c809698535d64ebfefc0f357408535c509f47bcac'
+p=json.loads((b/'PROTOCOL.json').read_text()); r=json.loads((b/'results_v1/RESULT.json').read_text()); e=json.loads((b/'execution_v1/END.json').read_text())
+raw=(b/'results_v1/CASES.jsonl').read_bytes()
+assert raw.endswith(b'\n')
+counts=Counter(); ids=set(); numerical=predicates=paths=0; maxerr=Decimal(0); issues=[]
+with localcontext() as c:
+ c.prec=100
+ for line in raw.splitlines():
+  row=json.loads(line); key=(row['kind'],row['id'])
+  if key in ids: issues.append(['duplicate',key])
+  ids.add(key); counts[row['kind']]+=1; paths+=len(row['observed'].get('paths',[]))
+  ok=True
+  for label,v in row['comparisons'].items():
+   a,z,t=Decimal(v['actual']),Decimal(v['reference']),Decimal(v['absolute_error'])
+   err=abs(a-z); good=a.is_finite() and z.is_finite() and err<=Decimal(p['absolute_tolerance'])
+   if bool(v['passed'])!=good: issues.append(['comparison_status',key,label])
+   if abs(err-t)>Decimal('1e-65')*max(Decimal(1),abs(a),abs(z)): issues.append(['stored_error',key,label])
+   maxerr=max(maxerr,err); numerical+=1;ok=ok and good
+  for name,v in row['predicates'].items():
+   predicates+=1
+   if type(v) is not bool or not v: ok=False
+  if row['passed']!=ok or not ok or row['failed_checks']: issues.append(['row',key])
+checks={'records':len(ids)==p['expected_records']==r['record_count'],'kinds':dict(counts)==p['expected_kinds']==r['kinds'],'numerical':numerical==p['expected_numerical_comparisons']==r['numerical_comparisons'],'predicates':predicates==p['expected_predicates']==r['boolean_predicates'],'paths':paths==p['expected_full_paths']==r['full_paths'],'source_before_after':r['source_before']==r['source_after']==p['source_sha256'],'source_current':all(sha(b/n)==v for n,v in p['source_sha256'].items()),'result_identity':sha(b/'results_v1/RESULT.json')==e['result_sha256'],'protocol_identity':r['protocol_sha256']==sha(b/'PROTOCOL.json'),'science_complete':r['complete'] and r['passed'] and not r['failures'],'process':e['complete'] and e['child_exit_code']==0 and e['fatal'] is None and not e['timed_out'] and e['source_unchanged'],'within_wall':e['wall_seconds']<=90}
+files=[]
+for d in ['execution_v1','results_v1']:
+ for f in sorted((b/d).iterdir()):
+  if f.is_file():files.append({'path':str(f.relative_to(b)),'bytes':f.stat().st_size,'sha256':sha(f)})
+out={'schema':'ce-complete-original-readback-v1','scope':'Entire original JSONL parsed; 100-digit Decimal rechecks stored actual/reference pairs, predicates, counts and bindings. No CE imports or rerun.','complete':all(checks.values()) and not issues,'checks':checks,'issues':issues,'records':len(ids),'numerical_comparisons':numerical,'boolean_predicates':predicates,'full_paths':paths,'maximum_recomputed_absolute_error':str(maxerr),'case_log_bytes':len(raw),'case_log_sha256':hashlib.sha256(raw).hexdigest(),'original_files':files,'result':r,'execution':e}
+print(json.dumps(out,ensure_ascii=False,indent=2))
