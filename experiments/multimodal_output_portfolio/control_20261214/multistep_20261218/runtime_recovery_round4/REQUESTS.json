@@ -1,0 +1,57 @@
+{
+  "help": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.local/bin/hepta-compute",
+    "args": [
+      "--help"
+    ],
+    "idempotency_key": "ndu81f0-round4-compute-help-20261218-v1",
+    "timeout_seconds": 30
+  },
+  "evaluate_help": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.local/bin/hepta-compute",
+    "args": [
+      "evaluate",
+      "--help"
+    ],
+    "idempotency_key": "ndu81f0-round4-compute-evaluate-help-20261218-v1",
+    "timeout_seconds": 30
+  },
+  "evaluations": [
+    {
+      "host": "rog",
+      "executable": "/home/qian-qi/.local/bin/hepta-compute",
+      "args": [
+        "evaluate",
+        "--provider",
+        "colab",
+        "--account",
+        "qiqian",
+        "--accelerator",
+        "T4",
+        "--timeout",
+        "600",
+        "--json"
+      ],
+      "idempotency_key": "ndu81f0-round4-compute-evaluate-colab-20261218-v1",
+      "timeout_seconds": 120
+    },
+    {
+      "host": "rog",
+      "executable": "/home/qian-qi/.local/bin/hepta-compute",
+      "args": [
+        "evaluate",
+        "--provider",
+        "kaggle",
+        "--accelerator",
+        "T4",
+        "--timeout",
+        "600",
+        "--json"
+      ],
+      "idempotency_key": "ndu81f0-round4-compute-evaluate-kaggle-20261218-v1",
+      "timeout_seconds": 120
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "schema": "ndu-resource-observation-round4-v1",
+  "discovery_start": {
+    "current_time": "2026-12-18 09:28:37 UTC"
+  },
+  "discovery_end": {
+    "current_time": "2026-12-18 09:30:01 UTC"
+  },
+  "evaluation_start": {
+    "current_time": "2026-12-18 09:32:18 UTC"
+  },
+  "evaluation_observed": {
+    "current_time": "2026-12-18 09:32:38 UTC"
+  },
+  "cloud_selection": "normal current hepta-compute evaluate via configured rog operator host",
+  "colab": {
+    "provider": "colab",
+    "account": "qiqian",
+    "accelerator": "T4",
+    "ready": false,
+    "blockers": [
+      "ACCOUNT_OR_REQUEST_BUSY"
+    ],
+    "job_id": "1a2887ee759-774e-4d4e"
+  },
+  "kaggle": {
+    "provider": "kaggle",
+    "accounts": [
+      "qiqian",
+      "sunfo",
+      "tomas"
+    ],
+    "accelerator": "T4",
+    "all_ready": false,
+    "blockers": [
+      "HTTP_ERROR"
+    ],
+    "job_id": "1a2887ed20c-774e-4d4d"
+  },
+  "actions": {
+    "normal_help": true,
+    "normal_evaluate_help": true,
+    "normal_evaluate": true,
+    "plan": false,
+    "execute": false,
+    "configuration_change": false,
+    "lock_change": false,
+    "account_rotation": false,
+    "original_prefix_replayed": false
+  },
+  "help_status_observation_error": "The evaluate --help status call had an SSH connection-close error; its full 453-byte stdout was recovered by process_read. This does not establish that status call succeeded.",
+  "observational_scope": "Provider evaluation is an availability observation, not allocation, a quota guarantee, or a new scientific run. The busy result is not interpreted as absence or historical failure of existing work."
+}
