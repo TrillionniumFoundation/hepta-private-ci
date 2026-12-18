@@ -1,0 +1,97 @@
+name: NDU policy90 independent format-only gate
+on:
+  push:
+    branches:
+      - research/ndu-controlled-generation-20261213
+    paths:
+      - experiments/multimodal_output_portfolio/control/continuation_20261217/policy90_format/ci_only/RUN_FORMAT_CI.json
+permissions:
+  contents: read
+concurrency:
+  group: ndu-policy90-format-only-20261218-v1
+  cancel-in-progress: false
+jobs:
+  format-only:
+    if: github.repository == 'TrillionniumFoundation/hepta-private-ci'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      PYTHONUNBUFFERED: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      NDU_FORMAT_GATE: experiments/multimodal_output_portfolio/control/continuation_20261217/policy90_format/ci_only
+    steps:
+      - name: Check out the exact push event
+        id: checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 128
+          fetch-tags: false
+          lfs: false
+          submodules: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/ndu-policy90-format-only.yml
+            /AGENTS.md
+            /justfile
+            /scripts/format.py
+            /scripts/just-shell.py
+            /codex-rs/rust-toolchain.toml
+            /experiments/multimodal_output_portfolio/control/continuation_20261217/policy90_format/ci_only/
+            /experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/policy90_mechanism/policy90_reference.py
+            /experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/policy90_mechanism/verify_policy90.py
+            /experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/policy90_mechanism/bounded_parent/run_policy90_parent.py
+            /experiments/multimodal_output_portfolio/control/continuation_20261217/policy90_format/run_policy90_fmt.py
+            /experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/policy90_mechanism/bounded_parent/frozen_phase.py
+            /experiments/multimodal_output_portfolio/control/continuation_20261217/policy90_format/frozen_phase.py
+            /experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/native_consumer/prepared_batch_v2/results/github_actions_50228551485_attempt1/recovery/download_original_zip.py
+            /experiments/multimodal_output_portfolio/control/real_backbone/muni_natural_features/posthoc_review_20261218/recompute_original_arrays.py
+      - name: Select fixed CPython
+        id: python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: '3.12.16'
+          architecture: x64
+          check-latest: false
+      - name: Select fixed just
+        id: just
+        uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.51.0
+      - name: Run the independent bounded format gate
+        id: format
+        if: always() && steps.checkout.outcome == 'success'
+        timeout-minutes: 2
+        shell: bash
+        env:
+          NDU_PYTHON_OUTCOME: ${{ steps.python.outcome }}
+          NDU_JUST_OUTCOME: ${{ steps.just.outcome }}
+        run: |
+          python -I -B "$NDU_FORMAT_GATE/run_format_ci.py" \
+            --out "$RUNNER_TEMP/ndu-policy90-format-only"
+      - name: Retain original platform outcomes
+        if: always()
+        timeout-minutes: 1
+        shell: bash
+        env:
+          NDU_STEPS_JSON: ${{ toJSON(steps) }}
+          NDU_EVENT_JSON: >-
+            {"sha":"${{ github.sha }}","run_id":"${{ github.run_id }}","run_attempt":"${{ github.run_attempt }}"}
+        run: |
+          out="$RUNNER_TEMP/ndu-policy90-format-only"
+          mkdir -p "$out"
+          printf '%s\n' "$NDU_STEPS_JSON" > "$out/workflow_steps.json"
+          printf '%s\n' "$NDU_EVENT_JSON" > "$out/workflow_context.json"
+          sha256sum "$out/workflow_steps.json" "$out/workflow_context.json" > "$out/workflow_metadata.sha256"
+      - name: Upload original source identities and logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ndu-policy90-format-only-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ndu-policy90-format-only/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 6
+          overwrite: false
