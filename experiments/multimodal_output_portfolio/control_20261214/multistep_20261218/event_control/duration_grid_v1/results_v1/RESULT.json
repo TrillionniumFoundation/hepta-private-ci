@@ -1,0 +1,630 @@
+{
+  "published_commit": "ca09d5b56cd4d660c99d6afcd7f41e0f2332b37c",
+  "checks": 34,
+  "expected_checks": 34,
+  "passed": 34,
+  "failures": [],
+  "fatal": null,
+  "observations": [
+    {
+      "case": "single_budget_curve",
+      "results": [
+        {
+          "budget": 0.375,
+          "operator": {
+            "decision": {
+              "value": 0.0,
+              "work": 0.25,
+              "elapsed": 0.0,
+              "hits": 0.0,
+              "terminal_reward": 0.0,
+              "action": -1,
+              "duration": 0.0,
+              "alternatives": [
+                {
+                  "value": 0.0,
+                  "work": 0.25,
+                  "elapsed": 0.0,
+                  "hits": 0.0,
+                  "terminal_reward": 0.0,
+                  "action": -1,
+                  "duration": 0.0
+                }
+              ]
+            },
+            "statistics": {
+              "nodes": 1,
+              "atoms": 0,
+              "closed_leaf_atoms": 0,
+              "fallback_leaf_atoms": 0,
+              "integrand_evaluations": 0,
+              "mask_breakpoints": 0,
+              "max_raw_mass_error": 0.0,
+              "max_vector_quad_error_estimate": 0.0,
+              "minimum_hit_reserve_margin": null,
+              "minimum_timeout_reserve_margin": null
+            },
+            "uniform_duration_bound": {
+              "K": 2.456248910340887,
+              "payoff_lower": -0.52,
+              "payoff_upper": 1.5,
+              "maximum_risk": 0.7,
+              "actions": [
+                {
+                  "action": "negative_drift",
+                  "density_bound": 0.5243184997824684,
+                  "terminal_slope_bound": 0.125,
+                  "K": 2.456248910340887
+                }
+              ],
+              "domain": {
+                "time": [
+                  0,
+                  4.0
+                ],
+                "budget": [
+                  0.25,
+                  0.375
+                ],
+                "progress_limits": [
+                  1
+                ],
+                "events_at_most": 1
+              },
+              "scope": "N*K*quantum bounds duration discretization only; floating evaluation is not interval arithmetic"
+            }
+          },
+          "oracle": {
+            "value": "0.0",
+            "work": "0.25",
+            "elapsed": "0.0",
+            "hits": "0.0",
+            "terminal_reward": "0.0",
+            "action": -1,
+            "duration": "0.0"
+          }
+        },
+        {
+          "budget": 0.625,
+          "operator": {
+            "decision": {
+              "value": 0.11105650934038251,
+              "work": 0.5017268444622749,
+              "elapsed": 0.45960154984656765,
+              "hits": 0.17540855631192898,
+              "terminal_reward": 0.26311283446789346,
+              "action": 0,
+              "cap": 0.5,
+              "hit_mass": 0.17540855631192898,
+              "timeout_mass": 0.824591443688071,
+              "rho": 0.7,
+              "duration": 0.5,
+              "evaluation": "closed_terminal_leaf",
+              "alternatives": [
+                {
+                  "value": 0.0,
+                  "work": 0.25,
+                  "elapsed": 0.0,
+                  "hits": 0.0,
+                  "terminal_reward": 0.0,
+                  "action": -1,
+                  "duration": 0.0
+                },
+                {
+                  "value": 0.11105650934038251,
+                  "work": 0.5017268444622749,
+                  "elapsed": 0.45960154984656765,
+                  "hits": 0.17540855631192898,
+                  "terminal_reward": 0.26311283446789346,
+                  "action": 0,
+                  "cap": 0.5,
+                  "hit_mass": 0.17540855631192898,
+                  "timeout_mass": 0.824591443688071,
+                  "rho": 0.7,
+                  "duration": 0.5,
+                  "evaluation": "closed_terminal_leaf"
+                }
+              ]
+            },
+            "statistics": {
+              "nodes": 1,
+              "atoms": 1,
+              "closed_leaf_atoms": 1,
+              "fallback_leaf_atoms": 0,
+              "integrand_evaluations": 0,
+              "mask_breakpoints": 0,
+              "max_raw_mass_error": 0.0,
+              "max_vector_quad_error_estimate": 0.0,
+              "minimum_hit_reserve_margin": 0.0,
+              "minimum_timeout_reserve_margin": 0.0
+            },
+            "uniform_duration_bound": {
+              "K": 2.456248910340887,
+              "payoff_lower": -0.52,
+              "payoff_upper": 1.5,
+              "maximum_risk": 0.7,
+              "actions": [
+                {
+                  "action": "negative_drift",
+                  "density_bound": 0.5243184997824684,
+                  "terminal_slope_bound": 0.125,
+                  "K": 2.456248910340887
+                }
+              ],
+              "domain": {
+                "time": [
+                  0,
+                  4.0
+                ],
+                "budget": [
+                  0.25,
+                  0.625
+                ],
+                "progress_limits": [
+                  1
+                ],
+                "events_at_most": 1
+              },
+              "scope": "N*K*quantum bounds duration discretization only; floating evaluation is not interval arithmetic"
+            }
+          },
+          "oracle": {
+            "value": "0.11105650934038252027421406317985447296076302331447178684750764381493086713806491",
+            "work": "0.5017268444622749270028816911302212810548506680725131594699750126554266182427553",
+            "elapsed": "0.45960154984656760769373529680472695463317386663742116220623358009828650226527401",
+            "hits": "0.17540855631192898524811234182286242990610987803042062693486578085026693688094638",
+            "terminal_reward": "0.26311283446789347787216851273429364485916481704563094040229867127540040532141958",
+            "action": 0,
+            "duration": "0.5"
+          }
+        },
+        {
+          "budget": 0.875,
+          "operator": {
+            "decision": {
+              "value": 0.1537364969064201,
+              "work": 0.7062535298048006,
+              "elapsed": 0.8456185405080481,
+              "hits": 0.26755407640621237,
+              "terminal_reward": 0.4013311146093186,
+              "action": 0,
+              "cap": 1.0,
+              "hit_mass": 0.26755407640621237,
+              "timeout_mass": 0.7324459235937877,
+              "rho": 0.7,
+              "duration": 1.0,
+              "evaluation": "closed_terminal_leaf",
+              "alternatives": [
+                {
+                  "value": 0.0,
+                  "work": 0.25,
+                  "elapsed": 0.0,
+                  "hits": 0.0,
+                  "terminal_reward": 0.0,
+                  "action": -1,
+                  "duration": 0.0
+                },
+                {
+                  "value": 0.11105650934038251,
+                  "work": 0.5017268444622749,
+                  "elapsed": 0.45960154984656765,
+                  "hits": 0.17540855631192898,
+                  "terminal_reward": 0.26311283446789346,
+                  "action": 0,
+                  "cap": 0.5,
+                  "hit_mass": 0.17540855631192898,
+                  "timeout_mass": 0.824591443688071,
+                  "rho": 0.7,
+                  "duration": 0.5,
+                  "evaluation": "closed_terminal_leaf"
+                },
+                {
+                  "value": 0.1537364969064201,
+                  "work": 0.7062535298048006,
+                  "elapsed": 0.8456185405080481,
+                  "hits": 0.26755407640621237,
+                  "terminal_reward": 0.4013311146093186,
+                  "action": 0,
+                  "cap": 1.0,
+                  "hit_mass": 0.26755407640621237,
+                  "timeout_mass": 0.7324459235937877,
+                  "rho": 0.7,
+                  "duration": 1.0,
+                  "evaluation": "closed_terminal_leaf"
+                }
+              ]
+            },
+            "statistics": {
+              "nodes": 1,
+              "atoms": 2,
+              "closed_leaf_atoms": 2,
+              "fallback_leaf_atoms": 0,
+              "integrand_evaluations": 0,
+              "mask_breakpoints": 0,
+              "max_raw_mass_error": 0.0,
+              "max_vector_quad_error_estimate": 0.0,
+              "minimum_hit_reserve_margin": 0.0,
+              "minimum_timeout_reserve_margin": 0.0
+            },
+            "uniform_duration_bound": {
+              "K": 2.456248910340887,
+              "payoff_lower": -0.52,
+              "payoff_upper": 1.5,
+              "maximum_risk": 0.7,
+              "actions": [
+                {
+                  "action": "negative_drift",
+                  "density_bound": 0.5243184997824684,
+                  "terminal_slope_bound": 0.125,
+                  "K": 2.456248910340887
+                }
+              ],
+              "domain": {
+                "time": [
+                  0,
+                  4.0
+                ],
+                "budget": [
+                  0.25,
+                  0.875
+                ],
+                "progress_limits": [
+                  1
+                ],
+                "events_at_most": 1
+              },
+              "scope": "N*K*quantum bounds duration discretization only; floating evaluation is not interval arithmetic"
+            }
+          },
+          "oracle": {
+            "value": "0.15373649690642012291080460397735211622369349399437269055276670736168731874219751",
+            "work": "0.7062535298048005505779955624789134569086473639818391059671841160552926350904259",
+            "elapsed": "0.84561854050804800513734466481114024353397120228097928847105118354319307477455102",
+            "hits": "0.26755407640621238407458584058674668113329410273079569385326819426956878162520314",
+            "terminal_reward": "0.40133111460931857611187876088012002169994115409619354077990229140435317243780471",
+            "action": 0,
+            "duration": "1.0"
+          }
+        },
+        {
+          "budget": 1.375,
+          "operator": {
+            "decision": {
+              "value": 0.1537364969064201,
+              "work": 0.7062535298048006,
+              "elapsed": 0.8456185405080481,
+              "hits": 0.26755407640621237,
+              "terminal_reward": 0.4013311146093186,
+              "action": 0,
+              "cap": 1.0,
+              "hit_mass": 0.26755407640621237,
+              "timeout_mass": 0.7324459235937877,
+              "rho": 0.7,
+              "duration": 1.0,
+              "evaluation": "closed_terminal_leaf",
+              "alternatives": [
+                {
+                  "value": 0.0,
+                  "work": 0.25,
+                  "elapsed": 0.0,
+                  "hits": 0.0,
+                  "terminal_reward": 0.0,
+                  "action": -1,
+                  "duration": 0.0
+                },
+                {
+                  "value": 0.11105650934038251,
+                  "work": 0.5017268444622749,
+                  "elapsed": 0.45960154984656765,
+                  "hits": 0.17540855631192898,
+                  "terminal_reward": 0.26311283446789346,
+                  "action": 0,
+                  "cap": 0.5,
+                  "hit_mass": 0.17540855631192898,
+                  "timeout_mass": 0.824591443688071,
+                  "rho": 0.7,
+                  "duration": 0.5,
+                  "evaluation": "closed_terminal_leaf"
+                },
+                {
+                  "value": 0.1537364969064201,
+                  "work": 0.7062535298048006,
+                  "elapsed": 0.8456185405080481,
+                  "hits": 0.26755407640621237,
+                  "terminal_reward": 0.4013311146093186,
+                  "action": 0,
+                  "cap": 1.0,
+                  "hit_mass": 0.26755407640621237,
+                  "timeout_mass": 0.7324459235937877,
+                  "rho": 0.7,
+                  "duration": 1.0,
+                  "evaluation": "closed_terminal_leaf"
+                },
+                {
+                  "value": 0.14962401715916895,
+                  "work": 0.8888065031331359,
+                  "elapsed": 1.1995992132993392,
+                  "hits": 0.312055171867731,
+                  "terminal_reward": 0.4680827578015965,
+                  "action": 0,
+                  "cap": 1.5,
+                  "hit_mass": 0.312055171867731,
+                  "timeout_mass": 0.687944828132269,
+                  "rho": 0.7,
+                  "duration": 1.5,
+                  "evaluation": "closed_terminal_leaf"
+                },
+                {
+                  "value": 0.12621062052845436,
+                  "work": 1.0605366478249234,
+                  "elapsed": 1.5365714878422776,
+                  "hits": 0.3380072312302762,
+                  "terminal_reward": 0.5070108468454143,
+                  "action": 0,
+                  "cap": 2.0,
+                  "hit_mass": 0.3380072312302762,
+                  "timeout_mass": 0.6619927687697239,
+                  "rho": 0.7,
+                  "duration": 2.0,
+                  "evaluation": "closed_terminal_leaf"
+                }
+              ]
+            },
+            "statistics": {
+              "nodes": 1,
+              "atoms": 4,
+              "closed_leaf_atoms": 4,
+              "fallback_leaf_atoms": 0,
+              "integrand_evaluations": 0,
+              "mask_breakpoints": 0,
+              "max_raw_mass_error": 0.0,
+              "max_vector_quad_error_estimate": 0.0,
+              "minimum_hit_reserve_margin": 0.0,
+              "minimum_timeout_reserve_margin": 0.0
+            },
+            "uniform_duration_bound": {
+              "K": 2.456248910340887,
+              "payoff_lower": -0.52,
+              "payoff_upper": 1.5,
+              "maximum_risk": 0.7,
+              "actions": [
+                {
+                  "action": "negative_drift",
+                  "density_bound": 0.5243184997824684,
+                  "terminal_slope_bound": 0.125,
+                  "K": 2.456248910340887
+                }
+              ],
+              "domain": {
+                "time": [
+                  0,
+                  4.0
+                ],
+                "budget": [
+                  0.25,
+                  1.375
+                ],
+                "progress_limits": [
+                  1
+                ],
+                "events_at_most": 1
+              },
+              "scope": "N*K*quantum bounds duration discretization only; floating evaluation is not interval arithmetic"
+            }
+          },
+          "oracle": {
+            "value": "0.15373649690642012291080460397735211622369349399437269055276670736168731874219751",
+            "work": "0.7062535298048005505779955624789134569086473639818391059671841160552926350904259",
+            "elapsed": "0.84561854050804800513734466481114024353397120228097928847105118354319307477455102",
+            "hits": "0.26755407640621238407458584058674668113329410273079569385326819426956878162520314",
+            "terminal_reward": "0.40133111460931857611187876088012002169994115409619354077990229140435317243780471",
+            "action": 0,
+            "duration": "1.0"
+          }
+        },
+        {
+          "budget": 2.375,
+          "operator": {
+            "decision": {
+              "value": 0.1537364969064201,
+              "work": 0.7062535298048006,
+              "elapsed": 0.8456185405080481,
+              "hits": 0.26755407640621237,
+              "terminal_reward": 0.4013311146093186,
+              "action": 0,
+              "cap": 1.0,
+              "hit_mass": 0.26755407640621237,
+              "timeout_mass": 0.7324459235937877,
+              "rho": 0.7,
+              "duration": 1.0,
+              "evaluation": "closed_terminal_leaf",
+              "alternatives": [
+                {
+                  "value": 0.0,
+                  "work": 0.25,
+                  "elapsed": 0.0,
+                  "hits": 0.0,
+                  "terminal_reward": 0.0,
+                  "action": -1,
+                  "duration": 0.0
+                },
+                {
+                  "value": 0.11105650934038251,
+                  "work": 0.5017268444622749,
+                  "elapsed": 0.45960154984656765,
+                  "hits": 0.17540855631192898,
+                  "terminal_reward": 0.26311283446789346,
+                  "action": 0,
+                  "cap": 0.5,
+                  "hit_mass": 0.17540855631192898,
+                  "timeout_mass": 0.824591443688071,
+                  "rho": 0.7,
+                  "duration": 0.5,
+                  "evaluation": "closed_terminal_leaf"
+                },
+                {
+                  "value": 0.1537364969064201,
+                  "work": 0.7062535298048006,
+                  "elapsed": 0.8456185405080481,
+                  "hits": 0.26755407640621237,
+                  "terminal_reward": 0.4013311146093186,
+                  "action": 0,
+                  "cap": 1.0,
+                  "hit_mass": 0.26755407640621237,
+                  "timeout_mass": 0.7324459235937877,
+                  "rho": 0.7,
+                  "duration": 1.0,
+                  "evaluation": "closed_terminal_leaf"
+                },
+                {
+                  "value": 0.14962401715916895,
+                  "work": 0.8888065031331359,
+                  "elapsed": 1.1995992132993392,
+                  "hits": 0.312055171867731,
+                  "terminal_reward": 0.4680827578015965,
+                  "action": 0,
+                  "cap": 1.5,
+                  "hit_mass": 0.312055171867731,
+                  "timeout_mass": 0.687944828132269,
+                  "rho": 0.7,
+                  "duration": 1.5,
+                  "evaluation": "closed_terminal_leaf"
+                },
+                {
+                  "value": 0.12621062052845436,
+                  "work": 1.0605366478249234,
+                  "elapsed": 1.5365714878422776,
+                  "hits": 0.3380072312302762,
+                  "terminal_reward": 0.5070108468454143,
+                  "action": 0,
+                  "cap": 2.0,
+                  "hit_mass": 0.3380072312302762,
+                  "timeout_mass": 0.6619927687697239,
+                  "rho": 0.7,
+                  "duration": 2.0,
+                  "evaluation": "closed_terminal_leaf"
+                },
+                {
+                  "value": 0.09286859142005857,
+                  "work": 1.2258963461079126,
+                  "elapsed": 1.8630936538589629,
+                  "hits": 0.35479615342745113,
+                  "terminal_reward": 0.5321942301411767,
+                  "action": 0,
+                  "cap": 2.5,
+                  "hit_mass": 0.35479615342745113,
+                  "timeout_mass": 0.6452038465725488,
+                  "rho": 0.7,
+                  "duration": 2.5,
+                  "evaluation": "closed_terminal_leaf"
+                },
+                {
+                  "value": 0.053671072361848794,
+                  "work": 1.3871141804153777,
+                  "elapsed": 2.182632091624292,
+                  "hits": 0.3663850768258537,
+                  "terminal_reward": 0.5495776152387806,
+                  "action": 0,
+                  "cap": 3.0,
+                  "hit_mass": 0.3663850768258537,
+                  "timeout_mass": 0.6336149231741464,
+                  "rho": 0.7,
+                  "duration": 3.0,
+                  "evaluation": "closed_terminal_leaf"
+                },
+                {
+                  "value": 0.010682776858227582,
+                  "work": 1.5454643373741266,
+                  "elapsed": 2.4972418516976695,
+                  "hits": 0.37474729220233377,
+                  "terminal_reward": 0.5621209383035006,
+                  "action": 0,
+                  "cap": 3.5,
+                  "hit_mass": 0.37474729220233377,
+                  "timeout_mass": 0.6252527077976663,
+                  "rho": 0.7,
+                  "duration": 3.5,
+                  "evaluation": "closed_terminal_leaf"
+                },
+                {
+                  "value": -0.034934633466410514,
+                  "work": 1.7017411623439516,
+                  "elapsed": 2.8082376127257316,
+                  "hits": 0.38097884784868585,
+                  "terminal_reward": 0.5714682717730288,
+                  "action": 0,
+                  "cap": 4.0,
+                  "hit_mass": 0.38097884784868585,
+                  "timeout_mass": 0.6190211521513143,
+                  "rho": 0.7,
+                  "duration": 4.0,
+                  "evaluation": "closed_terminal_leaf"
+                }
+              ]
+            },
+            "statistics": {
+              "nodes": 1,
+              "atoms": 8,
+              "closed_leaf_atoms": 8,
+              "fallback_leaf_atoms": 0,
+              "integrand_evaluations": 0,
+              "mask_breakpoints": 0,
+              "max_raw_mass_error": 0.0,
+              "max_vector_quad_error_estimate": 0.0,
+              "minimum_hit_reserve_margin": 0.0,
+              "minimum_timeout_reserve_margin": 0.0
+            },
+            "uniform_duration_bound": {
+              "K": 2.456248910340887,
+              "payoff_lower": -0.52,
+              "payoff_upper": 1.5,
+              "maximum_risk": 0.7,
+              "actions": [
+                {
+                  "action": "negative_drift",
+                  "density_bound": 0.5243184997824684,
+                  "terminal_slope_bound": 0.125,
+                  "K": 2.456248910340887
+                }
+              ],
+              "domain": {
+                "time": [
+                  0,
+                  4.0
+                ],
+                "budget": [
+                  0.25,
+                  2.375
+                ],
+                "progress_limits": [
+                  1
+                ],
+                "events_at_most": 1
+              },
+              "scope": "N*K*quantum bounds duration discretization only; floating evaluation is not interval arithmetic"
+            }
+          },
+          "oracle": {
+            "value": "0.15373649690642012291080460397735211622369349399437269055276670736168731874219751",
+            "work": "0.7062535298048005505779955624789134569086473639818391059671841160552926350904259",
+            "elapsed": "0.84561854050804800513734466481114024353397120228097928847105118354319307477455102",
+            "hits": "0.26755407640621238407458584058674668113329410273079569385326819426956878162520314",
+            "terminal_reward": "0.40133111460931857611187876088012002169994115409619354077990229140435317243780471",
+            "action": 0,
+            "duration": "1.0"
+          }
+        }
+      ]
+    },
+    {
+      "case": "duration_bound",
+      "coarse_fine_gap": 0.0013539123765106964,
+      "K_mp": "2.4562489103408871119081184847185517156299584163545192243515575749350803811544144",
+      "continuous_duration_loss_upper_bound": "1.2281244551704435559540592423592758578149792081772596121757787874675401905772072",
+      "qualification": "Usually loose; excludes numerical quadrature error and is not an observed continuous optimum."
+    }
+  ],
+  "wall_seconds": 2.565441370010376,
+  "cpu_seconds": 2.4950281619999997,
+  "max_rss_platform_units": 69652
+}
