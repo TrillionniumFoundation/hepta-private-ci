@@ -155,7 +155,7 @@ fn current_ndu(
             host_generation: 5,
             principal_scope_digest: digest("feature scope"),
             fence_digest: digest("NDU fixture fence"),
-            revocation_frontier_digest: digest("NDU fixture frontier"),
+            revocation_frontier_digest: Digest32::from_array(authority.revocation_head_sha256()?),
         },
         policy()?,
     )?;
