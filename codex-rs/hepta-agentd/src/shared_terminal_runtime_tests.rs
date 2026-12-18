@@ -386,3 +386,52 @@ mod capture;
 
 #[path = "cross_owner_terminal_relation_tests.rs"]
 mod cross_owner_relation;
+
+#[cfg(unix)]
+#[tokio::test]
+async fn native_config_recovers_attempt_history_and_rejects_missing_history_after_running() {
+    let mut fixture = Fixture::new(WitnessMode::Writable).await;
+    let directory = fixture.identity.layout.agent_root().join("terminal-attempt-facts-v1");
+    let journal = std::fs::read(directory.join("journal")).expect("automatic journal");
+    let witness = std::fs::read(directory.join("witness")).expect("automatic witness");
+    drop(fixture.owner.take().expect("initial owner releases the file locks"));
+    let identity = fixture.identity.clone();
+    let source = Arc::clone(&fixture.source);
+    let learning = Arc::clone(&fixture.learning);
+    let make = |artifact_name: &str| {
+        let replay = AgentdSharedReplayHostV1::new(Arc::clone(&source),
+            FederationConsumerAccess::new(identity.agent_id.clone(),
+                codex_hepta_memory::workspace_binding_digest(&identity.workspace)),
+            "native.terminal".into(), identity.agent_id.clone()).expect("original source scope");
+        SharedTerminalRuntimeBootstrapV1::new(identity.agent_id.clone(), identity.spawn_generation,
+            replay, Arc::clone(&learning),
+            artifact_owner(&fixture.root.path().join(artifact_name), fixture.signing.now), 1)
+            .expect("same learning owner")
+    };
+    let (bootstrap, handle) = make("automatic-history-artifacts");
+    let mut config = fixture.config.with_shared_terminal_runtime(bootstrap)
+        .expect("existing private files open for read-only recovery");
+    let owner = config.take_shared_terminal_runtime().expect("one recovered owner");
+    fixture.state.mark_app_server_ready().expect("ready");
+    let cancellation = tokio_util::sync::CancellationToken::new();
+    let task = tokio::spawn(owner.run(Arc::clone(&fixture.state), cancellation.clone()));
+    let Reply::TerminalAttemptReadbackV1(readback) = handle.call(Request::ReadTerminalAttemptV1 {
+        attempt_id: id("never-started"),
+    }).await.expect("same owner historical query") else { panic!("readback reply") };
+    assert_eq!(readback.state(), "not_started");
+    assert!(readback.complete_history());
+    cancellation.cancel(); task.await.expect("join").expect("shutdown");
+    assert_eq!(std::fs::read(directory.join("journal")).unwrap(), journal);
+    assert_eq!(std::fs::read(directory.join("witness")).unwrap(), witness);
+    // Retain the original bytes to model a missing path; never bootstrap over it.
+    let retained = fixture.root.path().join("retained-attempt-facts");
+    std::fs::rename(&directory, &retained).expect("retain owned fixture history");
+    let (bootstrap, _) = make("missing-history-artifacts");
+    let error = config.with_shared_terminal_runtime(bootstrap).err()
+        .expect("Running generation cannot reinterpret absent history as virgin");
+    assert!(matches!(error, crate::AgentdError::Invalid(message)
+        if message.contains("history missing")));
+    assert!(!directory.exists());
+    assert_eq!(std::fs::read(retained.join("journal")).unwrap(), journal);
+    assert_eq!(std::fs::read(retained.join("witness")).unwrap(), witness);
+}

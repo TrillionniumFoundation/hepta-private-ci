@@ -75,6 +75,9 @@ pub struct SharedTerminalRuntimeBootstrapV1 {
 }
 
 impl SharedTerminalRuntimeBootstrapV1 {
+    pub(crate) fn terminal_attempt_storage_attached_v1(&self) -> bool {
+        self.owner.terminal_attempts.is_some()
+    }
     pub fn new(
         agent_id: AgentId,
         spawn_generation: u64,

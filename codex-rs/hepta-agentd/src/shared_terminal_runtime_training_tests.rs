@@ -58,16 +58,21 @@ mod settlement;
 
 #[tokio::test]
 async fn native_original_sink_to_bound_training_publication_load_and_current_use() {
-    native_chain(false).await;
+    native_chain(false, false).await;
 }
 #[cfg(unix)]
 #[tokio::test]
 async fn native_terminal_attempt_success_cancel_partial_and_read_only_recovery() {
-    native_chain(true).await;
+    native_chain(true, false).await;
 }
-async fn native_chain(settle: bool) {
+#[cfg(unix)]
+#[tokio::test]
+async fn native_config_attaches_durable_training_storage_without_an_extra_opt_in() {
+    native_chain(true, true).await;
+}
+async fn native_chain(settle: bool, automatic: bool) {
     let scope = crate::terminal_table_full_mean_scope_v2(&id("native-qualified-state"), &[id("read"), id("abstain")]).unwrap();
-    let mut fixture = if settle {
+    let mut fixture = if settle && !automatic {
         Fixture::new_with_settlement(WitnessMode::Writable, scope.clone()).await
     } else { Fixture::new_with_parameter_scope(WitnessMode::Writable, scope.clone()).await };
     fixture.state.mark_app_server_ready().expect("ready");
@@ -339,7 +344,7 @@ async fn native_chain(settle: bool) {
     if settle {
         let records = settlement::exercise(&fixture, &model, &profile, &bindings).await;
         fixture.cancellation.cancel(); task.await.expect("join").expect("shutdown");
-        settlement::recover_after_owner_stops(&fixture, &profile, records).await;
+        settlement::recover_after_owner_stops(&fixture, &profile, records, automatic).await;
         return;
     }
     let update_retry = table_update::exercise(&fixture, &model, &profile, &bindings, &request).await;

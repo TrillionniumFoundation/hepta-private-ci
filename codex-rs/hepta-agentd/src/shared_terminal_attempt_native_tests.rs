@@ -80,10 +80,13 @@ pub(super) async fn exercise(
 
 pub(super) async fn recover_after_owner_stops(
     fixture: &Fixture, profile: &TerminalCellProfileV1,
-    expected: Vec<(codex_hepta_types::StableId,TerminalAttemptReadbackV1)>,
+    expected: Vec<(codex_hepta_types::StableId,TerminalAttemptReadbackV1)>, automatic: bool,
 ) {
-    let journal_path = fixture.root.path().join("terminal-attempt-journal");
-    let witness_path = fixture.root.path().join("terminal-attempt-witness");
+    let directory = fixture.identity.layout.agent_root().join("terminal-attempt-facts-v1");
+    let journal_path = if automatic { directory.join("journal") }
+        else { fixture.root.path().join("terminal-attempt-journal") };
+    let witness_path = if automatic { directory.join("witness") }
+        else { fixture.root.path().join("terminal-attempt-witness") };
     let journal = std::fs::read(&journal_path).unwrap();
     let witness = std::fs::read(&witness_path).unwrap();
     let open = |path| OpenOptions::new().read(true).write(true).open(path).unwrap();
