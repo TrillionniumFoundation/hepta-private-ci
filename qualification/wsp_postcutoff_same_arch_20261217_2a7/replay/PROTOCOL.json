@@ -1,0 +1,40 @@
+{
+  "frozen_before_execution": true,
+  "research_date": "2026-12-17",
+  "upstream_commit": "bac252ee6ad0a9a13430c8e67477bdfb1eafd288",
+  "scope": "Replay 20 released WSP weight-construction programs on original row-random splits: 2 tasks x named/blind x 5 splits. No new editor API calls; no independent rediscovery of original edits.",
+  "tasks": [
+    "fx_control",
+    "river_tomorrow"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "train_rows": 32,
+  "primary": "Match each released WSP test AUC/accuracy to upstream results.jsonl using exact upstream preprocessing, split, lib and net sources.",
+  "baselines": {
+    "logreg": "Upstream LogisticRegression(max_iter=5000), same preprocessed train32 rows",
+    "mlp_sklearn": "Upstream MLPClassifier(hidden_layer_sizes=(64,), max_iter=3000, random_state=split)",
+    "prior": "Constant train class prevalence, AUC=0.5"
+  },
+  "new_diagnostic": {
+    "frozen_hidden_ridge": "Frozen WSP hidden layers; replace output by analytic ridge using signed labels (-1,+1), lambda=0.1, include bias with no penalty; no test-selected hyperparameters. This is a new controlled diagnostic, not an upstream method reproduction.",
+    "permutation": "32 fixed seeds (1000..1031), independently permute each weight tensor's values and each bias's values preserving shapes, per-tensor Frobenius norms and number of zeros. Evaluate every draw; report mean, no test-based candidate selection. This is an ablation, not a training baseline."
+  },
+  "reporting": [
+    "Report every split and all arms including failures",
+    "Do not treat correlated random splits as independent experimental units",
+    "Do not extrapolate task AUC to live trading utility or time-forward generalization",
+    "Account separately for WSP replay construction cost and original upstream agent cost"
+  ],
+  "resources": "CPU NumPy/scikit-learn; no long GPU job is required for these small matrices.",
+  "scoring_amendment": {
+    "reason": "Accuracy reproduction differed on river named split 1 because upstream argmax resolves exact 0.5 ties to class 0; initial driver >=0.5 resolved class 1. Four tied test points caused 0.0009208103130754486 difference. Initial evidence preserved under run_v1_tie_rule. Correct to p>0.5 for all arms. All 20 original AUC matches were exact; no model, split, hyperparameter or candidate selection changed.",
+    "initial_protocol_sha256": "f981343f9c96983f8b291f694fceb81beb1e46a2d0816bcbed94c2179209c41e",
+    "initial_runner_sha256": "79c7dc792bd148478a4ff151c5f0863ce01d703181c3c8b23ea23cdcbda9224c"
+  }
+}
