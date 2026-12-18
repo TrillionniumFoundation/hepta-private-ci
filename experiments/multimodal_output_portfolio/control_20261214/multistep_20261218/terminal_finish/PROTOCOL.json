@@ -1,0 +1,171 @@
+{
+  "schema": "muni-explicit-terminal-actions-protocol-v1",
+  "source_epoch_commit": "afff73a9b9a4eae58c8c0f760f164f1694b3e6c2",
+  "prospective_scope": "All terminal actions and acceptance rules fixed before new model calls. Historical Natural36 and shared-prefix V2 results were already known.",
+  "new_terminal_outputs_observed_before_freeze": false,
+  "source_git_blobs": {
+    "terminal_action.py": "1e57def735bc50a9c945b831bd14a779eef18032",
+    "finish_runtime.py": "c1cee750c6cc2f37e4a6866fd62003f630a4390a",
+    "finish_metrics.py": "36fc044ea3ea6d67d102711dc7765f2ae5571c6c",
+    "run_finish.py": "cdd1549163baf8c65370bc76886cea6c2bdeec16"
+  },
+  "prefix_protocol_sha256": "c62ac9f4e46eb42f0e1392e3444fcaecb894e21341c26f2e0451b89d24f07b8f",
+  "prefix_files": {
+    "SOURCE_BINDING.json": "a861b737e4a24938431a5e812b2772522992e1d501a1498dacec6bbaaea59c6d",
+    "results/ENDPOINTS.npz": "12a08903d31ebaa464883ede023dfdd1c8c9930183eb67dd892887ceb2cdf345",
+    "results/EXECUTED_LEDGER.json": "0d9f4ccf570b656f93a720f687eb51fe4e08e23f118ab7c1c0e8e0434161a090",
+    "results/MODEL_BINDING.json": "df9c73548c9e0698f150e3de96e05c42bb797e2e1b0770a360688ecc46a68a24",
+    "results/PROGRESS.json": "c13711a09766aa2edb1204f7d0ca190d892aff85a8cdafac22635dcb775a3874",
+    "results/RESULT.json": "3625b580a2d2e49090a4b6a0cb3bfa39e07331b4ee6ce0ca7eee7e5aaad82ff3",
+    "results/artifact-manifest.json": "da9d3d0d6f0d4ae6015f2383d59aa916daafb644f9d53c95d9659ccec09a6165",
+    "results/negative_modified_checkpoint.npz": "5956e6037272183bd5aa19e368f6575168ebcc48e27ae0a8e7ba9b316b8a7398",
+    "results/seed1011101_mean_cyclic_shift_1_steps25_prefix1.npz": "857e99c50443b77cb407ddef4fdab9e573ed4f1e7404f9c679c1422a6fec0df7",
+    "results/seed1011101_mean_cyclic_shift_1_steps25_prefix25.npz": "1e75d0744ce64d975d1f68e8e2a3f5bed34c9707a55176c7f7a65d7d17c37f37",
+    "results/seed1011101_mean_cyclic_shift_1_steps25_prefix7.npz": "3570dd545c8fd06dbffb4a34e8ab29a2311ae3cb73f83f9020b6b2d48c719bd4",
+    "results/seed1011101_mean_matched_steps25_prefix1.npz": "ecc58ac8c8aa86167b7ad467bc19e8bdbb39651975dbe281780b5353a5f03576",
+    "results/seed1011101_mean_matched_steps25_prefix25.npz": "7060a256ef38457424a4c65df09a8b42aa379869a1128bdf8679c23cc1c05515",
+    "results/seed1011101_mean_matched_steps25_prefix7.npz": "c5d63b9e0421c3d630922c4df61433a3b228efe44d27b37c6ef81bc7ba4e1e35",
+    "results/seed1011101_sampled_cyclic_shift_1_steps25_prefix1.npz": "c7acce1aad5f7ceba5108fc71e8e075ef6e3fd4c8b0e8bfb12435b8fdaf8768e",
+    "results/seed1011101_sampled_cyclic_shift_1_steps25_prefix25.npz": "a02aa7b15e10d1062aa39923b5c9e1532b5c207237ff2d55f5fa69e244dc7f10",
+    "results/seed1011101_sampled_cyclic_shift_1_steps25_prefix7.npz": "0784cc6108f4f203be80b930081c7e1e7cb2c248d9705623eb3d3a771e195a40",
+    "results/seed1011101_sampled_matched_steps25_prefix1.npz": "def8ee55d0815ed34ea629a8714f3fc90ba68b6688d5c0ce38c586e0372e05b3",
+    "results/seed1011101_sampled_matched_steps25_prefix25.npz": "cdd77d7a792affd1e87efb8297416ffce05e974d12a6d46fef961674fb3ee0e7",
+    "results/seed1011101_sampled_matched_steps25_prefix7.npz": "7f8c68d2d19e834a5255d3b6cee7b0cade496bf290a842bfd020fc099c12dece",
+    "results/seed1011102_mean_cyclic_shift_1_steps25_prefix1.npz": "8249e7f783f7e9b5335739ddfc03e281e6168de59f5752aba72854450ab79ae3",
+    "results/seed1011102_mean_cyclic_shift_1_steps25_prefix25.npz": "b00c62ee6091017cee58b09cb8366b18b56caf3518d71b4dc3ee84764ab40f88",
+    "results/seed1011102_mean_cyclic_shift_1_steps25_prefix7.npz": "6ba204cae2d658e54f968061c3db6508e0001b6527db438ab0da37404adfa489",
+    "results/seed1011102_mean_matched_steps25_prefix1.npz": "216b86ece0f08d7cb8d1f1d724ab29b6ad3cb5d816868cae49d70149e2e8599b",
+    "results/seed1011102_mean_matched_steps25_prefix25.npz": "980339c85077600b80c65e2d30809c8fc889e8c63e58c3463ac9c584023ce702",
+    "results/seed1011102_mean_matched_steps25_prefix7.npz": "d4b543941a5832e76476a1e21dc9e57aee6f8f328d39d5b957f1bc50976f9366",
+    "results/seed1011102_sampled_cyclic_shift_1_steps25_prefix1.npz": "ac78ec81bb2efc283ff2ed659d960d44db8718ed7d3db1c9348fd139bc63f2f1",
+    "results/seed1011102_sampled_cyclic_shift_1_steps25_prefix25.npz": "a5fc5581041b61002f3e706d43025cd6fced1f32ddb8e4b18c69ff3b5839c25f",
+    "results/seed1011102_sampled_cyclic_shift_1_steps25_prefix7.npz": "0f17f79e487f2bb8a9db02633a2fc25a4c25fc3eaadc7a0a60fbdcb9a1f67503",
+    "results/seed1011102_sampled_matched_steps25_prefix1.npz": "563823112c093e3665fa83bbf1f1906f02e9cf3753e118e09698b1a4e2114064",
+    "results/seed1011102_sampled_matched_steps25_prefix25.npz": "45b2d04a3bbe4e65d4689d596128f9d560c36d2c07516a54cbb86b21ad3688b8",
+    "results/seed1011102_sampled_matched_steps25_prefix7.npz": "8080b520d8722352def1b612764b564eb60b7d492af64a484a95281d4f0e730a",
+    "results/seed1011103_mean_cyclic_shift_1_steps25_prefix1.npz": "65d19c693e1c632b0a828ef376bca0ef86606d0fe1fdde4878e69bbb47fe40e1",
+    "results/seed1011103_mean_cyclic_shift_1_steps25_prefix25.npz": "68fcaa88f2be47338e0d278237220c19b180b93e1f34bd21dc4eb4d7283a0ea6",
+    "results/seed1011103_mean_cyclic_shift_1_steps25_prefix7.npz": "ed7dba6b79bdaf6744d40746741b9dd31323f5f2f9b07af3a30b2f331733d744",
+    "results/seed1011103_mean_matched_steps25_prefix1.npz": "de08c358ac43765b6313a46db126773f8452ccea0114199578496e9c13f3c2e1",
+    "results/seed1011103_mean_matched_steps25_prefix25.npz": "9453443efca3c1f862f999e27352278dcc124f46725e4a3e30de2b3991dec9ae",
+    "results/seed1011103_mean_matched_steps25_prefix7.npz": "5d3ef1426f86d694ad9903c5f96b29dc4ca0c1b5266400d90795f0a6200d1342",
+    "results/seed1011103_sampled_cyclic_shift_1_steps25_prefix1.npz": "0f49ea2d92852c1901ab4f0657b0029bc766288a8064e1c6867ed5c6fb3f9f71",
+    "results/seed1011103_sampled_cyclic_shift_1_steps25_prefix25.npz": "8c893f76bbc28e6dcbe2296982f93f0124ea01de8c6b14f33bc756ddca0eac53",
+    "results/seed1011103_sampled_cyclic_shift_1_steps25_prefix7.npz": "2ca33158b291ce0e5867d26f9e8a41d187532dac0a1f3fc5805d8a909a447e93",
+    "results/seed1011103_sampled_matched_steps25_prefix1.npz": "254b9eb20f24cec901b2864181a291dc2e7c069a1bf830097966c680e1bb6f14",
+    "results/seed1011103_sampled_matched_steps25_prefix25.npz": "dbe852166e95a044337033c47367689d51147471519c3656fae127d60ab50f75",
+    "results/seed1011103_sampled_matched_steps25_prefix7.npz": "18fa3f270fe8da387355a5cc7c9637f60ce27204117c6875d463a79942254ffc",
+    "sources/PROTOCOL.json": "c62ac9f4e46eb42f0e1392e3444fcaecb894e21341c26f2e0451b89d24f07b8f",
+    "sources/prefix_cursor.py": "d1b98d64182282677dae2947850796d03cdca6caa84dc597715ff9c52f7d0288",
+    "sources/run_prefix.py": "4c3324ab576bc98c73085a2621efd4d63e53b2c571a6294cb285b9a8bf061273"
+  },
+  "prefix_originals_zip_sha256": "59cbbde5704301c34c62e7b6b447912e20e20cf9cdb57c8d8e941e68f4f591d8",
+  "runtime": {
+    "route": "cpu_reference",
+    "reuse": "Already admitted exact desktop assets, venv and independent V2 prefixes; no new model/environment download.",
+    "cloud_preference_observation_commit": "a30eee27d561c228b8f4e181961e812a7ff3127c",
+    "cloud_status": "Colab ACCOUNT_OR_REQUEST_BUSY; three Kaggle accounts HTTP_ERROR at 2026-12-18 09:32 UTC",
+    "science_seconds": 600,
+    "outer_seconds": 660,
+    "memory_max_bytes": 4294967296,
+    "threads": 1,
+    "interop_threads": 1,
+    "device": "cpu"
+  },
+  "actions": {
+    "prefix_steps": [
+      0,
+      1,
+      7,
+      25
+    ],
+    "accounted_single_path_batch_nfe": [
+      2,
+      4,
+      16,
+      50
+    ],
+    "new_batch_nfe_per_saved_prefix": [
+      2,
+      2,
+      2,
+      0
+    ],
+    "early_terminal": "One unchanged upstream Euler FlowSampler.step from the saved model clock u_k to u=1, CFG4, zero rescale, noise_scale1, pred_type v, eps.05.",
+    "terminal_at_25": "Identity of the already completed frozen endpoint; zero new model calls.",
+    "physical_time": "Model flow clock u is not wall time. Action wall/CPU measured separately, excluding construction/restore/quality; complete process timings also retained.",
+    "failure": "Budget rejection before calls; attempted finish consumed even on exception; actual entered/completed/MAC retained; no failed/unknown replay."
+  },
+  "cohorts": {
+    "original_cases": 12,
+    "images_per_batch": 8,
+    "terminal_cases": 48,
+    "original_noise_seeds": [
+      1011101,
+      1011102,
+      1011103
+    ],
+    "posteriors": [
+      "mean",
+      "sampled"
+    ],
+    "contexts": [
+      "matched",
+      "cyclic_shift_1"
+    ],
+    "new_noise_draws": 0,
+    "training_steps": 0
+  },
+  "acceptance": {
+    "finite_cpu_f32_outputs": 48,
+    "preserved_prefixes": 48,
+    "trace_events_equal_to_original_prefix": 72,
+    "historical_endpoint_arrays_byte_equal": 24,
+    "historical_endpoint_steps": [
+      0,
+      25
+    ],
+    "budget_and_reuse_rejections": 8,
+    "new_calls_on_rejected_operations": 0,
+    "model_tensors_unchanged": 75,
+    "cpu_rng_unchanged": true,
+    "new_batch_nfe": 72,
+    "new_sample_nfe": 576,
+    "new_decoder_linear_mac": 39522926592,
+    "no_post_observation_tolerance_relaxation": true
+  },
+  "quality": {
+    "metrics": "Original frozen Float64 feature metrics copied byte-for-byte to finish_metrics.py; standardized MSE, raw CLIP-space cosine and within-eight-gallery retrieval.",
+    "known_original_comparators": "Completed 1-,7-,25-step Natural36 grids are retained as distinct trajectories; only 0-finish equals old1, and25 identity equals old25.",
+    "mechanism_pass_requires_quality_gain": false,
+    "retain_all_quality_outcomes": true,
+    "prefix_latent_scored_as_terminal": false,
+    "target_in_action_choice": false,
+    "claims": "Descriptive within the fixed eight-image cohort; no population inference or policy generalization."
+  },
+  "work_accounting": {
+    "new_science_batch_nfe": 72,
+    "inherited_prefix_execution_batch_nfe": 600,
+    "inherited_charged_as_new": false,
+    "explicitly_counted_dataset_acquisition_total_batch_nfe": 672,
+    "original_unrelated_Natural36_acquisition_reported_separately": true,
+    "linear_mac_only": true,
+    "wall_speedup_claim": false
+  },
+  "not_demonstrated": [
+    "pixel/audio/video/text generation",
+    "adaptive NDU policy on natural tasks",
+    "encoder/backbone training",
+    "equal-quality or equal-actual-compute advantage",
+    "universal prefix or approximation quality",
+    "cross-process crash recovery"
+  ],
+  "output_names": [
+    "RESULT.json",
+    "PROGRESS.json",
+    "MODEL_BINDING.json",
+    "EXECUTED_LEDGER.json",
+    "OUTPUTS.npz",
+    "artifact-manifest.json"
+  ]
+}
