@@ -1,0 +1,84 @@
+{
+  "schema": "hepta.hcsn.torch-smooth.formal-process-failure.v1",
+  "observed_utc": "2026-12-18T08:10:43.684969+00:00",
+  "source_commit_declared": "ec17373ede1351348ddd7204461779d92a21db42",
+  "source_sha256": {
+    "torch_smooth_risk.py": "8e8aa57541fd77c16945578160f3bba0a1bc034c78f0d03a9730ca020a3a4c31",
+    "test_torch_smooth_risk.py": "5ae4677e5e9cd2cedff02b640afa08fc7d009c5f191bfad23773969a9157bc2b",
+    "qualify_torch_smooth_risk.py": "016c70b9de18739210745770c40bdc6eb4f131c6421f7b6ade63b149bb00f3fd",
+    "torch_smooth_risk_protocol.json": "d82e862f0b9772e9b94616264876e8b4f5e414fe514f70a656c2300747155ff5",
+    "torch_boundary.py": "5334117d7060237751c0ad49aa0e6c05eeff8a174f377b16d2a2c26de1ede044",
+    "moving_boundary.py": "59581a0dde71039ef11cc944bc8cbd36c9051f6e53c6ceccd2aa351906c4f25f",
+    "smooth_risk.py": "9b304f36bad2e6b5f0324778616c0a51899bb81c1891136db65e1dd82e71237a"
+  },
+  "exit_code": 137,
+  "session_id": 59711,
+  "complete_case_records": [
+    {
+      "name": "alternating",
+      "passed": true,
+      "file": "case_alternating.json",
+      "sha256": "769df9b774f948e36a5e05b912a2a4a11a480e7bf89d31f50f7cd2c10ab6c670"
+    },
+    {
+      "name": "fresh_00",
+      "passed": true,
+      "file": "case_fresh_00.json",
+      "sha256": "97b6b30a6d9329eb5c01ab9ffedd9a0794b99b23983346da4163bd791cd51773"
+    },
+    {
+      "name": "fresh_01",
+      "passed": true,
+      "file": "case_fresh_01.json",
+      "sha256": "d46834ff9bb562b7404877d0fdfeb8e0e90cc15deb78faaefb014aa994dd0585"
+    },
+    {
+      "name": "fresh_02",
+      "passed": true,
+      "file": "case_fresh_02.json",
+      "sha256": "d1469a34a984f8a2f1415e4540ebf27beba6b631f8b08251c6c179fbc587384e"
+    },
+    {
+      "name": "fresh_03",
+      "passed": true,
+      "file": "case_fresh_03.json",
+      "sha256": "92a131d5496801b04ab4f6d74bc5ddf455c3c84b11ac061b7227c6103d6daad3"
+    },
+    {
+      "name": "fresh_04",
+      "passed": true,
+      "file": "case_fresh_04.json",
+      "sha256": "cc6c5d3e298a953241dd4d585923f3ea8b3070789cbe45d6981e43890887ec8f"
+    },
+    {
+      "name": "hump",
+      "passed": true,
+      "file": "case_hump.json",
+      "sha256": "d709a6b64e34323a67741c23567c6607794ed2204b1bf4933a1bbaaed735fed1"
+    },
+    {
+      "name": "level",
+      "passed": true,
+      "file": "case_level.json",
+      "sha256": "06b20f1e8759ca221ffb6f571434dd97c4db61499d8085303da481c8e81329ed"
+    },
+    {
+      "name": "ramp_down",
+      "passed": true,
+      "file": "case_ramp_down.json",
+      "sha256": "d05763f9a00fca7d417a25b7a692c2d20cd9dba42f5a3fc8123e2ea0a48650f4"
+    },
+    {
+      "name": "ramp_up",
+      "passed": true,
+      "file": "case_ramp_up.json",
+      "sha256": "01665821c2a00cc86b54502f26c11d4c0e0414ce47956e111e48bd3dd44182da"
+    }
+  ],
+  "remaining_formal_checks_incomplete": true,
+  "passed": false,
+  "termination_cause": "Unknown; exit 137 alone does not establish OOM or a numerical failure. No OS OOM receipt was available.",
+  "identified_runner_issue": "The in-memory records list retained graph-connected normalization tensors across cases. Version 2 will materialize raw diagnostics promptly and recompute each scalar VJP with no retained graph.",
+  "change_scope": "Runner execution/storage only; mathematical module, all input cases, grids and tolerances remain frozen.",
+  "interpretation": "Ten completed case records passed; the whole formal qualification did not complete and is not counted as passed."
+}
