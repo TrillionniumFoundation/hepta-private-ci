@@ -12,7 +12,7 @@ import traceback
 
 import thresholds
 
-METHODS = {"finish0": 2, "finish1": 4, "finish7": 16, "euler8": 16, "heun4": 16}
+METHODS = {"finish0": 2, "finish1": 4, "finish7": 16, "uniform8_euler": 16, "uniform4_heun": 16}
 KAPPA = math.log(2) / 32
 PRICE = 1 / 256
 TOL = 2e-12

@@ -49,13 +49,13 @@ for name in ("PROTOCOL.json", "RUN_ONCE.py"):
 for name, expected in protocol["input_files"].items():
     if identity((args.input_dir / name).read_bytes()) != expected["compressed"]:
         raise ValueError("Original compressed input differs: " + name)
-execution = SOURCE / "execution_v1"
+execution = SOURCE / "execution_v2"
 execution.mkdir(exist_ok=False)
-output = SOURCE / "results_v1"
+output = SOURCE / "results_v2"
 if output.exists():
     raise ValueError("Existing diagnostic output may not be replaced")
 write_new(execution / "CLAIM.json", {"source_commit": args.source_commit, "created_utc": datetime.now(timezone.utc).isoformat(),
-          "attempt": 1, "source_before": binding, "input_dir": str(args.input_dir.resolve()),
+          "attempt": 2, "source_before": binding, "input_dir": str(args.input_dir.resolve()),
           "runtime": protocol["runtime"], "post_observation": True})
 argv = [sys.executable, "-B", str(SOURCE / "diagnose.py"), "--input-dir", str(args.input_dir.resolve()),
         "--output", str(output)]

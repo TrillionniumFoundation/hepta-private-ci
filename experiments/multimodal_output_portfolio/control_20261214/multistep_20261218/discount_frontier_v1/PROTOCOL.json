@@ -1,5 +1,5 @@
 {
-  "schema": "fixed-discount-frontier-protocol-v1",
+  "schema": "fixed-discount-frontier-protocol-v2",
   "profile": "post-observation finite catalogue diagnosis",
   "source_of_results": "af109cd7b848ccc6f82389e1a2f874cf1a64d428",
   "theory_git_blob": "b1d90022f74c335f5682987ffdf5d708df779280",
@@ -12,9 +12,9 @@
       "lines": 52
     },
     "diagnose.py": {
-      "bytes": 12692,
-      "git_blob": "8c07e1e745f15fba8396b5b07876f45aee9c30d9",
-      "sha256": "7d28c8c8bdc0b47c786419aa5e694b53987bab1cc96d79e0d83ecfeea1ed52b1",
+      "bytes": 12708,
+      "git_blob": "32a80eb06dff77d73b5ffe9c01484f3a138ee762",
+      "sha256": "e20f3d6c0d19288a4afc6efa3014ac83d3de82dae350018bba2bb2650e9480ec",
       "lines": 227
     },
     "METHOD_ZH.md": {
@@ -79,8 +79,8 @@
     "finish0": 2,
     "finish1": 4,
     "finish7": 16,
-    "euler8": 16,
-    "heun4": 16
+    "uniform8_euler": 16,
+    "uniform4_heun": 16
   },
   "runtime": {
     "python": "3.12.16",
@@ -98,5 +98,26 @@
   "original_acquisition_batch_nfe": 624,
   "original_acquisition_sample_nfe": 4992,
   "original_encoding_cost_separate": true,
-  "scope": "Critical parameters diagnose the frozen profile. Per-group means are used only for risk-neutral critical thresholds; nonzero risk uses the complete three-seed empirical exponential moment. No unseen-content guarantee or deployed clipping bound."
+  "scope": "Critical parameters diagnose the frozen profile. Per-group means are used only for risk-neutral critical thresholds; nonzero risk uses the complete three-seed empirical exponential moment. No unseen-content guarantee or deployed clipping bound.",
+  "previous_attempt": {
+    "source_commit": "d19be905bd44b5da1977ab230a55776cc2305516",
+    "evidence_commit": "fe596a0dccab92b0a8ff9394ce47b0ba22ee27b6",
+    "cases": 0,
+    "new_model_calls": 0,
+    "failure": "Method-name schema mismatch: the original IDs are uniform8_euler and uniform4_heun. No scientific threshold or tolerance changed."
+  },
+  "schema_admission": {
+    "method_names": [
+      "finish0",
+      "finish1",
+      "finish7",
+      "uniform4_heun",
+      "uniform8_euler"
+    ],
+    "metric_rows": 60,
+    "policy_rows": 144,
+    "cells": 48,
+    "numerical_diagnosis_executed": false
+  },
+  "execution_version": 2
 }
