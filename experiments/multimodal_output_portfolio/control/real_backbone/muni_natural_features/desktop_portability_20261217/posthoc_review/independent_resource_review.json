@@ -1,0 +1,46 @@
+{
+  "schema": "natural36-array-reader-independent-resource-io-review-v1",
+  "reviewer": "repo_audit",
+  "status": "PASS_STATIC_NO_BLOCKER_WITHIN_REVIEWED_SCOPE",
+  "source": "5e9f9ccbbee2dc100ec78d2f60cfb9adf5417731",
+  "protocol": "c450dfb5ba1b7e163ef2d1f7982118c8746e027e",
+  "closure": "5edbe76221c03fdaef24496f50914ac9dc12e5ae",
+  "actual_read_scope": {
+    "reader": "Full 462 lines, with the initially truncated final region subsequently read in full.",
+    "protocol": "Full",
+    "closure": "Full",
+    "frozen_metric": "36fc044ea3ea6d67d102711dc7765f2ae5571c6c, full text read to confirm import/compute scope, not a new independent metric oracle.",
+    "frozen_phase": "b6e6ffa8e1fad77d9f23b217582d38409198567e, exact bytes and complete source re-read.",
+    "static_identity_checks": "All four source bytes/SHA256/Git hashes actually recomputed with Node; 44778 bytes. Eleven declared original inputs sum to 5469231 bytes; actual input payloads were not read."
+  },
+  "findings": [
+    "Create-only output is rejected before any output write if it exists or overlaps the original input or three execution sources; regular files and stable file signatures are checked. The documented stable-parent assumption is explicit.",
+    "Parent hashes the reader and freezes three source snapshots. Child launcher hashes and compiles the same snapshot bytes; metric/phase execution similarly uses the verified raw bytes.",
+    "Original manifest and result have separate fixed external bytes/SHA anchors. Exactly ten payloads plus manifest are required; all payload identities precede NPZ parsing.",
+    "NPZ members are unique flat ordinary .npy files, stored/deflated only, no encryption or links; declaration sizes/counts are bounded. NumPy loads with allow_pickle=False; accepted numeric dtypes and element counts are explicit.",
+    "The fixed external manifest restricts this to known artifacts. It is not offered as a general untrusted NPY allocation service; array element count is checked after load.",
+    "One isolated worker, no retry, existing NumPy 2.4.6 only; no Torch/PT/model/RNG path is executed by the reader source.",
+    "Parent START+40 phase deadline is shared, not reset at worker launch; parent START+45 final publication and worker-local 30-second deadline remain separate. Frozen phase requires exit0/group absence and bounded cleanup/logs.",
+    "CPU affinity and nice are set before NumPy; worker CPU20/21 and CORE0 are real limits. Final parent+child RSS peaks are an observed acceptance test, not an AS/cgroup guarantee.",
+    "Final output reserves 512 KiB inside 2 MiB for parent receipt, with 1 MiB child report and 128 KiB per log; original inputs remain outside this output budget.",
+    "Child and parent recheck source/input bytes, retain failures, and reject post-stdout deadline overrun. External authoritative terminal evidence is explicitly retained by root rather than fabricated by this reader.",
+    "Result is frozen-metric engineering reproduction, with unchanged 41/18/30 coverage and retrospective fixed tolerance; it does not establish a second metric implementation, model recomputation, IID inference or generalization."
+  ],
+  "limitations": [
+    "This review did not open any NPZ or original scientific output; it confirms source/data interfaces and resources, not an actual successful analysis.",
+    "The 41/18/30 metric mathematics and original scientific conclusions are assigned to control_theory; no blanket independent mathematical revalidation is claimed here.",
+    "Root must still bind actual input directory, existing interpreter and fresh disjoint output, then use actual process exit/receipt/group evidence.",
+    "No AST, candidate import, model, scientific/native/VM execution, H or ref change occurred."
+  ],
+  "execution": {
+    "Node_byte_identity": true,
+    "AST": false,
+    "Python_import": false,
+    "NPZ": false,
+    "RNG": false,
+    "model": false,
+    "reader": false,
+    "H": false,
+    "refs": false
+  }
+}
