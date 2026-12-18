@@ -1,4 +1,5 @@
 use super::*;
+use crate::test_privilege::PrivilegeRestrictedCaller;
 use pretty_assertions::assert_eq;
 use windows_sys::Win32::Storage::FileSystem::WRITE_DAC;
 
@@ -7,6 +8,9 @@ mod facts;
 
 #[test]
 fn existing_native_deny_does_not_require_write_dac() -> Result<()> {
+    // The fixture tests ACL rights without ambient backup/restore privileges.
+    // Keep the guard alive through ACL restoration and temporary-file cleanup.
+    let _caller = PrivilegeRestrictedCaller::enter();
     let fixture = tempfile::tempdir()?;
     let path = fixture.path().join("read-control-only.txt");
     std::fs::write(&path, "retained")?;

@@ -83,6 +83,8 @@ mod path_normalization;
 mod process;
 #[cfg(target_os = "windows")]
 mod resolved_permissions;
+#[cfg(all(test, target_os = "windows"))]
+mod test_privilege;
 #[cfg(target_os = "windows")]
 mod token;
 #[cfg(target_os = "windows")]
