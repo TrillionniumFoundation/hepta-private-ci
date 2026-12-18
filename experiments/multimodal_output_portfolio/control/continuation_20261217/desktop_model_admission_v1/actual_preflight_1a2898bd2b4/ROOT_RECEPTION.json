@@ -1,0 +1,141 @@
+{
+  "schema": "hepta.desktop.full-model.preflight-root-reception.v1",
+  "job_id": "1a2898bd2b4-774e-596a",
+  "actual_state": "succeeded",
+  "actual_exit": 0,
+  "original_stdout_sha256": "1954acbb909478fe5095b572e3107fda2734692f6c55a0698add41eaae9db7dc",
+  "original_stdout_bytes": 24094,
+  "original_stderr_bytes": 0,
+  "stdout_hex_text_and_cursors_equal": true,
+  "source_sha256": "da4ed59ec3640ea5f745070c588be2c4fc786146fd70b58029b68c8def8e7100",
+  "actual_cgroup_memory_max": "268435456\n",
+  "actual_cgroup_cpu_max": "100000 100000\n",
+  "rlimits": {
+    "RLIMIT_AS": [
+      -1,
+      -1
+    ],
+    "RLIMIT_CPU": [
+      -1,
+      -1
+    ],
+    "RLIMIT_DATA": [
+      -1,
+      -1
+    ],
+    "RLIMIT_FSIZE": [
+      -1,
+      -1
+    ],
+    "RLIMIT_MEMLOCK": [
+      16865378304,
+      16865378304
+    ],
+    "RLIMIT_NOFILE": [
+      1024,
+      1048576
+    ],
+    "RLIMIT_NPROC": [
+      475984,
+      475984
+    ],
+    "RLIMIT_STACK": [
+      8388608,
+      -1
+    ]
+  },
+  "gpu_csv_original": "0, NVIDIA GeForce RTX 4060, GPU-a33875b7-7eb7-679e-df08-19227d3decee, 580.178.04, 8188, 898, 6908, 41, Default\n",
+  "disk": {
+    "device": 2050,
+    "flags": 4096,
+    "free_blocks_bytes": 84413263872,
+    "free_for_user_bytes": 64414990336,
+    "observed_readonly": false,
+    "path": "/home/qian-qi/HeptaRuntimeTasks",
+    "space_reserved": false,
+    "total_bytes": 982240026624,
+    "writability_test_performed": false
+  },
+  "packages": {
+    "duplicate_names": [],
+    "inventory_complete": true,
+    "metadata_is_not_abi_or_model_support_verification": true,
+    "observed": {
+      "einops": [
+        "0.8.2"
+      ],
+      "filelock": [
+        "3.20.3"
+      ],
+      "fsspec": [
+        "2025.9.0"
+      ],
+      "jinja2": [
+        "3.1.6"
+      ],
+      "markupsafe": [
+        "3.0.3"
+      ],
+      "mpmath": [
+        "1.3.0"
+      ],
+      "networkx": [
+        "3.5"
+      ],
+      "numpy": [
+        "2.4.6"
+      ],
+      "pillow": [
+        "13.0.0"
+      ],
+      "pip": [
+        "24.0"
+      ],
+      "setuptools": [
+        "80.9.0"
+      ],
+      "sympy": [
+        "1.14.0"
+      ],
+      "torch": [
+        "2.14.1+cpu"
+      ],
+      "torchvision": [
+        "0.29.2+cpu"
+      ],
+      "typing-extensions": [
+        "4.15.0"
+      ]
+    },
+    "required_present": {
+      "av": false,
+      "huggingface-hub": false,
+      "numpy": true,
+      "pillow": true,
+      "safetensors": false,
+      "tokenizers": false,
+      "torch": true,
+      "torchvision": true,
+      "transformers": false
+    }
+  },
+  "observation_complete": true,
+  "model_input_admitted": false,
+  "model_loaded": false,
+  "encoder_accepted": false,
+  "elapsed_seconds": 0.16773617174476385,
+  "usage": {
+    "reaped_children": {
+      "linux_peak_rss_bytes": 22003712,
+      "system_cpu_seconds": 0.040264999999999995,
+      "user_cpu_seconds": 0.003928
+    },
+    "self": {
+      "linux_peak_rss_bytes": 22003712,
+      "system_cpu_seconds": 0.037765,
+      "user_cpu_seconds": 0.172925
+    }
+  },
+  "first_status_transport_failure_retained": true,
+  "resubmitted": false
+}
