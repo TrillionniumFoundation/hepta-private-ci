@@ -28,6 +28,8 @@ pub use codec::encode_registered_frame_v1;
 pub use codec::registered_codec_v1;
 pub use credential::CredentialError;
 pub use credential::FEDERATION_MAC_KEY_BYTES;
+pub use credential::MAX_FEDERATION_CREDENTIAL_KEYS;
+pub use credential::MAX_FEDERATION_CREDENTIAL_KEYS_PER_PEER_PAIR;
 pub use credential::PeerCredentialRegistryV1;
 pub use credential::PeerCredentialV1;
 pub use protocol::AuthenticatedFederationFrameV1;
@@ -45,7 +47,9 @@ pub use protocol::FederationResponseMessageV1;
 pub use protocol::FederationWireMessageV1;
 pub use protocol::MAX_AUTHENTICATED_FRAME_LIFETIME_MS;
 pub use protocol::VerifiedFederationFrameV1;
+pub use replay::FEDERATION_REPLAY_CLEANUP_BATCH;
 pub use replay::MAX_FEDERATION_REPLAY_ENTRIES;
+pub use replay::MAX_FEDERATION_REPLAY_ENTRIES_PER_CREDENTIAL;
 pub use replay::ReplayCacheV1;
 pub use replay::ReplayError;
 

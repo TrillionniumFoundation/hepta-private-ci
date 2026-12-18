@@ -13,6 +13,18 @@ fn digest(value: &[u8]) -> Digest32 {
     Digest32::of_bytes(value)
 }
 
+fn nonce(label: &str) -> [u8; FEDERATION_NONCE_BYTES] {
+    let mut bytes = Vec::new();
+    bytes.extend_from_slice(b"hepta.memory-federation.test-nonce.v1");
+    bytes.extend_from_slice(
+        &u32::try_from(label.len())
+            .expect("test nonce label length")
+            .to_be_bytes(),
+    );
+    bytes.extend_from_slice(label.as_bytes());
+    *Digest32::of_bytes(&bytes).as_array()
+}
+
 fn credential(
     sender: &str,
     receiver: &str,
@@ -336,3 +348,94 @@ fn revocation_before_receiver_verification_rejects_in_flight_frame() {
         ))
     ));
 }
+
+#[test]
+fn replay_cache_rejects_clock_regression_after_expiry_cleanup() {
+    let mut cache = ReplayCacheV1::new(/*capacity*/ 4).expect("cache");
+    let expired_nonce = nonce("clock-regression-expired");
+    cache
+        .admit(
+            &id("peer-a"),
+            &id("peer-b"),
+            &id("key-a-b"),
+            /*generation*/ 1,
+            &expired_nonce,
+            NOW + 10,
+            NOW,
+        )
+        .expect("first admission");
+    let future_nonce = nonce("clock-regression-future");
+    cache
+        .admit(
+            &id("peer-c"),
+            &id("peer-b"),
+            &id("key-c-b"),
+            /*generation*/ 1,
+            &future_nonce,
+            NOW + 1_000,
+            NOW + 20,
+        )
+        .expect("future admission purges expired nonce");
+    assert_eq!(cache.last_observed_unix_ms(), NOW + 20);
+    assert!(matches!(
+        cache.admit(
+            &id("peer-a"),
+            &id("peer-b"),
+            &id("key-a-b"),
+            /*generation*/ 1,
+            &expired_nonce,
+            NOW + 10,
+            NOW + 5
+        ),
+        Err(ReplayError::ClockRegression)
+    ));
+}
+
+
+#[test]
+fn one_directional_credential_cannot_exhaust_the_shared_replay_cache() {
+    let mut cache =
+        ReplayCacheV1::with_limits(/*capacity*/ 4, /*per_credential_capacity*/ 2)
+            .expect("partitioned cache");
+    for label in ["partition-a-1", "partition-a-2"] {
+        let partition_nonce = nonce(label);
+        cache
+            .admit(
+                &id("peer-a"),
+            &id("peer-b"),
+            &id("key-a-b"),
+            /*generation*/ 1,
+            &partition_nonce,
+                NOW + 100,
+                NOW,
+            )
+            .expect("credential partition admission");
+    }
+    let overflow_nonce = nonce("partition-a-overflow");
+    assert!(matches!(
+        cache.admit(
+            &id("peer-a"),
+            &id("peer-b"),
+            &id("key-a-b"),
+            /*generation*/ 1,
+            &overflow_nonce,
+            NOW + 100,
+            NOW
+        ),
+        Err(ReplayError::CredentialCapacityExhausted)
+    ));
+    let independent_nonce = nonce("partition-b-independent");
+    cache
+        .admit(
+            &id("peer-c"),
+            &id("peer-b"),
+            &id("key-c-b"),
+            /*generation*/ 1,
+            &independent_nonce,
+            NOW + 100,
+            NOW,
+        )
+        .expect("independent credential keeps capacity");
+    assert_eq!(cache.len(), 3);
+}
+
