@@ -1,0 +1,313 @@
+{
+  "schema": "muni-equal-nfe-integrators-protocol-v1",
+  "source_epoch_commit": "5a5f5233ede3fd57b75df5cc5a190e46d9804f19",
+  "status": "prospective method execution after already observed old8-image results",
+  "new_method_outputs_observed_before_freeze": false,
+  "study_kind": "exploration; not confirmation or independent-content generalization",
+  "source_git_blobs": {
+    "admission.py": "78a8557d1cf3c510ed97cfe5522998272ff8e6cd",
+    "integrators.py": "07203e54daa46834d3760b614f00d8f5a9e10a7b",
+    "reporting.py": "8f0b09c1ad0b9e4655909390e53eede7fa6892f3",
+    "run_equal.py": "a78a064643aed5b133a7aec1054e37c99634f6ed"
+  },
+  "legacy_source_git_blobs": {
+    "terminal_action.py": "1e57def735bc50a9c945b831bd14a779eef18032",
+    "finish_runtime.py": "c1cee750c6cc2f37e4a6866fd62003f630a4390a",
+    "finish_metrics.py": "36fc044ea3ea6d67d102711dc7765f2ae5571c6c",
+    "run_finish.py": "cdd1549163baf8c65370bc76886cea6c2bdeec16",
+    "PROTOCOL.json": "f15103855a1171db7c88e26f4fb5c3c55195184b"
+  },
+  "prefix_protocol_sha256": "c62ac9f4e46eb42f0e1392e3444fcaecb894e21341c26f2e0451b89d24f07b8f",
+  "prefix_files": {
+    "SOURCE_BINDING.json": "a861b737e4a24938431a5e812b2772522992e1d501a1498dacec6bbaaea59c6d",
+    "results/ENDPOINTS.npz": "12a08903d31ebaa464883ede023dfdd1c8c9930183eb67dd892887ceb2cdf345",
+    "results/EXECUTED_LEDGER.json": "0d9f4ccf570b656f93a720f687eb51fe4e08e23f118ab7c1c0e8e0434161a090",
+    "results/MODEL_BINDING.json": "df9c73548c9e0698f150e3de96e05c42bb797e2e1b0770a360688ecc46a68a24",
+    "results/PROGRESS.json": "c13711a09766aa2edb1204f7d0ca190d892aff85a8cdafac22635dcb775a3874",
+    "results/RESULT.json": "3625b580a2d2e49090a4b6a0cb3bfa39e07331b4ee6ce0ca7eee7e5aaad82ff3",
+    "results/artifact-manifest.json": "da9d3d0d6f0d4ae6015f2383d59aa916daafb644f9d53c95d9659ccec09a6165",
+    "results/negative_modified_checkpoint.npz": "5956e6037272183bd5aa19e368f6575168ebcc48e27ae0a8e7ba9b316b8a7398",
+    "results/seed1011101_mean_cyclic_shift_1_steps25_prefix1.npz": "857e99c50443b77cb407ddef4fdab9e573ed4f1e7404f9c679c1422a6fec0df7",
+    "results/seed1011101_mean_cyclic_shift_1_steps25_prefix25.npz": "1e75d0744ce64d975d1f68e8e2a3f5bed34c9707a55176c7f7a65d7d17c37f37",
+    "results/seed1011101_mean_cyclic_shift_1_steps25_prefix7.npz": "3570dd545c8fd06dbffb4a34e8ab29a2311ae3cb73f83f9020b6b2d48c719bd4",
+    "results/seed1011101_mean_matched_steps25_prefix1.npz": "ecc58ac8c8aa86167b7ad467bc19e8bdbb39651975dbe281780b5353a5f03576",
+    "results/seed1011101_mean_matched_steps25_prefix25.npz": "7060a256ef38457424a4c65df09a8b42aa379869a1128bdf8679c23cc1c05515",
+    "results/seed1011101_mean_matched_steps25_prefix7.npz": "c5d63b9e0421c3d630922c4df61433a3b228efe44d27b37c6ef81bc7ba4e1e35",
+    "results/seed1011101_sampled_cyclic_shift_1_steps25_prefix1.npz": "c7acce1aad5f7ceba5108fc71e8e075ef6e3fd4c8b0e8bfb12435b8fdaf8768e",
+    "results/seed1011101_sampled_cyclic_shift_1_steps25_prefix25.npz": "a02aa7b15e10d1062aa39923b5c9e1532b5c207237ff2d55f5fa69e244dc7f10",
+    "results/seed1011101_sampled_cyclic_shift_1_steps25_prefix7.npz": "0784cc6108f4f203be80b930081c7e1e7cb2c248d9705623eb3d3a771e195a40",
+    "results/seed1011101_sampled_matched_steps25_prefix1.npz": "def8ee55d0815ed34ea629a8714f3fc90ba68b6688d5c0ce38c586e0372e05b3",
+    "results/seed1011101_sampled_matched_steps25_prefix25.npz": "cdd77d7a792affd1e87efb8297416ffce05e974d12a6d46fef961674fb3ee0e7",
+    "results/seed1011101_sampled_matched_steps25_prefix7.npz": "7f8c68d2d19e834a5255d3b6cee7b0cade496bf290a842bfd020fc099c12dece",
+    "results/seed1011102_mean_cyclic_shift_1_steps25_prefix1.npz": "8249e7f783f7e9b5335739ddfc03e281e6168de59f5752aba72854450ab79ae3",
+    "results/seed1011102_mean_cyclic_shift_1_steps25_prefix25.npz": "b00c62ee6091017cee58b09cb8366b18b56caf3518d71b4dc3ee84764ab40f88",
+    "results/seed1011102_mean_cyclic_shift_1_steps25_prefix7.npz": "6ba204cae2d658e54f968061c3db6508e0001b6527db438ab0da37404adfa489",
+    "results/seed1011102_mean_matched_steps25_prefix1.npz": "216b86ece0f08d7cb8d1f1d724ab29b6ad3cb5d816868cae49d70149e2e8599b",
+    "results/seed1011102_mean_matched_steps25_prefix25.npz": "980339c85077600b80c65e2d30809c8fc889e8c63e58c3463ac9c584023ce702",
+    "results/seed1011102_mean_matched_steps25_prefix7.npz": "d4b543941a5832e76476a1e21dc9e57aee6f8f328d39d5b957f1bc50976f9366",
+    "results/seed1011102_sampled_cyclic_shift_1_steps25_prefix1.npz": "ac78ec81bb2efc283ff2ed659d960d44db8718ed7d3db1c9348fd139bc63f2f1",
+    "results/seed1011102_sampled_cyclic_shift_1_steps25_prefix25.npz": "a5fc5581041b61002f3e706d43025cd6fced1f32ddb8e4b18c69ff3b5839c25f",
+    "results/seed1011102_sampled_cyclic_shift_1_steps25_prefix7.npz": "0f17f79e487f2bb8a9db02633a2fc25a4c25fc3eaadc7a0a60fbdcb9a1f67503",
+    "results/seed1011102_sampled_matched_steps25_prefix1.npz": "563823112c093e3665fa83bbf1f1906f02e9cf3753e118e09698b1a4e2114064",
+    "results/seed1011102_sampled_matched_steps25_prefix25.npz": "45b2d04a3bbe4e65d4689d596128f9d560c36d2c07516a54cbb86b21ad3688b8",
+    "results/seed1011102_sampled_matched_steps25_prefix7.npz": "8080b520d8722352def1b612764b564eb60b7d492af64a484a95281d4f0e730a",
+    "results/seed1011103_mean_cyclic_shift_1_steps25_prefix1.npz": "65d19c693e1c632b0a828ef376bca0ef86606d0fe1fdde4878e69bbb47fe40e1",
+    "results/seed1011103_mean_cyclic_shift_1_steps25_prefix25.npz": "68fcaa88f2be47338e0d278237220c19b180b93e1f34bd21dc4eb4d7283a0ea6",
+    "results/seed1011103_mean_cyclic_shift_1_steps25_prefix7.npz": "ed7dba6b79bdaf6744d40746741b9dd31323f5f2f9b07af3a30b2f331733d744",
+    "results/seed1011103_mean_matched_steps25_prefix1.npz": "de08c358ac43765b6313a46db126773f8452ccea0114199578496e9c13f3c2e1",
+    "results/seed1011103_mean_matched_steps25_prefix25.npz": "9453443efca3c1f862f999e27352278dcc124f46725e4a3e30de2b3991dec9ae",
+    "results/seed1011103_mean_matched_steps25_prefix7.npz": "5d3ef1426f86d694ad9903c5f96b29dc4ca0c1b5266400d90795f0a6200d1342",
+    "results/seed1011103_sampled_cyclic_shift_1_steps25_prefix1.npz": "0f49ea2d92852c1901ab4f0657b0029bc766288a8064e1c6867ed5c6fb3f9f71",
+    "results/seed1011103_sampled_cyclic_shift_1_steps25_prefix25.npz": "8c893f76bbc28e6dcbe2296982f93f0124ea01de8c6b14f33bc756ddca0eac53",
+    "results/seed1011103_sampled_cyclic_shift_1_steps25_prefix7.npz": "2ca33158b291ce0e5867d26f9e8a41d187532dac0a1f3fc5805d8a909a447e93",
+    "results/seed1011103_sampled_matched_steps25_prefix1.npz": "254b9eb20f24cec901b2864181a291dc2e7c069a1bf830097966c680e1bb6f14",
+    "results/seed1011103_sampled_matched_steps25_prefix25.npz": "dbe852166e95a044337033c47367689d51147471519c3656fae127d60ab50f75",
+    "results/seed1011103_sampled_matched_steps25_prefix7.npz": "18fa3f270fe8da387355a5cc7c9637f60ce27204117c6875d463a79942254ffc",
+    "sources/PROTOCOL.json": "c62ac9f4e46eb42f0e1392e3444fcaecb894e21341c26f2e0451b89d24f07b8f",
+    "sources/prefix_cursor.py": "d1b98d64182282677dae2947850796d03cdca6caa84dc597715ff9c52f7d0288",
+    "sources/run_prefix.py": "4c3324ab576bc98c73085a2621efd4d63e53b2c571a6294cb285b9a8bf061273"
+  },
+  "prefix_originals_zip_sha256": "59cbbde5704301c34c62e7b6b447912e20e20cf9cdb57c8d8e941e68f4f591d8",
+  "finish_files": {
+    "SOURCE_BINDING.json": "8c0194d4f0a3a9767a0d2644ca38ab41fa1f95484cdbe0ce0dba241719cf355a",
+    "results/OUTPUTS.npz": "8eb236b805c8eb2eeddf9c00600f03663fa4261a6fe8a12cd98bda3cbb9bd8e8",
+    "results/RESULT.json": "bf6ed92d285852db0bec4af2a3c8f46038ba57eaa572cccea01c59aeae74d736",
+    "results/EXECUTED_LEDGER.json": "23d718e394195eff61513bbffbada1de1e9d937be361324a43ae3a67257d56f7",
+    "results/MODEL_BINDING.json": "b881bedd6883d06bb06d68c69de034c831d8e2f17ebc5b8d9f4adf40ef285550",
+    "results/artifact-manifest.json": "756118b97eb657e97e0cebb05fb2a684099e16d9ebf80f73499832c58ffd9525"
+  },
+  "runtime": {
+    "route": "cpu_reference",
+    "device": "cpu",
+    "python": "3.12.3",
+    "packages": {
+      "Pillow": "13.0.0",
+      "einops": "0.8.2",
+      "numpy": "2.4.6",
+      "torch": "2.14.1+cpu",
+      "torchvision": "0.29.2+cpu"
+    },
+    "threads": 1,
+    "interop_threads": 1,
+    "science_seconds": 600,
+    "outer_seconds": 660,
+    "memory_max_bytes": 4294967296,
+    "precision": "Exact original admitted CPU profile; float32 model/state and dyadic clock; deterministic algorithms; no autocast or TF32.",
+    "preferred_compute": "First consider normal HeptaRuntime Colab/Kaggle admission; use the pinned existing CPU reference only after exact assets and environment bind.",
+    "colab_latest_evidence_commit": "e42fedd4987b0152e31ecf9a51c925abe7b45b5a",
+    "colab_observation_utc": "2026-12-18T10:43:24.905Z",
+    "colab_observation_scope": "Authenticated T4 readiness is not proof that this exact CPU environment/assets are bound.",
+    "cuda_admitted_by_this_protocol": false,
+    "cuda_rule": "A CUDA variant requires its own precision/environment freeze and same-device re-execution of comparison baselines; no CPU-to-GPU method-only claim.",
+    "host_not_assumed_from_source": true
+  },
+  "methods": [
+    {
+      "name": "uniform8_euler",
+      "integrator": "euler",
+      "steps": 8,
+      "batch_nfe": 16,
+      "clock": [
+        0,
+        0.125,
+        0.25,
+        0.375,
+        0.5,
+        0.625,
+        0.75,
+        0.875,
+        1
+      ],
+      "clock_float32_le_sha256": "213d3aaf71b02c79569943046588d5ee66afceae4b7ffceb22f1a36f54615a17"
+    },
+    {
+      "name": "uniform4_heun",
+      "integrator": "heun",
+      "steps": 4,
+      "batch_nfe": 16,
+      "clock": [
+        0,
+        0.25,
+        0.5,
+        0.75,
+        1
+      ],
+      "clock_float32_le_sha256": "8c17b853da997047f788d2093283622d69e09390e3388c6af23631e2b2970fd8"
+    }
+  ],
+  "sampler": {
+    "source_git_blob": "1a159225ca2c8322f024a24d00e5d55afc52e662",
+    "unchanged_methods": [
+      "make_timestep_grid",
+      "step",
+      "_predict_velocity",
+      "_v_u_to_v_tau"
+    ],
+    "noise_scale": 1,
+    "pred_type": "v",
+    "cfg_scale": 4,
+    "cfg_rescale_phi": 0,
+    "scheduler_eps": 0.05,
+    "sampler_eps": 0.05,
+    "schedule": "linear",
+    "cfg_calls_per_field": 2,
+    "slope_cache": false,
+    "terminal_extra_calls": 0,
+    "heun": "Every stage calls the original field twice; second call uses Euler predictor, next step recomputes on accepted state.",
+    "endpoint": "Last Heun corrector calls the true field at u=1; direct v branch at noise_scale1 contains no division by1-u.",
+    "timestep_embedder_git_blob": "493b1dfc93b63dae8d1232e79aaac3177430a743",
+    "denoiser_git_blob": "78250faa1392b28dc4f49c034592a083459ddccb",
+    "endpoint_quality_guarantee": false
+  },
+  "cohorts": {
+    "seeds": [
+      1011101,
+      1011102,
+      1011103
+    ],
+    "posteriors": [
+      "mean",
+      "sampled"
+    ],
+    "contexts": [
+      "matched",
+      "cyclic_shift_1"
+    ],
+    "ordered_like_original_prefix": true,
+    "original_cohorts": 12,
+    "images_per_batch": 8,
+    "new_paths": 24,
+    "new_image_outputs": 192,
+    "new_noise_draws": 0,
+    "training_steps": 0,
+    "unit": "All eight images share the same fixed action sequence; repeated seeds are not new content."
+  },
+  "information_boundary": {
+    "admission_hashes_all_original_bytes": true,
+    "semantic_generation_inputs": [
+      "context",
+      "initial_noise",
+      "frozen_model",
+      "fixed_clock",
+      "budget"
+    ],
+    "target_arrays_materialized_for_generation": false,
+    "quality_read_phase": "Only after the entire generation phase has ended, including an aborted generation phase.",
+    "generator_uses_target_or_quality": false,
+    "quality_selects_method_or_steps": false
+  },
+  "acceptance": {
+    "new_paths": 24,
+    "new_metric_and_output_arrays": 360,
+    "trajectory_arrays": 336,
+    "fresh_field_evaluations": 192,
+    "accepted_states_byte_equal_to_source_float_operations": 144,
+    "initial_trace_events_equal_to_old_prefix": 48,
+    "first_field_pairs_byte_equal": 12,
+    "real_model_trace_events": 384,
+    "model_calls_at_u1": 24,
+    "boundary_rejections": 4,
+    "new_calls_during_rejection": 0,
+    "unchanged_model_tensors": 75,
+    "generation_rng_unchanged": true,
+    "new_batch_nfe": 384,
+    "new_sample_nfe": 3072,
+    "new_decoder_linear_mac": 210788941824,
+    "linear_layer_invocations": 13824,
+    "maximum_absolute_acceptance_tolerance": 0,
+    "all_actual_outputs_cpu_float32_finite": true,
+    "improvement_required": false
+  },
+  "baselines": [
+    {
+      "name": "prefix7_finish",
+      "existing_source": "FINISH48",
+      "batch_nfe": 16,
+      "same_nfe": true
+    },
+    {
+      "name": "uniform7_euler",
+      "existing_source": "Natural36",
+      "batch_nfe": 14,
+      "same_nfe": false
+    },
+    {
+      "name": "uniform25_euler",
+      "existing_source": "Natural36",
+      "batch_nfe": 50,
+      "same_nfe": false
+    }
+  ],
+  "quality": {
+    "source": "Unchanged original finish_metrics.py; scoring strictly after generation.",
+    "metrics": [
+      "standardized_mse",
+      "raw_target_cosine",
+      "gallery_retrieval",
+      "norms"
+    ],
+    "retain_full_new_metric_arrays": true,
+    "retain_baseline_summaries_and_per_image_diagnostics": true,
+    "all12_cohorts_reported": true,
+    "undefined_cosines_preserved_with_masks": true,
+    "groups": "Descriptive mean/sampled and matched/cyclic strata; no iid-content confidence interval.",
+    "diagnostic_baselines": [
+      "zero_standardized",
+      "identity_input"
+    ],
+    "policy_or_preference_fitted": false
+  },
+  "numerical_records": {
+    "velocities": "All192 actual returned field arrays, CPU float32.",
+    "accepted_states": "All144 accepted state arrays, CPU float32; on failure retain any produced numeric state.",
+    "initial_states": "Exact pre-existing noised input arrays and SHA, not regenerated.",
+    "predictor": "Stored hash and actual second-field input hash; reconstructible from previous accepted state and saved v1.",
+    "source_float_checks": "Re-evaluate source arithmetic on saved actual velocities; no independent model call or higher-precision replacement.",
+    "embedded_rms": "Post-action diagnostic only; not a quality label, action selector or global error bound.",
+    "algebraic_order": "Real-valued Euler/Heun formulas do not assert identical rounding under arbitrary rearrangements."
+  },
+  "accounting": {
+    "new_science_batch_nfe": 384,
+    "new_linear_mac": 210788941824,
+    "historical_batch_nfe": {
+      "natural36": 792,
+      "prefix": 600,
+      "finish": 72
+    },
+    "actual_entered_and_completed_separate": true,
+    "no_failure_or_rejection_refund": true,
+    "mac_scope": "Only executed Linear layers; not all FLOPs, memory operations or hardware counters.",
+    "timings": "Instrumented field/step/path plus whole-process time; overhead included and no wall-speedup claim.",
+    "encoder_forward_calls": 0,
+    "clip_forward_calls": 0,
+    "full_media_decoder_calls": 0
+  },
+  "failure_policy": {
+    "no_silent_retry": true,
+    "no_source_or_tolerance_change_after_observation": true,
+    "output_directory_must_not_exist": true,
+    "retain_not_started_case_rows": true,
+    "retain_partial_arrays_and_all_available_receipts": true,
+    "actual_entered_work_never_refunded": true,
+    "one_external_runtime_idempotency_key_required": true,
+    "unknown_runtime_status": "Resolve the existing run; do not launch another namespace as a retry."
+  },
+  "output_uncompressed_max_bytes": 33554432,
+  "output_names": [
+    "RESULT.json",
+    "PROGRESS.json",
+    "MODEL_BINDING.json",
+    "EXECUTED_LEDGER.json",
+    "OUTPUTS.npz",
+    "TRAJECTORIES.npz",
+    "artifact-manifest.json"
+  ],
+  "not_demonstrated": [
+    "adaptive stopping or dt policy",
+    "new-content generalization",
+    "optimal NDU portfolio",
+    "full-media multimodal output",
+    "encoder or backbone training",
+    "wall-clock speedup"
+  ]
+}
