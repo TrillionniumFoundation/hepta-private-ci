@@ -1,0 +1,60 @@
+{
+  "schema": "muni-equal-nfe-execution-preparation-v1",
+  "scientific_execution_started": false,
+  "published_scientific_commit": "63c8b045b4478c9899cd1198a450214af02670c4",
+  "protocol_sha256": "18500275edb7958ae738df4874fad7d008f6024800cf9df88362f5407fe2a78c",
+  "launcher_git_blob": "61d975efa3d329a4558ce670a9aad65ebeef929e",
+  "launcher_sha256": "bdbc58cefa002bc99502393192127b9cdb56cbf1a9708b8097a0f106d444ffb5",
+  "source_input_sha256": "442fcd3b482e505212ecad3c8689ef1644a6e8ac01bb19989baab0fdaa160091",
+  "source_input_bytes": 62985,
+  "host": "desktop",
+  "asset_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1",
+  "prefix_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-shared-prefix-science-764dce2d-root-20261218-v2",
+  "finish_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-terminal-finish-5a5f5233-81f0-v1",
+  "destination": "/home/qian-qi/HeptaRuntimeTasks/ndu-equal-nfe-63c8b045-81f0-v1",
+  "idempotency_key": "ndu-equal-nfe-63c8b045-81f0-v1",
+  "requested_limits": {
+    "outer_seconds": 660,
+    "science_seconds": 600,
+    "memory_max_bytes": 4294967296,
+    "cpu_quota_percent": 100,
+    "nice": 15
+  },
+  "launch_pre_model_limit_checks": "Read the actual unified cgroup memory.max and cpu.max; require 4 GiB and one CPU quota before materializing or executing scientific source.",
+  "readonly_preflight": {
+    "job_id": "1a288d159de-774e-50df",
+    "completed": true,
+    "exit_code": 0,
+    "source_git_blob": "99741c4f4d12ae242edaf97fbe81aa35a01f71f1",
+    "hash_observations": 99,
+    "unique_paths": 96,
+    "checkpoint_bytes": 1315848919,
+    "checkpoint_sha256": "067063aa20bfd2c78f00557e21458228aa7e6db5c1542661b9fd3d13912ad523",
+    "model_imports": 0,
+    "model_calls": 0,
+    "source_elapsed_seconds": 5.6579260770231485,
+    "free_disk_bytes": 57949495296,
+    "free_space_is_reservation": false
+  },
+  "preferred_provider": {
+    "provider": "colab",
+    "accelerator": "cpu",
+    "account": "qiqian",
+    "eligible_observation_only": true,
+    "allocated": false,
+    "staging_admitted": false,
+    "blocker": "Current normal job runner inherits a hard per-file RLIMIT_FSIZE of 32 MiB (normal router) or 128 MiB (advertised research profile). The unchanged frozen loader requires the exact 1,315,848,919-byte regular checkpoint path; current documented router has no independent Colab input-staging entry. Python3.12.3 and exact CPU wheels also remain unbound in a new Colab allocation."
+  },
+  "science_scope": {
+    "new_paths": 24,
+    "new_model_calls": 384,
+    "new_sample_nfe": 3072,
+    "new_linear_mac": 210788941824,
+    "training_steps": 0,
+    "clip_or_encoder_calls": 0,
+    "cuda_allowed": false,
+    "quality_improvement_required": false,
+    "unchanged_protocol": true
+  },
+  "dispatch_rule": "Root review of this exact request is pending; child has not invoked it. Only one external idempotency key. On unknown observation, reconcile this same identity and do not create a retry namespace."
+}

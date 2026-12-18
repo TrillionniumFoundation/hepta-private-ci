@@ -1,0 +1,163 @@
+{
+  "compute_help": [
+    {
+      "command": "plan",
+      "request": {
+        "host": "rog",
+        "executable": "/home/qian-qi/.local/bin/hepta-compute",
+        "args": [
+          "plan",
+          "--help"
+        ],
+        "idempotency_key": "ndu81f0-colab-interface-plan-20261218-v1",
+        "timeout_seconds": 60,
+        "memory_max_bytes": 1073741824,
+        "cpu_quota_percent": 100,
+        "nice": 15
+      }
+    },
+    {
+      "command": "execute",
+      "request": {
+        "host": "rog",
+        "executable": "/home/qian-qi/.local/bin/hepta-compute",
+        "args": [
+          "execute",
+          "--help"
+        ],
+        "idempotency_key": "ndu81f0-colab-interface-execute-20261218-v1",
+        "timeout_seconds": 60,
+        "memory_max_bytes": 1073741824,
+        "cpu_quota_percent": 100,
+        "nice": 15
+      }
+    },
+    {
+      "command": "inspect",
+      "request": {
+        "host": "rog",
+        "executable": "/home/qian-qi/.local/bin/hepta-compute",
+        "args": [
+          "inspect",
+          "--help"
+        ],
+        "idempotency_key": "ndu81f0-colab-interface-inspect-20261218-v1",
+        "timeout_seconds": 60,
+        "memory_max_bytes": 1073741824,
+        "cpu_quota_percent": 100,
+        "nice": 15
+      }
+    },
+    {
+      "command": "collect",
+      "request": {
+        "host": "rog",
+        "executable": "/home/qian-qi/.local/bin/hepta-compute",
+        "args": [
+          "collect",
+          "--help"
+        ],
+        "idempotency_key": "ndu81f0-colab-interface-collect-20261218-v1",
+        "timeout_seconds": 60,
+        "memory_max_bytes": 1073741824,
+        "cpu_quota_percent": 100,
+        "nice": 15
+      }
+    }
+  ],
+  "cpu_evaluate": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.local/bin/hepta-compute",
+    "args": [
+      "evaluate",
+      "--provider",
+      "colab",
+      "--account",
+      "qiqian",
+      "--accelerator",
+      "cpu",
+      "--timeout",
+      "600",
+      "--json"
+    ],
+    "idempotency_key": "ndu81f0-colab-cpu-evaluate-20261218-v1",
+    "timeout_seconds": 660,
+    "memory_max_bytes": 1073741824,
+    "cpu_quota_percent": 100,
+    "nice": 15
+  },
+  "adapter_help": [
+    {
+      "label": "readiness",
+      "request": {
+        "host": "rog",
+        "executable": "/home/qian-qi/.local/bin/hepta-colab-account",
+        "args": [
+          "qiqian",
+          "manage",
+          "readiness"
+        ],
+        "idempotency_key": "ndu81f0-colab-cpu-interface-readiness-20261218-v1",
+        "timeout_seconds": 90,
+        "memory_max_bytes": 1073741824,
+        "cpu_quota_percent": 100,
+        "nice": 15
+      }
+    },
+    {
+      "label": "run_help",
+      "request": {
+        "host": "rog",
+        "executable": "/home/qian-qi/.local/bin/hepta-colab-account",
+        "args": [
+          "qiqian",
+          "run",
+          "--help"
+        ],
+        "idempotency_key": "ndu81f0-colab-cpu-interface-runhelp-20261218-v1",
+        "timeout_seconds": 90,
+        "memory_max_bytes": 1073741824,
+        "cpu_quota_percent": 100,
+        "nice": 15
+      }
+    }
+  ],
+  "additional_adapter_help": [
+    {
+      "label": "create_help",
+      "request": {
+        "host": "rog",
+        "executable": "/home/qian-qi/.local/bin/hepta-colab-account",
+        "args": [
+          "qiqian",
+          "manage",
+          "create",
+          "--help"
+        ],
+        "idempotency_key": "ndu81f0-colab-cpu-interface-createhelp-20261218-v1",
+        "timeout_seconds": 90,
+        "memory_max_bytes": 1073741824,
+        "cpu_quota_percent": 100,
+        "nice": 15
+      }
+    },
+    {
+      "label": "submit_help",
+      "request": {
+        "host": "rog",
+        "executable": "/home/qian-qi/.local/bin/hepta-colab-account",
+        "args": [
+          "qiqian",
+          "run",
+          "submit",
+          "--help"
+        ],
+        "idempotency_key": "ndu81f0-colab-cpu-interface-submithelp-20261218-v1",
+        "timeout_seconds": 90,
+        "memory_max_bytes": 1073741824,
+        "cpu_quota_percent": 100,
+        "nice": 15
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "\"\"\"Read-only exact-asset/environment preflight; no model modules are imported.\"\"\"\nimport hashlib\nimport importlib.metadata\nimport json\nfrom pathlib import Path\nimport platform\nimport shutil\nimport sys\nimport time\nfrom datetime import datetime, timezone\n\nASSET = Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1\")\nPREFIX = Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-shared-prefix-science-764dce2d-root-20261218-v2\")\nFINISH = Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-terminal-finish-5a5f5233-81f0-v1\")\nDESTINATION = Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-equal-nfe-63c8b045-81f0-v1\")\nEXPECTED_PROTOCOL = \"18500275edb7958ae738df4874fad7d008f6024800cf9df88362f5407fe2a78c\"\nCOMMIT = \"63c8b045b4478c9899cd1198a450214af02670c4\"\nbegan = time.monotonic()\nreport = {\"schema\": \"muni-equal-nfe-readonly-preflight-v1\", \"complete\": False,\n          \"started_utc\": datetime.now(timezone.utc).isoformat(), \"source_commit\": COMMIT,\n          \"files\": [], \"model_imports\": 0, \"model_calls\": 0, \"filesystem_writes_by_probe\": 0}\n\ndef hashed(path, expected):\n    digest = hashlib.sha256()\n    size = 0\n    with path.open(\"rb\") as stream:\n        while chunk := stream.read(1048576):\n            digest.update(chunk)\n            size += len(chunk)\n    actual = digest.hexdigest()\n    if actual != expected:\n        raise ValueError(\"Frozen input differs: \" + str(path))\n    report[\"files\"].append({\"path\": str(path), \"bytes\": size, \"sha256\": actual})\n\ndef git_hash(data):\n    return hashlib.sha1(b\"blob \" + str(len(data)).encode() + b\"\\0\" + data).hexdigest()\n\ntry:\n    raw = sys.stdin.buffer.read(1048577)\n    if len(raw) > 1048576:\n        raise ValueError(\"Input exceeds one MiB\")\n    bundle = json.loads(raw)\n    protocol_raw = bundle[\"files\"][\"PROTOCOL.json\"].encode()\n    if bundle[\"source_commit\"] != COMMIT or hashlib.sha256(protocol_raw).hexdigest() != EXPECTED_PROTOCOL:\n        raise ValueError(\"Expected published protocol required\")\n    protocol = json.loads(protocol_raw)\n    for name, expected in protocol[\"source_git_blobs\"].items():\n        if git_hash(bundle[\"files\"][name].encode()) != expected:\n            raise ValueError(\"Published source differs: \" + name)\n    if sys.platform != \"linux\" or Path(sys.prefix).resolve() != (ASSET / \"venv\").resolve():\n        raise ValueError(\"Exact existing Linux venv required\")\n    versions = {name: importlib.metadata.version(name) for name in protocol[\"runtime\"][\"packages\"]}\n    if versions != protocol[\"runtime\"][\"packages\"] or platform.python_version() != protocol[\"runtime\"][\"python\"]:\n        raise ValueError(\"Original Python and dependency versions required\")\n    if DESTINATION.exists():\n        raise FileExistsError(\"Proposed create-only namespace already exists\")\n    pp_path = PREFIX / \"sources/PROTOCOL.json\"\n    hashed(pp_path, protocol[\"prefix_protocol_sha256\"])\n    pp = json.loads(pp_path.read_bytes())\n    for name, expected in pp[\"new_sources\"].items():\n        hashed(PREFIX / \"sources\" / name, expected)\n    for name, expected in pp[\"cached_sources\"].items():\n        hashed(ASSET / name, expected)\n    admission_path = ASSET / pp[\"original_admission_relative_path\"]\n    hashed(admission_path, pp[\"original_admission_sha256\"])\n    admission = json.loads(admission_path.read_bytes())\n    if admission[\"package_versions\"] != versions or admission[\"route\"] != \"cpu_reference\":\n        raise ValueError(\"Original CPU admission differs\")\n    original = Path(admission[\"scientific_output\"])\n    for name, expected in pp[\"original_files\"].items():\n        hashed(original / name, expected)\n    for name, expected in protocol[\"prefix_files\"].items():\n        hashed(PREFIX / name, expected)\n    for name, expected in protocol[\"finish_files\"].items():\n        hashed(FINISH / name, expected)\n    for name, expected in protocol[\"legacy_source_git_blobs\"].items():\n        data = (FINISH / \"sources\" / name).read_bytes()\n        if git_hash(data) != expected:\n            raise ValueError(\"Legacy frozen source differs: \" + name)\n        report[\"files\"].append({\"path\": str(FINISH / \"sources\" / name), \"bytes\": len(data),\n                                \"sha256\": hashlib.sha256(data).hexdigest(), \"git_blob\": expected})\n    checkpoint = Path(admission[\"paths\"][\"muni_checkpoint\"])\n    pinned = next(item for item in admission[\"assets\"] if item[\"path\"] == str(checkpoint))\n    hashed(checkpoint, pinned[\"sha256\"])\n    if checkpoint.stat().st_size != pinned[\"bytes\"]:\n        raise ValueError(\"Checkpoint length differs\")\n    free = shutil.disk_usage(DESTINATION.parent).free\n    if free < 268435456:\n        raise ValueError(\"Less than 256 MiB free for new results and preservation\")\n    report.update(complete=True, python=platform.python_version(), platform=platform.platform(),\n                  venv=sys.prefix, versions=versions, package_code_bytes_rehashed=False,\n                  original_scientific_output=str(original), destination=str(DESTINATION),\n                  destination_absent=True, free_disk_bytes=free,\n                  free_disk_is_reservation=False, checkpoint_file_bytes=pinned[\"bytes\"],\n                  checkpoint_file_sha256=pinned[\"sha256\"], decoder_tensors_loaded_or_rehashed=False,\n                  source_input_sha256=hashlib.sha256(raw).hexdigest())\nexcept BaseException as exc:\n    report.update(error_type=type(exc).__name__, error=str(exc))\nreport[\"elapsed_seconds\"] = time.monotonic() - began\nreport[\"finished_utc\"] = datetime.now(timezone.utc).isoformat()\nprint(json.dumps(report, sort_keys=True), flush=True)\nraise SystemExit(0 if report[\"complete\"] else 4)\n"
+    ],
+    "created_unix_ms": 1797591751134,
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks",
+    "env_keys": [
+      "PYTHONDONTWRITEBYTECODE",
+      "PYTHONUNBUFFERED"
+    ],
+    "executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/venv/bin/python",
+    "execution_mode": "operator",
+    "host": "desktop",
+    "id": "1a288d159de-774e-50df",
+    "idempotency_key": "ndu81f0-equal-nfe-preflight-63c8b045-20261218-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a288d159de-774e-50df",
+    "request_digest": "5c5c30c53feac8f14e14e792e6a8189bf6459df5ee57d90014ac965fbdf42c43",
+    "request_fingerprint": 6655247973085792497,
+    "ssh_target": "desktop-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a288d159de-774e-50df"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a288d159de-774e-50df"
+  },
+  "local_record_pending": false,
+  "reused": false
+}
