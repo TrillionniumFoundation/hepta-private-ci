@@ -158,7 +158,7 @@ class FullVocabularyNewton:
             if rznew < 0 or not math.isfinite(rznew):
                 raise ValueError("invalid PCG residual norm")
             if math.sqrt(rznew) <= target:
-                # A fresh true residual, not the recurrence, certifies inexact solve quality.
+                # A fresh true residual, not the recurrence, checks inexact solve quality.
                 residual = right - self.hvp(state, solution, ledger)
                 znew = self.precondition(residual)
                 rznew = float(np.sum(residual * znew))
@@ -187,11 +187,52 @@ class FullVocabularyNewton:
         delta = np.zeros((self.d, self.k), dtype=np.float64)
         trace = []
         failure = None
-        initial = self.state(delta, ledger)
+        initial = None
+        initial_norm = None
+        phase = "initial_objective_gradient"
+        try:
+            initial = self.state(delta, ledger)
+            initial_norm = float(np.linalg.norm(initial["gradient"]))
+            if not math.isfinite(initial_norm):
+                initial_norm = None
+                raise ValueError("initial gradient norm is outside finite FP64 range")
+            denominator = max(1.0, initial_norm)
+            phase = "initial_preconditioned_gradient"
+            preconditioned_squared = float(np.sum(
+                initial["gradient"] * self.precondition(initial["gradient"])))
+            if not math.isfinite(preconditioned_squared) or preconditioned_squared < 0:
+                raise ValueError("invalid initial preconditioned gradient norm")
+            initial_preconditioned_norm = math.sqrt(preconditioned_squared)
+        except (RuntimeError, ValueError, np.linalg.LinAlgError) as error:
+            available_value = None if initial is None else initial["objective"]
+            report = {
+                "method": "supplementary_penalty_preconditioned_Newton_PCG_Armijo",
+                "converged": False, "failure": type(error).__name__ + ": " + str(error),
+                "failure_stage": phase, "terminal_evaluation_failure": None,
+                "stop_reason": "initialization_failure_parameters_unchanged",
+                "iterations_attempted": 0, "accepted_steps": 0,
+                "initial_objective": available_value, "final_objective": available_value,
+                "initial_gradient_frobenius": initial_norm, "gradient_frobenius": initial_norm,
+                "relative_gradient": None if initial_norm is None else initial_norm / max(1.0, initial_norm),
+                "strong_convexity_suboptimality_bound": None,
+                "regularizer": self.regularizer, "beta": self.beta,
+                "external_gradient_tolerance": tolerance,
+                "maximum_iterations": maximum_iterations, "maximum_cg_iterations": maximum_cg_iterations,
+                "maximum_backtracks": maximum_backtracks, "armijo_c1": 1e-4,
+                "oracle_counts": dict(ledger.counts), "core_oracle_calls": sum(ledger.counts.values()),
+                "maximum_total_oracle_calls": maximum_oracles,
+                "reserved_postfit_objective_checks": 2,
+                "initial_state_evaluated": initial is not None,
+                "initial_preconditioner_succeeded": False,
+                "terminal_evaluation_attempted": False,
+                "terminal_point_recomputed": False,
+                "last_accepted_state_preserved": True, "trace": [],
+                "preconditioner_seconds": self.preconditioner_seconds,
+                "fit_seconds_excluding_preconditioner": time.perf_counter() - start,
+                "budget_scope": "Consumed oracle attempts are retained even when initialization fails; no terminal re-evaluation is claimed.",
+                "scope": "Structured failed initialization only; unchanged parent parameters are not a qualified candidate."}
+            return delta, report
         state = initial
-        initial_norm = float(np.linalg.norm(initial["gradient"]))
-        denominator = max(1.0, initial_norm)
-        initial_preconditioned_norm = math.sqrt(float(np.sum(initial["gradient"] * self.precondition(initial["gradient"]))))
         stopped = "maximum_newton_iterations"
         try:
             for iteration in range(maximum_iterations):
@@ -199,17 +240,21 @@ class FullVocabularyNewton:
                 if norm / denominator <= tolerance:
                     stopped = "original_external_gradient_gate"
                     break
+                phase = "iteration_preconditioned_gradient"
                 gradient_preconditioned_norm = math.sqrt(float(np.sum(state["gradient"] * self.precondition(state["gradient"]))))
                 forcing = min(0.25, max(1e-10,
                     math.sqrt(gradient_preconditioned_norm / max(1.0, initial_preconditioned_norm))))
                 record = {"iteration": iteration + 1, "before_objective": state["objective"],
                           "before_relative_gradient": norm / denominator}
                 trace.append(record)
+                phase = "pcg_direction"
                 direction, cg = self.pcg_direction(state, forcing, maximum_cg_iterations, ledger)
                 record["cg"] = cg
+                phase = "descent_direction_check"
                 slope = float(np.sum(state["gradient"] * direction))
                 if slope >= 0 or not math.isfinite(slope):
                     raise ValueError("inexact Newton direction is not a descent direction")
+                phase = "line_search"
                 projected, qdirection = self.direction_data(direction, ledger)
                 accepted = False
                 for backtrack in range(maximum_backtracks):
@@ -219,6 +264,7 @@ class FullVocabularyNewton:
                         candidate = delta + alpha * direction
                         if np.array_equal(candidate, delta):
                             raise ValueError("accepted step rounds to the unchanged parameter array")
+                        phase = "candidate_objective_gradient"
                         candidate_state = self.state(candidate, ledger)
                         # Commit only after all computations of the candidate state succeed.
                         delta = candidate
@@ -251,6 +297,9 @@ class FullVocabularyNewton:
                          and final_norm / denominator <= tolerance)
         report = {"method": "supplementary_penalty_preconditioned_Newton_PCG_Armijo",
             "converged": converged, "failure": failure, "terminal_evaluation_failure": terminal_failure,
+            "failure_stage": phase if failure is not None else None,
+            "initial_state_evaluated": True, "initial_preconditioner_succeeded": True,
+            "terminal_evaluation_attempted": True, "terminal_point_recomputed": terminal_failure is None,
             "stop_reason": stopped, "iterations_attempted": len(trace),
             "accepted_steps": sum(bool(row.get("accepted")) for row in trace),
             "initial_objective": initial["objective"], "final_objective": final_value,

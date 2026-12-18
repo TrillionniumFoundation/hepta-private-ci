@@ -187,6 +187,42 @@ class NewtonQualification(unittest.TestCase):
             self.assertLessEqual(row["cg"]["true_preconditioned_residual"],
                                  row["cg"]["forcing"]*row["cg"]["initial_preconditioned_residual"])
 
+    def test_initial_state_exception_retains_consumed_oracle(self):
+        solver,_=make()
+        def fail_initial(delta,ledger=None,final=False):
+            ledger.take("objective_gradient",final=final)
+            raise ValueError("injected initial state failure after charged oracle")
+        with mock.patch.object(solver,"state",side_effect=fail_initial) as called:
+            delta,report=solver.fit()
+        self.assertFalse(report["converged"])
+        self.assertEqual(report["failure_stage"],"initial_objective_gradient")
+        self.assertEqual(report["core_oracle_calls"],1)
+        self.assertEqual(report["oracle_counts"]["objective_gradient"],1)
+        self.assertEqual(called.call_count,1)
+        self.assertFalse(report["terminal_evaluation_attempted"])
+        self.assertFalse(report["initial_state_evaluated"])
+        self.assertEqual(report["accepted_steps"],0)
+        np.testing.assert_array_equal(delta,np.zeros_like(delta))
+        import json
+        json.dumps(report,allow_nan=False)
+
+    def test_initial_preconditioner_exception_retains_initial_gradient_count(self):
+        solver,_=make()
+        with mock.patch.object(solver,"precondition",side_effect=np.linalg.LinAlgError("injected initial preconditioner failure")):
+            delta,report=solver.fit()
+        self.assertFalse(report["converged"])
+        self.assertEqual(report["failure_stage"],"initial_preconditioned_gradient")
+        self.assertEqual(report["core_oracle_calls"],1)
+        self.assertEqual(report["oracle_counts"]["objective_gradient"],1)
+        self.assertTrue(report["initial_state_evaluated"])
+        self.assertFalse(report["initial_preconditioner_succeeded"])
+        self.assertFalse(report["terminal_evaluation_attempted"])
+        self.assertEqual(report["accepted_steps"],0)
+        self.assertIsNotNone(report["initial_objective"])
+        np.testing.assert_array_equal(delta,np.zeros_like(delta))
+        import json
+        json.dumps(report,allow_nan=False)
+
     def test_zero_initial_gradient_returns_parent_without_newton_step(self):
         solver=FullVocabularyNewton(np.zeros((3,2)),np.zeros((3,2)),np.zeros(3),
                                     np.zeros(3,dtype=int),np.zeros((2,2)),.2,0)
