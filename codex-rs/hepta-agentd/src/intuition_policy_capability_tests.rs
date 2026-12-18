@@ -47,6 +47,17 @@ impl AgentdIntelligenceInvocationProviderV1 for AdvertisementOnlyProvider {
             "capability query must not build a canonical invocation".to_string(),
         ))
     }
+
+    fn build_product_qualified(
+        &self,
+        _identity: &AgentdIdentity,
+        _record: &RunStartRecordV1,
+    ) -> Result<crate::AgentdProductQualifiedInvocationV1, AgentdError> {
+        self.builds.fetch_add(1, Ordering::SeqCst);
+        Err(AgentdError::Protocol(
+            "capability query must not build a canonical invocation".to_string(),
+        ))
+    }
 }
 
 struct StateFixture {

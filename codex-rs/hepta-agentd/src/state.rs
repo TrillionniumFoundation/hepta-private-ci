@@ -820,8 +820,11 @@ impl AgentdState {
         // checks at the host-owned provider boundary before any owner work.
         self.require_current_run_start(record)
             .inspect_err(|_| runner.telemetry().record_run_identity_rejection())?;
-        let invocation = runner
-            .build_host_invocation(
+        let crate::AgentdProductQualifiedInvocationV1 {
+            invocation,
+            evaluation,
+        } = runner
+            .build_host_product_qualified_invocation(
                 std::sync::Arc::clone(provider),
                 self.identity.clone(),
                 record.clone(),
@@ -848,7 +851,7 @@ impl AgentdState {
         // Carry the current, authenticated durable generation and fence into both
         // the prepared run snapshot and its context attachment.
         let outcome = runner
-            .prepare_for_run_start(record, request, inputs)
+            .prepare_product_qualified_for_run_start(record, request, inputs, evaluation)
             .await
             .map_err(|error| {
                 AgentdError::Protocol(format!(

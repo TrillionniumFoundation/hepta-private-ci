@@ -10,6 +10,7 @@ impl AgentdIntelligenceProductRunnerV1 {
         generation: u64,
         fence_digest: String,
         run_start: Option<crate::intelligence_run_start::RunStartProvenance>,
+        evaluation_mode: AgentdEvaluationModeV1,
     ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
         let candidate_ids = request
             .legal_candidates
@@ -56,16 +57,38 @@ impl AgentdIntelligenceProductRunnerV1 {
         let authority_file = self.authority_file.clone();
         let authority_verifier = self.authority_verifier.clone();
         let authority_rollback = std::sync::Arc::clone(&self.authority_rollback);
-        // Reject an untrusted signed input before admitting any blocking work.
-        // Its current-owner file read belongs to the same bounded worker below.
-        let signed_evaluation = match inputs.signed_evaluation.take() {
-            None => None,
-            Some(signed) => {
+        let policy_digest = inputs.intuition_request.policy_digest;
+        let policy_generation = inputs.intuition_request.policy_generation;
+        let product_qualification = match (&evaluation_mode, &inputs.signed_evaluation) {
+            (AgentdEvaluationModeV1::Signed, Some(AgentdSignedEvaluationInputV2::Product(product))) => {
+                Some(product.qualification.clone())
+            }
+            (AgentdEvaluationModeV1::Product(product), None) => {
+                Some(product.qualification.clone())
+            }
+            _ => None,
+        };
+        // Reject untrusted or mixed evidence before admitting any blocking work.
+        // The current-owner file read remains in the same bounded worker below.
+        let evaluation_input = match (evaluation_mode, inputs.signed_evaluation.take()) {
+            (AgentdEvaluationModeV1::Signed, None) => None,
+            (AgentdEvaluationModeV1::Product(_), Some(_)) => {
+                return Err(AgentdIntelligenceProductError::Canonical(
+                    CanonicalIntelligenceError::PortFailure {
+                        stage: CanonicalStageV1::EvaluationAdmitted,
+                        class: CanonicalPortFailureClassV1::Rejected,
+                        evidence_digest: Digest32::of_bytes(
+                            b"hepta.agentd.product-evaluation.mixed-input.v1",
+                        ),
+                    },
+                ));
+            }
+            (mode, signed) => {
                 let trust = self
                     .evaluation_trust
                     .as_ref()
                     .ok_or(AgentdIntelligenceProductError::InvalidAuthorityVerifier)?;
-                Some((std::sync::Arc::clone(trust), signed))
+                Some((std::sync::Arc::clone(trust), mode, signed))
             }
         };
         let worker_original = run_start.clone();
@@ -92,9 +115,9 @@ impl AgentdIntelligenceProductRunnerV1 {
                         return Err(AgentdIntelligenceProductError::TimedOut);
                     }
                 }
-                let evaluation_session = match signed_evaluation {
+                let evaluation_session = match evaluation_input {
                     None => None,
-                    Some((trust, signed)) => {
+                    Some((trust, mode, signed)) => {
                         let mut oracle = FileBackedFreshnessOracleV1::new(
                             authority_file.clone(),
                             authority_verifier.clone(),
@@ -108,11 +131,31 @@ impl AgentdIntelligenceProductRunnerV1 {
                             .current(&owner_id)
                             .inspect_err(|error| worker_telemetry.record_canonical_error(error))
                             .map_err(AgentdIntelligenceProductError::Canonical)?;
-                        Some(AgentdEvaluationSessionV1 {
-                            run_id: request.run_id.clone(),
-                            current_owner,
-                            trust,
-                            signed,
+                        Some(match mode {
+                            AgentdEvaluationModeV1::Signed => {
+                                AgentdOwnerEvaluationSessionV1::Signed(Box::new(
+                                    AgentdEvaluationSessionV2 {
+                                        run_id: request.run_id.clone(),
+                                        current_owner,
+                                        trust,
+                                        signed: signed.ok_or(
+                                            AgentdIntelligenceProductError::InvalidAuthorityVerifier,
+                                        )?,
+                                        policy_digest,
+                                        policy_generation,
+                                    },
+                                ))
+                            }
+                            AgentdEvaluationModeV1::Product(product) => {
+                                AgentdOwnerEvaluationSessionV1::Product(Box::new(
+                                    AgentdProductEvaluationSessionV1 {
+                                        run_id: request.run_id.clone(),
+                                        current_owner,
+                                        trust,
+                                        product: *product,
+                                    },
+                                ))
+                            }
                         })
                     }
                 };
@@ -226,6 +269,7 @@ impl AgentdIntelligenceProductRunnerV1 {
                         candidate_ids,
                         run_snapshot,
                         context_attachment,
+                        product_qualification,
                         run_start,
                         run_start_deadline: durable_window.map(|(_, deadline)| deadline),
                     },

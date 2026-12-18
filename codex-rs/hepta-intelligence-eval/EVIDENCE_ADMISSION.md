@@ -31,6 +31,14 @@ The host constructs `LearningEvidenceVerifierV1`
 from its authority store and distributes the resulting trust digest to signers.
 Never construct that verifier from the same remote request being evaluated.
 
+Requiring a sealed product receipt at the configured Agentd `ObjectiveStart`
+boundary covers that consumer only. Explicit Action compatibility and the
+governed-plasticity consumer still use signed V2 admission. The separate Product
+V2 input binds model qualification and actual action use without equating their
+candidate identities. These contracts do not establish all-entry sealed
+admission, provision a production invocation provider or trust distribution,
+restore persisted receipt seals, or grant FinalUse authority.
+
 1. Register scoped Ed25519 public keys, role assignments, controlling authorities,
    credential lifetimes, objective and authority epoch in host-owned trust state.
 2. Persist the frozen evaluation plan before accessing its holdout. The generator
@@ -55,7 +63,7 @@ Exact signed-request replay is read-only evaluation; one-use holdouts remain the
 registry/journal's responsibility. This does not replace AuthBus execution replay
 protection or authorize effects.
 
-Ordinary Agentd action evaluation and plasticity still consume the public signed
+Agentd Action compatibility and plasticity still consume the public signed
 V2 surface; current-owner/run binding does not supply missing product provenance.
 The evaluated-shadow and cross-owner-terminal consumers already require sealed
 product qualification and additional actual-artifact bindings. Their guarantees

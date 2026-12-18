@@ -407,8 +407,14 @@ fn fixture() -> Fixture {
 }
 
 fn fixture_with_owners(owners: Vec<OwnerBindingV1>) -> Fixture {
+    fixture_with_envelope(owners, objective_envelope())
+}
+
+fn fixture_with_envelope(
+    owners: Vec<OwnerBindingV1>,
+    envelope: ObjectiveSourceEnvelopeV1,
+) -> Fixture {
     let profile = objective_profile();
-    let envelope = objective_envelope();
     let objective_context = objective_context(&profile, &envelope);
     let objective = admit_and_compile_objective_v1(&envelope, &profile, &objective_context)
         .expect("objective admission")
@@ -1106,6 +1112,12 @@ mod deadline;
 #[path = "intelligence_product_signed_tests.rs"]
 mod signed;
 
+#[path = "intelligence_product_qualified_tests.rs"]
+mod qualified;
+
+#[path = "intelligence_published_qualified_tests.rs"]
+pub(super) mod product_qualified;
+
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
     use codex_hepta_contracts::AgentId;
@@ -1137,7 +1149,7 @@ async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
     };
     let (evaluation_trust, signed_evaluation) =
         super::evaluation_tests::evidence_fixture(&eval_binding, wall_clock_ms().expect("clock"));
-    fixture.inputs.signed_evaluation = Some(signed_evaluation);
+    fixture.inputs.signed_evaluation = Some(signed_evaluation.into());
     let tmp = authority_test_directory().expect("temporary authority root");
     let root = tmp.path().canonicalize().expect("absolute path");
     let fleet = HeptaFleetRoot::parse(root.join("fleet")).expect("fleet");
@@ -1340,3 +1352,165 @@ mod prepared_integrity;
 
 #[path = "intelligence_product_observability_tests.rs"]
 mod observability;
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn canonical_runner_uses_the_durable_running_generation_and_fence_with_product_qualification() {
+    use codex_hepta_contracts::AgentId;
+    use codex_hepta_fleet::ResourceBudget;
+    use codex_hepta_learning_ledger::RunStartObjectiveDispositionV1;
+    use codex_hepta_paths::HeptaFleetRoot;
+
+    let (fixture, evaluation_trust, product) =
+        product_qualified::qualified_fixture(signed::signed_fixture().0, generation(/*value*/ 7));
+    let tmp = authority_test_directory().expect("temporary authority root");
+    let root = tmp.path().canonicalize().expect("absolute path");
+    let fleet = HeptaFleetRoot::parse(root.join("fleet")).expect("fleet");
+    let agent_id = AgentId::parse("00000000-0000-4000-8000-000000000032").expect("test agent");
+    let layout = fleet.layout().agent(&agent_id);
+    let running = fixture.request.snapshot.body_generation().get();
+    let identity = crate::AgentdIdentity {
+        agent_id,
+        spawn_generation: running.checked_sub(1).expect("spawn predecessor"),
+        home_root: layout.home_root().to_owned(),
+        run_root: layout.run_root().to_owned(),
+        fleet_root: root.join("fleet"),
+        workspace: root.join("work"),
+        control_socket: root.join("control.sock"),
+        app_server_socket: root.join("app.sock"),
+        resources: ResourceBudget::local_default(),
+        layout,
+    };
+    let mut record = crate::objective_runtime::test_run_start_record(
+        fixture.request.run_id.as_str(),
+        /*sequence*/ 1,
+        RunStartObjectiveDispositionV1::Compiled,
+    );
+    record.snapshot.objective_digest = fixture.request.snapshot.objective_digest();
+    record.snapshot.authority_epoch = fixture.request.snapshot.authority_epoch();
+    record.snapshot.generation = running;
+    let observed_micros =
+        crate::intelligence_run_start::wall_clock_micros().expect("current clock");
+    record.admission.observed_at_unix_micros = observed_micros;
+    record.admission.deadline_unix_micros = observed_micros
+        .checked_add(fixture.request.budget.total_micros)
+        .expect("bounded original deadline");
+    let canonical_snapshot = fixture.request.snapshot.clone();
+    let fence = crate::state::objective_run_fence(&identity, running);
+    record.snapshot.fence_digest = Digest32::from_str(&fence).expect("durable fence");
+
+    let authority = root.join("authority.json");
+    write_authority_file(
+        &authority,
+        &fixture.owners,
+        fixture.request.snapshot.revocation_frontier_digest(),
+    );
+    let expected_canonical_request_digest =
+        crate::intelligence_ingress::canonical_intelligence_request_digest_v1(&fixture.request)
+            .expect("canonical request commitment");
+    let invocation = crate::AgentdIntelligenceInvocationV1 {
+        request: fixture.request,
+        inputs: fixture.inputs,
+        intuition_product: None,
+    };
+    invocation
+        .validate(&identity, &record)
+        .expect("matching Running generation");
+    let mut shifted = record.clone();
+    shifted.snapshot.generation = identity.spawn_generation;
+    assert!(invocation.validate(&identity, &shifted).is_err());
+    shifted.snapshot.generation = running;
+    shifted.snapshot.fence_digest = digest("foreign process fence");
+    assert!(invocation.validate(&identity, &shifted).is_err());
+    let runner = fixture_runner(authority, authority_verifier())
+        .expect("registered seven-owner runner")
+        .with_evaluation_trust(evaluation_trust)
+        .expect("activated independent evaluator trust");
+    let outcome = runner
+        .prepare_product_qualified_for_run_start(
+            &record,
+            invocation.request,
+            invocation.inputs,
+            product,
+        )
+        .await
+        .expect("owner preparation");
+    let AgentdIntelligenceProductOutcomeV1::Ready(prepared) = outcome else {
+        panic!("expected ready fixture");
+    };
+    assert_eq!(
+        prepared.canonical_request_digest(),
+        expected_canonical_request_digest
+    );
+    assert_eq!(prepared.run_snapshot().generation, running);
+    assert_eq!(prepared.context_attachment().generation, running);
+    assert_eq!(prepared.run_snapshot().fence_digest, fence);
+    assert_eq!(prepared.context_attachment().fence_digest, fence);
+    assert_eq!(prepared.snapshot, canonical_snapshot);
+    assert_eq!(
+        prepared.run_snapshot().request_digest,
+        record.admission.admitted_source_digest.to_string()
+    );
+    assert_eq!(
+        prepared.run_snapshot().body_digest,
+        record.runtime_body_digest.to_string()
+    );
+    assert_eq!(
+        prepared.run_snapshot().artifact_set_digest,
+        record.snapshot.artifact_set_digest.to_string()
+    );
+    assert_eq!(
+        prepared.run_snapshot().deadline_ms,
+        record.admission.deadline_unix_micros.div_ceil(1_000)
+    );
+    prepared
+        .require_run_start(&record)
+        .expect("exact original provenance");
+    let mut wrong_dispatch = prepared.clone();
+    wrong_dispatch.dispatch_proposal_digest = digest("other dispatch proposal");
+    assert!(matches!(
+        wrong_dispatch.require_run_start(&record),
+        Err(AgentdIntelligenceProductError::Run(
+            crate::AgentRunError::MixedSnapshot
+        ))
+    ));
+    let mut wrong_commitment = prepared.clone();
+    wrong_commitment.canonical_request_digest = digest("other canonical request");
+    assert!(matches!(
+        wrong_commitment.require_run_start(&record),
+        Err(AgentdIntelligenceProductError::Run(
+            crate::AgentRunError::MixedSnapshot
+        ))
+    ));
+    let mut other = record.clone();
+    other.authentication.sequence += 1;
+    assert!(matches!(
+        prepared.require_run_start(&other),
+        Err(AgentdIntelligenceProductError::Run(
+            crate::AgentRunError::MixedSnapshot
+        ))
+    ));
+    let mut no_provenance = prepared.clone();
+    no_provenance.run_start = None;
+    assert!(matches!(
+        no_provenance.require_run_start(&record),
+        Err(AgentdIntelligenceProductError::Run(
+            crate::AgentRunError::MixedSnapshot
+        ))
+    ));
+    let mut wrong_runtime = prepared.clone();
+    wrong_runtime.run_snapshot.request_digest = digest("other admitted source").to_string();
+    assert!(matches!(
+        wrong_runtime.require_run_start(&record),
+        Err(AgentdIntelligenceProductError::Run(
+            crate::AgentRunError::MixedSnapshot
+        ))
+    ));
+    let mut wrong_context = prepared;
+    wrong_context.context_attachment.body_digest = digest("other runtime body").to_string();
+    assert!(matches!(
+        wrong_context.require_run_start(&record),
+        Err(AgentdIntelligenceProductError::Run(
+            crate::AgentRunError::MixedSnapshot
+        ))
+    ));
+}

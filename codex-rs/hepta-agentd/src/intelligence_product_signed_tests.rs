@@ -6,7 +6,15 @@ pub(super) fn signed_fixture() -> (
     Fixture,
     codex_hepta_learning_ledger::ActivatedLearningTrustV1,
 ) {
-    let mut value = fixture();
+    signed_fixture_from(fixture())
+}
+
+pub(super) fn signed_fixture_from(
+    mut value: Fixture,
+) -> (
+    Fixture,
+    codex_hepta_learning_ledger::ActivatedLearningTrustV1,
+) {
     value.request.legal_candidates.candidates.insert(
         /*index*/ 0,
         LegalActionCandidateV1 {
@@ -28,10 +36,9 @@ pub(super) fn signed_fixture() -> (
             .expect("complete candidate order");
     intuition.completeness.candidate_count =
         u32::try_from(intuition.candidates.len()).expect("candidate count");
-    let key = SigningKey::from_bytes(&[47; 32]);
     for owner in &mut value.owners {
         if owner.owner_id.as_str() == "learning.eval" {
-            owner.key_digest = Digest32::of_bytes(&key.verifying_key().to_bytes());
+            owner.key_digest = super::super::evaluation_tests::fixture_evaluator_key_digest();
         }
     }
     let snapshot = &value.request.snapshot;
@@ -56,7 +63,7 @@ pub(super) fn signed_fixture() -> (
         selected_candidate_id: id("action.read"),
     };
     let (trust, signed) = evidence_fixture(&binding, wall_clock_ms().expect("clock"));
-    value.inputs.signed_evaluation = Some(signed);
+    value.inputs.signed_evaluation = Some(signed.into());
     (value, trust)
 }
 
@@ -86,6 +93,7 @@ async fn signed_evaluation_completes_existing_owner_preparation_and_run_admissio
     else {
         panic!("expected the signed existing path to reach ready");
     };
+    assert_eq!(prepared.consumed_product_qualification(), None);
     assert!(!prepared.envelope.evaluation_receipt_digest.is_zero());
     assert!(!prepared.envelope.authority.grants_any());
     assert_eq!(run_receipt.run_id, prepared.run_snapshot().run_id);

@@ -24,6 +24,9 @@ use codex_hepta_types::StableId;
 use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
 
+#[path = "intelligence_product_evaluation_test_support.rs"]
+pub(super) mod product;
+
 fn id(value: &str) -> StableId {
     StableId::new(value.to_owned()).unwrap()
 }

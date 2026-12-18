@@ -23,6 +23,9 @@ use crate::OpeAction;
 use crate::OpePlan;
 use crate::TemporalFoldPlan;
 
+#[path = "product_publication_runner_tests.rs"]
+mod publication_tests;
+
 fn id(value: &str) -> StableId {
     match StableId::new(value) {
         Ok(value) => value,
@@ -767,3 +770,6 @@ mod artifact_tests;
 
 #[path = "risk_budget_tests.rs"]
 mod risk_budget_tests;
+
+#[path = "product_consumption_tests.rs"]
+mod consumption_tests;

@@ -29,10 +29,25 @@ use codex_hepta_types::FixedQ32;
 #[path = "intelligence_evaluation.rs"]
 mod evaluation;
 pub use evaluation::AgentdEvaluationBindingV1;
-use evaluation::AgentdEvaluationSessionV1;
 pub use evaluation::AgentdIntelligenceEvaluationError;
 pub use evaluation::AgentdSignedEvaluationV1;
 pub use evaluation::intelligence_evaluation_binding_payload_v1;
+
+#[path = "intelligence_product_evaluation.rs"]
+mod product_evaluation;
+use product_evaluation::AgentdEvaluationSessionV2;
+pub use product_evaluation::AgentdSignedEvaluationInputV2;
+pub use product_evaluation::AgentdSignedProductEvaluationV2;
+pub use product_evaluation::intelligence_product_evaluation_binding_payload_v2;
+
+#[path = "intelligence_published_evaluation.rs"]
+mod published_evaluation;
+use published_evaluation::AgentdEvaluationModeV1;
+use published_evaluation::AgentdOwnerEvaluationSessionV1;
+pub use published_evaluation::AgentdProductEvaluationError;
+use published_evaluation::AgentdProductEvaluationSessionV1;
+pub use published_evaluation::AgentdProductEvaluationV1;
+pub use published_evaluation::intelligence_product_evaluation_binding_payload_v1;
 
 use std::error::Error as StdError;
 use std::fmt;
@@ -113,7 +128,7 @@ pub struct AgentdIntelligenceOwnerInputsV1 {
     pub intuition_request: CalibratedDecisionRequestV1,
     pub context_request: CompilationRequest,
     pub evaluation_request: EvaluationRequest,
-    pub signed_evaluation: Option<AgentdSignedEvaluationV1>,
+    pub signed_evaluation: Option<AgentdSignedEvaluationInputV2>,
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -128,6 +143,7 @@ pub struct PreparedAgentdIntelligenceRunV1 {
     candidate_ids: Vec<StableId>,
     run_snapshot: crate::AgentRunSnapshot,
     context_attachment: crate::AgentContextAttachment,
+    product_qualification: Option<codex_hepta_intelligence_eval::ProductQualificationReceiptV1>,
     run_start: Option<crate::intelligence_run_start::RunStartProvenance>,
     // The original preparation cutoff survives authentication and lock waits.
     // It is process-local budget state, not a replacement for signed RunStart time.
@@ -135,6 +151,15 @@ pub struct PreparedAgentdIntelligenceRunV1 {
 }
 
 impl PreparedAgentdIntelligenceRunV1 {
+    /// Product receipt consumed for this preparation. V1 action evidence returns
+    /// None. This observation is not an adoption or FinalUse grant.
+    #[must_use]
+    pub fn consumed_product_qualification(
+        &self,
+    ) -> Option<&codex_hepta_intelligence_eval::ProductQualificationReceiptV1> {
+        self.product_qualification.as_ref()
+    }
+
     #[must_use]
     pub const fn canonical_request_digest(&self) -> Digest32 {
         self.canonical_request_digest
@@ -304,6 +329,9 @@ impl StdError for AgentdIntelligenceLedgerError {}
 #[cfg(test)]
 #[path = "intelligence_product_tests.rs"]
 mod tests;
+
+#[cfg(all(test, unix))]
+pub(crate) use tests::product_qualified::objective_start_fixture;
 
 #[cfg(all(test, unix))]
 pub(crate) use tests::objective_profile as test_objective_profile;

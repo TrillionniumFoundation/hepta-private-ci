@@ -10,7 +10,7 @@ use codex_hepta_learning_ledger::RunStartRecordV1;
 use crate::AgentdError;
 use crate::AgentdIdentity;
 use crate::AgentdIntelligenceInvocationProviderV1;
-use crate::AgentdIntelligenceInvocationV1;
+use crate::AgentdProductQualifiedInvocationV1;
 use crate::AgentdIntelligenceProductError;
 use crate::AgentdIntelligenceProductRunnerV1;
 use crate::intelligence_run_start::RunStartProvenance;
@@ -55,19 +55,45 @@ impl InvocationWindow {
 }
 
 impl AgentdIntelligenceProductRunnerV1 {
+    pub(crate) async fn build_host_product_qualified_invocation(
+        &self,
+        provider: Arc<dyn AgentdIntelligenceInvocationProviderV1>,
+        identity: AgentdIdentity,
+        record: RunStartRecordV1,
+    ) -> Result<AgentdProductQualifiedInvocationV1, AgentdError> {
+        self.build_host_invocation_with(record, move |record| {
+            provider.build_product_qualified(&identity, record)
+        })
+        .await
+    }
+
+    #[cfg(test)]
     pub(crate) async fn build_host_invocation(
         &self,
         provider: Arc<dyn AgentdIntelligenceInvocationProviderV1>,
         identity: AgentdIdentity,
         record: RunStartRecordV1,
-    ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
+    ) -> Result<crate::AgentdIntelligenceInvocationV1, AgentdError> {
+        self.build_host_invocation_with(record, move |record| provider.build(&identity, record))
+            .await
+    }
+
+    async fn build_host_invocation_with<T, F>(
+        &self,
+        record: RunStartRecordV1,
+        build: F,
+    ) -> Result<T, AgentdError>
+    where
+        T: Send + 'static,
+        F: FnOnce(&RunStartRecordV1) -> Result<T, AgentdError> + Send + 'static,
+    {
         let window = InvocationWindow::new(&record).map_err(invocation_error)?;
         window.require_live().map_err(invocation_error)?;
         let worker_window = window.clone();
         let result = self
             .run_owner_work_until(window.deadline, move || {
                 worker_window.require_live()?;
-                let result = provider.build(&identity, &record);
+                let result = build(&record);
                 worker_window.require_live()?;
                 // Preserve the provider's typed error while the original window is live.
                 Ok(result)

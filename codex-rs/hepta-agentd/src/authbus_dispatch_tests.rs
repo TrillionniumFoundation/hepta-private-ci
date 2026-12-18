@@ -26,6 +26,9 @@ use crate::AuthBusTextIngress;
 use crate::authbus_ingress::authbus_text_claims;
 use crate::authbus_ingress::submit;
 
+#[path = "intelligence_product_objective_start_tests.rs"]
+mod product_objective_start;
+
 struct Fixture {
     _temp: tempfile::TempDir,
     state: Arc<AgentdState>,

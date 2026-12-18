@@ -17,14 +17,14 @@ pub(super) struct AgentdOwnerPortsV1 {
     intuition_request: Option<CalibratedDecisionRequestV1>,
     context_request: Option<CompilationRequest>,
     evaluation_request: Option<EvaluationRequest>,
-    evaluation_session: Option<AgentdEvaluationSessionV1>,
+    evaluation_session: Option<AgentdOwnerEvaluationSessionV1>,
     selected_candidate: Option<StableId>,
 }
 
 impl AgentdOwnerPortsV1 {
     pub(super) fn new(
         value: AgentdIntelligenceOwnerInputsV1,
-        evaluation_session: Option<AgentdEvaluationSessionV1>,
+        evaluation_session: Option<AgentdOwnerEvaluationSessionV1>,
     ) -> Self {
         Self {
             objective_envelope: Some(value.objective_envelope),
@@ -317,9 +317,7 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
         )?;
         let started = Instant::now();
         let now = wall_clock_ms().map_err(|_| Self::reject(input.stage, "evaluation clock"))?;
-        let receipt = session
-            .evaluate(input, &request.candidate_id, now)
-            .map_err(|_| Self::reject(input.stage, "signed evaluation binding or evidence"))?;
+        let receipt = session.evaluate(input, &request.candidate_id, now)?;
         Self::within_budget(input, started)?;
         Self::receipt(
             input,
