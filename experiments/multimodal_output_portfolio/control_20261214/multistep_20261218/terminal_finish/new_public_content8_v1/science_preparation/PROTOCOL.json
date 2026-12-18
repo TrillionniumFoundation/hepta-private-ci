@@ -1,0 +1,198 @@
+{
+  "schema": "muni-new-public-content8-science-v1",
+  "status": "source preparation; no new neural forward has run",
+  "source_git_blobs": {
+    "prefix_plan.py": "db439384e2c8171ceb9297200834cb4fb9c67eb9",
+    "common.py": "01a5cc23d85d4bd3f830e569fce9a74222892ffe",
+    "run_new.py": "3ae4fd68aa30ce156674df4c4d94953213711553",
+    "integrators.py": "07203e54daa46834d3760b614f00d8f5a9e10a7b",
+    "encode_new.py": "4f09922041aa560f4dc28d0c28801a06b65c8431"
+  },
+  "source_reference_commit": "63c8b045b4478c9899cd1198a450214af02670c4",
+  "acquisition_preparation_commit": "523a9aaf74a2dc44f852559ed85ea5bf31b3d5f3",
+  "acquisition_files": {
+    "ACQUISITION.json": "7981086b9a348b6a50550554e9eef495c0a4132c4cff1092a4269c19eb53e79a",
+    "MANIFEST.frozen.json": "110bd3c1c5b38be4c0d5b442cf505e42d942025d22adc4600f9dddece0f52387",
+    "images/brick.png": "7966caf324f6ba843118d98f7a07746d22f6a343430add0233eca5f6eaaa8fcf",
+    "images/cell.png": "8d23a7fb81f7cc877cd09f330357fc7f595651306e84e17252f6e0a1b3f61515",
+    "images/coins.png": "f8d773fc9cfa6f4d8e5942dc34d0a0788fcaed2a4fefbbed0aef5398d7ef4cba",
+    "images/eagle.png": "928f1bbe7403b533265f56db3a6b07c835dfa8e2513f5c5075ca2f1960f6179e",
+    "images/gravel.png": "c48615b451bf1e606fbd72c0aa9f8cc0f068ab7111ef7d93bb9b0f2586440c12",
+    "images/ihc.png": "f8dd1aa387ddd1f49d8ad13b50921b237df8e9b262606d258770687b0ef93cef",
+    "images/retina.jpg": "38a07f36f27f095e818aea7b96d34202c05176d30253c66733f2e00379e9e0e6",
+    "images/skin.jpg": "8759fe080509712163453f4b17106582b8513e73b0788d80160abf840e272075"
+  },
+  "prefix_protocol_sha256": "c62ac9f4e46eb42f0e1392e3444fcaecb894e21341c26f2e0451b89d24f07b8f",
+  "prior_model_binding_sha256": "df9c73548c9e0698f150e3de96e05c42bb797e2e1b0770a360688ecc46a68a24",
+  "finish_source_git_blobs": {
+    "terminal_action.py": "1e57def735bc50a9c945b831bd14a779eef18032",
+    "finish_runtime.py": "c1cee750c6cc2f37e4a6866fd62003f630a4390a",
+    "finish_metrics.py": "36fc044ea3ea6d67d102711dc7765f2ae5571c6c",
+    "run_finish.py": "cdd1549163baf8c65370bc76886cea6c2bdeec16",
+    "PROTOCOL.json": "f15103855a1171db7c88e26f4fb5c3c55195184b"
+  },
+  "runtime": {
+    "route": "cpu_reference",
+    "python": "3.12.3",
+    "packages": {
+      "Pillow": "13.0.0",
+      "einops": "0.8.2",
+      "numpy": "2.4.6",
+      "torch": "2.14.1+cpu",
+      "torchvision": "0.29.2+cpu"
+    },
+    "device": "cpu",
+    "dtype": "float32",
+    "threads": 1,
+    "interop_threads": 1,
+    "encoder_source_seconds": 300,
+    "encoder_outer_seconds": 360,
+    "generation_source_seconds": 600,
+    "generation_outer_seconds": 660,
+    "aggregate_memory_max_bytes": 4294967296,
+    "cpu_quota_percent": 100,
+    "nice": 15,
+    "no_cuda_substitution": true
+  },
+  "cohorts": {
+    "seeds": [
+      1011101,
+      1011102,
+      1011103
+    ],
+    "posteriors": [
+      "mean",
+      "sampled"
+    ],
+    "contexts": [
+      "matched",
+      "cyclic_shift_1"
+    ],
+    "ordered_images": [
+      "brick.png",
+      "cell.png",
+      "coins.png",
+      "eagle.png",
+      "gravel.png",
+      "ihc.png",
+      "retina.jpg",
+      "skin.jpg"
+    ],
+    "cohort_count": 12,
+    "batch_size": 8,
+    "reuse_old_flow_noise_and_posterior_epsilon": true,
+    "new_noise_draws": 0,
+    "policy_input_contains_seed_or_condition": false
+  },
+  "methods": [
+    {
+      "name": "prefix7_finish",
+      "nfe": 16,
+      "shared_master_steps": 7
+    },
+    {
+      "name": "uniform8_euler",
+      "nfe": 16,
+      "steps": 8
+    },
+    {
+      "name": "uniform4_heun",
+      "nfe": 16,
+      "steps": 4
+    }
+  ],
+  "extra_observation_endpoints": [
+    {
+      "name": "finish0",
+      "path_nfe": 2,
+      "incremental_acquisition_nfe": 2
+    },
+    {
+      "name": "finish1",
+      "path_nfe": 4,
+      "incremental_acquisition_nfe": 2
+    }
+  ],
+  "accounting": {
+    "new_clip_batches": 1,
+    "new_encoder_batches": 1,
+    "new_flow_batch_nfe": 624,
+    "new_flow_sample_nfe": 4992,
+    "clip_dense_mac": 648102150144,
+    "encoder_linear_mac": 239075328,
+    "decoder_linear_mac": 342532030464,
+    "known_neural_mac_total": 990873255936,
+    "unselected_counterfactual_refund": false,
+    "prefix_reexecution": false,
+    "policy_path_nfe": [
+      2,
+      4,
+      16
+    ],
+    "nfe_scope": "decoder conditional and unconditional actual model calls; excludes encoder and CLIP forwards"
+  },
+  "acceptance": {
+    "actual_trace_events": 624,
+    "fresh_cfg_fields": 312,
+    "accepted_states": 264,
+    "trajectory_arrays": 576,
+    "checkpoints": 36,
+    "single_node_observation_files": 36,
+    "batch_endpoints": 60,
+    "image_feature_endpoints": 480,
+    "model_calls_at_u1": 24,
+    "actual_decoder_tensors": 75,
+    "decoder_linear_layers": 37,
+    "decoder_linear_layer_invocations": 22464,
+    "raw_state_tolerance": 0,
+    "new_quality_improvement_required": false
+  },
+  "information_boundary": {
+    "encoder_phase_no_quality": true,
+    "generation_phase_no_quality": true,
+    "old8_only_policy_rules_and_parameters_frozen_before_generation": true,
+    "exact_policy_freeze_sha256_required_in_generation_request": true,
+    "new8_decision_receipts_frozen_before_scoring": true,
+    "policy_state_inputs": [
+      "current_state_x",
+      "context_c",
+      "initial_noise_z",
+      "current_node",
+      "current_u",
+      "verified_bindings",
+      "verified_past_prefix_ledger",
+      "remaining_cap",
+      "terminal_reserve",
+      "effective_eta_from_policy"
+    ],
+    "policy_excluded": [
+      "target",
+      "future_node",
+      "future_FINISH_endpoint",
+      "quality",
+      "seed",
+      "posterior_label",
+      "condition_label",
+      "unpaid_velocity"
+    ],
+    "snapshot_revision_is_shared_owner_revision": false,
+    "shared_owner_begin_commit_executed": false,
+    "scoring_separate_prospectively_frozen_request_required": true
+  },
+  "failures": {
+    "no_silent_retry": true,
+    "same_runtime_identity_reconciliation_only": true,
+    "create_only_phase_output": true,
+    "partial_entered_and_completed_separate": true,
+    "preserve_all_failed_cases_and_receipts": true,
+    "resource_or_parameter_changes_after_quality": false
+  },
+  "not_demonstrated": [
+    "online adaptive controller model execution",
+    "full-media output",
+    "global NDU optimality",
+    "iid content generalization",
+    "backbone training",
+    "wallclock speedup"
+  ]
+}
