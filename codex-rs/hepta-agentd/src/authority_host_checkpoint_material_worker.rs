@@ -30,9 +30,15 @@ struct WriterHeld<T> {
 
 impl<T> WriterHeld<T> {
     fn map<U>(self, operation: impl FnOnce(T, Option<&Arc<File>>) -> U) -> WriterHeld<U> {
-        let Self { value, writer_custody } = self;
+        let Self {
+            value,
+            writer_custody,
+        } = self;
         let value = operation(value, writer_custody.as_ref());
-        WriterHeld { value, writer_custody }
+        WriterHeld {
+            value,
+            writer_custody,
+        }
     }
 
     fn into_value(self) -> T {
@@ -91,9 +97,8 @@ impl RootCheckpointMaterial {
                                         SourceCustody::FreshRoot(_writer) => 0,
                                         SourceCustody::RegisteredPublisher => peer_uid,
                                     };
-                                    let captured = area.prepare(
-                                        &job.candidate, uid, writer_custody,
-                                    ).await?;
+                                    let captured =
+                                        area.prepare(&job.candidate, uid, writer_custody).await?;
                                     publisher.require_alive()?;
                                     Ok(Outcome::Verified(Box::new(captured)))
                                 }
@@ -103,26 +108,41 @@ impl RootCheckpointMaterial {
                                     .map(Box::new)
                                     .map(Outcome::Verified),
                                 Command::Rebind(previous) => area
-                                    .rebind(&previous, &job.candidate,
-                                        writer_custody.ok_or(AuthorityTrustError::Invalid)?)
+                                    .rebind(
+                                        &previous,
+                                        &job.candidate,
+                                        writer_custody.ok_or(AuthorityTrustError::Invalid)?,
+                                    )
                                     .await
                                     .map(Box::new)
                                     .map(Outcome::Verified),
-                                Command::Install => area.install(
-                                    &job.candidate,
-                                    writer_custody.ok_or(AuthorityTrustError::Invalid)?,
-                                ).await.map(Outcome::Installed),
-                                Command::ReopenInstallation => area.reopen_installation(
-                                    &job.candidate,
-                                    writer_custody.ok_or(AuthorityTrustError::Invalid)?,
-                                ).await.map(Outcome::Installed),
+                                Command::Install => area
+                                    .install(
+                                        &job.candidate,
+                                        writer_custody.ok_or(AuthorityTrustError::Invalid)?,
+                                    )
+                                    .await
+                                    .map(Outcome::Installed),
+                                Command::ReopenInstallation => area
+                                    .reopen_installation(
+                                        &job.candidate,
+                                        writer_custody.ok_or(AuthorityTrustError::Invalid)?,
+                                    )
+                                    .await
+                                    .map(Outcome::Installed),
                             }
                         });
                         (job.response, result)
                     });
                     worker_occupied.store(false, Ordering::Release);
-                    let WriterHeld { value: (response, result), writer_custody } = completed;
-                    let _ = response.send(WriterHeld { value: result, writer_custody });
+                    let WriterHeld {
+                        value: (response, result),
+                        writer_custody,
+                    } = completed;
+                    let _ = response.send(WriterHeld {
+                        value: result,
+                        writer_custody,
+                    });
                 }
             })
             .map_err(|_| AuthorityTrustError::Unavailable)?;
@@ -144,15 +164,20 @@ impl RootCheckpointMaterial {
             SourceCustody::FreshRoot(writer) => Some(Arc::clone(writer)),
             SourceCustody::RegisteredPublisher => None,
         };
-        self.call(candidate, Command::Capture { source, publisher }, writer_custody)
-            .map(|_| ())
+        self.call(
+            candidate,
+            Command::Capture { source, publisher },
+            writer_custody,
+        )
+        .map(|_| ())
     }
 
     pub(crate) fn verify(
         &self,
         candidate: CognitiveCheckpointReceipt,
     ) -> Result<(), AuthorityTrustError> {
-        self.call(candidate, Command::Verify, /*writer_custody*/ None).map(|_| ())
+        self.call(candidate, Command::Verify, /*writer_custody*/ None)
+            .map(|_| ())
     }
 
     pub(crate) fn verify_with_writer(
@@ -160,7 +185,8 @@ impl RootCheckpointMaterial {
         candidate: CognitiveCheckpointReceipt,
         writer_custody: Arc<File>,
     ) -> Result<(), AuthorityTrustError> {
-        self.call(candidate, Command::Verify, Some(writer_custody)).map(|_| ())
+        self.call(candidate, Command::Verify, Some(writer_custody))
+            .map(|_| ())
     }
 
     pub(crate) fn observe(
@@ -183,8 +209,12 @@ impl RootCheckpointMaterial {
         candidate: CognitiveCheckpointReceipt,
         writer_custody: Arc<File>,
     ) -> Result<(), AuthorityTrustError> {
-        self.call(candidate, Command::Rebind(Box::new(previous)), Some(writer_custody))
-            .map(|_| ())
+        self.call(
+            candidate,
+            Command::Rebind(Box::new(previous)),
+            Some(writer_custody),
+        )
+        .map(|_| ())
     }
 
     pub(crate) fn install(
@@ -226,7 +256,11 @@ impl RootCheckpointMaterial {
         if self
             .sender
             .try_send(WriterHeld {
-                value: Job { candidate, command, response },
+                value: Job {
+                    candidate,
+                    command,
+                    response,
+                },
                 writer_custody,
             })
             .is_err()

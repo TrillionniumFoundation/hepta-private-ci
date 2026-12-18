@@ -61,12 +61,10 @@ impl FreshHostCognitiveState {
                 "fresh preparation refuses existing cognitive bytes",
             ));
         }
-        let store = CognitiveStore::open_with_writer_custody(
-            &record.layout,
-            Arc::clone(&writer_lock),
-        )
-            .await
-            .map_err(io::Error::other)?;
+        let store =
+            CognitiveStore::open_with_writer_custody(&record.layout, Arc::clone(&writer_lock))
+                .await
+                .map_err(io::Error::other)?;
         let cut = store.recovery_anchor().await;
         // Await the original pool's shutdown even if anchor capture failed.
         // Drop alone is not a SQLx/WAL cleanup barrier.

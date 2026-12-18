@@ -5,8 +5,6 @@ use super::COGNITIVE_DB_FILENAME;
 use super::CognitiveStore;
 use super::CognitiveStoreError;
 use super::custody_test_support as support;
-use support::TestResult;
-use support::WAIT_LIMIT;
 use crate::cognitive_test_support::agent_id;
 use crate::cognitive_test_support::layout;
 use codex_hepta_paths::HeptaAgentLayout;
@@ -24,6 +22,8 @@ use std::os::unix::fs::OpenOptionsExt;
 use std::path::PathBuf;
 use std::sync::Arc;
 use std::task::Poll;
+use support::TestResult;
+use support::WAIT_LIMIT;
 
 struct Fixture {
     temp: tempfile::TempDir,
@@ -35,31 +35,51 @@ impl Fixture {
     fn new(suffix: u8) -> TestResult<Self> {
         let temp = tempfile::TempDir::new()?;
         let registered = layout(&temp, &agent_id(suffix));
-        std::fs::DirBuilder::new().recursive(true).mode(/*mode*/ 0o700).create(registered.run_root())?;
+        std::fs::DirBuilder::new()
+            .recursive(true)
+            .mode(/*mode*/ 0o700)
+            .create(registered.run_root())?;
         let writer_path = registered.writer_lock().to_path_buf();
-        Ok(Self { temp, registered, writer_path })
+        Ok(Self {
+            temp,
+            registered,
+            writer_path,
+        })
     }
 
     fn writer(&self) -> TestResult<Arc<File>> {
-        let writer = OpenOptions::new().read(true).write(true).create_new(true)
-            .mode(/*mode*/ 0o600).custom_flags(libc::O_NOFOLLOW | libc::O_CLOEXEC)
+        let writer = OpenOptions::new()
+            .read(true)
+            .write(true)
+            .create_new(true)
+            .mode(/*mode*/ 0o600)
+            .custom_flags(libc::O_NOFOLLOW | libc::O_CLOEXEC)
             .open(&self.writer_path)?;
         writer.try_lock().map_err(io::Error::other)?;
         Ok(Arc::new(writer))
     }
 
     fn assert_held(&self) -> TestResult {
-        let observer = OpenOptions::new().read(true).write(true)
-            .custom_flags(libc::O_NOFOLLOW).open(&self.writer_path)?;
+        let observer = OpenOptions::new()
+            .read(true)
+            .write(true)
+            .custom_flags(libc::O_NOFOLLOW)
+            .open(&self.writer_path)?;
         if !matches!(observer.try_lock(), Err(TryLockError::WouldBlock)) {
-            return Err(io::Error::other("original writer released while actual SQLite is still paused").into());
+            return Err(io::Error::other(
+                "original writer released while actual SQLite is still paused",
+            )
+            .into());
         }
         Ok(())
     }
 
     async fn await_released(&self) -> TestResult {
-        let observer = OpenOptions::new().read(true).write(true)
-            .custom_flags(libc::O_NOFOLLOW).open(&self.writer_path)?;
+        let observer = OpenOptions::new()
+            .read(true)
+            .write(true)
+            .custom_flags(libc::O_NOFOLLOW)
+            .open(&self.writer_path)?;
         tokio::time::timeout(WAIT_LIMIT, async {
             loop {
                 match observer.try_lock() {
@@ -68,14 +88,17 @@ impl Fixture {
                     Err(TryLockError::Error(error)) => return Err(error),
                 }
             }
-        }).await??;
+        })
+        .await??;
         Ok(())
     }
 
     #[cfg(target_os = "linux")]
     fn image_path(&self) -> TestResult<PathBuf> {
         let directory = self.temp.path().join("independent-material");
-        std::fs::DirBuilder::new().mode(/*mode*/ 0o700).create(&directory)?;
+        std::fs::DirBuilder::new()
+            .mode(/*mode*/ 0o700)
+            .create(&directory)?;
         Ok(directory.join("retained.sqlite3"))
     }
 }
@@ -84,9 +107,15 @@ impl Fixture {
 async fn cancelled_store_open_keeps_writer_until_actual_sqlite_worker_exits() -> TestResult {
     let fixture = Fixture::new(/*suffix*/ 241)?;
     let writer = fixture.writer()?;
-    let database = fixture.registered.cognitive_root().join(COGNITIVE_DB_FILENAME);
+    let database = fixture
+        .registered
+        .cognitive_root()
+        .join(COGNITIVE_DB_FILENAME);
     let mut pause = support::arm(&database)?;
-    let mut opening = Box::pin(CognitiveStore::open_with_writer_custody(&fixture.registered, Arc::clone(&writer)));
+    let mut opening = Box::pin(CognitiveStore::open_with_writer_custody(
+        &fixture.registered,
+        Arc::clone(&writer),
+    ));
     tokio::select! {
         entered = pause.entered() => entered?,
         _ = &mut opening => panic!("store open did not reach its actual SQLite query"),
@@ -105,11 +134,17 @@ async fn cancelled_store_open_keeps_writer_until_actual_sqlite_worker_exits() ->
 async fn rejected_store_open_closes_real_migration_pool_before_returning() -> TestResult {
     let fixture = Fixture::new(/*suffix*/ 242)?;
     let original = CognitiveStore::open(&fixture.registered).await?;
-    assert_eq!(sqlx::query("UPDATE _sqlx_migrations SET checksum = X'00' WHERE version = 1")
-        .execute(&original.pool).await?.rows_affected(), 1);
+    assert_eq!(
+        sqlx::query("UPDATE _sqlx_migrations SET checksum = X'00' WHERE version = 1")
+            .execute(&original.pool)
+            .await?
+            .rows_affected(),
+        1
+    );
     original.close().await;
     let writer = fixture.writer()?;
-    let result = CognitiveStore::open_with_writer_custody(&fixture.registered, Arc::clone(&writer)).await;
+    let result =
+        CognitiveStore::open_with_writer_custody(&fixture.registered, Arc::clone(&writer)).await;
     assert!(matches!(result, Err(CognitiveStoreError::Corrupt(_))));
     drop(writer);
     fixture.await_released().await?;
@@ -120,7 +155,8 @@ async fn rejected_store_open_closes_real_migration_pool_before_returning() -> Te
 async fn cancelled_recovery_and_store_close_keep_writer_until_actual_worker_exits() -> TestResult {
     let fixture = Fixture::new(/*suffix*/ 243)?;
     let writer = fixture.writer()?;
-    let store = CognitiveStore::open_with_writer_custody(&fixture.registered, Arc::clone(&writer)).await?;
+    let store =
+        CognitiveStore::open_with_writer_custody(&fixture.registered, Arc::clone(&writer)).await?;
     let closed_clone = store.clone();
     let expected = store.recovery_anchor().await?;
     // The hook runs on the transaction actually acquired by recovery_anchor,
@@ -152,7 +188,8 @@ async fn cancelled_recovery_and_store_close_keep_writer_until_actual_worker_exit
 async fn normally_closed_store_clone_does_not_keep_original_writer_custody() -> TestResult {
     let fixture = Fixture::new(/*suffix*/ 244)?;
     let writer = fixture.writer()?;
-    let store = CognitiveStore::open_with_writer_custody(&fixture.registered, Arc::clone(&writer)).await?;
+    let store =
+        CognitiveStore::open_with_writer_custody(&fixture.registered, Arc::clone(&writer)).await?;
     let closed_clone = store.clone();
     let path = store.path().to_path_buf();
     drop(writer);
@@ -174,15 +211,25 @@ async fn cancelled_retained_image_validation_keeps_writer_until_sqlite_closes() 
     let expected = store.recovery_anchor().await?;
     let barrier = store.begin_checkpoint_barrier().await?;
     let destination = fixture.image_path()?;
-    let original = CognitiveStore::capture_live_checkpoint_image(&fixture.registered,
-        std::fs::metadata(store.path())?.uid(), &expected, &destination).await?;
+    let original = CognitiveStore::capture_live_checkpoint_image(
+        &fixture.registered,
+        std::fs::metadata(store.path())?.uid(),
+        &expected,
+        &destination,
+    )
+    .await?;
     barrier.rollback().await?;
     store.close().await;
     let writer = fixture.writer()?;
     let mut pause = support::arm(&destination)?;
-    let mut validating = Box::pin(CognitiveStore::verify_retained_checkpoint_image_with_writer_custody(
-        &destination, &expected, original.sha256(), Arc::clone(&writer),
-    ));
+    let mut validating = Box::pin(
+        CognitiveStore::verify_retained_checkpoint_image_with_writer_custody(
+            &destination,
+            &expected,
+            original.sha256(),
+            Arc::clone(&writer),
+        ),
+    );
     tokio::select! {
         entered = pause.entered() => entered?,
         _ = &mut validating => panic!("retained image did not reach actual SQLite validation"),
@@ -193,7 +240,12 @@ async fn cancelled_retained_image_validation_keeps_writer_until_sqlite_closes() 
     pause.resume()?;
     fixture.await_released().await?;
     pause.verify_resumed()?;
-    let verified = CognitiveStore::verify_retained_checkpoint_image(&destination, &expected, original.sha256()).await?;
+    let verified = CognitiveStore::verify_retained_checkpoint_image(
+        &destination,
+        &expected,
+        original.sha256(),
+    )
+    .await?;
     assert_eq!(verified.cut(), &expected);
     assert_eq!(verified.sha256(), original.sha256());
     Ok(())
@@ -209,12 +261,20 @@ async fn captured_and_verified_image_values_retain_the_same_original_writer() ->
     let destination = fixture.image_path()?;
     let writer = fixture.writer()?;
     let image = CognitiveStore::capture_live_checkpoint_image_with_writer_custody(
-        &fixture.registered, std::fs::metadata(store.path())?.uid(), &expected,
-        &destination, Arc::clone(&writer),
-    ).await?;
+        &fixture.registered,
+        std::fs::metadata(store.path())?.uid(),
+        &expected,
+        &destination,
+        Arc::clone(&writer),
+    )
+    .await?;
     let verified = CognitiveStore::verify_retained_checkpoint_image_with_writer_custody(
-        &destination, &expected, image.sha256(), Arc::clone(&writer),
-    ).await?;
+        &destination,
+        &expected,
+        image.sha256(),
+        Arc::clone(&writer),
+    )
+    .await?;
     assert_eq!(image.cut(), verified.cut());
     assert_eq!(image.sha256(), verified.sha256());
     barrier.rollback().await?;

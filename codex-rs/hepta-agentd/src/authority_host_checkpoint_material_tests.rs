@@ -180,7 +180,9 @@ async fn adopted_current_before_uid_release_cannot_be_adopted_again_or_reinitial
         .is_err()
     );
     assert_eq!(adopted.current_for_handoff().unwrap(), current);
-    let retained = adopted.reopen_material_installation(f.writer_custody().unwrap()).unwrap();
+    let retained = adopted
+        .reopen_material_installation(f.writer_custody().unwrap())
+        .unwrap();
     retained
         .release_to_registered_owner(/*uid*/ 60001, /*gid*/ 60001)
         .unwrap();

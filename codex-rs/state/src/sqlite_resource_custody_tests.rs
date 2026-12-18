@@ -42,13 +42,20 @@ struct Fixture {
 impl Fixture {
     fn new() -> anyhow::Result<Self> {
         let path = unique_temp_dir();
-        std::fs::DirBuilder::new().mode(/*mode*/ 0o700).create(&path)?;
+        std::fs::DirBuilder::new()
+            .mode(/*mode*/ 0o700)
+            .create(&path)?;
         let path = path.canonicalize()?;
         let home = scopeguard::guard(path, cleanup as fn(PathBuf));
         let config = SqliteConfig::new_for_testing(home.as_path().abs());
         let database = home.join("custody.sqlite3");
         let writer_path = home.join("original-writer.lock");
-        Ok(Self { home, config, database, writer_path })
+        Ok(Self {
+            home,
+            config,
+            database,
+            writer_path,
+        })
     }
 
     fn writer(&self) -> io::Result<Arc<File>> {
@@ -63,14 +70,22 @@ impl Fixture {
     }
 
     fn assert_held(&self) -> anyhow::Result<()> {
-        let other = OpenOptions::new().read(true).write(true).open(&self.writer_path)?;
-        anyhow::ensure!(matches!(other.try_lock(), Err(TryLockError::WouldBlock)),
-            "the original file must stay locked while SQLite is paused");
+        let other = OpenOptions::new()
+            .read(true)
+            .write(true)
+            .open(&self.writer_path)?;
+        anyhow::ensure!(
+            matches!(other.try_lock(), Err(TryLockError::WouldBlock)),
+            "the original file must stay locked while SQLite is paused"
+        );
         Ok(())
     }
 
     async fn await_released(&self) -> anyhow::Result<()> {
-        let other = OpenOptions::new().read(true).write(true).open(&self.writer_path)?;
+        let other = OpenOptions::new()
+            .read(true)
+            .write(true)
+            .open(&self.writer_path)?;
         tokio::time::timeout(WAIT_LIMIT, async {
             loop {
                 match other.try_lock() {
@@ -79,7 +94,8 @@ impl Fixture {
                     Err(TryLockError::Error(error)) => return Err(error),
                 }
             }
-        }).await??;
+        })
+        .await??;
         Ok(())
     }
 }
@@ -118,8 +134,17 @@ impl Pause {
         let (release, worker_release) = mpsc::channel();
         let resumed = Arc::new(AtomicBool::new(/*v*/ false));
         (
-            Self { entered: receiver, release: Some(release), resumed: Arc::clone(&resumed), first_connect_path: None },
-            WorkerPause { entered: Some(entered), release: worker_release, resumed },
+            Self {
+                entered: receiver,
+                release: Some(release),
+                resumed: Arc::clone(&resumed),
+                first_connect_path: None,
+            },
+            WorkerPause {
+                entered: Some(entered),
+                release: worker_release,
+                resumed,
+            },
         )
     }
 
@@ -129,12 +154,18 @@ impl Pause {
     }
 
     fn resume(&mut self) -> anyhow::Result<()> {
-        self.release.take().ok_or_else(|| io::Error::other("pause already resumed"))?.send(())?;
+        self.release
+            .take()
+            .ok_or_else(|| io::Error::other("pause already resumed"))?
+            .send(())?;
         Ok(())
     }
 
     fn assert_resumed(&self) -> anyhow::Result<()> {
-        anyhow::ensure!(self.resumed.load(Ordering::Acquire), "worker timed out instead of receiving release");
+        anyhow::ensure!(
+            self.resumed.load(Ordering::Acquire),
+            "worker timed out instead of receiving release"
+        );
         Ok(())
     }
 }
@@ -178,7 +209,11 @@ unsafe extern "C" fn pause_original_sqlite_open(
     };
     match pause {
         Some(mut pause) => {
-            if pause.wait() { libsqlite3_sys::SQLITE_OK } else { libsqlite3_sys::SQLITE_ERROR }
+            if pause.wait() {
+                libsqlite3_sys::SQLITE_OK
+            } else {
+                libsqlite3_sys::SQLITE_ERROR
+            }
         }
         None => libsqlite3_sys::SQLITE_OK,
     }
@@ -191,10 +226,15 @@ fn pause_first_connect(path: &Path) -> anyhow::Result<Pause> {
         // entry-point type. It only pauses paths registered by these tests.
         unsafe { libsqlite3_sys::sqlite3_auto_extension(Some(pause_original_sqlite_open)) }
     });
-    anyhow::ensure!(registration == libsqlite3_sys::SQLITE_OK, "SQLite auto-extension registration failed");
+    anyhow::ensure!(
+        registration == libsqlite3_sys::SQLITE_OK,
+        "SQLite auto-extension registration failed"
+    );
     let key = path.as_os_str().as_encoded_bytes().to_vec();
     let (mut control, worker) = Pause::new();
-    let mut entries = first_connect_pauses().lock().map_err(|_| io::Error::other("first-connect pause map poisoned"))?;
+    let mut entries = first_connect_pauses()
+        .lock()
+        .map_err(|_| io::Error::other("first-connect pause map poisoned"))?;
     anyhow::ensure!(!entries.contains_key(&key), "duplicate first-connect path");
     entries.insert(key.clone(), worker);
     control.first_connect_path = Some(key);
@@ -206,9 +246,15 @@ async fn first_connect_cancellation_keeps_writer_until_sqlite_open_returns() -> 
     let fixture = Fixture::new()?;
     let writer = fixture.writer()?;
     let mut pause = pause_first_connect(&fixture.database)?;
-    let mut opening = Box::pin(fixture.config.open_durable_evidence_pool_guarded_with_custody(
-        &fixture.database, || true, Arc::clone(&writer),
-    ));
+    let mut opening = Box::pin(
+        fixture
+            .config
+            .open_durable_evidence_pool_guarded_with_custody(
+                &fixture.database,
+                || true,
+                Arc::clone(&writer),
+            ),
+    );
     tokio::select! {
         entered = pause.entered() => entered?,
         _ = &mut opening => panic!("opening returned before the actual SQLite open pause"),
@@ -224,30 +270,47 @@ async fn first_connect_cancellation_keeps_writer_until_sqlite_open_returns() -> 
 }
 
 #[tokio::test]
-async fn after_connect_failure_closes_real_connection_before_releasing_writer() -> anyhow::Result<()> {
+async fn after_connect_failure_closes_real_connection_before_releasing_writer() -> anyhow::Result<()>
+{
     let fixture = Fixture::new()?;
     let writer = fixture.writer()?;
-    let options = SqliteConnectOptions::new().filename(&fixture.database)
-        .create_if_missing(/*create*/ true).retain_connection_resource(&writer);
+    let options = SqliteConnectOptions::new()
+        .filename(&fixture.database)
+        .create_if_missing(/*create*/ true)
+        .retain_connection_resource(&writer);
     let saved_options = options.clone();
     let (mut pause, worker) = Pause::new();
     let callback_pause = Arc::new(Mutex::new(Some(worker)));
     let calls = Arc::new(AtomicUsize::new(/*v*/ 0));
     let callback_calls = Arc::clone(&calls);
-    let mut opening = Box::pin(SqlitePoolOptions::new().max_connections(/*max*/ 1)
-        .acquire_timeout(WAIT_LIMIT)
-        .after_connect(move |connection, _metadata| {
-            let worker = Arc::clone(&callback_pause);
-            let calls = Arc::clone(&callback_calls);
-            Box::pin(async move {
-                calls.fetch_add(/*val*/ 1, Ordering::AcqRel);
-                let mut worker = worker.lock().map_err(|_| sqlx::Error::Protocol("pause poisoned".into()))?
-                    .take().ok_or_else(|| sqlx::Error::Protocol("unexpected second callback".into()))?;
-                connection.lock_handle().await?.set_progress_handler(/*num_ops*/ 1, move || worker.wait());
-                sqlx::query("SELECT 1").execute(&mut *connection).await?;
-                Err(sqlx::Error::Protocol("intentional after_connect failure".into()))
+    let mut opening = Box::pin(
+        SqlitePoolOptions::new()
+            .max_connections(/*max*/ 1)
+            .acquire_timeout(WAIT_LIMIT)
+            .after_connect(move |connection, _metadata| {
+                let worker = Arc::clone(&callback_pause);
+                let calls = Arc::clone(&callback_calls);
+                Box::pin(async move {
+                    calls.fetch_add(/*val*/ 1, Ordering::AcqRel);
+                    let mut worker = worker
+                        .lock()
+                        .map_err(|_| sqlx::Error::Protocol("pause poisoned".into()))?
+                        .take()
+                        .ok_or_else(|| {
+                            sqlx::Error::Protocol("unexpected second callback".into())
+                        })?;
+                    connection
+                        .lock_handle()
+                        .await?
+                        .set_progress_handler(/*num_ops*/ 1, move || worker.wait());
+                    sqlx::query("SELECT 1").execute(&mut *connection).await?;
+                    Err(sqlx::Error::Protocol(
+                        "intentional after_connect failure".into(),
+                    ))
+                })
             })
-        }).connect_with(options));
+            .connect_with(options),
+    );
     tokio::select! {
         entered = pause.entered() => entered?,
         _ = &mut opening => panic!("after_connect never entered the real SQLite query"),
@@ -260,43 +323,71 @@ async fn after_connect_failure_closes_real_connection_before_releasing_writer() 
     assert!(calls.load(Ordering::Acquire) >= 1);
     fixture.await_released().await?;
     pause.assert_resumed()?;
-    assert!(matches!(saved_options.connect().await, Err(sqlx::Error::Protocol(_))));
+    assert!(matches!(
+        saved_options.connect().await,
+        Err(sqlx::Error::Protocol(_))
+    ));
     Ok(())
 }
 
 #[tokio::test]
-async fn closed_pool_and_options_clones_do_not_keep_the_original_writer_locked() -> anyhow::Result<()> {
+async fn closed_pool_and_options_clones_do_not_keep_the_original_writer_locked()
+-> anyhow::Result<()> {
     let fixture = Fixture::new()?;
     let writer = fixture.writer()?;
-    let options = SqliteConnectOptions::new().filename(&fixture.database)
-        .create_if_missing(/*create*/ true).retain_connection_resource(&writer);
+    let options = SqliteConnectOptions::new()
+        .filename(&fixture.database)
+        .create_if_missing(/*create*/ true)
+        .retain_connection_resource(&writer);
     let saved_options = options.clone();
-    let pool = SqlitePoolOptions::new().max_connections(/*max*/ 1).connect_with(options).await?;
+    let pool = SqlitePoolOptions::new()
+        .max_connections(/*max*/ 1)
+        .connect_with(options)
+        .await?;
     let closed_clone = pool.clone();
     drop(writer);
     fixture.assert_held()?;
     tokio::time::timeout(WAIT_LIMIT, pool.close()).await?;
     fixture.await_released().await?;
     assert!(closed_clone.is_closed());
-    assert!(matches!(saved_options.connect().await, Err(sqlx::Error::Protocol(_))));
+    assert!(matches!(
+        saved_options.connect().await,
+        Err(sqlx::Error::Protocol(_))
+    ));
     drop((saved_options, closed_clone, pool));
     Ok(())
 }
 
 #[tokio::test]
-async fn cancelled_read_only_query_and_close_retain_writer_until_sqlite_worker_stops() -> anyhow::Result<()> {
+async fn cancelled_read_only_query_and_close_retain_writer_until_sqlite_worker_stops()
+-> anyhow::Result<()> {
     let fixture = Fixture::new()?;
-    let initial = fixture.config.open_durable_evidence_pool(&fixture.database).await?;
-    sqlx::query("CREATE TABLE custody_probe (value INTEGER NOT NULL)").execute(&initial).await?;
-    sqlx::query("INSERT INTO custody_probe VALUES (17)").execute(&initial).await?;
+    let initial = fixture
+        .config
+        .open_durable_evidence_pool(&fixture.database)
+        .await?;
+    sqlx::query("CREATE TABLE custody_probe (value INTEGER NOT NULL)")
+        .execute(&initial)
+        .await?;
+    sqlx::query("INSERT INTO custody_probe VALUES (17)")
+        .execute(&initial)
+        .await?;
     initial.close().await;
     let writer = fixture.writer()?;
-    let pool = fixture.config.open_read_only_pool_with_custody(&fixture.database, Arc::clone(&writer)).await?;
+    let pool = fixture
+        .config
+        .open_read_only_pool_with_custody(&fixture.database, Arc::clone(&writer))
+        .await?;
     let closed_clone = pool.clone();
     let mut connection = pool.acquire().await?;
     let (mut pause, mut worker) = Pause::new();
-    connection.lock_handle().await?.set_progress_handler(/*num_ops*/ 1, move || worker.wait());
-    let mut query = Box::pin(sqlx::query_scalar::<_, i64>("SELECT value FROM custody_probe").fetch_one(&mut *connection));
+    connection
+        .lock_handle()
+        .await?
+        .set_progress_handler(/*num_ops*/ 1, move || worker.wait());
+    let mut query = Box::pin(
+        sqlx::query_scalar::<_, i64>("SELECT value FROM custody_probe").fetch_one(&mut *connection),
+    );
     tokio::select! {
         entered = pause.entered() => entered?,
         _ = &mut query => panic!("read-only query returned before its real SQLite pause"),
@@ -305,7 +396,10 @@ async fn cancelled_read_only_query_and_close_retain_writer_until_sqlite_worker_s
     drop(connection);
     let mut closing = Box::pin(pool.close());
     let pending = poll_fn(|context| Poll::Ready(closing.as_mut().poll(context).is_pending())).await;
-    assert!(pending, "close must still wait for the paused actual worker");
+    assert!(
+        pending,
+        "close must still wait for the paused actual worker"
+    );
     drop(closing);
     drop(writer);
     fixture.assert_held()?;
@@ -314,8 +408,16 @@ async fn cancelled_read_only_query_and_close_retain_writer_until_sqlite_worker_s
     fixture.await_released().await?;
     pause.assert_resumed()?;
     assert!(pool.is_closed());
-    let observed = fixture.config.open_read_only_pool(&fixture.database).await?;
-    assert_eq!(sqlx::query_scalar::<_, i64>("SELECT value FROM custody_probe").fetch_one(&observed).await?, 17);
+    let observed = fixture
+        .config
+        .open_read_only_pool(&fixture.database)
+        .await?;
+    assert_eq!(
+        sqlx::query_scalar::<_, i64>("SELECT value FROM custody_probe")
+            .fetch_one(&observed)
+            .await?,
+        17
+    );
     observed.close().await;
     assert!(fixture.home.is_dir());
     Ok(())

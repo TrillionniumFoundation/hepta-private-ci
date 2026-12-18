@@ -48,8 +48,17 @@ impl Pause {
         let (release, worker_release) = mpsc::channel();
         let resumed = Arc::new(AtomicBool::new(/*v*/ false));
         (
-            Self { entered: receiver, release: Some(release), resumed: Arc::clone(&resumed), armed_path: None },
-            WorkerPause { entered: Some(entered), release: worker_release, resumed },
+            Self {
+                entered: receiver,
+                release: Some(release),
+                resumed: Arc::clone(&resumed),
+                armed_path: None,
+            },
+            WorkerPause {
+                entered: Some(entered),
+                release: worker_release,
+                resumed,
+            },
         )
     }
 
@@ -59,13 +68,18 @@ impl Pause {
     }
 
     pub(super) fn resume(&mut self) -> TestResult {
-        self.release.take().ok_or_else(|| io::Error::other("pause already resumed"))?.send(())?;
+        self.release
+            .take()
+            .ok_or_else(|| io::Error::other("pause already resumed"))?
+            .send(())?;
         Ok(())
     }
 
     pub(super) fn verify_resumed(&self) -> TestResult {
         if !self.resumed.load(Ordering::Acquire) {
-            return Err(io::Error::other("SQLite worker timed out instead of receiving release").into());
+            return Err(
+                io::Error::other("SQLite worker timed out instead of receiving release").into(),
+            );
         }
         Ok(())
     }
@@ -92,7 +106,9 @@ fn pauses() -> &'static Mutex<BTreeMap<PathBuf, WorkerPause>> {
 
 pub(super) fn arm(path: &Path) -> TestResult<Pause> {
     let (mut control, worker) = Pause::new();
-    let mut pauses = pauses().lock().map_err(|_| io::Error::other("SQLite pause map poisoned"))?;
+    let mut pauses = pauses()
+        .lock()
+        .map_err(|_| io::Error::other("SQLite pause map poisoned"))?;
     if pauses.contains_key(path) {
         return Err(io::Error::other("duplicate SQLite pause path").into());
     }
@@ -103,7 +119,9 @@ pub(super) fn arm(path: &Path) -> TestResult<Pause> {
 
 pub(super) async fn pause_if_armed(pool: &SqlitePool, path: &Path) -> Result<(), sqlx::Error> {
     let worker = take_armed(path)?;
-    let Some(worker) = worker else { return Ok(()); };
+    let Some(worker) = worker else {
+        return Ok(());
+    };
     let mut connection = pool.acquire().await?;
     pause_acquired(&mut connection, worker).await
 }
@@ -112,7 +130,9 @@ pub(super) async fn pause_acquired_if_armed(
     connection: &mut SqliteConnection,
     path: &Path,
 ) -> Result<(), sqlx::Error> {
-    let Some(worker) = take_armed(path)? else { return Ok(()); };
+    let Some(worker) = take_armed(path)? else {
+        return Ok(());
+    };
     pause_acquired(connection, worker).await
 }
 
@@ -127,7 +147,10 @@ async fn pause_acquired(
     connection: &mut SqliteConnection,
     mut worker: WorkerPause,
 ) -> Result<(), sqlx::Error> {
-    connection.lock_handle().await?.set_progress_handler(/*num_ops*/ 1, move || worker.wait());
+    connection
+        .lock_handle()
+        .await?
+        .set_progress_handler(/*num_ops*/ 1, move || worker.wait());
     let result = sqlx::query("SELECT 1").execute(&mut *connection).await;
     connection.lock_handle().await?.remove_progress_handler();
     result.map(|_| ())

@@ -138,31 +138,32 @@ impl MaterialArea {
             candidate.token.head_sha256.as_str()
         ));
         let image = match writer_custody {
-            Some(writer) => CognitiveStore::capture_live_checkpoint_image_with_writer_custody(
-                &self.layout,
-                source_uid,
-                &candidate.head.last_current,
-                &temporary,
-                Arc::clone(writer),
-            ).await,
-            None => CognitiveStore::capture_live_checkpoint_image(
-                &self.layout,
-                source_uid,
-                &candidate.head.last_current,
-                &temporary,
-            ).await,
+            Some(writer) => {
+                CognitiveStore::capture_live_checkpoint_image_with_writer_custody(
+                    &self.layout,
+                    source_uid,
+                    &candidate.head.last_current,
+                    &temporary,
+                    Arc::clone(writer),
+                )
+                .await
+            }
+            None => {
+                CognitiveStore::capture_live_checkpoint_image(
+                    &self.layout,
+                    source_uid,
+                    &candidate.head.last_current,
+                    &temporary,
+                )
+                .await
+            }
         }
         .map_err(|_| AuthorityTrustError::Unavailable)?;
         let retained = self.image_path(image.sha256());
         match std::fs::hard_link(&temporary, &retained) {
             Ok(()) => {}
             Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => {
-                verify_image(
-                    &retained,
-                    image.cut(),
-                    image.sha256(),
-                    writer_custody,
-                ).await?;
+                verify_image(&retained, image.cut(), image.sha256(), writer_custody).await?;
             }
             Err(_) => return Err(AuthorityTrustError::Unavailable),
         }
@@ -270,7 +271,8 @@ impl MaterialArea {
             &candidate.head.last_current,
             &retained.image_sha256,
             Some(writer_custody),
-        ).await?;
+        )
+        .await?;
         CognitiveStore::install_root_checkpoint_image(&self.layout, image)
             .await
             .map_err(|_| AuthorityTrustError::Unavailable)
@@ -287,7 +289,8 @@ impl MaterialArea {
             &candidate.head.last_current,
             &retained.image_sha256,
             Some(writer_custody),
-        ).await?;
+        )
+        .await?;
         CognitiveStore::reopen_root_checkpoint_installation(
             &self.layout,
             image,
@@ -342,7 +345,8 @@ impl MaterialArea {
             &candidate.head.last_current,
             &record.image_sha256,
             writer_custody,
-        ).await?;
+        )
+        .await?;
         if checked.bytes() != record.image_bytes {
             return Err(AuthorityTrustError::Invalid);
         }
@@ -385,11 +389,18 @@ async fn verify_image(
     writer_custody: Option<&Arc<File>>,
 ) -> Result<codex_hepta_memory::CognitiveCheckpointImage, AuthorityTrustError> {
     match writer_custody {
-        Some(writer) => CognitiveStore::verify_retained_checkpoint_image_with_writer_custody(
-            path, cut, digest, Arc::clone(writer),
-        ).await,
+        Some(writer) => {
+            CognitiveStore::verify_retained_checkpoint_image_with_writer_custody(
+                path,
+                cut,
+                digest,
+                Arc::clone(writer),
+            )
+            .await
+        }
         None => CognitiveStore::verify_retained_checkpoint_image(path, cut, digest).await,
-    }.map_err(|_| AuthorityTrustError::Unavailable)
+    }
+    .map_err(|_| AuthorityTrustError::Unavailable)
 }
 
 pub(super) use worker::RootCheckpointMaterial;

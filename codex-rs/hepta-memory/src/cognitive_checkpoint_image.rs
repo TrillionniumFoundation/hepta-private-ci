@@ -257,8 +257,8 @@ impl CognitiveStore {
             writer_custody,
         };
         tokio::task::spawn_blocking(move || finish.synchronize())
-        .await
-        .map_err(unavailable)?
+            .await
+            .map_err(unavailable)?
     }
 }
 
@@ -323,9 +323,11 @@ async fn open_image_pool(
     writer_custody: Option<&Arc<File>>,
 ) -> Result<sqlx::SqlitePool, CognitiveRecoveryError> {
     match writer_custody {
-        Some(writer) => config
-            .open_read_only_pool_with_custody(path, Arc::clone(writer))
-            .await,
+        Some(writer) => {
+            config
+                .open_read_only_pool_with_custody(path, Arc::clone(writer))
+                .await
+        }
         None => config.open_read_only_pool(path).await,
     }
     .map_err(unavailable)

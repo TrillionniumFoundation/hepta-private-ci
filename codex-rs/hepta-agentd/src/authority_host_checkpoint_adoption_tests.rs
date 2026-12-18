@@ -191,9 +191,15 @@ impl Fixture {
         };
         let clock = Arc::new(Clock::default());
         let writer_custody = if matches!(material, FixtureMaterial::Physical) {
-            std::fs::DirBuilder::new().recursive(true).mode(0o700).create(layout.run_root())?;
+            std::fs::DirBuilder::new()
+                .recursive(true)
+                .mode(0o700)
+                .create(layout.run_root())?;
             let file = std::fs::OpenOptions::new()
-                .read(true).write(true).create_new(true).mode(0o600)
+                .read(true)
+                .write(true)
+                .create_new(true)
+                .mode(0o600)
                 .custom_flags(libc::O_NOFOLLOW | libc::O_CLOEXEC)
                 .open(layout.writer_lock())?;
             file.try_lock()?;
@@ -223,9 +229,9 @@ impl Fixture {
                         root: material_root,
                         deadline: Duration::from_secs(5),
                     },
-                    Arc::clone(writer_custody.as_ref().ok_or_else(|| anyhow::anyhow!(
-                        "physical fixture requires its original writer File"
-                    ))?),
+                    Arc::clone(writer_custody.as_ref().ok_or_else(|| {
+                        anyhow::anyhow!("physical fixture requires its original writer File")
+                    })?),
                 )
             }
         }?;
@@ -257,7 +263,10 @@ impl Fixture {
     }
 
     fn writer_custody(&self) -> Result<Arc<std::fs::File>, AuthorityTrustError> {
-        self.writer_custody.as_ref().map(Arc::clone).ok_or(AuthorityTrustError::Invalid)
+        self.writer_custody
+            .as_ref()
+            .map(Arc::clone)
+            .ok_or(AuthorityTrustError::Invalid)
     }
 
     fn adopt(&self) -> Result<HostCognitiveCheckpoint, AuthorityTrustError> {
