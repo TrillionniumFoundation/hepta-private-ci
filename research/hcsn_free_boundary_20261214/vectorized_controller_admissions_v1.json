@@ -1,0 +1,99 @@
+{
+  "schema": "hcsn-vectorized-controller-admission-v1",
+  "science_request_id": "hcsn-vectorized-contact-gpu-20261214-v1",
+  "source_sha256": "f0356135185e516cdb8b77821d58c4265f74d06d2061003a1a6f7821bcbe2baa",
+  "initial_relative_executable_request": {
+    "status": "rejected_before_native_job",
+    "code": "INVALID_ARGUMENT",
+    "reason": "absolute executable required"
+  },
+  "controllers": [
+    {
+      "role": "vectorReadinessAbsoluteStart",
+      "host": "rog",
+      "job_id": "1a2734a2af1-10ced-16e72",
+      "request_digest": "8ff3cfccc607615da4ede7336401a3621ec75c46db2bce5dbfceaf8b063abd7d",
+      "idempotency_key": "hcsn-vectorized-colab-pool-eval-absolute-20261214-v1",
+      "launch_state": "launched",
+      "launch_ok": true,
+      "reused": false
+    },
+    {
+      "role": "vectorStagePlanStart",
+      "host": "rog",
+      "job_id": "1a2734f1a5f-10ced-16edd",
+      "request_digest": "c856a3e98031dc7f02b3e9df360278225286221bdf7c11977f60e3ae739a9a43",
+      "idempotency_key": "hcsn-vectorized-stage-plan-20261214-v1",
+      "launch_state": "launch_unknown",
+      "launch_ok": null,
+      "reused": false
+    },
+    {
+      "role": "vectorPlanReconcileStart",
+      "host": "rog",
+      "job_id": "1a27351f64d-10ced-16f2b",
+      "request_digest": "87e2ff1cc418651c86446f7b88607558e5050210fad45e7ed2e0bab869f174b2",
+      "idempotency_key": "hcsn-vectorized-original-plan-inspect-20261214-v1",
+      "launch_state": "launched",
+      "launch_ok": true,
+      "reused": false
+    },
+    {
+      "role": "vectorCompressedStageStart",
+      "host": "rog",
+      "job_id": "1a273537b39-10ced-16f53",
+      "request_digest": "a11e44a7f9e96c3c974527d1681205d6e38e9942ede38fbce189d0eb01198bc5",
+      "idempotency_key": "hcsn-vectorized-compressed-stage-plan-20261214-v1",
+      "launch_state": "launched",
+      "launch_ok": true,
+      "reused": false
+    }
+  ],
+  "initial_stage_observation": {
+    "launch_state": "launch_unknown",
+    "remote_status_and_read": "remote job directory absent",
+    "payload_sha256": "1c810ad5035c53fe26565e9098703977d63e4a0398f8da4ae431e58a9d2912bd",
+    "route_reconciliation": [
+      {
+        "step": "original-staging-observation",
+        "result": {
+          "staging_directory_exists": false,
+          "source_exists": false,
+          "staging_symlink": false,
+          "source_symlink": false
+        }
+      },
+      {
+        "argv": [
+          "hepta-compute",
+          "inspect",
+          "--request-id",
+          "hcsn-vectorized-contact-gpu-20261214-v1"
+        ],
+        "at": "2026-12-14T06:51:23.433975+00:00",
+        "exit_code": 2,
+        "result": {
+          "error": {
+            "code": "REQUEST_NOT_FOUND",
+            "details": {}
+          },
+          "ok": false
+        },
+        "stderr": "",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "264af0fb324c85e3521b5cbd7c150deab501567db7a3393d982fbba0809cd0fd",
+        "step": "original-request-inspect"
+      }
+    ],
+    "unknown_launch_not_retried": true
+  },
+  "recovery": {
+    "compressed_source_same_sha256": true,
+    "compression": "gzip, decoded byte length and SHA checked before exact source staging",
+    "new_science_request_created_for_recovery": false
+  },
+  "at_record_time": {
+    "cloud_execute_called": false,
+    "resource_allocation_proven": false
+  }
+}
