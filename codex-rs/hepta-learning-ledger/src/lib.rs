@@ -11,6 +11,8 @@
 mod ack_only_nonce;
 #[cfg(feature = "qualification-ack-only-recovery")]
 mod ack_only_recovery;
+#[cfg(feature = "hia-native")]
+mod append_transition_native;
 mod causal_v2;
 mod checkpoint;
 #[cfg(feature = "hia-native")]

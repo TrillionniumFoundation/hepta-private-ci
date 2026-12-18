@@ -1409,7 +1409,7 @@
       "production_link_sites": [
         "codex-rs/utils/hia-native/build.rs"
       ],
-      "production_entry": "Private persistent event bytes only: encode the existing typed LedgerEvent transport into the original big-endian bounded event payload and decode that payload back into the typed transport. Rust retains its original core normalize/digest/validate/apply path and canonical core encoding, filesystem operations, locks, journal publication, and JSON protocol.",
+      "production_entry": "Private persistent event bytes only: encode the existing typed LedgerEvent transport into the original big-endian bounded event payload and decode that payload back into the typed transport. Rust retains normalization, canonical digesting, event validation, index/record mutation, filesystem operations, locks, journal publication, and JSON protocol. The separate learning_ledger_append module supplies the prepare/apply decisions.",
       "consumer_packages": [
         {
           "package": "codex-hepta-learning-ledger",
@@ -1440,7 +1440,7 @@
       "production_link_sites": [
         "codex-rs/utils/hia-native/build.rs"
       ],
-      "production_entry": "Private durable V1 and segmented V2 byte envelopes: headers, record frame length/complement, frame checksum verification, and V2 segment seal bytes using the Ledger SHA-256 domains. File validation, opened-handle lifetime, read/write/fsync, poison and recovery state, witnesses, and core prepare/apply remain in their original Rust owners.",
+      "production_entry": "Private durable V1 and segmented V2 byte envelopes: headers, record frame length/complement, frame checksum verification, and V2 segment seal bytes using the Ledger SHA-256 domains. File validation, opened-handle lifetime, read/write/fsync, poison and recovery state, and witnesses remain in their original Rust owners. The separate learning_ledger_append module supplies the core prepare/apply decisions.",
       "consumer_packages": [
         {
           "package": "codex-hepta-learning-ledger",
@@ -1460,6 +1460,37 @@
       "raw_abi_gate": "test_learning_ledger_envelope_abi.py",
       "source_sha256": "8b44266c9a44fc05920330a6992bd03812ce622ced7bc292861b94bc41f23e46",
       "source_git_blob": "44d0cb5d23c4512370b42853ed6538103a257fc0"
+    },
+    {
+      "module": "learning_ledger_append",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/learning_ledger_append.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "LearningLedger::prepare duplicate-digest, existing-position and capacity decisions; LearningLedger::apply idempotent replay, predecessor and sequence decisions. Rust retains the original normalization, digesting, typed event validation, chain construction, index/record mutation and durable write order. DurableLedger, SegmentedLedger, replay and snapshot restoration use these same core entry points.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-learning-ledger",
+          "path": "codex-rs/hepta-learning-ledger"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-learning-ledger",
+              "path": "codex-rs/hepta-learning-ledger"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_learning_ledger_append_abi.py",
+      "source_sha256": "b68e70406791564c778f76c7f5bba722e873f9f2d633f8ceb5338768da80a7b4",
+      "source_git_blob": "cab8ccad7c61bdb6a3b1a54c53af6062bcc9f328"
     }
   ],
   "platform_components": [

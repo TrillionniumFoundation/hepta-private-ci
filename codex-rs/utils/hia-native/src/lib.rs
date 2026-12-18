@@ -73,7 +73,8 @@ impl Error for NativeAbiError {}
     feature = "exec-noise-framing",
     feature = "automation-interval-math",
     feature = "learning-ledger-event",
-    feature = "learning-ledger-envelope"
+    feature = "learning-ledger-envelope",
+    feature = "learning-ledger-append"
 ))]
 mod borrowed;
 #[cfg(feature = "wire-negotiation")]
@@ -194,3 +195,8 @@ pub use learning_ledger_event::learning_ledger_event;
 mod learning_ledger_envelope;
 #[cfg(feature = "learning-ledger-envelope")]
 pub use learning_ledger_envelope::learning_ledger_envelope;
+
+#[cfg(feature = "learning-ledger-append")]
+mod learning_ledger_append;
+#[cfg(feature = "learning-ledger-append")]
+pub use learning_ledger_append::learning_ledger_append;
