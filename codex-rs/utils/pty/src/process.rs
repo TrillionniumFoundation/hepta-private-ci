@@ -111,6 +111,94 @@ impl fmt::Debug for PtyHandles {
 /// there is no local `PtyHandles` instance to resize directly.
 type ResizeFn = Box<dyn FnMut(TerminalSize) -> anyhow::Result<()> + Send>;
 
+// The Windows unit harness observes the same writer used by the PTY task.
+// Results describe write_all/flush returns, not console delivery or Ctrl-C handling.
+#[cfg(all(test, windows))]
+#[derive(Default)]
+pub(crate) struct WindowsPtyWriterDiagnostics {
+    state: StdMutex<WindowsPtyWriterState>,
+}
+
+#[cfg(all(test, windows))]
+type WindowsPtyWriteResult = Result<(), (io::ErrorKind, Option<i32>)>;
+
+#[cfg(all(test, windows))]
+#[derive(Default)]
+struct WindowsPtyWriterState {
+    sequence: usize,
+    requested_bytes: usize,
+    phase: &'static str,
+    write_all: Option<WindowsPtyWriteResult>,
+    flush: Option<WindowsPtyWriteResult>,
+    ctrl_c_sequence: Option<usize>,
+    ctrl_c_write_all: Option<WindowsPtyWriteResult>,
+    ctrl_c_flush: Option<WindowsPtyWriteResult>,
+    queue_closed: bool,
+}
+
+#[cfg(all(test, windows))]
+impl WindowsPtyWriterDiagnostics {
+    pub(crate) fn write_all_and_flush(&self, writer: &mut dyn io::Write, bytes: &[u8]) {
+        let is_ctrl_c = bytes == [0x03];
+        if let Ok(mut state) = self.state.lock() {
+            state.sequence = state.sequence.saturating_add(/*rhs*/ 1);
+            state.requested_bytes = bytes.len();
+            state.phase = "write_all";
+            state.write_all = None;
+            state.flush = None;
+            if is_ctrl_c {
+                state.ctrl_c_sequence = Some(state.sequence);
+                state.ctrl_c_write_all = None;
+                state.ctrl_c_flush = None;
+            }
+        }
+        // Keep both original calls and their order, including flush after an error.
+        let written = writer.write_all(bytes);
+        let written = written.map_err(|error| (error.kind(), error.raw_os_error()));
+        if let Ok(mut state) = self.state.lock() {
+            state.write_all = Some(written);
+            state.phase = "flush";
+            if is_ctrl_c {
+                state.ctrl_c_write_all = Some(written);
+            }
+        }
+        let flushed = writer.flush();
+        let flushed = flushed.map_err(|error| (error.kind(), error.raw_os_error()));
+        if let Ok(mut state) = self.state.lock() {
+            state.flush = Some(flushed);
+            state.phase = "waiting_for_message";
+            if is_ctrl_c {
+                state.ctrl_c_flush = Some(flushed);
+            }
+        }
+    }
+
+    pub(crate) fn queue_closed(&self) {
+        if let Ok(mut state) = self.state.lock() {
+            state.queue_closed = true;
+            state.phase = "queue_closed";
+        }
+    }
+
+    fn snapshot(&self) -> String {
+        let Ok(state) = self.state.lock() else {
+            return "writer_state=poisoned".to_owned();
+        };
+        format!(
+            "sequence={} requested_bytes={} phase={:?} write_all={:?} flush={:?} ctrl_c_sequence={:?} ctrl_c_write_all={:?} ctrl_c_flush={:?} queue_closed={}",
+            state.sequence,
+            state.requested_bytes,
+            state.phase,
+            state.write_all,
+            state.flush,
+            state.ctrl_c_sequence,
+            state.ctrl_c_write_all,
+            state.ctrl_c_flush,
+            state.queue_closed,
+        )
+    }
+}
+
 /// Handle for driving an interactive process (PTY or pipe).
 pub struct ProcessHandle {
     writer_tx: StdMutex<Option<mpsc::Sender<Vec<u8>>>>,
@@ -130,6 +218,8 @@ pub struct ProcessHandle {
     resizer: StdMutex<Option<ResizeFn>>,
     #[cfg(all(test, unix))]
     pty_io_diagnostics: Option<Arc<crate::unix_io::PtyIoDiagnostics>>,
+    #[cfg(all(test, windows))]
+    windows_writer_diagnostics: Option<Arc<WindowsPtyWriterDiagnostics>>,
 }
 
 impl fmt::Debug for ProcessHandle {
@@ -166,6 +256,8 @@ impl ProcessHandle {
             resizer: StdMutex::new(resizer),
             #[cfg(all(test, unix))]
             pty_io_diagnostics: None,
+            #[cfg(all(test, windows))]
+            windows_writer_diagnostics: None,
         }
     }
 
@@ -239,6 +331,39 @@ impl ProcessHandle {
             finished(&self.writer_handle),
             finished(&self.wait_handle),
             self.pty_io_diagnostics
+                .as_ref()
+                .map(|value| value.snapshot()),
+        )
+    }
+
+    #[cfg(all(test, windows))]
+    pub(crate) fn with_windows_writer_diagnostics(
+        mut self,
+        diagnostics: Arc<WindowsPtyWriterDiagnostics>,
+    ) -> Self {
+        self.windows_writer_diagnostics = Some(diagnostics);
+        self
+    }
+
+    #[cfg(all(test, windows))]
+    pub(crate) fn windows_writer_diagnostic_snapshot(&self) -> String {
+        let finished = |handle: &StdMutex<Option<JoinHandle<()>>>| {
+            handle
+                .lock()
+                .map(|handle| handle.as_ref().map(JoinHandle::is_finished))
+                .map_err(|_| "poisoned task handle")
+        };
+        format!(
+            "reader_finished={:?} writer_finished={:?} waiter_finished={:?} has_exited={} exit_code={:?} writer={:?}",
+            finished(&self.reader_handle),
+            finished(&self.writer_handle),
+            finished(&self.wait_handle),
+            self.has_exited(),
+            self.exit_code
+                .lock()
+                .map(|code| *code)
+                .map_err(|_| "poisoned exit code"),
+            self.windows_writer_diagnostics
                 .as_ref()
                 .map(|value| value.snapshot()),
         )

@@ -191,6 +191,9 @@ async fn spawn_process_portable(
     let (writer_tx, writer_rx) = mpsc::channel::<Vec<u8>>(128);
     let (stdout_tx, stdout_rx) = mpsc::channel::<Vec<u8>>(128);
     let (_stderr_tx, stderr_rx) = mpsc::channel::<Vec<u8>>(1);
+    #[cfg(all(test, windows))]
+    let windows_writer_diagnostics =
+        Arc::new(crate::process::WindowsPtyWriterDiagnostics::default());
     #[cfg(all(test, unix))]
     let pty_io_diagnostics = io.diagnostics();
     #[cfg(unix)]
@@ -223,6 +226,8 @@ async fn spawn_process_portable(
         let writer = Arc::new(tokio::sync::Mutex::new(writer));
         let writer_handle: JoinHandle<()> = tokio::spawn({
             let writer = Arc::clone(&writer);
+            #[cfg(all(test, windows))]
+            let diagnostics = Arc::clone(&windows_writer_diagnostics);
             async move {
                 #[cfg(windows)]
                 let mut windows_input = crate::WindowsTtyInputNormalizer::default();
@@ -230,10 +235,17 @@ async fn spawn_process_portable(
                     #[cfg(windows)]
                     let bytes = windows_input.normalize(&bytes);
                     let mut guard = writer.lock().await;
-                    use std::io::Write;
-                    let _ = guard.write_all(&bytes);
-                    let _ = guard.flush();
+                    #[cfg(all(test, windows))]
+                    diagnostics.write_all_and_flush(guard.as_mut(), &bytes);
+                    #[cfg(not(all(test, windows)))]
+                    {
+                        use std::io::Write;
+                        let _ = guard.write_all(&bytes);
+                        let _ = guard.flush();
+                    }
                 }
+                #[cfg(all(test, windows))]
+                diagnostics.queue_closed();
             }
         });
         (reader_handle, writer_handle)
@@ -283,6 +295,8 @@ async fn spawn_process_portable(
     );
     #[cfg(all(test, unix))]
     let handle = handle.with_pty_io_diagnostics(pty_io_diagnostics);
+    #[cfg(all(test, windows))]
+    let handle = handle.with_windows_writer_diagnostics(windows_writer_diagnostics);
 
     Ok(SpawnedProcess {
         session: handle,

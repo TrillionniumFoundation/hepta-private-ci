@@ -422,8 +422,9 @@ async fn conpty_ctrl_c_interrupts_powershell_foreground_child() -> anyhow::Resul
     .await
     .map_err(|error| {
         error.context(format!(
-            "PowerShell {program:?} output before Ctrl-C: {:?}",
-            String::from_utf8_lossy(&before_ctrl_c)
+            "PowerShell {program:?} output before Ctrl-C: {:?}; ConPTY writer diagnostics: {}",
+            String::from_utf8_lossy(&before_ctrl_c),
+            session.windows_writer_diagnostic_snapshot(),
         ))
     })?;
 
@@ -434,8 +435,9 @@ async fn conpty_ctrl_c_interrupts_powershell_foreground_child() -> anyhow::Resul
     assert_eq!(
         exit_code,
         0,
-        "PowerShell did not resume after Ctrl-C: {:?}",
-        String::from_utf8_lossy(&output)
+        "PowerShell did not resume after Ctrl-C: {:?}; ConPTY writer diagnostics: {}",
+        String::from_utf8_lossy(&output),
+        session.windows_writer_diagnostic_snapshot(),
     );
     Ok(())
 }
