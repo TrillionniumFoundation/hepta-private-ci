@@ -1,0 +1,59 @@
+{
+  "schema": "muni-continuation-schema-v2-source-manifest",
+  "source_prepared_only": true,
+  "new_modules_executed": false,
+  "new_model_calls": 0,
+  "review_parent": "60fe12c5643b9b25c54468599022e7ddbcc72f7f",
+  "files": {
+    "schema_admission.py": {
+      "bytes": 4653,
+      "sha256": "d89dab8f9515ff0f1e5c692fd125af2d6c0ee67619a7cf131638e52c97914707",
+      "git_blob": "64e8f1f0ab07e98bc2d5aa73eee2a6e2082357c8"
+    },
+    "run_continuation.py": {
+      "bytes": 13975,
+      "sha256": "3418dba230bb33c383982d902f3119f236cbbfca7136084e63136fcb4e06d6a6",
+      "git_blob": "6d070b3ce89fa79a2545aa11a39082700787ed26"
+    },
+    "DESIGN_ZH.md": {
+      "bytes": 3220,
+      "sha256": "062efdf58b195953f96b0a59da9afc535255405a063452d3996185e8a1025120",
+      "git_blob": "77f20a16c17753dbc43186e395c9d960a9472d19"
+    },
+    "PROTOCOL.json": {
+      "bytes": 8078,
+      "sha256": "48fd86d5a9ed9e92a4d23d05a769cb71ef3293dd5fe714d995df2178108e627a",
+      "git_blob": "1ca93c93477e52157429e486832847f2d67f92c4"
+    },
+    "EXACT_DIFF.patch": {
+      "bytes": 1853,
+      "sha256": "bec908fc3850cf9651be2f1a017ae28ed024feebc15b57779799a1d9727dffc3",
+      "git_blob": "eaec00b652e8351f9e795354a2546cf813959f7e"
+    }
+  },
+  "reused_source_files": {
+    "continuation.py": {
+      "commit": "3f3d8dc54d84d20ca6395e4d7c3d6cd887e95db6",
+      "path": "experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/terminal_finish/budget_owner_v1/controlled_continuation_v1/continuation.py",
+      "git_blob": "0d2e5e92bbc23d0973a9a970fce629a969538e90"
+    },
+    "audit.py": {
+      "commit": "3f3d8dc54d84d20ca6395e4d7c3d6cd887e95db6",
+      "path": "experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/terminal_finish/budget_owner_v1/controlled_continuation_v1/audit.py",
+      "git_blob": "9d1ebe95d464814156318555f36911e6d42709b3"
+    }
+  },
+  "static_checks": {
+    "all_python_AST_valid": true,
+    "registered_source_blobs_match": true,
+    "runner_diff_exactly_two_flat_accesses_and_pre_model_admission": true,
+    "old_scientific_source_unchanged": true
+  },
+  "actual_legacy_data_inspection": {
+    "evidence_commit": "60fe12c5643b9b25c54468599022e7ddbcc72f7f",
+    "inspection_git_blob": "bf9191a48e0a60d05abb6b4267bd40bff132b47b",
+    "cohorts": 12,
+    "npz_checkpoints": 24,
+    "scope": "Read existing old artifacts only; no invocation of new modules."
+  }
+}

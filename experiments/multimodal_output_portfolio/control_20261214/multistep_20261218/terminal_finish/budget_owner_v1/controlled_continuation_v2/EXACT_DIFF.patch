@@ -1,0 +1,29 @@
+--- frozen-3f3d8dc5/run_continuation.py
++++ schema-v2/run_continuation.py
+@@ -72,6 +72,8 @@
+                 raise AssertionError("Frozen equal-NFE source differs: " + name)
+         owner = load_module("owner", args.owner_source)
+         admission = load_module("continuation_legacy_admission", args.equal_sources / "admission.py")
++        from schema_admission import verify_prefix_data
++        write(output / "DATA_ADMISSION.json", verify_prefix_data(args.prefix_root, args.equal_sources, p))
+         ctx = admission.prepare(args.asset_root, args.prefix_root, args.finish_root, args.equal_sources)
+         np, torch, Q, P = ctx["np"], ctx["torch"], ctx["Q"], ctx["P"]
+         sys.path.insert(0, str(args.finish_root / "sources"))
+@@ -129,7 +131,7 @@
+             else:
+                 raise AssertionError("A forbidden shared-path operation succeeded")
+         def validate_prefix(value):
+-            reference = expected[value.k]["metadata"]["state_sha256"]
++            reference = expected[value.k]["state_sha256"]
+             if sha(value.state) != reference:
+                 raise AssertionError("Continuation bytes differ from the old master-grid prefix")
+         def advance(action, target):
+@@ -175,7 +177,7 @@
+         rejected("same_path_reallocation", lambda: owner.register_path(
+             p["path_id"], cap=16, terminal_reserve=2, state_sha256=initial,
+             binding_sha256=binding, verified_prefix_calls=0))
+-        if sha(cursor.state) != expected[7]["metadata"]["state_sha256"]:
++        if sha(cursor.state) != expected[7]["state_sha256"]:
+             raise AssertionError("FINISH modified its accepted prefix")
+         if (meter.calls, completed["calls"], meter.macs, meter.linear_calls, len(gate.routes),
+                 len(result["boundary_checks"]), len(arrays)) != (16, 16, 8782872576, 576, 3, 6, 3):
