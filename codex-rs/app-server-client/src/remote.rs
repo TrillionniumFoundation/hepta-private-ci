@@ -100,6 +100,7 @@ pub struct RemoteAppServerConnectArgs {
 impl RemoteAppServerConnectArgs {
     pub(crate) fn initialize_params(&self) -> InitializeParams {
         let capabilities = InitializeCapabilities {
+            process_indeterminate: false,
             experimental_api: self.experimental_api,
             request_attestation: false,
             extensions: None,

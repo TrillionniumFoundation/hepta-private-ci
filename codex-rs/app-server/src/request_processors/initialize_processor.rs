@@ -140,6 +140,7 @@ impl InitializeRequestProcessor {
 
         let user_agent = get_codex_user_agent();
         let response = InitializeResponse {
+            process_indeterminate: false,
             user_agent,
             codex_home,
             platform_family: std::env::consts::FAMILY.to_string(),
