@@ -1,0 +1,41 @@
+{
+  "schema": "hepta.mac-crate-gate-path-priority-delta.v1",
+  "previous_runner_git_blob": "a49fd3e8843701990e6a2b35fe134016a1ddcaf0",
+  "previous_runner_sha256": "b7a25c397e95217b92d2c2ccbfb594c9a17bcacc1495d56a2c39385b62c76bd7",
+  "new_runner_git_blob": "61d9ad3da3c8489e092e4c264e4cc34cce2464b7",
+  "new_runner_sha256": "f286b4d667262d6e6098cba530edf97702a32f033614a3986087f6f70552d79f",
+  "new_runner_bytes": 13405,
+  "new_runner_lines": 198,
+  "one_unique_replacement": {
+    "before": "[RUST, str(Path(cfg[\"python3\"]).parent), str(Path(cfg[\"cargo_nextest\"]).parent),",
+    "after": "[RUST, str(Path(cfg[\"cargo_nextest\"]).parent), str(Path(cfg[\"python3\"]).parent),"
+  },
+  "exact_inverse_restores_a49": true,
+  "reason": "ROOT real v1 failed before any command because both Homebrew and Cargo-home cargo-nextest existed; which selected Homebrew ahead of the explicitly bound Cargo-home executable.",
+  "root_reported_v1": {
+    "job": "1a2887d79c4-774e-4d3d",
+    "exit_code": 1,
+    "commands": [],
+    "receipt_bytes": 872,
+    "receipt_sha256": "ca39f206a48075eaf1cecda7bd3ec509a80a71d0ee0d88e5c5a415db88be6c6d",
+    "elapsed_seconds": 0.04985,
+    "clone": false,
+    "test": false,
+    "fmt": false
+  },
+  "root_reported_diagnostic": {
+    "job": "1a288823884",
+    "stdout_bytes": 867,
+    "stdout_sha256": "5997975f60f47fbf978bc70d7e25fa59e1a02ef5853d118b7f1c67ffbc34bd7b"
+  },
+  "root_explicit_next_run": {
+    "source_commit": "e8732f21ade84a250128a8cf9a8cb3cf168d1da7",
+    "task_name": "ndu-joint-crate-mac-20261218-v2",
+    "cargo_nextest": "/Users/qianqi/.cargo/bin/cargo-nextest",
+    "pins": 24,
+    "changed_rust_files": 5
+  },
+  "unchanged": "which/version gates, compiler path, source pins, exact test/fmt commands, all phase/resource limits, logs and failure preservation",
+  "execution_by_this_agent": false,
+  "git_refs_written": false
+}
