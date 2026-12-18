@@ -1,0 +1,18 @@
+{
+  "schema": "root-new8-byte-check-execution-v1",
+  "initial": {
+    "chunk_id": "3c95d5",
+    "wall_time_seconds": 0.0594492,
+    "exit_code": 1,
+    "original_token_count": 126,
+    "output": "Traceback (most recent call last):\n  File \"/workspace/scratch/81f07e346b54/ndu_publish_81f0/experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/terminal_finish/new_public_content8_v1/ROOT_VERIFY_ORIGINAL_BYTES.py\", line 52, in <module>\n    assert hashlib.sha256(gm_raw).hexdigest()==\"72d48fc3030910de26862c607da3a8a78fca15885de25a1197024178067aec0a\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  "transport_correction": "apply_patch added one trailing newline to root's local Git-fetch copy of the generation manifest; remove that extra newline restored original SHA256. Original archives were unchanged, no science or quality ran.",
+  "corrected": {
+    "chunk_id": "9c4d59",
+    "wall_time_seconds": 0.276105893,
+    "exit_code": 0,
+    "original_token_count": 334,
+    "output": "{\n  \"encoder\": {\n    \"archive\": \"ORIGINAL_ENCODER_RESULTS.zip\",\n    \"bytes\": 2344488,\n    \"sha256\": \"e67c4bb88fbfac3ea839a34be7ad9881a09cc10a45d944ee33d0bdb6719783ec\",\n    \"git_blob\": \"9f00dff5fbe3cc0763af116ca599d05b29df3a0f\",\n    \"members\": 30,\n    \"crc\": true,\n    \"duplicate_members\": false,\n    \"schema\": \"new8-root-encoder-original-byte-check-v1\",\n    \"complete\": true,\n    \"result_manifest_members\": 19,\n    \"scientific_source_blobs\": 7,\n    \"array_values_interpreted\": false,\n    \"quality_or_model_execution\": false,\n    \"historical_encoder_v1_unknown\": true\n  },\n  \"policy\": {\n    \"archive\": \"POLICY_ONLY_INPUTS.zip\",\n    \"bytes\": 1549731,\n    \"sha256\": \"7a2a4f97d3acd58994d75a5887af6bcf06e2d9e12209693dbc99067f29a077c9\",\n    \"git_blob\": \"c1bdc9e61da81e4b7703fa4fe5851bbbd2fd5dde\",\n    \"members\": 88,\n    \"crc\": true,\n    \"duplicate_members\": false,\n    \"schema\": \"new8-root-policy-transport-byte-check-v1\",\n    \"complete\": true,\n    \"original_file_comparisons\": 86,\n    \"package_manifest_comparisons\": 87,\n    \"staged_all_88_members_byte_equal\": true,\n    \"two_original_manifests_byte_equal\": true,\n    \"array_values_interpreted\": false,\n    \"decisions_executed\": false,\n    \"quality_or_model_execution\": false,\n    \"cohort_identities_and_order_remain\": true,\n    \"decision_function_excludes_identifiers_required\": true\n  }\n}\n"
+  }
+}
