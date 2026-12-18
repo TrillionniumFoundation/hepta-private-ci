@@ -31,6 +31,7 @@ use crate::PublishedSharedTerminalCandidateV1;
 use crate::SharedRetrievalDatasetEvidenceV1;
 use crate::SharedRetrievalDatasetHistoryV1;
 use crate::SharedRetrievalDatasetV1;
+use crate::SharedRetrievalPublicationHistoryV1;
 use crate::SharedTerminalCandidateV1;
 use crate::SharedTerminalCellError;
 use crate::SignedDecisionReplayBindingV1;
@@ -89,6 +90,10 @@ pub enum SharedTerminalRuntimeRequestV1 {
     RestoreRetrieval {
         policy_id: Sha256Digest,
         history: Box<SharedRetrievalDatasetHistoryV1>,
+    },
+    RestoreRetrievalPublication {
+        policy_id: Sha256Digest,
+        history: Box<SharedRetrievalPublicationHistoryV1>,
     },
     TrainRetrievalBound {
         policy_id: Sha256Digest,
@@ -285,6 +290,11 @@ impl SharedTerminalRuntimeHandleV1 {
             evidence.validate_bounds()?;
         }
         if let SharedTerminalRuntimeRequestV1::RestoreRetrieval { history, .. } = &request {
+            history.validate_bounds()?;
+        }
+        if let SharedTerminalRuntimeRequestV1::RestoreRetrievalPublication { history, .. } =
+            &request
+        {
             history.validate_bounds()?;
         }
         if let SharedTerminalRuntimeRequestV1::TrainBound {

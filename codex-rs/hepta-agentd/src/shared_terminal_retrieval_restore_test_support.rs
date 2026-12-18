@@ -1,6 +1,7 @@
 //! Close both original Ledger owners before recovering their original files.
-//! Memory remains the same current owner. The fresh unused artifact fixture
-//! does not claim restoration of a model, candidate, or publication registry.
+//! Memory remains the same current owner. Dataset-only callers keep a fresh
+//! unused artifact fixture. Publication recovery supplies a separately anchored
+//! opener for the original artifact directory after the old actor is closed.
 
 use std::fs::File;
 use std::fs::OpenOptions;
@@ -87,6 +88,18 @@ pub(super) async fn cold_reopen(
     fixture: RetrievalCapture,
     task: JoinHandle<Result<(), AgentdError>>,
     attach_retrieval: bool,
+) -> RetrievalCapture {
+    cold_reopen_with_artifacts(fixture, task, attach_retrieval, |root, at| {
+        artifact_owner(&root.join("cold-dataset-only-artifacts"), at)
+    })
+    .await
+}
+
+pub(super) async fn cold_reopen_with_artifacts(
+    fixture: RetrievalCapture,
+    task: JoinHandle<Result<(), AgentdError>>,
+    attach_retrieval: bool,
+    artifacts: impl FnOnce(&Path, u64) -> codex_hepta_learning_artifacts::LearningArtifactOwnerService,
 ) -> RetrievalCapture {
     fixture.capture.fixture.cancellation.cancel();
     task.await
@@ -207,10 +220,7 @@ pub(super) async fn cold_reopen(
         generation,
         replay,
         Arc::clone(&learning),
-        artifact_owner(
-            &root.path().join("cold-dataset-only-artifacts"),
-            signing.now,
-        ),
+        artifacts(root.path(), signing.now),
         1,
     )
     .expect("fresh actor, not a restored candidate or model");

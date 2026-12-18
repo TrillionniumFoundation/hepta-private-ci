@@ -245,8 +245,10 @@ pub(crate) fn learning_with_binding(
     ))
 }
 
-pub(crate) fn artifact_owner(path: &Path, now: u64) -> TestResult<LearningArtifactOwnerService> {
-    std::fs::create_dir(path)?;
+pub(crate) fn artifact_owner_config(
+    path: &Path,
+    now: u64,
+) -> TestResult<LearningArtifactOwnerServiceConfigV1> {
     let key = SigningKey::from_bytes(&[9; 32]);
     let withdrawals = DatasetWithdrawalRegistry::new_scoped(DatasetWithdrawalScopeV1 {
         authority_domain_id: id("native-dataset-authority")?,
@@ -286,17 +288,39 @@ pub(crate) fn artifact_owner(path: &Path, now: u64) -> TestResult<LearningArtifa
         signature: [0; 64],
     };
     writer_lease.signature = key.sign(&writer_lease.signing_bytes()).to_bytes();
-    Ok(LearningArtifactOwnerService::open(
-        LearningArtifactOwnerServiceConfigV1 {
-            root: path.to_path_buf(),
-            trust,
-            writer_lease,
-            required_current_head: None,
-            withdrawal_registry: withdrawals,
-            storage_binding: digest("native-artifact-binding"),
-            now,
-        },
-    )?)
+    Ok(LearningArtifactOwnerServiceConfigV1 {
+        root: path.to_path_buf(),
+        trust,
+        writer_lease,
+        required_current_head: None,
+        withdrawal_registry: withdrawals,
+        storage_binding: digest("native-artifact-binding"),
+        now,
+    })
+}
+
+pub(crate) fn artifact_owner(path: &Path, now: u64) -> TestResult<LearningArtifactOwnerService> {
+    std::fs::create_dir(path)?;
+    Ok(LearningArtifactOwnerService::open(artifact_owner_config(
+        path, now,
+    )?)?)
+}
+
+/// Reopen only an existing physical store after its original sole writer was
+/// closed. The floor is separate trusted fixture configuration, not history.
+pub(crate) fn reopen_artifact_owner(
+    path: &Path,
+    configuration_time: u64,
+    now: u64,
+    required_current_head: Option<SignedCurrentArtifactHeadV1>,
+) -> TestResult<LearningArtifactOwnerService> {
+    if !path.is_dir() {
+        return Err("original artifact directory absent".into());
+    }
+    let mut configuration = artifact_owner_config(path, configuration_time)?;
+    configuration.now = now;
+    configuration.required_current_head = required_current_head;
+    Ok(LearningArtifactOwnerService::open(configuration)?)
 }
 
 pub(crate) fn decision(name: &str) -> TestResult<ProductionDecisionV2> {

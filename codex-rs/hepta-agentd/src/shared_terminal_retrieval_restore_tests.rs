@@ -19,6 +19,8 @@ use super::profile;
 use super::source_bindings;
 use super::train;
 
+#[path = "shared_terminal_retrieval_publication_restore_tests.rs"]
+mod publication;
 #[path = "shared_terminal_retrieval_restore_test_support.rs"]
 mod support;
 use support::cold_reopen;
