@@ -1,0 +1,333 @@
+{
+  "schema": "hepta.main430f-docs-adapted-to-research-preimages.v1",
+  "root_observed_research_head_prefix": "4a7f",
+  "full_research_head_independently_resolved": false,
+  "files": [
+    {
+      "path": "codex-rs/hepta-neuron/src/shared_encoder.rs",
+      "preimage": {
+        "git_blob": "29d818857df1f4f72353a828664d04797efdc62c",
+        "bytes": 10276,
+        "sha256": "7b83939d1df31021d0a5fc040a0f44d807cc860afc644bbd2300de363b8d4624",
+        "lines": 343
+      },
+      "candidate": {
+        "git_blob": "2f5df7a7c3b47ee7b043712cf94b53fc37a8e2b3",
+        "bytes": 10429,
+        "sha256": "fb864b9ff91415cca3ac0e03bddb4a2876b63e4b1c5f18b6618da104006cacd5",
+        "lines": 345
+      },
+      "unique_edit_occurrences": 1,
+      "non_documentation_lines_identical": true,
+      "added_lines": 3,
+      "removed_lines": 1
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/multimodal_stem.rs",
+      "preimage": {
+        "git_blob": "624e4fcbd86d3d0b6604015db547d0a416b3afa9",
+        "bytes": 21603,
+        "sha256": "94806c0e0cc3321089d3b4fb874dab95ac7f8eaa2432646f77d937d84c83c176",
+        "lines": 638
+      },
+      "candidate": {
+        "git_blob": "089fe9b84a0c9e1b51ab3052f7860ba3ce5310da",
+        "bytes": 21750,
+        "sha256": "2bd9ecd7b2e84924d601fe3bc359aea0ff45f09d616b66eb6f4e9d4b89d8fcf7",
+        "lines": 640
+      },
+      "unique_edit_occurrences": 1,
+      "non_documentation_lines_identical": true,
+      "added_lines": 3,
+      "removed_lines": 1
+    }
+  ],
+  "patch": {
+    "git_blob": "c0a3bbd3a0fca60c815f05de51ce418f5fa4d048",
+    "bytes": 1740,
+    "sha256": "1106873330d3b21cbf405661e9a61850fc50c1d6da9148e49b79cc962b5d35f2"
+  },
+  "changes": {
+    "added_lines": 6,
+    "removed_lines": 2,
+    "only_documentation": true,
+    "shared_current_full_read_lines": 343,
+    "shared_original_misstatement_still_present": true,
+    "main_shared_entire_file_not_copied": true,
+    "stem_exact_current_preimage_equal_main": true
+  },
+  "exact_git_readbacks": true,
+  "formatter_executed": false,
+  "tests_executed": false,
+  "ref_changed": false,
+  "materialization": "Git-only; no local file claim",
+  "engineering_observation": {
+    "observed_at_utc": "2026-12-18 18:37:02 UTC",
+    "records": [
+      {
+        "run_id": 50354880829,
+        "structured": {
+          "jobs": [
+            {
+              "id": 155341481176,
+              "name": "observed-crates",
+              "status": "queued",
+              "conclusion": null,
+              "run_id": 50354880829,
+              "logs_url": null,
+              "steps": null
+            }
+          ]
+        },
+        "isError": false
+      },
+      {
+        "run_id": 50333844087,
+        "structured": {
+          "jobs": [
+            {
+              "id": 155268275297,
+              "name": "observed-crates",
+              "status": "completed",
+              "conclusion": "failure",
+              "run_id": 50333844087,
+              "logs_url": null,
+              "steps": [
+                {
+                  "name": "Set up job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 1
+                },
+                {
+                  "name": "Check out the exact engineering event",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 2
+                },
+                {
+                  "name": "Check out the fixed original Rust workspace",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3
+                },
+                {
+                  "name": "Select fixed CPython",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 4
+                },
+                {
+                  "name": "Select fixed just and nextest",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 5
+                },
+                {
+                  "name": "Install the repository Rust toolchain",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 6
+                },
+                {
+                  "name": "Run Bellman and native owner tests then scoped fix and format",
+                  "status": "completed",
+                  "conclusion": "failure",
+                  "number": 7
+                },
+                {
+                  "name": "Retain original platform outcomes",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 8
+                },
+                {
+                  "name": "Upload original logs and source identities",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 9
+                },
+                {
+                  "name": "Post Select fixed CPython",
+                  "status": "completed",
+                  "conclusion": "skipped",
+                  "number": 16
+                },
+                {
+                  "name": "Post Check out the fixed original Rust workspace",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 17
+                },
+                {
+                  "name": "Post Check out the exact engineering event",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 18
+                },
+                {
+                  "name": "Complete job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 19
+                }
+              ]
+            }
+          ]
+        },
+        "isError": false
+      },
+      {
+        "run_id": 50335953407,
+        "structured": {
+          "jobs": [
+            {
+              "id": 155275664316,
+              "name": "cache-crates",
+              "status": "completed",
+              "conclusion": "failure",
+              "run_id": 50335953407,
+              "logs_url": null,
+              "steps": [
+                {
+                  "name": "Set up job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 1
+                },
+                {
+                  "name": "Check out the exact engineering event",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 2
+                },
+                {
+                  "name": "Check out the fixed original Rust workspace",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3
+                },
+                {
+                  "name": "Select fixed CPython",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 4
+                },
+                {
+                  "name": "Select fixed just and nextest",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 5
+                },
+                {
+                  "name": "Install the repository Rust toolchain",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 6
+                },
+                {
+                  "name": "Run both cache crates then scoped fix and format",
+                  "status": "completed",
+                  "conclusion": "failure",
+                  "number": 7
+                },
+                {
+                  "name": "Retain original platform outcomes",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 8
+                },
+                {
+                  "name": "Upload original logs and source identities",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 9
+                },
+                {
+                  "name": "Post Select fixed CPython",
+                  "status": "completed",
+                  "conclusion": "skipped",
+                  "number": 16
+                },
+                {
+                  "name": "Post Check out the fixed original Rust workspace",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 17
+                },
+                {
+                  "name": "Post Check out the exact engineering event",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 18
+                },
+                {
+                  "name": "Complete job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 19
+                }
+              ]
+            }
+          ]
+        },
+        "isError": false
+      }
+    ]
+  },
+  "engineering_artifacts": [
+    {
+      "run_id": 50333844087,
+      "observation": {
+        "artifacts": [
+          {
+            "id": 17255261827,
+            "name": "ndu-owner-observed-engineering-50333844087-1",
+            "size_in_bytes": 1255716,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/artifacts/17255261827",
+            "archive_download_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/artifacts/17255261827/zip",
+            "expired": false,
+            "created_at": "2026-12-18T18:20:36Z",
+            "expires_at": "2027-01-17T18:20:35Z",
+            "updated_at": "2026-12-18T18:20:36Z",
+            "digest": "sha256:5a352957b747379a6e311682f1cf200e953e212d2d836bfa758bb97e1e651ef0",
+            "workflow_run": {
+              "id": 50333844087,
+              "repository_id": 1320694176,
+              "head_repository_id": 1320694176,
+              "head_branch": "research/ndu-controlled-generation-20261213",
+              "head_sha": "81982937f3ab88310bc038e6f7dc157b77dadd30"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "run_id": 50335953407,
+      "observation": {
+        "artifacts": [
+          {
+            "id": 17256310336,
+            "name": "ndu-sequence-cache-engineering-v2-50335953407-1",
+            "size_in_bytes": 1021398,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/artifacts/17256310336",
+            "archive_download_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/artifacts/17256310336/zip",
+            "expired": false,
+            "created_at": "2026-12-18T18:30:14Z",
+            "expires_at": "2027-01-17T18:30:14Z",
+            "updated_at": "2026-12-18T18:30:14Z",
+            "digest": "sha256:8c714eefbe22e33076da6f2ce28864a64e20ee865b9f6771fcf775ad6e9669f9",
+            "workflow_run": {
+              "id": 50335953407,
+              "repository_id": 1320694176,
+              "head_repository_id": 1320694176,
+              "head_branch": "research/ndu-controlled-generation-20261213",
+              "head_sha": "8687748d87620f2c0604042990a032e5fad609af"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "result_limit": "Git jobs prove the named composite steps failed and uploads succeeded. Test counts, failing command, JUnit and fix/fmt start are not inferred from composite workflow outcomes."
+}

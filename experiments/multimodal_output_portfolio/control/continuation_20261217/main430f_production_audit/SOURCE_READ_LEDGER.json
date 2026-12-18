@@ -1,0 +1,754 @@
+{
+  "schema": "hepta.main430f.multimodal-production-source-audit.v1",
+  "fixed_main": "430f7da79585611adc14e192c1c349aa822f37ee",
+  "comparison_base": "009f20254945e6a3b7220c9f43a22a0522d35940",
+  "comparison": {
+    "ahead_by": 15,
+    "behind_by": 0,
+    "total_changed_paths": 1,
+    "production_net_changes": 0,
+    "test_additions": 4,
+    "test_deletions": 0,
+    "truncated": false
+  },
+  "counts": {
+    "full_files": 30,
+    "full_utf8_bytes": 481172,
+    "full_lines": 12872,
+    "prior_partials_completed": 5,
+    "other_full_files_relative_to_named_ledgers": 25,
+    "other_full_file_scope_is_not_claim_of_never_read_by_any_agent": true,
+    "diff_only_files": 1
+  },
+  "prior_ledgers": [
+    {
+      "blob": "6b7fcd3f0d6f7e26285beaa49066e49817b34a7e",
+      "scope": "original named 55 full / 4 partial, no global scope expansion"
+    },
+    {
+      "name": "PRODUCTION_WIRING_SOURCE_REVIEW_FILES.json",
+      "scope": "named 25-source wiring follow-up; four old partials completed"
+    },
+    {
+      "blob": "32928490190fc3e4050378734517d29719e66c10",
+      "scope": "12 prior full encoder/pipeline files; reused without new full-count"
+    }
+  ],
+  "agents": {
+    "path": "AGENTS.md",
+    "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+    "bytes": 22519,
+    "lines": 322,
+    "fully_read_previous_scope_reused": true,
+    "nested_applicable_from_fixed_index": [],
+    "index_blob": "6160add88d60e5b36e6b0e07563e3f0ca31c9c4a",
+    "index_scope": "historical path index plus unchanged production comparison; not semantic reading"
+  },
+  "files": [
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_host.rs",
+      "git_blob": "163677cb0b6320b7d027597d85bb8aa9dfbf232f",
+      "bytes": 49395,
+      "sha256": "f67ed155f498ea2a98126874c9fd12f07eb6b0a687569b4eccc4ba2ebffa4a6d",
+      "lines": 1272,
+      "ref": "430f7da79585611adc14e192c1c349aa822f37ee",
+      "reading": "full_file_semantic_static",
+      "read_ranges": [
+        [
+          1,
+          1272
+        ]
+      ],
+      "source_category": "production_module_including_embedded_tests_if_present",
+      "prior_in_named_ledgers": "partial_completed",
+      "prior_read_ranges": [
+        [
+          1,
+          875
+        ]
+      ],
+      "note": "Actual seven-kind owner evidence policy, current frontier/generation and signed proposal entry; original partial already included the production body; newly completed tail is tests.",
+      "execution": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_owner_evidence.rs",
+      "git_blob": "c3db02b42db094556889774b40306198292dc27e",
+      "bytes": 52605,
+      "sha256": "19eb2ebf54becb6a7f3202d9354762a082e5a2c861137e3531876f4f817131dc",
+      "lines": 1438,
+      "ref": "430f7da79585611adc14e192c1c349aa822f37ee",
+      "reading": "full_file_semantic_static",
+      "read_ranges": [
+        [
+          1,
+          1438
+        ]
+      ],
+      "source_category": "production_module_including_embedded_tests_if_present",
+      "prior_in_named_ledgers": "partial_completed",
+      "prior_read_ranges": [
+        [
+          1,
+          772
+        ]
+      ],
+      "note": "Concrete dynamic resolver verifies selected vector identity, eligibility and broadcast bindings; original partial already included production body; newly completed tail is tests.",
+      "execution": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/plasticity_process_bootstrap.rs",
+      "git_blob": "9916ec5ab7751b981738d993bd441480fd672b29",
+      "bytes": 34348,
+      "sha256": "af6719de095d777c5ea83552cb0db612127735fa7102c82f5cb15caba7f9bf60",
+      "lines": 936,
+      "ref": "430f7da79585611adc14e192c1c349aa822f37ee",
+      "reading": "full_file_semantic_static",
+      "read_ranges": [
+        [
+          1,
+          936
+        ]
+      ],
+      "source_category": "production_module_including_embedded_tests_if_present",
+      "prior_in_named_ledgers": "partial_completed",
+      "prior_read_ranges": [
+        [
+          276,
+          435
+        ],
+        [
+          601,
+          689
+        ]
+      ],
+      "note": "Bounded descriptor and journal loading; exact anchored state; configured bounded modulator values; no NDU gradient computation.",
+      "execution": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/runtime.rs",
+      "git_blob": "03c44e6e8dab34632e9a85ecbbf8be2d2ed4b0d3",
+      "bytes": 21991,
+      "sha256": "0035be24f409b2e00081b449419b65611f8523027bddc3f5d3f0795ed1abf462",
+      "lines": 574,
+      "ref": "430f7da79585611adc14e192c1c349aa822f37ee",
+      "reading": "full_file_semantic_static",
+      "read_ranges": [
+        [
+          1,
+          574
+        ]
+      ],
+      "source_category": "production_module_including_embedded_tests_if_present",
+      "prior_in_named_ledgers": "partial_completed",
+      "prior_read_ranges": [
+        [
+          62,
+          125
+        ]
+      ],
+      "note": "Actual owner composition, optional intelligence/objective owner attachment, generation fences, task supervision and drain; no claim that this daemon constructs a four-modal model.",
+      "execution": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs",
+      "ref": "430f7da79585611adc14e192c1c349aa822f37ee",
+      "git_blob": "e1722f4f219ef60c0672159508239531c106be58",
+      "bytes": 4046,
+      "sha256": "e0ed77fa3be06615ab8ebe4a104084c3b2cd123324084e841b6e420da88373d8",
+      "lines": 98,
+      "reading": "full_file_semantic_static",
+      "read_ranges": [
+        [
+          1,
+          98
+        ]
+      ],
+      "source_category": "production_module_including_embedded_tests_if_present",
+      "prior_in_named_ledgers": "not_full_in_three_named_ledgers",
+      "prior_read_ranges": [],
+      "note": "Real native CLI: bounded UTF8 prompt, final-use authorizer and durable journal; text-only request entry.",
+      "execution": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/composition.rs",
+      "ref": "430f7da79585611adc14e192c1c349aa822f37ee",
+      "git_blob": "4bcd105edea9d89dd68500c935cfac0f214f872c",
+      "bytes": 23363,
+      "sha256": "d014faff810ac0e20651eb40a7ab317db60b2f8b75c62ded7c11a609dc1337de",
+      "lines": 656,
+      "reading": "full_file_semantic_static",
+      "read_ranges": [
+        [
+          1,
+          656
+        ]
+      ],
+      "source_category": "production_module_including_embedded_tests_if_present",
+      "prior_in_named_ledgers": "not_full_in_three_named_ledgers",
+      "prior_read_ranges": [],
+      "note": "Declared logical sharing/residency accounting, exact key and refcount; not observed RSS or loading.",
+      "execution": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+      "ref": "430f7da79585611adc14e192c1c349aa822f37ee",
+      "git_blob": "9879a974af05c094450fe4fe3c02335035fd23b1",
+      "bytes": 67440,
+      "sha256": "219cf3c44c0787383509233057f479be66bc848bdb6ecaf1a68c7ac74319b795",
+      "lines": 1593,
+      "reading": "full_file_semantic_static",
+      "read_ranges": [
+        [
+          1,
+          1593
+        ]
+      ],
+      "source_category": "production_module_including_embedded_tests_if_present",
+      "prior_in_named_ledgers": "not_full_in_three_named_ledgers",
+      "prior_read_ranges": [],
+      "note": "Real provider dispatch, final-use owner fences, readonly ephemeral thread, text input, terminal observation and reconcile-only unknown handling.",
+      "execution": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cli.rs",
+      "ref": "430f7da79585611adc14e192c1c349aa822f37ee",
+      "git_blob": "c8d43e5469dacbe094a7ef40f7d0c2132dfe4586",
+      "bytes": 5076,
+      "sha256": "43339915fa3c41930cb112a0f7019be8daa1383d15660761013d86abc51e417f",
+      "lines": 130,
+      "reading": "full_file_semantic_static",
+      "read_ranges": [
+        [
+          1,
+          130
+        ]
+      ],
+      "source_category": "production_module_including_embedded_tests_if_present",
+      "prior_in_named_ledgers": "not_full_in_three_named_ledgers",
+      "prior_read_ranges": [],
+      "note": "Native profile/owner configuration; combined unsupported context/intelligence CLI rejected explicitly.",
+      "execution": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_run_control.rs",
+      "ref": "430f7da79585611adc14e192c1c349aa822f37ee",
+      "git_blob": "3fa347b310b5f00655d8ae0f0d83679763de0732",
+      "bytes": 8723,
+      "sha256": "b16305ee9662776e9126f0070e25554a10c6ecd36911bc6188137d570b7482e0",
+      "lines": 239,
+      "reading": "full_file_semantic_static",
+      "read_ranges": [
+        [
+          1,
+          239
+        ]
+      ],
+      "source_category": "production_module_including_embedded_tests_if_present",
+      "prior_in_named_ledgers": "not_full_in_three_named_ledgers",
+      "prior_read_ranges": [],
+      "note": "Durable reservation/settlement and reconcile-only prior uncertainty; slot capacity does not stand for provider cost or memory.",
+      "execution": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_terminal_durable_learning.rs",
+      "ref": "430f7da79585611adc14e192c1c349aa822f37ee",
+      "git_blob": "53336447ef0547710f0dcde66e888f95e2b49f1e",
+      "bytes": 21167,
+      "sha256": "e4a74934c3e346ed380273f4594f11651f9e718b3a075e98f133eb8df078af23",
+      "lines": 513,
+      "reading": "full_file_semantic_static",
+      "read_ranges": [
+        [
+          1,
+          513
+        ]
+      ],
+      "source_category": "production_module_including_embedded_tests_if_present",
+      "prior_in_named_ledgers": "not_full_in_three_named_ledgers",
+      "prior_read_ranges": [],
+      "note": "Durable observation/Observer result before commit, historical recovery without provider replay or re-attestation.",
+      "execution": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_terminal_learning.rs",
+      "ref": "430f7da79585611adc14e192c1c349aa822f37ee",
+      "git_blob": "01f5f2095c414e8f56b011d017ba0af92b96394b",
+      "bytes": 15134,
+      "sha256": "1a742055dbbc56e3818c1a2cf68cfe4a0e897b6b837e08dfc75959e28181a89a",
+      "lines": 369,
+      "reading": "full_file_semantic_static",
+      "read_ranges": [
+        [
+          1,
+          369
+        ]
+      ],
+      "source_category": "production_module_including_embedded_tests_if_present",
+      "prior_in_named_ledgers": "not_full_in_three_named_ledgers",
+      "prior_read_ranges": [],
+      "note": "Actual driver-to-independent-observer-to-owner ledger learning ingress; external attestation, no automatic success-as-quality.",
+      "execution": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs",
+      "ref": "430f7da79585611adc14e192c1c349aa822f37ee",
+      "git_blob": "a09659a2811107415306935ea6bb054d839289a2",
+      "bytes": 11046,
+      "sha256": "1b2d0da1cf1177a9bc84354df0d036956ea06cf68b40157e033aa636d494b276",
+      "lines": 300,
+      "reading": "full_file_semantic_static",
+      "read_ranges": [
+        [
+          1,
+          300
+        ]
+      ],
+      "source_category": "production_module_including_embedded_tests_if_present",
+      "prior_in_named_ledgers": "not_full_in_three_named_ledgers",
+      "prior_read_ranges": [],
+      "note": "Opt-in exact request/terminal DTO/settled output capture; serialized payload bound does not cover RSS or caller Arc copies.",
+      "execution": false
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/outcome_credit_v2.rs",
+      "ref": "430f7da79585611adc14e192c1c349aa822f37ee",
+      "git_blob": "b46598498d827b7bff37c46fe50029c35d6bf77f",
+      "bytes": 24177,
+      "sha256": "decffe3e26007f4813e15aa00e2571912c6a7976de9a27662f4430ab55ae7349",
+      "lines": 652,
+      "reading": "full_file_semantic_static",
+      "read_ranges": [
+        [
+          1,
+          652
+        ]
+      ],
+      "source_category": "production_module_including_embedded_tests_if_present",
+      "prior_in_named_ledgers": "not_full_in_three_named_ledgers",
+      "prior_read_ranges": [],
+      "note": "Real signed Outcome/Credit closure and partial-commit recovery; external allocator is not an NDU gradient producer.",
+      "execution": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/Cargo.toml",
+      "ref": "430f7da79585611adc14e192c1c349aa822f37ee",
+      "git_blob": "d92d388b0c5bd29552ed0b2719551af973b5cfc4",
+      "bytes": 470,
+      "sha256": "92a89006826453d77ba4fc2dde8629d25d2bd4adad7dff80aba8e86a0b8f6ee7",
+      "lines": 23,
+      "reading": "full_file_semantic_static",
+      "read_ranges": [
+        [
+          1,
+          23
+        ]
+      ],
+      "source_category": "manifest",
+      "prior_in_named_ledgers": "not_full_in_three_named_ledgers",
+      "prior_read_ranges": [],
+      "note": "Dependency and auto-binary context read; no inference framework dependency in this crate.",
+      "execution": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/bin/ndu-feedback-generation.rs",
+      "ref": "430f7da79585611adc14e192c1c349aa822f37ee",
+      "git_blob": "e1999faac139dee3d3ca8a44a218250fe7a767e9",
+      "bytes": 218,
+      "sha256": "206117e7ab1f6c721aae9d14950f0036d6ca3e30e86844bd5b5feb430a3df1e1",
+      "lines": 7,
+      "reading": "full_file_semantic_static",
+      "read_ranges": [
+        [
+          1,
+          7
+        ]
+      ],
+      "source_category": "production_module_including_embedded_tests_if_present",
+      "prior_in_named_ledgers": "not_full_in_three_named_ledgers",
+      "prior_read_ranges": [],
+      "note": "Actual finite feedback binary entry.",
+      "execution": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/bin/ndu-modality-portfolio.rs",
+      "ref": "430f7da79585611adc14e192c1c349aa822f37ee",
+      "git_blob": "84c474e0f398d33b3a99d194059fa2b73adb45fc",
+      "bytes": 348,
+      "sha256": "251ea20883d47ac46249d69a94674c23bfbdf0970077d464b9f6a52f1a0c0f92",
+      "lines": 10,
+      "reading": "full_file_semantic_static",
+      "read_ranges": [
+        [
+          1,
+          10
+        ]
+      ],
+      "source_category": "production_module_including_embedded_tests_if_present",
+      "prior_in_named_ledgers": "not_full_in_three_named_ledgers",
+      "prior_read_ranges": [],
+      "note": "Actual Cargo-discovered experiment binary via explicit path modules; absence from lib exports is not dead-code proof.",
+      "execution": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/conditional_moments.rs",
+      "ref": "430f7da79585611adc14e192c1c349aa822f37ee",
+      "git_blob": "b0ab72d328508013f07aa915e7ab258924d43d7e",
+      "bytes": 4962,
+      "sha256": "ce48afe1ce6bfc0e5cea2f0fe7c93c1a8bba55c2918a5ff6c75bc05638fa734a",
+      "lines": 133,
+      "reading": "full_file_semantic_static",
+      "read_ranges": [
+        [
+          1,
+          133
+        ]
+      ],
+      "source_category": "production_module_including_embedded_tests_if_present",
+      "prior_in_named_ledgers": "not_full_in_three_named_ledgers",
+      "prior_read_ranges": [],
+      "note": "Bounded paired centered moments within declared stratum; provenance and pre-boundary timing remain upstream.",
+      "execution": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/covariance.rs",
+      "ref": "430f7da79585611adc14e192c1c349aa822f37ee",
+      "git_blob": "985df3333fc8b7664ac867c53a9f7111e6dd999f",
+      "bytes": 8695,
+      "sha256": "0a21f79764ffa6d6d7f4ed5f16fb092b7f4f189145ed7e6fd0c1e11fa32eb150",
+      "lines": 241,
+      "reading": "full_file_semantic_static",
+      "read_ranges": [
+        [
+          1,
+          241
+        ]
+      ],
+      "source_category": "production_module_including_embedded_tests_if_present",
+      "prior_in_named_ledgers": "not_full_in_three_named_ledgers",
+      "prior_read_ranges": [],
+      "note": "Scaled Cholesky centered regression with declared rate conversion and F64 diagnostics; no population or global-control guarantee.",
+      "execution": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/covariance_profile.rs",
+      "ref": "430f7da79585611adc14e192c1c349aa822f37ee",
+      "git_blob": "4c288a14e6f1763515a325d9d7bf21deb7a0c12a",
+      "bytes": 3483,
+      "sha256": "ca81bae981a10f60c61c98b4b8a4324f26e88130fde8f1ac4da04188b48fa6fe",
+      "lines": 108,
+      "reading": "full_file_semantic_static",
+      "read_ranges": [
+        [
+          1,
+          108
+        ]
+      ],
+      "source_category": "production_module_including_embedded_tests_if_present",
+      "prior_in_named_ledgers": "not_full_in_three_named_ledgers",
+      "prior_read_ranges": [],
+      "note": "Admitted numerical shadow profile, distinct domain, no runtime artifact authority.",
+      "execution": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/feedback_generation.rs",
+      "ref": "430f7da79585611adc14e192c1c349aa822f37ee",
+      "git_blob": "bcd8beeacbada65810c9d2addbf37dcac64e1449",
+      "bytes": 8175,
+      "sha256": "520f53dcbf8abf015602f0eaeb2835b5a300787b815716e33ba340e8c4fa5e47",
+      "lines": 255,
+      "reading": "full_file_semantic_static",
+      "read_ranges": [
+        [
+          1,
+          255
+        ]
+      ],
+      "source_category": "production_module_including_embedded_tests_if_present",
+      "prior_in_named_ledgers": "not_full_in_three_named_ledgers",
+      "prior_read_ranges": [],
+      "note": "Finite external-value refinement/emit state owner; cost and exact snapshot checks; no neural dispatch or output bytes validation.",
+      "execution": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/feedback_generation_protocol.rs",
+      "ref": "430f7da79585611adc14e192c1c349aa822f37ee",
+      "git_blob": "1be2be0b3df960012025d8f7871afa2631d977c9",
+      "bytes": 6028,
+      "sha256": "40ef09bcc845c94b5be0112d8af0fbdbf1049aa7392603c9cc6c521f94b025b0",
+      "lines": 174,
+      "reading": "full_file_semantic_static",
+      "read_ranges": [
+        [
+          1,
+          174
+        ]
+      ],
+      "source_category": "production_module_including_embedded_tests_if_present",
+      "prior_in_named_ledgers": "not_full_in_three_named_ledgers",
+      "prior_read_ranges": [],
+      "note": "Bounded TSV command protocol around finite owner.",
+      "execution": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/lib.rs",
+      "ref": "430f7da79585611adc14e192c1c349aa822f37ee",
+      "git_blob": "77b4d9f9e90c3753cfcc231222f067044e41d8fd",
+      "bytes": 9051,
+      "sha256": "2d573c827491d39eea9ff77e8ffc62b6e42d22b86f812148e65948b2fa6597dc",
+      "lines": 210,
+      "reading": "full_file_semantic_static",
+      "read_ranges": [
+        [
+          1,
+          210
+        ]
+      ],
+      "source_category": "production_module_including_embedded_tests_if_present",
+      "prior_in_named_ledgers": "not_full_in_three_named_ledgers",
+      "prior_read_ranges": [],
+      "note": "Public deterministic and F64 shadow entries; distinct experiment binary ownership.",
+      "execution": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/modality_portfolio.rs",
+      "ref": "430f7da79585611adc14e192c1c349aa822f37ee",
+      "git_blob": "a2413234dc0a53a63b200120699e0f002a4ae126",
+      "bytes": 9455,
+      "sha256": "4cd4df2a91c6a488ac8d8d400aa9f796ddbecc8c90413210320a51980890d63d",
+      "lines": 309,
+      "reading": "full_file_semantic_static",
+      "read_ranges": [
+        [
+          1,
+          309
+        ]
+      ],
+      "source_category": "production_module_including_embedded_tests_if_present",
+      "prior_in_named_ledgers": "not_full_in_three_named_ledgers",
+      "prior_read_ranges": [],
+      "note": "MP1 finite research profile with fixed costs/horizon and caller-provided value/latent/output identities.",
+      "execution": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/modality_portfolio_protocol.rs",
+      "ref": "430f7da79585611adc14e192c1c349aa822f37ee",
+      "git_blob": "0d89ce9470f767dfe45441e0326c16b062f799fb",
+      "bytes": 7842,
+      "sha256": "48506cff5ee50ee36d24f765ee3a766a22001c27252ba50d347480c6121c3819",
+      "lines": 215,
+      "reading": "full_file_semantic_static",
+      "read_ranges": [
+        [
+          1,
+          215
+        ]
+      ],
+      "source_category": "production_module_including_embedded_tests_if_present",
+      "prior_in_named_ledgers": "not_full_in_three_named_ledgers",
+      "prior_read_ranges": [],
+      "note": "MP1 exact bounded protocol; input/output digests remain externally supplied.",
+      "execution": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/projection_journal.rs",
+      "ref": "430f7da79585611adc14e192c1c349aa822f37ee",
+      "git_blob": "4e71c9bb2a127d356994ac1bb82740bd8489e59f",
+      "bytes": 18144,
+      "sha256": "4a7f0a7d9dba3679c1a204af34970dde4c73d93caeff18ac632c18185cb1d8bf",
+      "lines": 544,
+      "reading": "full_file_semantic_static",
+      "read_ranges": [
+        [
+          1,
+          544
+        ]
+      ],
+      "source_category": "production_module_including_embedded_tests_if_present",
+      "prior_in_named_ledgers": "not_full_in_three_named_ledgers",
+      "prior_read_ranges": [],
+      "note": "Bounded projection identities and checksummed transition/revoke semantics; no numerical critic or signature verification by this layer.",
+      "execution": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/recursive.rs",
+      "ref": "430f7da79585611adc14e192c1c349aa822f37ee",
+      "git_blob": "e471d92e69c160f9f5c82727e1ce6b7a1be0ed2d",
+      "bytes": 5219,
+      "sha256": "8f5b71cbbc217d4b07a0d4797944eedf5d3c3bd3884cd6fbcb304a48318102fb",
+      "lines": 143,
+      "reading": "full_file_semantic_static",
+      "read_ranges": [
+        [
+          1,
+          143
+        ]
+      ],
+      "source_category": "production_module_including_embedded_tests_if_present",
+      "prior_in_named_ledgers": "not_full_in_three_named_ledgers",
+      "prior_read_ranges": [],
+      "note": "Scalar zero-noise finite Q32 projected recursion, no learned FBSDE.",
+      "execution": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "git_blob": "3aefbb428544b6f13044ea00329d2535e8e50711",
+      "bytes": 16807,
+      "sha256": "87d13c8da6d190ca2ec3ccafab03963c91a3ee5093b34c06ebd223b5770a3cd0",
+      "lines": 449,
+      "ref": "430f7da79585611adc14e192c1c349aa822f37ee",
+      "reading": "full_file_semantic_static",
+      "read_ranges": [
+        [
+          1,
+          449
+        ]
+      ],
+      "source_category": "production_module_including_embedded_tests_if_present",
+      "prior_in_named_ledgers": "partial_completed",
+      "prior_read_ranges": [
+        [
+          18,
+          46
+        ],
+        [
+          101,
+          117
+        ],
+        [
+          163,
+          190
+        ]
+      ],
+      "note": "Real exported owner/cell/encoder/update interfaces and bounded scalar state update; no full-model inference claim.",
+      "execution": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/multimodal_stem.rs",
+      "ref": "430f7da79585611adc14e192c1c349aa822f37ee",
+      "git_blob": "624e4fcbd86d3d0b6604015db547d0a416b3afa9",
+      "bytes": 21603,
+      "sha256": "94806c0e0cc3321089d3b4fb874dab95ac7f8eaa2432646f77d937d84c83c176",
+      "lines": 638,
+      "reading": "full_file_semantic_static",
+      "read_ranges": [
+        [
+          1,
+          638
+        ]
+      ],
+      "source_category": "production_module_including_embedded_tests_if_present",
+      "prior_in_named_ledgers": "not_full_in_three_named_ledgers",
+      "prior_read_ranges": [],
+      "note": "Real bounded Q24 affine feature projection, modality mask and identities; inputs are already features, not raw text/audio/image/video.",
+      "execution": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/shared_encoder.rs",
+      "ref": "430f7da79585611adc14e192c1c349aa822f37ee",
+      "git_blob": "de693d7e60bbee25ce132f63c6c93d643e65f5a7",
+      "bytes": 11146,
+      "sha256": "95695915cc1c71ae9523d8f521e5ad40aeff450846d1d98d55b314295ab7e886",
+      "lines": 361,
+      "reading": "full_file_semantic_static",
+      "read_ranges": [
+        [
+          1,
+          361
+        ]
+      ],
+      "source_category": "production_module_including_embedded_tests_if_present",
+      "prior_in_named_ledgers": "not_full_in_three_named_ledgers",
+      "prior_read_ranges": [],
+      "note": "One configured driver invocation with immutable shared features; no necessary physical model forward; doc correction candidate supplied.",
+      "execution": false
+    },
+    {
+      "path": "qualification/cell_circuit_route_20261208/native_profile.rs",
+      "ref": "430f7da79585611adc14e192c1c349aa822f37ee",
+      "git_blob": "5305246590f1b171cd9820de32d2543aff62d9ee",
+      "bytes": 11015,
+      "sha256": "06e7849fee3dd34138a0401a9e5c786a87a0fd8adb74e7f14175c7e593d3176b",
+      "lines": 282,
+      "reading": "full_file_semantic_static",
+      "read_ranges": [
+        [
+          1,
+          282
+        ]
+      ],
+      "source_category": "qualification_only",
+      "prior_in_named_ledgers": "not_full_in_three_named_ledgers",
+      "prior_read_ranges": [],
+      "note": "Actual RecordedFeaturePort clones prior immutable Q24 features; explicitly not a new Qwen forward; qualification-only.",
+      "execution": false
+    }
+  ],
+  "diff_only": [
+    {
+      "path": "codex-rs/hepta-control-plane/src/organ_registry_lifecycle_tests.rs",
+      "git_blob": "5763fe1e7040cebeb297e20f962f1e85b51241c2",
+      "bytes": 19773,
+      "sha256": "9f74ea5f3db27a80e0b5ffa7b6bd2c27b261168acd9df4a4ecd07eef7b7b9700",
+      "lines": 608,
+      "ref": "430f7da79585611adc14e192c1c349aa822f37ee",
+      "reading": "four_added_lines_and_context_only",
+      "read_ranges": [
+        [
+          307,
+          316
+        ],
+        [
+          328,
+          338
+        ]
+      ],
+      "prior_ref": "009f20254945e6a3b7220c9f43a22a0522d35940",
+      "prior_git_blob": "bc08ce2fa98ea34531a2ecd3cb4ae60845d5637d",
+      "full_file_read": false,
+      "delta": [
+        {
+          "new_lines": [
+            312,
+            312
+          ],
+          "added": [
+            "    assert!(host.statuses().iter().all(|row| row.id != id(\"feature.41\")));"
+          ],
+          "anchor_old": 312,
+          "anchor_text": "    assert_fenced(&mut host, generation(3));"
+        },
+        {
+          "new_lines": [
+            333,
+            335
+          ],
+          "added": [
+            "        if feature {",
+            "            assert_eq!(feature_output(&mut host, b\"12345\"), b\"54321\");",
+            "        }"
+          ],
+          "anchor_old": 332,
+          "anchor_text": "    }"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "full_source_sha256_and_git_blob_sha1_independently_recomputed": true,
+    "candidate_ast": false,
+    "candidate_import": false,
+    "compile": false,
+    "tests": false,
+    "format": false,
+    "H": false,
+    "ref_mutation": false
+  },
+  "not_claimed": [
+    "whole-repository full semantic audit",
+    "fresh model forward",
+    "four-modal physical generation",
+    "research-branch CI success at main430f",
+    "population critic or global NDU optimum",
+    "new HIA tensor/GPU qualification"
+  ]
+}

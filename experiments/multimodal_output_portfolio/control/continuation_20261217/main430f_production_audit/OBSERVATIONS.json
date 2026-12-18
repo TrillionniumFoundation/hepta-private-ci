@@ -1,0 +1,1220 @@
+{
+  "schema": "hepta.main430f.audit-observations.v1",
+  "compare": {
+    "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+    "base": "009f20254945e6a3b7220c9f43a22a0522d35940",
+    "head": "430f7da79585611adc14e192c1c349aa822f37ee",
+    "status": "ahead",
+    "ahead_by": 15,
+    "behind_by": 0,
+    "total_commits": 15,
+    "too_large": null,
+    "base_commit": {
+      "sha": "009f20254945e6a3b7220c9f43a22a0522d35940",
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits/009f20254945e6a3b7220c9f43a22a0522d35940",
+      "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/009f20254945e6a3b7220c9f43a22a0522d35940"
+    },
+    "merge_base_commit": {
+      "sha": "009f20254945e6a3b7220c9f43a22a0522d35940",
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits/009f20254945e6a3b7220c9f43a22a0522d35940",
+      "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/009f20254945e6a3b7220c9f43a22a0522d35940"
+    },
+    "files": [
+      {
+        "filename": "codex-rs/hepta-control-plane/src/organ_registry_lifecycle_tests.rs",
+        "status": "modified",
+        "additions": 4,
+        "deletions": 0,
+        "changes": 4,
+        "previous_filename": null
+      }
+    ]
+  },
+  "test_delta": {
+    "old_sha": "bc08ce2fa98ea34531a2ecd3cb4ae60845d5637d",
+    "new_sha": "5763fe1e7040cebeb297e20f962f1e85b51241c2",
+    "changes": [
+      {
+        "new_lines": [
+          312,
+          312
+        ],
+        "added": [
+          "    assert!(host.statuses().iter().all(|row| row.id != id(\"feature.41\")));"
+        ],
+        "anchor_old": 312,
+        "anchor_text": "    assert_fenced(&mut host, generation(3));"
+      },
+      {
+        "new_lines": [
+          333,
+          335
+        ],
+        "added": [
+          "        if feature {",
+          "            assert_eq!(feature_output(&mut host, b\"12345\"), b\"54321\");",
+          "        }"
+        ],
+        "anchor_old": 332,
+        "anchor_text": "    }"
+      }
+    ],
+    "old_lines": 604,
+    "new_lines": 608
+  },
+  "discovery_queries": [
+    {
+      "query": "solve_backward_regression",
+      "result": {
+        "results": [
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-ndu/src/covariance.rs",
+            "path": "codex-rs/hepta-ndu/src/covariance.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-ndu/src/covariance.rs",
+            "display_title": "codex-rs/hepta-ndu/src/covariance.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "/// Solves centered Z Sigma = B with a scaled Cholesky factorization.\n/// Rate profiles solve Z Q = B / dt. No inverse matrix, regularization,\n/// clipping, pseudoinverse, artifact selection or production activation occurs.\npub fn solve_backward_regression(\n    moments: &ConditionalMomentsV1,\n    profile: &AdmittedCovarianceProfileV1,\n) -> Result<ZEstimateV1, CovarianceError> {",
+                "matches": [
+                  {
+                    "text": "solve_backward_regression",
+                    "indices": [
+                      231,
+                      256
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-ndu/COVARIANCE_REGRESSION.md",
+            "path": "codex-rs/hepta-ndu/COVARIANCE_REGRESSION.md",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-ndu/COVARIANCE_REGRESSION.md",
+            "display_title": "codex-rs/hepta-ndu/COVARIANCE_REGRESSION.md",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "matrices must be finite and remain within the admitted bounds. Driver dimension\nis 1–32 and utility dimension is 1–8.\n\n`solve_backward_regression` solves `Z Sigma = B` using scaled Cholesky triangular\nsolves. Increment profiles store Sigma directly. Rate-per-second profiles store\n`Q = Sigma / dt` and solve `Z Q = B / dt`; B always has increment units. Durations\nare integer microseconds in [1,000, 3,600,000,000], explicitly converted to seconds.",
+                "matches": [
+                  {
+                    "text": "solve_backward_regression",
+                    "indices": [
+                      124,
+                      149
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-ndu/src/lib.rs",
+            "path": "codex-rs/hepta-ndu/src/lib.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-ndu/src/lib.rs",
+            "display_title": "codex-rs/hepta-ndu/src/lib.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "pub use conditional_moments::ConditionalMomentsV1;\npub use conditional_moments::estimate_conditional_moments;\npub use covariance::ZEstimateV1;\npub use covariance::solve_backward_regression;\npub use covariance_profile::AdmittedCovarianceProfileV1;\npub use covariance_profile::CovarianceConventionV1;\npub use covariance_profile::CovarianceError;",
+                "matches": [
+                  {
+                    "text": "solve_backward_regression",
+                    "indices": [
+                      163,
+                      188
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/qualification/module-execution-dossiers/detail/utility.ndu.md",
+            "path": "qualification/module-execution-dossiers/detail/utility.ndu.md",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/qualification/module-execution-dossiers/detail/utility.ndu.md",
+            "display_title": "qualification/module-execution-dossiers/detail/utility.ndu.md",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "evaluate_recursive_utility(path)\nsolve_backward_regression(conditional_moments, covariance_profile)\nadmit_z_conversion_profile(profile)",
+                "matches": [
+                  {
+                    "text": "solve_backward_regression",
+                    "indices": [
+                      33,
+                      58
+                    ]
+                  }
+                ]
+              },
+              {
+                "property": "content",
+                "fragment": "\n- **Implemented entrypoints:** `evaluate_candidates_with_policy` in [codex-rs/hepta-ndu/src/evaluator.rs](../../../codex-rs/hepta-ndu/src/evaluator.rs); `solve_preference_target` and hierarchy-scoped `validate_staged_updates` in [codex-rs/hepta-ndu/src/preference.rs](../../../codex-rs/hepta-ndu/src/preference.rs); `bind_solver_iteration_receipt_v1` in [codex-rs/hepta-ndu/src/protocol.rs](../../../codex-rs/hepta-ndu/src/protocol.rs); `estimate_conditional_moments` in [codex-rs/hepta-ndu/src/conditional_moments.rs](../../../codex-rs/hepta-ndu/src/conditional_moments.rs); `solve_backward_regression` in [codex-rs/hepta-ndu/src/covariance.rs](../../../codex-rs/hepta-ndu/src/covariance.rs); `convert_z_to_original_q24` in [codex-rs/hepta-ndu/src/z_conversion.rs](../../../codex-rs/hepta-ndu/src/z_conversion.rs); `NduProjectionStoreV1` in [codex-rs/hepta-ndu/src/projection_store.rs](../../../codex-rs/hepta-ndu/src/projection_store.rs).\n- **State and recovery:** The deterministic Q32 evaluator and native f64 shadow regression are distinct profiles. Regression solves centered `Z Sigma = B` (rate convention `Z Q = B/dt`) using scaled Cholesky and bounded diagnostics. Projection journal recovery validates both hash-chain and transition semantics with scoped revocation. The durable store adds single-writer ownership, synchronized copy-on-mutate persistence, crash-temp cleanup, poison-on-indeterminate behavior, reopen and monotonic backup restore.",
+                "matches": [
+                  {
+                    "text": "solve_backward_regression",
+                    "indices": [
+                      578,
+                      603
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/docs/readiness/LANE_D_MATURITY.json",
+            "path": "docs/readiness/LANE_D_MATURITY.json",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/docs/readiness/LANE_D_MATURITY.json",
+            "display_title": "docs/readiness/LANE_D_MATURITY.json",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "          \"evidence\": [\n            \"evaluate_candidates_with_policy\",\n            \"solve_preference_target\",\n            \"solve_backward_regression\"\n          ]\n        },\n        \"stochasticCoordinateQ24Conversion\": {",
+                "matches": [
+                  {
+                    "text": "solve_backward_regression",
+                    "indices": [
+                      123,
+                      148
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/docs/modules/utility.ndu/IMPLEMENTATION_MAP.json",
+            "path": "docs/modules/utility.ndu/IMPLEMENTATION_MAP.json",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/docs/modules/utility.ndu/IMPLEMENTATION_MAP.json",
+            "display_title": "docs/modules/utility.ndu/IMPLEMENTATION_MAP.json",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "      \"sourceBlob\": \"6740841eebb1c4a540971989cf1e6dcf0db3deb6\"\n    },\n    {\n      \"operation\": \"solve_backward_regression\",\n      \"nativeSymbol\": \"codex_hepta_ndu::solve_backward_regression\",\n      \"sourcePath\": \"codex-rs/hepta-ndu/src/covariance.rs\",\n      \"inputs\": [",
+                "matches": [
+                  {
+                    "text": "solve_backward_regression",
+                    "indices": [
+                      96,
+                      121
+                    ]
+                  },
+                  {
+                    "text": "solve_backward_regression",
+                    "indices": [
+                      164,
+                      189
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/qualification/module-execution-dossiers/NATIVE_BINDINGS.json",
+            "path": "qualification/module-execution-dossiers/NATIVE_BINDINGS.json",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/qualification/module-execution-dossiers/NATIVE_BINDINGS.json",
+            "display_title": "qualification/module-execution-dossiers/NATIVE_BINDINGS.json",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "        \"mul_q32_ties_even\",\n        \"admit_covariance_profile\",\n        \"estimate_conditional_moments\",\n        \"solve_backward_regression\"\n      ]\n    },\n    {",
+                "matches": [
+                  {
+                    "text": "solve_backward_regression",
+                    "indices": [
+                      114,
+                      139
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/qualification/module-execution-dossiers/IMPLEMENTATION_PROFILES.json",
+            "path": "qualification/module-execution-dossiers/IMPLEMENTATION_PROFILES.json",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/qualification/module-execution-dossiers/IMPLEMENTATION_PROFILES.json",
+            "display_title": "qualification/module-execution-dossiers/IMPLEMENTATION_PROFILES.json",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "      \"implementationState\": \"specified_not_product_evidence\",\n      \"apiContract\": \"Implemented native evaluate_candidates/evaluate_candidates_with_policy, solve_preference_target, validate_staged_updates, evaluate_recursive_utility, mul_q32_ties_even, admit_covariance_profile, estimate_conditional_moments and solve_backward_regression. The centered Z*Sigma=B shadow solver exists; production profile/consumer admission and independent convergence evidence remain separate.\",\n      \"stateAndEncoding\": \"Append preference/utility projections by scope+subject+objective+predecessor+event+coefficient. Temporal state may advance; selected parameter bytes and objective do not change within run.\",",
+                "matches": [
+                  {
+                    "text": "solve_backward_regression",
+                    "indices": [
+                      313,
+                      338
+                    ]
+                  }
+                ]
+              },
+              {
+                "property": "content",
+                "fragment": "            \"path\": \"codex-rs/hepta-ndu/src/covariance.rs\",\n            \"symbol\": \"solve_backward_regression\"\n          }",
+                "matches": [
+                  {
+                    "text": "solve_backward_regression",
+                    "indices": [
+                      83,
+                      108
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-ndu/src/covariance_tests.rs",
+            "path": "codex-rs/hepta-ndu/src/covariance_tests.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-ndu/src/covariance_tests.rs",
+            "display_title": "codex-rs/hepta-ndu/src/covariance_tests.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "            let moments = estimate(&samples, &p);\n            let receipt = checked(solve_backward_regression(&moments, &p));\n            close(&receipt.z, &[vec![3.0]]);",
+                "matches": [
+                  {
+                    "text": "solve_backward_regression",
+                    "indices": [
+                      84,
+                      109
+                    ]
+                  }
+                ]
+              },
+              {
+                "property": "content",
+                "fragment": "    close(&moments.cross_moment, &[vec![5.0, 1.0]]);\n    let receipt = checked(solve_backward_regression(&moments, &p));\n    close(&receipt.z, &[vec![3.0, -1.0]]);",
+                "matches": [
+                  {
+                    "text": "solve_backward_regression",
+                    "indices": [
+                      79,
+                      104
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-ndu/src/sngr_affine_shadow_tests.rs",
+            "path": "codex-rs/hepta-ndu/src/sngr_affine_shadow_tests.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-ndu/src/sngr_affine_shadow_tests.rs",
+            "display_title": "codex-rs/hepta-ndu/src/sngr_affine_shadow_tests.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "    use crate::estimate_conditional_moments;\n    use crate::solve_backward_regression;\n",
+                "matches": [
+                  {
+                    "text": "solve_backward_regression",
+                    "indices": [
+                      60,
+                      85
+                    ]
+                  }
+                ]
+              },
+              {
+                "property": "content",
+                "fragment": "    .expect(\"conditional moments\");\n    let recovered = solve_backward_regression(&moments, &profile).expect(\"native Z solve\");\n    assert_close(recovered.z[0][0], expected[0]);",
+                "matches": [
+                  {
+                    "text": "solve_backward_regression",
+                    "indices": [
+                      56,
+                      81
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "query": "estimate_conditional_moments",
+      "result": {
+        "results": [
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-ndu/src/conditional_moments.rs",
+            "path": "codex-rs/hepta-ndu/src/conditional_moments.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-ndu/src/conditional_moments.rs",
+            "display_title": "codex-rs/hepta-ndu/src/conditional_moments.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "/// Estimates one declared stratum with bounded, centered online moments.\n/// Upstream must verify source provenance and that conditioning uses no future\n/// features. Matching digests do not establish conditional identification.\npub fn estimate_conditional_moments(\n    samples: &[ConditionalMomentSampleV1],\n    source_digest: Digest32,\n    profile: &AdmittedCovarianceProfileV1,",
+                "matches": [
+                  {
+                    "text": "estimate_conditional_moments",
+                    "indices": [
+                      237,
+                      265
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-ndu/COVARIANCE_REGRESSION.md",
+            "path": "codex-rs/hepta-ndu/COVARIANCE_REGRESSION.md",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-ndu/COVARIANCE_REGRESSION.md",
+            "display_title": "codex-rs/hepta-ndu/COVARIANCE_REGRESSION.md",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "digest namespace; they are not a reinterpretation of `NduCoefficientManifestV1`\nbytes.\n\n`estimate_conditional_moments` processes 2–512 samples from one externally defined\npre-boundary conditioning stratum and one duration. It centers both increments\nand utility using online updates, with population divisor n. Matching conditioning\ndigests enforce grouping; source authentication, feature timing, fold isolation",
+                "matches": [
+                  {
+                    "text": "estimate_conditional_moments",
+                    "indices": [
+                      89,
+                      117
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-ndu/src/lib.rs",
+            "path": "codex-rs/hepta-ndu/src/lib.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-ndu/src/lib.rs",
+            "display_title": "codex-rs/hepta-ndu/src/lib.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "pub use coefficient_profile::project_z_estimate_to_coefficient_q24;\npub use conditional_moments::ConditionalMomentSampleV1;\npub use conditional_moments::ConditionalMomentsV1;\npub use conditional_moments::estimate_conditional_moments;\npub use covariance::ZEstimateV1;\npub use covariance::solve_backward_regression;\npub use covariance_profile::AdmittedCovarianceProfileV1;",
+                "matches": [
+                  {
+                    "text": "estimate_conditional_moments",
+                    "indices": [
+                      204,
+                      232
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/qualification/module-execution-dossiers/detail/utility.ndu.md",
+            "path": "qualification/module-execution-dossiers/detail/utility.ndu.md",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/qualification/module-execution-dossiers/detail/utility.ndu.md",
+            "display_title": "qualification/module-execution-dossiers/detail/utility.ndu.md",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "\n## 8. Current native implementation\n\n- **Implemented entrypoints:** `evaluate_candidates_with_policy` in [codex-rs/hepta-ndu/src/evaluator.rs](../../../codex-rs/hepta-ndu/src/evaluator.rs); `solve_preference_target` and hierarchy-scoped `validate_staged_updates` in [codex-rs/hepta-ndu/src/preference.rs](../../../codex-rs/hepta-ndu/src/preference.rs); `bind_solver_iteration_receipt_v1` in [codex-rs/hepta-ndu/src/protocol.rs](../../../codex-rs/hepta-ndu/src/protocol.rs); `estimate_conditional_moments` in [codex-rs/hepta-ndu/src/conditional_moments.rs](../../../codex-rs/hepta-ndu/src/conditional_moments.rs); `solve_backward_regression` in [codex-rs/hepta-ndu/src/covariance.rs](../../../codex-rs/hepta-ndu/src/covariance.rs); `convert_z_to_original_q24` in [codex-rs/hepta-ndu/src/z_conversion.rs](../../../codex-rs/hepta-ndu/src/z_conversion.rs); `NduProjectionStoreV1` in [codex-rs/hepta-ndu/src/projection_store.rs](../../../codex-rs/hepta-ndu/src/projection_store.rs).\n- **State and recovery:** The deterministic Q32 evaluator and native f64 shadow regression are distinct profiles. Regression solves centered `Z Sigma = B` (rate convention `Z Q = B/dt`) using scaled Cholesky and bounded diagnostics. Projection journal recovery validates both hash-chain and transition semantics with scoped revocation. The durable store adds single-writer ownership, synchronized copy-on-mutate persistence, crash-temp cleanup, poison-on-indeterminate behavior, reopen and monotonic backup restore.\n- **Stochastic numerical compatibility:** [codex-rs/hepta-ndu/src/z_conversion.rs](../../../codex-rs/hepta-ndu/src/z_conversion.rs) admits original/whitened coordinate conventions, converts `Z_xi` back to `Z_m` through the declared `L`, and emits digest-bound signed-Q24 conversion evidence. It does not authenticate or select a learned coefficient artifact.\n- **Current composition:** the request-local chain `runtime.agentd cognitive_context -> control plan_observed_context -> evaluate_prepared_plan_with_ndu -> NDU V2 evaluator` is established in source and has focused Control regressions; `codex-rs/hepta-intelligence/src/vertical.rs` is an additional read-only composition surface. `authenticatedProductionOwner` remains not established.",
+                "matches": [
+                  {
+                    "text": "estimate_conditional_moments",
+                    "indices": [
+                      476,
+                      504
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/qualification/module-execution-dossiers/NATIVE_BINDINGS.json",
+            "path": "qualification/module-execution-dossiers/NATIVE_BINDINGS.json",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/qualification/module-execution-dossiers/NATIVE_BINDINGS.json",
+            "display_title": "qualification/module-execution-dossiers/NATIVE_BINDINGS.json",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "        \"evaluate_recursive_utility\",\n        \"mul_q32_ties_even\",\n        \"admit_covariance_profile\",\n        \"estimate_conditional_moments\",\n        \"solve_backward_regression\"\n      ]\n    },",
+                "matches": [
+                  {
+                    "text": "estimate_conditional_moments",
+                    "indices": [
+                      112,
+                      140
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/qualification/module-execution-dossiers/IMPLEMENTATION_PROFILES.json",
+            "path": "qualification/module-execution-dossiers/IMPLEMENTATION_PROFILES.json",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/qualification/module-execution-dossiers/IMPLEMENTATION_PROFILES.json",
+            "display_title": "qualification/module-execution-dossiers/IMPLEMENTATION_PROFILES.json",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "      \"implementationState\": \"specified_not_product_evidence\",\n      \"apiContract\": \"Implemented native evaluate_candidates/evaluate_candidates_with_policy, solve_preference_target, validate_staged_updates, evaluate_recursive_utility, mul_q32_ties_even, admit_covariance_profile, estimate_conditional_moments and solve_backward_regression. The centered Z*Sigma=B shadow solver exists; production profile/consumer admission and independent convergence evidence remain separate.\",\n      \"stateAndEncoding\": \"Append preference/utility projections by scope+subject+objective+predecessor+event+coefficient. Temporal state may advance; selected parameter bytes and objective do not change within run.\",",
+                "matches": [
+                  {
+                    "text": "estimate_conditional_moments",
+                    "indices": [
+                      280,
+                      308
+                    ]
+                  }
+                ]
+              },
+              {
+                "property": "content",
+                "fragment": "            \"path\": \"codex-rs/hepta-ndu/src/conditional_moments.rs\",\n            \"symbol\": \"estimate_conditional_moments\"\n          },",
+                "matches": [
+                  {
+                    "text": "estimate_conditional_moments",
+                    "indices": [
+                      92,
+                      120
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-ndu/src/covariance_tests.rs",
+            "path": "codex-rs/hepta-ndu/src/covariance_tests.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-ndu/src/covariance_tests.rs",
+            "display_title": "codex-rs/hepta-ndu/src/covariance_tests.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "use crate::admit_covariance_profile;\nuse crate::estimate_conditional_moments;\nuse pretty_assertions::assert_eq;",
+                "matches": [
+                  {
+                    "text": "estimate_conditional_moments",
+                    "indices": [
+                      48,
+                      76
+                    ]
+                  }
+                ]
+              },
+              {
+                "property": "content",
+                "fragment": ") -> ConditionalMomentsV1 {\n    checked(estimate_conditional_moments(\n        samples,",
+                "matches": [
+                  {
+                    "text": "estimate_conditional_moments",
+                    "indices": [
+                      40,
+                      68
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-ndu/src/sngr_affine_shadow_tests.rs",
+            "path": "codex-rs/hepta-ndu/src/sngr_affine_shadow_tests.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-ndu/src/sngr_affine_shadow_tests.rs",
+            "display_title": "codex-rs/hepta-ndu/src/sngr_affine_shadow_tests.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "    use crate::admit_covariance_profile;\n    use crate::estimate_conditional_moments;\n    use crate::solve_backward_regression;",
+                "matches": [
+                  {
+                    "text": "estimate_conditional_moments",
+                    "indices": [
+                      56,
+                      84
+                    ]
+                  }
+                ]
+              },
+              {
+                "property": "content",
+                "fragment": "    }\n    let moments = estimate_conditional_moments(\n        &samples,",
+                "matches": [
+                  {
+                    "text": "estimate_conditional_moments",
+                    "indices": [
+                      24,
+                      52
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "query": "SharedEncoderDriver",
+      "result": {
+        "results": [
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-neuron/src/shared_encoder.rs",
+            "path": "codex-rs/hepta-neuron/src/shared_encoder.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-neuron/src/shared_encoder.rs",
+            "display_title": "codex-rs/hepta-neuron/src/shared_encoder.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "/// owner calls it once per request, regardless of the number of Cells.\npub trait SharedEncoderDriver {\n    fn encode(",
+                "matches": [
+                  {
+                    "text": "SharedEncoderDriver",
+                    "indices": [
+                      82,
+                      101
+                    ]
+                  }
+                ]
+              },
+              {
+                "property": "content",
+                "fragment": "where\n    D: SharedEncoderDriver,\n{",
+                "matches": [
+                  {
+                    "text": "SharedEncoderDriver",
+                    "indices": [
+                      13,
+                      32
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-neuron/src/lib.rs",
+            "path": "codex-rs/hepta-neuron/src/lib.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-neuron/src/lib.rs",
+            "display_title": "codex-rs/hepta-neuron/src/lib.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "pub use runtime_types::canonical_model_output_digest_v1;\npub use shared_encoder::MAX_SHARED_ENCODER_CELLS_V1;\npub use shared_encoder::MAX_SHARED_ENCODER_FEATURES_V1;\npub use shared_encoder::SharedEncoderDriver;\npub use shared_encoder::SharedEncoderDriverError;\npub use shared_encoder::SharedEncoderError;\npub use shared_encoder::SharedEncoderOutputV1;",
+                "matches": [
+                  {
+                    "text": "SharedEncoderDriver",
+                    "indices": [
+                      190,
+                      209
+                    ]
+                  },
+                  {
+                    "text": "SharedEncoderDriver",
+                    "indices": [
+                      235,
+                      254
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/qualification/cell_circuit_route_20261208/native_profile.rs",
+            "path": "qualification/cell_circuit_route_20261208/native_profile.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/qualification/cell_circuit_route_20261208/native_profile.rs",
+            "display_title": "qualification/cell_circuit_route_20261208/native_profile.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "use codex_hepta_neuron::CellHeadV1;\nuse codex_hepta_neuron::SharedEncoderDriver;\nuse codex_hepta_neuron::SharedEncoderDriverError;",
+                "matches": [
+                  {
+                    "text": "SharedEncoderDriver",
+                    "indices": [
+                      60,
+                      79
+                    ]
+                  },
+                  {
+                    "text": "SharedEncoderDriver",
+                    "indices": [
+                      105,
+                      124
+                    ]
+                  }
+                ]
+              },
+              {
+                "property": "content",
+                "fragment": "\nimpl SharedEncoderDriver for RecordedFeaturePort {\n    fn encode(",
+                "matches": [
+                  {
+                    "text": "SharedEncoderDriver",
+                    "indices": [
+                      6,
+                      25
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/qualification/head_learning_contract_20261208/native_owner_probe.rs",
+            "path": "qualification/head_learning_contract_20261208/native_owner_probe.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/qualification/head_learning_contract_20261208/native_owner_probe.rs",
+            "display_title": "qualification/head_learning_contract_20261208/native_owner_probe.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "struct ProvidedFeatures;\nimpl SharedEncoderDriver for ProvidedFeatures {\n    fn encode(",
+                "matches": [
+                  {
+                    "text": "SharedEncoderDriver",
+                    "indices": [
+                      30,
+                      49
+                    ]
+                  }
+                ]
+              },
+              {
+                "property": "content",
+                "fragment": "        request: &SharedEncoderRequestV1,\n    ) -> std::result::Result<SharedEncoderOutputV1, SharedEncoderDriverError> {\n        ENCODER_CALLS.fetch_add(1, std::sync::atomic::Ordering::SeqCst);",
+                "matches": [
+                  {
+                    "text": "SharedEncoderDriver",
+                    "indices": [
+                      94,
+                      113
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-neuron/src/cell_head_tests.rs",
+            "path": "codex-rs/hepta-neuron/src/cell_head_tests.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-neuron/src/cell_head_tests.rs",
+            "display_title": "codex-rs/hepta-neuron/src/cell_head_tests.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "\nuse crate::SharedEncoderDriver;\nuse crate::SharedEncoderDriverError;",
+                "matches": [
+                  {
+                    "text": "SharedEncoderDriver",
+                    "indices": [
+                      12,
+                      31
+                    ]
+                  },
+                  {
+                    "text": "SharedEncoderDriver",
+                    "indices": [
+                      44,
+                      63
+                    ]
+                  }
+                ]
+              },
+              {
+                "property": "content",
+                "fragment": "\nimpl SharedEncoderDriver for FakeDriver {\n    fn encode(",
+                "matches": [
+                  {
+                    "text": "SharedEncoderDriver",
+                    "indices": [
+                      6,
+                      25
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-neuron/src/shared_encoder_tests.rs",
+            "path": "codex-rs/hepta-neuron/src/shared_encoder_tests.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-neuron/src/shared_encoder_tests.rs",
+            "display_title": "codex-rs/hepta-neuron/src/shared_encoder_tests.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "\nimpl SharedEncoderDriver for FakeDriver {\n    fn encode(",
+                "matches": [
+                  {
+                    "text": "SharedEncoderDriver",
+                    "indices": [
+                      6,
+                      25
+                    ]
+                  }
+                ]
+              },
+              {
+                "property": "content",
+                "fragment": "    struct BadDriver;\n    impl SharedEncoderDriver for BadDriver {\n        fn encode(",
+                "matches": [
+                  {
+                    "text": "SharedEncoderDriver",
+                    "indices": [
+                      31,
+                      50
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-intelligence/tests/cell_circuit_route.rs",
+            "path": "codex-rs/hepta-intelligence/tests/cell_circuit_route.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-intelligence/tests/cell_circuit_route.rs",
+            "display_title": "codex-rs/hepta-intelligence/tests/cell_circuit_route.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "use codex_hepta_neuron::CellHeadV1;\nuse codex_hepta_neuron::SharedEncoderDriver;\nuse codex_hepta_neuron::SharedEncoderDriverError;",
+                "matches": [
+                  {
+                    "text": "SharedEncoderDriver",
+                    "indices": [
+                      60,
+                      79
+                    ]
+                  },
+                  {
+                    "text": "SharedEncoderDriver",
+                    "indices": [
+                      105,
+                      124
+                    ]
+                  }
+                ]
+              },
+              {
+                "property": "content",
+                "fragment": "\nimpl SharedEncoderDriver for TypedPort {\n    fn encode(",
+                "matches": [
+                  {
+                    "text": "SharedEncoderDriver",
+                    "indices": [
+                      6,
+                      25
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "query": "encode_for_cells",
+      "result": {
+        "results": [
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-neuron/src/shared_encoder.rs",
+            "path": "codex-rs/hepta-neuron/src/shared_encoder.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-neuron/src/shared_encoder.rs",
+            "display_title": "codex-rs/hepta-neuron/src/shared_encoder.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "\n    /// Performs exactly one physical Encoder call and returns one immutable\n    /// feature artifact addressed to all accepted Cell ids.\n    pub fn encode_for_cells(\n        &mut self,\n        request: &SharedEncoderRequestV1,\n        cell_ids: &[StableId],",
+                "matches": [
+                  {
+                    "text": "encode_for_cells",
+                    "indices": [
+                      150,
+                      166
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/qualification/cell_circuit_route_20261208/native_profile.rs",
+            "path": "qualification/cell_circuit_route_20261208/native_profile.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/qualification/cell_circuit_route_20261208/native_profile.rs",
+            "display_title": "qualification/cell_circuit_route_20261208/native_profile.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "        )?;\n        let mut cells = vec![self.router.cell_id().clone()];\n        cells.extend(self.branches.iter().map(|x| x.head.cell_id().clone()));\n        Ok(owner.encode_for_cells(\n            &SharedEncoderRequestV1 {\n                request_id: case.request_id.clone(),\n                generation: self.router.generation(),",
+                "matches": [
+                  {
+                    "text": "encode_for_cells",
+                    "indices": [
+                      168,
+                      184
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/qualification/head_learning_contract_20261208/native_owner_probe.rs",
+            "path": "qualification/head_learning_contract_20261208/native_owner_probe.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/qualification/head_learning_contract_20261208/native_owner_probe.rs",
+            "display_title": "qualification/head_learning_contract_20261208/native_owner_probe.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "            input_digest: canonical_shared_encoder_input_digest_v1(&features),\n            input_features_q24: features,\n        };\n        let batch = encoder.encode_for_cells(&request, std::slice::from_ref(cell))?;\n        let output = head.evaluate(&batch)?;\n        let reference: Vec<i64> =\n            serde_json::from_value(case[\"expected_action_logits_q24\"].clone())?;",
+                "matches": [
+                  {
+                    "text": "encode_for_cells",
+                    "indices": [
+                      160,
+                      176
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-neuron/src/shared_encoder_tests.rs",
+            "path": "codex-rs/hepta-neuron/src/shared_encoder_tests.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-neuron/src/shared_encoder_tests.rs",
+            "display_title": "codex-rs/hepta-neuron/src/shared_encoder_tests.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "    let cells = vec![id(\"cell:0\"), id(\"cell:1\"), id(\"cell:2\")];\n    let batch = must(owner.encode_for_cells(&request, &cells));\n    assert_eq!(owner.driver.calls, 1);",
+                "matches": [
+                  {
+                    "text": "encode_for_cells",
+                    "indices": [
+                      91,
+                      107
+                    ]
+                  }
+                ]
+              },
+              {
+                "property": "content",
+                "fragment": "    assert_eq!(\n        owner.encode_for_cells(&request, &[id(\"cell:0\")]),\n        Err(SharedEncoderError::GenerationMismatch)",
+                "matches": [
+                  {
+                    "text": "encode_for_cells",
+                    "indices": [
+                      30,
+                      46
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-neuron/src/cell_head_tests.rs",
+            "path": "codex-rs/hepta-neuron/src/cell_head_tests.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-neuron/src/cell_head_tests.rs",
+            "display_title": "codex-rs/hepta-neuron/src/cell_head_tests.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "            output_features: vec![11, 12, 13],\n        },\n    ));\n    must(owner.encode_for_cells(&request, &[id(\"cell:0\"), id(\"cell:1\")]))\n}\n\nfn head_for(cell_id: StableId) -> CellHeadV1 {",
+                "matches": [
+                  {
+                    "text": "encode_for_cells",
+                    "indices": [
+                      81,
+                      97
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-intelligence/tests/cell_circuit_route.rs",
+            "path": "codex-rs/hepta-intelligence/tests/cell_circuit_route.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-intelligence/tests/cell_circuit_route.rs",
+            "display_title": "codex-rs/hepta-intelligence/tests/cell_circuit_route.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "fn batch_for_cells(request: &str, values: Vec<i64>, cells: &[StableId]) -> SharedFeatureBatchV1 {\n    let mut owner = SharedEncoderOwnerV1::new(encoder(), generation(), TypedPort).expect(\"encoder\");\n    owner\n        .encode_for_cells(\n            &SharedEncoderRequestV1 {\n                request_id: id(request),\n                generation: generation(),",
+                "matches": [
+                  {
+                    "text": "encode_for_cells",
+                    "indices": [
+                      218,
+                      234
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "query": "run_feedback_generation_protocol",
+      "result": {
+        "results": [
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-ndu/src/feedback_generation_protocol.rs",
+            "path": "codex-rs/hepta-ndu/src/feedback_generation_protocol.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-ndu/src/feedback_generation_protocol.rs",
+            "display_title": "codex-rs/hepta-ndu/src/feedback_generation_protocol.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "/// opens a session; subsequent commands are CHOOSE, REFINED and EMITTED. Every\n/// request yields one OK or ERR line. EOF with an unfinished session fails.\n/// No command performs a model dispatch or an external operation.\npub fn run_feedback_generation_protocol(\n    mut input: impl BufRead,\n    mut output: impl Write,\n) -> io::Result<()> {",
+                "matches": [
+                  {
+                    "text": "run_feedback_generation_protocol",
+                    "indices": [
+                      231,
+                      263
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-ndu/src/bin/ndu-feedback-generation.rs",
+            "path": "codex-rs/hepta-ndu/src/bin/ndu-feedback-generation.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-ndu/src/bin/ndu-feedback-generation.rs",
+            "display_title": "codex-rs/hepta-ndu/src/bin/ndu-feedback-generation.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "//! Persistent local experiment bridge; not a production dispatch endpoint.\n\nuse std::io;\n\nfn main() -> io::Result<()> {\n    codex_hepta_ndu::run_feedback_generation_protocol(io::stdin().lock(), io::stdout().lock())\n}",
+                "matches": [
+                  {
+                    "text": "run_feedback_generation_protocol",
+                    "indices": [
+                      142,
+                      174
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-ndu/src/lib.rs",
+            "path": "codex-rs/hepta-ndu/src/lib.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-ndu/src/lib.rs",
+            "display_title": "codex-rs/hepta-ndu/src/lib.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "pub use feedback_generation::FeedbackGenerationSessionV1;\npub use feedback_generation::FeedbackPhaseV1;\npub use feedback_generation::FeedbackSnapshotV1;\npub use feedback_generation_protocol::run_feedback_generation_protocol;\npub use fixed::mul_q32_ties_even;\npub use generation_rollout::GENERATION_ROLLOUT_MAX_BYTES;\npub use generation_rollout::GenerationRolloutError;",
+                "matches": [
+                  {
+                    "text": "run_feedback_generation_protocol",
+                    "indices": [
+                      191,
+                      223
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-ndu/src/feedback_generation_tests.rs",
+            "path": "codex-rs/hepta-ndu/src/feedback_generation_tests.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-ndu/src/feedback_generation_tests.rs",
+            "display_title": "codex-rs/hepta-ndu/src/feedback_generation_tests.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "use super::*;\nuse crate::run_feedback_generation_protocol;\n",
+                "matches": [
+                  {
+                    "text": "run_feedback_generation_protocol",
+                    "indices": [
+                      25,
+                      57
+                    ]
+                  }
+                ]
+              },
+              {
+                "property": "content",
+                "fragment": "    let mut output = Vec::new();\n    run_feedback_generation_protocol(Cursor::new(input), &mut output)?;\n    assert_eq!(",
+                "matches": [
+                  {
+                    "text": "run_feedback_generation_protocol",
+                    "indices": [
+                      37,
+                      69
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "query": "propose_agentd_plasticity_v1",
+      "result": {
+        "results": [
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-agentd/src/plasticity_host.rs",
+            "path": "codex-rs/hepta-agentd/src/plasticity_host.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-agentd/src/plasticity_host.rs",
+            "display_title": "codex-rs/hepta-agentd/src/plasticity_host.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "/// Actual Agentd host callsite. It recomputes owner-store frontiers immediately\n/// before the product adapter runs, so a stale Observer signature cannot be\n/// transplanted across artifact/ledger changes.\npub fn propose_agentd_plasticity_v1(\n    mut request: ParameterPlasticityProductRequestV1,\n    artifacts: &ArtifactRegistry,\n    ledger: &DurableLedger,",
+                "matches": [
+                  {
+                    "text": "propose_agentd_plasticity_v1",
+                    "indices": [
+                      214,
+                      242
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-agentd/src/lib.rs",
+            "path": "codex-rs/hepta-agentd/src/lib.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-agentd/src/lib.rs",
+            "display_title": "codex-rs/hepta-agentd/src/lib.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "pub use plasticity_host::PlasticityOwnerEvidenceResolverV1;\npub use plasticity_host::VerifiedPlasticityOwnerEvidenceV1;\npub use plasticity_host::bootstrap_agentd_plasticity_writer_v1;\npub use plasticity_host::propose_agentd_plasticity_v1;\npub use plasticity_host::reopen_agentd_plasticity_writer_v1;\npub use plasticity_host::resolve_agentd_plasticity_admission_v1;\npub use plasticity_host::resolve_agentd_plasticity_owner_evidence_set_v1;",
+                "matches": [
+                  {
+                    "text": "propose_agentd_plasticity_v1",
+                    "indices": [
+                      209,
+                      237
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/docs/modules/learning.plasticity/OPERATIONS.md",
+            "path": "docs/modules/learning.plasticity/OPERATIONS.md",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/docs/modules/learning.plasticity/OPERATIONS.md",
+            "display_title": "docs/modules/learning.plasticity/OPERATIONS.md",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "The product-workspace adapter entrypoint is\n`codex-rs/hepta-intelligence::propose_authenticated_parameter_plasticity_v1`.\nIt can construct and persist a proposal only. It has no selection, training,\ninstallation, runtime-topology, promotion or release authority. `codex-rs/hepta-agentd::propose_agentd_plasticity_v1` is now called by the long-lived\n`PlasticityRuntimeOwnerV1` supervised from the real Agentd `runtime.rs` task set. The state-held `AgentdLearningPlasticityProducerV1` is the named non-test producer for both parameter and topology submissions; it owns only the bounded handle. The owner recomputes the current artifact and durable learning-ledger frontiers\nand requires context-bound owner evidence for dataset, update-rule, modulator,\nmodulator-broadcast, eligibility, mutation-policy and per-parameter signals before",
+                "matches": [
+                  {
+                    "text": "propose_agentd_plasticity_v1",
+                    "indices": [
+                      287,
+                      315
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-agentd/src/plasticity_runtime.rs",
+            "path": "codex-rs/hepta-agentd/src/plasticity_runtime.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-agentd/src/plasticity_runtime.rs",
+            "display_title": "codex-rs/hepta-agentd/src/plasticity_runtime.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "use crate::PlasticityOwnerEvidenceResolverV1;\nuse crate::propose_agentd_plasticity_v1;\nuse crate::propose_agentd_topology_plasticity_v1;",
+                "matches": [
+                  {
+                    "text": "propose_agentd_plasticity_v1",
+                    "indices": [
+                      57,
+                      85
+                    ]
+                  }
+                ]
+              },
+              {
+                "property": "content",
+                "fragment": "                    }\n                    let result = propose_agentd_plasticity_v1(\n                        *request,",
+                "matches": [
+                  {
+                    "text": "propose_agentd_plasticity_v1",
+                    "indices": [
+                      55,
+                      83
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/qualification/module-execution-dossiers/detail/learning.plasticity.md",
+            "path": "qualification/module-execution-dossiers/detail/learning.plasticity.md",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/qualification/module-execution-dossiers/detail/learning.plasticity.md",
+            "display_title": "qualification/module-execution-dossiers/detail/learning.plasticity.md",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "## 8. Current native implementation\n\n- **Implemented entrypoints:** `propose_v2` in [codex-rs/hepta-plasticity/src/parameter_v2.rs](../../../codex-rs/hepta-plasticity/src/parameter_v2.rs); `verify_parameter_proposal_v2` in [codex-rs/hepta-plasticity/src/parameter_v2.rs](../../../codex-rs/hepta-plasticity/src/parameter_v2.rs); `generate_parameter_candidates_v3` in [codex-rs/hepta-plasticity/src/generator_v3.rs](../../../codex-rs/hepta-plasticity/src/generator_v3.rs); `verify_generated_parameter_candidates_v3` in [codex-rs/hepta-plasticity/src/generator_v3.rs](../../../codex-rs/hepta-plasticity/src/generator_v3.rs); `propose_topology_v2` in [codex-rs/hepta-plasticity/src/topology_v2.rs](../../../codex-rs/hepta-plasticity/src/topology_v2.rs); `verify_topology_proposal_v2` in [codex-rs/hepta-plasticity/src/topology_v2.rs](../../../codex-rs/hepta-plasticity/src/topology_v2.rs); `DurableProposalRegistry` in [codex-rs/hepta-plasticity/src/durable_registry.rs](../../../codex-rs/hepta-plasticity/src/durable_registry.rs).\n- **Governed parameter composition:** `verify_parameter_mutation_policy_v1` and `generate_parameter_candidates_v3` in the plasticity core; the typed parameter projection binds the non-zero semantic digest of the canonical `control.engineering`-owned `MutationGrammarManifestV1`. `propose_authenticated_parameter_plasticity_v1` and `AnchoredPlasticityWriterV1` live in [codex-rs/hepta-intelligence/src/plasticity_product.rs](../../../codex-rs/hepta-intelligence/src/plasticity_product.rs); the adapter durably records an independently signed `NoAdmissibleUpdate` disposition when only no-change survives. `PlasticityRuntimeOwnerV1` in Agentd calls `propose_agentd_plasticity_v1` under the current daemon generation/readiness fence.\n- **Governed topology composition:** `admit_governed_topology_v1`, `DurableTopologyProposalRegistryV1` and `StructuralCanaryControllerV1` in the plasticity core; `propose_authenticated_topology_plasticity_v1` in `codex-rs/hepta-intelligence/src/topology_product.rs`; `observe_authenticated_structural_canary_v1` in `codex-rs/hepta-intelligence/src/topology_canary_product.rs`; and `propose_agentd_topology_plasticity_v1` plus the topology anchor/fence store in Agentd.\n- **State and recovery:** `DurableProposalRegistry` owns bounded, locked, generation/fence-scoped checksum-chain frames. The adapter writer allows unanchored open only for a brand-new zero-length registry; acknowledged history reopens through an external anchor and a failed external anchor commit poisons the writer. Agentd parameter/topology host anchors use the shared append-only `AdaptiveAnchorJournalV1`: complete corrupt frames fail closed, only incomplete crash tails are repaired, and explicit rollover/resume preserves monotonic generation fences. Registry resume is separately restricted to zero complete frames; header-only/incomplete-first-frame state may recover, while any complete unacknowledged proposal frame is preserved and rejected for explicit reconciliation.\n- **Evidence boundary:** the adapter uses the existing `LearningEvidenceVerifierV1` and signed evaluation path for trust-root, signature, expiry, revocation, role and controller-separation checks. Agentd owner-evidence queries bind the live ArtifactRegistry/DurableLedger heads and exact per-signal numeric values. `ConcretePlasticityOwnerEvidenceResolverV1` verifies DatasetSnapshotReceiptV3 and eligible Policy artifacts against those live heads. `PlasticityDynamicOwnerEvidenceResolverV1` verifies the NDU modulator projection, immutable broadcast-policy binding, anchored neuron eligibility and exact per-parameter numeric signal values; stale/unavailable/rolled-back/wrong-owner inputs fail closed rather than falling back to opaque digests.",
+                "matches": [
+                  {
+                    "text": "propose_agentd_plasticity_v1",
+                    "indices": [
+                      1676,
+                      1704
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/docs/modules/learning.plasticity/IMPLEMENTATION_MAP.json",
+            "path": "docs/modules/learning.plasticity/IMPLEMENTATION_MAP.json",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/430f7da79585611adc14e192c1c349aa822f37ee/docs/modules/learning.plasticity/IMPLEMENTATION_MAP.json",
+            "display_title": "docs/modules/learning.plasticity/IMPLEMENTATION_MAP.json",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "    },\n    {\n      \"operation\": \"agentd_parameter_host\",\n      \"nativeSymbol\": \"propose_agentd_plasticity_v1\",\n      \"sourcePath\": \"codex-rs/hepta-agentd/src/plasticity_host.rs\",\n      \"state\": \"host_entrypoint_called_by_long_lived_agentd_owner_with_real_append_ack_crash_registry_only_rollback_rejection_not_target_host_qualified\",\n      \"authority\": \"proposal_registry_only\",",
+                "matches": [
+                  {
+                    "text": "propose_agentd_plasticity_v1",
+                    "indices": [
+                      80,
+                      108
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "search_semantics": "Discovery only. Search completeness and absence of other implementations are not proved.",
+  "identity_check": {
+    "all_true": true,
+    "full_files": 30,
+    "total_bytes": 481172,
+    "total_lines": 12872
+  }
+}

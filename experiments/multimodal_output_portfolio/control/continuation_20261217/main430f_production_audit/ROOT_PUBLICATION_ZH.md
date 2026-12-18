@@ -1,0 +1,9 @@
+# ROOT：固定 main430f 生产接线审计的发布范围
+
+固定 main430f 的30件全文、481172 B /12872行审计与原始账本保存在此；不宣称全仓语义审计完成。
+当前研究分支 shared_encoder 前像29d818857df1f4f72353a828664d04797efdc62c不同于main，不能整份覆盖；stem前像624e4fcbd86d3d0b6604015db547d0a416b3afa9相同。
+两处注释已有适配研究前像的精确patch，尚未应用或格式化。完整main候选源以.rs.txt作为原字节审计数据保全；原DELIVERY源路径在本目录多.txt后缀。
+真实provider→独立Observer→owner入口存在；当前native入口为文本。SharedEncoder可返回既有Q24特征，一次driver调用不证明新物理forward。MultimodalStem是特征融合，MP1接外部action values/摘要，均不能替代真实媒体encoder/decoder。
+paired moments、covariance、零噪声递推和credit校验有真实实现；实际joint law、完整随机NDU与生产模型接线仍以其各自证据验收。
+研究分支已实现的observed-fit、内存观测和private terminal V2不因固定main未含它们而被写成不存在。
+较早owner/cache门已真实失败且原ZIP可读；具体错误、源身份与有限资源另由对应失败原件报告。此固定main静审不冒称这两次工程测试通过。
