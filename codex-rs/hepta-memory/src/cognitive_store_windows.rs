@@ -21,6 +21,7 @@ use codex_utils_path::replace_private_state_child;
 use super::COGNITIVE_ACTIVE_DB_POINTER;
 use super::COGNITIVE_DB_FILENAME;
 use super::COGNITIVE_RECOVERED_DB_PREFIX;
+use super::COGNITIVE_STORE_LOCK_FILENAME;
 use super::CognitiveStoreError;
 use super::Read;
 use super::unavailable;
@@ -91,6 +92,20 @@ fn private_directory_error(path: &Path, error: io::Error) -> CognitiveStoreError
         }
     }
     unavailable(error)
+}
+
+// Validate the lock through the existing private directory and retain that
+// directory's no-delete-sharing handle for the lifetime of the store fence.
+// Existing lock identity or permissions are never repaired.
+pub(super) fn open_lock_file(root: &Path) -> Result<(fs::File, fs::File), CognitiveStoreError> {
+    let directory = open_existing_private_state_directory(root).map_err(unavailable)?;
+    let file = open_private_state_child(
+        &directory,
+        COGNITIVE_STORE_LOCK_FILENAME,
+        PrivateFileAccess::Create,
+    )
+    .map_err(unavailable)?;
+    Ok((file, directory))
 }
 
 // This is ordinary initialization before the first SQLite pathname open, not

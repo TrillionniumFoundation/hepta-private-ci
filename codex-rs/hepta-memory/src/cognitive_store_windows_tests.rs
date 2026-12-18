@@ -90,3 +90,61 @@ fn active_pointer_publication_replaces_private_file_and_resolves_each_generation
     }
     Ok(())
 }
+
+#[test]
+fn store_lock_rejects_hardlinks_without_mutating_existing_bytes()
+-> Result<(), Box<dyn std::error::Error>> {
+    let temporary = tempfile::tempdir()?;
+    let root = temporary.path().join("private-memory");
+    let directory = create_private_state_directory(&root)?;
+    let root = root.canonicalize()?;
+    let lock_name = super::super::COGNITIVE_STORE_LOCK_FILENAME;
+    let lock_path = root.join(lock_name);
+    let alias = root.join("lock-alias");
+    let mut lock = create_private_state_child(&directory, lock_name)?;
+    lock.write_all(b"original lock bytes")?;
+    drop(lock);
+    drop(directory);
+    std::fs::hard_link(&lock_path, &alias)?;
+
+    assert!(super::super::CognitiveStoreOpenGuard::acquire_shared(&root).is_err());
+    assert!(super::super::CognitiveStoreOpenGuard::acquire_exclusive(&root).is_err());
+    assert_eq!(std::fs::read(&lock_path)?, b"original lock bytes");
+    assert_eq!(std::fs::read(&alias)?, b"original lock bytes");
+
+    std::fs::remove_file(&alias)?;
+    let shared = super::super::CognitiveStoreOpenGuard::acquire_shared(&root)?;
+    drop(shared);
+    assert_eq!(std::fs::read(&lock_path)?, b"original lock bytes");
+    Ok(())
+}
+
+#[test]
+fn store_lock_keeps_shared_exclusive_fences_and_pins_the_private_root()
+-> Result<(), Box<dyn std::error::Error>> {
+    let temporary = tempfile::tempdir()?;
+    let root = temporary.path().join("private-memory");
+    let directory = create_private_state_directory(&root)?;
+    let root = root.canonicalize()?;
+    drop(directory);
+    let moved = root.with_file_name("moved-memory");
+
+    let first = super::super::CognitiveStoreOpenGuard::acquire_shared(&root)?;
+    let second = super::super::CognitiveStoreOpenGuard::acquire_shared(&root)?;
+    assert!(super::super::CognitiveStoreOpenGuard::acquire_exclusive(&root).is_err());
+    assert!(std::fs::rename(&root, &moved).is_err());
+    drop(first);
+    assert!(super::super::CognitiveStoreOpenGuard::acquire_exclusive(&root).is_err());
+    drop(second);
+
+    let exclusive = super::super::CognitiveStoreOpenGuard::acquire_exclusive(&root)?;
+    assert!(super::super::CognitiveStoreOpenGuard::acquire_shared(&root).is_err());
+    assert!(super::super::CognitiveStoreOpenGuard::acquire_exclusive(&root).is_err());
+    assert!(std::fs::rename(&root, &moved).is_err());
+    drop(exclusive);
+
+    std::fs::rename(&root, &moved)?;
+    let shared = super::super::CognitiveStoreOpenGuard::acquire_shared(&moved)?;
+    drop(shared);
+    Ok(())
+}
