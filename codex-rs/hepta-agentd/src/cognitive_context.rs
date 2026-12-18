@@ -523,12 +523,11 @@ async fn current_ranker_policy_digest(
     };
     let ranker = Arc::clone(ranker);
     let owner = owner.clone();
-    let digest = tokio::task::spawn_blocking(move || {
-        ranker.current_policy_digest(&owner, body_generation)
-    })
-    .await
-    .map_err(|_| CognitiveContextError::RankerUnavailable)?
-    .map_err(|_| CognitiveContextError::RankerUnavailable)?;
+    let digest =
+        tokio::task::spawn_blocking(move || ranker.current_policy_digest(&owner, body_generation))
+            .await
+            .map_err(|_| CognitiveContextError::RankerUnavailable)?
+            .map_err(|_| CognitiveContextError::RankerUnavailable)?;
     Ok(Some(digest))
 }
 
