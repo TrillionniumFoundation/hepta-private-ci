@@ -1,10 +1,10 @@
 {
-  "schema": "hepta.ndu.active-execution-status.v3",
-  "observed_at_utc": "2026-12-18 12:27:08 UTC",
-  "observed_at_user_time": "2026-12-18T07:27:08-05:00",
+  "schema": "hepta.ndu.active-execution-status.v4",
+  "observed_at_utc": "2026-12-18 14:02:25 UTC",
+  "observed_at_user_time": "2026-12-18T09:02:25-05:00",
   "status": "active_research_and_implementation",
   "branch": "research/ndu-recursive-multistep-20261218-81f0",
-  "evidence_head": "19cae8d10853597f728bbef9cb93b34ade9050e0",
+  "evidence_head": "5d21f6f21744e35a224aac1c5003ef3ffbc58a78",
   "audit": {
     "main_snapshot": "1c9bba2f4add855f5f47bde99d340bad3b7ab731",
     "tracked_blobs": 12594,
@@ -135,7 +135,44 @@
     "model_calls": 0,
     "ndu_executed": false,
     "native_mlp": false,
-    "real_generator_connected": false
+    "real_generator_connected": false,
+    "real_owner_fixed_path": {
+      "source": "40c9d14ae846e570b58bc878b8155509243b958f",
+      "full_evidence_commit": "20ef74d94889af9c9f510e92080a4e108735392d",
+      "job_id": "1a28945b165-774e-5633",
+      "exit_code": 0,
+      "native_ids": [
+        1,
+        2,
+        0
+      ],
+      "owner_revisions": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "batch_nfe": 16,
+      "sample_nfe": 128,
+      "linear_mac": 8782872576,
+      "outputs_identical_to_existing_continuation": true,
+      "weights_bound": 75,
+      "additional_zero_work_rejections": 2,
+      "complete_original_records": 35,
+      "learned_scores_used": false
+    },
+    "learned_plan_semantics": {
+      "source": "6f72590087786009ac1f14387076b0d92b0e28b6",
+      "actual_commit": "5d21f6f21744e35a224aac1c5003ef3ffbc58a78",
+      "groups_passed": 4,
+      "groups_total": 4,
+      "plan_cases": 16,
+      "native_calls": 0,
+      "model_calls": 0,
+      "fitted_policy_evaluations": 0,
+      "live_owner_calls": 0,
+      "actual_learned_integration": "concrete_runner_and_request_in_preparation"
+    }
   },
   "equal_nfe_integrators": {
     "source": "63c8b045b4478c9899cd1198a450214af02670c4",
@@ -200,7 +237,21 @@
       "independent_asset_mount_interface_available": false,
       "scientific_allocation_completed": false,
       "normal_interface_evidence_commit": "af9c6f4",
-      "fallback": "Existing pinned desktop CPU environment; no quota/account/permission changes."
+      "fallback": "Existing pinned desktop CPU environment; no quota/account/permission changes.",
+      "shared_noise_attempt": {
+        "observed_at": "2026-12-18T13:20:56.526Z",
+        "job_id": "1a289501169-774e-56c3",
+        "exit_code": 2,
+        "blockers": [
+          "NO_READY_ACCOUNT",
+          "ACCOUNT_OR_REQUEST_BUSY"
+        ],
+        "scientific_dispatch": false,
+        "inspect_job_id": "1a289575020-774e-571e",
+        "inspect_result": "REQUEST_NOT_FOUND",
+        "complete_evidence_and_cpu_protocol_commit": "a79c07591af6ae6606e9ff31c476e10689abde38",
+        "actual_fallback": "one identical-science primary CPU execution"
+      }
     },
     "kaggle": {
       "observed_at": "2026-12-18T10:43:06.735576Z",
@@ -229,30 +280,32 @@
     "head": "4036f0d5180eaf57884d40eee1400f433275f3e4",
     "main_update_verified": "Seven reviewed PR blobs unchanged; three incoming main blobs disjoint and exact.",
     "required_checks_bypassed": false,
-    "observed_at_utc": "2026-12-18 12:19:54 UTC",
+    "observed_at_utc": "2026-12-18 13:50:01 UTC",
     "check_runs": {
-      "observed_at": "2026-12-18 12:19:54 UTC",
-      "total": 44,
-      "retrieved": 44,
+      "observed_at": "2026-12-18 13:50:01 UTC",
+      "total": 48,
+      "retrieved": 48,
       "counts": {
-        "skipped": 4,
+        "success": 20,
+        "skipped": 5,
         "neutral": 1,
-        "queued": 30,
-        "success": 8,
-        "in_progress": 1
+        "queued": 7,
+        "in_progress": 15,
+        "failure": 0
       }
     },
     "mergeable": true,
     "mergeable_state": "blocked"
   },
   "remaining": [
-    "Fix and execute real continuation manifest-schema contract, preserving the actual two-call failure",
-    "Fit observable-state NDU policy on old development contents and evaluate frozen policy on new contents",
-    "Calibrate unknown conditional joint law and real terminal quality",
+    "Complete sealed new8 quality evaluation and preserve every registered comparison",
+    "Obtain and validate a real adaptive policy benefit under the fixed global objective; current fitted policy is constant FINISH throughout its feature domain",
+    "Identify and calibrate unknown conditional joint laws and real terminal quality, including general correlated events",
     "Cross-process budget persistence, crash recovery and asynchronous cancellation semantics",
     "Complete text/audio/image/video deliverable decoder chains and joint quality/synchronization",
     "Joint encoder/neuron/generator/controller training under one specified objective",
-    "HIA real-owner decision integration, numerical/tensor/device execution and end-to-end measured costs",
+    "Execute learned-policy native/owner integration, and implement numerical/tensor/device execution with end-to-end measured costs",
+    "Complete independent finite-tree budget-potential reference and then evaluate learning benefit",
     "Required CI completion and protected merge"
   ],
   "work_mode": {
@@ -349,7 +402,7 @@
     "independent_v2": {
       "request_freeze": "19cae8d10853597f728bbef9cb93b34ade9050e0",
       "job_id": "1a289187f51-774e-5415",
-      "status": "reported_science_failed_originals_being_retrieved",
+      "status": "science_failed_complete_originals_retained",
       "exit_code": 4,
       "reason": "Old checkpoint manifest has top-level state_sha256; frozen runner incorrectly accessed a nested metadata field.",
       "entered_batch_nfe": 2,
@@ -359,10 +412,21 @@
       "owner_failed_no_refund": true,
       "independent_audit_started": false
     },
-    "repair_status": "New source revision and pre-model schema admission in preparation; original frozen source/result remain unchanged."
+    "repair_status": "schema_v2_actual_completed_with_pre_model_manifest_admission",
+    "schema_v2": {
+      "complete": true,
+      "evidence_commit": "112e88ab52893752d3e1df343d6f745b3a8613ad",
+      "job_id": "1a2892cd693-774e-54f8",
+      "exit_code": 0,
+      "batch_nfe": 16,
+      "sample_nfe": 128,
+      "linear_mac": 8782872576,
+      "one_owner": true,
+      "old_unknown_and_two_call_failure_preserved": true
+    }
   },
   "new_content": {
-    "status": "acquired_and_validated_no_generation",
+    "status": "encoder_and_generation_actual_complete_decisions_sealed_quality_pending",
     "source_freeze": "523a9aaf74a2dc44f852559ed85ea5bf31b3d5f3",
     "job_id": "1a2890d1365-774e-538a",
     "exit_code": 0,
@@ -374,16 +438,67 @@
     "new_preprocessed_unique": 8,
     "old_exact_content_collisions": 0,
     "official_preprocess_ast_sha256": "420aeba328cbec4cdd5af496e9b910058aa7fd753a79cfc6a170431f20ff262d",
-    "model_weights_loaded": false,
-    "model_forward_calls": 0,
     "planned_generation_batch_nfe": 624,
     "planned_generation_sample_nfe": 4992,
-    "plan_frozen_before_new_quality": false,
-    "scope": "Heterogeneous new-to-this-study images, not iid natural photos or pretraining-disjoint content."
+    "plan_frozen_before_new_quality": true,
+    "scope": "Heterogeneous new-to-this-study images, not iid natural photos or pretraining-disjoint content.",
+    "acquisition_only": {
+      "model_weights_loaded": false,
+      "model_forward_calls": 0
+    },
+    "encoder": {
+      "job_id": "1a28934845c-774e-5559",
+      "complete": true,
+      "source_and_originals_commit": "0a44c3733d52f0d5a19c39ba6558fb530f0fc6af",
+      "clip_batch_forwards": 1,
+      "encoder_batch_forwards": 1,
+      "batch_size": 8,
+      "linear_mac": 648341225472,
+      "body_wall_seconds": 70.887502752,
+      "body_cpu_seconds": 64.787410495,
+      "peak_rss_bytes": 1943900160,
+      "original_archive_sha256": "e67c4bb88fbfac3ea839a34be7ad9881a09cc10a45d944ee33d0bdb6719783ec"
+    },
+    "generation": {
+      "source": "7581f7a786372f26543de45f2ebab39d6fad2f9b",
+      "job_id": "1a28948908e-774e-5650",
+      "complete": true,
+      "exit_code": 0,
+      "batch_nfe": 624,
+      "sample_nfe": 4992,
+      "linear_mac": 342532030464,
+      "quality_read": false,
+      "policy_executed": false,
+      "files": 115,
+      "archive_members": 127,
+      "archive_bytes": 17598687,
+      "archive_git_blob": "56b4c1bfa1e2d4594b0e7904c78ef8cb514188fc",
+      "archive_sha256": "81e7ed4d802a1199674d2740d5e68a70babcc5b152183cb8d2abec124734b680",
+      "archive_publication": "66bcfd6934935649ec124ea6735363c81863d0d4",
+      "local_full_archive_hash": "verified_by_normal_git_retrieval",
+      "local_all_member_byte_admission": "complete",
+      "local_verification_blob": "6fbc15d5e80d6e475fa6c7320fe77f2712d8af62"
+    },
+    "known_encoder_plus_generation_mac": 990873255936,
+    "reader": {
+      "source": "dfbf1af441233f937dd6dd706bccaa520d7f68a7",
+      "decision_artifacts": "c812aa29ed854385ef312c18a8a6ba2d3dc32e5c",
+      "decision_seal_commit": "1a7cc77d2b25965679b75810f8c0407815676674",
+      "decision_seal_sha256": "7c0a5f02a80710bb18b900932267715e0ebe2b1736487aac41bf711d3098db05",
+      "phase_a_complete": true,
+      "decisions": 144,
+      "finish0": 144,
+      "files_read": 37,
+      "quality_files_read": 0,
+      "model_calls": 0,
+      "phase_b": "authorized_once_after_full_member_and_source_binding_admission",
+      "planned_phase_b_checks": 733
+    }
   },
   "real_state_policy_learning": {
-    "status": "source_and_derivation_preparation_no_fit",
+    "status": "actual_fit_and_independent_audit_complete_constant_policy",
     "development_contents": 8,
+    "independent_development_batches": 1,
     "holdout_contents": 8,
     "controller_unit": "whole batch of eight",
     "nodes": [
@@ -391,21 +506,52 @@
       1,
       7
     ],
-    "planned_fixed_ridge_heads": 5,
-    "planned_alpha": 0.5,
-    "planned_initial_eta": [
+    "source": "332827767c17728f56744cb43878928b7d6bb3a9",
+    "actual_commit": "b435391630a2216200fde8a7d5973a804e20a35b",
+    "policy_freeze": "95a5dde9715957e275ef58dea984a33b2132ec99",
+    "policy_sha256": "fabca726ff6ebeec06a38b5260e038e107d0e8d9c3640bf27f1f8bc74c7ac274",
+    "coefficient_sha256": "a0516ad2de34fcabdab133597c8c6a733cdf32db017075b8feeb4c44ceb6bc16",
+    "linear_solves": 2,
+    "heads": 5,
+    "coefficients": 60,
+    "rank": 12,
+    "ridge": 0.001,
+    "alpha": 0.5,
+    "initial_eta": [
       0,
       0.125,
       1,
       2
     ],
-    "planned_budget": [
+    "budget": [
       2,
       4,
       16
     ],
+    "audit_passed": 4840,
+    "audit_total": 4840,
+    "max_decimal_error": 2.2193e-16,
+    "root_decisions": 144,
+    "root_finish0": 144,
+    "child_decisions": 768,
+    "child_finish1": 768,
+    "ce_comparisons": 48,
+    "adaptive_gain_observed": false,
+    "encoder_or_backbone_updates": 0,
     "future_quality_available_before_rule_freeze": false,
-    "all_constant_baselines_retained": true
+    "all_constant_baselines_retained": true,
+    "whole_domain_dominance": {
+      "source": "4025fbf3f5da545f9715fa29a84ee2d513bbaa2b",
+      "actual_commit": "d7d831930bc681364656f7b2385a9d79f9c09bb1",
+      "exact_fraction": true,
+      "lower_margins": [
+        0.009175489411233403,
+        0.00917548941123346,
+        0.015184707694937084
+      ],
+      "float_envelope_max": 2.5819619518671283e-12,
+      "actual_unknown_quality_optimality_claim": false
+    }
   },
   "media_asset_inventory": {
     "actual_commit": "1f3bb0c39d38372d5db10408da483a5927888515",
@@ -428,7 +574,42 @@
     "max_bytes": 512000,
     "original_archive_exact_path_allowlist": true,
     "evidence_commit": "c56d38cd4529d8afd31f6a90ca6c98b57411e0e9",
-    "critic_uses_lossless_gzip": true
+    "critic_uses_lossless_gzip": true,
+    "scope": "Historical check applies only to its stated four changed files; later archive paths have exact allowlist entries, not an asserted fresh complete gate pass."
+  },
+  "shared_noise_rank_one": {
+    "status": "actual_completed",
+    "source": "ef4d85340ea60b8ecbc8fc2e05ef7859b2c65487",
+    "actual_commit": "3cc41640c2d7c1e0fe031d5dfd6d145852bc0ae5",
+    "passed": 315,
+    "total": 315,
+    "mpmath_digits": 70,
+    "max_float_error": 2.6587357509927734e-15,
+    "max_mass_error": "2.2007111297364676e-67",
+    "wall_seconds": 11.757241472,
+    "cpu_seconds": 10.932194,
+    "peak_rss_bytes": 25763840,
+    "portfolio_rows": 36,
+    "model_calls": 0,
+    "learned_parameters": 0,
+    "scope": "Positive proportional one-dimensional common Brownian noise; includes all tied resets and physical fees. No general multidimensional correlated law or real-generator identification."
+  },
+  "budget_potential": {
+    "status": "proof_peer_review_and_core_ast_complete_reference_preparation",
+    "source": "807b77b22b0306e2993538f92f465675139042c5",
+    "core_sha256": "86384942eb35bae6b2f8236847c562289ba984332972d0e150f6de614c9e2a95",
+    "peer_blob": "b3cf6f1e5ca1e0fb297db78dd4ad85960d3461cb",
+    "pathwise_identity": "R_tilde=R+P(B0), P(B)=lambda*B+L",
+    "continuation_gain": "D*exp(-eta*r_tilde)<=D<=1",
+    "strict_contraction_requires": "uniform D<=beta<1 on every unknown continuation",
+    "planned_profiles": 240,
+    "planned_records": 2892,
+    "numerical_execution": false,
+    "old_policy_order_changed": false
+  },
+  "frontier_reconciliation": {
+    "head": "88e968f19ef0b35e3acd12ad4e4b4cd619624446",
+    "report": "FRONTIER_RECONCILIATION_20261218_ZH.md",
+    "python_results_substitute_for_rust_checks": false
   }
 }
-
