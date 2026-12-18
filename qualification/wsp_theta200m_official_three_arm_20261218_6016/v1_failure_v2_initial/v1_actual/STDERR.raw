@@ -1,0 +1,14 @@
+D-Bus property CPUAccounting is deprecated, ignoring assignment: CPUAccounting=yes
+Running as unit: hepta-theta200m-three-arm-20261218-v1.service; invocation ID: bafa5ae9e579449ba24d0ef71789a58c
+Exception ignored while calling deallocator <function _MultiProcessingDataLoaderIter.__del__ at 0x7f92723043b0>:
+Traceback (most recent call last):
+  File "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/torch/utils/data/dataloader.py", line 1704, in __del__
+    self._shutdown_workers()
+  File "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/torch/utils/data/dataloader.py", line 1621, in _shutdown_workers
+    if not self._shutdown:
+AttributeError: '_MultiProcessingDataLoaderIter' object has no attribute '_shutdown'
+          Finished with result: exit-code
+Main processes terminated with: code=exited, status=1/FAILURE
+               Service runtime: 13.911s
+             CPU time consumed: 11.155s
+                   Memory peak: 4.2G (swap: 0B)
