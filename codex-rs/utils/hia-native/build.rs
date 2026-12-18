@@ -2,6 +2,9 @@ include!("../../../hia/cargo_build.rs");
 include!("../../../hia/cargo_fd_build.rs");
 
 fn main() {
+    if std::env::var_os("CARGO_FEATURE_NEURON_TEMPORAL_CREDIT").is_some() {
+        link_native("neuron_temporal_credit");
+    }
     if std::env::var_os("CARGO_FEATURE_ARTIFACT_REGISTRY_DECISION").is_some() {
         link_native("artifact_registry_decision");
     }

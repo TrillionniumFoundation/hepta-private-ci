@@ -620,6 +620,7 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                           "test_fd_transfer_build.py", "test_supervisor_restart_abi.py",
                           "test_agent_run_deadline_abi.py",
                           "test_neuron_plasticity_abi.py",
+                          "test_neuron_temporal_credit_abi.py",
                           "test_agent_run_transition_abi.py",
                           "test_ndu_fixed_abi.py", "test_automation_interval_math_abi.py",
                           "test_learning_ledger_event_abi.py",

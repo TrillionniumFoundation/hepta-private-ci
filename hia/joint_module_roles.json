@@ -1882,7 +1882,7 @@
       "production_link_sites": [
         "codex-rs/utils/hia-native/build.rs"
       ],
-      "production_entry": "accumulate_plasticity: bounded per-sample eligibility accumulation and mean, canonical validated parameter-group dot products, two-stage ties-even Q24 multiplication, group clipping and toward-zero global L1 projection. Existing host owns validation order, identities, all digests and DENY_ALL authority; temporal-credit and real-time-credit are not migrated.",
+      "production_entry": "accumulate_plasticity: bounded per-sample eligibility accumulation and mean, canonical validated parameter-group dot products, two-stage ties-even Q24 multiplication, group clipping and toward-zero global L1 projection. Existing host owns validation order, identities, all digests and DENY_ALL authority; Temporal-credit uses the independent neuron_temporal_credit module; real-time-credit retains shared Rust arithmetic.",
       "consumer_packages": [
         {
           "package": "codex-hepta-neuron",
@@ -1941,6 +1941,42 @@
       "source_git_blob": "68692b48582936c306b972e7a23efc4785eb0e88",
       "source_sha256": "94bfb734fe4ecfcbf6dd1fa91db2f6f03880913efac0d89ca314e13c6c1b890c",
       "authored_from_revision": "669d503e4e398e62c90b3e594e25d625134ffbc5"
+    },
+    {
+      "module": "neuron_temporal_credit",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/neuron_temporal_credit.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "accumulate_temporal_credit_q24 and its frozen wrapper: complete lag power, four arm group projections, ties-even Q24 chain, feedback accumulation and final group/global projection. Rust retains original validation/error order, identities, canonical sorting, visibility counts, both digests and DENY_ALL. Actual signed ObjectiveStart -> objective_frozen_credit::propose caller requires the opt-in frozen-credit-preview Agentd feature. Default Agentd rejects supplied preview batches. This migration adds no owner attestation, writer, persistence, authorization or adoption. real_time_credit remains on the original Rust computation.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-neuron",
+          "path": "codex-rs/hepta-neuron",
+          "link_feature": "neuron-temporal-credit"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-neuron",
+              "path": "codex-rs/hepta-neuron"
+            }
+          ],
+          "link_feature": "neuron-temporal-credit"
+        }
+      ],
+      "raw_abi_gate": "test_neuron_temporal_credit_abi.py",
+      "source_revision": null,
+      "source_git_blob": "0f42fbbfe73c2e130c260b6089d79156e9138629",
+      "source_sha256": "9893a6324ab5c0f5ee5bda9716d9c186f6229ccb9790e56e6a36977f684257cb",
+      "authored_from_revision": "08971a8fabcf457be5ff2ec0da2d570f1b0ebf6b",
+      "abi_contract": "hia/neuron_temporal_credit.contract.json"
     }
   ],
   "platform_components": [

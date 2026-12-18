@@ -264,3 +264,8 @@ pub use neuron_plasticity::neuron_plasticity;
 mod artifact_registry_decision;
 #[cfg(feature = "artifact-registry-decision")]
 pub use artifact_registry_decision::artifact_registry_decision;
+
+#[cfg(feature = "neuron-temporal-credit")]
+mod neuron_temporal_credit;
+#[cfg(feature = "neuron-temporal-credit")]
+pub use neuron_temporal_credit::neuron_temporal_credit;

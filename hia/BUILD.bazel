@@ -79,3 +79,12 @@ filegroup(
     srcs = ["tests/fixtures/neuron_plasticity/original_step.rs"],
     visibility = ["//codex-rs/hepta-neuron:__pkg__"],
 )
+
+filegroup(
+    name = "neuron_temporal_credit_original_fixture",
+    srcs = [
+        "tests/fixtures/neuron_temporal_credit/original_helpers.rs",
+        "tests/fixtures/neuron_temporal_credit/original_step.rs",
+    ],
+    visibility = ["//codex-rs/hepta-neuron:__pkg__"],
+)
