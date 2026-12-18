@@ -1,0 +1,158 @@
+{
+  "schema": "hepta.tt-actual-native.actions-final-delivery.v1",
+  "status": "source_frozen_independently_reviewed_not_executed",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "directory": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/native_consumer",
+  "sources": [
+    {
+      "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/native_consumer/native_ci.py",
+      "git_blob": "fc588f4f40ec532e27d57aa2ed796dd2ecc2bdda",
+      "bytes": 17831,
+      "sha256": "d7389ae00d1b40f015f53f34035d573fad4b2c92d21b48f4d69efe208a32466d",
+      "lines": 373
+    },
+    {
+      "path": ".github/workflows/ndu-tt-actual-q-native.yml",
+      "git_blob": "28adfc8c0c9a87bb638b6a94cb78dfba4cc1c6ea",
+      "bytes": 5197,
+      "sha256": "c1572bb11f4acf3599870dcc1d7ddf7f7622157de29e2fe6ee86cd8088bf1f3a",
+      "lines": 113
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/native_consumer/CI_PROTOCOL_ZH.md",
+      "git_blob": "dc6e712af29b202ff8542e956a4c4f8039722f5b",
+      "bytes": 7843,
+      "sha256": "c068737692f1f87cbec1b9b202a96a4034c6ade4708d34e24c3241df73413684",
+      "lines": 55
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/native_consumer/format_source_bundle.json",
+      "git_blob": "61f14bb1ec18d7ff9f31187846eef35440a9098b",
+      "bytes": 53854,
+      "sha256": "66b966a2b18bfef52f039ec67653160169726fefd33ec372a958c35f10cad378",
+      "lines": 44
+    }
+  ],
+  "trigger_manifest": {
+    "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/native_consumer/RUN_TT_ACTUAL_NATIVE_20261217.json",
+    "bytes": 31460,
+    "sha256": "740828619466382e9a0013dd320042ed1312c8557002a0a60d45a721ef1d804f",
+    "git_blob": "58b76ef2c2faa2ce5809b22779fc13947af9644a"
+  },
+  "static_closure": {
+    "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/native_consumer/ci_static_closure.json",
+    "bytes": 13224,
+    "sha256": "536164de247daadf7fb743a13cdb3fe44f97416458b6c29b2bc7f0ab858a4b2d",
+    "git_blob": "9535c4f813ebf02763a4e4d53bc55c5b82a0c0f6"
+  },
+  "independent_ci_review": {
+    "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/native_consumer/ci_independent_review.json",
+    "git_blob": "09d0a4e488c933d8648f2cf5237b65de05e5c0f4",
+    "bytes": 7944,
+    "sha256": "37518277058e417a367e894265677a7a9adb3a843500a22ef55fa06f2ba3a255"
+  },
+  "immutable_originals": {
+    "runner": "bf0d3e65af6165bbc601f2949866a02073b76517",
+    "closure": "8c8304c3ce6f4d0ed8079dd8cd3fae929288ac6e",
+    "request_review": "ba593aa12c34edc6bd8baebd68a3fae5b72d6409",
+    "resource_review": "ef70e00308f1d27a92943bdb95e3447e492864e7",
+    "performance_assessment": "397d9900a24492699bb6651c78a7691eebd415ec",
+    "phase": "b6e6ffa8e1fad77d9f23b217582d38409198567e"
+  },
+  "closure_counts": {
+    "repository_source_pins": 43,
+    "repository_source_bytes": 1925557,
+    "flat_original_inputs": 34,
+    "flat_original_input_bytes": 1786337,
+    "original_actual_TT_files": 20,
+    "original_actual_TT_bytes": 785629,
+    "upstream_files_in_immutable_bundle": 56,
+    "upstream_raw_bytes": 736960,
+    "formatter_files_in_bundle": 5,
+    "formatter_raw_bytes": 50582
+  },
+  "publication_order": [
+    "Root publishes helper, workflow, format bundle, CI protocol, closure record, independent review and this delivery without adding the RUN trigger.",
+    "Root verifies all 43 source paths at the intended trigger parent and FORMAT_BASE reachability within fetch-depth128.",
+    "Root publishes the exact frozen RUN as a single separate push. Only this new RUN path triggers this workflow.",
+    "All result/evidence commits use other paths; no retry, dispatch, schedule, old830 rerun or trigger mutation is part of this delivery."
+  ],
+  "new_nonmechanical_source_lines": 541,
+  "trigger": {
+    "workflow": ".github/workflows/ndu-tt-actual-q-native.yml",
+    "only_push_path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/native_consumer/RUN_TT_ACTUAL_NATIVE_20261217.json",
+    "branch": "research/ndu-controlled-generation-20261213",
+    "first_attempt_only": true,
+    "concurrency_cancel_in_progress": false
+  },
+  "environment": {
+    "runner": "ubuntu-24.04",
+    "python": "3.12.16",
+    "platform": "Linux LP64 little-endian",
+    "just": "1.51.0",
+    "format_base": "c48dc9df0021443679094df8d0fbedfa1fdf134e",
+    "command": "just fmt --base c48dc9df0021443679094df8d0fbedfa1fdf134e",
+    "format_working_directory": "codex-rs",
+    "after_format": "git diff --exit-code",
+    "native_LD_LIBRARY_PATH": "",
+    "native_LD_PRELOAD": "",
+    "dependency_install": "Only pinned setup-python and just actions; no pip, NumPy or Torch installation."
+  },
+  "request_scope": {
+    "states": 1152,
+    "native_calls": 2304,
+    "vm_calls": 2304,
+    "old830_cohort_calls": 0,
+    "new_Q_or_LP_or_CDF_calls": 0,
+    "packed_u64": "Canonical decimal strings preserve every packed bit; original validator compares native/VM/expected whole words."
+  },
+  "limits": {
+    "inner_wall_seconds": 60,
+    "outer_action_seconds": 90,
+    "cpu_soft_hard_seconds": [
+      20,
+      21
+    ],
+    "aggregate_observed_cpu_max_seconds": 20,
+    "address_space_bytes": 268435456,
+    "affinity_cpus": 1,
+    "nice": 15,
+    "cleanup_seconds": 2,
+    "artifact_envelope_bytes": 8388608,
+    "final_metadata_reserve_bytes": 524288,
+    "selected_relay_raw_bytes": 2097152,
+    "relay_chunk_raw_bytes": 24576,
+    "scope": "Output/resource acceptance limits; the outer phase does not extend the inner deadline, and observed file bytes are not a filesystem quota."
+  },
+  "material_remaining_risk": {
+    "type": "actual CPU acceptance may fail",
+    "original830plus830_aggregate_cpu_seconds": "8.477052",
+    "proportional2304_projection_seconds": "23.53147928674698795180722892",
+    "projection_is_bound_or_prediction": false,
+    "behavior": "Keep the single actual failure, full partial original outputs and cleanup evidence. Do not extend limits, shrink requests or retry automatically."
+  },
+  "evidence": [
+    "Node checked all43 source bytes/SHA/Git identities. Twenty actual TT records were read from existing local .actual_inputs copies; their identities match the published canonical result paths in RUN.",
+    "Original34inputs are staged once as the outer source copy. Other9sources use source/<repository path>. No duplicate1,786,337-byte flat copy, no hardlinks and no source changes.",
+    "Original inner runner retains its own snapshot and validation. Absence of its receipt leaves inner cleanup/resource status unknown.",
+    "Always-inventory retains original partial/failure files and relays five selected raw files with bounded indexed base64. A producer inventory is not an independently downloaded ZIP verification.",
+    "The independent review was fetched and read at its exact blob. It does not claim re-fetching every43 payload; that full identity work is separately recorded in ci_static_closure.json.",
+    "Only an earlier42-ahead/0-behind comparison from c48 to697be2 was observed. Final trigger ancestry remains a root publication check."
+  ],
+  "execution": {
+    "candidate_AST": 0,
+    "YAML_parser": 0,
+    "imports": 0,
+    "compiler": 0,
+    "native": 0,
+    "VM": 0,
+    "LP": 0,
+    "CDF": 0,
+    "RNG": 0,
+    "model": 0,
+    "H": 0,
+    "refs": 0,
+    "CI_triggers": 0
+  },
+  "remaining_static_blockers": []
+}
