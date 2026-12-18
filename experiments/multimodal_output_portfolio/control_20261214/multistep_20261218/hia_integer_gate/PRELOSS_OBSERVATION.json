@@ -1,0 +1,39 @@
+{
+  "schema": "hepta.ndu.hia-preloss-tool-observations.v1",
+  "provenance": "Values transcribed from completed tool outputs before the local workspace became unavailable. The original raw package was not durably published and is unavailable; these are observations, not recovered raw artifacts.",
+  "original_raw_data_available": false,
+  "original_raw_data_recovered": false,
+  "upstream_commit": "e38e998b0a7c3cccc546a2867706134036081ccd",
+  "attempt_v1": {
+    "freeze_sha256": "cf1b0a9d86a27ac9085d48fdb9a5405f2079e38ba74f6221ea092866dd596e7e",
+    "status": "typed_core_admitted_then_failed_before_machine_emission",
+    "error": "FileNotFoundError: docs/HIA_CORE_LOWERING_ABI.json during emitter implementation identity",
+    "native_calls": 0,
+    "vm_calls": 0
+  },
+  "attempt_v2": {
+    "freeze_sha256": "c531eca54bc258ad609ed35b2f2daeefc7ba0040797de541645617b1d5d4b8a4",
+    "status_observed": "passed",
+    "native_calls": 11796,
+    "vm_calls": 11796,
+    "independent_reference_calls": 11796,
+    "mismatches": 0,
+    "regimes": {"invalid": 5076, "forced_emit": 2938, "ranked": 3782},
+    "expected_action_histogram": {"0": 4242, "1": 879, "2": 660, "3": 518, "4": 421, "4294967295": 5076},
+    "vm_ticks_per_case": 27,
+    "elapsed_seconds_for_reproduction_only": 71.40430412400019,
+    "source_program_sha256": "0b9c4ad4be27266648c44dba052ebaa5cef0979afea6a6cf71eba57bde0ad1ea",
+    "canonical_core_sha256": "175be600c5f75e8c3de2506078ae323aa7576a09c4c63bd7a847a99907204a42",
+    "object_sha256": "f989076d32c2591ce52e66d57bff5ce8016f86e74bd03ff8441b1804e980bdff",
+    "shared_sha256": "f1ca847df38ff0ee546bd45dcdf5ee800758348e64f938fa317acba2f0860039",
+    "machine_text_bytes": 1268,
+    "shared_bytes": 13720,
+    "observations_gzip_bytes": 185116,
+    "observations_uncompressed_bytes": 1779780
+  },
+  "workspace_observation": {
+    "before": "ENOSPC while copying a completed publication package; disk was 100 percent full",
+    "after": "The task root and all HIA source/result/package paths were observed absent; filesystem used space dropped sharply. Cause not established.",
+    "recovery_action": "Recreate minimal source at the same pinned upstream identity, publish a new freeze durably, then conduct a clearly labeled new experiment. Do not claim recovery of preloss raw results."
+  }
+}

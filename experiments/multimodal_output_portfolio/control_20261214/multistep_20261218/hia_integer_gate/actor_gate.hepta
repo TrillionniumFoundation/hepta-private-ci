@@ -1,0 +1,444 @@
+{
+  "schema": "hepta.hia.program.v9",
+  "module": "ndu_actor_integer_action_gate",
+  "exports": [
+    "select_action"
+  ],
+  "functions": [
+    {
+      "name": "select_action",
+      "params": [
+        {
+          "name": "budget",
+          "type": "i32"
+        },
+        {
+          "name": "remaining_steps",
+          "type": "u32"
+        },
+        {
+          "name": "score_0",
+          "type": "i32"
+        },
+        {
+          "name": "score_1",
+          "type": "i32"
+        },
+        {
+          "name": "score_2",
+          "type": "i32"
+        },
+        {
+          "name": "score_3",
+          "type": "i32"
+        },
+        {
+          "name": "score_4",
+          "type": "i32"
+        }
+      ],
+      "returns": [
+        "u32"
+      ],
+      "effects": [],
+      "entry": "entry",
+      "blocks": [
+        {
+          "id": "entry",
+          "params": [
+            {
+              "name": "budget",
+              "type": "i32"
+            },
+            {
+              "name": "remaining_steps",
+              "type": "u32"
+            },
+            {
+              "name": "score_0",
+              "type": "i32"
+            },
+            {
+              "name": "score_1",
+              "type": "i32"
+            },
+            {
+              "name": "score_2",
+              "type": "i32"
+            },
+            {
+              "name": "score_3",
+              "type": "i32"
+            },
+            {
+              "name": "score_4",
+              "type": "i32"
+            }
+          ],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "one",
+                  "type": "i32"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "action_0",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "action_1",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "action_2",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "value": 2
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "action_3",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "value": 3
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "action_4",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "value": 4
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "invalid",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "value": 4294967295
+              }
+            },
+            {
+              "op": "compare.gt",
+              "args": [
+                "score_1",
+                "score_0"
+              ],
+              "out": [
+                {
+                  "name": "choose_1",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "choose_1",
+                "score_1",
+                "score_0"
+              ],
+              "out": [
+                {
+                  "name": "best_score_1",
+                  "type": "i32"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "choose_1",
+                "action_1",
+                "action_0"
+              ],
+              "out": [
+                {
+                  "name": "best_action_1",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.gt",
+              "args": [
+                "score_2",
+                "best_score_1"
+              ],
+              "out": [
+                {
+                  "name": "choose_2",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "choose_2",
+                "score_2",
+                "best_score_1"
+              ],
+              "out": [
+                {
+                  "name": "best_score_2",
+                  "type": "i32"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "choose_2",
+                "action_2",
+                "best_action_1"
+              ],
+              "out": [
+                {
+                  "name": "best_action_2",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.gt",
+              "args": [
+                "score_3",
+                "best_score_2"
+              ],
+              "out": [
+                {
+                  "name": "choose_3",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "choose_3",
+                "score_3",
+                "best_score_2"
+              ],
+              "out": [
+                {
+                  "name": "best_score_3",
+                  "type": "i32"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "choose_3",
+                "action_3",
+                "best_action_2"
+              ],
+              "out": [
+                {
+                  "name": "best_action_3",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.gt",
+              "args": [
+                "score_4",
+                "best_score_3"
+              ],
+              "out": [
+                {
+                  "name": "choose_4",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "choose_4",
+                "score_4",
+                "best_score_3"
+              ],
+              "out": [
+                {
+                  "name": "best_score_4",
+                  "type": "i32"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "choose_4",
+                "action_4",
+                "best_action_3"
+              ],
+              "out": [
+                {
+                  "name": "best_action_4",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.eq",
+              "args": [
+                "remaining_steps",
+                "action_0"
+              ],
+              "out": [
+                {
+                  "name": "horizon_zero",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "horizon_zero",
+                "action_0",
+                "best_action_4"
+              ],
+              "out": [
+                {
+                  "name": "horizon_action",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.eq",
+              "args": [
+                "budget",
+                "one"
+              ],
+              "out": [
+                {
+                  "name": "emit_only",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "emit_only",
+                "action_0",
+                "horizon_action"
+              ],
+              "out": [
+                {
+                  "name": "reserve_action",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.lt",
+              "args": [
+                "budget",
+                "one"
+              ],
+              "out": [
+                {
+                  "name": "infeasible",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "infeasible",
+                "invalid",
+                "reserve_action"
+              ],
+              "out": [
+                {
+                  "name": "answer",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {}
+            }
+          ],
+          "term": {
+            "op": "ret",
+            "values": [
+              "answer"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
