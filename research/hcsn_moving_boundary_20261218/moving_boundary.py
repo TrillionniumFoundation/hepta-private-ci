@@ -12,6 +12,51 @@ import numpy as np
 from scipy.special import erfcx, log_ndtr, ndtr
 
 NUMERICAL_MASS_TOLERANCE = 1e-8
+# Guard arithmetic outside the supported binary64 evaluation domain. These
+# are rejection thresholds, never clamps or changes to the stochastic model.
+MIN_DIFFUSION_SCALE = np.finfo(np.float64).tiny ** 0.25
+MAX_STANDARDIZED_ARGUMENT = np.finfo(np.float64).max ** 0.25
+
+
+def _log_erfcx_nonnegative(argument):
+    """Stable log(erfcx) with a differentiable large-argument counterpart."""
+    argument = np.asarray(argument, dtype=np.float64)
+    large = argument >= 16
+    safe = np.where(large, argument, 16.0)
+    inverse_square = (1 / safe) ** 2
+    coefficient = 1.0
+    coefficients = []
+    for order in range(1, 11):
+        coefficient *= -(2 * order - 1) / 2
+        coefficients.append(coefficient)
+    correction = np.zeros_like(safe)
+    for coefficient in reversed(coefficients):
+        correction = (correction + coefficient) * inverse_square
+    asymptotic = -0.5 * np.log(np.pi) - np.log(safe) + np.log1p(correction)
+    direct = np.log(erfcx(np.where(large, 0.0, argument)))
+    return np.where(large, asymptotic, direct)
+
+
+def _diffusion_scale(distance, drift, sigma, duration):
+    scale = sigma * np.sqrt(duration)
+    with np.errstate(over="ignore", divide="ignore", invalid="ignore"):
+        standardized = np.maximum(
+            np.abs((distance + drift * duration) / scale),
+            np.abs((distance - drift * duration) / scale),
+        )
+    if (
+        not np.all(np.isfinite(scale))
+        or np.any(sigma < MIN_DIFFUSION_SCALE)
+        or np.any(sigma > MAX_STANDARDIZED_ARGUMENT)
+        or np.any(scale < MIN_DIFFUSION_SCALE)
+        or np.any(scale > MAX_STANDARDIZED_ARGUMENT)
+        or not np.all(np.isfinite(standardized))
+        or np.any(standardized > MAX_STANDARDIZED_ARGUMENT)
+    ):
+        raise ArithmeticError(
+            "diffusion lies outside the supported binary64 arithmetic domain"
+        )
+    return scale
 
 
 def _positive(value, name):
@@ -26,6 +71,8 @@ def hit_and_survival(distance, drift, sigma, horizon):
 
     A stopped initial state (distance <= 0) has (hit, survival) = (1, 0).
     Survival uses a log difference, preserving small positive survival mass.
+    Unsupported binary64 scales raise ArithmeticError, rather than silently
+    clamping diffusion or returning a value with an invalid derivative.
     """
     sigma = _positive(sigma, "sigma")
     horizon = _positive(horizon, "horizon")
@@ -38,14 +85,14 @@ def hit_and_survival(distance, drift, sigma, horizon):
     if not np.all(np.isfinite(distance)) or not np.all(np.isfinite(drift)):
         raise ValueError("distance and drift must be finite")
     x = np.where(distance > 0, distance, 1.0)
-    scale = sigma * np.sqrt(horizon)
+    scale = _diffusion_scale(x, drift, sigma, horizon)
     z = (x + drift * horizon) / scale
     tail_argument = (x - drift * horizon) / scale
     reflected_log = np.where(
         tail_argument >= 0,
         -0.5 * z**2
         - np.log(2.0)
-        + np.log(erfcx(np.maximum(tail_argument, 0) / np.sqrt(2))),
+        + _log_erfcx_nonnegative(np.maximum(tail_argument, 0) / np.sqrt(2)),
         -2 * drift * x / sigma**2 + log_ndtr(-tail_argument),
     )
     hit = np.exp(np.logaddexp(log_ndtr(-z), reflected_log))
@@ -58,8 +105,8 @@ def hit_and_survival(distance, drift, sigma, horizon):
 
 def discounted_hit(distance, drift, sigma, horizon, discount):
     """E[exp(-discount*tau) 1{tau <= horizon}], with no reset after hitting."""
-    _positive(sigma, "sigma")
-    _positive(horizon, "horizon")
+    sigma = _positive(sigma, "sigma")
+    horizon = _positive(horizon, "horizon")
     if not np.isfinite(discount) or discount < 0:
         raise ValueError("discount must be finite and nonnegative")
     if discount == 0:
@@ -70,20 +117,22 @@ def discounted_hit(distance, drift, sigma, horizon, discount):
     x = np.where(distance > 0, distance, 1.0)
     drift = np.asarray(drift, dtype=np.float64)
     root = np.hypot(drift, np.sqrt(2 * discount) * sigma)
-    scale = sigma * np.sqrt(horizon)
+    scale = _diffusion_scale(x, drift, sigma, horizon)
+    # Keep root-|drift| before standardization; computing x-root*T first
+    # erases its O(sigma) standardized contribution near deterministic contact.
+    correction = 2 * discount * scale / (root + np.abs(drift))
+    first_argument = (x + np.abs(drift) * horizon) / scale + correction
+    tail_argument = (x - np.abs(drift) * horizon) / scale - correction
     common = -0.5 * ((x + drift * horizon) / scale) ** 2 - discount * horizon
-    first = (
-        common
-        - np.log(2.0)
-        + np.log(erfcx((x + root * horizon) / (scale * np.sqrt(2))))
-    )
-    tail_argument = (x - root * horizon) / scale
+    first = common - np.log(2.0) + _log_erfcx_nonnegative(first_argument / np.sqrt(2))
     # Rationalize root+drift when drift<0; inactive branches stay finite.
     denominator = np.where(drift < 0, root - drift, 1.0)
     decay = np.where(drift < 0, 2 * discount / denominator, (root + drift) / sigma**2)
     second = np.where(
         tail_argument >= 0,
-        common - np.log(2.0) + np.log(erfcx(np.maximum(tail_argument, 0) / np.sqrt(2))),
+        common
+        - np.log(2.0)
+        + _log_erfcx_nonnegative(np.maximum(tail_argument, 0) / np.sqrt(2)),
         -decay * x + log_ndtr(-tail_argument),
     )
     return np.where(distance > 0, np.exp(np.logaddexp(first, second)), 1.0)

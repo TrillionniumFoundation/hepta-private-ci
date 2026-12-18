@@ -4,7 +4,7 @@ import unittest
 import numpy as np
 import torch
 from moving_boundary import first_passage
-from torch_boundary import MovingBoundary, discounted_hit
+from torch_boundary import MovingBoundary, discounted_hit, hit_and_survival
 
 
 class TorchBoundaryTests(unittest.TestCase):
@@ -23,6 +23,47 @@ class TorchBoundaryTests(unittest.TestCase):
         layer = MovingBoundary([0, 0.5, 1], nodes=16, cutoff=3)
         with self.assertRaises(ArithmeticError):
             layer(torch.zeros(3, dtype=torch.float64), 0.5, 0.0, 0.01)
+
+    def test_contact_sigma_derivatives_against_120_digit_reference(self):
+        # Independently differentiated inverse-Gaussian first-passage formulas
+        # at x=.2, drift=-.2, T=1, discount=.7 (mpmath, 120 decimal digits).
+        references = [
+            (1e-3, 0.997337001168550418208276620274, 1.1916627448993071324668447415),
+            (1e-5, 0.997355699133539761312030506993, 1.18868365370060985082212184101),
+            (1e-7, 0.997355701003394690655927036707, 1.18865354520847737353958796054),
+            (1e-9, 0.997355701003581676149445756019, 1.18865324409188370094760200023),
+            (1e-10, 0.997355701003581694662860955898, 1.18865324135445724547209437905),
+        ]
+        for sigma, derivative_f, derivative_g in references:
+            x = torch.tensor(0.2, dtype=torch.float64)
+            a = torch.tensor(-0.2, dtype=torch.float64)
+            s = torch.tensor(sigma, dtype=torch.float64, requires_grad=True)
+            t = torch.tensor(1.0, dtype=torch.float64)
+            f = hit_and_survival(x, a, s, t)[0]
+            g = discounted_hit(x, a, s, t, 0.7)
+            observed_f = torch.autograd.grad(f, s)[0]
+            observed_g = torch.autograd.grad(g, s)[0]
+            self.assertAlmostEqual(observed_f.item(), derivative_f, delta=8e-13)
+            self.assertAlmostEqual(observed_g.item(), derivative_g, delta=8e-13)
+
+    def test_unsupported_diffusion_scale_is_rejected_before_autograd(self):
+        layer = MovingBoundary([0, 1], discount=0.7)
+        for sigma in [1e-100, 1e-200]:
+            with self.assertRaisesRegex(ArithmeticError, "binary64 arithmetic domain"):
+                layer(torch.zeros(2, dtype=torch.float64), 0.2, -0.2, sigma)
+
+    def test_stopped_rows_do_not_evaluate_extreme_inactive_dynamics(self):
+        layer = MovingBoundary([0, 1], discount=0.7)
+        boundary = torch.tensor(
+            [[0.3, 0.1], [0.0, 0.0]], dtype=torch.float64, requires_grad=True
+        )
+        sigma = torch.tensor([1e-100, 0.25], dtype=torch.float64, requires_grad=True)
+        values = layer(boundary, 0.2, -0.2, sigma)
+        self.assertEqual([v[0].item() for v in values], [1.0, 0.0, 1.0])
+        gradients = torch.autograd.grad(sum(v.sum() for v in values), (boundary, sigma))
+        self.assertTrue(all(torch.isfinite(g).all() for g in gradients))
+        self.assertEqual(gradients[0][0].abs().sum().item(), 0.0)
+        self.assertEqual(gradients[1][0].item(), 0.0)
 
     def test_batched_values_match_independent_numpy_path(self):
         times = np.linspace(0, 1.5, 7)

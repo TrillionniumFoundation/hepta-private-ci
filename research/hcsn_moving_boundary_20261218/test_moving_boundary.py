@@ -24,6 +24,19 @@ class MovingBoundaryTests(unittest.TestCase):
         self.assertAlmostEqual(contact.hit_probability, 0.5, delta=3e-10)
         self.assertAlmostEqual(contact.discounted_hit, 0.5 * np.exp(-0.7), delta=3e-10)
 
+    def test_contact_discount_keeps_sub_ulp_root_correction(self):
+        # Independent 120-digit inverse-Gaussian formula, rounded once here.
+        for sigma, expected in [
+            (1e-7, 0.248292770761044070296538517376),
+            (1e-9, 0.248292653084357999923491276115),
+            (1e-10, 0.248292652014570081472637846339),
+        ]:
+            observed = discounted_hit(0.2, -0.2, sigma, 1.0, 0.7)
+            self.assertAlmostEqual(float(observed), expected, delta=2e-16)
+        for sigma in [1e-100, 1e-200]:
+            with self.assertRaisesRegex(ArithmeticError, "binary64 arithmetic domain"):
+                first_passage([0, 1], [0, 0], 0.2, -0.2, sigma, discount=0.7)
+
     def test_underresolved_gaussian_cannot_silently_disappear(self):
         for sigma in [0.1, 0.01]:
             with self.assertRaises(ArithmeticError):
