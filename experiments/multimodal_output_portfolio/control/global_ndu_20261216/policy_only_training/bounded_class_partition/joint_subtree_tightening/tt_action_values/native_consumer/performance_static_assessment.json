@@ -1,0 +1,61 @@
+{
+  "schema": "hepta.teacher.tt-native.performance-static-assessment.v1",
+  "reviewer": "control_theory",
+  "status": "FIXED_BUDGET_COMPLETION_NOT_CERTIFIED",
+  "recommendation": "Keep the frozen 2304 requests and 20/21-second CPU, 60-second wall, and 8-MiB artifact limits. If root authorizes the unique run, treat completion as an actual resource admission test and preserve any limit failure. Do not infer a successful time budget from the previous 830-case result.",
+  "new_source_pins": {
+    "tt_native_requests.py": "32882015cf66cdcf6ad7a1299f6af5529c0d5533",
+    "consume_tt_native.py": "cc6f2f97039d19c817a29cb48ce66512bec02f3f",
+    "bounded_runner.py": "bf0d3e65af6165bbc601f2949866a02073b76517",
+    "PROTOCOL_ZH.md": "19ee43727497448ac1e15e2389ee2fe693d6da64",
+    "SOURCE_CLOSURE.json": "8c8304c3ce6f4d0ed8079dd8cd3fae929288ac6e"
+  },
+  "previous_actual_evidence_read": {
+    "repository_commit": "60203a185844d76a0b9f99ce1b9e0b37145f3a0d",
+    "actions_run": "50186452758",
+    "runner_receipt_blob": "5a2e5f32afa91dfb018298c17dcbaeb1fc8e5b3d",
+    "phase_blob": "c5c25fab0866c72394d8525628eb4d96f811da9f",
+    "verification_blob": "5593b3948149872ac481080738246cd99c09dbec",
+    "native_calls": 830,
+    "vm_calls": 830,
+    "vm_steps_each": 175,
+    "variant_count": 2,
+    "valid_requests_per_variant": 380,
+    "invalid_requests_per_variant": 35,
+    "parent_cpu_seconds": 0.100671,
+    "reaped_descendant_cpu_seconds": 8.376381,
+    "total_observed_cpu_seconds": 8.477052,
+    "worker_self_cpu_seconds_before_publication": 8.263159,
+    "worker_reaped_tool_cpu_seconds_before_publication": 0.10123299999999999,
+    "parent_elapsed_before_publication_seconds": 8.548445194,
+    "phase_elapsed_seconds": 8.457009961,
+    "worker_elapsed_before_publication_seconds": 8.372651821000002,
+    "group_absent": true,
+    "actual_passed": true,
+    "per_call_or_per_component_cpu_breakdown_recorded": false
+  },
+  "read_only_source_findings": [
+    "The frozen upstream bundle is 6eeec3d60281c507b3676241b2682a7367f70e41. hia_program_runtime.execute_program calls verify_program on every invocation before constructing the machine; passing a VerifiedProgram does not skip verification.",
+    "hia_program._decode converts VerifiedProgram to canonical bytes, performs bounded JSON decoding, checks structure, canonicalizes, and decodes the internal canonical result. verify_program then checks primitive functions and CFG/type/resource obligations. The documented policy is that immutable VerifiedProgram bytes are not an unforgeable admission receipt.",
+    "The ordinary-host profile has no selected Hepta environment helper. Both old and new workers use the same public execute_program interface and the same two canonical selector programs. Each old call, including an invalid-selector-input case, still executes 175 VM ticks; all new requests are valid and also execute 175 ticks.",
+    "The new worker performs two builds, one native call and one public VM call per original request. It does not import or execute the old corner cohort. Admission uses 2304 five-prefix rational checks; each original Q interval and actual artifact is independently checked.",
+    "Old per-case work includes corner enumeration, odds feasibility checks and a full VM JSON record. New per-case work removes that old corner oracle and stores a lossless VM template, but it still creates and compares the full actual VM record and hashes its canonical bytes. These differences are real but have no isolated timing evidence.",
+    "No supported batch or verified-program execution cache is used by the frozen worker. Calling private machine internals or replacing verification with a cache would change the reviewed admission contract; no such bypass was introduced."
+  ],
+  "static_count_scenarios_not_time_bounds": {
+    "request_count_ratio": "2304/830",
+    "old_vm_ticks_total": 145250,
+    "new_vm_ticks_total": 403200,
+    "proportional_scaling_of_old_total_cpu_seconds": 23.53147928674699,
+    "proportional_scaling_of_old_worker_self_cpu_seconds": 22.93773293493976,
+    "fixed_cost_needed_for_total_cpu_to_fit_20_if_remaining_per_case_cost_is_unchanged_seconds": 1.9885534654002723,
+    "interpretation": "The proportional scenarios exceed 20 seconds. They are neither predictions nor lower or upper bounds: the old result does not separate fixed cost, repeated validation, native/VM evaluation, rational oracle, serialization, or host speed. Current static evidence therefore supports a material CPU-overrun risk, not a certified fit or a certified failure."
+  },
+  "candidate_changed": false,
+  "old_cohort_replayed": false,
+  "new_benchmark_or_gate_executed": false,
+  "python_AST_or_import": false,
+  "native_or_VM_executed": false,
+  "H_or_ref_updated": false,
+  "review_scope": "Read existing original receipts and frozen source text; perform only simple count/rate arithmetic. This assessment is separate from the independent semantic and resource-contract static reviews."
+}

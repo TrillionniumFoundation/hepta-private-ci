@@ -1,0 +1,116 @@
+{
+  "schema": "hepta.tt-actual-native.independent-resource-schema-review.v1",
+  "reviewer": "runtime_compute",
+  "conclusion": "no_static_blocker_in_reviewed_resource_loader_and_result_schema_scope",
+  "subjects": {
+    "runner": {
+      "git_blob": "bf0d3e65af6165bbc601f2949866a02073b76517",
+      "bytes": 25367,
+      "sha256": "0e504b2889d4fd2436d00a42427a4db813add76efa2eaee395d50d1242cc0e8d"
+    },
+    "protocol": {
+      "git_blob": "19ee43727497448ac1e15e2389ee2fe693d6da64",
+      "bytes": 7311,
+      "sha256": "c43f3cf5c3719c36f6c105f01a10cd845f10a50749126d28b0cfa74f2c1d5e97"
+    },
+    "closure": {
+      "git_blob": "8c8304c3ce6f4d0ed8079dd8cd3fae929288ac6e",
+      "bytes": 15117,
+      "sha256": "4d6e4e89f8f8d22ed7a97f286279942d29778815864cc45256f42bbb3c18361b"
+    },
+    "static_inverse": {
+      "git_blob": "716d79a01558556f1b5078ec940c7dc17446563c",
+      "bytes": 1711,
+      "sha256": "c2081ba0393802ccf73cfaa2277800fd9f6f2a0ffc9de39a2465452145713993"
+    },
+    "prior_runner": {
+      "git_blob": "aa79d10db81b7b71a0803fe9dd775cf25c9e0379",
+      "bytes": 18823,
+      "sha256": "8f76edd986c8a882c8ad64a4fc90dafc2573ea5487b7b8e02caed2a6edb58b10"
+    }
+  },
+  "method": {
+    "full_final_runner_and_protocol_read": true,
+    "static_text_function_comparison": true,
+    "source_sha256_recomputed_in_javascript": true,
+    "closure_pins_compared_to_runner": true,
+    "python_ast": false,
+    "python_import": false,
+    "native_or_VM_execution": false,
+    "H_or_ref_change": false
+  },
+  "actual_static_findings": {
+    "unchanged_functions": [
+      "require",
+      "identity",
+      "read",
+      "json_bytes",
+      "write",
+      "cpu_state",
+      "configure",
+      "wire_u64",
+      "main"
+    ],
+    "parent_scope_only_inverse_restores_prior_bytes": true,
+    "child_only_replaces_entry_and_explicit_actual_input_arguments": true,
+    "inventory_only_changes_schema": true,
+    "resource_contract": {
+      "platform": "Linux x86-64",
+      "python": "3.12.16 -I -B optimization=0",
+      "affinity_cpus": 1,
+      "nice": 15,
+      "rlimit_as_bytes": 268435456,
+      "rlimit_cpu": [
+        20,
+        21
+      ],
+      "rlimit_core": 0,
+      "rlimit_fsize_bytes": 8388608,
+      "whole_parent_seconds": 60,
+      "shared_phase_cleanup_seconds": 2,
+      "aggregate_parent_and_reaped_descendant_cpu_seconds": 20,
+      "source_and_data_snapshot_cap": 2097152,
+      "output_cap": 8388608,
+      "final_metadata_reserve_bytes": 524288,
+      "description": "Per-process hard limits plus final aggregate CPU observation; output envelope is checked, not a filesystem quota. Parent owns the whole deadline, reserves 3 seconds around the child and rejects late final publication/stdout."
+    },
+    "source_closure": {
+      "pinned_files": 34,
+      "pinned_bytes": 1786337,
+      "with_runner_bytes": 1811704,
+      "original_actual_files": 20,
+      "original_actual_bytes": 785629,
+      "all_34_raw_source_contents_reread_by_reviewer": false,
+      "all_34_manifest_fields_equal_runner_pins": true
+    },
+    "result_validation": {
+      "original_states": 1152,
+      "native_requests": 2304,
+      "vm_requests": 2304,
+      "variants_in_order": [
+        "20086/1000 optimistic_Rhi",
+        "20085/1000 feasible_Rlo"
+      ],
+      "original_830_cohort_forbidden": true,
+      "whole_u64_canonical_decimal_strings": true,
+      "packed_fields": [
+        22,
+        17,
+        5
+      ],
+      "vm_ticks": "175",
+      "source_data_and_snapshot_rehashed_after": true,
+      "program_template_and_each_full_vm_record_sha_reconstructed": true,
+      "rows_checked_against_original_prompt_order_and_words": true,
+      "no_new_Q_LP_CDF_actor_RNG_policy_update": true,
+      "accepted": false
+    },
+    "lifecycle": "Same-byte runner snapshot and phase import, child source hash and Linux parent-death guard precede exec. Frozen phase success requires one real child and group absence. Source, snapshot, runner, inventory and final CPU/wall checks retain failures; no retries."
+  },
+  "limitations": [
+    "This is a static supervisor/resource/schema review, not a new numerical proof or an executed native/VM check.",
+    "The mathematical worker and original physical/Q evidence are separately reviewed. Original data are not recomputed by this supervisor.",
+    "Closure field equality was verified; this review did not independently fetch and reread all 34 source/data payloads or all 56 upstream modules.",
+    "Actual installation, compilation, native/VM returns, resource observations and any artifact download remain future execution evidence."
+  ]
+}
