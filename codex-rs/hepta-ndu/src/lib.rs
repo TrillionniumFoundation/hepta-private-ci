@@ -56,6 +56,7 @@ pub use coefficient_profile::NduCoefficientProfileV1;
 pub use coefficient_profile::NduCoefficientProjectionV1;
 pub use coefficient_profile::admit_ndu_coefficient_profile;
 pub use coefficient_profile::project_z_estimate_to_coefficient_q24;
+pub use coefficient_profile::validate_ndu_coefficient_projection_v1;
 pub use conditional_moments::ConditionalMomentSampleV1;
 pub use conditional_moments::ConditionalMomentsV1;
 pub use conditional_moments::estimate_conditional_moments;
