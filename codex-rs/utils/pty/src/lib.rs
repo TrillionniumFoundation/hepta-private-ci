@@ -1,4 +1,5 @@
 mod cleanup_custody;
+mod exit_observation;
 pub mod pipe;
 mod process;
 pub mod process_group;

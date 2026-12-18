@@ -29,6 +29,7 @@ use tokio::sync::mpsc;
 use tokio::sync::oneshot;
 use tokio::task::JoinHandle;
 
+use crate::exit_observation::publish_native_exit;
 use crate::process::ChildTerminator;
 use crate::process::ProcessHandle;
 use crate::process::ProcessSignal;
@@ -257,15 +258,8 @@ async fn spawn_process_portable(
     let exit_code = Arc::new(StdMutex::new(None));
     let wait_exit_code = Arc::clone(&exit_code);
     let wait_handle: JoinHandle<()> = tokio::task::spawn_blocking(move || {
-        let code = match child.wait() {
-            Ok(status) => status.exit_code() as i32,
-            Err(_) => -1,
-        };
-        wait_exit_status.store(true, std::sync::atomic::Ordering::SeqCst);
-        if let Ok(mut guard) = wait_exit_code.lock() {
-            *guard = Some(code);
-        }
-        let _ = exit_tx.send(code);
+        let observed_exit = child.wait().map(|status| status.exit_code() as i32);
+        publish_native_exit(observed_exit, &wait_exit_status, &wait_exit_code, exit_tx);
     });
 
     let handles = PtyHandles {
@@ -397,15 +391,8 @@ async fn spawn_process_preserving_fds(
     let exit_code = Arc::new(StdMutex::new(None));
     let wait_exit_code = Arc::clone(&exit_code);
     let wait_handle: JoinHandle<()> = tokio::task::spawn_blocking(move || {
-        let code = match child.wait() {
-            Ok(status) => exit_code_from_status(status),
-            Err(_) => -1,
-        };
-        wait_exit_status.store(true, std::sync::atomic::Ordering::SeqCst);
-        if let Ok(mut guard) = wait_exit_code.lock() {
-            *guard = Some(code);
-        }
-        let _ = exit_tx.send(code);
+        let observed_exit = child.wait().map(exit_code_from_status);
+        publish_native_exit(observed_exit, &wait_exit_status, &wait_exit_code, exit_tx);
     });
 
     let handles = PtyHandles {
