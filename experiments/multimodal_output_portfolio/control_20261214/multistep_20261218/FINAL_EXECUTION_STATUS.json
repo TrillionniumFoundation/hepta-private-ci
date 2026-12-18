@@ -1,10 +1,10 @@
 {
-  "schema": "hepta.ndu.active-execution-status.v2",
-  "observed_at_utc": "2026-12-18T10:59:58Z",
-  "observed_at_user_time": "2026-12-18T05:59:58-05:00",
+  "schema": "hepta.ndu.active-execution-status.v3",
+  "observed_at_utc": "2026-12-18 12:27:08 UTC",
+  "observed_at_user_time": "2026-12-18T07:27:08-05:00",
   "status": "active_research_and_implementation",
   "branch": "research/ndu-recursive-multistep-20261218-81f0",
-  "evidence_head": "63c8b045b4478c9899cd1198a450214af02670c4",
+  "evidence_head": "19cae8d10853597f728bbef9cb93b34ade9050e0",
   "audit": {
     "main_snapshot": "1c9bba2f4add855f5f47bde99d340bad3b7ab731",
     "tracked_blobs": 12594,
@@ -49,7 +49,17 @@
       "analysis": "6cb99913e0f7cc5cf58b6af210088ad4c28cb5e3"
     },
     "duration_grid": {
-      "status": "source_preparation_no_new_scientific_result"
+      "status": "actual_completed",
+      "source": "ca09d5b56cd4d660c99d6afcd7f41e0f2332b37c",
+      "results": "e9c17747725734a1857fdda930f1fc09b04587d2",
+      "passed": 34,
+      "total": 34,
+      "exit_code": 0,
+      "max_error": 6.661338147750939e-16,
+      "body_wall_seconds": 2.565441,
+      "body_cpu_seconds": 2.495028,
+      "outer_wall_seconds": 2.940159,
+      "scope": "Finite registered optional-duration profiles; budget-independent nested action grid."
     }
   },
   "prefix": {
@@ -129,35 +139,68 @@
   },
   "equal_nfe_integrators": {
     "source": "63c8b045b4478c9899cd1198a450214af02670c4",
-    "status": "source_published_actual_launch_preparation",
-    "scientific_dispatch": false,
-    "planned_new_paths": 24,
-    "planned_batch_nfe": 384,
-    "planned_sample_nfe": 3072,
-    "planned_linear_mac": 210788941824,
+    "status": "actual_completed_and_independently_reconstructed",
+    "scientific_dispatch": true,
     "methods": [
       "uniform8_euler",
       "uniform4_heun"
     ],
     "route": "exact_original_cpu_reference",
     "cuda_admitted": false,
-    "scope": "Known-content exploration; every adverse result retained."
+    "scope": "Known-content exploration; every adverse result retained.",
+    "host": "desktop",
+    "job_id": "1a288e01a35-774e-516c",
+    "exit_code": 0,
+    "new_paths": 24,
+    "entered_batch_nfe": 384,
+    "completed_batch_nfe": 384,
+    "sample_nfe": 3072,
+    "linear_mac": 210788941824,
+    "body_wall_seconds": 45.693219,
+    "body_cpu_seconds": 42.108813,
+    "peak_rss_bytes": 704249856,
+    "archive_bytes": 10244627,
+    "archive_sha256": "acd5fabdc69c119d8969a692636c8d0e8c3424294c5c9e90a1b6eb65a1564045",
+    "actual_commit": "36adbc5b5d1368274e1e94ff44fa8b2c40147bff",
+    "reader": {
+      "source": "6ab34ced31815bb7d690766c48acd11530eb9abf",
+      "passed": 1759,
+      "total": 1759,
+      "exit_code": 0,
+      "max_scalar_error": 7.105427357601002e-15,
+      "full_state_bytes_exact": true,
+      "field_reevaluations": 0,
+      "outer_wall_seconds": 7.961136428
+    },
+    "adverse": "Heun4 improves MSE but lowers cosine in all six matched cohorts. Cyclic correct-target recall@1 remains zero."
   },
   "global_risk_clock": {
-    "status": "local_source_and_derivation_in_independent_static_review",
-    "scientific_dispatch": false
+    "status": "actual_completed",
+    "source": "e8278aba866c347d86d48e688955085c1d51e85a",
+    "results": "f3cc98c78f3fde41e872b690a3ee7b98d37b7959",
+    "analysis": "4f07c1e1e7a6ae217569280a853a3947574f5468",
+    "passed": 203,
+    "total": 203,
+    "exit_code": 0,
+    "max_error": 1.1102230246251565e-16,
+    "child_risk": "eta * atom.discount",
+    "global_optimal_ce": 0.05948914803535918,
+    "reset_risk_policy_global_ce": 0.05470989896482035,
+    "scope": "Fixed initial-risk global discounted-return CE; distinct from a state-reset recursive risk objective."
   },
   "resources": {
     "observation_commit": "4ffa7e6504c9b5e891fe7d48b3181dfc879cbcc0",
     "colab": {
-      "observed_at": "2026-12-18T10:43:24.905465Z",
-      "account": "qiqian",
-      "accelerator": "T4",
-      "authenticated": true,
-      "ready": true,
-      "active_runtime_count": 0,
-      "allocated_for_next_science": false,
-      "eligibility_is_allocation_guarantee": false
+      "observed_at": "2026-12-18T10:57:00Z",
+      "normal_cpu_interface_ready": true,
+      "normal_runner_per_file_limit_bytes": 33554432,
+      "research_runner_per_file_limit_bytes": 134217728,
+      "existing_muni_checkpoint_bytes": 1315848919,
+      "existing_clip_checkpoint_bytes": 932768134,
+      "independent_asset_mount_interface_available": false,
+      "scientific_allocation_completed": false,
+      "normal_interface_evidence_commit": "af9c6f4",
+      "fallback": "Existing pinned desktop CPU environment; no quota/account/permission changes."
     },
     "kaggle": {
       "observed_at": "2026-12-18T10:43:06.735576Z",
@@ -185,49 +228,31 @@
     "main_observed": "009f20254945e6a3b7220c9f43a22a0522d35940",
     "head": "4036f0d5180eaf57884d40eee1400f433275f3e4",
     "main_update_verified": "Seven reviewed PR blobs unchanged; three incoming main blobs disjoint and exact.",
-    "workflows": [
-      {
-        "id": 50279809394,
-        "name": "v8-canary",
-        "status": "queued",
-        "conclusion": null,
-        "run_number": 43444,
-        "jobs_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/50279809394/jobs",
-        "logs_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/50279809394/logs",
-        "workflow_id": 336746138
-      },
-      {
-        "id": 50279809382,
-        "name": "Hepta architecture convergence",
-        "status": "pending",
-        "conclusion": null,
-        "run_number": 30444,
-        "jobs_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/50279809382/jobs",
-        "logs_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/50279809382/logs",
-        "workflow_id": 344551465
-      },
-      {
-        "id": 50279809448,
-        "name": "blocking-ci",
-        "status": "queued",
-        "conclusion": null,
-        "run_number": 43753,
-        "jobs_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/50279809448/jobs",
-        "logs_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/50279809448/logs",
-        "workflow_id": 336746106
+    "required_checks_bypassed": false,
+    "observed_at_utc": "2026-12-18 12:19:54 UTC",
+    "check_runs": {
+      "observed_at": "2026-12-18 12:19:54 UTC",
+      "total": 44,
+      "retrieved": 44,
+      "counts": {
+        "skipped": 4,
+        "neutral": 1,
+        "queued": 30,
+        "success": 8,
+        "in_progress": 1
       }
-    ],
-    "required_checks_bypassed": false
+    },
+    "mergeable": true,
+    "mergeable_state": "blocked"
   },
   "remaining": [
-    "Cross-object persistent physical budget ownership",
-    "Actual equal-NFE method execution and independent result reconstruction",
-    "Duration-grid execution and complete global-risk-clock finite validation",
-    "Unknown joint-law and critic calibration",
-    "Independent content groups and frozen-policy quality validation",
-    "Text/audio/image/video deliverable outputs and joint quality/synchronization",
+    "Fix and execute real continuation manifest-schema contract, preserving the actual two-call failure",
+    "Fit observable-state NDU policy on old development contents and evaluate frozen policy on new contents",
+    "Calibrate unknown conditional joint law and real terminal quality",
+    "Cross-process budget persistence, crash recovery and asynchronous cancellation semantics",
+    "Complete text/audio/image/video deliverable decoder chains and joint quality/synchronization",
     "Joint encoder/neuron/generator/controller training under one specified objective",
-    "HIA numerical/tensor/device path and end-to-end measured costs",
+    "HIA real-owner decision integration, numerical/tensor/device execution and end-to-end measured costs",
     "Required CI completion and protected merge"
   ],
   "work_mode": {
@@ -236,6 +261,174 @@
     "all_blockers_closed": false,
     "full_multimodal_foundation_model_complete": false,
     "bp_replaced": false
+  },
+  "exponential_critic": {
+    "status": "actual_completed",
+    "source": "164420a1b78105d4c13db4848cb69c7a817e48fb",
+    "actual_commit": "1f42c46b4ea98847a847dad55b11924227a9aa04",
+    "passed": 1048,
+    "total": 1048,
+    "exit_code": 0,
+    "max_identity_error": 8.881784197001252e-16,
+    "head_fits": 1,
+    "training_risks": 64,
+    "heldout_risks": 38,
+    "policy_cases": 456,
+    "uniform_head_errors": {
+      "safe": 6.1442271757562894e-12,
+      "risky": 6.899634206260209e-7
+    },
+    "root_ce_regret_bound": 0.0006706444448484923,
+    "max_observed_ce_regret": "1.00000000000000E-56",
+    "case_rows": 1048,
+    "case_raw_bytes": 1086660,
+    "case_gzip_bytes": 101771,
+    "case_raw_sha256": "76b37d7e0a0c5aefbafa05dd8b5e9ab61521dc6bb6237d6ce70df52416766e4d",
+    "case_gzip_sha256": "04d2362c911b8e1fa992a3310736c5cf1b2f8359e264e885d60709c59045a0c8",
+    "registered_error_gain": 1.4663733436939348,
+    "general_contraction_claim": false,
+    "model_calls": 0,
+    "backbone_training_steps": 0,
+    "scope": "Finite complete known-law global-CE control and one fixed-feature linear critic solve. Independent risks are function-evaluation points, not independent tasks. No backbone execution, sampled-policy training, multimodal output or new-content generalization claim."
+  },
+  "empirical_utility_catalogue": {
+    "status": "actual_completed",
+    "source": "5d5b19a03194377b287c86237f0760f9987163bf",
+    "actual_commit": "63a6ebe44826193e4afefe5bc072f96fd0fd9b94",
+    "analysis_commit": "18fe72292e74ed70e067cadf14ef094ff6a4fa12",
+    "grid_rows": 1218,
+    "risk_checks": 6090,
+    "categorical_checks": 1218,
+    "joint_score_checks": 1218,
+    "max_decimal_ce_error": 1.1102230246251565e-16,
+    "new_model_calls": 0,
+    "new_fits": 0,
+    "old_content_items": 8,
+    "seeds_per_stratum": 3,
+    "post_observation_exploration": true,
+    "matched_pair_switches": [
+      0.021169367533988737,
+      0.023488815211361442
+    ],
+    "dual_output_cost": 32,
+    "dual_score_wins_full_catalogue": false,
+    "controller_trained": false
+  },
+  "shared_budget_owner": {
+    "status": "process_scoped_mechanism_and_real_terminal_verified",
+    "source": "8806759cff956b29004f8f76fea5afb338e25a45",
+    "mechanism_checks": 12,
+    "mechanism_passed": 12,
+    "real_adapter": {
+      "source": "fd41e5ea767427efa7aa35f2142b5c1f0226b216",
+      "actual_commit": "1f3bb0c39d38372d5db10408da483a5927888515",
+      "job_id": "1a288fdec12-774e-52b7",
+      "exit_code": 0,
+      "routes": 3,
+      "zero_work_rejections": 10,
+      "entered_batch_nfe": 4,
+      "completed_batch_nfe": 4,
+      "sample_nfe": 32,
+      "linear_mac": 2195718144,
+      "post_validation_failure_nonrefundable": true
+    },
+    "cross_process_journal": false,
+    "arbitrary_async_cancellation_guarantee": false
+  },
+  "controlled_continuation": {
+    "source": "3f3d8dc54d84d20ca6395e4d7c3d6cd887e95db6",
+    "original": {
+      "job_id": "1a2891228ac-774e-53cd",
+      "request_digest": "a258caabd295d9d1f04e74799a738e5960a7de43298be52b05ca486c18b7a734",
+      "historical_execution_outcome": "unknown",
+      "future_original_launch_fenced": true,
+      "fence_sha256": "4ca2c22d5f210b75e46eac1960c5e4f734dfcb78a6adaba2d764618bdb4de9bd",
+      "current_process_quiescence_verified": false,
+      "original_request_must_not_be_replayed": true
+    },
+    "independent_v2": {
+      "request_freeze": "19cae8d10853597f728bbef9cb93b34ade9050e0",
+      "job_id": "1a289187f51-774e-5415",
+      "status": "reported_science_failed_originals_being_retrieved",
+      "exit_code": 4,
+      "reason": "Old checkpoint manifest has top-level state_sha256; frozen runner incorrectly accessed a nested metadata field.",
+      "entered_batch_nfe": 2,
+      "completed_batch_nfe": 2,
+      "sample_nfe": 16,
+      "linear_mac": 1097859072,
+      "owner_failed_no_refund": true,
+      "independent_audit_started": false
+    },
+    "repair_status": "New source revision and pre-model schema admission in preparation; original frozen source/result remain unchanged."
+  },
+  "new_content": {
+    "status": "acquired_and_validated_no_generation",
+    "source_freeze": "523a9aaf74a2dc44f852559ed85ea5bf31b3d5f3",
+    "job_id": "1a2890d1365-774e-538a",
+    "exit_code": 0,
+    "images": 8,
+    "downloaded_bytes": 3162916,
+    "requests": 8,
+    "elapsed_seconds": 53.56431891210377,
+    "new_rgb_unique": 8,
+    "new_preprocessed_unique": 8,
+    "old_exact_content_collisions": 0,
+    "official_preprocess_ast_sha256": "420aeba328cbec4cdd5af496e9b910058aa7fd753a79cfc6a170431f20ff262d",
+    "model_weights_loaded": false,
+    "model_forward_calls": 0,
+    "planned_generation_batch_nfe": 624,
+    "planned_generation_sample_nfe": 4992,
+    "plan_frozen_before_new_quality": false,
+    "scope": "Heterogeneous new-to-this-study images, not iid natural photos or pretraining-disjoint content."
+  },
+  "real_state_policy_learning": {
+    "status": "source_and_derivation_preparation_no_fit",
+    "development_contents": 8,
+    "holdout_contents": 8,
+    "controller_unit": "whole batch of eight",
+    "nodes": [
+      0,
+      1,
+      7
+    ],
+    "planned_fixed_ridge_heads": 5,
+    "planned_alpha": 0.5,
+    "planned_initial_eta": [
+      0,
+      0.125,
+      1,
+      2
+    ],
+    "planned_budget": [
+      2,
+      4,
+      16
+    ],
+    "future_quality_available_before_rule_freeze": false,
+    "all_constant_baselines_retained": true
+  },
+  "media_asset_inventory": {
+    "actual_commit": "1f3bb0c39d38372d5db10408da483a5927888515",
+    "job_id": "1a288f788f5-774e-525f",
+    "exit_code": 0,
+    "read_scope": "Named task roots and default model caches only.",
+    "model_imports": 0,
+    "model_calls": 0,
+    "text_base_model_in_checkpoint": false,
+    "text_lora_in_checkpoint": true,
+    "audio_feature_decoder_present": true,
+    "complete_external_text_audio_image_generators_not_found_in_checked_roots": true,
+    "video_generation_chain_verified": false
+  },
+  "blob_policy_gate": {
+    "base": "6ab34ced31815bb7d690766c48acd11530eb9abf",
+    "head": "acaccea1e63168cf3ba8e34062d1ed01dd9b5680",
+    "exit_code": 0,
+    "changed_files": 4,
+    "max_bytes": 512000,
+    "original_archive_exact_path_allowlist": true,
+    "evidence_commit": "c56d38cd4529d8afd31f6a90ca6c98b57411e0e9",
+    "critic_uses_lossless_gzip": true
   }
 }
 
