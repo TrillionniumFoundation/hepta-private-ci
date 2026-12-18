@@ -1,0 +1,19 @@
+{
+  "schema": "ndu-prefix-independent-reader-static-review-v1",
+  "executed": false,
+  "reviewed_source_blob": "b8f80dd40f7aa84c38924a3e5764203c129f4769",
+  "earlier_prepared_blob": "b29af113b9f304ea96df643418a23eae0d00c807",
+  "findings": [
+    {
+      "field": "grid_pos_sha256",
+      "change": "Construct the exact upstream make_sequence_grid_pos(1) geometry: NumPy float32 zeros with shape (1,2), instead of one int64 zero. Both give the same eight zero payload bytes and hash; the revision makes the independent interpretation faithful.",
+      "source": "experiments/multimodal_output_portfolio/control/real_backbone/muni_flow_cursor/upstream/ops.py at afff73a9b9a4eae58c8c0f760f164f1694b3e6c2",
+      "upstream_function": "positions=torch.arange(length, dtype=torch.float32); return torch.stack([positions, torch.zeros(length)], dim=-1)"
+    },
+    {
+      "field": "null_labels_sha256",
+      "basis": "Original image decoder y_embedder.embedding_table.weight has shape [2,768]; the stored model has one class plus the null slot, so eight int64 labels equal 1. Class labels observed in unconditional actual trace remain eight zeros, as frozen original sampler protocol specifies."
+    }
+  ],
+  "execution_status": "No audit execution. Static preparation only, before ROOT-reviewed run."
+}

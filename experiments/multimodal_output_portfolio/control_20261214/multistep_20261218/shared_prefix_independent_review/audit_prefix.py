@@ -254,7 +254,7 @@ def audit(args, report):
                                     grid_sha256=array_sha(grid), grid_steps=25, method="euler", cfg_scale=4.,
                                     pred_type="v", noise_scale=1., cfg_rescale_phi=0., scheduler_eps=.05,
                                     sampler_eps=.05, labels_sha256=array_sha(np.zeros(8, dtype=np.int64)),
-                                    grid_pos_sha256=array_sha(np.zeros(1, dtype=np.int64)),
+                                    grid_pos_sha256=array_sha(np.zeros((1, 2), dtype=np.float32)),
                                     null_labels_sha256=array_sha(np.full(8,
                                         weight_shapes["y_embedder.embedding_table.weight"][0] - 1,
                                         dtype=np.int64)))
