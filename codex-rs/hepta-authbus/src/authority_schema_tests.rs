@@ -121,9 +121,9 @@ async fn main_v4_issuer_history_and_migration_checksums_survive_upgrade() {
 
     let upgraded = AuthBusAuthorityStore::open(&path)
         .await
-        .expect("normal v5 owner");
+        .expect("normal current owner");
     upgraded.pool.close().await;
-    let checked = open_durable_pool(&path).await.expect("v5 store");
+    let checked = open_durable_pool(&path).await.expect("upgraded store");
     let after = sqlx::query_as::<_, (i64, Vec<u8>)>(checksum_query)
         .fetch_all(&checked)
         .await
@@ -139,6 +139,6 @@ async fn main_v4_issuer_history_and_migration_checksums_survive_upgrade() {
     let count: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM _sqlx_migrations")
         .fetch_one(&checked)
         .await
-        .expect("v5 applied");
-    assert_eq!(count, 5);
+        .expect("all nine migrations applied");
+    assert_eq!(count, 9);
 }

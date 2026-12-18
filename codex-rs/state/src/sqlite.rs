@@ -31,6 +31,10 @@ use std::time::Instant;
 #[path = "sqlite_owner_pool.rs"]
 mod owner_pool;
 
+#[cfg(windows)]
+#[path = "sqlite_private_windows.rs"]
+mod private_windows;
+
 #[cfg(test)]
 #[path = "sqlite_pool_tests.rs"]
 mod pool_tests;

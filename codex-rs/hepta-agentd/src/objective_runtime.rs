@@ -511,7 +511,7 @@ fn authentication_is_current(
             sequence: auth.sequence,
             expires_at_ms: auth.expires_at_ms,
         },
-        signature: auth.signature,
+        signature: auth.signature.into(),
     };
     match message.authenticate(
         &issuer,

@@ -1,4 +1,4 @@
-use codex_hepta_authbus::AuthBusAuthorityStore;
+use codex_hepta_authbus::AuthBusAuthorityOwner;
 use codex_hepta_authbus::Error;
 use codex_hepta_authbus::IssuerPurpose;
 use codex_hepta_authbus::IssuerRegistration;
@@ -20,12 +20,26 @@ fn config(temp: &TempDir) -> SqliteConfig {
     SqliteConfig::new_for_testing(AbsolutePathBuf::try_from(temp.path().to_path_buf()).unwrap())
 }
 
+fn private_authority_parent(temp: &TempDir) -> std::path::PathBuf {
+    #[cfg(windows)]
+    {
+        let path = temp.path().join("owner");
+        let directory = codex_utils_path::create_private_state_directory(&path).unwrap();
+        directory.sync_all().unwrap();
+        path.canonicalize().unwrap()
+    }
+    #[cfg(not(windows))]
+    {
+        temp.path().canonicalize().unwrap()
+    }
+}
+
 fn fixture(sequence: u64) -> (SigningKey, IssuerRegistration, SignedMessage) {
     let key = SigningKey::from_bytes(&[77; 32]);
     let issuer = IssuerRegistration {
         issuer_id: StableId::new("issuer:rollback").unwrap(),
         key_epoch: Generation::new(/*value*/ 7).unwrap(),
-        verifying_key: key.verifying_key(),
+        verifying_key: key.verifying_key().into(),
         revoked: false,
     };
     let claims = SignedMessageClaims {
@@ -39,7 +53,14 @@ fn fixture(sequence: u64) -> (SigningKey, IssuerRegistration, SignedMessage) {
         expires_at_ms: u64::MAX,
     };
     let signature = key.sign(&claims.signing_bytes()).to_bytes();
-    (key, issuer, SignedMessage { claims, signature })
+    (
+        key,
+        issuer,
+        SignedMessage {
+            claims,
+            signature: signature.into(),
+        },
+    )
 }
 
 async fn admit(
@@ -175,21 +196,34 @@ async fn issuer_retirement_proof_prunes_replay_rows_but_tombstone_prevents_resur
         .unwrap();
     external = pending;
 
-    let authority = AuthBusAuthorityStore::open(&temp.path().join("authbus-authority.sqlite"))
-        .await
-        .unwrap();
+    // Bootstrap the real owner with independently retained private parents.
+    let authority_database = TempDir::new().unwrap();
+    let authority_checkpoint = TempDir::new().unwrap();
+    let database_path =
+        private_authority_parent(&authority_database).join("authbus-authority.sqlite");
+    let checkpoint_path =
+        private_authority_parent(&authority_checkpoint).join("authbus-checkpoint.json");
+    let authority = AuthBusAuthorityOwner::bootstrap_new(
+        &database_path,
+        checkpoint_path,
+        "evidence-retirement",
+    )
+    .await
+    .unwrap();
     authority
+        .admin()
         .enroll_issuer(
             IssuerPurpose::Message,
             IssuerSpec {
                 issuer_id: issuer.issuer_id.clone(),
                 key_epoch: issuer.key_epoch,
-                verifying_key: key.verifying_key(),
+                verifying_key: key.verifying_key().into(),
             },
         )
         .await
         .unwrap();
     authority
+        .admin()
         .revoke_issuer(
             IssuerPurpose::Message,
             &issuer.issuer_id,
@@ -199,6 +233,7 @@ async fn issuer_retirement_proof_prunes_replay_rows_but_tombstone_prevents_resur
         .await
         .unwrap();
     let retirement = authority
+        .admin()
         .retire_issuer_epoch(
             IssuerPurpose::Message,
             &issuer.issuer_id,
