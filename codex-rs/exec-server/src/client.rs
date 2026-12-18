@@ -2144,12 +2144,14 @@ mod tests {
     async fn connect_stdio_command_initializes_json_rpc_client() {
         let started = std::time::Instant::now();
         record_deadline_phase(started, "stdio", "connect-begin");
-        let result = super::stdio_initialization_phases::observe(ExecServerClient::connect_stdio_command(StdioExecServerConnectArgs {
-            command: crate::client_stdio_tests::stdio_command(),
-            client_name: "stdio-test-client".to_string(),
-            initialize_timeout: Duration::from_secs(1),
-            resume_session_id: None,
-        }))
+        let result = super::stdio_initialization_phases::observe(
+            ExecServerClient::connect_stdio_command(StdioExecServerConnectArgs {
+                command: crate::client_stdio_tests::stdio_command(),
+                client_name: "stdio-test-client".to_string(),
+                initialize_timeout: Duration::from_secs(1),
+                resume_session_id: None,
+            }),
+        )
         .await;
         record_deadline_phase(
             started,
