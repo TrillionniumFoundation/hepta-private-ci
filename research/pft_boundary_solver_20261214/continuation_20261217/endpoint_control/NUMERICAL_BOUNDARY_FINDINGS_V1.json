@@ -1,0 +1,81 @@
+{
+  "schema": "hepta.pft.endpoint-control-independent-boundary-findings.v1",
+  "source_git_blob": "4190cd952b43ef20fd1cf0bbfbb5f75ee1b8a070",
+  "source_sha256": "afd77d245ff2bce72afc1059dfa381de3640fd53da27ed9bba92020d641c5374",
+  "evidence_form": "Transcribed from the successful exec tool output before the executor went offline; this is a review artifact, not recovered raw bytes of the local JSON file.",
+  "original_local_file_bytes_recovered": false,
+  "original_17_tests_rerun": false,
+  "executed_targeted_cases": 11,
+  "shared_vertical": [
+    {
+      "scale": 0.0001,
+      "actual_final_scale": 0.00010000000474974513,
+      "actual_final_a": -9.210339411765048
+    },
+    {
+      "scale": 0.000001,
+      "actual_final_scale": 9.997165761888027e-7,
+      "actual_final_a": -13.823813682678312
+    },
+    {
+      "scale": 1e-8,
+      "actual_final_scale": -7.450580596923828e-8,
+      "control_error": "ArithmeticError: positive scale lost to floating-point cancellation"
+    },
+    {
+      "scale": 1e-10,
+      "actual_final_scale": 0.0000019073486328125,
+      "actual_final_a": 24
+    }
+  ],
+  "energy": [
+    {
+      "model": "HomogeneousPath",
+      "horizon": 1e-308,
+      "expected_stable": 2.4022650695910073e+307,
+      "error": "OverflowError: (34, 'Numerical result out of range')"
+    },
+    {
+      "model": "HomogeneousPath",
+      "horizon": 1e+308,
+      "expected_stable": 2.402265069591006e-309,
+      "actual": 0
+    },
+    {
+      "model": "AffineScalarPath",
+      "horizon": 1e-308,
+      "expected_stable": 3.8840969994784804e+307,
+      "error": "OverflowError: (34, 'Numerical result out of range')"
+    },
+    {
+      "model": "AffineScalarPath",
+      "horizon": 1e+308,
+      "expected_stable": 3.88409699947848e-309,
+      "actual": 0
+    },
+    {
+      "model": "AffineSharedPath",
+      "horizon": 1e-308,
+      "expected_stable": 2.4022650695910073e+307,
+      "actual": 2.4022650695910073e+307
+    },
+    {
+      "model": "AffineSharedPath",
+      "horizon": 1e+308,
+      "expected_stable": 2.402265069591006e-309,
+      "actual": 0
+    }
+  ],
+  "scalar_affine_large_crossing": {
+    "x": 1e+200,
+    "y": -1e+200,
+    "horizon": 1,
+    "expected_scale": 1,
+    "expected_shift": -2e+200,
+    "error": "OverflowError: math range error"
+  },
+  "static_only_findings": [
+    "AffineSharedPath.flow computes distance*time/horizon; a finite normalized time can overflow at the multiply before division. A targeted execution of this extra case was NOT dispatched because the executor was offline.",
+    "Exact positive Fraction scale=1/10^400 converts to float 0 and then raises UnreachableEndpoints in EndpointMoments.solve, conflating floating range exhaustion with exact mathematical infeasibility. Static code reasoning only."
+  ]
+}
