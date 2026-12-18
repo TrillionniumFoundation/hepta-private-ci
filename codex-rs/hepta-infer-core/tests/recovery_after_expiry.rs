@@ -396,7 +396,12 @@ fn fresh_rotated_terminal_receipt_releases_after_dispatch_lease_expiry() -> Test
         &signed,
     )
     .unwrap();
+    // Windows enforces the journal owner's exclusive lock against separate reads.
+    // Capture bytes after closing that owner, then verify exact replay.
+    drop(control);
     let before = fs::read(&paths.journal).unwrap();
+    control = DurableInferenceControl::open(&paths.journal, /*capacity*/ 8)?;
+    assert_eq!(control.native_record("request-1"), Some(&held));
     for (apply_at, expected) in [
         (RECOVERY_NOW - 2, RecoveryContractError::NotYetValid),
         (RECOVERY_NOW + 100, RecoveryContractError::Expired),
@@ -408,7 +413,10 @@ fn fresh_rotated_terminal_receipt_releases_after_dispatch_lease_expiry() -> Test
             Err(DurableError::InvalidTime)
         );
         assert_eq!(control.native_record("request-1"), Some(&held));
+        drop(control);
         assert_eq!(fs::read(&paths.journal).unwrap(), before);
+        control = DurableInferenceControl::open(&paths.journal, /*capacity*/ 8)?;
+        assert_eq!(control.native_record("request-1"), Some(&held));
     }
     let released = control
         .reconcile_native_recovery("request-1", &recovery_plan, RECOVERY_NOW, &verified)
@@ -463,7 +471,12 @@ fn fresh_rotated_dual_control_retirement_releases_after_lease_expiry() -> TestRe
     let verified =
         verify_recovery_retirement(RECOVERY_NOW, &fixture.trust_keys, &recovery_plan, &signed)
             .unwrap();
+    // Windows enforces the journal owner's exclusive lock against separate reads.
+    // Capture bytes after closing that owner, then verify exact replay.
+    drop(control);
     let before = fs::read(&paths.journal).unwrap();
+    control = DurableInferenceControl::open(&paths.journal, /*capacity*/ 8)?;
+    assert_eq!(control.native_record("request-2"), Some(&held));
     for (apply_at, expected) in [
         (RECOVERY_NOW - 2, RecoveryContractError::NotYetValid),
         (RECOVERY_NOW + 100, RecoveryContractError::Expired),
@@ -480,7 +493,10 @@ fn fresh_rotated_dual_control_retirement_releases_after_lease_expiry() -> TestRe
             Err(DurableError::InvalidTime)
         );
         assert_eq!(control.native_record("request-2"), Some(&held));
+        drop(control);
         assert_eq!(fs::read(&paths.journal).unwrap(), before);
+        control = DurableInferenceControl::open(&paths.journal, /*capacity*/ 8)?;
+        assert_eq!(control.native_record("request-2"), Some(&held));
     }
     let released = control
         .retire_native_indeterminate_recovery("request-2", &recovery_plan, RECOVERY_NOW, &verified)
