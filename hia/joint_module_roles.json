@@ -1463,6 +1463,48 @@
       "source_revision": "e4ed1b3a3864eed0155797906fd62aae6bdb70d5",
       "source_git_blob": "044377699e25f80ad21b32d5391f046e58f2ffa9",
       "source_sha256": "4491fa96fa2cdbf7f3ea5a67d86f9c120a1d77f41ebdc101b5113cb9d95b1504"
+    },
+    {
+      "module": "objective_timestamp",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/objective_timestamp.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing admit_objective_v1 UTC-to-microsecond parsing at its two original observedAt/deadline call sites. HIA owns the complete Gregorian date, clock and 1..6 fraction parser. Source authentication, trusted time, future/stale/deadline error ordering, canonical digests, Objective compilation and every journal/write remain with their existing owners. Native boundary errors are OBJ-E010 and never select a Rust parser fallback.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-objective",
+          "path": "codex-rs/hepta-objective"
+        },
+        {
+          "package": "codex-hepta-intelligence",
+          "path": "codex-rs/hepta-intelligence",
+          "via": [
+            {
+              "package": "codex-hepta-objective",
+              "path": "codex-rs/hepta-objective"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-objective",
+              "path": "codex-rs/hepta-objective"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_objective_timestamp_abi.py",
+      "source_revision": null,
+      "source_git_blob": "fca41eb88bc2f0be566b20e8f115d6225187b5da",
+      "source_sha256": "252888b2e0918e071998f7c9327cceedcc354ed7bdbb9ad936551fc2b7f2b787"
     }
   ],
   "platform_components": [

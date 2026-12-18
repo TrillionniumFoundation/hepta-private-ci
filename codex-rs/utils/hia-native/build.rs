@@ -35,6 +35,9 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_OBJECTIVE_FEASIBILITY").is_some() {
         link_native("objective_feasibility");
     }
+    if std::env::var_os("CARGO_FEATURE_OBJECTIVE_TIMESTAMP").is_some() {
+        link_native("objective_timestamp");
+    }
     if std::env::var_os("CARGO_FEATURE_COGNITIVE_REVISION").is_some() {
         link_native("cognitive_revision");
     }

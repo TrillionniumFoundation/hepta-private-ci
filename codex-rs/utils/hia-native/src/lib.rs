@@ -62,6 +62,7 @@ impl Error for NativeAbiError {}
     feature = "memory-outcome-transition",
     feature = "memory-recall-decision",
     feature = "objective-feasibility",
+    feature = "objective-timestamp",
     feature = "cognitive-revision",
     feature = "cognitive-retrieval-rank",
     feature = "context-selection",
@@ -129,6 +130,11 @@ pub use memory_recall_decision::memory_recall_decision;
 mod objective;
 #[cfg(feature = "objective-feasibility")]
 pub use objective::objective_feasibility;
+
+#[cfg(feature = "objective-timestamp")]
+mod objective_timestamp;
+#[cfg(feature = "objective-timestamp")]
+pub use objective_timestamp::objective_timestamp;
 
 #[cfg(feature = "cognitive-revision")]
 mod cognitive;
