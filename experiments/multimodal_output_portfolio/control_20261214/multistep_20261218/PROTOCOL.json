@@ -1,0 +1,37 @@
+{
+  "schema": "hepta.research.state-dependent-joint-ce.v1",
+  "date_new_york": "2026-12-18",
+  "status": "frozen_before_first_scientific_run",
+  "base_source_commit": "1d09b070c5e15400890483171d53275154f5d289",
+  "base_protocol": "../LEARNING_PROTOCOL.json",
+  "base_protocol_sha256": "b075fdb1665eee13a83247c47be94454fbe7a19a74bed67cbaff62cdd340bd2e",
+  "claim_scope": "Exact finite recursive policy learning with state-dependent risk and discount. Synthetic quality bits; no real media, encoder training, measured GPU advantage or general NDU claim.",
+  "value": "V_h(s)=CE_{rho(h,s),pi(a|s)P(s'|s,a)}(x); x_stop=G(s)-emit_price; x_refine=-price_a+d(h,s)*V_{h-1}(s'). At h=0 emit is compulsory.",
+  "risk_map": {"base": 0.5, "missing_fraction_coefficient": 1.5, "remaining_fraction_coefficient": 0.5, "formula": "rho=base+missing_fraction_coefficient*(1-popcount(s)/4)+remaining_fraction_coefficient*h/H"},
+  "discount_map": {"base_rate": 0.04, "mean_interference_coefficient": 0.16, "missing_fraction_coefficient": 0.04, "remaining_duration_coefficient": 0.25, "formula": "d=exp(-(base_rate+mean_interference_coefficient*mean(context[4:8])+missing_fraction_coefficient*(1-popcount(s)/4))*(1+remaining_duration_coefficient*h/H))"},
+  "preference_ownership": "Risk and discount maps are frozen observed pre-state functions, not trainable scores. Strict joint equivalence uses environment eta=rho*d and action lottery eta=rho.",
+  "resource_semantics": "At most four unit refinements and one unit emission, budget five. Reset does not refund work. Physical work uses pi*P, never tilted probabilities or discount. Controller execution time is measured separately, outside the abstract five-unit budget.",
+  "contexts": {"train_count": 64, "heldout_count": 128, "train_seed": 202612181, "heldout_seed": 202612182},
+  "training": {
+    "policy_seeds": [11, 29, 47], "iterations": 1200, "learning_rate": 0.02,
+    "adam_beta1": 0.9, "adam_beta2": 0.999, "adam_epsilon": 1e-8, "trace_every": 100,
+    "methods": ["exact_risk_adjoint", "physical_occupancy_ablation"],
+    "ablation": "Keep the same local logit derivative; replace only the multistep risk-and-discount adjoint by physical occupancy. This is not the gradient of the registered objective. Retain outcomes regardless of ranking.",
+    "selection": "Fixed final iteration for every seed and method. No oracle labels, held-out tuning, checkpoint selection, entropy bonus or parameter editing. Full-batch ascent through a 581-parameter tanh MLP."
+  },
+  "verification": {
+    "central_step": 1e-5, "absolute_tolerance": 1e-7, "relative_tolerance": 1e-4,
+    "coordinates_by_block": [8, 4, 8, 4], "random_directions": 8, "seed": 202612183,
+    "gradient_contexts": 4, "phases": ["first_seed_initial", "first_seed_final"],
+    "failure_action": "Save failed attempt and halt before held-out evaluation."
+  },
+  "evaluation": {
+    "heldout_rule": "Create and evaluate held-out contexts only after all six training runs complete.",
+    "baselines": ["exact_recursive_bellman", "myopic_same_current_preferences", "fixed_round_robin", "uniform_including_emit", "emit_now"],
+    "learned_outputs": ["stochastic", "greedy"],
+    "report": ["recursive_utility", "raw_terminal_utility", "undiscounted_utility_cost", "physical_work", "four_bit_success_probability", "stopping_distribution", "oracle_gap", "all_per_context_values", "wall_seconds", "process_cpu_seconds"],
+    "comparison": "Across-seed mean greedy exact-adjoint value minus myopic; paired context bootstrap. Report every seed and negative differences. Equal hard cap, not equal realized work.",
+    "bootstrap_replicates": 1000, "bootstrap_seed": 202612184
+  },
+  "retention": "Append attempts; keep errors and unfavorable outcomes; record source hashes, parameters, context hashes and runtime. Historical results are not overwritten."
+}
