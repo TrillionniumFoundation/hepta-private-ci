@@ -42,6 +42,11 @@ impl Fixture {
     fn start() -> Result<Self> {
         // A separate owned fixture below canonical /tmp allows an actual other
         // UID to traverse only this 0711 parent, never the owner's 0700 key root.
+        #[cfg(target_os = "linux")]
+        let parent = std::env::var_os("CODEX_BAZEL_LINUX_SOCKET_TMPDIR")
+            .map_or_else(|| Path::new("/tmp").to_path_buf(), PathBuf::from)
+            .canonicalize()?;
+        #[cfg(not(target_os = "linux"))]
         let parent = Path::new("/tmp").canonicalize()?;
         let directory = tempfile::Builder::new().prefix("hco-").tempdir_in(parent)?;
         std::fs::set_permissions(directory.path(), std::fs::Permissions::from_mode(0o711))?;

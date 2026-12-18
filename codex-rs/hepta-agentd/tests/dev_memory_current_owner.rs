@@ -21,6 +21,14 @@ struct Fixture {
 
 impl Fixture {
     fn new() -> Result<Self> {
+        #[cfg(target_os = "linux")]
+        let directory = match std::env::var_os("CODEX_BAZEL_LINUX_SOCKET_TMPDIR") {
+            Some(parent) => tempfile::Builder::new()
+                .permissions(std::fs::Permissions::from_mode(0o700))
+                .tempdir_in(parent)?,
+            None => tempfile::tempdir()?,
+        };
+        #[cfg(not(target_os = "linux"))]
         let directory = tempfile::tempdir()?;
         let parent = directory.path().canonicalize()?;
         let root = parent.join("owner");
