@@ -133,9 +133,12 @@ The following artifacts retain separate source identities and experimental scope
 | Fixed-diffusion cache | [Paired timings and limitations](fixed_diffusion_validation/RESULTS_ZH.md), [full learning replay](results/fixed_learning_v1/summary.json) |
 | Smooth risk channel | [TP2/C1 proof](MOVING_BOUNDARY_C1_CHANNEL_THEORY.md), [NumPy qualification](SMOOTH_RISK_QUALIFICATION_ZH.md), [full Torch VJP qualification](torch_smooth_validation/RESULTS_ZH.md), [independent review](audit/torch_smooth_review/REVIEW_ZH.md) |
 | Correlated boundary | [Joint Gaussian reduction and independent simulation](JOINT_GAUSSIAN_ZH.md) |
-| Repeated events | [Calendar-time renewal specification](REFRACTORY_RENEWAL_CLOSURE.md), [forward qualification retaining every refinement failure](renewal_validation/RESULTS_ZH.md) |
+| Repeated events | [Calendar-time renewal specification](REFRACTORY_RENEWAL_CLOSURE.md), [forward qualification retaining every refinement failure](renewal_validation/RESULTS_ZH.md), [first-order VJP and one Torch update](renewal_vjp/RESULTS_ZH.md) |
 | Direct calibration | [Scalar inverse problem, fresh 272-attempt run and failure analysis](calibration/RESULTS_ZH.md) |
+| Protected C1 edits | [Nine frozen-feature margin edits, independent references and rejected cases](c1_margin_edit/RESULTS_ZH.md), [independent review](audit/c1_margin_edit_review/REVIEW_ZH.md) |
+| Local physical identification | [Perpetual F/G inverse and 14-case qualification](dual_channel_identification/RESULTS_ZH.md), [two-positive-discount inverse, full covariance and frozen protocol](two_discount_identification/README.md) |
 | Native adoption | [Explicit research profile](INTEGRATION_PROFILE.json), [HIA numerical contract](HIA_NUMERICAL_CONTRACT_ZH.md) |
+| Compute resources | [Initial provider snapshot](audit/compute_readiness.json), [inconclusive later recheck](audit/COMPUTE_RECHECK_20261218.md) |
 
 ### Reproduction
 
@@ -149,7 +152,8 @@ python fixed_diffusion_validation/benchmark.py --output fixed_diffusion_validati
 python replay_fixed_learning.py --output results/new_learning_replay
 python qualify_smooth_risk.py --output results/new_smooth_risk.json
 python calibration/run_risk_calibration.py --source-commit b8edcbf57159150d02e4c635d2f3d9c4b4bf7268 --output calibration/results/new_run
-python plot_qualification.py --output-dir /tmp/new_hcsn_figures
+python -B plot_qualification.py --output-dir /tmp/new_hcsn_figures
+python -B plot_renewal_qualification.py --output-dir /tmp/new_hcsn_figures
 ```
 
 The plotting script reads retained results and performs no new experiment.
