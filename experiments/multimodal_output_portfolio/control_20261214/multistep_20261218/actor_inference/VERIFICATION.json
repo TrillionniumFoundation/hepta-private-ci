@@ -1,0 +1,204 @@
+{
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "system": "Linux",
+    "machine": "x86_64",
+    "openblas_threads": "1",
+    "omp_threads": "1"
+  },
+  "execution_commit": "b6a6de490cbba6cf5597b6111b3aa0c30bb42b82",
+  "status": "passed",
+  "source_sha256": {
+    "../RESULTS.json": "936c5d4878d04b7fed983f99991c3194936d20dfd57937f8cef3a56f00e0eb1b",
+    "../PROTOCOL.json": "bf7a290974582542db0c84d52bf174d9142235fc4d4e927ea438b56b03183628",
+    "../../LEARNING_PROTOCOL.json": "b075fdb1665eee13a83247c47be94454fbe7a19a74bed67cbaff62cdd340bd2e",
+    "../../learned_control.py": "0ba27b6dcb1fe5bb9567c36ce8f5c62bd3567084d331b0ae58490391ad45a940",
+    "actor.py": "873397b123f37ee47c56c7cb6808cef39702bfe2d3b3d307f68e3dd97870a4c0",
+    "export.py": "87487f7b34a5ec93156495e381ec19b6e03e6822c4d221f35ca2dc828f415d1c",
+    "verify.py": "f606b61b95baa4bcd5f90f49a16839aa8478d28b906fd036a1ee24747de0297b",
+    "PROTOCOL.json": "d3b41d635bfd6eda05c5db88a5c64167a4b7fb890a22c79185960389c7f5fb7e",
+    "exact_risk_adjoint_seed11.json": "8974eebf2ed8684d7ce8fb3ded95496d30e7c7ab2e5e695ff34688432317ddd3",
+    "exact_risk_adjoint_seed29.json": "b87bddb2b886b038b3f8aa83dba9d2d65ee7521543f3f551116e76f6c4bff9fa",
+    "exact_risk_adjoint_seed47.json": "c123abe0ffb992b9d4e19e8c3abd899f3de0a62755572b11f4394aec2a0fa283",
+    "physical_occupancy_ablation_seed11.json": "483048751979848cd5c6813dfe5ee9f38005dcce507581159db2c61d1481300c",
+    "physical_occupancy_ablation_seed29.json": "c1aee81b5fdcab728fb758716f8533cc04688a995a6289b8951958b549fd11bd",
+    "physical_occupancy_ablation_seed47.json": "c23a28f14f06b17608a1230b70828cf235f496f9706a975f0d8c42e051bf15fb",
+    "INDEX.json": "35da977367729951425df0418f2d8467ba2aaf76760cb5745ea8d85a5aded7f7"
+  },
+  "scientific_source_sha256": {
+    "multistep_20261218/PROTOCOL.json": "bf7a290974582542db0c84d52bf174d9142235fc4d4e927ea438b56b03183628",
+    "multistep_20261218/train.py": "675ccb2bc60dd03df3284a870d6c6ce99025e100627a7a7c10943b72575302ff",
+    "multistep_20261218/joint_control.py": "f1eb143a4322bbd26cf176f8d0da5fa8b3de06b86dc8e0262a1b0c3cf4604dbe",
+    "multistep_20261218/verification.py": "e92cfe4046bfbb42c49cb4b32951d9cefa64e0f2c2bcb46e987affc574466797",
+    "learned_control.py": "0ba27b6dcb1fe5bb9567c36ce8f5c62bd3567084d331b0ae58490391ad45a940",
+    "LEARNING_PROTOCOL.json": "b075fdb1665eee13a83247c47be94454fbe7a19a74bed67cbaff62cdd340bd2e"
+  },
+  "training_updates": 0,
+  "bellman_evaluations": 0,
+  "reference_forward_calls": 6,
+  "positive_step_points": 49152,
+  "probability_scalar_comparisons": 245760,
+  "forced_emit_points": 12288,
+  "max_normalization_error": 5.551115123125783e-16,
+  "models": [
+    {
+      "model_id": "exact_risk_adjoint_seed11",
+      "states": 8192,
+      "max_probability_abs_error": 1.7763568394002505e-15,
+      "greedy_mismatches": 0,
+      "parameter_sha256": "1f3bee2bac020205c6e857f374066f58ff85d5e4a75d7279fbf133354da1d423"
+    },
+    {
+      "model_id": "exact_risk_adjoint_seed29",
+      "states": 8192,
+      "max_probability_abs_error": 2.220446049250313e-15,
+      "greedy_mismatches": 0,
+      "parameter_sha256": "832033e9205273eb98490bd5090b8d6749ab8b007c9b6ce7831aeebce66c8eba"
+    },
+    {
+      "model_id": "exact_risk_adjoint_seed47",
+      "states": 8192,
+      "max_probability_abs_error": 3.219646771412954e-15,
+      "greedy_mismatches": 0,
+      "parameter_sha256": "ca63c2474fc8594b4c4dea493c6fbf0c82d5cbe1b9ed9fe172f76f1a4c674a4b"
+    },
+    {
+      "model_id": "physical_occupancy_ablation_seed11",
+      "states": 8192,
+      "max_probability_abs_error": 1.942890293094024e-15,
+      "greedy_mismatches": 0,
+      "parameter_sha256": "b80d6e05e963eab7db0c4c5a95b52972528952a7e1bde4f8a3e88aec8554f650"
+    },
+    {
+      "model_id": "physical_occupancy_ablation_seed29",
+      "states": 8192,
+      "max_probability_abs_error": 2.220446049250313e-15,
+      "greedy_mismatches": 0,
+      "parameter_sha256": "1700ddb53a22a74076e00b195a1420343dc50df5359cdc0d0ece59a127e1ec68"
+    },
+    {
+      "model_id": "physical_occupancy_ablation_seed47",
+      "states": 8192,
+      "max_probability_abs_error": 2.1094237467877974e-15,
+      "greedy_mismatches": 0,
+      "parameter_sha256": "623471d5da85eb0a1b1a1e94d18e0d9aac37c1b3540efed3a88cef28a72066be"
+    }
+  ],
+  "invalid_input_cases_per_model": [
+    "missing_key",
+    "extra_key",
+    "not_object",
+    "zero_step_bad_context",
+    "quality_bits_0",
+    "quality_bits_1",
+    "quality_bits_2",
+    "quality_bits_3",
+    "quality_bits_4",
+    "quality_bits_5",
+    "quality_bits_6",
+    "remaining_steps_0",
+    "remaining_steps_1",
+    "remaining_steps_2",
+    "remaining_steps_3",
+    "remaining_steps_4",
+    "remaining_steps_5",
+    "remaining_steps_6",
+    "budget_0",
+    "budget_1",
+    "budget_2",
+    "budget_3",
+    "budget_4",
+    "budget_5",
+    "budget_6",
+    "budget_mismatch_h0",
+    "budget_mismatch_h1",
+    "budget_mismatch_h2",
+    "budget_mismatch_h3",
+    "budget_mismatch_h4",
+    "context_type_0",
+    "context_type_1",
+    "context_type_2",
+    "context_type_3",
+    "context_type_4",
+    "context_type_5",
+    "context_type_6",
+    "context_type_7",
+    "context_type_8",
+    "context_type_9",
+    "outside_coordinate_0_-inf",
+    "outside_coordinate_0_inf",
+    "outside_coordinate_1_-inf",
+    "outside_coordinate_1_inf",
+    "outside_coordinate_2_-inf",
+    "outside_coordinate_2_inf",
+    "outside_coordinate_3_-inf",
+    "outside_coordinate_3_inf",
+    "outside_coordinate_4_-inf",
+    "outside_coordinate_4_inf",
+    "outside_coordinate_5_-inf",
+    "outside_coordinate_5_inf",
+    "outside_coordinate_6_-inf",
+    "outside_coordinate_6_inf",
+    "outside_coordinate_7_-inf",
+    "outside_coordinate_7_inf",
+    "outside_coordinate_8_-inf",
+    "outside_coordinate_8_inf",
+    "outside_coordinate_9_-inf",
+    "outside_coordinate_9_inf",
+    "outside_coordinate_10_-inf",
+    "outside_coordinate_10_inf",
+    "outside_coordinate_11_-inf",
+    "outside_coordinate_11_inf"
+  ],
+  "invalid_input_rejections": 384,
+  "valid_endpoint_acceptances": 144,
+  "altered_artifact_rejections": 30,
+  "unregistered_model_rejections": 4,
+  "standalone_cli": "passed; no default model",
+  "timing": [
+    {
+      "model_id": "exact_risk_adjoint_seed11",
+      "requests": 512,
+      "cpu_seconds": 0.026359486000000487,
+      "wall_seconds": 0.030547605000037947
+    },
+    {
+      "model_id": "exact_risk_adjoint_seed29",
+      "requests": 512,
+      "cpu_seconds": 0.01875032600000015,
+      "wall_seconds": 0.02490196099995501
+    },
+    {
+      "model_id": "exact_risk_adjoint_seed47",
+      "requests": 512,
+      "cpu_seconds": 0.01812864600000008,
+      "wall_seconds": 0.018604146000029687
+    },
+    {
+      "model_id": "physical_occupancy_ablation_seed11",
+      "requests": 512,
+      "cpu_seconds": 0.02009385599999991,
+      "wall_seconds": 0.02229944600003364
+    },
+    {
+      "model_id": "physical_occupancy_ablation_seed29",
+      "requests": 512,
+      "cpu_seconds": 0.02344898500000081,
+      "wall_seconds": 0.024524052000060692
+    },
+    {
+      "model_id": "physical_occupancy_ablation_seed47",
+      "requests": 512,
+      "cpu_seconds": 0.02199675199999973,
+      "wall_seconds": 0.053677106999998614
+    }
+  ],
+  "timing_scope": {
+    "requests_per_model": 512,
+    "warmup_per_model": 32,
+    "measure": "JSON state parse + domain validation + feature construction + MLP + result construction. Loaded weights; excludes startup/loading, JSON output encoding, transport and reference verification.",
+    "claim": "CPU/wall measurements are descriptive; no complete comparable baseline and no speedup claim."
+  },
+  "speedup_claim": false
+}
