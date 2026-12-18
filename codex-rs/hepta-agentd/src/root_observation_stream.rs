@@ -51,9 +51,13 @@ impl RootObservationStream {
         timeout: Duration,
         lifetime: Duration,
     ) -> Result<Self, AgentdRootAuthorityError> {
-        Self::from_stream_for_uid(stream, peer, root_pidfd, timeout, lifetime, 0)
+        if lifetime.is_zero() || lifetime > Duration::from_secs(300) {
+            return Err(AgentdRootAuthorityError::Refused);
+        }
+        Self::from_stream_until(stream, peer, root_pidfd, timeout, Instant::now() + lifetime)
     }
 
+    #[cfg(test)]
     pub(super) fn from_stream_for_uid(
         stream: UnixStream,
         peer: AgentdRootAuthorityPeer,
