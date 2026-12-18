@@ -1,6 +1,8 @@
 //! Version adapter for the existing durable capture state machine.
 //! Only the retrieval branch requires a borrowed Started/terminal view.
 
+use codex_hepta_agentd::HistoricalAppendReceiptV1;
+use codex_hepta_agentd::HistoricalAppendStateV1;
 use codex_hepta_agentd::NativeRetrievalTerminalCaptureBindingV2;
 use codex_hepta_agentd::NativeRetrievalTerminalInputV1;
 use codex_hepta_agentd::NativeRetrievalTerminalUseV1;
@@ -17,8 +19,6 @@ use codex_hepta_infer_core::durable_control::DurableInferenceControl;
 use codex_hepta_infer_core::durable_control::capture::NativeCaptureRequestV1;
 use codex_hepta_infer_core::durable_control::capture::native_capture_record_digest_v1;
 use codex_hepta_infer_core::durable_control::capture::native_capture_request_v1;
-use codex_hepta_agentd::HistoricalAppendReceiptV1;
-use codex_hepta_agentd::HistoricalAppendStateV1;
 use codex_hepta_types::Digest32;
 use tokio::time::Instant;
 use tokio::time::timeout_at;
