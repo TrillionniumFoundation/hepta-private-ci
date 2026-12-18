@@ -21,8 +21,13 @@ def certainty_equivalent(probability, value, risk):
             or not np.all(np.isfinite(eta)) or np.any(p < 0) or np.any(eta < 0)
             or not np.allclose(p.sum(-1), 1, rtol=0, atol=2e-14)):
         raise ValueError("Finite normalized probabilities, finite values and nonnegative risk required")
-    mean = np.sum(p * x, axis=-1)
-    delta = np.where(p > 0, x - mean[..., None], 0)
+    with np.errstate(over="ignore", invalid="ignore"):
+        mean = np.sum(p * x, axis=-1)
+        delta = np.where(p > 0, x - mean[..., None], 0)
+        minimum = np.min(np.where(p > 0, x, np.inf), axis=-1)
+        difference = np.where(p > 0, x - minimum[..., None], 0)
+    if not all(np.all(np.isfinite(v)) for v in (mean, delta, difference)):
+        raise ValueError("Supported payoff span exceeds the floating-point domain")
     small = eta * np.max(np.abs(delta), axis=-1) <= 0.25
     safe_eta = np.where(eta == 0, 1, eta)
     em1 = np.expm1(-np.where(small, eta, 0)[..., None] * delta)
@@ -31,8 +36,6 @@ def certainty_equivalent(probability, value, risk):
     small_ce = mean - np.log1p(adjustment) / safe_eta
     small_tilt = p * (1 + em1) / denominator[..., None]
     small_logit = p * (adjustment[..., None] - em1) / denominator[..., None] / safe_eta[..., None]
-    minimum = np.min(np.where(p > 0, x, np.inf), axis=-1)
-    difference = np.where(p > 0, x - minimum[..., None], 0)
     weights = p * np.exp(-np.where(small, 0, eta)[..., None] * difference)
     mass = weights.sum(axis=-1)
     large_tilt = weights / mass[..., None]
@@ -161,11 +164,17 @@ def measure(pi, env, p, oracle):
     terminal_mass += occupancy
     work += forced
     cost += forced * env["emit"]
+    budget = p["modeled_budget"]
+    if isinstance(budget, bool) or not isinstance(budget, int) or budget < 1:
+        raise ValueError("The unit-work budget must be a positive integer")
+    violation = stops[:, np.arange(horizon + 2) > budget].sum(-1)
     errors = {"terminal_mass": float(np.max(np.abs(terminal_mass.sum(-1) - 1))),
               "stopping_mass": float(np.max(np.abs(stops.sum(-1) - 1))),
               "work_from_stops": float(np.max(np.abs(work - stops @ np.arange(horizon + 2)))),
               "oracle_domination": float(max(0, np.max(values - oracle)))}
-    if max(errors.values()) > 2e-12 or np.max(work) > p["modeled_budget"] + 2e-12:
+    if np.any(violation > 0):
+        raise ArithmeticError(f"Positive physical pathwise budget violation probability: {float(violation.max())}")
+    if max(errors.values()) > 2e-12 or np.max(work) > budget + 2e-12:
         raise ArithmeticError(f"Physical accounting or oracle check failed: {errors}")
     raw = terminal_mass @ env["utility"]
     metrics = {"recursive_utility": values, "raw_terminal_utility": raw,
@@ -175,4 +184,4 @@ def measure(pi, env, p, oracle):
     return {"means": {k: float(v.mean()) for k, v in metrics.items()},
             "per_context": {k: v.tolist() for k, v in metrics.items()},
             "stopping_distribution": stops.tolist(), "accounting_errors": errors,
-            "abstract_pathwise_budget_violation_probability": 0.0}
+            "abstract_pathwise_budget_violation_probability": float(violation.max())}
