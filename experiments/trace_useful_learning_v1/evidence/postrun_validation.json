@@ -1,0 +1,161 @@
+{
+  "schema": "hepta.synthetic-postrun-review.v1",
+  "full_experiment_source_sha256": "121fe83bea3807c21e9e759eb33abaea601a550d89a704980e9e47781ad0af6d",
+  "reviewed_source_sha256": "b88779a93706934f14d4f934487461107977e6dc1f591e46ebede6283f12eaad",
+  "changes": [
+    "assert full native head output range, including unchanged value/uncertainty rows",
+    "use missing CSV timing cells instead of NaN",
+    "explicitly label NumPy routing panel"
+  ],
+  "unchanged": [
+    "training data",
+    "model outputs",
+    "reported accuracy and MSE",
+    "original timing observations"
+  ],
+  "review_method": "replay actual bounded_q24_forward helper on saved native heads and regenerated heldout features; no new native execution",
+  "range_rechecks": [
+    {
+      "seed": 101,
+      "native_metrics_unchanged": true,
+      "all_five_forward_rows_in_range": true,
+      "minimum_score_q24": -21447577,
+      "maximum_score_q24": 29297289
+    },
+    {
+      "seed": 103,
+      "native_metrics_unchanged": true,
+      "all_five_forward_rows_in_range": true,
+      "minimum_score_q24": -23058892,
+      "maximum_score_q24": 35521656
+    },
+    {
+      "seed": 107,
+      "native_metrics_unchanged": true,
+      "all_five_forward_rows_in_range": true,
+      "minimum_score_q24": -26242803,
+      "maximum_score_q24": 21976779
+    },
+    {
+      "seed": 109,
+      "native_metrics_unchanged": true,
+      "all_five_forward_rows_in_range": true,
+      "minimum_score_q24": -17265837,
+      "maximum_score_q24": 14308700
+    },
+    {
+      "seed": 113,
+      "native_metrics_unchanged": true,
+      "all_five_forward_rows_in_range": true,
+      "minimum_score_q24": -30999295,
+      "maximum_score_q24": 30444150
+    },
+    {
+      "seed": 127,
+      "native_metrics_unchanged": true,
+      "all_five_forward_rows_in_range": true,
+      "minimum_score_q24": -19651956,
+      "maximum_score_q24": 28827383
+    },
+    {
+      "seed": 131,
+      "native_metrics_unchanged": true,
+      "all_five_forward_rows_in_range": true,
+      "minimum_score_q24": -24078891,
+      "maximum_score_q24": 26829484
+    },
+    {
+      "seed": 137,
+      "native_metrics_unchanged": true,
+      "all_five_forward_rows_in_range": true,
+      "minimum_score_q24": -28450406,
+      "maximum_score_q24": 23192521
+    },
+    {
+      "seed": 139,
+      "native_metrics_unchanged": true,
+      "all_five_forward_rows_in_range": true,
+      "minimum_score_q24": -21714243,
+      "maximum_score_q24": 17310031
+    },
+    {
+      "seed": 149,
+      "native_metrics_unchanged": true,
+      "all_five_forward_rows_in_range": true,
+      "minimum_score_q24": -17725598,
+      "maximum_score_q24": 20373686
+    },
+    {
+      "seed": 151,
+      "native_metrics_unchanged": true,
+      "all_five_forward_rows_in_range": true,
+      "minimum_score_q24": -20890639,
+      "maximum_score_q24": 19578569
+    },
+    {
+      "seed": 157,
+      "native_metrics_unchanged": true,
+      "all_five_forward_rows_in_range": true,
+      "minimum_score_q24": -18838432,
+      "maximum_score_q24": 27281072
+    },
+    {
+      "seed": 163,
+      "native_metrics_unchanged": true,
+      "all_five_forward_rows_in_range": true,
+      "minimum_score_q24": -32258245,
+      "maximum_score_q24": 24691867
+    },
+    {
+      "seed": 167,
+      "native_metrics_unchanged": true,
+      "all_five_forward_rows_in_range": true,
+      "minimum_score_q24": -17926018,
+      "maximum_score_q24": 23809742
+    },
+    {
+      "seed": 173,
+      "native_metrics_unchanged": true,
+      "all_five_forward_rows_in_range": true,
+      "minimum_score_q24": -15079673,
+      "maximum_score_q24": 31474746
+    },
+    {
+      "seed": 179,
+      "native_metrics_unchanged": true,
+      "all_five_forward_rows_in_range": true,
+      "minimum_score_q24": -24421238,
+      "maximum_score_q24": 20610280
+    },
+    {
+      "seed": 181,
+      "native_metrics_unchanged": true,
+      "all_five_forward_rows_in_range": true,
+      "minimum_score_q24": -24577751,
+      "maximum_score_q24": 25874054
+    },
+    {
+      "seed": 191,
+      "native_metrics_unchanged": true,
+      "all_five_forward_rows_in_range": true,
+      "minimum_score_q24": -17752557,
+      "maximum_score_q24": 16895684
+    },
+    {
+      "seed": 193,
+      "native_metrics_unchanged": true,
+      "all_five_forward_rows_in_range": true,
+      "minimum_score_q24": -26287083,
+      "maximum_score_q24": 23548181
+    },
+    {
+      "seed": 197,
+      "native_metrics_unchanged": true,
+      "all_five_forward_rows_in_range": true,
+      "minimum_score_q24": -33509389,
+      "maximum_score_q24": 18208361
+    }
+  ],
+  "new_optimizer_or_model_selection": false,
+  "environment_event": "executor reconnect removed /tmp native binary; one attempted subprocess recheck failed FileNotFoundError before producing any model; original recorded native runs remain unchanged"
+}

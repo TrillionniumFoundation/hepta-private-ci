@@ -1,0 +1,4722 @@
+[
+  {
+    "seed": 101,
+    "solver": {
+      "seed": 101,
+      "dataset_digest": "829a9da21d33f3cd664aaefe86b7d7f29d05c26a51158dd9b78c879353cf5831",
+      "train_rows": 432,
+      "test_users": 12,
+      "test_rows": 768,
+      "contract": {
+        "encoder": "9c43b43d9ea109fc120dd1fe519507ede8a5de4ae2b15c1886f5d22b8650f2f7",
+        "feature_schema": "39c6c2df05cea78d531ea57641de6e0d3f2b35bdfabbf783dd86c4c8f5d89b37",
+        "normalization": "4a50e42ef7d5d6fb1f067eca3feab4b0f4012d2b954cd1989ac0e7c615834ae1",
+        "target_units": "b58d1640c067bab0b3b11c031c7cb1e59056606c91de34ad6ed5c16207cbdf8e",
+        "objective": "def0ac70bc6f669f6d4c42c3c00e03dee5fc1cb741a57141c4ecddf03f296144",
+        "prior": "a312828ba42517399151360c009e58392c40af8cb48f2c41d06db3927c9fbfe5",
+        "generation": 1,
+        "width": 12,
+        "action_ids": [
+          "action-0",
+          "action-1",
+          "action-2"
+        ]
+      },
+      "exact_statistics_equal": true,
+      "duplicate_rejected": true,
+      "encoder_mismatch_rejected": true,
+      "lbfgs": {
+        "success": true,
+        "iterations": 30,
+        "function_evaluations": 34,
+        "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "gradient_max": 2.494631211286433e-09
+      },
+      "adam_selected": {
+        "rate": 0.01,
+        "epochs": 32,
+        "updates": 448,
+        "validation_mse": 0.006844220602103378,
+        "objective": 11.559789649154983,
+        "prefix_wall_seconds": 0.016626493001240306,
+        "prefix_cpu_seconds": 0.016628160999999864
+      },
+      "adam_candidates": [
+        {
+          "rate": 0.003,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.06250899941874143,
+          "objective": 58.31343655682902,
+          "prefix_wall_seconds": 0.004861032999542658,
+          "prefix_cpu_seconds": 0.004337707999999996
+        },
+        {
+          "rate": 0.003,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.007971468627739618,
+          "objective": 12.00196695634179,
+          "prefix_wall_seconds": 0.017728655999235343,
+          "prefix_cpu_seconds": 0.017152778999999896
+        },
+        {
+          "rate": 0.003,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.006944735328607443,
+          "objective": 11.524016680134896,
+          "prefix_wall_seconds": 0.0715821119993052,
+          "prefix_cpu_seconds": 0.0704862180000001
+        },
+        {
+          "rate": 0.003,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.006853959491032085,
+          "objective": 11.55945091858238,
+          "prefix_wall_seconds": 0.2864163369995367,
+          "prefix_cpu_seconds": 0.2756255419999998
+        },
+        {
+          "rate": 0.01,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.008827375463751114,
+          "objective": 12.507150002002994,
+          "prefix_wall_seconds": 0.004778063999765436,
+          "prefix_cpu_seconds": 0.004779706999999966
+        },
+        {
+          "rate": 0.01,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.006844220602103378,
+          "objective": 11.559789649154983,
+          "prefix_wall_seconds": 0.016626493001240306,
+          "prefix_cpu_seconds": 0.016628160999999864
+        },
+        {
+          "rate": 0.01,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.007087640936809623,
+          "objective": 11.691096600881075,
+          "prefix_wall_seconds": 0.06970416500007559,
+          "prefix_cpu_seconds": 0.06416920599999987
+        },
+        {
+          "rate": 0.01,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.00694077897093743,
+          "objective": 11.605774547621062,
+          "prefix_wall_seconds": 0.31368695800119895,
+          "prefix_cpu_seconds": 0.26229758899999966
+        },
+        {
+          "rate": 0.03,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.007271303549259987,
+          "objective": 11.970188039056541,
+          "prefix_wall_seconds": 0.005297050000081072,
+          "prefix_cpu_seconds": 0.005298794000000218
+        },
+        {
+          "rate": 0.03,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.007320803958199244,
+          "objective": 12.235551940121196,
+          "prefix_wall_seconds": 0.017772096000044257,
+          "prefix_cpu_seconds": 0.017763428999999942
+        },
+        {
+          "rate": 0.03,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.007344452570375584,
+          "objective": 12.262720803101075,
+          "prefix_wall_seconds": 0.07917398300014611,
+          "prefix_cpu_seconds": 0.069086392
+        },
+        {
+          "rate": 0.03,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.00749413378270499,
+          "objective": 12.19087658973427,
+          "prefix_wall_seconds": 0.29914611900130694,
+          "prefix_cpu_seconds": 0.26974562000000013
+        },
+        {
+          "rate": 0.1,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.007748864979552776,
+          "objective": 12.216889044346733,
+          "prefix_wall_seconds": 0.004598389999955543,
+          "prefix_cpu_seconds": 0.004600368000000188
+        },
+        {
+          "rate": 0.1,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.009950504792173735,
+          "objective": 15.202475055406207,
+          "prefix_wall_seconds": 0.01874618100009684,
+          "prefix_cpu_seconds": 0.01874865700000017
+        },
+        {
+          "rate": 0.1,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.007971180479635865,
+          "objective": 15.918091856702826,
+          "prefix_wall_seconds": 0.08005616099944746,
+          "prefix_cpu_seconds": 0.06584929400000039
+        },
+        {
+          "rate": 0.1,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.011096523480749165,
+          "objective": 16.98807939889318,
+          "prefix_wall_seconds": 0.2980174269996496,
+          "prefix_cpu_seconds": 0.2655558720000002
+        }
+      ],
+      "adam_total_search_wall_seconds": 1.1979515080001875,
+      "adam_total_search_cpu_seconds": 1.0739012659999996,
+      "direct_moments_wall_seconds": 0.007982350000020233,
+      "direct_solve_wall_seconds": 0.0003772180007217685,
+      "native": {
+        "seed": 101,
+        "native_quantized_test_mse": 0.006941747314731243,
+        "native_coefficient_max_error": 2.8598572121563137e-08,
+        "native_output_max_error_q24": 2.1352417692542076,
+        "native_normal_residual": 6.5502505068187e-08,
+        "native_rounding_bound_q24": 50,
+        "native_central_cold_wall_seconds": 0.026363004000813817,
+        "native_merged_cold_wall_seconds": 0.0175994429991988,
+        "native_exact_shard_equivalence": true,
+        "native_duplicate_rejected": true,
+        "native_nonaction_rows_preserved": true,
+        "native_head_digest": "9bedb0c6e4fbac890bcbc8cd2b532f90d0158dfb15aa076c5e4868d9d89bd331"
+      }
+    },
+    "routing": {
+      "seed": 101,
+      "train_users": 8,
+      "router_fit_users": 4,
+      "selection_users": 4,
+      "final_test_users": 12,
+      "test_rows": 768,
+      "best_single_selected": 0,
+      "selection_single_accuracies": [
+        0.796875,
+        0.70703125
+      ],
+      "router_fit_wall_seconds": 4.5355000111158006e-05,
+      "router_fit_cpu_seconds": 4.355800000022114e-05,
+      "routing_true_task_accuracy": 0.9153645833333334,
+      "fixed_cue_true_task_accuracy": 0.9283854166666666,
+      "graph": "fixed two experts, not automatic graph discovery",
+      "role_split": "independent generated users/streams; final labels never choose model"
+    },
+    "misspecification": {
+      "seed": 101,
+      "paired_rows": 1024,
+      "fixed_basis_mse": 0.3202274916330922,
+      "information_lower_bound_mse": 0.3202274916330922,
+      "task_interaction_feature_mse": 2.9600337570013447e-06,
+      "coefficient_max": 1.2646142661371827e-17,
+      "heldout_quality_claim": false
+    }
+  },
+  {
+    "seed": 103,
+    "solver": {
+      "seed": 103,
+      "dataset_digest": "d01af486db7ffa5bee4c154cb2f9aa57becf933b27c8042013b85afda0ecc11d",
+      "train_rows": 432,
+      "test_users": 12,
+      "test_rows": 768,
+      "contract": {
+        "encoder": "06fa270c254672260c99b038a95a9eb05fe4e9b20819ae8fdbed6cbf12c7ac6d",
+        "feature_schema": "39c6c2df05cea78d531ea57641de6e0d3f2b35bdfabbf783dd86c4c8f5d89b37",
+        "normalization": "4a50e42ef7d5d6fb1f067eca3feab4b0f4012d2b954cd1989ac0e7c615834ae1",
+        "target_units": "b58d1640c067bab0b3b11c031c7cb1e59056606c91de34ad6ed5c16207cbdf8e",
+        "objective": "def0ac70bc6f669f6d4c42c3c00e03dee5fc1cb741a57141c4ecddf03f296144",
+        "prior": "ea6d4828a0c6aa51c2e00c1ae52836c6b2212c6fcf5c0b9fc6f5680057ecbac2",
+        "generation": 1,
+        "width": 12,
+        "action_ids": [
+          "action-0",
+          "action-1",
+          "action-2"
+        ]
+      },
+      "exact_statistics_equal": true,
+      "duplicate_rejected": true,
+      "encoder_mismatch_rejected": true,
+      "lbfgs": {
+        "success": true,
+        "iterations": 28,
+        "function_evaluations": 32,
+        "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "gradient_max": 1.75186304345557e-09
+      },
+      "adam_selected": {
+        "rate": 0.003,
+        "epochs": 512,
+        "updates": 7168,
+        "validation_mse": 0.006737406386076954,
+        "objective": 10.901531138473377,
+        "prefix_wall_seconds": 0.3101325400002679,
+        "prefix_cpu_seconds": 0.2723798989999997
+      },
+      "adam_candidates": [
+        {
+          "rate": 0.003,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.07341290819417003,
+          "objective": 38.97315089931732,
+          "prefix_wall_seconds": 0.004254642000887543,
+          "prefix_cpu_seconds": 0.004250780999999648
+        },
+        {
+          "rate": 0.003,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.007356852788239557,
+          "objective": 10.97007514086544,
+          "prefix_wall_seconds": 0.0173718000005465,
+          "prefix_cpu_seconds": 0.017325959999999974
+        },
+        {
+          "rate": 0.003,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.006749086185158894,
+          "objective": 10.898980817648207,
+          "prefix_wall_seconds": 0.08304829799999425,
+          "prefix_cpu_seconds": 0.07027495499999992
+        },
+        {
+          "rate": 0.003,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.006737406386076954,
+          "objective": 10.901531138473377,
+          "prefix_wall_seconds": 0.3101325400002679,
+          "prefix_cpu_seconds": 0.2723798989999997
+        },
+        {
+          "rate": 0.01,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.007469994695916179,
+          "objective": 11.014729838374075,
+          "prefix_wall_seconds": 0.005782287998954416,
+          "prefix_cpu_seconds": 0.004643064000000141
+        },
+        {
+          "rate": 0.01,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.006828370649710119,
+          "objective": 10.91411334245304,
+          "prefix_wall_seconds": 0.02098719099922164,
+          "prefix_cpu_seconds": 0.01824835700000005
+        },
+        {
+          "rate": 0.01,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.006917021018939801,
+          "objective": 10.942833247076365,
+          "prefix_wall_seconds": 0.09901320300014049,
+          "prefix_cpu_seconds": 0.07143665700000001
+        },
+        {
+          "rate": 0.01,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.006751044337462331,
+          "objective": 11.120225720333508,
+          "prefix_wall_seconds": 0.3739009159999114,
+          "prefix_cpu_seconds": 0.28454751000000034
+        },
+        {
+          "rate": 0.03,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.006916159672357564,
+          "objective": 11.22533783594902,
+          "prefix_wall_seconds": 0.00430442900142225,
+          "prefix_cpu_seconds": 0.004301558999999955
+        },
+        {
+          "rate": 0.03,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.007184948180124294,
+          "objective": 11.341820115881932,
+          "prefix_wall_seconds": 0.017518381000627414,
+          "prefix_cpu_seconds": 0.017503161000000045
+        },
+        {
+          "rate": 0.03,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.007242159694286328,
+          "objective": 11.652384414684981,
+          "prefix_wall_seconds": 0.07254664100037189,
+          "prefix_cpu_seconds": 0.07198651800000011
+        },
+        {
+          "rate": 0.03,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.0070000181757461895,
+          "objective": 12.340775676392312,
+          "prefix_wall_seconds": 0.2629769530012709,
+          "prefix_cpu_seconds": 0.25799914400000024
+        },
+        {
+          "rate": 0.1,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.008587946426951513,
+          "objective": 13.918265136412204,
+          "prefix_wall_seconds": 0.003862911000396707,
+          "prefix_cpu_seconds": 0.003863190999999766
+        },
+        {
+          "rate": 0.1,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.01147692658986482,
+          "objective": 15.798749830030825,
+          "prefix_wall_seconds": 0.015078726999490755,
+          "prefix_cpu_seconds": 0.015079487999999586
+        },
+        {
+          "rate": 0.1,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.013057752086721315,
+          "objective": 18.159565128580056,
+          "prefix_wall_seconds": 0.058073112999409204,
+          "prefix_cpu_seconds": 0.05807657899999974
+        },
+        {
+          "rate": 0.1,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.010967789570847243,
+          "objective": 15.075106628258023,
+          "prefix_wall_seconds": 0.2515633719995094,
+          "prefix_cpu_seconds": 0.23543251300000012
+        }
+      ],
+      "adam_total_search_wall_seconds": 1.1992768419986533,
+      "adam_total_search_cpu_seconds": 1.0510532789999996,
+      "direct_moments_wall_seconds": 0.017022157999235787,
+      "direct_solve_wall_seconds": 0.00011576100041565951,
+      "native": {
+        "seed": 103,
+        "native_quantized_test_mse": 0.006778404007913349,
+        "native_coefficient_max_error": 2.9595504158486108e-08,
+        "native_output_max_error_q24": 2.440442066639662,
+        "native_normal_residual": 1.3293626373239378e-07,
+        "native_rounding_bound_q24": 50,
+        "native_central_cold_wall_seconds": 0.01689597699987644,
+        "native_merged_cold_wall_seconds": 0.02975762400092208,
+        "native_exact_shard_equivalence": true,
+        "native_duplicate_rejected": true,
+        "native_nonaction_rows_preserved": true,
+        "native_head_digest": "a9a64b1921e7b153f500a128c4fcb06f86ba3c5de0b90090ea4d642ebf1bd28c"
+      }
+    },
+    "routing": {
+      "seed": 103,
+      "train_users": 8,
+      "router_fit_users": 4,
+      "selection_users": 4,
+      "final_test_users": 12,
+      "test_rows": 768,
+      "best_single_selected": 1,
+      "selection_single_accuracies": [
+        0.58203125,
+        0.70703125
+      ],
+      "router_fit_wall_seconds": 3.607999860832933e-05,
+      "router_fit_cpu_seconds": 3.3508999999654066e-05,
+      "routing_true_task_accuracy": 0.8971354166666666,
+      "fixed_cue_true_task_accuracy": 0.9505208333333334,
+      "graph": "fixed two experts, not automatic graph discovery",
+      "role_split": "independent generated users/streams; final labels never choose model"
+    },
+    "misspecification": {
+      "seed": 103,
+      "paired_rows": 1024,
+      "fixed_basis_mse": 0.32279072382341467,
+      "information_lower_bound_mse": 0.32279072382341467,
+      "task_interaction_feature_mse": 2.9366703744133484e-06,
+      "coefficient_max": 2.0058942378786032e-16,
+      "heldout_quality_claim": false
+    }
+  },
+  {
+    "seed": 107,
+    "solver": {
+      "seed": 107,
+      "dataset_digest": "2b66177e26c673eac4bc12d61a353a2c2541917987321c0c1352785076a7297d",
+      "train_rows": 432,
+      "test_users": 12,
+      "test_rows": 768,
+      "contract": {
+        "encoder": "c9f96f576857ee24f9feb7857e1459c516408cbed86ceb5022a1d4543732c6a2",
+        "feature_schema": "39c6c2df05cea78d531ea57641de6e0d3f2b35bdfabbf783dd86c4c8f5d89b37",
+        "normalization": "4a50e42ef7d5d6fb1f067eca3feab4b0f4012d2b954cd1989ac0e7c615834ae1",
+        "target_units": "b58d1640c067bab0b3b11c031c7cb1e59056606c91de34ad6ed5c16207cbdf8e",
+        "objective": "def0ac70bc6f669f6d4c42c3c00e03dee5fc1cb741a57141c4ecddf03f296144",
+        "prior": "33649d9e57811e922adebc0fe9861064bf87993a41e295493472bc8a921d5326",
+        "generation": 1,
+        "width": 12,
+        "action_ids": [
+          "action-0",
+          "action-1",
+          "action-2"
+        ]
+      },
+      "exact_statistics_equal": true,
+      "duplicate_rejected": true,
+      "encoder_mismatch_rejected": true,
+      "lbfgs": {
+        "success": true,
+        "iterations": 27,
+        "function_evaluations": 31,
+        "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "gradient_max": 2.773896398971664e-09
+      },
+      "adam_selected": {
+        "rate": 0.01,
+        "epochs": 32,
+        "updates": 448,
+        "validation_mse": 0.006754171723834822,
+        "objective": 11.156219056079042,
+        "prefix_wall_seconds": 0.018768259000353282,
+        "prefix_cpu_seconds": 0.01268147800000019
+      },
+      "adam_candidates": [
+        {
+          "rate": 0.003,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.046308095058442585,
+          "objective": 60.21110014438129,
+          "prefix_wall_seconds": 0.004595779999363003,
+          "prefix_cpu_seconds": 0.0045976440000004
+        },
+        {
+          "rate": 0.003,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.007673392317408587,
+          "objective": 11.6819529624259,
+          "prefix_wall_seconds": 0.016145701998539153,
+          "prefix_cpu_seconds": 0.016148021000000234
+        },
+        {
+          "rate": 0.003,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.00681532089518823,
+          "objective": 11.146345270209041,
+          "prefix_wall_seconds": 0.061624440999366925,
+          "prefix_cpu_seconds": 0.061629231000000395
+        },
+        {
+          "rate": 0.003,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.006829352133623511,
+          "objective": 11.158231821698713,
+          "prefix_wall_seconds": 0.2672170839996397,
+          "prefix_cpu_seconds": 0.24072082600000044
+        },
+        {
+          "rate": 0.01,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.008422635157154404,
+          "objective": 12.131455240185693,
+          "prefix_wall_seconds": 0.0036422970006242394,
+          "prefix_cpu_seconds": 0.0036434940000003024
+        },
+        {
+          "rate": 0.01,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.006754171723834822,
+          "objective": 11.156219056079042,
+          "prefix_wall_seconds": 0.018768259000353282,
+          "prefix_cpu_seconds": 0.01268147800000019
+        },
+        {
+          "rate": 0.01,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.006864327407405086,
+          "objective": 11.21124510398106,
+          "prefix_wall_seconds": 0.06875606500034337,
+          "prefix_cpu_seconds": 0.05895111000000064
+        },
+        {
+          "rate": 0.01,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.007405255367688167,
+          "objective": 11.589245112094355,
+          "prefix_wall_seconds": 0.33293189100004383,
+          "prefix_cpu_seconds": 0.24097624300000042
+        },
+        {
+          "rate": 0.03,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.0069584263331470345,
+          "objective": 11.553778287479176,
+          "prefix_wall_seconds": 0.005004418999305926,
+          "prefix_cpu_seconds": 0.004983168999999954
+        },
+        {
+          "rate": 0.03,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.007142330298525648,
+          "objective": 11.603386398465716,
+          "prefix_wall_seconds": 0.016480457999932696,
+          "prefix_cpu_seconds": 0.016230391000000566
+        },
+        {
+          "rate": 0.03,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.00703798822110283,
+          "objective": 11.670566874541306,
+          "prefix_wall_seconds": 0.06236711599922273,
+          "prefix_cpu_seconds": 0.06143400600000071
+        },
+        {
+          "rate": 0.03,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.006966587478324695,
+          "objective": 12.296812047779282,
+          "prefix_wall_seconds": 0.2835446619992581,
+          "prefix_cpu_seconds": 0.2399791010000003
+        },
+        {
+          "rate": 0.1,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.007918537125870106,
+          "objective": 13.337965391210929,
+          "prefix_wall_seconds": 0.0037987760006217286,
+          "prefix_cpu_seconds": 0.0037998780000005894
+        },
+        {
+          "rate": 0.1,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.008959860479035997,
+          "objective": 14.978119254955901,
+          "prefix_wall_seconds": 0.016205679001359385,
+          "prefix_cpu_seconds": 0.014587419000000601
+        },
+        {
+          "rate": 0.1,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.008821892277955155,
+          "objective": 14.461137463089612,
+          "prefix_wall_seconds": 0.06219873600093706,
+          "prefix_cpu_seconds": 0.06046947100000022
+        },
+        {
+          "rate": 0.1,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.010525320173648047,
+          "objective": 19.308479773330877,
+          "prefix_wall_seconds": 0.2588437230006093,
+          "prefix_cpu_seconds": 0.24102419800000074
+        }
+      ],
+      "adam_total_search_wall_seconds": 1.143438648998199,
+      "adam_total_search_cpu_seconds": 0.9634266580000004,
+      "direct_moments_wall_seconds": 0.012318676999711897,
+      "direct_solve_wall_seconds": 0.00015533599980699364,
+      "native": {
+        "seed": 107,
+        "native_quantized_test_mse": 0.006762947350432992,
+        "native_coefficient_max_error": 2.9788155164744978e-08,
+        "native_output_max_error_q24": 2.4235986843705177,
+        "native_normal_residual": 6.619123373245746e-08,
+        "native_rounding_bound_q24": 50,
+        "native_central_cold_wall_seconds": 0.019101603000308387,
+        "native_merged_cold_wall_seconds": 0.017028821999701904,
+        "native_exact_shard_equivalence": true,
+        "native_duplicate_rejected": true,
+        "native_nonaction_rows_preserved": true,
+        "native_head_digest": "07e2599bfb37786c2d342de990053210503c1ce1e7fe806d958471a7beb8bf32"
+      }
+    },
+    "routing": {
+      "seed": 107,
+      "train_users": 8,
+      "router_fit_users": 4,
+      "selection_users": 4,
+      "final_test_users": 12,
+      "test_rows": 768,
+      "best_single_selected": 1,
+      "selection_single_accuracies": [
+        0.81640625,
+        0.88671875
+      ],
+      "router_fit_wall_seconds": 4.9631998990662396e-05,
+      "router_fit_cpu_seconds": 3.784800000072863e-05,
+      "routing_true_task_accuracy": 0.9075520833333334,
+      "fixed_cue_true_task_accuracy": 0.9427083333333334,
+      "graph": "fixed two experts, not automatic graph discovery",
+      "role_split": "independent generated users/streams; final labels never choose model"
+    },
+    "misspecification": {
+      "seed": 107,
+      "paired_rows": 1024,
+      "fixed_basis_mse": 0.36209235385723615,
+      "information_lower_bound_mse": 0.36209235385723615,
+      "task_interaction_feature_mse": 2.619638128260279e-06,
+      "coefficient_max": 1.826756631300204e-16,
+      "heldout_quality_claim": false
+    }
+  },
+  {
+    "seed": 109,
+    "solver": {
+      "seed": 109,
+      "dataset_digest": "76244599c1e3a7db50cb531840d9f1b088250da8ef5fac9bf15657dd6134e0c3",
+      "train_rows": 432,
+      "test_users": 12,
+      "test_rows": 768,
+      "contract": {
+        "encoder": "55cc0b443b8cc108b3ccb06efcf29cfaa23d9863483cbad0871435995916894f",
+        "feature_schema": "39c6c2df05cea78d531ea57641de6e0d3f2b35bdfabbf783dd86c4c8f5d89b37",
+        "normalization": "4a50e42ef7d5d6fb1f067eca3feab4b0f4012d2b954cd1989ac0e7c615834ae1",
+        "target_units": "b58d1640c067bab0b3b11c031c7cb1e59056606c91de34ad6ed5c16207cbdf8e",
+        "objective": "def0ac70bc6f669f6d4c42c3c00e03dee5fc1cb741a57141c4ecddf03f296144",
+        "prior": "782dd338b73f3e81c20058ac66c762224bd2d90b5702634e7077b004ded038e8",
+        "generation": 1,
+        "width": 12,
+        "action_ids": [
+          "action-0",
+          "action-1",
+          "action-2"
+        ]
+      },
+      "exact_statistics_equal": true,
+      "duplicate_rejected": true,
+      "encoder_mismatch_rejected": true,
+      "lbfgs": {
+        "success": true,
+        "iterations": 23,
+        "function_evaluations": 26,
+        "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "gradient_max": 2.646923424527354e-09
+      },
+      "adam_selected": {
+        "rate": 0.003,
+        "epochs": 32,
+        "updates": 448,
+        "validation_mse": 0.006710833916808569,
+        "objective": 9.944322911418837,
+        "prefix_wall_seconds": 0.016055222000431968,
+        "prefix_cpu_seconds": 0.016057737999999766
+      },
+      "adam_candidates": [
+        {
+          "rate": 0.003,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.027577161369935956,
+          "objective": 19.442883427224352,
+          "prefix_wall_seconds": 0.004006089000540669,
+          "prefix_cpu_seconds": 0.004008118999999866
+        },
+        {
+          "rate": 0.003,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.006710833916808569,
+          "objective": 9.944322911418837,
+          "prefix_wall_seconds": 0.016055222000431968,
+          "prefix_cpu_seconds": 0.016057737999999766
+        },
+        {
+          "rate": 0.003,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.00678756600240656,
+          "objective": 9.948627396944339,
+          "prefix_wall_seconds": 0.0753845140006888,
+          "prefix_cpu_seconds": 0.06136051899999995
+        },
+        {
+          "rate": 0.003,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.006788451877700735,
+          "objective": 9.955753420609648,
+          "prefix_wall_seconds": 0.27285286500045913,
+          "prefix_cpu_seconds": 0.23850862300000042
+        },
+        {
+          "rate": 0.01,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.006738800287867993,
+          "objective": 10.037162850592983,
+          "prefix_wall_seconds": 0.0036246700001356658,
+          "prefix_cpu_seconds": 0.0036257509999995108
+        },
+        {
+          "rate": 0.01,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.006738653932054636,
+          "objective": 10.12780758166642,
+          "prefix_wall_seconds": 0.01509406900004251,
+          "prefix_cpu_seconds": 0.015074470999999257
+        },
+        {
+          "rate": 0.01,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.006977649809298467,
+          "objective": 10.048145688552522,
+          "prefix_wall_seconds": 0.058272161999411765,
+          "prefix_cpu_seconds": 0.05825444899999965
+        },
+        {
+          "rate": 0.01,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.007007138818684988,
+          "objective": 10.292649279748863,
+          "prefix_wall_seconds": 0.24416977299915743,
+          "prefix_cpu_seconds": 0.23192963699999947
+        },
+        {
+          "rate": 0.03,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.007353942007243736,
+          "objective": 11.430435869796813,
+          "prefix_wall_seconds": 0.00351108200084127,
+          "prefix_cpu_seconds": 0.0035114180000004325
+        },
+        {
+          "rate": 0.03,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.00710805065763304,
+          "objective": 10.749039313979724,
+          "prefix_wall_seconds": 0.014570462000847328,
+          "prefix_cpu_seconds": 0.014572776000000509
+        },
+        {
+          "rate": 0.03,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.007472874889172467,
+          "objective": 10.895491940264149,
+          "prefix_wall_seconds": 0.06567238299976452,
+          "prefix_cpu_seconds": 0.058335775000000645
+        },
+        {
+          "rate": 0.03,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.006964599771313972,
+          "objective": 10.5346070117388,
+          "prefix_wall_seconds": 0.26207307199911156,
+          "prefix_cpu_seconds": 0.23788635100000022
+        },
+        {
+          "rate": 0.1,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.008266511608477021,
+          "objective": 13.047526614728543,
+          "prefix_wall_seconds": 0.004018596000605612,
+          "prefix_cpu_seconds": 0.004019803000000266
+        },
+        {
+          "rate": 0.1,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.010691118298762415,
+          "objective": 15.16307390733262,
+          "prefix_wall_seconds": 0.015566158999718027,
+          "prefix_cpu_seconds": 0.015568896000000443
+        },
+        {
+          "rate": 0.1,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.011939030781899757,
+          "objective": 15.339678183683453,
+          "prefix_wall_seconds": 0.08105444200009515,
+          "prefix_cpu_seconds": 0.06123162700000062
+        },
+        {
+          "rate": 0.1,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.008025005441043237,
+          "objective": 14.36924480644915,
+          "prefix_wall_seconds": 0.3052196160006133,
+          "prefix_cpu_seconds": 0.25259645300000066
+        }
+      ],
+      "adam_total_search_wall_seconds": 1.084989532999316,
+      "adam_total_search_cpu_seconds": 0.9615843000000002,
+      "direct_moments_wall_seconds": 0.006423422000807477,
+      "direct_solve_wall_seconds": 0.00011691200052155182,
+      "native": {
+        "seed": 109,
+        "native_quantized_test_mse": 0.006508462079969702,
+        "native_coefficient_max_error": 2.9121358352535154e-08,
+        "native_output_max_error_q24": 2.388387657701969,
+        "native_normal_residual": 1.0915612770170139e-07,
+        "native_rounding_bound_q24": 50,
+        "native_central_cold_wall_seconds": 0.014610852998885093,
+        "native_merged_cold_wall_seconds": 0.01863677499932237,
+        "native_exact_shard_equivalence": true,
+        "native_duplicate_rejected": true,
+        "native_nonaction_rows_preserved": true,
+        "native_head_digest": "f474b169bf2b416d25f221d97943f4d00ba124527f9891aa0375028195524d8f"
+      }
+    },
+    "routing": {
+      "seed": 109,
+      "train_users": 8,
+      "router_fit_users": 4,
+      "selection_users": 4,
+      "final_test_users": 12,
+      "test_rows": 768,
+      "best_single_selected": 0,
+      "selection_single_accuracies": [
+        0.9375,
+        0.90234375
+      ],
+      "router_fit_wall_seconds": 3.4299000617465936e-05,
+      "router_fit_cpu_seconds": 3.268899999930852e-05,
+      "routing_true_task_accuracy": 0.85546875,
+      "fixed_cue_true_task_accuracy": 0.9518229166666666,
+      "graph": "fixed two experts, not automatic graph discovery",
+      "role_split": "independent generated users/streams; final labels never choose model"
+    },
+    "misspecification": {
+      "seed": 109,
+      "paired_rows": 1024,
+      "fixed_basis_mse": 0.34850578808214017,
+      "information_lower_bound_mse": 0.34850578808214017,
+      "task_interaction_feature_mse": 2.72119450911625e-06,
+      "coefficient_max": 1.2763257254896615e-16,
+      "heldout_quality_claim": false
+    }
+  },
+  {
+    "seed": 113,
+    "solver": {
+      "seed": 113,
+      "dataset_digest": "9aaf898b8679c30490f8c8147c6fb22a36fe4afa61efe5402f403e0fc42ad0cf",
+      "train_rows": 432,
+      "test_users": 12,
+      "test_rows": 768,
+      "contract": {
+        "encoder": "89e5f62821cff5aa32573dffda9cf994935a1e86cae9fce22ec72f084f1b02a4",
+        "feature_schema": "39c6c2df05cea78d531ea57641de6e0d3f2b35bdfabbf783dd86c4c8f5d89b37",
+        "normalization": "4a50e42ef7d5d6fb1f067eca3feab4b0f4012d2b954cd1989ac0e7c615834ae1",
+        "target_units": "b58d1640c067bab0b3b11c031c7cb1e59056606c91de34ad6ed5c16207cbdf8e",
+        "objective": "def0ac70bc6f669f6d4c42c3c00e03dee5fc1cb741a57141c4ecddf03f296144",
+        "prior": "f2411f96a232778f7d03557811953575767263467a1a4d554b504b6cddaf39a0",
+        "generation": 1,
+        "width": 12,
+        "action_ids": [
+          "action-0",
+          "action-1",
+          "action-2"
+        ]
+      },
+      "exact_statistics_equal": true,
+      "duplicate_rejected": true,
+      "encoder_mismatch_rejected": true,
+      "lbfgs": {
+        "success": true,
+        "iterations": 25,
+        "function_evaluations": 26,
+        "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "gradient_max": 3.881678316737987e-09
+      },
+      "adam_selected": {
+        "rate": 0.003,
+        "epochs": 128,
+        "updates": 1792,
+        "validation_mse": 0.00695962790508198,
+        "objective": 13.754666948435151,
+        "prefix_wall_seconds": 0.06494480999936059,
+        "prefix_cpu_seconds": 0.06494847999999998
+      },
+      "adam_candidates": [
+        {
+          "rate": 0.003,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.11739851683759502,
+          "objective": 113.753060370381,
+          "prefix_wall_seconds": 0.009494498999629286,
+          "prefix_cpu_seconds": 0.009495949999999809
+        },
+        {
+          "rate": 0.003,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.011540014491296754,
+          "objective": 16.182032436787075,
+          "prefix_wall_seconds": 0.021002387000407907,
+          "prefix_cpu_seconds": 0.02100416199999966
+        },
+        {
+          "rate": 0.003,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.00695962790508198,
+          "objective": 13.754666948435151,
+          "prefix_wall_seconds": 0.06494480999936059,
+          "prefix_cpu_seconds": 0.06494847999999998
+        },
+        {
+          "rate": 0.003,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.006978264500016536,
+          "objective": 13.764132152951646,
+          "prefix_wall_seconds": 0.2583053119997203,
+          "prefix_cpu_seconds": 0.24447506299999944
+        },
+        {
+          "rate": 0.01,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.013815506079288206,
+          "objective": 17.61829951271325,
+          "prefix_wall_seconds": 0.003667227001642459,
+          "prefix_cpu_seconds": 0.003667774000000179
+        },
+        {
+          "rate": 0.01,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.007058964978702328,
+          "objective": 13.812138464800565,
+          "prefix_wall_seconds": 0.025120433001575293,
+          "prefix_cpu_seconds": 0.015050822000000075
+        },
+        {
+          "rate": 0.01,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.007078737619325271,
+          "objective": 13.952656677644859,
+          "prefix_wall_seconds": 0.07568318600169732,
+          "prefix_cpu_seconds": 0.0639553820000005
+        },
+        {
+          "rate": 0.01,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.0069998627978622545,
+          "objective": 13.9151758321228,
+          "prefix_wall_seconds": 0.29847467100080394,
+          "prefix_cpu_seconds": 0.24955269300000005
+        },
+        {
+          "rate": 0.03,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.006996986310999602,
+          "objective": 13.857262310751988,
+          "prefix_wall_seconds": 0.0038558129999728408,
+          "prefix_cpu_seconds": 0.003857819000000262
+        },
+        {
+          "rate": 0.03,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.007139549292376012,
+          "objective": 14.062450863726664,
+          "prefix_wall_seconds": 0.02507355399939115,
+          "prefix_cpu_seconds": 0.015007005000000184
+        },
+        {
+          "rate": 0.03,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.007426713772135674,
+          "objective": 14.599082685691727,
+          "prefix_wall_seconds": 0.071465986999101,
+          "prefix_cpu_seconds": 0.06140228600000075
+        },
+        {
+          "rate": 0.03,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.0072261769123950536,
+          "objective": 14.494799869095672,
+          "prefix_wall_seconds": 0.3034741999999824,
+          "prefix_cpu_seconds": 0.26283650100000067
+        },
+        {
+          "rate": 0.1,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.007879331681749185,
+          "objective": 15.650756075871453,
+          "prefix_wall_seconds": 0.004306970000470756,
+          "prefix_cpu_seconds": 0.0043084440000003
+        },
+        {
+          "rate": 0.1,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.009900975382966297,
+          "objective": 17.490957130347056,
+          "prefix_wall_seconds": 0.02271751100124675,
+          "prefix_cpu_seconds": 0.015931171000000077
+        },
+        {
+          "rate": 0.1,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.01040085859779713,
+          "objective": 20.77559432797284,
+          "prefix_wall_seconds": 0.06784472300023481,
+          "prefix_cpu_seconds": 0.05871367199999966
+        },
+        {
+          "rate": 0.1,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.008129976590397454,
+          "objective": 15.95783062480652,
+          "prefix_wall_seconds": 0.2765526500006672,
+          "prefix_cpu_seconds": 0.24725772599999996
+        }
+      ],
+      "adam_total_search_wall_seconds": 1.1375633429997833,
+      "adam_total_search_cpu_seconds": 1.0048695170000004,
+      "direct_moments_wall_seconds": 0.015944093000143766,
+      "direct_solve_wall_seconds": 0.00012038800014124718,
+      "native": {
+        "seed": 113,
+        "native_quantized_test_mse": 0.00688822051504848,
+        "native_coefficient_max_error": 2.944987587127912e-08,
+        "native_output_max_error_q24": 2.475474152714014,
+        "native_normal_residual": 4.6662981585327245e-08,
+        "native_rounding_bound_q24": 50,
+        "native_central_cold_wall_seconds": 0.017191729999467498,
+        "native_merged_cold_wall_seconds": 0.016259616999377613,
+        "native_exact_shard_equivalence": true,
+        "native_duplicate_rejected": true,
+        "native_nonaction_rows_preserved": true,
+        "native_head_digest": "b295e327bb219fc6c05a6992be3298fac23b7337cd35c6f90fb503f010eb693d"
+      }
+    },
+    "routing": {
+      "seed": 113,
+      "train_users": 8,
+      "router_fit_users": 4,
+      "selection_users": 4,
+      "final_test_users": 12,
+      "test_rows": 768,
+      "best_single_selected": 0,
+      "selection_single_accuracies": [
+        0.6796875,
+        0.63671875
+      ],
+      "router_fit_wall_seconds": 3.9986998672247864e-05,
+      "router_fit_cpu_seconds": 3.787999999982361e-05,
+      "routing_true_task_accuracy": 0.9453125,
+      "fixed_cue_true_task_accuracy": 0.94921875,
+      "graph": "fixed two experts, not automatic graph discovery",
+      "role_split": "independent generated users/streams; final labels never choose model"
+    },
+    "misspecification": {
+      "seed": 113,
+      "paired_rows": 1024,
+      "fixed_basis_mse": 0.31384295915170446,
+      "information_lower_bound_mse": 0.31384295915170446,
+      "task_interaction_feature_mse": 3.0198763941987197e-06,
+      "coefficient_max": 2.5811845790964293e-17,
+      "heldout_quality_claim": false
+    }
+  },
+  {
+    "seed": 127,
+    "solver": {
+      "seed": 127,
+      "dataset_digest": "7d1be5af3077da1523e67a1fa22e5730b47bcd2bee4d2b6c9d221d33fe8a15b3",
+      "train_rows": 432,
+      "test_users": 12,
+      "test_rows": 768,
+      "contract": {
+        "encoder": "0652de0b30df71dceda404e43f27988ee5316661ed5d8fbfb6b3eb58fabf8128",
+        "feature_schema": "39c6c2df05cea78d531ea57641de6e0d3f2b35bdfabbf783dd86c4c8f5d89b37",
+        "normalization": "4a50e42ef7d5d6fb1f067eca3feab4b0f4012d2b954cd1989ac0e7c615834ae1",
+        "target_units": "b58d1640c067bab0b3b11c031c7cb1e59056606c91de34ad6ed5c16207cbdf8e",
+        "objective": "def0ac70bc6f669f6d4c42c3c00e03dee5fc1cb741a57141c4ecddf03f296144",
+        "prior": "4f95ed70d6f02644b928d4fa2dc25032798d857d2e67d4a3696839a0d8bb657f",
+        "generation": 1,
+        "width": 12,
+        "action_ids": [
+          "action-0",
+          "action-1",
+          "action-2"
+        ]
+      },
+      "exact_statistics_equal": true,
+      "duplicate_rejected": true,
+      "encoder_mismatch_rejected": true,
+      "lbfgs": {
+        "success": true,
+        "iterations": 34,
+        "function_evaluations": 37,
+        "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "gradient_max": 5.631968551951887e-09
+      },
+      "adam_selected": {
+        "rate": 0.01,
+        "epochs": 32,
+        "updates": 448,
+        "validation_mse": 0.006821693921809729,
+        "objective": 10.603172221125584,
+        "prefix_wall_seconds": 0.01634784699854208,
+        "prefix_cpu_seconds": 0.01635077799999962
+      },
+      "adam_candidates": [
+        {
+          "rate": 0.003,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.06547732519211213,
+          "objective": 37.45619004164804,
+          "prefix_wall_seconds": 0.003850883000268368,
+          "prefix_cpu_seconds": 0.0038534950000004287
+        },
+        {
+          "rate": 0.003,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.007137340683064551,
+          "objective": 10.544492835592296,
+          "prefix_wall_seconds": 0.016060713000115356,
+          "prefix_cpu_seconds": 0.016063735000000356
+        },
+        {
+          "rate": 0.003,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.00694385924013359,
+          "objective": 10.491291545297111,
+          "prefix_wall_seconds": 0.07640427700061991,
+          "prefix_cpu_seconds": 0.0661319520000001
+        },
+        {
+          "rate": 0.003,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.0068538579578707355,
+          "objective": 10.482695574642554,
+          "prefix_wall_seconds": 0.3059468299998116,
+          "prefix_cpu_seconds": 0.26198175000000035
+        },
+        {
+          "rate": 0.01,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.007149609751549826,
+          "objective": 10.625694653897593,
+          "prefix_wall_seconds": 0.003999562999524642,
+          "prefix_cpu_seconds": 0.004002108999999976
+        },
+        {
+          "rate": 0.01,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.006821693921809729,
+          "objective": 10.603172221125584,
+          "prefix_wall_seconds": 0.01634784699854208,
+          "prefix_cpu_seconds": 0.01635077799999962
+        },
+        {
+          "rate": 0.01,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.007078185577974488,
+          "objective": 10.754631476145075,
+          "prefix_wall_seconds": 0.07632045299942547,
+          "prefix_cpu_seconds": 0.06624500699999913
+        },
+        {
+          "rate": 0.01,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.006838879297253228,
+          "objective": 10.617944143550032,
+          "prefix_wall_seconds": 0.29596821799896134,
+          "prefix_cpu_seconds": 0.25962698899999914
+        },
+        {
+          "rate": 0.03,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.007021002307690735,
+          "objective": 11.110384999376537,
+          "prefix_wall_seconds": 0.0038119969995022984,
+          "prefix_cpu_seconds": 0.003700799000000643
+        },
+        {
+          "rate": 0.03,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.007349271649356319,
+          "objective": 11.680440183719238,
+          "prefix_wall_seconds": 0.015121610998903634,
+          "prefix_cpu_seconds": 0.015010247999999393
+        },
+        {
+          "rate": 0.03,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.007154302223291235,
+          "objective": 11.46046062358115,
+          "prefix_wall_seconds": 0.07259597099982784,
+          "prefix_cpu_seconds": 0.06133836599999931
+        },
+        {
+          "rate": 0.03,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.007342633700240182,
+          "objective": 12.054349292061111,
+          "prefix_wall_seconds": 0.2905320379995828,
+          "prefix_cpu_seconds": 0.25301681999999914
+        },
+        {
+          "rate": 0.1,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.00870105875942656,
+          "objective": 14.00668293936538,
+          "prefix_wall_seconds": 0.004148224001255585,
+          "prefix_cpu_seconds": 0.004150778999999716
+        },
+        {
+          "rate": 0.1,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.010141200893752823,
+          "objective": 17.206996646486473,
+          "prefix_wall_seconds": 0.01717274600014207,
+          "prefix_cpu_seconds": 0.016999870999999445
+        },
+        {
+          "rate": 0.1,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.008537360129524474,
+          "objective": 12.892826895728398,
+          "prefix_wall_seconds": 0.0709326800006238,
+          "prefix_cpu_seconds": 0.0640208409999996
+        },
+        {
+          "rate": 0.1,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.009290708301989668,
+          "objective": 14.247679868870964,
+          "prefix_wall_seconds": 0.2876413650010363,
+          "prefix_cpu_seconds": 0.26055369699999886
+        }
+      ],
+      "adam_total_search_wall_seconds": 1.1807360490001884,
+      "adam_total_search_cpu_seconds": 1.035816657999999,
+      "direct_moments_wall_seconds": 0.007257220000610687,
+      "direct_solve_wall_seconds": 0.00012925400005769916,
+      "native": {
+        "seed": 127,
+        "native_quantized_test_mse": 0.006732020765161339,
+        "native_coefficient_max_error": 2.907829707576859e-08,
+        "native_output_max_error_q24": 2.188382750377059,
+        "native_normal_residual": 4.214204424296303e-08,
+        "native_rounding_bound_q24": 50,
+        "native_central_cold_wall_seconds": 0.014939689001039369,
+        "native_merged_cold_wall_seconds": 0.033305162000033306,
+        "native_exact_shard_equivalence": true,
+        "native_duplicate_rejected": true,
+        "native_nonaction_rows_preserved": true,
+        "native_head_digest": "5ad581f4a13c13f4cf4a7f75f6969fa7813400c380a7b7d4253a0490e555d7ea"
+      }
+    },
+    "routing": {
+      "seed": 127,
+      "train_users": 8,
+      "router_fit_users": 4,
+      "selection_users": 4,
+      "final_test_users": 12,
+      "test_rows": 768,
+      "best_single_selected": 0,
+      "selection_single_accuracies": [
+        0.7578125,
+        0.51953125
+      ],
+      "router_fit_wall_seconds": 0.0035510329998942325,
+      "router_fit_cpu_seconds": 0.00011916799999944772,
+      "routing_true_task_accuracy": 0.9361979166666666,
+      "fixed_cue_true_task_accuracy": 0.9453125,
+      "graph": "fixed two experts, not automatic graph discovery",
+      "role_split": "independent generated users/streams; final labels never choose model"
+    },
+    "misspecification": {
+      "seed": 127,
+      "paired_rows": 1024,
+      "fixed_basis_mse": 0.3378464648069249,
+      "information_lower_bound_mse": 0.3378464648069248,
+      "task_interaction_feature_mse": 2.8065554599182217e-06,
+      "coefficient_max": 3.6305043224161278e-16,
+      "heldout_quality_claim": false
+    }
+  },
+  {
+    "seed": 131,
+    "solver": {
+      "seed": 131,
+      "dataset_digest": "3cf0625a04bdf7c64251eb70ff94d7130d6b9dd7d6673ce975d78730e5656b5d",
+      "train_rows": 432,
+      "test_users": 12,
+      "test_rows": 768,
+      "contract": {
+        "encoder": "ce75b2d7c30d8c840fbad5d22ad5ef2831007a5af351bfab5d581c6cbd14de3b",
+        "feature_schema": "39c6c2df05cea78d531ea57641de6e0d3f2b35bdfabbf783dd86c4c8f5d89b37",
+        "normalization": "4a50e42ef7d5d6fb1f067eca3feab4b0f4012d2b954cd1989ac0e7c615834ae1",
+        "target_units": "b58d1640c067bab0b3b11c031c7cb1e59056606c91de34ad6ed5c16207cbdf8e",
+        "objective": "def0ac70bc6f669f6d4c42c3c00e03dee5fc1cb741a57141c4ecddf03f296144",
+        "prior": "d7b52bde518afac072ee072a9847f35207179e9539e5f13a033df218ec8b6428",
+        "generation": 1,
+        "width": 12,
+        "action_ids": [
+          "action-0",
+          "action-1",
+          "action-2"
+        ]
+      },
+      "exact_statistics_equal": true,
+      "duplicate_rejected": true,
+      "encoder_mismatch_rejected": true,
+      "lbfgs": {
+        "success": true,
+        "iterations": 27,
+        "function_evaluations": 30,
+        "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "gradient_max": 8.298547012886837e-10
+      },
+      "adam_selected": {
+        "rate": 0.003,
+        "epochs": 512,
+        "updates": 7168,
+        "validation_mse": 0.006741103859731747,
+        "objective": 12.112654005073718,
+        "prefix_wall_seconds": 0.45471500500025286,
+        "prefix_cpu_seconds": 0.300417873999999
+      },
+      "adam_candidates": [
+        {
+          "rate": 0.003,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.07874818060200928,
+          "objective": 62.8928099590693,
+          "prefix_wall_seconds": 0.0044976070003031055,
+          "prefix_cpu_seconds": 0.004457123999999979
+        },
+        {
+          "rate": 0.003,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.007798754599915068,
+          "objective": 12.498661420795832,
+          "prefix_wall_seconds": 0.01683257600052457,
+          "prefix_cpu_seconds": 0.01678252999999863
+        },
+        {
+          "rate": 0.003,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.00682292314979716,
+          "objective": 12.116599592300933,
+          "prefix_wall_seconds": 0.11401636200025678,
+          "prefix_cpu_seconds": 0.08459250199999957
+        },
+        {
+          "rate": 0.003,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.006741103859731747,
+          "objective": 12.112654005073718,
+          "prefix_wall_seconds": 0.45471500500025286,
+          "prefix_cpu_seconds": 0.300417873999999
+        },
+        {
+          "rate": 0.01,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.008231043474357588,
+          "objective": 12.81632019711584,
+          "prefix_wall_seconds": 0.003700590999869746,
+          "prefix_cpu_seconds": 0.003702119999999809
+        },
+        {
+          "rate": 0.01,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.006823638027128244,
+          "objective": 12.209148252138538,
+          "prefix_wall_seconds": 0.015867279000303824,
+          "prefix_cpu_seconds": 0.015869496999998844
+        },
+        {
+          "rate": 0.01,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.0069074559349136,
+          "objective": 12.28090898532107,
+          "prefix_wall_seconds": 0.08230556799935584,
+          "prefix_cpu_seconds": 0.06784604999999999
+        },
+        {
+          "rate": 0.01,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.00697909255330446,
+          "objective": 12.418062504457966,
+          "prefix_wall_seconds": 0.3030440089987678,
+          "prefix_cpu_seconds": 0.26747446799999963
+        },
+        {
+          "rate": 0.03,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.006829730928117307,
+          "objective": 12.471827470504959,
+          "prefix_wall_seconds": 0.0037852360001124907,
+          "prefix_cpu_seconds": 0.0037871200000001437
+        },
+        {
+          "rate": 0.03,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.007178690962437541,
+          "objective": 12.58618230706873,
+          "prefix_wall_seconds": 0.016366580000976683,
+          "prefix_cpu_seconds": 0.016337747999999763
+        },
+        {
+          "rate": 0.03,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.007164849922765219,
+          "objective": 13.08093475566793,
+          "prefix_wall_seconds": 0.08143590800136735,
+          "prefix_cpu_seconds": 0.0673932500000003
+        },
+        {
+          "rate": 0.03,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.0073498654121085015,
+          "objective": 13.425894835373711,
+          "prefix_wall_seconds": 0.3019717290007975,
+          "prefix_cpu_seconds": 0.2618165319999992
+        },
+        {
+          "rate": 0.1,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.008480427508373883,
+          "objective": 14.23248152295379,
+          "prefix_wall_seconds": 0.004277263000403764,
+          "prefix_cpu_seconds": 0.004279411000000621
+        },
+        {
+          "rate": 0.1,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.011080199431937372,
+          "objective": 16.094401405788524,
+          "prefix_wall_seconds": 0.015673012001570896,
+          "prefix_cpu_seconds": 0.015666234999999418
+        },
+        {
+          "rate": 0.1,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.009747946048361801,
+          "objective": 17.03235908433373,
+          "prefix_wall_seconds": 0.07915277900065121,
+          "prefix_cpu_seconds": 0.06471519299999962
+        },
+        {
+          "rate": 0.1,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.010380124315677336,
+          "objective": 14.354875303288457,
+          "prefix_wall_seconds": 0.29016649600089295,
+          "prefix_cpu_seconds": 0.2555841660000002
+        }
+      ],
+      "adam_total_search_wall_seconds": 1.3514928109998436,
+      "adam_total_search_cpu_seconds": 1.0860245010000007,
+      "direct_moments_wall_seconds": 0.016119039999466622,
+      "direct_solve_wall_seconds": 0.00016009400133043528,
+      "native": {
+        "seed": 131,
+        "native_quantized_test_mse": 0.00636391502923722,
+        "native_coefficient_max_error": 2.9149984426268816e-08,
+        "native_output_max_error_q24": 2.48683394480031,
+        "native_normal_residual": 7.916675273576016e-08,
+        "native_rounding_bound_q24": 50,
+        "native_central_cold_wall_seconds": 0.04118607099917426,
+        "native_merged_cold_wall_seconds": 0.026821991001270362,
+        "native_exact_shard_equivalence": true,
+        "native_duplicate_rejected": true,
+        "native_nonaction_rows_preserved": true,
+        "native_head_digest": "0056f496f7e15877d35434ec0fd4a464aa38526802c07f5ea2a0e8984577568f"
+      }
+    },
+    "routing": {
+      "seed": 131,
+      "train_users": 8,
+      "router_fit_users": 4,
+      "selection_users": 4,
+      "final_test_users": 12,
+      "test_rows": 768,
+      "best_single_selected": 1,
+      "selection_single_accuracies": [
+        0.42578125,
+        0.62890625
+      ],
+      "router_fit_wall_seconds": 5.107900142320432e-05,
+      "router_fit_cpu_seconds": 4.898699999955625e-05,
+      "routing_true_task_accuracy": 0.9518229166666666,
+      "fixed_cue_true_task_accuracy": 0.9557291666666666,
+      "graph": "fixed two experts, not automatic graph discovery",
+      "role_split": "independent generated users/streams; final labels never choose model"
+    },
+    "misspecification": {
+      "seed": 131,
+      "paired_rows": 1024,
+      "fixed_basis_mse": 0.3253579061169748,
+      "information_lower_bound_mse": 0.32535790611697474,
+      "task_interaction_feature_mse": 2.9136377494786973e-06,
+      "coefficient_max": 8.806673303387236e-17,
+      "heldout_quality_claim": false
+    }
+  },
+  {
+    "seed": 137,
+    "solver": {
+      "seed": 137,
+      "dataset_digest": "9635d836cb385d8829773608708030a05e185b9fa026a30e223f139548084e99",
+      "train_rows": 432,
+      "test_users": 12,
+      "test_rows": 768,
+      "contract": {
+        "encoder": "6c56178c60584ca37a7bbe46099e52098d9099efca1e65e7dd9077a2cd025a0e",
+        "feature_schema": "39c6c2df05cea78d531ea57641de6e0d3f2b35bdfabbf783dd86c4c8f5d89b37",
+        "normalization": "4a50e42ef7d5d6fb1f067eca3feab4b0f4012d2b954cd1989ac0e7c615834ae1",
+        "target_units": "b58d1640c067bab0b3b11c031c7cb1e59056606c91de34ad6ed5c16207cbdf8e",
+        "objective": "def0ac70bc6f669f6d4c42c3c00e03dee5fc1cb741a57141c4ecddf03f296144",
+        "prior": "f229ed1318e2f47f297a300d81fe8eb9f7640f8ac4ee6bb1a9f25b0568841020",
+        "generation": 1,
+        "width": 12,
+        "action_ids": [
+          "action-0",
+          "action-1",
+          "action-2"
+        ]
+      },
+      "exact_statistics_equal": true,
+      "duplicate_rejected": true,
+      "encoder_mismatch_rejected": true,
+      "lbfgs": {
+        "success": true,
+        "iterations": 33,
+        "function_evaluations": 36,
+        "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "gradient_max": 8.980414865111269e-09
+      },
+      "adam_selected": {
+        "rate": 0.003,
+        "epochs": 512,
+        "updates": 7168,
+        "validation_mse": 0.007284883310347219,
+        "objective": 11.378794076468363,
+        "prefix_wall_seconds": 0.3351010189999215,
+        "prefix_cpu_seconds": 0.2784631019999999
+      },
+      "adam_candidates": [
+        {
+          "rate": 0.003,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.08159329296482697,
+          "objective": 65.54296492623835,
+          "prefix_wall_seconds": 0.0038620510003966046,
+          "prefix_cpu_seconds": 0.0038569909999992547
+        },
+        {
+          "rate": 0.003,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.010084081262341315,
+          "objective": 12.331156285607424,
+          "prefix_wall_seconds": 0.016482991000884795,
+          "prefix_cpu_seconds": 0.015483525000000498
+        },
+        {
+          "rate": 0.003,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.007333872975124472,
+          "objective": 11.372862723576711,
+          "prefix_wall_seconds": 0.08098724500086973,
+          "prefix_cpu_seconds": 0.06630069899999924
+        },
+        {
+          "rate": 0.003,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.007284883310347219,
+          "objective": 11.378794076468363,
+          "prefix_wall_seconds": 0.3351010189999215,
+          "prefix_cpu_seconds": 0.2784631019999999
+        },
+        {
+          "rate": 0.01,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.012019432048622427,
+          "objective": 13.110808576107717,
+          "prefix_wall_seconds": 0.004816787999516237,
+          "prefix_cpu_seconds": 0.004261051000000293
+        },
+        {
+          "rate": 0.01,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.007315072684114823,
+          "objective": 11.412395792412802,
+          "prefix_wall_seconds": 0.01708106600017345,
+          "prefix_cpu_seconds": 0.016511074000000292
+        },
+        {
+          "rate": 0.01,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.00741118158995441,
+          "objective": 11.46652011780159,
+          "prefix_wall_seconds": 0.07856490099948132,
+          "prefix_cpu_seconds": 0.06247773499999987
+        },
+        {
+          "rate": 0.01,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.007370702039406009,
+          "objective": 11.760376895102542,
+          "prefix_wall_seconds": 0.33855255599883094,
+          "prefix_cpu_seconds": 0.2762491889999996
+        },
+        {
+          "rate": 0.03,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.007685145889276486,
+          "objective": 11.790263240630452,
+          "prefix_wall_seconds": 0.023187351998785743,
+          "prefix_cpu_seconds": 0.01453525099999986
+        },
+        {
+          "rate": 0.03,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.007793595723371229,
+          "objective": 12.17693766780825,
+          "prefix_wall_seconds": 0.046567172999857576,
+          "prefix_cpu_seconds": 0.037050959000000105
+        },
+        {
+          "rate": 0.03,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.007943298723357672,
+          "objective": 12.339243384905473,
+          "prefix_wall_seconds": 0.10588336399996479,
+          "prefix_cpu_seconds": 0.08549660899999978
+        },
+        {
+          "rate": 0.03,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.008253337763859137,
+          "objective": 12.916115166207714,
+          "prefix_wall_seconds": 0.3365021709996654,
+          "prefix_cpu_seconds": 0.28637525599999947
+        },
+        {
+          "rate": 0.1,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.009358159022204687,
+          "objective": 13.421835810594475,
+          "prefix_wall_seconds": 0.004176594000455225,
+          "prefix_cpu_seconds": 0.004178315000000765
+        },
+        {
+          "rate": 0.1,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.010680370964643178,
+          "objective": 15.004973919515054,
+          "prefix_wall_seconds": 0.02476108600058069,
+          "prefix_cpu_seconds": 0.016772067999999862
+        },
+        {
+          "rate": 0.1,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.008244497181119496,
+          "objective": 13.9016864172624,
+          "prefix_wall_seconds": 0.129548730001261,
+          "prefix_cpu_seconds": 0.06564449600000088
+        },
+        {
+          "rate": 0.1,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.01019261884231816,
+          "objective": 14.350673008026636,
+          "prefix_wall_seconds": 0.40518265100035933,
+          "prefix_cpu_seconds": 0.27810501200000104
+        }
+      ],
+      "adam_total_search_wall_seconds": 1.4160368850007217,
+      "adam_total_search_cpu_seconds": 1.119880350999999,
+      "direct_moments_wall_seconds": 0.013421407000350882,
+      "direct_solve_wall_seconds": 0.00012265700024727266,
+      "native": {
+        "seed": 137,
+        "native_quantized_test_mse": 0.006515017225070801,
+        "native_coefficient_max_error": 2.9296983554416567e-08,
+        "native_output_max_error_q24": 2.587730633094907,
+        "native_normal_residual": 5.992050883941436e-08,
+        "native_rounding_bound_q24": 50,
+        "native_central_cold_wall_seconds": 0.015645043000404257,
+        "native_merged_cold_wall_seconds": 0.01672953100023733,
+        "native_exact_shard_equivalence": true,
+        "native_duplicate_rejected": true,
+        "native_nonaction_rows_preserved": true,
+        "native_head_digest": "5ed8f282e9d6eba5fae2e60597f3d0c46d8711b800fd9fb9635e9024ba8927bd"
+      }
+    },
+    "routing": {
+      "seed": 137,
+      "train_users": 8,
+      "router_fit_users": 4,
+      "selection_users": 4,
+      "final_test_users": 12,
+      "test_rows": 768,
+      "best_single_selected": 1,
+      "selection_single_accuracies": [
+        0.82421875,
+        0.8984375
+      ],
+      "router_fit_wall_seconds": 4.20300002588192e-05,
+      "router_fit_cpu_seconds": 3.9935000000212995e-05,
+      "routing_true_task_accuracy": 0.7786458333333334,
+      "fixed_cue_true_task_accuracy": 0.94921875,
+      "graph": "fixed two experts, not automatic graph discovery",
+      "role_split": "independent generated users/streams; final labels never choose model"
+    },
+    "misspecification": {
+      "seed": 137,
+      "paired_rows": 1024,
+      "fixed_basis_mse": 0.31754152777723665,
+      "information_lower_bound_mse": 0.3175415277772367,
+      "task_interaction_feature_mse": 2.9849180369521982e-06,
+      "coefficient_max": 3.519541793864317e-16,
+      "heldout_quality_claim": false
+    }
+  },
+  {
+    "seed": 139,
+    "solver": {
+      "seed": 139,
+      "dataset_digest": "19ee14e0b96ce0a148f3f43050a414529e43216419da2aa1e931d6f37870f9be",
+      "train_rows": 432,
+      "test_users": 12,
+      "test_rows": 768,
+      "contract": {
+        "encoder": "c4c9468032bacfa31673f392e0885244b6e2039a3f6af8e803ad227be6d50521",
+        "feature_schema": "39c6c2df05cea78d531ea57641de6e0d3f2b35bdfabbf783dd86c4c8f5d89b37",
+        "normalization": "4a50e42ef7d5d6fb1f067eca3feab4b0f4012d2b954cd1989ac0e7c615834ae1",
+        "target_units": "b58d1640c067bab0b3b11c031c7cb1e59056606c91de34ad6ed5c16207cbdf8e",
+        "objective": "def0ac70bc6f669f6d4c42c3c00e03dee5fc1cb741a57141c4ecddf03f296144",
+        "prior": "4b5d0abd765d57c16d8a7c24e21a209437908fe160cf2d735d968fb33e16bb1c",
+        "generation": 1,
+        "width": 12,
+        "action_ids": [
+          "action-0",
+          "action-1",
+          "action-2"
+        ]
+      },
+      "exact_statistics_equal": true,
+      "duplicate_rejected": true,
+      "encoder_mismatch_rejected": true,
+      "lbfgs": {
+        "success": true,
+        "iterations": 31,
+        "function_evaluations": 35,
+        "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "gradient_max": 2.6851807787949246e-09
+      },
+      "adam_selected": {
+        "rate": 0.003,
+        "epochs": 512,
+        "updates": 7168,
+        "validation_mse": 0.006684445855650793,
+        "objective": 10.30066367907312,
+        "prefix_wall_seconds": 0.26865211200129124,
+        "prefix_cpu_seconds": 0.25644538499999925
+      },
+      "adam_candidates": [
+        {
+          "rate": 0.003,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.044798062933997955,
+          "objective": 37.70064152531713,
+          "prefix_wall_seconds": 0.00426754200088908,
+          "prefix_cpu_seconds": 0.004269257999998999
+        },
+        {
+          "rate": 0.003,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.008205987053843148,
+          "objective": 10.825881850996716,
+          "prefix_wall_seconds": 0.015751540000565,
+          "prefix_cpu_seconds": 0.01575359099999929
+        },
+        {
+          "rate": 0.003,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.006696054432190973,
+          "objective": 10.298567014180268,
+          "prefix_wall_seconds": 0.06355632700069691,
+          "prefix_cpu_seconds": 0.06356075399999916
+        },
+        {
+          "rate": 0.003,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.006684445855650793,
+          "objective": 10.30066367907312,
+          "prefix_wall_seconds": 0.26865211200129124,
+          "prefix_cpu_seconds": 0.25644538499999925
+        },
+        {
+          "rate": 0.01,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.00909302758509442,
+          "objective": 11.165444530512062,
+          "prefix_wall_seconds": 0.01772608799910813,
+          "prefix_cpu_seconds": 0.012869193000000223
+        },
+        {
+          "rate": 0.01,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.006733757873328308,
+          "objective": 10.414001131239676,
+          "prefix_wall_seconds": 0.03802878799979226,
+          "prefix_cpu_seconds": 0.02769260799999884
+        },
+        {
+          "rate": 0.01,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.0067875252497539085,
+          "objective": 10.40665011923385,
+          "prefix_wall_seconds": 0.11249066600066726,
+          "prefix_cpu_seconds": 0.07700274699999987
+        },
+        {
+          "rate": 0.01,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.0069223628145808165,
+          "objective": 10.537824517745113,
+          "prefix_wall_seconds": 0.3158321979990433,
+          "prefix_cpu_seconds": 0.2591914390000003
+        },
+        {
+          "rate": 0.03,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.006942925782696386,
+          "objective": 10.581722694641947,
+          "prefix_wall_seconds": 0.004018277999421116,
+          "prefix_cpu_seconds": 0.004019193999999615
+        },
+        {
+          "rate": 0.03,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.007676801737155552,
+          "objective": 11.67526098356496,
+          "prefix_wall_seconds": 0.01623266199931095,
+          "prefix_cpu_seconds": 0.016235441999999267
+        },
+        {
+          "rate": 0.03,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.006957030295400183,
+          "objective": 10.96975552370863,
+          "prefix_wall_seconds": 0.0649586849995103,
+          "prefix_cpu_seconds": 0.06496401199999902
+        },
+        {
+          "rate": 0.03,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.007210742120118536,
+          "objective": 11.483830128559928,
+          "prefix_wall_seconds": 0.3026306060000934,
+          "prefix_cpu_seconds": 0.29201012299999896
+        },
+        {
+          "rate": 0.1,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.008402151770220101,
+          "objective": 12.730447553397344,
+          "prefix_wall_seconds": 0.004150786000536755,
+          "prefix_cpu_seconds": 0.004152938999999023
+        },
+        {
+          "rate": 0.1,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.010343771300773724,
+          "objective": 14.681689909645122,
+          "prefix_wall_seconds": 0.01664619100120035,
+          "prefix_cpu_seconds": 0.016649476999999635
+        },
+        {
+          "rate": 0.1,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.009519349034644973,
+          "objective": 14.689611242440208,
+          "prefix_wall_seconds": 0.06422858400037512,
+          "prefix_cpu_seconds": 0.06422170099999924
+        },
+        {
+          "rate": 0.1,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.010245928797044739,
+          "objective": 14.829321027059123,
+          "prefix_wall_seconds": 0.2641899270001886,
+          "prefix_cpu_seconds": 0.2641932330000003
+        }
+      ],
+      "adam_total_search_wall_seconds": 1.1635897440010012,
+      "adam_total_search_cpu_seconds": 1.0725419259999995,
+      "direct_moments_wall_seconds": 0.012951668999448884,
+      "direct_solve_wall_seconds": 0.00012743699880957138,
+      "native": {
+        "seed": 139,
+        "native_quantized_test_mse": 0.006921038401202131,
+        "native_coefficient_max_error": 2.7537427060853048e-08,
+        "native_output_max_error_q24": 2.255364810116589,
+        "native_normal_residual": 8.984344733961863e-08,
+        "native_rounding_bound_q24": 50,
+        "native_central_cold_wall_seconds": 0.03157190599995374,
+        "native_merged_cold_wall_seconds": 0.03807484800017846,
+        "native_exact_shard_equivalence": true,
+        "native_duplicate_rejected": true,
+        "native_nonaction_rows_preserved": true,
+        "native_head_digest": "873086b61d79844e7b6587edd991757f01ba4763f55b99cb05ded99e52634816"
+      }
+    },
+    "routing": {
+      "seed": 139,
+      "train_users": 8,
+      "router_fit_users": 4,
+      "selection_users": 4,
+      "final_test_users": 12,
+      "test_rows": 768,
+      "best_single_selected": 0,
+      "selection_single_accuracies": [
+        0.65234375,
+        0.51953125
+      ],
+      "router_fit_wall_seconds": 0.002390514000580879,
+      "router_fit_cpu_seconds": 0.00011652200000078494,
+      "routing_true_task_accuracy": 0.9388020833333334,
+      "fixed_cue_true_task_accuracy": 0.9322916666666666,
+      "graph": "fixed two experts, not automatic graph discovery",
+      "role_split": "independent generated users/streams; final labels never choose model"
+    },
+    "misspecification": {
+      "seed": 139,
+      "paired_rows": 1024,
+      "fixed_basis_mse": 0.3200349843201148,
+      "information_lower_bound_mse": 0.3200349843201148,
+      "task_interaction_feature_mse": 2.9618034421294675e-06,
+      "coefficient_max": 1.4101633909243344e-16,
+      "heldout_quality_claim": false
+    }
+  },
+  {
+    "seed": 149,
+    "solver": {
+      "seed": 149,
+      "dataset_digest": "412d215c9842f9685ed802fa0473a16ac9c505f5db7a7e46483adcb25c1cf701",
+      "train_rows": 432,
+      "test_users": 12,
+      "test_rows": 768,
+      "contract": {
+        "encoder": "22404d849d311bf4be4a5a56974212373b4e896d8674716b6c0da6c090549a1a",
+        "feature_schema": "39c6c2df05cea78d531ea57641de6e0d3f2b35bdfabbf783dd86c4c8f5d89b37",
+        "normalization": "4a50e42ef7d5d6fb1f067eca3feab4b0f4012d2b954cd1989ac0e7c615834ae1",
+        "target_units": "b58d1640c067bab0b3b11c031c7cb1e59056606c91de34ad6ed5c16207cbdf8e",
+        "objective": "def0ac70bc6f669f6d4c42c3c00e03dee5fc1cb741a57141c4ecddf03f296144",
+        "prior": "023796d1987815655e6fc8b283d833aa770b76a9cea7364af3a14781044a34d5",
+        "generation": 1,
+        "width": 12,
+        "action_ids": [
+          "action-0",
+          "action-1",
+          "action-2"
+        ]
+      },
+      "exact_statistics_equal": true,
+      "duplicate_rejected": true,
+      "encoder_mismatch_rejected": true,
+      "lbfgs": {
+        "success": true,
+        "iterations": 28,
+        "function_evaluations": 31,
+        "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "gradient_max": 2.9781951492780984e-09
+      },
+      "adam_selected": {
+        "rate": 0.003,
+        "epochs": 128,
+        "updates": 1792,
+        "validation_mse": 0.007309586752139806,
+        "objective": 9.978268266222694,
+        "prefix_wall_seconds": 0.11900862300171866,
+        "prefix_cpu_seconds": 0.07494559100000053
+      },
+      "adam_candidates": [
+        {
+          "rate": 0.003,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.019469203266534438,
+          "objective": 20.0943202695623,
+          "prefix_wall_seconds": 0.008341234000909026,
+          "prefix_cpu_seconds": 0.005359737999999226
+        },
+        {
+          "rate": 0.003,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.007344665260531777,
+          "objective": 9.954641026045973,
+          "prefix_wall_seconds": 0.025093888001720188,
+          "prefix_cpu_seconds": 0.019590446000000483
+        },
+        {
+          "rate": 0.003,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.007309586752139806,
+          "objective": 9.978268266222694,
+          "prefix_wall_seconds": 0.11900862300171866,
+          "prefix_cpu_seconds": 0.07494559100000053
+        },
+        {
+          "rate": 0.003,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.007315599081481294,
+          "objective": 9.968591471456023,
+          "prefix_wall_seconds": 0.34098332800022035,
+          "prefix_cpu_seconds": 0.2685897920000002
+        },
+        {
+          "rate": 0.01,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.007345682583789942,
+          "objective": 9.987289697316347,
+          "prefix_wall_seconds": 0.0040451360000588465,
+          "prefix_cpu_seconds": 0.0038822950000003686
+        },
+        {
+          "rate": 0.01,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.007410459059261368,
+          "objective": 10.04073224410579,
+          "prefix_wall_seconds": 0.01866862299903005,
+          "prefix_cpu_seconds": 0.018505670000001473
+        },
+        {
+          "rate": 0.01,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.007540166867225962,
+          "objective": 10.255885086210247,
+          "prefix_wall_seconds": 0.07157226499839453,
+          "prefix_cpu_seconds": 0.06535641000000147
+        },
+        {
+          "rate": 0.01,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.007329485187734652,
+          "objective": 10.091087485685604,
+          "prefix_wall_seconds": 0.2750401609991968,
+          "prefix_cpu_seconds": 0.2622884810000006
+        },
+        {
+          "rate": 0.03,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.007552035624571066,
+          "objective": 10.238608038260868,
+          "prefix_wall_seconds": 0.004148729000007734,
+          "prefix_cpu_seconds": 0.004149847999999068
+        },
+        {
+          "rate": 0.03,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.007908974137889479,
+          "objective": 11.059851786204735,
+          "prefix_wall_seconds": 0.01620364900009008,
+          "prefix_cpu_seconds": 0.016205502000000038
+        },
+        {
+          "rate": 0.03,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.009330406319550455,
+          "objective": 11.619974763679318,
+          "prefix_wall_seconds": 0.06239714000003005,
+          "prefix_cpu_seconds": 0.06240168099999899
+        },
+        {
+          "rate": 0.03,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.00902785455391513,
+          "objective": 11.53228199642209,
+          "prefix_wall_seconds": 0.26565793699955975,
+          "prefix_cpu_seconds": 0.254596394
+        },
+        {
+          "rate": 0.1,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.008578870799107354,
+          "objective": 11.93457868061087,
+          "prefix_wall_seconds": 0.004360633000032976,
+          "prefix_cpu_seconds": 0.004363161999998866
+        },
+        {
+          "rate": 0.1,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.009596059049078624,
+          "objective": 13.26375034067607,
+          "prefix_wall_seconds": 0.02036038199912582,
+          "prefix_cpu_seconds": 0.014295225999999772
+        },
+        {
+          "rate": 0.1,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.011063654473707364,
+          "objective": 14.173364949359621,
+          "prefix_wall_seconds": 0.06761304599967843,
+          "prefix_cpu_seconds": 0.06155043999999954
+        },
+        {
+          "rate": 0.1,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.009598245062266754,
+          "objective": 12.365972095816657,
+          "prefix_wall_seconds": 0.27038992999951006,
+          "prefix_cpu_seconds": 0.2519393549999993
+        }
+      ],
+      "adam_total_search_wall_seconds": 1.1528210550004587,
+      "adam_total_search_cpu_seconds": 1.0381542699999997,
+      "direct_moments_wall_seconds": 0.006223557000339497,
+      "direct_solve_wall_seconds": 0.00010454900075274054,
+      "native": {
+        "seed": 149,
+        "native_quantized_test_mse": 0.00630733306659108,
+        "native_coefficient_max_error": 2.9063304401999446e-08,
+        "native_output_max_error_q24": 2.3656213162466884,
+        "native_normal_residual": 6.769703108213061e-08,
+        "native_rounding_bound_q24": 50,
+        "native_central_cold_wall_seconds": 0.026067891998536652,
+        "native_merged_cold_wall_seconds": 0.01705853099883825,
+        "native_exact_shard_equivalence": true,
+        "native_duplicate_rejected": true,
+        "native_nonaction_rows_preserved": true,
+        "native_head_digest": "af10bbbbd53b5f5ebf07dc03adf0ce5a5caf4946449bb07fc54cc384e91ca277"
+      }
+    },
+    "routing": {
+      "seed": 149,
+      "train_users": 8,
+      "router_fit_users": 4,
+      "selection_users": 4,
+      "final_test_users": 12,
+      "test_rows": 768,
+      "best_single_selected": 0,
+      "selection_single_accuracies": [
+        0.625,
+        0.578125
+      ],
+      "router_fit_wall_seconds": 0.00021735799964517355,
+      "router_fit_cpu_seconds": 6.020400000039672e-05,
+      "routing_true_task_accuracy": 0.9322916666666666,
+      "fixed_cue_true_task_accuracy": 0.9361979166666666,
+      "graph": "fixed two experts, not automatic graph discovery",
+      "role_split": "independent generated users/streams; final labels never choose model"
+    },
+    "misspecification": {
+      "seed": 149,
+      "paired_rows": 1024,
+      "fixed_basis_mse": 0.32694334982688544,
+      "information_lower_bound_mse": 0.32694334982688544,
+      "task_interaction_feature_mse": 2.899592824667741e-06,
+      "coefficient_max": 8.168823515890024e-17,
+      "heldout_quality_claim": false
+    }
+  },
+  {
+    "seed": 151,
+    "solver": {
+      "seed": 151,
+      "dataset_digest": "864cf633f1e655669973cf97438e8e7ad5429ec334476592a06eef570e426a59",
+      "train_rows": 432,
+      "test_users": 12,
+      "test_rows": 768,
+      "contract": {
+        "encoder": "b48fe9979608c513333633ebbba35d450724620e27eb5c24d7dfdf8c1adf9e5a",
+        "feature_schema": "39c6c2df05cea78d531ea57641de6e0d3f2b35bdfabbf783dd86c4c8f5d89b37",
+        "normalization": "4a50e42ef7d5d6fb1f067eca3feab4b0f4012d2b954cd1989ac0e7c615834ae1",
+        "target_units": "b58d1640c067bab0b3b11c031c7cb1e59056606c91de34ad6ed5c16207cbdf8e",
+        "objective": "def0ac70bc6f669f6d4c42c3c00e03dee5fc1cb741a57141c4ecddf03f296144",
+        "prior": "db5152c27823d7a4c708ba46f3884b42179897a1c69da7c7d0c161482b30786f",
+        "generation": 1,
+        "width": 12,
+        "action_ids": [
+          "action-0",
+          "action-1",
+          "action-2"
+        ]
+      },
+      "exact_statistics_equal": true,
+      "duplicate_rejected": true,
+      "encoder_mismatch_rejected": true,
+      "lbfgs": {
+        "success": true,
+        "iterations": 24,
+        "function_evaluations": 27,
+        "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "gradient_max": 1.248402481056703e-09
+      },
+      "adam_selected": {
+        "rate": 0.003,
+        "epochs": 128,
+        "updates": 1792,
+        "validation_mse": 0.006247843475801165,
+        "objective": 10.400865582874424,
+        "prefix_wall_seconds": 0.07392790199992305,
+        "prefix_cpu_seconds": 0.0678483829999994
+      },
+      "adam_candidates": [
+        {
+          "rate": 0.003,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.03177768075648934,
+          "objective": 27.70834916962291,
+          "prefix_wall_seconds": 0.0046321869995153975,
+          "prefix_cpu_seconds": 0.004634254999999143
+        },
+        {
+          "rate": 0.003,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.006455263083446207,
+          "objective": 10.448210201271852,
+          "prefix_wall_seconds": 0.019891972000550595,
+          "prefix_cpu_seconds": 0.01989584599999894
+        },
+        {
+          "rate": 0.003,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.006247843475801165,
+          "objective": 10.400865582874424,
+          "prefix_wall_seconds": 0.07392790199992305,
+          "prefix_cpu_seconds": 0.0678483829999994
+        },
+        {
+          "rate": 0.003,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.0062528195461289925,
+          "objective": 10.404265614204991,
+          "prefix_wall_seconds": 0.2836416869995446,
+          "prefix_cpu_seconds": 0.26759817999999846
+        },
+        {
+          "rate": 0.01,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.006621464287712001,
+          "objective": 10.581533068045784,
+          "prefix_wall_seconds": 0.007294016999367159,
+          "prefix_cpu_seconds": 0.007296715999999037
+        },
+        {
+          "rate": 0.01,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.006273173686532459,
+          "objective": 10.72675251527701,
+          "prefix_wall_seconds": 0.019150281999827712,
+          "prefix_cpu_seconds": 0.019153069999999772
+        },
+        {
+          "rate": 0.01,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.006300623391982351,
+          "objective": 10.52046072908561,
+          "prefix_wall_seconds": 0.07919182899968291,
+          "prefix_cpu_seconds": 0.06840909099999948
+        },
+        {
+          "rate": 0.01,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.006325286741532726,
+          "objective": 10.637513515950495,
+          "prefix_wall_seconds": 0.3009585349991539,
+          "prefix_cpu_seconds": 0.2820216749999993
+        },
+        {
+          "rate": 0.03,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.006352301337230991,
+          "objective": 10.540866301284293,
+          "prefix_wall_seconds": 0.005438289999801782,
+          "prefix_cpu_seconds": 0.005439274000000438
+        },
+        {
+          "rate": 0.03,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.0068333982386081064,
+          "objective": 10.920060390615449,
+          "prefix_wall_seconds": 0.03057321999949636,
+          "prefix_cpu_seconds": 0.030577856999999042
+        },
+        {
+          "rate": 0.03,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.006598199849785936,
+          "objective": 10.95920686721131,
+          "prefix_wall_seconds": 0.10903673299981165,
+          "prefix_cpu_seconds": 0.10141102100000055
+        },
+        {
+          "rate": 0.03,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.006624452087506026,
+          "objective": 10.990767263398556,
+          "prefix_wall_seconds": 0.403214615998877,
+          "prefix_cpu_seconds": 0.3120575649999999
+        },
+        {
+          "rate": 0.1,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.007558246457574265,
+          "objective": 12.179551838837362,
+          "prefix_wall_seconds": 0.0038892609991307836,
+          "prefix_cpu_seconds": 0.0038900089999991394
+        },
+        {
+          "rate": 0.1,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.008441189552323251,
+          "objective": 12.615339928703136,
+          "prefix_wall_seconds": 0.018640147000041907,
+          "prefix_cpu_seconds": 0.01614871899999848
+        },
+        {
+          "rate": 0.1,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.011668980813762905,
+          "objective": 14.241225904180594,
+          "prefix_wall_seconds": 0.0881768919989554,
+          "prefix_cpu_seconds": 0.06792298599999924
+        },
+        {
+          "rate": 0.1,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.009079818048697057,
+          "objective": 13.405275392743714,
+          "prefix_wall_seconds": 0.41903215599995747,
+          "prefix_cpu_seconds": 0.3479586210000001
+        }
+      ],
+      "adam_total_search_wall_seconds": 1.408160234001116,
+      "adam_total_search_cpu_seconds": 1.2109394680000012,
+      "direct_moments_wall_seconds": 0.006511950999993132,
+      "direct_solve_wall_seconds": 0.00011521299893502146,
+      "native": {
+        "seed": 151,
+        "native_quantized_test_mse": 0.007356685344118487,
+        "native_coefficient_max_error": 2.7912304287336376e-08,
+        "native_output_max_error_q24": 2.0576566378585994,
+        "native_normal_residual": 9.148404244291719e-08,
+        "native_rounding_bound_q24": 50,
+        "native_central_cold_wall_seconds": 0.019405775999985053,
+        "native_merged_cold_wall_seconds": 0.01614134400006151,
+        "native_exact_shard_equivalence": true,
+        "native_duplicate_rejected": true,
+        "native_nonaction_rows_preserved": true,
+        "native_head_digest": "663042d3e2376b24a10cc961ccc485df3d2234ddc200b71599c5372e86a9a3e8"
+      }
+    },
+    "routing": {
+      "seed": 151,
+      "train_users": 8,
+      "router_fit_users": 4,
+      "selection_users": 4,
+      "final_test_users": 12,
+      "test_rows": 768,
+      "best_single_selected": 0,
+      "selection_single_accuracies": [
+        0.6015625,
+        0.41796875
+      ],
+      "router_fit_wall_seconds": 4.551999882096425e-05,
+      "router_fit_cpu_seconds": 4.464000000048429e-05,
+      "routing_true_task_accuracy": 0.9427083333333334,
+      "fixed_cue_true_task_accuracy": 0.9427083333333334,
+      "graph": "fixed two experts, not automatic graph discovery",
+      "role_split": "independent generated users/streams; final labels never choose model"
+    },
+    "misspecification": {
+      "seed": 151,
+      "paired_rows": 1024,
+      "fixed_basis_mse": 0.3170416625545077,
+      "information_lower_bound_mse": 0.3170416625545077,
+      "task_interaction_feature_mse": 2.9895953187578208e-06,
+      "coefficient_max": 2.783060967477256e-17,
+      "heldout_quality_claim": false
+    }
+  },
+  {
+    "seed": 157,
+    "solver": {
+      "seed": 157,
+      "dataset_digest": "08b28f136c870209f342b5683e7d001ea9ac967f49df68b53f1d50d55de0c098",
+      "train_rows": 432,
+      "test_users": 12,
+      "test_rows": 768,
+      "contract": {
+        "encoder": "8172873eeaa4f38d49bb0a27407fec8f933718ce2f18e3aec60cf5e3ad8fa0f4",
+        "feature_schema": "39c6c2df05cea78d531ea57641de6e0d3f2b35bdfabbf783dd86c4c8f5d89b37",
+        "normalization": "4a50e42ef7d5d6fb1f067eca3feab4b0f4012d2b954cd1989ac0e7c615834ae1",
+        "target_units": "b58d1640c067bab0b3b11c031c7cb1e59056606c91de34ad6ed5c16207cbdf8e",
+        "objective": "def0ac70bc6f669f6d4c42c3c00e03dee5fc1cb741a57141c4ecddf03f296144",
+        "prior": "07c136b916ab15cc1e20680357bfad453be2cb6d1f87c654b48f49231df55d5b",
+        "generation": 1,
+        "width": 12,
+        "action_ids": [
+          "action-0",
+          "action-1",
+          "action-2"
+        ]
+      },
+      "exact_statistics_equal": true,
+      "duplicate_rejected": true,
+      "encoder_mismatch_rejected": true,
+      "lbfgs": {
+        "success": true,
+        "iterations": 30,
+        "function_evaluations": 34,
+        "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "gradient_max": 2.3947257199349766e-09
+      },
+      "adam_selected": {
+        "rate": 0.01,
+        "epochs": 512,
+        "updates": 7168,
+        "validation_mse": 0.006767081854006395,
+        "objective": 11.610754644481949,
+        "prefix_wall_seconds": 0.35125847500057716,
+        "prefix_cpu_seconds": 0.2914229319999997
+      },
+      "adam_candidates": [
+        {
+          "rate": 0.003,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.10675060034058854,
+          "objective": 81.01058454960649,
+          "prefix_wall_seconds": 0.01059522000105062,
+          "prefix_cpu_seconds": 0.005323828999999947
+        },
+        {
+          "rate": 0.003,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.009269652153574866,
+          "objective": 11.909529619344617,
+          "prefix_wall_seconds": 0.03700177800055826,
+          "prefix_cpu_seconds": 0.019930519999999063
+        },
+        {
+          "rate": 0.003,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.006809258355168819,
+          "objective": 11.304002944598516,
+          "prefix_wall_seconds": 0.2009799240004213,
+          "prefix_cpu_seconds": 0.07930714699999974
+        },
+        {
+          "rate": 0.003,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.0069009755121696255,
+          "objective": 11.325865053724154,
+          "prefix_wall_seconds": 0.5605220050001662,
+          "prefix_cpu_seconds": 0.307265683999999
+        },
+        {
+          "rate": 0.01,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.010459838618822872,
+          "objective": 12.387286374408351,
+          "prefix_wall_seconds": 0.004166688000623253,
+          "prefix_cpu_seconds": 0.004169225000000054
+        },
+        {
+          "rate": 0.01,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.006903059722699701,
+          "objective": 11.381124850868643,
+          "prefix_wall_seconds": 0.02601648500058218,
+          "prefix_cpu_seconds": 0.015968536999999117
+        },
+        {
+          "rate": 0.01,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.006774710251217402,
+          "objective": 11.383370656845843,
+          "prefix_wall_seconds": 0.0785727170004975,
+          "prefix_cpu_seconds": 0.06849402799999993
+        },
+        {
+          "rate": 0.01,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.006767081854006395,
+          "objective": 11.610754644481949,
+          "prefix_wall_seconds": 0.35125847500057716,
+          "prefix_cpu_seconds": 0.2914229319999997
+        },
+        {
+          "rate": 0.03,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.007190958347616321,
+          "objective": 11.7935333822432,
+          "prefix_wall_seconds": 0.004279106999092619,
+          "prefix_cpu_seconds": 0.004248060000000109
+        },
+        {
+          "rate": 0.03,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.007030946009141999,
+          "objective": 11.915556289616005,
+          "prefix_wall_seconds": 0.016995395999401808,
+          "prefix_cpu_seconds": 0.016818414999999476
+        },
+        {
+          "rate": 0.03,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.007632383147205946,
+          "objective": 12.00118885997061,
+          "prefix_wall_seconds": 0.07527808799932245,
+          "prefix_cpu_seconds": 0.07145940200000034
+        },
+        {
+          "rate": 0.03,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.007505301011774944,
+          "objective": 13.037448391800877,
+          "prefix_wall_seconds": 0.3762599309993675,
+          "prefix_cpu_seconds": 0.3523630109999978
+        },
+        {
+          "rate": 0.1,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.007963456170615871,
+          "objective": 12.736406949164165,
+          "prefix_wall_seconds": 0.004613983999661286,
+          "prefix_cpu_seconds": 0.004616551000001579
+        },
+        {
+          "rate": 0.1,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.009917591826835956,
+          "objective": 16.191627425509306,
+          "prefix_wall_seconds": 0.017284622001170646,
+          "prefix_cpu_seconds": 0.01728699600000283
+        },
+        {
+          "rate": 0.1,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.010544493915584313,
+          "objective": 15.976975657920494,
+          "prefix_wall_seconds": 0.07325878099982219,
+          "prefix_cpu_seconds": 0.07303850999999995
+        },
+        {
+          "rate": 0.1,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.010348009289478132,
+          "objective": 17.61636656548099,
+          "prefix_wall_seconds": 0.3064651860004233,
+          "prefix_cpu_seconds": 0.28181220600000145
+        }
+      ],
+      "adam_total_search_wall_seconds": 1.5955345809998107,
+      "adam_total_search_cpu_seconds": 1.2338809490000013,
+      "direct_moments_wall_seconds": 0.01245004599877575,
+      "direct_solve_wall_seconds": 0.00012992499978281558,
+      "native": {
+        "seed": 157,
+        "native_quantized_test_mse": 0.0067799537118249055,
+        "native_coefficient_max_error": 2.8640924298883874e-08,
+        "native_output_max_error_q24": 2.36075860937126,
+        "native_normal_residual": 6.82489380455392e-08,
+        "native_rounding_bound_q24": 50,
+        "native_central_cold_wall_seconds": 0.035016181998798857,
+        "native_merged_cold_wall_seconds": 0.02867784199952439,
+        "native_exact_shard_equivalence": true,
+        "native_duplicate_rejected": true,
+        "native_nonaction_rows_preserved": true,
+        "native_head_digest": "93e308c0f1b0eb613a0f88f744ae21ce6d8b8e5584f61c980fee7069c783a217"
+      }
+    },
+    "routing": {
+      "seed": 157,
+      "train_users": 8,
+      "router_fit_users": 4,
+      "selection_users": 4,
+      "final_test_users": 12,
+      "test_rows": 768,
+      "best_single_selected": 1,
+      "selection_single_accuracies": [
+        0.69140625,
+        0.75
+      ],
+      "router_fit_wall_seconds": 0.001004515999738942,
+      "router_fit_cpu_seconds": 0.00015813099999917313,
+      "routing_true_task_accuracy": 0.9270833333333334,
+      "fixed_cue_true_task_accuracy": 0.9388020833333334,
+      "graph": "fixed two experts, not automatic graph discovery",
+      "role_split": "independent generated users/streams; final labels never choose model"
+    },
+    "misspecification": {
+      "seed": 157,
+      "paired_rows": 1024,
+      "fixed_basis_mse": 0.3372439248388102,
+      "information_lower_bound_mse": 0.3372439248388102,
+      "task_interaction_feature_mse": 2.811540861723839e-06,
+      "coefficient_max": 1.1086517694664189e-16,
+      "heldout_quality_claim": false
+    }
+  },
+  {
+    "seed": 163,
+    "solver": {
+      "seed": 163,
+      "dataset_digest": "f6b829fc8dd8d69fbf5cfb734394589933b13eab019914b4502ca1ac243fd221",
+      "train_rows": 432,
+      "test_users": 12,
+      "test_rows": 768,
+      "contract": {
+        "encoder": "fdafa49d13bae8a6696daa15a3f4959bdc1041319116b50869fa8c379aeada7c",
+        "feature_schema": "39c6c2df05cea78d531ea57641de6e0d3f2b35bdfabbf783dd86c4c8f5d89b37",
+        "normalization": "4a50e42ef7d5d6fb1f067eca3feab4b0f4012d2b954cd1989ac0e7c615834ae1",
+        "target_units": "b58d1640c067bab0b3b11c031c7cb1e59056606c91de34ad6ed5c16207cbdf8e",
+        "objective": "def0ac70bc6f669f6d4c42c3c00e03dee5fc1cb741a57141c4ecddf03f296144",
+        "prior": "705454a42667c7edaedd10e4e36a98ba2d59aef6cab267e4bbf29d067f6d6906",
+        "generation": 1,
+        "width": 12,
+        "action_ids": [
+          "action-0",
+          "action-1",
+          "action-2"
+        ]
+      },
+      "exact_statistics_equal": true,
+      "duplicate_rejected": true,
+      "encoder_mismatch_rejected": true,
+      "lbfgs": {
+        "success": true,
+        "iterations": 29,
+        "function_evaluations": 31,
+        "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "gradient_max": 2.5230911642378415e-09
+      },
+      "adam_selected": {
+        "rate": 0.003,
+        "epochs": 512,
+        "updates": 7168,
+        "validation_mse": 0.0072252086039443384,
+        "objective": 10.74514579416863,
+        "prefix_wall_seconds": 0.4545155270006944,
+        "prefix_cpu_seconds": 0.26414859700000193
+      },
+      "adam_candidates": [
+        {
+          "rate": 0.003,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.07401390816117447,
+          "objective": 57.453533033487844,
+          "prefix_wall_seconds": 0.009107567000683048,
+          "prefix_cpu_seconds": 0.005700500999999747
+        },
+        {
+          "rate": 0.003,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.0073618910529280835,
+          "objective": 10.818792192853417,
+          "prefix_wall_seconds": 0.044342609000523225,
+          "prefix_cpu_seconds": 0.019837621000000638
+        },
+        {
+          "rate": 0.003,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.007228142706143647,
+          "objective": 10.735247503654353,
+          "prefix_wall_seconds": 0.1644188310001482,
+          "prefix_cpu_seconds": 0.07458856799999936
+        },
+        {
+          "rate": 0.003,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.0072252086039443384,
+          "objective": 10.74514579416863,
+          "prefix_wall_seconds": 0.4545155270006944,
+          "prefix_cpu_seconds": 0.26414859700000193
+        },
+        {
+          "rate": 0.01,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.007453602502431228,
+          "objective": 10.881951615885942,
+          "prefix_wall_seconds": 0.003729350000867271,
+          "prefix_cpu_seconds": 0.003730930999999771
+        },
+        {
+          "rate": 0.01,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.007234513789687476,
+          "objective": 10.764494687449847,
+          "prefix_wall_seconds": 0.01447693600130151,
+          "prefix_cpu_seconds": 0.014479293000000837
+        },
+        {
+          "rate": 0.01,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.007351643648154587,
+          "objective": 10.860157177924913,
+          "prefix_wall_seconds": 0.08514670400109026,
+          "prefix_cpu_seconds": 0.07090387599999914
+        },
+        {
+          "rate": 0.01,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.007723267981266479,
+          "objective": 10.868047952595006,
+          "prefix_wall_seconds": 0.2920360480002273,
+          "prefix_cpu_seconds": 0.2576627249999994
+        },
+        {
+          "rate": 0.03,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.007618030315967385,
+          "objective": 11.034204716004403,
+          "prefix_wall_seconds": 0.003745379999600118,
+          "prefix_cpu_seconds": 0.003746948999999944
+        },
+        {
+          "rate": 0.03,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.007766237391791729,
+          "objective": 11.198371289985985,
+          "prefix_wall_seconds": 0.01537756499965326,
+          "prefix_cpu_seconds": 0.015379895000002364
+        },
+        {
+          "rate": 0.03,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.007862606176387335,
+          "objective": 11.599878403164361,
+          "prefix_wall_seconds": 0.060549539999556146,
+          "prefix_cpu_seconds": 0.06054433599999953
+        },
+        {
+          "rate": 0.03,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.008053377173195446,
+          "objective": 11.503765694668287,
+          "prefix_wall_seconds": 0.3011337940006342,
+          "prefix_cpu_seconds": 0.26863612400000036
+        },
+        {
+          "rate": 0.1,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.00826244089220927,
+          "objective": 12.244597355751083,
+          "prefix_wall_seconds": 0.004505366001467337,
+          "prefix_cpu_seconds": 0.00450724999999963
+        },
+        {
+          "rate": 0.1,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.012244161054388867,
+          "objective": 16.99913891582942,
+          "prefix_wall_seconds": 0.01643124400106899,
+          "prefix_cpu_seconds": 0.016433249999998623
+        },
+        {
+          "rate": 0.1,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.009927088383729979,
+          "objective": 12.982771474558273,
+          "prefix_wall_seconds": 0.07389077900006669,
+          "prefix_cpu_seconds": 0.06381875299999962
+        },
+        {
+          "rate": 0.1,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.009363954620335376,
+          "objective": 13.291710568062554,
+          "prefix_wall_seconds": 0.27955792600005225,
+          "prefix_cpu_seconds": 0.25301355199999875
+        }
+      ],
+      "adam_total_search_wall_seconds": 1.3278514239991637,
+      "adam_total_search_cpu_seconds": 1.0440600759999974,
+      "direct_moments_wall_seconds": 0.015157783000177005,
+      "direct_solve_wall_seconds": 0.00012545699973998126,
+      "native": {
+        "seed": 163,
+        "native_quantized_test_mse": 0.006969387040125972,
+        "native_coefficient_max_error": 2.9286972791364718e-08,
+        "native_output_max_error_q24": 2.289715137332678,
+        "native_normal_residual": 6.652391944244864e-08,
+        "native_rounding_bound_q24": 50,
+        "native_central_cold_wall_seconds": 0.01412880300085817,
+        "native_merged_cold_wall_seconds": 0.03139044399904378,
+        "native_exact_shard_equivalence": true,
+        "native_duplicate_rejected": true,
+        "native_nonaction_rows_preserved": true,
+        "native_head_digest": "b39a33a17c22cba8730c6a0fc39cb0d67cd3736d51a1f77c899ee343dfe6df8a"
+      }
+    },
+    "routing": {
+      "seed": 163,
+      "train_users": 8,
+      "router_fit_users": 4,
+      "selection_users": 4,
+      "final_test_users": 12,
+      "test_rows": 768,
+      "best_single_selected": 1,
+      "selection_single_accuracies": [
+        0.34375,
+        0.74609375
+      ],
+      "router_fit_wall_seconds": 0.00017422400014766026,
+      "router_fit_cpu_seconds": 0.00017128100000007862,
+      "routing_true_task_accuracy": 0.9361979166666666,
+      "fixed_cue_true_task_accuracy": 0.9401041666666666,
+      "graph": "fixed two experts, not automatic graph discovery",
+      "role_split": "independent generated users/streams; final labels never choose model"
+    },
+    "misspecification": {
+      "seed": 163,
+      "paired_rows": 1024,
+      "fixed_basis_mse": 0.33921739784029536,
+      "information_lower_bound_mse": 0.3392173978402954,
+      "task_interaction_feature_mse": 2.7952780030182147e-06,
+      "coefficient_max": 3.354407505216252e-16,
+      "heldout_quality_claim": false
+    }
+  },
+  {
+    "seed": 167,
+    "solver": {
+      "seed": 167,
+      "dataset_digest": "ae2e6942a8fbd8a7e7efb957a55a1408f10ea6e78b5394ed65bcf59c60e09cc1",
+      "train_rows": 432,
+      "test_users": 12,
+      "test_rows": 768,
+      "contract": {
+        "encoder": "3bf1e2358259b6b00a9e4eefe594e4fb6b605825e9649af6c55ecf79ba58164b",
+        "feature_schema": "39c6c2df05cea78d531ea57641de6e0d3f2b35bdfabbf783dd86c4c8f5d89b37",
+        "normalization": "4a50e42ef7d5d6fb1f067eca3feab4b0f4012d2b954cd1989ac0e7c615834ae1",
+        "target_units": "b58d1640c067bab0b3b11c031c7cb1e59056606c91de34ad6ed5c16207cbdf8e",
+        "objective": "def0ac70bc6f669f6d4c42c3c00e03dee5fc1cb741a57141c4ecddf03f296144",
+        "prior": "42781a73b3758a9111efc8a4f4c2085561de27347127891d626c86292aa2a42a",
+        "generation": 1,
+        "width": 12,
+        "action_ids": [
+          "action-0",
+          "action-1",
+          "action-2"
+        ]
+      },
+      "exact_statistics_equal": true,
+      "duplicate_rejected": true,
+      "encoder_mismatch_rejected": true,
+      "lbfgs": {
+        "success": true,
+        "iterations": 27,
+        "function_evaluations": 30,
+        "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "gradient_max": 4.131555928781215e-09
+      },
+      "adam_selected": {
+        "rate": 0.003,
+        "epochs": 128,
+        "updates": 1792,
+        "validation_mse": 0.006829982450679595,
+        "objective": 10.549285711818936,
+        "prefix_wall_seconds": 0.08091801000045962,
+        "prefix_cpu_seconds": 0.0748338230000023
+      },
+      "adam_candidates": [
+        {
+          "rate": 0.003,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.04169446000467438,
+          "objective": 31.01574945197878,
+          "prefix_wall_seconds": 0.004472272999919369,
+          "prefix_cpu_seconds": 0.004473611000001654
+        },
+        {
+          "rate": 0.003,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.006901041397349897,
+          "objective": 10.582353931424542,
+          "prefix_wall_seconds": 0.020710310000140453,
+          "prefix_cpu_seconds": 0.020701341000002316
+        },
+        {
+          "rate": 0.003,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.006829982450679595,
+          "objective": 10.549285711818936,
+          "prefix_wall_seconds": 0.08091801000045962,
+          "prefix_cpu_seconds": 0.0748338230000023
+        },
+        {
+          "rate": 0.003,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.006889509981222035,
+          "objective": 10.546638751021991,
+          "prefix_wall_seconds": 0.28117204299996956,
+          "prefix_cpu_seconds": 0.2588859079999999
+        },
+        {
+          "rate": 0.01,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.006893037227185081,
+          "objective": 10.642599412761077,
+          "prefix_wall_seconds": 0.0038674200004606973,
+          "prefix_cpu_seconds": 0.0038691520000000423
+        },
+        {
+          "rate": 0.01,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.006862381824096691,
+          "objective": 10.698444541847053,
+          "prefix_wall_seconds": 0.015510252000240143,
+          "prefix_cpu_seconds": 0.015512219000001437
+        },
+        {
+          "rate": 0.01,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.0070646005877699715,
+          "objective": 10.992648283273542,
+          "prefix_wall_seconds": 0.06272740500025975,
+          "prefix_cpu_seconds": 0.06272086899999962
+        },
+        {
+          "rate": 0.01,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.007295678535621121,
+          "objective": 10.917999923984834,
+          "prefix_wall_seconds": 0.27389536400005454,
+          "prefix_cpu_seconds": 0.2497665280000021
+        },
+        {
+          "rate": 0.03,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.0070248987276280775,
+          "objective": 11.065939724269498,
+          "prefix_wall_seconds": 0.003841205001663184,
+          "prefix_cpu_seconds": 0.003842342999998749
+        },
+        {
+          "rate": 0.03,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.007222309616688517,
+          "objective": 11.559512829351707,
+          "prefix_wall_seconds": 0.025753848000022117,
+          "prefix_cpu_seconds": 0.015697260999999685
+        },
+        {
+          "rate": 0.03,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.007330855170871728,
+          "objective": 11.336604564186398,
+          "prefix_wall_seconds": 0.07082684600027278,
+          "prefix_cpu_seconds": 0.060772439000000844
+        },
+        {
+          "rate": 0.03,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.007292401444226871,
+          "objective": 11.655205750770019,
+          "prefix_wall_seconds": 0.2742711770006281,
+          "prefix_cpu_seconds": 0.24803543599999855
+        },
+        {
+          "rate": 0.1,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.008341573602531968,
+          "objective": 12.865304345763583,
+          "prefix_wall_seconds": 0.00400851299855276,
+          "prefix_cpu_seconds": 0.004009845999998873
+        },
+        {
+          "rate": 0.1,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.010850266156082483,
+          "objective": 15.808953779584098,
+          "prefix_wall_seconds": 0.01488523399893893,
+          "prefix_cpu_seconds": 0.014887404999999632
+        },
+        {
+          "rate": 0.1,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.01008545778332486,
+          "objective": 15.479052078891037,
+          "prefix_wall_seconds": 0.0733688299987989,
+          "prefix_cpu_seconds": 0.06316869399999803
+        },
+        {
+          "rate": 0.1,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.01331072857995537,
+          "objective": 16.176687046278516,
+          "prefix_wall_seconds": 0.29931080299866153,
+          "prefix_cpu_seconds": 0.25708079500000025
+        }
+      ],
+      "adam_total_search_wall_seconds": 1.1295606120002049,
+      "adam_total_search_cpu_seconds": 1.0146713119999973,
+      "direct_moments_wall_seconds": 0.01660034399901633,
+      "direct_solve_wall_seconds": 0.005061490001025959,
+      "native": {
+        "seed": 167,
+        "native_quantized_test_mse": 0.00724006885035899,
+        "native_coefficient_max_error": 2.7637331478924665e-08,
+        "native_output_max_error_q24": 2.35534131154418,
+        "native_normal_residual": 1.1679778382100024e-07,
+        "native_rounding_bound_q24": 50,
+        "native_central_cold_wall_seconds": 0.01544517500042275,
+        "native_merged_cold_wall_seconds": 0.016655505000017,
+        "native_exact_shard_equivalence": true,
+        "native_duplicate_rejected": true,
+        "native_nonaction_rows_preserved": true,
+        "native_head_digest": "fa1c08f1e57177aac8665ebf08886654e357eda6732c5fcb701ab8e1785c418e"
+      }
+    },
+    "routing": {
+      "seed": 167,
+      "train_users": 8,
+      "router_fit_users": 4,
+      "selection_users": 4,
+      "final_test_users": 12,
+      "test_rows": 768,
+      "best_single_selected": 0,
+      "selection_single_accuracies": [
+        0.765625,
+        0.58203125
+      ],
+      "router_fit_wall_seconds": 3.444699905230664e-05,
+      "router_fit_cpu_seconds": 3.33439999984364e-05,
+      "routing_true_task_accuracy": 0.9361979166666666,
+      "fixed_cue_true_task_accuracy": 0.9401041666666666,
+      "graph": "fixed two experts, not automatic graph discovery",
+      "role_split": "independent generated users/streams; final labels never choose model"
+    },
+    "misspecification": {
+      "seed": 167,
+      "paired_rows": 1024,
+      "fixed_basis_mse": 0.3633647190111662,
+      "information_lower_bound_mse": 0.3633647190111662,
+      "task_interaction_feature_mse": 2.610514324926299e-06,
+      "coefficient_max": 1.6231005148187034e-16,
+      "heldout_quality_claim": false
+    }
+  },
+  {
+    "seed": 173,
+    "solver": {
+      "seed": 173,
+      "dataset_digest": "572a3a9adbc09fa25cdb122fd0c87b90959bb5741aabc572288424d4fd98f28f",
+      "train_rows": 432,
+      "test_users": 12,
+      "test_rows": 768,
+      "contract": {
+        "encoder": "6c249570895a02c4326f747e617a64f8b2881cdc6d7a5315f50adf953aee87a0",
+        "feature_schema": "39c6c2df05cea78d531ea57641de6e0d3f2b35bdfabbf783dd86c4c8f5d89b37",
+        "normalization": "4a50e42ef7d5d6fb1f067eca3feab4b0f4012d2b954cd1989ac0e7c615834ae1",
+        "target_units": "b58d1640c067bab0b3b11c031c7cb1e59056606c91de34ad6ed5c16207cbdf8e",
+        "objective": "def0ac70bc6f669f6d4c42c3c00e03dee5fc1cb741a57141c4ecddf03f296144",
+        "prior": "bb2cc265d8714b2d6294c9198a50eb3fbf08a24e6b7e291209b617d16457f72f",
+        "generation": 1,
+        "width": 12,
+        "action_ids": [
+          "action-0",
+          "action-1",
+          "action-2"
+        ]
+      },
+      "exact_statistics_equal": true,
+      "duplicate_rejected": true,
+      "encoder_mismatch_rejected": true,
+      "lbfgs": {
+        "success": true,
+        "iterations": 32,
+        "function_evaluations": 34,
+        "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "gradient_max": 9.628624198109046e-10
+      },
+      "adam_selected": {
+        "rate": 0.003,
+        "epochs": 128,
+        "updates": 1792,
+        "validation_mse": 0.007140814694606035,
+        "objective": 10.914609438875246,
+        "prefix_wall_seconds": 0.07295085400073731,
+        "prefix_cpu_seconds": 0.060038661000000104
+      },
+      "adam_candidates": [
+        {
+          "rate": 0.003,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.08060233154737419,
+          "objective": 60.97231848324615,
+          "prefix_wall_seconds": 0.004129207000005408,
+          "prefix_cpu_seconds": 0.004130221000000489
+        },
+        {
+          "rate": 0.003,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.008106760537702639,
+          "objective": 11.29858774679919,
+          "prefix_wall_seconds": 0.01571984400106885,
+          "prefix_cpu_seconds": 0.01571094899999892
+        },
+        {
+          "rate": 0.003,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.007140814694606035,
+          "objective": 10.914609438875246,
+          "prefix_wall_seconds": 0.07295085400073731,
+          "prefix_cpu_seconds": 0.060038661000000104
+        },
+        {
+          "rate": 0.003,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.007157194718446468,
+          "objective": 10.920525094140686,
+          "prefix_wall_seconds": 0.26109056700079236,
+          "prefix_cpu_seconds": 0.2421264249999986
+        },
+        {
+          "rate": 0.01,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.008763280524210576,
+          "objective": 11.589337319445292,
+          "prefix_wall_seconds": 0.004121526999369962,
+          "prefix_cpu_seconds": 0.004123650000000367
+        },
+        {
+          "rate": 0.01,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.007265911781170591,
+          "objective": 10.962523865480895,
+          "prefix_wall_seconds": 0.024052249000305892,
+          "prefix_cpu_seconds": 0.01678839599999904
+        },
+        {
+          "rate": 0.01,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.00716535631037742,
+          "objective": 11.003181673205681,
+          "prefix_wall_seconds": 0.0536578079991159,
+          "prefix_cpu_seconds": 0.046352876000000265
+        },
+        {
+          "rate": 0.01,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.007264721761104177,
+          "objective": 11.04843105420515,
+          "prefix_wall_seconds": 0.20153559099890117,
+          "prefix_cpu_seconds": 0.18254747099999946
+        },
+        {
+          "rate": 0.03,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.007245015476004059,
+          "objective": 11.07478782488754,
+          "prefix_wall_seconds": 0.002579183001216734,
+          "prefix_cpu_seconds": 0.0025812119999990557
+        },
+        {
+          "rate": 0.03,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.008048042373217273,
+          "objective": 11.507203722655323,
+          "prefix_wall_seconds": 0.010223522000160301,
+          "prefix_cpu_seconds": 0.01022622300000009
+        },
+        {
+          "rate": 0.03,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.0077063015117322525,
+          "objective": 11.425647968248125,
+          "prefix_wall_seconds": 0.05796474900125759,
+          "prefix_cpu_seconds": 0.05791394699999941
+        },
+        {
+          "rate": 0.03,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.007698335793862583,
+          "objective": 11.584859362821607,
+          "prefix_wall_seconds": 0.24453502600044885,
+          "prefix_cpu_seconds": 0.24448345699999763
+        },
+        {
+          "rate": 0.1,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.008179833096647802,
+          "objective": 14.214904228842315,
+          "prefix_wall_seconds": 0.004113933999178698,
+          "prefix_cpu_seconds": 0.00411488899999668
+        },
+        {
+          "rate": 0.1,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.010628701337458154,
+          "objective": 13.909632465487771,
+          "prefix_wall_seconds": 0.01564240500010783,
+          "prefix_cpu_seconds": 0.015643782999998024
+        },
+        {
+          "rate": 0.1,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.009080990090072438,
+          "objective": 15.091335692568084,
+          "prefix_wall_seconds": 0.06600290399910591,
+          "prefix_cpu_seconds": 0.06600955599999736
+        },
+        {
+          "rate": 0.1,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.01044255532645394,
+          "objective": 14.85910355009052,
+          "prefix_wall_seconds": 0.31093705400053295,
+          "prefix_cpu_seconds": 0.31020328699999666
+        }
+      ],
+      "adam_total_search_wall_seconds": 1.0189783940004418,
+      "adam_total_search_cpu_seconds": 0.9802327700000006,
+      "direct_moments_wall_seconds": 0.006439513999794144,
+      "direct_solve_wall_seconds": 0.00012037399937980808,
+      "native": {
+        "seed": 173,
+        "native_quantized_test_mse": 0.006844536435618341,
+        "native_coefficient_max_error": 2.9629118325491532e-08,
+        "native_output_max_error_q24": 2.269349478185177,
+        "native_normal_residual": 8.835139844467837e-08,
+        "native_rounding_bound_q24": 50,
+        "native_central_cold_wall_seconds": 0.009736680000060005,
+        "native_merged_cold_wall_seconds": 0.009155371999440831,
+        "native_exact_shard_equivalence": true,
+        "native_duplicate_rejected": true,
+        "native_nonaction_rows_preserved": true,
+        "native_head_digest": "35a37d87ccb4629e933909bbf786f7c0d0e3c8ea7c5f6e7c995f8bacca08bf5f"
+      }
+    },
+    "routing": {
+      "seed": 173,
+      "train_users": 8,
+      "router_fit_users": 4,
+      "selection_users": 4,
+      "final_test_users": 12,
+      "test_rows": 768,
+      "best_single_selected": 1,
+      "selection_single_accuracies": [
+        0.70703125,
+        0.8203125
+      ],
+      "router_fit_wall_seconds": 2.5681001716293395e-05,
+      "router_fit_cpu_seconds": 2.4017000001208544e-05,
+      "routing_true_task_accuracy": 0.8997395833333334,
+      "fixed_cue_true_task_accuracy": 0.9348958333333334,
+      "graph": "fixed two experts, not automatic graph discovery",
+      "role_split": "independent generated users/streams; final labels never choose model"
+    },
+    "misspecification": {
+      "seed": 173,
+      "paired_rows": 1024,
+      "fixed_basis_mse": 0.3374495896470639,
+      "information_lower_bound_mse": 0.3374495896470639,
+      "task_interaction_feature_mse": 2.8098372060744727e-06,
+      "coefficient_max": 2.703207990140949e-16,
+      "heldout_quality_claim": false
+    }
+  },
+  {
+    "seed": 179,
+    "solver": {
+      "seed": 179,
+      "dataset_digest": "03ba08d2adcf5bc6ac9fc1106d827ef602fc052857df0bff2e5b3ed7f7a65768",
+      "train_rows": 432,
+      "test_users": 12,
+      "test_rows": 768,
+      "contract": {
+        "encoder": "f6523ad986a97cd2ace90db2b57a3eccbf1ce3ac1f2d65c2eeb6457b2183fb41",
+        "feature_schema": "39c6c2df05cea78d531ea57641de6e0d3f2b35bdfabbf783dd86c4c8f5d89b37",
+        "normalization": "4a50e42ef7d5d6fb1f067eca3feab4b0f4012d2b954cd1989ac0e7c615834ae1",
+        "target_units": "b58d1640c067bab0b3b11c031c7cb1e59056606c91de34ad6ed5c16207cbdf8e",
+        "objective": "def0ac70bc6f669f6d4c42c3c00e03dee5fc1cb741a57141c4ecddf03f296144",
+        "prior": "bd6b42f64e4cfb041e4da4213188eb6f968e63236bbe79a71270ddcf8dc68543",
+        "generation": 1,
+        "width": 12,
+        "action_ids": [
+          "action-0",
+          "action-1",
+          "action-2"
+        ]
+      },
+      "exact_statistics_equal": true,
+      "duplicate_rejected": true,
+      "encoder_mismatch_rejected": true,
+      "lbfgs": {
+        "success": true,
+        "iterations": 27,
+        "function_evaluations": 29,
+        "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "gradient_max": 2.150659158734942e-09
+      },
+      "adam_selected": {
+        "rate": 0.03,
+        "epochs": 128,
+        "updates": 1792,
+        "validation_mse": 0.006546611481326441,
+        "objective": 10.915274902493898,
+        "prefix_wall_seconds": 0.06137763900005666,
+        "prefix_cpu_seconds": 0.061382378000001125
+      },
+      "adam_candidates": [
+        {
+          "rate": 0.003,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.045714628215468345,
+          "objective": 46.00062074466363,
+          "prefix_wall_seconds": 0.002486675999534782,
+          "prefix_cpu_seconds": 0.0024884080000013853
+        },
+        {
+          "rate": 0.003,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.006916080382924697,
+          "objective": 10.554350409990088,
+          "prefix_wall_seconds": 0.009473256999626756,
+          "prefix_cpu_seconds": 0.009475294000001355
+        },
+        {
+          "rate": 0.003,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.006597638907021304,
+          "objective": 10.334566203711786,
+          "prefix_wall_seconds": 0.03624454100099683,
+          "prefix_cpu_seconds": 0.036247414999998284
+        },
+        {
+          "rate": 0.003,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.00668993223010497,
+          "objective": 10.34503563779591,
+          "prefix_wall_seconds": 0.15747329099940544,
+          "prefix_cpu_seconds": 0.15748286999999905
+        },
+        {
+          "rate": 0.01,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.007527089628187274,
+          "objective": 11.03798305832256,
+          "prefix_wall_seconds": 0.002383683000516612,
+          "prefix_cpu_seconds": 0.002384971999997987
+        },
+        {
+          "rate": 0.01,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.006614771773017708,
+          "objective": 10.366757218984066,
+          "prefix_wall_seconds": 0.008738860000448767,
+          "prefix_cpu_seconds": 0.0087397069999966
+        },
+        {
+          "rate": 0.01,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.006585299132464227,
+          "objective": 10.522277561859964,
+          "prefix_wall_seconds": 0.05293081499985419,
+          "prefix_cpu_seconds": 0.05293593499999716
+        },
+        {
+          "rate": 0.01,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.00683605225843039,
+          "objective": 10.504619362418595,
+          "prefix_wall_seconds": 0.23205750300076033,
+          "prefix_cpu_seconds": 0.23207061999999823
+        },
+        {
+          "rate": 0.03,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.0066217368905804146,
+          "objective": 10.688372619455892,
+          "prefix_wall_seconds": 0.004278571001123055,
+          "prefix_cpu_seconds": 0.004280553000000964
+        },
+        {
+          "rate": 0.03,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.006727465256587709,
+          "objective": 11.110422497946495,
+          "prefix_wall_seconds": 0.015680540000175824,
+          "prefix_cpu_seconds": 0.015683118000001883
+        },
+        {
+          "rate": 0.03,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.006546611481326441,
+          "objective": 10.915274902493898,
+          "prefix_wall_seconds": 0.06137763900005666,
+          "prefix_cpu_seconds": 0.061382378000001125
+        },
+        {
+          "rate": 0.03,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.0068815115820560005,
+          "objective": 11.04893871165026,
+          "prefix_wall_seconds": 0.20718302500063146,
+          "prefix_cpu_seconds": 0.207194973
+        },
+        {
+          "rate": 0.1,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.00754685438243734,
+          "objective": 13.732509970398313,
+          "prefix_wall_seconds": 0.0023220399998535868,
+          "prefix_cpu_seconds": 0.0023226970000003178
+        },
+        {
+          "rate": 0.1,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.009962220152029714,
+          "objective": 13.631477592364178,
+          "prefix_wall_seconds": 0.011325814000883838,
+          "prefix_cpu_seconds": 0.011298681999999616
+        },
+        {
+          "rate": 0.1,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.010133476755342994,
+          "objective": 16.665220061136974,
+          "prefix_wall_seconds": 0.059878842999751214,
+          "prefix_cpu_seconds": 0.059855094999999636
+        },
+        {
+          "rate": 0.1,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.008210704421477233,
+          "objective": 12.790074902854528,
+          "prefix_wall_seconds": 0.17884441999922274,
+          "prefix_cpu_seconds": 0.17882583500000138
+        }
+      ],
+      "adam_total_search_wall_seconds": 0.7761075269991125,
+      "adam_total_search_cpu_seconds": 0.7761146920000002,
+      "direct_moments_wall_seconds": 0.004130086999794003,
+      "direct_solve_wall_seconds": 0.00012073600009898655,
+      "native": {
+        "seed": 179,
+        "native_quantized_test_mse": 0.006684193814855892,
+        "native_coefficient_max_error": 2.9472720708412226e-08,
+        "native_output_max_error_q24": 2.2235071696341038,
+        "native_normal_residual": 6.839183703617238e-08,
+        "native_rounding_bound_q24": 50,
+        "native_central_cold_wall_seconds": 0.011602184000366833,
+        "native_merged_cold_wall_seconds": 0.013722525000048336,
+        "native_exact_shard_equivalence": true,
+        "native_duplicate_rejected": true,
+        "native_nonaction_rows_preserved": true,
+        "native_head_digest": "99da0cab5560eecb2af97ebae69eeb1900db748f0343d9adc1c84235ed2aa73d"
+      }
+    },
+    "routing": {
+      "seed": 179,
+      "train_users": 8,
+      "router_fit_users": 4,
+      "selection_users": 4,
+      "final_test_users": 12,
+      "test_rows": 768,
+      "best_single_selected": 0,
+      "selection_single_accuracies": [
+        0.7890625,
+        0.51171875
+      ],
+      "router_fit_wall_seconds": 0.0001305860005231807,
+      "router_fit_cpu_seconds": 0.0001286789999994653,
+      "routing_true_task_accuracy": 0.9088541666666666,
+      "fixed_cue_true_task_accuracy": 0.9427083333333334,
+      "graph": "fixed two experts, not automatic graph discovery",
+      "role_split": "independent generated users/streams; final labels never choose model"
+    },
+    "misspecification": {
+      "seed": 179,
+      "paired_rows": 1024,
+      "fixed_basis_mse": 0.3244808541794593,
+      "information_lower_bound_mse": 0.32448085417945927,
+      "task_interaction_feature_mse": 2.9214658730977337e-06,
+      "coefficient_max": 2.470280088527537e-16,
+      "heldout_quality_claim": false
+    }
+  },
+  {
+    "seed": 181,
+    "solver": {
+      "seed": 181,
+      "dataset_digest": "9c148648a644daf09f543977051867152b9908b67eaa4086fd61118ce69a73fd",
+      "train_rows": 432,
+      "test_users": 12,
+      "test_rows": 768,
+      "contract": {
+        "encoder": "c5bbad374cdc6ed47a7be441afc7712adf9aef662bfd89c38bd47d6a461d50e9",
+        "feature_schema": "39c6c2df05cea78d531ea57641de6e0d3f2b35bdfabbf783dd86c4c8f5d89b37",
+        "normalization": "4a50e42ef7d5d6fb1f067eca3feab4b0f4012d2b954cd1989ac0e7c615834ae1",
+        "target_units": "b58d1640c067bab0b3b11c031c7cb1e59056606c91de34ad6ed5c16207cbdf8e",
+        "objective": "def0ac70bc6f669f6d4c42c3c00e03dee5fc1cb741a57141c4ecddf03f296144",
+        "prior": "4218e87d596e2d35be059a5b384d3dd65ec13a6e6626c1579968b915454b0967",
+        "generation": 1,
+        "width": 12,
+        "action_ids": [
+          "action-0",
+          "action-1",
+          "action-2"
+        ]
+      },
+      "exact_statistics_equal": true,
+      "duplicate_rejected": true,
+      "encoder_mismatch_rejected": true,
+      "lbfgs": {
+        "success": true,
+        "iterations": 27,
+        "function_evaluations": 30,
+        "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "gradient_max": 1.463196809033992e-08
+      },
+      "adam_selected": {
+        "rate": 0.01,
+        "epochs": 128,
+        "updates": 1792,
+        "validation_mse": 0.006347689015833931,
+        "objective": 11.218406807747321,
+        "prefix_wall_seconds": 0.05781232500157785,
+        "prefix_cpu_seconds": 0.053184587999997035
+      },
+      "adam_candidates": [
+        {
+          "rate": 0.003,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.07904660688472713,
+          "objective": 52.638946115213145,
+          "prefix_wall_seconds": 0.002334652999707032,
+          "prefix_cpu_seconds": 0.0023241570000003264
+        },
+        {
+          "rate": 0.003,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.007436368689446199,
+          "objective": 11.525578115893104,
+          "prefix_wall_seconds": 0.009036043000378413,
+          "prefix_cpu_seconds": 0.009026181999999494
+        },
+        {
+          "rate": 0.003,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.006516212656268453,
+          "objective": 10.995985637917496,
+          "prefix_wall_seconds": 0.04892742599986377,
+          "prefix_cpu_seconds": 0.04892137599999913
+        },
+        {
+          "rate": 0.003,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.006435842064021001,
+          "objective": 11.010658466360992,
+          "prefix_wall_seconds": 0.252197014999183,
+          "prefix_cpu_seconds": 0.24752514600000097
+        },
+        {
+          "rate": 0.01,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.00818892920124697,
+          "objective": 11.98451353504192,
+          "prefix_wall_seconds": 0.004528893001406686,
+          "prefix_cpu_seconds": 0.004111526999999171
+        },
+        {
+          "rate": 0.01,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.006427159340061272,
+          "objective": 11.060117076964577,
+          "prefix_wall_seconds": 0.015770938000059687,
+          "prefix_cpu_seconds": 0.015354573999999843
+        },
+        {
+          "rate": 0.01,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.006347689015833931,
+          "objective": 11.218406807747321,
+          "prefix_wall_seconds": 0.05781232500157785,
+          "prefix_cpu_seconds": 0.053184587999997035
+        },
+        {
+          "rate": 0.01,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.006449216621554739,
+          "objective": 11.067282310780827,
+          "prefix_wall_seconds": 0.22764399600055185,
+          "prefix_cpu_seconds": 0.20165756699999804
+        },
+        {
+          "rate": 0.03,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.006698953886014633,
+          "objective": 11.35414178457614,
+          "prefix_wall_seconds": 0.003358875999765587,
+          "prefix_cpu_seconds": 0.0033506110000018907
+        },
+        {
+          "rate": 0.03,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.006989965403108005,
+          "objective": 11.529171657176347,
+          "prefix_wall_seconds": 0.026357104999988223,
+          "prefix_cpu_seconds": 0.013900841000001662
+        },
+        {
+          "rate": 0.03,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.006835949912430361,
+          "objective": 12.227348819131976,
+          "prefix_wall_seconds": 0.07352445400101715,
+          "prefix_cpu_seconds": 0.06101540299999897
+        },
+        {
+          "rate": 0.03,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.008191490112009182,
+          "objective": 12.220847100687472,
+          "prefix_wall_seconds": 0.3211584569999104,
+          "prefix_cpu_seconds": 0.246289400000002
+        },
+        {
+          "rate": 0.1,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.008215932635753587,
+          "objective": 13.430084235574203,
+          "prefix_wall_seconds": 0.0038692189991706982,
+          "prefix_cpu_seconds": 0.0038691230000011956
+        },
+        {
+          "rate": 0.1,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.008228066920419627,
+          "objective": 14.833699129864748,
+          "prefix_wall_seconds": 0.01748131999920588,
+          "prefix_cpu_seconds": 0.016787949000001134
+        },
+        {
+          "rate": 0.1,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.009507389422532164,
+          "objective": 16.63852596907259,
+          "prefix_wall_seconds": 0.07521191199884925,
+          "prefix_cpu_seconds": 0.0698445250000006
+        },
+        {
+          "rate": 0.1,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.013019307961426363,
+          "objective": 20.08680102427959,
+          "prefix_wall_seconds": 0.34138951799832284,
+          "prefix_cpu_seconds": 0.29136647300000007
+        }
+      ],
+      "adam_total_search_wall_seconds": 1.1442597830009618,
+      "adam_total_search_cpu_seconds": 0.9878903510000008,
+      "direct_moments_wall_seconds": 0.004672712000683532,
+      "direct_solve_wall_seconds": 8.897299994714558e-05,
+      "native": {
+        "seed": 181,
+        "native_quantized_test_mse": 0.007054323911559403,
+        "native_coefficient_max_error": 2.8936599894002768e-08,
+        "native_output_max_error_q24": 2.4900578586384654,
+        "native_normal_residual": 8.286447765996566e-08,
+        "native_rounding_bound_q24": 50,
+        "native_central_cold_wall_seconds": 0.02314704799937317,
+        "native_merged_cold_wall_seconds": 0.02343890300107887,
+        "native_exact_shard_equivalence": true,
+        "native_duplicate_rejected": true,
+        "native_nonaction_rows_preserved": true,
+        "native_head_digest": "29d29bbb5823d3428e2f45e96b2d75aab68444ac31949acd767e3b68b620cfa4"
+      }
+    },
+    "routing": {
+      "seed": 181,
+      "train_users": 8,
+      "router_fit_users": 4,
+      "selection_users": 4,
+      "final_test_users": 12,
+      "test_rows": 768,
+      "best_single_selected": 1,
+      "selection_single_accuracies": [
+        0.6875,
+        0.69921875
+      ],
+      "router_fit_wall_seconds": 0.004421771000124863,
+      "router_fit_cpu_seconds": 0.000153391000001335,
+      "routing_true_task_accuracy": 0.921875,
+      "fixed_cue_true_task_accuracy": 0.92578125,
+      "graph": "fixed two experts, not automatic graph discovery",
+      "role_split": "independent generated users/streams; final labels never choose model"
+    },
+    "misspecification": {
+      "seed": 181,
+      "paired_rows": 1024,
+      "fixed_basis_mse": 0.34438038146182326,
+      "information_lower_bound_mse": 0.34438038146182326,
+      "task_interaction_feature_mse": 2.753607933373862e-06,
+      "coefficient_max": 2.802522080050954e-17,
+      "heldout_quality_claim": false
+    }
+  },
+  {
+    "seed": 191,
+    "solver": {
+      "seed": 191,
+      "dataset_digest": "addc330145e098d4085d29ca27da619e171d7c80bb107182791e88c4526ade84",
+      "train_rows": 432,
+      "test_users": 12,
+      "test_rows": 768,
+      "contract": {
+        "encoder": "9ac849adc6bb2d3377c9c132b56d0edef7be13a98592dc196d3589c4bb306208",
+        "feature_schema": "39c6c2df05cea78d531ea57641de6e0d3f2b35bdfabbf783dd86c4c8f5d89b37",
+        "normalization": "4a50e42ef7d5d6fb1f067eca3feab4b0f4012d2b954cd1989ac0e7c615834ae1",
+        "target_units": "b58d1640c067bab0b3b11c031c7cb1e59056606c91de34ad6ed5c16207cbdf8e",
+        "objective": "def0ac70bc6f669f6d4c42c3c00e03dee5fc1cb741a57141c4ecddf03f296144",
+        "prior": "f74f1ded68dba7c6d860aca9bfdcfa77c119dfc80fe4a11aab95da3c0fbeea70",
+        "generation": 1,
+        "width": 12,
+        "action_ids": [
+          "action-0",
+          "action-1",
+          "action-2"
+        ]
+      },
+      "exact_statistics_equal": true,
+      "duplicate_rejected": true,
+      "encoder_mismatch_rejected": true,
+      "lbfgs": {
+        "success": true,
+        "iterations": 26,
+        "function_evaluations": 29,
+        "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "gradient_max": 2.30047810497571e-08
+      },
+      "adam_selected": {
+        "rate": 0.003,
+        "epochs": 512,
+        "updates": 7168,
+        "validation_mse": 0.006415173790093852,
+        "objective": 10.250019735337226,
+        "prefix_wall_seconds": 0.29096756800026924,
+        "prefix_cpu_seconds": 0.256819378000003
+      },
+      "adam_candidates": [
+        {
+          "rate": 0.003,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.028423134896846784,
+          "objective": 29.894359612675522,
+          "prefix_wall_seconds": 0.0063715920005051885,
+          "prefix_cpu_seconds": 0.004716275000003378
+        },
+        {
+          "rate": 0.003,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.0066431115824644995,
+          "objective": 10.356171730824833,
+          "prefix_wall_seconds": 0.019376104999537347,
+          "prefix_cpu_seconds": 0.016926891000000666
+        },
+        {
+          "rate": 0.003,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.006482281627988472,
+          "objective": 10.252538171892368,
+          "prefix_wall_seconds": 0.07460535999962303,
+          "prefix_cpu_seconds": 0.062101233000003475
+        },
+        {
+          "rate": 0.003,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.006415173790093852,
+          "objective": 10.250019735337226,
+          "prefix_wall_seconds": 0.29096756800026924,
+          "prefix_cpu_seconds": 0.256819378000003
+        },
+        {
+          "rate": 0.01,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.006755531209444447,
+          "objective": 10.445990158457054,
+          "prefix_wall_seconds": 0.003853776001051301,
+          "prefix_cpu_seconds": 0.003855135999998538
+        },
+        {
+          "rate": 0.01,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.006438520817892428,
+          "objective": 10.275998404826595,
+          "prefix_wall_seconds": 0.019689699000082328,
+          "prefix_cpu_seconds": 0.017161642999997895
+        },
+        {
+          "rate": 0.01,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.0064303473802371095,
+          "objective": 10.312645850339546,
+          "prefix_wall_seconds": 0.07867810300012934,
+          "prefix_cpu_seconds": 0.0660742110000001
+        },
+        {
+          "rate": 0.01,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.006696604965264708,
+          "objective": 10.439609700010939,
+          "prefix_wall_seconds": 0.287510187999942,
+          "prefix_cpu_seconds": 0.2547960689999975
+        },
+        {
+          "rate": 0.03,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.006665987702054923,
+          "objective": 10.736542801617965,
+          "prefix_wall_seconds": 0.004070390999913798,
+          "prefix_cpu_seconds": 0.004071783000000551
+        },
+        {
+          "rate": 0.03,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.006846696681606337,
+          "objective": 10.728198702208386,
+          "prefix_wall_seconds": 0.015623941999365343,
+          "prefix_cpu_seconds": 0.015626241999999735
+        },
+        {
+          "rate": 0.03,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.007091889692775463,
+          "objective": 11.24378183393717,
+          "prefix_wall_seconds": 0.06271565699898929,
+          "prefix_cpu_seconds": 0.0627092900000008
+        },
+        {
+          "rate": 0.03,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.007042641448313322,
+          "objective": 10.692861276054638,
+          "prefix_wall_seconds": 0.28186223299962876,
+          "prefix_cpu_seconds": 0.2509392030000015
+        },
+        {
+          "rate": 0.1,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.007669188553167533,
+          "objective": 12.24221890586985,
+          "prefix_wall_seconds": 0.003968938999605598,
+          "prefix_cpu_seconds": 0.003971636999999362
+        },
+        {
+          "rate": 0.1,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.008483172538766624,
+          "objective": 12.838533345430875,
+          "prefix_wall_seconds": 0.01567378099935013,
+          "prefix_cpu_seconds": 0.015676146000000557
+        },
+        {
+          "rate": 0.1,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.010976508839171423,
+          "objective": 16.653883311991308,
+          "prefix_wall_seconds": 0.06270339099864941,
+          "prefix_cpu_seconds": 0.06270917999999881
+        },
+        {
+          "rate": 0.1,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.010817721882941429,
+          "objective": 15.051763315199121,
+          "prefix_wall_seconds": 0.3054411670000263,
+          "prefix_cpu_seconds": 0.2656744859999982
+        }
+      ],
+      "adam_total_search_wall_seconds": 1.166403025999898,
+      "adam_total_search_cpu_seconds": 1.0288408020000013,
+      "direct_moments_wall_seconds": 0.027474934999190737,
+      "direct_solve_wall_seconds": 0.00016939799934334587,
+      "native": {
+        "seed": 191,
+        "native_quantized_test_mse": 0.006975747424083128,
+        "native_coefficient_max_error": 2.920596470223913e-08,
+        "native_output_max_error_q24": 2.464925365522504,
+        "native_normal_residual": 1.2433164915594647e-07,
+        "native_rounding_bound_q24": 50,
+        "native_central_cold_wall_seconds": 0.013798346000839956,
+        "native_merged_cold_wall_seconds": 0.025572816000931198,
+        "native_exact_shard_equivalence": true,
+        "native_duplicate_rejected": true,
+        "native_nonaction_rows_preserved": true,
+        "native_head_digest": "7bd507adad5e7bc0778356fcd2e48aea973a796c957404d5487f0d5707492f29"
+      }
+    },
+    "routing": {
+      "seed": 191,
+      "train_users": 8,
+      "router_fit_users": 4,
+      "selection_users": 4,
+      "final_test_users": 12,
+      "test_rows": 768,
+      "best_single_selected": 1,
+      "selection_single_accuracies": [
+        0.73828125,
+        0.8125
+      ],
+      "router_fit_wall_seconds": 3.984500108344946e-05,
+      "router_fit_cpu_seconds": 3.742900000247573e-05,
+      "routing_true_task_accuracy": 0.91015625,
+      "fixed_cue_true_task_accuracy": 0.9388020833333334,
+      "graph": "fixed two experts, not automatic graph discovery",
+      "role_split": "independent generated users/streams; final labels never choose model"
+    },
+    "misspecification": {
+      "seed": 191,
+      "paired_rows": 1024,
+      "fixed_basis_mse": 0.3165390064275097,
+      "information_lower_bound_mse": 0.31653900642750976,
+      "task_interaction_feature_mse": 2.9943135198080054e-06,
+      "coefficient_max": 1.3828771252455457e-16,
+      "heldout_quality_claim": false
+    }
+  },
+  {
+    "seed": 193,
+    "solver": {
+      "seed": 193,
+      "dataset_digest": "7b5ac110ba6b6957ac6c6278d2eb2a2a418da4524ec5e96d43d5f89ca4da269e",
+      "train_rows": 432,
+      "test_users": 12,
+      "test_rows": 768,
+      "contract": {
+        "encoder": "c98f20c85b44fddefed2f49142418356b542e0d816f83db6479662261ccfde48",
+        "feature_schema": "39c6c2df05cea78d531ea57641de6e0d3f2b35bdfabbf783dd86c4c8f5d89b37",
+        "normalization": "4a50e42ef7d5d6fb1f067eca3feab4b0f4012d2b954cd1989ac0e7c615834ae1",
+        "target_units": "b58d1640c067bab0b3b11c031c7cb1e59056606c91de34ad6ed5c16207cbdf8e",
+        "objective": "def0ac70bc6f669f6d4c42c3c00e03dee5fc1cb741a57141c4ecddf03f296144",
+        "prior": "0d4ce4d58fa1fa892b9e7bf6b9b06d09bbcfedf07145519768c85988d5b2b7cb",
+        "generation": 1,
+        "width": 12,
+        "action_ids": [
+          "action-0",
+          "action-1",
+          "action-2"
+        ]
+      },
+      "exact_statistics_equal": true,
+      "duplicate_rejected": true,
+      "encoder_mismatch_rejected": true,
+      "lbfgs": {
+        "success": true,
+        "iterations": 30,
+        "function_evaluations": 34,
+        "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "gradient_max": 2.2409424724818057e-09
+      },
+      "adam_selected": {
+        "rate": 0.003,
+        "epochs": 128,
+        "updates": 1792,
+        "validation_mse": 0.006267964204524486,
+        "objective": 11.121958094972165,
+        "prefix_wall_seconds": 0.08474775399918144,
+        "prefix_cpu_seconds": 0.06494380499999863
+      },
+      "adam_candidates": [
+        {
+          "rate": 0.003,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.24107423058206257,
+          "objective": 78.77070061970703,
+          "prefix_wall_seconds": 0.004029023999464698,
+          "prefix_cpu_seconds": 0.004031517999997902
+        },
+        {
+          "rate": 0.003,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.021555063119520244,
+          "objective": 13.676776448289207,
+          "prefix_wall_seconds": 0.01514870999926643,
+          "prefix_cpu_seconds": 0.015151618999997396
+        },
+        {
+          "rate": 0.003,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.006267964204524486,
+          "objective": 11.121958094972165,
+          "prefix_wall_seconds": 0.08474775399918144,
+          "prefix_cpu_seconds": 0.06494380499999863
+        },
+        {
+          "rate": 0.003,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.006313389748319311,
+          "objective": 11.12680820120522,
+          "prefix_wall_seconds": 0.33502020299965807,
+          "prefix_cpu_seconds": 0.2890437509999977
+        },
+        {
+          "rate": 0.01,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.028889264222592383,
+          "objective": 15.17471825182795,
+          "prefix_wall_seconds": 0.00672638600008213,
+          "prefix_cpu_seconds": 0.006724697000002777
+        },
+        {
+          "rate": 0.01,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.006298963611588965,
+          "objective": 11.158900646661074,
+          "prefix_wall_seconds": 0.026179771000897745,
+          "prefix_cpu_seconds": 0.02617924800000182
+        },
+        {
+          "rate": 0.01,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.006345709383991618,
+          "objective": 11.238059042505952,
+          "prefix_wall_seconds": 0.08550942600049893,
+          "prefix_cpu_seconds": 0.08550387200000031
+        },
+        {
+          "rate": 0.01,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.006372393312253481,
+          "objective": 11.208682188243573,
+          "prefix_wall_seconds": 0.2832998209996731,
+          "prefix_cpu_seconds": 0.28330419400000295
+        },
+        {
+          "rate": 0.03,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.006434403181907351,
+          "objective": 11.483855452756556,
+          "prefix_wall_seconds": 0.004325406000134535,
+          "prefix_cpu_seconds": 0.00432859500000049
+        },
+        {
+          "rate": 0.03,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.006860858514913381,
+          "objective": 11.779994143467057,
+          "prefix_wall_seconds": 0.01767596999889065,
+          "prefix_cpu_seconds": 0.017678892999999363
+        },
+        {
+          "rate": 0.03,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.0069239237755846445,
+          "objective": 11.538538969143394,
+          "prefix_wall_seconds": 0.045456300998921506,
+          "prefix_cpu_seconds": 0.045459474999997695
+        },
+        {
+          "rate": 0.03,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.006716819552103406,
+          "objective": 12.543751710742079,
+          "prefix_wall_seconds": 0.1609859210002469,
+          "prefix_cpu_seconds": 0.1609941709999987
+        },
+        {
+          "rate": 0.1,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.007877611162524688,
+          "objective": 13.791414597856498,
+          "prefix_wall_seconds": 0.0025479329997324385,
+          "prefix_cpu_seconds": 0.002549119000001099
+        },
+        {
+          "rate": 0.1,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.010061242251382423,
+          "objective": 16.99028041256988,
+          "prefix_wall_seconds": 0.008784712999840849,
+          "prefix_cpu_seconds": 0.00878537300000204
+        },
+        {
+          "rate": 0.1,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.010645744498212246,
+          "objective": 14.960742340015722,
+          "prefix_wall_seconds": 0.04292485100086196,
+          "prefix_cpu_seconds": 0.04292886500000037
+        },
+        {
+          "rate": 0.1,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.00977077967216926,
+          "objective": 14.885017684656129,
+          "prefix_wall_seconds": 0.22721314000045822,
+          "prefix_cpu_seconds": 0.22407001900000267
+        }
+      ],
+      "adam_total_search_wall_seconds": 1.0079843959993013,
+      "adam_total_search_cpu_seconds": 0.9588660759999996,
+      "direct_moments_wall_seconds": 0.006098576999647776,
+      "direct_solve_wall_seconds": 0.00011609400098677725,
+      "native": {
+        "seed": 193,
+        "native_quantized_test_mse": 0.006778353638361502,
+        "native_coefficient_max_error": 2.898471881951359e-08,
+        "native_output_max_error_q24": 2.554669676348567,
+        "native_normal_residual": 7.428768235218417e-08,
+        "native_rounding_bound_q24": 50,
+        "native_central_cold_wall_seconds": 0.008550446998924599,
+        "native_merged_cold_wall_seconds": 0.009080375000849017,
+        "native_exact_shard_equivalence": true,
+        "native_duplicate_rejected": true,
+        "native_nonaction_rows_preserved": true,
+        "native_head_digest": "41d6fd9d0ef601e73e22927d83d6e088df627d3ff6b65822036b35c332ba83e3"
+      }
+    },
+    "routing": {
+      "seed": 193,
+      "train_users": 8,
+      "router_fit_users": 4,
+      "selection_users": 4,
+      "final_test_users": 12,
+      "test_rows": 768,
+      "best_single_selected": 1,
+      "selection_single_accuracies": [
+        0.44140625,
+        0.6171875
+      ],
+      "router_fit_wall_seconds": 3.7629999496857636e-05,
+      "router_fit_cpu_seconds": 3.4889000001925297e-05,
+      "routing_true_task_accuracy": 0.9361979166666666,
+      "fixed_cue_true_task_accuracy": 0.94921875,
+      "graph": "fixed two experts, not automatic graph discovery",
+      "role_split": "independent generated users/streams; final labels never choose model"
+    },
+    "misspecification": {
+      "seed": 193,
+      "paired_rows": 1024,
+      "fixed_basis_mse": 0.32691864945907423,
+      "information_lower_bound_mse": 0.3269186494590743,
+      "task_interaction_feature_mse": 2.8998105987041184e-06,
+      "coefficient_max": 2.1387025886813144e-16,
+      "heldout_quality_claim": false
+    }
+  },
+  {
+    "seed": 197,
+    "solver": {
+      "seed": 197,
+      "dataset_digest": "586f31ebf47c60c740ad0d9a994809f4fe20562c249f787e50e4586672f00d61",
+      "train_rows": 432,
+      "test_users": 12,
+      "test_rows": 768,
+      "contract": {
+        "encoder": "51290776ed2d68dd6d624d32c5314919c1ac491bb2f8de9dd9714e33729c01d8",
+        "feature_schema": "39c6c2df05cea78d531ea57641de6e0d3f2b35bdfabbf783dd86c4c8f5d89b37",
+        "normalization": "4a50e42ef7d5d6fb1f067eca3feab4b0f4012d2b954cd1989ac0e7c615834ae1",
+        "target_units": "b58d1640c067bab0b3b11c031c7cb1e59056606c91de34ad6ed5c16207cbdf8e",
+        "objective": "def0ac70bc6f669f6d4c42c3c00e03dee5fc1cb741a57141c4ecddf03f296144",
+        "prior": "52cd9cb725e3cc0d43c6c029f99c6e0f502749ec2c7c924ccc85e9fadf018e6d",
+        "generation": 1,
+        "width": 12,
+        "action_ids": [
+          "action-0",
+          "action-1",
+          "action-2"
+        ]
+      },
+      "exact_statistics_equal": true,
+      "duplicate_rejected": true,
+      "encoder_mismatch_rejected": true,
+      "lbfgs": {
+        "success": true,
+        "iterations": 29,
+        "function_evaluations": 32,
+        "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "gradient_max": 1.7989774973190706e-09
+      },
+      "adam_selected": {
+        "rate": 0.003,
+        "epochs": 128,
+        "updates": 1792,
+        "validation_mse": 0.006655685309878717,
+        "objective": 11.142322381960216,
+        "prefix_wall_seconds": 0.03699409500040929,
+        "prefix_cpu_seconds": 0.036997452000001374
+      },
+      "adam_candidates": [
+        {
+          "rate": 0.003,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.06900479447835717,
+          "objective": 55.592076504883885,
+          "prefix_wall_seconds": 0.0021188330010772916,
+          "prefix_cpu_seconds": 0.0021194999999991637
+        },
+        {
+          "rate": 0.003,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.008080801828963204,
+          "objective": 11.916645063987605,
+          "prefix_wall_seconds": 0.008628094001323916,
+          "prefix_cpu_seconds": 0.008630674999999144
+        },
+        {
+          "rate": 0.003,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.006655685309878717,
+          "objective": 11.142322381960216,
+          "prefix_wall_seconds": 0.03699409500040929,
+          "prefix_cpu_seconds": 0.036997452000001374
+        },
+        {
+          "rate": 0.003,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.006771960178096943,
+          "objective": 11.157065427070336,
+          "prefix_wall_seconds": 0.14989169000000402,
+          "prefix_cpu_seconds": 0.14990025000000173
+        },
+        {
+          "rate": 0.01,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.009264128707869064,
+          "objective": 12.661741699550996,
+          "prefix_wall_seconds": 0.002138604000720079,
+          "prefix_cpu_seconds": 0.0021389389999981745
+        },
+        {
+          "rate": 0.01,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.00674486325641091,
+          "objective": 11.17435618652588,
+          "prefix_wall_seconds": 0.009329360000265297,
+          "prefix_cpu_seconds": 0.009330709999996856
+        },
+        {
+          "rate": 0.01,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.006817463448215418,
+          "objective": 11.377280102106582,
+          "prefix_wall_seconds": 0.03737254500083509,
+          "prefix_cpu_seconds": 0.03737654599999729
+        },
+        {
+          "rate": 0.01,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.006763468800402239,
+          "objective": 11.328217413172608,
+          "prefix_wall_seconds": 0.15202671900078712,
+          "prefix_cpu_seconds": 0.1520241829999982
+        },
+        {
+          "rate": 0.03,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.006814958727179255,
+          "objective": 11.378498800575727,
+          "prefix_wall_seconds": 0.0021855190007045167,
+          "prefix_cpu_seconds": 0.0021861510000000806
+        },
+        {
+          "rate": 0.03,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.006877239954784714,
+          "objective": 11.746360344335317,
+          "prefix_wall_seconds": 0.008526490000804188,
+          "prefix_cpu_seconds": 0.008527298000000627
+        },
+        {
+          "rate": 0.03,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.006803013560449843,
+          "objective": 12.025880629815006,
+          "prefix_wall_seconds": 0.035444481000013184,
+          "prefix_cpu_seconds": 0.035447510000000904
+        },
+        {
+          "rate": 0.03,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.007191604015901462,
+          "objective": 12.073372781485823,
+          "prefix_wall_seconds": 0.16935360200113792,
+          "prefix_cpu_seconds": 0.16936404000000138
+        },
+        {
+          "rate": 0.1,
+          "epochs": 8,
+          "updates": 112,
+          "validation_mse": 0.007160662259719325,
+          "objective": 12.37055650248362,
+          "prefix_wall_seconds": 0.004581843999403645,
+          "prefix_cpu_seconds": 0.004583422999999698
+        },
+        {
+          "rate": 0.1,
+          "epochs": 32,
+          "updates": 448,
+          "validation_mse": 0.009264379450245943,
+          "objective": 14.058506353272708,
+          "prefix_wall_seconds": 0.017523422999147442,
+          "prefix_cpu_seconds": 0.017525658000000277
+        },
+        {
+          "rate": 0.1,
+          "epochs": 128,
+          "updates": 1792,
+          "validation_mse": 0.008884808183395022,
+          "objective": 17.75032888468903,
+          "prefix_wall_seconds": 0.05059859499851882,
+          "prefix_cpu_seconds": 0.0506020439999979
+        },
+        {
+          "rate": 0.1,
+          "epochs": 512,
+          "updates": 7168,
+          "validation_mse": 0.012165975476851873,
+          "objective": 20.28618587721448,
+          "prefix_wall_seconds": 0.17019633699965198,
+          "prefix_cpu_seconds": 0.1702054949999976
+        }
+      ],
+      "adam_total_search_wall_seconds": 0.6419790270010708,
+      "adam_total_search_cpu_seconds": 0.6419975759999978,
+      "direct_moments_wall_seconds": 0.0040808489993651165,
+      "direct_solve_wall_seconds": 8.661799984110985e-05,
+      "native": {
+        "seed": 197,
+        "native_quantized_test_mse": 0.006566792448178222,
+        "native_coefficient_max_error": 2.9114710489719364e-08,
+        "native_output_max_error_q24": 2.1433621291071177,
+        "native_normal_residual": 4.727782250415489e-08,
+        "native_rounding_bound_q24": 50,
+        "native_central_cold_wall_seconds": 0.02104866999980004,
+        "native_merged_cold_wall_seconds": 0.022278283999185078,
+        "native_exact_shard_equivalence": true,
+        "native_duplicate_rejected": true,
+        "native_nonaction_rows_preserved": true,
+        "native_head_digest": "a1617f39bf7a46a0a4602166d297bc4a080be6cc73c68f51ec3880113fbbf4df"
+      }
+    },
+    "routing": {
+      "seed": 197,
+      "train_users": 8,
+      "router_fit_users": 4,
+      "selection_users": 4,
+      "final_test_users": 12,
+      "test_rows": 768,
+      "best_single_selected": 0,
+      "selection_single_accuracies": [
+        0.78515625,
+        0.765625
+      ],
+      "router_fit_wall_seconds": 0.0016766129992902279,
+      "router_fit_cpu_seconds": 0.0001170439999995665,
+      "routing_true_task_accuracy": 0.9401041666666666,
+      "fixed_cue_true_task_accuracy": 0.93359375,
+      "graph": "fixed two experts, not automatic graph discovery",
+      "role_split": "independent generated users/streams; final labels never choose model"
+    },
+    "misspecification": {
+      "seed": 197,
+      "paired_rows": 1024,
+      "fixed_basis_mse": 0.3286279812540863,
+      "information_lower_bound_mse": 0.3286279812540863,
+      "task_interaction_feature_mse": 2.884816847247945e-06,
+      "coefficient_max": 8.840405313099716e-18,
+      "heldout_quality_claim": false
+    }
+  }
+]

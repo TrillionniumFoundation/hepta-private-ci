@@ -1,0 +1,45 @@
+{
+  "schema": "hepta.cross-host-q48-verification.v1",
+  "passed": true,
+  "total_rows": 432,
+  "gram_entries": 169,
+  "rhs_entries": 39,
+  "max_integer_difference": 0,
+  "merged_moments_sha256": "c23383b4d74f1aac9d2d8ec53e47bab1c613189600a66bc94ad2de43c2b639d1",
+  "source_sha256": "fd24c00b87caa8689b23f3699e4a34d24ba6b4377760bcb4c0ab52a499326513",
+  "reference_source_sha256": "c30d736db53ccb2e2f72a45fc9543d3f980cb156fc8c22f1e0bee80f4accce24",
+  "hosts": [
+    {
+      "host_alias": "main",
+      "job_id": "1a277fcb1b4-10ced-1c5d1",
+      "rows": 216,
+      "python_version": "3.9.6",
+      "python_platform": "darwin",
+      "input_bytes": 53424,
+      "stdout_bytes": 4272,
+      "worker_compute_cpu_seconds": 0.003605000000000004,
+      "status": "succeeded",
+      "exit_code": 0,
+      "output_complete": true,
+      "exact_local_reference_match": true
+    },
+    {
+      "host_alias": "desktop",
+      "job_id": "1a277fcbc72-10ced-1c5d3",
+      "rows": 216,
+      "python_version": "3.12.3",
+      "python_platform": "linux",
+      "input_bytes": 53488,
+      "stdout_bytes": 4294,
+      "worker_compute_cpu_seconds": 0.009400323999999995,
+      "status": "succeeded",
+      "exit_code": 0,
+      "output_complete": true,
+      "exact_local_reference_match": true
+    }
+  ],
+  "scope": "actual two-host execution controlled by one operator; exact arithmetic only",
+  "independent_verifiers": false,
+  "production_wan_consensus": false,
+  "native_recheck": null
+}
