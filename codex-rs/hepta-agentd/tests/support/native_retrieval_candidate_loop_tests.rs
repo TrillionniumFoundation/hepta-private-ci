@@ -252,7 +252,19 @@ async fn actual_retrieval_output_to_acknowledged_learning_and_next_candidate_wit
         String::from_utf8_lossy(&request.body)
             .contains("kumquat is the verified retrieval capture cue")
     }));
-    assert_eq!(host.records().await?.len(), 4);
+    let records_before = host.records().await?;
+    assert_eq!(records_before.len(), 4);
+    // HistoricalOutcome authenticates the original append against the owner's
+    // current frontier. The second successful sample has advanced that frontier
+    // to four; it does not change the first sample's original append identity.
+    let latest_receipt = &originals.last().ok_or("missing final sample receipt")?.2;
+    assert_eq!(latest_receipt.append.sequence.get(), 4);
+    assert_eq!(latest_receipt.witness.anchor.sequence, 4);
+    assert_eq!(
+        latest_receipt.witness.anchor.chain_digest,
+        latest_receipt.append.chain_digest
+    );
+    let expected_witness = latest_receipt.witness;
     let before = ledger_bytes(&host)?;
     let journal_before = std::fs::read(&journal)?;
     let artifacts_before = artifact_bytes(&host.root.path().join("artifacts"))?;
@@ -288,9 +300,14 @@ async fn actual_retrieval_output_to_acknowledged_learning_and_next_candidate_wit
         let (relation, receipt) = learning
             .retained_retrieval_outcome_relation(&control, request_id, &cancellation)
             .await?;
-        assert_eq!(&receipt, original_receipt);
+        let mut expected_receipt = original_receipt.clone();
+        expected_receipt.witness = expected_witness;
+        assert_eq!(receipt, expected_receipt);
         cold_relations.push(relation);
     }
+    assert_eq!(host.records().await?, records_before);
+    assert_eq!(ledger_bytes(&host)?, before);
+    assert_eq!(std::fs::read(&journal)?, journal_before);
     let Reply::RetrievalDataset(cold_dataset) = host
         .handle
         .call(freeze_request(&host, cold_relations).await?)
