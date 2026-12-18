@@ -260,7 +260,7 @@ fn charpoly_plus_mod(width: usize, gram: &[i128], prime: u64) -> Vec<u64> {
 fn coefficient_bound_bits(width: usize, entry_exponent: u32) -> u32 {
     let width = width as u32;
     let ceil_log_width = u32::BITS - (width - 1).leading_zeros();
-    width * entry_exponent + width + (width * ceil_log_width + 1) / 2
+    width * entry_exponent + width + (width * ceil_log_width).div_ceil(2)
 }
 
 fn validate_reconstruction(

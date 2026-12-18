@@ -98,8 +98,11 @@ def run(binary, inputs, output, source_commit, timeout, reference):
             else:
                 checks = {"expected_failure_exit": process.returncode == item["expected_exit"],
                           "no_candidate_stdout": process.stdout == b""}
-                if "stderr_contains" in item:
-                    checks["expected_rejection_stage"] = item["stderr_contains"] in record["stderr"]
+                rejection_stage = item.get("stderr_contains")
+                if item.get("purpose") in {"forbidden_exact_witness", "forbidden_null_transform"}:
+                    rejection_stage = "charpoly profile does not accept PSD witness fields"
+                if rejection_stage:
+                    checks["expected_rejection_stage"] = rejection_stage in record["stderr"]
                 record.update(checks=checks, passed=all(checks.values()))
         except (subprocess.TimeoutExpired, ValueError, KeyError, TypeError, IndexError) as error:
             record.update(passed=False, error=str(error), elapsed_ns=time.perf_counter_ns() - started)
