@@ -808,3 +808,19 @@ fn secret_rejection_is_typed_and_stable() {
     assert!(error.contains("hepta_cognitive_secret_like_content"));
     assert!(!error.contains("do-not-store"));
 }
+
+#[test]
+fn unsettled_transaction_requires_recovery_without_exposing_backend_details() {
+    let FunctionCallError::RespondToModel(error) = mutation_error(
+        ProductionCognitiveMutationError::TransactionSettlementUnknown {
+            operation: "commit",
+            source: CognitiveStoreError::Unavailable("private-backend-detail".to_string()),
+        },
+    ) else {
+        panic!("unsettled transaction must be model-visible");
+    };
+    assert!(error.contains("hepta_cognitive_transaction_settlement_unknown"));
+    assert!(error.contains("original owner recovery is required"));
+    assert!(!error.contains("private-backend-detail"));
+    assert!(!error.contains("commit"));
+}
