@@ -1,0 +1,109 @@
+{
+  "schema": "hepta.embeddinggemma2.official-readonly-source-index.v1",
+  "scope": "Git and Web only; no H, checkpoint download, model execution, API retry or ref mutation in this subtask",
+  "model_revision": "f9972ac22e696a105c482202646979e33e4b5a1e",
+  "sources": {
+    "fixed_card": {
+      "url": "https://huggingface.co/google/embeddinggemma-2/blob/f9972ac22e696a105c482202646979e33e4b5a1e/README.md",
+      "refs": [
+        "turn377020878view0",
+        "turn422025429view0"
+      ],
+      "kind": "official_model_card_at_fixed_revision"
+    },
+    "fixed_tree": {
+      "url": "https://huggingface.co/google/embeddinggemma-2/tree/f9972ac22e696a105c482202646979e33e4b5a1e",
+      "refs": [
+        "turn147670070view0"
+      ],
+      "kind": "official_pinned_file_listing"
+    },
+    "fixed_commit": {
+      "url": "https://huggingface.co/google/embeddinggemma-2/commit/f9972ac22e696a105c482202646979e33e4b5a1e",
+      "refs": [
+        "turn147670070view1"
+      ],
+      "kind": "official_commit_page"
+    },
+    "developer_guide": {
+      "url": "https://developers.googleblog.com/en/embeddinggemma-2-the-developer-guide/",
+      "refs": [
+        "turn422025429view1"
+      ],
+      "publication_date": "2026-10-06",
+      "kind": "official_google_developer_guide"
+    },
+    "transformers": {
+      "url": "https://huggingface.co/docs/transformers/v5.19.0/en/model_doc/embedding_gemma2",
+      "refs": [
+        "turn147670070view2"
+      ],
+      "kind": "official_versioned_library_documentation",
+      "is_latest_claim": false
+    },
+    "multimodal": {
+      "url": "https://gemma.ai/models/embeddinggemma/multimodal/",
+      "refs": [
+        "turn514234505view0"
+      ],
+      "kind": "official_google_documentation_not_revision_pinned"
+    },
+    "muni_features": {
+      "repository": "KAIST-Visual-AI-Group/MUNI",
+      "commit": "581bcab7921f2046342c294dc4559c806d5e301c",
+      "path": "scripts/data_prep/image_text_audio/features.py",
+      "git_blob": "0671928b5a13723f982926d2ea6bbde3e8ce2ca3",
+      "url": "https://github.com/KAIST-Visual-AI-Group/MUNI/blob/581bcab7921f2046342c294dc4559c806d5e301c/scripts/data_prep/image_text_audio/features.py",
+      "full_git_blob_read": true
+    },
+    "muni_data": {
+      "repository": "KAIST-Visual-AI-Group/MUNI",
+      "commit": "581bcab7921f2046342c294dc4559c806d5e301c",
+      "path": "configs/data/image_text_audio.yaml",
+      "git_blob": "377b6b78870ac1043c01b237bc406924af45d24c",
+      "full_git_blob_read": true
+    },
+    "existing_quality_contract": {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_natural_features/quality_contract.py",
+      "git_blob": "3483f8f79bc9b66949f51962c85ebb1925ed2df7",
+      "full_git_blob_read": true
+    },
+    "existing_caption_admission": {
+      "git_blob": "6141f6690dc8cf0735f463937d7b33e314f62143",
+      "contract_git_blob": "ada52db968ee92240e7500bf27e17eec05250461",
+      "both_full_git_blob_read": true
+    }
+  },
+  "inaccessible_once_without_retry": [
+    "https://huggingface.co/google/embeddinggemma-2/blob/f9972ac22e696a105c482202646979e33e4b5a1e/config.json",
+    "https://huggingface.co/google/embeddinggemma-2/blob/f9972ac22e696a105c482202646979e33e4b5a1e/model.safetensors"
+  ],
+  "failed_unlinked_document_guess": "https://gemma.ai/models/embeddinggemma/multimodal-inference/",
+  "corrected_document_followed_from_official_model_card": "https://gemma.ai/models/embeddinggemma/multimodal/",
+  "raw_web_pages_archived": false,
+  "weight_content_independently_hashed": false,
+  "root_small_metadata_job": {
+    "job_id": "1a2879079a0-774e-44b1",
+    "http_statuses": [
+      200,
+      200,
+      200
+    ],
+    "api_bytes": 6684,
+    "config_bytes": 4455,
+    "readme_bytes": 22234,
+    "gated": false,
+    "private": false,
+    "asset_count": 15,
+    "total_advertised_asset_bytes": 1525810627,
+    "safetensors_parameter_count": 744371512,
+    "safetensors_parameter_dtype": "BF16",
+    "receipt_bytes": 3238,
+    "receipt_sha256": "d88eb65c5b49d2084b14c89e1ba091fa507447ac470f91c90f55dae2e9c9b4f6",
+    "raw_artifact_read_by_this_agent": false,
+    "status_as_reported_by_root": "terminal_exit0",
+    "file_return_succeeded_as_reported_by_root": true,
+    "incorporated_as_read_by_this_agent": false
+  }
+}

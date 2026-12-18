@@ -1,0 +1,36 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-B",
+      "-u",
+      "-c",
+      "import hashlib\nimport json\nimport os\nimport pathlib\nimport resource\nimport sys\nimport time\nimport urllib.error\nimport urllib.parse\nimport urllib.request\n\nROOT = pathlib.Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-encoder-embeddinggemma2-metadata-20261218-v1\")\nREV = \"f9972ac22e696a105c482202646979e33e4b5a1e\"\nMODEL = \"google/embeddinggemma-2\"\nEXPECTED_WEIGHT = \"197a32965d4b1105faf060417baa899e193fb73cd401f42ec9295234d5553d79\"\nROOT.mkdir(parents=True, exist_ok=False)\nresource.setrlimit(resource.RLIMIT_CPU, (15, 16))\nresource.setrlimit(resource.RLIMIT_FSIZE, (1048576, 1048576))\nresource.setrlimit(resource.RLIMIT_CORE, (0, 0))\nstarted = time.monotonic()\nitems = [\n    (\"model_api.json\", \"https://huggingface.co/api/models/\" + MODEL + \"/revision/\" + REV + \"?blobs=true\"),\n    (\"config.json\", \"https://huggingface.co/\" + MODEL + \"/resolve/\" + REV + \"/config.json\"),\n    (\"README.md\", \"https://huggingface.co/\" + MODEL + \"/resolve/\" + REV + \"/README.md\"),\n]\nreceipt = {\"schema\": \"hepta.embeddinggemma2.public-metadata.v1\", \"revision\": REV, \"model\": MODEL,\n           \"purpose\": \"Read public metadata only; no weights, inference, training, authentication or license acceptance.\",\n           \"per_response_cap\": 262144, \"requests\": [], \"status\": \"INCOMPLETE\"}\ntry:\n    for filename, url in items:\n        row = {\"filename\": filename, \"request_url\": url}\n        receipt[\"requests\"].append(row)\n        request = urllib.request.Request(url, headers={\"User-Agent\": \"Hepta-Research-Metadata/1.0\"})\n        with urllib.request.urlopen(request, timeout=15) as response:\n            row.update({\"http_status\": response.status, \"final_url\": response.geturl(),\n                        \"etag\": response.headers.get(\"ETag\"), \"content_type\": response.headers.get(\"Content-Type\")})\n            if urllib.parse.urlsplit(response.geturl()).hostname != \"huggingface.co\":\n                raise RuntimeError(\"unexpected metadata response host\")\n            data = response.read(262145)\n        if len(data) > 262144:\n            raise RuntimeError(\"metadata response exceeds cap\")\n        data.decode(\"utf-8\")\n        (ROOT / filename).write_bytes(data)\n        row.update({\"bytes\": len(data), \"sha256\": hashlib.sha256(data).hexdigest()})\n    api = json.loads((ROOT / \"model_api.json\").read_text())\n    config = json.loads((ROOT / \"config.json\").read_text())\n    weight = [x for x in api.get(\"siblings\", []) if x.get(\"rfilename\") == \"model.safetensors\"]\n    receipt[\"observed\"] = {\"api_sha\": api.get(\"sha\"), \"id\": api.get(\"id\"), \"private\": api.get(\"private\"),\n                           \"gated\": api.get(\"gated\"), \"card_license\": api.get(\"cardData\", {}).get(\"license\"),\n                           \"weight_metadata\": weight, \"config_model_type\": config.get(\"model_type\"),\n                           \"config_transformers_version\": config.get(\"transformers_version\"),\n                           \"file_count\": len(api.get(\"siblings\", [])),\n                           \"sum_advertised_file_bytes\": sum(x.get(\"size\", 0) for x in api.get(\"siblings\", []))}\n    if api.get(\"sha\") != REV or api.get(\"id\") != MODEL:\n        raise RuntimeError(\"fixed repository revision identity mismatch\")\n    if len(weight) != 1 or weight[0].get(\"lfs\", {}).get(\"sha256\") != EXPECTED_WEIGHT:\n        raise RuntimeError(\"advertised model weight identity differs from predeclared public metadata\")\n    receipt[\"status\"] = \"PUBLIC_FIXED_REVISION_METADATA_OBSERVED\"\nexcept Exception as exc:\n    receipt[\"error_type\"] = type(exc).__name__\n    receipt[\"error\"] = str(exc)\nfinally:\n    receipt[\"wall_seconds\"] = time.monotonic() - started\n    receipt[\"weights_downloaded\"] = False\n    receipt[\"local_weight_hash_computed\"] = False\n    receipt[\"scientific_computation_performed\"] = False\n    text = json.dumps(receipt, ensure_ascii=True, indent=2) + \"\\n\"\n    (ROOT / \"receipt.json\").write_text(text)\n    print(text, flush=True)\nsys.exit(0 if receipt[\"status\"] == \"PUBLIC_FIXED_REVISION_METADATA_OBSERVED\" else 3)\n"
+    ],
+    "created_unix_ms": 1797570722209,
+    "cwd": null,
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "desktop",
+    "id": "1a2879079a0-774e-44b1",
+    "idempotency_key": "ndu-embeddinggemma2-fixed-public-metadata-f9972ac-20261218-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2879079a0-774e-44b1",
+    "request_digest": "e484ae44420cf3b148bb37a97f98aea33e5e114b8869887c11a2f0515d74366f",
+    "request_fingerprint": 16466477745762530225,
+    "ssh_target": "desktop-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2879079a0-774e-44b1"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2879079a0-774e-44b1"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

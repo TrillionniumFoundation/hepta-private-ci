@@ -1,0 +1,110 @@
+{
+  "schema": "hepta.encoder-adapter-control-proof-independent-peer.v1",
+  "reviewed_git_blob": "f0d9cb0f1291843c4164b66a0da4f004132f6a26",
+  "reviewed_bytes": 4327,
+  "reviewed_sha256": "19bc9f91b232506e6871ad66c83ebcfd75e4e552510266a95cc407937dca1705",
+  "scope": "Full Git read and independent algebra only; no H, numerical replay, model inference or adapter fit",
+  "verdict": "PASS_FOR_STATED_UNIFORM_ASSUMPTIONS",
+  "blocking_mathematical_errors": [],
+  "checks": [
+    {
+      "claim": "Orthogonal counterexample",
+      "result": "Correct: Q^T Q=I preserves inner products/norms, and cosine when vectors are nonzero. Coordinate swap with D(z)=z_1 gives 1 versus 0; embedding this block into 768 dimensions is valid."
+    },
+    {
+      "claim": "Eight-sample identifiability",
+      "result": "Correct: rank(Z)<=8 gives dim ker(Z)>=760. Z v=0 implies Z(A+v w^T)=ZA; z_* v !=0 permits arbitrary unseen-output changes. H_8 Z has rank<=7 when centering across samples. Lambda>0 gives a unique ridge estimate, not identification of the true basis map."
+    },
+    {
+      "claim": "CE perturbation",
+      "result": "Correct for the same fixed eta>0 and uniform common-domain bounds. Return perturbation costs delta. With f=exp(-eta R_0), a=exp(-eta B), b=exp(eta B), TV=sup_A gives |P_1 f-P_0 f|<=(b-a)epsilon. The log derivative is <=1/a, yielding delta+(exp(2 eta B)-1)epsilon/eta. No extra factor 2."
+    },
+    {
+      "claim": "Policy transfer",
+      "result": "Correct: sup J_1 <= sup J_0+e <= J_0(pi_0)+epsilon_opt+e <= J_1(pi_0)+epsilon_opt+2e. Uniformity over the entire common feasible policy class is essential; attainment of the supremum is unnecessary."
+    },
+    {
+      "claim": "Joint-law horizon bound",
+      "result": "Correct with shared observable histories and the same nonanticipating conditional action kernel. Uniform joint transition errors can be accumulated by coupled history extension or kernel telescoping, giving min(1,epsilon_init+sum epsilon_k). Variable stopping can be represented by common absorbing terminal states."
+    },
+    {
+      "claim": "MSE is not TV",
+      "result": "Correct: two distinct Dirac masses on R^d have TV=1 even at arbitrarily small Euclidean distance."
+    }
+  ],
+  "nonblocking_clarifications": [
+    "Add 'for nonzero vectors' to the cosine sentence.",
+    "Write sample centering as H_n Z=(I-11^T/n)Z to make the rank<=7 statement unambiguous.",
+    "Common policy class includes common observable-history information, implementable action kernels and feasibility. Uniform return bounds cover the shared comparison domain, including either version's reachable histories. Changed encoder/transfer/terminal costs belong inside return; fixed eta and the same feasible class cannot be silently dropped."
+  ],
+  "claim_limits": "No measured delta/epsilon or empirical generation/control advantage follows. The note correctly excludes a general recursive driver g(y,z).",
+  "new_metadata_read": {
+    "originals": [
+      {
+        "name": "receipt",
+        "git_blob": "63d5ffab05d7484453874778669543563397c345",
+        "bytes": 3238,
+        "sha256": "d88eb65c5b49d2084b14c89e1ba091fa507447ac470f91c90f55dae2e9c9b4f6",
+        "full_git_original_read": true
+      },
+      {
+        "name": "config",
+        "git_blob": "dc524b2cbef566d66d8533c67dc68a6a8f5d340a",
+        "bytes": 4455,
+        "sha256": "b8f1e9931b57fbc054acdb445c41765d55b0074c58d145fa82839941ad1b5bb3",
+        "full_git_original_read": true
+      },
+      {
+        "name": "README",
+        "git_blob": "e11bc7d84028b9b7b930884328fa7189907c4994",
+        "bytes": 22234,
+        "sha256": "2c058c304c68221f1de80979594036eff3972b2bce686bb7b0f43621a6b0b011",
+        "full_git_original_read": true
+      }
+    ],
+    "receipt_http_statuses": [
+      200,
+      200,
+      200
+    ],
+    "receipt_advertised_weight": {
+      "rfilename": "model.safetensors",
+      "blobId": "95b4ef9f6465d3665486f6b374593a8d7d6ae003",
+      "size": 1488915288,
+      "lfs": {
+        "sha256": "197a32965d4b1105faf060417baa899e193fb73cd401f42ec9295234d5553d79",
+        "size": 1488915288,
+        "pointerSize": 135
+      }
+    },
+    "config_observed": {
+      "embedding_dim": 768,
+      "sliding_window": 512,
+      "max_position_embeddings": 262144,
+      "transformers_version": "5.18.0.dev0"
+    },
+    "readme_context_8192_and_table_sliding_1024_observed": true,
+    "config_readme_identity_agrees_with_receipt": true,
+    "raw_API_response_read": false,
+    "model_weight_read": false,
+    "local_weight_hash_computed": false,
+    "model_loaded": false,
+    "historical_review_and_contract_observation_flags_preserved": true
+  },
+  "contract_wording_update": {
+    "old_git_blob": "56c4e8632971f73d3d96c7960922481091c2c2f2",
+    "changed_paths": [
+      "interoperability.preferred_first_use",
+      "hia_role"
+    ],
+    "all_admitted_fields_false": [
+      "asset_closure.executable_remote_custom_code_admitted",
+      "representation.float16_admitted",
+      "prospective_acceptance.admitted"
+    ],
+    "status": "prospective_readonly_design_not_runnable",
+    "execution_started": false,
+    "training_started": false,
+    "new_git_blob": "94a298a8308f3ed9e5f8b5da4427f7abfb56dbdd"
+  }
+}
