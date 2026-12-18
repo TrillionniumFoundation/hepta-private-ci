@@ -2045,7 +2045,7 @@ fn hex_decode(value: &str) -> Result<Vec<u8>, CellSplitAutomationErrorV1> {
         ));
     }
     let mut bytes = Vec::with_capacity(value.len() / 2);
-    for pair in value.as_bytes().chunks_exact(2) {
+    for pair in value.as_bytes().as_chunks::<2>().0 {
         let text = std::str::from_utf8(pair).map_err(|_| {
             CellSplitAutomationErrorV1::TaskFlow(
                 "role qualification payload is not UTF-8 hex".to_string(),

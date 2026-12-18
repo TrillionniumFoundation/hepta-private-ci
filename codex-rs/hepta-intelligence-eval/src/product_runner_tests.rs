@@ -770,3 +770,6 @@ mod artifact_tests;
 
 #[path = "risk_budget_tests.rs"]
 mod risk_budget_tests;
+
+#[path = "product_consumption_tests.rs"]
+mod consumption_tests;
