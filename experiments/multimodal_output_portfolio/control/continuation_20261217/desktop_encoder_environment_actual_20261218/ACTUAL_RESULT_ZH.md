@@ -44,7 +44,7 @@ Root 分页按原 bytes_hex 重新拼接、核完整 Git 内容身份，并读�
 
 38 个包中，14 个现有版本保持，24 个新 wheel 的公布总量为 55,350,765 B；全部活跃 marker / Requires-Python / Requires-Dist 在该实际环境下满足。
 metadata_complete=true、dependency_closure=true、failures=[]、dependency_violations=[]。这一阶段只读取官方 JSON / wheel METADATA 与既有 METADATA，没有下载 wheel body、安装或模型调用。
-62 份元数据/API 原件共 970,959 B；其原件归档任务已实际返回 complete，下一份独立接收回执单列后续提交，不在本版本提前声称接收完成。
+62 份元数据/API 原件共 970,959 B，加上 112,477 B 原回执，共 63 个原成员 / 1,083,436 B。归档 job 1a28a0417d9-774e-5dc6 已 succeeded / exit 0；323,862 B 完整 ZIP 的 SHA256 为 fe7e43a491a4b5f6ab980c7116ddd75650fc55f3efd2c113bc7f016e0f7f4a46。接收者与 ROOT 分别核五页同版本原始字节、完整 ZIP、全部 CRC/size/SHA、两个原清单及原回执，均通过；见 [完整原归档与 ROOT 回执](metadata_archive_complete/ROOT_RECEPTION.json)。这些是 metadata 原件，不是 wheel body 或已安装环境。
 
 ## 4. V5 实际失败，原身份与部分产物保留
 
@@ -58,7 +58,8 @@ Root 全文审阅 491 行源码与协议，并逐项将 24 个 wheel、14 份 ME
 V5 实际 failed / exit 1，外层 timed_out=false；完整 stdout 13,709 B、stderr 0，whole wall 401.29886235529557 秒、parent+reaped child CPU 29.982498 秒。三个子组均 group_absent=true，unsafe=false。
 [实际回执](v5_environment/stdout.original.json) SHA256 d1b0ffe39cf8175ec51ac016e75745691cfc953042093b923d0357ead704e369，14 包、16,608 文件和 839,264,166 B 复用完成；03_download 在 360.0214825151488 秒停止，leader 收 TERM 后为 -15。
 [原下载日志](v5_environment/03_download.stdout.original.txt) 完整 5,945 B，SHA256 faa36fcb88402a143ed26ed7559e2a1ebe36425165bd636994843facb81aa35d；最后到第 17 个 rich wheel 的 Downloading 行。该行不证明临时文件已完整保存。install、pip_check、inventory 未执行，没有 runtime_lock，不进入资产或模型执行。
-下一修正先在同一失败任务的 tmp/wheelhouse 内只读辨认完整原件，再按固定 SHA/METADATA 明确复用合格文件并采用有限并发下载。新源和预算尚须冻结；本提交不声称修正已执行。V5 六份主要原始回执/日志已保全，全部 environment evidence 的归档接收仍待后续完成。
+只读 wheel 诊断原身份 1a28a17147f-774e-5e7f 的启动返回 launch_unknown；正常同 key 复核没有取得原工作目录或执行回执。正式 process_retire_unobserved 已在原 launch lock 下封存，future_original_launch_fenced=true，historical_execution_outcome=unknown，原请求不可重放。该结果不等于证明历史从未执行或进程已静止，也不能证明任何 wheel 完整。完整原回执见 [诊断封存](v5_wheel_inventory_unknown/retire_original.h_original.json)。
+下一 V6 采用显式空 wheel 复用集合、同一固定 24 个官方 URL 的有限并发流式下载，保留下载 360 秒、整体 900 秒 / 4 GiB / 1 CPU 限制；新源码尚待冻结执行。V5 六份主要原始回执/日志已保全，全部 environment evidence 的归档接收仍待后续完成。
 
 ## 5. 与多模态 NDU 主目标的关系
 
@@ -67,5 +68,5 @@ V5 实际 failed / exit 1，外层 timed_out=false；完整 stdout 13,709 B、st
 目标区分真实固定模型的有限反馈最优、共享神经策略近似差与外层生成权重优化差；不把非凸训练或有限自然样本升级为全神经总体全局最优。
 
 自然候选的 16 个原视频/参与者隔离、官方标注和一秒时间合同已形成单独文件；实际 MP4、音轨、PTS、干净目标、encoder bank、decoder 训练仍需按冻结输入完成。
-当前 cache V2、固定数值 owner、observed Agentd/Bellman 的正常 CI 工程任务最后观察仍排队；已发布工程源不能计作新测试通过。
+固定数值 owner 的 run 50314502248 已观察 completed/success，执行对象为 source 2bc2d45；完整原 artifact 已取回并核长度与公布 SHA256，尚不在此报告填造 JUnit 数量或数值通过项。cache V2 run 50335953407 与 observed Agentd/Bellman run 50333844087 仍排队。更新的进程观测源码 8335ae83 不在这三项旧 source 的覆盖范围内。
 本报告保留这些真实待办，继续推进固定依赖、真实媒体、模型执行和 owner 接线；没有设置周期自动任务，也没有以等待或长计算代替推导工作。

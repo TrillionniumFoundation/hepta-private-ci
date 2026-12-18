@@ -1,0 +1,22 @@
+{
+  "schema": "hepta.binary-git-publication-observation.v1",
+  "git": "00f9387834dbe2c586b3d061accf05cebaa51ec6",
+  "local_bytes": 323862,
+  "local_sha256": "fe7e43a491a4b5f6ab980c7116ddd75650fc55f3efd2c113bc7f016e0f7f4a46",
+  "base64_create_acknowledged_expected_git_id": true,
+  "binary_content_refetched": false,
+  "readback_tool_result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "HTTPError: 400: GitHub Fetch only accepts UTF-8 text. (Response: None)"
+      }
+    ],
+    "structuredContent": {
+      "error": "HTTPError: 400: GitHub Fetch only accepts UTF-8 text. (Response: None)",
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "statement": "The connector rejected binary fetch as UTF-8-only. No credential, route or retry change; publication identity uses the returned content-addressed Git ID matching the independently reconstructed ZIP."
+}
