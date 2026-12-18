@@ -908,9 +908,10 @@ fn negative_standalone_score_can_hedge_positive_portfolio_exposure() {
 
 #[test]
 fn psd_covariance_roundoff_must_not_publish_negative_semantic_risk() {
-    // Symmetric diagonally dominant covariance is PSD. Its independent Q32
-    // rounded quadratic terms nevertheless sum to -1 raw unit for this exact
-    // valid pair of nonnegative weights; do not advertise negative risk.
+    // Symmetric diagonally dominant covariance is PSD. Independent Q32
+    // rounding previously produced -1 raw unit for this valid pair. Exact
+    // accumulation retains the positive sub-unit risk and rounds it to zero;
+    // no negative risk is advertised and the valid PSD input remains usable.
     let sigma = FixedQ32::from_raw(15_267_966);
     let opposite = FixedQ32::from_raw(-15_267_966);
     let covariance = [sigma, opposite, opposite, sigma];
@@ -921,7 +922,7 @@ fn psd_covariance_roundoff_must_not_publish_negative_semantic_risk() {
     ];
     assert_eq!(
         quadratic_risk(&weights, &[FixedQ32::ZERO; 2], &covariance),
-        Err(NduError::InvalidSolverReceipt("negative portfolio risk"))
+        Ok(FixedQ32::ZERO)
     );
 }
 
@@ -1612,4 +1613,106 @@ fn a_relabelled_baseline_digest_cannot_be_a_risky_second_asset() {
             "duplicate portfolio candidate digest"
         ))
     );
+}
+
+#[test]
+fn covariance_is_rounded_after_canceling_signed_cross_terms() {
+    let quarter = q(/*percent*/ 25);
+    let weights = [quarter; 4];
+    let covariance_unit = FixedQ32::from_raw(/*raw*/ 1);
+    let mut covariance = [FixedQ32::ZERO; 16];
+    for index in 0..4 {
+        covariance[index * 4 + index] = covariance_unit;
+    }
+    covariance[1] = FixedQ32::from_raw(/*raw*/ -1);
+    covariance[4] = FixedQ32::from_raw(/*raw*/ -1);
+
+    let risk = portfolio_risk_raw(&weights, &[FixedQ32::ZERO; 4], &covariance)
+        .expect("exact portfolio risk");
+    assert_eq!(risk, Q64_SCALE / 8);
+    assert_eq!(round_portfolio_metric(risk, Q64_SCALE), Ok(FixedQ32::ZERO));
+    // Three raw units on each diagonal and one reducing cross term give
+    // 10/16 raw units in total. Per-product rounding would erase every term.
+    for index in 0..4 {
+        covariance[index * 4 + index] = FixedQ32::from_raw(/*raw*/ 3);
+    }
+    let risk = portfolio_risk_raw(&weights, &[FixedQ32::ZERO; 4], &covariance)
+        .expect("exact portfolio risk");
+    assert_eq!(risk, 5 * Q64_SCALE / 8);
+    assert_eq!(round_portfolio_metric(risk, Q64_SCALE), Ok(covariance_unit));
+}
+
+#[test]
+fn subunit_coordinate_costs_cannot_evade_hard_budgets() {
+    let one_unit = FixedQ32::from_raw(1);
+    let mut first = candidate("first", /*utility*/ 30, /*risk_value*/ 0, false);
+    first.weight_cap = q(50);
+    first.resource_cost = one_unit;
+    first.latency_cost = one_unit;
+    first.risk.mean_loss = one_unit;
+    let mut second = first.clone();
+    second.candidate_id = id("second");
+    second.candidate_digest = Digest32::of_bytes(b"second");
+    let candidates = [
+        candidate("baseline", /*utility*/ 0, /*risk_value*/ 0, true),
+        first,
+        second,
+    ];
+    let context = context(candidates.len());
+    let mut constraints = budget(2);
+    constraints.resource_budget = FixedQ32::ZERO;
+    constraints.latency_budget = one_unit;
+    constraints.risk_budget = one_unit;
+    let resource_limited = select_output_portfolio_v1(&context, &constraints, &candidates)
+        .expect("resource-limited selection");
+    constraints.resource_budget = one_unit;
+    constraints.latency_budget = FixedQ32::ZERO;
+    let latency_limited = select_output_portfolio_v1(&context, &constraints, &candidates)
+        .expect("latency-limited selection");
+    constraints.latency_budget = one_unit;
+    constraints.risk_budget = FixedQ32::ZERO;
+    let risk_limited = select_output_portfolio_v1(&context, &constraints, &candidates)
+        .expect("risk-limited selection");
+    for receipt in [resource_limited, latency_limited, risk_limited] {
+        assert_eq!(receipt.disposition, OutputPortfolioDispositionV1::NoChange);
+    }
+
+    constraints.risk_budget = one_unit;
+    let exact_fit =
+        select_output_portfolio_v1(&context, &constraints, &candidates).expect("exact fit");
+    assert_eq!(
+        exact_fit.disposition,
+        OutputPortfolioDispositionV1::AdvisorySelection
+    );
+    assert_eq!(exact_fit.allocations.len(), 2);
+    assert_eq!(
+        (
+            exact_fit.total_resource,
+            exact_fit.total_latency,
+            exact_fit.total_risk
+        ),
+        (one_unit, one_unit, one_unit)
+    );
+}
+
+#[test]
+fn subunit_covariance_counts_against_zero_risk_budget() {
+    let mut direction = candidate(
+        "direction",
+        /*utility*/ 30,
+        /*risk_value*/ 0,
+        false,
+    );
+    direction.weight_cap = q(50);
+    let candidates = [
+        candidate("baseline", /*utility*/ 0, /*risk_value*/ 0, true),
+        direction,
+    ];
+    let mut context = context(candidates.len());
+    context.semantic_covariance[3] = FixedQ32::from_raw(2);
+    let mut constraints = budget(1);
+    constraints.risk_budget = FixedQ32::ZERO;
+    let receipt =
+        select_output_portfolio_v1(&context, &constraints, &candidates).expect("bounded selection");
+    assert_eq!(receipt.disposition, OutputPortfolioDispositionV1::NoChange);
 }
