@@ -1,0 +1,23 @@
+{
+  "schema": "hepta-retained-feature-diagnosis-protocol-v1",
+  "frozen_before_inspector_execution": true,
+  "source_file": "../inspect_saved_batch_features.py",
+  "source_sha256": "506f45695aa7a2fc383f88ed5196a4f4c636d606c0a8c5b88e327fb6cb1a4609",
+  "archive_path": "../ordered_rankone_v2/results/CLOUD_EVIDENCE.tar.xz",
+  "archive_sha256": "d84e85217fc4332332991633b0fa546546c7767e9c252d6f29fb29910fabbe27",
+  "selection": "All four recorded rows, all seven feature coordinates; initial/observe-0/observe-1 saved density/state for both original episodes",
+  "purpose": "Locate existing batch-profile discrepancy; no post-hoc replacement of the original failed threshold",
+  "new_model_encoder_solver_calls": 0,
+  "new_unique_rows_or_task_episodes": 0,
+  "planned_inspector_invocations": 1,
+  "hypothesis_claim": "Static source candidates only; no kernel causal intervention planned",
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "inspect_saved_batch_features.py",
+    "--archive",
+    "ordered_rankone_v2/results/CLOUD_EVIDENCE.tar.xz",
+    "--out",
+    "batch_feature_diagnosis_v1/RESULT.json"
+  ],
+  "cwd_contract": "fixed_epoch_aggregation"
+}

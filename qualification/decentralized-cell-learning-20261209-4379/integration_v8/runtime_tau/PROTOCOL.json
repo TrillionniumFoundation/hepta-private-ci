@@ -1,0 +1,15 @@
+{
+  "scope": "Qwen3-0.6B, one final-token representation per distinct simulator service state. No offline action choice or evaluation in this encoder task. Frozen before provider submission.",
+  "projection": "Using teacher/smallio.streaming_raw and traces.parse, project only prior state to (dm, back, previous action, result category, min(consecutive calls,2), min(previous assistant actions,5)). Deduplicate, sort by Python tuple order, then assign zero-based local row numbers. English sentences are generated only from the maps in make_panel.py.",
+  "privacy": "Only the one-key state body enters a model prompt. It contains only fixed dictionary phrases and punctuation. No user turns, free text, arguments, task or account identifiers, teacher identity, next action, role labels from the future, result bodies, episode ids, or counts of repetitions. The full fixed set does include states later used in held-out evaluation. No data-adaptive fitting or interactions between prompts.",
+  "limits": "Private offline CPU notebook via HeptaRuntime. One model load. Exact pinned assets. 168 distinct independent single-row forwards. No retry on an outcome or provider ambiguity. 160 token prompt cap, 540s task bound and 600s provider bound. Service billing unknown.",
+  "output": "FP32 168 by 1024 final token. Divide by L2 norm and round ties to even on Q24 grid. Little-endian int32 rows. No user labels, no classification, no utility scores, no private network resources.",
+  "panel_sha256": "6847722e678e4347848decae71fe636f8e5d13973c4b5a13f8166feacba4346b",
+  "source_sha256": "916c690102de0eb196e7db73ab5d947785f7a4ed3d5d1fa3e4feb28fe26240e5",
+  "synthetic_state_rows": 168,
+  "upstream": {
+    "traces.py": "4441c76f5933a01fc2139bfcc3c362ecee4747e6d52c107498a8adb7dbf5ab32",
+    "smallio.py": "7e6507c3b6e44490862547042d2906f15f96d09e96ef2d0b00b500afa26953e6",
+    "plan.json": "1c7a2febb37544845c8764f603e2c5edd973ce3f4d0a0a1d8a2b890f95427f37"
+  }
+}

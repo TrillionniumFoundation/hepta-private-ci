@@ -1,0 +1,301 @@
+diff --git a/codex-rs/hepta-agentd/src/objective_input_json_features_tests.rs b/codex-rs/hepta-agentd/src/objective_input_json_features_tests.rs
+--- a/codex-rs/hepta-agentd/src/objective_input_json_features_tests.rs
++++ b/codex-rs/hepta-agentd/src/objective_input_json_features_tests.rs
+@@ -298,3 +298,6 @@
+     assert_eq!(seen.lock().unwrap().len(), 1);
+     fixture.finish().await;
+ }
++
++#[path = "objective_input_qwen_v5_replay_tests.rs"]
++mod qwen_v5;
+diff --git a/codex-rs/hepta-agentd/src/objective_input_qwen_v5_data.rs b/codex-rs/hepta-agentd/src/objective_input_qwen_v5_data.rs
+new file mode 100644
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/objective_input_qwen_v5_data.rs
+@@ -0,0 +1,138 @@
++//! Frozen public fixture from one CPU V5 forward: ACTUAL_FORWARD.json SHA-256
++//! 65726583b9a71ea3299d30defcc0794c86c8dcd91928baaccccfc0076b71b64e. No raw user data.
++pub(super) const BODY: &[u8] = br#"{"objectiveId":"fixture.read-objective","requestDigest":"df888653ff06b055a0272aec6e0bbd81c42ea82437f237c027932bd679aef6aa","principalScope":{"scopeId":"fixture.scope","scopeDigest":"47c670c4c5c47b43556f983ab9d35b50117d041ea803eb908d7c4d970daf768f"},"successPredicates":[{"id":"fixture.success","axis":"fixture.latency","relation":"lte","boundQ32":5000,"evidenceSource":"fixture.clock"}],"terminalConditions":[],"hardConstraints":[],"evidenceRequirements":[],"allowedActionClasses":[{"id":"read","confirmation":"not_required"}],"forbiddenActionClasses":[],"softUtilityDimensions":[],"resourceEndowment":{"timeMicros":1000000,"tokenCount":512,"computeMicros":1000000,"memoryBytes":4096,"networkBytes":0,"externalEffectCount":0},"revision":1}"#;
++pub(super) const REQUEST: &str = "fixture.objective-qwen.preinstalled-cpu-v5";
++pub(super) const ENCODER: &str = "5b55e0bacd0797f2abc2e8bde39190cb32b3b621424aafa6e5647f4ca7b25e5b";
++pub(super) const FEATURE: &str = "180d95aa4392f4d14896ac95e755eec9b65f8a98b7bb9605c2703ff3b2ce36b4";
++pub(super) const INPUT: &str = "cd2407603da71f3a64d1587dce4e8eaddd00bcf238bb93e0f5452c03da261f57";
++pub(super) const BODY_SHA256: &str = "29ad7919a3edbe50adfe97136ad6231aed90c56b2474beac75f9e68674c44d37";
++pub(super) const FEATURES: [i64; 1024] = [
++    -19847, 2442730, -87568, -977809, -469025, -1499431, -117281, 5429804,
++    -505792, 118489, -26087, 615100, -413944, -72594, -19177, 204591,
++    -1786709, 1588869, -1437663, -624996, -108276, 862914, 254387, 3832411,
++    -210871, 85864, -648041, 1955055, -278215, 103790, -675957, 449103,
++    -935216, -46912, -721951, -83563, 11622, -487549, -38230, 292560,
++    25841, 908986, 472510, 146461, -882072, 4247902, -1457181, -272014,
++    -950491, -62062, -13567, 28687, -52807, -337856, -502470, -687058,
++    140095, -182238, 25441, 112754, 652297, 5913532, 1506493, -537801,
++    106847, -291397, 89454, 458099, 235851, -166570, 322577, 18945,
++    38762, 371372, 73835, 277212, 9952, -1354, -19163, -318582,
++    -374538, 377845, 1047242, -283205, 117334, 922424, -141161, 756573,
++    -203278, -335388, 538510, -261345, -60292, 236504, 308940, 301461,
++    -54951, 495702, -48998, 167256, 224026, 71563, 132739, -12429,
++    -1209254, 164050, -1194110, -156371, -1648694, 35005, 324811, 288327,
++    1012262, -198130, -426114, -210827, -28795, 146131, 708768, 322324,
++    209845, -83815, 475453, 39699, -304684, 181883, 361781, -459715,
++    243867, -220777, 127272, 160985, -69282, 15934, 22756, -145364,
++    931775, -573275, 250525, -398214, -154461, 278734, 116329, 57041,
++    -73069, 716, -244926, -165265, 124150, 660732, 133094, -121103,
++    -753511, 260635, -700858, -162515, 40792, -53730, 25973, 105606,
++    -134858, -94405, 426399, -49363, -10251, 116927, -96705, 210981,
++    300199, 5265, -315032, 226412, -157488, 166631, -229454, 707655,
++    -241081, -879973, 117273, 200227, -102141, -743389, -321569, 130328,
++    325840, 849707, 326281, -24469, -151225, 59932, -26098, -27859,
++    -346021, -200220, 114018, 142248, -7943, -258456, 58661, -225383,
++    343944, -504689, -69024, 202653, -245635, -91258, 53532, 302352,
++    -290157, -48208, 72684, -245022, 780795, -597688, 215082, -332124,
++    194498, 359254, -1098912, 48703, 368478, 43185, 445239, 625,
++    343512, 219951, 343906, -96038, 590922, 480615, 442415, 2430,
++    -1111823, -127694, -102116, 54637, -205389, -564731, -75233, -209183,
++    -400326, 184038, 64600, -38160, -262880, -210330, -141970, -469260,
++    -271039, 258958, 238918, -572091, -352055, 667863, -136190, -169543,
++    -126788, 376445, -274230, 151982, -259724, -401965, 386282, -263153,
++    109118, -334906, -81276, 379135, -99486, -113612, 161338, -182610,
++    -41024, 244211, 330281, -54538, 111176, -1880893, 47995, 139561,
++    -426157, -305646, -142661, -264502, 271311, -299246, 423793, 578052,
++    -141762, -200541, -203612, -449000, -185781, 863948, -567295, -634236,
++    -48620, -271181, -525403, -112659, 385638, 150986, -48421, -490963,
++    -34331, -376416, 325159, 72034, 87896, -951153, 1248504, -167367,
++    1440, 286008, 2078, -136029, -834700, -441038, 206464, -183835,
++    -282778, 983830, 537333, -388712, -240466, 66786, 825139, 382105,
++    256674, 379577, 316576, 453648, -153440, -258398, 462607, 556909,
++    -841132, -241096, 852893, 101530, -17165, -126446, 508481, 149483,
++    92052, -305944, -100040, -654766, -24589, -145397, 571842, -109372,
++    -156244, 207513, -1616, -183526, -1577, 423461, 42514, -130648,
++    -236433, 861501, -285269, -28754, 15214, 549649, 33939, 267534,
++    -1405363, 320031, -730304, 112237, 260993, 324481, -316365, 107990,
++    139960, 68741, 713941, 54131, 273257, 223297, -25321, -291692,
++    -116928, -181710, 171377, 159255, 635040, -416142, 164465, -506968,
++    -571319, 274059, 99370, 349392, 2341325, -882626, 338182, 409634,
++    -233847, -680054, -793682, -401956, 199832, -61896, 146884, 391302,
++    -204158, -207540, 357918, 36162, -242672, 83135, -935824, -471082,
++    231369, -21494, 226859, -11684, 279932, -633326, 132885, -120476,
++    525203, -588059, -447771, -346785, -277039, -2235429, 144423, -419881,
++    -187327, 353629, 17837, 189605, 599993, 370805, 37458, -370505,
++    568091, 280170, 375837, -13904, -842342, 539887, -326665, -395029,
++    264008, 490837, -639131, -22544, -113310, -255185, 375565, 36518,
++    163134, -705942, 155869, 209414, 272685, 322851, 453708, 470999,
++    560862, 51729, 215591, -196067, 134412, 106785, 236259, 659504,
++    -267729, -201620, -79083, 137915, -146770, 62032, 534465, 659049,
++    123615, 103583, -61749, -278959, -113221, 223331, 157243, -66344,
++    -514285, -568396, -334893, 111947, 318713, -236847, -108468, -99856,
++    247104, -23270, -584226, 259385, 472035, -266906, 304577, 57838,
++    437426, 157340, -60368, -346147, 160295, 261212, 37862, -653444,
++    -550775, 415212, -712307, -304772, -46349, -65361, 151092, 667723,
++    48123, -4693, 863367, 402718, 359517, -270936, -66575, -311057,
++    -101314, 138483, 53474, -254990, 531591, 289280, -202523, -286684,
++    111526, 238790, -2299, 223527, 272047, -252595, 192746, 571482,
++    349472, -329861, 934926, -524685, 450151, -688108, -220521, 693790,
++    -272301, -169622, -280683, -155365, 619522, -173908, 125811, -29478,
++    -385876, -33487, -331889, 163081, 466847, 18986, 443951, -296628,
++    -420576, -39683, -528097, -446004, 238848, -51053, 464566, -254256,
++    -325636, 36980, 267117, -728534, -55409, 441509, -821100, 437618,
++    -356232, -126347, -221855, 51372, -324451, -551911, -141117, 95641,
++    691960, 635013, 462420, 249336, 233866, -10498, 246412, -118354,
++    -151358, -41745, -779709, 469152, -416662, 653347, -552728, 671407,
++    -444225, -344249, -184366, -443472, 10570, -1133542, -69135, 131231,
++    69579, -14646, -60351, 66053, -78044, 193433, 283738, -386164,
++    -90436, -1006122, 872640, 981234, 176828, -153515, -201195, 206381,
++    291332, -198572, 502906, 143827, 338102, 45674, -306100, 531911,
++    517463, 124654, 228509, -410911, 177230, -301409, 166256, 360203,
++    1064110, 392921, -221587, -240213, 816101, -434173, -115474, -1299006,
++    435069, -124265, 198195, -238437, -204783, 224529, -25970, 13327,
++    198100, -304357, -498121, 291175, -521429, 62547, 122605, 159529,
++    189624, 215526, -466217, -768632, -113978, -192641, -119454, 94828,
++    -343562, 575625, -321163, -734491, 411163, 150111, 204555, -842282,
++    429103, 217262, -169493, 326414, -645246, 582659, -85139, -272160,
++    629828, -168021, 167789, 449062, 308139, 358687, -237982, 386376,
++    -297595, 611261, -475709, -642186, 221584, 285019, 481984, 139606,
++    536685, 10787, -1352, 379229, 330497, 180148, 420104, -588008,
++    77058, 120303, -324708, -60635, -196367, 100872, 111434, -65183,
++    217252, -151967, 566110, -536436, -209856, -538210, -51069, -154618,
++    -216954, 398446, 112853, -35632, -73205, 360235, -223023, 856760,
++    -391591, -249747, -21148, 201883, 271817, 505445, -450960, 242053,
++    -348225, -364764, 390048, 270306, -138827, 65446, 167007, 67234,
++    -345686, 118284, -606838, -306018, -571246, -409341, 136168, 273694,
++    139111, 429, -374695, -365890, 357693, -231630, 276533, -268229,
++    127768, -173108, 430656, 68404, -835990, 320118, 809894, 33806,
++    -236014, 364713, -127076, 298689, 36032, -339307, 7060, -804966,
++    -131446, -327191, 154584, -315780, 538786, 145092, -347816, 399501,
++    -308932, -530216, -141363, -797570, 253717, 431658, -47150, 433359,
++    239116, -658075, -415783, 432529, 277414, 263914, -239615, -516812,
++    502085, 101858, 276621, -233989, 84735, -371044, 117691, -395891,
++    223534, -188293, 151510, -323910, -89765, -433279, 164739, 88867,
++    339309, -259872, 93281, 175397, -71295, -384204, -261006, -316709,
++    -455021, -567605, -104514, -37634, 121982, 570211, 79806, -175024,
++    99068, -286889, 206820, -423327, 287252, -383685, 284101, 69927,
++    -235699, 99700, -458276, -376735, 572835, 192533, -462051, -325962,
++    -57879, 273180, -370337, 413696, -904888, 91515, 217601, 48243,
++    -400879, 319512, -570235, 135735, 182295, 109802, -961474, -1019959,
++    -51293, 446939, 576306, 185937, 405203, 506028, 207574, 726252,
++    -28693, -189047, -105169, 116274, 69379, -160287, 409521, -362507,
++    -165546, 165765, -330858, 74760, 268462, 602263, -292538, -452166,
++    29707, -135042, 83980, -276052, -162830, -553155, 187028, 199793,
++    -695997, 157266, -500170, -307948, 438639, 169634, 40620, -188399,
++    187011, -41760, 384519, -35693, 185410, -383258, -28543, -35702,
++    94469, -360826, 474334, 165617, -115659, -34710, -40878, 388587,
++    571247, 514150, 580674, 213572, -88464, -362183, -271801, -129984,
++    -163749, 77716, 161827, 504212, 451579, 168621, 192109, 185649,
++    -209963, 164447, 364516, 216106, -492779, -147662, 317994, 59195,
++    -232482, -559591, -276319, -49522, -903502, 91224, 91518, 92491,
++    596267, -443286, -137473, -532074, 143473, 136221, 401279, 367758,
++    221328, -563850, -400463, -415315, 288540, 638179, 165055, 523451,
++    -51956, 710888, 18135, -768846, 250700, 317845, -82783, -2525,
++    121032, -83037, 322448, -12762, -534907, 470384, 48119, -4091,
++    -182701, 67159, 192938, -312873, 143015, -180562, 29334, -71460,
++    182055, 123564, 118817, -348721, -342309, -412888, 307489, 39138,
++    111885, -344043, -378507, -359912, 146770, 196569, -120118, 3378,
++];
+diff --git a/codex-rs/hepta-agentd/src/objective_input_qwen_v5_replay_tests.rs b/codex-rs/hepta-agentd/src/objective_input_qwen_v5_replay_tests.rs
+new file mode 100644
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/objective_input_qwen_v5_replay_tests.rs
+@@ -0,0 +1,143 @@
++//! Closed, test-only replay of one recorded CPU forward. No request other than
++//! the original fixture is eligible. This driver never calls a model or tool.
++
++use super::*;
++use codex_hepta_neuron::SharedEncoderError;
++
++#[path = "objective_input_qwen_v5_data.rs"]
++mod recorded;
++
++fn recorded_request() -> SharedEncoderRequestV1 {
++    let decoded = decode_objective_function_v1(recorded::BODY).unwrap();
++    assert_eq!(decoded.canonical_bytes(), recorded::BODY);
++    assert_eq!(decoded.protocol_digest().to_string(), recorded::BODY_SHA256);
++    let values: Vec<i64> = recorded::BODY.iter().map(|byte| i64::from(*byte) << 16).collect();
++    assert_eq!(canonical_shared_encoder_input_digest_v1(&values).to_string(), recorded::INPUT);
++    SharedEncoderRequestV1 {
++        request_id: id(recorded::REQUEST),
++        generation: Generation::new(5).unwrap(),
++        encoder_digest: recorded::ENCODER.parse().unwrap(),
++        input_digest: recorded::INPUT.parse().unwrap(),
++        input_features_q24: values,
++    }
++}
++
++struct RecordedQwenV5 {
++    accepted: usize,
++}
++
++impl SharedEncoderDriver for RecordedQwenV5 {
++    fn encode(&mut self, request: &SharedEncoderRequestV1) -> Result<SharedEncoderOutputV1, SharedEncoderDriverError> {
++        if self.accepted != 0 || request != &recorded_request() {
++            return Err(SharedEncoderDriverError::Rejected);
++        }
++        let features = recorded::FEATURES.to_vec();
++        let feature_digest = canonical_shared_encoder_feature_digest_v1(&features);
++        if feature_digest.to_string() != recorded::FEATURE {
++            return Err(SharedEncoderDriverError::Rejected);
++        }
++        self.accepted += 1;
++        Ok(SharedEncoderOutputV1 {
++            request_id: request.request_id.clone(),
++            generation: request.generation,
++            encoder_digest: request.encoder_digest,
++            input_digest: request.input_digest,
++            feature_digest,
++            feature_vector_q24: features,
++        })
++    }
++}
++
++fn owner() -> SharedEncoderOwnerV1<RecordedQwenV5> {
++    let request = recorded_request();
++    SharedEncoderOwnerV1::new(request.encoder_digest, request.generation, RecordedQwenV5 { accepted: 0 }).unwrap()
++}
++
++#[test]
++fn objective_qwen_v5_one_recorded_vector_shared_by_two_cells() {
++    let request = recorded_request();
++    let cells = [id("v5.first"), id("v5.second")];
++    let mut encoder = owner();
++    let batch = encoder.encode_for_cells(&request, &cells).unwrap();
++    assert_eq!(batch.feature_vector_q24(), recorded::FEATURES.as_slice());
++    assert_eq!(batch.feature_digest().to_string(), recorded::FEATURE);
++    assert_eq!(batch.input_digest(), request.input_digest);
++    assert_eq!(batch.encoder_digest(), request.encoder_digest);
++    assert_eq!(batch.generation(), request.generation);
++    assert_eq!(batch.request_id(), &request.request_id);
++    assert_eq!(batch.cell_ids(), &cells);
++    let first = batch.features_for_cell(&cells[0]).unwrap();
++    let second = batch.features_for_cell(&cells[1]).unwrap();
++    assert!(std::ptr::eq(first, second));
++    assert!(batch.features_for_cell(&id("v5.other")).is_none());
++    assert!(matches!(encoder.encode_for_cells(&request, &cells), Err(SharedEncoderError::Driver(SharedEncoderDriverError::Rejected))));
++    assert_eq!(encoder.into_driver().accepted, 1);
++}
++
++#[test]
++fn objective_qwen_v5_refuses_rehashed_body_or_new_request_identity() {
++    let mut encoder = owner();
++    let cells = [id("v5.first")];
++    for change in ["rehash", "request", "encoder", "generation"] {
++        let mut request = recorded_request();
++        match change {
++            "rehash" => {
++                let body = std::str::from_utf8(recorded::BODY).unwrap().replace("fixture.clock", "fixture.other");
++                decode_objective_function_v1(body.as_bytes()).unwrap();
++                assert_ne!(body.as_bytes(), recorded::BODY);
++                request.input_features_q24 = body.bytes().map(|v| i64::from(v) << 16).collect();
++                request.input_digest = canonical_shared_encoder_input_digest_v1(&request.input_features_q24);
++            }
++            "request" => request.request_id = id("v5.another-request"),
++            "encoder" => request.encoder_digest = digest("v5.other-model"),
++            _ => request.generation = Generation::new(6).unwrap(),
++        }
++        let refusal = encoder.encode_for_cells(&request, &cells).unwrap_err();
++        match change {
++            "generation" => assert_eq!(refusal, SharedEncoderError::GenerationMismatch),
++            "encoder" => assert_eq!(refusal, SharedEncoderError::EncoderBindingMismatch),
++            _ => assert_eq!(refusal, SharedEncoderError::Driver(SharedEncoderDriverError::Rejected)),
++        }
++    }
++    assert_eq!(encoder.into_driver().accepted, 0);
++}
++
++#[tokio::test]
++async fn objective_qwen_v5_refuses_distinct_authorized_authbus_fixture() {
++    // Only the repository's fixed synthetic capture. No caller-supplied text,
++    // stored user data, signing material or live provider is accepted here.
++    let fixture = FeatureFixture::new(0).await;
++    let observed = fixture.replay.read_observation(&fixture.store).await.unwrap();
++    let record = observed.record();
++    assert_eq!(record.snapshot.run_id, id("run.capture.1"));
++    let body = &record.objective_function_v1_bytes;
++    let decoded = decode_objective_function_v1(body).unwrap();
++    assert_eq!(decoded.protocol_digest(), record.objective_function_v1_digest);
++    assert_eq!(decoded.canonical_bytes(), body);
++    assert_ne!(body.as_slice(), recorded::BODY);
++    assert!(body.len() <= 4096);
++    let mut profile = json_profile();
++    let mut encoder = owner();
++    profile.encoder_generation = encoder.generation();
++    profile.encoder_digest = encoder.encoder_digest();
++    profile.output_width = 1024;
++    let mut request = json_request(&fixture);
++    request.request_id = id(recorded::REQUEST);
++    assert!(matches!(
++        fixture.replay.encode_json_body_for_cells(&fixture.store, request, &profile, &mut encoder).await,
++        Err(ObjectiveJsonFeatureErrorV1::Encoder(SharedEncoderError::Driver(SharedEncoderDriverError::Rejected)))
++    ));
++    assert_eq!(encoder.into_driver().accepted, 0);
++    let current = fixture.replay.read_observation(&fixture.store).await.unwrap();
++    assert_eq!(current.observation_digest(), observed.observation_digest());
++    let receipt = json!({
++        "profile": "fixed-repository-authbus-fixture-only",
++        "protocol_digest": decoded.protocol_digest().to_string(),
++        "semantic_digest": record.snapshot.objective_digest.to_string(),
++        "observation_digest": observed.observation_digest().to_string(),
++        "binding_digest": fixture.replay.binding_digest().to_string(),
++        "body": std::str::from_utf8(body).unwrap(),
++    });
++    println!("QWEN_FIXED_AUTHBUS_INPUT={receipt}");
++    fixture.finish().await;
++}

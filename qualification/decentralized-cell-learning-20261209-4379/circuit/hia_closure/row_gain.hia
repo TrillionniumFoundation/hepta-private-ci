@@ -1,0 +1,20 @@
+hia-asm.v1 hepta.hia.program.v6 cell_common_gain_row
+exports(row_gain)
+fn row_gain(a:u32,b:u32,row:u8) -> (u8) effects() entry(entry)
+block entry(a:u32,b:u32,row:u8)
+  a64:u64 = int.cast(a) {"mode":"wrap"}
+  b64:u64 = int.cast(b) {"mode":"wrap"}
+  twice_a:u64 = int.add.wrap(a64,a64)
+  total:u64 = int.add.wrap(twice_a,b64)
+  zero:u8 = const() {"value":0}
+  one:u8 = const() {"value":1}
+  bound0:u64 = const() {"value":12}
+  bound1:u64 = const() {"value":6}
+  first:bool = compare.eq(row,zero)
+  valid_row:bool = compare.le(row,one)
+  bound:u64 = select(first,bound0,bound1)
+  within:bool = compare.le(total,bound)
+  accepted:bool = bool.and(valid_row,within)
+  result:u8 = select(accepted,one,zero)
+  ret(result)
+end

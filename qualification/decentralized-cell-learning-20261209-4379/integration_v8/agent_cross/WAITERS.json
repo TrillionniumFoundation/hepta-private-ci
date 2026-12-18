@@ -1,0 +1,231 @@
+{
+ "L_first": {
+  "by_host": {
+   "L": {
+    "completed": 3,
+    "credited": 1,
+    "failures": 0,
+    "requests": 3
+   },
+   "O": {
+    "completed": 3,
+    "credited": 0,
+    "failures": 0,
+    "requests": 3
+   }
+  },
+  "cancelled": 0,
+  "credited": 1,
+  "physical": 1,
+  "producer": "L",
+  "remaining_proposals": 6
+ },
+ "L_no_consent": {
+  "credited": 0,
+  "events": [
+   "pre",
+   "model",
+   "proposal",
+   "pause",
+   "approve",
+   "dispatch",
+   "tool",
+   "returned"
+  ],
+  "proposals": 0
+ },
+ "L_rejected": {
+  "credited": 0,
+  "events": [
+   "pre",
+   "model",
+   "proposal",
+   "pause",
+   "reject",
+   "sealed"
+  ],
+  "proposals": 1
+ },
+ "L_wrong_target": {
+  "credited": 0,
+  "events": [
+   "pre",
+   "model",
+   "proposal",
+   "pause",
+   "approve",
+   "dispatch",
+   "tool",
+   "returned",
+   "sealed"
+  ],
+  "proposals": 1
+ },
+ "O_no_consent": {
+  "credited": 0,
+  "events": [
+   "pre",
+   "model",
+   "proposal",
+   "pause",
+   "approve",
+   "dispatch",
+   "tool",
+   "returned"
+  ],
+  "proposals": 0
+ },
+ "O_rejected": {
+  "credited": 0,
+  "events": [
+   "pre",
+   "model",
+   "proposal",
+   "pause",
+   "reject",
+   "sealed"
+  ],
+  "proposals": 1
+ },
+ "O_wrong_target": {
+  "credited": 0,
+  "events": [
+   "pre",
+   "model",
+   "proposal",
+   "pause",
+   "approve",
+   "dispatch",
+   "tool",
+   "returned",
+   "sealed"
+  ],
+  "proposals": 1
+ },
+ "both_fail": {
+  "by_host": {
+   "L": {
+    "completed": 0,
+    "credited": 0,
+    "failures": 3,
+    "requests": 3
+   },
+   "O": {
+    "completed": 0,
+    "credited": 0,
+    "failures": 3,
+    "requests": 3
+   }
+  },
+  "cancelled": 0,
+  "credited": 0,
+  "physical": 1,
+  "producer": "O",
+  "remaining_proposals": 6
+ },
+ "follower_cancelled": {
+  "by_host": {
+   "L": {
+    "completed": 3,
+    "credited": 0,
+    "failures": 0,
+    "requests": 3
+   },
+   "O": {
+    "completed": 2,
+    "credited": 1,
+    "failures": 0,
+    "requests": 3
+   }
+  },
+  "cancelled": 1,
+  "credited": 1,
+  "physical": 1,
+  "producer": "O",
+  "remaining_proposals": 5
+ },
+ "follower_withdrawn": {
+  "by_host": {
+   "L": {
+    "completed": 3,
+    "credited": 0,
+    "failures": 0,
+    "requests": 3
+   },
+   "O": {
+    "completed": 3,
+    "credited": 1,
+    "failures": 0,
+    "requests": 3
+   }
+  },
+  "cancelled": 0,
+  "credited": 1,
+  "physical": 1,
+  "producer": "O",
+  "remaining_proposals": 5
+ },
+ "producer_misreport": {
+  "by_host": {
+   "L": {
+    "completed": 3,
+    "credited": 0,
+    "failures": 0,
+    "requests": 3
+   },
+   "O": {
+    "completed": 3,
+    "credited": 0,
+    "failures": 0,
+    "requests": 3
+   }
+  },
+  "cancelled": 0,
+  "credited": 0,
+  "physical": 1,
+  "producer": "O",
+  "remaining_proposals": 6
+ },
+ "producer_withdrawn": {
+  "by_host": {
+   "L": {
+    "completed": 3,
+    "credited": 0,
+    "failures": 0,
+    "requests": 3
+   },
+   "O": {
+    "completed": 3,
+    "credited": 0,
+    "failures": 0,
+    "requests": 3
+   }
+  },
+  "cancelled": 0,
+  "credited": 0,
+  "physical": 1,
+  "producer": "O",
+  "remaining_proposals": 5
+ },
+ "retry_new_attempt": {
+  "by_host": {
+   "L": {
+    "completed": 3,
+    "credited": 0,
+    "failures": 0,
+    "requests": 3
+   },
+   "O": {
+    "completed": 3,
+    "credited": 1,
+    "failures": 0,
+    "requests": 3
+   }
+  },
+  "cancelled": 0,
+  "credited": 1,
+  "physical": 1,
+  "producer": "O",
+  "remaining_proposals": 6
+ }
+}

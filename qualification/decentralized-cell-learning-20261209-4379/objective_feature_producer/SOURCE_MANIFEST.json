@@ -1,0 +1,119 @@
+{
+  "schema": "hepta.objective-feature-source-qualification.v1",
+  "base_commit": "3ffe1e370c2759322f6598b1221e11e7521f4c8e",
+  "requires_prior_episode_source_tree": "cd52b108abc962205cb9483c513a626b86df313a",
+  "final_source_tree": "e506bc53c5b44b7083be2cbd41b105b301c6cfda",
+  "review_stages": [
+    {
+      "name": "01_owner_feature_witness",
+      "before_tree": "cd52b108abc962205cb9483c513a626b86df313a",
+      "after_tree": "9a23006144e8ccbda992f0ac3d1f84a74d3213bf",
+      "changed_lines": 276,
+      "patch_sha256": "2a096fff6533fb49f44449f41c7f204c302f83808adf3bd5edabb8bfdb84d5cc",
+      "numstat": "5\t0\tcodex-rs/hepta-agentd/src/lib.rs\n263\t0\tcodex-rs/hepta-agentd/src/objective_input_features.rs\n8\t0\tcodex-rs/hepta-agentd/src/objective_input_replay.rs\n"
+    },
+    {
+      "name": "02_feature_contract_controls",
+      "before_tree": "9a23006144e8ccbda992f0ac3d1f84a74d3213bf",
+      "after_tree": "e4436d0d9c308ff35987e335ee6d92fb1d909a1e",
+      "changed_lines": 401,
+      "patch_sha256": "2cc1474462a24d47b123e9cce040b65f88b2726300704f858b10d03bac50ee50",
+      "numstat": "398\t0\tcodex-rs/hepta-agentd/src/objective_input_features_tests.rs\n3\t0\tcodex-rs/hepta-agentd/src/objective_input_replay_tests.rs\n"
+    },
+    {
+      "name": "03_signed_episode_source_join",
+      "before_tree": "e4436d0d9c308ff35987e335ee6d92fb1d909a1e",
+      "after_tree": "e506bc53c5b44b7083be2cbd41b105b301c6cfda",
+      "changed_lines": 641,
+      "patch_sha256": "e322442a38f52c8d13ec2c299b533ca0f0ffbc1435723df09d3071f0ecd7e3b2",
+      "numstat": "2\t0\tcodex-rs/hepta-agentd/src/lib.rs\n136\t0\tcodex-rs/hepta-agentd/src/objective_input_episode.rs\n243\t0\tcodex-rs/hepta-agentd/src/objective_input_episode_test_support.rs\n250\t0\tcodex-rs/hepta-agentd/src/objective_input_episode_tests.rs\n5\t0\tcodex-rs/hepta-agentd/src/objective_input_features.rs\n3\t0\tcodex-rs/hepta-agentd/src/objective_input_features_tests.rs\n2\t0\tcodex-rs/hepta-agentd/src/objective_input_replay.rs\n"
+    }
+  ],
+  "complete_patch_sha256": "059c13b59a2e91a1755b7a46f89fcca83a2b095373868fdf86f8917bcf2d2ae2",
+  "staged_and_complete_apply_to_same_tree": true,
+  "files": [
+    {
+      "path": "codex-rs/hepta-agentd/src/objective_input_features.rs",
+      "pretest_sha256": "12651b2c5feb88b29fe66584781b84b83e481804833ee788a993cb32a8f2ed23",
+      "postfix_sha256": "12651b2c5feb88b29fe66584781b84b83e481804833ee788a993cb32a8f2ed23",
+      "sha256": "2af8b077148c6be848a00c6820f6d97c691ab8975c0773eb2b59bb89038dd2b4",
+      "bytes": 11187,
+      "lines": 268
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/objective_input_features_tests.rs",
+      "pretest_sha256": "0dbf565f4077e784bd345f8991ee8b8715d2b259da37aeff774559d403dcfbc2",
+      "postfix_sha256": "0dbf565f4077e784bd345f8991ee8b8715d2b259da37aeff774559d403dcfbc2",
+      "sha256": "3081a39c82c8aa094e0c2158f9d5e480cee5c001fa9b8547a820a7d584e686d5",
+      "bytes": 14275,
+      "lines": 401
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/objective_input_replay.rs",
+      "pretest_sha256": "98fdcff8b1379da6eb992fb805d58ea493481b8e32e5068e7c39ce5f525e585e",
+      "postfix_sha256": "98fdcff8b1379da6eb992fb805d58ea493481b8e32e5068e7c39ce5f525e585e",
+      "sha256": "98fdcff8b1379da6eb992fb805d58ea493481b8e32e5068e7c39ce5f525e585e",
+      "bytes": 14051,
+      "lines": 377
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/objective_input_replay_tests.rs",
+      "pretest_sha256": "827837f6777d312d0ea9096a80db7e5fd2f052db3056e320fbd5bf07c13c57a2",
+      "postfix_sha256": "827837f6777d312d0ea9096a80db7e5fd2f052db3056e320fbd5bf07c13c57a2",
+      "sha256": "827837f6777d312d0ea9096a80db7e5fd2f052db3056e320fbd5bf07c13c57a2",
+      "bytes": 17229,
+      "lines": 438
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "pretest_sha256": "d0259b14ab11f286a9a87ed51e451a737a495f400aab6c300c047da0542dde86",
+      "postfix_sha256": "d0259b14ab11f286a9a87ed51e451a737a495f400aab6c300c047da0542dde86",
+      "sha256": "d0259b14ab11f286a9a87ed51e451a737a495f400aab6c300c047da0542dde86",
+      "bytes": 16649,
+      "lines": 320
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/objective_input_episode.rs",
+      "pretest_sha256": "3e7be209b13c6bfaabd8099be435bf8885eeb784d6ffed38b2415d1cc391f884",
+      "postfix_sha256": "3e7be209b13c6bfaabd8099be435bf8885eeb784d6ffed38b2415d1cc391f884",
+      "sha256": "a2b998e8935c82156f3ec74db8ecdd94c8d35197e11aa3f5f812ddc13433fbba",
+      "bytes": 5538,
+      "lines": 136
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/objective_input_episode_tests.rs",
+      "pretest_sha256": "ee14003d7b0987e06bdb5e4af599e6d10001bbd70b6e81851143d143044c1c65",
+      "postfix_sha256": "ee14003d7b0987e06bdb5e4af599e6d10001bbd70b6e81851143d143044c1c65",
+      "sha256": "46f4e8fd0930a6c9b9b6d7a8a4566fd3242fd5f5d23178a20ae3d41d1b9ea918",
+      "bytes": 8023,
+      "lines": 250
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/objective_input_episode_test_support.rs",
+      "pretest_sha256": "b35d288c7b7baa85d637cf966bfa85a1bdcdafbd631f9bcf055cc15d80805fe7",
+      "postfix_sha256": "b35d288c7b7baa85d637cf966bfa85a1bdcdafbd631f9bcf055cc15d80805fe7",
+      "sha256": "83e3acb100c4213d8f7e53b8b74664c0c6c2b8f490b7a5b462e1b88700614f2d",
+      "bytes": 10001,
+      "lines": 243
+    }
+  ],
+  "formatter_context": [
+    {
+      "path": "codex-rs/Cargo.toml",
+      "bytes": 23462,
+      "sha256": "f3a73c039bd5eabb86e4bd8cb526f06e196ba4d55aaed6f226522e6b825d8876",
+      "role": "exact baseline formatter ownership context; not a standalone workspace"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/Cargo.toml",
+      "bytes": 4764,
+      "sha256": "1c28135ab6f032e422c83be5be66b5ab4d51ca22bca931e95f576813f70907e0",
+      "role": "exact baseline formatter ownership context; not a standalone workspace"
+    }
+  ],
+  "tests_after_fix_or_fmt": false,
+  "all_eight_pretest_equal_postfix": true,
+  "actual_new_tests_passed": 9,
+  "learned_encoder_used": false,
+  "new_user_episodes": 0
+}

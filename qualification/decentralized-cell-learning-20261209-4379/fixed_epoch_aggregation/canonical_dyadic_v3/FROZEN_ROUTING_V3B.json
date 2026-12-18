@@ -1,0 +1,39 @@
+{
+  "schema": "hepta.hcsn.dyadic-v3.provider-routing.v1",
+  "input_commit": "be090453913e066dcc9a24ef8d529f2de83f31e0",
+  "integer_oracle_commit": "ed19a7cf31b81c814d02f08e22bbde87389b2a62",
+  "input_sha256": "0a4e9410af0d083d3ccd6349123386c3a3bfadaee7247a6b5f02591221d6ba59",
+  "wrapper_sha256": "fb17ff2c3eb5fdd74a4a3ac495eab9e2ad06659e96f2e1eb36769bd9b6744838",
+  "wrapper_bytes": 62108,
+  "prior_request_id": "hepta-hcsn-epoch-dyadic-4379-v3",
+  "prior_observation": "sunfo: first process invalid relative executable; absolute plan NO_READY_ACCOUNT/ACCOUNT_OR_REQUEST_BUSY; inspect REQUEST_NOT_FOUND; follow-up active_runtime_count=1. No binding or submission.",
+  "prior_executions": 0,
+  "planned_dispatch": {
+    "provider": "colab",
+    "account": "tomas",
+    "accelerator": "cpu",
+    "request_id": "hepta-hcsn-epoch-dyadic-4379-v3b",
+    "command": [
+      "/home/qian-qi/.local/bin/hepta-compute",
+      "plan",
+      "--provider",
+      "colab",
+      "--account",
+      "tomas",
+      "--accelerator",
+      "cpu",
+      "--timeout",
+      "300",
+      "--json",
+      "--request-id",
+      "hepta-hcsn-epoch-dyadic-4379-v3b",
+      "--source",
+      "/home/qian-qi/HeptaRuntimeTasks/hcsn-fixed-epoch-dyadic-cloud-4379-v3/cloud_entry.py",
+      "--artifact",
+      "hcsn_dyadic_evidence.tar.xz"
+    ],
+    "allowed_effects": "only one managed execution if plan succeeds normally; no binding to an active runtime, no resource override",
+    "evidence": "08:09:27Z tomas ready=true, blockers=[], active_runtime_count=0; final authorization remains managed plan admission"
+  },
+  "change": "Routing only. No change of input bytes, model, cost ceilings or qualification gates."
+}
