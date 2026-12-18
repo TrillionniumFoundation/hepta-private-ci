@@ -1,0 +1,38 @@
+--- execution_preparation_v1/launcher.py
++++ execution_preparation_v2/launcher.py
+@@ -1,4 +1,4 @@
+-"""One source-pinned real continuation run followed by one independent file audit."""
++"""Separate version2 execution after a confirmed future fence; original history stays unknown."""
+ from datetime import datetime, timezone
+ import hashlib
+ import importlib.metadata
+@@ -27,6 +27,9 @@
+     "owner.py": "d996e5914e52bc479d8919493af649fc98f085d6",
+     "adapter.py": "ff0e8f60935725ca91ce0b90fe6e1684cdcfc599",
+ }
++
++
++PRIOR_FENCE = {"job_id":"1a2891228ac-774e-53cd","request_digest":"a258caabd295d9d1f04e74799a738e5960a7de43298be52b05ca486c18b7a734","fence_sha256":"4ca2c22d5f210b75e46eac1960c5e4f734dfcb78a6adaba2d764618bdb4de9bd","fence_receipt_git_blob":"bfef80951711c75171ea77e88fef712287f30588","fence_evidence_commit":"1d98edfb13a03b9225cd5ba71f835ac711f9787f","state":"retired_unobserved","historical_execution_outcome":"unknown","future_original_launch_fenced":True,"current_process_quiescence_verified":False,"business_effects_reverted":False,"original_request_must_not_be_replayed":True}
+ 
+ 
+ def identity(data):
+@@ -60,7 +63,7 @@
+         raise ValueError("Frozen source content differs: " + name)
+     sources[name] = value.encode()
+ protocol = json.loads(sources["PROTOCOL.json"])
+-destination = ASSET.parent / ("ndu-real-continuation-" + COMMIT[:8] + "-81f0-v1")
++destination = ASSET.parent / ("ndu-real-continuation-" + COMMIT[:8] + "-81f0-v2")
+ destination.mkdir(exist_ok=False)
+ directory, output = destination / "sources", destination / "results"
+ directory.mkdir()
+@@ -74,7 +77,9 @@
+ start = {"schema": "muni-continuation-outer-v1", "created_utc": datetime.now(timezone.utc).isoformat(),
+          "source_commit": COMMIT, "launcher_git_blob": LAUNCHER, "source_input_sha256": hashlib.sha256(raw).hexdigest(),
+          "source_files": source_binding, "science_argv": science_argv, "audit_argv": audit_argv,
+-         "destination": str(destination), "resources": protocol["runtime"], "science_dispatched": False}
++         "destination": str(destination), "resources": protocol["runtime"], "science_dispatched": False,
++         "execution_version": 2, "prior_fence": PRIOR_FENCE,
++         "relationship_to_original": "Separate new execution; original historical outcome and business effects remain unknown."}
+ write_new(destination / "START.json", start)
+ started, current, fatal = time.monotonic(), None, None
+ phases, equal_before, equal_after, reference_before, reference_after, source_after = {}, {}, {}, {}, {}, {}

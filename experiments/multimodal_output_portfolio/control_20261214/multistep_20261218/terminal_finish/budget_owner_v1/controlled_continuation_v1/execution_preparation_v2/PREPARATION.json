@@ -1,0 +1,58 @@
+{
+  "schema": "muni-continuation-separate-execution-preparation-v2",
+  "created_utc": "2026-12-18T12:17:38.129245+00:00",
+  "source_commit": "3f3d8dc54d84d20ca6395e4d7c3d6cd887e95db6",
+  "status": "Prepared only; version2 is not dispatched.",
+  "original_fenced_identity": {
+    "job_id": "1a2891228ac-774e-53cd",
+    "request_digest": "a258caabd295d9d1f04e74799a738e5960a7de43298be52b05ca486c18b7a734",
+    "fence_sha256": "4ca2c22d5f210b75e46eac1960c5e4f734dfcb78a6adaba2d764618bdb4de9bd",
+    "fence_receipt_git_blob": "bfef80951711c75171ea77e88fef712287f30588",
+    "fence_evidence_commit": "1d98edfb13a03b9225cd5ba71f835ac711f9787f",
+    "state": "retired_unobserved",
+    "historical_execution_outcome": "unknown",
+    "future_original_launch_fenced": true,
+    "current_process_quiescence_verified": false,
+    "business_effects_reverted": false,
+    "original_request_must_not_be_replayed": true
+  },
+  "historical_outcome": "Unknown; no claim of no previous science, quiescence or reverted effects.",
+  "relationship": "Separate new execution after confirmed immutable future fence; never replay original request.",
+  "launcher": {
+    "bytes": 10862,
+    "git_blob": "9883eba168be6c6966e4fd7da2095608f80b6237",
+    "sha256": "5bcde12b87017f4f529a1d08ea629cc45d95e118480dba717c2a07be75af4af1"
+  },
+  "request_file": {
+    "bytes": 76859,
+    "git_blob": "05fc9f05f7000884d7df959ccce3607b9371ed76",
+    "sha256": "9eb97a1f495b1eb0f822ba35d943c73800f898c85ebea8811d7a4e175191776e"
+  },
+  "request_input_bytes": 60055,
+  "request_input_sha256": "1c627c953c21c61b4bf4a9b9c535042c81cfa90660720c18b566a04ba6e8d234",
+  "seven_source_input_bytes_unchanged": true,
+  "only_changed_request_fields": [
+    "args[2] (launcher)",
+    "args[4] (launcher Git blob)",
+    "idempotency_key"
+  ],
+  "management_differences": [
+    "Destination suffix changes from -81f0-v1 to -81f0-v2",
+    "START/SOURCE_BINDING explicitly retain the original confirmed future fence and unknown history",
+    "Docstring records a separate version2 execution"
+  ],
+  "idempotency_key": "ndu81f0-real-continuation-3f3d8dc5-v2",
+  "host": "desktop",
+  "executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/venv/bin/python",
+  "destination": "/home/qian-qi/HeptaRuntimeTasks/ndu-real-continuation-3f3d8dc5-81f0-v2",
+  "resources": {
+    "timeout_seconds": 300,
+    "memory_max_bytes": 4294967296,
+    "cpu_quota_percent": 100,
+    "nice": 5
+  },
+  "native_request_digest": null,
+  "native_job_id": null,
+  "native_start_issued": false,
+  "phase_policy": "Same frozen science and conditional standalone audit once; all raw output and NPZ/ledger artifacts retained. No automatic replay."
+}
