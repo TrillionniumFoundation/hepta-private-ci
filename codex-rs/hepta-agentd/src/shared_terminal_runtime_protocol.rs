@@ -35,6 +35,9 @@ use crate::SharedTerminalTrainingAttemptV1;
 use crate::SharedTerminalProcessTrainingAttemptV2;
 use crate::SharedTerminalProcessTrainingRequestV2;
 use crate::SignedDecisionReplayBindingV1;
+use crate::TerminalTableUpdateAttemptV2;
+use crate::TerminalTableUpdateCandidateV2;
+use crate::TerminalTableUpdateRequestV2;
 
 /// Native typed values, not a public wire protocol. Signatures and open files
 /// must be supplied by the already authorized owner composition.
@@ -95,6 +98,11 @@ pub enum SharedTerminalRuntimeRequestV1 {
     },
     /// Linux reported-process memory basis; V1 working bytes remain unobserved.
     TrainBoundProcessObservedV2(Box<SharedTerminalProcessTrainingRequestV2>),
+    TrainTerminalTableV2(Box<TerminalTableUpdateRequestV2>),
+    PublishTerminalTableV2 {
+        candidate: Box<TerminalTableUpdateCandidateV2>,
+        request: Box<LearningArtifactPublishRequestV1>,
+    },
     Publish {
         candidate: Box<SharedTerminalCandidateV1>,
         request: Box<LearningArtifactPublishRequestV1>,
@@ -131,6 +139,7 @@ pub enum SharedTerminalRuntimeReplyV1 {
     Candidate(Box<SharedTerminalCandidateV1>),
     TrainingAttempt(Box<SharedTerminalTrainingAttemptV1>),
     ProcessTrainingAttemptV2(Box<SharedTerminalProcessTrainingAttemptV2>),
+    TerminalTableUpdateV2(Box<TerminalTableUpdateAttemptV2>),
     Publication(Box<PublishedSharedTerminalCandidateV1>),
     Loaded(SharedTerminalRuntimeModelV1),
     Prediction(TabularOperatorPredictionV1),
@@ -175,6 +184,12 @@ pub enum SharedTerminalRuntimeErrorV1 {
     ObservedTrainingAdmissionChanged(Box<SharedTerminalTrainingAttemptV1>),
     #[error("agentd admission changed after process-observed training; no candidate is returned")]
     ProcessTrainingAdmissionChangedV2(Box<SharedTerminalProcessTrainingAttemptV2>),
+    #[error("agentd admission changed after terminal table update")]
+    TerminalTableAdmissionChangedV2(Box<TerminalTableUpdateAttemptV2>),
+    #[error("terminal table publication already acknowledged; current operation failed: {source}")]
+    TerminalTablePublicationAcknowledgedV2 {
+        receipt: Box<ArtifactPublicationReceiptV1>, source: Box<SharedTerminalRuntimeErrorV1>,
+    },
     #[error("agentd admission changed after terminal operation")]
     AdmissionChanged {
         recovery: Option<Box<SharedTerminalRuntimeRecoveryV1>>,
@@ -185,6 +200,8 @@ impl SharedTerminalRuntimeErrorV1 {
     pub fn recovery(&self) -> Option<SharedTerminalRuntimeRecoveryV1> {
         match self {
             Self::AdmissionChanged { recovery } => recovery.as_deref().cloned(),
+            Self::TerminalTablePublicationAcknowledgedV2 { receipt, .. } =>
+                Some(SharedTerminalRuntimeRecoveryV1::PublicationAcknowledged((**receipt).clone())),
             Self::Cell(error) => error
                 .acknowledged_publication_receipt()
                 .cloned()
@@ -199,6 +216,7 @@ impl SharedTerminalRuntimeErrorV1 {
             ),
             Self::ObservedTrainingAdmissionChanged(_)
             | Self::ProcessTrainingAdmissionChangedV2(_)
+            | Self::TerminalTableAdmissionChangedV2(_)
             | Self::CaptureRefused(_)
             | Self::Busy
             | Self::ModelCapacity
@@ -283,6 +301,10 @@ impl SharedTerminalRuntimeHandleV1 {
         {
             return Err(SharedTerminalRuntimeErrorV1::Binding("process-observed training bounds"));
         }
+        if let SharedTerminalRuntimeRequestV1::TrainTerminalTableV2(request) = &request
+            && (!(1..=4096).contains(&request.source_bindings.len())
+                || !(1..=128).contains(&request.profile.action_ids.len()))
+        { return Err(SharedTerminalRuntimeErrorV1::Binding("terminal update request bounds")); }
         let (response, receive) = oneshot::channel();
         self.sender
             .try_send(Command { request, response })

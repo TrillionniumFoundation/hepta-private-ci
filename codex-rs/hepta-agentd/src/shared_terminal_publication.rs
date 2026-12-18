@@ -232,6 +232,18 @@ impl PublishedTerminalArtifactV1 {
 }
 
 impl LoadedPublishedTerminalV1 {
+    pub(crate) fn require_current_for_update(
+        &mut self, current: VerifiedCurrentRegistryViewV1, now: u64,
+    ) -> Result<Digest32, SharedTerminalPublicationErrorV1> {
+        let mut cache = self.cache.take().ok_or(PinnedCandidateLoadError::Unavailable)?;
+        if current.trust_digest() != self.trust_digest
+            || validate_artifact_manifest_v2(self.manifest.manifest.clone(), now)? != self.manifest
+        { return Err(SharedTerminalPublicationErrorV1::Binding("current update base")); }
+        cache.with_current(current, |_| ())?;
+        self.cache = Some(cache);
+        Ok(self.manifest.manifest_digest)
+    }
+
     pub(crate) fn close(&mut self) {
         self.cache = None;
     }

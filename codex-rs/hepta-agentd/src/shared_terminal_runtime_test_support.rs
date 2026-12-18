@@ -105,6 +105,10 @@ pub(crate) struct Fixture {
 
 impl Fixture {
     pub async fn new(mode: WitnessMode) -> Self {
+        Self::new_with_parameter_scope(mode, "native.terminal".into()).await
+    }
+
+    pub async fn new_with_parameter_scope(mode: WitnessMode, parameter_scope: String) -> Self {
         let root = tempfile::tempdir().expect("temporary root");
         let canonical = root.path().canonicalize().expect("canonical root");
         let fleet_path = canonical.join("fleet");
@@ -180,7 +184,7 @@ impl Fixture {
                 agent_id.clone(),
                 codex_hepta_memory::workspace_binding_digest(&identity.workspace),
             ),
-            "native.terminal".into(),
+            parameter_scope,
             agent_id,
         )
         .expect("Replay host");

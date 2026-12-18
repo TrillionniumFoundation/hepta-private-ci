@@ -47,7 +47,7 @@ impl SharedTerminalProcessBudgetV2 {
         self.maximum_reported_process_peak_bytes
     }
 
-    fn admit(
+    pub(super) fn admit(
         self,
         before: &Result<ProcessMemorySampleV2, ProcessMemoryObservationErrorV2>,
         after: &Result<ProcessMemorySampleV2, ProcessMemoryObservationErrorV2>,
@@ -99,7 +99,7 @@ impl ProcessMemorySampleV2 {
     pub fn raw_status(&self) -> &[u8] { &self.raw_status }
     pub fn status_digest(&self) -> Digest32 { self.status_digest }
 
-    fn observe() -> Result<Self, ProcessMemoryObservationErrorV2> {
+    pub(super) fn observe() -> Result<Self, ProcessMemoryObservationErrorV2> {
         if !cfg!(target_os = "linux") {
             return Err(ProcessMemoryObservationErrorV2::UnsupportedPlatform);
         }
@@ -157,6 +157,16 @@ pub struct SharedTerminalProcessWorkV2 {
 }
 
 impl SharedTerminalProcessWorkV2 {
+    pub(super) fn finish(
+        budget: SharedTerminalProcessBudgetV2,
+        before: Result<ProcessMemorySampleV2, ProcessMemoryObservationErrorV2>,
+        after: Result<ProcessMemorySampleV2, ProcessMemoryObservationErrorV2>,
+        started: Instant,
+    ) -> Self {
+        let memory_admission = budget.admit(&before, &after);
+        Self { budget, before, after, memory_admission, observed_elapsed: started.elapsed() }
+    }
+
     pub fn basis(&self) -> &'static str { "linux-proc-self-status-reported-process-hwm.v2" }
     pub fn budget(&self) -> SharedTerminalProcessBudgetV2 { self.budget }
     pub fn before(&self) -> &Result<ProcessMemorySampleV2, ProcessMemoryObservationErrorV2> { &self.before }

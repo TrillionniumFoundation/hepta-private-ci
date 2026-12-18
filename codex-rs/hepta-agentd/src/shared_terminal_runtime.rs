@@ -30,6 +30,11 @@ mod pen;
 mod observed;
 #[path = "shared_terminal_process_memory.rs"]
 mod process_memory;
+#[path = "shared_terminal_table_update_runtime.rs"]
+mod table_update;
+pub use table_update::TerminalTableUpdateAttemptV2;
+pub use table_update::TerminalTableUpdateErrorV2;
+pub use table_update::TerminalTableUpdateRequestV2;
 pub use process_memory::ProcessMemoryObservationErrorV2;
 pub use process_memory::ProcessMemoryRefusalV2;
 pub use process_memory::ProcessMemorySampleV2;
@@ -400,6 +405,12 @@ impl SharedTerminalRuntimeOwnerV1 {
             }
             Request::TrainBoundProcessObservedV2(request) => {
                 self.train_bound_process_observed_v2(*request, state, cancellation).await
+            }
+            Request::TrainTerminalTableV2(request) => {
+                self.train_terminal_table_update_v2(*request, state, cancellation).await
+            }
+            Request::PublishTerminalTableV2 { candidate, request } => {
+                self.publish_terminal_table_update_v2(*candidate, *request, state, cancellation).await?
             }
             Request::Publish { candidate, request } => Reply::Publication(Box::new(
                 self.replay

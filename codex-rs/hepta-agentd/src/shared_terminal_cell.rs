@@ -42,6 +42,12 @@ use crate::shared_terminal_clock::SharedTerminalClockV1;
 mod bound_training;
 #[path = "shared_terminal_observed_training.rs"]
 mod observed_training;
+#[path = "shared_terminal_table_update.rs"]
+mod table_update;
+pub(crate) use table_update::TerminalTableBaseV2;
+pub use table_update::TerminalTableUpdateBindingV2;
+pub use table_update::TerminalTableUpdateCandidateV2;
+pub use table_update::terminal_table_full_mean_scope_v2;
 pub use observed_training::SharedTerminalTrainingAttemptV1;
 use crate::shared_terminal_publication::LoadedPublishedTerminalV1;
 use crate::shared_terminal_publication::PreparedTerminalPublicationV1;

@@ -51,10 +51,13 @@ use super::support::id;
 mod observed;
 #[path = "shared_terminal_runtime_process_memory_tests.rs"]
 mod process_memory;
+#[path = "shared_terminal_table_update_tests.rs"]
+mod table_update;
 
 #[tokio::test]
 async fn native_original_sink_to_bound_training_publication_load_and_current_use() {
-    let mut fixture = Fixture::new(WitnessMode::Writable).await;
+    let scope = crate::terminal_table_full_mean_scope_v2(&id("native-qualified-state"), &[id("read"), id("abstain")]).unwrap();
+    let mut fixture = Fixture::new_with_parameter_scope(WitnessMode::Writable, scope.clone()).await;
     fixture.state.mark_app_server_ready().expect("ready");
     let task = fixture.start();
     let access = CognitiveAccess::agent_private(fixture.source.owner_agent_id().clone());
@@ -101,7 +104,7 @@ async fn native_original_sink_to_bound_training_publication_load_and_current_use
             codex_hepta_memory::workspace_binding_digest(&fixture.identity.workspace),
         ),
         purpose: SharedExperiencePurposeV1::Replay {
-            parameter_scope: "native.terminal".into(),
+            parameter_scope: scope,
             artifact_consumer: fixture.identity.agent_id.clone(),
         },
         expires_at_unix_seconds: seconds + 3_600,
@@ -321,6 +324,7 @@ async fn native_original_sink_to_bound_training_publication_load_and_current_use
         prediction.authority,
         codex_hepta_types::AuthorityPosture::DENY_ALL
     );
+    let update_retry = table_update::exercise(&fixture, &model, &profile, &bindings, &request).await;
     let mut other = Fixture::new(WitnessMode::Writable).await;
     other.state.mark_app_server_ready().expect("other ready");
     let other_task = other.start();
@@ -369,6 +373,13 @@ async fn native_original_sink_to_bound_training_publication_load_and_current_use
             .await,
         Err(Error::Binding("model is not resident"))
     ));
+    if let Some((request, acknowledged)) = update_retry {
+        let error = fixture.handle.call(request).await.err().expect("revoked V2 retry");
+        let Some(Recovery::PublicationAcknowledged(receipt)) = error.recovery() else {
+            panic!("V2 preflight preserves the exact historical ACK")
+        };
+        assert_eq!(receipt, acknowledged);
+    }
     let error = fixture
         .handle
         .call(Request::Publish {
