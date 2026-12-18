@@ -57,8 +57,7 @@ impl HeadPsdIntegerV1 {
         if words.len() > MAX_DIAGONAL_WORDS {
             return Err(HeadExactPsdMathErrorV1::WordRange);
         }
-        if words.last() == Some(&0)
-            || (words.is_empty() && sign == HeadPsdIntegerSignV1::Negative)
+        if words.last() == Some(&0) || (words.is_empty() && sign == HeadPsdIntegerSignV1::Negative)
         {
             return Err(HeadExactPsdMathErrorV1::NoncanonicalInteger);
         }
@@ -134,8 +133,7 @@ pub(crate) fn verify_exact_psd(
                 return Err(E::WordRange);
             }
             if (row < col && !value.is_zero())
-                || (row == col
-                    && (value.is_zero() || value.sign == HeadPsdIntegerSignV1::Negative))
+                || (row == col && (value.is_zero() || value.sign == HeadPsdIntegerSignV1::Negative))
             {
                 return Err(E::Transform);
             }
@@ -148,21 +146,34 @@ pub(crate) fn verify_exact_psd(
             }
         }
     }
-    if diagonal.iter().any(|value| value.sign == HeadPsdIntegerSignV1::Negative) {
+    if diagonal
+        .iter()
+        .any(|value| value.sign == HeadPsdIntegerSignV1::Negative)
+    {
         return Err(E::NegativeDiagonal);
     }
-    let diagonal_bits = diagonal.iter().map(HeadPsdIntegerV1::bit_length).max().unwrap_or(0);
+    let diagonal_bits = diagonal
+        .iter()
+        .map(HeadPsdIntegerV1::bit_length)
+        .max()
+        .unwrap_or(0);
     let ceil_log_width = usize::BITS - (width - 1).leading_zeros();
-    let residual_bound_bits = (2 * transform_bits + 70 + 2 * ceil_log_width)
-        .max(diagonal_bits)
-        + 1;
+    let residual_bound_bits = (2 * transform_bits + 70 + 2 * ceil_log_width).max(diagonal_bits) + 1;
     let verification_primes = (residual_bound_bits / 30 + 1) as usize;
     if verification_primes > primes::PRIMES.len() {
         return Err(E::WordRange);
     }
-    for prime in primes::PRIMES.iter().take(verification_primes).copied().map(u64::from) {
+    for prime in primes::PRIMES
+        .iter()
+        .take(verification_primes)
+        .copied()
+        .map(u64::from)
+    {
         let c: Vec<_> = transform.iter().map(|value| value.residue(prime)).collect();
-        let g: Vec<_> = gram.iter().map(|value| value.rem_euclid(i128::from(prime)) as u64).collect();
+        let g: Vec<_> = gram
+            .iter()
+            .map(|value| value.rem_euclid(i128::from(prime)) as u64)
+            .collect();
         let mut product = vec![0_u64; width * width];
         for row in 0..width {
             for col in 0..width {
@@ -179,9 +190,14 @@ pub(crate) fn verify_exact_psd(
             for col in 0..=row {
                 let mut sum = 0_u128;
                 for inner in 0..=col {
-                    sum += u128::from(product[row * width + inner]) * u128::from(c[col * width + inner]);
+                    sum += u128::from(product[row * width + inner])
+                        * u128::from(c[col * width + inner]);
                 }
-                let expected = if row == col { diagonal[row].residue(prime) } else { 0 };
+                let expected = if row == col {
+                    diagonal[row].residue(prime)
+                } else {
+                    0
+                };
                 if (sum % u128::from(prime)) as u64 != expected {
                     return Err(E::IdentityMismatch);
                 }

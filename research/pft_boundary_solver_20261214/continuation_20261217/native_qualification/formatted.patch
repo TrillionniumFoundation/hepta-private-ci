@@ -1,0 +1,437 @@
+--- a/codex-rs/hepta-neuron/examples/head_sdd_compile.rs
++++ b/codex-rs/hepta-neuron/examples/head_sdd_compile.rs
+@@ -7,9 +7,9 @@
+ use codex_hepta_neuron::CellHeadV1;
+ use codex_hepta_neuron::HeadCongruenceMomentsV1;
+ use codex_hepta_neuron::HeadExactPsdMomentsV1;
++use codex_hepta_neuron::HeadLearningContractV1;
+ use codex_hepta_neuron::HeadPsdIntegerSignV1;
+ use codex_hepta_neuron::HeadPsdIntegerV1;
+-use codex_hepta_neuron::HeadLearningContractV1;
+ use codex_hepta_neuron::HeadPsdMomentSourceV1;
+ use codex_hepta_neuron::HeadPsdMomentSumV1;
+ use codex_hepta_neuron::HeadRidgeConfigV1;
+@@ -158,9 +158,10 @@
+     }
+     if !exact_profile {
+         let fields: Value = serde_json::from_slice(input)?;
+-        if fields["shards"].as_array().is_some_and(|shards| {
+-            shards.iter().any(|shard| shard.get("exact_psd").is_some())
+-        }) {
++        if fields["shards"]
++            .as_array()
++            .is_some_and(|shards| shards.iter().any(|shard| shard.get("exact_psd").is_some()))
++        {
+             return Err("exact PSD fields require the explicit exact-PSD profile".into());
+         }
+     }
+@@ -326,11 +327,25 @@
+             (Some(_), Some(_)) => return Err("multiple shard PSD witnesses".into()),
+             (None, Some(witness)) => {
+                 let moments = HeadExactPsdMomentsV1::from_declared_moments(
+-                    contract.clone(), ids, gram, rhs,
+-                    witness.transform.into_iter().map(ExactPsdWord::into_integer).collect::<Result<_, _>>()?,
+-                    witness.diagonal.into_iter().map(ExactPsdWord::into_integer).collect::<Result<_, _>>()?,
++                    contract.clone(),
++                    ids,
++                    gram,
++                    rhs,
++                    witness
++                        .transform
++                        .into_iter()
++                        .map(ExactPsdWord::into_integer)
++                        .collect::<Result<_, _>>()?,
++                    witness
++                        .diagonal
++                        .into_iter()
++                        .map(ExactPsdWord::into_integer)
++                        .collect::<Result<_, _>>()?,
+                 )?;
+-                (HeadPsdMomentSumV1::from_source(HeadPsdMomentSourceV1::Exact(&moments)), "exact_integer_congruence")
++                (
++                    HeadPsdMomentSumV1::from_source(HeadPsdMomentSourceV1::Exact(&moments)),
++                    "exact_integer_congruence",
++                )
+             }
+             (Some(transform), None) => {
+                 let moments = HeadCongruenceMomentsV1::from_declared_moments(
+@@ -434,4 +449,3 @@
+ #[cfg(test)]
+ #[path = "head_sdd_compile/tests.rs"]
+ mod tests;
+-
+--- a/codex-rs/hepta-neuron/src/head_exact_psd_math.rs
++++ b/codex-rs/hepta-neuron/src/head_exact_psd_math.rs
+@@ -57,8 +57,7 @@
+         if words.len() > MAX_DIAGONAL_WORDS {
+             return Err(HeadExactPsdMathErrorV1::WordRange);
+         }
+-        if words.last() == Some(&0)
+-            || (words.is_empty() && sign == HeadPsdIntegerSignV1::Negative)
++        if words.last() == Some(&0) || (words.is_empty() && sign == HeadPsdIntegerSignV1::Negative)
+         {
+             return Err(HeadExactPsdMathErrorV1::NoncanonicalInteger);
+         }
+@@ -134,8 +133,7 @@
+                 return Err(E::WordRange);
+             }
+             if (row < col && !value.is_zero())
+-                || (row == col
+-                    && (value.is_zero() || value.sign == HeadPsdIntegerSignV1::Negative))
++                || (row == col && (value.is_zero() || value.sign == HeadPsdIntegerSignV1::Negative))
+             {
+                 return Err(E::Transform);
+             }
+@@ -148,21 +146,34 @@
+             }
+         }
+     }
+-    if diagonal.iter().any(|value| value.sign == HeadPsdIntegerSignV1::Negative) {
++    if diagonal
++        .iter()
++        .any(|value| value.sign == HeadPsdIntegerSignV1::Negative)
++    {
+         return Err(E::NegativeDiagonal);
+     }
+-    let diagonal_bits = diagonal.iter().map(HeadPsdIntegerV1::bit_length).max().unwrap_or(0);
++    let diagonal_bits = diagonal
++        .iter()
++        .map(HeadPsdIntegerV1::bit_length)
++        .max()
++        .unwrap_or(0);
+     let ceil_log_width = usize::BITS - (width - 1).leading_zeros();
+-    let residual_bound_bits = (2 * transform_bits + 70 + 2 * ceil_log_width)
+-        .max(diagonal_bits)
+-        + 1;
++    let residual_bound_bits = (2 * transform_bits + 70 + 2 * ceil_log_width).max(diagonal_bits) + 1;
+     let verification_primes = (residual_bound_bits / 30 + 1) as usize;
+     if verification_primes > primes::PRIMES.len() {
+         return Err(E::WordRange);
+     }
+-    for prime in primes::PRIMES.iter().take(verification_primes).copied().map(u64::from) {
++    for prime in primes::PRIMES
++        .iter()
++        .take(verification_primes)
++        .copied()
++        .map(u64::from)
++    {
+         let c: Vec<_> = transform.iter().map(|value| value.residue(prime)).collect();
+-        let g: Vec<_> = gram.iter().map(|value| value.rem_euclid(i128::from(prime)) as u64).collect();
++        let g: Vec<_> = gram
++            .iter()
++            .map(|value| value.rem_euclid(i128::from(prime)) as u64)
++            .collect();
+         let mut product = vec![0_u64; width * width];
+         for row in 0..width {
+             for col in 0..width {
+@@ -179,9 +190,14 @@
+             for col in 0..=row {
+                 let mut sum = 0_u128;
+                 for inner in 0..=col {
+-                    sum += u128::from(product[row * width + inner]) * u128::from(c[col * width + inner]);
++                    sum += u128::from(product[row * width + inner])
++                        * u128::from(c[col * width + inner]);
+                 }
+-                let expected = if row == col { diagonal[row].residue(prime) } else { 0 };
++                let expected = if row == col {
++                    diagonal[row].residue(prime)
++                } else {
++                    0
++                };
+                 if (sum % u128::from(prime)) as u64 != expected {
+                     return Err(E::IdentityMismatch);
+                 }
+--- a/codex-rs/hepta-neuron/src/head_exact_psd_math_tests.rs
++++ b/codex-rs/hepta-neuron/src/head_exact_psd_math_tests.rs
+@@ -1,7 +1,11 @@
+ use super::*;
+ 
+ fn integer(value: i128) -> HeadPsdIntegerV1 {
+-    let sign = if value < 0 { HeadPsdIntegerSignV1::Negative } else { HeadPsdIntegerSignV1::Nonnegative };
++    let sign = if value < 0 {
++        HeadPsdIntegerSignV1::Negative
++    } else {
++        HeadPsdIntegerSignV1::Nonnegative
++    };
+     let mut magnitude = value.unsigned_abs();
+     let mut words = Vec::new();
+     while magnitude != 0 {
+@@ -49,8 +53,18 @@
+ #[test]
+ fn zero_pivots_and_positive_definite_matrices_keep_the_exact_rank() {
+     let fixtures = [
+-        (vec![0, 0, 0, 0, 4, 2, 0, 2, 1], vec![1, 0, 0, 0, 1, 0, 0, -1, 2], vec![0, 4, 0], 1),
+-        (vec![2, 1, 0, 1, 2, 1, 0, 1, 2], vec![1, 0, 0, -1, 2, 0, 1, -2, 3], vec![2, 6, 12], 3),
++        (
++            vec![0, 0, 0, 0, 4, 2, 0, 2, 1],
++            vec![1, 0, 0, 0, 1, 0, 0, -1, 2],
++            vec![0, 4, 0],
++            1,
++        ),
++        (
++            vec![2, 1, 0, 1, 2, 1, 0, 1, 2],
++            vec![1, 0, 0, -1, 2, 0, 1, -2, 3],
++            vec![2, 6, 12],
++            3,
++        ),
+     ];
+     for (g, c, d, expected_rank) in fixtures {
+         let c: Vec<_> = c.into_iter().map(integer).collect();
+@@ -61,25 +75,35 @@
+ 
+ #[test]
+ fn a_residual_hidden_by_four_primes_is_rejected_by_the_full_bound() {
+-    let product = primes::PRIMES.iter().take(4).map(|p| i128::from(*p)).product::<i128>();
++    let product = primes::PRIMES
++        .iter()
++        .take(4)
++        .map(|p| i128::from(*p))
++        .product::<i128>();
+     let forged = integer(1 + product);
+     for prime in primes::PRIMES.iter().take(4) {
+         assert_eq!(forged.residue(u64::from(*prime)), 1);
+     }
+     assert_ne!(forged.residue(u64::from(primes::PRIMES[4])), 1);
+-    assert_eq!(verify_exact_psd(1, &[1], &[integer(1)], &[forged]),
+-               Err(HeadExactPsdMathErrorV1::IdentityMismatch));
++    assert_eq!(
++        verify_exact_psd(1, &[1], &[integer(1)], &[forged]),
++        Err(HeadExactPsdMathErrorV1::IdentityMismatch)
++    );
+ }
+ 
+ #[test]
+ fn one_word_tampering_and_non_psd_grams_cannot_enter() {
+     let c = [integer(1), integer(0), integer(-1), integer(2)];
+     for (gram, diagonal) in [([4, 2, 2, 1], [4, 1]), ([4, 2, 2, 0], [4, 0])] {
+-        assert_eq!(verify_exact_psd(2, &gram, &c, &diagonal.map(integer)),
+-                   Err(HeadExactPsdMathErrorV1::IdentityMismatch));
++        assert_eq!(
++            verify_exact_psd(2, &gram, &c, &diagonal.map(integer)),
++            Err(HeadExactPsdMathErrorV1::IdentityMismatch)
++        );
+     }
+-    assert_eq!(verify_exact_psd(1, &[-1], &[integer(1)], &[integer(1)]),
+-               Err(HeadExactPsdMathErrorV1::IdentityMismatch));
++    assert_eq!(
++        verify_exact_psd(1, &[-1], &[integer(1)], &[integer(1)]),
++        Err(HeadExactPsdMathErrorV1::IdentityMismatch)
++    );
+ }
+ 
+ #[test]
+@@ -99,18 +123,51 @@
+ 
+ #[test]
+ fn noncanonical_words_and_oversized_witnesses_are_rejected() {
+-    use HeadPsdIntegerSignV1::{Negative, Nonnegative};
+-    assert_eq!(HeadPsdIntegerV1::from_le_words(Negative, vec![]), Err(HeadExactPsdMathErrorV1::NoncanonicalInteger));
+-    assert_eq!(HeadPsdIntegerV1::from_le_words(Nonnegative, vec![0]), Err(HeadExactPsdMathErrorV1::NoncanonicalInteger));
+-    assert_eq!(HeadPsdIntegerV1::from_le_words(Nonnegative, vec![1; 321]), Err(HeadExactPsdMathErrorV1::WordRange));
+-    assert_eq!(verify_exact_psd(1, &[1], &[power_two(5120)], &[integer(1)]), Err(HeadExactPsdMathErrorV1::WordRange));
++    use HeadPsdIntegerSignV1::Negative;
++    use HeadPsdIntegerSignV1::Nonnegative;
++    assert_eq!(
++        HeadPsdIntegerV1::from_le_words(Negative, vec![]),
++        Err(HeadExactPsdMathErrorV1::NoncanonicalInteger)
++    );
++    assert_eq!(
++        HeadPsdIntegerV1::from_le_words(Nonnegative, vec![0]),
++        Err(HeadExactPsdMathErrorV1::NoncanonicalInteger)
++    );
++    assert_eq!(
++        HeadPsdIntegerV1::from_le_words(Nonnegative, vec![1; 321]),
++        Err(HeadExactPsdMathErrorV1::WordRange)
++    );
++    assert_eq!(
++        verify_exact_psd(1, &[1], &[power_two(5120)], &[integer(1)]),
++        Err(HeadExactPsdMathErrorV1::WordRange)
++    );
+ }
+ 
+ #[test]
+ fn sign_shape_and_original_integer_gram_bounds_are_checked() {
+-    assert_eq!(verify_exact_psd(1, &[1], &[integer(0)], &[integer(0)]), Err(HeadExactPsdMathErrorV1::Transform));
+-    assert_eq!(verify_exact_psd(1, &[1], &[integer(-1)], &[integer(1)]), Err(HeadExactPsdMathErrorV1::Transform));
+-    assert_eq!(verify_exact_psd(1, &[1], &[integer(1)], &[integer(-1)]), Err(HeadExactPsdMathErrorV1::NegativeDiagonal));
+-    assert_eq!(verify_exact_psd(1, &[1_i128 << 71], &[integer(1)], &[integer(1)]), Err(HeadExactPsdMathErrorV1::GramRange));
+-    assert_eq!(verify_exact_psd(2, &[1, 1, 0, 1], &[integer(1), integer(0), integer(0), integer(1)], &[integer(1), integer(1)]), Err(HeadExactPsdMathErrorV1::AsymmetricGram));
++    assert_eq!(
++        verify_exact_psd(1, &[1], &[integer(0)], &[integer(0)]),
++        Err(HeadExactPsdMathErrorV1::Transform)
++    );
++    assert_eq!(
++        verify_exact_psd(1, &[1], &[integer(-1)], &[integer(1)]),
++        Err(HeadExactPsdMathErrorV1::Transform)
++    );
++    assert_eq!(
++        verify_exact_psd(1, &[1], &[integer(1)], &[integer(-1)]),
++        Err(HeadExactPsdMathErrorV1::NegativeDiagonal)
++    );
++    assert_eq!(
++        verify_exact_psd(1, &[1_i128 << 71], &[integer(1)], &[integer(1)]),
++        Err(HeadExactPsdMathErrorV1::GramRange)
++    );
++    assert_eq!(
++        verify_exact_psd(
++            2,
++            &[1, 1, 0, 1],
++            &[integer(1), integer(0), integer(0), integer(1)],
++            &[integer(1), integer(1)]
++        ),
++        Err(HeadExactPsdMathErrorV1::AsymmetricGram)
++    );
+ }
+--- a/codex-rs/hepta-neuron/src/head_exact_psd_moments.rs
++++ b/codex-rs/hepta-neuron/src/head_exact_psd_moments.rs
+@@ -78,9 +78,7 @@
+         }
+         let width = contract.feature_width + 1;
+         let bias = width - 1;
+-        if gram_q48.len() != width * width
+-            || rhs_q48.len() != width * contract.action_ids.len()
+-        {
++        if gram_q48.len() != width * width || rhs_q48.len() != width * contract.action_ids.len() {
+             return Err(E::Shape);
+         }
+         let count = count as i128;
+@@ -93,7 +91,11 @@
+         for row in 0..width {
+             for col in 0..width {
+                 let value = gram_q48[row * width + col];
+-                let limit = if row == bias || col == bias { bias_bound } else { bound };
++                let limit = if row == bias || col == bias {
++                    bias_bound
++                } else {
++                    bound
++                };
+                 if value.unsigned_abs() > limit as u128 {
+                     return Err(E::MomentRange);
+                 }
+--- a/codex-rs/hepta-neuron/src/head_exact_psd_moments_tests.rs
++++ b/codex-rs/hepta-neuron/src/head_exact_psd_moments_tests.rs
+@@ -24,7 +24,11 @@
+ }
+ 
+ fn integer(value: i128) -> HeadPsdIntegerV1 {
+-    let sign = if value < 0 { HeadPsdIntegerSignV1::Negative } else { HeadPsdIntegerSignV1::Nonnegative };
++    let sign = if value < 0 {
++        HeadPsdIntegerSignV1::Negative
++    } else {
++        HeadPsdIntegerSignV1::Nonnegative
++    };
+     let mut word = value.unsigned_abs();
+     let mut words = Vec::new();
+     while word != 0 {
+@@ -40,10 +44,27 @@
+     let encoder = Digest32::of_bytes(b"exact-psd:encoder");
+     let weights = vec![0, Q / 4, 0];
+     let bias = vec![0, Q / 8, Q / 4];
+-    let digest = canonical_cell_head_digest_v1(&cell, generation, encoder, /*input_width*/ 1,
+-        /*action_width*/ 1, &weights, &bias, /*abstain_threshold_q24*/ Q / 2);
+-    let head = must(CellHeadV1::new(cell, generation, encoder, digest, /*input_width*/ 1,
+-        /*action_width*/ 1, weights, bias, /*abstain_threshold_q24*/ Q / 2));
++    let digest = canonical_cell_head_digest_v1(
++        &cell,
++        generation,
++        encoder,
++        /*input_width*/ 1,
++        /*action_width*/ 1,
++        &weights,
++        &bias,
++        /*abstain_threshold_q24*/ Q / 2,
++    );
++    let head = must(CellHeadV1::new(
++        cell,
++        generation,
++        encoder,
++        digest,
++        /*input_width*/ 1,
++        /*action_width*/ 1,
++        weights,
++        bias,
++        /*abstain_threshold_q24*/ Q / 2,
++    ));
+     let action_ids = vec![must(StableId::new("action:score"))];
+     let contract = HeadLearningContractV1 {
+         encoder_digest: encoder,
+@@ -75,10 +96,16 @@
+ fn declare(contract: HeadLearningContractV1, id: u8, x: i64) -> HeadExactPsdMomentsV1 {
+     let stats = must(HeadStatisticsV1::from_rows(contract.clone(), &[row(id, x)]));
+     let signed_q = if x > 0 { -Q } else { Q };
+-    must(HeadExactPsdMomentsV1::from_declared_moments(contract,
+-        vec![Digest32::of_bytes(&[id])], stats.gram_q48().to_vec(), stats.rhs_q48().to_vec(),
+-        [1, 0, i128::from(signed_q), i128::from(x.abs())].map(integer).to_vec(),
+-        [i128::from(x).pow(2), 0].map(integer).to_vec()))
++    must(HeadExactPsdMomentsV1::from_declared_moments(
++        contract,
++        vec![Digest32::of_bytes(&[id])],
++        stats.gram_q48().to_vec(),
++        stats.rhs_q48().to_vec(),
++        [1, 0, i128::from(signed_q), i128::from(x.abs())]
++            .map(integer)
++            .to_vec(),
++        [i128::from(x).pow(2), 0].map(integer).to_vec(),
++    ))
+ }
+ 
+ #[test]
+@@ -105,8 +132,14 @@
+     let b = HeadPsdMomentSumV1::from_source(HeadPsdMomentSourceV1::Exact(&right));
+     let merged = must(a.merge_exact(&b));
+     assert_eq!(merged, must(b.merge_exact(&a)));
+-    assert_eq!(a.merge_exact(&a), Err(HeadPsdMomentSumErrorV1::DuplicateSample));
+-    let rows = must(HeadStatisticsV1::from_rows(contract, &[row(1, x), row(2, -x)]));
++    assert_eq!(
++        a.merge_exact(&a),
++        Err(HeadPsdMomentSumErrorV1::DuplicateSample)
++    );
++    let rows = must(HeadStatisticsV1::from_rows(
++        contract,
++        &[row(1, x), row(2, -x)],
++    ));
+     let actual = must(compile_head_psd_sum_ridge_v1(&merged, &prior, &config));
+     let mut expected = must(compile_head_ridge_v1(&rows, &prior, &config));
+     expected.statistics_digest = merged.digest();
+@@ -119,12 +152,18 @@
+     let moments = declare(contract.clone(), 1, (1 << 20) + 1);
+     let before = moments.clone();
+     config.regularization_q24 += 1;
+-    assert_eq!(compile_head_exact_psd_ridge_v1(&moments, &prior, &config), Err(crate::HeadRidgeErrorV1::Binding));
++    assert_eq!(
++        compile_head_exact_psd_ridge_v1(&moments, &prior, &config),
++        Err(crate::HeadRidgeErrorV1::Binding)
++    );
+     let mut altered = contract;
+     altered.generation = must(Generation::new(/*value*/ 2));
+     let stale = declare(altered, 2, (1 << 20) + 1);
+     let a = HeadPsdMomentSumV1::from_source(HeadPsdMomentSourceV1::Exact(&moments));
+     let b = HeadPsdMomentSumV1::from_source(HeadPsdMomentSourceV1::Exact(&stale));
+-    assert_eq!(a.merge_exact(&b), Err(HeadPsdMomentSumErrorV1::ContractMismatch));
++    assert_eq!(
++        a.merge_exact(&b),
++        Err(HeadPsdMomentSumErrorV1::ContractMismatch)
++    );
+     assert_eq!(moments, before);
+ }
+--- a/codex-rs/hepta-neuron/src/head_psd_moment_sum.rs
++++ b/codex-rs/hepta-neuron/src/head_psd_moment_sum.rs
+@@ -171,4 +171,3 @@
+ #[cfg(test)]
+ #[path = "head_psd_moment_sum_tests.rs"]
+ mod tests;
+-
+--- a/codex-rs/hepta-neuron/src/head_ridge.rs
++++ b/codex-rs/hepta-neuron/src/head_ridge.rs
+@@ -409,4 +409,3 @@
+ #[cfg(test)]
+ #[path = "head_ridge_tests.rs"]
+ mod tests;
+-
+--- a/codex-rs/hepta-neuron/src/lib.rs
++++ b/codex-rs/hepta-neuron/src/lib.rs
+@@ -482,4 +482,3 @@
+ #[cfg(test)]
+ #[path = "lib_tests.rs"]
+ mod tests;
+-

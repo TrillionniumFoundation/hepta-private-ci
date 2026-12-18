@@ -78,9 +78,7 @@ impl HeadExactPsdMomentsV1 {
         }
         let width = contract.feature_width + 1;
         let bias = width - 1;
-        if gram_q48.len() != width * width
-            || rhs_q48.len() != width * contract.action_ids.len()
-        {
+        if gram_q48.len() != width * width || rhs_q48.len() != width * contract.action_ids.len() {
             return Err(E::Shape);
         }
         let count = count as i128;
@@ -93,7 +91,11 @@ impl HeadExactPsdMomentsV1 {
         for row in 0..width {
             for col in 0..width {
                 let value = gram_q48[row * width + col];
-                let limit = if row == bias || col == bias { bias_bound } else { bound };
+                let limit = if row == bias || col == bias {
+                    bias_bound
+                } else {
+                    bound
+                };
                 if value.unsigned_abs() > limit as u128 {
                     return Err(E::MomentRange);
                 }

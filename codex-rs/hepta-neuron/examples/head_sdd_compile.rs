@@ -7,9 +7,9 @@ use std::io::Read;
 use codex_hepta_neuron::CellHeadV1;
 use codex_hepta_neuron::HeadCongruenceMomentsV1;
 use codex_hepta_neuron::HeadExactPsdMomentsV1;
+use codex_hepta_neuron::HeadLearningContractV1;
 use codex_hepta_neuron::HeadPsdIntegerSignV1;
 use codex_hepta_neuron::HeadPsdIntegerV1;
-use codex_hepta_neuron::HeadLearningContractV1;
 use codex_hepta_neuron::HeadPsdMomentSourceV1;
 use codex_hepta_neuron::HeadPsdMomentSumV1;
 use codex_hepta_neuron::HeadRidgeConfigV1;
@@ -158,9 +158,10 @@ fn plan(input: &[u8]) -> Result<Value, Box<dyn std::error::Error>> {
     }
     if !exact_profile {
         let fields: Value = serde_json::from_slice(input)?;
-        if fields["shards"].as_array().is_some_and(|shards| {
-            shards.iter().any(|shard| shard.get("exact_psd").is_some())
-        }) {
+        if fields["shards"]
+            .as_array()
+            .is_some_and(|shards| shards.iter().any(|shard| shard.get("exact_psd").is_some()))
+        {
             return Err("exact PSD fields require the explicit exact-PSD profile".into());
         }
     }
@@ -326,11 +327,25 @@ fn plan_psd_sum(
             (Some(_), Some(_)) => return Err("multiple shard PSD witnesses".into()),
             (None, Some(witness)) => {
                 let moments = HeadExactPsdMomentsV1::from_declared_moments(
-                    contract.clone(), ids, gram, rhs,
-                    witness.transform.into_iter().map(ExactPsdWord::into_integer).collect::<Result<_, _>>()?,
-                    witness.diagonal.into_iter().map(ExactPsdWord::into_integer).collect::<Result<_, _>>()?,
+                    contract.clone(),
+                    ids,
+                    gram,
+                    rhs,
+                    witness
+                        .transform
+                        .into_iter()
+                        .map(ExactPsdWord::into_integer)
+                        .collect::<Result<_, _>>()?,
+                    witness
+                        .diagonal
+                        .into_iter()
+                        .map(ExactPsdWord::into_integer)
+                        .collect::<Result<_, _>>()?,
                 )?;
-                (HeadPsdMomentSumV1::from_source(HeadPsdMomentSourceV1::Exact(&moments)), "exact_integer_congruence")
+                (
+                    HeadPsdMomentSumV1::from_source(HeadPsdMomentSourceV1::Exact(&moments)),
+                    "exact_integer_congruence",
+                )
             }
             (Some(transform), None) => {
                 let moments = HeadCongruenceMomentsV1::from_declared_moments(
@@ -434,4 +449,3 @@ fn plan_psd_sum(
 #[cfg(test)]
 #[path = "head_sdd_compile/tests.rs"]
 mod tests;
-

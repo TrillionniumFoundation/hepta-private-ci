@@ -409,4 +409,3 @@ fn solve_factor(lower: &[f64], rhs: &mut [f64]) {
 #[cfg(test)]
 #[path = "head_ridge_tests.rs"]
 mod tests;
-

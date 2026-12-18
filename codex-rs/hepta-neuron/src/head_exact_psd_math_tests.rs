@@ -1,7 +1,11 @@
 use super::*;
 
 fn integer(value: i128) -> HeadPsdIntegerV1 {
-    let sign = if value < 0 { HeadPsdIntegerSignV1::Negative } else { HeadPsdIntegerSignV1::Nonnegative };
+    let sign = if value < 0 {
+        HeadPsdIntegerSignV1::Negative
+    } else {
+        HeadPsdIntegerSignV1::Nonnegative
+    };
     let mut magnitude = value.unsigned_abs();
     let mut words = Vec::new();
     while magnitude != 0 {
@@ -49,8 +53,18 @@ fn legitimate_rank_one_native_gap_is_admitted_exactly() {
 #[test]
 fn zero_pivots_and_positive_definite_matrices_keep_the_exact_rank() {
     let fixtures = [
-        (vec![0, 0, 0, 0, 4, 2, 0, 2, 1], vec![1, 0, 0, 0, 1, 0, 0, -1, 2], vec![0, 4, 0], 1),
-        (vec![2, 1, 0, 1, 2, 1, 0, 1, 2], vec![1, 0, 0, -1, 2, 0, 1, -2, 3], vec![2, 6, 12], 3),
+        (
+            vec![0, 0, 0, 0, 4, 2, 0, 2, 1],
+            vec![1, 0, 0, 0, 1, 0, 0, -1, 2],
+            vec![0, 4, 0],
+            1,
+        ),
+        (
+            vec![2, 1, 0, 1, 2, 1, 0, 1, 2],
+            vec![1, 0, 0, -1, 2, 0, 1, -2, 3],
+            vec![2, 6, 12],
+            3,
+        ),
     ];
     for (g, c, d, expected_rank) in fixtures {
         let c: Vec<_> = c.into_iter().map(integer).collect();
@@ -61,25 +75,35 @@ fn zero_pivots_and_positive_definite_matrices_keep_the_exact_rank() {
 
 #[test]
 fn a_residual_hidden_by_four_primes_is_rejected_by_the_full_bound() {
-    let product = primes::PRIMES.iter().take(4).map(|p| i128::from(*p)).product::<i128>();
+    let product = primes::PRIMES
+        .iter()
+        .take(4)
+        .map(|p| i128::from(*p))
+        .product::<i128>();
     let forged = integer(1 + product);
     for prime in primes::PRIMES.iter().take(4) {
         assert_eq!(forged.residue(u64::from(*prime)), 1);
     }
     assert_ne!(forged.residue(u64::from(primes::PRIMES[4])), 1);
-    assert_eq!(verify_exact_psd(1, &[1], &[integer(1)], &[forged]),
-               Err(HeadExactPsdMathErrorV1::IdentityMismatch));
+    assert_eq!(
+        verify_exact_psd(1, &[1], &[integer(1)], &[forged]),
+        Err(HeadExactPsdMathErrorV1::IdentityMismatch)
+    );
 }
 
 #[test]
 fn one_word_tampering_and_non_psd_grams_cannot_enter() {
     let c = [integer(1), integer(0), integer(-1), integer(2)];
     for (gram, diagonal) in [([4, 2, 2, 1], [4, 1]), ([4, 2, 2, 0], [4, 0])] {
-        assert_eq!(verify_exact_psd(2, &gram, &c, &diagonal.map(integer)),
-                   Err(HeadExactPsdMathErrorV1::IdentityMismatch));
+        assert_eq!(
+            verify_exact_psd(2, &gram, &c, &diagonal.map(integer)),
+            Err(HeadExactPsdMathErrorV1::IdentityMismatch)
+        );
     }
-    assert_eq!(verify_exact_psd(1, &[-1], &[integer(1)], &[integer(1)]),
-               Err(HeadExactPsdMathErrorV1::IdentityMismatch));
+    assert_eq!(
+        verify_exact_psd(1, &[-1], &[integer(1)], &[integer(1)]),
+        Err(HeadExactPsdMathErrorV1::IdentityMismatch)
+    );
 }
 
 #[test]
@@ -99,18 +123,51 @@ fn complete_width_and_maximum_witness_height_are_supported() {
 
 #[test]
 fn noncanonical_words_and_oversized_witnesses_are_rejected() {
-    use HeadPsdIntegerSignV1::{Negative, Nonnegative};
-    assert_eq!(HeadPsdIntegerV1::from_le_words(Negative, vec![]), Err(HeadExactPsdMathErrorV1::NoncanonicalInteger));
-    assert_eq!(HeadPsdIntegerV1::from_le_words(Nonnegative, vec![0]), Err(HeadExactPsdMathErrorV1::NoncanonicalInteger));
-    assert_eq!(HeadPsdIntegerV1::from_le_words(Nonnegative, vec![1; 321]), Err(HeadExactPsdMathErrorV1::WordRange));
-    assert_eq!(verify_exact_psd(1, &[1], &[power_two(5120)], &[integer(1)]), Err(HeadExactPsdMathErrorV1::WordRange));
+    use HeadPsdIntegerSignV1::Negative;
+    use HeadPsdIntegerSignV1::Nonnegative;
+    assert_eq!(
+        HeadPsdIntegerV1::from_le_words(Negative, vec![]),
+        Err(HeadExactPsdMathErrorV1::NoncanonicalInteger)
+    );
+    assert_eq!(
+        HeadPsdIntegerV1::from_le_words(Nonnegative, vec![0]),
+        Err(HeadExactPsdMathErrorV1::NoncanonicalInteger)
+    );
+    assert_eq!(
+        HeadPsdIntegerV1::from_le_words(Nonnegative, vec![1; 321]),
+        Err(HeadExactPsdMathErrorV1::WordRange)
+    );
+    assert_eq!(
+        verify_exact_psd(1, &[1], &[power_two(5120)], &[integer(1)]),
+        Err(HeadExactPsdMathErrorV1::WordRange)
+    );
 }
 
 #[test]
 fn sign_shape_and_original_integer_gram_bounds_are_checked() {
-    assert_eq!(verify_exact_psd(1, &[1], &[integer(0)], &[integer(0)]), Err(HeadExactPsdMathErrorV1::Transform));
-    assert_eq!(verify_exact_psd(1, &[1], &[integer(-1)], &[integer(1)]), Err(HeadExactPsdMathErrorV1::Transform));
-    assert_eq!(verify_exact_psd(1, &[1], &[integer(1)], &[integer(-1)]), Err(HeadExactPsdMathErrorV1::NegativeDiagonal));
-    assert_eq!(verify_exact_psd(1, &[1_i128 << 71], &[integer(1)], &[integer(1)]), Err(HeadExactPsdMathErrorV1::GramRange));
-    assert_eq!(verify_exact_psd(2, &[1, 1, 0, 1], &[integer(1), integer(0), integer(0), integer(1)], &[integer(1), integer(1)]), Err(HeadExactPsdMathErrorV1::AsymmetricGram));
+    assert_eq!(
+        verify_exact_psd(1, &[1], &[integer(0)], &[integer(0)]),
+        Err(HeadExactPsdMathErrorV1::Transform)
+    );
+    assert_eq!(
+        verify_exact_psd(1, &[1], &[integer(-1)], &[integer(1)]),
+        Err(HeadExactPsdMathErrorV1::Transform)
+    );
+    assert_eq!(
+        verify_exact_psd(1, &[1], &[integer(1)], &[integer(-1)]),
+        Err(HeadExactPsdMathErrorV1::NegativeDiagonal)
+    );
+    assert_eq!(
+        verify_exact_psd(1, &[1_i128 << 71], &[integer(1)], &[integer(1)]),
+        Err(HeadExactPsdMathErrorV1::GramRange)
+    );
+    assert_eq!(
+        verify_exact_psd(
+            2,
+            &[1, 1, 0, 1],
+            &[integer(1), integer(0), integer(0), integer(1)],
+            &[integer(1), integer(1)]
+        ),
+        Err(HeadExactPsdMathErrorV1::AsymmetricGram)
+    );
 }
