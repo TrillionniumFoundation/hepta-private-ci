@@ -1,0 +1,46 @@
+{
+  "schema": "critic-root-delivery-readback-v1",
+  "observed_at_utc": "2026-12-18 12:18:35 UTC",
+  "raw_bytes": 1086660,
+  "gzip_bytes": 101771,
+  "raw_sha256": "76b37d7e0a0c5aefbafa05dd8b5e9ab61521dc6bb6237d6ce70df52416766e4d",
+  "gzip_sha256": "04d2362c911b8e1fa992a3310736c5cf1b2f8359e264e885d60709c59045a0c8",
+  "byte_exact_roundtrip": true,
+  "case_rows": 1048,
+  "first_case": {
+    "budget": 3,
+    "ce": 0.3125,
+    "error": 0,
+    "eta": 0,
+    "exact_ce": "0.31250",
+    "exact_u": "0.31250",
+    "kind": "finite_fixed",
+    "legacy_ce": 0.3125,
+    "moment": "1",
+    "passed": true,
+    "paths": [
+      {
+        "physical_spent": 2,
+        "probability": "0.50",
+        "return": "0.375"
+      },
+      {
+        "physical_spent": 3,
+        "probability": "0.50",
+        "return": "0.25"
+      }
+    ],
+    "policy": {
+      "fast": "safe",
+      "root": "observe",
+      "slow": "safe"
+    },
+    "profile": "unit_c12",
+    "u": 0.3125
+  },
+  "last_case": {
+    "kind": "source_binding",
+    "passed": true
+  },
+  "scientific_reexecution": false
+}
