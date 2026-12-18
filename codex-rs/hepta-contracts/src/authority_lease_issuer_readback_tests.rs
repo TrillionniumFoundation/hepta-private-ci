@@ -5,8 +5,8 @@ use pretty_assertions::assert_eq;
 #[test]
 fn readback_preserves_each_invalid_parent_as_error_with_the_original_live_writer() {
     for mode in 0..6 {
-        let f = Fixture::new();
-        let parent = issuer(&f, 1_500);
+        let f = Fixture::new().unwrap();
+        let parent = issuer(&f, 1_500).unwrap();
         let mut pin = (parent.lease_id.as_str(), parent.revision);
         let expected = match mode {
             0 => {
@@ -52,7 +52,7 @@ fn readback_preserves_each_invalid_parent_as_error_with_the_original_live_writer
         let before = f.registry.frontier().unwrap();
         let result = f.registry.verifier().with_pinned_issuer_readback_boundary(
             pin,
-            f.token(&f.old),
+            f.token(&f.old).unwrap(),
             &f.old.binding,
             |actual_parent, writer, revision| {
                 assert_eq!(writer, &f.old);
@@ -67,14 +67,14 @@ fn readback_preserves_each_invalid_parent_as_error_with_the_original_live_writer
 
 #[test]
 fn readback_requires_exact_writer_and_never_uses_a_revoked_alias_as_history_authority() {
-    let f = Fixture::new();
-    let foreign = Fixture::new();
+    let f = Fixture::new().unwrap();
+    let foreign = Fixture::new().unwrap();
     let verifier = f.registry.verifier();
     let pin = (f.old.lease_id.as_str(), 1);
     verifier
         .with_pinned_issuer_readback_boundary(
             pin,
-            f.token(&f.old),
+            f.token(&f.old).unwrap(),
             &f.old.binding,
             |parent, writer, _| assert_eq!(parent.unwrap(), writer),
         )
@@ -82,13 +82,13 @@ fn readback_requires_exact_writer_and_never_uses_a_revoked_alias_as_history_auth
     assert_eq!(
         verifier.with_pinned_issuer_readback_boundary::<()>(
             pin,
-            foreign.token(&foreign.old),
+            foreign.token(&foreign.old).unwrap(),
             &f.old.binding,
             |_, _, _| panic!("foreign writer entered readback")
         ),
         Err(AuthorityLeaseError::BindingMismatch)
     );
-    let stale = f.token(&f.old);
+    let stale = f.token(&f.old).unwrap();
     f.registry
         .put_lease(
             AuthorityLease {
@@ -107,8 +107,8 @@ fn readback_requires_exact_writer_and_never_uses_a_revoked_alias_as_history_auth
         ),
         Err(AuthorityLeaseError::RevisionMismatch)
     );
-    let f = Fixture::new();
-    let token = f.token(&f.old);
+    let f = Fixture::new().unwrap();
+    let token = f.token(&f.old).unwrap();
     f.registry.revoke(&f.old.lease_id, 1, [8; 32]).unwrap();
     assert_eq!(
         f.registry
@@ -125,9 +125,9 @@ fn readback_requires_exact_writer_and_never_uses_a_revoked_alias_as_history_auth
 
 #[test]
 fn readback_boundary_holds_original_mutex_through_the_local_parent_decision() {
-    let f = Fixture::new();
-    let parent = issuer(&f, 3_000);
-    let token = f.token(&f.old);
+    let f = Fixture::new().unwrap();
+    let parent = issuer(&f, 3_000).unwrap();
+    let token = f.token(&f.old).unwrap();
     let (started_tx, started_rx) = mpsc::channel();
     let (done_tx, done_rx) = mpsc::channel();
     std::thread::scope(|scope| {

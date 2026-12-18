@@ -2,7 +2,7 @@
 use super::*;
 use pretty_assertions::assert_eq;
 
-fn issuer(f: &Fixture, expiry: u64) -> AuthorityLease {
+fn issuer(f: &Fixture, expiry: u64) -> Result<AuthorityLease, AuthorityLeaseError> {
     let lease = AuthorityLease {
         lease_id: "pinned-issuer".into(),
         expires_at_unix_ms: expiry,
@@ -12,42 +12,47 @@ fn issuer(f: &Fixture, expiry: u64) -> AuthorityLease {
         },
         ..f.old.clone()
     };
-    f.registry.put_lease(lease.clone(), 0).unwrap();
-    lease
+    f.registry.put_lease(lease.clone(), 0)?;
+    Ok(lease)
 }
 
 #[test]
 fn pinned_issuer_accepts_exact_alias_but_rejects_foreign_and_stale_full_tokens() {
-    let f = Fixture::new();
+    let f = Fixture::new().unwrap();
     let verifier = f.registry.verifier();
     let pin = (f.old.lease_id.as_str(), f.old.revision);
     verifier
-        .with_pinned_issuer_dispatch_boundary(pin, f.token(&f.old), &f.old.binding, |a, b, _| {
-            assert_eq!(a, &f.old);
-            assert_eq!(a, b);
-        })
+        .with_pinned_issuer_dispatch_boundary(
+            pin,
+            f.token(&f.old).unwrap(),
+            &f.old.binding,
+            |a, b, _| {
+                assert_eq!(a, &f.old);
+                assert_eq!(a, b);
+            },
+        )
         .unwrap();
     verifier
         .with_pinned_issuer_joint_dispatch_boundary(
             pin,
-            (f.token(&f.old), &f.old.binding),
-            (f.token(&f.new), &f.new.binding),
+            (f.token(&f.old).unwrap(), &f.old.binding),
+            (f.token(&f.new).unwrap(), &f.new.binding),
             |a, b, c, _| {
                 assert_eq!((a, b, c), (&f.old, &f.old, &f.new));
             },
         )
         .unwrap();
-    let foreign = Fixture::new();
+    let foreign = Fixture::new().unwrap();
     assert_eq!(
         verifier.with_pinned_issuer_dispatch_boundary::<()>(
             pin,
-            foreign.token(&foreign.old),
+            foreign.token(&foreign.old).unwrap(),
             &f.old.binding,
             |_, _, _| panic!("foreign token entered")
         ),
         Err(AuthorityLeaseError::BindingMismatch)
     );
-    let old_token = f.token(&f.old);
+    let old_token = f.token(&f.old).unwrap();
     let changed = AuthorityLease {
         revision: 2,
         binding: AuthorityLeaseBinding {
@@ -70,15 +75,15 @@ fn pinned_issuer_accepts_exact_alias_but_rejects_foreign_and_stale_full_tokens()
 
 #[test]
 fn pinned_issuer_joint_boundary_keeps_writer_and_effect_distinct() {
-    let f = Fixture::new();
-    let parent = issuer(&f, 3_000);
+    let f = Fixture::new().unwrap();
+    let parent = issuer(&f, 3_000).unwrap();
     assert_eq!(
         f.registry
             .verifier()
             .with_pinned_issuer_joint_dispatch_boundary::<()>(
                 (&parent.lease_id, parent.revision),
-                (f.token(&f.old), &f.old.binding),
-                (f.token(&f.old), &f.old.binding),
+                (f.token(&f.old).unwrap(), &f.old.binding),
+                (f.token(&f.old).unwrap(), &f.old.binding),
                 |_, _, _, _| panic!("one token used for two effect roles")
             ),
         Err(AuthorityLeaseError::BindingMismatch)
@@ -87,9 +92,9 @@ fn pinned_issuer_joint_boundary_keeps_writer_and_effect_distinct() {
 
 #[test]
 fn pinned_issuer_deadline_revision_and_unknown_identity_refuse_at_entry() {
-    let f = Fixture::new();
-    let parent = issuer(&f, 1_500);
-    let token = f.token(&f.old);
+    let f = Fixture::new().unwrap();
+    let parent = issuer(&f, 1_500).unwrap();
+    let token = f.token(&f.old).unwrap();
     f.clock.0.store(1_500, Ordering::SeqCst);
     assert_eq!(
         f.registry
@@ -107,7 +112,7 @@ fn pinned_issuer_deadline_revision_and_unknown_identity_refuse_at_entry() {
             .verifier()
             .with_pinned_issuer_dispatch_boundary::<()>(
                 (&parent.lease_id, 2),
-                f.token(&f.old),
+                f.token(&f.old).unwrap(),
                 &f.old.binding,
                 |_, _, _| panic!("wrong parent revision entered")
             ),
@@ -118,7 +123,7 @@ fn pinned_issuer_deadline_revision_and_unknown_identity_refuse_at_entry() {
             .verifier()
             .with_pinned_issuer_dispatch_boundary::<()>(
                 ("unknown-parent", 1),
-                f.token(&f.old),
+                f.token(&f.old).unwrap(),
                 &f.old.binding,
                 |_, _, _| panic!("missing parent entered")
             ),
@@ -128,10 +133,10 @@ fn pinned_issuer_deadline_revision_and_unknown_identity_refuse_at_entry() {
 
 #[test]
 fn pinned_issuer_joint_fence_blocks_parent_revocation_until_local_signature_returns() {
-    let f = Fixture::new();
-    let parent = issuer(&f, 3_000);
-    let first = f.token(&f.old);
-    let second = f.token(&f.new);
+    let f = Fixture::new().unwrap();
+    let parent = issuer(&f, 3_000).unwrap();
+    let first = f.token(&f.old).unwrap();
+    let second = f.token(&f.new).unwrap();
     let (started_tx, started_rx) = mpsc::channel();
     let (done_tx, done_rx) = mpsc::channel();
     std::thread::scope(|scope| {
@@ -164,8 +169,8 @@ fn pinned_issuer_joint_fence_blocks_parent_revocation_until_local_signature_retu
             .verifier()
             .with_pinned_issuer_joint_dispatch_boundary::<()>(
                 (&parent.lease_id, 1),
-                (f.token(&f.old), &f.old.binding),
-                (f.token(&f.new), &f.new.binding),
+                (f.token(&f.old).unwrap(), &f.old.binding),
+                (f.token(&f.new).unwrap(), &f.new.binding),
                 |_, _, _, _| panic!("revoked issuer entered")
             )
             .is_err()
@@ -175,8 +180,8 @@ fn pinned_issuer_joint_fence_blocks_parent_revocation_until_local_signature_retu
 #[test]
 fn pinned_issuer_administration_accepts_only_original_expired_or_pruned_floor() {
     for prune in [false, true] {
-        let f = Fixture::new();
-        let parent = issuer(&f, 2_000);
+        let f = Fixture::new().unwrap();
+        let parent = issuer(&f, 2_000).unwrap();
         f.clock.0.store(2_000, Ordering::SeqCst);
         if prune {
             assert_eq!(f.registry.prune_expired_leases(2).unwrap(), 2);
@@ -186,7 +191,7 @@ fn pinned_issuer_administration_accepts_only_original_expired_or_pruned_floor() 
             .with_retired_predecessor_for_pinned_issuer_boundary(
                 (&parent.lease_id, 1),
                 &f.old,
-                f.token(&f.new),
+                f.token(&f.new).unwrap(),
                 &f.new.binding,
                 |actual, retirement, _| {
                     assert_eq!(actual, &f.new);
@@ -208,7 +213,7 @@ fn pinned_issuer_administration_accepts_only_original_expired_or_pruned_floor() 
                     .with_retired_predecessor_for_pinned_issuer_boundary::<()>(
                         pin,
                         &f.old,
-                        f.token(&f.new),
+                        f.token(&f.new).unwrap(),
                         &f.new.binding,
                         |_, _, _| panic!("unknown or changed pin entered")
                     )
@@ -220,8 +225,8 @@ fn pinned_issuer_administration_accepts_only_original_expired_or_pruned_floor() 
 
 #[test]
 fn revoked_issuer_remains_vetoed_after_expiry_prune_and_original_disk_reopen() {
-    let f = Fixture::new();
-    let parent = issuer(&f, 2_000);
+    let f = Fixture::new().unwrap();
+    let parent = issuer(&f, 2_000).unwrap();
     f.registry.revoke(&parent.lease_id, 1, [8; 32]).unwrap();
     f.clock.0.store(2_000, Ordering::SeqCst);
     // Only the expired unrevoked predecessor is pruned. The issuer tombstone
@@ -283,7 +288,7 @@ fn revoked_issuer_remains_vetoed_after_expiry_prune_and_original_disk_reopen() {
 
 #[test]
 fn administrative_recovery_rejects_future_issuer_with_live_successor() {
-    let f = Fixture::new();
+    let f = Fixture::new().unwrap();
     let parent = AuthorityLease {
         lease_id: "future-pinned-issuer".into(),
         issued_at_unix_ms: 2_500,
@@ -297,7 +302,7 @@ fn administrative_recovery_rejects_future_issuer_with_live_successor() {
     // The original registry intentionally permits advance registration.
     f.registry.put_lease(parent.clone(), 0).unwrap();
     f.clock.0.store(2_000, Ordering::SeqCst);
-    let token = f.token(&f.new);
+    let token = f.token(&f.new).unwrap();
     assert_eq!(
         f.registry
             .verifier()
