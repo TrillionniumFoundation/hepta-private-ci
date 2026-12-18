@@ -566,7 +566,7 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
         &codex_executable,
     )
     .await
-        .map_err(|error| format!("physical worker host startup: {error}"))?;
+    .map_err(|error| format!("physical worker host startup: {error}"))?;
     let _accepted_memory = host
         .seed_verified_memory("worker-final-use-accept", ACCEPT_MEMORY)
         .await
@@ -578,7 +578,7 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
         4,
     )
     .await
-        .map_err(|error| format!("physical worker original authority issuer startup: {error}"))?;
+    .map_err(|error| format!("physical worker original authority issuer startup: {error}"))?;
     let capture = Arc::new(NativeTurnObservationOwnerV1::new(
         host.agent_id().clone(),
         1,
@@ -771,7 +771,8 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
     };
     let coordinated_correction = async {
         let (worker_result, correction_result) = tokio::join!(correction_worker, correction);
-        correction_result.map_err(|error| format!("physical worker correction mutation: {error}"))?;
+        correction_result
+            .map_err(|error| format!("physical worker correction mutation: {error}"))?;
         Ok::<_, Box<dyn std::error::Error + Send + Sync>>(worker_result)
     };
     let correction_result =

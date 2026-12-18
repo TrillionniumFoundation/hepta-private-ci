@@ -165,7 +165,7 @@ pub(super) fn learning(path: &Path, now: u64, unit: u64) -> (LedgerWriter, Signi
     let writable = LedgerWitnessStore::create(create("witness"), binding).expect("witness");
     let witness = writable;
     let parent = open_directory(path);
-    let writer = LedgerWriter::from_durable(ledger, witness, activated.clone(), &parent, &parent)
+    let writer = LedgerWriter::from_durable(ledger, witness, activated, &parent, &parent)
         .expect("sole writer");
     (
         writer,

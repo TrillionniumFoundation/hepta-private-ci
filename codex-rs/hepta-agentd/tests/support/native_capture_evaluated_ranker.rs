@@ -280,7 +280,7 @@ pub(super) fn prepare(
         content_digest: model_pin.payload_digest,
         objective_digest: model.objective_digest,
         support_digest: model.dataset_digest,
-        producer_id: model.producer_id.clone(),
+        producer_id: model.producer_id,
         compatibility_digest: owners::digest("ranker-consumer-v1"),
         encoded_size_bytes: u64::try_from(bytes.len())?,
     };

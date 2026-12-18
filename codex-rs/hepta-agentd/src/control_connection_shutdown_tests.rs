@@ -19,8 +19,8 @@ async fn shutdown_joins_an_admitted_connection_and_releases_its_state() {
     std::fs::create_dir(&workspace).expect("workspace");
     let workspace = workspace.canonicalize().expect("absolute workspace");
     let binding = WorkspaceBinding::new(&workspace, &fleet_root).expect("workspace binding");
-    let agent_id = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c13")
-        .expect("fixed test agent");
+    let agent_id =
+        AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c13").expect("fixed test agent");
     let manifest = AgentManifest::new(agent_id.clone(), binding, ResourceBudget::local_default())
         .expect("agent manifest");
     let record = registry.register(manifest).expect("registered agent");
@@ -51,9 +51,10 @@ async fn shutdown_joins_an_admitted_connection_and_releases_its_state() {
     );
     let weak_state = Arc::downgrade(&state);
     let cancellation = CancellationToken::new();
-    let server = AgentdControlServer::bind(socket.clone(), Arc::clone(&state), cancellation.clone())
-        .await
-        .expect("control socket bind");
+    let server =
+        AgentdControlServer::bind(socket.clone(), Arc::clone(&state), cancellation.clone())
+            .await
+            .expect("control socket bind");
     let permits = Arc::clone(&server.connections);
     let running = tokio::spawn(server.run());
     let mut client = UnixStream::connect(socket).await.expect("control client");
@@ -78,6 +79,9 @@ async fn shutdown_joins_an_admitted_connection_and_releases_its_state() {
     assert_eq!(permits.available_permits(), CONNECTION_CAPACITY);
     assert!(weak_state.upgrade().is_none());
     let mut reply = Vec::new();
-    client.read_to_end(&mut reply).await.expect("closed connection");
+    client
+        .read_to_end(&mut reply)
+        .await
+        .expect("closed connection");
     assert!(reply.is_empty());
 }

@@ -49,27 +49,27 @@ fn native_reply_requires_exact_length_version_and_count() {
         reply(&[1, 1]),
         reply(&[1, u64::MAX]),
     ] {
-        assert!(decode_order(&raw, /*count*/0).is_err());
+        assert!(decode_order(&raw, /*count*/ 0).is_err());
     }
     let valid = reply(&[1, 2, 1, 0]);
     for length in 0..valid.len() {
-        assert!(decode_order(&valid[..length], /*count*/2).is_err());
+        assert!(decode_order(&valid[..length], /*count*/ 2).is_err());
     }
     let mut extra = valid.clone();
     extra.push(0);
-    assert!(decode_order(&extra, /*count*/2).is_err());
-    assert!(decode_order(&valid, /*count*/1).is_err());
+    assert!(decode_order(&extra, /*count*/ 2).is_err());
+    assert!(decode_order(&valid, /*count*/ 1).is_err());
     assert!(decode_order(&valid, MAX_CANDIDATES + 1).is_err());
-    assert_eq!(decode_order(&valid, /*count*/2).unwrap(), vec![1, 0]);
+    assert_eq!(decode_order(&valid, /*count*/ 2).unwrap(), vec![1, 0]);
 }
 
 #[test]
 fn native_reply_rejects_duplicates_and_full_width_out_of_range_indices() {
     for indices in [[0, 0], [1, 1], [0, 2], [u64::MAX, 1]] {
-        assert!(decode_order(&reply(&[1, 2, indices[0], indices[1]]), /*count*/2).is_err());
+        assert!(decode_order(&reply(&[1, 2, indices[0], indices[1]]), /*count*/ 2).is_err());
     }
     assert_eq!(
-        decode_order(&reply(&[1, 0]), /*count*/0).unwrap(),
+        decode_order(&reply(&[1, 0]), /*count*/ 0).unwrap(),
         Vec::<usize>::new()
     );
 }
