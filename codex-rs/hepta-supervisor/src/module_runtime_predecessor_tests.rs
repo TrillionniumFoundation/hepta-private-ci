@@ -33,7 +33,7 @@ fn replacement(obligation: Obligation) -> RuntimeModuleSupervisorV1 {
     let mut old = RuntimeModuleAbiV1 {
         module_id: id("owner"),
         owner_id: id("owner-team"),
-        generation: generation(1),
+        generation: generation(/*value*/ 1),
         implementation_digest: digest("old"),
         candidate_artifact_digest: digest("old"),
         predecessor_generation: None,
@@ -59,7 +59,7 @@ fn replacement(obligation: Obligation) -> RuntimeModuleSupervisorV1 {
         Obligation::Stateless => {}
     }
     let mut candidate = old.clone();
-    candidate.generation = generation(2);
+    candidate.generation = generation(/*value*/ 2);
     candidate.implementation_digest = digest("new");
     candidate.candidate_artifact_digest = digest("replacement");
     candidate.predecessor_generation = Some(old.generation);
@@ -73,7 +73,7 @@ fn replacement(obligation: Obligation) -> RuntimeModuleSupervisorV1 {
         .register_shadow_for_test(candidate, digest("selection"))
         .expect("selected shadow");
     supervisor
-        .enter_canary(&id("owner"), generation(2))
+        .enter_canary(&id("owner"), generation(/*value*/ 2))
         .expect("canary");
     supervisor
 }
@@ -87,8 +87,8 @@ fn stage_topology(supervisor: &mut RuntimeModuleSupervisorV1) -> Digest32 {
             proposal_digest: digest("proposal"),
             candidate_id: id("candidate"),
             candidate_digest,
-            baseline_generation: generation(1),
-            candidate_generation: generation(2),
+            baseline_generation: generation(/*value*/ 1),
+            candidate_generation: generation(/*value*/ 2),
             selected_topology_digest: baseline.digest,
             evaluation_digest: digest("evaluation"),
             rollback_predecessor_digest: baseline.digest,
@@ -118,15 +118,15 @@ fn direct_stateless_promotion_cannot_erase_predecessor_ownership() {
         let before = supervisor.topology();
         let old = supervisor
             .registry
-            .record(&id("owner"), generation(1))
+            .record(&id("owner"), generation(/*value*/ 1))
             .cloned();
         let candidate = supervisor
             .registry
-            .record(&id("owner"), generation(2))
+            .record(&id("owner"), generation(/*value*/ 2))
             .cloned();
         let selections = supervisor.selections.clone();
         assert_eq!(
-            supervisor.promote_stateless(&id("owner"), generation(2), digest("canary")),
+            supervisor.promote_stateless(&id("owner"), generation(/*value*/ 2), digest("canary")),
             Err(RuntimeModuleSupervisorErrorV1::Registry(
                 RuntimeModuleRegistryError::MissingWriterHandoff,
             )),
@@ -136,14 +136,14 @@ fn direct_stateless_promotion_cannot_erase_predecessor_ownership() {
         assert_eq!(
             supervisor
                 .registry
-                .record(&id("owner"), generation(1))
+                .record(&id("owner"), generation(/*value*/ 1))
                 .cloned(),
             old
         );
         assert_eq!(
             supervisor
                 .registry
-                .record(&id("owner"), generation(2))
+                .record(&id("owner"), generation(/*value*/ 2))
                 .cloned(),
             candidate
         );
@@ -166,7 +166,7 @@ fn staged_stateless_promotion_cannot_record_missing_predecessor_handoff() {
         let topologies = supervisor.pending_topologies.clone();
         let selections = supervisor.selections.clone();
         assert_eq!(
-            supervisor.promote_stateless(&id("owner"), generation(2), digest("canary")),
+            supervisor.promote_stateless(&id("owner"), generation(/*value*/ 2), digest("canary")),
             Err(RuntimeModuleSupervisorErrorV1::Registry(
                 RuntimeModuleRegistryError::MissingWriterHandoff,
             )),
@@ -183,22 +183,22 @@ fn staged_stateless_promotion_cannot_record_missing_predecessor_handoff() {
 fn stateless_direct_and_staged_replacements_keep_the_existing_fast_path() {
     let mut direct = replacement(Obligation::Stateless);
     let selected = direct
-        .promote_stateless(&id("owner"), generation(2), digest("canary"))
+        .promote_stateless(&id("owner"), generation(/*value*/ 2), digest("canary"))
         .expect("stateless direct replacement");
-    assert_eq!(selected.active[0].generation, generation(2));
+    assert_eq!(selected.active[0].generation, generation(/*value*/ 2));
 
     let mut staged = replacement(Obligation::Stateless);
     let before = staged.topology();
     let candidate_digest = stage_topology(&mut staged);
     assert_eq!(
         staged
-            .promote_stateless(&id("owner"), generation(2), digest("canary"))
+            .promote_stateless(&id("owner"), generation(/*value*/ 2), digest("canary"))
             .expect("stateless evidence staging"),
         before,
     );
     let selected = staged
         .finalize_topology_candidate(candidate_digest)
         .expect("atomic stateless replacement");
-    assert_eq!(selected.active[0].generation, generation(2));
+    assert_eq!(selected.active[0].generation, generation(/*value*/ 2));
     assert!(staged.pending_promotions.is_empty());
 }

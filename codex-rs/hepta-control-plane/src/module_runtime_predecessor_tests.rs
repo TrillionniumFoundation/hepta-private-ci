@@ -33,7 +33,7 @@ fn prepared(
     let mut previous = RuntimeModuleAbiV1 {
         module_id: id("retained"),
         owner_id: id("owner"),
-        generation: generation(1),
+        generation: generation(/*value*/ 1),
         implementation_digest: digest("old"),
         candidate_artifact_digest: digest("old"),
         predecessor_generation: None,
@@ -66,7 +66,7 @@ fn prepared(
         .activate_bootstrap(&previous.module_id, previous.generation)
         .expect("old owner");
     let mut candidate = previous.clone();
-    candidate.generation = generation(2);
+    candidate.generation = generation(/*value*/ 2);
     candidate.implementation_digest = digest("new-stateless-program");
     candidate.candidate_artifact_digest = candidate.implementation_digest;
     candidate.predecessor_generation = Some(previous.generation);
