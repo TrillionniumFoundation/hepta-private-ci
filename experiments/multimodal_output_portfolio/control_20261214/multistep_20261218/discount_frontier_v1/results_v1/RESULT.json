@@ -1,0 +1,49 @@
+{
+  "schema": "fixed-discount-frontier-diagnosis-v1",
+  "complete": false,
+  "fatal": "Traceback (most recent call last):\n  File \"/workspace/scratch/81f07e346b54/ndu_publish_81f0/experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/discount_frontier_v1/diagnose.py\", line 128, in main\n    raise ValueError(\"Quality catalogue is incomplete\")\nValueError: Quality catalogue is incomplete\n",
+  "cases": 0,
+  "counts": {},
+  "failures": [],
+  "maximum_absolute_error": 0,
+  "tolerance": 2e-12,
+  "paired_quality_improvements": 0,
+  "paired_return_improvements": 0,
+  "paired_return_ties": 0,
+  "all_paired_candidates_dominated": false,
+  "inputs": {
+    "BATCH_METRICS.json.gz": {
+      "compressed": {
+        "bytes": 6312,
+        "sha256": "ffa997ec283135daf60ab3b354124bb722e7497796665ec5181210adcae2de5e",
+        "git_blob": "186d6961468845e0674c34a54c88c9725c230725"
+      },
+      "decoded": {
+        "bytes": 39059,
+        "sha256": "f4cc3ef5d1f306cfb0c99a3df3791408b90ab4383c6919e1a3e6fcfa2274563e",
+        "git_blob": "af76c3346adc0698e898066df044ae1650f1a2b7"
+      }
+    },
+    "POLICY_EVALUATION.json.gz": {
+      "compressed": {
+        "bytes": 4951,
+        "sha256": "245edef0f58e6c04ac9902916bcbbae47b03a35a72d93b8e1cf67c1abfa1a91a",
+        "git_blob": "3e70a952d2b6f0fb3133c5c678a11e72d528b8eb"
+      },
+      "decoded": {
+        "bytes": 125561,
+        "sha256": "822ac98fecd5713da39d0624a28cc546b387058c487ebb7e6dd1966172012b3c",
+        "git_blob": "e243621e7f8b85c215bb838bf2594af8e45452bd"
+      }
+    }
+  },
+  "new_model_calls": 0,
+  "fit_calls": 0,
+  "new_metric_computations_from_images": 0,
+  "post_observation_diagnostic": true,
+  "hyperparameters_changed": false,
+  "whole_source_acquisition_batch_nfe": 624,
+  "sample_nfe": 4992,
+  "acquisition_refund": false,
+  "scope": "One new batch of eight images, three paired noise seeds, four posterior/context groups. Critical values explain the frozen objective and do not select a replacement preference or claim iid generalization."
+}
