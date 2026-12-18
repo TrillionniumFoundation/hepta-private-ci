@@ -442,3 +442,56 @@ fn empty_ack_remains_unexposed_and_stale_binding_or_physical_digest_is_rejected(
     );
     Ok(())
 }
+
+#[test]
+fn maximum_original_native_identity_and_integer_bounds_keep_exact_legacy_binding_bytes()
+-> TestResult {
+    let directory = Directory::new()?;
+    let mut owner = DurableInferenceControl::open(directory.journal(), 4)?;
+    let request_id = "r".repeat(128);
+    let principal = "a".repeat(128);
+    let mut native = request(&request_id);
+    native.principal_id = principal.clone();
+    native.worker_generation = u64::MAX;
+    owner.reserve_native(native, 1)?;
+    let token = owner
+        .dispatch_native_with_pre_effect_abort(&request_id, dispatch())?
+        .1;
+    let mut selector = ack_selector();
+    selector.owner_agent_id = principal.clone();
+    selector.owner_generation = u64::MAX;
+    selector.original_request_id = u64::MAX;
+    selector.sequence = u64::MAX;
+    selector.predecessor_chain_digest = digest("earlier-assignment-chain").to_string();
+    selector.episode_id = format!(
+        "retrieval-episode-v2:{}:{}",
+        u64::MAX,
+        selector.publication_id,
+    );
+    let publication: Digest32 = selector.publication_id.parse()?;
+    let mut identity = b"hepta.agentd.retrieval-assignment.v2".to_vec();
+    identity.extend_from_slice(&(principal.len() as u64).to_be_bytes());
+    identity.extend_from_slice(principal.as_bytes());
+    identity.extend_from_slice(&u64::MAX.to_be_bytes());
+    identity.extend_from_slice(&u64::MAX.to_be_bytes());
+    identity.extend_from_slice(publication.as_array());
+    selector.record_id = format!("retrieval-assignment-v2:{}", Digest32::of_bytes(&identity));
+    let binding = NativeRetrievalBindingV1::new(
+        owner
+            .native_record(&request_id)
+            .ok_or("missing original request")?,
+        selector.clone(),
+    )?;
+    let original_json = serde_json::to_vec(&binding)?;
+    assert!(original_json.len() < 4096);
+    let mut original_bytes = b"hepta.native.retrieval-selector-binding.v1\0".to_vec();
+    original_bytes.extend_from_slice(&original_json);
+    let expected = Digest32::of_bytes(&original_bytes);
+    assert_eq!(binding.digest()?, expected);
+    assert_eq!(
+        owner.retain_native_retrieval_selector(&token, selector)?,
+        expected
+    );
+    owner.abort_native_before_effect(token, "qualified original bound".to_string())?;
+    Ok(())
+}

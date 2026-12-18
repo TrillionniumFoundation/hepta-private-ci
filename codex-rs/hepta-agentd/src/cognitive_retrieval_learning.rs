@@ -66,6 +66,19 @@ impl CognitiveRetrievalLearningSink {
         }
     }
 
+    /// Read the configured original retrieval owner synchronously. The
+    /// callback cannot return a borrowed writer or guard and cannot append.
+    pub(crate) fn with_readonly_writer<T>(
+        &self,
+        operation: impl FnOnce(&LedgerWriter) -> T,
+    ) -> Result<T, String> {
+        let writer = self
+            .writer
+            .lock()
+            .map_err(|_| "retrieval learning ledger writer lock poisoned".to_string())?;
+        Ok(operation(&writer))
+    }
+
     // Historical fixture compatibility only. Production always records the
     // actual retrieval delivery policy/propensity via the complete port.
     #[cfg(test)]

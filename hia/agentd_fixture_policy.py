@@ -31,8 +31,12 @@ QUALIFICATION = (
     (PRODUCT_BINARY, "real_agentd_remember_recall_correct_and_forget_revalidate_physical_sends"),
     (PRODUCT_BINARY, "two_real_agentd_app_servers_never_cross_recall"),
 )
+RETRIEVAL_CAPTURE = (
+    PACKAGE + "::native_retrieval_terminal_capture_durable",
+    "retrieval_v2_uses_real_started_owner_and_cold_query_without_replaying_v1",
+)
 REQUIRED = (
-    PARENT, HISTORY,
+    PARENT, HISTORY, RETRIEVAL_CAPTURE,
     (PACKAGE, "cognitive_context::core::tests::context_reads_real_owner_content_and_removes_committed_tombstones"),
     (PACKAGE, "cognitive_context::core::tests::final_use_binds_complete_owner_cut_not_only_memory_snapshot"),
     (PACKAGE, "cognitive_retrieval_learning::tests::same_rpc_and_observation_replays_idempotently"),

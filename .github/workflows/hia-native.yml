@@ -201,6 +201,7 @@ jobs:
             ${{ runner.temp }}/hia-native-${{ github.run_id }}-${{ github.run_attempt }}/reports
             ${{ runner.temp }}/hia-native-${{ github.run_id }}-${{ github.run_attempt }}/native
             ${{ runner.temp }}/hia-native-${{ github.run_id }}-${{ github.run_attempt }}/policy
+            ${{ runner.temp }}/hia-native-${{ github.run_id }}-${{ github.run_attempt }}/worker-codex
             ${{ runner.temp }}/hia-native-${{ github.run_id }}-${{ github.run_attempt }}/nextest.toml
             ${{ runner.temp }}/hia-native-${{ github.run_id }}-${{ github.run_attempt }}/*-memory-nextest.toml
           if-no-files-found: warn

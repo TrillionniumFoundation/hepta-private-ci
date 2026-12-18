@@ -1,6 +1,8 @@
 use super::*;
 use crate::AgentdMethod;
 use crate::AgentdPayload;
+use codex_hepta_contracts::AgentId;
+use pretty_assertions::assert_eq;
 
 fn selector() -> CognitiveRetrievalAssignmentSelectorV1 {
     CognitiveRetrievalAssignmentSelectorV1 {
@@ -151,4 +153,46 @@ fn current_observation_requires_real_witness_coverage_and_exact_equal_height_cha
     observed
         .validate()
         .expect("later witness is a separate historical observation");
+}
+
+#[test]
+fn original_protocol_export_is_the_shared_selector_contract() {
+    // These assignments must compile without conversions: callers retain the
+    // original Rust type while the schema owner is below Agentd composition.
+    let shared: codex_hepta_contracts::CognitiveRetrievalAssignmentSelectorV1 = selector();
+    let public: crate::CognitiveRetrievalAssignmentSelectorV1 = shared.clone();
+    assert_eq!(public, shared);
+
+    let selector_wire = serde_json::to_string(&shared).expect("shared selector wire");
+    let method = AgentdMethod::CognitiveRetrievalAssignmentCurrentV1 { selector: public };
+    let expected_method = format!(
+        r#"{{"type":"cognitive_retrieval_assignment_current_v1","selector":{selector_wire}}}"#
+    );
+    assert_eq!(
+        serde_json::to_string(&method).expect("method wire"),
+        expected_method
+    );
+    assert_eq!(
+        serde_json::from_str::<AgentdMethod>(&expected_method).expect("original method decode"),
+        method
+    );
+
+    let acknowledgment = CognitiveContextAcknowledgmentV1 {
+        schema_version: 1,
+        revalidation: legacy(),
+        retrieval_assignment: Some(shared),
+    };
+    let revalidation_wire = serde_json::to_string(&legacy()).expect("legacy revalidation wire");
+    let expected_ack = format!(
+        r#"{{"type":"cognitive_context_acknowledged_v1","schema_version":1,"revalidation":{revalidation_wire},"retrieval_assignment":{selector_wire}}}"#
+    );
+    let payload = AgentdPayload::CognitiveContextAcknowledgedV1(acknowledgment);
+    assert_eq!(
+        serde_json::to_string(&payload).expect("ACK wire"),
+        expected_ack
+    );
+    assert_eq!(
+        serde_json::from_str::<AgentdPayload>(&expected_ack).expect("original ACK decode"),
+        payload
+    );
 }

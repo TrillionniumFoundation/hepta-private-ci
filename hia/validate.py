@@ -363,6 +363,13 @@ def owner_tests(run, repo, owners, native, config, environment, dependencies, ru
             agentd_owner_tests(run, repo, native, config, env, deps, junit)
             continue
         name = f"{mode}-{owner['package']}"
+        cli = None
+        if owner["package"] == "codex-hepta-infer-worker-host":
+            env, cli = prepare_codex_cli(run, repo, native, env, deps, consumer="worker")
+            deps += (cli,)
+            admitted = run.stage(name + "-cli-admission", depends=deps,
+                check=lambda _: admit_codex_cli(cli["result"], native))
+            deps += (admitted,)
         owner_config = config
         owner_config_sha256 = None
         if owner["package"] == memory_fixture_policy.PACKAGE:
@@ -401,6 +408,8 @@ def owner_tests(run, repo, owners, native, config, environment, dependencies, ru
             shutil.copyfile(junit, saved)
             if owner_config_sha256 is not None:
                 memory_fixture_policy.admit_configuration(owner_config, owner_config_sha256)
+            if cli is not None:
+                admit_codex_cli(cli["result"], native)
             return junit_result(saved, Path(item["stderr"]),
                                 selection["result"] if selection is not None else None)
         run.stage(name, owner_command(owner["package"], native, owner_config), cwd=repo / "codex-rs",

@@ -141,3 +141,6 @@ mod recovery;
 #[cfg(feature = "qualification-legacy-write")]
 #[path = "witness_qualification_tests.rs"]
 mod qualification;
+
+#[path = "witness_history_tests.rs"]
+mod historical;

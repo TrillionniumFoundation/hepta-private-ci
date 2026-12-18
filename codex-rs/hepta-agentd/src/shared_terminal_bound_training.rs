@@ -83,6 +83,8 @@ impl SharedTerminalCandidateV1 {
             dataset: dataset.clone(),
             source,
             source_relation,
+            retrieval_dataset: None,
+            retrieval_training_profile: None,
             payload_digest: Digest32::of_bytes(&bytes),
             payload_bytes: bytes.len() as u64,
         })

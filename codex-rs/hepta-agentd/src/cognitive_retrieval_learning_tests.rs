@@ -60,7 +60,7 @@ fn trusted(
     }
 }
 
-fn activated_trust() -> ActivatedLearningTrustV1 {
+pub(crate) fn activated_trust() -> ActivatedLearningTrustV1 {
     let trust = LearningEvidenceTrustV1 {
         scope_digest: digest("scope"),
         objective_digest: digest("objective"),
@@ -180,8 +180,14 @@ fn sink() -> (tempfile::TempDir, CognitiveRetrievalLearningSink) {
 pub(crate) fn sink_with_capacity(
     max_records: usize,
 ) -> (tempfile::TempDir, CognitiveRetrievalLearningSink) {
+    sink_with_binding(max_records, digest("agentd-retrieval-learning"))
+}
+
+pub(crate) fn sink_with_binding(
+    max_records: usize,
+    binding: Digest32,
+) -> (tempfile::TempDir, CognitiveRetrievalLearningSink) {
     let temp = tempfile::tempdir().expect("temp");
-    let binding = digest("agentd-retrieval-learning");
     let ledger_path = temp.path().join("learning.ledger");
     let witness_path = temp.path().join("learning.witness");
     let ledger_file = OpenOptions::new()

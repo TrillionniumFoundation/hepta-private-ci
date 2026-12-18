@@ -3432,6 +3432,7 @@ dependencies = [
  "codex-hepta-automation",
  "codex-hepta-contracts",
  "codex-hepta-fleet",
+ "pretty_assertions",
  "serde",
  "serde_json",
 ]
@@ -3633,6 +3634,7 @@ version = "0.0.0"
 dependencies = [
  "codex-hepta-types",
  "ed25519-dalek",
+ "pretty_assertions",
  "serde",
  "serde_json",
 ]
@@ -3761,6 +3763,7 @@ dependencies = [
 name = "codex-hepta-infer-core"
 version = "0.0.0"
 dependencies = [
+ "codex-hepta-cognitive-types",
  "codex-hepta-types",
  "pretty_assertions",
  "serde",
@@ -3870,6 +3873,8 @@ dependencies = [
 name = "codex-hepta-learning-ledger"
 version = "0.0.0"
 dependencies = [
+ "codex-hepta-cognitive-types",
+ "codex-hepta-contracts",
  "codex-hepta-intuition",
  "codex-hepta-memory-retrieval",
  "codex-hepta-types",
