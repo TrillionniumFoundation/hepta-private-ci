@@ -285,3 +285,54 @@ fn exact_revoke_refuses_concurrent_successor_revision_and_elapsed_deadline()
     assert!(registry.read_revocation(&original.lease_id)?.is_none());
     Ok(())
 }
+
+#[test]
+fn revoke_retry_requires_checked_successor_at_revision_limit()
+-> Result<(), Box<dyn std::error::Error>> {
+    let (registry, directory) = fixture(Arc::new(Clock::default()))?;
+    // Seed the original durable owner at its last incrementable lease revision.
+    // The revocation, receipt and retry below use the actual owner methods.
+    {
+        let mut state = registry.lock_state()?;
+        let mut next = state.clone();
+        next.leases
+            .get_mut("bounded-original-lease")
+            .ok_or("original absent")?
+            .revision = u64::MAX - 1;
+        next.store_revision = next_revision(next.store_revision)?;
+        registry.persist_or_fence(&mut state, next)?;
+    }
+    let before = Instant::now() + Duration::from_secs(/*secs*/ 10);
+    let receipt = registry.revoke_before(
+        "bounded-original-lease",
+        u64::MAX - 1,
+        [9; 32],
+        before,
+    )?;
+    assert_eq!(receipt.previous_lease_revision, u64::MAX - 1);
+    assert_eq!(receipt.lease_revision, u64::MAX);
+    let frontier = registry.frontier()?;
+    let bytes = std::fs::read(directory.path().join("authority-leases.json"))?;
+    assert_eq!(
+        registry.revoke("bounded-original-lease", u64::MAX - 1, [9; 32])?,
+        receipt
+    );
+    assert_eq!(
+        registry.revoke_before("bounded-original-lease", u64::MAX - 1, [9; 32], before)?,
+        receipt
+    );
+    assert_eq!(
+        registry.revoke("bounded-original-lease", u64::MAX, [9; 32]),
+        Err(AuthorityLeaseError::Revoked)
+    );
+    assert_eq!(
+        registry.revoke_before("bounded-original-lease", u64::MAX, [9; 32], before),
+        Err(AuthorityLeaseError::Revoked)
+    );
+    assert_eq!(registry.frontier()?, frontier);
+    assert_eq!(
+        std::fs::read(directory.path().join("authority-leases.json"))?,
+        bytes
+    );
+    Ok(())
+}
