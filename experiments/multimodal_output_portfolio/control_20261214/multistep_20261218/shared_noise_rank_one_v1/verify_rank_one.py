@@ -90,6 +90,19 @@ def check_laws(core):
     close("zero-time", core.hit_cdf(F(1), F(0), F(0), F(1)), mp.mpf(0))
 
 
+def check_tiny_time(core):
+    t = 1e-200
+    exact_t = number(t)
+    log_f = -mp.log(2*mp.pi)/2-3*mp.log(exact_t)/2-1/(2*exact_t)
+    record("tiny-time-hit-rounds-to-zero",core.hit_density(1,t,0,1)==0
+           and log_f < -1075*mp.log(2),reference_log=mp.nstr(log_f,72))
+    reference = 1/mp.sqrt(2*mp.pi*exact_t)
+    ratio = number(core.killed_density(1,t,0,0,1))/reference
+    close("tiny-time-killed-relative",ratio,mp.mpf(1),"2e-12",
+          omitted_image_relative_bound_log=mp.nstr(-2/exact_t,72))
+    close("tiny-time-absorbing-boundary",core.killed_density(1,t,1,0,1),mp.mpf(0))
+
+
 def check_portfolios(core):
     cells = tuple(core.Cell(F(0), h, F(1), F(0), F(1), F(0))
                   for h in (F(1,2), F(1)))
@@ -184,6 +197,7 @@ def main():
     failure = None
     try:
         check_laws(core)
+        check_tiny_time(core)
         check_portfolios(core)
         check_exact_geometry(core)
         if args.core.read_bytes()!=raw:
@@ -200,7 +214,7 @@ def main():
     for name,value in (("RESULT.json",result),("PORTFOLIOS.json",PORTFOLIOS)):
         (args.output/name).write_text(json.dumps(value,ensure_ascii=False,indent=2)+"\n")
     print(json.dumps(result,ensure_ascii=False))
-    return 0 if failure is None and result["checks"]==312 and result["passed"]==312 else 4
+    return 0 if failure is None and result["checks"]==315 and result["passed"]==315 else 4
 
 
 if __name__=="__main__":

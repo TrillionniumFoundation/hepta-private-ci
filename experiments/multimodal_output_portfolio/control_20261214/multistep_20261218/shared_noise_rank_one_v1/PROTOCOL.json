@@ -2,19 +2,20 @@
   "schema": "aligned-rank-one-common-current-audit-v1",
   "scientific_freeze": "e37229dc3d43adcf75139b8a97c5d4b2d3d9f15f",
   "scientific_source_sha256": {
-    "rank_one.py": "0ec6ef4effecbb263fdef989ba5169feb8991d91305f81fce6a7cc3728f9b62f",
-    "verify_rank_one.py": "62d88ea00d4b45632e7e1008f82ec0c08bf2d066ca97e4a01439d9cc96f9960b",
+    "rank_one.py": "761aac23660ee21b1a89935f5887a6c9c3738d42404918c68cb155204f1ab182",
+    "verify_rank_one.py": "a5555e6de0a245551b5f6fbe5b7d8a04c9360990839d78f32c19efab55c6989e",
     "DERIVATION_ZH.md": "00871dec962c8bc89a2c5e8f84f0196a7a392d16688b58751039974ffa945e18"
   },
   "precision_decimal_digits": 70,
   "checks": {
-    "expected": 312,
+    "expected": 315,
     "law_cases": 11,
     "law_checks": 78,
     "portfolio_rows": 36,
     "portfolio_checks": 216,
     "four_cell_support_and_marginal_checks": 10,
-    "exact_geometry_checks": 8
+    "exact_geometry_checks": 8,
+    "tiny_positive_time_checks": 3
   },
   "law_cases": {
     "cartesian": {
@@ -109,9 +110,9 @@
   },
   "reader_revision": {
     "initial_git_blob": "e572c0a070da33bf117e1b12a30c3d454689feb3",
-    "final_git_blob": "56242e309e8e791b2a96f9285f7c92b27594e490",
+    "final_git_blob": "11715a29d14bf44eebe7443c6091197cae21a149",
     "before_first_execution": true,
-    "change": "Append, flush and fsync each completed audit row; formulas, cases and tolerances unchanged."
+    "change": "Immediate append/flush/fsync; preserve original 312 checks and add 3 pre-execution tiny-time checks."
   },
   "colab_contract": {
     "request_id": "ndu81f0-shared-noise-rank-one-v1",
@@ -120,7 +121,10 @@
     "required_mpmath_version": "1.3.0",
     "package_installation": false,
     "collect_max_bytes": 2097152,
-    "artifacts": ["RANK_ONE_COLAB_EXECUTION.json", "RANK_ONE_COLAB_ORIGINALS.zip"]
+    "artifacts": [
+      "RANK_ONE_COLAB_EXECUTION.json",
+      "RANK_ONE_COLAB_ORIGINALS.zip"
+    ]
   },
   "decision_rules": [
     "Persist every failed row and original execution output.",
@@ -128,6 +132,13 @@
     "No parameter or tolerance change after observing execution.",
     "Exact rational geometry determines simultaneous events before float evaluation.",
     "A known-law reference cannot establish neural generator law identification or multimodal quality."
-  ]
+  ],
+  "numerical_revision": {
+    "before_first_execution": true,
+    "reason": "Static peer identified t**3/variance underflow inside the admitted positive-time domain.",
+    "change": "Log first-passage density and standardized killed density; equations and original tolerances unchanged.",
+    "tiny_time": 1e-200,
+    "additional_checks": 3,
+    "original_core_git_blob": "811c336a086209791b8d5983a956d8c62d1f0a86"
+  }
 }
-

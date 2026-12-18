@@ -87,16 +87,20 @@ def hit_density(level, time, mu, sigma):
     h, t, drift, noise = domain(level, time, mu, sigma)
     if t == 0:
         return 0.0
-    return h*math.exp(-(h-drift*t)**2/(2*noise**2*t))/(noise*math.sqrt(2*math.pi*t**3))
+    standard = (h-drift*t)/(noise*math.sqrt(t))
+    log_value = (math.log(h)-math.log(noise)-0.5*math.log(2*math.pi)
+                 -1.5*math.log(t)-0.5*standard*standard)
+    return math.exp(log_value)
 
 
 def killed_density(level, time, position, mu, sigma):
     h, t, drift, noise = domain(level, time, mu, sigma)
     z = float(position)
     need(t > 0 and math.isfinite(z) and z <= h, "Positive time and killed halfline")
-    variance = noise**2*t
-    gaussian = math.exp(-(z-drift*t)**2/(2*variance))/math.sqrt(2*math.pi*variance)
-    return gaussian*(-math.expm1(2*h*(z-h)/variance))
+    scale = noise*math.sqrt(t)
+    standard = (z-drift*t)/scale
+    gaussian = math.exp(-0.5*standard*standard-math.log(scale)-0.5*math.log(2*math.pi))
+    return gaussian*(-math.expm1(2*(h/scale)*((z-h)/scale)))
 
 
 def nested_completion(cells, time, mu, sigma):

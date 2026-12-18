@@ -56,7 +56,7 @@ try:
         raise RuntimeError("Frozen once-only audit failed")
     inner = json.loads((stage/"execution/END.original.json").read_text())
     result = json.loads((stage/"execution/results/RESULT.json").read_text())
-    if not inner["complete"] or result["checks"]!=312 or result["passed"]!=312 or result["failure"]:
+    if not inner["complete"] or result["checks"]!=315 or result["passed"]!=315 or result["failure"]:
         raise RuntimeError("Outer return and complete scientific result differ")
     record.update(complete=True,scientific_result=result,child_receipt=inner)
 except BaseException:
