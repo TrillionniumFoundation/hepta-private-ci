@@ -1907,6 +1907,40 @@
       "source_sha256": "d21618a76bb6b30fa500154dd717107b3e133c41c3a1af49deafced0974c5293",
       "authored_from_revision": "89c28748d90420bdc77b93e702e60c15a88e9930",
       "abi_contract": "hia/neuron_plasticity.contract.json"
+    },
+    {
+      "module": "artifact_registry_decision",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/artifact_registry_decision.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "ArtifactRegistry append validation and is_eligible are reached by ArtifactOwnerHost stage_compatibility_registration and payload durability, plus pinned/selection/sensor-core registry readers. The public eligible_candidates API is covered but has only test/qualification callers at the authored revision. Original owner retains identity/idempotency admission, record limit, sequence/chain construction, event index, persistence, locks and transactions. HIA decides manifest/state validation and traverses the full predecessor table. Agentd feature forwarding is linkage; it does not claim an additional durable writer migration.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-learning-artifacts",
+          "path": "codex-rs/hepta-learning-artifacts",
+          "link_feature": "artifact-registry-decision"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-learning-artifacts",
+              "path": "codex-rs/hepta-learning-artifacts"
+            }
+          ],
+          "link_feature": "artifact-registry-decision"
+        }
+      ],
+      "raw_abi_gate": "test_artifact_registry_decision_abi.py",
+      "source_git_blob": "68692b48582936c306b972e7a23efc4785eb0e88",
+      "source_sha256": "94bfb734fe4ecfcbf6dd1fa91db2f6f03880913efac0d89ca314e13c6c1b890c",
+      "authored_from_revision": "669d503e4e398e62c90b3e594e25d625134ffbc5"
     }
   ],
   "platform_components": [

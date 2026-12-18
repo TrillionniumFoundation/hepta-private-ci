@@ -46,3 +46,6 @@ impl<T, E> FixtureError<E> for Result<T, E> {
         }
     }
 }
+
+#[path = "artifact_fixture_evidence.rs"]
+pub(crate) mod artifact_fixture_evidence;

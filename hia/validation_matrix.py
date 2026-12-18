@@ -182,12 +182,22 @@ def check_evidence(repo, root, summary):
                 selected = fixtures.supervisor_fixture_policy.admit_inventory(repo, inventory)
             elif package == fixtures.app_server_fixture_policy.PACKAGE:
                 selected = fixtures.app_server_fixture_policy.admit_inventory(repo, inventory, mode == "native")
+            elif package == fixtures.artifact_fixture_policy.PACKAGE:
+                selected = fixtures.artifact_fixture_policy.replay_inventory(
+                    repo, inventory, stages[prefix + "-selection"]["result"],
+                    root / "reports" / (mode + "-artifact"))
             elif fixtures.has_fixture(package):
                 selected = fixtures.admit_inventory(repo, inventory)
             result = validate.junit_result(xml, log, selected)
             if package == agentd.PACKAGE:
                 agentd_results[mode][owner["profile"]] = result
         require(result["tests"] == recorded["tests"], "JUnit count differs from stage receipt: " + name)
+        if package == fixtures.artifact_fixture_policy.PACKAGE:
+            current = {key: (row["bytes"], row["sha256"])
+                       for key, row in result["fixture_reports"].items()}
+            admitted = {key: (row["bytes"], row["sha256"])
+                        for key, row in recorded["fixture_reports"].items()}
+            require(current == admitted, "artifact child completion bytes changed: " + name)
     for mode, selected in agentd_plans.items():
         agentd.admit_coverage(repo, selected, agentd_results[mode])
     for name, key in expected["reports"].items():

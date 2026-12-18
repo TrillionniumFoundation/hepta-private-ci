@@ -51,6 +51,7 @@ impl fmt::Display for NativeAbiError {
 impl Error for NativeAbiError {}
 
 #[cfg(any(
+    feature = "artifact-registry-decision",
     feature = "prompt-lifecycle-revision",
     feature = "agent-run-deadline",
     feature = "agent-run-transition",
@@ -258,3 +259,8 @@ pub use learning_ledger_retrieval::learning_ledger_retrieval;
 mod neuron_plasticity;
 #[cfg(feature = "neuron-plasticity")]
 pub use neuron_plasticity::neuron_plasticity;
+
+#[cfg(feature = "artifact-registry-decision")]
+mod artifact_registry_decision;
+#[cfg(feature = "artifact-registry-decision")]
+pub use artifact_registry_decision::artifact_registry_decision;

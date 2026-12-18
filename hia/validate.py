@@ -31,6 +31,7 @@ import xml.etree.ElementTree as ET
 import agentd_fixture_policy
 import app_server_fixture_policy
 import app_server_test_support
+import artifact_fixture_policy
 import exec_server_version_support
 from consumer_manifest import select_consumers
 from crash_fixture_policy import admit_result, has_fixture, native_feature_arguments, prepare_selection
@@ -386,6 +387,9 @@ def owner_tests(run, repo, owners, native, config, environment, dependencies, ru
     junit = store / "local/junit.xml"
     for owner in owners:
         env = owner_environment(environment, owner["package"], runtime_support)
+        if owner["package"] == artifact_fixture_policy.PACKAGE:
+            env = artifact_fixture_policy.owner_environment(
+                env, run.output / "reports" / (mode + "-artifact"))
         deps = owner_dependencies(dependencies, owner["package"], runtime_support)
         if owner["package"] == agentd_fixture_policy.PACKAGE:
             agentd_owner_tests(run, repo, native, config, env, deps, junit)
@@ -609,6 +613,7 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                           "test_ndu_fixed_abi.py", "test_automation_interval_math_abi.py",
                           "test_learning_ledger_event_abi.py",
                           "test_prompt_lifecycle_revision_abi.py",
+                          "test_artifact_registry_decision_abi.py",
                           "test_learning_ledger_append_abi.py",
                           "test_learning_ledger_retrieval_abi.py") and "RUSTC" in base:
                 command.extend(["--rustc", base["RUSTC"]])
