@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.theta-orchestrator-observation-v2.hia-static-review.v1",
+  "reviewer": "/root/hia_runtime_audit",
+  "result": "PASS_STATIC_TWO_OBSERVATION_INSERTIONS_ONLY",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "commit": "622914d5d54edffefc03e893fb8e0d6069a41638",
+  "scope": "Cloud source inspection only. Neither orchestrator version, any embedded Python code, data RPC, receiver, controller or verifier was invoked.",
+  "source_v1": {
+    "path": "qualification/wsp_theta200m_endpoint_byte_preservation_20261218_6016/controller_admission_20261218_v1/source/byte_batch_orchestrator.js",
+    "blob": "5d65854fb8a1eb45b6ae196f8f6cf82762eac8f9",
+    "bytes": 10859,
+    "sha256": "2edb8f23cbda45de1ed6d96950848a9d509f3431ed003d38d7925bf3ef61ecb3"
+  },
+  "source_v2": {
+    "path": "qualification/wsp_theta200m_endpoint_byte_preservation_20261218_6016/controller_admission_20261218_v1/preparation_only/byte_batch_orchestrator_v2_observation_proposal.js",
+    "blob": "7ca15aefd47e58c7aa4f335d42b4302739ec9df5",
+    "bytes": 10964,
+    "sha256": "4ea2e384708d05a39a08d18f187816ad658f78697fe1b5c7bbf362cfef43eee9"
+  },
+  "verification": {
+    "full_v1_source_read": true,
+    "v2_exact_two_line_removal_recovers_v1": true,
+    "sha_method": "Published 2640-byte ASCII SHA256 helper was fully read; only this pure helper was evaluated on empty, abc and 56-byte standard vectors and the exact cloud-retrieved source strings. All vectors and all three source hashes matched.",
+    "checksum_helper_sha256": "392f5d460a6c6a559699fad08f891f1f668a53f2b67975fd02d4f34cd30a828b",
+    "python_or_js_application_entry_executed": false,
+    "final_python_AST_claimed": false
+  },
+  "findings": [
+    "store(key+\"_frozen_network_request\",frozenRequest) precedes the first await put of network_requests. It preserves the full proposed request even when that first local persistence call throws. It does not dispatch a network request.",
+    "state.last_stage_before_failure=state.stage precedes catch's overwrite of state.stage. It preserves the last program stage without changing return values, halt_new_requests, exception persistence or receiver accounting.",
+    "Removing exactly these two inserted lines reproduces every byte of the 10859-byte v1. The data request arguments, call order, envelope serialization and hashes, 60000-byte persistence segments, controller argv, original input and source gates, 64 MiB floor, process polling and failure-stop paths are unchanged.",
+    "No substantive blocker was found in this two-line observation delta."
+  ],
+  "limitations": [
+    "The store copy is session preservation, not a filesystem fsync or proof that the corresponding local persistence or remote request happened.",
+    "last_stage_before_failure is a diagnostic program-stage observation. A controller_in_flight or network_in_flight stage is not independently a terminal receipt or exact invocation count.",
+    "Caller-supplied source/configuration pins must explicitly name this proposed version before any future use. This review does not reinterpret past v1 observations, approve new scientific work or claim that v2 has run.",
+    "This is a source-delta review, not execution of the scheduler, validation of all actual scheduler directory schemas or qualification of the final archive."
+  ],
+  "actual_counts": {
+    "data_RPC": 0,
+    "device_calls": 0,
+    "local_processes": 0,
+    "controller": 0,
+    "receiver": 0,
+    "verifier": 0,
+    "models": 0,
+    "archive_payload_bytes_read": 0,
+    "source_entries_run": 0
+  }
+}
