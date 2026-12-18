@@ -176,6 +176,19 @@ pub struct FencedFinalHoldoutOwnerV1<S> {
     poisoned: bool,
 }
 
+#[cfg(any(test, feature = "qualification-file-observation"))]
+impl FencedFinalHoldoutOwnerV1<crate::LockedFileFinalHoldoutCasStoreV1> {
+    pub(crate) fn qualification_file_bytes(
+        &mut self,
+        maximum_bytes: u64,
+    ) -> Result<Vec<u8>, crate::LockedFileCasErrorV1> {
+        if self.poisoned {
+            return Err(crate::LockedFileCasErrorV1::Indeterminate);
+        }
+        self.store.qualification_file_bytes(maximum_bytes)
+    }
+}
+
 impl<S: FinalHoldoutCasStoreV1> FencedFinalHoldoutOwnerV1<S> {
     /// Initialize a previously absent authoritative record.
     pub fn initialize(
@@ -284,6 +297,63 @@ impl<S: FinalHoldoutCasStoreV1> FencedFinalHoldoutOwnerV1<S> {
     #[must_use]
     pub fn fence(&self) -> &HoldoutWriterFenceV1 {
         &self.fence
+    }
+
+    /// Reconcile an original consumption without CAS, consumption or release.
+    /// The namespace and historical receipt are returned only while this exact
+    /// owner still matches the current authoritative store. A later owner may
+    /// read the same historical record after normal fenced recovery.
+    pub(crate) fn read_consumption(
+        &mut self,
+        plan: &CrossFoldPlanReceiptV1,
+    ) -> Result<(Digest32, Option<FinalHoldoutJournalReceiptV1>), FencedHoldoutError> {
+        if self.poisoned {
+            return Err(FencedHoldoutError::Poisoned);
+        }
+        let current = match self.store.load(self.binding) {
+            Ok(current) => current.ok_or(FencedHoldoutError::Missing)?,
+            Err(FinalHoldoutCasStoreError::Indeterminate) => {
+                self.poisoned = true;
+                return Err(FencedHoldoutError::Indeterminate);
+            }
+            Err(error) => return Err(FencedHoldoutError::Store(error)),
+        };
+        current.validate(self.binding)?;
+        if current.fence != self.fence {
+            self.poisoned = true;
+            return Err(FencedHoldoutError::StaleFence);
+        }
+        if current.state_digest != self.state_digest {
+            self.poisoned = true;
+            return Err(FencedHoldoutError::Conflict);
+        }
+        let journal =
+            FinalHoldoutJournalV1::from_snapshot_with_record_limit(current.journal, MAX_RECORDS)
+                .map_err(|_| FencedHoldoutError::Corrupt)?;
+        if journal.snapshot() != self.journal.snapshot() {
+            return Err(FencedHoldoutError::Corrupt);
+        }
+        let Some(record) = journal
+            .records()
+            .iter()
+            .find(|record| record.plan.plan_id == plan.plan_id)
+        else {
+            return Ok((self.binding, None));
+        };
+        if &record.plan != plan {
+            return Err(FencedHoldoutError::Binding);
+        }
+        Ok((
+            self.binding,
+            Some(FinalHoldoutJournalReceiptV1 {
+                disposition: crate::HoldoutUseDispositionV1::Recorded,
+                sequence: record.sequence,
+                record_digest: record.record_digest,
+                head_digest: record.record_digest,
+                use_receipt: record.use_receipt.clone(),
+                authority: codex_hepta_types::AuthorityPosture::DENY_ALL,
+            }),
+        ))
     }
 
     #[must_use]

@@ -1,4 +1,5 @@
 use super::*;
+use pretty_assertions::assert_eq;
 
 use std::fs;
 use std::fs::OpenOptions;
@@ -475,3 +476,9 @@ fn corrupt_original_locked_file_is_refused_without_rewrite() -> Result<(), Box<d
     }
     Ok(())
 }
+
+#[path = "fenced_holdout_current_tests.rs"]
+mod current_tests;
+
+#[path = "fenced_holdout_file_physical_tests.rs"]
+mod physical_tests;
