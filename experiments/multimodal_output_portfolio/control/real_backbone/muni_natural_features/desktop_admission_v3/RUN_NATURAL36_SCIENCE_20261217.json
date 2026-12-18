@@ -1,0 +1,122 @@
+{
+  "schema": "muni-natural36-prospective-science-run-v1",
+  "status": "frozen_before_first_scientific_execution",
+  "host": "desktop",
+  "task_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1",
+  "executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/venv/bin/python",
+  "args": [
+    "-I",
+    "-B",
+    "-u",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/isolated_entry.py",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/sources",
+    "run_quality.py",
+    "--admission",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/admission_prepared_v3/admission.json",
+    "--output",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/science"
+  ],
+  "idempotency_key": "ndu-natural36-desktop-science-v1-20261217-d7198f9f",
+  "timeout_seconds": 360,
+  "memory_max_bytes": 4294967296,
+  "cpu_quota_percent": 100,
+  "nice": 15,
+  "env": {
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8"
+  },
+  "immutable_entry": {
+    "git_blob": "9bdc72851d5a4ee9dd6dd9efcf7e75fdd163d1e0",
+    "bytes": 2222,
+    "sha256": "b9d87b426c81951284a31378ed414a34a1a120a4c98e0ba0291c79d70a424e7d"
+  },
+  "scientific_source": {
+    "git_blob": "cd8c8fd0e6c9705c3bda62476b7cb953a37ecd40",
+    "bytes": 28023,
+    "sha256": "d4aafd242e5b965389a0c40f568170ff61e9f2c2466fd182f908ec8e0696e11b"
+  },
+  "admission": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/admission_prepared_v3/admission.json",
+    "git_blob": "d7198f9f3e7a294dec33cb3241c7297fa2441664",
+    "bytes": 37193,
+    "sha256": "7065e79927b01ec4b8a769d8d17152fdcdf314fd09d9c4415c2fd1ab92052371",
+    "normal_job_id": "1a286ee6752-774e-3f3c",
+    "normal_job_host": "desktop",
+    "normal_exit_code": 0,
+    "whole_seconds": 35.69849975919351,
+    "complete": true,
+    "quality_output_observed": false
+  },
+  "source_stage": {
+    "files": 42,
+    "bytes": 597103,
+    "receipt_git_blob": "285ae36f481076fe582205b142960bbc7ccd4cab",
+    "rehash_by_v3_admission": true
+  },
+  "route_decision": {
+    "selected_route": "cpu_reference",
+    "phase": "one first fixed scientific pilot",
+    "reason": "The preferred normal Colab control CLI is on configured host rog. Its latest normal file read failed with no eligible reachable endpoint. Exact cloud input contract is still unadmitted. The desktop CPU reference is fully admitted; execute that predeclared reference without selecting a device from quality outcomes.",
+    "preferred_provider": "colab",
+    "last_successful_colab_evaluation_utc": "2026-12-18T01:57:11.528073+00:00",
+    "last_colab_ready": true,
+    "last_colab_active_runtime_count": 0,
+    "last_kaggle_blocker": "HTTP_ERROR",
+    "colab_current_unavailable_not_proven": true,
+    "current_cloud_FSIZE_not_confirmed": true,
+    "normal_rog_failure_git_blob": "785ffd105d4afea261020af1539b8d39821a8dac",
+    "original_route_file_preserved": true,
+    "automatic_account_rotation": false
+  },
+  "frozen_design": {
+    "images": 8,
+    "flow_seeds": [
+      1011101,
+      1011102,
+      1011103
+    ],
+    "posteriors": [
+      "mean",
+      "sampled"
+    ],
+    "contexts": [
+      "matched",
+      "cyclic_shift_1"
+    ],
+    "euler_steps": [
+      1,
+      7,
+      25
+    ],
+    "CFG": 4,
+    "plans": 36,
+    "generated_rows": 288,
+    "baseline_rows": 40,
+    "flow_batch_NFE": 792,
+    "flow_sample_NFE": 6336,
+    "total_counted_dense_MAC": 1083095433216,
+    "source_science_seconds": 300,
+    "model_training_steps": 0
+  },
+  "scope": {
+    "first_science_in_this_task": true,
+    "no_prior_unknown_natural36_job_replayed": true,
+    "old_colab_step_projection_replayed": false,
+    "automatic_retry": false,
+    "output_create_only": true,
+    "source_bytes_changed": false,
+    "model_weights_frozen": true,
+    "raw_text_audio_video_generation": false,
+    "heldout_population_claim": false,
+    "quality_gain_claim": false
+  },
+  "success_requirements": [
+    "Original 36-plan and 328-row coverage; all precision, original weight identity and cost checks",
+    "Original complete publication and final artifact inventory, all retained successes/failures, actual exit0",
+    "300-second source cap including final serialization, 360-second ordinary outer supervisor, 4GiB requested MemoryMax and observed peak check",
+    "No adoption or training-success inference from this descriptive feature-space pilot"
+  ]
+}
