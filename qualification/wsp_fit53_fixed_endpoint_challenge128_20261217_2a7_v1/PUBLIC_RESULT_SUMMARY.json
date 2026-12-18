@@ -1,0 +1,821 @@
+{
+  "schema": "fixed-endpoint-challenge-public-summary-v1",
+  "execution_status": "COMPLETED",
+  "scientific_interpretation": "UNSEEN_PER_WORLD_ROOT_FLOOR_FAILED",
+  "result_sha256": "c100b09f59a7c3b8132ec97f7f8e6e07432aedc95d6eebf19948d9c883be4dc1",
+  "protocol_sha256": "2a4aff85f9baf702b2920dfe7a2ef8601ef498c04867432f1703d91db0cb411b",
+  "input_manifest_sha256": "fb92528fe27ec8c0ef0c050f82f3dfbf0d4e5e74ac298479402936963389e876",
+  "design_exposure": {
+    "parent": "Inherited original checkpoint; this stage performs no fit.",
+    "raw_autograd_f32": "Original shared parent/body intervention plus 196-head BP on old33 only; fixed final step; prior complete F32 cast.",
+    "reachable_repair_f32": "Additional exposed161 repair: old33 plus the previous prospective128; unique A3/B3 bytes.",
+    "robust_f32": "Original shared parent plus robust margin repair on old33 only."
+  },
+  "alpha": "0",
+  "matched_data_edit_vs_training": false,
+  "summary": {
+    "all": {
+      "worlds": 128,
+      "repair_below_floor_any_law_worlds": 15,
+      "arms": {
+        "parent": {
+          "changed_actions": 0,
+          "any_law_any_state_regression_worlds": 0,
+          "laws": {
+            "independent": {
+              "n": 128,
+              "absolute_root_mean": 0.1806234573256918,
+              "mean": 0.0,
+              "negative_roots": 0,
+              "zero_roots": 128,
+              "positive_roots": 0,
+              "minimum": 0.0,
+              "maximum": 0.0,
+              "all_state_negative_count": 0,
+              "all_state_positive_count": 0,
+              "mean_world_brier": 0.22092818837200956,
+              "mean_world_logloss": 0.6308741077960911
+            },
+            "learned": {
+              "n": 128,
+              "absolute_root_mean": 0.1676288032187621,
+              "mean": 0.0,
+              "negative_roots": 0,
+              "zero_roots": 128,
+              "positive_roots": 0,
+              "minimum": 0.0,
+              "maximum": 0.0,
+              "all_state_negative_count": 0,
+              "all_state_positive_count": 0,
+              "mean_world_brier": 0.2244470398442969,
+              "mean_world_logloss": 0.6384313216667674
+            }
+          }
+        },
+        "raw_autograd_f32": {
+          "changed_actions": 1539,
+          "any_law_any_state_regression_worlds": 60,
+          "laws": {
+            "independent": {
+              "n": 128,
+              "absolute_root_mean": 0.18803714940266725,
+              "mean": 0.007413692076975458,
+              "negative_roots": 12,
+              "zero_roots": 90,
+              "positive_roots": 26,
+              "minimum": -0.39275737722054405,
+              "maximum": 0.6068415562151618,
+              "all_state_negative_count": 498,
+              "all_state_positive_count": 2027,
+              "mean_world_brier": 0.2206711376626415,
+              "mean_world_logloss": 0.630250922295728
+            },
+            "learned": {
+              "n": 128,
+              "absolute_root_mean": 0.1754489196215634,
+              "mean": 0.00782011640280127,
+              "negative_roots": 12,
+              "zero_roots": 90,
+              "positive_roots": 26,
+              "minimum": -0.3443191278245431,
+              "maximum": 0.6223137743358802,
+              "all_state_negative_count": 490,
+              "all_state_positive_count": 2035,
+              "mean_world_brier": 0.2243097546424269,
+              "mean_world_logloss": 0.6380888525469662
+            }
+          }
+        },
+        "reachable_repair_f32": {
+          "changed_actions": 848,
+          "any_law_any_state_regression_worlds": 67,
+          "laws": {
+            "independent": {
+              "n": 128,
+              "absolute_root_mean": 0.18665633849258714,
+              "mean": 0.006032881166895343,
+              "negative_roots": 10,
+              "zero_roots": 98,
+              "positive_roots": 20,
+              "minimum": -0.39275737722054405,
+              "maximum": 0.3338936558393507,
+              "all_state_negative_count": 426,
+              "all_state_positive_count": 1122,
+              "mean_world_brier": 0.2208883628955561,
+              "mean_world_logloss": 0.63077195561724
+            },
+            "learned": {
+              "n": 128,
+              "absolute_root_mean": 0.1744425124657818,
+              "mean": 0.006813709247019678,
+              "negative_roots": 10,
+              "zero_roots": 98,
+              "positive_roots": 20,
+              "minimum": -0.3443191278245431,
+              "maximum": 0.3743931961919145,
+              "all_state_negative_count": 410,
+              "all_state_positive_count": 1138,
+              "mean_world_brier": 0.22444255460693838,
+              "mean_world_logloss": 0.6384129319451085
+            }
+          }
+        },
+        "robust_f32": {
+          "changed_actions": 945,
+          "any_law_any_state_regression_worlds": 66,
+          "laws": {
+            "independent": {
+              "n": 128,
+              "absolute_root_mean": 0.18262681895647764,
+              "mean": 0.0020033616307858397,
+              "negative_roots": 11,
+              "zero_roots": 95,
+              "positive_roots": 22,
+              "minimum": -0.39275737722054405,
+              "maximum": 0.1762499999999983,
+              "all_state_negative_count": 459,
+              "all_state_positive_count": 1270,
+              "mean_world_brier": 0.2208724320841091,
+              "mean_world_logloss": 0.6307356580224025
+            },
+            "learned": {
+              "n": 128,
+              "absolute_root_mean": 0.16990995944202167,
+              "mean": 0.0022811562232595535,
+              "negative_roots": 11,
+              "zero_roots": 95,
+              "positive_roots": 22,
+              "minimum": -0.3443191278245431,
+              "maximum": 0.1762500000000997,
+              "all_state_negative_count": 443,
+              "all_state_positive_count": 1286,
+              "mean_world_brier": 0.2244325033270229,
+              "mean_world_logloss": 0.6383897622595622
+            }
+          }
+        }
+      },
+      "planned_pairwise": {
+        "repair_minus_parent": {
+          "first": "reachable_repair_f32",
+          "second": "parent",
+          "laws": {
+            "independent": {
+              "n": 128,
+              "mean": 0.006032881166895343,
+              "negative_roots": 10,
+              "zero_roots": 98,
+              "positive_roots": 20,
+              "minimum": -0.39275737722054405,
+              "maximum": 0.3338936558393507,
+              "all_state_negative_count": 426,
+              "all_state_positive_count": 1122
+            },
+            "learned": {
+              "n": 128,
+              "mean": 0.006813709247019678,
+              "negative_roots": 10,
+              "zero_roots": 98,
+              "positive_roots": 20,
+              "minimum": -0.3443191278245431,
+              "maximum": 0.3743931961919145,
+              "all_state_negative_count": 410,
+              "all_state_positive_count": 1138
+            }
+          }
+        },
+        "repair_minus_raw_autograd": {
+          "first": "reachable_repair_f32",
+          "second": "raw_autograd_f32",
+          "laws": {
+            "independent": {
+              "n": 128,
+              "mean": -0.001380810910080114,
+              "negative_roots": 10,
+              "zero_roots": 113,
+              "positive_roots": 5,
+              "minimum": -0.6068415562151618,
+              "maximum": 0.3338936558393507,
+              "all_state_negative_count": 1235,
+              "all_state_positive_count": 345
+            },
+            "learned": {
+              "n": 128,
+              "mean": -0.0010064071557815911,
+              "negative_roots": 10,
+              "zero_roots": 113,
+              "positive_roots": 5,
+              "minimum": -0.6223137743358802,
+              "maximum": 0.3743931961919145,
+              "all_state_negative_count": 1234,
+              "all_state_positive_count": 346
+            }
+          }
+        },
+        "repair_minus_robust": {
+          "first": "reachable_repair_f32",
+          "second": "robust_f32",
+          "laws": {
+            "independent": {
+              "n": 128,
+              "mean": 0.004029519536109504,
+              "negative_roots": 6,
+              "zero_roots": 118,
+              "positive_roots": 4,
+              "minimum": -0.09,
+              "maximum": 0.3338936558393507,
+              "all_state_negative_count": 314,
+              "all_state_positive_count": 199
+            },
+            "learned": {
+              "n": 128,
+              "mean": 0.004532553023760125,
+              "negative_roots": 6,
+              "zero_roots": 118,
+              "positive_roots": 4,
+              "minimum": -0.09,
+              "maximum": 0.3743931961919145,
+              "all_state_negative_count": 314,
+              "all_state_positive_count": 199
+            }
+          }
+        }
+      },
+      "repair_root_floor": {
+        "independent": {
+          "n": 128,
+          "mean": -0.0028617451613780257,
+          "negative_roots": 15,
+          "zero_roots": 110,
+          "positive_roots": 3,
+          "minimum": -0.39275737722054405,
+          "maximum": 0.3338936558393507
+        },
+        "learned": {
+          "n": 128,
+          "mean": -0.0020235246178213176,
+          "negative_roots": 15,
+          "zero_roots": 110,
+          "positive_roots": 3,
+          "minimum": -0.3443191278245431,
+          "maximum": 0.3743931961919145
+        }
+      }
+    },
+    "iid": {
+      "worlds": 64,
+      "repair_below_floor_any_law_worlds": 14,
+      "arms": {
+        "parent": {
+          "changed_actions": 0,
+          "any_law_any_state_regression_worlds": 0,
+          "laws": {
+            "independent": {
+              "n": 64,
+              "absolute_root_mean": 0.22970439102029291,
+              "mean": 0.0,
+              "negative_roots": 0,
+              "zero_roots": 64,
+              "positive_roots": 0,
+              "minimum": 0.0,
+              "maximum": 0.0,
+              "all_state_negative_count": 0,
+              "all_state_positive_count": 0,
+              "mean_world_brier": 0.22048433337867443,
+              "mean_world_logloss": 0.6305529833426416
+            },
+            "learned": {
+              "n": 64,
+              "absolute_root_mean": 0.21881170498921687,
+              "mean": 0.0,
+              "negative_roots": 0,
+              "zero_roots": 64,
+              "positive_roots": 0,
+              "minimum": 0.0,
+              "maximum": 0.0,
+              "all_state_negative_count": 0,
+              "all_state_positive_count": 0,
+              "mean_world_brier": 0.22398770394194986,
+              "mean_world_logloss": 0.6381033433761426
+            }
+          }
+        },
+        "raw_autograd_f32": {
+          "changed_actions": 902,
+          "any_law_any_state_regression_worlds": 42,
+          "laws": {
+            "independent": {
+              "n": 64,
+              "absolute_root_mean": 0.23456626102232966,
+              "mean": 0.004861870002036754,
+              "negative_roots": 11,
+              "zero_roots": 35,
+              "positive_roots": 18,
+              "minimum": -0.2886223274505108,
+              "maximum": 0.1762499999999983,
+              "all_state_negative_count": 396,
+              "all_state_positive_count": 1282,
+              "mean_world_brier": 0.22043416802104626,
+              "mean_world_logloss": 0.6303910249901106
+            },
+            "learned": {
+              "n": 64,
+              "absolute_root_mean": 0.22349247917802298,
+              "mean": 0.0046807741888060935,
+              "negative_roots": 11,
+              "zero_roots": 35,
+              "positive_roots": 18,
+              "minimum": -0.2849855547591717,
+              "maximum": 0.1762500000000997,
+              "all_state_negative_count": 385,
+              "all_state_positive_count": 1293,
+              "mean_world_brier": 0.22402726673822315,
+              "mean_world_logloss": 0.6381637814145082
+            }
+          }
+        },
+        "reachable_repair_f32": {
+          "changed_actions": 538,
+          "any_law_any_state_regression_worlds": 40,
+          "laws": {
+            "independent": {
+              "n": 64,
+              "absolute_root_mean": 0.24128653851803133,
+              "mean": 0.011582147497738428,
+              "negative_roots": 9,
+              "zero_roots": 42,
+              "positive_roots": 13,
+              "minimum": -0.17248343855120532,
+              "maximum": 0.3338936558393507,
+              "all_state_negative_count": 290,
+              "all_state_positive_count": 808,
+              "mean_world_brier": 0.2204589167357027,
+              "mean_world_logloss": 0.6304836157275905
+            },
+            "learned": {
+              "n": 64,
+              "absolute_root_mean": 0.23120331759045792,
+              "mean": 0.012391612601241041,
+              "negative_roots": 9,
+              "zero_roots": 42,
+              "positive_roots": 13,
+              "minimum": -0.1722967573661718,
+              "maximum": 0.3743931961919145,
+              "all_state_negative_count": 280,
+              "all_state_positive_count": 818,
+              "mean_world_brier": 0.22399558387075721,
+              "mean_world_logloss": 0.6381129932836205
+            }
+          }
+        },
+        "robust_f32": {
+          "changed_actions": 629,
+          "any_law_any_state_regression_worlds": 38,
+          "laws": {
+            "independent": {
+              "n": 64,
+              "absolute_root_mean": 0.23638092458924267,
+              "mean": 0.00667653356894976,
+              "negative_roots": 9,
+              "zero_roots": 39,
+              "positive_roots": 16,
+              "minimum": -0.17248343855120532,
+              "maximum": 0.1762499999999983,
+              "all_state_negative_count": 316,
+              "all_state_positive_count": 941,
+              "mean_world_brier": 0.2204555787021275,
+              "mean_world_logloss": 0.6304745769847302
+            },
+            "learned": {
+              "n": 64,
+              "absolute_root_mean": 0.22527218662784712,
+              "mean": 0.0064604816386302465,
+              "negative_roots": 9,
+              "zero_roots": 39,
+              "positive_roots": 16,
+              "minimum": -0.1722967573661718,
+              "maximum": 0.1762500000000997,
+              "all_state_negative_count": 306,
+              "all_state_positive_count": 951,
+              "mean_world_brier": 0.223997246140547,
+              "mean_world_logloss": 0.6381155338387989
+            }
+          }
+        }
+      },
+      "planned_pairwise": {
+        "repair_minus_parent": {
+          "first": "reachable_repair_f32",
+          "second": "parent",
+          "laws": {
+            "independent": {
+              "n": 64,
+              "mean": 0.011582147497738428,
+              "negative_roots": 9,
+              "zero_roots": 42,
+              "positive_roots": 13,
+              "minimum": -0.17248343855120532,
+              "maximum": 0.3338936558393507,
+              "all_state_negative_count": 290,
+              "all_state_positive_count": 808
+            },
+            "learned": {
+              "n": 64,
+              "mean": 0.012391612601241041,
+              "negative_roots": 9,
+              "zero_roots": 42,
+              "positive_roots": 13,
+              "minimum": -0.1722967573661718,
+              "maximum": 0.3743931961919145,
+              "all_state_negative_count": 280,
+              "all_state_positive_count": 818
+            }
+          }
+        },
+        "repair_minus_raw_autograd": {
+          "first": "reachable_repair_f32",
+          "second": "raw_autograd_f32",
+          "laws": {
+            "independent": {
+              "n": 64,
+              "mean": 0.006720277495701674,
+              "negative_roots": 9,
+              "zero_roots": 50,
+              "positive_roots": 5,
+              "minimum": -0.17248343855120532,
+              "maximum": 0.3338936558393507,
+              "all_state_negative_count": 701,
+              "all_state_positive_count": 275
+            },
+            "learned": {
+              "n": 64,
+              "mean": 0.007710838412434947,
+              "negative_roots": 9,
+              "zero_roots": 50,
+              "positive_roots": 5,
+              "minimum": -0.1722967573661718,
+              "maximum": 0.3743931961919145,
+              "all_state_negative_count": 704,
+              "all_state_positive_count": 272
+            }
+          }
+        },
+        "repair_minus_robust": {
+          "first": "reachable_repair_f32",
+          "second": "robust_f32",
+          "laws": {
+            "independent": {
+              "n": 64,
+              "mean": 0.004905613928788668,
+              "negative_roots": 6,
+              "zero_roots": 55,
+              "positive_roots": 3,
+              "minimum": -0.09,
+              "maximum": 0.3338936558393507,
+              "all_state_negative_count": 264,
+              "all_state_positive_count": 162
+            },
+            "learned": {
+              "n": 64,
+              "mean": 0.005931130962610794,
+              "negative_roots": 6,
+              "zero_roots": 55,
+              "positive_roots": 3,
+              "minimum": -0.09,
+              "maximum": 0.3743931961919145,
+              "all_state_negative_count": 264,
+              "all_state_positive_count": 162
+            }
+          }
+        }
+      },
+      "repair_root_floor": {
+        "independent": {
+          "n": 64,
+          "mean": -0.0016758551588083096,
+          "negative_roots": 14,
+          "zero_roots": 48,
+          "positive_roots": 2,
+          "minimum": -0.17248343855120532,
+          "maximum": 0.3338936558393507
+        },
+        "learned": {
+          "n": 64,
+          "mean": -0.0007516051284409526,
+          "negative_roots": 14,
+          "zero_roots": 48,
+          "positive_roots": 2,
+          "minimum": -0.1722967573661718,
+          "maximum": 0.3743931961919145
+        }
+      }
+    },
+    "ood": {
+      "worlds": 64,
+      "repair_below_floor_any_law_worlds": 1,
+      "arms": {
+        "parent": {
+          "changed_actions": 0,
+          "any_law_any_state_regression_worlds": 0,
+          "laws": {
+            "independent": {
+              "n": 64,
+              "absolute_root_mean": 0.1315425236310907,
+              "mean": 0.0,
+              "negative_roots": 0,
+              "zero_roots": 64,
+              "positive_roots": 0,
+              "minimum": 0.0,
+              "maximum": 0.0,
+              "all_state_negative_count": 0,
+              "all_state_positive_count": 0,
+              "mean_world_brier": 0.2213720433653447,
+              "mean_world_logloss": 0.6311952322495407
+            },
+            "learned": {
+              "n": 64,
+              "absolute_root_mean": 0.11644590144830737,
+              "mean": 0.0,
+              "negative_roots": 0,
+              "zero_roots": 64,
+              "positive_roots": 0,
+              "minimum": 0.0,
+              "maximum": 0.0,
+              "all_state_negative_count": 0,
+              "all_state_positive_count": 0,
+              "mean_world_brier": 0.22490637574664393,
+              "mean_world_logloss": 0.6387592999573923
+            }
+          }
+        },
+        "raw_autograd_f32": {
+          "changed_actions": 637,
+          "any_law_any_state_regression_worlds": 18,
+          "laws": {
+            "independent": {
+              "n": 64,
+              "absolute_root_mean": 0.14150803778300486,
+              "mean": 0.00996551415191416,
+              "negative_roots": 1,
+              "zero_roots": 55,
+              "positive_roots": 8,
+              "minimum": -0.39275737722054405,
+              "maximum": 0.6068415562151618,
+              "all_state_negative_count": 102,
+              "all_state_positive_count": 745,
+              "mean_world_brier": 0.2209081073042367,
+              "mean_world_logloss": 0.6301108196013453
+            },
+            "learned": {
+              "n": 64,
+              "absolute_root_mean": 0.1274053600651038,
+              "mean": 0.010959458616796446,
+              "negative_roots": 1,
+              "zero_roots": 55,
+              "positive_roots": 8,
+              "minimum": -0.3443191278245431,
+              "maximum": 0.6223137743358802,
+              "all_state_negative_count": 105,
+              "all_state_positive_count": 742,
+              "mean_world_brier": 0.22459224254663063,
+              "mean_world_logloss": 0.6380139236794241
+            }
+          }
+        },
+        "reachable_repair_f32": {
+          "changed_actions": 310,
+          "any_law_any_state_regression_worlds": 27,
+          "laws": {
+            "independent": {
+              "n": 64,
+              "absolute_root_mean": 0.13202613846714295,
+              "mean": 0.00048361483605225796,
+              "negative_roots": 1,
+              "zero_roots": 56,
+              "positive_roots": 7,
+              "minimum": -0.39275737722054405,
+              "maximum": 0.13370872672788858,
+              "all_state_negative_count": 136,
+              "all_state_positive_count": 314,
+              "mean_world_brier": 0.22131780905540954,
+              "mean_world_logloss": 0.6310602955068895
+            },
+            "learned": {
+              "n": 64,
+              "absolute_root_mean": 0.11768170734110568,
+              "mean": 0.0012358058927983168,
+              "negative_roots": 1,
+              "zero_roots": 56,
+              "positive_roots": 7,
+              "minimum": -0.3443191278245431,
+              "maximum": 0.1334107049636354,
+              "all_state_negative_count": 130,
+              "all_state_positive_count": 320,
+              "mean_world_brier": 0.22488952534311957,
+              "mean_world_logloss": 0.6387128706065966
+            }
+          }
+        },
+        "robust_f32": {
+          "changed_actions": 316,
+          "any_law_any_state_regression_worlds": 28,
+          "laws": {
+            "independent": {
+              "n": 64,
+              "absolute_root_mean": 0.1288727133237126,
+              "mean": -0.002669810307378081,
+              "negative_roots": 2,
+              "zero_roots": 56,
+              "positive_roots": 6,
+              "minimum": -0.39275737722054405,
+              "maximum": 0.09999999999999999,
+              "all_state_negative_count": 143,
+              "all_state_positive_count": 329,
+              "mean_world_brier": 0.22128928546609067,
+              "mean_world_logloss": 0.6309967390600749
+            },
+            "learned": {
+              "n": 64,
+              "absolute_root_mean": 0.11454773225619623,
+              "mean": -0.00189816919211114,
+              "negative_roots": 2,
+              "zero_roots": 56,
+              "positive_roots": 6,
+              "minimum": -0.3443191278245431,
+              "maximum": 0.09999999999999999,
+              "all_state_negative_count": 137,
+              "all_state_positive_count": 335,
+              "mean_world_brier": 0.22486776051349877,
+              "mean_world_logloss": 0.6386639906803255
+            }
+          }
+        }
+      },
+      "planned_pairwise": {
+        "repair_minus_parent": {
+          "first": "reachable_repair_f32",
+          "second": "parent",
+          "laws": {
+            "independent": {
+              "n": 64,
+              "mean": 0.00048361483605225796,
+              "negative_roots": 1,
+              "zero_roots": 56,
+              "positive_roots": 7,
+              "minimum": -0.39275737722054405,
+              "maximum": 0.13370872672788858,
+              "all_state_negative_count": 136,
+              "all_state_positive_count": 314
+            },
+            "learned": {
+              "n": 64,
+              "mean": 0.0012358058927983168,
+              "negative_roots": 1,
+              "zero_roots": 56,
+              "positive_roots": 7,
+              "minimum": -0.3443191278245431,
+              "maximum": 0.1334107049636354,
+              "all_state_negative_count": 130,
+              "all_state_positive_count": 320
+            }
+          }
+        },
+        "repair_minus_raw_autograd": {
+          "first": "reachable_repair_f32",
+          "second": "raw_autograd_f32",
+          "laws": {
+            "independent": {
+              "n": 64,
+              "mean": -0.009481899315861903,
+              "negative_roots": 1,
+              "zero_roots": 63,
+              "positive_roots": 0,
+              "minimum": -0.6068415562151618,
+              "maximum": 0.0,
+              "all_state_negative_count": 534,
+              "all_state_positive_count": 70
+            },
+            "learned": {
+              "n": 64,
+              "mean": -0.009723652723998128,
+              "negative_roots": 1,
+              "zero_roots": 63,
+              "positive_roots": 0,
+              "minimum": -0.6223137743358802,
+              "maximum": 0.0,
+              "all_state_negative_count": 530,
+              "all_state_positive_count": 74
+            }
+          }
+        },
+        "repair_minus_robust": {
+          "first": "reachable_repair_f32",
+          "second": "robust_f32",
+          "laws": {
+            "independent": {
+              "n": 64,
+              "mean": 0.003153425143430339,
+              "negative_roots": 0,
+              "zero_roots": 63,
+              "positive_roots": 1,
+              "minimum": 0.0,
+              "maximum": 0.2018192091795417,
+              "all_state_negative_count": 50,
+              "all_state_positive_count": 37
+            },
+            "learned": {
+              "n": 64,
+              "mean": 0.003133975084909457,
+              "negative_roots": 0,
+              "zero_roots": 63,
+              "positive_roots": 1,
+              "minimum": 0.0,
+              "maximum": 0.20057440543420524,
+              "all_state_negative_count": 50,
+              "all_state_positive_count": 37
+            }
+          }
+        }
+      },
+      "repair_root_floor": {
+        "independent": {
+          "n": 64,
+          "mean": -0.004047635163947742,
+          "negative_roots": 1,
+          "zero_roots": 62,
+          "positive_roots": 1,
+          "minimum": -0.39275737722054405,
+          "maximum": 0.13370872672788858
+        },
+        "learned": {
+          "n": 64,
+          "mean": -0.003295444107201683,
+          "negative_roots": 1,
+          "zero_roots": 62,
+          "positive_roots": 1,
+          "minimum": -0.3443191278245431,
+          "maximum": 0.1334107049636354
+        }
+      }
+    }
+  },
+  "cost": {
+    "new_entropy_calls": 1,
+    "original_proposal_calls": 128,
+    "accepted_world_slots": 128,
+    "unique_new_physical_signatures": 128,
+    "new_actor_calls": 227144,
+    "complete_states": 56786,
+    "value_cost": {
+      "all_action_edges_validated": 123052,
+      "execution_source_and_truth_byte_reads": 12,
+      "fresh_value_passes": 1024,
+      "fresh_value_updates": 454288,
+      "law_graphs_validated": 256,
+      "original_Actor_AST_loads": 1,
+      "original_context_loads": 1,
+      "original_definition_file_reads_by_loader": 7,
+      "truth_NPZ_container_loads": 1
+    },
+    "cpu_seconds": 64.085399906,
+    "wall_seconds_including_import": 64.93015565900714
+  },
+  "resource": {
+    "all_partial_files_retained": true,
+    "commit": "4b42eb7aad3ee55aba0026d1a724322c2fbd6adb",
+    "maximum_observed_accounted_group_cpu_seconds": 64.83,
+    "no_cloud_execution": true,
+    "no_retry": true,
+    "peak_not_instantaneous_resource_proof": true,
+    "peak_sampled_group_rss_bytes": 113995776,
+    "protocol_sha256": "2a4aff85f9baf702b2920dfe7a2ef8601ef498c04867432f1703d91db0cb411b",
+    "returncode": 0,
+    "sample_interval_seconds": 0.1,
+    "schema": "fixed-endpoint-challenge-local-execution-v1",
+    "stopped_by_budget": null,
+    "waited_child_cpu_seconds": 64.850755,
+    "wall_seconds": 65.16969213199627
+  },
+  "sampling": {
+    "domains": {
+      "iid": {
+        "accepted": 64,
+        "historical_rejections": 0,
+        "proposals": 64,
+        "unique_accepted": 64
+      },
+      "ood": {
+        "accepted": 64,
+        "historical_rejections": 0,
+        "proposals": 64,
+        "unique_accepted": 64
+      }
+    },
+    "duplicates_retained": 0,
+    "new_signatures_never_added_to_rejection_set": true,
+    "trusted_entropy_assumption": "os.urandom tape blocks are independent uniform 128-bit values; hashes prove identity, not randomness.",
+    "unique_new_physical_signatures": 128
+  },
+  "all_input_pins_unchanged": true,
+  "new_native_admission_or_deployment": false
+}
