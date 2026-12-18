@@ -27,7 +27,8 @@ class MatrixTests(unittest.TestCase):
                      "owners": [{"package": "codex-utils-string", "modules": ["unified_diff"]}]}
         for relative in ("hia/toolchain.json", "hia/joint_module_roles.json", "hia/validate.py",
                          "hia/validation_matrix.py", "hia/consumer_manifest.py",
-                         "codex-rs/Cargo.lock", "codex-rs/rust-toolchain.toml"):
+                         "codex-rs/Cargo.lock", "codex-rs/rust-toolchain.toml",
+                         "hia/native_elf_naming.selection.json"):
             path = self.repo / relative
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text("fixture\n")
@@ -42,13 +43,13 @@ class MatrixTests(unittest.TestCase):
     def git(self, *args):
         return subprocess.check_output(["git", "-C", str(self.repo), *args], text=True).strip()
 
-    def write_pair(self):
+    def write_pair(self, native_elf_naming=False):
         self.summaries = []
         for mode, path in zip(matrix.MODES, self.paths):
             root = path.parent
             for name in ("logs", "reports"):
                 (root / name).mkdir(parents=True, exist_ok=True)
-            plan = matrix.plan(self.data, mode, True)
+            plan = matrix.plan(self.data, mode, True, native_elf_naming=native_elf_naming)
             rows = {name: {"name": name, "status": "passed", "result": {}} for name in plan["stages"]}
             for name, key in plan["reports"].items():
                 report = root / "reports" / (name + ".json")
@@ -78,6 +79,10 @@ class MatrixTests(unittest.TestCase):
             summary = {"schema": "codex.hia.validation.v1", "status": "passed",
                        "whole_product_qualified": False, "consumer_mode": mode,
                        "input_identity": bound, "plan": plan, "stages": list(rows.values())}
+            if native_elf_naming:
+                summary["native_elf_naming_selection"] = {
+                    "path": str(self.repo / "hia/native_elf_naming.selection.json"),
+                    "sha256": matrix.digest(self.repo / "hia/native_elf_naming.selection.json")}
             rows["plan-coverage"]["result"] = matrix.coverage(summary, plan)
             self.summaries.append(summary)
         self.save()
@@ -86,11 +91,12 @@ class MatrixTests(unittest.TestCase):
         for path, summary in zip(self.paths, self.summaries):
             path.write_text(json.dumps(summary))
 
-    def admit(self, paths=None, job_result="success", revision=None):
+    def admit(self, paths=None, job_result="success", revision=None, native_elf_naming=False):
         self.save()
         with patch.object(validate, "manifest", return_value=self.data):
             return matrix.admit_pair(self.repo, paths if paths is not None else self.paths,
-                                     revision or self.source["revision"], job_result)
+                                     revision or self.source["revision"], job_result,
+                                     native_elf_naming=native_elf_naming)
 
     def row(self, name, mode=0):
         return next(row for row in self.summaries[mode]["stages"] if row["name"] == name)
@@ -189,9 +195,36 @@ class MatrixTests(unittest.TestCase):
         archive = matrix.plan(data, "default", True, True)
         self.assertEqual(set(archive["stages"]) - set(plans["default"]["stages"]),
                          {"native-archive-budget"})
+        for mode in ("all", *matrix.MODES):
+            for archived in (False, True):
+                with self.subTest(mode=mode, archive=archived):
+                    base = matrix.plan(data, mode, True, archived)
+                    naming = matrix.plan(data, mode, True, archived, True)
+                    self.assertEqual(set(naming["stages"]) - set(base["stages"]),
+                                     {"native-elf-naming-budget"})
+                    self.assertEqual(naming["reports"]["native-elf-naming-budget"], "checks")
         for mode in ("", "DEFAULT", "memory"):
             with self.subTest(mode=mode), self.assertRaises(ValueError):
                 matrix.consumer_modes(mode)
+
+    def test_selected_naming_pair_requires_budget_and_canonical_selection(self):
+        self.write_pair(native_elf_naming=True)
+        self.assertEqual(self.admit(native_elf_naming=True)["status"], "passed")
+        with self.assertRaises(ValueError):
+            self.admit()
+        original = copy.deepcopy(self.summaries)
+        for mutation in ("missing", "zero", "changed-selection", "missing-selection"):
+            self.summaries = copy.deepcopy(original)
+            if mutation == "missing":
+                self.summaries[0]["stages"].remove(self.row("native-elf-naming-budget"))
+            elif mutation == "zero":
+                self.row("native-elf-naming-budget")["result"]["checks"] = 0
+            elif mutation == "changed-selection":
+                self.summaries[0]["native_elf_naming_selection"]["sha256"] = "0" * 64
+            else:
+                del self.summaries[0]["native_elf_naming_selection"]
+            with self.subTest(mutation=mutation), self.assertRaises(ValueError):
+                self.admit(native_elf_naming=True)
 
     def test_actual_validate_routing_keeps_common_gates_and_native_dependencies(self):
         for mode in ("all", *matrix.MODES):

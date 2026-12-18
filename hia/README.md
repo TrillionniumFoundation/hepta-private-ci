@@ -61,15 +61,16 @@ native source CLI compiles the selected components. A closed HIAREL01 batch
 contains every locked module and platform policy; every returned source and
 object is checked. Missing or partial output cannot produce link receipts.
 
-With the default GNU archive backend, this mode writes `codex.hia.native-build.v2`,
+With the default GNU archive and ELF naming backends, this mode writes `codex.hia.native-build.v2`,
 a distinct `native-selfhost-source-bundle-v1` mode and v2 pure/FD link records.
-Selecting the HIA archive backend below uses v3 receipts while keeping that same
+Selecting the HIA archive backend below uses v3 receipts; selecting HIA ELF naming uses v4.
+Both preserve that same
 truthful source compilation mode. The native
 execution receipt binds the captured selection, official ELF and manifest, cold
 report, complete input/output packages, executable actually run, and current
 producer/budget/Cargo helper sources. Cargo checks these identities in addition
 to its existing lock, B1/B2/B3, source, symbol, machine-text and archive checks.
-Without either selection, the ordinary compiler and GNU archive path keeps its
+Without any selection, the ordinary compiler and GNU archive/naming path keeps its
 v1 representation. Every path binds the shared Cargo admission dependencies.
 
 The original disposable-compiler limits remain effective: CPU 10 seconds,
@@ -90,7 +91,6 @@ Remaining boundaries and the next concrete code work are:
 | Boundary still in use | Next implementation and acceptance condition |
 | --- | --- |
 | Python config capture, source framing and ELF entry wrapping; GNU as/objcopy for the fixed startup adapter | Add a bounded HIA entry packer with the same post-exec limit checks; compare the complete executable and retained-stack entry behavior against the current adapter. |
-| GNU objcopy for ELF symbol naming and scalar empty-relocation normalization | Add a closed HIA ELF naming transform for the admitted pure and FD policy profiles; preserve every text byte and reject new imports, symbols or nonempty relocations. |
 | GNU as for the FD syscall adapter and GNU ld for shared ABI fixtures | Add a bounded HIA object emitter for the fixed FD adapter and compare its complete text, symbol and relocation tables. General native linking remains separately qualified work. The separately selected HIA archive backend below already owns the admitted archive emission. |
 | Python JSON receipts, source/cold custody and Cargo admission parsing | Emit and verify one bounded, canonical HIA receipt format with the same source/object/archive bindings and mutation refusals; keep actual process supervision and durable publication explicitly owned until separately migrated. |
 | CPython B0 and official cold replay; Rust Agentd runtime I/O | These remain real dependencies. Producer success does not establish a Python-free cold installer or an HIA-owned Agentd event loop, clock, readiness, UDS listener or durable database. |
@@ -140,7 +140,8 @@ zero workspace and a capacity of total object bytes plus 512; that capacity
 must fit the original 1 MiB observer bound. The frozen standalone kernel's
 larger two-object contract does not expand the production budget.
 
-This path writes `codex.hia.native-build.v3` and v3 pure/FD link receipts.
+With GNU object naming, this path writes `codex.hia.native-build.v3` and v3 pure/FD link receipts.
+Selecting HIA object naming uses v4 while preserving every archive binding.
 `build_mode` continues to identify the actual ordinary or source-CLI compiler;
 `archive_backend=native-hia-ar-v1` is a separate choice. Per-archive receipts
 bind the exact member inputs, request packet, unchanged source observation,
@@ -160,13 +161,74 @@ budget adapter, GNU objcopy still names product ELF symbols, and GNU ld still
 links images. This change does not establish a Python-free cold installation or
 an HIA-owned Agentd main loop.
 
-The next small implementation boundary is the existing ELF naming transform:
-replace the pure and FD policy `objcopy --redefine-sym` operations, including the
-scalar empty-relocation normalization, with a bounded HIA transform. It must
-match every current namespaced object byte, preserve machine text, reject
-unexpected imports/symbols/nonempty relocations, and pass the same archive
-and static-consumer gates. FD adapter assembly, general linking and canonical
-receipt emission remain separate work.
+## Explicit HIA ELF naming backend
+
+The actual build and validation entries accept
+`--native-elf-naming /absolute/native_elf_naming.selection.json`.
+The file must equal the checked `hia/native_elf_naming.selection.json` bytes.
+This choice is independent of the source producer and archive backend, giving
+eight combinations. It cannot be combined with `--seed-only`. Any selection,
+kernel compilation, observer, normalization or receipt error fails the selected
+build; there is no retry through GNU objcopy.
+
+```sh
+python3 hia/build.py \
+  --hepta-root /absolute/path/to/Hepta \
+  --output /absolute/path/outside/this/repository/native \
+  --native-elf-naming hia/native_elf_naming.selection.json \
+  --native-archive hia/native_archive.selection.json
+```
+
+The chosen ordinary or source-CLI compiler freshly compiles
+`experimental/native_elf_naming/normalize.hepta` after the real locked B1/B2/B3
+fixed point. Its source, contract, emitted object, linked shared image and the
+unchanged official observer must match the explicit selection. The auxiliary
+`native_elf_naming_kernel` stays outside the product manifest; a selected source
+CLI batch includes each selected auxiliary exactly once.
+
+The HIA code admits the closed ELF64 little-endian x86-64 relocatable profile,
+renames its unique global `f0` to the product symbol, and emits the same bytes
+as the existing GNU objcopy operations. Scalar entries additionally remove the
+proved-empty `.rela.text` section. Machine text and symbol value/size remain
+unchanged. The kernel refuses extra symbols, imports, nonempty relocations,
+noncanonical sections or padding, invalid names, overflow and trailing bytes.
+It validates the full input and capacity before changing output.
+
+The request is four little-endian u64 words (version 1, object profile, object
+length, name length), then the name and original object. Production input and
+output capacity are each bounded by the unchanged 1 MiB observer limit;
+capacity is the request length and workspace is empty. CPU, address space,
+stack, file, descriptor, core and wall limits remain exactly those stated above.
+`native-elf-naming-budget` is a common validation stage in every consumer mode
+when selected. It observes the live limits of the unmodified official process,
+compares maximum-input and actual scalar output with independent GNU objcopy
+oracles, and exercises short/invalid/over-budget refusals.
+
+Selected builds write `codex.hia.native-build.v4` and v4 pure/FD static-link
+records. The compile mode remains truthful; `object_naming=native-hia-elf-name-v1`
+and the archive backend are separate choices. Each naming recipe binds the raw
+object, profile, exact target symbol, request, full result buffer and untouched
+suffix, actual observer return and kernel identity. Python and Cargo admissions
+bind those inputs, the complete manifest inventory and canonical selection
+before the existing archive and ELF gates stage a static library. Existing
+v1/v2/v3 controls remain active. Rehashed false limits, inventory, normalization,
+fallback claims and observer requests/results are rejected.
+
+This removes only the admitted pure-module and FD-policy naming operations.
+Two independent objcopy boundaries remain: the fixed source-producer budget
+adapter's `.text` extraction and the FD syscall adapter's two-symbol rename with
+its real relocation. Python continues to own Core checking, framing, file I/O,
+process supervision and JSON custody receipts. The original Python observer
+owns loading and the syscall/FFI boundary, recorded as `runtime_python=true`.
+GNU ld links the kernel and artifacts. No Python-free cold installer or
+HIA-owned Agentd event loop is claimed.
+
+The next narrow code change is the FD adapter object transform: admit its exact
+nine-section ELF profile, preserve the PC-relative relocation target/type/addend
+and every instruction, rename its two declared symbols, and compare the whole
+object with the frozen GNU oracle. It must pass the existing FD archive,
+static-consumer, real read/write and EINTR gates. Source-producer entry packing,
+general linking and canonical receipt emission remain separately owned work.
 
 ## Validation and migration
 

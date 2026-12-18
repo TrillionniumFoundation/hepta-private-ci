@@ -9,7 +9,8 @@ sys.path.insert(0, str(HIA))
 from native_source_producer import EVIDENCE, MODE, SCHEMA, SOURCES, unpack
 from native_producer_budget import LIMITS, PROFILE
 from native_archive_admission import fixture_inputs as archive_fixture_inputs
-from native_archive_backend import AUXILIARY, MODE as ARCHIVE_MODE, SCHEMA as ARCHIVE_SCHEMA
+from native_archive_backend import AUXILIARY, MODE as ARCHIVE_MODE, SCHEMA as ARCHIVE_SCHEMA, LEGACY as ARCHIVE_LEGACY
+from native_elf_naming_backend import AUXILIARY as NAMING_AUXILIARY, MODE as NAMING_MODE, SCHEMA as NAMING_SCHEMA
 
 
 def require(value, message):
@@ -19,7 +20,11 @@ def require(value, message):
 
 def native_mode(build):
     pair = (build.get("schema"), build.get("build_mode"))
-    if pair[0] == ARCHIVE_SCHEMA:
+    if pair[0] == NAMING_SCHEMA:
+        require(pair[1] in ("native-selfhost", MODE) and build.get("object_naming") == NAMING_MODE and
+                build.get("archive_backend") in (ARCHIVE_LEGACY, ARCHIVE_MODE),
+                "v4 requires exact native naming, archive choice and native compiler mode")
+    elif pair[0] == ARCHIVE_SCHEMA:
         require(pair[1] in ("native-selfhost", MODE) and build.get("archive_backend") == ARCHIVE_MODE,
                 "archive build requires its exact backend and native compiler mode")
     else:
@@ -85,15 +90,20 @@ def admit(directory, build, source_root=HIA):
             manifest.get("native_self_repack_equal") is True, "official producer provenance differs")
     requests, results = unpack(files["sources.hiapack"]), unpack(files["result.hiapack"])
     names = build["toolchain"]["modules"] + build["toolchain"].get("platform_components", [])
-    if build["schema"] == ARCHIVE_SCHEMA:
+    if build["archive_backend"] == ARCHIVE_MODE:
         names = [*names, AUXILIARY]
+    if build["schema"] == NAMING_SCHEMA:
+        names = [*names, NAMING_AUXILIARY]
     require(set(receipt["sources"]) == set(receipt["objects"]) == set(names) and
             set(requests) == {n + ".hepta" for n in names} and
             set(results) == {n + suffix for n in names for suffix in (".hepta", ".hepta.bin")},
             "native source package inventory differs")
     for name in names:
-        source_path = ("experimental/native_archive/archive_emit.hepta"
-                       if name == AUXILIARY else name + ".hepta")
+        auxiliary_sources = {
+            AUXILIARY: "experimental/native_archive/archive_emit.hepta",
+            NAMING_AUXILIARY: "experimental/native_elf_naming/normalize.hepta",
+        }
+        source_path = auxiliary_sources.get(name, name + ".hepta")
         source = (source_root / source_path).read_bytes()
         header, remainder = source.split(b"\n", 1)
         expected = header.rsplit(b" ", 1)[0] + b" selfhost_elf\n" + remainder

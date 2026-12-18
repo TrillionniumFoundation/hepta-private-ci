@@ -30,7 +30,24 @@ fn hia_admit_producer(
         &root.join("cargo_native_producer.rs"),
         &hia_json_hash(report, "producer_cargo_helper_sha256"),
     );
-    let schema = if hia_json_field(report, "schema") == "\"codex.hia.native-build.v3\"" {
+    let schema = if hia_json_field(report, "schema") == "\"codex.hia.native-build.v4\"" {
+        assert!(
+            mode == "native-selfhost" || mode == HIA_PRODUCER_MODE,
+            "unknown producer mode"
+        );
+        assert_eq!(
+            hia_json_field(report, "object_naming"),
+            "\"native-hia-elf-name-v1\""
+        );
+        assert!(
+            matches!(
+                hia_json_field(report, "archive_backend").as_str(),
+                "\"gnu-ar-crsD\"" | "\"native-hia-ar-v1\""
+            ),
+            "unknown v4 archive backend"
+        );
+        "\"codex.hia.native-build.v4\""
+    } else if hia_json_field(report, "schema") == "\"codex.hia.native-build.v3\"" {
         assert!(
             mode == "native-selfhost" || mode == HIA_PRODUCER_MODE,
             "unknown producer mode"

@@ -15,6 +15,7 @@ import struct
 import sys
 
 from native_archive_admission import admit as admit_archive, selected as archive_selected
+from native_elf_naming_admission import selected as naming_selected
 from native_producer_admission import admit as admit_source_producer, compilation as source_compilation, native_mode
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -271,7 +272,8 @@ def verify(artifacts, module, borrowed_module=None):
             read(path)
     for path in admit_archive(artifacts, report):
         read(path)
-    expected_schema = ("codex.hia.native-build.v3" if archive_selected(report) else
+    expected_schema = ("codex.hia.native-build.v4" if naming_selected(report) else
+                       "codex.hia.native-build.v3" if archive_selected(report) else
                        "codex.hia.native-build.v2" if source_producer else "codex.hia.native-build.v1")
     equal("native-build-schema", report["schema"], expected_schema)
     equal("native-build-complete", report["status"], "built")

@@ -13,6 +13,8 @@ import tempfile
 from native_producer_admission import fixture_inputs, native_mode
 from native_archive_admission import mutation_paths, selected as archive_selected
 from native_archive_mutations import rejected_cases as rejected_archive_cases
+from native_elf_naming_admission import selected as naming_selected
+from native_elf_naming_mutations import rejected_cases as rejected_naming_cases
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -158,6 +160,8 @@ def main():
                     path.write_bytes(inputs[path])
         if archive_selected(json.loads(inputs[native / "build.json"])):
             rejected_archive_cases(native, module, lambda label: run(label, module, False))
+        if naming_selected(json.loads(inputs[native / "build.json"])):
+            rejected_naming_cases(native, module, lambda label: run(label, module, False))
         for raw in [inputs[receipt] + b"extra=value\n", inputs[receipt].replace(b"\n", b"\r\n"),
                     inputs[receipt].replace(b"module=" + module.encode(), b"other=" + module.encode())]:
             receipt.write_bytes(raw)

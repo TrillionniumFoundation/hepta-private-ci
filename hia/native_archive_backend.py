@@ -5,6 +5,8 @@ from pathlib import Path
 import struct
 import subprocess
 
+import native_elf_naming_backend as naming_backend
+
 MODE = "native-hia-ar-v1"
 LEGACY = "gnu-ar-crsD"
 SCHEMA = "codex.hia.native-build.v3"
@@ -31,14 +33,20 @@ def sha(raw):
 
 
 def link_fields(record, row):
-    if record["schema"] != SCHEMA:
-        return {}
-    return {
-        "archive_backend": MODE,
-        "archive_backend_receipt_sha256": record["native_archive_receipt_sha256"],
-        "archive_recipe_sha256": row["archive_recipe_sha256"],
-    }
-
+    extensions = {}
+    if record["schema"] in (SCHEMA, naming_backend.SCHEMA):
+        if record["archive_backend"] == MODE:
+            extensions = {
+                "archive_backend": MODE,
+                "archive_backend_receipt_sha256": record["native_archive_receipt_sha256"],
+                "archive_recipe_sha256": row["archive_recipe_sha256"],
+            }
+        elif record["schema"] == naming_backend.SCHEMA and record["archive_backend"] == LEGACY:
+            extensions = {"archive_backend": LEGACY}
+        else:
+            raise ValueError("selected archive build schema/backend differs")
+    extensions.update(naming_backend.link_fields(record, row))
+    return extensions
 
 class NativeArchive:
     def __init__(self, root, config_path, hepta, lock, assemble, object_source, profile, invoke):

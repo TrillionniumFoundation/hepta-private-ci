@@ -479,7 +479,8 @@ def write_nextest_configuration(repo, config, store):
 
 
 def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=None,
-             ndu_original_workspace=None, native_source_producer=None, native_archive=None, consumer_mode="all"):
+             ndu_original_workspace=None, native_source_producer=None, native_archive=None, consumer_mode="all",
+             native_elf_naming=None):
     modes = validation_matrix.consumer_modes(consumer_mode)
     run = Run(output)
     run.summary["consumer_mode"] = consumer_mode
@@ -507,7 +508,8 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
         data = inventory["result"]
         lock, owners = data["lock"], data["owners"]
         run.summary["plan"] = validation_matrix.plan(data, consumer_mode, hepta_root is not None,
-                                                        native_archive=native_archive is not None)
+                                                        native_archive=native_archive is not None,
+                                                        native_elf_naming=native_elf_naming is not None)
         bound = run.stage("input-identity", depends=(source, inventory),
                           check=lambda _: validation_matrix.identity(repo, data, source["result"]))
         run.summary["input_identity"] = bound.get("result")
@@ -553,6 +555,12 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
             build_command.extend(["--native-archive", native_archive])
             run.summary["native_archive_selection"] = {
                 "path": str(native_archive), "sha256": sha(native_archive)}
+        if native_elf_naming is not None:
+            build_command.extend(["--native-elf-naming", native_elf_naming])
+            selection_hash = sha(native_elf_naming)
+            run.summary["native_elf_naming_selection"] = {
+                "path": str(native_elf_naming), "sha256": selection_hash}
+            run.summary["external_configuration_hashes"][str(native_elf_naming)] = selection_hash
         build = run.stage("native-build", build_command, cwd=repo, env=base, depends=(source, compiler))
         native_env = {**base, "CODEX_HIA_NATIVE_LIB_DIR": str(native)}
         run.summary["environment"] = {key: native_env.get(key) for key in
@@ -578,6 +586,9 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
         ]
         if native_archive is not None:
             checks.append(("native-archive-budget", "test_native_archive_budget.py",
+                           ["--artifacts", native, "--hepta-root", hepta], "checks"))
+        if native_elf_naming is not None:
+            checks.append(("native-elf-naming-budget", "test_native_elf_naming_budget.py",
                            ["--artifacts", native, "--hepta-root", hepta], "checks"))
         if "fd_transfer" in data["platform_components"]:
             checks.append(("fd-build-receipt", "test_fd_transfer_build.py",
@@ -732,6 +743,8 @@ def main():
                         help="explicit pinned native producer selection; forwarded without fallback")
     parser.add_argument("--native-archive", type=Path,
                         help="explicit HIA archive selection; independent of source producer")
+    parser.add_argument("--native-elf-naming", type=Path,
+                        help="explicit HIA ELF naming selection; independent of source producer and archive")
     parser.add_argument("--consumer-mode", choices=("all", "default", "native"), default="all",
                         help="complete consumer mode; common source/build/ABI gates always run")
     parser.add_argument("--default-target-dir", type=Path, help="external reusable default Cargo cache")
@@ -775,9 +788,11 @@ def main():
         parser.error("--output already exists; preserve prior attempts and choose a new directory")
     producer = args.native_source_producer.resolve(strict=True) if args.native_source_producer else None
     archive = args.native_archive.resolve(strict=True) if args.native_archive else None
+    naming = args.native_elf_naming.resolve(strict=True) if args.native_elf_naming else None
     return validate(repo, output, hepta, args.rustc, targets=targets,
                     original_workspace=original, ndu_original_workspace=ndu_original,
-                    native_source_producer=producer, native_archive=archive, consumer_mode=args.consumer_mode)
+                    native_source_producer=producer, native_archive=archive, consumer_mode=args.consumer_mode,
+                    native_elf_naming=naming)
 
 
 if __name__ == "__main__":

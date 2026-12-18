@@ -7,10 +7,18 @@ enum HiaArchiveBackend {
     Native,
 }
 
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum HiaObjectNaming {
+    Gnu,
+    Native,
+}
+
 struct HiaLink<'a> {
     fields: std::collections::BTreeMap<&'static str, &'a str>,
     mode: &'static str,
     backend: HiaArchiveBackend,
+    naming: HiaObjectNaming,
+    schema: &'static str,
 }
 
 impl<'a> HiaLink<'a> {
@@ -36,14 +44,35 @@ fn hia_parse_link<'a>(raw: &'a [u8], prefix: &str, fixed: &[&'static str]) -> Hi
     let legacy = format!("{prefix}.v1");
     let producer = format!("{prefix}.v2");
     let archive = format!("{prefix}.v3");
+    let named = format!("{prefix}.v4");
     assert!(
-        matches!(lines.first(), Some(&s) if s == legacy || s == producer || s == archive),
+        matches!(lines.first(), Some(&s) if s == legacy || s == producer || s == archive || s == named),
         "link schema"
     );
+    let naming = if lines[0] == named {
+        HiaObjectNaming::Native
+    } else {
+        HiaObjectNaming::Gnu
+    };
     let backend = if lines[0] == archive {
         HiaArchiveBackend::Native
+    } else if naming == HiaObjectNaming::Native {
+        match lines.get(fixed.len() + 1).copied() {
+            Some("archive_backend=native-hia-ar-v1") => HiaArchiveBackend::Native,
+            Some("archive_backend=gnu-ar-crsD") => HiaArchiveBackend::Gnu,
+            _ => panic!("v4 archive backend selection"),
+        }
     } else {
         HiaArchiveBackend::Gnu
+    };
+    let schema = if lines[0] == named {
+        "codex.hia.native-build.v4"
+    } else if lines[0] == archive {
+        "codex.hia.native-build.v3"
+    } else if lines[0] == producer {
+        "codex.hia.native-build.v2"
+    } else {
+        "codex.hia.native-build.v1"
     };
     let mut keys = fixed.to_vec();
     if backend == HiaArchiveBackend::Native {
@@ -51,6 +80,16 @@ fn hia_parse_link<'a>(raw: &'a [u8], prefix: &str, fixed: &[&'static str]) -> Hi
             "archive_backend",
             "archive_backend_receipt_sha256",
             "archive_recipe_sha256",
+        ]);
+    }
+    if naming == HiaObjectNaming::Native {
+        if backend == HiaArchiveBackend::Gnu {
+            keys.push("archive_backend");
+        }
+        keys.extend([
+            "naming_backend",
+            "naming_backend_receipt_sha256",
+            "naming_recipe_sha256",
         ]);
     }
     assert_eq!(lines.len(), keys.len() + 1, "link receipt field count");
@@ -84,6 +123,8 @@ fn hia_parse_link<'a>(raw: &'a [u8], prefix: &str, fixed: &[&'static str]) -> Hi
         fields,
         mode,
         backend,
+        naming,
+        schema,
     }
 }
 
@@ -152,7 +193,7 @@ fn hia_admit_archive(
     }
     let mode = "native-hia-ar-v1";
     assert_eq!(link.value("archive_backend"), mode, "archive link backend");
-    hia_archive_expect(report, "schema", "\"codex.hia.native-build.v3\"");
+    hia_archive_expect(report, "schema", &format!("\"{}\"", link.schema));
     hia_archive_expect(report, "archive_backend", &format!("\"{mode}\""));
     assert_eq!(
         hia_json_hash(report, "native_archive_receipt_sha256"),
@@ -458,7 +499,14 @@ fn hia_admit_archive(
         &calls.join(format!("{module}.request.json")),
         &hia_json_hash(&recipe, "request_sha256"),
     );
-    hia_archive_request(&request, module, &library_digest, &packet_digest, capacity);
+    hia_observer_request(
+        &request,
+        "native-archive",
+        module,
+        &library_digest,
+        &packet_digest,
+        capacity,
+    );
     let buffer = hia_checked(
         &calls.join(format!("{module}.output.bin")),
         &hia_json_hash(&recipe, "output_buffer_sha256"),
@@ -508,7 +556,14 @@ fn hia_admit_archive(
     hia_archive_limits(&invocation, capacity, 0);
 }
 
-fn hia_archive_request(raw: &[u8], module: &str, image: &str, source: &str, capacity: usize) {
+fn hia_observer_request(
+    raw: &[u8],
+    namespace: &str,
+    module: &str,
+    image: &str,
+    source: &str,
+    capacity: usize,
+) {
     assert!(
         raw.is_ascii() && !raw.contains(&b'\r'),
         "archive request ASCII/LF"
@@ -587,15 +642,9 @@ fn hia_archive_request(raw: &[u8], module: &str, image: &str, source: &str, capa
         assert_eq!(values[key], expected, "archive request {key}");
     }
     for (key, suffix) in [
-        ("image", "/native-archive/kernel.so".to_owned()),
-        (
-            "source",
-            format!("/native-archive/calls/{module}.input.bin"),
-        ),
-        (
-            "output",
-            format!("/native-archive/calls/{module}.output.bin"),
-        ),
+        ("image", format!("/{namespace}/kernel.so")),
+        ("source", format!("/{namespace}/calls/{module}.input.bin")),
+        ("output", format!("/{namespace}/calls/{module}.output.bin")),
     ] {
         let value = values[key];
         assert!(

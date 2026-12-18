@@ -8,6 +8,8 @@ import sys
 HIA = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HIA))
 from native_archive_backend import AUXILIARY, CAPACITY, INPUTS, LEGACY, LIMITS, MODE, SCHEMA, link_fields
+from native_elf_naming_admission import admit as admit_naming, fixture_inputs as naming_fixture_inputs
+from native_elf_naming_backend import MODE as NAMING_MODE, SCHEMA as NAMING_SCHEMA
 
 
 def require(value, message):
@@ -20,6 +22,13 @@ def sha(raw):
 
 
 def selected(build):
+    if build.get("schema") == NAMING_SCHEMA:
+        require(build.get("object_naming") == NAMING_MODE, "v4 requires native ELF naming")
+        if build.get("archive_backend") == MODE:
+            return True
+        require(build.get("archive_backend") == LEGACY and "native_archive_receipt_sha256" not in build,
+                "v4 legacy archive claims native archive evidence")
+        return False
     if build.get("schema") == SCHEMA:
         require(build.get("archive_backend") == MODE, "v3 requires the selected HIA archive backend")
         return True
@@ -32,7 +41,7 @@ def selected(build):
 
 def admit(directory, build, source_root=HIA):
     directory, source_root = Path(directory), Path(source_root)
-    inputs = {}
+    inputs = admit_naming(directory, build, source_root)
 
     def bind(path, expected=None):
         raw = path.read_bytes()
@@ -196,7 +205,8 @@ def admit(directory, build, source_root=HIA):
             from build import LINK_FIELDS as fields
         link = bind(directory / (name + ".link"))
         rows = link.decode("ascii").splitlines()
-        prefix = "codex.hia.fd-static-link.v3" if platform else "codex.hia.static-link.v3"
+        version = build["schema"].rsplit(".", 1)[1]
+        prefix = ("codex.hia.fd-static-link." if platform else "codex.hia.static-link.") + version
         extensions = link_fields(build, row)
         require(link.endswith(b"\n") and b"\r" not in link and rows[0] == prefix and
                 len(rows) == len(fields) + len(extensions) + 1 and
@@ -214,6 +224,7 @@ def fixture_inputs(artifacts, source, native):
     build = json.loads((artifacts / "build.json").read_bytes())
     paths = {source / INPUTS[key]: (HIA / INPUTS[key]).read_bytes()
              for key in ("archive_driver_sha256", "archive_cargo_helper_sha256")}
+    paths.update(naming_fixture_inputs(artifacts, source, native))
     if not selected(build):
         return paths
     paths.update({source / name: (HIA / name).read_bytes() for name in INPUTS.values()})
@@ -236,6 +247,8 @@ def mutation_paths(paths, module):
     names = {*lock["modules"], *lock.get("platform_components", [])}
     for path in paths:
         name = path.name.split(".", 1)[0]
-        if "native-archive" in path.parts and name in names and name != module:
+        if name in names and name != module and (
+                "native-archive" in path.parts or "native-elf-naming" in path.parts or
+                path.name == name + ".o"):
             continue
         yield path

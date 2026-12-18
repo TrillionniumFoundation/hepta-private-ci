@@ -39,8 +39,9 @@ def identity(repo, data, source):
             "manifest_sha256": canonical_digest(data)}
 
 
-def plan(data, mode, compiler_prepared, native_archive=False):
+def plan(data, mode, compiler_prepared, native_archive=False, native_elf_naming=False):
     """Generate every applicable stage from current consumers and their existing policies."""
+    require(type(native_elf_naming) is bool, "ELF naming selection must be explicit")
     modes = consumer_modes(mode)
     names = ["temporary-directory", "source", "manifest", "input-identity", "dispatch-original",
              "hepta-source", "rustc", "native-build", "nextest-configuration",
@@ -52,6 +53,8 @@ def plan(data, mode, compiler_prepared, native_archive=False):
                "seek-abi": "boundary_calls", "token-abi": "native_calls"}
     if native_archive:
         reports["native-archive-budget"] = "checks"
+    if native_elf_naming:
+        reports["native-elf-naming-budget"] = "checks"
     if "fd_transfer" in data["platform_components"]:
         reports["fd-build-receipt"] = "checks"
     for module in (*BASE_ABI, *data["domain_abi_modules"]):
@@ -105,7 +108,8 @@ def plan(data, mode, compiler_prepared, native_archive=False):
     require(len(names) == len(set(names)), "duplicate planned stage")
     return {"schema": "codex.hia.consumer-plan.v1", "consumer_mode": mode,
             "consumer_modes": list(modes), "compiler_prepared": compiler_prepared,
-            "native_archive": native_archive, "owner_packages": packages,
+            "native_archive": native_archive, "native_elf_naming": native_elf_naming,
+            "owner_packages": packages,
             "stages": sorted(names), "junit": cases, "reports": reports}
 
 
@@ -213,7 +217,7 @@ def check_evidence(repo, root, summary):
         require(result[key] == recorded[key], "ABI report count differs: " + name)
 
 
-def admit_pair(repo, paths, revision, job_result, native_archive=False):
+def admit_pair(repo, paths, revision, job_result, native_archive=False, native_elf_naming=False):
     import validate
     require(job_result == "success", "one or more matrix jobs did not succeed")
     require(len(paths) == 2, "exactly two matrix summaries are required")
@@ -230,8 +234,17 @@ def admit_pair(repo, paths, revision, job_result, native_archive=False):
         require(summary.get("schema") == "codex.hia.validation.v1" and
                 summary.get("status") == "passed" and summary.get("whole_product_qualified") is False,
                 "unsuccessful or overclaimed validation summary")
-        expected = plan(data, mode, True, native_archive)
+        expected = plan(data, mode, True, native_archive, native_elf_naming)
         admitted = coverage(summary, expected)
+        if native_elf_naming:
+            selection = summary.get("native_elf_naming_selection", {})
+            require(set(selection) == {"path", "sha256"} and isinstance(selection["path"], str) and
+                    Path(selection["path"]).is_absolute() and
+                    selection["sha256"] == digest(repo / "hia/native_elf_naming.selection.json"),
+                    "matrix ELF naming selection differs from checked canonical bytes")
+        else:
+            require("native_elf_naming_selection" not in summary,
+                    "unselected matrix claims native ELF naming")
         stages = {row["name"]: row for row in summary["stages"]}
         require(summary.get("input_identity") == bound and
                 stages["input-identity"].get("result") == bound and
@@ -267,10 +280,12 @@ def main():
     parser.add_argument("--expected-revision", required=True)
     parser.add_argument("--job-result", required=True)
     parser.add_argument("--native-archive", action="store_true")
+    parser.add_argument("--native-elf-naming", action="store_true")
     args = parser.parse_args()
     paths = sorted(args.reports.rglob("summary.json"))
     print(json.dumps(admit_pair(args.repo.resolve(strict=True), paths,
-                               args.expected_revision, args.job_result, args.native_archive), indent=2))
+                               args.expected_revision, args.job_result, args.native_archive,
+                               args.native_elf_naming), indent=2))
 
 
 if __name__ == "__main__":
