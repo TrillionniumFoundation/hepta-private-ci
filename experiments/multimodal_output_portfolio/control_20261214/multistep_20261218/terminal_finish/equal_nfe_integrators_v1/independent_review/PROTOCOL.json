@@ -1,0 +1,166 @@
+{
+  "schema": "equal-nfe-independent-reader-protocol-v1",
+  "status": "Frozen before this reader sees new Euler8/Heun4 numeric outputs; actual input identities bound before the one reader run.",
+  "generation_source_commit": "63c8b045b4478c9899cd1198a450214af02670c4",
+  "generation_sources": {
+    "DESIGN_ZH.md": {
+      "bytes": 7842,
+      "sha256": "1d01d15098f025abbe18ce8c7d553d16cb9e7f6d26ee2c262469f2f0955b9e4c",
+      "git_blob": "88629decc1ae3366ee0829b7299315807f4d55fd"
+    },
+    "PROTOCOL.json": {
+      "bytes": 15787,
+      "sha256": "18500275edb7958ae738df4874fad7d008f6024800cf9df88362f5407fe2a78c",
+      "git_blob": "8202689a0e242e1503a00399369aca77b9e52fa9"
+    },
+    "admission.py": {
+      "bytes": 6585,
+      "sha256": "e8615f7a2c7e70f0ea0fa2ae8f1c1a539378b0439b464f0231877f9703fbc811",
+      "git_blob": "78a8557d1cf3c510ed97cfe5522998272ff8e6cd"
+    },
+    "integrators.py": {
+      "bytes": 9759,
+      "sha256": "5b3d929cbaf69626522d6256f598b6806f9d6cb4a06592337cfa236b596ee689",
+      "git_blob": "07203e54daa46834d3760b614f00d8f5a9e10a7b"
+    },
+    "reporting.py": {
+      "bytes": 6841,
+      "sha256": "db05c4a55f23b8cd7654c7a844526ad4965994d4cba8f8bb5934d3da15da9a48",
+      "git_blob": "8f0b09c1ad0b9e4655909390e53eede7fa6892f3"
+    },
+    "run_equal.py": {
+      "bytes": 13014,
+      "sha256": "e492364fc5ac2f307b60d11a991914dd4b05f6c37b28e925c56f93b532c8bf16",
+      "git_blob": "a78a064643aed5b133a7aec1054e37c99634f6ed"
+    }
+  },
+  "generation_packages": {
+    "Pillow": "13.0.0",
+    "einops": "0.8.2",
+    "numpy": "2.4.6",
+    "torch": "2.14.1+cpu",
+    "torchvision": "0.29.2+cpu"
+  },
+  "source_sha256": {
+    "README_ZH.md": "b2c056a33b08bb1c8607c64ee965dd369eb8ac7dea5df72733abca6eb5ee89b8",
+    "audit_accounts.py": "e593da7b09fc810c5c806586790a4fe64e5149b93854e3a436173de47e5c166d",
+    "audit_equal.py": "55071b717a066bc703cd4df1749e582104be7791ee4d75549d78aba006eedae2",
+    "audit_io.py": "73cfbd9c46d5d5578147212f895250bee6a2dda6c9b1abfb9a6d083f7cc68280",
+    "audit_metrics.py": "2255de6ffbf55594254952a23fc7969e9c0371b42ae83f14aed9f98f2d973aad",
+    "audit_paths.py": "2a1d034e17970cab801d07a3471c393fab3261ebbefdf8920795818b1fc3ab5b",
+    "audit_quality.py": "e6a9034d51c6571a57efbb7774f9b36e13cae6e1eb278466ffab47b7b66f334a"
+  },
+  "original_files": {
+    "inputs.npz": "0a6de5147e43c50a3f347b55cb8060e096d3a5b979b2a498e8136c2027d533be",
+    "noises.npz": "3b7244ad127dc18abecd9a535934b29f381c757d6e909a5d12b1180ee2e55928",
+    "outputs.npz": "a39b7070922800b53f3abd8434d623e5bda7eb5f156d87b9f084013250380531"
+  },
+  "finish_outputs_sha256": "8eb236b805c8eb2eeddf9c00600f03663fa4261a6fe8a12cd98bda3cbb9bd8e8",
+  "prefix_bundle_sha256": "59cbbde5704301c34c62e7b6b447912e20e20cf9cdb57c8d8e941e68f4f591d8",
+  "actual_new_input_binding": {
+    "source": "Root binds actual manifest and SOURCE_BINDING SHA256 in the single external run wrapper before reader execution.",
+    "numerical_configuration_from_binding": false,
+    "source_binding_schema": "source_commit plus source_files mapping with git_blob,sha256,bytes",
+    "original_process_exit": "Preserved and assessed by root separately; this reader does not replace its exit record."
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "platform": "linux",
+    "byteorder": "little",
+    "blas_threads": 1,
+    "inner_wall_seconds": 180,
+    "outer_wall_seconds": 210,
+    "outer_cpu_seconds": 180,
+    "outer_address_space_bytes": 1073741824,
+    "maximum_input_file_bytes": 134217728,
+    "maximum_npz_expanded_bytes": 67108864,
+    "maximum_npz_members": 1000
+  },
+  "absolute_metric_tolerance": 2e-10,
+  "state_tolerance": 0,
+  "trace_tolerance": 0,
+  "timing_nesting_absolute_seconds": 1e-9,
+  "trajectory_semantics": {
+    "scalar_arithmetic": "Each source float32 primitive rounded separately with Python struct; no reassociation or fused operation.",
+    "initial_state": "Exact original noises.npz; never regenerated",
+    "fields": "192 saved returned field arrays; no model rerun",
+    "accepted_states": 144,
+    "heun_predictors": 48,
+    "endpoints": 24,
+    "field_input_trace_events": 384,
+    "real_u1_decoder_calls": 24,
+    "clock": "Exact dyadic clocks at noise_scale=1: tau=u, alpha+sigma=1",
+    "independence_limit": "Does not independently evaluate the decoder field or reread live model weights.",
+    "global_ODE_error_bound": false
+  },
+  "expected_check_counts": {
+    "path": 24,
+    "field": 192,
+    "trace": 384,
+    "predictor": 48,
+    "embedded_rms": 48,
+    "accepted_state": 144,
+    "endpoint": 24,
+    "initial_trace": 24,
+    "first_field_pair": 12,
+    "timing": 24,
+    "trajectory_coverage": 1,
+    "binding": 1,
+    "layer_cost": 37,
+    "physical_cost": 3,
+    "boundaries": 1,
+    "completion": 1,
+    "study_scope": 1,
+    "source_receipt": 1,
+    "metric_array": 360,
+    "case_summary": 264,
+    "quality_row": 24,
+    "baseline_row": 36,
+    "paired_quality": 72,
+    "quality_group": 30,
+    "diagnostic": 2,
+    "quality_coverage": 1
+  },
+  "total_checks": 1759,
+  "metric_scope": {
+    "fresh_metric_arrays": 336,
+    "fresh_generated_identity_arrays": 24,
+    "fresh_summary_fields": 264,
+    "historical_baseline_rows": 36,
+    "paired_comparisons": 72,
+    "descriptive_groups": 30,
+    "undefined_cosine": "Preserve exact masks, None in JSON and NaN in arrays",
+    "discrete": "Exact dtype, shape, masks, stable rank/order",
+    "improvement_required": false
+  },
+  "cost_scope": {
+    "batch_nfe_new": 384,
+    "sample_nfe_new": 3072,
+    "linear_mac_new": 210788941824,
+    "linear_layer_invocations": 13824,
+    "saved_tensor_hash_records": 75,
+    "unit": "Whole batch8 path; the same eight content items recur across12 cohorts",
+    "historical_batch_nfe": {
+      "natural36": 792,
+      "prefix": 600,
+      "finish": 72
+    },
+    "hardware_speedup_claim": false
+  },
+  "failure_policy": {
+    "output_create_only": true,
+    "immediate_append_close_fsync_each_check": true,
+    "preserve_all_partial_and_fatal": true,
+    "no_silent_rerun": true,
+    "no_post_observation_tolerance_or_source_change": true
+  },
+  "not_demonstrated": [
+    "Independent decoder reevaluation",
+    "ODE global accuracy or local-error-to-quality calibration",
+    "Adaptive stopping or dt policy",
+    "New-content generalization",
+    "Globally optimal NDU portfolio",
+    "Full-media multimodal output"
+  ]
+}

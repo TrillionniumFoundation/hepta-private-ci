@@ -1,0 +1,18 @@
+{
+  "schema": "equal-nfe-independent-reader-static-peer-v1",
+  "reviewer": "/root/event_control",
+  "reviewed_reader_commit": "d94d42cfcf51af877a2681efb1ef1324fb2f57fb",
+  "reviewed_files": {
+    "audit_paths_py": "e6d7ba1485ece6a2f78574dc73d0ed9ea0d4bd1e",
+    "audit_accounts_py": "e55c6d95ee00cebc000350c999a29f79adb9a5fe"
+  },
+  "source_crosschecks": [
+    "63c8 integrators.py",
+    "original LinearMeter",
+    "original FlowSampler"
+  ],
+  "scientific_execution": false,
+  "new_numeric_outputs_read": false,
+  "blocking_findings": [],
+  "conclusion_zh": "已静态通读 audit_paths.py、audit_accounts.py 并对照冻结 integrators.py、原 LinearMeter；未执行、未读取新数值。未见阻塞缺陷。Euler按乘法后加法逐次float32舍入；Heun按 add(v1,v2)→乘dtau→乘.5→加state，保持原表达式顺序。dyadic时钟及noise_scale=1使alpha+sigma精确1、d_tau精确1/steps，所以独立raw输入hash及float32重建成立；第二场确用predictor，下一步用accepted，二者没有混同。条件37层×192=7104、无条件35层×192=6720，总13824；shape推MAC和384 batch /3072 sample口径一致。boundary顺序也与producer的Euler budget/reuse、Heun budget/reuse相符。该结论只是源码机制审查，实际字节/计数仍等独立读者执行。"
+}
