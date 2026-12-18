@@ -5,60 +5,76 @@
 //! protected host. There is deliberately no method to reopen this generation.
 
 use std::sync::Arc;
-use std::sync::atomic::AtomicBool;
+use std::sync::atomic::AtomicU8;
 use std::sync::atomic::Ordering;
 
 use super::CognitiveStoreError;
+
+const FENCED: u8 = 1;
+const MANAGED: u8 = 2;
+const DIRTY_PERMISSION: u8 = 4;
 
 #[derive(Clone)]
 pub(crate) struct CognitiveCommitGate(Arc<GateState>);
 
 struct GateState {
-    fenced: AtomicBool,
-    managed: AtomicBool,
-    dirty_permission: AtomicBool,
+    // The commit hook observes the fence and Dirty permission in one snapshot.
+    // FENCED is irreversible for this installed pool generation.
+    state: AtomicU8,
 }
 
 impl Default for CognitiveCommitGate {
     fn default() -> Self {
         Self(Arc::new(GateState {
-            fenced: AtomicBool::new(/*v*/ false),
-            managed: AtomicBool::new(/*v*/ false),
-            dirty_permission: AtomicBool::new(/*v*/ true),
+            state: AtomicU8::new(DIRTY_PERMISSION),
         }))
     }
 }
 
 impl CognitiveCommitGate {
+    /// This adapter borrows a pool whose installed gate belongs to its owner.
+    /// Its own guard remains closed, while read operations retain that pool.
+    pub(crate) fn for_read_only_view() -> Self {
+        let gate = Self::default();
+        gate.fence();
+        gate
+    }
+
     pub(crate) fn is_fenced(&self) -> bool {
-        self.0.fenced.load(Ordering::SeqCst)
+        self.0.state.load(Ordering::SeqCst) & FENCED != 0
     }
 
     pub(crate) fn is_managed(&self) -> bool {
-        self.0.managed.load(Ordering::SeqCst)
+        self.0.state.load(Ordering::SeqCst) & MANAGED != 0
     }
 
     pub(crate) fn manage_commits(&self) {
-        self.0.managed.store(/*val*/ true, Ordering::SeqCst);
-        self.close_commits();
+        let _ = self
+            .0
+            .state
+            .try_update(Ordering::SeqCst, Ordering::SeqCst, |state| {
+                Some((state | MANAGED) & !DIRTY_PERMISSION)
+            });
     }
 
     pub(crate) fn close_commits(&self) {
-        self.0
-            .dirty_permission
-            .store(/*val*/ false, Ordering::SeqCst);
+        self.0.state.fetch_and(!DIRTY_PERMISSION, Ordering::SeqCst);
     }
 
     /// Only the shared coordinator may call this after validating an exact
     /// durable Dirty ACK. The permanent fence always takes precedence.
     pub(crate) fn allow_dirty_commits(&self) {
-        self.0
-            .dirty_permission
-            .store(/*val*/ true, Ordering::SeqCst);
+        let _ = self
+            .0
+            .state
+            .try_update(Ordering::SeqCst, Ordering::SeqCst, |state| {
+                (state & FENCED == 0).then_some(state | DIRTY_PERMISSION)
+            });
     }
 
     pub(crate) fn commit_allowed(&self) -> bool {
-        !self.is_fenced() && self.0.dirty_permission.load(Ordering::SeqCst)
+        let state = self.0.state.load(Ordering::SeqCst);
+        state & (FENCED | DIRTY_PERMISSION) == DIRTY_PERMISSION
     }
 
     pub(crate) fn require_open(&self) -> Result<(), CognitiveStoreError> {
@@ -69,6 +85,15 @@ impl CognitiveCommitGate {
             ));
         }
         Ok(())
+    }
+
+    fn fence(&self) {
+        let _ = self
+            .0
+            .state
+            .try_update(Ordering::SeqCst, Ordering::SeqCst, |state| {
+                Some((state | FENCED) & !DIRTY_PERMISSION)
+            });
     }
 
     /// Must be created while the original BEGIN IMMEDIATE transaction is held.
@@ -104,8 +129,7 @@ impl CheckpointAttempt {
 impl Drop for CheckpointAttempt {
     fn drop(&mut self) {
         if !self.acknowledged {
-            self.gate.0.fenced.store(/*val*/ true, Ordering::SeqCst);
-            self.gate.close_commits();
+            self.gate.fence();
         }
     }
 }

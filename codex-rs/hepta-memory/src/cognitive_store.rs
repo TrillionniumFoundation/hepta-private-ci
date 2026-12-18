@@ -64,6 +64,10 @@ pub(crate) use gate::CognitiveCommitGate;
 #[path = "cognitive_checkpoint_bind.rs"]
 mod checkpoint_bind;
 
+#[cfg(test)]
+#[path = "cognitive_store_gate_tests.rs"]
+mod gate_tests;
+
 #[path = "cognitive_store_recovery.rs"]
 mod recovery;
 #[cfg(windows)]
@@ -373,7 +377,7 @@ impl CognitiveStore {
             bound_publication: None,
             owner_agent_id,
             path,
-            commit_gate: CognitiveCommitGate::default(),
+            commit_gate: CognitiveCommitGate::for_read_only_view(),
             _open_guard: None,
         }
     }
