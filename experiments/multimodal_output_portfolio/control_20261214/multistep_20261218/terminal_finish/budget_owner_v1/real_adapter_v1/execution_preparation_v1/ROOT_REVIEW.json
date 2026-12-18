@@ -1,0 +1,51 @@
+{
+  "schema": "real-owner-root-prelaunch-review-v1",
+  "science_source_commit": "fd41e5ea767427efa7aa35f2142b5c1f0226b216",
+  "source_only_agent_commit": "c9426994dc987be4e341028a1ab0a5dc45a41d41",
+  "request_git_blob": "b68f7edc7882ef7ab0a871f216ef6552942e58f3",
+  "launcher_git_blob": "687920048dc65615694d5d4331b53d026b923db4",
+  "root_reviewed_full_launcher": true,
+  "all_bundle_files_exact": [
+    {
+      "name": "launcher",
+      "exact": true
+    },
+    {
+      "name": "owner.py",
+      "exact": true
+    },
+    {
+      "name": "PROTOCOL.json",
+      "exact": true
+    },
+    {
+      "name": "DESIGN_ZH.md",
+      "exact": true
+    },
+    {
+      "name": "adapter.py",
+      "exact": true
+    },
+    {
+      "name": "run_adapter.py",
+      "exact": true
+    }
+  ],
+  "request_idempotency_key": "ndu81f0-real-owner-fd41e5ea-v1",
+  "authorization": "One execution of the reviewed immutable request under existing user authorization; reconcile its original durable identity after any unknown status, never substitute a new run.",
+  "resource_basis": "Normal Colab/Kaggle were examined; fixed CPU checkpoint staging is unavailable through current normal cloud interface. Existing exact desktop CPU venv is the admitted fallback.",
+  "outer_timeout_seconds": 300,
+  "science_seconds": 240,
+  "memory_max_bytes": 4294967296,
+  "cpu_quota_percent": 100,
+  "expected_new_batch_nfe": 4,
+  "expected_sample_nfe": 32,
+  "quality_or_training_claim": false,
+  "reviewed_scope": [
+    "launcher identity and exact science source input",
+    "exclusive output namespace and once key",
+    "pinned package and legacy-source admission",
+    "bounded child and preserved stdout stderr partial/fatal",
+    "weights, RNG, source and actual entry accounting in previously reviewed runner"
+  ]
+}
