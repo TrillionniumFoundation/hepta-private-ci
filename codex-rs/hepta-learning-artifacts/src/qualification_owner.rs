@@ -382,13 +382,27 @@ where
         domain: &str,
         digest: Digest32,
     ) -> Result<StableId, ProductionRoleQualificationOwnerErrorV1> {
-        StableId::new(format!(
+        let legacy = format!(
             "{domain}.{}.{}.{}",
             self.definition.cell_id,
             self.definition.generation.get(),
             digest
-        ))
-        .map_err(|_| ProductionRoleQualificationOwnerErrorV1::EmptyId("operation"))
+        );
+        if let Ok(operation) = StableId::new(legacy) {
+            return Ok(operation);
+        }
+        // Preserve existing valid operation IDs. A valid cell ID can itself
+        // occupy all 128 bytes, so an overlong composite needs a bounded identity.
+        // Frame both variable-length fields and retain the same four bindings.
+        let mut bytes = b"hepta.role-qualification.operation.v2\0".to_vec();
+        for field in [domain, self.definition.cell_id.as_str()] {
+            bytes.extend_from_slice(&(field.len() as u64).to_be_bytes());
+            bytes.extend_from_slice(field.as_bytes());
+        }
+        bytes.extend_from_slice(&self.definition.generation.get().to_be_bytes());
+        bytes.extend_from_slice(digest.as_array());
+        StableId::new(format!("role-qualification-op.{}", Digest32::of_bytes(&bytes)))
+            .map_err(|_| ProductionRoleQualificationOwnerErrorV1::EmptyId("operation"))
     }
 
     fn not_exercised_digest(&self, domain: &[u8], recovery: Digest32) -> Digest32 {

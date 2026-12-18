@@ -126,11 +126,19 @@ fn setup() -> (
     ProductionRoleQualificationOwnerV1<FixtureExecutor>,
     tempfile::TempDir,
 ) {
+    setup_with_definition(definition())
+}
+
+fn setup_with_definition(
+    mut definition: CellDefinitionV2,
+) -> (
+    ProductionRoleQualificationOwnerV1<FixtureExecutor>,
+    tempfile::TempDir,
+) {
     let fixture = crate::test_support::artifact_test_dir();
     let root = fixture.path().to_path_buf();
     let artifact_relative = std::path::PathBuf::from("representation.bundle");
     let bytes = b"representation-parameter-bundle-v1";
-    let mut definition = definition();
     definition.parameter_bundle_digest = Digest32::of_bytes(bytes);
     let manifest = parameter_manifest(&definition, bytes);
 
@@ -273,6 +281,82 @@ fn qualification_owner_rollback_uses_checkpoint_owner_and_rejects_unsupported_fa
     assert_eq!(
         owner.exercise_fault(RoleQualificationFaultKindV1::PowerLossRecovery),
         Err(RoleQualificationOwnerErrorV1::FaultUnavailable)
+    );
+    root.close().expect("cleanup");
+}
+
+
+#[test]
+fn qualification_owner_accepts_maximum_length_cell_identity() {
+    let mut definition = definition();
+    definition.cell_id = id(&"c".repeat(/*n*/ 128));
+    let (mut owner, root) = setup_with_definition(definition);
+    let artifact = owner.reload_artifact().expect("long-cell artifact reload");
+    assert_eq!(artifact.cell_id, owner.definition.cell_id);
+    let step = owner.step(digest(/*seed*/ 61)).expect("long-cell state commit");
+    assert_eq!(step.cell_id, owner.definition.cell_id);
+    assert_eq!(owner.current_state().state_digest, step.state_successor_digest);
+    let reopened = DurableLearnedRoleOwnerV1::reopen(
+        &owner.state_path,
+        owner.definition.clone(),
+        owner.state_owner.owner_id().clone(),
+        SigningKey::from_bytes(&[41; 32]),
+    )
+    .expect("authenticated state reopen");
+    assert_eq!(reopened.snapshot(), owner.state_owner.snapshot());
+    assert_eq!(
+        reopened.reload(owner.current_state()).expect("reopened state"),
+        owner
+            .state_owner
+            .reload(owner.current_state())
+            .expect("confirmed state")
+    );
+    root.close().expect("cleanup");
+}
+
+#[test]
+fn qualification_operation_ids_preserve_legacy_and_bind_fallback_identity() {
+    let (mut owner, root) = setup();
+    let domain = "role-qualification.reload";
+    let evidence = digest(/*seed*/ 62);
+    let legacy = format!(
+        "{domain}.{}.{}.{}",
+        owner.definition.cell_id,
+        owner.definition.generation.get(),
+        evidence
+    );
+    assert_eq!(
+        owner.operation_id(domain, evidence).expect("legacy identity"),
+        id(&legacy)
+    );
+
+    owner.definition.cell_id = id(&"c".repeat(/*n*/ 128));
+    let fallback = owner.operation_id(domain, evidence).expect("bounded identity");
+    assert!(fallback.as_str().len() <= 128);
+    assert_eq!(
+        owner.operation_id(domain, evidence).expect("exact retry"),
+        fallback
+    );
+    assert_ne!(
+        owner
+            .operation_id("role-qualification.step", evidence)
+            .expect("distinct phase"),
+        fallback
+    );
+    assert_ne!(
+        owner.operation_id(domain, digest(/*seed*/ 63)).expect("distinct evidence"),
+        fallback
+    );
+    owner.definition.generation = Generation::new(/*value*/ 3).expect("successor generation");
+    assert_ne!(
+        owner.operation_id(domain, evidence).expect("distinct generation"),
+        fallback
+    );
+    owner.definition.generation = Generation::new(/*value*/ 2).expect("original generation");
+    owner.definition.cell_id = id(&"d".repeat(/*n*/ 128));
+    assert_ne!(
+        owner.operation_id(domain, evidence).expect("distinct cell"),
+        fallback
     );
     root.close().expect("cleanup");
 }
