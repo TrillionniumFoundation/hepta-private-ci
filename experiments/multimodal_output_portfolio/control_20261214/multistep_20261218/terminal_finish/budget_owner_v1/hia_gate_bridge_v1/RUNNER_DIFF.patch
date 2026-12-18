@@ -1,0 +1,105 @@
+--- frozen-94a5bdc0/run_continuation.py
++++ hia-gate-bridge-v1/run_continuation.py
+@@ -52,10 +52,11 @@
+         "stages": [], "boundary_checks": [], "checkpoints": [],
+         "inherited_calls": 0, "training_steps": 0, "encoder_calls": 0,
+         "clip_calls": 0, "new_noise_draws": 0, "quality_evaluated": False,
+-        "control_choice": "Fixed [continue_to_1, continue_to_7, finish] before any observations.",
++        "control_choice": "Native integer gate with fixed pre-observation scores; returned IDs supply the real targets.",
+         "source_git_blobs": p["source_git_blobs"],
+     }
+-    ctx = meter = gate = rng = budget = cursor = terminal = None
++    ctx = meter = gate = rng = budget = cursor = terminal = hia = None
++    hia_rejections = []
+     hooks, arrays, completed = [], {}, {"calls": 0}
+     def alarm(signum, frame):
+         raise TimeoutError("Frozen continuation deadline")
+@@ -74,6 +75,9 @@
+         admission = load_module("continuation_legacy_admission", args.equal_sources / "admission.py")
+         from schema_admission import verify_prefix_data
+         write(output / "DATA_ADMISSION.json", verify_prefix_data(args.prefix_root, args.equal_sources, p))
++        from hia_choice import HiaChoice
++        hia = HiaChoice(here / "muni_gate.so", p)
++        write(output / "HIA_ADMISSION.json", hia.binding)
+         ctx = admission.prepare(args.asset_root, args.prefix_root, args.finish_root, args.equal_sources)
+         np, torch, Q, P = ctx["np"], ctx["torch"], ctx["Q"], ctx["P"]
+         sys.path.insert(0, str(args.finish_root / "sources"))
+@@ -146,8 +150,32 @@
+             result["checkpoints"].append(saved)
+             write(output / ("OWNER_CHECKPOINT_STEP" + str(target) + ".json"), asdict(token))
+             return token, saved
+-        token1, saved1 = advance(first, 1)
++        def choose(value, token, expected_action):
++            counts = lambda: (meter.calls, completed["calls"], meter.macs)
++            before = counts()
++            row = hia.choose(value, token)
++            row["meter_before"], row["meter_after"] = before, counts()
++            if row["meter_after"] != before or row["action"] != expected_action:
++                raise AssertionError("Native choice or zero-model-work selection contract differs")
++            return row
++        def reject_choice(name, value, token):
++            before = (budget.receipt(), meter.calls, completed["calls"], meter.macs,
++                      hia.entered, hia.completed, len(hia.records))
++            try:
++                hia.choose(value, token)
++            except (RuntimeError, ValueError) as exc:
++                after = (budget.receipt(), meter.calls, completed["calls"], meter.macs,
++                         hia.entered, hia.completed, len(hia.records))
++                if after != before:
++                    raise AssertionError("A rejected choice changed native calls or real work")
++                hia_rejections.append({"case": name, "native_calls": 0, "model_calls": 0,
++                                       "owner_unchanged": True, "exception": type(exc).__name__})
++            else:
++                raise AssertionError("Stale or terminal owner reached a native choice")
++        choice1 = choose(first.cursor, first.checkpoint, 1)
++        token1, saved1 = advance(first, choice1["target_step"])
+         rejected("stale_initial_alias", lambda: alias.advance_to(1, validate_prefix))
++        reject_choice("stale_before_native", alias.cursor, alias.checkpoint)
+         def restore(saved):
+             return fresh().restore(output / saved["file"], saved["sha256"])
+         cursor = restore(saved1)
+@@ -155,7 +183,8 @@
+         second = OwnedContinuation(cursor, serialized1, meter, lambda: completed["calls"], gate)
+         if second.owner.receipt() != first.owner.receipt() or cursor is first.cursor:
+             raise AssertionError("Restored cursor must share the same live budget owner")
+-        token7, saved7 = advance(second, 7)
++        choice7 = choose(second.cursor, second.checkpoint, 2)
++        token7, saved7 = advance(second, choice7["target_step"])
+         rejected("stale_first_continuation", lambda: first.advance_to(7, validate_prefix))
+         rejected("stale_checkpoint_restore", lambda: OwnedContinuation(
+             restore(saved1), serialized1, meter, lambda: completed["calls"], gate))
+@@ -165,6 +194,7 @@
+         def validate_terminal(value):
+             if sha(value) != p["terminal_sha256"]:
+                 raise AssertionError("Paid FINISH endpoint differs from the old k7 FINISH output")
++        choose(cursor, token7, 0)
+         try:
+             terminal.finish(validate_terminal)
+         finally:
+@@ -174,6 +204,7 @@
+             if terminal.last_output is not None:
+                 arrays["terminal"] = terminal.last_output.detach().cpu().numpy().copy()
+         rejected("terminal_alias_after_close", lambda: terminal_alias.finish(validate_terminal))
++        reject_choice("closed_before_native", cursor, token7)
+         rejected("same_path_reallocation", lambda: owner.register_path(
+             p["path_id"], cap=16, terminal_reserve=2, state_sha256=initial,
+             binding_sha256=binding, verified_prefix_calls=0))
+@@ -187,6 +218,8 @@
+         result["final_owner"] = budget.receipt()
+         if result["final_owner"]["status"] != "closed" or result["final_owner"]["inherited_calls"] != 0:
+             raise AssertionError("One newly paid path must end closed")
++        if (hia.entered, hia.completed, len(hia.records), len(hia_rejections)) != (3, 3, 3, 2):
++            raise AssertionError("The registered three native choices and two rejected tokens differ")
+         admission.verify_inputs(ctx)
+         guard()
+         result["complete"] = True
+@@ -223,6 +256,9 @@
+             meter.close()
+         if cursor is not None and not result["complete"]:
+             arrays["last_physical_state"] = cursor.state.detach().cpu().numpy().copy()
++        if hia is not None:
++            write(output / "HIA_CHOICES.json", {"binding": hia.binding, "native_entered": hia.entered,
++                  "native_completed": hia.completed, "records": hia.records, "rejections": hia_rejections})
+         if arrays:
+             with (output / "OUTPUTS.npz").open("xb") as stream:
+                 ctx["np"].savez_compressed(stream, **arrays)

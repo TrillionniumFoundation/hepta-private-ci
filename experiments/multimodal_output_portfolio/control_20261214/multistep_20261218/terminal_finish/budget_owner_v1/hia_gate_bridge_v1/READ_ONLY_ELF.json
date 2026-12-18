@@ -1,0 +1,201 @@
+{
+  "schema": "hia-cost-gate-read-only-elf-inspection-v1",
+  "archive_sha256": "ded6a9544f885738c96d767054c7d0caca0e0c6e7e62d7307044cfab1a575595",
+  "shared_object_sha256": "784f46fa14700d775369fe57cde39b8413f1007bcfc8cfe706ffe5046c0fc2a4",
+  "shared_object_bytes": 13728,
+  "method": "Python struct over existing ZIP bytes; no extraction, dlopen, ctypes, native call, model call or compilation.",
+  "elf": {
+    "class": 64,
+    "endian": "little",
+    "type": 3,
+    "machine": 62,
+    "osabi": 0,
+    "entry": 0
+  },
+  "program_headers": [
+    {
+      "type": 1,
+      "flags": 4,
+      "offset": 0,
+      "virtual_address": 0,
+      "file_size": 704,
+      "memory_size": 704,
+      "alignment": 4096
+    },
+    {
+      "type": 1,
+      "flags": 5,
+      "offset": 4096,
+      "virtual_address": 4096,
+      "file_size": 4055,
+      "memory_size": 4055,
+      "alignment": 4096
+    },
+    {
+      "type": 1,
+      "flags": 4,
+      "offset": 8192,
+      "virtual_address": 8192,
+      "file_size": 0,
+      "memory_size": 0,
+      "alignment": 4096
+    },
+    {
+      "type": 1,
+      "flags": 6,
+      "offset": 11904,
+      "virtual_address": 11904,
+      "file_size": 384,
+      "memory_size": 384,
+      "alignment": 4096
+    },
+    {
+      "type": 2,
+      "flags": 6,
+      "offset": 11904,
+      "virtual_address": 11904,
+      "file_size": 352,
+      "memory_size": 352,
+      "alignment": 8
+    },
+    {
+      "type": 1685382481,
+      "flags": 6,
+      "offset": 0,
+      "virtual_address": 0,
+      "file_size": 0,
+      "memory_size": 0,
+      "alignment": 16
+    },
+    {
+      "type": 1685382482,
+      "flags": 4,
+      "offset": 11904,
+      "virtual_address": 11904,
+      "file_size": 384,
+      "memory_size": 384,
+      "alignment": 1
+    }
+  ],
+  "dynamic_symbols": [
+    {
+      "name": "abort",
+      "bind": 1,
+      "type": 2,
+      "section": 0,
+      "value": 0,
+      "size": 0
+    },
+    {
+      "name": "select_muni_action",
+      "bind": 1,
+      "type": 2,
+      "section": 9,
+      "value": 7966,
+      "size": 185
+    }
+  ],
+  "dynamic_entries": [
+    {
+      "tag": 1,
+      "value": 26,
+      "string": "libc.so.6"
+    },
+    {
+      "tag": 4,
+      "value": 456
+    },
+    {
+      "tag": 1879047925,
+      "value": 480
+    },
+    {
+      "tag": 5,
+      "value": 592
+    },
+    {
+      "tag": 6,
+      "value": 520
+    },
+    {
+      "tag": 10,
+      "value": 48
+    },
+    {
+      "tag": 11,
+      "value": 24
+    },
+    {
+      "tag": 3,
+      "value": 12256
+    },
+    {
+      "tag": 2,
+      "value": 24
+    },
+    {
+      "tag": 20,
+      "value": 7
+    },
+    {
+      "tag": 23,
+      "value": 680
+    },
+    {
+      "tag": 30,
+      "value": 8
+    },
+    {
+      "tag": 1879048187,
+      "value": 1
+    },
+    {
+      "tag": 1879048190,
+      "value": 648
+    },
+    {
+      "tag": 1879048191,
+      "value": 1
+    },
+    {
+      "tag": 1879048176,
+      "value": 640
+    }
+  ],
+  "dynamic_needed": [
+    "libc.so.6"
+  ],
+  "init_fini_tags": [],
+  "relocation_sections": [
+    {
+      "name": ".rela.plt",
+      "type": 4,
+      "bytes": 24,
+      "entry_size": 24
+    }
+  ],
+  "gnu_stack": [
+    {
+      "flags": 6
+    }
+  ],
+  "native_executed": false,
+  "version_requirements": [
+    {
+      "library": "libc.so.6",
+      "version": 1,
+      "versions": [
+        {
+          "name": "GLIBC_2.2.5",
+          "flags": 0,
+          "index": 2
+        }
+      ]
+    }
+  ],
+  "desktop_existing_admission": {
+    "git_blob": "9717ee9782fdcd8309189d514108470bd91eee7c",
+    "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39"
+  },
+  "compatibility_status": "ELF, ABI and libc symbol requirements are consistent with the recorded desktop. No dlopen or gate execution in this new scope has occurred."
+}
