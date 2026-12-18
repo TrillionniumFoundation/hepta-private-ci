@@ -1,0 +1,88 @@
+{
+  "schema": "hepta.theta.multi-read-error-static-scope.v1",
+  "scope": "Read-only source analysis of an existing tool error; no remote batch replay, local process, receiver, checkpoint decoding, or scientific computation.",
+  "source_identity_scope": "The source commit is verified. Its relation to the currently installed MCP executable was not measured; conclusions about the deployed failure cause remain conditional.",
+  "sources": [
+    {
+      "repository": "TrillionniumFoundation/hepta-runtime",
+      "commit": "e6156de9569790e706d1af7c3b2158210ebee78f",
+      "path": "src/mcp/runtime/multi_read.rs",
+      "git_blob": "95c3494d381dd25c8281c4881e44d3e6d49ac6fd",
+      "bytes": 4485,
+      "sha256": "c0728d40232f18ce6783098cff5a1897f78a4b22f5be0f3c6fec40916455deea",
+      "url": "https://github.com/TrillionniumFoundation/hepta-runtime/blob/e6156de9569790e706d1af7c3b2158210ebee78f/src/mcp/runtime/multi_read.rs"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-runtime",
+      "commit": "e6156de9569790e706d1af7c3b2158210ebee78f",
+      "path": "src/mcp/runtime/multi_read_tests.rs",
+      "git_blob": "cfbdc527bda27352d6d6dbbec05a273dfe510af2",
+      "bytes": 2875,
+      "sha256": "40c22e63eeaca9456ffe71051548e82ff26a57d9e2c9a097f0cd441a3a720d03",
+      "url": "https://github.com/TrillionniumFoundation/hepta-runtime/blob/e6156de9569790e706d1af7c3b2158210ebee78f/src/mcp/runtime/multi_read_tests.rs"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-runtime",
+      "commit": "e6156de9569790e706d1af7c3b2158210ebee78f",
+      "path": "src/mcp/runtime/multi_read_host.py",
+      "git_blob": "ed5085977b19e3dce417ebfbfe18e23f2e7eea0d",
+      "bytes": 4817,
+      "sha256": "6f83b3e1031642e9981310916181858941dec51bb1696a79087beeb60a6e3eb5",
+      "url": "https://github.com/TrillionniumFoundation/hepta-runtime/blob/e6156de9569790e706d1af7c3b2158210ebee78f/src/mcp/runtime/multi_read_host.py"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-runtime",
+      "commit": "e6156de9569790e706d1af7c3b2158210ebee78f",
+      "path": "src/mcp/runtime/ssh.rs",
+      "git_blob": "8a05534a777670e0999128baf9f108cc1267af1f",
+      "bytes": 21315,
+      "sha256": "d46f5413f673ef6bfb756bc06d43e3a8265c011e5541e74002db768031c81507",
+      "url": "https://github.com/TrillionniumFoundation/hepta-runtime/blob/e6156de9569790e706d1af7c3b2158210ebee78f/src/mcp/runtime/ssh.rs"
+    }
+  ],
+  "observed_request": {
+    "host": "ai395",
+    "file_count": 6,
+    "max_file_bytes": 42000,
+    "max_response_bytes": 262144,
+    "batch_id": "70484a960d0a4a4534f6fcdb876f5587e01bf256863a8e755281480e752e4b1e",
+    "original_envelope_sha256": "f28e2281621df9d49a4df17840557616083fa8ed16754062acda68b4cef5537c"
+  },
+  "observed_result": {
+    "error_code": "INVALID_ARGUMENT",
+    "text": "multi-file read could not complete; verify configured read roots, regular single-link files, strict UTF-8 and byte budgets",
+    "accepted_pages": 0,
+    "receiver_invocations": 0
+  },
+  "findings": [
+    {
+      "claim": "The frozen path count and two byte limits are within the reviewed public input contract.",
+      "basis": "multi_read.rs::validate accepts 1..16 distinct absolute paths, max_file_bytes 1..65536 and max_response_bytes 1024..262144. This only checks the declared numerical limits; it does not prove each path or actual response valid."
+    },
+    {
+      "claim": "The generic diagnostic is not sufficient to identify a malformed user request or a byte-budget violation.",
+      "basis": "multi_read.rs maps every run_python_json error through redacted_transport_error. The reviewed SSH layer can return startup, transport/deadline, nonzero helper status, or JSON parsing errors; the remote helper also rejects file or content changes and byte limits."
+    },
+    {
+      "claim": "A file_info success for one page does not qualify a six-file read or prove the other five pages are unchanged.",
+      "basis": "The observed first page is a regular single-link 41492-byte file with SHA eb6da9ac281fbc0182e2e4e3fc9d21ed5c9980747c8a9e2fd1d52c31b7526a89. file_info is a distinct operation, and multi_read_host.py verifies every descriptor and computes the complete escaped wire size."
+    },
+    {
+      "claim": "No cap change, alternate route, or copy rerun follows from this source review.",
+      "basis": "The original failure cause remains unresolved. The frozen data receiver and the original provenance split of 176 old chunks and 2247 new-route chunks remain unchanged."
+    }
+  ],
+  "not_established": [
+    "the deployed executable or helper source hash",
+    "the remote underlying error that was redacted",
+    "successful decoding of any endpoint sidecar",
+    "full endpoint ZIP recovery",
+    "permission to weaken or bypass configured read policy"
+  ],
+  "counts": {
+    "new_remote_data_reads": 0,
+    "new_receivers": 0,
+    "new_local_processes": 0,
+    "new_scientific_computations": 0
+  }
+}

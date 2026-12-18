@@ -1,0 +1,60 @@
+{
+  "schema": "hepta.wsp-joint-belief-representation-budgets.hia-v2-clarification-review.v1",
+  "reviewer": "/root/hia_runtime_audit",
+  "result": "PASS_STATIC_TWO_ADDITIONS_NO_MATHEMATICAL_BLOCKER",
+  "source": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "commit": "238b9eecbfe4ecdd44d8fe8db19ea9387c0c9ad4",
+    "path": "reports/WSP_JOINT_BELIEF_REPRESENTATION_NECESSARY_BUDGETS_20261218_ZH.md",
+    "blob": "dae26fbda5eed226f9f436213f9434d1aba31c4f",
+    "bytes": 9261,
+    "sha256": "917362c58eaa126853bd586c0505a40f450d32e2c8626407df06533f3a7e9f89"
+  },
+  "prior": {
+    "bytes": 8603,
+    "sha256": "7b88ebfb6684ca8c0c4ac4936f9f7bd16a40ee276e10a2638425502bc441643b",
+    "review_blob": "0837a18ce1b18d4a747d605ce7b787fff01b6462",
+    "review_sha256": "fd697990afbab231e369b730e8bb379351d780ef1573aa5d220960bae3b266b5"
+  },
+  "delta_verification": {
+    "extra_UTF8_bytes": 658,
+    "added_lines": 15,
+    "deleted_lines": 0,
+    "removing_additions_reconstructs_exact_prior_text": true,
+    "new_UTF8_size_and_SHA_verified": true
+  },
+  "findings": [
+    {
+      "topic": "Weighted one-sided error contracts",
+      "status": "CONSISTENT_WITH_PRIOR_REVIEW",
+      "reason": "E0 bounds F_ideal(q,0,0)-F_saved(q,0,0), while E1 bounds F_deploy(q,V,U)-F_ideal(q,V,U), with the same fixed nonnegative lambda and full budget domains. These are exactly the two directions needed for exclusion. Uniform absolute bounds mentioned as sufficient in the prior review were stronger than necessary; the new one-sided definitions suffice.",
+      "proof": "For a feasible deployed candidate, 0<=F_deploy(new)<=F_ideal(new)+E1<=F_ideal(old)+BudgetBound+E1<=F_saved(old)+E0+BudgetBound+E1. Exact saved annihilation makes F_saved(old)=-G_saved, giving the stated necessary inequality.",
+      "row_scope": "The added warning correctly requires lambda-weighted aggregation; a single-row or average error cannot be substituted for the weighted sum error."
+    },
+    {
+      "topic": "Nonzero saved-baseline residual",
+      "status": "CONSISTENT_WITH_PRIOR_REVIEW",
+      "reason": "The new paragraph explicitly distinguishes A_saved^T lambda=0 from n_saved!=0. With the gap defined at r, F_saved(q)=-G_saved+n_saved^T(q-r)<=-G_saved+rho*||n_saved||. The residual support belongs on the right-hand side, or equivalently is subtracted once from the effective gap. Avoiding double counting is correct.",
+      "scope": "This does not supply a residual value, uniform transcendental bound, numerical radius or feasibility certificate."
+    }
+  ],
+  "nonblocking_presentation_note": "The two newly inserted error formulas currently use single-dollar delimiters on otherwise standalone lines, unlike the surrounding double-dollar display blocks. If display rendering is intended, a formatting-only replacement with double-dollar delimiters would make it consistent. This is not an algebraic blocker and requires no scientific rerun.",
+  "scope": "Only the two additions, their surrounding mathematical context and exact source identity/delta were reviewed. The rest of the text was proven byte-identical to the already-read prior version. No expansion of mathematical or experimental scope.",
+  "actual_counts": {
+    "private_parameter_reads": 0,
+    "numerical_witness_substitution": 0,
+    "solver": 0,
+    "model": 0,
+    "Actor": 0,
+    "DP": 0,
+    "device_calls": 0,
+    "local_processes": 0,
+    "source_edits": 0,
+    "source_string_hash_and_diff_only": true
+  },
+  "preservation": {
+    "exact_review_in_functions_store": true,
+    "git_scope": "Immutable review blob and full readback only; no ref mutation.",
+    "prior_records_unchanged": true
+  }
+}
