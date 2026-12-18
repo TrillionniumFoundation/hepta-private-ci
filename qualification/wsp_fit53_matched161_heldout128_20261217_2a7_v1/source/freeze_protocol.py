@@ -1,6 +1,6 @@
 """Bind complete final bundle. Preparation does not authorize a launch."""
 from pathlib import Path
-import datetime,hashlib,json
+import datetime,hashlib,json,os
 ROOT=Path(__file__).resolve().parents[1]
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def main():
@@ -13,6 +13,11 @@ def main():
         raise ValueError("data-free qualification required")
     source_files={str(p.relative_to(ROOT)):sha(p) for p in sorted((ROOT/"source").glob("*.py"))}
     if q["source_sha256"]!=source_files:raise ValueError("qualify final source closure")
+    guard=json.loads((ROOT/"GUARD_QUALIFICATION.json").read_bytes())
+    if (not guard["passed"] or guard["scientific_driver_exec"] or guard["Actor"] or guard["entropy"]
+        or guard["source_sha256"]!=sha(ROOT/"source/parent_death_guard.py")
+        or guard["qualifier_sha256"]!=sha(ROOT/"source/qualify_parent_death.py")):
+        raise ValueError("final parent-death source qualification")
     resource=json.loads((ROOT/"RESOURCE_DECISION.json").read_bytes())
     if (resource["status"]!="EXECUTION_BACKEND_SELECTED"
         or resource["backend"] not in ("heptaruntime_colab","heptaruntime_kaggle","desktop_cpu_fallback")
@@ -24,7 +29,7 @@ def main():
     source["transport/safe_unpack_private_input.py"]=sha(ROOT/"transport/safe_unpack_private_input.py")
     declared=("PROTOCOL_DRAFT.json","DESIGN_DRAFT_ZH.md","ARMS_PREPARED.json","NUMERIC_PROFILE_FROZEN.json","QUALIFICATION.json",
         "INPUT_MANIFEST.json","INPUT_PREPARATION.private.json","INPUT_READ_LEDGER.private.json","RESOURCE_DECISION.json",
-        "PAYLOAD_SIZE_ESTIMATE.json","ALPHA_LEDGER_AUDIT.json","README.md")
+        "PAYLOAD_SIZE_ESTIMATE.json","ALPHA_LEDGER_AUDIT.json","GUARD_QUALIFICATION.json","README.md")
     declarations={x:sha(ROOT/x) for x in declared}
     arms=json.loads((ROOT/"ARMS_PREPARED.json").read_bytes());expected=draft["checkpoint_pins"]
     if set(arms["arms"])!=set(expected):raise ValueError("fixed four arms")
@@ -43,6 +48,9 @@ def main():
         cost_accounting="All imports/identity/entropy/proposals/complete graphs/four original Actor passes/eight exact values per world/archives counted; zero training, solver or weight edits.",
         fresh_entropy_generated_at_freeze=False,fresh_worlds_generated_at_freeze=0,fresh_actor_calls_at_freeze=0)
     b=(json.dumps(p,sort_keys=True,indent=2,ensure_ascii=False)+"\n").encode()
-    with (ROOT/"PROTOCOL_FROZEN.json").open("xb") as f:f.write(b)
+    with (ROOT/"PROTOCOL_FROZEN.json").open("xb") as f:f.write(b);f.flush();os.fsync(f.fileno())
+    fd=os.open(ROOT,os.O_DIRECTORY)
+    try:os.fsync(fd)
+    finally:os.close(fd)
     print(json.dumps({"status":"FROZEN_NOT_LAUNCHED","protocol_sha256":hashlib.sha256(b).hexdigest(),"sources":len(source),"declarations":len(declarations),"Actor":0,"entropy":0}))
 if __name__=="__main__":main()

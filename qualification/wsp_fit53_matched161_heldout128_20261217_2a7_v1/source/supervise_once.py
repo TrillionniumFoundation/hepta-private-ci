@@ -38,7 +38,7 @@ def main(expected,commit):
     for k in p['thread_keys']:env[k]='1'
     start=time.monotonic();peak=0;peak_cpu=0;stopped=None;ru0=resource.getrusage(resource.RUSAGE_CHILDREN)
     with (ROOT/'science.stdout.private.log').open('xb') as a,(ROOT/'science.stderr.private.log').open('xb') as b:
-        proc=subprocess.Popen([sys.executable,str(ROOT/'source/run_fresh128.py'),'--output',str(ROOT/'run'),
+        proc=subprocess.Popen([sys.executable,str(ROOT/'source/parent_death_guard.py'),str(os.getpid()),'--output',str(ROOT/'run'),
             '--expected-protocol-sha256',expected],stdout=a,stderr=b,env=env,start_new_session=True)
         while proc.poll() is None:
             rss,cpu=group_usage(proc.pid);peak=max(peak,rss);peak_cpu=max(peak_cpu,cpu)
