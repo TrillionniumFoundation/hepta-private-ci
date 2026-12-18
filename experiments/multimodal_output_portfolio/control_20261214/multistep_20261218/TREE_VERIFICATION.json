@@ -1,0 +1,230 @@
+{
+  "schema": "hepta.ndu.joint-control.independent-decimal-review.v1",
+  "status": "PASS",
+  "reviewed_path": "joint_control.py",
+  "source_sha256": "bc3f7d55e01b287770ac1346eaa6fd8f36ffff37df887105349fdc8115c485cb",
+  "reviewer_source_sha256": "fb765c8069396ddc6a40d1205134cb2ab894caee3959599612a0901c391f8d99",
+  "oracle_source_sha256": "577adb90e33019db954c8a2d08d31dd7a84f0f11c735ce8cef76ef22b0c9ca9b",
+  "numpy_version": "2.3.5",
+  "decimal_precision": 80,
+  "fixture": {
+    "precision": 80,
+    "horizon": 3,
+    "initial_state": 0,
+    "terminal_quality": [
+      "0",
+      "1"
+    ],
+    "emit_fee": "0.05",
+    "refine_fee": [
+      "0.06",
+      "0.06"
+    ],
+    "transition": [
+      [
+        "0.25",
+        "0.75"
+      ],
+      [
+        "0.6",
+        "0.4"
+      ]
+    ],
+    "rho_by_remaining": [
+      [
+        "0.4",
+        "1.5"
+      ],
+      [
+        "1.2",
+        "0.6"
+      ],
+      [
+        "0.8",
+        "1.8"
+      ]
+    ],
+    "discount_by_remaining": [
+      [
+        "0.9",
+        "0.8"
+      ],
+      [
+        "0.7",
+        "0.95"
+      ],
+      [
+        "0.85",
+        "0.75"
+      ]
+    ],
+    "refine_probability_by_remaining": [
+      [
+        "0.65",
+        "0.35"
+      ],
+      [
+        "0.8",
+        "0.25"
+      ],
+      [
+        "0.7",
+        "0.4"
+      ]
+    ],
+    "modeled_refine_work": 1,
+    "modeled_emit_work": 1
+  },
+  "history_trees_enumerated": 276,
+  "checks": [
+    {
+      "remaining": 1,
+      "state": 0,
+      "embedded_state": 0,
+      "stochastic_decimal": "0.3160428088654713040344226054728005937946476173588895748107192867300608256271408",
+      "parent_stochastic": 0.3160428088654713,
+      "stochastic_error": "4.0344226054728005937946476173588895748107192867300608256271408E-18",
+      "history_trees": 2,
+      "optimal_decimal": "0.5378587462361018384990231103333719913567162495877371450823168887268298898712764",
+      "parent_bellman": 0.5378587462361017,
+      "optimal_error": "1.384990231103333719913567162495877371450823168887268298898712764E-16"
+    },
+    {
+      "remaining": 1,
+      "state": 1,
+      "embedded_state": 15,
+      "stochastic_decimal": "0.53336595638240578468622130130942528063026692643245641905833732273253435149146021",
+      "parent_stochastic": 0.5333659563824058,
+      "stochastic_error": "1.531377869869057471936973307356754358094166267726746564850853979E-17",
+      "history_trees": 2,
+      "optimal_decimal": "0.95",
+      "parent_bellman": 0.95,
+      "optimal_error": "0.00"
+    },
+    {
+      "remaining": 2,
+      "state": 0,
+      "embedded_state": 0,
+      "stochastic_decimal": "0.19734785584059211904247400931268490528113877168388636532409097208634845853859087",
+      "parent_stochastic": 0.19734785584059217,
+      "stochastic_error": "5.095752599068731509471886122831611363467590902791365154146140913E-17",
+      "history_trees": 8,
+      "optimal_decimal": "0.52298731459529809590629575843154594393813307495126130559891483557557965008016821",
+      "parent_bellman": 0.5229873145952979,
+      "optimal_error": "1.9590629575843154594393813307495126130559891483557557965008016821E-16"
+    },
+    {
+      "remaining": 2,
+      "state": 1,
+      "embedded_state": 15,
+      "stochastic_decimal": "0.76874257422673828920645744582671257519340545018235206308654425341255225880665615",
+      "parent_stochastic": 0.7687425742267382,
+      "stochastic_error": "8.920645744582671257519340545018235206308654425341255225880665615E-17",
+      "history_trees": 8,
+      "optimal_decimal": "0.95",
+      "parent_bellman": 0.95,
+      "optimal_error": "0.00"
+    },
+    {
+      "remaining": 3,
+      "state": 0,
+      "embedded_state": 0,
+      "stochastic_decimal": "0.27992420735252169551784510101159515246589121688477069041381129009578002300787484",
+      "parent_stochastic": 0.27992420735252166,
+      "stochastic_error": "3.551784510101159515246589121688477069041381129009578002300787484E-17",
+      "history_trees": 128,
+      "optimal_decimal": "0.64641236430297861678419445039015893441379034213442312269310251887710616796104696",
+      "parent_bellman": 0.6464123643029784,
+      "optimal_error": "2.1678419445039015893441379034213442312269310251887710616796104696E-16"
+    },
+    {
+      "remaining": 3,
+      "state": 1,
+      "embedded_state": 15,
+      "stochastic_decimal": "0.54268953712812942856093490813103932485090459972951250764702044583449416957966787",
+      "parent_stochastic": 0.5426895371281294,
+      "stochastic_error": "2.856093490813103932485090459972951250764702044583449416957966787E-17",
+      "history_trees": 128,
+      "optimal_decimal": "0.95",
+      "parent_bellman": 0.95,
+      "optimal_error": "0.00"
+    }
+  ],
+  "counterexample": {
+    "rho": "1.3",
+    "discount": "0.6",
+    "eta_env_correct": "0.78",
+    "joint_value": "0.095022828328501520726358242586815943292767387408997202957431460853052576350240162",
+    "proper_factored_value": "0.095022828328501520726358242586815943292767387408997202957431460853052576350240162",
+    "wrong_same_eta_value": "0.036949153083662414096455537166979639733442092382342241180680349183688731251125695",
+    "factorization_error": "0E-81",
+    "wrong_target_gap": "0.058073675244839106629902705419836303559325295026654961776751111669363845099114467",
+    "parent_joint_error": "1.49273641757413184056707232612591002797042568539146947423649759838E-16"
+  },
+  "physical_expected": {
+    "physical_work": "2.1003125000",
+    "raw_terminal_utility": "0.5736281250",
+    "four_bit_success_probability": "0.5736281250",
+    "undiscounted_utility_cost": "0.116018750000",
+    "undiscounted_net_utility": "0.457609375000"
+  },
+  "physical_errors": {
+    "physical_work": "0E-10",
+    "raw_terminal_utility": "1E-16",
+    "four_bit_success_probability": "1E-16",
+    "undiscounted_utility_cost": "1E-17",
+    "undiscounted_net_utility": "7E-17",
+    "stopping_distribution": "1E-16"
+  },
+  "measured": {
+    "means": {
+      "recursive_utility": 0.27992420735252166,
+      "raw_terminal_utility": 0.5736281249999999,
+      "undiscounted_utility_cost": 0.11601874999999999,
+      "undiscounted_net_utility": 0.45760937499999993,
+      "physical_work": 2.1003125,
+      "four_bit_success_probability": 0.5736281249999999,
+      "oracle_gap": 0.3664881569504568
+    },
+    "per_context": {
+      "recursive_utility": [
+        0.27992420735252166
+      ],
+      "raw_terminal_utility": [
+        0.5736281249999999
+      ],
+      "undiscounted_utility_cost": [
+        0.11601874999999999
+      ],
+      "undiscounted_net_utility": [
+        0.45760937499999993
+      ],
+      "physical_work": [
+        2.1003125
+      ],
+      "four_bit_success_probability": [
+        0.5736281249999999
+      ],
+      "oracle_gap": [
+        0.3664881569504568
+      ]
+    },
+    "stopping_distribution": [
+      [
+        0.0,
+        0.30000000000000004,
+        0.4287499999999999,
+        0.1421875,
+        0.1290625
+      ]
+    ],
+    "accounting_errors": {
+      "terminal_mass": 1.1102230246251565e-16,
+      "stopping_mass": 0.0,
+      "work_from_stops": 0.0,
+      "oracle_domination": 0.0
+    },
+    "abstract_pathwise_budget_violation_probability": 0.0
+  },
+  "scope": "2 reachable states; <=3 steps; repeated identical refinement laws; no training"
+}

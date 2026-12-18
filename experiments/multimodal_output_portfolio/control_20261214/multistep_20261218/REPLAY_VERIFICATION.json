@@ -1,0 +1,328 @@
+{
+  "schema": "hepta.ndu.guard-compatibility-replay.v1",
+  "status": "PASS",
+  "scientific_attempt_index": 0,
+  "scientific_results_sha256": "936c5d4878d04b7fed983f99991c3194936d20dfd57937f8cef3a56f00e0eb1b",
+  "scientific_source_sha256": {
+    "multistep_20261218/PROTOCOL.json": "bf7a290974582542db0c84d52bf174d9142235fc4d4e927ea438b56b03183628",
+    "multistep_20261218/train.py": "675ccb2bc60dd03df3284a870d6c6ce99025e100627a7a7c10943b72575302ff",
+    "multistep_20261218/joint_control.py": "f1eb143a4322bbd26cf176f8d0da5fa8b3de06b86dc8e0262a1b0c3cf4604dbe",
+    "multistep_20261218/verification.py": "e92cfe4046bfbb42c49cb4b32951d9cefa64e0f2c2bcb46e987affc574466797",
+    "learned_control.py": "0ba27b6dcb1fe5bb9567c36ce8f5c62bd3567084d331b0ae58490391ad45a940",
+    "LEARNING_PROTOCOL.json": "b075fdb1665eee13a83247c47be94454fbe7a19a74bed67cbaff62cdd340bd2e"
+  },
+  "current_source_sha256": {
+    "multistep_20261218/PROTOCOL.json": "bf7a290974582542db0c84d52bf174d9142235fc4d4e927ea438b56b03183628",
+    "multistep_20261218/train.py": "675ccb2bc60dd03df3284a870d6c6ce99025e100627a7a7c10943b72575302ff",
+    "multistep_20261218/joint_control.py": "bc3f7d55e01b287770ac1346eaa6fd8f36ffff37df887105349fdc8115c485cb",
+    "multistep_20261218/verification.py": "6c9241616434c9db6655b99dee029d655e33ba584790aea06c593e3735b8f7f3",
+    "learned_control.py": "0ba27b6dcb1fe5bb9567c36ce8f5c62bd3567084d331b0ae58490391ad45a940",
+    "LEARNING_PROTOCOL.json": "b075fdb1665eee13a83247c47be94454fbe7a19a74bed67cbaff62cdd340bd2e"
+  },
+  "changed_source_paths": [
+    "multistep_20261218/joint_control.py",
+    "multistep_20261218/verification.py"
+  ],
+  "verifier_sha256": "e0fd8ce032470dbc02710e29007b8961415ace4cda412ddba09ba8bf1886736f",
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5"
+  },
+  "training_updates": 0,
+  "tolerance": 2e-12,
+  "parameters": [
+    {
+      "method": "exact_risk_adjoint",
+      "seed": 11,
+      "count": 581,
+      "sha256": "1f3bee2bac020205c6e857f374066f58ff85d5e4a75d7279fbf133354da1d423"
+    },
+    {
+      "method": "exact_risk_adjoint",
+      "seed": 29,
+      "count": 581,
+      "sha256": "832033e9205273eb98490bd5090b8d6749ab8b007c9b6ce7831aeebce66c8eba"
+    },
+    {
+      "method": "exact_risk_adjoint",
+      "seed": 47,
+      "count": 581,
+      "sha256": "ca63c2474fc8594b4c4dea493c6fbf0c82d5cbe1b9ed9fe172f76f1a4c674a4b"
+    },
+    {
+      "method": "physical_occupancy_ablation",
+      "seed": 11,
+      "count": 581,
+      "sha256": "b80d6e05e963eab7db0c4c5a95b52972528952a7e1bde4f8a3e88aec8554f650"
+    },
+    {
+      "method": "physical_occupancy_ablation",
+      "seed": 29,
+      "count": 581,
+      "sha256": "1700ddb53a22a74076e00b195a1420343dc50df5359cdc0d0ece59a127e1ec68"
+    },
+    {
+      "method": "physical_occupancy_ablation",
+      "seed": 47,
+      "count": 581,
+      "sha256": "623471d5da85eb0a1b1a1e94d18e0d9aac37c1b3540efed3a88cef28a72066be"
+    }
+  ],
+  "contexts": {
+    "train": {
+      "count": 64,
+      "seed": 202612181,
+      "sha256": "65497094863f90284994bd58c76c51867015839ed2609aabb18d9dd36834e948"
+    },
+    "heldout": {
+      "count": 128,
+      "seed": 202612182,
+      "sha256": "1f35bddd6627bfd45e2c3abb9244c6a1c1c3d13b8650e39e628e91364f6da053"
+    }
+  },
+  "policy_context_evaluations": 3264,
+  "compared_numeric_scalars": 42975,
+  "maximum_absolute_error": 0.0,
+  "policy_checks": [
+    {
+      "split": "train",
+      "policy": "exact_recursive_bellman",
+      "contexts": 64,
+      "maximum_absolute_error": 0.0,
+      "compared_numeric_scalars": 844
+    },
+    {
+      "split": "train",
+      "policy": "myopic_same_current_preferences",
+      "contexts": 64,
+      "maximum_absolute_error": 0.0,
+      "compared_numeric_scalars": 844
+    },
+    {
+      "split": "train",
+      "policy": "fixed_round_robin",
+      "contexts": 64,
+      "maximum_absolute_error": 0.0,
+      "compared_numeric_scalars": 844
+    },
+    {
+      "split": "train",
+      "policy": "uniform_including_emit",
+      "contexts": 64,
+      "maximum_absolute_error": 0.0,
+      "compared_numeric_scalars": 844
+    },
+    {
+      "split": "train",
+      "policy": "emit_now",
+      "contexts": 64,
+      "maximum_absolute_error": 0.0,
+      "compared_numeric_scalars": 844
+    },
+    {
+      "split": "train",
+      "policy": "exact_risk_adjoint_seed11_stochastic",
+      "contexts": 64,
+      "maximum_absolute_error": 0.0,
+      "compared_numeric_scalars": 844
+    },
+    {
+      "split": "train",
+      "policy": "exact_risk_adjoint_seed11_greedy",
+      "contexts": 64,
+      "maximum_absolute_error": 0.0,
+      "compared_numeric_scalars": 844
+    },
+    {
+      "split": "train",
+      "policy": "exact_risk_adjoint_seed29_stochastic",
+      "contexts": 64,
+      "maximum_absolute_error": 0.0,
+      "compared_numeric_scalars": 844
+    },
+    {
+      "split": "train",
+      "policy": "exact_risk_adjoint_seed29_greedy",
+      "contexts": 64,
+      "maximum_absolute_error": 0.0,
+      "compared_numeric_scalars": 844
+    },
+    {
+      "split": "train",
+      "policy": "exact_risk_adjoint_seed47_stochastic",
+      "contexts": 64,
+      "maximum_absolute_error": 0.0,
+      "compared_numeric_scalars": 844
+    },
+    {
+      "split": "train",
+      "policy": "exact_risk_adjoint_seed47_greedy",
+      "contexts": 64,
+      "maximum_absolute_error": 0.0,
+      "compared_numeric_scalars": 844
+    },
+    {
+      "split": "train",
+      "policy": "physical_occupancy_ablation_seed11_stochastic",
+      "contexts": 64,
+      "maximum_absolute_error": 0.0,
+      "compared_numeric_scalars": 844
+    },
+    {
+      "split": "train",
+      "policy": "physical_occupancy_ablation_seed11_greedy",
+      "contexts": 64,
+      "maximum_absolute_error": 0.0,
+      "compared_numeric_scalars": 844
+    },
+    {
+      "split": "train",
+      "policy": "physical_occupancy_ablation_seed29_stochastic",
+      "contexts": 64,
+      "maximum_absolute_error": 0.0,
+      "compared_numeric_scalars": 844
+    },
+    {
+      "split": "train",
+      "policy": "physical_occupancy_ablation_seed29_greedy",
+      "contexts": 64,
+      "maximum_absolute_error": 0.0,
+      "compared_numeric_scalars": 844
+    },
+    {
+      "split": "train",
+      "policy": "physical_occupancy_ablation_seed47_stochastic",
+      "contexts": 64,
+      "maximum_absolute_error": 0.0,
+      "compared_numeric_scalars": 844
+    },
+    {
+      "split": "train",
+      "policy": "physical_occupancy_ablation_seed47_greedy",
+      "contexts": 64,
+      "maximum_absolute_error": 0.0,
+      "compared_numeric_scalars": 844
+    },
+    {
+      "split": "heldout",
+      "policy": "exact_recursive_bellman",
+      "contexts": 128,
+      "maximum_absolute_error": 0.0,
+      "compared_numeric_scalars": 1676
+    },
+    {
+      "split": "heldout",
+      "policy": "myopic_same_current_preferences",
+      "contexts": 128,
+      "maximum_absolute_error": 0.0,
+      "compared_numeric_scalars": 1676
+    },
+    {
+      "split": "heldout",
+      "policy": "fixed_round_robin",
+      "contexts": 128,
+      "maximum_absolute_error": 0.0,
+      "compared_numeric_scalars": 1676
+    },
+    {
+      "split": "heldout",
+      "policy": "uniform_including_emit",
+      "contexts": 128,
+      "maximum_absolute_error": 0.0,
+      "compared_numeric_scalars": 1676
+    },
+    {
+      "split": "heldout",
+      "policy": "emit_now",
+      "contexts": 128,
+      "maximum_absolute_error": 0.0,
+      "compared_numeric_scalars": 1676
+    },
+    {
+      "split": "heldout",
+      "policy": "exact_risk_adjoint_seed11_stochastic",
+      "contexts": 128,
+      "maximum_absolute_error": 0.0,
+      "compared_numeric_scalars": 1676
+    },
+    {
+      "split": "heldout",
+      "policy": "exact_risk_adjoint_seed11_greedy",
+      "contexts": 128,
+      "maximum_absolute_error": 0.0,
+      "compared_numeric_scalars": 1676
+    },
+    {
+      "split": "heldout",
+      "policy": "exact_risk_adjoint_seed29_stochastic",
+      "contexts": 128,
+      "maximum_absolute_error": 0.0,
+      "compared_numeric_scalars": 1676
+    },
+    {
+      "split": "heldout",
+      "policy": "exact_risk_adjoint_seed29_greedy",
+      "contexts": 128,
+      "maximum_absolute_error": 0.0,
+      "compared_numeric_scalars": 1676
+    },
+    {
+      "split": "heldout",
+      "policy": "exact_risk_adjoint_seed47_stochastic",
+      "contexts": 128,
+      "maximum_absolute_error": 0.0,
+      "compared_numeric_scalars": 1676
+    },
+    {
+      "split": "heldout",
+      "policy": "exact_risk_adjoint_seed47_greedy",
+      "contexts": 128,
+      "maximum_absolute_error": 0.0,
+      "compared_numeric_scalars": 1676
+    },
+    {
+      "split": "heldout",
+      "policy": "physical_occupancy_ablation_seed11_stochastic",
+      "contexts": 128,
+      "maximum_absolute_error": 0.0,
+      "compared_numeric_scalars": 1676
+    },
+    {
+      "split": "heldout",
+      "policy": "physical_occupancy_ablation_seed11_greedy",
+      "contexts": 128,
+      "maximum_absolute_error": 0.0,
+      "compared_numeric_scalars": 1676
+    },
+    {
+      "split": "heldout",
+      "policy": "physical_occupancy_ablation_seed29_stochastic",
+      "contexts": 128,
+      "maximum_absolute_error": 0.0,
+      "compared_numeric_scalars": 1676
+    },
+    {
+      "split": "heldout",
+      "policy": "physical_occupancy_ablation_seed29_greedy",
+      "contexts": 128,
+      "maximum_absolute_error": 0.0,
+      "compared_numeric_scalars": 1676
+    },
+    {
+      "split": "heldout",
+      "policy": "physical_occupancy_ablation_seed47_stochastic",
+      "contexts": 128,
+      "maximum_absolute_error": 0.0,
+      "compared_numeric_scalars": 1676
+    },
+    {
+      "split": "heldout",
+      "policy": "physical_occupancy_ablation_seed47_greedy",
+      "contexts": 128,
+      "maximum_absolute_error": 0.0,
+      "compared_numeric_scalars": 1676
+    }
+  ],
+  "comparison_maximum_absolute_error": 0.0,
+  "scope": "all stored baselines and six stochastic/greedy policies; train and heldout; no retraining"
+}

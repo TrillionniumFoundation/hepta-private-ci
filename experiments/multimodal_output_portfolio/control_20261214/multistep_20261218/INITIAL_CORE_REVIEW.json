@@ -1,0 +1,86 @@
+{
+  "schema": "hepta.scratch.independent-multistep-core-review.v1",
+  "source": "/workspace/scratch/81f07e346b54/ndu_work/experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/joint_control.py",
+  "source_sha256": "f1eb143a4322bbd26cf176f8d0da5fa8b3de06b86dc8e0262a1b0c3cf4604dbe",
+  "protocol_sha256": "bf7a290974582542db0c84d52bf174d9142235fc4d4e927ea438b56b03183628",
+  "base_source_sha256": "0ba27b6dcb1fe5bb9567c36ce8f5c62bd3567084d331b0ae58490391ad45a940",
+  "base_protocol_sha256": "b075fdb1665eee13a83247c47be94454fbe7a19a74bed67cbaff62cdd340bd2e",
+  "base_protocol_pin_matches": true,
+  "contexts": "four verification contexts generated from the registered train seed; changing count changes later RNG blocks, so these are not claimed to be the prefix of the 64-context training set; no heldout contexts generated",
+  "training_or_optimizer_executed": false,
+  "parameter_coordinates_checked": 581,
+  "errors": {
+    "joint_flattened_dp_max_abs": 4.440892098500626e-16,
+    "all_parameter_fd_max_abs": 6.944132226703592e-13,
+    "raw_physical_max_abs": 2.7755575615628914e-17,
+    "cost_physical_max_abs": 2.7755575615628914e-17,
+    "work_physical_max_abs": 8.881784197001252e-16
+  },
+  "boundaries": {
+    "fixed_round_robin": {
+      "work": 5.0,
+      "stop_distribution_first_context": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "budget_violation_probability": 0.0
+    },
+    "emit_now": {
+      "work": 1.0,
+      "stop_distribution_first_context": [
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "budget_violation_probability": 0.0
+    },
+    "uniform_including_emit": {
+      "work": 3.3616000000000006,
+      "stop_distribution_first_context": [
+        0.0,
+        0.2,
+        0.16,
+        0.12800000000000003,
+        0.10240000000000002,
+        0.4096000000000001
+      ],
+      "budget_violation_probability": 0.0
+    }
+  },
+  "numerical_overflow_reproduction": {
+    "p": [
+      0.5,
+      0.5
+    ],
+    "x": [
+      -1e+308,
+      1e+308
+    ],
+    "risk": 1e-308,
+    "returned_ce": -3.0685281944005467e+307,
+    "expected_ce": -4.3378083048302717e+307,
+    "returned_tilt": [
+      1.0,
+      0.0
+    ],
+    "expected_tilt": [
+      0.8807970779778823,
+      0.11920292202211755
+    ],
+    "scope": "Finite inputs and finite exact CE, but intermediate subtraction overflows; outside current utility/risk protocol range."
+  },
+  "pathwise_budget_reproduction": {
+    "reported_budget_violation_probability": 0.0,
+    "actual_work_greater_than_four_probability": 0.4096000000000001,
+    "expected_work": 3.3616000000000006,
+    "scope": "Caller changes passed budget after constructing the fixed horizon-four environment; registered profile has budget five."
+  },
+  "core_imports_have_no_main_execution": true
+}
