@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "f901d80a5741f2ba57502c57da1a0a7e614256e1",
-    "tree": "8a124807f555f5766840af5f46d8f080cf768051"
+    "commit": "3a88675d34644df1ed4e9f1a8f399ce9c6108c07",
+    "tree": "c5cd8fa52c787242bf35072fbf17ef9450a821e5"
   },
   "laneId": "LANE-C-MEMORY",
   "module": "cognitive.store",
@@ -532,11 +532,11 @@
     },
     {
       "path": "codex-rs/hepta-memory/Cargo.toml",
-      "object": "5599a7136cf8448ba4cfbe8c4093ba81197c696a"
+      "object": "3e33616bda27bfc14c019b69edce1558a77c2818"
     },
     {
       "path": "codex-rs/hepta-memory/src/cognitive_retrieval.rs",
-      "object": "26114e096164f82b70503c4c0640dbbe5388a47c"
+      "object": "42dc40fbc1aedcd0823118de02c6942c54704cca"
     },
     {
       "path": "codex-rs/hepta-memory/src/cognitive_retrieval_observation.rs",
@@ -557,6 +557,18 @@
     {
       "path": "codex-rs/hepta-memory/src/cognitive_retrieval_tests.rs",
       "object": "b0a0c3b6c9b73512624f877cb7d842dcb05e18fa"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_revalidation_native.rs",
+      "object": "c0f09140ed553378255c1661d3750f640d2bf13d"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_revalidation_native_tests.rs",
+      "object": "ed782140a8d5273ead06dccd89b353585526921e"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_revalidation_owner_tests.rs",
+      "object": "2e85771b0b9a7a21bbf78c05b3600f16fafc5aee"
     },
     {
       "path": "codex-rs/hepta-memory/src/cognitive_store.rs",
@@ -636,15 +648,15 @@
     },
     {
       "path": "codex-rs/utils/hia-native/Cargo.toml",
-      "object": "1f3c3a5b0ed058c05cf9e99afb225bca43ce69ae"
+      "object": "b067d2a824a357260b8c7f27241624991b53b6f8"
     },
     {
       "path": "codex-rs/utils/hia-native/build.rs",
-      "object": "3180c7e30ca872c5886aa5e46a9fe7ee04b74381"
+      "object": "666ca5db579cdcd3595053b9cabb0c3f7e8381a6"
     },
     {
       "path": "codex-rs/utils/hia-native/src/lib.rs",
-      "object": "f3a677db302af3ebdbee598c81f6680a652d00eb"
+      "object": "27ac7004e499a405555beafd3522d48d09727ca5"
     },
     {
       "path": "codex-rs/utils/hia-native/src/memory_claim_transition.rs",
@@ -659,16 +671,24 @@
       "object": "04a6bafe667333297d979fae84b94e7e7ed8d10e"
     },
     {
+      "path": "codex-rs/utils/hia-native/src/revalidation.rs",
+      "object": "0ed6af4ff0cc6e7286cc2e8b74536de2335e971a"
+    },
+    {
       "path": "docs/modules/cognitive.store/TECHNICAL.md",
-      "object": "df2b85789980b950511d8d7ac3ff56403095fe79"
+      "object": "06f49685f22da8a0fdfdbbd05028cbc06ba1d254"
     },
     {
       "path": "hia/cognitive_retrieval_rank.hepta",
       "object": "ca9d9270b59994687d444ee386e934bd7303ae42"
     },
     {
+      "path": "hia/cognitive_revalidation.hepta",
+      "object": "9e6f1f6dd6ce155728a9734021dd67f8ef694516"
+    },
+    {
       "path": "hia/joint_module_roles.json",
-      "object": "b251819886e7f45541bc92289b73454d9ac88c73"
+      "object": "46716e41db09b26599d18c63511701be4234e5c4"
     },
     {
       "path": "hia/memory_claim_transition.hepta",
@@ -683,8 +703,24 @@
       "object": "dbf240aef21d8896d19e3a9bd90417076aa92f1c"
     },
     {
+      "path": "hia/tests/cognitive_revalidation_original.py",
+      "object": "8a2b29a84e649f86031a34184fe9cff827bbaf7c"
+    },
+    {
       "path": "hia/tests/fixtures/cognitive_retrieval_rank",
       "object": "9069fb82c0bca1a9ef899c266a14e9d2e921d5d6"
+    },
+    {
+      "path": "hia/tests/fixtures/cognitive_revalidation/cognitive_model.rs.txt",
+      "object": "38f87484a8e07da934ceb429ff73f9104d9241a0"
+    },
+    {
+      "path": "hia/tests/fixtures/cognitive_revalidation/cognitive_retrieval.rs.txt",
+      "object": "26114e096164f82b70503c4c0640dbbe5388a47c"
+    },
+    {
+      "path": "hia/tests/fixtures/cognitive_revalidation/original.json",
+      "object": "79cb5bab6f3eef3f65292cd9bdf0961305877fe5"
     },
     {
       "path": "hia/tests/fixtures/memory_claim_transition_original.manifest.json",
@@ -711,6 +747,10 @@
       "object": "b01c0ca7bf2a0060be7b63bd98e94aee76e602d0"
     },
     {
+      "path": "hia/tests/test_cognitive_revalidation_abi.py",
+      "object": "6e9910dae3b839272c3eabd829b79a509e8b2c19"
+    },
+    {
       "path": "hia/tests/test_memory_claim_transition_abi.py",
       "object": "174dbbf5d071c06f781e08ce1061b5a95164186b"
     },
@@ -720,7 +760,7 @@
     },
     {
       "path": "hia/toolchain.json",
-      "object": "02de110bcb76b390216c763a727c4de05cbb79ec"
+      "object": "8486f7bb9cff3236392d97aabbc3566f6a2f18dd"
     }
   ]
 }
