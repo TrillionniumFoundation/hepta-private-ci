@@ -70,6 +70,7 @@ impl Error for NativeAbiError {}
     feature = "ndu-scalarization",
     feature = "numeric-rescale",
     feature = "neuron-sparse",
+    feature = "memory-cell-q12",
     feature = "supervisor-restart",
     feature = "app-thread-status",
     feature = "exec-noise-framing",
@@ -192,6 +193,11 @@ pub mod fd_transfer;
 mod neuron_sparse;
 #[cfg(feature = "neuron-sparse")]
 pub use neuron_sparse::neuron_sparse;
+
+#[cfg(feature = "memory-cell-q12")]
+mod memory_cell_q12;
+#[cfg(feature = "memory-cell-q12")]
+pub use memory_cell_q12::memory_cell_q12;
 
 #[cfg(feature = "automation-interval-math")]
 mod automation_interval_math;

@@ -59,6 +59,9 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_NEURON_SPARSE").is_some() {
         link_native("neuron_sparse");
     }
+    if std::env::var_os("CARGO_FEATURE_MEMORY_CELL_Q12").is_some() {
+        link_native("memory_cell_q12");
+    }
     if std::env::var_os("CARGO_FEATURE_SUPERVISOR_RESTART").is_some() {
         link_native("supervisor_restart");
     }
