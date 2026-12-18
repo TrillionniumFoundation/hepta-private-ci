@@ -38,3 +38,10 @@ filegroup(
     ],
     visibility = ["//codex-rs/hepta-memory:__pkg__"],
 )
+
+# Exact original decision code is linked only by Memory differential tests.
+filegroup(
+    name = "memory_claim_transition_original_fixture",
+    srcs = ["tests/fixtures/memory_claim_transition_original.rs"],
+    visibility = ["//codex-rs/hepta-memory:__pkg__"],
+)

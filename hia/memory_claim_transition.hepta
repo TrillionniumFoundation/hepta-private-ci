@@ -1,0 +1,426 @@
+hia-asm.v1 hepta.hia.program.v9 codex_memory_claim_transition
+fn f0(entry_s:readbuf,entry_o:mutbuf,entry_w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(entry_s:readbuf,entry_o:mutbuf,entry_w:mutbuf)
+  entry_valid:bool = call(entry_s) {"function":"valid_frame"}
+  branch entry_valid capacity(entry_s,entry_o) invalid()
+block capacity(capacity_s:readbuf,capacity_o:mutbuf)
+  capacity_size:usize = buffer.len(capacity_o)
+  capacity_required:usize = const() {"value":160}
+  capacity_enough:bool = compare.ge(capacity_size,capacity_required)
+  branch capacity_enough admitted(capacity_s,capacity_o) short()
+block admitted(admitted_s:readbuf,admitted_o:mutbuf)
+  _ = call(admitted_s,admitted_o) {"function":"decide"}
+  _ = call(admitted_s,admitted_o) {"function":"echo_source"}
+  admitted_size:u32 = const() {"value":160}
+  ret(admitted_size)
+block invalid()
+  invalid_code:u32 = const() {"value":4294967295}
+  ret(invalid_code)
+block short()
+  short_code:u32 = const() {"value":4294967294}
+  ret(short_code)
+end
+fn valid_frame(entry_s:readbuf) -> (bool) effects(read,trap) entry(entry)
+block entry(entry_s:readbuf)
+  entry_size:usize = buffer.len(entry_s)
+  entry_expected:usize = const() {"value":112}
+  entry_exact:bool = compare.eq(entry_size,entry_expected)
+  branch entry_exact header(entry_s) no()
+block header(header_s:readbuf)
+  header_i0:usize = const() {"value":0}
+  header_i1:usize = const() {"value":1}
+  header_i2:usize = const() {"value":2}
+  header_i3:usize = const() {"value":3}
+  header_i4:usize = const() {"value":4}
+  header_i8:usize = const() {"value":8}
+  header_i10:usize = const() {"value":10}
+  header_i11:usize = const() {"value":11}
+  header_version:u64 = call(header_s,header_i0) {"function":"word"}
+  header_action:u64 = call(header_s,header_i1) {"function":"word"}
+  header_present:u64 = call(header_s,header_i2) {"function":"word"}
+  header_state:u64 = call(header_s,header_i3) {"function":"word"}
+  header_attempt:u64 = call(header_s,header_i4) {"function":"word"}
+  header_request_attempt:u64 = call(header_s,header_i8) {"function":"word"}
+  header_same_fence:u64 = call(header_s,header_i10) {"function":"word"}
+  header_same_digest:u64 = call(header_s,header_i11) {"function":"word"}
+  header_one:u64 = const() {"value":1}
+  header_three:u64 = const() {"value":3}
+  header_five:u64 = const() {"value":5}
+  header_u32max:u64 = const() {"value":4294967295}
+  header_vok:bool = compare.eq(header_version,header_one)
+  header_aok:bool = compare.le(header_action,header_five)
+  header_pok:bool = compare.le(header_present,header_one)
+  header_sok:bool = compare.le(header_state,header_three)
+  header_cok:bool = compare.le(header_attempt,header_u32max)
+  header_rok:bool = compare.le(header_request_attempt,header_u32max)
+  header_fok:bool = compare.le(header_same_fence,header_one)
+  header_dok:bool = compare.le(header_same_digest,header_one)
+  header_pair0:bool = bool.and(header_vok,header_aok)
+  header_pair1:bool = bool.and(header_pok,header_sok)
+  header_pair2:bool = bool.and(header_cok,header_rok)
+  header_pair3:bool = bool.and(header_fok,header_dok)
+  header_left:bool = bool.and(header_pair0,header_pair1)
+  header_right:bool = bool.and(header_pair2,header_pair3)
+  header_valid:bool = bool.and(header_left,header_right)
+  ret(header_valid)
+block no()
+  no_value:bool = const() {"value":false}
+  ret(no_value)
+end
+fn decide(entry_s:readbuf,entry_o:mutbuf) -> () effects(read,write,trap) entry(entry)
+block entry(entry_s:readbuf,entry_o:mutbuf)
+  entry_i1:usize = const() {"value":1}
+  entry_action:u64 = call(entry_s,entry_i1) {"function":"word"}
+  entry_zero:u64 = const() {"value":0}
+  entry_claim:bool = compare.eq(entry_action,entry_zero)
+  branch entry_claim claim(entry_s,entry_o) other(entry_s,entry_o,entry_action)
+block claim(claim_s:readbuf,claim_o:mutbuf)
+  _ = call(claim_s,claim_o) {"function":"claim_decision"}
+  ret()
+block other(other_s:readbuf,other_o:mutbuf,other_action:u64)
+  other_one:u64 = const() {"value":1}
+  other_renew:bool = compare.eq(other_action,other_one)
+  branch other_renew renew(other_s,other_o) transition(other_s,other_o)
+block renew(renew_s:readbuf,renew_o:mutbuf)
+  _ = call(renew_s,renew_o) {"function":"renew_decision"}
+  ret()
+block transition(transition_s:readbuf,transition_o:mutbuf)
+  _ = call(transition_s,transition_o) {"function":"transition_decision"}
+  ret()
+end
+fn claim_decision(entry_s:readbuf,entry_o:mutbuf) -> () effects(read,write,trap) entry(entry)
+block entry(entry_s:readbuf,entry_o:mutbuf)
+  entry_i2:usize = const() {"value":2}
+  entry_present:u64 = call(entry_s,entry_i2) {"function":"word"}
+  entry_zero:u64 = const() {"value":0}
+  entry_missing:bool = compare.eq(entry_present,entry_zero)
+  branch entry_missing first(entry_s,entry_o) state(entry_s,entry_o)
+block first(first_s:readbuf,first_o:mutbuf)
+  first_attempt:u64 = const() {"value":1}
+  first_renew:bool = const() {"value":false}
+  _ = call(first_s,first_o,first_attempt,first_renew) {"function":"deadlines"}
+  ret()
+block state(state_s:readbuf,state_o:mutbuf)
+  state_i3:usize = const() {"value":3}
+  state_value:u64 = call(state_s,state_i3) {"function":"word"}
+  state_two:u64 = const() {"value":2}
+  state_active:bool = compare.lt(state_value,state_two)
+  branch state_active active(state_s,state_o) terminal(state_o,state_value)
+block terminal(terminal_o:mutbuf,terminal_state:u64)
+  terminal_entered:u64 = const() {"value":2}
+  terminal_entered_code:u64 = const() {"value":4}
+  terminal_settled_code:u64 = const() {"value":5}
+  terminal_is_entered:bool = compare.eq(terminal_state,terminal_entered)
+  terminal_code:u64 = select(terminal_is_entered,terminal_entered_code,terminal_settled_code)
+  _ = call(terminal_o,terminal_code) {"function":"domain_error"}
+  ret()
+block active(active_s:readbuf,active_o:mutbuf)
+  active_i5:usize = const() {"value":5}
+  active_i6:usize = const() {"value":6}
+  active_i9:usize = const() {"value":9}
+  active_i10:usize = const() {"value":10}
+  active_i12:usize = const() {"value":12}
+  active_previous_generation:u64 = call(active_s,active_i5) {"function":"word"}
+  active_lease:u64 = call(active_s,active_i6) {"function":"word"}
+  active_generation:u64 = call(active_s,active_i9) {"function":"word"}
+  active_same_fence:u64 = call(active_s,active_i10) {"function":"word"}
+  active_now:u64 = call(active_s,active_i12) {"function":"word"}
+  active_one:u64 = const() {"value":1}
+  active_same_generation:bool = compare.eq(active_previous_generation,active_generation)
+  active_fence_matches:bool = compare.eq(active_same_fence,active_one)
+  active_live:bool = compare.lt(active_now,active_lease)
+  active_same_owner:bool = bool.and(active_same_generation,active_fence_matches)
+  active_replay:bool = bool.and(active_same_owner,active_live)
+  branch active_replay reuse(active_o) held(active_s,active_o,active_previous_generation,active_generation,active_now,active_live)
+block reuse(reuse_o:mutbuf)
+  _ = call(reuse_o) {"function":"reuse_previous"}
+  ret()
+block held(held_s:readbuf,held_o:mutbuf,held_previous_generation:u64,held_generation:u64,held_now:u64,held_live:bool)
+  branch held_live live_error(held_o) generation(held_s,held_o,held_previous_generation,held_generation,held_now)
+block live_error(live_error_o:mutbuf)
+  live_error_code:u64 = const() {"value":1}
+  _ = call(live_error_o,live_error_code) {"function":"domain_error"}
+  ret()
+block generation(generation_s:readbuf,generation_o:mutbuf,generation_previous:u64,generation_current:u64,generation_now:u64)
+  generation_stale:bool = compare.le(generation_current,generation_previous)
+  branch generation_stale generation_error(generation_o) eligibility(generation_s,generation_o,generation_now)
+block generation_error(generation_error_o:mutbuf)
+  generation_error_code:u64 = const() {"value":2}
+  _ = call(generation_error_o,generation_error_code) {"function":"domain_error"}
+  ret()
+block eligibility(eligibility_s:readbuf,eligibility_o:mutbuf,eligibility_now:u64)
+  eligibility_i7:usize = const() {"value":7}
+  eligibility_deadline:u64 = call(eligibility_s,eligibility_i7) {"function":"word"}
+  eligibility_wait:bool = compare.lt(eligibility_now,eligibility_deadline)
+  branch eligibility_wait eligibility_error(eligibility_o) attempt(eligibility_s,eligibility_o)
+block eligibility_error(eligibility_error_o:mutbuf)
+  eligibility_error_code:u64 = const() {"value":3}
+  _ = call(eligibility_error_o,eligibility_error_code) {"function":"domain_error"}
+  ret()
+block attempt(attempt_s:readbuf,attempt_o:mutbuf)
+  attempt_i4:usize = const() {"value":4}
+  attempt_previous:u64 = call(attempt_s,attempt_i4) {"function":"word"}
+  attempt_limit:u64 = const() {"value":64}
+  attempt_full:bool = compare.ge(attempt_previous,attempt_limit)
+  branch attempt_full attempt_error(attempt_o) advance(attempt_s,attempt_o,attempt_previous)
+block attempt_error(attempt_error_o:mutbuf)
+  attempt_error_code:u64 = const() {"value":6}
+  _ = call(attempt_error_o,attempt_error_code) {"function":"domain_error"}
+  ret()
+block advance(advance_s:readbuf,advance_o:mutbuf,advance_previous:u64)
+  advance_one:u64 = const() {"value":1}
+  advance_attempt:u64 = int.add.checked(advance_previous,advance_one)
+  advance_renew:bool = const() {"value":false}
+  _ = call(advance_s,advance_o,advance_attempt,advance_renew) {"function":"deadlines"}
+  ret()
+end
+fn renew_decision(entry_s:readbuf,entry_o:mutbuf) -> () effects(read,write,trap) entry(entry)
+block entry(entry_s:readbuf,entry_o:mutbuf)
+  entry_i2:usize = const() {"value":2}
+  entry_present:u64 = call(entry_s,entry_i2) {"function":"word"}
+  entry_zero:u64 = const() {"value":0}
+  entry_missing:bool = compare.eq(entry_present,entry_zero)
+  branch entry_missing missing(entry_o) head(entry_s,entry_o)
+block missing(missing_o:mutbuf)
+  missing_code:u64 = const() {"value":9}
+  _ = call(missing_o,missing_code) {"function":"domain_error"}
+  ret()
+block head(head_s:readbuf,head_o:mutbuf)
+  head_matches:bool = call(head_s) {"function":"head_matches"}
+  head_i3:usize = const() {"value":3}
+  head_i11:usize = const() {"value":11}
+  head_state:u64 = call(head_s,head_i3) {"function":"word"}
+  head_digest:u64 = call(head_s,head_i11) {"function":"word"}
+  head_two:u64 = const() {"value":2}
+  head_one:u64 = const() {"value":1}
+  head_active:bool = compare.lt(head_state,head_two)
+  head_same_digest:bool = compare.eq(head_digest,head_one)
+  head_metadata:bool = bool.and(head_matches,head_active)
+  head_good:bool = bool.and(head_metadata,head_same_digest)
+  branch head_good lease(head_s,head_o) mismatch(head_o)
+block mismatch(mismatch_o:mutbuf)
+  mismatch_code:u64 = const() {"value":10}
+  _ = call(mismatch_o,mismatch_code) {"function":"domain_error"}
+  ret()
+block lease(lease_s:readbuf,lease_o:mutbuf)
+  lease_i6:usize = const() {"value":6}
+  lease_i12:usize = const() {"value":12}
+  lease_expiry:u64 = call(lease_s,lease_i6) {"function":"word"}
+  lease_now:u64 = call(lease_s,lease_i12) {"function":"word"}
+  lease_expired:bool = compare.ge(lease_now,lease_expiry)
+  branch lease_expired expired(lease_o) extend(lease_s,lease_o)
+block expired(expired_o:mutbuf)
+  expired_code:u64 = const() {"value":11}
+  _ = call(expired_o,expired_code) {"function":"domain_error"}
+  ret()
+block extend(extend_s:readbuf,extend_o:mutbuf)
+  extend_i4:usize = const() {"value":4}
+  extend_attempt:u64 = call(extend_s,extend_i4) {"function":"word"}
+  extend_renew:bool = const() {"value":true}
+  _ = call(extend_s,extend_o,extend_attempt,extend_renew) {"function":"deadlines"}
+  ret()
+end
+fn transition_decision(entry_s:readbuf,entry_o:mutbuf) -> () effects(read,write,trap) entry(entry)
+block entry(entry_s:readbuf,entry_o:mutbuf)
+  entry_i2:usize = const() {"value":2}
+  entry_present:u64 = call(entry_s,entry_i2) {"function":"word"}
+  entry_zero:u64 = const() {"value":0}
+  entry_missing:bool = compare.eq(entry_present,entry_zero)
+  branch entry_missing missing(entry_o) replay(entry_s,entry_o)
+block missing(missing_o:mutbuf)
+  missing_code:u64 = const() {"value":9}
+  _ = call(missing_o,missing_code) {"function":"domain_error"}
+  ret()
+block replay(replay_s:readbuf,replay_o:mutbuf)
+  replay_i1:usize = const() {"value":1}
+  replay_i3:usize = const() {"value":3}
+  replay_action:u64 = call(replay_s,replay_i1) {"function":"word"}
+  replay_state:u64 = call(replay_s,replay_i3) {"function":"word"}
+  replay_matches:bool = call(replay_s) {"function":"head_matches"}
+  replay_three:u64 = const() {"value":3}
+  replay_target_settled:bool = compare.eq(replay_action,replay_three)
+  replay_previous_settled:bool = compare.eq(replay_state,replay_three)
+  replay_states:bool = bool.and(replay_target_settled,replay_previous_settled)
+  replay_reuse:bool = bool.and(replay_states,replay_matches)
+  branch replay_reuse reuse(replay_o) allowed(replay_s,replay_o,replay_action,replay_state,replay_matches)
+block reuse(reuse_o:mutbuf)
+  _ = call(reuse_o) {"function":"reuse_previous"}
+  ret()
+block allowed(allowed_s:readbuf,allowed_o:mutbuf,allowed_action:u64,allowed_state:u64,allowed_matches:bool)
+  allowed_two:u64 = const() {"value":2}
+  allowed_three:u64 = const() {"value":3}
+  allowed_enter:bool = compare.eq(allowed_action,allowed_two)
+  allowed_settle:bool = compare.eq(allowed_action,allowed_three)
+  allowed_active:bool = compare.lt(allowed_state,allowed_two)
+  allowed_entered:bool = compare.eq(allowed_state,allowed_two)
+  allowed_enter_pair:bool = bool.and(allowed_enter,allowed_active)
+  allowed_settle_pair:bool = bool.and(allowed_settle,allowed_entered)
+  allowed_state_pair:bool = bool.or(allowed_enter_pair,allowed_settle_pair)
+  allowed_good:bool = bool.and(allowed_state_pair,allowed_matches)
+  branch allowed_good lease(allowed_s,allowed_o,allowed_enter) mismatch(allowed_o)
+block mismatch(mismatch_o:mutbuf)
+  mismatch_code:u64 = const() {"value":13}
+  _ = call(mismatch_o,mismatch_code) {"function":"domain_error"}
+  ret()
+block lease(lease_s:readbuf,lease_o:mutbuf,lease_enter:bool)
+  lease_i6:usize = const() {"value":6}
+  lease_i12:usize = const() {"value":12}
+  lease_expiry:u64 = call(lease_s,lease_i6) {"function":"word"}
+  lease_now:u64 = call(lease_s,lease_i12) {"function":"word"}
+  lease_expired:bool = compare.ge(lease_now,lease_expiry)
+  lease_reject:bool = bool.and(lease_enter,lease_expired)
+  branch lease_reject expired(lease_o) append(lease_s,lease_o,lease_expiry)
+block expired(expired_o:mutbuf)
+  expired_code:u64 = const() {"value":14}
+  _ = call(expired_o,expired_code) {"function":"domain_error"}
+  ret()
+block append(append_s:readbuf,append_o:mutbuf,append_expiry:u64)
+  append_i4:usize = const() {"value":4}
+  append_i7:usize = const() {"value":7}
+  append_attempt:u64 = call(append_s,append_i4) {"function":"word"}
+  append_eligible:u64 = call(append_s,append_i7) {"function":"word"}
+  append_zero:u64 = const() {"value":0}
+  _ = call(append_o,append_zero,append_zero,append_attempt,append_expiry,append_eligible) {"function":"write_result"}
+  ret()
+end
+fn head_matches(entry_s:readbuf) -> (bool) effects(read,trap) entry(entry)
+block entry(entry_s:readbuf)
+  entry_i4:usize = const() {"value":4}
+  entry_i5:usize = const() {"value":5}
+  entry_i8:usize = const() {"value":8}
+  entry_i9:usize = const() {"value":9}
+  entry_i10:usize = const() {"value":10}
+  entry_previous_attempt:u64 = call(entry_s,entry_i4) {"function":"word"}
+  entry_previous_generation:u64 = call(entry_s,entry_i5) {"function":"word"}
+  entry_attempt:u64 = call(entry_s,entry_i8) {"function":"word"}
+  entry_generation:u64 = call(entry_s,entry_i9) {"function":"word"}
+  entry_same_fence:u64 = call(entry_s,entry_i10) {"function":"word"}
+  entry_one:u64 = const() {"value":1}
+  entry_attempt_equal:bool = compare.eq(entry_previous_attempt,entry_attempt)
+  entry_generation_equal:bool = compare.eq(entry_previous_generation,entry_generation)
+  entry_fence_equal:bool = compare.eq(entry_same_fence,entry_one)
+  entry_numbers:bool = bool.and(entry_attempt_equal,entry_generation_equal)
+  entry_matches:bool = bool.and(entry_numbers,entry_fence_equal)
+  ret(entry_matches)
+end
+fn deadlines(entry_s:readbuf,entry_o:mutbuf,entry_attempt:u64,entry_renew:bool) -> () effects(read,write,trap) entry(entry)
+block entry(entry_s:readbuf,entry_o:mutbuf,entry_attempt:u64,entry_renew:bool)
+  entry_i12:usize = const() {"value":12}
+  entry_i13:usize = const() {"value":13}
+  entry_now:u64 = call(entry_s,entry_i12) {"function":"word"}
+  entry_duration:u64 = call(entry_s,entry_i13) {"function":"word"}
+  entry_max:u64 = const() {"value":18446744073709551615}
+  entry_remaining:u64 = int.sub.checked(entry_max,entry_duration)
+  entry_fits:bool = compare.le(entry_now,entry_remaining)
+  branch entry_fits sum(entry_s,entry_o,entry_attempt,entry_renew,entry_now,entry_duration) overflow(entry_o)
+block overflow(overflow_o:mutbuf)
+  overflow_code:u64 = const() {"value":7}
+  _ = call(overflow_o,overflow_code) {"function":"domain_error"}
+  ret()
+block sum(sum_s:readbuf,sum_o:mutbuf,sum_attempt:u64,sum_renew:bool,sum_now:u64,sum_duration:u64)
+  sum_expiry:u64 = int.add.checked(sum_now,sum_duration)
+  branch sum_renew extension(sum_s,sum_o,sum_attempt,sum_expiry) eligible(sum_o,sum_attempt,sum_expiry)
+block extension(extension_s:readbuf,extension_o:mutbuf,extension_attempt:u64,extension_expiry:u64)
+  extension_i6:usize = const() {"value":6}
+  extension_previous:u64 = call(extension_s,extension_i6) {"function":"word"}
+  extension_longer:bool = compare.gt(extension_expiry,extension_previous)
+  branch extension_longer eligible(extension_o,extension_attempt,extension_expiry) not_extended(extension_o)
+block not_extended(not_extended_o:mutbuf)
+  not_extended_code:u64 = const() {"value":12}
+  _ = call(not_extended_o,not_extended_code) {"function":"domain_error"}
+  ret()
+block eligible(eligible_o:mutbuf,eligible_attempt:u64,eligible_expiry:u64)
+  eligible_backoff:u64 = call(eligible_attempt) {"function":"retry_backoff"}
+  eligible_max:u64 = const() {"value":18446744073709551615}
+  eligible_remaining:u64 = int.sub.checked(eligible_max,eligible_backoff)
+  eligible_fits:bool = compare.le(eligible_expiry,eligible_remaining)
+  branch eligible_fits complete(eligible_o,eligible_attempt,eligible_expiry,eligible_backoff) retry_overflow(eligible_o)
+block retry_overflow(retry_overflow_o:mutbuf)
+  retry_overflow_code:u64 = const() {"value":8}
+  _ = call(retry_overflow_o,retry_overflow_code) {"function":"domain_error"}
+  ret()
+block complete(complete_o:mutbuf,complete_attempt:u64,complete_expiry:u64,complete_backoff:u64)
+  complete_next:u64 = int.add.checked(complete_expiry,complete_backoff)
+  complete_zero:u64 = const() {"value":0}
+  _ = call(complete_o,complete_zero,complete_zero,complete_attempt,complete_expiry,complete_next) {"function":"write_result"}
+  ret()
+end
+fn retry_backoff(entry_attempt:u64) -> (u64) effects(trap) entry(entry)
+block entry(entry_attempt:u64)
+  entry_zero:u64 = const() {"value":0}
+  entry_nonzero:bool = compare.gt(entry_attempt,entry_zero)
+  branch entry_nonzero positive(entry_attempt) zero()
+block zero()
+  zero_value:u64 = const() {"value":50}
+  ret(zero_value)
+block positive(positive_attempt:u64)
+  positive_one:u64 = const() {"value":1}
+  positive_ten:u64 = const() {"value":10}
+  positive_fifty:u64 = const() {"value":50}
+  positive_max:u64 = const() {"value":5000}
+  positive_previous:u64 = int.sub.checked(positive_attempt,positive_one)
+  positive_capped:bool = compare.gt(positive_previous,positive_ten)
+  positive_exponent:u64 = select(positive_capped,positive_ten,positive_previous)
+  positive_power:u64 = int.shl.checked(positive_one,positive_exponent)
+  positive_product:u64 = int.mul.checked(positive_fifty,positive_power)
+  positive_large:bool = compare.gt(positive_product,positive_max)
+  positive_result:u64 = select(positive_large,positive_max,positive_product)
+  ret(positive_result)
+end
+fn domain_error(entry_o:mutbuf,entry_code:u64) -> () effects(write,trap) entry(entry)
+block entry(entry_o:mutbuf,entry_code:u64)
+  entry_kind:u64 = const() {"value":2}
+  entry_zero:u64 = const() {"value":0}
+  _ = call(entry_o,entry_kind,entry_code,entry_zero,entry_zero,entry_zero) {"function":"write_result"}
+  ret()
+end
+fn reuse_previous(entry_o:mutbuf) -> () effects(write,trap) entry(entry)
+block entry(entry_o:mutbuf)
+  entry_kind:u64 = const() {"value":1}
+  entry_zero:u64 = const() {"value":0}
+  _ = call(entry_o,entry_kind,entry_zero,entry_zero,entry_zero,entry_zero) {"function":"write_result"}
+  ret()
+end
+fn write_result(entry_o:mutbuf,entry_kind:u64,entry_code:u64,entry_attempt:u64,entry_expiry:u64,entry_eligible:u64) -> () effects(write,trap) entry(entry)
+block entry(entry_o:mutbuf,entry_kind:u64,entry_code:u64,entry_attempt:u64,entry_expiry:u64,entry_eligible:u64)
+  entry_i0:usize = const() {"value":0}
+  entry_i8:usize = const() {"value":8}
+  entry_i16:usize = const() {"value":16}
+  entry_i24:usize = const() {"value":24}
+  entry_i32:usize = const() {"value":32}
+  entry_i40:usize = const() {"value":40}
+  entry_one:u64 = const() {"value":1}
+  _ = buffer.store.u64.le(entry_o,entry_i0,entry_one)
+  _ = buffer.store.u64.le(entry_o,entry_i8,entry_kind)
+  _ = buffer.store.u64.le(entry_o,entry_i16,entry_code)
+  _ = buffer.store.u64.le(entry_o,entry_i24,entry_attempt)
+  _ = buffer.store.u64.le(entry_o,entry_i32,entry_expiry)
+  _ = buffer.store.u64.le(entry_o,entry_i40,entry_eligible)
+  ret()
+end
+fn word(entry_s:readbuf,entry_index:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(entry_s:readbuf,entry_index:usize)
+  entry_eight:usize = const() {"value":8}
+  entry_offset:usize = int.mul.checked(entry_index,entry_eight)
+  entry_value:u64 = buffer.load.u64.le(entry_s,entry_offset)
+  ret(entry_value)
+end
+fn echo_source(entry_s:readbuf,entry_o:mutbuf) -> () effects(read,write,trap) entry(entry)
+block entry(entry_s:readbuf,entry_o:mutbuf)
+  entry_zero:usize = const() {"value":0}
+  jump words(entry_s,entry_o,entry_zero)
+block words(words_s:readbuf,words_o:mutbuf,words_index:usize)
+  words_length:usize = const() {"value":112}
+  words_more:bool = compare.lt(words_index,words_length)
+  branch words_more copy(words_s,words_o,words_index) done()
+block copy(copy_s:readbuf,copy_o:mutbuf,copy_index:usize)
+  copy_value:u64 = buffer.load.u64.le(copy_s,copy_index)
+  copy_header:usize = const() {"value":48}
+  copy_output:usize = int.add.checked(copy_index,copy_header)
+  _ = buffer.store.u64.le(copy_o,copy_output,copy_value)
+  copy_eight:usize = const() {"value":8}
+  copy_next:usize = int.add.checked(copy_index,copy_eight)
+  jump words(copy_s,copy_o,copy_next)
+block done()
+  ret()
+end
