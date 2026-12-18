@@ -1,0 +1,41 @@
+{
+  "schema": "hepta.ndu.muni-native-validation.local-request.v1",
+  "source_commit": "19b08df6d48487ed2329d9c6eab7b0596932af30",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=10s",
+    "600s",
+    "/usr/bin/prlimit",
+    "--as=1073741824:1073741824",
+    "--cpu=600:600",
+    "--",
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-c",
+    "import json,os,pathlib,resource,sys\npath=pathlib.Path(sys.argv[1])\nreport={'pid':os.getpid(),'rlimit_as_bytes':list(resource.getrlimit(resource.RLIMIT_AS)),'rlimit_cpu_seconds':list(resource.getrlimit(resource.RLIMIT_CPU)),'memory_scope':'Per-process virtual address-space limit, inherited by descendants; no aggregate cgroup interface exists in this executor.'}\nassert report['rlimit_as_bytes']==[1073741824,1073741824]\nassert report['rlimit_cpu_seconds']==[600,600]\nwith path.open('x') as stream: json.dump(report,stream,indent=2);stream.write('\\n')\nos.execv(sys.executable,[sys.executable,*sys.argv[2:]])\n",
+    "/workspace/scratch/81f07e346b54/hia_native_19b08df_81f0_v1/LIMITS_ACTUAL.json",
+    "/workspace/scratch/81f07e346b54/hia_gate_draft_81f0/experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/hia_muni_cost_gate_v1/run_native_gate.py",
+    "--source-root",
+    "/workspace/scratch/81f07e346b54/hia_source_recovery_git",
+    "--published-repo",
+    "/workspace/scratch/81f07e346b54/actor_recovery",
+    "--published-commit",
+    "19b08df6d48487ed2329d9c6eab7b0596932af30",
+    "--published-prefix",
+    "experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/hia_muni_cost_gate_v1",
+    "--output",
+    "/workspace/scratch/81f07e346b54/hia_native_19b08df_81f0_v1/results"
+  ],
+  "cwd": "/workspace/scratch/81f07e346b54",
+  "environment_overrides": {
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "wall_timeout_seconds": 600,
+  "termination_grace_seconds": 10,
+  "memory_limit_bytes": 1073741824,
+  "memory_limit_mechanism": "RLIMIT_AS",
+  "memory_limit_scope": "Each validation process and descendant, not an aggregate cgroup.",
+  "cpu_limit_seconds_per_process": 600,
+  "attempt": 1,
+  "launcher_sha256": "3b9374a4de84eb137e69793b395b8dd63ee7484e5d4492584891f219a3db6bee"
+}
