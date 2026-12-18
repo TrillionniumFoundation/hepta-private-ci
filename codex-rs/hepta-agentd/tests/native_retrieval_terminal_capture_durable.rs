@@ -34,6 +34,9 @@ mod owners;
 #[path = "support/native_capture_durable_response.rs"]
 mod response;
 
+#[path = "support/native_retrieval_candidate_loop_tests.rs"]
+mod candidate_loop;
+
 fn ledger_bytes(host: &host::DriverHost) -> TestResult<Vec<Vec<u8>>> {
     [
         "learning/ledger",
@@ -99,6 +102,12 @@ async fn retrieval_v2_uses_real_started_owner_and_cold_query_without_replaying_v
     assert_eq!(serde_json::to_string(&v1)?, old.request.request_json);
     let before = ledger_bytes(&host)?;
     let before_journal = std::fs::read(&journal)?;
+    assert!(
+        first
+            .retained_retrieval_outcome_relation(&control, &first_id, &cancellation,)
+            .await
+            .is_err()
+    );
     let reused = host
         .driver
         .run_intelligence_with_retrieval_durable_learning(
@@ -341,6 +350,12 @@ async fn retrieval_v2_uses_real_started_owner_and_cold_query_without_replaying_v
         .ok_or("pending v2")?
         .clone();
     assert!(pending.response.is_none());
+    assert!(
+        pending_learning
+            .retained_retrieval_outcome_relation(&control, &third_id, &cancellation,)
+            .await
+            .is_err()
+    );
     let pending_wire: NativeRetrievalObserverPayloadV2 =
         serde_json::from_str(&pending.request.request_json)?;
     pending_wire.binding()?;
@@ -383,6 +398,13 @@ async fn retrieval_v2_uses_real_started_owner_and_cold_query_without_replaying_v
         .as_ref()
         .ok_or("durable queried response")?;
     assert_eq!(response.response_json.as_bytes(), stored.as_slice());
+    // A retained signature without a committed Outcome is not a training input.
+    assert!(
+        reopened
+            .retained_retrieval_outcome_relation(&control, &third_id, &cancellation,)
+            .await
+            .is_err()
+    );
     assert_eq!(ledger_bytes(&host)?, before);
     assert_eq!(endpoint.submits.load(Ordering::SeqCst), 0);
     assert_eq!(endpoint.queries.load(Ordering::SeqCst), 1);

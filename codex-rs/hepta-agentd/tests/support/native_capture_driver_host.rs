@@ -39,6 +39,8 @@ pub(super) struct DriverHost {
     pub handle: SharedTerminalRuntimeHandleV1,
     pub signing: Arc<Signing>,
     pub policy: Sha256Digest,
+    pub replay_source: Arc<CognitiveStore>,
+    pub replay_source_use: SharedExperienceUseV1,
     pub original: NativeTerminalDecisionV1,
     pub intelligence: NativeIntelligenceRunBinding,
     pub driver: AppServerModelDriver,
@@ -207,7 +209,8 @@ impl DriverHost {
         } else {
             config
         };
-        let policy = seed_replay(&source, &consumer).await?;
+        let replay_source_use = seed_replay(&source, &consumer).await?;
+        let policy = replay_source_use.policy_id().clone();
         let executable = if let Some(path) = std::env::var_os("HEPTA_COGNITIVE_TEST_CODEX_EXE") {
             std::path::PathBuf::from(path)
         } else if codex_utils_cargo_bin::runfiles_available() {
@@ -287,14 +290,23 @@ impl DriverHost {
             timeout: Duration::from_secs(20),
         })?
         .with_turn_start_authorizer(Arc::new(authorizer));
-        let (original, intelligence) =
-            admit(&handle, &signing, &identity, &registry, "capture-first").await?;
+        let (original, intelligence) = admit(
+            &handle,
+            &signing,
+            &identity,
+            &registry,
+            "capture-first",
+            "read",
+        )
+        .await?;
         Ok(Self {
             root,
             identity,
             handle,
             signing,
             policy,
+            replay_source: source,
+            replay_source_use,
             original,
             intelligence,
             driver,
@@ -310,12 +322,17 @@ impl DriverHost {
     }
 
     pub async fn admit_named(&mut self, name: &str) -> TestResult<()> {
+        self.admit_named_action(name, "read").await
+    }
+
+    pub async fn admit_named_action(&mut self, name: &str, action: &str) -> TestResult<()> {
         let (original, intelligence) = admit(
             &self.handle,
             &self.signing,
             &self.identity,
             &self.registry,
             name,
+            action,
         )
         .await?;
         self.original = original;
@@ -374,6 +391,7 @@ async fn admit(
     identity: &AgentdIdentity,
     registry: &FleetRegistry,
     name: &str,
+    action: &str,
 ) -> TestResult<(NativeTerminalDecisionV1, NativeIntelligenceRunBinding)> {
     let SharedTerminalRuntimeReplyV1::Snapshot(snapshot) = handle
         .call(SharedTerminalRuntimeRequestV1::Snapshot)
@@ -381,7 +399,14 @@ async fn admit(
     else {
         return Err("Snapshot reply".into());
     };
-    let decision = owners::decision(name)?;
+    let mut decision = owners::decision(name)?;
+    decision.selected_candidate_id = owners::id(action)?;
+    if !decision
+        .candidate_ids
+        .contains(&decision.selected_candidate_id)
+    {
+        return Err("fixture action is outside the original complete candidate set".into());
+    }
     let evidence = signing.sign(
         LearningEvidenceRoleV1::Generator,
         &decision_signing_payload_v2(&decision)?,
@@ -459,7 +484,7 @@ async fn admit(
 async fn seed_replay(
     source: &CognitiveStore,
     consumer: &FederationConsumerAccess,
-) -> TestResult<Sha256Digest> {
+) -> TestResult<SharedExperienceUseV1> {
     let access = CognitiveAccess::agent_private(source.owner_agent_id().clone());
     let seconds = i64::try_from(owners::now_ms()? / 1_000)?;
     let citation = source
@@ -507,5 +532,5 @@ async fn seed_replay(
             0,
         )
         .await?;
-    Ok(granted.policy_id().clone())
+    Ok(granted)
 }
