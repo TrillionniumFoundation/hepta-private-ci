@@ -1,0 +1,210 @@
+{
+  "schema": "hepta.recursive-two-stage.proposal-readonly-audit.v1",
+  "reviewer": "control_theory",
+  "verification_blob": "956eed9e36111e8cb6d0049d864b7b205dc55405",
+  "core_blob": "abaa899a0e42b568e3c0e8c27669eb43ce17fae5",
+  "verifier_blob": "dd0176f4c01bcfa42ea6a0451959406af169eb00",
+  "source_before": {
+    "core": {
+      "bytes": 6196,
+      "git_blob": "abaa899a0e42b568e3c0e8c27669eb43ce17fae5",
+      "sha256": "2ab9392fdddb95daf0e07229f20b48dbc85e0c53dbc5d641a0da229a0e4e254c"
+    },
+    "verifier": {
+      "bytes": 16251,
+      "git_blob": "dd0176f4c01bcfa42ea6a0451959406af169eb00",
+      "sha256": "cb84a71c529712005ff2f3dcc8fa52c524b0ffe1facc4b4bfb630b5f0bc25d84"
+    }
+  },
+  "source_after": {
+    "core": {
+      "bytes": 6196,
+      "git_blob": "abaa899a0e42b568e3c0e8c27669eb43ce17fae5",
+      "sha256": "2ab9392fdddb95daf0e07229f20b48dbc85e0c53dbc5d641a0da229a0e4e254c"
+    },
+    "verifier": {
+      "bytes": 16251,
+      "git_blob": "dd0176f4c01bcfa42ea6a0451959406af169eb00",
+      "sha256": "cb84a71c529712005ff2f3dcc8fa52c524b0ffe1facc4b4bfb630b5f0bc25d84"
+    }
+  },
+  "actual_report": {
+    "complete": true,
+    "python": "3.9.6",
+    "stochastic_samples": 0,
+    "model_training": false,
+    "elapsed_before_publication": 0.14378425,
+    "groups": [
+      {
+        "name": "exact_tree_and_adjoint",
+        "passed": true
+      },
+      {
+        "name": "independent_differences",
+        "passed": true
+      },
+      {
+        "name": "wrong_adjoint_and_one_proposal",
+        "passed": true
+      },
+      {
+        "name": "global_ce_comparator",
+        "passed": true
+      },
+      {
+        "name": "domain_and_extension",
+        "passed": true
+      }
+    ]
+  },
+  "original_initial": {
+    "policy": [
+      {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      {
+        "denominator": "3",
+        "numerator": "1"
+      },
+      {
+        "denominator": "3",
+        "numerator": "2"
+      }
+    ],
+    "value": {
+      "denominator": "37748736",
+      "numerator": "7196135"
+    },
+    "gradient": [
+      {
+        "denominator": "37748736",
+        "numerator": "-593401"
+      },
+      {
+        "denominator": "65536",
+        "numerator": "3123"
+      },
+      {
+        "denominator": "1572864",
+        "numerator": "-94139"
+      }
+    ],
+    "missing_gy_gradient": [
+      {
+        "denominator": "37748736",
+        "numerator": "-593401"
+      },
+      {
+        "denominator": "128",
+        "numerator": "9"
+      },
+      {
+        "denominator": "256",
+        "numerator": "-23"
+      }
+    ],
+    "continuation_values": [
+      {
+        "denominator": "128",
+        "numerator": "37"
+      },
+      {
+        "denominator": "1536",
+        "numerator": "515"
+      }
+    ]
+  },
+  "original_proposals": {
+    "correct": {
+      "rate": {
+        "denominator": "64",
+        "numerator": "1"
+      },
+      "policy": [
+        {
+          "denominator": "2415919104",
+          "numerator": "1207366151"
+        },
+        {
+          "denominator": "12582912",
+          "numerator": "4203673"
+        },
+        {
+          "denominator": "100663296",
+          "numerator": "67014725"
+        }
+      ],
+      "value": {
+        "denominator": "6417481163655411345077059977216",
+        "numerator": "1223991960066171415198564491745"
+      },
+      "value_change": {
+        "denominator": "6417481163655411345077059977216",
+        "numerator": "611637778785858243594953185"
+      },
+      "adopted": false
+    },
+    "omitted": {
+      "rate": {
+        "denominator": "64",
+        "numerator": "1"
+      },
+      "policy": [
+        {
+          "denominator": "2415919104",
+          "numerator": "1207366151"
+        },
+        {
+          "denominator": "24576",
+          "numerator": "8219"
+        },
+        {
+          "denominator": "49152",
+          "numerator": "32699"
+        }
+      ],
+      "value": {
+        "denominator": "1530046740449765049237504",
+        "numerator": "291891144246154908886225"
+      },
+      "value_change": {
+        "denominator": "1530046740449765049237504",
+        "numerator": "214546105584850789585"
+      },
+      "adopted": false
+    },
+    "selected_between_proposals": false,
+    "adopted": false,
+    "correct_ascent_bound": {
+      "denominator": "11673330234144325632",
+      "numerator": "1103957410419727"
+    }
+  },
+  "findings": [
+    "Both original proposals increase the same recursive objective, and the omitted-gy proposal has larger original unnormalized gain. These observations are preserved.",
+    "In the original three independent probability coordinates, omitted gy is a positive diagonal preconditioner of the true gradient. Its larger downstream displacements confound an equal-RATE direction comparison.",
+    "The draft proves a finite, equal-L2-displacement comparison retaining the original correct proposal, using a uniform Hessian bound and exact inequalities from the saved gradient. No new policy value has been evaluated.",
+    "The draft also proves the exact constrained optimum for this fixed probability box. It does not assert convergence of a fixed-step optimizer or global optimality of a general neural NDU controller.",
+    "A future matched comparator requires exact quadratic-field or outward-interval arithmetic because exact L2 normalization need not be rational. No float cast into the frozen Fraction-only core is proposed."
+  ],
+  "draft_identity": {
+    "bytes": 10027,
+    "lines": 171,
+    "sha256": "6ce449dfde6e7787ca25191e21df86767fe4094c905d24b53e1cc2dc601262e7",
+    "git_blob": "05cb214ac43b6394d4c2682a68d08befda565e02"
+  },
+  "performed": {
+    "read_full_core": true,
+    "read_full_verifier": true,
+    "read_actual_groups_and_proposals": true,
+    "new_policy_evaluations": 0,
+    "python_ast": false,
+    "python_import": false,
+    "stochastic_sampling": false,
+    "native_VM": false,
+    "H": false,
+    "ref_update": false
+  },
+  "scope": "Scientific interpretation and mathematical comparison draft; no new experiment, no replacement of the original 5/5 evidence, no policy adoption."
+}
