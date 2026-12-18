@@ -6,9 +6,9 @@
 
 直接编辑适合已经定位、参数作用域明确的缺陷。Hepta 的解析结构能把一部分修复变成可检验的有限维问题，但局部算子正确、最小参数改动、全局价值提高是不同命题。
 
-本轮完成官方 WeightCode SCAN 复现和九臂消融、Pocket4 实际适配器分析、Hepta 真实首次分歧和单步反事实、一次固定 BP4 Belief 的 Q147 求解与完整设计集验证、Colab 独立数学复核，以及原生运行时构建和真实 MCP 消费者验证。此前完成的独立 128 世界挑战也已完整取回核对，没有重跑。新的 BP4 起点修复已完成完整策略闭包预检，直接求解和同起点梯度对照另行冻结。
+本轮完成官方 WeightCode SCAN 复现和九臂消融、Pocket4 实际适配器分析、真实首次分歧和单步反事实、固定 BP4 Belief 的 Q147 求解与拒绝、Colab 独立数学复核，以及原生运行时构建和真实 MCP 消费者验证。进一步完成相同 BP4 起点的一次直接求解与 2,048 步真实 autograd 对照：两个冻结端点都通过原 Actor 的 161 世界质量验证，目标根改善，其余 160 根精确不变。直接法原连续规划门仍为 false，按原协议保留 BP4；训练端点只在这个离线设计集合上被选择。非根支持状态的退化完整保留，未将这些结果写成泛化或交易收益。
 
-新 Q147 候选的连续几何目标严格上下界差约 4.06e-11，但逐根不劣 BP4 的价值门失败，因此保留原 BP4。这说明精确求解参数问题不能替代端到端验证。固定 B 又继承 BP4 历史训练成本，不能因本轮 target backward=0 就宣称替代全部训练。
+早先以 R 为几何参考的 Q147 候选，其连续目标严格上下界差约 4.06e-11，但四个根退化，逐根不劣 BP4 的价值门失败，因此仍保留原拒绝决定。这说明精确求解参数问题不能替代端到端验证。固定 B 又继承 BP4 历史训练成本，不能因本轮 target backward=0 就宣称替代全部训练。
 
 Pocket4 Laya/ModernBERT、Fit53、HCSNQ001 是不同模型。研究用 Fit53 的改善不能写成当前交易模型已经改善。
 
@@ -134,9 +134,9 @@ GRPO 比较仅代表其单一编辑代理、50 次 forward 预算和固定训练
 | 状态表示 | Fit53 85→48 body，加偏置得 H49；已有 charge 因果编辑 | 相同 hidden+mask 强制相同 head 动作；末层不能补入缺失信息 |
 | First-Passage | HCSN 离散通量、active/escape 检查；本轮没有定位到该算子错误 | 若定位到流或边界错误，应修改 operator 或 body；读出无法改变首达过程 |
 | Reset | age/FIFO、释放质量、新边界存入属于 law_step | reset 语义更改后需重新生成 hidden |
-| Call/Put | Fit53 为同一 logit 的 ±tanh(z/2)；HCSN 为 Call/Risk | 两终止分数不可独立任意改；STOP 正 margin 同时超过它们不可能 |
-| Belief | 49 个读出参数控制 logit 与终止决策 | 固定 B 的 Q147 实验不能修复 B；训练温度不能充当部署校准 |
-| Continuation Q | iid_45/state23 有明确 WAIT/READ 首次分歧 | 需证明共享 Q147 与其他保留要求可同时实现 |
+| Call/Put | Fit53 实际使用 p=1/(1+exp(−clip(z,−700,700)))，终止分数为 1−2p 与 2p−1；HCSN 为 Call/Risk | tanh 只给出实数内部等价，不能替代 FP64 实现；两个终止分数不可独立任意改，STOP 无法以同时严格正余量超过二者 |
+| Belief | 49 个读出参数控制 logit 与终止决策；已推导固定 Q 下的 logit 区间与 B49 线性约束 | 仅改 B 无法修复本次 READ→WAIT：两者固定 Q 的次序不变；真实 sigmoid 舍入仍需验证 |
+| Continuation Q | iid_45/state23 的 READ→WAIT 已由两个固定 Q147 端点实现；1,387 个保护状态及全部 161 根质量通过 | 已曝光设计根的结论不覆盖任意初态或新世界；直接法原规划失败保留 |
 | NDU | 设计集通过不保证新世界；固定数据下纯 ACT 末层编辑不影响 PRICE 数值 utility | 重新计算候选实际策略价值，保留负结果和目标合同 |
 
 HCSNQ001 的 166 参数中，前 76 个影响动态 body，后 90 个是 8→10 带 bias 读出；只改后 90 个无法修复动态输入、流或边界。AGE=8、RESET=0.2、FIFO 移位等固定 reset 规则属于代码语义，不能假定修改前 76 个权重就能改变它们。PRICE 置信特征仍有到 ACT 的前向依赖，上表的不变性只针对反向的 ACT→PRICE utility 方向。
@@ -224,7 +224,7 @@ v1 在计数断言失败，0 solver/0 Actor；v2 仅修正把 981 误当总约�
 
 ## 八、将具体行为修复编译成权重条件
 
-以下是同时修复目标并保留全局收益的数学条件。上一候选已在权重层修复目标状态，但尚未达到这里的全局要求。
+以下条件把指定行为修复与完整设计根保留连接起来。早先 R 参考候选未满足这些要求；后续两个 BP4 起点端点已通过第 8.5 节的完整质量验证。这里的根集合与动力学固定，不能将其称为实际部署分布的全局保证。
 
 固定有限 DAG、概率、费用和终止值。令 π 为 BP4，π* 仅在目标 s* 选 WAIT，其余仍按 π。若候选 head 在 π* 的正概率可达闭包逐状态实现 π*，根价值就与该反事实完全相同。
 
@@ -275,13 +275,43 @@ J_\omega(Q)=\sum_{w,l}\omega_{w,l}V_{w,l}^{\pi_Q}(s_{0,w}),
 
 对一般递归 NDU，可用实际价值算子的单调性和收缩性给出对应的不动点比较证明；这些性质须对真实实现建立。完整推导、局部误差放大界及与现有 Pareto／Q32 排序的区别见 [Reset 与 NDU 策略改进推导](RESET_NDU_POLICY_IMPROVEMENT_ZH.md)。本轮没有把这组条件当作 HCSN 已通过的运行验收。
 
-### 8.5 相同 BP4 起点的真实规划对照
+### 8.5 相同 BP4 起点的直接编辑与真实训练：完整原 Actor 验证
 
-新配对已实际完成一次直接编辑和一次 2,048 步 autograd：相同 BP4、Q147、1,387 状态闭包、3,423 条可编辑比较和 F32 参数盒。直接编辑的 SLSQP 返回 success，但精确连续残差有三条为负，最小 −5.7570083226319e−17，原 planning gate=false；梯度端点连续与存储检查均通过，planning gate=true。两者存储值的动作间隔下界都通过。直接编辑／梯度的 F32 半平方参数距离为 6.000694161985526e−8／2.0506898592528677e−5，worker 总墙钟为 54.438／66.779 秒，尚无这两个候选的 Actor 或价值 DP。不能把距离差写成模型质量优势。
+两臂使用相同 BP4、固定 body/B、Q147、1,387 状态闭包、3,423 条可编辑比较和 F32 参数盒。直接法为一次解析投影与一次 SLSQP；训练为 2,048 次真实 Adam 更新与 backward，只取冻结的最后一步，不读取直接端点初始化，也不选择中间最好结果。
 
-工作区随后重启，临时运行目录未保留。已经成功读回的终态、SHA 与成本先行发布；完整新 checkpoint 字节的恢复另列状态。若需要确定性重建，将只接受与原 SHA 一致的参数并单独计入重算成本，不覆盖最初的通过／失败结果。详见 `qualification/wsp_bp4_centered_planning_pair_20261218_6016`。
+| 完整结果 | 直接编辑 | 2,048 步 autograd |
+|---|---:|---:|
+| 原连续 planning gate | **false** | true |
+| 实际 Actor / 精确价值 quality gate | true | true |
+| 两个 law 各自的根好/平/坏 | 1 / 160 / 0 | 1 / 160 / 0 |
+| 改变的 F32 参数词 | 98 | 98 |
+| 全 71,433 状态的动作变化 | 9，涉及 6 世界 | 62，涉及 35 世界 |
+| 状态价值低于 BP4，independent / learned | 13 / 13 | 31 / 28 |
+| 存储后半平方 Q 距离 | 6.000694161985526e−8 | 2.0506898592528677e−5 |
 
-进一步推导见同目录 `STORED_PARAMETER_FEASIBILITY_ZH.md`：连续保守集合预留整个参数盒上的舍入误差；已经存储的 F32 参数可以按实际词直接复核，只需再计原、新推理点积误差。连续集合检查失败与特定存储参数的行为间隔通过可以同时成立。下一版可在实验前分别声明优化路线和端点语义接受条件，从而避免为一个已具备直接行为证明的固定端点反复训练。本次原 planning gate 不追溯修改，完整 Actor 与价值验收仍需执行。
+两个端点在 iid_45 的 independent 根由 0.0792971294942705 变为 0.5419470581702588，learned 根由 0.06548563298974155 变为 0.5408572005403814；增益 +0.46264992867598836 / +0.4753715675506399 精确等于冻结的单状态 Bellman 反事实。其余 160 根与 BP4 精确相等，全部 161 根也通过原 max(P,R) floor。均值增益 +0.002873602041465766 / +0.0029526184319915525 是这个已曝光集合的描述量；两个 law 配对，新增推断 alpha=0。
+
+每臂完整执行原 Actor 71,433 次与精确 DP 322 次，两臂共 142,866 次 Actor、644 次 DP、285,732 次状态更新。原 body、H49、物理 mass/bank、Belief、logit 与固定终止分数逐字不变，全部保护动作、合法 mask、实际余量与预声明 π* 根值一致。直接审核 worker 51.913579657208174 秒、监督 57.269 秒；训练端点审核 worker 51.37576592806727 秒、监督 53.917 秒。验证没有新增 solver、backward 或世界。
+
+直接法 SLSQP 的 success 不等于精确可行：原连续残差三条为负，最小 −5.7570083226319e−17。F32 参数也不在整个保守连续内域中，但实际存储 words 的执行余量界与完整 Actor 质量均通过。原协议要求两种门同时通过，因此 direct planning=false 永久保留、离线选择仍为 BP4；训练端点的离线选择只指本设计集合，没有部署。两个端点都有非根支持状态退化，不能把“根保留”写成“所有状态无害”。
+
+原科学规划 worker 成本为 direct 54.43800020300023 秒、训练 66.77926000900061 秒，监督分别 59.853181722000045 / 72.48148094800035 秒。这些包括规划检查，不能用求解器内核时间对比整个训练流水线，也不能由参数距离差推出模型质量更优。每次完整训练有 2,048 次 backward 和更新、2,088 次约束矩阵计算。
+
+原工作区 `/tmp` 丢失后，额外进行了一次明确登记的灾难重算：1 次投影、1 次求解器和 2,048 次 backward。恢复训练在保存最终 endpoint 后遭 SIGKILL，原因未定；随后仅用原 codec 做 1.573 秒序列化，新增 solver/backward/Actor/DP 均为 0。最终 direct SHA `6c97919fcac25af82e61691c05e66ad2fa4dd101cedfcb6c63c0066a51ae9d95` 和 autograd SHA `6641175e1ba2f967709db2db7ca8f0c0ea79f994bbafc133ba20f93d4fc9fefe` 精确命中断线前观察值。原始轨迹未恢复，新回放日志与观察 JSON 重序列化均明确标注。
+
+完整逐世界数据、失败行、恢复回执和冻结协议见 [完整 161 世界配对审核](../wsp_bp4_exact_recovery_original_audit_20261218_6016/README_ZH.md)。固定存储参数与保守连续集合的区别见 [存储参数可行性推导](STORED_PARAMETER_FEASIBILITY_ZH.md)；该推导解释两类检查为何可以不同，不追溯修改原门。
+
+### 8.6 Belief49 的直接编辑条件与本例的不可修复方向
+
+原代码采用 clipped sigmoid，SUBMIT0/1 的实数分数记为 −g/g，其中 g=2σ(clip(z))−1。固定 Q 时，使某 continuation 分数 c 以余量压过两终止分数，转成 g 的上下界；内部可逆范围可再变为 `log((1+g)/(1−g))` 的 logit 区间。固定 H49 后这是 B49 的线性约束，可求最小加权参数变化。STOP 因顺序最先，可在两终止分数都为零且其他分数非正时获胜；同时严格压过 ±g 不可行。
+
+本例原 READ 已战胜更早索引的合法 WAIT，故 Q_READ>Q_WAIT。仅改 B 不会改变这个固定次序，不能令 WAIT 成为最终动作；无需反复训练 B 来检验这一不可能方向。该结论还要求实际 continuation FP64 words 保持不变。新 B/Q 同时编辑一般不再是单个凸问题；真实 sigmoid 与点积舍入必须纳入误差界或用实际 Actor 验证。推导与原源码绑定见 [Belief49 直接编辑推导](BELIEF_B49_DIRECT_EDIT_ZH.md)。
+
+### 8.7 已曝光样本账本与下一次泛化比较
+
+旧 fresh128 已经被读取分析，不再作为未见测试。已将此前 3,824 个物理签名与其 128 个完整签名逐项核对，得到无重复的 3,952 条排除账本；新文件 SHA 为 `0e68393c91278d7478fc3252f04bceba790b624c632baa431f7af1dccbcf61e9`。这次只读合并没有生成世界、随机数、Actor 或 DP。
+
+下一轮拟冻结 P、R、BP4 及本节两个固定端点，沿原生成分布使用新 64 IID＋64 OOD 世界，先绑定全部排除签名、源码和预算，再取一次新熵。两种 law 作配对分析，重点报告 direct−training、各自−BP4 和逐世界 floor，alpha=0，不由新结果重新选权重。当前仍处于封套准备，尚无本轮新世界结果。账本原件见 `qualification/wsp_exposure_ledger_3952_20261218_6016`。
 
 ## 九、HIA / HeptaRuntime 子系统
 
@@ -303,6 +333,10 @@ flowchart TD
 
 另外，既有 HIA 机器码可达性 kernel 已实际运行新的完整策略闭包：322/322 次原生调用返回成功，并逐 bit 与直接读取原世界 JSON 的独立 stack oracle 相同。两 law 独立计算后的并集同样为 1,387 状态，输入 buffer 和边界 canary 保持不变。工作进程 23.207 秒、监督器 23.448 秒、峰值 RSS 34,800 KiB；没有新编译、Actor、优化器、价值 DP 或模型权重写入。这完成的是给定策略图的原生支持计算，不能单独证明该策略已由某个新 checkpoint 实现。[完整原生闭包与独立对账证据](https://github.com/TrillionniumFoundation/hepta-runtime/tree/957ab559b0e8bdb09395d9fb874a3f05a56c140f/experiments/weight/bp4_pistar_native_closure_20261218) 已发布。
 
+另一个已完成的 HIA 机器码内核从原保存 F64 分数与合法 mask 计算 first-legal-argmax：161 世界共 71,433 行，再加 72 组边界/拒绝控制，共 233 次原生调用，其中 170 正向、63 拒绝，全部符合独立预期；输入和 canary 保持不变。worker 27.22239018790424 秒、监督 27.70440940093249 秒、峰值 RSS 36,752 KiB。一次早先导出检查失败也保留；累计 assembly/emit=2、实际 link=1、native=233。0 Actor、DP、求解器或模型修改。这仍是分数到动作，不能称为参数前向。[源码与完整回执](https://github.com/TrillionniumFoundation/hepta-runtime/tree/9ab8d5e62cc1ac399fb8cd7184d38b02b8609a50/experiments/weight/hia_f64_first_legal_argmax_20261218/qualified_v2) 已发布。
+
+正在单独准备研究版 HIA 浮点头：以真实 SSE2 add/mul/float-widen 指令执行 48 项顺序点积与独立 bias，保存、设定和恢复 MXCSR，并用独立整数 IEEE oracle 检查边界。它显式定义自己的逐运算舍入合同，不冒充原 BLAS bitwise 相同；原分数与新分数需分别满足同一精确点积误差界，再验证决策余量。当前只有静态源码审阅，尚未新增编译或原生执行，不能算作完成的数值后端。
+
 事务、离散图和已实现 HIA 入口有实际执行证据；现有 ridge/Cholesky/QR 与部分线性求值仍用 Rust 浮点。整数、buffer、bool 操作与机器码后端不自动构成完整 F32/F64 优化器。
 
 完整 HIA 数值路径还需要浮点/定点语义、区间非线性与线性代数库、跨后端舍入、真实 Actor 到策略图的绑定和安装入口验收。给定图的可达 bitset 不能单独证明图由目标 checkpoint 产生，也不能代替 NDU 准入。
@@ -321,17 +355,19 @@ flowchart TD
 
 已读取当前标准计算路由的实际契约：Colab 的 artifact 参数声明输出，不提供独立输入上传；其专属 262,144 字节 source 上限仍生效。普通 Kaggle 路由有绑定 SHA 的 private-input-manifest 契约，1–32 文件、总量至多 64 MiB，但当前 completed-target adoption 路径明确拒绝 extended inputs。下一项完整闭包实验必须同时满足输入准入和资源可用，不能把入口 ready 当作已具备独立输入通道。
 
-08:28:12–08:28:16 UTC（纽约 03:28:12–03:28:16）的实际 Kaggle readiness 命令完成，三个账号均 authenticated=false、ready=false、HTTP_ERROR。没有创建 dataset 或提交科学任务。desktop 随后出现认证连接超时；新 BP4-centered 配对在该节点仍为零 PTY/零科学启动，原启动已暂停。两个 arm 采用显式冻结的本地规划阶段，数学问题、输入和候选预算保持相同；原 Actor 和完整价值门仍需独立通过。
+08:28:12–08:28:16 UTC（纽约 03:28:12–03:28:16）的实际 Kaggle readiness 命令完成，三个账号均 authenticated=false、ready=false、HTTP_ERROR。没有创建 dataset 或提交科学任务。desktop 随后出现认证连接超时；新 BP4-centered 配对在该节点仍为零 PTY/零科学启动，原启动已暂停。两个 arm 随后采用显式冻结的本地规划阶段，数学问题、输入和候选预算保持相同；其恢复及后续原 desktop Actor 完整质量结果已列于第 8.5 节。
 
-Pocket4 的独立真实样本核对还发现：frozen PRICE 表示缓存为进程内缓存；closed-ACT 持久缓存是每行两个 parent logits，并非 256 维输入表示。目录 metadata 作业已 exit 0 但输出未取回，另一个 SQLite metadata 请求终态未知，因此目前只能说成功核验的证据尚未建立独立质量集合。具体控制回执和源码绑定见新增只读调查目录。训练／校准同 32 行、四个旧训练激活及 Fit53 结果均未作为实际 Laya 模型的独立评价。
+Pocket4 的 frozen PRICE 表示缓存为进程内缓存；closed-ACT 持久缓存每行只含两个 parent logits，不能替代 256 维输入表示。原目录请求后来取回，2,500 条 cap 中有 2,489 个目录、11 个文件，仍是截断清单。当前候选绑定的实际 no-forward-trial.json 为 NO_FORWARD_TRIAL，理由 NO_CONTINUOUS_OPEN_WINDOW_FITS、training=32、additional independent=0；其内部 checked_at 是 11 月 5 日，不是今日市场判断。该记录说明这个候选未完成前向试验，不证明设备上不存在其他历史标签。另一个旧 SQLite 请求终态仍未知，没有重启冒充新结果。新选定历史预测与结果的祖先训练暴露正在核对，尚未宣称它们对当前权重独立。具体恢复回执见 `qualification/wsp_pocket4_original_request_recovery_20261218_6016`。
+
+随后一次新云入口只读核对的 job 为 launch_unknown，原幂等请求返回 reused，原 job 目录缺失，无法确定 evaluate 是否执行（0..1）；状态记为 CURRENT_PROVIDER_READINESS_UNKNOWN，而不是 ready=false。本次没有 plan/execute、资源分配或科学任务。新完整 Actor 比较仍须满足原数值身份和完整输入准入。
 
 控制接口超时和共享工作区重置后，三个 Library 包按原 SHA 恢复，GitHub head/tree 回读一致。未知启动使用原完整 payload 和原幂等身份对账；reused=false 如实保留。恢复文件和重读源码未计为新模型实验。
 
 ## 十一、交付及尚未闭合的目标
 
-已完成官方复现/消融、实际 checkpoint 和校准拆分、真实首次分歧/单步反事实、原新世界挑战恢复、固定 B 权重求解与拒绝决定、原生构建和 MCP 回滚验证。
+已完成官方复现/消融、实际 checkpoint 和校准拆分、真实首次分歧/单步反事实、旧新世界挑战恢复、固定 B 权重求解与拒绝、相同 BP4 起点两端点的完整 161 世界原 Actor 质量验证、Belief49 修复边界推导、3,952 条曝光账本、原生支持和 argmax 内核、MCP 回滚验证。
 
-尚需闭合：具体状态的共享 Q147 修复可行性；未见世界保留和收益；Pocket4 新鲜输入和未来评估窗口；ACT 与全局 utility 的目标连接；完整 HIA 数值规划、真实 Actor 绑定和安装/生产采用闭环。
+尚需闭合：两固定端点的未见世界保留和收益、非根支持状态退化的范围、直接法原连续门失败；Pocket4 历史样本的祖先暴露、新鲜输入与未来评估窗口；ACT 与全局 utility 的目标连接；HIA 浮点头的实际编译及执行、完整数值规划、真实 Actor 绑定和安装/生产采用闭环。第 8.5 节已解决的是设计根上的共享 Q147 行为实现和质量，不能继续列成未执行，也不能扩大为所有 blocker 已闭合。
 
 当前证据支持受约束的直接权重修复，并要求同时比较训练与非权重控制；尚不能宣布当前交易模型未来收益提升或 WSP 全面替代 BP。
 
@@ -345,6 +381,10 @@ Pocket4 的独立真实样本核对还发现：frozen PRICE 表示缓存为进�
 - qualification/wsp_fit53_matched161_autograd_20261217_2a7_v2/audited_result：此前真实训练与独立审核。
 - qualification/wsp_fixed_bp4_q147_projection_20261218_601614：本轮固定 B 的 Q147 原协议、唯一求解、完整设计集验证与四根退化。
 - qualification/wsp_checkpoint_graph_audit_20261217_77ebb/price_act_objective_boundary：实际 utility 的功能依赖证明。
-- qualification/wsp_readonly_routes_pocket_review_20261218_6016：最新 Kaggle readiness、真实 Pocket4 独立输入缺口和三项静态审阅。
+- qualification/wsp_readonly_routes_pocket_review_20261218_6016：当时 Kaggle readiness、真实 Pocket4 独立输入缺口和三项静态审阅。
+- qualification/wsp_bp4_exact_recovery_original_audit_20261218_6016：同 BP4 起点配对完整原 Actor 审核、非根退化、实际恢复成本与原门。
+- qualification/wsp_exposure_ledger_3952_20261218_6016：3,952 条已曝光物理签名、原件与验证回执。
+- qualification/wsp_pocket4_original_request_recovery_20261218_6016：当前候选原 no-forward 记录、截断目录清单和请求对账。
+- 本目录 BELIEF_B49_DIRECT_EDIT_ZH.md、STORED_PARAMETER_FEASIBILITY_ZH.md、RESET_NDU_POLICY_IMPROVEMENT_ZH.md：直接编辑与误差传播推导。
 
 实际小 checkpoint、私有输入和完整运行原件另存证据包。Git 保存代码、协议、身份及聚合结果；结论的适用范围由固定输入与数值语义决定。
