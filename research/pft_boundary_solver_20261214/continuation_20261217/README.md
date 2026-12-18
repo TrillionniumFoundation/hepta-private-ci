@@ -14,6 +14,11 @@ This continues the existing PFT research line and preserves the original ridge o
 - [Constructive local contraction with a unique global minimum](endpoint_control/LOCAL_SHARED_CONTROL_CONTRACTION.zh-CN.md)
 - [Exact rational a-posteriori bounds for retained matrices](endpoint_control/shared_homogeneous/rational_bound/README.zh-CN.md)
 - [Stochastic endpoint feasibility and cost](STOCHASTIC_ENDPOINT_BOUNDARIES.zh-CN.md)
+- [Exact structural conditions for decentralized boundary inference](finite_terminal_inverse/DECENTRALIZED_BOUNDARY_CONDITIONS_REVIEW.zh-CN.md)
+- [Finite parameter and output boundary inversion](finite_terminal_inverse/README.zh-CN.md)
+- [Actual HIA integer single-step execution](endpoint_control/hia_integer/README.zh-CN.md)
+- [Newton v2 review and preserved execution provenance](fresh_model/newton_supplement/ROOT_STATIC_REVIEW_V2.zh-CN.md)
+- [Four-repository cached head refresh](audit/CROSS_REPO_CACHED_HEAD_REFRESH.zh-CN.md)
 - [Fresh model protocol and actual partial fit readback](fresh_model/PARTIAL_FIT_READBACK.json)
 - [Stable numerical V2: 39 actual tests with retained V1 failures](endpoint_control/numeric_v2/NUMERICAL_REPAIR_V2.md)
 - [Exact Cell steps and discretization/quantization error proof](endpoint_control/CELL_HIA_DISCRETE_BRIDGE_PROOF.zh-CN.md)
@@ -36,4 +41,8 @@ The characteristic-polynomial route removes the transmitted C/D witness. Its rel
 
 The shared-control numerical solver passed 12 root tests and 8 independent tests. Its separate exact rational post-verifier passed 8 root and 7 independent tests, and retains both initial failures. Bounds concern the exact continuous field defined by stored rational matrices; floating evaluation and HIA quantization remain separate.
 
-The new frozen Pythia-14M fit has actually processed 2,944 training/calibration prompts and 376,832 scientific input-token visits. The two fully read B candidates failed the original convergence gate; one also exceeded the protection top-1-change threshold. The original remote job is being reconciled after a transport outage. No final-test quality result or complete-grid speed advantage is available. A separate same-objective Newton-PCG reference passed 12 synthetic tests and cannot replace the frozen original selection. The original goal ledger remains open in [BLOCKERS.json](../BLOCKERS.json).
+The new frozen Pythia-14M fit has actually processed 2,944 training/calibration prompts and 376,832 scientific input-token visits. The two fully read B candidates failed the original convergence gate; one also exceeded the protection top-1-change threshold. The original remote job is being reconciled after a transport outage. No final-test quality result or complete-grid speed advantage is available. The recovered original stdout contains 9/18 candidate-completion events; five B flags are nonconverged, four D flags are converged, and one D eligibility flag is true. These partial flags are not an independently audited sealed selection. A separate same-objective Newton-PCG v2 reference passed 14 local tests and two independent initialization-failure replays; the required 16-test frozen-Torch target qualification and natural-data supplement remain unexecuted. It cannot replace the original failed candidates or frozen selection. The original goal ledger remains open in [BLOCKERS.json](../BLOCKERS.json).
+
+The new finite terminal adapter passed 11 independent checks and its observable lift three additional exact checks. The separate output API passed 15 first-run tests, preserves the reference distribution within each output class, and binds its own complete inputs. It materializes finite tables with unbounded Fraction costs; it does not supply an efficient generic full-model inverse.
+
+The HIA integer single-step kernel actually ran 301 valid inputs and three expected domain traps in each of two same-artifact arms. The original fractional-coefficient profile was rejected before native evaluation. Complete native_runs were independently read from the original prefix, while full measurements/cost artifact EOF and hashes remain unavailable. Full-model training, independent physical decentralization and deployment are separate open gates.

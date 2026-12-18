@@ -27,6 +27,8 @@ ROG原独立算术核心8/8通过之外，现已完成固定源码的Mac原生�
 
 HIA、runtime、Torch及Chain的源码、更新和边界见[CROSS_REPO_HIA_AUDIT.zh-CN.md](CROSS_REPO_HIA_AUDIT.zh-CN.md)。
 
+之后又从限流前保存的比较结果补记四仓最新观测：Hepta e38e998b（相对固定基线ahead2）、hepta-runtime 85d2d734（ahead1）、HeptaTorch a49454de（ahead122）及未变的Chain 59bd6ae。HeptaTorch新增确有训练源组合、FMA梯度舍入、Owner生命周期、original64/FMA16/retained96资格和int64低秩路由内容，不能概括成只有文档。122条提交元数据已返回，但changed-files数组触及300条上限，未把元数据覆盖写成全部变更源码已逐行复审。各候选及不同测试群体也没有合并成默认全通过。[缓存新头审阅](audit/CROSS_REPO_CACHED_HEAD_REFRESH.zh-CN.md)保存精确SHA和证据层级。
+
 PFT最新稿位于revision/pft-jmlr-adaptive-20261214-3d9c，默认分支主要是目录。稿件定义X=(U,M,C)，成本V与utility Y=-V分开。[JMLR源](https://github.com/TrillionniumFoundation/hepta-papers/blob/eb75772c05bad353a55996588692651ffc946d01/papers/LLM_theory/source/JMLR.tex)。主线[ALGORITHM_STATUS.md](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8e49e8b6d8ce994d898e19e336b2aa9c6884374c/docs/learning/ALGORITHM_STATUS.md)明确closed只指文档要求，能力由实际证据决定。
 
 
@@ -89,9 +91,29 @@ F(t)=\exp[(t/T)(N-N^\top)]\exp[(t/T)N^\top].
 
 已完整读回的 B_rho1e-01_beta256 和 B_rho1e-01_beta1 均正常返回，但原坐标相对梯度分别为4.2786e-4和1.4389e-6，未通过冻结的1e-7门槛；后者保护集top-1变化2项，还超出原1项上限。它们均保留为不合格候选。优化器返回、训练目标降低、校准NLL改善都不能替代预设门槛，更不能称最终测试成功。
 
-原正式job为1a287af7ccf-774e-464e，保持原request/idempotency身份。ROG连接中断，当前终态和封存选择尚未核实，未重投该科学fit。参考Newton-PCG补充求解器在相同完整词表目标上通过12项本地合成资格，并已根审阅；补充实验只允许使用训练缓存，另行冻结，不覆盖原LBFGS结果和选择。最终未见测试结果、完整grid成本比较及同质量收益均仍开放。
+原正式job为1a287af7ccf-774e-464e，保持原request/idempotency身份。后来连续stdout已读回1,534字节，含按顺序完成的9/18个候选：5个B均标记未收敛，4个D均标记收敛，其中D_rho1e-01_beta16标记eligible=true。除前述两份B外，其余目前只有stdout标志，尚未逐份独立核验完整候选。ROG连接中断，原终态和封存选择仍未取得，未重投科学fit；当前文件EOF不等于进程已结束。该部分运行不能提供完整grid成本或最终质量比较。[原身份恢复回执](recovery/ORIGINAL_JOB_RECOVERY_RECEIPT_v2.json)保留全部9条事件与运输错误。
 
-见[冻结协议](fresh_model/PROTOCOL.md)、[原源码资格](fresh_model/QUALIFICATION_V5_20_TESTS.json)、[实际前向与失败候选](fresh_model/PARTIAL_FIT_READBACK.json)以及[补充求解器审阅](fresh_model/newton_supplement/ROOT_STATIC_REVIEW.zh-CN.md)。
+参考Newton-PCG补充求解器先通过12项本地合成检查。独立审阅实际暴露两条初始化异常漏传已消费计数的路径；v2修复后通过14项本地检查和独立2项失败路径重放。最终runner仅又澄清读取旧selection元数据与不读取校准tensor的区别，静态审阅/py_compile不计为自然训练。所有实际快照、v1失败、v2回执及最终freeze分别保存，目标ROG上的16项原Torch兼容资格仍未执行。原18项selection完整读回和独立审计通过后，才能运行训练缓存九项补充。原LBFGS失败和选择不会被覆盖；最终未见测试、完整grid成本及同质量收益仍开放。
+
+见[冻结协议](fresh_model/PROTOCOL.md)、[原源码资格](fresh_model/QUALIFICATION_V5_20_TESTS.json)、[实际前向与失败候选](fresh_model/PARTIAL_FIT_READBACK.json)以及[v1补充求解器审阅](fresh_model/newton_supplement/ROOT_STATIC_REVIEW.zh-CN.md)、[v2根审阅](fresh_model/newton_supplement/ROOT_STATIC_REVIEW_V2.zh-CN.md)及[继续执行入口](fresh_model/newton_supplement/CONTINUE_COMMANDS.zh-CN.md)。
+
+## 从输出分布反推有限参数终端边界
+
+原PFT-21/24已有已知终端势和低宽因子图控制。本轮补的是明确的反向输入接口：已知固定初态、参考核P_t、其终端分布r_T和要求的参数分布μ，在μ≪r_T时构造h_T=μ/r_T，再解h_t=P_t h_{t+1}和P*_t(i,j)=P_t(i,j)h_{t+1}(j)/h_t(i)。路径律满足Q/R=h_T，最小路径KL等于KL(μ∥r_T)。零h行和未访问行单独处理，最优路径律唯一不意味着所有状态上的控制核都唯一。
+
+如果只知道输出约束o(θ)，参考输出质量为p_y=Σ_{o(θ)=y}r_T(θ)，目标输出分布为ν，则熵最小提升是μ(θ)=r_T(θ)ν_{o(θ)}/p_{o(θ)}。它保留每个答案内部的参考条件分布。实际硬答案例子仍有两个参数状态，质量为2/5、3/5；输出被确定不等于参数被确定。
+
+有限终端核经过独立11项实际检查，输出提升另有3项独立完整路径检查；后来新增observable API首次15项通过，逐项比较64条路径、目标输出分布和精确有理对数KL项。模块及依赖按真实执行字节冻结。实现显式物化完整有限表且使用Fraction，未设状态数、horizon或位长的生产资源保证；没有模型调用或新的物理多节点执行。固定初态与混合初始分布的双边缘问题不能混用，一次终端倾斜改变混合初态的反例保留。[完整接口、证明及回执](finite_terminal_inverse/README.zh-CN.md)。
+
+同时给出精确求值的范围归约：d个独立公平二值Cell和已知CNF输出，在紧凑描述下其答案概率包含#SAT计数。加入一个公平selector Cell并使用始终在[1/2,1]内的正likelihood，首步最优控制概率q0=2^(d+1)/(3·2^d+Nφ)，仍能反推出满足赋值数。输出约定为实际可求值的二进制有理数，未求和的符号公式不算计算。该归约针对统一精确算法的多项式总工作，没有证明P≠NP，没有给当前Pythia实例或常数精度近似宣布下界。[范围说明](finite_terminal_inverse/EXACT_BOUNDARY_COMPUTATIONAL_SCOPE.zh-CN.md)与[独立审阅](finite_terminal_inverse/EXACT_BOUNDARY_SCOPE_INDEPENDENT_REVIEW.zh-CN.md)明确说明了来源和限制。
+
+## 可分布求解的结构条件
+
+独立审阅把新输出接口接回原PFT-24：若整条参考Cell路径独立、初态固定，且目标参数分布μ有已知低宽因子表示，则μ/r_T只比μ多出局部unary因子，不增加该表示的消元宽度。对答案约束则必须把readout、所有观测、输出分布和辅助变量一起纳入图，重新核验bag域大小；低arity或独立reference都不自动保证小宽度。
+
+给定实际消元计划，算术工作为O(Σ_i(q_i+1)D(B_i))，均匀域可写成O((m+n)s^(w+1))；双向separator消息为2Σ_i D(N_i)个有理数。小宽度不保证小树高或短墙钟时间，还必须支付参考核构造、因子编译、位成本、计划、物理网络和验证。一般CTMC指数也不是天然精确有理输入。
+
+先正确抽样联合终点，再分配给各Cell运行条件参考桥，可以得到目标路径律；分别独立抽样局部marginal再相乘通常不正确。两个公平bit条件于相等的宽度1反例已经足够说明这个区别。同步product reference经全局h倾斜后下一状态也通常相关，不能直接套用单Cell跳变局部速率作为独立并行更新。完整推导、严格抽样及揭示终点信息成本见[独立结构条件审阅](finite_terminal_inverse/DECENTRALIZED_BOUNDARY_CONDITIONS_REVIEW.zh-CN.md)。本段没有新增实验计数，也没有将既有低宽推断重复当作新成果。
 
 ## 新增PSD结果
 
@@ -182,6 +204,14 @@ typed moment、PSD-sum和ridge入口已接通，原G/RHS/prior/λ及ridge核心�
 
 [HIA整数核验备忘](native_qualification/HIA_U64_VERIFIER_DERIVATION.md)还给出用bounded u64替代大整数乘加中间值的模运算路线。该备忘及离散桥都是推导与固定源码语义审阅；独立单步HIA验收已另行推进，完整原生测量artifact正在回收。状态回写循环、多Cell执行图、原小数系数profile与端到端性能仍需单独验收。
 
+## 新HIA单步：实际运行与未完成恢复分开
+
+新整数控制2x+1/4在Q24、X∈[0,3Q]的单步profile上完成了实际hia-direct构建、三项证明及原生执行。没有调用LLVM或外部assembler，仍使用系统linker。基线与候选采用同一个native artifact：两臂各301个合法输入全部与整数oracle一致，3个域外输入各得到预期abort；root从原测量前缀中提取完整native_runs并逐项重算。相同产物的这次资格没有证明优化收益，结果adopted=false。
+
+原小数控制1.5x+1/4仍因int.mul.checked lowering不支持，evaluation返回E_HIA_CLAIM_REQUIRED，未实际执行原304项。不能把后来的整数profile写成该原请求成功，也不能把整数测试外推为Q24乘法舍入已通过。
+
+测量文件连续恢复260,608字节、成本文件163,072字节；完整native_runs在已读前缀内，但两个原artifact仍未取得EOF及声明的完整SHA。后续页保持原job/request身份，当前返回HIA_OPERATION_UNKNOWN，原job目录读回也失败。两臂实际单步通过与全文件恢复未完成同时成立。[单步执行说明](endpoint_control/hia_integer/README.zh-CN.md)、[root逐项核对](endpoint_control/hia_integer/ROOT_NATIVE_READBACK.json)及[原身份恢复](recovery/ORIGINAL_JOB_RECOVERY_RECEIPT_v2.json)保存来源。
+
 ## 计算资源与执行
 
 ROG rustc1.100.0实际编译，数学核8/8通过。首次额外-D warnings在独立harness因append_canonical未使用而退出；集成digest会调用它。正常rustc --test使用同一源通过，两个记录均保留。
@@ -208,3 +238,9 @@ ROG rustc1.100.0实际编译，数学核8/8通过。首次额外-D warnings在�
 审计时主线8e49与本轮1281比较ahead20/behind296，diff触发300文件返回上限。这里接续的是已有研究线，分支推送不能称为主线合并或生产采用。主线整合应与现有Rust合并工作协调，保持原目标语义与证据。
 
 可实施目标是“给定结构下的可核验直接更新，并验证真实效用和完整成本”。FBSDE、Hepta Neuron、HIA各有作用；现有证据还不支持仅凭prompt/answer一步反解全部大模型权重，或高效去中心化训练全目标完成。
+
+## 本次发布与证据状态
+
+GitHub API一度返回限流403，新增文件先在本地冻结。API恢复后，HIA执行证据已快进推送至b8717b23ee9d905769d594b735c4534f163a8909，有限输出边界接口推至f0ad0eaee18ceb34bc4ab0e392c3f17b1c89bc2d，Newton v2及原失败历史推至76d569aaaf4a4a921b80533a83459ec81aa86838；root对HIA回执和输出接口进行了远端逐字/对象SHA读回。原始freeze、index和恢复回执中的publication_pending字段保留其生成时含义，实际Git commit/ref为发表状态依据。
+
+本研究分支的推送不是主线合并，也没有变更其他HIA/Rust分支。未建立任何定时续作，没有以无人值守长实验代替持续推导；尚不声称已达到用户要求的20小时或原目标所有blocker闭合。

@@ -158,15 +158,17 @@
       "id": "PFT-13",
       "question": "Does the current method improve fresh large-model prompts from endpoint-only supervision?",
       "status": "fresh_model_forward_executed_original_fit_reconciliation_pending",
-      "achieved": "Preserved Pythia-70M held-out failures and the information difference between single-input and cohort arms. Frozen v5 Pythia-14M worker passed 20 actual qualifications; 2944 training/calibration prompts and 376832 scientific token visits executed. Two fully read B candidates fail the original 1e-7 external gradient gate; beta1 additionally changes 2 protection top1 outputs against maximum 1. Separate Newton-PCG reference passed 12 synthetic checks; no final natural-task result.",
+      "achieved": "Frozen v5 Pythia-14M worker passed 20 actual qualifications and executed 2944 training/calibration prompts, 376832 input-token visits. Original contiguous stdout has 9/18 completion events: five B nonconverged flags, four D converged flags and one eligible D flag; only two B full reports were independently read. Newton v2 passed 14 local checks and two independent initialization-failure replays, with all original failures and exact snapshots preserved.",
       "evidence": [
         "REPORT.zh-CN.md",
         "audit/RUNTIME_HIA_AUDIT.zh-CN.md",
         "continuation_20261217/fresh_model/PARTIAL_FIT_READBACK.json",
         "continuation_20261217/fresh_model/PROTOCOL.md",
-        "continuation_20261217/fresh_model/newton_supplement/ROOT_STATIC_REVIEW.zh-CN.md"
+        "continuation_20261217/fresh_model/newton_supplement/ROOT_STATIC_REVIEW.zh-CN.md",
+        "continuation_20261217/recovery/ORIGINAL_JOB_RECOVERY_RECEIPT_v2.json",
+        "continuation_20261217/fresh_model/newton_supplement/ROOT_STATIC_REVIEW_V2.zh-CN.md"
       ],
-      "remaining": "Recover original fit job 1a287af7ccf-774e-464e without resubmission, verify sealed selection independently, then execute frozen final evaluation. Full quality/retention and complete-grid cost gates remain open; supplementary optimizer cannot replace original failed candidates."
+      "remaining": "Recover original fit job 1a287af7ccf-774e-464e without resubmission, verify sealed selection independently, then execute frozen final evaluation. Full quality/retention and complete-grid cost gates remain open; supplementary optimizer cannot replace original failed candidates. Supplementary final source still requires actual 16-test frozen-Torch qualification; nine training-only supplement candidates have not executed."
     },
     {
       "id": "PFT-14",
@@ -198,13 +200,15 @@
       "id": "PFT-16",
       "question": "Is HIA useful and is the whole runtime/learning stack already replaced?",
       "status": "bounded_usefulness_supported_whole_target_open",
-      "achieved": "Actual bounded native integer execution and independent replay exist; required numerical/layout/rejection semantics have concrete interfaces.",
+      "achieved": "Actual bounded native integer execution and independent replay exist; required numerical/layout/rejection semantics have concrete interfaces. New hia-direct integer affine single-step profile actually passed 301 normal plus three expected trap inputs per same-artifact arm; independent prefix readback verifies every value. The original fractional profile remained lowering-blocked.",
       "evidence": [
         "audit/RUNTIME_HIA_AUDIT.zh-CN.md",
         "audit/DECENTRALIZATION_AUDIT.zh-CN.md",
         "continuation_20261217/endpoint_control/CELL_HIA_DISCRETE_BRIDGE_PROOF.zh-CN.md",
         "continuation_20261217/endpoint_control/BRIDGE_INDEPENDENT_REVIEW.json",
-        "continuation_20261217/native_qualification/HIA_U64_VERIFIER_DERIVATION.md"
+        "continuation_20261217/native_qualification/HIA_U64_VERIFIER_DERIVATION.md",
+        "continuation_20261217/endpoint_control/hia_integer/README.zh-CN.md",
+        "continuation_20261217/audit/CROSS_REPO_CACHED_HEAD_REFRESH.zh-CN.md"
       ],
       "remaining": "Choose and qualify necessary profiles; full HeptaTorch/HeptaKernel rewrite and a general training speed advantage remain separate uncompleted targets."
     },
@@ -315,7 +319,8 @@
         "factor_graph_control/THEORY.zh-CN.md",
         "factor_graph_control/README.zh-CN.md",
         "factor_graph_control/first_run/results.first.json",
-        "factor_graph_control/FIRST_READBACK.json"
+        "factor_graph_control/FIRST_READBACK.json",
+        "continuation_20261217/finite_terminal_inverse/DECENTRALIZED_BOUNDARY_CONDITIONS_REVIEW.zh-CN.md"
       ],
       "remaining": "A low-width computable terminal representation for the actual LLM, factor-generation and full-model evaluation cost, parameter discretization, actual common-state consistency and physical peer execution. Endpoint-conditioned bridge control has an extra information-cost term when the endpoint is revealed."
     },
@@ -475,14 +480,16 @@
     {
       "id": "PFT-36",
       "question": "How can the closed-form fields compile to Cell steps with a correct quantization and execution budget?",
-      "status": "analytic_discrete_bridge_proved_fixed_source_semantics_reviewed",
-      "achieved": "Exact analytic grid transitions remove freeze error for the two declared fields; midpoint operator bounds of order1/N and1/N^2 are proved. Generator/step/input/execution errors propagate deterministically. Pinned CellHead source uses one row-final toward-zero Q24 division, so successful row execution error is strictly less than one LSB. Intermediate range and over-refinement counterexamples are retained.",
+      "status": "analytic_bridge_and_separate_integer_single_step_native_verified",
+      "achieved": "Exact analytic grid transitions remove freeze error for the two declared fields; midpoint operator bounds of order1/N and1/N^2 are proved. Generator/step/input/execution errors propagate deterministically. Pinned CellHead source uses one row-final toward-zero Q24 division, so successful row execution error is strictly less than one LSB. Intermediate range and over-refinement counterexamples are retained. A separate bounded integer 2x+1/4 HIA profile has actual native execution and root value readback; it does not qualify the original 1.5x+1/4 multiplication profile.",
       "evidence": [
         "continuation_20261217/endpoint_control/CELL_HIA_DISCRETE_BRIDGE_PROOF.zh-CN.md",
         "continuation_20261217/endpoint_control/BRIDGE_INDEPENDENT_REVIEW.json",
-        "continuation_20261217/native_qualification/HIA_U64_VERIFIER_DERIVATION.md"
+        "continuation_20261217/native_qualification/HIA_U64_VERIFIER_DERIVATION.md",
+        "continuation_20261217/endpoint_control/hia_integer/ROOT_NATIVE_READBACK.json",
+        "continuation_20261217/endpoint_control/hia_scalar/EVALUATION_REJECTION_ORIGINAL.json"
       ],
-      "remaining": "A new HIA lowering, actual multi-Cell/state-writeback execution, properly bounded special-function coefficient compilation and end-to-end adoption remain unimplemented here. This entry records proof and source review, not a new device execution."
+      "remaining": "State writeback loops, multi-Cell execution, fractional multiply lowering, bounded special-function compilation and end-to-end adoption remain open. Both original artifact tails/EOF/full SHA remain unrecovered; complete native_runs within the retained prefix are independently checked."
     },
     {
       "id": "PFT-37",
@@ -527,14 +534,39 @@
         "continuation_20261217/endpoint_control/shared_homogeneous/rational_bound/README.zh-CN.md",
         "continuation_20261217/endpoint_control/shared_homogeneous/rational_bound/RATIONAL_CONTROL_POSTVERIFIER_PROOF.zh-CN.md",
         "continuation_20261217/endpoint_control/shared_homogeneous/rational_bound/ROOT_RECEIPT.json",
-        "continuation_20261217/endpoint_control/shared_homogeneous/rational_bound/INDEPENDENT_RECEIPT.json"
+        "continuation_20261217/endpoint_control/shared_homogeneous/rational_bound/INDEPENDENT_RECEIPT.json",
+        "continuation_20261217/endpoint_control/shared_homogeneous/rational_bound/POSTERIOR_PROOF_REVIEW.zh-CN.md"
       ],
       "remaining": "Dimension <= 8 reference profile does not bound arbitrary rational bit complexity. The bound concerns the exact real field generated by stored matrices; actual floating matrix exponentials, Q24/HIA execution, source authenticity and model utility are not included. No machine-checked theorem claim."
+    },
+    {
+      "id": "PFT-41",
+      "question": "Can a requested parameter or output distribution supply an explicit terminal boundary for a known finite Cell reference?",
+      "status": "conditional_inverse_adapter_and_exact_reference_qualified",
+      "achieved": "For one fixed initial state, constructed h_T=mu/r_T with support and zero-row rules; unique optimal path law, nonunique unvisited controls, observable lift preserving within-output conditionals, and mixed-initial counterexample. Independent finite11 and observable-theorem3 checks passed; the separate observable API passed15 first-run checks including all64 paths of its fixture. Independent theory review connects the inverse marginal ratio to existing low-width inference: independent reference denominators add only unary factors; observable/readout constraints require width to be checked on the complete representation.",
+      "evidence": [
+        "continuation_20261217/finite_terminal_inverse/README.zh-CN.md",
+        "continuation_20261217/finite_terminal_inverse/FINITE_CELL_TERMINAL_INVERSE.zh-CN.md",
+        "continuation_20261217/finite_terminal_inverse/observable_api/OBSERVABLE_BRIDGE_RECEIPT.json",
+        "continuation_20261217/finite_terminal_inverse/DECENTRALIZED_BOUNDARY_CONDITIONS_REVIEW.zh-CN.md"
+      ],
+      "remaining": "Known truthful reference kernels and output map are premises. Mixed-initial two-marginal solving, a compact real-LLM representation, rational resource limits, physical distributed execution, writable-weight integration and model utility remain unestablished."
+    },
+    {
+      "id": "PFT-42",
+      "question": "Does a closed backward-boundary formula imply an efficient exact solution for arbitrary compact coupled Cell outputs?",
+      "status": "general_polynomial_work_guarantee_blocked_by_explicit_counting_reduction",
+      "achieved": "For independent fair binary reference Cells and a polynomial-size CNF neural output, exact boundary normalization contains #SAT. An always-feasible selector and positive likelihood in[1/2,1] make even the first optimal transition exactly encode the count. Independent review confirms rational output encoding and total-work scope.",
+      "evidence": [
+        "continuation_20261217/finite_terminal_inverse/EXACT_BOUNDARY_COMPUTATIONAL_SCOPE.zh-CN.md",
+        "continuation_20261217/finite_terminal_inverse/EXACT_BOUNDARY_SCOPE_INDEPENDENT_REVIEW.zh-CN.md"
+      ],
+      "remaining": "No P!=NP claim, Pythia-specific lower bound or blanket approximation hardness follows. A useful implementation must establish actual low-width/low-rank structure or a separately justified approximation with quality and complete cost."
     }
   ],
   "last_updated": "2026-12-17 America/New_York",
   "latest_continuation": {
-    "source_head_before_ledger_update": "127a39c51aace39ebe46748384cbe852860fdbb6",
+    "source_head_before_ledger_update": "76d569aaaf4a4a921b80533a83459ec81aa86838",
     "scope": "Separate mathematical and implementation results do not reclassify the original57/16/41 ledger.",
     "native_gate": "372+10 actual tests and24 actual inputs; one reviewed equivalent post-test source fix",
     "numerical_control": "39 actual V2 tests",
@@ -558,7 +590,25 @@
       "scientific_input_token_visits": 376832,
       "final_test_observed": false,
       "original_fit_job": "1a287af7ccf-774e-464e",
-      "transport_reconciliation_pending": true
+      "transport_reconciliation_pending": true,
+      "observed_candidate_completion_events": 9,
+      "sealed_selection_observed": false,
+      "newton_local_tests": 14,
+      "newton_independent_initial_failure_tests": 2,
+      "newton_target_16_qualification_executed": false
+    },
+    "finite_terminal_inverse": {
+      "finite_independent_tests": 11,
+      "observable_lift_tests": 3,
+      "observable_api_tests": 15,
+      "physical_decentralization_executed": false
+    },
+    "hia_single_step": {
+      "integer_native_valid_per_arm": 301,
+      "integer_expected_domain_traps_per_arm": 3,
+      "arms_share_artifact": true,
+      "original_fractional_native_executed": false,
+      "complete_artifact_recovery": false
     }
   }
 }
