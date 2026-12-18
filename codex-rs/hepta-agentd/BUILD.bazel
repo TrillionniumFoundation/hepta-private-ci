@@ -27,6 +27,7 @@ _HOS2_NOTES_FIXTURES = [
 codex_rust_crate(
     name = "hepta-agentd",
     compile_data = _HCSN_PEN_FIXTURES + _HOS2_NOTES_FIXTURES,
+    crate_features = ["production-cognitive-write"],
     crate_name = "codex_hepta_agentd",
     extra_binaries_non_windows = [
         "//codex-rs/cli:codex",
