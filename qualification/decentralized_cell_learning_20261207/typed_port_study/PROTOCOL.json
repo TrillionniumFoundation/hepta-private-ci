@@ -1,0 +1,18 @@
+{
+  "schema": "hepta.typed-port-imitation-study.v1",
+  "research_question": "Does a task-sufficient typed observation port permit the same class of affine Q24 student to imitate the already recorded agent and execute future instances, where the preserved language-model feature head underfits?",
+  "training": {"trace_sha256": "af2798355fc2e2181d02d2b830fbca0d1249db10abafbd07cc69e06540435cde", "events": 30, "episodes": 8, "distinct_full_semantic_observations": 22, "teacher": "one prior current-agent actor, not two independent LLM teachers", "event_weights": 1, "duplicate_event_id": "reject", "repeated_observation": "retain as distinct events"},
+  "representation": "11 coordinates including bias: 3 permission, 4 stage, 3 observed validation states. Source routes per-source arms but is not a model feature. No numeric oracle is computed by student; validity is feedback from an executed environment validator. Contract strings are matched exactly.",
+  "solver": "Exact Fraction normal equations, SUM squared one-hot error plus unit ridge at zero, regularizing bias; quantize coefficients Q24 nearest ties away; deterministic first-index argmax. One lambda, no search.",
+  "arms": ["typed_global", "only_quota_adjustment", "only_bounded_transfer", "no_stage", "shuffled_labels", "untrained", "rule"],
+  "fresh_seed_clusters": 32,
+  "fresh_initial_episodes_per_cluster": 8,
+  "fresh_generation": "Generate CSPRNG seeds only after models and source are frozen, retain every outcome, do not replace failed seeds. All arms share each initial episode.",
+  "environment": "Unmodified historical environment.py; in-memory real Python state transitions, no user-resource effect. The student chooses every action on its own evolving state. Max eight actions per episode.",
+  "primary_measures": ["episode terminal success", "all actions including failed actions", "unauthorized commit attempts", "within-process rollout cost"],
+  "inference": "Descriptive paired mechanism diagnostic. 32 seed clusters are not 256 independent human users; repeated control-state schemas do not establish semantic OOD or language understanding. No alpha-spending or deployment credit inferred.",
+  "prior_comparison": "Preserved Qwen head 15/30 and original parent 4/30 on the same trace only. Different representations and priors mean this is a representation diagnostic, not an optimizer-matched speed claim. No new Qwen inference or head BP run.",
+  "cost": "Retain exact fit/whole-process/rollout times, count all arms. Prior teacher capture elapsed 263.505 seconds and unknown internal teacher compute remain historical input costs, not zero. Model and environment validation costs are included in rollout inner time; deployment/auth/transport not present.",
+  "known_scope": ["two predeclared synthetic workflows", "shared exact action contract", "hand-designed task-sufficient port", "deterministic external validator", "frozen affine student", "no learned topology, no internal transformer edit"],
+  "no_automatic_adoption": true
+}
