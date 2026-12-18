@@ -1,0 +1,249 @@
+--- V4_preparation.py
++++ V5_preparation.py
+@@ -18,13 +18,17 @@
+ import sys
+ import time
+ import traceback
++import zipfile
++import email.parser
+ from urllib.parse import parse_qs, unquote, urljoin, urlsplit, urlunsplit
+ from urllib.request import Request, urlopen
+ 
+-ROOT = Path("/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v4")
++ROOT = Path("/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v5")
+ BASE = "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/venv/bin/python"
+ TF_REV = "c4c4605f961877852b89b97478536bb3a26b6fd1"
+ TF_WHEEL = "afcd2dd5f603ed28c1e1fcb00a338ccbb4ef5f878ed289635df8b58187afb518"
++LOCK_FILE = Path("/home/qian-qi/HeptaRuntimeTasks/ndu-encoder-wheel-lock-20261218-v5.json")
++LOCK_SHA256 = "c772eb3e27f65dac718c10edf74c2b89447ad17f47587f6845bc30db8b015621"
+ DIRECT = {"torch": "2.14.1+cpu", "torchvision": "0.29.2+cpu", "numpy": "2.4.6",
+           "pillow": "13.0.0", "transformers": "5.19.0", "av": "19.1.0",
+           "huggingface-hub": "1.31.0", "tokenizers": "0.23.1", "safetensors": "0.8.0"}
+@@ -44,7 +48,7 @@
+ }
+ START = time.monotonic()
+ EVIDENCE, ACTIVE, UNSAFE = None, None, False
+-R = {"schema": "hepta.encoder.desktop-environment-preparation.v4", "commands": [],
++R = {"schema": "hepta.encoder.desktop-environment-preparation.v5", "commands": [],
+      "environment_prepared": False, "model_downloaded": False, "model_loaded": False,
+      "encoder_accepted": False, "science_executed": False, "retries": 0,
+      "command_deadline_seconds": 840, "outer_timeout_requested_seconds": 900}
+@@ -150,7 +154,7 @@
+           "torch":"2.14.1+cpu","torchvision":"0.29.2+cpu","typing-extensions":"4.15.0"}
+ LAYOUT = "import importlib.metadata as m,json,sys,sysconfig;print(json.dumps({'prefix':sys.prefix,'purelib':sysconfig.get_path('purelib'),'platlib':sysconfig.get_path('platlib'),'pip':m.version('pip')}))"
+ 
+-def copy_existing(layout):
++def copy_existing(layout, record_pins, metadata_pins):
+     old=Path(BASE).parent.parent/"lib"/"python3.12"/"site-packages"
+     new=Path(layout["purelib"])
+     need(old.resolve()==old and old.is_dir() and new.resolve()==new and new.is_relative_to(ROOT/"venv")
+@@ -174,7 +178,8 @@
+             record=Path(d.locate_file(records[0]))
+             need(record.resolve().is_relative_to(old) and not record.is_symlink()
+                  and record.stat().st_size<=2097152,"RECORD_PATH_SIZE")
+-            rid=identity(record);raw=record.read_bytes()
++            rid=identity(record);need(rid==record_pins[name],"REUSED_RECORD_PIN:"+name)
++            raw=record.read_bytes()
+             need(hashlib.sha256(raw).hexdigest()==rid["sha256"],"RECORD_CHANGED")
+             (EVIDENCE/("reuse_"+name+".RECORD.original.csv")).write_bytes(raw)
+             rows=list(csv.reader(io.StringIO(raw.decode("utf-8"))))
+@@ -226,12 +231,14 @@
+                     for chunk in iter(lambda:original.read(1048576),b""):
+                         check();need(copied+len(chunk)<=expected_bytes,"COPY_GROWTH")
+                         target.write(chunk);sha.update(chunk);copied+=len(chunk)
+-                    target.flush();os.fsync(target.fileno())
++                    target.flush()  # Byte verification follows; no power-loss durability claim.
+                     after=os.fstat(original.fileno())
+                 stamp=lambda x:(x.st_dev,x.st_ino,x.st_size,x.st_mtime_ns,x.st_ctime_ns)
+                 need(stamp(before)==stamp(after) and copied==expected_bytes and sha.hexdigest()==expected,"ORIGINAL_RECORD_HASH")
+                 actual=identity(temporary)
+                 need(actual=={"bytes":expected_bytes,"sha256":expected},"COPIED_BYTES_HASH")
++                if len(pure.parts)==2 and pure.parts[0].endswith(".dist-info") and pure.parts[1]=="METADATA":
++                    need(actual==metadata_pins[name],"REUSED_METADATA_PIN:"+name)
+                 os.replace(temporary,dst);dst.chmod(stat.S_IMODE(before.st_mode))
+                 ledger.write((json.dumps([name,rel,expected_bytes,expected,bool(digest)],separators=(",",":"))+"\n").encode())
+                 local["copied"]+=1
+@@ -239,10 +246,90 @@
+             os.fsync(ledger.fileno());summary.append(local)
+     result={"source_site":str(old),"new_site":str(new),"copied_files":count,"copied_bytes":total,
+             "distributions":summary,"ledger_columns":["distribution","relative_path","bytes","sha256","record_hash_present"],
+-            "original_wheel_archive_authenticity_proven":False,"scripts_and_pyc_copied":False}
++            "original_wheel_archive_authenticity_proven":False,"scripts_and_pyc_copied":False,
++            "per_file_fsync":False,"power_loss_durability_proven":False}
+     save("reuse_summary.json",result)
+     R["reused_dependencies"]=result
+     return REUSED.copy()
++
++def read_lock():
++    from pip._vendor.packaging.markers import default_environment
++    from pip._vendor.packaging.requirements import Requirement
++    from pip._vendor.packaging.specifiers import SpecifierSet
++    from pip._vendor.packaging.tags import sys_tags
++    from pip._vendor.packaging.utils import canonicalize_name, parse_wheel_filename
++    from pip._vendor.packaging.version import Version
++    need(re.fullmatch("[0-9a-f]{64}",LOCK_SHA256),"FROZEN_LOCK_REQUIRED")
++    with os.fdopen(os.open(LOCK_FILE,os.O_RDONLY|os.O_NOFOLLOW),"rb") as f:
++        a=os.fstat(f.fileno());need(stat.S_ISREG(a.st_mode) and a.st_size<=262144,"LOCK_FILE_BOUND")
++        raw=f.read(262145);b=os.fstat(f.fileno())
++    stamp=lambda x:(x.st_dev,x.st_ino,x.st_size,x.st_mtime_ns,x.st_ctime_ns)
++    need(stamp(a)==stamp(b) and len(raw)==a.st_size<=262144,"LOCK_FILE_CHANGED")
++    need(hashlib.sha256(raw).hexdigest()==LOCK_SHA256,"LOCK_SHA256")
++    lock=json.loads(raw)
++    need(lock["schema"]=="hepta.encoder.wheelhouse-lock.v1" and lock["reused"]==REUSED
++         and lock["python_version"]=="3.12.3" and lock["pip_version"]=="24.0","LOCK_CONTEXT")
++    need(set(lock["reused_records"])==set(REUSED),"ALL_REUSED_RECORD_PINS")
++    wheels=lock["wheels"];need(type(wheels) is list and 1<=len(wheels)<=32,"WHEEL_COUNT")
++    versions=REUSED.copy();tags=set(sys_tags());filenames=set();total=0
++    for w in wheels:
++        need(set(w)=={"name","version","filename","url","bytes","sha256","metadata_bytes",
++                      "metadata_sha256","requires_python","requires_dist"},"WHEEL_FIELDS")
++        n,v=w["name"],w["version"]
++        need(re.fullmatch("[a-z0-9]+(?:-[a-z0-9]+)*",n) and n not in versions,"NO_REUSED_REINSTALL")
++        need(re.fullmatch(r"[A-Za-z0-9._+-]+\.whl",w["filename"])
++             and w["filename"] not in filenames,"WHEEL_FILENAME")
++        parsed,pv,_,wt=parse_wheel_filename(w["filename"])
++        need(parsed==n and pv==Version(v) and tags&wt,"WHEEL_TAG_VERSION")
++        u=wheel_url(w["url"],{"files.pythonhosted.org"})
++        need(not u.fragment and unquote(u.path).rsplit("/",1)[1]==w["filename"],"WHEEL_URL_FILENAME")
++        need(type(w["bytes"]) is int and 0<w["bytes"]<=134217728
++             and type(w["metadata_bytes"]) is int and 0<w["metadata_bytes"]<=2097152,"WHEEL_SIZE")
++        need(all(re.fullmatch("[0-9a-f]{64}",w[k]) for k in ("sha256","metadata_sha256")),"WHEEL_HASH")
++        if n=="transformers":need(w["sha256"]==TF_WHEEL,"TRANSFORMERS_PUBLISHED_WHEEL")
++        versions[n]=v;filenames.add(w["filename"]);total+=w["bytes"]
++    need(total<=268435456 and sum(w["metadata_bytes"] for w in wheels)<=1048576,"WHEEL_TOTAL_BOUND")
++    need(all(versions.get(k)==v for k,v in DIRECT.items()),"DIRECT_LOCK_VERSION")
++    environment={**default_environment(),"extra":""}
++    rows=wheels+lock["reused_metadata"]
++    need({r["name"] for r in lock["reused_metadata"]}==set(REUSED)
++         and len(lock["reused_metadata"])==len(REUSED),"REUSED_METADATA_COUNT")
++    for row in rows:
++        rp=row["requires_python"]
++        need(rp is None or Version(environment["python_full_version"]) in SpecifierSet(rp),"REQUIRES_PYTHON")
++        need(type(row["requires_dist"]) is list,"DEPENDENCY_LIST")
++        for text in row["requires_dist"]:
++            dep=Requirement(text)
++            if dep.marker and not dep.marker.evaluate(environment):continue
++            n=canonicalize_name(dep.name)
++            need(not dep.url and not dep.extras and n in versions and Version(versions[n]) in dep.specifier,
++                 "FROZEN_DEPENDENCY_CLOSURE:"+row["name"]+":"+text)
++    return raw,lock
++
++def verify_wheelhouse(lock):
++    house=ROOT/"wheelhouse";expected={w["filename"] for w in lock["wheels"]}
++    need({p.name for p in house.iterdir()}==expected,"EXACT_WHEELHOUSE")
++    installed={}
++    for w in lock["wheels"]:
++        check();p=house/w["filename"]
++        need(not p.is_symlink() and p.is_file() and p.stat().st_size==w["bytes"],"WHEEL_FILE")
++        need(identity(p)=={"bytes":w["bytes"],"sha256":w["sha256"]},"FULL_WHEEL_SHA256")
++        with zipfile.ZipFile(p) as z:
++            meta=[x for x in z.infolist() if len(PurePosixPath(x.filename).parts)==2
++                  and PurePosixPath(x.filename).parts[0].endswith(".dist-info")
++                  and PurePosixPath(x.filename).parts[1]=="METADATA"]
++            need(len(meta)==1 and meta[0].file_size==w["metadata_bytes"]<=2097152,"WHEEL_OWN_METADATA")
++            raw=z.read(meta[0])
++        need(hashlib.sha256(raw).hexdigest()==w["metadata_sha256"],"WHEEL_METADATA_MATCHES_OBSERVATION")
++        m=email.parser.BytesParser().parsebytes(raw)
++        need(m["Name"].lower().replace("_","-").replace(".","-")==w["name"]
++             and m["Version"]==w["version"] and m.get("Requires-Python")==w["requires_python"]
++             and m.get_all("Requires-Dist",[])==w["requires_dist"],"WHEEL_DEPENDENCY_IDENTITY")
++        (EVIDENCE/(w["name"]+".METADATA.original.txt")).write_bytes(raw)
++        installed[w["name"]]={"version":w["version"],"sha256":w["sha256"],"bytes":w["bytes"],
++                              "filename":w["filename"],"metadata_sha256":w["metadata_sha256"]}
++    save("verified_wheels.json",installed)
++    return installed
+ 
+ INVENTORY = r"""
+ import hashlib, importlib.metadata as md, json, pathlib, platform, sys
+@@ -313,17 +400,22 @@
+     need(not src.is_symlink() and re.fullmatch("[0-9a-f]{64}", args.source_sha256), "SOURCE_ARGUMENT")
+     R["source"] = identity(src)
+     need(R["source"]["sha256"] == args.source_sha256 and R["source"]["bytes"] <= 32768, "SOURCE_IDENTITY")
++    lock_raw, lock = read_lock()
++    R["wheel_lock"] = {"bytes":len(lock_raw),"sha256":LOCK_SHA256}
+     R["resources_before"] = resource_state()
++    soft=resource.getrlimit(resource.RLIMIT_FSIZE)[0]
++    need(soft==resource.RLIM_INFINITY or soft>=max(w["bytes"] for w in lock["wheels"]),"WHEEL_FSIZE_ADMISSION")
+     need(ROOT.parent.resolve() == ROOT.parent and not ROOT.exists(), "FRESH_TASK_REQUIRED")
+     ROOT.mkdir(mode=0o700)
+-    for name in ("sources", "evidence", "tmp", "cache"):
++    for name in ("sources", "evidence", "tmp", "cache", "wheelhouse"):
+         (ROOT/name).mkdir(mode=0o700)
+     EVIDENCE = ROOT/"evidence"
+     source_raw = src.read_bytes()
+     need(hashlib.sha256(source_raw).hexdigest() == args.source_sha256, "SOURCE_CHANGED")
+-    (ROOT/"sources"/"prepare_environment_reuse_v4.py").write_bytes(source_raw)
++    (ROOT/"sources"/"prepare_environment_wheelhouse_v5.py").write_bytes(source_raw)
+     R["task_root"] = str(ROOT)
+     save("resource_observation.json", R["resources_before"])
++    (EVIDENCE/"wheel_lock.original.json").write_bytes(lock_raw)
+     env = {k:v for k,v in os.environ.items() if not k.startswith("PIP_")}
+     env.update(PIP_CONFIG_FILE=os.devnull, PIP_KEYRING_PROVIDER="disabled", NETRC=os.devnull,
+                TMPDIR=str(ROOT/"tmp"), XDG_CACHE_HOME=str(ROOT/"cache"),
+@@ -335,40 +427,23 @@
+     pip = [py,"-I","-B","-m","pip","--disable-pip-version-check","--no-cache-dir","--retries","0","--timeout","20"]
+     run("02_layout", [py,"-I","-B","-c",LAYOUT], 10, env)
+     layout = json.loads((EVIDENCE/"02_layout.stdout").read_bytes())
+-    reused = copy_existing(layout)
++    need(layout["pip"]==lock["pip_version"],"BOOTSTRAP_PIP_VERSION")
++    reused = copy_existing(layout, lock["reused_records"],
++                           {r["name"]:r["metadata_identity"] for r in lock["reused_metadata"]})
+     R["bootstrap_pip_version"] = layout["pip"]
+-    required = [k+"=="+v for k,v in DIRECT.items()]
+-    report = EVIDENCE/"resolution.original.json"
+-    run("03_resolve", pip+["install","--dry-run","--only-binary=:all:",
+-         "--index-url","https://pypi.org/simple","--progress-bar","off","--report",str(report)]+required, 360, env)
+-    need(report.stat().st_size <= 2097152, "RESOLUTION_REPORT_LIMIT")
+-    resolution = json.loads(report.read_bytes())
+-    installs = resolution["install"]
+-    need(isinstance(installs,list) and 1 <= len(installs) <= 64, "RESOLVED_PACKAGE_COUNT")
+-    locked, lines = {}, []
+-    for item in installs:
+-        name = item["metadata"]["name"].lower().replace("_","-").replace(".","-")
+-        version = item["metadata"]["version"]
+-        need(re.fullmatch("[a-z0-9-]+",name) and name not in locked, "RESOLVED_NAME")
+-        info = item["download_info"]
+-        u = wheel_url(info["url"], {"files.pythonhosted.org","download.pytorch.org","download-r2.pytorch.org"})
+-        sha = info["archive_info"]["hashes"]["sha256"]
+-        need(re.fullmatch("[0-9a-f]{64}",sha), "RESOLVED_SHA256")
+-        if name in DIRECT:
+-            need(version == DIRECT[name], "DIRECT_VERSION:"+name)
+-        if name == "transformers":
+-            need(sha == TF_WHEEL, "TRANSFORMERS_PUBLISHED_WHEEL")
+-        need(name not in reused, "UNEXPECTED_REUSED_PACKAGE_REINSTALL:"+name)
+-        clean_url = urlunsplit((u.scheme,u.netloc,u.path,"",""))
+-        locked[name] = {"version":version,"url":clean_url,"sha256":sha}
+-        lines.append(name+" @ "+clean_url+" --hash=sha256:"+sha)
+-    need(DIRECT.keys() <= (locked.keys() | reused.keys()), "MISSING_DIRECT_PACKAGE")
+-    lock = EVIDENCE/"resolved_requirements.lock"
+-    lock.write_text("\n".join(sorted(lines))+"\n",encoding="utf-8")
+-    save("resolved_wheels.json", locked)
+-    run("04_install", pip+["install","--no-index","--no-deps","--only-binary=:all:",
+-         "--require-hashes","--progress-bar","off","--report",str(EVIDENCE/"installation.original.json"),
+-         "-r",str(lock)], 360, env)
++    remote_lock=EVIDENCE/"remote_wheels.lock"
++    remote_lock.write_text("\n".join(w["name"]+" @ "+w["url"]+" --hash=sha256:"+w["sha256"]
++                           for w in lock["wheels"])+"\n",encoding="utf-8")
++    run("03_download",pip+["download","--no-index","--no-deps","--only-binary=:all:",
++        "--require-hashes","--progress-bar","off","--dest",str(ROOT/"wheelhouse"),
++        "-r",str(remote_lock)],360,env)
++    locked=verify_wheelhouse(lock)
++    local_lock=EVIDENCE/"local_wheels.lock"
++    local_lock.write_text("\n".join(str(ROOT/"wheelhouse"/w["filename"])+" --hash=sha256:"+w["sha256"]
++                          for w in lock["wheels"])+"\n",encoding="utf-8")
++    run("04_install",pip+["install","--no-index","--no-deps","--only-binary=:all:",
++        "--require-hashes","--progress-bar","off","--report",str(EVIDENCE/"installation.original.json"),
++        "-r",str(local_lock)],360,env)
+     run("05_pip_check", pip+["check"], 20, env)
+     inventory_source = ROOT/"sources"/"inventory_environment.py"
+     inventory_source.write_text(INVENTORY,encoding="utf-8")
+@@ -378,7 +453,8 @@
+     need(len(raw) <= 65536, "RUNTIME_LOCK_SIZE")
+     inventory = json.loads(raw)
+     need(all(inventory["packages"].get(k) == v["version"] for k,v in locked.items())
+-         and all(inventory["packages"].get(k) == v for k,v in reused.items()), "RESOLVED_INSTALLED_DIFFERENCE")
++         and all(inventory["packages"].get(k) == v for k,v in reused.items())
++         and set(inventory["packages"]) == set(locked)|set(reused)|{"pip"}, "LOCKED_INSTALLED_DIFFERENCE")
+     (EVIDENCE/"runtime_lock.json").write_bytes(raw)
+     check()
+     R.update(environment_prepared=True, runtime_lock=identity(EVIDENCE/"runtime_lock.json"),
