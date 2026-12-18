@@ -645,19 +645,23 @@ class RetirementTests(unittest.TestCase):
         tree = tool.git(self.root, "rev-parse", "main^{tree}").stdout.strip()
         unrelated = tool.git(self.root, "commit-tree", tree, "-m", "unrelated history").stdout.strip()
         tool.git(self.root, "push", "origin", f"{unrelated}:refs/heads/unrelated")
-        for skipped in (False, True):
+        for skipped, skip_analysis in ((False, False), (True, False), (False, True)):
             plan = tool.plan_retirement(
-                self.root, self.home / f"unrelated-{skipped}", skip_unmerged_previews=skipped,
+                self.root, self.home / f"unrelated-{skipped}-{skip_analysis}",
+                skip_unmerged_previews=skipped, skip_unmerged_analysis=skip_analysis,
             )
             row = next(row for row in plan["branches"] if row["branch"] == "unrelated")
             self.assertFalse(row["ancestorOfMain"])
             self.assertEqual(row["disposition"], "keep_unmerged")
             self.assertNotIn("mergePreview", row)
-            if skipped:
+            if skip_analysis:
                 self.assertNotIn("mergeBases", row)
-                self.assertEqual(row["unmergedPreviewStatus"], "skipped_by_request")
+                self.assertEqual(row["unmergedAnalysisStatus"], "skipped_by_request")
+                self.assertEqual(row["unmergedPreviewStatus"], "skipped_with_analysis")
             else:
                 self.assertEqual(row["mergeBases"], [])
+                if skipped:
+                    self.assertEqual(row["unmergedPreviewStatus"], "skipped_by_request")
 
     def test_remote_inventory_bound_still_refuses_excessive_counts(self):
         from unittest.mock import patch
@@ -809,7 +813,7 @@ class RetirementTests(unittest.TestCase):
         original_git = tool.git
 
         def no_preview_commands(root, *args, **kwargs):
-            self.assertNotIn(args[0], ("diff", "merge-tree", "merge-base"))
+            self.assertNotIn(args[0], ("diff", "merge-tree"))
             return original_git(root, *args, **kwargs)
 
         with patch.object(tool, "git", no_preview_commands):
@@ -829,7 +833,7 @@ class RetirementTests(unittest.TestCase):
             actual = dict(row)
             if not row["ancestorOfMain"]:
                 self.assertEqual(actual.pop("unmergedPreviewStatus"), "skipped_by_request")
-                for key in ("mergeBases", "changedPaths", "mergePreview", "mergePreviewClean"):
+                for key in ("changedPaths", "mergePreview", "mergePreviewClean"):
                     self.assertNotIn(key, actual)
                     expected.pop(key, None)
             self.assertEqual(actual, expected)
@@ -861,6 +865,147 @@ class RetirementTests(unittest.TestCase):
         self.assertIn({"branch": "merged", "reason": "ref_changed_or_absent"}, receipt["skipped"])
         self.assertEqual(tool.remote_heads(self.root)["merged"], before["unmerged"])
 
+    def test_skip_analysis_preserves_real_ancestry_protection_backup_and_exact_deletion(self):
+        main = tool.remote_heads(self.root)["main"]
+        tool.git(self.remote, "update-ref", "refs/heads/hia/keep", main)
+        tool.git(self.remote, "update-ref", "refs/heads/ordinary-kept", main)
+        tool.git(self.root, "switch", "-c", "ordinary-platform", "unmerged")
+        (self.root / "hia").mkdir()
+        (self.root / "hia" / "program.hepta").write_text("preserved source\n")
+        tool.git(self.root, "add", "hia")
+        tool.git(self.root, "commit", "-m", "unmerged HIA source")
+        tool.git(self.root, "push", "origin", "ordinary-platform")
+        tool.git(self.root, "switch", "main")
+        before = tool.remote_heads(self.root)
+        original_git = tool.git
+        calls = []
+
+        def recording_git(root, *args, **kwargs):
+            calls.append(args)
+            return original_git(root, *args, **kwargs)
+
+        with patch.object(tool, "git", recording_git):
+            normal = tool.plan_retirement(
+                self.root, self.out, preserve_branches=("ordinary-kept",),
+            )
+        self.assertTrue(any(args[:2] == ("merge-base", "--all") for args in calls))
+        calls.clear()
+        fast_output = self.home / "fast-backup"
+        with patch.object(tool, "git", recording_git):
+            fast = tool.plan_retirement(
+                self.root, fast_output, preserve_branches=("ordinary-kept",),
+                skip_unmerged_previews=True, skip_unmerged_analysis=True,
+            )
+        self.assertFalse(any(args[:2] == ("merge-base", "--all") for args in calls))
+        self.assertFalse(any(args[0] in ("diff", "merge-tree") for args in calls))
+        self.assertEqual(calls.count(("rev-list", main)), 1)
+        self.assertIn(("fsck", "--full", "--strict", "--no-reflogs"), calls)
+        self.assertFalse(normal["skipUnmergedAnalysis"])
+        self.assertTrue(fast["skipUnmergedAnalysis"])
+        self.assertEqual(fast["backupVerification"], normal["backupVerification"])
+        self.assertTrue(fast["backupVerified"])
+        self.assertTrue(fast["backupVerification"]["independent"])
+        self.assertEqual(fast["backupVerification"]["frozenHeadCount"], len(before))
+        diagnostics = {
+            "mergeBases", "changedPaths", "mergePreviewClean", "mergePreview",
+            "unmergedPreviewStatus", "unmergedAnalysisStatus",
+        }
+        normal_rows = {row["branch"]: row for row in normal["branches"]}
+        for row in fast["branches"]:
+            expected = normal_rows[row["branch"]]
+            self.assertEqual(
+                {key: value for key, value in row.items() if key not in diagnostics},
+                {key: value for key, value in expected.items() if key not in diagnostics},
+            )
+            if not row["ancestorOfMain"]:
+                self.assertEqual(row["unmergedAnalysisStatus"], "skipped_by_request")
+                self.assertEqual(row["unmergedPreviewStatus"], "skipped_with_analysis")
+                for key in diagnostics - {"unmergedAnalysisStatus", "unmergedPreviewStatus"}:
+                    self.assertNotIn(key, row)
+                self.assertNotEqual(row["disposition"], "eligible_merged")
+        calls.clear()
+        with patch.object(tool, "git", recording_git):
+            receipt = tool.apply_retirement(
+                self.root, fast_output, tool.sha256(fast_output / "plan.json"),
+            )
+        self.assertEqual(receipt["branchesDeleted"], ["merged"])
+        self.assertTrue(receipt["preservedHeadsUnchanged"])
+        self.assertEqual(
+            tool.remote_heads(self.root), {name: sha for name, sha in before.items() if name != "merged"},
+        )
+        self.assertEqual([args for args in calls if args[0] == "push"], [(
+            "push", "--atomic", "--porcelain",
+            f"--force-with-lease=refs/heads/merged:{before['merged']}",
+            "origin", ":refs/heads/merged",
+        )])
+
+
+    def test_skip_analysis_still_rejects_remote_movement_before_backup(self):
+        before = tool.remote_heads(self.root)
+        replacement = self.remote_commit(parent=before["unmerged"])
+        original_git = tool.git
+        inventory_reads = 0
+
+        def racing_git(root, *args, **kwargs):
+            nonlocal inventory_reads
+            if args == ("ls-remote", "--heads", "origin"):
+                inventory_reads += 1
+                if inventory_reads == 2:
+                    original_git(self.remote, "update-ref", "refs/heads/unmerged", replacement)
+            return original_git(root, *args, **kwargs)
+
+        with patch.object(tool, "git", racing_git):
+            with self.assertRaisesRegex(tool.RefSafetyError, "Remote changed before backup"):
+                tool.plan_retirement(self.root, self.out, skip_unmerged_analysis=True)
+        self.assertEqual(inventory_reads, 2)
+        self.assertFalse((self.out / "all-branches.bundle").exists())
+        self.assertFalse((self.out / "plan.json").exists())
+        self.assertEqual(tool.remote_heads(self.root), {**before, "unmerged": replacement})
+
+
+    def test_cli_skip_analysis_records_omission_and_rejects_apply_before_remote_access(self):
+        arguments = ["retirement", "plan", "--root", str(self.root),
+                     "--output", str(self.out), "--skip-unmerged-analysis"]
+        with patch.object(sys, "argv", arguments), patch.dict(os.environ, {"GITHUB_OUTPUT": ""}):
+            with redirect_stdout(io.StringIO()):
+                self.assertEqual(tool.main(), 0)
+        plan = json.loads((self.out / "plan.json").read_text())
+        self.assertTrue(plan["skipUnmergedAnalysis"])
+        self.assertFalse(plan["skipUnmergedPreviews"])
+        unmerged = next(row for row in plan["branches"] if row["branch"] == "unmerged")
+        self.assertEqual(unmerged["unmergedAnalysisStatus"], "skipped_by_request")
+        self.assertNotIn("mergeBases", unmerged)
+        before = tool.remote_heads(self.root)
+        arguments[1] = "apply"
+        arguments += ["--expected-plan-sha256", tool.sha256(self.out / "plan.json")]
+        with patch.object(sys, "argv", arguments), patch.object(tool, "validated_remote_url") as validate:
+            with self.assertRaisesRegex(tool.RefSafetyError, "--skip-unmerged-analysis is only valid"):
+                tool.main()
+        validate.assert_not_called()
+        self.assertEqual(tool.remote_heads(self.root), before)
+
+
+    def test_cli_batch_inventory_is_plan_only_and_keeps_default_diagnostics(self):
+        arguments = ["retirement", "plan", "--root", str(self.root),
+                     "--output", str(self.out), "--batch-inventory"]
+        with patch.object(sys, "argv", arguments), patch.dict(os.environ, {"GITHUB_OUTPUT": ""}):
+            with redirect_stdout(io.StringIO()):
+                self.assertEqual(tool.main(), 0)
+        plan = json.loads((self.out / "plan.json").read_text())
+        self.assertTrue(plan["batchInventory"])
+        self.assertFalse(plan["skipUnmergedAnalysis"])
+        unmerged = next(row for row in plan["branches"] if row["branch"] == "unmerged")
+        self.assertIn("mergePreview", unmerged)
+        before = tool.remote_heads(self.root)
+        arguments[1] = "apply"
+        arguments += ["--expected-plan-sha256", tool.sha256(self.out / "plan.json")]
+        with patch.object(sys, "argv", arguments), patch.object(tool, "validated_remote_url") as validate:
+            with self.assertRaisesRegex(tool.RefSafetyError, "--batch-inventory is only valid"):
+                tool.main()
+        validate.assert_not_called()
+        self.assertEqual(tool.remote_heads(self.root), before)
+
+
     def test_long_timeout_reaches_backup_and_apply_without_extending_pushes(self):
         observed = []
         original_run = subprocess.run
@@ -884,6 +1029,7 @@ class RetirementTests(unittest.TestCase):
         self.assertEqual(receipt["branchesDeleted"], ["merged"])
         for prefix, expected in (
             (["fetch", "--no-tags", "origin"], [901, 902, 902]),
+            (["rev-list", plan["main"]], [901]),
             (["bundle", "create"], [901]),
             (["bundle", "verify"], [901, 902]),
             (["-c", "fetch.fsckObjects=true", "fetch"], [901]),

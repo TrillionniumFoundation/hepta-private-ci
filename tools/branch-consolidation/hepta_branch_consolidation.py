@@ -287,6 +287,8 @@ def verify_independent_backup(
 def plan_retirement(
     root: Path, output: Path, *, preserve_branches: tuple[str, ...] = (),
     skip_unmerged_previews: bool = False,
+    skip_unmerged_analysis: bool = False,
+    batch_inventory: bool = False,
     long_git_timeout_seconds: int = DEFAULT_LONG_GIT_TIMEOUT_SECONDS,
 ) -> dict[str, Any]:
     remote_url = validated_remote_url(root)
@@ -301,7 +303,9 @@ def plan_retirement(
     if unknown:
         raise RefSafetyError(f"Preserved branches are absent from the inventory: {sorted(unknown)}")
     trees = frozen_head_trees(root, heads)
-    main_ancestors = set(git(root, "rev-list", heads["main"]).stdout.splitlines())
+    main_ancestors = set(git(
+        root, "rev-list", heads["main"], timeout_seconds=long_git_timeout_seconds,
+    ).stdout.splitlines())
     entries = root_tree_entries(root, {
         trees[sha] for name, sha in heads.items()
         if name not in preserved and "hia" not in name.casefold()
@@ -326,23 +330,25 @@ def plan_retirement(
         }
         if keep:
             row["preservationReason"] = keep
-        if not included:
+        if not included and skip_unmerged_analysis:
+            row["unmergedAnalysisStatus"] = "skipped_by_request"
+            row["unmergedPreviewStatus"] = "skipped_with_analysis"
+        elif not included:
+            bases = git(root, "merge-base", "--all", heads["main"], sha, check=False)
+            if bases.returncode not in (0, 1):
+                raise RefSafetyError("Cannot compute merge bases")
+            row["mergeBases"] = bases.stdout.splitlines()
             if skip_unmerged_previews:
                 row["unmergedPreviewStatus"] = "skipped_by_request"
-            else:
-                bases = git(root, "merge-base", "--all", heads["main"], sha, check=False)
-                if bases.returncode not in (0, 1):
-                    raise RefSafetyError("Cannot compute merge bases")
-                row["mergeBases"] = bases.stdout.splitlines()
-                if len(row["mergeBases"]) == 1:
-                    row["changedPaths"] = git(
-                        root, "diff", "--name-only", "-z", row["mergeBases"][0], sha,
-                    ).stdout.rstrip("\0").split("\0")
-                    preview = git(root, "merge-tree", "--write-tree", heads["main"], sha, check=False)
-                    if preview.returncode not in (0, 1):
-                        raise RefSafetyError("Cannot compute merge preview")
-                    row["mergePreviewClean"] = preview.returncode == 0
-                    row["mergePreview"] = preview.stdout
+            elif len(row["mergeBases"]) == 1:
+                row["changedPaths"] = git(
+                    root, "diff", "--name-only", "-z", row["mergeBases"][0], sha,
+                ).stdout.rstrip("\0").split("\0")
+                preview = git(root, "merge-tree", "--write-tree", heads["main"], sha, check=False)
+                if preview.returncode not in (0, 1):
+                    raise RefSafetyError("Cannot compute merge preview")
+                row["mergePreviewClean"] = preview.returncode == 0
+                row["mergePreview"] = preview.stdout
         rows.append(row)
     if remote_heads(root) != heads or remote_default(root) != default:
         raise RefSafetyError("Remote changed before backup; no cleanup authorized")
@@ -371,6 +377,9 @@ def plan_retirement(
         "main": heads["main"], "defaultBranch": default, "branches": rows,
         "preserveBranches": sorted(preserved),
         "skipUnmergedPreviews": skip_unmerged_previews,
+        "skipUnmergedAnalysis": skip_unmerged_analysis,
+        "batchInventory": batch_inventory,
+        "inventoryMode": "batched",
         "longGitTimeoutSeconds": long_git_timeout_seconds,
         "bundleSha256": sha256(bundle), "backupVerified": True,
         "backupVerification": backup_verification,
@@ -663,14 +672,34 @@ def main() -> int:
         "--skip-unmerged-previews", action="store_true",
         help="When planning, skip unmerged path diffs and merge-tree previews; retain all safety checks",
     )
+    parser.add_argument(
+        "--skip-unmerged-analysis", action="store_true",
+        help=(
+            "When planning, skip unmerged merge-base discovery and source previews; "
+            "retain ancestry, preservation, frozen-ref and full backup checks"
+        ),
+    )
+    parser.add_argument(
+        "--batch-inventory", action="store_true",
+        help=(
+            "Compatibility option for planning; frozen refs and complete main ancestry "
+            "are always read in batches, with all preservation, remote and backup checks"
+        ),
+    )
     args = parser.parse_args()
     if args.action != "plan" and args.skip_unmerged_previews:
         raise RefSafetyError("--skip-unmerged-previews is only valid when planning")
+    if args.action != "plan" and args.skip_unmerged_analysis:
+        raise RefSafetyError("--skip-unmerged-analysis is only valid when planning")
+    if args.action != "plan" and args.batch_inventory:
+        raise RefSafetyError("--batch-inventory is only valid when planning")
     validated_remote_url(args.root)
     if args.action == "plan":
         result = plan_retirement(
             args.root, args.output, preserve_branches=tuple(args.preserve_branch),
             skip_unmerged_previews=args.skip_unmerged_previews,
+            skip_unmerged_analysis=args.skip_unmerged_analysis,
+            batch_inventory=args.batch_inventory,
             long_git_timeout_seconds=args.long_git_timeout_seconds,
         )
         print(json.dumps({"branches": len(result["branches"]), "main": result["main"]}))

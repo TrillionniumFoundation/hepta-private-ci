@@ -82,11 +82,15 @@ that only passed verification inside the source repository must be regenerated.
 
 ## Optional unmerged previews
 
-`plan --skip-unmerged-previews` omits informational merge bases, path diffs and `merge-tree`
-previews for unmerged branches. The default still generates those previews when
-there is one merge base. The plan records `skipUnmergedPreviews` and marks each
-unmerged row `unmergedPreviewStatus: skipped_by_request` when the option is used.
-Skipped rows contain no merge-base, generated diff or merge-preview fields.
+`plan --skip-unmerged-previews` retains merge-base discovery and omits path diffs
+and `merge-tree` previews for unmerged branches. The default generates those
+previews when there is one merge base. The plan records `skipUnmergedPreviews`
+and marks each unmerged row `unmergedPreviewStatus: skipped_by_request`.
+
+`plan --skip-unmerged-analysis` also omits merge-base discovery. The plan records
+`skipUnmergedAnalysis`; unmerged rows receive
+`unmergedAnalysisStatus: skipped_by_request` and
+`unmergedPreviewStatus: skipped_with_analysis`, with no generated analysis fields.
 
 Frozen heads, ancestry eligibility, HIA and explicit
 preservation, destination checks, and independently restored full backups remain
@@ -99,9 +103,15 @@ This shortens the interval between the initial and final live-ref observations.
 The complete remote inventory and live default must still match before backup;
 concurrent changes abort planning and require a new frozen inventory.
 
+The previous `--batch-inventory` option and `batch_inventory` keyword remain
+accepted for planning. The `batchInventory` field records that compatibility
+option; `inventoryMode: batched` records the current implementation used for every
+plan. Both inventory options are rejected by `apply` before remote access.
+
 ## Long Git stages
 
-Full history fetches, bundle creation and verification, complete object enumeration,
+Full history fetches, the complete main ancestry walk, bundle creation and verification,
+complete object enumeration,
 independent restoration, and strict object checking each default to a 7,200-second
 timeout. Set `--long-git-timeout-seconds SECONDS` to a positive integer for a
 different per-command budget; the chosen value is recorded in the plan or receipt.
