@@ -70,6 +70,7 @@ fn complete_invocation_is_parsed_before_external_io() {
             capture_record_path: None,
             remember_dev_owner: false,
             final_use_authority_config: PathBuf::from("/authority.json"),
+            native_capture_config: None,
             intelligence: Some(IntelligenceCliOptions {
                 run_id: "run-1".into(),
                 expected_revision: 3,
@@ -246,4 +247,201 @@ fn native_record_options_cannot_inherit_context_or_partial_intelligence() {
             );
         }
     }
+}
+
+fn intelligence_arguments() -> Vec<String> {
+    let mut arguments = required_arguments();
+    arguments.extend(
+        [
+            "--intelligence-run-id",
+            "run-1",
+            "--intelligence-revision",
+            "3",
+            "--intelligence-context-digest",
+            "context-digest",
+            "--intelligence-envelope-digest",
+            "envelope-digest",
+        ]
+        .into_iter()
+        .map(str::to_string),
+    );
+    arguments
+}
+
+#[test]
+fn native_capture_options_require_complete_explicit_handoff() {
+    let pair = [
+        "--native-capture-config",
+        ABSOLUTE_JOURNAL_PATH,
+        "--native-capture-config-digest",
+        "capture-digest",
+    ];
+    let mut arguments = intelligence_arguments();
+    arguments.extend(pair.into_iter().map(str::to_string));
+    let Invocation::Run(options) = parse(arguments).unwrap() else {
+        panic!("explicit process capture should parse");
+    };
+    assert_eq!(
+        options.native_capture_config,
+        Some((
+            PathBuf::from(ABSOLUTE_JOURNAL_PATH),
+            "capture-digest".to_string()
+        ))
+    );
+    let mut arguments = required_arguments();
+    arguments.extend(pair.into_iter().map(str::to_string));
+    assert_eq!(
+        parse(arguments).unwrap_err().to_string(),
+        "native capture requires an absolute configuration and intelligence handoff"
+    );
+    let mut arguments = intelligence_arguments();
+    arguments.extend(
+        [
+            "--native-capture-config",
+            "relative-config",
+            "--native-capture-config-digest",
+            "capture-digest",
+        ]
+        .into_iter()
+        .map(str::to_string),
+    );
+    assert_eq!(
+        parse(arguments).unwrap_err().to_string(),
+        "native capture requires an absolute configuration and intelligence handoff"
+    );
+}
+
+#[test]
+fn native_capture_option_pairs_reject_missing_and_duplicates() {
+    for (flag, value) in [
+        ("--native-capture-config", ABSOLUTE_JOURNAL_PATH),
+        ("--native-capture-config-digest", "capture-digest"),
+    ] {
+        let mut arguments = intelligence_arguments();
+        arguments.extend([flag, value].into_iter().map(str::to_string));
+        assert_eq!(
+            parse(arguments.clone()).unwrap_err().to_string(),
+            "--native-capture-config and its digest must be supplied together"
+        );
+        arguments.extend([flag, value].into_iter().map(str::to_string));
+        assert_eq!(
+            parse(arguments).unwrap_err().to_string(),
+            format!("duplicate {flag}")
+        );
+    }
+}
+
+#[test]
+fn native_capture_cannot_inherit_plain_record_or_dev_owner_permission() {
+    for capture in [true, false] {
+        let mut arguments = intelligence_arguments();
+        arguments.extend(
+            [
+                "--native-capture-config",
+                ABSOLUTE_JOURNAL_PATH,
+                "--native-capture-config-digest",
+                "capture-digest",
+            ]
+            .into_iter()
+            .map(str::to_string),
+        );
+        if capture {
+            arguments.extend(
+                ["--capture-native-turn-record", ABSOLUTE_JOURNAL_PATH]
+                    .into_iter()
+                    .map(str::to_string),
+            );
+        } else {
+            arguments.push("--remember-native-turn-with-dev-owner".to_string());
+        }
+        assert_eq!(
+            parse(arguments).unwrap_err().to_string(),
+            "native record export or persistence cannot inherit context or intelligence permission"
+        );
+    }
+}
+
+#[test]
+fn capture_decision_parses_both_operations_without_native_run_arguments() {
+    use codex_hepta_infer_worker_host::NativeCaptureDecisionOperationV1;
+    for (operation, expected) in [
+        ("admit", NativeCaptureDecisionOperationV1::Admit),
+        ("history", NativeCaptureDecisionOperationV1::History),
+    ] {
+        let Invocation::Decision(options) = parse(
+            [
+                "capture-decision",
+                "--operation",
+                operation,
+                "--config",
+                ABSOLUTE_JOURNAL_PATH,
+                "--config-digest",
+                "original-digest",
+            ]
+            .into_iter()
+            .map(str::to_string),
+        )
+        .unwrap() else {
+            panic!("decision operation must remain separate from model dispatch");
+        };
+        assert_eq!(options.operation, expected);
+        assert_eq!(options.config, PathBuf::from(ABSOLUTE_JOURNAL_PATH));
+        assert_eq!(options.digest, "original-digest");
+    }
+}
+
+#[test]
+fn capture_decision_rejects_partial_duplicate_relative_or_unknown_arguments() {
+    let complete = [
+        "capture-decision",
+        "--operation",
+        "history",
+        "--config",
+        ABSOLUTE_JOURNAL_PATH,
+        "--config-digest",
+        "original-digest",
+    ];
+    for flag in ["--operation", "--config", "--config-digest"] {
+        let mut arguments: Vec<String> = complete.into_iter().map(str::to_string).collect();
+        let position = arguments.iter().position(|value| value == flag).unwrap();
+        arguments.drain(position..position + 2);
+        assert_eq!(
+            parse(arguments).unwrap_err().to_string(),
+            format!("capture-decision {flag} is required")
+        );
+        let mut arguments: Vec<String> = complete.into_iter().map(str::to_string).collect();
+        arguments.extend([flag.to_string(), complete[position + 1].to_string()]);
+        assert_eq!(
+            parse(arguments).unwrap_err().to_string(),
+            format!("capture-decision unknown or duplicate argument: {flag}")
+        );
+    }
+    let mut arguments: Vec<String> = complete.into_iter().map(str::to_string).collect();
+    arguments[4] = "relative-config".to_string();
+    assert_eq!(
+        parse(arguments).unwrap_err().to_string(),
+        "capture-decision config must be absolute"
+    );
+    let mut arguments: Vec<String> = complete.into_iter().map(str::to_string).collect();
+    arguments[2] = "retry".to_string();
+    assert_eq!(
+        parse(arguments).unwrap_err().to_string(),
+        "capture-decision operation must be admit or history"
+    );
+    let mut arguments: Vec<String> = complete.into_iter().map(str::to_string).collect();
+    arguments.extend(["--profile".to_string(), "native-app-server".to_string()]);
+    assert_eq!(
+        parse(arguments).unwrap_err().to_string(),
+        "capture-decision unknown or duplicate argument: --profile"
+    );
+    assert_eq!(
+        parse(
+            ["capture-decision", "--operation"]
+                .into_iter()
+                .map(str::to_string)
+        )
+        .unwrap_err()
+        .to_string(),
+        "capture-decision missing argument value"
+    );
 }

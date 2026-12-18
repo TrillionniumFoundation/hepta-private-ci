@@ -80,6 +80,9 @@ pub use recovery::CognitiveRecoveryRequirement;
 pub use recovery::RecoveredCognitiveReadOnly;
 pub(crate) use recovery::capture as capture_recovery_anchor;
 
+#[path = "cognitive_existing.rs"]
+mod existing;
+
 const COGNITIVE_DB_FILENAME: &str = "cognitive_1.sqlite3";
 const COGNITIVE_ACTIVE_DB_POINTER: &str = ".cognitive-active-v1";
 const COGNITIVE_STORE_LOCK_FILENAME: &str = ".cognitive-store.lock";

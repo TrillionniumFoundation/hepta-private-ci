@@ -38,8 +38,17 @@ use super::observer_wire::NativeObserverResponseV1;
 
 /// Existing trusted runtime/source/Decision plus a concrete protected Observer
 /// endpoint. No configuration field supplies a private key or new trust root.
+#[path = "native_terminal_capture_endpoint.rs"]
+mod endpoint;
+#[path = "native_terminal_capture_config.rs"]
+mod process_config;
+#[path = "native_terminal_capture_output.rs"]
+mod process_output;
+use endpoint::CaptureEndpointV1;
+use endpoint::PreparedCaptureV1;
+
 pub struct NativeDurableTerminalLearningV1 {
-    runtime: SharedTerminalRuntimeHandleV1,
+    runtime: CaptureEndpointV1,
     policy_id: Sha256Digest,
     decision: NativeTerminalDecisionV1,
     observer: UnixNativeTerminalObserverV1,
@@ -58,7 +67,7 @@ impl NativeDurableTerminalLearningV1 {
             return Err("durable capture timeout must be positive and at most 30 seconds".into());
         }
         Ok(Self {
-            runtime,
+            runtime: CaptureEndpointV1::Local(runtime),
             policy_id,
             decision,
             observer,
@@ -136,13 +145,11 @@ impl NativeDurableTerminalLearningV1 {
             }
         }
         let signed = signed_response(&record, &self.observer)?;
-        let history = self
-            .runtime
-            .call(SharedTerminalRuntimeRequestV1::HistoricalOutcome {
-                predecessor: record.request.expected_predecessor.parse()?,
-                outcome: Box::new(signed.outcome),
-                evidence: Box::new(signed.outcome_evidence),
-            });
+        let history = self.runtime.historical(
+            record.request.ledger_binding_digest.parse()?,
+            record.request.expected_predecessor.parse()?,
+            signed,
+        );
         let reply = tokio::select! {
             biased;
             _ = cancellation.cancelled() => return Ok(stored(&record, "historical receipt query cancelled")),
@@ -239,6 +246,14 @@ impl AppServerModelDriver {
         cancellation: &CancellationToken,
     ) -> Result<NativeDurableLearningRunOutputV1> {
         let request_id = request.admission.request_id.clone();
+        let preflight = match learning {
+            Some(learning) => {
+                learning
+                    .process_preflight(self, control, &request, cancellation)
+                    .await?
+            }
+            None => None,
+        };
         let intelligence = request.intelligence;
         let output = self
             .run_intelligence(
@@ -277,20 +292,17 @@ impl AppServerModelDriver {
             Err(error) => no_attempt(error.to_string()),
             Ok(observation) => {
                 let deadline = Instant::now() + learning.timeout;
-                let call =
-                    learning
-                        .runtime
-                        .call(SharedTerminalRuntimeRequestV1::PrepareNativeTerminal {
-                            policy_id: learning.policy_id.clone(),
-                            observation: Box::new(observation),
-                            decision: Box::new(learning.decision.clone()),
-                        });
+                let call = learning.runtime.prepare(
+                    learning.policy_id.clone(),
+                    learning.decision.clone(),
+                    observation,
+                    preflight,
+                );
                 let prepared = tokio::select! {
                     biased;
                     _ = cancellation.cancelled() => Err("capture cancelled before request journal".into()),
                     result = timeout_at(deadline, call) => match result {
-                        Ok(Ok(SharedTerminalRuntimeReplyV1::NativeTerminalPrepared(value))) => Ok(value),
-                        Ok(Ok(_)) => Err("unexpected capture preparation reply".into()),
+                        Ok(Ok(value)) => Ok(value),
                         Ok(Err(error)) => Err(error.to_string()),
                         Err(_) => Err("capture preparation timed out".into()),
                     },
@@ -321,7 +333,7 @@ async fn capture_prepared(
     request_id: &str,
     output: &NativeRunOutput,
     learning: &NativeDurableTerminalLearningV1,
-    prepared: Box<PreparedNativeTerminalCaptureV1>,
+    prepared: PreparedCaptureV1,
     deadline: Instant,
     cancellation: &CancellationToken,
 ) -> NativeDurableCaptureV1 {
@@ -397,12 +409,7 @@ async fn capture_prepared(
     if cancellation.is_cancelled() || Instant::now() >= deadline {
         return stored(&record, "capture cancelled after storing signed intent");
     }
-    let commit = learning
-        .runtime
-        .call(SharedTerminalRuntimeRequestV1::CommitNativeTerminal {
-            prepared,
-            signed: Box::new(signed),
-        });
+    let commit = learning.runtime.commit(prepared, signed);
     let reply = tokio::select! {
         biased;
         _ = cancellation.cancelled() => return stored(&record, "append reply cancelled; query exact history"),
