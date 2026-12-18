@@ -1,0 +1,44 @@
+{
+  "schema": "current-complete-heldout-input-and-source-payload-measurement-v1",
+  "scientific_inputs_bytes": 2158526,
+  "source_and_declared_draft_files": 22,
+  "variants": {
+    "full_mirror": {
+      "tar_bytes": 2334720,
+      "xz_bytes": 534348,
+      "base85_utf8_bytes": 667935,
+      "base64_utf8_bytes": 712464,
+      "gzip9_bytes": 563101,
+      "sha256": "f055801cc3731410373d0e0d329d725792a382c1f83f925a257d9a97bfef0352",
+      "complete_original_checkpoints": 4,
+      "scientific_inputs_recoverable": 24
+    },
+    "deterministic_mirror_rebuild": {
+      "tar_bytes": 2211840,
+      "xz_bytes": 410952,
+      "base85_utf8_bytes": 513690,
+      "base64_utf8_bytes": 547936,
+      "gzip9_bytes": 440876,
+      "sha256": "f1651a0d221eae3eddd12a95865c9614dfedee5b2828d679bb14738250a632be",
+      "complete_original_checkpoints": 4,
+      "scientific_inputs_recoverable": 24
+    }
+  },
+  "derived_reconstruction": {
+    "schema": "exact-derived-input-reconstruction-v1",
+    "derived_path": "inputs/known_sha256.bin",
+    "source_path": "inputs/known_signatures.jsonl",
+    "algorithm": "for each JSONL string in exact source order, SHA256(UTF8(string)).digest(); concatenate all3824 full32-byte digests",
+    "source_sha256": "bcc0afab09b142642dda3e06bf5fbb7432a920f42ec6162e5fb0c91e3b9baa3a",
+    "bytes": 122368,
+    "sha256": "d4daae0703b340847efafdab44702c89ea4fbaccbfd50da3a2c3f1a678e03247",
+    "count": 3824
+  },
+  "source_cap_utf8_bytes": 262144,
+  "final_numeric_profile_final_protocol_and_bootstrap_not_yet_included": true,
+  "not_a_final_source_fit_claim": true,
+  "wall_seconds": 1.7913061301223934,
+  "Actor": 0,
+  "DP": 0,
+  "entropy": 0
+}
