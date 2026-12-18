@@ -1,23 +1,25 @@
 # NDU 多模态输出组合：当前状态
 
-更新于 2026-12-18 19:44 UTC；沿用既有文件名。此前状态保留于 [312fbbe 之后的完整快照](continuation_20261217/status_archive/CURRENT_STATUS_BEFORE_20261218_1000_ZH.md)。[研究报告](continuation_20261217/NDU_MULTIMODAL_RESEARCH_DECISIONS_ZH.md)给出控制形式、训练分工、原件与适用范围。
+更新于 2026-12-18 20:18 UTC；沿用既有文件名。此前状态保留于 [312fbbe 之后的完整快照](continuation_20261217/status_archive/CURRENT_STATUS_BEFORE_20261218_1000_ZH.md)。[研究报告](continuation_20261217/NDU_MULTIMODAL_RESEARCH_DECISIONS_ZH.md)给出控制形式、训练分工、原件与适用范围。
 
-## 2026-12-18 19:44 UTC：当前实际进展
+## 2026-12-18 20:18 UTC：当前实际进展
 
 | 范围 | 已完成 | 尚待完成 |
 | --- | --- | --- |
-| 根目标与数值 | 固定根风险、联合经验模型、严格CE区间及六组真实Rust owner/model/target接收；52a8584保存原64/64测试和358成员 | 自然总体误差、完整critic、tilted weights误差及通用NDU credit |
-| 训练与推理 | 038aa1a发布完整bytes反馈、STOP/费用、73叶/1024质量与Q32接受的条件等价证明；f64093a/61f6dcd发布模态专属初值V2、827123参数及独审 | 在线执行器、自然bank、父资源监督与首次实际四臂训练；静态源码不算训练结果 |
-| NDU生产校验 | f3b3d4a修复无效权重在Pareto单候选/abstain与owner入口跳过校验；5 Rust文件+116/−10、2新测试，ROOT126项原像/补丁核对 | 固定f3b3完整hepta-ndu test→fix→fmt门准备中，尚无通过结果 |
-| 环境归档 | V5失败/V6成功两ZIP全部52分页接收，96成员CRC/大小/SHA核完；保存报告含578条检查，控制台计数579另列 | 完整ZIP的Git发布待本地读取恢复；环境成功不等于模型已加载 |
-| 固定前缀 | 正常prefix succeeded0，10前缀1077242946 B原盘全读；15小原件/274027 B及6运输原件收齐，ROOT另115项正文核对 | assembler须重读payload；快照不是持续不可变保证 |
-| 模型传输 | 阶段1–3及5均16/16成功；阶段4为15/16完整，e052正确206后超时，failed2和残件保留 | 阶段6已正常启动；e052独立8MiB恢复、15全文件SHA/Git及首12 forward待验 |
-| 自然输入 | 原EPIC GET已failed1，完整81小原件保存；3完整+6部分的9前缀553064179 B已复核；16participant/8train/8eval不变 | 后续固定区段、16全视频MD5、PTS/音轨、clean/damaged和64真实encoder forward |
-| 旧工程实际失败 | 9843b06保存完整两ZIP：owner288pass/27fail，cache200pass/1fail；两者1200秒超时，fix/fmt未开始；cache6新增测试真实pass | 完整门仍失败；缺CLI/长tmp与未分类wiremock分别保留 |
-| 新工程门 | b8ed08e私有Terminal V2门50367523849；7c6aef7固定f6缓存V3门50373299389，均已观察queued | 同源真实CLI、短私有tmp、完整crate/test/fix/fmt及原件；旧run不取消/改写 |
-| 主干覆盖 | main430f的30全文源481172 B/12872行入账；另12全文源144037 B/4244行形成NDU审计及真实修复 | 清点与指定全文阅读不等于全仓每行已审；并发main/HIA变化须固定来源 |
+| 根目标与数值 | 固定根风险、联合经验模型、严格CE区间、六组真实Rust owner/model/target；原64/64数值测试和358成员归档保留 | 自然总体误差、完整critic、tilted weights误差及通用NDU credit |
+| 训练与推理 | 038aa1a条件等价证明；typed V2为827123参数；d790c92发布同一codec/law在线执行器全5源码、peer和ROOT43项身份核 | 自然bank、实际训练checkpoint与在线执行；静态代码不等于自然质量改善 |
+| NDU生产校验 | f3b3d4a已修复单候选/abstain/owner入口无效权重；18b1d64完整hepta-ndu test→fix→fmt门，ROOT205项原文核 | run50376429517仍queued；2新测试未验收 |
+| 环境归档 | V5失败/V6成功ZIP原52页/96成员核完，原ROOT578条报告已存Git | 主执行器更换丢失本地ZIP，正按同版本正常只读重收；未重装环境 |
+| 固定前缀 | 正常prefix成功，10前缀1077242946 B原盘全读；15小原件274027 B及6运输原件收齐，ROOT115项正文核 | assembler须重读payload；快照不等于持续不可变保证 |
+| 模型传输 | 阶段1–3、5–8成功；phase4保留failed2与15完整块；独立e052新8MiB成功，13原件320315 B及ROOT101项核齐 | phase8的92324748 B/16块已成功；phase9已启动；全15资产组装与完整SHA/Git验收 |
+| 完整组装 | 20a8a1e发布V2全564行、peer、ROOT72项双向差分与身份核；源已正常create-only放置 | 等全1..9真实原件后运行；原e052失败和新成功分别保留 |
+| 首12 encoder | 原341行worker/256行receiver已全文审；worker/API/runtime lock已实际写入并file_info核SHA | 等全15模型组装成功，正常H以600秒/12GiB/CPU100监督；尚无forward结果 |
+| 自然输入 | 原EPIC失败81原件和9前缀553064179 B保留；P新assembly.v2入口与peer完成，4科学依赖原字不变 | phase10–20、全16视频MD5、P/E实际资源及64forward；尚无自然bank |
+| 旧工程失败 | 9843b06完整owner/cache失败ZIP；0147658完整private V1 295成员，ROOT1177项核 | private V1编译中1200秒超时，无JUnit/用例计数；失败不算新增功能通过 |
+| 新工程门 | Terminal V2 50367523849、cache V3 50373299389、NDU配置50376429517均真实queued | 同源完整构建/test/fix/fmt；未取消旧run或自动重放 |
+| 固定主干审计 | main430f的30全文源及另12全文源有精确账本；NDU修复已落地；账本currentness缺口正核实 | 指定全文阅读不等于全仓每行已审；ledger修复及回归待完成 |
 
-原模型stream/重叠range失败、unknown/future-launch fence及Colab/Kaggle限制保留。新传输使用已审固定plan和正常hepta-runtime独立请求；阶段4残件不计完整覆盖，后续不同区段不改写其失败。下面带日期段落保留历史含义，最新证据以实际原件报告为准。
+旧stream、重叠range、unknown/future-launch fence与Colab/Kaggle实际限制保留。8MiB恢复不改写phase4失败，分片完成不代替完整文件。下面日期段落保留历史含义，最新证据以实际原件为准。
 
 ## 研究判断
 

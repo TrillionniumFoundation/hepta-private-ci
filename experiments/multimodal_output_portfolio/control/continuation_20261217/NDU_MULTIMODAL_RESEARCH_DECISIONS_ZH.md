@@ -1,6 +1,6 @@
 # NDU 多模态 output portfolio：研究判断与实现决策
 
-本页连接仓库审计、条件推导与实际实验。最新新增固定根η/风险状态、有限双滤波/DPP、样本partition更新的真实首跑、HIA三操作核与真实二进制/SMT、main009f十二文件审阅和V4 cache实现；最新范围见第15节；第11–14节保留各自时点的历史状态。全部失败、负结果、未知执行与来源范围保留。当前状态见 [CURRENT_STATUS](../CURRENT_STATUS_20261214_ZH.md)，关闭条件见 [BLOCKER_ACCEPTANCE](BLOCKER_ACCEPTANCE_ZH.md)。
+本页连接仓库审计、条件推导与实际实验。最新新增固定根η/风险状态、有限双滤波/DPP、样本partition更新的真实首跑、HIA三操作核与真实二进制/SMT、main009f十二文件审阅和V4 cache实现；最新范围见第16节；第11–15节保留各自时点的历史状态。全部失败、负结果、未知执行与来源范围保留。当前状态见 [CURRENT_STATUS](../CURRENT_STATUS_20261214_ZH.md)，关闭条件见 [BLOCKER_ACCEPTANCE](BLOCKER_ACCEPTANCE_ZH.md)。
 
 ## 1. 判断
 
@@ -469,3 +469,34 @@ V5/V6完整归档已经52正常binary页接收、96成员CRC/大小/SHA核验，
 新Terminal门50367523849和缓存V3门50373299389已真实queued。新合同先在固定原workspace构建真实codex，核binary全字身份与版本，使用独占短tmp，再跑完整crate/test/fix/fmt；原JUnit/错误/patch保留。90分钟job、79分钟step、4500秒共享command窗依据实际18–20分钟冷编译，不改写原失败、不承诺新门必成功。格式后源码未重测的边界继续明确。
 
 main430f的30源481172 B/12872行及新增12源按精确账本保全，不把它们说成全仓每行已审。自然总体收益、通用CellUpdate、全局共享参数求解与完整HIA神经执行仍需要各自证明、实现和实验。
+
+## 16. 2026-12-18 20:18 UTC：单路径代码、实际恢复与工程接收
+
+### 16.1 在线执行已形成完整依赖闭包
+
+[d790c92](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/d790c921820f2159f2a92381e8def1abbab408ef)保存在线core191行、runner266行及全部5源码依赖；ROOT全文阅读协议/peer并实际纯数据核43项字节身份。
+恢复同一827123参数checkpoint后，完整输入准入才一次取2 bytes，按原动作桶/私有符号解释10位；STOP不消费未来分支位。实际decode bytes反馈，target/ID/未来随机位不进入actor。
+4+d头/codec执行及费用10/64、15/64、19/64与73叶语义一致；全部4+d payload保留，最终四模态引用已有文件。单次熵API不证明IID，均匀性仍是外部条件。
+256KiB在线输出须从训练96MiB内预留；实际checkpoint/bank/父监督及在线结果仍缺，没有将实现当科学改进。
+
+### 16.2 实际输入缺口逐个修复
+
+[4f87576](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/4f87576faf6ea0bf1d7e1226b4f6dd52c12ed7e1)保存phase6成功和唯一e052恢复。独立新目录取得完整8388608 B、HTTP206与盘SHA；23.270074 wall秒/0.525893 CPU秒；原7MiB未读/未复用，phase4仍failed/2。
+13小原件320315 B通过ROOT101项长度/SHA/Git、原H正文和四页plan重建；8MiB payload仍在desktop，不能称已传回本地重新验过。
+phase7真实16/16成功；phase8真实12个206加4个200完整文件共92324748 B成功，phase9已启动；全15资产最终校验仍待完成。[20a8a1e](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/20a8a1efeec1d0823407284d172cbdb4bf9e887d)assembler V2只替换e052来源，不改变coverage，保留失败链。
+首12原worker与receiver均已全文审：前者直接科学worker，后者事后七角色纯数据收件；不是Python父监督。worker可保持原字，逐15资产再次核API完整身份，由正常H提供600秒/12GiB/CPU100外层监督。
+worker/API/runtime lock已实际写入并file_info核完整SHA，仍待模型组装实际成功后绑定新RUN；尚无forward。
+自然P显式接受assembly.v2完整16视频/173块，四个科学依赖原字不变。P/E的singleton affinity不是CPUQuota能代替，正准备最小同PID收紧与exec接线，保留原remaining和输出界。
+
+### 16.3 第三个完整失败和后续门
+
+[0147658](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/0147658bf38e02fe747fdab2737d2edf2aad6d7c)保存private V1 run50354880829完整1295958 B ZIP/295成员/5008359原字节，ROOT1177项独立纯数据核通过。
+原test命令1200.516011秒超时、exit143且group_absent；stderr仍在编译，没有Finished/Starting/Summary/JUnit。用例计数未知，不把其他run的socket/CLI症状移入本次；fix/fmt未启动。
+64源pins1067611 B在source/before/final逐字相等；test_source_unchanged=false是未达到成功赋值位置，不表示这批原字节改变。没有取消或重跑。
+Terminal V2、cache V3及NDU配置完整门分别50367523849、50373299389、50376429517，实际查询均queued。新NDU门已发布18b1d64，不再是准备中，也尚未通过。
+V5/V6原578检查报告仍完整存Git；主执行器更换丢失本地ZIP后，正按原版本正常只读重收，没有重跑安装或实验。
+
+### 16.4 研究与全仓审计仍需的证据
+
+初值、受控forward、递归NDU和同一在线law的实现已推进；下一项科学验收取决于真实自然bank与完整新law更新，不由排队状态、同维embedding、静态peer或哈希替代。
+固定主干dataset与独立witness当前性缺口正核实。已有Cell journal的未知派发/成本缺测HOLD机制也已全文确认，不能笼统说仓库缺少所有失败保守机制。

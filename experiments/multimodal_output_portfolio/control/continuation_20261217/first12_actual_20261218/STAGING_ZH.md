@@ -1,0 +1,22 @@
+# 首次十二次四模态 forward：实际源放置与待绑定输入
+
+ROOT完整读原worker addcc972aa8efa5e0e042fc5db1e13fa235c9ec8（341行/21234 B）及receiver4e324229f513c450ab3955ce1758d02b857802cb（256行/15078 B）。
+worker直接执行固定12次CPU前向；receiver事后读取七角色原件并作数值/身份核对。两者不是Python父监督，worker的540秒alarm也不代替正常H外层约束。
+
+## 正常实际放置
+
+同一独立目录/home/qian-qi/HeptaRuntimeTasks/ndu-first12-encoder-20261218-v1，三文件由normal text_editor create-only创建，随后normal file_info完整哈希。
+worker.py为21234 B/SHA46569018a9ccdcddcc55a42dfec2b4060d452852fddf550470738f67d47af500，原文件字节未改。
+model_api.original.json为6684 B/SHAb3b4a48986789f62fd96c7318e324c26409473c512776d7c19dc0624a2c5378b，固定15资产及revision f9972ac22e696a105c482202646979e33e4b5a1e。
+runtime_lock.original.json为2971 B/SHAd42873ef856eb4d4d3f338895f590e834944a0db43547caa62407efc1078f623；其解释器是V6已准备环境，完整39-package清单和10 transformers源码针未变。
+创建原文及file_info原文分别保存；来源文件未来仍由worker和receiver核查，不把本次观察视作不可变lease。
+
+## 派发前剩余输入
+
+须先完整取得assembler V2实际normal H成功、receipt和15全文件身份；当前没有已接受的model目录。
+随后ROOT在新RUN_BOUND内绑定上述真实目录、assembly source/receipt/正常终态、环境准备原件、固定API/runtime/source以及唯一process request。
+保持原worker/API/runtime内容，以正常process_start直跑V6解释器；外层600秒、12GiB MemoryMax、CPU100%、nice5；内层540秒科学窗口与30秒原件出版保持。
+8GiB MemAvailable只是实际观察，不是内存预留；本任务不能套用训练父的1GiB合同。
+最初12次为四模态base/control/reverse repeat，8个真实合成媒体；不是16自然participant/64forward bank，也不代表语义质量、generation或portfolio验收。
+没有包装worker stdout或新增隐含子进程；之后receiver仍按原七角色与真实H完整stdout/stderr接线。所有失败或不完整产物保留。
+截至这份放置记录，没有执行模型或采样、没有forward结果；本目录不存在可冒充执行回执的计划文件。
