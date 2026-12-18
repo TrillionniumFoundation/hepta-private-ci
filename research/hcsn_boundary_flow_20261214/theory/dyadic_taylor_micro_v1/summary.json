@@ -1,0 +1,77 @@
+{
+  "schema": "hcsn-dyadic-four-branch-defect-micro-v1",
+  "complete": true,
+  "pass": true,
+  "records": [
+    {
+      "name": "negative_core",
+      "pass": true,
+      "complete": true,
+      "seconds": 1.523139863002143,
+      "cpu_seconds": 1.519087432,
+      "sha256": "06381fe53344e1a25f0433ccdbdc25014991b69f5b494ff8c386687d4f9b8495",
+      "path": "negative_core.json"
+    },
+    {
+      "name": "negative_confinement",
+      "pass": true,
+      "complete": true,
+      "seconds": 1.727100268999493,
+      "cpu_seconds": 1.7213917650000001,
+      "sha256": "20725fc654d035b09601e37fe1848b4ae85aa601b5a41f037e4f3b9b713def45",
+      "path": "negative_confinement.json"
+    },
+    {
+      "name": "positive_confinement",
+      "pass": true,
+      "complete": true,
+      "seconds": 8.902493038000102,
+      "cpu_seconds": 8.882298747,
+      "sha256": "4d4dc8373b355dc8eddd11167e951b2d0d7652ad4e866bf835972f8780796c9a",
+      "path": "positive_confinement.json"
+    },
+    {
+      "name": "positive_core",
+      "pass": true,
+      "complete": true,
+      "seconds": 7.964906920999056,
+      "cpu_seconds": 7.945164197999999,
+      "sha256": "0c59749d9e6e0752f53d619e318fdf4506d819f05c57e44fce117c97d93abd7d",
+      "path": "positive_core.json"
+    }
+  ],
+  "backend_qualification_pass": true,
+  "runtime": {
+    "python": "3.12.16",
+    "backend": "pure Python exact-integer directed intervals",
+    "endpoint_fraction_bits": 384,
+    "coefficient_fraction_bits": 384,
+    "Arb_imported": false,
+    "location": "local scratch, separate from official speech host"
+  },
+  "fatal": null,
+  "protocol_sha256": "cec6012a8139f44b08d9866b8d694c5390e1692ebe1fb1452075c853a13058f5",
+  "source_sha256": {
+    "reference/liquidity_field_table_v1.json": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8",
+    "learning/independent_review.py": "8037559744198f351e277189eaf824d44d674650060cea62773e638fb14de443",
+    "theory/arb_taylor_micro.py": "ca569ab8b4fc19a1a77cf19832330c11cb9115bce37988bb6de6c5f5662634ed",
+    "theory/freeze_arb_taylor_micro.py": "8ad0d003051a5541c89c7d7c01b1cb39d480cec28da213cff5f997db25d23965",
+    "theory/causal_spiking_v1/autonomous_far_large.json": "f110a9a9b30b6a49c505bd15dabc77626810d0a2f6080b1c3b96ee70739973c9",
+    "theory/causal_seam_bounds.py": "b9349f8a8d9136dc873c555a786d7d1045eb4227383f33381f85e1fc1be22faf",
+    "theory/causal_seam_bounds_v1.json": "5e20ae364cb1cf0cf11b3ebe3f0286401f792c5cd573491d00b6b90ca9355082",
+    "theory/causal_return_bounds_protocol_v1.json": "0204cbeda0f19ed946f968c82fe8e96877cd3ecb6ee70a4b8c3034ecc80e5107",
+    "theory/causal_return_bounds_v1.json": "c82c8e6c5e19d3794fed6357ca0f40199399ea51fbd063b1f4feffb60916a2b5",
+    "theory/dyadic_interval_series.py": "d8623a634c91174b16f478c2793aaa52d2f2d2a38c04f87583e29d327aa795d9",
+    "theory/dyadic_taylor_micro.py": "d83c0b8826b75e6bffdc3914e41eec0b9301db396bea35fed1c3c480d1c5322a",
+    "theory/freeze_dyadic_taylor_micro.py": "0b3acec7d31c619e0d513060383fa0f0740b63c25c757fb9c6823c97fd9c3cb1",
+    "theory/arb_taylor_micro_protocol_v1.json": "42f2dfffcbbc8fe7325263a823f4a622d876889fee6d073fcce0e384b34862f0"
+  },
+  "seconds": 20.150154795999697,
+  "cpu_seconds": 20.09902117,
+  "training_executed": false,
+  "full_return_map_computed": false,
+  "whole_cycle_integrated": false,
+  "periodic_orbit_existence_proven": false,
+  "scope": "Separate integer-backend implementation of the same four predeclared short paths/residual test; not the pending Arb experiment. No full orbit, seam localization, center correction, matrix propagation or periodic-orbit conclusion.",
+  "backend_qualification_sha256": "635de94e8ed9974e5d011158c45499da3d05cd56757eed8f16b0f48692082f41"
+}
