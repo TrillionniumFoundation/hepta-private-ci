@@ -1,0 +1,92 @@
+{
+  "automatic_retry": false,
+  "cleanup_seconds": 2,
+  "commands": [
+    {
+      "argv": [
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/venv/bin/python",
+        "-I",
+        "-B",
+        "-m",
+        "pip",
+        "--isolated",
+        "--require-virtualenv",
+        "--disable-pip-version-check",
+        "--no-input",
+        "--keyring-provider",
+        "disabled",
+        "--retries",
+        "0",
+        "--timeout",
+        "20",
+        "--cache-dir",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/dependencies_resolution_v2/pip_cache",
+        "download",
+        "--require-hashes",
+        "--no-deps",
+        "--only-binary=:all:",
+        "--no-index",
+        "--dest",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/dependencies_install_v2/wheelhouse",
+        "-r",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/dependencies_install_v2/requirements_desktop.lock"
+      ],
+      "cleanup_deadline_met": true,
+      "cleanup_seconds": 3.905082121491432e-05,
+      "elapsed_seconds": 8.741732012014836,
+      "group_absent": true,
+      "label": "download",
+      "observed_task_bytes": 793180713,
+      "pid": 31963,
+      "returncode": 0,
+      "started": true,
+      "stderr_bytes": 0,
+      "stdout_bytes": 6254
+    }
+  ],
+  "complete": false,
+  "declared_wall_seconds": 600,
+  "elapsed_seconds": 8.914932747371495,
+  "error": "Traceback (most recent call last):\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-followup-20261217-v1/dependency_install_v2.py\", line 126, in main\n    raise ValueError(\"One bounded actual wheel METADATA\")\nValueError: One bounded actual wheel METADATA\n",
+  "host": {
+    "address_space_limit_modified": false,
+    "affinity": [
+      0
+    ],
+    "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a286ad6db7-774e-3c1d.service\n",
+    "cpu_max": [
+      "100000",
+      "100000"
+    ],
+    "memory_max": "4294967296",
+    "nice": 15,
+    "rlimit_as": [
+      -1,
+      -1
+    ],
+    "rlimit_fsize": [
+      -1,
+      -1
+    ]
+  },
+  "import_verifier": {
+    "bytes": 4188,
+    "git_blob": "5d7ca4866f073b20fa74d50dfa6b3f47a8ddbe85",
+    "sha256": "e725591f643a262db65db15fd57b0653f13dbd1be142716cf3dc86e930d39104"
+  },
+  "model_forwards": 0,
+  "parent_peak_rss_bytes": 24625152,
+  "process_cpu_seconds": 1.094374446,
+  "runtime": {
+    "bytes": 8864,
+    "git_blob": "67b78e9bdd7324b669fcddb787302b5ef1af2e93",
+    "sha256": "b8584781a91e088e9f882a6a57f2368afb590d3dfcae205d79699b8fcd80bc5c"
+  },
+  "schema": "muni-desktop-dependency-install-v2",
+  "science_launches": 0,
+  "source": {
+    "bytes": 10208,
+    "git_blob": "d62315b13147fbf50a64c209bf0c1f656bcf6de2",
+    "sha256": "5d93e6b91398df303077ad747eb5a37a1e6a5c87b77924ff5acfe280366faa92"
+  }
+}
