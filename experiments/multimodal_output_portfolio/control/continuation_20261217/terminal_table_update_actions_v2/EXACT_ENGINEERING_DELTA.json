@@ -1,0 +1,162 @@
+{
+  "schema": "hepta.terminal-table-update.actions.v2.exact-text-delta",
+  "previous_helper": "f004129a8b99afd5eaf2db4756a3f0481f1fc0fb",
+  "previous_workflow": "5865a34a4ae89552e0b9fb49d3fb5d19018c8f0d",
+  "helper": [
+    {
+      "before": "\"\"\"One fixed terminal-table owner source test -> scoped fix -> format.\"\"\"",
+      "after": "\"\"\"Fixed-source codex build -> owner tests -> scoped fix -> format.\"\"\"",
+      "occurrences": 1
+    },
+    {
+      "before": "subprocess, sys, time",
+      "after": "subprocess, sys, tempfile, time",
+      "occurrences": 1
+    },
+    {
+      "before": "terminal_table_update_actions_v1",
+      "after": "terminal_table_update_actions_v2",
+      "occurrences": 1
+    },
+    {
+      "before": ".github/workflows/ndu-terminal-table-update-engineering.yml",
+      "after": ".github/workflows/ndu-terminal-table-update-engineering-v2.yml",
+      "occurrences": 1
+    },
+    {
+      "before": "LIMITS = {\"command_deadline\": 2040, \"test\": 1200, \"fix\": 600, \"fmt\": 120, \"short\": 30, \"cleanup\": 2, \"final_capture\": 90}",
+      "after": "LIMITS = {\"command_deadline\": 4500, \"build_codex\": 1800, \"test\": 1800, \"fix\": 600, \"fmt\": 120, \"short\": 30, \"cleanup\": 2, \"final_capture\": 90}",
+      "occurrences": 1
+    },
+    {
+      "before": "PIN_COUNT = 64",
+      "after": "PIN_COUNT = 68",
+      "occurrences": 1
+    },
+    {
+      "before": "    for name in (\"logs\", \"source\", \"engineering\", \"stages\", \"work\", \"work/target\", \"work/cargo_home\", \"work/tmp\"):",
+      "after": "    for name in (\"logs\", \"source\", \"engineering\", \"stages\", \"work\", \"work/target\", \"work/cargo_home\"):",
+      "occurrences": 1
+    },
+    {
+      "before": "\"schema\": \"hepta.terminal-table-update.actions.v1\"",
+      "after": "\"schema\": \"hepta.terminal-table-update.actions.v2\"",
+      "occurrences": 1
+    },
+    {
+      "before": "\"tests_passed\": False, \"test_source_unchanged\": False, \"fix_exit_zero\": False, \"fmt_exit_zero\": False,",
+      "after": "\"codex_build_passed\": False, \"codex_binary_unchanged\": False, \"tests_passed\": False, \"test_source_unchanged\": False, \"fix_exit_zero\": False, \"fmt_exit_zero\": False,",
+      "occurrences": 1
+    },
+    {
+      "before": "for n in (\"just_test\", \"just_fix\", \"just_fmt\")",
+      "after": "for n in (\"build_codex\", \"just_test\", \"just_fix\", \"just_fmt\")",
+      "occurrences": 1
+    },
+    {
+      "before": "\"hepta.terminal-table-update.actions.run.v1\"",
+      "after": "\"hepta.terminal-table-update.actions.run.v2\"",
+      "occurrences": 1
+    },
+    {
+      "before": "\"NEXTEST_USER_CONFIG_FILE\", \"CLIPPY_CONF_DIR\", \"CLIPPY_ARGS\"",
+      "after": "\"NEXTEST_USER_CONFIG_FILE\", \"CLIPPY_CONF_DIR\", \"CLIPPY_ARGS\", \"CARGO_BIN_EXE_codex\", \"CODEX_RELEASE_SOURCE_SHA\", \"CODEX_BUILD_SOURCE_DIRTY\"",
+      "occurrences": 1
+    },
+    {
+      "before": "TMPDIR=str(out / \"work/tmp\"),",
+      "after": "TMPDIR=str(short_tmp), TMP=str(short_tmp), TEMP=str(short_tmp),",
+      "occurrences": 1
+    },
+    {
+      "before": "\".cargo\", \"codex-rs\", \"docs/modules\", \"scripts\"",
+      "after": "\".cargo\", \"codex-rs\", \"docs\", \"scripts\"",
+      "occurrences": 2
+    },
+    {
+      "before": "(\"tests_passed\", \"test_source_unchanged\", \"fix_exit_zero\", \"fmt_exit_zero\", \"final_capture_complete\", \"allowed_fix_scope\", \"numeric_observations_retained\")",
+      "after": "(\"codex_build_passed\", \"codex_binary_unchanged\", \"tests_passed\", \"test_source_unchanged\", \"fix_exit_zero\", \"fmt_exit_zero\", \"final_capture_complete\", \"allowed_fix_scope\", \"numeric_observations_retained\")",
+      "occurrences": 1
+    },
+    {
+      "before": "\n\ndef owned(name):",
+      "after": "\ndef binary_identity(path, cutoff):\n    need(path.is_file() and not path.is_symlink() and os.access(path, os.X_OK), \"actual regular executable codex binary\")\n    before = path.stat()\n    sha256 = hashlib.sha256()\n    blob = hashlib.sha1(b\"blob \" + str(before.st_size).encode() + b\"\\0\")\n    size = 0\n    with path.open(\"rb\") as stream:\n        while block := stream.read(256 * 1024):\n            need(time.monotonic() < cutoff, \"binary identity observation deadline\")\n            size += len(block); sha256.update(block); blob.update(block)\n    after = path.stat()\n    need(size == before.st_size and (before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns)\n         == (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns), \"binary unchanged during full-byte identity read\")\n    return {\"bytes\": size, \"sha256\": sha256.hexdigest(), \"git_blob\": blob.hexdigest()}\n\n\ndef owned(name):",
+      "occurrences": 1
+    },
+    {
+      "before": "        env.update(RUSTUP_TOOLCHAIN=",
+      "after": "        short_tmp = Path(tempfile.mkdtemp(prefix=\"ht-\", dir=\"/tmp\"))\n        temporary_stat = short_tmp.stat()\n        need(short_tmp.parent == Path(\"/tmp\") and not short_tmp.is_symlink() and len(os.fsencode(short_tmp)) <= 24\n             and temporary_stat.st_uid == os.getuid() and temporary_stat.st_mode & 0o077 == 0, \"short exclusive private test temporary root\")\n        report[\"temporary_directory\"] = {\"path\": str(short_tmp), \"uid\": temporary_stat.st_uid, \"mode\": oct(temporary_stat.st_mode & 0o777),\n                                         \"scope\": \"create-only private test TMPDIR; contents not archived; retained for CI job lifetime\"}\n        env.update(RUSTUP_TOOLCHAIN=",
+      "occurrences": 1
+    },
+    {
+      "before": "        need(snapshot(\"before_test\")[\"worktree_clean\"], \"clean fixed source before tests\")",
+      "after": "        need(snapshot(\"before_build\")[\"worktree_clean\"], \"clean fixed source before binary build\")\n        run(\"build_codex\", [tools[\"cargo\"], \"build\", \"--locked\", \"-p\", \"codex-cli\", \"--bin\", \"codex\"], source / \"codex-rs\", LIMITS[\"build_codex\"])\n        codex = out / \"work/target/debug/codex\"\n        report[\"codex_binary\"] = {\"path\": str(codex), \"before_test\": binary_identity(codex, deadline),\n                                  \"source_commit\": SOURCE, \"source_tree\": TREE, \"build_label\": \"build_codex\",\n                                  \"embedded_release_identity\": \"ordinary unbound build; source linkage is the actual pinned checkout and command\"}\n        report[\"codex_build_passed\"] = True\n        env[\"CARGO_BIN_EXE_codex\"] = str(codex)\n        report[\"environment\"][\"CARGO_BIN_EXE_codex\"] = str(codex)\n        need(snapshot(\"before_test\")[\"worktree_clean\"], \"binary build preserved clean fixed source before tests\")",
+      "occurrences": 1
+    },
+    {
+      "before": "        junit = source / \"codex-rs/target/nextest/local/junit.xml\"",
+      "after": "        if \"codex_binary\" in report and not unsafe_group:\n            try:\n                report[\"codex_binary\"][\"final\"] = binary_identity(Path(report[\"codex_binary\"][\"path\"]), capture_deadline)\n                report[\"codex_binary_unchanged\"] = report[\"codex_binary\"][\"final\"] == report[\"codex_binary\"][\"before_test\"]\n            except BaseException as exc:\n                report[\"codex_binary_final_observation_error\"] = repr(exc)\n        junit = source / \"codex-rs/target/nextest/local/junit.xml\"",
+      "occurrences": 1
+    },
+    {
+      "before": "        report[\"codex_build_passed\"] = True",
+      "after": "        report[\"codex_binary\"][\"reported_version\"] = text(run(\"codex_version\", [str(codex), \"--version\"], source, LIMITS[\"short\"]))\n        need(0 < len(report[\"codex_binary\"][\"reported_version\"]) <= 4096, \"observed CLI version output\")\n        report[\"codex_build_passed\"] = True",
+      "occurrences": 1
+    },
+    {
+      "before": "        short_tmp = Path(tempfile.mkdtemp(prefix=\"ht-\", dir=\"/tmp\"))",
+      "after": "        need(not any(k in env for k in (\"CARGO_BIN_EXE_codex\", \"CODEX_RELEASE_SOURCE_SHA\", \"CODEX_BUILD_SOURCE_DIRTY\",\n                                       \"RUNFILES_MANIFEST_ONLY\", \"RUNFILES_DIR\", \"RUNFILES_MANIFEST_FILE\")), \"no inherited binary or Bazel runfiles binding\")\n        short_tmp = Path(tempfile.mkdtemp(prefix=\"ht-\", dir=\"/tmp\"))",
+      "occurrences": 1
+    }
+  ],
+  "workflow": [
+    {
+      "before": "name: NDU private terminal table update test fix and format",
+      "after": "name: NDU private terminal table fixed CLI test fix and format v2",
+      "occurrences": 1
+    },
+    {
+      "before": "terminal_table_update_actions_v1",
+      "after": "terminal_table_update_actions_v2",
+      "occurrences": 3
+    },
+    {
+      "before": "group: ndu-terminal-table-update-engineering-20261218-v1",
+      "after": "group: ndu-terminal-table-update-engineering-20261218-v2",
+      "occurrences": 1
+    },
+    {
+      "before": "timeout-minutes: 45",
+      "after": "timeout-minutes: 90",
+      "occurrences": 1
+    },
+    {
+      "before": "timeout-minutes: 36",
+      "after": "timeout-minutes: 79",
+      "occurrences": 1
+    },
+    {
+      "before": "            docs/modules\n",
+      "after": "            docs\n",
+      "occurrences": 1
+    },
+    {
+      "before": "Run Bellman and native owner tests then scoped fix and format",
+      "after": "Build the fixed CLI and run owner tests then scoped fix and format",
+      "occurrences": 1
+    },
+    {
+      "before": "ndu-terminal-table-update-engineering",
+      "after": "ndu-terminal-table-update-engineering-v2",
+      "occurrences": 5
+    },
+    {
+      "before": "group: ndu-terminal-table-update-engineering-v2-20261218-v2",
+      "after": "group: ndu-terminal-table-update-engineering-20261218-v2",
+      "occurrences": 1
+    }
+  ],
+  "helper_inverse_exact": true,
+  "workflow_inverse_exact": true,
+  "candidate_ast_import_or_execution": false
+}

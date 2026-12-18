@@ -1,0 +1,102 @@
+{
+  "schema": "hepta.terminal-table-update.actions.delivery.v2",
+  "status": "READY_FOR_ROOT_SINGLE_NEW_ENGINEERING_EVENT_AFTER_REVIEW",
+  "publication_directory": "experiments/multimodal_output_portfolio/control/continuation_20261217/terminal_table_update_actions_v2",
+  "source_commit": "8c4bc467385f24206fce64d2c05f9e4b4758f16b",
+  "source_tree": "14ce29df470d5c07352d0cdb875ffe1744d0fd5b",
+  "format_base": "2bc2d45fb1d138c76a51160e2e8d8b911242f66b",
+  "source_base_distance": 14,
+  "selected_source_pin_count": 68,
+  "selected_source_pin_bytes": 1087588,
+  "changed_rust": 26,
+  "pinned_source_not_mutated": true,
+  "old_runs_preserved": [
+    50333844087,
+    50335953407,
+    50354880829
+  ],
+  "old_queued_run_cancellation_not_performed": true,
+  "independent_peer": {
+    "git_blob": "3fbbbb91e9e05bd6efe8cac8625b3c2f2250695a",
+    "sha256": "73dbeeeb666cb2d0559c9d08f348c30d913e7dca744de7f990841e1f1aba6b22",
+    "status": "PASS_STATIC_WITH_ACTUAL_ENGINEERING_EXECUTION_REQUIRED",
+    "full_peer_read_by_author": true
+  },
+  "limits": {
+    "job_minutes": 90,
+    "gate_step_minutes": 79,
+    "command_window_seconds": 4500,
+    "build_codex_seconds": 1800,
+    "test_seconds": 1800,
+    "fix_seconds": 600,
+    "fmt_seconds": 120,
+    "short_seconds": 30,
+    "cleanup_seconds": 2,
+    "final_capture_seconds": 90,
+    "CARGO_BUILD_JOBS": 1,
+    "NEXTEST_TEST_THREADS": 1,
+    "RUST_TEST_THREADS": 1,
+    "physical_memory_or_aggregate_CPU_limit_claimed": false
+  },
+  "nonmechanical_lines": 683,
+  "entries": [
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/terminal_table_update_actions_v2/run_terminal_table_update_ci.py",
+      "bytes": 30625,
+      "sha256": "5d8b8d4f040f6438005b1cc7d27d00989e6897a392b3e992e4b1dede3ca5fa33",
+      "git_blob": "4465495754912bb02e97d955691465f0600c58b6",
+      "lines": 421
+    },
+    {
+      "path": ".github/workflows/ndu-terminal-table-update-engineering-v2.yml",
+      "bytes": 4741,
+      "sha256": "55008e1f2e96c7497fcbdaea06e1fb52d7b8fcc9624b4660000c799c91a60be9",
+      "git_blob": "effe7f0f4e00f0afb3732b0f427280df1867e559",
+      "lines": 114
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/terminal_table_update_actions_v2/RUN_ACTIONS.json",
+      "bytes": 21941,
+      "sha256": "4c351af752483ac7da9c0587e2d0801220ec79c690ed0308a99bf8e16915a5cc",
+      "git_blob": "1c585622367e103bdf8d948a1ebd194a09355ae3",
+      "lines": 532
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/terminal_table_update_actions_v2/PROTOCOL_ZH.md",
+      "bytes": 7042,
+      "sha256": "61bb7dc3c22b18f6b2583ca4275f5a0f1b332130956bad7d462c1959ef77a4c9",
+      "git_blob": "b0de06229a2815edf508bf47e892271176c3c0dd",
+      "lines": 81
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/terminal_table_update_actions_v2/EXACT_ENGINEERING_DELTA.json",
+      "bytes": 9886,
+      "sha256": "a28c37af3cf0967f016899828912d5d36f6f8e3a335996cd18b131072592c96e",
+      "git_blob": "31505b6a93c5aa8e3d90f216e0f1bd925f53a5fa",
+      "lines": 162
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/terminal_table_update_actions_v2/INDEPENDENT_PEER_ZH.md",
+      "bytes": 5187,
+      "sha256": "73dbeeeb666cb2d0559c9d08f348c30d913e7dca744de7f990841e1f1aba6b22",
+      "git_blob": "3fbbbb91e9e05bd6efe8cac8625b3c2f2250695a",
+      "lines": 67
+    }
+  ],
+  "candidate_ast_import_compile_test_fmt_H_or_refs": false,
+  "only_actual_local_runs": "stdlib pure-data parsing of previously completed CI original ZIPs, independent from this candidate",
+  "local_directory": "/dev/shm/hepta-ndu-repo-audit-publication/terminal_table_update_actions_v2",
+  "original_failure_zip_blobs": {
+    "owner": "23900943cae6af27b3086990c0ce92044c989cca",
+    "cache": "467954673b17494d8959e0a5f6f11ad9cb6d0455"
+  },
+  "guardrails": [
+    "Only this new RUN path triggers the new workflow; old workflows/RUN files remain unchanged.",
+    "Build CLI from this exact checkout and target; retain real cost, original logs, full binary identity and version.",
+    "mkdtemp creates one private short /tmp directory; no shared fixed path or reuse.",
+    "Original tests include failures; no filtered tests, added retries or post-format test run.",
+    "postprocessed_content_tested remains false; actual gate success requires all original stages and outputs.",
+    "The 4500s command timer is not a hard timer for every Python operation; platform79min/90min bounds remain explicit.",
+    "ROOT is the sole publisher and executor."
+  ]
+}
