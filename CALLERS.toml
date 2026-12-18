@@ -164,8 +164,8 @@ id = "final_use_open_state_with_issuer_keys"
 symbol = "FinalUseAuthority::open_state_dir_with_issuer_keys"
 definition_path = "codex-rs/hepta-contracts/src/final_use.rs"
 definition_markers = ["pub fn open_state_dir_with_issuer_keys(", "pin_issuer_keys(issuer_keys)?", "Store::open_key_ring_exact", "frontier_store.load(&signer_id)", "AntiRollbackViolation"]
-product_callers = ["codex-rs/hepta-agentd/src/production_authority.rs"]
-caller_markers = ["AgentdFinalUseHostInputs", "self.issuer_keys", "self.revocations", "self.clock", "self.frontier_store"]
+product_callers = ["codex-rs/hepta-agentd/src/production_authority.rs", "codex-rs/hepta-agentd/src/root_production_inputs.rs"]
+caller_markers = ["FinalUseAuthority::open_state_dir_with_issuer_keys("]
 
 [[boundary]]
 id = "final_use_claim"
@@ -264,10 +264,10 @@ caller_markers = []
 [[boundary]]
 id = "final_use_revocation_update"
 symbol = "FinalUseAuthority::update_revocations"
-call_pattern = "authority\\s*\\.\\s*update_revocations\\s*\\("
+receiver_type = "FinalUseAuthority"
 definition_path = "codex-rs/hepta-contracts/src/final_use.rs"
 definition_markers = ["pub fn update_revocations", "StaleRevocationHead", "store.persist"]
-product_callers = ["codex-rs/hepta-agentd/src/automation_effect_host.rs", "codex-rs/hepta-contracts/src/final_use_control.rs", "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs"]
+product_callers = ["codex-rs/hepta-agentd/src/automation_effect_host.rs", "codex-rs/hepta-agentd/src/root_authority_session_feed.rs", "codex-rs/hepta-contracts/src/final_use_control.rs", "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs"]
 caller_markers = ["update_revocations"]
 
 [[boundary]]
@@ -613,5 +613,21 @@ forbidden = ["AllowVerifier", "permit_all", "CognitiveStore::open("]
 
 [[protected_file]]
 path = "codex-rs/hepta-memory/src/production_cognitive_entry.rs"
-required = ["BoundCognitiveDispatch", ".require_compatible(", "CognitiveSourceWriteTransaction::begin(&self.store)", "operation_claims::require_entered_transaction(", ".require_dispatch_entry_transaction(", "FinalUseAuthority::claim(authority, signed, binding)", "FinalUseAuthority::with_verified_use_async(", "self.effect_entry_live_check(entered)", ".settle(result.commit)", "pending.take()", ".settle(false)"]
+required = ["BoundCognitiveDispatch", ".require_compatible(", "CognitiveSourceWriteTransaction::begin(&self.store)", "operation_claims::require_entered_transaction(", ".require_dispatch_entry_transaction(", "FinalUseAuthority::claim(authority, signed, binding)", "FinalUseAuthority::with_verified_use_async(", "self.effect_entry_live_check(entered)", ".settle(result.commit)", "pending.take()", ".settle(/*commit*/ false)"]
 forbidden = ["AllowVerifier", "permit_all", "FinalUseAuthority::open_state_dir"]
+
+# Keep the original embedding inputs and the sealed Root bootstrap independently pinned.
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/production_authority.rs"
+required = ["AgentdFinalUseHostInputs", "self.issuer_keys", "self.revocations", "self.clock", "self.frontier_store", "FinalUseAuthority::open_state_dir_with_issuer_keys("]
+forbidden = ["SystemAuthorityClock", "FileAuthorityFrontierStoreV1", "AllowVerifier", "permit_all"]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/root_production_inputs.rs"
+required = ["RootProductionWriterDescriptor", "writer.retain_for(expected)?", "authority_host_bootstrap_seal::validate_sealed(&file, length)?", "root_bootstrap_validation::verify_process(&registration, uid, gid)?", "AgentdRootAuthoritySession::connect_retaining_writer(", "session.revocations().map_err(protocol)? != bundle.revocations", "let key = FinalUseIssuerTrustKey::from(bundle.issuer_key.clone());", "let revocations: FinalUseRevocations = bundle.revocations.clone();", "let clock = session.clock();", "consumer_custody::open_before(writer_file, end,", "RootFinalUseFrontierClient::from_stream_until(", "frontier.load(&consumer.owner_id).map_err(protocol)? != consumer.frontier", "FinalUseAuthority::open_state_dir_with_issuer_keys(", ".activate_final_use_owners(vec![device.clone(), notes.clone()])", "require_original_consumer_session(&session, &bundle, expected, end)?"]
+forbidden = ["SystemAuthorityClock", "FileAuthorityFrontierStoreV1", "FinalUseAuthority::open_state_dir("]
+
+[[protected_file]]
+path = "codex-rs/hepta-agentd/src/root_authority_session_feed.rs"
+required = ["consumers: Vec<FinalUseAuthority>", "let _writer_file = self.writer_file;", "FinalUseAuthority::update_revocations(&owner, head.clone())", "live.proof.matches_observation(&observation)", "live.cache.begin_update();", "live.cache.accept(observation, started, ended)", "synchronize_consumers(consumers, head, started, writer_file)", "live.cache.end_update();", "writer_file: Arc::clone(writer_file)", "tokio::task::spawn_blocking(move || job.run())", "MAX_AGE_NS"]
+forbidden = ["FinalUseAuthority::open_state_dir", "FinalUseAuthority::open_state_dir_with_issuer_keys"]

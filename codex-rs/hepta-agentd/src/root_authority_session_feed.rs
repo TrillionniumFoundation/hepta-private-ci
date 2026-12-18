@@ -32,8 +32,7 @@ impl ConsumerSyncJob {
                 .map_err(|_| AgentdRootAuthorityError::Unavailable)?
                 != head
             {
-                owner
-                    .update_revocations(head.clone())
+                FinalUseAuthority::update_revocations(&owner, head.clone())
                     .map_err(|_| AgentdRootAuthorityError::Unavailable)?;
             }
             if owner
