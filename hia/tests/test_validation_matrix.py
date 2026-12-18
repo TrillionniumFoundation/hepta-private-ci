@@ -326,6 +326,33 @@ class MatrixTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.admit()
 
+    def test_cli_transport_keeps_two_roots_and_rejects_extra_missing_or_mixed_summary(self):
+        self.save()
+        support = self.paths[0].parent / "process-support"
+        support.mkdir()
+        (support / "receipt.json").write_text('{"scope":"physical process records"}')
+        arguments = ["validation_matrix.py", "--repo", str(self.repo), "--reports", str(self.root),
+                     "--expected-revision", self.source["revision"], "--job-result", "success"]
+        with patch.object(sys, "argv", arguments), \
+             patch.object(validate, "manifest", return_value=self.data), \
+             patch("builtins.print") as printed:
+            matrix.main()
+            self.assertEqual(json.loads(printed.call_args.args[0])["status"], "passed")
+            extra = support / "summary.json"
+            extra.write_text(self.paths[0].read_text())
+            with self.assertRaises(ValueError):
+                matrix.main()
+            extra.unlink()
+            missing = self.paths[1].with_name("owner-receipt.json")
+            self.paths[1].rename(missing)
+            with self.assertRaises(ValueError):
+                matrix.main()
+            missing.rename(self.paths[1])
+            self.summaries[1]["input_identity"]["source"]["revision"] = "d" * 40
+            self.save()
+            with self.assertRaises(ValueError):
+                matrix.main()
+
 
 if __name__ == "__main__":
     unittest.main()

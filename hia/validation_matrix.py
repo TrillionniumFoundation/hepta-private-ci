@@ -7,6 +7,7 @@ import re
 
 import app_server_test_support as app_support
 import agentd_fixture_policy as agentd
+import agentd_test_support
 import crash_fixture_policy as fixtures
 import exec_server_version_support as exec_support
 
@@ -80,7 +81,9 @@ def plan(data, mode, compiler_prepared, native_archive=False, native_elf_naming=
                           prefix + "-offline-plan", prefix + "-offline-coverage"]
                 for profile in agentd.PROFILES:
                     name = prefix + "-" + profile
-                    names += [name + "-selection", name + "-configuration-admission"]
+                    names += [name + suffix for suffix in
+                              ("-selection", "-configuration-admission", "-support-build",
+                               "-support-freeze", "-runtime-binding", "-support-posthash")]
                     cases[name] = {"package": package, "mode": selected, "profile": profile}
             elif package == exec_support.PACKAGE:
                 names += [prefix + suffix for suffix in
@@ -196,6 +199,10 @@ def check_evidence(repo, root, summary):
                 selected = fixtures.admit_inventory(repo, inventory)
             result = validate.junit_result(xml, log, selected)
             if package == agentd.PACKAGE:
+                agentd_test_support.replay_support(
+                    root, name, selected, stages[name + "-support-freeze"]["result"],
+                    stages[name + "-support-posthash"]["result"],
+                    root / "logs" / (name + "-support-build.stdout"))
                 agentd_results[mode][owner["profile"]] = result
         require(result["tests"] == recorded["tests"], "JUnit count differs from stage receipt: " + name)
         if package == fixtures.app_server_fixture_policy.PACKAGE:

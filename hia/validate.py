@@ -29,6 +29,7 @@ import xml.etree.ElementTree as ET
 
 
 import agentd_fixture_policy
+import agentd_test_support
 import app_server_fixture_policy
 import app_server_test_support
 import artifact_fixture_policy
@@ -362,6 +363,8 @@ def agentd_owner_tests(run, repo, native, config, environment, dependencies, jun
         selection = planned["result"]["profiles"][profile]
         admitted = run.stage(name + "-configuration-admission", depends=(planned,),
             check=configuration_admission)
+        profile_environment, profile_dependencies, support_state = agentd_test_support.prepare_profile(
+            run, repo, native, profile, environment, (planned, admitted), cli, selection)
         if junit.exists():
             shutil.copyfile(junit, run.output / "reports" / f"{name}-previous.xml")
             junit.unlink()
@@ -371,7 +374,9 @@ def agentd_owner_tests(run, repo, native, config, environment, dependencies, jun
             configuration_admission(item)
             return junit_result(saved, Path(item["stderr"]), current)
         results[profile] = run.stage(name, owner_command(policy.PACKAGE, native, config, selection),
-            cwd=repo / "codex-rs", env=environment, check=result, depends=(planned, admitted))
+            cwd=repo / "codex-rs", env=profile_environment, check=result, depends=profile_dependencies)
+        agentd_test_support.finish_profile(
+            run, name, profile_environment, support_state, results[profile])
     run.stage(prefix + "-offline-coverage", depends=tuple(results.values()),
         check=lambda _: policy.admit_coverage(repo, planned["result"],
                             {profile: item["result"] for profile, item in results.items()}))
