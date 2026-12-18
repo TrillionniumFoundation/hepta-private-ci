@@ -1,0 +1,371 @@
+{
+  "schema": "hepta-observable-finish-control-data-contract-v1",
+  "status": "design_only_no_new_model_run_no_policy_fit_no_generalization_claim",
+  "document": "OBSERVABLE_FINISH_CONTROL_ZH.md",
+  "source_bindings": {
+    "prefix_commit": "764dce2d039e41249d0b403cb08f64d840a6a2de",
+    "terminal_commit": "5a5f5233ede3fd57b75df5cc5a190e46d9804f19",
+    "flow_git_blob": "1a159225ca2c8322f024a24d00e5d55afc52e662",
+    "quality_contract_git_blob": "3483f8f79bc9b66949f51962c85ebb1925ed2df7",
+    "image_metadata_git_blob": "38ab722bfa3531142a2feee3e753cdbdd3582685",
+    "finish_archive_sha256": "8b32290a174f4800b7bc436cb152d8197e9a2214adfe7dac8c6ec959521317a2",
+    "prefix_archive_sha256": "59cbbde5704301c34c62e7b6b447912e20e20cf9cdb57c8d8e941e68f4f591d8",
+    "old_inputs_sha256": "0a6de5147e43c50a3f347b55cb8060e096d3a5b979b2a498e8136c2027d533be",
+    "old_noises_sha256": "3b7244ad127dc18abecd9a535934b29f381c757d6e909a5d12b1180ee2e55928",
+    "old_outputs_sha256": "a39b7070922800b53f3abd8434d623e5bda7eb5f156d87b9f084013250380531"
+  },
+  "control_unit": {
+    "images_per_batch": 8,
+    "actor_actions_per_batch": 1,
+    "context_shape": [
+      8,
+      1,
+      768
+    ],
+    "state_shape": [
+      8,
+      1,
+      768
+    ],
+    "terminal_shape": [
+      8,
+      768
+    ],
+    "state_dtype": "float32",
+    "current_route": "cpu",
+    "batch_nfe_per_cfg_velocity": 2,
+    "sample_nfe_per_batch_nfe": 8,
+    "per_row_independent_stopping_qualified": false,
+    "current_data": "12 cohorts share the same eight content identities; cyclic conditions link them."
+  },
+  "decision_view": {
+    "schema_version": 1,
+    "required_fields": [
+      "model_time",
+      "state",
+      "context",
+      "remaining_batch_nfe",
+      "spent_batch_nfe",
+      "legal_action_mask",
+      "past_observations",
+      "task_requirements"
+    ],
+    "optional_fields": [
+      "predeclared_state_statistics",
+      "past_state_increment_statistics",
+      "paid_numeric_observations"
+    ],
+    "strict_unknown_field_rejection": true,
+    "history_rule": "No future state, terminal output or quality may be exposed before the corresponding action.",
+    "feature_scaler_rule": "Fit only on development/training groups; freeze before selection/validation evaluation.",
+    "coordinate_rule": "Context and output state are not assumed to share a metric merely because both have width768.",
+    "paid_numeric_observation_rule": "Record source state/time, actual entered/completed calls and observation availability time; no free velocity probes.",
+    "sufficient_state_claim": false
+  },
+  "actor_forbidden_fields": [
+    "target_standardized",
+    "standardized_target",
+    "raw_clip_features",
+    "quality_target",
+    "future_terminal_output",
+    "future_quality",
+    "best_step",
+    "best_action",
+    "image_name",
+    "content_hash",
+    "source_path",
+    "cohort_id",
+    "flow_seed",
+    "posterior_seed",
+    "matched_or_cyclic_label",
+    "future_state",
+    "evaluation_row"
+  ],
+  "evaluation_view": {
+    "access": "scorer and supervised training loss only; never the online actor input",
+    "required_fields": [
+      "opaque_join_key",
+      "source_content_group",
+      "standardized_target",
+      "raw_clip_target",
+      "generated_endpoint",
+      "quality_metrics",
+      "actual_cost",
+      "completion_status"
+    ],
+    "retain_metrics": [
+      "standardized_mse",
+      "raw_target_cosine",
+      "target_rank",
+      "recall_at_1",
+      "recall_at_3",
+      "reciprocal_rank"
+    ],
+    "optional_new_bounded_quality": "mean_i[1/(1+MSE_i)]",
+    "bounded_quality_status": "new preference candidate; not equivalent to old MSE/cosine and not adopted as universal NDU",
+    "failures": "Keep all attempted paths and actual entered work; freeze any failure-return convention before science."
+  },
+  "audit_manifest": {
+    "fields": [
+      "opaque_join_key",
+      "source_commit",
+      "model_weight_hashes",
+      "precision",
+      "raw_content_hash",
+      "decoded_content_hash",
+      "content_group",
+      "split",
+      "condition_target_dependency_edges",
+      "input_hashes",
+      "action_history",
+      "state_hashes",
+      "ledger_id",
+      "output_hash",
+      "timings",
+      "failures"
+    ],
+    "actor_receives_opaque_join_key": false,
+    "historical_costs_batch_nfe": {
+      "natural36": 792,
+      "shared_prefix": 600,
+      "finish_added": 72,
+      "prefix_plus_finish_acquisition": 672
+    },
+    "historical_costs_exclude": [
+      "encoder",
+      "CLIP",
+      "full_media_decoder",
+      "service_overhead"
+    ],
+    "identities_are_not_generalization_evidence": true
+  },
+  "old_catalog_replay": {
+    "scope": "frozen25-grid states only; exact finite empirical mixture for a fixed observation-adapted policy",
+    "nodes": [
+      0,
+      1,
+      7,
+      25
+    ],
+    "terminal_total_batch_nfe": [
+      2,
+      4,
+      16,
+      50
+    ],
+    "terminal_additional_batch_nfe": [
+      2,
+      2,
+      2,
+      0
+    ],
+    "continue_cost": "2*(next_k-current_k)",
+    "reserve": "2 if next_k<25 else0",
+    "mandatory_stop": "last node or continuation fails the work+reserve mask",
+    "policy_probability": "P_ij=prod_l<j(1-p_il)*p_ij",
+    "eta_positive_objective": "-log(sum_i w_i sum_j P_ij exp[-eta(q_ij-lambda W_j)])/eta",
+    "eta_zero_objective": "sum_i w_i sum_j P_ij(q_ij-lambda W_j)",
+    "new_generator_calls": 0,
+    "complete_counterfactual_support_for_changed_dt": false,
+    "label_lookup_best_action_is_deployable": false,
+    "status": "development-catalog evaluation even if fitted policy improves this catalogue"
+  },
+  "new_action_graph": {
+    "state": "observable history plus one persistent budget owner",
+    "action_fields": [
+      "next_model_time",
+      "method",
+      "terminal_flag"
+    ],
+    "methods": [
+      "euler",
+      "heun"
+    ],
+    "clock_set": "budget-independent frozen union of official float32 uniform1/7/8/25 grids; any refinements predeclared",
+    "clock_rules": [
+      "strictly increasing",
+      "next_model_time<=1",
+      "terminal iff next_model_time==1",
+      "no zero-time loop"
+    ],
+    "costs_without_cross_action_cache": [
+      {
+        "method": "euler",
+        "terminal": false,
+        "new_batch_nfe": 2,
+        "required_remaining_nfe": 4
+      },
+      {
+        "method": "heun",
+        "terminal": false,
+        "new_batch_nfe": 4,
+        "required_remaining_nfe": 6
+      },
+      {
+        "method": "euler",
+        "terminal": true,
+        "new_batch_nfe": 2,
+        "required_remaining_nfe": 2
+      },
+      {
+        "method": "heun",
+        "terminal": true,
+        "new_batch_nfe": 4,
+        "required_remaining_nfe": 4
+      }
+    ],
+    "already_at_endpoint_delivery_cost": 0,
+    "cache_enabled": false,
+    "local_error_is_quality_reward": false,
+    "rejected_step_refund": false,
+    "checkpoint_restore_refund": false,
+    "heun_second_slope_valid_at_accepted_heun_state": false,
+    "live_methods_already_qualified": "legacy Euler FINISH only; new graph still requires qualification"
+  },
+  "equal_cost_baselines": [
+    {
+      "budget": 14,
+      "method": "complete uniform7 Euler",
+      "actual_batch_nfe": 14
+    },
+    {
+      "budget": 16,
+      "method": "complete uniform8 Euler",
+      "actual_batch_nfe": 16
+    },
+    {
+      "budget": 16,
+      "method": "prefix7 on25grid then Euler FINISH",
+      "actual_batch_nfe": 16
+    },
+    {
+      "budget": 16,
+      "method": "complete uniform4 Heun",
+      "actual_batch_nfe": 16
+    },
+    {
+      "budget": 50,
+      "method": "complete uniform25 Euler",
+      "actual_batch_nfe": 50
+    }
+  ],
+  "first_objective_profile": {
+    "physical_budget": "decoder batch NFE",
+    "delta": 0,
+    "wallclock_discount_admitted": false,
+    "reason": "legacy prefix artifacts lack per-segment latency jointly recorded with each action",
+    "constant_eta_exponential_moment_critic": "M=min_a E[exp(eta lambda C_a) M_next|observable_history,a], with terminal M_next=exp(-eta q)",
+    "eta_lambda_stratum_weights": "must be selected and frozen in the actual new-science protocol",
+    "do_not_replace_joint_law_with_mean_cost_or_time": true
+  },
+  "split_contract": {
+    "old_eight_images": "development",
+    "fresh_seeds_old_content_claim": "conditional noise-repeatability only",
+    "fresh_content_claim": "new-content validation only after content-group split and policy freeze",
+    "assignment_order": [
+      "content/source/near-duplicate grouping",
+      "split assignment",
+      "within-split batch formation",
+      "within-split condition/target pairing",
+      "per-group noise generation"
+    ],
+    "dependencies_must_stay_in_split": true,
+    "all_seeds_of_content_group_stay_in_split": true,
+    "validation_labels_may_tune_policy": false,
+    "new_policy_after_validation_requires_new_validation_round": true,
+    "minimal_structural_split": [
+      "development",
+      "selection",
+      "validation"
+    ],
+    "numerical_sample_sufficiency_claim": false,
+    "independent_content_manifest_available": false,
+    "new_manifest_required_fields": [
+      "source",
+      "license_or_use_basis",
+      "raw_hash",
+      "decoded_hash",
+      "deduplication_rule",
+      "content_group",
+      "sampling_population",
+      "split_algorithm",
+      "condition_target_edges"
+    ],
+    "pretraining_nonoverlap_claim": false
+  },
+  "uncertainty_contract": {
+    "unit": "independent sampled content batch/group",
+    "seeds": "Pair across strategies within a group; use independent streams across groups or state a conditional fixed-noise estimand.",
+    "aggregation": "Average exp(-eta r) within group, not exp(-eta average(r)).",
+    "bounded_return_range": "L=r_max-r_min",
+    "simultaneous_ce_sufficient_n": "((exp(eta*L)-1)^2/(2*eta^2*epsilon^2))*log(2*M/alpha)",
+    "assumptions": [
+      "iid content groups",
+      "fixed M strategies",
+      "fixed bounded return",
+      "frozen policy and preprocessing",
+      "correct grouping"
+    ],
+    "pair_difference_error": "2*epsilon; use individual epsilon/2 for difference target epsilon",
+    "applies_to_current_eight_handpicked_images": false
+  },
+  "stages": [
+    {
+      "name": "artifact_view_and_old_catalog_replay",
+      "new_model_calls": 0,
+      "claim": "engineering plus development empirical evaluation"
+    },
+    {
+      "name": "variable_clock_and_budget_owner_qualification",
+      "claim": "runtime and accounting correctness; source frozen before execution"
+    },
+    {
+      "name": "exploration",
+      "claim": "known-cohort method development; all negative outcomes retained"
+    },
+    {
+      "name": "independent_validation",
+      "claim": "only the population and independence level actually supported by the frozen new manifest"
+    }
+  ],
+  "scope_limits": [
+    "No full-media quality evidence",
+    "No text/audio/video joint-law evidence",
+    "No generator or encoder training result",
+    "No HIA compiler theorem established by this design",
+    "No new experiment authorized or executed by this file"
+  ],
+  "minimal_real_generation_exploration": {
+    "status": "proposed_not_executed",
+    "inputs": "the exact12 existing cohorts; all development content",
+    "new_methods": [
+      "uniform8 Euler",
+      "uniform4 Heun"
+    ],
+    "new_outputs": 24,
+    "new_batch_nfe": 384,
+    "new_sample_nfe": 3072,
+    "expected_linear_mac": 210788941824,
+    "paired_same_cost_existing_method": "prefix7 on25grid plus Euler FINISH:16NFE",
+    "other_existing_references": {
+      "uniform7 Euler": 14,
+      "uniform25 Euler": 50
+    },
+    "quality_improvement_required_for_completion": false,
+    "claim": "equal-NFE method exploration on known content; no independent-content generalization",
+    "no_additional_finish_after_u1": true,
+    "requires_freezing": [
+      "execution_source",
+      "clock_tensor_bytes",
+      "runtime_binding",
+      "resource_limits",
+      "failure_records",
+      "output_paths"
+    ],
+    "compute_preference": [
+      "HeptaRuntime Colab",
+      "HeptaRuntime Kaggle"
+    ],
+    "resource_availability_claim": false
+  }
+}
