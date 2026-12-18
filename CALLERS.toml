@@ -132,7 +132,7 @@ symbol = "RevalidatingCandidate::with_current"
 call_pattern = '\bcandidate\s*\.\s*with_current\s*\('
 definition_path = "codex-rs/hepta-learning-artifacts/src/pinned.rs"
 definition_markers = ["pub struct VerifiedCurrentRegistryViewV1", "pub fn with_current", "with_verified_registry"]
-product_callers = ["codex-rs/hepta-agentd/src/cognitive_ranker.rs", "codex-rs/hepta-intelligence/src/ndu_stochastic_admission.rs"]
+product_callers = ["codex-rs/hepta-agentd/src/cognitive_ranker.rs", "codex-rs/hepta-intelligence/src/cell_composite_current.rs", "codex-rs/hepta-intelligence/src/ndu_stochastic_admission.rs"]
 caller_markers = ["VerifiedCurrentRegistryViewV1", "with_current"]
 
 [[boundary]]
@@ -631,3 +631,9 @@ forbidden = ["SystemAuthorityClock", "FileAuthorityFrontierStoreV1", "FinalUseAu
 path = "codex-rs/hepta-agentd/src/root_authority_session_feed.rs"
 required = ["consumers: Vec<FinalUseAuthority>", "let _writer_file = self.writer_file;", "FinalUseAuthority::update_revocations(&owner, head.clone())", "live.proof.matches_observation(&observation)", "live.cache.begin_update();", "live.cache.accept(observation, started, ended)", "synchronize_consumers(consumers, head, started, writer_file)", "live.cache.end_update();", "writer_file: Arc::clone(writer_file)", "tokio::task::spawn_blocking(move || job.run())", "MAX_AGE_NS"]
 forbidden = ["FinalUseAuthority::open_state_dir", "FinalUseAuthority::open_state_dir_with_issuer_keys"]
+
+# Keep selected composite arithmetic bound to the actual owner and independent selector.
+[[protected_file]]
+path = "codex-rs/hepta-intelligence/src/cell_composite_current.rs"
+required = ["load_selected_candidate","CellCompositeHeadV1::from_artifact","composite.definition_digest() != request.manifest.runtime_tuple_digest","self.unavailable = true;","let started_at = host_clock();","let observed_at = host_clock();","let checked_at = host_clock();",".revalidate_current_registry_view(view, now)",".verify(selection, view, now)",".admit_manifest(manifest.clone(), now)","full.manifest_digest != selection.support_digest",".with_current(after, |_| ())"]
+forbidden = ["AllowVerifier", "permit_all", "AuthorityPosture::ALLOW_ALL"]
