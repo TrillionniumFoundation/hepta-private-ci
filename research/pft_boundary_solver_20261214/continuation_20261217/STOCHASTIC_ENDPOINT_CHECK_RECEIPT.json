@@ -1,0 +1,221 @@
+{
+  "continuation_date": "2026-12-17",
+  "source_git_blob": "34aeed45168b387a1aa106a178c9ab59d846db53",
+  "proof_git_blob": "e3306d655cf3982d3993f58e5317bf1991d4df54",
+  "execution": {
+    "schema": "hepta.stochastic-endpoint.analytic-self-check.v1",
+    "status": "passed",
+    "check_kind": "author self-consistency checks; not independent peer review",
+    "runtime": "functions.exec JavaScript V8 isolate; no local executor, Python, model, HIA or remote job",
+    "numerical_method": "adaptive Simpson quadrature of independently stated SDE moment expressions versus analytic energy/density formulas; local binary64 roundoff allowance, not a validated integral enclosure",
+    "prior_attempts": [
+      {
+        "source_git_blob": "d7d012a0e01adf492b6e86b28358f8e9e73f4f8f",
+        "status": "unresolved",
+        "reason": "recursion budget below binary64 roundoff in truncated degenerate-noise integral"
+      },
+      {
+        "source_git_blob": "e5bc84a566a4dae0a4436493e05814f128c11b46",
+        "status": "unresolved",
+        "reason": "near-terminal subtraction caused quadrature noise for eta=1e-4"
+      }
+    ],
+    "numerical_corrections": "local 64*epsilon Simpson rounding allowance; general soft integral uses u=log(q0/q(t)), dt=q(t)/sigma^2 du with expm1 for t; all original cases and final comparison thresholds retained",
+    "count": 22,
+    "passed": 22,
+    "quadrature_evaluations": 36550,
+    "q24_tolerance_band": {
+      "width": 5.960464477539063e-8,
+      "negative_log_probability_lower": 17.55447086664336,
+      "proven_exact_interval_width": "2^-51",
+      "interval_width_numeric": 4.440892098500626e-16,
+      "comment": "analytic bounds; binary64 may not resolve this tiny interval; this is a declared continuous tolerance event, not a native rounding claim"
+    },
+    "cases": [
+      {
+        "name": "scalar_soft_energy_from_moments_integral",
+        "actual": 0.22157359027997267,
+        "expected": 0.22157359027997264,
+        "error": 2.7755575615628914e-17,
+        "limit": 2.4431471805599455e-10,
+        "passed": true
+      },
+      {
+        "name": "scalar_soft_terminal_penalty_from_mean_variance",
+        "actual": 0.375,
+        "expected": 0.375,
+        "error": 0,
+        "limit": 2.75e-10,
+        "passed": true
+      },
+      {
+        "name": "scalar_soft_total",
+        "actual": 0.5965735902799727,
+        "expected": 0.5965735902799727,
+        "error": 0,
+        "limit": 3.1931471805599455e-10,
+        "passed": true
+      },
+      {
+        "name": "specified_gaussian_energy_from_affine_drift",
+        "actual": 0.8181471805599454,
+        "expected": 0.8181471805599453,
+        "error": 1.1102230246251565e-16,
+        "limit": 3.636294361119891e-10,
+        "passed": true
+      },
+      {
+        "name": "specified_gaussian_energy_from_density_ratio",
+        "actual": 0.8181471805599453,
+        "expected": 0.8181471805599453,
+        "error": 0,
+        "limit": 3.6362943611198906e-10,
+        "passed": true
+      },
+      {
+        "name": "mean_only_energy",
+        "actual": 0.5,
+        "expected": 0.5,
+        "error": 0,
+        "limit": 3e-10,
+        "passed": true
+      },
+      {
+        "name": "bridge_truncated_0.5",
+        "actual": 0.34657359027997264,
+        "expected": 0.34657359027997264,
+        "error": 0,
+        "limit": 2.6931471805599456e-10,
+        "passed": true
+      },
+      {
+        "name": "degenerate_normalized_truncated_0.5",
+        "actual": 0.6534264097200273,
+        "expected": 0.6534264097200273,
+        "error": 0,
+        "limit": 1.0653426409720027e-9,
+        "passed": true
+      },
+      {
+        "name": "bridge_truncated_0.9",
+        "actual": 1.151292546497023,
+        "expected": 1.151292546497023,
+        "error": 0,
+        "limit": 4.302585092994046e-10,
+        "passed": true
+      },
+      {
+        "name": "degenerate_normalized_truncated_0.9",
+        "actual": 7.848707453502978,
+        "expected": 7.848707453502978,
+        "error": 0,
+        "limit": 1.784870745350298e-9,
+        "passed": true
+      },
+      {
+        "name": "bridge_truncated_0.99",
+        "actual": 2.302585092994045,
+        "expected": 2.3025850929940455,
+        "error": 4.440892098500626e-16,
+        "limit": 6.605170185988092e-10,
+        "passed": true
+      },
+      {
+        "name": "degenerate_normalized_truncated_0.99",
+        "actual": 96.69741490700586,
+        "expected": 96.69741490700586,
+        "error": 0,
+        "limit": 1.0669741490700588e-8,
+        "passed": true
+      },
+      {
+        "name": "degenerate_physical_energy",
+        "actual": 0.75,
+        "expected": 0.75,
+        "error": 0,
+        "limit": 3.5000000000000003e-10,
+        "passed": true
+      },
+      {
+        "name": "anticipated_formal_energy",
+        "actual": 1,
+        "expected": 1,
+        "error": 0,
+        "limit": 4e-10,
+        "passed": true
+      },
+      {
+        "name": "general_soft_energy_0",
+        "actual": 0.22157359027997242,
+        "expected": 0.22157359027997264,
+        "error": 2.220446049250313e-16,
+        "limit": 3.022157359027997e-9,
+        "passed": true
+      },
+      {
+        "name": "general_soft_cost_split_0",
+        "actual": 0.5965735902799725,
+        "expected": 0.5965735902799727,
+        "error": 2.220446049250313e-16,
+        "limit": 3.0596573590279974e-9,
+        "passed": true
+      },
+      {
+        "name": "general_soft_energy_1",
+        "actual": 3.6844804041440398,
+        "expected": 3.6844804041440407,
+        "error": 8.881784197001252e-16,
+        "limit": 3.368448040414404e-9,
+        "passed": true
+      },
+      {
+        "name": "general_soft_cost_split_1",
+        "actual": 5.137331543692291,
+        "expected": 5.137331543692292,
+        "error": 8.881784197001252e-16,
+        "limit": 3.5137331543692294e-9,
+        "passed": true
+      },
+      {
+        "name": "general_soft_energy_2",
+        "actual": 0.00046489454946996436,
+        "expected": 0.00046489454946996994,
+        "error": 5.583641188300348e-18,
+        "limit": 3.0000464894549468e-9,
+        "passed": true
+      },
+      {
+        "name": "general_soft_cost_split_2",
+        "actual": 0.04327835020696231,
+        "expected": 0.043278350206962315,
+        "error": 6.938893903907228e-18,
+        "limit": 3.004327835020696e-9,
+        "passed": true
+      },
+      {
+        "name": "general_soft_energy_3",
+        "actual": 10.612296568101815,
+        "expected": 10.612296568101817,
+        "error": 1.7763568394002505e-15,
+        "limit": 4.061229656810182e-9,
+        "passed": true
+      },
+      {
+        "name": "general_soft_cost_split_3",
+        "actual": 11.612293095590255,
+        "expected": 11.612293095590255,
+        "error": 0,
+        "limit": 4.161229309559025e-9,
+        "passed": true
+      }
+    ],
+    "stochastic_simulations": 0,
+    "model_forwards": 0,
+    "hardware_training_runs": 0
+  },
+  "prior_failure_diagnostics": [
+    "Error: quadrature unresolved: {\"lo\":0.9866615295410156,\"hi\":0.9866615304630248,\"delta\":-2.879912020664621e-20,\"budget\":1.862645149230957e-21,\"left\":0.000005147746686356931,\"right\":0.000005147745803668937,\"old\":0.000010295492490025897}",
+    "Error: quadrature unresolved: {\"lo\":1.1995845794677733,\"hi\":1.1995845805853604,\"delta\":-1.2781727174067392e-18,\"budget\":1.862645149230957e-20,\"left\":0.000002537392367581199,\"right\":0.0000025373945788888074,\"old\":0.000005074786946471285}"
+  ],
+  "claim": "Executed deterministic author self-checks of analytical formulas; not independent review, not stochastic Monte Carlo, no LLM or hardware training."
+}
