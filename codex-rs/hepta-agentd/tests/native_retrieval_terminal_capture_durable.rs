@@ -16,6 +16,7 @@ use codex_hepta_learning_ledger::HistoricalAppendStateV1;
 use codex_hepta_learning_ledger::LearningEvidenceRoleV1;
 use codex_hepta_types::Digest32;
 use core_test_support::responses;
+use pretty_assertions::assert_eq;
 use tokio_util::sync::CancellationToken;
 
 type TestResult<T> = Result<T, Box<dyn std::error::Error + Send + Sync>>;

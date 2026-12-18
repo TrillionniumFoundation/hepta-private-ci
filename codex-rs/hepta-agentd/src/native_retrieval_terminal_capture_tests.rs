@@ -7,6 +7,7 @@ use codex_hepta_infer_core::durable_control::NativeRetrievalAssignmentSelectorV1
 use codex_hepta_learning_ledger::HistoricalAppendStateV1;
 use codex_hepta_learning_ledger::LedgerEvent;
 use codex_hepta_types::Digest32;
+use pretty_assertions::assert_eq;
 use serde::Serialize;
 
 use crate::CognitiveRetrievalAssignmentSelectorV1;
@@ -418,7 +419,60 @@ async fn unrelated_retrieval_append_advances_witness_without_replacing_the_signe
     let LedgerEvent::AuthenticatedOutcomeV2(outcome) = &records[1].event else {
         panic!("original Outcome variant");
     };
-    assert_eq!(outcome, &signed.outcome);
+    let expected = &signed.outcome;
+    assert_eq!(outcome.record_id, expected.record_id);
+    assert_eq!(outcome.outcome_id, expected.outcome_id);
+    assert_eq!(outcome.episode_id, expected.episode_id);
+    assert_eq!(outcome.observer_id, expected.observer.principal_id);
+    assert_eq!(
+        outcome.observer_credential_chain_digest,
+        expected.observer.credential_chain_digest
+    );
+    assert_eq!(
+        outcome.observer_signing_key_digest,
+        expected.observer.signing_key_digest
+    );
+    assert_eq!(
+        outcome.observer_scope_digest,
+        expected.observer.scope_digest
+    );
+    assert_eq!(
+        outcome.observer_authority_epoch,
+        expected.observer.authority_epoch
+    );
+    assert_eq!(outcome.observed_at, expected.observed_at);
+    assert_eq!(outcome.value, expected.value);
+    assert_eq!(outcome.unit_profile_digest, expected.unit_profile_digest);
+    assert_eq!(outcome.support_digest, expected.support_digest);
+    assert_eq!(
+        outcome.latest_observable_at,
+        expected.watermark.latest_observable_at
+    );
+    assert_eq!(
+        outcome.expected_delay_profile_digest,
+        expected.watermark.expected_delay_profile_digest
+    );
+    let expected_terminality = match expected.watermark.terminality {
+        codex_hepta_learning_ledger::OutcomeTerminalityV1::Pending => {
+            codex_hepta_learning_ledger::AuthenticatedOutcomeTerminality::Pending
+        }
+        codex_hepta_learning_ledger::OutcomeTerminalityV1::Censored => {
+            codex_hepta_learning_ledger::AuthenticatedOutcomeTerminality::Censored
+        }
+        codex_hepta_learning_ledger::OutcomeTerminalityV1::Terminal => {
+            codex_hepta_learning_ledger::AuthenticatedOutcomeTerminality::Terminal
+        }
+    };
+    assert_eq!(outcome.terminality, expected_terminality);
+    assert_eq!(
+        outcome.censoring_reason,
+        expected.watermark.censoring_reason
+    );
+    assert_eq!(
+        outcome.correction_predecessor,
+        expected.watermark.correction_predecessor
+    );
+    assert_eq!(outcome.finalized_at, expected.watermark.finalized_at);
     assert_eq!(outcome.value, None);
     assert_eq!(outcome.observed_at, None);
     assert_eq!(
