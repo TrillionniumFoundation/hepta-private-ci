@@ -169,9 +169,13 @@ pub(super) fn prepare(
             let name = format!("ranked-memory-{index}-{replicate}");
             let mut decision = owners::decision(&name);
             decision.candidate_ids = actions.clone();
+            decision.candidate_ids.push(owners::id("abstain"));
             decision.selected_candidate_id = action.clone();
-            decision.completeness.candidates_digest = candidate_ids_digest_v2(&actions);
-            decision.completeness.canonical_order_digest = candidate_order_digest_v2(&actions);
+            decision.completeness.candidate_count = decision.candidate_ids.len().try_into()?;
+            decision.completeness.candidates_digest =
+                candidate_ids_digest_v2(&decision.candidate_ids);
+            decision.completeness.canonical_order_digest =
+                candidate_order_digest_v2(&decision.candidate_ids);
             let signed = signing.sign(
                 LearningEvidenceRoleV1::Generator,
                 &decision_signing_payload_v2(&decision)?,

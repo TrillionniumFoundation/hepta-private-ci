@@ -523,19 +523,13 @@ async fn current_ranker_policy_digest(
     };
     let ranker = Arc::clone(ranker);
     let owner = owner.clone();
-    let observation = tokio::task::spawn_blocking(move || {
-        let mut no_items = Vec::new();
-        ranker.rank(
-            &owner,
-            body_generation,
-            "control-runtime-policy-revalidation",
-            &mut no_items,
-        )
+    let digest = tokio::task::spawn_blocking(move || {
+        ranker.current_policy_digest(&owner, body_generation)
     })
     .await
     .map_err(|_| CognitiveContextError::RankerUnavailable)?
     .map_err(|_| CognitiveContextError::RankerUnavailable)?;
-    Ok(Some(observation.policy_digest))
+    Ok(Some(digest))
 }
 
 fn push_bytes(bytes: &mut Vec<u8>, value: &[u8]) {

@@ -373,6 +373,17 @@ impl PinnedCognitiveRanker {
         self.with_current(|| Ok(()))
     }
 
+    /// Recheck the original owner and CURRENT authorities without fabricating
+    /// an empty ranking decision or incrementing the product ranking counter.
+    pub(crate) fn current_policy_digest(
+        &self,
+        owner: &AgentId,
+        generation: u64,
+    ) -> Result<Digest32, String> {
+        self.require_identity(owner, generation)?;
+        self.with_current(|| Ok(self.policy_digest))
+    }
+
     pub(crate) fn rank(
         &self,
         owner: &AgentId,
