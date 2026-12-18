@@ -96,12 +96,13 @@ def admit_codex_cli(receipt, native):
     return {"executable": str(executable), "sha256": receipt["sha256"], "unchanged": True}
 
 
-def prepare_codex_cli(run, repo, native, environment, dependencies):
+def prepare_codex_cli(run, repo, native, environment, dependencies, *, consumer="agentd"):
+    require(consumer in ("agentd", "worker"), "unknown Codex CLI fixture consumer")
     mode = "native" if native else "default"
     env = dict(environment)
     env.pop(CLI_ENVIRONMENT, None)
-    snapshot = run.output / "agentd-codex" / mode / "codex"
-    built = run.stage(mode + "-agentd-codex-build", codex_cli_command(native),
+    snapshot = run.output / (consumer + "-codex") / mode / "codex"
+    built = run.stage(mode + "-" + consumer + "-codex-build", codex_cli_command(native),
                       cwd=repo / "codex-rs", env=env, depends=dependencies,
                       check=lambda item: bind_codex_cli(repo, Path(item["stdout"]),
                           Path(env["CARGO_TARGET_DIR"]), native, snapshot))

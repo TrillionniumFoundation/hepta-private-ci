@@ -1139,6 +1139,16 @@
         {
           "package": "codex-hepta-agentd",
           "path": "codex-rs/hepta-agentd"
+        },
+        {
+          "package": "codex-hepta-infer-worker-host",
+          "path": "codex-rs/hepta-infer-worker-host",
+          "via": [
+            {
+              "package": "codex-hepta-agentd",
+              "path": "codex-rs/hepta-agentd"
+            }
+          ]
         }
       ],
       "raw_abi_gate": "test_cognitive_context_delivery_abi.py",

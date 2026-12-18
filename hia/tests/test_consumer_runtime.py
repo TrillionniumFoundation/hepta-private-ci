@@ -224,6 +224,128 @@ class CodexCliFixtureTests(unittest.TestCase):
         self.assertEqual((dependent["status"], independent["status"]), ("blocked", "passed"))
         self.assertFalse((output / "agentd-codex/default/codex").exists())
 
+    def worker_runner(self):
+        tools = self.root / "bin"
+        tools.mkdir()
+        cargo = tools / "cargo"
+        cargo.write_text("#!" + sys.executable + "\n" + r'''
+import json, os, sys
+from pathlib import Path
+assert "HEPTA_COGNITIVE_TEST_CODEX_EXE" not in os.environ
+if os.environ.get("FAIL_CLI_BUILD") == "1":
+    raise SystemExit(27)
+native = "--features" in sys.argv
+target = Path(os.environ["CARGO_TARGET_DIR"])
+target.mkdir(parents=True, exist_ok=True)
+binary = target / "codex"
+binary.write_text("#!" + sys.executable + "\nprint(" + repr("native" if native else "default") + ")\n")
+binary.chmod(0o755)
+artifact = {"reason": "compiler-artifact", "manifest_path": str(Path.cwd() / "cli/Cargo.toml"),
+            "target": {"name": "codex", "kind": ["bin"]}, "profile": {"test": False},
+            "features": ["hia-native"] if native else [], "fresh": False,
+            "executable": str(binary), "filenames": [str(binary)]}
+print(json.dumps(artifact))
+print(json.dumps({"reason": "build-finished", "success": True}))
+''')
+        cargo.chmod(0o755)
+        just = tools / "just"
+        just.write_text("#!" + sys.executable + "\n" + r'''
+import json, os, subprocess, sys, tomllib
+from pathlib import Path
+package = sys.argv[sys.argv.index("-p") + 1]
+cli = os.environ.get("HEPTA_COGNITIVE_TEST_CODEX_EXE")
+if package == "codex-hepta-infer-worker-host":
+    observed = subprocess.check_output([cli], text=True).strip()
+    assert observed == ("native" if "--features" in sys.argv else "default")
+config = Path(sys.argv[sys.argv.index("--config-file") + 1])
+report = Path(tomllib.loads(config.read_text())["store"]["dir"]) / "local/junit.xml"
+report.parent.mkdir(parents=True, exist_ok=True)
+report.write_text('<testsuite tests="1"><testcase classname="worker" name="executed"/></testsuite>')
+with Path(os.environ["CAPTURE"]).open("a") as output:
+    output.write(json.dumps({"package": package, "command": sys.argv[1:], "cli": cli,
+                            "native_directory": os.environ.get("CODEX_HIA_NATIVE_LIB_DIR")}) + "\n")
+if package == "codex-hepta-infer-worker-host" and os.environ.get("CHANGE_CLI") == "1":
+    with Path(cli).open("a") as output:
+        output.write("# changed after execution\n")
+print("Summary: 1 test run, 1 passed, 0 skipped", file=sys.stderr)
+''')
+        just.chmod(0o755)
+        output = self.root / "evidence"
+        output.mkdir()
+        run = validate.Run(output)
+        config = output / "nextest.toml"
+        config.write_text("[store]\ndir=" + json.dumps(str(output / "nextest")) + "\n")
+        environment = {**os.environ, "PATH": str(tools) + os.pathsep + os.environ["PATH"],
+                       "CAPTURE": str(self.root / "capture"),
+                       "CODEX_HIA_NATIVE_LIB_DIR": str(self.root / "native")}
+        environment.pop(CLI_ENVIRONMENT, None)
+        return run, environment, config
+
+    def test_worker_complete_owner_both_modes_use_bound_cli_and_original_test_arguments(self):
+        run, environment, config = self.worker_runner()
+        environment[CLI_ENVIRONMENT] = "/an/inherited/unbound/codex"
+        package = "codex-hepta-infer-worker-host"
+        for native in (False, True):
+            validate.owner_tests(run, self.repo, [{"package": package}], native,
+                                 config, environment, ())
+        observed = [json.loads(row) for row in (self.root / "capture").read_text().splitlines()]
+        expected = []
+        for mode in ("default", "native"):
+            command = ["test", "-p", package, "--locked", "--config-file", str(config),
+                       "--profile", "local", "--ignore-default-filter", "--no-tests", "fail",
+                       "--retries", "0", "--run-ignored", "all"]
+            if mode == "native":
+                command += ["--features", package + "/hia-native"]
+            expected.append({"package": package, "command": command,
+                             "cli": str(run.output / "worker-codex" / mode / "codex"),
+                             "native_directory": str(self.root / "native") if mode == "native" else None})
+        self.assertEqual(observed, expected)
+        self.assertEqual(run.finish(), 0, run.summary)
+        self.assertEqual(environment[CLI_ENVIRONMENT], "/an/inherited/unbound/codex")
+
+    def test_worker_cli_does_not_overwrite_the_same_mode_agentd_fixture(self):
+        run, environment, config = self.worker_runner()
+        environment["CARGO_TARGET_DIR"] = run.summary["cargo_targets"]["default"]
+        _, agentd = prepare_codex_cli(run, self.repo, False, environment, ())
+        validate.owner_tests(run, self.repo, [{"package": "codex-hepta-infer-worker-host"}],
+                             False, config, environment, ())
+        worker = next(row for row in run.summary["stages"] if row["name"] == "default-worker-codex-build")
+        self.assertNotEqual(agentd["result"]["executable"], worker["result"]["executable"])
+        self.assertEqual(agentd["result"]["sha256"], worker["result"]["sha256"])
+        self.assertTrue(admit_codex_cli(agentd["result"], False)["unchanged"])
+        self.assertTrue(admit_codex_cli(worker["result"], False)["unchanged"])
+        self.assertEqual(run.finish(), 0, run.summary)
+
+    def test_failed_worker_cli_blocks_worker_but_preserves_independent_owner_execution(self):
+        run, environment, config = self.worker_runner()
+        environment["FAIL_CLI_BUILD"] = "1"
+        owners = [{"package": "codex-hepta-infer-worker-host"}, {"package": "codex-independent"}]
+        validate.owner_tests(run, self.repo, owners, False, config, environment, ())
+        self.assertEqual([(row["name"], row["status"]) for row in run.summary["stages"]], [
+            ("default-worker-codex-build", "failed"),
+            ("default-codex-hepta-infer-worker-host-cli-admission", "blocked"),
+            ("default-codex-hepta-infer-worker-host", "blocked"),
+            ("default-codex-independent", "passed")])
+        observed = [json.loads(row) for row in (self.root / "capture").read_text().splitlines()]
+        self.assertEqual([row["package"] for row in observed], ["codex-independent"])
+        self.assertEqual(run.finish(), 1)
+
+    def test_worker_cli_changed_after_successful_execution_fails_qualification(self):
+        run, environment, config = self.worker_runner()
+        environment["CHANGE_CLI"] = "1"
+        validate.owner_tests(run, self.repo, [{"package": "codex-hepta-infer-worker-host"}],
+                             False, config, environment, ())
+        stage = run.summary["stages"][-1]
+        self.assertEqual((stage["returncode"], stage["status"]), (0, "failed"))
+        self.assertIn("inputs changed", stage["error"])
+        self.assertEqual(run.finish(), 1)
+
+    def test_unknown_cli_consumer_cannot_create_a_fixture_outside_its_scope(self):
+        run, environment, _ = self.worker_runner()
+        with self.assertRaisesRegex(ValueError, "unknown Codex CLI fixture consumer"):
+            prepare_codex_cli(run, self.repo, False, environment, (), consumer="../foreign")
+        self.assertEqual(run.summary["stages"], [])
+
 
 class RuntimeFixtureTests(unittest.TestCase):
     def setUp(self):
