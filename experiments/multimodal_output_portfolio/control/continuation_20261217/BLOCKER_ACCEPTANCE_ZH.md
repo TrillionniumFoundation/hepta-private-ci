@@ -11,7 +11,7 @@ ROOT后续已审main 1c9bba2的4路径增量及研究分支764dce2固定网格cu
 
 原 07:47 资源、三锚恢复与未知请求见[历史原件](resource_recheck_20261218_0747/)。当前更新：共享前缀独立 V2 的完整原件与独立 reader 已在 afff73a/2038c6c 闭合；旧未知请求未被改写。格式修复后的 run50254848491 已实际成功调用 just fmt，原失败仍保留。新 e873 Rust crate 验证是独立的 run50272875469，发布时仅 queued。
 
-总体数学与 count/N 实现已继续推进：456c9b0 正倾斜证明、b451a9a 有限 Python 实际检查、14ef7d2 joint Rust、e8732f2 entropic Rust、08b8ffd 总体误差证明与固定算术原件。它们不自动关闭自然采样、生产所有权或真实策略收益。main 最新观察 009f202 的窄增量仍在核对，旧语义覆盖数不自动扩大。
+总体数学与 count/N 实现已继续推进：456c9b0 正倾斜证明、b451a9a 有限 Python 实际检查、14ef7d2 joint Rust、e8732f2 entropic Rust、08b8ffd 总体误差证明与固定算术原件。它们不自动关闭自然采样、生产所有权或真实策略收益。main 固定009f202的净差分3文件543新增行已核，本轮7全文/1局部来源范围见[owner设计与原账](owner_terminal_joint_design/OWNER_JOINT_TERMINAL_DESIGN_ZH.md)，不自动扩大旧计数或后续main覆盖。
 
 ## 已关闭的有限门
 
@@ -34,6 +34,8 @@ policy90结果在本稿中明确归因root的实际回收；本稿作者未重�
 | 固定网格共享前缀 | V2 12 端点、600 trace、36 checkpoint；独立 reader 865 NPY header、全 trace/状态核对，2038c6c | 新自然质量、online NDU、进程崩溃恢复 |
 | 正单调有限 Python 求值 | b451a9a：6 组/18 成功/43 预期拒绝，完整实际原件 | 一般连续 NDU、总体法则与生产 Rust |
 | 经验到总体的条件推导 | 08b8ffd：冻结 payoff、统一类、W1 界与容量内自适应反例，固定算术检查 exit 0 | 自然 IID、全域 range/support、严格 F64 包络 |
+| 受限经验CE严格数值包络 | 149c6ad冻结证明与源码，314f189首次实际8成功/4内含有向参照/26拒绝，精确区间及资源原件完整 | 实际Rust point与owner/target绑定、tilted_weights误差、总体范围及自然收益 |
+| 当前HIA工具合同 | ed62b7b完整Core/backend原字节核hash，当前直出profile与跨目标文档矛盾定位 | 新HIA编译执行、浮点/tensor/GPU、所有HIA仓库的全量审计 |
 | 早期格式门 | 88f2a69：run50254848491 实际 just fmt 与完整成功 ZIP | e873 新 Rust crate 的编译/测试 |
 
 ## B0：固定共同目标与“全局最优”的证明域
@@ -70,7 +72,7 @@ policy90结果在本稿中明确归因root的实际回收；本稿作者未重�
 
 现状：旧 WorldModelSampleV1 的配对输入仍被旧预测归约为 mean outcome 和 next-state 边际。新 14ef7d2 JointWorldModelV1 已保留不可变联合原子、完整来源与整数 count/N；e8732f2 的固定风险 entropic backup 从该模型内部查询，并要求冻结 continuation 覆盖全部预测后继。旧接口保留。新源经过独立审查，但本页尚无实际 Rust 测试成功；Mac 两次均未进入测试，Actions 门已提交。
 
-新增 [总体误差证明](population_joint_entropic/POPULATION_JOINT_ENTROPIC_ZH.md)说明：连续总体的 raw empirical TV=1；数据选择出的 target 即使完整、不可变并有 digest，也不能套单固定函数 IID 界。可用路线是先冻结完整 payoff 后独立校准，或事前统一函数类/共同几何 W1 事件。严格数值误差当前仍 None。实际 owner 取样、总体支持/范围、完整 continuation、critic 残差和真正的部署消费者依旧开放，不能由源 API 替代。见[生产审阅](PRODUCTION_WIRING_SOURCE_REVIEW_ZH.md)。
+新增 [总体误差证明](population_joint_entropic/POPULATION_JOINT_ENTROPIC_ZH.md)说明：连续总体的 raw empirical TV=1；数据选择出的 target 即使完整、不可变并有 digest，也不能套单固定函数 IID 界。可用路线是先冻结完整 payoff 后独立校准，或事前统一函数类/共同几何 W1 事件。[受限严格数值包络](empirical_entropic_interval/ACTUAL_RESULT_ZH.md)已完成证明、独审和首次实际检查；它绑定所给精确count/Q32/F64输入，尚未绑定真实Rust point及其owner，所以生产数值误差字段仍None。实际 owner 取样、总体支持/范围、完整 continuation、critic 残差和真正的部署消费者依旧开放，不能由源 API 替代。见[生产审阅](PRODUCTION_WIRING_SOURCE_REVIEW_ZH.md)。
 
 - 保留旧V1用途，增加同一state/action下的joint predictor/backup，明确outcome、next-state、创新、时钟/持有时长、reset和费用的联合配对、权重、terminal、精度、来源和模型/critic版本；实际scheme不需要某字段时给出条件化简依据。
 
@@ -121,6 +123,8 @@ policy90结果在本稿中明确归因root的实际回收；本稿作者未重�
 关闭证据：真实资产/权重、预处理/适配/encoder/Hepta forward/decoder调用与checkpoint、可查看或播放的媒体、同版本终端质量和完整费用；特征垂直切片仍按切片范围报告。
 
 ## B5：HIA张量、梯度与GPU能力
+
+当前[HIA合同审计](hia_current_contract_20261218/HIA_NDU_CAPABILITY_AUDIT_ZH.md)已完整读取并核hash；当前tool直出profile为Linux x86-64，50项整数/布尔/字节操作，不包含F32/F64、tensor或GPU。Core文档v8跨目标表述冲突已记录，不能据单段关闭跨目标门。
 
 本项针对神经模型HIA原生/目标设备部署的声明；明确标注的HIA控制核＋外部张量后端可先推进研究，不据此把外部执行改名为HIA原生。[R]
 

@@ -121,6 +121,16 @@ t_N=\sqrt{\frac{\log(2M/\delta)}{2N}},\qquad
 
 对固定 η 的共同状态/动作/完成合同，真实 backup 是 1-Lipschitz，因此统计、数值与表示误差可进入第 3.1 节的 \(L_k=1\) 递推。实际 actor 的逐节点差仍需测量或证明。更直接的验收是两份完整冻结策略的根评价：仅当 \(C_0^1-C_0^0-E_0^1-E_0^0>0\) 在有效联合事件上成立，才支持真实改善。一般 \(g_z\) 分支还需联合 \(XW/\Delta\)、全部坐标置信预算及正确范数，不能用当前 \((r,S')\) 表补造创新或时钟信息。
 
+### 3.4 严格经验 CE 数值包络已经实际核验
+
+[严格区间参考](empirical_entropic_interval/EXACT_EMPIRICAL_ENTROPIC_INTERVAL_ZH.md)直接接整数count、Q32 reward与continuation/eta的原F64位字，将输入解释为精确有理数。固定域为K≤1024、N≤16384、|raw|≤2^32、eta∈[2^-10,16]、|r+C|≤2^20、eta跨度≤32；不将F64的0.7位字换成7/10，也不先量化概率。
+
+核心用2^-192网格逐步向外取整；exp采用degree40交错余项与最多六次平方，log采用96项atanh级数和显式尾界。min-payoff原子保证partition≥1/N，最后得到精确有理CE区间，成功返回须满足宽度≤2^-100。区间证明不依赖libm误差猜测或两个小数精度相合。
+
+[首次实际原件](empirical_entropic_interval/ACTUAL_RESULT_ZH.md)已在314f189发布：8个固定成功调用、4个内含的独立Decimal200有向参照、26个指定拒绝全部通过，CPU0.190504秒、wall约0.216257秒、RSS13,893,632 bytes。全部数值验收使用原分子/分母，源前后SHA一致。没有模型、Rust、新样本或旧门重跑；1024-atom全域性能没有由这些少量病例推断。
+
+对给定有限点p，若参考CE在[L,U]，则绝对误差严格在[max(0,L-p,p-U),max(|p-L|,|p-U|)]。本次p=0/1是固定检查输入；真正Rust输出需和同一immutable model/target/owner身份一起取回，再作比较。当前生产numerical_error_bound仍None，tilted_weights/weight_sum误差和总体law仍分别开放。
+
 ## 4. Merton 型子问题的正确位置
 
 [Merton (1971)](https://www.sfu.ca/~kkasa/Merton_71.pdf)提供了随机动态下的消费与投资组合控制结构。如果某一步已经得到合法的条件增益 μ、协方差 Σ 及风险参数 γ，可形成局部目标：
