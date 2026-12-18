@@ -1,0 +1,81 @@
+{
+  "schema": "r18-gate-plan-validation-v1",
+  "all_required_bindings_match": true,
+  "plan": {
+    "account": "qiqian",
+    "account_identity_sha256": "ad812df8ce0e1564a43d5ce91cb722553bf080b4934e844cecbb7d5a0adfef01",
+    "created_at": "2026-12-14T09:15:06.161189+00:00",
+    "digest": "0b58d7947888a867ab71c5fbee2ffdc021a62e06c756d784b4a4fb6056646ca5",
+    "effects": {},
+    "evaluation": {
+      "automatic_account_rotation": false,
+      "candidates": [
+        {
+          "account": "qiqian",
+          "account_identity_sha256": "ad812df8ce0e1564a43d5ce91cb722553bf080b4934e844cecbb7d5a0adfef01",
+          "active_runtime_count": 0,
+          "allocation_blockers": [],
+          "authenticated": true,
+          "blockers": [],
+          "completed_at": "2026-12-14T09:15:06.157585+00:00",
+          "observed_at": "2026-12-14T09:14:52.162497+00:00",
+          "profile_binding_ready": true,
+          "provider": "colab",
+          "ready": true,
+          "resource": {
+            "accelerator": "cpu",
+            "eligibility_evidence": "public_runtime_specs_eligible_true",
+            "eligible": true
+          }
+        }
+      ],
+      "elapsed_seconds": 13.996,
+      "observed_at": "2026-12-14T09:15:06.157771+00:00",
+      "quota_is_allocation_guarantee": false,
+      "schema": "hepta-compute-evaluation-v1"
+    },
+    "events": [
+      {
+        "at": "2026-12-14T09:15:06.161197+00:00",
+        "event": "planned"
+      }
+    ],
+    "execution_configuration": {
+      "network": "provider_default",
+      "visibility": "authenticated_account_runtime"
+    },
+    "intent": {
+      "accelerator": "cpu",
+      "artifacts": [
+        "gate_compact_transport.json",
+        "gate_perf_artifacts.zip",
+        "gate_perf_execution.json",
+        "gate_perf_transport.json"
+      ],
+      "kaggle_internet": false,
+      "kaggle_private": true,
+      "requested_account": "qiqian",
+      "requested_provider": "colab",
+      "source_sha256": "600ff85faa811e4cfa874870ce632a4c1cc6aabc6a6235c245597dca2c560134",
+      "timeout": 600
+    },
+    "lease_until": 1797240606.1611965,
+    "provider": "colab",
+    "provider_request_id": "hc-fc845df656ad857e8ea35e7feb5c414ee49b9d40",
+    "provision_key": "hc-fc845df656ad857e8ea35e7feb5c414ee49b9d40",
+    "receipts": {},
+    "request_id": "cell-r18-gate-perf-f14e-20261214-v1",
+    "router_version": "0.1.6-live-capacity+private-inputs-review-v2+exact-mount-layout-v1+adoption-v1",
+    "schema": "hepta-compute-job-v1",
+    "source": "/home/qian-qi/.local/state/hepta-compute/jobs/fc845df656ad857e8ea35e7feb5c414ee49b9d407f50fb984434936b45fb7266/source.py",
+    "state": "PLANNED",
+    "updated_at": "2026-12-14T09:15:06.161194+00:00"
+  },
+  "source_upload": {
+    "bytes": 258986,
+    "path": "/home/qian-qi/HeptaRuntimeTasks/cell-r18-gate-perf-f14e5a18275d/gate_compact_task.py",
+    "sha256": "600ff85faa811e4cfa874870ce632a4c1cc6aabc6a6235c245597dca2c560134"
+  },
+  "network_clarification": "RUNTIME_REQUEST.json internet_enabled:false denotes no Internet-enablement flag in the request; it is not evidence that Colab networking is disabled. The actual Colab plan reports network=provider_default. The frozen experiment is self-contained and makes no network request.",
+  "validated_before_execute": true
+}

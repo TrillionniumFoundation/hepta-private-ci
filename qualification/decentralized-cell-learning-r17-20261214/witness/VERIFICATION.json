@@ -1,0 +1,42 @@
+{
+  "boundary_checks": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-O",
+        "/workspace/scratch/f14e5a18275d/r17_witness/witness.py",
+        "--help"
+      ],
+      "exit_code": 1,
+      "expected_error": "must not run under Python -O"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/f14e5a18275d/r17_witness/witness.py",
+        "--fast",
+        "/workspace/scratch/f14e5a18275d/r17_fast",
+        "--norms",
+        "/workspace/scratch/f14e5a18275d/r17_norm_bridge/results/results.json",
+        "--output",
+        "/workspace/scratch/f14e5a18275d/r17_witness/results"
+      ],
+      "exit_code": 1,
+      "expected_error": "create-only output directory"
+    }
+  ],
+  "fresh_random_vectors_drawn": 0,
+  "passed": true,
+  "results_hashes": {
+    "challenges.json": "a9e10b820cea200eeb8ac6cb64d4b3c921ba9afb504db754d78fdb4e2130bdd3",
+    "commitment_before_sampling.json": "569fdab320d48c4c61105c5562461b02a35120b222a2065b6b35f45b90386b81",
+    "honest_claim.json": "25da991a300ab51baeadd0e691a66d97b7dcb767980c9363446ed3b78066c1f7",
+    "results.json": "256eff70827b6768a3f4aa403a69a5135a2d2be8dcd1af763f72d637f1726381",
+    "trusted_state.json": "c384fc704e0f66baedddd1e527259f0dede6c1e109aac3df7708276f08d5ac44"
+  },
+  "results_unchanged": true,
+  "retained_challenge_replay_only": true,
+  "sealed_byte_mutation_refused": true,
+  "source_sha256": "d7b812fe87a8a51c919f8a3da908639f35eb528563d23ab5037171b4c5d73417",
+  "verifier_sha256": "fa1e7cd3f6039c4e3151f12f4e530a2e04c15b9da1dd624528bffbef54ecad25"
+}

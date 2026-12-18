@@ -1,0 +1,610 @@
+{
+  "metadata": {
+    "accounts": 87,
+    "arithmetic": "exact integer Gram, exact dyadic/Q24 candidate score, residual certificate",
+    "baseline_sha256": "2495548fe70a6cc28c7754b9ee94f9d252e18ad247867f861862f636d374d36b",
+    "dataset_sha256": "118f91e31b0894d399bb940bc143cd0b8e9732f077c7219d9fbc525bfebf5bb9",
+    "features": 62,
+    "machine": "x86_64",
+    "numpy": "2.3.5",
+    "outputs": 27,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "protocol_sha256": "de4b0311a04bce0050523b031dd7f7fa65a9a2c9bccfee1bb93f45924f68d6bb",
+    "python": "3.12.16",
+    "ridge": 16,
+    "rows": 15607,
+    "runner_sha256": "a7b454f62499e5692f79cb34fa920aa6fceb25f16297d6454087faa76138094d",
+    "scipy": "1.17.0",
+    "scope": "exposed public historical replay; no independent task-utility or generalization claim",
+    "source_sha256": "03c2efcd0eb7a7a34401e04247aa2b93a450b564ac05b8a68008322beacd8227",
+    "timing_repeats": 1,
+    "upstream_commit": "791783001fdc277486e13fbbafed48560306b1fc",
+    "withdrawal_seed": 8315
+  },
+  "widths": {
+    "1": {
+      "baselines": {
+        "guard": {
+          "cpu_ns": 1837511264,
+          "float_argmax_disagreements_with_resolve": 0,
+          "phase_cpu_ns": [
+            973338234,
+            864173030
+          ],
+          "prediction_sha256": "64956a5ececc393408537777701766f42ce37305e8fefb7d202068658318d0d5",
+          "wall_ns": 1840636475
+        },
+        "raw": {
+          "cpu_ns": 1411894447,
+          "float_argmax_disagreements_with_resolve": 1,
+          "phase_cpu_ns": [
+            721582534,
+            690311913
+          ],
+          "prediction_sha256": "2b8d8e44529e0dbbf70aa132819bb21edd81dd54c5dd4bddd2b872c56449cb37",
+          "wall_ns": 1414569878
+        },
+        "resolve": {
+          "cpu_ns": 2948757329,
+          "phase_cpu_ns": [
+            1516574823,
+            1432182506
+          ],
+          "prediction_sha256": "64956a5ececc393408537777701766f42ce37305e8fefb7d202068658318d0d5",
+          "wall_ns": 2949690391
+        }
+      },
+      "events": 31214,
+      "profile_execution_order": [
+        "binary64_exact",
+        "q24_exact"
+      ],
+      "profiles": {
+        "binary64_exact": {
+          "abstained_rows": 0,
+          "abstention_ids": [
+            [],
+            []
+          ],
+          "accepted_rows": 31214,
+          "certified_fraction": 1.0,
+          "cost_ns": {
+            "candidate_decision_ns": 67487308917,
+            "candidate_witness_ns": 127374850655,
+            "integer_state_update_ns": 3030352382,
+            "recurrence_update_ns": 2325187705
+          },
+          "counts": [
+            {
+              "candidate_certified": 15606,
+              "decisions": 15607,
+              "zero_rhs": 1
+            },
+            {
+              "candidate_certified": 15606,
+              "decisions": 15607,
+              "zero_rhs": 1
+            }
+          ],
+          "cpu_ns": 203373711440,
+          "cpu_ratio_to_resolve": 68.96929409547896,
+          "diagnostic_certified_vs_float_resolve_disagreements": 0,
+          "diagnostic_proposed_vs_float_resolve_disagreements": 1,
+          "final_candidate_max_abs": 1.331866536686971e-10,
+          "measured_other_cpu_ns": 3156011781,
+          "phase_cpu_ns": [
+            94418379288,
+            108955332152
+          ],
+          "prediction_sha256": "087b047b540a3361b4a1f1cba48e644858b245531856b63c6ded392123c90428",
+          "profile": "binary64_exact",
+          "proposal_sha256": "0c0a718345bd7626ab2ce67563162ba2445ec45d064e7c0f3ed8a149b11fcb6b",
+          "rebuild_checks": 88,
+          "status_sha256": "1605017dde538c26c73fcdea839996a3cb9e308061510732fe43a193cc7f28f6",
+          "wall_ns": 204525263401
+        },
+        "q24_exact": {
+          "abstained_rows": 8,
+          "abstention_ids": [
+            [
+              10749,
+              11927,
+              13588,
+              14353,
+              14968,
+              15092
+            ],
+            [
+              5083,
+              6044
+            ]
+          ],
+          "accepted_rows": 31206,
+          "certified_fraction": 0.9997437047478696,
+          "cost_ns": {
+            "candidate_decision_ns": 24190848678,
+            "candidate_witness_ns": 77949155846,
+            "fallback_decision_ns": 6598038,
+            "fallback_solve_ns": 15403281,
+            "fallback_witness_ns": 19617231,
+            "integer_state_update_ns": 2817602997,
+            "recurrence_update_ns": 2096183887
+          },
+          "counts": [
+            {
+              "candidate_certified": 15600,
+              "decisions": 15607,
+              "fallback_calls": 6,
+              "fallback_rows": 6,
+              "unresolved": 6,
+              "zero_rhs": 1
+            },
+            {
+              "candidate_certified": 15604,
+              "decisions": 15607,
+              "fallback_calls": 2,
+              "fallback_rows": 2,
+              "unresolved": 2,
+              "zero_rhs": 1
+            }
+          ],
+          "cpu_ns": 109745246148,
+          "cpu_ratio_to_resolve": 37.21745600042899,
+          "diagnostic_certified_vs_float_resolve_disagreements": 0,
+          "diagnostic_proposed_vs_float_resolve_disagreements": 0,
+          "final_candidate_max_abs": 1.331866536686971e-10,
+          "measured_other_cpu_ns": 2649836190,
+          "phase_cpu_ns": [
+            67289574825,
+            42455671323
+          ],
+          "prediction_sha256": "58d4e45117b9498c652036238ee48f37109119dc6e74f169e1220986615d8c8a",
+          "profile": "q24_exact",
+          "proposal_sha256": "087b047b540a3361b4a1f1cba48e644858b245531856b63c6ded392123c90428",
+          "rebuild_checks": 88,
+          "status_sha256": "3c16c825a1518d7d47773777dd47d09834fa2c3471974f5eeb9e7131e7b97d58",
+          "wall_ns": 111998169562
+        }
+      }
+    },
+    "256": {
+      "baselines": {
+        "guard": {
+          "cpu_ns": 215028254,
+          "float_argmax_disagreements_with_resolve": 0,
+          "phase_cpu_ns": [
+            111136484,
+            103891770
+          ],
+          "prediction_sha256": "feb0fcdc8a248af30fef27f447fe105a85683f6f91bd27fd22af041d5f803d0b",
+          "wall_ns": 215049810
+        },
+        "raw": {
+          "cpu_ns": 334733556,
+          "float_argmax_disagreements_with_resolve": 0,
+          "phase_cpu_ns": [
+            186222223,
+            148511333
+          ],
+          "prediction_sha256": "feb0fcdc8a248af30fef27f447fe105a85683f6f91bd27fd22af041d5f803d0b",
+          "wall_ns": 334987528
+        },
+        "resolve": {
+          "cpu_ns": 29497729,
+          "phase_cpu_ns": [
+            12651249,
+            16846480
+          ],
+          "prediction_sha256": "feb0fcdc8a248af30fef27f447fe105a85683f6f91bd27fd22af041d5f803d0b",
+          "wall_ns": 29507472
+        }
+      },
+      "events": 169,
+      "profile_execution_order": [
+        "q24_exact",
+        "binary64_exact"
+      ],
+      "profiles": {
+        "binary64_exact": {
+          "abstained_rows": 0,
+          "abstention_ids": [
+            [],
+            []
+          ],
+          "accepted_rows": 31214,
+          "certified_fraction": 1.0,
+          "cost_ns": {
+            "candidate_decision_ns": 3100685028,
+            "candidate_witness_ns": 1032315097,
+            "integer_state_update_ns": 342469788,
+            "recurrence_update_ns": 337330535
+          },
+          "counts": [
+            {
+              "candidate_certified": 15351,
+              "decisions": 15607,
+              "zero_rhs": 256
+            },
+            {
+              "candidate_certified": 15498,
+              "decisions": 15607,
+              "zero_rhs": 109
+            }
+          ],
+          "cpu_ns": 4869491959,
+          "cpu_ratio_to_resolve": 165.08023241382412,
+          "diagnostic_certified_vs_float_resolve_disagreements": 0,
+          "diagnostic_proposed_vs_float_resolve_disagreements": 0,
+          "final_candidate_max_abs": 2.4197976955520062e-11,
+          "measured_other_cpu_ns": 56691511,
+          "phase_cpu_ns": [
+            2060215526,
+            2809276433
+          ],
+          "prediction_sha256": "554b8d889ef491ce11517890e6f20fd6e14e09d23da97e7dc840cf22256b2f0e",
+          "profile": "binary64_exact",
+          "proposal_sha256": "554b8d889ef491ce11517890e6f20fd6e14e09d23da97e7dc840cf22256b2f0e",
+          "rebuild_checks": 88,
+          "status_sha256": "c30620f10d3068dfe743bbacd3c5e323e5d63246e01c0a85f7f7b885c118b794",
+          "wall_ns": 4962414944
+        },
+        "q24_exact": {
+          "abstained_rows": 6,
+          "abstention_ids": [
+            [
+              13121
+            ],
+            [
+              457,
+              4604,
+              4616,
+              5947,
+              8740
+            ]
+          ],
+          "accepted_rows": 31208,
+          "certified_fraction": 0.9998077785609022,
+          "cost_ns": {
+            "candidate_decision_ns": 1103351046,
+            "candidate_witness_ns": 372234605,
+            "fallback_decision_ns": 2468595,
+            "fallback_solve_ns": 413440,
+            "fallback_witness_ns": 7344044,
+            "integer_state_update_ns": 162704857,
+            "recurrence_update_ns": 235316559
+          },
+          "counts": [
+            {
+              "candidate_certified": 15350,
+              "decisions": 15607,
+              "fallback_calls": 1,
+              "fallback_rows": 1,
+              "unresolved": 1,
+              "zero_rhs": 256
+            },
+            {
+              "candidate_certified": 15493,
+              "decisions": 15607,
+              "fallback_calls": 2,
+              "fallback_rows": 5,
+              "unresolved": 5,
+              "zero_rhs": 109
+            }
+          ],
+          "cpu_ns": 1916007826,
+          "cpu_ratio_to_resolve": 64.95441821978906,
+          "diagnostic_certified_vs_float_resolve_disagreements": 0,
+          "diagnostic_proposed_vs_float_resolve_disagreements": 0,
+          "final_candidate_max_abs": 2.4197976955520062e-11,
+          "measured_other_cpu_ns": 32174680,
+          "phase_cpu_ns": [
+            847757376,
+            1068250450
+          ],
+          "prediction_sha256": "39be2883939d6ae768a56e8b1139b5b3c620b3a83d154e1f210778142f75b816",
+          "profile": "q24_exact",
+          "proposal_sha256": "554b8d889ef491ce11517890e6f20fd6e14e09d23da97e7dc840cf22256b2f0e",
+          "rebuild_checks": 88,
+          "status_sha256": "c440916569948e3967297e34c03546d718c980da765f28ec0a736508f7b3e1f8",
+          "wall_ns": 1917121796
+        }
+      }
+    },
+    "64": {
+      "baselines": {
+        "guard": {
+          "cpu_ns": 291296032,
+          "float_argmax_disagreements_with_resolve": 0,
+          "phase_cpu_ns": [
+            136366635,
+            154929397
+          ],
+          "prediction_sha256": "8e7f1d4950923a8fb04e40f58840abbfa94280dfdd9808adfe9f48a7e7b3cae9",
+          "wall_ns": 291367992
+        },
+        "raw": {
+          "cpu_ns": 153877140,
+          "float_argmax_disagreements_with_resolve": 40,
+          "phase_cpu_ns": [
+            99497354,
+            54379786
+          ],
+          "prediction_sha256": "522f982c815a4438d3f3f96ceeb1942281897285ef5295cf85d585820bfb9c7c",
+          "wall_ns": 153909101
+        },
+        "resolve": {
+          "cpu_ns": 170786244,
+          "phase_cpu_ns": [
+            61955196,
+            108831048
+          ],
+          "prediction_sha256": "8e7f1d4950923a8fb04e40f58840abbfa94280dfdd9808adfe9f48a7e7b3cae9",
+          "wall_ns": 170805176
+        }
+      },
+      "events": 531,
+      "profile_execution_order": [
+        "binary64_exact",
+        "q24_exact"
+      ],
+      "profiles": {
+        "binary64_exact": {
+          "abstained_rows": 0,
+          "abstention_ids": [
+            [],
+            []
+          ],
+          "accepted_rows": 31214,
+          "certified_fraction": 1.0,
+          "cost_ns": {
+            "candidate_decision_ns": 7410181260,
+            "candidate_witness_ns": 4323593771,
+            "integer_state_update_ns": 444732028,
+            "recurrence_update_ns": 396661775
+          },
+          "counts": [
+            {
+              "candidate_certified": 15543,
+              "decisions": 15607,
+              "zero_rhs": 64
+            },
+            {
+              "candidate_certified": 15562,
+              "decisions": 15607,
+              "zero_rhs": 45
+            }
+          ],
+          "cpu_ns": 12731268245,
+          "cpu_ratio_to_resolve": 74.54504500374163,
+          "diagnostic_certified_vs_float_resolve_disagreements": 0,
+          "diagnostic_proposed_vs_float_resolve_disagreements": 40,
+          "final_candidate_max_abs": 9.212856097148013e-12,
+          "measured_other_cpu_ns": 156099411,
+          "phase_cpu_ns": [
+            6536184731,
+            6195083514
+          ],
+          "prediction_sha256": "347988d36be1b1666450c99e56cd4216b67b3b15e9e403b2bdc8195d2d3ce822",
+          "profile": "binary64_exact",
+          "proposal_sha256": "d81c1887be10a1c7ffa5e6077030893c30809a5bd60cec3670ab0f61d5a675f4",
+          "rebuild_checks": 88,
+          "status_sha256": "1669b8ef76ab6be1be3b253a58ce3fa462eb4e654ab4a5f8a6fd1144ad312ec9",
+          "wall_ns": 12932558573
+        },
+        "q24_exact": {
+          "abstained_rows": 7,
+          "abstention_ids": [
+            [
+              8523,
+              10447
+            ],
+            [
+              334,
+              5257,
+              8200,
+              9625,
+              14303
+            ]
+          ],
+          "accepted_rows": 31207,
+          "certified_fraction": 0.9997757416543859,
+          "cost_ns": {
+            "candidate_decision_ns": 1700346644,
+            "candidate_witness_ns": 1174899151,
+            "fallback_decision_ns": 4337473,
+            "fallback_solve_ns": 1011854,
+            "fallback_witness_ns": 13626330,
+            "integer_state_update_ns": 181326777,
+            "recurrence_update_ns": 200738513
+          },
+          "counts": [
+            {
+              "candidate_certified": 15541,
+              "decisions": 15607,
+              "fallback_calls": 2,
+              "fallback_rows": 2,
+              "unresolved": 2,
+              "zero_rhs": 64
+            },
+            {
+              "candidate_certified": 15557,
+              "decisions": 15607,
+              "fallback_calls": 5,
+              "fallback_rows": 5,
+              "unresolved": 5,
+              "zero_rhs": 45
+            }
+          ],
+          "cpu_ns": 3344661129,
+          "cpu_ratio_to_resolve": 19.583902372137185,
+          "diagnostic_certified_vs_float_resolve_disagreements": 0,
+          "diagnostic_proposed_vs_float_resolve_disagreements": 0,
+          "final_candidate_max_abs": 9.212856097148013e-12,
+          "measured_other_cpu_ns": 68374387,
+          "phase_cpu_ns": [
+            1470982947,
+            1873678182
+          ],
+          "prediction_sha256": "570ce92adaebc9775c80e7ca8c6c3f0ed0249c2549ec8e8145ed05f4260c508e",
+          "profile": "q24_exact",
+          "proposal_sha256": "347988d36be1b1666450c99e56cd4216b67b3b15e9e403b2bdc8195d2d3ce822",
+          "rebuild_checks": 88,
+          "status_sha256": "1352380f070b761d1baf3170f7583a3211da43795b01c786a7f0cb7f6e23b6de",
+          "wall_ns": 3490226413
+        }
+      }
+    },
+    "8": {
+      "baselines": {
+        "guard": {
+          "cpu_ns": 795208612,
+          "float_argmax_disagreements_with_resolve": 0,
+          "phase_cpu_ns": [
+            429976796,
+            365231816
+          ],
+          "prediction_sha256": "36e6f1612bacdbac8cb82a3cbafc2acbb58b3ae6ebc9e9c4ef0c493d4cd6607f",
+          "wall_ns": 892276541
+        },
+        "raw": {
+          "cpu_ns": 709443896,
+          "float_argmax_disagreements_with_resolve": 0,
+          "phase_cpu_ns": [
+            345202854,
+            364241042
+          ],
+          "prediction_sha256": "36e6f1612bacdbac8cb82a3cbafc2acbb58b3ae6ebc9e9c4ef0c493d4cd6607f",
+          "wall_ns": 800411514
+        },
+        "resolve": {
+          "cpu_ns": 656242458,
+          "phase_cpu_ns": [
+            321349007,
+            334893451
+          ],
+          "prediction_sha256": "36e6f1612bacdbac8cb82a3cbafc2acbb58b3ae6ebc9e9c4ef0c493d4cd6607f",
+          "wall_ns": 715406355
+        }
+      },
+      "events": 3943,
+      "profile_execution_order": [
+        "binary64_exact",
+        "q24_exact"
+      ],
+      "profiles": {
+        "binary64_exact": {
+          "abstained_rows": 0,
+          "abstention_ids": [
+            [],
+            []
+          ],
+          "accepted_rows": 31214,
+          "certified_fraction": 1.0,
+          "cost_ns": {
+            "candidate_decision_ns": 21769861528,
+            "candidate_witness_ns": 24563950881,
+            "integer_state_update_ns": 829608889,
+            "recurrence_update_ns": 1103529021
+          },
+          "counts": [
+            {
+              "candidate_certified": 15599,
+              "decisions": 15607,
+              "zero_rhs": 8
+            },
+            {
+              "candidate_certified": 15602,
+              "decisions": 15607,
+              "zero_rhs": 5
+            }
+          ],
+          "cpu_ns": 48879125964,
+          "cpu_ratio_to_resolve": 74.48333366446094,
+          "diagnostic_certified_vs_float_resolve_disagreements": 0,
+          "diagnostic_proposed_vs_float_resolve_disagreements": 0,
+          "final_candidate_max_abs": 1.1310123670948968e-10,
+          "measured_other_cpu_ns": 612175645,
+          "phase_cpu_ns": [
+            21474738802,
+            27404387162
+          ],
+          "prediction_sha256": "474c484295e3aeec7056190d1ed285b53c9464db71cee9ccc896a0098d58811d",
+          "profile": "binary64_exact",
+          "proposal_sha256": "474c484295e3aeec7056190d1ed285b53c9464db71cee9ccc896a0098d58811d",
+          "rebuild_checks": 88,
+          "status_sha256": "b285c6e51306dfbb3d51e79057e03e6d50f4c1c85e9ac2caa2bde830f0b93a9f",
+          "wall_ns": 56713033888
+        },
+        "q24_exact": {
+          "abstained_rows": 15,
+          "abstention_ids": [
+            [
+              5558,
+              7646,
+              9965,
+              10749,
+              12135,
+              12529,
+              13066,
+              13588,
+              14968,
+              15092
+            ],
+            [
+              5257,
+              5686,
+              6044,
+              14237,
+              14303
+            ]
+          ],
+          "accepted_rows": 31199,
+          "certified_fraction": 0.9995194464022554,
+          "cost_ns": {
+            "candidate_decision_ns": 12332748934,
+            "candidate_witness_ns": 17149878269,
+            "fallback_decision_ns": 19609518,
+            "fallback_solve_ns": 6775990,
+            "fallback_witness_ns": 49706820,
+            "integer_state_update_ns": 917931727,
+            "recurrence_update_ns": 1344031794
+          },
+          "counts": [
+            {
+              "candidate_certified": 15589,
+              "decisions": 15607,
+              "fallback_calls": 10,
+              "fallback_rows": 10,
+              "unresolved": 10,
+              "zero_rhs": 8
+            },
+            {
+              "candidate_certified": 15597,
+              "decisions": 15607,
+              "fallback_calls": 5,
+              "fallback_rows": 5,
+              "unresolved": 5,
+              "zero_rhs": 5
+            }
+          ],
+          "cpu_ns": 32505328411,
+          "cpu_ratio_to_resolve": 49.53249826301242,
+          "diagnostic_certified_vs_float_resolve_disagreements": 0,
+          "diagnostic_proposed_vs_float_resolve_disagreements": 0,
+          "final_candidate_max_abs": 1.1310123670948968e-10,
+          "measured_other_cpu_ns": 684645359,
+          "phase_cpu_ns": [
+            12767860842,
+            19737467569
+          ],
+          "prediction_sha256": "bbcb639e90b025c325a7d2e70ec0aebedb86c6cea5b673a9fb1fa059e39da8a4",
+          "profile": "q24_exact",
+          "proposal_sha256": "474c484295e3aeec7056190d1ed285b53c9464db71cee9ccc896a0098d58811d",
+          "rebuild_checks": 88,
+          "status_sha256": "a908b97c6ff760cb09faff2d4482618d0eadaac368fb2d7e25f056d2b009d26e",
+          "wall_ns": 33078377477
+        }
+      }
+    }
+  }
+}

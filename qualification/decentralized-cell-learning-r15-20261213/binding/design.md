@@ -1,0 +1,7 @@
+# Local binding selection after R15/joint
+
+The five misses of the 16-step HIA arm all involved an additional positive precondition in Blocks. Test a local decision before looking at new seeds. Keep the chosen action name, minimize the number of projected positive facts in the current legal binding. Compare random legal binding, maximizing that count, and minimizing the updated intersection. No candidate uses postconditions, rewards or task goals before selecting a binding. The public simulator continues to enumerate exactly the same legal choices.
+
+Use new seed numbers 833 to 1088. Repeat on the four original training starts, and on the next four (former development starts) per domain. Match the random streams across the two experiments. Neither panel uses tasks 9 onward for training. Keep the original 123 evaluation tasks and frozen search. Budgets per domain are 8, 12, 16, 24 and 32 transitions. No calibration or development selection. Hold out the new walks, not the already studied task panel.
+
+Compare random and minimal binding on all four active singles, two and four independent active sources, shared legal masks with independent selection, ordered greedy, HIA matching and a variant retaining the greedy plan whenever it attains the same cardinality. Run the two additional binding policies for HIA matching. Repeat the original policy on the first and last new seeds as an identity check. Count successes, exact fitted-model differences and the minimum observed budget at which all larger tested budgets also pass all 123 tasks.
