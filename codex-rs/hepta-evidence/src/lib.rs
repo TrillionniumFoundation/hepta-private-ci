@@ -7,6 +7,7 @@ mod authbus_recovery;
 mod authbus_store;
 mod authbus_time;
 mod canonical;
+mod frontier_v2;
 mod governance_store;
 mod governance_validation;
 mod historical;
@@ -36,6 +37,13 @@ pub use authbus_recovery::AuthBusRecoveryError;
 pub use authbus_recovery::ReplayCheckpoint;
 pub use authbus_store::AuthBusAdmissionError;
 pub use authbus_time::AuthBusTimeFloor;
+pub use frontier_v2::EVIDENCE_RECOVERY_FRONTIER_V2_MAX_SIGNATURES;
+pub use frontier_v2::EVIDENCE_RECOVERY_FRONTIER_V2_SCHEMA_VERSION;
+pub use frontier_v2::EvidenceRecoveryFrontierSignatureV2;
+pub use frontier_v2::EvidenceRecoveryFrontierV2;
+pub use frontier_v2::evidence_recovery_frontier_v2_sha256;
+pub use frontier_v2::evidence_recovery_frontier_v2_signing_bytes;
+pub use frontier_v2::evidence_recovery_ledger_root_v2;
 pub use historical::HISTORICAL_EVIDENCE_SCHEMA_VERSION;
 pub use historical::HistoricalEvidenceFamily;
 pub use historical::HistoricalEvidenceRecord;
@@ -52,6 +60,7 @@ pub use provider_effect_store::StoredProviderEffect;
 pub use provider_effect_store::StoredProviderEffectAck;
 pub use provider_effect_store::StoredProviderEffectIntent;
 pub use provider_effect_store::StoredProviderEffectUncertainty;
+pub use provider_store::ProviderTurnEvidenceSnapshot;
 pub use provider_store::StoredProviderAttemptEvidence;
 pub use provider_store::StoredProviderIntent;
 pub use provider_store::StoredProviderReceipt;
@@ -113,6 +122,10 @@ mod provider_tests;
 #[cfg(test)]
 #[path = "provider_claim_tests.rs"]
 mod provider_claim_tests;
+
+#[cfg(test)]
+#[path = "provider_turn_tests.rs"]
+mod provider_turn_tests;
 
 #[cfg(test)]
 #[path = "provider_effect_tests.rs"]
