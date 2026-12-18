@@ -30,37 +30,104 @@ const QUALIFICATION_TURN_WRITER_ENABLED: bool = true;
 #[cfg(not(feature = "qualification-cognitive-write"))]
 const QUALIFICATION_TURN_WRITER_ENABLED: bool = false;
 
+pub(crate) enum AppServerSocket {
+    Bind,
+    #[cfg(target_os = "linux")]
+    RootBound(std::os::fd::OwnedFd),
+}
+
+/// Host-selected restrictions retain the original store and effect owner.
+#[derive(Clone, Copy)]
+pub(crate) enum AppServerModelToolProfile {
+    Standard,
+    #[cfg(target_os = "linux")]
+    OriginalNotes,
+    #[cfg(target_os = "linux")]
+    OriginalDesktop,
+}
+
+impl AppServerModelToolProfile {
+    fn cognitive_tools_enabled(self) -> bool {
+        match self {
+            Self::Standard => true,
+            #[cfg(target_os = "linux")]
+            Self::OriginalNotes | Self::OriginalDesktop => false,
+        }
+    }
+}
+
 pub(crate) async fn run_app_server(
     identity: AgentdIdentity,
     arg0_paths: Arg0DispatchPaths,
     cognitive_runtime: CognitiveRuntime,
     state: Arc<AgentdState>,
     production_writer_host: Option<Arc<crate::AgentdProductionWriterHost>>,
+    socket: AppServerSocket,
+    model_tools: AppServerModelToolProfile,
 ) -> std::io::Result<()> {
     let socket_path = AbsolutePathBuf::from_absolute_path(&identity.app_server_socket)?;
     let production_mutation: Option<Arc<dyn codex_hepta_memory::ProductionCognitiveMutation>> =
         production_writer_host.and_then(|host| host.production_mutation());
-    let cognitive_write_enabled = COGNITIVE_WRITE_ENABLED || production_mutation.is_some();
-    let config_overrides = app_server_config_overrides(cognitive_write_enabled);
-    let runtime_options = app_server_runtime_options_for_agent(
-        &identity,
-        state,
-        cognitive_runtime,
-        production_mutation,
-    )?;
-    codex_app_server::run_main_with_transport_options(
-        arg0_paths,
-        config_overrides,
-        LoaderOverrides::default(),
-        /*strict_config*/ true,
-        /*default_analytics_enabled*/ false,
-        AppServerTransport::UnixSocket { socket_path },
-        SessionSource::Custom("hepta-agentd".to_string()),
-        AppServerWebsocketAuthSettings::default(),
-        runtime_options,
-    )
-    .await
-    .map_err(|error| {
+    let cognitive_write_enabled = model_tools.cognitive_tools_enabled()
+        && (COGNITIVE_WRITE_ENABLED || production_mutation.is_some());
+    let config_overrides =
+        app_server_config_overrides_for_profile(cognitive_write_enabled, model_tools);
+    let runtime_options = match model_tools {
+        AppServerModelToolProfile::Standard => app_server_runtime_options_for_agent(
+            &identity,
+            state,
+            cognitive_runtime,
+            production_mutation,
+        ),
+        #[cfg(target_os = "linux")]
+        AppServerModelToolProfile::OriginalNotes | AppServerModelToolProfile::OriginalDesktop => {
+            app_server_runtime_options_for_agent_with_profile(
+                &identity,
+                state,
+                cognitive_runtime,
+                production_mutation,
+                model_tools,
+            )
+        }
+    }?;
+    let result = match socket {
+        AppServerSocket::Bind => {
+            codex_app_server::run_main_with_transport_options(
+                arg0_paths,
+                config_overrides,
+                LoaderOverrides::default(),
+                /*strict_config*/ true,
+                /*default_analytics_enabled*/ false,
+                AppServerTransport::UnixSocket { socket_path },
+                SessionSource::Custom("hepta-agentd".to_string()),
+                AppServerWebsocketAuthSettings::default(),
+                runtime_options,
+            )
+            .await
+        }
+        #[cfg(target_os = "linux")]
+        AppServerSocket::RootBound(socket) => {
+            let socket = crate::listen_root_bound_socket(socket, socket_path.as_path())
+                .map_err(std::io::Error::other)?;
+            let listener =
+                codex_app_server::InheritedControlSocket::from_inherited(socket, socket_path)?;
+            codex_app_server::run_main_with_inherited_unix_listener(
+                codex_app_server::AppServerLaunchOptions {
+                    arg0_paths,
+                    cli_config_overrides: config_overrides,
+                    loader_overrides: LoaderOverrides::default(),
+                    strict_config: true,
+                    default_analytics_enabled: false,
+                    session_source: SessionSource::Custom("hepta-agentd".to_string()),
+                    auth: AppServerWebsocketAuthSettings::default(),
+                    runtime_options,
+                },
+                listener,
+            )
+            .await
+        }
+    };
+    result.map_err(|error| {
         contextual_io_error(
             /* operation */ "run Codex App Server unix socket transport",
             /* path */ &identity.app_server_socket,
@@ -69,12 +136,26 @@ pub(crate) async fn run_app_server(
     })
 }
 
+#[cfg(test)]
 fn app_server_config_overrides(cognitive_write_enabled: bool) -> CliConfigOverrides {
+    app_server_config_overrides_for_profile(
+        cognitive_write_enabled,
+        AppServerModelToolProfile::Standard,
+    )
+}
+
+fn app_server_config_overrides_for_profile(
+    cognitive_write_enabled: bool,
+    model_tools: AppServerModelToolProfile,
+) -> CliConfigOverrides {
     CliConfigOverrides {
         raw_overrides: vec![
             "features.hepta_governance=true".to_string(),
             "features.hepta_turn_recovery=true".to_string(),
-            "features.hepta_memory=true".to_string(),
+            format!(
+                "features.hepta_memory={}",
+                model_tools.cognitive_tools_enabled()
+            ),
             "features.hepta_memory_read_only=true".to_string(),
             // Agentd exposes the product cognitive feature, while actual mutation
             // tools still require the externally verified production capability
@@ -96,6 +177,7 @@ pub(crate) fn app_server_runtime_options(
         /*qualification_turn_writer*/ None,
         /*prompt_runtime_host*/ None,
         /*graceful_drain*/ None,
+        AppServerModelToolProfile::Standard,
     )
 }
 
@@ -104,6 +186,22 @@ pub(crate) fn app_server_runtime_options_for_agent(
     state: Arc<AgentdState>,
     cognitive_runtime: CognitiveRuntime,
     production_cognitive_mutation: Option<Arc<dyn codex_hepta_memory::ProductionCognitiveMutation>>,
+) -> std::io::Result<AppServerRuntimeOptions> {
+    app_server_runtime_options_for_agent_with_profile(
+        identity,
+        state,
+        cognitive_runtime,
+        production_cognitive_mutation,
+        AppServerModelToolProfile::Standard,
+    )
+}
+
+fn app_server_runtime_options_for_agent_with_profile(
+    identity: &AgentdIdentity,
+    state: Arc<AgentdState>,
+    cognitive_runtime: CognitiveRuntime,
+    production_cognitive_mutation: Option<Arc<dyn codex_hepta_memory::ProductionCognitiveMutation>>,
+    model_tools: AppServerModelToolProfile,
 ) -> std::io::Result<AppServerRuntimeOptions> {
     let prompt_runtime_host = state
         .prompt_pipeline_owner()
@@ -119,6 +217,7 @@ pub(crate) fn app_server_runtime_options_for_agent(
         writer,
         Some(prompt_runtime_host),
         Some(graceful_drain),
+        model_tools,
     )
 }
 
@@ -129,9 +228,19 @@ fn app_server_runtime_options_with_writer(
     qualification_turn_writer: Option<codex_hepta_memory_extension::QualificationTurnWriterHost>,
     prompt_runtime_host: Option<codex_hepta_codex_adapter::PromptRuntimeHost>,
     graceful_drain: Option<codex_app_server::AppServerDrainHandle>,
+    model_tools: AppServerModelToolProfile,
 ) -> std::io::Result<AppServerRuntimeOptions> {
-    let cognitive_write_enabled =
-        COGNITIVE_WRITE_ENABLED || production_cognitive_mutation.is_some();
+    let cognitive_tools_enabled = model_tools.cognitive_tools_enabled();
+    let cognitive_write_enabled = cognitive_tools_enabled
+        && (COGNITIVE_WRITE_ENABLED || production_cognitive_mutation.is_some());
+    let production_cognitive_mutation =
+        production_cognitive_mutation.filter(|_| cognitive_tools_enabled);
+    let mut required_feature_states =
+        BTreeMap::from([(Feature::HeptaCognitiveWrite, cognitive_write_enabled)]);
+    if !cognitive_tools_enabled {
+        // Applied after managed config and per-request feature overrides.
+        required_feature_states.insert(Feature::HeptaMemory, false);
+    }
     let turn_queue_capacity = usize::try_from(identity.resources.turn_queue_capacity)
         .map_err(|_| std::io::Error::other("turn queue capacity does not fit this platform"))?;
     let turn_queue_capacity = NonZeroUsize::new(turn_queue_capacity).ok_or_else(|| {
@@ -160,10 +269,7 @@ fn app_server_runtime_options_with_writer(
         // This embedding-owned product capability is applied after managed
         // config and per-request overrides. Agentd therefore selects the
         // scoped cognitive mutation profile; ordinary Codex does not.
-        required_feature_states: BTreeMap::from([(
-            Feature::HeptaCognitiveWrite,
-            cognitive_write_enabled,
-        )]),
+        required_feature_states,
         ..Default::default()
     })
 }
@@ -267,3 +373,7 @@ mod tests {
         );
     }
 }
+
+#[cfg(all(test, target_os = "linux"))]
+#[path = "app_runtime_finite_tests.rs"]
+mod finite_tests;
