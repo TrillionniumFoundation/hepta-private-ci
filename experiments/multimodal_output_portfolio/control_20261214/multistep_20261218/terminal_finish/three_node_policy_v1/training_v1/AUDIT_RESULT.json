@@ -1,0 +1,48 @@
+{
+  "schema": "hepta.three-node-independent-decimal-audit.v1",
+  "complete": true,
+  "fatal": null,
+  "failures": [],
+  "counts": {
+    "solve_count": 1,
+    "quality": 36,
+    "child_policy": 768,
+    "training_target": 3840,
+    "ridge_stationarity": 2,
+    "policy_return": 144,
+    "empirical_ce": 48,
+    "source_binding": 1
+  },
+  "started_utc": "2026-12-18T13:05:38.995427+00:00",
+  "source_commit": "c55224abd408692ab7335276710738d0c22290a4",
+  "model_calls": 0,
+  "fit_calls": 0,
+  "producer_imported": false,
+  "decimal_precision": 70,
+  "training_audit": {
+    "near_ties": 0,
+    "normal_equations": {
+      "head1": {
+        "max_abs": "1.23503638399598201528197145866279569917935180008658805546231E-15",
+        "frobenius": "2.499308918748678513557251353738036027252965086489337835955647921874189E-15",
+        "parameter_error_relation_value": "5.748410513121960581181678113597482862681819698925477022697990220310635E-11",
+        "scope": "Residual relation for the fixed ideal-feature/stored-target ridge objective; no statistical error bound."
+      },
+      "head0": {
+        "max_abs": "1.2939005018773079523883653824911648318084517135534606117860E-16",
+        "frobenius": "2.375300926665282250327269323987313171373341778860547227763426636160199E-16",
+        "parameter_error_relation_value": "5.463192131330149175752719445170820294158686091379258623855881263168458E-12",
+        "scope": "Residual relation for the fixed ideal-feature/stored-target ridge objective; no statistical error bound."
+      }
+    }
+  },
+  "replay_audit": {
+    "near_ties": 0,
+    "policy_returns_checked": 144,
+    "empirical_cells_checked": 48
+  },
+  "checks": 4840,
+  "max_scalar_error": 2.2193036093514155e-16,
+  "completed_utc": "2026-12-18T13:05:48.458685+00:00",
+  "cases_sha256": "be4fc9fa1e9f67dbcbf15f074005cd4ebcc361e987f38e9807ade4507b75b9c9"
+}

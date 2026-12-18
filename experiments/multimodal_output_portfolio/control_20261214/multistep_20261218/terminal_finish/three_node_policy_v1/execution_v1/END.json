@@ -1,0 +1,50 @@
+{
+  "complete": true,
+  "fatal": null,
+  "phases": [
+    {
+      "name": "fit",
+      "started_utc": "2026-12-18T13:05:37.580654+00:00",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "/workspace/scratch/81f07e346b54/actor_recovery/experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/terminal_finish/three_node_policy_v1/execution_source_v1/run_fit.py",
+        "--output",
+        "/workspace/scratch/81f07e346b54/actor_recovery/experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/terminal_finish/three_node_policy_v1/training_v1"
+      ],
+      "started": true,
+      "actual_child_exit_code": 0,
+      "timed_out": false,
+      "pid": 5,
+      "completed_utc": "2026-12-18T13:05:38.859528+00:00"
+    },
+    {
+      "name": "audit",
+      "started_utc": "2026-12-18T13:05:38.864718+00:00",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "/workspace/scratch/81f07e346b54/actor_recovery/experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/terminal_finish/three_node_policy_v1/execution_source_v1/run_audit.py",
+        "--output",
+        "/workspace/scratch/81f07e346b54/actor_recovery/experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/terminal_finish/three_node_policy_v1/training_v1"
+      ],
+      "started": true,
+      "actual_child_exit_code": 0,
+      "timed_out": false,
+      "pid": 6,
+      "completed_utc": "2026-12-18T13:05:48.518286+00:00"
+    }
+  ],
+  "claimed_utc": "2026-12-18T13:05:37.569412+00:00",
+  "wrapper_exit_code": 0,
+  "new_model_calls": 0,
+  "core_source_commit": "c55224abd408692ab7335276710738d0c22290a4",
+  "policy_sha256": "fabca726ff6ebeec06a38b5260e038e107d0e8d9c3640bf27f1f8bc74c7ac274",
+  "audit_checks": 4840,
+  "source_unchanged": true,
+  "completed_utc": "2026-12-18T13:05:48.529891+00:00",
+  "wall_seconds": 10.962803737002105,
+  "child_user_cpu_seconds": 4.214729,
+  "child_system_cpu_seconds": 0.534177,
+  "child_peak_rss_kib": 37028
+}
