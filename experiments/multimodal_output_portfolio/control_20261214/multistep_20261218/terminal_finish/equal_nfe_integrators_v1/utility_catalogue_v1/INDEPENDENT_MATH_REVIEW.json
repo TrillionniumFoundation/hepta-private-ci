@@ -1,0 +1,25 @@
+{
+  "schema": "equal-nfe-posthoc-utility-math-review-v1",
+  "reviewer": "/root/law_derivatives",
+  "scope": "Root's proposed definitions only; no analysis rerun or measured improvement claim.",
+  "batch_utility": "Within each context/posterior and seed, average all8 per-image q_alpha values. This is not alpha/(1+mean MSE); the reciprocal must precede the batch average.",
+  "empirical_law": "Keep the three paired seed outcomes as the finite uniform law. This defines an empirical functional without asserting iid-content sampling or deployment generalization.",
+  "categorical": {
+    "assumption": "Fixed method probabilities independent of the seed/unknown return.",
+    "identity": "M_mix=lambda M_E+(1-lambda)M_H; CE_mix <= max(CE_E,CE_H), with the expectation limit at eta0.",
+    "boundary": "Observed-state-dependent selection is a different conditional policy problem."
+  },
+  "dual_delivery": {
+    "utility": "R_lambda=lambda R_E+(1-lambda)R_H under the same paired seed law.",
+    "derivative": "tilted E[R_E-R_H]",
+    "curvature": "-eta tilted Var(R_E-R_H)",
+    "eta_zero": "Affine; no strict interior advantage.",
+    "boundary": "This is a specified utility of two outputs, not nonlinear quality after blending feature vectors or a measured user-satisfaction law."
+  },
+  "cost": {
+    "single_path_batch_nfe": 16,
+    "dual_path_batch_nfe": 32,
+    "rule": "Utility weights do not prorate physical work. Executing only one endpoint is a separate16-NFE action. Any shared-field reduction needs a new implemented owner and actual invocation ledger."
+  },
+  "conclusion": "The stated mathematics is correct under these assumptions; all choices remain posthoc preference-profile analysis of the saved eight-content experiment."
+}
