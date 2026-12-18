@@ -729,6 +729,8 @@ required = [
   "reply.request_digest == request_digest",
   "binding.lease == self.pin.lease",
   "binding.token_sha256 == Sha256Digest::for_bytes(grant.token.as_bytes())",
+  "impl ProductionAuthorityVerifier for DevMemoryOwnerTicketV1",
+  "LocalState::Pending(head) if head == &self.head",
   "*local = LocalState::Unknown",
   "Action::Check",
   "reply.head == self.head",
