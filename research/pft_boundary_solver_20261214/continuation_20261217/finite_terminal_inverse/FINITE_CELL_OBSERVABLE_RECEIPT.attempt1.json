@@ -1,0 +1,117 @@
+{
+  "schema": "hepta.terminal-observable-lift.independent-oracle.v1",
+  "attempt": 1,
+  "tests_run": 3,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "successful": true,
+  "elapsed_seconds": 14.93361086899995,
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "source_before": {
+    "finite_cell_bridge.py": {
+      "bytes": 8728,
+      "sha256": "60ca057733951f8eddb1585a275b4a312a90b212cdeba7bee1f95b862d3f79a5",
+      "git_blob_sha": "c0e341671dc2f1dcd5aae6c4b0cd122da6f814b7"
+    },
+    "independent_finite_cell_tests.py": {
+      "bytes": 22293,
+      "sha256": "f2251644706de62b4fb666ae4d6bbfbf8d4cbe7dc850f863f39b87ecbd9e4245",
+      "git_blob_sha": "ae81a759ac445e6f7a576df7a756a63e46e447d0"
+    },
+    "independent_observable_lift_tests.py": {
+      "bytes": 8102,
+      "sha256": "572514a9ecba9f6e733d1bb03a8fcc2af203e8479d5acf7d440f87aaaabb9215",
+      "git_blob_sha": "496917b9e3f49908e647871df76d92ad0899b007"
+    }
+  },
+  "source_after": {
+    "finite_cell_bridge.py": {
+      "bytes": 8728,
+      "sha256": "60ca057733951f8eddb1585a275b4a312a90b212cdeba7bee1f95b862d3f79a5",
+      "git_blob_sha": "c0e341671dc2f1dcd5aae6c4b0cd122da6f814b7"
+    },
+    "independent_finite_cell_tests.py": {
+      "bytes": 22293,
+      "sha256": "f2251644706de62b4fb666ae4d6bbfbf8d4cbe7dc850f863f39b87ecbd9e4245",
+      "git_blob_sha": "ae81a759ac445e6f7a576df7a756a63e46e447d0"
+    },
+    "independent_observable_lift_tests.py": {
+      "bytes": 8102,
+      "sha256": "572514a9ecba9f6e733d1bb03a8fcc2af203e8479d5acf7d440f87aaaabb9215",
+      "git_blob_sha": "496917b9e3f49908e647871df76d92ad0899b007"
+    }
+  },
+  "sources_unchanged": true,
+  "fixture_lift_only_no_new_production_observation_API": true,
+  "probabilities_and_symbolic_logarithmic_identities_exact": true,
+  "decimal_diagnostics_are_interval_bounds": false,
+  "physical_decentralization_or_LLM_training_test": false,
+  "metrics": {
+    "hard_output": {
+      "output_event": 0,
+      "reference_event_probability": "228439493369/432864432000",
+      "two_remaining_parameter_states": [
+        "102544133953/228439493369",
+        "125895359416/228439493369"
+      ],
+      "minimum_path_KL_exact_expression": "-log(228439493369/432864432000)",
+      "all_paths_checked": 256,
+      "parameter_identification_claimed": false
+    },
+    "many_to_one": {
+      "labels": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "reference_terminal": [
+        "102544133953/432864432000",
+        "15736919927/54108054000",
+        "28863805871/108216108000",
+        "88969715147/432864432000"
+      ],
+      "reference_output": [
+        "228439493369/432864432000",
+        "204424938631/432864432000"
+      ],
+      "requested_output": [
+        "2/5",
+        "3/5"
+      ],
+      "canonical_terminal_lift": [
+        "205088267906/1142197466845",
+        "251790718832/1142197466845",
+        "346365670452/1022124693155",
+        "266909145441/1022124693155"
+      ],
+      "different_same_output_terminal_law": [
+        "102544133953/456878986738",
+        "401037303711/2284394933690",
+        "346365670452/1022124693155",
+        "266909145441/1022124693155"
+      ],
+      "fiber_transfer": "102544133953/2284394933690",
+      "output_and_parameter_path_KL_identical_exact": true,
+      "within_fiber_reference_conditionals_preserved_exact": true,
+      "alternate_KL_gap_decimal_display": "0.0101110928873824798790278837868194523909781220934709781513893350687185706955918935673970073",
+      "all_paths_checked": 256
+    },
+    "unreachable_output": {
+      "reference_output": [
+        "1",
+        "0"
+      ],
+      "requested_output": [
+        "0",
+        "1"
+      ],
+      "rejected_before_any_probability_division": true
+    }
+  },
+  "unittest_output": "test_hard_output_conditions_on_event_not_one_parameter_state (__main__.ObservableLiftOracles.test_hard_output_conditions_on_event_not_one_parameter_state) ... ok\ntest_many_to_one_target_law_and_fiber_ambiguity (__main__.ObservableLiftOracles.test_many_to_one_target_law_and_fiber_ambiguity) ... ok\ntest_reference_impossible_output_has_no_absolute_continuous_lift (__main__.ObservableLiftOracles.test_reference_impossible_output_has_no_absolute_continuous_lift) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 14.933s\n\nOK\n",
+  "failure_details": [],
+  "error_details": []
+}
