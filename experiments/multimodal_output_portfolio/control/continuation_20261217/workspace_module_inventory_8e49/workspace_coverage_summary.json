@@ -1,0 +1,1033 @@
+{
+  "schema": "fixed-main-workspace-coverage-summary-v1",
+  "fixed_main": "8e49e8b6d8ce994d898e19e336b2aa9c6884374c",
+  "root_tree": "2ea60c716cdbfd5256d71743032ac3156d1bb718",
+  "scope": "Complete manifest/path metadata; selected semantic reads. Not a whole-file audit of every module or resolved feature/call graph.",
+  "counts": {
+    "fixed_file_paths": 12592,
+    "all_Cargo_manifests": 239,
+    "workspace_members": 190,
+    "hepta_workspace_members": 52,
+    "declared_dependency_edges": 3483,
+    "rust_paths_under_hepta_members": 1534,
+    "entry_files": 79,
+    "lexical_module_declarations": 759,
+    "registry_modules": 40,
+    "registry_production_true": [
+      "objective.compiler",
+      "cognitive.store"
+    ],
+    "actual_semantic_reading": {
+      "repo_audit_full_files": 55,
+      "repo_audit_full_code": 35,
+      "repo_audit_full_documents": 20,
+      "full_file_bytes": 608824,
+      "full_file_lines": 13194,
+      "partial_files": 4,
+      "delegated_full_files": 5,
+      "delegated_additional_unique_files": 2
+    }
+  },
+  "hepta_members": [
+    {
+      "package": "codex-hepta-agent-protocol",
+      "manifest": "codex-rs/hepta-agent-protocol/Cargo.toml",
+      "manifest_blob": "ca7afd5c2905cdc02666b0cb20c1f6238a84dbba",
+      "rust_file_count": 6,
+      "entry_files": [
+        "codex-rs/hepta-agent-protocol/src/lib.rs"
+      ],
+      "declared_hepta_dependencies": [
+        "codex-hepta-automation",
+        "codex-hepta-contracts",
+        "codex-hepta-fleet"
+      ],
+      "full_read_paths": [],
+      "partial_read_paths": [],
+      "delegated_full_paths": []
+    },
+    {
+      "package": "codex-hepta-agentd",
+      "manifest": "codex-rs/hepta-agentd/Cargo.toml",
+      "manifest_blob": "75b207828f8d29d9eab70aed62ece44ddbf05337",
+      "rust_file_count": 165,
+      "entry_files": [
+        "codex-rs/hepta-agentd/src/bin/hepta-agentd-browser.rs",
+        "codex-rs/hepta-agentd/src/lib.rs",
+        "codex-rs/hepta-agentd/src/main.rs"
+      ],
+      "declared_hepta_dependencies": [
+        "codex-hepta-agent-protocol",
+        "codex-hepta-authbus",
+        "codex-hepta-automation",
+        "codex-hepta-bellman-operator",
+        "codex-hepta-codex-adapter",
+        "codex-hepta-cognitive-read",
+        "codex-hepta-cognitive-store",
+        "codex-hepta-cognitive-types",
+        "codex-hepta-compact-engine",
+        "codex-hepta-context-compiler",
+        "codex-hepta-contracts",
+        "codex-hepta-control-plane",
+        "codex-hepta-evidence",
+        "codex-hepta-fleet",
+        "codex-hepta-infer-core",
+        "codex-hepta-infer-worker-host",
+        "codex-hepta-intelligence",
+        "codex-hepta-intelligence-eval",
+        "codex-hepta-intuition",
+        "codex-hepta-learning-artifacts",
+        "codex-hepta-learning-ledger",
+        "codex-hepta-memory",
+        "codex-hepta-memory-extension",
+        "codex-hepta-memory-retrieval",
+        "codex-hepta-ndu",
+        "codex-hepta-neuron",
+        "codex-hepta-objective",
+        "codex-hepta-operations",
+        "codex-hepta-paths",
+        "codex-hepta-plasticity",
+        "codex-hepta-prompt-optimizer",
+        "codex-hepta-prompt-registry",
+        "codex-hepta-supervisor",
+        "codex-hepta-types"
+      ],
+      "full_read_paths": [
+        "codex-rs/hepta-agentd/src/plasticity_learning_producer.rs",
+        "codex-rs/hepta-agentd/src/cognitive_retrieval_learning.rs",
+        "codex-rs/hepta-agentd/src/plasticity_runtime.rs",
+        "codex-rs/hepta-agentd/src/hcsn_pen_model.rs"
+      ],
+      "partial_read_paths": [
+        "codex-rs/hepta-agentd/src/runtime.rs"
+      ],
+      "delegated_full_paths": []
+    },
+    {
+      "package": "codex-hepta-automation",
+      "manifest": "codex-rs/hepta-automation/Cargo.toml",
+      "manifest_blob": "4a5f0fa0db6a0f27d685012c89f87d0406f2f41b",
+      "rust_file_count": 48,
+      "entry_files": [
+        "codex-rs/hepta-automation/src/bin/hepta-taskflow-runtime.rs",
+        "codex-rs/hepta-automation/src/lib.rs"
+      ],
+      "declared_hepta_dependencies": [
+        "codex-hepta-contracts",
+        "codex-hepta-fleet",
+        "codex-hepta-operations",
+        "codex-hepta-paths",
+        "codex-hepta-types"
+      ],
+      "full_read_paths": [],
+      "partial_read_paths": [],
+      "delegated_full_paths": []
+    },
+    {
+      "package": "codex-hepta-compiled-use",
+      "manifest": "codex-rs/hepta-compiled-use/Cargo.toml",
+      "manifest_blob": "1fb02e7f5fd528d932c29a374728028e35b0ce8a",
+      "rust_file_count": 4,
+      "entry_files": [
+        "codex-rs/hepta-compiled-use/src/lib.rs"
+      ],
+      "declared_hepta_dependencies": [
+        "codex-hepta-types"
+      ],
+      "full_read_paths": [],
+      "partial_read_paths": [],
+      "delegated_full_paths": []
+    },
+    {
+      "package": "codex-hepta-contracts",
+      "manifest": "codex-rs/hepta-contracts/Cargo.toml",
+      "manifest_blob": "957e84031c6b995778935d59144dfec6422f31e3",
+      "rust_file_count": 46,
+      "entry_files": [
+        "codex-rs/hepta-contracts/src/lib.rs"
+      ],
+      "declared_hepta_dependencies": [],
+      "full_read_paths": [],
+      "partial_read_paths": [],
+      "delegated_full_paths": []
+    },
+    {
+      "package": "codex-hepta-evidence",
+      "manifest": "codex-rs/hepta-evidence/Cargo.toml",
+      "manifest_blob": "7d5a851797a8c8fdc9c14382418158f9c9789dad",
+      "rust_file_count": 37,
+      "entry_files": [
+        "codex-rs/hepta-evidence/src/lib.rs"
+      ],
+      "declared_hepta_dependencies": [
+        "codex-hepta-authbus",
+        "codex-hepta-contracts",
+        "codex-hepta-types"
+      ],
+      "full_read_paths": [],
+      "partial_read_paths": [],
+      "delegated_full_paths": []
+    },
+    {
+      "package": "codex-hepta-authbus",
+      "manifest": "codex-rs/hepta-authbus/Cargo.toml",
+      "manifest_blob": "5b14273ea4ff6ff2e71dda151560ae6ba7f90dba",
+      "rust_file_count": 22,
+      "entry_files": [
+        "codex-rs/hepta-authbus/src/lib.rs"
+      ],
+      "declared_hepta_dependencies": [
+        "codex-hepta-types"
+      ],
+      "full_read_paths": [],
+      "partial_read_paths": [],
+      "delegated_full_paths": []
+    },
+    {
+      "package": "codex-hepta-authbus-p1-3-qualification",
+      "manifest": "codex-rs/hepta-authbus-p1-3-qualification/Cargo.toml",
+      "manifest_blob": "49874f52adebb338f8fd7038ac84fb13d3be8157",
+      "rust_file_count": 2,
+      "entry_files": [
+        "codex-rs/hepta-authbus-p1-3-qualification/src/lib.rs"
+      ],
+      "declared_hepta_dependencies": [
+        "codex-hepta-authbus",
+        "codex-hepta-types"
+      ],
+      "full_read_paths": [],
+      "partial_read_paths": [],
+      "delegated_full_paths": []
+    },
+    {
+      "package": "codex-hepta-bao-adapter",
+      "manifest": "codex-rs/hepta-bao-adapter/Cargo.toml",
+      "manifest_blob": "dd509b3676bc50d1172128051de59f489acb73d4",
+      "rust_file_count": 11,
+      "entry_files": [
+        "codex-rs/hepta-bao-adapter/src/lib.rs"
+      ],
+      "declared_hepta_dependencies": [
+        "codex-hepta-authbus",
+        "codex-hepta-contracts",
+        "codex-hepta-types"
+      ],
+      "full_read_paths": [],
+      "partial_read_paths": [],
+      "delegated_full_paths": []
+    },
+    {
+      "package": "codex-hepta-codex-adapter",
+      "manifest": "codex-rs/hepta-codex-adapter/Cargo.toml",
+      "manifest_blob": "94cf142d68e68e6535b4605421926ba41e12484b",
+      "rust_file_count": 12,
+      "entry_files": [
+        "codex-rs/hepta-codex-adapter/src/lib.rs"
+      ],
+      "declared_hepta_dependencies": [
+        "codex-hepta-prompt-extension",
+        "codex-hepta-types",
+        "codex-hepta-wire"
+      ],
+      "full_read_paths": [],
+      "partial_read_paths": [],
+      "delegated_full_paths": []
+    },
+    {
+      "package": "codex-hepta-cognitive-read",
+      "manifest": "codex-rs/hepta-cognitive-read/Cargo.toml",
+      "manifest_blob": "9804ca394a12c4bf31f01031853d7e52c73dbb75",
+      "rust_file_count": 9,
+      "entry_files": [
+        "codex-rs/hepta-cognitive-read/src/lib.rs"
+      ],
+      "declared_hepta_dependencies": [
+        "codex-hepta-cognitive-types",
+        "codex-hepta-types"
+      ],
+      "full_read_paths": [],
+      "partial_read_paths": [],
+      "delegated_full_paths": []
+    },
+    {
+      "package": "codex-hepta-cognitive-store",
+      "manifest": "codex-rs/hepta-cognitive-store/Cargo.toml",
+      "manifest_blob": "34598e61d6aaff043e048907b48967086d6ecc83",
+      "rust_file_count": 7,
+      "entry_files": [
+        "codex-rs/hepta-cognitive-store/src/lib.rs"
+      ],
+      "declared_hepta_dependencies": [
+        "codex-hepta-cognitive-types",
+        "codex-hepta-memory",
+        "codex-hepta-types"
+      ],
+      "full_read_paths": [],
+      "partial_read_paths": [],
+      "delegated_full_paths": []
+    },
+    {
+      "package": "codex-hepta-cognitive-types",
+      "manifest": "codex-rs/hepta-cognitive-types/Cargo.toml",
+      "manifest_blob": "4f30b1de2c5c7b6233b708a3f0a9786c1c65e1a6",
+      "rust_file_count": 19,
+      "entry_files": [
+        "codex-rs/hepta-cognitive-types/src/lib.rs"
+      ],
+      "declared_hepta_dependencies": [
+        "codex-hepta-types"
+      ],
+      "full_read_paths": [],
+      "partial_read_paths": [],
+      "delegated_full_paths": []
+    },
+    {
+      "package": "codex-hepta-compact-engine",
+      "manifest": "codex-rs/hepta-compact-engine/Cargo.toml",
+      "manifest_blob": "8a39a3753b1091ebfa5058636192511d23b024f8",
+      "rust_file_count": 25,
+      "entry_files": [
+        "codex-rs/hepta-compact-engine/src/lib.rs"
+      ],
+      "declared_hepta_dependencies": [
+        "codex-hepta-cognitive-types",
+        "codex-hepta-types"
+      ],
+      "full_read_paths": [],
+      "partial_read_paths": [],
+      "delegated_full_paths": []
+    },
+    {
+      "package": "codex-hepta-context-compiler",
+      "manifest": "codex-rs/hepta-context-compiler/Cargo.toml",
+      "manifest_blob": "2ce0fb9520b8440a9b20a441d2c7bcbc4529dba0",
+      "rust_file_count": 14,
+      "entry_files": [
+        "codex-rs/hepta-context-compiler/src/lib.rs"
+      ],
+      "declared_hepta_dependencies": [
+        "codex-hepta-contracts",
+        "codex-hepta-types",
+        "codex-hepta-wire"
+      ],
+      "full_read_paths": [],
+      "partial_read_paths": [],
+      "delegated_full_paths": []
+    },
+    {
+      "package": "codex-hepta-control-plane",
+      "manifest": "codex-rs/hepta-control-plane/Cargo.toml",
+      "manifest_blob": "23f89a587b317d1aac3bd810fbc81886792c1077",
+      "rust_file_count": 61,
+      "entry_files": [
+        "codex-rs/hepta-control-plane/src/lib.rs"
+      ],
+      "declared_hepta_dependencies": [
+        "codex-hepta-contracts",
+        "codex-hepta-ndu",
+        "codex-hepta-operations",
+        "codex-hepta-types"
+      ],
+      "full_read_paths": [],
+      "partial_read_paths": [],
+      "delegated_full_paths": []
+    },
+    {
+      "package": "codex-hepta-infer-core",
+      "manifest": "codex-rs/hepta-infer-core/Cargo.toml",
+      "manifest_blob": "d89bf7c4764cdaaa4b040a447a295965ea0142c5",
+      "rust_file_count": 22,
+      "entry_files": [
+        "codex-rs/hepta-infer-core/src/bin/hepta-infer-control.rs",
+        "codex-rs/hepta-infer-core/src/lib.rs"
+      ],
+      "declared_hepta_dependencies": [
+        "codex-hepta-types"
+      ],
+      "full_read_paths": [],
+      "partial_read_paths": [],
+      "delegated_full_paths": []
+    },
+    {
+      "package": "codex-hepta-inferd",
+      "manifest": "codex-rs/hepta-inferd/Cargo.toml",
+      "manifest_blob": "4b7d6a9e0a775e3da69a873d3d92ff643662731a",
+      "rust_file_count": 3,
+      "entry_files": [
+        "codex-rs/hepta-inferd/src/lib.rs"
+      ],
+      "declared_hepta_dependencies": [
+        "codex-hepta-types"
+      ],
+      "full_read_paths": [],
+      "partial_read_paths": [],
+      "delegated_full_paths": []
+    },
+    {
+      "package": "codex-hepta-intelligence",
+      "manifest": "codex-rs/hepta-intelligence/Cargo.toml",
+      "manifest_blob": "5dfcc2cefd82ccf6c5b53a54e5627d83a7c262c7",
+      "rust_file_count": 44,
+      "entry_files": [
+        "codex-rs/hepta-intelligence/src/lib.rs"
+      ],
+      "declared_hepta_dependencies": [
+        "codex-hepta-cognitive-read",
+        "codex-hepta-cognitive-types",
+        "codex-hepta-context-compiler",
+        "codex-hepta-contracts",
+        "codex-hepta-infer-core",
+        "codex-hepta-intelligence-eval",
+        "codex-hepta-intuition",
+        "codex-hepta-learning-artifacts",
+        "codex-hepta-learning-ledger",
+        "codex-hepta-ndu",
+        "codex-hepta-neuron",
+        "codex-hepta-objective",
+        "codex-hepta-plasticity",
+        "codex-hepta-prompt-optimizer",
+        "codex-hepta-prompt-registry",
+        "codex-hepta-types"
+      ],
+      "full_read_paths": [
+        "codex-rs/hepta-intelligence/src/pipeline_v3.rs"
+      ],
+      "partial_read_paths": [],
+      "delegated_full_paths": []
+    },
+    {
+      "package": "codex-hepta-kg",
+      "manifest": "codex-rs/hepta-kg/Cargo.toml",
+      "manifest_blob": "892dbf28b9bc2ecdf0fe72c79eff19294140c198",
+      "rust_file_count": 7,
+      "entry_files": [
+        "codex-rs/hepta-kg/src/lib.rs"
+      ],
+      "declared_hepta_dependencies": [
+        "codex-hepta-prompt-registry",
+        "codex-hepta-types"
+      ],
+      "full_read_paths": [],
+      "partial_read_paths": [],
+      "delegated_full_paths": []
+    },
+    {
+      "package": "codex-hepta-memory-federation",
+      "manifest": "codex-rs/hepta-memory-federation/Cargo.toml",
+      "manifest_blob": "e8ecd9b1390b0476d43c538e791af104ca1ef3a3",
+      "rust_file_count": 5,
+      "entry_files": [
+        "codex-rs/hepta-memory-federation/src/lib.rs"
+      ],
+      "declared_hepta_dependencies": [
+        "codex-hepta-types"
+      ],
+      "full_read_paths": [],
+      "partial_read_paths": [],
+      "delegated_full_paths": []
+    },
+    {
+      "package": "codex-hepta-memory-retrieval",
+      "manifest": "codex-rs/hepta-memory-retrieval/Cargo.toml",
+      "manifest_blob": "913ad075e730da2b3bbff7fcfa153c457141a944",
+      "rust_file_count": 17,
+      "entry_files": [
+        "codex-rs/hepta-memory-retrieval/src/lib.rs"
+      ],
+      "declared_hepta_dependencies": [
+        "codex-hepta-cognitive-types",
+        "codex-hepta-types"
+      ],
+      "full_read_paths": [],
+      "partial_read_paths": [],
+      "delegated_full_paths": []
+    },
+    {
+      "package": "codex-hepta-bellman-operator",
+      "manifest": "codex-rs/hepta-bellman-operator/Cargo.toml",
+      "manifest_blob": "5231fed894f15b6e5ba6255523709067ea656e3d",
+      "rust_file_count": 17,
+      "entry_files": [
+        "codex-rs/hepta-bellman-operator/src/lib.rs"
+      ],
+      "declared_hepta_dependencies": [
+        "codex-hepta-learning-ledger",
+        "codex-hepta-types"
+      ],
+      "full_read_paths": [
+        "codex-rs/hepta-bellman-operator/src/world_model.rs",
+        "codex-rs/hepta-bellman-operator/src/lib.rs",
+        "codex-rs/hepta-bellman-operator/NATIVE_MAPPING.md"
+      ],
+      "partial_read_paths": [
+        "codex-rs/hepta-bellman-operator/src/dataset_bound.rs"
+      ],
+      "delegated_full_paths": [
+        "codex-rs/hepta-bellman-operator/src/lib.rs",
+        "codex-rs/hepta-bellman-operator/src/learned.rs",
+        "codex-rs/hepta-bellman-operator/src/world_model.rs",
+        "codex-rs/hepta-bellman-operator/src/work_control.rs",
+        "codex-rs/hepta-bellman-operator/NATIVE_MAPPING.md"
+      ]
+    },
+    {
+      "package": "codex-hepta-infer-worker-host",
+      "manifest": "codex-rs/hepta-infer-worker-host/Cargo.toml",
+      "manifest_blob": "758c2aed704a8a71b5f4514a010d0deb5add0790",
+      "rust_file_count": 38,
+      "entry_files": [
+        "codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs",
+        "codex-rs/hepta-infer-worker-host/src/bin/hepta-neuron-microbatch-qualification.rs",
+        "codex-rs/hepta-infer-worker-host/src/bin/test_final_use_issuer.rs",
+        "codex-rs/hepta-infer-worker-host/src/lib.rs"
+      ],
+      "declared_hepta_dependencies": [
+        "codex-hepta-agentd",
+        "codex-hepta-codex-adapter",
+        "codex-hepta-contracts",
+        "codex-hepta-infer-core",
+        "codex-hepta-neuron",
+        "codex-hepta-types"
+      ],
+      "full_read_paths": [],
+      "partial_read_paths": [],
+      "delegated_full_paths": []
+    },
+    {
+      "package": "codex-hepta-intelligence-eval",
+      "manifest": "codex-rs/hepta-intelligence-eval/Cargo.toml",
+      "manifest_blob": "c9096b1f1c77b27b7b94d7be86e4679212960295",
+      "rust_file_count": 65,
+      "entry_files": [
+        "codex-rs/hepta-intelligence-eval/src/lib.rs"
+      ],
+      "declared_hepta_dependencies": [
+        "codex-hepta-learning-ledger",
+        "codex-hepta-types"
+      ],
+      "full_read_paths": [
+        "codex-rs/hepta-intelligence-eval/MEMORY_CELL_LAB.md",
+        "codex-rs/hepta-intelligence-eval/examples/memory_cell_lab/model.rs"
+      ],
+      "partial_read_paths": [],
+      "delegated_full_paths": []
+    },
+    {
+      "package": "codex-hepta-intuition",
+      "manifest": "codex-rs/hepta-intuition/Cargo.toml",
+      "manifest_blob": "cfd484b6e5365dfe3bd2a257ddb1685f8739f191",
+      "rust_file_count": 13,
+      "entry_files": [
+        "codex-rs/hepta-intuition/src/lib.rs"
+      ],
+      "declared_hepta_dependencies": [
+        "codex-hepta-types"
+      ],
+      "full_read_paths": [
+        "codex-rs/hepta-intuition/src/production_native.rs",
+        "codex-rs/hepta-intuition/src/calibrated.rs"
+      ],
+      "partial_read_paths": [],
+      "delegated_full_paths": []
+    },
+    {
+      "package": "codex-hepta-neuron",
+      "manifest": "codex-rs/hepta-neuron/Cargo.toml",
+      "manifest_blob": "dbd650a75e7ebe47d2642bc653468355d42cd2e3",
+      "rust_file_count": 100,
+      "entry_files": [
+        "codex-rs/hepta-neuron/src/lib.rs"
+      ],
+      "declared_hepta_dependencies": [
+        "codex-hepta-infer-core",
+        "codex-hepta-types"
+      ],
+      "full_read_paths": [
+        "codex-rs/hepta-neuron/EXECUTION.md",
+        "codex-rs/hepta-neuron/src/head_learning_contract.rs",
+        "codex-rs/hepta-neuron/src/task_head_native.rs",
+        "codex-rs/hepta-neuron/src/continuous_time.rs",
+        "codex-rs/hepta-neuron/src/weight_edit.rs",
+        "codex-rs/hepta-neuron/src/hcsn_qvi.rs",
+        "codex-rs/hepta-neuron/src/hcsn_pen_phase.rs",
+        "codex-rs/hepta-neuron/src/population_v2.rs",
+        "codex-rs/hepta-neuron/src/sparse.rs",
+        "codex-rs/hepta-neuron/src/plasticity.rs",
+        "codex-rs/hepta-neuron/src/plasticity/temporal_credit.rs",
+        "codex-rs/hepta-neuron/src/plasticity/real_time_credit.rs",
+        "codex-rs/hepta-neuron/src/cell_update.rs"
+      ],
+      "partial_read_paths": [],
+      "delegated_full_paths": []
+    },
+    {
+      "package": "codex-hepta-plasticity",
+      "manifest": "codex-rs/hepta-plasticity/Cargo.toml",
+      "manifest_blob": "07cb9e40d44990874991620f89af8c0078575de1",
+      "rust_file_count": 23,
+      "entry_files": [
+        "codex-rs/hepta-plasticity/src/lib.rs"
+      ],
+      "declared_hepta_dependencies": [
+        "codex-hepta-types"
+      ],
+      "full_read_paths": [],
+      "partial_read_paths": [
+        "codex-rs/hepta-plasticity/src/generator_v3.rs"
+      ],
+      "delegated_full_paths": []
+    },
+    {
+      "package": "codex-hepta-prompt-optimizer",
+      "manifest": "codex-rs/hepta-prompt-optimizer/Cargo.toml",
+      "manifest_blob": "f463e790c182452434287c7ccba68dd78a7c69ca",
+      "rust_file_count": 24,
+      "entry_files": [
+        "codex-rs/hepta-prompt-optimizer/src/lib.rs"
+      ],
+      "declared_hepta_dependencies": [
+        "codex-hepta-contracts",
+        "codex-hepta-kg",
+        "codex-hepta-learning-ledger",
+        "codex-hepta-prompt-registry",
+        "codex-hepta-types"
+      ],
+      "full_read_paths": [],
+      "partial_read_paths": [],
+      "delegated_full_paths": []
+    },
+    {
+      "package": "codex-hepta-prompt-registry",
+      "manifest": "codex-rs/hepta-prompt-registry/Cargo.toml",
+      "manifest_blob": "6a22394b289e2af3a7a65d6be3473b6187af77a4",
+      "rust_file_count": 12,
+      "entry_files": [
+        "codex-rs/hepta-prompt-registry/src/lib.rs"
+      ],
+      "declared_hepta_dependencies": [
+        "codex-hepta-contracts",
+        "codex-hepta-types"
+      ],
+      "full_read_paths": [],
+      "partial_read_paths": [],
+      "delegated_full_paths": []
+    },
+    {
+      "package": "codex-hepta-learning-artifacts",
+      "manifest": "codex-rs/hepta-learning-artifacts/Cargo.toml",
+      "manifest_blob": "24ef35d8a42adab0a9d4e8adaca4c2422468c8d7",
+      "rust_file_count": 63,
+      "entry_files": [
+        "codex-rs/hepta-learning-artifacts/src/lib.rs"
+      ],
+      "declared_hepta_dependencies": [
+        "codex-hepta-types"
+      ],
+      "full_read_paths": [
+        "codex-rs/hepta-learning-artifacts/SELF_ITERATION_RUNTIME.md",
+        "codex-rs/hepta-learning-artifacts/src/iteration.rs"
+      ],
+      "partial_read_paths": [],
+      "delegated_full_paths": []
+    },
+    {
+      "package": "codex-hepta-learning-ledger",
+      "manifest": "codex-rs/hepta-learning-ledger/Cargo.toml",
+      "manifest_blob": "ffa6b061fda885aabe867895814c98ff1b3f4092",
+      "rust_file_count": 44,
+      "entry_files": [
+        "codex-rs/hepta-learning-ledger/src/lib.rs"
+      ],
+      "declared_hepta_dependencies": [
+        "codex-hepta-intuition",
+        "codex-hepta-memory-retrieval",
+        "codex-hepta-types"
+      ],
+      "full_read_paths": [],
+      "partial_read_paths": [],
+      "delegated_full_paths": []
+    },
+    {
+      "package": "codex-hepta-ndu",
+      "manifest": "codex-rs/hepta-ndu/Cargo.toml",
+      "manifest_blob": "d92d388b0c5bd29552ed0b2719551af973b5cfc4",
+      "rust_file_count": 56,
+      "entry_files": [
+        "codex-rs/hepta-ndu/src/bin/ndu-feedback-generation.rs",
+        "codex-rs/hepta-ndu/src/bin/ndu-group-control.rs",
+        "codex-rs/hepta-ndu/src/bin/ndu-group-replay.rs",
+        "codex-rs/hepta-ndu/src/bin/ndu-modality-portfolio.rs",
+        "codex-rs/hepta-ndu/src/bin/ndu-named-host-qualification.rs",
+        "codex-rs/hepta-ndu/src/lib.rs"
+      ],
+      "declared_hepta_dependencies": [
+        "codex-hepta-contracts",
+        "codex-hepta-types"
+      ],
+      "full_read_paths": [],
+      "partial_read_paths": [],
+      "delegated_full_paths": []
+    },
+    {
+      "package": "codex-hepta-objective",
+      "manifest": "codex-rs/hepta-objective/Cargo.toml",
+      "manifest_blob": "39085cf5d2edb3766cd1c17cd721d17389ed93cc",
+      "rust_file_count": 23,
+      "entry_files": [
+        "codex-rs/hepta-objective/src/lib.rs"
+      ],
+      "declared_hepta_dependencies": [
+        "codex-hepta-types"
+      ],
+      "full_read_paths": [],
+      "partial_read_paths": [],
+      "delegated_full_paths": []
+    },
+    {
+      "package": "codex-hepta-fleet",
+      "manifest": "codex-rs/hepta-fleet/Cargo.toml",
+      "manifest_blob": "83d94f8284e6aa9148eff95e7904ad74f034c62d",
+      "rust_file_count": 21,
+      "entry_files": [
+        "codex-rs/hepta-fleet/src/bin/hepta-fleet-leased.rs",
+        "codex-rs/hepta-fleet/src/lib.rs"
+      ],
+      "declared_hepta_dependencies": [
+        "codex-hepta-contracts",
+        "codex-hepta-paths"
+      ],
+      "full_read_paths": [],
+      "partial_read_paths": [],
+      "delegated_full_paths": []
+    },
+    {
+      "package": "codex-hepta-matrix-store",
+      "manifest": "codex-rs/hepta-matrix-store/Cargo.toml",
+      "manifest_blob": "211f8fb711d2c91d1421da930c067c28b61315b0",
+      "rust_file_count": 18,
+      "entry_files": [
+        "codex-rs/hepta-matrix-store/src/lib.rs"
+      ],
+      "declared_hepta_dependencies": [
+        "codex-hepta-contracts",
+        "codex-hepta-matrix-protocol",
+        "codex-hepta-paths"
+      ],
+      "full_read_paths": [],
+      "partial_read_paths": [],
+      "delegated_full_paths": []
+    },
+    {
+      "package": "codex-hepta-matrix-sdk",
+      "manifest": "codex-rs/hepta-matrix-sdk/Cargo.toml",
+      "manifest_blob": "f05dad723efd563e268c1fc28b33dd15b733cb53",
+      "rust_file_count": 29,
+      "entry_files": [
+        "codex-rs/hepta-matrix-sdk/src/lib.rs"
+      ],
+      "declared_hepta_dependencies": [
+        "codex-hepta-contracts",
+        "codex-hepta-matrix-protocol",
+        "codex-hepta-matrix-store",
+        "codex-hepta-paths"
+      ],
+      "full_read_paths": [],
+      "partial_read_paths": [],
+      "delegated_full_paths": []
+    },
+    {
+      "package": "codex-hepta-supervisor",
+      "manifest": "codex-rs/hepta-supervisor/Cargo.toml",
+      "manifest_blob": "e160afcff0b63cf67d977c0149bacb58ac295855",
+      "rust_file_count": 77,
+      "entry_files": [
+        "codex-rs/hepta-supervisor/src/bin/hepta-authority-signer.rs",
+        "codex-rs/hepta-supervisor/src/bin/hepta-final-use-approver.rs",
+        "codex-rs/hepta-supervisor/src/bin/hepta-final-use-revocation-signer.rs",
+        "codex-rs/hepta-supervisor/src/bin/hepta-final-use-signer.rs",
+        "codex-rs/hepta-supervisor/src/bin/hepta-supervisor-authority-bundle.rs",
+        "codex-rs/hepta-supervisor/src/bin/hepta-supervisor-intent-recovery.rs",
+        "codex-rs/hepta-supervisor/src/bin/hepta-supervisor-recovery-diagnose.rs",
+        "codex-rs/hepta-supervisor/src/lib.rs",
+        "codex-rs/hepta-supervisor/src/main.rs"
+      ],
+      "declared_hepta_dependencies": [
+        "codex-hepta-agent-protocol",
+        "codex-hepta-contracts",
+        "codex-hepta-control-plane",
+        "codex-hepta-fleet",
+        "codex-hepta-intelligence-eval",
+        "codex-hepta-matrix-protocol",
+        "codex-hepta-memory",
+        "codex-hepta-paths",
+        "codex-hepta-types"
+      ],
+      "full_read_paths": [],
+      "partial_read_paths": [],
+      "delegated_full_paths": []
+    },
+    {
+      "package": "codex-hepta-memory",
+      "manifest": "codex-rs/hepta-memory/Cargo.toml",
+      "manifest_blob": "6ba04f39f78e7d6295c9922d279e37e0492180f2",
+      "rust_file_count": 90,
+      "entry_files": [
+        "codex-rs/hepta-memory/src/lib.rs"
+      ],
+      "declared_hepta_dependencies": [
+        "codex-hepta-cognitive-read",
+        "codex-hepta-cognitive-types",
+        "codex-hepta-contracts",
+        "codex-hepta-kg",
+        "codex-hepta-memory-federation",
+        "codex-hepta-memory-retrieval",
+        "codex-hepta-operations",
+        "codex-hepta-paths",
+        "codex-hepta-types"
+      ],
+      "full_read_paths": [],
+      "partial_read_paths": [],
+      "delegated_full_paths": []
+    },
+    {
+      "package": "codex-hepta-operations",
+      "manifest": "codex-rs/hepta-operations/Cargo.toml",
+      "manifest_blob": "af2e656fcacea8db6ea84d8bdc8715f3aa62e739",
+      "rust_file_count": 20,
+      "entry_files": [
+        "codex-rs/hepta-operations/src/lib.rs"
+      ],
+      "declared_hepta_dependencies": [
+        "codex-hepta-contracts",
+        "codex-hepta-types"
+      ],
+      "full_read_paths": [],
+      "partial_read_paths": [],
+      "delegated_full_paths": []
+    },
+    {
+      "package": "codex-hepta-types",
+      "manifest": "codex-rs/hepta-types/Cargo.toml",
+      "manifest_blob": "753e54835f933be4bf647417b2fb4c90a5e55181",
+      "rust_file_count": 38,
+      "entry_files": [
+        "codex-rs/hepta-types/src/bin/platform-types-registry-bench.rs",
+        "codex-rs/hepta-types/src/lib.rs"
+      ],
+      "declared_hepta_dependencies": [],
+      "full_read_paths": [],
+      "partial_read_paths": [],
+      "delegated_full_paths": []
+    },
+    {
+      "package": "codex-hepta-wire",
+      "manifest": "codex-rs/hepta-wire/Cargo.toml",
+      "manifest_blob": "ab9372f8287d8596794c1ea63d49217b45fd6759",
+      "rust_file_count": 15,
+      "entry_files": [
+        "codex-rs/hepta-wire/src/lib.rs"
+      ],
+      "declared_hepta_dependencies": [
+        "codex-hepta-types"
+      ],
+      "full_read_paths": [],
+      "partial_read_paths": [],
+      "delegated_full_paths": []
+    },
+    {
+      "package": "codex-hepta-matrix-protocol",
+      "manifest": "codex-rs/hepta-matrix-protocol/Cargo.toml",
+      "manifest_blob": "8312e8b0a739d033976c0058a25e5850e3af66a9",
+      "rust_file_count": 2,
+      "entry_files": [
+        "codex-rs/hepta-matrix-protocol/src/lib.rs"
+      ],
+      "declared_hepta_dependencies": [
+        "codex-hepta-contracts"
+      ],
+      "full_read_paths": [],
+      "partial_read_paths": [],
+      "delegated_full_paths": []
+    },
+    {
+      "package": "codex-hepta-matrixd",
+      "manifest": "codex-rs/hepta-matrixd/Cargo.toml",
+      "manifest_blob": "767eeed97bd87c5de0496da1cc51bdfaa73bcce6",
+      "rust_file_count": 32,
+      "entry_files": [
+        "codex-rs/hepta-matrixd/src/bin/hepta-agent-chat-host.rs",
+        "codex-rs/hepta-matrixd/src/bin/hepta-matrix-send-observer.rs",
+        "codex-rs/hepta-matrixd/src/lib.rs",
+        "codex-rs/hepta-matrixd/src/main.rs"
+      ],
+      "declared_hepta_dependencies": [
+        "codex-hepta-agentd",
+        "codex-hepta-contracts",
+        "codex-hepta-fleet",
+        "codex-hepta-matrix-protocol",
+        "codex-hepta-matrix-sdk",
+        "codex-hepta-matrix-store",
+        "codex-hepta-paths",
+        "codex-hepta-supervisor"
+      ],
+      "full_read_paths": [],
+      "partial_read_paths": [],
+      "delegated_full_paths": []
+    },
+    {
+      "package": "codex-hepta-native-gateway",
+      "manifest": "codex-rs/hepta-native-gateway/Cargo.toml",
+      "manifest_blob": "ecad366f0c5bcedb8d37cb32250a0eb94b9ff4f0",
+      "rust_file_count": 2,
+      "entry_files": [
+        "codex-rs/hepta-native-gateway/src/lib.rs"
+      ],
+      "declared_hepta_dependencies": [
+        "codex-hepta-paths",
+        "codex-hepta-runtime",
+        "codex-hepta-wire"
+      ],
+      "full_read_paths": [],
+      "partial_read_paths": [],
+      "delegated_full_paths": []
+    },
+    {
+      "package": "codex-hepta-operator-acceptance",
+      "manifest": "codex-rs/hepta-operator-acceptance/Cargo.toml",
+      "manifest_blob": "91431654f02b5353de11fb7ca7cf9f5f39b4ee93",
+      "rust_file_count": 29,
+      "entry_files": [
+        "codex-rs/hepta-operator-acceptance/src/lib.rs",
+        "codex-rs/hepta-operator-acceptance/src/main.rs"
+      ],
+      "declared_hepta_dependencies": [],
+      "full_read_paths": [],
+      "partial_read_paths": [],
+      "delegated_full_paths": []
+    },
+    {
+      "package": "codex-hepta-paths",
+      "manifest": "codex-rs/hepta-paths/Cargo.toml",
+      "manifest_blob": "2c16f5b19d830d4370d9d1b294fd97eae6b8d1af",
+      "rust_file_count": 4,
+      "entry_files": [
+        "codex-rs/hepta-paths/src/lib.rs"
+      ],
+      "declared_hepta_dependencies": [
+        "codex-hepta-contracts"
+      ],
+      "full_read_paths": [],
+      "partial_read_paths": [],
+      "delegated_full_paths": []
+    },
+    {
+      "package": "codex-hepta-runtime",
+      "manifest": "codex-rs/hepta-runtime/Cargo.toml",
+      "manifest_blob": "ce06a2fdecba8cd647b25e75d3b2f9f9ff42e78b",
+      "rust_file_count": 7,
+      "entry_files": [
+        "codex-rs/hepta-runtime/src/lib.rs"
+      ],
+      "declared_hepta_dependencies": [
+        "codex-hepta-contracts",
+        "codex-hepta-control-plane",
+        "codex-hepta-intelligence",
+        "codex-hepta-learning-ledger",
+        "codex-hepta-paths",
+        "codex-hepta-plasticity",
+        "codex-hepta-types",
+        "codex-hepta-wire"
+      ],
+      "full_read_paths": [],
+      "partial_read_paths": [],
+      "delegated_full_paths": []
+    },
+    {
+      "package": "codex-hepta-shadow-qualification",
+      "manifest": "codex-rs/hepta-shadow-qualification/Cargo.toml",
+      "manifest_blob": "91b8dfb7204a5244374b81ee3ce12b5d08af8e0d",
+      "rust_file_count": 47,
+      "entry_files": [
+        "codex-rs/hepta-shadow-qualification/src/bin/hepta-shadow-live-trial.rs",
+        "codex-rs/hepta-shadow-qualification/src/lib.rs"
+      ],
+      "declared_hepta_dependencies": [
+        "codex-hepta-bellman-operator",
+        "codex-hepta-intelligence-eval",
+        "codex-hepta-learning-artifacts",
+        "codex-hepta-learning-ledger",
+        "codex-hepta-ndu",
+        "codex-hepta-objective",
+        "codex-hepta-types",
+        "codex-hepta-wire"
+      ],
+      "full_read_paths": [],
+      "partial_read_paths": [
+        "codex-rs/hepta-shadow-qualification/src/lane_e_closure_tests.rs"
+      ],
+      "delegated_full_paths": []
+    },
+    {
+      "package": "codex-hepta-governance",
+      "manifest": "codex-rs/ext/hepta-governance/Cargo.toml",
+      "manifest_blob": "229991524ea3a5219054f2b36b87c7708a2d93a6",
+      "rust_file_count": 15,
+      "entry_files": [
+        "codex-rs/ext/hepta-governance/src/lib.rs"
+      ],
+      "declared_hepta_dependencies": [
+        "codex-hepta-contracts",
+        "codex-hepta-evidence"
+      ],
+      "full_read_paths": [],
+      "partial_read_paths": [],
+      "delegated_full_paths": []
+    },
+    {
+      "package": "codex-hepta-memory-extension",
+      "manifest": "codex-rs/ext/hepta-memory/Cargo.toml",
+      "manifest_blob": "b61d81f18a0a19d4606896ab7cfda23662876465",
+      "rust_file_count": 22,
+      "entry_files": [
+        "codex-rs/ext/hepta-memory/src/lib.rs"
+      ],
+      "declared_hepta_dependencies": [
+        "codex-hepta-contracts",
+        "codex-hepta-memory",
+        "codex-hepta-paths"
+      ],
+      "full_read_paths": [],
+      "partial_read_paths": [],
+      "delegated_full_paths": []
+    },
+    {
+      "package": "codex-hepta-prompt-extension",
+      "manifest": "codex-rs/ext/hepta-prompt/Cargo.toml",
+      "manifest_blob": "152fea264155931b3994e98e3c754b8f79c57718",
+      "rust_file_count": 2,
+      "entry_files": [
+        "codex-rs/ext/hepta-prompt/src/lib.rs"
+      ],
+      "declared_hepta_dependencies": [
+        "codex-hepta-types"
+      ],
+      "full_read_paths": [],
+      "partial_read_paths": [],
+      "delegated_full_paths": []
+    }
+  ],
+  "registry_semantics": "All forty roots are recorded present. Registry readiness flags and path presence are declarations/metadata, not independently established runtime activation or production acceptance.",
+  "registry_inconsistency": {
+    "module": "cognitive.store",
+    "flag": true,
+    "narrative": "The same row says production_implementation remains false until exact candidate execution and external bootstrap evidence are current."
+  },
+  "mechanical_source_files": [
+    "derived_files.json",
+    "cargo_inventory.json",
+    "module_entry_surface.json",
+    "module_registry_crosswalk.json",
+    "related_nonworkspace_paths.json"
+  ],
+  "external_repo_boundary": "The separate Hepta repository HIA compiler audit is not silently included in this hepta-private-ci fixed tree."
+}

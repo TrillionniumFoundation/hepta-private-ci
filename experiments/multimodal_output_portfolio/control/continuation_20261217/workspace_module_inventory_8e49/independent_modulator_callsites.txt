@@ -1,0 +1,17 @@
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:codex-rs/hepta-neuron/src/lib.rs:170:pub use plasticity::IndependentModulatorV1;
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:codex-rs/hepta-neuron/src/plasticity.rs:79:pub struct IndependentModulatorV1 {
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:codex-rs/hepta-neuron/src/plasticity.rs:84:impl IndependentModulatorV1 {
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:codex-rs/hepta-neuron/src/plasticity.rs:156:pub fn accumulate_plasticity(
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:codex-rs/hepta-neuron/src/plasticity.rs:158:    independent_modulator: &IndependentModulatorV1,
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:codex-rs/hepta-neuron/src/plasticity.rs:299:fn validate_modulator(value: &IndependentModulatorV1) -> Result<(), PlasticityError> {
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:codex-rs/hepta-neuron/src/plasticity.rs:391:fn modulator_digest(modulator: &IndependentModulatorV1) -> Digest32 {
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:codex-rs/hepta-neuron/src/plasticity_tests.rs:43:    let modulator = IndependentModulatorV1 {
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:codex-rs/hepta-neuron/src/plasticity_tests.rs:51:    let result = checked(accumulate_plasticity(
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:codex-rs/hepta-neuron/src/plasticity_tests.rs:66:    let modulator = IndependentModulatorV1 {
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:codex-rs/hepta-neuron/src/plasticity_tests.rs:71:    let result = checked(accumulate_plasticity(
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:codex-rs/hepta-neuron/src/plasticity_tests.rs:82:    let modulator = IndependentModulatorV1 {
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:codex-rs/hepta-neuron/src/plasticity_tests.rs:88:        accumulate_plasticity(&history(), &modulator, &wrong_dimension, trust_region(),),
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:codex-rs/hepta-neuron/src/plasticity_tests.rs:93:        accumulate_plasticity(&history(), &modulator, &overweight, trust_region()),
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:codex-rs/hepta-neuron/src/plasticity_tests.rs:102:    let modulator = IndependentModulatorV1 {
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:codex-rs/hepta-neuron/src/plasticity_tests.rs:114:    let result = checked(accumulate_plasticity(&history, &modulator, &groups, trust));
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:qualification/module-execution-dossiers/detail/neuron.runtime.md:15:`tick(config, input, predecessor_checkpoint) -> CheckpointAndSignal`; `commit_tick(expected_anchor, successor) -> DurableTickReceipt`; `accumulate_plasticity(signal_history, independent_modulator, trust_region) -> PlasticitySufficientStatistics`. Use the existing sparse_tick and journal surfaces where compatible. Pure tick success is not a durable commit, model invocation or calibrated policy decision.

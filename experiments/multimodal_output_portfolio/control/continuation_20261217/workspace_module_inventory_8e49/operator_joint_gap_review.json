@@ -1,0 +1,58 @@
+{
+  "schema": "world-model-joint-backup-gap-review-v1",
+  "fixed_main": "8e49e8b6d8ce994d898e19e336b2aa9c6884374c",
+  "reviewer": "repo_audit",
+  "classification": "FUTURE_NONLINEAR_INTERFACE_GAP_NOT_ESTABLISHED_OLD_V1_BUG",
+  "independently_full_read": [
+    "556313af114ccfcc3e1215f4da8cd20529f9ae24",
+    "84a4e816121e2534a000906ba3a2c56993284bf1",
+    "31948d161bbbb548f05da562518762b66b537b2c"
+  ],
+  "partially_read": [
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/dataset_bound.rs",
+      "lines": [
+        60,
+        128
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-shadow-qualification/src/lane_e_closure_tests.rs",
+      "lines": [
+        395,
+        455
+      ]
+    }
+  ],
+  "findings": [
+    "Original samples retain jointly observed outcome and next_state_id; fit compresses these into state/action-wide mean outcome and next-state counts/probabilities.",
+    "WorldModelPredictionV1 does not expose per-branch outcome distributions. A source digest authenticates identity but does not invert into joint numerical observations.",
+    "Mean reward plus marginal next-state distribution suffice for the linear risk-neutral backup, without reward-next independence, subject to recorded Q32 rounding.",
+    "Current V1 documentation explicitly states a bounded qualification baseline. lib.train is an explicitly documented build_targets compatibility alias.",
+    "Inspected wrapper forwards the full original typed samples after receipt membership checks. Inspected qualification consumer does not use this model as a nonlinear NDU joint backup.",
+    "Exact symbol searches over codex-rs/tools/qualification/experiments found only exports/wrappers/tests/docs for the relevant API; this is not a universal absence proof for other models or external callers.",
+    "No terminal field is defined in WorldModelSampleV1. A future joint interface needs a separately frozen terminal/state contract, not guessed next-state semantics.",
+    "Preserving the old V1 and adding an optional joint model/backup is a source-compatible direction; no Rust change is made by this audit."
+  ],
+  "pure_algebra": {
+    "lawA": "(x,+1),(y,-1), each 1/2",
+    "lawB": "(x,-1),(y,+1), each 1/2",
+    "shared_mean": 0,
+    "shared_next_probabilities": "1/2,1/2",
+    "eta": "log(2)",
+    "Zx": 1,
+    "Zy": "1/2",
+    "partitionA": "3/4",
+    "partitionB": "9/8",
+    "executed": false
+  },
+  "independent_agent_review": "ad183d3547bff5b65045700b718bb39a16bbfd16",
+  "executions": {
+    "build": 0,
+    "test": 0,
+    "fit": 0,
+    "RNG": 0,
+    "H": 0,
+    "refs": 0
+  }
+}

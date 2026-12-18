@@ -1,0 +1,45 @@
+{
+  "schema": "hepta_bellman_operator_static_scope_v1",
+  "reviewer": "control_theory",
+  "revision": "8e49e8b6d8ce994d898e19e336b2aa9c6884374c",
+  "full_read_blobs": [
+    "84a4e816121e2534a000906ba3a2c56993284bf1",
+    "d3c69947553c8c108c7c7dc3cfc33ee1ccb40f22",
+    "556313af114ccfcc3e1215f4da8cd20529f9ae24",
+    "e5d070ea8162e98353961aa133636c5d965bbfdc",
+    "31948d161bbbb548f05da562518762b66b537b2c"
+  ],
+  "findings": [
+    "lib train is a build_targets compatibility alias, using supplied reward/next_value and checked Q32 arithmetic.",
+    "learned implements actual empirical tabular fitting over the complete sensor/action grid; targets remain caller-supplied, not general NDU driver or joint model gradients.",
+    "world_model retains a whole state/action mean outcome plus next-state histogram, not their joint distribution. Largest-remainder Q32 frequencies sum exactly to one but need not equal empirical rational frequencies individually.",
+    "Reviewed predictions explicitly retain synthetic/DENY_ALL qualification. No production policy mutation or natural-science gain is certified.",
+    "WorkControl checks deadline/cancellation cooperatively at sample/cell/group boundaries; it is not preemption of sort/hash/allocation or an instruction counter.",
+    "NATIVE_MAPPING covers additional auth/strict/loaded/dataset and owner routes; those bodies were not reviewed in full."
+  ],
+  "joint_law_hand_counterexample": {
+    "lawA": "(x,+1),(y,-1), each 1/2",
+    "lawB": "(x,-1),(y,+1), each 1/2",
+    "shared": "mean reward=0, next-state probabilities 1/2",
+    "eta": "log(2)",
+    "Zx": "1",
+    "Zy": "1/2",
+    "partitions": [
+      "3/4",
+      "9/8"
+    ],
+    "scope": "Pure algebra, no new fixture or execution; demonstrates insufficiency of marginal/mean summaries for nonlinear joint backups."
+  },
+  "additional_search": "Static git grep at the stated revision for fit_tabular_operator/fit_transition_model in bellman-operator, shadow-qualification, learner, learning and experiments. Matched wrapper/test/owner-terminal lines read, not complete caller bodies; no repository-wide absence claim.",
+  "execution": {
+    "ast": false,
+    "build": false,
+    "test": false,
+    "fit": false,
+    "oracle": false,
+    "rng": false,
+    "model": false,
+    "H": false,
+    "refs": false
+  }
+}
