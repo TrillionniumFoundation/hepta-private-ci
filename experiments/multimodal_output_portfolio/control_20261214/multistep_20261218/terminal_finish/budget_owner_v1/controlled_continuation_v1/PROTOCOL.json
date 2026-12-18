@@ -1,0 +1,138 @@
+{
+  "schema": "muni-controlled-continuation-protocol-v1",
+  "status": "Full source/protocol review draft; no new decoder or audit execution has been issued.",
+  "source_git_blobs": {
+    "continuation.py": "0d2e5e92bbc23d0973a9a970fce629a969538e90",
+    "run_continuation.py": "469439992c255a54bdd5b5d4f82a8943cbdab34f",
+    "audit.py": "9d1ebe95d464814156318555f36911e6d42709b3",
+    "DESIGN_ZH.md": "0f582ae06e2a8c313adab8d639762c65b48f02cb"
+  },
+  "owner_source_git_blob": "d996e5914e52bc479d8919493af649fc98f085d6",
+  "owner_source_commit": "8806759cff956b29004f8f76fea5afb338e25a45",
+  "adapter_source_git_blob": "ff0e8f60935725ca91ce0b90fe6e1684cdcfc599",
+  "adapter_source_commit": "fd41e5ea767427efa7aa35f2142b5c1f0226b216",
+  "prior_adapter_evidence_commit": "c077586be84239093000308003d09cd71fb3f743",
+  "equal_generation_source_commit": "63c8b045b4478c9899cd1198a450214af02670c4",
+  "equal_protocol_sha256": "18500275edb7958ae738df4874fad7d008f6024800cf9df88362f5407fe2a78c",
+  "equal_sources_git_blobs": {
+    "admission.py": "78a8557d1cf3c510ed97cfe5522998272ff8e6cd",
+    "integrators.py": "07203e54daa46834d3760b614f00d8f5a9e10a7b",
+    "reporting.py": "8f0b09c1ad0b9e4655909390e53eede7fa6892f3",
+    "run_equal.py": "a78a064643aed5b133a7aec1054e37c99634f6ed",
+    "PROTOCOL.json": "8202689a0e242e1503a00399369aca77b9e52fa9",
+    "DESIGN_ZH.md": "88629decc1ae3366ee0829b7299315807f4d55fd"
+  },
+  "audit_reference_files": {
+    "results/RESULT.json": "3625b580a2d2e49090a4b6a0cb3bfa39e07331b4ee6ce0ca7eee7e5aaad82ff3",
+    "results/EXECUTED_LEDGER.json": "0d9f4ccf570b656f93a720f687eb51fe4e08e23f118ab7c1c0e8e0434161a090",
+    "results/MODEL_BINDING.json": "df9c73548c9e0698f150e3de96e05c42bb797e2e1b0770a360688ecc46a68a24",
+    "results/seed1011101_mean_matched_steps25_prefix1.npz": "ecc58ac8c8aa86167b7ad467bc19e8bdbb39651975dbe281780b5353a5f03576",
+    "results/seed1011101_mean_matched_steps25_prefix7.npz": "c5d63b9e0421c3d630922c4df61433a3b228efe44d27b37c6ef81bc7ba4e1e35"
+  },
+  "cohort_key": "seed1011101_mean_matched_steps25",
+  "context_key": "seed1011101__mean__context",
+  "noise_key": "seed1011101__flow_noise",
+  "path_id": "muni-controlled-continuation-v1/path0",
+  "initial_state": "Original stored noise in a fresh PrefixCursor at k0, no inherited or restored prefix work.",
+  "path_cap": 16,
+  "terminal_reserve": 2,
+  "verified_prefix_calls": 0,
+  "fixed_control_sequence": [
+    {
+      "kind": "continue",
+      "from_step": 0,
+      "to_step": 1,
+      "new_batch_nfe": 2,
+      "expected_owner_revision": 2
+    },
+    {
+      "kind": "continue",
+      "from_step": 1,
+      "to_step": 7,
+      "new_batch_nfe": 12,
+      "expected_owner_revision": 4
+    },
+    {
+      "kind": "terminal",
+      "from_step": 7,
+      "terminal_u": 1,
+      "new_batch_nfe": 2,
+      "expected_owner_revision": 6
+    }
+  ],
+  "restore_scope": "After k1, save and restore a distinct cursor from this new run and attach the serialized current checkpoint to the same live owner. No budget counter restoration.",
+  "terminal_sha256": "269cded059d3a02946696f5d0e8cee5152fc787407dbe1fad3ac0e3cef51723f",
+  "terminal_reference": "Original paid k7 FINISH output, not the original complete25-step endpoint.",
+  "trace_fields": [
+    "context",
+    "raw_shape",
+    "raw_sha256",
+    "time",
+    "class_labels",
+    "context_sha256"
+  ],
+  "boundary_checks": [
+    "stale_initial_alias",
+    "stale_first_continuation",
+    "stale_checkpoint_restore",
+    "terminal_reserve_cannot_be_spent",
+    "terminal_alias_after_close",
+    "same_path_reallocation"
+  ],
+  "runtime": {
+    "route": "cpu_reference",
+    "device": "cpu",
+    "python": "3.12.3",
+    "packages": {
+      "Pillow": "13.0.0",
+      "einops": "0.8.2",
+      "numpy": "2.4.6",
+      "torch": "2.14.1+cpu",
+      "torchvision": "0.29.2+cpu"
+    },
+    "threads": 1,
+    "interop_threads": 1,
+    "science_seconds": 240,
+    "outer_seconds": 300,
+    "memory_max_bytes": 4294967296,
+    "preferred": "Normal HeptaRuntime Colab/Kaggle only after exact CPU asset/environment admission; existing original CPU venv is allowed. CUDA is not admitted.",
+    "audit_seconds": 30
+  },
+  "acceptance": {
+    "new_batch_nfe": 16,
+    "new_sample_nfe": 128,
+    "new_linear_mac": 8782872576,
+    "linear_layer_invocations": 576,
+    "routes": 3,
+    "owner_meter_entry_and_complete_exactly_equal": true,
+    "zero_new_work_rejections": 6,
+    "source_audit_groups": 12,
+    "array_byte_tolerance": 0,
+    "inherited_or_recounted_calls": 0,
+    "unchanged_parameter_tensors": 75,
+    "new_noise_draws": 0,
+    "encoder_calls": 0,
+    "clip_calls": 0,
+    "training_steps": 0,
+    "quality_evaluated": false
+  },
+  "science_outputs": [
+    "RESULT.json",
+    "EXECUTED_LEDGER.json",
+    "MODEL_BINDING.json",
+    "OUTPUTS.npz",
+    "STAGE_continue_1.json",
+    "STAGE_continue_7.json",
+    "STAGE_finish.json",
+    "CHECKPOINT_STEP1.npz",
+    "CHECKPOINT_STEP7.npz",
+    "OWNER_CHECKPOINT_STEP1.json",
+    "OWNER_CHECKPOINT_STEP7.json"
+  ],
+  "audit_outputs": [
+    "AUDIT.json",
+    "AUDIT_CASES.jsonl"
+  ],
+  "execution": "Root freezes source and then one launcher/request. One create-only namespace; sources/results siblings. Science succeeds and source binding is unchanged before one standalone audit child; complete raw stdout/stderr and outer/start/dispatch/end receipts. Source or audit failures and partial arrays persist; no automatic scientific rerun.",
+  "scope": "One process, one decoder, serial cooperative operations, fixed continuation sequence and physical delivery/accounting. No NDU policy learning, future-quality action choice, simultaneous allocation, cross-process journal, crash replay or arbitrary asynchronous-cancellation guarantee."
+}
