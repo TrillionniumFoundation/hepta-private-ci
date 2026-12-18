@@ -6,6 +6,9 @@ use ed25519_dalek::Signature;
 use ed25519_dalek::VerifyingKey;
 
 use crate::AuthBusAuthorityError;
+use crate::IssuerLifecycleState;
+use crate::IssuerPurpose;
+use crate::IssuerRecord;
 use crate::push_id;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -19,6 +22,19 @@ pub struct SettlementIssuerRegistration {
     pub key_epoch: Generation,
     pub verifying_key: VerifyingKey,
     pub revoked: bool,
+}
+impl SettlementIssuerRegistration {
+    pub(crate) fn from_record(record: &IssuerRecord) -> Result<Self, AuthBusAuthorityError> {
+        if record.purpose != IssuerPurpose::Settlement {
+            return Err(AuthBusAuthorityError::SettlementIssuerMismatch);
+        }
+        Ok(Self {
+            issuer_id: record.issuer_id.clone(),
+            key_epoch: record.key_epoch,
+            verifying_key: record.verifying_key,
+            revoked: record.state != IssuerLifecycleState::Active,
+        })
+    }
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
