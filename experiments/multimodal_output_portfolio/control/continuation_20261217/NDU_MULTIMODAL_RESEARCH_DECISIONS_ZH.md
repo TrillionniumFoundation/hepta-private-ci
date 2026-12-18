@@ -1,6 +1,6 @@
 # NDU 多模态 output portfolio：研究判断与实现决策
 
-本页连接仓库审计、条件推导与实际实验。最新新增固定根η/风险状态、有限双滤波/DPP、样本partition更新的真实首跑、HIA三操作核与真实二进制/SMT、main009f十二文件审阅和V4 cache实现；最新范围见第11节。全部失败、负结果、未知执行与来源范围保留。当前状态见 [CURRENT_STATUS](../CURRENT_STATUS_20261214_ZH.md)，关闭条件见 [BLOCKER_ACCEPTANCE](BLOCKER_ACCEPTANCE_ZH.md)。
+本页连接仓库审计、条件推导与实际实验。最新新增固定根η/风险状态、有限双滤波/DPP、样本partition更新的真实首跑、HIA三操作核与真实二进制/SMT、main009f十二文件审阅和V4 cache实现；最新范围见第14节；第11–13节保留各自时点的历史状态。全部失败、负结果、未知执行与来源范围保留。当前状态见 [CURRENT_STATUS](../CURRENT_STATUS_20261214_ZH.md)，关闭条件见 [BLOCKER_ACCEPTANCE](BLOCKER_ACCEPTANCE_ZH.md)。
 
 ## 1. 判断
 
@@ -384,3 +384,50 @@ ec06415唯一触发的[run50314502248](https://github.com/TrillionniumFoundation
 
 [最新合同与实现判断](HIA_NDU_TRAINING_BOUNDARY_20261218_ZH.md)对Hepta a2f/Runtime e615五份当前合同全文审读。变化Core在受支持域内必须保持实际baseline行为，是编译优化的接受条件；学习有意改变参数和输出，由owner版本与共同NDU任务评价负责。
 随机轨迹费用须进入共同收益或递归driver；仅对明确的外层J−κ目标才外扣κ，已计费用不得重复扣。新来源不代表安装升级或本任务新增HIA机器执行；高维tensor、浮点、梯度和GPU仍需真实证据。
+
+
+## 14. 2026-12-18 17:46 UTC：实际数值、私有训练更新与自然生成候选
+
+### 14.1 真实 Rust point 已接严格参考
+
+[52a8584原件](owner_numeric_actions_v1/actual_50314502248/RESULT_ZH.md)包含run50314502248的64/64 JUnit、46命令、1,501,252B/358成员ZIP与全部来源针。测试绑定2bc2d45；test32.377448s、fix9.233772s、fmt0.214887s，后处理两个numeric源按正确前像应用，两个已被Stage2改变的controlled源未覆盖。后处理字节没有借测试前结果外推为已重测。
+
+六组从实际stderr抽取，完整重建owner/model/profile/source/target/count/N及F64原位字。独立严格接收6/6，CPU0.230695s、wall0.278702s；原核心与输入前后字节相同。实际F64的0.7解释为精确二进制有理值。
+
+read的CE向外显示为[0.332899211411,0.332899211412]、[−0.00329301838457,−0.00329301838456]、[−0.931336731959,−0.931336731958]；相应点绝对误差严格上界为2.22033183658e−16、1.28923692150e−16、7.25534349004e−18。abstain精确0。该有限两动作比较已经显示风险参数改变最优动作；严格判定使用原Fraction端点。
+
+F64点不落在极窄真值包含区间内不等于失败，评价是点到真值区间的误差。tilted weights误差、生产普遍数值界与自然总体保证保持未建立；孤立六行数值自洽也不能自授owner来源认证。
+
+### 14.2 真实 resident 到私有下一代
+
+[8c4bc46源码及审阅](terminal_table_update_v2/ROOT_APPLICATION_ZH.md)接入真实native owner：opaque resident、原Memory/ledger/registry、Evaluator signed freeze、实际full-mean Replay范围、同producer/objective/run下一generation、完整cell mask和实际fit/process工作共同绑定候选。源码794行与合同/审阅分开提交，尚待真正编译、测试、fix/fmt。
+
+同一plan/evidence在拟合后及发布前后重新freeze。独审发现并修复ACK重试问题：原source撤销或resident消失后的失败，仍可返回同一完整操作的真实历史ACK及原错误，既不恢复模型也不恢复授权；历史查账自身失败仍可能替代前置错误，此限制保留。原fixture补相应真实重试断言，未运行不写通过。
+
+监督仍是指定terminal表的条件均值，不是风险敏感partition目标或NDU advantage。process HWM是整进程历史近似观察，不是本次独占working set；原None未填零。通用CellUpdate、耐久累计失败费用、共享参数全局选择与NDU credit继续开放。
+
+### 14.3 环境首次成功与真实媒体入口
+
+V1–V5失败原件保留；正式metadata的112477B原stdout与63成员archive已闭合。V6正常job1a28a2e1f85-774e-5f37权威succeeded/exit0，六命令成功且清组，39包/10个Transformers源针符合固定锁；wall140.062720s、CPU55.596174s。原24官方轮55350765B并行下载32.352076s，未取用V5未观测缓存。
+
+模型资产请求绑定实际environment及runtime两SHA。原job1a28a362b03-774e-5f81启动unknown，正常status/read未找到原job目录；正式retire_unobserved只封未来启动，历史未知与quiescence未证实保留。没有把提交请求写成已下载模型。原create-only资产stage在任何GET之前原子创建，恢复未删除它或把未知partial当完整资产。新同源同预算job1a28a3e2d7b-774e-5fc8已真正launched；原子stage互斥不能被解释为旧历史从未执行。
+
+[EPIC16元数据](epic_candidate16/)固定16个不同participant、8train/8eval，16原URL的HEAD完整stdout均200、无redirect，总声明1956384776B。随后从原job目录正常读取exit/started/witness，绑定同job/nonce及exit原SHA，确认exit0、完整durable日志；五次status运输失败保留。完整MP4正文/MD5/SHA、真实音轨/PTS、clean/damaged派生和64自然encoder均为后续门。许可与研究范围按原资料保留。
+
+### 14.4 完整神经输出过程的参考实现
+
+[神经媒体候选](neural_media_worker_v1/CONTRACT_AND_PLAN_ZH.md)的四新源1101行与原严格参考242行已全文双审，独立peer5976无剩余静态阻断；未执行。827187参数覆盖初值adapter、受控forward、policy与四类head。公共状态只接实际输出bytes的解码反馈，target/packet ID与私有创新标签不传入公共树构造。
+
+每context实际产生四种基线媒体，再最多两次refine/STOP。UTF8、PNG、PCM WAV、4fps AVI来自实际head，统一质量Q=Σq/8+min(q)/2在完整终端组合上评分，结构费用另计。该逻辑fee未校准为实际部署成本，简单重构质量也不代表自然语义能力。
+
+dyadic五动作k/16与两级实际反馈构成73叶、分母1024的完整law；八context合584atoms/N8192。这是解析概率分母，不是8192个IID样本。收益Q32量化的两端总误差至多2^-32，只有严格CE新下界减旧上界大于该数才接受，所以实际完成后gated提交能证明改进同一有限训练目标；评价participant收益另报。
+
+连续surrogate autograd只提出candidate；argmax、codec和dyadic后的真实联合law决定提交。四臂各固定四轮，全部16proposal与初值17checkpoint保留，hold不删。固定同一generator的public-history自由菜单放松给有限policy regret上界，不声称共享神经权重可达或generator全局最优。
+
+真实自然bank、64次forward和父监督必须完成后才可首次执行。拟96MiB/600秒为独立新阶段合同，未修改旧运行门。遗漏prefix媒体不能从hash独立评分，gradient hash也不能重建未保存梯度；这两项限制已在合同和peer中说明。
+
+### 14.5 主干与工程队列
+
+[main430f固定审阅](main430f_incremental_audit/MAIN430F_INCREMENTAL_REVIEW_ZH.md)相对009f有15提交，净一测试文件+4行；Root全文读608行/19773B，新增退役identity及实际reverse服务断言，没有净生产源码变化，不扩大旧全仓语义覆盖。
+
+旧cache V1因缺两件include_str文档而编译失败，完整187成员ZIP已回收；V2补齐30针，run50335953407在17:26仍queued。fc6733 owner门50333844087同样queued。二者都不能证明后来的8c4bc46已通过；新工程门须绑定实际所执行的源码。

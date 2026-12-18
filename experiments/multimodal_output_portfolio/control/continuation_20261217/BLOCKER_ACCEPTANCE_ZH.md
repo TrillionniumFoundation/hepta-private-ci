@@ -1,6 +1,20 @@
 # 原目标剩余 blocker 的可验收定义
 
-## 2026-12-18 14:54 UTC：实际拟合回执、模型环境与新证明
+## 2026-12-18 17:46 UTC：当前实际进展
+
+| 范围 | 已完成 | 尚待完成 |
+| --- | --- | --- |
+| Rust数值 | 52a8584已推完整358成员ZIP，2bc2d45原64/64测试；六组真实owner/model/target/F64与严格区间独立接收6/6 | tilted weights误差、自然总体、完整critic；格式后源码未借旧测试外推 |
+| 私有训练更新 | 8335ae8实际process观察、8c4bc46真实resident/Evaluator freeze/full mask/下一代绑定；ACK重试修正及独审已推 | 新源码真实工程门、通用CellUpdate、NDU credit和耐久累计费用 |
+| 四模态环境 | V6原job1a28a2e1f85-774e-5f37权威succeeded/exit0；六命令及39包通过，wall140.062720s/CPU55.596174s | 完整环境archive；模型15资产、首12实际forward与自然64forward |
+| 模型资产 | 源、固定API及请求已绑定真实环境回执/运行锁 | 旧1a28a362b03-774e-5f81已retire_unobserved、历史unknown保留；新同源同预算job1a28a3e2d7b-774e-5fc8已真正launched，完整资产/forward待收 |
+| 自然数据 | EPIC16元数据/participant划分已核，16条HEAD完整stdout均200，总声明1,956,384,776B | 原exit/started/witness已绑定同job/nonce及exit SHA，确认exit0、日志完整durable；MP4全字节/MD5/SHA、真实audio/PTS、派生bank待验 |
+| 神经生成 | 四新模块1101行与原区间242行已全文审读，独立peer5976通过静态门；827187参数、四臂、真实bytes反馈与严格CE接受已冻结 | bank、父资源监督和唯一首次实际训练；源码不等于实验结果 |
+| 主干与缓存 | main430f净1测试文件+4行、608行全文审；旧cache V1编译缺docs的原件已完整回收，V2已补针 | 17:26查询owner旧门50333844087及cache V2门50335953407仍queued |
+
+V1–V5环境失败原件与诊断unknown保留；V6成功没有改写它们。正式metadata原stdout112477B及63成员archive已在866ae34完成独立接收。旧Colab完整模型输入能力与Kaggle401仍分别保留，当前桌面任务均经正常hepta-runtime入口。以下历史段落按其时间解释，最新状态以本节与对应实际报告为准。
+
+## 2026-12-18 14:54 UTC 历史状态：实际拟合回执、模型环境与新证明
 
 | 项目 | 本轮已完成 | 仍待验收 |
 | --- | --- | --- |
@@ -87,6 +101,8 @@ policy90结果在本稿中明确归因root的实际回收；本稿作者未重�
 
 ## B1：生产learner与CellUpdatePort接线
 
+最新8c4bc46已加入专用Terminal-table V2私有候选、真实freeze和ACK恢复；源审完成，工程执行待验收。条件均值监督不等于NDU advantage，一般CellUpdatePort及耐久累计成本仍开放。
+
 现状：[生产接线增量审阅](PRODUCTION_WIRING_SOURCE_REVIEW_ZH.md)已全文核19个源码（5旧全文复核、2旧局部补全、12新增全文），另5个局部。已有Q32动态owner证据→独立评价→参数proposal，以及从真实Decision/Outcome派生的窄terminal训练、发布、加载、预测生产链。通用CellUpdatePortV1显式实现仍仅见测试，Q24 IndependentModulatorV1缺安全首构造入口；这些缺口不能泛化成全部生产learner/modulator不存在。静态存在不冒称本轮运行成功。
 
 - 为明确profile接通非测试learner adapter，绑定真实数据/目标、trainable mask、预算、候选参数及source frontier/generation/dataset版本。
@@ -103,7 +119,7 @@ policy90结果在本稿中明确归因root的实际回收；本稿作者未重�
 
 现状：旧 WorldModelSampleV1 的配对输入仍被旧预测归约为 mean outcome 和 next-state 边际。新 14ef7d2 JointWorldModelV1 已保留不可变联合原子、完整来源与整数 count/N；e8732f2 的固定风险 entropic backup 从该模型内部查询，并要求冻结 continuation 覆盖全部预测后继。旧接口保留。e873首跑的12个新增joint/entropic测试通过、旧loaded harness失败原件保留。bc45090修复该harness并加入owner联合终端源；独立Actions run50287439796现已真实59/59通过，其中4个owner测试逐件匹配JUnit与stderr。实际fix/fmt后4个文件已应用，但测试源仍明确为bc45090。Mac两次仍保留未进入测试的历史。
 
-新增 [总体误差证明](population_joint_entropic/POPULATION_JOINT_ENTROPIC_ZH.md)说明：连续总体的 raw empirical TV=1；数据选择出的 target 即使完整、不可变并有 digest，也不能套单固定函数 IID 界。可用路线是先冻结完整 payoff 后独立校准，或事前统一函数类/共同几何 W1 事件。[受限严格数值包络](empirical_entropic_interval/ACTUAL_RESULT_ZH.md)已完成证明、独审和首次实际检查；它绑定所给精确count/Q32/F64输入，尚未绑定真实Rust point及其owner，所以生产数值误差字段仍None。实际 owner 取样、总体支持/范围、完整 continuation、critic 残差和真正的部署消费者依旧开放，不能由源 API 替代。见[生产审阅](PRODUCTION_WIRING_SOURCE_REVIEW_ZH.md)。
+新增 [总体误差证明](population_joint_entropic/POPULATION_JOINT_ENTROPIC_ZH.md)说明：连续总体的 raw empirical TV=1；数据选择出的 target 即使完整、不可变并有 digest，也不能套单固定函数 IID 界。可用路线是先冻结完整 payoff 后独立校准，或事前统一函数类/共同几何 W1 事件。[受限严格数值包络](empirical_entropic_interval/ACTUAL_RESULT_ZH.md)已完成证明、独审和首次实际检查；它绑定所给精确count/Q32/F64输入；52a8584又完整绑定六组真实owner日志与实际point并完成严格接收。这一有限来源门已闭合，生产普遍数值误差字段仍None，tilted weights及自然总体继续开放。实际 owner 取样、总体支持/范围、完整 continuation、critic 残差和真正的部署消费者依旧开放，不能由源 API 替代。见[生产审阅](PRODUCTION_WIRING_SOURCE_REVIEW_ZH.md)。
 
 - 保留旧V1用途，增加同一state/action下的joint predictor/backup，明确outcome、next-state、创新、时钟/持有时长、reset和费用的联合配对、权重、terminal、精度、来源和模型/critic版本；实际scheme不需要某字段时给出条件化简依据。
 

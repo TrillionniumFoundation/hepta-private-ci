@@ -1,19 +1,20 @@
 # NDU 多模态输出组合：当前状态
 
-更新于 2026-12-18 14:54 UTC；沿用既有文件名。此前状态保留于 [312fbbe 之后的完整快照](continuation_20261217/status_archive/CURRENT_STATUS_BEFORE_20261218_1000_ZH.md)。[研究报告](continuation_20261217/NDU_MULTIMODAL_RESEARCH_DECISIONS_ZH.md)给出控制形式、训练分工、原件与适用范围。
+更新于 2026-12-18 17:46 UTC；沿用既有文件名。此前状态保留于 [312fbbe 之后的完整快照](continuation_20261217/status_archive/CURRENT_STATUS_BEFORE_20261218_1000_ZH.md)。[研究报告](continuation_20261217/NDU_MULTIMODAL_RESEARCH_DECISIONS_ZH.md)给出控制形式、训练分工、原件与适用范围。
 
-## 2026-12-18 14:54 UTC：实际拟合回执、模型环境与新证明
+## 2026-12-18 17:46 UTC：当前实际进展
 
-| 项目 | 本轮已完成 | 仍待验收 |
+| 范围 | 已完成 | 尚待完成 |
 | --- | --- | --- |
-| 真实学习计量 | 2bc2d45 controlled-fit；6c3bc48 在原 sample/cell 循环完成后逐项计数，同一调用记录 elapsed，普通失败保留原错误和完成前缀 | stage2 四项新测试尚未执行；Agentd真实消费者、credit及版本化内存口径继续接线 |
-| 实际Rust数值 | 2bc2d45 actual owner point observer 与5f3b4b3独立接收器已发布 | numeric run50314502248在14:48仍queued，尚无真实六行位字/区间接收；该门不覆盖后来的stage2 |
-| 模型入口 | 5f3b4b3完整保存desktop job 1a2898bd2b4-774e-596a预检：exit0，stdout24,094B、stderr0 | 新独立CPU环境已启动 job 1a289a5275b-774e-5a36，尚未完成；15完整模型资产与12真实forward待执行；此预检不是模型资格 |
-| Encoder理论 | 新证明给失配概率与良路径收益偏差的锐合并界，以及信息缺口/共享参数缺口/评价误差/优化残差的分账；207行全文与独审均完成 | 自然任务对应常数未知，不由同维或cosine填零 |
-| HIA | 最新Hepta a2f95f5与Runtime e6156de五合同全文审；区分编译baseline等价与有意改变输出的学习接受条件 | 主干源不代表部署升级；没有新增tensor/梯度/GPU执行 |
-| 缓存 | 原workspace两crate gate已单次提交 | run50304023397在14:48同样queued，无新增工程通过结果 |
+| Rust数值 | 52a8584已推完整358成员ZIP，2bc2d45原64/64测试；六组真实owner/model/target/F64与严格区间独立接收6/6 | tilted weights误差、自然总体、完整critic；格式后源码未借旧测试外推 |
+| 私有训练更新 | 8335ae8实际process观察、8c4bc46真实resident/Evaluator freeze/full mask/下一代绑定；ACK重试修正及独审已推 | 新源码真实工程门、通用CellUpdate、NDU credit和耐久累计费用 |
+| 四模态环境 | V6原job1a28a2e1f85-774e-5f37权威succeeded/exit0；六命令及39包通过，wall140.062720s/CPU55.596174s | 完整环境archive；模型15资产、首12实际forward与自然64forward |
+| 模型资产 | 源、固定API及请求已绑定真实环境回执/运行锁 | 旧1a28a362b03-774e-5f81已retire_unobserved、历史unknown保留；新同源同预算job1a28a3e2d7b-774e-5fc8已真正launched，完整资产/forward待收 |
+| 自然数据 | EPIC16元数据/participant划分已核，16条HEAD完整stdout均200，总声明1,956,384,776B | 原exit/started/witness已绑定同job/nonce及exit SHA，确认exit0、日志完整durable；MP4全字节/MD5/SHA、真实audio/PTS、派生bank待验 |
+| 神经生成 | 四新模块1101行与原区间242行已全文审读，独立peer5976通过静态门；827187参数、四臂、真实bytes反馈与严格CE接受已冻结 | bank、父资源监督和唯一首次实际训练；源码不等于实验结果 |
+| 主干与缓存 | main430f净1测试文件+4行、608行全文审；旧cache V1编译缺docs的原件已完整回收，V2已补针 | 17:26查询owner旧门50333844087及cache V2门50335953407仍queued |
 
-完整模型预检发现CPU-only Torch 2.14.1/torchvision0.29.2；transformers、tokenizers、safetensors、av及huggingface-hub尚缺。约64.4GB可用盘、43.8GiB可用主存是当时观察，不是资源预留。GPU存在和忙闲metadata没有被当作GPU计算资格。新的正常desktop业务使用独立目录与环境，旧Colab缺模型输入能力及Kaggle401仍分别记账。
+V1–V5环境失败原件与诊断unknown保留；V6成功没有改写它们。正式metadata原stdout112477B及63成员archive已在866ae34完成独立接收。旧Colab完整模型输入能力与Kaggle401仍分别保留，当前桌面任务均经正常hepta-runtime入口。以下历史段落按其时间解释，最新状态以本节与对应实际报告为准。
 
 ## 研究判断
 
@@ -23,14 +24,15 @@ encoder 形成共同信息状态，再以递归 NDU 控制多个真实生成过�
 
 | 项目 | 当前事实与范围 |
 | --- | --- |
-| 仓库覆盖 | main 8e49 全树 12,592 路径、239 Cargo、190 workspace 成员、52 Hepta crate；55 件全文及明确局部语义阅读。main 1c9bba2 的四个 Rust 增量已审，盘点 12,594 文件。另已完成 main 009f202 的 provider-turn snapshot 净差分3文件/543新增行及3文件全文审阅；准确范围见[owner与main增量原账](continuation_20261217/owner_terminal_joint_design/OWNER_JOINT_TERMINAL_DESIGN_ZH.md)。固定快照的计数和阅读范围不自动外推到后续main。固定main009f另完成12个新文件全文（301,978B／7,813行），已与旧三份阅读账去重；[新审阅](continuation_20261217/main009f_encoder_pipeline_audit/MAIN009F_ENCODER_PIPELINE_REVIEW_ZH.md)确认真实Q24投影/序列reader存在，但媒体encoder、decoder完成回执与在线NDU连接仍缺。7c2c37a是旧PR base，不能当本轮新main；正常三读current main仍009f，新增main差分为0。 |
+| 仓库覆盖 | main 8e49 全树 12,592 路径、239 Cargo、190 workspace 成员、52 Hepta crate；55 件全文及明确局部语义阅读。main 1c9bba2 的四个 Rust 增量已审，盘点 12,594 文件。另已完成 main 009f202 的 provider-turn snapshot 净差分3文件/543新增行及3文件全文审阅；准确范围见[owner与main增量原账](continuation_20261217/owner_terminal_joint_design/OWNER_JOINT_TERMINAL_DESIGN_ZH.md)。固定快照的计数和阅读范围不自动外推到后续main。固定main009f另完成12个新文件全文（301,978B／7,813行），已与旧三份阅读账去重；[新审阅](continuation_20261217/main009f_encoder_pipeline_audit/MAIN009F_ENCODER_PIPELINE_REVIEW_ZH.md)确认真实Q24投影/序列reader存在，但媒体encoder、decoder完成回执与在线NDU连接仍缺。7c2c37a是旧PR base。最新已审固定main430f相对009f有15提交、净1测试文件+4行，Root完整读608行/19773B，生产净差分0；[范围原件](continuation_20261217/main430f_incremental_audit/READ_SCOPE.json)不外推为全仓每行已审。 |
 | 生产接线 | 另有 19 件全文、5 件局部的逐件阅读账本；Q32 owner 评价/proposal 和窄 terminal 的真实 Decision/Outcome→训练→发布→载入→预测路径存在。通用 CellUpdate、完整 joint critic 及自然控制消费者仍需接线。 |
 | 共享前缀 | 新独立 V2 已实际完成：12 端点与原 25 步端点逐字相同，600 batch/4,800 sample 调用，36 checkpoint，18 个拒绝场景无新增调用。完整 1,243,496 B/49 成员 ZIP 在 afff73a；2038c6c 的独立 reader 又核 865 个 NPY header、全部 600 trace 与 36 checkpoint。旧未知请求历史保留，不能据 V2 改写。只关闭同进程固定网格分段恢复，不等于自然 NDU 收益。 |
 | 联合经验 Rust | 14ef7d2 增加不可变 joint model，保留整数 count/N 和真实配对；e8732f2 增加固定风险 entropic backup，内部从该模型查询，continuation 必须完整，所有经验/总体数值保证仍分别记账。源码已双审。 |
 | Rust 实际工程门 | run50287439796绑定bc45090，已在原workspace实际完成just test→just fix -p→just fmt：59测试全部通过，含4个新owner与12个joint/entropic测试。原1,466,256B/332成员ZIP及35项独立复核在890ffef；4个实际fix/fmt后文件已按原preimage应用。其中1处Clippy改为同语义match guard，其余为格式；测试绑定fix/fmt之前的源，后处理源未额外重测。 旧e873的54/55与harness失败原件保留。 |
+| 新Rust数值与生产更新 | [52a8584完整报告](continuation_20261217/owner_numeric_actions_v1/actual_50314502248/RESULT_ZH.md)：64测试、46命令、六组严格接收；两个实际numeric格式文件按正确前像应用。后续[8c4bc46私有更新](continuation_20261217/terminal_table_update_v2/ROOT_APPLICATION_ZH.md)已推源码，尚未编译测试；旧数值门不覆盖它。 |
 | 正单调有限求解 | 456c9b0 的正倾斜/Fenchel 证明与 b451a9a 的 Python 参考已发布；实际 6 组、18 次成功求值、43 次预期拒绝。保留 Gaussian Euler 负权反例及有限 facet 偏差，不把正权经验算子当连续总体解。 |
 | 经验到总体 | 08b8ffd 给冻结 payoff 的独立校准、统一类与 W1 路线，并证明当前容量内的数据自适应反例。唯一固定算术检查 exit 0、CPU 0.25555 秒，原源未改；不是自然 IID、严格 F64 区间或策略改善证明。 |
-| 严格经验数值包络 | 149c6ad 的整数/Fraction区间核心已独审；314f189 保存首次实际8成功、4内含独立有向参照、26指定拒绝全部通过，CPU0.190504秒。输入域内成功返回的CE区间有证明；真正Rust point/owner来源绑定尚未执行，生产数值字段仍None。 |
+| 严格经验数值包络 | 149c6ad 的整数/Fraction区间核心已独审；314f189 保存首次实际8成功、4内含独立有向参照、26指定拒绝全部通过，CPU0.190504秒。输入域内成功返回的CE区间有证明；52a8584已完成六组真实Rust point/owner/model/target绑定与严格区间接收；生产普遍数值字段仍None，tilted weights与总体范围开放。 |
 | policy90 | ddb85c8 完整 44 件原件；16 encoder、1,152 旧状态、1,156 新检查，四组逐位兼容最大差 0，四态有理概率及 14 顶点独立核对。没有训练或新 rollout，accepted=false。 |
 | HIA 有限控制 | TT run 50228551485 实际 2,304 native 与 2,304 fresh VM 一致；170 成员 ZIP、原资源与身份已闭合。不是高维张量、浮点生成或物理采样证明。 |
 | 当前HIA合同与新实际核 | 6cf6c13已发布实际22例四臂、object/ELF、5 SMT与完整成本账，64成员ZIP171,192B。整数终值核的正常与overflow均符合原语义；baseline=candidate、净收益未证明，旧canonical读取unknown保留。最终tiny参数的条件解析绑定给出四条风险质量行与Z=55/128，没有新增native执行或扩张为浮点/tensor/GPU能力。 |
@@ -38,14 +40,14 @@ encoder 形成共同信息状态，再以递归 NDU 控制多个真实生成过�
 | 早期格式门 | 修复 Git 线程配置后 run 50254848491/attempt1 已成功实际调用 just fmt，完整 89,571 B/57 成员 ZIP 在 88f2a69。其源码是 29d14d2，不能替代新 e873 Rust 测试。 |
 | 根目标与风险状态 | 9cc4/487720完成固定根η、随机折扣与η变换证明及首次7/7精确检查。88e968f保存有限隐藏状态双滤波/DPP首跑：6组、134策略、16,402条完整原路径，128主策略在两种参考观测分布下与独立穷举一致。物理belief与风险mass必须分别保留；完整策略域限于非零风险和相同support、可行预算。 |
 | 训练误差与更新门 | c3955df给自归一化偏差、随机分母联合界、ESS反例和可行误差步。c967b4c首次实际完成4轮partition梯度训练、262,144条路径计数：1步接受、3步hold，Z由0.71875降至0.6250455421，距共享独立策略类最优0.625约4.55e−5。完整历史反馈类最优0.25未达到；固定PRNG不证明条件IID，非自然模型训练。 |
-| 序列缓存实现 | f6c3430的6个Rust文件已由6da03ec接入固定源码、原workspace两crate工程门。run50304023397已唯一触发，13:52查询仍queued。退休Arc计费、epoch/generation fence及V4原reader wrapper已有源与独审；工程结果尚未返回，旧消费者/owner current-use/跨重启边界仍须接通。 |
+| 序列缓存实现 | f6c3430的6个Rust文件已由6da03ec接入固定源码、原workspace两crate工程门。run50304023397真实编译因缺两个include_str文档输入失败，完整187成员原件在fed0f26，尚未进入JUnit；V2补齐30针并唯一触发50335953407，17:26仍queued。旧消费者/owner current-use/跨重启边界仍须接通。 |
 | 四媒体联合训练首跑 | 840c44f完整发布正常Colab首跑：16输入context×4有序输出模态对×4轮，共262,144路径；实际发送并接收text/PNG/WAV/AVI完整bytes，两共享参数3步接受、1步hold，最终ω=p=3/4、Z=55/128，达到预先固定两参数类最优。最优同模型static Z=29/64；扣固定反馈fee后的CE改善严格下界67/1856>0。完整科学ZIP274,385B与独立原件包307,416B，接收reader独立复核通过。是有限codec与随机生成模型的真实训练，不是自然语义foundation model。 |
 
 ## 当前最直接的理论与实现路线
 
 完整固定 payoff X=r+C(S') 先冻结，再使用有效独立校准样本，能直接接当前 count/N 接口，无需先估出高维总体 TV。连续无原子总体与有限经验表的原始 TV 恒为 1；hash 和 immutable target 不会解除数据依赖。已给 N=1,024、16,384 个状态的容量内反例，经验与总体 CE 误差始终大于 14/15。
 
-真实政策改善采用两份完整冻结策略的评价误差：只有根 critic 差的有效下界减去两份误差预算仍严格为正，才接受。严格受限经验数值包络的首次检查已完成；真实owner→joint窄终端adapter已经实现，原workspace59项实际测试通过；实际Rust point与参考区间身份仍待绑定；独立校准、总体范围、支持/continuation、节点覆盖和实际 actor 残差都须有自己的证据。
+真实政策改善采用两份完整冻结策略的评价误差：只有根 critic 差的有效下界减去两份误差预算仍严格为正，才接受。严格受限经验数值包络的首次检查已完成；真实owner→joint窄终端adapter已经实现，原workspace59项实际测试通过；六组实际Rust point与参考区间身份已由52a8584绑定；独立校准、总体范围、支持/continuation、节点覆盖和实际 actor 残差都须有自己的证据。
 
 ## 保留的负结果
 
