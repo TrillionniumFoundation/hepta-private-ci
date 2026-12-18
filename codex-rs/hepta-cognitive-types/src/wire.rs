@@ -29,6 +29,10 @@ use crate::hnmf_learning::RecallPacketV1;
 use crate::hnmf_learning::ReplaySelectionReceiptV1;
 use crate::hnmf_learning::SynapseV1;
 use crate::hnmf_learning::TopologyProposalV1;
+use crate::memory_cell_projection::MemoryCellManifestV1;
+use crate::memory_cell_projection::MemoryCellSplitProposalV1;
+use crate::memory_cell_projection::MemoryCellTickInputV1;
+use crate::memory_cell_projection::MemoryCellTickReceiptV1;
 
 pub const COGNITIVE_WIRE_VERSION_V1: u32 = 1;
 const MAX_ENVELOPE_OVERHEAD_BYTES: usize = 1_024;
@@ -141,6 +145,34 @@ impl_contract!(
     "hepta.hnmf.forget-propagation-receipt.v1",
     65_536,
     ForgetPropagationReceiptV1::validate
+);
+impl_contract!(
+    MemoryCellManifestV1,
+    "MemoryCellManifestV1",
+    "hepta.memory-cell.manifest.v1",
+    65_536,
+    MemoryCellManifestV1::validate
+);
+impl_contract!(
+    MemoryCellTickInputV1,
+    "MemoryCellTickInputV1",
+    "hepta.memory-cell.tick-input.v1",
+    65_536,
+    MemoryCellTickInputV1::validate
+);
+impl_contract!(
+    MemoryCellTickReceiptV1,
+    "MemoryCellTickReceiptV1",
+    "hepta.memory-cell.tick-receipt.v1",
+    65_536,
+    MemoryCellTickReceiptV1::validate
+);
+impl_contract!(
+    MemoryCellSplitProposalV1,
+    "MemoryCellSplitProposalV1",
+    "hepta.memory-cell.split-proposal.v1",
+    262_144,
+    MemoryCellSplitProposalV1::validate
 );
 
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
