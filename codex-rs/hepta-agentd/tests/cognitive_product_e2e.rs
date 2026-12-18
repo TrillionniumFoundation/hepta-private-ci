@@ -2487,3 +2487,10 @@ async fn seed_verified_agent_memory_with_receipt(
         citation,
     ))
 }
+
+#[cfg(all(
+    feature = "production-cognitive-write",
+    not(feature = "qualification-cognitive-write")
+))]
+#[path = "cognitive_product_e2e/production_tests.rs"]
+mod production;

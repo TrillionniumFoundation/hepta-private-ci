@@ -31,6 +31,8 @@ QUALIFICATION = (
     (PRODUCT_BINARY, "real_agentd_remember_recall_correct_and_forget_revalidate_physical_sends"),
     (PRODUCT_BINARY, "two_real_agentd_app_servers_never_cross_recall"),
 )
+PRODUCTION = ((PRODUCT_BINARY,
+               "production::real_agentd_production_memory_mutations_survive_process_restart"),)
 REQUIRED = (
     PARENT, HISTORY,
     (PACKAGE, "cognitive_context::core::tests::context_reads_real_owner_content_and_removes_committed_tombstones"),
@@ -41,7 +43,9 @@ SOURCES = {
     "codex-rs/hepta-agentd/tests/optional_module_restart.rs":
         "e73173a477410aede2ef598272a404302e81106a16b294fd834fe06a2fc141ef",
     "codex-rs/hepta-agentd/tests/cognitive_product_e2e.rs":
-        "6ddc991d7c31f15bbc863858a781789224faeebe34315406a870fdb8a103ae5c",
+        "da551e195b0d71f3a53b8a05992fc5a398f3992d2ecec45c1016da06bdea3d2f",
+    "codex-rs/hepta-agentd/tests/cognitive_product_e2e/production_tests.rs":
+        "279f4f2a3ed2041333e6677a11a791d7fb8d3e7497efcbe0ff2e47a7323cd4ab",
     "codex-rs/hepta-agentd/tests/terminal_cell_owner.rs":
         "6d50e1111989791738ce9a250e5ee629e8519528617fd533987d1bed0eb890d5",
 }
@@ -182,6 +186,12 @@ def admit_inventory(repo, path, profile):
             "compiled Agentd inventory count differs")
     require(set((*REQUIRED, *READ_ONLY, *QUALIFICATION, CHILD, *EXTERNAL)) <= set(compiled),
             "required Agentd context, learning, history, product or restart test is missing")
+    if profile == "production":
+        require(set(PRODUCTION) <= set(compiled),
+                "required Agentd production process round trip is missing")
+    else:
+        require(not set(PRODUCTION) & set(compiled),
+                "production-only Agentd round trip leaked into a different writer profile")
     return {
         "schema": INVENTORY_SCHEMA, "package": PACKAGE, "profile": profile,
         "feature_arguments": features, "source_hashes": observed,
@@ -222,7 +232,8 @@ def plan_selections(inventories):
     require(set.union(*selected.values()) == offline
             and sum(map(len, selected.values())) == len(offline),
             "Agentd profile union lost or duplicated tests")
-    require(set(REQUIRED) <= selected["production"], "Agentd owner parents must run in production")
+    require(set((*REQUIRED, *PRODUCTION)) <= selected["production"],
+            "Agentd owner parents and production round trip must run in production")
     selections = {}
     for profile, values in selected.items():
         require(values and values <= compiled[profile], "Agentd test assigned to an absent profile")
