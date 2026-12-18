@@ -1,0 +1,100 @@
+name: Hepta P0 Global CI Regression Conformance
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/tests/test_hepta_ci_dependencies.py'
+      - 'scripts/hepta_ci_dependencies.py'
+      - 'scripts/hepta_ci_scope.py'
+      - 'scripts/hepta_ci_runtime_binaries.py'
+      - 'scripts/hepta_ci_module_paths.py'
+      - 'scripts/hepta_ci_exec.py'
+      - 'codex-rs/Cargo.toml'
+      - 'codex-rs/Cargo.lock'
+      - 'codex-rs/rust-toolchain.toml'
+      - 'codex-rs/core/src/client.rs'
+      - 'codex-rs/core/src/client_tests.rs'
+      - 'codex-rs/core/src/client_provider_policy_tests.rs'
+      - '.github/workflows/hepta-p0-global-ci-regression.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  git-fixture-dependency-scope:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Exact dependency scope regression unit tests
+        run: python3 -m unittest scripts.tests.test_hepta_ci_dependencies -v
+      - name: Repeat Git teardown regression to catch intermittent ENOTEMPTY
+        run: |
+          for repeat in 1 2 3 4 5; do
+            python3 -m unittest \
+              scripts.tests.test_hepta_ci_dependencies.GitGraphTests.test_workspace_alias_optional_target_and_build_dependencies \
+              scripts.tests.test_hepta_ci_dependencies.SelectionTests.test_git_fixture_cleanup_retries_only_enotempty -v
+          done
+
+  codex-core-response-map-regressions:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    defaults:
+      run:
+        working-directory: codex-rs
+    env:
+      CARGO_INCREMENTAL: '0'
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Install pinned Rust source toolchain
+        run: rustup toolchain install 1.96.0 --profile minimal --component rustfmt,clippy
+      - name: Verify exact repository-wide Rust formatting
+        run: cargo +1.96.0 fmt --all -- --check
+      - name: Compile actual codex-core lib tests, including both former eight-argument callers
+        run: cargo +1.96.0 test --locked -p codex-core --lib --no-run
+      - name: Require the original policy and trace cases in the actual lib harness
+        run: |
+          cargo +1.96.0 test --locked -p codex-core --lib 'client::' -- --list > client-regressions.list
+          python3 - <<'PY'
+          from pathlib import Path
+
+          expected = {
+              'client::provider_policy_tests::completed_is_hidden_until_exact_terminal_is_acknowledged',
+              'client::provider_policy_tests::terminal_failure_suppresses_completed_and_last_response',
+              'client::provider_policy_tests::consumer_drop_records_partial_indeterminate_terminal',
+              'client::provider_policy_tests::unauthorized_stream_error_records_rejected_before_downstream_error',
+              'client::provider_policy_tests::eof_records_partial_indeterminate_terminal',
+              'client::provider_policy_tests::terminal_acknowledgement_wait_is_not_consumer_timeout_driven',
+              'client::tests::dropped_response_stream_traces_cancelled_partial_output',
+              'client::tests::response_stream_records_last_model_feedback_ids',
+              'client::tests::ephemeral_unauthorized_and_stream_errors_are_redacted',
+              'client::tests::dropped_backpressured_response_stream_traces_cancelled_partial_output',
+          }
+          listed = {
+              line.removesuffix(': test')
+              for line in Path('client-regressions.list').read_text(encoding='utf-8').splitlines()
+              if line.endswith(': test')
+          }
+          missing = expected - listed
+          if missing:
+              raise SystemExit(f'actual codex-core lib harness is missing regressions: {sorted(missing)}')
+          print(f'All {len(expected)} required client regressions are present in the actual lib harness')
+          PY
+      - name: Exercise provider lifecycle policy tests
+        run: |
+          cargo +1.96.0 test --locked -p codex-core --lib 'client::provider_policy_tests::' -- --nocapture
+      - name: Exercise the four response-map trace regressions
+        run: |
+          cargo +1.96.0 test --locked -p codex-core --lib 'client::tests::dropped_response_stream_traces_cancelled_partial_output' -- --exact --nocapture
+          cargo +1.96.0 test --locked -p codex-core --lib 'client::tests::response_stream_records_last_model_feedback_ids' -- --exact --nocapture
+          cargo +1.96.0 test --locked -p codex-core --lib 'client::tests::ephemeral_unauthorized_and_stream_errors_are_redacted' -- --exact --nocapture
+          cargo +1.96.0 test --locked -p codex-core --lib 'client::tests::dropped_backpressured_response_stream_traces_cancelled_partial_output' -- --exact --nocapture
+      - name: Run Strict Clippy for the core tests
+        run: cargo +1.96.0 clippy --locked -p codex-core --tests -- -D warnings
