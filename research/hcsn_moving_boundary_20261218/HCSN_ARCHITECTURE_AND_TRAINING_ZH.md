@@ -84,13 +84,25 @@ J_i(t)=\tfrac12\sigma_i^2\partial_x\rho_i(t,0+),\qquad
 R_i(t)=\int_{\max(0,t-r_i)}^tJ_i(s)ds.
 \]
 
-每个细胞守恒量是 integral rho_i + R_i = 1。J_i 是期望事件流，连续消息可以
+该连续模型每个细胞的守恒量是 integral rho_i + R_i = 1；有限求积和cusp修正
+的离散误差另行检查。J_i 是期望事件流，连续消息可以
 包括它、margin 统计和风险预测；可选的单条脉冲轨迹用于采样解释或事件硬件。
 不应把期望流等同于每条随机轨迹上的平滑事件时刻。
 
-目前的 `renewal_transport.py` 从初始 delta 状态求有限时间窗口，保留逐释放
-cohort，并验证活动/不应期质量。跨窗口部署还需要存活密度、释放队列和绝对
-日历时钟的 checkpoint；不能在新窗口把所有 cohort 隐式重置。
+仅有平均margin不够，即使没有反馈也能严格说明。零漂移、平直边界、
+ell=sigma*sqrt(T)时，首达概率H(x)=2*Phi(-x/ell)，满足
+H''(x)=2*x*phi(x/ell)/ell^3>0。对0<epsilon<m，delta_m与
+(delta_(m-epsilon)+delta_(m+epsilon))/2有同样平均margin m，但后者的首达
+概率严格更大。这是凸性直接给出的反例，没有新增数值实验。
+它针对分布状态的均值压缩；观察到完整标量状态的单轨迹条件预测仍可采用§2.1。
+
+原 `renewal_transport.py` 从初始delta状态求完整有限窗口，保留逐释放cohort。
+本轮 [聚合实现](aggregate_renewal/THEORY_ZH.md) 对原未修正J/count保持有限
+求积恒等，并把反向保存历史降为O(NM)；[一阶资格](aggregate_renewal/VJP_RESULTS_ZH.md)
+已通过。其末态密度仅作诊断，不接收反向上游，且不能重命名为旧active_mass。
+跨窗口部署仍需要存活密度、固定不应期的释放队列、绝对时钟及其梯度语义；
+不能在新窗口把所有cohort隐式重置。连续方程与已有群体密度方法的关系见
+[来源与推导](PRIOR_ART_AND_POPULATION_DENSITY_ZH.md)。
 
 ## 3. 层间连续消息与反馈
 

@@ -129,6 +129,7 @@ The following artifacts retain separate source identities and experimental scope
 | Repository audit | [Pinned main inventory and research frontier review](audit/REPOSITORY_AUDIT_ZH.md) |
 | Subsequent main changes | [Complete endpoint tree audit through 009f2025](audit/MAIN_DELTA_20261218_ZH.md) |
 | Original He–Xiong model | [Equations, barrier, numerical reference and interpretation](audit/HX_MATHEMATICAL_REVIEW.md) |
+| Population-density foundations | [Primary sources, continuous renewal correspondence and the specific research increment](PRIOR_ART_AND_POPULATION_DENSITY_ZH.md) |
 | Passage and gradients | [69-case qualification](results/numeric_v2.json), including rejected coarse grids |
 | Observed-label learning | [Three datasets and full results](results/learning_v1/summary.json), [independent audit](audit/learning_v1_review/LEARNING_FINAL_REVIEW.md) |
 | Fixed-diffusion cache | [Paired timings and limitations](fixed_diffusion_validation/RESULTS_ZH.md), [full learning replay](results/fixed_learning_v1/summary.json) |
@@ -139,6 +140,7 @@ The following artifacts retain separate source identities and experimental scope
 | Encoder expressivity | [Positive-margin approximation and explicit conditioning limits](POSITIVE_MARGIN_APPROXIMATION_ZH.md) |
 | Boundary-slope changes | [Cusp correction theory](renewal_cusp/THEORY_ZH.md), [retained first-run failures](renewal_cusp/RESULTS_ZH.md), [six-grid refinement qualification](renewal_cusp/REFINEMENT_V2_ZH.md) |
 | Corrected renewal gradients | [Full beta-chain VJP, 104 coordinate comparisons and one update](renewal_cusp_vjp/RESULTS_ZH.md), [independent static review](audit/renewal_cusp_vjp_review/REVIEW_ZH.md) |
+| Aggregate renewal | [Exact finite-grid transport and adjoint](aggregate_renewal/THEORY_ZH.md), [full-gradient qualification and saved arrays](aggregate_renewal/VJP_RESULTS_ZH.md) |
 | Direct calibration | [Scalar inverse problem, fresh 272-attempt run and failure analysis](calibration/RESULTS_ZH.md) |
 | Protected C1 edits | [Nine frozen-feature margin edits, independent references and rejected cases](c1_margin_edit/RESULTS_ZH.md), [independent review](audit/c1_margin_edit_review/REVIEW_ZH.md) |
 | Local physical identification | [Perpetual F/G inverse and 14-case qualification](dual_channel_identification/RESULTS_ZH.md), [23-case two-discount qualification](two_discount_identification/RESULTS_ZH.md), [same-path close-discount statistical limit](two_discount_identification/SAME_PATH_LIMIT_ZH.md), [renewal rate/variability inverse theory](RENEWAL_RATE_VARIABILITY_INVERSE_ZH.md) |
