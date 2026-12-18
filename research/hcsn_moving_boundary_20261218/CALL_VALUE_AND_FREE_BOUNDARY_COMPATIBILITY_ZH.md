@@ -54,7 +54,15 @@ g(t,0)=-\tfrac12\sigma^2V_{xx}(t,0+).
 C(t,x)=\kappa(x_+)^2,\qquad x_+=\max(x,0).
 \]
 
-停止即领取0，期限存活终值为 phi(x)=kappa*(x_+)^2。定义运行净收益
+提前停止的收益为0，期限终值为 phi(x)=kappa*(x_+)^2；所验证的目标明确为
+
+\[
+\sup_{\nu\in\mathcal T_{t,T}}\mathbb E_{t,x}\left[
+\int_t^\nu e^{-r(s-t)}g(s,X_s)ds
++1_{\nu=T}e^{-r(T-t)}\phi(X_T)\right].
+\]
+
+运行净收益取为
 
 \[
 g(t,x)=
