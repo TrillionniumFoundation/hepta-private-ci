@@ -2,7 +2,7 @@ name: Native Windows Git process lifetime
 
 on:
   push:
-    branches: [test/windows-git-process-native-20261103]
+    branches: [main, integration/rust-audit-22661-full-ci, test/windows-git-process-native-20261103]
   workflow_dispatch:
 
 permissions:
@@ -20,7 +20,7 @@ jobs:
     env:
       CARGO_INCREMENTAL: "0"
       CARGO_BUILD_JOBS: "2"
-      RUSTUP_TOOLCHAIN: "1.95.0"
+      RUSTUP_TOOLCHAIN: "1.96.0"
       PYTHONIOENCODING: "utf-8"
     defaults:
       run:
@@ -40,7 +40,7 @@ jobs:
           'TMP=D:/tmp' | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
       - uses: dtolnay/rust-toolchain@e081816240890017053eacbb1bdf337761dc5582
         with:
-          toolchain: "1.95.0"
+          toolchain: "1.96.0"
       - uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
         with:
           tool: just@1.51.0,nextest@0.9.103
@@ -55,15 +55,64 @@ jobs:
           import shutil
           import subprocess
           import time
+          import tomllib
           import xml.etree.ElementTree as ET
 
+          def inventory_scope(inventory):
+              suites = inventory["rust-suites"]
+              if len(suites) != 1:
+                  raise RuntimeError("expected the complete Git library binary only")
+              binary_id, suite = next(iter(suites.items()))
+              if (suite["package-name"], suite["kind"], suite["status"]) != ("codex-git-utils", "lib", "listed"):
+                  raise RuntimeError("unexpected package, target kind, or unlisted suite")
+              cases = suite["testcases"]
+              if inventory["test-count"] != len(cases):
+                  raise RuntimeError("test inventory count differs from the complete roster")
+              active = set()
+              ignored = set()
+              for name, case in cases.items():
+                  match = case["filter-match"]
+                  if case["ignored"]:
+                      if match != {"status": "mismatch", "reason": "ignored"}:
+                          raise RuntimeError(f"unexpected ignored-test selection: {name}")
+                      ignored.add(name)
+                  else:
+                      if match != {"status": "matches"}:
+                          raise RuntimeError(f"active library test was filtered out: {name}")
+                      active.add(name)
+              if ignored != {"git_process::tests::git_wrapper_process_fixture"}:
+                  raise RuntimeError("original subprocess-helper ignore set changed")
+              required = {
+                  "git_process::tests::timed_out_git_wrapper_does_not_leave_child_process_running",
+                  "git_process::tests::timed_out_exited_git_wrapper_does_not_leave_child_process_running",
+              }
+              if not required.issubset(active):
+                  raise RuntimeError("required descendant cleanup controls are missing from inventory")
+              return binary_id, active, ignored
+
+          def validate_report(report, binary_id, active):
+              if any(report[key] for key in ("failures", "errors", "skipped", "retries")):
+                  raise RuntimeError("library tests did not pass without skips or retries")
+              if (report["tests"] != len(active) or set(report["test_names"]) != active
+                      or report["suite_names"] != [binary_id]
+                      or set(report["class_names"]) != {binary_id}):
+                  raise RuntimeError("fresh JUnit differs from the complete current library roster")
+
           root = Path.cwd()
+          pinned = tomllib.loads((root / "codex-rs/rust-toolchain.toml").read_text())["toolchain"]["channel"]
+          if pinned != os.environ["RUSTUP_TOOLCHAIN"]:
+              raise RuntimeError("workflow Rust toolchain differs from the repository pin")
           output = Path(os.environ["RUNNER_TEMP"]) / "git-process-evidence"
           output.mkdir()
           head = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
           if head != os.environ["GITHUB_SHA"]:
               raise RuntimeError("source head differs from workflow identity")
           inputs = [
+              "justfile",
+              "scripts/just-shell.py",
+              "scripts/run-nextest.py",
+              "codex-rs/rust-toolchain.toml",
+              ".github/workflows/windows-git-process-native.yml",
               "codex-rs/Cargo.lock",
               "codex-rs/.config/nextest.toml",
               "codex-rs/git-utils/Cargo.toml",
@@ -90,6 +139,20 @@ jobs:
           for report in reports:
               if report.exists():
                   raise RuntimeError(f"unexpected pre-existing test report: {report}")
+          list_command = ["cargo", "nextest", "list", "--locked", "-p", "codex-git-utils",
+                          "--lib", "--message-format", "json"]
+          list_env = dict(os.environ, NEXTEST_PROFILE="local", RUST_MIN_STACK="8388608")
+          inventory_path = output / "inventory.json"
+          with inventory_path.open("wb") as stream, (output / "inventory.stderr.log").open("wb") as errors:
+              listed = subprocess.run(list_command, cwd=root / "codex-rs", env=list_env,
+                                      stdout=stream, stderr=errors)
+          (output / "inventory-result.json").write_text(json.dumps({
+              "command": list_command, "returncode": listed.returncode,
+              "sha256": hashlib.sha256(inventory_path.read_bytes()).hexdigest(),
+          }, indent=2) + "\n")
+          if listed.returncode:
+              raise SystemExit(listed.returncode)
+          binary_id, active, ignored = inventory_scope(json.loads(inventory_path.read_bytes()))
           command = ["just", "test", "--locked", "-p", "codex-git-utils",
                      "--lib", "--no-capture", "--retries", "0"]
           started = time.monotonic()
@@ -102,6 +165,8 @@ jobs:
               "wall_seconds": time.monotonic() - started,
               "log_sha256": hashlib.sha256(raw).hexdigest(),
               "log_bytes": len(raw), "junit": [],
+              "expected_binary": binary_id, "expected_active": sorted(active),
+              "original_ignored_subprocess_helpers": sorted(ignored),
           }
           for index, report in enumerate(reports):
               if report.exists():
@@ -114,7 +179,10 @@ jobs:
                       "failures": len(tree.findall(".//failure")),
                       "errors": len(tree.findall(".//error")),
                       "skipped": len(tree.findall(".//skipped")),
-                      "retries": len(tree.findall(".//rerunFailure")) + len(tree.findall(".//flakyFailure")),
+                      "retries": sum(len(tree.findall(".//" + tag)) for tag in
+                                     ("rerunFailure", "rerunError", "flakyFailure", "flakyError")),
+                      "suite_names": [suite.get("name") for suite in tree.findall(".//testsuite")],
+                      "class_names": [case.get("classname") for case in tree.findall(".//testcase")],
                       "test_names": [case.get("name") for case in tree.findall(".//testcase")],
                   })
           (output / "result.json").write_text(json.dumps(receipt, indent=2) + "\n")
@@ -123,15 +191,8 @@ jobs:
           if result.returncode == 0:
               if not receipt["junit"]:
                   raise RuntimeError("successful process did not produce fresh JUnit")
-              required = {
-                  "git_process::tests::timed_out_git_wrapper_does_not_leave_child_process_running",
-                  "git_process::tests::timed_out_exited_git_wrapper_does_not_leave_child_process_running",
-              }
               for report in receipt["junit"]:
-                  if report["tests"] != 33 or any(report[key] for key in ("failures", "errors", "skipped", "retries")):
-                      raise RuntimeError("original 33-test library scope did not pass without skips or retries")
-                  if not required.issubset(report["test_names"]):
-                      raise RuntimeError("required descendant cleanup controls are missing")
+                  validate_report(report, binary_id, active)
           raise SystemExit(result.returncode)
           PY
       - name: Preserve original result and process diagnostics
