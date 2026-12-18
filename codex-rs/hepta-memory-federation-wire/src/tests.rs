@@ -100,9 +100,9 @@ fn registered_codec_round_trips_and_peer_verification_succeeds() {
     let verified = decoded
         .verify(&id("peer-b"), NOW + 1, &registry, &mut replay)
         .expect("verify");
-    assert_eq!(verified.sender_peer_id, id("peer-a"));
-    assert_eq!(verified.receiver_peer_id, id("peer-b"));
-    assert_eq!(verified.message, query());
+    assert_eq!(verified.sender_peer_id(), &id("peer-a"));
+    assert_eq!(verified.receiver_peer_id(), &id("peer-b"));
+    assert_eq!(verified.message(), &query());
 }
 
 #[test]
@@ -284,7 +284,7 @@ fn cancellation_ack_is_authenticated_and_schema_bound() {
     let verified = decoded
         .verify(&id("peer-a"), NOW + 1, &registry, &mut replay)
         .expect("verify");
-    assert_eq!(verified.message, ack);
+    assert_eq!(verified.message(), &ack);
 }
 
 #[test]
