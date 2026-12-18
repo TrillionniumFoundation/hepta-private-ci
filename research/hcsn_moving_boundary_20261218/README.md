@@ -129,7 +129,7 @@ The following artifacts retain separate source identities and experimental scope
 | Passage and gradients | [69-case qualification](results/numeric_v2.json), including rejected coarse grids |
 | Observed-label learning | [Three datasets and full results](results/learning_v1/summary.json), [independent audit](audit/learning_v1_review/LEARNING_FINAL_REVIEW.md) |
 | Fixed-diffusion cache | [Paired timings and limitations](fixed_diffusion_validation/RESULTS_ZH.md), [full learning replay](results/fixed_learning_v1/summary.json) |
-| Smooth risk channel | [TP2/C1 proof](MOVING_BOUNDARY_C1_CHANNEL_THEORY.md), [numerical qualification](SMOOTH_RISK_QUALIFICATION_ZH.md) |
+| Smooth risk channel | [TP2/C1 proof](MOVING_BOUNDARY_C1_CHANNEL_THEORY.md), [NumPy qualification](SMOOTH_RISK_QUALIFICATION_ZH.md), [full Torch VJP qualification](torch_smooth_validation/RESULTS_ZH.md), [independent review](audit/torch_smooth_review/REVIEW_ZH.md) |
 | Correlated boundary | [Joint Gaussian reduction and independent simulation](JOINT_GAUSSIAN_ZH.md) |
 | Repeated events | [Calendar-time renewal specification](REFRACTORY_RENEWAL_CLOSURE.md); no recurrent implementation is claimed |
 | Direct calibration | [Scalar inverse problem, fresh 272-attempt run and failure analysis](calibration/RESULTS_ZH.md) |
