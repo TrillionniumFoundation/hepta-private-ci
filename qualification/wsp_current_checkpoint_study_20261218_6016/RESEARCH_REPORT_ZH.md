@@ -310,6 +310,10 @@ flowchart TD
 
 已读取当前标准计算路由的实际契约：Colab 的 artifact 参数声明输出，不提供独立输入上传；其专属 262,144 字节 source 上限仍生效。普通 Kaggle 路由有绑定 SHA 的 private-input-manifest 契约，1–32 文件、总量至多 64 MiB，但当前 completed-target adoption 路径明确拒绝 extended inputs。下一项完整闭包实验必须同时满足输入准入和资源可用，不能把入口 ready 当作已具备独立输入通道。
 
+08:28:12–08:28:16 UTC（纽约 03:28:12–03:28:16）的实际 Kaggle readiness 命令完成，三个账号均 authenticated=false、ready=false、HTTP_ERROR。没有创建 dataset 或提交科学任务。desktop 随后出现认证连接超时；新 BP4-centered 配对在该节点仍为零 PTY/零科学启动，原启动已暂停。两个 arm 采用显式冻结的本地规划阶段，数学问题、输入和候选预算保持相同；原 Actor 和完整价值门仍需独立通过。
+
+Pocket4 的独立真实样本核对还发现：frozen PRICE 表示缓存为进程内缓存；closed-ACT 持久缓存是每行两个 parent logits，并非 256 维输入表示。目录 metadata 作业已 exit 0 但输出未取回，另一个 SQLite metadata 请求终态未知，因此目前只能说成功核验的证据尚未建立独立质量集合。具体控制回执和源码绑定见新增只读调查目录。训练／校准同 32 行、四个旧训练激活及 Fit53 结果均未作为实际 Laya 模型的独立评价。
+
 控制接口超时和共享工作区重置后，三个 Library 包按原 SHA 恢复，GitHub head/tree 回读一致。未知启动使用原完整 payload 和原幂等身份对账；reused=false 如实保留。恢复文件和重读源码未计为新模型实验。
 
 ## 十一、交付及尚未闭合的目标
@@ -330,5 +334,6 @@ flowchart TD
 - qualification/wsp_fit53_matched161_autograd_20261217_2a7_v2/audited_result：此前真实训练与独立审核。
 - qualification/wsp_fixed_bp4_q147_projection_20261218_601614：本轮固定 B 的 Q147 原协议、唯一求解、完整设计集验证与四根退化。
 - qualification/wsp_checkpoint_graph_audit_20261217_77ebb/price_act_objective_boundary：实际 utility 的功能依赖证明。
+- qualification/wsp_readonly_routes_pocket_review_20261218_6016：最新 Kaggle readiness、真实 Pocket4 独立输入缺口和三项静态审阅。
 
 实际小 checkpoint、私有输入和完整运行原件另存证据包。Git 保存代码、协议、身份及聚合结果；结论的适用范围由固定输入与数值语义决定。

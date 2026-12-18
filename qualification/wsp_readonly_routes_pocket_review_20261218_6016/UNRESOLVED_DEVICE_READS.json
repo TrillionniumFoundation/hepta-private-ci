@@ -1,0 +1,111 @@
+{
+  "schema": "hepta.wsp.readonly-device-collection-status.v1",
+  "scope": "Control receipts only; absent collection is not evidence of absent files.",
+  "inventory": {
+    "key": "wsp601614-pocket4-independent-input-inventory-v1",
+    "session_id": "dpty-1c980c854e4823742963e2f896802e7bdaca9ddb7aa9e14b59cc6abb32108da5",
+    "execution_exit_code": 0,
+    "reported_output_bytes": 572600,
+    "collected_output": false,
+    "receipts": [
+      {
+        "file": "INVENTORY_LAUNCH.json",
+        "sha256": "520cf4eee25b78142709029282aa6fdbdf07cd12a7e5bfa7f80189154b02ebe2",
+        "raw_reply": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"audit_recorded\":true,\"automatic_retry\":false,\"host\":\"pocket4\",\"persistent_across_runtime_restart\":true,\"reused\":false,\"session_id\":\"dpty-1c980c854e4823742963e2f896802e7bdaca9ddb7aa9e14b59cc6abb32108da5\",\"status\":{\"boot\":\"35b00187-d384-4dc5-adbf-e74fa843b88c\",\"bytes_seen\":572600,\"bytes_stored\":572600,\"capture_error\":null,\"closed\":false,\"created_unix_ms\":1797583137939,\"exit_code\":0,\"output_complete\":true,\"owner_pid\":2789404,\"pid\":2789409,\"state\":\"exited\"}}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      },
+      {
+        "file": "INVENTORY_READ_PAGE0.json",
+        "sha256": "1a120154529fbdf1f49d9109c4caf6a4e3008811aafb5145a76cbc826c379841",
+        "raw_reply": {
+          "content": [
+            {
+              "type": "text",
+              "text": "direct SSH original deadline expired; no automatic retry"
+            }
+          ],
+          "structuredContent": {
+            "error_code": "INVALID_ARGUMENT"
+          },
+          "isError": true
+        }
+      },
+      {
+        "file": "INVENTORY_READ_ALL.json",
+        "sha256": "0e691d8679f19df17b4a680bb11d19e833438d3a6961920ddf618344900e95ca",
+        "raw_reply": {
+          "content": [
+            {
+              "type": "text",
+              "text": "tool call error: tool call failed for `codex_apps/h.pty_read`\n\nCaused by:\n    Mcp error: -32603: MCP request timed out"
+            }
+          ],
+          "isError": true
+        }
+      }
+    ]
+  },
+  "metadata": {
+    "key": "wsp601614-pocket4-independent-metadata-v1",
+    "session_id": "dpty-9fed65d7a502006a7febed38c224cc096741b16c532549e7e393b0d2b5b5a462",
+    "execution_outcome": "unknown",
+    "collected_output": false,
+    "receipts": [
+      {
+        "file": "METADATA_LAUNCH.json",
+        "sha256": "aefff5279c05718fd7f99b500494ee159cdcb722bc1328c0a7f6f2c7c94278de",
+        "raw_reply": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"audit_recorded\":true,\"automatic_retry\":false,\"effect_confirmed\":false,\"host\":\"pocket4\",\"operation\":\"start\",\"outcome\":\"unknown\",\"persistent_across_runtime_restart\":true,\"reconcile_warning\":\"Terminal operation outcome is not confirmed. Inspect this existing session identity; do not repeat input or create a new terminal automatically.\",\"result\":\"pty_outcome_unknown\",\"session_id\":\"dpty-9fed65d7a502006a7febed38c224cc096741b16c532549e7e393b0d2b5b5a462\"}"
+            }
+          ],
+          "structuredContent": null,
+          "isError": false
+        }
+      },
+      {
+        "file": "METADATA_READ_1.json",
+        "sha256": "1a120154529fbdf1f49d9109c4caf6a4e3008811aafb5145a76cbc826c379841",
+        "raw_reply": {
+          "content": [
+            {
+              "type": "text",
+              "text": "direct SSH original deadline expired; no automatic retry"
+            }
+          ],
+          "structuredContent": {
+            "error_code": "INVALID_ARGUMENT"
+          },
+          "isError": true
+        }
+      },
+      {
+        "file": "METADATA_READ_FINAL.json",
+        "sha256": "1a120154529fbdf1f49d9109c4caf6a4e3008811aafb5145a76cbc826c379841",
+        "raw_reply": {
+          "content": [
+            {
+              "type": "text",
+              "text": "direct SSH original deadline expired; no automatic retry"
+            }
+          ],
+          "structuredContent": {
+            "error_code": "INVALID_ARGUMENT"
+          },
+          "isError": true
+        }
+      }
+    ]
+  },
+  "new_scientific_execution": false
+}
