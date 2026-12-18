@@ -1,0 +1,372 @@
+{
+  "image_flow": {
+    "batch_calls": 4,
+    "linear_calls": 144,
+    "linear_mac": 2195718144,
+    "layers": {
+      "input_proj": {
+        "calls": 4,
+        "mac": 18874368,
+        "in_features": 768,
+        "out_features": 768
+      },
+      "t_embedder.mlp.0": {
+        "calls": 4,
+        "mac": 6291456,
+        "in_features": 256,
+        "out_features": 768
+      },
+      "t_embedder.mlp.2": {
+        "calls": 4,
+        "mac": 18874368,
+        "in_features": 768,
+        "out_features": 768
+      },
+      "context_proj.0": {
+        "calls": 2,
+        "mac": 9437184,
+        "in_features": 768,
+        "out_features": 768
+      },
+      "context_proj.2": {
+        "calls": 2,
+        "mac": 9437184,
+        "in_features": 768,
+        "out_features": 768
+      },
+      "blocks.0.adaLN_modulation.1": {
+        "calls": 4,
+        "mac": 56623104,
+        "in_features": 768,
+        "out_features": 2304
+      },
+      "blocks.0.mlp.fc1": {
+        "calls": 4,
+        "mac": 75497472,
+        "in_features": 768,
+        "out_features": 3072
+      },
+      "blocks.0.mlp.fc2": {
+        "calls": 4,
+        "mac": 75497472,
+        "in_features": 3072,
+        "out_features": 768
+      },
+      "blocks.1.adaLN_modulation.1": {
+        "calls": 4,
+        "mac": 56623104,
+        "in_features": 768,
+        "out_features": 2304
+      },
+      "blocks.1.mlp.fc1": {
+        "calls": 4,
+        "mac": 75497472,
+        "in_features": 768,
+        "out_features": 3072
+      },
+      "blocks.1.mlp.fc2": {
+        "calls": 4,
+        "mac": 75497472,
+        "in_features": 3072,
+        "out_features": 768
+      },
+      "blocks.2.adaLN_modulation.1": {
+        "calls": 4,
+        "mac": 56623104,
+        "in_features": 768,
+        "out_features": 2304
+      },
+      "blocks.2.mlp.fc1": {
+        "calls": 4,
+        "mac": 75497472,
+        "in_features": 768,
+        "out_features": 3072
+      },
+      "blocks.2.mlp.fc2": {
+        "calls": 4,
+        "mac": 75497472,
+        "in_features": 3072,
+        "out_features": 768
+      },
+      "blocks.3.adaLN_modulation.1": {
+        "calls": 4,
+        "mac": 56623104,
+        "in_features": 768,
+        "out_features": 2304
+      },
+      "blocks.3.mlp.fc1": {
+        "calls": 4,
+        "mac": 75497472,
+        "in_features": 768,
+        "out_features": 3072
+      },
+      "blocks.3.mlp.fc2": {
+        "calls": 4,
+        "mac": 75497472,
+        "in_features": 3072,
+        "out_features": 768
+      },
+      "blocks.4.adaLN_modulation.1": {
+        "calls": 4,
+        "mac": 56623104,
+        "in_features": 768,
+        "out_features": 2304
+      },
+      "blocks.4.mlp.fc1": {
+        "calls": 4,
+        "mac": 75497472,
+        "in_features": 768,
+        "out_features": 3072
+      },
+      "blocks.4.mlp.fc2": {
+        "calls": 4,
+        "mac": 75497472,
+        "in_features": 3072,
+        "out_features": 768
+      },
+      "blocks.5.adaLN_modulation.1": {
+        "calls": 4,
+        "mac": 56623104,
+        "in_features": 768,
+        "out_features": 2304
+      },
+      "blocks.5.mlp.fc1": {
+        "calls": 4,
+        "mac": 75497472,
+        "in_features": 768,
+        "out_features": 3072
+      },
+      "blocks.5.mlp.fc2": {
+        "calls": 4,
+        "mac": 75497472,
+        "in_features": 3072,
+        "out_features": 768
+      },
+      "blocks.6.adaLN_modulation.1": {
+        "calls": 4,
+        "mac": 56623104,
+        "in_features": 768,
+        "out_features": 2304
+      },
+      "blocks.6.mlp.fc1": {
+        "calls": 4,
+        "mac": 75497472,
+        "in_features": 768,
+        "out_features": 3072
+      },
+      "blocks.6.mlp.fc2": {
+        "calls": 4,
+        "mac": 75497472,
+        "in_features": 3072,
+        "out_features": 768
+      },
+      "blocks.7.adaLN_modulation.1": {
+        "calls": 4,
+        "mac": 56623104,
+        "in_features": 768,
+        "out_features": 2304
+      },
+      "blocks.7.mlp.fc1": {
+        "calls": 4,
+        "mac": 75497472,
+        "in_features": 768,
+        "out_features": 3072
+      },
+      "blocks.7.mlp.fc2": {
+        "calls": 4,
+        "mac": 75497472,
+        "in_features": 3072,
+        "out_features": 768
+      },
+      "blocks.8.adaLN_modulation.1": {
+        "calls": 4,
+        "mac": 56623104,
+        "in_features": 768,
+        "out_features": 2304
+      },
+      "blocks.8.mlp.fc1": {
+        "calls": 4,
+        "mac": 75497472,
+        "in_features": 768,
+        "out_features": 3072
+      },
+      "blocks.8.mlp.fc2": {
+        "calls": 4,
+        "mac": 75497472,
+        "in_features": 3072,
+        "out_features": 768
+      },
+      "blocks.9.adaLN_modulation.1": {
+        "calls": 4,
+        "mac": 56623104,
+        "in_features": 768,
+        "out_features": 2304
+      },
+      "blocks.9.mlp.fc1": {
+        "calls": 4,
+        "mac": 75497472,
+        "in_features": 768,
+        "out_features": 3072
+      },
+      "blocks.9.mlp.fc2": {
+        "calls": 4,
+        "mac": 75497472,
+        "in_features": 3072,
+        "out_features": 768
+      },
+      "final_layer.adaLN_modulation.1": {
+        "calls": 4,
+        "mac": 37748736,
+        "in_features": 768,
+        "out_features": 1536
+      },
+      "final_layer.linear": {
+        "calls": 4,
+        "mac": 18874368,
+        "in_features": 768,
+        "out_features": 768
+      }
+    },
+    "contexts": {
+      "conditional": {
+        "batch_calls": 2,
+        "sample_calls": 16,
+        "linear_calls": 74,
+        "mac": 1107296256
+      },
+      "unconditional_context_none": {
+        "batch_calls": 2,
+        "sample_calls": 16,
+        "linear_calls": 70,
+        "mac": 1088421888
+      }
+    },
+    "trace": [
+      {
+        "call": 1,
+        "context": "conditional",
+        "raw_shape": [
+          8,
+          1,
+          768
+        ],
+        "raw_sha256": "64a1f840c20a76e18d9d8da5c08930cc2fbc8f37bb47e5f8df661d61246142a0",
+        "time": [
+          0.2800000011920929,
+          0.2800000011920929,
+          0.2800000011920929,
+          0.2800000011920929,
+          0.2800000011920929,
+          0.2800000011920929,
+          0.2800000011920929,
+          0.2800000011920929
+        ],
+        "class_labels": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "context_sha256": "e539763f364c731304a80d0cccd3784acf103aa573864f48d02beb94710d176b"
+      },
+      {
+        "call": 2,
+        "context": "unconditional_context_none",
+        "raw_shape": [
+          8,
+          1,
+          768
+        ],
+        "raw_sha256": "64a1f840c20a76e18d9d8da5c08930cc2fbc8f37bb47e5f8df661d61246142a0",
+        "time": [
+          0.2800000011920929,
+          0.2800000011920929,
+          0.2800000011920929,
+          0.2800000011920929,
+          0.2800000011920929,
+          0.2800000011920929,
+          0.2800000011920929,
+          0.2800000011920929
+        ],
+        "class_labels": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "context_sha256": null
+      },
+      {
+        "call": 3,
+        "context": "conditional",
+        "raw_shape": [
+          8,
+          1,
+          768
+        ],
+        "raw_sha256": "64a1f840c20a76e18d9d8da5c08930cc2fbc8f37bb47e5f8df661d61246142a0",
+        "time": [
+          0.2800000011920929,
+          0.2800000011920929,
+          0.2800000011920929,
+          0.2800000011920929,
+          0.2800000011920929,
+          0.2800000011920929,
+          0.2800000011920929,
+          0.2800000011920929
+        ],
+        "class_labels": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "context_sha256": "e539763f364c731304a80d0cccd3784acf103aa573864f48d02beb94710d176b"
+      },
+      {
+        "call": 4,
+        "context": "unconditional_context_none",
+        "raw_shape": [
+          8,
+          1,
+          768
+        ],
+        "raw_sha256": "64a1f840c20a76e18d9d8da5c08930cc2fbc8f37bb47e5f8df661d61246142a0",
+        "time": [
+          0.2800000011920929,
+          0.2800000011920929,
+          0.2800000011920929,
+          0.2800000011920929,
+          0.2800000011920929,
+          0.2800000011920929,
+          0.2800000011920929,
+          0.2800000011920929
+        ],
+        "class_labels": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "context_sha256": null
+      }
+    ]
+  },
+  "completed_calls": 4
+}

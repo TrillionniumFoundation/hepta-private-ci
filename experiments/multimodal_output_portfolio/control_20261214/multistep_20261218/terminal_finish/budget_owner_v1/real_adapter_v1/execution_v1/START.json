@@ -1,0 +1,71 @@
+{
+  "schema": "muni-real-owner-outer-v1",
+  "created_utc": "2026-12-18T11:51:14.272073+00:00",
+  "source_commit": "fd41e5ea767427efa7aa35f2142b5c1f0226b216",
+  "launcher_git_blob": "687920048dc65615694d5d4331b53d026b923db4",
+  "source_input_sha256": "6ece2b1efbba544ec15c12062b5e167dc61e3a5ffd6d0002fe7eb7c38ec83d3a",
+  "source_files": {
+    "adapter.py": {
+      "bytes": 6687,
+      "git_blob": "ff0e8f60935725ca91ce0b90fe6e1684cdcfc599",
+      "sha256": "2215924b3a120285a758d63b10415756ce70b644ed4fdd650a86add648b8e8c9"
+    },
+    "run_adapter.py": {
+      "bytes": 13591,
+      "git_blob": "4072e1763de9e930185b5fef5e22672b4799fcd2",
+      "sha256": "c345a5fedc5c9a684043fd8224442e895a5cdc30407d57f32bc88190cfcd4a19"
+    },
+    "DESIGN_ZH.md": {
+      "bytes": 6833,
+      "git_blob": "a230ec75d16f5abedbb6189b8ed28d33c424b88f",
+      "sha256": "a30ffb73234bb59a5d4442b67b9930fe4ce37478e835291d6d8b86de354dd6da"
+    },
+    "PROTOCOL.json": {
+      "bytes": 4641,
+      "git_blob": "d439e61e17ecba94aa4eb5f347913aa89048027d",
+      "sha256": "7132f501c7db0827ff409e7364f81a0bd8b9e92ae7cd9bcb6c14b9bf956a7308"
+    },
+    "owner.py": {
+      "bytes": 9681,
+      "git_blob": "d996e5914e52bc479d8919493af649fc98f085d6",
+      "sha256": "f29bcfb735ff40b9c516315ba1ee94e51b5cf7f5635927fa8a4aad41bdf70930"
+    }
+  },
+  "argv": [
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/venv/bin/python",
+    "-B",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-real-owner-fd41e5ea-81f0-v1/sources/run_adapter.py",
+    "--asset-root",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1",
+    "--prefix-root",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-shared-prefix-science-764dce2d-root-20261218-v2",
+    "--finish-root",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-terminal-finish-5a5f5233-81f0-v1",
+    "--equal-sources",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-equal-nfe-63c8b045-81f0-v1/sources",
+    "--owner-source",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-real-owner-fd41e5ea-81f0-v1/sources/owner.py",
+    "--output",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-real-owner-fd41e5ea-81f0-v1/results"
+  ],
+  "destination": "/home/qian-qi/HeptaRuntimeTasks/ndu-real-owner-fd41e5ea-81f0-v1",
+  "resources": {
+    "route": "cpu_reference",
+    "device": "cpu",
+    "python": "3.12.3",
+    "packages": {
+      "Pillow": "13.0.0",
+      "einops": "0.8.2",
+      "numpy": "2.4.6",
+      "torch": "2.14.1+cpu",
+      "torchvision": "0.29.2+cpu"
+    },
+    "threads": 1,
+    "interop_threads": 1,
+    "science_seconds": 240,
+    "outer_seconds": 300,
+    "memory_max_bytes": 4294967296,
+    "preferred": "Normal HeptaRuntime Colab/Kaggle only after exact CPU asset/environment admission; existing original CPU venv is allowed. CUDA is not admitted."
+  },
+  "science_dispatched": false
+}

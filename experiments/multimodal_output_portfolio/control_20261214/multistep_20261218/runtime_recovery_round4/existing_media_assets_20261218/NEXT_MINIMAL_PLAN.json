@@ -1,0 +1,64 @@
+{
+  "schema": "muni-independent-content-next-minimal-plan-v1",
+  "state": "requirements frozen for review; no acquisition and no scientific dispatch",
+  "current_verified_route": "Existing desktop CPU float32 asset venv; normal Colab exact-asset staging is separately blocked as already recorded.",
+  "input_items": 8,
+  "input_type": "New-to-this-study independent image contents; not crops, corruptions, recolorings or copies of the original eight.",
+  "input_manifest_status": "No new content bytes found in the scoped existing caches; immutable source/hash/license manifest still needed before acquisition.",
+  "proposed_conditions": {
+    "seeds": [
+      1011101,
+      1011102,
+      1011103
+    ],
+    "posteriors": [
+      "mean",
+      "sampled"
+    ],
+    "contexts": [
+      "matched",
+      "cyclic_shift_1"
+    ]
+  },
+  "methods": [
+    "prefix7_finish",
+    "uniform8_euler",
+    "uniform4_heun"
+  ],
+  "batch_nfe_each": 16,
+  "batch_paths": 36,
+  "batch_nfe_total": 576,
+  "sample_nfe_total": 4608,
+  "decoder_linear_mac_formula": 316183412736,
+  "additional_upfront_work": {
+    "clip_visual_batch_calls": 1,
+    "image_encoder_batch_calls": 1,
+    "samples": 8,
+    "accounting": "Charge actual observed CLIP dense and encoder Linear work separately; frozen original meters have batch8 geometry."
+  },
+  "inputs_to_freeze": [
+    "Raw image source URL, exact byte SHA256, decoded RGB SHA256, original content family and usage terms",
+    "Existing source/checkpoint/wheel hashes and CPU precision profile",
+    "Unchanged official preprocessing and image mean/std bytes",
+    "Fresh context/noise arrays; corresponding new baselines all computed on the same new inputs",
+    "Fixed utility/reporting metrics and direction before generation; all conditions retained"
+  ],
+  "comparisons": "Paired by new image content and frozen context/noise; repeated seed/posterior conditions are not independent image samples.",
+  "claims_allowed_after_success": [
+    "A frozen same-cost comparison on a new-to-this-study eight-image cohort"
+  ],
+  "claims_not_automatic": [
+    "Unseen-pretraining content",
+    "Population generalization",
+    "NDU optimum",
+    "Real media multimodal generation",
+    "Video generation"
+  ],
+  "alternative_feature_only_scope": {
+    "image_to_audio_feature": "Known checkpoint contains the 45-tensor audio MLP decoder and image encoder; bind their exact prefixes and source definitions before using one shared posterior. This would produce audio-basis features, not waveforms. No paired audio truth or full audio decoder is present in the audited roots.",
+    "scientific_dispatch_authorized_by_this_plan": false
+  },
+  "global_environment_or_limit_changes": false,
+  "credentials_examined": false,
+  "model_or_media_downloads": false
+}

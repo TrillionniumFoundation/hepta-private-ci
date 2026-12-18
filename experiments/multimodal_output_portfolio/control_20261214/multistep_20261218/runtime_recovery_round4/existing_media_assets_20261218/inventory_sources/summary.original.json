@@ -1,0 +1,88 @@
+{
+  "schema": "muni-checkpoint-inventory-v1",
+  "complete": true,
+  "repository": "32V/MUNI",
+  "revision": "052aabbb6f07673a671edae187280a4196fb5917",
+  "expected_bytes": 1315848919,
+  "expected_sha256": "067063aa20bfd2c78f00557e21458228aa7e6db5c1542661b9fd3d13912ad523",
+  "source_sha256": "ab73e343edb9009173bcef2417d1229259b2de69c2fed487b135deb069b46398",
+  "protocol_sha256": "36918f30b43cf5fa7e3d0f425576a9ffd0b1f0824806451ba7b0c0b10a95912b",
+  "python": "3.14.4",
+  "utc_start": "2026-12-14T18:22:43.973984+00:00",
+  "device": "cpu",
+  "storage_mode": "file_mmap",
+  "cloud_run": false,
+  "checkpoint_loaded": true,
+  "neural_forward_calls": 0,
+  "training_steps": 0,
+  "phases": {
+    "download_seconds": 29.599902270012535,
+    "restricted_load_seconds": 0.3170880909310654,
+    "tensor_inventory_seconds": 5.101553339045495
+  },
+  "failures": [],
+  "unsupported": [],
+  "file_size_limit": [
+    -1,
+    -1
+  ],
+  "resource_limits_modified": false,
+  "cache_hit": true,
+  "torch": "2.14.1+cpu",
+  "numpy": "2.3.5",
+  "tensors": 692,
+  "logical_tensor_elements": 328901888,
+  "logical_tensor_bytes": 1315607552,
+  "unique_storages": 692,
+  "unique_storage_bytes": 1315607552,
+  "groups": {
+    "model.encoders.text": {
+      "tensors": 28,
+      "elements": 29924864,
+      "logical_bytes": 119699456
+    },
+    "model.encoders.image": {
+      "tensors": 28,
+      "elements": 29924864,
+      "logical_bytes": 119699456
+    },
+    "model.encoders.audio": {
+      "tensors": 28,
+      "elements": 29924864,
+      "logical_bytes": 119699456
+    },
+    "model.decoders.text": {
+      "tensors": 441,
+      "elements": 85816064,
+      "logical_bytes": 343264256
+    },
+    "model.decoders.image": {
+      "tensors": 75,
+      "elements": 69275136,
+      "logical_bytes": 277100544
+    },
+    "model.decoders.audio": {
+      "tensors": 45,
+      "elements": 41918976,
+      "logical_bytes": 167675904
+    },
+    "model.prior.backbone": {
+      "tensors": 47,
+      "elements": 42117120,
+      "logical_bytes": 168468480
+    }
+  },
+  "nonfinite_tensor_keys": [],
+  "scalar_metadata_entries": 0,
+  "root_container_type": "dict",
+  "root_keys": [
+    "model"
+  ],
+  "seconds": 44.041630981024355,
+  "peak_rss_bytes": 1248354304,
+  "process_cpu_seconds": 4.6063410000000005,
+  "final_file_size_limit": [
+    -1,
+    -1
+  ]
+}

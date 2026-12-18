@@ -1,0 +1,908 @@
+1:ba|{
+2:d1|  "actual_muni_prerequisite_reexecuted": false,
+3:2a|  "admission_compatibility": "Original schema retained; V3 wrapper is the actual final admission producer",
+4:5e|  "admission_wrapper": {
+5:2f|    "automatic_retry": false,
+6:ad|    "child_cutoff_seconds": 114,
+7:4a|    "child_runtime": {
+8:a5|      "actual_dependencies": {
+9:37|        "all_package_code_bytes_independently_rehashed": false,
+10:8f|        "model_forwards": 0,
+11:79|        "packages": {
+12:cc|          "einops": {
+13:24|            "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/venv/lib/python3.12/site-packages/einops/__init__.py",
+14:0b|            "version": "0.8.2"
+15:70|          },
+16:7a|          "numpy": {
+17:f2|            "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/venv/lib/python3.12/site-packages/numpy/__init__.py",
+18:20|            "version": "2.4.6"
+19:70|          },
+20:69|          "pillow": {
+21:56|            "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/venv/lib/python3.12/site-packages/PIL/__init__.py",
+22:e6|            "version": "13.0.0"
+23:70|          },
+24:3f|          "torch": {
+25:3a|            "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/venv/lib/python3.12/site-packages/torch/__init__.py",
+26:98|            "version": "2.14.1+cpu"
+27:70|          },
+28:c9|          "torchvision": {
+29:fa|            "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/venv/lib/python3.12/site-packages/torchvision/__init__.py",
+30:f9|            "version": "0.29.2+cpu"
+31:68|          }
+32:37|        },
+33:b3|        "torch_interop_threads": 1,
+34:37|        "torch_threads": 1,
+35:38|        "versions": {
+36:00|          "einops": "0.8.2",
+37:fd|          "filelock": "3.20.3",
+38:27|          "fsspec": "2025.9.0",
+39:86|          "jinja2": "3.1.6",
+40:f6|          "markupsafe": "3.0.3",
+41:5c|          "mpmath": "1.3.0",
+42:74|          "networkx": "3.5",
+43:e2|          "numpy": "2.4.6",
+44:d1|          "pillow": "13.0.0",
+45:b6|          "setuptools": "80.9.0",
+46:59|          "sympy": "1.14.0",
+47:f1|          "torch": "2.14.1+cpu",
+48:1a|          "torchvision": "0.29.2+cpu",
+49:00|          "typing-extensions": "4.15.0"
+50:5e|        }
+51:31|      },
+52:42|      "clock_scope": "child_local_duration_parent_authoritative",
+53:59|      "complete": true,
+54:3b|      "elapsed_seconds": 34.36282220808789,
+55:d8|      "errors": [],
+56:92|      "host": {
+57:15|        "address_space_limit_modified": false,
+58:20|        "affinity": [
+59:9c|          0
+60:40|        ],
+61:e7|        "bytecode_writes_disabled": true,
+62:f5|        "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a286ee6752-774e-3f3c.service\n",
+63:1f|        "cpu_max": [
+64:de|          "100000",
+65:b5|          "100000"
+66:40|        ],
+67:80|        "isolated": 1,
+68:de|        "memory_max": "4294967296",
+69:64|        "nice": 15,
+70:68|        "no_new_address_space_cap": true,
+71:f6|        "optimize": 0,
+72:ff|        "prefix": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/venv",
+73:c1|        "python": "3.12.3",
+74:f5|        "rlimit_as": [
+75:1c|          -1,
+76:dd|          -1
+77:40|        ],
+78:90|        "rlimit_cpu": [
+79:1c|          -1,
+80:dd|          -1
+81:40|        ],
+82:29|        "rlimit_fsize": [
+83:1c|          -1,
+84:dd|          -1
+85:10|        ]
+86:31|      },
+87:98|      "model_forwards": 0,
+88:78|      "original_admission": {
+89:61|        "bytes": 17145,
+90:91|        "git_blob": "095e729c6b2e9dcacb3e04f139a65b2e8bd2b768",
+91:f6|        "sha256": "e055cd736d022213c95272321df06bef127e3351d41862703296fc23d40dc4c7"
+92:31|      },
+93:64|      "original_admission_calls": 1,
+94:d2|      "original_returncode": 0,
+95:5e|      "remaining_seconds": 113.7277920646593,
+96:47|      "schema": "muni-prepared-admission-child-v3"
+97:d9|    },
+98:2b|    "cleanup_within_reserved_seconds": 2,
+99:4f|    "commands": [
+100:1d|      {
+101:85|        "argv": [
+102:28|          "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/venv/bin/python",
+103:25|          "-I",
+104:23|          "-B",
+105:d9|          "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/admission_prepared_v3/source_snapshot/admit_quality_prepared_v3.py",
+106:6b|          "--child",
+107:79|          "--config",
+108:72|          "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/admission_inputs_v3/config.json",
+109:f4|          "--config-sha256",
+110:c8|          "d0ce47c2f1767f8b2f826239e7d5e00a35d8c6a555d5c04e6bb7c6aa04d51481",
+111:9b|          "--wrapper-sha256",
+112:8b|          "7e578d1498be643cb709a83297b86f0c53bccec22135eed9eb413bb6ef4882ec",
+113:42|          "--expected-parent",
+114:fa|          "445625",
+115:2b|          "--remaining-seconds",
+116:42|          "113.7277920646593"
+117:40|        ],
+118:29|        "cleanup_deadline_met": true,
+119:29|        "cleanup_seconds": 6.418908014893532e-05,
+120:71|        "elapsed_seconds": 35.35038098087534,
+121:6c|        "group_absent": true,
+122:2f|        "label": "original_admission",
+123:59|        "observed_task_bytes": 115971,
+124:b7|        "pid": 445636,
+125:46|        "returncode": 0,
+126:b4|        "started": true,
+127:d5|        "stderr_bytes": 0,
+128:0d|        "stdout_bytes": 492
+129:53|      }
+130:41|    ],
+131:86|    "complete": true,
+132:0a|    "current_preparation_sources": {
+133:9e|      "admit_quality_prepared_v3.py": {
+134:6b|        "bytes": 14927,
+135:2f|        "git_blob": "4e945e0831c0c151cd756445dbfbf9c870f3c28a",
+136:2b|        "sha256": "7e578d1498be643cb709a83297b86f0c53bccec22135eed9eb413bb6ef4882ec"
+137:31|      },
+138:1f|      "portable_manifest.json": {
+139:9c|        "bytes": 28080,
+140:71|        "git_blob": "d310f9f97328a2966270d38cffe7ffbf065721a9",
+141:ff|        "sha256": "f7ca905a8426dfb62a4c67bd3c53350f7204048815bade98263ffa2d0075b00d"
+142:31|      },
+143:e3|      "preparation_guard_v3.py": {
+144:af|        "bytes": 16249,
+145:76|        "git_blob": "3971cd84b5442c3b8d288647013337b906285a77",
+146:ba|        "sha256": "6397a269220e82a96c13f3370e44069345d9cbfd84180a582790134e68622779"
+147:31|      },
+148:20|      "preparation_runtime.py": {
+149:28|        "bytes": 8864,
+150:0d|        "git_blob": "67b78e9bdd7324b669fcddb787302b5ef1af2e93",
+151:3c|        "sha256": "b8584781a91e088e9f882a6a57f2368afb590d3dfcae205d79699b8fcd80bc5c"
+152:53|      }
+153:d9|    },
+154:ff|    "elapsed_before_final_seconds": 35.695488173980266,
+155:0f|    "errors": [],
+156:8e|    "host": {
+157:b3|      "address_space_limit_modified": false,
+158:80|      "affinity": [
+159:35|        0
+160:9a|      ],
+161:13|      "bytecode_writes_disabled": true,
+162:12|      "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a286ee6752-774e-3f3c.service\n",
+163:95|      "cpu_max": [
+164:78|        "100000",
+165:bc|        "100000"
+166:9a|      ],
+167:58|      "isolated": 1,
+168:2d|      "memory_max": "4294967296",
+169:fd|      "nice": 15,
+170:b5|      "no_new_address_space_cap": true,
+171:1f|      "optimize": 0,
+172:18|      "prefix": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/venv",
+173:36|      "python": "3.12.3",
+174:d3|      "rlimit_as": [
+175:6a|        -1,
+176:f4|        -1
+177:9a|      ],
+178:ab|      "rlimit_cpu": [
+179:6a|        -1,
+180:f4|        -1
+181:9a|      ],
+182:fa|      "rlimit_fsize": [
+183:6a|        -1,
+184:f4|        -1
+185:65|      ]
+186:d9|    },
+187:da|    "model_forwards": 0,
+188:13|    "original_admission_source": {
+189:d9|      "bytes": 9117,
+190:e8|      "git_blob": "d65f4da0313e9fc0fdf241923ed7e4c2cc5001d4",
+191:4c|      "sha256": "63bba8d04fa9d963be2349a9d5e4e2d8c88948283d985e57c0c43083d0c53efd"
+192:d9|    },
+193:74|    "original_sources_modified": false,
+194:b1|    "parent_cpu_seconds": 0.293146667,
+195:1a|    "parent_peak_rss_bytes": 25120768,
+196:3d|    "preparation_checks": {
+197:58|      "bytes": 22813,
+198:74|      "git_blob": "0bfa3a23c5e7f00441aeda7db194b8e982318c46",
+199:b8|      "sha256": "19126f01ea5e173170bbeaec2aa4ddf88826ebd73048475bf1666c1e7e9a3ad3"
+200:d9|    },
+201:cd|    "publication_reserve_seconds": 4,
+202:bc|    "retained_bytes_before_final": 115971,
+203:d4|    "schema": "muni-prepared-admission-wrapper-v3",
+204:89|    "scientific_plan_count": 36,
+205:1e|    "whole_admission_seconds": 120,
+206:c5|    "wrapper_source": {
+207:31|      "bytes": 14927,
+208:73|      "git_blob": "4e945e0831c0c151cd756445dbfbf9c870f3c28a",
+209:3c|      "sha256": "7e578d1498be643cb709a83297b86f0c53bccec22135eed9eb413bb6ef4882ec"
+210:6b|    }
+211:d3|  },
+212:e4|  "assets": [
+213:f5|    {
+214:1b|      "bytes": 932768134,
+215:0f|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/assets/ViT-L-14.pt",
+216:3c|      "sha256": "b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836"
+217:d9|    },
+218:f5|    {
+219:dc|      "bytes": 1315848919,
+220:53|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/assets/muni_poe.pth",
+221:90|      "sha256": "067063aa20bfd2c78f00557e21458228aa7e6db5c1542661b9fd3d13912ad523"
+222:d9|    },
+223:f5|    {
+224:89|      "bytes": 1191,
+225:34|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/components/WEIGHT_MAP.json",
+226:d4|      "sha256": "bb45372fd7f0e7c5cd4dba06ba5cfff4288321a58eac5c1e8426e8c4c99c406c"
+227:d9|    },
+228:f5|    {
+229:32|      "bytes": 1169,
+230:06|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/inventory/artifact-manifest.json",
+231:73|      "sha256": "61d829d87ba0e693b268ad60600b6d3ed06326358531d565aef06f2327c90bee"
+232:d9|    },
+233:f5|    {
+234:d7|      "bytes": 3166,
+235:93|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/components/pretrained_components.py",
+236:b6|      "sha256": "d9e499a65a2c84d026efce79b1d562a6b93f446aa16a787434ca85fc93106f94"
+237:d9|    },
+238:f5|    {
+239:bb|      "bytes": 18183,
+240:05|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/components/upstream/base.yaml",
+241:98|      "sha256": "6974f947c4f6f09705f8ac1edc2a62ecaf81981c06bdcabd1bb715d053c9f639"
+242:d9|    },
+243:f5|    {
+244:c0|      "bytes": 28851,
+245:08|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/cursor/upstream/flow.py",
+246:da|      "sha256": "c23cabb631d4b4a108e1953a61f9dc80f38645897d750a66b936c7db08ef8823"
+247:d9|    },
+248:f5|    {
+249:b0|      "bytes": 6698,
+250:29|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/cursor/upstream/core.py",
+251:fa|      "sha256": "88ad873c940a70acc7e3d2f4bccd2a9e1b2f8e0acd03c83a3fe5031138256400"
+252:d9|    },
+253:f5|    {
+254:99|      "bytes": 3667,
+255:b9|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/cursor/upstream/ops.py",
+256:5b|      "sha256": "eed3015b7c0e2b7b6a424c53cc36092f1d00128279c176ee2aad49c3c1b0b8ed"
+257:d9|    },
+258:f5|    {
+259:f5|      "bytes": 1126,
+260:c9|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/cursor/upstream/LICENSE",
+261:47|      "sha256": "6b22797c4d5287f5a389076ade0edfe0416a86396a65cec34402e54f501ac632"
+262:d9|    },
+263:f5|    {
+264:0e|      "bytes": 791555,
+265:6e|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/assets/small/astronaut.png",
+266:9e|      "sha256": "88431cd9653ccd539741b555fb0a46b61558b301d4110412b5bc28b5e3ea6cb5"
+267:d9|    },
+268:f5|    {
+269:a5|      "bytes": 139512,
+270:3c|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/assets/small/camera.png",
+271:65|      "sha256": "b0793d2adda0fa6ae899c03989482bff9a42d3d5690fc7e3648f2795d730c23a"
+272:d9|    },
+273:f5|    {
+274:ab|      "bytes": 240512,
+275:e1|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/assets/small/chelsea.png",
+276:99|      "sha256": "596aa1e7cb875eb79f437e310381d26b338a81c2da23439704a73c4651e8c4bb"
+277:d9|    },
+278:f5|    {
+279:56|      "bytes": 58784,
+280:2e|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/assets/small/clock_motion.png",
+281:b9|      "sha256": "f029226b28b642e80113d86622e9b215ee067a0966feaf5e60604a1e05733955"
+282:d9|    },
+283:f5|    {
+284:cc|      "bytes": 466706,
+285:e0|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/assets/small/coffee.png",
+286:57|      "sha256": "cc02f8ca188b167c775a7101b5d767d1e71792cf762c33d6fa15a4599b5a8de7"
+287:d9|    },
+288:f5|    {
+289:b0|      "bytes": 217893,
+290:c7|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/assets/small/grass.png",
+291:a8|      "sha256": "b6b6022426b38936c43a4ac09635cd78af074e90f42ffa8227ac8b7452d39f89"
+292:d9|    },
+293:f5|    {
+294:45|      "bytes": 527940,
+295:f6|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/assets/small/hubble_deep_field.jpg",
+296:10|      "sha256": "3a19c5dd8a927a9334bb1229a6d63711b1c0c767fb27e2286e7c84a3e2c2f5f4"
+297:d9|    },
+298:f5|    {
+299:34|      "bytes": 112525,
+300:3f|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/assets/small/rocket.jpg",
+301:09|      "sha256": "c2dd0de7c538df8d111e479619b129464d0269d0ae5fd18ca91d33a7fdfea95c"
+302:d9|    },
+303:f5|    {
+304:13|      "bytes": 4297,
+305:24|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/assets/small/unclip_img_mean.pt",
+306:f5|      "sha256": "c527e28857926ac5e46ea28aa7362600d582685d10dafcf58d1fb45b9b2ab357"
+307:d9|    },
+308:f5|    {
+309:41|      "bytes": 4292,
+310:9e|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/assets/small/unclip_img_std.pt",
+311:72|      "sha256": "e02f59a07ebd5df04425f0243e48283375bda00aeba33e62987f108d46a49763"
+312:6b|    }
+313:3c|  ],
+314:fa|  "complete": true,
+315:37|  "config": {
+316:fe|    "bytes": 4623,
+317:21|    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/admission_inputs_v3/config.json",
+318:fe|    "sha256": "d0ce47c2f1767f8b2f826239e7d5e00a35d8c6a555d5c04e6bb7c6aa04d51481"
+319:d3|  },
+320:db|  "created_utc": "2026-12-18T02:15:08.627823+00:00",
+321:93|  "dependency_receipt": {
+322:ac|    "bytes": 14250,
+323:31|    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/dependencies_install_v3/receipt.json",
+324:cc|    "sha256": "4c942252eadd1c99f4657853721c17404edc1abb67f1d8a4d403d7bca29726c3"
+325:d3|  },
+326:b7|  "elapsed_seconds": 27.912925133947283,
+327:9f|  "elapsed_seconds_scope": "before_final_admission_publication",
+328:e6|  "errors": [],
+329:fa|  "expected_dense_cost": {
+330:a0|    "clip_batch": 648102150144,
+331:70|    "clip_per_image": 81012768768,
+332:b3|    "encoder_batch": 239075328,
+333:ec|    "flow_batch_nfe": 792,
+334:93|    "flow_conditional_calls": 396,
+335:9e|    "flow_conditional_per_sample": 69206016,
+336:32|    "flow_mac": 434752192512,
+337:cf|    "flow_sample_nfe": 6336,
+338:a0|    "flow_unconditional_calls": 396,
+339:0a|    "flow_unconditional_per_sample": 68026368,
+340:b5|    "gallery_dense_mac": 2015232,
+341:c1|    "neural_dense_mac": 1083093417984,
+342:60|    "total_counted_dense_mac": 1083095433216
+343:d3|  },
+344:ad|  "file_size_rlimit": [
+345:19|    -1,
+346:dc|    -1
+347:3c|  ],
+348:80|  "host_memory_snapshot": {
+349:36|    "MemAvailable": 44057604096,
+350:4c|    "MemTotal": 134923042816
+351:d3|  },
+352:13|  "image_geometry": [
+353:f5|    {
+354:4b|      "decoded_rgb_size": [
+355:84|        512,
+356:6a|        512
+357:9a|      ],
+358:c7|      "name": "astronaut.png",
+359:d8|      "original_mode": "RGB",
+360:36|      "original_size": [
+361:84|        512,
+362:6a|        512
+363:65|      ]
+364:d9|    },
+365:f5|    {
+366:4b|      "decoded_rgb_size": [
+367:84|        512,
+368:6a|        512
+369:9a|      ],
+370:dc|      "name": "camera.png",
+371:d8|      "original_mode": "L",
+372:36|      "original_size": [
+373:84|        512,
+374:6a|        512
+375:65|      ]
+376:d9|    },
+377:f5|    {
+378:4b|      "decoded_rgb_size": [
+379:3d|        451,
+380:ce|        300
+381:9a|      ],
+382:e5|      "name": "chelsea.png",
+383:d8|      "original_mode": "RGB",
+384:36|      "original_size": [
+385:3d|        451,
+386:ce|        300
+387:65|      ]
+388:d9|    },
+389:f5|    {
+390:4b|      "decoded_rgb_size": [
+391:a5|        400,
+392:ce|        300
+393:9a|      ],
+394:09|      "name": "clock_motion.png",
+395:d8|      "original_mode": "L",
+396:36|      "original_size": [
+397:a5|        400,
+398:ce|        300
+399:65|      ]
+400:d9|    },
+401:f5|    {
+402:4b|      "decoded_rgb_size": [
+403:52|        600,
+404:be|        400
+405:9a|      ],
+406:b0|      "name": "coffee.png",
+407:d8|      "original_mode": "RGB",
+408:36|      "original_size": [
+409:52|        600,
+410:be|        400
+411:65|      ]
+412:d9|    },
+413:f5|    {
+414:4b|      "decoded_rgb_size": [
+415:84|        512,
+416:6a|        512
+417:9a|      ],
+418:ee|      "name": "grass.png",
+419:d8|      "original_mode": "L",
+420:36|      "original_size": [
+421:84|        512,
+422:6a|        512
+423:65|      ]
+424:d9|    },
+425:f5|    {
+426:4b|      "decoded_rgb_size": [
+427:fb|        1000,
+428:d5|        872
+429:9a|      ],
+430:f5|      "name": "hubble_deep_field.jpg",
+431:d8|      "original_mode": "RGB",
+432:36|      "original_size": [
+433:fb|        1000,
+434:d5|        872
+435:65|      ]
+436:d9|    },
+437:f5|    {
+438:4b|      "decoded_rgb_size": [
+439:87|        640,
+440:51|        427
+441:9a|      ],
+442:9c|      "name": "rocket.jpg",
+443:d8|      "original_mode": "RGB",
+444:36|      "original_size": [
+445:87|        640,
+446:51|        427
+447:65|      ]
+448:6b|    }
+449:3c|  ],
+450:86|  "memory_snapshot_is_reservation": false,
+451:56|  "package_module_paths": {
+452:d8|    "Pillow": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/venv/lib/python3.12/site-packages/PIL/__init__.py",
+453:8d|    "einops": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/venv/lib/python3.12/site-packages/einops/__init__.py",
+454:4b|    "numpy": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/venv/lib/python3.12/site-packages/numpy/__init__.py",
+455:ad|    "torch": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/venv/lib/python3.12/site-packages/torch/__init__.py",
+456:0b|    "torchvision": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/venv/lib/python3.12/site-packages/torchvision/__init__.py"
+457:d3|  },
+458:c5|  "package_versions": {
+459:f1|    "Pillow": "13.0.0",
+460:af|    "einops": "0.8.2",
+461:c0|    "numpy": "2.4.6",
+462:55|    "torch": "2.14.1+cpu",
+463:2f|    "torchvision": "0.29.2+cpu"
+464:d3|  },
+465:3d|  "paths": {
+466:65|    "clip_checkpoint": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/assets/ViT-L-14.pt",
+467:9f|    "cursor_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/cursor",
+468:52|    "images_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/assets/small",
+469:33|    "inventory_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/inventory",
+470:c9|    "key_map": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/components/WEIGHT_MAP.json",
+471:a8|    "muni_checkpoint": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/assets/muni_poe.pth",
+472:ab|    "muni_components_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/components",
+473:5a|    "stats_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/assets/small"
+474:d3|  },
+475:8d|  "precision_profile": {
+476:15|    "cpu_autocast": false,
+477:50|    "cuda_autocast": false,
+478:52|    "cudnn_tf32": false,
+479:2e|    "matmul_precision": "highest",
+480:1c|    "matmul_tf32": false,
+481:cf|    "mkldnn_conv_precision": "ieee",
+482:27|    "mkldnn_matmul_precision": "ieee",
+483:f3|    "mkldnn_precision_checked": true,
+484:41|    "route": "cpu_reference",
+485:0f|    "schema": "muni-natural-precision-v1"
+486:d3|  },
+487:e1|  "quality_output_observed": false,
+488:44|  "resource_contract": {
+489:d9|    "clip_precision": "official_native_then_float",
+490:15|    "device": "cpu",
+491:2e|    "gpu_peak_max_bytes": 0,
+492:09|    "memory_max_bytes": 4294967296,
+493:4d|    "muni_dtype": "float32",
+494:97|    "outer_seconds": 360,
+495:aa|    "science_seconds": 300,
+496:88|    "threads": 1
+497:d3|  },
+498:05|  "route": "cpu_reference",
+499:05|  "route_evidence": {
+500:a1|    "bytes": 2841,
+501:b0|    "content": {
+502:7d|      "claims": {
+503:ee|        "admission_not_yet_run": true,
+504:f9|        "automatic_account_rotation": false,
+505:4e|        "no_20_hour_run_claim": true,
+506:72|        "no_quality_or_speed_gain_claim": true,
+507:cf|        "resource_limits_unchanged": true,
+508:7e|        "science_not_yet_run": true,
+509:18|        "three_preparation_jobs_actual_exit_zero_confirmed_by_root": true
+510:31|      },
+511:ff|      "desktop_preparation": {
+512:70|        "actual_imports": 5,
+513:39|        "asset_bytes": 2251181069,
+514:ab|        "asset_receipt_git_blob": "51c9300cd19eb092f1cfc7501b0452948d0272de",
+515:b0|        "complete_assets": 12,
+516:84|        "dependency_receipt_git_blob": "110a2c8d5b7336fb2930ce6204e71fada9b3f927",
+517:6e|        "installed_wheels": 14,
+518:4a|        "source_bytes": 597103,
+519:83|        "source_files": 42,
+520:dc|        "source_stage_receipt_git_blob": "285ae36f481076fe582205b142960bbc7ccd4cab"
+521:31|      },
+522:ac|      "exact_asset_contract": {
+523:97|        "new_allocation_attempted": false,
+524:2e|        "new_cloud_scientific_job_submitted": false,
+525:fd|        "new_cpu_scientific_job_submitted": false,
+526:13|        "reason": "Ready/eligibility does not establish access to the frozen 1,315,848,919-byte MUNI checkpoint and 932,768,134-byte CLIP checkpoint through the ordinary cloud input/filesize contract. Current deployed identity and selected profile must be verified.",
+527:12|        "status": "under_review"
+528:31|      },
+529:56|      "next_decision": "Use the preferred normal Colab T4 route if exact assets and the frozen quality contract are admitted. CPU admission prepares the existing reference route while this provider contract is checked; it does not declare Colab unavailable.",
+530:32|      "normal_cloud_exact_asset_admitted": false,
+531:04|      "normal_colab_evaluation": {
+532:a6|        "active_runtime_count": 0,
+533:dc|        "allocation_blockers": [],
+534:1a|        "authenticated": true,
+535:6e|        "job_id": "1a286dddda0-774e-3e9b",
+536:55|        "profile_binding_ready": true,
+537:a7|        "quota_is_allocation_guarantee": false,
+538:2d|        "raw_logs_git_blob": "7f3c560f156621e13fd5f3b878ce8a89f3c856d3",
+539:8f|        "raw_status_git_blob": "550c6efccdb55b85029067ab5fec59c8eac22aa7",
+540:18|        "raw_stdout_git_blob": "00a3538bbd05458fabcd6b9c14e208eaaceeb703",
+541:1d|        "ready": true
+542:31|      },
+543:e5|      "normal_kaggle_evaluation": {
+544:f4|        "authenticated": false,
+545:23|        "blockers": [
+546:12|          "HTTP_ERROR"
+547:40|        ],
+548:04|        "job_id": "1a286dde72e-774e-3e9c",
+549:ef|        "raw_logs_git_blob": "78f417b7bf4add4c0868763eca3ca782bc8689c3",
+550:8e|        "raw_status_git_blob": "f2d3ed8f853f6f369ff20d39e67011216e319f20",
+551:bb|        "raw_stdout_git_blob": "50dd87ad54701637f802b9c44afc355dd83853c3",
+552:7a|        "ready": false
+553:31|      },
+554:a9|      "observed_priority_utc": "2026-12-18T01:57:11.528314+00:00",
+555:80|      "preferred_accelerator": "T4",
+556:f7|      "preferred_account": "qiqian",
+557:8d|      "preferred_provider": "colab",
+558:bc|      "quality_output_observed": false,
+559:6a|      "schema": "muni-natural36-prospective-preparation-route-v3",
+560:d6|      "selected_route": "cpu_reference",
+561:ab|      "selected_route_scope": "Preparation/admission of already downloaded exact assets only. Scientific execution route remains pending the preferred Colab exact-asset contract review."
+562:d9|    },
+563:5f|    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/route_evidence.json",
+564:c4|    "sha256": "94a991f48374a5ad6a745d68081547764535754c1755ec32a15e6de22c05669e"
+565:d3|  },
+566:2f|  "schema": "muni-natural-feature-admission-v1",
+567:38|  "scientific_output": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/science",
+568:43|  "source_files": [
+569:f5|    {
+570:6b|      "bytes": 25193,
+571:60|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/sources/PROTOCOL.md",
+572:35|      "sha256": "d397c6669cc64225a479d88212ba2e5308414556de504c4e2224e9dbf1f75607"
+573:d9|    },
+574:f5|    {
+575:a1|      "bytes": 3173,
+576:85|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/sources/ACQUISITION_PROTOCOL.md",
+577:a6|      "sha256": "5cdb197b7a46333881268e2dc95fedd847f1d763777e79dea7828e579465c373"
+578:d9|    },
+579:f5|    {
+580:7a|      "bytes": 1629,
+581:db|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/sources/SMALL_ASSET_RECOVERY_PROTOCOL.md",
+582:1d|      "sha256": "b89ee0e2951cb2df9b88d4d03537a8c2b1b6f1f2a26e5e4dcbdefc843861b858"
+583:d9|    },
+584:f5|    {
+585:88|      "bytes": 1807,
+586:8d|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/sources/CLIP_RANGE_PROTOCOL.md",
+587:b3|      "sha256": "9e1c6399d07c13033e8ab1a9fa391545357df4ad9c44767be19b643753e82578"
+588:d9|    },
+589:f5|    {
+590:03|      "bytes": 5229,
+591:e0|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/sources/quality_contract.py",
+592:e1|      "sha256": "6b9c18660259272c0e3827f477b4c436e47bb923248ffdb75cafd00edae1a785"
+593:d9|    },
+594:f5|    {
+595:39|      "bytes": 16700,
+596:4d|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/sources/quality_components.py",
+597:2d|      "sha256": "a85ca94710ac7809f709fbb79d19d3d39348fc35b3e2da503a8ca362f30f2f72"
+598:d9|    },
+599:f5|    {
+600:3d|      "bytes": 3780,
+601:37|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/sources/quality_metrics.py",
+602:26|      "sha256": "0b2b849311a8accebd3f52ac694d6d48ed96b15275364563f18217bf39e4e67e"
+603:d9|    },
+604:f5|    {
+605:cf|      "bytes": 2143,
+606:85|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/sources/quality_precision.py",
+607:9a|      "sha256": "72071aa8379a5b1c248a4a1a205a2f9261efc0e539baa04d54b0da6009cba8e0"
+608:d9|    },
+609:f5|    {
+610:d4|      "bytes": 28023,
+611:03|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/sources/run_quality.py",
+612:94|      "sha256": "d4aafd242e5b965389a0c40f568170ff61e9f2c2466fd182f908ec8e0696e11b"
+613:d9|    },
+614:f5|    {
+615:d9|      "bytes": 9117,
+616:c1|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/sources/admit_quality.py",
+617:4c|      "sha256": "63bba8d04fa9d963be2349a9d5e4e2d8c88948283d985e57c0c43083d0c53efd"
+618:d9|    },
+619:f5|    {
+620:6b|      "bytes": 2553,
+621:bd|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/sources/image_assets.json",
+622:0f|      "sha256": "2793977094c96eaeaca7a88a071b7e609bb1987f7400eb0f861411f5b0092129"
+623:d9|    },
+624:f5|    {
+625:a2|      "bytes": 1718,
+626:de|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/sources/cost_plan.json",
+627:4e|      "sha256": "26ab4d10038296183382d496787a9fc7c6ceb770bca9d1559cd893339695f3c9"
+628:d9|    },
+629:f5|    {
+630:3f|      "bytes": 4358,
+631:ed|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/sources/prerequisite_summary.json",
+632:a8|      "sha256": "ecdc367d287eb498489734ca92318f368019243af8b99d323d38129a37ae969d"
+633:d9|    },
+634:f5|    {
+635:80|      "bytes": 17374,
+636:e1|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/sources/upstream/clip_model.py",
+637:f4|      "sha256": "9902cbe5ee90a1da2aa3e6f043e8a23dc1f8831193b963785c9af03d5c7bef2c"
+638:d9|    },
+639:f5|    {
+640:05|      "bytes": 9644,
+641:dc|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/sources/upstream/clip_loader.py",
+642:5d|      "sha256": "9540f200fbf8145479fa655382a56dab048d238cc698b9cbd8df3b6d86d3f1b6"
+643:d9|    },
+644:f5|    {
+645:2c|      "bytes": 1064,
+646:68|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/sources/upstream/CLIP_LICENSE",
+647:f2|      "sha256": "987e63b32f6c89ff5160e429458a872ff048e6860b590a3912e938f9da8f14db"
+648:d9|    },
+649:f5|    {
+650:c5|      "bytes": 4623,
+651:47|      "git_blob": "28b8e8f995d15a9f9753edb6e4ef7956bdbd3f35",
+652:e1|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/admission_inputs_v3/config.json",
+653:5e|      "sha256": "d0ce47c2f1767f8b2f826239e7d5e00a35d8c6a555d5c04e6bb7c6aa04d51481"
+654:d9|    },
+655:f5|    {
+656:ef|      "bytes": 729,
+657:d3|      "git_blob": "67db314fdec2263c168a2999a100b6cc1eb70ad2",
+658:a4|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/admission_inputs_v3/source_stage.terminal.json",
+659:b9|      "sha256": "1dd67f00cf9373726b9fd916fc1e8e95c07dd9036513cf5441f6ae1584df4df5"
+660:d9|    },
+661:f5|    {
+662:ef|      "bytes": 729,
+663:91|      "git_blob": "ca9f317d078ca6a26a115340d6ce51df0a0b289e",
+664:c2|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/admission_inputs_v3/dependency_install.terminal.json",
+665:e6|      "sha256": "578548ae9d448ebbc55a0ac03b64b5f9b016118ac77e166649ab23b1e248bcc2"
+666:d9|    },
+667:f5|    {
+668:81|      "bytes": 731,
+669:4c|      "git_blob": "280e19e912483ec818bb98fa5fd8bf44686bcbac",
+670:a4|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/admission_inputs_v3/assets.terminal.json",
+671:4b|      "sha256": "7fcd32929230f2f5a8ba3c0687b78fb4410aa7601ab8f6c03833638d4ebbf254"
+672:d9|    },
+673:f5|    {
+674:2a|      "bytes": 28080,
+675:50|      "git_blob": "d310f9f97328a2966270d38cffe7ffbf065721a9",
+676:f2|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/admission_inputs_v3/portable_manifest.json",
+677:aa|      "sha256": "f7ca905a8426dfb62a4c67bd3c53350f7204048815bade98263ffa2d0075b00d"
+678:d9|    },
+679:f5|    {
+680:94|      "bytes": 11023,
+681:e4|      "git_blob": "285ae36f481076fe582205b142960bbc7ccd4cab",
+682:ab|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/source_stage.json",
+683:ec|      "sha256": "7da83ddce9377660c8a89bb84f6e2de123e3bc02f397018672148afed3944244"
+684:d9|    },
+685:f5|    {
+686:8a|      "bytes": 4137,
+687:b5|      "git_blob": "0569f4149dba8f50e46845fd949d6305171d1210",
+688:b0|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/sources/preflight_quality.py",
+689:f6|      "sha256": "084229677ed212ad87d2f539467da42f03bcec8551a161f8d4695c0dbb4f7fce"
+690:d9|    },
+691:f5|    {
+692:a3|      "bytes": 3376,
+693:ba|      "git_blob": "b0b4a84052555718b920533929d9a7eba1f19cae",
+694:16|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/sources/preflight.json",
+695:71|      "sha256": "c29b8c5390047aa3b877ef29604da5d35729bbc8a1ea5147796836f967db5afd"
+696:d9|    },
+697:f5|    {
+698:d4|      "bytes": 1631,
+699:88|      "git_blob": "08c7b0e06f7b38bb3a9fc7eac3dc1788eeeb36ed",
+700:ce|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/sources/named_cache_stat.json",
+701:85|      "sha256": "8b96bcce036d0b96dabf19c8672a80dddf53fd9e333f9de477b119be866782e2"
+702:d9|    },
+703:f5|    {
+704:f5|      "bytes": 1126,
+705:1f|      "git_blob": "70b25de0fad24f73b6163614dc64a7183f25495f",
+706:82|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/components/upstream/MUNI_LICENSE",
+707:47|      "sha256": "6b22797c4d5287f5a389076ade0edfe0416a86396a65cec34402e54f501ac632"
+708:d9|    },
+709:f5|    {
+710:35|      "bytes": 11343,
+711:36|      "git_blob": "4336819097f8777b9ca64ebe49bc0bc77ae3c5f5",
+712:dc|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/components/upstream/TIMM_LICENSE",
+713:2c|      "sha256": "71b111620fa32c17a80ccd6db2da759d31a591e497d8b5f382174f59d1b59d49"
+714:d9|    },
+715:f5|    {
+716:bb|      "bytes": 18183,
+717:7e|      "git_blob": "0d0ae3da8a6999e3c1df3248ce68e2b05904fba9",
+718:05|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/components/upstream/base.yaml",
+719:98|      "sha256": "6974f947c4f6f09705f8ac1edc2a62ecaf81981c06bdcabd1bb715d053c9f639"
+720:d9|    },
+721:f5|    {
+722:53|      "bytes": 2371,
+723:7f|      "git_blob": "caa922c30c2974b2cb6eeae9a78b4560d38f8630",
+724:f5|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/components/upstream/decoder.py",
+725:d9|      "sha256": "f77b6d9df458f15085a537ccd0b927fef2cdf4f00429aa694a476e7f6cb054eb"
+726:d9|    },
+727:f5|    {
+728:e3|      "bytes": 1692,
+729:d6|      "git_blob": "bb535df23e50cec6a47790c6ff4afa65b5ac531e",
+730:7f|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/components/upstream/encoder.py",
+731:b7|      "sha256": "04a74ec21797c81503630ff7c520a0adfb7f2e169f7e5e382c892f6efc1fd5b0"
+732:d9|    },
+733:f5|    {
+734:fe|      "bytes": 5209,
+735:ce|      "git_blob": "78250faa1392b28dc4f49c034592a083459ddccb",
+736:2a|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/components/upstream/mlp.py",
+737:d4|      "sha256": "66a4034198034666a2501538ad7aad649e170a8cacc7c1e93216b0ecad13f41a"
+738:d9|    },
+739:f5|    {
+740:e0|      "bytes": 3479,
+741:cd|      "git_blob": "d2202b2aaf62eb25dc75a6dfd9dc9d09582d8a89",
+742:b1|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/components/upstream/timm_helpers.py",
+743:54|      "sha256": "3247dca9f235079e969eb528a7cd2839fecc44308536a6f1234cc007e354d0b8"
+744:d9|    },
+745:f5|    {
+746:00|      "bytes": 10659,
+747:57|      "git_blob": "9523ee1631fef14e27d9395ffaf17970e888f4bd",
+748:8a|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/components/upstream/timm_mlp.py",
+749:3b|      "sha256": "c024128a1c7e2a55ebc5e33a7c94c585ae1e960cd032b39b08445ea30f05c5a5"
+750:d9|    },
+751:f5|    {
+752:a7|      "bytes": 6997,
+753:d3|      "git_blob": "493b1dfc93b63dae8d1232e79aaac3177430a743",
+754:9a|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/components/upstream/transformer.py",
+755:e5|      "sha256": "aea365c792548a2487489cbd1d91ca7d74284852f4c55f9794f58266a93780b0"
+756:d9|    },
+757:f5|    {
+758:d7|      "bytes": 3166,
+759:b3|      "git_blob": "110e88133373ddc78a04f12de9d110116fd2cccf",
+760:93|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/components/pretrained_components.py",
+761:b6|      "sha256": "d9e499a65a2c84d026efce79b1d562a6b93f446aa16a787434ca85fc93106f94"
+762:d9|    },
+763:f5|    {
+764:89|      "bytes": 1191,
+765:37|      "git_blob": "79a0a44d2899591fa164a3998ad171fc1d1c64df",
+766:34|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/components/WEIGHT_MAP.json",
+767:d4|      "sha256": "bb45372fd7f0e7c5cd4dba06ba5cfff4288321a58eac5c1e8426e8c4c99c406c"
+768:d9|    },
+769:f5|    {
+770:f5|      "bytes": 1126,
+771:1f|      "git_blob": "70b25de0fad24f73b6163614dc64a7183f25495f",
+772:c9|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/cursor/upstream/LICENSE",
+773:47|      "sha256": "6b22797c4d5287f5a389076ade0edfe0416a86396a65cec34402e54f501ac632"
+774:d9|    },
+775:f5|    {
+776:b0|      "bytes": 6698,
+777:68|      "git_blob": "b673cb78e8c74f16de1de37cadb8ce0de7a5b045",
+778:29|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/cursor/upstream/core.py",
+779:fa|      "sha256": "88ad873c940a70acc7e3d2f4bccd2a9e1b2f8e0acd03c83a3fe5031138256400"
+780:d9|    },
+781:f5|    {
+782:c0|      "bytes": 28851,
+783:84|      "git_blob": "1a159225ca2c8322f024a24d00e5d55afc52e662",
+784:08|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/cursor/upstream/flow.py",
+785:da|      "sha256": "c23cabb631d4b4a108e1953a61f9dc80f38645897d750a66b936c7db08ef8823"
+786:d9|    },
+787:f5|    {
+788:99|      "bytes": 3667,
+789:5c|      "git_blob": "176e72f4be47ff3f0e1bbaccae19192f581eded0",
+790:b9|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/cursor/upstream/ops.py",
+791:5b|      "sha256": "eed3015b7c0e2b7b6a424c53cc36092f1d00128279c176ee2aad49c3c1b0b8ed"
+792:d9|    },
+793:f5|    {
+794:32|      "bytes": 1169,
+795:a9|      "git_blob": "7c6dfd5ffac3e2286472898285591f86405ec1fc",
+796:06|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/inventory/artifact-manifest.json",
+797:73|      "sha256": "61d829d87ba0e693b268ad60600b6d3ed06326358531d565aef06f2327c90bee"
+798:d9|    },
+799:f5|    {
+800:aa|      "bytes": 411,
+801:12|      "git_blob": "ad2f8b9b554b3f7a9ced5f89e10c4953d5b8cae9",
+802:2e|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/inventory/checkpoint_receipt.json",
+803:78|      "sha256": "353e374c770391b62c6628a5c6123b3403b14c874fa543f2d9dc4cc51aacc03a"
+804:d9|    },
+805:f5|    {
+806:40|      "bytes": 10382,
+807:ce|      "git_blob": "1e1cf977745c896c0f6ee0d18e94b93bcc5bf90c",
+808:55|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/inventory/released_model_terms/LICENSE",
+809:6f|      "sha256": "5165d960fb6f1e5f660fd5e659ae74862b472ce00b66dd1be99c383e335d5dcd"
+810:d9|    },
+811:f5|    {
+812:cc|      "bytes": 97,
+813:13|      "git_blob": "27fe1d325f98f3f4643f3ba5735584cffd2553dd",
+814:af|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/inventory/released_model_terms/NOTICE",
+815:e5|      "sha256": "66f856d7da72797f528fca46b7c80634ab481f917bfe020960e123d84b19f75f"
+816:d9|    },
+817:f5|    {
+818:91|      "bytes": 623,
+819:10|      "git_blob": "02871cd60bbdcf94be81067e2b68a7a0dea277aa",
+820:d7|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/inventory/released_model_terms/README.md",
+821:23|      "sha256": "c340e032457945f0ae0b1b7caf75ba81ca87198cf1a5de9d3063813afa10678b"
+822:d9|    },
+823:f5|    {
+824:e3|      "bytes": 2324,
+825:17|      "git_blob": "b65e66fc66db7813a872fed12087cdaf95c2f19b",
+826:96|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/inventory/summary.json",
+827:db|      "sha256": "a4077cbeb51224a73163bb983cdb70c8054823f85c0e1bdc367779c82a74cc71"
+828:d9|    },
+829:f5|    {
+830:a2|      "bytes": 331468,
+831:90|      "git_blob": "3b1c2d1482725c14e262954bd5bbf210c3019a39",
+832:2d|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/inventory/tensor_inventory.json",
+833:c4|      "sha256": "722dcf836c4785298192b6047ec42f9980a53d4bb4976d4caad88680537cc932"
+834:d9|    },
+835:f5|    {
+836:2e|      "bytes": 2222,
+837:81|      "git_blob": "9bdc72851d5a4ee9dd6dd9efcf7e75fdd163d1e0",
+838:52|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/isolated_entry.py",
+839:c4|      "sha256": "b9d87b426c81951284a31378ed414a34a1a120a4c98e0ba0291c79d70a424e7d"
+840:d9|    },
+841:f5|    {
+842:1e|      "bytes": 14250,
+843:c9|      "git_blob": "110a2c8d5b7336fb2930ce6204e71fada9b3f927",
+844:c1|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/dependencies_install_v3/receipt.json",
+845:0f|      "sha256": "4c942252eadd1c99f4657853721c17404edc1abb67f1d8a4d403d7bca29726c3"
+846:d9|    },
+847:f5|    {
+848:f4|      "bytes": 19606,
+849:c1|      "git_blob": "53b105f4246ef1d842ff2ee06d7f2671235384cf",
+850:95|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/dependencies_install_v3/frozen_wheels.json",
+851:33|      "sha256": "013c095d57360945af49b453cfe910f97fe887def85d15f6a0c4056dda23f0c8"
+852:d9|    },
+853:f5|    {
+854:3d|      "bytes": 1983,
+855:dc|      "git_blob": "95955c237e68747515843c7e21a43bd20e0f61be",
+856:b0|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/dependencies_install_v3/actual_imports.json",
+857:f8|      "sha256": "9eca90b340a165359fd46350777d25d1fbb80fb22990669072d8b4155f6227e0"
+858:d9|    },
+859:f5|    {
+860:b7|      "bytes": 10298,
+861:4a|      "git_blob": "51c9300cd19eb092f1cfc7501b0452948d0272de",
+862:f8|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/asset_transport_v1/receipt.json",
+863:b0|      "sha256": "81452aab6cbb52588dc4ff859e05fd0d02be550e6a710f50135a388a88ad4fda"
+864:d9|    },
+865:f5|    {
+866:f9|      "bytes": 2841,
+867:2e|      "git_blob": "81a224f9ba5cd0d488560b2d348304a0dd5cb4cc",
+868:7e|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/route_evidence.json",
+869:37|      "sha256": "94a991f48374a5ad6a745d68081547764535754c1755ec32a15e6de22c05669e"
+870:d9|    },
+871:f5|    {
+872:31|      "bytes": 14927,
+873:73|      "git_blob": "4e945e0831c0c151cd756445dbfbf9c870f3c28a",
+874:c5|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/admission_inputs_v3/admit_quality_prepared_v3.py",
+875:3c|      "sha256": "7e578d1498be643cb709a83297b86f0c53bccec22135eed9eb413bb6ef4882ec"
+876:d9|    },
+877:f5|    {
+878:54|      "bytes": 16249,
+879:ac|      "git_blob": "3971cd84b5442c3b8d288647013337b906285a77",
+880:19|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/admission_inputs_v3/preparation_guard_v3.py",
+881:d7|      "sha256": "6397a269220e82a96c13f3370e44069345d9cbfd84180a582790134e68622779"
+882:d9|    },
+883:f5|    {
+884:53|      "bytes": 8864,
+885:f6|      "git_blob": "67b78e9bdd7324b669fcddb787302b5ef1af2e93",
+886:b4|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/admission_inputs_v3/preparation_runtime.py",
+887:23|      "sha256": "b8584781a91e088e9f882a6a57f2368afb590d3dfcae205d79699b8fcd80bc5c"
+888:d9|    },
+889:f5|    {
+890:58|      "bytes": 22813,
+891:74|      "git_blob": "0bfa3a23c5e7f00441aeda7db194b8e982318c46",
+892:94|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/admission_prepared_v3/preparation_checks.json",
+893:b8|      "sha256": "19126f01ea5e173170bbeaec2aa4ddf88826ebd73048475bf1666c1e7e9a3ad3"
+894:d9|    },
+895:f5|    {
+896:ab|      "bytes": 2778,
+897:1f|      "git_blob": "5872b5aca60e98b62dcc8152c69f4f0e6d718aad",
+898:a7|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/admission_prepared_v3/child_runtime.json",
+899:be|      "sha256": "4566c39dfb85e98deb9c3e7bf13257c1e698ed29398cc0f5bbadda8478360268"
+900:d9|    },
+901:f5|    {
+902:eb|      "bytes": 17145,
+903:c0|      "git_blob": "095e729c6b2e9dcacb3e04f139a65b2e8bd2b768",
+904:33|      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/admission_prepared_v3/original_admission.json",
+905:10|      "sha256": "e055cd736d022213c95272321df06bef127e3351d41862703296fc23d40dc4c7"
+906:6b|    }
+907:9f|  ]
+908:14|}

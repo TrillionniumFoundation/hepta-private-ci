@@ -1,0 +1,374 @@
+{
+  "schema": "muni-shared-owner-real-adapter-v1",
+  "complete": true,
+  "failures": [],
+  "cases": [
+    {
+      "id": "paid_terminal",
+      "prefix_step": 7,
+      "path_cap": 16,
+      "new_calls": 2,
+      "outcome": "closed",
+      "expected_terminal_sha256": "269cded059d3a02946696f5d0e8cee5152fc787407dbe1fad3ac0e3cef51723f",
+      "status": "complete",
+      "checkpoint": {
+        "path_id": "muni-real-owner-v1/paid_terminal",
+        "revision": 0,
+        "binding_sha256": "cec40133cd5e0ddac3653911b60904ea0244acfa7c7b20ce1e899cff0f7ba9d7",
+        "state_sha256": "1fa46760f0cb4105048673926f509e0461b44d36dadecbe0140cae53839cb6fd"
+      },
+      "prefix_array_sha256": "64a1f840c20a76e18d9d8da5c08930cc2fbc8f37bb47e5f8df661d61246142a0",
+      "execution": {
+        "checkpoint": {
+          "path_id": "muni-real-owner-v1/paid_terminal",
+          "revision": 0,
+          "binding_sha256": "cec40133cd5e0ddac3653911b60904ea0244acfa7c7b20ce1e899cff0f7ba9d7",
+          "state_sha256": "1fa46760f0cb4105048673926f509e0461b44d36dadecbe0140cae53839cb6fd"
+        },
+        "required_new_calls": 2,
+        "complete": true,
+        "legacy_terminal": {
+          "prefix_step": 7,
+          "prefix_u": 0.2800000011920929,
+          "terminal_u": 1.0,
+          "inherited_batch_nfe": 14,
+          "nfe_cap": 16,
+          "reserved_new_batch_nfe": 2,
+          "complete": true,
+          "prefix_state_sha256": "64a1f840c20a76e18d9d8da5c08930cc2fbc8f37bb47e5f8df661d61246142a0",
+          "terminal_sha256": "269cded059d3a02946696f5d0e8cee5152fc787407dbe1fad3ac0e3cef51723f",
+          "action": "euler_to_endpoint",
+          "entered_batch_nfe": 2,
+          "completed_batch_nfe": 2,
+          "new_linear_mac": 1097859072,
+          "accounted_path_batch_nfe": 16,
+          "retry_allowed": false
+        },
+        "entered": 2,
+        "completed": 2,
+        "linear_mac": 1097859072,
+        "owner": {
+          "path_id": "muni-real-owner-v1/paid_terminal",
+          "cap": 16,
+          "terminal_reserve": 2,
+          "binding_sha256": "cec40133cd5e0ddac3653911b60904ea0244acfa7c7b20ce1e899cff0f7ba9d7",
+          "state_sha256": "269cded059d3a02946696f5d0e8cee5152fc787407dbe1fad3ac0e3cef51723f",
+          "revision": 2,
+          "status": "closed",
+          "inherited_calls": 14,
+          "entered": 16,
+          "completed": 16,
+          "remaining_unentered_calls": 0,
+          "new_entered_calls": 2,
+          "new_completed_calls": 2,
+          "operations": [
+            {
+              "revision_started": 1,
+              "kind": "terminal",
+              "allowance": 2,
+              "entered": 2,
+              "completed": 2,
+              "complete": true,
+              "failure": null,
+              "revision_closed": 2,
+              "state_sha256": "269cded059d3a02946696f5d0e8cee5152fc787407dbe1fad3ac0e3cef51723f"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "post_validation_failure",
+      "prefix_step": 7,
+      "path_cap": 16,
+      "new_calls": 2,
+      "outcome": "expected_validation_failure",
+      "expected_terminal_sha256": "269cded059d3a02946696f5d0e8cee5152fc787407dbe1fad3ac0e3cef51723f",
+      "status": "expected_validation_failure",
+      "checkpoint": {
+        "path_id": "muni-real-owner-v1/post_validation_failure",
+        "revision": 0,
+        "binding_sha256": "cec40133cd5e0ddac3653911b60904ea0244acfa7c7b20ce1e899cff0f7ba9d7",
+        "state_sha256": "1fa46760f0cb4105048673926f509e0461b44d36dadecbe0140cae53839cb6fd"
+      },
+      "prefix_array_sha256": "64a1f840c20a76e18d9d8da5c08930cc2fbc8f37bb47e5f8df661d61246142a0",
+      "expected_failure_traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-real-owner-fd41e5ea-81f0-v1/sources/run_adapter.py\", line 128, in execute\n    action.finish(validate)\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-real-owner-fd41e5ea-81f0-v1/sources/adapter.py\", line 111, in finish\n    output_validator(self.last_output)\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-real-owner-fd41e5ea-81f0-v1/sources/run_adapter.py\", line 126, in validate\n    raise ExpectedValidationFailure(\"Registered failure after valid copied real output\")\nExpectedValidationFailure: Registered failure after valid copied real output\n",
+      "execution": {
+        "checkpoint": {
+          "path_id": "muni-real-owner-v1/post_validation_failure",
+          "revision": 0,
+          "binding_sha256": "cec40133cd5e0ddac3653911b60904ea0244acfa7c7b20ce1e899cff0f7ba9d7",
+          "state_sha256": "1fa46760f0cb4105048673926f509e0461b44d36dadecbe0140cae53839cb6fd"
+        },
+        "required_new_calls": 2,
+        "complete": false,
+        "legacy_terminal": {
+          "prefix_step": 7,
+          "prefix_u": 0.2800000011920929,
+          "terminal_u": 1.0,
+          "inherited_batch_nfe": 14,
+          "nfe_cap": 16,
+          "reserved_new_batch_nfe": 2,
+          "complete": true,
+          "prefix_state_sha256": "64a1f840c20a76e18d9d8da5c08930cc2fbc8f37bb47e5f8df661d61246142a0",
+          "terminal_sha256": "269cded059d3a02946696f5d0e8cee5152fc787407dbe1fad3ac0e3cef51723f",
+          "action": "euler_to_endpoint",
+          "entered_batch_nfe": 2,
+          "completed_batch_nfe": 2,
+          "new_linear_mac": 1097859072,
+          "accounted_path_batch_nfe": 16,
+          "retry_allowed": false
+        },
+        "entered": 2,
+        "completed": 2,
+        "linear_mac": 1097859072,
+        "owner": {
+          "path_id": "muni-real-owner-v1/post_validation_failure",
+          "cap": 16,
+          "terminal_reserve": 2,
+          "binding_sha256": "cec40133cd5e0ddac3653911b60904ea0244acfa7c7b20ce1e899cff0f7ba9d7",
+          "state_sha256": "1fa46760f0cb4105048673926f509e0461b44d36dadecbe0140cae53839cb6fd",
+          "revision": 2,
+          "status": "failed",
+          "inherited_calls": 14,
+          "entered": 16,
+          "completed": 16,
+          "remaining_unentered_calls": 0,
+          "new_entered_calls": 2,
+          "new_completed_calls": 2,
+          "operations": [
+            {
+              "revision_started": 1,
+              "kind": "terminal",
+              "allowance": 2,
+              "entered": 2,
+              "completed": 2,
+              "complete": false,
+              "failure": "ExpectedValidationFailure: Registered failure after valid copied real output",
+              "revision_closed": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "identity_terminal",
+      "prefix_step": 25,
+      "path_cap": 50,
+      "new_calls": 0,
+      "outcome": "closed",
+      "expected_terminal_sha256": "e341182db99a7f74b9021d925a22c60d7459edf5455bfa0b01abf81d41942430",
+      "status": "complete",
+      "checkpoint": {
+        "path_id": "muni-real-owner-v1/identity_terminal",
+        "revision": 0,
+        "binding_sha256": "cec40133cd5e0ddac3653911b60904ea0244acfa7c7b20ce1e899cff0f7ba9d7",
+        "state_sha256": "fc8f2a45f2187b87ebc052ed8a23c64872394d08bca30f3b033cf5837f66eca1"
+      },
+      "prefix_array_sha256": "e341182db99a7f74b9021d925a22c60d7459edf5455bfa0b01abf81d41942430",
+      "execution": {
+        "checkpoint": {
+          "path_id": "muni-real-owner-v1/identity_terminal",
+          "revision": 0,
+          "binding_sha256": "cec40133cd5e0ddac3653911b60904ea0244acfa7c7b20ce1e899cff0f7ba9d7",
+          "state_sha256": "fc8f2a45f2187b87ebc052ed8a23c64872394d08bca30f3b033cf5837f66eca1"
+        },
+        "required_new_calls": 0,
+        "complete": true,
+        "legacy_terminal": {
+          "prefix_step": 25,
+          "prefix_u": 1.0,
+          "terminal_u": 1.0,
+          "inherited_batch_nfe": 50,
+          "nfe_cap": 50,
+          "reserved_new_batch_nfe": 0,
+          "complete": true,
+          "prefix_state_sha256": "e341182db99a7f74b9021d925a22c60d7459edf5455bfa0b01abf81d41942430",
+          "terminal_sha256": "e341182db99a7f74b9021d925a22c60d7459edf5455bfa0b01abf81d41942430",
+          "action": "identity",
+          "entered_batch_nfe": 0,
+          "completed_batch_nfe": 0,
+          "new_linear_mac": 0,
+          "accounted_path_batch_nfe": 50,
+          "retry_allowed": false
+        },
+        "entered": 0,
+        "completed": 0,
+        "linear_mac": 0,
+        "owner": {
+          "path_id": "muni-real-owner-v1/identity_terminal",
+          "cap": 50,
+          "terminal_reserve": 0,
+          "binding_sha256": "cec40133cd5e0ddac3653911b60904ea0244acfa7c7b20ce1e899cff0f7ba9d7",
+          "state_sha256": "e341182db99a7f74b9021d925a22c60d7459edf5455bfa0b01abf81d41942430",
+          "revision": 2,
+          "status": "closed",
+          "inherited_calls": 50,
+          "entered": 50,
+          "completed": 50,
+          "remaining_unentered_calls": 0,
+          "new_entered_calls": 0,
+          "new_completed_calls": 0,
+          "operations": [
+            {
+              "revision_started": 1,
+              "kind": "terminal",
+              "allowance": 0,
+              "entered": 0,
+              "completed": 0,
+              "complete": true,
+              "failure": null,
+              "revision_closed": 2,
+              "state_sha256": "e341182db99a7f74b9021d925a22c60d7459edf5455bfa0b01abf81d41942430"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "boundary_checks": [
+    {
+      "case": "reserve_before_decoder",
+      "new_calls": 0,
+      "exception": "ValueError",
+      "reason": "Verified prefix and terminal reserve must fit the integer cap"
+    },
+    {
+      "case": "paid_terminal/alias_finish",
+      "new_calls": 0,
+      "exception": "RuntimeError",
+      "reason": "The shared path is busy, terminal, or failed"
+    },
+    {
+      "case": "paid_terminal/restore_again",
+      "new_calls": 0,
+      "exception": "RuntimeError",
+      "reason": "The shared path is busy, terminal, or failed"
+    },
+    {
+      "case": "paid_terminal/new_owner_same_path",
+      "new_calls": 0,
+      "exception": "RuntimeError",
+      "reason": "Path identity already allocated; attach to its existing owner"
+    },
+    {
+      "case": "post_validation_failure/alias_finish",
+      "new_calls": 0,
+      "exception": "RuntimeError",
+      "reason": "The shared path is busy, terminal, or failed"
+    },
+    {
+      "case": "post_validation_failure/restore_again",
+      "new_calls": 0,
+      "exception": "RuntimeError",
+      "reason": "The shared path is busy, terminal, or failed"
+    },
+    {
+      "case": "post_validation_failure/new_owner_same_path",
+      "new_calls": 0,
+      "exception": "RuntimeError",
+      "reason": "Path identity already allocated; attach to its existing owner"
+    },
+    {
+      "case": "identity_terminal/alias_finish",
+      "new_calls": 0,
+      "exception": "RuntimeError",
+      "reason": "The shared path is busy, terminal, or failed"
+    },
+    {
+      "case": "identity_terminal/restore_again",
+      "new_calls": 0,
+      "exception": "RuntimeError",
+      "reason": "The shared path is busy, terminal, or failed"
+    },
+    {
+      "case": "identity_terminal/new_owner_same_path",
+      "new_calls": 0,
+      "exception": "RuntimeError",
+      "reason": "Path identity already allocated; attach to its existing owner"
+    }
+  ],
+  "training_steps": 0,
+  "encoder_calls": 0,
+  "clip_calls": 0,
+  "new_noise_draws": 0,
+  "quality_evaluated": false,
+  "source_git_blobs": {
+    "adapter.py": "ff0e8f60935725ca91ce0b90fe6e1684cdcfc599",
+    "run_adapter.py": "4072e1763de9e930185b5fef5e22672b4799fcd2",
+    "DESIGN_ZH.md": "a230ec75d16f5abedbb6189b8ed28d33c424b88f"
+  },
+  "owner_source_git_blob": "d996e5914e52bc479d8919493af649fc98f085d6",
+  "runtime": {
+    "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+    "packages": {
+      "Pillow": "13.0.0",
+      "einops": "0.8.2",
+      "numpy": "2.4.6",
+      "torch": "2.14.1+cpu",
+      "torchvision": "0.29.2+cpu"
+    },
+    "precision": {
+      "schema": "muni-natural-precision-v1",
+      "route": "cpu_reference",
+      "cpu_autocast": false,
+      "cuda_autocast": false,
+      "matmul_precision": "highest",
+      "matmul_tf32": false,
+      "cudnn_tf32": false,
+      "mkldnn_precision_checked": true,
+      "mkldnn_matmul_precision": "ieee",
+      "mkldnn_conv_precision": "ieee"
+    },
+    "device": "cpu",
+    "threads": 1,
+    "interop_threads": 1
+  },
+  "routes": [
+    {
+      "allowance": 2,
+      "entered": 2,
+      "completed": 2,
+      "linear_mac": 1097859072,
+      "owner_entered": 2,
+      "owner_completed": 2,
+      "trace_start": 0,
+      "trace_end": 2,
+      "ledgers_equal": true
+    },
+    {
+      "allowance": 2,
+      "entered": 2,
+      "completed": 2,
+      "linear_mac": 1097859072,
+      "owner_entered": 2,
+      "owner_completed": 2,
+      "trace_start": 2,
+      "trace_end": 4,
+      "ledgers_equal": true
+    },
+    {
+      "allowance": 0,
+      "entered": 0,
+      "completed": 0,
+      "linear_mac": 0,
+      "owner_entered": 0,
+      "owner_completed": 0,
+      "trace_start": 4,
+      "trace_end": 4,
+      "ledgers_equal": true
+    }
+  ],
+  "original_forward_restored": true,
+  "weights_unchanged": true,
+  "rng_unchanged": true,
+  "actual_new_work": {
+    "entered_batch_nfe": 4,
+    "completed_batch_nfe": 4,
+    "sample_nfe": 32,
+    "linear_mac": 2195718144
+  },
+  "wall_seconds": 20.727283044252545,
+  "cpu_seconds": 17.885934711,
+  "peak_rss_bytes": 716873728
+}

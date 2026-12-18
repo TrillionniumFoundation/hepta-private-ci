@@ -1,0 +1,525 @@
+1:2d|# Image-text-audio MUNI: shared training configuration
+2:c5|
+3:e8|base: ../base.yaml
+4:c5|
+5:4c|paths:
+6:9a|  data_root: ${required_env:DATA_ROOT}
+7:37|  ckpt_root: ${required_env:CKPT_ROOT}
+8:c5|
+9:03|image_text_audio:
+10:3b|  feat_dim: 768
+11:1e|  noise_scale: 1.0
+12:c5|
+13:37|  # Standardized float32 feature bytes prepared from supplied metadata/media by
+14:54|  # scripts/data_prep/build_image_text_audio_cache.py.
+15:8e|  cache_root: ${paths.data_root}/image_text_audio
+16:03|  laion_feats: ${image_text_audio.cache_root}/train/laion_coco_aesthetic/feats.parquet
+17:a0|  flickr_feats: ${image_text_audio.cache_root}/train/flickr30k/feats.parquet
+18:a8|  vggsound_feats: ${image_text_audio.cache_root}/train/vggsound/feats.parquet
+19:b1|  audiocaps_feats: ${image_text_audio.cache_root}/train/audiocaps/feats.parquet
+20:c5|
+21:7e|  laion_captions: ${image_text_audio.cache_root}/train/laion_coco_aesthetic/captions.json
+22:54|  flickr_captions: ${image_text_audio.cache_root}/train/flickr30k/captions.json
+23:94|  audiocaps_captions: ${image_text_audio.cache_root}/train/audiocaps/captions.json
+24:c5|
+25:78|  image_decoder: stable-unclip-small
+26:88|  audio_decoder: audioldm-m-full
+27:e5|  text_decoder: gemmae
+28:bc|  decoder_names:
+29:e3|    image: ${image_text_audio.image_decoder}
+30:6f|    audio: ${image_text_audio.audio_decoder}
+31:34|    text: ${image_text_audio.text_decoder}
+32:f4|  image_renderer: {}
+33:c5|
+34:2c|  checkpoints:
+35:3b|    root_dir: ${paths.ckpt_root}/flowbind
+36:8b|    text:
+37:c1|      gemmae_ckpt: ${image_text_audio.checkpoints.root_dir}/gemmae_3.pt
+38:68|      decoder_dir: ${image_text_audio.checkpoints.root_dir}/gemma-3-1b-pt
+39:2a|    image:
+40:35|      decoder_dir: ${image_text_audio.checkpoints.root_dir}/stable-diffusion-2-1-unclip-small
+41:1d|    audio:
+42:99|      decoder_dir: ${image_text_audio.checkpoints.root_dir}/audioldm-m-full
+43:61|      bridge_ckpt: ${image_text_audio.checkpoints.root_dir}/lightweight_audio_ae.pth
+44:c5|
+45:2e|  latent_seq_len: 1
+46:83|  latent_dim: 768
+47:22|  gemma_path: ${paths.ckpt_root}/flowbind/gemma-3-1b-pt
+48:3a|  gemmae_init_ckpt: ${paths.ckpt_root}/flowbind/gemmae_3.pt
+49:dc|  text_token_max_len: 32
+50:c5|
+51:30|model:
+52:c4|  latent_seq_len: ${image_text_audio.latent_seq_len}
+53:b0|  latent_dim: ${image_text_audio.latent_dim}
+54:80|  noise_scale: ${image_text_audio.noise_scale}
+55:c5|
+56:c4|  modules:
+57:b2|    text_encoder_net:
+58:94|      target: "muni.models.features.encoder.ResidualMLPFlatEncoder"
+59:dc|      params:
+60:42|        feat_dim: ${image_text_audio.feat_dim}
+61:ec|        latent_dim: ${x2:${model.latent_dim}}
+62:9e|        hidden_dim: 2048
+63:67|        num_blocks: 3
+64:72|        dropout: 0.1
+65:60|    image_encoder_net:
+66:94|      target: "muni.models.features.encoder.ResidualMLPFlatEncoder"
+67:dc|      params:
+68:42|        feat_dim: ${image_text_audio.feat_dim}
+69:ec|        latent_dim: ${x2:${model.latent_dim}}
+70:9e|        hidden_dim: 2048
+71:67|        num_blocks: 3
+72:72|        dropout: 0.1
+73:08|    audio_encoder_net:
+74:94|      target: "muni.models.features.encoder.ResidualMLPFlatEncoder"
+75:dc|      params:
+76:42|        feat_dim: ${image_text_audio.feat_dim}
+77:ec|        latent_dim: ${x2:${model.latent_dim}}
+78:9e|        hidden_dim: 2048
+79:67|        num_blocks: 3
+80:72|        dropout: 0.1
+81:c5|
+82:20|    prior_net:
+83:f4|      target: "muni.models.flows.mlp.MLPFlowDenoiser"
+84:dc|      params:
+85:17|        token_dim: ${model.latent_dim}
+86:08|        hidden_size: 768
+87:98|        depth: 6
+88:4f|        num_classes: 1
+89:f0|        label_drop_prob: 0.0
+90:c0|        context_dim: null
+91:c5|
+92:a0|    image_decoder_net:
+93:f4|      target: "muni.models.flows.mlp.MLPFlowDenoiser"
+94:dc|      params:
+95:a9|        token_dim: ${image_text_audio.feat_dim}
+96:08|        hidden_size: 768
+97:34|        depth: 10
+98:4f|        num_classes: 1
+99:f0|        label_drop_prob: 0.0
+100:e1|        context_dim: ${model.latent_dim}
+101:6a|        context_memory_slots: ${model.latent_seq_len}
+102:8f|        context_drop_prob: 0.1
+103:72|        dropout: 0.1
+104:c5|
+105:ef|    audio_decoder_net:
+106:be|      target: "muni.models.features.decoder.MLPFeatureDecoder"
+107:dc|      params:
+108:42|        feat_dim: ${image_text_audio.feat_dim}
+109:08|        hidden_size: 768
+110:98|        depth: 6
+111:e1|        context_dim: ${model.latent_dim}
+112:6a|        context_memory_slots: ${model.latent_seq_len}
+113:72|        dropout: 0.1
+114:c5|
+115:4d|    text_prefix_projector:
+116:48|      target: "muni.models.text.gemmae_projector.GemmaeReuseProjector"
+117:dc|      params:
+118:e1|        context_dim: ${model.latent_dim}
+119:6a|        context_memory_slots: ${model.latent_seq_len}
+120:42|        feat_dim: ${image_text_audio.feat_dim}
+121:08|        hidden_size: 768
+122:34|        depth: 10
+123:fb|        prefix_len: 3
+124:80|        prefix_out_dim: 1152
+125:d5|        gemmae_proj_ckpt: ${image_text_audio.gemmae_init_ckpt}
+126:72|        dropout: 0.1
+127:9a|        freeze_prefix_proj: false
+128:c5|
+129:6e|    gemma_lora_lm:
+130:f9|      compile: false
+131:4e|      target: "muni.models.text.gemma_lora.GemmaLoraLM"
+132:dc|      params:
+133:44|        pretrained_path: ${image_text_audio.gemma_path}
+134:4b|        tokenizer_path: ${image_text_audio.gemma_path}
+135:42|        init_from_gemmae_ckpt: ${image_text_audio.gemmae_init_ckpt}
+136:22|        lora_r: 16
+137:30|        lora_alpha: 32
+138:8b|        lora_dropout: 0.05
+139:14|        lora_target_modules:
+140:c2|          - q_proj
+141:b3|          - k_proj
+142:fe|          - v_proj
+143:b4|          - o_proj
+144:f7|          - gate_proj
+145:37|          - up_proj
+146:fb|          - down_proj
+147:5d|        gradient_checkpointing: false
+148:a8|        dtype: bfloat16
+149:47|        attn_implementation: sdpa
+150:c5|
+151:28|  routing:
+152:fa|    modalities: [text, image, audio]
+153:c5|
+154:b1|    train_paths:
+155:3f|      any_self: {weight: 1.0}
+156:8a|      any_cross: {weight: 2.0}
+157:7e|      almost_prior: {weight: 2.0}
+158:c5|
+159:f3|    aggregated_kl_weight: 1.0e-4
+160:c5|
+161:6a|    encoders:
+162:ea|      text:
+163:a6|        weight: 1.0
+164:4e|        adapter: "muni.modules.latent.LatentFeatureEncoderAdapter"
+165:42|        module: text_encoder_net
+166:0c|        params: {}
+167:2d|      image:
+168:a6|        weight: 1.0
+169:4e|        adapter: "muni.modules.latent.LatentFeatureEncoderAdapter"
+170:87|        module: image_encoder_net
+171:0c|        params: {}
+172:ae|      audio:
+173:a6|        weight: 1.0
+174:4e|        adapter: "muni.modules.latent.LatentFeatureEncoderAdapter"
+175:ae|        module: audio_encoder_net
+176:0c|        params: {}
+177:c5|
+178:09|    decoders:
+179:ea|      text:
+180:a6|        weight: 1.0
+181:7d|        adapter: "muni.modules.gemma_ar.GemmaARTextDecoderAdapter"
+182:59|        module: gemma_lora_lm
+183:2f|        params:
+184:a3|          projector_module: text_prefix_projector
+185:34|          encoder_grad_scale: 1.0
+186:01|          max_new_tokens: 64
+187:6c|          temperature: 0.0
+188:ed|          top_k: 0
+189:2a|          top_p: 1.0
+190:6e|          label_smoothing: 0.0
+191:61|          align_weight: 1.0
+192:d5|          align_loss_type: mse
+193:66|          ce_loss_requires_modality: image
+194:91|          ce_loss_prob: 1.0
+195:0e|          ce_loss_batch_ratio: 0.0625
+196:b7|          ce_loss_weight: 0.05
+197:2d|      image:
+198:a6|        weight: 1.0
+199:8d|        adapter: "muni.modules.flow.FlowDecoderAdapter"
+200:a6|        module: image_decoder_net
+201:2f|        params:
+202:7c|          layout: feature
+203:4a|          class_label: 0
+204:18|          noise_scale: ${model.noise_scale}
+205:34|          encoder_grad_scale: 1.0
+206:8b|          sampler_cfg_scale: 4.0
+207:03|          sampler_steps: 25
+208:dc|          sampler_method: euler
+209:81|          pred_type: v
+210:bb|          timestep_dist: uniform
+211:ae|      audio:
+212:a6|        weight: 1.0
+213:04|        adapter: "muni.modules.latent.LatentFeatureMMSEDecoderAdapter"
+214:a8|        module: audio_decoder_net
+215:2f|        params:
+216:34|          encoder_grad_scale: 1.0
+217:f5|          loss_type: mse
+218:c5|
+219:da|    prior:
+220:3c|      adapter: "muni.modules.flow.FlowPriorAdapter"
+221:d4|      module: prior_net
+222:1a|      weight: 1.0
+223:dc|      params:
+224:19|        class_label: 0
+225:0a|        seq_len: ${model.latent_seq_len}
+226:14|        noise_scale: ${model.noise_scale}
+227:43|        encoder_grad_scale: 0.01
+228:d2|        sampler_steps: 25
+229:aa|        sampler_method: euler
+230:3d|        pred_type: v
+231:42|        timestep_dist: uniform
+232:c5|
+233:87|# Training-time evaluation uses the same compact feature caches and decoded
+234:17|# references as the standalone paper benchmark.
+235:26|dataset_eval:
+236:64|  flip_prob: 0.0
+237:fc|  pair_groups:
+238:b6|    text_image:
+239:a2|      subdatasets:
+240:50|        text:
+241:b9|          type: latent_feature_parquet
+242:5e|          params:
+243:52|            parquet_paths: ${image_text_audio.cache_root}/eval/coco_val2014/feats.parquet
+244:27|            array_key: text
+245:ed|        image:
+246:b9|          type: latent_feature_parquet
+247:5e|          params:
+248:52|            parquet_paths: ${image_text_audio.cache_root}/eval/coco_val2014/feats.parquet
+249:31|            array_key: image
+250:55|    text_audio:
+251:a2|      subdatasets:
+252:50|        text:
+253:b9|          type: latent_feature_parquet
+254:5e|          params:
+255:4e|            parquet_paths: ${image_text_audio.cache_root}/eval/audiocaps_test/feats.parquet
+256:27|            array_key: text
+257:25|        audio:
+258:b9|          type: latent_feature_parquet
+259:5e|          params:
+260:4e|            parquet_paths: ${image_text_audio.cache_root}/eval/audiocaps_test/feats.parquet
+261:0c|            array_key: audio
+262:87|    image_audio:
+263:a2|      subdatasets:
+264:ed|        image:
+265:b9|          type: latent_feature_parquet
+266:5e|          params:
+267:37|            parquet_paths: ${image_text_audio.cache_root}/eval/vggsound_test/feats.parquet
+268:31|            array_key: image
+269:25|        audio:
+270:b9|          type: latent_feature_parquet
+271:5e|          params:
+272:37|            parquet_paths: ${image_text_audio.cache_root}/eval/vggsound_test/feats.parquet
+273:0c|            array_key: audio
+274:c5|
+275:18|eval_datasets:
+276:df|  text-image:
+277:d0|    feat_dir: ${image_text_audio.cache_root}/eval/coco_val2014/feats.parquet
+278:c9|    captions_json: ${image_text_audio.cache_root}/eval/coco_val2014/captions.json
+279:03|    images_dir: ${image_text_audio.cache_root}/eval/coco_val2014/images.parquet
+280:13|  text-audio:
+281:c9|    feat_dir: ${image_text_audio.cache_root}/eval/audiocaps_test/feats.parquet
+282:dc|    captions_json: ${image_text_audio.cache_root}/eval/audiocaps_test/captions.json
+283:62|    audio_dir: ${image_text_audio.cache_root}/eval/audiocaps_test/audio.parquet
+284:1e|  image-audio:
+285:22|    feat_dir: ${image_text_audio.cache_root}/eval/vggsound_test/feats.parquet
+286:63|    images_dir: ${image_text_audio.cache_root}/eval/vggsound_test/images.parquet
+287:55|    audio_dir: ${image_text_audio.cache_root}/eval/vggsound_test/audio.parquet
+288:c5|
+289:e8|dataset:
+290:64|  flip_prob: 0.0
+291:fc|  pair_groups:
+292:b6|    text_image:
+293:a2|      subdatasets:
+294:50|        text:
+295:4f|          type: text_feature_and_tokens_parquet
+296:5e|          params:
+297:da|            parquet_paths: ${image_text_audio.laion_feats}
+298:c7|            captions_sources:
+299:b6|              - ${image_text_audio.laion_captions}
+300:2d|            tokenizer_path: ${image_text_audio.gemma_path}
+301:b7|            max_seq_len: ${image_text_audio.text_token_max_len}
+302:ed|        image:
+303:b9|          type: latent_feature_parquet
+304:5e|          params:
+305:da|            parquet_paths: ${image_text_audio.laion_feats}
+306:31|            array_key: image
+307:c5|
+308:87|    image_audio:
+309:a2|      subdatasets:
+310:ed|        image:
+311:b9|          type: latent_feature_parquet
+312:5e|          params:
+313:be|            parquet_paths: ${image_text_audio.vggsound_feats}
+314:31|            array_key: image
+315:25|        audio:
+316:b9|          type: latent_feature_parquet
+317:5e|          params:
+318:be|            parquet_paths: ${image_text_audio.vggsound_feats}
+319:0c|            array_key: audio
+320:c5|
+321:55|    text_audio:
+322:a2|      subdatasets:
+323:50|        text:
+324:4f|          type: text_feature_and_tokens_parquet
+325:5e|          params:
+326:5a|            parquet_paths: ${image_text_audio.audiocaps_feats}
+327:c7|            captions_sources:
+328:2b|              - ${image_text_audio.audiocaps_captions}
+329:2d|            tokenizer_path: ${image_text_audio.gemma_path}
+330:b7|            max_seq_len: ${image_text_audio.text_token_max_len}
+331:25|        audio:
+332:b9|          type: latent_feature_parquet
+333:5e|          params:
+334:5a|            parquet_paths: ${image_text_audio.audiocaps_feats}
+335:0c|            array_key: audio
+336:c5|
+337:dc|    text_image_flickr:
+338:a2|      subdatasets:
+339:50|        text:
+340:77|          type: text_feature_only_parquet
+341:5e|          params:
+342:eb|            parquet_paths: ${image_text_audio.flickr_feats}
+343:27|            array_key: text
+344:ed|        image:
+345:b9|          type: latent_feature_parquet
+346:5e|          params:
+347:eb|            parquet_paths: ${image_text_audio.flickr_feats}
+348:31|            array_key: image
+349:c5|
+350:7f|evaluators:
+351:a3|  generation:
+352:8b|    text:
+353:85|      loggers:
+354:f2|        - target: "muni.evaluation.loggers.image_text_audio.DecodedTextLogger"
+355:5e|          params:
+356:5f|            num_vis_samples: 16
+357:e5|            decoder_name: ${image_text_audio.text_decoder}
+358:c5|            checkpoint_paths: ${image_text_audio.checkpoints}
+359:2a|    image:
+360:85|      loggers:
+361:97|        - target: "muni.evaluation.loggers.image_text_audio.DecodedImageLogger"
+362:5e|          params:
+363:5f|            num_vis_samples: 16
+364:50|            decoder_name: ${image_text_audio.image_decoder}
+365:c5|            checkpoint_paths: ${image_text_audio.checkpoints}
+366:a6|            renderer_settings: ${image_text_audio.image_renderer}
+367:1d|    audio:
+368:85|      loggers:
+369:18|        - target: "muni.evaluation.loggers.image_text_audio.DecodedAudioLogger"
+370:5e|          params:
+371:55|            num_vis_samples: 8
+372:c4|            decoder_name: ${image_text_audio.audio_decoder}
+373:c5|            checkpoint_paths: ${image_text_audio.checkpoints}
+374:c5|
+375:a9|  reconstruction:
+376:8b|    text:
+377:85|      loggers:
+378:f2|        - target: "muni.evaluation.loggers.image_text_audio.DecodedTextLogger"
+379:5e|          params:
+380:ae|            num_vis_samples: 12
+381:e5|            decoder_name: ${image_text_audio.text_decoder}
+382:c5|            checkpoint_paths: ${image_text_audio.checkpoints}
+383:2a|    image:
+384:85|      loggers:
+385:97|        - target: "muni.evaluation.loggers.image_text_audio.DecodedImageLogger"
+386:5e|          params:
+387:ae|            num_vis_samples: 12
+388:50|            decoder_name: ${image_text_audio.image_decoder}
+389:c5|            checkpoint_paths: ${image_text_audio.checkpoints}
+390:a6|            renderer_settings: ${image_text_audio.image_renderer}
+391:c5|
+392:9d|  translation:
+393:44|    - src: text
+394:1a|      tgt: image
+395:cb|      metrics:
+396:8a|        - target: "muni.evaluation.metrics.image_text_audio_decoded.DecodedAlignmentMetric"
+397:5e|          params:
+398:34|            num_samples: 256
+399:c5|            checkpoint_paths: ${image_text_audio.checkpoints}
+400:2d|            decoder_names: ${image_text_audio.decoder_names}
+401:a6|            renderer_settings: ${image_text_audio.image_renderer}
+402:85|      loggers:
+403:97|        - target: "muni.evaluation.loggers.image_text_audio.DecodedImageLogger"
+404:5e|          params:
+405:ae|            num_vis_samples: 12
+406:50|            decoder_name: ${image_text_audio.image_decoder}
+407:c5|            checkpoint_paths: ${image_text_audio.checkpoints}
+408:a6|            renderer_settings: ${image_text_audio.image_renderer}
+409:57|            source_decoder_type: text
+410:44|            source_decoder_name: ${image_text_audio.text_decoder}
+411:fb|    - src: image
+412:f5|      tgt: text
+413:cb|      metrics:
+414:8a|        - target: "muni.evaluation.metrics.image_text_audio_decoded.DecodedAlignmentMetric"
+415:5e|          params:
+416:34|            num_samples: 256
+417:c5|            checkpoint_paths: ${image_text_audio.checkpoints}
+418:2d|            decoder_names: ${image_text_audio.decoder_names}
+419:a6|            renderer_settings: ${image_text_audio.image_renderer}
+420:85|      loggers:
+421:f2|        - target: "muni.evaluation.loggers.image_text_audio.DecodedTextLogger"
+422:5e|          params:
+423:ae|            num_vis_samples: 12
+424:e5|            decoder_name: ${image_text_audio.text_decoder}
+425:c5|            checkpoint_paths: ${image_text_audio.checkpoints}
+426:a6|            renderer_settings: ${image_text_audio.image_renderer}
+427:bc|            source_decoder_type: image
+428:c7|            source_decoder_name: ${image_text_audio.image_decoder}
+429:44|    - src: text
+430:5d|      tgt: audio
+431:cb|      metrics:
+432:8a|        - target: "muni.evaluation.metrics.image_text_audio_decoded.DecodedAlignmentMetric"
+433:5e|          params:
+434:34|            num_samples: 256
+435:c5|            checkpoint_paths: ${image_text_audio.checkpoints}
+436:2d|            decoder_names: ${image_text_audio.decoder_names}
+437:a6|            renderer_settings: ${image_text_audio.image_renderer}
+438:85|      loggers:
+439:18|        - target: "muni.evaluation.loggers.image_text_audio.DecodedAudioLogger"
+440:5e|          params:
+441:55|            num_vis_samples: 8
+442:c4|            decoder_name: ${image_text_audio.audio_decoder}
+443:c5|            checkpoint_paths: ${image_text_audio.checkpoints}
+444:57|            source_decoder_type: text
+445:44|            source_decoder_name: ${image_text_audio.text_decoder}
+446:b2|    - src: audio
+447:f5|      tgt: text
+448:cb|      metrics:
+449:8a|        - target: "muni.evaluation.metrics.image_text_audio_decoded.DecodedAlignmentMetric"
+450:5e|          params:
+451:34|            num_samples: 256
+452:c5|            checkpoint_paths: ${image_text_audio.checkpoints}
+453:2d|            decoder_names: ${image_text_audio.decoder_names}
+454:a6|            renderer_settings: ${image_text_audio.image_renderer}
+455:85|      loggers:
+456:f2|        - target: "muni.evaluation.loggers.image_text_audio.DecodedTextLogger"
+457:5e|          params:
+458:ae|            num_vis_samples: 12
+459:e5|            decoder_name: ${image_text_audio.text_decoder}
+460:c5|            checkpoint_paths: ${image_text_audio.checkpoints}
+461:1f|            source_decoder_type: audio
+462:b8|            source_decoder_name: ${image_text_audio.audio_decoder}
+463:fb|    - src: image
+464:5d|      tgt: audio
+465:cb|      metrics:
+466:8a|        - target: "muni.evaluation.metrics.image_text_audio_decoded.DecodedAlignmentMetric"
+467:5e|          params:
+468:34|            num_samples: 256
+469:c5|            checkpoint_paths: ${image_text_audio.checkpoints}
+470:2d|            decoder_names: ${image_text_audio.decoder_names}
+471:a6|            renderer_settings: ${image_text_audio.image_renderer}
+472:85|      loggers:
+473:18|        - target: "muni.evaluation.loggers.image_text_audio.DecodedAudioLogger"
+474:5e|          params:
+475:55|            num_vis_samples: 8
+476:c4|            decoder_name: ${image_text_audio.audio_decoder}
+477:c5|            checkpoint_paths: ${image_text_audio.checkpoints}
+478:a6|            renderer_settings: ${image_text_audio.image_renderer}
+479:bc|            source_decoder_type: image
+480:c7|            source_decoder_name: ${image_text_audio.image_decoder}
+481:b2|    - src: audio
+482:1a|      tgt: image
+483:cb|      metrics:
+484:8a|        - target: "muni.evaluation.metrics.image_text_audio_decoded.DecodedAlignmentMetric"
+485:5e|          params:
+486:34|            num_samples: 256
+487:c5|            checkpoint_paths: ${image_text_audio.checkpoints}
+488:2d|            decoder_names: ${image_text_audio.decoder_names}
+489:a6|            renderer_settings: ${image_text_audio.image_renderer}
+490:85|      loggers:
+491:97|        - target: "muni.evaluation.loggers.image_text_audio.DecodedImageLogger"
+492:5e|          params:
+493:ae|            num_vis_samples: 12
+494:50|            decoder_name: ${image_text_audio.image_decoder}
+495:c5|            checkpoint_paths: ${image_text_audio.checkpoints}
+496:a6|            renderer_settings: ${image_text_audio.image_renderer}
+497:1f|            source_decoder_type: audio
+498:b8|            source_decoder_name: ${image_text_audio.audio_decoder}
+499:c5|
+500:14|  information:
+501:8b|    text:
+502:07|      target: "muni.evaluation.information.PriorDenoisingCostEvaluator"
+503:f5|      params: {num_samples: 2000, num_u_steps: 8}
+504:2a|    image:
+505:07|      target: "muni.evaluation.information.PriorDenoisingCostEvaluator"
+506:f5|      params: {num_samples: 2000, num_u_steps: 8}
+507:1d|    audio:
+508:07|      target: "muni.evaluation.information.PriorDenoisingCostEvaluator"
+509:f5|      params: {num_samples: 2000, num_u_steps: 8}
+510:c5|
+511:97|train:
+512:c3|  epochs: 201
+513:eb|  global_batch_size: 1024
+514:87|  micro_batch_size: 512
+515:fc|  blr: 1.0e-4
+516:b8|  compile_backbones: true
+517:c5|
+518:1b|eval:
+519:56|  eval_freq: 50
+520:c5|
+521:c5|checkpoint:
+522:af|  output_dir: ./output/image_text_audio
+523:9b|  save_last_freq: 50
+524:23|  log_freq: 100
+525:98|  save_ckpt_freq: 50

@@ -1,0 +1,117 @@
+{
+  "schema": "muni-existing-inventory-prefix-reconciliation-v1",
+  "source_git_blob": "3b1c2d1482725c14e262954bd5bbf210c3019a39",
+  "source_sha256_expected_from_runtime_read": "722dcf836c4785298192b6047ec42f9980a53d4bb4976d4caad88680537cc932",
+  "inference_scope": "Existing immutable tensor inventory metadata; no checkpoint imported or rerun.",
+  "correction": "The runtime inventory helper compared module aliases to checkpoint path segments, so its counts_by_named_module reported all 692 as other. That field is not absence evidence. This report uses exact container+prefix from the immutable WEIGHT_MAP.",
+  "mapped": {
+    "audio_decoder_net": {
+      "prefix": "model.decoders.audio.backbone.",
+      "tensors": 45,
+      "elements": 41918976,
+      "logical_bytes": 167675904,
+      "all_finite": true,
+      "map_count_matches": true
+    },
+    "audio_encoder_net": {
+      "prefix": "model.encoders.audio.backbone.",
+      "tensors": 28,
+      "elements": 29924864,
+      "logical_bytes": 119699456,
+      "all_finite": true,
+      "map_count_matches": true
+    },
+    "image_decoder_net": {
+      "prefix": "model.decoders.image.backbone.",
+      "tensors": 75,
+      "elements": 69275136,
+      "logical_bytes": 277100544,
+      "all_finite": true,
+      "map_count_matches": true
+    },
+    "image_encoder_net": {
+      "prefix": "model.encoders.image.backbone.",
+      "tensors": 28,
+      "elements": 29924864,
+      "logical_bytes": 119699456,
+      "all_finite": true,
+      "map_count_matches": true
+    },
+    "prior_net": {
+      "prefix": "model.prior.backbone.",
+      "tensors": 47,
+      "elements": 42117120,
+      "logical_bytes": 168468480,
+      "all_finite": true,
+      "map_count_matches": true
+    },
+    "text_encoder_net": {
+      "prefix": "model.encoders.text.backbone.",
+      "tensors": 28,
+      "elements": 29924864,
+      "logical_bytes": 119699456,
+      "all_finite": true,
+      "map_count_matches": true
+    }
+  },
+  "groups": {
+    "model.decoders.audio": {
+      "tensors": 45,
+      "elements": 41918976,
+      "logical_bytes": 167675904
+    },
+    "model.decoders.image": {
+      "tensors": 75,
+      "elements": 69275136,
+      "logical_bytes": 277100544
+    },
+    "model.decoders.text": {
+      "tensors": 441,
+      "elements": 85816064,
+      "logical_bytes": 343264256
+    },
+    "model.encoders.audio": {
+      "tensors": 28,
+      "elements": 29924864,
+      "logical_bytes": 119699456
+    },
+    "model.encoders.image": {
+      "tensors": 28,
+      "elements": 29924864,
+      "logical_bytes": 119699456
+    },
+    "model.encoders.text": {
+      "tensors": 28,
+      "elements": 29924864,
+      "logical_bytes": 119699456
+    },
+    "model.prior.backbone": {
+      "tensors": 47,
+      "elements": 42117120,
+      "logical_bytes": 168468480
+    }
+  },
+  "text_prefixes": {
+    "model.decoders.text.lm.lm.base_model": 364,
+    "model.decoders.text.projector.feature_head.blocks": 60,
+    "model.decoders.text.projector.feature_head.context_proj": 4,
+    "model.decoders.text.projector.feature_head.final_layer": 4,
+    "model.decoders.text.projector.feature_head.query_token": 1,
+    "model.decoders.text.projector.prefix_proj.ln": 2,
+    "model.decoders.text.projector.prefix_proj.net": 4,
+    "model.decoders.text.projector.text_mean": 1,
+    "model.decoders.text.projector.text_std": 1
+  },
+  "original_summary_groups_equal": true,
+  "text_lm": {
+    "tensors": 364,
+    "elements": 13045760,
+    "all_keys_lora_adapters": true,
+    "first": "model.decoders.text.lm.lm.base_model.model.model.layers.0.mlp.down_proj.lora_A.default.weight",
+    "last": "model.decoders.text.lm.lm.base_model.model.model.layers.9.self_attn.v_proj.lora_B.default.weight"
+  },
+  "text_projector": {
+    "tensors": 77,
+    "elements": 72770304
+  }
+}

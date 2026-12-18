@@ -1,0 +1,172 @@
+21:c5|
+22:fe|import quality_contract as C
+23:f3|import quality_precision as P
+24:bf|from quality_components import ClipMeter, LinearMeter, load_clip_visual, load_muni, module_hashes, official_preprocess, tensor_sha
+25:96|from quality_metrics import evaluate, paired, summarize
+26:c5|
+27:cf|PACKAGES = ("torch", "torchvision", "numpy", "Pillow", "einops")
+28:c5|
+29:c5|def package_versions():
+30:6c|    return {name: importlib.metadata.version(name) for name in PACKAGES}
+31:c5|
+32:a5|def timeout_handler(signum, frame):
+33:45|    raise TimeoutError("300-second source science cap")
+34:c5|
+35:f6|def finite(value, shape):
+36:c7|    if tuple(value.shape) != tuple(shape) or not torch.isfinite(value).all():
+37:eb|        raise AssertionError("Finite expected feature geometry")
+38:c5|
+39:dd|def numpy_value(value):
+40:38|    return value.detach().cpu().numpy().copy()
+41:c5|
+42:13|def synchronize(device):
+43:a6|    if device.type == "cuda":
+44:f9|        torch.cuda.synchronize(device)
+45:c5|
+46:8c|def validate_admission(path, here):
+47:3d|    admission = C.read_json(path)
+48:f1|    if admission.get("schema") != "muni-natural-feature-admission-v1" or admission.get("complete") is not True:
+49:ec|        raise AssertionError("Complete prospective resource admission is required")
+62:36|    if admission.get("precision_profile") != P.expected(admission["route"]):
+63:9b|        raise AssertionError("A new prospective precision admission is required")
+64:42|    C.checked(here / "cost_plan.json", C.COST_PLAN_SHA)
+65:c0|    C.checked(here / "image_assets.json", C.IMAGE_MANIFEST_SHA)
+66:cc|    prerequisite = C.read_json(C.checked(here / "prerequisite_summary.json", C.PREREQUISITE_SHA))
+67:71|    if not prerequisite["complete"] or not prerequisite["weights_unchanged"] or prerequisite["natural_media_evaluated"]:
+68:5d|        raise AssertionError("Prior actual-component prerequisite binding")
+70:44|        raise AssertionError("Prerequisite weight identity")
+71:a7|    return admission, prerequisite
+72:c5|
+73:96|def load_statistics(root):
+74:3a|    values, receipts = [], []
+75:ce|    for name in ("unclip_img_mean.pt", "unclip_img_std.pt"):
+76:e6|        expected = C.STATS[name]
+81:9f|        if not torch.isfinite(value).all() or tensor_sha(value) != expected["tensor_sha256"]:
+82:ed|            raise AssertionError("Original statistic logical identity")
+83:7c|        if name.endswith("std.pt") and not (value > 0).all():
+84:d7|            raise AssertionError("Strictly positive original standard deviation")
+85:49|        values.append(value)
+86:c7|        receipts.append({**C.descriptor(path), "tensor_sha256": tensor_sha(value), "shape": list(value.shape)})
+87:b2|    return values[0], values[1], receipts
+88:c5|
+89:de|def load_images(root, source_root, manifest):
+90:83|    preprocess, ast_sha = official_preprocess(source_root)
+91:37|    tensors, rows = [], []
+92:3e|    for index, entry in enumerate(manifest["images"]):
+93:b3|        path = C.checked(Path(root) / entry["name"], entry["sha256"])
+96:c7|            original_mode, size = original.mode, list(original.size)
+97:1d|            image = original.convert("RGB")
+98:5e|            decoded = np.asarray(image, dtype=np.uint8).copy()
+99:5a|            tensor = preprocess(image)
+100:51|        finite(tensor, (3, 224, 224))
+101:78|        if tensor.dtype != torch.float32:
+102:8f|            raise AssertionError("Official preprocessing float32")
+103:95|        tensors.append(tensor)
+104:38|        rows.append({"index": index, "name": entry["name"], "source_url": entry["url"],
+105:3a|                     "raw_file": C.descriptor(path), "original_mode": original_mode,
+106:92|                     "original_size": size, "rgb_shape": list(decoded.shape),
+107:c5|                     "decoded_rgb_sha256": hashlib.sha256(decoded.tobytes()).hexdigest(),
+108:c3|                     "preprocessed_sha256": tensor_sha(tensor)})
+109:21|    if len(tensors) != C.IMAGES:
+110:3d|        raise AssertionError("Complete image cohort")
+111:5a|    return torch.stack(tensors), rows, ast_sha
+112:c5|
+113:b9|def finalize_publication(output, report, started):
+114:a8|    """Check source time after all final writes and descriptor hashes.
+115:c5|
+116:08|    At most one failure-only republication is allowed. It never reruns neural
+118:42|    """
+119:ff|    report["elapsed_seconds_scope"] = "before_final_result_manifest_publication"
+120:c5|
+121:c8|    def publish():
+122:d3|        C.save(output / "result.json", report)
+123:97|        files = [{**C.descriptor(path), "path": path.name}
+124:bc|                 for path in sorted(output.iterdir())
+161:38|    summary["required_exit_code"] = 0 if summary["complete"] else 4
+162:7f|    return summary
+163:c5|
+164:65|def main(args):
+165:c3|    started, cpu_started = time.perf_counter(), time.process_time()
+166:ce|    here = Path(__file__).resolve().parent
+167:d5|    output = Path(args.output).resolve()
+183:26|    report["precision_boundary_checks"] = 0
+184:85|    signal.signal(signal.SIGALRM, timeout_handler)
+185:2a|    signal.alarm(C.SCIENCE_SECONDS)
+186:e3|    def guard():
+187:42|        if time.perf_counter() - started > C.SCIENCE_SECONDS:
+188:08|            raise TimeoutError("Frozen science time cap")
+189:b1|        if active_precision is not None:
+231:bd|                                            "actual_selected_parameters": prerequisite["selected_parameters"]}
+232:59|        t = time.perf_counter()
+233:d1|        mean_cpu, std_cpu, stat_receipts = load_statistics(config["stats_root"])
+234:57|        manifest = C.read_json(here / "image_assets.json")
+235:69|        images, image_rows, prep_ast = load_images(config["images_root"], here / "upstream", manifest)
+236:0e|        report["preprocessing"] = {"official_transform_ast_sha256": prep_ast, "statistics": stat_receipts,
+237:37|                                   "l2_normalized_before_muni": False, "rgb_then_official_transform": True}
+238:86|        arrays["preprocessed_images"] = numpy_value(images)
+239:1c|        arrays["original_mean"] = numpy_value(mean_cpu)
+240:02|        arrays["original_std"] = numpy_value(std_cpu)
+241:32|        report["phases"]["preprocessing_seconds"] = time.perf_counter() - t
+242:ce|        guard()
+243:59|        t = time.perf_counter()
+244:28|        clip, clip_binding = load_clip_visual(config["clip_checkpoint"], here / "upstream", device)
+272:24|        mean, std = mean_cpu.to(device), std_cpu.to(device)
+273:47|        target = (raw - mean) / std
+274:84|        finite(target, (8, 768))
+275:f1|        arrays["standardized_target"] = numpy_value(target)
+276:ce|        guard()
+277:59|        t = time.perf_counter()
+278:06|        models, upstream, muni_binding = load_muni(config, device)
+279:95|        report["phases"]["muni_binding_seconds"] = time.perf_counter() - t
+280:9e|        encoder_meter = LinearMeter(models["image_encoder_net"])
+281:de|        flow_meter = LinearMeter(models["image_decoder_net"], is_flow=True)
+282:91|        # Every flow call checks the time and precision boundaries before/after execution.
+283:2a|        flow_guard = models["image_decoder_net"].register_forward_pre_hook(lambda model, values: guard())
+284:47|        flow_post_guard = models["image_decoder_net"].register_forward_hook(lambda model, values, result: guard())
+285:59|        t = time.perf_counter()
+286:ce|        guard()
+287:ea|        encoded = models["image_encoder_net"](target)
+288:ce|        guard()
+289:e0|        finite(encoded, (8, 1, 1536))
+290:64|        mu, logvar = upstream["split_posterior_features"](encoded, -2.)
+291:a0|        finite(mu, (8, 1, 768))
+292:7a|        finite(logvar, (8, 1, 768))
+293:2c|        synchronize(device)
+294:a9|        report["phases"]["muni_encoder_seconds"] = time.perf_counter() - t
+295:6f|        arrays["posterior_encoded"] = numpy_value(encoded)
+296:0f|        arrays["posterior_mean"] = numpy_value(mu)
+297:d3|        arrays["posterior_logvar"] = numpy_value(logvar)
+298:9a|        if encoder_meter.calls != 1 or encoder_meter.macs != C.formula_cost()["encoder_batch"]:
+299:9a|            raise AssertionError("Actual image encoder ledger")
+300:e9|        means_np, std_np = arrays["original_mean"], arrays["original_std"]
+301:ca|        target_np, raw_np = arrays["standardized_target"], arrays["raw_clip_features"]
+302:42|        values_by_case = {}
+303:05|        noise_by_seed = {}
+304:5b|        for seed in C.FLOW_SEEDS:
+367:9a|                        report["natural_media_evaluated"] = True
+368:3d|                        C.save(output / "progress.json", {"complete": False, "completed_plans": len(report["rows"]),
+369:62|                                                         "total_plans": 36, "elapsed_seconds": time.perf_counter() - started})
+370:6e|        for name, standardized in [("identity_copy", target_np), ("standardized_zero", np.zeros_like(target_np))] + [
+371:ae|                (f"initial_noise_seed{seed}", numpy_value(noise_by_seed[seed])[:, 0]) for seed in C.FLOW_SEEDS]:
+372:94|            values = evaluate(standardized, target_np, raw_np, means_np, std_np)
+373:65|            generated_arrays.update({"baseline_" + name + "__" + key: value for key, value in values.items()})
+374:89|            report["baseline_rows"].append({"name": name, **summarize(values)})
+375:ba|        for posterior_type in C.POSTERIOR_TYPES:
+392:c5|                        "image_means_across_three_noise_draws": [float(x) if np.isfinite(x) else None for x in image_mean],
+393:e4|                        "mean_over_images": float(image_mean.mean()) if np.isfinite(image_mean).all() else None,
+394:f5|                        "defined_images": int(np.isfinite(image_mean).sum())})
+395:56|        ledgers["image_encoder"] = encoder_meter.report()
+396:ab|        ledgers["image_flow"] = flow_meter.report()
+397:0d|        flow_guard.remove()
+398:3c|        flow_post_guard.remove()
+399:b4|        encoder_meter.close()
+400:31|        flow_meter.close()
+401:dc|        expected = C.formula_cost()
+402:d7|        contexts = ledgers["image_flow"]["contexts"]
+408:cc|            raise AssertionError("Whole cohort completeness")
+409:11|        if any(row["class_labels"] != [0] * 8 for row in ledgers["image_flow"]["trace"]):
+410:41|            raise AssertionError("Exact context-null CFG class semantics")
+411:73|        actual_neural = ledgers["clip"]["dense_mac"] + ledgers["image_encoder"]["linear_mac"] + ledgers["image_flow"]["linear_mac"]
+412:56|        if actual_neural != expected["neural_dense_mac"]:
+413:98|            raise AssertionError("Whole experiment observed dense MAC")
+414:17|        report["actual_cost"] = {"neural_dense_mac": actual_neural, "gallery_dense_mac": 328 * 8 * 768,
