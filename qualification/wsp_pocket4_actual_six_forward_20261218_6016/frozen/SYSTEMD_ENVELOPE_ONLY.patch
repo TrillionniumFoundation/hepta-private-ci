@@ -1,0 +1,70 @@
+--- reviewed_launcher_f605679.py
++++ final_launcher.py
+@@ -1,10 +1,40 @@
+ """Bounded stdlib launch envelope. Run only after one frozen root/peer review."""
+ from pathlib import Path,PurePosixPath
+-import argparse,hashlib,json,os,resource,signal,stat,subprocess,sys,time,zipfile
++import argparse,hashlib,json,os,re,resource,signal,stat,subprocess,sys,time,zipfile
+ def digest(data):return hashlib.sha256(data).hexdigest()
+ def write(path,value):
+     with path.open('xb') as f:
+         f.write((json.dumps(value,sort_keys=True,ensure_ascii=False,indent=2)+'\n').encode());f.flush();os.fsync(f.fileno())
++def duration_us(value):
++    units={'us':1,'ms':1000,'s':1000000,'min':60000000,'h':3600000000}
++    tokens=re.findall(r'([0-9]+)(us|ms|min|s|h)',value)
++    if ''.join(n+u for n,u in tokens)!=value.replace(' ',''):raise RuntimeError('SYSTEMD_DURATION_FORMAT:'+value)
++    return sum(int(n)*units[u] for n,u in tokens)
++def verify_systemd_envelope(root,protocol):
++    envelope=protocol['systemd_envelope'];unit=envelope['unit']
++    if unit!='hepta-wsp-pocket4-six-forward-20261218-6016-v1.service':raise RuntimeError('SYSTEMD_UNIT_PIN')
++    names=['Id','Type','ExitType','RemainAfterExit','RuntimeMaxUSec','MemoryMax','CPUQuotaPerSecUSec',
++           'Nice','KillMode','TimeoutStopUSec','SendSIGKILL','KillSignal','FinalKillSignal','MainPID','ControlGroup']
++    argv=['/usr/bin/systemctl','--user','show',unit,'--no-pager','--property='+','.join(names)]
++    result=subprocess.run(argv,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
++                          text=True,timeout=5,env={**os.environ,'LC_ALL':'C','SYSTEMD_PAGER':''})
++    raw={}
++    for line in result.stdout.splitlines():
++        name,sep,value=line.partition('=')
++        if not sep or name in raw:raise RuntimeError('SYSTEMD_PROPERTY_FORMAT')
++        raw[name]=value
++    record={'argv':argv,'returncode':result.returncode,'stdout':result.stdout,'stderr':result.stderr,
++            'properties':raw,'main_pid':os.getpid(),'cgroup_file':Path('/proc/self/cgroup').read_text()}
++    write(root/'SYSTEMD_ENVELOPE_OBSERVED.json',record)
++    if result.returncode!=0 or set(raw)!=set(names):raise RuntimeError('SYSTEMD_PROPERTIES_UNAVAILABLE')
++    exact={'Id':unit,'Type':'exec','ExitType':'main','RemainAfterExit':'no','MemoryMax':'8589934592',
++           'Nice':'10','KillMode':'control-group','SendSIGKILL':'yes','KillSignal':'15','FinalKillSignal':'9',
++           'MainPID':str(os.getpid())}
++    if any(raw[k]!=v for k,v in exact.items()):raise RuntimeError('SYSTEMD_PROPERTY_MISMATCH')
++    if duration_us(raw['RuntimeMaxUSec'])!=330000000 or duration_us(raw['TimeoutStopUSec'])!=5000000 or duration_us(raw['CPUQuotaPerSecUSec'])!=1000000:raise RuntimeError('SYSTEMD_DURATION_OR_CPU_QUOTA_MISMATCH')
++    groups=[line.split(':',2)[2] for line in record['cgroup_file'].splitlines() if line.startswith('0::')]
++    if groups!=[raw['ControlGroup']] or not raw['ControlGroup'].endswith('/'+unit):raise RuntimeError('SYSTEMD_CGROUP_IDENTITY')
++    return record
+ def main():
+     start=time.monotonic()
+     inherited_cpu_soft,inherited_cpu_hard=resource.getrlimit(resource.RLIMIT_CPU)
+@@ -30,6 +60,14 @@
+     worker=source/'probe_worker.py'
+     if digest(worker.read_bytes())!=protocol['worker_sha256']:raise RuntimeError('WORKER_PIN')
+     if protocol['budget']['worker_wall_seconds']!=300:raise RuntimeError('UNREVIEWED_WALL_BUDGET')
++    # Actual manager and cgroup readback happens before any worker or model import.
++    # ExitType=main + RemainAfterExit=no retires this service on supervisor exit;
++    # KillMode=control-group then covers descendants that changed session/group.
++    try:envelope=verify_systemd_envelope(root,protocol)
++    except BaseException as exc:
++        write(root/'LAUNCH_REJECTED_BEFORE_WORKER.json',{'schema':'hepta.pocket4.systemd-preflight-rejection.v1',
++              'worker_processes_started':0,'model_forwards':0,'error_type':type(exc).__name__,'error':str(exc)})
++        raise
+     env=dict(os.environ)
+     env.update({'OMP_NUM_THREADS':'1','OPENBLAS_NUM_THREADS':'1','MKL_NUM_THREADS':'1','NUMEXPR_NUM_THREADS':'1',
+                 'TOKENIZERS_PARALLELISM':'false','HF_HUB_OFFLINE':'1','TRANSFORMERS_OFFLINE':'1',
+@@ -37,7 +75,9 @@
+                 'CUDA_VISIBLE_DEVICES':'','HIP_VISIBLE_DEVICES':'','ROCR_VISIBLE_DEVICES':''})
+     request={'schema':'hepta.pocket4.six-forward-launch.v1','bundle_sha256':a.bundle_sha256,
+              'protocol_sha256':digest(pb),'worker_sha256':digest(worker.read_bytes()),'run_root':str(root),
+-             'budget':protocol['budget'],'launch_count':1,'new_key_retry_allowed':False}
++             'budget':protocol['budget'],'launch_count':1,'new_key_retry_allowed':False,
++             'systemd_unit':protocol['systemd_envelope']['unit'],
++             'systemd_observed_sha256':digest((root/'SYSTEMD_ENVELOPE_OBSERVED.json').read_bytes())}
+     write(root/'LAUNCH_STARTED.json',request)
+     out=open(root/'stdout.log','xb');err=open(root/'stderr.log','xb')
+     args=[protocol['python'],'-I',str(worker),'--protocol',str(protocol_path),
