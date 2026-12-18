@@ -29,6 +29,8 @@ pub use model::ObjectiveSenderObservationKind;
 pub use model::ObjectiveSenderOrigin;
 pub use model::ObjectiveSenderRequest;
 pub use model::ObjectiveSenderWriterFence;
+pub use model::OriginalDesktopThreadReference;
+pub use model::OriginalNotesThreadReference;
 pub use read::ObjectiveSenderRetainedCursor;
 pub use read::ObjectiveSenderRetainedPage;
 pub use read::ObjectiveSenderRetainedPosition;
@@ -508,3 +510,7 @@ mod protected_checkpoint_tests;
 #[cfg(test)]
 #[path = "objective_sender_fenced_retry_tests.rs"]
 mod fenced_retry_tests;
+
+#[cfg(test)]
+#[path = "objective_sender_desktop_tests.rs"]
+mod desktop_tests;

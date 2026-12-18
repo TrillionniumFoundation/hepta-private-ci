@@ -122,6 +122,8 @@ mod hepta_evidence_processor;
 mod hepta_local_lifecycle;
 mod image_url;
 pub mod in_process;
+#[cfg(target_os = "linux")]
+mod inherited_transport;
 mod mcp_refresh;
 mod message_processor;
 mod models;
@@ -154,7 +156,10 @@ pub use crate::hepta_local_lifecycle::HEPTA_LOCAL_LIFECYCLE_OWNER_PRODUCTION_CAL
 pub use crate::hepta_local_lifecycle::HEPTA_LOCAL_LIFECYCLE_OWNER_RUNTIME_REGISTERED;
 pub use crate::hepta_local_lifecycle::HeptaLocalDevelopmentLifecycleOwner;
 pub use crate::hepta_local_lifecycle::HeptaLocalDevelopmentLifecycleOwnerError;
+#[cfg(target_os = "linux")]
+pub use crate::inherited_transport::run_main_with_inherited_unix_listener;
 pub use crate::transport::AppServerTransport;
+pub use crate::transport::InheritedControlSocket;
 pub use crate::transport::RemoteControlStartupMode;
 pub use crate::transport::app_server_control_socket_path;
 pub use crate::transport::auth::AppServerWebsocketAuthArgs;
@@ -684,6 +689,19 @@ impl Default for AppServerRuntimeOptions {
     }
 }
 
+/// Existing App Server configuration carried into an embedding-owned transport.
+/// Listener custody is supplied separately by the inherited-listener entry.
+pub struct AppServerLaunchOptions {
+    pub arg0_paths: Arg0DispatchPaths,
+    pub cli_config_overrides: CliConfigOverrides,
+    pub loader_overrides: LoaderOverrides,
+    pub strict_config: bool,
+    pub default_analytics_enabled: bool,
+    pub session_source: SessionSource,
+    pub auth: AppServerWebsocketAuthSettings,
+    pub runtime_options: AppServerRuntimeOptions,
+}
+
 #[allow(clippy::too_many_arguments)]
 pub async fn run_main_with_transport_options(
     arg0_paths: Arg0DispatchPaths,
@@ -696,6 +714,38 @@ pub async fn run_main_with_transport_options(
     auth: AppServerWebsocketAuthSettings,
     runtime_options: AppServerRuntimeOptions,
 ) -> IoResult<()> {
+    run_main_with_transport_options_inner(
+        AppServerLaunchOptions {
+            arg0_paths,
+            cli_config_overrides,
+            loader_overrides,
+            strict_config,
+            default_analytics_enabled,
+            session_source,
+            auth,
+            runtime_options,
+        },
+        transport,
+        None,
+    )
+    .await
+}
+
+async fn run_main_with_transport_options_inner(
+    options: AppServerLaunchOptions,
+    transport: AppServerTransport,
+    mut inherited_socket: Option<InheritedControlSocket>,
+) -> IoResult<()> {
+    let AppServerLaunchOptions {
+        arg0_paths,
+        cli_config_overrides,
+        loader_overrides,
+        strict_config,
+        default_analytics_enabled,
+        session_source,
+        auth,
+        runtime_options,
+    } = options;
     validate_hepta_local_lifecycle_runtime_options(&runtime_options)?;
     // Opt-in diagnostics preserve the original startup awaits and readiness budget.
     let startup_started = std::time::Instant::now();
@@ -872,7 +922,7 @@ pub async fn run_main_with_transport_options(
     codex_core::otel_init::record_process_start(otel.as_ref(), OTEL_SERVICE_NAME);
     codex_core::otel_init::install_sqlite_telemetry(otel.as_ref(), OTEL_SERVICE_NAME);
     let unix_socket_startup_lock = match &transport {
-        AppServerTransport::UnixSocket { socket_path } => {
+        AppServerTransport::UnixSocket { socket_path } if inherited_socket.is_none() => {
             let startup_lock_path = app_server_startup_lock_path(&codex_home)?;
             startup_phase("startup-lock-begin");
             let startup_lock = acquire_app_server_startup_lock(startup_lock_path).await?;
@@ -994,6 +1044,11 @@ pub async fn run_main_with_transport_options(
     let installation_id = resolve_installation_id(&config.codex_home).await?;
     startup_phase("installation-id-ready");
     let transport_shutdown_token = CancellationToken::new();
+    // Startup failure or cancellation closes inherited connections as well as
+    // their listener; pathname cleanup remains with its original owner.
+    let _inherited_transport_guard = inherited_socket
+        .as_ref()
+        .map(|_| transport_shutdown_token.clone().drop_guard());
     let mut transport_accept_handles = Vec::<JoinHandle<()>>::new();
 
     let single_client_mode = matches!(&transport, AppServerTransport::Stdio);
@@ -1020,12 +1075,21 @@ pub async fn run_main_with_transport_options(
         }
         AppServerTransport::UnixSocket { socket_path } => {
             startup_phase("listener-bind-begin");
-            let accept_handle = start_control_socket_acceptor(
-                socket_path.clone(),
-                transport_event_tx.clone(),
-                transport_shutdown_token.clone(),
-            )
-            .await?;
+            let accept_handle = match inherited_socket.take() {
+                Some(listener) => crate::transport::start_inherited_control_socket_acceptor(
+                    listener,
+                    transport_event_tx.clone(),
+                    transport_shutdown_token.clone(),
+                ),
+                None => {
+                    start_control_socket_acceptor(
+                        socket_path.clone(),
+                        transport_event_tx.clone(),
+                        transport_shutdown_token.clone(),
+                    )
+                    .await?
+                }
+            };
             startup_phase("listener-bind-ready");
             transport_accept_handles.push(accept_handle);
         }

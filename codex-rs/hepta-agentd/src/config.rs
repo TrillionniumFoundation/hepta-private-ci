@@ -14,6 +14,21 @@ use codex_hepta_paths::HeptaFleetRoot;
 
 use crate::AgentdError;
 
+#[path = "config_finite_application.rs"]
+mod finite_application;
+
+#[path = "config_sockets.rs"]
+mod sockets;
+pub(crate) use sockets::AgentdSocketInputs;
+
+#[cfg(target_os = "linux")]
+#[path = "config_root_handoff.rs"]
+mod root_handoff;
+#[cfg(target_os = "linux")]
+pub use root_handoff::PreparedRootAgentdConfig;
+#[cfg(target_os = "linux")]
+pub use root_handoff::drop_root_native_owner_credentials;
+
 pub const HEPTA_AGENT_ID_ENV: &str = "HEPTA_AGENT_ID";
 pub const HEPTA_AGENT_GENERATION_ENV: &str = "HEPTA_AGENT_GENERATION";
 pub const HEPTA_AGENT_HOME_ENV: &str = "HEPTA_AGENT_HOME";
@@ -117,6 +132,7 @@ enum WriterSource {
 
 pub struct AgentdConfig {
     identity: AgentdIdentity,
+    sockets: AgentdSocketInputs,
     registry: FleetRegistry,
     authbus_trust_file: Option<PathBuf>,
     evidence_trust_file: Option<PathBuf>,
@@ -124,6 +140,14 @@ pub struct AgentdConfig {
     evidence_recovery_frontier_file: Option<PathBuf>,
     evidence_recovery_frontier_trust_file: Option<PathBuf>,
     objective_profile_file: Option<PathBuf>,
+    notes_objective: Option<crate::AgentdNotesObjectiveConfig>,
+    desktop_objective: Option<crate::AgentdDesktopObjectiveConfig>,
+    #[cfg(target_os = "linux")]
+    notes_ui: Option<crate::AgentdNotesUiRuntime>,
+    #[cfg(target_os = "linux")]
+    notes_thread_tools: Option<crate::AgentdNotesThreadToolRuntime>,
+    #[cfg(target_os = "linux")]
+    desktop_thread_tools: Option<crate::AgentdDesktopThreadToolRuntime>,
     objective_input_owner: Option<std::sync::Arc<crate::AgentdObjectiveInputOwnerV1>>,
     authbus_checkpoint_file: Option<PathBuf>,
     cognitive_ranker: Option<std::sync::Arc<crate::PinnedCognitiveRanker>>,
@@ -280,6 +304,7 @@ impl AgentdConfig {
                 app_server_socket,
             },
             registry,
+            sockets: AgentdSocketInputs::Bind,
             _writer_lock: writer_lock,
             authbus_trust_file: None,
             evidence_trust_file: None,
@@ -287,6 +312,14 @@ impl AgentdConfig {
             evidence_recovery_frontier_file: None,
             evidence_recovery_frontier_trust_file: None,
             objective_profile_file: None,
+            notes_objective: None,
+            desktop_objective: None,
+            #[cfg(target_os = "linux")]
+            notes_ui: None,
+            #[cfg(target_os = "linux")]
+            notes_thread_tools: None,
+            #[cfg(target_os = "linux")]
+            desktop_thread_tools: None,
             objective_input_owner: None,
             authbus_checkpoint_file: None,
             cognitive_ranker: None,

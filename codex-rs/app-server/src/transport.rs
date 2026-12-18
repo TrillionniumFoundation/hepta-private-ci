@@ -241,3 +241,7 @@ pub(crate) async fn route_outgoing_envelope(
 #[cfg(test)]
 #[path = "transport_tests.rs"]
 mod tests;
+
+pub use codex_app_server_transport::InheritedControlSocket;
+
+pub(crate) use codex_app_server_transport::start_inherited_control_socket_acceptor;

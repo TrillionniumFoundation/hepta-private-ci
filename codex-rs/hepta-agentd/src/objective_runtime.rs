@@ -83,6 +83,7 @@ pub(crate) struct ObjectiveRuntimeHost {
 struct ObjectiveHostState {
     journal: DurableRunStartJournal,
     highest_sequences: BTreeMap<(String, u64), u64>,
+    notes_cursor: usize,
 }
 
 impl ObjectiveRuntimeHost {
@@ -110,6 +111,7 @@ impl ObjectiveRuntimeHost {
             state: Mutex::new(ObjectiveHostState {
                 journal,
                 highest_sequences,
+                notes_cursor: 0,
             }),
         })
     }
@@ -160,6 +162,10 @@ impl ObjectiveRuntimeHost {
                 continue;
             }
             if authentication_is_current(record, &trust, agentd.identity(), now_ms)? {
+                if agentd.finite_application_enabled() {
+                    agentd.start_finite_application_run_start(record)?;
+                    continue;
+                }
                 // A missing composition must not bypass Production through
                 // startup replay. Admission and recovery use the same profile.
                 agentd.require_intuition_host_configuration()?;
@@ -176,6 +182,31 @@ impl ObjectiveRuntimeHost {
                 }
                 agentd.start_current_run_start(&state.journal, &record.snapshot.run_id)?;
             }
+        }
+        Ok(())
+    }
+
+    pub(crate) async fn reconcile_notes(&self, agentd: &AgentdState) -> Result<(), AgentdError> {
+        if agentd.notes_objective.get().is_none() && agentd.desktop_objective.get().is_none() {
+            return Ok(());
+        }
+        let records = {
+            let mut state = self
+                .state
+                .lock()
+                .map_err(|_| invalid("objective runtime mutex poisoned"))?;
+            let records = state.journal.records().map_err(store_error)?;
+            let end = (state.notes_cursor + 16).min(records.len());
+            let batch = records[state.notes_cursor.min(records.len())..end]
+                .iter()
+                .map(|record| (**record).clone())
+                .collect::<Vec<_>>();
+            state.notes_cursor = if end == records.len() { 0 } else { end };
+            batch
+        };
+        for record in records {
+            agentd.execute_notes_objective(&record).await?;
+            agentd.execute_desktop_objective(&record).await?;
         }
         Ok(())
     }
@@ -212,6 +243,21 @@ impl ObjectiveRuntimeHost {
 
         let source = decode_source_envelope_json_v1(request.body.source_envelope_json.as_bytes())
             .map_err(|error| invalid(&format!("objective source: {error}")))?;
+        agentd
+            .validate_notes_source(
+                self.profile_digest,
+                &request.body.run_id,
+                source.structured_intent.provenance.source_digest,
+            )
+            .await?;
+        agentd
+            .validate_desktop_source(
+                self.profile_digest,
+                &request.body.run_id,
+                source.structured_intent.provenance.source_digest,
+                &request.body.source_envelope_json,
+            )
+            .await?;
         let now_unix_micros = now_ms
             .checked_mul(1_000)
             .ok_or_else(|| invalid("objective host clock overflow"))?;
@@ -385,6 +431,12 @@ impl ObjectiveRuntimeHost {
         }
 
         let disposition = match record.disposition {
+            RunStartObjectiveDispositionV1::Compiled if agentd.finite_application_enabled() => {
+                agentd.start_finite_application_run_start(&record)?;
+                agentd.execute_notes_objective(&record).await?;
+                agentd.execute_desktop_objective(&record).await?;
+                "compiled"
+            }
             RunStartObjectiveDispositionV1::Compiled => {
                 match agentd.start_canonical_intelligence(&record).await? {
                     Some(admission) => {
@@ -460,6 +512,17 @@ pub(super) fn objective_payload(
         return Err(invalid("encoded objective body exceeds 48 KiB"));
     }
     Ok(bytes)
+}
+
+/// Build the exact preimage claims used by original Objective admission.
+/// This validates the structured body and binds the original owner/route; it
+/// neither signs, admits, advances replay state nor grants effect authority.
+pub fn authbus_objective_claims(
+    identity: &AgentdIdentity,
+    request: &AuthBusObjectiveIngress,
+) -> Result<SignedMessageClaims, AgentdError> {
+    let payload = objective_payload(identity, &request.body, identity.spawn_generation)?;
+    objective_claims(identity, request, &payload)
 }
 
 fn objective_claims(
