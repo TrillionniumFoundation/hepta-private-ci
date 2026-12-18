@@ -43,11 +43,13 @@ SOURCES = {
     "codex-rs/hepta-agentd/tests/optional_module_restart.rs":
         "e73173a477410aede2ef598272a404302e81106a16b294fd834fe06a2fc141ef",
     "codex-rs/hepta-agentd/tests/cognitive_product_e2e.rs":
-        "da551e195b0d71f3a53b8a05992fc5a398f3992d2ecec45c1016da06bdea3d2f",
+        "6d43ae72639d487f40a908b130d3daa8feade16f9db136d107ddabf58ff101c3",
     "codex-rs/hepta-agentd/tests/cognitive_product_e2e/production_tests.rs":
-        "279f4f2a3ed2041333e6677a11a791d7fb8d3e7497efcbe0ff2e47a7323cd4ab",
+        "69443b933fdf99e821fb00ae429f48b2425391e05e3e4aac923081489fdd17b5",
     "codex-rs/hepta-agentd/tests/terminal_cell_owner.rs":
         "6d50e1111989791738ce9a250e5ee629e8519528617fd533987d1bed0eb890d5",
+    "codex-rs/hepta-agentd/tests/cognitive_product_e2e/production_supervisor.rs":
+        "24dcba999e150f532c433b37337a669bb1f969c41e5316e6a2673ac110179637",
 }
 
 

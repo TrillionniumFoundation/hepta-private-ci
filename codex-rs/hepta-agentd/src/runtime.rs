@@ -223,6 +223,11 @@ pub async fn run(
         }
         None => None,
     };
+    if let Some(host) = production_writer_host.as_ref() {
+        state.production_writer.set(Arc::clone(host)).map_err(|_| {
+            AgentdError::Protocol("production writer already attached to control".to_string())
+        })?;
+    }
     let cognitive_runtime = attach_federation_after_generation_fence(
         &state,
         cognitive_runtime,

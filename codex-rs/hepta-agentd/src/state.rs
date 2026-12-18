@@ -44,6 +44,7 @@ pub(crate) struct AgentdState {
     pub(crate) intuition_policy: std::sync::OnceLock<Arc<crate::AgentdIntuitionPolicyHostV1>>,
     pub(crate) intuition_serving_profile: crate::intuition_policy_serving::ServingProfile,
     pub(crate) authbus: std::sync::OnceLock<Arc<crate::authbus_ingress::TextIngress>>,
+    pub(crate) production_writer: std::sync::OnceLock<Arc<crate::AgentdProductionWriterHost>>,
     pub(crate) production_operations: std::sync::OnceLock<Arc<crate::AgentdProductionWriterHost>>,
     pub(crate) evidence: std::sync::OnceLock<Arc<crate::evidence_host::EvidenceHost>>,
     pub(crate) automation_effect:
@@ -200,6 +201,7 @@ impl AgentdState {
             objective_runtime: std::sync::OnceLock::new(),
             objective_input_owner: std::sync::OnceLock::new(),
             cognitive_ranker: std::sync::OnceLock::new(),
+            production_writer: std::sync::OnceLock::new(),
             production_operations: std::sync::OnceLock::new(),
             cognitive_retrieval_context: std::sync::OnceLock::new(),
             cognitive_retrieval_learning: std::sync::OnceLock::new(),

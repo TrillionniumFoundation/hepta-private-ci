@@ -2,6 +2,10 @@
 
 use std::time::Instant;
 
+#[path = "production_supervisor.rs"]
+mod supervisor;
+use supervisor::ExternalProductionSupervisor;
+
 use anyhow::Context;
 use anyhow::Result;
 use anyhow::ensure;
@@ -21,7 +25,7 @@ use super::assert_single_memory_reference_with_channels;
 use super::attachment_text;
 use super::final_sse;
 use super::project_deadline_facts;
-use super::read_kg_sqlite_evidence;
+use super::read_kg_sqlite_evidence_at;
 use super::responses;
 use super::support::fleet::FleetHarness;
 use super::tool_output;
@@ -44,8 +48,31 @@ async fn real_agentd_production_memory_mutations_survive_process_restart() -> Re
     let agent = fleet.register(AGENT_A, "workspace-a")?;
     let model = responses::start_mock_server().await;
     MockResponsesConfig::new(&model.uri()).write(agent.layout.home_root())?;
-    fleet.start(&agent)?;
-    let (control, initial_health) = fleet.wait_ready(&agent, 1).await?;
+    let mut authority = ExternalProductionSupervisor::initialize_new_owner(&agent).await?;
+    let initial_spawn = authority.publish_next_spawn(&fleet, &agent)?;
+    ensure!(initial_spawn == 1);
+    fleet.start_with_production_writer_bootstrap(
+        &agent,
+        authority.path(),
+        authority.signer(),
+        &authority.verifying_key_hex(),
+    )?;
+    let (control, initial_health) = fleet.wait_ready(&agent, initial_spawn).await?;
+    let initial_snapshot = control.production_writer_recovery_snapshot().await?;
+    authority.verify_snapshot(&initial_snapshot)?;
+    ensure!(
+        control.production_writer_recovery_snapshot().await? == initial_snapshot,
+        "read-only recovery control changed the owner cut"
+    );
+    ensure!(
+        fleet
+            .control_client(&agent, initial_spawn + 1)?
+            .production_writer_recovery_snapshot()
+            .await
+            .is_err(),
+        "a foreign spawn generation obtained a production recovery cut"
+    );
+    let mut writer_database_path = initial_snapshot.database_path;
     let mut product = ProductClient::connect(&agent, &control).await?;
 
     let thread_a = product.start_thread(&agent.workspace).await?;
@@ -100,10 +127,23 @@ async fn real_agentd_production_memory_mutations_survive_process_restart() -> Re
     let remember_projection = assert_projection_receipt(&remembered, 1, 3, 2, 1, 2, 1)?;
 
     product.shutdown().await?;
+    let first_accepted_cut = control.production_writer_recovery_snapshot().await?;
+    authority.retain_accepted_cut(&first_accepted_cut)?;
+    ensure!(
+        control.production_writer_recovery_snapshot().await? == first_accepted_cut,
+        "owner changed after external cut acknowledgement and before interruption"
+    );
+    // Keep abrupt termination: no writer release or store close precedes it.
     fleet.supervisor.kill(&agent.agent_id)?;
     wait_inactive(&mut fleet, &agent.agent_id).await?;
-    let before_restart =
-        read_kg_sqlite_evidence(&agent, &memory_id, 1, &remember_source_id).await?;
+    let before_restart = read_kg_sqlite_evidence_at(
+        &agent,
+        &writer_database_path,
+        &memory_id,
+        1,
+        &remember_source_id,
+    )
+    .await?;
     ensure!(before_restart.generation == 1);
     ensure!(before_restart.fact_count == 3);
     ensure!(before_restart.entity_count == 2);
@@ -120,14 +160,33 @@ async fn real_agentd_production_memory_mutations_survive_process_restart() -> Re
     );
 
     let previous_generation = agent_generation(&fleet, &agent.agent_id)?;
+    authority.wait_for_natural_expiry().await?;
+    let expected_restart_spawn = authority.publish_next_spawn(&fleet, &agent)?;
     fleet.supervisor.restart(&agent.agent_id, Instant::now())?;
     let (restarted_control, restarted_health) =
         fleet.wait_new_spawn(&agent, previous_generation).await?;
+    let restarted_snapshot = restarted_control
+        .production_writer_recovery_snapshot()
+        .await?;
+    authority.verify_snapshot(&restarted_snapshot)?;
+    ensure!(restarted_snapshot.spawn_generation == expected_restart_spawn);
+    ensure!(
+        restarted_snapshot.database_path != writer_database_path,
+        "recovery did not materialize a separately verified owner generation"
+    );
+    writer_database_path = restarted_snapshot.database_path;
     ensure!(
         restarted_health.process_id != initial_health.process_id,
         "Agentd restart reused the original process"
     );
-    let after_restart = read_kg_sqlite_evidence(&agent, &memory_id, 1, &remember_source_id).await?;
+    let after_restart = read_kg_sqlite_evidence_at(
+        &agent,
+        &writer_database_path,
+        &memory_id,
+        1,
+        &remember_source_id,
+    )
+    .await?;
     ensure!(
         after_restart == before_restart,
         "immutable facts or the current KG receipt drifted across Agentd restart"
@@ -187,9 +246,28 @@ async fn real_agentd_production_memory_mutations_survive_process_restart() -> Re
     ensure!(corrected["source"]["revision"] == 1);
     let corrected_projection = assert_projection_receipt(&corrected, 2, 3, 2, 1, 2, 1)?;
     ensure!(
-        read_kg_sqlite_evidence(&agent, &memory_id, 2, &corrected_source_id).await?
+        read_kg_sqlite_evidence_at(
+            &agent,
+            &writer_database_path,
+            &memory_id,
+            2,
+            &corrected_source_id
+        )
+        .await?
             == corrected_projection,
         "correction tool output did not match the current persisted KG receipt"
+    );
+
+    let corrected_cut = restarted_control
+        .production_writer_recovery_snapshot()
+        .await?;
+    authority.retain_accepted_cut(&corrected_cut)?;
+    ensure!(
+        restarted_control
+            .production_writer_recovery_snapshot()
+            .await?
+            == corrected_cut,
+        "read-only correction acknowledgement changed the owner cut"
     );
 
     let old_alias = responses::mount_sse_sequence(&model, vec![final_sse("old-alias-final")]).await;
@@ -257,9 +335,28 @@ async fn real_agentd_production_memory_mutations_survive_process_restart() -> Re
     ensure!(forgotten["source"]["revision"] == 1);
     let forgotten_projection = assert_projection_receipt(&forgotten, 3, 0, 0, 0, 0, 0)?;
     ensure!(
-        read_kg_sqlite_evidence(&agent, &memory_id, 3, forgotten_source_id).await?
+        read_kg_sqlite_evidence_at(
+            &agent,
+            &writer_database_path,
+            &memory_id,
+            3,
+            forgotten_source_id
+        )
+        .await?
             == forgotten_projection,
         "forget tool output did not match the current persisted empty KG projection"
+    );
+
+    let forgotten_cut = restarted_control
+        .production_writer_recovery_snapshot()
+        .await?;
+    authority.retain_accepted_cut(&forgotten_cut)?;
+    ensure!(
+        restarted_control
+            .production_writer_recovery_snapshot()
+            .await?
+            == forgotten_cut,
+        "read-only tombstone acknowledgement changed the owner cut"
     );
 
     let after_forget =
@@ -269,15 +366,45 @@ async fn real_agentd_production_memory_mutations_survive_process_restart() -> Re
     assert_no_cognitive_reference(&after_forget.single_request())?;
 
     product.shutdown().await?;
+    let final_accepted_cut = restarted_control
+        .production_writer_recovery_snapshot()
+        .await?;
+    authority.retain_accepted_cut(&final_accepted_cut)?;
+    ensure!(
+        restarted_control
+            .production_writer_recovery_snapshot()
+            .await?
+            == final_accepted_cut,
+        "owner changed after the tombstone cut acknowledgement and before interruption"
+    );
+    fleet.supervisor.kill(&agent.agent_id)?;
+    wait_inactive(&mut fleet, &agent.agent_id).await?;
     let previous_generation = agent_generation(&fleet, &agent.agent_id)?;
+    authority.wait_for_natural_expiry().await?;
+    let expected_restart_spawn = authority.publish_next_spawn(&fleet, &agent)?;
     fleet.supervisor.restart(&agent.agent_id, Instant::now())?;
     let (final_control, final_health) = fleet.wait_new_spawn(&agent, previous_generation).await?;
+    let final_snapshot = final_control.production_writer_recovery_snapshot().await?;
+    authority.verify_snapshot(&final_snapshot)?;
+    ensure!(final_snapshot.spawn_generation == expected_restart_spawn);
+    ensure!(
+        final_snapshot.database_path != writer_database_path,
+        "recovery did not materialize a separately verified owner generation"
+    );
+    writer_database_path = final_snapshot.database_path;
     ensure!(
         final_health.process_id != restarted_health.process_id,
         "the post-forget restart reused the previous process"
     );
     ensure!(
-        read_kg_sqlite_evidence(&agent, &memory_id, 3, forgotten_source_id).await?
+        read_kg_sqlite_evidence_at(
+            &agent,
+            &writer_database_path,
+            &memory_id,
+            3,
+            forgotten_source_id
+        )
+        .await?
             == forgotten_projection,
         "the durable tombstone or empty KG receipt changed across the post-forget restart"
     );
