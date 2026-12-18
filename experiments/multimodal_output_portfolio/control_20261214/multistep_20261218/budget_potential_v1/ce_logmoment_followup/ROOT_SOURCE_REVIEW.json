@@ -1,0 +1,122 @@
+{
+  "schema": "direct-ce-logmoment-root-source-review-v1",
+  "source_manifest_blob": "bf16cde9e2f872604c6c0f361bc421d592b3cb9c",
+  "peer_review_blob": "71e3c7949943acc566a91840bb3d2ece796ad8c4",
+  "root_full_read": [
+    "direct_ce.py",
+    "known_profiles.py",
+    "scalar_reference.py",
+    "edge_comparisons.py",
+    "physical_edges.py",
+    "verify_profiles.py",
+    "verify.py",
+    "DERIVATION_ZH.md",
+    "METHOD_ZH.md",
+    "PROTOCOL.json",
+    "RUN_ONCE.py"
+  ],
+  "inherited_dependencies_previously_read": true,
+  "actual_static_readback": {
+    "all_matched": true,
+    "files": [
+      {
+        "path": "direct_ce.py",
+        "bytes": 4457,
+        "sha256": "e20a4e461c05ecd35b68e1df7342d577d1f23f32f1c763675f62cc5dd2a90fcc",
+        "git_blob": "e5ff3acc91454c0ea37c5d08254863c16b1535b5"
+      },
+      {
+        "path": "known_profiles.py",
+        "bytes": 4518,
+        "sha256": "25102820a492e90ee58d975cb64ab4fc0ddb50251f808956dd5fc96bbdad314f",
+        "git_blob": "c4dc466ea803dd39137ef1db11b930508b67fa6e"
+      },
+      {
+        "path": "verify_profiles.py",
+        "bytes": 5087,
+        "sha256": "eee4fa48f8e748c7ad354da424e31ab6882d1b9e0a89f7d78309d872b3728e45",
+        "git_blob": "079227b5823616b7ba5a1429a893e7aef33cd1e8"
+      },
+      {
+        "path": "scalar_reference.py",
+        "bytes": 1316,
+        "sha256": "7fe4b2af26328a450b09825ecf332d530e02da6f0b42fc12da60d7780091947a",
+        "git_blob": "82a2f640cb2c826acb8d7e33baaafd7eb592bb51"
+      },
+      {
+        "path": "edge_comparisons.py",
+        "bytes": 5977,
+        "sha256": "14a228a5761b3913dd7cf9a95ab10db32ad53b4cf54904c47c39af019b5a0683",
+        "git_blob": "a87b532a352b75010de1da61948a87cc60f44a3a"
+      },
+      {
+        "path": "physical_edges.py",
+        "bytes": 3377,
+        "sha256": "7c0a6ab37ae4c324762f6e8897761fdfe89fc0206fed323c5c39b9fba69c1f62",
+        "git_blob": "34ec6894df7e1c02432a4c0c7a38217c13729c52"
+      },
+      {
+        "path": "verify.py",
+        "bytes": 7066,
+        "sha256": "5f5bf011f25fbb80eae5e200e7599440aae01e67d37712046669c7dd73cbca66",
+        "git_blob": "eab73ef5e143b2e5c9682e5a6c5a879d3413f994"
+      },
+      {
+        "path": "DERIVATION_ZH.md",
+        "bytes": 13028,
+        "sha256": "6c818f8f6d5740de9161ce854492b0e5792c03046ceb29585b5f29faef722402",
+        "git_blob": "5456e82aa93244a078c2cf6f6253ac7d7290d82a"
+      },
+      {
+        "path": "METHOD_ZH.md",
+        "bytes": 6054,
+        "sha256": "04ff6f42a63089b3efae1522a747e1e18bea16cf6834f78441ad89c087905bcb",
+        "git_blob": "01d02078e768fa53e60efdc16b0822c3eae0cbd6"
+      },
+      {
+        "path": "../case_laws.py",
+        "bytes": 4357,
+        "sha256": "9eb19d2c136e1b98e306b8e8908d31801dc721f2a8d61c09bc7eeda296992f14",
+        "git_blob": "816f7c9901dff542d9129ab5eb3f3e3d17a05784"
+      },
+      {
+        "path": "../path_reference.py",
+        "bytes": 4180,
+        "sha256": "5c346d3e9202cb536724bbb75d2c5a89bc09586124e848e5f21a2f321f8e7b4d",
+        "git_blob": "c02dec72f3c9e3ec3b6302e89650ca6b60a73f18"
+      },
+      {
+        "path": "PROTOCOL.json",
+        "bytes": 5437,
+        "sha256": "482a63e46b53fe3a3660971c809698535d64ebfefc0f357408535c509f47bcac",
+        "git_blob": "231d84fb8b3fcf9029fe976d81bd6fb5aeccdaaf"
+      },
+      {
+        "path": "RUN_ONCE.py",
+        "bytes": 5969,
+        "sha256": "5e5985f453ef2205537a0359432bf30ae7f0111caadc911f09fb5b8cefdacd4c",
+        "git_blob": "6327e698105920b17ef7a5f4aafe55d53ef522b1"
+      }
+    ],
+    "scientific_execution": false,
+    "execution_namespace_absent": true,
+    "results_namespace_absent": true
+  },
+  "count_reconciliation": {
+    "records": 872,
+    "numerical": 3226,
+    "boolean": 1788,
+    "paths": 2176
+  },
+  "findings": [
+    "Finite-law entropic CE uses eta*D and the same complete joint atom; beta supnorm follows from monotonicity and deterministic cash translation.",
+    "Exact rational probability accumulation removes approximate total-mass divided by tiny eta; local payoff, eta*D and libm rounding remain measured errors.",
+    "Positive eta*D below registered domain is refused; this numerical domain is not claimed closed for arbitrary laws.",
+    "P=65 saturation is a new fixed representation probe, not a posthoc alteration of the completed 2892-profile run.",
+    "Both reference modules compute direct full-path or scalar moments without importing the CE implementation.",
+    "Wrapper enforces exact source/runtime, unique output namespaces, bounded child, preserved failures and no automatic retry."
+  ],
+  "execution_authorized_only_after_root_freeze_and_resource_record": true,
+  "scientific_execution_observed": false,
+  "full_model_or_bp_replacement_claim": false
+}

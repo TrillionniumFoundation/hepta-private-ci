@@ -1,0 +1,13 @@
+{
+  "schema": "budget-archive-first-attempt-tool-receipt-v1",
+  "scientific_execution_repeated": false,
+  "operation": "Archive complete existing CASES, then verify concatenation; archive written before verification typo",
+  "actual_exec_receipt": {
+    "chunk_id": "3de596",
+    "wall_time_seconds": 0.522519563,
+    "exit_code": 1,
+    "original_token_count": 42,
+    "output": "Traceback (most recent call last):\n  File \"<stdin>\", line 15, in <module>\n  File \"<stdin>\", line 15, in <genexpr>\nTypeError: 'PosixPath' object is not subscriptable\n"
+  },
+  "followup": "Existing gzip and all five existing parts were read only, concatenated, decompressed and compared byte for byte; COMPRESSION_RECEIPT.json records successful follow-up."
+}

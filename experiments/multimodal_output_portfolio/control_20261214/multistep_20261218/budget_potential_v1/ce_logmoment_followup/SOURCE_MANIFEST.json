@@ -1,0 +1,155 @@
+{
+  "schema": "direct-ce-logmoment-source-review-v1",
+  "base_path": "experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/budget_potential_v1/ce_logmoment_followup",
+  "science_files": [
+    {
+      "path": "direct_ce.py",
+      "bytes": 4457,
+      "lines": 121,
+      "sha256": "e20a4e461c05ecd35b68e1df7342d577d1f23f32f1c763675f62cc5dd2a90fcc",
+      "git_blob": "e5ff3acc91454c0ea37c5d08254863c16b1535b5"
+    },
+    {
+      "path": "known_profiles.py",
+      "bytes": 4518,
+      "lines": 107,
+      "sha256": "25102820a492e90ee58d975cb64ab4fc0ddb50251f808956dd5fc96bbdad314f",
+      "git_blob": "c4dc466ea803dd39137ef1db11b930508b67fa6e"
+    },
+    {
+      "path": "verify_profiles.py",
+      "bytes": 5087,
+      "lines": 89,
+      "sha256": "eee4fa48f8e748c7ad354da424e31ab6882d1b9e0a89f7d78309d872b3728e45",
+      "git_blob": "079227b5823616b7ba5a1429a893e7aef33cd1e8"
+    },
+    {
+      "path": "scalar_reference.py",
+      "bytes": 1316,
+      "lines": 35,
+      "sha256": "7fe4b2af26328a450b09825ecf332d530e02da6f0b42fc12da60d7780091947a",
+      "git_blob": "82a2f640cb2c826acb8d7e33baaafd7eb592bb51"
+    },
+    {
+      "path": "edge_comparisons.py",
+      "bytes": 5977,
+      "lines": 113,
+      "sha256": "14a228a5761b3913dd7cf9a95ab10db32ad53b4cf54904c47c39af019b5a0683",
+      "git_blob": "a87b532a352b75010de1da61948a87cc60f44a3a"
+    },
+    {
+      "path": "physical_edges.py",
+      "bytes": 3377,
+      "lines": 71,
+      "sha256": "7c0a6ab37ae4c324762f6e8897761fdfe89fc0206fed323c5c39b9fba69c1f62",
+      "git_blob": "34ec6894df7e1c02432a4c0c7a38217c13729c52"
+    },
+    {
+      "path": "verify.py",
+      "bytes": 7066,
+      "lines": 141,
+      "sha256": "5f5bf011f25fbb80eae5e200e7599440aae01e67d37712046669c7dd73cbca66",
+      "git_blob": "eab73ef5e143b2e5c9682e5a6c5a879d3413f994"
+    },
+    {
+      "path": "DERIVATION_ZH.md",
+      "bytes": 13028,
+      "lines": 176,
+      "sha256": "6c818f8f6d5740de9161ce854492b0e5792c03046ceb29585b5f29faef722402",
+      "git_blob": "5456e82aa93244a078c2cf6f6253ac7d7290d82a"
+    },
+    {
+      "path": "METHOD_ZH.md",
+      "bytes": 6054,
+      "lines": 64,
+      "sha256": "04ff6f42a63089b3efae1522a747e1e18bea16cf6834f78441ad89c087905bcb",
+      "git_blob": "01d02078e768fa53e60efdc16b0822c3eae0cbd6"
+    }
+  ],
+  "dependencies": [
+    {
+      "path": "../case_laws.py",
+      "bytes": 4357,
+      "lines": 102,
+      "sha256": "9eb19d2c136e1b98e306b8e8908d31801dc721f2a8d61c09bc7eeda296992f14",
+      "git_blob": "816f7c9901dff542d9129ab5eb3f3e3d17a05784"
+    },
+    {
+      "path": "../path_reference.py",
+      "bytes": 4180,
+      "lines": 88,
+      "sha256": "5c346d3e9202cb536724bbb75d2c5a89bc09586124e848e5f21a2f321f8e7b4d",
+      "git_blob": "c02dec72f3c9e3ec3b6302e89650ca6b60a73f18"
+    }
+  ],
+  "dependency_commit": "a9629157a68ac36a921380ed2c1b3925b4795c02",
+  "protocol": {
+    "path": "PROTOCOL.json",
+    "bytes": 5437,
+    "lines": 170,
+    "sha256": "482a63e46b53fe3a3660971c809698535d64ebfefc0f357408535c509f47bcac",
+    "git_blob": "231d84fb8b3fcf9029fe976d81bd6fb5aeccdaaf"
+  },
+  "wrapper": {
+    "path": "RUN_ONCE.py",
+    "bytes": 5969,
+    "lines": 119,
+    "sha256": "5e5985f453ef2205537a0359432bf30ae7f0111caadc911f09fb5b8cefdacd4c",
+    "git_blob": "6327e698105920b17ef7a5f4aafe55d53ef522b1",
+    "execution_namespace_absent": true,
+    "results_namespace_absent": true
+  },
+  "static_only": {
+    "ast_parsed": true,
+    "science_imports": false,
+    "numerical_run": false,
+    "model_or_fit_run": false,
+    "execution_namespace_absent": true,
+    "results_namespace_absent": true
+  },
+  "prospective_counts": {
+    "records": 872,
+    "numerical_comparisons": 3226,
+    "boolean_predicates": 1788,
+    "full_paths": 2176
+  },
+  "stages": [
+    {
+      "stage": 1,
+      "files": [
+        "direct_ce.py",
+        "known_profiles.py",
+        "scalar_reference.py",
+        "edge_comparisons.py"
+      ],
+      "lines": 376
+    },
+    {
+      "stage": 2,
+      "files": [
+        "verify_profiles.py",
+        "physical_edges.py",
+        "verify.py"
+      ],
+      "lines": 301
+    },
+    {
+      "stage": 3,
+      "files": [
+        "DERIVATION_ZH.md",
+        "METHOD_ZH.md",
+        "PROTOCOL.json"
+      ],
+      "lines": 410
+    },
+    {
+      "stage": 4,
+      "files": [
+        "RUN_ONCE.py",
+        "SOURCE_MANIFEST.json"
+      ],
+      "note": "wrapper and readback contract; no execution until root freeze plus authorization"
+    }
+  ],
+  "resource_policy": "Normal qualified Colab priority; exact-runtime primary wrapper is a prospective fallback requiring root authorization, no cloud or science dispatch by this preparation."
+}
