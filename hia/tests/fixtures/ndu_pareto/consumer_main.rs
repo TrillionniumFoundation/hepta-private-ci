@@ -6,6 +6,9 @@ mod fixed;
 mod model;
 #[cfg(feature = "hia-native")]
 mod pareto_native;
+#[cfg(feature = "hia-native")]
+mod scalarization_native;
+#[cfg(not(feature = "hia-native"))]
 mod scoring;
 
 pub use error::NduError;
