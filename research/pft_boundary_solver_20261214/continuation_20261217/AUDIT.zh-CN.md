@@ -8,7 +8,7 @@
 
 本轮新增精确LDL构造器、有限高度证明、确定性CRT核验器、typed moment入口及ridge/PSD-sum桥接，解决旧小整数变换族不能覆盖全部合法Gram的问题。原G、RHS、prior、lambda和ridge核心保持。推导见[INVERSE_FIELD_DERIVATION.zh-CN.md](INVERSE_FIELD_DERIVATION.zh-CN.md)。
 
-ROG已实际编译执行独立算术核心，8/8通过。完整crate、实际example和真实激活集成按各自回执验收，不用核心测试替代。
+ROG原独立算术核心8/8通过之外，现已完成固定源码的Mac原生整体验证：372个crate测试、10个显式example测试，以及原11个和新13个输入全部通过。测试后的唯一div_ceil等价改动经过单独审阅；原helper的source-review-required原件保留。详见[完整原生验证](native_qualification/full_native_gate/README.md)。
 
 ## 仓库范围和实际前沿
 
@@ -42,6 +42,22 @@ PFT最新稿位于revision/pft-jmlr-adaptive-20261214-3d9c，默认分支主要�
 - 原R18完整成本比较未提供稳定优势。baseline/new小于1意味着新方案更慢，不能反着解释。
 - 当前PFT稿已有Pythia-14M、70M及GPT-2全backbone实验。32步native扩展在64条tape胜35条，低于40条预设门槛；四个分离文本的记忆选择比较中，选择成本均超过fit收益。这些是原研究结果，不是本轮重跑。
 - NDU的336个配对完整成本比较没有稳定速度优势；32个机制案例中的8/8拟合结果仍需面对更快的普通强基线，不能把机制成立直接写成完整训练成立。
+
+## 端点直接选择参数场：新的可解模型
+
+已经给出三类条件性正向结果，并提供实现与实际验证。这里的参数场由明确的动力学和能量目标选择；PMP伴随变量、PFT效用Y及噪声敏感度Z各自保留定义。
+
+对连续齐次块 h'=A(t)h，最小化 J=1/2∫||A(t)||²_F dt。非零端点x,y、维数至少2时，令 L=log(||y||/||x||)、α为端点方向夹角，则最小能量为 (L²+α²)/(2T)。沿最短球面弧转动单位方向u(t)，取半径r(t)=||x||exp(Lt/T)，以及 A(t)=[(L/T)u(t)+(α/T)v(t)]u(t)ᵀ，即得到一个rank-one最优权重场。其完整基本解也已推出，可检查这个控制对其他初态的作用。零/非零转换、标量符号和反向端点的特殊情形单独处理。
+
+对 h'=a(t)h+b(t) 的单个标量端点，z=asinh(h)使最优问题变成常速直线。令 v=(asinh(y)−asinh(x))/T，则 h=sinh(z0+vt)，a=v tanh(z0+vt)，b=v sech(z0+vt)，能量为 (asinh(y)−asinh(x))²/(2T)。
+
+共享标量端点要求所有yi=Mxi+c，M>0；两个不同xi即可固定M,c，其余端点必须相容。全部状态共享同一个a,b时，其最小能量为 D²/(2T)，其中 D=2asinh(sqrt((M−1)²+c²)/(2sqrt(M)))。它一般不同于分别求解单个端点再拼接。对可信同坐标行，5个精确矩加样本数可以直接解出共享M,c并检验零残差；6项原测试包含128行、4分片、24顺序与有理参数网格。
+
+进一步，对共享矩阵控制 H'=AH、H(0)=X、H(T)=Y，存在有限L²时间变化控制，当且仅当 kerX=kerY，且当rankX达到状态维数时唯一端点映射的行列式为正。低秩时可在未约束补空间调整取向。充分统计量 S=XXᵀ、B=YXᵀ、e=||Y||²_F 可精确合并：ε=e−tr(BS†Bᵀ)必须为零，rankB=rankS，满秩时det(BS†)>0。只传S/B而省掉e会丢失端点相容性信息；局部可达也可能合并后不可达。
+
+[完整端点与共享控制证明](endpoint_control/SHARED_ENDPOINT_CONTROL_PROOF.zh-CN.md)、[最小能量独立审阅](endpoint_control/ENDPOINT_MINIMUM_ENERGY_REVIEW.zh-CN.md)与[共享矩阵可达性实现](endpoint_control/shared_homogeneous/SHARED_MOMENT_REFERENCE.zh-CN.md)给出全部条件、证明和反例。精确Fraction实现实际12项全过，含6,561组2×2端点穷举和72种四维分片合并；每个接受映射都对原始行验证。一般多端点矩阵的全局最小能量仍没有闭式解，现有极分解构造是可行上界，未宣称一般最优。
+
+V1浮点实现已发现强收缩相消、极端时长中间溢出与正有理系数下溢误分类；反例原样保存。V2采用正项log-sinh比、精确二进制浮点对应Fraction的控制偏移、指数分离乘除和显式数值范围错误。Mac Python3.14.3/NumPy2.4.2实际通过39项测试（原23+新16），7份源码前后摘要不变；保留64eps角度近共线约定，尚不承诺所有实数输入的准确求值。[V2完整修复与实际回执](endpoint_control/numeric_v2/NUMERICAL_REPAIR_V2.md)保留原控制的动力学、PMP、能量扰动和独立RK4检查。此处尚无新的LLM训练质量结果。
 
 ## 新增PSD结果
 
@@ -98,26 +114,56 @@ NDU当前状态来源：[CURRENT_PROGRESS_ZH.md](https://github.com/Trillionnium
 
 首次因共享盘满而截断width64 JSON。重算后，前四完整文件逐字节相同，旧width64恰为完整文件前缀。这是确定性重算，不增加独立样本。旧字段maximum_observed_exact_bits实际记录化简词位宽，不是所有内部临时乘积的硬内存界。
 
-新witness增加通信，重建器列出i64 rows、i128 G/RHS、规范C/D limbs、共同ID和JSON字节。不能漏掉witness后声称省通信。接收方将来从G自行构造C/D可以交换通信与CPU成本，但当前协议未实施，不预先计入收益。共享环境离线后新增可重建诊断明确标记为新回执，不冒用先前输入manifest摘要。
+原witness路线的计量包含i64 rows、i128 G/RHS、规范C/D limbs、共同ID和JSON字节。它的大证明成本仍然保留。后续已实现一个独立charpoly profile：接收端从原G计算完整特征多项式并作有界CRT重建，不发送C/D。其数学、原生验证与配对成本见下节；它没有追溯改变旧协议的失败结果。共享环境离线后重建的诊断标记为新回执，不冒用先前输入manifest摘要。
 
 固定244行下，width32的矩加证明数值体积为原行的1.472398倍，width64为4.732393倍。width64仅C/D规范表示便占531,806字节，完整shard JSON为1,612,064字节，相对rows JSON的161,582字节约9.98倍。当前大证明协议没有在这些宽度上实现通信节省。报告中的样本临界数仅固定本次证明大小估算，换数据量必须重算。完整[通信计量](native_qualification/fixtures/COST_REVIEW.zh-CN.md)与11个原生输入一起归档。
+
+## 不发送C/D的确定性PSD入口及实际成本
+
+新profile从原始对称整数G计算 det(tI+G)。对实对称G，该多项式的全部系数非负当且仅当G为PSD。分模Hessenberg递推和完整系数CRT重建均确定性执行；维数d≤65、元素幅度≤2^70下，严格系数界B≤4843，最多162个大于2^30的固定素数及160个u32词足够。详见[证明与源码](proofless_psd/PROOFLESS_PSD.zh-CN.md)。
+
+typed moment、PSD-sum和ridge入口已接通，原G/RHS/prior/λ及ridge核心保持；新profile拒绝任何C/D witness字段，包括null。完整原生验证在原11个和新13个输入上核验同一个二进制、相同候选与独立行oracle。PSD准入完整性不意味着所有合法矩都必然通过后续独立的i128 ridge预算。
+
+在固定244行、width64的本次规范序列化中，旧完整shard JSON为1,612,064字节，新profile为98,534字节；后者包含末尾换行，原估算98,533字节未计换行。原rows JSON为161,582字节。新协议不发送原531,806字节C/D；这些是冻结文件大小，实际网络、重试和验证成本仍需另测。
+
+同一Rust release二进制、相同五个归档Gram、每种算法三次交替核心调用的结果如下。解析、编码与I/O不计入核心时间。
+
+| feature宽度 / Gram维数 | 原C/D核验中位数(秒) | 新charpoly中位数(秒) | 原/新 |
+|---:|---:|---:|---:|
+| 1 / 2 | 0.000000667 | 0.000011583 | 0.0576 |
+| 4 / 5 | 0.000005000 | 0.000050833 | 0.0984 |
+| 16 / 17 | 0.000358625 | 0.000565584 | 0.6341 |
+| 32 / 33 | 0.004911833 | 0.003358458 | 1.4625 |
+| 64 / 65 | 0.080223125 | 0.031567500 | 2.5413 |
+
+前3个小规模新核更慢；大规模核心在本次配对中更快。debug完整example进程width64单次却是旧0.6509755秒、新0.774152833秒，不能从核心比值外推完整入口或训练加速。[实际配对原件与95项独立读回](native_qualification/native_pair/README.zh-CN.md)和[完整原生门](native_qualification/full_native_gate/README.md)分别说明测量范围。
+
+原LDL构造器还新增保持相同C/D输出的Bareiss实现：旧Fraction与新实现的归档65维三次配对中位数为4.292656545与0.890208058秒，约4.82倍；它只减少构造CPU成本，没有减少原证明字节。构造器8项测试及另一proofless Python参考9项测试各自记录；15,625小矩穷举和5个归档Gram不当作训练样本。
+
+## 参数场与Cell/HIA的离散执行连接
+
+已补出[离散误差桥接证明](endpoint_control/CELL_HIA_DISCRETE_BRIDGE_PROOF.zh-CN.md)：齐次rank-one场的冻结指数是 I+Δexprel(aΔ)wuᵀ；共享affine场也有闭式单步。两者均有完整基本解，可直接编译F(t_{j+1})F(t_j)^{-1}，在精确实数意义下消除格点冻结误差。若保留midpoint统一ABI，则已证明operator误差上界 e^{vT}LT²/(4N)，以及光滑条件下 e^{vT}(M₂/24+vL/6)T³/N²。
+
+这些离散界必须再加系数误差、初态量化及逐步执行误差。已核读CellHead源码采用整行i128 MAC后向零除以Q24，因此每个成功输出行执行误差严格小于2^-24；最近值系数生成器的半LSB界不能拿来替代这个kernel界。feature、参数和输出±8，uncertainty非负；action上限16与训练feature上限64也不能混称。两个已证明反例说明端点合法不保证齐次最优轨迹中间不越界，增加N也不保证固定Q24精度更准。
+
+[HIA整数核验备忘](native_qualification/HIA_U64_VERIFIER_DERIVATION.md)还给出用bounded u64替代大整数乘加中间值的模运算路线。该备忘及离散桥都是推导与固定源码语义审阅；新的HIA lowering、状态回写循环、多Cell执行图与性能尚未实际完成。
 
 ## 计算资源与执行
 
 ROG rustc1.100.0实际编译，数学核8/8通过。首次额外-D warnings在独立harness因append_canonical未使用而退出；集成digest会调用它。正常rustc --test使用同一源通过，两个记录均保留。
 
-已优先实查hepta-runtime的云资源：三组Kaggle为HTTP_ERROR，三组Colab为AUTH_KEYRING_LOCKED，没有写成成功申请或训练。旧PFT-25不确定请求、PFT-18缺失原source artifact继续按原身份核实，没有新run冒充旧run。
+已优先实查hepta-runtime的云资源：三组Kaggle为HTTP_ERROR，三组Colab为AUTH_KEYRING_LOCKED，没有写成成功申请或训练。旧PFT-25与PFT-18已再次按原provider/request身份inspect：PFT-25仍为RECONCILIATION_REQUIRED、submit unknown及HTTP_ERROR；PFT-18为REMOTE_TERMINAL、provider succeeded，但原source artifact仍未找回。详见[原身份重查原件](recovery/ORIGINAL_CLOUD_REINSPECTION_20261217.json)。
 
 共享环境从reconnecting变为offline；源在此前逐段推送，新的重建/验收脚本通过GitHub接口继续保存。ROG借用旧Git对象遇missing blob后，改为隔离空仓抓固定源；未知启动回执保持原job身份。另探查健康的Mac/pocket4执行条件。
 
-完整crate的just test、实际example、五正六负输入和fix/fmt结果单列；上述核心测试不代替这些门。GitHub研究分支仅push不自动触发CI，是既有workflow配置；现有手动converged-learning工作流保留既有门，并准备显式opt-in的五正六负原生输入验证，以复用同一次包编译；当前是否完成以真实运行回执为准。Mac指定文件just fmt已实际通过，完整checkout下载超时亦保留。
+完整Mac原生验证的372+10测试和24个输入已完成，且just fix/just fmt退出0。首次source closure遗漏自动target根、随后include_str fixture缺失，都通过恢复同commit原文件解决；失败原件保留。GitHub研究分支push不会自动触发现有CI；原workflow请求50219079542在本次读回时仍queued，后来charpoly派发HTTP403另行留档，Mac通过不能写成GitHub工作流通过。详见[原始拒绝与恢复记录](native_qualification/CI_REJECTION_AND_SOURCE_CLOSURE_RECOVERY.json)。
 
 
 ## 原任务的剩余义务
 
 | 原义务 | 当前状态 | 需要的闭合证据 |
 |---|---|---|
-| PFT-26 自动变换/一般有限PSD | 数学、源码和独立原生核已推进 | 完整crate与真实输入集成；有界行可实现性和来源另列 |
+| PFT-26 自动变换/一般有限PSD | 原witness及新charpoly的有限profile数学、源码、完整原生门均已验证 | 有界整数行真实性、来源、任务收益与采用仍是独立义务 |
 | PFT-13 新任务模型收益 | 开放 | 未见任务、等信息强基线、实际新forward及保护指标 |
 | PFT-14 同质量去中心化完整成本 | 开放 | 真实物理分片、通信/验算/重试/采用成本，质量匹配后优于基线 |
 | PFT-15 owner采用/版本一致性 | 开放 | 实际写入、活跃版本校验、旧版本拒绝和回滚 |
