@@ -432,3 +432,6 @@ mod calculator_entry_tests;
 
 #[path = "cognitive_checkpoint_fenced_sender_tests.rs"]
 mod fenced_sender_tests;
+
+#[path = "cognitive_checkpoint_replay_control_tests.rs"]
+mod replay_control_tests;
