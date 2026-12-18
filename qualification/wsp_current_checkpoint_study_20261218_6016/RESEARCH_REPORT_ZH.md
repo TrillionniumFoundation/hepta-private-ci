@@ -118,6 +118,12 @@ GRPO 比较仅代表其单一编辑代理、50 次 forward 预算和固定训练
 
 编辑程序 220.6127 秒，10 次静态 forward、15,195 序列；九臂评估 265.803 秒，72 次 forward、32,112 序列。没有目标梯度训练，不等于无样本或无 forward。
 
+### 4.1 最新标准库的真实 checkpoint 接入
+
+另外直接执行 12 月 14 日标准库论文原仓 [Exorust/wsp-toolkit@ca2afba7](https://github.com/Exorust/wsp-toolkit/tree/ca2afba7a241038b22952af3921e6131fb4e285f) 的 inspect/check-patch 两条 CLI。实际 BP4 与拒绝 Q147 的 NPZ 转换逐词相等，F32 delta 加回后也逐词重建原候选。原工具识别 98 非零修改、比例 2.26642%、W2 delta 数值秩 2。工作流程 5.036 秒、监督 6.219 秒，0 新候选、solver、forward、backward 或价值计算；这只是原工具的实际接口复核，不是论文 222 次代理运行的复现。
+
+固定本次诊断预算 1%/rank1 后，两个 budget 字段都为 false，但原工具的 ok 仍为 true。源码显示 ok 仅表示 finite/shape/非零；Hepta 接入时应独立检查声明的预算、实际行为与 NDU。不能把单一诊断字段当作采用门。该诊断预算没有更改原 Q147 实验协议，原四根退化拒绝仍保持。详见 qualification/wsp_toolkit_checkpoint_preflight_20261218_601614。
+
 ## 五、七个模块的真实修复边界
 
 | 模块 | 已定位的证据 | 权重编辑的边界 |
@@ -274,6 +280,7 @@ flowchart TD
 ## 十二、复核入口
 
 - qualification/wsp_weightcode_scan_20261218_6016：官方程序、九臂结果与成本。
+- qualification/wsp_toolkit_checkpoint_preflight_20261218_601614：最新标准库原 CLI 的真实 checkpoint 静态复核。
 - qualification/wsp_pocket4_weight_diagnosis_20261218_6016：实际适配器分析、保存统计、有效 BA、安装源码绑定。
 - qualification/wsp_saved_first_divergence_application_20261218_601614：161 世界归因和单步反事实。
 - qualification/wsp_matched161_fresh128_recovery_20261218_6016：原挑战恢复及 102 项聚合核对。
