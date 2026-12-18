@@ -7,6 +7,7 @@ use std::fs::OpenOptions;
 use std::path::Path;
 use std::sync::Arc;
 
+use codex_hepta_fleet::AgentLifecycle;
 use codex_hepta_learning_ledger::ActivatedLearningTrustV1;
 use codex_hepta_learning_ledger::DurableLedger;
 use codex_hepta_learning_ledger::LedgerRecovery;
@@ -154,7 +155,21 @@ pub(super) async fn cold_reopen(
         digest("retrieval-ledger-distinct-from-learning"),
         activated_trust(),
     )));
-    let generation = identity.spawn_generation;
+    let mut lifecycle = registry
+        .load_agent(&identity.agent_id)
+        .expect("original registered consumer")
+        .lifecycle;
+    assert_eq!(lifecycle.lifecycle, AgentLifecycle::Running);
+    for requested in [
+        AgentLifecycle::Draining,
+        AgentLifecycle::Stopped,
+        AgentLifecycle::Starting,
+    ] {
+        lifecycle = registry
+            .compare_and_transition(&identity.agent_id, lifecycle.generation, requested)
+            .expect("supervisor-owned durable restart transition");
+    }
+    let generation = lifecycle.generation;
     let host = Arc::new(
         AgentdIntuitionPolicyHostV1::new_product(
             identity.agent_id.clone(),
@@ -200,7 +215,7 @@ pub(super) async fn cold_reopen(
     )
     .expect("fresh actor, not a restored candidate or model");
     let mut config = AgentdConfig::load(
-        root.path().canonicalize().expect("root").join("fleet"),
+        identity.fleet_root.clone(),
         identity.agent_id.clone(),
         generation,
         identity.layout.home_root().to_path_buf(),
@@ -213,6 +228,7 @@ pub(super) async fn cold_reopen(
     .expect("product host")
     .with_shared_terminal_runtime(bootstrap)
     .expect("same fresh owner");
+    let identity = config.identity().clone();
     let owner = config
         .take_shared_terminal_runtime()
         .expect("single transfer");
@@ -244,9 +260,12 @@ pub(super) async fn cold_reopen(
     state
         .mark_app_server_ready()
         .expect("fixture readiness notification");
+    registry
+        .compare_and_transition(&identity.agent_id, generation, AgentLifecycle::Running)
+        .expect("restarted consumer is running");
     state
         .refresh_generation()
-        .expect("same current Fleet generation");
+        .expect("new current Fleet generation");
     let restored = RetrievalCapture {
         capture: Capture {
             fixture: Fixture {
