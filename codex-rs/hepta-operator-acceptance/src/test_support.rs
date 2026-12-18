@@ -1,3 +1,6 @@
+#[cfg(unix)]
+use std::os::unix::fs::PermissionsExt;
+
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD;
 use base64::engine::general_purpose::STANDARD_NO_PAD;
@@ -6,18 +9,45 @@ use ed25519_dalek::SigningKey;
 use sha2::Digest as _;
 use sha2::Sha256;
 use sha2::Sha512;
-#[cfg(unix)]
-use std::os::unix::fs::PermissionsExt;
-
 use tempfile::TempDir;
 
-pub(crate) fn private_tempdir(label: &str) -> TempDir {
+pub(crate) struct PrivateTempDir {
+    _temporary: TempDir,
+    path: std::path::PathBuf,
+}
+
+impl PrivateTempDir {
+    pub(crate) fn path(&self) -> &std::path::Path {
+        &self.path
+    }
+}
+
+pub(crate) fn private_tempdir(label: &str) -> PrivateTempDir {
     let temporary = tempfile::tempdir().unwrap_or_else(|error| panic!("{label}: {error}"));
     #[cfg(unix)]
     std::fs::set_permissions(temporary.path(), std::fs::Permissions::from_mode(0o700))
         .unwrap_or_else(|error| panic!("secure {label}: {error}"));
-    temporary
+    #[cfg(not(windows))]
+    let path = temporary.path().to_path_buf();
+    #[cfg(windows)]
+    let path = {
+        // Only create a new fixture leaf. Never harden tempfile's existing ACL.
+        let path = temporary.path().join("private");
+        assert!(!path.exists());
+        let directory = codex_utils_path::create_private_state_directory(&path)
+            .unwrap_or_else(|error| panic!("create private {label}: {error}"));
+        codex_utils_path::private_state_snapshot(&directory).expect("private fixture parent");
+        path
+    };
+    PrivateTempDir {
+        _temporary: temporary,
+        path,
+    }
 }
+
+#[cfg(windows)]
+#[path = "windows_custody_test_support.rs"]
+pub(crate) mod windows_custody;
 
 // This module is compiled only for tests. These ephemeral fixture keys are never
 // operator keys and never mint deployment authority. Frozen OpenSSH-produced

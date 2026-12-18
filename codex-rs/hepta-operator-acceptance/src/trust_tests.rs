@@ -1,11 +1,12 @@
+#[cfg(not(windows))]
 use std::fs::OpenOptions;
 use std::io::Write;
 use std::path::Path;
 use std::path::PathBuf;
 
+use crate::test_support::PrivateTempDir;
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD;
-use tempfile::TempDir;
 
 use super::SSHSIG_NAMESPACE;
 use super::TRUST_POLICY_SCHEMA;
@@ -144,7 +145,7 @@ fn weak_ed25519_public_key_is_rejected_before_openssh() {
 }
 
 struct TrustFixture {
-    _temporary: TempDir,
+    _temporary: PrivateTempDir,
     allowed_signers: PathBuf,
     key: TestSshKey,
     policy: PathBuf,
@@ -235,13 +236,24 @@ fn ssh_string(bytes: &[u8]) -> Vec<u8> {
 }
 
 fn write_private(path: &Path, bytes: &[u8]) {
+    #[cfg(windows)]
+    let mut file = {
+        let parent =
+            codex_utils_path::open_existing_private_state_directory(path.parent().unwrap())
+                .expect("open private fixture parent");
+        codex_utils_path::create_private_recovery_copy(&parent, path.file_name().unwrap())
+            .expect("create new private fixture")
+    };
+    #[cfg(not(windows))]
     let mut options = OpenOptions::new();
+    #[cfg(not(windows))]
     options.create_new(true).write(true);
     #[cfg(unix)]
     {
         use std::os::unix::fs::OpenOptionsExt;
         options.mode(0o600);
     }
+    #[cfg(not(windows))]
     let mut file = options.open(path).expect("create private test file");
     file.write_all(bytes).expect("write private test file");
 }

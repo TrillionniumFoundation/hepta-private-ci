@@ -552,3 +552,123 @@ mod materialize_tests;
 
 #[path = "sqlite_recovery_windows_content_tests.rs"]
 mod content_tests;
+
+#[test]
+fn retained_windows_attributes_are_part_of_inspection_identity() -> anyhow::Result<()> {
+    let fixture = Fixture::new()?;
+    let guard = fixture
+        .sqlite
+        .bind_existing_recovery_database(&fixture.path)?;
+    let original = std::fs::metadata(&fixture.path)?.permissions();
+    let mut changed = original.clone();
+    changed.set_readonly(true);
+    std::fs::set_permissions(&fixture.path, changed)?;
+    let observed_readonly = std::fs::metadata(&fixture.path)?.permissions().readonly();
+    let rejected = guard.verify_inspection_unchanged() == Err(SqliteRecoveryError::Indeterminate);
+    // Restore this owned fixture before either assertion, without treating the
+    // reversion as the observation made by the production guard.
+    std::fs::set_permissions(&fixture.path, original)?;
+    assert!(observed_readonly);
+    assert!(
+        rejected,
+        "retaining a handle does not excuse attribute drift"
+    );
+    Ok(())
+}
+
+#[test]
+fn retained_windows_missing_inputs_are_not_created() -> anyhow::Result<()> {
+    let fixture = Fixture::new()?;
+    std::fs::remove_file(&fixture.path)?;
+    assert!(matches!(
+        fixture
+            .sqlite
+            .bind_existing_recovery_database(&fixture.path),
+        Err(SqliteRecoveryError::Indeterminate)
+    ));
+    assert!(!fixture.path.try_exists()?);
+    std::fs::write(&fixture.path, b"original database bytes")?;
+    let guard = fixture
+        .sqlite
+        .bind_existing_recovery_database(&fixture.path)?;
+    guard.verify_inspection_unchanged()?;
+    let absent = fixture.home.join("missing");
+    let wrong = super::super::SqliteConfig::new_for_testing(absent.as_path().abs());
+    assert!(matches!(
+        wrong.bind_existing_recovery_database(&absent.join("source.sqlite3")),
+        Err(SqliteRecoveryError::Indeterminate)
+    ));
+    assert!(!absent.try_exists()?);
+    Ok(())
+}
+
+#[test]
+fn retained_windows_materialization_preflights_names_and_source_bound() -> anyhow::Result<()> {
+    let fixture = Fixture::bundle()?;
+    let original = std::fs::read(&fixture.path)?;
+    let guard = fixture
+        .sqlite
+        .bind_existing_recovery_database(&fixture.path)?;
+    for source in fixture.paths() {
+        assert_eq!(
+            fixture
+                .sqlite
+                .materialize_identity_bound_recovery_copy(&guard, &source),
+            Err(SqliteRecoveryError::Indeterminate)
+        );
+    }
+    assert_eq!(std::fs::read(&fixture.path)?, original);
+    drop(guard);
+
+    let occupied = fixture.home.join("occupied.sqlite3");
+    std::fs::write(&occupied, b"pre-existing database")?;
+    let guard = fixture
+        .sqlite
+        .bind_existing_recovery_database(&fixture.path)?;
+    assert!(
+        fixture
+            .sqlite
+            .materialize_identity_bound_recovery_copy(&guard, &occupied)
+            .is_err()
+    );
+    assert_eq!(std::fs::read(&occupied)?, b"pre-existing database");
+    drop(guard);
+
+    let partial = fixture.home.join("partial.sqlite3");
+    let occupied_wal = super::super::sqlite_sidecar_path(&partial, "-wal");
+    std::fs::write(&occupied_wal, b"pre-existing destination")?;
+    let guard = fixture
+        .sqlite
+        .bind_existing_recovery_database(&fixture.path)?;
+    assert!(
+        fixture
+            .sqlite
+            .materialize_identity_bound_recovery_copy(&guard, &partial)
+            .is_err()
+    );
+    // The current owner checks every destination name before creating any file.
+    // This does not claim cleanup after a later write or verification failure.
+    assert!(!partial.try_exists()?);
+    assert!(!super::super::sqlite_sidecar_path(&partial, "-journal").try_exists()?);
+    assert!(!super::super::sqlite_sidecar_path(&partial, "-shm").try_exists()?);
+    assert_eq!(std::fs::read(&occupied_wal)?, b"pre-existing destination");
+    assert_eq!(std::fs::read(&fixture.path)?, original);
+    drop(guard);
+
+    std::fs::OpenOptions::new()
+        .write(true)
+        .open(&fixture.path)?
+        .set_len(128 * 1024 * 1024 + 1)?;
+    let oversized = fixture
+        .sqlite
+        .bind_existing_recovery_database(&fixture.path)?;
+    let never_created = fixture.home.join("oversized.sqlite3");
+    assert_eq!(
+        fixture
+            .sqlite
+            .materialize_identity_bound_recovery_copy(&oversized, &never_created),
+        Err(SqliteRecoveryError::Unavailable)
+    );
+    assert!(!never_created.try_exists()?);
+    Ok(())
+}

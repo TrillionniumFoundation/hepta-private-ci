@@ -1,41 +1,108 @@
-# Operator acceptance
+# Operator acceptance: native SSHSIG verification
 
-Operator acceptance consumes a separately supplied trust policy, allowed-signer
-record, and detached OpenSSH SSHSIG. The verification profile is one externally
-pinned raw Ed25519 key. It does not discover or enroll keys, sign operator
-statements, or infer revocation status from a signature.
+## Ownership and trust
 
-## Signature verification
+`trust::TrustAnchor::verify_bytes` and `g5_trust::assess_signature` share
+`sshsig::verify_ed25519`. This is a verifier for the existing externally pinned
+single raw-Ed25519 profile, not a new authority issuer or a general SSH trust
+store. Existing policy digests, principal selection, revocation, validity
+windows, nonce consumption and durable receipt checks remain with their owners.
 
-The verifier checks a bounded SSHSIG envelope directly with the crate's existing
-Ed25519 and SHA dependencies. It accepts the existing namespace
-`hepta-vnext-operator-acceptance-v1`, the SHA-256 and SHA-512 payload hash
-algorithms, and the OpenSSH supported-version rule. The signature key's SHA-256
-fingerprint must match the already loaded private allowed-signer record and the
-validated binding. Unsupported algorithms, malformed nested fields, weak keys,
-invalid signatures, and oversized envelopes are rejected.
+Both callers retain the privately loaded `allowed_signers` bytes. Verification
+rederives the selected principal's key fingerprint from those bytes and rejects
+any disagreement with the reported binding. Mutable receipt metadata therefore
+cannot replace the pinned signing key or relabel its principal. An embedded
+public key or a successfully self-signed packet cannot establish its own trust.
 
-The caller continues to enforce the exact principal, trust-policy digest,
-policy scope, validity window, and revocation conditions. The allowed-signer
-record is rechecked against the binding before verification. This prevents
-mutable receipt metadata from substituting a verification authority.
+## Wire profile and resource bounds
 
-This backend does not launch `ssh-keygen` or depend on inherited Unix file
-descriptors. The caller's existing filesystem admission, locking, publication,
-and recovery behavior is unchanged. Signature verification does not grant
-release, unfreeze, or deployment authority. In particular, G5 retains its
-`SIGNATURE_VERIFIED_NO_AUTHORITY` assessment and externally assigned revocation
-responsibility.
+The implementation follows OpenSSH's `PROTOCOL.sshsig` and
+`sshsig_wrap_verify`, with the existing LF-delimited armor envelope and a
+4 KiB packet limit. Persisted base64 input is bounded before decoding; decoded
+armor is still checked against the packet limit. Every binary string length is
+checked against the remaining input, including nested public-key and signature
+records. Trailing binary data, unsupported algorithms and weak Ed25519 keys are
+rejected. Verification uses `ed25519-dalek::VerifyingKey::verify_strict`.
 
-## Controls
+The namespace must match the caller's nonempty namespace exactly. Message
+hashing supports SHA-256 and SHA-512. The statement is hashed without copying it
+into the signed packet; its input bound remains the calling owner's obligation.
+The private profile accepts only raw Ed25519 keys, not certificates, RSA keys,
+multiple signers or `allowed_signers` options.
 
-The signature tests include frozen signatures produced independently by
-OpenSSH, both supported payload hashes, external-key and namespace mismatch,
-malformed and truncated envelopes, trailing fields, weak keys, and malformed
-Ed25519 signatures. Product trust controls retain the policy, principal,
-revocation, and no-authority checks. Ephemeral signing keys used by unit-test
-fixtures are test data; operator private keys are not included.
+For compatibility, the version check retains OpenSSH's acceptance of versions
+zero and one and rejection of higher versions. OpenSSH currently ignores the
+wire reserved field and verifies an empty reserved string. The native verifier
+preserves that behavior: reserved bytes must never be interpreted as signed
+policy, tags, authority or release permission.
 
-The ordinary package test target is `codex-hepta-operator-acceptance`. Its
-current default features and dependency manifests are unchanged by this
-signature-backend update.
+The original armored signature digest and base64 representation are retained in
+receipts; verification does not rewrite previously stored signature identity.
+No subprocess, inherited descriptor or temporary verification file is required.
+
+## Verification and platform limits
+
+From the repository root:
+
+```sh
+just test -p codex-hepta-operator-acceptance --lib --locked
+just clippy -p codex-hepta-operator-acceptance --lib --locked
+```
+
+`sshsig_tests.rs` contains independently generated OpenSSH SHA-256/SHA-512
+fixtures, a second legitimate signer, truncation and length-bound probes,
+namespace/hash substitution, weak-key and malformed-signature cases. These
+in-memory tests do not need OpenSSH or a Unix host. Existing trust and G5 tests
+use test-only ephemeral native Ed25519 signing, private policy inputs and durable
+acceptance boundaries. The frozen OpenSSH vectors retain independent format
+coverage rather than deriving every expected result from that fixture signer.
+No operator signing private key is retained in the repository.
+
+The verifier's portability does not establish Windows filesystem ownership,
+whole-workspace platform qualification, deployment acceptance or release
+permission. Successful G5 verification remains evidence without acceptance
+or release authority.
+
+References: [OpenSSH signature protocol](https://github.com/openssh/openssh-portable/blob/master/PROTOCOL.sshsig),
+[OpenSSH verification implementation](https://github.com/openssh/openssh-portable/blob/master/sshsig.c),
+and [ed25519-dalek 2.2.0 strict verification](https://docs.rs/ed25519-dalek/2.2.0/ed25519_dalek/struct.VerifyingKey.html#method.verify_strict).
+
+### Windows custody candidate (not native-qualified)
+
+The Windows adapter now applies the reviewed private-state owner/DACL snapshot
+on the exact descriptor used for bounded input reads and revalidates that
+snapshot against both the retained descriptor and a current pathname handle.
+Final reparse, single-link and file-identity checks remain mandatory. Inputs do
+not acquire a new private-parent requirement: a protected private input inside
+an ordinary nonprivate parent can satisfy this contract, as on Unix.
+
+Ownership is the process token's `TokenUser`; active thread impersonation and
+any uncertain token-query result reject. The existing private-state allow-ACE
+policy trusts that SID, LocalSystem, Builtin Administrators and Creator Owner.
+SYSTEM/Administrators are privileged platform TCB, analogous in role to Unix
+root, not arbitrary untrusted identities. Admission never rewrites an existing
+owner or DACL and never creates an input or missing input parent.
+
+Create-only outputs use an existing private immediate parent and an explicit
+current-user, protected creation descriptor. The parent and newly created file
+remain open through file flush, write-through name publication, bounded readback
+and exact file/path checks. Parent identity uses the complete 128-bit file ID,
+independently of metadata changed by child creation; private ownership is checked
+again at each boundary. Cleanup only runs before entering the native publication
+operation, uses the exact newly created staging handle, and can itself fail. Once
+that operation is attempted, neither a native error nor a later verification error
+authorizes cleanup: the name may already have changed. The operation can therefore
+leave a new destination or a private staging file, and does not promise rollback.
+Ordinary directory flushing is not claimed. No all-ancestor private-mode or
+input-handle-through-crypto promise is made. Optional assessment output remains
+supported, not silently restricted to `None`.
+
+These source changes do not establish native qualification. Cargo/Bazel
+metadata must be generated, the complete original tests and new native custody
+matrix must execute, and independent review must approve the exact successor
+before Windows product enablement is accepted. New owner-mutation cases use the
+explicit `windows-custody-privileged-tests` feature and require a separately
+provisioned owner-assignment-capable fixture; attack setup failure is not a
+passing rejection. No test or product code enables privileges for admission.
+The V1 exact `/Volumes/T5` roots, replay owners and Unix-only sidecar locking
+remain unchanged; Windows V1 release/replay support is not claimed.
