@@ -1208,6 +1208,115 @@ class RetirementTests(unittest.TestCase):
         }])
         self.assertEqual(tool.remote_heads(self.root)["merged"], plan["main"])
 
+    def test_batch_inventory_matches_all_rows_and_backup_for_merge_and_unrelated_heads(self):
+        tool.git(self.root, "switch", "-c", "merged-side")
+        (self.root / "side.txt").write_text("second-parent source\n")
+        tool.git(self.root, "add", ".")
+        tool.git(self.root, "commit", "-m", "side")
+        tool.git(self.root, "switch", "main")
+        tool.git(self.root, "merge", "--no-ff", "merged-side", "-m", "retain both parents")
+        self.assertEqual(len(tool.git(self.root, "rev-list", "--parents", "-n", "1", "main").stdout.split()), 3)
+        tool.git(self.root, "push", "origin", "main", "merged-side")
+        main = tool.remote_heads(self.root)["main"]
+        tool.git(self.remote, "update-ref", "refs/heads/hia/keep", main)
+        tool.git(self.remote, "update-ref", "refs/heads/ordinary-kept", main)
+        unrelated = self.remote_commit()
+        tool.git(self.remote, "update-ref", "refs/heads/unrelated", unrelated)
+        tool.git(self.root, "switch", "-c", "ordinary-platform", "unmerged")
+        (self.root / "hia").mkdir()
+        (self.root / "hia" / "program.hepta").write_text("preserved source\n")
+        tool.git(self.root, "add", "hia")
+        tool.git(self.root, "commit", "-m", "ordinary name with HIA source")
+        tool.git(self.root, "push", "origin", "ordinary-platform")
+        tool.git(self.root, "switch", "main")
+        tool.git(self.root, "symbolic-ref", "refs/remotes/origin/HEAD", "refs/remotes/origin/main")
+        tool.git(self.root, "update-ref", "refs/remotes/origin/stale-local", main)
+        before = tool.remote_heads(self.root)
+        original_git = tool.git
+        calls = []
+
+        def recording_git(root, *args, **kwargs):
+            calls.append((root, args))
+            return original_git(root, *args, **kwargs)
+
+        for skip_analysis in (False, True):
+            with self.subTest(skip_analysis=skip_analysis):
+                normal = tool.plan_retirement(
+                    self.root, self.home / f"normal-{skip_analysis}",
+                    preserve_branches=("ordinary-kept",),
+                    skip_unmerged_analysis=skip_analysis,
+                )
+                calls.clear()
+                batched_output = self.home / f"batch-{skip_analysis}"
+                with patch.object(tool, "git", recording_git):
+                    batched = tool.plan_retirement(
+                        self.root, batched_output, preserve_branches=("ordinary-kept",),
+                        skip_unmerged_analysis=skip_analysis, batch_inventory=True,
+                    )
+                self.assertFalse(normal["batchInventory"])
+                self.assertTrue(batched["batchInventory"])
+                self.assertEqual(batched["branches"], normal["branches"])
+                self.assertEqual(batched["backupVerification"], normal["backupVerification"])
+                self.assertTrue(batched["backupVerified"])
+                self.assertTrue(batched["backupVerification"]["independent"])
+                source_calls = [args for root, args in calls if root == self.root]
+                self.assertEqual([args for args in source_calls if args[0] == "for-each-ref"], [(
+                    "for-each-ref",
+                    "--format=%(refname)%00%(objectname)",
+                    "refs/remotes/origin/",
+                )])
+                self.assertEqual(source_calls.count(("rev-list", main)), 1)
+                self.assertFalse(any(args[:2] == ("merge-base", "--is-ancestor") for args in source_calls))
+                self.assertTrue(any(args == ("fsck", "--full", "--strict", "--no-reflogs") for _, args in calls))
+                rows = {row["branch"]: row for row in batched["branches"]}
+                self.assertTrue(rows["merged-side"]["ancestorOfMain"])
+                self.assertFalse(rows["unrelated"]["ancestorOfMain"])
+                self.assertEqual(rows["unrelated"]["disposition"], "keep_unmerged")
+                self.assertEqual(rows["hia/keep"]["preservationReason"], "hia_branch_name")
+                self.assertEqual(rows["ordinary-platform"]["preservationReason"], "hia_source_tree")
+                self.assertEqual(rows["ordinary-kept"]["preservationReason"], "explicit_preservation")
+                self.assertNotIn("stale-local", rows)
+                self.assertNotIn("HEAD", rows)
+                if skip_analysis:
+                    self.assertNotIn("mergeBases", rows["unrelated"])
+                else:
+                    self.assertEqual(rows["unrelated"]["mergeBases"], [])
+        calls.clear()
+        with patch.object(tool, "git", recording_git):
+            receipt = tool.apply_retirement(
+                self.root, batched_output, tool.sha256(batched_output / "plan.json"),
+            )
+        eligible = ["merged", "merged-side"]
+        self.assertEqual(receipt["branchesDeleted"], eligible)
+        self.assertTrue(receipt["preservedHeadsUnchanged"])
+        self.assertEqual(tool.remote_heads(self.root), {k: v for k, v in before.items() if k not in eligible})
+        self.assertEqual([args for _, args in calls if args[0] == "push"], [tuple(
+            ["push", "--atomic", "--porcelain"]
+            + [f"--force-with-lease=refs/heads/{name}:{before[name]}" for name in eligible]
+            + ["origin"] + [f":refs/heads/{name}" for name in eligible]
+        )])
+
+
+
+    def test_batch_inventory_rejects_real_noncommit_remote_heads(self):
+        before = tool.remote_heads(self.root)
+        blob = tool.git(self.remote, "hash-object", "-w", "--stdin", input_text="not a commit\n").stdout.strip()
+        tree = tool.git(self.remote, "rev-parse", "main^{tree}").stdout.strip()
+        for kind, sha in (("blob", blob), ("tree", tree)):
+            with self.subTest(kind=kind):
+                # A malformed server can advertise an arbitrary loose head.
+                # Real fetch and for-each-ref must inspect and reject its type.
+                bad_ref = self.remote / "refs" / "heads" / "noncommit"
+                bad_ref.write_text(sha + "\n")
+                output = self.home / f"noncommit-{kind}"
+                with self.assertRaises(tool.RefSafetyError):
+                    tool.plan_retirement(self.root, output, batch_inventory=True)
+                self.assertFalse((output / "all-branches.bundle").exists())
+                self.assertFalse((output / "plan.json").exists())
+                self.assertEqual(tool.remote_heads(self.root), {**before, "noncommit": sha})
+                bad_ref.unlink()
+
+
 
 if __name__ == "__main__":
     unittest.main()
