@@ -11,6 +11,7 @@ use codex_hepta_matrix_protocol::MatrixSyncMutationBodyV2;
 use codex_hepta_matrix_protocol::MatrixSyncMutationV2;
 use sqlx::Row;
 use sqlx::Sqlite;
+use sqlx::SqlitePool;
 use sqlx::Transaction;
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -154,6 +155,32 @@ pub(crate) async fn is_outbox_scope_quarantined_tx(
     Ok(exists == 1)
 }
 
+pub(crate) async fn verify_storage(pool: &SqlitePool) -> Result<(), MatrixDurableError> {
+    let invalid: i64 = sqlx::query_scalar(
+        "SELECT COUNT(*) FROM matrix_redaction_quarantines AS quarantine
+         LEFT JOIN matrix_sync_mutations_v2 AS source
+           ON source.source_event_id = quarantine.source_redaction_event_id
+         LEFT JOIN inbox_dispatches AS dispatch
+           ON dispatch.event_id = quarantine.target_event_id
+         WHERE source.source_event_id IS NULL OR dispatch.event_id IS NULL
+           OR source.mutation_kind != 'redaction'
+           OR source.room_id != quarantine.room_id
+           OR source.binding_revision != quarantine.binding_revision
+           OR source.generation != quarantine.generation
+           OR source.tombstone_scope_id != quarantine.target_event_id
+           OR dispatch.room_id != quarantine.room_id
+           OR dispatch.binding_revision != quarantine.binding_revision
+           OR dispatch.generation != quarantine.generation",
+    )
+    .fetch_one(pool)
+    .await
+    .map_err(unavailable)?;
+    if invalid != 0 {
+        return Err(MatrixDurableError::Corrupt);
+    }
+    Ok(())
+}
+
 fn from_i64(value: i64) -> Result<u64, MatrixDurableError> {
     u64::try_from(value).map_err(|_| MatrixDurableError::Corrupt)
 }
@@ -161,3 +188,7 @@ fn from_i64(value: i64) -> Result<u64, MatrixDurableError> {
 fn unavailable(_error: impl std::fmt::Display) -> MatrixDurableError {
     MatrixDurableError::Unavailable
 }
+
+#[cfg(test)]
+#[path = "quarantine_storage_tests.rs"]
+mod storage_tests;
