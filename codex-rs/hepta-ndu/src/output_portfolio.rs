@@ -15,6 +15,8 @@ use codex_hepta_types::FixedQ32;
 use codex_hepta_types::ProbabilityQ32;
 
 const MAX_PORTFOLIO_CANDIDATES: usize = 128;
+const Q32_SCALE: u128 = 1 << 32;
+const Q64_SCALE: u128 = Q32_SCALE * Q32_SCALE;
 
 /// Selects a bounded output portfolio using deterministic greedy QP/MPC
 /// coordinates. The quadratic covariance term is accumulated before Q32 rounding;
@@ -82,14 +84,14 @@ pub fn select_output_portfolio_v1(
             continue;
         }
         weights[index] = weight;
-        let candidate_resource =
-            weighted_sum(&weights, &candidates, |candidate| candidate.resource_cost)?;
-        let candidate_latency =
-            weighted_sum(&weights, &candidates, |candidate| candidate.latency_cost)?;
-        let candidate_risk = quadratic_risk(&weights, &risks, &covariance)?;
-        if candidate_resource > budget.resource_budget
-            || candidate_latency > budget.latency_budget
-            || candidate_risk > budget.risk_budget
+        // Compare before rounding so a sub-unit contribution cannot vanish
+        // when the hard budget is already exhausted.
+        let resource = weighted_cost_raw(&weights, candidates.iter().map(|c| c.resource_cost));
+        let latency = weighted_cost_raw(&weights, candidates.iter().map(|c| c.latency_cost));
+        let risk = portfolio_risk_raw(&weights, &risks, &covariance)?;
+        if resource > budget.resource_budget.raw() as u128 * Q32_SCALE
+            || latency > budget.latency_budget.raw() as u128 * Q32_SCALE
+            || risk > budget.risk_budget.raw() as u128 * Q64_SCALE
         {
             weights[index] = FixedQ32::ZERO;
             continue;
@@ -103,9 +105,18 @@ pub fn select_output_portfolio_v1(
         }
     }
     weights[baseline] = remaining;
-    let total_risk = quadratic_risk(&weights, &risks, &covariance)?;
-    let total_resource = weighted_sum(&weights, &candidates, |candidate| candidate.resource_cost)?;
-    let total_latency = weighted_sum(&weights, &candidates, |candidate| candidate.latency_cost)?;
+    let total_risk = round_portfolio_metric(
+        portfolio_risk_raw(&weights, &risks, &covariance)?,
+        Q64_SCALE,
+    )?;
+    let total_resource = round_portfolio_metric(
+        weighted_cost_raw(&weights, candidates.iter().map(|c| c.resource_cost)),
+        Q32_SCALE,
+    )?;
+    let total_latency = round_portfolio_metric(
+        weighted_cost_raw(&weights, candidates.iter().map(|c| c.latency_cost)),
+        Q32_SCALE,
+    )?;
     let total_utility = weighted_sum(&weights, &candidates, |candidate| candidate.utility_delta)?;
     let allocations = candidates
         .iter()
@@ -406,39 +417,46 @@ fn weighted_sum(
     }
     Ok(total)
 }
-fn quadratic_risk(
+fn weighted_cost_raw(weights: &[FixedQ32], costs: impl Iterator<Item = FixedQ32>) -> u128 {
+    // The validated costs and weights are nonnegative, and the weights sum to
+    // at most one. The accumulator is at most i64::MAX * 2^32.
+    weights
+        .iter()
+        .zip(costs)
+        .map(|(weight, cost)| weight.raw() as u128 * cost.raw() as u128)
+        .sum()
+}
+
+fn portfolio_risk_raw(
     weights: &[FixedQ32],
     risks: &[FixedQ32],
     covariance: &[FixedQ32],
-) -> Result<FixedQ32, NduError> {
+) -> Result<u128, NduError> {
     let count = weights.len();
-    let mut linear = FixedQ32::ZERO;
     let mut quadratic = 0_i128;
     for (index, weight) in weights.iter().enumerate() {
-        linear = linear
-            .checked_add(mul_q32_ties_even(*weight, risks[index])?)
-            .map_err(|_| NduError::Arithmetic)?;
         for (other, other_weight) in weights.iter().enumerate() {
-            // Weights are nonnegative and sum to at most one, so the sum of
-            // their pair products is at most 2^64 in raw units. Even with the
-            // largest supported covariance, the full accumulation fits i128.
+            // The total of the nonnegative pair products is at most 2^64.
+            // Therefore the absolute accumulation fits i128.
             let pair = i128::from(weight.raw()) * i128::from(other_weight.raw());
             quadratic += pair * i128::from(covariance[index * count + other].raw());
         }
     }
-    // Diagonal dominance makes the exact quadratic term nonnegative. Round
-    // once: rounding signed cross terms separately can understate risk.
-    const SCALE: u128 = 1 << 64;
+    // Validated covariance makes the exact quadratic term nonnegative.
     let quadratic = u128::try_from(quadratic).map_err(|_| NduError::Arithmetic)?;
-    let quotient = quadratic / SCALE;
-    let remainder = quadratic % SCALE;
+    let linear = weighted_cost_raw(weights, risks.iter().copied()) * Q32_SCALE;
+    // Each term is bounded by i64::MAX * 2^64; their sum fits u128.
+    Ok(linear + quadratic)
+}
+
+fn round_portfolio_metric(raw: u128, scale: u128) -> Result<FixedQ32, NduError> {
+    let quotient = raw / scale;
+    let remainder = raw % scale;
     let rounded = quotient
-        + u128::from(remainder > SCALE / 2 || (remainder == SCALE / 2 && quotient % 2 == 1));
-    linear
-        .checked_add(FixedQ32::from_raw(
-            i64::try_from(rounded).map_err(|_| NduError::Arithmetic)?,
-        ))
-        .map_err(|_| NduError::Arithmetic)
+        + u128::from(remainder > scale / 2 || (remainder == scale / 2 && quotient % 2 == 1));
+    Ok(FixedQ32::from_raw(
+        i64::try_from(rounded).map_err(|_| NduError::Arithmetic)?,
+    ))
 }
 
 fn efficient_frontier_from_canonical(
