@@ -13,6 +13,10 @@ use codex_hepta_fleet::WorkspaceBinding;
 use codex_hepta_paths::HeptaFleetRoot;
 use codex_uds::UnixListener;
 use codex_uds::UnixStream;
+use tokio::io::AsyncBufReadExt;
+use tokio::io::AsyncWriteExt;
+use tokio::io::BufReader;
+use tokio::sync::Semaphore;
 use tokio::time::timeout;
 use tokio_util::sync::CancellationToken;
 
@@ -20,6 +24,9 @@ use super::AgentdControlServer;
 use super::prepare_socket;
 use crate::AgentdError;
 use crate::AgentdIdentity;
+use crate::AgentdPayload;
+use crate::AgentdRequest;
+use crate::AgentdResponse;
 use crate::AgentdState;
 
 type TestResult = Result<(), Box<dyn Error>>;
@@ -176,5 +183,95 @@ async fn retired_control_server_tolerates_an_already_removed_socket() -> anyhow:
         fs::symlink_metadata(&socket),
         Err(error) if error.kind() == std::io::ErrorKind::NotFound
     ));
+    Ok(())
+}
+
+async fn wait_for_available_connections(connections: &Semaphore, expected: usize) -> TestResult {
+    timeout(Duration::from_secs(1), async {
+        while connections.available_permits() != expected {
+            tokio::task::yield_now().await;
+        }
+    })
+    .await?;
+    Ok(())
+}
+
+#[tokio::test]
+async fn control_shutdown_joins_an_accepted_health_request() -> TestResult {
+    let (temp, state) = fixture()?;
+    let socket = temp.path().join("control.sock");
+    let cancellation = CancellationToken::new();
+    let server = AgentdControlServer::bind(socket.clone(), state, cancellation.clone()).await?;
+    let connections = Arc::clone(&server.connections);
+    let mut server_task = tokio::spawn(server.run());
+    let mut peer = UnixStream::connect(&socket).await?;
+    wait_for_available_connections(&connections, super::CONNECTION_CAPACITY - 1).await?;
+
+    cancellation.cancel();
+    assert!(
+        timeout(Duration::from_millis(50), &mut server_task)
+            .await
+            .is_err(),
+        "the control owner must wait for the accepted request"
+    );
+    let mut request = serde_json::to_vec(&AgentdRequest::health(
+        /*request_id*/ 7, /*spawn_generation*/ 1,
+    ))?;
+    request.push(b'\n');
+    peer.write_all(&request).await?;
+    let mut response = String::new();
+    timeout(
+        Duration::from_secs(1),
+        BufReader::new(peer).read_line(&mut response),
+    )
+    .await??;
+    let response: AgentdResponse = serde_json::from_str(&response)?;
+    assert_eq!(response.request_id, 7);
+    assert!(matches!(response.payload, AgentdPayload::Health(_)));
+    let completion = timeout(Duration::from_secs(1), server_task).await??;
+    completion?;
+    assert_eq!(connections.available_permits(), super::CONNECTION_CAPACITY);
+    Ok(())
+}
+
+#[tokio::test]
+async fn aborted_control_owner_cancels_its_accepted_connection() -> TestResult {
+    let (temp, state) = fixture()?;
+    let socket = temp.path().join("control.sock");
+    let server = AgentdControlServer::bind(socket.clone(), state, CancellationToken::new()).await?;
+    let connections = Arc::clone(&server.connections);
+    let server_task = tokio::spawn(server.run());
+    let _peer = UnixStream::connect(&socket).await?;
+    wait_for_available_connections(&connections, super::CONNECTION_CAPACITY - 1).await?;
+
+    server_task.abort();
+    let stopped = timeout(Duration::from_secs(1), server_task)
+        .await?
+        .expect_err("the explicitly aborted owner must report cancellation");
+    assert!(stopped.is_cancelled());
+    wait_for_available_connections(&connections, super::CONNECTION_CAPACITY).await?;
+    Ok(())
+}
+
+#[tokio::test]
+async fn control_shutdown_reports_an_accepted_connection_failure() -> TestResult {
+    let (temp, state) = fixture()?;
+    let socket = temp.path().join("control.sock");
+    let cancellation = CancellationToken::new();
+    let server = AgentdControlServer::bind(socket.clone(), state, cancellation.clone()).await?;
+    let connections = Arc::clone(&server.connections);
+    let server_task = tokio::spawn(server.run());
+    let peer = UnixStream::connect(&socket).await?;
+    wait_for_available_connections(&connections, super::CONNECTION_CAPACITY - 1).await?;
+
+    drop(peer);
+    cancellation.cancel();
+    let completion = timeout(Duration::from_secs(1), server_task).await??;
+    assert!(matches!(
+        completion,
+        Err(AgentdError::Protocol(message))
+            if message == "agentd control request must be one bounded newline JSON frame"
+    ));
+    assert_eq!(connections.available_permits(), super::CONNECTION_CAPACITY);
     Ok(())
 }

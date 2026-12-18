@@ -6,10 +6,7 @@ use std::time::Duration;
 
 use codex_uds::UnixListener;
 use codex_uds::UnixStream;
-use tokio::io::AsyncBufReadExt;
-use tokio::io::AsyncReadExt;
 use tokio::io::AsyncWriteExt;
-use tokio::io::BufReader;
 use tokio::sync::Semaphore;
 use tokio::time::timeout;
 use tokio_util::sync::CancellationToken;
@@ -23,6 +20,9 @@ use crate::AgentdResponse;
 use crate::AgentdState;
 use crate::MAX_CONTROL_FRAME_BYTES;
 use crate::error::io_context;
+
+#[path = "control_frames.rs"]
+mod frames;
 
 const CONNECTION_CAPACITY: usize = 32;
 const IO_TIMEOUT: Duration = Duration::from_secs(2);
@@ -141,10 +141,24 @@ impl AgentdControlServer {
     }
 
     pub(crate) async fn run(mut self) -> Result<(), AgentdError> {
+        let mut connections = tokio::task::JoinSet::new();
+        let mut failure = None;
         loop {
-            let stream = tokio::select! {
-                _ = self.cancellation.cancelled() => return Ok(()),
-                accepted = self.listener.accept() => accepted?,
+            let accepted = tokio::select! {
+                biased;
+                _ = self.cancellation.cancelled() => break,
+                Some(completion) = connections.join_next(), if !connections.is_empty() => {
+                    retain_control_connection_failure(&mut failure, completion);
+                    continue;
+                }
+                accepted = self.listener.accept() => accepted,
+            };
+            let stream = match accepted {
+                Ok(stream) => stream,
+                Err(error) => {
+                    failure.get_or_insert_with(|| error.into());
+                    break;
+                }
             };
             // Socket path permissions protect rendezvous, but same-UID peers
             // still need a kernel-authenticated identity check before they can
@@ -164,11 +178,24 @@ impl AgentdControlServer {
                 continue;
             };
             let state = Arc::clone(&self.state);
-            tokio::spawn(async move {
+            connections.spawn(async move {
                 let _permit = permit;
-                let _ = timeout(IO_TIMEOUT, serve_connection(stream, state)).await;
+                timeout(IO_TIMEOUT, serve_connection(stream, state))
+                    .await
+                    .map_err(|_| {
+                        AgentdError::Protocol("agentd control connection timed out".into())
+                    })?
             });
         }
+        // Stop admission, then join every accepted request. Dropping this
+        // required control task aborts its owned children through the JoinSet.
+        while let Some(completion) = connections.join_next().await {
+            retain_control_connection_failure(&mut failure, completion);
+        }
+        if let Some(error) = failure {
+            return Err(error);
+        }
+        Ok(())
     }
     #[cfg(target_os = "linux")]
     pub(crate) async fn run_notes(mut self) -> Result<(), AgentdError> {
@@ -179,7 +206,7 @@ impl AgentdControlServer {
                 biased;
                 _ = self.cancellation.cancelled() => break,
                 Some(completion) = connections.join_next(), if !connections.is_empty() => {
-                    retain_notes_connection_failure(&mut failure, completion);
+                    retain_control_connection_failure(&mut failure, completion);
                     continue;
                 }
                 accepted = self.listener.accept() => accepted,
@@ -227,7 +254,7 @@ impl AgentdControlServer {
         // Stop admission, then join all accepted requests. Dropping this task
         // drops the owned JoinSet; no accepted continuation is detached here.
         while let Some(completion) = connections.join_next().await {
-            retain_notes_connection_failure(&mut failure, completion);
+            retain_control_connection_failure(&mut failure, completion);
         }
         if let Some(error) = failure {
             return Err(error);
@@ -236,8 +263,7 @@ impl AgentdControlServer {
     }
 }
 
-#[cfg(target_os = "linux")]
-fn retain_notes_connection_failure(
+fn retain_control_connection_failure(
     failure: &mut Option<AgentdError>,
     completion: Result<Result<(), AgentdError>, tokio::task::JoinError>,
 ) {
@@ -312,14 +338,7 @@ async fn serve_connection_for<P: ControlProfile>(
     state: Arc<AgentdState>,
 ) -> Result<(), AgentdError> {
     let (reader, mut writer) = tokio::io::split(stream);
-    let mut reader = BufReader::new(reader).take(MAX_CONTROL_FRAME_BYTES + 1);
-    let mut frame = Vec::new();
-    let count = reader.read_until(b'\n', &mut frame).await?;
-    if count == 0 || count as u64 > MAX_CONTROL_FRAME_BYTES || !frame.ends_with(b"\n") {
-        return Err(AgentdError::Protocol(
-            "agentd control request must be one bounded newline JSON frame".to_string(),
-        ));
-    }
+    let frame = frames::read_frame(reader).await?;
     let request: AgentdRequest = serde_json::from_slice(&frame)?;
     let response = if request.schema_version != AGENTD_CONTROL_SCHEMA_VERSION {
         error_response(
@@ -350,9 +369,7 @@ async fn serve_connection_for<P: ControlProfile>(
             "agentd control response exceeded frame bound".to_string(),
         ));
     }
-    writer.write_all(&bytes).await?;
-    writer.shutdown().await?;
-    Ok(())
+    frames::write_frame(&mut writer, &bytes).await
 }
 
 fn error_response(
