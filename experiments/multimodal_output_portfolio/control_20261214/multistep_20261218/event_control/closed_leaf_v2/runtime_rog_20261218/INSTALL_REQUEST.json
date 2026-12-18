@@ -1,0 +1,20 @@
+{
+  "host": "rog",
+  "executable": "/usr/bin/python3",
+  "args": [
+    "-I",
+    "-c",
+    "import datetime, hashlib, json, os, pathlib, platform, subprocess, sys, time, traceback\nroot = pathlib.Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-event-control-v2-7c1edf-81f0\")\nroot.mkdir(mode=0o700, parents=True, exist_ok=False)\nstart = time.monotonic()\nreceipt = {\"started_utc\": datetime.datetime.now(datetime.timezone.utc).isoformat(), \"system_python\": sys.version, \"system_executable\": sys.executable, \"platform\": platform.platform(), \"root\": str(root), \"steps\": [], \"scientific_execution\": False}\n(root / \"INSTALL_START.json\").write_text(json.dumps(receipt, indent=2) + \"\\n\")\ncode = 1\ntry:\n    commands = [\n        (\"venv\", [sys.executable, \"-m\", \"venv\", str(root / \"venv\")], 60),\n        (\"packages\", [str(root / \"venv/bin/python\"), \"-m\", \"pip\", \"install\", \"--only-binary=:all:\", \"--no-cache-dir\", \"--no-input\", \"--disable-pip-version-check\", \"--retries\", \"0\", \"--timeout\", \"30\", \"--report\", str(root / \"INSTALL_REPORT.json\"), \"numpy==2.3.5\", \"scipy==1.17.0\", \"mpmath==1.3.0\"], 160),\n    ]\n    for label, command, timeout in commands:\n        with (root / (label + \".stdout.raw.txt\")).open(\"xb\") as out, (root / (label + \".stderr.raw.txt\")).open(\"xb\") as err:\n            done = subprocess.run(command, stdout=out, stderr=err, timeout=timeout, check=False)\n        receipt[\"steps\"].append({\"name\": label, \"command\": command, \"exit_code\": done.returncode})\n        if done.returncode:\n            raise RuntimeError(\"environment preparation failed: \" + label)\n    probe = \"import json,sys,platform,numpy,scipy.integrate,scipy.special,mpmath\\nv={'numpy':numpy.__version__,'scipy':__import__('scipy').__version__,'mpmath':mpmath.__version__}\\nassert v=={'numpy':'2.3.5','scipy':'1.17.0','mpmath':'1.3.0'},v\\nprint(json.dumps({'python':sys.version,'executable':sys.executable,'platform':platform.platform(),'machine':platform.machine(),'versions':v,'native_imports':['scipy.integrate','scipy.special'],'scientific_execution':False},sort_keys=True))\\n\"\n    command = [str(root / \"venv/bin/python\"), \"-I\", \"-c\", probe]\n    with (root / \"ENVIRONMENT.json\").open(\"xb\") as out, (root / \"environment.stderr.raw.txt\").open(\"xb\") as err:\n        done = subprocess.run(command, stdout=out, stderr=err, timeout=30, check=False, env=dict(os.environ, OPENBLAS_NUM_THREADS=\"1\", OMP_NUM_THREADS=\"1\", MKL_NUM_THREADS=\"1\", PYTHONDONTWRITEBYTECODE=\"1\"))\n    receipt[\"steps\"].append({\"name\": \"environment_imports\", \"command\": command, \"exit_code\": done.returncode})\n    if done.returncode:\n        raise RuntimeError(\"numeric environment validation failed\")\n    code = 0\nexcept BaseException:\n    receipt[\"fatal\"] = traceback.format_exc()\nfinally:\n    receipt.update(finished_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(), wall_seconds=time.monotonic()-start, exit_code=code)\n    receipt[\"files\"] = {p.name: {\"bytes\": p.stat().st_size, \"sha256\": hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted(root.iterdir()) if p.is_file() and p.name != \"INSTALL_END.json\"}\n    (root / \"INSTALL_END.json\").write_text(json.dumps(receipt, indent=2) + \"\\n\")\n    print(json.dumps(receipt, sort_keys=True))\nraise SystemExit(code)\n"
+  ],
+  "cwd": "/tmp",
+  "env": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "idempotency_key": "ndu81f0-event-v2-7c1edf-rog-env-v1",
+  "timeout_seconds": 300,
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 2147483648
+}
