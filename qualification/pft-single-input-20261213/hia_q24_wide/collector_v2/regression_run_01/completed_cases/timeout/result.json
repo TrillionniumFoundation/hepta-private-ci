@@ -1,0 +1,36 @@
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-c",
+    "import sys,time; print('timeout-out',flush=True); print('timeout-err',file=sys.stderr,flush=True); time.sleep(5)"
+  ],
+  "automatic_retry": false,
+  "case_id": "timeout",
+  "control_error": null,
+  "elapsed_seconds": 0.5554597330010438,
+  "expected_returncodes": [
+    0
+  ],
+  "partial_output": true,
+  "passed": false,
+  "returncode": -9,
+  "started_unix_ns": 1797238581913946829,
+  "stderr": {
+    "bytes": 12,
+    "path": "stderr.bin",
+    "sha256": "62ca9afb9c8e3d4cb49543d6ebbd33a2fcca4c6ec9b092f9d2e40d8957ecefdb"
+  },
+  "stdout": {
+    "bytes": 12,
+    "path": "stdout.bin",
+    "sha256": "a3f3ece7acb0a1b48f548eae61b04b0a8fd8eb3956b81f421547b337d45be9c3"
+  },
+  "terminal_observed": true,
+  "termination": {
+    "attempted": true,
+    "terminal_observed": true
+  },
+  "timed_out": true,
+  "timeout_seconds": 0.5,
+  "validation": null
+}
