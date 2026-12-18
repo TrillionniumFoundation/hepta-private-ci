@@ -176,6 +176,19 @@ $$
 
 保存的 F64 hidden words 不自动等于实数 $\tanh(W_0\bar x)$；对保存矩阵成立的精确零残差，不自动对理想实数矩阵成立。必须核对矩阵绑定，或提供统一误差界：
 
+这里的误差是同一固定 $\lambda$ 加权总分 $F=\sum_i\lambda_i g_i$ 的非负、单侧、全预算统一上界：
+
+$
+F_{\rm ideal}(q,0,0)-F_{\rm saved}(q,0,0)\leq E_0(\rho),
+$
+
+$
+F_{\rm deploy}(q,V,U)-F_{\rm ideal}(q,V,U)
+\leq E_1(\rho,\eta_U,\eta_B).
+$
+
+逐行误差必须先以 $\lambda$ 加权汇总，不能把单行误差或平均误差当成这里的总分误差。
+
 - $E_0(\rho)$ 覆盖保存基线与理想基线在整个允许 Q 域上的差异；
 - $E_1(\rho,\eta_U,\eta_B)$ 覆盖理想新模型与实际部署模型在整个编辑域上的差异。
 
@@ -185,6 +198,8 @@ $$
 G_{\rm saved}\leq E_0(\rho)+E_1(\rho,\eta_U,\eta_B)
 +C_U(\rho)\eta_U+C_B\eta_B+C_\times\eta_U\eta_B.
 $$
+
+上式明确要求保存基线的 $A_{\rm saved}^\top\lambda=0$。若 $n_{\rm saved}=A_{\rm saved}^\top\lambda$ 非零、$G_{\rm saved}$ 在 $r$ 处定义，则右侧还要加 $\rho\|n_{\rm saved}\|_2$；如果已经从有效缺口中扣除这一项，则不重复计入。
 
 这里的误差是预算函数。只有先给出覆盖目标范围的统一上界，才能继续使用闭式正根；不能把某个固定半径上的误差冻结后向更大预算外推。
 

@@ -1,0 +1,75 @@
+{
+  "schema": "hepta.wsp-joint-belief-representation-budgets.hia-static-math-review.v1",
+  "reviewer": "/root/hia_runtime_audit",
+  "result": "PASS_STATIC_ALGEBRA_NO_SUBSTANTIVE_BLOCKER_WITH_STATED_CONTRACTS",
+  "source": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "commit": "ee2ee45b2442338f57fc45ebe229fa3b67ec2224",
+    "path": "reports/WSP_JOINT_BELIEF_REPRESENTATION_NECESSARY_BUDGETS_20261218_ZH.md",
+    "blob": "0a9d0eae250516afda07e8c3f3db757c8c57f51f",
+    "bytes": 8603,
+    "sha256": "7b88ebfb6684ca8c0c4ac4936f9f7bd16a40ee276e10a2638425502bc441643b",
+    "full_text_read": true,
+    "exact_UTF8_hash_verified": true
+  },
+  "scope": "Pure mathematical and source-text review. No private weights, states, witness values or arrays were substituted. No optimizer, model, Actor, DP, archive payload, local process or device call ran.",
+  "proof_checks": [
+    {
+      "claim": "Exact weighted baseline obstruction",
+      "reason": "With lambda>=0 and A0^T lambda=0, the lambda-weighted affine dependence on q vanishes for every q. Its value remains -G, so satisfying all required weak comparisons requires an increase of at least G. The same statement is only a necessary relaxation for strict first-argmax comparisons."
+    },
+    {
+      "claim": "Hidden perturbation and belief expansion",
+      "reason": "Componentwise real tanh is 1-Lipschitz. Therefore ||Delta h_i||<=||U||_F ||xbar_i||. Including both biases, Delta z_i=V^T hbar_i^0+(B0,H+V_H)^T Delta h_i exactly. The resulting eta_U*eta_B term is necessary and correctly retained."
+    },
+    {
+      "claim": "Combined rectangular-budget bound",
+      "reason": "For the same q, beta_i(q) cancels between the two models. ||v_i(q)||<=||v_i(r)||+kappa_i rho. Multiplying the hidden and belief bounds by nonnegative lambda_i and using |c_i|/2 gives exactly the stated C_U(rho), C_B and C_cross; hence G<=C_U(rho)eta_U+C_B eta_B+C_cross eta_U eta_B. No extra Q*Belief term is introduced because the declared score structure has none."
+    },
+    {
+      "claim": "Three-block quadratic coefficient",
+      "reason": "For nonnegative radii a=eta_Q,u=eta_U,b=eta_B: K*a*u+C_cross*b*u <= sqrt(K^2+C_cross^2)*u*sqrt(a^2+b^2) <= sqrt(K^2+C_cross^2)*(a^2+u^2+b^2)/2. This equals the largest eigenvalue of the stated symmetric cross-term matrix. Thus M_star=sqrt(K^2+C_cross^2)/2 is valid. The linear bound L_star=sqrt(C0^2+C_B^2) follows separately by Cauchy-Schwarz; simultaneous attainment is not claimed."
+    },
+    {
+      "claim": "Positive-root and weighted-cost cases",
+      "reason": "R>=2G/(L+sqrt(L^2+4MG)) follows from the nondecreasing polynomial LR+MR^2 for L,M>=0 and G>0. M=0, L=0 and both-zero cases are correctly separated. Scaling by the square roots of fixed positive cost weights produces the stated transformed cross and linear coefficients."
+    },
+    {
+      "claim": "Margin and residual scope",
+      "reason": "For g=raw_gap-m, original first-argmax uses g>-m or g>=-m. G0=G_margin-sum(lambda_i*m_i) has the correct sign. G0<=0 does not establish feasibility. With nonzero residual n=A0^T lambda, the positive-gap reduction rho*||n|| is required; a small numeric residual cannot be declared zero."
+    },
+    {
+      "claim": "Model and representation boundaries",
+      "reason": "Fixed xbar, mask, comparison rows and the score decomposition are necessary hypotheses. Stored F64 activations are not silently identified with ideal tanh. Real stored F32 parameter distances, parameter-factor gauges, unmerged execution order, actual nonlinear rounding and protected reachability are explicitly outside the bare real-arithmetic bound."
+    }
+  ],
+  "error_contract_clarifications_for_any_instantiation": [
+    "E0 and E1 in the displayed deployed-model inequality must bound the lambda-weighted quantities, not merely an unweighted per-row error. A sufficient interpretation is E0>=sup_q |sum_i lambda_i(g_saved_i(q)-g_ideal_i(q,0,0))| and E1>=sup_(q,U,V) sum_i lambda_i |g_deployed_i(q,U,V)-g_ideal_i(q,U,V)| over the full declared budgets.",
+    "The G_saved inequality assumes exact annihilation of the saved baseline or an already adjusted effective gap. If the saved baseline itself has residual n_saved, retain rho*||n_saved|| as an additional right-hand term unless it is explicitly included in the error contract. The text's preceding residual discussion supports this restriction; do not silently omit it in later code.",
+    "Budget-dependent error bounds cannot be fixed at one radius and extrapolated to larger radii. A closed-form positive root is justified only after obtaining uniform bounds on the entire domain being excluded.",
+    "These clarifications are required meanings for future executable contracts, not claims that this source already supplied numerical transcendental-error certificates."
+  ],
+  "nonclaims": [
+    "Passing a necessary budget bound is not a feasible candidate, a minimum-edit construction, an optimality certificate or an NDU improvement.",
+    "The bound applies to the fixed safe-action cell and its protected rows. It does not exclude another reachable policy cell or a changed state/reset representation.",
+    "Signed hidden permutations preserve the ideal Euclidean/Frobenius construction when all parameters and references are transformed consistently. This does not by itself certify bit-identical floating-point reduction order or deployed argmax outcomes.",
+    "Positive rescaling of lambda preserves the radius only when gaps, coefficients, residual and error bounds are scaled consistently."
+  ],
+  "actual_counts": {
+    "private_parameter_reads": 0,
+    "numerical_witness_substitutions": 0,
+    "solver": 0,
+    "model": 0,
+    "Actor": 0,
+    "DP": 0,
+    "device_calls": 0,
+    "local_processes": 0,
+    "source_edits": 0,
+    "source_metadata_hash_only": true
+  },
+  "preservation": {
+    "exact_review_text_in_functions_store": true,
+    "git_scope": "Review blob only; no branch/ref update.",
+    "library_scope": "No original checkpoint archive or duplicate Library save. This record can be included by the author in the next complete theory package."
+  }
+}

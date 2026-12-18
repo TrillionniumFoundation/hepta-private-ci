@@ -1,0 +1,99 @@
+{
+  "schema": "hepta.theta-writer-terminal-census.hia-complete-static-review.v1",
+  "reviewer": "/root/hia_runtime_audit",
+  "result": "STATIC_REVIEW_COMPLETE_WITH_TWO_SOURCE_CLASSIFICATION_FINDINGS",
+  "execution_approval": false,
+  "source": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "blob_sha": "ff363b02c7c6c6b69f71d0f364fd8f01d2ebbecf",
+    "tree_sha": "6c7c6cea87fe60ec80a26da048f526e550795651",
+    "filename": "writer_terminal_census.py",
+    "bytes": 45014,
+    "sha256": "3b48ffbb39b521897dd8233ebb8700ff37070dd778e7b1fd43e3f0f68007b748",
+    "read_scope": "All physical source lines were displayed in bounded slices and read. The source has 757 elements when split on newline, including the final empty element.",
+    "readonly_metadata_hash_verified": true,
+    "AST_parsed_by_this_review": false,
+    "final_AST_remains_pending": true
+  },
+  "readme": {
+    "blob_sha": "bde0f3c273fa8b20d0a3ca87b31fc86dbbbc4b75",
+    "full_text_read": true,
+    "characters": 5951
+  },
+  "method": {
+    "cloud_source_retrieval_only": true,
+    "local_workspace_unavailable": true,
+    "hash_check": "The published 2640-byte pure ASCII SHA256 helper was read and checked against empty, abc and 56-byte standard known vectors. Only that helper was evaluated on vectors and source text; no census/controller/receiver/verifier entry or function was run.",
+    "hash_helper_sha256": "392f5d460a6c6a559699fad08f891f1f668a53f2b67975fd02d4f34cd30a828b",
+    "previous_AST": "The author's README reports an AST pass for the earlier 43413-byte e88cf1f4 draft. This does not establish an AST pass for the final 45014-byte 3b48ffbb source.",
+    "counterexamples": "The findings below follow directly from branches and comparisons in the read source; no synthetic data, census or adapter was executed."
+  },
+  "positive_findings": [
+    "The reader uses canonical paths, no-follow regular single-link bounded file opens, complete reads and before/after descriptor-plus-name identity checks. Duplicate JSON keys and nonfinite JSON constants are rejected. Metadata file and cumulative-byte limits are explicit.",
+    "The source binds the original transport hash, reviewed controller/bootstrap/receiver, pinned actual admission, original source archive identity, 749 batches, the 176 excluded original chunks and the 2247 remaining original chunks. All of these are metadata claims; the partial/archive payload is intentionally not opened.",
+    "A child-written terminal without a parent delivery result is classified as receiver_return_recorded_exit_unobserved. The code explicitly requires a parent's observed handle and integer return code for lifecycle resolution and never queries PID liveness.",
+    "The success path additionally matches original intent/source check, exact child-entry/terminal files against the parent's embedded pins, child identity, return status, receiver bounds and the receiver receipt/input hashes. A resolved failure is retained and marks retry forbidden; unresolved lifecycle cannot pass.",
+    "Per-batch classification gives unknown lifecycle precedence over a successful attempt and retains known failed-delivery status. HALT, failures and retained ingress are reported, not deleted or bypassed.",
+    "Original 176 accepted metadata hashes must match the frozen old binding. New accepted metadata must match source-page offsets, lengths, text and raw hashes plus original chunk hashes. Report labels explicitly distinguish this from hashing actual payload bytes.",
+    "Outer request/response files are separately pinned and selected explicitly. Successful data reads can cite source-check metadata without rereading Base85 payloads. The proposed outer index expressly trusts operator associations and does not claim complete discovery of all activity.",
+    "The returned report always leaves manual_admission_created, automatic_permission_to_verify, writer_inventory_complete and controller_stopped_new_writes_proven false. report_complete denotes completion of this diagnostic traversal, not successful final admission."
+  ],
+  "findings": [
+    {
+      "id": "CENSUS-R1",
+      "area": "outer_ledger remote_pty_exit, source lines 596-606",
+      "severity": "Identity-classification correctness fix required before accepting this adapter's original-session terminal label",
+      "issue": "The test response.get('session_id') == row['original_session_id'] permits both operands to be None. A ledger with original_session_id:null and response lacking session_id but containing running:false and an integer exit_code passes all the PTY adapter conditions and receives observed_original_pty_exit.",
+      "impact": "This fabricates no final admission because all automatic-admission flags remain false and the actual provider adapter is explicitly unqualified. It nevertheless weakens the advertised original-session identity check and can mislabel unknown identity as supported terminal evidence.",
+      "minimal_remedy": "Before comparing, require that both session-identity fields exist and are non-null/nonempty and have the explicitly supported identity type/format established from the actual original PTY record. Until that provider schema is read and reviewed, keep the adapter unqualified and unknown; do not guess a replacement shape.",
+      "executed_counterexample": false
+    },
+    {
+      "id": "CENSUS-R2",
+      "area": "receiver_attempts and deliveries, source lines 282-302, 310-334, 396-408",
+      "severity": "Diagnostic success-classification consistency fix before relying on individual success labels",
+      "issue": "receiver_attempts records an invalid_receiver_receipt problem but leaves the failed object in self.receiver_records. deliveries later checks accepted:true plus the pinned file/input chain without requiring successful completion of the earlier full receipt validation. A rejected receipt can therefore coexist with terminal_success. Similarly, an invalid source-check record with no intent can still receive source_checked_no_receiver_intent_observed.",
+      "impact": "The global problems list still retains the earlier failure, so this is not an observed admission bypass. The local row/batch success labels are inconsistent with the validated-evidence boundary unless every consumer also reads the full problems list.",
+      "minimal_remedy": "Retain all raw records for provenance, but propagate explicit validation status or validated-token sets into delivery classification. Keep a failed check/receipt classified as inconsistent/invalid evidence. This should not erase the observed process-exit fact or rerun any process.",
+      "executed_counterexample": false
+    },
+    {
+      "id": "CENSUS-DOC1",
+      "area": "README outer inventory paragraph",
+      "severity": "Versioned historical clarification",
+      "issue": "README says two original read requests were in flight at disconnect. WSP has since published the original caller source and observations establishing that the two subsequent orchestration attempts stopped before the first local persistence returned and before any h RPC/receiver.",
+      "correction_source_commit": "622914d5d54edffefc03e893fb8e0d6069a41638",
+      "correction": "Keep the historical note traceable but append the corrected fact: the first real sidecar RPC returned INVALID_ARGUMENT with zero receiver; the next two attempts had zero h RPC and zero receiver. Possible local metadata side effects still require original-path reconciliation.",
+      "no_device_reconciliation_performed": true
+    }
+  ],
+  "scope_and_pending_qualification": [
+    "The actual seven scheduler-directory metadata schemas were not inspected in this review. The census currently consumes a separate operator-authored outer index; it is not a qualified automatic inventory adapter for those directories.",
+    "The actual final remote PTY provider schema was not read here. Original copy-key spelling, operator-supplied associations and a child RESULT file do not alone prove the original remote copy process exited.",
+    "Missing outer entries cannot be disproved by filesystem enumeration, counts, stable metadata or PID absence. Manual inventory closure and confirmed cessation of all writers remain outside this census.",
+    "Snapshot restat rechecks identities and directory entries; it is not a global atomic snapshot or a second full hash of every file. New activity after the checks remains outside its proof.",
+    "The proposed hard CPU 15 seconds, address space 256 MiB, one available CPU, Python alarm 30 seconds, 20000 metadata files, cumulative 128 MiB reads and 8 MiB report are source-declared future limits, not measured performance. Python alarm does not cover all external startup or output persistence; a hard kill can leave no complete JSON.",
+    "The final source still needs its own AST check, and any actual invocation needs frozen admission/index/source/argv plus captured authoritative terminal. This review does not approve or perform that invocation.",
+    "Final archive payload verification remains the separate original 7033-byte verifier under its independently frozen manual admission and writer-terminal conditions."
+  ],
+  "actual_counts": {
+    "census": 0,
+    "controller": 0,
+    "receiver": 0,
+    "verifier": 0,
+    "device_calls": 0,
+    "local_processes": 0,
+    "archive_payload_bytes_read": 0,
+    "archive_payload_hashes": 0,
+    "model": 0,
+    "optimizer": 0,
+    "source_edits": 0,
+    "provider_or_scheduler_adapter_qualification_runs": 0,
+    "source_metadata_SHA_checks_only": true
+  },
+  "preservation": {
+    "exact_review_text_retained_in_functions_store": true,
+    "requested_git_storage": "Immutable review blob only; no branch or ref mutation.",
+    "library": "No duplicate controller-v3 Library save and no original model archive Library save performed. Author may include this exact review in the next complete census-source evidence package."
+  }
+}

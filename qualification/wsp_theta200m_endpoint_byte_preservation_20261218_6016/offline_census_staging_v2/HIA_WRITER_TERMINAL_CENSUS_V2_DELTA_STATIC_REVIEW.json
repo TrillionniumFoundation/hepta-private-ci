@@ -1,0 +1,81 @@
+{
+  "schema": "hepta.theta-writer-terminal-census.hia-v2-delta-static-review.v1",
+  "reviewer": "/root/hia_runtime_audit",
+  "result": "PASS_STATIC_R1_R2_REPAIRS_WITH_REMOTE_TERMINAL_ADAPTER_EXPLICITLY_UNQUALIFIED",
+  "execution_approval": false,
+  "source_v1": {
+    "bytes": 45014,
+    "sha256": "3b48ffbb39b521897dd8233ebb8700ff37070dd778e7b1fd43e3f0f68007b748",
+    "blob": "ff363b02c7c6c6b69f71d0f364fd8f01d2ebbecf"
+  },
+  "source_v2": {
+    "bytes": 46043,
+    "sha256": "3b5346ae3d472bb07fae95543ceab2cffd53e2c402713793ac31ecfd2b5bd0ad",
+    "blob": "4d71d1484d1c9b1c50dee61b1bdb0339b77a1178"
+  },
+  "replacement_record": {
+    "bytes": 4293,
+    "sha256": "5ffbbf4ceef1423b288075f5a80401aab61ac4183ba831dbd1f0fc79d715ad65",
+    "blob": "8ef2ea6004faee0d59fe5730da290ccb9aa5a4dc",
+    "exact_unique_replacements": 8,
+    "full_reconstruction_equal": true,
+    "note": "Parsed as literal substring replacements. Shortened except context is not claimed to be a git-apply-ready unified diff."
+  },
+  "prior_review": {
+    "filename": "HIA_WRITER_TERMINAL_CENSUS_COMPLETE_STATIC_REVIEW.json",
+    "bytes": 9935,
+    "sha256": "4a32201fb7b4d4996e2f010585bacaf53a0867f13717553e6d310b80a3c7ae98",
+    "blob": "0743aafcb4d26b1b1793da246a2901aaea5f4b4b",
+    "preserved": true
+  },
+  "repairs": [
+    {
+      "finding": "CENSUS-R1",
+      "status": "CLOSED_FOR_THIS_DESCRIPTIVE_DRAFT",
+      "reason": "Both session identities must be present, nonempty equal strings. Even proposed fields matching running:false and an integer exit_code now produce unqualified_remote_pty_observation_requires_review with terminal_supported:false. No missing/null or guessed-shape evidence certifies original copy exit."
+    },
+    {
+      "finding": "CENSUS-R2",
+      "status": "CLOSED_IN_SOURCE",
+      "reason": "valid_receiver_tokens and valid_check_tokens are populated only after existing validation succeeds. Standalone check classification, intent binding, delivery success and the outer source-check adapter consume these sets. Invalid records and problems remain retained; they cannot satisfy the repaired success labels."
+    },
+    {
+      "finding": "CENSUS-DOC1",
+      "status": "VERSIONED_CORRECTION_ADDED",
+      "reason": "The separate addendum preserves history, explicitly corrects the two pre-network failures to zero h RPC/zero receiver, retains unknown local metadata side effects, and separates these reads from the original copy PTY lifecycle."
+    }
+  ],
+  "addendum": {
+    "blob": "9f33add76f46731ca61df4116847afdcdd7a5a5b",
+    "bytes": 6978,
+    "sha256": "c93fb99eaf807cfd25d011c5ed15bcf1a440fc13f1476c66cddcbc124445535c",
+    "full_text_read": true
+  },
+  "review_scope": [
+    "Full v1 source read in the prior review; all eight v2 replacements and resulting surrounding source read here. Exact string reconstruction proves the rest is byte-identical.",
+    "Source/patch/addendum ASCII SHA checks matched using the fully read, three-known-vector-checked pure metadata SHA256 helper. Only source-text operations ran.",
+    "The published 10859-byte caller was independently fully read in this session. This delta review did not independently reopen actual scheduler files, the 2.7MB admission, the complete published configuration or the final original-copy PTY record. Addendum-author checks are not counted as local inspections here.",
+    "The proposed Python source has not had a final v2 AST pass. No previous-draft AST pass is substituted."
+  ],
+  "remaining_boundaries": [
+    "Actual provider schema/original-session qualification remains pending and this draft deliberately cannot certify the copy terminal.",
+    "Actual diagnostic use still requires pinned admission/index/argv and its own terminal record. The review is not an execution or final-verifier admission.",
+    "All original limits and always-false automatic-admission flags remain unchanged. Manual inventory completeness, stopping future scheduling, failure/unknown reconciliation and separate payload verification remain outside this census."
+  ],
+  "actual_counts": {
+    "census": 0,
+    "controller": 0,
+    "receiver": 0,
+    "verifier": 0,
+    "local_processes": 0,
+    "device_calls": 0,
+    "model": 0,
+    "optimizer": 0,
+    "archive_payload_bytes_read": 0,
+    "source_edits": 0
+  },
+  "preservation": {
+    "exact_text_in_functions_store": true,
+    "git_scope": "Review blob only; no branch/ref update."
+  }
+}

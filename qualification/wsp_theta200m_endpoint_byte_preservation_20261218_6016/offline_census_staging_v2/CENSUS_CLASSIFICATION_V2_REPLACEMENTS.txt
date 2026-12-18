@@ -1,0 +1,68 @@
+*** Begin Patch
+*** Update File: writer_terminal_census.py
+@@
+-        self.receiver_records = {}
+-        self.ingress_links = collections.defaultdict(list)
++        self.receiver_records = {}
++        self.valid_receiver_tokens = set()
++        self.valid_check_tokens = set()
++        self.ingress_links = collections.defaultdict(list)
+@@
+-                    self.ingress_links[record["original_ingress_sha256"]].append(
+-                        {"kind": "receiver_receipt_claim", "attempt": name})
+-            except (KeyError, ValueError, TypeError) as exc:
++                    self.ingress_links[record["original_ingress_sha256"]].append(
++                        {"kind": "receiver_receipt_claim", "attempt": name})
++                self.valid_receiver_tokens.add(name)
++            except (KeyError, ValueError, TypeError) as exc:
+@@
+-        for name, check in checks.items():
+-            try:
+-                self.validation(check, name)
+-            except
++        for name, check in checks.items():
++            try:
++                self.validation(check, name)
++                self.valid_check_tokens.add(name)
++            except
+@@
+-                    row["classification"] = "source_checked_no_receiver_intent_observed"
+-                    row["receiver_invocation_bounds"] = None
++                    need(name in self.valid_check_tokens, "invalid standalone source check stays unknown")
++                    row["classification"] = "source_checked_no_receiver_intent_observed"
++                    row["receiver_invocation_bounds"] = None
+@@
+-                need(name in checks and checks[name] == intent["validation"], "durable original source check")
++                need(name in self.valid_check_tokens and checks[name] == intent["validation"],
++                     "durable validated original source check")
+@@
+-                need(receipt is not None and receipt["accepted"] is True, "actual receiver receipt")
++                need(name in self.valid_receiver_tokens and receipt is not None and
++                     receipt["accepted"] is True, "actual validated receiver receipt")
+@@
+-                    need(token in self.check_records and response == self.check_records[token],
++                    need(token in self.valid_check_tokens and response == self.check_records[token],
+@@
+-                    need(isinstance(response, dict) and
+-                         response.get("session_id") == row["original_session_id"] and
+-                         response.get("running") is False and
+-                         type(response.get("exit_code")) is int,
+-                         "exact supported original PTY terminal schema")
+-                    result.update(classification="observed_original_pty_exit",
+-                                  terminal_supported=True, exit_code=response["exit_code"],
+-                                  evidence_scope="Only the original PTY session; schema adaptation must be reviewed if actual provider differs.")
++                    expected_session = row.get("original_session_id")
++                    need(isinstance(expected_session, str) and bool(expected_session) and
++                         isinstance(response, dict) and "session_id" in response and
++                         isinstance(response["session_id"], str) and bool(response["session_id"]) and
++                         response["session_id"] == expected_session and
++                         response.get("running") is False and
++                         type(response.get("exit_code")) is int,
++                         "explicit nonempty same-session PTY observation")
++                    # Actual provider terminal schema is not yet qualified in this draft.
++                    # Even matching proposed fields never grant terminal support here.
++                    result.update(classification="unqualified_remote_pty_observation_requires_review",
++                                  terminal_supported=False, exit_code=response["exit_code"],
++                                  original_session_id=expected_session,
++                                  evidence_scope="Proposed field observation only. Actual provider schema and original identity require independent review; no remote-copy exit is certified by this draft.")
+*** End Patch
