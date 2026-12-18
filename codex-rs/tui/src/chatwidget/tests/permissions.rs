@@ -312,8 +312,10 @@ async fn approvals_selection_popup_snapshot_windows_degraded_sandbox() {
         popup.contains("Ask for approval (non-admin sandbox)"),
         "expected degraded sandbox label in approvals popup: {popup}"
     );
+    // The footer may wrap the command at a hyphen at this terminal width.
+    let unwrapped_popup = popup.lines().map(str::trim).collect::<String>();
     assert!(
-        popup.contains("/setup-default-sandbox"),
+        unwrapped_popup.contains("/setup-default-sandbox"),
         "expected setup hint in approvals popup: {popup}"
     );
     assert!(
@@ -1252,10 +1254,12 @@ async fn windows_sandbox_prompts_skip_unavailable_legacy_without_auto_elevation(
             .flat_map(str::split_whitespace)
             .collect::<Vec<_>>()
             .join(" ");
-        insta::assert_snapshot!(
-            unavailable_row,
-            @"Non-admin sandbox (unavailable) (disabled) This backend cannot enforce filesystem isolation. (disabled: Unavailable; choose another option.)"
-        );
+        insta::allow_duplicates! {
+            insta::assert_snapshot!(
+                unavailable_row,
+                @"Non-admin sandbox (unavailable) (disabled) This backend cannot enforce filesystem isolation. (disabled: Unavailable; choose another option.)"
+            );
+        }
         let mut events: Vec<_> = std::iter::from_fn(|| rx.try_recv().ok()).collect();
         chat.handle_key_event(KeyEvent::from(KeyCode::Down));
         chat.handle_key_event(KeyEvent::from(KeyCode::Enter));

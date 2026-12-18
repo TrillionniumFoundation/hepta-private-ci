@@ -195,10 +195,10 @@ async fn queued_settlement_expiry_retains_terminal_facts_without_text_or_referen
         assert!(observed.terminal_observed);
         assert!(observed.output.is_empty());
         assert!(!observed.succeeded());
+        actor.shutdown().await.unwrap();
         let raw = std::fs::read_to_string(&journal).unwrap();
         assert!(!raw.contains(PRIVATE));
         assert!(!raw.contains("vault://vault-1/queued-object"));
-        actor.shutdown().await.unwrap();
         let reopened = DurableInferenceControl::open(&journal, /*capacity*/ 8).unwrap();
         assert_eq!(reopened.native_record("expiry"), Some(&settled));
     }

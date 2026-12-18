@@ -15,7 +15,7 @@ fn shadow_rechecks_current_witness_before_model_dispatch() {
         NeuronShadowConfigV1::from(&runtime_config(&native)),
         witness.clone(),
     ));
-    let before = checked(fs::read(fixture.0.join("journal")));
+    let before = checked(runtime.snapshot_journal_bytes());
     let mut model = FakeModel::new();
     witness.fail_current.store(true, Ordering::SeqCst);
     assert_eq!(
@@ -36,7 +36,7 @@ fn shadow_rechecks_current_witness_before_model_dispatch() {
         Some(NeuronRuntimeError::Witness(WitnessStoreError::Conflict))
     );
     assert_eq!(model.calls, 0);
-    assert_eq!(checked(fs::read(fixture.0.join("journal"))), before);
+    assert_eq!(checked(runtime.snapshot_journal_bytes()), before);
     assert_eq!(checked(runtime.current_anchor()), None);
     assert_eq!(witness.cas_calls.load(Ordering::SeqCst), 0);
 }
@@ -73,7 +73,7 @@ fn shadow_witness_change_during_model_does_not_append_a_frame() {
         NeuronShadowConfigV1::from(&runtime_config(&native)),
         witness.clone(),
     ));
-    let before = checked(fs::read(fixture.0.join("journal")));
+    let before = checked(runtime.snapshot_journal_bytes());
     let mut model = ChangingWitnessModel {
         model: FakeModel::new(),
         witness: witness.clone(),
@@ -85,7 +85,7 @@ fn shadow_witness_change_during_model_does_not_append_a_frame() {
         Some(NeuronRuntimeError::Witness(WitnessStoreError::Conflict))
     );
     assert_eq!(model.model.calls, 1);
-    assert_eq!(checked(fs::read(fixture.0.join("journal"))), before);
+    assert_eq!(checked(runtime.snapshot_journal_bytes()), before);
     assert_eq!(checked(runtime.current_anchor()), None);
     assert_eq!(witness.cas_calls.load(Ordering::SeqCst), 0);
 }
@@ -104,7 +104,7 @@ fn shadow_checks_registered_scope_and_durable_frontier_before_another_model_call
         witness.clone(),
     ));
     let mut model = FakeModel::new();
-    let initial = checked(fs::read(fixture.0.join("journal")));
+    let initial = checked(runtime.snapshot_journal_bytes());
     let mut wrong_subject = input(1, Digest32::ZERO);
     wrong_subject.subject_id = checked(StableId::new("another-subject"));
     assert!(runtime.tick_shadow(&mut model, wrong_subject).is_err());
@@ -112,9 +112,9 @@ fn shadow_checks_registered_scope_and_durable_frontier_before_another_model_call
     wrong_objective.objective_digest = Digest32::of_bytes(b"another objective");
     assert!(runtime.tick_shadow(&mut model, wrong_objective).is_err());
     assert_eq!(model.calls, 0);
-    assert_eq!(checked(fs::read(fixture.0.join("journal"))), initial);
+    assert_eq!(checked(runtime.snapshot_journal_bytes()), initial);
     let first = checked(runtime.tick_shadow(&mut model, input(1, Digest32::ZERO)));
-    let before = checked(fs::read(fixture.0.join("journal")));
+    let before = checked(runtime.snapshot_journal_bytes());
     let mut stale_clock = input(2, first.checkpoint_after);
     stale_clock.monotonic_time_micros = 1000;
     assert_eq!(
@@ -140,9 +140,9 @@ fn shadow_checks_registered_scope_and_durable_frontier_before_another_model_call
         )))
     );
     assert_eq!(model.calls, 1);
-    assert_eq!(checked(fs::read(fixture.0.join("journal"))), before);
+    assert_eq!(checked(runtime.snapshot_journal_bytes()), before);
     let second = checked(runtime.tick_shadow(&mut model, input(2, first.checkpoint_after)));
-    let full = checked(fs::read(fixture.0.join("journal")));
+    let full = checked(runtime.snapshot_journal_bytes());
     assert_eq!(
         runtime
             .tick_shadow(&mut model, input(3, second.checkpoint_after))
@@ -150,7 +150,7 @@ fn shadow_checks_registered_scope_and_durable_frontier_before_another_model_call
         Some(NeuronRuntimeError::Journal(JournalError::Capacity))
     );
     assert_eq!(model.calls, 2);
-    assert_eq!(checked(fs::read(fixture.0.join("journal"))), full);
+    assert_eq!(checked(runtime.snapshot_journal_bytes()), full);
     assert_eq!(
         checked(runtime.current_anchor()),
         checked(witness.current())

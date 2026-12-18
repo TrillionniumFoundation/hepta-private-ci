@@ -129,8 +129,9 @@ pub(super) struct Checkpoint {
     verifier: Arc<Verifier>,
 }
 
-impl ObjectiveSenderCheckpoint for Checkpoint {
-    async fn acknowledge_current(
+impl Checkpoint {
+    // Synthetic fixture response only; no external Current is published here.
+    async fn respond_to_fixture_request(
         &self,
         current: &CognitiveRecoveryAnchor,
         writer: &ObjectiveSenderWriterFence,
@@ -163,6 +164,24 @@ impl ObjectiveSenderCheckpoint for Checkpoint {
             }
         }
         Ok(current.clone())
+    }
+}
+
+impl ObjectiveSenderCheckpoint for Checkpoint {
+    async fn acknowledge_current(
+        &self,
+        current: &CognitiveRecoveryAnchor,
+        writer: &ObjectiveSenderWriterFence,
+    ) -> Result<CognitiveRecoveryAnchor, ObjectiveSenderCheckpointError> {
+        self.respond_to_fixture_request(current, writer).await
+    }
+
+    async fn confirm_retained_current(
+        &self,
+        current: &CognitiveRecoveryAnchor,
+        writer: &ObjectiveSenderWriterFence,
+    ) -> Result<CognitiveRecoveryAnchor, ObjectiveSenderCheckpointError> {
+        self.respond_to_fixture_request(current, writer).await
     }
 }
 

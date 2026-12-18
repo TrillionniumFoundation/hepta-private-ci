@@ -42,7 +42,7 @@ fn legacy_record_bytes(record: &NativeRunRecord) -> Vec<u8> {
 
 // Read the already-owned descriptor, including on Windows where opening the
 // pathname again can conflict with the existing exclusive journal lock.
-fn owned_bytes(file: &mut File) -> std::io::Result<Vec<u8>> {
+pub(super) fn owned_bytes(file: &mut File) -> std::io::Result<Vec<u8>> {
     let original = file.stream_position()?;
     let read = (|| {
         file.seek(SeekFrom::Start(/*offset*/ 0))?;

@@ -387,8 +387,10 @@ fn every_compaction_failpoint_reopens_a_complete_generation() {
         control
             .stop_native_before_dispatch("request-1", "test stop".to_string())
             .unwrap();
+        let mut reached = false;
         let mut failpoint = |observed| {
             if observed == stage {
+                reached = true;
                 Err(Error::Io("deterministic maintenance failure".to_string()))
             } else {
                 Ok(())
@@ -398,6 +400,10 @@ fn every_compaction_failpoint_reopens_a_complete_generation() {
             control.compact_native_journal_with_failpoint(NOW, &mut failpoint),
             Err(Error::Io(_))
         ));
+        assert!(
+            reached,
+            "compaction must reach the requested maintenance stage"
+        );
         drop(control);
         let reopened = DurableInferenceControl::open(&paths.journal, 8).unwrap();
         assert_eq!(
@@ -419,8 +425,10 @@ fn every_compaction_failpoint_reopens_a_complete_generation() {
         control
             .stop_native_before_dispatch("request-1", "test stop".to_string())
             .unwrap();
+        let mut reached = false;
         let mut failpoint = |observed| {
             if observed == stage {
+                reached = true;
                 Err(Error::Io("deterministic maintenance failure".to_string()))
             } else {
                 Ok(())
@@ -430,6 +438,10 @@ fn every_compaction_failpoint_reopens_a_complete_generation() {
             control.compact_native_journal_with_failpoint(NOW, &mut failpoint),
             Err(Error::Io(_))
         ));
+        assert!(
+            reached,
+            "compaction must reach the requested maintenance stage"
+        );
         drop(control);
         let reopened = DurableInferenceControl::open(&paths.journal, 8).unwrap();
         assert_eq!(reopened.native_metrics(NOW).checkpoint_generation, 1);
@@ -660,3 +672,41 @@ mod compatibility_tests;
 
 #[path = "native_control_v2_boundary_tests.rs"]
 mod boundary_tests;
+
+#[cfg(unix)]
+#[test]
+fn compaction_preserves_the_owned_regular_journal_identity() {
+    use std::os::unix::fs::PermissionsExt;
+    use std::os::unix::fs::symlink;
+
+    for use_symlink in [false, true] {
+        let paths = TestPaths::new(&format!("owned-path-identity-{use_symlink}"));
+        let mut control = DurableInferenceControl::open(&paths.journal, /*capacity*/ 8).unwrap();
+        control
+            .reserve_native(request("request-1"), /*maximum_in_flight*/ 1)
+            .unwrap();
+        let before = compatibility_tests::owned_bytes(&mut control.file).unwrap();
+        let original = paths.directory.join("original.journal");
+        fs::rename(&paths.journal, &original).unwrap();
+        if use_symlink {
+            symlink(&original, &paths.journal).unwrap();
+        } else {
+            fs::write(&paths.journal, &before).unwrap();
+            fs::set_permissions(&paths.journal, fs::Permissions::from_mode(0o600)).unwrap();
+        }
+        assert_eq!(
+            control.compact_native_journal(),
+            Err(Error::CorruptJournal("native journal path identity"))
+        );
+        assert!(control.poisoned);
+        assert_eq!(fs::read(&original).unwrap(), before);
+        assert_eq!(fs::read(&paths.journal).unwrap(), before);
+        assert_eq!(
+            fs::symlink_metadata(&paths.journal)
+                .unwrap()
+                .file_type()
+                .is_symlink(),
+            use_symlink
+        );
+    }
+}

@@ -40,6 +40,11 @@ pub struct NeuronShadowRuntimeV1<W: AnchorWitnessStore> {
 }
 
 impl<W: AnchorWitnessStore> NeuronShadowRuntimeV1<W> {
+    #[cfg(test)]
+    pub(super) fn snapshot_journal_bytes(&mut self) -> std::io::Result<Vec<u8>> {
+        self.journal.snapshot_bytes()
+    }
+
     pub fn bootstrap_shadow(
         file: File,
         native: SparseConfig,

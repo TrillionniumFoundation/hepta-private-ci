@@ -1,5 +1,6 @@
 use pretty_assertions::assert_eq;
 
+use super::compatibility_tests::owned_bytes;
 use super::*;
 
 fn held_run(control: &mut DurableInferenceControl, fixture: &AuthorityFixture) -> NativeRunRecord {
@@ -105,7 +106,7 @@ fn reconciliation_rechecks_its_window_without_requiring_a_live_dispatch_lease() 
         let mut control = DurableInferenceControl::open(&paths.journal, 8).unwrap();
         let held = held_run(&mut control, &fixture);
         let verified = reconciliation(&fixture, &held, expires);
-        let before = fs::read(&paths.journal).unwrap();
+        let before = owned_bytes(&mut control.file).unwrap();
         let result = control.reconcile_native("request-1", &fixture.plan, apply_at, &verified);
         if accepted {
             assert!(fixture.plan.assert_valid_at(apply_at).is_err());
@@ -121,7 +122,7 @@ fn reconciliation_rechecks_its_window_without_requiring_a_live_dispatch_lease() 
             assert!(verified.assert_valid_at(apply_at).is_err());
             assert_eq!(result, Err(Error::InvalidTime));
             assert_eq!(control.native_record("request-1"), Some(&held));
-            assert_eq!(fs::read(&paths.journal).unwrap(), before);
+            assert_eq!(owned_bytes(&mut control.file).unwrap(), before);
         }
     }
 }
@@ -139,7 +140,7 @@ fn dual_retirement_rechecks_its_window_without_requiring_a_live_dispatch_lease()
         let mut control = DurableInferenceControl::open(&paths.journal, 8).unwrap();
         let held = held_run(&mut control, &fixture);
         let verified = retirement(&fixture, &held, expires);
-        let before = fs::read(&paths.journal).unwrap();
+        let before = owned_bytes(&mut control.file).unwrap();
         let result =
             control.retire_native_indeterminate("request-1", &fixture.plan, apply_at, &verified);
         if accepted {
@@ -155,7 +156,7 @@ fn dual_retirement_rechecks_its_window_without_requiring_a_live_dispatch_lease()
             assert!(verified.assert_valid_at(apply_at).is_err());
             assert_eq!(result, Err(Error::InvalidTime));
             assert_eq!(control.native_record("request-1"), Some(&held));
-            assert_eq!(fs::read(&paths.journal).unwrap(), before);
+            assert_eq!(owned_bytes(&mut control.file).unwrap(), before);
         }
     }
 }

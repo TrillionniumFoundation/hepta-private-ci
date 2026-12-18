@@ -310,11 +310,6 @@ async fn signed_post_effect_terminal_reply_loss_keeps_exact_durable_result() {
             .output
             .contains("private output")
     );
-    assert!(
-        !std::fs::read_to_string(&journal)
-            .unwrap()
-            .contains("private output")
-    );
     assert_eq!(
         writer
             .reserve(signed::request("signed-loss"), 1)
@@ -335,6 +330,11 @@ async fn signed_post_effect_terminal_reply_loss_keeps_exact_durable_result() {
     );
     assert_eq!(writer.queue_metrics().unwrap().successful_replies_lost, 1);
     actor.shutdown().await.unwrap();
+    assert!(
+        !std::fs::read_to_string(&journal)
+            .unwrap()
+            .contains("private output")
+    );
     let reopened = DurableInferenceControl::open(&journal, 8).unwrap();
     assert_eq!(reopened.native_record("signed-loss"), Some(&settled));
 }

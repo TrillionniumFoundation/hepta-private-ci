@@ -3,7 +3,9 @@ use super::NativeRunControl;
 use super::Result;
 use super::unix_time_ms;
 use crate::NativeJournalWriterActor;
+use crate::control_actor::NativeControlActorError;
 use crate::control_actor_signed_fixture as fixture;
+use crate::control_port::NativeControlPortError;
 use codex_hepta_infer_core::durable_control::native::NativeBoundaryStatus;
 use codex_hepta_infer_core::durable_control::native::NativeOwnerAuthority;
 use codex_hepta_infer_core::durable_control::native::NativeReservationState;
@@ -112,9 +114,9 @@ async fn authorized_live_result_keeps_durable_cancellation_and_storage_policy() 
         } else {
             assert_eq!(live.output, plaintext);
         }
-        assert!(!std::fs::read_to_string(&journal)?.contains(plaintext));
         drop(handle);
         actor.shutdown().await?;
+        assert!(!std::fs::read_to_string(&journal)?.contains(plaintext));
         directory.close()?;
     }
     Ok(())
@@ -157,12 +159,22 @@ async fn authorized_owner_loss_is_retained_without_partial_plaintext() -> Result
             .is_some_and(|output| output.output.is_empty()
                 && matches!(output.owner_authority, NativeOwnerAuthority::Lost { .. }))
     );
-    let settled = control
-        .settle_native(
-            "lost",
-            fixture::terminal_output("thread-lost", "turn-1", "later-private-text"),
-        )
-        .await?;
+    let mut later = fixture::terminal_output("thread-lost", "turn-1", "later-private-text");
+    // A fresh provider result cannot restore authority after durable owner loss.
+    let rejected = control
+        .settle_native("lost", later.clone())
+        .await
+        .expect_err("late provider readiness cannot erase retained owner loss");
+    assert!(matches!(
+        rejected.downcast_ref::<NativeControlPortError>(),
+        Some(NativeControlPortError::Actor(NativeControlActorError::Control(reason)))
+            if reason == "Conflict"
+    ));
+    assert_eq!(control.native_record("lost").await?, Some(recorded.clone()));
+    // The real recovery caller carries the retained owner and boundary into
+    // the late terminal observation before invoking authorized settlement.
+    super::super::retain_reconciled_native_facts(&mut later, recorded.observation.as_ref());
+    let settled = control.settle_native("lost", later).await?;
     let output = super::super::control::normalized_live_output(
         settled,
         Some((
@@ -177,11 +189,11 @@ async fn authorized_owner_loss_is_retained_without_partial_plaintext() -> Result
     assert_eq!(output.boundary_status, NativeBoundaryStatus::Quarantined);
     assert!(!output.succeeded());
     assert!(output.output.is_empty());
+    drop(handle);
+    actor.shutdown().await?;
     let journal_text = std::fs::read_to_string(&journal)?;
     assert!(!journal_text.contains("partial-private-text"));
     assert!(!journal_text.contains("later-private-text"));
-    drop(handle);
-    actor.shutdown().await?;
     directory.close()?;
     Ok(())
 }
@@ -266,8 +278,8 @@ fn plaintext_disclosure_rechecks_expiry_after_the_durable_reply() -> Result<()> 
     assert!(visible.output.is_empty());
     // A later disclosure check does not rewrite the real earlier completion.
     assert_eq!(owner.native_record("reply-expiry"), Some(&persisted));
-    assert!(!std::fs::read_to_string(&journal)?.contains(plaintext));
     drop(owner);
+    assert!(!std::fs::read_to_string(&journal)?.contains(plaintext));
     directory.close()?;
     Ok(())
 }
@@ -359,10 +371,10 @@ async fn protector_error_cannot_echo_plaintext_into_return_or_durable_terminal()
     assert!(observed.output.is_empty());
     assert!(!serde_json::to_string(&record)?.contains(VAULT_SENTINEL));
     assert!(!serde_json::to_string(&record)?.contains(PROVIDER_REASON_SENTINEL));
-    assert!(!std::fs::read_to_string(&journal)?.contains(VAULT_SENTINEL));
-    assert!(!std::fs::read_to_string(&journal)?.contains(PROVIDER_REASON_SENTINEL));
     drop(handle);
     actor.shutdown().await?;
+    assert!(!std::fs::read_to_string(&journal)?.contains(VAULT_SENTINEL));
+    assert!(!std::fs::read_to_string(&journal)?.contains(PROVIDER_REASON_SENTINEL));
     let reopened = DurableInferenceControl::open(&journal, /*capacity*/ 8)?;
     assert_eq!(reopened.native_record("protector-error"), Some(&record));
     drop(reopened);

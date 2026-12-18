@@ -4,7 +4,6 @@
 use std::sync::atomic::AtomicBool;
 
 use codex_hepta_contracts::AgentId;
-use codex_hepta_contracts::Sha256Digest;
 use codex_hepta_fleet::AgentLifecycle;
 use codex_hepta_fleet::AgentManifest;
 use codex_hepta_fleet::FleetRegistry;
@@ -13,7 +12,6 @@ use codex_hepta_fleet::WorkspaceBinding;
 use codex_hepta_memory::CognitiveRecoveryRequirement;
 use codex_hepta_memory::CognitiveStore;
 use codex_hepta_memory::ProductionAuthorityLease;
-use codex_hepta_memory::ProductionAuthorityToken;
 use codex_hepta_memory::ProductionAuthorityVerifier;
 use codex_hepta_paths::HeptaFleetRoot;
 use codex_hepta_types::Digest32;
@@ -28,6 +26,9 @@ use crate::native_memory_shadow_namespace::tests::profile;
 use crate::native_memory_test_support::Fixture;
 use crate::native_memory_test_support::Verifier;
 use crate::state::TestObjectiveClockCase as ClockCase;
+
+#[path = "native_memory_registration_lease_fixture.rs"]
+mod lease_fixture;
 
 // A test host explicitly binds the distinct local lease and process generation.
 // The default verifier continues to admit only the equal-generation profile.
@@ -156,22 +157,19 @@ async fn starting_factory_fixture_with_lease_generation(
     let store = CognitiveStore::open(&config.identity().layout)
         .await
         .map_err(|error| error.to_string())?;
+    let verifier = Arc::new(Verifier(AtomicBool::default()));
+    let authority = lease_fixture::authority_with_released_predecessors(
+        &store,
+        owner,
+        lease_generation,
+        Arc::clone(&verifier),
+    )
+    .await?;
     let anchor = store
         .recovery_anchor()
         .await
         .map_err(|error| error.to_string())?;
     store.close().await;
-    let authority = ProductionAuthorityLease::from_verified_parts(
-        owner,
-        Sha256Digest::for_bytes(b"registered-source-test"),
-        /*authority_epoch*/ 1,
-        /*owner_epoch*/ 1,
-        crate::authbus_ingress::now_ms().map_err(|error| error.to_string())? / 1000 + 3600,
-        ProductionAuthorityToken::from_verified_bytes(b"registered-source-test".to_vec())
-            .map_err(|error| error.to_string())?,
-    )
-    .map_err(|error| error.to_string())?;
-    let verifier = Arc::new(Verifier(AtomicBool::default()));
     let writer_verifier: Arc<dyn ProductionAuthorityVerifier> = if lease_generation == 1 {
         verifier.clone()
     } else {

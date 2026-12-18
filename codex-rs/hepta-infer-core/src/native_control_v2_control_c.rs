@@ -113,7 +113,18 @@ impl DurableInferenceControl {
         now_unix_ms: u64,
         failpoint: &mut dyn NativeMaintenanceFailpoint,
     ) -> Result<NativeMaintenanceReceipt, Error> {
-        let current_bytes = read_native_private_file(&self.path, super::MAX_JOURNAL_BYTES)?;
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::MetadataExt;
+            let named = fs::symlink_metadata(&self.path)?;
+            let owned = self.file.metadata()?;
+            if !named.is_file() || (named.dev(), named.ino()) != (owned.dev(), owned.ino()) {
+                return Err(Error::CorruptJournal("native journal path identity"));
+            }
+        }
+        // Read through the existing owner handle; reopening the pathname
+        // conflicts with the same owner's exclusive Windows byte-range lock.
+        let current_bytes = read_native_private_handle(&mut self.file, super::MAX_JOURNAL_BYTES)?;
         if current_bytes.len() as u64 != self.journal_bytes {
             return Err(Error::CorruptJournal("journal metadata drift"));
         }

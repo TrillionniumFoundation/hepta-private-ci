@@ -368,8 +368,6 @@ fn temporary_generation_path(path: &Path, generation: u64, now_unix_ms: u64) -> 
 // after metadata inspection. Unix opens reject final links and never wait for
 // a FIFO writer. A trusted owner's concurrent writes still fail digest checks.
 fn read_native_private_file(path: &Path, maximum_bytes: u64) -> Result<Vec<u8>, Error> {
-    use std::io::Read;
-
     let mut options = OpenOptions::new();
     options.read(true);
     #[cfg(unix)]
@@ -377,7 +375,20 @@ fn read_native_private_file(path: &Path, maximum_bytes: u64) -> Result<Vec<u8>, 
         use std::os::unix::fs::OpenOptionsExt;
         options.custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK);
     }
-    let file = options.open(path)?;
+    let mut file = options.open(path)?;
+    read_native_private_handle(&mut file, maximum_bytes)
+}
+
+// Preserve the original cursor while inspecting the locked owner descriptor.
+// The same type, private-mode and byte bounds apply to pathname and owner reads.
+fn read_native_private_handle(
+    file: &mut std::fs::File,
+    maximum_bytes: u64,
+) -> Result<Vec<u8>, Error> {
+    use std::io::Read;
+    use std::io::Seek;
+    use std::io::SeekFrom;
+
     let metadata = file.metadata()?;
     if !metadata.is_file() {
         return Err(Error::CorruptJournal("native private file type"));
@@ -395,12 +406,21 @@ fn read_native_private_file(path: &Path, maximum_bytes: u64) -> Result<Vec<u8>, 
     let read_limit = maximum_bytes
         .checked_add(1)
         .ok_or(Error::ArithmeticOverflow)?;
-    let mut bytes = Vec::new();
-    file.take(read_limit).read_to_end(&mut bytes)?;
-    if bytes.len() as u64 > maximum_bytes {
-        return Err(Error::CapacityExceeded);
+    let original = file.stream_position()?;
+    let read = (|| -> Result<Vec<u8>, Error> {
+        file.seek(SeekFrom::Start(/*offset*/ 0))?;
+        let mut bytes = Vec::new();
+        (&mut *file).take(read_limit).read_to_end(&mut bytes)?;
+        if bytes.len() as u64 > maximum_bytes {
+            return Err(Error::CapacityExceeded);
+        }
+        Ok(bytes)
+    })();
+    let restored = file.seek(SeekFrom::Start(original));
+    match (read, restored) {
+        (_, Err(error)) => Err(Error::from(error)),
+        (result, Ok(_)) => result,
     }
-    Ok(bytes)
 }
 
 fn write_content_addressed(path: &Path, bytes: &[u8]) -> Result<(), Error> {
