@@ -12,6 +12,7 @@ use codex_hepta_infer_worker_host::native_app_server::NativeRunOutput;
 use codex_hepta_infer_worker_host::native_app_server::NativeTerminalObserverV1;
 use codex_hepta_learning_ledger::*;
 use codex_hepta_types::Digest32;
+use codex_hepta_types::FixedQ32;
 use tokio::sync::Notify;
 
 use crate::owners::Signing;
@@ -22,6 +23,12 @@ use crate::owners::{self};
 pub(super) enum ObserverMode {
     Censored,
     NeverReturns,
+    /// Independent deterministic evaluation target for this test only. Physical
+    /// completion alone still follows the unchanged Censored profile.
+    ExactOutputFixture {
+        expected: &'static str,
+        value: FixedQ32,
+    },
 }
 
 pub(super) struct Observer {
@@ -127,6 +134,15 @@ impl NativeTerminalObserverV1 for Observer {
                 std::future::pending::<()>().await;
             }
             let now = owners::now_ms().map_err(|error| error.to_string())?;
+            let target = match &self.mode {
+                ObserverMode::ExactOutputFixture { expected, value } => {
+                    if output.output != *expected {
+                        return Err("independent fixture output evaluation refused".into());
+                    }
+                    Some(*value)
+                }
+                ObserverMode::Censored | ObserverMode::NeverReturns => None,
+            };
             let outcome = AuthenticatedOutcomeV1 {
                 record_id: id(&format!("{}.outcome-record", binding.observation.run_id))
                     .map_err(|error| error.to_string())?,
@@ -134,8 +150,8 @@ impl NativeTerminalObserverV1 for Observer {
                     .map_err(|error| error.to_string())?,
                 episode_id: binding.observation.run_id.clone(),
                 observer: self.signing.principals[1].clone(),
-                observed_at: None,
-                value: None,
+                observed_at: target.map(|_| now),
+                value: target,
                 unit_profile_digest: digest("capture.units"),
                 support_digest: binding
                     .outcome_support_digest()
@@ -143,11 +159,19 @@ impl NativeTerminalObserverV1 for Observer {
                 watermark: OutcomeWatermarkV1 {
                     latest_observable_at: now,
                     expected_delay_profile_digest: digest("capture.delay"),
-                    terminality: OutcomeTerminalityV1::Censored,
-                    censoring_reason: Some(
-                        id("usefulness-not-independently-observed")
-                            .map_err(|error| error.to_string())?,
-                    ),
+                    terminality: if target.is_some() {
+                        OutcomeTerminalityV1::Terminal
+                    } else {
+                        OutcomeTerminalityV1::Censored
+                    },
+                    censoring_reason: if target.is_none() {
+                        Some(
+                            id("usefulness-not-independently-observed")
+                                .map_err(|error| error.to_string())?,
+                        )
+                    } else {
+                        None
+                    },
                     correction_predecessor: None,
                     finalized_at: Some(now),
                 },
