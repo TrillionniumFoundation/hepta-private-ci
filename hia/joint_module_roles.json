@@ -1491,6 +1491,37 @@
       "raw_abi_gate": "test_learning_ledger_append_abi.py",
       "source_sha256": "b68e70406791564c778f76c7f5bba722e873f9f2d633f8ceb5338768da80a7b4",
       "source_git_blob": "cab8ccad7c61bdb6a3b1a54c53af6062bcc9f328"
+    },
+    {
+      "module": "learning_ledger_retrieval",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/learning_ledger_retrieval.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "LearningLedger::validate_retrieval_assignment candidate and selected/delivered limits, assignment/delivery propensity, index range, selected subset of legal, delivered subset of selected, and exposure consistency. This runs at the original position after normalization and support-digest validation in append and snapshot/durable replay. Rust retains all normalization, digesting, indexing and persistent I/O.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-learning-ledger",
+          "path": "codex-rs/hepta-learning-ledger"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-learning-ledger",
+              "path": "codex-rs/hepta-learning-ledger"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_learning_ledger_retrieval_abi.py",
+      "source_sha256": "f16590c084a56d919ad735c23fb628f23b0b5e01ec3f31fe135f914267cdfdd4",
+      "source_git_blob": "d5e54ce60376682604845c5c941535d9258c601a"
     }
   ],
   "platform_components": [

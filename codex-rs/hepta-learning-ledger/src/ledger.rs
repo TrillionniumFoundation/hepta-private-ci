@@ -32,6 +32,7 @@ use crate::UnlearningLineageEventV1;
 const MAX_RECORDS: usize = 1_000_000;
 const MAX_CANDIDATES: usize = 128;
 const MAX_RETRIEVAL_CANDIDATES: usize = 512;
+#[cfg(not(feature = "hia-native"))]
 const MAX_RETRIEVAL_SELECTED: usize = 16;
 const MAX_CREDIT_ALLOCATIONS: usize = 256;
 const EVENT_DIGEST_DOMAIN: &[u8] = b"hepta.learning-ledger.event.v1";
@@ -422,6 +423,15 @@ impl LearningLedger {
         Ok(())
     }
 
+    #[cfg(feature = "hia-native")]
+    fn validate_retrieval_assignment(
+        &self,
+        assignment: &RetrievalAssignmentFact,
+    ) -> Result<(), LedgerError> {
+        crate::retrieval_validation_native::validate(assignment)
+    }
+
+    #[cfg(not(feature = "hia-native"))]
     fn validate_retrieval_assignment(
         &self,
         assignment: &RetrievalAssignmentFact,
@@ -1637,3 +1647,11 @@ mod append_transition_tests;
 #[cfg(all(test, feature = "hia-native"))]
 #[path = "append_transition_oracle.rs"]
 mod append_transition_oracle;
+
+#[cfg(test)]
+#[path = "retrieval_validation_tests.rs"]
+mod retrieval_validation_tests;
+
+#[cfg(all(test, feature = "hia-native"))]
+#[path = "retrieval_validation_oracle.rs"]
+mod retrieval_validation_oracle;

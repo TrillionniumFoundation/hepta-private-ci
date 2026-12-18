@@ -77,4 +77,7 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_LEARNING_LEDGER_APPEND").is_some() {
         link_native("learning_ledger_append");
     }
+    if std::env::var_os("CARGO_FEATURE_LEARNING_LEDGER_RETRIEVAL").is_some() {
+        link_native("learning_ledger_retrieval");
+    }
 }
