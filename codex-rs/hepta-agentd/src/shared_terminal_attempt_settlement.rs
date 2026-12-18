@@ -16,7 +16,11 @@ use crate::shared_terminal_clock::SharedTerminalClockV1;
 mod store;
 pub use store::{TerminalAttemptOpenV1, TerminalAttemptReadbackV1, TerminalAttemptStoreErrorV1};
 use store::TerminalAttemptStoreV1;
-pub(super) struct TerminalAttemptOwnerV1 { store: TerminalAttemptStoreV1, active: Option<String> }
+#[path = "shared_terminal_legacy_settlement.rs"]
+mod legacy;
+pub use legacy::TerminalLegacyTrainingOutcomeV2;
+pub(crate) use legacy::TrainingDispatchV2;
+pub(super) struct TerminalAttemptOwnerV1 { store: TerminalAttemptStoreV1, active: Option<String>, legacy_active: bool }
 
 impl SharedTerminalRuntimeBootstrapV1 {
     /// Host composition only: original independent files, never a wire path or caller cost.
@@ -29,7 +33,7 @@ impl SharedTerminalRuntimeBootstrapV1 {
         let scope = Digest32::of_bytes(format!("hepta.terminal-attempt-owner.v1:{}:{}",
             identity.agent_id, codex_hepta_memory::workspace_binding_digest(&identity.workspace)).as_bytes());
         self.owner.terminal_attempts = Some(TerminalAttemptOwnerV1 {
-            store: TerminalAttemptStoreV1::open(journal, witness, scope, mode)?, active: None,
+            store: TerminalAttemptStoreV1::open(journal, witness, scope, mode)?, active: None, legacy_active: false,
         });
         Ok(self)
     }
@@ -131,6 +135,9 @@ impl SharedTerminalRuntimeOwnerV1 {
 
     /// Called only after run()'s final admission check and before oneshot send.
     pub(super) fn settle_terminal_result_v1(&mut self, result: Result<Reply, Error>) -> Result<Reply, Error> {
+        if self.terminal_attempts.as_ref().is_some_and(|owner| owner.legacy_active) {
+            return self.settle_legacy_training_result_v2(result);
+        }
         let Some(owner) = self.terminal_attempts.as_mut() else { return result; };
         let Some(id) = owner.active.take() else { return result; };
         let (mut attempt, changed) = match result {

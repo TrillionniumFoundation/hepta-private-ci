@@ -32,7 +32,7 @@ pub(super) async fn exercise(
             process_budget: SharedTerminalProcessBudgetV2::new(u64::MAX).unwrap(),
         }))
     };
-    let Reply::TerminalTableUpdateV2(attempt) = fixture.handle.call(
+    let Reply::TerminalTableUpdateV2(attempt) = fixture.train(id("table-update-success"),
         request(model.clone(), LearningEvidenceRoleV1::Evaluator, next.clone()),
     ).await.expect("owner update dispatch") else { panic!("update reply") };
     if !cfg!(target_os = "linux") {
@@ -86,7 +86,7 @@ pub(super) async fn exercise(
     // Use a valid next-generation profile for this child; only the wrong role is changed.
     next.artifact_id = id("native-owner-update-rejected");
     next.generation = Generation::new(3).unwrap();
-    let Reply::TerminalTableUpdateV2(rejected) = fixture.handle.call(request(
+    let Reply::TerminalTableUpdateV2(rejected) = fixture.train(id("table-update-wrong-role"), request(
         child, LearningEvidenceRoleV1::Generator, next.clone(),
     )).await.expect("wrong-role attempt retained") else { panic!("attempt") };
     assert!(matches!(rejected.outcome(), Err(TerminalTableUpdateErrorV2::Runtime(error))

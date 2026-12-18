@@ -44,7 +44,12 @@ pub(super) async fn exercise(
         }
         let mut selected_bindings = bindings.to_vec();
         if matches!(case, Case::MissingRelation) { selected_bindings.pop(); }
-        let Reply::TrainingAttempt(attempt) = fixture.handle.call(Request::TrainBoundObserved {
+        let attempt_id = super::super::support::id(match case {
+            Case::Success => "observed-success", Case::ShortBudget => "observed-short-budget",
+            Case::Cancelled => "observed-cancelled", Case::InsufficientSamples => "observed-insufficient",
+            Case::MissingRelation => "observed-missing-relation",
+        });
+        let Reply::TrainingAttempt(attempt) = fixture.train(attempt_id, Request::TrainBoundObserved {
             policy_id: policy_id.clone(),
             dataset: Box::new(dataset.clone()),
             profile: selected_profile,

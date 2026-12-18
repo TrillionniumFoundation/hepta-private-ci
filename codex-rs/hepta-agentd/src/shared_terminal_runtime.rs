@@ -32,7 +32,7 @@ mod observed;
 mod process_memory;
 #[path = "shared_terminal_attempt_settlement.rs"]
 mod attempt_settlement;
-pub use attempt_settlement::{TerminalAttemptOpenV1, TerminalAttemptReadbackV1, TerminalAttemptStoreErrorV1};
+pub use attempt_settlement::{TerminalAttemptOpenV1, TerminalAttemptReadbackV1, TerminalAttemptStoreErrorV1, TerminalLegacyTrainingOutcomeV2};
 #[path = "shared_terminal_table_update_runtime.rs"]
 mod table_update;
 pub use table_update::TerminalTableUpdateAttemptV2;
@@ -246,6 +246,10 @@ impl SharedTerminalRuntimeOwnerV1 {
     ) -> Result<SharedTerminalRuntimeReplyV1, SharedTerminalRuntimeErrorV1> {
         use SharedTerminalRuntimeReplyV1 as Reply;
         use SharedTerminalRuntimeRequestV1 as Request;
+        let request = match self.prepare_training_dispatch_v2(request)? {
+            attempt_settlement::TrainingDispatchV2::Execute(request) => request,
+            attempt_settlement::TrainingDispatchV2::Readback(reply) => return Ok(reply),
+        };
         let clock = SharedTerminalClockV1::NativeMilliseconds;
         let learning = Arc::clone(&self.learning);
         let mut check_ledger = |candidate: &SharedTerminalCandidateV1, _| {
@@ -415,6 +419,7 @@ impl SharedTerminalRuntimeOwnerV1 {
             Request::TrainBoundProcessObservedV2(request) => {
                 self.train_bound_process_observed_v2(*request, state, cancellation).await
             }
+            Request::TrainWithAttemptV2 { .. } => return Err(SharedTerminalRuntimeErrorV1::Binding("nested training envelope")),
             Request::ReadTerminalAttemptV1 { attempt_id } => self.read_terminal_attempt_v1(&attempt_id)?,
             Request::TrainTerminalTableSettledV1 { attempt_id, request } => {
                 self.train_terminal_table_settled_v1(attempt_id, *request, state, cancellation).await?

@@ -209,6 +209,12 @@ impl SharedTerminalProcessTrainingAttemptV2 {
         Option<TerminalCellFitWorkV1>, SharedTerminalProcessWorkV2,
     ) { (self.outcome, self.fit_work, self.process_work) }
 
+    pub(super) fn reject_for_settlement(&mut self) {
+        if self.outcome.is_ok() {
+            self.outcome = Err(SharedTerminalProcessTrainingErrorV2::Runtime(Box::new(
+                RuntimeError::Binding("durable training settlement unavailable"))));
+        }
+    }
     pub(super) fn reject_after_admission_change(&mut self) {
         if self.outcome.is_ok() {
             self.outcome = Err(SharedTerminalProcessTrainingErrorV2::AdmissionChanged);

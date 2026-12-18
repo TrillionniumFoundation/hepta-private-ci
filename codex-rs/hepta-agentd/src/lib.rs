@@ -111,6 +111,7 @@ pub use shared_terminal_runtime::SignedNativeTerminalOutcomeV1;
 pub use shared_terminal_runtime::TerminalAttemptOpenV1;
 pub use shared_terminal_runtime::TerminalAttemptReadbackV1;
 pub use shared_terminal_runtime::TerminalAttemptStoreErrorV1;
+pub use shared_terminal_runtime::TerminalLegacyTrainingOutcomeV2;
 pub use shared_terminal_runtime::TerminalTableUpdateAttemptV2;
 pub use shared_terminal_runtime::TerminalTableUpdateErrorV2;
 pub use shared_terminal_runtime::TerminalTableUpdateRequestV2;

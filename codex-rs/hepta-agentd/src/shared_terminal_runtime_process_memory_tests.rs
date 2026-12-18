@@ -43,7 +43,11 @@ pub(super) async fn exercise(
         let mut profile = profile.clone();
         if matches!(case, Case::InsufficientSamples) { profile.minimum_samples_per_action = 2; }
         let limit = if matches!(case, Case::PreviousProcessPeak) { 1 } else { u64::MAX };
-        let Reply::ProcessTrainingAttemptV2(attempt) = fixture.handle.call(
+        let attempt_id = super::super::support::id(match case {
+            Case::Success => "process-success", Case::PreviousProcessPeak => "process-old-peak",
+            Case::Cancelled => "process-cancelled", Case::InsufficientSamples => "process-insufficient",
+        });
+        let Reply::ProcessTrainingAttemptV2(attempt) = fixture.train(attempt_id,
             Request::TrainBoundProcessObservedV2(Box::new(SharedTerminalProcessTrainingRequestV2 {
                 policy_id: policy_id.clone(), dataset: Box::new(dataset.clone()),
                 profile, source_bindings: bindings.to_vec(), control,

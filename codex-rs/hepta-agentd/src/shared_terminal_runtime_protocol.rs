@@ -99,6 +99,8 @@ pub enum SharedTerminalRuntimeRequestV1 {
     /// Linux reported-process memory basis; V1 working bytes remain unobserved.
     TrainBoundProcessObservedV2(Box<SharedTerminalProcessTrainingRequestV2>),
     TrainTerminalTableV2(Box<TerminalTableUpdateRequestV2>),
+    /// Caller-selected identity; only the five legacy training operations are accepted inside.
+    TrainWithAttemptV2 { attempt_id: StableId, request: Box<SharedTerminalRuntimeRequestV1> },
     TrainTerminalTableSettledV1 { attempt_id: StableId, request: Box<TerminalTableUpdateRequestV2> },
     ReadTerminalAttemptV1 { attempt_id: StableId },
     PublishTerminalTableV2 {
@@ -132,6 +134,17 @@ pub enum SharedTerminalRuntimeRequestV1 {
     },
 }
 
+impl SharedTerminalRuntimeRequestV1 {
+    pub(crate) fn legacy_training_kind_v2(&self) -> Option<&'static str> {
+        match self {
+            Self::Train { .. } => Some("train"), Self::TrainBound { .. } => Some("train-bound"),
+            Self::TrainBoundObserved { .. } => Some("train-bound-observed"),
+            Self::TrainBoundProcessObservedV2(_) => Some("train-bound-process-observed-v2"),
+            Self::TrainTerminalTableV2(_) => Some("train-terminal-table-v2"), _ => None,
+        }
+    }
+}
+
 pub enum SharedTerminalRuntimeReplyV1 {
     NativeTerminalPrepared(Box<super::PreparedNativeTerminalCaptureV1>),
     Snapshot(Box<LedgerSnapshot>),
@@ -144,6 +157,7 @@ pub enum SharedTerminalRuntimeReplyV1 {
     TerminalTableUpdateV2(Box<TerminalTableUpdateAttemptV2>),
     TerminalTableSettledV1 { attempt: Box<TerminalTableUpdateAttemptV2>, receipt: Box<super::TerminalAttemptReadbackV1> },
     TerminalAttemptReadbackV1(Box<super::TerminalAttemptReadbackV1>),
+    LegacyTrainingSettledV2 { outcome: Box<super::TerminalLegacyTrainingOutcomeV2>, receipt: Box<super::TerminalAttemptReadbackV1> },
     Publication(Box<PublishedSharedTerminalCandidateV1>),
     Loaded(SharedTerminalRuntimeModelV1),
     Prediction(TabularOperatorPredictionV1),
@@ -179,6 +193,15 @@ pub enum SharedTerminalRuntimeErrorV1 {
     TerminalAttemptReadbackAdmissionChangedV1(Box<super::TerminalAttemptReadbackV1>),
     #[error("unexpected terminal attempt result; durable start remains unsettled: {0}")]
     TerminalAttemptUnexpectedV1(Box<SharedTerminalRuntimeErrorV1>),
+    #[error("legacy training final settlement uncertain: {source}")]
+    LegacyTrainingSettlementUncertainV2 {
+        outcome: Box<super::TerminalLegacyTrainingOutcomeV2>, receipt: Box<super::TerminalAttemptReadbackV1>,
+        source: Box<super::TerminalAttemptStoreErrorV1>,
+    },
+    #[error("admission changed after legacy training settlement")]
+    LegacyTrainingSettledAdmissionChangedV2 {
+        original: Box<SharedTerminalRuntimeErrorV1>, receipt: Box<super::TerminalAttemptReadbackV1>,
+    },
     #[error("terminal model cache is full; drop unused handles before loading")]
     ModelCapacity,
     #[error("terminal response unavailable; durable work may need reconciliation")]
@@ -233,7 +256,11 @@ impl SharedTerminalRuntimeErrorV1 {
             }) => Some(
                 SharedTerminalRuntimeRecoveryV1::LedgerCommittedUnacknowledged(receipt.clone()),
             ),
-            Self::TerminalAttemptUnexpectedV1(original) => original.recovery(),
+            Self::TerminalAttemptUnexpectedV1(original)
+            | Self::LegacyTrainingSettledAdmissionChangedV2 { original, .. } => original.recovery(),
+            Self::LegacyTrainingSettlementUncertainV2 { outcome, .. } => match outcome.as_ref() {
+                super::TerminalLegacyTrainingOutcomeV2::Error(original) => original.recovery(), _ => None,
+            },
             Self::TerminalAttemptStoreV1(_)
             | Self::TerminalAttemptSettlementUncertainV1 { .. }
             | Self::TerminalTableSettledAdmissionChangedV1 { .. }
@@ -281,11 +308,20 @@ impl SharedTerminalRuntimeHandleV1 {
         &self,
         request: SharedTerminalRuntimeRequestV1,
     ) -> Result<SharedTerminalRuntimeReplyV1, SharedTerminalRuntimeErrorV1> {
+        let bounded = match &request {
+            SharedTerminalRuntimeRequestV1::TrainWithAttemptV2 { request, .. } => {
+                if request.legacy_training_kind_v2().is_none() {
+                    return Err(SharedTerminalRuntimeErrorV1::Binding("only five existing training operations"));
+                }
+                request.as_ref()
+            }
+            _ => &request,
+        };
         if let SharedTerminalRuntimeRequestV1::PrepareNativeTerminal {
             observation,
             decision,
             ..
-        } = &request
+        } = bounded
         {
             observation.validate()?;
             if decision.decision.candidate_ids.len() > 128 {
@@ -297,7 +333,7 @@ impl SharedTerminalRuntimeHandleV1 {
         // Bound caller-owned vectors before admitting them to the 64-slot queue.
         // Raw coordinates are a fixed array; model references remain opaque and
         // process-local, with no JSON model or token deserialization surface.
-        if let SharedTerminalRuntimeRequestV1::LoadPenPhase { manifest, .. } = &request
+        if let SharedTerminalRuntimeRequestV1::LoadPenPhase { manifest, .. } = bounded
             && (!(1..=64).contains(&manifest.source_dataset_digests.len())
                 || !(1..=1024).contains(&manifest.lineage_digests.len())
                 || manifest.predecessor_ids.len() > 64)
@@ -305,20 +341,20 @@ impl SharedTerminalRuntimeHandleV1 {
             return Err(SharedTerminalRuntimeErrorV1::Binding("Pen manifest bounds"));
         }
         if let SharedTerminalRuntimeRequestV1::TrainBound { source_bindings, .. }
-            | SharedTerminalRuntimeRequestV1::TrainBoundObserved { source_bindings, .. } = &request
+            | SharedTerminalRuntimeRequestV1::TrainBoundObserved { source_bindings, .. } = bounded
             && !(1..=4096).contains(&source_bindings.len())
         {
             return Err(SharedTerminalRuntimeErrorV1::Binding(
                 "source relation count",
             ));
         }
-        if let SharedTerminalRuntimeRequestV1::TrainBoundObserved { dataset, profile, .. } = &request
+        if let SharedTerminalRuntimeRequestV1::TrainBoundObserved { dataset, profile, .. } = bounded
             && (!(1..=128).contains(&profile.action_ids.len())
                 || dataset.snapshot.source_record_digests.len() > 4096)
         {
             return Err(SharedTerminalRuntimeErrorV1::Binding("observed training bounds"));
         }
-        if let SharedTerminalRuntimeRequestV1::TrainBoundProcessObservedV2(request) = &request
+        if let SharedTerminalRuntimeRequestV1::TrainBoundProcessObservedV2(request) = bounded
             && (!(1..=4096).contains(&request.source_bindings.len())
                 || !(1..=128).contains(&request.profile.action_ids.len())
                 || request.dataset.snapshot.source_record_digests.len() > 4096)
@@ -326,7 +362,7 @@ impl SharedTerminalRuntimeHandleV1 {
             return Err(SharedTerminalRuntimeErrorV1::Binding("process-observed training bounds"));
         }
         if let SharedTerminalRuntimeRequestV1::TrainTerminalTableV2(request)
-            | SharedTerminalRuntimeRequestV1::TrainTerminalTableSettledV1 { request, .. } = &request
+            | SharedTerminalRuntimeRequestV1::TrainTerminalTableSettledV1 { request, .. } = bounded
             && (!(1..=4096).contains(&request.source_bindings.len())
                 || !(1..=128).contains(&request.profile.action_ids.len()))
         { return Err(SharedTerminalRuntimeErrorV1::Binding("terminal update request bounds")); }

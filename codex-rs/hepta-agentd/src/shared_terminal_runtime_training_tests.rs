@@ -55,6 +55,9 @@ mod process_memory;
 mod table_update;
 #[path = "shared_terminal_attempt_native_tests.rs"]
 mod settlement;
+#[cfg(unix)]
+#[path = "shared_terminal_legacy_attempt_tests.rs"]
+mod legacy_guards;
 
 #[tokio::test]
 async fn native_original_sink_to_bound_training_publication_load_and_current_use() {
@@ -257,8 +260,7 @@ async fn native_chain(settle: bool, automatic: bool) {
     };
     assert!(matches!(
         fixture
-            .handle
-            .call(Request::Train {
+            .train(id("legacy-original-train"), Request::Train {
                 policy_id: source.policy_id().clone(),
                 dataset: dataset.clone(),
                 profile: profile.clone(),
@@ -269,8 +271,7 @@ async fn native_chain(settle: bool, automatic: bool) {
         )))
     ));
     let Reply::Candidate(candidate) = fixture
-        .handle
-        .call(Request::TrainBound {
+        .train(id("legacy-bound-train"), Request::TrainBound {
             policy_id: source.policy_id().clone(),
             dataset: dataset.clone(),
             profile: profile.clone(),
@@ -281,6 +282,16 @@ async fn native_chain(settle: bool, automatic: bool) {
     else {
         panic!("expected candidate")
     };
+    #[cfg(unix)]
+    {
+        let Reply::TerminalAttemptReadbackV1(prior) = fixture.handle.call(Request::TrainWithAttemptV2 {
+            attempt_id:id("legacy-bound-train"), request:Box::new(Request::Train {
+                policy_id:source.policy_id().clone(), dataset:dataset.clone(), profile:profile.clone(),
+            }),
+        }).await.expect("same ID is lookup even with a different valid body") else { panic!("history only") };
+        assert!(prior.final_witnessed());
+        assert_eq!(prior.start().unwrap()["operation"], "train-bound");
+    }
     observed::exercise(&fixture, source.policy_id(), &dataset, &profile, &bindings, &candidate).await;
     process_memory::exercise(&fixture, source.policy_id(), &dataset, &profile, &bindings, &candidate).await;
     let request = publication_request(&candidate, crate::authbus_ingress::now_ms().expect("clock"));
@@ -341,10 +352,12 @@ async fn native_chain(settle: bool, automatic: bool) {
         prediction.authority,
         codex_hepta_types::AuthorityPosture::DENY_ALL
     );
+    #[cfg(unix)]
+    legacy_guards::exercise(&fixture, &model, source.policy_id(), &dataset, &profile, &bindings).await;
     if settle {
         let records = settlement::exercise(&fixture, &model, &profile, &bindings).await;
         fixture.cancellation.cancel(); task.await.expect("join").expect("shutdown");
-        settlement::recover_after_owner_stops(&fixture, &profile, records, automatic).await;
+        settlement::recover_after_owner_stops(&fixture, &profile, &dataset, source.policy_id(), records, automatic).await;
         return;
     }
     let update_retry = table_update::exercise(&fixture, &model, &profile, &bindings, &request).await;

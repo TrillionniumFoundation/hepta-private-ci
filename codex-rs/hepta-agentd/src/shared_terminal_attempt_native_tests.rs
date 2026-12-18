@@ -80,6 +80,7 @@ pub(super) async fn exercise(
 
 pub(super) async fn recover_after_owner_stops(
     fixture: &Fixture, profile: &TerminalCellProfileV1,
+    dataset: &codex_hepta_learning_ledger::DatasetSnapshotReceiptV3, policy_id: &codex_hepta_contracts::Sha256Digest,
     expected: Vec<(codex_hepta_types::StableId,TerminalAttemptReadbackV1)>, automatic: bool,
 ) {
     let directory = fixture.identity.layout.agent_root().join("terminal-attempt-facts-v1");
@@ -110,6 +111,19 @@ pub(super) async fn recover_after_owner_stops(
         }).await.unwrap() else { panic!("read-only owner history") };
         assert_eq!(serde_json::to_value(&observed).unwrap(),serde_json::to_value(&expected).unwrap());
     }
+    let old_training = || Request::Train {
+        policy_id:policy_id.clone(), dataset:Box::new(dataset.clone()), profile:profile.clone(),
+    };
+    assert!(matches!(handle.call(old_training()).await,
+        Err(Error::Binding("explicit training attempt ID required"))));
+    assert!(matches!(handle.call(Request::TrainWithAttemptV2 {
+        attempt_id:id("never-restarted"), request:Box::new(old_training()),
+    }).await, Err(Error::TerminalAttemptStoreV1(crate::TerminalAttemptStoreErrorV1::Invalid(
+        "store read only or uncertain")))));
+    let Reply::TerminalAttemptReadbackV1(absent) = handle.call(Request::ReadTerminalAttemptV1 {
+        attempt_id:id("never-restarted"),
+    }).await.unwrap() else { panic!("read-only query") };
+    assert_eq!(absent.state(), "not_started");
     cancellation.cancel(); task.await.unwrap().unwrap();
     assert_eq!(std::fs::read(journal_path).unwrap(),journal);
     assert_eq!(std::fs::read(witness_path).unwrap(),witness);
