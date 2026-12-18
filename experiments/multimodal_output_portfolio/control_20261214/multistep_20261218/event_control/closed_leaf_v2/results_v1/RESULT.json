@@ -1,0 +1,1132 @@
+{
+  "published_commit": "7c1edf4ab93d8529a8eaf0db9c11f8749574c037",
+  "checks": 94,
+  "expected_checks": 94,
+  "passed": 94,
+  "failures": [],
+  "fatal": null,
+  "observations": [
+    {
+      "case": "adaptive_budget",
+      "adaptive": {
+        "decision": {
+          "value": 0.3712671143430808,
+          "work": 1.0173901247226804,
+          "elapsed": 0.8908922610937097,
+          "hits": 1.182828019662722,
+          "terminal_reward": 0.5250088284892832,
+          "action": 0,
+          "cap": 1.5,
+          "hit_mass": 0.8781815932355082,
+          "timeout_mass": 0.12181840676449213,
+          "rho": 0.85,
+          "quad_error_estimate": 1.0223361417807951e-10,
+          "alternatives": [
+            {
+              "action": -1,
+              "value": 0.009999999999999998,
+              "work": 0.25
+            },
+            {
+              "action": 0,
+              "value": 0.3712671143430808,
+              "work": 1.0173901247226804,
+              "cap": 1.5,
+              "hit_mass": 0.8781815932355082,
+              "timeout_mass": 0.12181840676449213
+            },
+            {
+              "action": 1,
+              "value": 0.24940253785408115,
+              "work": 1.0678434492030804,
+              "cap": 0.75,
+              "hit_mass": 0.663307533907538,
+              "timeout_mass": 0.3366924660924618
+            }
+          ]
+        },
+        "statistics": {
+          "closed_leaf_atoms": 2627,
+          "fallback_leaf_atoms": 0,
+          "mass_check_scope": "raw-quadrature statistic covers integrated atoms only; closed leaves use analytic F/S",
+          "nodes": 2724,
+          "atoms": 2629,
+          "integrand_evaluations": 2730,
+          "max_raw_mass_error": 3.3306690738754696e-16,
+          "max_vector_quad_error_estimate": 1.0223361417807951e-10,
+          "minimum_hit_reserve_margin": 0.0,
+          "minimum_timeout_reserve_margin": 0.0
+        }
+      },
+      "fixed_sequences": [
+        {
+          "sequence": [
+            -1,
+            -1
+          ],
+          "result": {
+            "decision": {
+              "value": 0.009999999999999998,
+              "work": 0.25,
+              "elapsed": 0.0,
+              "hits": 0.0,
+              "terminal_reward": 0.03,
+              "action": -1
+            },
+            "statistics": {
+              "closed_leaf_atoms": 0,
+              "fallback_leaf_atoms": 0,
+              "mass_check_scope": "raw-quadrature statistic covers integrated atoms only; closed leaves use analytic F/S",
+              "nodes": 1,
+              "atoms": 0,
+              "integrand_evaluations": 0,
+              "max_raw_mass_error": 0.0,
+              "max_vector_quad_error_estimate": 0.0,
+              "minimum_hit_reserve_margin": null,
+              "minimum_timeout_reserve_margin": null
+            }
+          }
+        },
+        {
+          "sequence": [
+            0,
+            -1
+          ],
+          "result": {
+            "decision": {
+              "value": 0.2351846391398655,
+              "work": 0.6692091412867098,
+              "elapsed": 0.6188728842645425,
+              "hits": 0.8781815932355082,
+              "terminal_reward": 0.31240982570853554,
+              "action": 0,
+              "cap": 1.5,
+              "hit_mass": 0.8781815932355082,
+              "timeout_mass": 0.12181840676449213,
+              "rho": 0.85,
+              "quad_error_estimate": 1.6876517441277264e-13,
+              "alternatives": [
+                {
+                  "action": -1,
+                  "value": 0.009999999999999998,
+                  "work": 0.25
+                },
+                {
+                  "action": 0,
+                  "value": 0.2351846391398655,
+                  "work": 0.6692091412867098,
+                  "cap": 1.5,
+                  "hit_mass": 0.8781815932355082,
+                  "timeout_mass": 0.12181840676449213
+                }
+              ]
+            },
+            "statistics": {
+              "closed_leaf_atoms": 0,
+              "fallback_leaf_atoms": 0,
+              "mass_check_scope": "raw-quadrature statistic covers integrated atoms only; closed leaves use analytic F/S",
+              "nodes": 270,
+              "atoms": 1,
+              "integrand_evaluations": 273,
+              "max_raw_mass_error": 3.3306690738754696e-16,
+              "max_vector_quad_error_estimate": 1.6876517441277264e-13,
+              "minimum_hit_reserve_margin": 0.125,
+              "minimum_timeout_reserve_margin": 0.125
+            }
+          }
+        },
+        {
+          "sequence": [
+            1,
+            -1
+          ],
+          "result": {
+            "decision": {
+              "value": 0.08383236654550913,
+              "work": 0.9208655826155772,
+              "elapsed": 0.5050386991386926,
+              "hits": 0.663307533907538,
+              "terminal_reward": 0.16560014201564333,
+              "action": 1,
+              "cap": 0.75,
+              "hit_mass": 0.663307533907538,
+              "timeout_mass": 0.3366924660924618,
+              "rho": 0.85,
+              "quad_error_estimate": 1.3790322704203542e-11,
+              "alternatives": [
+                {
+                  "action": -1,
+                  "value": 0.009999999999999998,
+                  "work": 0.25
+                },
+                {
+                  "action": 1,
+                  "value": 0.08383236654550913,
+                  "work": 0.9208655826155772,
+                  "cap": 0.75,
+                  "hit_mass": 0.663307533907538,
+                  "timeout_mass": 0.3366924660924618
+                }
+              ]
+            },
+            "statistics": {
+              "closed_leaf_atoms": 0,
+              "fallback_leaf_atoms": 0,
+              "mass_check_scope": "raw-quadrature statistic covers integrated atoms only; closed leaves use analytic F/S",
+              "nodes": 187,
+              "atoms": 1,
+              "integrand_evaluations": 189,
+              "max_raw_mass_error": 2.220446049250313e-16,
+              "max_vector_quad_error_estimate": 1.3790322704203542e-11,
+              "minimum_hit_reserve_margin": 0.0,
+              "minimum_timeout_reserve_margin": 0.0
+            }
+          }
+        },
+        {
+          "sequence": [
+            0,
+            0
+          ],
+          "result": {
+            "decision": {
+              "value": 0.2351846391398655,
+              "work": 0.6692091412867098,
+              "elapsed": 0.6188728842645425,
+              "hits": 0.8781815932355082,
+              "terminal_reward": 0.31240982570853554,
+              "action": 0,
+              "cap": 1.5,
+              "hit_mass": 0.8781815932355082,
+              "timeout_mass": 0.12181840676449213,
+              "rho": 0.85,
+              "quad_error_estimate": 1.6876517441277264e-13,
+              "alternatives": [
+                {
+                  "action": -1,
+                  "value": 0.009999999999999998,
+                  "work": 0.25
+                },
+                {
+                  "action": 0,
+                  "value": 0.2351846391398655,
+                  "work": 0.6692091412867098,
+                  "cap": 1.5,
+                  "hit_mass": 0.8781815932355082,
+                  "timeout_mass": 0.12181840676449213
+                }
+              ]
+            },
+            "statistics": {
+              "closed_leaf_atoms": 0,
+              "fallback_leaf_atoms": 0,
+              "mass_check_scope": "raw-quadrature statistic covers integrated atoms only; closed leaves use analytic F/S",
+              "nodes": 270,
+              "atoms": 1,
+              "integrand_evaluations": 273,
+              "max_raw_mass_error": 3.3306690738754696e-16,
+              "max_vector_quad_error_estimate": 1.6876517441277264e-13,
+              "minimum_hit_reserve_margin": 0.125,
+              "minimum_timeout_reserve_margin": 0.125
+            }
+          }
+        },
+        {
+          "sequence": [
+            0,
+            1
+          ],
+          "result": {
+            "decision": {
+              "value": 0.37096642736483876,
+              "work": 1.0212025567329963,
+              "elapsed": 0.8946208926591791,
+              "hits": 1.1831632214421082,
+              "terminal_reward": 0.5250712842322048,
+              "action": 0,
+              "cap": 1.5,
+              "hit_mass": 0.8781815932355082,
+              "timeout_mass": 0.12181840676449213,
+              "rho": 0.85,
+              "quad_error_estimate": 3.755331240141805e-11,
+              "alternatives": [
+                {
+                  "action": -1,
+                  "value": 0.009999999999999998,
+                  "work": 0.25
+                },
+                {
+                  "action": 0,
+                  "value": 0.37096642736483876,
+                  "work": 1.0212025567329963,
+                  "cap": 1.5,
+                  "hit_mass": 0.8781815932355082,
+                  "timeout_mass": 0.12181840676449213
+                }
+              ]
+            },
+            "statistics": {
+              "closed_leaf_atoms": 536,
+              "fallback_leaf_atoms": 0,
+              "mass_check_scope": "raw-quadrature statistic covers integrated atoms only; closed leaves use analytic F/S",
+              "nodes": 816,
+              "atoms": 537,
+              "integrand_evaluations": 819,
+              "max_raw_mass_error": 3.3306690738754696e-16,
+              "max_vector_quad_error_estimate": 3.755331240141805e-11,
+              "minimum_hit_reserve_margin": 0.0,
+              "minimum_timeout_reserve_margin": 0.0
+            }
+          }
+        },
+        {
+          "sequence": [
+            1,
+            0
+          ],
+          "result": {
+            "decision": {
+              "value": 0.24934456105737574,
+              "work": 1.0683193194544587,
+              "elapsed": 0.7237007657648056,
+              "hits": 0.9682891621141384,
+              "terminal_reward": 0.41603767255356505,
+              "action": 1,
+              "cap": 0.75,
+              "hit_mass": 0.663307533907538,
+              "timeout_mass": 0.3366924660924618,
+              "rho": 0.85,
+              "quad_error_estimate": 7.750164329848837e-11,
+              "alternatives": [
+                {
+                  "action": -1,
+                  "value": 0.009999999999999998,
+                  "work": 0.25
+                },
+                {
+                  "action": 1,
+                  "value": 0.24934456105737574,
+                  "work": 1.0683193194544587,
+                  "cap": 0.75,
+                  "hit_mass": 0.663307533907538,
+                  "timeout_mass": 0.3366924660924618
+                }
+              ]
+            },
+            "statistics": {
+              "closed_leaf_atoms": 466,
+              "fallback_leaf_atoms": 0,
+              "mass_check_scope": "raw-quadrature statistic covers integrated atoms only; closed leaves use analytic F/S",
+              "nodes": 775,
+              "atoms": 467,
+              "integrand_evaluations": 777,
+              "max_raw_mass_error": 2.220446049250313e-16,
+              "max_vector_quad_error_estimate": 7.750164329848837e-11,
+              "minimum_hit_reserve_margin": 0.0,
+              "minimum_timeout_reserve_margin": 0.0
+            }
+          }
+        },
+        {
+          "sequence": [
+            1,
+            1
+          ],
+          "result": {
+            "decision": {
+              "value": 0.08383236654550913,
+              "work": 0.9208655826155772,
+              "elapsed": 0.5050386991386926,
+              "hits": 0.663307533907538,
+              "terminal_reward": 0.16560014201564333,
+              "action": 1,
+              "cap": 0.75,
+              "hit_mass": 0.663307533907538,
+              "timeout_mass": 0.3366924660924618,
+              "rho": 0.85,
+              "quad_error_estimate": 1.3790322704203542e-11,
+              "alternatives": [
+                {
+                  "action": -1,
+                  "value": 0.009999999999999998,
+                  "work": 0.25
+                },
+                {
+                  "action": 1,
+                  "value": 0.08383236654550913,
+                  "work": 0.9208655826155772,
+                  "cap": 0.75,
+                  "hit_mass": 0.663307533907538,
+                  "timeout_mass": 0.3366924660924618
+                }
+              ]
+            },
+            "statistics": {
+              "closed_leaf_atoms": 0,
+              "fallback_leaf_atoms": 0,
+              "mass_check_scope": "raw-quadrature statistic covers integrated atoms only; closed leaves use analytic F/S",
+              "nodes": 187,
+              "atoms": 1,
+              "integrand_evaluations": 189,
+              "max_raw_mass_error": 2.220446049250313e-16,
+              "max_vector_quad_error_estimate": 1.3790322704203542e-11,
+              "minimum_hit_reserve_margin": 0.0,
+              "minimum_timeout_reserve_margin": 0.0
+            }
+          }
+        }
+      ],
+      "adaptive_minus_best_fixed": 0.0003006869782420374,
+      "interpretation": "Same physical cap; actual work differs and is reported per policy."
+    },
+    {
+      "case": "adaptive_larger_budget",
+      "adaptive": {
+        "decision": {
+          "value": 0.5782257382636722,
+          "work": 1.3048643158205646,
+          "elapsed": 1.0963778835124927,
+          "hits": 1.510782294379128,
+          "terminal_reward": 0.7807405963452758,
+          "action": 0,
+          "cap": 1.5,
+          "hit_mass": 0.8781815932355082,
+          "timeout_mass": 0.12181840676449213,
+          "rho": 0.85,
+          "quad_error_estimate": 1.1416813512548154e-10,
+          "alternatives": [
+            {
+              "action": -1,
+              "value": 0.0325,
+              "work": 0.25
+            },
+            {
+              "action": 0,
+              "value": 0.5782257382636722,
+              "work": 1.3048643158205646,
+              "cap": 1.5,
+              "hit_mass": 0.8781815932355082,
+              "timeout_mass": 0.12181840676449213
+            },
+            {
+              "action": 1,
+              "value": 0.5317084708489961,
+              "work": 1.4267843132550326,
+              "cap": 1.5,
+              "hit_mass": 0.8879525388496123,
+              "timeout_mass": 0.11204746115038758
+            }
+          ]
+        },
+        "statistics": {
+          "closed_leaf_atoms": 3532,
+          "fallback_leaf_atoms": 0,
+          "mass_check_scope": "raw-quadrature statistic covers integrated atoms only; closed leaves use analytic F/S",
+          "nodes": 3606,
+          "atoms": 3534,
+          "integrand_evaluations": 3612,
+          "max_raw_mass_error": 3.3306690738754696e-16,
+          "max_vector_quad_error_estimate": 1.3033338356006086e-10,
+          "minimum_hit_reserve_margin": 0.0,
+          "minimum_timeout_reserve_margin": 0.0
+        }
+      },
+      "fixed_sequences": [
+        {
+          "sequence": [
+            -1,
+            -1
+          ],
+          "result": {
+            "decision": {
+              "value": 0.0325,
+              "work": 0.25,
+              "elapsed": 0.0,
+              "hits": 0.0,
+              "terminal_reward": 0.0525,
+              "action": -1
+            },
+            "statistics": {
+              "closed_leaf_atoms": 0,
+              "fallback_leaf_atoms": 0,
+              "mass_check_scope": "raw-quadrature statistic covers integrated atoms only; closed leaves use analytic F/S",
+              "nodes": 1,
+              "atoms": 0,
+              "integrand_evaluations": 0,
+              "max_raw_mass_error": 0.0,
+              "max_vector_quad_error_estimate": 0.0,
+              "minimum_hit_reserve_margin": null,
+              "minimum_timeout_reserve_margin": null
+            }
+          }
+        },
+        {
+          "sequence": [
+            0,
+            -1
+          ],
+          "result": {
+            "decision": {
+              "value": 0.2576846391398656,
+              "work": 0.6692091412867098,
+              "elapsed": 0.6188728842645425,
+              "hits": 0.8781815932355082,
+              "terminal_reward": 0.33490982570853567,
+              "action": 0,
+              "cap": 1.5,
+              "hit_mass": 0.8781815932355082,
+              "timeout_mass": 0.12181840676449213,
+              "rho": 0.85,
+              "quad_error_estimate": 1.6719636054015685e-13,
+              "alternatives": [
+                {
+                  "action": -1,
+                  "value": 0.0325,
+                  "work": 0.25
+                },
+                {
+                  "action": 0,
+                  "value": 0.2576846391398656,
+                  "work": 0.6692091412867098,
+                  "cap": 1.5,
+                  "hit_mass": 0.8781815932355082,
+                  "timeout_mass": 0.12181840676449213
+                }
+              ]
+            },
+            "statistics": {
+              "closed_leaf_atoms": 0,
+              "fallback_leaf_atoms": 0,
+              "mass_check_scope": "raw-quadrature statistic covers integrated atoms only; closed leaves use analytic F/S",
+              "nodes": 270,
+              "atoms": 1,
+              "integrand_evaluations": 273,
+              "max_raw_mass_error": 3.3306690738754696e-16,
+              "max_vector_quad_error_estimate": 1.6719636054015685e-13,
+              "minimum_hit_reserve_margin": 0.875,
+              "minimum_timeout_reserve_margin": 0.875
+            }
+          }
+        },
+        {
+          "sequence": [
+            1,
+            -1
+          ],
+          "result": {
+            "decision": {
+              "value": 0.13708661926017374,
+              "work": 1.1272703774629178,
+              "elapsed": 0.6552822427505147,
+              "hits": 0.8879525388496123,
+              "terminal_reward": 0.2350643785335053,
+              "action": 1,
+              "cap": 1.5,
+              "hit_mass": 0.8879525388496123,
+              "timeout_mass": 0.11204746115038758,
+              "rho": 0.85,
+              "quad_error_estimate": 1.3678752121276047e-11,
+              "alternatives": [
+                {
+                  "action": -1,
+                  "value": 0.0325,
+                  "work": 0.25
+                },
+                {
+                  "action": 1,
+                  "value": 0.13708661926017374,
+                  "work": 1.1272703774629178,
+                  "cap": 1.5,
+                  "hit_mass": 0.8879525388496123,
+                  "timeout_mass": 0.11204746115038758
+                }
+              ]
+            },
+            "statistics": {
+              "closed_leaf_atoms": 0,
+              "fallback_leaf_atoms": 0,
+              "mass_check_scope": "raw-quadrature statistic covers integrated atoms only; closed leaves use analytic F/S",
+              "nodes": 229,
+              "atoms": 1,
+              "integrand_evaluations": 231,
+              "max_raw_mass_error": 1.1102230246251565e-16,
+              "max_vector_quad_error_estimate": 1.3678752121276047e-11,
+              "minimum_hit_reserve_margin": 0.0,
+              "minimum_timeout_reserve_margin": 0.0
+            }
+          }
+        },
+        {
+          "sequence": [
+            0,
+            0
+          ],
+          "result": {
+            "decision": {
+              "value": 0.2576846391398656,
+              "work": 0.6692091412867098,
+              "elapsed": 0.6188728842645425,
+              "hits": 0.8781815932355082,
+              "terminal_reward": 0.33490982570853567,
+              "action": 0,
+              "cap": 1.5,
+              "hit_mass": 0.8781815932355082,
+              "timeout_mass": 0.12181840676449213,
+              "rho": 0.85,
+              "quad_error_estimate": 1.6719636054015685e-13,
+              "alternatives": [
+                {
+                  "action": -1,
+                  "value": 0.0325,
+                  "work": 0.25
+                },
+                {
+                  "action": 0,
+                  "value": 0.2576846391398656,
+                  "work": 0.6692091412867098,
+                  "cap": 1.5,
+                  "hit_mass": 0.8781815932355082,
+                  "timeout_mass": 0.12181840676449213
+                }
+              ]
+            },
+            "statistics": {
+              "closed_leaf_atoms": 0,
+              "fallback_leaf_atoms": 0,
+              "mass_check_scope": "raw-quadrature statistic covers integrated atoms only; closed leaves use analytic F/S",
+              "nodes": 270,
+              "atoms": 1,
+              "integrand_evaluations": 273,
+              "max_raw_mass_error": 3.3306690738754696e-16,
+              "max_vector_quad_error_estimate": 1.6719636054015685e-13,
+              "minimum_hit_reserve_margin": 0.875,
+              "minimum_timeout_reserve_margin": 0.875
+            }
+          }
+        },
+        {
+          "sequence": [
+            0,
+            1
+          ],
+          "result": {
+            "decision": {
+              "value": 0.5781136033679912,
+              "work": 1.3060242443350716,
+              "elapsed": 1.0975128271231815,
+              "hits": 1.5108822339943988,
+              "terminal_reward": 0.7807580543290803,
+              "action": 0,
+              "cap": 1.5,
+              "hit_mass": 0.8781815932355082,
+              "timeout_mass": 0.12181840676449213,
+              "rho": 0.85,
+              "quad_error_estimate": 7.786563577708498e-11,
+              "alternatives": [
+                {
+                  "action": -1,
+                  "value": 0.0325,
+                  "work": 0.25
+                },
+                {
+                  "action": 0,
+                  "value": 0.5781136033679912,
+                  "work": 1.3060242443350716,
+                  "cap": 1.5,
+                  "hit_mass": 0.8781815932355082,
+                  "timeout_mass": 0.12181840676449213
+                }
+              ]
+            },
+            "statistics": {
+              "closed_leaf_atoms": 815,
+              "fallback_leaf_atoms": 0,
+              "mass_check_scope": "raw-quadrature statistic covers integrated atoms only; closed leaves use analytic F/S",
+              "nodes": 816,
+              "atoms": 816,
+              "integrand_evaluations": 819,
+              "max_raw_mass_error": 3.3306690738754696e-16,
+              "max_vector_quad_error_estimate": 7.786563577708498e-11,
+              "minimum_hit_reserve_margin": 0.0,
+              "minimum_timeout_reserve_margin": 0.0
+            }
+          }
+        },
+        {
+          "sequence": [
+            1,
+            0
+          ],
+          "result": {
+            "decision": {
+              "value": 0.5316884525629536,
+              "work": 1.4269066637611247,
+              "elapsed": 1.0963796551571152,
+              "hits": 1.520653179608858,
+              "terminal_reward": 0.7550488863417858,
+              "action": 1,
+              "cap": 1.5,
+              "hit_mass": 0.8879525388496123,
+              "timeout_mass": 0.11204746115038758,
+              "rho": 0.85,
+              "quad_error_estimate": 1.1795016890667912e-10,
+              "alternatives": [
+                {
+                  "action": -1,
+                  "value": 0.0325,
+                  "work": 0.25
+                },
+                {
+                  "action": 1,
+                  "value": 0.5316884525629536,
+                  "work": 1.4269066637611247,
+                  "cap": 1.5,
+                  "hit_mass": 0.8879525388496123,
+                  "timeout_mass": 0.11204746115038758
+                }
+              ]
+            },
+            "statistics": {
+              "closed_leaf_atoms": 1037,
+              "fallback_leaf_atoms": 0,
+              "mass_check_scope": "raw-quadrature statistic covers integrated atoms only; closed leaves use analytic F/S",
+              "nodes": 1321,
+              "atoms": 1038,
+              "integrand_evaluations": 1323,
+              "max_raw_mass_error": 1.1102230246251565e-16,
+              "max_vector_quad_error_estimate": 1.1795016890667912e-10,
+              "minimum_hit_reserve_margin": 0.0,
+              "minimum_timeout_reserve_margin": 0.0
+            }
+          }
+        },
+        {
+          "sequence": [
+            1,
+            1
+          ],
+          "result": {
+            "decision": {
+              "value": 0.13708661926017374,
+              "work": 1.1272703774629178,
+              "elapsed": 0.6552822427505147,
+              "hits": 0.8879525388496123,
+              "terminal_reward": 0.2350643785335053,
+              "action": 1,
+              "cap": 1.5,
+              "hit_mass": 0.8879525388496123,
+              "timeout_mass": 0.11204746115038758,
+              "rho": 0.85,
+              "quad_error_estimate": 1.3678752121276047e-11,
+              "alternatives": [
+                {
+                  "action": -1,
+                  "value": 0.0325,
+                  "work": 0.25
+                },
+                {
+                  "action": 1,
+                  "value": 0.13708661926017374,
+                  "work": 1.1272703774629178,
+                  "cap": 1.5,
+                  "hit_mass": 0.8879525388496123,
+                  "timeout_mass": 0.11204746115038758
+                }
+              ]
+            },
+            "statistics": {
+              "closed_leaf_atoms": 0,
+              "fallback_leaf_atoms": 0,
+              "mass_check_scope": "raw-quadrature statistic covers integrated atoms only; closed leaves use analytic F/S",
+              "nodes": 229,
+              "atoms": 1,
+              "integrand_evaluations": 231,
+              "max_raw_mass_error": 1.1102230246251565e-16,
+              "max_vector_quad_error_estimate": 1.3678752121276047e-11,
+              "minimum_hit_reserve_margin": 0.0,
+              "minimum_timeout_reserve_margin": 0.0
+            }
+          }
+        }
+      ],
+      "adaptive_minus_best_fixed": 0.0001121348956809598,
+      "interpretation": "Same physical cap; actual work differs and is reported per policy."
+    },
+    {
+      "case": "adaptive_zero_risk",
+      "adaptive": {
+        "decision": {
+          "value": 0.4283359808833116,
+          "work": 1.0181800904501186,
+          "elapsed": 0.8916451986965298,
+          "hits": 1.1829761321611945,
+          "terminal_reward": 0.5250811551392587,
+          "action": 0,
+          "cap": 1.5,
+          "hit_mass": 0.8781815932355082,
+          "timeout_mass": 0.12181840676449213,
+          "rho": 0.0,
+          "quad_error_estimate": 1.1236892248238944e-10,
+          "alternatives": [
+            {
+              "action": -1,
+              "value": 0.009999999999999998,
+              "work": 0.25
+            },
+            {
+              "action": 0,
+              "value": 0.4283359808833116,
+              "work": 1.0181800904501186,
+              "cap": 1.5,
+              "hit_mass": 0.8781815932355082,
+              "timeout_mass": 0.12181840676449213
+            },
+            {
+              "action": 1,
+              "value": 0.3237987872344215,
+              "work": 1.0679231779726528,
+              "cap": 0.75,
+              "hit_mass": 0.663307533907538,
+              "timeout_mass": 0.3366924660924618
+            }
+          ]
+        },
+        "statistics": {
+          "closed_leaf_atoms": 2543,
+          "fallback_leaf_atoms": 0,
+          "mass_check_scope": "raw-quadrature statistic covers integrated atoms only; closed leaves use analytic F/S",
+          "nodes": 2640,
+          "atoms": 2545,
+          "integrand_evaluations": 2646,
+          "max_raw_mass_error": 3.3306690738754696e-16,
+          "max_vector_quad_error_estimate": 1.1236892248238944e-10,
+          "minimum_hit_reserve_margin": 0.0,
+          "minimum_timeout_reserve_margin": 0.0
+        }
+      },
+      "fixed_sequences": [
+        {
+          "sequence": [
+            -1,
+            -1
+          ],
+          "result": {
+            "decision": {
+              "value": 0.009999999999999998,
+              "work": 0.25,
+              "elapsed": 0.0,
+              "hits": 0.0,
+              "terminal_reward": 0.03,
+              "action": -1
+            },
+            "statistics": {
+              "closed_leaf_atoms": 0,
+              "fallback_leaf_atoms": 0,
+              "mass_check_scope": "raw-quadrature statistic covers integrated atoms only; closed leaves use analytic F/S",
+              "nodes": 1,
+              "atoms": 0,
+              "integrand_evaluations": 0,
+              "max_raw_mass_error": 0.0,
+              "max_vector_quad_error_estimate": 0.0,
+              "minimum_hit_reserve_margin": null,
+              "minimum_timeout_reserve_margin": null
+            }
+          }
+        },
+        {
+          "sequence": [
+            0,
+            -1
+          ],
+          "result": {
+            "decision": {
+              "value": 0.24390254963059832,
+              "work": 0.6692091412867098,
+              "elapsed": 0.6188728842645425,
+              "hits": 0.8781815932355082,
+              "terminal_reward": 0.31240982570853554,
+              "action": 0,
+              "cap": 1.5,
+              "hit_mass": 0.8781815932355082,
+              "timeout_mass": 0.12181840676449213,
+              "rho": 0.0,
+              "quad_error_estimate": 1.591914909577496e-13,
+              "alternatives": [
+                {
+                  "action": -1,
+                  "value": 0.009999999999999998,
+                  "work": 0.25
+                },
+                {
+                  "action": 0,
+                  "value": 0.24390254963059832,
+                  "work": 0.6692091412867098,
+                  "cap": 1.5,
+                  "hit_mass": 0.8781815932355082,
+                  "timeout_mass": 0.12181840676449213
+                }
+              ]
+            },
+            "statistics": {
+              "closed_leaf_atoms": 0,
+              "fallback_leaf_atoms": 0,
+              "mass_check_scope": "raw-quadrature statistic covers integrated atoms only; closed leaves use analytic F/S",
+              "nodes": 270,
+              "atoms": 1,
+              "integrand_evaluations": 273,
+              "max_raw_mass_error": 3.3306690738754696e-16,
+              "max_vector_quad_error_estimate": 1.591914909577496e-13,
+              "minimum_hit_reserve_margin": 0.125,
+              "minimum_timeout_reserve_margin": 0.125
+            }
+          }
+        },
+        {
+          "sequence": [
+            1,
+            -1
+          ],
+          "result": {
+            "decision": {
+              "value": 0.09034820705870875,
+              "work": 0.9208655826155772,
+              "elapsed": 0.5050386991386926,
+              "hits": 0.663307533907538,
+              "terminal_reward": 0.16560014201564333,
+              "action": 1,
+              "cap": 0.75,
+              "hit_mass": 0.663307533907538,
+              "timeout_mass": 0.3366924660924618,
+              "rho": 0.0,
+              "quad_error_estimate": 1.194800536477293e-11,
+              "alternatives": [
+                {
+                  "action": -1,
+                  "value": 0.009999999999999998,
+                  "work": 0.25
+                },
+                {
+                  "action": 1,
+                  "value": 0.09034820705870875,
+                  "work": 0.9208655826155772,
+                  "cap": 0.75,
+                  "hit_mass": 0.663307533907538,
+                  "timeout_mass": 0.3366924660924618
+                }
+              ]
+            },
+            "statistics": {
+              "closed_leaf_atoms": 0,
+              "fallback_leaf_atoms": 0,
+              "mass_check_scope": "raw-quadrature statistic covers integrated atoms only; closed leaves use analytic F/S",
+              "nodes": 187,
+              "atoms": 1,
+              "integrand_evaluations": 189,
+              "max_raw_mass_error": 2.220446049250313e-16,
+              "max_vector_quad_error_estimate": 1.194800536477293e-11,
+              "minimum_hit_reserve_margin": 0.0,
+              "minimum_timeout_reserve_margin": 0.0
+            }
+          }
+        },
+        {
+          "sequence": [
+            0,
+            0
+          ],
+          "result": {
+            "decision": {
+              "value": 0.24390254963059832,
+              "work": 0.6692091412867098,
+              "elapsed": 0.6188728842645425,
+              "hits": 0.8781815932355082,
+              "terminal_reward": 0.31240982570853554,
+              "action": 0,
+              "cap": 1.5,
+              "hit_mass": 0.8781815932355082,
+              "timeout_mass": 0.12181840676449213,
+              "rho": 0.0,
+              "quad_error_estimate": 1.591914909577496e-13,
+              "alternatives": [
+                {
+                  "action": -1,
+                  "value": 0.009999999999999998,
+                  "work": 0.25
+                },
+                {
+                  "action": 0,
+                  "value": 0.24390254963059832,
+                  "work": 0.6692091412867098,
+                  "cap": 1.5,
+                  "hit_mass": 0.8781815932355082,
+                  "timeout_mass": 0.12181840676449213
+                }
+              ]
+            },
+            "statistics": {
+              "closed_leaf_atoms": 0,
+              "fallback_leaf_atoms": 0,
+              "mass_check_scope": "raw-quadrature statistic covers integrated atoms only; closed leaves use analytic F/S",
+              "nodes": 270,
+              "atoms": 1,
+              "integrand_evaluations": 273,
+              "max_raw_mass_error": 3.3306690738754696e-16,
+              "max_vector_quad_error_estimate": 1.591914909577496e-13,
+              "minimum_hit_reserve_margin": 0.125,
+              "minimum_timeout_reserve_margin": 0.125
+            }
+          }
+        },
+        {
+          "sequence": [
+            0,
+            1
+          ],
+          "result": {
+            "decision": {
+              "value": 0.42811219872044454,
+              "work": 1.0212025567329963,
+              "elapsed": 0.8946208926591791,
+              "hits": 1.1831632214421082,
+              "terminal_reward": 0.5250712842322048,
+              "action": 0,
+              "cap": 1.5,
+              "hit_mass": 0.8781815932355082,
+              "timeout_mass": 0.12181840676449213,
+              "rho": 0.0,
+              "quad_error_estimate": 3.946544944298521e-11,
+              "alternatives": [
+                {
+                  "action": -1,
+                  "value": 0.009999999999999998,
+                  "work": 0.25
+                },
+                {
+                  "action": 0,
+                  "value": 0.42811219872044454,
+                  "work": 1.0212025567329963,
+                  "cap": 1.5,
+                  "hit_mass": 0.8781815932355082,
+                  "timeout_mass": 0.12181840676449213
+                }
+              ]
+            },
+            "statistics": {
+              "closed_leaf_atoms": 536,
+              "fallback_leaf_atoms": 0,
+              "mass_check_scope": "raw-quadrature statistic covers integrated atoms only; closed leaves use analytic F/S",
+              "nodes": 816,
+              "atoms": 537,
+              "integrand_evaluations": 819,
+              "max_raw_mass_error": 3.3306690738754696e-16,
+              "max_vector_quad_error_estimate": 3.946544944298521e-11,
+              "minimum_hit_reserve_margin": 0.0,
+              "minimum_timeout_reserve_margin": 0.0
+            }
+          }
+        },
+        {
+          "sequence": [
+            1,
+            0
+          ],
+          "result": {
+            "decision": {
+              "value": 0.32375300170119253,
+              "work": 1.0683193194544587,
+              "elapsed": 0.7237007657648056,
+              "hits": 0.9682891621141384,
+              "terminal_reward": 0.41603767255356505,
+              "action": 1,
+              "cap": 0.75,
+              "hit_mass": 0.663307533907538,
+              "timeout_mass": 0.3366924660924618,
+              "rho": 0.0,
+              "quad_error_estimate": 8.304939807598998e-11,
+              "alternatives": [
+                {
+                  "action": -1,
+                  "value": 0.009999999999999998,
+                  "work": 0.25
+                },
+                {
+                  "action": 1,
+                  "value": 0.32375300170119253,
+                  "work": 1.0683193194544587,
+                  "cap": 0.75,
+                  "hit_mass": 0.663307533907538,
+                  "timeout_mass": 0.3366924660924618
+                }
+              ]
+            },
+            "statistics": {
+              "closed_leaf_atoms": 466,
+              "fallback_leaf_atoms": 0,
+              "mass_check_scope": "raw-quadrature statistic covers integrated atoms only; closed leaves use analytic F/S",
+              "nodes": 775,
+              "atoms": 467,
+              "integrand_evaluations": 777,
+              "max_raw_mass_error": 2.220446049250313e-16,
+              "max_vector_quad_error_estimate": 8.304939807598998e-11,
+              "minimum_hit_reserve_margin": 0.0,
+              "minimum_timeout_reserve_margin": 0.0
+            }
+          }
+        },
+        {
+          "sequence": [
+            1,
+            1
+          ],
+          "result": {
+            "decision": {
+              "value": 0.09034820705870875,
+              "work": 0.9208655826155772,
+              "elapsed": 0.5050386991386926,
+              "hits": 0.663307533907538,
+              "terminal_reward": 0.16560014201564333,
+              "action": 1,
+              "cap": 0.75,
+              "hit_mass": 0.663307533907538,
+              "timeout_mass": 0.3366924660924618,
+              "rho": 0.0,
+              "quad_error_estimate": 1.194800536477293e-11,
+              "alternatives": [
+                {
+                  "action": -1,
+                  "value": 0.009999999999999998,
+                  "work": 0.25
+                },
+                {
+                  "action": 1,
+                  "value": 0.09034820705870875,
+                  "work": 0.9208655826155772,
+                  "cap": 0.75,
+                  "hit_mass": 0.663307533907538,
+                  "timeout_mass": 0.3366924660924618
+                }
+              ]
+            },
+            "statistics": {
+              "closed_leaf_atoms": 0,
+              "fallback_leaf_atoms": 0,
+              "mass_check_scope": "raw-quadrature statistic covers integrated atoms only; closed leaves use analytic F/S",
+              "nodes": 187,
+              "atoms": 1,
+              "integrand_evaluations": 189,
+              "max_raw_mass_error": 2.220446049250313e-16,
+              "max_vector_quad_error_estimate": 1.194800536477293e-11,
+              "minimum_hit_reserve_margin": 0.0,
+              "minimum_timeout_reserve_margin": 0.0
+            }
+          }
+        }
+      ],
+      "adaptive_minus_best_fixed": 0.00022378216286705888,
+      "interpretation": "Same physical cap; actual work differs and is reported per policy."
+    }
+  ],
+  "wall_seconds": 39.336857318878174,
+  "cpu_seconds": 39.088789081,
+  "max_rss_platform_units": 71252
+}
