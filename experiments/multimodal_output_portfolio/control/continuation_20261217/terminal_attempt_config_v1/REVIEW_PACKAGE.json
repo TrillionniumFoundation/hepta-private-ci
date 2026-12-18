@@ -1,0 +1,102 @@
+{
+  "schema": "hepta.terminal-attempt.config.review-package.v1",
+  "status": "STATIC_CANDIDATE_NOT_COMPILED_OR_EXECUTED",
+  "base_research_commit": "f2db14d04e31a842105cc7ae7454cdf804333b4f",
+  "base_settlement_package": "3f3fef351772b215780d3fe9b90eb655a94e7ec3",
+  "directory": "experiments/multimodal_output_portfolio/control/continuation_20261217/terminal_attempt_config_v1",
+  "source_directory": "codex-rs/hepta-agentd/src",
+  "sources": [
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_attempt_bootstrap.rs",
+      "blob": "31967d0731ebdd3b5f0f7a4b218e0758d00d0ff9",
+      "bytes": 3692,
+      "sha256": "88a99e67223b2ad07bea3d83b7b2b4c0c12c2779af7a99fd00ad0c5673b2d6de",
+      "lines": 64,
+      "base_blob": null
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+      "blob": "41a688bbab92fb28bab9c71f709df2e0b2ac1ae1",
+      "bytes": 19939,
+      "sha256": "40417f3c31b35648b861e90fd4e69a8ecf5ca9635186715b0c65d617c8c8f482",
+      "lines": 510,
+      "base_blob": "afeca9247a4e0064d3588f20384929ea0902d42f"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/config.rs",
+      "blob": "eecb1e566db9695d64d5d38e05e608ef5218dd2d",
+      "bytes": 25149,
+      "sha256": "6ae283ae1798620053b20f116e947471a0ef8cda7cec7c262de9a47c57a64f81",
+      "lines": 647,
+      "base_blob": "0d1a54ed4e91bc44516d88575d116c12a193cfcf"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs",
+      "blob": "b6d3375645146750b6341b1bd1cc4c98f2258804",
+      "bytes": 21018,
+      "sha256": "c456dd764a15c62724f1af179f039f173199ef3acd7dcdf3bae68c40a80d175b",
+      "lines": 541,
+      "base_blob": "a00578469e2b732eab759575e99434c7cc479a86"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_attempt_native_tests.rs",
+      "blob": "f2b2d0ac398fb6f547eacca4a476eeb4b1e78a40",
+      "bytes": 7044,
+      "sha256": "7f193e85b5f15404059c9b6c4de7b586a0f1eeda6442a6fa71be7dc377a31816",
+      "lines": 116,
+      "base_blob": "7f6b559fd9ab22369b6c752058c836241fbd8d91"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs",
+      "blob": "0c60411a40bd0ea8019be298038011502bc5af76",
+      "bytes": 16395,
+      "sha256": "0580ac8b5a7c6804e5ea89a91611761f8efec0adfc7838ab759f919aad5b6e37",
+      "lines": 437,
+      "base_blob": "0b4d7e3177fc72492ad4cf7a33d197fa41de94ae"
+    }
+  ],
+  "documents": [
+    {
+      "path": "SOURCE_IDENTITIES.json",
+      "blob": "63b72e7a452bacda4ae162bc84becf2b7a059916",
+      "bytes": 4920,
+      "sha256": "6ccc4669abfc2564d7b9dcf37c0d934b6945c2f1e670bd9c963d65089b613a8e",
+      "lines": 148
+    },
+    {
+      "path": "EXACT_DELTA.json",
+      "blob": "d14d1f05fbb3c9990a15508b481c685f76f7f32c",
+      "bytes": 8181,
+      "sha256": "d37b4e4c074c413a74dadded11e79fcbf403118d7f6846e8efa7bcaaa9a94366",
+      "lines": 109
+    },
+    {
+      "path": "CONTRACT_ZH.md",
+      "blob": "08c15f0bf91a59fcb0f982018481f1f6d6b63e5d",
+      "bytes": 5976,
+      "sha256": "7b7d092d0c276c7e8481b9fd4e0a1a403d744bd4835ff9ed4300e3a9d5e226e1",
+      "lines": 39
+    }
+  ],
+  "change_counts": {
+    "added": 136,
+    "removed": 8,
+    "non_test_added": 71,
+    "new_module": 64,
+    "source_files": 6,
+    "source_bytes": 93237
+  },
+  "test_leaves": [
+    "intuition_policy::shared_terminal_runtime_tests::training::native_config_attaches_durable_training_storage_without_an_extra_opt_in",
+    "intuition_policy::shared_terminal_runtime_tests::native_config_recovers_attempt_history_and_rejects_missing_history_after_running"
+  ],
+  "non_unix_old_bootstrap_preserved": true,
+  "automatic_attachment_on_existing_authorized_unix_config": true,
+  "virgin_create_requires_fleet_starting_generation_one": true,
+  "existing_directory_recover_read_only": true,
+  "legacy_training_requests_migrated": false,
+  "new_product_authority_created": false,
+  "independent_peer_pending": true,
+  "compiled": false,
+  "tests_run": false
+}

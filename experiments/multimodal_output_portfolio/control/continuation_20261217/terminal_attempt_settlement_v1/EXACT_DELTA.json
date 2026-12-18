@@ -1,0 +1,276 @@
+{
+  "schema": "hepta.terminal-attempt.exact-substitutions.v1",
+  "baseline": "f2db14d04e31a842105cc7ae7454cdf804333b4f",
+  "changes": [
+    {
+      "path": "shared_terminal_runtime.rs",
+      "old": "#[path = \"shared_terminal_table_update_runtime.rs\"]\nmod table_update;",
+      "new": "#[path = \"shared_terminal_attempt_settlement.rs\"]\nmod attempt_settlement;\npub use attempt_settlement::{TerminalAttemptOpenV1, TerminalAttemptReadbackV1, TerminalAttemptStoreErrorV1};\n#[path = \"shared_terminal_table_update_runtime.rs\"]\nmod table_update;",
+      "tag": "new-module"
+    },
+    {
+      "path": "shared_terminal_runtime.rs",
+      "old": "                    models: Vec::new(),",
+      "new": "                    models: Vec::new(),\n                    terminal_attempts: None,",
+      "tag": "init"
+    },
+    {
+      "path": "shared_terminal_runtime.rs",
+      "old": "    models: Vec<ResidentModel>,",
+      "new": "    models: Vec<ResidentModel>,\n    terminal_attempts: Option<attempt_settlement::TerminalAttemptOwnerV1>,",
+      "tag": "field"
+    },
+    {
+      "path": "shared_terminal_runtime.rs",
+      "old": "            // Cancelling a producer future does not cancel an admitted operation.",
+      "new": "            let result = self.settle_terminal_result_v1(result);\n            // Cancelling a producer future does not cancel an admitted operation.",
+      "tag": "final-cut"
+    },
+    {
+      "path": "shared_terminal_runtime.rs",
+      "old": "            Request::TrainTerminalTableV2(request) => {",
+      "new": "            Request::ReadTerminalAttemptV1 { attempt_id } => self.read_terminal_attempt_v1(&attempt_id)?,\n            Request::TrainTerminalTableSettledV1 { attempt_id, request } => {\n                self.train_terminal_table_settled_v1(attempt_id, *request, state, cancellation).await?\n            }\n            Request::TrainTerminalTableV2(request) => {",
+      "tag": "dispatch"
+    },
+    {
+      "path": "shared_terminal_runtime_protocol.rs",
+      "old": "    TrainTerminalTableV2(Box<TerminalTableUpdateRequestV2>),",
+      "new": "    TrainTerminalTableV2(Box<TerminalTableUpdateRequestV2>),\n    TrainTerminalTableSettledV1 { attempt_id: StableId, request: Box<TerminalTableUpdateRequestV2> },\n    ReadTerminalAttemptV1 { attempt_id: StableId },",
+      "tag": "request"
+    },
+    {
+      "path": "shared_terminal_runtime_protocol.rs",
+      "old": "    TerminalTableUpdateV2(Box<TerminalTableUpdateAttemptV2>),",
+      "new": "    TerminalTableUpdateV2(Box<TerminalTableUpdateAttemptV2>),\n    TerminalTableSettledV1 { attempt: Box<TerminalTableUpdateAttemptV2>, receipt: Box<super::TerminalAttemptReadbackV1> },\n    TerminalAttemptReadbackV1(Box<super::TerminalAttemptReadbackV1>),",
+      "tag": "reply"
+    },
+    {
+      "path": "shared_terminal_runtime_protocol.rs",
+      "old": "    #[error(\"terminal model cache is full; drop unused handles before loading\")]",
+      "new": "    #[error(\"terminal attempt storage: {0}\")]\n    TerminalAttemptStoreV1(#[from] super::TerminalAttemptStoreErrorV1),\n    #[error(\"terminal training final settlement uncertain: {source}\")]\n    TerminalAttemptSettlementUncertainV1 {\n        attempt: Box<TerminalTableUpdateAttemptV2>, receipt: Box<super::TerminalAttemptReadbackV1>,\n        source: Box<super::TerminalAttemptStoreErrorV1>,\n    },\n    #[error(\"admission changed; terminal attempt was durably settled\")]\n    TerminalTableSettledAdmissionChangedV1 {\n        attempt: Box<TerminalTableUpdateAttemptV2>, receipt: Box<super::TerminalAttemptReadbackV1>,\n    },\n    #[error(\"admission changed; only historical attempt facts remain\")]\n    TerminalAttemptReadbackAdmissionChangedV1(Box<super::TerminalAttemptReadbackV1>),\n    #[error(\"unexpected terminal attempt result; durable start remains unsettled: {0}\")]\n    TerminalAttemptUnexpectedV1(Box<SharedTerminalRuntimeErrorV1>),\n    #[error(\"terminal model cache is full; drop unused handles before loading\")]",
+      "tag": "errors"
+    },
+    {
+      "path": "shared_terminal_runtime_protocol.rs",
+      "old": "            Self::ObservedTrainingAdmissionChanged(_)",
+      "new": "            Self::TerminalAttemptUnexpectedV1(original) => original.recovery(),\n            Self::TerminalAttemptStoreV1(_)\n            | Self::TerminalAttemptSettlementUncertainV1 { .. }\n            | Self::TerminalTableSettledAdmissionChangedV1 { .. }\n            | Self::TerminalAttemptReadbackAdmissionChangedV1(_)\n            | Self::ObservedTrainingAdmissionChanged(_)",
+      "tag": "error-match"
+    },
+    {
+      "path": "shared_terminal_runtime_protocol.rs",
+      "old": "        if let SharedTerminalRuntimeRequestV1::TrainTerminalTableV2(request) = &request",
+      "new": "        if let SharedTerminalRuntimeRequestV1::TrainTerminalTableV2(request)\n            | SharedTerminalRuntimeRequestV1::TrainTerminalTableSettledV1 { request, .. } = &request",
+      "tag": "queue-bound"
+    },
+    {
+      "path": "shared_terminal_runtime_observed.rs",
+      "old": "        let recovery = match reply {",
+      "new": "        let recovery = match reply {\n            Reply::TerminalTableSettledV1 { mut attempt, receipt } => {\n                attempt.reject_after_admission_change();\n                return Error::TerminalTableSettledAdmissionChangedV1 { attempt, receipt };\n            }\n            Reply::TerminalAttemptReadbackV1(receipt) => {\n                return Error::TerminalAttemptReadbackAdmissionChangedV1(receipt);\n            }",
+      "tag": "new-admission-replies"
+    },
+    {
+      "path": "shared_terminal_table_update_runtime.rs",
+      "old": "    pub(super) fn reject_after_admission_change(&mut self) {",
+      "new": "    pub(super) fn reject_for_settlement(&mut self) {\n        if self.outcome.is_ok() {\n            self.outcome = Err(SharedTerminalCellError::Binding(\"durable training settlement unavailable\").into());\n        }\n    }\n    pub(super) fn reject_after_admission_change(&mut self) {",
+      "tag": "destroy-unsettled-candidate"
+    },
+    {
+      "path": "shared_terminal_cell.rs",
+      "old": "/// Loaded read-only baseline whose use still requires current source permission.",
+      "new": "impl PublishedSharedTerminalModelV1 {\n    pub(crate) fn terminal_attempt_base_v1(&self) -> (Digest32, Digest32, Digest32) {\n        (self.candidate.artifact.artifact_digest, self.candidate.source_use_digest(),\n            self.candidate.dataset.snapshot.dataset_digest)\n    }\n}\n\n/// Loaded read-only baseline whose use still requires current source permission.",
+      "tag": "cached-base-getter"
+    },
+    {
+      "path": "lib.rs",
+      "old": "pub use shared_terminal_runtime::TerminalTableUpdateAttemptV2;",
+      "new": "pub use shared_terminal_runtime::TerminalAttemptOpenV1;\npub use shared_terminal_runtime::TerminalAttemptReadbackV1;\npub use shared_terminal_runtime::TerminalAttemptStoreErrorV1;\npub use shared_terminal_runtime::TerminalTableUpdateAttemptV2;",
+      "tag": "exports"
+    },
+    {
+      "path": "shared_terminal_runtime_test_support.rs",
+      "old": "    pub async fn new_with_parameter_scope(mode: WitnessMode, parameter_scope: String) -> Self {\n        let root",
+      "new": "    pub async fn new_with_parameter_scope(mode: WitnessMode, parameter_scope: String) -> Self {\n        Self::build(mode, parameter_scope, false).await\n    }\n    pub async fn new_with_settlement(mode: WitnessMode, parameter_scope: String) -> Self {\n        Self::build(mode, parameter_scope, true).await\n    }\n    async fn build(mode: WitnessMode, parameter_scope: String, settle: bool) -> Self {\n        let root",
+      "tag": "fixture-opt-in"
+    },
+    {
+      "path": "shared_terminal_runtime_test_support.rs",
+      "old": "        let mut config = config\n            .with_intuition_policy_host",
+      "new": "        let bootstrap = if settle {\n            let open = |name| std::fs::OpenOptions::new().read(true).write(true).create_new(true)\n                .open(root.path().join(name)).expect(\"new host-owned attempt file\");\n            bootstrap.with_terminal_attempt_settlement_v1(&identity, open(\"terminal-attempt-journal\"),\n                open(\"terminal-attempt-witness\"), crate::TerminalAttemptOpenV1::CreateEmpty).expect(\"attempt owner\")\n        } else { bootstrap };\n        let mut config = config\n            .with_intuition_policy_host",
+      "tag": "fixture-files"
+    },
+    {
+      "path": "shared_terminal_runtime_training_tests.rs",
+      "old": "#[path = \"shared_terminal_table_update_tests.rs\"]\nmod table_update;",
+      "new": "#[path = \"shared_terminal_table_update_tests.rs\"]\nmod table_update;\n#[path = \"shared_terminal_attempt_native_tests.rs\"]\nmod settlement;",
+      "tag": "test-module"
+    },
+    {
+      "path": "shared_terminal_runtime_training_tests.rs",
+      "old": "async fn native_original_sink_to_bound_training_publication_load_and_current_use() {\n    let scope",
+      "new": "async fn native_original_sink_to_bound_training_publication_load_and_current_use() {\n    native_chain(false).await;\n}\n#[cfg(unix)]\n#[tokio::test]\nasync fn native_terminal_attempt_success_cancel_partial_and_read_only_recovery() {\n    native_chain(true).await;\n}\nasync fn native_chain(settle: bool) {\n    let scope",
+      "tag": "two-real-cases"
+    },
+    {
+      "path": "shared_terminal_runtime_training_tests.rs",
+      "old": "    let mut fixture = Fixture::new_with_parameter_scope(WitnessMode::Writable, scope.clone()).await;",
+      "new": "    let mut fixture = if settle {\n        Fixture::new_with_settlement(WitnessMode::Writable, scope.clone()).await\n    } else { Fixture::new_with_parameter_scope(WitnessMode::Writable, scope.clone()).await };",
+      "tag": "opt-in-only-new-case"
+    },
+    {
+      "path": "shared_terminal_runtime_training_tests.rs",
+      "old": "    let update_retry = table_update::exercise(&fixture, &model, &profile, &bindings, &request).await;",
+      "new": "    if settle {\n        let records = settlement::exercise(&fixture, &model, &profile, &bindings).await;\n        fixture.cancellation.cancel(); task.await.expect(\"join\").expect(\"shutdown\");\n        settlement::recover_after_owner_stops(&fixture, &profile, records).await;\n        return;\n    }\n    let update_retry = table_update::exercise(&fixture, &model, &profile, &bindings, &request).await;",
+      "tag": "new-owned-attempt-branch"
+    },
+    {
+      "path": "native_terminal_owners_test_support.rs",
+      "old": "pub(crate) fn artifact_owner(path: &Path, now: u64) -> TestResult<LearningArtifactOwnerService> {\n    std::fs::create_dir(path)?;",
+      "new": "pub(crate) fn artifact_owner(path: &Path, now: u64) -> TestResult<LearningArtifactOwnerService> {\n    artifact_owner_at(path, now, true)\n}\npub(crate) fn reopen_artifact_owner(path: &Path, now: u64) -> TestResult<LearningArtifactOwnerService> {\n    artifact_owner_at(path, now, false)\n}\nfn artifact_owner_at(path: &Path, now: u64, create: bool) -> TestResult<LearningArtifactOwnerService> {\n    if create { std::fs::create_dir(path)?; }\n    else if !path.is_dir() { return Err(\"missing existing artifact owner\".into()); }",
+      "tag": "fixture-artifact-reopen"
+    },
+    {
+      "path": "shared_terminal_runtime_test_support.rs",
+      "old": "pub(super) fn learning(",
+      "new": "pub(super) fn reopen_artifact_owner(path: &Path, now: u64) -> codex_hepta_learning_artifacts::LearningArtifactOwnerService {\n    owners::reopen_artifact_owner(path, now).expect(\"original fixture artifact owner\")\n}\n\npub(super) fn learning(",
+      "tag": "fixture-artifact-reopen-wrapper"
+    },
+    {
+      "path": "native_terminal_owners_test_support.rs",
+      "old": "            storage_binding: digest(\"native-artifact-binding\"),\n            now,",
+      "new": "            storage_binding: digest(\"native-artifact-binding\"),\n            now: if create { now } else { now_ms()? },",
+      "tag": "recover-current-clock-original-trust"
+    }
+  ],
+  "checks": [
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_attempt_store.rs",
+      "base_blob": null,
+      "blob": "57392214a57562e25d80c586ccd9942eba5b690c",
+      "added": 191,
+      "removed": 0,
+      "forward_equal": true,
+      "reverse_equal": true,
+      "test_source": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_attempt_settlement.rs",
+      "base_blob": null,
+      "blob": "da33795cbe2dd1eae681d613cb405a7ef94348c2",
+      "added": 154,
+      "removed": 0,
+      "forward_equal": true,
+      "reverse_equal": true,
+      "test_source": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_attempt_store_tests.rs",
+      "base_blob": null,
+      "blob": "1e602dd26b5cfe5decec41a010a6fd2445beca0e",
+      "added": 111,
+      "removed": 0,
+      "forward_equal": true,
+      "reverse_equal": true,
+      "test_source": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_attempt_native_tests.rs",
+      "base_blob": null,
+      "blob": "7f6b559fd9ab22369b6c752058c836241fbd8d91",
+      "added": 113,
+      "removed": 0,
+      "forward_equal": true,
+      "reverse_equal": true,
+      "test_source": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+      "base_blob": "281c583dd161cfbf7095e28031f7919566ab8c4a",
+      "blob": "afeca9247a4e0064d3588f20384929ea0902d42f",
+      "added": 10,
+      "removed": 0,
+      "forward_equal": true,
+      "reverse_equal": true,
+      "test_source": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs",
+      "base_blob": "459c73e894fcfbb69bd4473b69b3f08b48e29a28",
+      "blob": "3c040a0c36b9eccf9fcd3d5c03c685e6d1f11c71",
+      "added": 27,
+      "removed": 2,
+      "forward_equal": true,
+      "reverse_equal": true,
+      "test_source": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_observed.rs",
+      "base_blob": "3e7977bd4cbdce48af9600244c389f56d6c69e04",
+      "blob": "95c5bdc2a390c7d9ce28b973b4dcb048bec196d1",
+      "added": 7,
+      "removed": 0,
+      "forward_equal": true,
+      "reverse_equal": true,
+      "test_source": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_table_update_runtime.rs",
+      "base_blob": "e40d3a6207a8fd19b74274b36c0a9834a017ba16",
+      "blob": "f428ddd5bdfc8a5259be5066a26710d6332b6644",
+      "added": 5,
+      "removed": 0,
+      "forward_equal": true,
+      "reverse_equal": true,
+      "test_source": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_cell.rs",
+      "base_blob": "2efef6b9ce61e266e4f1d0592b1da49b9aa59237",
+      "blob": "8e28546e570e3509c64cf47011ea493ab36e68dd",
+      "added": 7,
+      "removed": 0,
+      "forward_equal": true,
+      "reverse_equal": true,
+      "test_source": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "base_blob": "b9ef3ffb41ecc3a08a1d23d40499e1ceffd4f90f",
+      "blob": "ecb24b82baa38bc5c638cb5d3ec5e0267e4a5be9",
+      "added": 3,
+      "removed": 0,
+      "forward_equal": true,
+      "reverse_equal": true,
+      "test_source": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs",
+      "base_blob": "49fae80e42ff7692fe9260c3bce604f9fc194de8",
+      "blob": "7b9edf0705822b31f7d0ea2c94c12b4c11d1f803",
+      "added": 16,
+      "removed": 0,
+      "forward_equal": true,
+      "reverse_equal": true,
+      "test_source": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs",
+      "base_blob": "f71eb65b93faf8efeea1f85c0d9fcfdbab2829df",
+      "blob": "a00578469e2b732eab759575e99434c7cc479a86",
+      "added": 19,
+      "removed": 1,
+      "forward_equal": true,
+      "reverse_equal": true,
+      "test_source": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/native_terminal_owners_test_support.rs",
+      "base_blob": "79a74c952a1e9f2ef8c2b3cbf21216670cb94096",
+      "blob": "1e4c9b262baeda5167b4a1c664ef582112de6270",
+      "added": 9,
+      "removed": 2,
+      "forward_equal": true,
+      "reverse_equal": true,
+      "test_source": true
+    }
+  ]
+}

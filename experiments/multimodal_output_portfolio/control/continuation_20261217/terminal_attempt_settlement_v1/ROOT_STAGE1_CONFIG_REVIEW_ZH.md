@@ -1,0 +1,9 @@
+# 训练尝试持久化两阶段源码审阅落地
+
+Stage1 实际源码提交 e0f8ab928a7464c4e1c8e638e5532c93d2d2fa08：13 个 Rust 文件、672新增/5删除与50行合同，总计727非机械改动行；独立 peer240f711与ROOT169项纯字节/文本核对均通过。9旧文件当时真实前像与4新路径不存在已正常查询。新store191/adapter154/存储测试111/native helper113、所有23差分、最终合同50与源审45已ROOT语义阅读；既有9文件仅本次变化及直接接线上下文，不冒称再次全读。
+
+自动配置阶段实际源码提交 aeea160d0d9070dc733fea2496d15cb8d928bbb7：6源、136新增/8删除，新bootstrap64行；独立peer bfcef087与ROOT73项核对通过。原Agentd identity、Fleet generation、独占writer、product host/同learning Arc检查之后才附件；新目录仅真实首代Starting允许，历史目录永久只读恢复，后代缺失拒绝。非Unix保持旧初始化。
+
+两阶段源码均未在接收器运行、编译或AST导入。真实whole Agentd工程门另以aeea为固定source、856d7e28为真实format base，保留旧回归与新9叶。独立静审不改成实际测试通过。
+
+现存五类旧训练请求仍可能绕过本新记录，因此完整caller迁移及恢复期间裸训练拒绝为下一明确源码项。现V1八attempt容量、只读恢复及缺历史升级行为均没有被悄悄扩大。完整成本仍false，结算I/O未知，pending历史不补零、不自动重训。

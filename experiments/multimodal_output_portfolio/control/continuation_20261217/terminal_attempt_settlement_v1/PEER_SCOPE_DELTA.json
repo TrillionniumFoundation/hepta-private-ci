@@ -1,0 +1,41 @@
+{
+  "schema": "hepta.terminal-attempt.peer-scope-delta.v1",
+  "previous_package": "79245371cf3d45145bd1a256f5ea77f6962aadc9",
+  "source_changes": [
+    {
+      "path": "shared_terminal_attempt_store_tests.rs",
+      "base_blob": "4624f0cd6b1e7962c94ff7fa6a56e7287713a873",
+      "final_blob": "1e602dd26b5cfe5decec41a010a6fd2445beca0e",
+      "old": "//! File lifecycle tests; no training value is invented by this fixture.\n",
+      "new": "//! File lifecycle tests; no training value is invented by this fixture.\n#![cfg(unix)]\n"
+    },
+    {
+      "path": "shared_terminal_runtime_training_tests.rs",
+      "base_blob": "4e0e3221337a1d0f2c7abd057e259dd321964722",
+      "final_blob": "a00578469e2b732eab759575e99434c7cc479a86",
+      "old": "#[tokio::test]\nasync fn native_terminal_attempt_success_cancel_partial_and_read_only_recovery()",
+      "new": "#[cfg(unix)]\n#[tokio::test]\nasync fn native_terminal_attempt_success_cancel_partial_and_read_only_recovery()"
+    }
+  ],
+  "contract_changes": [
+    {
+      "old": "完整 final 缺 witness 时只报 final_unacknowledged，不自动 CAS。部分尾帧保留原字、不截尾；此时未见 ID 报 history_unknown，不能推出未执行。",
+      "new": "完整 final 缺 witness 时只报 final_unacknowledged，不自动 CAS。可解析且有界的部分尾帧保留原字、不截尾；此时未见 ID 报 history_unknown，不能推出未执行。非法完整长度字段、完整坏 JSON/链等仍直接 open 拒绝，不承诺所有损坏均可查询。"
+    },
+    {
+      "old": "新增六个存储测试：",
+      "new": "新增六个 Unix 存储测试（非 Unix 不编入这六叶）："
+    },
+    {
+      "old": "新增一个 native 测试复用完整签名",
+      "new": "新增一个 Unix native 测试复用完整签名"
+    },
+    {
+      "old": "非 Linux 沿原 memory-unobserved 拒绝，不冒称覆盖 Linux 部分 fit。",
+      "new": "Unix 非 Linux 沿原 memory-unobserved 拒绝，不冒称覆盖 Linux 部分 fit；非 Unix 附加 attempt 文件被实现直接拒绝，不列为这些 Unix 实现测试的平台。"
+    }
+  ],
+  "production_logic_changed": false,
+  "linux_required_test_count": 7,
+  "candidate_execution": false
+}

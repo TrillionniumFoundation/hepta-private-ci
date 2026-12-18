@@ -1,0 +1,148 @@
+{
+  "schema": "hepta.terminal-attempt.config.static-checks.v1",
+  "base_research_commit": "f2db14d04e31a842105cc7ae7454cdf804333b4f",
+  "base_settlement_package": "3f3fef351772b215780d3fe9b90eb655a94e7ec3",
+  "checks": [
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_attempt_bootstrap.rs",
+      "base_blob": null,
+      "new_file": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+      "base_blob": "afeca9247a4e0064d3588f20384929ea0902d42f",
+      "substitutions": 1,
+      "forward_equal": true,
+      "reverse_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/config.rs",
+      "base_blob": "0d1a54ed4e91bc44516d88575d116c12a193cfcf",
+      "substitutions": 2,
+      "forward_equal": true,
+      "reverse_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs",
+      "base_blob": "a00578469e2b732eab759575e99434c7cc479a86",
+      "substitutions": 4,
+      "forward_equal": true,
+      "reverse_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_attempt_native_tests.rs",
+      "base_blob": "7f6b559fd9ab22369b6c752058c836241fbd8d91",
+      "substitutions": 2,
+      "forward_equal": true,
+      "reverse_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs",
+      "base_blob": "0b4d7e3177fc72492ad4cf7a33d197fa41de94ae",
+      "substitutions": 1,
+      "forward_equal": true,
+      "reverse_equal": true
+    }
+  ],
+  "source_files": 6,
+  "source_bytes": 93237,
+  "line_checks": [
+    {
+      "file": "shared_terminal_attempt_bootstrap.rs",
+      "lines": 64,
+      "added": 64,
+      "removed": 0,
+      "sha256": "88a99e67223b2ad07bea3d83b7b2b4c0c12c2779af7a99fd00ad0c5673b2d6de"
+    },
+    {
+      "file": "shared_terminal_runtime.rs",
+      "lines": 510,
+      "added": 3,
+      "removed": 0,
+      "sha256": "40417f3c31b35648b861e90fd4e69a8ecf5ca9635186715b0c65d617c8c8f482"
+    },
+    {
+      "file": "config.rs",
+      "lines": 647,
+      "added": 4,
+      "removed": 0,
+      "sha256": "6ae283ae1798620053b20f116e947471a0ef8cda7cec7c262de9a47c57a64f81"
+    },
+    {
+      "file": "shared_terminal_runtime_training_tests.rs",
+      "lines": 541,
+      "added": 10,
+      "removed": 5,
+      "sha256": "c456dd764a15c62724f1af179f039f173199ef3acd7dcdf3bae68c40a80d175b"
+    },
+    {
+      "file": "shared_terminal_attempt_native_tests.rs",
+      "lines": 116,
+      "added": 6,
+      "removed": 3,
+      "sha256": "7f193e85b5f15404059c9b6c4de7b586a0f1eeda6442a6fa71be7dc377a31816"
+    },
+    {
+      "file": "shared_terminal_runtime_tests.rs",
+      "lines": 437,
+      "added": 49,
+      "removed": 0,
+      "sha256": "0580ac8b5a7c6804e5ea89a91611761f8efec0adfc7838ab759f919aad5b6e37"
+    }
+  ],
+  "candidate_ast": false,
+  "candidate_compile": false,
+  "candidate_test": false,
+  "h_calls": false,
+  "ref_writes": false,
+  "sources": [
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_attempt_bootstrap.rs",
+      "blob": "31967d0731ebdd3b5f0f7a4b218e0758d00d0ff9",
+      "bytes": 3692,
+      "sha256": "88a99e67223b2ad07bea3d83b7b2b4c0c12c2779af7a99fd00ad0c5673b2d6de",
+      "lines": 64,
+      "base_blob": null
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+      "blob": "41a688bbab92fb28bab9c71f709df2e0b2ac1ae1",
+      "bytes": 19939,
+      "sha256": "40417f3c31b35648b861e90fd4e69a8ecf5ca9635186715b0c65d617c8c8f482",
+      "lines": 510,
+      "base_blob": "afeca9247a4e0064d3588f20384929ea0902d42f"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/config.rs",
+      "blob": "eecb1e566db9695d64d5d38e05e608ef5218dd2d",
+      "bytes": 25149,
+      "sha256": "6ae283ae1798620053b20f116e947471a0ef8cda7cec7c262de9a47c57a64f81",
+      "lines": 647,
+      "base_blob": "0d1a54ed4e91bc44516d88575d116c12a193cfcf"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs",
+      "blob": "b6d3375645146750b6341b1bd1cc4c98f2258804",
+      "bytes": 21018,
+      "sha256": "c456dd764a15c62724f1af179f039f173199ef3acd7dcdf3bae68c40a80d175b",
+      "lines": 541,
+      "base_blob": "a00578469e2b732eab759575e99434c7cc479a86"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_attempt_native_tests.rs",
+      "blob": "f2b2d0ac398fb6f547eacca4a476eeb4b1e78a40",
+      "bytes": 7044,
+      "sha256": "7f193e85b5f15404059c9b6c4de7b586a0f1eeda6442a6fa71be7dc377a31816",
+      "lines": 116,
+      "base_blob": "7f6b559fd9ab22369b6c752058c836241fbd8d91"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs",
+      "blob": "0c60411a40bd0ea8019be298038011502bc5af76",
+      "bytes": 16395,
+      "sha256": "0580ac8b5a7c6804e5ea89a91611761f8efec0adfc7838ab759f919aad5b6e37",
+      "lines": 437,
+      "base_blob": "0b4d7e3177fc72492ad4cf7a33d197fa41de94ae"
+    }
+  ]
+}

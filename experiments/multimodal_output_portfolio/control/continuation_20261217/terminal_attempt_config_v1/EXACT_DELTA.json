@@ -1,0 +1,109 @@
+{
+  "schema": "hepta.terminal-attempt.config.exact-delta.v1",
+  "changes": [
+    {
+      "path": "shared_terminal_runtime.rs",
+      "before": "impl SharedTerminalRuntimeBootstrapV1 {\n",
+      "after": "impl SharedTerminalRuntimeBootstrapV1 {\n    pub(crate) fn terminal_attempt_storage_attached_v1(&self) -> bool {\n        self.owner.terminal_attempts.is_some()\n    }\n",
+      "base_blob": "afeca9247a4e0064d3588f20384929ea0902d42f"
+    },
+    {
+      "path": "config.rs",
+      "before": "",
+      "after": "#[path = \"shared_terminal_attempt_bootstrap.rs\"]\nmod terminal_attempt_bootstrap;\n\n",
+      "operation": "prefix",
+      "base_blob": "0d1a54ed4e91bc44516d88575d116c12a193cfcf"
+    },
+    {
+      "path": "config.rs",
+      "before": "        self.shared_terminal_bootstrap = Some(bootstrap);",
+      "after": "        let bootstrap = self.attach_terminal_attempt_storage_v1(bootstrap)?;\n        self.shared_terminal_bootstrap = Some(bootstrap);",
+      "base_blob": "0d1a54ed4e91bc44516d88575d116c12a193cfcf"
+    },
+    {
+      "path": "shared_terminal_runtime_training_tests.rs",
+      "base_blob": "a00578469e2b732eab759575e99434c7cc479a86",
+      "before": "    native_chain(false).await;",
+      "after": "    native_chain(false, false).await;"
+    },
+    {
+      "path": "shared_terminal_runtime_training_tests.rs",
+      "base_blob": "a00578469e2b732eab759575e99434c7cc479a86",
+      "before": "    native_chain(true).await;\n}\nasync fn native_chain(settle: bool) {",
+      "after": "    native_chain(true, false).await;\n}\n#[cfg(unix)]\n#[tokio::test]\nasync fn native_config_attaches_durable_training_storage_without_an_extra_opt_in() {\n    native_chain(true, true).await;\n}\nasync fn native_chain(settle: bool, automatic: bool) {"
+    },
+    {
+      "path": "shared_terminal_runtime_training_tests.rs",
+      "base_blob": "a00578469e2b732eab759575e99434c7cc479a86",
+      "before": "    let mut fixture = if settle {",
+      "after": "    let mut fixture = if settle && !automatic {"
+    },
+    {
+      "path": "shared_terminal_runtime_training_tests.rs",
+      "base_blob": "a00578469e2b732eab759575e99434c7cc479a86",
+      "before": "        settlement::recover_after_owner_stops(&fixture, &profile, records).await;",
+      "after": "        settlement::recover_after_owner_stops(&fixture, &profile, records, automatic).await;"
+    },
+    {
+      "path": "shared_terminal_attempt_native_tests.rs",
+      "base_blob": "7f6b559fd9ab22369b6c752058c836241fbd8d91",
+      "before": "    expected: Vec<(codex_hepta_types::StableId,TerminalAttemptReadbackV1)>,\n) {",
+      "after": "    expected: Vec<(codex_hepta_types::StableId,TerminalAttemptReadbackV1)>, automatic: bool,\n) {"
+    },
+    {
+      "path": "shared_terminal_attempt_native_tests.rs",
+      "base_blob": "7f6b559fd9ab22369b6c752058c836241fbd8d91",
+      "before": "    let journal_path = fixture.root.path().join(\"terminal-attempt-journal\");\n    let witness_path = fixture.root.path().join(\"terminal-attempt-witness\");",
+      "after": "    let directory = fixture.identity.layout.agent_root().join(\"terminal-attempt-facts-v1\");\n    let journal_path = if automatic { directory.join(\"journal\") }\n        else { fixture.root.path().join(\"terminal-attempt-journal\") };\n    let witness_path = if automatic { directory.join(\"witness\") }\n        else { fixture.root.path().join(\"terminal-attempt-witness\") };"
+    },
+    {
+      "path": "shared_terminal_runtime_tests.rs",
+      "operation": "append",
+      "before": "",
+      "after": "\n#[cfg(unix)]\n#[tokio::test]\nasync fn native_config_recovers_attempt_history_and_rejects_missing_history_after_running() {\n    let mut fixture = Fixture::new(WitnessMode::Writable).await;\n    let directory = fixture.identity.layout.agent_root().join(\"terminal-attempt-facts-v1\");\n    let journal = std::fs::read(directory.join(\"journal\")).expect(\"automatic journal\");\n    let witness = std::fs::read(directory.join(\"witness\")).expect(\"automatic witness\");\n    drop(fixture.owner.take().expect(\"initial owner releases the file locks\"));\n    let identity = fixture.identity.clone();\n    let source = Arc::clone(&fixture.source);\n    let learning = Arc::clone(&fixture.learning);\n    let make = |artifact_name: &str| {\n        let replay = AgentdSharedReplayHostV1::new(Arc::clone(&source),\n            FederationConsumerAccess::new(identity.agent_id.clone(),\n                codex_hepta_memory::workspace_binding_digest(&identity.workspace)),\n            \"native.terminal\".into(), identity.agent_id.clone()).expect(\"original source scope\");\n        SharedTerminalRuntimeBootstrapV1::new(identity.agent_id.clone(), identity.spawn_generation,\n            replay, Arc::clone(&learning),\n            artifact_owner(&fixture.root.path().join(artifact_name), fixture.signing.now), 1)\n            .expect(\"same learning owner\")\n    };\n    let (bootstrap, handle) = make(\"automatic-history-artifacts\");\n    let mut config = fixture.config.with_shared_terminal_runtime(bootstrap)\n        .expect(\"existing private files open for read-only recovery\");\n    let owner = config.take_shared_terminal_runtime().expect(\"one recovered owner\");\n    fixture.state.mark_app_server_ready().expect(\"ready\");\n    let cancellation = tokio_util::sync::CancellationToken::new();\n    let task = tokio::spawn(owner.run(Arc::clone(&fixture.state), cancellation.clone()));\n    let Reply::TerminalAttemptReadbackV1(readback) = handle.call(Request::ReadTerminalAttemptV1 {\n        attempt_id: id(\"never-started\"),\n    }).await.expect(\"same owner historical query\") else { panic!(\"readback reply\") };\n    assert_eq!(readback.state(), \"not_started\");\n    assert!(readback.complete_history());\n    cancellation.cancel(); task.await.expect(\"join\").expect(\"shutdown\");\n    assert_eq!(std::fs::read(directory.join(\"journal\")).unwrap(), journal);\n    assert_eq!(std::fs::read(directory.join(\"witness\")).unwrap(), witness);\n    // Retain the original bytes to model a missing path; never bootstrap over it.\n    let retained = fixture.root.path().join(\"retained-attempt-facts\");\n    std::fs::rename(&directory, &retained).expect(\"retain owned fixture history\");\n    let (bootstrap, _) = make(\"missing-history-artifacts\");\n    let error = config.with_shared_terminal_runtime(bootstrap).err()\n        .expect(\"Running generation cannot reinterpret absent history as virgin\");\n    assert!(matches!(error, crate::AgentdError::Invalid(message)\n        if message.contains(\"history missing\")));\n    assert!(!directory.exists());\n    assert_eq!(std::fs::read(retained.join(\"journal\")).unwrap(), journal);\n    assert_eq!(std::fs::read(retained.join(\"witness\")).unwrap(), witness);\n}\n",
+      "base_blob": "0b4d7e3177fc72492ad4cf7a33d197fa41de94ae"
+    }
+  ],
+  "checks": [
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_attempt_bootstrap.rs",
+      "base_blob": null,
+      "new_file": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+      "base_blob": "afeca9247a4e0064d3588f20384929ea0902d42f",
+      "substitutions": 1,
+      "forward_equal": true,
+      "reverse_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/config.rs",
+      "base_blob": "0d1a54ed4e91bc44516d88575d116c12a193cfcf",
+      "substitutions": 2,
+      "forward_equal": true,
+      "reverse_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs",
+      "base_blob": "a00578469e2b732eab759575e99434c7cc479a86",
+      "substitutions": 4,
+      "forward_equal": true,
+      "reverse_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_attempt_native_tests.rs",
+      "base_blob": "7f6b559fd9ab22369b6c752058c836241fbd8d91",
+      "substitutions": 2,
+      "forward_equal": true,
+      "reverse_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs",
+      "base_blob": "0b4d7e3177fc72492ad4cf7a33d197fa41de94ae",
+      "substitutions": 1,
+      "forward_equal": true,
+      "reverse_equal": true
+    }
+  ]
+}
