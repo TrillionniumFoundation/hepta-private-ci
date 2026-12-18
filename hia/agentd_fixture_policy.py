@@ -280,7 +280,7 @@ def admit_result(selection, cases, skipped, log):
     require((bool(skipped) or expected_test_skips == 0)
             and all(int(count) == expected_test_skips for count in skipped),
             "Agentd skip count differs from its exact profile selection")
-    binaries = re.findall(r"(\d+)\s+binar(?:y|ies)\s+skipped\b", log)
+    binaries = re.findall(r"(\d+)\s+(?:binary|binaries)\s+skipped\b", log)
     require((bool(binaries) or not expected_binary_skips)
             and all(int(count) == len(expected_binary_skips) for count in binaries),
             "Agentd binary skip count differs from its compiled inventory")
