@@ -6,7 +6,7 @@
 
 直接编辑适合已经定位、参数作用域明确的缺陷。Hepta 的解析结构能把一部分修复变成可检验的有限维问题，但局部算子正确、最小参数改动、全局价值提高是不同命题。
 
-本轮完成官方 WeightCode SCAN 复现和九臂消融、Pocket4 实际适配器分析、真实首次分歧和单步反事实、固定 BP4 Belief 的 Q147 求解与拒绝、Colab 独立数学复核，以及原生运行时构建和真实 MCP 消费者验证。进一步完成相同 BP4 起点的一次直接求解与 2,048 步真实 autograd 对照：两个冻结端点都通过原 Actor 的 161 世界质量验证，目标根改善，其余 160 根精确不变。直接法原连续规划门仍为 false，按原协议保留 BP4；训练端点只在这个离线设计集合上被选择。非根支持状态的退化完整保留，未将这些结果写成泛化或交易收益。
+本轮完成官方 WeightCode SCAN 复现和九臂消融、Pocket4 实际适配器分析、真实首次分歧和单步反事实、固定 BP4 Belief 的 Q147 求解与拒绝、Colab 独立数学复核，以及原生运行时构建和真实 MCP 消费者验证。进一步完成相同 BP4 起点的一次直接求解与 2,048 步真实 autograd 对照：两个冻结端点都完成原 Actor 的 161 世界根价值核对，目标根改善，其余 160 根精确不变。直接法原连续规划门仍为 false，按原协议保留 BP4；训练端点只在这个离线设计集合上被选择。非根支持状态的退化完整保留，未将这些结果写成泛化或交易收益。
 
 早先以 R 为几何参考的 Q147 候选，其连续目标严格上下界差约 4.06e-11，但四个根退化，逐根不劣 BP4 的价值门失败，因此仍保留原拒绝决定。这说明精确求解参数问题不能替代端到端验证。固定 B 又继承 BP4 历史训练成本，不能因本轮 target backward=0 就宣称替代全部训练。
 
@@ -20,7 +20,9 @@ Pocket4 的六次实际前向和保存激活分析进一步定位了输出合同
 
 后续精确零空间构造及原输入独立复核进一步排除了固定旧 H/终端分数下的任意实数线性 WAIT 头；同时，三个冲突根保留 WAIT 的另一组安全闭包已实际成立，所缺 31 行真实隐藏状态也已成功捕获，形成明确版本化的 2,272 行共享权重问题。新版本没有完全相同输入的标签冲突。随后独立必要条件诊断和 Root 原输入复核证明，新 2,272 行固定 H、Belief 与原 L2≤4 预算内也不存在实际 F32 Q147 解，99 条正支持的严格分离余量约 0.012739126776487187。不能继续拟合同一受限末层来实现这一固定目标；下一阶段须保留安全动作选择自由，或联合修改 Belief／表示。当前尚未得到修复这些缺口的新共享 checkpoint。详见第 8.16–8.20 节。
 
-本版补全了原终止捷径跳过的两个根：iid17和iid60的原BP4 WAIT均属于完整可存活集合，各只需一个后续动作改变，两法则闭包各9状态。旧99正支持确实包含这两个被更换的根标签，因此值得单独构造新目标；目前缺16行真实H，尚未得到新共享checkpoint。另已推导joint Q147+B49的条件凸充分域与实际terminal变化必要量，保留NumPy exp实现误差尚未取得全域资格的边界。两根及联合推导已推至33585f9d，详见8.21–8.22。
+本版已补全原终止捷径跳过的两个根，其原BP4 WAIT均属于完整可存活集合。新闭包所缺16行真实H也已捕取，80项输出字段逐字匹配，形成独立2,288行版本，仅替换原两处根标签并追加16行。新版本无精确别名冲突，共享Q可行性仍待必要外域检验。另已推导joint Q147+B49条件凸充分域，以及含可达性和固定保护条件的动作区域搜索、冲突切割与修改代价下界，见8.21–8.24。
+
+Theta官方200M三臂实际完成：同一ViT checkpoint在CIFAR10 test的原模型、encode-decode、每window固定10步latent Adam准确率分别为85.12%、39.64%、58.75%。Refinement恢复19.11个百分点，仍低于原模型26.37个百分点，包含500次真实latent backward。HIA精确KKT入口也完成59/59原生验收，证明原D连续内问题最优性与RN32见证，D的历史planning/quality/production门保持。详见3.1与9.1。
 
 Pocket4 Laya/ModernBERT、Fit53、HCSNQ001 是不同模型。研究用 Fit53 的改善不能写成当前交易模型已经改善。
 
@@ -192,21 +194,61 @@ GRPO 比较仅代表其单一编辑代理、50 次 forward 预算和固定训练
 
 12 月 18 日再次检索后补入 WeightBench 与 OpenWSP 一手材料。WeightBench 的 GPT 只覆盖 38 项，不能把它的 macro 分数直接与另一模型 42 项的 macro 混比。OpenWSP 的真实 GPT 编辑记录与作者已发布补丁的校准回放也不是同一实验；其 README 的最终评估汇总与分任务状态须按原件区分。本文没有重新运行这些 benchmark，也不把仓库阅读称为模型复现。
 
-本轮还把 Theta 官方代码固定到 e389fc60f3961e72bec04a58a647c07d8971f879，完整审读训练、重建精修和权重分块路径。其任务优化仍通过 decoder 对潜变量反向传播，训练示例反复用测试集选择停步；第 1,500 步后前向仍保留 shell 归一化。具体源码身份、复现约束与 Hepta 接入范围见 [THETA_PINNED_CODE_AUDIT_20261218_ZH.md](THETA_PINNED_CODE_AUDIT_20261218_ZH.md)。这次是代码审计，没有执行 Theta 模型。
+本轮还把 Theta 官方代码固定到 e389fc60f3961e72bec04a58a647c07d8971f879，完整审读训练、重建精修和权重分块路径。其任务优化仍通过 decoder 对潜变量反向传播，训练示例反复用测试集选择停步；第 1,500 步后前向仍保留 shell 归一化。具体源码身份、复现约束与 Hepta 接入范围见 [THETA_PINNED_CODE_AUDIT_20261218_ZH.md](THETA_PINNED_CODE_AUDIT_20261218_ZH.md)。该早期步骤仅做代码审计；后续实际官方模型三臂结果见3.1。
 
-### 3.1 Theta 官方模型复现的实际输入与计算范围
-
-实际官方输入现已就绪：Theta Git e389fc60f3961e72bec04a58a647c07d8971f879；[Theta-200M](https://huggingface.co/weightspacelabs/theta-200M) 修订f7e7f518f777035b8cb0dedf835603145c3caedf，实际216,199,808参数；[ViT CIFAR10目标](https://huggingface.co/datasets/weightspacelabs/eval-zoo-vit-cifar10) 修订cc12797b45db949bf014172a9a03635cf0d510d1的model_00/epoch_100，21,342,346参数、152张量。五项公共资产一次下载共2,866,414,393字节、零重试，官方摘要与完整长度全部匹配。
+### 3.1 Theta 官方200M模型三臂：实际质量与成本
 
 在Ai395任务专属环境安装37个已逐wheel哈希的依赖，共42,844,166字节；既有ROCm Torch／torchvision／NumPy未替换。首次准备作业exit1：我方资格函数错误要求LAPE也为F32，实际发布资产是F16、[1589944,512]。该失败在模型构造、forward、optimizer和CIFAR解包之前，原结果保留。单独v2只修复LAPE的严格F16／2字节前提，未重装或重下载，30份原文件前后哈希相同，首次CIFAR解包及152层LAPE覆盖检查通过。v2 CPU5.179993061秒、wall7.678718717秒，仍为0模型／forward／optimizer。
 
-ASSETS_QUALIFIED为58,308字节、SHA7fc00d490e05910e00e2b09414981955c5e218ec1dcaf48bdb284a62f1dc7fb8，实际102,163 tokens、50 windows。冻结三臂为原模型、一次无梯度encode/decode、固定每window10步latent Adam。第三臂通过冻结decoder反向传播，不属于无梯度编辑。固定每臂CIFAR10 test全部10,000例、固定step10且不按测试表现择优；window batch由官方8预先降到1以适应本机资源，不能声称与官方GPU逐位或速度复现。
+本次固定三臂复现完成，原唯一 v2 作业退出 0。CIFAR-10 test 的 10,000 个样本逐臂完整评估：原 checkpoint 准确率 **85.12%**，Theta encode-decode 重构 **39.64%**，每个 window 固定 10 步 latent Adam 后 **58.75%**。后者较无 refinement 的重构恢复 **19.11 个百分点**，仍较原模型低 **26.37 个百分点**。这项结果支持“latent refinement 能部分修复重构损伤”，不支持“直接提升了原模型”。
 
-首个科学协议SHA d257ba3fab5b0c451f95052d12c128a00a46df99319b9945b706a82fd6a5a5ff已实际执行，exit1发生在DataLoader创建multiprocessing.SemLock时，报Disk quota exceeded。目标模型构造和deepcopy各1次、参数传输85,369,856字节，但任务/Theta forward、backward、Adam均0，Theta编辑器尚未加载。worker CPU9.073440285秒、wall12.767156215秒，外层wall13.974898240秒；16份原资产和目标模型参数SHA前后不变。该结果是运行环境失败，不是模型质量负结果，也不记作完成三臂。
+#### 固定对象与方法
 
-新的科学v2仅将DataLoader num_workers由2改为0，并更新输出目录/结果版本；模型、数据、随机种子、窗口顺序、每窗口10步、学习率和三臂评价合同均未改。协议SHA6a5b5502ec47a4703da41d559fe33761d9a64a12111d44aafaa25a26365bb8a1已审阅；唯一新请求已实际启动且最初返回running/reused=false。之后读取原会话/结果遇到SSH deadline或SSH255，终态尚未取得，未据控制通道失败重启科学作业。
+目标是官方 `weightspacelabs/eval-zoo-vit-cifar10` 的 `models/model_00/epoch_100.safetensors`，immutable revision `cc12797b45db949bf014172a9a03635cf0d510d1`，85,383,224 字节，SHA256 `ec22ecafd8dee634fb8b42709081c55486784f1cbf4f6fba87ce4ea4f712e139`。模型为 timm `vit_small_patch16_224`，img_size=32、patch_size=4、num_classes=10，共 21,342,346 个参数。
 
-两科学版本各自预算为50 encoder、600 decoder、500 latent backward及500 Adam step、120任务batch共30,000例。资源仍为20GiB cgroup、12GiB PyTorch allocator、启动MemAvailable至少24GiB、40分钟单位wall上限；失败v1的构造/传输/时间单独计入累计成本。尚无v2质量端点，不报告准确率变化或复现成功。原件保全为[Theta200M_V1_Failure_V2_Inflight_Evidence_20261218.private.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-2cac331eb3cc8191a9f02bc03320ac5c_8da960a3c0b48191a74898256d846263&account_id=personal)，66,519字节、SHA2d0505f52a9936539d4f69e66c25c85b2c47f4d307ebf7abc18b0b7a6edfcfa9。
+Theta 官方源码固定到 `e389fc60f3961e72bec04a58a647c07d8971f879`；16 个使用到的源文件由冻结协议逐文件 SHA 绑定，未修改算法源码。Theta-200M 权重 revision 为 `f7e7f518f777035b8cb0dedf835603145c3caedf`，实际参数数 216,199,808。官方模型、LAPE、LAPE index、目标权重与 CIFAR 原资产的身份及下载回执保留。LAPE 存储为原 F16，官方 conditioning 路径显式转换到模型 F32。
+
+原 notebook 的 encode/decode batch 8 在本资源封套中预先改为 1；目标任务 batch 固定 256。v2 唯一修正是 DataLoader workers 2→0，并只在 workers>0 时设置 multiprocessing_context，其余三臂、样本顺序、lr=0.05、每 window 10 步、F32、AMP=false、TF32=false 和预算不变。50 个 window 各自创建一个只含 latent 的 Adam，保留官方 CPU decoded-token 可微损失路径，只采用第 10 步端点，不按测试准确率选择中间结果。
+
+**Refinement 包含反向传播。** Theta 参数冻结且 `.grad` 全为 None，latent 发生 500 次真实 backward 和 500 次 Adam step。这不是“无梯度 refinement”，也不是直接在目标 ViT 上进行传统训练。本单项未新增传统训练对照；全研究的 Hepta 同起点直接编辑/真实训练比较是另一独立实验。
+
+#### 实测质量与权重误差
+
+| 固定端点 | 正确数/10,000 | Top-1 | 相对原权重的平方 L2 误差比 |
+| --- | ---: | ---: | ---: |
+| 原 checkpoint | 8,512 | 85.12% | 0（定义上的参照） |
+| encode-decode | 3,964 | 39.64% | 0.2241663872178164 |
+| latent Adam step 10 | 5,875 | 58.75% | 0.2207272880512155 |
+
+两重构端点的全参数平方误差分别为 6411.34748532347 与 6312.986352473788，参照平方范数为 28600.842280130684。最大绝对词误差分别为 0.14199216570705175 与 0.4036902189254761。均为已执行的 CPU F64 reduction 描述量，不是精确有理数证明。全模型相对 L2、最大坐标误差、分类准确率与训练时逐 window 的 masked-token objective 是不同指标，不应相互替代。
+
+三臂保留每例 logits、labels、predictions 和 indices。三份 indices SHA、labels SHA 相同；每臂 40 批、10,000 例。原始 per-example 文件尚待完整归档取回时，本报告的数值来源是已完整取回且核 SHA 的实际 RESULT 与三个 EVALUATION 原件，没有声称已经独立重算逐例统计。
+
+#### 实测执行与成本
+
+| 操作 | Started | Returned |
+| --- | ---: | ---: |
+| Theta encoder forward | 50 | 50 |
+| Theta decoder forward | 600 | 600 |
+| latent backward | 500 | 500 |
+| latent Adam step | 500 | 500 |
+| 目标任务 forward/batch | 120 | 120 |
+
+50 个 latent optimizer、30,000 个目标样本均由实际计数确认。原目标和 Theta 的内存权重 SHA 前后相同，所有 16 项原输入文件全 SHA 前后相同。两输出 checkpoint 各 85,383,224 字节；baseline SHA `592743d424f263c1ea2c62df222e6ac2efd027dd9e4fffcdb9929e2504a44e3c`，step-10 SHA `f2971f14be0c7ca1e745874ec06a6a06a38b377a1da84a0db9ef7e19b2b8e421`。
+
+本次 worker wall 469.4640788603574 秒，外层 wall 471.7599655147642 秒；主进程 CPU 901.749371853 秒。编码 13.3844 秒、首次解码 13.0932 秒、latent refinement 384.7893 秒、最终解码 13.3681 秒；三次任务评估分别为 10.3761、7.5834、6.9431 秒。这些阶段值不是完整端到端成本，因为还存在加载、保存、哈希与其他工作。
+
+GPU allocator 峰值 allocated 2,454,178,304 字节、reserved 2,589,982,720 字节；报告时 cgroup memory.peak 为 6,316,429,312 字节。平台是 AMD Radeon 8060S Graphics / ROCm，torch 2.13.0+rocm10.0.0、Python 3.14.4。UMA 报告的 100 GiB 地址预算不是实际空闲内存。没有实测能耗，没有启用 deterministic algorithms，不宣称跨平台逐 bit 可复现。
+
+累计历史仍保留：第一次准备已下载 5 项共 2,866,414,393 字节并安装依赖，然后因 qualifier 错将官方 LAPE 要求为 F32 而在模型前拒绝；独立 F16 qualification v2 通过。科学 v1 因 DataLoader 的 SemLock quota 在首个 forward 前失败，已经发生一次目标构造/拷贝/GPU transfer，主 CPU 9.073440285 秒、外层 wall 13.974898240 秒，所有 forward/backward/Adam 为 0。不得把这些成本从整个复现中删去，也不能把不同范围的主进程/cgroup CPU 互相相加。
+
+#### 证据与适用范围
+
+实际 `RESULT.json` 为 7,353 字节，SHA256 `0adeaa00a955bc197a054014705199dc7f92db30c4b152070124bac1e74b8978`；协议 SHA `6a5b5502ec47a4703da41d559fe33761d9a64a12111d44aafaa25a26365bb8a1`。v2 原 session 为 `dpty-caf25dd1214cb3a2c8dec3948fe99d16bca79af8152a0416071c6acae03dde69`，退出 0、输出完整、自动重试 0。此前多次 SSH/MCP 读回失败被保留，并未据其重启科学任务。
+
+这是一个官方小型 ViT checkpoint、一个固定 seed 与该资源/版本封套的实际复现，不是论文全部模型/实验的复现，也不能外推到 Laya、ModernBERT 或 Hepta NDU 质量。它说明学习到的权重 latent 能进行重构与梯度修复；是否优于原模型必须由原端点对照决定，不能仅由重构误差下降或相对重构 baseline 的恢复收益判断。
+
+Root已完整读取实际RESULT，核对三个EVALUATION与RESULT一致，并逐SHA检查18个公开文本文件。入口为qualification/wsp_theta200m_official_three_arm_20261218_6016/actual_results_v2。原初始失败包继续保留，完整逐例和两真实端点的独立归档正在回收。
 
 ## 四、本轮 WeightCode 官方复现与九臂消融
 
@@ -679,7 +721,7 @@ LP本身596次迭代、run wall1.137259344秒；整个child CPU10.956838秒、wa
 
 实际新增2次Boolean DP、1010状态更新、1378动作测试和686后继测试，校验4张法则图/2276边；构造两条完整policy/1010个uint8词。执行CPU0.639920632秒、wall1.238690471秒、RSS26724KiB。Actor、head、H、value DP、solver、backward、native、新世界、随机数和权重写入均为0。
 
-每个根的H已有原件，其余共16行尚缺。旧99支持中row3980和row5117分别使用这两个根的terminal≥WAIT比较，乘子严格为正；新标签改为WAIT后，不能原样沿用该分离见证。它不证明新目标可行，也不推翻原2272固定目标的不可行结论。后续新2288版本只能在保留其余保护合同后，替换这两个根标签并追加16行；先取原Actor的缺失H，再冻结新的求解问题。
+在该Boolean步骤完成时，根H已有原件，另外16行尚缺；其后已完成捕取，见8.23。旧99支持中row3980和row5117分别使用这两个根的terminal≥WAIT比较，乘子严格为正；新标签改为WAIT后，不能原样沿用该分离见证。它不证明新目标可行，也不推翻原2272固定目标的不可行结论。新2288版本已保留其余保护合同，替换两根标签并追加16行原Actor的真实H；共享Q可行性尚待新问题检验。
 
 RESULT SHA6560332d81f4fbc5d5e2bdb441c6ee91a2ef111fc1dc52768358f0f3e5948440，policy freeze SHAd1612ca90fe14fbe5fa4307063a440de5b6e1585d0f73d428835514ad0e5b0ea。完整[Hepta_Complete_Two_Root_CK_All_Evidence_20261218.private.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-f9583200ef308191998ae53b27d9a658_8da960a3c0b48191a74898256d846263&account_id=personal)为533,833字节、42成员、SHAb651464216707c5b946ca85f05e944ecfa2b719bdcaa0f09bd571b00d4d7a4e4。Root逐成员核验；源码、完整执行和成本已[推到33585f9d](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/33585f9d7167aeec8cd757942ee1ca1755542283)，入口qualification/wsp_complete2_ck_20261218_6016。
 
@@ -694,6 +736,24 @@ RESULT SHA6560332d81f4fbc5d5e2bdb441c6ee91a2ef111fc1dc52768358f0f3e5948440，pol
 同一99支持的保存Fraction常量还给出旧2272标签的必要terminal移动：Σκ_s(t_new,s−t_BP4,s)≥0.01273912677648674。这个actual-terminal关系不要求exp正确舍入；将它进一步转为B参数距离则需要两端实现误差。把误差设为0所得约0.00429249只是条件值，不是当前实际np.exp已证下界。必要量只适用于旧标签，并不直接限制新的2288标签。
 
 新增常量代入CPU0.003899670秒、wall0.005298174秒，无新乘子搜索、Actor、head、exp、DP或权重。证据包[Hepta_Joint_QB_Convex_Contracts_Research_Evidence_20261218.private.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-fba9aa78c0f0819193db1facb33bea7f_8da960a3c0b48191a74898256d846263&account_id=personal)为19,540字节、9成员/8内容、SHA413d5877957ec0ac80bb55fa0364430e8eb629da737f07d1bcee32ec9b004d60；Root全部逐SHA核验。
+
+### 8.23 原16行隐藏表示补取与2,288行问题冻结
+
+唯一执行使用原desktop虚拟环境、BP4参数、Actor AST和数值profile。16次Actor与16次原head各完成一次，被动截取16次tanh；80项q/belief/logit/mass/bank字段全部逐字匹配历史原件，16个first-legal动作相等。两个旧根没有重跑forward，复用原H并完成10项保存字段对账；输入前后44项重新核验，模型与解析物理模板未变。
+
+新NPZ为933,616字节，SHA02713e60d9a4bad094adbb36e48ae9fbbb96b82d47694303e12f4c68434200cd。原2,272行的9个非标签数组前缀逐字保持，仅row1599和2043标签及source_policy字段改变；旧31行与此前三个根版本保留，新16行按固定顺序追加。相对BP4所需动作改变仍为21；精确H49/mask/fixed-terminal键共2,288个、0重复/0冲突，不据此推断共享Q可行。
+
+RESULT SHA93eed023d65bf9284f0d6c6f55bf3160b0bcf4e25fd0fe833c179c29fdcca86a，merge freeze SHA6c38ac148091744c500e4ffb514ff7d169b0ed353af7f7d8a8976099125e4378。执行封套CPU2.24434495秒、wall5.495019334秒；进程总CPU2.267866281秒是更宽计量范围，不与前者相加；RSS87,736KiB。新增DP、solver、backward、权重候选及世界均0。下一必要外近似检查绑定新NPZ与标签，不直接复用原2,272行的不可行结论。
+
+完整[Hepta_Complete_CK16_HCapture_Merge2288_All_Verified_Evidence_20261218.private.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-8b698bdfad748191960ae354c332718e_8da960a3c0b48191a74898256d846263&account_id=personal)为1,154,832字节、SHA52071b1b84afb0c20498a349feaae0960acafd198f6ef730897864596a5885e8。Root核验外层27份内容和内层47份原件，公开67份内容也逐SHA通过；四份NPZ留在私有完整包。归档控制通道首次unknown和读取失败已保留、按原key及offset对账，没有重跑科学步骤。
+
+### 8.24 动作区域、可达性条件与精确搜索下界
+
+新推导见[Hepta_Safe_Action_Cell_Search_and_Value_Gates_20261218_ZH.md](https://chatgpt.com/library?file_id=libfile_fde3_f-ba195f45ae64819199d6049ee3e52648_8da960a3c0b48191a74898256d846263&account_id=personal)。固定H/B的理想动作区域由严格/弱线性比较组成；first-argmax使部分边界开放。实际F32集合须由必要外近似与充分候选构造分别处理。C_K非负优势加完整闭包给每个固定规律的根价值下界，但只描述一个充分策略族。
+
+不可行支持可形成含“状态被保护/可达且要求该动作”的条件切割。固定保护不能因不可达而关闭，上游改变导致支持状态离开闭包时也不能继续永久禁止旧标签组合。对父Q为p、预算中心r、d=p−r、x=q−p及外近似Ax≥b，任意λ≥0、μ≥0给修改代价下界D=λᵀb+μ(‖d‖²−ρ²)/2−‖Aᵀλ−μd‖²/[2(1+μ)]。该式由拉格朗日配方得到，不要求求解器收敛，有理见证可精确核验。充分内问题最优值不能作为实际大集合的剪枝下界。
+
+推导已独立数学静审，明确实际势增量先逐路径相消，再用塔式法则得到期望优势；固定动作保护与固定规律价值保护分别处理。完整分支搜索器尚未实现，也未由本文产生新权重。原生KKT内问题证明与外域搜索下界具有不同绑定，不能互换。
 
 ## 九、HIA / HeptaRuntime 子系统
 
@@ -787,7 +847,7 @@ T原planning=true、quality_admission=false、production_adoption=false，D原pl
 
 当前已具备可测试的原生执行/回滚骨架；自主理解任意大模型电路、全局最优编辑和生产自主采用仍未闭合。
 
-### 9.1 精确KKT整数入口：首轮导出失败与最小修复
+### 9.1 精确KKT整数入口：失败保留与59次原生验收
 
 新入口用34×u64 magnitude加规范sign验证原Direct D见证：147条stationarity、4个非负乘子及活动等式、3423条不等式、294个box、147个RN32词与1138个fixed比较。共同分母1541bits、输入幅度小于2^1600；中间量定宽证明、H的2^-69网格、D可被2^150整除及midpoint tie规则均落实到HIA整数检查。完整输入来源与分批覆盖由host绑定；kernel本身不冒充JSON/ZIP解析器或SHA鉴权器。
 
@@ -795,7 +855,13 @@ Root完整审读14份Python生成/执行/参考源、协议和整数backend合�
 
 首次真实资格v2的54个synthetic oracle检查通过，54个控制及5个实际见证wire全部冻结；assembly=1、emit=1后，导出表多出纯标量helper kkt_finite_word_gt，在预定单borrowed export检查拒绝。link=0、native=0，尚未证明真实见证通过原生验证。RESULT SHA81b3246e26f0c444166cb7ae07598606e80bca58f79d8b03fa364a5a920955e9；完整已收child CPU2.863655秒、parent CPU0.391922秒、总wall6.792745313秒。
 
-最小修复沿用旧argmax已资格的内部helper模式，只给该比较器加入unused readbuf context并改两个调用点；算术、原54控制和59wire不变。后续独立v3复用冻结输入和原oracle结果，避免重做host参考运算。修复尚未完成新的原生验收；旧Direct D planning=false、quality/production=false全部保持。即使该入口通过，它证明的也是原连续内问题的唯一最优点与舍入见证，不能升格为F32格点或全局NDU最优。
+最小修复沿用旧argmax已资格的内部helper模式，只给比较器加入unused readbuf context并改两个调用点，算术及54控制/59wire不变。独立v3复用冻结输入和原oracle结果，单次执行exit0，59/59 native通过：10个正例、35个结构拒绝、9个证明拒绝控制，加原真实核心与4个分批见证。实际覆盖147 stationarity、4非负λ及活动等式、3423完整不等式、294 box、147 RN32和1138 fixed比较。新host oracle、真实见证编码、solver、Actor、DP与权重修改均0。
+
+真实ELF为113,528字节，SHA3fdc504e768b2ecad5392b72f992da973488ee82605c6d92ab08777739629d2c；RESULT SHA9d598cfe4eae2ab6efe749647f3ab8614a4674efb9ce5c2faade2362617e192f。v3监督wall11.005259949秒，已回收child CPU5.154015秒、parent CPU0.398520秒；59次native墙钟合计7.310071394秒，其中五次真实证据4.760642672秒，进程RSS40,588KiB。累计两次资格assembly/emit各2、link1、native59、synthetic oracle54；约8.808112 CPU秒和17.798005262监督wall秒只代表这两次资格，不代表全研究。
+
+该结果证明原连续冻结内问题的唯一最优点与RN32见证。旧Direct D planning=false、quality=false、production=false保持，不扩展为F32格点或NDU全局最优。完整[HeptaRuntime_Q147_Exact_KKT_Qualified_Full_Evidence_20261218_v3.private.zip](https://chatgpt.com/library?file_id=libfile_fde3_f-7fbeb289efd48191970dcd386197c78c_8da960a3c0b48191a74898256d846263&account_id=personal)为4,340,152字节、SHA2163dc3347e2511edd8bc69a92bf6adc5988b414fc171dd96400bb79a7e42f97，含277成员与原v2失败152成员嵌套包。Root逐项复核276份清单内容与ELF，并核对嵌套原失败包SHA。
+
+源码与25份公开结果已推至[hepta-runtime 4cbc7011](https://github.com/TrillionniumFoundation/hepta-runtime/commit/4cbc70117d64d93312cf2bdfdd4d73929122bc31)，root独立GET确认ref/commit/tree/parent。该ABI接入MCP版本化证明消费入口的工作正在进行，独立内核验收不等于已经完成该集成。
 
 ## 十、资源与恢复
 
@@ -821,7 +887,7 @@ Pocket4 的 frozen PRICE 表示缓存为进程内缓存；closed-ACT 持久缓�
 
 本次还闭合了 17 世界的安全策略存在、854 行原环境真实隐藏表示捕获、2,241 行共享约束的只读精确编译、旧微小编辑盒的 10 个不可能见证、170 行增量 backup 与 19,160 项完整参考相等，以及新保存 head 消费者的实际构建和 10 调用 MCP 验收。父原训练行与 62 条历史观测的条件性时间排除也已完成，完整父 dataset 原件、19 条评分记录及 17 条实际 optimizer 成员现已重建；适用条件和剩余来源缺口见第 2.7–2.8 节。
 
-新增 HIA 34-limb 稳定筛查的合成域、完整 D/T 保存掩码资格和实际 12 调用 MCP 接入均已通过，包括预算 18 和预算 0 的完整恢复。联合 Q147 的原 SLSQP 在冻结 CPU 上限停止，没有返回候选；后续独立的一次必要外域 LP 及精确复核已证明当前固定标签在原 F32 预算内不可实现，随后原支持的一次精确零空间构造又排除了固定 H/terminal 的任意实数 WAIT 头；三个根保留 WAIT 的新安全闭包则已成立，详见 8.14–8.18。所缺31行真实H已捕获，2,272行新目标已冻结并独立证明在固定H/B和原R4预算内不可行（第8.19–8.20节）；新共享权重实现仍待完成。T的5,970行分批消费者已经完成实际构建、8调用MCP验收及部分执行后完整回滚。最新WISP已核对一手资料；Theta官方权重、数据和隔离环境已资格通过；科学v1在首次forward前因进程锁配额失败，最小修复v2已唯一启动，实际终态仍待原通道收取。两根新完整C_K已成功，joint Q/B条件推导已完成，均见8.21–8.22；原生KKT首次导出失败正在最小修复，见9.1。
+新增 HIA 34-limb 稳定筛查的合成域、完整 D/T 保存掩码资格和实际 12 调用 MCP 接入均已通过，包括预算 18 和预算 0 的完整恢复。联合 Q147 的原 SLSQP 在冻结 CPU 上限停止，没有返回候选；后续独立的一次必要外域 LP 及精确复核已证明当前固定标签在原 F32 预算内不可实现，随后原支持的一次精确零空间构造又排除了固定 H/terminal 的任意实数 WAIT 头；三个根保留 WAIT 的新安全闭包则已成立，详见 8.14–8.18。所缺31行真实H已捕获，2,272行新目标已冻结并独立证明在固定H/B和原R4预算内不可行（第8.19–8.20节）；新共享权重实现仍待完成。T的5,970行分批消费者已经完成实际构建、8调用MCP验收及部分执行后完整回滚。最新WISP已核对一手资料；Theta官方三臂实际完成，准确率85.12%→39.64%→58.75%，原首次forward前失败完整保留，详见3.1。两根完整C_K及16行原H捕取成功，新2,288行输入已冻结；joint Q/B与动作区域搜索推导见8.21–8.24。原生KKT最小修复完成59/59验收，历史D质量门保持，MCP消费入口继续集成，见9.1。
 
 尚需闭合：将 17 世界已找到的安全闭包策略实现为共享权重并保留其他世界；Pocket4 父原 config／第三份 source-prefix／历史执行环境绑定、未来独立窗口及修改后的质量增益；ACT 到全局 utility 的目标连接；精确规划见证的原生接受、完整数值规划、真实 Actor 绑定和生产安装/采用闭环。Pocket4 的六次实际前向及保存 head 的真实 MCP 验收已完成，不能继续记为待重建。D 的五个局部退化和 T 的一好一坏根变化已经定位，但尚未由新参数修复。两个固定端点的新 128 比较、BP4 原生保存状态验证及 D/T 候选完整策略对账已经执行；负结果也不能删除或解释为已修复。原 F64 规划失败已由独立有理数构造解决连续内问题，旧失败记录不变。
 
@@ -877,3 +943,10 @@ Pocket4 的 frozen PRICE 表示缓存为进程内缓存；closed-ACT 持久缓�
 - qualification/wsp_closed2272_fixed99_diagnosis_20261218_6016：99支持、终端依赖、同乘子必要半径与后续方法边界。
 - qualification/wsp_batched_T_native_consumer_20261218_6016：T三批真实MCP与预算20失败回滚；完整代码位于hepta-runtime a3fcff8f。
 - qualification/wsp_prior2241_h854_complete_archive_preservation_20261218_6016：旧联合2241和854H的完整原件恢复，未新增科学执行。
+
+新增结果入口：
+
+- qualification/wsp_theta200m_official_three_arm_20261218_6016/actual_results_v2：三臂原RESULT、全部评价和真实端点身份。
+- qualification/wsp_complete_ck16_hcapture_20261218_6016：16行原Actor捕取、新2,288行身份与完整回收证据。
+- qualification/wsp_safe_action_cells_20261218_6016：可达性/保护条件、精确剪枝下界与数学静审。
+- qualification/wsp_native_kkt_qualified_root_review_20261218_6016：HIA真实KKT验收的root完整归档复核与远端绑定。
