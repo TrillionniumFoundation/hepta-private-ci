@@ -32,6 +32,8 @@ mod model;
 mod production;
 mod protocol;
 mod retrieval_assignment;
+#[cfg(feature = "hia-native")]
+mod retrieval_validation_native;
 mod run_start;
 mod segment_codec;
 mod segments;

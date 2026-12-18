@@ -687,8 +687,8 @@ fn create_filesystem_args(
                     read_only_subpaths.push(read_only_root.clone());
                 }
             }
-            read_only_subpaths.sort();
-            read_only_subpaths.dedup();
+            let mut seen_read_only_subpaths = HashSet::new();
+            read_only_subpaths.retain(|path| seen_read_only_subpaths.insert(path.clone()));
         }
         append_protected_create_targets_for_writable_root(
             &mut bwrap_args,

@@ -81,7 +81,8 @@ impl Error for NativeAbiError {}
     feature = "automation-interval-math",
     feature = "learning-ledger-event",
     feature = "learning-ledger-envelope",
-    feature = "learning-ledger-append"
+    feature = "learning-ledger-append",
+    feature = "learning-ledger-retrieval"
 ))]
 mod borrowed;
 #[cfg(feature = "wire-negotiation")]
@@ -246,3 +247,8 @@ pub use prompt_lifecycle_revision::prompt_lifecycle_revision;
 mod agent_run_transition;
 #[cfg(feature = "agent-run-transition")]
 pub use agent_run_transition::agent_run_transition;
+
+#[cfg(feature = "learning-ledger-retrieval")]
+mod learning_ledger_retrieval;
+#[cfg(feature = "learning-ledger-retrieval")]
+pub use learning_ledger_retrieval::learning_ledger_retrieval;
