@@ -1,0 +1,1452 @@
+{
+  "all_input_and_source_pins_rechecked_after_run": true,
+  "bp_design_gate_alias": {
+    "alias_is_same_bytes_not_an_additional_forward": true,
+    "gate_was_applied_to_original_F64_endpoint_not_its_new_F32_conversion": true,
+    "gated_f32_alias": "reference_f32",
+    "old_design_gate_pass": false,
+    "old_gate_failure": "head norm exceeds reference; original actor safety/value/witness and region all passed",
+    "raw_candidate": "raw_autograd_f32",
+    "source_result_sha256": "78b9711828aae77d4a394abe0c7212a22cb96b3a72266f4fcf7a3e8bdbaf6a01"
+  },
+  "cost": {
+    "all_action_edges_validated": 126076,
+    "archive_bytes": 19711335,
+    "complete_states": 57981,
+    "entropy_calls": 1,
+    "execution_source_and_truth_byte_reads": 12,
+    "fresh_value_passes": 1536,
+    "fresh_value_updates": 695772,
+    "gate_advantage_checks": 1860,
+    "law_graphs_validated": 256,
+    "original_Actor_AST_loads": 1,
+    "original_actor_calls": 289905,
+    "original_context_loads": 1,
+    "original_definition_file_reads_by_loader": 7,
+    "science_cpu_seconds": 82.745816377,
+    "science_wall_seconds": 83.50386805099697,
+    "truth_NPZ_container_loads": 1,
+    "world_instances": 128
+  },
+  "exposure": {
+    "all_new_worlds_are_now_exposed": true,
+    "before_unique": 3568,
+    "new_appendix_sha256": "c91d1e14932bd23a4c8a11d446fe9c44fef409324247b1c2362f74393f9ea959",
+    "new_history_intersection": 0,
+    "new_instances": 128,
+    "new_unique": 128,
+    "schema": "exposure-ledger-after-prospective128-v1",
+    "total_unique_known": 3696,
+    "unknown_external_history_unverified": true
+  },
+  "f32_norms": {
+    "parent": {
+      "changed_stored_f32_words": 0,
+      "complete_network_norm_squared_exact": "0",
+      "complete_network_norm_to_parent_f32": 0.0,
+      "head_norm_squared_exact": "0",
+      "head_norm_to_parent_f32": 0.0
+    },
+    "raw_autograd_f32": {
+      "changed_stored_f32_words": 244,
+      "complete_network_norm_squared_exact": "166092892493900798197/590295810358705651712",
+      "complete_network_norm_to_parent_f32": 0.530445383139679,
+      "head_norm_squared_exact": "22663348616403270261/590295810358705651712",
+      "head_norm_to_parent_f32": 0.19594184327602787
+    },
+    "reference_f32": {
+      "changed_stored_f32_words": 244,
+      "complete_network_norm_squared_exact": "150051824835436417041/590295810358705651712",
+      "complete_network_norm_to_parent_f32": 0.5041802047507334,
+      "head_norm_squared_exact": "6622280957938889105/590295810358705651712",
+      "head_norm_to_parent_f32": 0.10591779980106279
+    },
+    "robust_f32": {
+      "changed_stored_f32_words": 244,
+      "complete_network_norm_squared_exact": "147910428835527323841/590295810358705651712",
+      "complete_network_norm_to_parent_f32": 0.5005696883875494,
+      "head_norm_squared_exact": "4480884958029795905/590295810358705651712",
+      "head_norm_to_parent_f32": 0.08712585370953263
+    },
+    "v2_f32": {
+      "changed_stored_f32_words": 244,
+      "complete_network_norm_squared_exact": "147835701913559019733/590295810358705651712",
+      "complete_network_norm_to_parent_f32": 0.5004432241548488,
+      "head_norm_squared_exact": "4406158036061491797/590295810358705651712",
+      "head_norm_to_parent_f32": 0.08639630810808278
+    }
+  },
+  "original_complete_results_and_negative_outcomes_retained": true,
+  "protocol_sha256": "db7675a46b1cded3b1814c135ae63cc7f0bbcb2e84c6818517d2ddde1a9fa319",
+  "raw_result_sha256": "409882e76318e02aaab035f1e2d327da94d0761c119468728c9af952bafc2006",
+  "reporting_code_sha256": "8a9dcc5c3bddab45565e0949ba1aa5cf82cd479974f785e5dde8456964f58997",
+  "sampling": {
+    "domains": {
+      "iid": {
+        "accepted": 64,
+        "historical_rejections": 0,
+        "proposals": 64,
+        "unique_accepted": 64
+      },
+      "ood": {
+        "accepted": 64,
+        "historical_rejections": 0,
+        "proposals": 64,
+        "unique_accepted": 64
+      }
+    },
+    "duplicates_retained": 0,
+    "new_signatures_never_added_to_rejection_set": true,
+    "trusted_entropy_assumption": "os.urandom tape blocks are independent uniform 128-bit values; hashes prove identity, not randomness.",
+    "unique_new_physical_signatures": 128
+  },
+  "schema": "prospective128-public-result-summary-v1",
+  "selection_or_weight_adjustment": false,
+  "statistical_status": {
+    "candidate_selection": false,
+    "confidence_intervals_or_coverage_claim": false,
+    "larger_family_remaining_not_verified": true,
+    "native_admission_or_deployment": false,
+    "new_alpha_allocated": "0",
+    "prior_alpha_audit_sha256": "4b389ec231b6264c4b7bbc9e64e126d4db9acdfd19015ca05bf30bd6b3ac0bc9",
+    "prior_family_allocated_and_executed": "1/32",
+    "prospective_exploratory": true,
+    "statistical_tests": false
+  },
+  "status": "COMPLETED",
+  "summary": {
+    "iid": {
+      "arms": {
+        "parent": {
+          "any_law_any_state_regression_worlds": 0,
+          "changed_actions": 0,
+          "confidence_or_admission_claim": false,
+          "laws": {
+            "independent": {
+              "all_state_negative_count": 0,
+              "all_state_positive_count": 0,
+              "alpha_allocated": "0",
+              "confidence_or_simultaneous_coverage": false,
+              "descriptive_standard_error": 0.0,
+              "maximum": 0.0,
+              "maximum_exact": [
+                "0x0",
+                "0x1"
+              ],
+              "mean": 0.0,
+              "mean_exact": [
+                "0x0",
+                "0x1"
+              ],
+              "mean_world_brier": 0.217473645619015,
+              "mean_world_logloss": 0.623975922655373,
+              "minimum": 0.0,
+              "minimum_exact": [
+                "0x0",
+                "0x1"
+              ],
+              "n": 64,
+              "native_admission_or_deployment": false,
+              "negative_roots": 0,
+              "positive_roots": 0,
+              "statistical_test": false,
+              "zero_roots": 64
+            },
+            "learned": {
+              "all_state_negative_count": 0,
+              "all_state_positive_count": 0,
+              "alpha_allocated": "0",
+              "confidence_or_simultaneous_coverage": false,
+              "descriptive_standard_error": 0.0,
+              "maximum": 0.0,
+              "maximum_exact": [
+                "0x0",
+                "0x1"
+              ],
+              "mean": 0.0,
+              "mean_exact": [
+                "0x0",
+                "0x1"
+              ],
+              "mean_world_brier": 0.22096953629086996,
+              "mean_world_logloss": 0.6315555997752977,
+              "minimum": 0.0,
+              "minimum_exact": [
+                "0x0",
+                "0x1"
+              ],
+              "n": 64,
+              "native_admission_or_deployment": false,
+              "negative_roots": 0,
+              "positive_roots": 0,
+              "statistical_test": false,
+              "zero_roots": 64
+            }
+          }
+        },
+        "raw_autograd_f32": {
+          "any_law_any_state_regression_worlds": 46,
+          "changed_actions": 869,
+          "confidence_or_admission_claim": false,
+          "laws": {
+            "independent": {
+              "all_state_negative_count": 423,
+              "all_state_positive_count": 1362,
+              "alpha_allocated": "0",
+              "confidence_or_simultaneous_coverage": false,
+              "descriptive_standard_error": 0.008945018983317456,
+              "maximum": 0.3428838501475857,
+              "maximum_exact": [
+                "0xaf8e78d56bbefa94813df11bd8f8ced24cf37a6245",
+                "0x1fffffffffffe8400000000003f7a00000000000000"
+              ],
+              "mean": 0.005934501859245641,
+              "mean_exact": [
+                "0xe81743854f9045ffafe21b30c67a80c83c99207ea1031237e9646ea0da82d59c4f4b3830fe4282c2ef2a0b64746cce79c2d4f256bf7194b110ff91848f033f488416ff63a97f5ee804f9572b74ea019ae378878e6208010888bccfd7d42076a16dde13ce7384e0383b0495aad59f8a995f7b7f73e0ddf5a732372da4e2915cbd09d7062b7ceb195997784d2ac37b110ece3ad8b6704f7f66db9af667c0900c4c2ae1cfa7d7d2c2366b7399736b04ff4102319149435e1302313b24767948d9eb8cfce0fbdaf3f6a0194fe1291f902cb736c830ad4d0901f37b8315dac92f0eeb37cacd8c9896a7cb4b167e5ee15d232bc410f56f5cc21541406ecd8e01d370877b589c23639a0f7935b3bb5a915d23c067df9a8821ab7a9fc83c598d5b910ae5bf21e2334a4410f697b989581d69645c7481bb5c4bc3d88fd813de166cbc9b4b2eb07f7df643079c1ad5399f803319491db2a8dd839d088d974fc621a719ac7fe7565e27f1e2c6ce33d325c34972e7fc2ca30565",
+                "0x98c4bcbda6f1e6fcaec9aa7e349847cdb62cc80bda1123809754a03491305978d825f59dbdc33ecb198d0c1918096a8bf1c782d1adf0538e339a75da3460a2c9be98113793bf01dc7c51e6a2d6eb63cf0df47eb44b760801f6645521eeea5f112c157b0963487cb90c0e4fe2d34b077eb6e15f90678f5bcad2e8ac36c9404982d501e39d3895a05288f474d42f9570eb9f36c65fcc1413ae8ffcc789e8efb51c5f7d4fbac4d66a0cc21d9a10c13871e8d44c14af69a5d8625294e4dbf320a63df70b95ccac60a2e38e45e96d46c469bb4d547579b90039f6dcabef2f787571314873b65aab5c0d1fba2ad6ec75071dca2100682843fa28d5bd7f6cd620091eb301ad13eb480946312c7c7911b577534d0a7c72759a7663ad0bf35f1eedf0ad1dbbabfb85a4161d6f28fc47e093ccfb8686b57273d25883803e12d2010a136d549d61cbc42b043372892985321f6ad05df6ba93ee80c749f1bc5a522c73958cd1f16e14851cd2179252205538748000000000000000"
+              ],
+              "mean_world_brier": 0.2174186679927262,
+              "mean_world_logloss": 0.6237964773731444,
+              "minimum": -0.26568291456956644,
+              "minimum_exact": [
+                "-0x16abee8c64e286c4719e3e3938b86abaa68a14bec7c4c2b2fbb64015",
+                "0x555555555554e855555555557fb8fffffffffb740900000000000000"
+              ],
+              "n": 64,
+              "native_admission_or_deployment": false,
+              "negative_roots": 10,
+              "positive_roots": 20,
+              "statistical_test": false,
+              "zero_roots": 34
+            },
+            "learned": {
+              "all_state_negative_count": 408,
+              "all_state_positive_count": 1377,
+              "alpha_allocated": "0",
+              "confidence_or_simultaneous_coverage": false,
+              "descriptive_standard_error": 0.00932602580652824,
+              "maximum": 0.3496886697142482,
+              "maximum_exact": [
+                "0xb30a64b068bb9f46dceff0b053f3b2c2f8db5fad1d",
+                "0x200000000002af400000000e5a78a00000000000000"
+              ],
+              "mean": 0.007261457015465069,
+              "mean_exact": [
+                "0x13e8ac651c26c2377306ccc7c55abd46ca8349f2a28f92c305196ce860ba585a065336dddde0e6759cd25fe5def0a0cff0c5bad54ec64f98f37aca9b6dab863928d956f20c6ca61d747d8fb81abd0b81dd8a3b972cf1c5758b99d72d7b2e0b5ef695b18d9c455f7c9321a7a4d30354e058ed581689f5671872e27eb410da41a4a0da2ca5f75fcad203fd82352aa7598d3b5df8f0051319f933f226ed120d559e4b5cbe07bf9a72f31f0b04ffe056faa8fc7759863b3bb74b4aba7062c69311445f639988ccda43fd7787b6659bc429d5f2b0fe9bda582b6e2626d06eb75cb80c574773dbd148b1ce7053a96c35f4e71396d43c4cbd126866215d672cb05e5812e7eba59d33dfeb3ce1247bb6ebc7e20dcaa5a0e92fb289ac7b3570c767cd202986d4d489fe15f0a397fdb9760e64230985ff5a78207e08ee18292339afb6e94e5bf8a011f03a0baf4d8dc7d08f13d0cf08fb8d8c8e90e3ec1417023e4031c2ba874e0488c40b9f01bd282bfb0876fbeb15f82e4a4c9cea59e00d8938d2eabbb729e09a41cfef16ae8a8c421162d8433368d50ae74534952f946edf592915534550104a9e18085ba19d6860bc153b9f7cfb40655f100ab80572ec4b34de0279d00cbe5c98b69034b7b44964499f3533214de44c6ac025fe3bbb0a168157e09b0a0fc398c52568dca144d16a4d1a1a56906941c11449b6c3a269428a2a1dd73ebdb659547442ab8be2b7dd7",
+                "0xab5b8455fc52d9bf724304727cd096374e7618bf5baa119d351e651965dacbee924cf3b55413616d75abd11b63bfa8a0bc2c6c5cff1f6ec6e44f897c1fa2ae30afc544b3af68e150aa3f5dc6af53b0d75eda5fe8c4fd469ca417529fdb88b2b0e51ef1c740e2290a44a684f74668d1dad641f62974239651a4209ed045757a72be45df9e96d5318a63bb8a964cd93225a015e6039ebf23feb722dad7bd744408c35644e866e7e250bd21f418accdf77fea2b893b5023c97ac710678ea471a699bc89178e34ac67e0b0910fb9f1e52d7da8797fe7b1bf8cbf3757bd294a4d291fbc92413697acdc9a0f339c8bee1fba677734ee7b201bcf3c3d36c66ecfb5b896913f8d99efb1db7cd4c1fee58ea191f213b66fb5a06ae46b5eb27afde3bf217554a1635d4285670b4999795e3734a6aee3287f649e3f2c94c7f12462219326bcb98eb118131efc701ababd48439371f3e8b435538e932e5869c31450cc6d5d637cc259fd0210d17bb20c7fd19e74b9b8813cb45b48e5200a6360c62659469a2b2a8837fe5a3395e68b80e5a4daabc5c781e44c7d8467b38831237afdeeb9f9c847710c21c0948b11834b170cefde0f1c4f1970c04afacadc3d9f6e2ac87760b82aafbe61d73aefe3c1a05754c76fc355e735cb6f1a3b886f6bfc6e657f7b37b8bfcf7caa73676b71bf03554d09816cd13c03b15b08172d49c6d00b32c41b09e64e6a998000000000000000"
+              ],
+              "mean_world_brier": 0.22098727037151733,
+              "mean_world_logloss": 0.6315610245847545,
+              "minimum": -0.274302091081458,
+              "minimum_exact": [
+                "-0x4638a96e6b546dbcd634ad0413feb121534bb86fdce2e6234a12e373",
+                "0xfffffffffffba4fffffffffce26300000010578a7700000000000000"
+              ],
+              "n": 64,
+              "native_admission_or_deployment": false,
+              "negative_roots": 10,
+              "positive_roots": 20,
+              "statistical_test": false,
+              "zero_roots": 34
+            }
+          }
+        },
+        "reference_f32": {
+          "any_law_any_state_regression_worlds": 39,
+          "changed_actions": 569,
+          "confidence_or_admission_claim": false,
+          "laws": {
+            "independent": {
+              "all_state_negative_count": 414,
+              "all_state_positive_count": 835,
+              "alpha_allocated": "0",
+              "confidence_or_simultaneous_coverage": false,
+              "descriptive_standard_error": 0.006672561225389373,
+              "maximum": 0.2067091067944243,
+              "maximum_exact": [
+                "0x34eae35577a972182e389690147c11797002177dbf",
+                "0x1000000000001c20000000000b89d00000000000000"
+              ],
+              "mean": 0.0035350071123638922,
+              "mean_exact": [
+                "0x1e4617a5a8dd7e5bd8a8f1b18dd321bda171dcff338a42d43794a02093900b56a905f90af0cf32ff157a6e006d8703da8a2d4863a8c85b1a4711de6b8a658320db60522eb6d867818a83181022d9ce62accef0f7c0a9ea8604cb8e99cf97ea1459b84a076f064621dc97db3f462146d1948f0c485e0f9a49e5c4c0a767da6eee8bc1823de8566180479b31e340e40552f1f16d44f620fc28e156a0928bbf27740b9d82b7ebe4d4e5cbfdfd4c7033dbbb19e5257581a361b3b1bd58e7300c0de131e8a75c74913758c7de566c76dfc3a4b9375b3f4d3163258cf236343399b6b52493b05958563f204f04ef5e54f4640673105d09483330715cd81bd68d2eb1255e492df8895c95194605c38920c647",
+                "0x2173ffd01808a560b66667dd098222d76943c9cfa7453a5e3f10a73ec7364fd2d5d4618374199df279e55f0e9e3c64d710b5b7fe40d0a5dc5669bae861fa42c989eb7c080fb28d3aa0567f1340dc1b63ad8954dc6f9059162c1a83f9fa209a87d8836f469225ee77e4822d9cf9ad85eafe38fdad7ca82122bead07b36901f9f46faccef83f1287e2b0c43082b741baf6326b59bc3dfb11c3edd68e02c55e871aa189cf156cd587e0043de2cf18fbacdccc84ba9aa7dc95e11e3de23d6a41a097ad123af59ba72b4d0888a13eb24455ebc8ea3c8cd88136f48a6cddd0019027838385b6550588a552f30134414e149588aafbcd90a7dbf49be952a2b3e287a0c776193f4c10b001b30000000000000000"
+              ],
+              "mean_world_brier": 0.2174556604236797,
+              "mean_world_logloss": 0.6239196490268374,
+              "minimum": -0.20804455414066528,
+              "minimum_exact": [
+                "-0x5a25149a44c65ff013e19cfd5c28edcf1b98af8cdaa54f7dcf14cf9eded3c7f8d946bc4de5eb81e209bfc257cd18e0f0c0c656ada9a16051a33f5505739",
+                "0x1b14bbdfd760b6cbf426edce2ec59b4ae5579004aca42db2fd5f8b85ec89191774cfd3fe4eafa5049f708e2cf512075cecf56da9f0f36340000000000000"
+              ],
+              "n": 64,
+              "native_admission_or_deployment": false,
+              "negative_roots": 7,
+              "positive_roots": 14,
+              "statistical_test": false,
+              "zero_roots": 43
+            },
+            "learned": {
+              "all_state_negative_count": 407,
+              "all_state_positive_count": 842,
+              "alpha_allocated": "0",
+              "confidence_or_simultaneous_coverage": false,
+              "descriptive_standard_error": 0.0069944590427047345,
+              "maximum": 0.23683089310800776,
+              "maximum_exact": [
+                "0x1435a65986f024949b5a8fa1624a5a742367ccebe5",
+                "0x55555555554fd3555555556a975700000000000000"
+              ],
+              "mean": 0.004346141070473341,
+              "mean_exact": [
+                "0x455a481ebc48c6d2fb4546d6449743264ab46cbb88b34a7286c0e66091eed57e610385f4d81b1678cc503fe05d83aeb2c29360b049be3524cc0038680e97cdcc9400867094ca17b9a88470ac58020f5953fd3f3ff06a6e4eb688c08d3822c41610f694677f00f6652419ed55ac97dc26221462c50240f5e604e62ff26ef6a1fd3bce31fec9451785adb29e71d2109af9300505a80721ba12754f06b11036727931349bf3ad9fd59d44c00a5d2c4cc60157d7d32fa62bdbf088275c2000fb5c2ab83081ca52af530d37feb786c7ee94a996da3ebc00d47a7ed976c9dca3d173075c7bf72a7f359a855e20c05c84dc0a3707450c93d6ab031ccac26acaeda600cf3918a0d885d1f6e1facb0a9915dcd537e8ee1a9912067ab20ac7516fe07a63134598300a870ca9db03d715bf67361d696662b231f94dff048d51c1c2b",
+                "0x3e554bfa9c68d0b7905aeb88d2352498cc8c37198d819ad00c3550033629a7e7297851e70bdfccb64de585f33f3fa84af7bf0d947737837d4169ca23b56fc95bc379d68dcf4a7d94b34112088bb735c3e6e74643a8900bb5aa9f5fbd9b6f5beecf2c95afe1a07cba55996408175472c2c300d4aae40a61f905f38dd207d11cc9bd430db82763a14c2b5fbfc31236210dac25f9b85d65bb3e33a7b921dee4a3f9222414d52a990cf7d66ddbf2ca8293632bccf22cf693be3b14996e68ca3a687f6f31f41ab454f8532ffe3f2d23b08bb7eb783f232084b30650913b95bf63b62b19e16d1bd223e535ad1c7fb95d9d97a12c2eee5aebf1676d140d92105f002dc099a32dc32639d2c2d3a6414f7f1d68e0718dd57c70cb2a86396db7db9ad0ab622146ce123c56c66ead75977ee01052296a7675efcf70000000000000000"
+              ],
+              "mean_world_brier": 0.22098038943407358,
+              "mean_world_logloss": 0.6315697689410148,
+              "minimum": -0.22317507933792452,
+              "minimum_exact": [
+                "-0x2304ec86f2b0491a100fe0ed0215e13efbf5d76338bc9b8720e08cd357e8c13877cf3d4ca452722081bbc2ac73bb7842d7f142e211aa8868dbb63ae107273e663fea4d29c84bba1a906983",
+                "0x9ce9ea33c16548c49a14304f8b6b2193ee47ef00931b4b949a488074753748cb4a5405d009b4828bb0fd47faa2da9e8fdf009eed4d1c32b99ca8c4ea6529604b44cf4187a0000000000000"
+              ],
+              "n": 64,
+              "native_admission_or_deployment": false,
+              "negative_roots": 7,
+              "positive_roots": 14,
+              "statistical_test": false,
+              "zero_roots": 43
+            }
+          }
+        },
+        "robust_duallaw_gate": {
+          "any_law_any_state_regression_worlds": 0,
+          "changed_actions": 408,
+          "confidence_or_admission_claim": false,
+          "known_complete_law_mechanism_only": true,
+          "laws": {
+            "independent": {
+              "all_state_negative_count": 0,
+              "all_state_positive_count": 864,
+              "alpha_allocated": "0",
+              "confidence_or_simultaneous_coverage": false,
+              "descriptive_standard_error": 0.004029521877688835,
+              "maximum": 0.18237213523465418,
+              "maximum_exact": [
+                "0x5d5fe16911ad5ec41d22f13f82fb6b8fda29b7c7f7",
+                "0x1fffffffffffdc4000000000098ba00000000000000"
+              ],
+              "mean": 0.010398732882353724,
+              "mean_exact": [
+                "0x2cf11f745d14de2c406c0db7caf4cfb89f17fbe9ce8b12afaffc3722430b89625be00ad7a6d7acb41dd4f940819c66562d8b5ac87703fcc2bffd18e1dd5f9512389ba07cb4657b0fdbcce22de9939b5b5ce61ded7fe8f48d4cd90e970dc7acf3ce4525d7f2ac3c55488c47abd8bf3938f0b1871e92e164887afeef9be5954d6db7915672e5e7a3fc3e491f3f56b36777cd99439c3369086f843469a19030db8d929930018fca948c42cac807",
+                "0x10e1dc9da3027d3d9d09971739b1f393b48c3f45588a8a465cc050d3aa439ad9c495a50f0165ce467eee94c0281f277cd820cf71ebf7479e4075a6dbb698d9b8ec077b44907ac0c181fe02b994c1ad7b4c63c1bda5d5f5bcea475f6cd603ade6675e9799c1ddec2c6fba44ec21978822c29ff189743d42fd821952f6f06516d6bb6e7b19f4f63cac82197033e336c270685d2d06a9b9d0f54d20c245b6a13c1db79e0abea70000000000000000"
+              ],
+              "mean_world_brier": 0.2174527153196078,
+              "mean_world_logloss": 0.6239125649629738,
+              "minimum": 0.0,
+              "minimum_exact": [
+                "0x0",
+                "0x1"
+              ],
+              "n": 64,
+              "native_admission_or_deployment": false,
+              "negative_roots": 0,
+              "positive_roots": 15,
+              "statistical_test": false,
+              "zero_roots": 49
+            },
+            "learned": {
+              "all_state_negative_count": 0,
+              "all_state_positive_count": 864,
+              "alpha_allocated": "0",
+              "confidence_or_simultaneous_coverage": false,
+              "descriptive_standard_error": 0.0039386614107847955,
+              "maximum": 0.16727004816811206,
+              "maximum_exact": [
+                "0x55a46b74f7041842343127f8ff2bcc0fc60be1b467",
+                "0x2000000000034a4000000015a5bda00000000000000"
+              ],
+              "mean": 0.010559169120968666,
+              "mean_exact": [
+                "0x42914abd88df703f7f61064f2a87cd6bc9c9b9f0b007caa22b116b6056e1fba2f3a57818f1f49acd7cc53ab90ef8c822f7eeee9b41665f8feddb2a9273b888b95e01be5b8443e02e1a84051bc16d952c642044db1890fd7df800750c0200a40f3ac80e07510890bd3fa575b7f7e0d0d71596275e93512d068b5a111ccbc644ae3657819711badf41316897ccb91af29e65a6e078954c9de0c8be86195a3f522aeee30d276282200bf091a67d5aa556345af9ca29a9c67a61a1575bc035c8f5",
+                "0x18a03db0edff38493c58a8a1fcab7f3c5c86c75c858c8ab59627f20a83c4b7c9e238a374989e884a2a906355973a5053645e67056d68280d0b2be676b70a58fd90157b53c6296e9098311479456cc7949d30cc2aa01bcdba42a069fc854ef792511a45768eb97f43a86629d7ba79d96c7d0dac79b9ab46f4734bd6ac378ebb6de2b21fef992a9441e895ec83173363c083fc5a62a9b185ac0a5509fc970493cb6e1d89369e0dad17bc9efb27e1f5b03935cb8beb1601f1150000000000000000"
+              ],
+              "mean_world_brier": 0.22097698965796325,
+              "mean_world_logloss": 0.6315618040682672,
+              "minimum": 0.0,
+              "minimum_exact": [
+                "0x0",
+                "0x1"
+              ],
+              "n": 64,
+              "native_admission_or_deployment": false,
+              "negative_roots": 0,
+              "positive_roots": 15,
+              "statistical_test": false,
+              "zero_roots": 49
+            }
+          },
+          "overridden_to_parent": 158
+        },
+        "robust_f32": {
+          "any_law_any_state_regression_worlds": 39,
+          "changed_actions": 566,
+          "confidence_or_admission_claim": false,
+          "laws": {
+            "independent": {
+              "all_state_negative_count": 368,
+              "all_state_positive_count": 864,
+              "alpha_allocated": "0",
+              "confidence_or_simultaneous_coverage": false,
+              "descriptive_standard_error": 0.006003914650025532,
+              "maximum": 0.18237213523465418,
+              "maximum_exact": [
+                "0x5d5fe16911ad5ec41d22f13f82fb6b8fda29b7c7f7",
+                "0x1fffffffffffdc4000000000098ba00000000000000"
+              ],
+              "mean": 0.0013714852831034148,
+              "mean_exact": [
+                "0x4a951e76db4d399665a97240531f749db3296e9d1033583b31baa51a9bf9778f748e3f8c533864a208ff157cfe66b0ebeed58a964388422df8bb9d594951017972ce37e350df076a06a39802d3a2143df6e1427be2d80ff2aa50512c08b932ffc0dfab9ed0b4a61dee9b6dea1908b1d19b70a50185106318fb52d449b789b0d98f740e05b12bc149aa4e678e95bdcfa5b8ca180a4f4420f4409ff8b12ec89b5c5fc7f96fb56bf699469aa24b4609fc6af8f7f060837f71b1921cb69e70cee15691be029d66c1027824c86eb932c095c454467f55222f2c911686354e2146f15e9f63e4c4177aa37d094b55c233f5d40a01664769707b",
+                "0xd46cd240d09ea92221f001a8ddac7ba244ae5d5d9798d69708d447b24fabab62a864f3bd48b9aa4c8621cafab1c97c22f7b153e0b6629c5ef02d3923166513ef6e2b8e8d3ae862f8b1246ff5c934264dc3caf0e5f6089223b4418cea92a742d03474b2d57e6fe293fe923ac7fd2576ee8ae044c37a7dc772da30629aa247b617412c6450c94955fb22c83b527ddc040db1a7107752c622d9fb9a61028e8417884f3b3d9c05581668a4ce2a917d190cec4464564e0b7fe12bf848e9271a0ea9742e2ca455d9b391c61343acf084977028ec6e8fe5eb801581208358c0db4d2adc8933d485b2081803bfd500410437ef0000000000000000"
+              ],
+              "mean_world_brier": 0.2174527153196078,
+              "mean_world_logloss": 0.6239125649629738,
+              "minimum": -0.20804455414066528,
+              "minimum_exact": [
+                "-0x5a25149a44c65ff013e19cfd5c28edcf1b98af8cdaa54f7dcf14cf9eded3c7f8d946bc4de5eb81e209bfc257cd18e0f0c0c656ada9a16051a33f5505739",
+                "0x1b14bbdfd760b6cbf426edce2ec59b4ae5579004aca42db2fd5f8b85ec89191774cfd3fe4eafa5049f708e2cf512075cecf56da9f0f36340000000000000"
+              ],
+              "n": 64,
+              "native_admission_or_deployment": false,
+              "negative_roots": 8,
+              "positive_roots": 13,
+              "statistical_test": false,
+              "zero_roots": 43
+            },
+            "learned": {
+              "all_state_negative_count": 359,
+              "all_state_positive_count": 873,
+              "alpha_allocated": "0",
+              "confidence_or_simultaneous_coverage": false,
+              "descriptive_standard_error": 0.006139187520955065,
+              "maximum": 0.16727004816811206,
+              "maximum_exact": [
+                "0x55a46b74f7041842343127f8ff2bcc0fc60be1b467",
+                "0x2000000000034a4000000015a5bda00000000000000"
+              ],
+              "mean": 0.0011265373287553601,
+              "mean_exact": [
+                "0xd59a6c600d874bc73e168ca257a8bd0f18aaf174073607b1aabddd8485bdddb5e95f88d0b65aac1d067ec85b91d4e2c92af63c59acd65b7ef8dc948ca868ddb7b0aa1f320bf995cf9ea2015ef3e81150adce5a27c7600afba3f5c5d82758882229409376a89642618ee36df526205b3a6a6f7d4e6c8cf0ca9083d29fcef9649b46a9c06d0a24454d604ffa131d7bfa8b9941e17aa67e8a697022db03109cf13cb5300e3ab132f7980017068487c93042b690691b37644b80e130d4c5e16e758dbc3c5bdca0fa47ca2ee0f3be8014bd51ecbd40c053000c2b0b695a3d34116888fe2cce15af134a292b8911a5a5a38ac13d788f8959670318eb5e7d953bd034ce685a53090294023dc415e80e5d889d81c2e37b798e902f6f59643f5985588a1d2defccf6c09337f7004a357bdf93808dcb9951c3",
+                "0x2e4aa6b8c4cf7e95c51a6b24335d642dad02a431359a624fd59739a3606adfeac47060825f74e9aa4ae44fbe57a080300f5cfd4e9010fb372407fd2a9f0926bb93351f92ecf19328352d3bbf36a476d6d7f9f93a7f40cf90ce4b595738eed248634ea910596e3ff2d81320529d439ad0e34a064ba6f2005d6a53b519920fcb7bf16e47c1caffa444f50712b7906ca74c0c809e2cc6f59c72e190f086b5145037ea95525cad3001415a59cac484439d3229f54bb93df6a371a7d39d0f00d0f5bbca7caf36ba31940872a7411ea2c58b128d3d5d35eba38275b68ea5aa9e3e07b78d04a14322e15dd8127ffbf511328e67e401c698d307ebbd6aef2c9b3a74cc0a1da1c510d0f297ec344bcf38c714b48cc863c902ec69073054ba7983c24050b315ab41d0089093214d6b8ed63870000000000000000"
+              ],
+              "mean_world_brier": 0.22097698965796325,
+              "mean_world_logloss": 0.6315618040682672,
+              "minimum": -0.22317507933792452,
+              "minimum_exact": [
+                "-0x2304ec86f2b0491a100fe0ed0215e13efbf5d76338bc9b8720e08cd357e8c13877cf3d4ca452722081bbc2ac73bb7842d7f142e211aa8868dbb63ae107273e663fea4d29c84bba1a906983",
+                "0x9ce9ea33c16548c49a14304f8b6b2193ee47ef00931b4b949a488074753748cb4a5405d009b4828bb0fd47faa2da9e8fdf009eed4d1c32b99ca8c4ea6529604b44cf4187a0000000000000"
+              ],
+              "n": 64,
+              "native_admission_or_deployment": false,
+              "negative_roots": 8,
+              "positive_roots": 13,
+              "statistical_test": false,
+              "zero_roots": 43
+            }
+          }
+        },
+        "v2_f32": {
+          "any_law_any_state_regression_worlds": 39,
+          "changed_actions": 569,
+          "confidence_or_admission_claim": false,
+          "laws": {
+            "independent": {
+              "all_state_negative_count": 368,
+              "all_state_positive_count": 876,
+              "alpha_allocated": "0",
+              "confidence_or_simultaneous_coverage": false,
+              "descriptive_standard_error": 0.006003914650025532,
+              "maximum": 0.18237213523465418,
+              "maximum_exact": [
+                "0x5d5fe16911ad5ec41d22f13f82fb6b8fda29b7c7f7",
+                "0x1fffffffffffdc4000000000098ba00000000000000"
+              ],
+              "mean": 0.0013714852831034148,
+              "mean_exact": [
+                "0x4a951e76db4d399665a97240531f749db3296e9d1033583b31baa51a9bf9778f748e3f8c533864a208ff157cfe66b0ebeed58a964388422df8bb9d594951017972ce37e350df076a06a39802d3a2143df6e1427be2d80ff2aa50512c08b932ffc0dfab9ed0b4a61dee9b6dea1908b1d19b70a50185106318fb52d449b789b0d98f740e05b12bc149aa4e678e95bdcfa5b8ca180a4f4420f4409ff8b12ec89b5c5fc7f96fb56bf699469aa24b4609fc6af8f7f060837f71b1921cb69e70cee15691be029d66c1027824c86eb932c095c454467f55222f2c911686354e2146f15e9f63e4c4177aa37d094b55c233f5d40a01664769707b",
+                "0xd46cd240d09ea92221f001a8ddac7ba244ae5d5d9798d69708d447b24fabab62a864f3bd48b9aa4c8621cafab1c97c22f7b153e0b6629c5ef02d3923166513ef6e2b8e8d3ae862f8b1246ff5c934264dc3caf0e5f6089223b4418cea92a742d03474b2d57e6fe293fe923ac7fd2576ee8ae044c37a7dc772da30629aa247b617412c6450c94955fb22c83b527ddc040db1a7107752c622d9fb9a61028e8417884f3b3d9c05581668a4ce2a917d190cec4464564e0b7fe12bf848e9271a0ea9742e2ca455d9b391c61343acf084977028ec6e8fe5eb801581208358c0db4d2adc8933d485b2081803bfd500410437ef0000000000000000"
+              ],
+              "mean_world_brier": 0.21745259019026,
+              "mean_world_logloss": 0.6239122448188577,
+              "minimum": -0.20804455414066528,
+              "minimum_exact": [
+                "-0x5a25149a44c65ff013e19cfd5c28edcf1b98af8cdaa54f7dcf14cf9eded3c7f8d946bc4de5eb81e209bfc257cd18e0f0c0c656ada9a16051a33f5505739",
+                "0x1b14bbdfd760b6cbf426edce2ec59b4ae5579004aca42db2fd5f8b85ec89191774cfd3fe4eafa5049f708e2cf512075cecf56da9f0f36340000000000000"
+              ],
+              "n": 64,
+              "native_admission_or_deployment": false,
+              "negative_roots": 8,
+              "positive_roots": 13,
+              "statistical_test": false,
+              "zero_roots": 43
+            },
+            "learned": {
+              "all_state_negative_count": 359,
+              "all_state_positive_count": 885,
+              "alpha_allocated": "0",
+              "confidence_or_simultaneous_coverage": false,
+              "descriptive_standard_error": 0.006139187520955065,
+              "maximum": 0.16727004816811206,
+              "maximum_exact": [
+                "0x55a46b74f7041842343127f8ff2bcc0fc60be1b467",
+                "0x2000000000034a4000000015a5bda00000000000000"
+              ],
+              "mean": 0.0011265373287553601,
+              "mean_exact": [
+                "0xd59a6c600d874bc73e168ca257a8bd0f18aaf174073607b1aabddd8485bdddb5e95f88d0b65aac1d067ec85b91d4e2c92af63c59acd65b7ef8dc948ca868ddb7b0aa1f320bf995cf9ea2015ef3e81150adce5a27c7600afba3f5c5d82758882229409376a89642618ee36df526205b3a6a6f7d4e6c8cf0ca9083d29fcef9649b46a9c06d0a24454d604ffa131d7bfa8b9941e17aa67e8a697022db03109cf13cb5300e3ab132f7980017068487c93042b690691b37644b80e130d4c5e16e758dbc3c5bdca0fa47ca2ee0f3be8014bd51ecbd40c053000c2b0b695a3d34116888fe2cce15af134a292b8911a5a5a38ac13d788f8959670318eb5e7d953bd034ce685a53090294023dc415e80e5d889d81c2e37b798e902f6f59643f5985588a1d2defccf6c09337f7004a357bdf93808dcb9951c3",
+                "0x2e4aa6b8c4cf7e95c51a6b24335d642dad02a431359a624fd59739a3606adfeac47060825f74e9aa4ae44fbe57a080300f5cfd4e9010fb372407fd2a9f0926bb93351f92ecf19328352d3bbf36a476d6d7f9f93a7f40cf90ce4b595738eed248634ea910596e3ff2d81320529d439ad0e34a064ba6f2005d6a53b519920fcb7bf16e47c1caffa444f50712b7906ca74c0c809e2cc6f59c72e190f086b5145037ea95525cad3001415a59cac484439d3229f54bb93df6a371a7d39d0f00d0f5bbca7caf36ba31940872a7411ea2c58b128d3d5d35eba38275b68ea5aa9e3e07b78d04a14322e15dd8127ffbf511328e67e401c698d307ebbd6aef2c9b3a74cc0a1da1c510d0f297ec344bcf38c714b48cc863c902ec69073054ba7983c24050b315ab41d0089093214d6b8ed63870000000000000000"
+              ],
+              "mean_world_brier": 0.22097695409016585,
+              "mean_world_logloss": 0.6315616922702378,
+              "minimum": -0.22317507933792452,
+              "minimum_exact": [
+                "-0x2304ec86f2b0491a100fe0ed0215e13efbf5d76338bc9b8720e08cd357e8c13877cf3d4ca452722081bbc2ac73bb7842d7f142e211aa8868dbb63ae107273e663fea4d29c84bba1a906983",
+                "0x9ce9ea33c16548c49a14304f8b6b2193ee47ef00931b4b949a488074753748cb4a5405d009b4828bb0fd47faa2da9e8fdf009eed4d1c32b99ca8c4ea6529604b44cf4187a0000000000000"
+              ],
+              "n": 64,
+              "native_admission_or_deployment": false,
+              "negative_roots": 8,
+              "positive_roots": 13,
+              "statistical_test": false,
+              "zero_roots": 43
+            }
+          }
+        }
+      },
+      "planned_pairwise": {
+        "gate_minus_robust": {
+          "first": "robust_duallaw_gate",
+          "laws": {
+            "independent": {
+              "all_state_negative_count": 7,
+              "all_state_positive_count": 370,
+              "alpha_allocated": "0",
+              "any_negative_state_worlds": 3,
+              "confidence_or_simultaneous_coverage": false,
+              "descriptive_standard_error": 0.004204090894989469,
+              "maximum": 0.2082666553994619,
+              "maximum_exact": [
+                "0x5a3db77f01a61b86edd482f6cd8edba2fdd7369833062484107efd7e77e1e8f810f6e2f06564678fc34402c67277fe9764347adcdf51f",
+                "0x1b14bbdfd760b60e6303ceea89cb3695caaf26401e2615283353cab2e1f4ffb02a44efd09bb1d3dcbce1d9eb1846fe32c0000000000000"
+              ],
+              "mean": 0.00902724759925031,
+              "mean_exact": [
+                "0x14dc7588e4812b9012e5e385e1213b3c8fbaa8706466a5492c286cb85f658ad010f08312dabbd918131e15e8bd3210d60dd7e438189d787f5c10c8d0dda581916c01e7b8548ec9761fefd0a60b7fca85b484f52f964df53d67b4ac7c086bb22c360b276cc4192b5d4969a6afdc3ba1015e7d97b1dc60f97db435546de3",
+                "0x906e94a9d2011745d1745d21f1c59b4ae545dc0fd9a2a095a320b1bed60edecefec4f20f39ef364a23df633e12ed6433ea9d29719d27676b13fd246140eb2089ce7c550e38dec45d205c9dbb95fe17d0c4e7d241a47d5750498b2000a7c820dc57edb74e1562f96bffa0c01ba814d3d1dd2722895664000000000000000"
+              ],
+              "minimum": 0.0,
+              "minimum_exact": [
+                "0x0",
+                "0x1"
+              ],
+              "n": 64,
+              "native_admission_or_deployment": false,
+              "negative_roots": 0,
+              "positive_roots": 8,
+              "statistical_test": false,
+              "zero_roots": 56
+            },
+            "learned": {
+              "all_state_negative_count": 17,
+              "all_state_positive_count": 360,
+              "alpha_allocated": "0",
+              "any_negative_state_worlds": 4,
+              "confidence_or_simultaneous_coverage": false,
+              "descriptive_standard_error": 0.004456565753327336,
+              "maximum": 0.2233987423080988,
+              "maximum_exact": [
+                "0xaf458ad30feb165c8061a29107082b23aef5c45e41ca4cb5d15365ac87ceca8ed22fb52ea3287ce5b44a038a48c111d7db19d69a228b83fd6d0d97188f",
+                "0x310919302c70018848c9816023e4ccf4074be261b951e2bd0d9789f2666d6bc194a9eca7b3ae928a07daaa3801ae50d35d37172e66e7120000000000000"
+              ],
+              "mean": 0.009432631792213306,
+              "mean_exact": [
+                "0x1da2f146fd7dfaddf8e7304700c3da755b9f86e6eb42b4c689e25a74cfa842a376eb2026f639a0cfb827d3daeb083ad10586be8229dcb4db9bacd0740b7c41a7cb3cf8bd7599d5a15e9204610459f5cb9f0153bae61b0243ff02ec30c411521894258e3d7bfa9a7c98423c5241b4f080b3f7b118f272467e71bf0ebaa1949ecf7ea8ae23ca64bb",
+                "0xc45e956a60e92754e5d111920b0c814944b73b0592d74bfd7bfd41ecfa7c823833beca7bb6eb79df049a9d0b609e3ec69c3f09d63b23895df01def39bd0b7a2fc628f0972a7f1e70eed81277bbe94a71722757bc0c75767aa825817ea395e1ce6e4cfcbb1314ae0bfce6f4836150ce5045bc6d8513c73d757952d7be4a5a0c94000000000000000"
+              ],
+              "minimum": 0.0,
+              "minimum_exact": [
+                "0x0",
+                "0x1"
+              ],
+              "n": 64,
+              "native_admission_or_deployment": false,
+              "negative_roots": 0,
+              "positive_roots": 8,
+              "statistical_test": false,
+              "zero_roots": 56
+            }
+          },
+          "second": "robust_f32"
+        },
+        "robust_minus_raw_autograd": {
+          "first": "robust_f32",
+          "laws": {
+            "independent": {
+              "all_state_negative_count": 701,
+              "all_state_positive_count": 191,
+              "alpha_allocated": "0",
+              "any_negative_state_worlds": 57,
+              "confidence_or_simultaneous_coverage": false,
+              "descriptive_standard_error": 0.00890398853323561,
+              "maximum": 0.26568291456956644,
+              "maximum_exact": [
+                "0x16abee8c64e286c4719e3e3938b86abaa68a14bec7c4c2b2fbb64015",
+                "0x555555555554e855555555557fb8fffffffffb740900000000000000"
+              ],
+              "mean": -0.0045630165761422255,
+              "mean_exact": [
+                "-0x423a37a650e75d592b486da659132391afaab183df7e55c94b62896442d0678922ee9c792f0fcd402bc214575f0b392255f69156db01f93c216e2b5b090dbb81a7f27affab478d4106cf329d4948ebd92f92062682d93f0bcc718c2caf025bc503d79560c5328ceba659e57c4357cae54a2aae9c268d03f471d64b730506b800a4cbc115428afaf2efc660ffd5d8a14bf1d7b49dc94cf71b0b3e914a65e2fd70f750b9bf778f2f19a6675c10596044a99c3839325e56346cb11bb28dd9d7b02fe01484ef4952ee82df6bd470d73ab1bde727c72644341e1b174264dd9eb3f4b08e54e3ea0efd56a27713bc9963ec54e914f8a32294f7ca32ee60b75ac90899858e7bc5819d077dbd7339abf57b580045da36ee1b806f3576ea5ffa2b1d0cb705986dd4dafee520ec26d047",
+                "0x38b1f42a656b36012e0add653c84a926365845ca042b7b1686bc94cafb63a77566dc46f4e80a33113417aa5cd0cc31f1d2a6b1b015c9d42591d258b41808b408fd56f0765f7266678bc5f18cd295eeaffe5f3367820a7048a0f2078836369353fbd2b58d103582a2e838d3a47f402362b49a3adb762288f81884b4cde40776932bf95ac762dc8c308d7b56cff0eb14e8404ae87acb1f73da16a7e6077a49fbfd06e8f5dd2b84340640dc713f7646b5f7f140a7baecfd7cf6f45483a24f03cf30f1cea75fac6dcd8fdf65dd44a23d9b3d5ea27f26c37483d1021861b94b1c05e04aafa16ef1ba19fe5509459ea6779a8553367a4b8072b92370d4bb738018ffe9397768bb259b22394136d71faee14ffc6b61444cad0e9cefa132a5dfa7bcf43892d5bedb0000000000000000"
+              ],
+              "minimum": -0.3428838501475857,
+              "minimum_exact": [
+                "-0xaf8e78d56bbefa94813df11bd8f8ced24cf37a6245",
+                "0x1fffffffffffe8400000000003f7a00000000000000"
+              ],
+              "n": 64,
+              "native_admission_or_deployment": false,
+              "negative_roots": 12,
+              "positive_roots": 5,
+              "statistical_test": false,
+              "zero_roots": 47
+            },
+            "learned": {
+              "all_state_negative_count": 706,
+              "all_state_positive_count": 186,
+              "alpha_allocated": "0",
+              "any_negative_state_worlds": 57,
+              "confidence_or_simultaneous_coverage": false,
+              "descriptive_standard_error": 0.009240593803824958,
+              "maximum": 0.274302091081458,
+              "maximum_exact": [
+                "0x4638a96e6b546dbcd634ad0413feb121534bb86fdce2e6234a12e373",
+                "0xfffffffffffba4fffffffffce26300000010578a7700000000000000"
+              ],
+              "mean": -0.006134919686709709,
+              "mean_exact": [
+                "-0x10406a37d094b4c80699e9ec33b4d66a2ebe8594fd7d6b9f08c1df0e68e596cbfe8f3cf15558d21753c1ae2c60f98a796c3506b69d8d41bfb33e66c8a3ba875075470d66d51f178646ee64ad448a468d6e83e0d8687e01f31a71c6c637021578a2676ccec5107814204e8905c80c3c3c7e6b704d0a71fdd93ad38795751c47332d7eaa892bb6c0b4e73be93e955713813212af3d1205756da2ae66bba08d9a97a3b4746d98ed7493144e9d70de6b56b5e1bd3447faac4f771ecb55780a55ef5297b8e8e3311e8a2d5aa71f8128192562c85b4fbb3c169616911d06b1f8f93586f47f8b757b4d0b23a7067133a5ddf30f5c03013b206f235b57f64b4a5b713b3033fa753fcfcae59b1e1a1850b45196e12d5e00e7e216c8a7d68d2265a967a9480bddf62fb3b45e20d9817c673922edd783d6b256e10331e945c7f21adcb4d51f565937a20c56dc20d57a326cbea0b3520f8dd3319358f730ecf12922ec1eb33f19566f45d3ce3de0e742ae69ed680b0ff55631ac2ba19377313e0f77e6033165f459ac5569f",
+                "0xa59091e34a663290e0f631d377af7a3d2c8e70ae1ce8cbea8bcedafdc33b257ad215533e548a049b8f4e0408e7f1d45581a4d489443209a9696c02334ccf0acb70df22227860dd392e87c9ac70c05e26551d79823c3614460fd8dc653f2317660df8f62d8aa44750a5ca09af4dfc848ee3be4b50f52ab936ec549fe66b0ee78dc20db1ecc5f9cf14d79b0bb60c841ea99ba72d79486fde90d68f0f84991bfc84b50eddfde56448be6cbb862e8edf6f953cad8430328b80d882982d214fecaabc8823ffac4b44cd5082ecce062d571bf6ba6161219ed9e525bbe70176a7da680e61306f5ab371867114acac27f66793541fd1557ceaa824d9e2f718aa9e783251c8524ebb677d1134ecd127838fe290318d2bc8bd2bc53f1834b732e1fe6bf4e272c47333d3f02cf2be8427ac91799f4f288bf6b69d1fdaa850cefe3c7b2aefb510efb839db82318fb7c6a68fb3aaacdd7e1081023e81663f83ffd56b0f5e7bfa2c254503680dbcea2a5985be52bf6b5c0b216422bd33c772ac82ee1d94830000000000000000"
+              ],
+              "minimum": -0.3496886697142482,
+              "minimum_exact": [
+                "-0xb30a64b068bb9f46dceff0b053f3b2c2f8db5fad1d",
+                "0x200000000002af400000000e5a78a00000000000000"
+              ],
+              "n": 64,
+              "native_admission_or_deployment": false,
+              "negative_roots": 12,
+              "positive_roots": 5,
+              "statistical_test": false,
+              "zero_roots": 47
+            }
+          },
+          "second": "raw_autograd_f32"
+        },
+        "robust_minus_reference": {
+          "first": "robust_f32",
+          "laws": {
+            "independent": {
+              "all_state_negative_count": 126,
+              "all_state_positive_count": 211,
+              "alpha_allocated": "0",
+              "any_negative_state_worlds": 25,
+              "confidence_or_simultaneous_coverage": false,
+              "descriptive_standard_error": 0.004579479730998879,
+              "maximum": 0.09893553272781204,
+              "maximum_exact": [
+                "0x32a7ad9af4e26e9d3aa8cdc0be1b",
+                "0x1ffffffffffff8e00000000000000"
+              ],
+              "mean": -0.0021635218292604774,
+              "mean_exact": [
+                "-0x21229bc8db64422d162dc295d38b68394db127f1bd2a5e3fe6088ab6b8ba59bce6449b7ae9174237c66ca1e75ef7da992a025238a774e0a80a39306458fb267918f4ed49fe3c4a4378f12cd1760972f2c208a252291a4b2dbb41188bf46dbcb60a0acb451b2fa59957fe7f4ae3066fc9f8941bc94e466aa72174c7",
+                "0x3bd364e787fdce9b92625c24b8a04e6ceabb2b7dee1649d6b17be889bbbfa28be68656b61bdb3542cc3fd5e1f8331f9dcc62d41301b6fa0da6f1fabe461d8b67d7300c73af35bf2f27bd4fd69b5233eb16c5f6ed8489d4bc8a7632b457d7240f45b12350c7d8cc0d38a9fe41915ee977d9566fae6000000000000000"
+              ],
+              "minimum": -0.2067091067944243,
+              "minimum_exact": [
+                "-0x34eae35577a972182e389690147c11797002177dbf",
+                "0x1000000000001c20000000000b89d00000000000000"
+              ],
+              "n": 64,
+              "native_admission_or_deployment": false,
+              "negative_roots": 6,
+              "positive_roots": 5,
+              "statistical_test": false,
+              "zero_roots": 53
+            },
+            "learned": {
+              "all_state_negative_count": 123,
+              "all_state_positive_count": 214,
+              "alpha_allocated": "0",
+              "any_negative_state_worlds": 26,
+              "confidence_or_simultaneous_coverage": false,
+              "descriptive_standard_error": 0.004990652993548391,
+              "maximum": 0.09507941493545562,
+              "maximum_exact": [
+                "0x30ae3fc35757ac2a9090a90279e7",
+                "0x1fffffffffff90600000000000000"
+              ],
+              "mean": -0.003219603741717981,
+              "mean_exact": [
+                "-0x9a0a7a6575187a674b4816e6742cb8987b9c13089f3dc89bf5e92ee56c0ba238a456218b82ab7f76ef6c1653436b0206620b01393d7ee1feb6af51fe87dc752ba4f71da997eb8e7b37b7f19a03b83ab0aeb2d14eb0f511cc19e15e8863aa64f8c05c651968f13d45eafb1f168b7de997210548523a11149e6b",
+                "0xbae4af9ec4ab7f13864c6e663a819f31a9dce29c2fa1b0e1ecd2adb552abcc28d2338296408ed17347240f1c7ed01b156951ff237cc2f128f28b044872ad29c487291f980fa0e6e9af6eae788e19768db1275571ae6e1dc72530e641ea63075a2dfef326c7fe09f8ebc4ff999bcb9309011f6000000000000000"
+              ],
+              "minimum": -0.23683089310800776,
+              "minimum_exact": [
+                "-0x1435a65986f024949b5a8fa1624a5a742367ccebe5",
+                "0x55555555554fd3555555556a975700000000000000"
+              ],
+              "n": 64,
+              "native_admission_or_deployment": false,
+              "negative_roots": 6,
+              "positive_roots": 5,
+              "statistical_test": false,
+              "zero_roots": 53
+            }
+          },
+          "second": "reference_f32"
+        },
+        "robust_minus_v2": {
+          "first": "robust_f32",
+          "laws": {
+            "independent": {
+              "all_state_negative_count": 12,
+              "all_state_positive_count": 0,
+              "alpha_allocated": "0",
+              "any_negative_state_worlds": 1,
+              "confidence_or_simultaneous_coverage": false,
+              "descriptive_standard_error": 0.0,
+              "maximum": 0.0,
+              "maximum_exact": [
+                "0x0",
+                "0x1"
+              ],
+              "mean": 0.0,
+              "mean_exact": [
+                "0x0",
+                "0x1"
+              ],
+              "minimum": 0.0,
+              "minimum_exact": [
+                "0x0",
+                "0x1"
+              ],
+              "n": 64,
+              "native_admission_or_deployment": false,
+              "negative_roots": 0,
+              "positive_roots": 0,
+              "statistical_test": false,
+              "zero_roots": 64
+            },
+            "learned": {
+              "all_state_negative_count": 12,
+              "all_state_positive_count": 0,
+              "alpha_allocated": "0",
+              "any_negative_state_worlds": 1,
+              "confidence_or_simultaneous_coverage": false,
+              "descriptive_standard_error": 0.0,
+              "maximum": 0.0,
+              "maximum_exact": [
+                "0x0",
+                "0x1"
+              ],
+              "mean": 0.0,
+              "mean_exact": [
+                "0x0",
+                "0x1"
+              ],
+              "minimum": 0.0,
+              "minimum_exact": [
+                "0x0",
+                "0x1"
+              ],
+              "n": 64,
+              "native_admission_or_deployment": false,
+              "negative_roots": 0,
+              "positive_roots": 0,
+              "statistical_test": false,
+              "zero_roots": 64
+            }
+          },
+          "second": "v2_f32"
+        }
+      }
+    },
+    "ood": {
+      "arms": {
+        "parent": {
+          "any_law_any_state_regression_worlds": 0,
+          "changed_actions": 0,
+          "confidence_or_admission_claim": false,
+          "laws": {
+            "independent": {
+              "all_state_negative_count": 0,
+              "all_state_positive_count": 0,
+              "alpha_allocated": "0",
+              "confidence_or_simultaneous_coverage": false,
+              "descriptive_standard_error": 0.0,
+              "maximum": 0.0,
+              "maximum_exact": [
+                "0x0",
+                "0x1"
+              ],
+              "mean": 0.0,
+              "mean_exact": [
+                "0x0",
+                "0x1"
+              ],
+              "mean_world_brier": 0.21743774040036257,
+              "mean_world_logloss": 0.6209948509768087,
+              "minimum": 0.0,
+              "minimum_exact": [
+                "0x0",
+                "0x1"
+              ],
+              "n": 64,
+              "native_admission_or_deployment": false,
+              "negative_roots": 0,
+              "positive_roots": 0,
+              "statistical_test": false,
+              "zero_roots": 64
+            },
+            "learned": {
+              "all_state_negative_count": 0,
+              "all_state_positive_count": 0,
+              "alpha_allocated": "0",
+              "confidence_or_simultaneous_coverage": false,
+              "descriptive_standard_error": 0.0,
+              "maximum": 0.0,
+              "maximum_exact": [
+                "0x0",
+                "0x1"
+              ],
+              "mean": 0.0,
+              "mean_exact": [
+                "0x0",
+                "0x1"
+              ],
+              "mean_world_brier": 0.21992853783788813,
+              "mean_world_logloss": 0.6263449617391629,
+              "minimum": 0.0,
+              "minimum_exact": [
+                "0x0",
+                "0x1"
+              ],
+              "n": 64,
+              "native_admission_or_deployment": false,
+              "negative_roots": 0,
+              "positive_roots": 0,
+              "statistical_test": false,
+              "zero_roots": 64
+            }
+          }
+        },
+        "raw_autograd_f32": {
+          "any_law_any_state_regression_worlds": 25,
+          "changed_actions": 691,
+          "confidence_or_admission_claim": false,
+          "laws": {
+            "independent": {
+              "all_state_negative_count": 196,
+              "all_state_positive_count": 830,
+              "alpha_allocated": "0",
+              "confidence_or_simultaneous_coverage": false,
+              "descriptive_standard_error": 0.014668170928139842,
+              "maximum": 0.5007544033375957,
+              "maximum_exact": [
+                "0x4018b864d4dad4652f4a25c9be9",
+                "0x7ffffffffffd770000000000000"
+              ],
+              "mean": 0.006648362847288737,
+              "mean_exact": [
+                "0x26023c38dd62b846ec7b916a6f0c4011d0af0fb44a507efb0f7c6963d8f32b1bc468cb89f3776f97683ec2e4976d17d148c4230514f91fe84be2f29532fc3991da6aeef2ba72bb91ba6a948facda8df943507a8aa7e4ffb8fa6abcc6626f9078f0d5957548161e119254a6fbf8e2c3f31615d3ec16a8b611556c9abf7121a44f3b87514f6e13ae0010119bbfa696330832ff5b030687286e1bddfd586c8a874de5b07e39061c7bca1a8b5d44e02b35ac2dd8365b2d6f363a08be2349de1f80aa42430b7d48bcab2b30fe2e2e7e0b8595227fdccf15d08daa1b839ff6baa859fc35ba8f1d2c75119398671d4af07df0a9ccb864f47a4083adf010a1280b4b0cc299d815ccfd37c16c51dcba32a37e050fe8ecf5ff9b9280ed9656af493",
+                "0x1655019457631033c3f638d0caa59f5e22ba2921d8533f76af8e04b6d6c4132b31501299ae09e7a7a00d4ab5280c79a16f1274c92d94d19ab2cd3234d1601ad6ec9198aca5f8e65efe3d7b205fe5b9b8468e1643c17b5268ef18f6358eb823eea40a5a66fa77d4dd60c6b623703186f9392365c4fa9ffe7b60f3380972d2a96647737ced48590206823d99ead9dbb9463ffff273559d7f9583aae84cf71cbac85e3940b969915f6c1463fb8cc5de0741c89107029a3f518f06e0180323ab411d361f35a9990b7d8b0f30d228779f83fa2c5be6f565b83c9091ae4578e1ef46a2f71b3709f169c68d48767e533da88056be778d90e4d8e5caef55831b9ba05e3df294dfe3803360c9fc4882a504b65628ab9853e06b20000000000000000"
+              ],
+              "mean_world_brier": 0.2169300105813376,
+              "mean_world_logloss": 0.6197392974185476,
+              "minimum": -0.543771658342348,
+              "minimum_exact": [
+                "-0x3049c11054192469d2b5228b836e05ef01b91ed",
+                "0x58cd5ae22b01c02c66ad71176a0000000000000"
+              ],
+              "n": 64,
+              "native_admission_or_deployment": false,
+              "negative_roots": 6,
+              "positive_roots": 8,
+              "statistical_test": false,
+              "zero_roots": 50
+            },
+            "learned": {
+              "all_state_negative_count": 199,
+              "all_state_positive_count": 827,
+              "alpha_allocated": "0",
+              "confidence_or_simultaneous_coverage": false,
+              "descriptive_standard_error": 0.015355849768270625,
+              "maximum": 0.52799625576011,
+              "maximum_exact": [
+                "0x10e558675ccc8b5025f537d9751",
+                "0x1ffffffffffd974000000000000"
+              ],
+              "mean": 0.006845876870796871,
+              "mean_exact": [
+                "0x23f3b2fe9e5aa0ef5b5f106c98315adb1f70675cf0b916568a56c7872e19c1c42e8e933d32c08c261f16e503c2b3d0974da634f257b2142c556f426eca097cbdc1d1cac670d04b4228f397c3620c2b8f441a5c6b8a5a4bef9636320d4cd23983e0355c812c2c5e2605795bdfa1d6fc3138fb6ba53e470110c01cfffac7da876e1273896fed5ac409bccf12cfb33877af12998189ac673f8dddbac159874de6f89e9f5e6df6e88366a047f6ff3ade33873fbb49d9ba78ec9e65e4c6914c65a305f79f43f6dc567d9fe415598be79fa4a0da2eb83a8231281adb48eae2720a34bc24b8e2435004087f981447ba9f59bfdd6da9ff3c07adaee151c91f22c835da3f610fb597ea7dc56d450970a62a2ce17899fd557daef79407690636e47",
+                "0x14839ef2b3ff890da49d54e45b5d862dcdd457ce8cb923728348c882e4e46220b7f238bc6ae2ea3c5f750e3a8d56eb6899cc2d16f92b20a2eba13f8bc15adeb582a7f88b4d6626d8d783f083e9f1c41ef4924516ee40f6cc5f834344e97e6d4b1eb267ad539b650d2ea8d3f7c4c8616b5f8e757bbcba2c98bcd7650cf9e59a8bd380fb7f07d90f395439a0669568742a0bfc4df603d70bc18c5898b12b22ed5ec449a9eb15e76174c24ae2909bf161abd1ff75a45370c1c5817edb6b3931ca7976bf02894a5f1e04a57a83677e4608ab26e12c0430ea33de07f4ce838ea761e2114fe5b1f90cffa69103c44528918835fd9b1278477b34458ef02c5ef21aa45bd79b930ed063897ab09a0c3df7c22e937acb604078a0000000000000000"
+              ],
+              "mean_world_brier": 0.21954159324330064,
+              "mean_world_logloss": 0.6253586103850053,
+              "minimum": -0.582309921688805,
+              "minimum_exact": [
+                "-0x12a2486ab943280d44c18461929cde90e5e08ae147",
+                "0x1ffffffffffbe880000000216c7e80000000000000"
+              ],
+              "n": 64,
+              "native_admission_or_deployment": false,
+              "negative_roots": 6,
+              "positive_roots": 8,
+              "statistical_test": false,
+              "zero_roots": 50
+            }
+          }
+        },
+        "reference_f32": {
+          "any_law_any_state_regression_worlds": 31,
+          "changed_actions": 369,
+          "confidence_or_admission_claim": false,
+          "laws": {
+            "independent": {
+              "all_state_negative_count": 156,
+              "all_state_positive_count": 447,
+              "alpha_allocated": "0",
+              "confidence_or_simultaneous_coverage": false,
+              "descriptive_standard_error": 0.011029929561959244,
+              "maximum": 0.5007544033375957,
+              "maximum_exact": [
+                "0x4018b864d4dad4652f4a25c9be9",
+                "0x7ffffffffffd770000000000000"
+              ],
+              "mean": 0.020283330913659667,
+              "mean_exact": [
+                "0xdce637dc7d6723861f01defcdc958dc39a1461c28cc53cf7902ca14c78ce94f31e487c52a2b0ccf3765aff7b2ed5a1172e88cb821ec90bb259b4e4e3bd4fcb86495f451444327903cad006c3b4828a85b7af5ea42f2eee68117756abea77a73c8289ad16a239efff7d3b0257d8066e974ad6b20013d3c881df12c0097ff46968b565b18273d66b7f4c7b97af0ec657a77fdf94e3bb6d9bcc4919935116e550d247d1d23bafcf763d63ef6ed1e41c60b1254aafdc812e4b30443bcdaebede4c38bdd67b25c9b227452debd98253df1e403cecde9ab29562b7ff6cc40d3fc8397e239bcc46c9a72377023ff7cefe3cf",
+                "0x2a8aae609b113358dbff49de91d0d537e6f2fe31d1c3e06f926ac667e6acdd38b44e101046feee88246eb3eb3c3f27cb22e6b44f31bd4dc240a72c3f4f7fa9d52fa8b3cc0ffb6ba9291f7173cea88264aa467b4ad32a2b6aef33b42b053ff2c89fdd52300c2b3065e7c8128523cb5f1c25af159fafc33279e8414a6f1844c4118b9f382144a190b5e393b98f8a4ca872e298704c53538b9f09611e558d4a7c950f126515d53cdaf37b5abfc13686f8f517e1f704be2ddf7be8ea81cd6556adbd4ca83d6b5fda0517a0c97ddcd601e73fd9b7bfcfdd7d867a22c32456466e5fc9723e8cc9f2af15a0000000000000000"
+              ],
+              "mean_world_brier": 0.21730914459850875,
+              "mean_world_logloss": 0.6206764299361788,
+              "minimum": -0.08423913290755526,
+              "minimum_exact": [
+                "-0xbbf046d6a8d87e5dcc35083a92465912ad0451",
+                "0x8b70344a139aec6438a5953e340000000000000"
+              ],
+              "n": 64,
+              "native_admission_or_deployment": false,
+              "negative_roots": 1,
+              "positive_roots": 9,
+              "statistical_test": false,
+              "zero_roots": 54
+            },
+            "learned": {
+              "all_state_negative_count": 157,
+              "all_state_positive_count": 446,
+              "alpha_allocated": "0",
+              "confidence_or_simultaneous_coverage": false,
+              "descriptive_standard_error": 0.011441345546426692,
+              "maximum": 0.52799625576011,
+              "maximum_exact": [
+                "0x10e558675ccc8b5025f537d9751",
+                "0x1ffffffffffd974000000000000"
+              ],
+              "mean": 0.020581811416047247,
+              "mean_exact": [
+                "0x9b05a96d22abf2a169283e7b99c5f2a16a2c443880876290e65014e28d082cd90945e63484cd96015009de5cf16d64705e325dc0b3d01c73f86fc18aaf34ccf6820c32d0e6da3141b575f8f054f72359463f6e18874b8e0f49e8c845b12228886d40713543807fb38cee45fe277380d52046600f7545cabcc3d54dec2fc603f42a1a111a89fb07c7b1c7ce3302ed0bf27e79c7ca47e7d0d0316570a0336dae420d92ab2d715d6daf0723d82d8ac6700787ff876752ad06ed1eedc338044ffd2dca1d9634d94a73f84286222c1b63e8564ab06bf4f5b0f1f74d5fc8535a016058d9122c7f059760d580f71cb29dd71",
+                "0x1d6bfeeaac6fe1e8a52ecb5ff5d648802b94f0ead0a1b0bc62f3b15e6bf07b9e8a95177e9fa9f7de1cd8fbd9c13cb7e536c241de792f8f0cb34e26f8803b591511897714b9ea749cfa3d2100407a05384c85ae4a7a1d45eed81f9766b4d2b84265ba2579733143f852a31bc9a2302d953a345d9e55ba4454c69bb48b8e5f59fbc1a963bbda173e4c9af2d605015543f73c749324844c24dc77383dda6ede91bce1df428f8e231d0159287a372b76eb19fd5612e18d89225f0c5aff83165b36401776353c4d94d62f3f13733b46b928e308a90e50c28ed9f02100b556e464706236304bf77770a460000000000000000"
+              ],
+              "mean_world_brier": 0.21983369135101158,
+              "mean_world_logloss": 0.6261008205036084,
+              "minimum": -0.09583482651168333,
+              "minimum_exact": [
+                "-0x2741028918c6ddbcd4b9113188dba6dc88a882f3",
+                "0x19999999999800000000000215460000000000000"
+              ],
+              "n": 64,
+              "native_admission_or_deployment": false,
+              "negative_roots": 1,
+              "positive_roots": 9,
+              "statistical_test": false,
+              "zero_roots": 54
+            }
+          }
+        },
+        "robust_duallaw_gate": {
+          "any_law_any_state_regression_worlds": 0,
+          "changed_actions": 263,
+          "confidence_or_admission_claim": false,
+          "known_complete_law_mechanism_only": true,
+          "laws": {
+            "independent": {
+              "all_state_negative_count": 0,
+              "all_state_positive_count": 446,
+              "alpha_allocated": "0",
+              "confidence_or_simultaneous_coverage": false,
+              "descriptive_standard_error": 0.011028232848472675,
+              "maximum": 0.5007544033375957,
+              "maximum_exact": [
+                "0x4018b864d4dad4652f4a25c9be9",
+                "0x7ffffffffffd770000000000000"
+              ],
+              "mean": 0.02279483809242577,
+              "mean_exact": [
+                "0x2da473446a99ac75122c2ce881239143c215e81ad19032d078cdbfdfaae4336914eeb634bf24dd86c9ef7ceacef1542444c77d9cc7f9ac3c83b7ddc53b9f3d264460a9046138945b7d9a956f3498d3a2d911e8b9eb40c0b753d0eda18b7cb3c307b22b1e4f605e90afd2ae57893bc1cb68fc9b10b6cabe68e3e7af13b707ee0de305c5d84aa0858ed4fa1fb750e01347ea2a46c20e46db77492781820a4ae79c9d9b85f79dcea7ebb53fcb1115a39d8733129",
+                "0x7d24ff072bb56c0dc1c5d98e9208e5f683ca62656f5ca9b3faf7d24b4226f9284a585abcd8bb084ada10eb9eeae804f0753f531131cdbbbb0549f320e1b1945b087557a54058a354c16e9d3e48c1d40e19b7a2dbbce9daa114b7e64323a47b040ad5abdf0d89829ed5441b5bca116df2f67e323656f2c1234919ebb6cac1559bcc857d1bf7b5d656900bb6a9454b16798f718c3a6f3c159ff2d17514ddd7bd83e5858863ce0e7b4461a8e60000000000000000"
+              ],
+              "mean_world_brier": 0.2173184845573112,
+              "mean_world_logloss": 0.6206912937459811,
+              "minimum": 0.0,
+              "minimum_exact": [
+                "0x0",
+                "0x1"
+              ],
+              "n": 64,
+              "native_admission_or_deployment": false,
+              "negative_roots": 0,
+              "positive_roots": 10,
+              "statistical_test": false,
+              "zero_roots": 54
+            },
+            "learned": {
+              "all_state_negative_count": 0,
+              "all_state_positive_count": 446,
+              "alpha_allocated": "0",
+              "confidence_or_simultaneous_coverage": false,
+              "descriptive_standard_error": 0.01146488991802703,
+              "maximum": 0.52799625576011,
+              "maximum_exact": [
+                "0x10e558675ccc8b5025f537d9751",
+                "0x1ffffffffffd974000000000000"
+              ],
+              "mean": 0.023966433951176577,
+              "mean_exact": [
+                "0x21566a30714363d9dda128374e627aa6f308ab9923504eb4a2788c81214f2c27c8198cde3eba83566ff36cffbb55aed2715b89fc368bf95cd900f31c621cf3d8b654c467723445587505cdbc05e5e096ebe7018131524c9b79c13e6e2dc454a7cd802050641a31264200dca3a7db6aa0fe488d78c0a659b7fc7afd4ff72a3485127d07068bb22fefe6b95947a7d7e56d8b3f8025bafb857e6204ab8c645d50942f053863d11025271426ba5ff56bdcdba14e3d92f55ac88b",
+                "0x56f02a6ae70813c24e50d6da6d3b5069756531d546b6895d2a1f282110411016c84b7e2165c2f204bcea8bda15b9393ae92a0f03f28776766017ea368669d7f8f4d870eadb60aea1a4be308dd15e9e87c5b5847aa755f8d17cdd1cb5496c3a8879a7e9ab4f9f524af3cb011cfeccfc0000f5f2337c20a4b3f0610d5a515b9bd6d559c6a920ced120ea927a196eb6e8d7a1b6bb9e04fe70cf78c1eb99d51900c37681e7089608b2911b1e3f60039da60120000000000000000"
+              ],
+              "mean_world_brier": 0.2198407352913283,
+              "mean_world_logloss": 0.6261110862213772,
+              "minimum": 0.0,
+              "minimum_exact": [
+                "0x0",
+                "0x1"
+              ],
+              "n": 64,
+              "native_admission_or_deployment": false,
+              "negative_roots": 0,
+              "positive_roots": 10,
+              "statistical_test": false,
+              "zero_roots": 54
+            }
+          },
+          "overridden_to_parent": 101
+        },
+        "robust_f32": {
+          "any_law_any_state_regression_worlds": 31,
+          "changed_actions": 364,
+          "confidence_or_admission_claim": false,
+          "laws": {
+            "independent": {
+              "all_state_negative_count": 145,
+              "all_state_positive_count": 452,
+              "alpha_allocated": "0",
+              "confidence_or_simultaneous_coverage": false,
+              "descriptive_standard_error": 0.01173643241141214,
+              "maximum": 0.5007544033375957,
+              "maximum_exact": [
+                "0x4018b864d4dad4652f4a25c9be9",
+                "0x7ffffffffffd770000000000000"
+              ],
+              "mean": 0.017783008379990778,
+              "mean_exact": [
+                "0x3ff5894114c057559aaef170475ae52a1fce500121987651741c18389c04101a3f662c69c4aa64108041a3502476ecd24b002b5841bf6e3cb2d7c977d27d78a433cf39da176fe85cbe52a01edae154e63bccda52df4070c855b5fc6f6aa93bbb1fc712094807d51fc3566d60139987154543c4825c6a9560d328064e891167f940e766e73e6c16f911493a74a1d0b63530a5e9742daf704d38ed28bdf8166c03ce0fa75252ad381a73072133eb096aa3ed9186b9f8742b98efb32d0e879242c4843f801b071884b16b8959cdf2d77e9b023e685e8f012074878682f13d0a1be5c9fedc3f4cd",
+                "0xe0ca481c1a6688ee74fb7f468d500ccd7331ca15c3d238d3dcbd06c91e8e41c0af3fdbb2b55c68aae07bd336fbb6f4935f8ecc74816772327d98e4bbb989e563beb6aa4aa646901eaafe683280670fcb88e23bb58dff3397978836d06a0cb267e502716ef5db4d7e2b87d28f21865df2e1778c39fcea6f3d186c16bbc3a3655a78432bfd10cbc4e37b17311c7c06f3a3233153aed99311ba6769a29ded241e960bcded768997b6ac35bca2617b29ae8a76a6df06f33a42c45e8b2d03a21f23cb0b3dbffc92210f90bccdd4cd93f6686c09f62496f6868982e8eff0e131fe0000000000000000"
+              ],
+              "mean_world_brier": 0.2173184845573112,
+              "mean_world_logloss": 0.6206912937459811,
+              "minimum": -0.21433858732851668,
+              "minimum_exact": [
+                "-0x36dee4c6d8c763b83ed8a2dbd8de32706973cff0c4e78dc6ff646c0fc58343bc3f61",
+                "0xfffffffffff7d800000000125b37fffffff8e4bee0000000c1bfcf90000000000000"
+              ],
+              "n": 64,
+              "native_admission_or_deployment": false,
+              "negative_roots": 3,
+              "positive_roots": 9,
+              "statistical_test": false,
+              "zero_roots": 52
+            },
+            "learned": {
+              "all_state_negative_count": 150,
+              "all_state_positive_count": 447,
+              "alpha_allocated": "0",
+              "confidence_or_simultaneous_coverage": false,
+              "descriptive_standard_error": 0.012165667432829826,
+              "maximum": 0.52799625576011,
+              "maximum_exact": [
+                "0x10e558675ccc8b5025f537d9751",
+                "0x1ffffffffffd974000000000000"
+              ],
+              "mean": 0.01889174420342798,
+              "mean_exact": [
+                "0xa67d916087d40ecbfdd86fbc91b07522029810d99e21e4e729491f6e830bfa118407119c7805c54db8f521f433c503619d6b4df03ff22e6db509ee8894961112b8618053e11504d6ca1e9943fdaab8fc5e0eeb7d035e5ea5d026c86c183d774a498dc630656332eb664117b1bde455cc6f97be6e7342d78bc79dd0fa6841104a42e6911758c869d4e4719cf0aa1d6d47ed93610a9382f2514290429d8b25ccf719394185b74bada67b54c4de2d55abd55d8ed86258c8cdbec82d2547651777ace49b8079de8c47fef3c26f81a59dae5094412ee1c0cd4a4bc2626da65b460cb49708f91bbf14050c2a4ae7bf8c61a8ac4e3",
+                "0x226cdee828710f68d140920fccebb2dae9942c75b2992c711b540dde83cd6f6e3d4a89e6402f22ac2ec2de1fc5715b926a5dd49ed2eeb849cce4e73d6f15a145c4c74d5704687f7c1224d8ee97e8ece0694578a85e8fd4c13ea2c3a9d40c656d824639572218f59c74050e399979eddee7e1da8343c0e4efb664714d9f0e01d1615c02db28d23e8aea68b579f28c83ca99f3153a2a0e9a1b65a1eac3ab68e5c91e71462a07d61de8082f054277e357240bdd201e2fe1d597f97cd5a38a19359f3b8ea587209fd36e046b7e929fdbd01e53944119ee4d411becb381966cd4f09eba8b7c8b019c22cdf5aa20000000000000000"
+              ],
+              "mean_world_brier": 0.2198407352913283,
+              "mean_world_logloss": 0.6261110862213772,
+              "minimum": -0.21621722982710004,
+              "minimum_exact": [
+                "-0x194db84e24bedee4ed18b05c49602fdd446a046003a0a1384b2584814dc7add6635",
+                "0x75075075073f857c57c57cfa735075075008e17c33333345862e950000000000000"
+              ],
+              "n": 64,
+              "native_admission_or_deployment": false,
+              "negative_roots": 3,
+              "positive_roots": 9,
+              "statistical_test": false,
+              "zero_roots": 52
+            }
+          }
+        },
+        "v2_f32": {
+          "any_law_any_state_regression_worlds": 31,
+          "changed_actions": 362,
+          "confidence_or_admission_claim": false,
+          "laws": {
+            "independent": {
+              "all_state_negative_count": 147,
+              "all_state_positive_count": 446,
+              "alpha_allocated": "0",
+              "confidence_or_simultaneous_coverage": false,
+              "descriptive_standard_error": 0.01173923799334986,
+              "maximum": 0.5007544033375957,
+              "maximum_exact": [
+                "0x4018b864d4dad4652f4a25c9be9",
+                "0x7ffffffffffd770000000000000"
+              ],
+              "mean": 0.01740448438305353,
+              "mean_exact": [
+                "0x21ed6ea93313f34382a66e409d3eb063d8a6f5af87937c813ad4eb441a03d4f9a03f09450b23e2f9722afe679c48f8ad5ab9be4b278080b3935bc6ca4a4beeedacd7933d49e4dc6e60bea5a417b98a00cbada9ad8548ab7e1528f36095aee572a5ae02db10358ba2d27e0f47221e7e450afe045eee7df8f6ea1947b3a77815873a744f6f961276baf4c44972e204386e3158114e8f9c4fdd34533030514bc0b0999fb4c0389b4bedf0e5a614ed3b3e8514926715c13f100b7425e9b1ab1266e9c7b2a4e36be1da96f6e27fe709257dcebc5c1a8643cbc4d485",
+                "0x79d5a2953b4f5370bc4696bd98d44b83bd1999e23d7a62da08018cd3b85ac45ee2ded9935d55c24783de603fbbbd195e73b4195e77fd2d6b8cdcb5116a6089af3af1543f8dd1b6d91da3601c01df7851f08c1a2b885eb8965dd6673860c923236c93f8fa84c5f49ff0ea46021a150cf68fd084a0e6474849b5835bc23104908309b1c3b543684f80c6627f4d9da239d913b7b95e6b2b8ec3f54dde26428f963fdcf419bbce75ee5e69528b65739b7a0cfc8ade81cd55fc2e099089dcc3b93b93870f54057d052e77dadb46a2023810bcb8e0000000000000000"
+              ],
+              "mean_world_brier": 0.21732084517698433,
+              "mean_world_logloss": 0.6206964020629466,
+              "minimum": -0.21433858732851668,
+              "minimum_exact": [
+                "-0x36dee4c6d8c763b83ed8a2dbd8de32706973cff0c4e78dc6ff646c0fc58343bc3f61",
+                "0xfffffffffff7d800000000125b37fffffff8e4bee0000000c1bfcf90000000000000"
+              ],
+              "n": 64,
+              "native_admission_or_deployment": false,
+              "negative_roots": 3,
+              "positive_roots": 8,
+              "statistical_test": false,
+              "zero_roots": 53
+            },
+            "learned": {
+              "all_state_negative_count": 152,
+              "all_state_positive_count": 441,
+              "alpha_allocated": "0",
+              "confidence_or_simultaneous_coverage": false,
+              "descriptive_standard_error": 0.012157607541032045,
+              "maximum": 0.52799625576011,
+              "maximum_exact": [
+                "0x10e558675ccc8b5025f537d9751",
+                "0x1ffffffffffd974000000000000"
+              ],
+              "mean": 0.018077189995715264,
+              "mean_exact": [
+                "0x111d140c35b8f89668a4443de36a1bfea00cd6dd2ba31b3a9aacf35b92b64aab2e162f50c5815264bd2ee2b4dd2e6b8b14a217f49d54b52ef9e40f95e1287f5481811e142385f94674a3956f996d8d8eb11faf7f818f780057c4019c0454d82c15e406b10b992340f89f817f316746636e712bb1eb24f834cade38988210405acaa76d333f7a93a283b162701a6d7ab778dbe482460774afc1d4d6e6c8c17c8c8540d643e32e2ff0065e03c5c223311167e6080a78a4ce3492cf393049d3169a60dbd6c60b0abbf1e00640f9b0873111842ff089b6cf67a81b5590d2bbaf",
+                "0x3b2b1f1f058d382f44f79a32813891f04ea1695e7e1706ae17e5ebcda350a1416ca96716de8465a1f4dfe59adf7383253f397b0643cc7039e986f922c3103b513af23c0562a3c2487c3a32389aa7f2145fc63b1d17630c33621cbb946524676a2f9ec2734fdd6a70336fd01e91f5ae72dd6a84a2bf77c780e85343b24589ba686841779a0e10123f7be8c1e7726758c9e179f436147f5fec42575ae391004b8ed3337d2e62e1509746bd53b24a1d71590b4f244212bc02303d93ab8072a3a01355d3b7fc1f6e7da6a2b4916cc4d5b46301e3ba758a9ca0000000000000000"
+              ],
+              "mean_world_brier": 0.21984294286328968,
+              "mean_world_logloss": 0.6261159134686249,
+              "minimum": -0.21621722982710004,
+              "minimum_exact": [
+                "-0x194db84e24bedee4ed18b05c49602fdd446a046003a0a1384b2584814dc7add6635",
+                "0x75075075073f857c57c57cfa735075075008e17c33333345862e950000000000000"
+              ],
+              "n": 64,
+              "native_admission_or_deployment": false,
+              "negative_roots": 3,
+              "positive_roots": 8,
+              "statistical_test": false,
+              "zero_roots": 53
+            }
+          }
+        }
+      },
+      "planned_pairwise": {
+        "gate_minus_robust": {
+          "first": "robust_duallaw_gate",
+          "laws": {
+            "independent": {
+              "all_state_negative_count": 9,
+              "all_state_positive_count": 147,
+              "alpha_allocated": "0",
+              "any_negative_state_worlds": 3,
+              "confidence_or_simultaneous_coverage": false,
+              "descriptive_standard_error": 0.003541454235746434,
+              "maximum": 0.21433858732851668,
+              "maximum_exact": [
+                "0x36dee4c6d8c763b83ed8a2dbd8de32706973cff0c4e78dc6ff646c0fc58343bc3f61",
+                "0xfffffffffff7d800000000125b37fffffff8e4bee0000000c1bfcf90000000000000"
+              ],
+              "mean": 0.005011829712434993,
+              "mean_exact": [
+                "0x26c597c0de2eafc3bf4f8fbbc0d787e001bdb5fd5a68d315dc8eb9e282b6a5a1064168168fafe5c939a485581f8422530a08987e3f1554bdc1c4faf9cfe608ac29d7696fb5dc2000d5",
+                "0x1e3810f782a501193cc9e787728d20d4f4dc6c5cd7f571065531640395eb6e14800ba843f5c8c341b641920a0df3e27a3d718a1f13a1b75206661b6c8212b49c08a2f800000000000000"
+              ],
+              "minimum": 0.0,
+              "minimum_exact": [
+                "0x0",
+                "0x1"
+              ],
+              "n": 64,
+              "native_admission_or_deployment": false,
+              "negative_roots": 0,
+              "positive_roots": 3,
+              "statistical_test": false,
+              "zero_roots": 61
+            },
+            "learned": {
+              "all_state_negative_count": 4,
+              "all_state_positive_count": 152,
+              "alpha_allocated": "0",
+              "any_negative_state_worlds": 1,
+              "confidence_or_simultaneous_coverage": false,
+              "descriptive_standard_error": 0.0035706612742359635,
+              "maximum": 0.21621722982710004,
+              "maximum_exact": [
+                "0x194db84e24bedee4ed18b05c49602fdd446a046003a0a1384b2584814dc7add6635",
+                "0x75075075073f857c57c57cfa735075075008e17c33333345862e950000000000000"
+              ],
+              "mean": 0.005074689747748593,
+              "mean_exact": [
+                "0x372d6a5f97d5e3fac97f8395b6ab30c0e09942dbc600dde814a49d5cdfa23ccebc4479fa9b3298357146c5f9b45449687e81848011d7597b673c4351e1909626267e390ea312f6b05f",
+                "0x2a790f45d40deb13c53df7d06bdab23c5eba97699cfc0673d862124ba4c07c307c8675217218c03c1e0549df951a97f7dd554d61fc186c14e3af4dabccc0a0e4b18ec200000000000000"
+              ],
+              "minimum": 0.0,
+              "minimum_exact": [
+                "0x0",
+                "0x1"
+              ],
+              "n": 64,
+              "native_admission_or_deployment": false,
+              "negative_roots": 0,
+              "positive_roots": 3,
+              "statistical_test": false,
+              "zero_roots": 61
+            }
+          },
+          "second": "robust_f32"
+        },
+        "robust_minus_raw_autograd": {
+          "first": "robust_f32",
+          "laws": {
+            "independent": {
+              "all_state_negative_count": 492,
+              "all_state_positive_count": 152,
+              "alpha_allocated": "0",
+              "any_negative_state_worlds": 51,
+              "confidence_or_simultaneous_coverage": false,
+              "descriptive_standard_error": 0.008838255151201683,
+              "maximum": 0.543771658342348,
+              "maximum_exact": [
+                "0x3049c11054192469d2b5228b836e05ef01b91ed",
+                "0x58cd5ae22b01c02c66ad71176a0000000000000"
+              ],
+              "mean": 0.01113464553270204,
+              "mean_exact": [
+                "0x116687dfb2c4b681709f23d01c3ce5ee6c0d4dcec656bf0529e8bf0ba2003ab2627ad3d339d44ecd89b26e5f4ff0509de70f8233a8edc93992633e9b3a93082e41caa22e7448fdd1ad29f5fabb6f5f46ada87d1a5e9dbf37f00747ed8d0f9a9584ea359113ee273bafd5b8a0f17e642230f86b43c53e8a052cd75efc9def6152bddcd481e7cdb7c3ec6d7307118e63fcf95d4baee8032e600ab4f89b748fa40f2bb6905feaad796b0afe6243495a9881947ec8c0c0b8680eee41467a60bdfedad4dd478350a3dcd327c827f9d3a353ac8c2dffb35edb0fbc52c03b8d2eeb8b7505",
+                "0x61abc66a9c256075c81c0492a72caf6f2aa2a1dcf49f116b802ce2e70459cc12dd5f146dc7d727dd3179221e409536be14effba88420912f223200ffd723dd763c80ddf4b9a4a0ac52c439052b3be98a53782c9cc99791a4333e93d36e488b559fcd2f5fb3a4961e196f2a6213f0b78be0964ab4b127e89463c4f336c0f8c619711b14b7911f705e1e92db1bf2583182477241a2c8c6b6e0bb24bcd5de52a365ffc25d422977d361688a4394670b45466749dc3249a144d4625a9f64b9572aff146419bd20f60b3158012e3e03d9a5283f6be1e5e601497b7364000000000000000"
+              ],
+              "minimum": -0.039999999999999994,
+              "minimum_exact": [
+                "-0xa3d70a3d70a3d",
+                "0x100000000000000"
+              ],
+              "n": 64,
+              "native_admission_or_deployment": false,
+              "negative_roots": 2,
+              "positive_roots": 7,
+              "statistical_test": false,
+              "zero_roots": 55
+            },
+            "learned": {
+              "all_state_negative_count": 490,
+              "all_state_positive_count": 154,
+              "alpha_allocated": "0",
+              "any_negative_state_worlds": 51,
+              "confidence_or_simultaneous_coverage": false,
+              "descriptive_standard_error": 0.009470200693189362,
+              "maximum": 0.582309921688805,
+              "maximum_exact": [
+                "0x12a2486ab943280d44c18461929cde90e5e08ae147",
+                "0x1ffffffffffbe880000000216c7e80000000000000"
+              ],
+              "mean": 0.012045867332631112,
+              "mean_exact": [
+                "0x163d36891dbb6f99b93d4ac12de022cf608624e5d2ee0ddd27e686094d763a96fb3ccee4d0a8733c42f287e59a0b18d0a329db9578a18c90796f1974f6e594ce0783aa5c52a44f530834187d09f38542e5db776d4be44137e13daa48f5f373371318b573640ccb4199183f77f578513dfd668ea122b6b21a632dcfd70cdd7bcadde1a9bcc0cd405f5faf4b7c1ac64c5a57e6302131e342def166bddfeede5766b2319f837c332b9cdb39a39ccbe59226068ff2b57edbb94491cf00d8f74ca8134894797e60a254b6f64d0ee1be14b6f0bc5cb6f8fb4abdb",
+                "0x73633e76ef3ef9b0d964de4d787572521d3ff32a6ea8beadf6b144cd475971358ccdac7d5058823495693d6966bc4748dfe7c617f38c679b12c566b576922aea66bf34aee924de70251531a84e3762f44c9d0b9eae1f201e8af76aeaa2c4dccbf42b161702d450f4841ff613e3ffabce051ecd80e317652e47ff0317d304e18525789eb61c2f9dfeac0ea1dd45a52372ca7e31c13773dafac941552c52f50fa033ce76a19c1b85740ef88b3bb2c72eb61f6e118e8e973c3f62306d96477089366652c0ab934dd984d0782f4dc76737944000000000000000"
+              ],
+              "minimum": -0.040894166675179026,
+              "minimum_exact": [
+                "-0xd71e123ce8854f22550bd62effd15819fadccda67be475e04f58a914dc84f6ef905c4099b4fd41dc121cab0a113b45c33a2efa842cbc79ff63aae7c4c1431aa7160e92175e95c9ddf8c9ed5bbe602a1f10f7cd2ff207a1",
+                "0x148c5892f7d0c402c4e9f009000335edd9611b2c77b7be9a57131b09336defef317a76880af6c15af906f1be729919564cb30820351e25dd5162ab3a75644856ea32bb4a6655340a12df537c2abe84b26180000000000000"
+              ],
+              "n": 64,
+              "native_admission_or_deployment": false,
+              "negative_roots": 2,
+              "positive_roots": 7,
+              "statistical_test": false,
+              "zero_roots": 55
+            }
+          },
+          "second": "raw_autograd_f32"
+        },
+        "robust_minus_reference": {
+          "first": "robust_f32",
+          "laws": {
+            "independent": {
+              "all_state_negative_count": 44,
+              "all_state_positive_count": 65,
+              "alpha_allocated": "0",
+              "any_negative_state_worlds": 16,
+              "confidence_or_simultaneous_coverage": false,
+              "descriptive_standard_error": 0.004105010296329081,
+              "maximum": 0.13111681964542668,
+              "maximum_exact": [
+                "0xb304a66c70d121c40d3d5cc4fb0c096008a58c5",
+                "0x555555555553f15555555556c81c000000000000"
+              ],
+              "mean": -0.0025003225336688896,
+              "mean_exact": [
+                "-0x299f0a280d551977268b2e586efb21f1aa7687031f5a07abf5db4444265e8e61c2f984d9ba56db176c706d5fd7a757c1daa7f1ecea24a0d72c9a379228ad1af57290d7b4d94880420d2d380e114fb30d6530771aafd4e3816aa1b752eac7e1279860952439ed6deb879b62eb71309aa3d620a157f398f7f6a1df7473cd7f4b415262d7487779176ec8f15006f0a6447114ed4be0e417039ce852e51dcfc75d0b40276bd98e2b09a34d78e6e4ac7643e9fc52506cdc196d6b9e6930e697d68f89407",
+                "0x41065a153bb443256fce384e70c50fcf48eb5bc55b4df546a0efd9a5e9eefbe0245cacaec1b462a0b38979e6d1df88e296687b8f1e9a1809d6d037ce31c9bcb485ff9358bc9e6217a945a1bd080eeb7db4571983bcefa73d84a425dee0535c1b2554d50c50da67f4a72f0b063f1970362f0796230c594e135ab9362d2adb9de210e69705d2f25e3ad525819cb0fb3ff0c5936db11bca544f812d86c054958e11643410ad4556be653fcfe2cbca739ef64d78a2a18982866e1b67c4000000000000000"
+              ],
+              "minimum": -0.21433858732851668,
+              "minimum_exact": [
+                "-0x36dee4c6d8c763b83ed8a2dbd8de32706973cff0c4e78dc6ff646c0fc58343bc3f61",
+                "0xfffffffffff7d800000000125b37fffffff8e4bee0000000c1bfcf90000000000000"
+              ],
+              "n": 64,
+              "native_admission_or_deployment": false,
+              "negative_roots": 4,
+              "positive_roots": 3,
+              "statistical_test": false,
+              "zero_roots": 57
+            },
+            "learned": {
+              "all_state_negative_count": 44,
+              "all_state_positive_count": 65,
+              "alpha_allocated": "0",
+              "any_negative_state_worlds": 16,
+              "confidence_or_simultaneous_coverage": false,
+              "descriptive_standard_error": 0.004377269896596894,
+              "maximum": 0.14954371311815876,
+              "maximum_exact": [
+                "0x6616a87870862d0c560dbe20ce5e6ee2b4fa16f",
+                "0x2aaaaaaaaaa5b6aaaaaaaa9b5f22000000000000"
+              ],
+              "mean": -0.0016900672126192657,
+              "mean_exact": [
+                "-0x8f6efa89cd95034388ae6b917550b03cc5e5808c5902ac06a16c8f14bb1c7b9c71b85538fd4eb92389fdf4405ff86260dec2a70c9d0bd7833209ffa98c300b8b7a1d1140e1483949216a439169a5281be204a74e3354bd82bf404be5a251e94ae55b617b76a0dba2ece81c2db976c0ba45b269a2793f83694870c630e9cb7caf22bc337e844686b4f8294762baec40561a83a4ada16b97081281646f80baec7740a3a0ba35d608ef5aecf8b01149f299e45f1027e53acfed1d12c45622cfda9",
+                "0x14b84863cb8030047a94794196d708a8a093effd98650534c00a68ea297f7583178ba6dde23690ebb8f4bceccf2669b9cadb41dd85ee77dfa4d0835af293f53439ef92a3969f473198006005c72cea7df2632ae5569a3d92e3113a4c05dfd9ce05a01c877cfe01e4b5995ad8e4a9983c194d6f51f7d1b4e16f52f087407877e5faf7ea04c0b3ee239b934ac176e031fe77574533439bf3c01b1f4cc87cd169bc4683f4a4665fb2b3d6efb8614801ce1cb9ed08b273d026d4634000000000000000"
+              ],
+              "minimum": -0.21621722982710004,
+              "minimum_exact": [
+                "-0x194db84e24bedee4ed18b05c49602fdd446a046003a0a1384b2584814dc7add6635",
+                "0x75075075073f857c57c57cfa735075075008e17c33333345862e950000000000000"
+              ],
+              "n": 64,
+              "native_admission_or_deployment": false,
+              "negative_roots": 4,
+              "positive_roots": 3,
+              "statistical_test": false,
+              "zero_roots": 57
+            }
+          },
+          "second": "reference_f32"
+        },
+        "robust_minus_v2": {
+          "first": "robust_f32",
+          "laws": {
+            "independent": {
+              "all_state_negative_count": 0,
+              "all_state_positive_count": 9,
+              "alpha_allocated": "0",
+              "any_negative_state_worlds": 0,
+              "confidence_or_simultaneous_coverage": false,
+              "descriptive_standard_error": 0.0003785239969372481,
+              "maximum": 0.02422553580398388,
+              "maximum_exact": [
+                "0x1089b82004395b8fa77be24ee68708fa7016039e6c1ea36c9c9ff9",
+                "0x2aaaaaaaaaaa8e55555555555b59ffffffffff99bc0000000000000"
+              ],
+              "mean": 0.0003785239969372481,
+              "mean_exact": [
+                "0x1089b82004395b8fa77be24ee68708fa7016039e6c1ea36c9c9ff9",
+                "0xaaaaaaaaaaaa3955555555556d67fffffffffe66f000000000000000"
+              ],
+              "minimum": 0.0,
+              "minimum_exact": [
+                "0x0",
+                "0x1"
+              ],
+              "n": 64,
+              "native_admission_or_deployment": false,
+              "negative_roots": 0,
+              "positive_roots": 1,
+              "statistical_test": false,
+              "zero_roots": 63
+            },
+            "learned": {
+              "all_state_negative_count": 0,
+              "all_state_positive_count": 9,
+              "alpha_allocated": "0",
+              "any_negative_state_worlds": 0,
+              "confidence_or_simultaneous_coverage": false,
+              "descriptive_standard_error": 0.0008145542077127176,
+              "maximum": 0.052131469293613925,
+              "maximum_exact": [
+                "0x3e1e32d4c08ab3b83ddd646cadeb90c7fa980e2ffdf4db30e5553",
+                "0x4a7904a7903cc1bed61bee223b3b586fb2b19dfe80000000000000"
+              ],
+              "mean": 0.0008145542077127176,
+              "mean_exact": [
+                "0x3e1e32d4c08ab3b83ddd646cadeb90c7fa980e2ffdf4db30e5553",
+                "0x129e4129e40f306fb586fb888eced61becac677fa000000000000000"
+              ],
+              "minimum": 0.0,
+              "minimum_exact": [
+                "0x0",
+                "0x1"
+              ],
+              "n": 64,
+              "native_admission_or_deployment": false,
+              "negative_roots": 0,
+              "positive_roots": 1,
+              "statistical_test": false,
+              "zero_roots": 63
+            }
+          },
+          "second": "v2_f32"
+        }
+      }
+    }
+  },
+  "world_aggregates_sha256": "07278ff564082030bf068ee45eec436d6244218feb9fe402bd648b91eb440aea"
+}
