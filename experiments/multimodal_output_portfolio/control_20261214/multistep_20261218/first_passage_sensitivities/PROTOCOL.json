@@ -1,0 +1,295 @@
+{
+  "schema": "first-passage-full-law-gradient-v1",
+  "status": "source_preparation_no_scientific_run",
+  "expected_checks": 248,
+  "execution_gate": "Root publishes all source at one immutable 40-character commit, verifies remote bytes, then supplies --source-commit. No scientific run before that gate.",
+  "source_git_blobs": {
+    "sensitivities.py": "05de2172fc40eea2250d2db9d9aef98295c73141",
+    "oracle.py": "51e1a9d30dfcd4ccfe7b2292232b80b1cb14af64"
+  },
+  "dependency": {
+    "path": "../first_passage_reference/kernel.py",
+    "source_commit": "ff828405bf5b3f2350f8a14c1de638bd32b3265f",
+    "sha256": "5578dc3dfbadda481fb9ae27a3f0a85d3c9a28207035b0eaf6f99fa2a569b152"
+  },
+  "packages": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "mpmath": "1.3.0"
+  },
+  "prepared_python": "3.12.16",
+  "resources": {
+    "wall_seconds": 1200,
+    "cpu_seconds": 1000,
+    "address_space_bytes": 1073741824,
+    "blas_threads": 1
+  },
+  "contract": {
+    "differentiated": "All 15 Params coordinates and both 5-parameter bounded continuations: 25 total derivatives, including mu, sigma, x, b, reset r, physical costs/reserve/budget, deadline/current time, utility costs, rho and random-duration discount.",
+    "hit_support": "u=T*v with v in (0,1); transformed density T*f(T*v).",
+    "timeout_support": "y=b-sigma*sqrt(T)*w with w>0; density phi(A-D-w)*(1-exp(-2*A*w)), A=(b-x)/(sigma*sqrt(T)), D=mu*sqrt(T)/sigma.",
+    "cap": "Strictly active T=min(H-t,(B-e_B-k_B)/c_B); equality and zero cap reject classical-gradient API. Bound-constrained coordinates use feasible directional derivatives of the smooth extension.",
+    "cap_diagnostic": "An internal independent T tangent exposes the chain contribution. This formal extension is not an extra physically admissible action or a budget bypass.",
+    "continuation": "Same finite bias/time/budget/tanh-state family as the fixed reference. No arbitrary value callback.",
+    "risk": "One atomic joint CE. Stable law term uses expm1 and analytic zero mass derivative; risk derivative continuously reaches -Var/2 at rho=0.",
+    "normalization": "No physical mass or score normalization. The analytic total mass 1 is used in 1+rho*integral(expm1/rho), after independently checking raw mass and the raw total score integral.",
+    "derivative_domain": "Inherits the entire fixed reference envelope; additionally T>=1e-4, rho==0 or 1e-8<=rho<=4, absolute Params magnitudes<=100, absolute Value fields<=10 and state_scale>=1e-3. Unresolved quadrature rejects.",
+    "excluded": [
+      "arbitrary moving threshold during the action",
+      "multi-cell correlated law",
+      "nonconstant within-action coefficients",
+      "a learned encoder or generator",
+      "global neural training optimum",
+      "general dynamic NDU composition",
+      "classical gradient at min-cap switch",
+      "automatic differentiation library or finite-difference production gradient"
+    ]
+  },
+  "numerics": {
+    "production_quad": "SciPy quad_vec, fixed supports, max norm, epsabs=5e-12, epsrel=2e-11, limit=300.",
+    "raw_mass_gate": 3e-9,
+    "raw_mass_gradient_gate": 3e-8,
+    "reference_value_gate": 3e-8,
+    "first_order_gradient_error_gate": 3e-7,
+    "value_abs_tolerance": 3e-8,
+    "gradient_abs_tolerance": 3e-7,
+    "identity_abs_tolerance": 3e-8,
+    "oracle_decimal_digits": 80,
+    "complex_step": "1e-20",
+    "central_step": "1e-6",
+    "switch_step": "1e-6",
+    "switch_tolerance": 0.00005,
+    "special_function_tolerance": "1e-12*(1+abs(reference))",
+    "quadrature_claim": "Reported errors are algorithmic estimates, not outward-rounded interval bounds or full-domain guarantees.",
+    "arithmetic_series": "For |h|<=1/8, B(h)/h^2 uses powers through h^23, exact-real tail <1.4e-47. For |A|<=1/8, L(A) through A^24 has tail <3.1e-23 and differentiated tail <6.1e-21. IEEE arithmetic adds separate rounding error."
+  },
+  "base_p": {
+    "x": 0.15,
+    "b": 1.1,
+    "r": -0.2,
+    "mu": 0.7,
+    "sigma": 0.9,
+    "t": 0.5,
+    "H": 3,
+    "B": 2.25,
+    "c_B": 1,
+    "k_B": 0.25,
+    "e_B": 1,
+    "c_U": 0.2,
+    "k_U": 0.1,
+    "rho": 0.8,
+    "delta": 0.35
+  },
+  "values": {
+    "rich": {
+      "hit": {
+        "bias": 0.8,
+        "time_rate": 0.07,
+        "budget_rate": 0.11,
+        "state_tanh": 0.23,
+        "state_scale": 0.8
+      },
+      "timeout": {
+        "bias": -0.3,
+        "time_rate": -0.03,
+        "budget_rate": 0.05,
+        "state_tanh": 0.17,
+        "state_scale": 1.1
+      }
+    },
+    "constant": {
+      "hit": {
+        "bias": 0.8,
+        "time_rate": 0,
+        "budget_rate": 0,
+        "state_tanh": 0,
+        "state_scale": 1
+      },
+      "timeout": {
+        "bias": -0.3,
+        "time_rate": 0,
+        "budget_rate": 0,
+        "state_tanh": 0,
+        "state_scale": 1
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "rich_positive_budget",
+      "p": {},
+      "values": "rich",
+      "active": "budget"
+    },
+    {
+      "id": "rich_negative_deadline",
+      "p": {
+        "mu": -0.8,
+        "H": 1.5,
+        "B": 3.25,
+        "rho": 1.2,
+        "delta": 0.2
+      },
+      "values": "rich",
+      "active": "deadline"
+    },
+    {
+      "id": "rich_zero_budget",
+      "p": {
+        "mu": 0,
+        "rho": 0.6,
+        "delta": 0.1
+      },
+      "values": "rich",
+      "active": "budget"
+    },
+    {
+      "id": "constant_positive_critical",
+      "p": {
+        "x": 0,
+        "b": 1,
+        "r": -0.25,
+        "mu": 1,
+        "sigma": 1,
+        "H": 3.5,
+        "c_U": 0.5,
+        "k_U": 0.2,
+        "rho": 1,
+        "delta": 0
+      },
+      "values": "constant",
+      "active": "budget"
+    },
+    {
+      "id": "constant_negative_supercritical",
+      "p": {
+        "x": 0,
+        "b": 1,
+        "r": -0.25,
+        "mu": -1,
+        "sigma": 1,
+        "H": 3.5,
+        "c_U": 1.2,
+        "k_U": 0.2,
+        "rho": 1,
+        "delta": 0
+      },
+      "values": "constant",
+      "active": "budget"
+    },
+    {
+      "id": "rich_zero_risk",
+      "p": {
+        "rho": 0
+      },
+      "values": "rich",
+      "active": "budget"
+    },
+    {
+      "id": "rich_small_risk",
+      "p": {
+        "rho": 1e-8
+      },
+      "values": "rich",
+      "active": "budget"
+    }
+  ],
+  "central_coordinates": [
+    "p.x",
+    "p.sigma",
+    "p.B",
+    "p.c_B",
+    "p.b",
+    "p.rho"
+  ],
+  "rejection_cases": [
+    {
+      "id": "cap_switch",
+      "side": "p",
+      "field": "H",
+      "value": 1.5
+    },
+    {
+      "id": "zero_deadline",
+      "side": "p",
+      "field": "H",
+      "value": 0.5
+    },
+    {
+      "id": "zero_budget",
+      "side": "p",
+      "field": "B",
+      "value": 1.25
+    },
+    {
+      "id": "tiny_positive_risk",
+      "side": "p",
+      "field": "rho",
+      "value": 1e-10
+    },
+    {
+      "id": "large_risk",
+      "side": "p",
+      "field": "rho",
+      "value": 5
+    },
+    {
+      "id": "large_parameter",
+      "side": "p",
+      "field": "H",
+      "value": 101
+    },
+    {
+      "id": "small_state_scale",
+      "side": "hit",
+      "field": "state_scale",
+      "value": 0.0001
+    },
+    {
+      "id": "large_coefficient",
+      "side": "hit",
+      "field": "time_rate",
+      "value": 11
+    }
+  ],
+  "helper_h": [
+    -16,
+    -0.1251,
+    -0.125,
+    -1e-8,
+    0,
+    1e-8,
+    0.125,
+    0.1251,
+    16
+  ],
+  "helper_a": [
+    -0.99,
+    -0.1251,
+    -0.125,
+    -1e-8,
+    0,
+    1e-8,
+    0.125,
+    0.1251,
+    1,
+    10
+  ],
+  "count_breakdown": {
+    "7_cases_times_25_gradients_plus_value_mass_score": 196,
+    "central_gradients": 6,
+    "zero_risk_variance": 1,
+    "constant_translation_and_cash_identities": 4,
+    "law_ablation": 1,
+    "rejections": 8,
+    "cap_switch_one_sided": 3,
+    "stable_scalar_helpers": 29
+  },
+  "outputs": [
+    "ATTEMPT.json",
+    "CASES.jsonl",
+    "OPERATORS.jsonl",
+    "RESULT.json"
+  ],
+  "failure_policy": "Exclusive new output directory and files; preserve every observed row, all operator outputs and a fatal exception if any. No source mutation, retry, overwriting or post-result tolerance change."
+}
