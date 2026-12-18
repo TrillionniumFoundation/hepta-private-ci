@@ -1,0 +1,135 @@
+{
+  "schema": "hepta.epic10-subrange-recovery-delivery.v1",
+  "status": "STATIC_PASS_ACTUAL_TRANSFER_REQUIRED",
+  "repository_prefix": "experiments/multimodal_output_portfolio/control/continuation_20261217/fixed_input_extents_v1/recovery_epic10_v1",
+  "candidate_executed": false,
+  "AST_or_import_performed": false,
+  "H_mutation_performed": false,
+  "git_refs_changed": false,
+  "original_failure": {
+    "job_id": "1a28ad9a753-774e-64e0",
+    "status_git": "206dbfe97007a10abe9f249620fa8a09cc4f190f",
+    "receipt_git": "ba71174f5998b42da7199b86f83d64fc85a3249f",
+    "receipt_bytes": 35910,
+    "receipt_sha256": "8368a32a946cf4935eaae998f7b6c33bc8e8b06093f0efadc18d449ca60446c9",
+    "authoritative_exit_code": 2,
+    "complete_original_extents": 11,
+    "failed_extent_ids": [
+      "e136",
+      "e139",
+      "e140",
+      "e145",
+      "e146"
+    ],
+    "failed_partial_bytes_recorded": 27262976,
+    "failed_partial_identity_verified": false,
+    "failed_partial_body_read_or_reused": false,
+    "failed_records_raw_git": "04632e5450e3e7012a1a2b8647c93a830a436721",
+    "failed_record_gits": [
+      "296a6e3b800bb34c5587e755d1c021699f8196cd",
+      "ebac247f8de7575f4a1fade4ab9fe61e9827615e",
+      "6ef8367a61217db041d8bcc72e7b2ff6cc788d60",
+      "22a054e6d7ce7e00e90066a66d6f863e58b05ec9",
+      "9df47a1bcb1a6ba98319346a4d28b80ae7a54d1c"
+    ]
+  },
+  "fixed_intent": {
+    "original_plan_git": "8e79b282d38ca272c06632b23b1fc5e020213cd4",
+    "subranges": 20,
+    "each_subrange_bytes": 2097152,
+    "total_new_HTTP_body_bytes": 41943040,
+    "max_concurrent_HTTP_requests": 2,
+    "additional_payload_storage_bytes": 83886080,
+    "metadata_cap_bytes": 1048576,
+    "socket_timeout_seconds_unchanged": 20,
+    "shared_checkpoint_window_seconds": 840,
+    "normal_H_outer_seconds": 900,
+    "memory_max_bytes": 1073741824,
+    "cpu_quota_percent": 100,
+    "no_retry": true,
+    "no_automatic_next_stage": true,
+    "no_source_route_credentials_profile_limit_changes": true,
+    "new_output_dir": "/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-input-extents-20261218-v1/recovery_epic10_01",
+    "full_source_remote_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-input-epic10-subranges-20261218-v1.py"
+  },
+  "source_dependency": {
+    "frozen_transfer_git": "c34e5632a15202da95986d1bd7819b5e8caa1271",
+    "frozen_producer_function_exact_source_git": "1bf7fc3aad9ee72195bfeea95262d04b06e2fed4",
+    "metadata_and_resource_functions_reused_without_candidate_execution": true
+  },
+  "outputs": {
+    "receipt_schema": "hepta.fixed-inputs.epic-subrange-recovery.v1",
+    "extent_record_schema": "hepta.fixed-inputs.fragmented-extent.v1",
+    "all_old_histories_preserved": true,
+    "part_and_extent_originals_needed": true,
+    "complete_model_or_video_claim": false
+  },
+  "downstream": {
+    "current_assembler_v2_accepts_new_recovery": false,
+    "current_P_accepts_new_recovery": false,
+    "required": "Separately review typed phase10 failed-receipt plus five canonical extents assembled from twenty new subrange records; authenticate actual new H terminal and complete originals; preserve eleven original phase10 complete extents; retain final full-video publisher MD5 and SHA256 admission."
+  },
+  "peer": {
+    "status": "PASS_STATIC_WITH_ACTUAL_TRANSFER_REQUIRED",
+    "reviewer": "/root/control_theory",
+    "git_blob": "37a33bbd1527fc68f84b1a8b14952e8a3ae32758"
+  },
+  "files": [
+    {
+      "path": "recover_epic10_subranges.py",
+      "git_blob": "12935499b94fdf83827c6196e7e2815d94253340",
+      "bytes": 21336,
+      "sha256": "b2f96300fc7a1dc96757ce5228b533b83fcd57eff01b1a4ffb6155d13fa3c54f",
+      "lines": 363
+    },
+    {
+      "path": "PROTOCOL.md",
+      "git_blob": "0d05f3886bb93416581dfa7a7c12d70fe3a29c0f",
+      "bytes": 5681,
+      "sha256": "f0887e05a3eef6d25adf9bad80ab55e4601f21311f1927dceef22fd9f95d431b",
+      "lines": 64
+    },
+    {
+      "path": "SUBRANGE_PLAN.json",
+      "git_blob": "b5bdc2f8279db2f649438e2c456ebf21a959f8ad",
+      "bytes": 9773,
+      "sha256": "609d5d32d97b2495d5fe87edd11cb6bdf76774d70cf53a9c0ff4ff0f907937a1",
+      "lines": 306
+    },
+    {
+      "path": "BINDING.json",
+      "git_blob": "7507321ab6a520e95bd3ea197593f92968a80a7f",
+      "bytes": 11517,
+      "sha256": "1834c59be58b0d9f400eb1844c15bf41b6a291370a59d51f4b6000bfdba41411",
+      "lines": 315
+    },
+    {
+      "path": "PROCESS.json",
+      "git_blob": "6cafd87fdb0c0c4eec075aca53547b11fec4e94c",
+      "bytes": 13594,
+      "sha256": "77b153ac1f93d41255e50f1db4def02b683211508d97546975090384cb761ab7",
+      "lines": 24
+    },
+    {
+      "path": "SOURCE_BINARY_WRITE.json",
+      "git_blob": "134f034a458394cf71f9e35541680a0ab136a7bf",
+      "bytes": 28618,
+      "sha256": "2e08135ca7cd27ccd474ca46aaaeba37de3a8d30ea3492f6880296d6a2f25f25",
+      "lines": 6
+    },
+    {
+      "path": "AUTHOR_STATIC_CHECKS.json",
+      "git_blob": "0ed30ff7b80b669f1023e44b7581c5549ce21159",
+      "bytes": 818,
+      "sha256": "7938b59c9b13bfa97a92e0f5cbdccd89abb62f3757b3c1f59423b62d475eb1fb"
+    },
+    {
+      "path": "INDEPENDENT_REVIEW_ZH.md",
+      "git_blob": "37a33bbd1527fc68f84b1a8b14952e8a3ae32758",
+      "bytes": 5958,
+      "sha256": "930e828c4ad85098b1fb88d98c28b937d45839df7173bf41a1935a1a62f4ed52",
+      "lines": 52
+    }
+  ],
+  "predecessor_pending_delivery_git": "018a3f9865e09befb1b0e4323f021d6dc0890e8c"
+}
