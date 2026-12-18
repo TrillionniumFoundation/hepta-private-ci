@@ -1,0 +1,31 @@
+# ROOT：固定输入残片核验与第一阶段实况
+
+## 本次已真实完成
+
+新任务 1a28a8c49fc-774e-6225 正常 H 终态 succeeded/exit0，未超时，原日志完整且 durable/publication confirmed。
+实际完整读取10份旧payload合计1,077,242,946B，全部SHA256、9份已给MD5以及前后stat一致。原两失败receipt与源前后原字相同。
+耗时18.03461501421407秒、进程CPU9.285416秒、maxrss20,471,808B；无网络、无模型。
+stdout与实际receipt逐字同：8ead1febf31be081c6c8c70e9135db23124bb455；SHA256 985d09aa489dcc983d0dffb9381b0a10300efd736878f00bd3e78fe91d0d6fe9。
+ROOT已全文读成功H状态和10行完整receipt；代理正常文件接收另核14件小原件，plan原文件完整分页接收仍在继续。
+这是本次读取快照，不是未来immutable lease，也不代表完整模型/全部16视频已可用。
+
+## 之前的创建和未观测启动
+
+两个text create因SSH deadline失败；binary create先后明确报告目标父目录不存在。为建父目录的mkdir job 1a28a7f6cc3-774e-61cd 仍是launch_unknown，未宣称已取消或成功。
+最终把同核验源放在既有HeptaRuntimeTasks父目录；只增加源路径绑定和核源/plan后的TASK mkdir。实际binary_write14150B/SHA07ccb597c01a489e4e72a5563d0d46d37e6b302e620231c326bdcf3ce11031df成功。
+首次flat job 1a28a8714ed-774e-6201为launch_unknown，正常retire_unobserved已封锁未来原启动；historical execution unknown、current quiescence false、business effects not reverted全部保留。
+恢复请求97d2d9c0只换独立稳定key；它对应上述实际成功任务，没有重放旧key。旧mkdir仅mkdir-p，不包含任何payload操作。
+
+## 冻结计划与收件原字
+
+ROOT纯数据计划检查459项通过：31对象、10prefix、306extent、20明确网络phase；连续覆盖和原身份逐项对齐。本数据检查本身不读远端prefix、不派发网络。
+ROOT_PLAN_DATA_READER.py保存实际执行的7072B原字，Git b0370616018d0bc3474b6b36db2884593b8d2fd9。最初脚本字符串7071B通过apply_patch落盘时多了末尾一个LF；本目录明确保存实际版本，不重跑候选。
+另补reception_20261218T1842/ROOT_DATA_READER_EXECUTED.py：该先前250项纯数据核验的实际8758B原字，Git015e765b2650e572b30a75a2f9105148c4e74ea6；先前5e03156ffd235266e0b61130255b5e3d26ec76e0是其仅少末尾LF的8757B字符串。
+两处差别均已从实际文件逐字核对，报告结果不变；后续源码通过JSON原字write_bytes物化避免该差异。
+
+## 下一真实执行
+
+transfer_phase.py c34e5632a15202da95986d1bd7819b5e8caa1271及协议/peer已全读。ROOT已正常发布源19194B/SHAab33cbccf1e908490afb08ef9d9ecf2b65c9ab50a39bf13a777bfbbaf8768bec。
+Phase01请求d496321c6b075b377478cd24ae5101656a3cd394已正常launch job1a28a937a7a-774e-6269；此刻只声明启动，未声明传输完成。
+范围仅预列e000..e015共75,528,230B，两线程、900秒/1GiB/CPU100，完整FSIZE准入不变，无自动下一stage。
+所有旧失败、未观测和恢复事实分开保存；完整对象仍须独立assembly全长/hash/MD5与真实正常终态。
