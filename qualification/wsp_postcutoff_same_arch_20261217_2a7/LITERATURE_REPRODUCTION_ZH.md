@@ -40,7 +40,7 @@ River blind 的 AUC=.652236，但默认阈值 accuracy=.709300，低于常量先
 | [AstraForge](https://arxiv.org/abs/2612.21586)，12-14、v2 12-16 | 任务源码构造policy，每任务一episode闭环修复；固定初态的平均分门禁允许单任务退步，不能替代条件NDU保留。未重跑Atari/CW10。 |
 | [FWSP](https://arxiv.org/abs/2611.34612)，11-25、v4 12-07 | forward-only解析编译与retention保护；冻结特征可达残差限制有用。论文给出的 `github.com/synsis/weight_space_programming` 本轮API/网页不可取得，未复现官方源码。 |
 
-上述数字是作者报告，不能记为本轮实测。
+上述数字是作者报告，不能记为本轮实测。genui{"citation":{"refs":["turn108912064view0","turn108912064view1","turn108912064view3","turn108912064view2"]}}
 
 | 新增研究 | 对 Hepta 的意义与限制 |
 |---|---|
@@ -48,11 +48,11 @@ River blind 的 AUC=.652236，但默认阈值 accuracy=.709300，低于常量先
 | [Sim-to-Real Policy Repair](https://arxiv.org/abs/2612.17806)，12-11；[官方日志](https://github.com/MinahilRaza/sim2realwsp_logs.git) | 少量部署反馈用于仿真偏移修复，启发输入/输出补偿与窄范围policy编辑；未重跑机器人/16种偏移条件，不外推交易表现。 |
 | [Theta](https://www.weightspacelabs.ai/theta/)，12-08 | 权重latent编码、解码与refinement；主要优化包含梯度，可用于模型表征先验，不能当作GPT无梯度修好任意checkpoint的证据。 |
 
-来源均为原作者发布。
+来源均为原作者发布。genui{"citation":{"refs":["turn165806924view0","turn611089500view3","turn165806924view2"]}}
 
-[REA](https://github.com/morluto/rea) 的全称是 Reverse Engineer Anything，属于软件/二进制逆向MCP/CLI平台，可借鉴证据、定位和会话交互；它不是已验证的神经权重编辑算法。
+[REA](https://github.com/morluto/rea) 的全称是 Reverse Engineer Anything，属于软件/二进制逆向MCP/CLI平台，可借鉴证据、定位和会话交互；它不是已验证的神经权重编辑算法。genui{"citation":{"ref":"turn893257070view2"}}
 
-ROME/MEMIT/EMMET 的 preservation/memorization 框架可组织低秩修改，EMMET扩展等式约束到批量。但闭式weight update不等于完整流程无反传：AlphaEdit官方 [compute_z.py](https://github.com/jianghoucheng/AlphaEdit/blob/main/AlphaEdit/compute_z.py) 对latent delta使用Adam与 `loss.backward()` 生成target。
+ROME/MEMIT/EMMET 的 preservation/memorization 框架可组织低秩修改，EMMET扩展等式约束到批量。但闭式weight update不等于完整流程无反传：AlphaEdit官方 [compute_z.py](https://github.com/jianghoucheng/AlphaEdit/blob/main/AlphaEdit/compute_z.py) 对latent delta使用Adam与 `loss.backward()` 生成target。genui{"citation":{"refs":["turn750917804view3","turn815804214view2"]}}
 
 ## 对 hia 原生子系统的设计推导
 
@@ -74,7 +74,7 @@ Z^*=(N^T F^T F N+\lambda I)^{-1}N^T F^T R.
 
 入口自带36次方向差分、forward一致性、首步Adam公式和80个保存重读检查。无用 `__future__` import按AGENTS.md机械删除，科学协议/AST未变，改动单独留证。公共freeze已推Git：`c1af481d7e0409cf10e0354e62a76d0eedb2ff79`，7个文件完整远端核验。
 
-Colab transport 62,707B，内嵌26冻结文件，57上游文件按固定commit正常public raw下载，83输入执行前后逐项SHA/size核验；oneclaim、530秒child、600秒总限、错误日志与delivery.tar.gz均独立于科学逻辑。job `1a28688aca1-774e-3a78`，request `wsp2a7-postcutoff-samearch-20261217-v1` 已实际完成并释放资源：科学执行6.7654秒、transport总11.0985秒；80run、36方向差分、全部checkpoint重读均通过，梯度最大绝对差4.416e-11。没有在本地重复运行80run。
+Colab transport 62,707B，内嵌26冻结文件，57上游文件按固定commit正常public raw下载，83输入执行前后逐项SHA/size核验；oneclaim、530秒child、600秒总限、错误日志与delivery.tar.gz均独立于科学逻辑。控制器plan job为 `1a28688aca1-774e-3a78`，实际execution job为 `1a2868a3529-774e-3a89`，collector job为 `1a2868b8d82-774e-3a9b`，provider adapter job为 `533c74a4-2466-4a5b-b9c0-6d8b539f5972`；稳定request为 `wsp2a7-postcutoff-samearch-20261217-v1`。实际执行完成并释放资源：科学执行6.7654秒、transport总11.0985秒；80run、36方向差分、全部checkpoint重读均通过，梯度最大绝对差4.416e-11。没有在本地重复运行80run。
 
 下表全部使用**同一次Colab内的step0和训练结果**。WSP各条件为5个split均值，random为每split预定3初值的15run均值；不是按测试挑选最优随机seed。
 
