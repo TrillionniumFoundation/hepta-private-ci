@@ -53,11 +53,23 @@ mod observed;
 mod process_memory;
 #[path = "shared_terminal_table_update_tests.rs"]
 mod table_update;
+#[path = "shared_terminal_attempt_native_tests.rs"]
+mod settlement;
 
 #[tokio::test]
 async fn native_original_sink_to_bound_training_publication_load_and_current_use() {
+    native_chain(false).await;
+}
+#[cfg(unix)]
+#[tokio::test]
+async fn native_terminal_attempt_success_cancel_partial_and_read_only_recovery() {
+    native_chain(true).await;
+}
+async fn native_chain(settle: bool) {
     let scope = crate::terminal_table_full_mean_scope_v2(&id("native-qualified-state"), &[id("read"), id("abstain")]).unwrap();
-    let mut fixture = Fixture::new_with_parameter_scope(WitnessMode::Writable, scope.clone()).await;
+    let mut fixture = if settle {
+        Fixture::new_with_settlement(WitnessMode::Writable, scope.clone()).await
+    } else { Fixture::new_with_parameter_scope(WitnessMode::Writable, scope.clone()).await };
     fixture.state.mark_app_server_ready().expect("ready");
     let task = fixture.start();
     let access = CognitiveAccess::agent_private(fixture.source.owner_agent_id().clone());
@@ -324,6 +336,12 @@ async fn native_original_sink_to_bound_training_publication_load_and_current_use
         prediction.authority,
         codex_hepta_types::AuthorityPosture::DENY_ALL
     );
+    if settle {
+        let records = settlement::exercise(&fixture, &model, &profile, &bindings).await;
+        fixture.cancellation.cancel(); task.await.expect("join").expect("shutdown");
+        settlement::recover_after_owner_stops(&fixture, &profile, records).await;
+        return;
+    }
     let update_retry = table_update::exercise(&fixture, &model, &profile, &bindings, &request).await;
     let mut other = Fixture::new(WitnessMode::Writable).await;
     other.state.mark_app_server_ready().expect("other ready");

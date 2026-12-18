@@ -81,6 +81,11 @@ impl TerminalTableUpdateAttemptV2 {
         Result<TerminalTableUpdateCandidateV2, TerminalTableUpdateErrorV2>,
         Option<TerminalCellFitWorkV1>, Option<SharedTerminalProcessWorkV2>, SharedTerminalProcessWorkV2,
     ) { (self.outcome, self.fit_work, self.fit_process_work, self.update_process_work) }
+    pub(super) fn reject_for_settlement(&mut self) {
+        if self.outcome.is_ok() {
+            self.outcome = Err(SharedTerminalCellError::Binding("durable training settlement unavailable").into());
+        }
+    }
     pub(super) fn reject_after_admission_change(&mut self) {
         if self.outcome.is_ok() { self.outcome = Err(TerminalTableUpdateErrorV2::AdmissionChanged); }
     }

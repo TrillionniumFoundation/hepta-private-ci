@@ -77,6 +77,10 @@ pub(super) fn artifact_owner(
     owners::artifact_owner(path, now).expect("fixture artifact owner")
 }
 
+pub(super) fn reopen_artifact_owner(path: &Path, now: u64) -> codex_hepta_learning_artifacts::LearningArtifactOwnerService {
+    owners::reopen_artifact_owner(path, now).expect("original fixture artifact owner")
+}
+
 pub(super) fn learning(
     path: &Path,
     mode: WitnessMode,
@@ -109,6 +113,12 @@ impl Fixture {
     }
 
     pub async fn new_with_parameter_scope(mode: WitnessMode, parameter_scope: String) -> Self {
+        Self::build(mode, parameter_scope, false).await
+    }
+    pub async fn new_with_settlement(mode: WitnessMode, parameter_scope: String) -> Self {
+        Self::build(mode, parameter_scope, true).await
+    }
+    async fn build(mode: WitnessMode, parameter_scope: String, settle: bool) -> Self {
         let root = tempfile::tempdir().expect("temporary root");
         let canonical = root.path().canonicalize().expect("canonical root");
         let fleet_path = canonical.join("fleet");
@@ -197,6 +207,12 @@ impl Fixture {
             1,
         )
         .expect("native bootstrap");
+        let bootstrap = if settle {
+            let open = |name| std::fs::OpenOptions::new().read(true).write(true).create_new(true)
+                .open(root.path().join(name)).expect("new host-owned attempt file");
+            bootstrap.with_terminal_attempt_settlement_v1(&identity, open("terminal-attempt-journal"),
+                open("terminal-attempt-witness"), crate::TerminalAttemptOpenV1::CreateEmpty).expect("attempt owner")
+        } else { bootstrap };
         let mut config = config
             .with_intuition_policy_host(Arc::clone(&host))
             .expect("attach product host")

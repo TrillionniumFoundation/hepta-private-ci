@@ -30,6 +30,9 @@ mod pen;
 mod observed;
 #[path = "shared_terminal_process_memory.rs"]
 mod process_memory;
+#[path = "shared_terminal_attempt_settlement.rs"]
+mod attempt_settlement;
+pub use attempt_settlement::{TerminalAttemptOpenV1, TerminalAttemptReadbackV1, TerminalAttemptStoreErrorV1};
 #[path = "shared_terminal_table_update_runtime.rs"]
 mod table_update;
 pub use table_update::TerminalTableUpdateAttemptV2;
@@ -97,6 +100,7 @@ impl SharedTerminalRuntimeBootstrapV1 {
                     receiver,
                     identity: Arc::new(()),
                     models: Vec::new(),
+                    terminal_attempts: None,
                 },
             },
             SharedTerminalRuntimeHandleV1 { sender },
@@ -129,6 +133,7 @@ pub(crate) struct SharedTerminalRuntimeOwnerV1 {
     receiver: mpsc::Receiver<Command>,
     identity: Arc<()>,
     models: Vec<ResidentModel>,
+    terminal_attempts: Option<attempt_settlement::TerminalAttemptOwnerV1>,
 }
 
 // Only this owner stores model bytes. A caller's cloneable slot contains no
@@ -206,6 +211,7 @@ impl SharedTerminalRuntimeOwnerV1 {
                 }
                 Err(error) => Err(error),
             };
+            let result = self.settle_terminal_result_v1(result);
             // Cancelling a producer future does not cancel an admitted operation.
             // A lost reply is reconciled through the existing durable owners.
             let _ = command.response.send(result);
@@ -405,6 +411,10 @@ impl SharedTerminalRuntimeOwnerV1 {
             }
             Request::TrainBoundProcessObservedV2(request) => {
                 self.train_bound_process_observed_v2(*request, state, cancellation).await
+            }
+            Request::ReadTerminalAttemptV1 { attempt_id } => self.read_terminal_attempt_v1(&attempt_id)?,
+            Request::TrainTerminalTableSettledV1 { attempt_id, request } => {
+                self.train_terminal_table_settled_v1(attempt_id, *request, state, cancellation).await?
             }
             Request::TrainTerminalTableV2(request) => {
                 self.train_terminal_table_update_v2(*request, state, cancellation).await

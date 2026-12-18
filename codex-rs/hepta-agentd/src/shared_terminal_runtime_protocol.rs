@@ -99,6 +99,8 @@ pub enum SharedTerminalRuntimeRequestV1 {
     /// Linux reported-process memory basis; V1 working bytes remain unobserved.
     TrainBoundProcessObservedV2(Box<SharedTerminalProcessTrainingRequestV2>),
     TrainTerminalTableV2(Box<TerminalTableUpdateRequestV2>),
+    TrainTerminalTableSettledV1 { attempt_id: StableId, request: Box<TerminalTableUpdateRequestV2> },
+    ReadTerminalAttemptV1 { attempt_id: StableId },
     PublishTerminalTableV2 {
         candidate: Box<TerminalTableUpdateCandidateV2>,
         request: Box<LearningArtifactPublishRequestV1>,
@@ -140,6 +142,8 @@ pub enum SharedTerminalRuntimeReplyV1 {
     TrainingAttempt(Box<SharedTerminalTrainingAttemptV1>),
     ProcessTrainingAttemptV2(Box<SharedTerminalProcessTrainingAttemptV2>),
     TerminalTableUpdateV2(Box<TerminalTableUpdateAttemptV2>),
+    TerminalTableSettledV1 { attempt: Box<TerminalTableUpdateAttemptV2>, receipt: Box<super::TerminalAttemptReadbackV1> },
+    TerminalAttemptReadbackV1(Box<super::TerminalAttemptReadbackV1>),
     Publication(Box<PublishedSharedTerminalCandidateV1>),
     Loaded(SharedTerminalRuntimeModelV1),
     Prediction(TabularOperatorPredictionV1),
@@ -160,6 +164,21 @@ pub enum SharedTerminalRuntimeRecoveryV1 {
 pub enum SharedTerminalRuntimeErrorV1 {
     #[error("terminal runtime queue is full; request was not admitted")]
     Busy,
+    #[error("terminal attempt storage: {0}")]
+    TerminalAttemptStoreV1(#[from] super::TerminalAttemptStoreErrorV1),
+    #[error("terminal training final settlement uncertain: {source}")]
+    TerminalAttemptSettlementUncertainV1 {
+        attempt: Box<TerminalTableUpdateAttemptV2>, receipt: Box<super::TerminalAttemptReadbackV1>,
+        source: Box<super::TerminalAttemptStoreErrorV1>,
+    },
+    #[error("admission changed; terminal attempt was durably settled")]
+    TerminalTableSettledAdmissionChangedV1 {
+        attempt: Box<TerminalTableUpdateAttemptV2>, receipt: Box<super::TerminalAttemptReadbackV1>,
+    },
+    #[error("admission changed; only historical attempt facts remain")]
+    TerminalAttemptReadbackAdmissionChangedV1(Box<super::TerminalAttemptReadbackV1>),
+    #[error("unexpected terminal attempt result; durable start remains unsettled: {0}")]
+    TerminalAttemptUnexpectedV1(Box<SharedTerminalRuntimeErrorV1>),
     #[error("terminal model cache is full; drop unused handles before loading")]
     ModelCapacity,
     #[error("terminal response unavailable; durable work may need reconciliation")]
@@ -214,7 +233,12 @@ impl SharedTerminalRuntimeErrorV1 {
             }) => Some(
                 SharedTerminalRuntimeRecoveryV1::LedgerCommittedUnacknowledged(receipt.clone()),
             ),
-            Self::ObservedTrainingAdmissionChanged(_)
+            Self::TerminalAttemptUnexpectedV1(original) => original.recovery(),
+            Self::TerminalAttemptStoreV1(_)
+            | Self::TerminalAttemptSettlementUncertainV1 { .. }
+            | Self::TerminalTableSettledAdmissionChangedV1 { .. }
+            | Self::TerminalAttemptReadbackAdmissionChangedV1(_)
+            | Self::ObservedTrainingAdmissionChanged(_)
             | Self::ProcessTrainingAdmissionChangedV2(_)
             | Self::TerminalTableAdmissionChangedV2(_)
             | Self::CaptureRefused(_)
@@ -301,7 +325,8 @@ impl SharedTerminalRuntimeHandleV1 {
         {
             return Err(SharedTerminalRuntimeErrorV1::Binding("process-observed training bounds"));
         }
-        if let SharedTerminalRuntimeRequestV1::TrainTerminalTableV2(request) = &request
+        if let SharedTerminalRuntimeRequestV1::TrainTerminalTableV2(request)
+            | SharedTerminalRuntimeRequestV1::TrainTerminalTableSettledV1 { request, .. } = &request
             && (!(1..=4096).contains(&request.source_bindings.len())
                 || !(1..=128).contains(&request.profile.action_ids.len()))
         { return Err(SharedTerminalRuntimeErrorV1::Binding("terminal update request bounds")); }

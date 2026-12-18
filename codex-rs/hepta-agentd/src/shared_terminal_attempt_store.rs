@@ -1,0 +1,191 @@
+//! Bounded host-owned attempt facts. No fit, authorization, repair or automatic retry.
+use std::fs::File;
+use std::io::{Read, Seek, SeekFrom, Write};
+use std::ops::{Deref, DerefMut};
+use codex_hepta_neuron::{AnchorWitnessStore, FileAnchorWitnessStore, JournalAnchor, JournalScope, WitnessStoreError};
+use codex_hepta_types::{Digest32, Generation};
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+
+const MAGIC: &[u8] = b"HPTATJ01";
+const MAX_ATTEMPTS: usize = 8;
+const FRAME_CAP: usize = 1_048_576;
+const FILE_CAP: u64 = 16_777_216;
+
+#[derive(Clone, Copy, Debug)]
+pub enum TerminalAttemptOpenV1 { CreateEmpty, RecoverReadOnly }
+#[derive(Debug, thiserror::Error)]
+pub enum TerminalAttemptStoreErrorV1 {
+    #[error("terminal attempt store: {0}")]
+    Invalid(&'static str),
+    #[error("terminal attempt store I/O: {0}")]
+    Io(#[from] std::io::Error),
+    #[error("terminal attempt witness: {0}")]
+    Witness(#[from] WitnessStoreError),
+    #[error("terminal attempt record: {0}")]
+    Json(#[from] serde_json::Error),
+}
+use TerminalAttemptStoreErrorV1 as Error;
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Record { attempt: String, kind: String, observation: Value }
+#[derive(Clone, Debug, Serialize)]
+pub struct TerminalAttemptReadbackV1 {
+    scope: String, attempt: String, state: &'static str,
+    start: Option<Value>, final_observation: Option<Value>,
+    final_witnessed: bool, complete_history: bool,
+}
+impl TerminalAttemptReadbackV1 {
+    pub fn state(&self) -> &'static str { self.state }
+    pub fn start(&self) -> Option<&Value> { self.start.as_ref() }
+    pub fn final_observation(&self) -> Option<&Value> { self.final_observation.as_ref() }
+    pub fn final_witnessed(&self) -> bool { self.final_witnessed }
+    pub fn complete_history(&self) -> bool { self.complete_history }
+}
+struct JournalFile(File);
+impl JournalFile {
+    fn acquire(file: File) -> Result<Self, Error> {
+        file.try_lock().map_err(|_| Error::Invalid("journal busy"))?;
+        Ok(Self(file))
+    }
+}
+impl Deref for JournalFile { type Target = File; fn deref(&self) -> &File { &self.0 } }
+impl DerefMut for JournalFile { fn deref_mut(&mut self) -> &mut File { &mut self.0 } }
+impl Drop for JournalFile { fn drop(&mut self) { let _ = self.0.unlock(); } }
+pub(super) struct TerminalAttemptStoreV1 {
+    file: JournalFile, witness: FileAnchorWitnessStore, header: Vec<u8>,
+    records: Vec<(Record, JournalAnchor)>, acknowledged: u64,
+    complete: bool, writable: bool, length: u64,
+}
+fn require(ok: bool, reason: &'static str) -> Result<(), Error> {
+    if ok { Ok(()) } else { Err(Error::Invalid(reason)) }
+}
+#[cfg(unix)]
+fn distinct_regular(a: &File, b: &File) -> std::io::Result<bool> {
+    use std::os::unix::fs::MetadataExt;
+    let x = a.metadata()?;
+    let y = b.metadata()?;
+    Ok(x.is_file() && y.is_file() && x.nlink() == 1 && y.nlink() == 1
+        && (x.dev(), x.ino()) != (y.dev(), y.ino()))
+}
+#[cfg(not(unix))]
+fn distinct_regular(_: &File, _: &File) -> std::io::Result<bool> { Ok(false) }
+
+impl TerminalAttemptStoreV1 {
+    pub(super) fn open(file: File, witness_file: File, scope: Digest32, mode: TerminalAttemptOpenV1) -> Result<Self, Error> {
+        require(!scope.is_zero() && distinct_regular(&file, &witness_file)?, "exclusive regular files")?;
+        let mut file = JournalFile::acquire(file)?;
+        let fresh = matches!(mode, TerminalAttemptOpenV1::CreateEmpty);
+        require(if fresh { file.metadata()?.len() == 0 && witness_file.metadata()?.len() == 0 }
+            else { file.metadata()?.len() >= 40 && witness_file.metadata()?.len() >= 112 }, "explicit creation or retained history")?;
+        let witness = FileAnchorWitnessStore::open(witness_file, JournalScope {
+            scope_digest: scope, objective_digest: Digest32::of_bytes(b"hepta.terminal-attempt-facts.v1"),
+        }, Generation::new(1).map_err(|_| Error::Invalid("store epoch"))?, MAX_ATTEMPTS * 2)?;
+        let mut header = MAGIC.to_vec();
+        header.extend_from_slice(scope.as_array());
+        if fresh { file.seek(SeekFrom::Start(0))?; file.write_all(&header)?; file.sync_all()?; }
+        let length = file.metadata()?.len();
+        require((40..=FILE_CAP).contains(&length), "journal byte cap")?;
+        file.seek(SeekFrom::Start(0))?;
+        let mut bytes = vec![0; length as usize];
+        file.read_exact(&mut bytes)?;
+        require(bytes[..40] == header && file.metadata()?.len() == length, "journal header or changed length")?;
+        let expected = witness.current()?;
+        let mut records = Vec::new();
+        let mut offset = 40;
+        let mut seen = Vec::new();
+        let mut pending: Option<String> = None;
+        let mut matched = expected.is_none();
+        while bytes.len() - offset >= 4 {
+            let size = u32::from_be_bytes(bytes[offset..offset+4].try_into().map_err(|_| Error::Invalid("frame size"))?) as usize;
+            require((1..=FRAME_CAP).contains(&size), "frame cap")?;
+            let end = offset + 4 + size + 32;
+            if end > bytes.len() { break; }
+            require(records.len() < MAX_ATTEMPTS * 2, "record cap")?;
+            let raw = &bytes[offset+4..end-32];
+            let anchor = Self::anchor(&header, records.last().map(|(_, a)| *a), raw);
+            require(anchor.checkpoint_digest.as_array() == &bytes[end-32..end], "record chain")?;
+            let record: Record = serde_json::from_slice(raw)?;
+            require(!record.attempt.is_empty() && record.attempt.len() <= 256, "attempt ID")?;
+            match record.kind.as_str() {
+                "start" => {
+                    require(pending.is_none() && !seen.contains(&record.attempt), "unique serial start")?;
+                    seen.push(record.attempt.clone()); pending = Some(record.attempt.clone());
+                }
+                "final" => {
+                    require(pending.as_ref() == Some(&record.attempt), "matching final")?;
+                    pending = None;
+                }
+                _ => return Err(Error::Invalid("record kind")),
+            }
+            if Some(anchor) == expected { matched = true; }
+            records.push((record, anchor)); offset = end;
+        }
+        require(matched, "acknowledged history missing")?;
+        let acknowledged = expected.map_or(0, |a| a.sequence);
+        require(records.len() as u64 <= acknowledged + 1, "unwitnessed suffix")?;
+        let complete = offset == bytes.len();
+        // RecoverReadOnly never truncates, acknowledges or resumes a fit.
+        Ok(Self { file, witness, header, records, acknowledged, complete,
+            writable: fresh, length })
+    }
+    fn anchor(header: &[u8], previous: Option<JournalAnchor>, raw: &[u8]) -> JournalAnchor {
+        let mut bytes = header.to_vec();
+        let sequence = previous.map_or(1, |a| a.sequence + 1);
+        bytes.extend_from_slice(&sequence.to_be_bytes());
+        bytes.extend_from_slice(previous.map_or(Digest32::ZERO, |a| a.checkpoint_digest).as_array());
+        bytes.extend_from_slice(raw);
+        JournalAnchor { sequence, checkpoint_digest: Digest32::of_bytes(&bytes) }
+    }
+    pub(super) fn read(&self, id: &str) -> TerminalAttemptReadbackV1 {
+        let start = self.records.iter().find(|(r, _)| r.attempt == id && r.kind == "start");
+        let final_row = self.records.iter().find(|(r, _)| r.attempt == id && r.kind == "final");
+        let final_witnessed = final_row.is_some_and(|(_, a)| a.sequence <= self.acknowledged);
+        let complete_history = self.complete && self.records.len() as u64 == self.acknowledged;
+        let state = if final_witnessed { "final_witnessed" }
+            else if final_row.is_some() { "final_unacknowledged" }
+            else if start.is_some() { "started_outcome_unknown" }
+            else if complete_history { "not_started" } else { "history_unknown" };
+        TerminalAttemptReadbackV1 { scope: Digest32::of_bytes(&self.header).to_string(), attempt: id.into(), state,
+            start: start.map(|(r, _)| r.observation.clone()),
+            final_observation: final_row.map(|(r, _)| r.observation.clone()),
+            final_witnessed, complete_history }
+    }
+    pub(super) fn begin(&mut self, id: &str, value: Value) -> Result<(), Error> {
+        require(self.writable && self.complete && self.records.len() as u64 == self.acknowledged, "store read only or uncertain")?;
+        require(self.records.len().is_multiple_of(2) && self.records.len() + 2 <= MAX_ATTEMPTS * 2, "pending attempt or final reservation")?;
+        require(!id.is_empty() && id.len() <= 256 && self.read(id).state == "not_started", "attempt ID or already exists")?;
+        require(self.length + 2 * (FRAME_CAP as u64 + 36) <= FILE_CAP, "final byte reservation")?;
+        self.append(Record { attempt: id.into(), kind: "start".into(), observation: value })
+    }
+    pub(super) fn finish(&mut self, id: &str, value: Value) -> Result<(), Error> {
+        require(self.records.last().is_some_and(|(r, _)| r.attempt == id && r.kind == "start"), "pending final")?;
+        self.append(Record { attempt: id.into(), kind: "final".into(), observation: value })
+    }
+    fn append(&mut self, record: Record) -> Result<(), Error> {
+        require(self.writable && self.complete && self.records.len() as u64 == self.acknowledged, "write refused")?;
+        let raw = serde_json::to_vec(&record)?;
+        require(raw.len() <= FRAME_CAP && self.records.len() < MAX_ATTEMPTS * 2, "record bound")?;
+        let previous = self.records.last().map(|(_, a)| *a);
+        let anchor = Self::anchor(&self.header, previous, &raw);
+        self.writable = false; self.complete = false;
+        require(self.file.seek(SeekFrom::End(0))? == self.length, "journal changed")?;
+        self.file.write_all(&(raw.len() as u32).to_be_bytes())?;
+        self.file.write_all(&raw)?;
+        self.file.write_all(anchor.checkpoint_digest.as_array())?;
+        self.file.sync_data()?;
+        self.length += raw.len() as u64 + 36;
+        require(self.file.metadata()?.len() == self.length, "journal changed after write")?;
+        self.records.push((record, anchor));
+        self.complete = true;
+        self.witness.compare_and_swap(previous, anchor)?;
+        self.acknowledged = anchor.sequence;
+        self.writable = true;
+        Ok(())
+    }
+}
+
+#[cfg(test)]
+#[path = "shared_terminal_attempt_store_tests.rs"]
+mod tests;

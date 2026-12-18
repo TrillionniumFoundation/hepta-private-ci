@@ -155,6 +155,13 @@ pub struct PublishedSharedTerminalModelV1 {
     loaded: LoadedPublishedTerminalV1,
 }
 
+impl PublishedSharedTerminalModelV1 {
+    pub(crate) fn terminal_attempt_base_v1(&self) -> (Digest32, Digest32, Digest32) {
+        (self.candidate.artifact.artifact_digest, self.candidate.source_use_digest(),
+            self.candidate.dataset.snapshot.dataset_digest)
+    }
+}
+
 /// Loaded read-only baseline whose use still requires current source permission.
 pub struct SharedTerminalModelV1 {
     candidate: SharedTerminalCandidateV1,

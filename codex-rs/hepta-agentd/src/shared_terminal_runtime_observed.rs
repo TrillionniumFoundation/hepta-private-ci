@@ -67,6 +67,13 @@ impl SharedTerminalRuntimeOwnerV1 {
 
     pub(crate) fn admission_changed_reply(reply: Reply) -> Error {
         let recovery = match reply {
+            Reply::TerminalTableSettledV1 { mut attempt, receipt } => {
+                attempt.reject_after_admission_change();
+                return Error::TerminalTableSettledAdmissionChangedV1 { attempt, receipt };
+            }
+            Reply::TerminalAttemptReadbackV1(receipt) => {
+                return Error::TerminalAttemptReadbackAdmissionChangedV1(receipt);
+            }
             Reply::TerminalTableUpdateV2(mut attempt) => {
                 attempt.reject_after_admission_change();
                 return Error::TerminalTableAdmissionChangedV2(attempt);
