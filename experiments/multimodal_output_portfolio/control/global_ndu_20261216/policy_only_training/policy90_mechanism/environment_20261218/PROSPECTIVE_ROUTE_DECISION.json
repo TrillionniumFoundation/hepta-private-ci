@@ -1,0 +1,112 @@
+{
+  "schema": "hepta.policy90.prospective-resource-decision.v1",
+  "purpose": "Bounded post hoc implementation mechanism validation only: zero extension of a frozen 85-parameter policy and an analytic four-state 90-parameter construction; no training, rollout, Q/CDF/LP recomputation or model download.",
+  "normal_priority_checks": {
+    "cli_bootstrap_sha256": "9657640df4b870bbecf9973f9d1c314ae1fe61b131ac0f718e8fbb61d2d1c26a",
+    "colab": {
+      "observed_at": "2026-12-18T05:42:42.353356+00:00",
+      "account": "qiqian",
+      "accelerator": "T4",
+      "ready": false,
+      "authenticated": false,
+      "blockers": [
+        "AUTH_KEYRING_LOCKED"
+      ],
+      "job_id": "1a287ac8756-774e-4623",
+      "exit_code": 0
+    },
+    "kaggle": {
+      "observed_at": "2026-12-18T05:42:53.142193+00:00",
+      "accelerator": "cpu",
+      "accounts": [
+        "qiqian",
+        "sunfo",
+        "tomas"
+      ],
+      "all_ready": false,
+      "all_authenticated": false,
+      "all_blockers": [
+        "HTTP_ERROR"
+      ],
+      "job_id": "1a287aca1d6-774e-4627",
+      "exit_code": 0
+    },
+    "prior_colab_ready_observation": "2026-12-18T01:57:11.528314+00:00",
+    "newer_observation_does_not_rewrite_history": true,
+    "automatic_account_rotation": false,
+    "credentials_or_routes_changed": false,
+    "new_cloud_workload_submitted": false
+  },
+  "existing_cpu_environment": {
+    "host": "desktop",
+    "executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/venv/bin/python",
+    "python": "3.12.3",
+    "torch": "2.14.1+cpu",
+    "numpy": "2.4.6",
+    "dependency_receipt_git_blob": "110a2c8d5b7336fb2930ce6204e71fada9b3f927",
+    "metadata_preflight_job_id": "1a287a6784b-774e-45ae",
+    "metadata_preflight_exit_code": 0,
+    "torch_imported_in_preflight": false,
+    "model_calls": 0,
+    "scientific_calls": 0,
+    "just_executable": "/home/qian-qi/.cargo/bin/just",
+    "just_version": "1.51.0",
+    "git_executable": "/usr/bin/git",
+    "first_stdout_read_transport_error_retained": true,
+    "original_second_read_complete": true,
+    "new_dependency_install": false
+  },
+  "decision": {
+    "preferred_cloud_routes_currently_not_ready": true,
+    "selected_route": "existing_desktop_cpu_reference",
+    "final_science_source_and_resource_admission": "pending full source closure and independent review",
+    "scientific_execution_at_record_creation": false,
+    "all_blockers_closed": false
+  },
+  "raw_originals": [
+    {
+      "path": "raw_h/normal_cli_bootstrap_read.json",
+      "git_blob": "a47f1a48269c9cff655a34576b3a954cddf54a1a"
+    },
+    {
+      "path": "raw_h/existing_python_start.json",
+      "git_blob": "59b3700c41b2e200372c61a082290ec8cd8a1130"
+    },
+    {
+      "path": "raw_h/existing_python_status.json",
+      "git_blob": "68f6311d469f6ddcf50abf0560a6fa8f21535b8f"
+    },
+    {
+      "path": "raw_h/existing_python_read_error.txt",
+      "git_blob": "2ae6c1c3bf4224d1c98ef32a91d6d7934267ee71"
+    },
+    {
+      "path": "raw_h/existing_python_read.json",
+      "git_blob": "9a6fd9f3053713f3e9d47f8603d1880b2cdb15e4"
+    },
+    {
+      "path": "raw_h/colab_evaluate_start.json",
+      "git_blob": "c9911830d96fe7cfe05ec95f3d0e461d18a1f186"
+    },
+    {
+      "path": "raw_h/colab_evaluate_status.json",
+      "git_blob": "30b19454dc8e6c9c957fcba6d08774806540af23"
+    },
+    {
+      "path": "raw_h/colab_evaluate_read.json",
+      "git_blob": "711b4c45b32335a9e8434783f1b95240538b0d77"
+    },
+    {
+      "path": "raw_h/kaggle_evaluate_start.json",
+      "git_blob": "7067ed977b4cb15e8b0f20f802a6309f85bcac5d"
+    },
+    {
+      "path": "raw_h/kaggle_evaluate_status.json",
+      "git_blob": "3942bf0a3b2443a876d00d49360f84f7aef1dae2"
+    },
+    {
+      "path": "raw_h/kaggle_evaluate_read.json",
+      "git_blob": "2069ee10e575afa491b9a7087a28c0260a51bf46"
+    }
+  ]
+}
