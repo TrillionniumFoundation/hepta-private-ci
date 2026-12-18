@@ -1,6 +1,6 @@
 # NDU 多模态输出组合：当前状态
 
-更新于 2026-12-18 12:54 UTC；沿用既有文件名。此前状态保留于 [312fbbe 之后的完整快照](continuation_20261217/status_archive/CURRENT_STATUS_BEFORE_20261218_1000_ZH.md)。[研究报告](continuation_20261217/NDU_MULTIMODAL_RESEARCH_DECISIONS_ZH.md)给出控制形式、训练分工、原件与适用范围。
+更新于 2026-12-18 13:54 UTC；沿用既有文件名。此前状态保留于 [312fbbe 之后的完整快照](continuation_20261217/status_archive/CURRENT_STATUS_BEFORE_20261218_1000_ZH.md)。[研究报告](continuation_20261217/NDU_MULTIMODAL_RESEARCH_DECISIONS_ZH.md)给出控制形式、训练分工、原件与适用范围。
 
 ## 研究判断
 
@@ -14,32 +14,35 @@ encoder 形成共同信息状态，再以递归 NDU 控制多个真实生成过�
 | 生产接线 | 另有 19 件全文、5 件局部的逐件阅读账本；Q32 owner 评价/proposal 和窄 terminal 的真实 Decision/Outcome→训练→发布→载入→预测路径存在。通用 CellUpdate、完整 joint critic 及自然控制消费者仍需接线。 |
 | 共享前缀 | 新独立 V2 已实际完成：12 端点与原 25 步端点逐字相同，600 batch/4,800 sample 调用，36 checkpoint，18 个拒绝场景无新增调用。完整 1,243,496 B/49 成员 ZIP 在 afff73a；2038c6c 的独立 reader 又核 865 个 NPY header、全部 600 trace 与 36 checkpoint。旧未知请求历史保留，不能据 V2 改写。只关闭同进程固定网格分段恢复，不等于自然 NDU 收益。 |
 | 联合经验 Rust | 14ef7d2 增加不可变 joint model，保留整数 count/N 和真实配对；e8732f2 增加固定风险 entropic backup，内部从该模型查询，continuation 必须完整，所有经验/总体数值保证仍分别记账。源码已双审。 |
-| Rust 实际工程门 | e873 的 run50272875469 已实际编译并完成55测试：54通过、1旧进程观测harness失败；12个新增joint/entropic测试均通过，完整原件在e8172dd。bc45090已修复harness并包括新增owner联合终端源；2cdf545唯一触发run50287439796，在原workspace执行just test→just fix -p→just fmt。最近一次普通查询仍queued，新owner四测试及完整crate尚未通过。 |
+| Rust 实际工程门 | run50287439796绑定bc45090，已在原workspace实际完成just test→just fix -p→just fmt：59测试全部通过，含4个新owner与12个joint/entropic测试。原1,466,256B/332成员ZIP及35项独立复核在890ffef；4个实际fix/fmt后文件已按原preimage应用。其中1处Clippy改为同语义match guard，其余为格式；测试绑定fix/fmt之前的源，后处理源未额外重测。 旧e873的54/55与harness失败原件保留。 |
 | 正单调有限求解 | 456c9b0 的正倾斜/Fenchel 证明与 b451a9a 的 Python 参考已发布；实际 6 组、18 次成功求值、43 次预期拒绝。保留 Gaussian Euler 负权反例及有限 facet 偏差，不把正权经验算子当连续总体解。 |
 | 经验到总体 | 08b8ffd 给冻结 payoff 的独立校准、统一类与 W1 路线，并证明当前容量内的数据自适应反例。唯一固定算术检查 exit 0、CPU 0.25555 秒，原源未改；不是自然 IID、严格 F64 区间或策略改善证明。 |
 | 严格经验数值包络 | 149c6ad 的整数/Fraction区间核心已独审；314f189 保存首次实际8成功、4内含独立有向参照、26指定拒绝全部通过，CPU0.190504秒。输入域内成功返回的CE区间有证明；真正Rust point/owner来源绑定尚未执行，生产数值字段仍None。 |
 | policy90 | ddb85c8 完整 44 件原件；16 encoder、1,152 旧状态、1,156 新检查，四组逐位兼容最大差 0，四态有理概率及 14 顶点独立核对。没有训练或新 rollout，accepted=false。 |
 | HIA 有限控制 | TT run 50228551485 实际 2,304 native 与 2,304 fresh VM 一致；170 成员 ZIP、原资源与身份已闭合。不是高维张量、浮点生成或物理采样证明。 |
-| 当前HIA合同与新实际核 | 当前直出profile限定Linux x86-64整数/布尔/字节，未含F32/F64/tensor/GPU。三操作终值核的22例四臂均与手推相同，含每臂6项overflow；实际ELF独立SafeCore验证五义务为sat/4×unsat。object/ELF、5 SMT、measurements和完整349,629B成本账已取回核hash，canonical字节由自有输入规范化推得且hash匹配。baseline=candidate、净收益未证明；原canonical读取job仍unknown，不改写为已终止。 |
+| 当前HIA合同与新实际核 | 6cf6c13已发布实际22例四臂、object/ELF、5 SMT与完整成本账，64成员ZIP171,192B。整数终值核的正常与overflow均符合原语义；baseline=candidate、净收益未证明，旧canonical读取unknown保留。最终tiny参数的条件解析绑定给出四条风险质量行与Z=55/128，没有新增native执行或扩张为浮点/tensor/GPU能力。 |
 | Natural36 | 原 11 件/5,469,231 B 完整；独立复算 1,264 指标最大差 9.992e-16，另 14 输入比较在原门限内。无模型/RNG/训练重放；旧 1/7/25 独立全网格仍不可改称早停前缀。 |
 | 早期格式门 | 修复 Git 线程配置后 run 50254848491/attempt1 已成功实际调用 just fmt，完整 89,571 B/57 成员 ZIP 在 88f2a69。其源码是 29d14d2，不能替代新 e873 Rust 测试。 |
 | 根目标与风险状态 | 9cc4/487720完成固定根η、随机折扣与η变换证明及首次7/7精确检查。88e968f保存有限隐藏状态双滤波/DPP首跑：6组、134策略、16,402条完整原路径，128主策略在两种参考观测分布下与独立穷举一致。物理belief与风险mass必须分别保留；完整策略域限于非零风险和相同support、可行预算。 |
 | 训练误差与更新门 | c3955df给自归一化偏差、随机分母联合界、ESS反例和可行误差步。c967b4c首次实际完成4轮partition梯度训练、262,144条路径计数：1步接受、3步hold，Z由0.71875降至0.6250455421，距共享独立策略类最优0.625约4.55e−5。完整历史反馈类最优0.25未达到；固定PRNG不证明条件IID，非自然模型训练。 |
-| 序列缓存实现 | f6c3430发布6个Rust文件、473新增行与独审：外借Arc退休计费、跨清空epoch下界/精确generation、容量封闭以及调用原reader的新V4 wrapper。两个受影响crate尚待真实工程门，旧V3调用没有自动全迁移，owner/current-use仍外部。 |
+| 序列缓存实现 | f6c3430的6个Rust文件已由6da03ec接入固定源码、原workspace两crate工程门。run50304023397已唯一触发，13:52查询仍queued。退休Arc计费、epoch/generation fence及V4原reader wrapper已有源与独审；工程结果尚未返回，旧消费者/owner current-use/跨重启边界仍须接通。 |
+| 四媒体联合训练首跑 | 840c44f完整发布正常Colab首跑：16输入context×4有序输出模态对×4轮，共262,144路径；实际发送并接收text/PNG/WAV/AVI完整bytes，两共享参数3步接受、1步hold，最终ω=p=3/4、Z=55/128，达到预先固定两参数类最优。最优同模型static Z=29/64；扣固定反馈fee后的CE改善严格下界67/1856>0。完整科学ZIP274,385B与独立原件包307,416B，接收reader独立复核通过。是有限codec与随机生成模型的真实训练，不是自然语义foundation model。 |
 
 ## 当前最直接的理论与实现路线
 
 完整固定 payoff X=r+C(S') 先冻结，再使用有效独立校准样本，能直接接当前 count/N 接口，无需先估出高维总体 TV。连续无原子总体与有限经验表的原始 TV 恒为 1；hash 和 immutable target 不会解除数据依赖。已给 N=1,024、16,384 个状态的容量内反例，经验与总体 CE 误差始终大于 14/15。
 
-真实政策改善采用两份完整冻结策略的评价误差：只有根 critic 差的有效下界减去两份误差预算仍严格为正，才接受。严格受限经验数值包络的首次检查已完成；真实owner→joint窄终端adapter已经实现并静审，实际工程门排队；实际Rust point与参考区间身份仍待绑定；独立校准、总体范围、支持/continuation、节点覆盖和实际 actor 残差都须有自己的证据。
+真实政策改善采用两份完整冻结策略的评价误差：只有根 critic 差的有效下界减去两份误差预算仍严格为正，才接受。严格受限经验数值包络的首次检查已完成；真实owner→joint窄终端adapter已经实现，原workspace59项实际测试通过；实际Rust point与参考区间身份仍待绑定；独立校准、总体范围、支持/continuation、节点覆盖和实际 actor 残差都须有自己的证据。
 
 ## 保留的负结果
 
 teacher 候选 CE 0.5213081062，仍低于 static 0.5866760645；count-tail v5 改善区间 [−0.0023542241430545487, 0.0219752058802012493] 跨 0，均未接受。Natural36 的 7→25 步 cosine 平均增益仅约 0.000106585，sampled 约 0.000083978，第三 seed 为负。同输入重构保留 identity-copy 基线。
 
-四模态 encoder 的 EmbeddingGemma 2 元数据已核，但完整权重未下载、未执行、未适配固定 decoder。当前普通Colab没有已核完整模型snapshot输入入口；安装runner把32MiB max_artifact_bytes同时施加为child文件增长限制，1,488,915,288B完整权重不能直接在该child新建。没有改限额或分片绕过。固定模型四输入worker与生命周期控制器已有源候选，尚未实际执行；独立的无外部模型tiny合成四媒体门另行准备。HIA 高维 tensor/梯度/GPU 与真正自然多模态媒体输出仍开放。没有将有理整数控制核重命名为完整 HIA 神经模型。
+四模态 encoder 的 EmbeddingGemma 2 元数据已核，但完整权重未下载、未执行、未适配固定 decoder。当前普通Colab没有已核完整模型snapshot输入入口；安装runner把32MiB max_artifact_bytes同时施加为child文件增长限制，1,488,915,288B完整权重不能直接在该child新建。没有改限额或分片绕过。固定模型四输入worker与生命周期控制器已有源候选，尚未实际执行；独立的无外部模型tiny四媒体联合训练已完成并完整接收，有限机制通过；这不提供预训练模型输入或自然语义证据。HIA 高维 tensor/梯度/GPU 与真正自然多模态媒体输出仍开放。没有将有理整数控制核重命名为完整 HIA 神经模型。
 
 ## 云资源与原件
+
+新的tiny业务仅一次正常plan、execute、collect，实际计算成功、原件验证及release均确认。owner整体198.273秒；worker记录CPU54.849714秒、发布前wall55.092881秒、RSS109,805,568B。正常T4分配不表示使用了GPU；32MiB是文件增长限额，不是RAM额度。原owner的numerical gate字段未篡改；独立接收reader另给finite pass，记录见[tiny完整原件](continuation_20261217/tiny_multimodal_joint_20261218_v1/ACTUAL_RESULT_ZH.md)。
 
 旧 Colab 请求的 execute/manifest/terminal 三锚已恢复；原 CAS 只见两个日志。原 collection-only V3 明确返回 COLAB_FIXED_CLOUD_RUNTIME_NO_LONGER_EXISTS，19 件旧科学数据未取回，失败保留。
 

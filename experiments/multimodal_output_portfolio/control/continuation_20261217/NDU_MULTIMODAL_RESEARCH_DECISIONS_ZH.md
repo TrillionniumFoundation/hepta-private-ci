@@ -267,8 +267,8 @@ HIA 适合实现有清晰离散语义的动作 mask、预算账本、portfolio �
 | 项目 | 已有证据 | 还缺的决定性证据 |
 |---|---|---|
 | 共同控制状态 | encoder/历史充分性的条件证明 | 真实可达域充分性或可用近似误差界 |
-| 非线性备份 | JointAtom参考、正单调有限Python、joint/count-N与entropic Rust；新增12测试实际通过 | 新owner完整crate门、critic消费者、真实数值包络与自然校准 |
-| controller 训练 | 有限递归梯度与4轮partition更新真实首跑；明确共享独立策略类的差距 | 同模型实际critic、反馈控制与共享神经权重端到端收益 |
+| 非线性备份 | JointAtom参考、正单调有限Python、joint/count-N/owner entropic Rust；原workspace59测试全部通过 | critic完整消费者、真实数值包络与自然校准；fix/fmt后源未另测 |
+| controller 训练 | 有限递归梯度、4轮partition首跑；新增四媒体共同生成/反馈参数真实训练达到固定两参数类最优 | 自然encoder/critic/生成器共享神经权重端到端收益及更大策略类 |
 | 共享策略 | 原85四态障碍、90解析修复、1152零扩展与四态F64机制、零点有限步证明 | 实际费用、152参数生产接线、全状态训练及独立自然收益；旧v5比率仍跨1 |
 | 实际数值 | 有理HIA控制核与原生执行 | 浮点生成/采样误差到控制目标的总界 |
 | 自然输入 | Natural36 及共享前缀 V2 完整原件/独立复核；已有 FieldSession/FINISH | 自然请求/因果特征/费用与 online NDU 接线，独立质量及四模态媒体输出 |
@@ -283,7 +283,7 @@ HIA 适合实现有清晰离散语义的动作 mask、预算账本、portfolio �
 
 早期格式修复后的 run50254848491/attempt1 已实际通过，12 命令 exit 0，真实 just fmt 执行，完整 89,571 B/57 成员 ZIP 与全部 53 manifest 文件已在 88f2a69 归档。它绑定旧 29d14d2，不能覆盖新 e873 Rust 代码。Mac 两次新 Rust 门都未进入测试，V2 原 checkout 超时/cleanup EPERM 与后续 PID 只读观察见 [Mac 最终记录](mac_crate_gate/results_v2/)。
 
-旧[Actions工程门](joint_crate_actions_v1/)的run50272875469已真实编译并测试55项，54通过、旧loaded harness1失败；12新增joint/entropic全通过，完整ZIP在e8172dd。bc45090修正进程观测harness并包含新owner adapter；2cdf545唯一触发新的run50287439796，最近观察仍queued。其source与新增owner四测试须单独实际通过。以下段落保留历史资源与失败原貌。
+旧[Actions工程门](joint_crate_actions_v1/)的run50272875469已真实编译并测试55项，54通过、旧loaded harness1失败；12新增joint/entropic全通过，完整ZIP在e8172dd。bc45090修正进程观测harness并包含新owner adapter；2cdf545唯一触发的run50287439796现已完成59/59测试，4个owner和12个joint/entropic全部通过。完整332成员ZIP、独立复核及实际fix/fmt四文件已在890ffef发布；测试绑定fix之前的bc45090，后处理源未追加测试。以下段落保留历史资源与失败原貌。
 
 
 最新复核为2026-12-18 07:47 UTC：[正常资源查询原件](resource_recheck_20261218_0747/)显示Colab qiqian/T4已authenticated=true、ready=true、profile_binding_ready=true，active_runtime_count=0；资格仍不保证分配。Kaggle三个已配置账号仍HTTP_ERROR。两个查询实际exit0且日志完整，没有新云科学任务或账户轮换。下段05:42结果保留为当时选择desktop机制验收的历史依据，不能继续据此称Colab当前未认证。
@@ -321,7 +321,38 @@ HIA 适合实现有清晰离散语义的动作 mask、预算账本、portfolio �
 
 [main009f新审阅](main009f_encoder_pipeline_audit/MAIN009F_ENCODER_PIPELINE_REVIEW_ZH.md)新增12源全文、301978B、7813行。公开V3/V4投影及序列评分存在；source_bytes摘要不等于真实预训练encoder，scalar cell score也不等于四类decoder完成回执。7c2c37a是历史PR base，三读current main仍009f，本轮没有新增main差分。
 
-[f6c3430 V4 cache](sequence_cache_v4/CONTRACT_AND_TEST_PLAN_ZH.md)新增退休Arc计费与实例内epoch/generation fence，并调用原Reader；6Rust文件新增473行、6必要测试待真实两crate工程门。新wrapper没有自动迁移全部旧调用点，owner/current-use与跨重启恢复仍开放。
+[f6c3430 V4 cache](sequence_cache_v4/CONTRACT_AND_TEST_PLAN_ZH.md)新增退休Arc计费与实例内epoch/generation fence，并调用原Reader；6Rust文件新增473行、6必要测试已在6da03ec接入真实两crate工程门；唯一run50304023397于13:52仍queued。新wrapper没有自动迁移全部旧调用点，owner/current-use与跨重启恢复仍开放。
 
 当前普通Colab缺完整模型snapshot输入，child的32MiB文件增长限额不能新建1.49GB完整权重；没有拆权重或改profile。预训练encoder四输入worker和一次生命周期controller已有源候选，未实际执行。
-下一独立门采用正常Colab内小共享生成器及真实合成四媒体反馈，不需外部model/input refs。先固定law、两步预算、生成参数、反馈/static同成本对照；它不补写旧19件原件，也不把固定codec或固定分配叫作foundation model。
+该独立tiny门现已完成正常Colab执行、完整原件回收与独立数值复核，见下节。其业务身份与旧19件缺失原件严格分开。
+
+
+## 12. 2026-12-18 13:54 UTC：四媒体真实联合更新与工程结果
+
+### 12.1 两项共享参数确实由采样梯度更新
+
+[tiny实际报告](tiny_multimodal_joint_20261218_v1/ACTUAL_RESULT_ZH.md)和完整原件已在840c44f推送。固定16个四输入bit context及4个有序输出模态对，四轮每cell 1,024条路径，共262,144条；真实text、PNG、WAV、AVI bytes经发送、接收、hash与有限码字解析，第二输出命令使用第一输出实际接收的bit。固定码字不是预训练语义encoder，完整byte传输也不是网络吞吐实验。
+
+两项共享参数分别控制生成匹配率ω及反馈翻转率p；两次生成共享ω。R=1[Y1=T]+1[Y2≠Y1]，η=ln2，理想模型有
+Z=(1−ω/2)(1−(ωp+(1−ω)(1−p))/2)。
+直接用exp(−ηR)乘联合score估计Z梯度，实际可行更新同时扣固定梯度误差与曲率项；每轮先固定接受决定再做真值审计。初值ω=5/8,p=1/2，参数域ω∈[5/8,3/4],p∈[1/4,3/4]，四轮3接受、1hold，最终ω=p=3/4、Z=55/128。该域两偏导严格为负，所以这是所声明两参数类的全局最优；不外推为全神经权重或所有历史策略的全局最优。更大完整反馈类可得25/64，此差距保留。
+
+同一最终生成器的最优静态输出组合Z=29/64。扣固定逻辑反馈费κ=1/64后，CE改善严格下界67/1856>0；fee不是测得的端到端部署费用。正确联合law的Z=110/256，而错误输出边际乘积给119/256，会相对static116/256反转排序。这说明本例必须保留输出相关性，不否定正确的条件分解。
+
+各轮真实计数与理想Z分别保存，固定PRNG不被当作IID证明。接受门的概率解释明确依赖所声明条件独立模型；实际四轮误差事件均真，不等于一般自然任务的置信保证。
+
+### 12.2 完整接收、实际资源与HIA可组合范围
+
+唯一正常Colab execute与collect均成功，完整274,385B science ZIP、worker receipt、stdout/stderr按原manifest核回并确认release。独立reader逐件解析13ZIP成员、8媒体、64×8×4计数、参数链及接受margin，finite gate通过；原owner的数值字段未改写。完整307,416B原件包另含运输失败/恢复原文、接收程序、原源与独审，不重跑科学。
+
+worker实际CPU54.849714秒、发布前wall55.092880809秒、RSS109,805,568B；owner全流程198.272983229秒。T4分配不证明GPU执行，正常32MiB为文件增长限制。原两组各19件缺失科学文件仍不完整。
+
+最终ω=p=3/4为dyadic，固定诱导核可将第一步风险质量表示为(9,15)/64与(10,6)/64（T=0）；现有HIA checked-add终值核对应33/128与22/128，合计55/128。T=1两行交换对称相同。核选择位是bool(Y1)，并非采样策略硬币B；B吸收入此固定诱导核。详细[条件绑定](tiny_multimodal_joint_20261218_v1/final_policy_to_hia/FINAL_POLICY_TO_HIA_ZH.md)是解析组合，没有新增native/filter/CE/log执行。中间非dyadic训练参数与fee因子2^(1/64)仍在该核外。
+
+### 12.3 当前生产工程
+
+run50287439796绑定bc45090，已在原workspace实际完成just test→just fix -p→just fmt：59测试全部通过，含4个新owner与12个joint/entropic测试。原1,466,256B/332成员ZIP及35项独立复核在890ffef；4个实际fix/fmt后文件已按原preimage应用。其中1处Clippy改为同语义match guard，其余为格式；测试绑定fix/fmt之前的源，后处理源未额外重测。
+
+6da03ec的缓存门固定f6c3430，真实原workspace同时测试infer-core与infer-worker-host；run50304023397已排队，结果未到不写通过。后续接线优先补controlled owner-fit的真实步骤/时间/工作内存口径，再将CellUpdate请求的dataset/frontier/generation/credit/mask与实际产物绑定，保留原owner与DENY_ALL权限。
+
+完整预训练模型仍需正常provider的只读输入能力、固定15资产真实字节与生命周期，再进入实际encoder/decoder适配及自然任务。新的资产观察器仅核原输入，不授予provider权限，不修改profile或现有资源限制。
