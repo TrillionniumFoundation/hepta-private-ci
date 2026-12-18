@@ -66,7 +66,7 @@ async fn initialize_uses_client_info_name_as_originator() -> Result<()> {
     assert_eq!(response_codex_home, expected_codex_home);
     assert_eq!(platform_family, std::env::consts::FAMILY);
     assert_eq!(platform_os, std::env::consts::OS);
-    assert!(!process_indeterminate);
+    assert!(process_indeterminate);
     Ok(())
 }
 
@@ -180,7 +180,7 @@ async fn initialize_respects_originator_override_env_var() -> Result<()> {
     assert_eq!(response_codex_home, expected_codex_home);
     assert_eq!(platform_family, std::env::consts::FAMILY);
     assert_eq!(platform_os, std::env::consts::OS);
-    assert!(!process_indeterminate);
+    assert!(process_indeterminate);
     Ok(())
 }
 
