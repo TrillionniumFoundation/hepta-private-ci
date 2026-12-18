@@ -1,0 +1,36 @@
+# Phase15 e224：独立新恢复的静态前置准备（不可派发）
+## 已有原证据
+原job1a28b2b59b1-774e-6687正常终态failed/exit2，完整durable stdout204693B、stderr0、未outertimeout；原status Git6d047a396a0e5917904fbfd1cb50dd877bcf5d25。
+当前作者只收到完整receipt的部分同version字节；中间页持续正常SSH deadline，绝不宣称完整receipt已收或只有一个失败。
+已另通过正常read_multiple完整读到e224 canonical与其四part record，五原件size/SHA/Git全部核，raw1bbbeba6b81c55fa7e7bb1361a7c4cae54209450。
+e224 canonical写0、SUBRANGES_INCOMPLETE、没有retained_path；e224_p1是RemoteDisconnected且responses=[]、read/written0，其他三part各完整2MiB。
+这些事实不等于完整phase其它块已接受，不能据部分receipt填全体完成或失败数。
+## 真正可审的候选功能
+源码实现一次全新e224 canonical恢复：四个固定2MiB新Range，总新HTTP body8MiB，新parts+canonical16MiB。
+同一原URL/强ETag/Last-Modified/完整total，206/Length/Range/identity和完整盘hash规则逐字沿此前已审恢复producer。
+不读取、不复制旧三个完整part payload；旧6MiB只保留为已完成但此次未复用的真实成本。
+旧失败part没有payload，旧canonical没有实际retained路径；回执明确null，不捏造未存在partial路径或额外partial字节。
+新输出recovery_epic15_01只create-only，旧fragmented_phase_15_v1与全部原records不改，不重放原请求。
+源码类型仍epic-subrange-recovery.v1，但original_failed_receipt明确来自fragmented-phase.v1；下游必须显式支持，不能冒充原成功。
+## 派发前的完整事实门
+当前binding.failed_receipt SHA/Git为null，PROCESS关键stdin/SHA为REQUIRES，明确不可派发。
+ROOT完整接收原204693B后才将真实SHA/Git填入binding，确认正常status与所有正文来源，再独立冻结最终binding SHA。
+源码将读取实际原receipt完整body，必须与ROOT外层固定binding的bytes/SHA/Git逐项相等。
+原normal status逐原字固定Git；status stdout seen/stored须等body204693，stderr0，完整durable/terminal条件不减。
+固定原job、phase15、source630996、plan/prefix身份、16原canonical和62原part排列须完整相等。
+源码还要求完整receipt显示仅e224 canonical和仅e224_p1失败、其它完成表完全吻合；如还有任何未见失败，必须在所有GET之前拒绝。
+这项检查是候选的未来前提，不是当前作者对未收正文的事实断言。额外失败须新明确方案，不能忽略或改正文。
+五份已实际收到的原record另有硬编码bytes/SHA/Git，现场须全部再读且与receipt内row原字一致。
+对p1要求原RemoteDisconnected/0B/no response；对三旧完整part只验元数据，不读取其payload，也不宣称接收端已重hash payload。
+## 原预算与生命周期
+正常900s/1GiB/CPU100/nice5、内部840检查点、20s socket、两网络线程保持。
+四请求各至多一次，无HEAD/自动retry/Range降级/替换镜像/代理设置/自动后继stage。
+原累计磁盘检查仅把本次额外storage明确改16MiB，保全原计划剩余全量预算；不声明预留或降低最终完整视频需求。
+所有新part完整盘SHA/MD5/Git、fsync和canonical独立全盘核保持；仍等待最终全视频publisher MD5与完整SHA。
+Nsave总metadata1MiB/最终receipt262144不改；读取原receipt的cap使用既有256KiB类，明确容纳真实204693B而非截断。
+七科学/model/encoder/assembly接受标志均保持false；只有这一个新传输步骤，不能称自然训练已完成。
+## 代码与历史保全
+候选由此前6a3f全文精确24处替换；need/failure/encode/frozen_producer/transfer_part/assemble_extent六函数原字不变。
+保留完整旧source和exactdelta。五新metadata原件复制到独立目录，其body不由重新序列化的stat整数替代。
+源码没有AST/import/候选执行/HTTP/H调用；正常H只读收件是另一条已授权实际记录。
+尚无完整原receipt、静态peer、真实资源/正常H启动或新结果；当前所有准入false。

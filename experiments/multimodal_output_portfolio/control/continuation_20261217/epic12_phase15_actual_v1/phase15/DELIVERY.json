@@ -1,0 +1,141 @@
+{
+  "schema": "hepta.fragmented15.complete-receipt-reception.v1",
+  "prior_partial_delivery": "00067d84f45fdcf79ee7f7d46e45240d93179903",
+  "prior_partial_original_unchanged": true,
+  "job_id": "1a28b2b59b1-774e-6687",
+  "normal_status_git": "6d047a396a0e5917904fbfd1cb50dd877bcf5d25",
+  "state": "failed",
+  "exit_code": 2,
+  "normal_stdout_bytes": 204693,
+  "normal_stderr_bytes": 0,
+  "receipt": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-input-extents-20261218-v1/fragmented_phase_15_v1/receipt.json",
+    "version": "2050:57082747:204693:1797631423795287744:1797631423799540330",
+    "bytes": 204693,
+    "sha256": "77ea9f9a6d5bddb191558b27c54c39a12d1fb14a8a46c59698123541f438eec6",
+    "git_blob": "21b0371f7d991d7a0499868dcfc412d3fa37b6d2",
+    "source": "normal same-version binary_read; no independent process stdout reread",
+    "complete_at_receiver": true
+  },
+  "chunks": [
+    {
+      "offset": 0,
+      "next_offset": 65535,
+      "raw_git": "035d56a3cd47e0cbcbae09cebe715edba4025c13"
+    },
+    {
+      "offset": 65535,
+      "next_offset": 81919,
+      "raw_git": "e357af51de229dd030e0b1e1f5ab6f617b57482e"
+    },
+    {
+      "offset": 81919,
+      "next_offset": 98303,
+      "raw_git": "d25d6c21f77b60ee73c54eacd80516e1c2e227ff"
+    },
+    {
+      "offset": 98303,
+      "next_offset": 163838,
+      "raw_git": "5fc2f781a5158fdf046a4851401551a49e3d9c12"
+    },
+    {
+      "offset": 163838,
+      "next_offset": 204693,
+      "raw_git": "55bef8da036235353e5f5231536123800dd91d6f"
+    }
+  ],
+  "exact_original_bytes_preserved": true,
+  "complete_git_readback_equal": true,
+  "registered_prior_error_count": 12,
+  "new_read_error": {
+    "range": [
+      65535,
+      81919
+    ],
+    "raw_git": "2ae6c1c3bf4224d1c98ef32a91d6d7934267ee71",
+    "history_preserved": true
+  },
+  "full_receipt_checked_rows": {
+    "canonical_count": 16,
+    "part_count": 62,
+    "canonical_failures": [
+      "e224"
+    ],
+    "part_failures": [
+      "e224_p1"
+    ],
+    "successful_canonical_count": 15,
+    "successful_part_count": 61,
+    "strict_single_failure_condition_verified": true
+  },
+  "checks": {
+    "git_blob": "f5170731c37978464d7e0409fdcaf7621928c4ef",
+    "bytes": 19311,
+    "sha256": "95413d28dd1df1f033d77a7f5246d8ff699c6a0750d3d5e5d6d2a7b3ff02d497"
+  },
+  "actual_cost_fields": {
+    "wall_seconds": 215.52242097072303,
+    "cpu_seconds": 10.782402,
+    "requested_body_bytes": 129338225,
+    "written_network_payload_bytes": 127241073,
+    "new_payload_storage_bytes_declaration": 258676450,
+    "declared_storage_is_not_actual_disk_sum": true
+  },
+  "separately_received_five_originals": [
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-input-extents-20261218-v1/fragmented_phase_15_v1/extent_records/e224.json",
+      "git_blob": "f7385eaec2aef0a3a9c104f1a54f318e1979be11"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-input-extents-20261218-v1/fragmented_phase_15_v1/part_records/e224_p0.json",
+      "git_blob": "80f5f1426a572da800882f8029c37f02045e4294"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-input-extents-20261218-v1/fragmented_phase_15_v1/part_records/e224_p1.json",
+      "git_blob": "0febfef72248b31095e4640b8d5ef3fa4b4c6010"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-input-extents-20261218-v1/fragmented_phase_15_v1/part_records/e224_p2.json",
+      "git_blob": "bc63088a41b5a41b25d9c7c064fc94f51a5eb556"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-input-extents-20261218-v1/fragmented_phase_15_v1/part_records/e224_p3.json",
+      "git_blob": "5e648a2cd2666e29aff92be2827a889306dad52a"
+    }
+  ],
+  "separately_received_record_bytes": 7134,
+  "other_record_bodies_not_independently_received": true,
+  "old_parent_payload_bytes_read": 0,
+  "proposed_new_recovery": {
+    "source_git": "bc8b79af30fd5d7dabfb4dfc3235d10939535b02",
+    "binding": {
+      "git_blob": "031124662c5fc3b19addb71e5f651d7f5871a269",
+      "bytes": 3734,
+      "sha256": "bcc76ee1945d3eaeead9c9c5eb49f60a3660bac73fc2271fafd68195316d49be"
+    },
+    "process": {
+      "git_blob": "789d1c7f40675b4fab2ecead67ceb1364534e026",
+      "bytes": 4935,
+      "sha256": "89f46e9650da5322b8fe40f6e53ad004b26c1a825986b5dabd35ebde21f35443"
+    },
+    "peer": "f52ab57559bc047cec5aafa865d39aedfea523c6",
+    "new_body_bytes": 8388608,
+    "new_payload_storage_bytes": 16777216,
+    "source_or_resources_changed": false,
+    "root_review_and_normal_start_required": true,
+    "started": false
+  },
+  "source_chain_unchanged": {
+    "assembler": "595653c7f9901158a4c2d4b2e1a9861194332aed",
+    "P": "4d09cbe88ceafa82b23d20ff78755049c9f97438",
+    "closure": "40144995b276329238c508abcc85189930b0e066",
+    "shim": "de8fd12f40e1d8adea7b2f99c65c700aa5526ff4"
+  },
+  "recovery_complete": false,
+  "all_epic16_assembled": false,
+  "natural_bank_or_training_accepted": false,
+  "H_mutation": false,
+  "Git_ref_mutation": false,
+  "candidate_execution": false,
+  "five_originals_raw_H_git": "1bbbeba6b81c55fa7e7bb1361a7c4cae54209450"
+}
