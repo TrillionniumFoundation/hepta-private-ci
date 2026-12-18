@@ -192,10 +192,41 @@ def serialized(case):
     return bytes(out)
 
 
+def select_library(args, source, report):
+    if args.library_dir is None:
+        report['library_mode'] = 'standalone-unadmitted'
+        report['entry_symbol'] = 'f0'
+        return args.library.resolve(strict=True), 'f0'
+    require(args.build_profile == 'current-locked', 'leaf requires the exact current build profile')
+    from test_network_host_abi import native_inputs
+    directory = args.library_dir.resolve(strict=True)
+    native_inputs(directory / 'network_host.so', source.parent / 'network_host.hepta',
+                  args.build_profile, report)
+    build = json.loads((directory / 'build.json').read_bytes())
+    component = build['modules']['cognitive_revalidation']
+    link = component['codex_link_abi']
+    symbol = 'codex_hia_cognitive_revalidation'
+    require(component['source_sha256'] == sha(source.read_bytes()),
+            'revalidation source differs from the admitted build')
+    require(link['symbol'] == symbol and link['defined_symbols'] == [symbol]
+            and link['undefined_symbols'] == [] and link['library'] == 'lib' + symbol + '.so',
+            'revalidation namespaced entry differs from the admitted build')
+    library = directory / ('lib' + symbol + '.so')
+    require(link['library_sha256'] == sha(library.read_bytes()),
+            'revalidation library differs from the admitted build')
+    report['library_mode'] = 'current-locked-namespaced'
+    report['entry_symbol'] = symbol
+    report['requested_build_profile'] = args.build_profile
+    report['current_build_admission_passed'] = True
+    report['production_admission'] = True
+    report['scope'] = 'Pure leaf with the complete current native build admitted; original transaction and full owner gates remain required.'
+    return library, symbol
+
+
 class Probe:
-    def __init__(self, library):
+    def __init__(self, library, symbol='f0'):
         self.library = ctypes.CDLL(str(library))
-        self.function = self.library.f0
+        self.function = getattr(self.library, symbol)
         self.function.argtypes = [ctypes.c_void_p, ctypes.c_uint64] * 3
         self.function.restype = ctypes.c_uint64
         self.calls = 0
@@ -239,7 +270,8 @@ def run(args):
               'skipped': 0, 'failed': 0, 'scope': 'Standalone pure leaf; original transaction and full owner gates remain required.'}
     try:
         source = Path(__file__).resolve().parents[1] / 'cognitive_revalidation.hepta'
-        bound = {str(p): sha(p.read_bytes()) for p in (source, args.library, Path(__file__).resolve())}
+        library, symbol = select_library(args, source, report)
+        bound = {str(p): sha(p.read_bytes()) for p in (source, library, Path(__file__).resolve())}
         binary = build_original(work / 'oracle', report)
         corpus = list(cases())
         raw = words(len(corpus)) + b''.join(serialized(case) for _, case, _ in corpus)
@@ -252,7 +284,7 @@ def run(args):
         report['original_input_sha256'] = sha(raw)
         report['original_output_sha256'] = sha(result.stdout)
         report['logical_input_bytes'] = len(raw)
-        probe = Probe(args.library)
+        probe = Probe(library, symbol)
         coverage = []
         for (label, case, anchor), answer in zip(corpus, expected, strict=True):
             if anchor is not None: require(anchor == answer, 'independent original semantic anchor differs: ' + label)
@@ -312,7 +344,7 @@ def run(args):
                 final = struct.unpack_from('<Q', raw_frame, 8)[0] == 5
                 probe.call(raw_frame, states[i], processed=processed, status=(0 if i == 0 else 7) if final else 0)
         def simultaneous(case, answer):
-            local = Probe(args.library); state = bytearray(WORKSPACE)
+            local = Probe(library, symbol); state = bytearray(WORKSPACE)
             for raw_frame, processed in frames(case):
                 local.call(raw_frame, state, processed=processed,
                            status=answer if struct.unpack_from('<Q', raw_frame, 8)[0] == 5 else 0)
@@ -325,6 +357,10 @@ def run(args):
         report['native_calls'] = probe.calls + report['concurrent_native_calls']
         report['source_and_library'] = bound
         require(all(sha(Path(p).read_bytes()) == digest for p, digest in bound.items()), 'source or ELF changed during differential')
+        if args.library_dir is not None:
+            from test_network_host_abi import recheck_inputs
+            require(recheck_inputs(report), 'native build inputs changed during ABI qualification')
+            report['native_inputs_unchanged'] = True
         report['passed'] = True
     except BaseException:
         report['failed'] += 1
@@ -334,8 +370,17 @@ def run(args):
     return 0 if report['passed'] else 1
 
 
-if __name__ == '__main__':
+def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--library', required=True, type=Path)
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument('--library', type=Path,
+                       help='Standalone f0 differential; no complete build admission.')
+    group.add_argument('--library-dir', type=Path,
+                       help='Complete current native build, using the exact namespaced module.')
+    parser.add_argument('--build-profile', default='current-locked', choices=('current-locked',))
     parser.add_argument('--report', required=True, type=Path)
-    raise SystemExit(run(parser.parse_args()))
+    return parser.parse_args(argv)
+
+
+if __name__ == '__main__':
+    raise SystemExit(run(parse_args()))

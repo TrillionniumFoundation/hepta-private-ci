@@ -181,9 +181,16 @@ fn revalidate_with(
         (128, u64::from(binding.kg_projection_generation.is_some())),
         (
             136,
-            explanation.kg_projection_generation.map_or(0, |v| v.get()),
+            explanation
+                .kg_projection_generation
+                .map_or(0, super::super::cognitive_model::ProjectionGeneration::get),
         ),
-        (144, binding.kg_projection_generation.map_or(0, |v| v.get())),
+        (
+            144,
+            binding
+                .kg_projection_generation
+                .map_or(0, super::super::cognitive_model::ProjectionGeneration::get),
+        ),
         (
             152,
             u64::from(explanation.kg_projection_generation_sha256.is_some()),
