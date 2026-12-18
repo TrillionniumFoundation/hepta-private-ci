@@ -138,9 +138,14 @@
           "path": "codex-rs/hepta-agentd/tests/support/native_retrieval_candidate_loop_tests.rs",
           "kind": "retained_physical_output_to_candidate_source_obligation",
           "command": "just test --locked -p codex-hepta-agentd --test native_retrieval_terminal_capture_durable"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/tests/support/native_evaluated_retrieval_candidate_loop_tests.rs",
+          "kind": "public_evaluated_ranker_physical_path_source_obligation",
+          "command": "just test --locked -p codex-hepta-agentd --test native_retrieval_terminal_capture_durable"
         }
       ],
-      "sourceSemantics": "Reads the existing inference.control V2 capture journal, validates the configured policy and full original Decision binding, and reconstructs the original signed Observer relation. The existing HistoricalDecision and HistoricalOutcome queries share one deadline, require the original learning owner and acknowledged witness, and compare complete evidence and predecessor. The result retains the original append sequence, event and chain with the current verified witness frontier, which may advance after later acknowledged appends; it calls no provider, Observer, append, publication or replacement writer. Current retrieval-owner and Memory permission are still checked by the existing FreezeRetrieval and TrainRetrievalBound consumers. This is temporary Rust host composition, without production activation or HIA host replacement."
+      "sourceSemantics": "Reads the existing inference.control V2 capture journal, validates the configured policy and full original Decision binding, and reconstructs the original signed Observer relation. The existing HistoricalDecision and HistoricalOutcome queries share one deadline, require the original learning owner and acknowledged witness, and compare complete evidence and predecessor. The result retains the original append sequence, event and chain with the current verified witness frontier, which may advance after later acknowledged appends; it calls no provider, Observer, append, publication or replacement writer. Current retrieval-owner and Memory permission are still checked by the existing FreezeRetrieval and TrainRetrievalBound consumers. This is temporary Rust host composition, without production activation or HIA host replacement. The additional publicly evaluated ranker fixture binds both independent evaluation windows and public load_evaluated selection to the exact encoded payload, reverses two real admitted Memory candidates in actual provider input, and follows physical output through original acknowledged learning, cold journal reads and a next candidate. Complete exact-source default/native execution remains required."
     }
   ],
   "repositoryControlledGaps": [

@@ -5,6 +5,7 @@ use std::sync::Arc;
 use std::sync::atomic::Ordering;
 use std::time::Duration;
 
+use codex_hepta_agentd::SharedTerminalCandidateV1;
 use codex_hepta_agentd::SharedTerminalRuntimeRecoveryV1;
 use codex_hepta_agentd::decode_native_retrieval_terminal_capture_payload_v2;
 use codex_hepta_agentd::native_retrieval_terminal_capture_payload_v2;
@@ -36,6 +37,20 @@ mod response;
 
 #[path = "support/native_retrieval_candidate_loop_tests.rs"]
 mod candidate_loop;
+
+#[path = "support/native_evaluated_retrieval_candidate_loop_tests.rs"]
+mod evaluated_candidate_loop;
+
+#[path = "support/native_capture_evaluated_ranker.rs"]
+mod evaluated_ranker;
+
+fn now_pair() -> TestResult<(u64, u64)> {
+    let elapsed = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)?;
+    Ok((
+        u64::try_from(elapsed.as_millis())?,
+        u64::try_from(elapsed.as_micros())?,
+    ))
+}
 
 fn ledger_bytes(host: &host::DriverHost) -> TestResult<Vec<Vec<u8>>> {
     [

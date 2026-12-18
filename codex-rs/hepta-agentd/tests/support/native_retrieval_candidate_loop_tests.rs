@@ -49,7 +49,7 @@ const EXPECTED_OUTPUT: &str = "physical durable-capture qualification";
 const JOURNAL_CAPACITY: usize = 8;
 const CANDIDATE_GENERATION: u64 = 1;
 
-fn artifact_bytes(root: &Path) -> TestResult<BTreeMap<String, Vec<u8>>> {
+pub(super) fn artifact_bytes(root: &Path) -> TestResult<BTreeMap<String, Vec<u8>>> {
     fn collect(base: &Path, path: &Path, files: &mut BTreeMap<String, Vec<u8>>) -> TestResult<()> {
         for entry in std::fs::read_dir(path)? {
             let entry = entry?;
@@ -76,7 +76,7 @@ fn artifact_bytes(root: &Path) -> TestResult<BTreeMap<String, Vec<u8>>> {
     Ok(files)
 }
 
-async fn freeze_request(
+pub(super) async fn freeze_request(
     host: &host::DriverHost,
     relations: Vec<SharedRetrievalOutcomeRelationV1>,
 ) -> TestResult<Request> {
@@ -98,7 +98,7 @@ async fn freeze_request(
     })
 }
 
-async fn train_request(
+pub(super) async fn train_request(
     host: &host::DriverHost,
     dataset: Box<SharedRetrievalDatasetV1>,
 ) -> TestResult<Request> {

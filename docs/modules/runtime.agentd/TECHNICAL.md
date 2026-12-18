@@ -527,3 +527,9 @@ calls. Typed boundary cases live in
 consumer cases remain in `cognitive_ranker_tests.rs`. Current locked aggregate
 builds and the complete Agentd consumers under both feature configurations are
 the admission gates for each integrated source tree.
+
+### Publicly evaluated learned ranking in the physical path
+
+The additional `evaluated_candidate_loop::publicly_evaluated_ranker_reaches_context_output_learning_and_next_candidate` case loads its initial model through the public evaluated-ranker API. Both independent evaluation windows and the selected artifact bind the exact encoded payload digest. The existing Fleet transition owner allocates the matching host generation before any physical request. Two admitted Memory candidates then reach the real provider request in learned order; complete ranker counters distinguish application from abstention.
+
+The same case follows the two original physical requests through acknowledged learning, a cold read of the existing journal, FreezeRetrieval and TrainRetrievalBound. It compares complete owner records and the original selected-artifact files after the read-only steps, and checks one provider/Observer invocation per request. The pre-existing product-loop case remains intact. This source obligation requires the final integrated default and native consumer gates; it does not enable a model or transfer writer authority.

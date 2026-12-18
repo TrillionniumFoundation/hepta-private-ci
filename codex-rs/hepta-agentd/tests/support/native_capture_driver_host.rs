@@ -33,6 +33,15 @@ use crate::owners::{self};
 #[path = "native_capture_retrieval_profile.rs"]
 mod retrieval_profile;
 
+pub(super) struct PreparedRanker {
+    pub ranker: Arc<PinnedCognitiveRanker>,
+    pub expected_order: Vec<CognitiveContextItem>,
+    pub payload_digest: codex_hepta_types::Digest32,
+}
+
+pub(super) type EvaluatedRankerFactory =
+    fn(&Path, AgentId, u64, &[CognitiveContextItem]) -> TestResult<PreparedRanker>;
+
 pub(super) struct DriverHost {
     pub root: tempfile::TempDir,
     pub identity: AgentdIdentity,
@@ -44,6 +53,10 @@ pub(super) struct DriverHost {
     pub original: NativeTerminalDecisionV1,
     pub intelligence: NativeIntelligenceRunBinding,
     pub driver: AppServerModelDriver,
+    pub evaluated_ranker: Option<Arc<PinnedCognitiveRanker>>,
+    pub learned_context_order: Vec<CognitiveContextItem>,
+    pub initial_recall_order: Vec<CognitiveContextItem>,
+    pub ranker_payload_digest: Option<codex_hepta_types::Digest32>,
     registry: FleetRegistry,
     retrieval_enabled: bool,
     runtime: tokio::task::JoinHandle<Result<(), AgentdError>>,
@@ -52,14 +65,25 @@ pub(super) struct DriverHost {
 
 impl DriverHost {
     pub async fn start(base_url: &str) -> TestResult<Self> {
-        Self::start_profile(base_url, false).await
+        Self::start_profile(base_url, false, None).await
     }
 
     pub async fn start_with_retrieval(base_url: &str) -> TestResult<Self> {
-        Self::start_profile(base_url, true).await
+        Self::start_profile(base_url, true, None).await
     }
 
-    async fn start_profile(base_url: &str, retrieval_enabled: bool) -> TestResult<Self> {
+    pub async fn start_with_evaluated_ranker(
+        base_url: &str,
+        factory: EvaluatedRankerFactory,
+    ) -> TestResult<Self> {
+        Self::start_profile(base_url, true, Some(factory)).await
+    }
+
+    async fn start_profile(
+        base_url: &str,
+        retrieval_enabled: bool,
+        evaluated: Option<EvaluatedRankerFactory>,
+    ) -> TestResult<Self> {
         // The Observer requires protected socket ancestry even under a
         // group-writable umask.
         let mut fixture = tempfile::Builder::new();
@@ -129,10 +153,20 @@ impl DriverHost {
             ResourceBudget::local_default(),
         )?)?;
         registry.compare_and_transition(&agent, 0, AgentLifecycle::Starting)?;
+        // A cancelled pre-launch preparation has no provider or daemon effects.
+        // Use only the original Fleet transition owner to allocate the next
+        // legal process incarnation required by independent model selection.
+        let body_generation = if evaluated.is_some() {
+            registry.compare_and_transition(&agent, 1, AgentLifecycle::Stopped)?;
+            registry.compare_and_transition(&agent, 2, AgentLifecycle::Starting)?;
+            3
+        } else {
+            1
+        };
         let config = AgentdConfig::load(
             fleet_path,
             agent.clone(),
-            1,
+            body_generation,
             record.layout.home_root().to_path_buf(),
             record.layout.run_root().to_path_buf(),
             record.layout.home_root().to_path_buf(),
@@ -149,7 +183,7 @@ impl DriverHost {
         let signing = Arc::new(signing);
         let policy_host = Arc::new(AgentdIntuitionPolicyHostV1::new_product(
             agent.clone(),
-            1,
+            body_generation,
             Arc::clone(&signing.verifier),
             AgentdIntuitionPolicyPinsV2 {
                 policy_profile_digest: digest("native-policy-profile"),
@@ -188,7 +222,7 @@ impl DriverHost {
         )?;
         let (bootstrap, handle) = SharedTerminalRuntimeBootstrapV1::new(
             agent.clone(),
-            1,
+            body_generation,
             replay,
             learning,
             owners::artifact_owner(&canonical.join("artifacts"), now)?,
@@ -197,9 +231,33 @@ impl DriverHost {
         let config = config
             .with_intuition_policy_host(policy_host)?
             .with_shared_terminal_runtime(bootstrap)?;
+        let mut evaluated_ranker = None;
+        let mut learned_context_order = Vec::new();
+        let mut initial_recall_order = Vec::new();
+        let mut ranker_payload_digest = None;
         let config = if retrieval_enabled {
             let seed = CognitiveStore::open(&record.layout).await?;
-            let (current, retrieval) = retrieval_profile::enroll(&seed, &canonical, now).await?;
+            let (current, retrieval, items) = if evaluated.is_some() {
+                retrieval_profile::enroll_ranked(&seed, &canonical, now, body_generation).await?
+            } else {
+                let (current, retrieval) =
+                    retrieval_profile::enroll(&seed, &canonical, now).await?;
+                (current, retrieval, Vec::new())
+            };
+            let mut config = config;
+            if let Some(factory) = evaluated {
+                let selected = factory(
+                    &canonical.join("evaluated-ranker"),
+                    agent.clone(),
+                    body_generation,
+                    &items,
+                )?;
+                ranker_payload_digest = Some(selected.payload_digest);
+                initial_recall_order = items;
+                learned_context_order = selected.expected_order;
+                evaluated_ranker = Some(Arc::clone(&selected.ranker));
+                config = config.with_cognitive_ranker(selected.ranker)?;
+            }
             // The real daemon owns this CognitiveStore after startup.
             drop(seed);
             config
@@ -240,7 +298,11 @@ impl DriverHost {
                 ..Arg0DispatchPaths::default()
             },
         ));
-        let client = AgentdClient::new(identity.control_socket.clone(), agent.clone(), 1)?;
+        let client = AgentdClient::new(
+            identity.control_socket.clone(),
+            agent.clone(),
+            body_generation,
+        )?;
         let mut promoted = false;
         let mut last_health = None;
         let mut last_health_error = None;
@@ -258,7 +320,7 @@ impl DriverHost {
                         last_health = Some(health.clone());
                         last_health_error = None;
                         if health.promotion_ready && !promoted {
-                            registry.compare_and_transition(&agent, 1, AgentLifecycle::Running)?;
+                            registry.compare_and_transition(&agent, body_generation, AgentLifecycle::Running)?;
                             promoted = true;
                         }
                         if health.ready {
@@ -285,7 +347,7 @@ impl DriverHost {
         let driver = AppServerModelDriver::new(NativeWorkerConfig {
             agentd_socket: identity.control_socket.clone(),
             agent_id: agent,
-            generation: 1,
+            generation: body_generation,
             model: "mock-model".into(),
             timeout: Duration::from_secs(20),
         })?
@@ -310,6 +372,10 @@ impl DriverHost {
             original,
             intelligence,
             driver,
+            evaluated_ranker,
+            learned_context_order,
+            initial_recall_order,
+            ranker_payload_digest,
             registry,
             retrieval_enabled,
             runtime,
@@ -449,7 +515,7 @@ async fn admit(
     let client = AgentdClient::new(
         identity.control_socket.clone(),
         identity.agent_id.clone(),
-        1,
+        identity.spawn_generation,
     )?;
     let admitted = client.run_start(run.clone()).await?;
     let attached = client
