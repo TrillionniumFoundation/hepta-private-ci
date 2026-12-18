@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.theta-census-original-copier-adapter.source-preparation.v3",
+  "state": "SOURCE_DRAFT_RETAINED_NOT_EXECUTED",
+  "ready_for_static_review": true,
+  "ready_for_execution": false,
+  "source": {
+    "path": "writer_terminal_census.py",
+    "bytes": 58550,
+    "sha256": "df55511648949cf69dd1246639e4abf725b0ba59808765dad3422d73cc3202ea",
+    "git_blob": "8ed58e38645502c2ee0d678b8967cf46899851e6"
+  },
+  "prior_source": {
+    "path": "prior_v2/writer_terminal_census.py",
+    "bytes": 46043,
+    "sha256": "3b5346ae3d472bb07fae95543ceab2cffd53e2c402713793ac31ecfd2b5bd0ad",
+    "git_blob": "4d71d1484d1c9b1c50dee61b1bdb0339b77a1178"
+  },
+  "read_original_evidence_commit": "238b9eecbfe4ecdd44d8fe8db19ea9387c0c9ad4",
+  "source_changes": "Only three unique insertions; prior v2 source and generic unqualified rule retained.",
+  "fully_readback_new_source_and_auxiliary_blobs": true,
+  "performed": {
+    "Git_source_and_metadata_reads": true,
+    "pure_JS_SHA_and_original_JSON_comparisons": true,
+    "source_base64_decode_for_static_read": true,
+    "Python_compile_or_AST": false,
+    "census": false,
+    "receiver": false,
+    "verifier": false,
+    "remote_device_call": false,
+    "model": false,
+    "optimizer": false,
+    "DP": false
+  },
+  "remaining_before_possible_execution": [
+    "Final Python AST on exact source bytes",
+    "Independent delta review",
+    "Complete real outer writer/request inventory with exact restored local paths",
+    "Separate execution authorization and resource envelope"
+  ],
+  "inventory_template_frozen": false,
+  "manual_admission": false,
+  "unchanged_limits": {
+    "CPU_seconds_hard": 15,
+    "AS_bytes": 268435456,
+    "Python_alarm_seconds": 30,
+    "metadata_files": 20000,
+    "metadata_total_bytes": 134217728,
+    "report_bytes": 8388608
+  },
+  "storage": "Immutable Git blobs in the existing project; no repository reference mutation by this agent. No duplicate Library upload."
+}

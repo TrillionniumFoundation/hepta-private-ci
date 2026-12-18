@@ -1,0 +1,92 @@
+{
+  "schema": "hepta.theta-census-provider-adapter-source-manifest.v3",
+  "state": "STATIC_PEER_REVIEWED_SOURCE_ONLY_NOT_EXECUTED",
+  "content_files": [
+    {
+      "path": "writer_terminal_census.py",
+      "bytes": 58550,
+      "sha256": "df55511648949cf69dd1246639e4abf725b0ba59808765dad3422d73cc3202ea",
+      "git_blob": "8ed58e38645502c2ee0d678b8967cf46899851e6"
+    },
+    {
+      "path": "PROVIDER_ADAPTER_METHOD.md",
+      "bytes": 9148,
+      "sha256": "443534b029d0d85d3a9d80d5bdabe42e8613dab235378921641dacc7495e954d",
+      "git_blob": "6fbc34640d947e8f7a5a04c42ede0f086306cc1c"
+    },
+    {
+      "path": "PROVIDER_SOURCE_OBSERVATION.json",
+      "bytes": 3198,
+      "sha256": "dc60ef60dd6eab641918d71e17ad473848b9e6dacab33e4a1c5cfdf22757e690",
+      "git_blob": "c7c205ae09420b81eac60d606162e0fa02175ea0"
+    },
+    {
+      "path": "V2_TO_V3_LITERAL_SPLICES.json",
+      "bytes": 14645,
+      "sha256": "29fce0b4c738830d3b8783f7b34c0c016ccf6bdd146f855f0b01e30f9fbbdda9",
+      "git_blob": "cd23169296cb04648a5b3fbc30d8c1bcd199b496"
+    },
+    {
+      "path": "ORIGINAL_COPIER_OUTER_ROW_TEMPLATE.json",
+      "bytes": 1565,
+      "sha256": "d1a0da8d712a2e4864971b27ca95b8472415f0996a3f9b48c52d38720a3ecb2e",
+      "git_blob": "8cc3c5a8cc9305123b43ceb98bc87723f8982360"
+    },
+    {
+      "path": "prior_v2/writer_terminal_census.py",
+      "bytes": 46043,
+      "sha256": "3b5346ae3d472bb07fae95543ceab2cffd53e2c402713793ac31ecfd2b5bd0ad",
+      "git_blob": "4d71d1484d1c9b1c50dee61b1bdb0339b77a1178"
+    },
+    {
+      "path": "original_evidence/COPY_COMPLETE_EXECUTION_AND_MANIFEST_INFO.json",
+      "bytes": 14821,
+      "sha256": "1d094191cd1c26835cbdf01445b826c4ef11dd18869fd9fbf0920d544d512155",
+      "git_blob": "8145d7860fe0c8cd55db7a5debf2d3b4c1577afe"
+    },
+    {
+      "path": "original_evidence/COPY_ORIGINAL_IDENTITY_RECONCILIATION_2_RUNNING.json",
+      "bytes": 19190,
+      "sha256": "7b7da24e171af8872cffe57307940ef1ae82895b60174527ff7ab89f398c45dc",
+      "git_blob": "7a4d4b0126abd53af77c9ddfb3c3a68387d35042"
+    },
+    {
+      "path": "PREPARATION_ONLY.json",
+      "bytes": 1954,
+      "sha256": "716fd108952f829528c997ab39cc77571898f4e2f08cdcdb1912031eefd4989a",
+      "git_blob": "7a1f2ec074b306880ea954c650ae7d4f1344ac4b"
+    },
+    {
+      "path": "HIA_CENSUS_PROVIDER_V3_STATIC_REVIEW.json",
+      "bytes": 5648,
+      "sha256": "ff5d1ee4c6a6b3d5e0999ed22aebf9bd62925eb241a0aa5020a66b85becb3e0b",
+      "git_blob": "1b0e04a8ba774120f0a1c2c67c36ef7c12e53811"
+    }
+  ],
+  "static_peer_result": "PASS_STATIC_ONE_ORIGINAL_RECEIPT_PAIR_ONLY",
+  "static_literal_roundtrip": {
+    "source_bytes": 58550,
+    "source_sha256": "df55511648949cf69dd1246639e4abf725b0ba59808765dad3422d73cc3202ea",
+    "unique_forward_insertions": 3,
+    "unique_reverse_removals": 3,
+    "restored_prior_bytes": 46043,
+    "restored_prior_sha256": "3b5346ae3d472bb07fae95543ceab2cffd53e2c402713793ac31ecfd2b5bd0ad",
+    "restored_prior_full_text_equal": true,
+    "new_generic_remote_pty_rule_unchanged": true,
+    "no_Python_AST_or_source_execution": true,
+    "ready_readback": true
+  },
+  "preparation_receipt_chronology": "PREPARATION_ONLY.json was retained before the peer review. Its then-pending review requirement is now met by HIA_CENSUS_PROVIDER_V3_STATIC_REVIEW.json; it is not rewritten as an execution approval.",
+  "currently_remaining_before_census": [
+    "Final Python AST on exact source bytes",
+    "Restore and hash-check exact local receipt paths",
+    "Freeze complete outer writer/request inventory",
+    "Separate actual execution authorization/envelope"
+  ],
+  "execution_approval": false,
+  "manual_admission": false,
+  "no_new_science_or_writer_entry": true,
+  "Git_reference_updates_by_this_agent": 0,
+  "Library_storage": "Existing Git project source exception; no duplicate Library create.",
+  "metadata_only": true
+}

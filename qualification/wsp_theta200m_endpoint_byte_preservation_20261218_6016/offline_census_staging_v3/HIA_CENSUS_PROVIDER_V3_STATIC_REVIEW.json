@@ -1,0 +1,74 @@
+{
+  "schema": "hepta.theta-writer-terminal-census.hia-provider-v3-static-review.v1",
+  "reviewer": "/root/hia_runtime_audit",
+  "result": "PASS_STATIC_ONE_ORIGINAL_RECEIPT_PAIR_ONLY",
+  "execution_approval": false,
+  "source": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "blob": "8ed58e38645502c2ee0d678b8967cf46899851e6",
+    "bytes": 58550,
+    "sha256": "df55511648949cf69dd1246639e4abf725b0ba59808765dad3422d73cc3202ea",
+    "prior_v2_blob": "4d71d1484d1c9b1c50dee61b1bdb0339b77a1178",
+    "prior_v2_bytes": 46043,
+    "prior_v2_sha256": "3b5346ae3d472bb07fae95543ceab2cffd53e2c402713793ac31ecfd2b5bd0ad"
+  },
+  "delta": {
+    "insertions": 3,
+    "added_bytes": 12507,
+    "deleted_lines": 0,
+    "remove_insertions_recovers_exact_v2": true,
+    "reviewed": "All 15 added constant lines, all 168 lines of known_original_copy_terminal, the two-line dispatch branch and their unchanged caller/reader context."
+  },
+  "receipts": [
+    {
+      "name": "COPY_ORIGINAL_IDENTITY_RECONCILIATION_2_RUNNING.json",
+      "blob": "7a4d4b0126abd53af77c9ddfb3c3a68387d35042",
+      "bytes": 19190,
+      "sha256": "7b7da24e171af8872cffe57307940ef1ae82895b60174527ff7ab89f398c45dc"
+    },
+    {
+      "name": "COPY_COMPLETE_EXECUTION_AND_MANIFEST_INFO.json",
+      "blob": "8145d7860fe0c8cd55db7a5debf2d3b4c1577afe",
+      "bytes": 14821,
+      "sha256": "1d094191cd1c26835cbdf01445b826c4ef11dd18869fd9fbf0920d544d512155"
+    }
+  ],
+  "findings": [
+    "Both entire receipt files are pinned by exact SHA and size with fixed JSON selectors. Their shapes were inspected from the cloud originals. The new adapter cannot apply to an arbitrary replacement receipt or a caller-selected summary.",
+    "The original host, copy key and nonempty session are fixed constants. The complete canonical typed request hash was independently recomputed as 9c0f860d3f284fd919acab80f014bd22cbdbfd0405bb9b9f8acb620e8ae58255. Executable, argument layout, bootstrap SHA and worker/protocol argument pins are checked. The full request hash also binds cwd, environment and source/protocol Base64 arguments.",
+    "The adapter decodes the actual text-only MCP envelopes and requires the original provider status.state=exited, integer exit_code=0 and complete capture with no capture error, truncation, lossy text or pending UTF-8. It compares start/end boot, creation time, pid and owner_pid only as receipt identity fields, not as live process evidence.",
+    "The raw capture is fixed to offset zero and 1588 bytes, with next/available/seen/stored extents equal. Independently hashing the stored raw hex recovered dd737246438216c58de1afe6befd7ec3ca3fd4928254eda5467580a241acbf2b, equal to the original text and its mirrored terminal record. The exact two CRLF JSON records were inspected as retained text.",
+    "The first captured record binds bootstrap worker/protocol pins. The second is compared to the original actual_result, including original archive/version, successful completed copy, unchanged-original declaration, zero model/forward/optimizer/new-archive counts and fixed 176/2247/4493 metadata. This is evidence of the historical copy, not a new execution.",
+    "The captured compressed-manifest pin is checked against the same original host/path file-info response, exact 513265-byte size/SHA/version and single-link metadata. No manifest payload, sidecar data, model weights or archive bytes are read by this adapter.",
+    "Observed reused:false and closed:false are preserved literally. They are not silently rewritten into a reused launch or a running-state inference. The new rule certifies neither earlier unknown acknowledgements nor detached descendants.",
+    "The old generic remote_pty_exit rule remains explicitly unqualified. Automatic manual admission, complete writer inventory and stopped-scheduler claims remain false. No substantive identity, envelope or byte-binding blocker was found in this fixed-pair delta."
+  ],
+  "qualification_limits": [
+    "This is static review of the source and frozen metadata, not an execution of known_original_copy_terminal or the full census. The final v3 Python AST has not been parsed here.",
+    "The original request-file SHA is a pinned historical provenance field in the start receipt. This review directly recomputed the canonical typed request and bootstrap hashes; it did not reopen the separate original request file or execute/decode the embedded worker.",
+    "Manifest file-info is a historical observation. It establishes agreement with the captured copy result, not the current contents or availability of that remote path.",
+    "Prior unknown launch/read observations remain historical unresolved effects unless separately reconciled. Matching the one observed session is not proof of an exhaustive process inventory.",
+    "The result cannot authorize the final archive verifier without the separately required writer census, stopped scheduling, residual failure/ingress reconciliation and manual admission.",
+    "All source/receipt hash and text parsing checks here were pure in-isolate metadata work. No Python, AST parser, provider call, live PID query, application entry or payload read was invoked."
+  ],
+  "actual_counts": {
+    "Python": 0,
+    "AST": 0,
+    "census": 0,
+    "adapter_application_invocations": 0,
+    "receiver": 0,
+    "verifier": 0,
+    "device_calls": 0,
+    "local_processes": 0,
+    "model": 0,
+    "optimizer": 0,
+    "Actor": 0,
+    "DP": 0,
+    "archive_payload_bytes_read": 0,
+    "source_edits": 0
+  },
+  "preservation": {
+    "exact_text_in_functions_store": true,
+    "git_scope": "Immutable review blob only; no ref mutation."
+  }
+}
