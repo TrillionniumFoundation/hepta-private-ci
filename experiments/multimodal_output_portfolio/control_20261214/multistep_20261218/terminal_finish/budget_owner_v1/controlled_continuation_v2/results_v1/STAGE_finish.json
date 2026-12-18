@@ -1,0 +1,80 @@
+{
+  "checkpoint": {
+    "path_id": "muni-controlled-continuation-schema-v2/path0",
+    "revision": 4,
+    "binding_sha256": "cec40133cd5e0ddac3653911b60904ea0244acfa7c7b20ce1e899cff0f7ba9d7",
+    "state_sha256": "1fa46760f0cb4105048673926f509e0461b44d36dadecbe0140cae53839cb6fd"
+  },
+  "required_new_calls": 2,
+  "complete": true,
+  "legacy_terminal": {
+    "prefix_step": 7,
+    "prefix_u": 0.2800000011920929,
+    "terminal_u": 1.0,
+    "inherited_batch_nfe": 14,
+    "nfe_cap": 16,
+    "reserved_new_batch_nfe": 2,
+    "complete": true,
+    "prefix_state_sha256": "64a1f840c20a76e18d9d8da5c08930cc2fbc8f37bb47e5f8df661d61246142a0",
+    "terminal_sha256": "269cded059d3a02946696f5d0e8cee5152fc787407dbe1fad3ac0e3cef51723f",
+    "action": "euler_to_endpoint",
+    "entered_batch_nfe": 2,
+    "completed_batch_nfe": 2,
+    "new_linear_mac": 1097859072,
+    "accounted_path_batch_nfe": 16,
+    "retry_allowed": false
+  },
+  "entered": 2,
+  "completed": 2,
+  "linear_mac": 1097859072,
+  "owner": {
+    "path_id": "muni-controlled-continuation-schema-v2/path0",
+    "cap": 16,
+    "terminal_reserve": 2,
+    "binding_sha256": "cec40133cd5e0ddac3653911b60904ea0244acfa7c7b20ce1e899cff0f7ba9d7",
+    "state_sha256": "269cded059d3a02946696f5d0e8cee5152fc787407dbe1fad3ac0e3cef51723f",
+    "revision": 6,
+    "status": "closed",
+    "inherited_calls": 0,
+    "entered": 16,
+    "completed": 16,
+    "remaining_unentered_calls": 0,
+    "new_entered_calls": 16,
+    "new_completed_calls": 16,
+    "operations": [
+      {
+        "revision_started": 1,
+        "kind": "continue",
+        "allowance": 2,
+        "entered": 2,
+        "completed": 2,
+        "complete": true,
+        "failure": null,
+        "revision_closed": 2,
+        "state_sha256": "f1c6cac60a3a9b2489761787ba44237dd6fa89ccbdd769d961ec959befa5d564"
+      },
+      {
+        "revision_started": 3,
+        "kind": "continue",
+        "allowance": 12,
+        "entered": 12,
+        "completed": 12,
+        "complete": true,
+        "failure": null,
+        "revision_closed": 4,
+        "state_sha256": "1fa46760f0cb4105048673926f509e0461b44d36dadecbe0140cae53839cb6fd"
+      },
+      {
+        "revision_started": 5,
+        "kind": "terminal",
+        "allowance": 2,
+        "entered": 2,
+        "completed": 2,
+        "complete": true,
+        "failure": null,
+        "revision_closed": 6,
+        "state_sha256": "269cded059d3a02946696f5d0e8cee5152fc787407dbe1fad3ac0e3cef51723f"
+      }
+    ]
+  }
+}
