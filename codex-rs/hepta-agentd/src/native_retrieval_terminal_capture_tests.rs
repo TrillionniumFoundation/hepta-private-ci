@@ -809,3 +809,6 @@ async fn aborting_the_caller_after_append_leaves_one_exact_queryable_historical_
     fixture.capture.fixture.cancellation.cancel();
     task.await.expect("join").expect("shutdown");
 }
+
+#[path = "shared_terminal_retrieval_candidate_tests.rs"]
+mod candidate;
