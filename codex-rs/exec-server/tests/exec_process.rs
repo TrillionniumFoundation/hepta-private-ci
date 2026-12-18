@@ -1250,6 +1250,21 @@ async fn assert_exec_process_write_then_read_without_tty(use_remote: bool) -> Re
 }
 
 async fn assert_remote_windows_sandbox_process_write() -> Result<()> {
+    // Share the account lock with the Windows filesystem, core, and sandbox tests.
+    #[cfg(windows)]
+    let _account_lock = {
+        let app_data = dirs::data_local_dir().context("resolve Windows local application data")?;
+        let file = std::fs::OpenOptions::new()
+            .read(true)
+            .write(true)
+            .create(true)
+            .truncate(false)
+            .open(app_data.join("codex-elevated-sandbox-test-accounts.lock"))
+            .context("open the elevated sandbox test accounts lock")?;
+        file.lock()
+            .context("lock the elevated sandbox test accounts")?;
+        file
+    };
     let context = create_process_context(/*use_remote*/ true).await?;
     let workspace = TempDir::new()?;
     let blocked_file = workspace.path().join("blocked.txt");
@@ -1258,8 +1273,7 @@ async fn assert_remote_windows_sandbox_process_write() -> Result<()> {
         SandboxPolicy::new_read_only_policy(),
         cwd.clone(),
     )?;
-    sandbox.windows_sandbox_level = WindowsSandboxLevel::RestrictedToken;
-    // Capability-only tokens must opt into the isolated desktop.
+    sandbox.windows_sandbox_level = WindowsSandboxLevel::Elevated;
     sandbox.windows_sandbox_private_desktop = true;
 
     let session = match context

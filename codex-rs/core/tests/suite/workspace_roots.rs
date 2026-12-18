@@ -50,7 +50,7 @@ async fn workspace_roots_test(server: &MockServer) -> Result<TestCodex> {
                 .abs();
         }
         config.workspace_roots = vec![config.cwd.clone()];
-        config.set_windows_sandbox_enabled(/*value*/ true);
+        config.set_windows_elevated_sandbox_enabled(/*value*/ true);
     });
     builder.build_with_auto_env(server).await
 }
@@ -245,6 +245,8 @@ async fn workspace_roots_allow_apply_patch_in_secondary_root() -> Result<()> {
 
     #[cfg(windows)]
     let _account_lock = lock_elevated_sandbox_test_accounts()?;
+    #[cfg(windows)]
+    super::windows_sandbox::stage_windows_sandbox_helpers()?;
     let server = start_mock_server().await;
     let mut builder = test_codex()
         .with_config(|config| {
@@ -263,7 +265,7 @@ async fn workspace_roots_allow_apply_patch_in_secondary_root() -> Result<()> {
                     SECONDARY_ROOT_NAME,
                 ));
             config.workspace_roots = vec![config.cwd.clone(), secondary_root];
-            config.set_windows_sandbox_enabled(/*value*/ true);
+            config.set_windows_elevated_sandbox_enabled(/*value*/ true);
         })
         .with_workspace_setup(|cwd, fs| async move {
             let secondary_root = cwd

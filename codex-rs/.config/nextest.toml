@@ -43,6 +43,9 @@ max-threads = 1
 [test-groups.windows_process_heavy]
 max-threads = 2
 
+[test-groups.windows_elevated_accounts]
+max-threads = 1
+
 [[profile.default.overrides]]
 # Do not add new tests here
 filter = 'test(rmcp_client) | test(humanlike_typing_1000_chars_appears_live_no_placeholder)'
@@ -85,6 +88,13 @@ test-group = 'app_server_integration_local'
 # sensitive to Windows runner process-startup stalls when many cases launch at once.
 filter = 'package(codex-core) & kind(test) & test(apply_patch_cli)'
 test-group = 'core_apply_patch_cli_integration'
+
+[[profile.default.overrides]]
+# These tests use the same Windows sandbox accounts and cross-process file lock.
+# Queue them before launch so account-lock contention does not consume test deadlines.
+platform = 'cfg(windows)'
+filter = '(package(=codex-core) & (test(suite::windows_sandbox::windows_elevated_) | test(suite::workspace_roots::workspace_roots_))) | (package(=codex-windows-sandbox) & test(unified_exec::tests::elevated_)) | (package(=codex-exec-server) & (((test(file_system_create_directory_creates_nested_directories::) | test(file_system_write_file_writes_bytes::) | test(file_system_remove_no_follow_removes_file_and_empty_directory::)) & test(sandboxed)) | test(file_system_read_file_stream_returns_bounded_chunks) | test(file_system_walk_honors_read_sandbox) | test(file_system_sandboxed_metadata_and_read_allow_readable_root) | test(file_system_sandboxed_canonicalize_resolves_directory_junction) | test(file_system_sandboxed_write_allows_additional_write_root) | test(file_system_operations_can_reject_junctions_in_any_path_component) | test(file_system_remote_fs_helper_respects_windows_sandbox_write_policy) | test(remote_windows_sandbox_process_accepts_process_write)))'
+test-group = 'windows_elevated_accounts'
 
 [[profile.default.overrides]]
 # These tests create restricted-token Windows child processes and private desktops.

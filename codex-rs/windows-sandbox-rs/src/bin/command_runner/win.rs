@@ -10,6 +10,7 @@
 #![allow(unsafe_op_in_unsafe_fn)]
 
 mod cwd_junction;
+mod output;
 
 use anyhow::Context;
 use anyhow::Result;
@@ -40,7 +41,6 @@ use codex_windows_sandbox::get_current_token_for_restriction;
 use codex_windows_sandbox::hide_current_user_profile_dir;
 use codex_windows_sandbox::log_note;
 use codex_windows_sandbox::read_frame;
-use codex_windows_sandbox::read_handle_loop;
 use codex_windows_sandbox::spawn_process_with_pipes;
 use codex_windows_sandbox::to_wide;
 use codex_windows_sandbox::token_mode_for_permission_profile;
@@ -53,6 +53,8 @@ use std::path::PathBuf;
 use std::ptr;
 use std::sync::Arc;
 use std::sync::Mutex as StdMutex;
+use std::sync::atomic::AtomicBool;
+use std::sync::atomic::Ordering;
 use windows_sys::Win32::Foundation::CloseHandle;
 use windows_sys::Win32::Foundation::ERROR_FILE_NOT_FOUND;
 use windows_sys::Win32::Foundation::GetLastError;
@@ -85,6 +87,7 @@ struct IpcSpawnedProcess {
     stdout_handle: HANDLE,
     stderr_handle: HANDLE,
     stdin_handle: Option<HANDLE>,
+    _inactive_tty_input: Option<OwnedWinHandle>,
     conpty_owner: Option<codex_windows_sandbox::ConptyInstance>,
     hpc_handle: Option<HANDLE>,
     pipe_handles: Option<PipeSpawnHandles>,
@@ -299,6 +302,7 @@ fn spawn_ipc_process(req: &SpawnRequest) -> Result<IpcSpawnedProcess> {
         !req.tty && req.use_private_desktop && matches!(console_mode, ConsoleMode::Detached);
 
     let mut conpty_owner = None;
+    let mut inactive_tty_input = None;
     let mut hpc_handle: Option<HANDLE> = None;
     let mut pipe_handles = None;
     let (pi, job, stdout_handle, stderr_handle, stdin_handle) = if req.tty {
@@ -320,9 +324,10 @@ fn spawn_ipc_process(req: &SpawnRequest) -> Result<IpcSpawnedProcess> {
         let stdin_handle = if req.stdin_open {
             Some(input_write)
         } else {
-            unsafe {
-                CloseHandle(input_write);
-            }
+            // This pipe owns the ConPTY input transport, not a redirected
+            // process stdin. Keep the console alive while application input
+            // is disabled; the input loop still receives no writable handle.
+            inactive_tty_input = Some(OwnedWinHandle::new(input_write));
             None
         };
         (
@@ -366,6 +371,7 @@ fn spawn_ipc_process(req: &SpawnRequest) -> Result<IpcSpawnedProcess> {
         stdout_handle,
         stderr_handle,
         stdin_handle,
+        _inactive_tty_input: inactive_tty_input,
         conpty_owner,
         hpc_handle,
         pipe_handles,
@@ -378,9 +384,9 @@ fn spawn_output_reader(
     writer: Arc<StdMutex<File>>,
     handle: HANDLE,
     stream: OutputStream,
-    log_dir: Option<PathBuf>,
-) -> std::thread::JoinHandle<()> {
-    read_handle_loop(handle, move |chunk| {
+    root_exited: Option<Arc<AtomicBool>>,
+) -> std::thread::JoinHandle<std::io::Result<()>> {
+    output::read_output(handle, root_exited, move |chunk| {
         let msg = FramedMessage {
             version: IPC_PROTOCOL_VERSION,
             message: Message::Output {
@@ -390,14 +396,10 @@ fn spawn_output_reader(
                 },
             },
         };
-        if let Ok(mut guard) = writer.lock()
-            && let Err(err) = write_frame(&mut *guard, &msg)
-        {
-            log_note(
-                &format!("runner output write failed: {err}"),
-                log_dir.as_deref(),
-            );
-        }
+        let mut guard = writer
+            .lock()
+            .map_err(|_| std::io::Error::other("runner output pipe lock poisoned"))?;
+        write_frame(&mut *guard, &msg).map_err(|error| std::io::Error::other(error.to_string()))
     })
 }
 
@@ -619,18 +621,22 @@ pub fn main() -> Result<()> {
         return Err(err);
     }
     let log_dir_owned = log_dir.map(Path::to_path_buf);
+    let root_exited = Arc::new(AtomicBool::new(false));
+    // A pipe descendant may retain inherited writers after the root exits.
+    // ConPTY keeps its existing close-console and read-to-EOF sequence.
+    let pipe_exit_signal = (!req.tty).then(|| Arc::clone(&root_exited));
     let out_thread = spawn_output_reader(
         Arc::clone(&pipe_write),
         stdout_handle,
         OutputStream::Stdout,
-        log_dir_owned.clone(),
+        pipe_exit_signal.clone(),
     );
     let err_thread = if stderr_handle != windows_sys::Win32::Foundation::INVALID_HANDLE_VALUE {
         Some(spawn_output_reader(
             Arc::clone(&pipe_write),
             stderr_handle,
             OutputStream::Stderr,
-            log_dir_owned.clone(),
+            pipe_exit_signal,
         ))
     } else {
         None
@@ -670,6 +676,10 @@ pub fn main() -> Result<()> {
         true
     };
 
+    if child_stopped {
+        root_exited.store(true, Ordering::Release);
+    }
+
     let exit_code: i32;
     unsafe {
         if timed_out {
@@ -693,14 +703,20 @@ pub fn main() -> Result<()> {
     drop(conpty_owner.take());
 
     if child_stopped {
-        if out_thread.join().is_err() {
-            log_note("runner stdout reader thread panicked", log_dir);
-        }
-        if let Some(thread) = err_thread
-            && thread.join().is_err()
-        {
-            log_note("runner stderr reader thread panicked", log_dir);
-        }
+        let stdout_result = out_thread
+            .join()
+            .map_err(|_| anyhow::anyhow!("runner stdout reader thread panicked"))
+            .and_then(|result| result.context("runner stdout reader failed"));
+        let stderr_result = err_thread.map_or(Ok(()), |thread| {
+            thread
+                .join()
+                .map_err(|_| anyhow::anyhow!("runner stderr reader thread panicked"))
+                .and_then(|result| result.context("runner stderr reader failed"))
+        });
+        // Join both readers before reporting any failure; never acknowledge a
+        // successful capture after a read or output-frame write failed.
+        stdout_result?;
+        stderr_result?;
     }
 
     if exit_code == STATUS_DLL_INIT_FAILED
