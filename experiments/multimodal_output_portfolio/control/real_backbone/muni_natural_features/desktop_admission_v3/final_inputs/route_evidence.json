@@ -1,0 +1,62 @@
+{
+  "schema": "muni-natural36-prospective-preparation-route-v3",
+  "observed_priority_utc": "2026-12-18T01:57:11.528314+00:00",
+  "selected_route": "cpu_reference",
+  "selected_route_scope": "Preparation/admission of already downloaded exact assets only. Scientific execution route remains pending the preferred Colab exact-asset contract review.",
+  "quality_output_observed": false,
+  "normal_cloud_exact_asset_admitted": false,
+  "preferred_provider": "colab",
+  "preferred_accelerator": "T4",
+  "preferred_account": "qiqian",
+  "normal_colab_evaluation": {
+    "ready": true,
+    "authenticated": true,
+    "profile_binding_ready": true,
+    "active_runtime_count": 0,
+    "allocation_blockers": [],
+    "quota_is_allocation_guarantee": false,
+    "job_id": "1a286dddda0-774e-3e9b",
+    "raw_stdout_git_blob": "00a3538bbd05458fabcd6b9c14e208eaaceeb703",
+    "raw_status_git_blob": "550c6efccdb55b85029067ab5fec59c8eac22aa7",
+    "raw_logs_git_blob": "7f3c560f156621e13fd5f3b878ce8a89f3c856d3"
+  },
+  "normal_kaggle_evaluation": {
+    "ready": false,
+    "authenticated": false,
+    "blockers": [
+      "HTTP_ERROR"
+    ],
+    "job_id": "1a286dde72e-774e-3e9c",
+    "raw_stdout_git_blob": "50dd87ad54701637f802b9c44afc355dd83853c3",
+    "raw_status_git_blob": "f2d3ed8f853f6f369ff20d39e67011216e319f20",
+    "raw_logs_git_blob": "78f417b7bf4add4c0868763eca3ca782bc8689c3"
+  },
+  "exact_asset_contract": {
+    "status": "under_review",
+    "reason": "Ready/eligibility does not establish access to the frozen 1,315,848,919-byte MUNI checkpoint and 932,768,134-byte CLIP checkpoint through the ordinary cloud input/filesize contract. Current deployed identity and selected profile must be verified.",
+    "new_allocation_attempted": false,
+    "new_cloud_scientific_job_submitted": false,
+    "new_cpu_scientific_job_submitted": false
+  },
+  "desktop_preparation": {
+    "source_files": 42,
+    "source_bytes": 597103,
+    "installed_wheels": 14,
+    "actual_imports": 5,
+    "complete_assets": 12,
+    "asset_bytes": 2251181069,
+    "source_stage_receipt_git_blob": "285ae36f481076fe582205b142960bbc7ccd4cab",
+    "dependency_receipt_git_blob": "110a2c8d5b7336fb2930ce6204e71fada9b3f927",
+    "asset_receipt_git_blob": "51c9300cd19eb092f1cfc7501b0452948d0272de"
+  },
+  "claims": {
+    "no_20_hour_run_claim": true,
+    "no_quality_or_speed_gain_claim": true,
+    "three_preparation_jobs_actual_exit_zero_confirmed_by_root": true,
+    "admission_not_yet_run": true,
+    "science_not_yet_run": true,
+    "automatic_account_rotation": false,
+    "resource_limits_unchanged": true
+  },
+  "next_decision": "Use the preferred normal Colab T4 route if exact assets and the frozen quality contract are admitted. CPU admission prepares the existing reference route while this provider contract is checked; it does not declare Colab unavailable."
+}
