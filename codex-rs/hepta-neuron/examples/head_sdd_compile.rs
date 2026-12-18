@@ -6,6 +6,9 @@ use std::io::Read;
 
 use codex_hepta_neuron::CellHeadV1;
 use codex_hepta_neuron::HeadCongruenceMomentsV1;
+use codex_hepta_neuron::HeadExactPsdMomentsV1;
+use codex_hepta_neuron::HeadPsdIntegerSignV1;
+use codex_hepta_neuron::HeadPsdIntegerV1;
 use codex_hepta_neuron::HeadLearningContractV1;
 use codex_hepta_neuron::HeadPsdMomentSourceV1;
 use codex_hepta_neuron::HeadPsdMomentSumV1;
@@ -72,6 +75,32 @@ struct Shard {
     contract_digest: Option<String>,
     source_head_digest: Option<String>,
     transform: Option<Vec<i32>>,
+    exact_psd: Option<ExactPsdWitness>,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct ExactPsdWord {
+    sign: String,
+    words_le: Vec<u32>,
+}
+
+impl ExactPsdWord {
+    fn into_integer(self) -> Result<HeadPsdIntegerV1, Box<dyn std::error::Error>> {
+        let sign = match self.sign.as_str() {
+            "nonnegative" => HeadPsdIntegerSignV1::Nonnegative,
+            "negative" => HeadPsdIntegerSignV1::Negative,
+            _ => return Err("unknown exact integer sign".into()),
+        };
+        Ok(HeadPsdIntegerV1::from_le_words(sign, self.words_le)?)
+    }
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct ExactPsdWitness {
+    transform: Vec<ExactPsdWord>,
+    diagonal: Vec<ExactPsdWord>,
 }
 
 #[derive(Deserialize)]
@@ -119,12 +148,21 @@ fn plan(input: &[u8]) -> Result<Value, Box<dyn std::error::Error>> {
         return Err("input exceeds 16 MiB".into());
     }
     let request: Request = serde_json::from_slice(input)?;
-    let psd_sum = request.profile == "hepta.head-psd-sum.row-oracle.research.v1";
+    let exact_profile = request.profile == "hepta.head-exact-psd.row-oracle.research.v1";
+    let psd_sum = exact_profile || request.profile == "hepta.head-psd-sum.row-oracle.research.v1";
     if (!psd_sum && request.profile != "hepta.head-sdd.import.research.v1")
         || !(1..=256).contains(&request.shards.len())
         || request.provenance.packet_sha256.len() != request.shards.len()
     {
         return Err("unsupported profile or shard count".into());
+    }
+    if !exact_profile {
+        let fields: Value = serde_json::from_slice(input)?;
+        if fields["shards"].as_array().is_some_and(|shards| {
+            shards.iter().any(|shard| shard.get("exact_psd").is_some())
+        }) {
+            return Err("exact PSD fields require the explicit exact-PSD profile".into());
+        }
     }
     if !psd_sum {
         // Typed deserialization above keeps duplicate-field rejection. Presence
@@ -284,8 +322,17 @@ fn plan_psd_sum(
             .collect::<Result<Vec<_>, _>>()?;
         let gram = parse_moments(&shard.gram_q48_decimal)?;
         let rhs = parse_moments(&shard.rhs_q48_decimal)?;
-        let (source, admission) = match shard.transform {
-            Some(transform) => {
+        let (source, admission) = match (shard.transform, shard.exact_psd) {
+            (Some(_), Some(_)) => return Err("multiple shard PSD witnesses".into()),
+            (None, Some(witness)) => {
+                let moments = HeadExactPsdMomentsV1::from_declared_moments(
+                    contract.clone(), ids, gram, rhs,
+                    witness.transform.into_iter().map(ExactPsdWord::into_integer).collect::<Result<_, _>>()?,
+                    witness.diagonal.into_iter().map(ExactPsdWord::into_integer).collect::<Result<_, _>>()?,
+                )?;
+                (HeadPsdMomentSumV1::from_source(HeadPsdMomentSourceV1::Exact(&moments)), "exact_integer_congruence")
+            }
+            (Some(transform), None) => {
                 let moments = HeadCongruenceMomentsV1::from_declared_moments(
                     contract.clone(),
                     ids,
@@ -298,7 +345,7 @@ fn plan_psd_sum(
                     "integer_congruence",
                 )
             }
-            None => {
+            (None, None) => {
                 let moments =
                     HeadSddMomentsV1::from_declared_moments(contract.clone(), ids, gram, rhs)?;
                 (
@@ -350,7 +397,9 @@ fn plan_psd_sum(
     }
     let candidate = &solution.candidate;
     Ok(json!({
-        "profile":"hepta.head-psd-sum.row-oracle-result.research.v1",
+        "profile":if request.profile == "hepta.head-exact-psd.row-oracle.research.v1" {
+            "hepta.head-exact-psd.row-oracle-result.research.v1"
+        } else { "hepta.head-psd-sum.row-oracle-result.research.v1" },
         "request_sha256":Digest32::of_bytes(input).to_string(),
         "provenance_claims":{"common_sha256":request.provenance.common_sha256,
             "packet_sha256":request.provenance.packet_sha256,
@@ -385,3 +434,4 @@ fn plan_psd_sum(
 #[cfg(test)]
 #[path = "head_sdd_compile/tests.rs"]
 mod tests;
+

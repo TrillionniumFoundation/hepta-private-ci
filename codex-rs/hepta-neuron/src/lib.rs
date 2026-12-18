@@ -35,6 +35,8 @@ mod hcsn_pen_phase;
 pub mod hcsn_qvi;
 pub mod hcsn_shadow_readout;
 mod head_congruence_moments;
+mod head_exact_psd_math;
+mod head_exact_psd_moments;
 mod head_learning_contract;
 mod head_psd_moment_sum;
 mod head_ridge;
@@ -142,6 +144,11 @@ pub use hcsn_pen_phase::HcsnPenPhaseV1;
 pub use hcsn_pen_phase::HcsnPenPredictionV1;
 pub use head_congruence_moments::HeadCongruenceMomentsErrorV1;
 pub use head_congruence_moments::HeadCongruenceMomentsV1;
+pub use head_exact_psd_math::HeadExactPsdMathErrorV1;
+pub use head_exact_psd_math::HeadPsdIntegerSignV1;
+pub use head_exact_psd_math::HeadPsdIntegerV1;
+pub use head_exact_psd_moments::HeadExactPsdMomentsErrorV1;
+pub use head_exact_psd_moments::HeadExactPsdMomentsV1;
 pub use head_learning_contract::HeadLearningContractV1;
 pub use head_learning_contract::HeadLearningErrorV1;
 pub use head_learning_contract::HeadStatisticsV1;
@@ -153,6 +160,7 @@ pub use head_ridge::HeadRidgeConfigV1;
 pub use head_ridge::HeadRidgeErrorV1;
 pub use head_ridge::HeadRidgeSolutionV1;
 pub use head_ridge::compile_head_congruence_ridge_v1;
+pub use head_ridge::compile_head_exact_psd_ridge_v1;
 pub use head_ridge::compile_head_psd_sum_ridge_v1;
 pub use head_ridge::compile_head_ridge_v1;
 pub use head_ridge::compile_head_sdd_ridge_v1;
@@ -474,3 +482,4 @@ fn push_id(bytes: &mut Vec<u8>, value: &StableId) {
 #[cfg(test)]
 #[path = "lib_tests.rs"]
 mod tests;
+
