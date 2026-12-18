@@ -1,0 +1,31 @@
+{
+  "schema": "act-fixed-temperature-illustrative-probability-bound-v1",
+  "temperature": 2688.9150390625,
+  "exact_temperature": "2753449/1024",
+  "inputs_are_rounded_previous_margin_bounds": true,
+  "theorem": "If |delta raw binary-logit margin| <= d and T > 0 stays fixed, then globally |sigmoid((m+delta)/T)-sigmoid(m/T)| <= tanh(d/(4T)) <= d/(4T).",
+  "rows": [
+    {
+      "delta_margin": 0.03563884,
+      "exact_function_bound_evaluated_in_float": 0.000003313496287734623,
+      "linear_lipschitz_bound_evaluated_in_float": 0.0000033134962877467496
+    },
+    {
+      "delta_margin": 0.05065436,
+      "exact_function_bound_evaluated_in_float": 0.000004709553785054355,
+      "linear_lipschitz_bound_evaluated_in_float": 0.000004709553785089174
+    },
+    {
+      "delta_margin": 0.01631156,
+      "exact_function_bound_evaluated_in_float": 0.0000015165559122383593,
+      "linear_lipschitz_bound_evaluated_in_float": 0.000001516555912239522
+    },
+    {
+      "delta_margin": 0.01290603,
+      "exact_function_bound_evaluated_in_float": 0.000001199929136148305,
+      "linear_lipschitz_bound_evaluated_in_float": 0.000001199929136148881
+    }
+  ],
+  "not_new_model_measurements": true,
+  "not_new_interval_validation_of_original_linear_algebra": true
+}
