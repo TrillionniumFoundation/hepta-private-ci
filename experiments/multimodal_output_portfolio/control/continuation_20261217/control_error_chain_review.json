@@ -1,0 +1,62 @@
+{
+  "schema": "hepta.independent-static-review.v1",
+  "reviewer": "control_theory",
+  "status": "no_mathematical_blocking_findings",
+  "subject": {
+    "bytes": 13575,
+    "sha256": "f284689bf520d03141c8ada4851014fffc491c467ba764d6e63b87cbafca3c78",
+    "git_blob": "0ba5ea87bffa44739a217a0ec10cd424ec888aae"
+  },
+  "read_scope": "Complete final 0ba5ea87bffa44739a217a0ec10cd424ec888aae; external literature not re-read.",
+  "checks": [
+    [
+      "TV",
+      "TV=sup_A gives log1p(delta*expm1(eta*D))/eta, attained by two endpoint atoms. Per-action partition ratio bounds survive action mixing even with different absolute offsets."
+    ],
+    [
+      "Finite horizon",
+      "Uniform common-coordinate terminal/reward/joint-law/continuation assumptions give E_k=eps_G+sum(eps_c+kappa). Common feasible sets and measurable pasting support the optimal-value induction; this is not shared85/147 representability."
+    ],
+    [
+      "Regret",
+      "The residual may use optimal-model continuation or deployed-policy exact model continuation. Both imply model gap<=sum tau, hence real regret<=2E+sum tau. Arbitrary old-critic improvement is insufficient."
+    ],
+    [
+      "HIA",
+      "Uniform action partition error and actual feasibility imply loss<=2eps_q+xi and CE gap<=log1p((2eps_q+xi)/m)/eta. Scaling, masks, comparator lower bound, eta0 and separate class gaps are explicit; errors are not charged twice."
+    ],
+    [
+      "Information/gradient",
+      "Observed cumulative reward or a correct risk information state is needed for the stated additive Bellman/root-CE bridge. Partition is not BSDE integrand; joint score and payoff path derivatives each occur once under regularity."
+    ],
+    [
+      "Counterexamples",
+      "Aliasing example and TV>=1/2 common-model obstruction are correct. Parity atom sums 4225/256,2065/256,4360/256 imply only the declared two-candidate ranking reversal."
+    ],
+    [
+      "Merton remainder",
+      "Bounded tilted support gives |K'''|<=D Var_t<=D^3/4, CE error<=eta^2 D^3/24 and optimizer regret<=eta^2 D^3/12 plus solve gap. Fixed-law linear reward is separately required for the quadratic form."
+    ]
+  ],
+  "nonblocking_copyedit": {
+    "section": 3,
+    "current": "真实模型 Bellman",
+    "suggested": "模型的精确 Bellman",
+    "reason": "Equations already refer to the exact approximate-model Bellman operator; this wording avoids confusion with the real-environment operator."
+  },
+  "not_claimed": [
+    "Current implementation satisfies all uniform hypotheses",
+    "Shared parameter optimizer or integration proof",
+    "External literature independently checked"
+  ],
+  "executed": {
+    "AST": false,
+    "Python_import": false,
+    "CDF": false,
+    "LP": false,
+    "RNG": false,
+    "model": false,
+    "H": false,
+    "CI": false
+  }
+}
