@@ -1,0 +1,151 @@
+{
+  "schema": "hepta.joint-subtree-v4.independent-resource-stager-review.v1",
+  "reviewer": "runtime_compute",
+  "conclusion": "no_static_blocker_in_reviewed_resource_loader_and_encoding_scope",
+  "subjects": {
+    "runner": {
+      "git_blob": "9d26584a2c4e7b4c43863f2259e674e9d4241b92",
+      "bytes": 34377,
+      "sha256": "71c7013f4f0b0bacb6b218e065dc4d0a68e8b7582b743d8b8e6409a452e0471a"
+    },
+    "stager": {
+      "git_blob": "67de7f362c8de96d3b5f4b0bea8b9999d433daff",
+      "bytes": 7662,
+      "sha256": "5badf24266456fd120f8cb915e75bfbeeb02c0c7f6069d7683bc87629db8a134"
+    },
+    "protocol": {
+      "git_blob": "bcff6755d24eb1b40f3fd8e6ad494276daaffc30",
+      "bytes": 8346,
+      "sha256": "67c1afb60498e991c2c82b5231370957270ec70a2191deccbd249793621b91d4"
+    },
+    "manifest": {
+      "git_blob": "91aa72082df1f0b54b5ce4a5c0732d70d3d294ce",
+      "bytes": 3681,
+      "sha256": "4b678f8e2e9897e2f8bd0b3c73fc28777e817c845292609ca721e4813f3cd2a0"
+    },
+    "static_inverse": {
+      "git_blob": "ab8c53c35f827ff6ad903f287827b7bb95d83730",
+      "bytes": 2444,
+      "sha256": "55c92617f04c829a9e562131345e8637ad2f1b0a86aad69733bddf3d426208a4"
+    },
+    "prior_runner": {
+      "bytes": 34772,
+      "sha256": "293c224a9f57938f02277f5c04b1d84408a507423bf6b074b5b4765d2909c0ac"
+    }
+  },
+  "method": {
+    "full_final_runner_and_stager_read": true,
+    "full_resource_and_publication_text_comparison": true,
+    "all_four_mechanical_bundles_decoded_in_javascript": true,
+    "all_twelve_source_bytes_and_sha256_verified": true,
+    "python_ast": false,
+    "python_import": false,
+    "LP_CDF_or_other_numerical_execution": false,
+    "H_or_ref_change": false
+  },
+  "checks": {
+    "unchanged_functions": [
+      {
+        "name": "need",
+        "exactly_equal": true
+      },
+      {
+        "name": "identity",
+        "exactly_equal": true
+      },
+      {
+        "name": "read",
+        "exactly_equal": true
+      },
+      {
+        "name": "write",
+        "exactly_equal": true
+      },
+      {
+        "name": "publish",
+        "exactly_equal": true
+      },
+      {
+        "name": "source_bytes",
+        "exactly_equal": true
+      },
+      {
+        "name": "input_bytes",
+        "exactly_equal": true
+      },
+      {
+        "name": "outputs",
+        "exactly_equal": true
+      },
+      {
+        "name": "alive",
+        "exactly_equal": true
+      },
+      {
+        "name": "observe",
+        "exactly_equal": true
+      },
+      {
+        "name": "limits",
+        "exactly_equal": true
+      },
+      {
+        "name": "child_main",
+        "exactly_equal": true
+      },
+      {
+        "name": "main",
+        "exactly_equal": true
+      }
+    ],
+    "resource_contract": {
+      "ordinary_mac_python": "3.9.6 -I -B optimization=0",
+      "parent_seconds": 60,
+      "child_cpu": [
+        30,
+        31
+      ],
+      "nice": 15,
+      "core_limit": 0,
+      "shared_cleanup_seconds": 2,
+      "observed_parent_plus_child_peak_rss_bytes": 268435456,
+      "RSS_is_hard_memory_cap": false,
+      "address_space_or_affinity_claimed": false,
+      "task_output_bytes": 2097152,
+      "original_input_snapshot_bytes": 5237853,
+      "original_input_snapshot_excluded_from_task_output_cap": true,
+      "child_payload_bytes": 1048576,
+      "per_prompt_or_regular_payload_bytes": 65536,
+      "word_dictionary_bytes": 32768
+    },
+    "source_and_staging": {
+      "files": 12,
+      "bytes": 172913,
+      "bundle_bytes": 182241,
+      "manifest_bytes": 3681,
+      "prelaunch_bytes": 547602,
+      "all_bytes_sha256_exact": true,
+      "source_execution": false
+    },
+    "staging_limit_bytes": 589824,
+    "source_encoding": "Four pinned JSON bundles reconstruct each exact UTF-8 source; no Python execution during staging. All payload identities are validated before create-only source publication. The fresh task and failure prefixes remain distinct from prior v3.",
+    "loader": "Pinned codec loads before joint_subtree_rows. Child blocks normal-CDF entry points before mathematical imports; old evaluator is retained only as identity evidence, not executed. Source and original input snapshot bytes are rechecked.",
+    "result_schema": {
+      "fixed_prompts": 16,
+      "fixed_trees": 448,
+      "extrema": 896,
+      "leaves": 22176,
+      "nodes": 27216,
+      "original_cached_CDF_queries": 12208,
+      "new_CDF_queries": 0,
+      "full_primal_encoding_restored_in_child": true,
+      "parent_scope": "Shape, interval/commitment/codebook/anchor counts and original nesting validation only; this parent does not solve or independently certify all LP optima."
+    },
+    "lifecycle": "Parent remains the authority for the whole deadline; child receives remaining duration with its own clock origin. Leader exit does not skip group inspection. Shared cleanup, actual resource observations, final inventory/receipt/stdout rejection paths are unchanged."
+  },
+  "limitations": [
+    "This is a static resource, staging and schema review, not execution or independent mathematical validation of the v4 conservation codec.",
+    "The new codec and joint finite LP mathematics have separate peer review. This review does not claim new CDF/LP results.",
+    "Original v3 failure and evidence remain unchanged; a v4 run requires root's distinct prospective authorization and fresh task."
+  ]
+}

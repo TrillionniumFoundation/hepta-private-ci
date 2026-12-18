@@ -1,0 +1,134 @@
+{
+  "schema": "hepta.joint-v4.final-source-delivery.v1",
+  "status": "source_and_two_independent_static_reviews_complete; candidate_not_executed",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "repository_prefix": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/repair_v4",
+  "local_directory": "/tmp/hepta-ndu-20261217-checkout/experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/repair_v4",
+  "files": {
+    "joint_prompt_codec.py": "c53f8f4a9ec251efdd818963203d0e97c49fdead",
+    "joint_subtree_rows.py": "b7c5fcab474ae4af1020291de98ddfd35746d4e5",
+    "tighten_joint_subtree.py": "d353649039662459b09c1b76c643ef5d926926de",
+    "bounded_runner.py": "9d26584a2c4e7b4c43863f2259e674e9d4241b92",
+    "stage_sources.py": "67de7f362c8de96d3b5f4b0bea8b9999d433daff",
+    "CONSERVATION_REPAIR_ZH.md": "bcff6755d24eb1b40f3fd8e6ad494276daaffc30",
+    "manifest.json": "91aa72082df1f0b54b5ce4a5c0732d70d3d294ce",
+    "incoming/bundle_01.json": "28efd68ae2f120090c89268557b50854e0cd77fe",
+    "incoming/bundle_02.json": "1b2d789714e91bf2606473580779f5945cab9166",
+    "incoming/bundle_03.json": "b8d659b1bfb085fe87e25870e788f67dd1188674",
+    "incoming/bundle_04.json": "42b3eceae5ba6c65a78ba5abfe11084eeb3a7e7a",
+    "candidate_source_closure.json": "54c073573e75a69c05cf429dfa118c37b5f46504",
+    "STATIC_DELTA.json": "ab8c53c35f827ff6ad903f287827b7bb95d83730",
+    "readonly_artifact_projection/comparison.json": "5a24ad07ef22020e9d7fc637fc175852c8a91cc8",
+    "readonly_artifact_projection/projection_only_prompt_00.json": "d83a58d0a92e43f1b0444e7d37f1d2e701310dc4",
+    "readonly_artifact_projection/projection_only_prompt_01.json": "50cf4b5410768f1bedc560e7ff4a346c9d5b4c6b",
+    "readonly_programs.json": "bb85478b634e60b4470862711f6961310a0d38a6",
+    "core_independent_review.json": "591acbb0ed3e01445c24bd61055750ecad6aa322",
+    "resource_independent_review.json": "74e5dc2df66b7566a9d49e0aec553d3c6c19d68d"
+  },
+  "unchanged": {
+    "original_inputs": 19,
+    "original_input_bytes": 5237853,
+    "prompts": 16,
+    "trees": 448,
+    "extrema": 896,
+    "grid_precision_candidate_and_tail": true,
+    "original_failed_runs_and_completed_prompt_bytes": true,
+    "LP_solver_and_CachedRow_numeric_blocks": true,
+    "new_CDF_calls": 0
+  },
+  "repair": "All preorder L/U/I codes and full allocation hash are retained. Independent Fraction conservation recovers every mass and exact objective against original prepared constraints, using explicit bounded anchors only when necessary. Original optimum solver is unchanged.",
+  "resource": {
+    "source_files": 12,
+    "source_bytes": 172913,
+    "incoming_bytes": 185922,
+    "stager_bytes": 7662,
+    "success_stage_receipt_static_shape_upper": 4095,
+    "success_stage_receipt_reserved": 8192,
+    "prelaunch_with_reservation": 547602,
+    "prelaunch_cap": 589824,
+    "prelaunch_slack": 42222,
+    "dictionary_bytes": 32768,
+    "wire_bytes": 65536,
+    "logical_bytes": 262144,
+    "child_payload_bytes": 1048576,
+    "task_output_bytes": 2097152,
+    "wall_seconds": 60,
+    "child_cpu": [
+      30,
+      31
+    ],
+    "cleanup_seconds": 2,
+    "observed_RSS_bytes": 268435456
+  },
+  "source_transport": "All12 original/new UTF-8 source bytes preserved in four bounded JSON bundles; no proof/evaluator removed. Use normal create-only UTF-8 text staging, not binary-write locks. Incoming contains exactly four bundles plus manifest.json.",
+  "prospective_root_only": {
+    "task_root": "/Users/qianqi/HeptaRuntimeTasks/ndu-teacher-joint-subtree-tightening-20261217-v4",
+    "stage_argv": [
+      "/usr/bin/python3",
+      "-I",
+      "-B",
+      "/Users/qianqi/HeptaRuntimeTasks/ndu-teacher-joint-subtree-tightening-20261217-v4/stage_sources.py",
+      "--manifest-sha256",
+      "4b678f8e2e9897e2f8bd0b3c73fc28777e817c845292609ca721e4813f3cd2a0",
+      "--stager-sha256",
+      "5badf24266456fd120f8cb915e75bfbeeb02c0c7f6069d7683bc87629db8a134"
+    ],
+    "calculation_argv": [
+      "/usr/bin/python3",
+      "-I",
+      "-B",
+      "/Users/qianqi/HeptaRuntimeTasks/ndu-teacher-joint-subtree-tightening-20261217-v4/staged/bounded_runner.py",
+      "--manifest-sha256",
+      "4b678f8e2e9897e2f8bd0b3c73fc28777e817c845292609ca721e4813f3cd2a0",
+      "--runner-sha256",
+      "71c7013f4f0b0bacb6b218e065dc4d0a68e8b7582b743d8b8e6409a452e0471a"
+    ],
+    "admission": "Root verifies full source/independent reviews and authoritative successful stage before one calculation. No automatic retry, source change, enlarged cap or stale outcome."
+  },
+  "readonly_comparison": {
+    "original_prompt_blobs": [
+      "4baa962a93c96e7e56d8273abb6bc47d90f539e5",
+      "e59e306e82db3d5290798bd409b10dd854f5d036"
+    ],
+    "each_certificates": 56,
+    "each_I_nodes": 354,
+    "each_additional_anchors": 0,
+    "projection_wire_bytes": [
+      44490,
+      44487
+    ],
+    "numeric_prepared_bounds_or_objectives_recomputed": false,
+    "scope": "Existing bytes/topology/metadata only; projection files are not v4 execution results or all16 completion."
+  },
+  "publication_batches": [
+    [
+      "joint_prompt_codec.py",
+      "joint_subtree_rows.py",
+      "CONSERVATION_REPAIR_ZH.md"
+    ],
+    [
+      "tighten_joint_subtree.py",
+      "stage_sources.py"
+    ],
+    [
+      "bounded_runner.py"
+    ],
+    [
+      "mechanical bundles/manifests, reviews and readonly artifact evidence"
+    ]
+  ],
+  "executions": {
+    "Python_AST": 0,
+    "Python_import": 0,
+    "candidate_execution": 0,
+    "LP": 0,
+    "CDF": 0,
+    "exp": 0,
+    "RNG": 0,
+    "actor": 0,
+    "native": 0,
+    "VM": 0,
+    "H": 0,
+    "ref_mutation": 0
+  }
+}
