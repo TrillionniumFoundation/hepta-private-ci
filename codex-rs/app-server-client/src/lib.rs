@@ -785,6 +785,8 @@ mod tests {
     use futures::StreamExt;
     use pretty_assertions::assert_eq;
     use std::ops::Deref;
+    #[cfg(unix)]
+    use std::os::unix::fs::PermissionsExt;
     use std::path::Path;
     use tempfile::TempDir;
     use tokio::net::TcpListener;
@@ -845,7 +847,13 @@ mod tests {
         session_source: SessionSource,
         channel_capacity: usize,
     ) -> TestClient {
-        let codex_home = TempDir::new().expect("temp dir");
+        #[cfg(unix)]
+        let codex_home = tempfile::Builder::new()
+            .permissions(std::fs::Permissions::from_mode(0o700))
+            .tempdir();
+        #[cfg(not(unix))]
+        let codex_home = TempDir::new();
+        let codex_home = codex_home.expect("create private test Codex home");
         let config = Arc::new(build_test_config_for_codex_home(codex_home.path()).await);
         let state_db = init_state_db(config.as_ref())
             .await
