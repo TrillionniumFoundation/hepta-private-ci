@@ -1,0 +1,54 @@
+{
+  "schema": "ndu-two-point-implicit-z-run-v1",
+  "status": "frozen_before_execution",
+  "attempt": 1,
+  "platform": "Linux x86_64",
+  "python": "3.12.16",
+  "argv": [
+    "python",
+    "-I",
+    "-B",
+    "verify_two_point_z.py",
+    "result.json"
+  ],
+  "sources": [
+    {
+      "path": "TWO_POINT_IMPLICIT_Z_BSDE_ZH.md",
+      "bytes": 4478,
+      "sha256": "ed09f5c4d3e0770331cc061a27a5cebd6bdaaa2bfccba08e4edf2ad789810d4e",
+      "git_blob": "4b7c119a9fc05d9ce8aca6919fdb8f987a9817b3"
+    },
+    {
+      "path": "verify_two_point_z.py",
+      "bytes": 5160,
+      "sha256": "64f0c5bdb80bf6ab95d2fba199cecd585da4ed034562f7f6933acd45aee9c5dd",
+      "git_blob": "21f1be13ad284cf9c568195465cc77eb198cc0e0"
+    }
+  ],
+  "resources": {
+    "cpu_soft_seconds": 2,
+    "cpu_hard_seconds": 3,
+    "address_space_bytes": 134217728,
+    "file_bytes": 131072,
+    "core_bytes": 0,
+    "allowed_cpu_count": 1,
+    "nice": 15,
+    "child_processes": 0
+  },
+  "scientific_scope": {
+    "innovation": "two equiprobable atoms -1,+1",
+    "delta": "1/1",
+    "alpha": "1/4",
+    "eta": "1/2",
+    "theta_domain": [
+      "-1/16",
+      "1/16"
+    ],
+    "learning_rate": "1/16",
+    "rng_calls": 0,
+    "model_calls": 0,
+    "training_steps": 0
+  },
+  "real_candidate_accepted": false,
+  "rerun_authorized": false
+}
