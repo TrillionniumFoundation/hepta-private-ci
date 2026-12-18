@@ -1,0 +1,26 @@
+{
+  "schema": "terminal-finish-independent-reader-static-peer-review-v1",
+  "reviewer": "law_derivatives",
+  "result": "no_blocking_findings_for_exact_frozen_48_cases",
+  "execution": "No reader or model executed; full four files read; sha256sum and raw RESULT cosine-defined fields inspected.",
+  "files": {
+    "audit_finish.py": "854a95b712a7d79143b35e2c1a00959775ed30e24c69ff0ff6ab7ea726259b9f",
+    "audit_metrics.py": "2255de6ffbf55594254952a23fc7969e9c0371b42ae83f14aed9f98f2d973aad",
+    "INPUTS.json": "b09a28dcb25d89bb54f1d8b60ca05626b8f786abb1f7626d808de6d8bbbdb49e",
+    "README_ZH.md": "a2b61262d31c42c9da61165872a48d0a1f2f9936fd112d77b3dbc1d3dcfdeefa"
+  },
+  "checks": [
+    "Scalar fsum MSE, norm and dot products plus Python stable ranking are independent of producer matrix operations; undefined-target rank9 and reciprocal0 agree.",
+    "15 arrays per case =14 metric arrays+1 identity array; 48*15+48*11=1248 comparisons. Exact row set and cardinality imply12*2=24 endpoints.",
+    "72 CFG trace entries compare against source prefix inputs; each pair charged2, k25zero, fullpath2/4/16/50. Exact output bytes checked independently at24 endpoints.",
+    "37 linear layers:35 run72 times;2 context_proj layers run36 times, giving2592 layer invocations and39522926592 MAC. Shape-based recomputation avoids naive37*72.",
+    "All current48 original summaries report8 defined target cosines; no all-undefined None branch in this exact artifact contract.",
+    "README correctly separates72 new+600 historical prefix=672 acquisition NFE,792 old Natural36 calls, deployment path costs and absent encoder/CLIP/end-to-end costs.",
+    "Wholebatch8 policy unit and repeated8-image content limitation explicit; complete7 uses14 versus finish7uses16; no model-speed, new-sample generalization or preregistered-quality claim."
+  ],
+  "limitations": [
+    "This verifies saved weight-hash records, not live model buffers, as correctly disclosed.",
+    "The None-summary comparison path is not general-purpose: numpy isnan on object None would raise. Current exact48 inputs have all8 defined target cosines; future datasets need a new reader version if admitting that case.",
+    "Outer execution must bind the full published reader commit including INPUTS.json/README and retain failures; source_commit CLI text alone is an attestation, not a content lookup."
+  ]
+}
