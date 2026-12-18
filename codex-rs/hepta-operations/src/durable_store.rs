@@ -625,6 +625,10 @@ impl DurableOperationStore {
         .execute(&mut *tx)
         .await
         .map_err(sqlx_error)?;
+        #[cfg(test)]
+        terminal_midtransaction_crash_tests::after_ledger_update(&mut tx, &operation, receipt, now)
+            .await;
+
         if let Some(status) = load_outbox_tx(
             &mut tx,
             &operation.intent.destination,
@@ -1521,3 +1525,7 @@ fn sqlx_error(error: sqlx::Error) -> DurableOperationError {
 #[cfg(test)]
 #[path = "durable_store_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "terminal_midtransaction_crash_tests.rs"]
+mod terminal_midtransaction_crash_tests;
