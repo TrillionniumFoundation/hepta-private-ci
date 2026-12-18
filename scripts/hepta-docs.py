@@ -164,6 +164,252 @@ def need(ok, msg):
         die(msg)
 
 
+WORKFLOW_ARCHIVES = (
+    (
+        "qualification/rust-consolidation/historical-diagnostics/manifest.json",
+        "diagnostics",
+    ),
+    (
+        "qualification/rust-consolidation/eval-lock-source-retention/"
+        "0ff3a62e59359830c2a45e4e8d04c061e5a84575/manifest.json",
+        "eval",
+    ),
+    (
+        "qualification/rust-consolidation/historical-diagnostics/"
+        "7d321397fda8b06afda8f29d7ef71520995d5f12/manifest.json",
+        "authorized-read",
+    ),
+    (
+        "qualification/rust-source-retention/phase2/manifest.json",
+        "phase2",
+    ),
+)
+
+
+def archived_workflow_references() -> dict[str, set[str]]:
+    """Bind historical references to retained bytes, never a directory exemption.
+
+    Each admitted document may reference only workflows archived for the same
+    declared source commit. The manifest records and stored Git blob identities
+    are checked locally; this does not execute or qualify historical workflows.
+    """
+
+    admitted: dict[str, set[str]] = {}
+
+    def register(path, workflows):
+        need(path not in admitted, "duplicate archived reference document " + path)
+        admitted[path] = set(workflows)
+
+    for relative, kind in WORKFLOW_ARCHIVES:
+        manifest = ROOT / relative
+        if not manifest.exists() and not manifest.is_symlink():
+            continue
+        need(
+            manifest.is_file() and manifest.resolve() == ROOT.resolve() / relative,
+            "archive manifest path " + relative,
+        )
+        data = load(relative)
+        try:
+            if kind == "diagnostics":
+                need(data["schema"] == 1, "historical diagnostic archive schema")
+                groups = []
+                for source in data["sources"]:
+                    entries = []
+                    for entry in source["files"]:
+                        state = entry["source_state"]
+                        archived = entry["archive_state"]
+                        need(
+                            all(
+                                state[key] == archived[key]
+                                for key in ("mode", "type", "oid")
+                            ),
+                            "archive source state mismatch",
+                        )
+                        entries.append(
+                            (
+                                entry["source_path"],
+                                entry["archive_path"],
+                                state["mode"],
+                                state["type"],
+                                state["oid"],
+                                archived["bytes"],
+                                archived["sha256"],
+                            )
+                        )
+                    groups.append((source["source_commit"], entries))
+            elif kind == "eval":
+                need(
+                    data["schema"] == "rust-consolidation.eval-lock-source-retention.v1"
+                    and data["active_workflows_added"] is False,
+                    "eval archive schema or activation",
+                )
+                groups = [
+                    (
+                        data["source_commit"],
+                        [
+                            (
+                                entry["path"],
+                                entry["archive_path"],
+                                *entry["state"],
+                                entry["bytes"],
+                                entry["sha256"],
+                            )
+                            for entry in data["files"]
+                        ],
+                    )
+                ]
+            elif kind == "authorized-read":
+                need(data["active_workflow_changes"] == [], "active archived workflow")
+                groups = [
+                    (
+                        data["source"],
+                        [
+                            (
+                                entry["source_path"],
+                                entry["destination"],
+                                entry["mode"],
+                                "blob",
+                                entry["blob"],
+                                entry["bytes"],
+                                entry["sha256"],
+                            )
+                            for entry in data["archived"]
+                        ],
+                    )
+                ]
+            else:
+                need(kind == "phase2", "unknown workflow archive kind")
+                material = data["source_materialization"]
+                need(
+                    material["original_generator_executed"] is False,
+                    "historical materializer activation",
+                )
+                groups = [
+                    (
+                        source["source"],
+                        [
+                            (
+                                entry["source_path"],
+                                entry["path"],
+                                entry["mode"],
+                                entry["type"],
+                                entry["sha"],
+                                entry["bytes"],
+                                entry["sha256"],
+                            )
+                            for entry in source["archive_entries"]
+                        ],
+                    )
+                    for source in material["sources"]
+                ]
+                need(
+                    sorted(data["authorized_source_heads_only"])
+                    == sorted(source for source, _ in groups),
+                    "phase2 archive source set",
+                )
+
+            manifest_workflows: set[str] = set()
+            seen_sources: set[str] = set()
+            for source, entries in groups:
+                need(
+                    isinstance(source, str)
+                    and re.fullmatch(r"[0-9a-f]{40}", source)
+                    and source not in seen_sources,
+                    "archive source identity",
+                )
+                seen_sources.add(source)
+                archive_root = manifest.parent
+                if kind in {"diagnostics", "phase2"}:
+                    archive_root /= source
+                else:
+                    need(archive_root.name == source, "archive source directory")
+                source_hashes: dict[str, str] = {}
+                document_paths: list[str] = []
+                workflows: set[str] = set()
+                for original, retained, mode, object_type, oid, size, digest in entries:
+                    original = canonical_git_path(original, "archive original path")
+                    retained = canonical_git_path(retained, "archive retained path")
+                    expected = (archive_root / original).relative_to(ROOT).as_posix()
+                    need(
+                        retained == expected
+                        or (
+                            original.endswith(".rs")
+                            and retained == expected + ".source"
+                        ),
+                        "archive retained path does not match source",
+                    )
+                    need(
+                        original not in source_hashes, "duplicate archived source path"
+                    )
+                    need(
+                        mode in {"100644", "100755"}
+                        and object_type == "blob"
+                        and isinstance(oid, str)
+                        and re.fullmatch(r"[0-9a-f]{40}", oid)
+                        and isinstance(digest, str)
+                        and re.fullmatch(r"[0-9a-f]{64}", digest)
+                        and type(size) is int
+                        and 0 <= size <= 16 * 1024 * 1024,
+                        "archive object metadata",
+                    )
+                    target = ROOT / retained
+                    need(
+                        target.is_file()
+                        and target.resolve() == ROOT.resolve() / retained,
+                        "archive object path " + retained,
+                    )
+                    with target.open("rb") as stream:
+                        raw = stream.read(size + 1)
+                    need(
+                        len(raw) == size
+                        and hashlib.sha256(raw).hexdigest() == digest
+                        and hashlib.sha1(
+                            b"blob " + str(size).encode("ascii") + b"\0" + raw
+                        ).hexdigest()
+                        == oid,
+                        "archive content identity " + retained,
+                    )
+                    source_hashes[original] = digest
+                    document_paths.append(retained)
+                    if WORKFLOW_REFERENCE_RE.fullmatch(original):
+                        workflows.add(original)
+                for document in document_paths:
+                    register(document, workflows)
+                manifest_workflows.update(workflows)
+
+                if kind == "eval":
+                    report_path = archive_root / "parser-contract-validation.json"
+                    if report_path.exists() or report_path.is_symlink():
+                        report_relative = report_path.relative_to(ROOT).as_posix()
+                        need(
+                            report_path.is_file()
+                            and report_path.resolve()
+                            == ROOT.resolve() / report_relative,
+                            "archive parser report path",
+                        )
+                        report = load(report_relative)
+                        controls = report["exact_source_controls_sha256"]
+                        need(
+                            report["schema"]
+                            == "a32-eval-lock.retained-parser-contract.v1"
+                            and report["source"] == source
+                            and report["historical_21_runs_claimed"] is False
+                            and report["archive_product_rust_activated"] is False
+                            and isinstance(controls, dict)
+                            and controls
+                            and all(
+                                path in source_hashes and source_hashes[path] == value
+                                for path, value in controls.items()
+                            ),
+                            "archive parser source binding",
+                        )
+                        register(report_relative, workflows.intersection(controls))
+            register(relative, manifest_workflows)
+        except (KeyError, TypeError, ValueError, OSError) as error:
+            die("invalid workflow archive " + relative + ": " + str(error))
+    return admitted
+
+
 def verify_exact_workflow_references() -> None:
     """Reject stale exact workflow paths in canonical docs and source registries.
 
@@ -173,6 +419,7 @@ def verify_exact_workflow_references() -> None:
     bindings cannot silently drift.
     """
 
+    archived = archived_workflow_references()
     roots = [ROOT / "docs", ROOT / "qualification"]
     files: list[Path] = []
     for root in roots:
@@ -193,7 +440,9 @@ def verify_exact_workflow_references() -> None:
             continue
         for match in WORKFLOW_REFERENCE_RE.finditer(text):
             workflow = match.group("path")
-            if not (ROOT / workflow).is_file():
+            if not (ROOT / workflow).is_file() and workflow not in archived.get(
+                path.relative_to(ROOT).as_posix(), set()
+            ):
                 line = text.count("\n", 0, match.start()) + 1
                 missing.append(f"{path.relative_to(ROOT)}:{line}: {workflow}")
     need(

@@ -231,18 +231,21 @@ fn original_begin_wire_replays_and_full_receipt_survives_compaction() {
             fixture.observation(&receipt),
         )
         .expect("settle");
+    drop(control);
     let before = fs::read(&fixture.path).expect("journal");
     let offset = before
         .windows(JOURNAL_PREFIX.len())
         .position(|value| value == JOURNAL_PREFIX.as_bytes())
         .expect("dependent suffix");
+    let mut control =
+        DurableInferenceControl::open(&fixture.path, /*capacity*/ 32).expect("reopen settled");
     control.compact_journal().expect("compact prefix");
+    drop(control);
     assert!(
         fs::read(&fixture.path)
             .expect("compacted")
             .ends_with(&before[offset..])
     );
-    drop(control);
     let control =
         DurableInferenceControl::open(&fixture.path, /*capacity*/ 32).expect("reopen compacted");
     assert_eq!(
