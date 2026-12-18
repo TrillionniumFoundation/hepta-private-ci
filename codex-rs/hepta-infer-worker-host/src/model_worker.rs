@@ -138,6 +138,7 @@ pub enum Error {
     FeatureLimit,
     FeatureOutputMismatch,
     FeatureContract,
+    FinalUseDenied,
 }
 
 impl fmt::Display for Error {
@@ -1014,6 +1015,13 @@ pub use frozen_stem_v4::StemPhysicalBatchReceiptV4;
 pub use frozen_stem_v4::StemPhysicalErrorV4;
 pub use frozen_stem_v4::StemSourceSequenceV4;
 pub use frozen_stem_v4::canonical_stem_source_digest_v4;
+
+#[path = "model_worker_stem_final_use.rs"]
+mod stem_final_use;
+pub use stem_final_use::BoundStemFeatureExecutionV1;
+pub use stem_final_use::StemFinalUseEntryEvidenceV1;
+pub use stem_final_use::VerifiedStemFeatureDispatchV1;
+pub use stem_final_use::validate_stem_final_use_entry_evidence_v1;
 
 #[cfg(test)]
 #[path = "model_worker_tests.rs"]
