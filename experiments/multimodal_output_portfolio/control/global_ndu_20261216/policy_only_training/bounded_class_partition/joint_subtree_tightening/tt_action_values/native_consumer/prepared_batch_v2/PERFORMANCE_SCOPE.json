@@ -1,0 +1,151 @@
+{
+  "schema": "hepta.tt-prepared-batch.performance-scope.v1",
+  "status": "SOURCE_LEVEL_DUPLICATION_REMOVED_FIXED_BUDGET_COMPLETION_UNMEASURED",
+  "original_failure": {
+    "actions_run_id": "50206482207",
+    "job_id": "154840093780",
+    "runner_receipt": {
+      "git_blob": "4623ceacb5b11fbc55091f4f60b28b280470df70",
+      "bytes": 17464,
+      "sha256": "fe07e87ae3cd495dc8b80d06f99f863aba20dca25599e405c41171452c2887e7"
+    },
+    "passed": false,
+    "phase_exit_code": -24,
+    "phase_timeout": false,
+    "group_absent": true,
+    "elapsed_before_publication": 21.505657422999995,
+    "usage": {
+      "parent_cpu_seconds": 0.122473,
+      "parent_maxrss_bytes": 27054080,
+      "reaped_child_maxrss_bytes": 33280000,
+      "reaped_descendant_cpu_seconds": 20.121489999999998,
+      "total_observed_cpu_seconds": 20.243962999999997
+    },
+    "limits": {
+      "affinity": [
+        0
+      ],
+      "nice": 15,
+      "python": "3.12.16",
+      "rlimit_as": [
+        268435456,
+        268435456
+      ],
+      "rlimit_core": [
+        0,
+        0
+      ],
+      "rlimit_cpu": [
+        20,
+        21
+      ],
+      "rlimit_fsize": [
+        8388608,
+        8388608
+      ]
+    },
+    "complete_prefix": {
+      "rows": 2069,
+      "optimistic_Rhi": 1152,
+      "feasible_Rlo": 917,
+      "every_complete_row_native_equals_VM": true,
+      "verification_json_present": false,
+      "request_jsonl_blob": "d3d4952ffde8f506b1fcc9037f6c9bd7ec0ae289",
+      "provenance": "Root inspected the recovered original JSONL; this source-preparation agent read the complete runner receipt but did not independently recount that JSONL."
+    },
+    "prefix_is_not_full_success": true,
+    "artifact_zip": {
+      "artifact_id": "17193138561",
+      "bytes": 1356515,
+      "sha256": "8ac00fda7447de5b8149a8159321aebadce6da87b04713506028b72262677448",
+      "provenance": "Root recovered and inspected actual Actions artifact."
+    }
+  },
+  "source_level_observation": {
+    "upstream_commit": "dc7c2d68440cc030426054e19665b6f20a85290a",
+    "program_blob": "6656756e67180e75079c9fa3fbb2590010397d25",
+    "runtime_blob": "fc63fc236a4cbf56e4445c6b7e14ffc5e08feae4",
+    "decoder_blob": "065b32ce7d725fd92f537804b529975b6cf81851",
+    "old_consumer_blob": "cc6f2f97039d19c817a29cb48ce66512bec02f3f",
+    "old_behavior": "Public execute_program re-runs full verify_program for each case, including a supplied VerifiedProgram. Primitive decoding, canonicalization and semantic/static validation repeat for the same two canonical byte strings.",
+    "measured_CPU_fraction": null,
+    "causal_profile_performed": false
+  },
+  "candidate": {
+    "helper": {
+      "bytes": 5260,
+      "sha256": "ada2c47ccc7d4d7b19c14da636841912698c8f8a4f20172d446d3e5e4c20437d",
+      "git_blob": "8fc44f4a2376ffce497b4a1b90c43a18ce4c32fe"
+    },
+    "consumer": {
+      "bytes": 15150,
+      "sha256": "78886ac67078f4c5aa07a0a76236c14fe7e33056b539c94b282bf56de47161a9",
+      "git_blob": "a6db95dc0138cc784be165ef6aa25f06eed752e6"
+    },
+    "equivalence_protocol": {
+      "bytes": 5068,
+      "sha256": "c1d832d08ebdd331bb0a888bedd08a0535b96c1661dd1904fac0bb8a57e9bcc2",
+      "git_blob": "1f00541754d70c5c0c9cc255a17c1f7b7a43fe84"
+    },
+    "runner": {
+      "bytes": 26423,
+      "sha256": "9a910a1abcc7ce8662fe984d445b8b5ca3cc644a95ead8bdc061077a349e9139",
+      "git_blob": "5aa0d7a3ed4064a375230141e17c58efd656091c"
+    },
+    "complete_request_count": 2304,
+    "actual_native_calls_required": 2304,
+    "fresh_VM_calls_required": 2304,
+    "factory_full_verifier_admissions_required": 2,
+    "per_case_ticks": 175,
+    "per_case_heap_bytes": 0,
+    "per_case_call_depth": 1,
+    "each_case_preserves": [
+      "Fresh original _Machine",
+      "Original checked.as_dict decoding and scalar export checks",
+      "Original invoke and report",
+      "Full per-case report/hash generation",
+      "Whole-u64 and lossless report reconstruction",
+      "Original arguments, error paths and limits"
+    ],
+    "removed_work": "Only repeated factory-equivalent full static verification of already admitted exact canonical bytes. No per-case results, reports, machine states or native calls are cached.",
+    "public_verifier_or_execute_program_changed": false,
+    "optional_bounded_resource_qualification": "Not called in the fixed TT None path; its original qualifier remains capable of additional verification when explicitly requested."
+  },
+  "fixed_resources": {
+    "wall_seconds": 60,
+    "cpu_seconds": [
+      20,
+      21
+    ],
+    "aggregate_observed_cpu_seconds": 20,
+    "address_space_bytes": 268435456,
+    "affinity_cores": 1,
+    "nice": 15,
+    "core_bytes": 0,
+    "file_size_bytes": 8388608,
+    "success_artifact_bytes": 8388608,
+    "case_jsonl_bytes": 2097152,
+    "cleanup_seconds": 2,
+    "automatic_retries": 0
+  },
+  "acceptance": {
+    "all_2304_required": true,
+    "same_frozen_science_and_upstream": true,
+    "no_prefix_stitching": true,
+    "no_old_830_replay": true,
+    "automatic_retries": 0,
+    "resource_increase": false,
+    "actual_original_artifacts_required": true
+  },
+  "nonclaims": {
+    "CPU_time_attribution": false,
+    "speedup_measured": false,
+    "will_fit_20_CPU_seconds": false,
+    "AST_import_or_compile_performed": false,
+    "benchmark_performed": false,
+    "public_API_adopted": false,
+    "model_or_training_result": false,
+    "shared85_or_global_NDU_optimality": false
+  },
+  "failure_policy": "Any new timeout/CPU/format/validation failure remains a failure. Preserve original artifacts and reason from evidence; do not raise caps, skip cases, stitch prefixes or automatically retry."
+}

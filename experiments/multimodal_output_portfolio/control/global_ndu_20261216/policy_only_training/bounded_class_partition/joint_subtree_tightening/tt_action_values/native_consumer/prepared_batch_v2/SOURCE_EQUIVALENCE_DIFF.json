@@ -1,0 +1,235 @@
+{
+  "schema": "hepta.tt-prepared-native.source-equivalence-diff.v1",
+  "source_only": true,
+  "AST": false,
+  "import": false,
+  "VM": false,
+  "native": false,
+  "just_fmt": false,
+  "H_calls": 0,
+  "ref_updates": 0,
+  "old_failure_receipt": "4623ceacb5b11fbc55091f4f60b28b280470df70",
+  "upstream56_bundle_unchanged": "6eeec3d60281c507b3676241b2682a7367f70e41",
+  "exact_source_derivation_checks": {
+    "helper_body": true,
+    "consumer": true,
+    "runner": true,
+    "ci": true,
+    "workflow": true
+  },
+  "old_inputs": 34,
+  "new_inputs": 35,
+  "changed_inputs": [
+    "consume_tt_native.py",
+    "PROTOCOL_ZH.md"
+  ],
+  "added_inputs": [
+    "prepared_scalar_batch.py"
+  ],
+  "pins": {
+    "helper": {
+      "bytes": 5260,
+      "sha256": "ada2c47ccc7d4d7b19c14da636841912698c8f8a4f20172d446d3e5e4c20437d",
+      "git_blob": "8fc44f4a2376ffce497b4a1b90c43a18ce4c32fe"
+    },
+    "consumer": {
+      "bytes": 15150,
+      "sha256": "78886ac67078f4c5aa07a0a76236c14fe7e33056b539c94b282bf56de47161a9",
+      "git_blob": "a6db95dc0138cc784be165ef6aa25f06eed752e6"
+    },
+    "protocol": {
+      "bytes": 5068,
+      "sha256": "c1d832d08ebdd331bb0a888bedd08a0535b96c1661dd1904fac0bb8a57e9bcc2",
+      "git_blob": "1f00541754d70c5c0c9cc255a17c1f7b7a43fe84"
+    },
+    "runner": {
+      "bytes": 26423,
+      "sha256": "9a910a1abcc7ce8662fe984d445b8b5ca3cc644a95ead8bdc061077a349e9139",
+      "git_blob": "5aa0d7a3ed4064a375230141e17c58efd656091c"
+    },
+    "closure": {
+      "bytes": 15752,
+      "sha256": "b91ad727d82a2c6d50dfe9572ea92bcebb78e6b95850e5f37e36b623b5fab585",
+      "git_blob": "c6219433b2d33db6a416b124202047174a041090"
+    },
+    "ci": {
+      "bytes": 17864,
+      "sha256": "345b688cacc6bd88ddc121cfe019f761fa0b8e3282b3f86036fb334715ece564",
+      "git_blob": "0f9314aaf3e11d67ae4f9f0ba514e8230aaaad19"
+    },
+    "workflow": {
+      "bytes": 5257,
+      "sha256": "0e98cff347f93707b9dd493930169b128b4b6c6f45cbb0ac250504c83d5cf04f",
+      "git_blob": "bd43048136db0c729ae9618071ef0e2f49701037"
+    }
+  },
+  "consumer_exact_substitutions": [
+    {
+      "old": "\"\"\"Consume the completed TT q artifact once through unchanged native selectors.\n",
+      "new": "\"\"\"Consume fixed TT q data through native selectors and a verified VM batch.\n"
+    },
+    {
+      "old": "ROLES = {20086:",
+      "new": "PREPARED_PIN = {\"bytes\":5260,\"sha256\":\"ada2c47ccc7d4d7b19c14da636841912698c8f8a4f20172d446d3e5e4c20437d\",\"git_blob\":\"8fc44f4a2376ffce497b4a1b90c43a18ce4c32fe\"}\nROLES = {20086:"
+    },
+    {
+      "old": "def compare(request, odds, entry, program, execute, host, variant, stream, output):",
+      "new": "def compare(request, odds, entry, execute, host, variant, stream, output):"
+    },
+    {
+      "old": "vm = execute(program, variant[\"export\"], request[\"arguments\"],",
+      "new": "vm = execute(variant[\"export\"], request[\"arguments\"],"
+    },
+    {
+      "old": "\"TT_ORIGINAL_INPUT_INDEX.json\": request_api.MATH_INDEX,\n        \"consume_tt_native.py\": identity(own)})",
+      "new": "\"TT_ORIGINAL_INPUT_INDEX.json\": request_api.MATH_INDEX,\n        \"prepared_scalar_batch.py\": PREPARED_PIN, \"consume_tt_native.py\": identity(own)})"
+    },
+    {
+      "old": "    from hepta.hia_program_runtime import execute_program\n",
+      "new": ""
+    },
+    {
+      "old": "    from hepta.hia_program_native import emit_program_machine, compile_program_machine\n",
+      "new": "    from hepta.hia_program_native import emit_program_machine, compile_program_machine\n    prepared_api = loaded(\"frozen_prepared_scalar_batch\", raw[\"prepared_scalar_batch.py\"],\n                          args.root / \"prepared_scalar_batch.py\")\n"
+    },
+    {
+      "old": "            need(program.canonical_bytes == independent.canonical_bytes, \"unchanged assembly/Core\")\n",
+      "new": "            need(program.canonical_bytes == independent.canonical_bytes, \"unchanged assembly/Core\")\n            execute_prepared, batch_admission = prepared_api.prepare_scalar_batch(program.canonical_bytes)\n            need(batch_admission[\"schema\"] == \"hepta.tt-prepared-scalar-batch.admission.v1\"\n                 and batch_admission[\"program_sha256\"] == program.sha256\n                 and batch_admission[\"input_sha256\"] == program.input_sha256\n                 and batch_admission[\"factory_full_verifier_admissions\"] == 1\n                 and batch_admission[\"public_verifier_modified\"] is False\n                 and batch_admission[\"runtime_result_cache\"] is False\n                 and batch_admission[\"fresh_original_machine_each_call\"] is True, \"prepared admission\")\n            variant[\"prepared_admission\"] = batch_admission\n"
+    },
+    {
+      "old": "compare(request, odds, entry, program, execute_program, host, variant, stream, args.output)",
+      "new": "compare(request, odds, entry, execute_prepared, host, variant, stream, args.output)"
+    },
+    {
+      "old": "\"schema\": \"hepta.teacher.tt-actual-q-native.v1\"",
+      "new": "\"schema\": \"hepta.teacher.tt-actual-q-native.prepared.v1\""
+    },
+    {
+      "old": "\"policy_update_executed\": False}}",
+      "new": "\"policy_update_executed\": False, \"immutable_prepared_batch\": True}}"
+    },
+    {
+      "old": "    usage, children = resource.getrusage(resource.RUSAGE_SELF), resource.getrusage(resource.RUSAGE_CHILDREN)\n",
+      "new": "    result[\"prepared_factory_admissions\"] = sum(v.get(\"prepared_admission\", {}).get(\n        \"factory_full_verifier_admissions\", 0) for v in result[\"variants\"])\n    if result[\"passed\"] and result[\"prepared_factory_admissions\"] != 2:\n        result.update(passed=False, final_prepared_admission_error=\"one admission per fixed variant required\")\n    usage, children = resource.getrusage(resource.RUSAGE_SELF), resource.getrusage(resource.RUSAGE_CHILDREN)\n"
+    }
+  ],
+  "runner_exact_substitutions": [
+    {
+      "old": "PINS = {\n    \"upstream_bundle.json\": {\"bytes\":780259,\"sha256\":\"a3480590f3461fda3e5aa48bf49a6026f620ce8b0a17e39b9dbbab7e350f836a\",\"git_blob\":\"6eeec3d60281c507b3676241b2682a7367f70e41\"},\n    \"bounded_odds_r20085_b1000.hia\": {\"bytes\":9721,\"sha256\":\"da8d31b37fa81301be98aa6430991854d3bf4755f0f942f90b24324312c8eb40\",\"git_blob\":\"646831e46590d1f0227797e5baaa204a7b9b0724\"},\n    \"bounded_odds_r20085_b1000.core.json\": {\"bytes\":61089,\"sha256\":\"6d3a2d8ebf56621fe237efc26eacfd21a8dc6ff0c674e4dee05f89a86256165f\",\"git_blob\":\"e7f4d4500d03a5e6a217069542437dadcb397f43\"},\n    \"bounded_odds_r20086_b1000.hia\": {\"bytes\":9721,\"sha256\":\"53dd1da0252b0c64a4fb2a686b8c2b1acf3dbdc33d1a150c96a468086e9414e1\",\"git_blob\":\"8b791f795741f50a4e36a4d1d761c2053df18abe\"},\n    \"bounded_odds_r20086_b1000.core.json\": {\"bytes\":61089,\"sha256\":\"e90bea4fbe35ceed06cc0193fb80210c21c4871e646f10dba2991f40239f392a\",\"git_blob\":\"2f6d7473d723f0fbac49021face737df4386b767\"},\n    \"rational_odds_oracle.py\": {\"bytes\":6430,\"sha256\":\"d2b13dbfdb30eeee3048d7b875b69c36a8bd416ca4e795b1be3eb16b719d0994\",\"git_blob\":\"e335a8eed002888d9738c77beadea55c263623a6\"},\n    \"frozen_native_host.py\": {\"bytes\":21417,\"sha256\":\"cc6834cdeb253470d24539ebab0d1388b47ae4439e5aa061153188b79d5103b7\",\"git_blob\":\"3cd3cb5f164f874353d55e78fa98ab8249f01dde\"},\n    \"tt_native_requests.py\": {\"bytes\":11068,\"sha256\":\"d1dcbd8febf2371105debf1efd3db0f64caf359cd7baa27c1178e7fbec8cf6af\",\"git_blob\":\"32882015cf66cdcf6ad7a1299f6af5529c0d5533\"},\n    \"TT_PRODUCER_SOURCE_MANIFEST.json\": {\"bytes\":3327,\"sha256\":\"dd074629c1e481196c722cbfc2d90c79475d09f8a87c1cf603db36aa5732c684\",\"git_blob\":\"b68b3bc2fe763a9e14c1ec5e01a5bfaf7f9eb66c\"},\n    \"TT_ORIGINAL_INPUT_INDEX.json\": {\"bytes\":3690,\"sha256\":\"ae3618917692a808ffb96ac2523b354d752837a42fae38c20b0d05eb0b8b7dea\",\"git_blob\":\"3ef4bcd259ab43180c7bfb4d5247076fbd4f9112\"},\n    \"consume_tt_native.py\": {\"bytes\":13756,\"sha256\":\"babe4e3225664ab7e5e66ef1289e444367bb7500709246716cafbf52bf6d4d9f\",\"git_blob\":\"cc6f2f97039d19c817a29cb48ce66512bec02f3f\"},\n    \"frozen_phase.py\": {\"bytes\":5614,\"sha256\":\"20baba3f3f348a419fc113b807783d2afa8e0548584d8139b6d3b52800144d71\",\"git_blob\":\"b6e6ffa8e1fad77d9f23b217582d38409198567e\"},\n    \"PROTOCOL_ZH.md\": {\"bytes\":7311,\"sha256\":\"c43f3cf5c3719c36f6c105f01a10cd845f10a50749126d28b0cfa74f2c1d5e97\",\"git_blob\":\"19ee43727497448ac1e15e2389ee2fe693d6da64\"},\n    \"TT_ACTUAL_INPUT_INDEX.json\": {\"bytes\":6216,\"sha256\":\"221c6f522e29aa66acf1405bc86e2712b1b0e45f445ea1da2eb968deb63dd78c\",\"git_blob\":\"ab63af13eaac67db88c3b530bc5dab12de389ade\"},\n    \"artifact_manifest.json\": {\"bytes\":14189,\"sha256\":\"ea8484b23f1ce647d92ff7ff6fc01596ae07dde7cd989b7ba62cce1187ef7be6\",\"git_blob\":\"addc21c563a45a3e8bf905c6dccc708d7b74664c\"},\n    \"child_receipt.json\": {\"bytes\":16033,\"sha256\":\"d9d8d5caccf2b401185bc996f00abcb399251899212b6cbdcf1ee63ce123b6bb\",\"git_blob\":\"9ed3f17a2f21c0242ac9a70372889a73b7c30271\"},\n    \"parent_receipt.json\": {\"bytes\":13308,\"sha256\":\"7885bb7cbdbbfa9a3085fe5b837fc86dfa7284f09fb21395f475ee8c91b9442a\",\"git_blob\":\"478e03b1216cd5350fff269bc46c8bc810d8ff28\"},\n    \"prompt_00.json\": {\"bytes\":44663,\"sha256\":\"32351bbc710f456b34356882f1d66b0b80719dafd76bf47f8875044f7e39087b\",\"git_blob\":\"36f59b1433e9c462f3ea08e67dd55347b7bdc960\"},\n    \"prompt_01.json\": {\"bytes\":44658,\"sha256\":\"0aa05203aafcce7911d7a6605734432c6a4ad0aef18a7d67b296159fae4b7350\",\"git_blob\":\"9f466fdba41dd206a04584e83d34fc815335d676\"},\n    \"prompt_02.json\": {\"bytes\":47028,\"sha256\":\"1b3d7497a590c9f5042d19dbd6790d061177d39c739a7dd71addc8667e6ad1e5\",\"git_blob\":\"301923d67f4af66c8ea52ff045c6e9d727afd6bd\"},\n    \"prompt_03.json\": {\"bytes\":47020,\"sha256\":\"9c954bf30f8c1dd092c75a1d61e906c4f8c540881f10922536e8aafa2c129976\",\"git_blob\":\"cd0c26e1c5b4a8cc48ca09fc1e2f88156200a24d\"},\n    \"prompt_04.json\": {\"bytes\":44645,\"sha256\":\"e024c61b1a800e934125b909c11b6c43cf35e3a46fe0f518b67f4176037b49e0\",\"git_blob\":\"76440c19bbffe45a42ee520a853ee3da7bc6f278\"},\n    \"prompt_05.json\": {\"bytes\":44641,\"sha256\":\"93226fb89e61d2ff8a857cff6b1f69b050a413f1bed810ec15779081c47ed059\",\"git_blob\":\"9e495c3351818cbf34b80e19de85ebbfea6b438f\"},\n    \"prompt_06.json\": {\"bytes\":47022,\"sha256\":\"b428f2c7165960acc8de231a735c90b35d464666db87b789c1f3a2ac619a1145\",\"git_blob\":\"aca3574ef7c59079793f4566aa9bc02a0e4d992c\"},\n    \"prompt_07.json\": {\"bytes\":47037,\"sha256\":\"0f12030da781b6f440880aae2fcbf06cacb69e4c49d026eaa9f106251c7ae843\",\"git_blob\":\"bea2885f4f34cdf912854867ee75c566cb967e3f\"},\n    \"prompt_08.json\": {\"bytes\":47039,\"sha256\":\"3f234c5aace715971d122cdb236d0871ae75aaf758dcdd08871901461dbf4b0b\",\"git_blob\":\"6b00bdf3d580e8d0fdc7e60cade90c99d4cfb0cd\"},\n    \"prompt_09.json\": {\"bytes\":47039,\"sha256\":\"220d794b75949d9fde5f9f73b56e77821d23fa7ab0beade10efcf8af3aa8f55a\",\"git_blob\":\"52115ac455b564a2f2bf045ca4a8fe54e579995c\"},\n    \"prompt_10.json\": {\"bytes\":44437,\"sha256\":\"c986a9d29281b422342e3056c7b7f9f720eb4a318ae565a16004f16dad1c15f3\",\"git_blob\":\"529571742758431bc8d394fcdae33e18096655d1\"},\n    \"prompt_11.json\": {\"bytes\":44440,\"sha256\":\"b3ba3606b49da63d1acacab930ff10c8a2f6abbcf5c1d89b65964afbb055a9ba\",\"git_blob\":\"57ea833ccf20f651824daf7828b49b2e15679dfe\"},\n    \"prompt_12.json\": {\"bytes\":47031,\"sha256\":\"5a7ed75fe3ade78cf57aa206f4604abf73b26aa05e4d6d4ecc8e1b308a25a594\",\"git_blob\":\"ae0940985933a9a266c7e0985afa058df650535d\"},\n    \"prompt_13.json\": {\"bytes\":47037,\"sha256\":\"c0f5fe001f4f0f625d65879e6684df118a970131445d2a5cdaf4fad9aa5be7f3\",\"git_blob\":\"5c0c18b5074e3092132bf7b8f8c82cbc20bc62fd\"},\n    \"prompt_14.json\": {\"bytes\":44436,\"sha256\":\"af6a195ba0091a363ac22c6ab188115bae1ba3150f5a9610e606b04d03bc11fa\",\"git_blob\":\"eb0d45bdb97a011c0c814982044c24aca1ded098\"},\n    \"prompt_15.json\": {\"bytes\":44437,\"sha256\":\"49e6677194bae46a211b0e318bf08686857d549ef8b36bc17e6951d60782a295\",\"git_blob\":\"cee6db98c4c9259d74fc85fd59d35dd74bac619f\"},\n    \"result.json\": {\"bytes\":9489,\"sha256\":\"f6a1e366e09a00e85baaa0d50f3dc8aaeaf6279d8c75078c483d8fd035e25104\",\"git_blob\":\"bc064cdd5da7022a777c3baefe242cb3f1deb8c2\"}\n}",
+      "new": "PINS = {\n    \"upstream_bundle.json\": {\"bytes\":780259,\"sha256\":\"a3480590f3461fda3e5aa48bf49a6026f620ce8b0a17e39b9dbbab7e350f836a\",\"git_blob\":\"6eeec3d60281c507b3676241b2682a7367f70e41\"},\n    \"bounded_odds_r20085_b1000.hia\": {\"bytes\":9721,\"sha256\":\"da8d31b37fa81301be98aa6430991854d3bf4755f0f942f90b24324312c8eb40\",\"git_blob\":\"646831e46590d1f0227797e5baaa204a7b9b0724\"},\n    \"bounded_odds_r20085_b1000.core.json\": {\"bytes\":61089,\"sha256\":\"6d3a2d8ebf56621fe237efc26eacfd21a8dc6ff0c674e4dee05f89a86256165f\",\"git_blob\":\"e7f4d4500d03a5e6a217069542437dadcb397f43\"},\n    \"bounded_odds_r20086_b1000.hia\": {\"bytes\":9721,\"sha256\":\"53dd1da0252b0c64a4fb2a686b8c2b1acf3dbdc33d1a150c96a468086e9414e1\",\"git_blob\":\"8b791f795741f50a4e36a4d1d761c2053df18abe\"},\n    \"bounded_odds_r20086_b1000.core.json\": {\"bytes\":61089,\"sha256\":\"e90bea4fbe35ceed06cc0193fb80210c21c4871e646f10dba2991f40239f392a\",\"git_blob\":\"2f6d7473d723f0fbac49021face737df4386b767\"},\n    \"rational_odds_oracle.py\": {\"bytes\":6430,\"sha256\":\"d2b13dbfdb30eeee3048d7b875b69c36a8bd416ca4e795b1be3eb16b719d0994\",\"git_blob\":\"e335a8eed002888d9738c77beadea55c263623a6\"},\n    \"frozen_native_host.py\": {\"bytes\":21417,\"sha256\":\"cc6834cdeb253470d24539ebab0d1388b47ae4439e5aa061153188b79d5103b7\",\"git_blob\":\"3cd3cb5f164f874353d55e78fa98ab8249f01dde\"},\n    \"tt_native_requests.py\": {\"bytes\":11068,\"sha256\":\"d1dcbd8febf2371105debf1efd3db0f64caf359cd7baa27c1178e7fbec8cf6af\",\"git_blob\":\"32882015cf66cdcf6ad7a1299f6af5529c0d5533\"},\n    \"TT_PRODUCER_SOURCE_MANIFEST.json\": {\"bytes\":3327,\"sha256\":\"dd074629c1e481196c722cbfc2d90c79475d09f8a87c1cf603db36aa5732c684\",\"git_blob\":\"b68b3bc2fe763a9e14c1ec5e01a5bfaf7f9eb66c\"},\n    \"TT_ORIGINAL_INPUT_INDEX.json\": {\"bytes\":3690,\"sha256\":\"ae3618917692a808ffb96ac2523b354d752837a42fae38c20b0d05eb0b8b7dea\",\"git_blob\":\"3ef4bcd259ab43180c7bfb4d5247076fbd4f9112\"},\n    \"consume_tt_native.py\": {\"bytes\":15150,\"sha256\":\"78886ac67078f4c5aa07a0a76236c14fe7e33056b539c94b282bf56de47161a9\",\"git_blob\":\"a6db95dc0138cc784be165ef6aa25f06eed752e6\"},\n    \"frozen_phase.py\": {\"bytes\":5614,\"sha256\":\"20baba3f3f348a419fc113b807783d2afa8e0548584d8139b6d3b52800144d71\",\"git_blob\":\"b6e6ffa8e1fad77d9f23b217582d38409198567e\"},\n    \"PROTOCOL_ZH.md\": {\"bytes\":5068,\"sha256\":\"c1d832d08ebdd331bb0a888bedd08a0535b96c1661dd1904fac0bb8a57e9bcc2\",\"git_blob\":\"1f00541754d70c5c0c9cc255a17c1f7b7a43fe84\"},\n    \"TT_ACTUAL_INPUT_INDEX.json\": {\"bytes\":6216,\"sha256\":\"221c6f522e29aa66acf1405bc86e2712b1b0e45f445ea1da2eb968deb63dd78c\",\"git_blob\":\"ab63af13eaac67db88c3b530bc5dab12de389ade\"},\n    \"artifact_manifest.json\": {\"bytes\":14189,\"sha256\":\"ea8484b23f1ce647d92ff7ff6fc01596ae07dde7cd989b7ba62cce1187ef7be6\",\"git_blob\":\"addc21c563a45a3e8bf905c6dccc708d7b74664c\"},\n    \"child_receipt.json\": {\"bytes\":16033,\"sha256\":\"d9d8d5caccf2b401185bc996f00abcb399251899212b6cbdcf1ee63ce123b6bb\",\"git_blob\":\"9ed3f17a2f21c0242ac9a70372889a73b7c30271\"},\n    \"parent_receipt.json\": {\"bytes\":13308,\"sha256\":\"7885bb7cbdbbfa9a3085fe5b837fc86dfa7284f09fb21395f475ee8c91b9442a\",\"git_blob\":\"478e03b1216cd5350fff269bc46c8bc810d8ff28\"},\n    \"prompt_00.json\": {\"bytes\":44663,\"sha256\":\"32351bbc710f456b34356882f1d66b0b80719dafd76bf47f8875044f7e39087b\",\"git_blob\":\"36f59b1433e9c462f3ea08e67dd55347b7bdc960\"},\n    \"prompt_01.json\": {\"bytes\":44658,\"sha256\":\"0aa05203aafcce7911d7a6605734432c6a4ad0aef18a7d67b296159fae4b7350\",\"git_blob\":\"9f466fdba41dd206a04584e83d34fc815335d676\"},\n    \"prompt_02.json\": {\"bytes\":47028,\"sha256\":\"1b3d7497a590c9f5042d19dbd6790d061177d39c739a7dd71addc8667e6ad1e5\",\"git_blob\":\"301923d67f4af66c8ea52ff045c6e9d727afd6bd\"},\n    \"prompt_03.json\": {\"bytes\":47020,\"sha256\":\"9c954bf30f8c1dd092c75a1d61e906c4f8c540881f10922536e8aafa2c129976\",\"git_blob\":\"cd0c26e1c5b4a8cc48ca09fc1e2f88156200a24d\"},\n    \"prompt_04.json\": {\"bytes\":44645,\"sha256\":\"e024c61b1a800e934125b909c11b6c43cf35e3a46fe0f518b67f4176037b49e0\",\"git_blob\":\"76440c19bbffe45a42ee520a853ee3da7bc6f278\"},\n    \"prompt_05.json\": {\"bytes\":44641,\"sha256\":\"93226fb89e61d2ff8a857cff6b1f69b050a413f1bed810ec15779081c47ed059\",\"git_blob\":\"9e495c3351818cbf34b80e19de85ebbfea6b438f\"},\n    \"prompt_06.json\": {\"bytes\":47022,\"sha256\":\"b428f2c7165960acc8de231a735c90b35d464666db87b789c1f3a2ac619a1145\",\"git_blob\":\"aca3574ef7c59079793f4566aa9bc02a0e4d992c\"},\n    \"prompt_07.json\": {\"bytes\":47037,\"sha256\":\"0f12030da781b6f440880aae2fcbf06cacb69e4c49d026eaa9f106251c7ae843\",\"git_blob\":\"bea2885f4f34cdf912854867ee75c566cb967e3f\"},\n    \"prompt_08.json\": {\"bytes\":47039,\"sha256\":\"3f234c5aace715971d122cdb236d0871ae75aaf758dcdd08871901461dbf4b0b\",\"git_blob\":\"6b00bdf3d580e8d0fdc7e60cade90c99d4cfb0cd\"},\n    \"prompt_09.json\": {\"bytes\":47039,\"sha256\":\"220d794b75949d9fde5f9f73b56e77821d23fa7ab0beade10efcf8af3aa8f55a\",\"git_blob\":\"52115ac455b564a2f2bf045ca4a8fe54e579995c\"},\n    \"prompt_10.json\": {\"bytes\":44437,\"sha256\":\"c986a9d29281b422342e3056c7b7f9f720eb4a318ae565a16004f16dad1c15f3\",\"git_blob\":\"529571742758431bc8d394fcdae33e18096655d1\"},\n    \"prompt_11.json\": {\"bytes\":44440,\"sha256\":\"b3ba3606b49da63d1acacab930ff10c8a2f6abbcf5c1d89b65964afbb055a9ba\",\"git_blob\":\"57ea833ccf20f651824daf7828b49b2e15679dfe\"},\n    \"prompt_12.json\": {\"bytes\":47031,\"sha256\":\"5a7ed75fe3ade78cf57aa206f4604abf73b26aa05e4d6d4ecc8e1b308a25a594\",\"git_blob\":\"ae0940985933a9a266c7e0985afa058df650535d\"},\n    \"prompt_13.json\": {\"bytes\":47037,\"sha256\":\"c0f5fe001f4f0f625d65879e6684df118a970131445d2a5cdaf4fad9aa5be7f3\",\"git_blob\":\"5c0c18b5074e3092132bf7b8f8c82cbc20bc62fd\"},\n    \"prompt_14.json\": {\"bytes\":44436,\"sha256\":\"af6a195ba0091a363ac22c6ab188115bae1ba3150f5a9610e606b04d03bc11fa\",\"git_blob\":\"eb0d45bdb97a011c0c814982044c24aca1ded098\"},\n    \"prompt_15.json\": {\"bytes\":44437,\"sha256\":\"49e6677194bae46a211b0e318bf08686857d549ef8b36bc17e6951d60782a295\",\"git_blob\":\"cee6db98c4c9259d74fc85fd59d35dd74bac619f\"},\n    \"result.json\": {\"bytes\":9489,\"sha256\":\"f6a1e366e09a00e85baaa0d50f3dc8aaeaf6279d8c75078c483d8fd035e25104\",\"git_blob\":\"bc064cdd5da7022a777c3baefe242cb3f1deb8c2\"},\n    \"prepared_scalar_batch.py\": {\"bytes\":5260,\"sha256\":\"ada2c47ccc7d4d7b19c14da636841912698c8f8a4f20172d446d3e5e4c20437d\",\"git_blob\":\"8fc44f4a2376ffce497b4a1b90c43a18ce4c32fe\"}\n}"
+    },
+    {
+      "old": "result[\"schema\"] == \"hepta.teacher.tt-actual-q-native.v1\"",
+      "new": "result[\"schema\"] == \"hepta.teacher.tt-actual-q-native.prepared.v1\""
+    },
+    {
+      "old": "    for name in (\"LP_calls\", \"CDF_calls\", \"actor_calls\", \"RNG_calls\"):\n",
+      "new": "    require(result[\"prepared_factory_admissions\"] == 2, \"two actual prepared factory admissions\")\n    for name in (\"LP_calls\", \"CDF_calls\", \"actor_calls\", \"RNG_calls\"):\n"
+    },
+    {
+      "old": "\"policy_update_executed\": False}, \"finite same-data scope\")",
+      "new": "\"policy_update_executed\": False, \"immutable_prepared_batch\": True}, \"finite same-data scope\")"
+    },
+    {
+      "old": "        \"consume_tt_native.py\")",
+      "new": "        \"consume_tt_native.py\", \"prepared_scalar_batch.py\")"
+    },
+    {
+      "old": "        templates.append(template)\n",
+      "new": "        admission = variant[\"prepared_admission\"]\n        require(admission == {\"schema\": \"hepta.tt-prepared-scalar-batch.admission.v1\",\n            \"canonical_bytes\": len(read(output / (export + \".canonical.json\"))),\n            \"program_sha256\": template[\"program_sha256\"], \"input_sha256\": template[\"input_sha256\"],\n            \"factory_full_verifier_admissions\": 1, \"public_verifier_modified\": False,\n            \"fresh_original_machine_each_call\": True, \"runtime_result_cache\": False},\n            \"same canonical program, one factory admission and fresh per-case VM\")\n        templates.append(template)\n"
+    },
+    {
+      "old": "\"schema\": \"hepta.tt-actual-native.runner.v1\"",
+      "new": "\"schema\": \"hepta.tt-actual-native.prepared.runner.v1\""
+    },
+    {
+      "old": "\"original_tau_upper_range\": result[\"input_admission\"][\"tau_upper_range\"]}",
+      "new": "\"original_tau_upper_range\": result[\"input_admission\"][\"tau_upper_range\"],\n            \"prepared_factory_admissions\": result[\"prepared_factory_admissions\"],\n            \"public_runtime_adopted\": False}"
+    }
+  ],
+  "ci_exact_substitutions": [
+    {
+      "old": "GATE = \"experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/native_consumer\"",
+      "new": "GATE = \"experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/native_consumer/prepared_batch_v2\"",
+      "count": 1
+    },
+    {
+      "old": "RUN_TT_ACTUAL_NATIVE_20261217.json",
+      "new": "RUN_TT_PREPARED_NATIVE_20261218.json",
+      "count": 1
+    },
+    {
+      "old": "CLOSURE_BLOB = \"8c8304c3ce6f4d0ed8079dd8cd3fae929288ac6e\"",
+      "new": "CLOSURE_BLOB = \"c6219433b2d33db6a416b124202047174a041090\"",
+      "count": 1
+    },
+    {
+      "old": "\"ndu-tt-actual-native-actions-v1\"",
+      "new": "\"ndu-tt-prepared-native-actions-v1\"",
+      "count": 1
+    },
+    {
+      "old": "== 43",
+      "new": "== 44",
+      "count": 2
+    },
+    {
+      "old": "== 34",
+      "new": "== 35",
+      "count": 3
+    },
+    {
+      "old": "\"files\": 43, \"flat_original_inputs\": 34",
+      "new": "\"files\": 44, \"flat_original_inputs\": 35",
+      "count": 1
+    },
+    {
+      "old": "\"hepta.tt-actual-native.runner.v1\"",
+      "new": "\"hepta.tt-actual-native.prepared.runner.v1\"",
+      "count": 1
+    },
+    {
+      "old": "\"ndu-tt-actual-native-actions-artifact-v1\"",
+      "new": "\"ndu-tt-prepared-native-actions-artifact-v1\"",
+      "count": 1
+    }
+  ],
+  "workflow_exact_substitutions": [
+    {
+      "old": "name: NDU original TT action-values native consumer",
+      "new": "name: NDU fixed TT prepared-batch native consumer",
+      "count": 1
+    },
+    {
+      "old": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/native_consumer/RUN_TT_ACTUAL_NATIVE_20261217.json",
+      "new": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/native_consumer/prepared_batch_v2/RUN_TT_PREPARED_NATIVE_20261218.json",
+      "count": 1
+    },
+    {
+      "old": "ndu-tt-actual-q-native",
+      "new": "ndu-tt-prepared-q-native",
+      "count": 8
+    },
+    {
+      "old": "group: ndu-tt-prepared-q-native-20261217",
+      "new": "group: ndu-tt-prepared-q-native-20261218",
+      "count": 1
+    },
+    {
+      "old": "tt-actual-native:",
+      "new": "tt-prepared-native:",
+      "count": 1
+    },
+    {
+      "old": "NDU_HIA_GATE: experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/native_consumer",
+      "new": "NDU_HIA_GATE: experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/native_consumer/prepared_batch_v2",
+      "count": 1
+    },
+    {
+      "old": "Consume the original 2304 TT requests once in native and VM",
+      "new": "Consume all 2304 fixed requests with native and fresh prepared VM",
+      "count": 1
+    }
+  ],
+  "scope": "Text/JSON/source SHA only. Exact listed substitutions on original texts reproduce final sources; helper body only indentation/package-import relocation. No numerical execution or speed/fixed-budget completion claim."
+}
