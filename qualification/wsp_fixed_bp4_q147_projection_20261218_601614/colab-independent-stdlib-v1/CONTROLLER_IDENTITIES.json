@@ -1,0 +1,38 @@
+{
+  "schema": "hepta.Q147.colab_controller_identities.v1",
+  "cloud_request_id": "wsp601614-q147-stdlib-colab-9ad3e38c-v1",
+  "plan": {
+    "host": "rog",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-c",
+      "from pathlib import Path\nimport gzip,hashlib,json,subprocess,time,datetime\nroot=Path('/tmp/wsp601614-q147-colab-router-v1');root.mkdir(mode=0o700,exist_ok=False)\npacked=Path('/tmp/wsp601614-q147-colab-source-v1.py.gz').read_bytes()\nassert hashlib.sha256(packed).hexdigest()=='194d4c4a733a51509ab8e2efe59716371d7e51bf841a09f1c1038f161797c4f2'\nsource=gzip.decompress(packed)\nassert len(source)==251476 and hashlib.sha256(source).hexdigest()=='9ad3e38c002e0a66c59477e5702a2139e4b9dbfea89f05069faf2584b1964a0b'\nsource_path=root/'COLAB_SOURCE.private.py'\nwith source_path.open('xb') as f:f.write(source)\nrequest='wsp601614-q147-stdlib-colab-9ad3e38c-v1'\nargv=['/home/qian-qi/.local/bin/hepta-compute','plan','--provider','colab','--account','qiqian','--accelerator','cpu','--timeout','180','--json','--request-id',request,'--source',str(source_path)]\nclaim={'schema':'hepta.Q147.colab_plan_command.v1','request_id':request,'argv':argv,'source_sha256':hashlib.sha256(source).hexdigest(),'source_bytes':len(source),'started_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'cloud_execution_requested':False}\n(root/'PLAN_COMMAND.json').write_text(json.dumps(claim,sort_keys=True,indent=2)+'\\n')\nstart=time.monotonic()\ntry:\n cp=subprocess.run(argv,capture_output=True,timeout=120)\n (root/'PLAN.stdout').write_bytes(cp.stdout);(root/'PLAN.stderr').write_bytes(cp.stderr)\n receipt={**claim,'exit_code':cp.returncode,'wall_seconds':time.monotonic()-start,'stdout_sha256':hashlib.sha256(cp.stdout).hexdigest(),'stderr_sha256':hashlib.sha256(cp.stderr).hexdigest(),'stdout':cp.stdout.decode(),'stderr':cp.stderr.decode()}\nexcept BaseException as e:receipt={**claim,'error':repr(e),'wall_seconds':time.monotonic()-start}\n(root/'PLAN_RECEIPT.json').write_text(json.dumps(receipt,sort_keys=True,indent=2)+'\\n')\nprint(json.dumps(receipt,sort_keys=True),flush=True)\n"
+    ],
+    "cwd": "/tmp",
+    "idempotency_key": "wsp601614-q147-colab-plan-v1",
+    "session_id": "dpty-2b5f7c5a2a2197d713e4e8063ca527d027de55298f1a70a1dcff262c81d27f17"
+  },
+  "execute": {
+    "host": "rog",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-c",
+      "from pathlib import Path\nimport datetime,hashlib,json,subprocess,time\nroot=Path('/tmp/wsp601614-q147-colab-router-v1');p=json.loads((root/'PLAN_RECEIPT.json').read_bytes());j=json.loads(p['stdout'])['result']\nrequest='wsp601614-q147-stdlib-colab-9ad3e38c-v1'\nassert p['exit_code']==0 and j['state']=='PLANNED' and j['provider']=='colab' and j['account']=='qiqian' and j['request_id']==request and j['effects']=={}\nassert j['intent']['source_sha256']=='9ad3e38c002e0a66c59477e5702a2139e4b9dbfea89f05069faf2584b1964a0b' and j['intent']['timeout']==180 and j['intent']['accelerator']=='cpu'\nassert hashlib.sha256(Path(j['source']).read_bytes()).hexdigest()==j['intent']['source_sha256']\nargv=['/home/qian-qi/.local/bin/hepta-compute','execute','--request-id',request]\nclaim={'schema':'hepta.Q147.colab_execute_command.v1','request_id':request,'argv':argv,'plan_digest':j['digest'],'source_sha256':j['intent']['source_sha256'],'started_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'verification_attempt_limit':1,'new_optimization_or_candidate':False}\nwith (root/'EXECUTE_COMMAND.json').open('x') as f:json.dump(claim,f,sort_keys=True,indent=2)\nstart=time.monotonic()\ntry:\n cp=subprocess.run(argv,capture_output=True,timeout=420)\n (root/'EXECUTE.stdout').write_bytes(cp.stdout);(root/'EXECUTE.stderr').write_bytes(cp.stderr)\n receipt={**claim,'exit_code':cp.returncode,'wall_seconds':time.monotonic()-start,'stdout_sha256':hashlib.sha256(cp.stdout).hexdigest(),'stderr_sha256':hashlib.sha256(cp.stderr).hexdigest(),'stdout':cp.stdout.decode(),'stderr':cp.stderr.decode()}\nexcept BaseException as e:receipt={**claim,'error':repr(e),'wall_seconds':time.monotonic()-start,'execution_outcome':'unknown; inspect original request only'}\nwith (root/'EXECUTE_RECEIPT.json').open('x') as f:json.dump(receipt,f,sort_keys=True,indent=2)\nprint(json.dumps(receipt,sort_keys=True),flush=True)\n"
+    ],
+    "cwd": "/tmp",
+    "idempotency_key": "wsp601614-q147-colab-execute-v1",
+    "session_id": "dpty-fbb06043a3ca8ad3c9d74fa877489e1a896b356ee7c63dc3d8c3be56e60102d2"
+  },
+  "collect": {
+    "host": "rog",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-c",
+      "import datetime,hashlib,json,pathlib,subprocess,time\nroot=pathlib.Path(\"/tmp/wsp601614-q147-colab-router-v1\")\nrequest=\"wsp601614-q147-stdlib-colab-9ad3e38c-v1\"\ncmd=[\"/home/qian-qi/.local/bin/hepta-compute\",\"collect\",\"--request-id\",request]\nstarted=datetime.datetime.now(datetime.timezone.utc).isoformat(); t=time.monotonic()\nwith (root/\"COLLECT.stdout\").open(\"xb\") as out,(root/\"COLLECT.stderr\").open(\"xb\") as err:\n p=subprocess.Popen(cmd,stdout=out,stderr=err,start_new_session=True)\n try: rc=p.wait(timeout=240)\n except subprocess.TimeoutExpired:\n  import os,signal\n  os.killpg(p.pid,signal.SIGTERM)\n  try: p.wait(timeout=5)\n  except subprocess.TimeoutExpired: os.killpg(p.pid,signal.SIGKILL); p.wait()\n  rc=None\nrow={\"schema\":\"hepta.Q147.colab_collect_command.v1\",\"request_id\":request,\"argv\":cmd,\"started_utc\":started,\"wall_seconds\":time.monotonic()-t,\"exit_code\":rc,\"read_collection_only\":True,\"new_optimization_or_candidate\":False}\nfor name in (\"stdout\",\"stderr\"):\n b=(root/(\"COLLECT.\"+name)).read_bytes()\n row[name]=b.decode(\"utf-8\")\n row[name+\"_sha256\"]=hashlib.sha256(b).hexdigest()\n(root/\"COLLECT_RECEIPT.json\").write_text(json.dumps(row,sort_keys=True,indent=2)+\"\\n\")\nprint(json.dumps(row,sort_keys=True))\n"
+    ],
+    "cwd": "/tmp",
+    "idempotency_key": "wsp601614-q147-colab-collect-v1",
+    "session_id": "dpty-d13619b058e4fa7c9dda30492b0709465d2aace223c93851aaaaee41fbc43ef5"
+  },
+  "note": "Frozen helper source retrieved from original controller store; identifiers are receipts. Do not replay a completed scientific task."
+}
