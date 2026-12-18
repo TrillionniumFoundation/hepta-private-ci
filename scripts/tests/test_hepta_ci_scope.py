@@ -182,6 +182,18 @@ class ScopeTests(unittest.TestCase):
         for group in GROUPS - {"learning", "lifecycle"}:
             self.assertFalse(scope[group])
 
+    def test_plasticity_rollover_host_descriptor_and_regressions_require_learning(self):
+        for name in [
+            "plasticity_host.rs",
+            "plasticity_process_bootstrap.rs",
+            "plasticity_rollover_boundary_tests.rs",
+            "plasticity_process_bootstrap_lineage_tests.rs",
+        ]:
+            with self.subTest(name=name):
+                scope = select([f"codex-rs/hepta-agentd/src/{name}"])
+                self.assertTrue(scope["learning"])
+                self.assertTrue(scope["native"])
+
     def test_registry_is_runtime_consumed_lifecycle_input(self):
         scope = select(["docs/modules/MODULES.json"])
         self.assertTrue(scope["derived"])

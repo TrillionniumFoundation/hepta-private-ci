@@ -15,6 +15,7 @@ pub mod coverage_v1;
 mod durable_registry;
 mod generator_v3;
 mod legacy;
+mod live_registry_integrity;
 mod memory_budget;
 mod parameter_mutation_policy_v1;
 mod parameter_v2;
@@ -218,3 +219,7 @@ mod tests;
 #[cfg(test)]
 #[path = "cell_split_topology_tests.rs"]
 mod cell_split_topology_tests;
+
+#[cfg(test)]
+#[path = "live_registry_integrity_tests.rs"]
+mod live_registry_integrity_tests;

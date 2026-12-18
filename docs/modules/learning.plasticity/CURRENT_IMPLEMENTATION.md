@@ -1,5 +1,10 @@
 # learning.plasticity current implementation boundary
 
+The September 30 and October 1 audit records are retained in the original
+branch history. Their observations and run counts describe those revisions;
+current source and qualification boundaries are recorded below and in the
+implementation map.
+
 This document is the current-state companion to `TECHNICAL.md`. `TECHNICAL.md`
 contains both target architecture and stable requirements; this file states what is
 implemented now. A claim listed as **Implemented** is a source capability, not an
@@ -139,6 +144,33 @@ the current Running/ready Agentd generation before it reaches the parameter or t
 host entrypoint. There is no public Agentd wire method and no ambient/default writer:
 if the owner is not explicitly attached to `AgentdConfig`, plasticity remains absent.
 
+The owner pins its one succeeding Running generation from the immutable spawn
+identity and retains a successful-clock high-water mark across rejected requests.
+A regressed or unavailable clock fails closed. Final admission occurs after the
+registry's live-history scan, conflict/capacity checks and frame preparation. It
+rechecks cancellation and the exact Running/ready generation, then retains the
+local lifecycle mutex through synchronous append, durability confirmation and
+anchor completion. Draining is irreversible for this process and cannot be
+reopened by a late readiness probe or an older Fleet history. This mutex does not
+serialize another process's Fleet publication; a cancellation, expiry or external
+publication after admission does not undo an already admitted durable transaction.
+
+Both registries authenticate their complete live image against the retained
+expected header and trusted historical frame digests before returning positive
+history observations, and verify it again after a new synchronized write before
+returning its receipt. A detected corruption or I/O uncertainty permanently
+poisons the handle until explicit reopen and reconciliation. Writer health reflects
+this cached poison latch without performing another history scan. The scan is
+bounded by the registry file cap and uses fixed hash scratch space, but costs
+O(history bytes); target-host latency and durability evidence remain separate gates.
+
+The separate shared anchor/fence journal also checks its live retained header and
+trusted frame digests before acknowledging a fence or anchor, including an
+identical anchor retry, and confirms the image after new synchronized writes.
+Detected damage or uncertain I/O blocks later acknowledgements until reopen and
+reconciliation. Its `fence`, `anchor` and `previous_anchor` getters are historical
+snapshots; observing one does not authenticate the current file or clear poison.
+
 Immediately before admission, Agentd recomputes the current `ArtifactRegistry` and
 durable learning-ledger heads. Every owner-evidence query binds those heads, the exact
 artifact/window/dataset context and, for `ParameterSignal`, the actual eligibility,
@@ -235,8 +267,10 @@ exactly once; repeated advancement while that generation is still unacknowledged
 closed.
 
 The registry side has a separate unacknowledged-bootstrap recovery mode. It accepts
-only a physically empty file, the exact expected header with zero complete frames, or
-an incomplete first-frame crash tail. An incomplete first frame is truncated only
+only a physically empty file, an exact expected partial-header prefix, the exact
+expected header with zero complete frames, or an incomplete first-frame crash tail.
+Only explicit bootstrap resume may finish a matching partial header, and any
+mismatching prefix leaves bytes untouched. An incomplete first frame is truncated only
 after the exact scope/fence/capacity header validates. Any complete unacknowledged
 proposal frame returns `UnacknowledgedHistoryPresent` and leaves the bytes untouched
 for explicit reconciliation. Agentd rollover/resume uses this restricted mode rather
@@ -274,8 +308,33 @@ lineage mismatch and rollback-verification result. The host-owned
 forwarded to the controller. This removes caller-authored booleans from the plasticity product trust boundary. The
 repository qualification now composes this Observer-authenticated receipt with the
 external runtime owner for a source-level live cutover, forced stopped-host fault and
-separately authorized recovery generation. That proves repository composition only;
+separately authorized recovery generation. Those source controls assert repository composition only;
 target-host telemetry, rollback-domain independence and operator evidence remain external.
+
+## Final temporal admission and coverage
+
+Parameter admission authenticates the Generator, admission Observer, coverage
+Observer and each independent evaluation before preparation. It retains the
+authenticated evidence objects, including `coverage_attestation`, and rechecks
+their trust context, principal validity, scheduled revocation and time windows
+with the host's final clock after registry integrity/preflight work. The final
+time API does not authenticate a new payload or refresh an external trust store.
+A coverage receipt that expires at that gate rejects before writer-state change,
+append or anchor persistence. The source control
+`coverage_expiring_at_final_admission_preserves_writer_and_allows_valid_retry`
+asserts unchanged bytes, anchor and healthy state, then a valid later retry;
+the test name is not a run receipt.
+
+## Registry generation and consumption lineage
+
+The current V1 registry descriptor and previous-anchor rollover retain generation
+and recovery metadata. They do not carry a cumulative cross-generation proposal
+consumption index or inherited artifact/window budget. Admission of unsupported
+lineage fields or consumption-rollover modes is rejected. The descriptor,
+generation, drain/fence and clock controls do not establish cross-generation
+consumption continuity. That capability requires a separately specified durable
+lineage design and migration; four historical gap reproductions are not active
+qualification tests and are not reported as passing.
 
 ## Remaining external and composition gates
 

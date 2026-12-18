@@ -109,6 +109,7 @@ mod intelligence_product;
 mod intuition_policy;
 mod intuition_policy_service;
 mod intuition_policy_serving;
+mod iteration_envelope_wire;
 mod lane_b_runtime;
 #[cfg(target_os = "linux")]
 mod learning_withdrawal;
@@ -513,6 +514,7 @@ pub use intuition_policy::PreparedAgentdIntuitionDecisionV3;
 pub use intuition_policy::intuition_policy_record_id_v1;
 pub use intuition_policy::intuition_risk_rule_digest_v1;
 pub use intuition_policy_service::AgentdIntuitionServiceErrorV1;
+pub use iteration_envelope_wire::CanonicalIterationEnvelopeV1;
 pub use lane_b_runtime::AgentRunCoordinator;
 pub use lane_b_runtime::AgentRunError;
 pub use lane_b_runtime::CancellationDisposition;

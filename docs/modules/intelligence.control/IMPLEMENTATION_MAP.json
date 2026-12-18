@@ -576,6 +576,37 @@
         "codex-rs/hepta-intelligence/src/canonical_continuation_tests.rs"
       ],
       "sourcePathExists": true
+    },
+    {
+      "operation": "propose_authenticated_parameter_plasticity_with_final_time_v1",
+      "designOperation": "propose_authenticated_parameter_plasticity_with_final_time_v1",
+      "nativeSymbol": "propose_authenticated_parameter_plasticity_with_final_time_v1",
+      "sourcePath": "codex-rs/hepta-intelligence/src/plasticity_product.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_implemented_final_time_admission_current_candidate_qualification_pending_product_execution_not_proved",
+      "delegatedCallees": [],
+      "tests": [
+        "codex-rs/hepta-agentd/src/plasticity_runtime_clock_tests.rs::parameter_signature_that_expires_during_preparation_cannot_be_appended",
+        "codex-rs/hepta-agentd/src/plasticity_runtime_clock_tests.rs::final_clock_failure_or_regression_rejects_without_durable_effects",
+        "codex-rs/hepta-intelligence/src/plasticity_product_tests.rs::coverage_expiring_at_final_admission_preserves_writer_and_allows_valid_retry"
+      ],
+      "authority": "none"
+    },
+    {
+      "operation": "propose_authenticated_topology_plasticity_with_final_time_v1",
+      "designOperation": "propose_authenticated_topology_plasticity_with_final_time_v1",
+      "nativeSymbol": "propose_authenticated_topology_plasticity_with_final_time_v1",
+      "sourcePath": "codex-rs/hepta-intelligence/src/topology_product.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_implemented_final_time_admission_current_candidate_qualification_pending_product_execution_not_proved",
+      "delegatedCallees": [],
+      "tests": [
+        "codex-rs/hepta-agentd/src/plasticity_runtime_clock_tests.rs::topology_signature_that_expires_during_preparation_cannot_be_appended",
+        "codex-rs/hepta-agentd/src/plasticity_runtime_clock_tests.rs::final_clock_failure_or_regression_rejects_without_durable_effects"
+      ],
+      "authority": "none"
     }
   ],
   "productCallers": [
@@ -645,8 +676,12 @@
       "object": "3b44570e576fd0f5ca11710786fe7daafee7f8e1"
     },
     {
+      "path": "codex-rs/hepta-agentd/src/plasticity_runtime_clock_tests.rs",
+      "object": "7e6eab1378307f7705ae9a6f80d738230691f41e"
+    },
+    {
       "path": "codex-rs/hepta-agentd/src/state.rs",
-      "object": "50ee539b9ea9730170f1f083db194f2d27b680c1"
+      "object": "86592f3d28ba979d59e6d40960584e0c7edb71b3"
     },
     {
       "path": "codex-rs/hepta-context-compiler",
@@ -698,7 +733,7 @@
     },
     {
       "path": "codex-rs/hepta-intelligence/src/lib.rs",
-      "object": "6015026bfd07cb98a3cb62f9da044921f9e73065"
+      "object": "b15a999d7160e0e13d1b86a4c8bde48dfd6ff070"
     },
     {
       "path": "codex-rs/hepta-intelligence/src/lib_tests.rs",
@@ -750,7 +785,11 @@
     },
     {
       "path": "codex-rs/hepta-intelligence/src/plasticity_product.rs",
-      "object": "53f9c41ac18dfa24e7280ea1c06f834cb50aeeee"
+      "object": "f23e3ec4c6e1e56f41e925086dd08e2a441b812b"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/plasticity_product_tests.rs",
+      "object": "b1edb46e1d21afd6ba5cc35ccee922b6e1175f59"
     },
     {
       "path": "codex-rs/hepta-intelligence/src/prompt_delivery.rs",
@@ -766,7 +805,7 @@
     },
     {
       "path": "codex-rs/hepta-intelligence/src/topology_product.rs",
-      "object": "e8e9a9d7dd3e9299bdfda4ce7faeebc93f1798c9"
+      "object": "6a36d77c1c54026501afd1efc9fff189fbe9c281"
     },
     {
       "path": "codex-rs/hepta-intelligence/src/vertical.rs",

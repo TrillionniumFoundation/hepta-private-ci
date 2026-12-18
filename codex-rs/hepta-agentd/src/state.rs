@@ -1,5 +1,6 @@
 use std::sync::Arc;
 use std::sync::Mutex;
+use std::sync::MutexGuard;
 use std::time::SystemTime;
 use std::time::UNIX_EPOCH;
 
@@ -39,6 +40,9 @@ mod control;
 #[path = "state_current_objective.rs"]
 mod current_objective;
 pub(crate) use current_objective::CurrentObjectiveReadV1;
+
+#[path = "state_plasticity.rs"]
+mod plasticity;
 
 pub(crate) struct AgentdState {
     #[cfg(target_os = "linux")]
@@ -96,6 +100,12 @@ struct RuntimeState {
     admission_open: bool,
     drain_requested: bool,
     fenced: bool,
+}
+
+/// Retains the local lifecycle lock through one synchronous proposal append and
+/// anchor commit. It grants no selection, execution or promotion authority.
+pub(crate) struct PlasticityFinalAdmissionGuardV1<'a> {
+    _runtime: MutexGuard<'a, RuntimeState>,
 }
 
 impl AgentdState {
@@ -517,6 +527,7 @@ impl AgentdState {
             || !runtime.revocation_ready
             || !runtime.required_ports_ready
             || !runtime.admission_open
+            || runtime.drain_requested
             || runtime.fenced
         {
             return Err(AgentdError::GenerationFenced(
@@ -541,7 +552,9 @@ impl AgentdState {
 
     pub(crate) fn mark_app_server_ready(&self) -> Result<(), AgentdError> {
         let mut runtime = self.runtime.lock().map_err(poisoned_state)?;
-        if runtime.drain_requested {
+        // A late readiness probe cannot reopen this process after its one-shot
+        // drain has begun or its generation has been fenced.
+        if runtime.drain_requested || runtime.fenced {
             return Ok(());
         }
         if !runtime.app_server_ready {
@@ -683,6 +696,7 @@ impl AgentdState {
             && runtime.revocation_ready
             && runtime.required_ports_ready
             && runtime.admission_open
+            && !runtime.drain_requested
             && !runtime.fenced)
     }
 
@@ -694,6 +708,7 @@ impl AgentdState {
         let runtime = self.runtime.lock().map_err(poisoned_state)?;
         Ok(runtime.lifecycle == AgentLifecycle::Running
             && runtime.app_server_ready
+            && !runtime.drain_requested
             && !runtime.fenced)
     }
 
