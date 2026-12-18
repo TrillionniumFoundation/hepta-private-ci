@@ -1,0 +1,119 @@
+{
+  "kind": "independent_analytic_and_scipy_oracle_qualification",
+  "source_pins_before": {
+    "shared_control_contraction.py": {
+      "git_blob": "6becdaca42cf7ca0767ee87e24d153bf72f652cd",
+      "sha256": "a23a7ff4cee328564a8bb86394dc23b71488ae4bc488cb25f3c3ca3b3bcbde1e",
+      "bytes": 15269
+    },
+    "shared_moment_reachability.py": {
+      "git_blob": "a4459b4f3486a35af1c57f0d6e6c1396a4a5d1c3",
+      "sha256": "130587fd4a9c7ac995720cc69c9ef6928553d54a6aa50defff3fc1dee4c39063",
+      "bytes": 15606
+    },
+    "independent_oracles.py": {
+      "git_blob": "d68cf0401141a1d5e1f0ddd0c1aecdc8722286a9",
+      "sha256": "f868dd12adc1cade52bfe0400c4533962dc138584df52deb60812b190f72db5c",
+      "bytes": 13645
+    }
+  },
+  "source_pins_after": {
+    "shared_control_contraction.py": {
+      "git_blob": "6becdaca42cf7ca0767ee87e24d153bf72f652cd",
+      "sha256": "a23a7ff4cee328564a8bb86394dc23b71488ae4bc488cb25f3c3ca3b3bcbde1e",
+      "bytes": 15269
+    },
+    "shared_moment_reachability.py": {
+      "git_blob": "a4459b4f3486a35af1c57f0d6e6c1396a4a5d1c3",
+      "sha256": "130587fd4a9c7ac995720cc69c9ef6928553d54a6aa50defff3fc1dee4c39063",
+      "bytes": 15606
+    },
+    "independent_oracles.py": {
+      "git_blob": "d68cf0401141a1d5e1f0ddd0c1aecdc8722286a9",
+      "sha256": "f868dd12adc1cade52bfe0400c4533962dc138584df52deb60812b190f72db5c",
+      "bytes": 13645
+    }
+  },
+  "source_bytes_unchanged": true,
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "tests_run": 8,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "wall_seconds": 0.058968011000160914,
+  "metrics": {
+    "moments": {
+      "exact_distance_squared": "1/8000",
+      "merge_orders": 6,
+      "maximum_original_row_endpoint_error": 0.0,
+      "same_S_B_extra_e": "1/2000",
+      "incompatible_status": "not_reachable"
+    },
+    "range": {
+      "small_energy": 4.9999999999999995e-101,
+      "small_control": 1e+100,
+      "full_flow_rounds_to_identity": true,
+      "positive_increment_preserved": 1e-200,
+      "exact_ill_conditioned_gate": "admitted",
+      "classification": "NumericalRangeError, not EndpointNotReachable"
+    },
+    "classification": {
+      "orientation_reversal": "EndpointNotReachable",
+      "rank_collapse": "EndpointNotReachable",
+      "positive_scaling_1_03": "OutsideProvedRegion"
+    },
+    "noncommuting_ode": {
+      "gamma_error": 2.1006424808543296e-16,
+      "max_flow_error": 2.087405832681322e-16,
+      "max_control_error": 3.011990818015383e-16,
+      "max_momentum_residual": 2.6435624615740624e-18,
+      "max_horizontal_residual": 1.1134575275280421e-17,
+      "energy_error": 6.776263578034403e-19,
+      "coordinate_equivariance_error": 8.214504942232783e-18,
+      "ode_nfev": 47,
+      "compressed_dimension": 4,
+      "expected_maximum_dimension": 4
+    },
+    "partial_spd": {
+      "maximum_flow_or_control_error": 0.0,
+      "time_scaled_energies": [
+        6.206732981014477e-05,
+        6.206732981014477e-05
+      ]
+    },
+    "rank_one": {
+      "maximum_closed_form_error": 2.2938222598350433e-16,
+      "maximum_complement_error": 7.97643269042498e-17,
+      "iterations": 8,
+      "energy": 2.4998698018653918e-05
+    },
+    "boundary": {
+      "exact_status": "admitted",
+      "converted_V_minus_one_squared": "2426362476999365042050653225/5070602400912917605986812821504",
+      "converted_V_outside_conservative_gate": true,
+      "nearby": [
+        {
+          "delta_exact": "1468005/67108864",
+          "status": "admitted"
+        },
+        {
+          "delta_exact": "7340039/335544320",
+          "status": "outside_proved_region"
+        }
+      ],
+      "boundary_iterations": 9
+    },
+    "rank_zero": {
+      "rank": 0,
+      "energy": 0.0
+    }
+  },
+  "test_output": "test_exact_moment_bridge_shards_and_hidden_incompatibility (__main__.IndependentOracles.test_exact_moment_bridge_shards_and_hidden_incompatibility) ... ok\ntest_floating_range_failure_is_not_unreachability (__main__.IndependentOracles.test_floating_range_failure_is_not_unreachability) ... ok\ntest_global_reachability_and_local_scope_stay_distinct (__main__.IndependentOracles.test_global_reachability_and_local_scope_stay_distinct) ... ok\ntest_noncommuting_known_shooting_and_independent_ode (__main__.IndependentOracles.test_noncommuting_known_shooting_and_independent_ode) ... ok\ntest_partial_spd_oracle_and_time_scaling (__main__.IndependentOracles.test_partial_spd_oracle_and_time_scaling) ... ok\ntest_rank_one_turn_oracle_and_complement (__main__.IndependentOracles.test_rank_one_turn_oracle_and_complement) ... ok\ntest_scalar_boundary_and_outside_is_not_unreachable (__main__.IndependentOracles.test_scalar_boundary_and_outside_is_not_unreachable) ... ok\ntest_zero_rank_is_identity (__main__.IndependentOracles.test_zero_rank_is_identity) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.059s\n\nOK\n",
+  "binary64_not_interval_certificate": true,
+  "model_data_used": false,
+  "hia_native_execution": false,
+  "legacy_moment_pin_note": "Isolated copy removes exactly one redundant trailing LF from root working copy to execute original a4459b4 bytes. Root files were not modified; SOURCE_FREEZE.json records both SHA identities."
+}
