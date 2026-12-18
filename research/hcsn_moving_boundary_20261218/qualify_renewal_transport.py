@@ -118,6 +118,21 @@ def main():
         ):
             raise ValueError("prior evidence identity changed")
         prior = json.loads(prior_path.read_text())
+        for path, expected_pair in specification.get(
+            "operator_sha256_pairs", {}
+        ).items():
+            if [
+                prior["source_sha256"][path],
+                report["source_sha256"][path],
+            ] != expected_pair:
+                raise ValueError(
+                    f"unapproved operator source identity for reused grid: {path}"
+                )
+        if (
+            prior["source_sha256"]["moving_boundary.py"]
+            != report["source_sha256"]["moving_boundary.py"]
+        ):
+            raise ValueError("base numerical operator changed while reusing a grid")
         same_fields = [
             "times",
             "initial_margin",
@@ -165,20 +180,40 @@ def main():
         prior_case = None
         if prior is not None:
             prior_case = next(item for item in prior["cases"] if item["case"] == case)
+            if case["name"] not in protocol.get(
+                "case_selection", [c["name"] for c in protocol["cases"]]
+            ):
+                if not prior_case["passed"]:
+                    raise ValueError(
+                        "only a previously qualified case may be carried forward"
+                    )
+                row.update(
+                    passed=True,
+                    checks=prior_case["checks"],
+                    errors=prior_case["errors"],
+                    reused_entire_case=protocol["prior_evidence"],
+                )
+                save()
+                print(
+                    json.dumps({"case": case["name"], "reused_prior_pass": True}),
+                    flush=True,
+                )
+                continue
+            reused_intervals, reused_nodes = protocol.get("reuse_grid", [256, 384])
             previous = next(
                 item
                 for item in prior_case["grids"]
-                if item["intervals"] == 256
-                and item["nodes"] == 384
+                if item["intervals"] == reused_intervals
+                and item["nodes"] == reused_nodes
                 and item["status"] == "computed"
             )
-            accepted[(256, 384)] = {
+            accepted[(reused_intervals, reused_nodes)] = {
                 key: np.asarray(value) if isinstance(value, list) else value
                 for key, value in previous["result"].items()
             }
             row["reused_grid"] = {
-                "intervals": 256,
-                "nodes": 384,
+                "intervals": reused_intervals,
+                "nodes": reused_nodes,
                 "source": protocol["prior_evidence"],
             }
         grid_specs = [
@@ -355,7 +390,13 @@ def main():
             flush=True,
         )
     report["finished_at_utc"] = datetime.now(UTC).isoformat()
-    report["all_checks_passed"] = all(row["passed"] for row in report["cases"])
+    report["source_sha256_end"] = {
+        p: hashlib.sha256((ROOT / p).read_bytes()).hexdigest() for p in sources
+    }
+    report["source_unchanged"] = report["source_sha256"] == report["source_sha256_end"]
+    report["all_checks_passed"] = report["source_unchanged"] and all(
+        row["passed"] for row in report["cases"]
+    )
     save()
     print(
         json.dumps(

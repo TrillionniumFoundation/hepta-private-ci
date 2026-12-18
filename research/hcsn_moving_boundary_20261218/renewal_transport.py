@@ -71,14 +71,14 @@ def renewal_transport(
     if (
         times.ndim != 1
         or boundary.shape != times.shape
-        or not 2 <= len(times) <= 513
+        or not 2 <= len(times) <= 1025
         or times[0] != 0
         or not np.isfinite(times).all()
         or not np.isfinite(boundary).all()
         or not np.all(np.diff(times) > 0)
     ):
         raise ValueError(
-            "finite matching paths with 1..512 positive intervals are required"
+            "finite matching paths with 1..1024 positive intervals are required"
         )
     if (
         not np.isfinite(
