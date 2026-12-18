@@ -1,6 +1,6 @@
 # NDU 多模态 output portfolio：研究判断与实现决策
 
-本页连接仓库审计、条件推导与实际实验。当前新增固定网格共享前缀及完整独立复核、正单调有限求解、不可变 joint/count-N Rust 接口、总体误差与自适应反例、真实早期格式成功及新 Rust 工程门。全部失败、负结果、未知执行与来源范围保留。当前状态见 [CURRENT_STATUS](../CURRENT_STATUS_20261214_ZH.md)，关闭条件见 [BLOCKER_ACCEPTANCE](BLOCKER_ACCEPTANCE_ZH.md)。
+本页连接仓库审计、条件推导与实际实验。最新新增固定根η/风险状态、有限双滤波/DPP、样本partition更新的真实首跑、HIA三操作核与真实二进制/SMT、main009f十二文件审阅和V4 cache实现；最新范围见第11节。全部失败、负结果、未知执行与来源范围保留。当前状态见 [CURRENT_STATUS](../CURRENT_STATUS_20261214_ZH.md)，关闭条件见 [BLOCKER_ACCEPTANCE](BLOCKER_ACCEPTANCE_ZH.md)。
 
 ## 1. 判断
 
@@ -267,8 +267,8 @@ HIA 适合实现有清晰离散语义的动作 mask、预算账本、portfolio �
 | 项目 | 已有证据 | 还缺的决定性证据 |
 |---|---|---|
 | 共同控制状态 | encoder/历史充分性的条件证明 | 真实可达域充分性或可用近似误差界 |
-| 非线性备份 | JointAtom 原参考、正单调有限 Python、joint/count-N 与 entropic Rust 源、总体条件界 | 新 Rust 实测、owner/critic 消费者、严格数值包络与自然校准 |
-| controller 训练 | 有限递归梯度/等位移严格参考 | 同模型实际 critic 与共享权重端到端收益 |
+| 非线性备份 | JointAtom参考、正单调有限Python、joint/count-N与entropic Rust；新增12测试实际通过 | 新owner完整crate门、critic消费者、真实数值包络与自然校准 |
+| controller 训练 | 有限递归梯度与4轮partition更新真实首跑；明确共享独立策略类的差距 | 同模型实际critic、反馈控制与共享神经权重端到端收益 |
 | 共享策略 | 原85四态障碍、90解析修复、1152零扩展与四态F64机制、零点有限步证明 | 实际费用、152参数生产接线、全状态训练及独立自然收益；旧v5比率仍跨1 |
 | 实际数值 | 有理HIA控制核与原生执行 | 浮点生成/采样误差到控制目标的总界 |
 | 自然输入 | Natural36 及共享前缀 V2 完整原件/独立复核；已有 FieldSession/FINISH | 自然请求/因果特征/费用与 online NDU 接线，独立质量及四模态媒体输出 |
@@ -279,11 +279,11 @@ HIA 适合实现有清晰离散语义的动作 mask、预算账本、portfolio �
 
 ## 10. 当前资源与执行选择
 
-2026-12-18 新的[Colab 实际提交](colab_step_projection_reproduction_20261218/actual_submission/)已在 924c75f 保全：09:10 正常 plan 为 ready 的 qiqian/T4；唯一 execute 取得原 allocation/bind/submit_local 确认，但 run 观察超时，09:32:36 业务状态为 RECONCILIATION_REQUIRED。外层 exit 0 不是科学运行成功。对同一业务的正常 inspect 管理启动仍未知，没有重发 execute/allocate；旧十九件数据与新 reproduction 严格分开。
+2026-12-18新的[Colab实际提交](colab_step_projection_reproduction_20261218/actual_submission/)仍只有唯一原execute。原RECONCILIATION_REQUIRED之后，正常inspect-v5已观察到REMOTE_TERMINAL/compute_succeeded；CAS完整449B stdout自报云端scientific_complete与transport_complete。正常collect-v2实际失败COLAB_FIXED_CLOUD_RUNTIME_NO_LONGER_EXISTS，19科学文件仍缺。649e466保留当前安装源码闭包、原runner身份与实际CAS；终态写入在逐文件缓存之前，不能由终态推完整回收，也不能从源推定runtime消失责任方。旧inspect未知历史及其future-launch fence保留，新旧两组十九件严格分开。
 
 早期格式修复后的 run50254848491/attempt1 已实际通过，12 命令 exit 0，真实 just fmt 执行，完整 89,571 B/57 成员 ZIP 与全部 53 manifest 文件已在 88f2a69 归档。它绑定旧 29d14d2，不能覆盖新 e873 Rust 代码。Mac 两次新 Rust 门都未进入测试，V2 原 checkout 超时/cleanup EPERM 与后续 PID 只读观察见 [Mac 最终记录](mac_crate_gate/results_v2/)。
 
-新的 [Actions 工程门](joint_crate_actions_v1/)由 e85af9e 发布，真实源固定 e873、base b451，完整原 workspace 上运行 just test 后 just fmt；run50272875469 首次观察 queued。最终源码已通过 root 与独立静审，尚不能记成 Rust 测试成功。以下段落保留历史资源与失败原貌。
+旧[Actions工程门](joint_crate_actions_v1/)的run50272875469已真实编译并测试55项，54通过、旧loaded harness1失败；12新增joint/entropic全通过，完整ZIP在e8172dd。bc45090修正进程观测harness并包含新owner adapter；2cdf545唯一触发新的run50287439796，最近观察仍queued。其source与新增owner四测试须单独实际通过。以下段落保留历史资源与失败原貌。
 
 
 最新复核为2026-12-18 07:47 UTC：[正常资源查询原件](resource_recheck_20261218_0747/)显示Colab qiqian/T4已authenticated=true、ready=true、profile_binding_ready=true，active_runtime_count=0；资格仍不保证分配。Kaggle三个已配置账号仍HTTP_ERROR。两个查询实际exit0且日志完整，没有新云科学任务或账户轮换。下段05:42结果保留为当时选择desktop机制验收的历史依据，不能继续据此称Colab当前未认证。
@@ -295,3 +295,33 @@ HIA 适合实现有清晰离散语义的动作 mask、预算账本、portfolio �
 独立格式run50250701225在08:04 UTC结束为failure。完整42成员ZIP与平台SHA匹配，回执确认Git status因threaded lstat资源错误退出128，尚未调用just fmt；source pin、完整1,076路径diff及其0个formatter-owned变化检查已通过。此处是工程门的实际失败，完整原件保留，修复与后续真实格式执行另记，不改写policy90机制结果。
 
 2026-12-18 00:42纽约时间，正常hepta-compute的Colab qiqian evaluate返回AUTH_KEYRING_LOCKED，Kaggle已配置候选返回HTTP_ERROR，均ready=false；较早Colab ready的回执作为历史保留。小规模policy90机制验收随后已在已有desktop CPU reference完成，见5.2。实际metadata与工具版本检查已确认Python3.12.3、Torch2.14.1+cpu、NumPy2.4.6和just1.51.0；该preflight没有调用Torch模型、训练或科学计算。原始回执及待source闭包复核的选择见[环境记录](../global_ndu_20261216/policy_only_training/policy90_mechanism/environment_20261218/)。本次没有修改正常路由、凭证或资源限制。
+
+
+## 11. 2026-12-18 12:54 UTC：本轮新增证明、训练与实现
+
+### 根目标与风险状态
+
+固定根η必须与随机折扣的根单位一致；局部单位的风险参数为η_t=η_root D_t。每层固定相同局部η可能改动最优动作。9cc4/487720的7/7精确检查保留随机折扣联合性、STOP归零及错排反例。
+普通后验不能替代未归一化风险信息，只保存归一化风险belief还会丢掉partition质量。[88e968f首跑](fixed_eta_risk_filter/ACTUAL_RESULT_ZH.md)把物理滤波、参考分布风险滤波与DPP对照独立路径穷举：6组、134策略、16,402完整路径，其中128主策略在两参考观测分布下相同。完整策略保证限于非零风险、相同support及可行预算；零风险锥边界只保值。
+
+### 从误差界到真实更新
+
+[c3955df理论](self_normalized_risk_gradient/)证明自归一化梯度有限样本有偏，ESS不能代替置信界；随机分母下是联合误差事件，critic值误差也不能直接充作梯度误差。有效梯度误差与统一曲率界必须同时约束实际可行步，所需生产常数没有设为0。
+
+[partition训练首跑](partition_gradient_gate/ACTUAL_RESULT_ZH.md)直接估计Z=E exp(−ηR)的梯度，消除本有限模型中的随机分母。η=ln2，两步共享独立Bernoulli参数，R=2·1{动作不同}。四seed各65536路径，全部四轮执行：首步接受、随后三步hold；Z由23/32降为36241427185/57982058496。
+共享独立参数类最优5/8，差2640625/57982058496；真正历史反馈可达1/4，属于更大类，本次未达到。每轮先固定提交决定，再做真值审计。保留全部轮级计数、分数、决定及RNG状态，没有逐路径保存有序序列。实际CPU1.254668秒，parent测量1.360107931秒，原件含父回执73326B。PRNG不证明条件IID，此门不等于自然神经模型或BP替代。
+
+### HIA的实际新增范围
+
+三操作终值核计算u0+u1+select(u1,u0)，两个checked add保留溢出语义；dyadic共同分母和增长界解释其有限风险意义。22例在baseline/candidate native/VM四臂一致，每臂16正常和6溢出均保完整u64。直接object1088B、shared ELF13728B、五份SMT和349629B完整成本账已按服务hash核回。自有输入规范化推得778B canonical Core并匹配服务hash，这是内容身份推导，不是原unknown读取成功。
+独立SafeCore验证针对实际同一ELF，依赖明确caller/loader/stack/solver条件。baseline=candidate，artifact_bytes改善0、净收益false；外部费用null、full_search_cost_complete=false。ledger中未归属调用不能全计入此context，native child时间已包含于evaluation不能重复相加。
+该整数核及dyadic增长证明不自动覆盖训练所得非dyadic分母、完整risk filter或F32/F64/tensor/GPU。原canonical读取job仍unknown/cancel_unknown，未据后续hash改写。
+
+### 仓库与下一条实链
+
+[main009f新审阅](main009f_encoder_pipeline_audit/MAIN009F_ENCODER_PIPELINE_REVIEW_ZH.md)新增12源全文、301978B、7813行。公开V3/V4投影及序列评分存在；source_bytes摘要不等于真实预训练encoder，scalar cell score也不等于四类decoder完成回执。7c2c37a是历史PR base，三读current main仍009f，本轮没有新增main差分。
+
+[f6c3430 V4 cache](sequence_cache_v4/CONTRACT_AND_TEST_PLAN_ZH.md)新增退休Arc计费与实例内epoch/generation fence，并调用原Reader；6Rust文件新增473行、6必要测试待真实两crate工程门。新wrapper没有自动迁移全部旧调用点，owner/current-use与跨重启恢复仍开放。
+
+当前普通Colab缺完整模型snapshot输入，child的32MiB文件增长限额不能新建1.49GB完整权重；没有拆权重或改profile。预训练encoder四输入worker和一次生命周期controller已有源候选，未实际执行。
+下一独立门采用正常Colab内小共享生成器及真实合成四媒体反馈，不需外部model/input refs。先固定law、两步预算、生成参数、反馈/static同成本对照；它不补写旧19件原件，也不把固定codec或固定分配叫作foundation model。

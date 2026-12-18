@@ -1,5 +1,22 @@
 # 原目标剩余 blocker 的可验收定义
 
+## 2026-12-18 12:54 UTC：新增证据与仍开放项
+
+本轮继续实际推导、实现和受限首跑，未建立定时续研任务。以下是旧章节的最新状态；历史失败及unknown原样保留。
+
+| 项目 | 本轮已取得 | 仍开放 |
+| --- | --- | --- |
+| B0 根目标/信息状态 | 固定根η与随机折扣7/7精确检查；88e968f双滤波/DPP6组、134策略、16,402完整路径 | 自然状态充分性、全模态收益、共享神经参数全局最优 |
+| B2 联合Rust | e873首跑55测试中54通过；12新增joint/entropic均通过，旧loaded harness失败原件在e8172dd。bc45090修正harness并增加owner adapter，run50287439796仍queued | 新4个owner测试、完整crate工程门；实际Rust point绑定严格区间与自然总体误差 |
+| B3 训练更新 | c967b4c完整4轮／262,144路径计数，1接受3hold；Z降至0.6250455421、共享类差4.55e−5；固定反例被门拒绝 | PRNG不建立条件IID；未达到更大反馈类0.25；非神经四模态训练 |
+| B4 真实输入链 | main009f12文件全文新审；公开Q24 projection/sequence reader真实存在。固定模型15资产metadata、四媒体worker源候选 | 普通Colab完整模型输入能力、权重原bytes/环境lock/真实encoder输出、固定decoder适配 |
+| B5 HIA窄核 | 22例四臂一致；实际object/ELF与5 SMT原件hash相同；完整成本账与canonical本地推得字节已核 | external成本null、净收益false；旧canonical读取job仍unknown；无浮点tensor/GPU覆盖 |
+| B6 云原件 | 新reproduction由inspect-v5看到REMOTE_TERMINAL/compute_succeeded，CAS449B日志原字节取回；collect-v2失败原件保留 | 新旧两组各19科学文件仍未回收；云端自报不等于接收端数值验收 |
+| 缓存接线 | f6c3430新增V4退休Arc计费及实例内持久fence，真实reader wrapper，6个必要测试源 | 两crate实际test/fix/fmt；旧V3调用全迁移与owner当前使用授权 |
+
+当前main经ref/branch/commit三读仍为009f202；7c2c37a是历史PR base，不是本次新main。新增12全文来源见[逐件账](main009f_encoder_pipeline_audit/SOURCE_READ_LEDGER.json)，不将树盘点扩张成全仓语义完成。
+Kaggle qiqian正常refresh已实际定位401/UNAUTHENTICATED；另两账户只确认HTTP_ERROR。没有重试科学执行或换账户。独立小模型新研究可在正常Colab能力内推进，不代表缺失的大模型snapshot输入已补齐。
+
 ## 来源与审计范围
 
 基准为研究稿commit `e30a41aefd6e218f1d8da811ca8b7e79dbafbdf8` [R]、fixed-main审计与阅读账本[A][L]；另接本轮已完成的TT原件交付[T]及root实际回收的policy90结果[P]，并补记已发布的Natural36独立数组复算[N]。
@@ -9,7 +26,7 @@
 
 ROOT后续已审main 1c9bba2的4路径增量及研究分支764dce2固定网格cursor三件来源，见[LATEST_MAIN_AND_CONCURRENT_REVIEW_ZH.md](LATEST_MAIN_AND_CONCURRENT_REVIEW_ZH.md)。一般NDU误差界与独审已在4800151发布；生产常数待实证，cursor源码冻结不等于已执行通过。
 
-原 07:47 资源、三锚恢复与未知请求见[历史原件](resource_recheck_20261218_0747/)。当前更新：共享前缀独立 V2 的完整原件与独立 reader 已在 afff73a/2038c6c 闭合；旧未知请求未被改写。格式修复后的 run50254848491 已实际成功调用 just fmt，原失败仍保留。新 e873 Rust crate 验证是独立的 run50272875469，发布时仅 queued。
+原 07:47 资源、三锚恢复与未知请求见[历史原件](resource_recheck_20261218_0747/)。当前更新：共享前缀独立 V2 的完整原件与独立 reader 已在 afff73a/2038c6c 闭合；旧未知请求未被改写。格式修复后的 run50254848491 已实际成功调用 just fmt，原失败仍保留。该段首次发布时e873工程门仅queued；其后实际55测试54通过、旧loaded harness1失败，12新增joint/entropic均通过。新修正源的独立run50287439796仍queued，详情以上方最新表为准。
 
 总体数学与 count/N 实现已继续推进：456c9b0 正倾斜证明、b451a9a 有限 Python 实际检查、14ef7d2 joint Rust、e8732f2 entropic Rust、08b8ffd 总体误差证明与固定算术原件。它们不自动关闭自然采样、生产所有权或真实策略收益。main 固定009f202的净差分3文件543新增行已核，本轮7全文/1局部来源范围见[owner设计与原账](owner_terminal_joint_design/OWNER_JOINT_TERMINAL_DESIGN_ZH.md)，不自动扩大旧计数或后续main覆盖。
 
@@ -35,7 +52,7 @@ policy90结果在本稿中明确归因root的实际回收；本稿作者未重�
 | 正单调有限 Python 求值 | b451a9a：6 组/18 成功/43 预期拒绝，完整实际原件 | 一般连续 NDU、总体法则与生产 Rust |
 | 经验到总体的条件推导 | 08b8ffd：冻结 payoff、统一类、W1 界与容量内自适应反例，固定算术检查 exit 0 | 自然 IID、全域 range/support、严格 F64 包络 |
 | 受限经验CE严格数值包络 | 149c6ad冻结证明与源码，314f189首次实际8成功/4内含有向参照/26拒绝，精确区间及资源原件完整 | 实际Rust point与owner/target绑定、tilted_weights误差、总体范围及自然收益 |
-| 当前HIA工具合同 | ed62b7b完整Core/backend原字节核hash，当前直出profile与跨目标文档矛盾定位 | 新HIA编译执行、浮点/tensor/GPU、所有HIA仓库的全量审计 |
+| 当前HIA工具合同与三操作核 | ed62b7b合同及新dyadic终值核的actual22例／五项独立SafeCore义务；原object/ELF/SMT/完整cost已核 | 仅该整数acyclic核；原管理read unknown、外部成本及浮点/tensor/GPU仍缺，非所有HIA全审 |
 | 早期格式门 | 88f2a69：run50254848491 实际 just fmt 与完整成功 ZIP | e873 新 Rust crate 的编译/测试 |
 
 ## B0：固定共同目标与“全局最优”的证明域
@@ -70,7 +87,7 @@ policy90结果在本稿中明确归因root的实际回收；本稿作者未重�
 
 ## B2：joint NDU critic与递归备份
 
-现状：旧 WorldModelSampleV1 的配对输入仍被旧预测归约为 mean outcome 和 next-state 边际。新 14ef7d2 JointWorldModelV1 已保留不可变联合原子、完整来源与整数 count/N；e8732f2 的固定风险 entropic backup 从该模型内部查询，并要求冻结 continuation 覆盖全部预测后继。旧接口保留。新源经过独立审查，但本页尚无实际 Rust 测试成功；Mac 两次均未进入测试，Actions 门已提交。
+现状：旧 WorldModelSampleV1 的配对输入仍被旧预测归约为 mean outcome 和 next-state 边际。新 14ef7d2 JointWorldModelV1 已保留不可变联合原子、完整来源与整数 count/N；e8732f2 的固定风险 entropic backup 从该模型内部查询，并要求冻结 continuation 覆盖全部预测后继。旧接口保留。e873首跑已实际编译，12个新增joint/entropic测试全部通过；整个crate仍因旧loaded harness失败而未通过。bc45090修正该harness并加入owner联合终端源；独立Actions run50287439796仍queued，不能把旧12通过外推到新增4个owner测试。Mac两次仍保留未进入测试的历史。
 
 新增 [总体误差证明](population_joint_entropic/POPULATION_JOINT_ENTROPIC_ZH.md)说明：连续总体的 raw empirical TV=1；数据选择出的 target 即使完整、不可变并有 digest，也不能套单固定函数 IID 界。可用路线是先冻结完整 payoff 后独立校准，或事前统一函数类/共同几何 W1 事件。[受限严格数值包络](empirical_entropic_interval/ACTUAL_RESULT_ZH.md)已完成证明、独审和首次实际检查；它绑定所给精确count/Q32/F64输入，尚未绑定真实Rust point及其owner，所以生产数值误差字段仍None。实际 owner 取样、总体支持/范围、完整 continuation、critic 残差和真正的部署消费者依旧开放，不能由源 API 替代。见[生产审阅](PRODUCTION_WIRING_SOURCE_REVIEW_ZH.md)。
 
@@ -154,7 +171,7 @@ policy90结果在本稿中明确归因root的实际回收；本稿作者未重�
 
 原件恢复、当前指标可重复性和历史任务状态分别记账：Natural36新原件/指标复算门已关闭；旧Colab19及原unknown job的历史证据按原状态保留。旧job未知不阻断新复算验收。
 
-新业务 request ndu-generator-step-projection-20261218-reproduction-v1 是独立 reproduction。正常 plan/唯一 execute 已取得原分配、绑定及本地提交确认，但科学运行观察超时，业务状态 RECONCILIATION_REQUIRED；管理 inspect-v4 仍 launch_unknown。没有十九件新输出或实际科学成功证据。完整原返回见 [actual_submission](colab_step_projection_reproduction_20261218/actual_submission/)。原件身份、历史未知和新结果三者分开保留。
+新业务 request ndu-generator-step-projection-20261218-reproduction-v1 是独立reproduction。唯一原execute后曾RECONCILIATION_REQUIRED；之后普通inspect-v5已看到REMOTE_TERMINAL/compute_succeeded，449B原stdout自报scientific_complete。collect-v2实际失败COLAB_FIXED_CLOUD_RUNTIME_NO_LONGER_EXISTS；原CAS只有两个日志，19新科学文件仍未回收，接收端未完成数值验收。原inspect-v4等unknown与future-launch fence历史保留。649e466包含当前安装调用链、原runner身份与CAS，不能从源码推定runtime消失的责任方或时间。原件身份、执行终态、自报与实际科学接受分别记账。
 
 ## 推进与最终关闭规则
 
