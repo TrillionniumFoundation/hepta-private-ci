@@ -1,0 +1,133 @@
+{
+  "schema": "aligned-rank-one-common-current-audit-v1",
+  "scientific_freeze": "e37229dc3d43adcf75139b8a97c5d4b2d3d9f15f",
+  "scientific_source_sha256": {
+    "rank_one.py": "0ec6ef4effecbb263fdef989ba5169feb8991d91305f81fce6a7cc3728f9b62f",
+    "verify_rank_one.py": "62d88ea00d4b45632e7e1008f82ec0c08bf2d066ca97e4a01439d9cc96f9960b",
+    "DERIVATION_ZH.md": "00871dec962c8bc89a2c5e8f84f0196a7a392d16688b58751039974ffa945e18"
+  },
+  "precision_decimal_digits": 70,
+  "checks": {
+    "expected": 312,
+    "law_cases": 11,
+    "law_checks": 78,
+    "portfolio_rows": 36,
+    "portfolio_checks": 216,
+    "four_cell_support_and_marginal_checks": 10,
+    "exact_geometry_checks": 8
+  },
+  "law_cases": {
+    "cartesian": {
+      "h": [
+        "1/4",
+        "1",
+        "2"
+      ],
+      "mu": [
+        "-1/2",
+        "0",
+        "1/2"
+      ],
+      "time": [
+        "1"
+      ],
+      "sigma": [
+        "1"
+      ]
+    },
+    "additional": [
+      [
+        "1/8",
+        "1/2",
+        "1",
+        "1/2"
+      ],
+      [
+        "4",
+        "2",
+        "-1",
+        "2"
+      ]
+    ],
+    "additional_order": [
+      "h",
+      "time",
+      "mu",
+      "sigma"
+    ]
+  },
+  "portfolio_cases": {
+    "levels": [
+      "1/2",
+      "1"
+    ],
+    "weights": [
+      "2/5",
+      "3/5"
+    ],
+    "mu": [
+      "-1/2",
+      "0",
+      "1/2"
+    ],
+    "time": [
+      "1/2",
+      "1",
+      "2"
+    ],
+    "eta": [
+      "0",
+      "1/8",
+      "1",
+      "2"
+    ],
+    "sigma": "1",
+    "metrics": [
+      "additive",
+      "both_required"
+    ],
+    "actual_work": "all cells run to fixed deadline; no early compute stop or resets in this probe"
+  },
+  "thresholds": {
+    "float_absolute_error": "2e-12",
+    "independent_mass_normalization": "1e-35",
+    "reference_direction_roundoff": "1e-60"
+  },
+  "resource_contract": {
+    "provider": "normal HeptaRuntime Colab CPU via qiqian",
+    "reason": "small CPU mathematical audit fits the ordinary 32MiB artifact contract without model assets",
+    "wall_seconds": 90,
+    "child_cpu_soft_seconds": 60,
+    "child_cpu_hard_seconds": 61,
+    "address_space_bytes": 536870912,
+    "file_size_bytes": 33554432,
+    "cpu_affinity_count": 1,
+    "nice_increment": 10,
+    "threads": 1,
+    "automatic_retry": false,
+    "model_forwards": 0
+  },
+  "reader_revision": {
+    "initial_git_blob": "e572c0a070da33bf117e1b12a30c3d454689feb3",
+    "final_git_blob": "56242e309e8e791b2a96f9285f7c92b27594e490",
+    "before_first_execution": true,
+    "change": "Append, flush and fsync each completed audit row; formulas, cases and tolerances unchanged."
+  },
+  "colab_contract": {
+    "request_id": "ndu81f0-shared-noise-rank-one-v1",
+    "profile": "ordinary default legacy-600s-32m-v1",
+    "task_timeout_seconds": 180,
+    "required_mpmath_version": "1.3.0",
+    "package_installation": false,
+    "collect_max_bytes": 2097152,
+    "artifacts": ["RANK_ONE_COLAB_EXECUTION.json", "RANK_ONE_COLAB_ORIGINALS.zip"]
+  },
+  "decision_rules": [
+    "Persist every failed row and original execution output.",
+    "The finite numerical results do not imply a uniform interval arithmetic guarantee.",
+    "No parameter or tolerance change after observing execution.",
+    "Exact rational geometry determines simultaneous events before float evaluation.",
+    "A known-law reference cannot establish neural generator law identification or multimodal quality."
+  ]
+}
+

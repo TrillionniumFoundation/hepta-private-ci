@@ -4,6 +4,7 @@ from functools import lru_cache
 import hashlib
 import importlib.util
 import json
+import os
 from fractions import Fraction as F
 from pathlib import Path
 import sys
@@ -13,6 +14,7 @@ import mpmath as mp
 mp.mp.dps = 70
 ROWS = []
 PORTFOLIOS = []
+LOG = None
 
 
 def number(value):
@@ -24,7 +26,11 @@ def number(value):
 
 
 def record(name, ok, **detail):
-    ROWS.append(dict(name=name, passed=bool(ok), **detail))
+    row = dict(name=name, passed=bool(ok), **detail)
+    ROWS.append(row)
+    LOG.write(json.dumps(row,ensure_ascii=False)+"\n")
+    LOG.flush()
+    os.fsync(LOG.fileno())
 
 
 def close(name, got, expected, tolerance="2e-12", **detail):
@@ -159,6 +165,7 @@ def check_exact_geometry(core):
 
 
 def main():
+    global LOG
     parser = argparse.ArgumentParser()
     parser.add_argument("--core",type=Path,required=True)
     parser.add_argument("--core-sha256",required=True)
@@ -168,6 +175,7 @@ def main():
     if hashlib.sha256(raw).hexdigest()!=args.core_sha256:
         raise ValueError("Frozen core identity mismatch")
     args.output.mkdir(exist_ok=False)
+    LOG = (args.output/"CHECKS.jsonl").open("x")
     start = time.perf_counter()
     spec = importlib.util.spec_from_file_location("frozen_rank_one",args.core)
     core = importlib.util.module_from_spec(spec)
@@ -182,6 +190,7 @@ def main():
             raise ValueError("Core modified during audit")
     except Exception as error:
         failure = type(error).__name__+": "+str(error)
+    LOG.close()
     result = dict(schema="shared-noise-rank-one-finite-audit-v1",precision=70,
                   core_sha256=args.core_sha256,checks=len(ROWS),
                   passed=sum(r["passed"] for r in ROWS),failure=failure,
@@ -190,10 +199,10 @@ def main():
                   scope="finite known-law numerical checks, not a uniform float enclosure or natural-law fit")
     for name,value in (("RESULT.json",result),("PORTFOLIOS.json",PORTFOLIOS)):
         (args.output/name).write_text(json.dumps(value,ensure_ascii=False,indent=2)+"\n")
-    (args.output/"CHECKS.jsonl").write_text("".join(json.dumps(r,ensure_ascii=False)+"\n" for r in ROWS))
     print(json.dumps(result,ensure_ascii=False))
     return 0 if failure is None and result["checks"]==312 and result["passed"]==312 else 4
 
 
 if __name__=="__main__":
     sys.exit(main())
+
