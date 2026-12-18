@@ -300,13 +300,50 @@ fn historical_admission_does_not_repair_a_failed_witness_append() {
             binding(),
         )),
     };
+    // The original writer accepts one committed but unwitnessed tail record.
+    // Recovering its independently durable witness does not erase the older,
+    // acknowledged source prefix, or repair the later failed acknowledgment.
+    let acknowledged = must(fixture.learning.witness_frontier());
+    let unacknowledged = must(fixture.learning.backend.frontier());
+    assert_eq!(
+        unacknowledged.anchor.sequence,
+        acknowledged.anchor.sequence + 1
+    );
+    assert!(must(
+        fixture
+            .learning
+            .witness
+            .has_acknowledged_frontier(acknowledged)
+    ));
+    assert!(!must(
+        fixture
+            .learning
+            .witness
+            .has_acknowledged_frontier(unacknowledged)
+    ));
+    let admitted = must(fixture.learning.admit_retrieval_dataset_lineage_history_v1(
+        &fixture.retrieval,
+        &history,
+        50,
+    ));
+    assert_eq!(
+        admitted.receipt().lineage_digest(),
+        history.lineage_digest()
+    );
+    assert_eq!(admitted.learning_witness(), acknowledged);
+    // A new full-prefix freeze includes that unwitnessed Decision and must
+    // still fail. Admitting old historical claims cannot promote the tail.
+    let (plan, evidence) = signed_plan(&fixture.learning);
     assert!(matches!(
-        fixture.learning.admit_retrieval_dataset_lineage_history_v1(
+        fixture.learning.freeze_retrieval_dataset_lineage_v1(
             &fixture.retrieval,
-            &history,
-            50
+            plan,
+            &evidence,
+            &[fixture.claims.request()],
+            50,
         ),
         Err(ProductionLedgerError::WitnessLag)
     ));
+    assert_eq!(must(fixture.learning.witness_frontier()), acknowledged);
     assert_eq!(fixture.bytes(), physical);
 }
