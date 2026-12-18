@@ -37,6 +37,19 @@ fn manifest_only_runfiles_resolve_the_exact_helper_with_spaces_in_physical_path(
                 .rlocation_from(MISSING_PATH, /*source_repo*/ "_main")
                 .is_none()
         );
+        assert!(
+            runfiles
+                .rlocation_from("codex-windows-sandbox-setup.exe", /*source_repo*/ "_main")
+                .is_none()
+        );
+        assert!(
+            runfiles
+                .rlocation_from(
+                    "_main/codex-rs/windows-sandbox-rs/other-setup.exe.backup",
+                    /*source_repo*/ "_main",
+                )
+                .is_none()
+        );
         // Cargo supplies the declared absolute path. Bazel also exercises the
         // production helper's real manifest lookup with its repository identity.
         assert_eq!(cargo_bin(SETUP_BINARY)?, physical);
