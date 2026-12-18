@@ -100,6 +100,10 @@ H''(x)=2*x*phi(x/ell)/ell^3>0。对0<epsilon<m，delta_m与
 本轮 [聚合实现](aggregate_renewal/THEORY_ZH.md) 对原未修正J/count保持有限
 求积恒等，并把反向保存历史降为O(NM)；[一阶资格](aggregate_renewal/VJP_RESULTS_ZH.md)
 已通过。其末态密度仅作诊断，不接收反向上游，且不能重命名为旧active_mass。
+[固定宏折点cusp实现](sparse_cusp_renewal/README.md)另经20阶段前向与108项
+导数比较资格，保留修正count的直接参数链与零beta结构状态。它的历史为
+O((K+1)NM)，适用于固定的少量宏节点；未修正聚合的配对速度表不能移作它的
+性能证据。五个宏参数也不等同于全部细节点独立可训练。
 跨窗口部署仍需要存活密度、固定不应期的释放队列、绝对时钟及其梯度语义；
 不能在新窗口把所有cohort隐式重置。连续方程与已有群体密度方法的关系见
 [来源与推导](PRIOR_ART_AND_POPULATION_DENSITY_ZH.md)。

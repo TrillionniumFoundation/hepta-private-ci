@@ -73,6 +73,14 @@ panel is [vjp_protocol_v1.json](vjp_protocol_v1.json). Each formal runner requir
 a published full source commit and a fresh output directory; existing result
 directories are rejected. Static source checks do not imply numerical success.
 
+The separately published [forward results](FORWARD_RESULTS_ZH.md) pass all
+20 stages; [first-order results](VJP_RESULTS_ZH.md) pass 108 coordinate
+comparisons, eight rejection checks and one loss-decreasing update. Both
+formal panels use published source 1130d276cc1ef48f0f2415dda4fb3464b9fd43cc.
+Their fixed N=8, M=128 scope does not establish arbitrary-profile accuracy
+or measured speed. In the reset cases, saved histories are smaller while
+the new conservative total array estimate is slightly larger than the old one.
+
 This is a single-window research operator. Cross-window checkpoint state,
 online macro creation, trainable refractory delay, GPU/HIA execution and
 full-network task performance require separate work.
