@@ -1,0 +1,107 @@
+{
+  "schema": "hepta.teacher_tt_action_values.independent_source_review.v1",
+  "reviewer": "repo_audit",
+  "decision": "PASS_STATIC",
+  "sources": {
+    "tt_value_rows": {
+      "bytes": 5542,
+      "sha256": "eae2a5cc2fafb567f0e4041037cbc4a078d4dd58b55b38f968ad0dcd1ba9b965",
+      "git_blob": "68f9057a1fc04d9b8ec840e471480f11c480259f"
+    },
+    "tt_action_values": {
+      "bytes": 9494,
+      "sha256": "bb598bc15623ad1749dd157576e1017f6071abdf6362c7bc8b56a7cae4290819",
+      "git_blob": "a993b9108233eb58cbfc4624df69d21478e052ac"
+    },
+    "input_index": {
+      "bytes": 3690,
+      "sha256": "ae3618917692a808ffb96ac2523b354d752837a42fae38c20b0d05eb0b8b7dea",
+      "git_blob": "3ef4bcd259ab43180c7bfb4d5247076fbd4f9112"
+    },
+    "proof": {
+      "bytes": 8764,
+      "sha256": "a154d9c32e349fdb2f5e7fe9065ff58d74a7e466a802f0e0d79bb6bfe8e9c431",
+      "git_blob": "d8ee4b9331827d616a54bb7b65e64f4430b4283e"
+    },
+    "source_interface": {
+      "bytes": 5101,
+      "sha256": "537d77ed4753628342f887b978e8b8e8477419746148f1e3938b7b598d73ca9a",
+      "git_blob": "e9b30e285e415db852bda014e4567e14da251d30"
+    },
+    "source_manifest_git_blob": "72881ceff832d474b3b2440e85aea2c3555ec811"
+  },
+  "read_scope": "Full 111-line tt_value_rows.py and 163-line tt_action_values.py, complete new index, source manifest and API. Reuses prior full proof review a88d5b44c2585275a83a23ddae9a69dc9cf97b7b and previously read frozen interval/row/oracle dependencies; does not claim a new full reread or execution of those dependencies.",
+  "actual_static_interface_checks": {
+    "original17_identity_records_equal": true,
+    "input_files": 17,
+    "input_bytes": 5202602,
+    "source_files": 10,
+    "source_bytes": 89121,
+    "source_bytes_declared": 89121,
+    "original_raw_payload_rehashed_in_this_review": false
+  },
+  "checks": [
+    {
+      "topic": "Same physical state",
+      "finding": "After TT, step=2 and total remaining=6 including decoder reserve=2. Other three latest counts remain zero. All 16 original prompts, nine exact original input-gap bins and n=0..7 are retained. The source explicitly does not cover every reachable count/gap state."
+    },
+    {
+      "topic": "Current quality and fee factors",
+      "finding": "C=exp(-eta Q0), h=7/1000, target/wrong count factors and their n->infinity limits match the fixed teacher. STOP uses exp(-3h) C wT(n); TEXT uses exp(-h) C M_T(g), overwriting rather than multiplying the previous T count; AUDIO and IMAGE use C wT(n) M_role(g0). No paid-policy or decoder fee is omitted or duplicated."
+    },
+    {
+      "topic": "Complete future-count row",
+      "finding": "The inherited P0..P7 boxes are full-gap count probabilities. F7 is reconstructed from admitted cached D(-7B), C(7B) and the outward image exponential, intersected with [0,1/(5*2^50)]. Adding this ninth probability with total mass exactly 1 preserves future n>=8 rather than truncating or renormalizing it."
+    },
+    {
+      "topic": "Tail payoff directions",
+      "finding": "Target n>=8 weights lie between their decreasing limit and w7; wrong weights lie between w7 and their increasing limit. positive_row jointly optimizes all nine probabilities. Intersections with old M0+Mrole+tail contribution and the proven global weight range preserve the full-count expectation. Future count tails do not certify current-state coverage outside the frozen family."
+    },
+    {
+      "topic": "Role/row counts",
+      "finding": "Each prompt has one initial row and nine gap rows. Target AUDIO/IMAGE need two initial roles; target TEXT/VIDEO need one. Thus the code requires 160 physical rows, 160 tail images, 320 cached CDF values and 168 LP calls / 336 extrema. These are prospective source assertions, not completed measurements."
+    },
+    {
+      "topic": "Exact outward words",
+      "finding": "quantized intersects exact Fraction endpoints with [1/3,1] before floor/ceil at Delta=1/65535. It does not floor a downward-rounded Decimal approximation to 1/3. Word range is 21845..65535. Catalog interval re-encoding remains outward and the exact domain/word convention is explicit."
+    },
+    {
+      "topic": "Selector direction and transport",
+      "finding": "Slots are T/A/I/V/STOP, mask23, inactive V65535. Rhi20086 with lower words gives the optimistic lower bound; Rlo20085 with upper words gives the feasible local upper bound. N,D,high-mask,packed-word are Python-int-derived decimal strings. Each K4 reference checks16 corners; 1152 states request2304 references, with native_calls0."
+    },
+    {
+      "topic": "Regret and dominated actions",
+      "finding": "tau is an outward ln(U/L)/eta with L>=1/3. Wrong zero-count inequalities are semantic checks only; actions remain legal. Local feasibility does not imply one shared85 realization or global learned-policy improvement."
+    },
+    {
+      "topic": "Byte/provenance contract",
+      "finding": "produce requires the complete immutable tuple of16 prompt bytes, hashes every original against the externally pinned index, fixes the result blob, verifies original source-prior metadata and prompt/target order. Old and new17 identity records compare exactly. The API explicitly requires external authentication and same-raw compile/load."
+    },
+    {
+      "topic": "Failure/output contract",
+      "finding": "Each complete compact prompt must fit64KiB before create-only emission; prompt+result payload must fit1MiB. Deadline checks bracket work/publication. Exceptions do not become complete=true; no states are dropped. accepted/statistical_acceptance/training_modified remain false. Actual fit/timing remain unobserved."
+    }
+  ],
+  "execution_boundary": {
+    "actual_candidate_AST": false,
+    "actual_import": false,
+    "actual_exp_ln": false,
+    "actual_LP": false,
+    "actual_CDF": false,
+    "actual_corner_enumeration": false,
+    "actual_native": false,
+    "actual_actor_RNG": false,
+    "actual_H": false,
+    "actual_ref": false,
+    "new_resource_supervisor_reviewed": false,
+    "future_guard_contract": "The API requires fresh-CDF entrypoints, KernelRow construction and oracle.frozen_cases to fail under the eventual runner and authenticates same raw bytes; no such gate was run by this reviewer.",
+    "raw_original_payloads_rehashed_in_this_review": false,
+    "note": "Only index identity dictionaries and declared source closure were compared here. The author raw17-payload rehash is separately identified by ac7b9a16fcef1a7f8a2b2cff40f1c93853c447f8, not claimed as this reviewer's new execution."
+  },
+  "remaining_evidence": [
+    "An actual bounded caller and complete source closure must be frozen/reviewed before execution.",
+    "Host-reference computation and native full-word execution on these new requests remain unobserved.",
+    "No sampler/F64 error bound, statistical acceptance, natural-media improvement or all-state critic certificate is supplied."
+  ],
+  "blockers": []
+}
