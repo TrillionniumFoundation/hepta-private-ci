@@ -24,6 +24,11 @@ use crate::SignedLearningEvidenceV1;
 #[path = "retrieval_dataset_lineage_encoding.rs"]
 mod encoding;
 
+#[path = "retrieval_dataset_history.rs"]
+pub(in crate::production) mod historical;
+pub use historical::HistoricalRetrievalDatasetLineageV1;
+pub use historical::MAX_RETRIEVAL_DATASET_HISTORY_BYTES_V1;
+
 const MAX_SOURCES: usize = 4096;
 const MAX_CAPTURE_BYTES: usize = 1024 * 1024;
 
@@ -53,9 +58,9 @@ pub struct RetrievalDatasetSourceV1 {
 /// An owner-created historical envelope. The original V3 receipt is unmodified.
 ///
 /// No deserializer or public constructor promotes caller-provided provenance.
-/// Candidate storage may retain its getters as historical claims; a later
-/// publication must call the original owners again. This is not a durable
-/// candidate codec or a claim that existing artifact formats already carry it.
+/// The separately versioned historical codec retains only claims; fresh
+/// admission must replay the original prefix and call both configured owners.
+/// Existing artifact formats do not acquire this provenance implicitly.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct RetrievalDatasetLineageReceiptV1 {
     dataset: DatasetSnapshotReceiptV3,

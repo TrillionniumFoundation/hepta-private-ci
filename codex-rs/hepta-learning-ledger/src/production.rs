@@ -72,6 +72,8 @@ pub use retrieval_outcome_relation::VerifiedRetrievalOutcomeRelationV1;
 
 #[path = "retrieval_dataset_lineage.rs"]
 mod retrieval_dataset_lineage;
+pub use retrieval_dataset_lineage::HistoricalRetrievalDatasetLineageV1;
+pub use retrieval_dataset_lineage::MAX_RETRIEVAL_DATASET_HISTORY_BYTES_V1;
 pub use retrieval_dataset_lineage::RetrievalDatasetLineageReceiptV1;
 pub use retrieval_dataset_lineage::RetrievalDatasetRecordV1;
 pub use retrieval_dataset_lineage::RetrievalDatasetSourceV1;

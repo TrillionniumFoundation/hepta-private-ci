@@ -729,3 +729,6 @@ fn an_unacknowledged_original_outcome_never_becomes_a_dataset_by_reading() {
     ));
     assert_eq!(fixture.bytes(), bytes);
 }
+
+#[path = "retrieval_dataset_history_tests.rs"]
+mod historical;
