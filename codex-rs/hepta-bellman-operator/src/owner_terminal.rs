@@ -28,6 +28,12 @@ use crate::fit_tabular_operator_strict_v2;
 #[path = "owner_terminal_controlled.rs"]
 mod controlled;
 
+#[path = "owner_terminal_observed.rs"]
+mod observed;
+pub use observed::TerminalCellFitAttemptV1;
+pub use observed::TerminalCellFitCostErrorV1;
+pub use observed::TerminalCellFitWorkV1;
+
 #[path = "owner_terminal_joint.rs"]
 mod joint;
 pub use joint::FrozenOwnerTerminalJointV1;

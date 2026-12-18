@@ -25,6 +25,9 @@ mod numeric;
 #[path = "owner_terminal_controlled_tests.rs"]
 mod controlled;
 
+#[path = "owner_terminal_observed_tests.rs"]
+mod observed;
+
 static NEXT: AtomicU64 = AtomicU64::new(0);
 
 fn id(value: &str) -> StableId {

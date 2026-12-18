@@ -35,6 +35,16 @@ pub fn fit_tabular_operator_strict_controlled_v3(
     Ok(fit_tabular_operator_controlled_v3(plan, control)?)
 }
 
+pub(crate) fn fit_tabular_operator_strict_tracked_v1(
+    plan: TabularOperatorPlanV1,
+    control: &WorkControlV1,
+    progress: &mut crate::learned::progress::TabularFitProgressV1,
+) -> Result<TabularOperatorArtifactV1, StrictLearnedOperatorError> {
+    *progress = crate::learned::progress::TabularFitProgressV1::default();
+    reject_duplicate_evidence(&plan)?;
+    Ok(crate::learned::progress::fit_tracked(plan, control, progress)?)
+}
+
 fn reject_duplicate_evidence(
     plan: &TabularOperatorPlanV1,
 ) -> Result<(), StrictLearnedOperatorError> {

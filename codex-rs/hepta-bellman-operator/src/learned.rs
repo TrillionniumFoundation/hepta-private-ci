@@ -20,6 +20,9 @@ use codex_hepta_types::StableId;
 use crate::WorkControlError;
 use crate::WorkControlV1;
 
+#[path = "learned_progress.rs"]
+pub(crate) mod progress;
+
 const MAX_ACTIONS: usize = 128;
 const MAX_CELLS: usize = 262_144;
 pub(crate) const MAX_COMPATIBILITY_SAMPLES: usize = 100_000;
@@ -138,7 +141,7 @@ struct CellAccumulator {
 pub fn fit_tabular_operator(
     plan: TabularOperatorPlanV1,
 ) -> Result<TabularOperatorArtifactV1, LearnedOperatorError> {
-    fit_tabular_operator_inner(plan, /*control*/ None, MAX_COMPATIBILITY_SAMPLES)
+    fit_tabular_operator_inner(plan, /*control*/ None, MAX_COMPATIBILITY_SAMPLES, /*progress*/ None)
 }
 
 /// Qualification fit for larger datasets. The caller must supply a live work
@@ -148,13 +151,14 @@ pub fn fit_tabular_operator_controlled_v3(
     plan: TabularOperatorPlanV1,
     control: &WorkControlV1,
 ) -> Result<TabularOperatorArtifactV1, LearnedOperatorError> {
-    fit_tabular_operator_inner(plan, Some(control), MAX_QUALIFIED_SAMPLES)
+    fit_tabular_operator_inner(plan, Some(control), MAX_QUALIFIED_SAMPLES, /*progress*/ None)
 }
 
 fn fit_tabular_operator_inner(
     mut plan: TabularOperatorPlanV1,
     control: Option<&WorkControlV1>,
     sample_limit: usize,
+    mut progress: Option<&mut progress::TabularFitProgressV1>,
 ) -> Result<TabularOperatorArtifactV1, LearnedOperatorError> {
     checkpoint(control, /*completed_operations*/ 0)?;
     for (label, digest) in [
@@ -247,6 +251,9 @@ fn fit_tabular_operator_inner(
         push_id(&mut sample_binding, &sample.action_id);
         sample_binding.extend_from_slice(&sample.target.raw().to_be_bytes());
         sample_binding.extend_from_slice(sample.evidence_digest.as_array());
+        if let Some(progress) = progress.as_deref_mut() {
+            progress.completed_sample_units += 1;
+        }
     }
     if groups.len() > expected_cells {
         return Err(LearnedOperatorError::InvalidGrid);
@@ -308,6 +315,9 @@ fn fit_tabular_operator_inner(
                 evidence_digest,
             });
             completed_cells += 1;
+            if let Some(progress) = progress.as_deref_mut() {
+                progress.completed_cell_units += 1;
+            }
         }
     }
     if !groups.is_empty() {

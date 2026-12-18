@@ -1,0 +1,77 @@
+{
+  "schema": "hepta.owner-fit-observation-source-scope.v1",
+  "base_commit": "2bc2d45fb1d138c76a51160e2e8d8b911242f66b",
+  "no_repository_wide_semantic_audit_claim": true,
+  "rows": [
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/learned.rs",
+      "git_blob": "d3c69947553c8c108c7c7dc3cfc33ee1ccb40f22",
+      "read_scope": "prior full same blob; current loop/entry delta reread",
+      "full_body_read_in_this_task_chain": true
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/learned_strict.rs",
+      "git_blob": "9b14f10b9296a14e5a9fb8bde2e5ac69805f3abf",
+      "read_scope": "full current",
+      "full_body_read_in_this_task_chain": true
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/owner_terminal.rs",
+      "git_blob": "781936fba3ca7503c7307cc9bb932719f53e6e7a",
+      "read_scope": "prior full owner body; current root-added module/export prefix and new hook",
+      "full_body_read_in_this_task_chain": false
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/lib.rs",
+      "git_blob": "5f8c924303d4deb01705b7008759db72b3fcac14",
+      "read_scope": "current modules/exports and exact new hook inverse",
+      "full_body_read_in_this_task_chain": false
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/owner_terminal_joint_tests.rs",
+      "git_blob": "2a0b38b7ced413d24d66213c6da22b9a4f3e966d",
+      "read_scope": "actual fixture/helper lines 1–321, first target test context 323–390, tail 621–642; other existing test bodies not reaudited",
+      "full_body_read_in_this_task_chain": false
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/owner_terminal_controlled_tests.rs",
+      "git_blob": "cc23fee886473601f6cab13d1abcfa52b6b53fe9",
+      "read_scope": "full current",
+      "full_body_read_in_this_task_chain": true
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/owner_terminal_controlled.rs",
+      "git_blob": "7a89b0179653d05e581f4193f9e8e6635e10bc30",
+      "read_scope": "own stage1 source fully reviewed, unchanged by reported root publication",
+      "full_body_read_in_this_task_chain": true
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/work_control.rs",
+      "git_blob": "e5d070ea8162e98353961aa133636c5d965bbfdc",
+      "read_scope": "full current",
+      "full_body_read_in_this_task_chain": true
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/Cargo.toml",
+      "git_blob": "5231fed894f15b6e5ba6255523709067ea656e3d",
+      "read_scope": "full current",
+      "full_body_read_in_this_task_chain": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_update.rs",
+      "git_blob": "98450a43ac2306f79dfe309628be23108f020094",
+      "read_scope": "full prior/current same blob",
+      "full_body_read_in_this_task_chain": true
+    },
+    {
+      "path": "AGENTS.md",
+      "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+      "read_scope": "prior full same blob; current pin verified",
+      "full_body_read_in_this_task_chain": true
+    }
+  ],
+  "new_source_review_scope": "All new source and all five exact edits are authored and text-reviewed; compilation/test/fmt pending.",
+  "working_memory_scope": "Only previously read relevant interfaces; no claim all repository meters have been exhaustively excluded.",
+  "prior_cost_review_git_blob": "6587b56d3134cf380478800ef0f3aa5a7f6756e6",
+  "prior_stage1_delivery_git_blob": "ef7c18515d22d56d7f256e70b311549df8d97c34"
+}
