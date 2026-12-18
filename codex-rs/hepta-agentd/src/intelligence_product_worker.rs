@@ -125,6 +125,72 @@ impl AgentdIntelligenceProductRunnerV1 {
         result
     }
 
+    /// Run a potentially durable operation on the same bounded owner pool.
+    /// Unlike pure cognition, a late value may contain a committed receipt and
+    /// must survive the request deadline. A timeout returns only an observation
+    /// of that original operation; it cannot dispatch or repeat the operation.
+    pub(crate) async fn run_retained_owner_work_until<F, T>(
+        &self,
+        deadline: Instant,
+        work: F,
+    ) -> Result<T, super::AgentdIntelligenceIoErrorV1<T>>
+    where
+        F: FnOnce() -> T + Send + 'static,
+        T: Send + 'static,
+    {
+        use super::AgentdIntelligenceIoErrorV1 as IoError;
+        use super::AgentdIntelligenceIoObservationV1;
+
+        // Keep the original learning-I/O 30-second cap as well as the caller's
+        // narrower cutoff. A new worker never renews either window.
+        let started = Instant::now();
+        let io_deadline = started
+            .checked_add(std::time::Duration::from_secs(/*secs*/ 30))
+            .ok_or(IoError::NotStarted(AgentdIntelligenceProductError::Clock))?;
+        let deadline = deadline.min(io_deadline);
+        if started >= deadline {
+            return Err(IoError::NotStarted(
+                AgentdIntelligenceProductError::TimedOut,
+            ));
+        }
+        let worker = self
+            .spawn_observed_owner_work_until(deadline, move |_| {
+                if Instant::now() >= deadline {
+                    return Err(AgentdIntelligenceProductError::TimedOut);
+                }
+                // The operation itself rechecks current authority under its actual
+                // writer lock. Never replace a late committed value with TimedOut.
+                Ok(work())
+            })
+            .map_err(IoError::NotStarted)?;
+        let timeout_state = Arc::clone(&worker.timeout_state);
+        let telemetry = Arc::clone(&self.worker_telemetry);
+        let (mut observation, completed) = AgentdIntelligenceIoObservationV1::channel();
+        // An independent supervisor owns the JoinHandle. Cancelling the request
+        // drops only its observation, not a running/queued writer or its permit.
+        tokio::spawn(async move {
+            let result = worker.await.unwrap_or_else(|_| {
+                telemetry.record_worker_crash();
+                Err(AgentdIntelligenceProductError::WorkerCrashed)
+            });
+            // A dropped request may no longer consume the local result. The
+            // actual durable owner/outbox remains the source of recovery facts.
+            let _ = completed.send(result);
+        });
+        match tokio::time::timeout_at(
+            tokio::time::Instant::from_std(deadline),
+            observation.wait_result(),
+        )
+        .await
+        {
+            Ok(result) => result.map_err(IoError::WorkerFailed),
+            Err(_) => {
+                timeout_state.observe_timeout(AgentdIntelligenceTimeoutSourceV1::Request);
+                Err(IoError::Pending(observation))
+            }
+        }
+    }
+
     #[cfg(test)]
     pub(super) fn spawn_owner_work_until<F, T>(
         &self,

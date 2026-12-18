@@ -176,6 +176,14 @@ impl AgentdIntelligenceLearningHostV1 {
         self.append_command(Command::Outcome(Box::new(request)), native_clock)
     }
 
+    pub(crate) fn append_outcome_with_current(
+        &self,
+        request: AgentdIntelligenceOutcomeAppendV1,
+        clock: impl FnMut() -> Result<u64, Error>,
+    ) -> Result<Receipt, Error> {
+        self.append_command(Command::Outcome(Box::new(request)), clock)
+    }
+
     pub fn reconcile(&self) -> Result<AgentdIntelligenceReconciliationSummaryV1, Error> {
         self.reconcile_with_clock(native_clock)
     }

@@ -10,8 +10,22 @@ impl AgentdIntelligenceProductRunnerV1 {
         generation: u64,
         fence_digest: String,
         run_start: Option<crate::intelligence_run_start::RunStartProvenance>,
-        evaluation_mode: AgentdEvaluationModeV1,
+        mode: AgentdPreparationModeV1,
     ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
+        let AgentdPreparationModeV1 {
+            evaluation: evaluation_mode,
+            prompt_delivery,
+            writer_custody,
+            original_deadline,
+        } = mode;
+        let prompt_delivery = prompt_delivery.map(std::sync::Arc::new);
+        if let Some(prompt) = &prompt_delivery {
+            prompt
+                .require_request(&request)
+                .map_err(AgentdIntelligenceProductError::Canonical)?;
+        }
+        let worker_prompt_delivery = prompt_delivery.clone();
+        let final_writer_custody = writer_custody.clone();
         let candidate_ids = request
             .legal_candidates
             .candidates
@@ -40,7 +54,10 @@ impl AgentdIntelligenceProductRunnerV1 {
                 let deadline = started
                     .checked_add(Duration::from_micros(remaining))
                     .ok_or(AgentdIntelligenceProductError::Clock)?;
-                Some((now, deadline))
+                Some((
+                    now,
+                    original_deadline.map_or(deadline, |original| original.min(deadline)),
+                ))
             }
             None => None,
         };
@@ -102,6 +119,7 @@ impl AgentdIntelligenceProductRunnerV1 {
         };
         let (outcome, canonical_request_digest) = self
             .run_owner_work_until(worker_deadline, move || {
+                let _writer_custody = writer_custody;
                 if let (Some(original), Some((entered, deadline))) =
                     (&worker_original, durable_window)
                 {
@@ -160,7 +178,8 @@ impl AgentdIntelligenceProductRunnerV1 {
                 };
                 let commitment_request = request.clone();
                 let mut ports = ObservedAgentdOwnerPortsV1::new(
-                    AgentdOwnerPortsV1::new(inputs, evaluation_session),
+                    AgentdOwnerPortsV1::new(inputs, evaluation_session)
+                        .with_prompt_delivery(worker_prompt_delivery),
                     std::sync::Arc::clone(&worker_telemetry),
                 );
                 let mut oracle = FileBackedFreshnessOracleV1::new(
@@ -203,6 +222,7 @@ impl AgentdIntelligenceProductRunnerV1 {
                 let authority_rollback = std::sync::Arc::clone(&self.authority_rollback);
                 let final_telemetry = std::sync::Arc::clone(&self.telemetry);
                 self.run_owner_work_until(worker_deadline, move || {
+                    let _writer_custody = final_writer_custody;
                     let mut oracle = FileBackedFreshnessOracleV1::new(
                         authority_file,
                         authority_verifier,
@@ -271,6 +291,7 @@ impl AgentdIntelligenceProductRunnerV1 {
                         product_qualification,
                         run_start,
                         run_start_deadline: durable_window.map(|(_, deadline)| deadline),
+                        prompt_delivery,
                     },
                 ));
                 // Assembly shares the original cutoff for both entry routes.

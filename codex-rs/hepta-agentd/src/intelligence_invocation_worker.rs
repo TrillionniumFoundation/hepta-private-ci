@@ -67,6 +67,25 @@ impl AgentdIntelligenceProductRunnerV1 {
         .await
     }
 
+    pub(crate) async fn build_host_physical_product_qualified_invocation(
+        &self,
+        provider: Arc<dyn AgentdIntelligenceInvocationProviderV1>,
+        identity: AgentdIdentity,
+        record: RunStartRecordV1,
+        writer_custody: Arc<std::fs::File>,
+    ) -> Result<crate::AgentdPhysicalProductQualifiedInvocationV1, AgentdError> {
+        self.build_host_invocation_with(record, move |record| {
+            let _writer_custody = writer_custody;
+            let value = provider.build_physical_product_qualified(&identity, record)?;
+            value
+                .prompt
+                .require_request(&value.qualified.invocation.request)
+                .map_err(|error| AgentdError::Invalid(format!("physical prompt: {error}")))?;
+            Ok(value)
+        })
+        .await
+    }
+
     #[cfg(test)]
     pub(crate) async fn build_host_invocation(
         &self,

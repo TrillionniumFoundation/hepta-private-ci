@@ -45,7 +45,10 @@ impl AgentdIntelligenceLearningHostV1 {
         resolution.result
     }
 
-    pub(crate) fn observe_policy_records(
+    /// Observe pending Decision and Outcome facts on the one shared outbox.
+    /// The callback always refuses new appends; only exact retained history can
+    /// advance an outbox observation. Missing history remains an error.
+    pub(crate) fn observe_recorded_history(
         &self,
     ) -> Result<AgentdIntelligenceReconciliationSummaryV1, Error> {
         let mut outbox = self.outbox.lock().map_err(|_| Error::Poisoned)?;
@@ -53,9 +56,6 @@ impl AgentdIntelligenceLearningHostV1 {
         let mut summary = AgentdIntelligenceReconciliationSummaryV1::default();
         for record in pending {
             let command = Command::decode(&record.intent)?;
-            if !matches!(command, Command::PolicyDecision { .. }) {
-                return Err(Error::Binding);
-            }
             let receipt = self.execute_locked(&mut outbox, record.intent, &command, &mut || {
                 Err(Error::Binding)
             })?;

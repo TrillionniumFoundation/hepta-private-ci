@@ -311,3 +311,130 @@ fn intelligence_handoff_is_committed_to_native_admission_identity() {
         )
     );
 }
+
+fn bounded_input(deadline: std::time::Instant, deadline_ms: u64) -> NativeBoundedIntelligenceRunV1 {
+    NativeBoundedIntelligenceRunV1 {
+        admission: admission(),
+        prompt: "prompt".to_string(),
+        context_query: None,
+        intelligence: NativeIntelligenceRunBinding {
+            run_id: "run:canonical".to_string(),
+            expected_revision: 2,
+            context_digest: "a".repeat(/*n*/ 64),
+            envelope_digest: "b".repeat(/*n*/ 64),
+        },
+        deadline,
+        deadline_ms,
+    }
+}
+
+#[tokio::test]
+async fn canonical_deadline_refuses_before_any_native_reservation() {
+    for monotonic_expired in [true, false] {
+        let (driver, path) = fixture("canonical-expired");
+        let control = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
+        assert!(control.native_record("r1").is_none());
+        drop(control);
+        let before = std::fs::read(&path).unwrap();
+        let mut control = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
+        let now_ms = super::super::unix_time_ms().unwrap();
+        let (deadline, wall) = if monotonic_expired {
+            (std::time::Instant::now(), now_ms + 5_000)
+        } else {
+            (
+                std::time::Instant::now() + Duration::from_secs(/*secs*/ 5),
+                now_ms,
+            )
+        };
+        let result = driver
+            .run_intelligence_until(
+                &mut control,
+                bounded_input(deadline, wall),
+                &CancellationToken::new(),
+            )
+            .await;
+        assert!(result.is_err());
+        assert!(control.native_record("r1").is_none());
+        drop(control);
+        assert_eq!(std::fs::read(&path).unwrap(), before);
+        std::fs::remove_file(path).unwrap();
+    }
+}
+
+#[tokio::test]
+async fn canonical_deadline_is_bound_to_the_original_no_retry_record() {
+    let (driver, path) = fixture("canonical-cutoff-binding");
+    let mut control = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
+    let wall = super::super::unix_time_ms().unwrap() + 5_000;
+    let deadline = std::time::Instant::now() + Duration::from_secs(/*secs*/ 5);
+    let binding = bounded_input(deadline, wall);
+    let original_digest = native_source_payload_digest(
+        &binding.prompt,
+        &binding.context_query,
+        &driver.config.agentd_socket,
+        driver.config.timeout.as_millis(),
+        Some(&binding.intelligence),
+    )
+    .unwrap();
+    let expected_digest = digest(
+        &serde_json::to_vec(&(
+            "hepta.native-intelligence-original-deadline.v1",
+            original_digest,
+            wall,
+        ))
+        .unwrap(),
+    );
+    // The original fixture has no Agentd socket. The admitted attempt is
+    // durably Released by the existing pre-dispatch failure path.
+    assert!(
+        driver
+            .run_intelligence_until(&mut control, binding, &CancellationToken::new(),)
+            .await
+            .is_err()
+    );
+    let recorded = control.native_record("r1").unwrap().clone();
+    assert_eq!(recorded.request.payload_digest, expected_digest);
+    assert_eq!(recorded.state, NativeReservationState::Released);
+    assert!(recorded.pre_dispatch_stop.is_some());
+    assert!(recorded.observation.is_none());
+    assert!(
+        driver
+            .run_intelligence_until(
+                &mut control,
+                bounded_input(deadline, wall + 1),
+                &CancellationToken::new(),
+            )
+            .await
+            .is_err()
+    );
+    assert_eq!(control.native_record("r1"), Some(&recorded));
+    assert!(
+        driver
+            .run_intelligence_until(
+                &mut control,
+                bounded_input(deadline, wall),
+                &CancellationToken::new(),
+            )
+            .await
+            .is_err()
+    );
+    assert_eq!(control.native_record("r1"), Some(&recorded));
+    drop(control);
+    std::fs::remove_file(path).unwrap();
+}
+
+#[test]
+fn unbounded_native_source_digest_keeps_the_existing_domain() {
+    let (driver, _path) = fixture("ordinary-source");
+    assert_eq!(
+        native_source_payload_digest(
+            "prompt",
+            /*context_query*/ &None,
+            &driver.config.agentd_socket,
+            driver.config.timeout.as_millis(),
+            /*intelligence*/ None,
+        )
+        .unwrap(),
+        request(&driver).payload_digest,
+    );
+}

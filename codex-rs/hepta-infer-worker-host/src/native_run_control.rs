@@ -44,6 +44,22 @@ pub struct NativeIntelligenceRunBinding {
     pub envelope_digest: String,
 }
 
+/// A retained canonical cutoff. The monotonic limit is process-local; the
+/// original wall cutoff is also bound into this request's durable source digest.
+pub struct NativeBoundedIntelligenceRunV1 {
+    pub admission: NativeAdmission,
+    pub prompt: String,
+    pub context_query: Option<String>,
+    pub intelligence: NativeIntelligenceRunBinding,
+    pub deadline: std::time::Instant,
+    pub deadline_ms: u64,
+}
+
+struct NativeRunBoundaries<'a> {
+    intelligence: Option<&'a NativeIntelligenceRunBinding>,
+    original_deadline: Option<super::NativeOriginalDeadline>,
+}
+
 impl AppServerModelDriver {
     /// Reserves before any provider call, journals dispatch before `turn/start`,
     /// and commits real observations before returning them to the caller.
@@ -62,7 +78,10 @@ impl AppServerModelDriver {
             admission,
             prompt,
             context_query,
-            /*intelligence*/ None,
+            NativeRunBoundaries {
+                intelligence: None,
+                original_deadline: None,
+            },
             cancellation,
         )
         .await
@@ -85,7 +104,47 @@ impl AppServerModelDriver {
             admission,
             prompt,
             context_query,
-            Some(&intelligence),
+            NativeRunBoundaries {
+                intelligence: Some(&intelligence),
+                original_deadline: None,
+            },
+            cancellation,
+        )
+        .await
+    }
+
+    /// Preserve one original canonical cutoff through native preparation,
+    /// FinalUse claim, turn entry and terminal observation. Cleanup remains the
+    /// existing bounded interrupt/settlement path, never another dispatch.
+    pub async fn run_intelligence_until(
+        &self,
+        control: &mut DurableInferenceControl,
+        input: NativeBoundedIntelligenceRunV1,
+        cancellation: &CancellationToken,
+    ) -> Result<NativeRunOutput> {
+        let NativeBoundedIntelligenceRunV1 {
+            admission,
+            prompt,
+            context_query,
+            intelligence,
+            deadline,
+            deadline_ms,
+        } = input;
+        let original_deadline = super::NativeOriginalDeadline {
+            monotonic: tokio::time::Instant::from_std(deadline),
+            wall_ms: deadline_ms,
+        };
+        super::remaining_before(original_deadline.wall_ms, original_deadline.monotonic)?;
+        let mut backend = NativeRunControl::Direct(control);
+        self.run_bound(
+            &mut backend,
+            admission,
+            prompt,
+            context_query,
+            NativeRunBoundaries {
+                intelligence: Some(&intelligence),
+                original_deadline: Some(original_deadline),
+            },
             cancellation,
         )
         .await
@@ -114,7 +173,10 @@ impl AppServerModelDriver {
             admission,
             prompt,
             context_query,
-            /*intelligence*/ None,
+            NativeRunBoundaries {
+                intelligence: None,
+                original_deadline: None,
+            },
             cancellation,
         )
         .await
@@ -146,7 +208,10 @@ impl AppServerModelDriver {
             admission,
             prompt,
             context_query,
-            /*intelligence*/ None,
+            NativeRunBoundaries {
+                intelligence: None,
+                original_deadline: None,
+            },
             cancellation,
         )
         .await
@@ -179,7 +244,10 @@ impl AppServerModelDriver {
             admission,
             prompt,
             context_query,
-            Some(&intelligence),
+            NativeRunBoundaries {
+                intelligence: Some(&intelligence),
+                original_deadline: None,
+            },
             cancellation,
         )
         .await
@@ -191,9 +259,16 @@ impl AppServerModelDriver {
         admission: NativeAdmission,
         prompt: String,
         context_query: Option<String>,
-        intelligence: Option<&NativeIntelligenceRunBinding>,
+        boundaries: NativeRunBoundaries<'_>,
         cancellation: &CancellationToken,
     ) -> Result<NativeRunOutput> {
+        let NativeRunBoundaries {
+            intelligence,
+            original_deadline,
+        } = boundaries;
+        if let Some(original) = original_deadline {
+            super::remaining_before(original.wall_ms, original.monotonic)?;
+        }
         if prompt.is_empty() || prompt.len() > super::MAX_PROMPT_BYTES {
             return Err("prompt must contain 1..32768 bytes".into());
         }
@@ -208,18 +283,27 @@ impl AppServerModelDriver {
                 "signed execution cannot publish through a plaintext turn-capture owner".into(),
             );
         }
+        let source_payload = native_source_payload_digest(
+            &prompt,
+            &context_query,
+            &self.config.agentd_socket,
+            self.config.timeout.as_millis(),
+            intelligence,
+        )?;
+        let payload_digest = match original_deadline {
+            None => source_payload,
+            Some(original) => digest(&serde_json::to_vec(&(
+                "hepta.native-intelligence-original-deadline.v1",
+                source_payload,
+                original.wall_ms,
+            ))?),
+        };
         let request = NativeRequest {
             request_id: admission.request_id,
             principal_id: self.config.agent_id.to_string(),
             worker_generation: self.config.generation,
             model: self.config.model.clone(),
-            payload_digest: native_source_payload_digest(
-                &prompt,
-                &context_query,
-                &self.config.agentd_socket,
-                self.config.timeout.as_millis(),
-                intelligence,
-            )?,
+            payload_digest,
         };
         let record = control
             .reserve_native(request, admission.maximum_in_flight)
@@ -294,6 +378,7 @@ impl AppServerModelDriver {
                     prompt,
                     context_query,
                     intelligence,
+                    original_deadline,
                 },
                 cancellation,
                 &mut pending_capture,

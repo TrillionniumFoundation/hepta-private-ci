@@ -158,6 +158,51 @@ pub struct PreparedPromptDeliveryV1 {
     pub serialized_payload: Vec<u8>,
 }
 
+impl PreparedPromptDeliveryV1 {
+    /// Validate the complete retained context and delivery before another owner
+    /// consumes it. This checks existing receipts; it neither refreshes registry
+    /// authority nor constructs provider observation evidence.
+    pub fn validate_for(
+        &self,
+        prepared: &PreparedPromptContextV1,
+    ) -> Result<(), PromptPipelineErrorV1> {
+        ensure_exercisable(self.exercise.decision)?;
+        ensure_exercisable(prepared.exercise.decision)?;
+        let portfolio = prepared.compiled.receipt().prompt_portfolio_digest();
+        if !self.exercise.is_bound_to_portfolio_receipt(portfolio)
+            || !prepared.exercise.is_bound_to_portfolio_receipt(portfolio)
+            || self.materialization != prepared.materialization
+        {
+            return Err(PromptPipelineErrorV1::PayloadMaterializationDrift);
+        }
+        self.materialization.validate()?;
+        self.serialized_context
+            .validate_for(&prepared.compiled, &prepared.model_profile)
+            .map_err(|error| PromptPipelineErrorV1::ContextCompiler(format!("{error:?}")))?;
+        if self.serialized_context.receipt() != &self.serialization
+            || self.serialized_context.payload() != self.serialized_payload.as_slice()
+        {
+            return Err(PromptPipelineErrorV1::SerializationProofDrift);
+        }
+        self.attachment
+            .validate_for(
+                &prepared.compiled,
+                &self.serialized_context,
+                &prepared.model_profile,
+            )
+            .map_err(|error| PromptPipelineErrorV1::ContextCompiler(format!("{error:?}")))?;
+        let actual = prove_prompt_serialization(
+            &prepared.compiled,
+            &self.materialization,
+            &self.serialized_payload,
+        )?;
+        if actual != self.serialization_proof {
+            return Err(PromptPipelineErrorV1::SerializationProofDrift);
+        }
+        Ok(())
+    }
+}
+
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum PromptPipelineErrorV1 {
     ModelTupleMismatch,

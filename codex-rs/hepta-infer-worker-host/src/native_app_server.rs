@@ -90,7 +90,12 @@ pub use capture::NativeTurnObservationOwnerV1;
 use capture::PendingNativeTurn;
 pub use control::NativeAdmission;
 pub use control::NativeAuthorizedRunInput;
+pub use control::NativeBoundedIntelligenceRunV1;
 pub use control::NativeIntelligenceRunBinding;
+#[path = "native_intelligence_closed_loop.rs"]
+mod closed_loop;
+pub use closed_loop::NativeIntelligenceClosedLoopHostV1;
+pub use closed_loop::NativeIntelligenceObservationErrorV1;
 
 #[path = "native_terminal_learning.rs"]
 mod learning;
@@ -224,11 +229,18 @@ pub struct AppServerModelDriver {
     observation_owner: Option<Arc<NativeTurnObservationOwnerV1>>,
 }
 
+#[derive(Clone, Copy)]
+struct NativeOriginalDeadline {
+    monotonic: Instant,
+    wall_ms: u64,
+}
+
 struct NativeRunRequest<'a> {
     request_id: &'a str,
     prompt: String,
     context_query: Option<String>,
     intelligence: Option<&'a NativeIntelligenceRunBinding>,
+    original_deadline: Option<NativeOriginalDeadline>,
 }
 
 #[derive(Clone)]
@@ -515,6 +527,7 @@ impl AppServerModelDriver {
             prompt,
             context_query,
             intelligence,
+            original_deadline,
         } = request;
         if prompt.is_empty() || prompt.len() > MAX_PROMPT_BYTES {
             return Err("prompt must contain 1..32768 bytes".into());
@@ -527,12 +540,13 @@ impl AppServerModelDriver {
             self.config.agent_id.clone(),
             self.config.generation,
         )?;
-        let health = owner.health().await?;
+        let health = before_original_deadline(original_deadline, owner.health()).await?;
         if !health.ready || health.fenced {
             return Err("Agent is not ready".into());
         }
         if context_query.is_some() {
-            let capabilities = owner.capabilities().await?;
+            let capabilities =
+                before_original_deadline(original_deadline, owner.capabilities()).await?;
             let supports_revalidation = capabilities.capabilities.iter().any(|capability| {
                 capability.id == COGNITIVE_CONTEXT_REVALIDATION_CAPABILITY && capability.major == 1
             });
@@ -543,15 +557,21 @@ impl AppServerModelDriver {
             }
         }
         let intelligence_handoff = match intelligence {
-            Some(binding) => Some(require_intelligence_handoff(&owner, binding).await?),
+            Some(binding) => Some(
+                before_original_deadline(
+                    original_deadline,
+                    require_intelligence_handoff(&owner, binding),
+                )
+                .await?,
+            ),
             None => None,
         };
         let mut intelligence_revision = intelligence_handoff.map(|handoff| handoff.revision);
-        let ingress = owner.session_ingress().await?;
+        let ingress = before_original_deadline(original_deadline, owner.session_ingress()).await?;
         let ingress_socket_path = ingress.socket_path;
         let socket_path = AbsolutePathBuf::from_absolute_path(ingress_socket_path.clone())?;
         let mut client = timeout(
-            RPC_TIMEOUT,
+            original_rpc_budget(original_deadline)?,
             RemoteAppServerClient::connect_with_bounded_events(
                 RemoteAppServerConnectArgs {
                     endpoint: RemoteAppServerEndpoint::UnixSocket { socket_path },
@@ -582,7 +602,7 @@ impl AppServerModelDriver {
             .ok_or("App Server initialize response omitted server version")?
             .to_string();
         let started: ThreadStartResponse = timeout(
-            RPC_TIMEOUT,
+            original_rpc_budget(original_deadline)?,
             client.request_typed(ClientRequest::ThreadStart {
                 request_id: RequestId::Integer(1),
                 params: ThreadStartParams {
@@ -608,9 +628,15 @@ impl AppServerModelDriver {
         // and retrieval-context revalidation before returning this value, so
         // preparatory provider I/O cannot leave an older context parked across
         // the final model-request attachment boundary.
-        owner.session_ingress().await?;
+        before_original_deadline(original_deadline, owner.session_ingress()).await?;
         let context = match context_query {
-            Some(query) => Some(owner.cognitive_context(query, /*limit*/ 4).await?),
+            Some(query) => Some(
+                before_original_deadline(
+                    original_deadline,
+                    owner.cognitive_context(query, /*limit*/ 4),
+                )
+                .await?,
+            ),
             None => None,
         };
         let owner_context_digest = context
@@ -638,7 +664,11 @@ impl AppServerModelDriver {
             return Err("cancelled before model dispatch".into());
         }
         if let Some(binding) = intelligence {
-            let current_handoff = require_intelligence_handoff(&owner, binding).await?;
+            let current_handoff = before_original_deadline(
+                original_deadline,
+                require_intelligence_handoff(&owner, binding),
+            )
+            .await?;
             if Some(current_handoff) != intelligence_handoff {
                 let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
                 return Err("intelligence handoff fence changed before dispatch".into());
@@ -658,9 +688,12 @@ impl AppServerModelDriver {
         let turn_payload = serde_json::to_vec(&turn_params)?;
         let payload_digest = Digest32::of_bytes(&turn_payload);
         let user_input_digest = Digest32::of_bytes(&serde_json::to_vec(&turn_params.input)?);
-        let monotonic_deadline = Instant::now()
+        let configured_deadline = Instant::now()
             .checked_add(self.config.timeout)
             .ok_or("native execution deadline overflow")?;
+        let monotonic_deadline = original_deadline.map_or(configured_deadline, |original| {
+            original.monotonic.min(configured_deadline)
+        });
         let adapted_at_ms = unix_time_ms()?;
         let execution_timeout_ms = u64::try_from(self.config.timeout.as_millis())
             .map_err(|_| "native execution timeout does not fit u64 milliseconds")?;
@@ -671,6 +704,15 @@ impl AppServerModelDriver {
             .request
             .payload_digest
             .parse()?;
+        let configured_wall_deadline = control.execution_deadline_ms(
+            adapted_at_ms
+                .checked_add(execution_timeout_ms)
+                .ok_or("native execution deadline overflow")?,
+        );
+        let execution_deadline_ms = original_deadline
+            .map_or(configured_wall_deadline, |original| {
+                original.wall_ms.min(configured_wall_deadline)
+            });
         let adapter_intent = CodexOperationIntent {
             operation_id: StableId::new(format!(
                 "native:{}",
@@ -680,11 +722,7 @@ impl AppServerModelDriver {
             method_id: StableId::new(TURN_START_METHOD_ID)?,
             payload_digest,
             lease_payload_digest: payload_digest,
-            deadline_ms: control.execution_deadline_ms(
-                adapted_at_ms
-                    .checked_add(execution_timeout_ms)
-                    .ok_or("native execution deadline overflow")?,
-            ),
+            deadline_ms: execution_deadline_ms,
             app_server_binding: Some(AppServerRequestBinding {
                 source_admission_digest,
                 agent_generation: Generation::new(self.config.generation)?,
@@ -1238,6 +1276,35 @@ fn final_use_binding(
         scope_sha256: Digest32::of_bytes(&scope).into_array(),
         payload_sha256: intent.payload_digest.into_array(),
     })
+}
+
+fn original_rpc_budget(original: Option<NativeOriginalDeadline>) -> Result<Duration> {
+    match original {
+        Some(original) => {
+            Ok(remaining_before(original.wall_ms, original.monotonic)?.min(RPC_TIMEOUT))
+        }
+        None => Ok(RPC_TIMEOUT),
+    }
+}
+
+async fn before_original_deadline<F, T, E>(
+    original: Option<NativeOriginalDeadline>,
+    future: F,
+) -> Result<T>
+where
+    F: Future<Output = std::result::Result<T, E>>,
+    E: Into<Box<dyn std::error::Error + Send + Sync>>,
+{
+    match original {
+        Some(original) => timeout(
+            remaining_before(original.wall_ms, original.monotonic)?,
+            future,
+        )
+        .await
+        .map_err(|_| "original canonical deadline elapsed during native preparation")?
+        .map_err(Into::into),
+        None => future.await.map_err(Into::into),
+    }
 }
 
 fn remaining_before(wall_deadline_ms: u64, monotonic_deadline: Instant) -> Result<Duration> {

@@ -739,3 +739,82 @@ fn operational_ledger_failures_preserve_the_prepared_outbox() -> TestResult<()> 
     assert_eq!(fixture.host.backlog()?, 1);
     Ok(())
 }
+
+#[test]
+fn shared_recording_observes_an_existing_outcome_without_appending_again() -> TestResult<()> {
+    let fixture = Fixture::new(WitnessMode::Writable)?;
+    let decision = fixture.decision_request("physical-observed-decision")?;
+    let receipt = fixture.host.append_decision(decision.clone())?;
+    let Knowledge::Acknowledged(decision_ack) = receipt.knowledge else {
+        return Err("Decision was not acknowledged".into());
+    };
+    let outcome = fixture.outcome_request(&decision, decision_ack.chain_digest)?;
+    let command = Command::Outcome(Box::new(outcome));
+    let intent = command.intent()?;
+    fixture
+        .host
+        .outbox
+        .lock()
+        .map_err(|_| "outbox mutex poisoned")?
+        .prepare(intent.clone())?;
+    // The actual sole writer committed while its outbox acknowledgement was
+    // unavailable. Reconciliation may inspect only this exact stored fact.
+    fixture
+        .learning
+        .with_writer(|writer| command.append(writer, fixture.signing.now))??;
+    assert_eq!(fixture.record_count()?, 2);
+    let observed = fixture.host.observe_recorded_history()?;
+    assert_eq!(observed.acknowledged, 1);
+    assert_eq!(observed.indeterminate, 0);
+    assert_eq!(fixture.record_count()?, 2);
+    let row = fixture
+        .host
+        .outbox
+        .lock()
+        .map_err(|_| "outbox mutex poisoned")?
+        .record(&intent.intent_id)
+        .ok_or("Outcome row disappeared")?;
+    assert_eq!(row.state, State::Acknowledged);
+    assert_eq!(row.intent, intent);
+    let again = fixture.host.observe_recorded_history()?;
+    assert_eq!(again, AgentdIntelligenceReconciliationSummaryV1::default());
+    assert_eq!(fixture.record_count()?, 2);
+    Ok(())
+}
+
+#[test]
+fn shared_recording_observation_cannot_append_an_uncommitted_outcome() -> TestResult<()> {
+    let fixture = Fixture::new(WitnessMode::Writable)?;
+    let decision = fixture.decision_request("physical-uncommitted-decision")?;
+    let receipt = fixture.host.append_decision(decision.clone())?;
+    let Knowledge::Acknowledged(decision_ack) = receipt.knowledge else {
+        return Err("Decision was not acknowledged".into());
+    };
+    let command = Command::Outcome(Box::new(
+        fixture.outcome_request(&decision, decision_ack.chain_digest)?,
+    ));
+    let intent = command.intent()?;
+    fixture
+        .host
+        .outbox
+        .lock()
+        .map_err(|_| "outbox mutex poisoned")?
+        .prepare(intent.clone())?;
+    let before = fixture.host.outbox_bytes_for_test()?;
+    assert!(matches!(
+        fixture.host.observe_recorded_history(),
+        Err(Error::Binding)
+    ));
+    assert_eq!(fixture.record_count()?, 1);
+    assert_eq!(fixture.host.outbox_bytes_for_test()?, before);
+    let row = fixture
+        .host
+        .outbox
+        .lock()
+        .map_err(|_| "outbox mutex poisoned")?
+        .record(&intent.intent_id)
+        .ok_or("Outcome row disappeared")?;
+    assert_eq!(row.state, State::Prepared);
+    assert_eq!(row.intent, intent);
+    Ok(())
+}

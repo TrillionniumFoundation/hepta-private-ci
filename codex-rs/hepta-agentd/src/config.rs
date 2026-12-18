@@ -145,6 +145,7 @@ pub struct AgentdConfig {
     intelligence_product_runner: Option<std::sync::Arc<crate::AgentdIntelligenceProductRunnerV1>>,
     intelligence_invocation_provider:
         Option<std::sync::Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>>,
+    intelligence_physical_host: Option<std::sync::Arc<dyn crate::AgentdIntelligencePhysicalHostV1>>,
     // Drop original facade state before the final registered process-owner file.
     _writer_lock: std::sync::Arc<File>,
 }
@@ -306,6 +307,7 @@ impl AgentdConfig {
             intuition_policy_host: None,
             intelligence_product_runner: None,
             intelligence_invocation_provider: None,
+            intelligence_physical_host: None,
         })
     }
 
@@ -792,6 +794,41 @@ impl AgentdConfig {
         &self,
     ) -> Option<std::sync::Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>> {
         self.intelligence_invocation_provider.clone()
+    }
+
+    /// Install an explicit physical continuation using the original canonical
+    /// runner and policy recording owner. No request can select this profile.
+    pub fn with_intelligence_physical_host(
+        mut self,
+        host: std::sync::Arc<dyn crate::AgentdIntelligencePhysicalHostV1>,
+    ) -> Result<Self, AgentdError> {
+        let runner = self
+            .intelligence_product_runner
+            .as_ref()
+            .ok_or_else(|| AgentdError::Invalid("physical runner is not configured".into()))?;
+        let policy = self.intuition_policy_host.as_ref().ok_or_else(|| {
+            AgentdError::Invalid("physical policy owner is not configured".into())
+        })?;
+        let recording = policy
+            .learning_recording_owner()
+            .map_err(|e| AgentdError::Invalid(format!("physical recording owner: {e}")))?;
+        if self.intelligence_physical_host.is_some()
+            || self.intelligence_invocation_provider.is_none()
+            || !std::sync::Arc::ptr_eq(runner, host.runner())
+            || !std::sync::Arc::ptr_eq(&recording, host.learning())
+        {
+            return Err(AgentdError::Invalid(
+                "physical composition differs from original owners".into(),
+            ));
+        }
+        self.intelligence_physical_host = Some(host);
+        Ok(self)
+    }
+
+    pub(crate) fn intelligence_physical_host(
+        &self,
+    ) -> Option<std::sync::Arc<dyn crate::AgentdIntelligencePhysicalHostV1>> {
+        self.intelligence_physical_host.clone()
     }
 
     /// Opt in to bounded observation of authenticated objective publications.
