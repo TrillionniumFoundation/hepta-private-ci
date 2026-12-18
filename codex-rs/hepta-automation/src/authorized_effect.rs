@@ -577,6 +577,13 @@ pub enum AuthorizedEffectRecoveryResult {
     Observed(Box<TaskFlowStepReceipt>),
 }
 
+#[cfg(test)]
+#[test]
+fn recovery_result_keeps_receipts_out_of_line() {
+    let size = std::mem::size_of::<AuthorizedEffectRecoveryResult>();
+    assert!(size <= 32, "recovery result occupied {size} bytes");
+}
+
 #[derive(Debug, Error)]
 pub enum AuthorizedEffectError {
     #[error(transparent)]

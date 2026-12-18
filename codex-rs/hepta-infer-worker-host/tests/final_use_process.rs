@@ -27,7 +27,8 @@ type Result<T> = std::result::Result<T, Box<dyn StdError + Send + Sync>>;
 
 #[tokio::test]
 async fn linux_connected_peer_is_bound_before_and_after_grant_exchange() -> Result<()> {
-    let socket_tmpdir = std::env::var_os("CODEX_BAZEL_LINUX_SOCKET_TMPDIR")
+    let socket_tmpdir = std::env::var_os("HEPTA_NATIVE_CAPTURE_TEST_TMPDIR")
+        .or_else(|| std::env::var_os("CODEX_BAZEL_LINUX_SOCKET_TMPDIR"))
         .map_or_else(|| PathBuf::from("/tmp"), PathBuf::from);
     let directory = tempfile::Builder::new()
         .permissions(std::fs::Permissions::from_mode(0o700))
