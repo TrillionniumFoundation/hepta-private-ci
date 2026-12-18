@@ -60,11 +60,14 @@ def check_solution(request, result, expected, item, input_sha):
     checks["independent_exact_normal_residual"] = int(result["maximum_normal_residual_q72_decimal"]) == max(residuals)
     checks["independent_exact_error_bound"] = int(result["per_action_error_upper_q24_decimal"]) == max(errors)
     checks["independent_exact_parameter_delta"] = int(result["delta_squared_q48_decimal"]) == delta
+    checks["declared_error_budget_satisfied"] = max(errors) <= request["config"]["maximum_per_action_error_q24"]
+    checks["declared_movement_budget_satisfied"] = delta <= int(request["config"]["maximum_delta_squared_q48_decimal"])
     return checks
 
 
 def run(binary, inputs, output, source_commit, timeout):
     binary = binary.resolve(strict=True)
+    binary_sha256_before = sha256(binary.read_bytes()).hexdigest()
     manifest_bytes = (inputs / "INPUT_MANIFEST.json").read_bytes()
     manifest = json.loads(manifest_bytes)
     output.mkdir(parents=True, exist_ok=False)
@@ -102,13 +105,16 @@ def run(binary, inputs, output, source_commit, timeout):
         save(output / (item["file"] + ".receipt.json"), record)
         print(json.dumps({"input": item["file"], "passed": record["passed"],
                           "returncode": record.get("returncode"), "elapsed_ns": record["elapsed_ns"]}), flush=True)
-    receipt = {"schema": "hepta.pft.exact-psd-native-run.v1", "source_commit_claim": source_commit,
-               "binary_path": str(binary), "binary_sha256": sha256(binary.read_bytes()).hexdigest(),
+    binary_sha256_after = sha256(binary.read_bytes()).hexdigest()
+    binary_unchanged = binary_sha256_before == binary_sha256_after
+    receipt = {"schema": "hepta.pft.exact-psd-native-run.v2", "source_commit_claim": source_commit,
+               "binary_path": str(binary), "binary_sha256_before": binary_sha256_before,
+               "binary_sha256_after": binary_sha256_after, "binary_unchanged": binary_unchanged,
                "manifest_sha256": sha256(manifest_bytes).hexdigest(),
                "runner_sha256": sha256(Path(__file__).read_bytes()).hexdigest(),
                "new_model_forward": False, "task_quality_measured": False,
                "physical_decentralization_measured": False, "receipts": receipts,
-               "all_passed": all(item["passed"] for item in receipts)}
+               "all_passed": binary_unchanged and all(item["passed"] for item in receipts)}
     save(output / "RUN_RECEIPT.json", receipt)
     return 0 if receipt["all_passed"] else 1
 

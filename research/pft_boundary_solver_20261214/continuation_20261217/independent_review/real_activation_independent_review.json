@@ -1,0 +1,82 @@
+{
+  "schema": "hepta.pft.independent-real-activation-readback.v1",
+  "input_sha256": "7d4ea6b231b9a4e231609d6de5c98d31232913ea186f2c5d6d2860f729968b82",
+  "git_blob_sha1": "6cf07a862f17d63f13399cd70a1c932f39ca7cb5",
+  "cases": [
+    {
+      "feature_width": 1,
+      "exact_source_quantization": true,
+      "gram_rhs_equal": true,
+      "split_sum_equal": true,
+      "original_row_congruence_identity": true,
+      "rank": 2,
+      "transform_bits": 52,
+      "diagonal_bits": 146,
+      "original_sdd": false,
+      "within_new_witness_word_limits": true,
+      "readback_seconds": 0.003234526011510752
+    },
+    {
+      "feature_width": 4,
+      "exact_source_quantization": true,
+      "gram_rhs_equal": true,
+      "split_sum_equal": true,
+      "original_row_congruence_identity": true,
+      "rank": 5,
+      "transform_bits": 183,
+      "diagonal_bits": 409,
+      "original_sdd": false,
+      "within_new_witness_word_limits": true,
+      "readback_seconds": 0.009391492989379913
+    },
+    {
+      "feature_width": 16,
+      "exact_source_quantization": true,
+      "gram_rhs_equal": true,
+      "split_sum_equal": true,
+      "original_row_congruence_identity": true,
+      "rank": 17,
+      "transform_bits": 693,
+      "diagonal_bits": 1428,
+      "original_sdd": false,
+      "within_new_witness_word_limits": true,
+      "readback_seconds": 0.0698086190095637
+    },
+    {
+      "feature_width": 32,
+      "exact_source_quantization": true,
+      "gram_rhs_equal": true,
+      "split_sum_equal": true,
+      "original_row_congruence_identity": true,
+      "rank": 33,
+      "transform_bits": 1363,
+      "diagonal_bits": 2769,
+      "original_sdd": false,
+      "within_new_witness_word_limits": true,
+      "readback_seconds": 0.3207617250009207
+    },
+    {
+      "feature_width": 64,
+      "exact_source_quantization": true,
+      "gram_rhs_equal": true,
+      "split_sum_equal": true,
+      "original_row_congruence_identity": true,
+      "rank": 65,
+      "transform_bits": 2680,
+      "diagonal_bits": 5400,
+      "original_sdd": false,
+      "within_new_witness_word_limits": true,
+      "readback_seconds": 1.6605340730020544
+    }
+  ],
+  "first_four_repeat_bytes_identical": true,
+  "failed_width64_is_exact_prefix": true,
+  "source_identities_match": true,
+  "all_checks_passed": true,
+  "notes": [
+    "maximum_observed_exact_bits is reduced-word telemetry, not every temporary product",
+    "large producer transforms do not prove absence of other old-profile transforms",
+    "deterministic repeat after output ENOSPC is not an independent model sample",
+    "this readback performs no model forward, native execution, or physical peer exchange"
+  ]
+}
