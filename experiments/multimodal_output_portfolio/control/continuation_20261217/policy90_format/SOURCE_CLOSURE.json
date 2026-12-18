@@ -1,0 +1,129 @@
+{
+  "schema": "hepta.policy90.real-git-format-source-closure.v1",
+  "status": "SOURCE_REVIEW_ONLY_NOT_EXECUTED",
+  "files": [
+    {
+      "path": "run_policy90_fmt.py",
+      "git_blob": "3f637ff0e7eedac90154e2c67f286a210abe7e61",
+      "role": "new runnable runner; static review only",
+      "bytes": 11862,
+      "sha256": "ea42406bcb0ae2802a4503a7aa226fdbcbdbb5b473705c7b73a36904e82ae98d"
+    },
+    {
+      "path": "frozen_phase.py",
+      "git_blob": "b6e6ffa8e1fad77d9f23b217582d38409198567e",
+      "role": "unchanged prior phase; full source read",
+      "bytes": 5614,
+      "sha256": "20baba3f3f348a419fc113b807783d2afa8e0548584d8139b6d3b52800144d71"
+    },
+    {
+      "path": "format_source_bundle.json",
+      "git_blob": "61f14bb1ec18d7ff9f31187846eef35440a9098b",
+      "role": "unchanged prior five-source bundle; full source read",
+      "bytes": 53854,
+      "sha256": "66b966a2b18bfef52f039ec67653160169726fefd33ec372a958c35f10cad378"
+    },
+    {
+      "path": "RUN_DRAFT.json",
+      "git_blob": "80eb64880c1788d3d2f2219703bc41441a96ee2f",
+      "role": "unbound nonexecutable run template",
+      "bytes": 3453,
+      "sha256": "afafbab4ee127beedbf63527eeab593afc27c34f09e55aef6548a2cca40293ae"
+    },
+    {
+      "path": "PROTOCOL_ZH.md",
+      "git_blob": "956823ae5a658d7e1407746ac43439956ae07d73",
+      "role": "execution design and limitations",
+      "bytes": 6962,
+      "sha256": "600bb67e2e58606111c074b8e83e0cf95a1d8614a84c719768ae1164c5ec34f4"
+    }
+  ],
+  "runner_lines": 193,
+  "retained_format_sources": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 22519,
+      "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480",
+      "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a"
+    },
+    {
+      "path": "codex-rs/rust-toolchain.toml",
+      "bytes": 78,
+      "sha256": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380",
+      "git_blob": "917d2492264a35bc9c0feaef41878d8825870866"
+    },
+    {
+      "path": "justfile",
+      "bytes": 7838,
+      "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+      "git_blob": "a215a76cf407ace9715bca39c20497014e7dd4dc"
+    },
+    {
+      "path": "scripts/format.py",
+      "bytes": 18117,
+      "sha256": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5",
+      "git_blob": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb"
+    },
+    {
+      "path": "scripts/just-shell.py",
+      "bytes": 2030,
+      "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9",
+      "git_blob": "bb2db6ebc4312a301ee39d2793fde16289d046d8"
+    }
+  ],
+  "base": "c48dc9df0021443679094df8d0fbedfa1fdf134e",
+  "prior_native_ci_source_git_blob": "0f9314aaf3e11d67ae4f9f0ba514e8230aaaad19",
+  "new_blob_readbacks": [
+    {
+      "path": "run_policy90_fmt.py",
+      "git_blob": "3f637ff0e7eedac90154e2c67f286a210abe7e61",
+      "full_text_readback_equal": true
+    },
+    {
+      "path": "RUN_DRAFT.json",
+      "git_blob": "80eb64880c1788d3d2f2219703bc41441a96ee2f",
+      "full_text_readback_equal": true
+    },
+    {
+      "path": "PROTOCOL_ZH.md",
+      "git_blob": "956823ae5a658d7e1407746ac43439956ae07d73",
+      "full_text_readback_equal": true
+    }
+  ],
+  "static_checks": {
+    "full_formatter_logic_read": true,
+    "omitted_owned_paths_fail_closed": true,
+    "all_rs_and_bazel_are_owned_globally": true,
+    "experiments_python_unowned": true,
+    "real_history_required": true,
+    "ancestor_check_required": true,
+    "fixed_runner_in_source_commit_required": true,
+    "actual_fmt_pid_needed_to_report_invocation": true,
+    "per_phase_group_absence_required": true,
+    "budgets_not_silently_increased": true
+  },
+  "not_performed": {
+    "H_execution": true,
+    "local_execution": true,
+    "syntax_or_ast_test": true,
+    "git_clone": true,
+    "just_fmt": true,
+    "policy90_test": true,
+    "remote_ref_write": true
+  },
+  "pending_bindings": [
+    "root source_commit",
+    "root source branch",
+    "policy90 changed_code_files original-byte pins",
+    "final task/argv/key",
+    "policy90 tests completed before actual fmt"
+  ],
+  "limitations": [
+    "Original frozen bundle may differ from a newer commit; mismatch fails without repair.",
+    "Any formatter-owned change blocks this minimal sparse plan before fmt.",
+    "128-depth missing ancestor blocks without automatic deepen or base change.",
+    "Post-command 256 MiB directory check is observational, not hard total disk enforcement.",
+    "Outer H timeout is not itself evidence that all inner process groups are absent.",
+    "No old CI fmt result is transferred to the new policy90 execution."
+  ]
+}

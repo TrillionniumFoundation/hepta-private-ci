@@ -1,0 +1,108 @@
+{
+  "schema": "hepta.policy90.parent-run.v1",
+  "status": "SOURCE_ONLY_ROOT_FINAL_STDIN_IDENTITY_FIXED_COMMIT_AND_KEY_PENDING",
+  "parent": {
+    "git_blob": "b891fa6887287ca579f62d1caba01c17453d9c49",
+    "bytes": 11301,
+    "sha256": "77f650f767e9cf393833e0e45c8cc5f2dd6509a71d1d12087b29286255277f2b",
+    "lines": 179
+  },
+  "source_commit": null,
+  "metadata_pins": {
+    "manifest_text": {
+      "path": "SOURCE_MANIFEST.json",
+      "bytes": 8716,
+      "sha256": "1e4050564a4ddfe6abc82af003899da3658a5ba0a4ddcfaaf6664e7466ebd7e3",
+      "git_blob": "435f833cc9dc493b369507be6003b99cbc16b136"
+    },
+    "run_text": {
+      "path": "RUN_CANDIDATE.json",
+      "bytes": 3715,
+      "sha256": "47c5be6b023b905f8e8dc213b8c505235ccb86c0817249a3b5afcdc02c628c51",
+      "git_blob": "536594a5eb621da79720cc6241fad3dd2ee5cc02"
+    },
+    "phase_text": {
+      "path": "frozen_phase.py",
+      "bytes": 5614,
+      "sha256": "20baba3f3f348a419fc113b807783d2afa8e0548584d8139b6d3b52800144d71",
+      "git_blob": "b6e6ffa8e1fad77d9f23b217582d38409198567e"
+    }
+  },
+  "stdin": {
+    "schema": "hepta.policy90.stage-bundle.v1",
+    "fields": [
+      "schema",
+      "manifest_text",
+      "run_text",
+      "phase_text",
+      "sources",
+      "inputs"
+    ],
+    "encoding": "UTF-8 JSON with exact original file text values",
+    "max_bytes": 1048576,
+    "bytes": 957720,
+    "sha256": "fd5d51eba263e4dcbf95699718f1b73f39d8cbc8479965cb909b1e7d71e703de",
+    "git_blob": null,
+    "do_not_copy_pre_final_payload_identity": true,
+    "root_reported_all_31_original_bytes_sha256_checked": true,
+    "independently_reread_by_this_agent": false
+  },
+  "host": "desktop",
+  "executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/venv/bin/python",
+  "args_template": [
+    "-I",
+    "-B",
+    "-u",
+    "-c",
+    "<exact parent source text from fixed Git blob>",
+    "--bundle-sha256",
+    "fd5d51eba263e4dcbf95699718f1b73f39d8cbc8479965cb909b1e7d71e703de",
+    "--source-sha256",
+    "77f650f767e9cf393833e0e45c8cc5f2dd6509a71d1d12087b29286255277f2b"
+  ],
+  "idempotency_key": null,
+  "timeout_seconds": 120,
+  "memory_max_bytes": 1073741824,
+  "cpu_quota_percent": 100,
+  "nice": 15,
+  "task_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-policy90-mechanism-20261217-v1",
+  "task_must_not_be_precreated": true,
+  "child_cpu_limit": [
+    30,
+    31
+  ],
+  "child_phase_absolute_offset_seconds": 116,
+  "shared_cleanup_seconds": 2,
+  "child_stdout_stderr_cap_each": 32768,
+  "max_new_output_bytes": 2097152,
+  "automatic_retries": 0,
+  "original_sources": {
+    "count": 11,
+    "bytes": 98316,
+    "manifest_git_blob": "435f833cc9dc493b369507be6003b99cbc16b136"
+  },
+  "original_inputs": {
+    "count": 20,
+    "bytes": 785629,
+    "input_index_git_blob": "ab63af13eaac67db88c3b530bc5dab12de389ade"
+  },
+  "actual_execution": false,
+  "actual_mechanism_complete": false,
+  "actual_accepted": false,
+  "actual_fmt_executed": false,
+  "required_order": [
+    "root publishes fixed policy90 child, parent, and fmt sources",
+    "root freezes final stdin bytes/SHA and one stable H key",
+    "one parent launch stages and verifies exact originals and launches one child",
+    "recover authoritative status and all original outputs including failure prefixes",
+    "execute the new real fmt operation on the fixed source commit after tests"
+  ],
+  "notes": [
+    "Parent uses existing frozen phase bytes; it does not use a shell or start a second science job.",
+    "Candidate and originals retain exact identities; environment versions are checked by the real child.",
+    "Final H terminal status and parent/phase/child receipts are all required.",
+    "No install, scientific retry, policy search, weight download, remote ref change, or transfer of old fmt proof."
+  ],
+  "cpu_limit_scope": "Parent and child each inherit/use per-process RLIMIT_CPU=(30,31); no separate aggregate CPU <=30 gate is claimed.",
+  "usage_recording": "Immediately before parent record publication, record RUSAGE_SELF and already reaped RUSAGE_CHILDREN user/system/total CPU and each Linux peak RSS; sum CPU only, never sum peak RSS."
+}
