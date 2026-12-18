@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.real-policy-finish-development-expectation.v1",
+  "policy_freeze_commit": "95a5dde9715957e275ef58dea984a33b2132ec99",
+  "input_file_sha256": "fa51e98f3b2b45765a6d5527a0eb32c8a5975b0caea62dbed7f1bc15b4d0cddf",
+  "input_file_git_blob": "d394c482150cf6544aa2a46d2e0a5eedff66d59e",
+  "selected": {
+    "cohort": "seed1011101_mean_matched_steps25",
+    "budget": 16,
+    "eta0": 1.0,
+    "stop_node": 0,
+    "counterfactual_batch_nfe": 2,
+    "terminal_eta": 0.9576032806985737,
+    "decisions": [
+      {
+        "action": "finish",
+        "new_batch_nfe": 2,
+        "next_node": null,
+        "node": 0,
+        "remaining": 16,
+        "eta": 1.0,
+        "statistics": [
+          0.4947116743061326,
+          0.0,
+          0.930276706181137
+        ],
+        "scores": {
+          "raw": [
+            0.34290320161274973,
+            0.32484083804910163,
+            0.3248408380491018
+          ],
+          "projected": [
+            0.34290320161274973,
+            0.32484083804910163,
+            0.3248408380491018
+          ],
+          "continue_column": 2,
+          "continue_feasible": true
+        },
+        "reason": "One feasible continue value selected by budget; exact ties FINISH",
+        "state_sha256": "58e263c80e4642ef703513a98465cabbac13d809ba4336448d7f78b970926d3d",
+        "context_sha256": "e539763f364c731304a80d0cccd3784acf103aa573864f48d02beb94710d176b",
+        "initial_noise_sha256": "58e263c80e4642ef703513a98465cabbac13d809ba4336448d7f78b970926d3d",
+        "prefix_spent": 0,
+        "physical_work_executed_by_replay": 0
+      }
+    ],
+    "model_calls": 0
+  },
+  "scope": "Existing old-development trace; no new policy/model execution."
+}
