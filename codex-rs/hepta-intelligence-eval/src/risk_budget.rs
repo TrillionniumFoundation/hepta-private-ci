@@ -177,7 +177,7 @@ impl<S: FinalHoldoutCasStoreV1> FinalHoldoutCasStoreV1 for BudgetedFinalHoldoutC
             Some(current) => {
                 let count = current.journal.records.len();
                 if next.fence != current.fence
-                    || count.checked_add(1) != Some(next.journal.records.len())
+                    || count.checked_add(/*rhs*/ 1) != Some(next.journal.records.len())
                     || next.journal.records.get(..count) != Some(current.journal.records.as_slice())
                 {
                     return Err(FinalHoldoutCasStoreError::Rejected);
