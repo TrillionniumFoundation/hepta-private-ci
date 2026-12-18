@@ -1,5 +1,29 @@
 # 递归 NDU、多输出生成与实际执行：当前状态
 
+## 2026-12-17 19:20 纽约：控制推导已发布，输出容量与依赖失败分别修复
+
+[实现合同](continuation_20261217/NDU_OUTPUT_PORTFOLIO_IMPLEMENTATION_ZH.md)与[误差到后悔界](continuation_20261217/CONTROL_ERROR_CHAIN_ZH.md)已推d36fef2f。合同明确encoder控制充分状态、受控forward、STOP与随机decoder费用、一般递归NDU与固定eta指数子类、概率分布上的有界赔率优化、Merton局部二次解、训练梯度和HIA接口。完整history可作控制状态；隐藏过去费用需要保留指数权重与未来的相关性。baseline须与对应时刻score配对。
+
+在明确的统一误差和共同可行动作假设下，证明真实控制后悔界为2E+sum(tau)。联合转移TV误差delta与收益宽度D产生log(1+delta*(exp(eta*D)-1))/eta项；量化及局部求解误差只计入tau。另给出小encoder MSE仍损失控制信息、同均值/协方差仍使指数目标排序反转的精确反例。当前模型尚未给出上述统一误差常数，条件定理不计作部署验收。
+
+[main8e49调用审计](continuation_20261217/MAIN_CELL_NDU_INTEGRATION_8e49_ZH.md)已推c7efab33，20源阅读范围逐项列出。数学源新增六文件全文与PAPER_TRACEABILITY三个NDU条目/source_lock核读。Cell已有实际稀疏动作及owner调度；同状态action-value producer、受控生成kernel、联合quality与生产stochastic selector仍需接通。全树清点不等于全部源码逐行审计。
+
+### 联合子树实际失败
+
+[joint v1原件](global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/results/mac_v1_failure_20261217/)已推b77ab245。stage实际exit0、11源165462B匹配；calc job1a2867fe94b-774e-39c5实际exit1、whole0.437264542秒。第一个完整prompt记录超过原64KiB序列化上限，没有prompt文件或最终数值。冻结serializer本来就是compact JSON；改进须采用可逆编码保留全部primal，不提高64KiB/1MiB child/2MiB task/60秒。七件原文件与八份原H观察完整保留，CDF尝试0、child已reap且group absent。此前608 LP的一维结果仍是最新成功数值，CE区间跨0、accepted=false。
+
+### 原生和自然准备
+
+有理数HIA独立CI在c48dc9df仅触发一次：run50186452758/job154772329627，最近仍queued，未取得新173op执行结果。旧R20/R21的830 native+830 VM成功保持原身份。新组额外覆盖超过2^53的奇数u64返回值及严格十进制字符串协议。
+
+42源staging原终态已恢复：job1a286598d75-774e-3747实际exit0、42文件597103B，原件推2da49e9b。旧Torch恢复job1a286569b8f-774e-3715确认timed_out/exit124，3547B原日志、140232704B停止前缀独立SHA和原观察推cb2f8be9；自身final receipt尚未取得，没有安装成功。
+
+父监督v2与显式新resolver/installer已完成根审和独审，推3a774849/be53f762。v2 job1a28684181f-774e-3a17已由普通H实际启动，digest be5d7cc33826d31250b863d36232201bb348375a4d03a4dda592bbab3d34d69a；原1800/H1830、512MiB/CPU100/nice15不变。父独立监控网络子进程、1740秒命令截止后预留清理/复哈希/发布时间，旧前缀只读。新resolver与installer虽已部署，须等待实际完整wheel、最终receipt和Hexit0才运行。
+
+12资产原job1a2865fce6c-774e-379d最后成功观察仍running，最近status读取报SSH关闭，未重放。36科学计划仍未执行。主执行环境再次返回unavailable；继续使用现有普通Git/H通道。Colab/Kaggle仍优先，尚无新的可准入云入口证据。
+
+未设置小时续研任务，也未把下载或排队计作主动研究20小时。全模态质量、共享参数全局最优、F64 sampler、原Colab大文件恢复和实际生产接线继续保留为未闭合项。
+
 ## 2026-12-17 18:36 纽约：一维收紧和原生执行的实际结果
 
 ### 数学与科学结果
