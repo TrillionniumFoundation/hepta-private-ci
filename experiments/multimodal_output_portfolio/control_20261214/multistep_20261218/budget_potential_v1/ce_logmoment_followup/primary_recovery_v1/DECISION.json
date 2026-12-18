@@ -1,0 +1,69 @@
+{
+  "schema": "ce-original-profile-primary-fallback-v1",
+  "prepared_at_utc": "2026-12-18 15:51:32 UTC",
+  "science_source_commit": "3ec75bf1bf7237bfc2be7708b7ca17eeff8a2a2b",
+  "protocol_sha256": "482a63e46b53fe3a3660971c809698535d64ebfefc0f357408535c509f47bcac",
+  "wrapper_sha256": "5e5985f453ef2205537a0359432bf30ae7f0111caadc911f09fb5b8cefdacd4c",
+  "environment_preflight": {
+    "source_checks": {
+      "direct_ce.py": true,
+      "known_profiles.py": true,
+      "verify_profiles.py": true,
+      "scalar_reference.py": true,
+      "edge_comparisons.py": true,
+      "physical_edges.py": true,
+      "verify.py": true,
+      "DERIVATION_ZH.md": true,
+      "METHOD_ZH.md": true,
+      "../case_laws.py": true,
+      "../path_reference.py": true,
+      "wrapper": true
+    },
+    "namespaces_absent": {
+      "execution_v1": true,
+      "results_v1": true
+    },
+    "inherited_limits": {
+      "cpu": [
+        -1,
+        -1
+      ],
+      "as": [
+        -1,
+        -1
+      ]
+    },
+    "versions": {
+      "python": "3.12.16",
+      "mpmath": "1.3.0",
+      "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12"
+    },
+    "free_disk_bytes": 63528960,
+    "ready": true,
+    "science_runs": 0
+  },
+  "cloud_priority": {
+    "qualification_commit": "cff9d8e8129f3bec015cb95af9a5d675e71ce50b",
+    "execute_original_blob": "cf5ab5f4da62d65c0f2629a0b5583bb80a042047",
+    "stdout_original_blob": "a09c9b3b5e84fb862c3bd4a64f8574db07cbc99d",
+    "stdout_sha256": "77e4e6d0e6bf359c5b7b4eb84102f8d78a5805bef9c93090720c0668b3d55941",
+    "actual_python": "3.13.18",
+    "actual_mpmath": "1.3.0",
+    "original_versions_qualified": false,
+    "compute_succeeded": true,
+    "collector_error": "COLAB_ARTIFACT_CONTENT_MISMATCH",
+    "collector_error_original_blob": "26a5bc914cff500152efe77f37d4ea9f31f8e032",
+    "release_confirmed": false,
+    "scientific_cases": 0
+  },
+  "decision": "Execute the original unchanged 3.12.16 wrapper once on the restored primary runtime. No derived environment protocol, no change to any case, tolerance, parameter, selector, original source or reference. Colab qualification and collector repair remain separate.",
+  "automatic_retry": false,
+  "scientific_runs_before_dispatch": 0,
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "/workspace/scratch/81f07e346b54/ndu_calibration_81f0/experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/budget_potential_v1/ce_logmoment_followup/RUN_ONCE.py",
+    "--source-commit",
+    "3ec75bf1bf7237bfc2be7708b7ca17eeff8a2a2b"
+  ]
+}
