@@ -63,7 +63,9 @@ fn main() {
         link_native("neuron_sparse");
     }
     if std::env::var_os("CARGO_FEATURE_MEMORY_CELL_Q12").is_some() {
-        link_native("memory_cell_q12");
+        link_native("memory_cell_q12_dot");
+        link_native("memory_cell_q12_clip");
+        link_native("memory_cell_q12_logits");
     }
     if std::env::var_os("CARGO_FEATURE_SUPERVISOR_RESTART").is_some() {
         link_native("supervisor_restart");

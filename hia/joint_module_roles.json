@@ -1598,19 +1598,40 @@
     },
     {
       "module": "memory_cell_q12",
+      "role": "retained_oracle_only",
+      "production_protocol_superseded": true,
+      "replacement": "memory_cell_q12_dot",
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/memory_cell_q12.hepta",
+      "production_link_sites": [],
+      "production_entry": "Historical one-call Q12 ABI retained for its unchanged original-Rust, boundary and concurrency gate. Actual typed callers use the three staged entries without expanded weight buffers.",
+      "consumer_packages": [],
+      "raw_abi_gate": "test_memory_cell_q12_abi.py",
+      "source_revision": "e4ed1b3a3864eed0155797906fd62aae6bdb70d5",
+      "source_git_blob": "044377699e25f80ad21b32d5391f046e58f2ffa9",
+      "source_sha256": "4491fa96fa2cdbf7f3ea5a67d86f9c120a1d77f41ebdc101b5113cb9d95b1504",
+      "replacement_pipeline": [
+        "memory_cell_q12_dot",
+        "memory_cell_q12_clip",
+        "memory_cell_q12_logits"
+      ]
+    },
+    {
+      "module": "memory_cell_q12_dot",
       "role": "current_opt_in_production",
       "production_protocol_superseded": false,
       "replacement": null,
       "entry_profile": "borrowed-buffers-u32-v1",
-      "hia_source": "hia/memory_cell_q12.hepta",
+      "hia_source": "hia/memory_cell_q12_dot.hepta",
       "production_link_sites": [
         "codex-rs/utils/hia-native/build.rs"
       ],
-      "production_entry": "Existing MemoryCellArtifactV1::predict_q12 under hia-native: complete two-layer int16/Q12 forward computation, original negative-half rounding, hard-tanh, signed logits and little-bit readout. Artifact/header/digest/manifest validation, Q24 input adaptation, resource accounting and the authoritative Neuron journal remain with the existing typed host.",
+      "production_entry": "MemoryCellModelPortV1::execute borrows its unique Q12 feature array across dot, clip and logits. Public predict_q12 preserves its shared-slice API using a separately scoped input copy. No numerical policy or resource ceiling changes.",
       "consumer_packages": [
         {
           "package": "codex-hepta-neuron",
-          "path": "codex-rs/hepta-neuron"
+          "path": "codex-rs/hepta-neuron",
+          "link_feature": "memory-cell-q12"
         },
         {
           "package": "codex-hepta-agentd",
@@ -1620,13 +1641,82 @@
               "package": "codex-hepta-neuron",
               "path": "codex-rs/hepta-neuron"
             }
-          ]
+          ],
+          "link_feature": "memory-cell-q12"
         }
       ],
-      "raw_abi_gate": "test_memory_cell_q12_abi.py",
-      "source_revision": "e4ed1b3a3864eed0155797906fd62aae6bdb70d5",
-      "source_git_blob": "044377699e25f80ad21b32d5391f046e58f2ffa9",
-      "source_sha256": "4491fa96fa2cdbf7f3ea5a67d86f9c120a1d77f41ebdc101b5113cb9d95b1504"
+      "source_git_blob": "d0d61370940d67243e8ff58880ed2f2951384f98",
+      "source_sha256": "1a23bff0c3f29894794950cae4b3f4bd0257ac400059103c90cd079b9e33430d",
+      "authored_from_revision": "b9764462df5158af7793b55674d70d073fe3da9c",
+      "raw_abi_gate": "test_memory_cell_q12_dot_abi.py"
+    },
+    {
+      "module": "memory_cell_q12_clip",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/memory_cell_q12_clip.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "MemoryCellModelPortV1::execute borrows its unique Q12 feature array across dot, clip and logits. Public predict_q12 preserves its shared-slice API using a separately scoped input copy. No numerical policy or resource ceiling changes.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-neuron",
+          "path": "codex-rs/hepta-neuron",
+          "link_feature": "memory-cell-q12"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-neuron",
+              "path": "codex-rs/hepta-neuron"
+            }
+          ],
+          "link_feature": "memory-cell-q12"
+        }
+      ],
+      "source_git_blob": "e4d1aa15747386c5e410060887a664531ed4c1e0",
+      "source_sha256": "4923702d72e85bbe6e4a3f1e17efc37da0700180c94058eb5b23b3863f69693a",
+      "authored_from_revision": "b9764462df5158af7793b55674d70d073fe3da9c",
+      "joint_raw_abi_gate": "test_memory_cell_q12_dot_abi.py"
+    },
+    {
+      "module": "memory_cell_q12_logits",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/memory_cell_q12_logits.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "MemoryCellModelPortV1::execute borrows its unique Q12 feature array across dot, clip and logits. Public predict_q12 preserves its shared-slice API using a separately scoped input copy. No numerical policy or resource ceiling changes.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-neuron",
+          "path": "codex-rs/hepta-neuron",
+          "link_feature": "memory-cell-q12"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-neuron",
+              "path": "codex-rs/hepta-neuron"
+            }
+          ],
+          "link_feature": "memory-cell-q12"
+        }
+      ],
+      "source_git_blob": "377df25ae4e53da6c3e7f7dff11e943cdd84d46f",
+      "source_sha256": "2473fd69206e41c010d6659589e9f98067936a42937cbd5e9917be198a1ff53f",
+      "authored_from_revision": "b9764462df5158af7793b55674d70d073fe3da9c",
+      "joint_raw_abi_gate": "test_memory_cell_q12_dot_abi.py"
     },
     {
       "module": "memory_claim_transition",

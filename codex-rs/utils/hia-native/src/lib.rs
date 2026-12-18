@@ -203,7 +203,11 @@ pub use neuron_sparse::neuron_sparse;
 #[cfg(feature = "memory-cell-q12")]
 mod memory_cell_q12;
 #[cfg(feature = "memory-cell-q12")]
-pub use memory_cell_q12::memory_cell_q12;
+pub use memory_cell_q12::memory_cell_q12_clip;
+#[cfg(feature = "memory-cell-q12")]
+pub use memory_cell_q12::memory_cell_q12_dot;
+#[cfg(feature = "memory-cell-q12")]
+pub use memory_cell_q12::memory_cell_q12_logits;
 
 #[cfg(feature = "automation-interval-math")]
 mod automation_interval_math;
