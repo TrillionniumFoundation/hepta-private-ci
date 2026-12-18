@@ -26,9 +26,9 @@ pub async fn prepare_private_socket_directory(socket_dir: impl AsRef<Path>) -> I
 
 /// Returns whether `socket_path` points at a stale Unix socket rendezvous path.
 ///
-/// On Unix this checks the file type. On Windows, `uds_windows` represents the
-/// rendezvous as a regular path, so existence is the only useful stale-path
-/// signal available.
+/// On Unix this checks the file type. On Windows this inspects the entry's
+/// AF_UNIX reparse tag without following it. This classifies the rendezvous;
+/// callers must still probe for a live listener before removing the path.
 pub async fn is_stale_socket_path(socket_path: impl AsRef<Path>) -> IoResult<bool> {
     platform::is_stale_socket_path(socket_path.as_ref()).await
 }
@@ -286,10 +286,13 @@ mod platform {
 
 #[cfg(windows)]
 mod platform {
+    use std::fs::OpenOptions;
     use std::io;
     use std::io::Result as IoResult;
     use std::net::Shutdown;
     use std::ops::Deref;
+    use std::os::windows::fs::OpenOptionsExt;
+    use std::os::windows::io::AsRawHandle;
     use std::os::windows::io::AsRawSocket;
     use std::os::windows::io::AsSocket;
     use std::os::windows::io::BorrowedSocket;
@@ -306,6 +309,14 @@ mod platform {
     use tokio::task;
     use tokio_util::compat::Compat;
     use tokio_util::compat::FuturesAsyncReadCompatExt;
+    use windows_sys::Win32::Foundation::HANDLE;
+    use windows_sys::Win32::Storage::FileSystem::FILE_ATTRIBUTE_TAG_INFO;
+    use windows_sys::Win32::Storage::FileSystem::FILE_FLAG_BACKUP_SEMANTICS;
+    use windows_sys::Win32::Storage::FileSystem::FILE_FLAG_OPEN_REPARSE_POINT;
+    use windows_sys::Win32::Storage::FileSystem::FILE_READ_ATTRIBUTES;
+    use windows_sys::Win32::Storage::FileSystem::FileAttributeTagInfo;
+    use windows_sys::Win32::Storage::FileSystem::GetFileInformationByHandleEx;
+    use windows_sys::Win32::System::SystemServices::IO_REPARSE_TAG_AF_UNIX;
 
     pub(super) struct Stream(Compat<Async<WindowsUnixStream>>);
 
@@ -348,13 +359,40 @@ mod platform {
     }
 
     pub(super) async fn is_stale_socket_path(socket_path: &Path) -> IoResult<bool> {
-        // AF_UNIX rendezvous entries are reparse points. Following one can
-        // report NotFound even though the owned path still needs unlinking.
-        match tokio::fs::symlink_metadata(socket_path).await {
-            Ok(_) => Ok(true),
-            Err(error) if error.kind() == io::ErrorKind::NotFound => Ok(false),
-            Err(error) => Err(error),
+        let socket_path = socket_path.to_path_buf();
+        spawn_blocking_io(move || has_unix_socket_tag(&socket_path)).await
+    }
+
+    fn has_unix_socket_tag(path: &Path) -> IoResult<bool> {
+        // A stopped AF_UNIX listener leaves a reparse entry. Inspect the
+        // entry itself, and do not classify other files or reparse tags as sockets.
+        let file = match OpenOptions::new()
+            .access_mode(FILE_READ_ATTRIBUTES)
+            .custom_flags(FILE_FLAG_OPEN_REPARSE_POINT | FILE_FLAG_BACKUP_SEMANTICS)
+            .open(path)
+        {
+            Ok(file) => file,
+            Err(err) if err.kind() == io::ErrorKind::NotFound => return Ok(false),
+            Err(err) => return Err(err),
+        };
+        let mut info = FILE_ATTRIBUTE_TAG_INFO {
+            FileAttributes: 0,
+            ReparseTag: 0,
+        };
+        // SAFETY: the file owns and keeps the handle alive. The fixed-size
+        // writable buffer matches FileAttributeTagInfo.
+        let queried = unsafe {
+            GetFileInformationByHandleEx(
+                file.as_raw_handle() as HANDLE,
+                FileAttributeTagInfo,
+                (&raw mut info).cast(),
+                std::mem::size_of::<FILE_ATTRIBUTE_TAG_INFO>() as u32,
+            )
+        };
+        if queried == 0 {
+            return Err(io::Error::last_os_error());
         }
+        Ok(info.ReparseTag == IO_REPARSE_TAG_AF_UNIX)
     }
 
     async fn spawn_blocking_io<T>(
