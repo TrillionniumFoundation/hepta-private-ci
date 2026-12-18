@@ -1,47 +1,9 @@
-# Hepta
+# Frozen Hepta history archive
 
-This repository contains Hepta's control, runtime and organ integration code, together with development specifications and qualification tooling.
+This metadata-only tree retains the exact frozen branch-tip set listed in frozen-refs.tsv. The archive commit has 45 grouping commits as parents; those commits collectively have all 5,643 unique frozen tips as parents. Each grouping commit contains at most 128 ordered parents.
 
-## Development and technical documentation
+The original 5,801 branch names and exact commits are recorded without modification. This archive does not merge their product files into main or into the HIA integration branch. It does not certify behavior equivalence, successful migration, or eligibility to remove any branch. Existing HIA branches and all current product branches remain unchanged.
 
-- [Development plan and verification workflow](docs/DEVELOPMENT.md)
-- [Module ownership and technical guides](docs/modules/README.md)
-- [CNS and organ architecture](docs/cns/README.md)
-- [Implementation readiness specifications](docs/readiness/README.md)
-- [Adaptive learning specifications](docs/learning/README.md)
-- [Repository contributor instructions](AGENTS.md)
+The root tag is create-only. If the same tag already exists, its target must be reconciled before any continuation; it must never be overwritten. The original payloads and complete parent graphs require a separate cold restore, strict integrity check, and full reachable-object comparison before recovery qualification can be recorded.
 
-The guides distinguish target designs from current native implementations. Documentation closure does not establish runtime readiness, device qualification or release approval; those require the corresponding exact-candidate execution evidence.
-
-The readiness index describes coding-entry contracts and evidence boundaries. Documentation readiness does not imply source implementation, runtime activation, production authority, independent acceptance, or release.
-
-## Implementation readiness records
-
-The machine-readable records expose the closed-world specification registry,
-status vocabulary, typed protocols and bounded gaps:
-
-- [READINESS.json](docs/readiness/READINESS.json)
-- [STATUS_MODEL.json](docs/readiness/STATUS_MODEL.json)
-- [PROTOCOLS.json](docs/readiness/PROTOCOLS.json)
-- [GAPS.json](docs/readiness/GAPS.json)
-- [Generated status](docs/STATUS.md)
-
-Verify these records from the repository root:
-
-```sh
-python3 scripts/hepta-readiness.py verify
-```
-
-This check validates the documentation registry and discovery links. It does
-not certify deployed behavior, hardware performance, model efficacy or release
-qualification.
-
-## Verify the development documentation
-
-Run from the repository root:
-
-```sh
-python3 scripts/hepta-docs.py verify --profile development
-```
-
-The development plan and module guides name the additional source, test and qualification checks required for each affected boundary.
+To inspect provenance, compare SHA256 of frozen-refs.tsv against archive-plan.json, then inspect every archive/group commit parent. Original branch references may be reconstructed in an isolated recovery repository from frozen-refs.tsv after object integrity and reachability validation. No workflow files, executable scripts, product files, or credentials are present in this tree.
