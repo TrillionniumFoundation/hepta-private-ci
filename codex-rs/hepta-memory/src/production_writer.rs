@@ -9,10 +9,7 @@
 //! `ProductionOutboxTarget` to dispatch a queued row.
 
 use std::fmt;
-use std::fs::File;
-use std::fs::OpenOptions;
 use std::future::Future;
-use std::path::PathBuf;
 use std::pin::Pin;
 use std::sync::Arc;
 use std::time::SystemTime;
@@ -76,6 +73,10 @@ mod terminal_journal;
 
 use terminal_journal::TerminalObservation;
 
+#[path = "production_writer_lock.rs"]
+mod writer_lock;
+use writer_lock::DurableWriterLock;
+
 /// Schema version of the externally-authorized H4 writer boundary.
 pub const PRODUCTION_DURABLE_WRITER_SCHEMA_VERSION: u32 = 1;
 /// Stable provenance namespace for production writer receipts.
@@ -108,7 +109,7 @@ pub enum ProductionWriterError {
     Durability(String),
     #[error("production writer receipt is stale or belongs to another authority")]
     StaleReceipt,
-    #[error("production writer already has an active owner for this local lease")]
+    #[error("production writer already has an active owner for this Cognitive database")]
     WriterBusy,
     #[error("final-use authority rejected dispatch: {0}")]
     FinalUse(#[from] FinalUseError),
@@ -444,74 +445,11 @@ pub struct ProductionDurableWriter {
     // Retain the OS-level lock for the lifetime of the writer.  SQLite's
     // transaction lock serializes individual mutations, but it does not
     // establish the H4 single-writer boundary: two processes could otherwise
-    // reopen the same active lease under the same grant and interleave
+    // open different leases over the same database and interleave
     // independent recovery decisions.  The lock is local qualification
     // plumbing only; it grants no authority and is released automatically on
     // process exit/drop.
     _writer_lock: Arc<DurableWriterLock>,
-}
-
-struct DurableWriterLock {
-    _file: File,
-    _path: PathBuf,
-}
-
-impl DurableWriterLock {
-    fn acquire(store: &CognitiveStore, lease_id: &str) -> Result<Arc<Self>, ProductionWriterError> {
-        let database_path = store.path();
-        let parent = database_path.parent().ok_or_else(|| {
-            ProductionWriterError::Durability(
-                "cognitive database path has no parent for writer lock".to_string(),
-            )
-        })?;
-        let canonical_parent = parent.canonicalize().map_err(|error| {
-            ProductionWriterError::Durability(format!(
-                "cannot canonicalize writer-lock parent {}: {error}",
-                parent.display()
-            ))
-        })?;
-        if canonical_parent != parent {
-            return Err(ProductionWriterError::Durability(
-                "writer-lock parent must be canonical".to_string(),
-            ));
-        }
-
-        // Hash the lease id instead of placing caller text in a path.  The
-        // database parent is already the private Agent-local root checked by
-        // CognitiveStore, and retaining the file (rather than deleting it on
-        // drop) prevents an inode-replacement race with another opener.
-        let mut key = Vec::with_capacity(database_path.as_os_str().len() + lease_id.len() + 1);
-        key.extend_from_slice(database_path.as_os_str().as_encoded_bytes());
-        key.push(0);
-        key.extend_from_slice(lease_id.as_bytes());
-        let lock_digest = Sha256Digest::for_bytes(&key);
-        let path = parent.join(format!(
-            ".hepta-production-writer-{}.lock",
-            lock_digest.as_str()
-        ));
-        let file = OpenOptions::new()
-            .read(true)
-            .write(true)
-            .create(true)
-            .truncate(false)
-            .open(&path)
-            .map_err(|error| {
-                ProductionWriterError::Durability(format!(
-                    "cannot open writer lock {}: {error}",
-                    path.display()
-                ))
-            })?;
-        match file.try_lock() {
-            Ok(()) => Ok(Arc::new(Self {
-                _file: file,
-                _path: path,
-            })),
-            Err(std::fs::TryLockError::WouldBlock) => Err(ProductionWriterError::WriterBusy),
-            Err(std::fs::TryLockError::Error(error)) => Err(ProductionWriterError::Durability(
-                format!("cannot acquire writer lock {}: {error}", path.display()),
-            )),
-        }
-    }
 }
 
 impl fmt::Debug for ProductionDurableWriter {
