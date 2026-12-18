@@ -568,6 +568,7 @@ struct DurableWriterLock {
     _file: File,
     _path: PathBuf,
     hos2_uses: Hos2OwnerGate,
+    reauthorization_cursor: reconciliation_cursor::ReconciliationCursor,
 }
 
 impl DurableWriterLock {
@@ -620,6 +621,7 @@ impl DurableWriterLock {
                 _file: file,
                 _path: path,
                 hos2_uses: Hos2OwnerGate::default(),
+                reauthorization_cursor: reconciliation_cursor::ReconciliationCursor::default(),
             })),
             Err(std::fs::TryLockError::WouldBlock) => Err(ProductionWriterError::WriterBusy),
             Err(std::fs::TryLockError::Error(error)) => Err(ProductionWriterError::Durability(

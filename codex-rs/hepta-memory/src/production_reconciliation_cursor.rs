@@ -190,6 +190,7 @@ mod tests {
             _file: tempfile::tempfile()?,
             _path: PathBuf::from("cursor-identity-fixture"),
             hos2_uses: Default::default(),
+            reauthorization_cursor: ReconciliationCursor::default(),
         }))
     }
 
