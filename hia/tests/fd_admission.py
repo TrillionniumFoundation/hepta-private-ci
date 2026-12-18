@@ -9,6 +9,7 @@ sys.path.insert(0, str(HIA))
 from fd_archive import ENTRY, POLICY, adapter_text, members
 from fd_build import INPUTS, PROFILE
 from build import text_section
+from native_archive_admission import admit as admit_archive
 from native_producer_admission import admit as admit_source_producer, compilation as source_compilation, native_mode
 
 
@@ -34,6 +35,7 @@ def admit(directory):
             set(build["platform_components"]) == {"fd_transfer"} and
             set(build["modules"]) == set(lock["modules"]), "FD locked inventory differs")
     paths = {report: sha(report)}
+    paths.update(admit_archive(directory, build))
     if source_producer:
         paths.update(admit_source_producer(directory, build))
 

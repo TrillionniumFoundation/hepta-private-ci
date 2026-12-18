@@ -8,6 +8,8 @@ HIA = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HIA))
 from native_source_producer import EVIDENCE, MODE, SCHEMA, SOURCES, unpack
 from native_producer_budget import LIMITS, PROFILE
+from native_archive_admission import fixture_inputs as archive_fixture_inputs
+from native_archive_backend import AUXILIARY, MODE as ARCHIVE_MODE, SCHEMA as ARCHIVE_SCHEMA
 
 
 def require(value, message):
@@ -17,9 +19,13 @@ def require(value, message):
 
 def native_mode(build):
     pair = (build.get("schema"), build.get("build_mode"))
-    require(pair in {("codex.hia.native-build.v1", "native-selfhost"), (SCHEMA, MODE)},
-            "native build schema/mode is not admitted")
-    return pair == (SCHEMA, MODE)
+    if pair[0] == ARCHIVE_SCHEMA:
+        require(pair[1] in ("native-selfhost", MODE) and build.get("archive_backend") == ARCHIVE_MODE,
+                "archive build requires its exact backend and native compiler mode")
+    else:
+        require(pair in {("codex.hia.native-build.v1", "native-selfhost"), (SCHEMA, MODE)},
+                "native build schema/mode is not admitted")
+    return pair[1] == MODE
 
 
 def admit(directory, build, source_root=HIA):
@@ -79,12 +85,16 @@ def admit(directory, build, source_root=HIA):
             manifest.get("native_self_repack_equal") is True, "official producer provenance differs")
     requests, results = unpack(files["sources.hiapack"]), unpack(files["result.hiapack"])
     names = build["toolchain"]["modules"] + build["toolchain"].get("platform_components", [])
+    if build["schema"] == ARCHIVE_SCHEMA:
+        names = [*names, AUXILIARY]
     require(set(receipt["sources"]) == set(receipt["objects"]) == set(names) and
             set(requests) == {n + ".hepta" for n in names} and
             set(results) == {n + suffix for n in names for suffix in (".hepta", ".hepta.bin")},
             "native source package inventory differs")
     for name in names:
-        source = (source_root / (name + ".hepta")).read_bytes()
+        source_path = ("experimental/native_archive/archive_emit.hepta"
+                       if name == AUXILIARY else name + ".hepta")
+        source = (source_root / source_path).read_bytes()
         header, remainder = source.split(b"\n", 1)
         expected = header.rsplit(b" ", 1)[0] + b" selfhost_elf\n" + remainder
         input_sha = receipt["sources"][name]
@@ -116,4 +126,5 @@ def fixture_inputs(artifacts, source, native):
         paths.update({source / name: (HIA / name).read_bytes() for name in SOURCES.values()})
         paths.update({native / "native-producer" / name: (artifacts / "native-producer" / name).read_bytes()
                       for name in [*EVIDENCE.values(), "producer-receipt.json"]})
+    paths.update(archive_fixture_inputs(artifacts, source, native))
     return paths

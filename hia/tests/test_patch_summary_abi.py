@@ -13,6 +13,7 @@ import json
 import struct
 import sys
 
+from native_archive_admission import admit as admit_archive
 from native_producer_admission import admit as admit_source_producer, compilation as source_compilation, native_mode
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -130,6 +131,7 @@ def admit(library_dir):
     build = json.loads(build_path.read_text())
     source_producer = native_mode(build)
     producer_inputs = admit_source_producer(library_dir, build, ROOT / "hia") if source_producer else {}
+    producer_inputs.update(admit_archive(library_dir, build, ROOT / "hia"))
     require(build.get("status") == "built" and
             build.get("compiler_fixed_point") is True,
             "a genuine complete native-selfhost build is required")

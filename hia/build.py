@@ -15,6 +15,8 @@ import subprocess
 import sys
 import tempfile
 
+import native_archive_backend as archive_backend
+
 
 ROOT = Path(__file__).resolve().parent
 LINK_FIELDS = (
@@ -181,8 +183,10 @@ def write_link_receipt(output, name, row, record, report_hash):
         "archive_sha256": abi["archive_sha256"],
         "compiler_sha256": record["compiler_sha256"], "build_report_sha256": report_hash,
     }
-    version = "v2" if record["schema"] == "codex.hia.native-build.v2" else "v1"
-    raw = f"codex.hia.static-link.{version}\n" + "".join(f"{key}={fields[key]}\n" for key in LINK_FIELDS)
+    extra = archive_backend.link_fields(record, row)
+    fields.update(extra)
+    version = record["schema"].rsplit(".", 1)[1]
+    raw = f"codex.hia.static-link.{version}\n" + "".join(f"{key}={fields[key]}\n" for key in (*LINK_FIELDS, *extra))
     (output / f"{name}.link").write_text(raw, encoding="ascii")
 
 
@@ -205,7 +209,11 @@ def main():
     mode.add_argument("--seed-only", action="store_true")
     mode.add_argument("--native-source-producer", type=Path,
                       help="explicit pinned producer/manifest/cold selection JSON; never falls back")
+    parser.add_argument("--native-archive", type=Path,
+                        help="explicit checked HIA archive selection; independent of source producer")
     args = parser.parse_args()
+    if args.seed_only and args.native_archive:
+        parser.error("native archive requires the actual native B1/B2/B3 build")
     lock_path = ROOT / "toolchain.json"
     lock_bytes = lock_path.read_bytes()
     driver_path = Path(__file__)
@@ -214,6 +222,9 @@ def main():
     helper_bytes = helper_path.read_bytes()
     producer_helper_path = ROOT / "cargo_native_producer.rs"
     producer_helper_bytes = producer_helper_path.read_bytes()
+    archive_driver = ROOT / "native_archive_backend.py"
+    archive_helper = ROOT / "cargo_native_archive.rs"
+    archive_inputs = {p: p.read_bytes() for p in (archive_driver, archive_helper)}
     lock = json.loads(lock_bytes)
     platform_inputs = fd_build.capture(ROOT, lock)
     expected_bootstrap = lock.get("bootstrap_sha256")
@@ -234,15 +245,18 @@ def main():
     sys.path.insert(0, str(hepta))
     from hepta.hia_agent_assembly import assemble_program
     from hepta.hia_program_native import build_program_machine
-    from tools.qualify_hia_selfhost import build_seed, compile_stage, inspect_selfhost_object
+    from tools.qualify_hia_selfhost import build_seed, compile_stage, inspect_selfhost_object, invoke
     from hepta.object_symbols import inspect_object_symbols
 
     record = {
-        "schema": "codex.hia.native-build.v1", "status": "building",
+        "schema": archive_backend.SCHEMA if args.native_archive else "codex.hia.native-build.v1", "status": "building",
         "toolchain": lock, "toolchain_lock_sha256": hashlib.sha256(lock_bytes).hexdigest(),
         "build_driver_sha256": hashlib.sha256(driver_bytes).hexdigest(),
         "cargo_helper_sha256": hashlib.sha256(helper_bytes).hexdigest(),
         "producer_cargo_helper_sha256": hashlib.sha256(producer_helper_bytes).hexdigest(),
+        "archive_driver_sha256": hashlib.sha256(archive_inputs[archive_driver]).hexdigest(),
+        "archive_cargo_helper_sha256": hashlib.sha256(archive_inputs[archive_helper]).hexdigest(),
+        "archive_backend": archive_backend.MODE if args.native_archive else archive_backend.LEGACY,
         "build_mode": "seed-only" if args.seed_only else "native-selfhost",
         "bootstrap_generations": [], "modules": {},
         "whole_codex_rewritten": False, "production_dispatch_migrated": False,
@@ -277,11 +291,18 @@ def main():
             record["compiler_qualification_scope"] = "three generation rebuild; component differential tests separate"
         source_inputs = dict(platform_inputs)
         source_inputs[producer_helper_path] = producer_helper_bytes
+        source_inputs.update(archive_inputs)
+        archive_engine = archive_backend.NativeArchive(
+            ROOT, args.native_archive, hepta, lock, assemble_program,
+            selfhost_object_source, entry_profile, invoke) if args.native_archive else None
+        if archive_engine is not None:
+            source_inputs.update(archive_engine.inputs)
         component_compile = compile_stage
         if args.native_source_producer:
             import native_source_producer as producer
 
-            record.update(schema=producer.SCHEMA, build_mode=producer.MODE)
+            record.update(schema=archive_backend.SCHEMA if archive_engine is not None else producer.SCHEMA,
+                          build_mode=producer.MODE)
             prepared = {}
             for name in [*lock["modules"], *lock.get("platform_components", [])]:
                 path = ROOT / f"{name}.hepta"
@@ -289,10 +310,16 @@ def main():
                 checked = assemble_program(source_inputs[path])
                 entry_profile(lock, name, checked.as_dict())
                 prepared[name] = selfhost_object_source(source_inputs[path], checked.as_dict())
+            if archive_engine is not None:
+                prepared[archive_backend.AUXILIARY] = archive_engine.prepared
             component_compile, receipt_sha, producer_inputs = producer.compile_components(
                 args.native_source_producer, compiler, prepared, output)
             record["native_producer_receipt_sha256"] = receipt_sha
             source_inputs.update(producer_inputs)
+        if archive_engine is not None:
+            archive_engine.build(output, compiler, component_compile, inspect_selfhost_object,
+                                 record["build_mode"], record.get("native_producer_receipt_sha256"))
+            source_inputs.update(archive_engine.inputs)
         for name in lock["modules"]:
             source_path = ROOT / f"{name}.hepta"
             source = source_path.read_bytes()
@@ -349,11 +376,14 @@ def main():
                         "normalized_object_sha256": hashlib.sha256(named_bytes).hexdigest(),
                     }
                 archive = output / f"lib{public_symbol}.a"
-                with tempfile.TemporaryDirectory(prefix=".hia-archive-", dir=output) as temporary:
-                    member = Path(temporary) / "hia.o"
-                    member.write_bytes(named_bytes)
-                    subprocess.run(["ar", "crsD", str(archive), str(member)], check=True,
-                                   capture_output=True, timeout=60)
+                if archive_engine is None:
+                    with tempfile.TemporaryDirectory(prefix=".hia-archive-", dir=output) as temporary:
+                        member = Path(temporary) / "hia.o"
+                        member.write_bytes(named_bytes)
+                        subprocess.run(["ar", "crsD", str(archive), str(member)], check=True,
+                                       capture_output=True, timeout=60)
+                else:
+                    row["archive_recipe_sha256"] = archive_engine.emit(name, archive, [named_bytes], "pure")
                 archive_bytes = archive.read_bytes()
                 if archive_member(archive_bytes) != named_bytes:
                     raise ValueError("archive member differs from the HIA object")
@@ -361,7 +391,8 @@ def main():
                 named_link_command = [
                     "ld", "-m", "elf_x86_64", "-shared", "-z", "defs", "-z",
                     "noexecstack", "-z", "relro", "-z", "now", "--build-id=none",
-                    str(named_obj), "-o", str(named_library),
+                    *(["--undefined=" + public_symbol, str(archive)] if archive_engine is not None else [str(named_obj)]),
+                    "-o", str(named_library),
                 ]
                 subprocess.run(named_link_command, check=True, capture_output=True, timeout=60)
                 row["codex_link_abi"] = {
@@ -388,7 +419,11 @@ def main():
             checked = assemble_program(source)
             record["platform_components"][name] = fd_build.build(
                 ROOT, output, compiler, source, checked, component_compile, inspect_selfhost_object,
-                inspect_object_symbols, selfhost_object_source, text_section)
+                inspect_object_symbols, selfhost_object_source, text_section, archive_builder=archive_engine)
+        if archive_engine is not None:
+            record["native_archive_receipt_sha256"] = archive_engine.finish(
+                [*lock["modules"], *lock.get("platform_components", [])])
+            record["native_archive_module_count"] = len(archive_engine.rows)
         if git(hepta, "rev-parse", "HEAD") != lock["revision"] or git(hepta, "status", "--porcelain"):
             raise RuntimeError("Hepta checkout changed during build")
         if (lock_path.read_bytes() != lock_bytes or driver_path.read_bytes() != driver_bytes

@@ -594,6 +594,7 @@ class NduValidationTests(unittest.TestCase):
         self.assertIsNone(gate.call_args.kwargs["original_workspace"])
         self.assertEqual(gate.call_args.kwargs["ndu_original_workspace"], original.resolve())
         self.assertIsNone(gate.call_args.kwargs["native_source_producer"])
+        self.assertIsNone(gate.call_args.kwargs["native_archive"])
         self.assertEqual(gate.call_args.args[:2], (self.repo.resolve(), output.resolve()))
         producer = self.root / "native-source-selection.json"
         producer.write_text("{}\n")
@@ -604,6 +605,17 @@ class NduValidationTests(unittest.TestCase):
             self.assertEqual(validate.main(), 0)
         self.assertEqual(gate.call_args.kwargs["ndu_original_workspace"], original.resolve())
         self.assertEqual(gate.call_args.kwargs["native_source_producer"], producer.resolve())
+        archive = self.root / "native-archive-selection.json"
+        archive.write_text("{}\n")
+        for selected in (arguments, producer_arguments):
+            archive_arguments = selected.copy()
+            archive_arguments[archive_arguments.index("--output") + 1] += "-archive"
+            archive_arguments.extend(["--native-archive", str(archive)])
+            with patch.object(sys, "argv", archive_arguments), patch.object(validate, "validate", return_value=0) as gate:
+                self.assertEqual(validate.main(), 0)
+            self.assertEqual(gate.call_args.kwargs["native_archive"], archive.resolve())
+            self.assertEqual(gate.call_args.kwargs["native_source_producer"],
+                             producer.resolve() if selected is producer_arguments else None)
         for index, (option, value) in enumerate((
             ("--ndu-original-workspace", self.repo),
             ("--ndu-original-workspace", self.repo / "codex-rs"),

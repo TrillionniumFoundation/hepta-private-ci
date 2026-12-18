@@ -45,35 +45,9 @@ const HIA_FD_FIELDS: &[&str] = &[
 
 fn hia_link_fd(root: &std::path::Path, dir: &std::path::Path) {
     let raw = hia_read(&dir.join("fd_transfer.link"));
-    assert!(
-        raw.is_ascii() && !raw.contains(&b'\r') && raw.ends_with(b"\n"),
-        "FD canonical receipt"
-    );
-    let text = std::str::from_utf8(&raw).unwrap_or_else(|_| panic!("FD ASCII receipt"));
-    let lines: Vec<_> = text
-        .strip_suffix('\n')
-        .unwrap_or_else(|| panic!("FD receipt newline"))
-        .split('\n')
-        .collect();
-    let mode = hia_link_mode(
-        lines[0],
-        "codex.hia.fd-static-link.v1",
-        "codex.hia.fd-static-link.v2",
-    );
-    assert_eq!(lines.len(), HIA_FD_FIELDS.len() + 1, "FD field count");
-    let mut values = std::collections::BTreeMap::new();
-    for (key, line) in HIA_FD_FIELDS.iter().zip(&lines[1..]) {
-        let value = line
-            .strip_prefix(&format!("{key}="))
-            .unwrap_or_else(|| panic!("FD field order"));
-        assert!(!value.is_empty(), "FD empty field");
-        values.insert(*key, value);
-    }
-    let get = |key| {
-        *values
-            .get(key)
-            .unwrap_or_else(|| panic!("FD receipt field"))
-    };
+    let link = hia_parse_link(&raw, "codex.hia.fd-static-link", HIA_FD_FIELDS);
+    let mode = link.mode;
+    let get = |key| link.value(key);
     for (key, expected) in [
         ("module", "fd_transfer"),
         ("target", "x86_64-unknown-linux-gnu"),
@@ -165,6 +139,17 @@ fn hia_link_fd(root: &std::path::Path, dir: &std::path::Path) {
     let (captured_adapter, captured_policy) = hia_fd_members(&archive);
     assert_eq!(captured_adapter, adapter, "FD archive adapter identity");
     assert_eq!(captured_policy, policy, "FD archive policy identity");
+    hia_admit_archive(
+        root,
+        dir,
+        report,
+        &link,
+        &[
+            ("adapter.o", adapter.as_slice()),
+            ("policy.o", policy.as_slice()),
+        ],
+        &archive,
+    );
     let out = std::path::PathBuf::from(
         std::env::var_os("OUT_DIR").unwrap_or_else(|| panic!("FD Cargo output")),
     );

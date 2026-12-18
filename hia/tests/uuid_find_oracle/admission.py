@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import sys
 
+from native_archive_admission import admit as admit_archive
 from native_producer_admission import admit as admit_source_producer, compilation as source_compilation, native_mode
 
 MODULE, SYMBOL = "uuid_find", "codex_hia_uuid_find"
@@ -31,6 +32,7 @@ def admit(producer, library_dir):
     build, lock = json.loads(build_path.read_text()), json.loads(lock_path.read_text())
     source_producer = native_mode(build)
     producer_inputs = admit_source_producer(library_dir, build, producer / "hia") if source_producer else {}
+    producer_inputs.update(admit_archive(library_dir, build, producer / "hia"))
     require(build.get("status") == "built" and build.get("compiler_fixed_point") is True,
             "a genuine complete native-selfhost build is required")
     require(build.get("toolchain") == lock and

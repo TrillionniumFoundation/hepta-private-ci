@@ -41,6 +41,7 @@ from platform_manifest import native_links, platform_entries
 from runtime_test_support import (admit_codex_cli, owner_dependencies, owner_environment,
                                   prepare_codex_cli, prepare_runtime_support)
 from validation_paths import create_validation_temporary_directory
+import validation_matrix
 
 
 def require(condition, message):
@@ -58,6 +59,7 @@ def git(repo, *args):
 
 def source_state(repo):
     state = {"revision": git(repo, "rev-parse", "HEAD"),
+             "tree": git(repo, "rev-parse", "HEAD^{tree}"),
              "status": git(repo, "status", "--porcelain", "--untracked-files=normal")}
     require(not state["status"], "source checkout must be clean; commit changes before validation")
     return state
@@ -473,8 +475,10 @@ def write_nextest_configuration(repo, config, store):
 
 
 def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=None,
-             ndu_original_workspace=None, native_source_producer=None):
+             ndu_original_workspace=None, native_source_producer=None, native_archive=None, consumer_mode="all"):
+    modes = validation_matrix.consumer_modes(consumer_mode)
     run = Run(output)
+    run.summary["consumer_mode"] = consumer_mode
     if targets:
         run.summary["cargo_targets"] = {key: str(value) for key, value in targets.items()}
     temporary = run.stage("temporary-directory",
@@ -498,6 +502,11 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
             return run.finish()
         data = inventory["result"]
         lock, owners = data["lock"], data["owners"]
+        run.summary["plan"] = validation_matrix.plan(data, consumer_mode, hepta_root is not None,
+                                                        native_archive=native_archive is not None)
+        bound = run.stage("input-identity", depends=(source, inventory),
+                          check=lambda _: validation_matrix.identity(repo, data, source["result"]))
+        run.summary["input_identity"] = bound.get("result")
         oracle = run.stage("dispatch-original", check=lambda _: admit_git_oracles(repo))
         run.summary["raw_abi_modules"].extend(data["domain_abi_modules"])
         run.summary.update(source_root=str(repo), platform_count=data["platform_count"],
@@ -536,6 +545,10 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
             build_command.extend(["--native-source-producer", native_source_producer])
             run.summary["native_source_selection"] = {
                 "path": str(native_source_producer), "sha256": sha(native_source_producer)}
+        if native_archive is not None:
+            build_command.extend(["--native-archive", native_archive])
+            run.summary["native_archive_selection"] = {
+                "path": str(native_archive), "sha256": sha(native_archive)}
         build = run.stage("native-build", build_command, cwd=repo, env=base, depends=(source, compiler))
         native_env = {**base, "CODEX_HIA_NATIVE_LIB_DIR": str(native)}
         run.summary["environment"] = {key: native_env.get(key) for key in
@@ -559,6 +572,9 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
              "--symbol", "codex_hia_seek_sequence"], "boundary_calls"),
             ("token-abi", "test_token_budget_abi.py", ["--library-dir", native], "native_calls"),
         ]
+        if native_archive is not None:
+            checks.append(("native-archive-budget", "test_native_archive_budget.py",
+                           ["--artifacts", native, "--hepta-root", hepta], "checks"))
         if "fd_transfer" in data["platform_components"]:
             checks.append(("fd-build-receipt", "test_fd_transfer_build.py",
                            ["--artifacts", native], "checks"))
@@ -627,52 +643,54 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                            "--legacy-report-sha256", legacy_sha, "--report", convergence_report],
                           cwd=repo, env=native_env, depends=(checked,),
                           check=lambda _, p=convergence_report: positive_report(p, "native_calls"))
-        owner_tests(run, repo, owners, False, config, base, (source, rust, configured), runtime_support)
-        policy_report = output / "reports/policy-prepare.json"
-        def policy_configuration(_):
-            value = json.loads(policy_report.read_text())
-            require(value.get("passed") is True, "policy preparation did not pass")
-            require(set(value["environment"]) == {"RUSTC_WRAPPER", "CODEX_HIA_SIMILAR_POLICY_CONFIG"},
-                    "unexpected policy environment")
-            native_env.update(value["environment"])
-            return {"report": str(policy_report), "actual_compiler_artifacts_qualified": False}
-        prepare = run.stage("policy-prepare", [sys.executable, repo / "hia/prepare_unified_diff_policy.py",
-                            "--repo", repo, "--rustc", base.get("RUSTC", "missing-rustc"),
-                            "--config", output / "policy/config.json",
-                            "--receipt-root", output / "policy/receipts", "--bind-input",
-                            config, "--report", policy_report], cwd=repo, env=base,
-                            depends=(source, rust, configured), check=policy_configuration)
-        # A real Cargo artifact event is necessary to admit both fresh and cached
-        # similar arithmetic policy receipts; configuration alone is not evidence.
-        policy_env = {**native_env, "CARGO_TARGET_DIR": run.summary["cargo_targets"]["native"]}
-        # A new qualification has a new receipt root. Cargo may otherwise reuse
-        # similar without invoking its wrapper, leaving no defining-crate receipt
-        # for this run. Refresh only this crate in the owned native cache.
-        refreshed = run.stage("policy-defining-crate-refresh",
-                              ["cargo", "clean", "--locked", "-p", "similar", "--target-dir",
-                               run.summary["cargo_targets"]["native"]],
-                              cwd=repo / "codex-rs", env=policy_env, depends=(build, prepare))
-        policy_build = run.stage("policy-consumer-build", ["cargo", "build", "--locked",
-                                 "-p", "codex-apply-patch", "--lib", "--features",
-                                 "codex-apply-patch/hia-native", "--message-format=json"],
-                                 cwd=repo / "codex-rs", env=policy_env, depends=(refreshed,))
-        def policy_admission(item):
-            value = json.loads(Path(item["stdout"]).read_text())
-            require(value.get("passed") is True and value.get("consumer_artifacts"),
-                    "no admitted compiler artifact")
-            return {"consumer_artifacts": len(value["consumer_artifacts"])}
-        admitted = run.stage("policy-admission", [sys.executable, repo / "hia/similar_policy.py",
-                             "--verify-cargo-log", output / "logs/policy-consumer-build.stdout"],
-                             cwd=repo, env=policy_env, depends=(policy_build,), check=policy_admission)
-        # Owners are separate invocations so a broken crate cannot hide the other
-        # results or turn a zero-test crate into a successful aggregate count.
-        for owner in owners:
-            deps = (source, rust, build, configured)
-            env = native_env if prepare["status"] == "passed" else {**base,
-                  "CODEX_HIA_NATIVE_LIB_DIR": str(native)}
-            if "unified_diff" in owner["modules"]:
-                deps += (admitted,)
-            owner_tests(run, repo, [owner], True, config, env, deps, runtime_support)
+        if "default" in modes:
+            owner_tests(run, repo, owners, False, config, base, (source, rust, configured), runtime_support)
+        if "native" in modes:
+            policy_report = output / "reports/policy-prepare.json"
+            def policy_configuration(_):
+                value = json.loads(policy_report.read_text())
+                require(value.get("passed") is True, "policy preparation did not pass")
+                require(set(value["environment"]) == {"RUSTC_WRAPPER", "CODEX_HIA_SIMILAR_POLICY_CONFIG"},
+                        "unexpected policy environment")
+                native_env.update(value["environment"])
+                return {"report": str(policy_report), "actual_compiler_artifacts_qualified": False}
+            prepare = run.stage("policy-prepare", [sys.executable, repo / "hia/prepare_unified_diff_policy.py",
+                                "--repo", repo, "--rustc", base.get("RUSTC", "missing-rustc"),
+                                "--config", output / "policy/config.json",
+                                "--receipt-root", output / "policy/receipts", "--bind-input",
+                                config, "--report", policy_report], cwd=repo, env=base,
+                                depends=(source, rust, configured), check=policy_configuration)
+            # A real Cargo artifact event is necessary to admit both fresh and cached
+            # similar arithmetic policy receipts; configuration alone is not evidence.
+            policy_env = {**native_env, "CARGO_TARGET_DIR": run.summary["cargo_targets"]["native"]}
+            # A new qualification has a new receipt root. Cargo may otherwise reuse
+            # similar without invoking its wrapper, leaving no defining-crate receipt
+            # for this run. Refresh only this crate in the owned native cache.
+            refreshed = run.stage("policy-defining-crate-refresh",
+                                  ["cargo", "clean", "--locked", "-p", "similar", "--target-dir",
+                                   run.summary["cargo_targets"]["native"]],
+                                  cwd=repo / "codex-rs", env=policy_env, depends=(build, prepare))
+            policy_build = run.stage("policy-consumer-build", ["cargo", "build", "--locked",
+                                     "-p", "codex-apply-patch", "--lib", "--features",
+                                     "codex-apply-patch/hia-native", "--message-format=json"],
+                                     cwd=repo / "codex-rs", env=policy_env, depends=(refreshed,))
+            def policy_admission(item):
+                value = json.loads(Path(item["stdout"]).read_text())
+                require(value.get("passed") is True and value.get("consumer_artifacts"),
+                        "no admitted compiler artifact")
+                return {"consumer_artifacts": len(value["consumer_artifacts"])}
+            admitted = run.stage("policy-admission", [sys.executable, repo / "hia/similar_policy.py",
+                                 "--verify-cargo-log", output / "logs/policy-consumer-build.stdout"],
+                                 cwd=repo, env=policy_env, depends=(policy_build,), check=policy_admission)
+            # Owners are separate invocations so a broken crate cannot hide the other
+            # results or turn a zero-test crate into a successful aggregate count.
+            for owner in owners:
+                deps = (source, rust, build, configured)
+                env = native_env if prepare["status"] == "passed" else {**base,
+                      "CODEX_HIA_NATIVE_LIB_DIR": str(native)}
+                if "unified_diff" in owner["modules"]:
+                    deps += (admitted,)
+                owner_tests(run, repo, [owner], True, config, env, deps, runtime_support)
         def unchanged(_):
             require(sha(Path(__file__)) == run.summary["driver"]["sha256"],
                     "validation driver changed during execution")
@@ -685,6 +703,8 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                 require(sha(Path(path)) == expected, "external runtime fixture changed: " + path)
             return {"unchanged": True}
         run.stage("inputs-unchanged", check=unchanged)
+        run.stage("plan-coverage", check=lambda _: validation_matrix.coverage(
+            run.summary, run.summary["plan"], finishing=True))
     except Exception as error:
         run.summary["stages"].append({"name": "orchestration", "status": "failed",
                                       "error": f"{type(error).__name__}: {error}"})
@@ -704,6 +724,10 @@ def main():
     parser.add_argument("--rustc", type=Path, help="actual rustc binary; default: rustup which rustc")
     parser.add_argument("--native-source-producer", type=Path,
                         help="explicit pinned native producer selection; forwarded without fallback")
+    parser.add_argument("--native-archive", type=Path,
+                        help="explicit HIA archive selection; independent of source producer")
+    parser.add_argument("--consumer-mode", choices=("all", "default", "native"), default="all",
+                        help="complete consumer mode; common source/build/ABI gates always run")
     parser.add_argument("--default-target-dir", type=Path, help="external reusable default Cargo cache")
     parser.add_argument("--native-target-dir", type=Path, help="separate external native Cargo cache")
     parser.add_argument("--operations-original-workspace", type=Path,
@@ -744,9 +768,10 @@ def main():
     except FileExistsError:
         parser.error("--output already exists; preserve prior attempts and choose a new directory")
     producer = args.native_source_producer.resolve(strict=True) if args.native_source_producer else None
+    archive = args.native_archive.resolve(strict=True) if args.native_archive else None
     return validate(repo, output, hepta, args.rustc, targets=targets,
                     original_workspace=original, ndu_original_workspace=ndu_original,
-                    native_source_producer=producer)
+                    native_source_producer=producer, native_archive=archive, consumer_mode=args.consumer_mode)
 
 
 if __name__ == "__main__":

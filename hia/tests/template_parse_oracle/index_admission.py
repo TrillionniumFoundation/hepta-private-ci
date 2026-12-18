@@ -1,5 +1,6 @@
 """Admit the Index's real native artifacts before it joins the template links."""
 from pathlib import Path
+from native_archive_admission import link_fields as archive_link_fields
 from native_producer_admission import compilation as source_compilation, native_mode
 
 from .common import require, sha
@@ -81,8 +82,11 @@ def admit(producer, library_dir, build):
         "compiler_sha256": build["compiler_sha256"],
         "build_report_sha256": sha(library_dir / "build.json"),
     }
-    version = "v2" if source_producer else "v1"
-    expected = f"codex.hia.static-link.{version}\n" + "".join(f"{key}={fields[key]}\n" for key in LINK_FIELDS)
+    extension = archive_link_fields(build, component)
+    fields.update(extension)
+    version = build["schema"].rsplit(".", 1)[1]
+    expected = f"codex.hia.static-link.{version}\n" + "".join(
+        f"{key}={fields[key]}\n" for key in (*LINK_FIELDS, *extension))
     require(receipt.read_bytes() == expected.encode("ascii"),
             "Index static-link receipt differs from the actual complete build and artifacts")
     extra = [Path(__file__).resolve(), source, contract, raw, compiler_input, receipt,

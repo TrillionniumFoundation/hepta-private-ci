@@ -17,6 +17,7 @@ import struct
 import threading
 
 from toolchain_identity import compiler_identity
+from native_archive_admission import admit as admit_archive, link_fields as archive_link_fields
 from native_producer_admission import admit as admit_source_producer, compilation as source_compilation, native_mode
 
 
@@ -178,7 +179,7 @@ def native_inputs(library, source, profile, report):
     elif profile in FULL_MODULE_PROFILES or profile == 'current-locked':
         modules = FULL_MODULE_PROFILES.get(profile)
         source_producer = native_mode(build) if profile == 'current-locked' else False
-        if not source_producer and schema != 'codex.hia.native-build.v1':
+        if profile != 'current-locked' and schema != 'codex.hia.native-build.v1':
             raise RuntimeError(f'{profile} profile rejects incremental or unknown schemas')
         lock_path = source.parent / 'toolchain.json'
         lock = json.loads(lock_path.read_bytes())
@@ -204,6 +205,9 @@ def native_inputs(library, source, profile, report):
         bind(source.parent / 'cargo_build.rs', build['cargo_helper_sha256'])
         if source_producer:
             for path, expected in admit_source_producer(directory, build, source.parent).items():
+                bind(path, expected)
+        if profile == 'current-locked':
+            for path, expected in admit_archive(directory, build, source.parent).items():
                 bind(path, expected)
         generations = build['bootstrap_generations']
         if [item['case'] for item in generations] != ['B1', 'B2', 'B3']:
@@ -267,7 +271,8 @@ def native_inputs(library, source, profile, report):
                 'build_report_sha256': inputs[str(build_path)],
             }
             # Exact field order from the unchanged builder and Cargo helper.
-            version = 'v2' if source_producer else 'v1'
+            fields.update(archive_link_fields(build, module))
+            version = build['schema'].rsplit('.', 1)[1]
             expected_link = (f'codex.hia.static-link.{version}\n'
                              + ''.join(f'{key}={value}\n' for key, value in fields.items()))
             receipt = directory / f'{name}.link'

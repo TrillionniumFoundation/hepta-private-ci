@@ -2,6 +2,7 @@
 // correctness or authenticity against a malicious owner of the whole build.
 
 include!("cargo_native_producer.rs");
+include!("cargo_native_archive.rs");
 
 const HIA_LINK_FIELDS: &[&str] = &[
     "module",
@@ -369,37 +370,9 @@ pub fn link_native(module: &str) {
         .unwrap_or_else(|| panic!("HIA source root"))
         .join("hia");
     let receipt_bytes = hia_read(&dir.join(format!("{module}.link")));
-    assert!(
-        receipt_bytes.is_ascii()
-            && !receipt_bytes.contains(&b'\r')
-            && receipt_bytes.ends_with(b"\n"),
-        "noncanonical link receipt"
-    );
-    let receipt = std::str::from_utf8(&receipt_bytes).unwrap_or_else(|_| panic!("ASCII receipt"));
-    let lines: Vec<_> = receipt
-        .strip_suffix('\n')
-        .unwrap_or_else(|| panic!("receipt newline"))
-        .split('\n')
-        .collect();
-    let mode = hia_link_mode(
-        lines[0],
-        "codex.hia.static-link.v1",
-        "codex.hia.static-link.v2",
-    );
-    assert_eq!(
-        lines.len(),
-        HIA_LINK_FIELDS.len() + 1,
-        "link receipt field count"
-    );
-    let mut fields = std::collections::BTreeMap::new();
-    for (key, line) in HIA_LINK_FIELDS.iter().zip(&lines[1..]) {
-        let value = line
-            .strip_prefix(&format!("{key}="))
-            .unwrap_or_else(|| panic!("receipt field order"));
-        assert!(!value.is_empty(), "empty link receipt field");
-        fields.insert(*key, value);
-    }
-    let get = |key| *fields.get(key).unwrap_or_else(|| panic!("receipt field"));
+    let link = hia_parse_link(&receipt_bytes, "codex.hia.static-link", HIA_LINK_FIELDS);
+    let mode = link.mode;
+    let get = |key| link.value(key);
     let symbol = format!("codex_hia_{module}");
     let object_name = format!("{module}.namespaced.o");
     let archive_name = format!("lib{symbol}.a");
@@ -475,6 +448,14 @@ pub fn link_native(module: &str) {
         hia_archive_member(&archive),
         object,
         "archive/object disagreement"
+    );
+    hia_admit_archive(
+        &root,
+        &dir,
+        report,
+        &link,
+        &[("hia.o", object.as_slice())],
+        &archive,
     );
     // Link captured bytes from Cargo's directory, not the mutable source path.
     let out = std::path::PathBuf::from(

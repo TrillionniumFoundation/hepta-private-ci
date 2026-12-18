@@ -14,6 +14,7 @@ import time
 import sys
 import traceback
 
+from native_archive_admission import admit as admit_archive
 from native_producer_admission import admit as admit_source_producer, native_mode
 
 sys.dont_write_bytecode = True
@@ -199,6 +200,8 @@ def main():
         report['original_input'] = support.record(input_path)
         built, build_identity = support.read_json(binding['native_build']['build']['path'],
                                                   binding['native_build']['build']['sha256'])
+        for path in admit_archive(Path(binding['native_build']['build']['path']).parent, built):
+            before.append(support.record(path))
         if native_mode(built):
             for path in admit_source_producer(Path(binding['native_build']['build']['path']).parent, built):
                 before.append(support.record(path))

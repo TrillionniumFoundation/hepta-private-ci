@@ -13,6 +13,8 @@ from fd_admission import HIA, admit, unchanged
 from fd_build import INPUTS
 from test_build_receipt import update_field
 from native_producer_admission import fixture_inputs
+from native_archive_admission import mutation_paths, selected as archive_selected
+from native_archive_mutations import rejected_cases as rejected_archive_cases
 
 
 def digest(raw):
@@ -81,7 +83,8 @@ def main():
                 raise AssertionError("Cargo changed the captured archive")
             run("disabled-feature", True, {"CARGO_MANIFEST_DIR": "/nonexistent", "CARGO_CFG_TARGET_OS": "windows"},
                 ("CARGO_FEATURE_HIA_NATIVE", "CODEX_HIA_NATIVE_LIB_DIR", "OUT_DIR"))
-            for path, raw in saved.items():
+            for path in mutation_paths(saved, "fd_transfer"):
+                raw = saved[path]
                 if path.name != "fd_transfer.link":
                     path.write_bytes(raw + b"\n"); run("changed-" + path.name)
             receipt = native / "fd_transfer.link"
@@ -142,6 +145,8 @@ def main():
             archive.write_bytes(raw + member)
             update_field(receipt, "archive_sha256", digest(archive.read_bytes()))
             run("rehashed-extra-archive-member")
+            if archive_selected(json.loads(saved[native / "build.json"])):
+                rejected_archive_cases(native, "fd_transfer", lambda label: run(label))
             report["helper_executable_sha256"] = digest(executable.read_bytes())
         unchanged(custody); report["passed"] = True
     finally:

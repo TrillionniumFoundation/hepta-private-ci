@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 
 from toolchain_identity import compiler_identity
+from native_archive_admission import admit as admit_archive
 from native_producer_admission import admit as admit_source_producer, compilation as source_compilation, native_mode
 
 SOURCE_SHA = "36e347f329d061af2e6f45fbd7f0897b3c0a870a54b3d05090b335bfbce72ef5"
@@ -81,6 +82,7 @@ def admit(library_path, symbol, source_path, report_path, contract_path):
     _, compiler_sha = compiler_identity(lock)
     source_producer = native_mode(build)
     producer_inputs = admit_source_producer(directory, build, repo / "hia") if source_producer else {}
+    producer_inputs.update(admit_archive(directory, build, repo / "hia"))
     require(build.get("status") == "built" and
             build.get("compiler_fixed_point") is True and
             build.get("compiler_sha256") == compiler_sha,

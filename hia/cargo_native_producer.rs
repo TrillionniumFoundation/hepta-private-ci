@@ -3,15 +3,6 @@
 // it is not authentication against a malicious owner of the entire build.
 const HIA_PRODUCER_MODE: &str = "native-selfhost-source-bundle-v1";
 
-fn hia_link_mode(schema: &str, legacy: &str, native: &str) -> &'static str {
-    if schema == legacy {
-        "native-selfhost"
-    } else {
-        assert_eq!(schema, native, "unknown native link schema");
-        HIA_PRODUCER_MODE
-    }
-}
-
 fn hia_json_hash(text: &str, key: &str) -> String {
     let value = hia_json_field(text, key);
     let value = value
@@ -39,7 +30,17 @@ fn hia_admit_producer(
         &root.join("cargo_native_producer.rs"),
         &hia_json_hash(report, "producer_cargo_helper_sha256"),
     );
-    let schema = if mode == "native-selfhost" {
+    let schema = if hia_json_field(report, "schema") == "\"codex.hia.native-build.v3\"" {
+        assert!(
+            mode == "native-selfhost" || mode == HIA_PRODUCER_MODE,
+            "unknown producer mode"
+        );
+        assert_eq!(
+            hia_json_field(report, "archive_backend"),
+            "\"native-hia-ar-v1\""
+        );
+        "\"codex.hia.native-build.v3\""
+    } else if mode == "native-selfhost" {
         "\"codex.hia.native-build.v1\""
     } else {
         assert_eq!(mode, HIA_PRODUCER_MODE, "unknown producer mode");

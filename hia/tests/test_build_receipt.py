@@ -11,6 +11,8 @@ import subprocess
 import tempfile
 
 from native_producer_admission import fixture_inputs, native_mode
+from native_archive_admission import mutation_paths, selected as archive_selected
+from native_archive_mutations import rejected_cases as rejected_archive_cases
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -118,10 +120,10 @@ def main():
         for path in [fixture_hia / "build.py", helper, fixture_hia / "toolchain.json",
                      *(fixture_hia / f"{m}.hepta" for m in modules), native / "build.json",
                      native / f"{module}.namespaced.o", native / f"libcodex_hia_{module}.a",
-                     *(native / "bootstrap" / f"B{i}.image.bin" for i in (1, 2, 3)), *extra]:
+                     *(native / "bootstrap" / f"B{i}.image.bin" for i in (1, 2, 3)), *mutation_paths(extra, module)]:
             original = path.read_bytes()
             path.write_bytes(original + b"\n")
-            selected = path.stem if path.suffix == ".hepta" else module
+            selected = path.stem if path.suffix == ".hepta" and path.stem in modules else module
             run(f"changed-bytes-{path.name}", selected, False)
             path.write_bytes(original)
         for key, value in [("mode", "seed-only"), ("symbol", "f0"), ("object", "../other.o"),
@@ -154,6 +156,8 @@ def main():
                 run("rehashed-producer-" + key, module, False)
                 for path in (producer_path, report_path, receipt):
                     path.write_bytes(inputs[path])
+        if archive_selected(json.loads(inputs[native / "build.json"])):
+            rejected_archive_cases(native, module, lambda label: run(label, module, False))
         for raw in [inputs[receipt] + b"extra=value\n", inputs[receipt].replace(b"\n", b"\r\n"),
                     inputs[receipt].replace(b"module=" + module.encode(), b"other=" + module.encode())]:
             receipt.write_bytes(raw)

@@ -5,12 +5,17 @@ filegroup(
         "cargo_build.rs",
         "cargo_fd_build.rs",
         "cargo_fd_elf.rs",
+        "cargo_native_archive.rs",
         "cargo_native_producer.rs",
+        "experimental/native_archive/archive_emit.hepta",
+        "experimental/native_archive/contract.json",
         "fd_archive.py",
         "fd_build.py",
         "fd_transfer.contract.json",
         "fd_transfer.provenance.json",
         "fd_transfer_syscalls.S",
+        "native_archive.selection.json",
+        "native_archive_backend.py",
         "native_producer_budget.S",
         "native_producer_budget.py",
         "native_source_producer.py",
@@ -20,6 +25,7 @@ filegroup(
 )
 
 exports_files([
+    "cargo_native_archive.rs",
     "cargo_build.rs",
     "cargo_native_producer.rs",
     "cargo_fd_build.rs",
