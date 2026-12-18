@@ -1,0 +1,6627 @@
+{
+  "schema": "hepta.ndu-scalarization.actual-independent-review.v1",
+  "passed": true,
+  "run_id": 50376429517,
+  "artifact_id": 17264118884,
+  "source_commit": "f3b3d4af1a654c05d3f1f90d94bd9f602e016aed",
+  "source_tree": "930924be291180f99b3cc2df3ae3ad77affcb952",
+  "base_commit": "497f712bc1a73819bac4778a173991b1163459ce",
+  "engineering_event": "18b1d6457314fd276993be2430602f54721ec14c",
+  "science_or_candidate_execution": false,
+  "checks": [
+    {
+      "label": "original reception CRC completed",
+      "passed": true
+    },
+    {
+      "label": "original ZIP exact",
+      "passed": true
+    },
+    {
+      "label": "manifest engineering/.github/workflows/ndu-scalarization-engineering-v1.yml",
+      "passed": true
+    },
+    {
+      "label": "manifest engineering/experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_scalarization_actions_v1/RUN_ACTIONS.json",
+      "passed": true
+    },
+    {
+      "label": "manifest engineering/experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_scalarization_actions_v1/run_ndu_scalarization_ci.py",
+      "passed": true
+    },
+    {
+      "label": "manifest execution_receipt.json",
+      "passed": true
+    },
+    {
+      "label": "manifest junit.xml",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/00_python.json",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/00_python.stderr",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/00_python.stdout",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/01_just.json",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/01_just.stderr",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/01_just.stdout",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/02_rustc.json",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/02_rustc.stderr",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/02_rustc.stdout",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/03_cargo.json",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/03_cargo.stderr",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/03_cargo.stdout",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/04_nextest.json",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/04_nextest.stderr",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/04_nextest.stdout",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/05_clippy.json",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/05_clippy.stderr",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/05_clippy.stdout",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/06_rustfmt.json",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/06_rustfmt.stderr",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/06_rustfmt.stdout",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/07_git.json",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/07_git.stderr",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/07_git.stdout",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/08_event_head.json",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/08_event_head.stderr",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/08_event_head.stdout",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/09_source_head.json",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/09_source_head.stderr",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/09_source_head.stdout",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/10_source_tree.json",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/10_source_tree.stderr",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/10_source_tree.stdout",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/11_base_ancestor.json",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/11_base_ancestor.stderr",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/11_base_ancestor.stdout",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/12_base_distance.json",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/12_base_distance.stderr",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/12_base_distance.stdout",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/13_sparse_scope.json",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/13_sparse_scope.stderr",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/13_sparse_scope.stdout",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/14_complete_source_tree.json",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/14_complete_source_tree.stderr",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/14_complete_source_tree.stdout",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/15_source_pinned_tree.json",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/15_source_pinned_tree.stderr",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/15_source_pinned_tree.stdout",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/16_engineering_pinned_tree.json",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/16_engineering_pinned_tree.stderr",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/16_engineering_pinned_tree.stdout",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/17_full_tree_diff.json",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/17_full_tree_diff.stderr",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/17_full_tree_diff.stdout",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/18_before_test_head.json",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/18_before_test_head.stderr",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/18_before_test_head.stdout",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/19_before_test_patch.json",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/19_before_test_patch.stderr",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/19_before_test_patch.stdout",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/20_before_test_status.json",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/20_before_test_status.stderr",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/20_before_test_status.stdout",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/21_before_test_names.json",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/21_before_test_names.stderr",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/21_before_test_names.stdout",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/22_before_test_untracked.json",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/22_before_test_untracked.stderr",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/22_before_test_untracked.stdout",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/23_just_test.json",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/23_just_test.stderr",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/23_just_test.stdout",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/24_after_test_head.json",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/24_after_test_head.stderr",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/24_after_test_head.stdout",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/25_after_test_patch.json",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/25_after_test_patch.stderr",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/25_after_test_patch.stdout",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/26_after_test_status.json",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/26_after_test_status.stderr",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/26_after_test_status.stdout",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/27_after_test_names.json",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/27_after_test_names.stderr",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/27_after_test_names.stdout",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/28_after_test_untracked.json",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/28_after_test_untracked.stderr",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/28_after_test_untracked.stdout",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/29_just_fix.json",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/29_just_fix.stderr",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/29_just_fix.stdout",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/30_after_fix_head.json",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/30_after_fix_head.stderr",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/30_after_fix_head.stdout",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/31_after_fix_patch.json",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/31_after_fix_patch.stderr",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/31_after_fix_patch.stdout",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/32_after_fix_status.json",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/32_after_fix_status.stderr",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/32_after_fix_status.stdout",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/33_after_fix_names.json",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/33_after_fix_names.stderr",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/33_after_fix_names.stdout",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/34_after_fix_untracked.json",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/34_after_fix_untracked.stderr",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/34_after_fix_untracked.stdout",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/35_just_fmt.json",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/35_just_fmt.stderr",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/35_just_fmt.stdout",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/36_after_fmt_head.json",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/36_after_fmt_head.stderr",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/36_after_fmt_head.stdout",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/37_after_fmt_patch.json",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/37_after_fmt_patch.stderr",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/37_after_fmt_patch.stdout",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/38_after_fmt_status.json",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/38_after_fmt_status.stderr",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/38_after_fmt_status.stdout",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/39_after_fmt_names.json",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/39_after_fmt_names.stderr",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/39_after_fmt_names.stdout",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/40_after_fmt_untracked.json",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/40_after_fmt_untracked.stderr",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/40_after_fmt_untracked.stdout",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/41_final_head.json",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/41_final_head.stderr",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/41_final_head.stdout",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/42_final_patch.json",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/42_final_patch.stderr",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/42_final_patch.stdout",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/43_final_status.json",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/43_final_status.stderr",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/43_final_status.stdout",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/44_final_names.json",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/44_final_names.stderr",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/44_final_names.stdout",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/45_final_untracked.json",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/45_final_untracked.stderr",
+      "passed": true
+    },
+    {
+      "label": "manifest logs/45_final_untracked.stdout",
+      "passed": true
+    },
+    {
+      "label": "manifest source/.cargo/config.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest source/AGENTS.md",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/.cargo/config.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/.config/nextest.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/Cargo.lock",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-contracts/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/bin/ndu-feedback-generation.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/bin/ndu-group-control.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/bin/ndu-group-replay.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/bin/ndu-modality-portfolio.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/bin/ndu-named-host-qualification.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/coefficient_profile.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/conditional_moments.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/covariance.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/covariance_profile.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/covariance_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/error.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/evaluation_digest.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/evaluator.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/evaluator_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/feedback_generation.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/feedback_generation_protocol.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/feedback_generation_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/fixed.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/fixed_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/group.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/group_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/hardening.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/information_action.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/information_action_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/lib.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/modality_portfolio.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/modality_portfolio_protocol.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/modality_portfolio_protocol_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/modality_portfolio_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/model.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/owner.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/owner_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/preference.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/preference_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/projection_journal.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/projection_journal_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/projection_store.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/projection_store_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/projection_store_unsupported_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/protocol.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/protocol_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/recursive.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/recursive_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/scoring.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/scoring_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/shadow_system2.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/shadow_system2_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/sngr_affine_shadow.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/sngr_affine_shadow_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/sngr_graph_shadow.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/z_conversion.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-ndu/src/z_conversion_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/hepta-types/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/rust-toolchain.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest source/codex-rs/rustfmt.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest source/justfile",
+      "passed": true
+    },
+    {
+      "label": "manifest source/scripts/format.py",
+      "passed": true
+    },
+    {
+      "label": "manifest source/scripts/just-shell.py",
+      "passed": true
+    },
+    {
+      "label": "manifest source/scripts/pyproject.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest source/scripts/run-nextest.py",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/.cargo/config.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/AGENTS.md",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/.cargo/config.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/.config/nextest.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/Cargo.lock",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-contracts/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/bin/ndu-feedback-generation.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/bin/ndu-group-control.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/bin/ndu-group-replay.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/bin/ndu-modality-portfolio.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/bin/ndu-named-host-qualification.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/coefficient_profile.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/conditional_moments.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/covariance.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/covariance_profile.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/covariance_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/error.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/evaluation_digest.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/evaluator.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/evaluator_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/feedback_generation.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/feedback_generation_protocol.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/feedback_generation_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/fixed.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/fixed_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/group.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/group_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/hardening.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/information_action.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/information_action_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/lib.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/modality_portfolio.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/modality_portfolio_protocol.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/modality_portfolio_protocol_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/modality_portfolio_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/model.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/owner.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/owner_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/preference.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/preference_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/projection_journal.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/projection_journal_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/projection_store.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/projection_store_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/projection_store_unsupported_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/protocol.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/protocol_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/recursive.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/recursive_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/scoring.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/scoring_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/shadow_system2.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/shadow_system2_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/sngr_affine_shadow.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/sngr_affine_shadow_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/sngr_graph_shadow.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/z_conversion.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-ndu/src/z_conversion_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/hepta-types/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/rust-toolchain.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/codex-rs/rustfmt.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/justfile",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/scripts/format.py",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/scripts/just-shell.py",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/scripts/pyproject.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/files/scripts/run-nextest.py",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/snapshot.json",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/source.patch",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fix/status.nul",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/.cargo/config.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/AGENTS.md",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/.cargo/config.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/.config/nextest.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/Cargo.lock",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-contracts/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/bin/ndu-feedback-generation.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/bin/ndu-group-control.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/bin/ndu-group-replay.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/bin/ndu-modality-portfolio.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/bin/ndu-named-host-qualification.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/coefficient_profile.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/conditional_moments.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/covariance.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/covariance_profile.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/covariance_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/error.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/evaluation_digest.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/evaluator.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/evaluator_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/feedback_generation.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/feedback_generation_protocol.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/feedback_generation_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/fixed.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/fixed_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/group.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/group_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/hardening.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/information_action.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/information_action_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/lib.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/modality_portfolio.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/modality_portfolio_protocol.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/modality_portfolio_protocol_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/modality_portfolio_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/model.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/owner.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/owner_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/preference.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/preference_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/projection_journal.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/projection_journal_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/projection_store.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/projection_store_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/projection_store_unsupported_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/protocol.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/protocol_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/recursive.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/recursive_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/scoring.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/scoring_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/shadow_system2.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/shadow_system2_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/sngr_affine_shadow.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/sngr_affine_shadow_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/sngr_graph_shadow.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/z_conversion.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-ndu/src/z_conversion_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/hepta-types/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/rust-toolchain.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/codex-rs/rustfmt.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/justfile",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/scripts/format.py",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/scripts/just-shell.py",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/scripts/pyproject.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/files/scripts/run-nextest.py",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/snapshot.json",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/source.patch",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_fmt/status.nul",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/.cargo/config.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/AGENTS.md",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/.cargo/config.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/.config/nextest.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/Cargo.lock",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-contracts/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/bin/ndu-feedback-generation.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/bin/ndu-group-control.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/bin/ndu-group-replay.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/bin/ndu-modality-portfolio.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/bin/ndu-named-host-qualification.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/coefficient_profile.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/conditional_moments.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/covariance.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/covariance_profile.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/covariance_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/error.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/evaluation_digest.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/evaluator.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/evaluator_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/feedback_generation.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/feedback_generation_protocol.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/feedback_generation_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/fixed.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/fixed_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/group.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/group_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/hardening.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/information_action.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/information_action_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/lib.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/modality_portfolio.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/modality_portfolio_protocol.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/modality_portfolio_protocol_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/modality_portfolio_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/model.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/owner.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/owner_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/preference.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/preference_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/projection_journal.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/projection_journal_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/projection_store.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/projection_store_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/projection_store_unsupported_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/protocol.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/protocol_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/recursive.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/recursive_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/scoring.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/scoring_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/shadow_system2.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/shadow_system2_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/sngr_affine_shadow.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/sngr_affine_shadow_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/sngr_graph_shadow.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/z_conversion.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-ndu/src/z_conversion_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/hepta-types/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/rust-toolchain.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/codex-rs/rustfmt.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/justfile",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/scripts/format.py",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/scripts/just-shell.py",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/scripts/pyproject.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/files/scripts/run-nextest.py",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/snapshot.json",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/source.patch",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/after_test/status.nul",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/.cargo/config.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/AGENTS.md",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/.cargo/config.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/.config/nextest.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/Cargo.lock",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-contracts/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/bin/ndu-feedback-generation.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/bin/ndu-group-control.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/bin/ndu-group-replay.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/bin/ndu-modality-portfolio.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/bin/ndu-named-host-qualification.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/coefficient_profile.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/conditional_moments.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/covariance.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/covariance_profile.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/covariance_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/error.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/evaluation_digest.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/evaluator.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/evaluator_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/feedback_generation.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/feedback_generation_protocol.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/feedback_generation_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/fixed.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/fixed_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/group.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/group_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/hardening.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/information_action.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/information_action_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/lib.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/modality_portfolio.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/modality_portfolio_protocol.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/modality_portfolio_protocol_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/modality_portfolio_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/model.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/owner.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/owner_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/preference.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/preference_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/projection_journal.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/projection_journal_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/projection_store.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/projection_store_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/projection_store_unsupported_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/protocol.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/protocol_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/recursive.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/recursive_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/scoring.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/scoring_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/shadow_system2.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/shadow_system2_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/sngr_affine_shadow.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/sngr_affine_shadow_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/sngr_graph_shadow.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/z_conversion.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-ndu/src/z_conversion_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/hepta-types/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/rust-toolchain.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/codex-rs/rustfmt.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/justfile",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/scripts/format.py",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/scripts/just-shell.py",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/scripts/pyproject.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/files/scripts/run-nextest.py",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/snapshot.json",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/source.patch",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/before_test/status.nul",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/.cargo/config.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/AGENTS.md",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/.cargo/config.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/.config/nextest.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/Cargo.lock",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-contracts/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/bin/ndu-feedback-generation.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/bin/ndu-group-control.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/bin/ndu-group-replay.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/bin/ndu-modality-portfolio.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/bin/ndu-named-host-qualification.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/coefficient_profile.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/conditional_moments.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/covariance.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/covariance_profile.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/covariance_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/error.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/evaluation_digest.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/evaluator.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/evaluator_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/feedback_generation.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/feedback_generation_protocol.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/feedback_generation_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/fixed.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/fixed_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/group.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/group_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/hardening.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/information_action.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/information_action_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/lib.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/modality_portfolio.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/modality_portfolio_protocol.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/modality_portfolio_protocol_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/modality_portfolio_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/model.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/owner.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/owner_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/preference.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/preference_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/projection_journal.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/projection_journal_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/projection_store.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/projection_store_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/projection_store_unsupported_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/protocol.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/protocol_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/recursive.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/recursive_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/scoring.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/scoring_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/shadow_system2.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/shadow_system2_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/sngr_affine_shadow.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/sngr_affine_shadow_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/sngr_graph_shadow.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/z_conversion.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-ndu/src/z_conversion_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/hepta-types/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/rust-toolchain.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/codex-rs/rustfmt.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/justfile",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/scripts/format.py",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/scripts/just-shell.py",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/scripts/pyproject.toml",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/files/scripts/run-nextest.py",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/snapshot.json",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/source.patch",
+      "passed": true
+    },
+    {
+      "label": "manifest stages/final/status.nul",
+      "passed": true
+    },
+    {
+      "label": "complete archive inventory",
+      "passed": true
+    },
+    {
+      "label": "all uncompressed bytes",
+      "passed": true
+    },
+    {
+      "label": "two outer metadata digests",
+      "passed": true
+    },
+    {
+      "label": "outer digest workflow_steps.json",
+      "passed": true
+    },
+    {
+      "label": "outer digest workflow_context.json",
+      "passed": true
+    },
+    {
+      "label": "outer digest names",
+      "passed": true
+    },
+    {
+      "label": "actual outer event/source/attempt",
+      "passed": true
+    },
+    {
+      "label": "published exact RUN bytes",
+      "passed": true
+    },
+    {
+      "label": "RUN fixed binding",
+      "passed": true
+    },
+    {
+      "label": "70 source pins",
+      "passed": true
+    },
+    {
+      "label": "original source .cargo/config.toml",
+      "passed": true
+    },
+    {
+      "label": "original source AGENTS.md",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/.cargo/config.toml",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/.config/nextest.toml",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/Cargo.lock",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-contracts/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/bin/ndu-feedback-generation.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/bin/ndu-group-control.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/bin/ndu-group-replay.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/bin/ndu-modality-portfolio.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/bin/ndu-named-host-qualification.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/coefficient_profile.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/conditional_moments.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/covariance_profile.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/covariance_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/covariance.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/error.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/evaluation_digest.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/evaluator_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/evaluator.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/feedback_generation_protocol.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/feedback_generation_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/feedback_generation.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/fixed_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/fixed.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/group_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/group.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/hardening.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/information_action_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/information_action.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/lib.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/modality_portfolio_protocol_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/modality_portfolio_protocol.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/modality_portfolio_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/modality_portfolio.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/model.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/owner_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/owner.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/preference_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/preference.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/projection_journal_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/projection_journal.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/projection_store_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/projection_store_unsupported_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/projection_store.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/protocol_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/protocol.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/recursive_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/recursive.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/scoring_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/scoring.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/shadow_system2_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/shadow_system2.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/sngr_affine_shadow_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/sngr_affine_shadow.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/sngr_graph_shadow.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/z_conversion_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-ndu/src/z_conversion.rs",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/hepta-types/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/rust-toolchain.toml",
+      "passed": true
+    },
+    {
+      "label": "original source codex-rs/rustfmt.toml",
+      "passed": true
+    },
+    {
+      "label": "original source justfile",
+      "passed": true
+    },
+    {
+      "label": "original source scripts/format.py",
+      "passed": true
+    },
+    {
+      "label": "original source scripts/just-shell.py",
+      "passed": true
+    },
+    {
+      "label": "original source scripts/pyproject.toml",
+      "passed": true
+    },
+    {
+      "label": "original source scripts/run-nextest.py",
+      "passed": true
+    },
+    {
+      "label": "engineering experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_scalarization_actions_v1/run_ndu_scalarization_ci.py",
+      "passed": true
+    },
+    {
+      "label": "engineering .github/workflows/ndu-scalarization-engineering-v1.yml",
+      "passed": true
+    },
+    {
+      "label": "receipt source/event binding",
+      "passed": true
+    },
+    {
+      "label": "46 unique original commands",
+      "passed": true
+    },
+    {
+      "label": "command original python",
+      "passed": true
+    },
+    {
+      "label": "command exit/group python",
+      "passed": true
+    },
+    {
+      "label": "command log python stdout",
+      "passed": true
+    },
+    {
+      "label": "command log python stderr",
+      "passed": true
+    },
+    {
+      "label": "command original just",
+      "passed": true
+    },
+    {
+      "label": "command exit/group just",
+      "passed": true
+    },
+    {
+      "label": "command log just stdout",
+      "passed": true
+    },
+    {
+      "label": "command log just stderr",
+      "passed": true
+    },
+    {
+      "label": "command original rustc",
+      "passed": true
+    },
+    {
+      "label": "command exit/group rustc",
+      "passed": true
+    },
+    {
+      "label": "command log rustc stdout",
+      "passed": true
+    },
+    {
+      "label": "command log rustc stderr",
+      "passed": true
+    },
+    {
+      "label": "command original cargo",
+      "passed": true
+    },
+    {
+      "label": "command exit/group cargo",
+      "passed": true
+    },
+    {
+      "label": "command log cargo stdout",
+      "passed": true
+    },
+    {
+      "label": "command log cargo stderr",
+      "passed": true
+    },
+    {
+      "label": "command original nextest",
+      "passed": true
+    },
+    {
+      "label": "command exit/group nextest",
+      "passed": true
+    },
+    {
+      "label": "command log nextest stdout",
+      "passed": true
+    },
+    {
+      "label": "command log nextest stderr",
+      "passed": true
+    },
+    {
+      "label": "command original clippy",
+      "passed": true
+    },
+    {
+      "label": "command exit/group clippy",
+      "passed": true
+    },
+    {
+      "label": "command log clippy stdout",
+      "passed": true
+    },
+    {
+      "label": "command log clippy stderr",
+      "passed": true
+    },
+    {
+      "label": "command original rustfmt",
+      "passed": true
+    },
+    {
+      "label": "command exit/group rustfmt",
+      "passed": true
+    },
+    {
+      "label": "command log rustfmt stdout",
+      "passed": true
+    },
+    {
+      "label": "command log rustfmt stderr",
+      "passed": true
+    },
+    {
+      "label": "command original git",
+      "passed": true
+    },
+    {
+      "label": "command exit/group git",
+      "passed": true
+    },
+    {
+      "label": "command log git stdout",
+      "passed": true
+    },
+    {
+      "label": "command log git stderr",
+      "passed": true
+    },
+    {
+      "label": "command original event_head",
+      "passed": true
+    },
+    {
+      "label": "command exit/group event_head",
+      "passed": true
+    },
+    {
+      "label": "command log event_head stdout",
+      "passed": true
+    },
+    {
+      "label": "command log event_head stderr",
+      "passed": true
+    },
+    {
+      "label": "command original source_head",
+      "passed": true
+    },
+    {
+      "label": "command exit/group source_head",
+      "passed": true
+    },
+    {
+      "label": "command log source_head stdout",
+      "passed": true
+    },
+    {
+      "label": "command log source_head stderr",
+      "passed": true
+    },
+    {
+      "label": "command original source_tree",
+      "passed": true
+    },
+    {
+      "label": "command exit/group source_tree",
+      "passed": true
+    },
+    {
+      "label": "command log source_tree stdout",
+      "passed": true
+    },
+    {
+      "label": "command log source_tree stderr",
+      "passed": true
+    },
+    {
+      "label": "command original base_ancestor",
+      "passed": true
+    },
+    {
+      "label": "command exit/group base_ancestor",
+      "passed": true
+    },
+    {
+      "label": "command log base_ancestor stdout",
+      "passed": true
+    },
+    {
+      "label": "command log base_ancestor stderr",
+      "passed": true
+    },
+    {
+      "label": "command original base_distance",
+      "passed": true
+    },
+    {
+      "label": "command exit/group base_distance",
+      "passed": true
+    },
+    {
+      "label": "command log base_distance stdout",
+      "passed": true
+    },
+    {
+      "label": "command log base_distance stderr",
+      "passed": true
+    },
+    {
+      "label": "command original sparse_scope",
+      "passed": true
+    },
+    {
+      "label": "command exit/group sparse_scope",
+      "passed": true
+    },
+    {
+      "label": "command log sparse_scope stdout",
+      "passed": true
+    },
+    {
+      "label": "command log sparse_scope stderr",
+      "passed": true
+    },
+    {
+      "label": "command original complete_source_tree",
+      "passed": true
+    },
+    {
+      "label": "command exit/group complete_source_tree",
+      "passed": true
+    },
+    {
+      "label": "command log complete_source_tree stdout",
+      "passed": true
+    },
+    {
+      "label": "command log complete_source_tree stderr",
+      "passed": true
+    },
+    {
+      "label": "command original source_pinned_tree",
+      "passed": true
+    },
+    {
+      "label": "command exit/group source_pinned_tree",
+      "passed": true
+    },
+    {
+      "label": "command log source_pinned_tree stdout",
+      "passed": true
+    },
+    {
+      "label": "command log source_pinned_tree stderr",
+      "passed": true
+    },
+    {
+      "label": "command original engineering_pinned_tree",
+      "passed": true
+    },
+    {
+      "label": "command exit/group engineering_pinned_tree",
+      "passed": true
+    },
+    {
+      "label": "command log engineering_pinned_tree stdout",
+      "passed": true
+    },
+    {
+      "label": "command log engineering_pinned_tree stderr",
+      "passed": true
+    },
+    {
+      "label": "command original full_tree_diff",
+      "passed": true
+    },
+    {
+      "label": "command exit/group full_tree_diff",
+      "passed": true
+    },
+    {
+      "label": "command log full_tree_diff stdout",
+      "passed": true
+    },
+    {
+      "label": "command log full_tree_diff stderr",
+      "passed": true
+    },
+    {
+      "label": "command original before_test_head",
+      "passed": true
+    },
+    {
+      "label": "command exit/group before_test_head",
+      "passed": true
+    },
+    {
+      "label": "command log before_test_head stdout",
+      "passed": true
+    },
+    {
+      "label": "command log before_test_head stderr",
+      "passed": true
+    },
+    {
+      "label": "command original before_test_patch",
+      "passed": true
+    },
+    {
+      "label": "command exit/group before_test_patch",
+      "passed": true
+    },
+    {
+      "label": "command log before_test_patch stdout",
+      "passed": true
+    },
+    {
+      "label": "command log before_test_patch stderr",
+      "passed": true
+    },
+    {
+      "label": "command original before_test_status",
+      "passed": true
+    },
+    {
+      "label": "command exit/group before_test_status",
+      "passed": true
+    },
+    {
+      "label": "command log before_test_status stdout",
+      "passed": true
+    },
+    {
+      "label": "command log before_test_status stderr",
+      "passed": true
+    },
+    {
+      "label": "command original before_test_names",
+      "passed": true
+    },
+    {
+      "label": "command exit/group before_test_names",
+      "passed": true
+    },
+    {
+      "label": "command log before_test_names stdout",
+      "passed": true
+    },
+    {
+      "label": "command log before_test_names stderr",
+      "passed": true
+    },
+    {
+      "label": "command original before_test_untracked",
+      "passed": true
+    },
+    {
+      "label": "command exit/group before_test_untracked",
+      "passed": true
+    },
+    {
+      "label": "command log before_test_untracked stdout",
+      "passed": true
+    },
+    {
+      "label": "command log before_test_untracked stderr",
+      "passed": true
+    },
+    {
+      "label": "command original just_test",
+      "passed": true
+    },
+    {
+      "label": "command exit/group just_test",
+      "passed": true
+    },
+    {
+      "label": "command log just_test stdout",
+      "passed": true
+    },
+    {
+      "label": "command log just_test stderr",
+      "passed": true
+    },
+    {
+      "label": "command original after_test_head",
+      "passed": true
+    },
+    {
+      "label": "command exit/group after_test_head",
+      "passed": true
+    },
+    {
+      "label": "command log after_test_head stdout",
+      "passed": true
+    },
+    {
+      "label": "command log after_test_head stderr",
+      "passed": true
+    },
+    {
+      "label": "command original after_test_patch",
+      "passed": true
+    },
+    {
+      "label": "command exit/group after_test_patch",
+      "passed": true
+    },
+    {
+      "label": "command log after_test_patch stdout",
+      "passed": true
+    },
+    {
+      "label": "command log after_test_patch stderr",
+      "passed": true
+    },
+    {
+      "label": "command original after_test_status",
+      "passed": true
+    },
+    {
+      "label": "command exit/group after_test_status",
+      "passed": true
+    },
+    {
+      "label": "command log after_test_status stdout",
+      "passed": true
+    },
+    {
+      "label": "command log after_test_status stderr",
+      "passed": true
+    },
+    {
+      "label": "command original after_test_names",
+      "passed": true
+    },
+    {
+      "label": "command exit/group after_test_names",
+      "passed": true
+    },
+    {
+      "label": "command log after_test_names stdout",
+      "passed": true
+    },
+    {
+      "label": "command log after_test_names stderr",
+      "passed": true
+    },
+    {
+      "label": "command original after_test_untracked",
+      "passed": true
+    },
+    {
+      "label": "command exit/group after_test_untracked",
+      "passed": true
+    },
+    {
+      "label": "command log after_test_untracked stdout",
+      "passed": true
+    },
+    {
+      "label": "command log after_test_untracked stderr",
+      "passed": true
+    },
+    {
+      "label": "command original just_fix",
+      "passed": true
+    },
+    {
+      "label": "command exit/group just_fix",
+      "passed": true
+    },
+    {
+      "label": "command log just_fix stdout",
+      "passed": true
+    },
+    {
+      "label": "command log just_fix stderr",
+      "passed": true
+    },
+    {
+      "label": "command original after_fix_head",
+      "passed": true
+    },
+    {
+      "label": "command exit/group after_fix_head",
+      "passed": true
+    },
+    {
+      "label": "command log after_fix_head stdout",
+      "passed": true
+    },
+    {
+      "label": "command log after_fix_head stderr",
+      "passed": true
+    },
+    {
+      "label": "command original after_fix_patch",
+      "passed": true
+    },
+    {
+      "label": "command exit/group after_fix_patch",
+      "passed": true
+    },
+    {
+      "label": "command log after_fix_patch stdout",
+      "passed": true
+    },
+    {
+      "label": "command log after_fix_patch stderr",
+      "passed": true
+    },
+    {
+      "label": "command original after_fix_status",
+      "passed": true
+    },
+    {
+      "label": "command exit/group after_fix_status",
+      "passed": true
+    },
+    {
+      "label": "command log after_fix_status stdout",
+      "passed": true
+    },
+    {
+      "label": "command log after_fix_status stderr",
+      "passed": true
+    },
+    {
+      "label": "command original after_fix_names",
+      "passed": true
+    },
+    {
+      "label": "command exit/group after_fix_names",
+      "passed": true
+    },
+    {
+      "label": "command log after_fix_names stdout",
+      "passed": true
+    },
+    {
+      "label": "command log after_fix_names stderr",
+      "passed": true
+    },
+    {
+      "label": "command original after_fix_untracked",
+      "passed": true
+    },
+    {
+      "label": "command exit/group after_fix_untracked",
+      "passed": true
+    },
+    {
+      "label": "command log after_fix_untracked stdout",
+      "passed": true
+    },
+    {
+      "label": "command log after_fix_untracked stderr",
+      "passed": true
+    },
+    {
+      "label": "command original just_fmt",
+      "passed": true
+    },
+    {
+      "label": "command exit/group just_fmt",
+      "passed": true
+    },
+    {
+      "label": "command log just_fmt stdout",
+      "passed": true
+    },
+    {
+      "label": "command log just_fmt stderr",
+      "passed": true
+    },
+    {
+      "label": "command original after_fmt_head",
+      "passed": true
+    },
+    {
+      "label": "command exit/group after_fmt_head",
+      "passed": true
+    },
+    {
+      "label": "command log after_fmt_head stdout",
+      "passed": true
+    },
+    {
+      "label": "command log after_fmt_head stderr",
+      "passed": true
+    },
+    {
+      "label": "command original after_fmt_patch",
+      "passed": true
+    },
+    {
+      "label": "command exit/group after_fmt_patch",
+      "passed": true
+    },
+    {
+      "label": "command log after_fmt_patch stdout",
+      "passed": true
+    },
+    {
+      "label": "command log after_fmt_patch stderr",
+      "passed": true
+    },
+    {
+      "label": "command original after_fmt_status",
+      "passed": true
+    },
+    {
+      "label": "command exit/group after_fmt_status",
+      "passed": true
+    },
+    {
+      "label": "command log after_fmt_status stdout",
+      "passed": true
+    },
+    {
+      "label": "command log after_fmt_status stderr",
+      "passed": true
+    },
+    {
+      "label": "command original after_fmt_names",
+      "passed": true
+    },
+    {
+      "label": "command exit/group after_fmt_names",
+      "passed": true
+    },
+    {
+      "label": "command log after_fmt_names stdout",
+      "passed": true
+    },
+    {
+      "label": "command log after_fmt_names stderr",
+      "passed": true
+    },
+    {
+      "label": "command original after_fmt_untracked",
+      "passed": true
+    },
+    {
+      "label": "command exit/group after_fmt_untracked",
+      "passed": true
+    },
+    {
+      "label": "command log after_fmt_untracked stdout",
+      "passed": true
+    },
+    {
+      "label": "command log after_fmt_untracked stderr",
+      "passed": true
+    },
+    {
+      "label": "command original final_head",
+      "passed": true
+    },
+    {
+      "label": "command exit/group final_head",
+      "passed": true
+    },
+    {
+      "label": "command log final_head stdout",
+      "passed": true
+    },
+    {
+      "label": "command log final_head stderr",
+      "passed": true
+    },
+    {
+      "label": "command original final_patch",
+      "passed": true
+    },
+    {
+      "label": "command exit/group final_patch",
+      "passed": true
+    },
+    {
+      "label": "command log final_patch stdout",
+      "passed": true
+    },
+    {
+      "label": "command log final_patch stderr",
+      "passed": true
+    },
+    {
+      "label": "command original final_status",
+      "passed": true
+    },
+    {
+      "label": "command exit/group final_status",
+      "passed": true
+    },
+    {
+      "label": "command log final_status stdout",
+      "passed": true
+    },
+    {
+      "label": "command log final_status stderr",
+      "passed": true
+    },
+    {
+      "label": "command original final_names",
+      "passed": true
+    },
+    {
+      "label": "command exit/group final_names",
+      "passed": true
+    },
+    {
+      "label": "command log final_names stdout",
+      "passed": true
+    },
+    {
+      "label": "command log final_names stderr",
+      "passed": true
+    },
+    {
+      "label": "command original final_untracked",
+      "passed": true
+    },
+    {
+      "label": "command exit/group final_untracked",
+      "passed": true
+    },
+    {
+      "label": "command log final_untracked stdout",
+      "passed": true
+    },
+    {
+      "label": "command log final_untracked stderr",
+      "passed": true
+    },
+    {
+      "label": "observed Git event_head",
+      "passed": true
+    },
+    {
+      "label": "observed Git source_head",
+      "passed": true
+    },
+    {
+      "label": "observed Git source_tree",
+      "passed": true
+    },
+    {
+      "label": "observed Git base_distance",
+      "passed": true
+    },
+    {
+      "label": "complete NUL Git tree",
+      "passed": true
+    },
+    {
+      "label": "all pinned actual source tree entries",
+      "passed": true
+    },
+    {
+      "label": "complete NUL Git tree",
+      "passed": true
+    },
+    {
+      "label": "all pinned actual engineering tree entries",
+      "passed": true
+    },
+    {
+      "label": "complete NUL Git tree",
+      "passed": true
+    },
+    {
+      "label": "complete original workspace tree covers pins",
+      "passed": true
+    },
+    {
+      "label": "complete NUL names",
+      "passed": true
+    },
+    {
+      "label": "five actual source Rust changes",
+      "passed": true
+    },
+    {
+      "label": "exact phase just_test",
+      "passed": true
+    },
+    {
+      "label": "phase bounded just_test",
+      "passed": true
+    },
+    {
+      "label": "exact phase just_fix",
+      "passed": true
+    },
+    {
+      "label": "phase bounded just_fix",
+      "passed": true
+    },
+    {
+      "label": "exact phase just_fmt",
+      "passed": true
+    },
+    {
+      "label": "phase bounded just_fmt",
+      "passed": true
+    },
+    {
+      "label": "known stage",
+      "passed": true
+    },
+    {
+      "label": "original snapshot after_fix",
+      "passed": true
+    },
+    {
+      "label": "stage all pins after_fix",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix .cargo/config.toml",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix .cargo/config.toml",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix AGENTS.md",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix AGENTS.md",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/.cargo/config.toml",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/.cargo/config.toml",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/.config/nextest.toml",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/.config/nextest.toml",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/Cargo.lock",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/Cargo.lock",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-contracts/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-contracts/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/bin/ndu-feedback-generation.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/bin/ndu-feedback-generation.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/bin/ndu-group-control.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/bin/ndu-group-control.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/bin/ndu-group-replay.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/bin/ndu-group-replay.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/bin/ndu-modality-portfolio.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/bin/ndu-modality-portfolio.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/bin/ndu-named-host-qualification.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/bin/ndu-named-host-qualification.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/coefficient_profile.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/coefficient_profile.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/conditional_moments.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/conditional_moments.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/covariance_profile.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/covariance_profile.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/covariance_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/covariance_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/covariance.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/covariance.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/error.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/error.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/evaluation_digest.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/evaluation_digest.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/evaluator_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/evaluator_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/evaluator.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/evaluator.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/feedback_generation_protocol.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/feedback_generation_protocol.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/feedback_generation_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/feedback_generation_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/feedback_generation.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/feedback_generation.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/fixed_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/fixed_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/fixed.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/fixed.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/group_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/group_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/group.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/group.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/hardening.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/hardening.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/information_action_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/information_action_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/information_action.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/information_action.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/lib.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/lib.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/modality_portfolio_protocol_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/modality_portfolio_protocol_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/modality_portfolio_protocol.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/modality_portfolio_protocol.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/modality_portfolio_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/modality_portfolio_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/modality_portfolio.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/modality_portfolio.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/model.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/model.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/owner_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/owner_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/owner.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/owner.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/preference_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/preference_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/preference.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/preference.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/projection_journal_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/projection_journal_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/projection_journal.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/projection_journal.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/projection_store_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/projection_store_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/projection_store_unsupported_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/projection_store_unsupported_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/projection_store.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/projection_store.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/protocol_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/protocol_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/protocol.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/protocol.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/recursive_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/recursive_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/recursive.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/recursive.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/scoring_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/scoring_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/scoring.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/scoring.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/shadow_system2_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/shadow_system2_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/shadow_system2.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/shadow_system2.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/sngr_affine_shadow_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/sngr_affine_shadow_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/sngr_affine_shadow.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/sngr_affine_shadow.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/sngr_graph_shadow.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/sngr_graph_shadow.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/z_conversion_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/z_conversion_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-ndu/src/z_conversion.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-ndu/src/z_conversion.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/hepta-types/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/hepta-types/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/rust-toolchain.toml",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/rust-toolchain.toml",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix codex-rs/rustfmt.toml",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix codex-rs/rustfmt.toml",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix justfile",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix justfile",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix scripts/format.py",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix scripts/format.py",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix scripts/just-shell.py",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix scripts/just-shell.py",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix scripts/pyproject.toml",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix scripts/pyproject.toml",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fix scripts/run-nextest.py",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_fix scripts/run-nextest.py",
+      "passed": true
+    },
+    {
+      "label": "stage patch identity after_fix",
+      "passed": true
+    },
+    {
+      "label": "stage declared scope after_fix",
+      "passed": true
+    },
+    {
+      "label": "known stage",
+      "passed": true
+    },
+    {
+      "label": "original snapshot after_fmt",
+      "passed": true
+    },
+    {
+      "label": "stage all pins after_fmt",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt .cargo/config.toml",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt AGENTS.md",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/.cargo/config.toml",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/.config/nextest.toml",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/Cargo.lock",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-contracts/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/bin/ndu-feedback-generation.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/bin/ndu-group-control.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/bin/ndu-group-replay.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/bin/ndu-modality-portfolio.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/bin/ndu-named-host-qualification.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/coefficient_profile.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/conditional_moments.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/covariance_profile.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/covariance_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/covariance.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/error.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/evaluation_digest.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/evaluator_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/evaluator.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/feedback_generation_protocol.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/feedback_generation_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/feedback_generation.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/fixed_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/fixed.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/group_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/group.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/hardening.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/information_action_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/information_action.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/lib.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/modality_portfolio_protocol_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/modality_portfolio_protocol.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/modality_portfolio_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/modality_portfolio.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/model.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/owner_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/owner.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/preference_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/preference.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/projection_journal_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/projection_journal.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/projection_store_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/projection_store_unsupported_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/projection_store.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/protocol_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/protocol.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/recursive_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/recursive.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/scoring_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/scoring.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/shadow_system2_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/shadow_system2.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/sngr_affine_shadow_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/sngr_affine_shadow.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/sngr_graph_shadow.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/z_conversion_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-ndu/src/z_conversion.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/hepta-types/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/rust-toolchain.toml",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt codex-rs/rustfmt.toml",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt justfile",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt scripts/format.py",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt scripts/just-shell.py",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt scripts/pyproject.toml",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_fmt scripts/run-nextest.py",
+      "passed": true
+    },
+    {
+      "label": "stage patch identity after_fmt",
+      "passed": true
+    },
+    {
+      "label": "stage declared scope after_fmt",
+      "passed": true
+    },
+    {
+      "label": "known stage",
+      "passed": true
+    },
+    {
+      "label": "original snapshot after_test",
+      "passed": true
+    },
+    {
+      "label": "stage all pins after_test",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test .cargo/config.toml",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test .cargo/config.toml",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test AGENTS.md",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test AGENTS.md",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/.cargo/config.toml",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/.cargo/config.toml",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/.config/nextest.toml",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/.config/nextest.toml",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/Cargo.lock",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/Cargo.lock",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-contracts/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-contracts/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/bin/ndu-feedback-generation.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/bin/ndu-feedback-generation.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/bin/ndu-group-control.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/bin/ndu-group-control.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/bin/ndu-group-replay.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/bin/ndu-group-replay.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/bin/ndu-modality-portfolio.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/bin/ndu-modality-portfolio.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/bin/ndu-named-host-qualification.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/bin/ndu-named-host-qualification.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/coefficient_profile.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/coefficient_profile.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/conditional_moments.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/conditional_moments.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/covariance_profile.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/covariance_profile.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/covariance_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/covariance_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/covariance.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/covariance.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/error.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/error.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/evaluation_digest.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/evaluation_digest.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/evaluator_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/evaluator_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/evaluator.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/evaluator.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/feedback_generation_protocol.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/feedback_generation_protocol.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/feedback_generation_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/feedback_generation_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/feedback_generation.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/feedback_generation.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/fixed_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/fixed_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/fixed.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/fixed.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/group_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/group_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/group.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/group.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/hardening.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/hardening.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/information_action_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/information_action_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/information_action.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/information_action.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/lib.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/lib.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/modality_portfolio_protocol_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/modality_portfolio_protocol_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/modality_portfolio_protocol.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/modality_portfolio_protocol.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/modality_portfolio_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/modality_portfolio_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/modality_portfolio.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/modality_portfolio.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/model.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/model.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/owner_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/owner_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/owner.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/owner.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/preference_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/preference_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/preference.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/preference.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/projection_journal_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/projection_journal_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/projection_journal.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/projection_journal.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/projection_store_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/projection_store_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/projection_store_unsupported_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/projection_store_unsupported_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/projection_store.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/projection_store.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/protocol_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/protocol_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/protocol.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/protocol.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/recursive_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/recursive_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/recursive.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/recursive.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/scoring_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/scoring_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/scoring.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/scoring.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/shadow_system2_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/shadow_system2_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/shadow_system2.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/shadow_system2.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/sngr_affine_shadow_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/sngr_affine_shadow_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/sngr_affine_shadow.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/sngr_affine_shadow.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/sngr_graph_shadow.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/sngr_graph_shadow.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/z_conversion_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/z_conversion_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-ndu/src/z_conversion.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-ndu/src/z_conversion.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/hepta-types/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/hepta-types/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/rust-toolchain.toml",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/rust-toolchain.toml",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test codex-rs/rustfmt.toml",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test codex-rs/rustfmt.toml",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test justfile",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test justfile",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test scripts/format.py",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test scripts/format.py",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test scripts/just-shell.py",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test scripts/just-shell.py",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test scripts/pyproject.toml",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test scripts/pyproject.toml",
+      "passed": true
+    },
+    {
+      "label": "stage identity after_test scripts/run-nextest.py",
+      "passed": true
+    },
+    {
+      "label": "unchanged source after_test scripts/run-nextest.py",
+      "passed": true
+    },
+    {
+      "label": "stage patch identity after_test",
+      "passed": true
+    },
+    {
+      "label": "stage declared scope after_test",
+      "passed": true
+    },
+    {
+      "label": "known stage",
+      "passed": true
+    },
+    {
+      "label": "original snapshot before_test",
+      "passed": true
+    },
+    {
+      "label": "stage all pins before_test",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test .cargo/config.toml",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test .cargo/config.toml",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test AGENTS.md",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test AGENTS.md",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/.cargo/config.toml",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/.cargo/config.toml",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/.config/nextest.toml",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/.config/nextest.toml",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/Cargo.lock",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/Cargo.lock",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-contracts/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-contracts/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/bin/ndu-feedback-generation.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/bin/ndu-feedback-generation.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/bin/ndu-group-control.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/bin/ndu-group-control.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/bin/ndu-group-replay.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/bin/ndu-group-replay.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/bin/ndu-modality-portfolio.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/bin/ndu-modality-portfolio.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/bin/ndu-named-host-qualification.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/bin/ndu-named-host-qualification.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/coefficient_profile.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/coefficient_profile.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/conditional_moments.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/conditional_moments.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/covariance_profile.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/covariance_profile.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/covariance_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/covariance_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/covariance.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/covariance.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/error.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/error.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/evaluation_digest.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/evaluation_digest.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/evaluator_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/evaluator_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/evaluator.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/evaluator.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/feedback_generation_protocol.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/feedback_generation_protocol.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/feedback_generation_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/feedback_generation_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/feedback_generation.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/feedback_generation.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/fixed_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/fixed_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/fixed.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/fixed.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/group_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/group_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/group.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/group.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/hardening.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/hardening.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/information_action_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/information_action_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/information_action.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/information_action.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/lib.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/lib.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/modality_portfolio_protocol_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/modality_portfolio_protocol_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/modality_portfolio_protocol.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/modality_portfolio_protocol.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/modality_portfolio_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/modality_portfolio_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/modality_portfolio.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/modality_portfolio.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/model.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/model.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/owner_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/owner_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/owner.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/owner.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/preference_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/preference_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/preference.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/preference.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/projection_journal_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/projection_journal_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/projection_journal.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/projection_journal.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/projection_store_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/projection_store_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/projection_store_unsupported_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/projection_store_unsupported_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/projection_store.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/projection_store.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/protocol_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/protocol_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/protocol.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/protocol.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/recursive_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/recursive_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/recursive.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/recursive.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/scoring_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/scoring_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/scoring.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/scoring.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/shadow_system2_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/shadow_system2_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/shadow_system2.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/shadow_system2.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/sngr_affine_shadow_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/sngr_affine_shadow_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/sngr_affine_shadow.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/sngr_affine_shadow.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/sngr_graph_shadow.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/sngr_graph_shadow.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/z_conversion_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/z_conversion_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-ndu/src/z_conversion.rs",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-ndu/src/z_conversion.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/hepta-types/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/hepta-types/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/rust-toolchain.toml",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/rust-toolchain.toml",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test codex-rs/rustfmt.toml",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test codex-rs/rustfmt.toml",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test justfile",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test justfile",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test scripts/format.py",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test scripts/format.py",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test scripts/just-shell.py",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test scripts/just-shell.py",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test scripts/pyproject.toml",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test scripts/pyproject.toml",
+      "passed": true
+    },
+    {
+      "label": "stage identity before_test scripts/run-nextest.py",
+      "passed": true
+    },
+    {
+      "label": "unchanged source before_test scripts/run-nextest.py",
+      "passed": true
+    },
+    {
+      "label": "stage patch identity before_test",
+      "passed": true
+    },
+    {
+      "label": "stage declared scope before_test",
+      "passed": true
+    },
+    {
+      "label": "known stage",
+      "passed": true
+    },
+    {
+      "label": "original snapshot final",
+      "passed": true
+    },
+    {
+      "label": "stage all pins final",
+      "passed": true
+    },
+    {
+      "label": "stage identity final .cargo/config.toml",
+      "passed": true
+    },
+    {
+      "label": "stage identity final AGENTS.md",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/.cargo/config.toml",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/.config/nextest.toml",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/Cargo.lock",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-contracts/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/bin/ndu-feedback-generation.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/bin/ndu-group-control.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/bin/ndu-group-replay.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/bin/ndu-modality-portfolio.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/bin/ndu-named-host-qualification.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/coefficient_profile.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/conditional_moments.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/covariance_profile.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/covariance_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/covariance.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/error.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/evaluation_digest.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/evaluator_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/evaluator.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/feedback_generation_protocol.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/feedback_generation_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/feedback_generation.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/fixed_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/fixed.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/group_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/group.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/hardening.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/information_action_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/information_action.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/lib.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/modality_portfolio_protocol_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/modality_portfolio_protocol.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/modality_portfolio_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/modality_portfolio.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/model.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/owner_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/owner.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/preference_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/preference.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/projection_journal_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/projection_journal.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/projection_store_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/projection_store_unsupported_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/projection_store.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/protocol_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/protocol.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/recursive_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/recursive.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/scoring_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/scoring.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/shadow_system2_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/shadow_system2.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/sngr_affine_shadow_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/sngr_affine_shadow.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/sngr_graph_shadow.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/z_conversion_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-ndu/src/z_conversion.rs",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/hepta-types/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/rust-toolchain.toml",
+      "passed": true
+    },
+    {
+      "label": "stage identity final codex-rs/rustfmt.toml",
+      "passed": true
+    },
+    {
+      "label": "stage identity final justfile",
+      "passed": true
+    },
+    {
+      "label": "stage identity final scripts/format.py",
+      "passed": true
+    },
+    {
+      "label": "stage identity final scripts/just-shell.py",
+      "passed": true
+    },
+    {
+      "label": "stage identity final scripts/pyproject.toml",
+      "passed": true
+    },
+    {
+      "label": "stage identity final scripts/run-nextest.py",
+      "passed": true
+    },
+    {
+      "label": "stage patch identity final",
+      "passed": true
+    },
+    {
+      "label": "stage declared scope final",
+      "passed": true
+    },
+    {
+      "label": "all five stages",
+      "passed": true
+    },
+    {
+      "label": "only formatter test layout after_fmt",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt .cargo/config.toml",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt AGENTS.md",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/.cargo/config.toml",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/.config/nextest.toml",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/Cargo.lock",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-contracts/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/src/bin/ndu-feedback-generation.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/src/bin/ndu-group-control.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/src/bin/ndu-group-replay.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/src/bin/ndu-modality-portfolio.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/src/bin/ndu-named-host-qualification.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/src/coefficient_profile.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/src/conditional_moments.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/src/covariance_profile.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/src/covariance_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/src/covariance.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/src/error.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/src/evaluation_digest.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/src/evaluator.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/src/feedback_generation_protocol.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/src/feedback_generation_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/src/feedback_generation.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/src/fixed_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/src/fixed.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/src/group_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/src/group.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/src/hardening.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/src/information_action_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/src/information_action.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/src/lib.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/src/modality_portfolio_protocol_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/src/modality_portfolio_protocol.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/src/modality_portfolio_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/src/modality_portfolio.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/src/model.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/src/owner_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/src/owner.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/src/preference_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/src/preference.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/src/projection_journal_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/src/projection_journal.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/src/projection_store_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/src/projection_store_unsupported_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/src/projection_store.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/src/protocol_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/src/protocol.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/src/recursive_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/src/recursive.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/src/scoring_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/src/scoring.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/src/shadow_system2_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/src/shadow_system2.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/src/sngr_affine_shadow_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/src/sngr_affine_shadow.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/src/sngr_graph_shadow.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/src/z_conversion_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-ndu/src/z_conversion.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/hepta-types/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/rust-toolchain.toml",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt codex-rs/rustfmt.toml",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt justfile",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt scripts/format.py",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt scripts/just-shell.py",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt scripts/pyproject.toml",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged after_fmt scripts/run-nextest.py",
+      "passed": true
+    },
+    {
+      "label": "only formatter test layout final",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final .cargo/config.toml",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final AGENTS.md",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/.cargo/config.toml",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/.config/nextest.toml",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/Cargo.lock",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-contracts/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/src/bin/ndu-feedback-generation.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/src/bin/ndu-group-control.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/src/bin/ndu-group-replay.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/src/bin/ndu-modality-portfolio.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/src/bin/ndu-named-host-qualification.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/src/coefficient_profile.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/src/conditional_moments.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/src/covariance_profile.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/src/covariance_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/src/covariance.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/src/error.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/src/evaluation_digest.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/src/evaluator.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/src/feedback_generation_protocol.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/src/feedback_generation_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/src/feedback_generation.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/src/fixed_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/src/fixed.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/src/group_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/src/group.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/src/hardening.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/src/information_action_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/src/information_action.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/src/lib.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/src/modality_portfolio_protocol_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/src/modality_portfolio_protocol.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/src/modality_portfolio_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/src/modality_portfolio.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/src/model.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/src/owner_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/src/owner.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/src/preference_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/src/preference.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/src/projection_journal_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/src/projection_journal.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/src/projection_store_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/src/projection_store_unsupported_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/src/projection_store.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/src/protocol_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/src/protocol.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/src/recursive_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/src/recursive.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/src/scoring_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/src/scoring.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/src/shadow_system2_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/src/shadow_system2.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/src/sngr_affine_shadow_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/src/sngr_affine_shadow.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/src/sngr_graph_shadow.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/src/z_conversion_tests.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-ndu/src/z_conversion.rs",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/hepta-types/Cargo.toml",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/rust-toolchain.toml",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final codex-rs/rustfmt.toml",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final justfile",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final scripts/format.py",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final scripts/just-shell.py",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final scripts/pyproject.toml",
+      "passed": true
+    },
+    {
+      "label": "other source unchanged final scripts/run-nextest.py",
+      "passed": true
+    },
+    {
+      "label": "one exact tuple-format-only replacement",
+      "passed": true
+    },
+    {
+      "label": "after_fmt equals final",
+      "passed": true
+    },
+    {
+      "label": "153 unique original JUnit cases",
+      "passed": true
+    },
+    {
+      "label": "all original JUnit passed without skip/error/retry child records",
+      "passed": true
+    },
+    {
+      "label": "exact required case evaluator::tests::invalid_scalarization_is_rejected_for_every_frontier_shape",
+      "passed": true
+    },
+    {
+      "label": "exact required case owner::tests::owner_rejects_invalid_scalarization_before_opening_projection_store",
+      "passed": true
+    },
+    {
+      "label": "receipt JUnit identities",
+      "passed": true
+    },
+    {
+      "label": "truthful phase and postprocess flags",
+      "passed": true
+    },
+    {
+      "label": "resource/authority scope",
+      "passed": true
+    }
+  ],
+  "zip": {
+    "bytes": 2118106,
+    "sha256": "97794b982c43036b047b0268129013a2b3cc9d2939c2b2ed3698b7defe5aa5a0",
+    "git_blob": "c121533f60c7250149d696605da10eb89f0f4a25"
+  },
+  "receipt_identity": {
+    "bytes": 256663,
+    "sha256": "4566ead82943bdf7c14d44a157bd8315966b1a0b7bde920d7e46ce9b388538b4",
+    "git_blob": "7d1f6478ed3dc25eb514d090246830168e99ab10"
+  },
+  "full_source_tree_entries": 10793,
+  "source_base_changed_paths": [
+    "codex-rs/hepta-ndu/src/evaluator.rs",
+    "codex-rs/hepta-ndu/src/evaluator_tests.rs",
+    "codex-rs/hepta-ndu/src/owner.rs",
+    "codex-rs/hepta-ndu/src/owner_tests.rs",
+    "codex-rs/hepta-ndu/src/scoring.rs",
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_scalarization_admission_audit_430f/DELIVERY.json",
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_scalarization_admission_audit_430f/INDEPENDENT_PEER_ZH.md",
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_scalarization_admission_audit_430f/PATCH.diff",
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_scalarization_admission_audit_430f/PATCH_MANIFEST.json",
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_scalarization_admission_audit_430f/RESEARCH_PREIMAGE_CHECKS.json",
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_scalarization_admission_audit_430f/ROOT_APPLICATION_ZH.md",
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_scalarization_admission_audit_430f/ROOT_DATA_CHECK.json",
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_scalarization_admission_audit_430f/ROOT_DATA_EXECUTION.json",
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_scalarization_admission_audit_430f/ROOT_DATA_READER.py",
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_scalarization_admission_audit_430f/SOURCE_READ_LEDGER.json",
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_scalarization_admission_audit_430f/SOURCE_REVIEW_ZH.md"
+  ],
+  "phases": {
+    "just_test": {
+      "argv": [
+        "/home/runner/.cargo/bin/just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-ndu"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source/codex-rs",
+      "elapsed_seconds": 54.70286011695862,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "just_test",
+      "pgid": 2557,
+      "pid": 2557,
+      "start_unix": 1797626118.6274297,
+      "state": "completed",
+      "stderr": {
+        "bytes": 26390,
+        "git_blob": "154993441688fcce295d63bc395006bc29eb100d",
+        "path": "logs/23_just_test.stderr",
+        "sha256": "1e855ca5c9fae0e12b75bc73e12b93aebd5db4f7784a4d253da6c884459b8d90"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/23_just_test.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timeout_seconds": 1200
+    },
+    "just_fix": {
+      "argv": [
+        "/home/runner/.cargo/bin/just",
+        "fix",
+        "-p",
+        "codex-hepta-ndu"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source/codex-rs",
+      "elapsed_seconds": 19.016586542129517,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "just_fix",
+      "pgid": 5170,
+      "pid": 5170,
+      "start_unix": 1797626173.5828807,
+      "state": "completed",
+      "stderr": {
+        "bytes": 2223,
+        "git_blob": "3da3e3fe90ebf37d85efb2292e806ad0c6d3122a",
+        "path": "logs/29_just_fix.stderr",
+        "sha256": "e984d6a872783b752daa3eb44281c037e229d0898b5746142cd8282730629dc2"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/29_just_fix.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timeout_seconds": 600
+    },
+    "just_fmt": {
+      "argv": [
+        "/home/runner/.cargo/bin/just",
+        "fmt",
+        "--base",
+        "497f712bc1a73819bac4778a173991b1163459ce"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source/codex-rs",
+      "elapsed_seconds": 0.4153721332550049,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "just_fmt",
+      "pgid": 5631,
+      "pid": 5631,
+      "start_unix": 1797626192.8183007,
+      "state": "completed",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/35_just_fmt.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/35_just_fmt.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timeout_seconds": 120
+    }
+  },
+  "postprocess": {
+    "path": "codex-rs/hepta-ndu/src/evaluator_tests.rs",
+    "before": {
+      "bytes": 15039,
+      "sha256": "3f9bda841a6b43f44ada6f27413180c9da322b975d9cac8a9cd20b11698a42f7",
+      "git_blob": "192a5947d33ec4d3eb618aa3471a2a72120df3c9"
+    },
+    "after": {
+      "bytes": 15074,
+      "sha256": "646923688e7e2f91a438a51af0786558388b1f823753805a4fee885f9e70b423",
+      "git_blob": "a01f8dda01ff5e7992a666065dc37aa3851f9ca9"
+    },
+    "patch": {
+      "bytes": 775,
+      "sha256": "fbd47d19218ed6282dad769b9c0ccc1a2e1734654e4b0e4ee92cdf20a33ed25a",
+      "git_blob": "483265761525d9b693664f7908803db0b5d8655a"
+    },
+    "format_only_static_review": true,
+    "postprocessed_content_tested": false
+  },
+  "junit": {
+    "identity": {
+      "bytes": 29057,
+      "sha256": "2d35333d20a02d94ef94e0007c4bfe79e244a06b4d3b70f511ccf0fc05a585f2",
+      "git_blob": "b385f81e788f022517205441e77dd18297127f0c"
+    },
+    "tests": 153,
+    "classes": {
+      "codex-hepta-ndu": 147,
+      "codex-hepta-ndu::bin/ndu-modality-portfolio": 6
+    },
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "child_tags": [],
+    "required": {
+      "evaluator::tests::invalid_scalarization_is_rejected_for_every_frontier_shape": {
+        "name": "evaluator::tests::invalid_scalarization_is_rejected_for_every_frontier_shape",
+        "classname": "codex-hepta-ndu",
+        "timestamp": "2026-12-18T20:36:12.598+00:00",
+        "time": "0.005"
+      },
+      "owner::tests::owner_rejects_invalid_scalarization_before_opening_projection_store": {
+        "name": "owner::tests::owner_rejects_invalid_scalarization_before_opening_projection_store",
+        "classname": "codex-hepta-ndu",
+        "timestamp": "2026-12-18T20:36:12.885+00:00",
+        "time": "0.007"
+      }
+    }
+  },
+  "cost": {
+    "pre_publication_elapsed_seconds": 76.334459831,
+    "aggregate_reaped_cpu_seconds": 70.19953699999999,
+    "usage_before_publication": {
+      "reaped_children": {
+        "maxrss_bytes": 581246976,
+        "system_cpu_seconds": 13.590781,
+        "user_cpu_seconds": 56.212162
+      },
+      "self": {
+        "maxrss_bytes": 25276416,
+        "system_cpu_seconds": 0.12524,
+        "user_cpu_seconds": 0.271354
+      }
+    },
+    "limits": {
+      "cleanup": 2,
+      "command_deadline": 2040,
+      "final_capture": 90,
+      "fix": 600,
+      "fmt": 120,
+      "short": 30,
+      "test": 1200
+    },
+    "temporary_directory": {
+      "mode": "0o700",
+      "path": "/tmp/ht-1eg6pnjr",
+      "scope": "create-only private test TMPDIR; contents not archived; retained for CI job lifetime",
+      "uid": 1001
+    },
+    "free_disk_before": 90182709248
+  },
+  "source_pin_count": 70,
+  "manifest_member_count": 578,
+  "archive_file_count": 584,
+  "command_count": 46,
+  "reader_elapsed_seconds": 0.3517522749971249,
+  "check_count": 1601
+}

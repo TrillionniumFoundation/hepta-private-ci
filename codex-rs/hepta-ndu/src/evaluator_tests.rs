@@ -466,7 +466,10 @@ fn invalid_scalarization_is_rejected_for_every_frontier_shape() {
     };
     let invalid = [
         (weights(&[]), NduError::IncompleteScalarization),
-        (weights(&[("success", one)]), NduError::IncompleteScalarization),
+        (
+            weights(&[("success", one)]),
+            NduError::IncompleteScalarization,
+        ),
         (
             weights(&[("success", one), ("unknown", 0)]),
             NduError::IncompleteScalarization,

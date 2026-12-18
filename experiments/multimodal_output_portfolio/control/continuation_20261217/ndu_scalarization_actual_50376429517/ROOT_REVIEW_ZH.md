@@ -1,0 +1,11 @@
+# NDU 标量化修复：完整实际结果与 ROOT 复核
+
+实际 run50376429517 / job155416488338 / attempt1，event18b1d6457314fd276993be2430602f54721ec14c，产品 sourcef3b3d4af1a654c05d3f1f90d94bd9f602e016aed。
+
+ROOT 独立读取完整原始 ZIP 2118106 B，SHA256 97794b982c43036b047b0268129013a2b3cc9d2939c2b2ed3698b7defe5aa5a0；584文件8303353 B全部解压读取并通过CRC，578清单及六个外层/清单文件分区一致。21交付、70产品针、两工程针、真实Git tree、46命令原始日志、五源码快照均完整逐字/hash核对。自写纯数据接收器2153项检查通过，没有执行候选、AST或模型。
+
+原JUnit中153个唯一用例全部通过：主crate147、binary6，0 failure/error/skipped；两新增必要配置拒绝case均真实出现。just test/fix/fmt分别54.702860/19.016587/0.415372秒并exit0，命令组均确认清空。self和已回收child合计CPU70.199537秒，发布前墙钟76.334460秒；RSS分别保留，不相加。它们是本门实际成本，不是神经训练速度结果。
+
+测试前、测试后及fix后70针完全相同。唯一fmt为evaluator_tests.rs一个元组换行；ROOT全文读775 B patch并独立唯一替换复原后像。发布前再次核当前前像192a5947d33ec4d3eb618aa3471a2a72120df3c9，应用真实后像a01f8dda01ff5e7992a666065dc37aa3851f9ca9。postprocessed_content_tested=false保留；未为纯排版另行重跑测试。
+
+本门闭合已实现的非法scalarization提前拒绝修复的单包验证。自然encoder、全模态生成收益、ledger新门、cache与私有终端表门分别记账；不据此宣称全仓或全研究目标完成。
