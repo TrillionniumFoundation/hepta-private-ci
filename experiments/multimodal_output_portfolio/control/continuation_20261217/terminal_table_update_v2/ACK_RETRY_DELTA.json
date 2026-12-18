@@ -1,0 +1,109 @@
+{
+  "schema": "hepta.terminal-table-v2.ack-retry-static-delta.v1",
+  "source_base": "8335ae83f0df47fe9f6edd0d4f0995ba6dbae5bf",
+  "old_review_package": "7897632fa1377a98a6087e3cd9e799bebf98de72",
+  "final_review_package": "8ac8a8c2a152b353fcd2c78aab77f41cf0fc353c",
+  "scope": "Only historical publication ACK preservation around V2 preflight; original publication/body revalidation retained. Adds real revoked-source/nonresident retry assertion to existing native fixture. No execution.",
+  "files": [
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_table_update_runtime.rs",
+      "old_git_blob": "9761ab0a785de385fed8318def698710e4bb8055",
+      "new_git_blob": "e40d3a6207a8fd19b74274b36c0a9834a017ba16",
+      "old_sha256": "18cede57b1e2950e9b52d11ef78737a49d8f62b4653a34c05cfaee0f8e643a26",
+      "new_sha256": "49f0f18f5d7204b8cfcdea1a044c0007324938cbefeb5f8d765053c192c5e5cb",
+      "text_replay_exact": true,
+      "replacements": [
+        {
+          "from": "        let binding = candidate.binding().clone();\n        let mut resident = self.take_model(candidate.base_handle())?;",
+          "to": "        let bound = candidate.clone().into_bound_publication(&request)?;\n        let recovery = crate::shared_terminal_publication::PreparedTerminalPublicationV1::prepare(\n            bound.artifact(), bound.source_use_digest(), request.clone(),\n        ).map_err(SharedTerminalCellError::from)?\n            .acknowledged_receipt(&self.artifacts).map_err(SharedTerminalCellError::from)?;\n        let result = async {\n        let binding = candidate.binding().clone();\n        let mut resident = self.take_model(candidate.base_handle())?;"
+        },
+        {
+          "from": "        Ok(Reply::Publication(Box::new(publication)))\n    }\n}",
+          "to": "        Ok(Reply::Publication(Box::new(publication)))\n        }.await;\n        result.map_err(|source| match recovery {\n            Some(receipt) if source.recovery().is_none() =>\n                RuntimeError::TerminalTablePublicationAcknowledgedV2 {\n                    receipt: Box::new(receipt), source: Box::new(source),\n                },\n            _ => source,\n        })\n    }\n}"
+        },
+        {
+          "from": "        let binding = candidate.binding().clone();\n        let mut resident = self.take_model(candidate.base_handle())?;\n        let ResidentValue::Terminal(terminal) = &mut resident.model else {\n            return Err(RuntimeError::Binding(\"update publication model family\"));\n        };\n        let clock = SharedTerminalClockV1::NativeMilliseconds;\n        let learning = Arc::clone(&self.learning);\n        let mut check_ledger = |candidate: &SharedTerminalCandidateV1, _| {\n            learning.with_writer(|writer| {\n                Self::require_admission(state, cancellation)\n                    .map_err(|_| SharedTerminalCellError::Binding(\"native owner admission\"))?;\n                let now = clock.now()?;\n                binding.revalidate_freeze(writer, now)?;\n                candidate.revalidate_ledger(writer, now)\n            }).map_err(|_| SharedTerminalCellError::Binding(\"learning owner unavailable\"))?\n        };\n        let base = self.replay.current_terminal_update_base(\n            terminal, &self.artifacts, clock, &mut check_ledger,\n        ).await?;\n        if !candidate.matches_base(&base) {\n            return Err(SharedTerminalCellError::Binding(\"update publication base changed\").into());\n        }\n        let candidate = candidate.into_bound_publication(&request)?;\n        let publication = self.replay.publish_with_ledger_check(\n            candidate, &mut self.artifacts, request, clock, &mut check_ledger,\n        ).await?;\n        // A post-ACK failure is a durable publication fact, not a fresh approval.\n        let recheck = self.replay.current_terminal_update_base(\n            terminal, &self.artifacts, clock, &mut check_ledger,\n        ).await.and_then(|current| {\n            if base.same_current_base(&current) { Ok(()) }\n            else { Err(SharedTerminalCellError::Binding(\"published update base changed\")) }\n        });\n        if let Err(source) = recheck {\n            return Err(SharedTerminalCellError::PublicationAcknowledgedSourceUnavailable {\n                receipt: Box::new(publication.receipt().clone()), source: Box::new(source),\n            }.into());\n        }\n        self.models.push(resident);\n        Ok(Reply::Publication(Box::new(publication)))\n",
+          "to": "            let binding = candidate.binding().clone();\n            let mut resident = self.take_model(candidate.base_handle())?;\n            let ResidentValue::Terminal(terminal) = &mut resident.model else {\n                return Err(RuntimeError::Binding(\"update publication model family\"));\n            };\n            let clock = SharedTerminalClockV1::NativeMilliseconds;\n            let learning = Arc::clone(&self.learning);\n            let mut check_ledger = |candidate: &SharedTerminalCandidateV1, _| {\n                learning.with_writer(|writer| {\n                    Self::require_admission(state, cancellation)\n                        .map_err(|_| SharedTerminalCellError::Binding(\"native owner admission\"))?;\n                    let now = clock.now()?;\n                    binding.revalidate_freeze(writer, now)?;\n                    candidate.revalidate_ledger(writer, now)\n                }).map_err(|_| SharedTerminalCellError::Binding(\"learning owner unavailable\"))?\n            };\n            let base = self.replay.current_terminal_update_base(\n                terminal, &self.artifacts, clock, &mut check_ledger,\n            ).await?;\n            if !candidate.matches_base(&base) {\n                return Err(SharedTerminalCellError::Binding(\"update publication base changed\").into());\n            }\n            let candidate = candidate.into_bound_publication(&request)?;\n            let publication = self.replay.publish_with_ledger_check(\n                candidate, &mut self.artifacts, request, clock, &mut check_ledger,\n            ).await?;\n            // A post-ACK failure is a durable publication fact, not a fresh approval.\n            let recheck = self.replay.current_terminal_update_base(\n                terminal, &self.artifacts, clock, &mut check_ledger,\n            ).await.and_then(|current| {\n                if base.same_current_base(&current) { Ok(()) }\n                else { Err(SharedTerminalCellError::Binding(\"published update base changed\")) }\n            });\n            if let Err(source) = recheck {\n                return Err(SharedTerminalCellError::PublicationAcknowledgedSourceUnavailable {\n                    receipt: Box::new(publication.receipt().clone()), source: Box::new(source),\n                }.into());\n            }\n            self.models.push(resident);\n            Ok(Reply::Publication(Box::new(publication)))\n"
+        },
+        {
+          "from": "        let recovery = crate::shared_terminal_publication::PreparedTerminalPublicationV1::prepare(\n            bound.artifact(), bound.source_use_digest(), request.clone(),\n        ).map_err(SharedTerminalCellError::from)?\n            .acknowledged_receipt(&self.artifacts).map_err(SharedTerminalCellError::from)?;",
+          "to": "        let prepared = crate::shared_terminal_publication::PreparedTerminalPublicationV1::prepare(\n            bound.artifact(), bound.source_use_digest(), request.clone(),\n        ).map_err(SharedTerminalCellError::from)?;"
+        },
+        {
+          "from": "        result.map_err(|source| match recovery {\n            Some(receipt) if source.recovery().is_none() =>\n                RuntimeError::TerminalTablePublicationAcknowledgedV2 {\n                    receipt: Box::new(receipt), source: Box::new(source),\n                },\n            _ => source,\n        })",
+          "to": "        match result {\n            Err(source) if source.recovery().is_none() =>\n                match prepared.acknowledged_receipt(&self.artifacts).map_err(SharedTerminalCellError::from)? {\n                    Some(receipt) => Err(RuntimeError::TerminalTablePublicationAcknowledgedV2 {\n                        receipt: Box::new(receipt), source: Box::new(source),\n                    }),\n                    None => Err(source),\n                },\n            result => result,\n        }"
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs",
+      "old_git_blob": "ff8f49cc0154b459f1bf5c59e3e6eca49fa08a9c",
+      "new_git_blob": "459c73e894fcfbb69bd4473b69b3f08b48e29a28",
+      "old_sha256": "d3c2453736ce8a5fcdaec8e9a08ea8e3dd357c216b03bbc0fb83888488cc54eb",
+      "new_sha256": "95aca1b63dece1a8c787c82fd0411ad973876f0908df15a33badf671566900e5",
+      "text_replay_exact": true,
+      "replacements": [
+        {
+          "from": "    #[error(\"agentd admission changed after terminal operation\")]\n",
+          "to": "    #[error(\"terminal table publication already acknowledged; current operation failed: {source}\")]\n    TerminalTablePublicationAcknowledgedV2 {\n        receipt: Box<ArtifactPublicationReceiptV1>, source: Box<SharedTerminalRuntimeErrorV1>,\n    },\n    #[error(\"agentd admission changed after terminal operation\")]\n"
+        },
+        {
+          "from": "            Self::AdmissionChanged { recovery } => recovery.as_deref().cloned(),\n",
+          "to": "            Self::AdmissionChanged { recovery } => recovery.as_deref().cloned(),\n            Self::TerminalTablePublicationAcknowledgedV2 { receipt, .. } =>\n                Some(SharedTerminalRuntimeRecoveryV1::PublicationAcknowledged((**receipt).clone())),\n"
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_table_update_tests.rs",
+      "old_git_blob": "e89879b008abda1cee7ae3939bd95ca7f1632668",
+      "new_git_blob": "8ec2a40075aa33f01d9d97c14922fcf984d38d1a",
+      "old_sha256": "ecbc3aba2f2ad17e065f42289fe1eae5535b15e19289cda564598541f17b1d7e",
+      "new_sha256": "18d459c3332549605e9bc84261e3f2b2489affed260f57b8fc47357e307641be",
+      "text_replay_exact": true,
+      "replacements": [
+        {
+          "from": ") {\n    let snapshot = fixture.learning.with_writer",
+          "to": ") -> Option<(Request, artifacts::ArtifactPublicationReceiptV1)> {\n    let snapshot = fixture.learning.with_writer"
+        },
+        {
+          "from": "        return;\n",
+          "to": "        return None;\n"
+        },
+        {
+          "from": "candidate: Box::new(candidate.clone()), request: Box::new(publish),",
+          "to": "candidate: Box::new(candidate.clone()), request: Box::new(publish.clone()),"
+        },
+        {
+          "from": "    let root = fixture.root.path().join(\"artifacts\");",
+          "to": "    let retry_ack = published.receipt().clone();\n    let root = fixture.root.path().join(\"artifacts\");"
+        },
+        {
+          "from": "    assert_eq!(fixture.learning.with_writer(|writer| writer.snapshot()).unwrap().unwrap(), snapshot);\n}",
+          "to": "    assert_eq!(fixture.learning.with_writer(|writer| writer.snapshot()).unwrap().unwrap(), snapshot);\n    Some((Request::PublishTerminalTableV2 {\n        candidate: Box::new(candidate), request: Box::new(publish),\n    }, retry_ack))\n}"
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs",
+      "old_git_blob": "0c8cf33de5c1499bd64b80410e2e6cd2984d0607",
+      "new_git_blob": "f71eb65b93faf8efeea1f85c0d9fcfdbab2829df",
+      "old_sha256": "9c720ea78b60821082493c826313e67ec61fbeb6f461a030fad30f6f07c11b1a",
+      "new_sha256": "8ff86a5ca2a217408bde25a76c10b2211902eaf61b16996465df370e7f5dc52a",
+      "text_replay_exact": true,
+      "replacements": [
+        {
+          "from": "    table_update::exercise(&fixture, &model, &profile, &bindings, &request).await;",
+          "to": "    let update_retry = table_update::exercise(&fixture, &model, &profile, &bindings, &request).await;"
+        },
+        {
+          "from": "    let error = fixture\n        .handle\n        .call(Request::Publish {\n            candidate,\n",
+          "to": "    if let Some((request, acknowledged)) = update_retry {\n        let error = fixture.handle.call(request).await.err().expect(\"revoked V2 retry\");\n        let Some(Recovery::PublicationAcknowledged(receipt)) = error.recovery() else {\n            panic!(\"V2 preflight preserves the exact historical ACK\")\n        };\n        assert_eq!(receipt, acknowledged);\n    }\n    let error = fixture\n        .handle\n        .call(Request::Publish {\n            candidate,\n"
+        }
+      ]
+    }
+  ],
+  "rust_added": 789,
+  "rust_removed": 5,
+  "rust_stage_nonmechanical_lines": 794,
+  "contract_must_be_separate_commit": true
+}
