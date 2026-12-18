@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "reviewer": "/root/wsp_literature",
+  "status": "NO_STATIC_MATHEMATICAL_BLOCKER_FOUND",
+  "scope": "Read complete worker, launcher, method and frozen protocol. Identity hashes only; no imported source, solver, model, saved-data computation, native kernel or DP.",
+  "protocol_sha256": "8bce2ea7ecf57501b63e2fb3ca481f02ec20182e85c69700908d6f8b6cfad70a",
+  "worker_sha256": "ea7fb9b62fb93a291aff4e6f4744db5fe9d3955c7491f13107daa9cdfce59e45",
+  "launcher_sha256": "6572bab023f893f3ee6cd515e70899d1427cc0762c28b15918406698b70f9a75",
+  "findings": [
+    "With p=BP4, r=R, x=q32-r, saved actual gap g, a successful comparison necessarily implies A*x >= A*(p-r)-g-Eold-Enew. The center and gap signs in c are correct.",
+    "The original full196 squared R radius16 leaves rho2=16-||B_BP4-B_R||^2 for the147 Q displacement coordinates. The worker uses this R-centered ball, not a BP4-centered substitute.",
+    "For m distinct editable heads, weighted candidate L1 <= S_R + sqrt(rho2*m*||h||^2) by Cauchy-Schwarz. Adding the old weighted L1 and gamma100 gives a valid old-plus-stored-new head error upper bound under the declared fixed-H/terminal/original-arithmetic contract.",
+    "The domain addresses final finite F32 words directly. No cast reserve is needed. Removing positive margins and relaxing strict comparisons enlarges the feasible set; it is a necessary outer domain. Fixed-terminal comparisons retain exact original tie checks.",
+    "Signs in the numerical LP are consistent: -A*x-e <= -c_lower, e>=0. Exact sign changes preserve binary64 H coefficients, the RHS is checked rounded downward, and rho_box is checked rounded upward. The coordinate box contains the original ball; it is only a proposal problem.",
+    "For minimization A_ub*z<=b_ub, RHS objective marginals have the negative conventional multiplier sign. Thus max(0,-marginal) is appropriate. Regardless of LP optimality or marginal accuracy, nonnegative clipping and positive-maximum normalization supply admissible exact weights; nonfinite entries become zero.",
+    "The proof stage reconstructs n=A^T*lambda and B=lambda^T*c from original Fractions, not rounded LP data. Any original feasible x must have B<=n*x<=sqrt(rho2*||n||^2). A strict positive B-sqrt_upper is consequently sufficient separation; no box-bound dual terms, stationarity or LP success are required.",
+    "Integer isqrt on the 2^-80 grid encloses each square root, with squared inequalities explicitly checked. Zero/nonpositive separation is UNRESOLVED, not feasibility. The unique multiplier rule entails no second solver or support search.",
+    "The launcher is create-only and validates frozen inputs/sources, with one process-group worker, inherited CPU70 allowing child60, supervisor CPU timer10 and wall90/child wait80. No preexec_fn or re-entry into the old planner occurs. The supervisor CPU timer starts after initial pin validation; describe it as the declared timer rather than a hard total-process10-second cap."
+  ],
+  "limits": [
+    "Separation excludes only these fixed2241 labels, H/body/B, original R radius and declared original arithmetic. It does not exclude alternative safe action selections, B/body changes, another budget or all global NDU repairs.",
+    "The prior180-CPU SLSQP failure remains a failure, not an infeasibility proof. A failed separator cannot justify a candidate or promotion.",
+    "Complete input provenance and source arithmetic qualification remain explicit premises reviewed by root; this reviewer did not rerun them."
+  ],
+  "reviewer_scientific_executions": 0
+}
