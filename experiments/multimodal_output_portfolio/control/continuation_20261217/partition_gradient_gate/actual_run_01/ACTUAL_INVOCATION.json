@@ -1,0 +1,113 @@
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-I",
+    "-B",
+    "/workspace/hepta-ndu-research/publication_queue/partition_gradient_gate/train_partition_gate.py",
+    "--out",
+    "/workspace/hepta-ndu-research/publication_queue/partition_gradient_gate/actual_run_01/run_01",
+    "--expected-source-sha256",
+    "7a53aa07b5aa3e143400506bcb55cc7eaeebf8145ab2f66b89a38ff60db278b4"
+  ],
+  "candidate_accepted": false,
+  "child_cpu_seconds": 1.2546680000000001,
+  "child_peak_rss_bytes": 13107200,
+  "child_pid": 4,
+  "cleanup_error": null,
+  "cleanup_seconds": 0.0,
+  "clock_scope": "parent after import time through final receipt publication; includes child startup/import/hash/run; interpreter bootstrap before the clock is not measured by this clock",
+  "cwd": "/workspace/hepta-ndu-research/publication_queue/partition_gradient_gate",
+  "error": null,
+  "exit_code": 0,
+  "finished_before_receipt_publication_utc": "2026-12-18T12:34:01.065191+00:00",
+  "group_absent": true,
+  "limits": {
+    "address_space_bytes": 134217728,
+    "all_actual_invocation_output_bytes": 262144,
+    "cleanup_wall_seconds": 2,
+    "cpu_affinity": [
+      0
+    ],
+    "cpu_hard_seconds": 9,
+    "cpu_soft_seconds": 8,
+    "file_bytes": 262144,
+    "parent_whole_seconds": 12.0
+  },
+  "machine": "x86_64",
+  "outputs": {
+    "CHILD_ACTUAL_LIMITS.json": {
+      "bytes": 313,
+      "sha256": "5e0782372978899b700cccfdc4bfec3b65a6cd7912f01701b094523d3762486a"
+    },
+    "REQUEST.json": {
+      "bytes": 2155,
+      "sha256": "f3df3334d54bd997e35e7b6d9cae5af6a363cc34f845200a5f775cbf2469cf9c"
+    },
+    "run_01/rounds.jsonl": {
+      "bytes": 59178,
+      "sha256": "41f01c09d02127bfd79ea50199aad1e2941466e179d8a483d6213f40f27abac4"
+    },
+    "run_01/summary.json": {
+      "bytes": 7508,
+      "sha256": "ecb8c1ea2a45f8ec0063f0f4ad67bbeac207c4f662294dd2e281077110c4e385"
+    },
+    "stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout.log": {
+      "bytes": 66,
+      "sha256": "ecf3957a19a6037a87df728878c8ce128dbf6aa5ab35da8933175c6893bbce04"
+    }
+  },
+  "parent_source": {
+    "bytes": 7728,
+    "sha256": "cbfa873ca930c2a939340a03f0aa7d66713918c18efe5a7f355e10f29d4d5154"
+  },
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "population_guarantee_established": false,
+  "prepublication_parent_seconds": 1.3585397749993717,
+  "production_adopted": false,
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "schema": "partition-gradient-gate-actual-invocation-v1",
+  "scope": "four frozen PRNG rounds, 262144 paths, 524288 public randrange calls; one declared nonrandom negative count table; no model or old solver",
+  "source_after": {
+    "PARTITION_GRADIENT_GATE_PEER_ZH.md": {
+      "bytes": 5930,
+      "sha256": "bf169538e31114639d1a0220427e26c02ae7b46c06c8fa53c6ff4fe30160e35f"
+    },
+    "PARTITION_GRADIENT_GATE_ZH.md": {
+      "bytes": 8173,
+      "sha256": "3f33379545dbf8e88ad3847f3f16f040d28abdadadffa386c08e526dc7fc2c00"
+    },
+    "PROTOCOL_AND_RUN_ZH.md": {
+      "bytes": 5522,
+      "sha256": "684029f70a1feb9bd58a75f8d438a153ae1f6e7090bab954d0076ea1365aeb55"
+    },
+    "train_partition_gate.py": {
+      "bytes": 12718,
+      "sha256": "7a53aa07b5aa3e143400506bcb55cc7eaeebf8145ab2f66b89a38ff60db278b4"
+    }
+  },
+  "source_before": {
+    "PARTITION_GRADIENT_GATE_PEER_ZH.md": {
+      "bytes": 5930,
+      "sha256": "bf169538e31114639d1a0220427e26c02ae7b46c06c8fa53c6ff4fe30160e35f"
+    },
+    "PARTITION_GRADIENT_GATE_ZH.md": {
+      "bytes": 8173,
+      "sha256": "3f33379545dbf8e88ad3847f3f16f040d28abdadadffa386c08e526dc7fc2c00"
+    },
+    "PROTOCOL_AND_RUN_ZH.md": {
+      "bytes": 5522,
+      "sha256": "684029f70a1feb9bd58a75f8d438a153ae1f6e7090bab954d0076ea1365aeb55"
+    },
+    "train_partition_gate.py": {
+      "bytes": 12718,
+      "sha256": "7a53aa07b5aa3e143400506bcb55cc7eaeebf8145ab2f66b89a38ff60db278b4"
+    }
+  },
+  "source_unchanged": true,
+  "started_utc": "2026-12-18T12:33:59.788728+00:00",
+  "timed_out": false
+}
