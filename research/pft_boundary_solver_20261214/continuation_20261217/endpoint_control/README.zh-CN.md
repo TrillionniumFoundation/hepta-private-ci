@@ -2,9 +2,77 @@
 
 日期：2026-12-17（America/New_York）。这是原 PFT 反向权重问题的一个正面、可执行子问题：在明确动力学、可写参数和能量准则后，直接构造参数场。本文的全局最优来自解析证明；数值结果检验实现及独立前向积分，没有把离散测试当作证明。
 
-## 当前数值状态
+## 数值参考版本 V2：修复与验收范围
 
-本次提交保留实际通过的17项控制测试与6项分片测试。随后独立边界检查发现V1在极强收缩、极端时长及巨大但可表示的仿射流上存在可避免的浮点错误；修复尚在进行，不能把通用数值接口标记为闭合。[独立审阅](INDEPENDENT_IMPLEMENTATION_REVIEW.zh-CN.md)与[真实边界观察转录](NUMERICAL_BOUNDARY_FINDINGS_V1.json)保留全部失败及其证据性质。解析最优性不受这些实现错误影响。
+当前 endpoint_controls.py 与 shared_affine/shared_affine_moments.py 使用稳定
+数值实现 V2。原 V1 源码及当时参与的测试、qualifier 已完整归档到 [reference_v1/](reference_v1/)，
+原 17 项与 6 项回执、失败边界记录保持原件。numeric_v2/ 保存新冻结 manifest、
+39 项测试回执、完整日志和边界输出。旧回执仅支持它绑定的旧源，不作为 V2 验收。
+
+V1 在纯收缩 M=1e-8 时曾返回负尺度；M=1e-10 时曾返回尺度
+1.9073486328125e-6 和方向错误的控制 a=+24。V2 采用同一解析路径的非负和：
+
+    u = t/T
+    M(u) = sinh((1-u)D)/sinh(D) + M_final*sinh(uD)/sinh(D)
+    c(u) = c_final*sinh(uD)/sinh(D)
+
+比值使用 log、expm1 与小 D 的 sinhc 展开评价。对 c!=0，控制使用
+
+    theta0 = asinh((M^2-1-c^2)/(2M|c|))
+    a(t) = (D/T)tanh(theta0+uD)
+    b(t) = sign(c)(D/T)sech(theta0+uD)
+
+theta0 的比值在构造阶段从输入 binary64 的精确 Fraction 形成，避免浮点平方
+溢出或小 c² 丢失；后续路径仍是 binary64。纯缩放 c=0 直接使用恒定控制
+a=log(M)/T、b=0。完整流、导数和控制一起修复，不依赖仅在终点返回请求值。
+
+能量改为以总路径长度计算 L²/(2T)，并用 frexp/ldexp 管理指数；时间先归一化为
+t/T。单端点 affine 的完整流改用 logcosh 与带符号 logsinh/cosh 比值。
+真实回执中，T=1e-308 和 T=1e308 的齐次 1→2 能量分别为
+2.4022650695910073e307、2.402265069591006e-309；
+1e200→-1e200 的完整流得到有限的
+(1.0, -2.0000000000001617e200)，保留普通浮点舍入误差。
+
+### 不可达与数值不支持分开
+
+UnreachableEndpoints 表示声明动力学下的数学不可达。
+NumericalRangeError 表示该 binary64 参考不能表示或区分所请求的量。
+精确正斜率 1/10^400 与 10^400 不再被误判为数学不可达。
+真实非零能量或控制溢出/下溢也明确报告数值范围错误。
+
+不同端点若在 asinh 变换后舍入为同一值，或不同半径在 log 变换后舍入为同一值，
+构造会拒绝。例如 1e200 与其 nextafter 邻居不能静默得到恒等流，同时由
+state(T) 硬返回另一个端点。此范围限制独立于原有的角度约定：
+齐次模型仍将 64 个 binary64 epsilon 以内的近同向/反向方向视为共线。
+这不是任意有限输入的精确实数判定器，也不声称所有病态矩阵作用都能准确表示。
+
+### 新实际验收
+
+Mac Python 3.14.3 / NumPy 2.4.2 上首次执行 39/39 通过，失败、错误、跳过均为 0。
+其中 23 项是逐字保留的原测试，16 项为新增边界测试；执行前后 7 个源文件摘要一致。
+新增验收包括原反例、100 位 Decimal 能量对照、小距离/小时长组合、正有理参数
+范围分类，以及 12,000 步独立 RK4 对完整 affine 流两个系数的积分。
+这次 0.402542625 秒是测试耗时，不是训练加速测量。
+
+- 源 manifest：4015b106d9e222a36d8af13586de8ab26f46258e
+- 新回执：e671fed674099017f95754b12f36d8023ce3a8ec
+- 完整 test.log：41733cd759b1c0781fe50ec36dc7446233b086e8
+- 边界输出：91bcea52713ec502d95b734cb1a62ba96e6832f1
+- 远程执行原件：dd0fd8f329d2b3d58b4df4a0251165301b8c20d1
+- 修复说明与数学复核：836767fc9d3df6d3205e9a59738126302bf4999f
+
+所有结论仍限定于声明的确定性控制模型和能量准则。未执行新的 LLM forward，
+未恢复历史 checkpoint，未以此证明物理去中心化训练或同质量训练加速。
+
+完整修复审阅见 [NUMERICAL_REPAIR_V2.md](numeric_v2/NUMERICAL_REPAIR_V2.md)，原始[执行回执](numeric_v2/RECEIPT.json)、[边界输出](numeric_v2/BOUNDARY_RESULTS.json)和[日志](numeric_v2/test.log)保持原件。根审阅另作66项来源、字节、摘要和结果绑定核对，见[ROOT_INDEPENDENT_READBACK.json](numeric_v2/ROOT_INDEPENDENT_READBACK.json)。
+
+当前V2复现命令（输出目录必须尚不存在）：
+
+~~~bash
+python3 qualify_stable_endpoint_v2.py --output /tmp/pft-endpoint-v2-recheck
+~~~
+
+原V1失败见[独立审阅](INDEPENDENT_IMPLEMENTATION_REVIEW.zh-CN.md)及[边界观察转录](NUMERICAL_BOUNDARY_FINDINGS_V1.json)，不会因修复而删除。
 
 ## 1. 先固定变量和待求对象
 
@@ -171,7 +239,7 @@ b(t)=\frac{cD}{T\sinh D\,M(t)},\qquad
 
 上述“能量”是所声明的参数控制平方范数目标，不是设备耗电、GPU运行时间或大模型的泛化误差。
 
-## 5. 本轮真实数值结果
+## 5. V1 历史冻结数值结果
 
 [冻结回执](frozen_run_v1/ENDPOINT_CONTROL_RECEIPT.json) 绑定四个源文件的执行前后 SHA-256。共 **17/17 tests**，涵盖随机端点、rank-one、PMP 符号、完整流的独立 RK4、扰动路径能量、零端点、反向端点、共享约束与无效输入。不是把早先12项与最终17项加成29项独立覆盖。
 
@@ -185,8 +253,8 @@ b(t)=\frac{cD}{T\sinh D\,M(t)},\qquad
 
 最后一个终态虽行列式为正、可由时变 \(A(t)\) 达到，却不存在实常数生成元：任何 \(A\) 与 \(e^A\) 交换；互异负对角元素迫使实 \(A\) 对角，而实对角指数不能为负。可达性与存在常数权重矩阵对数不同。
 
-运行方式：在本目录执行
-    python3 qualify_endpoint_controls.py --output /tmp/pft-endpoint-controls-new
+V1复现方式：进入reference_v1目录后执行
+    python3 qualify_endpoint_controls.py --output /tmp/pft-endpoint-controls-v1-recheck
 
 依赖 NumPy；冻结环境为 Python3.12.16、NumPy2.3.5。实现是 binary64 参考，接近共线方向使用公开的64eps阈值，极大指数、有限精度消去和下溢不被包装成全实数范围的数值保证。没有模型checkpoint、训练优化器、新LLM forward或分布式提速测量。
 
@@ -199,3 +267,5 @@ b(t)=\frac{cD}{T\sinh D\,M(t)},\qquad
 HIA 可以承载固定布局的场系数、可重放的离散算子及版本绑定；它不能替代缺失的端点信息或把不一致的共享目标变成可达。闭式解的计算收益首先是这些已声明算子内部无需迭代优化，不能直接换算成同质量大模型训练的总体加速。
 
 分片直接求解见 [共享端点统计量](shared_affine/README.zh-CN.md)。完整独立推导审阅见 [单端点审阅](ENDPOINT_MINIMUM_ENERGY_REVIEW.zh-CN.md) 与[共享控制证明](SHARED_ENDPOINT_CONTROL_PROOF.zh-CN.md)。未解决的全模型质量和完整去中心化成本仍由上层 BLOCKERS.json 跟踪。
+
+共享矩阵的精确诊断与12项实际测试另见[shared_homogeneous](shared_homogeneous/SHARED_MOMENT_REFERENCE.zh-CN.md)，其中可达性与一般最小能量求解分别标明。

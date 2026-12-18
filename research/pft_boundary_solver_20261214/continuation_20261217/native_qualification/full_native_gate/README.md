@@ -41,6 +41,6 @@ width * entry_exponent + width + (width * ceil_log_width).div_ceil(2)
 - [native_qualification_outputs.tar.gz](native_qualification_outputs.tar.gz)：208,487 字节的完整实际输出归档，SHA256 `a3ec4c6ec8b17f3da523725a08e4349464101249c34947ab2b98eb6301c6d6bf`。包含 24 项 stdout/receipt、拒绝 stderr、测试日志、fix/fmt 及准备失败记录。
 - [post-test-source.patch](post-test-source.patch)：唯一生产源码差异。
 
-这里是正确性验证。debug 整个进程的 width64 单次观察，旧入口为 0.650975500 秒、新入口为 0.774152833 秒；这组记录没有显示端到端更快。同二进制 release 算术核心的交替配对测量另见 [native_pair](../native_pair/README.md)，最大归档维度的核心中位数比约 2.54，但前面三个小规模核心反而更慢。二者范围不同，不能把核心比值写成模型训练或完整链路加速。
+这里是正确性验证。debug 整个进程的 width64 单次观察，旧入口为 0.650975500 秒、新入口为 0.774152833 秒；这组记录没有显示端到端更快。同二进制 release 算术核心的交替配对测量另见 [native_pair](../native_pair/README.zh-CN.md)，最大归档维度的核心中位数比约 2.54，但前面三个小规模核心反而更慢。二者范围不同，不能把核心比值写成模型训练或完整链路加速。
 
 GitHub workflow 手动派发的 403 原件另存于上级目录；此处完成的是实际 Mac 原生验证，不声称 GitHub workflow 已绿、外部数据来源已认证、候选已采用，或真实模型任务质量与物理去中心化成本已通过。

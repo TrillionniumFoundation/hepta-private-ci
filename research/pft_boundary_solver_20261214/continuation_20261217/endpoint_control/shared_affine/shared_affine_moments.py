@@ -1,21 +1,40 @@
 """Exact merging of trusted-row moments for one shared affine endpoint map.
 
+V2 preserves exact moment equations and mathematical decisions, while numerical
+range failures are distinct from mathematical unreachability. Ordinary float
+rounding remains; binary64 path outputs are not exact rational endpoints.
+
 Complete IDs reject overlap. A contract string or digest does not authenticate
 the external data or encoder. This is a reference, not a deployed protocol.
 """
+from __future__ import annotations
+
 from dataclasses import dataclass
 from fractions import Fraction
 import hashlib
 import json
+import math
 from pathlib import Path
 import sys
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from endpoint_controls import AffineScalarPath, AffineSharedPath, UnreachableEndpoints
+from endpoint_controls import (AffineScalarPath, AffineSharedPath,
+                               NumericalRangeError, UnreachableEndpoints)
 
 
 class InconsistentEndpoints(ValueError):
     pass
+
+
+def _reference_float(value, label):
+    """Keep exact reachability separate from a binary64 range restriction."""
+    try:
+        result = float(value)
+    except (OverflowError, ValueError) as exc:
+        raise NumericalRangeError(label + ' cannot be represented in binary64') from exc
+    if not math.isfinite(result) or (value != 0 and result == 0):
+        raise NumericalRangeError(label + ' is outside nonzero binary64 range')
+    return result
 
 
 @dataclass(frozen=True)
@@ -78,7 +97,8 @@ class EndpointMoments:
             if vy != 0:
                 raise InconsistentEndpoints('one input has different requested outputs')
             x,y = self.sx/n,self.sy/n
-            path = AffineScalarPath.from_endpoints(float(x),float(y),horizon)
+            path = AffineScalarPath.from_endpoints(_reference_float(x,'initial endpoint'),
+                                                   _reference_float(y,'final endpoint'),horizon)
             return SharedSolution(None,None,Fraction(0),self.digest(),path,'one_distinct_input')
         scale = cov/vx
         shift = (self.sy-scale*self.sx)/n
@@ -88,7 +108,8 @@ class EndpointMoments:
             raise InconsistentEndpoints('no shared affine map fits all declared endpoints')
         if scale <= 0:
             raise UnreachableEndpoints('the shared scalar flow would have nonpositive scale')
-        path = AffineSharedPath.from_flow(float(scale),float(shift),horizon)
+        path = AffineSharedPath.from_flow(_reference_float(scale,'positive shared scale'),
+                                          _reference_float(shift,'shared shift'),horizon)
         return SharedSolution(scale,shift,residual,self.digest(),path,'unique_shared_flow')
 
 
