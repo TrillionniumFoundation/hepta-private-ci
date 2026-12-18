@@ -1,0 +1,174 @@
+{
+  "schema": "hepta.new8-sealed-policy-reader.v1",
+  "status": "Prepared after fixed collection, before new-target quality access; AST only.",
+  "core_source_commit": "c55224abd408692ab7335276710738d0c22290a4",
+  "policy_freeze_commit": "95a5dde9715957e275ef58dea984a33b2132ec99",
+  "policy_sha256": "fabca726ff6ebeec06a38b5260e038e107d0e8d9c3640bf27f1f8bc74c7ac274",
+  "coefficient_sha256": "a0516ad2de34fcabdab133597c8c6a733cdf32db017075b8feeb4c44ceb6bc16",
+  "generation_source_commit": "7581f7a786372f26543de45f2ebab39d6fad2f9b",
+  "encoder_manifest_sha256": "052af1f12872732622ba2c975949cb15029303b728988c1dad3c6c811cfe94c2",
+  "generation_manifest_sha256": "72d48fc3030910de26862c607da3a8a78fca15885de25a1197024178067aec0a",
+  "source_sha256": {
+    "io_bound.py": "d2458948a4cc73869efedcc7af7c2b14bd47abbad04f07c3a07a69410f794509",
+    "observations.py": "6070346f70b970d3c3ef5bd05c3a75cbe8251597516e577594cc2c33f9613724",
+    "decide_new.py": "b99a9685db08e773db721b73810fd39c1282eba82c35694d8ecf3a62e9a73d0c",
+    "metric_audit.py": "61f9a88d9922860cf69637873e2fbdce430e80ecc20b7871cec1a9307a9b48cd",
+    "decision_audit.py": "a699392b262ca9c2d5cb0babfc336ea483f75ed10c26f95b9cff740c4518b45f",
+    "evaluate_new.py": "3f6e706cb5d8032f26408053504fcaf59d3e10339c2dd1b063505e3900f768ab",
+    "decision_seal.py": "529a2063f09ab8dd16cbee8e72f32e184cd6cb40327c21e81535761af94db4e5",
+    "score_new.py": "47d49124085a2238bf53f122b81eaa95768177b3986b8cd58078a36e3e813ccd",
+    "run_phase.py": "a7323b45ed8b7faa3af2bd74c19ea650966fe2c1b4289a84e3c652eb08d838a7"
+  },
+  "dependencies": {
+    "policy_math": {
+      "path": "/workspace/scratch/81f07e346b54/actor_recovery/experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/terminal_finish/three_node_policy_v1/policy_math.py",
+      "sha256": "e5c733b1cf114f95d9cecc9f6f810c8b9c9c30320d299513598fb974715127b5"
+    },
+    "observables": {
+      "path": "/workspace/scratch/81f07e346b54/actor_recovery/experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/terminal_finish/three_node_policy_v1/observables.py",
+      "sha256": "da6c6e8c06082d3c691f72e9042aa830dfa1cf0e3e5ec19cad287030cf8ac8c6"
+    },
+    "policy": {
+      "path": "/workspace/scratch/81f07e346b54/actor_recovery/experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/terminal_finish/three_node_policy_v1/policy.py",
+      "sha256": "12b5049e3884e3e3944a06932b3cacfa95a0a9432d8b7553f20ddf7710be4c85"
+    },
+    "replay": {
+      "path": "/workspace/scratch/81f07e346b54/actor_recovery/experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/terminal_finish/three_node_policy_v1/execution_source_v1/replay.py",
+      "sha256": "c17bae17eb13e903d19d56bd6805ea7d429ec295b712c990088e3ac7b61c6fe4"
+    },
+    "direct_oracle": {
+      "path": "/workspace/scratch/81f07e346b54/actor_recovery/experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/terminal_finish/three_node_policy_v1/execution_source_v1/direct_oracle.py",
+      "sha256": "d77c0da8a65c1f04e1a7c18fdb4e08e805b5af28036a9de5d84fc26e3107f011"
+    },
+    "audit_metrics": {
+      "path": "/workspace/scratch/81f07e346b54/ndu_publish_81f0/experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/terminal_finish/independent_review/audit_metrics.py",
+      "sha256": "2255de6ffbf55594254952a23fc7969e9c0371b42ae83f14aed9f98f2d973aad"
+    }
+  },
+  "node_u": {
+    "0": 0,
+    "1": 0.03999999910593033,
+    "7": 0.2800000011920929
+  },
+  "sampler_binding": {
+    "schema": "muni-new8-fixed-generation-binding-v1",
+    "grid_sha256": "0439b1d155604f7f03507757abbf440efcd5917f751e292b31317d4fa25dc96e",
+    "grid_pos_sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+    "labels_sha256": "f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b",
+    "null_labels_sha256": "4bceb969a21579c6bc5a0fcbb54aa78d88778821db0846e1b49a71df6ed1f0f0",
+    "grid_steps": 25,
+    "method": "euler",
+    "cfg_scale": 4,
+    "pred_type": "v",
+    "noise_scale": 1,
+    "cfg_rescale_phi": 0,
+    "scheduler_eps": 0.05,
+    "sampler_eps": 0.05,
+    "precision": {
+      "cpu_autocast": false,
+      "cuda_autocast": false,
+      "cudnn_tf32": false,
+      "matmul_precision": "highest",
+      "matmul_tf32": false,
+      "mkldnn_conv_precision": "ieee",
+      "mkldnn_matmul_precision": "ieee",
+      "mkldnn_precision_checked": true,
+      "route": "cpu_reference",
+      "schema": "muni-natural-precision-v1"
+    },
+    "decoder_state_map_sha256": "27cebe01ce4a6e3e4b885fb6af0be88e1bbffffda2fa9f8754e5e163a638b2bd",
+    "definition_ast_sha256": {
+      "timm_helpers.py": "ed9278187f642b6ef976141bbe646baec50c5e63b5f11e159f4688966a4d5e58",
+      "timm_mlp.py": "156fb2a2025af4ef83ae7616993986d0dabcd5855af96664fc56d3d43be47187",
+      "transformer.py": "9698e8f776394697c2e85a65759479a815f3e1fd6be684bc99272c56ecbe6eec",
+      "mlp.py": "a55988b7a5053713a54be664bec479656dd5efefb173823d153bbcdf5002838b",
+      "encoder.py": "9209c6ae13ab6c805acb04c0d57b7dbe5dcca22af731cd077297cf8297553bbf",
+      "decoder.py": "ab57dc36c294bcdf6de8c5c0169bee736bdd66993293ae90bbc94f5d8beaa801"
+    },
+    "sampler_ast_sha256": {
+      "core.py": "c4a8dedfa55c52ef0a6173d1d3ebe410eae8784d7a39bce0b189041362974119",
+      "ops.py": "0b43e47bc3e45676c01c80f64da5c67c86021de6bde6be4653b4da560e2aecd3",
+      "flow.py": "0c39ccd63c4bd499fdc233d7a0b3a9f4b04ab316b8e97f4b41e2375ce501125c"
+    },
+    "protocol_sha256": "7832b790e3ed2cd88980f22f86e07e622bfc90f61c61ad11776cd61722644cb9"
+  },
+  "generation_source_git_blobs": {
+    "prefix_plan.py": "db439384e2c8171ceb9297200834cb4fb9c67eb9",
+    "common.py": "01a5cc23d85d4bd3f830e569fce9a74222892ffe",
+    "run_new.py": "3ae4fd68aa30ce156674df4c4d94953213711553",
+    "integrators.py": "07203e54daa46834d3760b614f00d8f5a9e10a7b",
+    "encode_new.py": "4f09922041aa560f4dc28d0c28801a06b65c8431"
+  },
+  "runtime": {
+    "python_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "blas_threads": 1,
+    "address_space_bytes": 1073741824,
+    "decide": {
+      "outer_wall_seconds": 40,
+      "inner_wall_seconds": 30,
+      "cpu_seconds": 30
+    },
+    "score": {
+      "outer_wall_seconds": 70,
+      "inner_wall_seconds": 60,
+      "cpu_seconds": 45
+    }
+  },
+  "initial_risks": [
+    0,
+    0.125,
+    1,
+    2
+  ],
+  "budgets": [
+    2,
+    4,
+    16
+  ],
+  "batch_size": 8,
+  "cohorts": 12,
+  "empirical_ce_seed_returns": 3,
+  "alpha": 0.5,
+  "kappa": "ln(2)/32",
+  "utility_rate": "1/256",
+  "scalar_tolerance": 2e-12,
+  "decimal_precision": 70,
+  "expected_audit_counts": {
+    "metric_pair": 480,
+    "quality": 60,
+    "policy_return": 144,
+    "empirical_ce": 48,
+    "source_binding": 1
+  },
+  "expected_audit_total": 733,
+  "metric_comparison": "abs(binary64-Decimal)/(1+abs(Decimal)) <= 2e-12; quality, score, return and CE use absolute 2e-12.",
+  "near_tie_rule": "Retain actual source action only if direct-score ordering differs within 2*tolerance; still require actual saved score comparison and feasible budget mask. Never replace an action.",
+  "decision_phase_reads": [
+    "POLICY_INPUT_INDEX.json",
+    "policy_inputs/cohort_NNN.npz",
+    "policy_observations/cohort_NNN/nodeCURRENT.json",
+    "policy_observations/cohort_NNN/nodeCURRENT.npz"
+  ],
+  "phase_separation": "Separate policy-only and full roots. No automatic score phase. Root must publish all144 decisions and supply an immutable seal before scoring.",
+  "metrics_scope": "Original frozen feature normalization; average whole-batch utility before entropic risk. Undefined target cosine is a preserved failure.",
+  "baseline_scope": "All feasible finish0/finish1/finish7; budget16 also uniform8_euler and uniform4_heun. Keep tree-action and all-measured-method hindsight separate.",
+  "actual_collection": {
+    "decoder_batch_nfe": 624,
+    "decoder_sample_nfe": 4992,
+    "decoder_linear_mac": 342532030464,
+    "clip_batches": 1,
+    "encoder_batches": 1,
+    "unselected_work_refunded": false
+  },
+  "not_demonstrated": [
+    "iid population generalization",
+    "online adaptive owner execution",
+    "newly trained backbone",
+    "full-media semantic quality",
+    "global NDU optimality",
+    "wallclock speedup"
+  ],
+  "failure_rule": "One create-only attempt per phase. Preserve partial logs and outputs; no retry, parameter, policy or tolerance change."
+}
