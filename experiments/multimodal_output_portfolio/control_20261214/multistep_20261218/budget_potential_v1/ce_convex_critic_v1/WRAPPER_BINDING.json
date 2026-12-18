@@ -1,0 +1,45 @@
+{
+  "schema": "convex-critic-once-wrapper-binding-v2",
+  "status": "Formatted and AST checked; not executed. Root must publish/freeze before dispatch.",
+  "wrapper": {
+    "path": "RUN_ONCE.py",
+    "git_blob": "c3ac9bf4c63226e432f33aa1089c22b4c02d7449",
+    "sha256": "796743f37ac20c799e2fcb08c183edbab33022fb1ed7605409bd128a8dfbdfeb",
+    "bytes": 8142
+  },
+  "scientific_protocol": {
+    "path": "PROTOCOL.json",
+    "git_blob": "ef542d424160ce868f65c85673e76d5d9576dfb5",
+    "sha256": "73a547868ab00cb90ae4309c3fedfe05248fc506e9369dc6c90c7dedac6c4881"
+  },
+  "formatting_receipt_git_blob": "db2f8564c918d04072d71b8fb8f6ef3dc3c317c8",
+  "source_commit": "Required immutable 40-hex root scientific commit in the frozen request --source-commit",
+  "python_executable": "/usr/bin/python3.13",
+  "python_version": "3.13.18",
+  "package_contract": "mpmath1.3.0 and NumPy2.x release float64/lstsq/solve; actual versions and loaded binaries/BLAS persisted before fit",
+  "command_template": [
+    "/usr/bin/python3.13",
+    "-B",
+    "RUN_ONCE.py",
+    "--source-commit",
+    "<root-scientific-commit>"
+  ],
+  "limits": {
+    "wall_seconds": 90,
+    "cpu_seconds": 60,
+    "address_space_bytes": 536870912,
+    "blas_threads": 1
+  },
+  "source_before_after": true,
+  "inherited_limits_may_only_tighten": true,
+  "final_complete_gate": "After artifact hashes/accounting: prior scientific success AND no fatal AND unchanged source AND exit0 AND no timeout AND final wall<=90",
+  "fixed_namespaces": [
+    "execution_v1",
+    "results_v1"
+  ],
+  "create_only": true,
+  "scientific_dispatches": 0,
+  "execution_namespace_exists_at_static_check": false,
+  "results_namespace_exists_at_static_check": false,
+  "preservation": "CLAIM, binding, START, DISPATCH, raw stdout/stderr, complete cases/trace or partial failures, END and artifact identities."
+}
