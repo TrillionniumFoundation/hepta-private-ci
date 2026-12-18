@@ -1,0 +1,36 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "import hashlib,json,os,sys,time\nfrom pathlib import Path\nstart=time.monotonic()\nroot=Path(\"/Users/qianqi/HeptaRuntimeTasks/ndu-teacher-joint-subtree-tightening-20261217-v5\")\nexpected={\"stage_sources.py\",\"incoming/manifest.json\",\"incoming/bundle_01.json\",\"incoming/bundle_02.json\",\"incoming/bundle_03.json\",\"incoming/bundle_04.json\"}\nraw=sys.stdin.buffer.read(262145)\nif len(raw)>262144: raise ValueError(\"bounded incoming JSON\")\ndata=json.loads(raw)\nif sys.platform!=\"darwin\" or sys.version_info[:3]!=(3,9,6) or sys.flags.isolated!=1: raise ValueError(\"Mac interpreter\")\nif {x[\"relative_path\"] for x in data[\"files\"]}!=expected or len(data[\"files\"])!=6: raise ValueError(\"six exact bootstrap files\")\nvalues={}\nfor item in data[\"files\"]:\n    value=item[\"content\"].encode(\"utf-8\")\n    digest=hashlib.sha256(value).hexdigest()\n    oid=hashlib.sha1(b\"blob \"+str(len(value)).encode()+b\"\\0\"+value).hexdigest()\n    if not len(value)==item[\"bytes\"]<=65536 or digest!=item[\"sha256\"] or oid!=item[\"git_blob\"]: raise ValueError(\"pinned input\")\n    values[item[\"relative_path\"]]=value\nif root.parent!=root.parent.resolve(strict=True) or root.exists() or root.is_symlink(): raise ValueError(\"fresh canonical task\")\nroot.mkdir(mode=0o700)\n(root/\"incoming\").mkdir(mode=0o700)\nfor name,value in values.items():\n    if time.monotonic()-start>10: raise TimeoutError(\"bootstrap duration\")\n    with (root/name).open(\"xb\") as f: f.write(value);f.flush();os.fsync(f.fileno())\nfor name,value in values.items():\n    if (root/name).read_bytes()!=value: raise ValueError(\"publication mismatch\")\nprint(json.dumps({\"complete\":True,\"files\":len(values),\"bytes\":sum(map(len,values.values())),\"elapsed_seconds\":time.monotonic()-start,\"scientific_modules_imported\":False}),flush=True)\n"
+    ],
+    "created_unix_ms": 1797568962064,
+    "cwd": null,
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "mac",
+    "id": "1a287759e10-774e-43b7",
+    "idempotency_key": "ndu-teacher-joint-subtree-materialize-20261217-v5",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a287759e10-774e-43b7",
+    "request_digest": "865c2195ea721adb3f9c610c7b8c1556ca6ee6f7b363d2f9540c0bb1da8d1dfc",
+    "request_fingerprint": 9681650226706914011,
+    "ssh_target": "hepta-mac-local",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a287759e10-774e-43b7"
+  },
+  "launch": {
+    "backend": "detached",
+    "launcher_pid": 17215,
+    "ok": true,
+    "systemd_error": "systemd user units unavailable on this platform",
+    "unit": "hepta-runtime-job-1a287759e10-774e-43b7"
+  },
+  "local_record_pending": false,
+  "reused": false
+}
