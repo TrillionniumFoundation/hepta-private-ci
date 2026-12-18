@@ -7,6 +7,10 @@ load("//bazel/rules:crate_aliases.bzl", "crate_aliases")
 codex_rust_crate(
     name = "hepta-supervisor",
     binary_library_targets = {
+        "hepta-authority-signer": ":hepta-supervisor-production-authority-lib",
+        "hepta-final-use-approver": ":hepta-supervisor-production-authority-lib",
+        "hepta-final-use-revocation-signer": ":hepta-supervisor-production-authority-lib",
+        "hepta-final-use-signer": ":hepta-supervisor-production-authority-lib",
         "hepta-supervisor-production-caller": ":hepta-supervisor-production-authority-lib",
     },
     binary_rustc_flags_extra = {
@@ -41,6 +45,14 @@ codex_rust_crate(
     integration_test_timeout_overrides = {
         "hepta-supervisor-paired_process_product-test": "long",
         "hepta-supervisor-supervisor_hol_qualification-test": "long",
+    },
+    opt_in_binary_features = {
+        "production-authority": [
+            "hepta-authority-signer",
+            "hepta-final-use-approver",
+            "hepta-final-use-revocation-signer",
+            "hepta-final-use-signer",
+        ],
     },
     test_data_extra = glob(["fixtures/robrix-control-v2/**"]),
     unit_test_features = ["qualification"],

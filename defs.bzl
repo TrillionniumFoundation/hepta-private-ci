@@ -192,6 +192,7 @@ def codex_rust_crate(
         compile_data = [],
         binary_compile_data_extra = {},
         binary_library_targets = {},
+        opt_in_binary_features = {},
         lib_data_extra = [],
         rustc_flags_extra = [],
         binary_rustc_flags_extra = {},
@@ -252,6 +253,10 @@ def codex_rust_crate(
         binary_library_targets: Explicit own-library variant per binary name.
             Replaces only this crate's library dependency for that binary; all
             build-script and other dependency edges retain their normal targets.
+        opt_in_binary_features: Feature names mapped to opt-in binary names.
+            Each binary must name its explicit feature-enabled own-library
+            variant in binary_library_targets. Its binary and outer unit test
+            are manual, and default integration test runfiles omit it.
         lib_data_extra: Extra runtime data for the library target.
         binary_rustc_flags_extra: Mapping from binary names to extra rustc
             flags for those binary targets.
@@ -351,6 +356,15 @@ def codex_rust_crate(
     for binary in binary_library_targets:
         if binary not in binaries:
             fail("binary_library_targets names an unknown binary: {}".format(binary))
+
+    opt_in_features_by_binary = {}
+    for feature, feature_binaries in opt_in_binary_features.items():
+        for binary in feature_binaries:
+            if binary not in binaries:
+                fail("opt_in_binary_features names an unknown binary: {}".format(binary))
+            if binary not in binary_library_targets:
+                fail("opt-in binary requires an explicit feature library: {}".format(binary))
+            opt_in_features_by_binary[binary] = opt_in_features_by_binary.get(binary, []) + [feature]
 
     maybe_deps = []
 
@@ -466,15 +480,22 @@ def codex_rust_crate(
     cargo_env_runfiles = {}
     for binary, main in binaries.items():
         binary_library = binary_library_targets.get(binary, name)
+        opt_in_features = opt_in_features_by_binary.get(binary, [])
+        binary_kwargs = {}
+        if opt_in_features:
+            binary_kwargs["crate_features"] = crate_features + opt_in_features
+            binary_kwargs["tags"] = ["manual"]
         binary_maybe_deps = [
             binary_library if dependency == name else dependency
             for dependency in maybe_deps
         ]
 
-        #binary = binary.replace("-", "_")
-        sanitized_binaries.append(binary)
-        cargo_env_runfiles[":" + binary] = "CARGO_BIN_EXE_" + binary
-        cargo_env["CARGO_BIN_EXE_" + binary] = "$(rlocationpath :%s)" % binary
+        # Opt-in tools remain directly buildable without becoming implicit
+        # dependencies of every ordinary integration test.
+        if not opt_in_features:
+            sanitized_binaries.append(binary)
+            cargo_env_runfiles[":" + binary] = "CARGO_BIN_EXE_" + binary
+            cargo_env["CARGO_BIN_EXE_" + binary] = "$(rlocationpath :%s)" % binary
         rust_binary(
             name = binary,
             crate_name = binary.replace("-", "_"),
@@ -495,6 +516,7 @@ def codex_rust_crate(
             srcs = native.glob(["src/**/*.rs"]),
             stamp = 1,
             visibility = ["//visibility:public"],
+            **binary_kwargs
         )
 
         binary_unit_test_name = binary + "-bin-unit-tests"
@@ -506,7 +528,7 @@ def codex_rust_crate(
         rust_test(
             name = binary_unit_test_binary,
             crate = ":" + binary,
-            crate_features = crate_features,
+            crate_features = crate_features + opt_in_features,
             aliases = crate_aliases(crate_data, RESOLVED_PLATFORMS, normal_dev = True),
             deps = all_crate_deps(normal_dev = True),
             rustc_flags = rustc_flags_extra + WINDOWS_RUSTC_LINK_FLAGS + [
@@ -534,7 +556,7 @@ def codex_rust_crate(
             test_bin = ":" + binary_unit_test_binary,
             workspace_root_marker = "//codex-rs/utils/cargo-bin:repo_root.marker",
             target_compatible_with = binary_test_target_compatible_with,
-            tags = test_tags,
+            tags = test_tags + (["manual"] if opt_in_features else []),
             **binary_unit_test_kwargs
         )
 
