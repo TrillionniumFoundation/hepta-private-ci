@@ -1,0 +1,200 @@
+{
+  "arms": [
+    "parent",
+    "robust_f32",
+    "raw_autograd_f32",
+    "reachable_repair_f32"
+  ],
+  "arms_prepared_sha256": "7e1919946c3a269979bbc2c853b2af724005991686524a6646992b4f8426229a",
+  "checkpoint_pins": {
+    "parent": {
+      "bytes": 17592,
+      "canonical_sha256": "04a74489f2c19471905332fbf2a5d11b53a6968d17acc2417c7d0e8b035f6d82",
+      "execution": "unchanged original FP64 Actor",
+      "path": "inputs/models/parent.safetensors",
+      "sha256": "f4ffb8bb33d261299accdef21610ab4b09f7e090848664e719a0dc91cad83bfa",
+      "storage": "F32",
+      "tensors": 4,
+      "words": 4324
+    },
+    "raw_autograd_f32": {
+      "bytes": 17592,
+      "canonical_sha256": "cda12004a63b6544e678310f6ec3b23599ba314dc202b432b739c45fbdf6b4d4",
+      "execution": "unchanged original FP64 Actor",
+      "path": "inputs/models/raw_autograd_f32.safetensors",
+      "sha256": "837d63fa39cc60091779e6bfc794b274bbc676df0e9cf8e1ac29958fa655ff25",
+      "storage": "F32",
+      "tensors": 4,
+      "words": 4324
+    },
+    "reachable_repair_f32": {
+      "bytes": 17592,
+      "canonical_sha256": "161a333c09f8ddf0f72f0c5a601a3f4d61e0264175d0383a8d3cf103d25804c7",
+      "execution": "unchanged original FP64 Actor",
+      "path": "inputs/models/reachable_repair_f32.safetensors",
+      "sha256": "932b1783c795956621097a09a788be905522062d5b2371586381810e034eeac2",
+      "storage": "F32",
+      "tensors": 4,
+      "words": 4324
+    },
+    "robust_f32": {
+      "bytes": 17592,
+      "canonical_sha256": "cee403f97cee1b79a661a1dd86e44d52b3e6ee6c77a297c718730e7603f27abc",
+      "execution": "unchanged original FP64 Actor",
+      "path": "inputs/models/robust_f32.safetensors",
+      "sha256": "4fb6dc02dfd1ed5f6c7622efbe61d0d7650dd195fa3d0a356a12c482eb14e429",
+      "storage": "F32",
+      "tensors": 4,
+      "words": 4324
+    }
+  },
+  "comparison_limits": [
+    "BP only saw old33; repair saw161, so no matched-data edit-versus-training causal conclusion.",
+    "A3 and B3 identical bytes are one arm, not two independent successes.",
+    "Root-floor observations do not confer confidence, admission, all-state safety, native F32 arithmetic or deployment.",
+    "New batch is never used to select/edit/retrain current candidates or revise limits."
+  ],
+  "cost_accounting": "All imports/identity/one entropy+proposals/graphs/four complete original Actor passes/eight exact values/world archives counted. Zero solver/BP/weight edits.",
+  "created_utc": "2026-12-18T02:28:21.022439+00:00",
+  "data_free_qualification_sha256": "09aafcb5405393a49ebe0b64907351437885320909e4761e19096a3bcd3e30eb",
+  "declaration_pins": {
+    "ALPHA_LEDGER_AUDIT.json": "4b389ec231b6264c4b7bbc9e64e126d4db9acdfd19015ca05bf30bd6b3ac0bc9",
+    "ARMS_PREPARED.json": "7e1919946c3a269979bbc2c853b2af724005991686524a6646992b4f8426229a",
+    "DESIGN_REVIEW_ZH.md": "742f98af4fdfb68fab75fe051629127843a20fb9a0b8d71aca80ff1e7202fa1a",
+    "INPUT_MANIFEST.json": "fb92528fe27ec8c0ef0c050f82f3dfbf0d4e5e74ac298479402936963389e876",
+    "INPUT_PREPARATION.private.json": "b55c3d0ded0ccf438b9c4bb299db58e054108a52a30fc7584a36e7a0872b6690",
+    "NUMERIC_PROFILE_FROZEN.json": "34ba5e8dc1007aeb594f550a43580884b11df64c88a05e8d717f104c60ef8a26",
+    "PAYLOAD_SIZE_ESTIMATE.json": "0adf10119ba1405b1f76dc4a246d38e03e0e81d25704ce39217a190a0bc0b98c",
+    "QUALIFICATION.json": "09aafcb5405393a49ebe0b64907351437885320909e4761e19096a3bcd3e30eb",
+    "README.md": "8aea6cabcfb8cba18a6a53eea2eb6c5e73ae668446a715fffac9f454e2bd67f0",
+    "provenance/FRESH_CHALLENGE_RESOURCE_DECISION.json": "9c4bfdec2fc1773f61ee26032f22182a3aecd1076c9607dbed3818bf24bbea3c",
+    "transport/UNEXECUTED_KAGGLE_PLAN.json": "e09db9be2b500bb7f8fe69d9ee5db2f00a76d4db70c439f1e9e89c154ba0c35a",
+    "transport/challenge128.inputs.private.tar.xz": "e3fb407c0d7052e9c7c8913b9bcbdc7e866aded53efd0719f3f96fea7617835c"
+  },
+  "design_exposure": {
+    "parent": "Inherited original checkpoint; this stage performs no fit.",
+    "raw_autograd_f32": "Original shared parent/body intervention plus 196-head BP on old33 only; fixed final step; prior complete F32 cast.",
+    "reachable_repair_f32": "Additional exposed161 repair: old33 plus the previous prospective128; unique A3/B3 bytes.",
+    "robust_f32": "Original shared parent plus robust margin repair on old33 only."
+  },
+  "evaluation": {
+    "actor": "Unchanged original full Actor, all4 F32 tensors loaded into FP64 arithmetic, legal first-index argmax.",
+    "graph": "Complete legal T6 DAG, original binary64 reward/fee/probability words, exact rational row normalization and Bellman values.",
+    "laws": [
+      "independent",
+      "learned"
+    ],
+    "metrics": "IID/OOD/all root absolute means; all-arm minus-parent and repair-minus-P/R/BP paired mean,variance,descriptive-SE,sign counts,worst differences; exact repair minus max(P,R) root floor; full state harms; uniformly weighted per-world Belief Brier/logloss.",
+    "no_cached_Actor": "All four forward passes computed in same actually observed local profile.",
+    "physical_template": "Identical nonnetwork physics/tables/confusion for all arms."
+  },
+  "execution": "One local CPU fallback: complete Colab input already exceeds source cap; Kaggle supports private inputs but original controller prelaunch read was unreachable. This challenge has zero cloud plan/execute calls. Prior Colab80 is separate.",
+  "failure_and_reentry": {
+    "claim": "Original fixed root plus create-only supervisor intent and science claim; no resume/retry.",
+    "cross_host": "No cloud/local duplication; root controller owns original request and reconciles unknown execution.",
+    "entropy": "Durable intent before the sole system random call, durable tape before proposals; missing tape after intent never permits redraw.",
+    "failure": "Any identity, graph, finite, support or budget error aborts, preserving all partial/exposed data; no skipped/replaced world.",
+    "partial": "Only all128 completed is a complete panel; incomplete outcomes never promoted to success.",
+    "resource_measurement": "100ms process-group sampling plus cooperative checks; cleanup latency reported, sampled RSS is not an instantaneous formal bound."
+  },
+  "fixed_output_relative": "run",
+  "fixed_root": "/tmp/hepta-challenge128-frozen-endpoint-2a7-v1",
+  "fresh_actor_calls_at_freeze": 0,
+  "fresh_entropy_generated_at_freeze": false,
+  "fresh_worlds_generated_at_freeze": 0,
+  "input_manifest_sha256": "fb92528fe27ec8c0ef0c050f82f3dfbf0d4e5e74ac298479402936963389e876",
+  "limits": {
+    "actor_calls": 400000,
+    "all_world_archives_bytes": 134217728,
+    "external_wall_seconds": 300,
+    "minimum_free_bytes": 536870912,
+    "minimum_remaining_free_bytes": 536870912,
+    "per_world_archive_bytes": 31457280,
+    "process_group_cpu_seconds": 300,
+    "rss_bytes": 1610612736,
+    "science_wall_seconds": 300,
+    "states_per_world": 25000,
+    "total_states": 100000,
+    "value_passes": 1024,
+    "value_state_updates": 800000
+  },
+  "namespace": "wsp2a7_fit53_fixedendpoint_challenge128_20261217",
+  "numeric_profile_sha256": "34ba5e8dc1007aeb594f550a43580884b11df64c88a05e8d717f104c60ef8a26",
+  "pairwise_comparisons": [
+    [
+      "reachable_repair_f32",
+      "parent"
+    ],
+    [
+      "reachable_repair_f32",
+      "robust_f32"
+    ],
+    [
+      "reachable_repair_f32",
+      "raw_autograd_f32"
+    ]
+  ],
+  "request_id": "wsp2a7-fit53-frozen-endpoint-challenge128-20261217-v1",
+  "sampling": {
+    "all_worlds_saved_before_Actor": true,
+    "distribution": "Original generator family conditional on nonmembership in the complete known historical set.",
+    "domain_order": [
+      "iid",
+      "ood"
+    ],
+    "entropy_bytes": 131072,
+    "entropy_calls": 1,
+    "exhaustion": "Abort incomplete; no expanded tape, redraw or replacement after outcomes.",
+    "historical_rejection": "Only immutable full3696 set, determined before any model outcome; every proposal logged.",
+    "historical_signatures": 3696,
+    "n_iid": 64,
+    "n_ood": 64,
+    "new_duplicates": "Retained and counted as paired slots, never added to rejection set.",
+    "proposal_slots_per_domain": 4096,
+    "randomness_assumption": "System random tape blocks are independent uniform128; hashing proves identity only.",
+    "representation": "complete canonical semantic strings; full SHA256 binary bijection checked",
+    "seed_bits": 128,
+    "seed_byte_order": "big",
+    "source": "Pinned original single-proposal AST, six unchanged categorical choices.",
+    "unknown_external_history_not_verified": true
+  },
+  "schema": "fixed-endpoint-prospective-challenge128-protocol-v1",
+  "source_pins": {
+    "source/freeze_protocol.py": "9567add7618e98c5a5e5ede17b655b444d6e08ada15329014bec3b0001494cc0",
+    "source/numeric_profile.py": "481b4533fdc0f77d3cc530aae0a3bcecaf2a4927a00d0afa03e781ef9e2d2571",
+    "source/prepare_metadata.py": "26006195c7b2aee807e907b6a8eeab418c279215725747b070c499af28d4c26d",
+    "source/proposal_adapter.py": "9c6807dc307a3ee6da0acff547fccfef89068473cd0a0add02d88b78f92768a1",
+    "source/qualify_synthetic.py": "f404502fbca0789b6711126e737845d8bdc018a79f9f1381926d12b2696c94f4",
+    "source/run_fresh128.py": "1eb5593643a9f11d81549166b84c83312250d3781a0704731ed987d3614fc72a",
+    "source/stats_descriptive.py": "20e023c8ff0ff26d3c6192abc46f4368bd7b00f074855614a7dcf205974ccb86",
+    "source/supervise_local.py": "783a897c84f9db77516fd230a8868ab77dd4ce722a0f68bf01b5a033ace3d463",
+    "source/tensor_io.py": "7c56040ade3c9ecff9e5b6163bb9ed0097373672af58e55284252f7aaee2c9d3",
+    "support/SUPPORT_AND_SAMPLING_NOTE_ZH.md": "252650284e4c2004d94da7723ab52e9963ab3806a8c77b3f3d0face45747698b",
+    "support/VERIFICATION.json": "bd2ad0a8a62b3c2b6b2ab320b1b436db9693b8573a08e8059ef940d9e5885a99",
+    "support/derive_support.py": "a99765fd3bd835634be0bb3bd6333980203619b038d08969f8d1683235defe57",
+    "transport/safe_unpack_private_input.py": "bd5b9d4c58c4cf26daf268c8720e45becc7b99a86555ac4e304c399039ec6092"
+  },
+  "statistical_status": {
+    "candidate_selection": false,
+    "confidence_intervals_or_coverage_claim": false,
+    "larger_family_remaining_not_verified": true,
+    "native_admission_or_deployment": false,
+    "new_alpha_allocated": "0",
+    "prior_family_allocated_and_executed": "1/32",
+    "prospective_exploratory": true,
+    "statistical_tests": false
+  },
+  "status": "FROZEN_BEFORE_ENTROPY",
+  "support_radius": {
+    "iid": "3553621580972037/1407374883553280",
+    "ood": "4292493394837509/1407374883553280"
+  },
+  "thread_keys": [
+    "OPENBLAS_NUM_THREADS",
+    "OMP_NUM_THREADS",
+    "MKL_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS",
+    "VECLIB_MAXIMUM_THREADS",
+    "BLIS_NUM_THREADS"
+  ]
+}
