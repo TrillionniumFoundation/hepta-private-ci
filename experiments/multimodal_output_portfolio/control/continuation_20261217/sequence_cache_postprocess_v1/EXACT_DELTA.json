@@ -1,0 +1,225 @@
+{
+  "schema": "hepta.sequence-cache.postprocess.exact-text-delta.v1",
+  "not_executed": true,
+  "old_helper": {
+    "git_blob": "3bd0360699a07c6ea5667884767f73c92bc145bc",
+    "sha256": "caf486296479ea1b373c38f72f4566966d1c2c3235572915c518e68db7bef60f"
+  },
+  "new_helper": {
+    "name": "run_sequence_cache_postprocess.py",
+    "git_blob": "d53c53977ac43e29c186f430d57188a40367cabd",
+    "bytes": 29471,
+    "sha256": "0c9fe008b213abf6c117d1c80d1b507058621dd6dade2e251e40108c42306c8f",
+    "lines": 400
+  },
+  "helper_replacements": [
+    {
+      "index": 0,
+      "offset": 23,
+      "before": "\"\"\"Fixed-source codex build -> two cache crates -> scoped fix -> format.\"\"\"",
+      "after": "\"\"\"Pinned prior 236-test evidence -> independent cache fix -> format; no test rerun.\"\"\""
+    },
+    {
+      "index": 1,
+      "offset": 433,
+      "before": "GATE = \"experiments/multimodal_output_portfolio/control/continuation_20261217/sequence_cache_actions_v3\"",
+      "after": "GATE = \"experiments/multimodal_output_portfolio/control/continuation_20261217/sequence_cache_postprocess_v1\""
+    },
+    {
+      "index": 2,
+      "offset": 542,
+      "before": "WORKFLOW = \".github/workflows/ndu-sequence-cache-engineering-v3.yml\"",
+      "after": "WORKFLOW = \".github/workflows/ndu-sequence-cache-postprocess-v1.yml\""
+    },
+    {
+      "index": 3,
+      "offset": 611,
+      "before": "LIMITS = {\"command_deadline\": 4500, \"build_codex\": 1800, \"test\": 1800, \"fix\": 600, \"fmt\": 120, \"short\": 30, \"cleanup\": 2, \"final_capture\": 90}",
+      "after": "LIMITS = {\"command_deadline\": 2040, \"fix\": 1800, \"fmt\": 120, \"short\": 30, \"cleanup\": 2, \"final_capture\": 90}\nPRIOR_EVENT = \"7c6aef7e557b5397e68ec01f46d9dca82f81df26\"\nPRIOR_RUN = \"50373299389\"\nPRIOR_PINS = {\n    \"receipt.json\": {\n        \"bytes\": 136859,\n        \"sha256\": \"847f8818b28f8b705c7e4d78530b9922f29c55f4ec40622f36240ab699df566b\",\n        \"git_blob\": \"5f5816317479a5790edce81968742b4d71680541\"\n    },\n    \"junit.xml\": {\n        \"bytes\": 49791,\n        \"sha256\": \"a7c99f9dd9389bff47840cae681ee59e8652c0d2a2f9ef495b1111436896403f\",\n        \"git_blob\": \"541febc273bcd57536857126bd2f26286b98537a\"\n    },\n    \"workflow_context.json\": {\n        \"bytes\": 208,\n        \"sha256\": \"d81feeeab7bf1f485b7b8d39553dccd0e5ed8c2e9352fe8424d4055e904ee92d\",\n        \"git_blob\": \"52aeec820dbb20942ebe897c2a5f872dc29783dd\"\n    },\n    \"RUN_ACTIONS.original.json\": {\n        \"bytes\": 10064,\n        \"sha256\": \"498c452bb27c7fe02821b70beb548099a217f071668f29b422c1a2c55e31b2a5\",\n        \"git_blob\": \"fce02f064d67d083cd3488a2fe72d0ff9c56935e\"\n    }\n}"
+    },
+    {
+      "index": 4,
+      "offset": 4190,
+      "before": "def binary_identity(path, cutoff):\n    need(path.is_file() and not path.is_symlink() and os.access(path, os.X_OK), \"actual regular executable codex binary\")\n    before = path.stat()\n    sha256 = hashlib.sha256()\n    blob = hashlib.sha1(b\"blob \" + str(before.st_size).encode() + b\"\\0\")\n    size = 0\n    with path.open(\"rb\") as stream:\n        while block := stream.read(256 * 1024):\n            need(time.monotonic() < cutoff, \"binary identity observation deadline\")\n            size += len(block); sha256.update(block); blob.update(block)\n    after = path.stat()\n    need(size == before.st_size and (before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns)\n         == (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns), \"binary unchanged during full-byte identity read\")\n    return {\"bytes\": size, \"sha256\": sha256.hexdigest(), \"git_blob\": blob.hexdigest()}\n",
+      "after": ""
+    },
+    {
+      "index": 5,
+      "offset": 5181,
+      "before": "for name in (\"logs\", \"source\", \"engineering\", \"stages\", \"work\", \"work/target\", \"work/cargo_home\"):",
+      "after": "for name in (\"logs\", \"source\", \"engineering\", \"stages\", \"prior\", \"work\", \"work/target\", \"work/cargo_home\"):"
+    },
+    {
+      "index": 6,
+      "offset": 5397,
+      "before": "    report = {\"schema\": \"hepta.sequence-cache.actions.v3\", \"source_commit\": SOURCE, \"source_tree\": TREE, \"format_base\": BASE,\n              \"codex_build_passed\": False, \"codex_binary_unchanged\": False, \"tests_passed\": False, \"test_source_unchanged\": False, \"fix_exit_zero\": False, \"fmt_exit_zero\": False,\n              \"gate_passed\": False, \"production_authority\": False, \"postprocessed_content_tested\": False, \"junit_original_complete\": False,\n              \"phases\": {n: {\"state\": \"not_started\", \"exit_code\": None} for n in (\"build_codex\", \"just_test\", \"just_fix\", \"just_fmt\")},\n              \"snapshots\": {}, \"commands\": [], \"limits\": LIMITS, \"gate_command_replays\": 0, \"scientific_trial\": False,\n              \"physical_memory_or_aggregate_cpu_limit_claimed\": False, \"nextest_policy\": \"unchanged repository local profile\"}\n",
+      "after": "    report = {\"schema\": \"hepta.sequence-cache.postprocess.v1\", \"source_commit\": SOURCE, \"source_tree\": TREE, \"format_base\": BASE,\n              \"prior_tests_verified\": False, \"tests_executed_this_gate\": False, \"cli_build_executed_this_gate\": False,\n              \"fix_exit_zero\": False, \"fmt_exit_zero\": False, \"gate_passed\": False, \"production_authority\": False,\n              \"postprocessed_content_tested\": False, \"semantic_equivalence_established\": False,\n              \"gate_scope\": \"prior fixed-source test evidence and new fix/fmt process outcomes; changed output remains untested\",\n              \"phases\": {n: {\"state\": \"not_started\", \"exit_code\": None} for n in (\"just_fix\", \"just_fmt\")},\n              \"snapshots\": {}, \"commands\": [], \"limits\": LIMITS, \"gate_command_replays\": 0, \"scientific_trial\": False,\n              \"physical_memory_or_aggregate_cpu_limit_claimed\": False, \"retest_required_if_semantics_change\": True}\n"
+    },
+    {
+      "index": 7,
+      "offset": 13434,
+      "before": "    def retain_junit_original():\n        path = source / \"codex-rs/target/nextest/local/junit.xml\"\n        report[\"junit_original_origin\"] = str(path)\n        if path.is_file() and not report.get(\"junit_copy_attempted\"):\n            need(not path.is_symlink(), \"regular original JUnit\")\n            report[\"junit_copy_attempted\"] = True\n            target = out / \"junit.xml\"\n            temporary = out / \"junit.xml.preparing\"\n            shutil.copyfile(path, temporary)\n            observed = identity_file(path)\n            need(identity_file(temporary) == observed, \"exact complete original JUnit copy\")\n            os.replace(temporary, target)\n            report[\"junit_original\"] = observed\n            report[\"junit_original_complete\"] = True\n        return path\n\n    def retain_junit():\n        path = retain_junit_original()\n        need((out / \"junit.xml\").is_file() and (out / \"junit.xml\").stat().st_size <= 8 * 1024**2, \"complete bounded original JUnit\")\n        raw = (out / \"junit.xml\").read_bytes()\n        cases = list(ET.fromstring(raw).iter(\"testcase\"))\n        selected = {}\n        for name in REQUIRED_TESTS:\n            matches = [c for c in cases if c.get(\"name\", \"\").split(\"::\")[-1] == name.split(\"::\")[-1]]\n            need(len(matches) == 1 and not any(matches[0].find(tag) is not None for tag in (\"failure\", \"error\", \"skipped\")), \"required test \" + name)\n            selected[name] = {\"attributes\": dict(matches[0].attrib), \"child_tags\": [node.tag for node in matches[0]]}\n        report[\"junit\"] = {**identity(raw), \"origin\": str(path), \"observed_testcases\": len(cases), \"required_tests\": selected,\n                           \"repository_retry_policy_unchanged\": True, \"match_rule\": \"unique required leaf; original name and classname retained\"}\n        return True\n",
+      "after": "    def verify_prior_test_evidence():\n        need(cfg[\"prior_evidence\"] == PRIOR_PINS, \"four immutable prior original evidence identities\")\n        original = {}\n        for name, pin in PRIOR_PINS.items():\n            path = engineering / GATE / \"prior\" / name\n            need(path.is_file() and not path.is_symlink() and path.stat().st_size == pin[\"bytes\"], \"prior evidence file \" + name)\n            data = path.read_bytes()\n            need(identity(data) == pin, \"complete prior evidence bytes \" + name)\n            save(\"prior/\" + name, data)\n            original[name] = data\n        prior = json.loads(original[\"receipt.json\"])\n        prior_cfg = json.loads(original[\"RUN_ACTIONS.original.json\"])\n        context = json.loads(original[\"workflow_context.json\"])\n        need(context == {\"sha\": PRIOR_EVENT, \"run_id\": PRIOR_RUN, \"run_attempt\": \"1\", \"source_commit\": SOURCE, \"format_base\": BASE}, \"exact prior event/run/source\")\n        need(prior[\"engineering_event_sha\"] == PRIOR_EVENT and (prior[\"source_commit\"], prior[\"source_tree\"], prior[\"format_base\"]) == (SOURCE, TREE, BASE), \"prior actual source identity\")\n        need(prior[\"schema\"] == \"hepta.sequence-cache.actions.v3\" and prior_cfg[\"schema\"] == \"hepta.sequence-cache.actions.run.v3\", \"original V3 schemas\")\n        need((prior_cfg[\"source_commit\"], prior_cfg[\"source_tree\"], prior_cfg[\"base_commit\"]) == (SOURCE, TREE, BASE), \"prior declared source identity\")\n        need(all(prior_cfg[k] == cfg[k] for k in (\"pins\", \"changed_rust\", \"packages\", \"required_tests\")), \"same complete source pins and package/test scope\")\n        actual_pins = [{k: p[k] for k in (\"path\", \"bytes\", \"sha256\", \"git_blob\")} for p in prior[\"verified_pins\"] if p[\"scope\"] == \"source\"]\n        need(actual_pins == cfg[\"pins\"], \"prior actual 34 source identities\")\n        need(prior[\"tests_passed\"] is True and prior[\"test_source_unchanged\"] is True and prior[\"junit_original_complete\"] is True, \"actual prior test success with unchanged source\")\n        test, fix = prior[\"phases\"][\"just_test\"], prior[\"phases\"][\"just_fix\"]\n        need(test[\"argv\"][1:] == [\"test\", \"--locked\", \"-p\", PACKAGES[0], \"-p\", PACKAGES[1]]\n             and test[\"exit_code\"] == 0 and test[\"state\"] == \"completed\" and test[\"group_absent\"] is True and not test.get(\"timed_out\"), \"prior whole-crate command succeeded\")\n        need(prior[\"gate_passed\"] is False and fix[\"state\"] == \"timed_out\" and fix[\"group_absent\"] is True\n             and fix[\"timeout_seconds\"] == 600 and prior[\"phases\"][\"just_fmt\"][\"state\"] == \"not_started\", \"preserved failed V3 fix-timeout history\")\n        for stage in (\"before_test\", \"after_test\", \"final\"):\n            snap = prior[\"snapshots\"][stage]\n            need(snap[\"worktree_clean\"] and snap[\"pinned_bytes_unchanged\"] and not snap[\"tracked_changed\"] and not snap[\"untracked\"], \"prior clean \" + stage)\n            for pin in cfg[\"pins\"]:\n                expected = {k: pin[k] for k in (\"bytes\", \"sha256\", \"git_blob\")}\n                need(snap[\"files\"][pin[\"path\"]][\"before\"] == expected == snap[\"files\"][pin[\"path\"]][\"after\"], \"prior source bytes \" + stage + \" \" + pin[\"path\"])\n        junit_raw = original[\"junit.xml\"]\n        need(prior[\"junit_original\"] == identity(junit_raw), \"receipt binds exact prior JUnit\")\n        cases = list(ET.fromstring(junit_raw).iter(\"testcase\"))\n        need(len(cases) == 236 and all(not any(c.find(t) is not None for t in (\"failure\", \"error\", \"skipped\")) for c in cases), \"all 236 prior cases passed without skip\")\n        selected = {}\n        for name in REQUIRED_TESTS:\n            matches = [c for c in cases if c.get(\"name\", \"\").split(\"::\")[-1] == name.split(\"::\")[-1]]\n            need(len(matches) == 1, \"unique prior required test \" + name)\n            selected[name] = {\"attributes\": dict(matches[0].attrib), \"child_tags\": [node.tag for node in matches[0]]}\n        report[\"prior_evidence\"] = PRIOR_PINS\n        report[\"prior_test_evidence\"] = {\"run_id\": PRIOR_RUN, \"run_attempt\": \"1\", \"event_sha\": PRIOR_EVENT,\n            \"observed_testcases\": len(cases), \"required_tests\": selected, \"original_fix_state\": fix[\"state\"],\n            \"original_gate_passed\": False, \"scope\": \"source bytes before new postprocessing; normal platform provenance supplied by ROOT\"}\n        report[\"prior_tests_verified\"] = True\n"
+    },
+    {
+      "index": 8,
+      "offset": 18119,
+      "before": "need(cfg[\"schema\"] == \"hepta.sequence-cache.actions.run.v3\"",
+      "after": "need(cfg[\"schema\"] == \"hepta.sequence-cache.postprocess.run.v1\""
+    },
+    {
+      "index": 9,
+      "offset": 18901,
+      "before": "{GATE + \"/run_sequence_cache_ci.py\", WORKFLOW}",
+      "after": "{GATE + \"/run_sequence_cache_postprocess.py\", WORKFLOW}"
+    },
+    {
+      "index": 10,
+      "offset": 19749,
+      "before": "need(Path(__file__).resolve() == engineering / GATE / \"run_sequence_cache_ci.py\", \"actual helper identity\")",
+      "after": "need(Path(__file__).resolve() == engineering / GATE / \"run_sequence_cache_postprocess.py\", \"actual helper identity\")"
+    },
+    {
+      "index": 11,
+      "offset": 21703,
+      "before": "\"short exclusive private test temporary root\"",
+      "after": "\"short exclusive private temporary root\""
+    },
+    {
+      "index": 12,
+      "offset": 21926,
+      "before": "\"scope\": \"create-only private test TMPDIR; contents not archived; retained for CI job lifetime\"",
+      "after": "\"scope\": \"create-only private postprocessing TMPDIR; contents not archived; retained for CI job lifetime\""
+    },
+    {
+      "index": 13,
+      "offset": 25047,
+      "before": "cfg[\"engineering_sources\"] + [{\"path\": run_name, **identity(raw)}]",
+      "after": "cfg[\"engineering_sources\"] + [{\"path\": run_name, **identity(raw)}]\n                + [{\"path\": GATE + \"/prior/\" + name, **pin} for name, pin in PRIOR_PINS.items()]"
+    },
+    {
+      "index": 14,
+      "offset": 26101,
+      "before": "        need(snapshot(\"before_build\")[\"worktree_clean\"], \"clean fixed source before binary build\")\n        run(\"build_codex\", [tools[\"cargo\"], \"build\", \"--locked\", \"-p\", \"codex-cli\", \"--bin\", \"codex\"], source / \"codex-rs\", LIMITS[\"build_codex\"])\n        codex = out / \"work/target/debug/codex\"\n        report[\"codex_binary\"] = {\"path\": str(codex), \"before_test\": binary_identity(codex, deadline),\n                                  \"source_commit\": SOURCE, \"source_tree\": TREE, \"build_label\": \"build_codex\",\n                                  \"embedded_release_identity\": \"ordinary unbound build; source linkage is the actual pinned checkout and command\"}\n        report[\"codex_binary\"][\"reported_version\"] = text(run(\"codex_version\", [str(codex), \"--version\"], source, LIMITS[\"short\"]))\n        need(0 < len(report[\"codex_binary\"][\"reported_version\"]) <= 4096, \"observed CLI version output\")\n        report[\"codex_build_passed\"] = True\n        env[\"CARGO_BIN_EXE_codex\"] = str(codex)\n        report[\"environment\"][\"CARGO_BIN_EXE_codex\"] = str(codex)\n        need(snapshot(\"before_test\")[\"worktree_clean\"], \"binary build preserved clean fixed source before tests\")\n        need(not (source / \"codex-rs/target/nextest/local/junit.xml\").exists(), \"no preexisting JUnit report\")\n        run(\"just_test\", [tools[\"just\"], \"test\", \"--locked\", \"-p\", PACKAGES[0], \"-p\", PACKAGES[1]], source / \"codex-rs\", LIMITS[\"test\"])\n        report[\"tests_passed\"] = True\n        after_test = snapshot(\"after_test\")\n        report[\"test_source_unchanged\"] = after_test[\"worktree_clean\"] and after_test[\"pinned_bytes_unchanged\"]\n        need(report[\"test_source_unchanged\"], \"tests preserved the fixed source\")\n        retain_junit()\n",
+      "after": "        verify_prior_test_evidence()\n        need(snapshot(\"before_fix\")[\"worktree_clean\"], \"clean fixed source before independent postprocessing\")\n"
+    },
+    {
+      "index": 15,
+      "offset": 27802,
+      "before": "        if \"codex_binary\" in report and not unsafe_group:\n            try:\n                report[\"codex_binary\"][\"final\"] = binary_identity(Path(report[\"codex_binary\"][\"path\"]), capture_deadline)\n                report[\"codex_binary_unchanged\"] = report[\"codex_binary\"][\"final\"] == report[\"codex_binary\"][\"before_test\"]\n            except BaseException as exc:\n                report[\"codex_binary_final_observation_error\"] = repr(exc)\n        try:\n            retain_junit_original()\n        except BaseException as exc:\n            report[\"junit_retention_error\"] = repr(exc)\n",
+      "after": ""
+    },
+    {
+      "index": 16,
+      "offset": 28393,
+      "before": "report[\"gate_passed\"] = all(report.get(k) for k in (\"codex_build_passed\", \"codex_binary_unchanged\", \"tests_passed\", \"test_source_unchanged\", \"fix_exit_zero\", \"fmt_exit_zero\", \"final_capture_complete\", \"allowed_fix_scope\", \"junit_original_complete\")) and \"junit\" in report and not any(k in report for k in (\"error\", \"final_observation_error\", \"junit_retention_error\")) and not unsafe_group",
+      "after": "report[\"gate_passed\"] = all(report.get(k) for k in (\"prior_tests_verified\", \"fix_exit_zero\", \"fmt_exit_zero\", \"final_capture_complete\", \"allowed_fix_scope\")) and not any(k in report for k in (\"error\", \"final_observation_error\")) and not unsafe_group"
+    },
+    {
+      "index": 17,
+      "offset": 28714,
+      "before": "for parent in (out / \"source\", out / \"engineering\", out / \"logs\", out / \"stages\")",
+      "after": "for parent in (out / \"source\", out / \"engineering\", out / \"logs\", out / \"stages\", out / \"prior\")"
+    },
+    {
+      "index": 18,
+      "offset": 28862,
+      "before": "files += [out / name for name in (\"execution_receipt.json\", \"junit.xml\", \"junit.xml.preparing\") if (out / name).is_file()]",
+      "after": "files += [out / \"execution_receipt.json\"]"
+    },
+    {
+      "index": 19,
+      "offset": 28949,
+      "before": "\"scope\": \"original source, stages, logs and JUnit; excludes this manifest, work directory and outer workflow metadata\"",
+      "after": "\"scope\": \"original source, stages, logs and pinned prior evidence; no new JUnit; excludes this manifest, work directory and outer workflow metadata\""
+    },
+    {
+      "index": 20,
+      "offset": 29219,
+      "before": "(\"gate_passed\", \"tests_passed\", \"fix_exit_zero\", \"fmt_exit_zero\", \"postprocessed_content_tested\")",
+      "after": "(\"gate_passed\", \"prior_tests_verified\", \"tests_executed_this_gate\", \"fix_exit_zero\", \"fmt_exit_zero\", \"postprocessed_content_tested\")"
+    }
+  ],
+  "helper_forward_equal": true,
+  "helper_reverse_equal": true,
+  "old_workflow": {
+    "git_blob": "99f18358385a9116d0dc3b153de63776ff946b98",
+    "sha256": "3ba52a1bc8a2b937296b2090e4851ea116ca022daebca8a50930cc6a84d988ea"
+  },
+  "new_workflow": {
+    "name": "ndu-sequence-cache-postprocess-v1.yml",
+    "git_blob": "e142f132da0c605403f9725bdf309585ec583c55",
+    "bytes": 4692,
+    "sha256": "43d4a9633505a91529b87df2ac9b85822f3b3b1835df33ad40294a364250b464",
+    "lines": 114
+  },
+  "workflow_replacements": [
+    {
+      "before": "NDU fixed sequence cache CLI build test fix and format v3",
+      "after": "NDU fixed sequence cache prior-test-bound fix and format v1",
+      "count": 1
+    },
+    {
+      "before": "sequence_cache_actions_v3",
+      "after": "sequence_cache_postprocess_v1",
+      "count": 3
+    },
+    {
+      "before": "ndu-sequence-cache-engineering-v3",
+      "after": "ndu-sequence-cache-postprocess-v1",
+      "count": 4
+    },
+    {
+      "before": "ndu-sequence-cache-engineering-20261218-v3",
+      "after": "ndu-sequence-cache-postprocess-20261218-v1",
+      "count": 1
+    },
+    {
+      "before": "  cache-crates:",
+      "after": "  cache-postprocess:",
+      "count": 1
+    },
+    {
+      "before": "    timeout-minutes: 90",
+      "after": "    timeout-minutes: 45",
+      "count": 1
+    },
+    {
+      "before": "      - name: Build the fixed CLI and run both cache crates then fix and format",
+      "after": "      - name: Verify the original 236-test evidence then fix and format",
+      "count": 1
+    },
+    {
+      "before": "        timeout-minutes: 79",
+      "after": "        timeout-minutes: 36",
+      "count": 1
+    },
+    {
+      "before": "run_sequence_cache_ci.py",
+      "after": "run_sequence_cache_postprocess.py",
+      "count": 1
+    }
+  ],
+  "workflow_reverse_equal": true,
+  "functions_byte_identical": {
+    "need": true,
+    "identity": true,
+    "identity_file": true,
+    "protected_lines": true,
+    "owned": true,
+    "save": true,
+    "save_json": true,
+    "absent": true,
+    "cleanup": true,
+    "run": true,
+    "git": true,
+    "text": true,
+    "snapshot": true,
+    "interrupted": true
+  },
+  "prior_source_pins_unchanged": true,
+  "prior_source_pin_count": 34,
+  "prior_source_bytes": 778174,
+  "candidate_ast_import_compile_or_execution": false,
+  "refs_changed": false
+}
