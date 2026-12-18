@@ -126,7 +126,12 @@ def main():
                      "GIT_ALTERNATE_OBJECT_DIRECTORIES", "GIT_SHALLOW_FILE", "GIT_NAMESPACE",
                      "GIT_REPLACE_REF_BASE", "GIT_CONFIG_COUNT", "GIT_CONFIG_PARAMETERS")
         need(not any(os.environ.get(k) for k in conflicts), "inherited Git override; no repair")
-        env = dict(os.environ, GIT_NO_LAZY_FETCH="1", GIT_TERMINAL_PROMPT="0", PYTHONDONTWRITEBYTECODE="1")
+        # Command-scope config is inherited by just, its shell, and formatter Git.
+        env = dict(os.environ, GIT_NO_LAZY_FETCH="1", GIT_TERMINAL_PROMPT="0", PYTHONDONTWRITEBYTECODE="1",
+                   GIT_CONFIG_COUNT="2",
+                   GIT_CONFIG_KEY_0="core.preloadIndex", GIT_CONFIG_VALUE_0="false",
+                   GIT_CONFIG_KEY_1="index.threads", GIT_CONFIG_VALUE_1="1")
+        report["git_runtime_config"] = {"core.preloadIndex": "false", "index.threads": "1"}
 
         def command(argv, cwd=repo, cap=256 << 10):
             need(time.monotonic() < START + 116, "shared phase deadline")

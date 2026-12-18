@@ -37,6 +37,17 @@ CPython and recipe python3 must both be 3.12.16. Original recipe output such as
 the formatter owns or reformatted experiments Python or YAML. Acceptance also
 requires clean Git diff/status and unchanged selected original bytes afterward.
 
+Git commands receive core.preloadIndex=false and index.threads=1 through the
+documented command-scope GIT_CONFIG_COUNT/KEY_n/VALUE_n environment. The fixed
+environment reaches every supervised command and is inherited by real just,
+the unchanged shell adapter, format.py, and its Git subprocesses. The recipe
+does not reset it or override these keys. Existing inherited-config rejection
+still runs first; no repository, user, or system Git config file is modified.
+These two settings disable parallel index preload and multithreaded index
+loading; they do not skip status, diff, source pins, or ownership checks.
+Official semantics: https://git-scm.com/docs/git-config (core.preloadIndex,
+index.threads, and ENVIRONMENT). All original resource limits remain unchanged.
+
 ## Bounds and original evidence
 
 The helper confines itself and inherited children to one available CPU, nice 15,
@@ -63,7 +74,10 @@ serialized. The workflow records only explicit run identity and step outcomes.
 
 ## Preparation status
 
-The local package has been syntax-checked and its contract source pins compared
-to its actual helper and workflow files. No CI, just fmt, or scientific module
-has been executed by this preparation. Only a successful actual Actions run,
-its original logs, and a verified artifact closure can close this new format gate.
+The initial package had a successful syntax/pin preparation check. Its actual
+run 50250701225 attempt 1 failed at the pre-format Git status command, before
+just fmt was invoked. The complete original failure artifact remains unchanged.
+This minimal revision adds only inherited Git index-thread controls and receipt
+metadata. Its new source identity is recorded in the contract. No tests, helper,
+formatter, or scientific module were executed while preparing this revision.
+Actual acceptance remains pending ROOT's new source-event run and original logs.
