@@ -1,0 +1,58 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-I",
+        "-B",
+        "/home/runner/work/_temp/ndu-hia-rational-native/source/experiments/multimodal_output_portfolio/control/global_ndu_20261216/bounded_odds_selector/rational_v1/native_verification/bounded_runner.py",
+        "--sources",
+        "/home/runner/work/_temp/ndu-hia-rational-native/inputs",
+        "--output",
+        "/home/runner/work/_temp/ndu-hia-rational-native/run_01",
+        "--runner-sha256",
+        "8f76edd986c8a882c8ad64a4fc90dafc2573ea5487b7b8e02caed2a6edb58b10"
+      ],
+      "automatic_retries": 0,
+      "cleanup_budget_seconds": 2,
+      "cleanup_deadline_exceeded": false,
+      "cleanup_elapsed_seconds": 0.0,
+      "complete": true,
+      "elapsed_seconds": 8.568236598999999,
+      "exit_code": 0,
+      "finished_monotonic": 26.800846012,
+      "group_absent": true,
+      "log_cap_per_stream": 262144,
+      "log_overflow": [],
+      "logs": {
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 266,
+          "sha256": "77ad62390e674cc5f75c3ad3bfd095d4213800e198dbbbf74bb11e7c61a3b963"
+        }
+      },
+      "pid": 2311,
+      "started_monotonic": 18.232608832,
+      "timeout": false,
+      "unexpected_group_after_leader": false
+    }
+  ],
+  "elapsed_before_publication": 8.606528284,
+  "passed": true,
+  "phase": "native",
+  "summary": {
+    "finite_comparison_passed": true,
+    "host_rejections": 15,
+    "native_calls": 830,
+    "odds_denominator": "1000",
+    "variant_numerators": [
+      "20085",
+      "20086"
+    ],
+    "vm_calls": 830,
+    "word_encoding": "canonical_decimal_strings"
+  }
+}

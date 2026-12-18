@@ -1,0 +1,214 @@
+{
+  "actual_execution": true,
+  "artifact_manifest": {
+    "bytes": 18314,
+    "git_blob": "af919de4e050dce111c7d0a9f632ba8a4c891739",
+    "sha256": "e6700c4c7011f0f30326d94309f8e610ed732c158f48e43c23ee778fe22530bd"
+  },
+  "automatic_retries": 0,
+  "child_launch_attempts": 1,
+  "child_launches": 1,
+  "cleanup_seconds": 2,
+  "elapsed_before_publication": 8.548445194,
+  "limits": {
+    "affinity": [
+      0
+    ],
+    "nice": 15,
+    "python": "3.12.16",
+    "rlimit_as": [
+      268435456,
+      268435456
+    ],
+    "rlimit_core": [
+      0,
+      0
+    ],
+    "rlimit_cpu": [
+      20,
+      21
+    ],
+    "rlimit_fsize": [
+      8388608,
+      8388608
+    ]
+  },
+  "model_or_training_executed": false,
+  "passed": true,
+  "phase": {
+    "argv": [
+      "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+      "-I",
+      "-B",
+      "/home/runner/work/_temp/ndu-hia-rational-native/run_01/source_snapshot/bounded_runner.py",
+      "--child",
+      "--sources",
+      "/home/runner/work/_temp/ndu-hia-rational-native/run_01/source_snapshot",
+      "--output",
+      "/home/runner/work/_temp/ndu-hia-rational-native/run_01/results",
+      "--runner-sha256",
+      "8f76edd986c8a882c8ad64a4fc90dafc2573ea5487b7b8e02caed2a6edb58b10",
+      "--expected-parent",
+      "2311",
+      "--remaining-seconds",
+      "56.949008229"
+    ],
+    "automatic_retries": 0,
+    "cleanup_budget_seconds": 2,
+    "cleanup_deadline_exceeded": false,
+    "cleanup_elapsed_seconds": 0.0,
+    "complete": true,
+    "elapsed_seconds": 8.457009961,
+    "exit_code": 0,
+    "finished_monotonic": 26.753107255,
+    "group_absent": true,
+    "log_cap_per_stream": 262144,
+    "log_overflow": [],
+    "logs": {
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 79,
+        "sha256": "67fea86625f2b74184199986a6fce5aeb7d5d0b5a0f970c8696f677bcbd88d5c"
+      }
+    },
+    "pid": 2312,
+    "started_monotonic": 18.296096383,
+    "timeout": false,
+    "unexpected_group_after_leader": false
+  },
+  "result": {
+    "finite_comparison_passed": true,
+    "host_rejections": 15,
+    "native_calls": 830,
+    "odds_denominator": "1000",
+    "variant_numerators": [
+      "20085",
+      "20086"
+    ],
+    "vm_calls": 830,
+    "word_encoding": "canonical_decimal_strings"
+  },
+  "runner_before": {
+    "bytes": 18823,
+    "git_blob": "aa79d10db81b7b71a0803fe9dd775cf25c9e0379",
+    "sha256": "8f76edd986c8a882c8ad64a4fc90dafc2573ea5487b7b8e02caed2a6edb58b10"
+  },
+  "runtime_or_shared_worker_adopted": false,
+  "safe_core_refinement_proved": false,
+  "schema": "ndu-hia-rational-native-runner-v1",
+  "source_after": {
+    "GATE_PROTOCOL_ZH.md": {
+      "bytes": 10248,
+      "git_blob": "2d1db7cf12644469d2ab79a056970c69f90d7b4f",
+      "sha256": "1a24eecc0ecf547463214fc9ae75ca28b94a11f45522b584caf9765acffa86cd"
+    },
+    "RATIONAL_ODDS_BRIDGE_ZH.md": {
+      "bytes": 10776,
+      "git_blob": "1b04213b9eb77bbf5dbd06e01cbf302de7ad80d5",
+      "sha256": "6e658f384e4098a19e29058bac0fbadc87685c90a30317440e311248db879623"
+    },
+    "bounded_odds_r20085_b1000.core.json": {
+      "bytes": 61089,
+      "git_blob": "e7f4d4500d03a5e6a217069542437dadcb397f43",
+      "sha256": "6d3a2d8ebf56621fe237efc26eacfd21a8dc6ff0c674e4dee05f89a86256165f"
+    },
+    "bounded_odds_r20085_b1000.hia": {
+      "bytes": 9721,
+      "git_blob": "646831e46590d1f0227797e5baaa204a7b9b0724",
+      "sha256": "da8d31b37fa81301be98aa6430991854d3bf4755f0f942f90b24324312c8eb40"
+    },
+    "bounded_odds_r20086_b1000.core.json": {
+      "bytes": 61089,
+      "git_blob": "2f6d7473d723f0fbac49021face737df4386b767",
+      "sha256": "e90bea4fbe35ceed06cc0193fb80210c21c4871e646f10dba2991f40239f392a"
+    },
+    "bounded_odds_r20086_b1000.hia": {
+      "bytes": 9721,
+      "git_blob": "8b791f795741f50a4e36a4d1d761c2053df18abe",
+      "sha256": "53dd1da0252b0c64a4fb2a686b8c2b1acf3dbdc33d1a150c96a468086e9414e1"
+    },
+    "frozen_phase.py": {
+      "bytes": 5614,
+      "git_blob": "b6e6ffa8e1fad77d9f23b217582d38409198567e",
+      "sha256": "20baba3f3f348a419fc113b807783d2afa8e0548584d8139b6d3b52800144d71"
+    },
+    "rational_odds_oracle.py": {
+      "bytes": 6430,
+      "git_blob": "e335a8eed002888d9738c77beadea55c263623a6",
+      "sha256": "d2b13dbfdb30eeee3048d7b875b69c36a8bd416ca4e795b1be3eb16b719d0994"
+    },
+    "upstream_bundle.json": {
+      "bytes": 780259,
+      "git_blob": "6eeec3d60281c507b3676241b2682a7367f70e41",
+      "sha256": "a3480590f3461fda3e5aa48bf49a6026f620ce8b0a17e39b9dbbab7e350f836a"
+    },
+    "verify_rational_native_selector.py": {
+      "bytes": 21417,
+      "git_blob": "3cd3cb5f164f874353d55e78fa98ab8249f01dde",
+      "sha256": "cc6834cdeb253470d24539ebab0d1388b47ae4439e5aa061153188b79d5103b7"
+    }
+  },
+  "source_before": {
+    "GATE_PROTOCOL_ZH.md": {
+      "bytes": 10248,
+      "git_blob": "2d1db7cf12644469d2ab79a056970c69f90d7b4f",
+      "sha256": "1a24eecc0ecf547463214fc9ae75ca28b94a11f45522b584caf9765acffa86cd"
+    },
+    "RATIONAL_ODDS_BRIDGE_ZH.md": {
+      "bytes": 10776,
+      "git_blob": "1b04213b9eb77bbf5dbd06e01cbf302de7ad80d5",
+      "sha256": "6e658f384e4098a19e29058bac0fbadc87685c90a30317440e311248db879623"
+    },
+    "bounded_odds_r20085_b1000.core.json": {
+      "bytes": 61089,
+      "git_blob": "e7f4d4500d03a5e6a217069542437dadcb397f43",
+      "sha256": "6d3a2d8ebf56621fe237efc26eacfd21a8dc6ff0c674e4dee05f89a86256165f"
+    },
+    "bounded_odds_r20085_b1000.hia": {
+      "bytes": 9721,
+      "git_blob": "646831e46590d1f0227797e5baaa204a7b9b0724",
+      "sha256": "da8d31b37fa81301be98aa6430991854d3bf4755f0f942f90b24324312c8eb40"
+    },
+    "bounded_odds_r20086_b1000.core.json": {
+      "bytes": 61089,
+      "git_blob": "2f6d7473d723f0fbac49021face737df4386b767",
+      "sha256": "e90bea4fbe35ceed06cc0193fb80210c21c4871e646f10dba2991f40239f392a"
+    },
+    "bounded_odds_r20086_b1000.hia": {
+      "bytes": 9721,
+      "git_blob": "8b791f795741f50a4e36a4d1d761c2053df18abe",
+      "sha256": "53dd1da0252b0c64a4fb2a686b8c2b1acf3dbdc33d1a150c96a468086e9414e1"
+    },
+    "frozen_phase.py": {
+      "bytes": 5614,
+      "git_blob": "b6e6ffa8e1fad77d9f23b217582d38409198567e",
+      "sha256": "20baba3f3f348a419fc113b807783d2afa8e0548584d8139b6d3b52800144d71"
+    },
+    "rational_odds_oracle.py": {
+      "bytes": 6430,
+      "git_blob": "e335a8eed002888d9738c77beadea55c263623a6",
+      "sha256": "d2b13dbfdb30eeee3048d7b875b69c36a8bd416ca4e795b1be3eb16b719d0994"
+    },
+    "upstream_bundle.json": {
+      "bytes": 780259,
+      "git_blob": "6eeec3d60281c507b3676241b2682a7367f70e41",
+      "sha256": "a3480590f3461fda3e5aa48bf49a6026f620ce8b0a17e39b9dbbab7e350f836a"
+    },
+    "verify_rational_native_selector.py": {
+      "bytes": 21417,
+      "git_blob": "3cd3cb5f164f874353d55e78fa98ab8249f01dde",
+      "sha256": "cc6834cdeb253470d24539ebab0d1388b47ae4439e5aa061153188b79d5103b7"
+    }
+  },
+  "usage": {
+    "parent_cpu_seconds": 0.100671,
+    "parent_maxrss_bytes": 25694208,
+    "reaped_child_maxrss_bytes": 31404032,
+    "reaped_descendant_cpu_seconds": 8.376381,
+    "total_observed_cpu_seconds": 8.477052
+  },
+  "whole_wall_seconds": 60.0
+}
