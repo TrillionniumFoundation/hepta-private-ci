@@ -6,8 +6,10 @@
 //! those inputs from the already-durable RunStart record and the current owner
 //! generation.
 
+use codex_hepta_intelligence::CanonicalIntelligenceError;
 use codex_hepta_intelligence::CanonicalIntelligenceRunRequestV1;
 use codex_hepta_intelligence::IntuitionQualificationEvidenceV2;
+use codex_hepta_intelligence::build_legal_candidates;
 use codex_hepta_intuition::AssignmentCommitmentV2;
 use codex_hepta_intuition::CanonicalPolicyProfileV1;
 use codex_hepta_intuition::ScoringCommitmentV2;
@@ -18,6 +20,7 @@ use codex_hepta_types::Digest32;
 use crate::AgentdError;
 use crate::AgentdIdentity;
 use crate::AgentdIntelligenceOwnerInputsV1;
+use crate::AgentdProductEvaluationV1;
 
 /// Host-owned authenticated product material for the intuition stage.
 ///
@@ -32,6 +35,9 @@ pub struct AgentdIntuitionProductInvocationV1 {
     pub profile_qualification_evidence: SignedLearningEvidenceV1,
     pub runtime_evidence: SignedLearningEvidenceV1,
     pub expected_ledger_head: Digest32,
+    /// The ObjectiveStart Generator signs the original Decision payload using
+    /// agentd_intelligence_decision_snapshot_digest_v1(record, request.snapshot.digest()).
+    /// A canonical-only or different RunStart signature is refused, never rewritten.
     pub decision_evidence: Option<SignedLearningEvidenceV1>,
 }
 
@@ -52,6 +58,16 @@ pub struct AgentdIntelligenceInvocationV1 {
     /// `None` is explicit compatibility mode and is accepted only when no
     /// intuition product host is attached to Agentd.
     pub intuition_product: Option<AgentdIntuitionProductInvocationV1>,
+}
+
+/// In-process product material required by the configured ObjectiveStart path.
+///
+/// The provider carries an already-published ProductRunner qualification and a
+/// fresh evaluator use-attestation. This object has no wire deserializer and
+/// cannot construct a private receipt seal or grant FinalUse authority.
+pub struct AgentdProductQualifiedInvocationV1 {
+    pub invocation: AgentdIntelligenceInvocationV1,
+    pub evaluation: AgentdProductEvaluationV1,
 }
 
 impl AgentdIntelligenceInvocationV1 {
@@ -126,9 +142,55 @@ impl AgentdIntelligenceInvocationV1 {
 /// and therefore cannot substitute policy, model, artifact, trust, currentness,
 /// signer evidence, or learning-ledger predecessor inputs.
 pub trait AgentdIntelligenceInvocationProviderV1: Send + Sync {
+    /// Legacy composition interface. Configured ObjectiveStart does not call it.
     fn build(
         &self,
         identity: &AgentdIdentity,
         record: &RunStartRecordV1,
     ) -> Result<AgentdIntelligenceInvocationV1, AgentdError>;
+
+    /// Supply published product evidence for this exact durable RunStart.
+    ///
+    /// The host call runs in the existing bounded provider worker. Implementations
+    /// retrieve existing qualification material rather than execute or repeat
+    /// holdout consumption here. The default rejects a provider that has not
+    /// migrated; it never falls back to legacy supplied metric intervals.
+    fn build_product_qualified(
+        &self,
+        _identity: &AgentdIdentity,
+        _record: &RunStartRecordV1,
+    ) -> Result<AgentdProductQualifiedInvocationV1, AgentdError> {
+        Err(AgentdError::Invalid(
+            "agentd.intelligence.product_qualification_required".to_string(),
+        ))
+    }
+}
+
+/// Commit to the exact owner request without granting admission or effect authority.
+/// Candidate order is canonicalized by the existing bounded legal-set validator.
+pub(crate) fn canonical_intelligence_request_digest_v1(
+    request: &CanonicalIntelligenceRunRequestV1,
+) -> Result<Digest32, CanonicalIntelligenceError> {
+    let legal = build_legal_candidates(request.legal_candidates.clone())?;
+    let run_id = request.run_id.as_str().as_bytes();
+    let run_id_len =
+        u32::try_from(run_id.len()).map_err(|_| CanonicalIntelligenceError::Arithmetic)?;
+    let mut bytes = b"hepta.agentd.canonical-intelligence-request.v1\0".to_vec();
+    bytes.extend_from_slice(&run_id_len.to_be_bytes());
+    bytes.extend_from_slice(run_id);
+    bytes.extend_from_slice(request.snapshot.digest().as_array());
+    bytes.extend_from_slice(legal.candidate_set_digest.as_array());
+    for value in [
+        request.budget.total_micros,
+        request.budget.objective_micros,
+        request.budget.utility_micros,
+        request.budget.neural_micros,
+        request.budget.prompt_micros,
+        request.budget.intuition_micros,
+        request.budget.context_micros,
+        request.budget.evaluation_micros,
+    ] {
+        bytes.extend_from_slice(&value.to_be_bytes());
+    }
+    Ok(Digest32::of_bytes(&bytes))
 }

@@ -1,0 +1,4303 @@
+{
+  "schema": "hepta.hcsn.hia-q31-native-validation.v1",
+  "status": "pass_finite_workload",
+  "scope": "128 normal plus 8 guard cases, each evaluated as both baseline and candidate; same native bytes, no optimization comparison.",
+  "sources": {
+    "measurements": {
+      "artifact": {
+        "id": "a-b22b843a61254db0a701903156e777ea",
+        "sha256": "512f7aa045b4a2f49200288b247a79a221e4e5bc6d71fd63ae354258aae9523d",
+        "uri": "hia://artifacts/d3114beb4eed48f5aaeec73b7bee663c"
+      },
+      "raw_bytes": 448975,
+      "raw_sha256_verified": true
+    },
+    "evaluation_receipt": {
+      "artifact": {
+        "id": "a-38be3882d2f14f9dac212f122ffa21a8",
+        "sha256": "3c7bf9b5108d68d029180fdc92bae83022bbe2cfe69fefbdd6610c2f5a2fef17",
+        "uri": "hia://artifacts/930752221723479ba008a8147de5dc68"
+      },
+      "raw_bytes": 2142,
+      "raw_sha256_verified": true
+    },
+    "cost_ledger": {
+      "artifact": {
+        "id": "a-4cc444e30eff43e9b41beb71bec609a7",
+        "sha256": "c91e83c916cd874e697682126a208e5969bb40addd0ac2983c8ff6cf900157dc",
+        "uri": "hia://artifacts/fa414ddb5be94c9795a3bfa8a1863f4c"
+      },
+      "raw_bytes": 268378,
+      "raw_sha256_verified": true
+    },
+    "build_receipt": {
+      "artifact": {
+        "id": "a-1af563dfcf0a463f8fbeb7ada2517cd7",
+        "sha256": "152e8ac26469cfe876817a6faf1c67a8bfb86d26dfc7a84a32f39608edd72d74",
+        "uri": "hia://artifacts/a93d24209a5a4d4893a677bab642e464"
+      },
+      "raw_bytes": 8495,
+      "raw_sha256_verified": true
+    }
+  },
+  "local_preparation": {
+    "Q": 2147483648,
+    "degree": 16,
+    "files": {
+      "contact_q31.core.json": {
+        "bytes": 20617,
+        "sha256": "ea8f18aad03236b9b7cc19aeb6330743218de1e2ffc10e8f9581399666db05ae"
+      },
+      "contact_q31.hia": {
+        "bytes": 9805,
+        "sha256": "7c157cd2cce3639467bcb759f1e045a2317d25bb6c05737253c2caa0b390188b"
+      },
+      "cost_policy.json": {
+        "bytes": 226,
+        "sha256": "3328f66d01cd28c1e51444dcc69c7e4750c431dbd64765c3401c526172d323ef"
+      },
+      "objective.json": {
+        "bytes": 239,
+        "sha256": "e7ccbe15797b409a7da43c732b8cf48bd5048347b6b037551521fd07f8b181d5"
+      },
+      "workload.json": {
+        "bytes": 26564,
+        "sha256": "f1ef832464909409102391b1cceddb3958b14ba5c07bcf438b47acfbbcabaa53"
+      }
+    },
+    "generator_sha256": "9fadc1bd1ae2c5d1a6fc1d3fd6c307765890987a712814350c08aa1cbb6b5084",
+    "guard_trap_cases": 8,
+    "nonclaims": [
+      "No HIA admission by this script",
+      "No machine execution by this script",
+      "No full-input machine refinement",
+      "No differentiable Q31 BP",
+      "No task-quality, training-speed or adoption claim"
+    ],
+    "normal_cases": 128,
+    "reference_sha256": "c629acf9ab89fe659cb934ffeadacb8441a049b83a69ea4b68bd035005983ca2",
+    "schema": "hepta.hcsn.hia-q31-preparation.v1",
+    "seed": 202612140731,
+    "source_semantics": "Exact original frozen Q31 coefficients; signed nearest-away integer Horner; |tq|<=Q, x=(2/25)*tq/Q.",
+    "status": "prepared_not_admitted"
+  },
+  "summarizer_sha256": "1b4aff96bfee10f833765b859bcaca76251626ea6e08e18a04eb272c3b054d29",
+  "canonical_core_sha256": "7b08df5b7de0e4028e276bab012c265bcd4f4de8f6b1f24f1932d0c34c456c13",
+  "native_artifact": {
+    "id": "a-3544b8565f76425f848885b1cb99ea50",
+    "sha256": "feef8b10430c2c3d6b3358f27dacb1a5f6729fb8695d61efc7049170a001c739",
+    "uri": "hia://artifacts/b5a96c7cdf7f4a55b57b304607272546"
+  },
+  "workload": {
+    "id": "a-30545ea111324ea78e240e6933593da3",
+    "sha256": "f1ef832464909409102391b1cceddb3958b14ba5c07bcf438b47acfbbcabaa53",
+    "uri": "hia://artifacts/8509ea75d9f54e0c92fcbc4bb5278817"
+  },
+  "context": {
+    "id": "ctx-23046393ca2548d4aa7d7b9dc7e5b421",
+    "sha256": "ce2b4fc3261e47176c2956e53f0dbf491abab6e17d944cdf02e7d87bcf463e2c"
+  },
+  "normal_cases": 128,
+  "guard_cases": 8,
+  "native_runs": {
+    "baseline": {
+      "normal_completed_cases": 128,
+      "normal_returncode": 0,
+      "normal_mismatches": 0,
+      "guard_traps": [
+        {
+          "index": 128,
+          "report": null,
+          "returncode": -6,
+          "started": true,
+          "status": "trapped",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "termination_confirmed": true,
+          "wall_ns": "1267764474"
+        },
+        {
+          "index": 129,
+          "report": null,
+          "returncode": -6,
+          "started": true,
+          "status": "trapped",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "termination_confirmed": true,
+          "wall_ns": "1248988178"
+        },
+        {
+          "index": 130,
+          "report": null,
+          "returncode": -6,
+          "started": true,
+          "status": "trapped",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "termination_confirmed": true,
+          "wall_ns": "1246445659"
+        },
+        {
+          "index": 131,
+          "report": null,
+          "returncode": -6,
+          "started": true,
+          "status": "trapped",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "termination_confirmed": true,
+          "wall_ns": "1255203452"
+        },
+        {
+          "index": 132,
+          "report": null,
+          "returncode": -6,
+          "started": true,
+          "status": "trapped",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "termination_confirmed": true,
+          "wall_ns": "1243592372"
+        },
+        {
+          "index": 133,
+          "report": null,
+          "returncode": -6,
+          "started": true,
+          "status": "trapped",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "termination_confirmed": true,
+          "wall_ns": "1243545553"
+        },
+        {
+          "index": 134,
+          "report": null,
+          "returncode": -6,
+          "started": true,
+          "status": "trapped",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "termination_confirmed": true,
+          "wall_ns": "1250600960"
+        },
+        {
+          "index": 135,
+          "report": null,
+          "returncode": -6,
+          "started": true,
+          "status": "trapped",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "termination_confirmed": true,
+          "wall_ns": "1262421813"
+        }
+      ],
+      "total_native_ns": "251386"
+    },
+    "candidate": {
+      "normal_completed_cases": 128,
+      "normal_returncode": 0,
+      "normal_mismatches": 0,
+      "guard_traps": [
+        {
+          "index": 128,
+          "report": null,
+          "returncode": -6,
+          "started": true,
+          "status": "trapped",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "termination_confirmed": true,
+          "wall_ns": "1253011356"
+        },
+        {
+          "index": 129,
+          "report": null,
+          "returncode": -6,
+          "started": true,
+          "status": "trapped",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "termination_confirmed": true,
+          "wall_ns": "1243574411"
+        },
+        {
+          "index": 130,
+          "report": null,
+          "returncode": -6,
+          "started": true,
+          "status": "trapped",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "termination_confirmed": true,
+          "wall_ns": "1244291275"
+        },
+        {
+          "index": 131,
+          "report": null,
+          "returncode": -6,
+          "started": true,
+          "status": "trapped",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "termination_confirmed": true,
+          "wall_ns": "1254097944"
+        },
+        {
+          "index": 132,
+          "report": null,
+          "returncode": -6,
+          "started": true,
+          "status": "trapped",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "termination_confirmed": true,
+          "wall_ns": "1277468269"
+        },
+        {
+          "index": 133,
+          "report": null,
+          "returncode": -6,
+          "started": true,
+          "status": "trapped",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "termination_confirmed": true,
+          "wall_ns": "1238212814"
+        },
+        {
+          "index": 134,
+          "report": null,
+          "returncode": -6,
+          "started": true,
+          "status": "trapped",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "termination_confirmed": true,
+          "wall_ns": "1259045645"
+        },
+        {
+          "index": 135,
+          "report": null,
+          "returncode": -6,
+          "started": true,
+          "status": "trapped",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "termination_confirmed": true,
+          "wall_ns": "1253141604"
+        }
+      ],
+      "total_native_ns": "268583"
+    }
+  },
+  "observations": [
+    {
+      "index": 0,
+      "function": "call_q31",
+      "arguments": [
+        -2147483648
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "10446",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "9034",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 1,
+      "function": "risk_q31",
+      "arguments": [
+        -2147483648
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          391569209
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "3047",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          391569209
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "3219",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          391569209
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 2,
+      "function": "call_q31",
+      "arguments": [
+        -2147483647
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1613",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "1742",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 3,
+      "function": "risk_q31",
+      "arguments": [
+        -2147483647
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          391569209
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "2086",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          391569209
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2196",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          391569209
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 4,
+      "function": "call_q31",
+      "arguments": [
+        -2063822246
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1479",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "1591",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 5,
+      "function": "risk_q31",
+      "arguments": [
+        -2063822246
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          386088137
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "2015",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          386088137
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2073",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          386088137
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 6,
+      "function": "call_q31",
+      "arguments": [
+        -2000170506
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1391",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "1467",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 7,
+      "function": "risk_q31",
+      "arguments": [
+        -2000170506
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          381906538
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1927",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          381906538
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2095",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          381906538
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 8,
+      "function": "call_q31",
+      "arguments": [
+        -1985262111
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1386",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "1429",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 9,
+      "function": "risk_q31",
+      "arguments": [
+        -1985262111
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          380925698
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "2039",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          380925698
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2110",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          380925698
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 10,
+      "function": "call_q31",
+      "arguments": [
+        -1876092271
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1396",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "1430",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 11,
+      "function": "risk_q31",
+      "arguments": [
+        -1876092271
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          373726666
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1963",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          373726666
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2042",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          373726666
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 12,
+      "function": "call_q31",
+      "arguments": [
+        -1780179241
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1378",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "1408",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 13,
+      "function": "risk_q31",
+      "arguments": [
+        -1780179241
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          367377628
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1980",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          367377628
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2046",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          367377628
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 14,
+      "function": "call_q31",
+      "arguments": [
+        -1761040367
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1374",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "1392",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 15,
+      "function": "risk_q31",
+      "arguments": [
+        -1761040367
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          366107997
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1986",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          366107997
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "10774",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          366107997
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 16,
+      "function": "call_q31",
+      "arguments": [
+        -1662718354
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1398",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "1649",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 17,
+      "function": "risk_q31",
+      "arguments": [
+        -1662718354
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          359571245
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1960",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          359571245
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2096",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          359571245
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 18,
+      "function": "call_q31",
+      "arguments": [
+        -1387722725
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1407",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "1444",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 19,
+      "function": "risk_q31",
+      "arguments": [
+        -1387722725
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          341161042
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1944",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          341161042
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2061",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          341161042
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 20,
+      "function": "call_q31",
+      "arguments": [
+        -1163628899
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1363",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "1476",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 21,
+      "function": "risk_q31",
+      "arguments": [
+        -1163628899
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          326018480
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1927",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          326018480
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2042",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          326018480
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 22,
+      "function": "call_q31",
+      "arguments": [
+        -1073741824
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1366",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "1432",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 23,
+      "function": "risk_q31",
+      "arguments": [
+        -1073741824
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          319908981
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1908",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          319908981
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2087",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          319908981
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 24,
+      "function": "call_q31",
+      "arguments": [
+        -1005068672
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1492",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "1446",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 25,
+      "function": "risk_q31",
+      "arguments": [
+        -1005068672
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          315227558
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1951",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          315227558
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2048",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          315227558
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 26,
+      "function": "call_q31",
+      "arguments": [
+        -979522439
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1447",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "1466",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 27,
+      "function": "risk_q31",
+      "arguments": [
+        -979522439
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          313483023
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "2005",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          313483023
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2047",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          313483023
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 28,
+      "function": "call_q31",
+      "arguments": [
+        -827078894
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1416",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "1417",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 29,
+      "function": "risk_q31",
+      "arguments": [
+        -827078894
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          303038168
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1978",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          303038168
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2077",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          303038168
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 30,
+      "function": "call_q31",
+      "arguments": [
+        -619086077
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1381",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "1480",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 31,
+      "function": "risk_q31",
+      "arguments": [
+        -619086077
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          288691274
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1934",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          288691274
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2051",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          288691274
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 32,
+      "function": "call_q31",
+      "arguments": [
+        -449126551
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1372",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "1444",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 33,
+      "function": "risk_q31",
+      "arguments": [
+        -449126551
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          276885020
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1960",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          276885020
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2050",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          276885020
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 34,
+      "function": "call_q31",
+      "arguments": [
+        -196166631
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1364",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "1450",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 35,
+      "function": "risk_q31",
+      "arguments": [
+        -196166631
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          259174132
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1921",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          259174132
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2045",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          259174132
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 36,
+      "function": "call_q31",
+      "arguments": [
+        -182949419
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1376",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "1444",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 37,
+      "function": "risk_q31",
+      "arguments": [
+        -182949419
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          258244138
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1928",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          258244138
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2027",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          258244138
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 38,
+      "function": "call_q31",
+      "arguments": [
+        -151469096
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1385",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "1431",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 39,
+      "function": "risk_q31",
+      "arguments": [
+        -151469096
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          256027264
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1919",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          256027264
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2027",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          256027264
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 40,
+      "function": "call_q31",
+      "arguments": [
+        -141729434
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1377",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "1429",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 41,
+      "function": "risk_q31",
+      "arguments": [
+        -141729434
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          255340861
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1967",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          255340861
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2038",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          255340861
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 42,
+      "function": "call_q31",
+      "arguments": [
+        -88872905
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1384",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "1422",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 43,
+      "function": "risk_q31",
+      "arguments": [
+        -88872905
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          251611450
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1936",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          251611450
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2033",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          251611450
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 44,
+      "function": "call_q31",
+      "arguments": [
+        -29216269
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1372",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "1437",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 45,
+      "function": "risk_q31",
+      "arguments": [
+        -29216269
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          247393411
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1932",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          247393411
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2045",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          247393411
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 46,
+      "function": "call_q31",
+      "arguments": [
+        -268
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1395",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "1420",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 47,
+      "function": "risk_q31",
+      "arguments": [
+        -268
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          245324263
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1962",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          245324263
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2080",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          245324263
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 48,
+      "function": "call_q31",
+      "arguments": [
+        -1
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1505",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "1584",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 49,
+      "function": "risk_q31",
+      "arguments": [
+        -1
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          245324244
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "2012",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          245324244
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2089",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          245324244
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 50,
+      "function": "call_q31",
+      "arguments": [
+        0
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1407",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "1501",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 51,
+      "function": "risk_q31",
+      "arguments": [
+        0
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          245324244
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1972",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          245324244
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2116",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          245324244
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 52,
+      "function": "call_q31",
+      "arguments": [
+        1
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "2079",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2174",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 53,
+      "function": "risk_q31",
+      "arguments": [
+        1
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          245324244
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "2139",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          245324244
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2231",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          245324244
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 54,
+      "function": "call_q31",
+      "arguments": [
+        268
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "2082",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2154",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          0
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 55,
+      "function": "risk_q31",
+      "arguments": [
+        268
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          245324225
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "2052",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          245324225
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2067",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          245324225
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 56,
+      "function": "call_q31",
+      "arguments": [
+        101496598
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          108394
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "2001",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          108394
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2142",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          108394
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 57,
+      "function": "risk_q31",
+      "arguments": [
+        101496598
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          238219636
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "2078",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          238219636
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2162",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          238219636
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 58,
+      "function": "call_q31",
+      "arguments": [
+        135657231
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          193311
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "2052",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          193311
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2185",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          193311
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 59,
+      "function": "risk_q31",
+      "arguments": [
+        135657231
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          235867494
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "2008",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          235867494
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2091",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          235867494
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 60,
+      "function": "call_q31",
+      "arguments": [
+        205955982
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          444035
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "2018",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          444035
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2128",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          444035
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 61,
+      "function": "risk_q31",
+      "arguments": [
+        205955982
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          231088142
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "2035",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          231088142
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2146",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          231088142
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 62,
+      "function": "call_q31",
+      "arguments": [
+        230773684
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          556814
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "2025",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          556814
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2116",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          556814
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 63,
+      "function": "risk_q31",
+      "arguments": [
+        230773684
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          229420359
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "2015",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          229420359
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2140",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          229420359
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 64,
+      "function": "call_q31",
+      "arguments": [
+        260975234
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          711035
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1999",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          711035
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2079",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          711035
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 65,
+      "function": "risk_q31",
+      "arguments": [
+        260975234
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          227404381
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "2005",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          227404381
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2139",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          227404381
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 66,
+      "function": "call_q31",
+      "arguments": [
+        311666012
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          1011553
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1970",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          1011553
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2085",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          1011553
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 67,
+      "function": "risk_q31",
+      "arguments": [
+        311666012
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          224054083
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1985",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          224054083
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2076",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          224054083
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 68,
+      "function": "call_q31",
+      "arguments": [
+        333553906
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          1157376
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1984",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          1157376
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2074",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          1157376
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 69,
+      "function": "risk_q31",
+      "arguments": [
+        333553906
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          222620288
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1984",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          222620288
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2064",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          222620288
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 70,
+      "function": "call_q31",
+      "arguments": [
+        415586505
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          1789428
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1973",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          1789428
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2113",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          1789428
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 71,
+      "function": "risk_q31",
+      "arguments": [
+        415586505
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          217314862
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1990",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          217314862
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2055",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          217314862
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 72,
+      "function": "call_q31",
+      "arguments": [
+        462965595
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          2215532
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "2005",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          2215532
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2087",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          2215532
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 73,
+      "function": "risk_q31",
+      "arguments": [
+        462965595
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          214299242
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "2005",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          214299242
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2126",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          214299242
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 74,
+      "function": "call_q31",
+      "arguments": [
+        518451166
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          2770849
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1971",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          2770849
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2110",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          2770849
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 75,
+      "function": "risk_q31",
+      "arguments": [
+        518451166
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          210812367
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "2023",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          210812367
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2051",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          210812367
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 76,
+      "function": "call_q31",
+      "arguments": [
+        622194880
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          3970442
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1975",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          3970442
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2108",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          3970442
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 77,
+      "function": "risk_q31",
+      "arguments": [
+        622194880
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          204420529
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "2117",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          204420529
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2198",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          204420529
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 78,
+      "function": "call_q31",
+      "arguments": [
+        696816965
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          4961741
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "2063",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          4961741
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2075",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          4961741
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 79,
+      "function": "risk_q31",
+      "arguments": [
+        696816965
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          199924302
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "2014",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          199924302
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2049",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          199924302
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 80,
+      "function": "call_q31",
+      "arguments": [
+        727998681
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          5407469
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1991",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          5407469
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2081",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          5407469
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 81,
+      "function": "risk_q31",
+      "arguments": [
+        727998681
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          198070289
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "2404",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          198070289
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2509",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          198070289
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 82,
+      "function": "call_q31",
+      "arguments": [
+        817936970
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          6796086
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "2108",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          6796086
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2148",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          6796086
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 83,
+      "function": "risk_q31",
+      "arguments": [
+        817936970
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          192803528
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "2043",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          192803528
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2105",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          192803528
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 84,
+      "function": "call_q31",
+      "arguments": [
+        821746833
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          6858265
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "2010",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          6858265
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2128",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          6858265
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 85,
+      "function": "risk_q31",
+      "arguments": [
+        821746833
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          192583052
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "2043",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          192583052
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2105",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          192583052
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 86,
+      "function": "call_q31",
+      "arguments": [
+        918453468
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          8527009
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1981",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          8527009
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2082",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          8527009
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 87,
+      "function": "risk_q31",
+      "arguments": [
+        918453468
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          187057303
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "2028",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          187057303
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2059",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          187057303
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 88,
+      "function": "call_q31",
+      "arguments": [
+        1042873202
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          10927058
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1994",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          10927058
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2115",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          10927058
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 89,
+      "function": "risk_q31",
+      "arguments": [
+        1042873202
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          180145074
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "2032",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          180145074
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2064",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          180145074
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 90,
+      "function": "call_q31",
+      "arguments": [
+        1073741824
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          11566047
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "2003",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          11566047
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2110",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          11566047
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 91,
+      "function": "risk_q31",
+      "arguments": [
+        1073741824
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          178463906
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "2062",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          178463906
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2040",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          178463906
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 92,
+      "function": "call_q31",
+      "arguments": [
+        1300273756
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          16774687
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "2034",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          16774687
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2109",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          16774687
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 93,
+      "function": "risk_q31",
+      "arguments": [
+        1300273756
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          166526885
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "2042",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          166526885
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2070",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          166526885
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 94,
+      "function": "call_q31",
+      "arguments": [
+        1319650231
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          17262053
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "2038",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          17262053
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2047",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          17262053
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 95,
+      "function": "risk_q31",
+      "arguments": [
+        1319650231
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          165537962
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1999",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          165537962
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2142",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          165537962
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 96,
+      "function": "call_q31",
+      "arguments": [
+        1382051359
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          18875705
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1987",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          18875705
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2053",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          18875705
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 97,
+      "function": "risk_q31",
+      "arguments": [
+        1382051359
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          162386862
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1997",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          162386862
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2022",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          162386862
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 98,
+      "function": "call_q31",
+      "arguments": [
+        1598542849
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          24988002
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "2018",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          24988002
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2055",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          24988002
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 99,
+      "function": "risk_q31",
+      "arguments": [
+        1598542849
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          151845111
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1988",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          151845111
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2086",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          151845111
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 100,
+      "function": "call_q31",
+      "arguments": [
+        1628974814
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          25910155
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1993",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          25910155
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2086",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          25910155
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 101,
+      "function": "risk_q31",
+      "arguments": [
+        1628974814
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          150410852
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1971",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          150410852
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2050",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          150410852
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 102,
+      "function": "call_q31",
+      "arguments": [
+        1729833788
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          29075359
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1994",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          29075359
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2073",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          29075359
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 103,
+      "function": "risk_q31",
+      "arguments": [
+        1729833788
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          145739217
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "2050",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          145739217
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2043",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          145739217
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 104,
+      "function": "call_q31",
+      "arguments": [
+        1787816558
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          30970050
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "2010",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          30970050
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2074",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          30970050
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 105,
+      "function": "risk_q31",
+      "arguments": [
+        1787816558
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          143109730
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1977",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          143109730
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2063",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          143109730
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 106,
+      "function": "call_q31",
+      "arguments": [
+        1826677041
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          32270238
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "2069",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          32270238
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2051",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          32270238
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 107,
+      "function": "risk_q31",
+      "arguments": [
+        1826677041
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          141370070
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "2020",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          141370070
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2028",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          141370070
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 108,
+      "function": "call_q31",
+      "arguments": [
+        1923145858
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          35602126
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "2018",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          35602126
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2037",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          35602126
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 109,
+      "function": "risk_q31",
+      "arguments": [
+        1923145858
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          137128959
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "2126",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          137128959
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2145",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          137128959
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 110,
+      "function": "call_q31",
+      "arguments": [
+        1982611307
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          37729269
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "2019",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          37729269
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2043",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          37729269
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 111,
+      "function": "risk_q31",
+      "arguments": [
+        1982611307
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          134568933
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1962",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          134568933
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2086",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          134568933
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 112,
+      "function": "call_q31",
+      "arguments": [
+        1986017496
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          37852792
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "2002",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          37852792
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2071",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          37852792
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 113,
+      "function": "risk_q31",
+      "arguments": [
+        1986017496
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          134423534
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1957",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          134423534
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2065",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          134423534
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 114,
+      "function": "call_q31",
+      "arguments": [
+        2000656141
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          38385709
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1980",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          38385709
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2046",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          38385709
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 115,
+      "function": "risk_q31",
+      "arguments": [
+        2000656141
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          133800180
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1992",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          133800180
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2053",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          133800180
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 116,
+      "function": "call_q31",
+      "arguments": [
+        2036027472
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          39687173
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1980",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          39687173
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2064",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          39687173
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 117,
+      "function": "risk_q31",
+      "arguments": [
+        2036027472
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          132304113
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1989",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          132304113
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2028",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          132304113
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 118,
+      "function": "call_q31",
+      "arguments": [
+        2080485757
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          41350482
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1998",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          41350482
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2035",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          41350482
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 119,
+      "function": "risk_q31",
+      "arguments": [
+        2080485757
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          130443921
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1969",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          130443921
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2053",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          130443921
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 120,
+      "function": "call_q31",
+      "arguments": [
+        2083980237
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          41482515
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "2068",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          41482515
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2099",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          41482515
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 121,
+      "function": "risk_q31",
+      "arguments": [
+        2083980237
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          130298655
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "2004",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          130298655
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2064",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          130298655
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 122,
+      "function": "call_q31",
+      "arguments": [
+        2139110951
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          43590306
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "2016",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          43590306
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2084",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          43590306
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 123,
+      "function": "risk_q31",
+      "arguments": [
+        2139110951
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          128025050
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "2053",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          128025050
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2045",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          128025050
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 124,
+      "function": "call_q31",
+      "arguments": [
+        2147483647
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          43914482
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1986",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          43914482
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2132",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          43914482
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 125,
+      "function": "risk_q31",
+      "arguments": [
+        2147483647
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          127682733
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1940",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          127682733
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2032",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          127682733
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 126,
+      "function": "call_q31",
+      "arguments": [
+        2147483648
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          43914482
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1995",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          43914482
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2055",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          43914482
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 127,
+      "function": "risk_q31",
+      "arguments": [
+        2147483648
+      ],
+      "expected": {
+        "status": "returned",
+        "values": [
+          127682733
+        ]
+      },
+      "baseline_native": {
+        "elapsed_ns": "1970",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          127682733
+        ]
+      },
+      "candidate_native": {
+        "elapsed_ns": "2044",
+        "mismatch": false,
+        "status": "returned",
+        "values": [
+          127682733
+        ]
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 128,
+      "function": "call_q31",
+      "arguments": [
+        -9223372036854775808
+      ],
+      "expected": {
+        "status": "trapped"
+      },
+      "baseline_native": {
+        "returncode": -6,
+        "status": "trapped"
+      },
+      "candidate_native": {
+        "returncode": -6,
+        "status": "trapped"
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 129,
+      "function": "risk_q31",
+      "arguments": [
+        -9223372036854775808
+      ],
+      "expected": {
+        "status": "trapped"
+      },
+      "baseline_native": {
+        "returncode": -6,
+        "status": "trapped"
+      },
+      "candidate_native": {
+        "returncode": -6,
+        "status": "trapped"
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 130,
+      "function": "call_q31",
+      "arguments": [
+        -2147483649
+      ],
+      "expected": {
+        "status": "trapped"
+      },
+      "baseline_native": {
+        "returncode": -6,
+        "status": "trapped"
+      },
+      "candidate_native": {
+        "returncode": -6,
+        "status": "trapped"
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 131,
+      "function": "risk_q31",
+      "arguments": [
+        -2147483649
+      ],
+      "expected": {
+        "status": "trapped"
+      },
+      "baseline_native": {
+        "returncode": -6,
+        "status": "trapped"
+      },
+      "candidate_native": {
+        "returncode": -6,
+        "status": "trapped"
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 132,
+      "function": "call_q31",
+      "arguments": [
+        2147483649
+      ],
+      "expected": {
+        "status": "trapped"
+      },
+      "baseline_native": {
+        "returncode": -6,
+        "status": "trapped"
+      },
+      "candidate_native": {
+        "returncode": -6,
+        "status": "trapped"
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 133,
+      "function": "risk_q31",
+      "arguments": [
+        2147483649
+      ],
+      "expected": {
+        "status": "trapped"
+      },
+      "baseline_native": {
+        "returncode": -6,
+        "status": "trapped"
+      },
+      "candidate_native": {
+        "returncode": -6,
+        "status": "trapped"
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 134,
+      "function": "call_q31",
+      "arguments": [
+        9223372036854775807
+      ],
+      "expected": {
+        "status": "trapped"
+      },
+      "baseline_native": {
+        "returncode": -6,
+        "status": "trapped"
+      },
+      "candidate_native": {
+        "returncode": -6,
+        "status": "trapped"
+      },
+      "both_vm_outcomes_match": true
+    },
+    {
+      "index": 135,
+      "function": "risk_q31",
+      "arguments": [
+        9223372036854775807
+      ],
+      "expected": {
+        "status": "trapped"
+      },
+      "baseline_native": {
+        "returncode": -6,
+        "status": "trapped"
+      },
+      "candidate_native": {
+        "returncode": -6,
+        "status": "trapped"
+      },
+      "both_vm_outcomes_match": true
+    }
+  ],
+  "adopted": false,
+  "universal_native_refinement_proved": false,
+  "training_executed": false,
+  "speed_or_net_benefit_claim": false,
+  "raw_measurements_not_embedded": "Full original artifact was read to EOF and SHA-256 checked. VM trace ledgers are omitted from this derivative; each VM outcome was rechecked above.",
+  "public_build_redacted_keys": [
+    "/native_build/commands/0/process_guard/capture_argv/0",
+    "/native_build/commands/1/argv/13",
+    "/native_build/commands/1/argv/16",
+    "/native_build/commands/1/process_guard/capture_argv/0",
+    "/native_build/commands/1/process_guard/capture_argv/20",
+    "/native_build/commands/1/process_guard/capture_argv/23"
+  ]
+}

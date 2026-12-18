@@ -1,0 +1,295 @@
+hia-asm.v1 hepta.hia.program.v8 cell_coupled_terminal_update_q24
+fn score_word(buf:mutbuf,offset:u64) -> (u64) effects(read,write,trap) entry(start)
+block start(buf:mutbuf,offset:u64)
+  zero:u64 = const() {"value":0}
+  jump loop(buf,offset,zero,zero)
+block loop(b:mutbuf,o:u64,i:u64,acc:u64)
+  eight:u64 = const() {"value":8}
+  more:bool = compare.lt(i,eight)
+  branch more byte(b,o,i,acc) done(acc)
+block byte(b1:mutbuf,o1:u64,i1:u64,a1:u64)
+  position:u64 = int.add.checked(o1,i1)
+  index:usize = int.cast(position) {"mode":"wrap"}
+  value:u8 = buffer.load(b1,index)
+  wide:u64 = int.cast(value) {"mode":"wrap"}
+  bits:u64 = const() {"value":8}
+  shift:u64 = int.mul.checked(i1,bits)
+  shifted:u64 = int.shl.checked(wide,shift)
+  next_acc:u64 = bit.or(a1,shifted)
+  one:u64 = const() {"value":1}
+  next_index:u64 = int.add.checked(i1,one)
+  jump loop(b1,o1,next_index,next_acc)
+block done(result:u64)
+  ret(result)
+end
+fn score_put(buf:mutbuf,offset:u64,value:u64) -> (u64) effects(read,write,trap) entry(start)
+block start(buf:mutbuf,offset:u64,value:u64)
+  zero:u64 = const() {"value":0}
+  jump loop(buf,offset,value,zero)
+block loop(b:mutbuf,o:u64,v:u64,i:u64)
+  eight:u64 = const() {"value":8}
+  more:bool = compare.lt(i,eight)
+  branch more byte(b,o,v,i) done()
+block byte(b1:mutbuf,o1:u64,v1:u64,i1:u64)
+  position:u64 = int.add.checked(o1,i1)
+  index:usize = int.cast(position) {"mode":"wrap"}
+  bits:u64 = const() {"value":8}
+  shift:u64 = int.mul.checked(i1,bits)
+  shifted:u64 = int.shr.checked(v1,shift)
+  octet:u8 = int.cast(shifted) {"mode":"wrap"}
+  _ = buffer.store(b1,index,octet)
+  one:u64 = const() {"value":1}
+  next_index:u64 = int.add.checked(i1,one)
+  jump loop(b1,o1,v1,next_index)
+block done()
+  result:u64 = const() {"value":0}
+  ret(result)
+end
+fn score_signed_word(buf:mutbuf,offset:u64) -> (i64) effects(read,write,trap) entry(start)
+block start(buf:mutbuf,offset:u64)
+  word_value:u64 = call(buf,offset) {"function":"score_word"}
+  result:i64 = int.cast(word_value) {"mode":"wrap"}
+  ret(result)
+end
+fn score_within(value:i64,lo:i64,hi:i64) -> (bool) effects() entry(start)
+block start(value:i64,lo:i64,hi:i64)
+  lower:bool = compare.ge(value,lo)
+  upper:bool = compare.le(value,hi)
+  result:bool = bool.and(lower,upper)
+  ret(result)
+end
+fn score_magnitude(value:i64) -> (i64) effects(trap) entry(start)
+block start(value:i64)
+  zero:i64 = const() {"value":0}
+  negative:bool = compare.lt(value,zero)
+  opposite:i64 = int.neg.checked(value)
+  result:i64 = select(negative,opposite,value)
+  ret(result)
+end
+fn linear_round_q48(accumulator:i64) -> (i64) effects(trap) entry(start)
+block start(accumulator:i64)
+  zero:i64 = const() {"value":0}
+  one:i64 = const() {"value":1}
+  scale:i64 = const() {"value":16777216}
+  half:i64 = const() {"value":8388608}
+  absolute:i64 = call(accumulator) {"function":"score_magnitude"}
+  quotient:i64 = int.div.checked(absolute,scale)
+  remainder:i64 = int.rem.checked(absolute,scale)
+  above:bool = compare.gt(remainder,half)
+  tie:bool = compare.eq(remainder,half)
+  parity:i64 = bit.and(quotient,one)
+  odd:bool = compare.eq(parity,one)
+  tie_up:bool = bool.and(tie,odd)
+  up:bool = bool.or(above,tie_up)
+  increment:i64 = select(up,one,zero)
+  rounded:i64 = int.add.checked(quotient,increment)
+  negative:bool = compare.lt(accumulator,zero)
+  opposite:i64 = int.neg.checked(rounded)
+  result:i64 = select(negative,opposite,rounded)
+  ret(result)
+end
+fn update_round_loss(accumulator:i64) -> (i64) effects(trap) entry(start)
+block start(accumulator:i64)
+  zero:i64 = const() {"value":0}
+  one:i64 = const() {"value":1}
+  scale:i64 = const() {"value":33554432}
+  half:i64 = const() {"value":16777216}
+  absolute:i64 = call(accumulator) {"function":"score_magnitude"}
+  quotient:i64 = int.div.checked(absolute,scale)
+  remainder:i64 = int.rem.checked(absolute,scale)
+  above:bool = compare.gt(remainder,half)
+  tie:bool = compare.eq(remainder,half)
+  parity:i64 = bit.and(quotient,one)
+  odd:bool = compare.eq(parity,one)
+  tie_up:bool = bool.and(tie,odd)
+  up:bool = bool.or(above,tie_up)
+  increment:i64 = select(up,one,zero)
+  rounded:i64 = int.add.checked(quotient,increment)
+  negative:bool = compare.lt(accumulator,zero)
+  opposite:i64 = int.neg.checked(rounded)
+  result:i64 = select(negative,opposite,rounded)
+  ret(result)
+end
+fn update_publish(buf:mutbuf,loss:i64,squared:i64,g0:i64,g1:i64,d0:i64,d1:i64,p0:i64,p1:i64,descent:i64,decision:u64,reason:u64) -> (u32) effects(read,write,trap) entry(start)
+block start(buf:mutbuf,loss:i64,squared:i64,g0:i64,g1:i64,d0:i64,d1:i64,p0:i64,p1:i64,descent:i64,decision:u64,reason:u64)
+  offset0:u64 = const() {"value":112}
+  bits0:u64 = int.cast(loss) {"mode":"wrap"}
+  ignored0:u64 = call(buf,offset0,bits0) {"function":"score_put"}
+  offset1:u64 = const() {"value":120}
+  bits1:u64 = int.cast(squared) {"mode":"wrap"}
+  ignored1:u64 = call(buf,offset1,bits1) {"function":"score_put"}
+  offset2:u64 = const() {"value":128}
+  bits2:u64 = int.cast(g0) {"mode":"wrap"}
+  ignored2:u64 = call(buf,offset2,bits2) {"function":"score_put"}
+  offset3:u64 = const() {"value":136}
+  bits3:u64 = int.cast(g1) {"mode":"wrap"}
+  ignored3:u64 = call(buf,offset3,bits3) {"function":"score_put"}
+  offset4:u64 = const() {"value":144}
+  bits4:u64 = int.cast(d0) {"mode":"wrap"}
+  ignored4:u64 = call(buf,offset4,bits4) {"function":"score_put"}
+  offset5:u64 = const() {"value":152}
+  bits5:u64 = int.cast(d1) {"mode":"wrap"}
+  ignored5:u64 = call(buf,offset5,bits5) {"function":"score_put"}
+  offset6:u64 = const() {"value":160}
+  bits6:u64 = int.cast(p0) {"mode":"wrap"}
+  ignored6:u64 = call(buf,offset6,bits6) {"function":"score_put"}
+  offset7:u64 = const() {"value":168}
+  bits7:u64 = int.cast(p1) {"mode":"wrap"}
+  ignored7:u64 = call(buf,offset7,bits7) {"function":"score_put"}
+  offset8:u64 = const() {"value":176}
+  bits8:u64 = int.cast(descent) {"mode":"wrap"}
+  ignored8:u64 = call(buf,offset8,bits8) {"function":"score_put"}
+  offset9:u64 = const() {"value":184}
+  ignored9:u64 = call(buf,offset9,decision) {"function":"score_put"}
+  offset10:u64 = const() {"value":192}
+  ignored10:u64 = call(buf,offset10,reason) {"function":"score_put"}
+  success:u32 = const() {"value":0}
+  ret(success)
+end
+fn cell_coupled_terminal_update(buf:mutbuf) -> (u32) effects(read,write,trap) entry(start)
+block start(buf:mutbuf)
+  actual:usize = buffer.len(buf)
+  expected:usize = const() {"value":200}
+  length_ok:bool = compare.eq(actual,expected)
+  branch length_ok header(buf) invalid()
+block header(bh:mutbuf)
+  magic_at:u64 = const() {"value":0}
+  magic:u64 = call(bh,magic_at) {"function":"score_word"}
+  version_at:u64 = const() {"value":8}
+  version:u64 = call(bh,version_at) {"function":"score_word"}
+  horizon_at:u64 = const() {"value":16}
+  horizon:u64 = call(bh,horizon_at) {"function":"score_word"}
+  reserved_at:u64 = const() {"value":24}
+  reserved:u64 = call(bh,reserved_at) {"function":"score_word"}
+  tag:u64 = const() {"value":3555086346639067464}
+  one:u64 = const() {"value":1}
+  maximum:u64 = const() {"value":32}
+  zero:u64 = const() {"value":0}
+  tag_ok:bool = compare.eq(magic,tag)
+  version_ok:bool = compare.eq(version,one)
+  low_ok:bool = compare.ge(horizon,one)
+  high_ok:bool = compare.le(horizon,maximum)
+  reserved_ok:bool = compare.eq(reserved,zero)
+  schema_ok:bool = bool.and(tag_ok,version_ok)
+  horizon_ok:bool = bool.and(low_ok,high_ok)
+  part_ok:bool = bool.and(schema_ok,horizon_ok)
+  header_ok:bool = bool.and(part_ok,reserved_ok)
+  branch header_ok read(bh) invalid()
+block read(br:mutbuf)
+  theta0_at:u64 = const() {"value":32}
+  theta0:i64 = call(br,theta0_at) {"function":"score_signed_word"}
+  theta1_at:u64 = const() {"value":40}
+  theta1:i64 = call(br,theta1_at) {"function":"score_signed_word"}
+  target_at:u64 = const() {"value":48}
+  target:i64 = call(br,target_at) {"function":"score_signed_word"}
+  reserved_input_at:u64 = const() {"value":56}
+  reserved_input:i64 = call(br,reserved_input_at) {"function":"score_signed_word"}
+  h0_at:u64 = const() {"value":64}
+  h0:i64 = call(br,h0_at) {"function":"score_signed_word"}
+  h1_at:u64 = const() {"value":72}
+  h1:i64 = call(br,h1_at) {"function":"score_signed_word"}
+  s00_at:u64 = const() {"value":80}
+  s00:i64 = call(br,s00_at) {"function":"score_signed_word"}
+  s01_at:u64 = const() {"value":88}
+  s01:i64 = call(br,s01_at) {"function":"score_signed_word"}
+  s10_at:u64 = const() {"value":96}
+  s10:i64 = call(br,s10_at) {"function":"score_signed_word"}
+  s11_at:u64 = const() {"value":104}
+  s11:i64 = call(br,s11_at) {"function":"score_signed_word"}
+  small_lo:i64 = const() {"value":-16777216}
+  small_hi:i64 = const() {"value":16777216}
+  state_lo:i64 = const() {"value":-134217728}
+  state_hi:i64 = const() {"value":134217728}
+  reserved_zero:i64 = const() {"value":0}
+  theta0_ok:bool = call(theta0,small_lo,small_hi) {"function":"score_within"}
+  theta1_ok:bool = call(theta1,small_lo,small_hi) {"function":"score_within"}
+  valid1:bool = bool.and(theta0_ok,theta1_ok)
+  target_ok:bool = call(target,small_lo,small_hi) {"function":"score_within"}
+  valid2:bool = bool.and(valid1,target_ok)
+  reserved_input_ok:bool = compare.eq(reserved_input,reserved_zero)
+  valid3:bool = bool.and(valid2,reserved_input_ok)
+  h0_ok:bool = call(h0,state_lo,state_hi) {"function":"score_within"}
+  valid4:bool = bool.and(valid3,h0_ok)
+  h1_ok:bool = call(h1,state_lo,state_hi) {"function":"score_within"}
+  valid5:bool = bool.and(valid4,h1_ok)
+  s00_ok:bool = call(s00,state_lo,state_hi) {"function":"score_within"}
+  valid6:bool = bool.and(valid5,s00_ok)
+  s01_ok:bool = call(s01,state_lo,state_hi) {"function":"score_within"}
+  valid7:bool = bool.and(valid6,s01_ok)
+  s10_ok:bool = call(s10,state_lo,state_hi) {"function":"score_within"}
+  valid8:bool = bool.and(valid7,s10_ok)
+  s11_ok:bool = call(s11,state_lo,state_hi) {"function":"score_within"}
+  valid9:bool = bool.and(valid8,s11_ok)
+  branch valid9 compute(br,theta0,theta1,target,h1,s10,s11) invalid()
+block compute(bc:mutbuf,t0c:i64,t1c:i64,rc:i64,yc:i64,s0c:i64,s1c:i64)
+  error:i64 = int.sub.checked(yc,rc)
+  squared:i64 = int.mul.checked(error,error)
+  loss:i64 = call(squared) {"function":"update_round_loss"}
+  product0:i64 = int.mul.checked(error,s0c)
+  product1:i64 = int.mul.checked(error,s1c)
+  g0:i64 = call(product0) {"function":"linear_round_q48"}
+  g1:i64 = call(product1) {"function":"linear_round_q48"}
+  quarter:i64 = const() {"value":4194304}
+  step_product0:i64 = int.mul.checked(g0,quarter)
+  step_product1:i64 = int.mul.checked(g1,quarter)
+  rounded_step0:i64 = call(step_product0) {"function":"linear_round_q48"}
+  rounded_step1:i64 = call(step_product1) {"function":"linear_round_q48"}
+  d0:i64 = int.neg.checked(rounded_step0)
+  d1:i64 = int.neg.checked(rounded_step1)
+  p0:i64 = int.add.checked(t0c,d0)
+  p1:i64 = int.add.checked(t1c,d1)
+  box_low:i64 = const() {"value":-16777216}
+  box_high:i64 = const() {"value":16777216}
+  p0_ok:bool = call(p0,box_low,box_high) {"function":"score_within"}
+  p1_ok:bool = call(p1,box_low,box_high) {"function":"score_within"}
+  box_ok:bool = bool.and(p0_ok,p1_ok)
+  branch box_ok nonzero(bc,loss,squared,g0,g1,d0,d1,p0,p1) outside(bc,loss,squared,g0,g1,d0,d1,p0,p1)
+block outside(bo:mutbuf,losso:i64,squaredo:i64,g0o:i64,g1o:i64,d0o:i64,d1o:i64,p0o:i64,p1o:i64)
+  zero_do:i64 = const() {"value":0}
+  decisiono:u64 = const() {"value":0}
+  reasono:u64 = const() {"value":1}
+  resulto:u32 = call(bo,losso,squaredo,g0o,g1o,d0o,d1o,p0o,p1o,zero_do,decisiono,reasono) {"function":"update_publish"}
+  ret(resulto)
+block zero_step(bz:mutbuf,lossz:i64,squaredz:i64,g0z:i64,g1z:i64,d0z:i64,d1z:i64,p0z:i64,p1z:i64)
+  zero_dz:i64 = const() {"value":0}
+  decisionz:u64 = const() {"value":0}
+  reasonz:u64 = const() {"value":2}
+  resultz:u32 = call(bz,lossz,squaredz,g0z,g1z,d0z,d1z,p0z,p1z,zero_dz,decisionz,reasonz) {"function":"update_publish"}
+  ret(resultz)
+block nonzero(bn:mutbuf,lossn:i64,squaredn:i64,g0n:i64,g1n:i64,d0n:i64,d1n:i64,p0n:i64,p1n:i64)
+  zero_n:i64 = const() {"value":0}
+  first_zero:bool = compare.eq(d0n,zero_n)
+  second_zero:bool = compare.eq(d1n,zero_n)
+  both_zero:bool = bool.and(first_zero,second_zero)
+  branch both_zero zero_step(bn,lossn,squaredn,g0n,g1n,d0n,d1n,p0n,p1n) check(bn,lossn,squaredn,g0n,g1n,d0n,d1n,p0n,p1n)
+block check(bk:mutbuf,lossk:i64,squaredk:i64,g0k:i64,g1k:i64,d0k:i64,d1k:i64,p0k:i64,p1k:i64)
+  dot0:i64 = int.mul.checked(g0k,d0k)
+  dot1:i64 = int.mul.checked(g1k,d1k)
+  dot:i64 = int.add.checked(dot0,dot1)
+  nine:i64 = const() {"value":9}
+  dot_term:i64 = int.mul.checked(nine,dot)
+  absolute0:i64 = call(d0k) {"function":"score_magnitude"}
+  absolute1:i64 = call(d1k) {"function":"score_magnitude"}
+  l1:i64 = int.add.checked(absolute0,absolute1)
+  allowance:i64 = const() {"value":621}
+  error_term:i64 = int.mul.checked(allowance,l1)
+  square0:i64 = int.mul.checked(d0k,d0k)
+  square1:i64 = int.mul.checked(d1k,d1k)
+  square_sum:i64 = int.add.checked(square0,square1)
+  curvature:i64 = const() {"value":32}
+  curvature_term:i64 = int.mul.checked(curvature,square_sum)
+  linear_terms:i64 = int.add.checked(dot_term,error_term)
+  descent:i64 = int.add.checked(linear_terms,curvature_term)
+  zero_k:i64 = const() {"value":0}
+  pass:bool = compare.lt(descent,zero_k)
+  zero_u:u64 = const() {"value":0}
+  one_u:u64 = const() {"value":1}
+  failed_u:u64 = const() {"value":3}
+  decision:u64 = select(pass,one_u,zero_u)
+  reason:u64 = select(pass,zero_u,failed_u)
+  result:u32 = call(bk,lossk,squaredk,g0k,g1k,d0k,d1k,p0k,p1k,descent,decision,reason) {"function":"update_publish"}
+  ret(result)
+block invalid()
+  invalid_status:u32 = const() {"value":1}
+  ret(invalid_status)
+end

@@ -3239,10 +3239,18 @@ mod tests {
         let temp_dir = TempDir::new()?;
         let mut config = build_config(&temp_dir).await?;
         let sqlite_home = temp_dir.path().join("sqlite-home");
-        std::fs::create_dir_all(&sqlite_home)?;
+        let mut sqlite_home_builder = std::fs::DirBuilder::new();
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::DirBuilderExt;
+            sqlite_home_builder.mode(0o700);
+        }
+        sqlite_home_builder.create(&sqlite_home)?;
+        let sqlite_home = sqlite_home.canonicalize()?;
         let sqlite = codex_state::SqliteConfig::new_for_testing(sqlite_home.as_path().abs());
         let logs_db_path = sqlite.logs_db_path();
-        std::fs::write(&logs_db_path, "not a sqlite database")?;
+        let corrupt_database = b"not a sqlite database";
+        std::fs::write(&logs_db_path, corrupt_database)?;
         config.sqlite = sqlite;
 
         let err =
@@ -3261,6 +3269,7 @@ mod tests {
             "startup error should preserve the SQLite corruption cause, got: {}",
             startup_error.detail()
         );
+        assert_eq!(std::fs::read(&logs_db_path)?, corrupt_database);
         Ok(())
     }
 

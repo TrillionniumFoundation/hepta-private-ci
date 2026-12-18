@@ -1,0 +1,287 @@
+{
+  "schema": "hcsn.audiomnist-encoder.data-stage.v1",
+  "scope": "Create an isolated data directory and upload fixed source bytes; no encoder training, new audio collection, or feature recomputation.",
+  "request_id": "hcsn-speech-encoder-data-stage-20261214-c57ca16c-v1",
+  "data_source_manifest_sha256": "c57ca16cbcc4254add7fe0208a1731b5c56d539afc9be5c32242295148b5c186",
+  "directory": "$REMOTE_HOME/HeptaRuntimeTasks/hcsn-speech-encoder-20261214-data-c57ca16cbcc4254a",
+  "stage_script_sha256": "df00c00eb92ab63ce0935852aa622e4834d7647a261d9565a28263307a8e807a",
+  "stage_script": "from pathlib import Path\nimport json,os\nparent=Path.home()/\"HeptaRuntimeTasks\"\nif parent.is_symlink() or not parent.is_dir():raise RuntimeError(\"STAGING_PARENT_INVALID\")\noutput=parent/\"hcsn-speech-encoder-20261214-data-c57ca16cbcc4254a\"\noutput.mkdir(mode=0o700,exist_ok=False)\nrows=Path(\"/proc/self/cgroup\").read_text().splitlines()\nunified=next(row.split(\":\",2)[2] for row in rows if row.startswith(\"0::\"))\ncg=Path(\"/sys/fs/cgroup\")/unified.lstrip(\"/\")\nlimits={name:(cg/name).read_text().strip() for name in (\"cpu.max\",\"memory.max\")}\nprint(json.dumps({\"purpose\":\"prepare_hash_identified_data_directory_and_check_1800_second_request_admission\",\"directory\":str(output),\"created\":True,\"data_sha256\":\"c57ca16cbcc4254add7fe0208a1731b5c56d539afc9be5c32242295148b5c186\",\"numeric_training_started\":False,\"pid\":os.getpid(),\"cgroup_limits\":limits}),flush=True)\n",
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "from pathlib import Path\nimport json,os\nparent=Path.home()/\"HeptaRuntimeTasks\"\nif parent.is_symlink() or not parent.is_dir():raise RuntimeError(\"STAGING_PARENT_INVALID\")\noutput=parent/\"hcsn-speech-encoder-20261214-data-c57ca16cbcc4254a\"\noutput.mkdir(mode=0o700,exist_ok=False)\nrows=Path(\"/proc/self/cgroup\").read_text().splitlines()\nunified=next(row.split(\":\",2)[2] for row in rows if row.startswith(\"0::\"))\ncg=Path(\"/sys/fs/cgroup\")/unified.lstrip(\"/\")\nlimits={name:(cg/name).read_text().strip() for name in (\"cpu.max\",\"memory.max\")}\nprint(json.dumps({\"purpose\":\"prepare_hash_identified_data_directory_and_check_1800_second_request_admission\",\"directory\":str(output),\"created\":True,\"data_sha256\":\"c57ca16cbcc4254add7fe0208a1731b5c56d539afc9be5c32242295148b5c186\",\"numeric_training_started\":False,\"pid\":os.getpid(),\"cgroup_limits\":limits}),flush=True)\n"
+    ],
+    "idempotency_key": "hcsn-speech-encoder-data-stage-20261214-c57ca16c-v1",
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 2147483648,
+    "timeout_seconds": 1800,
+    "env": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    }
+  },
+  "launch": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "-I",
+        "-B",
+        "-c",
+        "from pathlib import Path\nimport json,os\nparent=Path.home()/\"HeptaRuntimeTasks\"\nif parent.is_symlink() or not parent.is_dir():raise RuntimeError(\"STAGING_PARENT_INVALID\")\noutput=parent/\"hcsn-speech-encoder-20261214-data-c57ca16cbcc4254a\"\noutput.mkdir(mode=0o700,exist_ok=False)\nrows=Path(\"/proc/self/cgroup\").read_text().splitlines()\nunified=next(row.split(\":\",2)[2] for row in rows if row.startswith(\"0::\"))\ncg=Path(\"/sys/fs/cgroup\")/unified.lstrip(\"/\")\nlimits={name:(cg/name).read_text().strip() for name in (\"cpu.max\",\"memory.max\")}\nprint(json.dumps({\"purpose\":\"prepare_hash_identified_data_directory_and_check_1800_second_request_admission\",\"directory\":str(output),\"created\":True,\"data_sha256\":\"c57ca16cbcc4254add7fe0208a1731b5c56d539afc9be5c32242295148b5c186\",\"numeric_training_started\":False,\"pid\":os.getpid(),\"cgroup_limits\":limits}),flush=True)\n"
+      ],
+      "created_unix_ms": 1797258382208,
+      "cwd": null,
+      "env_keys": [
+        "MKL_NUM_THREADS",
+        "NUMEXPR_NUM_THREADS",
+        "OMP_NUM_THREADS",
+        "OPENBLAS_NUM_THREADS",
+        "VECLIB_MAXIMUM_THREADS"
+      ],
+      "executable": "/usr/bin/python3",
+      "execution_mode": "operator",
+      "host": "rog",
+      "id": "1a274f28b80-10ced-1992c",
+      "idempotency_key": "hcsn-speech-encoder-data-stage-20261214-c57ca16c-v1",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "$REMOTE_HOME/.local/state/hepta-runtime-mac-worker/jobs/1a274f28b80-10ced-1992c",
+      "request_digest": "2b86abf5712a16b93f57cc49ee007ff68a9d0ac450f952d9e3378b54e5b33cd2",
+      "request_fingerprint": 3136383261164050105,
+      "ssh_target": "rog-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a274f28b80-10ced-1992c"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a274f28b80-10ced-1992c"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "terminal_status": {
+    "at_unix_ms": 1797258384127,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a274f28b80-10ced-1992c",
+    "launch_nonce": "afe45d01168b621e72bfe7895b2acd1e",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 419,
+        "stored": 419
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "observed_stdout": {
+    "purpose": "prepare_hash_identified_data_directory_and_check_1800_second_request_admission",
+    "directory": "$REMOTE_HOME/HeptaRuntimeTasks/hcsn-speech-encoder-20261214-data-c57ca16cbcc4254a",
+    "created": true,
+    "data_sha256": "c57ca16cbcc4254add7fe0208a1731b5c56d539afc9be5c32242295148b5c186",
+    "numeric_training_started": false,
+    "pid": 2035536,
+    "cgroup_limits": {
+      "cpu.max": "100000 100000",
+      "memory.max": "2147483648"
+    }
+  },
+  "original_stdout_sha256": "646ef6c7c7dab262c903a3eee809f181dd233b37649bf62229629e960bae093a",
+  "original_stdout_bytes": 419,
+  "stderr_bytes": 0,
+  "request_timeout_seconds_accepted": 1800,
+  "admission_evidence_limit": "An immediate data-directory operation accepted a timeout_seconds=1800 request. It did not run for 1800 seconds, test the timer expiry, or establish an arbitrary upper bound.",
+  "intended_future_training_internal_budget_seconds": 1680,
+  "actual_cgroup_limits": {
+    "cpu.max": "100000 100000",
+    "memory.max": "2147483648"
+  },
+  "training_started": false,
+  "process_execution_count": 1,
+  "files": [
+    {
+      "name": "new_cal.npz",
+      "sha256": "a9076ed42c7fddd3726249a5ae06badfb8d566f437cac0c6555333b90a81aae6",
+      "size": 171212,
+      "create_only_expected_version": "absent",
+      "upload": {
+        "mode": 384,
+        "sha256": "a9076ed42c7fddd3726249a5ae06badfb8d566f437cac0c6555333b90a81aae6",
+        "size": 171212,
+        "version": "66306:46809000:171212:1797258457585758391:1797258457587336991",
+        "written": 171212
+      },
+      "readback": {
+        "metadata": {
+          "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "gid": 1000,
+          "link_count": 1,
+          "metadata_platform": "linux",
+          "mode": 384,
+          "uid": 1000,
+          "xattr_names": [],
+          "xattr_sha256": {}
+        },
+        "mode": 384,
+        "path": "$REMOTE_HOME/HeptaRuntimeTasks/hcsn-speech-encoder-20261214-data-c57ca16cbcc4254a/new_cal.npz",
+        "sha256": "a9076ed42c7fddd3726249a5ae06badfb8d566f437cac0c6555333b90a81aae6",
+        "size": 171212,
+        "version": "66306:46809000:171212:1797258457585758391:1797258457587336991"
+      }
+    },
+    {
+      "name": "new_dev.npz",
+      "sha256": "92b21f06f0eae6024b06968c8d24ed138eef80eedd1da25b894cba84965a9b02",
+      "size": 170700,
+      "create_only_expected_version": "absent",
+      "upload": {
+        "mode": 384,
+        "sha256": "92b21f06f0eae6024b06968c8d24ed138eef80eedd1da25b894cba84965a9b02",
+        "size": 170700,
+        "version": "66306:46809203:170700:1797258467469470968:1797258467480702342",
+        "written": 170700
+      },
+      "readback": {
+        "metadata": {
+          "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "gid": 1000,
+          "link_count": 1,
+          "metadata_platform": "linux",
+          "mode": 384,
+          "uid": 1000,
+          "xattr_names": [],
+          "xattr_sha256": {}
+        },
+        "mode": 384,
+        "path": "$REMOTE_HOME/HeptaRuntimeTasks/hcsn-speech-encoder-20261214-data-c57ca16cbcc4254a/new_dev.npz",
+        "sha256": "92b21f06f0eae6024b06968c8d24ed138eef80eedd1da25b894cba84965a9b02",
+        "size": 170700,
+        "version": "66306:46809203:170700:1797258467469470968:1797258467480702342"
+      }
+    },
+    {
+      "name": "new_test.npz",
+      "sha256": "ba83a9c2ecf5f29460231d517e05166aa28d32473fc71f6c702ee3375b454bc7",
+      "size": 510156,
+      "create_only_expected_version": "absent",
+      "upload": {
+        "mode": 384,
+        "sha256": "ba83a9c2ecf5f29460231d517e05166aa28d32473fc71f6c702ee3375b454bc7",
+        "size": 510156,
+        "version": "66306:46810912:510156:1797258486656588669:1797258486664398322",
+        "written": 510156
+      },
+      "readback": {
+        "metadata": {
+          "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "gid": 1000,
+          "link_count": 1,
+          "metadata_platform": "linux",
+          "mode": 384,
+          "uid": 1000,
+          "xattr_names": [],
+          "xattr_sha256": {}
+        },
+        "mode": 384,
+        "path": "$REMOTE_HOME/HeptaRuntimeTasks/hcsn-speech-encoder-20261214-data-c57ca16cbcc4254a/new_test.npz",
+        "sha256": "ba83a9c2ecf5f29460231d517e05166aa28d32473fc71f6c702ee3375b454bc7",
+        "size": 510156,
+        "version": "66306:46810912:510156:1797258486656588669:1797258486664398322"
+      }
+    },
+    {
+      "name": "SOURCE.json",
+      "sha256": "c57ca16cbcc4254add7fe0208a1731b5c56d539afc9be5c32242295148b5c186",
+      "size": 7199,
+      "create_only_expected_version": "absent",
+      "upload": {
+        "mode": 384,
+        "sha256": "c57ca16cbcc4254add7fe0208a1731b5c56d539afc9be5c32242295148b5c186",
+        "size": 7199,
+        "version": "66306:46811044:7199:1797258489169089295:1797258489176488269",
+        "written": 7199
+      },
+      "readback": {
+        "metadata": {
+          "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "gid": 1000,
+          "link_count": 1,
+          "metadata_platform": "linux",
+          "mode": 384,
+          "uid": 1000,
+          "xattr_names": [],
+          "xattr_sha256": {}
+        },
+        "mode": 384,
+        "path": "$REMOTE_HOME/HeptaRuntimeTasks/hcsn-speech-encoder-20261214-data-c57ca16cbcc4254a/SOURCE.json",
+        "sha256": "c57ca16cbcc4254add7fe0208a1731b5c56d539afc9be5c32242295148b5c186",
+        "size": 7199,
+        "version": "66306:46811044:7199:1797258489169089295:1797258489176488269"
+      }
+    },
+    {
+      "name": "LICENSE.AudioMNIST.txt",
+      "sha256": "35b1c571b8ddbbe2887fecbc7169956f38e36d0da2863b812f8a2fda62d77583",
+      "size": 1065,
+      "create_only_expected_version": "absent",
+      "upload": {
+        "mode": 384,
+        "sha256": "35b1c571b8ddbbe2887fecbc7169956f38e36d0da2863b812f8a2fda62d77583",
+        "size": 1065,
+        "version": "66306:46811266:1065:1797258493805087374:1797258493806653342",
+        "written": 1065
+      },
+      "readback": {
+        "metadata": {
+          "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "gid": 1000,
+          "link_count": 1,
+          "metadata_platform": "linux",
+          "mode": 384,
+          "uid": 1000,
+          "xattr_names": [],
+          "xattr_sha256": {}
+        },
+        "mode": 384,
+        "path": "$REMOTE_HOME/HeptaRuntimeTasks/hcsn-speech-encoder-20261214-data-c57ca16cbcc4254a/LICENSE.AudioMNIST.txt",
+        "sha256": "35b1c571b8ddbbe2887fecbc7169956f38e36d0da2863b812f8a2fda62d77583",
+        "size": 1065,
+        "version": "66306:46811266:1065:1797258493805087374:1797258493806653342"
+      }
+    }
+  ],
+  "all_upload_readback_identities_match": true,
+  "observed_process_start_contract": "Start an explicit executable and argv on one configured host. No shell syntax is parsed. Jobs have durable metadata and logs, survive MCP reconnects, require a stable idempotency_key, and may be resource-limited. This tool is part of plugin `h`.\n\nMCP server instructions: Filesystem tools. File lines render as `N:hh|content`; `N:hh` is the line id edit tools target, and edit results are diffs with fresh ids, so edits chain without re-viewing files. Reuse returned content and ids; read complete relevant blocks, then act on them. Each response costs a round trip: first decide what you need next, then request every call that doesn't depend on another's result in that one response.\n\nCompute resource discovery: for substantial training, rendering, scientific or batch computation,...\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__h_process_start(args: {\n  args?: Array<string>;\n  // Optional transient systemd CPUQuota percentage, 1..1000.\n  cpu_quota_percent?: number;\n  cwd?: string;\n  env?: { [key: string]: string; };\n  // Executable path or command name. Shell syntax is not accepted.\n  executable: string;\n  // Configured host name, never a raw SSH destination.\n  host: string;\n  // Mandatory stable operation key; exact retries reconcile the original durable job.\n  idempotency_key: string;\n  // Optional transient systemd MemoryMax in bytes.\n  memory_max_bytes?: number;\n  // Non-negative Unix nice adjustment, 0..19.\n  nice?: number;\n  // Optional standard input written once at process start (max 1 MiB).\n  stdin?: string;\n  // Optional process timeout. The remote supervisor terminates the process group.\n  timeout_seconds?: number;\n}): Promise<CallToolResult>; };\n```",
+  "retention_note": "The receipt preserves tool-owned identities and exact integer request fingerprint. Remote home is replaced with $REMOTE_HOME; original stdout byte length and SHA256 precede redaction. No credentials were accessed."
+}

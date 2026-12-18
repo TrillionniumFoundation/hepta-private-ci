@@ -1,0 +1,218 @@
+hia-asm.v1 hepta.hia.program.v6 hcsn_contact_q31_v1
+exports(call_q31,risk_q31)
+fn mul_q31(a:i64,b:i64) -> (i64) effects(trap) entry(entry)
+block entry(a:i64,b:i64)
+  zero:i64 = const() {"value":0}
+  half:i64 = const() {"value":1073741824}
+  denom:i64 = const() {"value":2147483648}
+  product:i64 = int.mul.checked(a,b)
+  negative:bool = compare.lt(product,zero)
+  negated:i64 = int.neg.checked(product)
+  magnitude:i64 = select(negative,negated,product)
+  biased:i64 = int.add.checked(magnitude,half)
+  quotient:i64 = int.div.checked(biased,denom)
+  minus_quotient:i64 = int.neg.checked(quotient)
+  rounded:i64 = select(negative,minus_quotient,quotient)
+  ret(rounded)
+end
+fn poly_call_positive(tq:i64) -> (i64) effects(trap) entry(entry)
+block entry(tq:i64)
+  acc16:i64 = const() {"value":0}
+  product15:i64 = call(acc16,tq) {"function":"mul_q31"}
+  coefficient15:i64 = const() {"value":0}
+  acc15:i64 = int.add.checked(product15,coefficient15)
+  product14:i64 = call(acc15,tq) {"function":"mul_q31"}
+  coefficient14:i64 = const() {"value":0}
+  acc14:i64 = int.add.checked(product14,coefficient14)
+  product13:i64 = call(acc14,tq) {"function":"mul_q31"}
+  coefficient13:i64 = const() {"value":0}
+  acc13:i64 = int.add.checked(product13,coefficient13)
+  product12:i64 = call(acc13,tq) {"function":"mul_q31"}
+  coefficient12:i64 = const() {"value":0}
+  acc12:i64 = int.add.checked(product12,coefficient12)
+  product11:i64 = call(acc12,tq) {"function":"mul_q31"}
+  coefficient11:i64 = const() {"value":0}
+  acc11:i64 = int.add.checked(product11,coefficient11)
+  product10:i64 = call(acc11,tq) {"function":"mul_q31"}
+  coefficient10:i64 = const() {"value":0}
+  acc10:i64 = int.add.checked(product10,coefficient10)
+  product9:i64 = call(acc10,tq) {"function":"mul_q31"}
+  coefficient9:i64 = const() {"value":1}
+  acc9:i64 = int.add.checked(product9,coefficient9)
+  product8:i64 = call(acc9,tq) {"function":"mul_q31"}
+  coefficient8:i64 = const() {"value":7}
+  acc8:i64 = int.add.checked(product8,coefficient8)
+  product7:i64 = call(acc8,tq) {"function":"mul_q31"}
+  coefficient7:i64 = const() {"value":-125}
+  acc7:i64 = int.add.checked(product7,coefficient7)
+  product6:i64 = call(acc7,tq) {"function":"mul_q31"}
+  coefficient6:i64 = const() {"value":-314}
+  acc6:i64 = int.add.checked(product6,coefficient6)
+  product5:i64 = call(acc6,tq) {"function":"mul_q31"}
+  coefficient5:i64 = const() {"value":2131}
+  acc5:i64 = int.add.checked(product5,coefficient5)
+  product4:i64 = call(acc5,tq) {"function":"mul_q31"}
+  coefficient4:i64 = const() {"value":305170}
+  acc4:i64 = int.add.checked(product4,coefficient4)
+  product3:i64 = call(acc4,tq) {"function":"mul_q31"}
+  coefficient3:i64 = const() {"value":-5160081}
+  acc3:i64 = int.add.checked(product3,coefficient3)
+  product2:i64 = call(acc3,tq) {"function":"mul_q31"}
+  coefficient2:i64 = const() {"value":48767693}
+  acc2:i64 = int.add.checked(product2,coefficient2)
+  product1:i64 = call(acc2,tq) {"function":"mul_q31"}
+  coefficient1:i64 = const() {"value":0}
+  acc1:i64 = int.add.checked(product1,coefficient1)
+  product0:i64 = call(acc1,tq) {"function":"mul_q31"}
+  coefficient0:i64 = const() {"value":0}
+  acc0:i64 = int.add.checked(product0,coefficient0)
+  ret(acc0)
+end
+fn poly_risk_positive(tq:i64) -> (i64) effects(trap) entry(entry)
+block entry(tq:i64)
+  acc16:i64 = const() {"value":0}
+  product15:i64 = call(acc16,tq) {"function":"mul_q31"}
+  coefficient15:i64 = const() {"value":0}
+  acc15:i64 = int.add.checked(product15,coefficient15)
+  product14:i64 = call(acc15,tq) {"function":"mul_q31"}
+  coefficient14:i64 = const() {"value":0}
+  acc14:i64 = int.add.checked(product14,coefficient14)
+  product13:i64 = call(acc14,tq) {"function":"mul_q31"}
+  coefficient13:i64 = const() {"value":0}
+  acc13:i64 = int.add.checked(product13,coefficient13)
+  product12:i64 = call(acc13,tq) {"function":"mul_q31"}
+  coefficient12:i64 = const() {"value":0}
+  acc12:i64 = int.add.checked(product12,coefficient12)
+  product11:i64 = call(acc12,tq) {"function":"mul_q31"}
+  coefficient11:i64 = const() {"value":0}
+  acc11:i64 = int.add.checked(product11,coefficient11)
+  product10:i64 = call(acc11,tq) {"function":"mul_q31"}
+  coefficient10:i64 = const() {"value":0}
+  acc10:i64 = int.add.checked(product10,coefficient10)
+  product9:i64 = call(acc10,tq) {"function":"mul_q31"}
+  coefficient9:i64 = const() {"value":1}
+  acc9:i64 = int.add.checked(product9,coefficient9)
+  product8:i64 = call(acc9,tq) {"function":"mul_q31"}
+  coefficient8:i64 = const() {"value":6}
+  acc8:i64 = int.add.checked(product8,coefficient8)
+  product7:i64 = call(acc8,tq) {"function":"mul_q31"}
+  coefficient7:i64 = const() {"value":-121}
+  acc7:i64 = int.add.checked(product7,coefficient7)
+  product6:i64 = call(acc7,tq) {"function":"mul_q31"}
+  coefficient6:i64 = const() {"value":-135}
+  acc6:i64 = int.add.checked(product6,coefficient6)
+  product5:i64 = call(acc6,tq) {"function":"mul_q31"}
+  coefficient5:i64 = const() {"value":-1088}
+  acc5:i64 = int.add.checked(product5,coefficient5)
+  product4:i64 = call(acc5,tq) {"function":"mul_q31"}
+  coefficient4:i64 = const() {"value":316554}
+  acc4:i64 = int.add.checked(product4,coefficient4)
+  product3:i64 = call(acc4,tq) {"function":"mul_q31"}
+  coefficient3:i64 = const() {"value":-5218278}
+  acc3:i64 = int.add.checked(product3,coefficient3)
+  product2:i64 = call(acc3,tq) {"function":"mul_q31"}
+  coefficient2:i64 = const() {"value":39434302}
+  acc2:i64 = int.add.checked(product2,coefficient2)
+  product1:i64 = call(acc2,tq) {"function":"mul_q31"}
+  coefficient1:i64 = const() {"value":-152172752}
+  acc1:i64 = int.add.checked(product1,coefficient1)
+  product0:i64 = call(acc1,tq) {"function":"mul_q31"}
+  coefficient0:i64 = const() {"value":245324244}
+  acc0:i64 = int.add.checked(product0,coefficient0)
+  ret(acc0)
+end
+fn poly_risk_negative(tq:i64) -> (i64) effects(trap) entry(entry)
+block entry(tq:i64)
+  acc16:i64 = const() {"value":0}
+  product15:i64 = call(acc16,tq) {"function":"mul_q31"}
+  coefficient15:i64 = const() {"value":0}
+  acc15:i64 = int.add.checked(product15,coefficient15)
+  product14:i64 = call(acc15,tq) {"function":"mul_q31"}
+  coefficient14:i64 = const() {"value":0}
+  acc14:i64 = int.add.checked(product14,coefficient14)
+  product13:i64 = call(acc14,tq) {"function":"mul_q31"}
+  coefficient13:i64 = const() {"value":0}
+  acc13:i64 = int.add.checked(product13,coefficient13)
+  product12:i64 = call(acc13,tq) {"function":"mul_q31"}
+  coefficient12:i64 = const() {"value":0}
+  acc12:i64 = int.add.checked(product12,coefficient12)
+  product11:i64 = call(acc12,tq) {"function":"mul_q31"}
+  coefficient11:i64 = const() {"value":0}
+  acc11:i64 = int.add.checked(product11,coefficient11)
+  product10:i64 = call(acc11,tq) {"function":"mul_q31"}
+  coefficient10:i64 = const() {"value":0}
+  acc10:i64 = int.add.checked(product10,coefficient10)
+  product9:i64 = call(acc10,tq) {"function":"mul_q31"}
+  coefficient9:i64 = const() {"value":0}
+  acc9:i64 = int.add.checked(product9,coefficient9)
+  product8:i64 = call(acc9,tq) {"function":"mul_q31"}
+  coefficient8:i64 = const() {"value":0}
+  acc8:i64 = int.add.checked(product8,coefficient8)
+  product7:i64 = call(acc8,tq) {"function":"mul_q31"}
+  coefficient7:i64 = const() {"value":0}
+  acc7:i64 = int.add.checked(product7,coefficient7)
+  product6:i64 = call(acc7,tq) {"function":"mul_q31"}
+  coefficient6:i64 = const() {"value":-1}
+  acc6:i64 = int.add.checked(product6,coefficient6)
+  product5:i64 = call(acc6,tq) {"function":"mul_q31"}
+  coefficient5:i64 = const() {"value":-52}
+  acc5:i64 = int.add.checked(product5,coefficient5)
+  product4:i64 = call(acc5,tq) {"function":"mul_q31"}
+  coefficient4:i64 = const() {"value":-3246}
+  acc4:i64 = int.add.checked(product4,coefficient4)
+  product3:i64 = call(acc4,tq) {"function":"mul_q31"}
+  coefficient3:i64 = const() {"value":-162318}
+  acc3:i64 = int.add.checked(product3,coefficient3)
+  product2:i64 = call(acc3,tq) {"function":"mul_q31"}
+  coefficient2:i64 = const() {"value":-6086910}
+  acc2:i64 = int.add.checked(product2,coefficient2)
+  product1:i64 = call(acc2,tq) {"function":"mul_q31"}
+  coefficient1:i64 = const() {"value":-152172752}
+  acc1:i64 = int.add.checked(product1,coefficient1)
+  product0:i64 = call(acc1,tq) {"function":"mul_q31"}
+  coefficient0:i64 = const() {"value":245324244}
+  acc0:i64 = int.add.checked(product0,coefficient0)
+  ret(acc0)
+end
+fn call_q31(tq:i64) -> (i64) effects(trap) entry(entry)
+block entry(tq:i64)
+  lower:i64 = const() {"value":-2147483648}
+  upper:i64 = const() {"value":2147483648}
+  below:bool = compare.lt(tq,lower)
+  above:bool = compare.gt(tq,upper)
+  invalid:bool = bool.or(below,above)
+  branch invalid reject() sign(tq)
+block reject()
+  trap bounds
+block sign(signed_tq:i64)
+  zero:i64 = const() {"value":0}
+  nonpositive:bool = compare.le(signed_tq,zero)
+  branch nonpositive stopped() alive(signed_tq)
+block stopped()
+  stopped_value:i64 = const() {"value":0}
+  ret(stopped_value)
+block alive(positive_tq:i64)
+  alive_value:i64 = call(positive_tq) {"function":"poly_call_positive"}
+  ret(alive_value)
+end
+fn risk_q31(tq:i64) -> (i64) effects(trap) entry(entry)
+block entry(tq:i64)
+  lower:i64 = const() {"value":-2147483648}
+  upper:i64 = const() {"value":2147483648}
+  below:bool = compare.lt(tq,lower)
+  above:bool = compare.gt(tq,upper)
+  invalid:bool = bool.or(below,above)
+  branch invalid reject() sign(tq)
+block reject()
+  trap bounds
+block sign(signed_tq:i64)
+  zero:i64 = const() {"value":0}
+  nonpositive:bool = compare.le(signed_tq,zero)
+  branch nonpositive stopped(signed_tq) alive(signed_tq)
+block stopped(negative_tq:i64)
+  stopped_value:i64 = call(negative_tq) {"function":"poly_risk_negative"}
+  ret(stopped_value)
+block alive(positive_tq:i64)
+  alive_value:i64 = call(positive_tq) {"function":"poly_risk_positive"}
+  ret(alive_value)
+end

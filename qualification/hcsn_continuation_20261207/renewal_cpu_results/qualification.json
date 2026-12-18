@@ -1,0 +1,441 @@
+{
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "torch": "2.6.0+cpu",
+  "torch_cuda": null,
+  "cuda_available": false,
+  "torch_threads": 1,
+  "source_sha256": {
+    "torch_renewal.py": "3c97543ed37fb0664ca5cf19e428d650d0c859ea6cb8d3549d65bee7532cbd53",
+    "qualify.py": "63eed4e86c941e36e2793b59cf441381b64751844c01329e2b849d6a9d19fe57",
+    "PROTOCOL.md": "b937a05bbff90ec43ee63b1e2b99a06a64ecc343ddd3baba81b71570ad53614c"
+  },
+  "reference_sha256": {
+    "finite_flow_grad.py": "6df05b9d0b3973476716295b107808e5f1c22b25d1ca8f8de96afa0d4bb03eb5",
+    "finite_renewal.py": "a68cb040935ef8d77661a7892bb1f8eb56c4a134a4ccdd957cf3dcc6a114185e",
+    "reset_operator.py": "ed5418a5e83d336fc74581d3931af3867a1b42f92702e79116a8165e07b25187"
+  },
+  "qualification": [
+    {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "case": "scalar",
+      "shape": [],
+      "forward_scaled_error": 1.4217899928760605e-16,
+      "jvp_scaled_error": 6.212898840104926e-16,
+      "vjp_scaled_error": 1.015258121667677e-15,
+      "mass_error": 0.0,
+      "derivative_mass_error": 0.0,
+      "probability_violation": 0.0
+    },
+    {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "case": "broadcast",
+      "shape": [
+        3,
+        6
+      ],
+      "forward_scaled_error": 3.1879224600091524e-16,
+      "jvp_scaled_error": 1.8469163182976657e-15,
+      "vjp_scaled_error": 2.193219076316369e-15,
+      "mass_error": 0.0,
+      "derivative_mass_error": 0.0,
+      "probability_violation": 0.0
+    },
+    {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "case": "integer_delay_transitions",
+      "shape": [
+        6
+      ],
+      "forward_scaled_error": 5.663136060623842e-16,
+      "jvp_scaled_error": 3.291266747414181e-16,
+      "vjp_scaled_error": 4.160054277499445e-16,
+      "mass_error": 0.0,
+      "derivative_mass_error": 0.0,
+      "probability_violation": 0.0
+    },
+    {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "case": "tails",
+      "shape": [
+        4
+      ],
+      "forward_scaled_error": 2.2472633413357555e-16,
+      "jvp_scaled_error": 1.6726006793942083e-15,
+      "vjp_scaled_error": 4.483274206297583e-16,
+      "mass_error": 0.0,
+      "derivative_mass_error": 0.0,
+      "probability_violation": 0.0
+    },
+    {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "case": "random_128",
+      "shape": [
+        128
+      ],
+      "forward_scaled_error": 5.291298100305855e-16,
+      "jvp_scaled_error": 3.877946083209453e-14,
+      "vjp_scaled_error": 4.2003333577051674e-14,
+      "mass_error": 0.0,
+      "derivative_mass_error": 0.0,
+      "probability_violation": 0.0
+    },
+    {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "case": "scalar",
+      "shape": [],
+      "forward_scaled_error": 6.363607619653625e-08,
+      "jvp_scaled_error": 3.5917551784140707e-07,
+      "vjp_scaled_error": 1.45333632700877e-07,
+      "mass_error": 0.0,
+      "derivative_mass_error": 0.0,
+      "probability_violation": 0.0
+    },
+    {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "case": "broadcast",
+      "shape": [
+        3,
+        6
+      ],
+      "forward_scaled_error": 1.3998301355364367e-07,
+      "jvp_scaled_error": 6.01995034909511e-07,
+      "vjp_scaled_error": 5.342319060471078e-07,
+      "mass_error": 0.0,
+      "derivative_mass_error": 0.0,
+      "probability_violation": 0.0
+    },
+    {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "case": "integer_delay_transitions",
+      "shape": [
+        6
+      ],
+      "forward_scaled_error": 9.682143569969828e-08,
+      "jvp_scaled_error": 1.5910584177569692e-07,
+      "vjp_scaled_error": 3.410045579417636e-07,
+      "mass_error": 0.0,
+      "derivative_mass_error": 0.0,
+      "probability_violation": 0.0
+    },
+    {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "case": "tails",
+      "shape": [
+        4
+      ],
+      "forward_scaled_error": 1.3553470613709728e-07,
+      "jvp_scaled_error": 3.6537894360082364e-07,
+      "vjp_scaled_error": 3.6100107858485487e-07,
+      "mass_error": 0.0,
+      "derivative_mass_error": 0.0,
+      "probability_violation": 0.0
+    },
+    {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "case": "random_128",
+      "shape": [
+        128
+      ],
+      "forward_scaled_error": 9.653834715670282e-07,
+      "jvp_scaled_error": 1.3642991822544215e-05,
+      "vjp_scaled_error": 1.4527490679988736e-05,
+      "mass_error": 0.0,
+      "derivative_mass_error": 0.0,
+      "probability_violation": 0.0
+    }
+  ],
+  "gradchecks": [
+    {
+      "device": "cpu",
+      "integer_delay_transition": false,
+      "pass": true
+    },
+    {
+      "device": "cpu",
+      "integer_delay_transition": true,
+      "pass": true
+    }
+  ],
+  "domain_checks": [
+    {
+      "device": "cpu",
+      "rejected": [
+        "time:-1.0",
+        "time:3.21",
+        "margin:0.0",
+        "sigma:0.0",
+        "mu:2.01",
+        "reset_margin:0.0",
+        "delay:0.0",
+        "time:nan",
+        "insufficient_fixed_term_cap"
+      ],
+      "expected": 9
+    }
+  ],
+  "benchmarks": [
+    {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "batch": 256,
+      "max_terms": 64,
+      "mode": "forward",
+      "repeats": 5,
+      "warmup": 2,
+      "seconds": [
+        0.002640011998664704,
+        0.0030875169995852048,
+        0.0031644309983676067,
+        0.002955766000013682,
+        0.0030240739997680066
+      ],
+      "median_seconds": 0.0030240739997680066,
+      "tuples_per_second": 84654.01310273465,
+      "incremental_peak_allocated_bytes": null,
+      "timing_scope": "resident input; synchronized forward or forward+backward; host validation and transfers excluded"
+    },
+    {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "batch": 256,
+      "max_terms": 64,
+      "mode": "forward_backward",
+      "repeats": 5,
+      "warmup": 2,
+      "seconds": [
+        0.0062802880001981976,
+        0.005095796999739832,
+        0.005213622000155738,
+        0.004701327001384925,
+        0.004960045000188984
+      ],
+      "median_seconds": 0.005095796999739832,
+      "tuples_per_second": 50237.480027769976,
+      "incremental_peak_allocated_bytes": null,
+      "timing_scope": "resident input; synchronized forward or forward+backward; host validation and transfers excluded"
+    },
+    {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "batch": 4096,
+      "max_terms": 64,
+      "mode": "forward",
+      "repeats": 5,
+      "warmup": 2,
+      "seconds": [
+        0.06581765400005679,
+        0.05305319299986877,
+        0.05589030500050285,
+        0.058104132000153186,
+        0.05441927300125826
+      ],
+      "median_seconds": 0.05589030500050285,
+      "tuples_per_second": 73286.41344797006,
+      "incremental_peak_allocated_bytes": null,
+      "timing_scope": "resident input; synchronized forward or forward+backward; host validation and transfers excluded"
+    },
+    {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "batch": 4096,
+      "max_terms": 64,
+      "mode": "forward_backward",
+      "repeats": 5,
+      "warmup": 2,
+      "seconds": [
+        0.0834739219990297,
+        0.16302259599979152,
+        0.1715480690018012,
+        0.07155174800027453,
+        0.07736097399902064
+      ],
+      "median_seconds": 0.0834739219990297,
+      "tuples_per_second": 49069.217090909086,
+      "incremental_peak_allocated_bytes": null,
+      "timing_scope": "resident input; synchronized forward or forward+backward; host validation and transfers excluded"
+    },
+    {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "batch": 16384,
+      "max_terms": 64,
+      "mode": "forward",
+      "repeats": 5,
+      "warmup": 2,
+      "seconds": [
+        0.201662852001391,
+        0.2969889100004366,
+        0.2816654340003879,
+        0.23739395399934438,
+        0.2478370589997212
+      ],
+      "median_seconds": 0.2478370589997212,
+      "tuples_per_second": 66107.95038533132,
+      "incremental_peak_allocated_bytes": null,
+      "timing_scope": "resident input; synchronized forward or forward+backward; host validation and transfers excluded"
+    },
+    {
+      "device": "cpu",
+      "dtype": "torch.float32",
+      "batch": 16384,
+      "max_terms": 64,
+      "mode": "forward_backward",
+      "repeats": 5,
+      "warmup": 2,
+      "seconds": [
+        0.6919733280010405,
+        0.7788096269996458,
+        0.4420119570004317,
+        0.31794385699868144,
+        0.3924585439999646
+      ],
+      "median_seconds": 0.4420119570004317,
+      "tuples_per_second": 37066.8705688068,
+      "incremental_peak_allocated_bytes": null,
+      "timing_scope": "resident input; synchronized forward or forward+backward; host validation and transfers excluded"
+    },
+    {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "batch": 256,
+      "max_terms": 64,
+      "mode": "forward",
+      "repeats": 5,
+      "warmup": 2,
+      "seconds": [
+        0.0029142660005163634,
+        0.002934316999017028,
+        0.003651158000138821,
+        0.00264583099851734,
+        0.002764192999165971
+      ],
+      "median_seconds": 0.0029142660005163634,
+      "tuples_per_second": 87843.73147634455,
+      "incremental_peak_allocated_bytes": null,
+      "timing_scope": "resident input; synchronized forward or forward+backward; host validation and transfers excluded"
+    },
+    {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "batch": 256,
+      "max_terms": 64,
+      "mode": "forward_backward",
+      "repeats": 5,
+      "warmup": 2,
+      "seconds": [
+        0.006321763999949326,
+        0.00770015499983856,
+        0.007657097999981488,
+        0.005534414000067045,
+        0.005756552000093507
+      ],
+      "median_seconds": 0.006321763999949326,
+      "tuples_per_second": 40495.02638852891,
+      "incremental_peak_allocated_bytes": null,
+      "timing_scope": "resident input; synchronized forward or forward+backward; host validation and transfers excluded"
+    },
+    {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "batch": 4096,
+      "max_terms": 64,
+      "mode": "forward",
+      "repeats": 5,
+      "warmup": 2,
+      "seconds": [
+        0.06400560099973518,
+        0.06990789600058633,
+        0.06617439600086072,
+        0.06416732899924682,
+        0.06668352399901778
+      ],
+      "median_seconds": 0.06617439600086072,
+      "tuples_per_second": 61897.05154160717,
+      "incremental_peak_allocated_bytes": null,
+      "timing_scope": "resident input; synchronized forward or forward+backward; host validation and transfers excluded"
+    },
+    {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "batch": 4096,
+      "max_terms": 64,
+      "mode": "forward_backward",
+      "repeats": 5,
+      "warmup": 2,
+      "seconds": [
+        0.14459469000030367,
+        0.16670593500020914,
+        0.13309642099920893,
+        0.14097134300027392,
+        0.14313846299955912
+      ],
+      "median_seconds": 0.14313846299955912,
+      "tuples_per_second": 28615.648891050452,
+      "incremental_peak_allocated_bytes": null,
+      "timing_scope": "resident input; synchronized forward or forward+backward; host validation and transfers excluded"
+    },
+    {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "batch": 16384,
+      "max_terms": 64,
+      "mode": "forward",
+      "repeats": 5,
+      "warmup": 2,
+      "seconds": [
+        0.304177066000193,
+        0.3175012829997286,
+        0.27833485299925087,
+        0.3216690959998232,
+        0.3047623910006223
+      ],
+      "median_seconds": 0.3047623910006223,
+      "tuples_per_second": 53759.91422762707,
+      "incremental_peak_allocated_bytes": null,
+      "timing_scope": "resident input; synchronized forward or forward+backward; host validation and transfers excluded"
+    },
+    {
+      "device": "cpu",
+      "dtype": "torch.float64",
+      "batch": 16384,
+      "max_terms": 64,
+      "mode": "forward_backward",
+      "repeats": 5,
+      "warmup": 2,
+      "seconds": [
+        0.7051235319995612,
+        1.554829978998896,
+        2.056201080999017,
+        0.6774925869995059,
+        2.0597544140000537
+      ],
+      "median_seconds": 1.554829978998896,
+      "tuples_per_second": 10537.486555635569,
+      "incremental_peak_allocated_bytes": null,
+      "timing_scope": "resident input; synchronized forward or forward+backward; host validation and transfers excluded"
+    }
+  ],
+  "skipped": [],
+  "measured_cpu_to_cuda_ratios": [],
+  "gates": {
+    "fp64_value_and_derivatives": true,
+    "fp32_value_and_derivatives": true,
+    "probability_and_mass": true,
+    "independent_gradcheck": true,
+    "domain_rejections": true,
+    "nonempty_qualification": true
+  },
+  "all_pass": true,
+  "seconds": 21.53726105199894
+}

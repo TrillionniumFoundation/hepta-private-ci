@@ -57,7 +57,7 @@ fn fixture() -> Result<(MemoryRequestV1, MemoryReadoutV1, Owner), HnmfContractEr
         status: MemoryReadStatusV1::Ok,
         value: 7.into(),
         source_ids: sources.clone(),
-        generation: ContractGenerationV1::new(1)?,
+        generation: ContractGenerationV1::new(/*value*/ 1)?,
         snapshot_digest: ContractDigestV1::from_digest(Digest32::of_bytes(b"snapshot"))?,
         prediction_kind: MemoryPredictionKindV1::ModelPrediction,
         cell_digests: vec![
@@ -102,7 +102,7 @@ fn changed_request_epoch_or_budget_fails_before_source_access() -> Result<(), Hn
     let (request, readout, owner) = fixture()?;
     let mut mutations = vec![readout.clone(); 5];
     mutations[0].query_id = ContractIdV1::new("query:other")?;
-    mutations[1].generation = ContractGenerationV1::new(2)?;
+    mutations[1].generation = ContractGenerationV1::new(/*value*/ 2)?;
     mutations[2].snapshot_digest = ContractDigestV1::from_digest(Digest32::of_bytes(b"other"))?;
     mutations[3].hops = 4;
     mutations[4]

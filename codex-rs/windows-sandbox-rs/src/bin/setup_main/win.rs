@@ -2,6 +2,9 @@ mod firewall;
 mod no_reparse_dir;
 mod read_acl_mutex;
 
+#[path = "../../setup_mutex.rs"]
+mod setup_mutex;
+
 use anyhow::Context;
 use anyhow::Result;
 use base64::Engine;
@@ -484,6 +487,15 @@ fn real_main() -> Result<()> {
             ),
         )));
     }
+    // This distinct writer lock lives in the process that actually mutates setup state.
+    // It also covers direct helper invocations and survives an orchestrator's exit.
+    // Background read grants keep their existing separate read-ACL coordination.
+    let _setup_writer = match payload.mode {
+        SetupMode::ReadAclsOnly => None,
+        SetupMode::ProvisionOnly | SetupMode::Full => Some(setup_mutex::acquire_named_mutex(
+            "Global\\CodexSandboxSetupWriter",
+        )?),
+    };
     let sbx_dir = sandbox_dir(&payload.codex_home);
     std::fs::create_dir_all(&sbx_dir).map_err(|err| {
         anyhow::Error::new(SetupFailure::new(
@@ -501,15 +513,7 @@ fn real_main() -> Result<()> {
     if let Err(err) = &result {
         let _ = log_line(&mut log, &format!("setup error: {err:?}"));
         log_note(&format!("setup error: {err:?}"), Some(sbx_dir.as_path()));
-        let failure = extract_setup_failure(err)
-            .map(|f| SetupFailure::new(f.code, f.message.clone()))
-            .unwrap_or_else(|| {
-                SetupFailure::new(SetupErrorCode::HelperUnknownError, err.to_string())
-            });
-        let report = SetupErrorReport {
-            code: failure.code,
-            message: failure.message,
-        };
+        let report = SetupErrorReport::from_error(err);
         if let Err(write_err) = write_setup_error_report(&payload.codex_home, &report) {
             let _ = log_line(
                 &mut log,

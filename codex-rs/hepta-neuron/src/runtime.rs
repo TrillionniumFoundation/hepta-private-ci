@@ -23,6 +23,9 @@ mod bound;
 mod output;
 #[path = "runtime_prepared.rs"]
 mod prepared;
+#[path = "runtime_shadow.rs"]
+mod shadow;
+pub use shadow::NeuronShadowRuntimeV1;
 
 #[derive(Clone)]
 struct PendingWitness {

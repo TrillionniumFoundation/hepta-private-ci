@@ -1,3 +1,5 @@
+load("@crates//:defs.bzl", "all_crate_deps")
+load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_test")
 load("//:defs.bzl", "codex_rust_crate")
 
 codex_rust_crate(
@@ -21,4 +23,48 @@ exports_files(
         "fixtures/hcsn-pen-phase-v1-rows.bin",
     ],
     visibility = ["//codex-rs/hepta-agentd:__pkg__"],
+)
+
+rust_binary(
+    name = "head_ridge_compile",
+    testonly = True,
+    srcs = ["examples/head_ridge_compile.rs"],
+    crate_name = "head_ridge_compile",
+    edition = "2024",
+    deps = [":hepta-neuron"] + all_crate_deps(
+        normal = True,
+        normal_dev = True,
+    ),
+)
+
+rust_binary(
+    name = "head_sdd_compile",
+    testonly = True,
+    srcs = [
+        "examples/head_sdd_compile.rs",
+        "examples/head_sdd_compile/tests.rs",
+    ],
+    crate_name = "head_sdd_compile",
+    crate_root = "examples/head_sdd_compile.rs",
+    edition = "2024",
+    deps = [":hepta-neuron"] + all_crate_deps(
+        normal = True,
+        normal_dev = True,
+    ),
+)
+
+rust_test(
+    name = "head_sdd_compile_tests",
+    srcs = [
+        "examples/head_sdd_compile.rs",
+        "examples/head_sdd_compile/tests.rs",
+    ],
+    compile_data = ["//research/pft_boundary_solver_20261214/psd_sum_replay:request.json"],
+    crate_name = "head_sdd_compile_tests",
+    crate_root = "examples/head_sdd_compile.rs",
+    edition = "2024",
+    deps = [":hepta-neuron"] + all_crate_deps(
+        normal = True,
+        normal_dev = True,
+    ),
 )

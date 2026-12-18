@@ -601,7 +601,7 @@ pub(crate) fn digest_q24_vector(domain: &[u8], values: &[i64]) -> Digest32 {
     Digest32::of_bytes(&bytes)
 }
 
-fn push_id(bytes: &mut Vec<u8>, value: &StableId) -> Result<(), NeuronRuntimeError> {
+pub(crate) fn push_id(bytes: &mut Vec<u8>, value: &StableId) -> Result<(), NeuronRuntimeError> {
     let raw = value.as_str().as_bytes();
     let length = u32::try_from(raw.len()).map_err(|_| NeuronRuntimeError::Arithmetic)?;
     bytes.extend_from_slice(&length.to_be_bytes());

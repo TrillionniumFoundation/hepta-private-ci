@@ -53,6 +53,45 @@ impl Service<'_> {
         Ok(results)
     }
 
+    pub(crate) fn find_legacy_default_items(
+        &self,
+        service: &str,
+        user: &str,
+    ) -> Result<Vec<OwnedObjectPath>> {
+        let ss = self
+            .ss
+            .lock()
+            .expect("Mutex failure in credential store: please report a bug");
+        let attributes = HashMap::from([
+            ("service", service),
+            ("username", user),
+            ("target", "default"),
+        ]);
+        let search = ss.search_items(attributes).map_err(decode_error)?;
+        let count = search.unlocked.len() + search.locked.len();
+        if count == 0 {
+            let collection = ss.get_default_collection().map_err(decode_error)?;
+            let attributes = HashMap::from([("service", service), ("username", user)]);
+            return Ok(collection
+                .search_items(attributes)
+                .map_err(decode_error)?
+                .into_iter()
+                .map(|item| item.item_path)
+                .collect());
+        }
+        // As in keyring 3.x, an ambiguous match is reported before unlocking.
+        if count == 1 && !search.locked.is_empty() {
+            let item_refs: Vec<&Item> = search.locked.iter().collect();
+            ss.unlock_all(item_refs.as_slice()).map_err(decode_error)?;
+        }
+        Ok(search
+            .unlocked
+            .iter()
+            .chain(search.locked.iter())
+            .map(|item| item.item_path.clone())
+            .collect())
+    }
+
     pub(crate) fn create_item(
         &self,
         collection: &str,

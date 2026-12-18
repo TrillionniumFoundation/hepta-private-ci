@@ -1,0 +1,732 @@
+{
+  "complete": true,
+  "entrypoint_cpu_ns": 17378322766,
+  "entrypoint_wall_ns": 17694056294,
+  "event_preparation_cpu_ns": {
+    "1": 329696649,
+    "256": 6399000,
+    "64": 12888363,
+    "65536": 4968952,
+    "8": 52954708
+  },
+  "implementation_manifest_sha256": "26674495d241bdb7da980eb7163e9239af023b41096e5b27a9aaf36f9ca79fe1",
+  "metadata": {
+    "dataset_sha256": "118f91e31b0894d399bb940bc143cd0b8e9732f077c7219d9fbc525bfebf5bb9",
+    "dense_constructor": "unchanged R17 Engine A",
+    "direct_source_sha256": "9b2aec2f50070e116748a1d14bdc5475153719b950cbeeec63ed8c33358da303",
+    "numpy": "2.3.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16",
+    "restoration": {
+      "ast_unchanged": true,
+      "canonical_bytes": 9033,
+      "canonical_git_blob": "1549e6b2db31fa0f18d9d9dcde4d0543ede4f829",
+      "canonical_sha256": "24dd3989f6f67377e3b040e1ff2ef7e4cd87a13efaa626df4ba8d41d71690d3e",
+      "original_repository_bytes_unchanged": true,
+      "restored_bytes": 9034,
+      "restored_sha256": "2495548fe70a6cc28c7754b9ee94f9d252e18ad247867f861862f636d374d36b",
+      "transformation": "append exactly one LF at EOF"
+    },
+    "scipy": "1.17.0"
+  },
+  "mode": "state",
+  "order_seed": 18023,
+  "repeats": 3,
+  "runs": [
+    {
+      "arm": "SPARSE",
+      "boundary_count": 88,
+      "boundary_digest": "c34c1277ad88494501481b66babc05c4fc7288b1684ea998c6cb66ca56fc072d",
+      "cost_ns": {
+        "construction": 66528,
+        "insertion": 1441848053,
+        "removal": 452943003,
+        "snapshot_copy": 688494
+      },
+      "cpu_ns": 1939655756,
+      "identity": "w1-SPARSE-r0",
+      "measured_other_cpu_ns": 44109678,
+      "outer_run_and_diagnostic_cpu_ns": 1943223306,
+      "removal_index_and_member_maintenance_included": true,
+      "repeat": 0,
+      "support_index_and_owned_storage_included_in_insertion": true,
+      "version": 31214,
+      "wall_ns": 2090471709,
+      "width": 1
+    },
+    {
+      "arm": "DENSE",
+      "boundary_count": 88,
+      "boundary_digest": "c34c1277ad88494501481b66babc05c4fc7288b1684ea998c6cb66ca56fc072d",
+      "cost_ns": {
+        "construction": 73103,
+        "insertion": 747839396,
+        "removal": 397309990,
+        "snapshot_copy": 961893
+      },
+      "cpu_ns": 1166758141,
+      "identity": "w1-DENSE-r0",
+      "measured_other_cpu_ns": 20573759,
+      "outer_run_and_diagnostic_cpu_ns": 1173876931,
+      "removal_index_and_member_maintenance_included": true,
+      "repeat": 0,
+      "support_index_and_owned_storage_included_in_insertion": true,
+      "version": 31214,
+      "wall_ns": 1168703967,
+      "width": 1
+    },
+    {
+      "arm": "SPARSE",
+      "boundary_count": 88,
+      "boundary_digest": "c34c1277ad88494501481b66babc05c4fc7288b1684ea998c6cb66ca56fc072d",
+      "cost_ns": {
+        "construction": 45883,
+        "insertion": 1195091308,
+        "removal": 381278252,
+        "snapshot_copy": 646588
+      },
+      "cpu_ns": 1606155346,
+      "identity": "w1-SPARSE-r1",
+      "measured_other_cpu_ns": 29093315,
+      "outer_run_and_diagnostic_cpu_ns": 1609814374,
+      "removal_index_and_member_maintenance_included": true,
+      "repeat": 1,
+      "support_index_and_owned_storage_included_in_insertion": true,
+      "version": 31214,
+      "wall_ns": 1714331590,
+      "width": 1
+    },
+    {
+      "arm": "DENSE",
+      "boundary_count": 88,
+      "boundary_digest": "c34c1277ad88494501481b66babc05c4fc7288b1684ea998c6cb66ca56fc072d",
+      "cost_ns": {
+        "construction": 73855,
+        "insertion": 572074978,
+        "removal": 556933227,
+        "snapshot_copy": 3116225
+      },
+      "cpu_ns": 1156034858,
+      "identity": "w1-DENSE-r1",
+      "measured_other_cpu_ns": 23836573,
+      "outer_run_and_diagnostic_cpu_ns": 1162595215,
+      "removal_index_and_member_maintenance_included": true,
+      "repeat": 1,
+      "support_index_and_owned_storage_included_in_insertion": true,
+      "version": 31214,
+      "wall_ns": 1165405298,
+      "width": 1
+    },
+    {
+      "arm": "DENSE",
+      "boundary_count": 88,
+      "boundary_digest": "c34c1277ad88494501481b66babc05c4fc7288b1684ea998c6cb66ca56fc072d",
+      "cost_ns": {
+        "construction": 237231,
+        "insertion": 605099394,
+        "removal": 400425346,
+        "snapshot_copy": 523917
+      },
+      "cpu_ns": 1023237415,
+      "identity": "w1-DENSE-r2",
+      "measured_other_cpu_ns": 16951527,
+      "outer_run_and_diagnostic_cpu_ns": 1026755554,
+      "removal_index_and_member_maintenance_included": true,
+      "repeat": 2,
+      "support_index_and_owned_storage_included_in_insertion": true,
+      "version": 31214,
+      "wall_ns": 1023315775,
+      "width": 1
+    },
+    {
+      "arm": "SPARSE",
+      "boundary_count": 88,
+      "boundary_digest": "c34c1277ad88494501481b66babc05c4fc7288b1684ea998c6cb66ca56fc072d",
+      "cost_ns": {
+        "construction": 333716,
+        "insertion": 946121618,
+        "removal": 378886886,
+        "snapshot_copy": 615660
+      },
+      "cpu_ns": 1351501172,
+      "identity": "w1-SPARSE-r2",
+      "measured_other_cpu_ns": 25543292,
+      "outer_run_and_diagnostic_cpu_ns": 1355876027,
+      "removal_index_and_member_maintenance_included": true,
+      "repeat": 2,
+      "support_index_and_owned_storage_included_in_insertion": true,
+      "version": 31214,
+      "wall_ns": 1358878077,
+      "width": 1
+    },
+    {
+      "arm": "DENSE",
+      "boundary_count": 88,
+      "boundary_digest": "297fcaa70ab4b9b43b1f81addd5d044fed2c72e7890002d1d74451a202a36364",
+      "cost_ns": {
+        "construction": 100318,
+        "insertion": 147772210,
+        "removal": 157864956,
+        "snapshot_copy": 2343694
+      },
+      "cpu_ns": 310878596,
+      "identity": "w8-DENSE-r0",
+      "measured_other_cpu_ns": 2797418,
+      "outer_run_and_diagnostic_cpu_ns": 314284310,
+      "removal_index_and_member_maintenance_included": true,
+      "repeat": 0,
+      "support_index_and_owned_storage_included_in_insertion": true,
+      "version": 3943,
+      "wall_ns": 311608874,
+      "width": 8
+    },
+    {
+      "arm": "SPARSE",
+      "boundary_count": 88,
+      "boundary_digest": "297fcaa70ab4b9b43b1f81addd5d044fed2c72e7890002d1d74451a202a36364",
+      "cost_ns": {
+        "construction": 44274,
+        "insertion": 276360173,
+        "removal": 138377931,
+        "snapshot_copy": 549369
+      },
+      "cpu_ns": 418965686,
+      "identity": "w8-SPARSE-r0",
+      "measured_other_cpu_ns": 3633939,
+      "outer_run_and_diagnostic_cpu_ns": 422036506,
+      "removal_index_and_member_maintenance_included": true,
+      "repeat": 0,
+      "support_index_and_owned_storage_included_in_insertion": true,
+      "version": 3943,
+      "wall_ns": 423059828,
+      "width": 8
+    },
+    {
+      "arm": "SPARSE",
+      "boundary_count": 88,
+      "boundary_digest": "297fcaa70ab4b9b43b1f81addd5d044fed2c72e7890002d1d74451a202a36364",
+      "cost_ns": {
+        "construction": 86597,
+        "insertion": 270885658,
+        "removal": 160324228,
+        "snapshot_copy": 486427
+      },
+      "cpu_ns": 435647722,
+      "identity": "w8-SPARSE-r1",
+      "measured_other_cpu_ns": 3864812,
+      "outer_run_and_diagnostic_cpu_ns": 438927270,
+      "removal_index_and_member_maintenance_included": true,
+      "repeat": 1,
+      "support_index_and_owned_storage_included_in_insertion": true,
+      "version": 3943,
+      "wall_ns": 435768374,
+      "width": 8
+    },
+    {
+      "arm": "DENSE",
+      "boundary_count": 88,
+      "boundary_digest": "297fcaa70ab4b9b43b1f81addd5d044fed2c72e7890002d1d74451a202a36364",
+      "cost_ns": {
+        "construction": 38258,
+        "insertion": 202997176,
+        "removal": 148191119,
+        "snapshot_copy": 873468
+      },
+      "cpu_ns": 355913274,
+      "identity": "w8-DENSE-r1",
+      "measured_other_cpu_ns": 3813253,
+      "outer_run_and_diagnostic_cpu_ns": 359339021,
+      "removal_index_and_member_maintenance_included": true,
+      "repeat": 1,
+      "support_index_and_owned_storage_included_in_insertion": true,
+      "version": 3943,
+      "wall_ns": 355929141,
+      "width": 8
+    },
+    {
+      "arm": "SPARSE",
+      "boundary_count": 88,
+      "boundary_digest": "297fcaa70ab4b9b43b1f81addd5d044fed2c72e7890002d1d74451a202a36364",
+      "cost_ns": {
+        "construction": 40657,
+        "insertion": 305915074,
+        "removal": 186208839,
+        "snapshot_copy": 706660
+      },
+      "cpu_ns": 497604913,
+      "identity": "w8-SPARSE-r2",
+      "measured_other_cpu_ns": 4733683,
+      "outer_run_and_diagnostic_cpu_ns": 507439216,
+      "removal_index_and_member_maintenance_included": true,
+      "repeat": 2,
+      "support_index_and_owned_storage_included_in_insertion": true,
+      "version": 3943,
+      "wall_ns": 498749158,
+      "width": 8
+    },
+    {
+      "arm": "DENSE",
+      "boundary_count": 88,
+      "boundary_digest": "297fcaa70ab4b9b43b1f81addd5d044fed2c72e7890002d1d74451a202a36364",
+      "cost_ns": {
+        "construction": 177119,
+        "insertion": 193968783,
+        "removal": 161963289,
+        "snapshot_copy": 636330
+      },
+      "cpu_ns": 361214780,
+      "identity": "w8-DENSE-r2",
+      "measured_other_cpu_ns": 4469259,
+      "outer_run_and_diagnostic_cpu_ns": 364948426,
+      "removal_index_and_member_maintenance_included": true,
+      "repeat": 2,
+      "support_index_and_owned_storage_included_in_insertion": true,
+      "version": 3943,
+      "wall_ns": 361251799,
+      "width": 8
+    },
+    {
+      "arm": "DENSE",
+      "boundary_count": 88,
+      "boundary_digest": "3b509b96320707f8f9d579e1ee0c0a18af9904148229eb8c9018150d5f15ee99",
+      "cost_ns": {
+        "construction": 59600,
+        "insertion": 108760774,
+        "removal": 119131756,
+        "snapshot_copy": 888220
+      },
+      "cpu_ns": 229742610,
+      "identity": "w64-DENSE-r0",
+      "measured_other_cpu_ns": 902260,
+      "outer_run_and_diagnostic_cpu_ns": 233319518,
+      "removal_index_and_member_maintenance_included": true,
+      "repeat": 0,
+      "support_index_and_owned_storage_included_in_insertion": true,
+      "version": 531,
+      "wall_ns": 229801510,
+      "width": 64
+    },
+    {
+      "arm": "SPARSE",
+      "boundary_count": 88,
+      "boundary_digest": "3b509b96320707f8f9d579e1ee0c0a18af9904148229eb8c9018150d5f15ee99",
+      "cost_ns": {
+        "construction": 49042,
+        "insertion": 235813128,
+        "removal": 160760069,
+        "snapshot_copy": 1037825
+      },
+      "cpu_ns": 399366299,
+      "identity": "w64-SPARSE-r0",
+      "measured_other_cpu_ns": 1706235,
+      "outer_run_and_diagnostic_cpu_ns": 402613418,
+      "removal_index_and_member_maintenance_included": true,
+      "repeat": 0,
+      "support_index_and_owned_storage_included_in_insertion": true,
+      "version": 531,
+      "wall_ns": 400845225,
+      "width": 64
+    },
+    {
+      "arm": "SPARSE",
+      "boundary_count": 88,
+      "boundary_digest": "3b509b96320707f8f9d579e1ee0c0a18af9904148229eb8c9018150d5f15ee99",
+      "cost_ns": {
+        "construction": 135895,
+        "insertion": 281120234,
+        "removal": 182985523,
+        "snapshot_copy": 849045
+      },
+      "cpu_ns": 467153412,
+      "identity": "w64-SPARSE-r1",
+      "measured_other_cpu_ns": 2062715,
+      "outer_run_and_diagnostic_cpu_ns": 471015808,
+      "removal_index_and_member_maintenance_included": true,
+      "repeat": 1,
+      "support_index_and_owned_storage_included_in_insertion": true,
+      "version": 531,
+      "wall_ns": 467185439,
+      "width": 64
+    },
+    {
+      "arm": "DENSE",
+      "boundary_count": 88,
+      "boundary_digest": "3b509b96320707f8f9d579e1ee0c0a18af9904148229eb8c9018150d5f15ee99",
+      "cost_ns": {
+        "construction": 82179,
+        "insertion": 128834450,
+        "removal": 156514622,
+        "snapshot_copy": 1881710
+      },
+      "cpu_ns": 289018480,
+      "identity": "w64-DENSE-r1",
+      "measured_other_cpu_ns": 1705519,
+      "outer_run_and_diagnostic_cpu_ns": 292506655,
+      "removal_index_and_member_maintenance_included": true,
+      "repeat": 1,
+      "support_index_and_owned_storage_included_in_insertion": true,
+      "version": 531,
+      "wall_ns": 294797367,
+      "width": 64
+    },
+    {
+      "arm": "SPARSE",
+      "boundary_count": 88,
+      "boundary_digest": "3b509b96320707f8f9d579e1ee0c0a18af9904148229eb8c9018150d5f15ee99",
+      "cost_ns": {
+        "construction": 45317,
+        "insertion": 234478136,
+        "removal": 163737896,
+        "snapshot_copy": 1033673
+      },
+      "cpu_ns": 401109302,
+      "identity": "w64-SPARSE-r2",
+      "measured_other_cpu_ns": 1814280,
+      "outer_run_and_diagnostic_cpu_ns": 407959902,
+      "removal_index_and_member_maintenance_included": true,
+      "repeat": 2,
+      "support_index_and_owned_storage_included_in_insertion": true,
+      "version": 531,
+      "wall_ns": 402596190,
+      "width": 64
+    },
+    {
+      "arm": "DENSE",
+      "boundary_count": 88,
+      "boundary_digest": "3b509b96320707f8f9d579e1ee0c0a18af9904148229eb8c9018150d5f15ee99",
+      "cost_ns": {
+        "construction": 81360,
+        "insertion": 116947183,
+        "removal": 71369001,
+        "snapshot_copy": 510325
+      },
+      "cpu_ns": 189796601,
+      "identity": "w64-DENSE-r2",
+      "measured_other_cpu_ns": 888732,
+      "outer_run_and_diagnostic_cpu_ns": 193087405,
+      "removal_index_and_member_maintenance_included": true,
+      "repeat": 2,
+      "support_index_and_owned_storage_included_in_insertion": true,
+      "version": 531,
+      "wall_ns": 189810228,
+      "width": 64
+    },
+    {
+      "arm": "SPARSE",
+      "boundary_count": 88,
+      "boundary_digest": "89bd41661b4cdd155c0d1b309d5206f210ddc62160b99989738fbd6821bafbf5",
+      "cost_ns": {
+        "construction": 38370,
+        "insertion": 178593420,
+        "removal": 151675104,
+        "snapshot_copy": 2202975
+      },
+      "cpu_ns": 333314660,
+      "identity": "w256-SPARSE-r0",
+      "measured_other_cpu_ns": 804791,
+      "outer_run_and_diagnostic_cpu_ns": 430059818,
+      "removal_index_and_member_maintenance_included": true,
+      "repeat": 0,
+      "support_index_and_owned_storage_included_in_insertion": true,
+      "version": 169,
+      "wall_ns": 333318662,
+      "width": 256
+    },
+    {
+      "arm": "DENSE",
+      "boundary_count": 88,
+      "boundary_digest": "89bd41661b4cdd155c0d1b309d5206f210ddc62160b99989738fbd6821bafbf5",
+      "cost_ns": {
+        "construction": 53130,
+        "insertion": 148392904,
+        "removal": 119544589,
+        "snapshot_copy": 1647831
+      },
+      "cpu_ns": 270242312,
+      "identity": "w256-DENSE-r0",
+      "measured_other_cpu_ns": 603858,
+      "outer_run_and_diagnostic_cpu_ns": 273787622,
+      "removal_index_and_member_maintenance_included": true,
+      "repeat": 0,
+      "support_index_and_owned_storage_included_in_insertion": true,
+      "version": 169,
+      "wall_ns": 270270685,
+      "width": 256
+    },
+    {
+      "arm": "SPARSE",
+      "boundary_count": 88,
+      "boundary_digest": "89bd41661b4cdd155c0d1b309d5206f210ddc62160b99989738fbd6821bafbf5",
+      "cost_ns": {
+        "construction": 50997,
+        "insertion": 243679179,
+        "removal": 159192765,
+        "snapshot_copy": 3598302
+      },
+      "cpu_ns": 407164265,
+      "identity": "w256-SPARSE-r1",
+      "measured_other_cpu_ns": 643022,
+      "outer_run_and_diagnostic_cpu_ns": 410632457,
+      "removal_index_and_member_maintenance_included": true,
+      "repeat": 1,
+      "support_index_and_owned_storage_included_in_insertion": true,
+      "version": 169,
+      "wall_ns": 407203340,
+      "width": 256
+    },
+    {
+      "arm": "DENSE",
+      "boundary_count": 88,
+      "boundary_digest": "89bd41661b4cdd155c0d1b309d5206f210ddc62160b99989738fbd6821bafbf5",
+      "cost_ns": {
+        "construction": 274608,
+        "insertion": 116877466,
+        "removal": 91596511,
+        "snapshot_copy": 755568
+      },
+      "cpu_ns": 209967485,
+      "identity": "w256-DENSE-r1",
+      "measured_other_cpu_ns": 463332,
+      "outer_run_and_diagnostic_cpu_ns": 214736123,
+      "removal_index_and_member_maintenance_included": true,
+      "repeat": 1,
+      "support_index_and_owned_storage_included_in_insertion": true,
+      "version": 169,
+      "wall_ns": 210120814,
+      "width": 256
+    },
+    {
+      "arm": "DENSE",
+      "boundary_count": 88,
+      "boundary_digest": "89bd41661b4cdd155c0d1b309d5206f210ddc62160b99989738fbd6821bafbf5",
+      "cost_ns": {
+        "construction": 180402,
+        "insertion": 91812432,
+        "removal": 88924193,
+        "snapshot_copy": 683574
+      },
+      "cpu_ns": 182142375,
+      "identity": "w256-DENSE-r2",
+      "measured_other_cpu_ns": 541774,
+      "outer_run_and_diagnostic_cpu_ns": 185079597,
+      "removal_index_and_member_maintenance_included": true,
+      "repeat": 2,
+      "support_index_and_owned_storage_included_in_insertion": true,
+      "version": 169,
+      "wall_ns": 182150696,
+      "width": 256
+    },
+    {
+      "arm": "SPARSE",
+      "boundary_count": 88,
+      "boundary_digest": "89bd41661b4cdd155c0d1b309d5206f210ddc62160b99989738fbd6821bafbf5",
+      "cost_ns": {
+        "construction": 37981,
+        "insertion": 105296641,
+        "removal": 119842569,
+        "snapshot_copy": 1063176
+      },
+      "cpu_ns": 227042113,
+      "identity": "w256-SPARSE-r2",
+      "measured_other_cpu_ns": 801746,
+      "outer_run_and_diagnostic_cpu_ns": 230034880,
+      "removal_index_and_member_maintenance_included": true,
+      "repeat": 2,
+      "support_index_and_owned_storage_included_in_insertion": true,
+      "version": 169,
+      "wall_ns": 227244536,
+      "width": 256
+    },
+    {
+      "arm": "DENSE",
+      "boundary_count": 88,
+      "boundary_digest": "e29ee7787c6e408ba67b01271116ec02524b889a12965bdd6c65ff4ac2197ddd",
+      "cost_ns": {
+        "construction": 32891,
+        "insertion": 373577960,
+        "removal": 62875661,
+        "snapshot_copy": 760948
+      },
+      "cpu_ns": 437410533,
+      "identity": "w65536-DENSE-r0",
+      "measured_other_cpu_ns": 163073,
+      "outer_run_and_diagnostic_cpu_ns": 440170733,
+      "removal_index_and_member_maintenance_included": true,
+      "repeat": 0,
+      "support_index_and_owned_storage_included_in_insertion": true,
+      "version": 88,
+      "wall_ns": 437459699,
+      "width": 65536
+    },
+    {
+      "arm": "SPARSE",
+      "boundary_count": 88,
+      "boundary_digest": "e29ee7787c6e408ba67b01271116ec02524b889a12965bdd6c65ff4ac2197ddd",
+      "cost_ns": {
+        "construction": 45227,
+        "insertion": 99380085,
+        "removal": 90154922,
+        "snapshot_copy": 1716160
+      },
+      "cpu_ns": 191510062,
+      "identity": "w65536-SPARSE-r0",
+      "measured_other_cpu_ns": 213668,
+      "outer_run_and_diagnostic_cpu_ns": 195257631,
+      "removal_index_and_member_maintenance_included": true,
+      "repeat": 0,
+      "support_index_and_owned_storage_included_in_insertion": true,
+      "version": 88,
+      "wall_ns": 192525061,
+      "width": 65536
+    },
+    {
+      "arm": "SPARSE",
+      "boundary_count": 88,
+      "boundary_digest": "e29ee7787c6e408ba67b01271116ec02524b889a12965bdd6c65ff4ac2197ddd",
+      "cost_ns": {
+        "construction": 44436,
+        "insertion": 165581862,
+        "removal": 80160137,
+        "snapshot_copy": 1385282
+      },
+      "cpu_ns": 247352264,
+      "identity": "w65536-SPARSE-r1",
+      "measured_other_cpu_ns": 180547,
+      "outer_run_and_diagnostic_cpu_ns": 250310734,
+      "removal_index_and_member_maintenance_included": true,
+      "repeat": 1,
+      "support_index_and_owned_storage_included_in_insertion": true,
+      "version": 88,
+      "wall_ns": 247378877,
+      "width": 65536
+    },
+    {
+      "arm": "DENSE",
+      "boundary_count": 88,
+      "boundary_digest": "e29ee7787c6e408ba67b01271116ec02524b889a12965bdd6c65ff4ac2197ddd",
+      "cost_ns": {
+        "construction": 150696,
+        "insertion": 434260084,
+        "removal": 103661748,
+        "snapshot_copy": 1251406
+      },
+      "cpu_ns": 539588615,
+      "identity": "w65536-DENSE-r1",
+      "measured_other_cpu_ns": 264681,
+      "outer_run_and_diagnostic_cpu_ns": 542555541,
+      "removal_index_and_member_maintenance_included": true,
+      "repeat": 1,
+      "support_index_and_owned_storage_included_in_insertion": true,
+      "version": 88,
+      "wall_ns": 548215780,
+      "width": 65536
+    },
+    {
+      "arm": "SPARSE",
+      "boundary_count": 88,
+      "boundary_digest": "e29ee7787c6e408ba67b01271116ec02524b889a12965bdd6c65ff4ac2197ddd",
+      "cost_ns": {
+        "construction": 70723,
+        "insertion": 112895019,
+        "removal": 82587427,
+        "snapshot_copy": 1315773
+      },
+      "cpu_ns": 197051025,
+      "identity": "w65536-SPARSE-r2",
+      "measured_other_cpu_ns": 182083,
+      "outer_run_and_diagnostic_cpu_ns": 199878241,
+      "removal_index_and_member_maintenance_included": true,
+      "repeat": 2,
+      "support_index_and_owned_storage_included_in_insertion": true,
+      "version": 88,
+      "wall_ns": 197072489,
+      "width": 65536
+    },
+    {
+      "arm": "DENSE",
+      "boundary_count": 88,
+      "boundary_digest": "e29ee7787c6e408ba67b01271116ec02524b889a12965bdd6c65ff4ac2197ddd",
+      "cost_ns": {
+        "construction": 36794,
+        "insertion": 403346627,
+        "removal": 66795384,
+        "snapshot_copy": 892109
+      },
+      "cpu_ns": 471229893,
+      "identity": "w65536-DENSE-r2",
+      "measured_other_cpu_ns": 158979,
+      "outer_run_and_diagnostic_cpu_ns": 474061390,
+      "removal_index_and_member_maintenance_included": true,
+      "repeat": 2,
+      "support_index_and_owned_storage_included_in_insertion": true,
+      "version": 88,
+      "wall_ns": 474827259,
+      "width": 65536
+    }
+  ],
+  "schema": "hepta-r18-sparse-qualification-v1",
+  "scope": "exposed historical numerical state; no model utility or production adoption",
+  "source_verification_and_load_cpu_ns": 403303828,
+  "summary": {
+    "1": {
+      "cpu_median_ns": {
+        "DENSE": 1156034858,
+        "SPARSE": 1606155346
+      },
+      "paired_dense_over_sparse": [
+        0.6015284605996859,
+        0.7197528314300428,
+        0.7571117481798233
+      ],
+      "ratio_of_medians_dense_over_sparse": 0.7197528314300428
+    },
+    "256": {
+      "cpu_median_ns": {
+        "DENSE": 209967485,
+        "SPARSE": 333314660
+      },
+      "paired_dense_over_sparse": [
+        0.8107723554673533,
+        0.5156824973331096,
+        0.8022404856670797
+      ],
+      "ratio_of_medians_dense_over_sparse": 0.6299377441124252
+    },
+    "64": {
+      "cpu_median_ns": {
+        "DENSE": 229742610,
+        "SPARSE": 401109302
+      },
+      "paired_dense_over_sparse": [
+        0.5752678946001901,
+        0.6186800151210283,
+        0.4731792557630588
+      ],
+      "ratio_of_medians_dense_over_sparse": 0.5727680930221858
+    },
+    "65536": {
+      "cpu_median_ns": {
+        "DENSE": 471229893,
+        "SPARSE": 197051025
+      },
+      "paired_dense_over_sparse": [
+        2.2840081008380646,
+        2.181458161223865,
+        2.3914105141041513
+      ],
+      "ratio_of_medians_dense_over_sparse": 2.3914105141041513
+    },
+    "8": {
+      "cpu_median_ns": {
+        "DENSE": 355913274,
+        "SPARSE": 435647722
+      },
+      "paired_dense_over_sparse": [
+        0.7420144570025718,
+        0.8169749456419745,
+        0.7259067797829399
+      ],
+      "ratio_of_medians_dense_over_sparse": 0.8169749456419745
+    }
+  }
+}

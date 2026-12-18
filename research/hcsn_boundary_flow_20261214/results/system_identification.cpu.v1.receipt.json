@@ -1,0 +1,405 @@
+{
+  "schema": "hcsn.system-identification.cpu.execution.v1",
+  "request_id": "hcsn-system-identification-cpu-execute-20261214-v1",
+  "source_sha256": "6f30ac9573e862729b5f20d8a1179b20d81ec09c228a9204cb507fc416bf0d8d",
+  "source_bytes": 97444,
+  "host": "rog",
+  "device": "cpu",
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 2147483648,
+  "external_timeout_seconds": 600,
+  "internal_budget_seconds": 240,
+  "launch": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "-I",
+        "-B",
+        "-c",
+        "from pathlib import Path\nimport hashlib,os,json\nroot=Path.home()/\"HeptaRuntimeTasks\"\nsource=root/\"hcsn-system-identification-20261214-v1.py\"\nif source.is_symlink() or hashlib.sha256(source.read_bytes()).hexdigest()!=\"6f30ac9573e862729b5f20d8a1179b20d81ec09c228a9204cb507fc416bf0d8d\":raise RuntimeError(\"SOURCE_CHANGED\")\noutput=root/\"hcsn_system_identification_v1\"\nif output.exists() or output.is_symlink():raise RuntimeError(\"RETAIN_EXISTING_TRAINING_OUTPUT\")\nos.chdir(root)\nprint(json.dumps({\"source_sha256\":\"6f30ac9573e862729b5f20d8a1179b20d81ec09c228a9204cb507fc416bf0d8d\",\"source_bytes\":97444,\"device\":\"cpu\",\"fresh_output_check\":True,\"external_timeout_seconds\":600,\"internal_budget_seconds\":240}),flush=True)\npython=Path.home()/\".venvs/rocm10/bin/python\"\nos.execv(str(python),[str(python),\"-I\",\"-B\",str(source)])\n"
+      ],
+      "created_unix_ms": 1797250000141,
+      "cwd": null,
+      "env_keys": [
+        "MKL_NUM_THREADS",
+        "OMP_NUM_THREADS",
+        "OPENBLAS_NUM_THREADS"
+      ],
+      "executable": "/usr/bin/python3",
+      "execution_mode": "operator",
+      "host": "rog",
+      "id": "1a27472a50d-10ced-18d31",
+      "idempotency_key": "hcsn-system-identification-cpu-execute-20261214-v1",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "$REMOTE_HOME/.local/state/hepta-runtime-mac-worker/jobs/1a27472a50d-10ced-18d31",
+      "request_digest": "7c50d31db206fb2b617bdad1f5ab19f9f63db5ac3f5fb406ffa4a07bb2519b8e",
+      "request_fingerprint": 8957891783334231000,
+      "ssh_target": "rog-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a27472a50d-10ced-18d31"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a27472a50d-10ced-18d31"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "status": {
+    "at_unix_ms": 1797250058978,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a27472a50d-10ced-18d31",
+    "launch_nonce": "569c24b7afad667bad871a5c3c83c5a4",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 7922,
+        "stored": 7922
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "source_stage_result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"mode\":384,\"sha256\":\"6f30ac9573e862729b5f20d8a1179b20d81ec09c228a9204cb507fc416bf0d8d\",\"size\":97444,\"version\":\"66306:45420537:97444:1797249980252968346:1797249980253968364\",\"written\":97444}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "initial_directory_stage_unknown": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-B\",\n      \"-c\",\n      \"from pathlib import Path\\nimport ast,hashlib,json,os,sys\\npayload=sys.stdin.buffer.read(1048577)\\nexpected=\\\"6f30ac9573e862729b5f20d8a1179b20d81ec09c228a9204cb507fc416bf0d8d\\\"\\nif len(payload)!=97444 or hashlib.sha256(payload).hexdigest()!=expected:raise RuntimeError(\\\"FROZEN_SOURCE_IDENTITY_MISMATCH\\\")\\nast.parse(payload.decode(\\\"utf-8\\\"))\\nroot=Path.home()/\\\"HeptaRuntimeTasks\\\"/\\\"hcsn-system-identification-20261214-v1\\\"\\nfor part in (Path.home(),Path.home()/\\\"HeptaRuntimeTasks\\\",root):\\n if part.is_symlink():raise RuntimeError(\\\"STAGING_SYMLINK_REJECTED\\\")\\n if part.exists() and not part.is_dir():raise RuntimeError(\\\"STAGING_NOT_DIRECTORY\\\")\\nroot.mkdir(mode=0o700,parents=True,exist_ok=True)\\ntarget=root/\\\"source.py\\\"\\ntry:fd=os.open(target,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)\\nexcept FileExistsError:\\n if target.is_symlink() or target.read_bytes()!=payload:raise RuntimeError(\\\"STAGING_EXISTING_DIFFERENT_SOURCE\\\")\\n created=False\\nelse:\\n with os.fdopen(fd,\\\"wb\\\") as stream:stream.write(payload);stream.flush();os.fsync(stream.fileno())\\n created=True\\nreadback=target.read_bytes()\\nif readback!=payload:raise RuntimeError(\\\"STAGING_READBACK_MISMATCH\\\")\\nprint(json.dumps({\\\"source_path\\\":\\\"<rog-home>/HeptaRuntimeTasks/hcsn-system-identification-20261214-v1/source.py\\\",\\\"created\\\":created,\\\"bytes\\\":len(readback),\\\"sha256\\\":hashlib.sha256(readback).hexdigest(),\\\"source_executed\\\":False}))\\n\"\n    ],\n    \"created_unix_ms\": 1797249922047,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2747173ff-10ced-18d13\",\n    \"idempotency_key\": \"hcsn-system-identification-source-stage-20261214-v1\",\n    \"launch_error\": \"Remote launch outcome unavailable\",\n    \"launch_state\": \"launch_unknown\",\n    \"remote_job_dir\": \"$REMOTE_HOME/.local/state/hepta-runtime-mac-worker/jobs/1a2747173ff-10ced-18d13\",\n    \"request_digest\": \"79c32719711de54e2a7ce58cbd07c89f1415e2230321515b36a605d21cb09245\",\n    \"request_fingerprint\": 8773899489273308494,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2747173ff-10ced-18d13\"\n  },\n  \"launch\": {\n    \"automatic_retry\": false,\n    \"job_id\": \"1a2747173ff-10ced-18d13\",\n    \"outcome\": \"unknown\",\n    \"reconcile_via\": \"process_status\",\n    \"state\": \"launch_unknown\",\n    \"status_authoritative\": false\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "initial_directory_stage_status": {
+    "content": [
+      {
+        "type": "text",
+        "text": "remote helper on rog-ts failed with 1\nstdout:\n\nstderr:\nTraceback (most recent call last):\n  File \"<string>\", line 358, in <module>\n    _bound_job = private_job_directory(_original_query[\"job_dir\"])\n  File \"<string>\", line 25, in private_job_directory\nFileNotFoundError: [Errno 2] No such file or directory: '1a2747173ff-10ced-18d13'"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "artifacts": [
+    {
+      "remote_path": "$REMOTE_HOME/HeptaRuntimeTasks/hcsn_system_identification_v1/system_identification_result_v1.json",
+      "sha256": "fa649e5a5bd1ea11cf0d77f0428fa27aa663ff171aed7d19353548fd418ce984",
+      "size": 8505,
+      "version": "66306:45420544:8505:1797250058260292014:1797250058260292014"
+    },
+    {
+      "remote_path": "$REMOTE_HOME/HeptaRuntimeTasks/hcsn_system_identification_v1/system_identification_progress_v1.jsonl",
+      "sha256": "0b041be2a4c211c202ce1763c27e0aca9e322657cf062424443fedb31d4a77ba",
+      "size": 4267,
+      "version": "66306:45420543:4267:1797250058081275153:1797250058081275153"
+    }
+  ],
+  "science": {
+    "schema": "hcsn-system-identification-result-v1",
+    "runtime": {
+      "python": "3.14.4",
+      "numpy": "2.5.2",
+      "torch": "2.13.0+rocm10.0.0",
+      "device": "cpu",
+      "dtype": "float64",
+      "threads": 1,
+      "machine": "x86_64",
+      "torch_cuda_build": null
+    },
+    "source_sha256": {
+      "training_script": "b8bb18f79ba3530a1e45fb7e66f7b013cc89b15ca51a6b749ec97ac4cefc4242",
+      "protocol": "d283cf7eb81f863dee588a674aff779ac66fa037db76f94c7a417625e41d47c0",
+      "flow": "948d4c76f44f28c8bc8d50b8e97300e46c15e9ace678f6fcbb5f27d852d5835c",
+      "table": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8"
+    },
+    "teacher_theta": [
+      0.3,
+      0.9,
+      0.0004
+    ],
+    "student_initial_theta": [
+      0.12,
+      0.5,
+      0.00019999999999999998
+    ],
+    "uses_backpropagation": true,
+    "trainable_shared_parameters": 3,
+    "scope": "Teacher-generated system identification of the same numerical model, with full state observations and no observation noise. This is actual BP optimization of three shared parameters, not natural-data learning, multilayer weight learning, foundation-model training or a comparison of learning algorithms.",
+    "timings_seconds": {
+      "teacher_generation": 0.1471914859721437,
+      "baseline_and_gradient_checks": 1.4736441309796646,
+      "optimizer_setup_and_training": 52.353330166079104,
+      "final_training_and_heldout_evaluation": 0.15211961697787046,
+      "payload_entry_to_completed_result": 56.39596397802234
+    },
+    "history": [
+      {
+        "updates": 16,
+        "pre_update_train_mse": 4.679347378125267e-05,
+        "raw_gradient_norm": 0.00011657099932854155,
+        "post_update_theta": [
+          0.39693270824032645,
+          0.68374509161146,
+          0.0003108779283661312
+        ],
+        "elapsed_seconds": 10.336714934092015
+      },
+      {
+        "updates": 32,
+        "pre_update_train_mse": 2.473119696823016e-05,
+        "raw_gradient_norm": 0.0003247838150427223,
+        "post_update_theta": [
+          0.4195739203189921,
+          0.8791560692854041,
+          0.00030488038419068897
+        ],
+        "elapsed_seconds": 16.82181307207793
+      },
+      {
+        "updates": 48,
+        "pre_update_train_mse": 9.376134817263583e-06,
+        "raw_gradient_norm": 0.00019131391330023029,
+        "post_update_theta": [
+          0.4132976007769877,
+          0.9418678455776761,
+          0.00027890957991417233
+        ],
+        "elapsed_seconds": 23.491449780063704
+      },
+      {
+        "updates": 64,
+        "pre_update_train_mse": 1.6699372545425783e-06,
+        "raw_gradient_norm": 7.456732730137077e-05,
+        "post_update_theta": [
+          0.4195833670385933,
+          0.9222409966322773,
+          0.0002923483095561684
+        ],
+        "elapsed_seconds": 30.094154282007366
+      },
+      {
+        "updates": 80,
+        "pre_update_train_mse": 1.423865056911928e-07,
+        "raw_gradient_norm": 2.2441002461382004e-05,
+        "post_update_theta": [
+          0.41736444652165483,
+          0.9053393945039989,
+          0.00028607059918685576
+        ],
+        "elapsed_seconds": 36.6324467130471
+      },
+      {
+        "updates": 96,
+        "pre_update_train_mse": 4.5596459971920065e-08,
+        "raw_gradient_norm": 1.2415377960608887e-05,
+        "post_update_theta": [
+          0.4176857154960718,
+          0.9019952752078941,
+          0.00028685901306750025
+        ],
+        "elapsed_seconds": 43.247717479011044
+      },
+      {
+        "updates": 112,
+        "pre_update_train_mse": 1.65437063684455e-08,
+        "raw_gradient_norm": 5.31011702148004e-06,
+        "post_update_theta": [
+          0.41802979998993006,
+          0.9007222340234216,
+          0.0002877394545426674
+        ],
+        "elapsed_seconds": 49.81676883099135
+      },
+      {
+        "updates": 128,
+        "pre_update_train_mse": 1.0865269233688489e-08,
+        "raw_gradient_norm": 1.7567288582174921e-06,
+        "post_update_theta": [
+          0.4179396212907719,
+          0.9008034287486735,
+          0.000287508914922323
+        ],
+        "elapsed_seconds": 56.240405995049514
+      }
+    ],
+    "teacher_observation_sha256": {
+      "train": "7493e179ba870783157657880da2ed16f8bfb83ea483b310ebdc1236a468aebc",
+      "heldout": "dde850e58d2eaeb8981bf018897c932beb89f2e2c0323c6b3279661588342184"
+    },
+    "baseline": {
+      "train": {
+        "normalized_mse": 0.0019292787198984277,
+        "normalized_rmse": 0.043923555410490485,
+        "physical_channel_rmse": [
+          0.0954415528385278,
+          0.0007084611029855823,
+          0.05184707855788918
+        ],
+        "physical_channel_max_abs": [
+          0.3130689491793016,
+          0.0028075031292813524,
+          0.19804946502045662
+        ]
+      },
+      "heldout": {
+        "normalized_mse": 0.0008159594094898583,
+        "normalized_rmse": 0.02856500322929893,
+        "physical_channel_rmse": [
+          0.05477172587790657,
+          0.0003803698722697402,
+          0.06743527510178453
+        ],
+        "physical_channel_max_abs": [
+          0.1747500458695822,
+          0.001448542088289595,
+          0.2521514534443855
+        ]
+      }
+    },
+    "gradient_check": {
+      "pass": true,
+      "records": [
+        {
+          "coordinate": "raw_parameter_0",
+          "autograd": -0.003147872396867477,
+          "central_difference": -0.003147872410851028,
+          "absolute_difference": 1.398355086237868e-11,
+          "budget": 6.495744821702056e-07,
+          "pass": true
+        },
+        {
+          "coordinate": "raw_parameter_1",
+          "autograd": -9.242931528855948e-05,
+          "central_difference": -9.242931511637374e-05,
+          "absolute_difference": 1.7218573843211932e-13,
+          "budget": 3.848586302327475e-08,
+          "pass": true
+        },
+        {
+          "coordinate": "raw_parameter_2",
+          "autograd": -0.0004797677241804602,
+          "central_difference": -0.00047976772383985684,
+          "absolute_difference": 3.406033593188196e-13,
+          "budget": 1.1595354476797136e-07,
+          "pass": true
+        },
+        {
+          "coordinate": "fixed_physical_initial_a_0_0",
+          "autograd": 0.00039883517692650985,
+          "central_difference": 0.00039883518320642583,
+          "absolute_difference": 6.279915986100865e-12,
+          "budget": 9.976703664128517e-08,
+          "pass": true
+        }
+      ],
+      "initial_boundary_inverse_and_observation_boundary_in_graph": true
+    },
+    "optimizer_updates": 128,
+    "final": {
+      "train": {
+        "normalized_mse": 1.059040375953756e-08,
+        "normalized_rmse": 0.00010290968739403284,
+        "physical_channel_rmse": [
+          0.00022426167053390047,
+          3.7108396591285683e-06,
+          0.00011646772416622602
+        ],
+        "physical_channel_max_abs": [
+          0.0007408672027828245,
+          1.6949785877073964e-05,
+          0.00041272193949426494
+        ],
+        "mse_fraction_of_initial": 5.489307299307754e-06
+      },
+      "heldout": {
+        "normalized_mse": 1.057482201934517e-08,
+        "normalized_rmse": 0.00010283395363081773,
+        "physical_channel_rmse": [
+          0.00022369743593120866,
+          2.1342050154554436e-06,
+          0.00011951354202513958
+        ],
+        "physical_channel_max_abs": [
+          0.0007389657385539761,
+          7.301073378873646e-06,
+          0.00035871498034967253
+        ],
+        "mse_fraction_of_initial": 1.2959985382062815e-05
+      }
+    },
+    "student_final_theta": [
+      0.4179396212907719,
+      0.9008034287486735,
+      0.000287508914922323
+    ],
+    "parameter_absolute_errors": [
+      0.1179396212907719,
+      0.0008034287486734515,
+      0.00011249108507767704
+    ],
+    "parameter_error_fraction_of_full_domain": [
+      0.1179396212907719,
+      0.0008926986096371683,
+      0.11478682150783372
+    ],
+    "strict_rhs_calls": 27456,
+    "strict_state_domain_checks": 36751,
+    "all_completed_stages_inside_domain": true,
+    "checks": {
+      "all_fixed_updates_completed": true,
+      "initial_and_parameter_gradient_check": true,
+      "train_relative_quality": true,
+      "train_absolute_quality": true,
+      "heldout_relative_quality": true,
+      "heldout_absolute_quality": true
+    },
+    "pass": true,
+    "status": "pass",
+    "peak_process_resident_bytes": 1025183744,
+    "timing_scope": "Payload entry/imports, frozen inputs loading, teacher generation, baseline and finite-difference checks, optimizer setup, all 128 training updates when complete, heldout evaluation; strict checks and progress writes included. External task queue and protocol source generation excluded. Final result serialization separate.",
+    "comparison_claims": {
+      "training_speedup": false,
+      "natural_data_quality": false,
+      "multilayer_weight_training": false,
+      "general_identifiability": false
+    },
+    "progress_file_sha256": "0b041be2a4c211c202ce1763c27e0aca9e322657cf062424443fedb31d4a77ba"
+  }
+}

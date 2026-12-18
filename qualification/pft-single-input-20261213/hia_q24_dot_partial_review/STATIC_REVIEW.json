@@ -1,0 +1,152 @@
+{
+  "schema": "pft-hia-dot-independent-static-review-v1",
+  "reviewer": "runtime_hia_compute",
+  "initial_freeze_sha256": "5476d757fa80f60605d52d3b4ebf0bbca3886bb991f5a9a314908e941a3c6cd1",
+  "reviewed_files": [
+    "installed_source/hia_native_byte_abi.py",
+    "installed_source/hia_program_native.py",
+    "prepare.py",
+    "build_and_run.py",
+    "verify_native.py",
+    "collector.py",
+    "PROTOCOL.zh-CN.md",
+    "compiler_identity.json",
+    "borrowed_exports.json",
+    "freeze.json"
+  ],
+  "scope": "Read-only source/protocol/data-domain review; no compiler, native, H, or model invocation.",
+  "source_checks": {
+    "freeze_sha256": "5476d757fa80f60605d52d3b4ebf0bbca3886bb991f5a9a314908e941a3c6cd1",
+    "frozen_entries": 26,
+    "freeze_errors": [],
+    "module_checks": [
+      {
+        "file": "hia_native_byte_abi.py",
+        "sha256_match": true,
+        "git_blob_sha1_match": true
+      },
+      {
+        "file": "hia_program_native.py",
+        "sha256_match": true,
+        "git_blob_sha1_match": true
+      }
+    ],
+    "fixtures": [
+      {
+        "file": "gate.json",
+        "inputs": 4,
+        "rows": 4,
+        "active_action_rows": 2,
+        "max_abs_input_or_weight": 3920748
+      },
+      {
+        "file": "next0.json",
+        "inputs": 4,
+        "rows": 18,
+        "active_action_rows": 16,
+        "max_abs_input_or_weight": 5848598
+      },
+      {
+        "file": "next1.json",
+        "inputs": 4,
+        "rows": 17,
+        "active_action_rows": 15,
+        "max_abs_input_or_weight": 6950482
+      },
+      {
+        "file": "start.json",
+        "inputs": 4,
+        "rows": 18,
+        "active_action_rows": 16,
+        "max_abs_input_or_weight": 4566917
+      },
+      {
+        "file": "start_alt.json",
+        "inputs": 4,
+        "rows": 18,
+        "active_action_rows": 16,
+        "max_abs_input_or_weight": 4189500
+      }
+    ],
+    "synthetic_cases": 106,
+    "max_prefix_abs_bound": "4611686018427387904",
+    "native_calls": 0,
+    "model_calls": 0
+  },
+  "mathematical_checks": [
+    "For n<=256 and abs(x),abs(w)<=2^27, every product is at most2^54 and each partial-sum prefix is at most2^62, strictly inside the signed64 domain. The bound includes both endpoints.",
+    "Dimension check precedes8*n. Exact lengths precede any byte reads. Little-endian u64 assembly plus wrapping cast preserves the i64 two's-complement bits.",
+    "Every scalar element is range-checked before checked multiply/add. Output stores appear only in the final block after every loop item succeeds; rejection blocks do not write.",
+    "No Q24 truncation occurs within either raw partial. The imported wide finalizer applies bias once and one final truncation toward zero."
+  ],
+  "abi_checks": [
+    "The explicit immutable borrowed export tuple selects a profile separate from service scalar exports. The source documents and enforces that the nominal/scalar exports field is absent.",
+    "Three pointer/uint64-length pairs plus usize n occupy seven SysV words. The wrapper saves register arguments and the seventh stack word before scratch use. Its64-byte frame separates all input words from the result slot.",
+    "Extent, null, address-wrap, and mutable-alias guards precede the Core call. Empty ranges skip pointer/overlap guards, read-only/read-only overlap is admitted, mutable overlap is refused.",
+    "The returned high32 bits are ABI status; the low32 are normalized Core u32 status. Status namespaces remain distinct.",
+    "Liveness/allocation size/exclusivity remain caller premises. Canary tests and numeric guards do not prove arbitrary-pointer memory safety."
+  ],
+  "evidence_checks": [
+    "Actual compiler source is bound independently from the newer comparison snapshot; installed two-file SHA256 and Git blob identities match the frozen identity.",
+    "The implementation digest covers20 verifier/emitter/helper modules and is checked before and after. Emission and linking reverify the immutable Core; compile receipt is not an execution receipt.",
+    "Create-only collector preserves original streams, child PID and terminal state; storage failure prevents a manufactured success. Timeout/error handling does not replay a request.",
+    "The1039 expected calls comprise733 dots(708 positive,14 Core refusals,11 ABI refusals) plus306 finalizations. Historical fixture arithmetic is not a new model forward or two-host execution."
+  ],
+  "requested_corrections": [
+    {
+      "id": "R1",
+      "severity": "evidence-correctness",
+      "issue": "Final native_case_count is unconditionally1039 even when child traps/times out.",
+      "resolution_required": "Separate expected1039 from an observed complete-row count; missing/unparseable evidence must remain unknown/partial.",
+      "resolution": "CLOSED in build_and_run_v2.py: expected1039 is separate from count of parseable dot/finalize rows; zero observed rows is null. Qualification additionally requires successful child validation,1039 observed rows,and no malformed JSON lines. Original v1 source/freeze remains unchanged and unexecuted."
+    },
+    {
+      "id": "R2",
+      "severity": "timing-scope",
+      "issue": "total_wall_ns starts after compiler imports and initial identity checks.",
+      "resolution_required": "Name or explicitly label the measured post-import scope; do not present it as complete cold-start wall.",
+      "resolution": "CLOSED: the field is post_import_wall_ns with explicit scope after compiler import/source identity checks. No complete cold-start claim is made."
+    }
+  ],
+  "final_disposition": "PASS_FOR_ONE_FROZEN_BOUNDED_NATIVE_QUALIFICATION_AFTER_ROOT_PUBLICATION",
+  "reviewer_native_calls": 0,
+  "reviewer_model_calls": 0,
+  "reviewer_H_calls": 0,
+  "final_freeze_sha256": "222ed8310b7c122be6ff79391c143750c6d6179e59a2d27e649a01f2ea3a54f8",
+  "final_binding_check": {
+    "freeze_v2_sha256": "222ed8310b7c122be6ff79391c143750c6d6179e59a2d27e649a01f2ea3a54f8",
+    "entries": 31,
+    "errors": [],
+    "all_original26_frozen_entries_unchanged": true,
+    "files": {
+      "build_and_run_v2.py": {
+        "bytes": 5972,
+        "sha256": "2ff509e3d4a25c2159837914856880316c3c05fd1c7edd7cf096dd1ea4fc5276"
+      },
+      "verify_native_v2.py": {
+        "bytes": 10740,
+        "sha256": "472fc996d4f3183f70f9fcf09f7c203c8eaa7491720ebd7cdc9b3d06812afb3c"
+      },
+      "ADDENDUM_v2.zh-CN.md": {
+        "bytes": 1503,
+        "sha256": "f9f91d2497b8b12e009c930d9c6d7cb08fe3670f8e45af10f020bfe44aa3c4ce"
+      },
+      "pre_review.json": {
+        "bytes": 470,
+        "sha256": "959423312b49d15963577fc545227dcd81e83e6efdf22d181603c59e42aa745c"
+      },
+      "freeze_v2.json": {
+        "bytes": 5067,
+        "sha256": "222ed8310b7c122be6ff79391c143750c6d6179e59a2d27e649a01f2ea3a54f8"
+      }
+    },
+    "native_calls": 0,
+    "model_calls": 0
+  },
+  "remaining_limits": [
+    "Review and frozen-input checks do not establish that native code will compile or pass. Actual execution and complete collected evidence remain required.",
+    "No claim of whole-language soundness, arbitrary-pointer provenance, independent-operator training, new model forward, distributed scheduling, or end-to-end speedup follows.",
+    "The observed-row count measures completed emitted records, not potentially unrecorded calls before a trap. Missing records remain unknown; no replay permission follows.",
+    "The main source digest binds the executed compiler implementation, while the retained comparison snapshot is explicitly not its executed source."
+  ]
+}

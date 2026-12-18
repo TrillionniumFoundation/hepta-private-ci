@@ -102,3 +102,7 @@ impl HookMcpExecutor for CoreHookMcpExecutor {
         .boxed()
     }
 }
+
+#[cfg(test)]
+#[path = "hook_mcp_executor_tests.rs"]
+mod tests;

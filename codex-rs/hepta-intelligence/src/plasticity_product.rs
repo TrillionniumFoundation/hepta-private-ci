@@ -47,6 +47,10 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 
+#[path = "plasticity_product_replay.rs"]
+mod replay;
+pub use replay::replay_authenticated_parameter_plasticity_v1;
+
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct PlasticityAdmissionEvidenceV1 {
     pub baseline_id: StableId,
@@ -374,18 +378,56 @@ pub fn no_change_disposition_signing_payload_v1(
     Ok(bytes)
 }
 
-pub fn propose_authenticated_parameter_plasticity_v1(
+/// Pure, snapshot-bound validation of a complete parameter product request.
+///
+/// This value records validation at the supplied admission time. It is not a
+/// registry receipt, a durable acknowledgement, or authority to append, apply,
+/// activate, promote or release a proposal. Product writes still validate their
+/// own request while retaining the writer's health and persistence checks.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct ParameterPlasticityProductBindingV1 {
+    proposal: ParameterProposalV2,
+    generator_authentication_digest: Digest32,
+    admission_authentication_digest: Digest32,
+    coverage_authentication_digest: Digest32,
+    coverage_digest: Digest32,
+    evaluation_digest: Digest32,
+    disposition: ParameterPlasticityDispositionV1,
+}
+
+impl ParameterPlasticityProductBindingV1 {
+    #[must_use]
+    pub fn proposal(&self) -> &ParameterProposalV2 {
+        &self.proposal
+    }
+
+    /// Compare the complete pre-append result, including every authenticated
+    /// Evaluator input through the product's existing evaluation digest.
+    /// Registry and external-anchor correspondence remains the caller's check.
+    #[must_use]
+    pub fn matches_product(&self, product: &ParameterPlasticityProductReceiptV1) -> bool {
+        product.proposal == self.proposal
+            && product.generator_authentication_digest == self.generator_authentication_digest
+            && product.admission_authentication_digest == self.admission_authentication_digest
+            && product.coverage_authentication_digest == self.coverage_authentication_digest
+            && product.coverage_digest == self.coverage_digest
+            && product.evaluation_digest == self.evaluation_digest
+            && product.disposition == self.disposition
+    }
+}
+
+/// Authenticate and construct the exact canonical proposal without performing I/O.
+///
+/// The verifier is the same host-owned trust snapshot used for admission and
+/// `now` is that admission's timestamp. Rechecking a historical request does not
+/// establish current authority or prove a registry/anchor write.
+pub fn validate_authenticated_parameter_plasticity_v1(
     request: ParameterPlasticityProductRequestV1,
     verifier: &LearningEvidenceVerifierV1,
-    writer: &mut AnchoredPlasticityWriterV1,
-    anchor_committer: &mut impl PlasticityAnchorCommitterV1,
     now: u64,
-) -> Result<ParameterPlasticityProductReceiptV1, ParameterPlasticityProductErrorV1> {
+) -> Result<ParameterPlasticityProductBindingV1, ParameterPlasticityProductErrorV1> {
     use ParameterPlasticityProductErrorV1 as E;
 
-    if writer.state != PlasticityWriterStateV1::Healthy {
-        return Err(E::Registry(DurableProposalRegistryError::Poisoned));
-    }
     verify_generated_parameter_candidates_v3(
         request.generator_profile.clone(),
         &request.generated,
@@ -609,10 +651,45 @@ pub fn propose_authenticated_parameter_plasticity_v1(
         candidates: request.generated.candidates.clone(),
     })?;
 
+    Ok(ParameterPlasticityProductBindingV1 {
+        proposal,
+        generator_authentication_digest,
+        admission_authentication_digest,
+        coverage_authentication_digest,
+        coverage_digest: request.coverage.coverage_digest,
+        evaluation_digest,
+        disposition,
+    })
+}
+
+pub fn propose_authenticated_parameter_plasticity_v1(
+    request: ParameterPlasticityProductRequestV1,
+    verifier: &LearningEvidenceVerifierV1,
+    writer: &mut AnchoredPlasticityWriterV1,
+    anchor_committer: &mut impl PlasticityAnchorCommitterV1,
+    now: u64,
+) -> Result<ParameterPlasticityProductReceiptV1, ParameterPlasticityProductErrorV1> {
+    use ParameterPlasticityProductErrorV1 as E;
+
+    if writer.state != PlasticityWriterStateV1::Healthy {
+        return Err(E::Registry(DurableProposalRegistryError::Poisoned));
+    }
+    let expected_registry_predecessor = request.expected_registry_predecessor;
+    let generated_generator_digest = request.generated.generator_digest;
+    let ParameterPlasticityProductBindingV1 {
+        proposal,
+        generator_authentication_digest,
+        admission_authentication_digest,
+        coverage_authentication_digest,
+        coverage_digest,
+        evaluation_digest,
+        disposition,
+    } = validate_authenticated_parameter_plasticity_v1(request, verifier, now)?;
+
     writer.state = PlasticityWriterStateV1::AppendPendingAnchor;
     let registry = match writer
         .registry
-        .append_v2(request.expected_registry_predecessor, proposal.clone())
+        .append_v2(expected_registry_predecessor, proposal.clone())
     {
         Ok(receipt) => receipt,
         Err(error) => {
@@ -656,11 +733,11 @@ pub fn propose_authenticated_parameter_plasticity_v1(
         proposal.proposal_digest,
         registry.frame_digest,
         committed_registry_anchor.frame_digest,
-        request.generated.generator_digest,
+        generated_generator_digest,
         generator_authentication_digest,
         admission_authentication_digest,
         coverage_authentication_digest,
-        request.coverage.coverage_digest,
+        coverage_digest,
         evaluation_digest,
     ] {
         composition.extend_from_slice(digest.as_array());
@@ -671,7 +748,7 @@ pub fn propose_authenticated_parameter_plasticity_v1(
         generator_authentication_digest,
         admission_authentication_digest,
         coverage_authentication_digest,
-        coverage_digest: request.coverage.coverage_digest,
+        coverage_digest,
         evaluation_digest,
         disposition,
         committed_registry_anchor,

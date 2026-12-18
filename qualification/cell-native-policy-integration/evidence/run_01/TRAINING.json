@@ -1,0 +1,367 @@
+{
+  "admitted_updates": 1024,
+  "candidate_bundle": {
+    "artifact_id": "artifact:mem:budgeted-native",
+    "components": {
+      "base": "4b32602de61118121c92b1b8df15465a019b24f81f094b201f8e1fa6ff229eaf",
+      "calibration": "cead64b2614d9553ce7219d6f6ee8410dba6ff1d302a6d507ca3b18f8f38967d",
+      "cell_adapter": null,
+      "composition": "72e35ac8d0251bd7581204092bec26ea402e58eb855bf94c4585ccb39e6bbebc",
+      "encoder": "96a6fd7c9614ab7fcde55d64f9117a39f3c404ff055ea0c68e1a8c227aaa85d7",
+      "heads": "01481b2b7fbdf94942c7bf6ec421e3c3ba67a3c4188fdc507531e3c76f5f6914",
+      "normalizer": "aa020c8d24daac1135ca7acc57c09f6df405de2130c628422b2f08c84dd8601d",
+      "numeric_profile": "7d91ee3e0026dcc0f4f902cca5ab82a9f88baf0ec3be1aa1c7816cd79f742de3",
+      "organ_adapter": null,
+      "output_schema": "4016903608f598e23ef49e10d21a5d0f89571ed6d23227631be08fe569a4e923",
+      "state_schema": "2f15dcefcb1d2979c1a19106341540b9ad143640e1258ce59b1931da07d276d4",
+      "state_semantics": "1e9083fe841d8c6b704c3123736b1b1f63d4d6d12216b73294a7d63992850cdf",
+      "tokenizer": "8af671988dd25e2a44ae5d6bea5439deafe486067a25361683257f94f6d45728"
+    },
+    "generation": 2,
+    "rollback_predecessor": "2dc7761c70139ffc22d9862847ef4ba733b69a3c2a058fe792cc3fe091bc3255",
+    "training_lineage": {
+      "dataset": "c115ee5bd7972db2d56f4735162c54914f3e2913a38d32dbc255cb7fefe75377",
+      "evaluation_profile": "99c3c6b96a67857e6a35021caa5339f7c22d55521a5121a42a827fe246308d83",
+      "source_bundle": "2dc7761c70139ffc22d9862847ef4ba733b69a3c2a058fe792cc3fe091bc3255",
+      "update_rule": "3ee887c75b833e5b27e366720678cd1545d4cd164c57576db633e2942bbe026e"
+    }
+  },
+  "full_process_memory_measured": false,
+  "learner": {
+    "configuration": {
+      "delta_coordinate_cap": [
+        1,
+        16
+      ],
+      "delta_l1_cap": [
+        5,
+        16
+      ],
+      "epochs": 4,
+      "feature_absolute_bound": 4,
+      "feature_coordinates": [
+        "cue_0",
+        "cue_1",
+        "cue_2",
+        "cue_3",
+        "bias_1"
+      ],
+      "learning_rate": [
+        1,
+        64
+      ],
+      "maximum_parameter_updates": 1024,
+      "objective": "supervised binary log-likelihood in logit-difference coordinates",
+      "order": "original row order, repeated without reshuffle",
+      "parameter_absolute_bound": 8,
+      "parameter_projection": "coordinate box after every sample",
+      "probability": "host binary64 sigmoid; training-only RNE Q24 interior probability and features",
+      "serving_representation": "unchanged original numeric encoder on raw float cues; no inference quantizer",
+      "training_rows": 256,
+      "update": "native raw score, native delta, native bounded addition"
+    },
+    "implementation_sources": {
+      "experiment.py": "1a3bf447bba42384ff456e03427deeaa76244994a510fd2931a4e36c2efed400",
+      "native_update.py": "3b308d1c106c0e98c7483e6ab8df53e5a6f74a2f98b29702cdb51565f3344328",
+      "producer.py": "ddb4cc22bc4a0cb5d5fb7428d9187ff944d9fab626cf15d6ab8a0a2da16a13e4"
+    },
+    "record": {
+      "configuration_digest": "f49d8b2216a689838ec80a3355eca0d1abaff23dca7de7b35c9b9b6619615aa8",
+      "implementation_digest": "d69386955ce8d99b25da06c83130ff96426202fe22f9995a41a3fae147bd378a",
+      "native_identity": {
+        "archive_sha256": "7f4cd7b146a658b372c75047e49509174a837c508c1647301249301a6ced75f1",
+        "compiler_commit": "1f42d962952a9ab76ac9d09be453d074e587b7fb",
+        "delta_and_add": {
+          "state": {
+            "artifact_sha256": "793e1d31de436dc2e89c6883be9dafd314712791c46c5d55ea573309d1383a85",
+            "core_sha256": "44357833617014173516974c4a5865e6e8ad843227bac7ee9d01fcd2542d3e71",
+            "machine_text_sha256": "946eb974fe1dae0e2ba885cb5c25d495a0e93f84a08396c58acd9bc5fb2b00d1",
+            "profile": "hepta.hia.program.direct-linux-x86_64.v1"
+          },
+          "vector": {
+            "artifact_sha256": "abd88cb813f3c7f09db6d4436181be6824a159634eb260299135c6084002f6b4",
+            "core_sha256": "8ba633af8d1536c3397752de518b7647fb25abdeb1a9b529a094c135ff37eb0d",
+            "machine_text_sha256": "c5bbc88c4c9acad955b11330c990c156718fd08905a8710edfbcd6b4b5d30fc1",
+            "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1"
+          }
+        },
+        "fresh_compilation": false,
+        "schema": "hepta.native-supervised-head.v1",
+        "score": {
+          "abi": "HBSQ24V1",
+          "artifact_sha256": "d63de313eeb38008d980a88616f0ce9e351cd9a84bed98b79e0805d1f509f6ee",
+          "compiler_commit": "1f42d962952a9ab76ac9d09be453d074e587b7fb",
+          "core_sha256": "67ffc628dab2ca0f18b7e66eec9ca3c19d2214a5dea25d212b9f8e9be613cd6d",
+          "schema": "hepta.cell.logit-score-native.v1",
+          "source_sha256": "2b8f14b513331c19881874b17d88b7156938f08e50ccb8cf51e970e11eed6bbf"
+        }
+      },
+      "schema": "hepta.native-head-budgeted-update-rule.v1"
+    },
+    "update_rule": "3ee887c75b833e5b27e366720678cd1545d4cd164c57576db633e2942bbe026e"
+  },
+  "native": {
+    "box_projected_coordinates": 0,
+    "epochs": [
+      {
+        "epoch": 1,
+        "float_original_training": {
+          "accuracy": 1.0,
+          "logloss": 0.06989292540876865
+        },
+        "float_quantized_training": {
+          "accuracy": 1.0,
+          "logloss": 0.06989292527917201
+        },
+        "native_parameters_q24": [
+          6945227,
+          8987121,
+          -18731922,
+          4332316,
+          -589829
+        ],
+        "native_training": {
+          "accuracy": 1.0,
+          "logloss": 0.06989293738862512
+        },
+        "parameter_l2_difference_original": 7.630294982772817e-07,
+        "parameter_l2_difference_quantized": 7.625531407822797e-07
+      },
+      {
+        "epoch": 2,
+        "float_original_training": {
+          "accuracy": 1.0,
+          "logloss": 0.03529691407610568
+        },
+        "float_quantized_training": {
+          "accuracy": 1.0,
+          "logloss": 0.035296914003077814
+        },
+        "native_parameters_q24": [
+          8840000,
+          11467752,
+          -23871958,
+          5520531,
+          -710321
+        ],
+        "native_training": {
+          "accuracy": 1.0,
+          "logloss": 0.035296914423742415
+        },
+        "parameter_l2_difference_original": 7.199029244074503e-07,
+        "parameter_l2_difference_quantized": 7.196332004194898e-07
+      },
+      {
+        "epoch": 3,
+        "float_original_training": {
+          "accuracy": 1.0,
+          "logloss": 0.023601943794618607
+        },
+        "float_quantized_training": {
+          "accuracy": 1.0,
+          "logloss": 0.023601943741991746
+        },
+        "native_parameters_q24": [
+          9951527,
+          12926892,
+          -26897335,
+          6219946,
+          -782711
+        ],
+        "native_training": {
+          "accuracy": 1.0,
+          "logloss": 0.0236019242202283
+        },
+        "parameter_l2_difference_original": 1.0336480620164422e-06,
+        "parameter_l2_difference_quantized": 1.0337421250508363e-06
+      },
+      {
+        "epoch": 4,
+        "float_original_training": {
+          "accuracy": 1.0,
+          "logloss": 0.017744422849421647
+        },
+        "float_quantized_training": {
+          "accuracy": 1.0,
+          "logloss": 0.017744422807474687
+        },
+        "native_parameters_q24": [
+          10739082,
+          13962304,
+          -29045825,
+          6716864,
+          -835645
+        ],
+        "native_training": {
+          "accuracy": 1.0,
+          "logloss": 0.017744402438111005
+        },
+        "parameter_l2_difference_original": 1.6477328056836649e-06,
+        "parameter_l2_difference_quantized": 1.6475902789273948e-06
+      }
+    ],
+    "final_l2_bound_original": 0.00011233340743438844,
+    "final_l2_bound_quantized": 7.699451663902417e-05,
+    "maximum_binary64_reference_l2_error": 2.465964183571381e-15,
+    "maximum_host_sigmoid_error_vs_80_digit": 1.5619661765854519e-16,
+    "maximum_integer_error": 0,
+    "maximum_native_float_original_l2_error": 1.6964031780121785e-06,
+    "maximum_native_float_quantized_l2_error": 1.6962951943670589e-06,
+    "maximum_probability_to_grid_error_vs_80_digit": 2.9684081614152897e-08,
+    "native_calls": {
+      "parameter_add": 5120,
+      "plasticity": 1024,
+      "score": 1024
+    },
+    "one_step_feature_perturbation_bound": 3.451063554234793e-08,
+    "one_step_l2_perturbation_bound": 7.518995765529704e-08,
+    "updates": 1024
+  },
+  "native_identity": {
+    "archive_sha256": "7f4cd7b146a658b372c75047e49509174a837c508c1647301249301a6ced75f1",
+    "compiler_commit": "1f42d962952a9ab76ac9d09be453d074e587b7fb",
+    "delta_and_add": {
+      "state": {
+        "artifact_sha256": "793e1d31de436dc2e89c6883be9dafd314712791c46c5d55ea573309d1383a85",
+        "core_sha256": "44357833617014173516974c4a5865e6e8ad843227bac7ee9d01fcd2542d3e71",
+        "machine_text_sha256": "946eb974fe1dae0e2ba885cb5c25d495a0e93f84a08396c58acd9bc5fb2b00d1",
+        "profile": "hepta.hia.program.direct-linux-x86_64.v1"
+      },
+      "vector": {
+        "artifact_sha256": "abd88cb813f3c7f09db6d4436181be6824a159634eb260299135c6084002f6b4",
+        "core_sha256": "8ba633af8d1536c3397752de518b7647fb25abdeb1a9b529a094c135ff37eb0d",
+        "machine_text_sha256": "c5bbc88c4c9acad955b11330c990c156718fd08905a8710edfbcd6b4b5d30fc1",
+        "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1"
+      }
+    },
+    "fresh_compilation": false,
+    "schema": "hepta.native-supervised-head.v1",
+    "score": {
+      "abi": "HBSQ24V1",
+      "artifact_sha256": "d63de313eeb38008d980a88616f0ce9e351cd9a84bed98b79e0805d1f509f6ee",
+      "compiler_commit": "1f42d962952a9ab76ac9d09be453d074e587b7fb",
+      "core_sha256": "67ffc628dab2ca0f18b7e66eec9ca3c19d2214a5dea25d212b9f8e9be613cd6d",
+      "schema": "hepta.cell.logit-score-native.v1",
+      "source_sha256": "2b8f14b513331c19881874b17d88b7156938f08e50ccb8cf51e970e11eed6bbf"
+    }
+  },
+  "original_prepare_array_estimate": 65936,
+  "original_prepare_input_bytes": 8192,
+  "parent_unchanged": true,
+  "producer_contract": {
+    "learner": {
+      "configuration": {
+        "delta_coordinate_cap": [
+          1,
+          16
+        ],
+        "delta_l1_cap": [
+          5,
+          16
+        ],
+        "epochs": 4,
+        "feature_absolute_bound": 4,
+        "feature_coordinates": [
+          "cue_0",
+          "cue_1",
+          "cue_2",
+          "cue_3",
+          "bias_1"
+        ],
+        "learning_rate": [
+          1,
+          64
+        ],
+        "maximum_parameter_updates": 1024,
+        "objective": "supervised binary log-likelihood in logit-difference coordinates",
+        "order": "original row order, repeated without reshuffle",
+        "parameter_absolute_bound": 8,
+        "parameter_projection": "coordinate box after every sample",
+        "probability": "host binary64 sigmoid; training-only RNE Q24 interior probability and features",
+        "serving_representation": "unchanged original numeric encoder on raw float cues; no inference quantizer",
+        "training_rows": 256,
+        "update": "native raw score, native delta, native bounded addition"
+      },
+      "implementation_sources": {
+        "experiment.py": "1a3bf447bba42384ff456e03427deeaa76244994a510fd2931a4e36c2efed400",
+        "native_update.py": "3b308d1c106c0e98c7483e6ab8df53e5a6f74a2f98b29702cdb51565f3344328",
+        "producer.py": "ddb4cc22bc4a0cb5d5fb7428d9187ff944d9fab626cf15d6ab8a0a2da16a13e4"
+      },
+      "record": {
+        "configuration_digest": "f49d8b2216a689838ec80a3355eca0d1abaff23dca7de7b35c9b9b6619615aa8",
+        "implementation_digest": "d69386955ce8d99b25da06c83130ff96426202fe22f9995a41a3fae147bd378a",
+        "native_identity": {
+          "archive_sha256": "7f4cd7b146a658b372c75047e49509174a837c508c1647301249301a6ced75f1",
+          "compiler_commit": "1f42d962952a9ab76ac9d09be453d074e587b7fb",
+          "delta_and_add": {
+            "state": {
+              "artifact_sha256": "793e1d31de436dc2e89c6883be9dafd314712791c46c5d55ea573309d1383a85",
+              "core_sha256": "44357833617014173516974c4a5865e6e8ad843227bac7ee9d01fcd2542d3e71",
+              "machine_text_sha256": "946eb974fe1dae0e2ba885cb5c25d495a0e93f84a08396c58acd9bc5fb2b00d1",
+              "profile": "hepta.hia.program.direct-linux-x86_64.v1"
+            },
+            "vector": {
+              "artifact_sha256": "abd88cb813f3c7f09db6d4436181be6824a159634eb260299135c6084002f6b4",
+              "core_sha256": "8ba633af8d1536c3397752de518b7647fb25abdeb1a9b529a094c135ff37eb0d",
+              "machine_text_sha256": "c5bbc88c4c9acad955b11330c990c156718fd08905a8710edfbcd6b4b5d30fc1",
+              "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1"
+            }
+          },
+          "fresh_compilation": false,
+          "schema": "hepta.native-supervised-head.v1",
+          "score": {
+            "abi": "HBSQ24V1",
+            "artifact_sha256": "d63de313eeb38008d980a88616f0ce9e351cd9a84bed98b79e0805d1f509f6ee",
+            "compiler_commit": "1f42d962952a9ab76ac9d09be453d074e587b7fb",
+            "core_sha256": "67ffc628dab2ca0f18b7e66eec9ca3c19d2214a5dea25d212b9f8e9be613cd6d",
+            "schema": "hepta.cell.logit-score-native.v1",
+            "source_sha256": "2b8f14b513331c19881874b17d88b7156938f08e50ccb8cf51e970e11eed6bbf"
+          }
+        },
+        "schema": "hepta.native-head-budgeted-update-rule.v1"
+      },
+      "update_rule": "3ee887c75b833e5b27e366720678cd1545d4cd164c57576db633e2942bbe026e"
+    },
+    "original_pred_source_sha256": "af359323635974a057b6a74e5519f70273019dedb34694d01f0ab9183e7bb56c",
+    "owner_budget": {
+      "max_elapsed_ms": 60000,
+      "max_input_bytes": 65536,
+      "max_output_bytes": 65536,
+      "max_state_bytes": 65536,
+      "max_work_units": 1000000000
+    },
+    "owner_total_work_units": 1000000000000,
+    "schema": "hepta.budgeted-native-producer.v1",
+    "semantic_step_admission": "all single-row parameter updates count against the original max_train_steps",
+    "work_accounting": "native call count; host sigmoid, reference, hashing and I/O are not instruction-metered"
+  },
+  "selected_training_inputs_digest": "c115ee5bd7972db2d56f4735162c54914f3e2913a38d32dbc255cb7fefe75377",
+  "semantic_budget": {
+    "max_input_bytes": 1048576,
+    "max_items": 4096,
+    "max_total_items": 1000000,
+    "max_train_steps": 1024,
+    "max_working_bytes": 16777216
+  },
+  "source_bundle": {
+    "artifact_id": "artifact:mem:parent",
+    "components": {
+      "base": "4b32602de61118121c92b1b8df15465a019b24f81f094b201f8e1fa6ff229eaf",
+      "calibration": "cead64b2614d9553ce7219d6f6ee8410dba6ff1d302a6d507ca3b18f8f38967d",
+      "cell_adapter": null,
+      "composition": "72e35ac8d0251bd7581204092bec26ea402e58eb855bf94c4585ccb39e6bbebc",
+      "encoder": "96a6fd7c9614ab7fcde55d64f9117a39f3c404ff055ea0c68e1a8c227aaa85d7",
+      "heads": "c7b3cc30fe0a20bb8065a4fa97686a466e616fac8e960b8ff524439d18086a6e",
+      "normalizer": "aa020c8d24daac1135ca7acc57c09f6df405de2130c628422b2f08c84dd8601d",
+      "numeric_profile": "7d91ee3e0026dcc0f4f902cca5ab82a9f88baf0ec3be1aa1c7816cd79f742de3",
+      "organ_adapter": null,
+      "output_schema": "4016903608f598e23ef49e10d21a5d0f89571ed6d23227631be08fe569a4e923",
+      "state_schema": "2f15dcefcb1d2979c1a19106341540b9ad143640e1258ce59b1931da07d276d4",
+      "state_semantics": "1e9083fe841d8c6b704c3123736b1b1f63d4d6d12216b73294a7d63992850cdf",
+      "tokenizer": "8af671988dd25e2a44ae5d6bea5439deafe486067a25361683257f94f6d45728"
+    },
+    "generation": 1,
+    "rollback_predecessor": null,
+    "training_lineage": null
+  }
+}

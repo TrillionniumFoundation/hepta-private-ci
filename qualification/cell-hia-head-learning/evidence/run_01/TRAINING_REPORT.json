@@ -1,0 +1,435 @@
+{
+  "claims": {
+    "RSI": false,
+    "candidate_only": true,
+    "full_hia_training_loop": false,
+    "global_credit": false,
+    "native_parameter_updates": true,
+    "native_sigmoid": false,
+    "population_policy_changed": false
+  },
+  "cpu_seconds": 2.208987586,
+  "development_only": false,
+  "host": {
+    "numpy": "2.3.5",
+    "python": "3.12.16"
+  },
+  "input_files": {
+    "MODELS.json": "20b309ae96f6605074e4c2fb395ac086bc1ac1b8f8027a6e5bcec76e76e095ce",
+    "TRAINING.npz": "94e15f0f6b271a373ebf9d15bbf4182aea3e05e6b196d41194b618884537032f",
+    "mem_parent.npz": "b722ed64637106ebae900ca48c3988dff8a1db8e097024c5a0eca32b8541b23f"
+  },
+  "learner": {
+    "configuration": {
+      "delta_coordinate_cap": [
+        1,
+        16
+      ],
+      "delta_l1_cap": [
+        5,
+        16
+      ],
+      "epochs": 8,
+      "feature_absolute_bound": 4,
+      "feature_coordinates": [
+        "cue_0",
+        "cue_1",
+        "cue_2",
+        "cue_3",
+        "bias_1"
+      ],
+      "learning_rate": [
+        1,
+        64
+      ],
+      "objective": "supervised binary log-likelihood in one logit-difference coordinate system",
+      "order": "original row order, repeated without reshuffle",
+      "parameter_absolute_bound": 8,
+      "parameter_projection": "coordinate box, after every sample",
+      "probability": "host binary64 sigmoid of native parameter dot product; RNE Q24 clamped to [1,Q-1]",
+      "update": "native raw score, native plasticity delta with m=1, native bounded parameter addition"
+    },
+    "implementation_sources": {
+      "experiment.py": "1a3bf447bba42384ff456e03427deeaa76244994a510fd2931a4e36c2efed400",
+      "native_update.py": "3b308d1c106c0e98c7483e6ab8df53e5a6f74a2f98b29702cdb51565f3344328"
+    },
+    "record": {
+      "configuration_digest": "664690bbd6bd6cb8fc6de4851e65675161f7a3ac79dba2af6746745ef317f5dd",
+      "implementation_digest": "eec77776361b3916e9dfaaaab5ff143c42c000a958ef685d47e1c1bacde0bfa4",
+      "native_identity": {
+        "archive_sha256": "7f4cd7b146a658b372c75047e49509174a837c508c1647301249301a6ced75f1",
+        "compiler_commit": "1f42d962952a9ab76ac9d09be453d074e587b7fb",
+        "delta_and_add": {
+          "state": {
+            "artifact_sha256": "793e1d31de436dc2e89c6883be9dafd314712791c46c5d55ea573309d1383a85",
+            "core_sha256": "44357833617014173516974c4a5865e6e8ad843227bac7ee9d01fcd2542d3e71",
+            "machine_text_sha256": "946eb974fe1dae0e2ba885cb5c25d495a0e93f84a08396c58acd9bc5fb2b00d1",
+            "profile": "hepta.hia.program.direct-linux-x86_64.v1"
+          },
+          "vector": {
+            "artifact_sha256": "abd88cb813f3c7f09db6d4436181be6824a159634eb260299135c6084002f6b4",
+            "core_sha256": "8ba633af8d1536c3397752de518b7647fb25abdeb1a9b529a094c135ff37eb0d",
+            "machine_text_sha256": "c5bbc88c4c9acad955b11330c990c156718fd08905a8710edfbcd6b4b5d30fc1",
+            "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1"
+          }
+        },
+        "fresh_compilation": false,
+        "schema": "hepta.native-supervised-head.v1",
+        "score": {
+          "abi": "HBSQ24V1",
+          "artifact_sha256": "d63de313eeb38008d980a88616f0ce9e351cd9a84bed98b79e0805d1f509f6ee",
+          "compiler_commit": "1f42d962952a9ab76ac9d09be453d074e587b7fb",
+          "core_sha256": "67ffc628dab2ca0f18b7e66eec9ca3c19d2214a5dea25d212b9f8e9be613cd6d",
+          "schema": "hepta.cell.logit-score-native.v1",
+          "source_sha256": "2b8f14b513331c19881874b17d88b7156938f08e50ccb8cf51e970e11eed6bbf"
+        }
+      },
+      "schema": "hepta.native-head-update-rule.v1"
+    },
+    "update_rule": "db601ab46dd5e0d6edbe1ad65054620f8c6148f408c2910385456b26a3d58000"
+  },
+  "native_identity": {
+    "archive_sha256": "7f4cd7b146a658b372c75047e49509174a837c508c1647301249301a6ced75f1",
+    "compiler_commit": "1f42d962952a9ab76ac9d09be453d074e587b7fb",
+    "delta_and_add": {
+      "state": {
+        "artifact_sha256": "793e1d31de436dc2e89c6883be9dafd314712791c46c5d55ea573309d1383a85",
+        "core_sha256": "44357833617014173516974c4a5865e6e8ad843227bac7ee9d01fcd2542d3e71",
+        "machine_text_sha256": "946eb974fe1dae0e2ba885cb5c25d495a0e93f84a08396c58acd9bc5fb2b00d1",
+        "profile": "hepta.hia.program.direct-linux-x86_64.v1"
+      },
+      "vector": {
+        "artifact_sha256": "abd88cb813f3c7f09db6d4436181be6824a159634eb260299135c6084002f6b4",
+        "core_sha256": "8ba633af8d1536c3397752de518b7647fb25abdeb1a9b529a094c135ff37eb0d",
+        "machine_text_sha256": "c5bbc88c4c9acad955b11330c990c156718fd08905a8710edfbcd6b4b5d30fc1",
+        "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1"
+      }
+    },
+    "fresh_compilation": false,
+    "schema": "hepta.native-supervised-head.v1",
+    "score": {
+      "abi": "HBSQ24V1",
+      "artifact_sha256": "d63de313eeb38008d980a88616f0ce9e351cd9a84bed98b79e0805d1f509f6ee",
+      "compiler_commit": "1f42d962952a9ab76ac9d09be453d074e587b7fb",
+      "core_sha256": "67ffc628dab2ca0f18b7e66eec9ca3c19d2214a5dea25d212b9f8e9be613cd6d",
+      "schema": "hepta.cell.logit-score-native.v1",
+      "source_sha256": "2b8f14b513331c19881874b17d88b7156938f08e50ccb8cf51e970e11eed6bbf"
+    }
+  },
+  "numeric": {
+    "box_projected_cases": 6,
+    "maximum_integer_error": 0,
+    "native_calls": {
+      "parameter_add": 1720,
+      "plasticity": 344,
+      "score": 344
+    },
+    "refused": [
+      {
+        "argument": 0,
+        "error": "five integer coordinates required",
+        "value": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "argument": 0,
+        "error": "parameter outside admitted box",
+        "value": [
+          0,
+          0,
+          0,
+          0,
+          134217729
+        ]
+      },
+      {
+        "argument": 1,
+        "error": "feature contract differs",
+        "value": [
+          0,
+          0,
+          0,
+          67108865,
+          16777216
+        ]
+      },
+      {
+        "argument": 1,
+        "error": "feature contract differs",
+        "value": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "argument": 2,
+        "error": "supervised probability or label differs",
+        "value": 0
+      },
+      {
+        "argument": 2,
+        "error": "supervised probability or label differs",
+        "value": 16777216
+      },
+      {
+        "argument": 3,
+        "error": "supervised probability or label differs",
+        "value": 2
+      },
+      {
+        "argument": 4,
+        "error": "learning rate outside frozen domain",
+        "value": -1
+      },
+      {
+        "argument": 4,
+        "error": "learning rate outside frozen domain",
+        "value": 262145
+      }
+    ],
+    "valid": 344
+  },
+  "parent_files_unchanged": true,
+  "protocol_sha256": "b974fa13e60029e147d03c8a51dee45ae2ae51aff8dbc6426eae926b6d540807",
+  "schema": "hepta.native-head-training.v1",
+  "source": {
+    "commit": "3467bd04764b03b64e6d7519b4f444cd2850c0ce",
+    "committed_inputs_required": true,
+    "files": {
+      "qualification/cell-complementarity/task.py": "aca58747e56616aec4a6642fa3b435c5868efadc4af0ceac5c8e446a311d142b",
+      "qualification/cell-hia-head-learning/PROTOCOL.json": "b974fa13e60029e147d03c8a51dee45ae2ae51aff8dbc6426eae926b6d540807",
+      "qualification/cell-hia-head-learning/README.md": "ada2f10a5d27c9328d6418edb4614afb0afcd5c7b7e1716480c5a6c6db725e0c",
+      "qualification/cell-hia-head-learning/experiment.py": "1a3bf447bba42384ff456e03427deeaa76244994a510fd2931a4e36c2efed400",
+      "qualification/cell-hia-head-learning/native_update.py": "3b308d1c106c0e98c7483e6ab8df53e5a6f74a2f98b29702cdb51565f3344328",
+      "qualification/cell-hia-head-learning/run.py": "deb1db0cae245888a64f32d8e2cf4fe016dce808ff16ed3a91249d1a8dd47089"
+    }
+  },
+  "status": "PASS_NATIVE_CANDIDATE_TRAINING",
+  "total_native_calls": {
+    "parameter_add": 11960,
+    "plasticity": 2392,
+    "score": 2392
+  },
+  "training": {
+    "box_projected_coordinates": 0,
+    "epochs": [
+      {
+        "epoch": 1,
+        "float_original_training": {
+          "accuracy": 1.0,
+          "logloss": 0.06989292540876865
+        },
+        "float_quantized_training": {
+          "accuracy": 1.0,
+          "logloss": 0.06989292527917201
+        },
+        "native_parameters_q24": [
+          6945227,
+          8987121,
+          -18731922,
+          4332316,
+          -589829
+        ],
+        "native_training": {
+          "accuracy": 1.0,
+          "logloss": 0.06989293738862512
+        },
+        "parameter_l2_difference_original": 7.630294982772817e-07,
+        "parameter_l2_difference_quantized": 7.625531407822797e-07
+      },
+      {
+        "epoch": 2,
+        "float_original_training": {
+          "accuracy": 1.0,
+          "logloss": 0.03529691407610568
+        },
+        "float_quantized_training": {
+          "accuracy": 1.0,
+          "logloss": 0.035296914003077814
+        },
+        "native_parameters_q24": [
+          8840000,
+          11467752,
+          -23871958,
+          5520531,
+          -710321
+        ],
+        "native_training": {
+          "accuracy": 1.0,
+          "logloss": 0.035296914423742415
+        },
+        "parameter_l2_difference_original": 7.199029244074503e-07,
+        "parameter_l2_difference_quantized": 7.196332004194898e-07
+      },
+      {
+        "epoch": 3,
+        "float_original_training": {
+          "accuracy": 1.0,
+          "logloss": 0.023601943794618607
+        },
+        "float_quantized_training": {
+          "accuracy": 1.0,
+          "logloss": 0.023601943741991746
+        },
+        "native_parameters_q24": [
+          9951527,
+          12926892,
+          -26897335,
+          6219946,
+          -782711
+        ],
+        "native_training": {
+          "accuracy": 1.0,
+          "logloss": 0.0236019242202283
+        },
+        "parameter_l2_difference_original": 1.0336480620164422e-06,
+        "parameter_l2_difference_quantized": 1.0337421250508363e-06
+      },
+      {
+        "epoch": 4,
+        "float_original_training": {
+          "accuracy": 1.0,
+          "logloss": 0.017744422849421647
+        },
+        "float_quantized_training": {
+          "accuracy": 1.0,
+          "logloss": 0.017744422807474687
+        },
+        "native_parameters_q24": [
+          10739082,
+          13962304,
+          -29045825,
+          6716864,
+          -835645
+        ],
+        "native_training": {
+          "accuracy": 1.0,
+          "logloss": 0.017744402438111005
+        },
+        "parameter_l2_difference_original": 1.6477328056836649e-06,
+        "parameter_l2_difference_quantized": 1.6475902789273948e-06
+      },
+      {
+        "epoch": 5,
+        "float_original_training": {
+          "accuracy": 1.0,
+          "logloss": 0.014228252153310892
+        },
+        "float_quantized_training": {
+          "accuracy": 1.0,
+          "logloss": 0.014228252118022703
+        },
+        "native_parameters_q24": [
+          11349101,
+          14765161,
+          -30712907,
+          7102608,
+          -877829
+        ],
+        "native_training": {
+          "accuracy": 1.0,
+          "logloss": 0.014228257172940679
+        },
+        "parameter_l2_difference_original": 1.3098904823131777e-06,
+        "parameter_l2_difference_quantized": 1.3093879601747582e-06
+      },
+      {
+        "epoch": 6,
+        "float_original_training": {
+          "accuracy": 1.0,
+          "logloss": 0.011883137718703633
+        },
+        "float_quantized_training": {
+          "accuracy": 1.0,
+          "logloss": 0.011883137688008569
+        },
+        "native_parameters_q24": [
+          11846996,
+          15420980,
+          -32075479,
+          7418032,
+          -913124
+        ],
+        "native_training": {
+          "accuracy": 1.0,
+          "logloss": 0.011883137791676074
+        },
+        "parameter_l2_difference_original": 1.2873006058437407e-06,
+        "parameter_l2_difference_quantized": 1.2873270477996892e-06
+      },
+      {
+        "epoch": 7,
+        "float_original_training": {
+          "accuracy": 1.0,
+          "logloss": 0.01020713874595849
+        },
+        "float_quantized_training": {
+          "accuracy": 1.0,
+          "logloss": 0.010207138718646907
+        },
+        "native_parameters_q24": [
+          12267619,
+          15975392,
+          -33227962,
+          7684929,
+          -943614
+        ],
+        "native_training": {
+          "accuracy": 1.0,
+          "logloss": 0.010207141020160175
+        },
+        "parameter_l2_difference_original": 1.1150034969454553e-06,
+        "parameter_l2_difference_quantized": 1.115029363581209e-06
+      },
+      {
+        "epoch": 8,
+        "float_original_training": {
+          "accuracy": 1.0,
+          "logloss": 0.008949303627370904
+        },
+        "float_quantized_training": {
+          "accuracy": 1.0,
+          "logloss": 0.008949303602669292
+        },
+        "native_parameters_q24": [
+          12631769,
+          16455633,
+          -34226729,
+          7916317,
+          -970537
+        ],
+        "native_training": {
+          "accuracy": 1.0,
+          "logloss": 0.00894930288959099
+        },
+        "parameter_l2_difference_original": 1.3839090589370849e-06,
+        "parameter_l2_difference_quantized": 1.3839006716599952e-06
+      }
+    ],
+    "final_l2_bound_original": 0.00022466681486877689,
+    "final_l2_bound_quantized": 0.00015398903327804833,
+    "maximum_binary64_reference_l2_error": 2.465964183571381e-15,
+    "maximum_host_sigmoid_error_vs_80_digit": 1.5750844912536687e-16,
+    "maximum_integer_error": 0,
+    "maximum_native_float_original_l2_error": 1.7413080854685991e-06,
+    "maximum_native_float_quantized_l2_error": 1.741220796878485e-06,
+    "maximum_probability_to_grid_error_vs_80_digit": 2.9793493647068148e-08,
+    "native_calls": {
+      "parameter_add": 10240,
+      "plasticity": 2048,
+      "score": 2048
+    },
+    "one_step_feature_perturbation_bound": 3.451063554234793e-08,
+    "one_step_l2_perturbation_bound": 7.518995765529704e-08,
+    "updates": 2048
+  },
+  "training_array_digest": "1a5422607a27c5181099eac89c77d578b643fdeb1a4678c8dc71eccbfc6f8158",
+  "wall_seconds": 2.5049026689994207
+}

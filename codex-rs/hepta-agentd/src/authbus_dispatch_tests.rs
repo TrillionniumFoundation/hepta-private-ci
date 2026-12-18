@@ -26,6 +26,9 @@ use crate::AuthBusTextIngress;
 use crate::authbus_ingress::authbus_text_claims;
 use crate::authbus_ingress::submit;
 
+#[path = "intelligence_product_objective_start_tests.rs"]
+mod product_objective_start;
+
 struct Fixture {
     _temp: tempfile::TempDir,
     state: Arc<AgentdState>,
@@ -391,7 +394,7 @@ async fn ready_generation_and_owner_private_trust_are_required_before_admission(
         .authbus
         .take();
     assert!(
-        submit(&unconfigured.state, unconfigured.request(1))
+        submit(&unconfigured.state, unconfigured.request(/*sequence*/ 1))
             .await
             .is_err()
     );

@@ -3,6 +3,7 @@ use std::io::BufReader;
 use std::io::Read;
 use std::io::Write;
 use std::net::Shutdown;
+use std::os::unix::ffi::OsStrExt;
 use std::path::PathBuf;
 use std::process::Child;
 use std::process::Command;
@@ -43,6 +44,9 @@ use crate::ProcessLog;
 use crate::ProcessStream;
 use crate::SpawnSpec;
 use crate::driver::SpawnedProcess;
+
+#[path = "unix_connect.rs"]
+mod connect;
 
 #[path = "unix_process.rs"]
 mod process;
@@ -103,6 +107,19 @@ impl ProcessDriver for UnixProcessDriver {
         &mut self,
         spec: &SpawnSpec,
     ) -> Result<SpawnedProcess<Self::Process>, ProcessDriverError> {
+        // Check the raw inputs before Command converts them to C strings.
+        // Errors returned by Command::spawn remain indeterminate.
+        if spec.command.program.as_os_str().as_bytes().contains(&0)
+            || spec
+                .command
+                .args
+                .iter()
+                .any(|arg| arg.as_bytes().contains(&0))
+        {
+            return Err(ProcessDriverError::before_process_creation(
+                "child program or argument contains NUL",
+            ));
+        }
         let mut command = Command::new(&spec.command.program);
         command
             .args(&spec.command.args)
@@ -497,7 +514,7 @@ fn query_agent_health_once(
         });
     }
 
-    let mut stream = std::os::unix::net::UnixStream::connect(&identity.control_socket)?;
+    let mut stream = connect::connect(&identity.control_socket, HEALTH_PROBE_IO_TIMEOUT)?;
     stream.set_read_timeout(Some(HEALTH_PROBE_IO_TIMEOUT))?;
     stream.set_write_timeout(Some(HEALTH_PROBE_IO_TIMEOUT))?;
     stream.write_all(&bytes)?;
@@ -580,7 +597,7 @@ fn read_agent_drain_frame(
     identity: &AgentHealthProbeIdentity,
     request: &[u8],
 ) -> std::io::Result<Vec<u8>> {
-    let mut stream = std::os::unix::net::UnixStream::connect(&identity.control_socket)
+    let mut stream = connect::connect(&identity.control_socket, HEALTH_PROBE_IO_TIMEOUT)
         .map_err(|error| drain_io_error("connect", error))?;
     stream
         .set_read_timeout(Some(HEALTH_PROBE_IO_TIMEOUT))
@@ -693,7 +710,7 @@ fn query_matrix_health_once(
         });
     }
 
-    let mut stream = std::os::unix::net::UnixStream::connect(&identity.control_socket)?;
+    let mut stream = connect::connect(&identity.control_socket, HEALTH_PROBE_IO_TIMEOUT)?;
     stream.set_read_timeout(Some(HEALTH_PROBE_IO_TIMEOUT))?;
     stream.set_write_timeout(Some(HEALTH_PROBE_IO_TIMEOUT))?;
     stream.write_all(&bytes)?;

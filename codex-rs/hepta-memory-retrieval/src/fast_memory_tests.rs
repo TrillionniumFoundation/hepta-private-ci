@@ -43,7 +43,7 @@ fn snapshot() -> CognitiveSnapshotKeyV1 {
         source_ledger_frontier: 5,
         knowledge_graph_generation: Generation::new(/*value*/ 1).expect("generation"),
         compact_checkpoint_generation: Generation::new(/*value*/ 1).expect("generation"),
-        prompt_registry_revision: Revision::new(1).expect("revision"),
+        prompt_registry_revision: Revision::new(/*value*/ 1).expect("revision"),
         retrieval_profile_digest: digest("retrieval"),
         encoder_preprocessor_digest: digest("encoder"),
         authority_epoch: 1,
@@ -263,7 +263,7 @@ fn reset_cannot_regress_individual_graph_compaction_or_registry_generations() {
     let mut current = snapshot().vector;
     current.knowledge_graph_generation = Generation::new(/*value*/ 2).expect("generation");
     current.compact_checkpoint_generation = Generation::new(/*value*/ 2).expect("generation");
-    current.prompt_registry_revision = Revision::new(2).expect("revision");
+    current.prompt_registry_revision = Revision::new(/*value*/ 2).expect("revision");
     let memory = FastMemoryV1::new(
         config(),
         CognitiveSnapshotKeyV1::new(current.clone()).expect("snapshot"),
@@ -273,7 +273,7 @@ fn reset_cannot_regress_individual_graph_compaction_or_registry_generations() {
     regressions[0].knowledge_graph_generation = Generation::new(/*value*/ 1).expect("generation");
     regressions[1].compact_checkpoint_generation =
         Generation::new(/*value*/ 1).expect("generation");
-    regressions[2].prompt_registry_revision = Revision::new(1).expect("revision");
+    regressions[2].prompt_registry_revision = Revision::new(/*value*/ 1).expect("revision");
     for regression in regressions {
         assert_eq!(
             memory.reset(
@@ -317,7 +317,7 @@ fn recall_input() -> (MemoryCueV1, RetrievalPolicyV1, Vec<FastMemoryCandidateV1>
             candidate: RetrievalChannelCandidateV1 {
                 record: MemoryRecord {
                     record_id: id(&format!("memory:{number}")),
-                    revision: Revision::new(1).expect("revision"),
+                    revision: Revision::new(/*value*/ 1).expect("revision"),
                     kind: MemoryKind::Fact,
                     content_digest: digest(&format!("content:{number}")),
                     predecessor_digest: None,

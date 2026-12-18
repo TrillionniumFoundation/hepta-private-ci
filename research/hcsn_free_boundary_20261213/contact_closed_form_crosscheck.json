@@ -1,0 +1,512 @@
+{
+  "kind": "small_existing_closed_form_crosscheck_not_model_generalization",
+  "pinned_closed_form_commit": "1936e7e39c4f7ad82e2cb064086b5a04b290747d",
+  "rows": 32,
+  "random_seed": 2026121401,
+  "max_abs_errors_B_alpha_A_R": [
+    4.973799150320701e-14,
+    1.2212453270876722e-15,
+    6.418476861114186e-16,
+    5.551115123125783e-16
+  ],
+  "max_abs_state_derivative_errors_B_alpha_A_R": [
+    0.0,
+    0.0,
+    1.5543122344752192e-15,
+    2.4980018054066022e-15
+  ],
+  "exit_code": 0,
+  "stderr": "",
+  "duration_seconds": 0.022828585999832285,
+  "binary_sha256": "eada4c711a5b8ec23b6bda7bb990d2be05cf1cc3065b709735ea5f0a40026846",
+  "source_sha256": {
+    "/workspace/scratch/34a59fc4ba50/hepta-private-ci/tools/hcsn/native_contact_20261213/kernel.rs": "5a67bbe71a67d19fec492aab6e3bdc0e3a6b36ab5c71e611d5f4528e5b62b3e0",
+    "/workspace/scratch/34a59fc4ba50/hepta-private-ci/tools/hcsn/native_contact_20261213/quadrature.rs": "eb63b6b003788fca03a350968f91929c99adeaf235c1f3bfebab72550b15de8e",
+    "/workspace/scratch/34a59fc4ba50/hepta-private-ci/tools/hcsn/native_contact_20261213/main.rs": "40beca84c2e90e6dce070dc91337d92ef5769d81ed4770bb9925cfdc41a64741",
+    "/workspace/scratch/34a59fc4ba50/latest-source/experiments/hcsn_rollover_flow/theory/hx.py": "94156c2f387af0e254dfb2b0e79bb22e59928502154273e77a8d105ba3aff63d",
+    "/workspace/scratch/34a59fc4ba50/latest-source/experiments/hcsn_rollover_flow/theory/contact.py": "f13f960e20105a6756c0e3faf4484b7c5f856f18460132c76156eaab9028764e"
+  },
+  "classification": "Pinned Dec12 SciPy closed-form crosscheck against existing native executable. This agent did not rebuild the executable. Shared finance assumptions and boundary equations remain; this is independent computational representation, not a second economic model derivation.",
+  "rows_detail": [
+    {
+      "input": [
+        0.08,
+        0.02,
+        0.27,
+        6.39,
+        61.68,
+        0.23,
+        0.035,
+        1.0,
+        -0.1
+      ],
+      "max_abs_value_error": 3.552713678800501e-14,
+      "max_abs_state_derivative_error": 4.440892098500626e-16
+    },
+    {
+      "input": [
+        0.08,
+        0.02,
+        0.27,
+        6.39,
+        61.68,
+        0.23,
+        0.035,
+        1.0,
+        -1e-08
+      ],
+      "max_abs_value_error": 3.552713678800501e-14,
+      "max_abs_state_derivative_error": 4.440892098500626e-16
+    },
+    {
+      "input": [
+        0.08,
+        0.02,
+        0.27,
+        6.39,
+        61.68,
+        0.23,
+        0.035,
+        1.0,
+        0.0
+      ],
+      "max_abs_value_error": 3.552713678800501e-14,
+      "max_abs_state_derivative_error": 2.220446049250313e-16
+    },
+    {
+      "input": [
+        0.08,
+        0.02,
+        0.27,
+        6.39,
+        61.68,
+        0.23,
+        0.035,
+        1.0,
+        1e-12
+      ],
+      "max_abs_value_error": 3.552713678800501e-14,
+      "max_abs_state_derivative_error": 1.1102230246251565e-15
+    },
+    {
+      "input": [
+        0.08,
+        0.02,
+        0.27,
+        6.39,
+        61.68,
+        0.23,
+        0.035,
+        1.0,
+        1e-08
+      ],
+      "max_abs_value_error": 3.552713678800501e-14,
+      "max_abs_state_derivative_error": 4.440892098500626e-16
+    },
+    {
+      "input": [
+        0.08,
+        0.02,
+        0.27,
+        6.39,
+        61.68,
+        0.23,
+        0.035,
+        1.0,
+        0.001
+      ],
+      "max_abs_value_error": 3.552713678800501e-14,
+      "max_abs_state_derivative_error": 8.881784197001252e-16
+    },
+    {
+      "input": [
+        0.08,
+        0.02,
+        0.27,
+        6.39,
+        61.68,
+        0.23,
+        0.035,
+        1.0,
+        0.05
+      ],
+      "max_abs_value_error": 3.552713678800501e-14,
+      "max_abs_state_derivative_error": 8.326672684688674e-16
+    },
+    {
+      "input": [
+        0.08,
+        0.02,
+        0.27,
+        6.39,
+        61.68,
+        0.23,
+        0.035,
+        1.0,
+        0.3
+      ],
+      "max_abs_value_error": 3.552713678800501e-14,
+      "max_abs_state_derivative_error": 2.4841240175987878e-15
+    },
+    {
+      "input": [
+        0.0795,
+        0.02,
+        0.27,
+        6.39,
+        61.68,
+        0.23,
+        0.035,
+        1.0,
+        0.05
+      ],
+      "max_abs_value_error": 2.1316282072803006e-14,
+      "max_abs_state_derivative_error": 2.220446049250313e-16
+    },
+    {
+      "input": [
+        0.0805,
+        0.02,
+        0.27,
+        6.39,
+        61.68,
+        0.23,
+        0.035,
+        1.0,
+        0.05
+      ],
+      "max_abs_value_error": 2.1316282072803006e-14,
+      "max_abs_state_derivative_error": 1.4432899320127035e-15
+    },
+    {
+      "input": [
+        0.08,
+        0.0198,
+        0.27,
+        6.39,
+        61.68,
+        0.23,
+        0.035,
+        1.0,
+        0.05
+      ],
+      "max_abs_value_error": 2.1316282072803006e-14,
+      "max_abs_state_derivative_error": 2.220446049250313e-16
+    },
+    {
+      "input": [
+        0.08,
+        0.0202,
+        0.27,
+        6.39,
+        61.68,
+        0.23,
+        0.035,
+        1.0,
+        0.05
+      ],
+      "max_abs_value_error": 6.418476861114186e-16,
+      "max_abs_state_derivative_error": 7.771561172376096e-16
+    },
+    {
+      "input": [
+        0.08,
+        0.02,
+        0.268,
+        6.39,
+        61.68,
+        0.23,
+        0.035,
+        1.0,
+        0.05
+      ],
+      "max_abs_value_error": 2.842170943040401e-14,
+      "max_abs_state_derivative_error": 7.771561172376096e-16
+    },
+    {
+      "input": [
+        0.08,
+        0.02,
+        0.272,
+        6.39,
+        61.68,
+        0.23,
+        0.035,
+        1.0,
+        0.05
+      ],
+      "max_abs_value_error": 3.552713678800501e-14,
+      "max_abs_state_derivative_error": 7.771561172376096e-16
+    },
+    {
+      "input": [
+        0.08,
+        0.02,
+        0.27,
+        6.36,
+        61.68,
+        0.23,
+        0.035,
+        1.0,
+        0.05
+      ],
+      "max_abs_value_error": 4.973799150320701e-14,
+      "max_abs_state_derivative_error": 2.1094237467877974e-15
+    },
+    {
+      "input": [
+        0.08,
+        0.02,
+        0.27,
+        6.42,
+        61.68,
+        0.23,
+        0.035,
+        1.0,
+        0.05
+      ],
+      "max_abs_value_error": 7.105427357601002e-15,
+      "max_abs_state_derivative_error": 1.4432899320127035e-15
+    },
+    {
+      "input": [
+        0.08,
+        0.02,
+        0.27,
+        6.39,
+        61.5,
+        0.23,
+        0.035,
+        1.0,
+        0.05
+      ],
+      "max_abs_value_error": 7.105427357601002e-15,
+      "max_abs_state_derivative_error": 2.220446049250313e-16
+    },
+    {
+      "input": [
+        0.08,
+        0.02,
+        0.27,
+        6.39,
+        61.86,
+        0.23,
+        0.035,
+        1.0,
+        0.05
+      ],
+      "max_abs_value_error": 1.4210854715202004e-14,
+      "max_abs_state_derivative_error": 2.7755575615628914e-16
+    },
+    {
+      "input": [
+        0.08,
+        0.02,
+        0.27,
+        6.39,
+        61.68,
+        0.228,
+        0.035,
+        1.0,
+        0.05
+      ],
+      "max_abs_value_error": 2.1316282072803006e-14,
+      "max_abs_state_derivative_error": 0.0
+    },
+    {
+      "input": [
+        0.08,
+        0.02,
+        0.27,
+        6.39,
+        61.68,
+        0.232,
+        0.035,
+        1.0,
+        0.05
+      ],
+      "max_abs_value_error": 2.1316282072803006e-14,
+      "max_abs_state_derivative_error": 7.771561172376096e-16
+    },
+    {
+      "input": [
+        0.08,
+        0.02,
+        0.27,
+        6.39,
+        61.68,
+        0.23,
+        0.0345,
+        1.0,
+        0.05
+      ],
+      "max_abs_value_error": 4.263256414560601e-14,
+      "max_abs_state_derivative_error": 1.887379141862766e-15
+    },
+    {
+      "input": [
+        0.08,
+        0.02,
+        0.27,
+        6.39,
+        61.68,
+        0.23,
+        0.0355,
+        1.0,
+        0.05
+      ],
+      "max_abs_value_error": 1.4210854715202004e-14,
+      "max_abs_state_derivative_error": 1.6653345369377348e-15
+    },
+    {
+      "input": [
+        0.08,
+        0.02,
+        0.27,
+        6.39,
+        61.68,
+        0.23,
+        0.035,
+        0.995,
+        0.05
+      ],
+      "max_abs_value_error": 4.263256414560601e-14,
+      "max_abs_state_derivative_error": 4.440892098500626e-16
+    },
+    {
+      "input": [
+        0.08,
+        0.02,
+        0.27,
+        6.39,
+        61.68,
+        0.23,
+        0.035,
+        1.005,
+        0.05
+      ],
+      "max_abs_value_error": 1.4210854715202004e-14,
+      "max_abs_state_derivative_error": 1.1102230246251565e-15
+    },
+    {
+      "input": [
+        0.08009920292167615,
+        0.02008255051714601,
+        0.269389184715152,
+        6.373059763635884,
+        61.81757880373004,
+        0.2307404179529263,
+        0.034584633172088194,
+        0.9957472911481632,
+        0.28077958572222095
+      ],
+      "max_abs_value_error": 7.105427357601002e-15,
+      "max_abs_state_derivative_error": 2.4980018054066022e-15
+    },
+    {
+      "input": [
+        0.08029075767848118,
+        0.01980741452606823,
+        0.26931500620702253,
+        6.37498094564404,
+        61.66463998843783,
+        0.22841121086191665,
+        0.035086501310176425,
+        0.9994318960008988,
+        -0.09504311210216931
+      ],
+      "max_abs_value_error": 2.1316282072803006e-14,
+      "max_abs_state_derivative_error": 2.220446049250313e-16
+    },
+    {
+      "input": [
+        0.0804448344449309,
+        0.019900513981499807,
+        0.26948529902473284,
+        6.38754777226218,
+        61.627756832557765,
+        0.22804852167019649,
+        0.0348821962720727,
+        1.001533070699498,
+        0.2570447821965388
+      ],
+      "max_abs_value_error": 2.1316282072803006e-14,
+      "max_abs_state_derivative_error": 1.8457457784393227e-15
+    },
+    {
+      "input": [
+        0.08035663209725352,
+        0.02001458657308792,
+        0.2686756507105967,
+        6.41319498944546,
+        61.51640725628846,
+        0.2287336611954714,
+        0.03494842542685494,
+        0.9970803326719954,
+        -0.01728125262018007
+      ],
+      "max_abs_value_error": 7.105427357601002e-15,
+      "max_abs_state_derivative_error": 1.1102230246251565e-16
+    },
+    {
+      "input": [
+        0.07992438790902072,
+        0.019804353683333265,
+        0.27174906470150356,
+        6.405434991433785,
+        61.595260061733505,
+        0.23139150420238966,
+        0.03487503504353339,
+        1.003659428240842,
+        0.0575711880636208
+      ],
+      "max_abs_value_error": 2.1316282072803006e-14,
+      "max_abs_state_derivative_error": 3.885780586188048e-16
+    },
+    {
+      "input": [
+        0.08049249695132493,
+        0.02002263963849039,
+        0.2710147621783321,
+        6.403211607789349,
+        61.615800795267816,
+        0.2287442156503828,
+        0.035479809169576736,
+        0.997660616240061,
+        -0.018901248915054805
+      ],
+      "max_abs_value_error": 2.1316282072803006e-14,
+      "max_abs_state_derivative_error": 5.551115123125783e-16
+    },
+    {
+      "input": [
+        0.07984965701720315,
+        0.02004691271494202,
+        0.2700682405579206,
+        6.4092852095699,
+        61.50061523916727,
+        0.22893541997293818,
+        0.03471866136110136,
+        1.004027961681156,
+        0.29326177067447634
+      ],
+      "max_abs_value_error": 7.105427357601002e-15,
+      "max_abs_state_derivative_error": 6.661338147750939e-16
+    },
+    {
+      "input": [
+        0.07968681015792738,
+        0.0199054408187294,
+        0.26987990249963223,
+        6.396567446464093,
+        61.7952357571072,
+        0.23062616750780518,
+        0.035430902690087966,
+        0.9985131836985932,
+        0.0008687226059669734
+      ],
+      "max_abs_value_error": 7.105427357601002e-15,
+      "max_abs_state_derivative_error": 1.887379141862766e-15
+    }
+  ]
+}

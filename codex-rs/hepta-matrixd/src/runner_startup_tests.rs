@@ -36,6 +36,14 @@ struct StartupBridge {
 }
 
 impl MatrixRuntimeBridge for StartupBridge {
+    fn read_persisted_turn<'a>(
+        &'a self,
+        _binding: &'a RoomThreadBinding,
+        _turn_id: &'a str,
+    ) -> MatrixRuntimeFuture<'a, Option<codex_app_server_protocol::Turn>> {
+        Box::pin(async { Ok(None) })
+    }
+
     fn ensure_room_thread<'a>(
         &'a self,
         room_id: &'a MatrixRoomId,

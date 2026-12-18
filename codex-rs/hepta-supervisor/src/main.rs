@@ -11,6 +11,24 @@ async fn main() -> anyhow::Result<()> {
     let options = parse_options()?;
     let cancellation = CancellationToken::new();
     spawn_shutdown_signal(cancellation.clone());
+    if let Some(output) = options.lock_metrics_output {
+        #[cfg(all(feature = "qualification", unix))]
+        {
+            codex_hepta_supervisor::run_supervisord_qualification(
+                options.fleet_root,
+                cancellation,
+                options.grant_verifier,
+                output,
+            )
+            .await?;
+            return Ok(());
+        }
+        #[cfg(not(all(feature = "qualification", unix)))]
+        {
+            let _ = output;
+            anyhow::bail!("lock metrics output requires a Unix qualification build");
+        }
+    }
     match options.grant_verifier {
         Some(verifier) => {
             codex_hepta_supervisor::run_supervisord_with_grant_verifier(
@@ -27,12 +45,14 @@ async fn main() -> anyhow::Result<()> {
 
 struct Options {
     fleet_root: HeptaFleetRoot,
+    lock_metrics_output: Option<PathBuf>,
     grant_verifier: Option<codex_hepta_supervisor::H7H89ProductionGrantVerifier>,
 }
 
 fn parse_options() -> anyhow::Result<Options> {
     let mut arguments = std::env::args_os().skip(1);
     let mut fleet_root = None;
+    let mut lock_metrics_output = None;
     let mut key_path = None;
     let mut signer_id = None;
     let mut signer_epoch = None;
@@ -47,6 +67,16 @@ fn parse_options() -> anyhow::Result<Options> {
             .ok_or_else(|| anyhow::anyhow!("missing value for {flag:?}"))?;
         match flag.to_str() {
             Some("--fleet-root") if fleet_root.is_none() => fleet_root = Some(value),
+            Some("--qualification-lock-metrics") if lock_metrics_output.is_none() => {
+                if !cfg!(all(feature = "qualification", unix)) {
+                    anyhow::bail!("lock metrics output requires a Unix qualification build");
+                }
+                let path = PathBuf::from(value);
+                if !path.is_absolute() {
+                    anyhow::bail!("qualification lock metrics output path must be absolute");
+                }
+                lock_metrics_output = Some(path);
+            }
             Some("--grant-verifier-key") if key_path.is_none() => key_path = Some(value),
             Some("--grant-signer-id") if signer_id.is_none() => signer_id = Some(value),
             Some("--grant-signer-epoch") if signer_epoch.is_none() => signer_epoch = Some(value),
@@ -138,12 +168,13 @@ fn parse_options() -> anyhow::Result<Options> {
     };
     Ok(Options {
         fleet_root,
+        lock_metrics_output,
         grant_verifier,
     })
 }
 
 fn usage() -> &'static str {
-    "usage: hepta-supervisord --fleet-root ABSOLUTE_PATH [--production-authority-bundle ABSOLUTE_PATH --production-authority-bundle-sha256 SHA256 | --grant-verifier-key ABSOLUTE_PATH --grant-signer-id ID --grant-signer-epoch N --h7-verifier-key ABSOLUTE_PATH --h7-signer-id ID --h7-signer-epoch N]"
+    "usage: hepta-supervisord --fleet-root ABSOLUTE_PATH [--production-authority-bundle ABSOLUTE_PATH --production-authority-bundle-sha256 SHA256 | --grant-verifier-key ABSOLUTE_PATH --grant-signer-id ID --grant-signer-epoch N --h7-verifier-key ABSOLUTE_PATH --h7-signer-id ID --h7-signer-epoch N] [--qualification-lock-metrics ABSOLUTE_PATH]"
 }
 
 fn load_grant_verifier(

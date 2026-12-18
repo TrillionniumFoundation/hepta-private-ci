@@ -274,8 +274,9 @@ impl ChatWidget {
         }];
         if allow_unelevated {
             items.push(SelectionItem {
-                name: "Use non-admin sandbox (higher risk if prompt injected)".to_string(),
-                description: None,
+                name: "Non-admin sandbox (unavailable)".to_string(),
+                description: Some("This backend cannot enforce filesystem isolation.".to_string()),
+                disabled_reason: Some("Unavailable; choose another option.".to_string()),
                 actions: vec![Box::new(move |tx| {
                     legacy_otel.counter(
                         "codex.windows_sandbox.elevated_prompt_use_legacy",
@@ -350,7 +351,7 @@ impl ChatWidget {
         lines.push(line![""]);
         if allow_unelevated {
             lines.push(line![
-                "You can still use Codex in a non-admin sandbox. It carries greater risk if prompt injected."
+                "The non-admin sandbox is unavailable because it cannot enforce filesystem isolation. You can explicitly retry admin setup or quit."
             ]);
         } else {
             lines.push(line![
@@ -394,8 +395,9 @@ impl ChatWidget {
         }];
         if allow_unelevated {
             items.push(SelectionItem {
-                name: "Use Codex with non-admin sandbox".to_string(),
-                description: None,
+                name: "Non-admin sandbox (unavailable)".to_string(),
+                description: Some("This backend cannot enforce filesystem isolation.".to_string()),
+                disabled_reason: Some("Unavailable; choose another option.".to_string()),
                 actions: vec![Box::new({
                     let otel = self.session_telemetry.clone();
                     let preset = legacy_preset;

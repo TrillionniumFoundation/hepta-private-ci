@@ -1,0 +1,823 @@
+{
+  "schema": "hepta-hcsn-causal-boundary-decoder-result-v1",
+  "protocol": {
+    "schema": "hepta-hcsn-causal-boundary-decoder-protocol-v1",
+    "table_sha256": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8",
+    "amplitude": 0.0004,
+    "eta": 0.7,
+    "message_scale": 0.001,
+    "z_interval": [
+      -0.24,
+      0.4
+    ],
+    "period": 64.0,
+    "intervals": 256,
+    "quadrature_orders": [
+      8,
+      16
+    ],
+    "margin": {
+      "constant": 0.05,
+      "sin_harmonic_1": 0.04,
+      "cos_harmonic_3": 0.015
+    },
+    "initial_adaptation": -0.2,
+    "initial_receiver_state": -0.2,
+    "receiver_rates": [
+      0.7,
+      2.0,
+      8.0
+    ],
+    "inverse_iterations": 60,
+    "noise_seed": 2026121403,
+    "cases": [
+      {
+        "name": "clean",
+        "inverse_coordinate_step_amplitude": 0.0
+      },
+      {
+        "name": "small_steps",
+        "inverse_coordinate_step_amplitude": 0.0001
+      },
+      {
+        "name": "strong_steps",
+        "inverse_coordinate_step_amplitude": 0.01
+      },
+      {
+        "name": "lower_saturation",
+        "message_below_lower_endpoint": 0.1
+      }
+    ],
+    "budgets": {
+      "inverse_max_error": 1e-12,
+      "clean_filter_identity_max_error": 1e-12,
+      "quadrature_refinement_max_difference": 1e-09,
+      "inequality_comparison_slack": 1e-09
+    },
+    "scope": "Analytic causal one-state receiver on a prescribed smooth margin and nonsteady adaptation. Piecewise-constant inverse-coordinate perturbations define their induced message noise; a separately declared saturation case exercises interval projection. This is not a learned neuron trajectory or task benchmark.",
+    "norms": "RMS on [0,T]; 8- and 16-point Gauss-Legendre rules independently evaluate each fixed interval.",
+    "claim_policy": "The analytic inequality is proved separately. Quadrature convergence and binary64 comparisons are numerical checks of these prescribed cases."
+  },
+  "protocol_sha256": "6382f28971fb8bee334e9c8872c92c8b522766f486750628ee22659bed718f06",
+  "source_sha256": "41f7b29c099ca800c0687730a32c4a315878df82419383ea2888a8c7ae7e5538",
+  "proof_sources": {
+    "inward_proof_sha256": "eb648ed6cdf52b86afcf91296b31d301d08c2a703a095575ddfbbdbcb48800a1",
+    "table_sha256": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8",
+    "field_sha256": "807a07ecba6341ea4f05884ead447e5e44b7fa2ce6f5d3aa3c1ec502f3c7e903",
+    "this_proof_sha256": "64b0f635e24491a08bc66a67ad6a0b46420a9a5ebcedd85d8752129fb9fda7ba"
+  },
+  "rational_bound_pass": true,
+  "uniform_slope_lower_rounded_down": 2.93320422844313,
+  "true_margin_derivative_rms": 0.004179640242370044,
+  "initial_adaptation_minus_steady_value": -0.31448435169837796,
+  "records": [
+    {
+      "receiver_rate": 0.7,
+      "case": "clean",
+      "initial_clean_output": -0.1,
+      "initial_clean_error": -0.165,
+      "inverse_coordinate_noise_gain_upper": 0.5,
+      "quadratures": [
+        {
+          "order": 8,
+          "message_noise_rms": 0.0,
+          "inverse_noise_rms": 1.014218166862383e-14,
+          "output_noise_rms": 5.071090834311915e-15,
+          "margin_rms_error": 0.018625885779876797,
+          "clean_bias_rms": 0.01862588577987609,
+          "initial_transient_budget": 0.017431306503775654,
+          "derivative_budget": 0.005970914631957206,
+          "message_noise_budget": 0.0,
+          "total_budget_binary64_before_slack": 0.02340222113573286,
+          "inverse_max_error": 1.787459069646502e-14,
+          "clean_filter_identity_max_error": 0.0,
+          "projection_count": 0,
+          "sample_count": 2048,
+          "comparisons": {
+            "inverse_lipschitz": true,
+            "zero_state_noise_gain": true,
+            "finite_time_clean_bias": true,
+            "finite_time_total_error": true
+          }
+        },
+        {
+          "order": 16,
+          "message_noise_rms": 0.0,
+          "inverse_noise_rms": 1.0162398039378868e-14,
+          "output_noise_rms": 5.081199019689434e-15,
+          "margin_rms_error": 0.01862588577987694,
+          "clean_bias_rms": 0.01862588577987609,
+          "initial_transient_budget": 0.017431306503775654,
+          "derivative_budget": 0.005970914631957206,
+          "message_noise_budget": 0.0,
+          "total_budget_binary64_before_slack": 0.02340222113573286,
+          "inverse_max_error": 1.8068879725774423e-14,
+          "clean_filter_identity_max_error": 0.0,
+          "projection_count": 0,
+          "sample_count": 4096,
+          "comparisons": {
+            "inverse_lipschitz": true,
+            "zero_state_noise_gain": true,
+            "finite_time_clean_bias": true,
+            "finite_time_total_error": true
+          }
+        }
+      ],
+      "quadrature_refinement_max_difference": 1.4224732503009818e-16,
+      "checks": {
+        "all_energy_inequalities": true,
+        "inverse_numerical_budget": true,
+        "clean_filter_identity": true,
+        "quadrature_refinement": true,
+        "saturation_control": true
+      },
+      "pass": true
+    },
+    {
+      "receiver_rate": 0.7,
+      "case": "small_steps",
+      "initial_clean_output": -0.1,
+      "initial_clean_error": -0.165,
+      "inverse_coordinate_noise_gain_upper": 0.5,
+      "quadratures": [
+        {
+          "order": 8,
+          "message_noise_rms": 0.00019790127241409272,
+          "inverse_noise_rms": 5.821234240912912e-05,
+          "output_noise_rms": 2.910617120456456e-05,
+          "margin_rms_error": 0.01862539230153888,
+          "clean_bias_rms": 0.01862588577987609,
+          "initial_transient_budget": 0.017431306503775654,
+          "derivative_budget": 0.005970914631957206,
+          "message_noise_budget": 3.3734656198681004e-05,
+          "total_budget_binary64_before_slack": 0.023435955791931543,
+          "inverse_max_error": 1.7763568394002505e-14,
+          "clean_filter_identity_max_error": 0.0,
+          "projection_count": 0,
+          "sample_count": 2048,
+          "comparisons": {
+            "inverse_lipschitz": true,
+            "zero_state_noise_gain": true,
+            "finite_time_clean_bias": true,
+            "finite_time_total_error": true
+          }
+        },
+        {
+          "order": 16,
+          "message_noise_rms": 0.00019790127241424158,
+          "inverse_noise_rms": 5.821234240916947e-05,
+          "output_noise_rms": 2.9106171204584735e-05,
+          "margin_rms_error": 0.01862539230153896,
+          "clean_bias_rms": 0.01862588577987609,
+          "initial_transient_budget": 0.017431306503775654,
+          "derivative_budget": 0.005970914631957206,
+          "message_noise_budget": 3.3734656198706374e-05,
+          "total_budget_binary64_before_slack": 0.023435955791931567,
+          "inverse_max_error": 1.787459069646502e-14,
+          "clean_filter_identity_max_error": 0.0,
+          "projection_count": 0,
+          "sample_count": 4096,
+          "comparisons": {
+            "inverse_lipschitz": true,
+            "zero_state_noise_gain": true,
+            "finite_time_clean_bias": true,
+            "finite_time_total_error": true
+          }
+        }
+      ],
+      "quadrature_refinement_max_difference": 1.4886095828225976e-16,
+      "checks": {
+        "all_energy_inequalities": true,
+        "inverse_numerical_budget": true,
+        "clean_filter_identity": true,
+        "quadrature_refinement": true,
+        "saturation_control": true
+      },
+      "pass": true
+    },
+    {
+      "receiver_rate": 0.7,
+      "case": "strong_steps",
+      "initial_clean_output": -0.1,
+      "initial_clean_error": -0.165,
+      "inverse_coordinate_noise_gain_upper": 0.5,
+      "quadratures": [
+        {
+          "order": 8,
+          "message_noise_rms": 0.019787018716770313,
+          "inverse_noise_rms": 0.005821234241018709,
+          "output_noise_rms": 0.0029106171205093546,
+          "margin_rms_error": 0.01880085972256571,
+          "clean_bias_rms": 0.01862588577987609,
+          "initial_transient_budget": 0.017431306503775654,
+          "derivative_budget": 0.005970914631957206,
+          "message_noise_budget": 0.0033729357343918664,
+          "total_budget_binary64_before_slack": 0.026775156870124727,
+          "inverse_max_error": 1.8041124150158794e-14,
+          "clean_filter_identity_max_error": 0.0,
+          "projection_count": 0,
+          "sample_count": 2048,
+          "comparisons": {
+            "inverse_lipschitz": true,
+            "zero_state_noise_gain": true,
+            "finite_time_clean_bias": true,
+            "finite_time_total_error": true
+          }
+        },
+        {
+          "order": 16,
+          "message_noise_rms": 0.019787018716770115,
+          "inverse_noise_rms": 0.005821234241018648,
+          "output_noise_rms": 0.002910617120509324,
+          "margin_rms_error": 0.018800859722565726,
+          "clean_bias_rms": 0.01862588577987609,
+          "initial_transient_budget": 0.017431306503775654,
+          "derivative_budget": 0.005970914631957206,
+          "message_noise_budget": 0.0033729357343918326,
+          "total_budget_binary64_before_slack": 0.026775156870124692,
+          "inverse_max_error": 1.8013368574543165e-14,
+          "clean_filter_identity_max_error": 0.0,
+          "projection_count": 0,
+          "sample_count": 4096,
+          "comparisons": {
+            "inverse_lipschitz": true,
+            "zero_state_noise_gain": true,
+            "finite_time_clean_bias": true,
+            "finite_time_total_error": true
+          }
+        }
+      ],
+      "quadrature_refinement_max_difference": 1.97758476261356e-16,
+      "checks": {
+        "all_energy_inequalities": true,
+        "inverse_numerical_budget": true,
+        "clean_filter_identity": true,
+        "quadrature_refinement": true,
+        "saturation_control": true
+      },
+      "pass": true
+    },
+    {
+      "receiver_rate": 0.7,
+      "case": "lower_saturation",
+      "initial_clean_output": -0.1,
+      "initial_clean_error": -0.165,
+      "inverse_coordinate_noise_gain_upper": 0.5,
+      "quadratures": [
+        {
+          "order": 8,
+          "message_noise_rms": 1.2493621911007626,
+          "inverse_noise_rms": 0.33925378101846526,
+          "output_noise_rms": 0.16962689050923263,
+          "margin_rms_error": 0.17266296649832008,
+          "clean_bias_rms": 0.01862588577987609,
+          "initial_transient_budget": 0.017431306503775654,
+          "derivative_budget": 0.005970914631957206,
+          "message_noise_budget": 0.2129688377961824,
+          "total_budget_binary64_before_slack": 0.23637105893191526,
+          "inverse_max_error": 0.0,
+          "clean_filter_identity_max_error": 0.0,
+          "projection_count": 2048,
+          "sample_count": 2048,
+          "comparisons": {
+            "inverse_lipschitz": true,
+            "zero_state_noise_gain": true,
+            "finite_time_clean_bias": true,
+            "finite_time_total_error": true
+          }
+        },
+        {
+          "order": 16,
+          "message_noise_rms": 1.2493621911007626,
+          "inverse_noise_rms": 0.33925378101846526,
+          "output_noise_rms": 0.16962689050923263,
+          "margin_rms_error": 0.17266296649832008,
+          "clean_bias_rms": 0.01862588577987609,
+          "initial_transient_budget": 0.017431306503775654,
+          "derivative_budget": 0.005970914631957206,
+          "message_noise_budget": 0.2129688377961824,
+          "total_budget_binary64_before_slack": 0.23637105893191526,
+          "inverse_max_error": 0.0,
+          "clean_filter_identity_max_error": 0.0,
+          "projection_count": 4096,
+          "sample_count": 4096,
+          "comparisons": {
+            "inverse_lipschitz": true,
+            "zero_state_noise_gain": true,
+            "finite_time_clean_bias": true,
+            "finite_time_total_error": true
+          }
+        }
+      ],
+      "quadrature_refinement_max_difference": 0.0,
+      "checks": {
+        "all_energy_inequalities": true,
+        "inverse_numerical_budget": true,
+        "clean_filter_identity": true,
+        "quadrature_refinement": true,
+        "saturation_control": true
+      },
+      "pass": true
+    },
+    {
+      "receiver_rate": 2.0,
+      "case": "clean",
+      "initial_clean_output": -0.10000000000000003,
+      "initial_clean_error": -0.16500000000000004,
+      "inverse_coordinate_noise_gain_upper": 1.4285714285714286,
+      "quadratures": [
+        {
+          "order": 8,
+          "message_noise_rms": 0.0,
+          "inverse_noise_rms": 1.014218166862383e-14,
+          "output_noise_rms": 1.448879069933627e-14,
+          "margin_rms_error": 0.010617142278941684,
+          "clean_bias_rms": 0.01061714227894044,
+          "initial_transient_budget": 0.010312500000000002,
+          "derivative_budget": 0.002089820121185022,
+          "message_noise_budget": 0.0,
+          "total_budget_binary64_before_slack": 0.012402320121185025,
+          "inverse_max_error": 1.787459069646502e-14,
+          "clean_filter_identity_max_error": 8.326672684688674e-17,
+          "projection_count": 0,
+          "sample_count": 2048,
+          "comparisons": {
+            "inverse_lipschitz": true,
+            "zero_state_noise_gain": true,
+            "finite_time_clean_bias": true,
+            "finite_time_total_error": true
+          }
+        },
+        {
+          "order": 16,
+          "message_noise_rms": 0.0,
+          "inverse_noise_rms": 1.0162398039378868e-14,
+          "output_noise_rms": 1.4517617918802544e-14,
+          "margin_rms_error": 0.010617142278942091,
+          "clean_bias_rms": 0.010617142278940438,
+          "initial_transient_budget": 0.010312500000000002,
+          "derivative_budget": 0.002089820121185022,
+          "message_noise_budget": 0.0,
+          "total_budget_binary64_before_slack": 0.012402320121185025,
+          "inverse_max_error": 1.8068879725774423e-14,
+          "clean_filter_identity_max_error": 9.71445146547012e-17,
+          "projection_count": 0,
+          "sample_count": 4096,
+          "comparisons": {
+            "inverse_lipschitz": true,
+            "zero_state_noise_gain": true,
+            "finite_time_clean_bias": true,
+            "finite_time_total_error": true
+          }
+        }
+      ],
+      "quadrature_refinement_max_difference": 4.0766001685454967e-16,
+      "checks": {
+        "all_energy_inequalities": true,
+        "inverse_numerical_budget": true,
+        "clean_filter_identity": true,
+        "quadrature_refinement": true,
+        "saturation_control": true
+      },
+      "pass": true
+    },
+    {
+      "receiver_rate": 2.0,
+      "case": "small_steps",
+      "initial_clean_output": -0.10000000000000003,
+      "initial_clean_error": -0.16500000000000004,
+      "inverse_coordinate_noise_gain_upper": 1.4285714285714286,
+      "quadratures": [
+        {
+          "order": 8,
+          "message_noise_rms": 0.00019790127241409272,
+          "inverse_noise_rms": 5.821234240912912e-05,
+          "output_noise_rms": 7.329785106606513e-05,
+          "margin_rms_error": 0.010616196156359264,
+          "clean_bias_rms": 0.01061714227894044,
+          "initial_transient_budget": 0.010312500000000002,
+          "derivative_budget": 0.002089820121185022,
+          "message_noise_budget": 9.638473199623143e-05,
+          "total_budget_binary64_before_slack": 0.012498704853181256,
+          "inverse_max_error": 1.7763568394002505e-14,
+          "clean_filter_identity_max_error": 8.326672684688674e-17,
+          "projection_count": 0,
+          "sample_count": 2048,
+          "comparisons": {
+            "inverse_lipschitz": true,
+            "zero_state_noise_gain": true,
+            "finite_time_clean_bias": true,
+            "finite_time_total_error": true
+          }
+        },
+        {
+          "order": 16,
+          "message_noise_rms": 0.00019790127241424158,
+          "inverse_noise_rms": 5.821234240916947e-05,
+          "output_noise_rms": 7.329785106598497e-05,
+          "margin_rms_error": 0.01061619615635948,
+          "clean_bias_rms": 0.010617142278940438,
+          "initial_transient_budget": 0.010312500000000002,
+          "derivative_budget": 0.002089820121185022,
+          "message_noise_budget": 9.638473199630393e-05,
+          "total_budget_binary64_before_slack": 0.012498704853181329,
+          "inverse_max_error": 1.787459069646502e-14,
+          "clean_filter_identity_max_error": 9.71445146547012e-17,
+          "projection_count": 0,
+          "sample_count": 4096,
+          "comparisons": {
+            "inverse_lipschitz": true,
+            "zero_state_noise_gain": true,
+            "finite_time_clean_bias": true,
+            "finite_time_total_error": true
+          }
+        }
+      ],
+      "quadrature_refinement_max_difference": 2.1684043449710089e-16,
+      "checks": {
+        "all_energy_inequalities": true,
+        "inverse_numerical_budget": true,
+        "clean_filter_identity": true,
+        "quadrature_refinement": true,
+        "saturation_control": true
+      },
+      "pass": true
+    },
+    {
+      "receiver_rate": 2.0,
+      "case": "strong_steps",
+      "initial_clean_output": -0.10000000000000003,
+      "initial_clean_error": -0.16500000000000004,
+      "inverse_coordinate_noise_gain_upper": 1.4285714285714286,
+      "quadratures": [
+        {
+          "order": 8,
+          "message_noise_rms": 0.019787018716770313,
+          "inverse_noise_rms": 0.005821234241018709,
+          "output_noise_rms": 0.007329785106671638,
+          "margin_rms_error": 0.012802471178825334,
+          "clean_bias_rms": 0.01061714227894044,
+          "initial_transient_budget": 0.010312500000000002,
+          "derivative_budget": 0.002089820121185022,
+          "message_noise_budget": 0.009636959241119618,
+          "total_budget_binary64_before_slack": 0.022039279362304643,
+          "inverse_max_error": 1.8041124150158794e-14,
+          "clean_filter_identity_max_error": 8.326672684688674e-17,
+          "projection_count": 0,
+          "sample_count": 2048,
+          "comparisons": {
+            "inverse_lipschitz": true,
+            "zero_state_noise_gain": true,
+            "finite_time_clean_bias": true,
+            "finite_time_total_error": true
+          }
+        },
+        {
+          "order": 16,
+          "message_noise_rms": 0.019787018716770115,
+          "inverse_noise_rms": 0.005821234241018648,
+          "output_noise_rms": 0.007329785106671582,
+          "margin_rms_error": 0.012802471178825365,
+          "clean_bias_rms": 0.010617142278940438,
+          "initial_transient_budget": 0.010312500000000002,
+          "derivative_budget": 0.002089820121185022,
+          "message_noise_budget": 0.009636959241119522,
+          "total_budget_binary64_before_slack": 0.02203927936230455,
+          "inverse_max_error": 1.8013368574543165e-14,
+          "clean_filter_identity_max_error": 9.71445146547012e-17,
+          "projection_count": 0,
+          "sample_count": 4096,
+          "comparisons": {
+            "inverse_lipschitz": true,
+            "zero_state_noise_gain": true,
+            "finite_time_clean_bias": true,
+            "finite_time_total_error": true
+          }
+        }
+      ],
+      "quadrature_refinement_max_difference": 1.97758476261356e-16,
+      "checks": {
+        "all_energy_inequalities": true,
+        "inverse_numerical_budget": true,
+        "clean_filter_identity": true,
+        "quadrature_refinement": true,
+        "saturation_control": true
+      },
+      "pass": true
+    },
+    {
+      "receiver_rate": 2.0,
+      "case": "lower_saturation",
+      "initial_clean_output": -0.10000000000000003,
+      "initial_clean_error": -0.16500000000000004,
+      "inverse_coordinate_noise_gain_upper": 1.4285714285714286,
+      "quadratures": [
+        {
+          "order": 8,
+          "message_noise_rms": 1.2493621911007626,
+          "inverse_noise_rms": 0.33925378101846526,
+          "output_noise_rms": 0.17177721628244277,
+          "margin_rms_error": 0.17299192788384088,
+          "clean_bias_rms": 0.01061714227894044,
+          "initial_transient_budget": 0.010312500000000002,
+          "derivative_budget": 0.002089820121185022,
+          "message_noise_budget": 0.6084823937033783,
+          "total_budget_binary64_before_slack": 0.6208847138245633,
+          "inverse_max_error": 0.0,
+          "clean_filter_identity_max_error": 8.326672684688674e-17,
+          "projection_count": 2048,
+          "sample_count": 2048,
+          "comparisons": {
+            "inverse_lipschitz": true,
+            "zero_state_noise_gain": true,
+            "finite_time_clean_bias": true,
+            "finite_time_total_error": true
+          }
+        },
+        {
+          "order": 16,
+          "message_noise_rms": 1.2493621911007626,
+          "inverse_noise_rms": 0.33925378101846526,
+          "output_noise_rms": 0.17177721628244275,
+          "margin_rms_error": 0.17299192788384088,
+          "clean_bias_rms": 0.010617142278940438,
+          "initial_transient_budget": 0.010312500000000002,
+          "derivative_budget": 0.002089820121185022,
+          "message_noise_budget": 0.6084823937033783,
+          "total_budget_binary64_before_slack": 0.6208847138245633,
+          "inverse_max_error": 0.0,
+          "clean_filter_identity_max_error": 9.71445146547012e-17,
+          "projection_count": 4096,
+          "sample_count": 4096,
+          "comparisons": {
+            "inverse_lipschitz": true,
+            "zero_state_noise_gain": true,
+            "finite_time_clean_bias": true,
+            "finite_time_total_error": true
+          }
+        }
+      ],
+      "quadrature_refinement_max_difference": 2.7755575615628914e-17,
+      "checks": {
+        "all_energy_inequalities": true,
+        "inverse_numerical_budget": true,
+        "clean_filter_identity": true,
+        "quadrature_refinement": true,
+        "saturation_control": true
+      },
+      "pass": true
+    },
+    {
+      "receiver_rate": 8.0,
+      "case": "clean",
+      "initial_clean_output": -0.10000000000000009,
+      "initial_clean_error": -0.1650000000000001,
+      "inverse_coordinate_noise_gain_upper": 5.714285714285714,
+      "quadratures": [
+        {
+          "order": 8,
+          "message_noise_rms": 0.0,
+          "inverse_noise_rms": 1.014218166862383e-14,
+          "output_noise_rms": 5.7955074588271e-14,
+          "margin_rms_error": 0.005197167394461523,
+          "clean_bias_rms": 0.005197167394459205,
+          "initial_transient_budget": 0.005156250000000003,
+          "derivative_budget": 0.0005224550302962555,
+          "message_noise_budget": 0.0,
+          "total_budget_binary64_before_slack": 0.005678705030296259,
+          "inverse_max_error": 1.787459069646502e-14,
+          "clean_filter_identity_max_error": 4.163336342344337e-16,
+          "projection_count": 0,
+          "sample_count": 2048,
+          "comparisons": {
+            "inverse_lipschitz": true,
+            "zero_state_noise_gain": true,
+            "finite_time_clean_bias": true,
+            "finite_time_total_error": true
+          }
+        },
+        {
+          "order": 16,
+          "message_noise_rms": 0.0,
+          "inverse_noise_rms": 1.0162398039378868e-14,
+          "output_noise_rms": 5.807057047174596e-14,
+          "margin_rms_error": 0.005197167394463386,
+          "clean_bias_rms": 0.005197167394459312,
+          "initial_transient_budget": 0.005156250000000003,
+          "derivative_budget": 0.0005224550302962555,
+          "message_noise_budget": 0.0,
+          "total_budget_binary64_before_slack": 0.005678705030296259,
+          "inverse_max_error": 1.8068879725774423e-14,
+          "clean_filter_identity_max_error": 4.440892098500626e-16,
+          "projection_count": 0,
+          "sample_count": 4096,
+          "comparisons": {
+            "inverse_lipschitz": true,
+            "zero_state_noise_gain": true,
+            "finite_time_clean_bias": true,
+            "finite_time_total_error": true
+          }
+        }
+      ],
+      "quadrature_refinement_max_difference": 1.863093013199091e-15,
+      "checks": {
+        "all_energy_inequalities": true,
+        "inverse_numerical_budget": true,
+        "clean_filter_identity": true,
+        "quadrature_refinement": true,
+        "saturation_control": true
+      },
+      "pass": true
+    },
+    {
+      "receiver_rate": 8.0,
+      "case": "small_steps",
+      "initial_clean_output": -0.10000000000000009,
+      "initial_clean_error": -0.1650000000000001,
+      "inverse_coordinate_noise_gain_upper": 5.714285714285714,
+      "quadratures": [
+        {
+          "order": 8,
+          "message_noise_rms": 0.00019790127241409272,
+          "inverse_noise_rms": 5.821234240912912e-05,
+          "output_noise_rms": 0.00021353414592900969,
+          "margin_rms_error": 0.005190101964137989,
+          "clean_bias_rms": 0.005197167394459205,
+          "initial_transient_budget": 0.005156250000000003,
+          "derivative_budget": 0.0005224550302962555,
+          "message_noise_budget": 0.0003855389279849257,
+          "total_budget_binary64_before_slack": 0.006064243958281184,
+          "inverse_max_error": 1.7763568394002505e-14,
+          "clean_filter_identity_max_error": 4.163336342344337e-16,
+          "projection_count": 0,
+          "sample_count": 2048,
+          "comparisons": {
+            "inverse_lipschitz": true,
+            "zero_state_noise_gain": true,
+            "finite_time_clean_bias": true,
+            "finite_time_total_error": true
+          }
+        },
+        {
+          "order": 16,
+          "message_noise_rms": 0.00019790127241424158,
+          "inverse_noise_rms": 5.821234240916947e-05,
+          "output_noise_rms": 0.0002135341459287057,
+          "margin_rms_error": 0.005190101964138484,
+          "clean_bias_rms": 0.005197167394459312,
+          "initial_transient_budget": 0.005156250000000003,
+          "derivative_budget": 0.0005224550302962555,
+          "message_noise_budget": 0.00038553892798521574,
+          "total_budget_binary64_before_slack": 0.0060642439582814745,
+          "inverse_max_error": 1.787459069646502e-14,
+          "clean_filter_identity_max_error": 4.440892098500626e-16,
+          "projection_count": 0,
+          "sample_count": 4096,
+          "comparisons": {
+            "inverse_lipschitz": true,
+            "zero_state_noise_gain": true,
+            "finite_time_clean_bias": true,
+            "finite_time_total_error": true
+          }
+        }
+      ],
+      "quadrature_refinement_max_difference": 4.952635523913784e-16,
+      "checks": {
+        "all_energy_inequalities": true,
+        "inverse_numerical_budget": true,
+        "clean_filter_identity": true,
+        "quadrature_refinement": true,
+        "saturation_control": true
+      },
+      "pass": true
+    },
+    {
+      "receiver_rate": 8.0,
+      "case": "strong_steps",
+      "initial_clean_output": -0.10000000000000009,
+      "initial_clean_error": -0.1650000000000001,
+      "inverse_coordinate_noise_gain_upper": 5.714285714285714,
+      "quadratures": [
+        {
+          "order": 8,
+          "message_noise_rms": 0.019787018716770313,
+          "inverse_noise_rms": 0.005821234241018709,
+          "output_noise_rms": 0.02135341459298207,
+          "margin_rms_error": 0.021704380382014735,
+          "clean_bias_rms": 0.005197167394459205,
+          "initial_transient_budget": 0.005156250000000003,
+          "derivative_budget": 0.0005224550302962555,
+          "message_noise_budget": 0.03854783696447847,
+          "total_budget_binary64_before_slack": 0.04422654199477473,
+          "inverse_max_error": 1.8041124150158794e-14,
+          "clean_filter_identity_max_error": 4.163336342344337e-16,
+          "projection_count": 0,
+          "sample_count": 2048,
+          "comparisons": {
+            "inverse_lipschitz": true,
+            "zero_state_noise_gain": true,
+            "finite_time_clean_bias": true,
+            "finite_time_total_error": true
+          }
+        },
+        {
+          "order": 16,
+          "message_noise_rms": 0.019787018716770115,
+          "inverse_noise_rms": 0.005821234241018648,
+          "output_noise_rms": 0.021353414592982456,
+          "margin_rms_error": 0.021704380382015217,
+          "clean_bias_rms": 0.005197167394459312,
+          "initial_transient_budget": 0.005156250000000003,
+          "derivative_budget": 0.0005224550302962555,
+          "message_noise_budget": 0.03854783696447809,
+          "total_budget_binary64_before_slack": 0.04422654199477435,
+          "inverse_max_error": 1.8013368574543165e-14,
+          "clean_filter_identity_max_error": 4.440892098500626e-16,
+          "projection_count": 0,
+          "sample_count": 4096,
+          "comparisons": {
+            "inverse_lipschitz": true,
+            "zero_state_noise_gain": true,
+            "finite_time_clean_bias": true,
+            "finite_time_total_error": true
+          }
+        }
+      ],
+      "quadrature_refinement_max_difference": 4.822531263215524e-16,
+      "checks": {
+        "all_energy_inequalities": true,
+        "inverse_numerical_budget": true,
+        "clean_filter_identity": true,
+        "quadrature_refinement": true,
+        "saturation_control": true
+      },
+      "pass": true
+    },
+    {
+      "receiver_rate": 8.0,
+      "case": "lower_saturation",
+      "initial_clean_output": -0.10000000000000009,
+      "initial_clean_error": -0.1650000000000001,
+      "inverse_coordinate_noise_gain_upper": 5.714285714285714,
+      "quadratures": [
+        {
+          "order": 8,
+          "message_noise_rms": 1.2493621911007626,
+          "inverse_noise_rms": 0.33925378101846526,
+          "output_noise_rms": 0.17275988542024637,
+          "margin_rms_error": 0.17322266375086948,
+          "clean_bias_rms": 0.005197167394459205,
+          "initial_transient_budget": 0.005156250000000003,
+          "derivative_budget": 0.0005224550302962555,
+          "message_noise_budget": 2.4339295748135132,
+          "total_budget_binary64_before_slack": 2.4396082798438097,
+          "inverse_max_error": 0.0,
+          "clean_filter_identity_max_error": 4.163336342344337e-16,
+          "projection_count": 2048,
+          "sample_count": 2048,
+          "comparisons": {
+            "inverse_lipschitz": true,
+            "zero_state_noise_gain": true,
+            "finite_time_clean_bias": true,
+            "finite_time_total_error": true
+          }
+        },
+        {
+          "order": 16,
+          "message_noise_rms": 1.2493621911007626,
+          "inverse_noise_rms": 0.33925378101846526,
+          "output_noise_rms": 0.17275988542024637,
+          "margin_rms_error": 0.17322266375086948,
+          "clean_bias_rms": 0.005197167394459312,
+          "initial_transient_budget": 0.005156250000000003,
+          "derivative_budget": 0.0005224550302962555,
+          "message_noise_budget": 2.4339295748135132,
+          "total_budget_binary64_before_slack": 2.4396082798438097,
+          "inverse_max_error": 0.0,
+          "clean_filter_identity_max_error": 4.440892098500626e-16,
+          "projection_count": 4096,
+          "sample_count": 4096,
+          "comparisons": {
+            "inverse_lipschitz": true,
+            "zero_state_noise_gain": true,
+            "finite_time_clean_bias": true,
+            "finite_time_total_error": true
+          }
+        }
+      ],
+      "quadrature_refinement_max_difference": 1.0755285551056204e-16,
+      "checks": {
+        "all_energy_inequalities": true,
+        "inverse_numerical_budget": true,
+        "clean_filter_identity": true,
+        "quadrature_refinement": true,
+        "saturation_control": true
+      },
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "elapsed_seconds": 0.6476291229992057,
+  "device": "CPU",
+  "scope": "Analytic causal one-state receiver on a prescribed smooth margin and nonsteady adaptation. Piecewise-constant inverse-coordinate perturbations define their induced message noise; a separately declared saturation case exercises interval projection. This is not a learned neuron trajectory or task benchmark."
+}

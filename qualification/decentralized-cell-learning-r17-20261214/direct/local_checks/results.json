@@ -1,0 +1,54 @@
+{
+  "completed_mode": "unit",
+  "metadata": {
+    "dataset_sha256": "118f91e31b0894d399bb940bc143cd0b8e9732f077c7219d9fbc525bfebf5bb9",
+    "fast_manifest_sha256": "aef4124d487bc436b051826ed039d9c39418b7401e8bf15a278b6e78363e1145",
+    "numpy": "2.3.5",
+    "numpy_runtime": "Build Dependencies:\n  blas:\n    detection method: pkgconfig\n    found: true\n    include directory: /opt/_internal/cpython-3.12.12/lib/python3.12/site-packages/scipy_openblas64/include\n    lib directory: /opt/_internal/cpython-3.12.12/lib/python3.12/site-packages/scipy_openblas64/lib\n    name: scipy-openblas\n    openblas configuration: OpenBLAS 0.3.30  USE64BITINT DYNAMIC_ARCH NO_AFFINITY\n      Haswell MAX_THREADS=64\n    pc file directory: /project/.openblas\n    version: 0.3.30\n  lapack:\n    detection method: pkgconfig\n    found: true\n    include directory: /opt/_internal/cpython-3.12.12/lib/python3.12/site-packages/scipy_openblas64/include\n    lib directory: /opt/_internal/cpython-3.12.12/lib/python3.12/site-packages/scipy_openblas64/lib\n    name: scipy-openblas\n    openblas configuration: OpenBLAS 0.3.30  USE64BITINT DYNAMIC_ARCH NO_AFFINITY\n      Haswell MAX_THREADS=64\n    pc file directory: /project/.openblas\n    version: 0.3.30\nCompilers:\n  c:\n    commands: cc\n    linker: ld.bfd\n    name: gcc\n    version: 14.2.1\n  c++:\n    commands: c++\n    linker: ld.bfd\n    name: gcc\n    version: 14.2.1\n  cython:\n    commands: cython\n    linker: cython\n    name: cython\n    version: 3.2.1\nMachine Information:\n  build:\n    cpu: x86_64\n    endian: little\n    family: x86_64\n    system: linux\n  host:\n    cpu: x86_64\n    endian: little\n    family: x86_64\n    system: linux\nPython Information:\n  path: /tmp/build-env-aw1mwcap/bin/python\n  version: '3.12'\nSIMD Extensions:\n  baseline:\n  - SSE\n  - SSE2\n  - SSE3\n  found:\n  - SSSE3\n  - SSE41\n  - POPCNT\n  - SSE42\n  - AVX\n  - F16C\n  - FMA3\n  - AVX2\n  - AVX512F\n  - AVX512CD\n  - AVX512_SKX\n  - AVX512_CLX\n  - AVX512_CNL\n  - AVX512_ICL\n  - AVX512_SPR\n  not found:\n  - AVX512_KNL\n  - AVX512_KNM\n\n[{'numpy_version': '2.3.5',\n  'python': '3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]',\n  'uname': uname_result(system='Linux', node='0890bead59f5', release='6.18.64', version='#1 SMP Fri Nov 20 00:21:14 UTC 2026', machine='x86_64')},\n {'simd_extensions': {'baseline': ['SSE', 'SSE2', 'SSE3'],\n                      'found': ['SSSE3',\n                                'SSE41',\n                                'POPCNT',\n                                'SSE42',\n                                'AVX',\n                                'F16C',\n                                'FMA3',\n                                'AVX2',\n                                'AVX512F',\n                                'AVX512CD',\n                                'AVX512_SKX',\n                                'AVX512_CLX',\n                                'AVX512_CNL',\n                                'AVX512_ICL',\n                                'AVX512_SPR'],\n                      'not_found': ['AVX512_KNL', 'AVX512_KNM']}},\n {'ignore_floating_point_errors_in_matmul': False},\n {'architecture': 'SkylakeX',\n  'filepath': '/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so',\n  'internal_api': 'openblas',\n  'num_threads': 1,\n  'prefix': 'libscipy_openblas',\n  'threading_layer': 'pthreads',\n  'user_api': 'blas',\n  'version': '0.3.30'},\n {'architecture': 'SkylakeX',\n  'filepath': '/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so',\n  'internal_api': 'openblas',\n  'num_threads': 1,\n  'prefix': 'libscipy_openblas',\n  'threading_layer': 'pthreads',\n  'user_api': 'blas',\n  'version': '0.3.30'}]\n",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16",
+    "random_order_seed": 17018,
+    "repeats": 3,
+    "restoration": {
+      "ast_unchanged": true,
+      "canonical_bytes": 9033,
+      "canonical_git_blob": "1549e6b2db31fa0f18d9d9dcde4d0543ede4f829",
+      "canonical_sha256": "24dd3989f6f67377e3b040e1ff2ef7e4cd87a13efaa626df4ba8d41d71690d3e",
+      "original_repository_bytes_unchanged": true,
+      "restored_bytes": 9034,
+      "restored_sha256": "2495548fe70a6cc28c7754b9ee94f9d252e18ad247867f861862f636d374d36b",
+      "transformation": "append exactly one LF at EOF"
+    },
+    "scipy": "1.17.0",
+    "scope": "known development panel; exact certificate, no floating oracle",
+    "source_sha256": {
+      "PROTOCOL.md": "b2d02c240ad739103cab4b2de33acd313ad9a4ced5553443636132db3bda0435",
+      "direct_guard.py": "9b2aec2f50070e116748a1d14bdc5475153719b950cbeeec63ed8c33358da303",
+      "run.py": "4d9306c2b78d98adc1187a38f6571de0fdb056c7ed80f1716f565974bb572e6d",
+      "test_direct.py": "32cfce3a0ea3bb3b676f5a7ef107f35a12d2501e33b93e81757f50442d22e125"
+    },
+    "widths": [
+      8,
+      256
+    ]
+  },
+  "runs": [],
+  "summary": {},
+  "unit": {
+    "accepted": 2806,
+    "compared": 2996,
+    "exact_state_rebuilds_checked": true,
+    "exact_zero_rhs_queries": 618,
+    "false_certificates": 0,
+    "fault_candidate_accepted": 51,
+    "fault_candidate_refused": 171,
+    "fresh_candidate_per_event": true,
+    "insertion_withdrawal_checked": true,
+    "no_redundant_fallback": true,
+    "ordinary_systems": 100,
+    "refused": 190,
+    "scope": "independent exact-rational action oracle; not task utility",
+    "seed": 17019,
+    "zero_candidate_fault_systems": 8
+  }
+}

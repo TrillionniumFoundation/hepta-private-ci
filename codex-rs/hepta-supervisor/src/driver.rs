@@ -109,6 +109,9 @@ pub enum Adoption<P> {
 ///
 /// Spawn and adoption must be bounded operations. Runtime polling and control live on each
 /// [`ManagedProcess`] handle so one child has no shared wait path with another child.
+/// Main-child spawn errors are indeterminate by default. A driver may use
+/// [`ProcessDriverError::before_process_creation`] only if it refused before
+/// invoking any process-creation operation; an OS error alone is insufficient.
 pub trait ProcessDriver {
     type Process: ManagedProcess;
 
