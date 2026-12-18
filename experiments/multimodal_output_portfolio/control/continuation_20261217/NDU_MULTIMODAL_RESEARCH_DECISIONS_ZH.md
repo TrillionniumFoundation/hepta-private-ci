@@ -356,3 +356,31 @@ run50287439796绑定bc45090，已在原workspace实际完成just test→just fix
 6da03ec的缓存门固定f6c3430，真实原workspace同时测试infer-core与infer-worker-host；run50304023397已排队，结果未到不写通过。后续接线优先补controlled owner-fit的真实步骤/时间/工作内存口径，再将CellUpdate请求的dataset/frontier/generation/credit/mask与实际产物绑定，保留原owner与DENY_ALL权限。
 
 完整预训练模型仍需正常provider的只读输入能力、固定15资产真实字节与生命周期，再进入实际encoder/decoder适配及自然任务。新的资产观察器仅核原输入，不授予provider权限，不修改profile或现有资源限制。
+
+
+## 13. 2026-12-18 14:54 UTC：真实回执与进一步可验收条件
+
+### 13.1 新拟合源与严格数值接收
+
+2bc2d45在原owner冻结/strict-fit路径加入WorkControl，并只从同一owner/artifact产生实际数值观察，保存F64原位字、count/N、配对来源及完整目标。
+6c3bc48在原sample/cell循环完成后递增私有计数，同一Instant计时；普通失败保留实际工作和原始错误。预留预算不是完成量，未知内存仍为None。四个新stage2测试尚未运行。
+ec06415唯一触发的[run50314502248](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/50314502248)固定2bc2d45，14:48仍queued。5f3b4b3独立接收器将从真实日志重建六项来源/模型/目标/位字，再调用原精确区间核心；目前未执行。旧59项不覆盖这批新增源，待运行64项也不覆盖后来的stage2。
+
+### 13.2 完整模型执行入口
+
+[desktop实际预检](desktop_model_admission_v1/actual_preflight_1a2898bd2b4/ACTUAL_PREFLIGHT_ZH.md)已在5f3b4b3完整发布。普通H job 1a2898bd2b4-774e-596a成功exit0，24,094B stdout和0B stderr完整接收；第一次status的SSH运输错误保留，同一原job观察恢复，没有重启任务。
+依赖metadata、CPU-only Torch及可用盘/内存为观测，不是模型已加载。14:54前新环境准备已由普通H启动job 1a289a5275b-774e-5a36，尚未完成，源SHA62a87fdd固定；900秒/4GiB/一个CPU为本次请求上限。新独立CPU方案冻结同一完整模型revision与四输入工作量，使用新目录/环境。15资产完整身份、12forward、原向量、tower调用及后续真实decoder/控制仍待执行。Colab的缺输入能力与Kaggle认证故障不因新的desktop任务消失。
+
+### 13.3 Encoder初值的决策价值
+
+[新证明](encoder_decision_acceptance_v1/ENCODER_INITIAL_DECISION_VALUE_ZH.md)在固定η、共同完整收益[a,b]及可测耦合条件下，良路径收益差≤δ、失败概率≤ε时，得到锐误差
+\[
+\Psi=\delta_*+\eta^{-1}\log[1+\epsilon(e^{\eta(D-\delta_*)}-1)],\qquad D=b-a,\quad\delta_*=\min(D,\delta).
+\]
+每步失败界必须条件于此前匹配，才可取ε_path≤1−∏(1−ε_k)，无需独立性。初值同一fibre内对所有共同合法策略统一误差≤e，代表策略的真实损失≤2e+τ。
+共享网络的完整历史近优界还需分别保留A_info+A_shared+2E+τ_opt。非凸驻点与embedding相似度不提供这些项；即使compressed模型完全准确，丢失已揭示决策信息仍可有正gap。两项原拟有理常量已独立手算，没有新增checker或重复实验。一般递归driver仍用自己的比较条件和误差传播。
+
+### 13.4 HIA与学习更新
+
+[最新合同与实现判断](HIA_NDU_TRAINING_BOUNDARY_20261218_ZH.md)对Hepta a2f/Runtime e615五份当前合同全文审读。变化Core在受支持域内必须保持实际baseline行为，是编译优化的接受条件；学习有意改变参数和输出，由owner版本与共同NDU任务评价负责。
+随机轨迹费用须进入共同收益或递归driver；仅对明确的外层J−κ目标才外扣κ，已计费用不得重复扣。新来源不代表安装升级或本任务新增HIA机器执行；高维tensor、浮点、梯度和GPU仍需真实证据。

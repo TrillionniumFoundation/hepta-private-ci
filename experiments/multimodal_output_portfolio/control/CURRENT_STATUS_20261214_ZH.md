@@ -1,6 +1,19 @@
 # NDU 多模态输出组合：当前状态
 
-更新于 2026-12-18 13:54 UTC；沿用既有文件名。此前状态保留于 [312fbbe 之后的完整快照](continuation_20261217/status_archive/CURRENT_STATUS_BEFORE_20261218_1000_ZH.md)。[研究报告](continuation_20261217/NDU_MULTIMODAL_RESEARCH_DECISIONS_ZH.md)给出控制形式、训练分工、原件与适用范围。
+更新于 2026-12-18 14:54 UTC；沿用既有文件名。此前状态保留于 [312fbbe 之后的完整快照](continuation_20261217/status_archive/CURRENT_STATUS_BEFORE_20261218_1000_ZH.md)。[研究报告](continuation_20261217/NDU_MULTIMODAL_RESEARCH_DECISIONS_ZH.md)给出控制形式、训练分工、原件与适用范围。
+
+## 2026-12-18 14:54 UTC：实际拟合回执、模型环境与新证明
+
+| 项目 | 本轮已完成 | 仍待验收 |
+| --- | --- | --- |
+| 真实学习计量 | 2bc2d45 controlled-fit；6c3bc48 在原 sample/cell 循环完成后逐项计数，同一调用记录 elapsed，普通失败保留原错误和完成前缀 | stage2 四项新测试尚未执行；Agentd真实消费者、credit及版本化内存口径继续接线 |
+| 实际Rust数值 | 2bc2d45 actual owner point observer 与5f3b4b3独立接收器已发布 | numeric run50314502248在14:48仍queued，尚无真实六行位字/区间接收；该门不覆盖后来的stage2 |
+| 模型入口 | 5f3b4b3完整保存desktop job 1a2898bd2b4-774e-596a预检：exit0，stdout24,094B、stderr0 | 新独立CPU环境已启动 job 1a289a5275b-774e-5a36，尚未完成；15完整模型资产与12真实forward待执行；此预检不是模型资格 |
+| Encoder理论 | 新证明给失配概率与良路径收益偏差的锐合并界，以及信息缺口/共享参数缺口/评价误差/优化残差的分账；207行全文与独审均完成 | 自然任务对应常数未知，不由同维或cosine填零 |
+| HIA | 最新Hepta a2f95f5与Runtime e6156de五合同全文审；区分编译baseline等价与有意改变输出的学习接受条件 | 主干源不代表部署升级；没有新增tensor/梯度/GPU执行 |
+| 缓存 | 原workspace两crate gate已单次提交 | run50304023397在14:48同样queued，无新增工程通过结果 |
+
+完整模型预检发现CPU-only Torch 2.14.1/torchvision0.29.2；transformers、tokenizers、safetensors、av及huggingface-hub尚缺。约64.4GB可用盘、43.8GiB可用主存是当时观察，不是资源预留。GPU存在和忙闲metadata没有被当作GPU计算资格。新的正常desktop业务使用独立目录与环境，旧Colab缺模型输入能力及Kaggle401仍分别记账。
 
 ## 研究判断
 
