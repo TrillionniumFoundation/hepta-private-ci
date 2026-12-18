@@ -65,6 +65,7 @@ impl Error for NativeAbiError {}
     feature = "objective-timestamp",
     feature = "cognitive-revision",
     feature = "cognitive-retrieval-rank",
+    feature = "cognitive-learned-order",
     feature = "cognitive-revalidation",
     feature = "context-selection",
     feature = "context-v1-selection",
@@ -146,6 +147,11 @@ pub use cognitive::cognitive_revision;
 mod retrieval_rank;
 #[cfg(feature = "cognitive-retrieval-rank")]
 pub use retrieval_rank::cognitive_retrieval_rank;
+
+#[cfg(feature = "cognitive-learned-order")]
+mod learned_order;
+#[cfg(feature = "cognitive-learned-order")]
+pub use learned_order::cognitive_learned_order;
 
 #[cfg(feature = "cognitive-revalidation")]
 mod revalidation;

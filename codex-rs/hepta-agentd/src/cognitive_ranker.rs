@@ -29,6 +29,10 @@ use codex_hepta_types::StableId;
 
 use crate::CognitiveContextItem;
 
+#[cfg(feature = "hia-native")]
+#[path = "cognitive_learned_order_native.rs"]
+mod learned_order_native;
+
 /// The artifact authority, not the model or a caller-supplied receipt,
 /// determines currentness. Implementations must return an opaque view issued
 /// only after signed CURRENT verification and exact snapshot binding.
@@ -427,9 +431,22 @@ impl PinnedCognitiveRanker {
                     }
                 }
             }
-            scored.sort_by(|left, right| right.1.cmp(&left.1).then(left.0.cmp(&right.0)));
+            #[cfg(feature = "hia-native")]
+            let order = learned_order_native::order(&scored).inspect_err(|_| {
+                self.metrics
+                    .ranker_unavailable
+                    .fetch_add(1, Ordering::Relaxed);
+            })?;
+            #[cfg(not(feature = "hia-native"))]
+            let order = {
+                scored.sort_by(|left, right| right.1.cmp(&left.1).then(left.0.cmp(&right.0)));
+                scored
+                    .into_iter()
+                    .map(|(index, _)| index)
+                    .collect::<Vec<_>>()
+            };
             let original = items.to_vec();
-            for (destination, (source, _)) in scored.into_iter().enumerate() {
+            for (destination, source) in order.into_iter().enumerate() {
                 items[destination] = original[source].clone();
             }
             self.metrics

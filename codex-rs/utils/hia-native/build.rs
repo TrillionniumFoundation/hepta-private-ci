@@ -44,6 +44,9 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_COGNITIVE_RETRIEVAL_RANK").is_some() {
         link_native("cognitive_retrieval_rank");
     }
+    if std::env::var_os("CARGO_FEATURE_COGNITIVE_LEARNED_ORDER").is_some() {
+        link_native("cognitive_learned_order");
+    }
     if std::env::var_os("CARGO_FEATURE_COGNITIVE_REVALIDATION").is_some() {
         link_native("cognitive_revalidation");
     }
