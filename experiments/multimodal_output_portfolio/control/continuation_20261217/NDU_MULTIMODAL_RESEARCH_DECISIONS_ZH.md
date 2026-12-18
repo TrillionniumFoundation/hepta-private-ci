@@ -1,6 +1,6 @@
 # NDU 多模态 output portfolio：研究判断与实现决策
 
-本页连接仓库审计、条件推导与实际实验。最新新增固定根η/风险状态、有限双滤波/DPP、样本partition更新的真实首跑、HIA三操作核与真实二进制/SMT、main009f十二文件审阅和V4 cache实现；最新范围见第17节；第11–16节保留各自时点的历史状态。全部失败、负结果、未知执行与来源范围保留。当前状态见 [CURRENT_STATUS](../CURRENT_STATUS_20261214_ZH.md)，关闭条件见 [BLOCKER_ACCEPTANCE](BLOCKER_ACCEPTANCE_ZH.md)。
+本页连接仓库审计、条件推导与实际实验。最新覆盖一般递归NDU误差与真实策略损失、生产训练入口的显式attempt迁移、当前HIA实现及真实工程/输入回执；见第19节。第11–18节保留各自时点的历史状态与全部失败、负结果及未知历史。当前状态见 [CURRENT_STATUS](../CURRENT_STATUS_20261214_ZH.md)，关闭条件见 [BLOCKER_ACCEPTANCE](BLOCKER_ACCEPTANCE_ZH.md)。
 
 ## 1. 判断
 
@@ -549,3 +549,43 @@ V5/V6原578检查报告仍完整存Git；主执行器更换丢失本地ZIP后，
 五个失败8MiB块以每块四个固定2MiB条件请求实际恢复，资源/socket上限不变，旧27262976 B partial未读/未复用。旧phase11 unknown已按正常入口future-fence；有限unit/目录观察绑定到新业务目录和schema，历史成本仍unknown。显式后继、后续12–20与完整视频验收分别记账。
 
 训练父门全文审阅发现旧admission仍钉修复前E的SHA，必然拒绝新版bank；正在只更新身份常量与闭包，保留科学源、576秒子窗口/1GiB/485件输出及全部负结果。模型、训练和在线效果仍须真实完成。
+
+
+## 19. 本轮：从模型误差到策略损失，以及生产训练记录的真实接线
+
+本表覆盖截至研究提交 2dfc657 的已接收事实；各 CI 状态取最近一次正常 API 观察。后文较早记录保留其原时点和固定源码范围。
+
+| 范围 | 已完成或实际观察 | 尚待完成 |
+| --- | --- | --- |
+| 一般递归 NDU | 051a882 的 309 行 HJB、受控扩散、g_z 与伴随推导保留；3715dd2 新增 233 行 encoder/forward/driver/decoder 误差、统一策略 regret 与离散联合核 TV 界，独立数学复核通过 | 验证实际模型的统一误差常数、一般 g 求解器、STOP/reset 边界与神经参数优化残差 |
+| NDU 生产数值 | 3c0a989 完整保全 584 成员 ZIP/70 针/153 项实际 JUnit 全过；ROOT2153 核；唯一 fmt 换行按精确前像应用 | 后处理源码未重测；这些测试不提供自然生成收益 |
+| 缓存工程 | 856d7e2 接收实际 run50373299389 全319成员及313内部原件，236/236测试通过，ROOT2110核；fix 实际600秒超时，fmt未开始 | 67aef93 的同固定源码 fix→fmt 新门50395766805最近queued，原失败保留 |
+| 账本当前性 | 4989800 四Rust修复已应用；整包门50387340004最近queued | 实际 test/fix/fmt及必要恢复用例 |
+| 私有训练链 | 固定8c4bc46的新门50386516568最近in_progress，实际checkout与工具链步骤通过 | 正在进行的build/test/fix/fmt真实终态与原件；不能提前记测试通过 |
+| 持久化训练记录 | e0f8ab9 Stage1、aeea160默认接入已发布；c2e51d2完整Agentd门50398509641最近queued | aeea固定源实际工程结果；恢复与部署迁移仍有独立边界 |
+| 五个旧训练入口 | 73078e9 显式容量V2保留V1八次语义；3c00c8d迁移五入口为显式ID、只读恢复拒绝新fit、历史查询不重训；ROOT202/167静态核 | 新3c00固定源码完整工程门；长期续写、轮换、旧版本迁移与全部外部caller |
+| 完整模型与首12前向 | 15模型资产1525810627 B已由正常作业核验；first12 V2实际12次四模态前向成功；完整30件与ZIP由ROOT281核，CPU111.485997秒/wall117.249504秒/RSS5148684288 B | 完整64-bank、自然输入推广及生成策略收益；12次前向不等于四模态大模型已训练 |
+| 视频输入与第13段 | recovery10五块实际完成并ROOT406核；phase13实际61子段/16canonical成功、126308699 B；2dfc657保全完整205869 B回执/四正常页/32独立小原件，ROOT300核 | phase13另53件小原件未独立收；ROOT未重哈希媒体本体；16整视频publisher MD5尚待assembly |
+| 明确失败与未知 | 原11后继实际五块失败；新recovery11 job1a28b3267c8-774e-66af为launch_unknown，同key正常reconcile只复用身份且未重发；12原四块失败，恢复源已准备；14原unknown已future-fence，新显式后继源0e59a97已审未运行；15实际failed/2，已读e224_p1为RemoteDisconnected | 11原未知状态仍未权威解决；12/14新实际执行；15完整回执与明确恢复；16–20尚未运行。未知成本保留null |
+| 真实四模态训练 | P/assembler已加入13–20与14显式后继的typed检查；四科学源保留；admission/parent已按修复后的E更新身份 | 当前严格拒绝15失败；最终闭包、正常P/E、64-bank、原件准入和实际训练/在线比较仍开放 |
+| HIA当前能力 | 另固定Hepta a4a871，分工全文读14件255182 B/4812行；实际整数、CFG回边、调用和直接native路径存在；当前原始CI日志已接收 | 原生浮点/张量/GPU及全模态训练尚未闭合；native两个worker超时、formal首次import前缺jsonschema；旧a2f95完整基线未知，未声称精确版本差分 |
+| 资源与审计范围 | normal host_list仍列原7配置host；desktop两次固定10秒health实际timeout；旧Colab原runtime缺失与Kaggle401记录保留；全仓索引与分工全文ledger按固定源累计 | desktop真实连接恢复、已启动未知job核实、不可取回旧云原件；全仓每行覆盖与全部生产质量仍未宣称完成 |
+
+
+### 19.1 新推导怎样约束方法实现
+
+[3715dd2](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/3715dd2a5141750d542feabbdd003e03c36310b8)保留完整证明及独立复核。共同状态和噪声、统一闭环Lipschitz与S²/H²条件下，forward均方误差M_t经正BSDE integrating factor传播为效用误差E_T；固定真实g/G、同策略类及实际模型内优化残差δ_opt给出真实regret≤2E_T+δ_opt。连续公式保留g_z的矩放大，不把二次driver直接当全局Lipschitz。
+
+有限离散entropic核误差为log(1+TV·(exp(η·span)-1))/η，可与reward误差、折扣和有限时域逐步累加。比较的是联合四模态输出及随机成本分布。边缘拟合、encoder重复性、有限样本区分度以及神经参数驻点均不自动给出统一误差或全局最优。硬阈值初值±ε的效用差恒1反例说明STOP/reset和量化需要额外边界论证。
+
+### 19.2 已实际写入生产源的迁移
+
+[73078e9](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/73078e959cacb4b0fe6c97b9e9cd854ce64a59fa)保留旧V1头、8次上限和六项原测试，新增明确V2头/objective及16次窗口；字节上限仍16MiB，单帧1MiB。[3c00c8d](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/3c00c8d63d0bfe1f110ba32570d3d20d2eac9628)将五个已有训练入口纳入显式ID：journal sync与witness在真实fit之前，最终admission之后结算，再发送live reply。同ID查询只返回事实；恢复文件拒绝新fit；原Err、partial work及独立storage error保留。旧无计量路径成本保持null。
+
+ROOT分别做202和167项字节/差分/前像核，独立同行已读实际代码。原九个必要测试叶与真实native训练参数均保留，新增V2两叶。aeea门不会测试未来3c00源码；后者需要单独冻结工程门。16次窗口仍不足以闭合长期训练，明确续写/轮换/旧历史迁移正在独立实现。
+
+### 19.3 真实资源和下一依赖
+
+phase13的完整正常终态与回执已经独立接收，32小原件之外的53件保持明确未收。新recovery11的原请求正常同key管理复核返回reused=true、retried_launch=false、状态不可用；后续固定health为SSH timeout，没有将其视作未执行或零成本，也没有改账户、凭据或传输路径。14显式后继绑定已封存原unknown历史，当前只完成源码审阅；15完整失败集合仍须读真实原回执。
+
+下一实际科学步骤仍是满足typed原件准入后的完整视频assembly、正常P/E、64-bank、冻结训练与在线质量/成本比较；已证明的有限控制与当前数学条件不能替这些实际步骤宣布收益。

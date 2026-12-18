@@ -1,21 +1,26 @@
 # NDU 多模态输出组合：当前状态
 
-更新于 2026-12-18 21:09 UTC；沿用既有文件名。此前状态保留于 [312fbbe 之后的完整快照](continuation_20261217/status_archive/CURRENT_STATUS_BEFORE_20261218_1000_ZH.md)。[研究报告](continuation_20261217/NDU_MULTIMODAL_RESEARCH_DECISIONS_ZH.md)给出控制形式、训练分工、原件与适用范围。
+本轮状态以以下固定提交和正常工具原件为准；沿用既有文件名。此前状态保留于 [312fbbe 之后的完整快照](continuation_20261217/status_archive/CURRENT_STATUS_BEFORE_20261218_1000_ZH.md)。[研究报告](continuation_20261217/NDU_MULTIMODAL_RESEARCH_DECISIONS_ZH.md)给出控制形式、训练分工、原件与适用范围。
 
-## 2026-12-18 21:09 UTC：当前实际进展
+## 本轮固定快照：误差证明、训练入口迁移与真实执行
+
+本表覆盖截至研究提交 2dfc657 的已接收事实；各 CI 状态取最近一次正常 API 观察。后文较早记录保留其原时点和固定源码范围。
 
 | 范围 | 已完成或实际观察 | 尚待完成 |
 | --- | --- | --- |
-| 一般递归NDU | 051a882发布309行完整g_z/受控扩散HJB、两类伴随、初始encoder/反馈/decoder总导数及解析物理组合最优例；ROOT24项原字核 | 一般g实际求解器、有效误差与神经共享参数全局优化 |
-| NDU生产校验 | 3c0a989完整保存584成员ZIP/70针/153唯一JUnit全过，两新case真实通过；ROOT2153项独核；唯一fmt元组换行按精确前像应用 | 后处理未重测；该单包门不覆盖其它crate或自然训练收益 |
-| 账本当前性 | 4989800四Rust修复已应用；76fec80触发整包run50387340004/job155455848880，实际queued；ROOT87项静态核 | 实际test/fix/fmt和两必要恢复case |
-| 完整模型与首12 | 15资产1525810627 B全核、权重LFS一致；set报告修复已推；新job1a28af3f5d1-774e-6582实际succeeded/0且12 forwards，CPU111.485997s/wall117.2495044s/RSS5148684288 B；211272 B ZIP已收齐 | ROOT完整ZIP/12记录独核；generation/semantic/portfolio接受仍false；旧V1失败及成本缺失保留 |
-| 自然视频 | 五缺块恢复job1a28af94b4c-774e-65a8成功，20/20子Range与5/5新完整块，CPU3.916293s/wall71.388258s；完整72593 B回执已收；旧phase11未来封存，新后继job1a28afc1ee8-774e-65b7正常launched | 39原件继续收齐、后继终态、phase12–20、typed assembler V3及16视频完整MD5/SHA |
-| P/E与神经训练 | 修复E07ba已推；同PID affinity封装独审通过；ROOT全文读训练admission259/parent308/phase111 | P V3/最终闭包与自然64bank；旧ENCODE_SHA与新E不兼容正做最小级联修正；训练与在线结果缺失 |
-| private与cache工程 | 原checkout失败保留；同source/68pins/资源新push触发private run50386516568/job155452929103 queued；cache50373299389 build/test/fix/fmt仍in_progress | 各自完整终态与原件，不借用NDU153项成功 |
-| 全仓与真实owner | 固定main430f及30+12+18来源阅读账保留；已确认既有inference durable机制 | 真实learner锁内attempt与最终admission后结算继续接线；清单覆盖不等于整仓逐行已审 |
-
-原失败、unknown、负结果与缺失成本保持原状态。五缺块恢复不改写phase10失败；phase11后继不改写旧unknown或把成本记零。
+| 一般递归 NDU | 051a882 的 309 行 HJB、受控扩散、g_z 与伴随推导保留；3715dd2 新增 233 行 encoder/forward/driver/decoder 误差、统一策略 regret 与离散联合核 TV 界，独立数学复核通过 | 验证实际模型的统一误差常数、一般 g 求解器、STOP/reset 边界与神经参数优化残差 |
+| NDU 生产数值 | 3c0a989 完整保全 584 成员 ZIP/70 针/153 项实际 JUnit 全过；ROOT2153 核；唯一 fmt 换行按精确前像应用 | 后处理源码未重测；这些测试不提供自然生成收益 |
+| 缓存工程 | 856d7e2 接收实际 run50373299389 全319成员及313内部原件，236/236测试通过，ROOT2110核；fix 实际600秒超时，fmt未开始 | 67aef93 的同固定源码 fix→fmt 新门50395766805最近queued，原失败保留 |
+| 账本当前性 | 4989800 四Rust修复已应用；整包门50387340004最近queued | 实际 test/fix/fmt及必要恢复用例 |
+| 私有训练链 | 固定8c4bc46的新门50386516568最近in_progress，实际checkout与工具链步骤通过 | 正在进行的build/test/fix/fmt真实终态与原件；不能提前记测试通过 |
+| 持久化训练记录 | e0f8ab9 Stage1、aeea160默认接入已发布；c2e51d2完整Agentd门50398509641最近queued | aeea固定源实际工程结果；恢复与部署迁移仍有独立边界 |
+| 五个旧训练入口 | 73078e9 显式容量V2保留V1八次语义；3c00c8d迁移五入口为显式ID、只读恢复拒绝新fit、历史查询不重训；ROOT202/167静态核 | 新3c00固定源码完整工程门；长期续写、轮换、旧版本迁移与全部外部caller |
+| 完整模型与首12前向 | 15模型资产1525810627 B已由正常作业核验；first12 V2实际12次四模态前向成功；完整30件与ZIP由ROOT281核，CPU111.485997秒/wall117.249504秒/RSS5148684288 B | 完整64-bank、自然输入推广及生成策略收益；12次前向不等于四模态大模型已训练 |
+| 视频输入与第13段 | recovery10五块实际完成并ROOT406核；phase13实际61子段/16canonical成功、126308699 B；2dfc657保全完整205869 B回执/四正常页/32独立小原件，ROOT300核 | phase13另53件小原件未独立收；ROOT未重哈希媒体本体；16整视频publisher MD5尚待assembly |
+| 明确失败与未知 | 原11后继实际五块失败；新recovery11 job1a28b3267c8-774e-66af为launch_unknown，同key正常reconcile只复用身份且未重发；12原四块失败，恢复源已准备；14原unknown已future-fence，新显式后继源0e59a97已审未运行；15实际failed/2，已读e224_p1为RemoteDisconnected | 11原未知状态仍未权威解决；12/14新实际执行；15完整回执与明确恢复；16–20尚未运行。未知成本保留null |
+| 真实四模态训练 | P/assembler已加入13–20与14显式后继的typed检查；四科学源保留；admission/parent已按修复后的E更新身份 | 当前严格拒绝15失败；最终闭包、正常P/E、64-bank、原件准入和实际训练/在线比较仍开放 |
+| HIA当前能力 | 另固定Hepta a4a871，分工全文读14件255182 B/4812行；实际整数、CFG回边、调用和直接native路径存在；当前原始CI日志已接收 | 原生浮点/张量/GPU及全模态训练尚未闭合；native两个worker超时、formal首次import前缺jsonschema；旧a2f95完整基线未知，未声称精确版本差分 |
+| 资源与审计范围 | normal host_list仍列原7配置host；desktop两次固定10秒health实际timeout；旧Colab原runtime缺失与Kaggle401记录保留；全仓索引与分工全文ledger按固定源累计 | desktop真实连接恢复、已启动未知job核实、不可取回旧云原件；全仓每行覆盖与全部生产质量仍未宣称完成 |
 
 ## 研究判断
 

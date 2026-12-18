@@ -1,0 +1,232 @@
+{
+  "schema": "hepta.terminal-attempt.legacy-migration.exact-text-delta.v2",
+  "base_commit": "aeea160d0d9070dc733fea2496d15cb8d928bbb7",
+  "capacity_dependency_package": "e8bc35075773406c0652e3a6d971b0e1fa5efd8b",
+  "files": [
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_attempt_settlement.rs",
+      "base_blob": "da33795cbe2dd1eae681d613cb405a7ef94348c2",
+      "new_blob": "fa334c581f6eee31029730431c3f8779beaa225b",
+      "replacements": [
+        {
+          "before": "use store::TerminalAttemptStoreV1;",
+          "after": "use store::TerminalAttemptStoreV1;\n#[path = \"shared_terminal_legacy_settlement.rs\"]\nmod legacy;\npub use legacy::TerminalLegacyTrainingOutcomeV2;\npub(crate) use legacy::TrainingDispatchV2;"
+        },
+        {
+          "before": "active: Option<String> }",
+          "after": "active: Option<String>, legacy_active: bool }"
+        },
+        {
+          "before": "store: TerminalAttemptStoreV1::open(journal, witness, scope, mode)?, active: None,",
+          "after": "store: TerminalAttemptStoreV1::open(journal, witness, scope, mode)?, active: None, legacy_active: false,"
+        },
+        {
+          "before": "        let Some(owner) = self.terminal_attempts.as_mut() else { return result; };",
+          "after": "        if self.terminal_attempts.as_ref().is_some_and(|owner| owner.legacy_active) {\n            return self.settle_legacy_training_result_v2(result);\n        }\n        let Some(owner) = self.terminal_attempts.as_mut() else { return result; };"
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+      "base_blob": "41a688bbab92fb28bab9c71f709df2e0b2ac1ae1",
+      "new_blob": "8c1093de17d5250b44a506263ad37daf548d21a8",
+      "replacements": [
+        {
+          "before": "pub use attempt_settlement::{TerminalAttemptOpenV1, TerminalAttemptReadbackV1, TerminalAttemptStoreErrorV1};",
+          "after": "pub use attempt_settlement::{TerminalAttemptOpenV1, TerminalAttemptReadbackV1, TerminalAttemptStoreErrorV1, TerminalLegacyTrainingOutcomeV2};"
+        },
+        {
+          "before": "        use SharedTerminalRuntimeRequestV1 as Request;\n        let clock",
+          "after": "        use SharedTerminalRuntimeRequestV1 as Request;\n        let request = match self.prepare_training_dispatch_v2(request)? {\n            attempt_settlement::TrainingDispatchV2::Execute(request) => request,\n            attempt_settlement::TrainingDispatchV2::Readback(reply) => return Ok(reply),\n        };\n        let clock"
+        },
+        {
+          "before": "            Request::ReadTerminalAttemptV1 { attempt_id } =>",
+          "after": "            Request::TrainWithAttemptV2 { .. } => return Err(SharedTerminalRuntimeErrorV1::Binding(\"nested training envelope\")),\n            Request::ReadTerminalAttemptV1 { attempt_id } =>"
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_observed.rs",
+      "base_blob": "95c5bdc2a390c7d9ce28b973b4dcb048bec196d1",
+      "new_blob": "6a2e9d8c9afe6b49b981512e58fa827858342229",
+      "replacements": [
+        {
+          "before": "        let recovery = match reply {",
+          "after": "        let recovery = match reply {\n            Reply::LegacyTrainingSettledV2 { outcome, receipt } => {\n                let original = match outcome.into_result() {\n                    Ok(reply) => Self::admission_changed_reply(reply), Err(error) => error,\n                };\n                return Error::LegacyTrainingSettledAdmissionChangedV2 { original:Box::new(original), receipt };\n            }"
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_process_memory.rs",
+      "base_blob": "5664d0030a9f47f1bd6424c69b3d90e691a8f31c",
+      "new_blob": "cd8d4954675d590e2a2e6069944e0a376560d498",
+      "replacements": [
+        {
+          "before": "    pub(super) fn reject_after_admission_change(&mut self) {",
+          "after": "    pub(super) fn reject_for_settlement(&mut self) {\n        if self.outcome.is_ok() {\n            self.outcome = Err(SharedTerminalProcessTrainingErrorV2::Runtime(Box::new(\n                RuntimeError::Binding(\"durable training settlement unavailable\"))));\n        }\n    }\n    pub(super) fn reject_after_admission_change(&mut self) {"
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs",
+      "base_blob": "3c040a0c36b9eccf9fcd3d5c03c685e6d1f11c71",
+      "new_blob": "de0e769bd23663930b5dabdeca680498230a99d4",
+      "replacements": [
+        {
+          "before": "    TrainTerminalTableV2(Box<TerminalTableUpdateRequestV2>),",
+          "after": "    TrainTerminalTableV2(Box<TerminalTableUpdateRequestV2>),\n    /// Caller-selected identity; only the five legacy training operations are accepted inside.\n    TrainWithAttemptV2 { attempt_id: StableId, request: Box<SharedTerminalRuntimeRequestV1> },"
+        },
+        {
+          "before": "pub enum SharedTerminalRuntimeReplyV1 {",
+          "after": "impl SharedTerminalRuntimeRequestV1 {\n    pub(crate) fn legacy_training_kind_v2(&self) -> Option<&'static str> {\n        match self {\n            Self::Train { .. } => Some(\"train\"), Self::TrainBound { .. } => Some(\"train-bound\"),\n            Self::TrainBoundObserved { .. } => Some(\"train-bound-observed\"),\n            Self::TrainBoundProcessObservedV2(_) => Some(\"train-bound-process-observed-v2\"),\n            Self::TrainTerminalTableV2(_) => Some(\"train-terminal-table-v2\"), _ => None,\n        }\n    }\n}\n\npub enum SharedTerminalRuntimeReplyV1 {"
+        },
+        {
+          "before": "    TerminalAttemptReadbackV1(Box<super::TerminalAttemptReadbackV1>),",
+          "after": "    TerminalAttemptReadbackV1(Box<super::TerminalAttemptReadbackV1>),\n    LegacyTrainingSettledV2 { outcome: Box<super::TerminalLegacyTrainingOutcomeV2>, receipt: Box<super::TerminalAttemptReadbackV1> },"
+        },
+        {
+          "before": "    #[error(\"terminal model cache is full; drop unused handles before loading\")]",
+          "after": "    #[error(\"legacy training final settlement uncertain: {source}\")]\n    LegacyTrainingSettlementUncertainV2 {\n        outcome: Box<super::TerminalLegacyTrainingOutcomeV2>, receipt: Box<super::TerminalAttemptReadbackV1>,\n        source: Box<super::TerminalAttemptStoreErrorV1>,\n    },\n    #[error(\"admission changed after legacy training settlement\")]\n    LegacyTrainingSettledAdmissionChangedV2 {\n        original: Box<SharedTerminalRuntimeErrorV1>, receipt: Box<super::TerminalAttemptReadbackV1>,\n    },\n    #[error(\"terminal model cache is full; drop unused handles before loading\")]"
+        },
+        {
+          "before": "            Self::TerminalAttemptUnexpectedV1(original) => original.recovery(),",
+          "after": "            Self::TerminalAttemptUnexpectedV1(original)\n            | Self::LegacyTrainingSettledAdmissionChangedV2 { original, .. } => original.recovery(),\n            Self::LegacyTrainingSettlementUncertainV2 { outcome, .. } => match outcome.as_ref() {\n                super::TerminalLegacyTrainingOutcomeV2::Error(original) => original.recovery(), _ => None,\n            },"
+        },
+        {
+          "before": "        if let SharedTerminalRuntimeRequestV1::PrepareNativeTerminal {",
+          "after": "        let bounded = match &request {\n            SharedTerminalRuntimeRequestV1::TrainWithAttemptV2 { request, .. } => {\n                if request.legacy_training_kind_v2().is_none() {\n                    return Err(SharedTerminalRuntimeErrorV1::Binding(\"only five existing training operations\"));\n                }\n                request.as_ref()\n            }\n            _ => &request,\n        };\n        if let SharedTerminalRuntimeRequestV1::PrepareNativeTerminal {"
+        },
+        {
+          "before": "        if let SharedTerminalRuntimeRequestV1::PrepareNativeTerminal {\n            observation,\n            decision,\n            ..\n        } = &request\n        {\n            observation.validate()?;\n            if decision.decision.candidate_ids.len() > 128 {\n                return Err(SharedTerminalRuntimeErrorV1::Binding(\n                    \"native Decision candidate bounds\",\n                ));\n            }\n        }\n        // Bound caller-owned vectors before admitting them to the 64-slot queue.\n        // Raw coordinates are a fixed array; model references remain opaque and\n        // process-local, with no JSON model or token deserialization surface.\n        if let SharedTerminalRuntimeRequestV1::LoadPenPhase { manifest, .. } = &request\n            && (!(1..=64).contains(&manifest.source_dataset_digests.len())\n                || !(1..=1024).contains(&manifest.lineage_digests.len())\n                || manifest.predecessor_ids.len() > 64)\n        {\n            return Err(SharedTerminalRuntimeErrorV1::Binding(\"Pen manifest bounds\"));\n        }\n        if let SharedTerminalRuntimeRequestV1::TrainBound { source_bindings, .. }\n            | SharedTerminalRuntimeRequestV1::TrainBoundObserved { source_bindings, .. } = &request\n            && !(1..=4096).contains(&source_bindings.len())\n        {\n            return Err(SharedTerminalRuntimeErrorV1::Binding(\n                \"source relation count\",\n            ));\n        }\n        if let SharedTerminalRuntimeRequestV1::TrainBoundObserved { dataset, profile, .. } = &request\n            && (!(1..=128).contains(&profile.action_ids.len())\n                || dataset.snapshot.source_record_digests.len() > 4096)\n        {\n            return Err(SharedTerminalRuntimeErrorV1::Binding(\"observed training bounds\"));\n        }\n        if let SharedTerminalRuntimeRequestV1::TrainBoundProcessObservedV2(request) = &request\n            && (!(1..=4096).contains(&request.source_bindings.len())\n                || !(1..=128).contains(&request.profile.action_ids.len())\n                || request.dataset.snapshot.source_record_digests.len() > 4096)\n        {\n            return Err(SharedTerminalRuntimeErrorV1::Binding(\"process-observed training bounds\"));\n        }\n        if let SharedTerminalRuntimeRequestV1::TrainTerminalTableV2(request)\n            | SharedTerminalRuntimeRequestV1::TrainTerminalTableSettledV1 { request, .. } = &request\n            && (!(1..=4096).contains(&request.source_bindings.len())\n                || !(1..=128).contains(&request.profile.action_ids.len()))\n        { return Err(SharedTerminalRuntimeErrorV1::Binding(\"terminal update request bounds\")); }\n",
+          "after": "        if let SharedTerminalRuntimeRequestV1::PrepareNativeTerminal {\n            observation,\n            decision,\n            ..\n        } = bounded\n        {\n            observation.validate()?;\n            if decision.decision.candidate_ids.len() > 128 {\n                return Err(SharedTerminalRuntimeErrorV1::Binding(\n                    \"native Decision candidate bounds\",\n                ));\n            }\n        }\n        // Bound caller-owned vectors before admitting them to the 64-slot queue.\n        // Raw coordinates are a fixed array; model references remain opaque and\n        // process-local, with no JSON model or token deserialization surface.\n        if let SharedTerminalRuntimeRequestV1::LoadPenPhase { manifest, .. } = bounded\n            && (!(1..=64).contains(&manifest.source_dataset_digests.len())\n                || !(1..=1024).contains(&manifest.lineage_digests.len())\n                || manifest.predecessor_ids.len() > 64)\n        {\n            return Err(SharedTerminalRuntimeErrorV1::Binding(\"Pen manifest bounds\"));\n        }\n        if let SharedTerminalRuntimeRequestV1::TrainBound { source_bindings, .. }\n            | SharedTerminalRuntimeRequestV1::TrainBoundObserved { source_bindings, .. } = bounded\n            && !(1..=4096).contains(&source_bindings.len())\n        {\n            return Err(SharedTerminalRuntimeErrorV1::Binding(\n                \"source relation count\",\n            ));\n        }\n        if let SharedTerminalRuntimeRequestV1::TrainBoundObserved { dataset, profile, .. } = bounded\n            && (!(1..=128).contains(&profile.action_ids.len())\n                || dataset.snapshot.source_record_digests.len() > 4096)\n        {\n            return Err(SharedTerminalRuntimeErrorV1::Binding(\"observed training bounds\"));\n        }\n        if let SharedTerminalRuntimeRequestV1::TrainBoundProcessObservedV2(request) = bounded\n            && (!(1..=4096).contains(&request.source_bindings.len())\n                || !(1..=128).contains(&request.profile.action_ids.len())\n                || request.dataset.snapshot.source_record_digests.len() > 4096)\n        {\n            return Err(SharedTerminalRuntimeErrorV1::Binding(\"process-observed training bounds\"));\n        }\n        if let SharedTerminalRuntimeRequestV1::TrainTerminalTableV2(request)\n            | SharedTerminalRuntimeRequestV1::TrainTerminalTableSettledV1 { request, .. } = bounded\n            && (!(1..=4096).contains(&request.source_bindings.len())\n                || !(1..=128).contains(&request.profile.action_ids.len()))\n        { return Err(SharedTerminalRuntimeErrorV1::Binding(\"terminal update request bounds\")); }\n"
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "base_blob": "ecb24b82baa38bc5c638cb5d3ec5e0267e4a5be9",
+      "new_blob": "38da466e8a21160b5b97b46433a6c100b1b98207",
+      "replacements": [
+        {
+          "before": "pub use shared_terminal_runtime::TerminalAttemptStoreErrorV1;",
+          "after": "pub use shared_terminal_runtime::TerminalAttemptStoreErrorV1;\npub use shared_terminal_runtime::TerminalLegacyTrainingOutcomeV2;"
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_attempt_bootstrap.rs",
+      "base_blob": "31967d0731ebdd3b5f0f7a4b218e0758d00d0ff9",
+      "new_blob": "dbad1f98b54efdd9eaf5537665c4b78b83cc07d1",
+      "replacements": [
+        {
+          "before": "if fresh { TerminalAttemptOpenV1::CreateEmpty } else { TerminalAttemptOpenV1::RecoverReadOnly },",
+          "after": "if fresh { TerminalAttemptOpenV1::CreateEmptyV2 } else { TerminalAttemptOpenV1::RecoverReadOnly },"
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs",
+      "base_blob": "7b9edf0705822b31f7d0ea2c94c12b4c11d1f803",
+      "new_blob": "22af0fb6680f111e96a8bf503263d7f69644f9fe",
+      "replacements": [
+        {
+          "before": "crate::TerminalAttemptOpenV1::CreateEmpty).expect(\"attempt owner\")",
+          "after": "crate::TerminalAttemptOpenV1::CreateEmptyV2).expect(\"attempt owner\")"
+        },
+        {
+          "before": "    pub fn start(&mut self) -> JoinHandle<Result<(), crate::AgentdError>> {",
+          "after": "    /// Every test caller supplies a named ID; no request-derived identity is invented.\n    pub async fn train(\n        &self, attempt_id: codex_hepta_types::StableId,\n        request: crate::SharedTerminalRuntimeRequestV1,\n    ) -> Result<crate::SharedTerminalRuntimeReplyV1, crate::SharedTerminalRuntimeErrorV1> {\n        #[cfg(not(unix))]\n        { let _ = attempt_id; self.handle.call(request).await }\n        #[cfg(unix)]\n        {\n            use crate::SharedTerminalRuntimeReplyV1 as Reply;\n            let Reply::LegacyTrainingSettledV2 { outcome, receipt } = self.handle.call(\n                crate::SharedTerminalRuntimeRequestV1::TrainWithAttemptV2 {\n                    attempt_id, request:Box::new(request),\n                }).await? else { panic!(\"first explicit ID must produce a settled live outcome\") };\n            assert_eq!(receipt.state(), \"final_witnessed\");\n            assert!(receipt.final_witnessed());\n            let value = receipt.final_observation().expect(\"durable final\");\n            assert_eq!(value[\"complete_cost_accounting\"], false);\n            assert!(value[\"settlement_io_cost\"].is_null());\n            let result = outcome.into_result();\n            let work = match &result {\n                Ok(Reply::TrainingAttempt(a)) => a.fit_work(),\n                Ok(Reply::ProcessTrainingAttemptV2(a)) => a.fit_work(),\n                Ok(Reply::TerminalTableUpdateV2(a)) => a.fit_work(),\n                _ => None,\n            };\n            if let Some(work) = work {\n                let saved = &value[\"observation\"][\"fit_work\"];\n                assert_eq!(saved[\"completed_sample_units\"], work.completed_sample_units());\n                assert_eq!(saved[\"completed_cell_units\"], work.completed_cell_units());\n                assert_eq!(saved[\"elapsed_nanoseconds\"], work.elapsed().as_nanos().to_string());\n                assert!(saved[\"peak_working_bytes\"].is_null());\n            }\n            result\n        }\n    }\n\n    pub fn start(&mut self) -> JoinHandle<Result<(), crate::AgentdError>> {"
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs",
+      "base_blob": "b6d3375645146750b6341b1bd1cc4c98f2258804",
+      "new_blob": "4daae3ff2ce286a6d050d6d450d2583c05423944",
+      "replacements": [
+        {
+          "before": "fixture\n            .handle\n            .call(Request::Train {",
+          "after": "fixture\n            .train(id(\"legacy-original-train\"), Request::Train {"
+        },
+        {
+          "before": "fixture\n        .handle\n        .call(Request::TrainBound {",
+          "after": "fixture\n        .train(id(\"legacy-bound-train\"), Request::TrainBound {"
+        },
+        {
+          "before": "    observed::exercise(&fixture, source.policy_id(), &dataset, &profile, &bindings, &candidate).await;",
+          "after": "    #[cfg(unix)]\n    {\n        let Reply::TerminalAttemptReadbackV1(prior) = fixture.handle.call(Request::TrainWithAttemptV2 {\n            attempt_id:id(\"legacy-bound-train\"), request:Box::new(Request::Train {\n                policy_id:source.policy_id().clone(), dataset:dataset.clone(), profile:profile.clone(),\n            }),\n        }).await.expect(\"same ID is lookup even with a different valid body\") else { panic!(\"history only\") };\n        assert!(prior.final_witnessed());\n        assert_eq!(prior.start().unwrap()[\"operation\"], \"train-bound\");\n    }\n    observed::exercise(&fixture, source.policy_id(), &dataset, &profile, &bindings, &candidate).await;"
+        },
+        {
+          "before": "        settlement::recover_after_owner_stops(&fixture, &profile, records, automatic).await;",
+          "after": "        settlement::recover_after_owner_stops(&fixture, &profile, &dataset, source.policy_id(), records, automatic).await;"
+        },
+        {
+          "before": "    if settle {\n        let records =",
+          "after": "    #[cfg(unix)]\n    legacy_guards::exercise(&fixture, &model, source.policy_id(), &dataset, &profile, &bindings).await;\n    if settle {\n        let records ="
+        },
+        {
+          "before": "#[path = \"shared_terminal_attempt_native_tests.rs\"]\nmod settlement;",
+          "after": "#[path = \"shared_terminal_attempt_native_tests.rs\"]\nmod settlement;\n#[cfg(unix)]\n#[path = \"shared_terminal_legacy_attempt_tests.rs\"]\nmod legacy_guards;"
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_observed_tests.rs",
+      "base_blob": "06799df0701e08491052e1d3a96b575f9accd542",
+      "new_blob": "0f586651e84b209916a75b7c7dce39115e6e5c7e",
+      "replacements": [
+        {
+          "before": "        let Reply::TrainingAttempt(attempt) = fixture.handle.call(Request::TrainBoundObserved {",
+          "after": "        let attempt_id = super::super::support::id(match case {\n            Case::Success => \"observed-success\", Case::ShortBudget => \"observed-short-budget\",\n            Case::Cancelled => \"observed-cancelled\", Case::InsufficientSamples => \"observed-insufficient\",\n            Case::MissingRelation => \"observed-missing-relation\",\n        });\n        let Reply::TrainingAttempt(attempt) = fixture.train(attempt_id, Request::TrainBoundObserved {"
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_process_memory_tests.rs",
+      "base_blob": "c34c574c7edab36689f114dfe02caa67a19f6306",
+      "new_blob": "1a75f5cdd0f3c808d73f482af57eeae7b549d005",
+      "replacements": [
+        {
+          "before": "        let Reply::ProcessTrainingAttemptV2(attempt) = fixture.handle.call(",
+          "after": "        let attempt_id = super::super::support::id(match case {\n            Case::Success => \"process-success\", Case::PreviousProcessPeak => \"process-old-peak\",\n            Case::Cancelled => \"process-cancelled\", Case::InsufficientSamples => \"process-insufficient\",\n        });\n        let Reply::ProcessTrainingAttemptV2(attempt) = fixture.train(attempt_id,"
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_table_update_tests.rs",
+      "base_blob": "8ec2a40075aa33f01d9d97c14922fcf984d38d1a",
+      "new_blob": "1caa92007b173fd97a1d5cbd124ca0424e252bcf",
+      "replacements": [
+        {
+          "before": "let Reply::TerminalTableUpdateV2(attempt) = fixture.handle.call(",
+          "after": "let Reply::TerminalTableUpdateV2(attempt) = fixture.train(id(\"table-update-success\"),"
+        },
+        {
+          "before": "let Reply::TerminalTableUpdateV2(rejected) = fixture.handle.call(request(",
+          "after": "let Reply::TerminalTableUpdateV2(rejected) = fixture.train(id(\"table-update-wrong-role\"), request("
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_attempt_native_tests.rs",
+      "base_blob": "f2b2d0ac398fb6f547eacca4a476eeb4b1e78a40",
+      "new_blob": "647a8aa2c271b51b66a2465d7558ccffb57db13c",
+      "replacements": [
+        {
+          "before": "    expected: Vec<(codex_hepta_types::StableId,TerminalAttemptReadbackV1)>, automatic: bool,",
+          "after": "    dataset: &codex_hepta_learning_ledger::DatasetSnapshotReceiptV3, policy_id: &codex_hepta_contracts::Sha256Digest,\n    expected: Vec<(codex_hepta_types::StableId,TerminalAttemptReadbackV1)>, automatic: bool,"
+        },
+        {
+          "before": "    cancellation.cancel(); task.await.unwrap().unwrap();",
+          "after": "    let old_training = || Request::Train {\n        policy_id:policy_id.clone(), dataset:Box::new(dataset.clone()), profile:profile.clone(),\n    };\n    assert!(matches!(handle.call(old_training()).await,\n        Err(Error::Binding(\"explicit training attempt ID required\"))));\n    assert!(matches!(handle.call(Request::TrainWithAttemptV2 {\n        attempt_id:id(\"never-restarted\"), request:Box::new(old_training()),\n    }).await, Err(Error::TerminalAttemptStoreV1(crate::TerminalAttemptStoreErrorV1::Invalid(\n        \"store read only or uncertain\")))));\n    let Reply::TerminalAttemptReadbackV1(absent) = handle.call(Request::ReadTerminalAttemptV1 {\n        attempt_id:id(\"never-restarted\"),\n    }).await.unwrap() else { panic!(\"read-only query\") };\n    assert_eq!(absent.state(), \"not_started\");\n    cancellation.cancel(); task.await.unwrap().unwrap();"
+        }
+      ]
+    }
+  ],
+  "added": 388,
+  "deleted": 21,
+  "new_production_lines": 173,
+  "production_added_lines": 245,
+  "substitution_blocks": 32,
+  "candidate_execution": false
+}

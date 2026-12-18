@@ -1,0 +1,164 @@
+{
+  "schema": "hepta.normal_ci_status_observation.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "observations": [
+    {
+      "run_id": 50387340004,
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Action completed."
+            }
+          ],
+          "structuredContent": {
+            "jobs": [
+              {
+                "id": 155455848880,
+                "name": "ledger-crate",
+                "status": "queued",
+                "conclusion": null,
+                "run_id": 50387340004,
+                "logs_url": null,
+                "steps": null
+              }
+            ]
+          },
+          "isError": false
+        }
+      }
+    },
+    {
+      "run_id": 50386516568,
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Action completed."
+            }
+          ],
+          "structuredContent": {
+            "jobs": [
+              {
+                "id": 155452929103,
+                "name": "observed-crates",
+                "status": "in_progress",
+                "conclusion": null,
+                "run_id": 50386516568,
+                "logs_url": null,
+                "steps": [
+                  {
+                    "name": "Set up job",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 1
+                  },
+                  {
+                    "name": "Check out the exact engineering event",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 2
+                  },
+                  {
+                    "name": "Check out the fixed original Rust workspace",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 3
+                  },
+                  {
+                    "name": "Select fixed CPython",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 4
+                  },
+                  {
+                    "name": "Select fixed just and nextest",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 5
+                  },
+                  {
+                    "name": "Install the repository Rust toolchain",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "number": 6
+                  },
+                  {
+                    "name": "Build the fixed CLI and run owner tests then scoped fix and format",
+                    "status": "in_progress",
+                    "conclusion": null,
+                    "number": 7
+                  },
+                  {
+                    "name": "Retain original platform outcomes",
+                    "status": "pending",
+                    "conclusion": null,
+                    "number": 8
+                  },
+                  {
+                    "name": "Upload original logs and source identities",
+                    "status": "pending",
+                    "conclusion": null,
+                    "number": 9
+                  },
+                  {
+                    "name": "Post Select fixed CPython",
+                    "status": "pending",
+                    "conclusion": null,
+                    "number": 16
+                  },
+                  {
+                    "name": "Post Check out the fixed original Rust workspace",
+                    "status": "pending",
+                    "conclusion": null,
+                    "number": 17
+                  },
+                  {
+                    "name": "Post Check out the exact engineering event",
+                    "status": "pending",
+                    "conclusion": null,
+                    "number": 18
+                  }
+                ]
+              }
+            ]
+          },
+          "isError": false
+        }
+      }
+    },
+    {
+      "run_id": 50395766805,
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Action completed."
+            }
+          ],
+          "structuredContent": {
+            "jobs": [
+              {
+                "id": 155485216378,
+                "name": "cache-postprocess",
+                "status": "queued",
+                "conclusion": null,
+                "run_id": 50395766805,
+                "logs_url": null,
+                "steps": null
+              }
+            ]
+          },
+          "isError": false
+        }
+      }
+    }
+  ],
+  "actions_taken": "read-only normal API; no rerun/dispatch/ref mutation"
+}

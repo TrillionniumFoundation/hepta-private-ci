@@ -1,0 +1,73 @@
+{
+  "schema": "hepta.terminal-attempt.capacity-v2.source-only",
+  "base_commit": "e0f8ab928a7464c4e1c8e638e5532c93d2d2fa08",
+  "sources": [
+    {
+      "filename": "shared_terminal_attempt_store.rs",
+      "key": "settlement_capacity_v2_store",
+      "blob": "7c76555312dbb385faa2c30f741b1be30088b5ed",
+      "bytes": 11367,
+      "sha256": "0c5d1bf14d434b77b7f0ec33051d7cfc580feeafc8ea01991b1a3c3fb980dcba",
+      "lines": 210
+    },
+    {
+      "filename": "shared_terminal_attempt_store_tests.rs",
+      "key": "settlement_capacity_v2_tests",
+      "blob": "e7044abe1fb94e311f137b1df6d59b67791c2bf2",
+      "bytes": 7466,
+      "sha256": "c3bd6d596ac3887b87847a39eb7d891f94fe803b4f7d107ea853dc7015a4797f",
+      "lines": 153
+    },
+    {
+      "filename": "CONTRACT_ZH.md",
+      "key": "settlement_capacity_v2_contract",
+      "blob": "d68e0466c436bd2b93c41b78b1067d0d696ec7d0",
+      "bytes": 2869,
+      "sha256": "08ddd25a5e398e1b55aa79ed05ec061928664f2ec3f19db34fc3ebda0c1c19ae",
+      "lines": 30
+    }
+  ],
+  "source_preimage": "57392214a57562e25d80c586ccd9942eba5b690c",
+  "tests_preimage": "1e602dd26b5cfe5decec41a010a6fd2445beca0e",
+  "substitutions": [
+    {
+      "before": "const MAX_ATTEMPTS: usize = 8;",
+      "after": "const MAX_ATTEMPTS: usize = 8;\nconst MAGIC_V2: &[u8] = b\"HPTATJ02\";\nconst MAX_ATTEMPTS_V2: usize = 16;"
+    },
+    {
+      "before": "pub enum TerminalAttemptOpenV1 { CreateEmpty, RecoverReadOnly }",
+      "after": "pub enum TerminalAttemptOpenV1 { CreateEmpty, CreateEmptyV2, RecoverReadOnly }"
+    },
+    {
+      "before": "complete: bool, writable: bool, length: u64,",
+      "after": "complete: bool, writable: bool, length: u64, max_attempts: usize,"
+    },
+    {
+      "before": "let fresh = matches!(mode, TerminalAttemptOpenV1::CreateEmpty);",
+      "after": "let fresh = !matches!(mode, TerminalAttemptOpenV1::RecoverReadOnly);"
+    },
+    {
+      "before": "        let witness = FileAnchorWitnessStore::open(witness_file, JournalScope {\n            scope_digest: scope, objective_digest: Digest32::of_bytes(b\"hepta.terminal-attempt-facts.v1\"),\n        }, Generation::new(1).map_err(|_| Error::Invalid(\"store epoch\"))?, MAX_ATTEMPTS * 2)?;\n        let mut header = MAGIC.to_vec();",
+      "after": "        let version = match mode {\n            TerminalAttemptOpenV1::CreateEmpty => 1,\n            TerminalAttemptOpenV1::CreateEmptyV2 => 2,\n            TerminalAttemptOpenV1::RecoverReadOnly => {\n                let mut prefix = [0_u8; 40];\n                file.seek(SeekFrom::Start(0))?; file.read_exact(&mut prefix)?;\n                require(&prefix[8..] == scope.as_array(), \"stored owner scope\")?;\n                if &prefix[..8] == MAGIC { 1 }\n                else if &prefix[..8] == MAGIC_V2 { 2 }\n                else { return Err(Error::Invalid(\"store header version\")); }\n            }\n        };\n        let (magic, max_attempts, objective): (&[u8], usize, &[u8]) = if version == 1 {\n            (MAGIC, MAX_ATTEMPTS, b\"hepta.terminal-attempt-facts.v1\")\n        } else {\n            (MAGIC_V2, MAX_ATTEMPTS_V2, b\"hepta.terminal-attempt-facts.v2\")\n        };\n        let witness = FileAnchorWitnessStore::open(witness_file, JournalScope {\n            scope_digest: scope, objective_digest: Digest32::of_bytes(objective),\n        }, Generation::new(1).map_err(|_| Error::Invalid(\"store epoch\"))?, max_attempts * 2)?;\n        let mut header = magic.to_vec();"
+    },
+    {
+      "before": "require(records.len() < MAX_ATTEMPTS * 2, \"record cap\")?;",
+      "after": "require(records.len() < max_attempts * 2, \"record cap\")?;"
+    },
+    {
+      "before": "writable: fresh, length })",
+      "after": "writable: fresh, length, max_attempts })"
+    },
+    {
+      "before": "self.records.len() + 2 <= MAX_ATTEMPTS * 2",
+      "after": "self.records.len() + 2 <= self.max_attempts * 2"
+    },
+    {
+      "before": "self.records.len() < MAX_ATTEMPTS * 2",
+      "after": "self.records.len() < self.max_attempts * 2"
+    }
+  ],
+  "all_original_six_tests_unchanged": true,
+  "executed": false,
+  "compiled": false
+}

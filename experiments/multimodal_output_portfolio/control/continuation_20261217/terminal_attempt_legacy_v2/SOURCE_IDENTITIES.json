@@ -1,0 +1,236 @@
+{
+  "schema": "hepta.terminal-attempt.legacy-migration.sources.v2",
+  "base_commit": "aeea160d0d9070dc733fea2496d15cb8d928bbb7",
+  "depends_on_capacity_v2": [
+    {
+      "filename": "shared_terminal_attempt_store.rs",
+      "key": "settlement_capacity_v2_store",
+      "blob": "7c76555312dbb385faa2c30f741b1be30088b5ed",
+      "bytes": 11367,
+      "sha256": "0c5d1bf14d434b77b7f0ec33051d7cfc580feeafc8ea01991b1a3c3fb980dcba",
+      "lines": 210
+    },
+    {
+      "filename": "shared_terminal_attempt_store_tests.rs",
+      "key": "settlement_capacity_v2_tests",
+      "blob": "e7044abe1fb94e311f137b1df6d59b67791c2bf2",
+      "bytes": 7466,
+      "sha256": "c3bd6d596ac3887b87847a39eb7d891f94fe803b4f7d107ea853dc7015a4797f",
+      "lines": 153
+    },
+    {
+      "filename": "CONTRACT_ZH.md",
+      "key": "settlement_capacity_v2_contract",
+      "blob": "d68e0466c436bd2b93c41b78b1067d0d696ec7d0",
+      "bytes": 2869,
+      "sha256": "08ddd25a5e398e1b55aa79ed05ec061928664f2ec3f19db34fc3ebda0c1c19ae",
+      "lines": 30
+    }
+  ],
+  "files": [
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_attempt_settlement.rs",
+      "blob": "fa334c581f6eee31029730431c3f8779beaa225b",
+      "bytes": 9751,
+      "sha256": "82b5e241c2896aefa5b30564a503ce7cf24855815509375fc31f0f056c678d5a",
+      "lines": 161,
+      "base_blob": "da33795cbe2dd1eae681d613cb405a7ef94348c2"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+      "blob": "8c1093de17d5250b44a506263ad37daf548d21a8",
+      "bytes": 20356,
+      "sha256": "58613cec99ed1dcefe2bd02f9071414992a3e680c1059dc7f6f381ae8c802d6c",
+      "lines": 515,
+      "base_blob": "41a688bbab92fb28bab9c71f709df2e0b2ac1ae1"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_observed.rs",
+      "blob": "6a2e9d8c9afe6b49b981512e58fa827858342229",
+      "bytes": 5259,
+      "sha256": "5c084b5a93afc3e3e1e1aab96429d2ebac500690fe9f6e8dacef7e6dad34edfa",
+      "lines": 114,
+      "base_blob": "95c5bdc2a390c7d9ce28b973b4dcb048bec196d1"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_process_memory.rs",
+      "blob": "cd8d4954675d590e2a2e6069944e0a376560d498",
+      "bytes": 12852,
+      "sha256": "925fd6f79069b41a1fbe6d914ab71a9e024e01a903a198c7f4529b95eab33528",
+      "lines": 288,
+      "base_blob": "5664d0030a9f47f1bd6424c69b3d90e691a8f31c"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs",
+      "blob": "de0e769bd23663930b5dabdeca680498230a99d4",
+      "bytes": 17082,
+      "sha256": "fd1a552bf4de1dabd1d10afc88c14c1ca4009730cfca20e4f7a0a3e73c94fc69",
+      "lines": 380,
+      "base_blob": "3c040a0c36b9eccf9fcd3d5c03c685e6d1f11c71"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "blob": "38da466e8a21160b5b97b46433a6c100b1b98207",
+      "bytes": 17423,
+      "sha256": "ab8fe0036e76bd06a2b32ea82bd941be4cc94841265486c1f28e6f65892ade68",
+      "lines": 333,
+      "base_blob": "ecb24b82baa38bc5c638cb5d3ec5e0267e4a5be9"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_attempt_bootstrap.rs",
+      "blob": "dbad1f98b54efdd9eaf5537665c4b78b83cc07d1",
+      "bytes": 3694,
+      "sha256": "3411699f98db7eea4daa5fa9edcf1a3c801111ead1588d3235f3bad7dbbba323",
+      "lines": 64,
+      "base_blob": "31967d0731ebdd3b5f0f7a4b218e0758d00d0ff9"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_legacy_settlement.rs",
+      "blob": "efe27c871d0302a8126f454f0fb8fdd1e08dbae6",
+      "bytes": 10229,
+      "sha256": "b8eede6b9789713754ddcc1150e4de1013b21e26e81d0e7a590bdf602809f585",
+      "lines": 173,
+      "base_blob": null
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs",
+      "blob": "22af0fb6680f111e96a8bf503263d7f69644f9fe",
+      "bytes": 11930,
+      "sha256": "5d6c92bcee0cd49dc9131b78cad8d59a4e68c6c7671648369cf04d07e62b3539",
+      "lines": 303,
+      "base_blob": "7b9edf0705822b31f7d0ea2c94c12b4c11d1f803"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs",
+      "blob": "4daae3ff2ce286a6d050d6d450d2583c05423944",
+      "bytes": 21835,
+      "sha256": "47b5eed2a060acf0057c77e63d449401e13a0cd1f11cb03b34e8d748dedf3859",
+      "lines": 554,
+      "base_blob": "b6d3375645146750b6341b1bd1cc4c98f2258804"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_observed_tests.rs",
+      "blob": "0f586651e84b209916a75b7c7dce39115e6e5c7e",
+      "bytes": 7079,
+      "sha256": "cc09c470690858f6dbeb46c380ae5c1f5a4d23ffba9e59edb23684e93870e3cb",
+      "lines": 118,
+      "base_blob": "06799df0701e08491052e1d3a96b575f9accd542"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_process_memory_tests.rs",
+      "blob": "1a75f5cdd0f3c808d73f482af57eeae7b549d005",
+      "bytes": 6750,
+      "sha256": "7eea9c3015b7771a8324571eb668bde1ed9b2c49ee7153ce0f15c10ee29da056",
+      "lines": 110,
+      "base_blob": "c34c574c7edab36689f114dfe02caa67a19f6306"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_table_update_tests.rs",
+      "blob": "1caa92007b173fd97a1d5cbd124ca0424e252bcf",
+      "bytes": 10171,
+      "sha256": "20b1f5f7304e619fdb526093c84c009232d2d20a489a0a9cb4775e18cd2c1bf8",
+      "lines": 162,
+      "base_blob": "8ec2a40075aa33f01d9d97c14922fcf984d38d1a"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_legacy_attempt_tests.rs",
+      "blob": "54b00f9a2765abb04c3eb8783553a011346b8110",
+      "bytes": 3766,
+      "sha256": "0f35e4c5c0e5855a0922327dce55fb381f66c1bc20affe23bccd81665173eeeb",
+      "lines": 60,
+      "base_blob": null
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_attempt_native_tests.rs",
+      "blob": "647a8aa2c271b51b66a2465d7558ccffb57db13c",
+      "bytes": 7957,
+      "sha256": "ea3c75ac8fe6f423f79085f7d2e4070816cc15cab4fe1f679d3c366c4e086c45",
+      "lines": 130,
+      "base_blob": "f2b2d0ac398fb6f547eacca4a476eeb4b1e78a40"
+    }
+  ],
+  "bytes": 166134,
+  "preimages_checked": [
+    {
+      "name": "shared_terminal_attempt_settlement.rs",
+      "blob": "da33795cbe2dd1eae681d613cb405a7ef94348c2",
+      "exact": true
+    },
+    {
+      "name": "shared_terminal_runtime.rs",
+      "blob": "41a688bbab92fb28bab9c71f709df2e0b2ac1ae1",
+      "exact": true
+    },
+    {
+      "name": "shared_terminal_runtime_observed.rs",
+      "blob": "95c5bdc2a390c7d9ce28b973b4dcb048bec196d1",
+      "exact": true
+    },
+    {
+      "name": "shared_terminal_process_memory.rs",
+      "blob": "5664d0030a9f47f1bd6424c69b3d90e691a8f31c",
+      "exact": true
+    },
+    {
+      "name": "shared_terminal_runtime_protocol.rs",
+      "blob": "3c040a0c36b9eccf9fcd3d5c03c685e6d1f11c71",
+      "exact": true
+    },
+    {
+      "name": "lib.rs",
+      "blob": "ecb24b82baa38bc5c638cb5d3ec5e0267e4a5be9",
+      "exact": true
+    },
+    {
+      "name": "shared_terminal_attempt_bootstrap.rs",
+      "blob": "31967d0731ebdd3b5f0f7a4b218e0758d00d0ff9",
+      "exact": true
+    },
+    {
+      "name": "shared_terminal_legacy_settlement.rs",
+      "new_path_confirmed404": true
+    },
+    {
+      "name": "shared_terminal_runtime_test_support.rs",
+      "blob": "7b9edf0705822b31f7d0ea2c94c12b4c11d1f803",
+      "exact": true
+    },
+    {
+      "name": "shared_terminal_runtime_training_tests.rs",
+      "blob": "b6d3375645146750b6341b1bd1cc4c98f2258804",
+      "exact": true
+    },
+    {
+      "name": "shared_terminal_runtime_observed_tests.rs",
+      "blob": "06799df0701e08491052e1d3a96b575f9accd542",
+      "exact": true
+    },
+    {
+      "name": "shared_terminal_runtime_process_memory_tests.rs",
+      "blob": "c34c574c7edab36689f114dfe02caa67a19f6306",
+      "exact": true
+    },
+    {
+      "name": "shared_terminal_table_update_tests.rs",
+      "blob": "8ec2a40075aa33f01d9d97c14922fcf984d38d1a",
+      "exact": true
+    },
+    {
+      "name": "shared_terminal_legacy_attempt_tests.rs",
+      "new_path_confirmed404": true
+    },
+    {
+      "name": "shared_terminal_attempt_native_tests.rs",
+      "blob": "f2b2d0ac398fb6f547eacca4a476eeb4b1e78a40",
+      "exact": true
+    }
+  ],
+  "all_git_readbacks_equal": true,
+  "all_reverse_replacements_equal": true,
+  "compiled": false,
+  "tested": false,
+  "all_attached_runtime_public_training_operations_require_explicit_id": true,
+  "all_external_repository_callers_migrated": false,
+  "complete_cost_accounting": false,
+  "recovery_remains_read_only": true
+}
