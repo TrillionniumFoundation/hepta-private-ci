@@ -1,0 +1,139 @@
+{
+  "schema": "hcsn-bounded-clock-exact-inequality-v1",
+  "status": "pass",
+  "sources": {
+    "bounded_clock_protocol_v1.json": "ab148cad7d430636e0af8f370c4e15c988bf796814b2831801d389780b9223b0",
+    "liquidity_field_table_v1.json": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8",
+    "chebyshev_structure_v1.json": "52168826320c668f4a6af0753228774a4dd96363ced62874de6331125c3093b9",
+    "chebyshev_risk_shape_v1.json": "af50e3afdf72835df4f3f6650c6aa7f35aa40520bf8e2502a71a6d14caf56224",
+    "bounded_clock.py": "e3a021a15716d88179da1687f0c0e9c0c4bfa04bc29ed40b08a696b055fed833",
+    "bounded_clock_invariance_certificate.py": "ef3d9f81b0698167c8b175cbb6344d5abd97adf9263c28c6a75ed3c4534d62be"
+  },
+  "checks": {
+    "raw_left_boundary_strictly_outward": true,
+    "positive_clock_in_open_interval": true,
+    "clock_equals_one_at_zero": true,
+    "raw_counterexample_adaptation_rate_zero": true,
+    "boundary_transport_zero_at_counterexample": true,
+    "bounded_coordinate_derivative_for_declared_initials": true,
+    "initial_recovery_within_comparison_interval": true,
+    "liquidity_strictly_inside_table_axis": true
+  },
+  "raw_counterexample": {
+    "x": {
+      "numerator": "-1",
+      "denominator": "1",
+      "approximate_display_only": -1.0
+    },
+    "h": {
+      "numerator": "0",
+      "denominator": "1",
+      "approximate_display_only": 0.0
+    },
+    "z": {
+      "numerator": "-2",
+      "denominator": "1",
+      "approximate_display_only": -2.0
+    },
+    "input": {
+      "numerator": "0",
+      "denominator": "1",
+      "approximate_display_only": 0.0
+    },
+    "rho_upper": {
+      "numerator": "17966300627634637552619445918217",
+      "denominator": "20282409603651670423947251286016",
+      "approximate_display_only": 0.8858070110367933
+    },
+    "exp_minus_one_strict_upper": {
+      "numerator": "3",
+      "denominator": "8",
+      "approximate_display_only": 0.375
+    },
+    "risk_strict_lower": {
+      "numerator": "108360374946309450733719672533477",
+      "denominator": "162259276829213363391578010288128",
+      "approximate_display_only": 0.6678223708612026
+    },
+    "xdot_strict_upper": {
+      "numerator": "-5822666513439225976911496392194774351095323911",
+      "denominator": "182687704666362864775460604089535377456991567872",
+      "approximate_display_only": -0.031872240795148145
+    },
+    "exp_lemma": "exp(1) > sum_{k=0}^3 1/k! = 8/3; hence exp(-1)<3/8",
+    "all_admitted_amplitudes": true,
+    "scope": "Exact approximate field, isolated cell. By continuity, nearby interior initial states also leave the raw interval."
+  },
+  "clock_bounds": {
+    "low": {
+      "numerator": "-1",
+      "denominator": "1",
+      "approximate_display_only": -1.0
+    },
+    "high": {
+      "numerator": "5404319552844595",
+      "denominator": "18014398509481984",
+      "approximate_display_only": 0.3
+    },
+    "q_max": {
+      "numerator": "548436355682741158896046449843241",
+      "denominator": "389422264390112057728268417105920",
+      "approximate_display_only": 1.4083333333333334
+    },
+    "coordinate_factor": {
+      "numerator": "23418718062326579",
+      "denominator": "5404319552844595",
+      "approximate_display_only": 4.333333333333333
+    },
+    "recovery_abs_max": {
+      "numerator": "1823957849085051",
+      "denominator": "1125899906842624",
+      "approximate_display_only": 1.62
+    },
+    "adaptation_abs_max": {
+      "numerator": "2",
+      "denominator": "1",
+      "approximate_display_only": 2.0
+    },
+    "boundary_abs_max": {
+      "numerator": "700354117778152733189197887613",
+      "denominator": "162259276829213363391578010288128",
+      "approximate_display_only": 0.004316265494732318
+    },
+    "boundary_z_abs_max": {
+      "numerator": "99151876666871759475510831518641471716150615",
+      "denominator": "23384026197294467460446391462771042436480237568",
+      "approximate_display_only": 0.004240154190314055
+    },
+    "coupled_input_abs_max": {
+      "numerator": "700354117778152733189197887613",
+      "denominator": "324518553658426733538555461632",
+      "approximate_display_only": 2.158132747366159
+    },
+    "raw_zdot_abs_max": {
+      "numerator": "5404319552844595",
+      "denominator": "1125899906842624",
+      "approximate_display_only": 4.8
+    },
+    "raw_adot_abs_max": {
+      "numerator": "2229990229307535880114853693384831",
+      "denominator": "332306998946228975143480792711168",
+      "approximate_display_only": 6.710632747366159
+    },
+    "xi_dot_abs_max": {
+      "numerator": "4784764687948000842954479827642163803914082353812578006478231589067100671446200531403874289297",
+      "denominator": "164043804358726037372111957873635471843345515395910861546079776158292798195017582224741498880",
+      "approximate_display_only": 29.167603779078554
+    }
+  },
+  "invariance_argument": "C1 bounded state-dependent RHS on finite xi strips; q>=0 comparison bounds h,z; |xi_dot| bounded independently of xi. No finite-time xi blowup, hence open-margin invariance in exact arithmetic.",
+  "finite_precision_chart": "Conditional only: if finite computed s is in [0,1] and each basic operation is correctly rounded without overflow, fl(fl((1-s)*L)+fl(s*U)) is in [L,U]. This is not a trajectory error bound or an interior/gradient guarantee.",
+  "not_claimed": [
+    "unchanged raw dynamics are invariant",
+    "continuous-clock network retains raw coupled orbits",
+    "true financial field uniform approximation",
+    "floating-point solution refinement",
+    "whole-network stability",
+    "learning or hardware advantage"
+  ]
+}

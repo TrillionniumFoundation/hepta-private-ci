@@ -1,0 +1,212 @@
+{
+  "schema": "hcsn-zero-contact-observation-v1",
+  "passed": true,
+  "protocol_sha256": "5dccb70b6293ed487df047ad1ea960f4656b534b1246825cea04d0bb15ba6c10",
+  "source_sha256": {
+    "model.py": "db80f5c1d2b515589883f6fe004b47b8f324df7f354b12989de97c845fc71ec0",
+    "proof.py": "214c11039e69fb7a869be60303a6dbe0ec4304bba98c79a5377160700dc03cec",
+    "validate.py": "f8a9a5c1a639f3b5cd90901fba782438110aad003217582a9dbfbf4b256deb4f",
+    "../oscillator/model.py": "5f995685cdf371fdf3f8e420e95a31bf7bc1d0c2a21b39b4b114cbb5d13ecdcb",
+    "../oscillator/protocol.json": "ca4a99dcb30590fe3146712176791389f3aa37ca4c836df9fde2f67d4f70f22f",
+    "../oscillator/centre_coefficients.json": "af42724632a28a62a5779be2692c91d00a95b575c973dc06d92a9e28022645a9",
+    "../oscillator/proof.py": "10a5f8436e4507b2fb58d11b044621745334906a5fdc87a0b5d308714796cb2f",
+    "../oscillator/proof.json": "b7186eb8be8da94d600d8608feab557cdbf7426921c62044a4a3daa11c986ffa",
+    "../oscillator/build_cache.py": "5aa21811052f13ffc3e42535d471331ace3052b138ae55faf418c394531091bf",
+    "../oscillator/validate.py": "4250b2f3f51f33c37166b817f6f00a94ed1561b5f672a22faf6c9cfa8984c2ba",
+    "../oscillator/test_model.py": "2eea704c7755c9e5cb4205b822fcd9cf262a89ba022af14b667a20d50fee9001",
+    "../liquidity_field.py": "807a07ecba6341ea4f05884ead447e5e44b7fa2ce6f5d3aa3c1ec502f3c7e903",
+    "../liquidity_field_table_v1.json": "917aa1e199f80caffe3a8039bcae8d7791b56b7eaead58e237951b1e9923fcd8"
+  },
+  "source_unchanged": true,
+  "coordinate": "x=log(V/Vb); x=0 iff V=Vb",
+  "boundary_constant": -4.363575140968922e-19,
+  "duration": 400.0,
+  "solver_success": true,
+  "solver_message": "The solver successfully reached the end of the integration interval.",
+  "finished_frozen_horizon": true,
+  "sample_count": 4001,
+  "sampled_x_min": -0.9043666202520949,
+  "sampled_x_max": 0.2044864300477475,
+  "sampled_h_min": 0.0,
+  "sampled_h_max": 0.43782114010928547,
+  "sampled_q_min": 0.3834826629763481,
+  "sampled_q_max": 1.4083331473993732,
+  "guard_active_sample_fraction": 0.5818545363659086,
+  "guard_abs_max": 0.18167052597240124,
+  "sampled_inside_display_bounds_and_clock_floor": true,
+  "final_state": [
+    0.19902357559434766,
+    0.23620923601628577
+  ],
+  "final_velocity": [
+    -0.0013085042051714112,
+    -0.0024296078430932288
+  ],
+  "events": [
+    {
+      "time": 0.09174507889761851,
+      "state": [
+        -1.1180834903756764e-18,
+        0.0005155901782849486
+      ],
+      "x_velocity": -0.2051128158726851,
+      "direction": -1,
+      "side_transition": "down_to_default_side"
+    },
+    {
+      "time": 32.742678592935015,
+      "state": [
+        2.2367090818375956e-16,
+        0.4351963307208254
+      ],
+      "x_velocity": 0.22956792466985537,
+      "direction": 1,
+      "side_transition": "up_to_recovery_side"
+    },
+    {
+      "time": 121.4953590142754,
+      "state": [
+        9.456953449504812e-17,
+        0.1721326841274272
+      ],
+      "x_velocity": -0.03349572192354276,
+      "direction": -1,
+      "side_transition": "down_to_default_side"
+    },
+    {
+      "time": 137.72670856922943,
+      "state": [
+        1.3550358751723834e-15,
+        0.4265146382484429
+      ],
+      "x_velocity": 0.22088623219747294,
+      "direction": 1,
+      "side_transition": "up_to_recovery_side"
+    },
+    {
+      "time": 224.5651553489798,
+      "state": [
+        -4.3450757315072197e-16,
+        0.17213268412741264
+      ],
+      "x_velocity": -0.0334957219235578,
+      "direction": -1,
+      "side_transition": "down_to_default_side"
+    },
+    {
+      "time": 240.796504903773,
+      "state": [
+        3.991381877788136e-15,
+        0.4265146382484461
+      ],
+      "x_velocity": 0.2208862321974764,
+      "direction": 1,
+      "side_transition": "up_to_recovery_side"
+    },
+    {
+      "time": 327.63495168427477,
+      "state": [
+        -6.060148043107727e-16,
+        0.17213268412740018
+      ],
+      "x_velocity": -0.03349572192357031,
+      "direction": -1,
+      "side_transition": "down_to_default_side"
+    },
+    {
+      "time": 343.86630123938335,
+      "state": [
+        -3.138873709562784e-15,
+        0.4265146382484485
+      ],
+      "x_velocity": 0.2208862321974782,
+      "direction": 1,
+      "side_transition": "up_to_recovery_side"
+    }
+  ],
+  "upward_count": 4,
+  "downward_count": 4,
+  "upward_times": [
+    32.742678592935015,
+    137.72670856922943,
+    240.796504903773,
+    343.86630123938335
+  ],
+  "downward_times": [
+    0.09174507889761851,
+    121.4953590142754,
+    224.5651553489798,
+    327.63495168427477
+  ],
+  "upward_return_intervals": [
+    104.98402997629441,
+    103.06979633454358,
+    103.06979633561033
+  ],
+  "downward_return_intervals": [
+    121.40361393537778,
+    103.0697963347044,
+    103.06979633529497
+  ],
+  "minimum_abs_detected_crossing_velocity": 0.03349572192354276,
+  "local_equilibrium_consistency": {
+    "equilibrium": [
+      0.0,
+      0.20562840605097005
+    ],
+    "field": [
+      0.0,
+      0.0
+    ],
+    "jacobian": [
+      [
+        0.5943715939490299,
+        1.0
+      ],
+      [
+        -0.0478311478184709,
+        -0.03
+      ]
+    ],
+    "trace_error": 1.1102230246251565e-16,
+    "determinant_error": 1.0408340855860843e-17,
+    "passed": true
+  },
+  "raw": {
+    "filename": "raw_trajectory.json.gz",
+    "compression": "gzip level6 mtime0",
+    "compressed_bytes": 197977,
+    "uncompressed_bytes": 488079,
+    "compressed_sha256": "d73ce7436c030d63e54d2d1aa20dc4c5fa3eeb1a802d02edc7fa600af68cc652",
+    "uncompressed_sha256": "e27df614c4022f21d3430dba6c1959a4c93c2e5657768a1f36e1bba891a24c84"
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "device": "local CPU",
+    "solver_wall_seconds": 2.7807248739991337,
+    "solver_process_seconds": 2.779814282,
+    "total_wall_seconds": 2.872105833997921,
+    "solver_nfev": 109790,
+    "rhs_calls_including_event_and_final_diagnostics": 109799
+  },
+  "claims": {
+    "real_saved_field_periodic_orbit_exists": true,
+    "periodic_orbit_transversely_crosses_zero_contact": true,
+    "unique_cycle": false,
+    "stability_rate": false,
+    "network_or_biological_advantage": false,
+    "boundary_only_varying_message": false,
+    "training_or_hardware_advantage": false
+  },
+  "limits": [
+    "The theorem concerns the parent saved-cache coefficients interpreted as real constants, one autonomous cell, fixed gain/epsilon and admitted initial rectangle.",
+    "The contact branch is C1 but generally not C2; C1 suffices for the repeller and Poincare-Bendixson argument.",
+    "No unique cycle, global unique attractor, orbital-stability rate, or nondegenerate Hopf conclusion is supplied.",
+    "Numerical event counts and sampled extrema are not validated continuous-trajectory enclosures.",
+    "The boundary remains constant; the time-varying signal is logarithmic margin or a continuous channel, not a changing boundary-only message.",
+    "This neural continuation has no hard reset or absorbing financial liquidation and establishes no biological, coupled-network, task-training, hardware, or energy advantage.",
+    "The inherited finite-BP result is not rerun here and is not an event-time or long-horizon-gradient certificate."
+  ]
+}

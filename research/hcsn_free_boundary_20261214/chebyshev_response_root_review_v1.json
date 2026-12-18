@@ -1,0 +1,25 @@
+{
+  "schema": "hcsn-chebyshev-response-root-review-v1",
+  "reviewed_at_utc": "2026-12-14T08:31:54.946178+00:00",
+  "status": "accepted_for_exact_frozen_polynomial_scope",
+  "sources": {
+    "CHEBYSHEV_OPERATOR_CONTRACT_ZH.md": "1730bd51ae9fec9084981b0360143cc992130e037d2d28f3d721333106e6e2f8",
+    "chebyshev_structure_certificate.py": "c1e40f354517589393dd14e2e2a1e3eeaa799db5385cf5c135d9cfc51705aab2",
+    "chebyshev_structure_v1.json": "52168826320c668f4a6af0753228774a4dd96363ced62874de6331125c3093b9",
+    "CHEBYSHEV_STRUCTURE_RESULT_ZH.md": "a6ae93822aa561e74c3d11b2ae4d2906aadb4744ebf877579aa14d889465065f",
+    "normalized_boundary_bounds.py": "9854b9215207c9437878e5fc4c80cc6ca130fb10dd658362be553c8d6afe4eb1",
+    "normalized_boundary_bounds_v1.json": "4f0e26e0c00d50bfafd84106c7899cd695fff643ccd6ca66df8dba56ec73cd45",
+    "NORMALIZED_BOUNDARY_RESPONSE_ZH.md": "ad26e8a98acf16936a7ea588ece4466f992c323fb96916415143223b8d9dd62a"
+  },
+  "scientific_scripts_rerun": false,
+  "review": [
+    "Read both complete Fraction certificate implementations and normalized-response derivation.",
+    "Actual t interval lies inside [-1,1]; state normalization has positive x upper bound equal to scale. Bernstein mean bounds and absolute Chebyshev perturbations enclose the full rectangle.",
+    "The derivative bound uses |T_j prime|<=j^2 and |T_j double-prime|<=j^2(j^2-1)/3; center identities and width scaling are correct.",
+    "rho_ell negativity follows from the stored exact upper endpoint, although not a named boolean in the first five-check certificate.",
+    "M removable extension, fixed-e coordinate restoration, coupling rescaling and zero-amplitude semantic distinction are explicit.",
+    "The all-real-z response inequality is a theorem for the exact polynomial; the separately qualified runtime profile only admits |z|<=2.",
+    "Uniform approximation to the true financial branch, float runtime error, parameter derivatives of that true branch and network quality are not implied."
+  ],
+  "blocking_findings": []
+}
