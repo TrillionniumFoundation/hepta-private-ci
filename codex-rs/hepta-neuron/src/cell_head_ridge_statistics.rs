@@ -19,8 +19,12 @@ use self::core::StatisticsObjective;
 #[path = "cell_head_action_only_statistics.rs"]
 mod action_only;
 pub use action_only::CELL_HEAD_ACTION_ONLY_CERTIFICATE_PROFILE_V1;
+pub use action_only::CELL_HEAD_ACTION_ONLY_SOURCE_SET_PROFILE_V1;
 pub use action_only::CELL_HEAD_ACTION_ONLY_STATISTICS_PROFILE_V1;
 pub use action_only::CellHeadActionOnlyCertificateV1;
+pub use action_only::CellHeadActionOnlySourceSetFitReceiptV1;
+pub use action_only::CellHeadActionOnlySourceSetFitV1;
+pub use action_only::CellHeadActionOnlySourceSetV1;
 pub use action_only::CellHeadActionOnlyStatisticsFitReceiptV1;
 pub use action_only::CellHeadActionOnlyStatisticsFitV1;
 pub use action_only::CellHeadActionOnlyStatisticsV1;

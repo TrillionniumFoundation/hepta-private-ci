@@ -197,13 +197,7 @@ fn dense_update_rejects_other_context_in_training_and_retention() -> TestResult 
             _ => unreachable!(),
         };
         runtime.generation = source.generation();
-        // This fixture explicitly selects an opaque composite profile. The
-        // production runtime constructor still uses its original Encoder digest.
-        let mut owner = SharedEncoderOwnerV1::new(
-            canonical_shared_encoder_space_digest_v1(&runtime)?,
-            runtime.generation,
-            IdentityEncoder,
-        )?;
+        let mut owner = SharedEncoderOwnerV1::from_runtime_config(&runtime, IdentityEncoder)?;
         let request = SharedEncoderRequestV1 {
             request_id: id("different-context-same-values"),
             generation: runtime.generation,
@@ -278,13 +272,8 @@ fn dense_update_uses_real_owner_trait_and_cold_candidate_without_changing_parent
     assert_ne!(loaded.head().head_digest(), f.parent.head().head_digest());
     let mut restored_runtime = f.definition.runtime.clone();
     restored_runtime.generation = loaded.head().generation();
-    // Reconstruct this fixture's declared composite profile, not a production
-    // authentication of the runtime declarations or the IdentityEncoder.
-    let mut restored_encoder = SharedEncoderOwnerV1::new(
-        canonical_shared_encoder_space_digest_v1(&restored_runtime)?,
-        restored_runtime.generation,
-        IdentityEncoder,
-    )?;
+    let mut restored_encoder =
+        SharedEncoderOwnerV1::from_runtime_config(&restored_runtime, IdentityEncoder)?;
     for row in &f.data.retention {
         let output = loaded.head().evaluate(&row.candidate_features)?;
         let restored_features = restored_encoder.encode_for_cells(

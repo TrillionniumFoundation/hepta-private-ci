@@ -14,6 +14,9 @@ mod certificate;
 #[path = "cell_head_action_only_subtraction_tests.rs"]
 mod subtraction;
 
+#[path = "cell_head_action_only_source_set_tests.rs"]
+mod source_set;
+
 struct Projection;
 impl SharedEncoderDriver for Projection {
     fn encode(
