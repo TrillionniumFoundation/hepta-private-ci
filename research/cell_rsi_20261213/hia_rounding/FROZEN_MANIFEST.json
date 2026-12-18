@@ -1,0 +1,88 @@
+{
+  "schema": "hepta.cell.q24-rounded-frozen-package.v1",
+  "stage": "PRE_NATIVE_QUALIFICATION_RECONSTRUCTED",
+  "requires_parent_pushed_freeze_before_run": true,
+  "source_reconstruction_and_static_checks_only": true,
+  "prior_package_raw_native_evidence_lost": true,
+  "files": {
+    "DRIVER_CHANGE.patch": {
+      "bytes": 8248,
+      "sha256": "d1b7cc70e27ef7c533bb3aaa8607d81ae3c0171bd5408d5ed4dc7cfec0a2f343"
+    },
+    "ENVIRONMENT_LOSS.json": {
+      "bytes": 2069,
+      "sha256": "b79b288f548682abf09bbb73fd043ed421759469011693323ff51dd0f2f42f75"
+    },
+    "HIA_PRIMITIVE_FOLLOWUP.md": {
+      "bytes": 8487,
+      "sha256": "76def8ac2d0be4e50d3d361930e3b52cb82ce28c0d8ee9644303d5fd5c4ee53f"
+    },
+    "PROTOCOL.json": {
+      "bytes": 3076,
+      "sha256": "6f220bb1dbb36d0b5ccb7a442b14545c1039f935476316861a762d901f068a98"
+    },
+    "README.md": {
+      "bytes": 7145,
+      "sha256": "c6917d58b95a1a998ebbf6b06d159286bc6a4b30fa704af744b40097b2753bac"
+    },
+    "SOURCE_CHANGE.patch": {
+      "bytes": 861,
+      "sha256": "31d37396ead9ec812d01805905e0555e4f4f6c391233b653bb1f680f19309989"
+    },
+    "SOURCE_PINS.json": {
+      "bytes": 3854,
+      "sha256": "945937135a58b14bb0dbb4f622ce1c38864d4f3321366d7883b7ad61e4174fe3"
+    },
+    "STATIC_CHECKS.json": {
+      "bytes": 1524,
+      "sha256": "211622d7c2593228528246594c202d0a920c53ad0af26e002d3fe07e54a5476e"
+    },
+    "analyze.py": {
+      "bytes": 3926,
+      "sha256": "6bc012b9fe44afbb0adecd0043d6337a1ae055ade121b69872904b17b80a0d07"
+    },
+    "baseline.hepta": {
+      "bytes": 13933,
+      "sha256": "22d9961785d2065f71bf177cca455c5e94c180e68ecdfa92922a414178c3fd98"
+    },
+    "candidate.hepta": {
+      "bytes": 13991,
+      "sha256": "abd9df8f10d3275a89fa25721cedddc40f1779901bd7398a73bd1129e85cbab1"
+    },
+    "clock_loop.c": {
+      "bytes": 1454,
+      "sha256": "bbc82df478a38183aa4d3fb9308e0b443cd478f976098bf0b7e42d4f2e123077"
+    },
+    "generate_candidate.py": {
+      "bytes": 1665,
+      "sha256": "90d119eaa103995396bcceba195a361c372e49a4b1ffe7f7c0ae0282e6558127"
+    },
+    "investigate.py": {
+      "bytes": 14886,
+      "sha256": "82989ac798bd6b0f48ff76db49771c06819a03f6da7a0e66d99795d6931cf76d"
+    }
+  },
+  "root_eof_normalization": {
+    "received_manifest_sha256": "38825f3af4c0efd057e47963f7585d2a4beda1d8eed9d59980e7dcedf82903c4",
+    "files": [
+      {
+        "path": "HIA_PRIMITIVE_FOLLOWUP.md",
+        "received_sha256": "ed49898a0addce341938c21cc7ed0ec33fb253e466baa8da9ef732ba62711fc5",
+        "published_sha256": "76def8ac2d0be4e50d3d361930e3b52cb82ce28c0d8ee9644303d5fd5c4ee53f",
+        "change": "remove one blank EOF line only"
+      },
+      {
+        "path": "README.md",
+        "received_sha256": "e350e12a2bf9ff33ef94e5911de5be99a894f8acc3d8bdc6e2cbe8ca19c54287",
+        "published_sha256": "c6917d58b95a1a998ebbf6b06d159286bc6a4b30fa704af744b40097b2753bac",
+        "change": "remove one blank EOF line only"
+      },
+      {
+        "path": "generate_candidate.py",
+        "received_sha256": "1ccf9a6fce63e4e64feaee58d0cf6c8098f854e4e6f8d3e29c93d5935cc3a2b9",
+        "published_sha256": "90d119eaa103995396bcceba195a361c372e49a4b1ffe7f7c0ae0282e6558127",
+        "change": "remove one blank EOF line only"
+      }
+    ]
+  }
+}

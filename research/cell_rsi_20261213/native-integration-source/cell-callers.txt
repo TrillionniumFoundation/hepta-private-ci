@@ -1,0 +1,67 @@
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_batch_cost_recovery_tests.rs:189:        let inferred = checked(recover_cell_inference(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference.rs:60:/// not measure the host admission wait. Use [`infer_cell_with_clock`] when that
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference.rs:62:pub fn infer_cell(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference.rs:91:pub fn infer_cell_with_clock(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference.rs:162:pub fn recover_cell_inference(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_clock_journal_tests.rs:5:use crate::cell_inference::infer_cell_with_clock;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_clock_journal_tests.rs:45:        let result = infer_cell_with_clock(prepared, &mut journal, &mut control, || {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_clock_journal_tests.rs:71:            recover_cell_inference(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_clock_journal_tests.rs:180:        let result = infer_cell_with_clock(prepared, &mut journal, &mut control, || {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_clock_journal_tests.rs:221:        let inferred = checked(recover_cell_inference(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_clock_journal_tests.rs:289:        infer_cell_with_clock(prepared, &mut journal, &mut control, || 11),
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_clock_journal_tests.rs:295:        recover_cell_inference(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_tests.rs:35:            matches!(infer_cell(first, &mut owner, &mut control, /*now_micros*/11), Err(CellExecutionError::Backend(actual)) if actual == error)
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_tests.rs:38:            infer_cell(duplicate, &mut owner, &mut control, /*now_micros*/ 12),
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_tests.rs:68:    drop(checked(infer_cell(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_tests.rs:78:        recover_cell_inference(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_tests.rs:89:    let inferred = checked(recover_cell_inference(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_tests.rs:128:    drop(checked(infer_cell(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_tests.rs:134:    let inferred = checked(recover_cell_inference(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_tests.rs:184:        drop(checked(infer_cell(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_tests.rs:214:            recover_cell_inference(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_tests.rs:269:        infer_cell(prepared, &mut owner, &mut control, /*now_micros*/ 15),
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_tests.rs:286:    let inferred = checked(infer_cell(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_tests.rs:297:        recover_cell_inference(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_tests.rs:308:    let recovered = checked(recover_cell_inference(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_tests.rs:322:    let recovered = checked(recover_cell_inference(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_tests.rs:408:    let inferred = checked(infer_cell_with_clock(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_tests.rs:463:        infer_cell_with_clock(prepared, &mut owner, &mut control, || {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_tests.rs:475:    let recovered = checked(recover_cell_inference(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_tests.rs:524:            infer_cell_with_clock(prepared, &mut owner, &mut control, || {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_journal_history_capacity_tests.rs:109:        let inferred = checked(infer_cell(prepared, &mut journal, &mut WideModel, now + 1));
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_journal_tests.rs:180:        drop(checked(infer_cell(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_journal_tests.rs:190:        let inferred = checked(recover_cell_inference(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_journal_tests.rs:431:        infer_cell(stale, &mut journal, &mut model, /*now_micros*/ 11),
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_journal_tests.rs:489:    drop(checked(infer_cell(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_journal_tests.rs:509:    let inferred = checked(recover_cell_inference(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_journal_tests.rs:565:        infer_cell(prepared, &mut journal, &mut control, /*now_micros*/ 11),
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_journal_tests.rs:572:        recover_cell_inference(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_journal_tests.rs:603:        infer_cell(prepared, &mut journal, &mut control, /*now_micros*/ 11),
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_journal_tests.rs:705:            recover_cell_inference(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_preflight_tests.rs:66:        .and_then(|prepared| infer_cell(prepared, &mut owner, &mut model, /*now_micros*/ 21))
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_preflight_tests.rs:144:        .and_then(|prepared| infer_cell(prepared, &mut owner, &mut model, /*now_micros*/ 21))
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_preflight_tests.rs:200:    drop(checked(infer_cell_with_clock(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_preflight_tests.rs:211:    let recovered = checked(recover_cell_inference(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_queue_cost_journal_tests.rs:137:        let inferred = checked(recover_cell_inference(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_queue_cost_journal_tests.rs:259:                    recover_cell_inference(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_representation_journal_tests.rs:16:    let mut inferred = checked(infer_cell(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_test_support.rs:233:    let inferred = checked(infer_cell(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_tests.rs:131:    let first = checked(infer_cell(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_tests.rs:151:        infer_cell(competitor, &mut owner, &mut model, /*now_micros*/ 14),
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_tests.rs:167:        infer_cell(prepared, &mut owner, &mut model, /*now_micros*/ 16),
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_tests.rs:201:        infer_cell(prepared, &mut owner, &mut model, /*now_micros*/ 100),
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_tests.rs:217:    let inferred = checked(infer_cell(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_tests.rs:427:impl CellUpdatePortV1 for Learner {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_tests.rs:459:    let result = checked(propose_cell_update(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_tests.rs:471:        propose_cell_update(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_tests.rs:483:        propose_cell_update(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_tests.rs:587:            infer_cell(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_tests.rs:640:        infer_cell(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_update.rs:61:pub trait CellUpdatePortV1 {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_update.rs:68:pub fn propose_cell_update(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_update.rs:71:    learner: &mut impl CellUpdatePortV1,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/lib.rs:77:pub use cell_inference::infer_cell;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/lib.rs:78:pub use cell_inference::infer_cell_with_clock;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/lib.rs:79:pub use cell_inference::recover_cell_inference;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/lib.rs:111:pub use cell_update::CellUpdatePortV1;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/lib.rs:113:pub use cell_update::propose_cell_update;

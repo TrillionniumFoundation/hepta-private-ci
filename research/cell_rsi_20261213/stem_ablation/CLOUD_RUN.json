@@ -1,0 +1,126 @@
+{
+  "schema": "hepta.cell.cloud-diagnostic-receipt.v1",
+  "source_freeze_commit": "cfc3613c71ad22729ae444e0860fa256edb8fb02",
+  "request_id": "cell-rsi-stem-0a0996-v2",
+  "provider": "kaggle",
+  "accelerator_requested": "cpu",
+  "execution_configuration": {
+    "network": "disabled",
+    "visibility": "private_notebook"
+  },
+  "state": "COLLECTED",
+  "kernel_id": 151985237,
+  "notebook_version": 1,
+  "identity_verified": true,
+  "provider_terminal_state": "COMPLETE",
+  "source_sha256": "f56a9695cad0b79f34194eb6bce6977ccaba835053b610f815a9be515c5c3d65",
+  "execution_wrapper_sha256": "750709083de5dff0b72ea5e5ac020ded7f28d8b8cab07ebaee97c1bb852a8f7e",
+  "protocol_sha256": "4255ee0464f6b2c9011253a0df7f316082c1a5778f0abcae1fe539bf518a9ba0",
+  "artifact": {
+    "name": "stem_ablation_results.json",
+    "bytes": 431918,
+    "sha256": "510dcd433c2baeaed7b6596fdc734fa81e9ae369cc0a081ae62c21aa0e446e2a"
+  },
+  "execution_manifest_sha256": "e2eb80f6bd8df26d40c946540a3cf512bfbb43ff57bab3cbd2419d663a3c1e57",
+  "events": [
+    {
+      "at": "2026-12-14T02:35:55.134057+00:00",
+      "event": "planned"
+    },
+    {
+      "at": "2026-12-14T02:42:30.687203+00:00",
+      "event": "execution_claimed"
+    },
+    {
+      "at": "2026-12-14T02:42:32.124535+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "submit"
+    },
+    {
+      "at": "2026-12-14T02:42:36.470389+00:00",
+      "event": "effect_response_received",
+      "stage": "submit"
+    },
+    {
+      "at": "2026-12-14T02:42:42.888521+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-14T02:43:25.207758+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-14T02:43:58.542642+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-14T02:44:36.343907+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-14T02:45:31.910852+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-14T02:52:24.521223+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-14T02:52:31.526621+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-14T02:53:09.868647+00:00",
+      "event": "artifacts_verified_and_retained"
+    },
+    {
+      "at": "2026-12-14T02:53:09.881611+00:00",
+      "event": "complete_and_resources_reconciled"
+    }
+  ],
+  "automatic_account_rotation": false,
+  "missing_expected_artifacts": [],
+  "host_jobs": {
+    "plan_initial": "1a272659aa1-10ced-15ce6",
+    "plan_retry": "1a27267ff9c-10ced-15d06",
+    "execute": "1a2726e1a9e-10ced-15d6a",
+    "inspect_1": "1a2726ed1dc-10ced-15d81",
+    "collect_1": "1a2726f5191-10ced-15d8b",
+    "inspect_2": "1a2726fe9f7-10ced-15d98",
+    "collect_2": "1a2727056d9-10ced-15da1",
+    "recover_collect_3": "1a272771866-10ced-15e0b"
+  },
+  "recovery_history": [
+    {
+      "stage": "plan_initial",
+      "result": "NO_READY_ACCOUNT",
+      "blocker": "ACCOUNT_OR_REQUEST_BUSY",
+      "execute_called": false
+    },
+    {
+      "stage": "plan_retry_same_account",
+      "result": "PLANNED"
+    },
+    {
+      "stage": "collect_1",
+      "result": "HTTP_ERROR"
+    },
+    {
+      "stage": "collect_2",
+      "result": "timed_out",
+      "exit_code": 124
+    },
+    {
+      "stage": "transport_observation",
+      "result": "SSH connection closed; later fixed host-health challenge authenticated and reachable"
+    },
+    {
+      "stage": "recover_collect_3",
+      "result": "COLLECTED",
+      "new_scientific_execution": false
+    }
+  ],
+  "local_reproduction_prereg_commit": "084c3c45f8e64a6d00d47d445e5eb8351505ff5f",
+  "scientific_cloud_execute_count": 1,
+  "claim": "One frozen CPU synthetic representation ablation. Manual feature prior, no production adoption, automatic differentiation, GPU acceleration, or RSI evidence."
+}

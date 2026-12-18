@@ -1,0 +1,119 @@
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/src/config.rs:93:    shared_terminal_bootstrap: Option<crate::SharedTerminalRuntimeBootstrapV1>,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/src/config.rs:478:        bootstrap: crate::SharedTerminalRuntimeBootstrapV1,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/src/config.rs:498:    ) -> Option<crate::shared_terminal_runtime::SharedTerminalRuntimeOwnerV1> {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/src/config.rs:501:            .map(crate::SharedTerminalRuntimeBootstrapV1::into_owner)
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/src/lib.rs:91:pub use shared_terminal_runtime::SharedTerminalRuntimeBootstrapV1;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/src/native_terminal_capture.rs:21:use super::SharedTerminalRuntimeOwnerV1;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/src/native_terminal_capture.rs:35:impl SharedTerminalRuntimeOwnerV1 {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/src/shared_terminal_pen_runtime.rs:19:use super::SharedTerminalRuntimeOwnerV1;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/src/shared_terminal_pen_runtime.rs:21:impl SharedTerminalRuntimeOwnerV1 {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/src/shared_terminal_runtime.rs:53:pub struct SharedTerminalRuntimeBootstrapV1 {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/src/shared_terminal_runtime.rs:54:    owner: SharedTerminalRuntimeOwnerV1,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/src/shared_terminal_runtime.rs:57:impl SharedTerminalRuntimeBootstrapV1 {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/src/shared_terminal_runtime.rs:74:                owner: SharedTerminalRuntimeOwnerV1 {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/src/shared_terminal_runtime.rs:101:    pub(crate) fn into_owner(self) -> SharedTerminalRuntimeOwnerV1 {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/src/shared_terminal_runtime.rs:106:pub(crate) struct SharedTerminalRuntimeOwnerV1 {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/src/shared_terminal_runtime.rs:129:impl SharedTerminalRuntimeOwnerV1 {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs:24:use crate::SharedTerminalRuntimeBootstrapV1;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs:26:use crate::shared_terminal_runtime::SharedTerminalRuntimeOwnerV1;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs:103:    pub owner: Option<SharedTerminalRuntimeOwnerV1>,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs:187:        let (bootstrap, handle) = SharedTerminalRuntimeBootstrapV1::new(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs:22:use crate::SharedTerminalRuntimeBootstrapV1;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs:358:    let (bootstrap, _) = SharedTerminalRuntimeBootstrapV1::new(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/tests/support/native_capture_driver_host.rs:139:        let (bootstrap, handle) = SharedTerminalRuntimeBootstrapV1::new(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/NATIVE_MAPPING.md:64:| record externally evidenced iteration state | `IterationLedgerV1::append_candidate` / `transition` / `from_snapshot` | `src/iteration_ledger.rs` | implemented |
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/SELF_ITERATION_RUNTIME.md:3:`IterationLedgerV1` is the bounded bookkeeping slice for governed self-iteration. It
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/SELF_ITERATION_RUNTIME.md:14:`IterationLedgerV1` does not execute sandboxes or evaluators and does not grant
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration.rs:61:pub enum IterationCandidateStateV1 {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration.rs:76:impl IterationCandidateStateV1 {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration.rs:94:    pub state: IterationCandidateStateV1,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration.rs:112:        if self.state != IterationCandidateStateV1::Drafted && self.predecessor.is_none() {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration.rs:121:        next: IterationCandidateStateV1,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration.rs:138:    from: IterationCandidateStateV1,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration.rs:139:    to: IterationCandidateStateV1,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration.rs:147:            IterationCandidateStateV1::Drafted,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration.rs:148:            IterationCandidateStateV1::StaticallyValidated
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration.rs:150:            IterationCandidateStateV1::StaticallyValidated,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration.rs:151:            IterationCandidateStateV1::SandboxTested,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration.rs:153:            IterationCandidateStateV1::SandboxTested,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration.rs:154:            IterationCandidateStateV1::IndependentlyEvaluated,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration.rs:156:            IterationCandidateStateV1::IndependentlyEvaluated,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration.rs:157:            IterationCandidateStateV1::ReviewRequested,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration.rs:159:            IterationCandidateStateV1::ReviewRequested,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration.rs:160:            IterationCandidateStateV1::AcceptedCandidate,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration.rs:162:            IterationCandidateStateV1::AcceptedCandidate,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration.rs:163:            IterationCandidateStateV1::Selected,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration.rs:165:            IterationCandidateStateV1::Selected,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration.rs:166:            IterationCandidateStateV1::Promoted
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration.rs:168:            IterationCandidateStateV1::Promoted,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration.rs:169:            IterationCandidateStateV1::Released
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration.rs:170:        ) | (_, IterationCandidateStateV1::Rejected)
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration.rs:171:            | (_, IterationCandidateStateV1::Quarantined)
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration.rs:172:            | (_, IterationCandidateStateV1::Superseded)
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration.rs:217:            state: IterationCandidateStateV1::SandboxTested,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration.rs:226:                IterationCandidateStateV1::Drafted,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration.rs:227:                IterationCandidateStateV1::StaticallyValidated,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration.rs:233:                IterationCandidateStateV1::Drafted,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration.rs:234:                IterationCandidateStateV1::Promoted,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration.rs:240:                IterationCandidateStateV1::Released,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration.rs:241:                IterationCandidateStateV1::Rejected,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_invariant_tests.rs:7:use crate::IterationLedgerV1;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_invariant_tests.rs:38:        state: IterationCandidateStateV1::Drafted,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_invariant_tests.rs:60:            .transition(&envelope(), IterationCandidateStateV1::StaticallyValidated)
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_invariant_tests.rs:74:            .transition(&envelope(), IterationCandidateStateV1::StaticallyValidated)
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_invariant_tests.rs:82:    let mut ledger = IterationLedgerV1::new(envelope()).fixture("ledger");
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_invariant_tests.rs:93:            IterationCandidateStateV1::StaticallyValidated,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_invariant_tests.rs:108:            IterationCandidateStateV1::StaticallyValidated,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_invariant_tests.rs:117:    let mut ledger = IterationLedgerV1::new(envelope()).fixture("ledger");
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_invariant_tests.rs:122:            IterationCandidateStateV1::StaticallyValidated,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_invariant_tests.rs:129:        IterationLedgerV1::from_snapshot(snapshot),
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_invariant_tests.rs:136:    let mut ledger = IterationLedgerV1::new(envelope()).fixture("ledger");
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_invariant_tests.rs:141:            IterationCandidateStateV1::StaticallyValidated,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_invariant_tests.rs:145:            IterationCandidateStateV1::SandboxTested,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_invariant_tests.rs:149:            IterationCandidateStateV1::IndependentlyEvaluated,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_invariant_tests.rs:153:            IterationCandidateStateV1::ReviewRequested,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_invariant_tests.rs:157:            IterationCandidateStateV1::AcceptedCandidate,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_invariant_tests.rs:161:            IterationCandidateStateV1::Selected,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_invariant_tests.rs:165:            IterationCandidateStateV1::Promoted,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_invariant_tests.rs:169:            IterationCandidateStateV1::Released,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_invariant_tests.rs:183:        let restored = IterationLedgerV1::from_snapshot(ledger.snapshot()).fixture("recovery");
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_ledger.rs:17:use crate::IterationCandidateStateV1;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_ledger.rs:52:    pub from: IterationCandidateStateV1,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_ledger.rs:53:    pub to: IterationCandidateStateV1,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_ledger.rs:91:pub struct IterationLedgerV1 {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_ledger.rs:98:impl IterationLedgerV1 {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_ledger.rs:144:        if candidate.state != IterationCandidateStateV1::Drafted {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_ledger.rs:163:        next: IterationCandidateStateV1,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_ledger.rs:208:        next: IterationCandidateStateV1,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_ledger.rs:243:        let expected_states: BTreeMap<StableId, IterationCandidateStateV1> = snapshot
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_ledger.rs:251:            candidate.state = IterationCandidateStateV1::Drafted;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_ledger.rs:276:const fn expected_kind(next: IterationCandidateStateV1) -> IterationEvidenceKindV1 {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_ledger.rs:278:        IterationCandidateStateV1::StaticallyValidated => IterationEvidenceKindV1::StaticValidation,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_ledger.rs:279:        IterationCandidateStateV1::SandboxTested => IterationEvidenceKindV1::Sandbox,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_ledger.rs:280:        IterationCandidateStateV1::IndependentlyEvaluated => IterationEvidenceKindV1::Evaluation,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_ledger.rs:281:        IterationCandidateStateV1::ReviewRequested => IterationEvidenceKindV1::Review,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_ledger.rs:282:        IterationCandidateStateV1::AcceptedCandidate => IterationEvidenceKindV1::Decision,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_ledger.rs:283:        IterationCandidateStateV1::Selected => IterationEvidenceKindV1::Selection,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_ledger.rs:284:        IterationCandidateStateV1::Promoted => IterationEvidenceKindV1::Promotion,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_ledger.rs:285:        IterationCandidateStateV1::Released => IterationEvidenceKindV1::Release,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_ledger.rs:286:        IterationCandidateStateV1::Rejected => IterationEvidenceKindV1::Rejection,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_ledger.rs:287:        IterationCandidateStateV1::Quarantined => IterationEvidenceKindV1::Quarantine,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_ledger.rs:288:        IterationCandidateStateV1::Superseded => IterationEvidenceKindV1::Supersession,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_ledger.rs:289:        IterationCandidateStateV1::Drafted => IterationEvidenceKindV1::StaticValidation,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_ledger.rs:293:const fn requires_independent_actor(next: IterationCandidateStateV1) -> bool {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_ledger.rs:296:        IterationCandidateStateV1::StaticallyValidated | IterationCandidateStateV1::SandboxTested
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_ledger.rs:333:            state: IterationCandidateStateV1::Drafted,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_ledger.rs:349:        let mut ledger = IterationLedgerV1::new(envelope()).fixture("test fixture");
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_ledger.rs:354:                IterationCandidateStateV1::StaticallyValidated,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_ledger.rs:361:                IterationCandidateStateV1::SandboxTested,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_ledger.rs:369:                    IterationCandidateStateV1::IndependentlyEvaluated,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_ledger.rs:377:                IterationCandidateStateV1::IndependentlyEvaluated,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_ledger.rs:386:        let mut ledger = IterationLedgerV1::new(envelope()).fixture("test fixture");
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_ledger.rs:392:                IterationCandidateStateV1::StaticallyValidated,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_ledger.rs:399:                IterationCandidateStateV1::SandboxTested,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/iteration_ledger.rs:404:        let restored = IterationLedgerV1::from_snapshot(ledger.snapshot()).fixture("test fixture");
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/lib.rs:101:pub use iteration::IterationCandidateStateV1;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/lib.rs:110:pub use iteration_ledger::IterationLedgerV1;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-shadow-qualification/tests/lane_e_api_contract.rs:161:    let _ = codex_hepta_learning_artifacts::IterationLedgerV1::append_candidate;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-shadow-qualification/tests/lane_e_api_contract.rs:162:    let _ = codex_hepta_learning_artifacts::IterationLedgerV1::transition;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-shadow-qualification/tests/lane_e_api_contract.rs:163:    let _ = codex_hepta_learning_artifacts::IterationLedgerV1::from_snapshot;

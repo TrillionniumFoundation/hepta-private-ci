@@ -1,0 +1,34 @@
+{
+  "schema": "hepta.cell.performance-primitive-evidence.v1",
+  "reported_upstream_commit": "f33d8da316de8fdf27b504371f1a5310997ff548",
+  "inspected_sources": {
+    "hepta/hia_opcodes.py": {
+      "bytes": 20723,
+      "sha256": "05d09dad1057b9a929389ac80de1fddf533652e63160434ace41818c22f0289b"
+    },
+    "tools/generate_hia_selfhost.py": {
+      "bytes": 86483,
+      "sha256": "3c31aebb1114987142c14742cd10ee3efb6967fb25b74c7d1fdb5620947466a0"
+    },
+    "docs/HIA_OPCODE_REFERENCE.md": {
+      "bytes": 4722,
+      "sha256": "71736114e753b5f214e13a2e1919e32ea42fd4b5f238f723b6d814944e8f302a"
+    }
+  },
+  "catalog_load": "buffer.load(view,usize) -> u8, read/trap, checked_byte_load",
+  "catalog_store": "buffer.store(mutbuf,usize,u8), write/trap, checked_byte_store",
+  "candidate_new_opcodes": [],
+  "candidate_changed_functions": [
+    "word",
+    "put"
+  ],
+  "unchanged_functions": [
+    "abs64",
+    "rounded",
+    "clip",
+    "raw_delta",
+    "count_change",
+    "plasticity_step"
+  ],
+  "compiler_changed": false
+}

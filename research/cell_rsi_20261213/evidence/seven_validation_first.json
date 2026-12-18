@@ -1,0 +1,28 @@
+{
+  "schema": "hepta.seven-lineage.audit-validation.v1",
+  "source_commit": "962e8614fc5e94861a31db8925b08f995adb5cf6",
+  "source_files_git_blob_verified": 54,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "regression": {
+    "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=scripts python -B -m unittest hepta_pred1.test_models hepta_cells.test_dependency_integration hepta_cells.test_semantic_numerics -v",
+    "exit_code": 0,
+    "tests_run": 17,
+    "passed": 17,
+    "unittest_elapsed_seconds": 2.008,
+    "record_kind": "summary of observed PTY outputs; raw complete stdout not retained"
+  },
+  "owner_experiment": {
+    "command": "python -B -m hepta_cells.population_closure --output owner-result",
+    "exit_code": 0,
+    "report": "owner-result/report.json"
+  },
+  "layout_experiment": {
+    "command": "python -B -m hepta_cells.differentiation_reference --output layout-result",
+    "exit_code": 0,
+    "report": "layout-result/RESULT.json"
+  },
+  "native_daemon_tested": false,
+  "gpu_used": false,
+  "rsi_established": false
+}

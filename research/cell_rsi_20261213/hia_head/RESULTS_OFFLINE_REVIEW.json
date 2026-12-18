@@ -1,0 +1,95 @@
+{
+  "schema": "hepta.head-reproduction-offline-review.v1",
+  "status": "PASS_RETAINED_BYTE_CONSISTENCY_ONLY",
+  "run_id": "environment-reproduction-01",
+  "reviewer_scope": "same-team offline reviewer; no new native calls, compilation, oracle/model execution or timing",
+  "record_count": 558,
+  "native_observations": 1116,
+  "status_counts_per_implementation": {
+    "0": 454,
+    "2": 24,
+    "1": 80
+  },
+  "family_counts": {
+    "shape_zero": 48,
+    "shape_dense_fractional": 48,
+    "large_prefix_cancellation": 16,
+    "wide_final_residue": 18,
+    "signed_final_truncation": 27,
+    "aggregate_fractional_carry": 2,
+    "nearest_is_not_truncation": 2,
+    "output_check_after_truncation": 18,
+    "late_output_rejection": 10,
+    "uncertainty_after_truncation": 27,
+    "strict_threshold": 9,
+    "maximum_semantic_rejection": 2,
+    "malformed_length": 22,
+    "malformed_header": 20,
+    "ignored_initial_outputs": 3,
+    "parameter_domain": 36,
+    "validation_precedes_arithmetic": 2,
+    "seeded_dense_bounded": 96,
+    "seeded_exact_cancellation": 24,
+    "historical_trained_64d_head": 128
+  },
+  "checks": {
+    "left_guard_ok": 1116,
+    "right_guard_ok": 1116,
+    "argument_slots_unchanged": 1116,
+    "success_frame_reconstructed_from_actual_output_hex": 908,
+    "unchanged_nonoutput_bytes_bound_by_full_frame_sha": 908,
+    "reject_full_frame_sha_equal_input": 208
+  },
+  "artifact_manifest_entries_verified": 20,
+  "source_manifest_entries_verified": 11,
+  "source_freeze_commit": "d4669b4ef9ba93457e02ec4d6b6d5f608e4066b9",
+  "environment_prereg_commit": "f26c0d1905ae3df87354d6c1769ce567c02a7e4f",
+  "remote_source_manifest_git_blob": "32f023a3859212fe470bf0c298be909eb93bd0ff",
+  "remote_prereg_git_blob": "256ceb5a38b92d7d35e858f23afc77e20b957143",
+  "remote_pinned_files_match_local": true,
+  "results_sha256": "cd260a200264185a3eb6600a11303c5c291e7c6065d24d3bf86f00c6be696e94",
+  "case_gzip_sha256": "6b780c2e46af267febe023c1c822a1c704850d4d7720526180ecf1561e76936f",
+  "case_jsonl_sha256": "0bf542ebcb7023d382c4ab7cab0c8439ddca1a9793d430460d3d7a29d175e84d",
+  "build_receipt_sha256": "2142d0b3f6f5439f332e21693e4f7975a1ac25d34aeee34ad12a37a206f0d110",
+  "corpus_manifest_sha256": "4c4691d4a8310df9342a0a054213b60ef4a79290b7fa918327dc321bb139dc84",
+  "source_manifest_sha256": "c2e6b43b0b0a88507de8319cda00ab92685e0a52d6317561c8c0b0d59a0c06e3",
+  "prereg_sha256": "92b31ceb0390e4046f27ddc521126b8640e1342f0b01a16ac42ab594a78dda79",
+  "raw_libraries_and_tools_read_only_rehash": {
+    "cell_head.o": {
+      "exists_and_matches": true,
+      "bytes": 15024,
+      "sha256": "e2f8de8dc8ab0968b8a05866e92aabd9637259a92560283dac5df7d284cde833"
+    },
+    "cell_head.so": {
+      "exists_and_matches": true,
+      "bytes": 26456,
+      "sha256": "38e0657f00803a8b6c270d3d4e30822dc608d9b7c1a70018348b93f47a1911a7"
+    },
+    "reference.so": {
+      "exists_and_matches": true,
+      "bytes": 4292504,
+      "sha256": "d32033fff29725781f0225bb308bdb762d323392953bad0b91236b5d3a85d1e5"
+    },
+    "compiler": {
+      "exists_and_matches": true,
+      "bytes": 729088,
+      "sha256": "b1c851a0896fa6071f800e1146c3c27d0c6cf85059e9a6281b46d42908a3f59f"
+    },
+    "rustc": {
+      "exists_and_matches": true,
+      "bytes": 644784,
+      "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+    }
+  },
+  "original_rust_numeric_excerpt_verbatim": true,
+  "case_hash_matches_original_lost_hash_reported_in_prereg": true,
+  "reproduction_build_differs_from_lost_build_receipt": true,
+  "issues": [],
+  "limits": [
+    "Adjacent canary and argument-slot postchecks are retained as booleans, not raw bytes/addresses; runtime comparison code was read, but those external memory bytes cannot be reconstructed offline.",
+    "Full-frame hashes plus actual output hex permit cryptographic reconstruction of all successful frame outputs and unchanged nonoutput regions; rejected frames are bound to original full-frame hashes.",
+    "Freeze/prereg commit fields are invocation attestations. Exact files at those remote commits were separately retrieved; offline files alone do not independently prove remote publication timing.",
+    "This is a separately preregistered environment reproduction. Matching prior transcript hashes does not recover lost original files or add independent scientific samples.",
+    "Finite numeric-core parity only: not exhaustive inputs, full owner/digest/generation semantics, training, heldout utility, performance, or RSI."
+  ]
+}

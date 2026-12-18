@@ -1,0 +1,22 @@
+{
+  "classification": "research_only_no_production_adoption",
+  "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -B -m unittest test_decision_credit -v",
+  "observed_tests": 7,
+  "observed_exit_code": 0,
+  "observed_unittest_seconds": 0.114,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "files": {
+    "decision_credit.py": {
+      "sha256": "ebc40b0d0ca877f0b23fb22261c84752707f153eb3fdc31c91f6d05d03eda944",
+      "lines": 194
+    },
+    "test_decision_credit.py": {
+      "sha256": "35d885bcf3b85483b540e09a19d26dcaff90014daf8353ab8ab442aaf6d71164",
+      "lines": 117
+    }
+  },
+  "code_total_lines": 311,
+  "default_evaluation_assumption": "descriptive",
+  "iid_bound": "R/p_floor * sqrt(2*log(comparisons/alpha)/n)"
+}

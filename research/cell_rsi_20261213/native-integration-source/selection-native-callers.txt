@@ -1,0 +1,27 @@
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/src/config.rs:530:    pub fn with_intelligence_product_runner(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/src/config.rs:552:    pub fn with_intelligence_invocation_provider(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/src/main.rs:128:                config = config.with_intelligence_product_runner(Arc::new(runner))?;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/NATIVE_MAPPING.md:45:| verify selector trust independently of artifact-owner keys | `ArtifactSelectionVerifierV1::verify` | `src/selection.rs` | implemented |
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/NATIVE_MAPPING.md:46:| bind verified selector evidence to selected lifecycle transition | `record_verified_selection` | `src/selection.rs` | implemented |
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/NATIVE_MAPPING.md:47:| load exact independently selected immutable candidate | `load_selected_candidate` | `src/selection.rs` | qualification-composed source |
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/lib.rs:186:pub use selection::ArtifactSelectionVerifierV1;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/lib.rs:190:pub use selection::load_selected_candidate;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/lib.rs:191:pub use selection::record_verified_selection;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/selection.rs:165:pub struct ArtifactSelectionVerifierV1 {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/selection.rs:172:impl ArtifactSelectionVerifierV1 {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/selection.rs:352:pub fn record_verified_selection(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/selection.rs:389:pub fn load_selected_candidate(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/selection.rs:649:        let verifier = must(ArtifactSelectionVerifierV1::new(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/selection.rs:678:        let verifier = must(ArtifactSelectionVerifierV1::new(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/selection.rs:688:        let colliding = ArtifactSelectionVerifierV1::new(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/selection.rs:700:        let verifier = must(ArtifactSelectionVerifierV1::new(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/selection.rs:720:        let verifier = must(ArtifactSelectionVerifierV1::new(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/selection.rs:790:        let receipt = must(record_verified_selection(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-learning-artifacts/src/stable.rs:11:pub use crate::ArtifactSelectionVerifierV1;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-shadow-qualification/tests/lane_e_api_contract.rs:157:    let _ = codex_hepta_learning_artifacts::ArtifactSelectionVerifierV1::verify;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-shadow-qualification/tests/lane_e_api_contract.rs:158:    let _ = codex_hepta_learning_artifacts::record_verified_selection;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-shadow-qualification/tests/lane_e_api_contract.rs:159:    let _ = codex_hepta_learning_artifacts::load_selected_candidate;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-shadow-qualification/tests/support/tabular_reload.rs:25:use codex_hepta_learning_artifacts::ArtifactSelectionVerifierV1;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-shadow-qualification/tests/support/tabular_reload.rs:36:use codex_hepta_learning_artifacts::load_selected_candidate;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-shadow-qualification/tests/support/tabular_reload.rs:337:    let selection_verifier = ArtifactSelectionVerifierV1::new(selection_trust(&request), &owner)
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-shadow-qualification/tests/support/tabular_reload.rs:348:            let mut candidate = load_selected_candidate(

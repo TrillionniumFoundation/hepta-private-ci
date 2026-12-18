@@ -1,0 +1,185 @@
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-agentd/src/neuron_runtime_tests.rs:29:impl NeuronInferenceControlPort for StubInferenceControl {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-intelligence/src/neuron_runtime_tests.rs:66:impl NeuronInferenceControlPort for Control {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell.rs:20:pub fn prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell.rs:166:    prepare_cell_step(definition, owner, encoder, input, now_micros)
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell.rs:171:pub fn decide_cell(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell.rs:301:pub fn commit_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_batch.rs:22:pub trait CellMicrobatchInferenceControlPortV1 {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_batch.rs:40:pub struct CellBatchQueueV1 {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_batch.rs:46:impl CellBatchQueueV1 {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_batch.rs:98:        model: &mut impl CellMicrobatchInferenceControlPortV1,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_batch_cost_recovery_tests.rs:25:impl CellMicrobatchInferenceControlPortV1 for Batch {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_batch_cost_recovery_tests.rs:52:impl CellInferenceReadbackPortV1 for Batch {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_batch_cost_recovery_tests.rs:125:        let prepared = checked(prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_batch_cost_recovery_tests.rs:132:        let mut queue = checked(CellBatchQueueV1::new(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_batch_cost_recovery_tests.rs:153:                let proposed = checked(decide_cell(checked(result), /*now_micros*/ 150));
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_batch_cost_recovery_tests.rs:197:        let proposed = checked(decide_cell(inferred, /*now_micros*/ 150));
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_batch_cost_recovery_tests.rs:204:        let committed = checked(commit_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_batch_scope_tests.rs:7:    let mut queue = checked(CellBatchQueueV1::new(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_batch_scope_tests.rs:11:        checked(prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_batch_scope_tests.rs:35:        let proposed = checked(decide_cell(checked(result.result), /*now_micros*/ 13));
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_batch_scope_tests.rs:36:        checked(commit_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_batch_scope_tests.rs:42:    let next = checked(prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_batch_scope_tests.rs:53:        let proposed = checked(decide_cell(checked(result.result), /*now_micros*/ 18));
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_batch_scope_tests.rs:54:        checked(commit_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference.rs:25:pub trait CellInferenceReadbackPortV1 {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference.rs:65:    control: &mut impl NeuronInferenceControlPort,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference.rs:94:    control: &mut impl NeuronInferenceControlPort,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference.rs:167:    readback: &mut impl CellInferenceReadbackPortV1,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference.rs:223:impl NeuronInferenceControlPort for ReceiptPort {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_clock_journal_tests.rs:36:        let prepared = checked(prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_clock_journal_tests.rs:101:impl NeuronInferenceControlPort for Control {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_clock_journal_tests.rs:119:impl CellInferenceReadbackPortV1 for Control {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_clock_journal_tests.rs:167:        let prepared = checked(prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_clock_journal_tests.rs:185:                let proposed = checked(decide_cell(checked(result), /*now_micros*/ 150));
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_clock_journal_tests.rs:229:        let proposed = checked(decide_cell(inferred, /*now_micros*/ 150));
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_clock_journal_tests.rs:236:        let committed = checked(commit_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_clock_journal_tests.rs:279:    let prepared = checked(prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_tests.rs:18:        let first = checked(prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_tests.rs:25:        let duplicate = checked(prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_tests.rs:42:            prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_tests.rs:60:    let prepared = checked(prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_tests.rs:98:    let proposed = checked(decide_cell(inferred, /*now_micros*/ 13));
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_tests.rs:99:    let receipt = checked(commit_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_tests.rs:120:    let prepared = checked(prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_tests.rs:142:    let proposed = checked(decide_cell(inferred, /*now_micros*/ 102));
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_tests.rs:143:    let receipt = checked(commit_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_tests.rs:158:    let receipt = checked(commit_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_tests.rs:176:        let prepared = checked(prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_tests.rs:230:            prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_tests.rs:254:    checked(commit_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_tests.rs:260:    let prepared = checked(prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_tests.rs:278:    let prepared = checked(prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_tests.rs:293:        decide_cell(inferred, /*now_micros*/ 19),
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_tests.rs:316:    let proposal = checked(decide_cell(recovered, /*now_micros*/ 22));
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_tests.rs:318:        commit_cell_step(&mut owner, proposal, /*now_micros*/ 21),
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_tests.rs:330:    let proposal = checked(decide_cell(recovered, /*now_micros*/ 24));
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_tests.rs:331:    checked(commit_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_tests.rs:348:impl NeuronInferenceControlPort for BorrowedControl {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_tests.rs:371:impl CellInferenceReadbackPortV1 for BorrowedControl {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_tests.rs:398:    let prepared = checked(prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_tests.rs:433:    let proposal = checked(decide_cell(inferred, /*now_micros*/ 19));
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_tests.rs:434:    let receipt = checked(commit_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_tests.rs:452:    let prepared = checked(prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_tests.rs:484:    let proposal = checked(decide_cell(recovered, /*now_micros*/ 20));
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_tests.rs:485:    let receipt = checked(commit_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_inference_tests.rs:514:        let prepared = checked(prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_journal_export_tests.rs:25:    let receipt = checked(commit_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_journal_export_tests.rs:87:    let first = checked(commit_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_journal_export_tests.rs:97:    let next = checked(commit_cell_step(&mut journal, next, /*now_micros*/ 23));
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_journal_export_tests.rs:152:    let fresh = checked(commit_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_journal_export_tests.rs:228:    let receipt = checked(commit_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_journal_export_tests.rs:283:        commit_cell_step(&mut journal, proposed, /*now_micros*/ 13),
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_journal_export_tests.rs:313:    let a = checked(commit_cell_step(&mut journal, a, /*now_micros*/ 13));
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_journal_export_tests.rs:315:    let b = checked(commit_cell_step(&mut journal, b, /*now_micros*/ 14));
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_journal_history_capacity_tests.rs:9:impl NeuronInferenceControlPort for WideModel {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_journal_history_capacity_tests.rs:102:        let prepared = checked(prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_journal_history_capacity_tests.rs:110:        let proposed = checked(decide_cell(inferred, now + 2));
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_journal_history_capacity_tests.rs:115:        let receipt = checked(commit_cell_step(&mut journal, proposed, now + 3));
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_journal_history_capacity_tests.rs:143:    checked(commit_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_journal_history_tests.rs:10:    checked(commit_cell_step(journal, proposed, now))
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_journal_history_tests.rs:101:    let committed = checked(commit_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_journal_history_tests.rs:191:    checked(commit_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_journal_history_tests.rs:244:            commit_cell_step(&mut journal, pending, /*now_micros*/ 23),
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_journal_tests.rs:130:        checked(commit_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_journal_tests.rs:135:        let prepared = checked(prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_journal_tests.rs:198:        let proposed = checked(decide_cell(inferred, /*now_micros*/ 12));
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_journal_tests.rs:199:        let receipt = checked(commit_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_journal_tests.rs:225:    let first = checked(commit_cell_step(&mut journal, a, /*now_micros*/ 13));
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_journal_tests.rs:226:    let second = checked(commit_cell_step(&mut journal, b, /*now_micros*/ 14));
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_journal_tests.rs:310:        commit_cell_step(&mut journal, proposed, /*now_micros*/ 13),
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_journal_tests.rs:314:        prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_journal_tests.rs:359:    checked(commit_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_journal_tests.rs:388:    let receipt = checked(commit_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_journal_tests.rs:418:    let stale = checked(prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_journal_tests.rs:441:        prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_journal_tests.rs:481:    let prepared = checked(prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_journal_tests.rs:517:    let proposed = checked(decide_cell(inferred, /*now_micros*/ 102));
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_journal_tests.rs:518:    let receipt = checked(commit_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_journal_tests.rs:555:    let prepared = checked(prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_journal_tests.rs:594:    let prepared = checked(prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_journal_tests.rs:640:impl CellMicrobatchInferenceControlPortV1 for RecordingBatch {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_journal_tests.rs:670:    let mut queue = checked(CellBatchQueueV1::new(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_journal_tests.rs:674:        let prepared = checked(prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_journal_tests.rs:734:    let mut queue = checked(CellBatchQueueV1::new(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_journal_tests.rs:737:    let first = checked(prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_journal_tests.rs:746:    let second = checked(prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_journal_tests.rs:772:            let proposed = checked(decide_cell(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_preflight_tests.rs:41:        checked(commit_cell_step(&mut owner, first, /*now_micros*/ 13));
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_preflight_tests.rs:59:        let result = prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_preflight_tests.rs:67:        .and_then(|inferred| decide_cell(inferred, /*now_micros*/ 22))
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_preflight_tests.rs:107:        checked(commit_cell_step(&mut owner, first, /*now_micros*/ 13));
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_preflight_tests.rs:186:    checked(commit_cell_step(&mut owner, first, /*now_micros*/ 13));
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_preflight_tests.rs:192:    let prepared = checked(prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_preflight_tests.rs:220:    let proposal = checked(decide_cell(recovered, /*now_micros*/ 31));
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_preflight_tests.rs:221:    let receipt = checked(commit_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_queue_cost_journal_tests.rs:18:        let prepared = checked(prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_queue_cost_journal_tests.rs:145:        let proposed = checked(decide_cell(inferred, /*now_micros*/ 12));
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_queue_cost_journal_tests.rs:146:        let receipt = checked(commit_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_queue_cost_journal_tests.rs:183:        let prepared = checked(prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_queue_cost_journal_tests.rs:219:                let proposed = checked(decide_cell(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_queue_cost_journal_tests.rs:227:                Some(checked(commit_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_representation_journal_tests.rs:9:    let prepared = checked(prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_representation_journal_tests.rs:28:    let proposed = checked(decide_cell(inferred, /*now_micros*/ 12));
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_representation_journal_tests.rs:33:    let committed = checked(commit_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_representation_journal_tests.rs:49:    checked(commit_cell_step(&mut journal, next, /*now_micros*/ 23));
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_representation_journal_tests.rs:126:            commit_cell_step(&mut journal, proposed, /*now_micros*/ 13),
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_test_support.rs:180:impl NeuronInferenceControlPort for Model {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_test_support.rs:226:    let prepared = checked(prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_test_support.rs:242:    checked(decide_cell(inferred, now + 2))
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_test_support.rs:263:impl NeuronInferenceControlPort for RecordedControl {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_test_support.rs:278:impl CellInferenceReadbackPortV1 for RecordedControl {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_tests.rs:18:    let receipt = checked(commit_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_tests.rs:55:        prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_tests.rs:83:        prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_tests.rs:93:    let receipt = checked(commit_cell_step(&mut owner, first, /*now_micros*/ 13));
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_tests.rs:103:        checked(commit_cell_step(&mut owner, other, /*now_micros*/ 14)).checkpoint_after,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_tests.rs:115:    let first = checked(prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_tests.rs:124:    let competitor = checked(prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_tests.rs:144:    let first = checked(decide_cell(first, /*now_micros*/ 12));
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_tests.rs:145:    checked(commit_cell_step(&mut owner, first, /*now_micros*/ 13));
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_tests.rs:158:    let prepared = checked(prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_tests.rs:180:        prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_tests.rs:189:    let prepared = checked(prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_tests.rs:210:    let prepared = checked(prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_tests.rs:226:    let proposed = checked(decide_cell(inferred, /*now_micros*/ 12));
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_tests.rs:236:impl CellMicrobatchInferenceControlPortV1 for Batch {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_tests.rs:257:    let mut queue = checked(CellBatchQueueV1::new(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_tests.rs:261:        let prepared = checked(prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_tests.rs:278:        let proposed = checked(decide_cell(checked(result.result), /*now_micros*/ 13));
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_tests.rs:280:        checked(commit_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_tests.rs:289:    let mut queue = checked(CellBatchQueueV1::new(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_tests.rs:293:        let prepared = checked(prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_tests.rs:383:        commit_cell_step(&mut owner, proposed, /*now_micros*/ 13),
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_tests.rs:511:    let receipt = checked(commit_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_tests.rs:532:        prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_tests.rs:544:        prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_tests.rs:560:impl NeuronInferenceControlPort for WrongRequestControl {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_tests.rs:579:        let prepared = checked(prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_tests.rs:602:impl NeuronInferenceControlPort for WrongModelControl {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_tests.rs:632:    let prepared = checked(prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_tests.rs:652:impl CellMicrobatchInferenceControlPortV1 for ForgedBatch {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_tests.rs:671:    let mut queue = checked(CellBatchQueueV1::new(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_tests.rs:675:        let prepared = checked(prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_tests.rs:697:    let first = checked(prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_tests.rs:704:    let second = checked(prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_tests.rs:718:    checked(commit_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_tests.rs:725:    let reparsed = checked(prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_tests.rs:746:impl CellMicrobatchInferenceControlPortV1 for UncertainBatch {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_tests.rs:759:    let mut queue = checked(CellBatchQueueV1::new(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_tests.rs:762:    let duplicate = checked(prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_tests.rs:770:        let prepared = checked(prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_tests.rs:814:        let prepared = checked(prepare_cell_step(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/cell_tests.rs:821:        let mut queue = checked(CellBatchQueueV1::new(
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/inference_control.rs:52:impl<'a, P: NeuronInferenceControlPort> InferenceControlModelPort<'a, P> {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/inference_control.rs:58:impl<P: NeuronInferenceControlPort> NeuronModelPort for InferenceControlModelPort<'_, P> {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/inference_control_tests.rs:26:impl NeuronInferenceControlPort for Control {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/inference_control_tests.rs:135:impl NeuronInferenceControlPort for BorrowOnlyControl {
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/lib.rs:56:pub use cell::commit_cell_step;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/lib.rs:57:pub use cell::decide_cell;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/lib.rs:59:pub use cell::prepare_cell_step;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/lib.rs:60:pub use cell_batch::CellBatchQueueV1;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/lib.rs:62:pub use cell_batch::CellMicrobatchInferenceControlPortV1;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/lib.rs:76:pub use cell_inference::CellInferenceReadbackPortV1;
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/runtime.rs:320:        model: &mut InferenceControlModelPort<'_, impl crate::NeuronInferenceControlPort>,
+e76b324a27d8fdb4a3aeddbf2794123c860c48d5:codex-rs/hepta-neuron/src/runtime_prepared_tests.rs:21:impl NeuronInferenceControlPort for FeatureControl {

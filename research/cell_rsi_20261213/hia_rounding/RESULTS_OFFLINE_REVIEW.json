@@ -1,0 +1,365 @@
+{
+  "schema": "hepta.cell.rounded-result-offline-review.v1",
+  "conclusion": "PASS_BOUNDED_OFFLINE_CONSISTENCY_WITH_REPORTING_LIMITS",
+  "scope": "同团队独立离线复核；仅读取归档、JSON、TIMINGS、冻结源文本及已有反汇编，使用标准库重新计算；没有编译、调用 native 候选、重跑 qualification、拟合或新增科学样本。",
+  "result_directory": "/workspace/scratch/0a09960735c7/hia-rounding-result-01",
+  "freeze_commit": "7e1104c1fd26cbce9a6bea8e62649b4a20fbe870",
+  "remote_binding": {
+    "github_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7e1104c1fd26cbce9a6bea8e62649b4a20fbe870/research/cell_rsi_20261213/hia_rounding/FROZEN_MANIFEST.json",
+    "github_blob_sha": "1e0d038bf997beb169b092c74ad6c68411d77a7f",
+    "remote_text_byte_equal_retained_manifest": true,
+    "published_manifest_sha256": "60ac363b1bb1836a928ad7d9b933ba7ec817ec46606a6acc132c43d96b2dc4ca",
+    "received_reconstruction_manifest_sha256": "38825f3af4c0efd057e47963f7585d2a4beda1d8eed9d59980e7dcedf82903c4",
+    "normalization": "最终 manifest 明示三个文本文件只删除一个 EOF 空行；候选、协议、计时驱动未变。"
+  },
+  "artifacts": {
+    "BUNDLE_MANIFEST.json": {
+      "bytes": 6820,
+      "sha256": "efece554d312772f9f93b9fe8c8cad93e2b66acaed3202143450564b864ad11d"
+    },
+    "RESULT.json": {
+      "bytes": 30403,
+      "sha256": "67cd05d1561d8500abfe9f688392fe6487e39a7edb3f98380bd585454c214781"
+    },
+    "TIMINGS.jsonl": {
+      "bytes": 85963,
+      "sha256": "89c464156761aabc9514d2d4a5036a6359e7c90a4a8f6adc80388c48b98b2843"
+    },
+    "ANALYSIS.json": {
+      "bytes": 7661,
+      "sha256": "c9790e60a0912a849367cb6420b797a831313e4ab33dbbe8825b829ba1d5154a"
+    },
+    "EXECUTION.json": {
+      "bytes": 2420,
+      "sha256": "87ee1adc12e95f1f7fad074f7e81eed367673b680a3ef40df434d29df453a741"
+    },
+    "PROTOCOL.json": {
+      "bytes": 3076,
+      "sha256": "6f220bb1dbb36d0b5ccb7a442b14545c1039f935476316861a762d901f068a98"
+    },
+    "baseline.hepta": {
+      "bytes": 13933,
+      "sha256": "22d9961785d2065f71bf177cca455c5e94c180e68ecdfa92922a414178c3fd98"
+    },
+    "candidate.hepta": {
+      "bytes": 13991,
+      "sha256": "abd9df8f10d3275a89fa25721cedddc40f1779901bd7398a73bd1129e85cbab1"
+    },
+    "FROZEN_investigate.py": {
+      "bytes": 14886,
+      "sha256": "82989ac798bd6b0f48ff76db49771c06819a03f6da7a0e66d99795d6931cf76d"
+    },
+    "FROZEN_SOURCE_PINS.json": {
+      "bytes": 3854,
+      "sha256": "945937135a58b14bb0dbb4f622ce1c38864d4f3321366d7883b7ad61e4174fe3"
+    }
+  },
+  "archive": {
+    "path": "/workspace/scratch/0a09960735c7/hia-rounding-result-01.tar.gz",
+    "bytes": 51432,
+    "sha256": "9818d391db4a84c16326e632379d214dd3ad87d38d643399ce7672e96f75be7d"
+  },
+  "integrity_checks": {
+    "bundle_files_verified": 47,
+    "archive_regular_files_verified": 48,
+    "no_archive_extra_files_or_links": true,
+    "all_result_input_files_rehashed": 30,
+    "frozen_package_files_rehashed": 14,
+    "result_artifact_entries_accounted": 41,
+    "retained_result_artifact_bytes_rehashed": 27,
+    "explicitly_excluded_binary_entries": 14,
+    "excluded_binary_hashes_cross_checked_but_bytes_not_rehashed": true,
+    "all_12_command_status_and_stream_hashes_consistent": true,
+    "current_compiler_hash_verified": "b1c851a0896fa6071f800e1146c3c27d0c6cf85059e9a6281b46d42908a3f59f",
+    "rust_wrapper_matches_three_original_helpers_plus_frozen_wrapper": true,
+    "measurement_ast_equal_prior_driver": {
+      "block": "7c2573428ae059f4e4153f3ef55514fcb4f9918b120edb6222ab59d001126b6f",
+      "path": "7e88c5ddac0fcb803b32e98531362c9b5f704c71fcb1facbdb27f02c389ffb42",
+      "helper": "c555bcf2965268da457d29d1ff78ba8708c27758e68437bb0e9054b2c77554e7"
+    },
+    "ten_protocol_measurement_fields_and_C_timer_equal_prior": true
+  },
+  "qualification": {
+    "frozen_input_records": 2274,
+    "valid": 2235,
+    "invalid": 39,
+    "input_jsonl_sha256": "98dbbd659f9316b0fc5f6e0dcf29d53fb87cccb4b945a3130b9029f3a43d3464",
+    "all_frozen_invalid_expected_outputs_equal_input": true,
+    "actual_execution_evidence": "RESULT 与 exit-0 stdout 报告三个 native 实现对 2274 个冻结用例均等于冻结预期；冻结驱动在记录 PASS 前逐例比对完整 frame/status，并先用 rational oracle 验证 valid 预期。",
+    "per_case_actual_status_or_output_bytes_retained": false,
+    "independently_recomputed_actual_native_case_outputs": false,
+    "limit": "本次只能审计该汇总断言、冻结输入和执行逻辑，不能像 head reproduction 一样从逐例 actual hex 重构实际输出；未声称离线验证了 6822 次 native 输出或 guard/ABI 内存安全。"
+  },
+  "timing_coverage": {
+    "records": 432,
+    "main_blocks": 288,
+    "helper_blocks": 144,
+    "exact_protocol_order_and_workload_keys": true,
+    "unique_records": 432,
+    "main_calls_per_block": 256,
+    "helper_calls_per_block": 8192,
+    "warmup_calls_per_block_declared_in_frozen_driver": 32,
+    "main_paths": [
+      "unscaled",
+      "scaled"
+    ],
+    "groups": [
+      1,
+      7,
+      64,
+      256
+    ],
+    "helpers": [
+      "word",
+      "put",
+      "raw_delta",
+      "rounded",
+      "clip",
+      "probe_noop"
+    ],
+    "result_summary_cells_recomputed": 36,
+    "all_summary_min_max_and_medians_match": true,
+    "all_8_paired_comparisons_match": true,
+    "workload_binding": "Main/helper 构造 AST 与前一冻结驱动相同；原始 TIMINGS 记录 workload 键、轮次、实现及 calls。每块最终输出的运行时断言在冻结驱动中，输出 bytes 未逐块保留。"
+  },
+  "paired_main_recomputed": [
+    {
+      "path": "unscaled",
+      "groups": 1,
+      "median_cpu_ns_per_call": {
+        "baseline": 425.279296875,
+        "candidate": 451.875,
+        "rust": 21.708984375
+      },
+      "ratio_of_medians_baseline_over_candidate": 0.9411436721991702,
+      "median_paired_ratio": 0.988999427097407,
+      "min_paired_ratio": 0.562207826693756,
+      "max_paired_ratio": 10.778021953125885,
+      "candidate_faster_pairs": 4,
+      "pairs": 12,
+      "candidate_over_rust": 20.815114709851553
+    },
+    {
+      "path": "unscaled",
+      "groups": 7,
+      "median_cpu_ns_per_call": {
+        "baseline": 1232.892578125,
+        "candidate": 1232.248046875,
+        "rust": 79.15625
+      },
+      "ratio_of_medians_baseline_over_candidate": 1.0005230531723175,
+      "median_paired_ratio": 0.9879848004483931,
+      "min_paired_ratio": 0.6424611722540005,
+      "max_paired_ratio": 1.2444048643957324,
+      "candidate_faster_pairs": 6,
+      "pairs": 12,
+      "candidate_over_rust": 15.56728681405448
+    },
+    {
+      "path": "unscaled",
+      "groups": 64,
+      "median_cpu_ns_per_call": {
+        "baseline": 12792.80078125,
+        "candidate": 11596.74609375,
+        "rust": 802.69140625
+      },
+      "ratio_of_medians_baseline_over_candidate": 1.1031370936149587,
+      "median_paired_ratio": 1.1442179783590283,
+      "min_paired_ratio": 0.9637997234056185,
+      "max_paired_ratio": 1.4949639911485182,
+      "candidate_faster_pairs": 10,
+      "pairs": 12,
+      "candidate_over_rust": 14.447328080821844
+    },
+    {
+      "path": "unscaled",
+      "groups": 256,
+      "median_cpu_ns_per_call": {
+        "baseline": 40547.833984375,
+        "candidate": 37772.685546875,
+        "rust": 3891.8125
+      },
+      "ratio_of_medians_baseline_over_candidate": 1.0734697148831556,
+      "median_paired_ratio": 1.07110431788825,
+      "min_paired_ratio": 0.8897480939254816,
+      "max_paired_ratio": 2.926621234153574,
+      "candidate_faster_pairs": 9,
+      "pairs": 12,
+      "candidate_over_rust": 9.705679692142157
+    },
+    {
+      "path": "scaled",
+      "groups": 1,
+      "median_cpu_ns_per_call": {
+        "baseline": 496.865234375,
+        "candidate": 497.673828125,
+        "rust": 31.47265625
+      },
+      "ratio_of_medians_baseline_over_candidate": 0.9983752536213399,
+      "median_paired_ratio": 1.0058130118107043,
+      "min_paired_ratio": 0.8651353728863259,
+      "max_paired_ratio": 2.0563019093809305,
+      "candidate_faster_pairs": 8,
+      "pairs": 12,
+      "candidate_over_rust": 15.812895618716643
+    },
+    {
+      "path": "scaled",
+      "groups": 7,
+      "median_cpu_ns_per_call": {
+        "baseline": 1758.5234375,
+        "candidate": 1892.8828125,
+        "rust": 124.90234375
+      },
+      "ratio_of_medians_baseline_over_candidate": 0.9290186512800829,
+      "median_paired_ratio": 1.0503268932761647,
+      "min_paired_ratio": 0.6170564552676282,
+      "max_paired_ratio": 3.1057925747142754,
+      "candidate_faster_pairs": 7,
+      "pairs": 12,
+      "candidate_over_rust": 15.154902267396404
+    },
+    {
+      "path": "scaled",
+      "groups": 64,
+      "median_cpu_ns_per_call": {
+        "baseline": 13193.78125,
+        "candidate": 12809.67578125,
+        "rust": 1010.181640625
+      },
+      "ratio_of_medians_baseline_over_candidate": 1.029985573039423,
+      "median_paired_ratio": 0.9524809774341376,
+      "min_paired_ratio": 0.8377522249803648,
+      "max_paired_ratio": 1.345466082762259,
+      "candidate_faster_pairs": 5,
+      "pairs": 12,
+      "candidate_over_rust": 12.680566807098817
+    },
+    {
+      "path": "scaled",
+      "groups": 256,
+      "median_cpu_ns_per_call": {
+        "baseline": 59094.931640625,
+        "candidate": 58511.791015625,
+        "rust": 4947.29296875
+      },
+      "ratio_of_medians_baseline_over_candidate": 1.0099662070649023,
+      "median_paired_ratio": 1.0008790443979538,
+      "min_paired_ratio": 0.7082107360547535,
+      "max_paired_ratio": 1.8155937194389813,
+      "candidate_faster_pairs": 6,
+      "pairs": 12,
+      "candidate_over_rust": 11.827031749528427
+    }
+  ],
+  "statistical_summary": {
+    "ratio_definition": "所有 b/c 比值 > 1 代表 candidate 更快；CPU ns/call 同 round 配对。",
+    "candidate_faster_pairs": 55,
+    "pairs": 96,
+    "ratio_of_medians_range": [
+      0.9290186512800829,
+      1.1031370936149587
+    ],
+    "median_of_paired_ratios_range": [
+      0.9524809774341376,
+      1.1442179783590283
+    ],
+    "directions_disagree_between_two_statistics": [
+      {
+        "path": "unscaled",
+        "groups": 7
+      },
+      {
+        "path": "scaled",
+        "groups": 1
+      },
+      {
+        "path": "scaled",
+        "groups": 7
+      },
+      {
+        "path": "scaled",
+        "groups": 64
+      }
+    ],
+    "candidate_over_Rust_ratio_of_medians_range": [
+      9.705679692142157,
+      20.815114709851553
+    ]
+  },
+  "noise_recomputed": {
+    "voluntary_switches": 0,
+    "involuntary_switches": 121,
+    "cpu_migration_blocks": 0,
+    "wall_over_cpu_max": 2.0017831400342563,
+    "all_cpu_endpoints_equal_pinned_cpu_0": true,
+    "load_average_start": [
+      4.34423828125,
+      2.5830078125,
+      1.4365234375
+    ],
+    "load_average_end": [
+      4.47705078125,
+      2.64013671875,
+      1.46142578125
+    ]
+  },
+  "rounded_disassembly_recomputed": [
+    {
+      "variant": "baseline",
+      "function": "rounded",
+      "machine_instruction_count_static": 226,
+      "stack_operand_instructions_static": 123,
+      "backward_jump_sites": 0,
+      "stack_frame_bytes": [
+        1072
+      ],
+      "idiv_sites": 3,
+      "sar_sites": 0,
+      "and_sites": 0,
+      "disassembly_sha256": "ef915ed49b46a08f3b44b9caedfd708deb02552d80f2d6986ff784f5593a999e"
+    },
+    {
+      "variant": "candidate",
+      "function": "rounded",
+      "machine_instruction_count_static": 201,
+      "stack_operand_instructions_static": 125,
+      "backward_jump_sites": 0,
+      "stack_frame_bytes": [
+        1104
+      ],
+      "idiv_sites": 0,
+      "sar_sites": 1,
+      "and_sites": 2,
+      "disassembly_sha256": "57665f024901c9bbaaa4ef2cdfcffd4683a7f88bf894d234c105390c45b6a455"
+    }
+  ],
+  "issues_and_caveats": [
+    {
+      "severity": "reporting_clarification",
+      "issue": "0.929–1.103 是 ratio of separate medians，不是 median paired ratio；后者为 0.952–1.144，4/8 条件方向不同。应明确统计定义，同时保留两列。"
+    },
+    {
+      "severity": "evidence_limit",
+      "issue": "2274 用例的通过是保留 stdout/RESULT 与冻结驱动逐例断言的执行证据；当前包未保留逐例实际输出/状态，不能声称已独立重构实际 qualification frame。"
+    },
+    {
+      "severity": "scope_limit",
+      "issue": "只有一次固定顺序、单主机 CPU 基准，121 次非自愿切换、极端配对值和 unchanged helper/noop 波动。0 次 CPU 迁移只排除记录端点迁移，不保证恒频、无 SMT/缓存干扰或完整隔离；顺序平衡不使 96 对成为独立随机样本。"
+    },
+    {
+      "severity": "interpretation",
+      "issue": "IDIV 3→0、指令 226→201 有当次反汇编支持；栈帧 1072→1104、stack-operand 指令 123→125 也成立。这些静态数字不能单独确定总耗时的因果瓶颈。"
+    },
+    {
+      "severity": "interpretation",
+      "issue": "55/96 对变快且条件方向混合，支持“本次未证明普遍/稳定收益”，不证明优化在任何主机/工作负载都无效；candidate 对 Rust 的 CPU 中位数仍慢约 9.71–20.82 倍。没有推导置信区间、显著性或端到端训练收益。"
+    },
+    {
+      "severity": "custody_limit",
+      "issue": "14 个可重建 binary 条目只保留 hash/inventory；已核对与 RESULT 一致，没有该归档字节可重新验 hash。冻结 commit、单次执行声明与本地证据相符，但它们不是独立 evaluator custody 或不可伪造执行证明。"
+    }
+  ],
+  "blocking_integrity_issues": [],
+  "admission": "本次支持有限数值兼容和描述性性能比较；不支持 production dispatch、task utility、自动分化或 RSI 准入。"
+}
