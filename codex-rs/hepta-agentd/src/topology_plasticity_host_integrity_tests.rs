@@ -83,7 +83,7 @@ fn read_discovered_corruption_closes_topology_writer_and_preserves_both_files() 
     })
     .expect("host verifier");
     let evidence = |role| SignedLearningEvidenceV1 {
-        evidence_id: StableId::new(&format!("topology-integrity-{role:?}")).expect("id"),
+        evidence_id: StableId::new(format!("topology-integrity-{role:?}")).expect("id"),
         principal_id: principal_id.clone(),
         role,
         trust_digest: verifier.trust_digest(),
