@@ -51,7 +51,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 -m unittest -v scripts.tests.test_hepta_ci_scope scripts.tests.test_hepta_ci_dependencies
+          python3 -m unittest -v scripts.tests.test_hepta_ci_scope scripts.tests.test_hepta_ci_dependencies scripts.tests.test_hepta_ci_v8_selection
           python3 -m unittest -v scripts.test_hepta_readiness_semantics
           python3 .github/scripts/test_hepta_blocking_ci_fanin.py
           python3 .github/scripts/test_hepta_runner_disk.py
@@ -193,8 +193,11 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
           HEPTA_CI_LANE: source-head
           SHARD_INDEX: ${{ matrix.shard }}
+          # Keep the command deadline inside shard 0's existing 120-minute job budget.
+          HEPTA_CI_COMMAND_TIMEOUT_SECONDS: ${{ matrix.shard == 0 && 6600 || 3600 }}
         run: >-
-          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/impact-test.json" --
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/impact-test.json"
+          --timeout-seconds "$HEPTA_CI_COMMAND_TIMEOUT_SECONDS" --
           python3 scripts/hepta_ci_dependencies.py --base "$BASE_SHA" --tested "$TESTED_SHA"
           --shard-count 4 --shard-index "$SHARD_INDEX"
           --output "$RUNNER_TEMP/cargo-impact.json" --run

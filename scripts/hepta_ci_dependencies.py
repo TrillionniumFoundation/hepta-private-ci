@@ -721,12 +721,21 @@ def execution_command(selected: dict, action: str) -> list[str] | None:
     if not selected["full_workspace"]:
         for package in selected["packages"]:
             packages.extend(["-p", package])
+    # hepta_ci_v8 resolves the production sandbox-enabled native artifact.
+    # Match that ABI only when this shard actually selects the wrapper crate;
+    # its optional default must remain unchanged for the release-pair canary.
+    features = (
+        ["--features", "codex-v8-poc/sandbox"]
+        if "codex-v8-poc" in selected["packages"]
+        else []
+    )
     if action == "test":
         return [
             "just",
             "test",
             "--locked",
             *(["--workspace"] if selected["full_workspace"] else packages),
+            *features,
         ]
     if action == "fmt":
         return [
@@ -743,6 +752,7 @@ def execution_command(selected: dict, action: str) -> list[str] | None:
             "--locked",
             *(["--workspace"] if selected["full_workspace"] else packages),
             "--all-targets",
+            *features,
             "--",
             "-D",
             "clippy::correctness",
