@@ -1,10 +1,10 @@
 {
-  "schema": "hepta.ndu.active-execution-status.v4",
-  "observed_at_utc": "2026-12-18 14:02:25 UTC",
-  "observed_at_user_time": "2026-12-18T09:02:25-05:00",
+  "schema": "hepta.ndu.active-execution-status.v5",
+  "observed_at_utc": "2026-12-18 15:12:40 UTC",
+  "observed_at_user_time": "2026-12-18 10:12:40 EST (America/New_York)",
   "status": "active_research_and_implementation",
   "branch": "research/ndu-recursive-multistep-20261218-81f0",
-  "evidence_head": "5d21f6f21744e35a224aac1c5003ef3ffbc58a78",
+  "evidence_head": "3ec75bf1bf7237bfc2be7708b7ca17eeff8a2a2b",
   "audit": {
     "main_snapshot": "1c9bba2f4add855f5f47bde99d340bad3b7ab731",
     "tracked_blobs": 12594,
@@ -251,6 +251,25 @@
         "inspect_result": "REQUEST_NOT_FOUND",
         "complete_evidence_and_cpu_protocol_commit": "a79c07591af6ae6606e9ff31c476e10689abde38",
         "actual_fallback": "one identical-science primary CPU execution"
+      },
+      "latest_evaluation": {
+        "observed_at": "2026-12-18T15:06:36.106375+00:00",
+        "job_id": "1a289b04e1c-774e-5a90",
+        "account": "qiqian",
+        "accelerator": "T4",
+        "ready": true,
+        "authenticated": true,
+        "profile_binding_ready": true,
+        "eligible": true,
+        "active_runtime_count": 0,
+        "blockers": [],
+        "source_blob": "c0bb754d284cae65ab1c35da6e51ab2de5bd4352",
+        "request_blob": "75f31d1b2dc01406200dadd6a4ffcc911edf5615",
+        "allocation_guaranteed": false,
+        "plan_started": false,
+        "scientific_execution": false,
+        "supersedes_previous_busy_observation_for_current_readiness": true,
+        "exact_ce_runtime_qualification": "pending_normal_interface_review"
       }
     },
     "kaggle": {
@@ -262,7 +281,21 @@
       ],
       "blockers": [
         "HTTP_ERROR"
-      ]
+      ],
+      "latest_evaluation": {
+        "observed_at": "2026-12-18T15:06:25.025667+00:00",
+        "job_id": "1a289b08ca5-774e-5a94",
+        "accounts": [
+          "qiqian",
+          "sunfo",
+          "tomas"
+        ],
+        "all_ready": false,
+        "blockers": [
+          "HTTP_ERROR"
+        ],
+        "source_blob": "3e8a54bdda42de4bc4312d7f285386f9d5ad8b38"
+      }
     },
     "rog_dependency_attempt": {
       "job_id": "1a288a15f4a-774e-4eef",
@@ -276,37 +309,78 @@
     "pr": 8612,
     "auto_merge_enabled": true,
     "merged": false,
-    "main_observed": "009f20254945e6a3b7220c9f43a22a0522d35940",
-    "head": "4036f0d5180eaf57884d40eee1400f433275f3e4",
-    "main_update_verified": "Seven reviewed PR blobs unchanged; three incoming main blobs disjoint and exact.",
-    "required_checks_bypassed": false,
-    "observed_at_utc": "2026-12-18 13:50:01 UTC",
+    "main_observed": "430f7da79585611adc14e192c1c349aa822f37ee",
+    "head": "4b00c2af8f447ab64fce3487423c1ed8b394901a",
+    "observed_at_utc": "2026-12-18 15:06:31 UTC",
+    "main_update_verified": "Only four added lifecycle test assertions in one disjoint file incorporated as second parent; previous reviewed dependency and deadline changes preserved.",
+    "mergeable": true,
+    "mergeable_state": "blocked",
     "check_runs": {
-      "observed_at": "2026-12-18 13:50:01 UTC",
-      "total": 48,
-      "retrieved": 48,
+      "total": 6,
+      "retrieved": 6,
       "counts": {
-        "success": 20,
-        "skipped": 5,
-        "neutral": 1,
-        "queued": 7,
-        "in_progress": 15,
-        "failure": 0
+        "queued": 6
       }
     },
-    "mergeable": true,
-    "mergeable_state": "blocked"
+    "previous_head": "4036f0d5180eaf57884d40eee1400f433275f3e4",
+    "previous_native_failure": {
+      "job_id": 155110862608,
+      "run_id": 50279809448,
+      "total_tests": 20884,
+      "passed": 20883,
+      "failed": 1,
+      "skipped": 69,
+      "failed_test": "codex-v8-poc tests::sandbox_feature_matches_linked_v8",
+      "linked_sandbox": true,
+      "crate_feature": false,
+      "command_exit_code": 100,
+      "raw_command_output_sha256": "86244c13238bcde99c56ebbcdbf86d6a430ba2704318c0dc878a300cf306c213",
+      "command_wall_seconds": 3814.583451251,
+      "timeout": false
+    },
+    "correction": "Select codex-v8-poc/sandbox for test and clippy only on actual shards containing the wrapper; leave its canary defaults and native assertion intact.",
+    "local_scope_dependency_selection_tests": 76,
+    "local_v8_environment_tests": 6,
+    "local_tests_passed": 82,
+    "local_linked_v8_test_executed": false,
+    "local_cargo_binary_available": false,
+    "just_fmt_exit_code": 0,
+    "peer_blob": "a8e813a30efbab0d8a0d768dbad4ea3600b038a5",
+    "previous_windows_jobs": [
+      {
+        "id": 155110863409,
+        "status": "cancelled",
+        "full_tool_log_characters": 8032453
+      },
+      {
+        "id": 155110863421,
+        "status": "cancelled",
+        "full_tool_log_characters": 7643659
+      }
+    ],
+    "windows_observation": "Complete fetched logs contain repeated BuildBuddy UNAVAILABLE and final cancellation; native tests not declared successful.",
+    "required_checks_bypassed": false,
+    "required_ci_complete": false,
+    "complete_failed_command_artifact": {
+      "artifact_id": 17235548912,
+      "file_id": "file_0000000097588212aa8ded4ee5973c61",
+      "bytes": 642795,
+      "sha256": "86d7e10325c47093435b5316f7f01cc0d39fd5a98ff2372b277b34781a68ca07",
+      "complete_members": 5,
+      "all_crc_and_hashes_verified": true,
+      "parts": 3,
+      "full_command_log_bytes": 5249670
+    }
   },
   "remaining": [
-    "Complete sealed new8 quality evaluation and preserve every registered comparison",
-    "Obtain and validate a real adaptive policy benefit under the fixed global objective; current fitted policy is constant FINISH throughout its feature domain",
-    "Identify and calibrate unknown conditional joint laws and real terminal quality, including general correlated events",
-    "Cross-process budget persistence, crash recovery and asynchronous cancellation semantics",
-    "Complete text/audio/image/video deliverable decoder chains and joint quality/synchronization",
-    "Joint encoder/neuron/generator/controller training under one specified objective",
-    "Execute learned-policy native/owner integration, and implement numerical/tensor/device execution with end-to-end measured costs",
-    "Complete independent finite-tree budget-potential reference and then evaluate learning benefit",
-    "Required CI completion and protected merge"
+    "Calibrate unknown conditional joint laws and real terminal quality, including general correlated events and encoder state sufficiency",
+    "Obtain a real adaptive-policy quality-cost benefit under a prospectively fixed objective; current learned policy and finite new8 catalogue select constant FINISH0",
+    "Complete cross-process budget durability, dispatch ambiguity, crash recovery and cancellation semantics",
+    "Complete text/audio/image/video media delivery and joint quality/synchronization/cost measurement",
+    "Jointly train encoder, neuron/generator and controller under the specified global objective with independent content and matched total costs",
+    "Complete the frozen CE/logmoment finite-law execution, then investigate statistical law error and learning rather than claiming finite checks prove it",
+    "Implement and measure HIA numerical/tensor/device execution beyond the verified integer native decision gate",
+    "Finish the required native CI on the corrected head and protected merge"
   ],
   "work_mode": {
     "scheduled_continuation_tasks_created": false,
@@ -386,7 +460,13 @@
       "post_validation_failure_nonrefundable": true
     },
     "cross_process_journal": false,
-    "arbitrary_async_cancellation_guarantee": false
+    "arbitrary_async_cancellation_guarantee": false,
+    "durable_followup": {
+      "status": "design_and_implementation_in_progress",
+      "scientific_execution": false,
+      "cross_process_closed": false,
+      "external_exactly_once_claim": false
+    }
   },
   "controlled_continuation": {
     "source": "3f3d8dc54d84d20ca6395e4d7c3d6cd887e95db6",
@@ -423,10 +503,47 @@
       "linear_mac": 8782872576,
       "one_owner": true,
       "old_unknown_and_two_call_failure_preserved": true
+    },
+    "learned_policy_native": {
+      "status": "actual_complete_and_independently_read_back",
+      "science_freeze": "173b34111960085fd056eba01d46629040ffe16d",
+      "execution_freeze": "ce777f783fcf76b34111cf59b9bc74697c075481",
+      "evidence_commit": "a85c68c9d3e7a2a5765c27620702ddb35c6f404f",
+      "job_id": "1a2898f8c36-774e-598a",
+      "exit_code": 0,
+      "frozen_policy": "95a5dde9715957e275ef58dea984a33b2132ec99",
+      "actual_native_calls": 1,
+      "actual_action": 0,
+      "entered_batch_nfe": 2,
+      "completed_batch_nfe": 2,
+      "sample_nfe": 16,
+      "linear_mac": 1097859072,
+      "owner_start_revision": 0,
+      "owner_final_revision": 2,
+      "closed": true,
+      "unentered_capacity": 14,
+      "unused_capacity_after_close_is_reusable": false,
+      "independent_audit_passed": 10,
+      "independent_audit_total": 10,
+      "source_body_wall_seconds": 36.146625774,
+      "source_body_cpu_seconds": 19.682755465,
+      "endpoint_sha256": "93aa2a3f7d60b266af006d12215d7c605a52762a61fb15daabd9259be32ca87f",
+      "npz_bytes": 114992,
+      "npz_sha256": "5f18ae4949688139adccb6ea58757e0ef7084f4ac26bfe8a94cb1cc838b78b87",
+      "endpoint_equals_original_finish0": true,
+      "parameter_hashes_unchanged": 75,
+      "original_agent_artifacts": 36,
+      "root_additional_readback_artifacts": 3,
+      "original_unknown_not_zero": true,
+      "adaptive_quality_gain": false,
+      "wall_clock_speedup_claim": false,
+      "known_continuation_family_batch_nfe": 36,
+      "known_continuation_family_sample_nfe": 288,
+      "known_continuation_family_mac": 19761463296
     }
   },
   "new_content": {
-    "status": "encoder_and_generation_actual_complete_decisions_sealed_quality_pending",
+    "status": "encoder_generation_sealed_decisions_and_independent_quality_complete",
     "source_freeze": "523a9aaf74a2dc44f852559ed85ea5bf31b3d5f3",
     "job_id": "1a2890d1365-774e-538a",
     "exit_code": 0,
@@ -491,8 +608,27 @@
       "files_read": 37,
       "quality_files_read": 0,
       "model_calls": 0,
-      "phase_b": "authorized_once_after_full_member_and_source_binding_admission",
-      "planned_phase_b_checks": 733
+      "phase_b": "complete_733_of_733",
+      "planned_phase_b_checks": 733,
+      "phase_b_evidence_commit": "af109cd7b848ccc6f82389e1a2f874cf1a64d428",
+      "phase_b_manifest_blob": "66694efe9d05eb0dd7d35132f493ff8c7d39a263",
+      "phase_b_result_blob": "984dd2c9e045671c20ea5166415cb5b506c50d1b",
+      "phase_b_started_utc": "2026-12-18T14:03:08.781484+00:00",
+      "phase_b_wall_seconds": 6.422187641,
+      "phase_b_cpu_seconds": 4.829795,
+      "phase_b_exit_code": 0,
+      "phase_b_checks": 733,
+      "phase_b_passed": 733,
+      "image_metric_pairs": 480,
+      "batch_metrics": 60,
+      "policy_returns": 144,
+      "ce_cells": 48,
+      "maximum_ce_error": 1.76294e-16,
+      "root_all_artifact_hashes_and_733_rows_verified": true,
+      "model_or_policy_reruns": 0,
+      "adaptive_gain_observed": false,
+      "all_cells_same_as_constant_finish0_and_finite_catalogue_hindsight": true,
+      "independent_content_population_claim": false
     }
   },
   "real_state_policy_learning": {
@@ -595,21 +731,114 @@
     "scope": "Positive proportional one-dimensional common Brownian noise; includes all tied resets and physical fees. No general multidimensional correlated law or real-generator identification."
   },
   "budget_potential": {
-    "status": "proof_peer_review_and_core_ast_complete_reference_preparation",
-    "source": "807b77b22b0306e2993538f92f465675139042c5",
-    "core_sha256": "86384942eb35bae6b2f8236847c562289ba984332972d0e150f6de614c9e2a95",
-    "peer_blob": "b3cf6f1e5ca1e0fb297db78dd4ad85960d3461cb",
-    "pathwise_identity": "R_tilde=R+P(B0), P(B)=lambda*B+L",
-    "continuation_gain": "D*exp(-eta*r_tilde)<=D<=1",
+    "status": "actual_2892_complete_independent_full_archive_readback",
+    "science_freeze": "a9629157a68ac36a921380ed2c1b3925b4795c02",
+    "protocol_blob": "91fb41749ddee3aeb973f491cd05c3589186387d",
+    "evidence_commit": "c33a5339e6bd39227503cabcfd88769d21b0371c",
+    "result_blob": "de07bde20b98e1d7858d71d6b1ce41a8b6a82a77",
+    "profiles": 240,
+    "records": 2892,
+    "passed": 2892,
+    "numerical_comparisons": 16090,
+    "boolean_predicates": 5535,
+    "full_paths": 8160,
+    "max_shifted_ce_error": 6.861808021958838e-15,
+    "absolute_tolerance": 2e-12,
+    "unchanged_optimal_policy": true,
+    "observed_ce_regret": 0,
+    "original_gain_greater_than_one_profiles": 84,
+    "original_max_continuation_gain": 2.718281828459045,
+    "shifted_max_continuation_gain": 1,
+    "actual_started_utc": "2026-12-18T14:37:59.944361+00:00",
+    "exit_code": 0,
+    "wall_seconds": 8.634955952,
+    "child_user_cpu_seconds": 4.394986,
+    "child_system_cpu_seconds": 0.331943,
+    "peak_rss_kib": 18520,
+    "complete_cases_bytes": 8712013,
+    "complete_cases_sha256": "5b9c92b881074fb540e4afaf5a0459aff40f8337e30efc1112b9e2aad7dea13c",
+    "gzip_bytes": 1068663,
+    "gzip_sha256": "11d63620186be7fd863814b9d55c096134c36ad3df6febeccede5bb64d0b35ba",
+    "ordered_archive_parts": 5,
+    "root_full_concatenation_decompression_and_case_readback": true,
+    "original_archival_type_error_preserved": "0a83faf218199f63b585b7f8e37a0ec42c093773",
+    "representation": "R_tilde=R+lambda*B0+L with exact terminal correction",
+    "numerical_execution": true,
+    "model_calls": 0,
+    "fit_calls": 0,
+    "old_policy_order_changed": false,
     "strict_contraction_requires": "uniform D<=beta<1 on every unknown continuation",
-    "planned_profiles": 240,
-    "planned_records": 2892,
-    "numerical_execution": false,
-    "old_policy_order_changed": false
+    "ce_conditioning_or_training_speedup_proven": false
   },
   "frontier_reconciliation": {
     "head": "88e968f19ef0b35e3acd12ad4e4b4cd619624446",
     "report": "FRONTIER_RECONCILIATION_20261218_ZH.md",
     "python_results_substitute_for_rust_checks": false
+  },
+  "discount_frontier": {
+    "status": "post_observation_finite_catalogue_diagnosis_complete",
+    "source_freeze": "fc4323f6ace3e0bae2a6db815146ee177feedba2",
+    "evidence_commit": "47ed63e8694e7e696704e27b720abd8926ba5f4c",
+    "result_blob": "31adb2e6e7f06c0fff50a7ac24792a237868cf84",
+    "records": 120,
+    "passed": 120,
+    "max_error": 1.7131938086997847e-16,
+    "absolute_tolerance": 2e-12,
+    "observed_quality_improvements": 36,
+    "paired_comparisons": 48,
+    "full_return_improvements": 0,
+    "full_return_ties": 0,
+    "paired_return_difference_range": [
+      -0.08290645514372226,
+      -0.02367122834104102
+    ],
+    "ce_cells": 48,
+    "finite_catalogue_pointwise_finish0_dominance": true,
+    "kappa": "binary64(log(2)/32)",
+    "price": "1/256",
+    "alpha": "1/2",
+    "actual_model_reruns": 0,
+    "policy_refits": 0,
+    "objective_retuned": false,
+    "v1_schema_failure_records": 0,
+    "v2_passed_records_before_bracket_error": 118,
+    "v3_analytic_root_bracket_not_data_retuning": true,
+    "original_failures_preserved": true,
+    "counted_encoder_plus_16_nfe_mac": 657124098048,
+    "counted_encoder_plus_2_nfe_mac": 649439084544,
+    "counted_arithmetic_reduction_fraction": 0.011694919615379273,
+    "end_to_end_wall_speedup_claim": false
+  },
+  "global_risk_clock_hjb": {
+    "status": "conditional_verification_proof_and_independent_math_review_complete",
+    "evidence_commit": "2be9d50cc3799afd1ca4df89dfdddf8cc13587b8",
+    "final_derivation_blob": "0013105fd758a4b3288127b5fb49a033ce714897",
+    "peer_blob": "405bfd7d32d29e486938c6bd4b849592759290a2",
+    "risk_transport_term": "-delta*eta*V_eta",
+    "entropic_diffusion_term": "-eta/2 * |sigma^T grad_s V|^2",
+    "paid_reset_and_real_finish": true,
+    "finite_intensity_jump_exponential_integrability_required": true,
+    "first_passage_boundary_distinct_from_poisson_jump": true,
+    "exact_gaussian_omitted_transport_residual": "-kappa*eta*D^2*sigma^2*tau/2",
+    "general_smooth_solution_existence_proven": false,
+    "actual_generator_law_identified": false
+  },
+  "ce_logmoment": {
+    "status": "source_and_872_case_protocol_frozen_no_execution_yet",
+    "science_freeze": "3ec75bf1bf7237bfc2be7708b7ca17eeff8a2a2b",
+    "source_manifest_blob": "bf16cde9e2f872604c6c0f361bc421d592b3cb9c",
+    "protocol_blob": "231d84fb8b3fcf9029fe976d81bd6fb5aeccdaaf",
+    "protocol_sha256": "482a63e46b53fe3a3660971c809698535d64ebfefc0f357408535c509f47bcac",
+    "peer_blob": "71e3c7949943acc566a91840bb3d2ece796ad8c4",
+    "root_source_review_blob": "82b5af694b4ebca53f6b963a7073cac92dca47d4",
+    "planned_records": 872,
+    "planned_numerical_comparisons": 3226,
+    "planned_boolean_predicates": 1788,
+    "planned_full_paths": 2176,
+    "root_all_13_file_hashes_verified": true,
+    "scientific_execution": false,
+    "resource_qualification_in_progress": true,
+    "reason": "Direct CE/logmoment avoids U saturation; exact probability accumulation protects tiny-eta normalization.",
+    "law_estimation_error_or_backbone_training_closed": false
   }
 }

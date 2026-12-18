@@ -1,6 +1,6 @@
 # 全局 NDU 输出组合：当前实物、方法修正和系统连接
 
-更新观察：2026-12-18 09:02 EST（America/New_York；14:02 UTC）；CI最后完整读取于08:50 EST。本页接续 [AUDIT_AND_DESIGN_ZH.md](AUDIT_AND_DESIGN_ZH.md)，以已保存的源码、实际运行及完整结果为准。研究分支为 `research/ndu-recursive-multistep-20261218-81f0`。源码发布、数学推导、真实执行和独立读者核对分别标明。
+更新观察：2026-12-18 10:12:40 EST (America/New_York)；2026-12-18 15:12:40 UTC。本页接续 [AUDIT_AND_DESIGN_ZH.md](AUDIT_AND_DESIGN_ZH.md)，以已保存的源码、实际运行及完整结果为准。研究分支为 `research/ndu-recursive-multistep-20261218-81f0`；本文汇总证据至 `3ec75bf1`，CI修复分支另至 `4b00c2af`。源码发布、数学推导、真实执行和独立读者核对分别标明。
 
 ## 1. 可行路线与当前判断
 
@@ -36,9 +36,12 @@ Merton 提供动态规划、资源边际价值和风险管理的建模方式。�
 | 旧8真实状态critic拟合 | 源33282776；实际b4353916 | 两次ridge求解、5头60系数；4840/4840独立Decimal核验 |
 | 固定策略全域诊断 | 源4025fbf3；实际d7d83193 | 精确Fraction证明全特征域FINISH严格占优；最小分差0.0091754894 |
 | 新8独立编码和生成 | 编码0a44c373；全归档66bcfd69 | 一次CLIP/encoder批次，624 batch/4992 sample生成NFE |
-| 新8先封存决策 | 读者dfbf1af4；决策c812aa29；seal1a7cc77d | 144/144均FINISH0，未打开质量文件；127成员原件准入完成；质量阶段已获一次执行授权 |
+| 新8封存决策及独立质量 | 决策c812aa29；seal1a7cc77d；结果af109cd7 | 144/144均FINISH0；随后733/733核对，48项CE等于常量与有限目录事后最优 |
 | 共享噪声联合首达 | 源ef4d8534；实际3cc41640 | 315/315，mpmath70参考；严格限定正向比例rank-one共享噪声 |
-| 已学习策略native计划语义 | 源6f725900；实际5d21f6f2 | 4/4组、16预算/顺序情形；真实学习策略接线尚在准备 |
+| 已学习策略native计划语义 | 源6f725900；实际5d21f6f2 | 4/4组、16预算/顺序情形 |
+| 已学习策略接真实HIA/owner | 科学173b3411；执行ce777f78；结果a85c68c9 | 1次真实native选择FINISH0，2 batch/16 sample NFE；独立10/10及完整字节复核 |
+| 预算势完整独立参考 | 科学a9629157；结果c33a5339 | 240 profiles、2892/2892；16090数值比较、8160完整路径 |
+| 新8收益边界诊断 | 科学fc4323f6；结果47ed63e8 | 120/120；36/48质量改善，0/48完整净回报改善；两次方法失败完整保留 |
 
 完整law导数的 [RESULT_ANALYSIS_ZH.md](first_passage_sensitivities/RESULT_ANALYSIS_ZH.md) 保留238个数值比较和10个结构/拒绝检查。mu-law遗漏造成0.4318793755的实际差异；固定max-cap模型的负预算边际值是模型行为，不能裁成非负。科学body wall273.019958秒、CPU243.242499秒；外层278.906919秒。该结果验证有限已知law的导数，没有由此训练真实encoder或权重场。
 
@@ -96,11 +99,32 @@ matched总体MSE/余弦：Euler8为1.0621468324/0.8845937677；Heun4为0.8836861
 
 新增8个异质内容在固定来源SHA、几何、单帧及旧/新RGB和官方预处理排重后，已实际完成一次CLIP/encoder批次与624 batch/4992 sample生成NFE。编码648,341,225,472 MAC、生成342,532,030,464 MAC，已知两阶段合计990,873,255,936 MAC。生成的115个结果文件及完整127成员原归档17,598,687字节已在66bcfd69发布；原SHA256为81e7ed4d802a1199674d2740d5e68a70babcc5b152183cb8d2abec124734b680。历史未知启动不计为零。新内容包括摄影、纹理和显微图像，不能被写成iid自然照片总体或预训练数据之外的样本。
 
-新8两阶段读者的12件源、输入ABI与协议在任何新质量读取前冻结。Phase A实际只读取37个index/context/noise/node0文件，144个风险/预算/cohort决定均为FINISH0；全部决定原件、逐行gzip、source前后身份和封存清单已推至c812aa29与1a7cc77d。归档已通过普通Git读到本地并核对完整长度/SHA256/Git身份，127成员CRC/SHA/size、115件结果清单、7件科学源码、冻结策略原字节均已核验，质量Phase B已获得一次执行授权。该阶段将逐项保留733个独立比较、所有基线与不利结果；624次离线采集调用不会因选择2 NFE的部署路径而退款。
+新8两阶段读者的12件源、输入ABI与协议在任何新质量读取前冻结。Phase A只读取37个index/context/noise/node0文件，144个风险/预算/cohort决定全部FINISH0，并在c812aa29与1a7cc77d封存。随后Phase B于14:03 UTC实际完成733/733：480个逐图指标比较、60个批次质量、144条已封存策略回报、48个CE及1项身份绑定；最大CE差1.76294e-16，统一阈值2e-12。原始结果、逐行记录、失败传输记录和root全部文件/733行复核已发布 [af109cd7](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/af109cd7b848ccc6f82389e1a2f874cf1a64d428)。没有重新运行模型、选择器或拟合。48个评价单元中，冻结策略都与常量FINISH0、有限树及五方法目录事后最优相同；这些不是48个独立内容批次。624次离线采集调用不会因部署选择2 NFE而退款。
 
 [共享噪声联合首达](shared_noise_rank_one_v1/RESULT_ANALYSIS_ZH.md) 已实际315/315完成。对X_m=x_m+a_m Z、a_m>0的同一漂移Brownian路径，首事件由最小归一阈值及全部并列cell决定；超时law是同一存活过程的推前测度，不能拆成独立高斯。所有并列reset费用进入预算预留。共同噪声不改变单cell边际命中率，却会改变组合效用：注册加法质量的风险厌恶CE不高于独立噪声，互补乘积质量则可更高。315项中的最大浮点差2.659e-15，质量守恒高精度差2.201e-67；完整检查和36行组合原件保留。该解析子类没有覆盖一般多维相关噪声或识别现实生成器law。
 
-[预算势变换](budget_potential_v1/DERIVATION_ZH.md) 已完成逐路径推导和独立数学审阅，94行核心实现目前只做AST准入，独立整路径数值参考正在冻结。取P(B)=lambda B+L，变换running reward为r+P(B)-D P(B')，终端为q+P(B_T)。在真实费用C、B'<=B-C、-lambda C<=r<=0、q>=-L下，各变换收益非负，整条回报恰好增加P(B0)，固定初态策略排序不变。Bellman续值因子变为D exp(-eta r_tilde)<=D，得到非扩张；严格收缩仍需统一D<=beta<1。该表示变化保留etaD和完整联合law，不会凭空消除CE条件数，也不会把已冻结的常量head变成动态策略。
+[预算势变换](budget_potential_v1/DERIVATION_ZH.md) 已完成240 profiles、2892/2892独立全路径验证，结果在 [c33a5339](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/c33a5339e6bd39227503cabcfd88769d21b0371c)。16090个数值比较、5535个布尔条件、8160条完整路径全部保留，最大CE差6.8618080e-15；所有初态最优策略不变、独立CE regret为0。原表示有84个profile的续值权重大于1，最大e；变换后最大不超过1。P(B)=lambda B+L、r_tilde=r+P(B)-D P(B')、q_tilde=q+P(B_T)使完整回报恰加P(B0)。在真实费用和质量下界合同内，变换收益非负，续值因子D exp(-eta r_tilde)<=D；严格收缩仍须统一D<=beta<1。完整8,712,013字节案例经无损gzip分为五件交付，root重接、解压并逐字核验原件及全部计数；归档步骤曾发生的TypeError原回执另行保留，没有科学重跑。实际wrapper墙钟8.635秒；这不是大模型训练时间。
+
+### 固定偏好下，为什么质量上升仍选最短交付
+
+[收益边界推导与120项核对](discount_frontier_v1/RESULTS_ANALYSIS_ZH.md) 直接使用已保存的新8指标，保持原alpha=1/2、lambda=1/256、kappa=log(2)/32。设候选比FINISH0多用Delta，完整回报改善要求
+\[
+q_c>e^{\kappa\Delta}q_0+\frac{\lambda}{\kappa}\operatorname{expm1}(\kappa\Delta).
+\]
+48个配对候选中36个原质量更高，但48个完整净回报全部更低，差值从-0.08290646至-0.02367123。在两个matched总体中，Heun4的质量约0.69937/0.69395，而相应16 NFE门槛约0.75405/0.75190。逐保存seed的支配进一步使48个有限目录CE单元都选择FINISH0。这里是观察后的方法诊断，不能当成新盲评或推广到未执行动作；没有用此结果调整原费用或迟延偏好。
+
+该诊断第一版因旧方法名不匹配在0案例处退出；第二版完成118项后发现根区间的任意上界不够；第三版由公式证明解析上界，再完成同一组120项，最大差1.7132e-16。失败均保留，容差和数据不变。编码成本也保留：已计数encoder+16 NFE为657,124,098,048 MAC，encoder+2 NFE为649,439,084,544 MAC，差约1.1695%；decoder调用减少87.5%不能称为端到端同幅加速。
+
+### CE坐标与连续时间全局风险
+
+[直接CE/logmoment推导](budget_potential_v1/ce_logmoment_followup/DERIVATION_ZH.md) 进一步得到
+\[
+(TW)(s,B,\eta)=\max_a-\eta^{-1}\log E_a
+e^{-\eta[r+D W(s',B',\eta D)]}.
+\]
+eta=0使用期望分支。同一联合law及可行动作集下，D<=beta给出supnorm的beta Lipschitz界，与r的符号无关；有限层一致head误差按折扣传播。预算势在CE中只是P(B)平移。数值实现使用准确概率加权的expm1/log1p及大跨度logsumexp，直接保留CE/logmoment，避免大P下U舍入到1/eta后丢失动作差异。872项新协议、全部源码、root与独立静态审阅已冻结为3ec75bf1，此观察时尚未科学执行；该阶段没有新增训练、内容或模型调用。TV条件law误差仍可含指数跨度因子，有限点数值通过不能证明未知law已估准。
+
+[全局风险时钟HJB](global_risk_clock_hjb_v1/DERIVATION_ZH.md) 已写出连续状态(s,B,eta)下的完整控制算子，其中必须包含-delta*eta*V_eta、entropic扩散项-eta/2*|sigma^T grad V|^2、付费reset的联合跳跃算子和真实FINISH障碍。有限强度跳跃与首达边界分别处理，避免把触阈reset误当独立Poisson到达。条件验证证明以光滑候选、非爆炸、指数可积/一致可积及可达最优控制为前提；Gaussian例中漏掉风险输运项会留下精确非零残差。推导与独立审阅已发布2be9d50c；一般解的存在性、现实生成器law和端到端训练仍需工作。
 
 ## 5. HIA 的已完成范围
 
@@ -110,7 +134,7 @@ matched总体MSE/余弦：Euler8为1.0621468324/0.8845937677；Heun4为0.8836861
 
 此前合成actor与HIA的61440点greedy串联也已完成。现在原13,728字节native ELF已实际接到真实owner和MUNI decoder：原门三次返回1→2→0，同一owner revision从0→2→4→6并完成16 NFE；保存OUTPUTS.npz与不经过native的既有连续轨迹逐字一致。75个参数、生成RNG和forward身份前后不变，旧预算拒绝加两项stale/closed拒绝均没有额外工作。完整35件原件已在20ef74d9发布。这里的三个分数是预定义控制路径，不能说成已由学习head决策。
 
-接下来的[学习策略计划接口](terminal_finish/budget_owner_v1/policy_native_plan_v1/DESIGN_ZH.md) 已冻结，独立数学审阅与4组stdlib参考均通过。根full列必须先到node1，再按实际后继与etaD重新使用同一冻结子策略；不能把head列号直接当跳node7的动作ID。用0/1与非候选I32_MIN编码实际有限binary64分数次序，严格保留比较和FINISH并列规则，不引入定点量化误选。16个预算/分数情形、相邻浮点数反例和旧revision拒绝已有实际结果；真实FrozenPlanner→native→owner最小2 NFE接线的具体runner与独立审计仍在准备。
+[学习策略计划接口](terminal_finish/budget_owner_v1/policy_native_plan_v1/DESIGN_ZH.md) 已从语义参考推进到真实执行。冻结的旧8策略95a5dde9通过FrozenPlanner读取实际前向可见状态，以0/1和非候选I32_MIN编码有限binary64分数次序，原13,728字节HIA native实际返回FINISH0；同一owner实际进入并完成2 batch NFE，revision 0→2后关闭，14个未进入额度不能再次消费。终点SHA256为93aa2a3f7d60b266af006d12215d7c605a52762a61fb15daabd9259be32ca87f，与原FINISH0逐字相同，75个权重及RNG/forward身份不变。10/10独立NumPy/Decimal审计、全部36件原件和root逐文件/NPZ核对见 [a85c68c9](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/a85c68c9d3e7a2a5765c27620702ddb35c6f404f)。真实源body墙钟36.147秒、CPU19.683秒；此前固定16 NFE路径墙钟24.036秒、CPU18.712秒，环境工作不同，不能据调用数宣称墙钟加速。已知连续轨迹家族含旧失败2、连续16、固定HIA16及学习策略2，共36 batch NFE、288 sample NFE、19,761,463,296 MAC，历史未知执行继续单列。
 
 当前native组件执行有限整数预算合法性和排序。拟合head、NDU指数矩、浮点张量与设备后端仍需各自实现与测量；HIA能落实这些运算和状态契约，原生执行本身不保证目标最优或训练加速。
 
@@ -124,27 +148,29 @@ matched总体MSE/余弦：Euler8为1.0621468324/0.8845937677；Heun4为0.8836861
 
 已优先核对正常Colab/Kaggle接口。10:57的Colab CPU配置可用，但正常/研究runner单文件限制为32/128 MiB，现1.315 GB MUNI与932 MB CLIP不能在该已暴露接口直接落地；没有可用的独立预挂载资产参数。Kaggle三个已配置账号正常evaluate均HTTP_ERROR。ROG依赖准备实际遇到Disk quota exceeded。没有改变quota、账号、锁或接口限制。实际图像实验继续使用HeptaRuntime desktop已有CPU参考环境；小型推导验证与独立读者用本地CPU。原始资源证据在runtime_recovery_round4。13:20 UTC对小型共享噪声参考进一步尝试正常Colab plan，实际回报NO_READY_ACCOUNT/ACCOUNT_OR_REQUEST_BUSY；inspect回报REQUEST_NOT_FOUND，未发生科学dispatch。完整失败及随后预先冻结的CPU fallback协议已发布a79c0759。同一科学源在primary CPU唯一执行315项，wall11.757秒、CPU10.932秒、峰值25.76MB，不能写成Colab通过。
 
+15:06:36 UTC新增的普通Colab T4 evaluate已实际返回qiqian ready/authenticated/eligible/profile_binding_ready=true，活动runtime为0且无blocker；原文c0bb754d与请求75f31d1b保留。同轮Kaggle三个配置仍HTTP_ERROR，原文3e8a54bd。该ready状态更新此前13:20的忙态判断，但不是allocation保证，也没有发生科学dispatch。正在按正常接口核对冻结CE运行要求的Python3.12.16、mpmath1.3.0及外层限制；MUNI大权重的staging/FSIZE问题和缺少媒体decoder资产是另一组具体条件。
+
 在已命名资产目录的只读盘点中，MUNI已有image/audio/text encoder与部分feature decoder；完整媒体链仍有具体缺口：text checkpoint中的Gemma部分为LoRA而非完整基础模型，audio feature输出还需桥接及AudioLDM波形生成，image feature交付还需外部图像decoder，video不在此次核实的MUNI三模态链内。原venv没有相应依赖，检查的默认缓存未找到这些完整外部资产。不能把此有限目录观察扩写成整台机器都没有文件；也不能把同为768维当作不同encoder语义可互换。
 
 PR [#8612](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8612) 恢复r19所需四个原r18依赖，并将shard0命令截止6600秒对齐原120分钟job预算，保留全部测试和fail-closed判定。原失败实际为3600秒外层kill，8891条PASS后未形成完整Summary；未把不完整日志当通过。
 
-main已经推进到 `009f20254945e6a3b7220c9f43a22a0522d35940`。本PR已在保留七个已审文件字节的同时合入三件不重叠的main源，现head `4036f0d5180eaf57884d40eee1400f433275f3e4`；两向diff逐项核对。13:50:01 UTC完整48项检查中20项success、5项skipped、1项neutral、7项queued、15项in_progress，没有已报告失败；PR仍open、mergeable但blocked，auto-merge保持。没有把队列当完成，也没有绕过必需检查。
+main已观察到430f7da79585611adc14e192c1c349aa822f37ee。此前head4036f0d5的shard0这次真实跑完20884项，20883通过、1项失败、69跳过；唯一失败为codex-v8-poc的sandbox_feature_matches_linked_v8，已链接库为sandbox=true，而包装crate的Cargo feature=false，命令exit100。根因是生产archive/binding和测试参数不一致。修复4b00c2af只在实际选择该crate的test/clippy命令中传codex-v8-poc/sandbox，保留原断言、canary两种配置、全部测试和时限；同步纳入main一件不重叠文件的四行测试断言。本地76项作用域/依赖/新回归及6项V8环境检查全部通过，just fmt退出0；当前环境没有Cargo，真实链接验证交由必需CI。15:06 UTC新head初次读到6项queued，PR open、mergeable但blocked，auto-merge保持。两个旧Windows作业完整日志有反复BuildBuddy UNAVAILABLE与最终cancelled，不能当通过；没有绕过必需检查。
 
 现有512000字节blob gate已对6ab34ced→acaccea1的4件实际变更运行并退出0；10.24MB不可替代原始结果ZIP采用项目已有精确路径allowlist机制。新critic完整1048行以无损gzip交付，解压与原1,086,660字节逐字一致，没有删案例或更改数值。
 
-仓库要求的just fmt已执行；这些实验路径没有注册formatter owner，输出为No changed files need formatting。源码另做实际AST/compile或完整运行；不能把fmt退出0称为Ruff/Rustfmt内容审查。
+仓库要求的just fmt已执行。本轮CI修复工作树的formatter实际整理新Python测试，退出0；研究路径的此前输出为No changed files need formatting。源码身份、独立数值运行及各阶段的具体格式化范围分别记录，不能把未注册路径的fmt退出0当作内容审查。
 
 ## 7. 当前系统完成条件
 
 | 连接 | 当前已达到 | 继续闭合的具体判据 |
 | --- | --- | --- |
-| 全局目标与训练 | H4有限训练、risk-clock、稳定critic、旧8五head实际拟合、预算势证明 | 未知联合law校准；克服当前常量最优/常量近似限制；encoder与生成器共同更新 |
+| 全局目标与训练 | H4有限训练、risk-clock、稳定critic、旧8五head实际拟合、完整HJB条件验证 | 未知联合law校准；真实质量/成本收益；encoder与生成器共同更新 |
 | 首达/重置事件 | 单cell完整核/导数、多事件、duration、rank-one共享噪声315项 | 一般相关多cell事件核及现实生成器law校准 |
-| 真实生成状态 | 同owner连续16 NFE与原native固定轨迹均完成，字节一致 | 跨进程持久化/崩溃/取消；实际已学习策略接线 |
-| 真实质量 | 旧不利结果完整保留、新8编码/624 NFE生成、144决定预先封存 | 733项新质量核验，独立内容与算力质量曲线 |
+| 真实生成状态 | 连续16 NFE、固定HIA16 NFE、已学策略HIA实际2 NFE均完成 | 跨进程持久化、崩溃、dispatch不确定与异步取消 |
+| 真实质量 | 新8完整归档、144决定先封存、733独立核对、120边界诊断 | 更多独立内容与端到端算力质量曲线；当前固定目标下无自适应增益 |
 | 全模态 | 图像feature链及部分encoder/decoder参数已查明 | 文字/波形/图像媒体/video交付链，联合质量、同步与费用law |
-| HIA接入 | 6785 native/VM对照、真实固定轨迹、4组学习计划语义参考 | 已学习head的真实接线，NDU浮点/张量/设备后端和端到端实测 |
-| 预算势方法 | 逐路径恒等式、非扩张证明、独立数学审阅、94行核心AST准入 | 240 profiles/2892条独立全路径数值参考；真实学习收益与误差估计 |
-| 仓库修复 | 依赖/CI deadline修复已推；48项中20成功 | 余下必需CI实际结束及受保护合并 |
+| HIA接入 | 6785 native/VM对照、固定轨迹、已学head接真实owner | NDU浮点、张量、设备后端及端到端实测 |
+| 预算势与CE | 势恒等式及2892项全路径参考完成；CE源码/872项协议已冻结 | CE实际有限验证、未知law误差与真实训练收益；不能由坐标变换推断训练加速 |
+| 仓库修复 | r19依赖、deadline、实际V8配置修复均已推；82本地回归通过 | 修复head的必需CI实际结束、Windows服务故障辨明及受保护合并 |
 
 工作由证明、实现、实际执行、独立读取结果和方法修正连续推进；未创建小时续研任务。当前事实仍不能支持“全模态基础模型完成”“全面替代BP”“全部blocker闭合”或“已完成二十小时主动研究”。
