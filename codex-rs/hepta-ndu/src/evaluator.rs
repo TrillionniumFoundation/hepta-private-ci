@@ -30,6 +30,7 @@ use crate::evaluation_digest::digest_profile;
 use crate::evaluation_digest::push_axis_values;
 use crate::scoring::pareto_frontier;
 use crate::scoring::score_frontier;
+use crate::scoring::validated_scalarization_weights;
 
 const MAX_CONTRIBUTIONS: usize = 4096;
 const MAX_CANDIDATES: usize = 128;
@@ -87,6 +88,9 @@ pub fn evaluate_candidates_with_policy(
     mut policy: EvaluationPolicyV1,
 ) -> Result<NduEvaluationReceiptV2, NduError> {
     validate_profile(&mut profile)?;
+    if let Some(scalarization) = &scalarization {
+        validated_scalarization_weights(&profile, scalarization)?;
+    }
     validate_contribution_envelope(&set)?;
     let validated_policy = validate_evaluation_policy(&profile, &mut policy)?;
     let evaluation_policy_digest = digest_evaluation_policy(&policy);
@@ -264,8 +268,10 @@ pub fn canonical_evaluation_policy_digest(
     Ok(digest_evaluation_policy(&normalized_policy))
 }
 
-/// Returns the canonical digest of a scalarization profile after validating and
-/// normalizing it. This does not register or authorize the profile.
+/// Returns the canonical digest after sorting and rejecting duplicate axes.
+/// Utility-axis membership, weight range and unit sum require a utility profile
+/// and are checked by the evaluator and production owner. This digest alone
+/// does not register or authorize the scalarization profile.
 pub fn canonical_scalarization_digest(
     profile: &ScalarizationProfile,
 ) -> Result<Digest32, NduError> {

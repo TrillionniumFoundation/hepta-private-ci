@@ -1,0 +1,180 @@
+{
+  "schema": "hepta.ndu.scalarization-admission-candidate.v1",
+  "status": "PREPARED_NOT_EXECUTED",
+  "source_base": "430f7da79585611adc14e192c1c349aa822f37ee",
+  "patch_git_blob": "cf9b1219cda3d3f0cf09c1ef046eeec516251c96",
+  "patch_sha256": "5cfce31aeb38bee64713867e45dd909214af491b0d47f0008e7b60ebebc6ede3",
+  "patch_bytes": 8402,
+  "files": [
+    {
+      "path": "codex-rs/hepta-ndu/src/scoring.rs",
+      "preimage": {
+        "git_blob": "f47a251bdfc46bf2294bc18049c73b322f47808c",
+        "computed_git": "f47a251bdfc46bf2294bc18049c73b322f47808c",
+        "bytes": 5450,
+        "sha256": "84b3d8c6ba7daefd67b6676ffebe5234a125c5bdbc38def9e38a7d175202d9a7"
+      },
+      "candidate": {
+        "git_blob": "0d7be0b8a5731013cbe8bc0265889e652e35f2fd",
+        "bytes": 5794,
+        "sha256": "1f9b8ce4cbb2fa40b362dc07918306a83c6e79ef87e6de5f0ec65b48f1c66f25",
+        "lines": 170
+      },
+      "added_lines": 18,
+      "removed_lines": 8
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/evaluator.rs",
+      "preimage": {
+        "git_blob": "072b84f7abd0cd4276092b0afd24af22a49f4032",
+        "computed_git": "072b84f7abd0cd4276092b0afd24af22a49f4032",
+        "bytes": 26365,
+        "sha256": "910644ee9c4e90e6859dc746c8a441424909fff68e55a070b7827724a0c3df81"
+      },
+      "candidate": {
+        "git_blob": "12cb16fb406350fc9a91024855d170af7dcd690e",
+        "bytes": 26688,
+        "sha256": "8f11482b8ce7a73fb1f960aff89758c40e0816fbd1778826cd73a6ee3dce0f6e",
+        "lines": 764
+      },
+      "added_lines": 8,
+      "removed_lines": 2
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/owner.rs",
+      "preimage": {
+        "git_blob": "b178fa45920c465d038d57569c4f6556a2dabc84",
+        "computed_git": "b178fa45920c465d038d57569c4f6556a2dabc84",
+        "bytes": 12890,
+        "sha256": "0bdc23a30bce3e600fdc3bac78fe2b68e0814b4a6898fdbedd821eebacbe7d69"
+      },
+      "candidate": {
+        "git_blob": "1796ecb3ab677f69d9e1cfaa2917b290fd24a7aa",
+        "bytes": 13088,
+        "sha256": "9cf51bf615f920702b9b64cbca13cded199b8f75c0af85de9dec0f14c3c1749b",
+        "lines": 404
+      },
+      "added_lines": 4,
+      "removed_lines": 0
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/evaluator_tests.rs",
+      "preimage": {
+        "git_blob": "305bd25fee5ec59e2fd1708e88562d40af40ddb8",
+        "computed_git": "305bd25fee5ec59e2fd1708e88562d40af40ddb8",
+        "bytes": 12843,
+        "sha256": "cdac3c1b9ce0825d46ef94d8d24d52eb196a2ab9bfa2a490bb66cf2f44193ac5"
+      },
+      "candidate": {
+        "git_blob": "192a5947d33ec4d3eb618aa3471a2a72120df3c9",
+        "bytes": 15039,
+        "sha256": "3f9bda841a6b43f44ada6f27413180c9da322b975d9cac8a9cd20b11698a42f7",
+        "lines": 514
+      },
+      "added_lines": 62,
+      "removed_lines": 0
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/owner_tests.rs",
+      "preimage": {
+        "git_blob": "10e11464f64cc4cf9cb0a99046aed31bc0131f8d",
+        "computed_git": "10e11464f64cc4cf9cb0a99046aed31bc0131f8d",
+        "bytes": 9738,
+        "sha256": "6e927dc3bdb58a6c543ce62e64b8d41879a690ccd3501f3f9fd3541ac73ed1b7"
+      },
+      "candidate": {
+        "git_blob": "8d676c8f96d9b90c271b0aa3a5fdf5742f32ce72",
+        "bytes": 10468,
+        "sha256": "5770f2b51a2750799179f20b03db8bab63fd7c46eac8f15e53d11c798cd38434",
+        "lines": 322
+      },
+      "added_lines": 24,
+      "removed_lines": 0
+    }
+  ],
+  "operation_counts": {
+    "added": 116,
+    "removed": 10,
+    "total_nonmechanical_changed": 126
+  },
+  "tests": {
+    "invalid_scalarization_is_rejected_for_every_frontier_shape": {
+      "invalid_configurations": 8,
+      "frontier_shapes": 3,
+      "expected_total_rejections": 24,
+      "actual_run": false
+    },
+    "owner_rejects_invalid_scalarization_before_opening_projection_store": {
+      "real_owner_constructor": true,
+      "actual_run": false
+    }
+  },
+  "compatibility": {
+    "valid_arithmetic_unchanged": true,
+    "valid_receipt_digest_bytes_unchanged": true,
+    "no_new_public_api": true,
+    "no_error_variant_added": true,
+    "invalid_supplied_configuration_now_early_error": true,
+    "error_precedence_can_change_for_invalid_inputs": true,
+    "no_authority_or_store_permission_change": true
+  },
+  "prepublication": {
+    "root_fresh_five_preimages_required": true,
+    "independent_static_peer": {
+      "git_blob": "db7319e5778ac47daf5676ea5979ce31701a928d",
+      "bytes": 3566,
+      "lines": 49,
+      "sha256": "c4e59a9b5de12b35e820e45f28abd32a3aefff87bccfe6d3a41b873eeeef0fae",
+      "status": "PASS_STATIC_IN_REVIEWED_SCOPE",
+      "actual_run": false
+    },
+    "rust_test_fix_fmt": "required_not_run"
+  },
+  "source_materialization": "Git blobs with exact UTF8 readback; local copies are review candidates only, no AST/compile/test",
+  "research_preimage_observation": {
+    "ref": "497f712bc1a73819bac4778a173991b1163459ce",
+    "all_five": true,
+    "rows": [
+      {
+        "path": "codex-rs/hepta-ndu/src/scoring.rs",
+        "ref": "497f712bc1a73819bac4778a173991b1163459ce",
+        "git_blob": "f47a251bdfc46bf2294bc18049c73b322f47808c",
+        "bytes": 5450,
+        "sha256": "84b3d8c6ba7daefd67b6676ffebe5234a125c5bdbc38def9e38a7d175202d9a7",
+        "matches_original_main_preimage": true
+      },
+      {
+        "path": "codex-rs/hepta-ndu/src/evaluator.rs",
+        "ref": "497f712bc1a73819bac4778a173991b1163459ce",
+        "git_blob": "072b84f7abd0cd4276092b0afd24af22a49f4032",
+        "bytes": 26365,
+        "sha256": "910644ee9c4e90e6859dc746c8a441424909fff68e55a070b7827724a0c3df81",
+        "matches_original_main_preimage": true
+      },
+      {
+        "path": "codex-rs/hepta-ndu/src/owner.rs",
+        "ref": "497f712bc1a73819bac4778a173991b1163459ce",
+        "git_blob": "b178fa45920c465d038d57569c4f6556a2dabc84",
+        "bytes": 12890,
+        "sha256": "0bdc23a30bce3e600fdc3bac78fe2b68e0814b4a6898fdbedd821eebacbe7d69",
+        "matches_original_main_preimage": true
+      },
+      {
+        "path": "codex-rs/hepta-ndu/src/evaluator_tests.rs",
+        "ref": "497f712bc1a73819bac4778a173991b1163459ce",
+        "git_blob": "305bd25fee5ec59e2fd1708e88562d40af40ddb8",
+        "bytes": 12843,
+        "sha256": "cdac3c1b9ce0825d46ef94d8d24d52eb196a2ab9bfa2a490bb66cf2f44193ac5",
+        "matches_original_main_preimage": true
+      },
+      {
+        "path": "codex-rs/hepta-ndu/src/owner_tests.rs",
+        "ref": "497f712bc1a73819bac4778a173991b1163459ce",
+        "git_blob": "10e11464f64cc4cf9cb0a99046aed31bc0131f8d",
+        "bytes": 9738,
+        "sha256": "6e927dc3bdb58a6c543ce62e64b8d41879a690ccd3501f3f9fd3541ac73ed1b7",
+        "matches_original_main_preimage": true
+      }
+    ]
+  }
+}
