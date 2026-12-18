@@ -1,18 +1,21 @@
 # 原目标剩余 blocker 的可验收定义
 
-## 2026-12-18 18:06 UTC：当前实际进展
+## 2026-12-18 19:44 UTC：当前实际进展
 
 | 范围 | 已完成 | 尚待完成 |
 | --- | --- | --- |
-| Rust数值 | 52a8584已推完整358成员ZIP，2bc2d45原64/64测试；六组真实owner/model/target/F64与严格区间独立接收6/6 | tilted weights误差、自然总体、完整critic；格式后源码未借旧测试外推 |
-| 私有训练更新 | 8335ae8实际process观察、8c4bc46真实resident/Evaluator freeze/full mask/下一代绑定；ACK重试修正及独审已推 | 80d660b已推固定8c4bc双crate门，实际run50354880829 queued；本次test/fix/fmt及完整原件、通用CellUpdate、NDU credit和耐久累计费用仍待 |
-| 四模态环境 | V6原job1a28a2e1f85-774e-5f37权威succeeded/exit0；六命令及39包通过，wall140.062720s/CPU55.596174s | 67原件archive已真实生成exit0（ZIP1774620B），全字节接收待完成；模型15完整资产、首12和自然64实际forward待验 |
-| 模型资产 | 源/API已绑定实际环境；新资产job权威failed/exit1，35原件和7小件已收齐，ROOT核验 | 旧retired unknown保留；新job权重1488915288B在524178767B短读，partial未验不复用。独立range方案准备中；未加载模型或派forward |
-| 自然数据 | EPIC16元数据/participant划分已核，16条HEAD完整stdout均200，总声明1,956,384,776B | HEAD同job exit/witness/started已核，exit0/日志完整；be3c85b已推原视频GET，job1a28a4bf1b0-774e-603d正常启动，完整正文/MD5/SHA、GET终态、audio/PTS和bank仍待验 |
-| 神经生成 | 四新模块1101行与原区间242行已全文审读，独立peer5976通过静态门；827187参数、四臂、真实bytes反馈与严格CE接受已冻结 | bank、父资源监督和唯一首次实际训练；源码不等于实验结果 |
-| 主干与缓存 | main430f净1测试文件+4行、608行全文审；旧cache V1编译缺docs的原件已完整回收，V2已补针 | 后续正常查询旧owner50333844087及cache50335953407仍queued；新Terminal V2门50354880829亦待实际结果 |
+| 根目标与数值 | 固定根风险、联合经验模型、严格CE区间及六组真实Rust owner/model/target接收；52a8584保存原64/64测试和358成员 | 自然总体误差、完整critic、tilted weights误差及通用NDU credit |
+| 训练与推理 | 038aa1a发布完整bytes反馈、STOP/费用、73叶/1024质量与Q32接受的条件等价证明；f64093a/61f6dcd发布模态专属初值V2、827123参数及独审 | 在线执行器、自然bank、父资源监督与首次实际四臂训练；静态源码不算训练结果 |
+| NDU生产校验 | f3b3d4a修复无效权重在Pareto单候选/abstain与owner入口跳过校验；5 Rust文件+116/−10、2新测试，ROOT126项原像/补丁核对 | 固定f3b3完整hepta-ndu test→fix→fmt门准备中，尚无通过结果 |
+| 环境归档 | V5失败/V6成功两ZIP全部52分页接收，96成员CRC/大小/SHA核完；保存报告含578条检查，控制台计数579另列 | 完整ZIP的Git发布待本地读取恢复；环境成功不等于模型已加载 |
+| 固定前缀 | 正常prefix succeeded0，10前缀1077242946 B原盘全读；15小原件/274027 B及6运输原件收齐，ROOT另115项正文核对 | assembler须重读payload；快照不是持续不可变保证 |
+| 模型传输 | 阶段1–3及5均16/16成功；阶段4为15/16完整，e052正确206后超时，failed2和残件保留 | 阶段6已正常启动；e052独立8MiB恢复、15全文件SHA/Git及首12 forward待验 |
+| 自然输入 | 原EPIC GET已failed1，完整81小原件保存；3完整+6部分的9前缀553064179 B已复核；16participant/8train/8eval不变 | 后续固定区段、16全视频MD5、PTS/音轨、clean/damaged和64真实encoder forward |
+| 旧工程实际失败 | 9843b06保存完整两ZIP：owner288pass/27fail，cache200pass/1fail；两者1200秒超时，fix/fmt未开始；cache6新增测试真实pass | 完整门仍失败；缺CLI/长tmp与未分类wiremock分别保留 |
+| 新工程门 | b8ed08e私有Terminal V2门50367523849；7c6aef7固定f6缓存V3门50373299389，均已观察queued | 同源真实CLI、短私有tmp、完整crate/test/fix/fmt及原件；旧run不取消/改写 |
+| 主干覆盖 | main430f的30全文源481172 B/12872行入账；另12全文源144037 B/4244行形成NDU审计及真实修复 | 清点与指定全文阅读不等于全仓每行已审；并发main/HIA变化须固定来源 |
 
-V1–V5环境失败原件与诊断unknown保留；V6成功没有改写它们。正式metadata原stdout112477B及63成员archive已在866ae34完成独立接收。旧Colab完整模型输入能力与Kaggle401仍分别保留，当前桌面任务均经正常hepta-runtime入口。以下历史段落按其时间解释，最新状态以本节与对应实际报告为准。
+原模型stream/重叠range失败、unknown/future-launch fence及Colab/Kaggle限制保留。新传输使用已审固定plan和正常hepta-runtime独立请求；阶段4残件不计完整覆盖，后续不同区段不改写其失败。下面带日期段落保留历史含义，最新证据以实际原件报告为准。
 
 ## 2026-12-18 14:54 UTC 历史状态：实际拟合回执、模型环境与新证明
 

@@ -1,6 +1,6 @@
 # NDU 多模态 output portfolio：研究判断与实现决策
 
-本页连接仓库审计、条件推导与实际实验。最新新增固定根η/风险状态、有限双滤波/DPP、样本partition更新的真实首跑、HIA三操作核与真实二进制/SMT、main009f十二文件审阅和V4 cache实现；最新范围见第14节；第11–13节保留各自时点的历史状态。全部失败、负结果、未知执行与来源范围保留。当前状态见 [CURRENT_STATUS](../CURRENT_STATUS_20261214_ZH.md)，关闭条件见 [BLOCKER_ACCEPTANCE](BLOCKER_ACCEPTANCE_ZH.md)。
+本页连接仓库审计、条件推导与实际实验。最新新增固定根η/风险状态、有限双滤波/DPP、样本partition更新的真实首跑、HIA三操作核与真实二进制/SMT、main009f十二文件审阅和V4 cache实现；最新范围见第15节；第11–14节保留各自时点的历史状态。全部失败、负结果、未知执行与来源范围保留。当前状态见 [CURRENT_STATUS](../CURRENT_STATUS_20261214_ZH.md)，关闭条件见 [BLOCKER_ACCEPTANCE](BLOCKER_ACCEPTANCE_ZH.md)。
 
 ## 1. 判断
 
@@ -431,3 +431,41 @@ dyadic五动作k/16与两级实际反馈构成73叶、分母1024的完整law；�
 [main430f固定审阅](main430f_incremental_audit/MAIN430F_INCREMENTAL_REVIEW_ZH.md)相对009f有15提交，净一测试文件+4行；Root全文读608行/19773B，新增退役identity及实际reverse服务断言，没有净生产源码变化，不扩大旧全仓语义覆盖。
 
 旧cache V1因缺两件include_str文档而编译失败，完整187成员ZIP已回收；V2补齐30针，run50335953407在17:26仍queued。fc6733 owner门50333844087同样queued。二者后续正常查询仍queued，不能证明后来的8c4bc46已通过。新run50354880829已绑定8c4bc46/tree14ce29、64针1067611B，保持完整workspace/实际NUL diff及68 Bellman期望与3个Agentd必要叶，尚无实际结果。
+
+## 15. 2026-12-18 19:44 UTC：训练—推理等价、模态初值与实际阻塞修复
+
+### 15.1 同一联合law连接训练与推理
+
+[最终条件证明](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/038aa1a2bff4fd6b7328828f8308855c4a3281ef)以真实输出bytes的解码反馈定义公共历史；target、样本ID和私有创新不进入actor。五动作k/16及两次refine/STOP形成73叶、总质量1024；八context为584叶/8192质量。这是解析概率分母，不能说8192个IID样本。在线执行器必须采用同一F32、codec、动作划分与随机位解释。
+
+Q=Σq_m/8+min(q_m)/2，费用分别10/64、15/64、19/64，初始生成/策略/refine/终端完成各按合同计一次。两策略Q32量化总误差≤2^-32，严格新CE下界超过旧上界且差值>2^-32才接受，因此通过的gated更新改善同一有限codec经验目标。连续surrogate autograd只提候选，完整新law决定提交，未证明它等于离散目标梯度。
+
+固定decoder的公共完整历史自由策略放松给有限regret界；共享神经参数是受限子类，放松最优不等于全参数全局最优。一般g_y/g_z递归NDU仍须另行闭合。Merton结构用于联合风险、资源约束及有条件的局部求解，未假定自然输出质量都线性可加。
+
+### 15.2 模态专属初值
+
+[typed V2](neural_media_worker_typed_v2/)将四模态分别投影为四维，再按固定模态顺序拼接16维h0，W为4×4×768、b为4×4，解除V1平均池化强加的模态交换不变性。可分输入构造是存在性证明；每个四维投影仍有高维核，信息充分性缺口继续存在，实际质量改善待测。
+
+V2为827123参数、17checkpoint共56244364 B；较V1少64参数/4352 B，不据此推断加速。初始化沿原形状消耗随机数后丢弃旧mask列，四臂共同初值与初始Q32 law相等门不变。固定seed只绑定初始化，不证明推理IID。ROOT独立34项双向原字替换核对、完整源与peer已发布f64093a/61f6dcd，实际训练仍未运行。
+
+### 15.3 已应用的NDU输入边界修复
+
+新增12全文源144037 B/4244行审计发现：完整权重校验只在score_frontier路径，单Pareto候选或abstain可能提前成功；owner生产policy digest也未做同等范围/总量校验。[f3b3d4a](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/f3b3d4af1a654c05d3f1f90d94bd9f602e016aed)已把共同校验移到evaluate与owner入口，保留合法Q32/digest/权限语义，非法输入错误优先级有意提前。
+
+3生产源/2测试源合计+116/−10。新增8组非法配置×3类frontier检查，以及无效owner配置不创建store内容；ROOT在真实旧像上重建补丁的126项纯文本检查通过。测试源已提交，完整hepta-ndu test→fix→fmt尚待实际结果，旧64项数值成功不覆盖这次修改。
+
+### 15.4 输入原件与真实失败
+
+V5/V6完整归档已经52正常binary页接收、96成员CRC/大小/SHA核验，ZIP分别1569990 B/29成员与1774620 B/67成员。保存ROOT原报告明确578条；此前控制台总计579另列，不能称JSON内有579条。primary executor随后离线，报告原字已恢复并保Git，完整ZIP实际本地副本仍待Git发布；没有重跑环境安装。
+
+原模型stream和EPIC16 GET均保留真实失败。固定恢复plan先全读10前缀1077242946 B并成功，15小原件与完整四页plan均收齐。阶段1–3各16/16成功；阶段4的e052在正确206后TimeoutError，7340032 B残件未验证、不计覆盖，其余15块保留。阶段5已权威succeeded0，16/16和134217728 B完整收件，wall135.146939s／CPU5.179525s；阶段6正常启动。e052另准备一次完整8MiB的独立恢复合同。最终单文件LFS/Git/视频MD5仍必须再核。
+
+首12、自然64bank与神经四臂训练尚未运行。自然bank源已纠正最近邻图像、原生PCM缩放、半开时间窗；P还须显式绑定新的完整assembly来源，不伪装旧failed GET为成功。900秒/1GiB为各独立I/O合同，不被称为20小时研究或科学实验。
+
+### 15.5 完整工程失败与新门
+
+[9843b06](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/9843b06f74fc003318f3be228210fc1b0bd44302)保存两旧门完整ZIP。owner JUnit为288pass/27fail，失败含23长Unix socket路径、3缺codex、1未分类wiremock；cache200pass/1缺codex。两者原just test在1200秒超时，源快照未变，fix/fmt未开始。六个新增cache测试通过不等于完整crate通过。
+
+新Terminal门50367523849和缓存V3门50373299389已真实queued。新合同先在固定原workspace构建真实codex，核binary全字身份与版本，使用独占短tmp，再跑完整crate/test/fix/fmt；原JUnit/错误/patch保留。90分钟job、79分钟step、4500秒共享command窗依据实际18–20分钟冷编译，不改写原失败、不承诺新门必成功。格式后源码未重测的边界继续明确。
+
+main430f的30源481172 B/12872行及新增12源按精确账本保全，不把它们说成全仓每行已审。自然总体收益、通用CellUpdate、全局共享参数求解与完整HIA神经执行仍需要各自证明、实现和实验。
