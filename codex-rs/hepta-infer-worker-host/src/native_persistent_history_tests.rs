@@ -175,6 +175,12 @@ pub(super) async fn exercise_ephemeral_unavailable(
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn persistent_history_reconciles_real_authorized_turn_without_redrive() -> Result<()> {
+    const TEST: &str = "native_app_server::tests::persistent_history_tests::persistent_history_reconciles_real_authorized_turn_without_redrive";
+    const COMPLETED: &str = "native worker persistent-history regression completed";
+    if super::run_native_worker_test_in_child(TEST, COMPLETED).await? {
+        return Ok(());
+    }
+
     use codex_hepta_agentd::test_support::CognitiveTestHost;
     use core_test_support::responses;
 
@@ -192,7 +198,7 @@ async fn persistent_history_reconciles_real_authorized_turn_without_redrive() ->
         usage,
     ]);
     let response_mock = responses::mount_sse_once(&server, response).await;
-    let temporary = tempfile::tempdir()?;
+    let temporary = super::native_worker_tempdir()?;
     let executable = if let Some(path) = std::env::var_os("HEPTA_COGNITIVE_TEST_CODEX_EXE") {
         PathBuf::from(path)
     } else if codex_utils_cargo_bin::runfiles_available() {
@@ -292,5 +298,6 @@ async fn persistent_history_reconciles_real_authorized_turn_without_redrive() ->
     );
     issuer.await??;
     host.shutdown().await;
+    println!("\n{COMPLETED}");
     Ok(())
 }

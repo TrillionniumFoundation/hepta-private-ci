@@ -1422,7 +1422,7 @@ mod tests {
                 )
                 .expect("one physical feature pair");
             let mut latency_us = Vec::with_capacity(cells / 32);
-            for (batch_index, batch) in head_digests.chunks_exact(32).enumerate() {
+            for (batch_index, batch) in head_digests.as_chunks::<32>().0.iter().enumerate() {
                 let offset = batch_index * 32;
                 let requests = batch
                     .iter()
@@ -1547,7 +1547,7 @@ mod tests {
         };
         let mut selected = manifest();
         selected.weights_digest =
-            GatedHeadCpuDriverV2::catalog_digest_for_dynamic(&[candidate.clone()])
+            GatedHeadCpuDriverV2::catalog_digest_for_dynamic(std::slice::from_ref(&candidate))
                 .expect("catalog");
         let mut driver = GatedHeadCpuDriverV2::new(selected.clone()).expect("driver");
         let digest = driver

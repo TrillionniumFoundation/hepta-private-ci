@@ -526,8 +526,56 @@ fn cognitive_final_use_revalidation_follows_durable_dispatch_and_precedes_turn_s
 }
 
 #[cfg(unix)]
+fn native_worker_tempdir() -> std::io::Result<tempfile::TempDir> {
+    if cfg!(target_os = "macos") {
+        // Darwin's default temporary root leaves too little room for the
+        // physical fleet socket. Keep each test's private directory short.
+        tempfile::tempdir_in("/tmp")
+    } else {
+        tempfile::tempdir()
+    }
+}
+
+#[cfg(unix)]
+async fn run_native_worker_test_in_child(test: &str, completed: &str) -> Result<bool> {
+    const CHILD_ENV: &str = "HEPTA_NATIVE_WORKER_TEST_CHILD";
+    if std::env::var(CHILD_ENV).as_deref() == Ok(test) {
+        return Ok(false);
+    }
+    // CognitiveTestHost installs the production process-scoped Codex home.
+    // Isolate each physical test even when Bazel runs one libtest executable.
+    let mut command = tokio::process::Command::new(std::env::current_exe()?);
+    command
+        .args(["--exact", test, "--nocapture", "--test-threads=1"])
+        .env(CHILD_ENV, test)
+        .kill_on_drop(true);
+    let output = tokio::time::timeout(Duration::from_secs(180), command.output())
+        .await
+        .map_err(|_| format!("isolated native worker test timed out: {test}"))??;
+    assert!(
+        output.status.success(),
+        "isolated native worker test failed: {test}\n{}\n{}",
+        String::from_utf8_lossy(&output.stdout),
+        String::from_utf8_lossy(&output.stderr),
+    );
+    assert!(
+        String::from_utf8_lossy(&output.stdout)
+            .lines()
+            .any(|line| line == completed),
+        "isolated native worker test did not reach its completion marker: {test}",
+    );
+    Ok(true)
+}
+
+#[cfg(unix)]
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone() -> Result<()> {
+    const TEST: &str = "native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone";
+    const COMPLETED: &str = "native worker final-use regression completed";
+    if run_native_worker_test_in_child(TEST, COMPLETED).await? {
+        return Ok(());
+    }
+
     use std::sync::Arc;
 
     use codex_hepta_agentd::test_support::CognitiveTestHost;
@@ -560,7 +608,7 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
 
     // Keep the real Unix socket within Darwin's address limit while retaining
     // independent sibling paths for the agent state and the worker journal.
-    let temporary = tempfile::tempdir()?;
+    let temporary = native_worker_tempdir()?;
     let root = temporary.path().join("h");
     let agent_id = codex_hepta_contracts::AgentId::parse(AGENT_ID)?;
     // This is a physical Agentd/App Server integration test: a real
@@ -931,6 +979,7 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
     let _ = std::fs::remove_file(&journal);
     issuer.await??;
     host.shutdown().await;
+    println!("\n{COMPLETED}");
     Ok(())
 }
 
