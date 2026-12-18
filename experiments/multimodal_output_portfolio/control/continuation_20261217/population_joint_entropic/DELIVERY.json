@@ -1,0 +1,130 @@
+{
+  "schema": "population-joint-entropic-delivery-v1",
+  "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+  "directory": "experiments/multimodal_output_portfolio/control/continuation_20261217/population_joint_entropic",
+  "files": [
+    {
+      "path": "POPULATION_JOINT_ENTROPIC_ZH.md",
+      "git_blob": "b51cea8aeb903ee71a202fc94aff217abdeb28ad",
+      "bytes": 17964,
+      "lines": 260,
+      "sha256": "dcbdf4ce6bc637f93fe5df3deade9d85d81a643851e070b733d0a75fa7834bfb"
+    },
+    {
+      "path": "check_population_bounds.py",
+      "git_blob": "eecbaa5daee6b12c2f8e8740ba7d08780d9eb0a6",
+      "bytes": 4636,
+      "lines": 112,
+      "sha256": "a72f127df0aa9b17d6762ea9fc9ee6eecb89e828d788fa4b85002232a149a2bf"
+    },
+    {
+      "path": "CHECK_PLAN_ZH.md",
+      "git_blob": "61c2137d912c16028aa7312f1cfdcb94c195c165",
+      "bytes": 2520,
+      "lines": 39,
+      "sha256": "337523ec1fb8824761ad84314f24e85327cda6b50f805de6b54fdffce3622c8d"
+    },
+    {
+      "path": "SOURCE_SCOPE.json",
+      "git_blob": "eebbc6e3853453af7d6cf86de4696232b5992c9c",
+      "bytes": 3057,
+      "lines": 68,
+      "sha256": "2643150d13b18617bfa11d4eed98c8bb4d8ba5bb14cabe1177ca63601dda9473"
+    },
+    {
+      "path": "INDEPENDENT_REVIEW_ZH.md",
+      "git_blob": "36cd7c77ac7f2470de268b0ecfaa4c18cb9686ab",
+      "bytes": 9572,
+      "lines": 123,
+      "sha256": "7a8fc49c36038cba0f035658dcfe9dfe3ad7bac38e9887debc5338c71b2f8eea"
+    },
+    {
+      "path": "MANIFEST.json",
+      "git_blob": "cc0657d63e80d2a67c26a499a19b20f6c37d4cfe",
+      "bytes": 3047,
+      "lines": 73,
+      "sha256": "9b2cabf3a02f21fb2342563b7a1efeaeed2f0503baa26004d15e1fdb793d77a7"
+    }
+  ],
+  "final_proof": "b51cea8aeb903ee71a202fc94aff217abdeb28ad",
+  "required_status": "Theory/static arithmetic candidate only; no candidate Python AST/import/numeric execution, no new samples or training.",
+  "current_api_population_bound": null,
+  "current_api_numerical_bound": null,
+  "established_actual_natural_policy_improvement": false,
+  "key_results": [
+    "Non-atomic population vs finite empirical TV is 1, irrespective of sample count.",
+    "Conditional-IID validation of a pre-frozen complete payoff yields a finite-function entropic Hoeffding bound; immutable data-selected payoff alone does not.",
+    "N=1024,M_states=16384 post-selection lookup fits current capacities but has absolute CE error >14/15; invalid fixed-target application would claim <1/8.",
+    "W1 control needs a common metric/support and uniform payoff regularity; explicit cell radius and dimension-dependent finite-support lower bounds are provided.",
+    "Uniform critic residuals and actual actor suboptimality give the existing 2E0+sum(tau) entropic policy bound; two-policy improvement can be tested without claiming shared-network global optimality.",
+    "General g_y/g_z needs separate innovation/normalizer/clock error and comparison assumptions; current (reward,next-state) interface cannot fill missing quantities."
+  ],
+  "parent_only_next_action": "Root may inspect the immutable full proof and run the one frozen arithmetic checker under its separately enforced small profile. No source or thresholds change; preserve failures. The arithmetic check does not establish population assumptions or a machine error bound.",
+  "execution": {
+    "candidate_python_executed": false,
+    "candidate_ast_import": false,
+    "new_samples": 0,
+    "model_calls": 0,
+    "training_calls": 0,
+    "H_calls": 0,
+    "old_gate_reruns": 0,
+    "tree_commit_ref_writes": 0
+  },
+  "workspace_materialization": {
+    "performed": true,
+    "path": "/workspace/hepta-ndu-research/publication_queue/control_theory/population_joint_entropic",
+    "scientific_files_byte_readback_equal": true,
+    "candidate_python_imported_or_executed": false
+  },
+  "old_rust_stage_unchanged": "e8732f21ade84a250128a8cf9a8cb3cf168d1da7",
+  "tree_elements": [
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/population_joint_entropic/POPULATION_JOINT_ENTROPIC_ZH.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b51cea8aeb903ee71a202fc94aff217abdeb28ad"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/population_joint_entropic/check_population_bounds.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eecbaa5daee6b12c2f8e8740ba7d08780d9eb0a6"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/population_joint_entropic/CHECK_PLAN_ZH.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "61c2137d912c16028aa7312f1cfdcb94c195c165"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/population_joint_entropic/SOURCE_SCOPE.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eebbc6e3853453af7d6cf86de4696232b5992c9c"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/population_joint_entropic/INDEPENDENT_REVIEW_ZH.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "36cd7c77ac7f2470de268b0ecfaa4c18cb9686ab"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/population_joint_entropic/MANIFEST.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cc0657d63e80d2a67c26a499a19b20f6c37d4cfe"
+    }
+  ],
+  "independent_review": {
+    "git_blob": "36cd7c77ac7f2470de268b0ecfaa4c18cb9686ab",
+    "result": "No remaining mathematical or check-scope static blocker; population conditions and machine numerical bound remain open."
+  },
+  "argv": [
+    "python3",
+    "-I",
+    "-B",
+    "/workspace/hepta-ndu-research/publication_queue/control_theory/population_joint_entropic/check_population_bounds.py",
+    "--output",
+    "<fresh-absolute-run-directory>/checks.json"
+  ]
+}
