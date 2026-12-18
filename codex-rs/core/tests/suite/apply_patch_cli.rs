@@ -1168,6 +1168,11 @@ async fn apply_patch_cli_preserves_existing_hard_link_outside_workspace() -> Res
         "link setup needs local filesystem hard link creation"
     );
 
+    #[cfg(windows)]
+    let _account_lock = super::windows_sandbox::lock_elevated_sandbox_test_accounts()?;
+    #[cfg(windows)]
+    super::windows_sandbox::stage_windows_sandbox_helpers()?;
+
     let test_root = tempfile::tempdir_in(std::env::current_dir()?)?;
     let test_root_path = dunce::canonicalize(test_root.path())?;
     let work_dir = AbsolutePathBuf::try_from(test_root_path.join("work"))?;
@@ -1182,6 +1187,8 @@ async fn apply_patch_cli_preserves_existing_hard_link_outside_workspace() -> Res
             config
                 .permissions
                 .set_workspace_roots(config.workspace_roots.clone());
+            #[cfg(windows)]
+            config.set_windows_elevated_sandbox_enabled(/*value*/ true);
             config.cwd = harness_work_dir;
         })
     })

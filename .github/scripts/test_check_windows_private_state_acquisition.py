@@ -49,6 +49,34 @@ class AcquisitionOracleTests(unittest.TestCase):
             with self.subTest(output=output), self.assertRaises(RuntimeError):
                 check_result("unchecked-create", 1, output)
 
+    def test_accepts_nextest_progress_column_and_repeated_final_status(self):
+        for lane in ("positive", "unchecked-create", "path-check-open"):
+            lines = fixture(lane).splitlines()
+            for index in range(2):
+                lines[index] = lines[index].replace(
+                    "] codex-utils-path", f"] ({index + 1}/2) codex-utils-path"
+                )
+            lines.extend(lines[:2])
+            output = "\r\n".join(f"\x1b[32m{line}\x1b[0m" for line in lines)
+            with self.subTest(lane=lane):
+                check_result(lane, 0 if lane == "positive" else 1, output)
+
+    def test_progress_column_keeps_exact_outcome_and_observation_checks(self):
+        output = fixture("positive").replace(
+            "] codex-utils-path", "] (1/2) codex-utils-path"
+        )
+        changes = (
+            output.replace("PASS", "FAIL", 1),
+            output.replace(CREATION, "wrong_test"),
+            output.replace("created=false", "created=true"),
+            output.replace("2 tests run", "1 tests run"),
+            output.replace("(1/2)", "(retry 1/2)"),
+            output.replace("(1/2)", "(1/)"),
+        )
+        for changed in changes:
+            with self.subTest(changed=changed), self.assertRaises(RuntimeError):
+                check_result("positive", 0, changed)
+
     def test_rejects_missing_wrong_or_duplicate_evidence(self):
         for lane in ("positive", "unchecked-create", "path-check-open"):
             output = fixture(lane)

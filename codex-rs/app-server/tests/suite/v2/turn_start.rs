@@ -4392,6 +4392,9 @@ async fn turn_start_file_change_approval_accept_for_session_persists_v2() -> Res
     );
     skip_if_no_network!(Ok(()));
 
+    #[cfg(windows)]
+    let _account_lock = app_test_support::lock_elevated_sandbox_test_accounts()?;
+
     let tmp = TempDir::new()?;
     let codex_home = tmp.path().join("codex_home");
     std::fs::create_dir(&codex_home)?;
@@ -4418,15 +4421,28 @@ async fn turn_start_file_change_approval_accept_for_session_persists_v2() -> Res
         create_final_assistant_message_sse_response("patch 2 applied")?,
     ];
     let server = create_mock_responses_server_sequence(responses).await;
-    MockResponsesConfig::new(&server.uri())
+    let config = MockResponsesConfig::new(&server.uri())
         .with_approval_policy("on-request")
-        .with_sandbox_mode("read-only")
-        .write(&codex_home)?;
+        .with_sandbox_mode("read-only");
+    #[cfg(windows)]
+    let config = config.with_extra_config("[windows]\nsandbox = \"elevated\"\n");
+    config.write(&codex_home)?;
 
-    let mut mcp = TestAppServer::builder()
-        .with_codex_home(&codex_home)
-        .build_initialized()
-        .await?;
+    #[cfg(windows)]
+    let (_sandbox_runtime, sandbox_program) = app_test_support::stage_windows_sandbox_test_binary(
+        /*binary_name*/ "codex-app-server",
+        /*helper_names*/
+        &[
+            "codex-command-runner",
+            "codex-windows-sandbox-setup",
+            "codex-code-mode-host",
+            "codex-fs-helper",
+        ],
+    )?;
+    let builder = TestAppServer::builder().with_codex_home(&codex_home);
+    #[cfg(windows)]
+    let builder = builder.with_program(&sandbox_program);
+    let mut mcp = builder.build_initialized().await?;
 
     let ThreadStartResponse { thread, .. } = mcp
         .start_thread(ThreadStartParams {

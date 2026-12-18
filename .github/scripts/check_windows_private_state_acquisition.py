@@ -60,7 +60,8 @@ def check_result(lane, returncode, output):
     clean = re.sub(r"\x1b\[[0-9;]*m", "", output).replace("\r\n", "\n")
     statuses = {}
     for status, name in re.findall(
-        r"^\s*(PASS|FAIL)\s+\[[^\]\r\n]+\]\s+codex-utils-path\s+(\S+)\s*$",
+        r"^\s*(PASS|FAIL)\s+\[[^\]\r\n]+\]\s+"
+        r"(?:\([0-9]+/[0-9]+\)\s+)?codex-utils-path\s+(\S+)\s*$",
         clean,
         re.MULTILINE,
     ):

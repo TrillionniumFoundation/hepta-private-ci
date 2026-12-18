@@ -651,6 +651,8 @@ fn full_metrics_capacity_fixture(fixture: &Fixture) -> (NeuronMetricsGroupCommit
     const BODY_BYTES: usize = 157;
     const FRAME_BYTES: usize = 4 + BODY_BYTES + 32;
     const CAPACITY_BYTES: usize = 64 * 1024 * 1024;
+    let started = std::time::Instant::now();
+    eprintln!("metrics capacity fixture: prefix begin");
 
     // Obtain the format and a complete 256-event prefix from the real writer.
     // The image below must match this physical, synced prefix byte for byte.
@@ -684,6 +686,10 @@ fn full_metrics_capacity_fixture(fixture: &Fixture) -> (NeuronMetricsGroupCommit
         HEADER_BYTES + group_size * FRAME_BYTES
     );
     assert_eq!(&physical_prefix[..8], b"HNMTV001");
+    eprintln!(
+        "metrics capacity fixture: prefix complete {:?}",
+        started.elapsed()
+    );
 
     // Fill the unchanged 64 MiB byte budget using the exact current frame
     // format. Only fixture construction is batched into one physical write.
@@ -696,8 +702,10 @@ fn full_metrics_capacity_fixture(fixture: &Fixture) -> (NeuronMetricsGroupCommit
     let mut image = Vec::with_capacity(CAPACITY_BYTES);
     image.extend_from_slice(&physical_prefix[..HEADER_BYTES]);
     let mut previous = Digest32::ZERO;
+    // Every frame overwrites bytes 0..72; the remaining template bytes are constant.
+    let mut body = body_template.to_vec();
+    eprintln!("metrics capacity fixture: image begin frames={sequence}");
     for index in 1..=sequence {
-        let mut body = body_template.to_vec();
         body[..8].copy_from_slice(&index.to_be_bytes());
         body[8..40].copy_from_slice(previous.as_array());
         body[40..72].copy_from_slice(Digest32::of_bytes(&index.to_be_bytes()).as_array());
@@ -717,11 +725,20 @@ fn full_metrics_capacity_fixture(fixture: &Fixture) -> (NeuronMetricsGroupCommit
         HEADER_BYTES + usize::try_from(sequence).expect("record count") * FRAME_BYTES
     );
     assert!(image.len() <= CAPACITY_BYTES && CAPACITY_BYTES - image.len() < FRAME_BYTES);
+    eprintln!(
+        "metrics capacity fixture: image complete {:?}",
+        started.elapsed()
+    );
     let mut file = fixture.open();
     assert_eq!(file.metadata().expect("new fixture metadata").len(), 0);
     std::io::Write::write_all(&mut file, &image).expect("complete fixture image");
     file.sync_data().expect("durable fixture image");
     drop(file);
+    eprintln!(
+        "metrics capacity fixture: durable image complete {:?}",
+        started.elapsed()
+    );
+    eprintln!("metrics capacity fixture: replay 1 begin");
 
     let metrics = NeuronMetricsGroupCommitWriterV1::open(fixture.open(), scope(), generation())
         .expect("production replay of every capacity fixture frame");
@@ -735,22 +752,40 @@ fn full_metrics_capacity_fixture(fixture: &Fixture) -> (NeuronMetricsGroupCommit
         metrics.preflight_group_append(/*event_count*/ 1),
         Err(NeuronMetricsErrorV1::Capacity)
     ));
+    eprintln!(
+        "metrics capacity fixture: replay 1 complete {:?}",
+        started.elapsed()
+    );
     (metrics, sequence)
 }
 
 #[test]
 fn full_metrics_wal_rejects_batch_before_backend() {
+    let started = std::time::Instant::now();
     let fixture = Fixture::new();
     let (metrics, sequence) = full_metrics_capacity_fixture(&fixture);
     assert!(sequence > 256, "fixture did not fill the production ledger");
     assert_eq!(metrics.recorded_sequence(), sequence);
     // Release the ledger lock before reading the raw fixture through another handle.
     drop(metrics);
+    eprintln!(
+        "metrics capacity test: raw digest before begin {:?}",
+        started.elapsed()
+    );
     let length_before = std::fs::metadata(&fixture.0).expect("metadata").len();
     let digest_before = Digest32::of_bytes(&std::fs::read(&fixture.0).expect("durable bytes"));
+    eprintln!(
+        "metrics capacity test: raw digest before complete {:?}",
+        started.elapsed()
+    );
+    eprintln!("metrics capacity test: replay 2 begin");
     let metrics = NeuronMetricsGroupCommitWriterV1::open(fixture.open(), scope(), generation())
         .expect("reopen metrics");
     assert_eq!(metrics.recorded_sequence(), sequence);
+    eprintln!(
+        "metrics capacity test: replay 2 complete {:?}",
+        started.elapsed()
+    );
     let mut worker = NeuronMicrobatchWorkerV1::new(id("worker.1"), generation(), scope(), metrics)
         .expect("worker");
     let mut backend = ReferenceNeuronBatchBackendV1::default();
@@ -781,6 +816,11 @@ fn full_metrics_wal_rejects_batch_before_backend() {
     );
     assert_eq!(worker.metrics.recorded_sequence(), sequence);
     drop(worker);
+    eprintln!(
+        "metrics capacity test: capacity refusal complete {:?}",
+        started.elapsed()
+    );
+    eprintln!("metrics capacity test: raw digest after begin");
     assert_eq!(
         std::fs::metadata(&fixture.0).expect("metadata").len(),
         length_before
@@ -788,5 +828,9 @@ fn full_metrics_wal_rejects_batch_before_backend() {
     assert_eq!(
         Digest32::of_bytes(&std::fs::read(&fixture.0).expect("durable bytes")),
         digest_before,
+    );
+    eprintln!(
+        "metrics capacity test: raw digest after complete {:?}",
+        started.elapsed()
     );
 }

@@ -97,8 +97,15 @@ fn encode_powershell_base64(script: &str) -> String {
 }
 
 fn encoded_parser_script() -> &'static str {
-    static ENCODED: LazyLock<String> =
-        LazyLock::new(|| encode_powershell_base64(POWERSHELL_PARSER_SCRIPT));
+    static ENCODED: LazyLock<String> = LazyLock::new(|| {
+        #[cfg(all(test, windows))]
+        let script_with_diagnostics = tests::parser_script_with_diagnostics();
+        #[cfg(all(test, windows))]
+        let script = script_with_diagnostics.as_str();
+        #[cfg(not(all(test, windows)))]
+        let script = POWERSHELL_PARSER_SCRIPT;
+        encode_powershell_base64(script)
+    });
     &ENCODED
 }
 
@@ -127,10 +134,18 @@ impl PowershellParserProcess {
             .stderr(Stdio::null());
         codex_protocol::shell_environment::scrub_non_inheritable_env_vars(&mut command);
         #[cfg(all(test, windows))]
+        command.stderr(Stdio::inherit());
+        #[cfg(all(test, windows))]
         eprintln!("POWERSHELL_TEST_PHASE parser_spawn_begin");
         let mut child = command.spawn()?;
         #[cfg(all(test, windows))]
         eprintln!("POWERSHELL_TEST_PHASE parser_spawn_returned");
+        #[cfg(all(test, windows))]
+        eprintln!(
+            "POWERSHELL_TEST_PROCESS executable={executable:?} architecture={} pid={}",
+            std::env::consts::ARCH,
+            child.id()
+        );
         let stdin = match take_child_stdin(&mut child) {
             Ok(stdin) => stdin,
             Err(error) => {
@@ -289,6 +304,51 @@ mod tests {
     use super::*;
     use crate::powershell::try_find_powershell_executable_blocking;
     use pretty_assertions::assert_eq;
+
+    pub(super) fn parser_script_with_diagnostics() -> String {
+        let mut script = format!(
+            "[Console]::Error.WriteLine('POWERSHELL_CHILD_PHASE script_begin')\n\
+             [Console]::Error.WriteLine('POWERSHELL_CHILD_VERSION ' + $PSVersionTable.PSVersion)\n\
+             {POWERSHELL_PARSER_SCRIPT}"
+        );
+        // Keep the original script bytes, including either checkout line ending.
+        // Anchors omit terminators so both LF and CRLF inputs remain observable.
+        for (anchor, before, after) in [
+            (
+                "$stdout.AutoFlush = $true",
+                "",
+                "\n[Console]::Error.WriteLine('POWERSHELL_CHILD_PHASE streams_ready')",
+            ),
+            (
+                "while (($requestLine = $stdin.ReadLine()) -ne $null) {",
+                "[Console]::Error.WriteLine('POWERSHELL_CHILD_PHASE request_read_begin')\n",
+                "\n    [Console]::Error.WriteLine('POWERSHELL_CHILD_PHASE request_read_returned')",
+            ),
+            (
+                "        $request = $requestLine | ConvertFrom-Json",
+                "        [Console]::Error.WriteLine('POWERSHELL_CHILD_PHASE json_decode_begin')\n",
+                "\n        [Console]::Error.WriteLine('POWERSHELL_CHILD_PHASE json_decode_returned')",
+            ),
+            (
+                "    Write-Response (Invoke-ParseRequest -RequestId $requestId -Source $source)",
+                "    [Console]::Error.WriteLine('POWERSHELL_CHILD_PHASE request_dispatch_begin')\n",
+                "\n    [Console]::Error.WriteLine('POWERSHELL_CHILD_PHASE request_dispatch_returned')",
+            ),
+            (
+                "    $stdout.WriteLine(($Response | ConvertTo-Json -Compress -Depth 3))",
+                "    [Console]::Error.WriteLine('POWERSHELL_CHILD_PHASE response_write_begin')\n",
+                "\n    [Console]::Error.WriteLine('POWERSHELL_CHILD_PHASE response_write_returned')",
+            ),
+        ] {
+            assert_eq!(
+                script.matches(anchor).count(),
+                1,
+                "diagnostic anchor: {anchor}"
+            );
+            script = script.replacen(anchor, &format!("{before}{anchor}{after}"), 1);
+        }
+        script
+    }
 
     #[test]
     fn parser_process_handles_multiple_requests() {

@@ -786,6 +786,26 @@ async fn run_image_edit_test(
 
     let codex_home = TempDir::new()?;
     let (arguments, input) = input(codex_home.path())?;
+    #[cfg(windows)]
+    let windows_sandbox = if input
+        .iter()
+        .any(|item| matches!(item, V2UserInput::LocalImage { .. }))
+    {
+        let account_lock = app_test_support::lock_elevated_sandbox_test_accounts()?;
+        let (runtime, program) = app_test_support::stage_windows_sandbox_test_binary(
+            /*binary_name*/ "codex-app-server",
+            /*helper_names*/
+            &[
+                "codex-command-runner",
+                "codex-windows-sandbox-setup",
+                "codex-code-mode-host",
+                "codex-fs-helper",
+            ],
+        )?;
+        Some((account_lock, runtime, program))
+    } else {
+        None
+    };
     let response_mock = responses::mount_sse_sequence(
         &server,
         vec![
@@ -814,9 +834,18 @@ async fn run_image_edit_test(
         AuthCredentialsStoreMode::File,
     )?;
 
-    let mut mcp = TestAppServer::builder()
+    let builder = TestAppServer::builder()
         .with_codex_home(codex_home.path())
-        .with_env_overrides(&[("OPENAI_API_KEY", None)])
+        .with_env_overrides(&[("OPENAI_API_KEY", None)]);
+    #[cfg(windows)]
+    let builder = if let Some((_, _, program)) = &windows_sandbox {
+        builder
+            .with_program(program)
+            .with_args(/*args*/ &["-c", r#"windows.sandbox="elevated""#])
+    } else {
+        builder
+    };
+    let mut mcp = builder
         .build_initialized_with_timeout(DEFAULT_READ_TIMEOUT)
         .await?;
     let turn_id = start_turn(
