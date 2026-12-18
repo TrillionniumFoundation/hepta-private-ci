@@ -1,0 +1,247 @@
+{
+  "dependency_requirements": [
+    {
+      "actual_version": "3.32.3",
+      "from": "transformers",
+      "requirement": "filelock"
+    },
+    {
+      "actual_version": "0.36.0",
+      "from": "transformers",
+      "requirement": "huggingface-hub<1.0,>=0.34.0"
+    },
+    {
+      "actual_version": "2.5.2",
+      "from": "transformers",
+      "requirement": "numpy>=1.17"
+    },
+    {
+      "actual_version": "26.3",
+      "from": "transformers",
+      "requirement": "packaging>=20.0"
+    },
+    {
+      "actual_version": "6.0.3",
+      "from": "transformers",
+      "requirement": "pyyaml>=5.1"
+    },
+    {
+      "actual_version": "2025.11.3",
+      "from": "transformers",
+      "requirement": "regex!=2019.12.17"
+    },
+    {
+      "actual_version": "2.32.5",
+      "from": "transformers",
+      "requirement": "requests"
+    },
+    {
+      "actual_version": "0.22.2",
+      "from": "transformers",
+      "requirement": "tokenizers<=0.23.0,>=0.22.0"
+    },
+    {
+      "actual_version": "0.7.0",
+      "from": "transformers",
+      "requirement": "safetensors>=0.4.3"
+    },
+    {
+      "actual_version": "4.67.1",
+      "from": "transformers",
+      "requirement": "tqdm>=4.27"
+    },
+    {
+      "actual_version": "0.36.0",
+      "from": "tokenizers",
+      "requirement": "huggingface-hub>=0.16.4,<2.0"
+    },
+    {
+      "actual_version": "3.32.3",
+      "from": "huggingface-hub",
+      "requirement": "filelock"
+    },
+    {
+      "actual_version": "2026.7.0",
+      "from": "huggingface-hub",
+      "requirement": "fsspec>=2023.5.0"
+    },
+    {
+      "actual_version": "26.3",
+      "from": "huggingface-hub",
+      "requirement": "packaging>=20.9"
+    },
+    {
+      "actual_version": "6.0.3",
+      "from": "huggingface-hub",
+      "requirement": "pyyaml>=5.1"
+    },
+    {
+      "actual_version": "2.32.5",
+      "from": "huggingface-hub",
+      "requirement": "requests"
+    },
+    {
+      "actual_version": "4.67.1",
+      "from": "huggingface-hub",
+      "requirement": "tqdm>=4.42.1"
+    },
+    {
+      "actual_version": "4.16.0",
+      "from": "huggingface-hub",
+      "requirement": "typing-extensions>=3.7.4.3"
+    },
+    {
+      "actual_version": "1.2.0",
+      "from": "huggingface-hub",
+      "requirement": "hf-xet<2.0.0,>=1.1.3; platform_machine == \"x86_64\" or platform_machine == \"amd64\" or platform_machine == \"arm64\" or platform_machine == \"aarch64\""
+    },
+    {
+      "actual_version": "3.4.4",
+      "from": "requests",
+      "requirement": "charset_normalizer<4,>=2"
+    },
+    {
+      "actual_version": "3.11",
+      "from": "requests",
+      "requirement": "idna<4,>=2.5"
+    },
+    {
+      "actual_version": "2.6.0",
+      "from": "requests",
+      "requirement": "urllib3<3,>=1.21.1"
+    },
+    {
+      "actual_version": "2025.11.12",
+      "from": "requests",
+      "requirement": "certifi>=2017.4.17"
+    }
+  ],
+  "error": null,
+  "final_test_model_outputs_observed": false,
+  "loader": {
+    "attention": "eager",
+    "canonical_last_readout_parity": {
+      "backbone_calls": 2,
+      "input_token_visits": 32,
+      "maximum_abs_error": 0.0,
+      "relative_frobenius": 0.0,
+      "synthetic_loader_probe_only": true,
+      "top1_equal": true
+    },
+    "device": "cpu",
+    "dtype": "float32",
+    "head_shape": [
+      50304,
+      128
+    ],
+    "immutable_parameters_sha256": "89f6f7eaf75bf1eca207ee5774d386fec1ffeb2463e88b33f4ad30bf2da122ad",
+    "interop_threads": 1,
+    "load_hash_qualification_seconds": 0.21003010496497154,
+    "numpy": "2.5.2",
+    "parent_head_sha256": "ead14b5eb65dbf5896f94b2d829bfe58a8d57dd08826ac66808e832da5195590",
+    "parent_parameter_sha256": "edeca2746be8839e6938fefa033d682dfc03768bcffd29b87adf602fcac4af09",
+    "python": "3.14.4",
+    "safetensors": "0.7.0",
+    "stored_model_sha256": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1",
+    "threads": 4,
+    "torch": "2.13.0+rocm10.0.0",
+    "transformers": "4.57.3"
+  },
+  "package_origins": {
+    "PyYAML": "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-canonical-env-v1/deps",
+    "certifi": "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-canonical-env-v1/deps",
+    "charset-normalizer": "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-canonical-env-v1/deps",
+    "filelock": "/home/qian-qi/.venvs/rocm10/lib/python3.14/site-packages",
+    "fsspec": "/home/qian-qi/.venvs/rocm10/lib/python3.14/site-packages",
+    "hf-xet": "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-canonical-env-v1/deps",
+    "huggingface-hub": "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-canonical-env-v1/deps",
+    "idna": "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-canonical-env-v1/deps",
+    "numpy": "/home/qian-qi/.venvs/rocm10/lib/python3.14/site-packages",
+    "packaging": "/home/qian-qi/.venvs/rocm10/lib/python3.14/site-packages",
+    "regex": "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-canonical-env-v1/deps",
+    "requests": "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-canonical-env-v1/deps",
+    "safetensors": "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-canonical-env-v1/deps",
+    "tokenizers": "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-canonical-env-v1/deps",
+    "torch": "/home/qian-qi/.venvs/rocm10/lib/python3.14/site-packages",
+    "tqdm": "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-canonical-env-v1/deps",
+    "transformers": "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-canonical-env-v1/deps",
+    "typing-extensions": "/home/qian-qi/.venvs/rocm10/lib/python3.14/site-packages",
+    "urllib3": "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-canonical-env-v1/deps"
+  },
+  "packages": {
+    "PyYAML": "6.0.3",
+    "certifi": "2025.11.12",
+    "charset-normalizer": "3.4.4",
+    "filelock": "3.32.3",
+    "fsspec": "2026.7.0",
+    "hf-xet": "1.2.0",
+    "huggingface-hub": "0.36.0",
+    "idna": "3.11",
+    "numpy": "2.5.2",
+    "packaging": "26.3",
+    "regex": "2025.11.3",
+    "requests": "2.32.5",
+    "safetensors": "0.7.0",
+    "tokenizers": "0.22.2",
+    "torch": "2.13.0+rocm10.0.0",
+    "tqdm": "4.67.1",
+    "transformers": "4.57.3",
+    "typing-extensions": "4.16.0",
+    "urllib3": "2.6.0"
+  },
+  "parameter_count": 14067712,
+  "passed": true,
+  "profile": "pft.pythia14m.natural-readout.v1",
+  "root": "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-canonical-loader-v1",
+  "schema": "pft66c.natural14m-canonical-loader.v1",
+  "scientific_dataset_forward_executed": false,
+  "scientific_fit_executed": false,
+  "source_after_sha256": {
+    "natural_evaluate.py": "cad4c5f955efc21e4ac8b1f1736ce6a0f25eb94ee86a8e59a366c17561555a20",
+    "natural_fit.py": "4383e085391587ce082fd6836aff9de31e9b168303286d9bcf6734e638c90b32",
+    "natural_objectives.py": "9932bca4522aa4a36ed5cf0c7846576a413cba46b38eed09ad6869c3eee44c96",
+    "natural_protocol.py": "78fea8859fef4acc32dca9cd28a7058ab6a270d7eb8f68aa2b37d7c8ef8b51ad",
+    "natural_runtime.py": "91f2445dd3ae651906fc6712c3d79895e913bbd8fd47919a4a7a7a6550d9a450",
+    "prepare_natural_inputs.py": "3055172e885e4cf3e219b4f34c157012f5d737e130ab13404551a632d43a4c91",
+    "test_natural_worker.py": "12f14497ffb62bbb1ca37c43369e255d81f431b1c2e7dc107e143a5ca05bd6eb"
+  },
+  "source_before": {
+    "natural_evaluate.py": {
+      "bytes": 12732,
+      "git_blob": "9524b12bbfc0763a72f872c8c499a109b4f258f1",
+      "sha256": "cad4c5f955efc21e4ac8b1f1736ce6a0f25eb94ee86a8e59a366c17561555a20"
+    },
+    "natural_fit.py": {
+      "bytes": 16472,
+      "git_blob": "dcbcc1ba4267fb1803c57b5dadb6fb0b2a4d6324",
+      "sha256": "4383e085391587ce082fd6836aff9de31e9b168303286d9bcf6734e638c90b32"
+    },
+    "natural_objectives.py": {
+      "bytes": 13742,
+      "git_blob": "f76908e043e7814a233dd35685198e48a9aa5e77",
+      "sha256": "9932bca4522aa4a36ed5cf0c7846576a413cba46b38eed09ad6869c3eee44c96"
+    },
+    "natural_protocol.py": {
+      "bytes": 1251,
+      "git_blob": "098f86c867ff59be83292d997f544616f4b091e2",
+      "sha256": "78fea8859fef4acc32dca9cd28a7058ab6a270d7eb8f68aa2b37d7c8ef8b51ad"
+    },
+    "natural_runtime.py": {
+      "bytes": 15233,
+      "git_blob": "23c6136369b1b21f344baf87ea05fa8e56b48a62",
+      "sha256": "91f2445dd3ae651906fc6712c3d79895e913bbd8fd47919a4a7a7a6550d9a450"
+    },
+    "prepare_natural_inputs.py": {
+      "bytes": 5233,
+      "git_blob": "8d6e13150ad98094495da76d464ab6a0beb826c8",
+      "sha256": "3055172e885e4cf3e219b4f34c157012f5d737e130ab13404551a632d43a4c91"
+    },
+    "test_natural_worker.py": {
+      "bytes": 17737,
+      "git_blob": "c4977a2e5a3550d43e8745818dc1e129679f86c8",
+      "sha256": "12f14497ffb62bbb1ca37c43369e255d81f431b1c2e7dc107e143a5ca05bd6eb"
+    }
+  },
+  "source_freeze_sha256": "ce7543fa51df8ec93caa5b76aaedd9d88370eae8eec3d71e5aed8e1b7aad1c91",
+  "source_unchanged": true
+}
