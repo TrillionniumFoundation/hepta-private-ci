@@ -1,0 +1,80 @@
+{
+  "schema": "hepta.postfit-dominance-publication.v1",
+  "source_commit": "4025fbf3f5da545f9715fa29a84ee2d513bbaa2b",
+  "actual_once": true,
+  "complete": true,
+  "wall_seconds": 0.07534398000279907,
+  "cpu_seconds": 0.05601999999999999,
+  "peak_rss_kib": 11648,
+  "limits": {
+    "wall_seconds": 30,
+    "cpu_seconds": 10,
+    "address_space_bytes": 536870912
+  },
+  "source_and_policy_unchanged": true,
+  "content_reads": 0,
+  "policy_calls": 0,
+  "fit_calls": 0,
+  "model_calls": 0,
+  "files": [
+    {
+      "path": "experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/terminal_finish/three_node_policy_v1/postfit_dominance_v1/results_v1/RESULT.json",
+      "bytes": 2653,
+      "sha256": "d3343762da9d18378f0dade1a7231e53ed90b41c70db3c7d6cedf188a2b6efeb",
+      "blob": "ba0e66acb2d1e9f666a3e76dfd22696a5244a418"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/terminal_finish/three_node_policy_v1/postfit_dominance_v1/execution_v1/CLAIM.json",
+      "bytes": 80,
+      "sha256": "3e52a94c69ecb9af9dc09f7bf3c590a8e2e69a7aff7a160b2b8519e52af71301",
+      "blob": "57845efdd6361b46cdfa619d7548b09cccac0935"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/terminal_finish/three_node_policy_v1/postfit_dominance_v1/execution_v1/DISPATCH.json",
+      "bytes": 60,
+      "sha256": "90c4c5340116a6558d45b55478ffe624150cdbae682f74195154771737d2b0b2",
+      "blob": "0079b99fa028b53bec713a615987e2b0b0d160a5"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/terminal_finish/three_node_policy_v1/postfit_dominance_v1/execution_v1/END.json",
+      "bytes": 453,
+      "sha256": "d652fc3d1bfc7c5aa2ef5bd03ac35a9c01e803d394f08fda893ac51f9e67f1b5",
+      "blob": "00c45a1068abfc410562dc419029e8b2cbd372f3"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/terminal_finish/three_node_policy_v1/postfit_dominance_v1/execution_v1/START.json",
+      "bytes": 1852,
+      "sha256": "de6cf0329146997b42c75b005d607b0c8e68bf1e6bfe30f170c4759a38bd0274",
+      "blob": "36e71bdbb0ce1d01f8b5b3c66ae9ad7d20e01c03"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/terminal_finish/three_node_policy_v1/postfit_dominance_v1/execution_v1/STDERR.raw.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/terminal_finish/three_node_policy_v1/postfit_dominance_v1/execution_v1/STDOUT.raw.txt",
+      "bytes": 2183,
+      "sha256": "15bc6050ee8c214d1cbdecbeee812f296e30e0c675352a927e7c1e29ac90e512",
+      "blob": "c473a76b01d30986f624d7bfbba01fb08ac890c5"
+    }
+  ],
+  "wrapper": {
+    "path": "experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/terminal_finish/three_node_policy_v1/postfit_dominance_v1/RUN_ONCE.py",
+    "blob": "66721b438563840144c661504c44de8fceb07d14",
+    "sha256": "cc9a85ba5730689a7ab20a4a753bf5f7f7b6f3a23fcd06881325dee4d81d8ca0",
+    "bytes": 4091
+  },
+  "ideal_gap_lower": [
+    0.009175489411233403,
+    0.00917548941123346,
+    0.015184707694937084
+  ],
+  "two_dot_error_envelopes": [
+    2.5819619518671283e-12,
+    2.5819619518671283e-12,
+    2.578517318736554e-12
+  ],
+  "interpretation": "The frozen ideal head prefers FINISH across the entire registered feature/risk domain. The floating implication remains conditional on the stated rounding/fsum envelope, and does not assert that FINISH maximizes true new-content returns."
+}
